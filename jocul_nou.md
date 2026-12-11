@@ -112,6 +112,10 @@ Decis de autor:
   - Deocamdată, **două animații pentru fiecare personaj**: statul în luptă (ca în DD) și mersul. Vale stă în luptă cu armele din joc și merge fără arme.
   - **Fiecare animație pornește de la desenul ei** (poziția capului, fața, corpul sunt altfel în fiecare), nu dintr-un singur desen neutru îndoit din oase.
   - Desenele noi costă puține credite, iar animarea puține tokens: trebuie doar răbdare și timp.
+  - **Loviturile sunt imagini separate**, generate fiecare, fără animație; doar statul în luptă și mersul se animă.
+  - **Corpul de bază (Vale în pantaloni scurți) nu mai trebuie**: la generarea lui s-au schimbat puțin cureaua și vesta, iar cu un desen pentru fiecare animație hainele rămân cele din referință.
+  - Desenele le poate face și autorul, în ChatGPT (abonamentul plătit), cu prompturile date de Claude, ca să nu se consume creditele Higgsfield pentru orice. Referințele lui Vale: imaginea lui din față și cea din spate, în A-pose.
+  - Primul test: Vale în poziția de luptă, cu sabia și scutul din Actul 1, apoi o altă armă pusă în locul sabiei, ca să se vadă dacă merge schimbul.
 - **Propus de Claude**: în luptă, arma să fie o imagine separată pe osul mâinii, ca un desen de stat în luptă să meargă la toate armele ținute la fel (sabie și scut, două mâini, arc). Atunci desenele de luptă ale lui Vale sunt câte unul pentru fiecare set și fel de a ține arma, nu pentru fiecare armă. **De hotărât**: armele din Actul 2 și cum se țin.
 
 ## Alte idei (propuse de Claude, de discutat)
