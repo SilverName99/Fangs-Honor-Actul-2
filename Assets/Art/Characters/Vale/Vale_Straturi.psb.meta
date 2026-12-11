@@ -1,0 +1,3340 @@
+fileFormatVersion: 2
+guid: aaa7e45e4e74b9d46912a5a5c227cd47
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 500
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationMethod: 0
+    spriteTessellationDetail: -1
+    spriteGeometrySubdivision: 0
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 3a6da1f71985fcb458a07993fd29a3d6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: vesta_umar_fata
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2753
+      y: 508
+      width: 125
+      height: 194
+    spriteID: 586b0340000000000000000000000000
+    spriteBone:
+    - name: trunchi
+      guid: 5aca5c31430170e40876a230d3dcf0fb
+      position: {x: 329, y: -489, z: 0}
+      rotation: {x: 0, y: 0, z: 0.69614846, w: 0.71789783}
+      length: 650.3076
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283205887
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 125, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 125, y: 194}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 194}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2753, y: 508}
+    spritePosition: {x: 491, y: 1855}
+  - name: camasa_brat_fata_sus
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1465
+      y: 1382
+      width: 291
+      height: 536
+    spriteID: 018453b1000000000000000000000000
+    spriteBone:
+    - name: brat_fata_sus
+      guid: e4b1586089fc3444dabb6c1d8c7ddce2
+      position: {x: 225, y: 453, z: 0}
+      rotation: {x: 0, y: 0, z: -0.8473277, w: 0.53107035}
+      length: 355.56293
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283236292
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 291, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 291, y: 536}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 536}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 1465, y: 1382}
+    spritePosition: {x: 315, y: 1483}
+  - name: corp_brat_fata_sus
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 846
+      y: 1572
+      width: 241
+      height: 441
+    spriteID: 65480c44000000000000000000000000
+    spriteBone:
+    - name: brat_fata_sus
+      guid: e4b1586089fc3444dabb6c1d8c7ddce2
+      position: {x: 180, y: 362, z: 0}
+      rotation: {x: 0, y: 0, z: -0.8473277, w: 0.53107035}
+      length: 355.56293
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283236292
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 241, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 241, y: 441}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 441}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 846, y: 1572}
+    spritePosition: {x: 360, y: 1574}
+  - name: corp_brat_fata_antebrat
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 3890
+      y: 1382
+      width: 159
+      height: 392
+    spriteID: 35847901000000000000000000000000
+    spriteBone:
+    - name: brat_fata_antebrat
+      guid: 51e76e3ac7c365548b0d1691f9653181
+      position: {x: 73, y: 315, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7523841, w: 0.65872467}
+      length: 302.6549
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283236232
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 159, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 159, y: 392}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 392}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 3890, y: 1382}
+    spritePosition: {x: 312, y: 1301}
+  - name: corp_brat_fata_mana
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2165
+      y: 872
+      width: 154
+      height: 303
+    spriteID: 1ac97f72000000000000000000000000
+    spriteBone:
+    - name: brat_fata_mana
+      guid: 185f0420d0d3c1042ba82590734fd2f0
+      position: {x: 44, y: 248, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7307612, w: 0.6826332}
+      length: 220.51077
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283236172
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 154, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 154, y: 303}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 303}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2165, y: 872}
+    spritePosition: {x: 301, y: 1068}
+  - name: corp_cap
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2362
+      y: 1382
+      width: 339
+      height: 383
+    spriteID: 0794c9c0000000000000000000000000
+    spriteBone:
+    - name: cap
+      guid: b0db6f98a49024f4488c6faf62c60de0
+      position: {x: 177, y: 19, z: 0}
+      rotation: {x: 0, y: 0, z: 0.71491843, w: 0.6992079}
+      length: 270.06665
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283236351
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 339, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 339, y: 383}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 383}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2362, y: 1382}
+    spritePosition: {x: 679, y: 2067}
+  - name: curele_trunchi
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2196
+      y: 4
+      width: 682
+      height: 496
+    spriteID: c920ad95000000000000000000000000
+    spriteBone:
+    - name: trunchi
+      guid: 5aca5c31430170e40876a230d3dcf0fb
+      position: {x: 298, y: 263, z: 0}
+      rotation: {x: 0, y: 0, z: 0.69614846, w: 0.71789783}
+      length: 650.3076
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283205887
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 682, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 682, y: 496}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 496}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2196, y: 4}
+    spritePosition: {x: 522, y: 1103}
+  - name: vesta_trunchi
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1567
+      y: 4
+      width: 621
+      height: 755
+    spriteID: a01653d1000000000000000000000000
+    spriteBone:
+    - name: trunchi
+      guid: 5aca5c31430170e40876a230d3dcf0fb
+      position: {x: 269, y: -48, z: 0}
+      rotation: {x: 0, y: 0, z: 0.69614846, w: 0.71789783}
+      length: 650.3076
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283205887
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 621, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 621, y: 755}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 755}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 1567, y: 4}
+    spritePosition: {x: 551, y: 1414}
+  - name: camasa_trunchi
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 875
+      y: 4
+      width: 684
+      height: 748
+    spriteID: 2b448786000000000000000000000000
+    spriteBone:
+    - name: trunchi
+      guid: 5aca5c31430170e40876a230d3dcf0fb
+      position: {x: 373, y: -55, z: 0}
+      rotation: {x: 0, y: 0, z: 0.69614846, w: 0.71789783}
+      length: 650.3076
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283205887
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 684, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 684, y: 748}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 748}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 875, y: 4}
+    spritePosition: {x: 447, y: 1421}
+  - name: corp_trunchi
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 863
+      height: 860
+    spriteID: 52791fe0000000000000000000000000
+    spriteBone:
+    - name: trunchi
+      guid: 5aca5c31430170e40876a230d3dcf0fb
+      position: {x: 369, y: 48, z: 0}
+      rotation: {x: 0, y: 0, z: 0.69614846, w: 0.71789783}
+      length: 650.3076
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283205887
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 863, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 863, y: 860}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 860}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 451, y: 1318}
+  - name: corp_gat
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 3181
+      y: 1831
+      width: 158
+      height: 201
+    spriteID: ba528fc0000000000000000000000000
+    spriteBone:
+    - name: gat
+      guid: 966ac55aea7c3874b80035f4dd0c8ae8
+      position: {x: 72, y: 81, z: 0}
+      rotation: {x: 0, y: 0, z: 0.6339889, w: 0.77334213}
+      length: 56.089214
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283221247
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 158, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 158, y: 201}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 201}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 3181, y: 1831}
+    spritePosition: {x: 773, y: 1950}
+  - name: vesta_pulpana_fata
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 872
+      width: 446
+      height: 944
+    spriteID: 0e7c83a6000000000000000000000000
+    spriteBone:
+    - name: pulpana_fata
+      guid: 4dd79ec724a6e484fb41141d3505785a
+      position: {x: 245, y: 729, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7543858, w: 0.65643126}
+      length: 651.2488
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4290989311
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 446, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 446, y: 944}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 944}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 872}
+    spritePosition: {x: 405, y: 692}
+  - name: vesta_pulpana_spate
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 458
+      y: 872
+      width: 380
+      height: 929
+    spriteID: 06221241000000000000000000000000
+    spriteBone:
+    - name: pulpana_spate
+      guid: 63a5419294801cc448605b58e8d5f744
+      position: {x: 229, y: 734, z: 0}
+      rotation: {x: 0, y: 0, z: -0.6693609, w: 0.74293745}
+      length: 673.6468
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4287122687
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 380, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 380, y: 929}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 929}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 458, y: 872}
+    spritePosition: {x: 851, y: 692}
+  - name: camasa_poala
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2196
+      y: 508
+      width: 549
+      height: 280
+    spriteID: 1a39bf80000000000000000000000000
+    spriteBone:
+    - name: trunchi
+      guid: 5aca5c31430170e40876a230d3dcf0fb
+      position: {x: 240, y: 219, z: 0}
+      rotation: {x: 0, y: 0, z: 0.69614846, w: 0.71789783}
+      length: 650.3076
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283205887
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 549, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 549, y: 280}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 280}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2196, y: 508}
+    spritePosition: {x: 580, y: 1147}
+  - name: cizme_gamba_fata
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2090
+      y: 1382
+      width: 264
+      height: 507
+    spriteID: 2f3cff21000000000000000000000000
+    spriteBone:
+    - name: gamba_fata
+      guid: 84b18c51551aae34cb5a2faa926d0e84
+      position: {x: 148, y: 520, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7568005, w: 0.65364593}
+      length: 515.4852
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294936652
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 264, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 264, y: 507}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 507}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2090, y: 1382}
+    spritePosition: {x: 467, y: 271}
+  - name: cizme_cizma_fata
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1819
+      y: 872
+      width: 168
+      height: 309
+    spriteID: 9498af02000000000000000000000000
+    spriteBone:
+    - name: cizma_fata
+      guid: 3b06857ca86d9b242a8f5d5eb2731993
+      position: {x: 91, y: 229, z: 0}
+      rotation: {x: 0, y: 0, z: -0.74413776, w: 0.6680262}
+      length: 186.07794
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294921292
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 309}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 309}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 1819, y: 872}
+    spritePosition: {x: 449, y: 52}
+  - name: pantaloni_gamba_fata
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1150
+      y: 1382
+      width: 307
+      height: 532
+    spriteID: 7b981950000000000000000000000000
+    spriteBone:
+    - name: gamba_fata
+      guid: 84b18c51551aae34cb5a2faa926d0e84
+      position: {x: 158, y: 521, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7568005, w: 0.65364593}
+      length: 515.4852
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294936652
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 307, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 307, y: 532}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 532}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 1150, y: 1382}
+    spritePosition: {x: 457, y: 270}
+  - name: pantaloni_coapsa_fata
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 846
+      y: 872
+      width: 296
+      height: 692
+    spriteID: cf1358e6000000000000000000000000
+    spriteBone:
+    - name: coapsa_fata
+      guid: 428acee095f1a3449b758cbf742623c1
+      position: {x: 160, y: 616, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7563435, w: 0.65417475}
+      length: 520.4325
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294951756
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 296, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 296, y: 692}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 692}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 846, y: 872}
+    spritePosition: {x: 530, y: 690}
+  - name: corp_gamba_fata
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2709
+      y: 1382
+      width: 235
+      height: 524
+    spriteID: 3247ccb3000000000000000000000000
+    spriteBone:
+    - name: gamba_fata
+      guid: 84b18c51551aae34cb5a2faa926d0e84
+      position: {x: 125, y: 518, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7568005, w: 0.65364593}
+      length: 515.4852
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294936652
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 235, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 235, y: 524}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 524}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2709, y: 1382}
+    spritePosition: {x: 490, y: 273}
+  - name: corp_cizma_fata
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1995
+      y: 872
+      width: 162
+      height: 311
+    spriteID: c9e39c90000000000000000000000000
+    spriteBone:
+    - name: cizma_fata
+      guid: 3b06857ca86d9b242a8f5d5eb2731993
+      position: {x: 91, y: 231, z: 0}
+      rotation: {x: 0, y: 0, z: -0.74413776, w: 0.6680262}
+      length: 186.07794
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294921292
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 162, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 162, y: 311}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 311}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 1995, y: 872}
+    spritePosition: {x: 449, y: 50}
+  - name: corp_coapsa_fata
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 3275
+      y: 4
+      width: 315
+      height: 856
+    spriteID: c5b39d91000000000000000000000000
+    spriteBone:
+    - name: coapsa_fata
+      guid: 428acee095f1a3449b758cbf742623c1
+      position: {x: 144, y: 616, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7563435, w: 0.65417475}
+      length: 520.4325
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294951756
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 315, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 315, y: 856}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 856}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 3275, y: 4}
+    spritePosition: {x: 546, y: 690}
+  - name: cizme_gamba_spate
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 3181
+      y: 1382
+      width: 236
+      height: 441
+    spriteID: 598ef084000000000000000000000000
+    spriteBone:
+    - name: gamba_spate
+      guid: 92720814dce72e84c96ee6c8a1ae1684
+      position: {x: 101, y: 490, z: 0}
+      rotation: {x: 0, y: 0, z: -0.71070516, w: 0.70349}
+      length: 490.0255
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294921412
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 236, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 236, y: 441}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 441}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 3181, y: 1382}
+    spritePosition: {x: 839, y: 306}
+  - name: cizme_cizma_spate
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2362
+      y: 1773
+      width: 321
+      height: 241
+    spriteID: 7f6e08a7000000000000000000000000
+    spriteBone:
+    - name: cizma_spate
+      guid: 6d0e56fdc4890924d952366220caeb47
+      position: {x: 68, y: 161, z: 0}
+      rotation: {x: 0, y: 0, z: -0.26501334, w: 0.9642447}
+      length: 215.23244
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294921471
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 321, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 321, y: 241}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 241}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2362, y: 1773}
+    spritePosition: {x: 867, y: 145}
+  - name: pantaloni_gamba_spate
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2952
+      y: 1382
+      width: 221
+      height: 491
+    spriteID: ee250202000000000000000000000000
+    spriteBone:
+    - name: gamba_spate
+      guid: 92720814dce72e84c96ee6c8a1ae1684
+      position: {x: 80, y: 491, z: 0}
+      rotation: {x: 0, y: 0, z: -0.71070516, w: 0.70349}
+      length: 490.0255
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294921412
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 221, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 221, y: 491}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 491}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2952, y: 1382}
+    spritePosition: {x: 860, y: 305}
+  - name: pantaloni_coapsa_spate
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 3598
+      y: 4
+      width: 364
+      height: 723
+    spriteID: 97b76282000000000000000000000000
+    spriteBone:
+    - name: coapsa_spate
+      guid: 9324c235b51587647952347c4576dd0d
+      position: {x: 195, y: 611, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7036322, w: 0.7105644}
+      length: 510.0245
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294921352
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 364, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 364, y: 723}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 723}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 3598, y: 4}
+    spritePosition: {x: 740, y: 695}
+  - name: corp_gamba_spate
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 3697
+      y: 1382
+      width: 185
+      height: 490
+    spriteID: e485c775000000000000000000000000
+    spriteBone:
+    - name: gamba_spate
+      guid: 92720814dce72e84c96ee6c8a1ae1684
+      position: {x: 69, y: 490, z: 0}
+      rotation: {x: 0, y: 0, z: -0.71070516, w: 0.70349}
+      length: 490.0255
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294921412
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 185, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 185, y: 490}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 490}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 3697, y: 1382}
+    spritePosition: {x: 871, y: 306}
+  - name: corp_cizma_spate
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1506
+      y: 872
+      width: 305
+      height: 244
+    spriteID: 03653f56000000000000000000000000
+    spriteBone:
+    - name: cizma_spate
+      guid: 6d0e56fdc4890924d952366220caeb47
+      position: {x: 56, y: 164, z: 0}
+      rotation: {x: 0, y: 0, z: -0.26501334, w: 0.9642447}
+      length: 215.23244
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294921471
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 305, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 305, y: 244}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 244}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 1506, y: 872}
+    spritePosition: {x: 879, y: 142}
+  - name: corp_coapsa_spate
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2886
+      y: 4
+      width: 381
+      height: 851
+    spriteID: b94870e7000000000000000000000000
+    spriteBone:
+    - name: coapsa_spate
+      guid: 9324c235b51587647952347c4576dd0d
+      position: {x: 195, y: 611, z: 0}
+      rotation: {x: 0, y: 0, z: -0.7036322, w: 0.7105644}
+      length: 510.0245
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294921352
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 381, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 381, y: 851}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 851}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 2886, y: 4}
+    spritePosition: {x: 740, y: 695}
+  - name: camasa_brat_spate_sus
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1150
+      y: 872
+      width: 348
+      height: 502
+    spriteID: e8a93386000000000000000000000000
+    spriteBone:
+    - name: brat_spate_sus
+      guid: 0da4264c242647c4b8d91df6e0dd6dcd
+      position: {x: 185, y: 447, z: 0}
+      rotation: {x: 0, y: 0, z: -0.64637494, w: 0.7630199}
+      length: 364.96576
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4287168332
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 348, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 348, y: 502}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 502}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 1150, y: 872}
+    spritePosition: {x: 875, y: 1489}
+  - name: corp_brat_spate_sus
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1764
+      y: 1382
+      width: 318
+      height: 421
+    spriteID: ca7d2d36000000000000000000000000
+    spriteBone:
+    - name: brat_spate_sus
+      guid: 0da4264c242647c4b8d91df6e0dd6dcd
+      position: {x: 185, y: 370, z: 0}
+      rotation: {x: 0, y: 0, z: -0.64637494, w: 0.7630199}
+      length: 364.96576
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4287168332
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 318, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 318, y: 421}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 421}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 1764, y: 1382}
+    spritePosition: {x: 875, y: 1566}
+  - name: corp_brat_spate_antebrat
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 3425
+      y: 1382
+      width: 264
+      height: 354
+    spriteID: 31b5fc04000000000000000000000000
+    spriteBone:
+    - name: brat_spate_antebrat
+      guid: d382517627fff204da346865019a2d47
+      position: {x: 71, y: 274, z: 0}
+      rotation: {x: 0, y: 0, z: -0.5136567, w: 0.8579958}
+      length: 300.64764
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4291100492
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 264, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 264, y: 354}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 354}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 3425, y: 1382}
+    spritePosition: {x: 1049, y: 1302}
+  - name: corp_brat_spate_mana
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 3890
+      y: 1782
+      width: 140
+      height: 250
+    spriteID: 9e1555d7000000000000000000000000
+    spriteBone:
+    - name: brat_spate_mana
+      guid: ad7d00c917942544cbff9ed0d60ab19d
+      position: {x: 36, y: 195, z: 0}
+      rotation: {x: 0, y: 0, z: -0.62761545, w: 0.7785235}
+      length: 179.0782
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4294967116
+    spriteOutline: []
+    vertices:
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 140, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 140, y: 250}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 250}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    spritePhysicsOutline: []
+    indices: 000000000100000002000000000000000200000003000000i
+    edges:
+    - {x: 0, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 0}
+    tessellationDetail: 0
+    uvTransform: {x: 3890, y: 1782}
+    spritePosition: {x: 1226, y: 1116}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones:
+    - name: bazin
+      guid: bce1758152fdc6647940dc6eb25b567a
+      position: {x: 820, y: 1346, z: 0}
+      rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+      length: 60
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4283190527
+    - name: trunchi
+      guid: 5aca5c31430170e40876a230d3dcf0fb
+      position: {x: 19.999998, y: 0.0000011920929, z: 0}
+      rotation: {x: 0, y: 0, z: -0.015379149, w: 0.99988174}
+      length: 650.3076
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4283205887
+    - name: gat
+      guid: 966ac55aea7c3874b80035f4dd0c8ae8
+      position: {x: 665.4543, y: -4.5363073, z: 0}
+      rotation: {x: 0, y: 0, z: -0.08322163, w: 0.99653107}
+      length: 56.089214
+      parentId: 1
+      color:
+        serializedVersion: 2
+        rgba: 4283221247
+    - name: cap
+      guid: b0db6f98a49024f4488c6faf62c60de0
+      position: {x: 56.089214, y: -0.0000026226044, z: 0}
+      rotation: {x: 0, y: 0, z: 0.109586455, w: 0.99397725}
+      length: 270.06665
+      parentId: 2
+      color:
+        serializedVersion: 2
+        rgba: 4283236351
+    - name: brat_fata_sus
+      guid: e4b1586089fc3444dabb6c1d8c7ddce2
+      position: {x: 561.119, y: 297.3977, z: 0}
+      rotation: {x: 0, y: 0, z: -0.97799855, w: -0.20861155}
+      length: 355.56293
+      parentId: 1
+      color:
+        serializedVersion: 2
+        rgba: 4283236292
+    - name: brat_fata_antebrat
+      guid: 51e76e3ac7c365548b0d1691f9653181
+      position: {x: 355.56293, y: 0.000013113022, z: 0}
+      rotation: {x: 0, y: 0, z: 0.15858673, w: 0.98734504}
+      length: 302.6549
+      parentId: 4
+      color:
+        serializedVersion: 2
+        rgba: 4283236232
+    - name: brat_fata_mana
+      guid: 185f0420d0d3c1042ba82590734fd2f0
+      position: {x: 302.65494, y: 0.000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0.03223198, w: 0.9994804}
+      length: 220.51077
+      parentId: 5
+      color:
+        serializedVersion: 2
+        rgba: 4283236172
+    - name: brat_spate_sus
+      guid: 0da4264c242647c4b8d91df6e0dd6dcd
+      position: {x: 577.11145, y: -222.3563, z: 0}
+      rotation: {x: 0, y: 0, z: -0.99520636, w: 0.09779742}
+      length: 364.96576
+      parentId: 1
+      color:
+        serializedVersion: 2
+        rgba: 4287168332
+    - name: brat_spate_antebrat
+      guid: d382517627fff204da346865019a2d47
+      position: {x: 364.96576, y: 0.0000500679, z: 0}
+      rotation: {x: 0, y: 0, z: 0.16265672, w: 0.9866827}
+      length: 300.64764
+      parentId: 7
+      color:
+        serializedVersion: 2
+        rgba: 4291100492
+    - name: brat_spate_mana
+      guid: ad7d00c917942544cbff9ed0d60ab19d
+      position: {x: 300.64764, y: 0.00002515316, z: 0}
+      rotation: {x: 0, y: 0, z: -0.13859767, w: 0.99034876}
+      length: 179.0782
+      parentId: 8
+      color:
+        serializedVersion: 2
+        rgba: 4294967116
+    - name: coapsa_fata
+      guid: 428acee095f1a3449b758cbf742623c1
+      position: {x: -40.000004, y: 129.99998, z: 0}
+      rotation: {x: 0, y: 0, z: -0.997387, w: -0.07224416}
+      length: 520.4325
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4294951756
+    - name: gamba_fata
+      guid: 84b18c51551aae34cb5a2faa926d0e84
+      position: {x: 520.43256, y: 0.0000014901161, z: 0}
+      rotation: {x: 0, y: 0, z: -0.00069888, w: 0.99999976}
+      length: 515.4852
+      parentId: 10
+      color:
+        serializedVersion: 2
+        rgba: 4294936652
+    - name: cizma_fata
+      guid: 3b06857ca86d9b242a8f5d5eb2731993
+      position: {x: 515.48517, y: -0.000059902668, z: 0}
+      rotation: {x: 0, y: 0, z: 0.01915994, w: 0.9998164}
+      length: 186.07794
+      parentId: 11
+      color:
+        serializedVersion: 2
+        rgba: 4294921292
+    - name: coapsa_spate
+      guid: 9324c235b51587647952347c4576dd0d
+      position: {x: -39.999992, y: -114.99999, z: 0}
+      rotation: {x: 0, y: 0, z: -0.99998796, w: 0.0049018227}
+      length: 510.0245
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4294921352
+    - name: gamba_spate
+      guid: 92720814dce72e84c96ee6c8a1ae1684
+      position: {x: 510.02448, y: -0.00004261732, z: 0}
+      rotation: {x: 0, y: 0, z: -0.010003531, w: 0.99995}
+      length: 490.0255
+      parentId: 13
+      color:
+        serializedVersion: 2
+        rgba: 4294921412
+    - name: cizma_spate
+      guid: 6d0e56fdc4890924d952366220caeb47
+      position: {x: 490.0255, y: 0.000024139881, z: 0}
+      rotation: {x: 0, y: 0, z: 0.49885947, w: 0.8666829}
+      length: 215.23244
+      parentId: 14
+      color:
+        serializedVersion: 2
+        rgba: 4294921471
+    - name: pulpana_fata
+      guid: 4dd79ec724a6e484fb41141d3505785a
+      position: {x: 74.999985, y: 170, z: 0}
+      rotation: {x: 0, y: 0, z: -0.99759835, w: -0.06926438}
+      length: 651.2488
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4290989311
+    - name: pulpana_spate
+      guid: 63a5419294801cc448605b58e8d5f744
+      position: {x: 80.00001, y: -259.99997, z: 0}
+      rotation: {x: 0, y: 0, z: -0.9986457, w: 0.05202645}
+      length: 673.6468
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4287122687
+    parts:
+    - spritePosition:
+        x: 491
+        y: 1855
+        width: 125
+        height: 194
+      spriteId: 586b0340000000000000000000000000
+      bones: 01000000i
+      parentGroup: -1
+      order: 0
+    - spritePosition:
+        x: 315
+        y: 1483
+        width: 291
+        height: 536
+      spriteId: 018453b1000000000000000000000000
+      bones: 04000000i
+      parentGroup: -1
+      order: 1
+    - spritePosition:
+        x: 360
+        y: 1574
+        width: 241
+        height: 441
+      spriteId: 65480c44000000000000000000000000
+      bones: 04000000i
+      parentGroup: -1
+      order: 2
+    - spritePosition:
+        x: 312
+        y: 1301
+        width: 159
+        height: 392
+      spriteId: 35847901000000000000000000000000
+      bones: 05000000i
+      parentGroup: -1
+      order: 3
+    - spritePosition:
+        x: 301
+        y: 1068
+        width: 154
+        height: 303
+      spriteId: 1ac97f72000000000000000000000000
+      bones: 06000000i
+      parentGroup: -1
+      order: 4
+    - spritePosition:
+        x: 679
+        y: 2067
+        width: 339
+        height: 383
+      spriteId: 0794c9c0000000000000000000000000
+      bones: 03000000i
+      parentGroup: -1
+      order: 5
+    - spritePosition:
+        x: 522
+        y: 1103
+        width: 682
+        height: 496
+      spriteId: c920ad95000000000000000000000000
+      bones: 01000000i
+      parentGroup: -1
+      order: 6
+    - spritePosition:
+        x: 551
+        y: 1414
+        width: 621
+        height: 755
+      spriteId: a01653d1000000000000000000000000
+      bones: 01000000i
+      parentGroup: -1
+      order: 7
+    - spritePosition:
+        x: 447
+        y: 1421
+        width: 684
+        height: 748
+      spriteId: 2b448786000000000000000000000000
+      bones: 01000000i
+      parentGroup: -1
+      order: 8
+    - spritePosition:
+        x: 451
+        y: 1318
+        width: 863
+        height: 860
+      spriteId: 52791fe0000000000000000000000000
+      bones: 01000000i
+      parentGroup: -1
+      order: 9
+    - spritePosition:
+        x: 773
+        y: 1950
+        width: 158
+        height: 201
+      spriteId: ba528fc0000000000000000000000000
+      bones: 02000000i
+      parentGroup: -1
+      order: 10
+    - spritePosition:
+        x: 405
+        y: 692
+        width: 446
+        height: 944
+      spriteId: 0e7c83a6000000000000000000000000
+      bones: 10000000i
+      parentGroup: -1
+      order: 11
+    - spritePosition:
+        x: 851
+        y: 692
+        width: 380
+        height: 929
+      spriteId: 06221241000000000000000000000000
+      bones: 11000000i
+      parentGroup: -1
+      order: 12
+    - spritePosition:
+        x: 580
+        y: 1147
+        width: 549
+        height: 280
+      spriteId: 1a39bf80000000000000000000000000
+      bones: 01000000i
+      parentGroup: -1
+      order: 13
+    - spritePosition:
+        x: 467
+        y: 271
+        width: 264
+        height: 507
+      spriteId: 2f3cff21000000000000000000000000
+      bones: 0b000000i
+      parentGroup: -1
+      order: 14
+    - spritePosition:
+        x: 449
+        y: 52
+        width: 168
+        height: 309
+      spriteId: 9498af02000000000000000000000000
+      bones: 0c000000i
+      parentGroup: -1
+      order: 15
+    - spritePosition:
+        x: 457
+        y: 270
+        width: 307
+        height: 532
+      spriteId: 7b981950000000000000000000000000
+      bones: 0b000000i
+      parentGroup: -1
+      order: 16
+    - spritePosition:
+        x: 530
+        y: 690
+        width: 296
+        height: 692
+      spriteId: cf1358e6000000000000000000000000
+      bones: 0a000000i
+      parentGroup: -1
+      order: 17
+    - spritePosition:
+        x: 490
+        y: 273
+        width: 235
+        height: 524
+      spriteId: 3247ccb3000000000000000000000000
+      bones: 0b000000i
+      parentGroup: -1
+      order: 18
+    - spritePosition:
+        x: 449
+        y: 50
+        width: 162
+        height: 311
+      spriteId: c9e39c90000000000000000000000000
+      bones: 0c000000i
+      parentGroup: -1
+      order: 19
+    - spritePosition:
+        x: 546
+        y: 690
+        width: 315
+        height: 856
+      spriteId: c5b39d91000000000000000000000000
+      bones: 0a000000i
+      parentGroup: -1
+      order: 20
+    - spritePosition:
+        x: 839
+        y: 306
+        width: 236
+        height: 441
+      spriteId: 598ef084000000000000000000000000
+      bones: 0e000000i
+      parentGroup: -1
+      order: 21
+    - spritePosition:
+        x: 867
+        y: 145
+        width: 321
+        height: 241
+      spriteId: 7f6e08a7000000000000000000000000
+      bones: 0f000000i
+      parentGroup: -1
+      order: 22
+    - spritePosition:
+        x: 860
+        y: 305
+        width: 221
+        height: 491
+      spriteId: ee250202000000000000000000000000
+      bones: 0e000000i
+      parentGroup: -1
+      order: 23
+    - spritePosition:
+        x: 740
+        y: 695
+        width: 364
+        height: 723
+      spriteId: 97b76282000000000000000000000000
+      bones: 0d000000i
+      parentGroup: -1
+      order: 24
+    - spritePosition:
+        x: 871
+        y: 306
+        width: 185
+        height: 490
+      spriteId: e485c775000000000000000000000000
+      bones: 0e000000i
+      parentGroup: -1
+      order: 25
+    - spritePosition:
+        x: 879
+        y: 142
+        width: 305
+        height: 244
+      spriteId: 03653f56000000000000000000000000
+      bones: 0f000000i
+      parentGroup: -1
+      order: 26
+    - spritePosition:
+        x: 740
+        y: 695
+        width: 381
+        height: 851
+      spriteId: b94870e7000000000000000000000000
+      bones: 0d000000i
+      parentGroup: -1
+      order: 27
+    - spritePosition:
+        x: 875
+        y: 1489
+        width: 348
+        height: 502
+      spriteId: e8a93386000000000000000000000000
+      bones: 07000000i
+      parentGroup: -1
+      order: 28
+    - spritePosition:
+        x: 875
+        y: 1566
+        width: 318
+        height: 421
+      spriteId: ca7d2d36000000000000000000000000
+      bones: 07000000i
+      parentGroup: -1
+      order: 29
+    - spritePosition:
+        x: 1049
+        y: 1302
+        width: 264
+        height: 354
+      spriteId: 31b5fc04000000000000000000000000
+      bones: 08000000i
+      parentGroup: -1
+      order: 30
+    - spritePosition:
+        x: 1226
+        y: 1116
+        width: 140
+        height: 250
+      spriteId: 9e1555d7000000000000000000000000
+      bones: 09000000i
+      parentGroup: -1
+      order: 31
+    dimension: {x: 1664, y: 2496}
+    characterGroups: []
+    pivot: {x: 0.5, y: 0}
+    boneReadOnly: 0
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0.5, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: vesta_umar_fata
+    spriteName: vesta_umar_fata
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 586b0340000000000000000000000000
+    layerID: 70301316
+    mosaicPosition: {x: 2753, y: 508}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: camasa_brat_fata_sus
+    spriteName: camasa_brat_fata_sus
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 018453b1000000000000000000000000
+    layerID: 456476687
+    mosaicPosition: {x: 1465, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_brat_fata_sus
+    spriteName: corp_brat_fata_sus
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 65480c44000000000000000000000000
+    layerID: 1153467477
+    mosaicPosition: {x: 846, y: 1572}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_brat_fata_antebrat
+    spriteName: corp_brat_fata_antebrat
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 35847901000000000000000000000000
+    layerID: 278349906
+    mosaicPosition: {x: 3890, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_brat_fata_mana
+    spriteName: corp_brat_fata_mana
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 1ac97f72000000000000000000000000
+    layerID: 670538912
+    mosaicPosition: {x: 2165, y: 872}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_cap
+    spriteName: corp_cap
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 0794c9c0000000000000000000000000
+    layerID: 211569007
+    mosaicPosition: {x: 2362, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: curele_trunchi
+    spriteName: curele_trunchi
+    isGroup: 0
+    parentIndex: -1
+    spriteID: c920ad95000000000000000000000000
+    layerID: 1507459739
+    mosaicPosition: {x: 2196, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: vesta_trunchi
+    spriteName: vesta_trunchi
+    isGroup: 0
+    parentIndex: -1
+    spriteID: a01653d1000000000000000000000000
+    layerID: 490037513
+    mosaicPosition: {x: 1567, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: camasa_trunchi
+    spriteName: camasa_trunchi
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 2b448786000000000000000000000000
+    layerID: 1752712369
+    mosaicPosition: {x: 875, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_trunchi
+    spriteName: corp_trunchi
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 52791fe0000000000000000000000000
+    layerID: 250713892
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_gat
+    spriteName: corp_gat
+    isGroup: 0
+    parentIndex: -1
+    spriteID: ba528fc0000000000000000000000000
+    layerID: 217589162
+    mosaicPosition: {x: 3181, y: 1831}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: vesta_pulpana_fata
+    spriteName: vesta_pulpana_fata
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 0e7c83a6000000000000000000000000
+    layerID: 1782106079
+    mosaicPosition: {x: 4, y: 872}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: vesta_pulpana_spate
+    spriteName: vesta_pulpana_spate
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 06221241000000000000000000000000
+    layerID: 337715807
+    mosaicPosition: {x: 458, y: 872}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: camasa_poala
+    spriteName: camasa_poala
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 1a39bf80000000000000000000000000
+    layerID: 150705056
+    mosaicPosition: {x: 2196, y: 508}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: cizme_gamba_fata
+    spriteName: cizme_gamba_fata
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 2f3cff21000000000000000000000000
+    layerID: 318751729
+    mosaicPosition: {x: 2090, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: cizme_cizma_fata
+    spriteName: cizme_cizma_fata
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 9498af02000000000000000000000000
+    layerID: 553290056
+    mosaicPosition: {x: 1819, y: 872}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: pantaloni_gamba_fata
+    spriteName: pantaloni_gamba_fata
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 7b981950000000000000000000000000
+    layerID: 93424054
+    mosaicPosition: {x: 1150, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: pantaloni_coapsa_fata
+    spriteName: pantaloni_coapsa_fata
+    isGroup: 0
+    parentIndex: -1
+    spriteID: cf1358e6000000000000000000000000
+    layerID: 1854222843
+    mosaicPosition: {x: 846, y: 872}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_gamba_fata
+    spriteName: corp_gamba_fata
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 3247ccb3000000000000000000000000
+    layerID: 1003254818
+    mosaicPosition: {x: 2709, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_cizma_fata
+    spriteName: corp_cizma_fata
+    isGroup: 0
+    parentIndex: -1
+    spriteID: c9e39c90000000000000000000000000
+    layerID: 164183707
+    mosaicPosition: {x: 1995, y: 872}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_coapsa_fata
+    spriteName: corp_coapsa_fata
+    isGroup: 0
+    parentIndex: -1
+    spriteID: c5b39d91000000000000000000000000
+    layerID: 433666907
+    mosaicPosition: {x: 3275, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: cizme_gamba_spate
+    spriteName: cizme_gamba_spate
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 598ef084000000000000000000000000
+    layerID: 1209002132
+    mosaicPosition: {x: 3181, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: cizme_cizma_spate
+    spriteName: cizme_cizma_spate
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 7f6e08a7000000000000000000000000
+    layerID: 2055268086
+    mosaicPosition: {x: 2362, y: 1773}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: pantaloni_gamba_spate
+    spriteName: pantaloni_gamba_spate
+    isGroup: 0
+    parentIndex: -1
+    spriteID: ee250202000000000000000000000000
+    layerID: 538989293
+    mosaicPosition: {x: 2952, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: pantaloni_coapsa_spate
+    spriteName: pantaloni_coapsa_spate
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 97b76282000000000000000000000000
+    layerID: 673610616
+    mosaicPosition: {x: 3598, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_gamba_spate
+    spriteName: corp_gamba_spate
+    isGroup: 0
+    parentIndex: -1
+    spriteID: e485c775000000000000000000000000
+    layerID: 1467766861
+    mosaicPosition: {x: 3697, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_cizma_spate
+    spriteName: corp_cizma_spate
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 03653f56000000000000000000000000
+    layerID: 1710446127
+    mosaicPosition: {x: 1506, y: 872}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_coapsa_spate
+    spriteName: corp_coapsa_spate
+    isGroup: 0
+    parentIndex: -1
+    spriteID: b94870e7000000000000000000000000
+    layerID: 2114421914
+    mosaicPosition: {x: 2886, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: camasa_brat_spate_sus
+    spriteName: camasa_brat_spate_sus
+    isGroup: 0
+    parentIndex: -1
+    spriteID: e8a93386000000000000000000000000
+    layerID: 1748212365
+    mosaicPosition: {x: 1150, y: 872}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_brat_spate_sus
+    spriteName: corp_brat_spate_sus
+    isGroup: 0
+    parentIndex: -1
+    spriteID: ca7d2d36000000000000000000000000
+    layerID: 1674762155
+    mosaicPosition: {x: 1764, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_brat_spate_antebrat
+    spriteName: corp_brat_spate_antebrat
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 31b5fc04000000000000000000000000
+    layerID: 1087331090
+    mosaicPosition: {x: 3425, y: 1382}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: corp_brat_spate_mana
+    spriteName: corp_brat_spate_mana
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 9e1555d7000000000000000000000000
+    layerID: 2102743528
+    mosaicPosition: {x: 3890, y: 1782}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []
