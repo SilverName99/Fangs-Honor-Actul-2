@@ -22,14 +22,20 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
   "drop": [[[x, y], ...]],                       # optional: pixels here belong to no piece
   "split_by_gap": [{"left": "leg_near", "right": "leg_far", "from_y": 1345, "x_range": [680, 980], "start_x": 825}],
   "fills": [{"grow": "neck", "under": "head", "center": [x, y], "radius": 70, "stop_below_center": false},
-            {"grow": "torso", "under": "sword", "polygon": [[x, y], ...]}],   # a polygon instead of a circle
+            {"grow": "torso", "under": "sword", "polygon": [[x, y], ...]},    # a polygon instead of a circle
+            {"grow": "leg_far", "under": ["leg_near", "coat"], "polygon": [...],  # under several pieces, and the
+             "copy_from": {"piece": "leg_near", "from": "thigh_near", "to": "thigh_far", "shade": 0.9, "feather": 10}}],
+             # hidden part copied from another piece's pixels, moved from one bone onto another, colour-matched
   "blends": [{"center": [x, y], "radius": 150, "bone": "pelvis", "max": 0.7}],    # used by rig_mesh.py
   "draw_order": ["arm_far", "leg_far", ..., "arm_near"],      # bottom to top; every piece once
   "mesh_cell": 24,
-  "crumb_alpha": 8
+  "crumb_alpha": 8,
+  "alpha_clean": [12, 249]                       # optional: drop a faint haze, make a nearly opaque figure opaque
 }
 A piece has either "bone" (rigid) or "chain" + "radii" (soft: one bone per segment, a bending band of
-half-width radii[i] around each joint after the first bone).
+half-width radii[i] around each joint after the first bone). "planes": [{"at": [x, y], "axis": [dx, dy]}, ...] (one
+per joint) sets where and across which direction each band lies, e.g. a coat panel hanging from the belt that follows
+its thigh more the lower it is: {"at": [x, belt_y + r], "axis": [0, 1]}.
 """
 import json
 import os
@@ -46,7 +52,12 @@ os.makedirs(out_dir, exist_ok=True)
 
 
 def load(rel):
-    return np.array(Image.open(os.path.join(base, rel)).convert("RGBA"))
+    a = np.array(Image.open(os.path.join(base, rel)).convert("RGBA"))
+    if "alpha_clean" in spec:  # [low, high]: haze at or below low goes, near-opaque at or above high becomes opaque
+        low, high = spec["alpha_clean"]
+        a[a[..., 3] <= low] = 0
+        a[a[..., 3] >= high, 3] = 255
+    return a
 
 
 img = load(spec["image"])
@@ -167,16 +178,59 @@ for p in spec["pieces"]:
         m = poly(p["polygons"]) & covered & (src[..., 3] > 8) & visible
         pieces[p["name"]][m] = src[m]
 
-# 4. Fills: a piece grows under the opaque part of a neighbour, near their joint.
+def bone_map(src_bone, dst_bone):
+    """2x3 similarity transform taking src_bone's head and tail onto dst_bone's."""
+    sh, dh = np.array(spec["bones"][src_bone]["head"], float), np.array(spec["bones"][dst_bone]["head"], float)
+    st, dt = np.array(spec["bones"][src_bone]["tail"], float), np.array(spec["bones"][dst_bone]["tail"], float)
+    vs, vd = st - sh, dt - dh
+    s = np.linalg.norm(vd) / np.linalg.norm(vs)
+    a = np.arctan2(vd[1], vd[0]) - np.arctan2(vs[1], vs[0])
+    R = s * np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+    return np.hstack([R, (dh - R @ sh)[:, None]])
+
+
+def copy_fill(piece, region, cf):
+    """Fill `region` of `piece` with another piece's pixels moved from one bone onto another (e.g. the visible front
+    thigh onto the hidden back thigh), colour-matched to the piece and feathered into it; inpaint underneath."""
+    known = piece[..., 3] > 8
+    base = piece.copy()
+    n = grow_into(base, region)
+    src = pieces[cf["piece"]].astype(np.float32)
+    M = bone_map(cf["from"], cf["to"])
+    moved = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    have = (moved[..., 3] > 200) & region & ~known
+    # colour match: the piece's own visible pixels where the moved copy also lies (or all of them, if none)
+    both = known & (moved[..., 3] > 200)
+    ref = piece[both][:, :3] if both.sum() > 200 else piece[known][:, :3]
+    cmp_ = moved[both][:, :3] if both.sum() > 200 else moved[moved[..., 3] > 200][:, :3]
+    gain = ref.reshape(-1, 3).mean(0) / np.maximum(cmp_.reshape(-1, 3).mean(0), 1)
+    copy = np.clip(moved[..., :3] * gain * cf.get("shade", 1.0), 0, 255)
+    dist = cv2.distanceTransform((~known).astype(np.uint8), cv2.DIST_L2, 5)
+    w = np.clip(dist / cf.get("feather", 8), 0, 1)[..., None]
+    out = base.astype(np.float32)
+    out[..., :3] = np.where(have[..., None], base[..., :3] * (1 - w) + copy * w, base[..., :3])
+    piece[:] = out.astype(np.uint8)
+    return n, int(have.sum())
+
+
+# 4. Fills: a piece grows under the opaque part of neighbours ("under": one name or a list), near their joint.
 for f in spec.get("fills", []):
-    g, u = f["grow"], f["under"]
-    if g in pieces and u in pieces:
+    g = f["grow"]
+    unders = [u for u in ([f["under"]] if isinstance(f["under"], str) else f["under"]) if u in pieces]
+    if g in pieces and unders:
         area = poly([f["polygon"]]) if "polygon" in f else circle(f["center"], f["radius"])
-        region = (pieces[u][..., 3] > 250) & area
+        region = np.zeros((H, W), bool)
+        for u in unders:
+            region |= pieces[u][..., 3] > 250
+        region &= area
         if f.get("stop_below_center"):
             region[int(f["center"][1]):, :] = False
-        n = grow_into(pieces[g], region)
-        print(f"fill: {g} under {u} +{n} px")
+        if "copy_from" in f:
+            n, copied = copy_fill(pieces[g], region, f["copy_from"])
+            print(f"fill: {g} under {'+'.join(unders)} +{n} px ({copied} copied from {f['copy_from']['piece']})")
+        else:
+            n = grow_into(pieces[g], region)
+            print(f"fill: {g} under {'+'.join(unders)} +{n} px")
 
 # 5. Check the rest pose against the drawing, then save in draw order.
 order = spec["draw_order"]
@@ -205,7 +259,7 @@ for name in order:
     Image.fromarray(pi[top:bottom, left:right]).save(os.path.join(out_dir, name + ".png"))
     p = by_name[name]
     chain = p.get("chain", [p.get("bone")])
-    meta["pieces"].append({"name": name, "chain": chain, "radii": p.get("radii", []),
+    meta["pieces"].append({"name": name, "chain": chain, "radii": p.get("radii", []), "planes": p.get("planes"),
                            "top": top, "left": left, "bottom": bottom, "right": right})
 json.dump(meta, open(os.path.join(out_dir, "pieces.json"), "w", encoding="utf-8"), indent=1)
 print(len(meta["pieces"]), "pieces written to", out_dir)

@@ -1,0 +1,28 @@
+# Vale merge (desenul de mers, fără arme). Desenul e poza de contact: piciorul din față pune călcâiul,
+# cel din spate împinge. Construit cu:
+#   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.WalkContact --args '["Surse/Vale/vale_mers_walk.txt"]'
+psb=Assets/Art/Personaje/Vale/Vale_Mers.psb
+rig=_teste/vale_mers/vale_mers.rig.txt
+clip=Assets/Art/Personaje/Vale/Vale_Mers.anim
+ppu=230
+facing=right
+seconds=2
+keys=48
+root=bazin
+
+# tălpile: călcâi, ballul piciorului, vârf (pe desen); întâi piciorul din față, apoi cel din spate
+leg=coapsa_fata,gamba_fata,laba_fata,690:1521 780:1470 848:1404
+leg=coapsa_spate,gamba_spate,laba_spate,200:1470 300:1498 350:1480
+lift=45
+rise=14
+
+# brațele își schimbă locurile la fiecare pas (cel apropiat e desenat în spate, cel îndepărtat în față)
+swing=brat_sus_fata,brat_sus_spate
+swing=antebrat_fata,antebrat_spate,0.04
+swing=mana_fata,mana_spate,0.08
+
+# trunchiul și capul, la fiecare pas
+wobble2=trunchi,0.8,0.1
+wobble2=cap,-0.8,0.15
+
+speed_out=_teste/vale_mers/viteza.txt

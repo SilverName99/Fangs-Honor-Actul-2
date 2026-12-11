@@ -360,7 +360,232 @@ public static class AnimBuilder
         }
     }
 
+    // Periodic Catmull-Rom through (u, value) keys on [0, 1).
+    static float Periodic(List<(float u, float v)> keys, float u)
+    {
+        int n = keys.Count;
+        u = ((u % 1f) + 1f) % 1f;
+        int i = keys.FindLastIndex(k => k.u <= u);
+        if (i < 0) i = n - 1;
+        var k0 = keys[(i - 1 + n) % n]; var k1 = keys[i]; var k2 = keys[(i + 1) % n]; var k3 = keys[(i + 2) % n];
+        float u1 = k1.u, u2 = k2.u <= u1 ? k2.u + 1 : k2.u;
+        float uu = u < u1 ? u + 1 : u;
+        float t = (uu - u1) / (u2 - u1);
+        float t2 = t * t, t3 = t2 * t;
+        return 0.5f * (2 * k1.v + (-k0.v + k2.v) * t + (2 * k0.v - 5 * k1.v + 4 * k2.v - k3.v) * t2 + (-k0.v + 3 * k1.v - 3 * k2.v + k3.v) * t3);
+    }
+
+    /// <summary>Walk loop from a drawing of the contact pose: the front foot lands on its heel, the back one pushes off.
+    /// Each ankle follows a path (on the ground going back at a steady speed, so the planted foot does not slide;
+    /// then lifted and brought forward), the knees come from two-bone IK (bending forward), the feet roll from heel to
+    /// toe, limbs drawn at opposite extremes (the arms) trade places every half cycle, and the body rises at mid-stance.
+    /// At the start of the loop the pose is the drawing; half way, the same with the legs and arms swapped.
+    /// Spec (walk_contact.txt):
+    ///   psb= rig= clip= ppu= facing=right seconds=2 keys=48 root=<pelvis bone>
+    ///   leg=<thigh>,<shin>,<foot>,<heel x:y> <ball x:y> <toe x:y>    the front (landing) leg first, then the back one
+    ///   lift=<px the swinging foot rises>   rise=<most px the body rises at mid-stance>
+    ///   swing=<near bone>,<far bone>[,<lag 0..1>]    e.g. the arms: the near one drawn back, the far one forward
+    ///   wobble2=<bone>,<degrees>,<phase>              twice per loop (once per step)
+    ///   speed_out=<file>
+    /// </summary>
+    public static string WalkContact(string specPath)
+    {
+        var spec = new Spec(specPath);
+        float T = spec.F("seconds", 2f), ppu = spec.F("ppu", 100f), sign = spec.S("facing", "right") == "left" ? -1 : 1;
+        int keys = (int)spec.F("keys", 48);
+        float lift = spec.F("lift", 50) / ppu, riseMax = spec.F("rise", 20) / ppu;
+        const float stance = 0.5f;
+        float H = 0;
+        var heads = new Dictionary<string, Vector2>();
+        foreach (var line in File.ReadAllLines(spec.S("rig")))
+        {
+            var f = line.Split(',');
+            if (f[0] == "C") H = float.Parse(f[2], CI);
+            if (f[0] == "B") heads[f[1]] = new Vector2(float.Parse(f[3], CI), float.Parse(f[4], CI));
+        }
+        var inst = (GameObject)UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(spec.S("psb")));
+        try
+        {
+            inst.transform.position = Vector3.zero;
+            var find = BoneFinder(inst);
+            string PathOf(Transform t) => AnimationUtility.CalculateTransformPath(t, inst.transform);
+            var root = find(spec.S("root"));
+            Vector3 anchor = root.position - new Vector3(heads[spec.S("root")].x / ppu, (H - heads[spec.S("root")].y) / ppu, 0);
+            Vector3 World(string xy) { var p = xy.Split(':'); return anchor + new Vector3(float.Parse(p[0], CI) / ppu, (H - float.Parse(p[1], CI)) / ppu, 0); }
+            float SoleAngle(Vector3 heel, Vector3 ball) => Mathf.Atan2(ball.y - heel.y, sign * (ball.x - heel.x)) * Mathf.Rad2Deg;  // + = toe up
+
+            var legs = spec.All("leg").Select(l => l.Split(',')).Select(f =>
+            {
+                var pts = f[3].Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(World).ToArray();
+                Transform thigh = find(f[0].Trim()), shin = find(f[1].Trim()), foot = find(f[2].Trim());
+                var offsets = pts.Select(p => p - foot.position).ToArray();  // heel, ball, toe from the ankle, at rest
+                return (thigh, shin, foot, offsets, ankle: foot.position, footZ: foot.eulerAngles.z,
+                        sole: SoleAngle(pts[0], pts[1]), ground: pts.Min(p => p.y),
+                        l1: (shin.position - thigh.position).magnitude, l2: (foot.position - shin.position).magnitude);
+            }).ToList();
+            if (legs.Count != 2) throw new Exception("walk needs two leg= lines: the front (landing) leg, then the back one");
+            // How far each foot lands in front of its hip and pushes off behind it, as drawn (front leg, back leg); the
+            // hips are not at the same place in three-quarter view, so each leg measures from its own hip.
+            float frontReach = sign * (legs[0].ankle.x - legs[0].thigh.position.x);
+            float backReach = sign * (legs[1].thigh.position.x - legs[1].ankle.x);
+            float stride = frontReach + backReach;
+            float Front(int i) => legs[i].thigh.position.x + sign * frontReach;
+            float Back(int i) => legs[i].thigh.position.x - sign * backReach;
+
+            // Sole angle over a leg's cycle: heel strike (as drawn on the front foot), flat, push-off (as drawn on the
+            // back foot), toe-off, swing.
+            float s0 = legs[0].sole, s1 = legs[1].sole;
+            var roll = new List<(float u, float v)> { (0f, s0), (0.09f, s0 * 0.3f), (0.17f, 0f), (0.38f, 0f), (0.5f, s1),
+                                                      (0.6f, s1 - 15f), (0.76f, -6f), (0.9f, s0 * 0.6f) };
+            float Sole(float u) => Periodic(roll, u);
+            // Ankle height that puts the lowest of heel, ball and toe on the leg's ground line, for a sole angle.
+            float AnkleY(int i, float s)
+            {
+                var q = Quaternion.Euler(0, 0, sign * (s - legs[i].sole));
+                return legs[i].ground - legs[i].offsets.Min(o => (q * o).y);
+            }
+            Vector2 AnkleTarget(int i, float u)
+            {
+                if (u < stance)
+                {
+                    float t = u / stance;
+                    return new Vector2(Mathf.Lerp(Front(i), Back(i), t), AnkleY(i, Sole(u)));
+                }
+                float w = (u - stance) / (1f - stance), e = w * w * (3 - 2 * w);
+                float y0 = AnkleY(i, Sole(stance)), y1 = AnkleY(i, Sole(0f));
+                return new Vector2(Mathf.Lerp(Back(i), Front(i), e), Mathf.Lerp(y0, y1, w) + lift * Mathf.Sin(Mathf.PI * w));
+            }
+
+            // Body height at each moment: as high as the legs allow (nearly straight at most), never more than rise.
+            Vector3 basePos = root.localPosition;
+            var hips = legs.Select(l => (Vector2)l.thigh.position).ToArray();
+            float Height(float phi)
+            {
+                float h = riseMax;
+                for (int i = 0; i < 2; i++)
+                {
+                    float u = (phi + i * 0.5f) % 1f;
+                    if (u > stance - 0.08f) continue;  // a foot pushing off or in the air does not hold the body up
+                    var a = AnkleTarget(i, u);
+                    float L = 0.995f * (legs[i].l1 + legs[i].l2), dx = a.x - hips[i].x;
+                    h = Mathf.Min(h, Mathf.Sqrt(Mathf.Max(L * L - dx * dx, 0)) - (hips[i].y - a.y));
+                }
+                return h;
+            }
+            // the same for both steps (else the walk limps): the lower of each moment and the one half a loop later
+            var heights = Enumerable.Range(0, keys).Select(k => Mathf.Min(Height((float)k / keys), Height((float)k / keys + 0.5f))).ToArray();
+            // The body's path: low at each landing, high at mid-stance (c + a * wave), as high as the legs allow.
+            var wave = Enumerable.Range(0, keys).Select(k => 0.5f - 0.5f * Mathf.Cos(4 * Mathf.PI * k / keys)).ToArray();
+            float bestA = 0, bestC = heights.Min(), bestMean = float.MinValue;
+            for (float a = 0; a <= riseMax + 1e-5f; a += 0.5f / ppu)
+            {
+                float c = Enumerable.Range(0, keys).Min(k => heights[k] - a * wave[k]);
+                if (c + a / 2 > bestMean) { bestMean = c + a / 2; bestA = a; bestC = c; }
+            }
+            var smooth = wave.Select(w => bestC + bestA * w).ToArray();
+            float rise = bestA;
+
+            var swings = spec.All("swing").Select(s => s.Split(',')).Select(f => (near: find(f[0].Trim()), far: find(f[1].Trim()),
+                                                                                lag: f.Length > 2 ? float.Parse(f[2], CI) : 0f)).ToList();
+            var wobbles = spec.All("wobble2").Select(w => w.Split(','))
+                              .Select(f => (t: find(f[0].Trim()), amp: sign * float.Parse(f[1], CI), phase: float.Parse(f[2], CI))).ToList();
+            var rotated = legs.SelectMany(l => new[] { l.thigh, l.shin, l.foot })
+                              .Concat(swings.SelectMany(s => new[] { s.near, s.far })).Concat(wobbles.Select(w => w.t)).Distinct().ToList();
+            var baseRot = rotated.ToDictionary(t => t, t => t.localEulerAngles);
+            var curves = rotated.ToDictionary(t => t, t => new AnimationCurve());
+            var posY = new AnimationCurve();
+            var slide = new List<(int leg, float time, float x)>();
+            float maxReach = 0;
+            for (int k = 0; k <= keys; k++)
+            {
+                float phi = (float)k / keys, time = phi * T;
+                foreach (var t in rotated) t.localEulerAngles = baseRot[t];
+                root.localPosition = basePos + new Vector3(0, smooth[k % keys], 0);
+                posY.AddKey(time, root.localPosition.y);
+                foreach (var s in swings)
+                {
+                    float half = Mathf.DeltaAngle(baseRot[s.far].z, baseRot[s.near].z) / 2f;
+                    float c = Mathf.Cos(2 * Mathf.PI * (phi - s.lag)) - 1f;
+                    s.near.localEulerAngles = baseRot[s.near] + new Vector3(0, 0, half * c);
+                    s.far.localEulerAngles = baseRot[s.far] - new Vector3(0, 0, half * c);
+                }
+                foreach (var w in wobbles)
+                    w.t.localEulerAngles = baseRot[w.t] + new Vector3(0, 0, w.amp * Mathf.Sin(4 * Mathf.PI * (phi - w.phase)));
+                for (int i = 0; i < 2; i++)
+                {
+                    var g = legs[i];
+                    float u = (phi + i * 0.5f) % 1f;
+                    Vector2 target = AnkleTarget(i, u), hip = g.thigh.position;
+                    float reach = (target - hip).magnitude;
+                    maxReach = Mathf.Max(maxReach, reach / (g.l1 + g.l2));
+                    float d = Mathf.Clamp(reach, Mathf.Abs(g.l1 - g.l2) + 1e-4f, g.l1 + g.l2 - 1e-4f);
+                    float a = Mathf.Acos(Mathf.Clamp((g.l1 * g.l1 + d * d - g.l2 * g.l2) / (2 * g.l1 * d), -1f, 1f)) * Mathf.Rad2Deg;
+                    Vector2 knee = hip + (Vector2)(Quaternion.Euler(0, 0, sign * a) * (target - hip).normalized) * g.l1;  // knees bend forward
+                    g.thigh.RotateAround(g.thigh.position, Vector3.forward, Vector2.SignedAngle((Vector2)g.shin.position - hip, knee - hip));
+                    g.shin.RotateAround(g.shin.position, Vector3.forward,
+                                        Vector2.SignedAngle((Vector2)(g.foot.position - g.shin.position), target - (Vector2)g.shin.position));
+                    // the foot: world angle = rest + change of sole angle
+                    g.foot.RotateAround(g.foot.position, Vector3.forward, Mathf.DeltaAngle(g.foot.eulerAngles.z, g.footZ + sign * (Sole(u) - g.sole)));
+                    if (u > 0.2f && u < 0.36f)  // flat on the ground: the ball must not move once the body's walk is added
+                        slide.Add((i, time, (g.foot.position + Quaternion.Euler(0, 0, g.foot.eulerAngles.z - g.footZ) * g.offsets[1]).x));
+                }
+                foreach (var t in rotated)
+                    curves[t].AddKey(time, baseRot[t].z + Mathf.DeltaAngle(baseRot[t].z, t.localEulerAngles.z));
+            }
+
+            var clip = new AnimationClip { frameRate = 30 };
+            foreach (var t in rotated) SetRotation(clip, PathOf(t), t, curves[t], T);
+            Smooth(posY);
+            string rp = PathOf(root);
+            clip.SetCurve(rp, typeof(Transform), "m_LocalPosition.x", AnimationCurve.Constant(0, T, basePos.x));
+            clip.SetCurve(rp, typeof(Transform), "m_LocalPosition.y", posY);
+            clip.SetCurve(rp, typeof(Transform), "m_LocalPosition.z", AnimationCurve.Constant(0, T, basePos.z));
+            SaveLooping(clip, spec.S("clip"));
+
+            float speed = stride / (stance * T);  // the planted ankle goes back one stride while its foot is down
+            var speedOut = spec.S("speed_out", "");
+            if (speedOut != "") File.WriteAllText(speedOut, speed.ToString("0.000", CI));
+            float slip = 0;
+            foreach (var grp in slide.GroupBy(s => s.leg))
+            {
+                var xs = grp.Select(s => s.x + sign * speed * s.time).ToList();  // where the ball is on the ground
+                slip = Mathf.Max(slip, xs.Max() - xs.Min());
+            }
+            return $"walk clip {spec.S("clip")}: {T}s, stride {stride * ppu:0} px, speed {speed:0.00} units/s, body rises {rise * ppu:0.0} px, " +
+                   $"longest reach {maxReach * 100:0}% of the leg, planted ball slides {slip * ppu:0.0} px; heel strike {s0:0}°, push-off {s1:0}°";
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(inst);
+        }
+    }
+
+    /// <summary>A clip of one drawing, for a character made of several (RigBuilder.Combined): the same curves under
+    /// the child's name, and the child shown while the others are hidden.</summary>
+    public static string ForChild(string srcClipPath, string dstClipPath, string child, string[] allChildren)
+    {
+        var src = AssetDatabase.LoadAssetAtPath<AnimationClip>(srcClipPath);
+        var dst = new AnimationClip { frameRate = src.frameRate };
+        int n = 0;
+        foreach (var b in AnimationUtility.GetCurveBindings(src))
+        {
+            var nb = b;
+            nb.path = string.IsNullOrEmpty(b.path) ? child : child + "/" + b.path;
+            AnimationUtility.SetEditorCurve(dst, nb, AnimationUtility.GetEditorCurve(src, b));
+            n++;
+        }
+        foreach (var name in allChildren)
+            AnimationUtility.SetEditorCurve(dst, EditorCurveBinding.FloatCurve(name, typeof(GameObject), "m_IsActive"),
+                                            AnimationCurve.Constant(0, src.length, name == child ? 1 : 0));
+        SaveLooping(dst, dstClipPath);
+        return $"{dstClipPath}: {n} curves of {Path.GetFileName(srcClipPath)} under {child}, shows {child}, hides {string.Join(", ", allChildren.Where(c => c != child))}";
+    }
+
+    static bool SwitchesDrawings(AnimationClip clip) =>
+        clip != null && AnimationUtility.GetCurveBindings(clip).Any(b => b.propertyName == "m_IsActive");
+
     /// <summary>Animator with "Stat" (default) and "Mers", switched by a float parameter (walking speed).
+    /// Between clips that switch drawings (ForChild), the change is instant: two drawings cannot be blended.
     /// With an empty walk clip path, only "Stat".</summary>
     public static string Controller(string controllerPath, string idleClipPath, string walkClipPath, string parameter)
     {
@@ -381,15 +606,17 @@ public static class AnimBuilder
             controller.AddParameter(parameter, AnimatorControllerParameterType.Float);
         var mers = sm.AddState("Mers");
         mers.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(walkClipPath);
+        bool swap = SwitchesDrawings(stat.motion as AnimationClip) || SwitchesDrawings(mers.motion as AnimationClip);
         var toWalk = stat.AddTransition(mers);
-        toWalk.hasExitTime = false; toWalk.duration = 0.2f;
+        toWalk.hasExitTime = false; toWalk.duration = swap ? 0f : 0.2f;
         toWalk.AddCondition(AnimatorConditionMode.Greater, 0.1f, parameter);
         var toIdle = mers.AddTransition(stat);
-        toIdle.hasExitTime = false; toIdle.duration = 0.25f;
+        toIdle.hasExitTime = false; toIdle.duration = swap ? 0f : 0.25f;
         toIdle.AddCondition(AnimatorConditionMode.Less, 0.1f, parameter);
         EditorUtility.SetDirty(controller);
         AssetDatabase.SaveAssets();
-        return $"{controllerPath}: Stat ({stat.motion?.name ?? "no clip"}) <-> Mers ({mers.motion?.name ?? "no clip"}) on {parameter}";
+        return $"{controllerPath}: Stat ({stat.motion?.name ?? "no clip"}) <-> Mers ({mers.motion?.name ?? "no clip"}) on {parameter}" +
+               (swap ? ", instant (different drawings)" : "");
     }
 
     static (object manager, System.Reflection.MethodInfo update) Deformer()

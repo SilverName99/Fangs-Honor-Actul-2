@@ -6,6 +6,7 @@
 // Weapons (images from Tools/rig/weapon_prep.py) and the character's prefab variant:
 //   ... --entry RigBuilder.Weapon --args '["Assets/.../Sabie.png", "path/Sabie.json", 175]'
 //   ... --entry RigBuilder.Variant --args '["Assets/.../X.psb", "Assets/.../X.prefab", "Assets/.../X.controller"]'
+//   ... --entry RigBuilder.Combined --args '["Assets/.../Vale.prefab", "Assets/.../Vale.controller", ["Lupta|Assets/.../Vale_Lupta.prefab|bazin", "Mers|Assets/.../Vale_Mers.psb|bazin"]]'
 //   ... --entry RigBuilder.WeaponSlot --args '["Assets/.../X.prefab", "path/X.rig.txt", "mana", "sabie", 131.6, 340.8, 24.6, 175, ["Sabia de fier|Assets/.../Sabie_Fier.png", "Sabia tatălui|Assets/.../Sabia_Tatalui.png"], "ArmaInMana"]'
 using System.Collections.Generic;
 using System.Globalization;
@@ -297,6 +298,41 @@ public static class RigBuilder
                    $"(layer {psbLayer} off), weapons {string.Join(", ", list.Select(w => w.name))}, {comp}";
         }
         finally { PrefabUtility.UnloadPrefabContents(root); }
+    }
+
+    /// <summary>One character made of several drawings (each its own rig, e.g. walking and fighting): a root with the
+    /// Animator and a Sorting Group, one child per drawing ("Name|Assets/.../X.prefab or .psb|pelvis bone"), each
+    /// placed with its pelvis over the root and its feet on the root's y = 0. The children's own Animators are turned
+    /// off; only the first child is active (the Animator's clips switch them, see AnimBuilder.ForChild).</summary>
+    public static string Combined(string prefabPath, string controllerPath, string[] children)
+    {
+        var controller = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(controllerPath)
+                         ?? UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+        var root = new GameObject(Path.GetFileNameWithoutExtension(prefabPath));
+        var log = new StringBuilder();
+        try
+        {
+            root.AddComponent<Animator>().runtimeAnimatorController = controller;
+            root.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            for (int i = 0; i < children.Length; i++)
+            {
+                var f = children[i].Split('|');
+                var child = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(f[1]));
+                child.name = f[0];
+                child.transform.SetParent(root.transform, false);
+                foreach (var a in child.GetComponentsInChildren<Animator>(true)) a.enabled = false;
+                var all = child.GetComponentsInChildren<Transform>(true).Where(t => !t.GetComponent<Renderer>()).ToArray();
+                var pelvis = all.FirstOrDefault(t => t.name == f[2]) ?? all.First(t => t.name == f[2] + "_1");
+                var b = child.GetComponentsInChildren<Renderer>().Where(r => r.enabled && r.gameObject.activeInHierarchy)
+                             .Select(r => r.bounds).Aggregate((x, y) => { x.Encapsulate(y); return x; });
+                child.transform.localPosition = new Vector3(-pelvis.position.x, -b.min.y, 0);
+                child.SetActive(i == 0);
+                log.Append($"{f[0]}: {b.size.y:0.00} units tall; ");
+            }
+            PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+        }
+        finally { Object.DestroyImmediate(root); }
+        return $"{prefabPath}: {log}Animator {Path.GetFileName(controllerPath)}";
     }
 
     /// <summary>Lists the generated prefab: pieces and the bone tree.</summary>

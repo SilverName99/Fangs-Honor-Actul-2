@@ -9,8 +9,14 @@ Instalare: `pip install -r Tools/rig/requirements.txt` (numpy, Pillow, OpenCV).
 1. `rig_grid.py desen.png grila.jpg [pas]` pune o grilă cu coordonate peste desen, ca să alegi oasele și contururile.
 2. Scrii specificația desenului, `X.rig.json`: oasele, bucățile (rigide pe un os sau moi pe un lanț de oase), umplerile pentru părțile ascunse și ordinea de desenare. Formatul e descris la începutul lui `rig_cut.py`.
 3. `rig_cut.py X.rig.json bucati/` taie desenul. Fiecare pixel vizibil ajunge într-o singură bucată. Unealta umple ce rămâne ascuns sub alte bucăți și verifică dacă bucățile puse la loc refac desenul.
+   - O bucată se completează doar sub bucăți desenate deasupra ei. Altfel, completarea ar acoperi desenul.
+   - O parte mare ascunsă, cum e coapsa din spate, se poate completa cu pixelii altei bucăți (`copy_from`): pânza coapsei din față, mutată de pe osul ei pe cel din spate, cu culoarea potrivită și margini line.
+   - `alpha_clean` scoate ceața aproape invizibilă din jurul unui desen și face opac un desen aproape opac.
+   - `planes` pune îmbinarea unei bucăți moi pe o direcție aleasă. De exemplu, o pulpană care atârnă de centură urmează coapsa cu atât mai mult cu cât e mai jos.
 4. `rig_pose.py bucati/ poza.png 0.5 os=grade ...` face o previzualizare rapidă, rigidă, pe magenta, ca să se vadă găurile.
 5. `rig_mesh.py bucati/ X.rig.txt` face rețelele și greutățile pentru îndoirea moale. Scrie un singur fișier text pentru Unity, cu pânza, oasele, bucățile și rețelele.
+   - La genunchi, gleznă și cot, îmbinarea e tăiată pe bisectoarea dintre cele două oase, ca laba să nu ia din gambă.
+   - `blends` cu `pieces` țin o bucată legată doar parțial de un os.
 6. `rig_psb.py bucati/ X.psb` scrie PSB-ul cu straturi și îl citește înapoi, ca verificare.
 
 `rig_overlay.py X.rig.json bucati/ contur.png [scară] [x0,y0,x1,y1]` desenează conturul fiecărei bucăți și oasele peste desen. Ce s-a completat sub alte bucăți apare hașurat. Cu el verifici și corectezi contururile.
@@ -34,11 +40,17 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Hierarchy`: lista prefab-ului generat.
   - `Weapon`: importă o armă pregătită cu `weapon_prep.py` (pivotul din `.json`, același PPU ca personajul).
   - `Variant`: varianta de prefab a personajului, cu Animator și Sorting Group.
-  - `WeaponSlot`: obiectul „Arma” de pe osul mâinii, desenat în locul stratului cu arma din PSB, plus componenta `ArmaInMana`.
+  - `WeaponSlot`: obiectul „Arma” de pe osul mâinii, desenat în locul stratului cu arma din PSB, plus componenta `ArmaInMana`, cu lista de arme.
+  - `Combined`: un personaj făcut din mai multe desene, de exemplu mers și luptă. Rădăcina are Animator-ul, iar fiecare desen e un copil cu bazinul deasupra rădăcinii și tălpile pe y = 0.
 - `AnimBuilder.cs`
   - `Idle` și `Walk`: animațiile de stat pe loc și de mers, din fișiere text. Formatul e la începutul fișierului.
   - `Idle` cu `root`, `bob` și `plant` face statul în luptă: corpul coboară și urcă, iar tălpile rămân pe loc.
-  - `Controller`: Animator-ul cu stările „Stat” și „Mers”.
+  - `WalkContact`: mersul pornit dintr-un desen în poza de contact (un călcâi pune, celălalt picior împinge). Formatul e la începutul metodei.
+    - Gleznele urmează un drum: pe sol merg înapoi cu viteză constantă, deci tălpile nu alunecă.
+    - Genunchii se calculează, labele se rulează de la călcâi la vârf, iar brațele își schimbă locurile la fiecare pas.
+    - Corpul urcă la mijlocul pasului cât îi permit picioarele.
+  - `ForChild`: clipul unui desen pentru un personaj `Combined`. Arată desenul acela și le ascunde pe celelalte.
+  - `Controller`: Animator-ul cu stările „Stat” și „Mers”. Între desene diferite trecerea e instantanee.
   - `Render`: cadre PNG ale unei animații, în edit mode, pe fundal magenta.
   - `CapturePlay`: cadre PNG din Play.
 

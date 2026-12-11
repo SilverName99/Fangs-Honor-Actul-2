@@ -2,7 +2,8 @@
 
 Rigid pieces (one bone) get a quad. Soft pieces (a chain of bones) get a grid mesh over their visible pixels
 and weights that pass smoothly from one bone to the next across a band around each joint. Optional "blends"
-pull vertices near a point towards a bone (e.g. the crotch towards the pelvis, so the cloth stretches).
+pull vertices near a point towards a bone (e.g. the crotch towards the pelvis, so the cloth stretches), optionally only
+in some pieces ("pieces": [...]), e.g. so a coat flap follows its thigh only part of the way.
 
 Usage: python rig_mesh.py <pieces_dir> <out.rig.txt>
 
@@ -34,15 +35,27 @@ def smooth(x):
     return x * x * (3 - 2 * x)
 
 
-def chain_weights(px, py, chain, radii):
-    """Weights (points x len(chain)) for canvas points (y down)."""
+def chain_weights(px, py, chain, radii, planes=None):
+    """Weights (points x len(chain)) for canvas points (y down). planes[i] (optional) = {"at", "axis"} for joint i+1."""
+    def unit(b):
+        v = np.array(bones[b]["tail"], np.float64) - np.array(bones[b]["head"], np.float64)
+        return v / np.linalg.norm(v), np.linalg.norm(v)
+
     ts = []
     for i in range(1, len(chain)):
         b = bones[chain[i]]
         hx, hy = b["head"]
-        tx, ty = b["tail"]
-        d = np.array([tx - hx, ty - hy], np.float64)
-        d /= np.linalg.norm(d)
+        d, _ = unit(chain[i])
+        # The joint's dividing line: across the bisector of the two bones when the joint ends the previous one
+        # (knee, ankle, elbow: a foot at right angles to the shin must not take part of the shin), else across the
+        # next bone (a hip or shoulder hanging off the pelvis or torso bone).
+        p, plen = unit(chain[i - 1])
+        ptail = np.array(bones[chain[i - 1]]["tail"], np.float64)
+        if np.linalg.norm(ptail - (hx, hy)) < 0.25 * plen and np.linalg.norm(p + d) > 0.2:
+            d = (p + d) / np.linalg.norm(p + d)
+        if planes and planes[i - 1]:
+            (hx, hy), d = planes[i - 1]["at"], np.array(planes[i - 1]["axis"], np.float64)
+            d /= np.linalg.norm(d)
         s = (px - hx) * d[0] + (py - hy) * d[1]
         r = radii[i - 1]
         ts.append(smooth((s + r) / (2 * r)))
@@ -57,9 +70,9 @@ def chain_weights(px, py, chain, radii):
     return w
 
 
-def apply_blends(px, py, chain, w):
+def apply_blends(px, py, chain, w, name):
     for bl in meta.get("blends", []):
-        if bl["bone"] not in chain:
+        if bl["bone"] not in chain or ("pieces" in bl and name not in bl["pieces"]):
             continue
         j = chain.index(bl["bone"])
         e = smooth(1.0 - np.hypot(px - bl["center"][0], py - bl["center"][1]) / bl["radius"]) * bl.get("max", 0.7)
@@ -99,7 +112,7 @@ for p in meta["pieces"]:
     gx = np.array([xs[gi] for (gi, gj), _ in pts], np.float64)
     gy = np.array([ys[gj] for (gi, gj), _ in pts], np.float64)  # rows, top-down
     cx, cy = p["left"] + gx, p["top"] + gy
-    wts = apply_blends(cx, cy, chain, chain_weights(cx, cy, chain, radii))
+    wts = apply_blends(cx, cy, chain, chain_weights(cx, cy, chain, radii, p.get("planes")), name)
     for k in range(len(pts)):
         order = np.argsort(-wts[k])[:4]
         ww = wts[k][order] / wts[k][order].sum()

@@ -46,3 +46,38 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.WeaponSlot --args '["Asse
 **Piciorul din spate** e aproape întins, așa că atunci când corpul coboară se duce și în față (`sway` în `vale_lupta_idle.txt`), ca genunchiul să nu se îndoaie mult. Pulpana din stânga stă pe coapsa din spate și se mișcă odată cu ea (bucată moale pe `bazin` și `coapsa_inapoi`).
 
 **Mărimea:** PPU 175, adică ~4.9 unități, cam 40% din înălțimea ecranului cu camera la `orthographicSize` 6.
+
+## Mersul, fără arme
+
+**Sursa:** `vale_mers.png` (1024×1536, făcut în ChatGPT). Desenul e poza de contact: piciorul din față pune călcâiul, cel din spate împinge.
+
+**Specificațiile:**
+- `vale_mers.rig.json`: oasele, bucățile, coapsa din spate completată cu pânza coapsei din față, și pulpanele care atârnă de centură și urmează coapsele;
+- `vale_mers_walk.txt`: mersul.
+
+**Mărimea:** PPU 230, ca să aibă capul cât Vale din luptă. În picioare iese ~6.5 unități.
+
+**Ce iese în Unity:**
+- `Assets/Art/Personaje/Vale/Vale_Mers.psb` și `Vale_Mers.anim`;
+- `Vale.prefab`, Vale cu cele două desene: copilul `Lupta` (statul în luptă, cu armele) și copilul `Mers`;
+- `Vale.controller`, cu „Stat” și „Mers” pe parametrul `Viteza`, plus clipurile `Vale_Stat.anim` și `Vale_Merge.anim`;
+- scena `Assets/Scenes/Test_ValeMers.unity`.
+
+**Refacerea** (după statul în luptă, de mai sus):
+
+```bash
+python Tools/rig/rig_cut.py Surse/Vale/vale_mers.rig.json _teste/vale_mers/bucati
+python Tools/rig/rig_mesh.py _teste/vale_mers/bucati _teste/vale_mers/vale_mers.rig.txt
+python Tools/rig/rig_psb.py _teste/vale_mers/bucati Assets/Art/Personaje/Vale/Vale_Mers.psb
+U="unity command script run --project-path ."
+V=Assets/Art/Personaje/Vale
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$V/Vale_Mers.psb\", 230]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args "[\"$V/Vale_Mers.psb\", \"_teste/vale_mers/vale_mers.rig.txt\"]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.WalkContact --args '["Surse/Vale/vale_mers_walk.txt"]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Combined --args "[\"$V/Vale.prefab\", \"$V/Vale.controller\", [\"Lupta|$V/Vale_Lupta.prefab|bazin\", \"Mers|$V/Vale_Mers.psb|bazin\"]]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$V/Vale_Lupta_Stat.anim\", \"$V/Vale_Stat.anim\", \"Lupta\", [\"Lupta\", \"Mers\"]]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$V/Vale_Mers.anim\", \"$V/Vale_Merge.anim\", \"Mers\", [\"Lupta\", \"Mers\"]]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Controller --args "[\"$V/Vale.controller\", \"$V/Vale_Stat.anim\", \"$V/Vale_Merge.anim\", \"Viteza\"]"
+```
+
+**Viteza de mers:** 1.89 unități/s, un pas pe secundă. E viteza la care talpa de pe sol nu alunecă, și tot ea e în `TestMers` din scenă.
