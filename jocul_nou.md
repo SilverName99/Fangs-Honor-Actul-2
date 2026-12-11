@@ -103,6 +103,8 @@ Decis de autor:
 - **Propus de Claude**: personajul „pe schelet” (2D cut-out), cum face și DD. Personajul e tăiat în bucăți (cap, trunchi, brațe, picioare), iar fiecare obiect e o singură imagine pusă pe bucata lui (coiful pe cap, sabia în mână). Imaginile cresc cu numărul de obiecte, nu cu combinațiile.
 - Tot scheletul dă mersul, așteptarea și **pozele loviturilor**: o lovitură nouă e o poză nouă a scheletului, nu o imagine nouă, iar echipamentul se vede și în ea. Contează la 8 abilități pentru fiecare personaj.
 - Costul: personajele și obiectele se generează pe aceeași poză-șablon și se taie în bucăți; părțile ascunse (umărul de sub braț) trebuie completate.
+- **Încercat** (11 decembrie 2026, sesiunea de pe calculatorul autorului): Vale îmbrăcat, din trei sferturi, cu fața spre dreapta (Seedream 5.5), tăiat în 18 bucăți, cu coapsele de sub pulpane completate, pus într-un `.psb`, importat cu PSD Importer, pe 18 oase, cu o animație de stat pe loc (respiră, se leagănă). **Merge, iar autorul e foarte mulțumit de animație.** Hainele au îngreunat tăierea (pantalonii, poala cămășii și pulpanele se amestecă la mijloc).
+- **Propus de autor**: un corp de bază, Vale doar în izmene, în aceeași poză; oasele se fac o singură dată, pe corp, iar fiecare haină e o imagine separată pe oasele ei (de încercat).
 
 ## Alte idei (propuse de Claude, de discutat)
 
