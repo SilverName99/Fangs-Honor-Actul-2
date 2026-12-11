@@ -82,3 +82,6 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Teste locale (ex. generari Higgsfield), nu intra in repo
+/_teste/
