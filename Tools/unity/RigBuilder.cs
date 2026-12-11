@@ -3,6 +3,10 @@
 //   unity command script run --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args '["Assets/.../X.psb", 500]'
 //   unity command script run --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args '["Assets/.../X.psb", "path/X.rig.txt"]'
 //   unity command script run --file Tools/unity/RigBuilder.cs --entry RigBuilder.Hierarchy --args '["Assets/.../X.psb"]'
+// Weapons (images from Tools/rig/weapon_prep.py) and the character's prefab variant:
+//   ... --entry RigBuilder.Weapon --args '["Assets/.../Sabie.png", "path/Sabie.json", 175]'
+//   ... --entry RigBuilder.Variant --args '["Assets/.../X.psb", "Assets/.../X.prefab", "Assets/.../X.controller"]'
+//   ... --entry RigBuilder.WeaponSlot --args '["Assets/.../X.prefab", "path/X.rig.txt", "mana", "sabie", 131.6, 340.8, 24.6, 175, "Assets/.../Sabie.png", "ArmaInMana"]'
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -175,6 +179,113 @@ public static class RigBuilder
         int skins = prefab ? prefab.GetComponentsInChildren<UnityEngine.U2D.Animation.SpriteSkin>(true).Length : -1;
         log.AppendLine($"bones {bones.Length}, pieces {cd.parts.Length} ({soft} soft), Sprite Skins {skins}");
         return log.ToString();
+    }
+
+    static readonly CultureInfo CI = CultureInfo.InvariantCulture;
+
+    /// <summary>A weapon image from Tools/rig/weapon_prep.py: one sprite, pivot at the grip (from its .json),
+    /// the character's pixels per unit, mipmaps.</summary>
+    public static string Weapon(string pngPath, string jsonPath, float pixelsPerUnit)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(jsonPath), "\"pivot\":\\s*\\[\\s*([-0-9.eE]+),\\s*([-0-9.eE]+)");
+        if (!m.Success) return "no pivot in " + jsonPath;
+        var pivot = new Vector2(float.Parse(m.Groups[1].Value, CI), float.Parse(m.Groups[2].Value, CI));
+        AssetDatabase.ImportAsset(pngPath, ImportAssetOptions.ForceUpdate);
+        var imp = (TextureImporter)AssetImporter.GetAtPath(pngPath);
+        imp.textureType = TextureImporterType.Sprite;
+        imp.spriteImportMode = SpriteImportMode.Single;
+        imp.spritePixelsPerUnit = pixelsPerUnit;
+        imp.mipmapEnabled = true;
+        imp.alphaIsTransparency = true;
+        var s = new TextureImporterSettings();
+        imp.ReadTextureSettings(s);
+        s.spriteAlignment = (int)SpriteAlignment.Custom;
+        s.spritePivot = pivot;
+        imp.SetTextureSettings(s);
+        imp.SaveAndReimport();
+        var sp = AssetDatabase.LoadAssetAtPath<Sprite>(pngPath);
+        return $"{pngPath}: {sp.rect.width}x{sp.rect.height}, pivot {pivot.x:0.000},{pivot.y:0.000}, PPU {pixelsPerUnit}";
+    }
+
+    /// <summary>Prefab variant of the character, for the scene: an Animator (with the controller, made empty if
+    /// missing) and a Sorting Group, so the character sorts as one against other characters.</summary>
+    public static string Variant(string psbPath, string variantPath, string controllerPath)
+    {
+        var controller = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(controllerPath)
+                         ?? UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+        bool exists = AssetDatabase.LoadAssetAtPath<GameObject>(variantPath) != null;
+        var root = exists ? PrefabUtility.LoadPrefabContents(variantPath)
+                          : (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(psbPath));
+        try
+        {
+            var animator = root.GetComponent<Animator>();  // Unity objects: no ?? (a missing component is a fake null)
+            if (animator == null) animator = root.AddComponent<Animator>();
+            animator.runtimeAnimatorController = controller;
+            if (!root.GetComponent<UnityEngine.Rendering.SortingGroup>()) root.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            PrefabUtility.SaveAsPrefabAsset(root, variantPath);
+        }
+        finally
+        {
+            if (exists) PrefabUtility.UnloadPrefabContents(root);
+            else Object.DestroyImmediate(root);
+        }
+        return $"{variantPath}: variant of {Path.GetFileName(psbPath)}, Animator {Path.GetFileName(controllerPath)}, Sorting Group";
+    }
+
+    /// <summary>Weapon slot in a character variant: an "Arma" sprite on the hand bone, at the grip (canvas pixels)
+    /// and angle (degrees, counter-clockwise) the drawing holds the weapon, drawn in the place of the PSB layer
+    /// that had the drawn weapon (that layer is turned off). If the project has a component named componentType,
+    /// it is added to the root and its "slot" and "arma" fields are set.</summary>
+    public static string WeaponSlot(string variantPath, string rigTxt, string handBone, string psbLayer, float gripX, float gripY,
+                                    float angleDeg, float pixelsPerUnit, string spritePath, string componentType)
+    {
+        Vector2 head = Vector2.zero;
+        foreach (var line in File.ReadAllLines(rigTxt))
+        {
+            var f = line.Split(',');
+            if (f[0] == "B" && f[1] == handBone) head = new Vector2(float.Parse(f[3], CI), float.Parse(f[4], CI));
+        }
+        var root = PrefabUtility.LoadPrefabContents(variantPath);
+        try
+        {
+            var all = root.GetComponentsInChildren<Transform>(true);
+            var hand = all.FirstOrDefault(t => !t.GetComponent<Renderer>() && t.name == handBone)
+                       ?? all.First(t => !t.GetComponent<Renderer>() && t.name == handBone + "_1");
+            var layer = all.First(t => t.name == psbLayer && t.GetComponent<SpriteRenderer>()).GetComponent<SpriteRenderer>();
+            var slotTf = hand.Find("Arma");
+            if (slotTf == null) slotTf = new GameObject("Arma").transform;
+            slotTf.SetParent(hand, false);
+            // The prefab is at rest: the bone's head is at its canvas point, so the grip is an offset from it.
+            var gripWorld = hand.position + new Vector3((gripX - head.x) / pixelsPerUnit, (head.y - gripY) / pixelsPerUnit, 0);
+            slotTf.position = gripWorld;
+            slotTf.rotation = Quaternion.Euler(0, 0, angleDeg);
+            slotTf.localScale = Vector3.one;
+            var sr = slotTf.GetComponent<SpriteRenderer>();
+            if (sr == null) sr = slotTf.gameObject.AddComponent<SpriteRenderer>();
+            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            sr.sharedMaterial = layer.sharedMaterial;
+            sr.sortingLayerID = layer.sortingLayerID;
+            sr.sortingOrder = layer.sortingOrder;
+            layer.gameObject.SetActive(false);
+
+            string comp = "no component";
+            var type = System.AppDomain.CurrentDomain.GetAssemblies().SelectMany(a => { try { return a.GetTypes(); } catch { return new System.Type[0]; } })
+                                       .FirstOrDefault(t => t.Name == componentType && typeof(Component).IsAssignableFrom(t));
+            if (type != null)
+            {
+                var c = root.GetComponent(type);
+                if (c == null) c = root.AddComponent(type);
+                var so = new SerializedObject(c);
+                so.FindProperty("slot").objectReferenceValue = sr;
+                so.FindProperty("arma").objectReferenceValue = sr.sprite;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                comp = type.FullName;
+            }
+            PrefabUtility.SaveAsPrefabAsset(root, variantPath);
+            return $"Arma on {hand.name} at {slotTf.localPosition} rot {slotTf.localEulerAngles.z:0.0}, order {sr.sortingOrder} " +
+                   $"(layer {psbLayer} off), sprite {Path.GetFileName(spritePath)}, {comp}";
+        }
+        finally { PrefabUtility.UnloadPrefabContents(root); }
     }
 
     /// <summary>Lists the generated prefab: pieces and the bone tree.</summary>

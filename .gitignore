@@ -98,3 +98,11 @@ Thumbs.db
 /[Aa]ssets/**/*.[Ww][Aa][Vv]
 /[Aa]ssets/**/*.[Oo][Gg][Gg]
 /[Aa]ssets/**/*.[Mm][Pp]4
+
+# Surse/: desenele din care se taie personajele stau doar pe PC; specificatiile (text) intra in git.
+/Surse/**/*.[Pp][Nn][Gg]
+/Surse/**/*.[Jj][Pp][Gg]
+/Surse/**/*.[Jj][Pp][Ee][Gg]
+/Surse/**/*.[Pp][Ss][Bb]
+/Surse/**/*.[Pp][Ss][Dd]
+/Surse/**/*.[Ww][Ee][Bb][Pp]

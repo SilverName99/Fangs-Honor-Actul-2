@@ -1,0 +1,46 @@
+# Vale: sursele
+
+Imaginile stau doar pe PC (prin `.gitignore`); în git intră doar specificațiile, adică fișierele text de aici.
+
+## Statul în luptă, cu sabie și scut
+
+**Sursa:** `vale_sabie_scut_idle.png`, copiată din Actul 1 (`Actul 1/Personaje/Vale Lightfinder/Sabie scut/vale_sabie_scut_idle.png.png`), adusă la RGBA.
+
+**Specificațiile:**
+- `vale_lupta.rig.json`: oasele, bucățile și completările de sub lamă, scut, pumn și pulpane;
+- `vale_lupta_idle.txt`: animația.
+
+**Ce iese în Unity:**
+- `Assets/Art/Personaje/Vale/Vale_Lupta.psb`, cu prefab-ul `Vale_Lupta.prefab` (Animator și `ArmaInMana`);
+- `Vale_Lupta.controller` și `Vale_Lupta_Stat.anim`;
+- armele `Assets/Art/Arme/Sabie_Vale.png` și `Sabia_Tatalui.png`;
+- scena `Assets/Scenes/Test_ValeLupta.unity`.
+
+**Refacerea** (Git Bash, din rădăcina proiectului, cu Editorul deschis):
+
+```bash
+python Tools/rig/rig_cut.py Surse/Vale/vale_lupta.rig.json _teste/vale_lupta/bucati
+python Tools/rig/rig_mesh.py _teste/vale_lupta/bucati _teste/vale_lupta/vale_lupta.rig.txt
+python Tools/rig/rig_psb.py _teste/vale_lupta/bucati Assets/Art/Personaje/Vale/Vale_Lupta.psb
+# armele: sabia tăiată din poză (offset = locul bucății „sabie”, din bucati/pieces.json) și sabia tatălui
+python Tools/rig/weapon_prep.py _teste/vale_lupta/bucati/sabie.png Assets/Art/Arme/Sabie_Vale.png \
+  --pommel 78.75,365 --guard 166.8,324.4 --tip 445,197 --offset 65,195 --json _teste/vale_lupta/Sabie_Vale.json
+python Tools/rig/weapon_prep.py Surse/Arme/sabia_tata.png Assets/Art/Arme/Sabia_Tatalui.png \
+  --pommel 53.3,483.3 --guard 162.4,371 --tip 507,18 --hilt-px 96.96 --json _teste/vale_lupta/Sabia_Tatalui.json
+U="unity command script run --project-path ."
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args '["Assets/Art/Personaje/Vale/Vale_Lupta.psb", 175]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args '["Assets/Art/Personaje/Vale/Vale_Lupta.psb", "_teste/vale_lupta/vale_lupta.rig.txt"]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Weapon --args '["Assets/Art/Arme/Sabie_Vale.png", "_teste/vale_lupta/Sabie_Vale.json", 175]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Weapon --args '["Assets/Art/Arme/Sabia_Tatalui.png", "_teste/vale_lupta/Sabia_Tatalui.json", 175]'
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Vale/vale_lupta_idle.txt"]'
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Controller --args '["Assets/Art/Personaje/Vale/Vale_Lupta.controller", "Assets/Art/Personaje/Vale/Vale_Lupta_Stat.anim", "", ""]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args '["Assets/Art/Personaje/Vale/Vale_Lupta.psb", "Assets/Art/Personaje/Vale/Vale_Lupta.prefab", "Assets/Art/Personaje/Vale/Vale_Lupta.controller"]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.WeaponSlot --args '["Assets/Art/Personaje/Vale/Vale_Lupta.prefab", "_teste/vale_lupta/vale_lupta.rig.txt", "mana", "sabie", 131.58, 340.76, 24.64, 175, "Assets/Art/Arme/Sabie_Vale.png", "ArmaInMana"]'
+```
+
+**Mâna care ține sabia:**
+- prinderea e la (131.58, 340.76) pe desen, la 60% din mâner, de la măciulie spre gardă;
+- unghiul e 24.64°;
+- mânerul (de la măciulie la gardă) are 96.96 px.
+
+**Mărimea:** PPU 175, adică ~4.9 unități, cam 40% din înălțimea ecranului cu camera la `orthographicSize` 6.

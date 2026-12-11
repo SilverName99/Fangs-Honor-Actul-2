@@ -1,0 +1,34 @@
+# Vale stă în luptă (sabie și scut), ca în Darkest Dungeon: corpul coboară și urcă din genunchi, tălpile rămân pe loc,
+# pieptul respiră, sabia, scutul și pulpanele urmează cu mică întârziere.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Vale/vale_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Vale/Vale_Lupta.psb
+clip=Assets/Art/Personaje/Vale/Vale_Lupta_Stat.anim
+seconds=1.6
+keys=32
+facing=right
+ppu=175
+
+# corpul: coboară 7 px și se lasă puțin în față; respiră sus (faza 0.5 = plin când e sus)
+root=bazin
+bob=7,0
+sway=2,0.25
+breathe=trunchi,0.012,0.006,0.5
+plant=coapsa_inapoi,gamba_inapoi,laba_inapoi
+plant=coapsa_inainte,gamba_inainte,laba_inainte
+
+# trunchiul și capul
+wobble=trunchi,-0.8,0.15
+wobble=cap,0.8,0.25
+
+# brațul cu sabia: vârful sabiei urcă și coboară puțin, cu întârziere
+wobble=brat_sus,1.5,0.10
+wobble=antebrat,-2.0,0.18
+wobble=mana,1.5,0.26
+
+# scutul
+wobble=scut,1.0,0.12
+
+# pulpanele hainei
+wobble=pulpana_st,1.2,0.30
+wobble=pulpana_mij,1.5,0.35
+wobble=pulpana_dr,1.2,0.32

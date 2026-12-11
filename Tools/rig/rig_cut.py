@@ -21,7 +21,8 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
   ],
   "drop": [[[x, y], ...]],                       # optional: pixels here belong to no piece
   "split_by_gap": [{"left": "leg_near", "right": "leg_far", "from_y": 1345, "x_range": [680, 980], "start_x": 825}],
-  "fills": [{"grow": "neck", "under": "head", "center": [x, y], "radius": 70, "stop_below_center": false}],
+  "fills": [{"grow": "neck", "under": "head", "center": [x, y], "radius": 70, "stop_below_center": false},
+            {"grow": "torso", "under": "sword", "polygon": [[x, y], ...]}],   # a polygon instead of a circle
   "blends": [{"center": [x, y], "radius": 150, "bone": "pelvis", "max": 0.7}],    # used by rig_mesh.py
   "draw_order": ["arm_far", "leg_far", ..., "arm_near"],      # bottom to top; every piece once
   "mesh_cell": 24,
@@ -170,7 +171,8 @@ for p in spec["pieces"]:
 for f in spec.get("fills", []):
     g, u = f["grow"], f["under"]
     if g in pieces and u in pieces:
-        region = (pieces[u][..., 3] > 250) & circle(f["center"], f["radius"])
+        area = poly([f["polygon"]]) if "polygon" in f else circle(f["center"], f["radius"])
+        region = (pieces[u][..., 3] > 250) & area
         if f.get("stop_below_center"):
             region[int(f["center"][1]):, :] = False
         n = grow_into(pieces[g], region)

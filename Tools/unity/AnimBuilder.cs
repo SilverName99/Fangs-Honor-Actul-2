@@ -15,7 +15,12 @@
 //   keys=24                                    ppu=500
 //   facing=right                               facing=right               (or left)
 //   wobble=<bone>,<degrees>,<phase 0..1>       seconds=2                  (one step per second)
-//   breathe=<bone>,<stretch along>,<across>    keys=48
+//   breathe=<bone>,<along>,<across>[,<phase>]  keys=48
+//   (fighting stance, feet planted:)
+//   ppu=175
+//   root=<pelvis bone>   bob=<pixels down>,<phase>   (the body sinks and rises)
+//   sway=<pixels forward>,<phase>                    (and leans its weight a little forward and back)
+//   plant=<thigh>,<shin>,<foot>   once per leg: the foot stays where it is, the knee bends to follow the body
 //                                              root=<pelvis bone>         (rises and falls with the feet)
 //                                              leg=<thigh>,<shin>,<foot>,<x:y x:y ...>   sole points; twice: near, far
 //                                              arm=<upper arm>,<forearm>,<hand>          twice: same side as each leg
@@ -101,44 +106,110 @@ public static class AnimBuilder
         AssetDatabase.SaveAssets();
     }
 
-    /// <summary>Standing loop: small sine wobbles on chosen bones and a breathing stretch.</summary>
+    /// <summary>Standing loop: small sine wobbles on chosen bones and a breathing stretch. With root/bob/plant, a
+    /// fighting stance: the body sinks and rises while the feet stay planted (two-bone IK on each leg).</summary>
     public static string Idle(string specPath)
     {
         var spec = new Spec(specPath);
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(spec.S("psb"));
-        var find = BoneFinder(prefab);
-        float T = spec.F("seconds", 2.4f), sign = spec.S("facing", "right") == "left" ? -1 : 1;
-        int keys = (int)spec.F("keys", 24);
-        var clip = new AnimationClip { frameRate = 30 };
-        string PathOf(Transform t) => AnimationUtility.CalculateTransformPath(t, prefab.transform);
-        foreach (var w in spec.All("wobble"))
+        var inst = (GameObject)UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(spec.S("psb")));
+        try
         {
-            var f = w.Split(',');
-            var t = find(f[0].Trim());
-            float amp = sign * float.Parse(f[1], CI), phase = float.Parse(f[2], CI), baseZ = t.localEulerAngles.z;
-            var c = new AnimationCurve();
-            for (int k = 0; k <= keys; k++) c.AddKey(T * k / keys, baseZ + amp * Mathf.Sin(2 * Mathf.PI * (k / (float)keys - phase)));
-            SetRotation(clip, PathOf(t), t, c, T);
-        }
-        foreach (var b in spec.All("breathe"))
-        {
-            var f = b.Split(',');
-            var t = find(f[0].Trim());
-            float along = float.Parse(f[1], CI), across = float.Parse(f[2], CI);
-            var sx = new AnimationCurve();
-            var sy = new AnimationCurve();
+            inst.transform.position = Vector3.zero;
+            var find = BoneFinder(inst);
+            string PathOf(Transform t) => AnimationUtility.CalculateTransformPath(t, inst.transform);
+            float T = spec.F("seconds", 2.4f), sign = spec.S("facing", "right") == "left" ? -1 : 1, ppu = spec.F("ppu", 100f);
+            int keys = (int)spec.F("keys", 24);
+            float Wave(float phi, float phase) => Mathf.Sin(2 * Mathf.PI * (phi - phase));
+            float Breath(float phi, float phase) => 0.5f - 0.5f * Mathf.Cos(2 * Mathf.PI * (phi - phase));  // 0 -> 1 -> 0
+
+            var wobbles = spec.All("wobble").Select(w => w.Split(','))
+                              .Select(f => (t: find(f[0].Trim()), amp: sign * float.Parse(f[1], CI), phase: float.Parse(f[2], CI))).ToList();
+            var breathes = spec.All("breathe").Select(b => b.Split(','))
+                               .Select(f => (t: find(f[0].Trim()), along: float.Parse(f[1], CI), across: float.Parse(f[2], CI),
+                                             phase: f.Length > 3 ? float.Parse(f[3], CI) : 0f)).ToList();
+            var root = spec.S("root", "") == "" ? null : find(spec.S("root"));
+            float[] bob = spec.Fs("bob", 0, 0), sway = spec.Fs("sway", 0, 0);
+            var legs = spec.All("plant").Select(l => l.Split(',').Select(n => find(n.Trim())).ToArray()).ToList();
+
+            // Rest state.
+            var rotated = wobbles.Select(w => w.t).Concat(legs.SelectMany(l => l)).Distinct().ToList();
+            var baseRot = rotated.ToDictionary(t => t, t => t.localEulerAngles);
+            var baseScale = breathes.ToDictionary(b => b.t, b => b.t.localScale);
+            Vector3 basePos = root ? root.localPosition : Vector3.zero;
+            var rest = legs.Select(l =>
+            {
+                Vector2 hip = l[0].position, knee = l[1].position, ankle = l[2].position;
+                return (ankle, footZ: l[2].eulerAngles.z, bend: Mathf.Sign(Vector2.SignedAngle(ankle - hip, knee - hip)),
+                        l1: (knee - hip).magnitude, l2: (ankle - knee).magnitude);
+            }).ToList();
+
+            var rotCurves = rotated.ToDictionary(t => t, t => new AnimationCurve());
+            var scaleCurves = breathes.ToDictionary(b => b.t, b => (x: new AnimationCurve(), y: new AnimationCurve()));
+            var posX = new AnimationCurve();
+            var posY = new AnimationCurve();
+            float maxReach = 0;
             for (int k = 0; k <= keys; k++)
             {
-                float breath = 0.5f - 0.5f * Mathf.Cos(2 * Mathf.PI * k / keys);  // 0 -> 1 -> 0
-                sx.AddKey(T * k / keys, t.localScale.x * (1f + along * breath));  // x runs along the bone
-                sy.AddKey(T * k / keys, t.localScale.y * (1f + across * breath));
+                float phi = (float)k / keys, time = phi * T;
+                foreach (var t in rotated) t.localEulerAngles = baseRot[t];
+                foreach (var w in wobbles) w.t.localEulerAngles = baseRot[w.t] + new Vector3(0, 0, w.amp * Wave(phi, w.phase));
+                foreach (var b in breathes)
+                {
+                    float s = Breath(phi, b.phase);
+                    b.t.localScale = Vector3.Scale(baseScale[b.t], new Vector3(1f + b.along * s, 1f + b.across * s, 1f));  // x runs along the bone
+                    scaleCurves[b.t].x.AddKey(time, b.t.localScale.x);
+                    scaleCurves[b.t].y.AddKey(time, b.t.localScale.y);
+                }
+                if (root)
+                {
+                    root.localPosition = basePos + new Vector3(sign * sway[0] / ppu * Wave(phi, sway[1]), -bob[0] / ppu * Breath(phi, bob[1]), 0);
+                    posX.AddKey(time, root.localPosition.x);
+                    posY.AddKey(time, root.localPosition.y);
+                }
+                for (int i = 0; i < legs.Count; i++)
+                {
+                    Transform thigh = legs[i][0], shin = legs[i][1], foot = legs[i][2];
+                    var r = rest[i];
+                    Vector2 hip = thigh.position, target = r.ankle;
+                    float d = Mathf.Clamp((target - hip).magnitude, Mathf.Abs(r.l1 - r.l2) + 1e-4f, r.l1 + r.l2 - 1e-4f);
+                    maxReach = Mathf.Max(maxReach, (target - hip).magnitude / (r.l1 + r.l2));
+                    float a = Mathf.Acos(Mathf.Clamp((r.l1 * r.l1 + d * d - r.l2 * r.l2) / (2 * r.l1 * d), -1f, 1f)) * Mathf.Rad2Deg;
+                    Vector2 knee = hip + (Vector2)(Quaternion.Euler(0, 0, r.bend * a) * (target - hip).normalized) * r.l1;
+                    thigh.RotateAround(thigh.position, Vector3.forward, Vector2.SignedAngle((Vector2)shin.position - hip, knee - hip));
+                    shin.RotateAround(shin.position, Vector3.forward,
+                                      Vector2.SignedAngle((Vector2)(foot.position - shin.position), target - (Vector2)shin.position));
+                    foot.RotateAround(foot.position, Vector3.forward, Mathf.DeltaAngle(foot.eulerAngles.z, r.footZ));
+                }
+                foreach (var t in rotated)
+                    rotCurves[t].AddKey(time, baseRot[t].z + Mathf.DeltaAngle(baseRot[t].z, t.localEulerAngles.z));
             }
-            clip.SetCurve(PathOf(t), typeof(Transform), "m_LocalScale.x", sx);
-            clip.SetCurve(PathOf(t), typeof(Transform), "m_LocalScale.y", sy);
-            clip.SetCurve(PathOf(t), typeof(Transform), "m_LocalScale.z", AnimationCurve.Constant(0, T, t.localScale.z));
+
+            var clip = new AnimationClip { frameRate = 30 };
+            foreach (var t in rotated) SetRotation(clip, PathOf(t), t, rotCurves[t], T);
+            foreach (var b in breathes)
+            {
+                Smooth(scaleCurves[b.t].x);
+                Smooth(scaleCurves[b.t].y);
+                clip.SetCurve(PathOf(b.t), typeof(Transform), "m_LocalScale.x", scaleCurves[b.t].x);
+                clip.SetCurve(PathOf(b.t), typeof(Transform), "m_LocalScale.y", scaleCurves[b.t].y);
+                clip.SetCurve(PathOf(b.t), typeof(Transform), "m_LocalScale.z", AnimationCurve.Constant(0, T, baseScale[b.t].z));
+            }
+            if (root)
+            {
+                Smooth(posX);
+                Smooth(posY);
+                clip.SetCurve(PathOf(root), typeof(Transform), "m_LocalPosition.x", posX);
+                clip.SetCurve(PathOf(root), typeof(Transform), "m_LocalPosition.y", posY);
+                clip.SetCurve(PathOf(root), typeof(Transform), "m_LocalPosition.z", AnimationCurve.Constant(0, T, basePos.z));
+            }
+            SaveLooping(clip, spec.S("clip"));
+            var legInfo = legs.Count > 0 ? $"; {legs.Count} planted legs, longest reach {maxReach * 100:0}% of the leg" : "";
+            return $"idle clip {spec.S("clip")}: {T}s, {wobbles.Count} wobbling bones, {breathes.Count} breathing{legInfo}";
         }
-        SaveLooping(clip, spec.S("clip"));
-        return $"idle clip {spec.S("clip")}: {T}s, {spec.All("wobble").Count} wobbling bones, {spec.All("breathe").Count} breathing";
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(inst);
+        }
     }
 
     static float Bump(float u, float c, float w)
@@ -287,20 +358,27 @@ public static class AnimBuilder
         }
     }
 
-    /// <summary>Animator with "Stat" (default) and "Mers", switched by a float parameter (walking speed).</summary>
+    /// <summary>Animator with "Stat" (default) and "Mers", switched by a float parameter (walking speed).
+    /// With an empty walk clip path, only "Stat".</summary>
     public static string Controller(string controllerPath, string idleClipPath, string walkClipPath, string parameter)
     {
         var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath)
                          ?? AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
-        if (!controller.parameters.Any(p => p.name == parameter))
-            controller.AddParameter(parameter, AnimatorControllerParameterType.Float);
         var sm = controller.layers[0].stateMachine;
         foreach (var s in sm.states.ToArray()) sm.RemoveState(s.state);
         var stat = sm.AddState("Stat");
         stat.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(idleClipPath);
+        sm.defaultState = stat;
+        if (string.IsNullOrEmpty(walkClipPath))
+        {
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssets();
+            return $"{controllerPath}: Stat ({stat.motion?.name ?? "no clip"})";
+        }
+        if (!controller.parameters.Any(p => p.name == parameter))
+            controller.AddParameter(parameter, AnimatorControllerParameterType.Float);
         var mers = sm.AddState("Mers");
         mers.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(walkClipPath);
-        sm.defaultState = stat;
         var toWalk = stat.AddTransition(mers);
         toWalk.hasExitTime = false; toWalk.duration = 0.2f;
         toWalk.AddCondition(AnimatorConditionMode.Greater, 0.1f, parameter);
