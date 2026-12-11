@@ -1,0 +1,137 @@
+# Jocul următor (Actul 2): ce am discutat
+
+Discuțiile despre joc. **Motorul: Unity** (decis de autor). Marcajele: **decis de autor**, **propus de Claude** (de discutat), **de hotărât**.
+
+## Ce fel de joc
+
+- **Un joc nou, separat** de cel de acum, nu o continuare a salvării din Actul 1 (decis de autor).
+- **Inspirat din Darkest Dungeon** (DD1, iar la drumuri și din DD2), dar **nu o copie** (decis de autor).
+- **Multă poveste și ilustrații**, în același stil ca în Actul 1 (stilul a fost foarte apreciat) (decis de autor).
+- **2D, fără 3D**: 3D-ul complică și pierdem din scop (decis de autor).
+- Orașele și satele folosesc un sistem ca în Actul 1: ajungi într-o zonă, apeși pe locuri, intri (hartă > zonă > loc) (decis de autor).
+- Propus de Claude, ca să nu fie o copie: fără stresul și nebunia din DD. În loc, ceva din lumea noastră: încrederea dintre membrii grupului, lumina (Elian, cristalele) față de ceața morții, legătura lui Vale cu dragonul și trezirea lui. Doar idei; povestea o hotărăște autorul.
+
+## Demo-ul (decis de autor)
+
+Jocul cel mare va cuprinde mai multe acte. Întâi facem baza lui și **un demo**, care e și tutorialul:
+- La câteva zile după eliberarea satului, **Vale face 26 de ani și are trezirea**: un vis în care vede **dragonul primordial al morții** și vorbește cu el. Dragonul se numește **Osaryon** (decis de autor; de la osuar).
+- **Vale e primul om care poate vorbi cu un dragon înainte să se lege cu el.** În Actul 2 **nu trece prin poarta morții**; legământul vine mai târziu (de hotărât când).
+- Dragonul îi spune să meargă **în capitală** și să-i avertizeze de **marele convoi al orcilor**, cel văzut în misiunea Kaiei, „Convoiul”. Mai vorbesc și altele, iar la un moment dat Vale hotărăște să-l asculte și pornește spre capitală. **Aici începe demo-ul.**
+- Vale vorbește cu personajele din Actul 1:
+  - **Elian și Finn** hotărăsc să meargă cu el;
+  - **Roderick rămâne** să aibă grijă de sat și de familiile din el (de aceea poate pleca Finn).
+- **Kaia se întoarce la Străjeri**, să-i ajute cu ce scria în scrisoarea adusă de șoim (pădurile tăcute, animalele moarte fără răni, care nu putrezesc). **Înainte să plece, le lasă animalul de călărie pe care merg doi.**
+- **De la Bram**, un cal. Cum anume, de hotărât.
+- Așa jucătorul descoperă pe rând mecanicile noului joc.
+
+Propus de Claude:
+- **Visul pornește de unde s-a terminat Actul 1**: filmulețul cu ochiul dragonului se deschide, iar dragonul vorbește.
+- **De ce merg ceilalți:**
+  - Elian a fost trimis să găsească trezirea și acum știe că e a lui Vale, deci trebuie să-l ducă la Cercul Luminii, în capitală;
+  - Finn e util în oraș (lacăte, oameni, umbre), iar familia lui rămâne în grija lui Roderick.
+- **Convoiul ca ceas**: pe hartă merge și convoiul, mai încet decât un călăreț (în lore ține cam două luni până la capitală, „înainte de prima zăpadă”). Ai timp de ocolișuri, dar nu nelimitat. Dacă ajungi după el, povestea se schimbă; nu e game over.
+- **Demo mic**: doar Sectorul 6 (Baum, 2–3 locuri de interes, tabăra militară), câteva evenimente și lupte pe drum, o tabără la foc, iar demo-ul se termină la marginea sectorului.
+
+## Harta: Aldenor > sector > locuri de interes
+
+- **Harta Aldenorului e împărțită în sectoare** (decis de autor; cel mai probabil și în lore). Deocamdată se numesc „Sectorul 1, 2, 3...”; numele vin mai târziu.
+- Unele sectoare sunt mai dezvoltate și mai importante decât altele. **Sectorul lui Baum (Sectorul 6) e cel mai sărac și mai neînsemnat**: de aceea nu l-a salvat nimeni și a trebuit să vină revolta (decis de autor).
+- Un clic pe un sector face o **animație de apropiere**, ca o cameră care coboară, și se deschide **harta sectorului**: o ilustrație separată, mai frumoasă și mai detaliată, cu **locurile de interes** evidențiate (decis de autor). Propus de Claude: apropierea pornește pe harta mare, pe bucata sectorului, apoi trece lin în ilustrația sectorului.
+- Pe harta sectorului, deasupra locului unde e grupul, stă **un indicator cu iconița lui Vale** (decis de autor).
+- Exemplu de la autor: în Sectorul 6, pe lângă Baum, un **castel mic pe o stâncă**.
+
+## Călătoria pe harta sectorului
+
+Decis de autor:
+- Un clic pe un loc de interes arată **cât durează drumul** (X zile, Y ore) și alte indicații, de exemplu **câte rații** îi trebuie grupului, după câți membri are, ca să ajungă fără probleme. Rațiile sunt ceva ca proviziile din DD.
+- **Rațiile se fac din mâncare și băutură** (X mâncare + X băuturi). Cum anume, de hotărât.
+- **O rație pe personaj pe zi** (decis de autor: cel mai ușor de înțeles).
+- Pornit la drum, pe hartă apare **drumul punctat**, cu **o iconiță la fiecare oprire de noapte**, iar indicatorul începe să meargă pe el.
+- Cât merge, sus, în interfață, stă **un ceas frumos cu ziua, luna și anul**, plus **o ilustrație cu ziua și noaptea** care trec lin una în alta. Calendarul (lunile, anul) e de hotărât.
+- Cât merge, **personajele vorbesc între ele**: apare iconița celui care vorbește, cu replica lui.
+
+## Tabăra de noapte (decis de autor)
+
+- Fiecare oprire de noapte e **o tabără**: se folosesc rațiile, se oblojesc rănile, se spun povești la foc.
+- Trebuie să dea **o senzație de liniște, calm și siguranță**.
+- **Pentru foc trebuie lemne.** Lângă o pădure, poți trimite pe cineva din grup să adune lemne sau să vâneze.
+- **Unele personaje sunt mai bune decât altele** la unele treburi (lemne, vânat...).
+
+## Animalele de călărie și căruța
+
+- Grupul poate **cumpăra cai**, sau poate **animale de călărie specifice Aldariei** (de inventat), ca drumul să fie mai scurt (decis de autor).
+- Pe unele animale speciale **pot călători doi**, deci nu e nevoie de câte unul pentru fiecare (decis de autor).
+- **Șaua și echipamentul animalului dau loc în plus la inventar** (decis de autor).
+- **Poate și o căruță.** De hotărât. Propus de Claude: căruța duce mult, dar e mai înceată și merge doar pe drumuri, nu prin pădure sau munte.
+
+## Drumul văzut de aproape
+
+- **Un clic pe indicator, în timp ce merge**, deschide **grupul văzut din lateral**, mergând pe jos, călare sau cu căruța, cu **fundalul după locul prin care trece** (decis de autor).
+- Într-un colț, sus, se văd în continuare **timpul care curge și indicatorul care merge pe hartă**, ca o hartă mică (decis de autor).
+- Și aici **personajele vorbesc între ele** (decis de autor).
+- Propus de Claude: fundalul are 2–3 straturi care curg cu viteze diferite, ca să pară adânc. Câteva fundaluri refolosite: drumul mare, pădurea, trecătoarea, malul râului, noaptea.
+
+## Evenimentele de pe drum
+
+- Pe drum se întâmplă evenimente, de exemplu **o haită de lupi** atacă grupul în pădure (decis de autor).
+- Grupul e anunțat și are **mai multe opțiuni**, de exemplu să fugă sau să lupte. Dacă luptă, începe lupta (decis de autor).
+- Propus de Claude: unele opțiuni depind de cine e în grup (de exemplu, Kaia poate alunga lupii fără luptă).
+- Propuse de Claude, ca exemple: un călător, o răscruce, o capelă părăsită, o căruță răsturnată.
+
+## Grupul, abilitățile și antrenamentul
+
+- **Ca în DD**, grupul se face din personaje pe care le poți lua cu tine, de exemplu Roderick sau Elian (decis de autor). Cine anume, de hotărât.
+- **Fiecare personaj are cel puțin 8 abilități**, într-un mic arbore: pornește cu câteva și le capătă pe celelalte pe drum (decis de autor). Exemplu: Roderick are lovitura normală și Străpungerea (ținta și cel din spatele ei).
+- **Fără EXP: antrenamentul** (preferat de autor). Abilitățile noi se deblochează într-un loc anume, de exemplu o **tabără militară**, unde lași personajul **3–5 zile** să se antreneze. E mai unic și te îndeamnă să explorezi.
+- **Cât se antrenează un personaj** (decis de autor), depinde de jucător:
+  - **rămâi și tu pe acolo**: în tabăra militară găsești misiuni și alte treburi, până se termină antrenamentul;
+  - sau **îl lași acolo și îți vezi de drum**: personajul spune câte zile te așteaptă, iar dacă nu te întorci, își vede de drumul lui, fiecare altfel. De exemplu, Bram se întoarce în sat și îl găsești acolo.
+- **Lumea trebuie să pară vie și reală**: e destul de multă muncă, dar trebuie făcută (decis de autor).
+- Propus de Claude:
+  - cât se antrenează, personajul lipsește din grup, deci e o alegere reală; poate costă și bani;
+  - unele abilități se învață doar la anumiți maeștri sau în anumite locuri (de exemplu Elian, la un templu al Cercului Luminii; Kaia, la Străjeri), ca explorarea să aibă rost.
+
+## Lupta
+
+- **Ca în DD** (decis de autor): când un personaj folosește o lovitură, apar mari pe ecran **o imagine cu el** și **una cu cel lovit**, cu puțină mișcare. Sunt imagini, nu animații.
+- **Animații doar pentru mers** (pe drum) **și pentru așteptarea din luptă** (idle) (decis de autor).
+- De hotărât: așezarea, adică cele 4 locuri pe un rând din DD sau cele 3 linii față/spate din Actul 1 (Claude a propus să le păstrăm).
+
+## Echipamentul care se vede
+
+- **Cerut de autor**: obiectele pe care le are personajul să se vadă pe el, fără să generăm imagini pentru fiecare combinație.
+- **Propus de Claude**: personajul „pe schelet” (2D cut-out), cum face și DD. Personajul e tăiat în bucăți (cap, trunchi, brațe, picioare), iar fiecare obiect e o singură imagine pusă pe bucata lui (coiful pe cap, sabia în mână). Imaginile cresc cu numărul de obiecte, nu cu combinațiile.
+- Tot scheletul dă mersul, așteptarea și **pozele loviturilor**: o lovitură nouă e o poză nouă a scheletului, nu o imagine nouă, iar echipamentul se vede și în ea. Contează la 8 abilități pentru fiecare personaj.
+- Costul: personajele și obiectele se generează pe aceeași poză-șablon și se taie în bucăți; părțile ascunse (umărul de sub braț) trebuie completate.
+
+## Alte idei (propuse de Claude, de discutat)
+
+- **Codexul în joc**: Codexul Aldariei devine jurnalul din joc și se umple pe măsură ce descoperi locuri, neamuri, inamici și personaje.
+- **Lumea merge și fără tine**: cei lăsați în urmă își văd de viața lor, Baum se schimbă când revii, iar veștile vin prin călători, la tabără sau la hanuri.
+
+## Motorul: Unity (decis de autor)
+
+- **Unity**, pentru uneltele lui 2D (decis de autor). Claude lucrează în el prin pluginul Unity, dintr-o sesiune pornită în aplicația de desktop, pe calculatorul autorului.
+- **Imaginile**: autorul îi dă lui Claude acces la un generator de imagini, iar Claude face cel puțin animațiile de mers (decis de autor). Regula din Actul 1, că Claude nu generează imagini, rămâne doar pentru Actul 1. Imaginile le face Claude din sesiunea de pe calculatorul autorului, cu imaginile din Actul 1 (folderul „Fangs&Honor Visual Novel”, făcute toate în ChatGPT) ca referință; autorul doar le aprobă sau cere alta, fără să mai copieze prompturi. **Generatorul: întâi teste cu Higgsfield** (decis de autor; un cont Starter): are un server MCP pentru Claude, iar printre modele e și GPT Image (din aceeași familie cu ChatGPT, deci stilul se poate păstra) și Nano Banana; consumă creditele contului. ChatGPT Plus nu se poate lega de Claude; API-ul OpenAI ar fi separat, plătit pe imagine. Meshy rămâne pentru 3D. Proiectul: folderul „Fangs&Honor Actul 2” de pe desktop; Unity 6.7 LTS (instalat de autor).
+- **De unde începem** (propus de Claude): proiectul Unity 2D, cu un repo nou; apoi încercarea cea mai grea, Vale pe schelet 2D, cu coiful și sabia schimbate și cu mersul; apoi prima bucată jucabilă: harta Sectorului 6, drumul, tabăra și lupta cu lupii.
+
+Ce s-a cântărit înainte (propus de Claude):
+- **Unity**: are cele mai bune unelte 2D pentru schelet și schimbul obiectelor (2D Animation, Sprite Library). Cu pluginul Unity pentru Claude (activat de autor), Claude poate conduce editorul de pe calculatorul autorului, din aplicația de desktop: compilează, rulează testele, pornește jocul și face capturi. Dar doar pe calculatorul autorului, nu și în cloud (de pe telefon sau din browser); proiectul e greu (câțiva GB), compilarea e lentă, iar scenele sunt mai greu de citit pentru Claude, deci mai multe tokenuri.
+- **Godot**: gratuit și mic, are schelet 2D, iar scenele sunt fișiere text pe care Claude le poate modifica sigur. Probabil Claude îl poate rula și testa singur (de încercat). Face ușor un `.exe`.
+- **Web, ca acum**: păstrăm motorul din Actul 1, dar animațiile pe schelet trebuie construite de la zero, iar autorul n-ar avea un editor de animație.
+- Și la Unity, și la Godot, autorul aranjează și animează în editorul lor, instalat pe calculatorul lui, în locul editorului din browser.
+- **Meshy** (autorul are cont): face modele 3D, deci folosește puțin unui joc 2D. Idei (propuse de Claude): un model 3D pus în poză, ca imagine de referință pentru ilustrații (aceeași poză a calului sau a lui Vale de fiecare dată); sau calul și căruța de pe drum, randate în 2D (riscul: stilul nu se potrivește cu ilustrațiile). Punctele se păstrează pentru mai târziu.
+- Autorul are Godot 4.7 instalat pe calculator.
+- Recomandarea lui Claude, deocamdată: Godot (după pluginul Unity, tot Godot: merge și în cloud, și pe calculator; totul e text; ușor și gratuit; Unity rămâne a doua alegere). **Încercat** (11 decembrie 2026): Godot 4.4 rulează în mediul lui Claude, desenează o scenă și salvează o captură de ecran, iar un schelet 2D cu o „sabie” pusă pe braț se mișcă și se schimbă din cod.
+
+## De hotărât
+
+- Numele sectoarelor și câte sunt; care sunt mai importante.
+- Calendarul: lunile, anul, anotimpurile.
+- Rațiile: din ce se fac și de unde.
+- Animalele de călărie specifice Aldariei; căruța.
+- Cine e în grup și câți pot merge deodată.
+- Așezarea în luptă.
+- Când și cum se leagă Vale cu dragonul (nu în Actul 2, nu prin poartă).
+- Ce animal le lasă Kaia; cum face Vale rost de calul de la Bram.
+- Unde se termină demo-ul.
