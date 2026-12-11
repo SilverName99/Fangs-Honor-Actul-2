@@ -19,4 +19,5 @@ Joc 2D în Unity, inspirat din Darkest Dungeon (nu o copie), cu multă poveste �
 - Git: fiecare fișier din `Assets/` intră în commit cu `.meta`-ul lui, în afară de media (mai jos); `Library/`, `Temp/`, `Logs/`, `UserSettings/` nu intră niciodată.
 - Media nu intră în git (decis de autor): imaginile, sunetele și video-urile din `Assets/` (png, jpg/jpeg, psb, psd, webp, mp3, wav, ogg, mp4) stau doar pe PC, prin `.gitignore`; `.meta`-urile lor intră. O clonă nouă nu le are, deci nu le șterge de pe disc. Un tip media nou se adaugă în `.gitignore` înainte să apară în `Assets/`. Git LFS (`.gitattributes`) rămâne doar pentru alte binare (de ex. fonturi).
 - Imaginile din Actul 1 (folderul „Fangs&Honor Visual Novel” de pe desktop) sunt doar referință de stil; nu le folosi și nu le copia până nu cere autorul.
+- Personajele din oase se fac cu uneltele din `Tools/`: tăierea desenului, PSB-ul, scheletul și animațiile (vezi `Tools/README.md`).
 - Cu autorul vorbești în română, scurt.
