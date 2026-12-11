@@ -16,7 +16,7 @@ Joc 2D în Unity, inspirat din Darkest Dungeon (nu o copie), cu multă poveste �
 - Comenzile `unity` care ating AppData sau registrul (`terms`, `open`, `auth`, Hub) le rulezi în terminalul aplicației, nu în shell-ul sesiunii: acolo AppData și registrul sunt o copie privată.
 - Cu un Editor deschis, schimbi scenele și prefab-urile prin `unity command ... --project-path "<calea proiectului>"`, nu editând YAML-ul de mână.
 - Pachetele se adaugă doar prin `unity-package-management`, nu editând `Packages/manifest.json`.
-- Git: fiecare fișier din `Assets/` intră în commit cu `.meta`-ul lui; `Library/`, `Temp/`, `Logs/`, `UserSettings/` nu intră niciodată.
-- Git LFS: imaginile, sunetele, video-urile și fonturile merg prin LFS (`.gitattributes`). Un tip binar nou se adaugă acolo înainte de primul lui commit.
+- Git: fiecare fișier din `Assets/` intră în commit cu `.meta`-ul lui, în afară de media (mai jos); `Library/`, `Temp/`, `Logs/`, `UserSettings/` nu intră niciodată.
+- Media nu intră în git (decis de autor): imaginile, sunetele și video-urile din `Assets/` (png, jpg/jpeg, psb, psd, webp, mp3, wav, ogg, mp4) stau doar pe PC, prin `.gitignore`; `.meta`-urile lor intră. O clonă nouă nu le are, deci nu le șterge de pe disc. Un tip media nou se adaugă în `.gitignore` înainte să apară în `Assets/`. Git LFS (`.gitattributes`) rămâne doar pentru alte binare (de ex. fonturi).
 - Imaginile din Actul 1 (folderul „Fangs&Honor Visual Novel” de pe desktop) sunt doar referință de stil; nu le folosi și nu le copia până nu cere autorul.
 - Cu autorul vorbești în română, scurt.

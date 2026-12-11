@@ -85,3 +85,16 @@ Thumbs.db
 
 # Teste locale (ex. generari Higgsfield), nu intra in repo
 /_teste/
+
+# Media din Assets (imagini, sunete, video): stau doar pe PC, nu intra in git (decis de autor).
+# Fisierele lor .meta raman in git ("x.png.meta" nu se potriveste cu "*.png").
+/[Aa]ssets/**/*.[Pp][Nn][Gg]
+/[Aa]ssets/**/*.[Jj][Pp][Gg]
+/[Aa]ssets/**/*.[Jj][Pp][Ee][Gg]
+/[Aa]ssets/**/*.[Pp][Ss][Bb]
+/[Aa]ssets/**/*.[Pp][Ss][Dd]
+/[Aa]ssets/**/*.[Ww][Ee][Bb][Pp]
+/[Aa]ssets/**/*.[Mm][Pp]3
+/[Aa]ssets/**/*.[Ww][Aa][Vv]
+/[Aa]ssets/**/*.[Oo][Gg][Gg]
+/[Aa]ssets/**/*.[Mm][Pp]4
