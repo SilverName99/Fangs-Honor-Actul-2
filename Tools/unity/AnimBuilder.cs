@@ -19,7 +19,9 @@
 //   (fighting stance, feet planted:)
 //   ppu=175
 //   root=<pelvis bone>   bob=<pixels down>,<phase>   (the body sinks and rises)
-//   sway=<pixels forward>,<phase>                    (and leans its weight a little forward and back)
+//   sway=<pixels forward>,<phase>                    (and shifts its weight forward as it sinks, same 0 -> 1 -> 0
+//                                                     shape as bob: with phase as bob's, a nearly straight back leg
+//                                                     keeps its length and does not have to bend much)
 //   plant=<thigh>,<shin>,<foot>   once per leg: the foot stays where it is, the knee bends to follow the body
 //                                              root=<pelvis bone>         (rises and falls with the feet)
 //                                              leg=<thigh>,<shin>,<foot>,<x:y x:y ...>   sole points; twice: near, far
@@ -162,7 +164,7 @@ public static class AnimBuilder
                 }
                 if (root)
                 {
-                    root.localPosition = basePos + new Vector3(sign * sway[0] / ppu * Wave(phi, sway[1]), -bob[0] / ppu * Breath(phi, bob[1]), 0);
+                    root.localPosition = basePos + new Vector3(sign * sway[0] / ppu * Breath(phi, sway[1]), -bob[0] / ppu * Breath(phi, bob[1]), 0);
                     posX.AddKey(time, root.localPosition.x);
                     posY.AddKey(time, root.localPosition.y);
                 }

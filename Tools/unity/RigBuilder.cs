@@ -6,7 +6,7 @@
 // Weapons (images from Tools/rig/weapon_prep.py) and the character's prefab variant:
 //   ... --entry RigBuilder.Weapon --args '["Assets/.../Sabie.png", "path/Sabie.json", 175]'
 //   ... --entry RigBuilder.Variant --args '["Assets/.../X.psb", "Assets/.../X.prefab", "Assets/.../X.controller"]'
-//   ... --entry RigBuilder.WeaponSlot --args '["Assets/.../X.prefab", "path/X.rig.txt", "mana", "sabie", 131.6, 340.8, 24.6, 175, "Assets/.../Sabie.png", "ArmaInMana"]'
+//   ... --entry RigBuilder.WeaponSlot --args '["Assets/.../X.prefab", "path/X.rig.txt", "mana", "sabie", 131.6, 340.8, 24.6, 175, ["Sabia de fier|Assets/.../Sabie_Fier.png", "Sabia tatălui|Assets/.../Sabia_Tatalui.png"], "ArmaInMana"]'
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -234,11 +234,15 @@ public static class RigBuilder
 
     /// <summary>Weapon slot in a character variant: an "Arma" sprite on the hand bone, at the grip (canvas pixels)
     /// and angle (degrees, counter-clockwise) the drawing holds the weapon, drawn in the place of the PSB layer
-    /// that had the drawn weapon (that layer is turned off). If the project has a component named componentType,
-    /// it is added to the root and its "slot" and "arma" fields are set.</summary>
+    /// that had the drawn weapon (that layer is turned off). weapons are "Name|Assets/.../Weapon.png"; the first is
+    /// in the hand. If the project has a component named componentType, it is added to the root and its fields are
+    /// set: "slot" (the sprite renderer), "arme" (a list of {nume, imagine}) and "aleasa" (0).</summary>
     public static string WeaponSlot(string variantPath, string rigTxt, string handBone, string psbLayer, float gripX, float gripY,
-                                    float angleDeg, float pixelsPerUnit, string spritePath, string componentType)
+                                    float angleDeg, float pixelsPerUnit, string[] weapons, string componentType)
     {
+        var list = weapons.Select(w => w.Split('|')).Select(f => (name: f[0], sprite: AssetDatabase.LoadAssetAtPath<Sprite>(f[1]), path: f[1])).ToList();
+        var missing = list.Where(w => w.sprite == null).Select(w => w.path).ToList();
+        if (list.Count == 0 || missing.Count > 0) return "no weapons, or no sprite at: " + string.Join(", ", missing);
         Vector2 head = Vector2.zero;
         foreach (var line in File.ReadAllLines(rigTxt))
         {
@@ -262,7 +266,7 @@ public static class RigBuilder
             slotTf.localScale = Vector3.one;
             var sr = slotTf.GetComponent<SpriteRenderer>();
             if (sr == null) sr = slotTf.gameObject.AddComponent<SpriteRenderer>();
-            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            sr.sprite = list[0].sprite;
             sr.sharedMaterial = layer.sharedMaterial;
             sr.sortingLayerID = layer.sortingLayerID;
             sr.sortingOrder = layer.sortingOrder;
@@ -277,13 +281,20 @@ public static class RigBuilder
                 if (c == null) c = root.AddComponent(type);
                 var so = new SerializedObject(c);
                 so.FindProperty("slot").objectReferenceValue = sr;
-                so.FindProperty("arma").objectReferenceValue = sr.sprite;
+                var arme = so.FindProperty("arme");
+                arme.arraySize = list.Count;
+                for (int i = 0; i < list.Count; i++)
+                {
+                    arme.GetArrayElementAtIndex(i).FindPropertyRelative("nume").stringValue = list[i].name;
+                    arme.GetArrayElementAtIndex(i).FindPropertyRelative("imagine").objectReferenceValue = list[i].sprite;
+                }
+                so.FindProperty("aleasa").intValue = 0;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 comp = type.FullName;
             }
             PrefabUtility.SaveAsPrefabAsset(root, variantPath);
             return $"Arma on {hand.name} at {slotTf.localPosition} rot {slotTf.localEulerAngles.z:0.0}, order {sr.sortingOrder} " +
-                   $"(layer {psbLayer} off), sprite {Path.GetFileName(spritePath)}, {comp}";
+                   $"(layer {psbLayer} off), weapons {string.Join(", ", list.Select(w => w.name))}, {comp}";
         }
         finally { PrefabUtility.UnloadPrefabContents(root); }
     }

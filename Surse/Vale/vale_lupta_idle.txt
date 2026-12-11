@@ -8,10 +8,12 @@ keys=32
 facing=right
 ppu=175
 
-# corpul: coboară 7 px și se lasă puțin în față; respiră sus (faza 0.5 = plin când e sus)
+# corpul: coboară 5 px și în același timp își mută greutatea 7 px în față, ca piciorul din spate (aproape întins)
+# să-și păstreze lungimea; altfel genunchiul lui se îndoaie mult și coapsa iese de sub pulpană.
+# Respiră sus (faza 0.5 = plin când e sus).
 root=bazin
-bob=7,0
-sway=2,0.25
+bob=5,0
+sway=7,0
 breathe=trunchi,0.012,0.006,0.5
 plant=coapsa_inapoi,gamba_inapoi,laba_inapoi
 plant=coapsa_inainte,gamba_inainte,laba_inainte
@@ -28,7 +30,6 @@ wobble=mana,1.5,0.26
 # scutul
 wobble=scut,1.0,0.12
 
-# pulpanele hainei
-wobble=pulpana_st,1.2,0.30
+# pulpanele hainei (cea din stânga stă pe coapsa din spate și se mișcă odată cu ea)
 wobble=pulpana_mij,1.5,0.35
 wobble=pulpana_dr,1.2,0.32

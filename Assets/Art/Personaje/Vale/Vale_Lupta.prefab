@@ -81,12 +81,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 9
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 481db1fa0befd644ca40168156985d23, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 19a234ce9cd6da14c94e6d6e6da2975c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2.44, y: 0.56}
+  m_Size: {x: 2.4114287, y: 0.6742857}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -218,7 +218,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ArmaInMana
   slot: {fileID: 6843758884306569837}
-  arma: {fileID: 21300000, guid: 481db1fa0befd644ca40168156985d23, type: 3}
+  arme:
+  - nume: Sabia de fier
+    imagine: {fileID: 21300000, guid: 19a234ce9cd6da14c94e6d6e6da2975c, type: 3}
+  - nume: "Sabia tat\u0103lui"
+    imagine: {fileID: 21300000, guid: 3e29da2ffdad5b442872625411578368, type: 3}
+  aleasa: 0
 --- !u!4 &5388368255644720890 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2703779870597998154, guid: b12b773da2564e44db8424a8d6cb91da, type: 3}

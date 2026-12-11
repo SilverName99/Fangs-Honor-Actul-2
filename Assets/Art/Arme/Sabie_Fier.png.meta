@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 481db1fa0befd644ca40168156985d23
+guid: 19a234ce9cd6da14c94e6d6e6da2975c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7143010019078409356
-    second: Sabie_Vale_0
+      213: -4123754054150099123
+    second: Sabie_Fier_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,7 +50,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 9
-  spritePivot: {x: 0.18074, y: 0.4701}
+  spritePivot: {x: 0.18603, y: 0.47922}
   spritePixelsToUnits: 175
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sabie_Vale_0
+      name: Sabie_Fier_0
       rect:
         serializedVersion: 2
         x: 3
-        y: 1
-        width: 422
-        height: 96
+        y: 3
+        width: 417
+        height: 112
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c8c893e54c1112360800000000000000
-      internalID: 7143010019078409356
+      spriteID: d4f6e4d498b75c6c0800000000000000
+      internalID: -4123754054150099123
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sabie_Vale_0: 7143010019078409356
+      Sabie_Fier_0: -4123754054150099123
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

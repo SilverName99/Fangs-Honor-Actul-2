@@ -931,7 +931,13 @@
   },
   {
    "name": "pulpana_st",
-   "bone": "pulpana_st",
+   "chain": [
+    "bazin",
+    "coapsa_inapoi"
+   ],
+   "radii": [
+    45
+   ],
    "polygons": [
     [
      [
@@ -1389,6 +1395,14 @@
     ],
     [
      245,
+     612
+    ],
+    [
+     200,
+     612
+    ],
+    [
+     200,
      520
     ],
     [

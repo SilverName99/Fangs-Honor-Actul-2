@@ -112,7 +112,7 @@ ScriptedImporter:
     spriteID: 33646d06000000000000000000000000
     spriteBone:
     - name: mana
-      guid: 5c7d18624829dc647ae20a4a3d996c42
+      guid: 8b6ed083231c6d945a30344cf246513e
       position: {x: 16, y: 39, z: 0}
       rotation: {x: 0, y: 0, z: -0.14521314, w: 0.9894004}
       length: 41.761227
@@ -187,7 +187,7 @@ ScriptedImporter:
     spriteID: a63b09c4000000000000000000000000
     spriteBone:
     - name: trunchi
-      guid: 764dcb0405f77ff4fae4840d8bd4bc6e
+      guid: ec794775879c79645a6854dbc17025fa
       position: {x: 212, y: -95, z: 0}
       rotation: {x: 0, y: 0, z: 0.7097016, w: 0.7045024}
       length: 272.00735
@@ -196,7 +196,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283207679
     - name: brat_sus
-      guid: af3ca717ecd75dd4096f122173adc8a7
+      guid: 3665b5488b4e36b43bd443f3b16ee295
       position: {x: 255.72836, y: 98.12235, z: 0}
       rotation: {x: 0, y: 0, z: -0.9328233, w: -0.3603341}
       length: 127.47549
@@ -205,7 +205,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236329
     - name: antebrat
-      guid: fee4567237805a8489f42252fb8577e3
+      guid: 1181c8bfa4ae3854abbf011acd9a9713
       position: {x: 127.47548, y: -0.00002682209, z: 0}
       rotation: {x: 0, y: 0, z: 0.7105732, w: 0.7036233}
       length: 75.82216
@@ -1722,7 +1722,7 @@ ScriptedImporter:
     spriteID: 417ae793000000000000000000000000
     spriteBone:
     - name: mana
-      guid: 5c7d18624829dc647ae20a4a3d996c42
+      guid: 8b6ed083231c6d945a30344cf246513e
       position: {x: 47, y: 54, z: 0}
       rotation: {x: 0, y: 0, z: -0.14521314, w: 0.9894004}
       length: 41.761227
@@ -1797,7 +1797,7 @@ ScriptedImporter:
     spriteID: 28d9f771000000000000000000000000
     spriteBone:
     - name: scut
-      guid: ae4155a461dbe4c40891f507262abdb1
+      guid: bcc445b06af1f304a8ed70b6db7c1a85
       position: {x: 25, y: 300, z: 0}
       rotation: {x: 0, y: 0, z: -0.4559031, w: 0.89002943}
       length: 154.02922
@@ -1872,7 +1872,7 @@ ScriptedImporter:
     spriteID: 2b783391000000000000000000000000
     spriteBone:
     - name: trunchi
-      guid: 764dcb0405f77ff4fae4840d8bd4bc6e
+      guid: ec794775879c79645a6854dbc17025fa
       position: {x: 63, y: -263, z: 0}
       rotation: {x: 0, y: 0, z: 0.7097016, w: 0.7045024}
       length: 272.00735
@@ -1881,7 +1881,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283207679
     - name: cap
-      guid: cdccb65ab8ba8164ba9ce88f671e4c84
+      guid: 3209614f7fd61ae46834f9fdc9d47f0c
       position: {x: 275.00726, y: -0.022049308, z: 0}
       rotation: {x: 0, y: 0, z: -0.06199091, w: 0.99807674}
       length: 145.99315
@@ -3678,7 +3678,7 @@ ScriptedImporter:
     spriteID: b4626926000000000000000000000000
     spriteBone:
     - name: pulpana_mij
-      guid: c32a45670173142418584c7385b3907f
+      guid: a13f3e4e605a98e4886abe9f71b8282a
       position: {x: 34, y: 119, z: 0}
       rotation: {x: 0, y: 0, z: -0.6683812, w: 0.7438189}
       length: 112.64102
@@ -3752,35 +3752,124 @@ ScriptedImporter:
       height: 173
     spriteID: 48d71761000000000000000000000000
     spriteBone:
-    - name: pulpana_st
-      guid: 5759bc2721e11144eb51b7bdeca74cdb
-      position: {x: 123, y: 168, z: 0}
-      rotation: {x: 0, y: 0, z: -0.81983376, w: 0.5726016}
-      length: 159.76546
+    - name: bazin
+      guid: 0e7c873a2cf12564390b39906102e6eb
+      position: {x: 188, y: 163, z: 0}
+      rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+      length: 50
       parentId: -1
       color:
         serializedVersion: 2
-        rgba: 4290576204
+        rgba: 4283190527
+    - name: coapsa_inapoi
+      guid: 4b2ada46046059f4ca2b5ab4fe20d256
+      position: {x: -25.000002, y: 44.999996, z: 0}
+      rotation: {x: 0, y: 0, z: -0.9710385, w: -0.23892306}
+      length: 165.94577
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4294932812
     spriteOutline: []
     vertices:
-    - position: {x: 0, y: 0}
+    - position: {x: 132, y: 173}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.884
+        weight1: 0.116
         weight2: 0
         weight3: 0
         boneIndex0: 0
-        boneIndex1: 0
+        boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 187, y: 0}
+    - position: {x: 144, y: 173}
+      boneWeight:
+        weight0: 0.939
+        weight1: 0.061
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 161}
+      boneWeight:
+        weight0: 0.8225
+        weight1: 0.1775
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 161}
+      boneWeight:
+        weight0: 0.7447
+        weight1: 0.2553
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 173}
+      boneWeight:
+        weight0: 0.9779
+        weight1: 0.0221
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 161}
+      boneWeight:
+        weight0: 0.8896
+        weight1: 0.1104
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 173}
+      boneWeight:
+        weight0: 0.9979
+        weight1: 0.0021
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 161}
+      boneWeight:
+        weight0: 0.9432
+        weight1: 0.0568
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 173}
       boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
-        boneIndex1: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 161}
+      boneWeight:
+        weight0: 0.9805
+        weight1: 0.0195
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 187, y: 173}
@@ -3790,26 +3879,2206 @@ ScriptedImporter:
         weight2: 0
         weight3: 0
         boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 161}
+      boneWeight:
+        weight0: 0.9936
+        weight1: 0.0064
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 149}
+      boneWeight:
+        weight0: 0.6672
+        weight1: 0.3328
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 149}
+      boneWeight:
+        weight0: 0.5771
+        weight1: 0.4229
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 149}
+      boneWeight:
+        weight0: 0.7522
+        weight1: 0.2478
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 149}
+      boneWeight:
+        weight0: 0.8291
+        weight1: 0.1709
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 149}
+      boneWeight:
+        weight0: 0.8951
+        weight1: 0.1049
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 149}
+      boneWeight:
+        weight0: 0.9274
+        weight1: 0.0726
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 149}
+      boneWeight:
+        weight0: 0.9612
+        weight1: 0.0388
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 173}
+    - position: {x: 60, y: 149}
+      boneWeight:
+        weight0: 0.9142
+        weight1: 0.0858
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 137}
+      boneWeight:
+        weight0: 0.9889
+        weight1: 0.0111
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 137}
       boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 149}
+      boneWeight:
+        weight0: 0.8524
+        weight1: 0.1476
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 137}
+      boneWeight:
+        weight0: 0.9576
+        weight1: 0.0424
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 149}
+      boneWeight:
+        weight0: 0.7788
+        weight1: 0.2212
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 137}
+      boneWeight:
+        weight0: 0.9091
+        weight1: 0.0909
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 149}
+      boneWeight:
+        weight0: 0.6963
+        weight1: 0.3037
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 137}
+      boneWeight:
+        weight0: 0.8462
+        weight1: 0.1538
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 149}
+      boneWeight:
+        weight0: 0.6075
+        weight1: 0.3925
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 137}
+      boneWeight:
+        weight0: 0.7717
+        weight1: 0.2283
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 149}
+      boneWeight:
+        weight0: 0.5155
+        weight1: 0.4845
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 137}
+      boneWeight:
+        weight0: 0.6884
+        weight1: 0.3116
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 137}
+      boneWeight:
+        weight0: 0.5992
+        weight1: 0.4008
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 137}
+      boneWeight:
+        weight0: 0.507
+        weight1: 0.493
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 137}
+      boneWeight:
+        weight0: 0.5854
+        weight1: 0.4146
+        weight2: 0
+        weight3: 0
         boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 137}
+      boneWeight:
+        weight0: 0.6752
+        weight1: 0.3248
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 137}
+      boneWeight:
+        weight0: 0.7595
+        weight1: 0.2405
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 137}
+      boneWeight:
+        weight0: 0.8051
+        weight1: 0.1949
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 137}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 125}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 125}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 125}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 125}
+      boneWeight:
+        weight0: 0.9999
+        weight1: 0.0001
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 125}
+      boneWeight:
+        weight0: 0.9868
+        weight1: 0.0132
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 125}
+      boneWeight:
+        weight0: 0.9539
+        weight1: 0.0461
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 125}
+      boneWeight:
+        weight0: 0.9039
+        weight1: 0.0961
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 125}
+      boneWeight:
+        weight0: 0.8398
+        weight1: 0.1602
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 125}
+      boneWeight:
+        weight0: 0.7644
+        weight1: 0.2356
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 125}
+      boneWeight:
+        weight0: 0.6805
+        weight1: 0.3195
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 125}
+      boneWeight:
+        weight0: 0.5909
+        weight1: 0.4091
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 125}
+      boneWeight:
+        weight0: 0.5014
+        weight1: 0.4986
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 125}
+      boneWeight:
+        weight0: 0.5937
+        weight1: 0.4063
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 125}
+      boneWeight:
+        weight0: 0.6464
+        weight1: 0.3536
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 113}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 113}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 113}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 113}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 113}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 113}
+      boneWeight:
+        weight0: 0.9996
+        weight1: 0.0004
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 113}
+      boneWeight:
+        weight0: 0.9846
+        weight1: 0.0154
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 113}
+      boneWeight:
+        weight0: 0.95
+        weight1: 0.05
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 113}
+      boneWeight:
+        weight0: 0.8987
+        weight1: 0.1013
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 113}
+      boneWeight:
+        weight0: 0.8334
+        weight1: 0.1666
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 113}
+      boneWeight:
+        weight0: 0.7571
+        weight1: 0.2429
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 113}
+      boneWeight:
+        weight0: 0.6725
+        weight1: 0.3275
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 113}
+      boneWeight:
+        weight0: 0.5826
+        weight1: 0.4174
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 113}
+      boneWeight:
+        weight0: 0.5288
+        weight1: 0.4712
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 113}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 101}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 101}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 101}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 101}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 101}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 101}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 101}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 101}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 101}
+      boneWeight:
+        weight0: 0.9991
+        weight1: 0.0009
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 101}
+      boneWeight:
+        weight0: 0.9822
+        weight1: 0.0178
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 101}
+      boneWeight:
+        weight0: 0.946
+        weight1: 0.054
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 101}
+      boneWeight:
+        weight0: 0.8933
+        weight1: 0.1067
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 101}
+      boneWeight:
+        weight0: 0.8269
+        weight1: 0.1731
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 101}
+      boneWeight:
+        weight0: 0.7497
+        weight1: 0.2503
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 101}
+      boneWeight:
+        weight0: 0.7008
+        weight1: 0.2992
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 89}
+      boneWeight:
+        weight0: 0.9985
+        weight1: 0.0015
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 89}
+      boneWeight:
+        weight0: 0.9797
+        weight1: 0.0203
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 89}
+      boneWeight:
+        weight0: 0.9418
+        weight1: 0.0582
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 89}
+      boneWeight:
+        weight0: 0.8877
+        weight1: 0.1123
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 89}
+      boneWeight:
+        weight0: 0.8498
+        weight1: 0.1502
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 12, y: 89}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 12, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 77}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 77}
+      boneWeight:
+        weight0: 0.9976
+        weight1: 0.0024
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 77}
+      boneWeight:
+        weight0: 0.977
+        weight1: 0.023
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 77}
+      boneWeight:
+        weight0: 0.9561
+        weight1: 0.0439
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 12, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 65}
+      boneWeight:
+        weight0: 0.9998
+        weight1: 0.0002
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 65}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 12, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 53}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 12, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 41}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 12, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 29}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 12, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 17}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 36, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 24, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 48, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 180, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 187, y: 5}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 72, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 60, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 84, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 96, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 108, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 156, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000i
+    indices: 000000000100000002000000000000000200000003000000010000000400000005000000010000000500000002000000040000000600000007000000040000000700000005000000060000000800000009000000060000000900000007000000080000000a0000000b000000080000000b0000000900000003000000020000000c000000030000000c0000000d00000002000000050000000e000000020000000e0000000c00000005000000070000000f000000050000000f0000000e00000007000000090000001000000007000000100000000f000000090000000b00000011000000090000001100000010000000120000001300000014000000120000001400000015000000130000001600000017000000130000001700000014000000160000001800000019000000160000001900000017000000180000001a0000001b000000180000001b000000190000001a0000001c0000001d0000001a0000001d0000001b0000001c0000001e0000001f0000001c0000001f0000001d0000001e0000000d000000200000001e000000200000001f0000000d0000000c000000210000000d00000021000000200000000c0000000e000000220000000c00000022000000210000000e0000000f000000230000000e00000023000000220000000f00000010000000240000000f000000240000002300000010000000110000002500000010000000250000002400000026000000150000002700000026000000270000002800000015000000140000002900000015000000290000002700000014000000170000002a000000140000002a0000002900000017000000190000002b000000170000002b0000002a000000190000001b0000002c000000190000002c0000002b0000001b0000001d0000002d0000001b0000002d0000002c0000001d0000001f0000002e0000001d0000002e0000002d0000001f000000200000002f0000001f0000002f0000002e00000020000000210000003000000020000000300000002f000000210000002200000031000000210000003100000030000000220000002300000032000000220000003200000031000000230000002400000033000000230000003300000032000000240000002500000034000000240000003400000033000000280000002700000035000000280000003500000036000000270000002900000037000000270000003700000035000000290000002a000000380000002900000038000000370000002a0000002b000000390000002a00000039000000380000002b0000002c0000003a0000002b0000003a000000390000002c0000002d0000003b0000002c0000003b0000003a0000002d0000002e0000003c0000002d0000003c0000003b0000002e0000002f0000003d0000002e0000003d0000003c0000002f000000300000003e0000002f0000003e0000003d00000030000000310000003f000000300000003f0000003e00000031000000320000004000000031000000400000003f000000320000003300000041000000320000004100000040000000330000003400000042000000330000004200000041000000430000003600000044000000430000004400000045000000360000003500000046000000360000004600000044000000350000003700000047000000350000004700000046000000370000003800000048000000370000004800000047000000380000003900000049000000380000004900000048000000390000003a0000004a000000390000004a000000490000003a0000003b0000004b0000003a0000004b0000004a0000003b0000003c0000004c0000003b0000004c0000004b0000003c0000003d0000004d0000003c0000004d0000004c0000003d0000003e0000004e0000003d0000004e0000004d0000003e0000003f0000004f0000003e0000004f0000004e0000003f00000040000000500000003f000000500000004f000000400000004100000051000000400000005100000050000000410000004200000052000000410000005200000051000000450000004400000053000000450000005300000054000000440000004600000055000000440000005500000053000000460000004700000056000000460000005600000055000000470000004800000057000000470000005700000056000000480000004900000058000000480000005800000057000000490000004a000000590000004900000059000000580000004a0000004b0000005a0000004a0000005a000000590000004b0000004c0000005b0000004b0000005b0000005a0000004c0000004d0000005c0000004c0000005c0000005b0000004d0000004e0000005d0000004d0000005d0000005c0000004e0000004f0000005e0000004e0000005e0000005d0000004f000000500000005f0000004f0000005f0000005e00000050000000510000006000000050000000600000005f00000051000000520000006100000051000000610000006000000062000000540000006300000062000000630000006400000054000000530000006500000054000000650000006300000053000000550000006600000053000000660000006500000055000000560000006700000055000000670000006600000056000000570000006800000056000000680000006700000057000000580000006900000057000000690000006800000058000000590000006a000000580000006a00000069000000590000005a0000006b000000590000006b0000006a0000005a0000005b0000006c0000005a0000006c0000006b0000005b0000005c0000006d0000005b0000006d0000006c0000005c0000005d0000006e0000005c0000006e0000006d0000005d0000005e0000006f0000005d0000006f0000006e0000005e0000005f000000700000005e000000700000006f0000005f00000060000000710000005f0000007100000070000000600000006100000072000000600000007200000071000000640000006300000073000000640000007300000074000000630000006500000075000000630000007500000073000000650000006600000076000000650000007600000075000000660000006700000077000000660000007700000076000000670000006800000078000000670000007800000077000000680000006900000079000000680000007900000078000000690000006a0000007a000000690000007a000000790000006a0000006b0000007b0000006a0000007b0000007a0000006b0000006c0000007c0000006b0000007c0000007b0000006c0000006d0000007d0000006c0000007d0000007c0000006d0000006e0000007e0000006d0000007e0000007d0000006e0000006f0000007f0000006e0000007f0000007e0000006f00000070000000800000006f000000800000007f00000070000000710000008100000070000000810000008000000071000000720000008200000071000000820000008100000083000000740000008400000083000000840000008500000074000000730000008600000074000000860000008400000073000000750000008700000073000000870000008600000075000000760000008800000075000000880000008700000076000000770000008900000076000000890000008800000077000000780000008a000000770000008a0000008900000078000000790000008b000000780000008b0000008a000000790000007a0000008c000000790000008c0000008b0000007a0000007b0000008d0000007a0000008d0000008c0000007b0000007c0000008e0000007b0000008e0000008d0000007c0000007d0000008f0000007c0000008f0000008e0000007d0000007e000000900000007d000000900000008f0000007e0000007f000000910000007e00000091000000900000007f00000080000000920000007f000000920000009100000080000000810000009300000080000000930000009200000081000000820000009400000081000000940000009300000085000000840000009500000085000000950000009600000084000000860000009700000084000000970000009500000086000000870000009800000086000000980000009700000087000000880000009900000087000000990000009800000088000000890000009a000000880000009a00000099000000890000008a0000009b000000890000009b0000009a0000008a0000008b0000009c0000008a0000009c0000009b0000008b0000008c0000009d0000008b0000009d0000009c0000008c0000008d0000009e0000008c0000009e0000009d0000008d0000008e0000009f0000008d0000009f0000009e0000008e0000008f000000a00000008e000000a00000009f0000008f00000090000000a10000008f000000a1000000a00000009000000091000000a200000090000000a2000000a10000009100000092000000a300000091000000a3000000a20000009200000093000000a400000092000000a4000000a30000009300000094000000a500000093000000a5000000a40000009600000095000000a600000096000000a6000000a70000009500000097000000a800000095000000a8000000a60000009700000098000000a900000097000000a9000000a80000009800000099000000aa00000098000000aa000000a9000000990000009a000000ab00000099000000ab000000aa0000009a0000009b000000ac0000009a000000ac000000ab0000009b0000009c000000ad0000009b000000ad000000ac0000009c0000009d000000ae0000009c000000ae000000ad0000009d0000009e000000af0000009d000000af000000ae0000009e0000009f000000b00000009e000000b0000000af0000009f000000a0000000b10000009f000000b1000000b0000000a0000000a1000000b2000000a0000000b2000000b1000000a1000000a2000000b3000000a1000000b3000000b2000000a2000000a3000000b4000000a2000000b4000000b3000000a3000000a4000000b5000000a3000000b5000000b4000000a4000000a5000000b6000000a4000000b6000000b5000000a6000000a8000000b7000000a6000000b7000000b8000000a8000000a9000000b9000000a8000000b9000000b7000000a9000000aa000000ba000000a9000000ba000000b9000000aa000000ab000000bb000000aa000000bb000000ba000000ab000000ac000000bc000000ab000000bc000000bb000000ac000000ad000000bd000000ac000000bd000000bc000000ad000000ae000000be000000ad000000be000000bd000000ae000000af000000bf000000ae000000bf000000be000000af000000b0000000c0000000af000000c0000000bf000000b0000000b1000000c1000000b0000000c1000000c0000000b1000000b2000000c2000000b1000000c2000000c1000000b2000000b3000000c3000000b2000000c3000000c2000000b3000000b4000000c4000000b3000000c4000000c3000000b4000000b5000000c5000000b4000000c5000000c4000000b5000000b6000000c6000000b5000000c6000000c5000000b7000000b9000000c7000000b7000000c7000000c8000000b9000000ba000000c9000000b9000000c9000000c7000000ba000000bb000000ca000000ba000000ca000000c9000000bb000000bc000000cb000000bb000000cb000000ca000000bc000000bd000000cc000000bc000000cc000000cb000000bd000000be000000cd000000bd000000cd000000cc000000be000000bf000000ce000000be000000ce000000cd000000bf000000c0000000cf000000bf000000cf000000ce000000c0000000c1000000d0000000c0000000d0000000cf000000c1000000c2000000d1000000c1000000d1000000d0000000c2000000c3000000d2000000c2000000d2000000d1000000c3000000c4000000d3000000c3000000d3000000d2000000c4000000c5000000d4000000c4000000d4000000d3000000c5000000c6000000d5000000c5000000d5000000d4000000ca000000cb000000d6000000ca000000d6000000d7000000cb000000cc000000d8000000cb000000d8000000d6000000cc000000cd000000d9000000cc000000d9000000d8000000cd000000ce000000da000000cd000000da000000d9000000ce000000cf000000db000000ce000000db000000da000000cf000000d0000000dc000000cf000000dc000000db000000d0000000d1000000dd000000d0000000dd000000dc000000d2000000d3000000de000000d2000000de000000df000000i
     edges:
     - {x: 0, y: 1}
-    - {x: 1, y: 2}
-    - {x: 2, y: 3}
-    - {x: 3, y: 0}
+    - {x: 0, y: 3}
+    - {x: 1, y: 4}
+    - {x: 4, y: 6}
+    - {x: 6, y: 8}
+    - {x: 8, y: 10}
+    - {x: 10, y: 11}
+    - {x: 3, y: 13}
+    - {x: 11, y: 17}
+    - {x: 18, y: 19}
+    - {x: 18, y: 21}
+    - {x: 19, y: 22}
+    - {x: 22, y: 24}
+    - {x: 24, y: 26}
+    - {x: 26, y: 28}
+    - {x: 28, y: 30}
+    - {x: 13, y: 30}
+    - {x: 17, y: 37}
+    - {x: 21, y: 38}
+    - {x: 38, y: 40}
+    - {x: 37, y: 52}
+    - {x: 40, y: 54}
+    - {x: 52, y: 66}
+    - {x: 54, y: 67}
+    - {x: 67, y: 69}
+    - {x: 66, y: 82}
+    - {x: 69, y: 84}
+    - {x: 82, y: 97}
+    - {x: 84, y: 98}
+    - {x: 98, y: 100}
+    - {x: 97, y: 114}
+    - {x: 100, y: 116}
+    - {x: 114, y: 130}
+    - {x: 116, y: 131}
+    - {x: 131, y: 133}
+    - {x: 130, y: 148}
+    - {x: 133, y: 150}
+    - {x: 148, y: 165}
+    - {x: 166, y: 167}
+    - {x: 150, y: 167}
+    - {x: 165, y: 182}
+    - {x: 183, y: 184}
+    - {x: 166, y: 184}
+    - {x: 182, y: 198}
+    - {x: 199, y: 200}
+    - {x: 183, y: 200}
+    - {x: 199, y: 201}
+    - {x: 201, y: 202}
+    - {x: 209, y: 210}
+    - {x: 211, y: 212}
+    - {x: 198, y: 213}
+    - {x: 212, y: 213}
+    - {x: 214, y: 215}
+    - {x: 202, y: 215}
+    - {x: 214, y: 216}
+    - {x: 216, y: 217}
+    - {x: 217, y: 218}
+    - {x: 218, y: 219}
+    - {x: 219, y: 220}
+    - {x: 209, y: 221}
+    - {x: 220, y: 221}
+    - {x: 211, y: 222}
+    - {x: 222, y: 223}
+    - {x: 210, y: 223}
     tessellationDetail: 0
     uvTransform: {x: 607, y: 201}
     spritePosition: {x: 52, y: 241}
@@ -3828,7 +6097,7 @@ ScriptedImporter:
     spriteID: 12c519a7000000000000000000000000
     spriteBone:
     - name: pulpana_dr
-      guid: 9624d2ff051b33c40bf4e52e455de463
+      guid: 7b1c8c2970045e84cb348eeb67a8ceb0
       position: {x: 6, y: 94, z: 0}
       rotation: {x: 0, y: 0, z: -0.44397593, w: 0.8960387}
       length: 110.60289
@@ -3903,7 +6172,7 @@ ScriptedImporter:
     spriteID: a2521ba7000000000000000000000000
     spriteBone:
     - name: bazin
-      guid: 101720b089ee4064ab8dfab5ca22231d
+      guid: 0e7c873a2cf12564390b39906102e6eb
       position: {x: 162, y: 159, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
       length: 50
@@ -3912,7 +6181,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: trunchi
-      guid: 764dcb0405f77ff4fae4840d8bd4bc6e
+      guid: ec794775879c79645a6854dbc17025fa
       position: {x: 9.999999, y: 0.00000059604645, z: 0}
       rotation: {x: 0, y: 0, z: 0.0036763523, w: 0.99999326}
       length: 272.00735
@@ -10992,7 +13261,27 @@ ScriptedImporter:
         boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 168, y: 69}
+    - position: {x: 132, y: 69}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 69}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 69}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11003,6 +13292,16 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 156, y: 69}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 69}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11062,7 +13361,27 @@ ScriptedImporter:
         boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 168, y: 57}
+    - position: {x: 132, y: 57}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 57}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 57}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11073,6 +13392,16 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 156, y: 57}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 57}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11132,7 +13461,27 @@ ScriptedImporter:
         boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 168, y: 45}
+    - position: {x: 132, y: 45}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 45}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 45}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11143,6 +13492,16 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 156, y: 45}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 45}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11202,7 +13561,27 @@ ScriptedImporter:
         boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 168, y: 33}
+    - position: {x: 132, y: 33}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 33}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 33}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11213,6 +13592,16 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 156, y: 33}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 33}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11272,7 +13661,27 @@ ScriptedImporter:
         boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 168, y: 21}
+    - position: {x: 132, y: 21}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 21}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 21}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11283,6 +13692,16 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 156, y: 21}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 168, y: 21}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11333,6 +13752,36 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 228, y: 21}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 132, y: 9}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 9}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 9}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -11402,6 +13851,36 @@ ScriptedImporter:
         boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
+    - position: {x: 132, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 120, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 144, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 168, y: 0}
       boneWeight:
         weight0: 1
@@ -11443,7 +13922,7 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000100000002000000000000000200000003000000010000000400000005000000010000000500000002000000040000000600000007000000040000000700000005000000060000000800000009000000060000000900000007000000080000000a0000000b000000080000000b000000090000000a0000000c0000000d0000000a0000000d0000000b0000000c0000000e0000000f0000000c0000000f0000000d0000000e00000010000000110000000e000000110000000f00000010000000120000001300000010000000130000001100000014000000150000001600000014000000160000001700000015000000180000001900000015000000190000001600000018000000030000001a000000180000001a0000001900000003000000020000001b000000030000001b0000001a00000002000000050000001c000000020000001c0000001b00000005000000070000001d000000050000001d0000001c00000007000000090000001e000000070000001e0000001d000000090000000b0000001f000000090000001f0000001e0000000b0000000d000000200000000b000000200000001f0000000d0000000f000000210000000d00000021000000200000000f00000011000000220000000f000000220000002100000011000000130000002300000011000000230000002200000024000000250000002600000024000000260000002700000025000000170000002800000025000000280000002600000017000000160000002900000017000000290000002800000016000000190000002a000000160000002a00000029000000190000001a0000002b000000190000002b0000002a0000001a0000001b0000002c0000001a0000002c0000002b0000001b0000001c0000002d0000001b0000002d0000002c0000001c0000001d0000002e0000001c0000002e0000002d0000001d0000001e0000002f0000001d0000002f0000002e0000001e0000001f000000300000001e000000300000002f0000001f00000020000000310000001f000000310000003000000020000000210000003200000020000000320000003100000021000000220000003300000021000000330000003200000022000000230000003400000022000000340000003300000035000000270000003600000035000000360000003700000027000000260000003800000027000000380000003600000026000000280000003900000026000000390000003800000028000000290000003a000000280000003a00000039000000290000002a0000003b000000290000003b0000003a0000002a0000002b0000003c0000002a0000003c0000003b0000002b0000002c0000003d0000002b0000003d0000003c0000002c0000002d0000003e0000002c0000003e0000003d0000002d0000002e0000003f0000002d0000003f0000003e0000002e0000002f000000400000002e000000400000003f0000002f00000030000000410000002f000000410000004000000030000000310000004200000030000000420000004100000031000000320000004300000031000000430000004200000032000000330000004400000032000000440000004300000033000000340000004500000033000000450000004400000034000000460000004700000034000000470000004500000046000000480000004900000046000000490000004700000037000000360000004a000000370000004a0000004b00000036000000380000004c000000360000004c0000004a00000038000000390000004d000000380000004d0000004c000000390000003a0000004e000000390000004e0000004d0000003a0000003b0000004f0000003a0000004f0000004e0000003b0000003c000000500000003b000000500000004f0000003c0000003d000000510000003c00000051000000500000003d0000003e000000520000003d00000052000000510000003e0000003f000000530000003e00000053000000520000003f00000040000000540000003f000000540000005300000040000000410000005500000040000000550000005400000041000000420000005600000041000000560000005500000042000000430000005700000042000000570000005600000043000000440000005800000043000000580000005700000044000000450000005900000044000000590000005800000045000000470000005a000000450000005a0000005900000047000000490000005b000000470000005b0000005a000000490000005c0000005d000000490000005d0000005b0000005c0000005e0000005f0000005c0000005f0000005d0000004b0000004a000000600000004b00000060000000610000004a0000004c000000620000004a00000062000000600000004c0000004d000000630000004c00000063000000620000004d0000004e000000640000004d00000064000000630000004e0000004f000000650000004e00000065000000640000004f00000050000000660000004f000000660000006500000050000000510000006700000050000000670000006600000051000000520000006800000051000000680000006700000052000000530000006900000052000000690000006800000053000000540000006a000000530000006a0000006900000054000000550000006b000000540000006b0000006a00000055000000560000006c000000550000006c0000006b00000056000000570000006d000000560000006d0000006c00000057000000580000006e000000570000006e0000006d00000058000000590000006f000000580000006f0000006e000000590000005a0000007000000059000000700000006f0000005a0000005b000000710000005a00000071000000700000005b0000005d000000720000005b00000072000000710000005d0000005f000000730000005d000000730000007200000061000000600000007400000061000000740000007500000060000000620000007600000060000000760000007400000062000000630000007700000062000000770000007600000063000000640000007800000063000000780000007700000064000000650000007900000064000000790000007800000065000000660000007a000000650000007a0000007900000066000000670000007b000000660000007b0000007a00000067000000680000007c000000670000007c0000007b00000068000000690000007d000000680000007d0000007c000000690000006a0000007e000000690000007e0000007d0000006a0000006b0000007f0000006a0000007f0000007e0000006b0000006c000000800000006b000000800000007f0000006c0000006d000000810000006c00000081000000800000006d0000006e000000820000006d00000082000000810000006e0000006f000000830000006e00000083000000820000006f00000070000000840000006f000000840000008300000070000000710000008500000070000000850000008400000071000000720000008600000071000000860000008500000087000000880000008900000087000000890000008a000000880000008b0000008c000000880000008c0000008900000075000000740000008d000000750000008d0000008e00000074000000760000008f000000740000008f0000008d00000076000000770000009000000076000000900000008f000000770000007800000091000000770000009100000090000000780000007900000092000000780000009200000091000000790000007a000000930000007900000093000000920000007a0000007b000000940000007a00000094000000930000007b0000007c000000950000007b00000095000000940000007c0000007d000000960000007c00000096000000950000007d0000007e000000970000007d00000097000000960000007e0000007f000000980000007e00000098000000970000007f00000080000000990000007f000000990000009800000080000000810000009a000000800000009a0000009900000081000000820000009b000000810000009b0000009a00000082000000830000009c000000820000009c0000009b00000083000000840000009d000000830000009d0000009c00000084000000850000009e000000840000009e0000009d00000085000000860000009f000000850000009f0000009e0000008a00000089000000a00000008a000000a0000000a1000000890000008c000000a200000089000000a2000000a00000008e0000008d000000a30000008e000000a3000000a40000008d0000008f000000a50000008d000000a5000000a30000008f00000090000000a60000008f000000a6000000a50000009000000091000000a700000090000000a7000000a60000009100000092000000a800000091000000a8000000a70000009200000093000000a900000092000000a9000000a80000009300000094000000aa00000093000000aa000000a90000009400000095000000ab00000094000000ab000000aa0000009500000096000000ac00000095000000ac000000ab0000009600000097000000ad00000096000000ad000000ac0000009700000098000000ae00000097000000ae000000ad0000009800000099000000af00000098000000af000000ae000000990000009a000000b000000099000000b0000000af0000009a0000009b000000b10000009a000000b1000000b00000009b0000009c000000b20000009b000000b2000000b10000009c0000009d000000b30000009c000000b3000000b20000009d0000009e000000b40000009d000000b4000000b30000009e0000009f000000b50000009e000000b5000000b4000000a4000000a3000000b6000000a4000000b6000000b7000000a3000000a5000000b8000000a3000000b8000000b6000000a5000000a6000000b9000000a5000000b9000000b8000000a6000000a7000000ba000000a6000000ba000000b9000000a7000000a8000000bb000000a7000000bb000000ba000000a8000000a9000000bc000000a8000000bc000000bb000000a9000000aa000000bd000000a9000000bd000000bc000000aa000000ab000000be000000aa000000be000000bd000000ab000000ac000000bf000000ab000000bf000000be000000ac000000ad000000c0000000ac000000c0000000bf000000ad000000ae000000c1000000ad000000c1000000c0000000ae000000af000000c2000000ae000000c2000000c1000000af000000b0000000c3000000af000000c3000000c2000000b0000000b1000000c4000000b0000000c4000000c3000000b1000000b2000000c5000000b1000000c5000000c4000000b2000000b3000000c6000000b2000000c6000000c5000000b3000000b4000000c7000000b3000000c7000000c6000000b4000000b5000000c8000000b4000000c8000000c7000000b7000000b6000000c9000000b7000000c9000000ca000000b6000000b8000000cb000000b6000000cb000000c9000000b8000000b9000000cc000000b8000000cc000000cb000000b9000000ba000000cd000000b9000000cd000000cc000000ba000000bb000000ce000000ba000000ce000000cd000000bb000000bc000000cf000000bb000000cf000000ce000000bc000000bd000000d0000000bc000000d0000000cf000000bd000000be000000d1000000bd000000d1000000d0000000be000000bf000000d2000000be000000d2000000d1000000bf000000c0000000d3000000bf000000d3000000d2000000c0000000c1000000d4000000c0000000d4000000d3000000c1000000c2000000d5000000c1000000d5000000d4000000c2000000c3000000d6000000c2000000d6000000d5000000c3000000c4000000d7000000c3000000d7000000d6000000c4000000c5000000d8000000c4000000d8000000d7000000c5000000c6000000d9000000c5000000d9000000d8000000c6000000c7000000da000000c6000000da000000d9000000c7000000c8000000db000000c7000000db000000da000000ca000000c9000000dc000000ca000000dc000000dd000000c9000000cb000000de000000c9000000de000000dc000000cb000000cc000000df000000cb000000df000000de000000cc000000cd000000e0000000cc000000e0000000df000000cd000000ce000000e1000000cd000000e1000000e0000000ce000000cf000000e2000000ce000000e2000000e1000000cf000000d0000000e3000000cf000000e3000000e2000000d0000000d1000000e4000000d0000000e4000000e3000000d1000000d2000000e5000000d1000000e5000000e4000000d2000000d3000000e6000000d2000000e6000000e5000000d3000000d4000000e7000000d3000000e7000000e6000000d4000000d5000000e8000000d4000000e8000000e7000000d5000000d6000000e9000000d5000000e9000000e8000000d6000000d7000000ea000000d6000000ea000000e9000000d7000000d8000000eb000000d7000000eb000000ea000000d8000000d9000000ec000000d8000000ec000000eb000000d9000000da000000ed000000d9000000ed000000ec000000da000000db000000ee000000da000000ee000000ed000000dd000000dc000000ef000000dd000000ef000000f0000000dc000000de000000f1000000dc000000f1000000ef000000de000000df000000f2000000de000000f2000000f1000000df000000e0000000f3000000df000000f3000000f2000000e0000000e1000000f4000000e0000000f4000000f3000000e1000000e2000000f5000000e1000000f5000000f4000000e2000000e3000000f6000000e2000000f6000000f5000000e3000000e4000000f7000000e3000000f7000000f6000000e4000000e5000000f8000000e4000000f8000000f7000000e5000000e6000000f9000000e5000000f9000000f8000000e6000000e7000000fa000000e6000000fa000000f9000000e7000000e8000000fb000000e7000000fb000000fa000000e8000000e9000000fc000000e8000000fc000000fb000000e9000000ea000000fd000000e9000000fd000000fc000000ea000000eb000000fe000000ea000000fe000000fd000000eb000000ec000000ff000000eb000000ff000000fe000000ec000000ed00000000010000ec00000000010000ff000000ed000000ee00000001010000ed0000000101000000010000f0000000ef00000002010000f00000000201000003010000ef000000f100000004010000ef0000000401000002010000f1000000f200000005010000f10000000501000004010000f2000000f300000006010000f20000000601000005010000f3000000f400000007010000f30000000701000006010000f4000000f500000008010000f40000000801000007010000f5000000f600000009010000f50000000901000008010000f6000000f70000000a010000f60000000a01000009010000f7000000f80000000b010000f70000000b0100000a010000f8000000f90000000c010000f80000000c0100000b010000f9000000fa0000000d010000f90000000d0100000c010000fa000000fb0000000e010000fa0000000e0100000d010000fb000000fc0000000f010000fb0000000f0100000e010000fc000000fd00000010010000fc000000100100000f010000fd000000fe00000011010000fd0000001101000010010000fe000000ff00000012010000fe0000001201000011010000ff0000000001000013010000ff000000130100001201000000010000010100001401000000010000140100001301000002010000040100001501000002010000150100001601000004010000050100001701000004010000170100001501000005010000060100001801000005010000180100001701000006010000070100001901000006010000190100001801000007010000080100001a010000070100001a0100001901000008010000090100001b010000080100001b0100001a010000090100000a0100001c010000090100001c0100001b0100000a0100000b0100001d0100000a0100001d0100001c0100000b0100000c0100001e0100000b0100001e0100001d0100000c0100000d0100001f0100000c0100001f0100001e0100000d0100000e010000200100000d010000200100001f0100000e0100000f010000210100000e01000021010000200100000f01000010010000220100000f010000220100002101000010010000110100002301000010010000230100002201000011010000120100002401000011010000240100002301000012010000130100002501000012010000250100002401000013010000140100002601000013010000260100002501000027010000160100002801000027010000280100002901000016010000150100002a010000160100002a0100002801000015010000170100002b010000150100002b0100002a01000017010000180100002c010000170100002c0100002b01000018010000190100002d010000180100002d0100002c010000190100001a0100002e010000190100002e0100002d0100001a0100001b0100002f0100001a0100002f0100002e0100001b0100001c010000300100001b010000300100002f0100001c0100001d010000310100001c01000031010000300100001d0100001e010000320100001d01000032010000310100001e0100001f010000330100001e01000033010000320100001f01000020010000340100001f010000340100003301000020010000210100003501000020010000350100003401000021010000220100003601000021010000360100003501000022010000230100003701000022010000370100003601000023010000240100003801000023010000380100003701000024010000250100003901000024010000390100003801000025010000260100003a010000250100003a01000039010000280100002a0100003b010000280100003b0100003c0100002a0100002b0100003d0100002a0100003d0100003b0100002b0100002c0100003e0100002b0100003e0100003d0100002c0100002d0100003f0100002c0100003f0100003e0100002d0100002e010000400100002d010000400100003f0100002e0100002f010000410100002e01000041010000400100002f01000030010000420100002f010000420100004101000030010000310100004301000030010000430100004201000031010000320100004401000031010000440100004301000032010000330100004501000032010000450100004401000033010000340100004601000033010000460100004501000034010000350100004701000034010000470100004601000035010000360100004801000035010000480100004701000036010000370100004901000036010000490100004801000037010000380100004a010000370100004a0100004901000038010000390100004b010000380100004b0100004a010000390100003a0100004c010000390100004c0100004b0100003c0100003b0100004d0100003c0100004d0100004e0100003b0100003d0100004f0100003b0100004f0100004d0100003d0100003e010000500100003d010000500100004f0100003e0100003f010000510100003e01000051010000500100003f01000040010000520100003f010000520100005101000040010000410100005301000040010000530100005201000041010000420100005401000041010000540100005301000042010000430100005501000042010000550100005401000043010000440100005601000043010000560100005501000044010000450100005701000044010000570100005601000045010000460100005801000045010000580100005701000046010000470100005901000046010000590100005801000047010000480100005a010000470100005a0100005901000048010000490100005b010000480100005b0100005a010000490100004a0100005c010000490100005c0100005b0100004a0100004b0100005d0100004a0100005d0100005c0100004b0100004c0100005e0100004b0100005e0100005d0100004e0100004d0100005f0100004e0100005f010000600100004d0100004f010000610100004d010000610100005f0100004f01000050010000620100004f010000620100006101000050010000510100006301000050010000630100006201000051010000520100006401000051010000640100006301000052010000530100006501000052010000650100006401000053010000540100006601000053010000660100006501000054010000550100006701000054010000670100006601000055010000560100006801000055010000680100006701000056010000570100006901000056010000690100006801000057010000580100006a010000570100006a0100006901000058010000590100006b010000580100006b0100006a010000590100005a0100006c010000590100006c0100006b0100005a0100005b0100006d0100005a0100006d0100006c0100005b0100005c0100006e0100005b0100006e0100006d0100005c0100005d0100006f0100005c0100006f0100006e0100005d0100005e010000700100005d010000700100006f010000600100005f010000710100006001000071010000720100005f01000061010000730100005f010000730100007101000061010000620100007401000061010000740100007301000062010000630100007501000062010000750100007401000063010000640100007601000063010000760100007501000064010000650100007701000064010000770100007601000065010000660100007801000065010000780100007701000066010000670100007901000066010000790100007801000067010000680100007a010000670100007a0100007901000068010000690100007b010000680100007b0100007a010000690100006a0100007c010000690100007c0100007b0100006a0100006b0100007d0100006a0100007d0100007c0100006b0100006c0100007e0100006b0100007e0100007d0100006c0100006d0100007f0100006c0100007f0100007e0100006d0100006e010000800100006d010000800100007f0100006e0100006f010000810100006e01000081010000800100006f01000070010000820100006f010000820100008101000071010000730100008301000071010000830100008401000073010000740100008501000073010000850100008301000074010000750100008601000074010000860100008501000075010000760100008701000075010000870100008601000076010000770100008801000076010000880100008701000077010000780100008901000077010000890100008801000078010000790100008a010000780100008a01000089010000790100007a0100008b010000790100008b0100008a0100007a0100007b0100008c0100007a0100008c0100008b0100007b0100007c0100008d0100007b0100008d0100008c0100007c0100007d0100008e0100007c0100008e0100008d0100007d0100007e0100008f0100007d0100008f0100008e0100007e0100007f010000900100007e010000900100008f0100007f01000080010000910100007f010000910100009001000080010000810100009201000080010000920100009101000081010000820100009301000081010000930100009201000094010000950100009601000094010000960100009701000098010000990100009a010000980100009a0100009b01000099010000840100009c010000990100009c0100009a01000084010000830100009d010000840100009d0100009c01000083010000850100009e010000830100009e0100009d01000085010000860100009f010000850100009f0100009e0100008601000087010000a001000086010000a00100009f0100008701000088010000a101000087010000a1010000a00100008801000089010000a201000088010000a2010000a1010000890100008a010000a301000089010000a3010000a20100008a0100008b010000a40100008a010000a4010000a30100008b0100008c010000a50100008b010000a5010000a40100008c0100008d010000a60100008c010000a6010000a50100008d0100008e010000a70100008d010000a7010000a60100008e0100008f010000a80100008e010000a8010000a70100008f01000090010000a90100008f010000a9010000a80100009001000091010000aa01000090010000aa010000a90100009101000092010000ab01000091010000ab010000aa0100009201000093010000ac01000092010000ac010000ab0100009b0100009a010000ad0100009b010000ad010000ae0100009a0100009c010000af0100009a010000af010000ad0100009c0100009d010000b00100009c010000b0010000af0100009d0100009e010000b10100009d010000b1010000b00100009e0100009f010000b20100009e010000b2010000b10100009f010000a0010000b30100009f010000b3010000b2010000a0010000a1010000b4010000a0010000b4010000b3010000a1010000a2010000b5010000a1010000b5010000b4010000a2010000a3010000b6010000a2010000b6010000b5010000a3010000a4010000b7010000a3010000b7010000b6010000a4010000a5010000b8010000a4010000b8010000b7010000a5010000a6010000b9010000a5010000b9010000b8010000a6010000a7010000ba010000a6010000ba010000b9010000a7010000a8010000bb010000a7010000bb010000ba010000a8010000a9010000bc010000a8010000bc010000bb010000a9010000aa010000bd010000a9010000bd010000bc010000aa010000ab010000be010000aa010000be010000bd010000ab010000ac010000bf010000ab010000bf010000be010000c0010000ae010000c1010000c0010000c1010000c2010000ae010000ad010000c3010000ae010000c3010000c1010000ad010000af010000c4010000ad010000c4010000c3010000af010000b0010000c5010000af010000c5010000c4010000b0010000b1010000c6010000b0010000c6010000c5010000b1010000b2010000c7010000b1010000c7010000c6010000b2010000b3010000c8010000b2010000c8010000c7010000b3010000b4010000c9010000b3010000c9010000c8010000b4010000b5010000ca010000b4010000ca010000c9010000b5010000b6010000cb010000b5010000cb010000ca010000b6010000b7010000cc010000b6010000cc010000cb010000b7010000b8010000cd010000b7010000cd010000cc010000b8010000b9010000ce010000b8010000ce010000cd010000b9010000ba010000cf010000b9010000cf010000ce010000ba010000bb010000d0010000ba010000d0010000cf010000bb010000bc010000d1010000bb010000d1010000d0010000bc010000bd010000d2010000bc010000d2010000d1010000bd010000be010000d3010000bd010000d3010000d2010000be010000bf010000d4010000be010000d4010000d3010000bf010000d5010000d6010000bf010000d6010000d4010000c2010000c1010000d7010000c2010000d7010000d8010000c1010000c3010000d9010000c1010000d9010000d7010000c3010000c4010000da010000c3010000da010000d9010000c4010000c5010000db010000c4010000db010000da010000c5010000c6010000dc010000c5010000dc010000db010000c6010000c7010000dd010000c6010000dd010000dc010000c7010000c8010000de010000c7010000de010000dd010000c8010000c9010000df010000c8010000df010000de010000c9010000ca010000e0010000c9010000e0010000df010000ca010000cb010000e1010000ca010000e1010000e0010000cb010000cc010000e2010000cb010000e2010000e1010000cc010000cd010000e3010000cc010000e3010000e2010000cd010000ce010000e4010000cd010000e4010000e3010000ce010000cf010000e5010000ce010000e5010000e4010000cf010000d0010000e6010000cf010000e6010000e5010000d0010000d1010000e7010000d0010000e7010000e6010000d1010000d2010000e8010000d1010000e8010000e7010000d2010000d3010000e9010000d2010000e9010000e8010000d3010000d4010000ea010000d3010000ea010000e9010000d4010000d6010000eb010000d4010000eb010000ea010000ec010000d8010000ed010000ec010000ed010000ee010000d8010000d7010000ef010000d8010000ef010000ed010000d7010000d9010000f0010000d7010000f0010000ef010000d9010000da010000f1010000d9010000f1010000f0010000da010000db010000f2010000da010000f2010000f1010000db010000dc010000f3010000db010000f3010000f2010000dc010000dd010000f4010000dc010000f4010000f3010000dd010000de010000f5010000dd010000f5010000f4010000de010000df010000f6010000de010000f6010000f5010000df010000e0010000f7010000df010000f7010000f6010000e0010000e1010000f8010000e0010000f8010000f7010000e1010000e2010000f9010000e1010000f9010000f8010000e2010000e3010000fa010000e2010000fa010000f9010000e3010000e4010000fb010000e3010000fb010000fa010000e4010000e5010000fc010000e4010000fc010000fb010000e5010000e6010000fd010000e5010000fd010000fc010000e6010000e7010000fe010000e6010000fe010000fd010000e7010000e8010000ff010000e7010000ff010000fe010000e8010000e901000000020000e801000000020000ff010000e9010000ea01000001020000e90100000102000000020000ea010000eb01000002020000ea0100000202000001020000eb0100000302000004020000eb0100000402000002020000ee010000ed01000005020000ee0100000502000006020000ed010000ef01000007020000ed0100000702000005020000ef010000f001000008020000ef0100000802000007020000f0010000f101000009020000f00100000902000008020000f1010000f20100000a020000f10100000a02000009020000f2010000f30100000b020000f20100000b0200000a020000f3010000f40100000c020000f30100000c0200000b020000f4010000f50100000d020000f40100000d0200000c020000f5010000f60100000e020000f50100000e0200000d020000f6010000f70100000f020000f60100000f0200000e020000f7010000f801000010020000f7010000100200000f020000f8010000f901000011020000f80100001102000010020000f9010000fa01000012020000f90100001202000011020000fa010000fb01000013020000fa0100001302000012020000fb010000fc01000014020000fb0100001402000013020000fc010000fd01000015020000fc0100001502000014020000fd010000fe01000016020000fd0100001602000015020000fe010000ff01000017020000fe0100001702000016020000ff0100000002000018020000ff010000180200001702000000020000010200001902000000020000190200001802000001020000020200001a020000010200001a0200001902000002020000040200001b020000020200001b0200001a02000006020000050200001c020000060200001c0200001d02000005020000070200001e020000050200001e0200001c02000007020000080200001f020000070200001f0200001e02000008020000090200002002000008020000200200001f020000090200000a020000210200000902000021020000200200000a0200000b020000220200000a02000022020000210200000b0200000c020000230200000b02000023020000220200000c0200000d020000240200000c02000024020000230200000d0200000e020000250200000d02000025020000240200000e0200000f020000260200000e02000026020000250200000f02000010020000270200000f020000270200002602000010020000110200002802000010020000280200002702000011020000120200002902000011020000290200002802000012020000130200002a020000120200002a0200002902000013020000140200002b020000130200002b0200002a02000014020000150200002c020000140200002c0200002b02000015020000160200002d020000150200002d0200002c02000016020000170200002e020000160200002e0200002d02000017020000180200002f020000170200002f0200002e02000018020000190200003002000018020000300200002f020000190200001a020000310200001902000031020000300200001a0200001b020000320200001a02000032020000310200001b02000033020000340200001b02000034020000320200001c0200001e020000350200001c02000035020000360200001e0200001f020000370200001e02000037020000350200001f02000020020000380200001f020000380200003702000020020000210200003902000020020000390200003802000021020000220200003a020000210200003a0200003902000022020000230200003b020000220200003b0200003a02000023020000240200003c020000230200003c0200003b02000024020000250200003d020000240200003d0200003c02000025020000260200003e020000250200003e0200003d02000026020000270200003f020000260200003f0200003e02000027020000280200004002000027020000400200003f020000280200002902000041020000280200004102000040020000290200002a020000420200002902000042020000410200002a0200002b020000430200002a02000043020000420200002b0200002c020000440200002b02000044020000430200002c0200002d020000450200002c02000045020000440200002d0200002e020000460200002d02000046020000450200002e0200002f020000470200002e02000047020000460200002f02000030020000480200002f020000480200004702000030020000310200004902000030020000490200004802000031020000320200004a020000310200004a0200004902000032020000340200004b020000320200004b0200004a020000340200004c0200004d020000340200004d0200004b02000036020000350200004e020000360200004e0200004f02000035020000370200005002000035020000500200004e020000370200003802000051020000370200005102000050020000380200003902000052020000380200005202000051020000390200003a020000530200003902000053020000520200003a0200003b020000540200003a02000054020000530200003b0200003c020000550200003b02000055020000540200003c0200003d020000560200003c02000056020000550200003d0200003e020000570200003d02000057020000560200003e0200003f020000580200003e02000058020000570200003f02000040020000590200003f020000590200005802000040020000410200005a020000400200005a0200005902000041020000420200005b020000410200005b0200005a02000042020000430200005c020000420200005c0200005b02000043020000440200005d020000430200005d0200005c02000044020000450200005e020000440200005e0200005d02000045020000460200005f020000450200005f0200005e02000046020000470200006002000046020000600200005f020000470200004802000061020000470200006102000060020000480200004902000062020000480200006202000061020000490200004a020000630200004902000063020000620200004a0200004b020000640200004a02000064020000630200004b0200004d020000650200004b02000065020000640200006602000067020000680200006602000068020000690200006a0200004f0200006b0200006a0200006b0200006c0200004f0200004e0200006d0200004f0200006d0200006b0200004e020000500200006e0200004e0200006e0200006d02000050020000510200006f020000500200006f0200006e02000051020000520200007002000051020000700200006f020000520200005302000071020000520200007102000070020000530200005402000072020000530200007202000071020000540200005502000073020000540200007302000072020000550200005602000074020000550200007402000073020000560200005702000075020000560200007502000074020000570200005802000076020000570200007602000075020000580200005902000077020000580200007702000076020000590200005a020000780200005902000078020000770200005a0200005b020000790200005a02000079020000780200005b0200005c0200007a0200005b0200007a020000790200005c0200005d0200007b0200005c0200007b0200007a0200005d0200005e0200007c0200005d0200007c0200007b0200005e0200005f0200007d0200005e0200007d0200007c02000061020000620200007e020000610200007e0200007f02000062020000630200008002000062020000800200007e0200006302000064020000810200006302000081020000800200006402000065020000820200006402000082020000810200006c0200006b020000830200006c02000083020000840200006b0200006d020000850200006b02000085020000830200006d0200006e020000860200006d02000086020000850200006e0200006f020000870200006e02000087020000860200006f02000070020000880200006f020000880200008702000070020000710200008902000070020000890200008802000071020000720200008a020000710200008a0200008902000072020000730200008b020000720200008b0200008a02000073020000740200008c020000730200008c0200008b02000074020000750200008d020000740200008d0200008c02000075020000760200008e020000750200008e0200008d02000076020000770200008f020000760200008f0200008e02000077020000780200009002000077020000900200008f020000780200007902000091020000780200009102000090020000790200007a020000920200007902000092020000910200007a0200007b020000930200007a02000093020000920200007b0200007c020000940200007b02000094020000930200007c0200007d020000950200007c02000095020000940200007f0200007e020000960200007f02000096020000970200007e02000080020000980200007e020000980200009602000080020000810200009902000080020000990200009802000081020000820200009a020000810200009a0200009902000084020000830200009b020000840200009b0200009c02000083020000850200009d020000830200009d0200009b02000085020000860200009e020000850200009e0200009d02000086020000870200009f020000860200009f0200009e0200008702000088020000a002000087020000a00200009f0200008802000089020000a102000088020000a1020000a0020000890200008a020000a202000089020000a2020000a10200008a0200008b020000a30200008a020000a3020000a20200008b0200008c020000a40200008b020000a4020000a30200008c0200008d020000a50200008c020000a5020000a40200008d0200008e020000a60200008d020000a6020000a50200008e0200008f020000a70200008e020000a7020000a60200008f02000090020000a80200008f020000a8020000a70200009002000091020000a902000090020000a9020000a80200009102000092020000aa02000091020000aa020000a90200009202000093020000ab02000092020000ab020000aa0200009302000094020000ac02000093020000ac020000ab0200009402000095020000ad02000094020000ad020000ac020000ae0200009c020000af020000ae020000af020000b00200009c0200009b020000b10200009c020000b1020000af0200009b0200009d020000b20200009b020000b2020000b10200009d0200009e020000b30200009d020000b3020000b20200009e0200009f020000b40200009e020000b4020000b30200009f020000a0020000b50200009f020000b5020000b4020000a0020000a1020000b6020000a0020000b6020000b5020000a1020000a2020000b7020000a1020000b7020000b6020000a2020000a3020000b8020000a2020000b8020000b7020000a3020000a4020000b9020000a3020000b9020000b8020000a4020000a5020000ba020000a4020000ba020000b9020000a5020000a6020000bb020000a5020000bb020000ba020000a6020000a7020000bc020000a6020000bc020000bb020000a7020000a8020000bd020000a7020000bd020000bc020000a8020000a9020000be020000a8020000be020000bd020000a9020000aa020000bf020000a9020000bf020000be020000aa020000ab020000c0020000aa020000c0020000bf020000ab020000ac020000c1020000ab020000c1020000c0020000ac020000ad020000c2020000ac020000c2020000c1020000bc020000bd020000c3020000bc020000c3020000c4020000bd020000be020000c5020000bd020000c5020000c3020000be020000bf020000c6020000be020000c6020000c5020000bf020000c0020000c7020000bf020000c7020000c6020000c0020000c1020000c8020000c0020000c8020000c7020000c1020000c2020000c9020000c1020000c9020000c8020000c4020000c3020000ca020000c4020000ca020000cb020000c3020000c5020000cc020000c3020000cc020000ca020000c5020000c6020000cd020000c5020000cd020000cc020000c6020000c7020000ce020000c6020000ce020000cd020000c7020000c8020000cf020000c7020000cf020000ce020000c8020000c9020000d0020000c8020000d0020000cf020000cb020000ca020000d1020000cb020000d1020000d2020000ca020000cc020000d3020000ca020000d3020000d1020000cc020000cd020000d4020000cc020000d4020000d3020000cd020000ce020000d5020000cd020000d5020000d4020000ce020000cf020000d6020000ce020000d6020000d5020000cf020000d0020000d7020000cf020000d7020000d6020000d2020000d1020000d8020000d2020000d8020000d9020000d1020000d3020000da020000d1020000da020000d8020000d3020000d4020000db020000d3020000db020000da020000d4020000d5020000dc020000d4020000dc020000db020000d5020000d6020000dd020000d5020000dd020000dc020000d6020000d7020000de020000d6020000de020000dd020000d9020000d8020000df020000d9020000df020000e0020000d8020000da020000e1020000d8020000e1020000df020000da020000db020000e2020000da020000e2020000e1020000db020000dc020000e3020000db020000e3020000e2020000dc020000dd020000e4020000dc020000e4020000e3020000dd020000de020000e5020000dd020000e5020000e4020000e0020000df020000e6020000e0020000e6020000e7020000df020000e1020000e8020000df020000e8020000e6020000e1020000e2020000e9020000e1020000e9020000e8020000e2020000e3020000ea020000e2020000ea020000e9020000e3020000e4020000eb020000e3020000eb020000ea020000e7020000e6020000ec020000e7020000ec020000ed020000e6020000e8020000ee020000e6020000ee020000ec020000e8020000e9020000ef020000e8020000ef020000ee020000i
+    indices: 000000000100000002000000000000000200000003000000010000000400000005000000010000000500000002000000040000000600000007000000040000000700000005000000060000000800000009000000060000000900000007000000080000000a0000000b000000080000000b000000090000000a0000000c0000000d0000000a0000000d0000000b0000000c0000000e0000000f0000000c0000000f0000000d0000000e00000010000000110000000e000000110000000f00000010000000120000001300000010000000130000001100000014000000150000001600000014000000160000001700000015000000180000001900000015000000190000001600000018000000030000001a000000180000001a0000001900000003000000020000001b000000030000001b0000001a00000002000000050000001c000000020000001c0000001b00000005000000070000001d000000050000001d0000001c00000007000000090000001e000000070000001e0000001d000000090000000b0000001f000000090000001f0000001e0000000b0000000d000000200000000b000000200000001f0000000d0000000f000000210000000d00000021000000200000000f00000011000000220000000f000000220000002100000011000000130000002300000011000000230000002200000024000000250000002600000024000000260000002700000025000000170000002800000025000000280000002600000017000000160000002900000017000000290000002800000016000000190000002a000000160000002a00000029000000190000001a0000002b000000190000002b0000002a0000001a0000001b0000002c0000001a0000002c0000002b0000001b0000001c0000002d0000001b0000002d0000002c0000001c0000001d0000002e0000001c0000002e0000002d0000001d0000001e0000002f0000001d0000002f0000002e0000001e0000001f000000300000001e000000300000002f0000001f00000020000000310000001f000000310000003000000020000000210000003200000020000000320000003100000021000000220000003300000021000000330000003200000022000000230000003400000022000000340000003300000035000000270000003600000035000000360000003700000027000000260000003800000027000000380000003600000026000000280000003900000026000000390000003800000028000000290000003a000000280000003a00000039000000290000002a0000003b000000290000003b0000003a0000002a0000002b0000003c0000002a0000003c0000003b0000002b0000002c0000003d0000002b0000003d0000003c0000002c0000002d0000003e0000002c0000003e0000003d0000002d0000002e0000003f0000002d0000003f0000003e0000002e0000002f000000400000002e000000400000003f0000002f00000030000000410000002f000000410000004000000030000000310000004200000030000000420000004100000031000000320000004300000031000000430000004200000032000000330000004400000032000000440000004300000033000000340000004500000033000000450000004400000034000000460000004700000034000000470000004500000046000000480000004900000046000000490000004700000037000000360000004a000000370000004a0000004b00000036000000380000004c000000360000004c0000004a00000038000000390000004d000000380000004d0000004c000000390000003a0000004e000000390000004e0000004d0000003a0000003b0000004f0000003a0000004f0000004e0000003b0000003c000000500000003b000000500000004f0000003c0000003d000000510000003c00000051000000500000003d0000003e000000520000003d00000052000000510000003e0000003f000000530000003e00000053000000520000003f00000040000000540000003f000000540000005300000040000000410000005500000040000000550000005400000041000000420000005600000041000000560000005500000042000000430000005700000042000000570000005600000043000000440000005800000043000000580000005700000044000000450000005900000044000000590000005800000045000000470000005a000000450000005a0000005900000047000000490000005b000000470000005b0000005a000000490000005c0000005d000000490000005d0000005b0000005c0000005e0000005f0000005c0000005f0000005d0000004b0000004a000000600000004b00000060000000610000004a0000004c000000620000004a00000062000000600000004c0000004d000000630000004c00000063000000620000004d0000004e000000640000004d00000064000000630000004e0000004f000000650000004e00000065000000640000004f00000050000000660000004f000000660000006500000050000000510000006700000050000000670000006600000051000000520000006800000051000000680000006700000052000000530000006900000052000000690000006800000053000000540000006a000000530000006a0000006900000054000000550000006b000000540000006b0000006a00000055000000560000006c000000550000006c0000006b00000056000000570000006d000000560000006d0000006c00000057000000580000006e000000570000006e0000006d00000058000000590000006f000000580000006f0000006e000000590000005a0000007000000059000000700000006f0000005a0000005b000000710000005a00000071000000700000005b0000005d000000720000005b00000072000000710000005d0000005f000000730000005d000000730000007200000061000000600000007400000061000000740000007500000060000000620000007600000060000000760000007400000062000000630000007700000062000000770000007600000063000000640000007800000063000000780000007700000064000000650000007900000064000000790000007800000065000000660000007a000000650000007a0000007900000066000000670000007b000000660000007b0000007a00000067000000680000007c000000670000007c0000007b00000068000000690000007d000000680000007d0000007c000000690000006a0000007e000000690000007e0000007d0000006a0000006b0000007f0000006a0000007f0000007e0000006b0000006c000000800000006b000000800000007f0000006c0000006d000000810000006c00000081000000800000006d0000006e000000820000006d00000082000000810000006e0000006f000000830000006e00000083000000820000006f00000070000000840000006f000000840000008300000070000000710000008500000070000000850000008400000071000000720000008600000071000000860000008500000087000000880000008900000087000000890000008a000000880000008b0000008c000000880000008c0000008900000075000000740000008d000000750000008d0000008e00000074000000760000008f000000740000008f0000008d00000076000000770000009000000076000000900000008f000000770000007800000091000000770000009100000090000000780000007900000092000000780000009200000091000000790000007a000000930000007900000093000000920000007a0000007b000000940000007a00000094000000930000007b0000007c000000950000007b00000095000000940000007c0000007d000000960000007c00000096000000950000007d0000007e000000970000007d00000097000000960000007e0000007f000000980000007e00000098000000970000007f00000080000000990000007f000000990000009800000080000000810000009a000000800000009a0000009900000081000000820000009b000000810000009b0000009a00000082000000830000009c000000820000009c0000009b00000083000000840000009d000000830000009d0000009c00000084000000850000009e000000840000009e0000009d00000085000000860000009f000000850000009f0000009e0000008a00000089000000a00000008a000000a0000000a1000000890000008c000000a200000089000000a2000000a00000008e0000008d000000a30000008e000000a3000000a40000008d0000008f000000a50000008d000000a5000000a30000008f00000090000000a60000008f000000a6000000a50000009000000091000000a700000090000000a7000000a60000009100000092000000a800000091000000a8000000a70000009200000093000000a900000092000000a9000000a80000009300000094000000aa00000093000000aa000000a90000009400000095000000ab00000094000000ab000000aa0000009500000096000000ac00000095000000ac000000ab0000009600000097000000ad00000096000000ad000000ac0000009700000098000000ae00000097000000ae000000ad0000009800000099000000af00000098000000af000000ae000000990000009a000000b000000099000000b0000000af0000009a0000009b000000b10000009a000000b1000000b00000009b0000009c000000b20000009b000000b2000000b10000009c0000009d000000b30000009c000000b3000000b20000009d0000009e000000b40000009d000000b4000000b30000009e0000009f000000b50000009e000000b5000000b4000000a4000000a3000000b6000000a4000000b6000000b7000000a3000000a5000000b8000000a3000000b8000000b6000000a5000000a6000000b9000000a5000000b9000000b8000000a6000000a7000000ba000000a6000000ba000000b9000000a7000000a8000000bb000000a7000000bb000000ba000000a8000000a9000000bc000000a8000000bc000000bb000000a9000000aa000000bd000000a9000000bd000000bc000000aa000000ab000000be000000aa000000be000000bd000000ab000000ac000000bf000000ab000000bf000000be000000ac000000ad000000c0000000ac000000c0000000bf000000ad000000ae000000c1000000ad000000c1000000c0000000ae000000af000000c2000000ae000000c2000000c1000000af000000b0000000c3000000af000000c3000000c2000000b0000000b1000000c4000000b0000000c4000000c3000000b1000000b2000000c5000000b1000000c5000000c4000000b2000000b3000000c6000000b2000000c6000000c5000000b3000000b4000000c7000000b3000000c7000000c6000000b4000000b5000000c8000000b4000000c8000000c7000000b7000000b6000000c9000000b7000000c9000000ca000000b6000000b8000000cb000000b6000000cb000000c9000000b8000000b9000000cc000000b8000000cc000000cb000000b9000000ba000000cd000000b9000000cd000000cc000000ba000000bb000000ce000000ba000000ce000000cd000000bb000000bc000000cf000000bb000000cf000000ce000000bc000000bd000000d0000000bc000000d0000000cf000000bd000000be000000d1000000bd000000d1000000d0000000be000000bf000000d2000000be000000d2000000d1000000bf000000c0000000d3000000bf000000d3000000d2000000c0000000c1000000d4000000c0000000d4000000d3000000c1000000c2000000d5000000c1000000d5000000d4000000c2000000c3000000d6000000c2000000d6000000d5000000c3000000c4000000d7000000c3000000d7000000d6000000c4000000c5000000d8000000c4000000d8000000d7000000c5000000c6000000d9000000c5000000d9000000d8000000c6000000c7000000da000000c6000000da000000d9000000c7000000c8000000db000000c7000000db000000da000000ca000000c9000000dc000000ca000000dc000000dd000000c9000000cb000000de000000c9000000de000000dc000000cb000000cc000000df000000cb000000df000000de000000cc000000cd000000e0000000cc000000e0000000df000000cd000000ce000000e1000000cd000000e1000000e0000000ce000000cf000000e2000000ce000000e2000000e1000000cf000000d0000000e3000000cf000000e3000000e2000000d0000000d1000000e4000000d0000000e4000000e3000000d1000000d2000000e5000000d1000000e5000000e4000000d2000000d3000000e6000000d2000000e6000000e5000000d3000000d4000000e7000000d3000000e7000000e6000000d4000000d5000000e8000000d4000000e8000000e7000000d5000000d6000000e9000000d5000000e9000000e8000000d6000000d7000000ea000000d6000000ea000000e9000000d7000000d8000000eb000000d7000000eb000000ea000000d8000000d9000000ec000000d8000000ec000000eb000000d9000000da000000ed000000d9000000ed000000ec000000da000000db000000ee000000da000000ee000000ed000000dd000000dc000000ef000000dd000000ef000000f0000000dc000000de000000f1000000dc000000f1000000ef000000de000000df000000f2000000de000000f2000000f1000000df000000e0000000f3000000df000000f3000000f2000000e0000000e1000000f4000000e0000000f4000000f3000000e1000000e2000000f5000000e1000000f5000000f4000000e2000000e3000000f6000000e2000000f6000000f5000000e3000000e4000000f7000000e3000000f7000000f6000000e4000000e5000000f8000000e4000000f8000000f7000000e5000000e6000000f9000000e5000000f9000000f8000000e6000000e7000000fa000000e6000000fa000000f9000000e7000000e8000000fb000000e7000000fb000000fa000000e8000000e9000000fc000000e8000000fc000000fb000000e9000000ea000000fd000000e9000000fd000000fc000000ea000000eb000000fe000000ea000000fe000000fd000000eb000000ec000000ff000000eb000000ff000000fe000000ec000000ed00000000010000ec00000000010000ff000000ed000000ee00000001010000ed0000000101000000010000f0000000ef00000002010000f00000000201000003010000ef000000f100000004010000ef0000000401000002010000f1000000f200000005010000f10000000501000004010000f2000000f300000006010000f20000000601000005010000f3000000f400000007010000f30000000701000006010000f4000000f500000008010000f40000000801000007010000f5000000f600000009010000f50000000901000008010000f6000000f70000000a010000f60000000a01000009010000f7000000f80000000b010000f70000000b0100000a010000f8000000f90000000c010000f80000000c0100000b010000f9000000fa0000000d010000f90000000d0100000c010000fa000000fb0000000e010000fa0000000e0100000d010000fb000000fc0000000f010000fb0000000f0100000e010000fc000000fd00000010010000fc000000100100000f010000fd000000fe00000011010000fd0000001101000010010000fe000000ff00000012010000fe0000001201000011010000ff0000000001000013010000ff000000130100001201000000010000010100001401000000010000140100001301000002010000040100001501000002010000150100001601000004010000050100001701000004010000170100001501000005010000060100001801000005010000180100001701000006010000070100001901000006010000190100001801000007010000080100001a010000070100001a0100001901000008010000090100001b010000080100001b0100001a010000090100000a0100001c010000090100001c0100001b0100000a0100000b0100001d0100000a0100001d0100001c0100000b0100000c0100001e0100000b0100001e0100001d0100000c0100000d0100001f0100000c0100001f0100001e0100000d0100000e010000200100000d010000200100001f0100000e0100000f010000210100000e01000021010000200100000f01000010010000220100000f010000220100002101000010010000110100002301000010010000230100002201000011010000120100002401000011010000240100002301000012010000130100002501000012010000250100002401000013010000140100002601000013010000260100002501000027010000160100002801000027010000280100002901000016010000150100002a010000160100002a0100002801000015010000170100002b010000150100002b0100002a01000017010000180100002c010000170100002c0100002b01000018010000190100002d010000180100002d0100002c010000190100001a0100002e010000190100002e0100002d0100001a0100001b0100002f0100001a0100002f0100002e0100001b0100001c010000300100001b010000300100002f0100001c0100001d010000310100001c01000031010000300100001d0100001e010000320100001d01000032010000310100001e0100001f010000330100001e01000033010000320100001f01000020010000340100001f010000340100003301000020010000210100003501000020010000350100003401000021010000220100003601000021010000360100003501000022010000230100003701000022010000370100003601000023010000240100003801000023010000380100003701000024010000250100003901000024010000390100003801000025010000260100003a010000250100003a01000039010000280100002a0100003b010000280100003b0100003c0100002a0100002b0100003d0100002a0100003d0100003b0100002b0100002c0100003e0100002b0100003e0100003d0100002c0100002d0100003f0100002c0100003f0100003e0100002d0100002e010000400100002d010000400100003f0100002e0100002f010000410100002e01000041010000400100002f01000030010000420100002f010000420100004101000030010000310100004301000030010000430100004201000031010000320100004401000031010000440100004301000032010000330100004501000032010000450100004401000033010000340100004601000033010000460100004501000034010000350100004701000034010000470100004601000035010000360100004801000035010000480100004701000036010000370100004901000036010000490100004801000037010000380100004a010000370100004a0100004901000038010000390100004b010000380100004b0100004a010000390100003a0100004c010000390100004c0100004b0100003c0100003b0100004d0100003c0100004d0100004e0100003b0100003d0100004f0100003b0100004f0100004d0100003d0100003e010000500100003d010000500100004f0100003e0100003f010000510100003e01000051010000500100003f01000040010000520100003f010000520100005101000040010000410100005301000040010000530100005201000041010000420100005401000041010000540100005301000042010000430100005501000042010000550100005401000043010000440100005601000043010000560100005501000044010000450100005701000044010000570100005601000045010000460100005801000045010000580100005701000046010000470100005901000046010000590100005801000047010000480100005a010000470100005a0100005901000048010000490100005b010000480100005b0100005a010000490100004a0100005c010000490100005c0100005b0100004a0100004b0100005d0100004a0100005d0100005c0100004b0100004c0100005e0100004b0100005e0100005d0100004e0100004d0100005f0100004e0100005f010000600100004d0100004f010000610100004d010000610100005f0100004f01000050010000620100004f010000620100006101000050010000510100006301000050010000630100006201000051010000520100006401000051010000640100006301000052010000530100006501000052010000650100006401000053010000540100006601000053010000660100006501000054010000550100006701000054010000670100006601000055010000560100006801000055010000680100006701000056010000570100006901000056010000690100006801000057010000580100006a010000570100006a0100006901000058010000590100006b010000580100006b0100006a010000590100005a0100006c010000590100006c0100006b0100005a0100005b0100006d0100005a0100006d0100006c0100005b0100005c0100006e0100005b0100006e0100006d0100005c0100005d0100006f0100005c0100006f0100006e0100005d0100005e010000700100005d010000700100006f010000600100005f010000710100006001000071010000720100005f01000061010000730100005f010000730100007101000061010000620100007401000061010000740100007301000062010000630100007501000062010000750100007401000063010000640100007601000063010000760100007501000064010000650100007701000064010000770100007601000065010000660100007801000065010000780100007701000066010000670100007901000066010000790100007801000067010000680100007a010000670100007a0100007901000068010000690100007b010000680100007b0100007a010000690100006a0100007c010000690100007c0100007b0100006a0100006b0100007d0100006a0100007d0100007c0100006b0100006c0100007e0100006b0100007e0100007d0100006c0100006d0100007f0100006c0100007f0100007e0100006d0100006e010000800100006d010000800100007f0100006e0100006f010000810100006e01000081010000800100006f01000070010000820100006f010000820100008101000071010000730100008301000071010000830100008401000073010000740100008501000073010000850100008301000074010000750100008601000074010000860100008501000075010000760100008701000075010000870100008601000076010000770100008801000076010000880100008701000077010000780100008901000077010000890100008801000078010000790100008a010000780100008a01000089010000790100007a0100008b010000790100008b0100008a0100007a0100007b0100008c0100007a0100008c0100008b0100007b0100007c0100008d0100007b0100008d0100008c0100007c0100007d0100008e0100007c0100008e0100008d0100007d0100007e0100008f0100007d0100008f0100008e0100007e0100007f010000900100007e010000900100008f0100007f01000080010000910100007f010000910100009001000080010000810100009201000080010000920100009101000081010000820100009301000081010000930100009201000094010000950100009601000094010000960100009701000098010000990100009a010000980100009a0100009b01000099010000840100009c010000990100009c0100009a01000084010000830100009d010000840100009d0100009c01000083010000850100009e010000830100009e0100009d01000085010000860100009f010000850100009f0100009e0100008601000087010000a001000086010000a00100009f0100008701000088010000a101000087010000a1010000a00100008801000089010000a201000088010000a2010000a1010000890100008a010000a301000089010000a3010000a20100008a0100008b010000a40100008a010000a4010000a30100008b0100008c010000a50100008b010000a5010000a40100008c0100008d010000a60100008c010000a6010000a50100008d0100008e010000a70100008d010000a7010000a60100008e0100008f010000a80100008e010000a8010000a70100008f01000090010000a90100008f010000a9010000a80100009001000091010000aa01000090010000aa010000a90100009101000092010000ab01000091010000ab010000aa0100009201000093010000ac01000092010000ac010000ab0100009b0100009a010000ad0100009b010000ad010000ae0100009a0100009c010000af0100009a010000af010000ad0100009c0100009d010000b00100009c010000b0010000af0100009d0100009e010000b10100009d010000b1010000b00100009e0100009f010000b20100009e010000b2010000b10100009f010000a0010000b30100009f010000b3010000b2010000a0010000a1010000b4010000a0010000b4010000b3010000a1010000a2010000b5010000a1010000b5010000b4010000a2010000a3010000b6010000a2010000b6010000b5010000a3010000a4010000b7010000a3010000b7010000b6010000a4010000a5010000b8010000a4010000b8010000b7010000a5010000a6010000b9010000a5010000b9010000b8010000a6010000a7010000ba010000a6010000ba010000b9010000a7010000a8010000bb010000a7010000bb010000ba010000a8010000a9010000bc010000a8010000bc010000bb010000a9010000aa010000bd010000a9010000bd010000bc010000aa010000ab010000be010000aa010000be010000bd010000ab010000ac010000bf010000ab010000bf010000be010000c0010000ae010000c1010000c0010000c1010000c2010000ae010000ad010000c3010000ae010000c3010000c1010000ad010000af010000c4010000ad010000c4010000c3010000af010000b0010000c5010000af010000c5010000c4010000b0010000b1010000c6010000b0010000c6010000c5010000b1010000b2010000c7010000b1010000c7010000c6010000b2010000b3010000c8010000b2010000c8010000c7010000b3010000b4010000c9010000b3010000c9010000c8010000b4010000b5010000ca010000b4010000ca010000c9010000b5010000b6010000cb010000b5010000cb010000ca010000b6010000b7010000cc010000b6010000cc010000cb010000b7010000b8010000cd010000b7010000cd010000cc010000b8010000b9010000ce010000b8010000ce010000cd010000b9010000ba010000cf010000b9010000cf010000ce010000ba010000bb010000d0010000ba010000d0010000cf010000bb010000bc010000d1010000bb010000d1010000d0010000bc010000bd010000d2010000bc010000d2010000d1010000bd010000be010000d3010000bd010000d3010000d2010000be010000bf010000d4010000be010000d4010000d3010000bf010000d5010000d6010000bf010000d6010000d4010000c2010000c1010000d7010000c2010000d7010000d8010000c1010000c3010000d9010000c1010000d9010000d7010000c3010000c4010000da010000c3010000da010000d9010000c4010000c5010000db010000c4010000db010000da010000c5010000c6010000dc010000c5010000dc010000db010000c6010000c7010000dd010000c6010000dd010000dc010000c7010000c8010000de010000c7010000de010000dd010000c8010000c9010000df010000c8010000df010000de010000c9010000ca010000e0010000c9010000e0010000df010000ca010000cb010000e1010000ca010000e1010000e0010000cb010000cc010000e2010000cb010000e2010000e1010000cc010000cd010000e3010000cc010000e3010000e2010000cd010000ce010000e4010000cd010000e4010000e3010000ce010000cf010000e5010000ce010000e5010000e4010000cf010000d0010000e6010000cf010000e6010000e5010000d0010000d1010000e7010000d0010000e7010000e6010000d1010000d2010000e8010000d1010000e8010000e7010000d2010000d3010000e9010000d2010000e9010000e8010000d3010000d4010000ea010000d3010000ea010000e9010000d4010000d6010000eb010000d4010000eb010000ea010000ec010000d8010000ed010000ec010000ed010000ee010000d8010000d7010000ef010000d8010000ef010000ed010000d7010000d9010000f0010000d7010000f0010000ef010000d9010000da010000f1010000d9010000f1010000f0010000da010000db010000f2010000da010000f2010000f1010000db010000dc010000f3010000db010000f3010000f2010000dc010000dd010000f4010000dc010000f4010000f3010000dd010000de010000f5010000dd010000f5010000f4010000de010000df010000f6010000de010000f6010000f5010000df010000e0010000f7010000df010000f7010000f6010000e0010000e1010000f8010000e0010000f8010000f7010000e1010000e2010000f9010000e1010000f9010000f8010000e2010000e3010000fa010000e2010000fa010000f9010000e3010000e4010000fb010000e3010000fb010000fa010000e4010000e5010000fc010000e4010000fc010000fb010000e5010000e6010000fd010000e5010000fd010000fc010000e6010000e7010000fe010000e6010000fe010000fd010000e7010000e8010000ff010000e7010000ff010000fe010000e8010000e901000000020000e801000000020000ff010000e9010000ea01000001020000e90100000102000000020000ea010000eb01000002020000ea0100000202000001020000eb0100000302000004020000eb0100000402000002020000ee010000ed01000005020000ee0100000502000006020000ed010000ef01000007020000ed0100000702000005020000ef010000f001000008020000ef0100000802000007020000f0010000f101000009020000f00100000902000008020000f1010000f20100000a020000f10100000a02000009020000f2010000f30100000b020000f20100000b0200000a020000f3010000f40100000c020000f30100000c0200000b020000f4010000f50100000d020000f40100000d0200000c020000f5010000f60100000e020000f50100000e0200000d020000f6010000f70100000f020000f60100000f0200000e020000f7010000f801000010020000f7010000100200000f020000f8010000f901000011020000f80100001102000010020000f9010000fa01000012020000f90100001202000011020000fa010000fb01000013020000fa0100001302000012020000fb010000fc01000014020000fb0100001402000013020000fc010000fd01000015020000fc0100001502000014020000fd010000fe01000016020000fd0100001602000015020000fe010000ff01000017020000fe0100001702000016020000ff0100000002000018020000ff010000180200001702000000020000010200001902000000020000190200001802000001020000020200001a020000010200001a0200001902000002020000040200001b020000020200001b0200001a02000006020000050200001c020000060200001c0200001d02000005020000070200001e020000050200001e0200001c02000007020000080200001f020000070200001f0200001e02000008020000090200002002000008020000200200001f020000090200000a020000210200000902000021020000200200000a0200000b020000220200000a02000022020000210200000b0200000c020000230200000b02000023020000220200000c0200000d020000240200000c02000024020000230200000d0200000e020000250200000d02000025020000240200000e0200000f020000260200000e02000026020000250200000f02000010020000270200000f020000270200002602000010020000110200002802000010020000280200002702000011020000120200002902000011020000290200002802000012020000130200002a020000120200002a0200002902000013020000140200002b020000130200002b0200002a02000014020000150200002c020000140200002c0200002b02000015020000160200002d020000150200002d0200002c02000016020000170200002e020000160200002e0200002d02000017020000180200002f020000170200002f0200002e02000018020000190200003002000018020000300200002f020000190200001a020000310200001902000031020000300200001a0200001b020000320200001a02000032020000310200001b02000033020000340200001b02000034020000320200001c0200001e020000350200001c02000035020000360200001e0200001f020000370200001e02000037020000350200001f02000020020000380200001f020000380200003702000020020000210200003902000020020000390200003802000021020000220200003a020000210200003a0200003902000022020000230200003b020000220200003b0200003a02000023020000240200003c020000230200003c0200003b02000024020000250200003d020000240200003d0200003c02000025020000260200003e020000250200003e0200003d02000026020000270200003f020000260200003f0200003e02000027020000280200004002000027020000400200003f020000280200002902000041020000280200004102000040020000290200002a020000420200002902000042020000410200002a0200002b020000430200002a02000043020000420200002b0200002c020000440200002b02000044020000430200002c0200002d020000450200002c02000045020000440200002d0200002e020000460200002d02000046020000450200002e0200002f020000470200002e02000047020000460200002f02000030020000480200002f020000480200004702000030020000310200004902000030020000490200004802000031020000320200004a020000310200004a0200004902000032020000340200004b020000320200004b0200004a020000340200004c0200004d020000340200004d0200004b02000036020000350200004e020000360200004e0200004f02000035020000370200005002000035020000500200004e020000370200003802000051020000370200005102000050020000380200003902000052020000380200005202000051020000390200003a020000530200003902000053020000520200003a0200003b020000540200003a02000054020000530200003b0200003c020000550200003b02000055020000540200003c0200003d020000560200003c02000056020000550200003d0200003e020000570200003d02000057020000560200003e0200003f020000580200003e02000058020000570200003f02000040020000590200003f020000590200005802000040020000410200005a020000400200005a0200005902000041020000420200005b020000410200005b0200005a02000042020000430200005c020000420200005c0200005b02000043020000440200005d020000430200005d0200005c02000044020000450200005e020000440200005e0200005d02000045020000460200005f020000450200005f0200005e02000046020000470200006002000046020000600200005f020000470200004802000061020000470200006102000060020000480200004902000062020000480200006202000061020000490200004a020000630200004902000063020000620200004a0200004b020000640200004a02000064020000630200004b0200004d020000650200004b02000065020000640200006602000067020000680200006602000068020000690200006a0200004f0200006b0200006a0200006b0200006c0200004f0200004e0200006d0200004f0200006d0200006b0200004e020000500200006e0200004e0200006e0200006d02000050020000510200006f020000500200006f0200006e02000051020000520200007002000051020000700200006f020000520200005302000071020000520200007102000070020000530200005402000072020000530200007202000071020000540200005502000073020000540200007302000072020000550200005602000074020000550200007402000073020000560200005702000075020000560200007502000074020000570200005802000076020000570200007602000075020000580200005902000077020000580200007702000076020000590200005a020000780200005902000078020000770200005a0200005b020000790200005a02000079020000780200005b0200005c0200007a0200005b0200007a020000790200005c0200005d0200007b0200005c0200007b0200007a0200005d0200005e0200007c0200005d0200007c0200007b0200005e0200005f0200007d0200005e0200007d0200007c02000061020000620200007e020000610200007e0200007f02000062020000630200008002000062020000800200007e0200006302000064020000810200006302000081020000800200006402000065020000820200006402000082020000810200006c0200006b020000830200006c02000083020000840200006b0200006d020000850200006b02000085020000830200006d0200006e020000860200006d02000086020000850200006e0200006f020000870200006e02000087020000860200006f02000070020000880200006f020000880200008702000070020000710200008902000070020000890200008802000071020000720200008a020000710200008a0200008902000072020000730200008b020000720200008b0200008a02000073020000740200008c020000730200008c0200008b02000074020000750200008d020000740200008d0200008c02000075020000760200008e020000750200008e0200008d02000076020000770200008f020000760200008f0200008e02000077020000780200009002000077020000900200008f020000780200007902000091020000780200009102000090020000790200007a020000920200007902000092020000910200007a0200007b020000930200007a02000093020000920200007b0200007c020000940200007b02000094020000930200007c0200007d020000950200007c02000095020000940200007f0200007e020000960200007f02000096020000970200007e02000080020000980200007e020000980200009602000080020000810200009902000080020000990200009802000081020000820200009a020000810200009a0200009902000084020000830200009b020000840200009b0200009c02000083020000850200009d020000830200009d0200009b02000085020000860200009e020000850200009e0200009d02000086020000870200009f020000860200009f0200009e0200008702000088020000a002000087020000a00200009f0200008802000089020000a102000088020000a1020000a0020000890200008a020000a202000089020000a2020000a10200008a0200008b020000a30200008a020000a3020000a20200008b0200008c020000a40200008b020000a4020000a30200008c0200008d020000a50200008c020000a5020000a40200008d0200008e020000a60200008d020000a6020000a50200008e0200008f020000a70200008e020000a7020000a60200008f02000090020000a80200008f020000a8020000a70200009002000091020000a902000090020000a9020000a80200009102000092020000aa02000091020000aa020000a90200009202000093020000ab02000092020000ab020000aa0200009302000094020000ac02000093020000ac020000ab0200009402000095020000ad02000094020000ad020000ac020000ae0200009c020000af020000ae020000af020000b00200009c0200009b020000b10200009c020000b1020000af0200009b0200009d020000b20200009b020000b2020000b10200009d0200009e020000b30200009d020000b3020000b20200009e0200009f020000b40200009e020000b4020000b30200009f020000a0020000b50200009f020000b5020000b4020000a0020000a1020000b6020000a0020000b6020000b5020000a1020000a2020000b7020000a1020000b7020000b6020000a2020000a3020000b8020000a2020000b8020000b7020000a3020000a4020000b9020000a3020000b9020000b8020000a4020000a5020000ba020000a4020000ba020000b9020000a5020000a6020000bb020000a5020000bb020000ba020000a6020000a7020000bc020000a6020000bc020000bb020000a7020000a8020000bd020000a7020000bd020000bc020000a8020000a9020000be020000a8020000be020000bd020000a9020000aa020000bf020000a9020000bf020000be020000aa020000ab020000c0020000aa020000c0020000bf020000ab020000ac020000c1020000ab020000c1020000c0020000ac020000ad020000c2020000ac020000c2020000c1020000b9020000ba020000c3020000b9020000c3020000c4020000ba020000bb020000c5020000ba020000c5020000c3020000bb020000bc020000c6020000bb020000c6020000c5020000bc020000bd020000c7020000bc020000c7020000c6020000bd020000be020000c8020000bd020000c8020000c7020000be020000bf020000c9020000be020000c9020000c8020000bf020000c0020000ca020000bf020000ca020000c9020000c0020000c1020000cb020000c0020000cb020000ca020000c1020000c2020000cc020000c1020000cc020000cb020000c4020000c3020000cd020000c4020000cd020000ce020000c3020000c5020000cf020000c3020000cf020000cd020000c5020000c6020000d0020000c5020000d0020000cf020000c6020000c7020000d1020000c6020000d1020000d0020000c7020000c8020000d2020000c7020000d2020000d1020000c8020000c9020000d3020000c8020000d3020000d2020000c9020000ca020000d4020000c9020000d4020000d3020000ca020000cb020000d5020000ca020000d5020000d4020000cb020000cc020000d6020000cb020000d6020000d5020000ce020000cd020000d7020000ce020000d7020000d8020000cd020000cf020000d9020000cd020000d9020000d7020000cf020000d0020000da020000cf020000da020000d9020000d0020000d1020000db020000d0020000db020000da020000d1020000d2020000dc020000d1020000dc020000db020000d2020000d3020000dd020000d2020000dd020000dc020000d3020000d4020000de020000d3020000de020000dd020000d4020000d5020000df020000d4020000df020000de020000d5020000d6020000e0020000d5020000e0020000df020000d8020000d7020000e1020000d8020000e1020000e2020000d7020000d9020000e3020000d7020000e3020000e1020000d9020000da020000e4020000d9020000e4020000e3020000da020000db020000e5020000da020000e5020000e4020000db020000dc020000e6020000db020000e6020000e5020000dc020000dd020000e7020000dc020000e7020000e6020000dd020000de020000e8020000dd020000e8020000e7020000de020000df020000e9020000de020000e9020000e8020000df020000e0020000ea020000df020000ea020000e9020000e2020000e1020000eb020000e2020000eb020000ec020000e1020000e3020000ed020000e1020000ed020000eb020000e3020000e4020000ee020000e3020000ee020000ed020000e4020000e5020000ef020000e4020000ef020000ee020000e5020000e6020000f0020000e5020000f0020000ef020000e6020000e7020000f1020000e6020000f1020000f0020000e7020000e8020000f2020000e7020000f2020000f1020000e8020000e9020000f3020000e8020000f3020000f2020000e9020000ea020000f4020000e9020000f4020000f3020000ec020000eb020000f5020000ec020000f5020000f6020000eb020000ed020000f7020000eb020000f7020000f5020000ee020000ef020000f8020000ee020000f8020000f9020000ef020000f0020000fa020000ef020000fa020000f8020000f0020000f1020000fb020000f0020000fb020000fa020000f1020000f2020000fc020000f1020000fc020000fb020000f2020000f3020000fd020000f2020000fd020000fc020000f6020000f5020000fe020000f6020000fe020000ff020000f5020000f702000000030000f502000000030000fe020000f9020000f802000001030000f90200000103000002030000f8020000fa02000003030000f80200000303000001030000fa020000fb02000004030000fa0200000403000003030000i
     edges:
     - {x: 0, y: 1}
     - {x: 0, y: 3}
@@ -11583,30 +14062,34 @@ ScriptedImporter:
     - {x: 694, y: 695}
     - {x: 695, y: 696}
     - {x: 696, y: 697}
-    - {x: 697, y: 698}
-    - {x: 698, y: 699}
-    - {x: 699, y: 700}
     - {x: 685, y: 706}
-    - {x: 700, y: 708}
-    - {x: 706, y: 713}
-    - {x: 708, y: 715}
-    - {x: 713, y: 720}
-    - {x: 715, y: 722}
-    - {x: 720, y: 727}
-    - {x: 722, y: 729}
-    - {x: 727, y: 734}
-    - {x: 729, y: 736}
-    - {x: 734, y: 741}
-    - {x: 740, y: 741}
-    - {x: 736, y: 743}
-    - {x: 745, y: 746}
-    - {x: 740, y: 747}
-    - {x: 746, y: 747}
-    - {x: 748, y: 749}
-    - {x: 743, y: 749}
-    - {x: 748, y: 750}
-    - {x: 745, y: 751}
-    - {x: 750, y: 751}
+    - {x: 697, y: 708}
+    - {x: 706, y: 716}
+    - {x: 708, y: 718}
+    - {x: 716, y: 726}
+    - {x: 718, y: 728}
+    - {x: 726, y: 736}
+    - {x: 728, y: 738}
+    - {x: 736, y: 746}
+    - {x: 738, y: 748}
+    - {x: 749, y: 750}
+    - {x: 746, y: 756}
+    - {x: 755, y: 756}
+    - {x: 748, y: 758}
+    - {x: 749, y: 759}
+    - {x: 750, y: 761}
+    - {x: 763, y: 764}
+    - {x: 755, y: 765}
+    - {x: 764, y: 765}
+    - {x: 766, y: 767}
+    - {x: 758, y: 767}
+    - {x: 759, y: 768}
+    - {x: 766, y: 768}
+    - {x: 769, y: 770}
+    - {x: 761, y: 770}
+    - {x: 769, y: 771}
+    - {x: 763, y: 772}
+    - {x: 771, y: 772}
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
     spritePosition: {x: 78, y: 245}
@@ -11625,7 +14108,7 @@ ScriptedImporter:
     spriteID: 3d7163e4000000000000000000000000
     spriteBone:
     - name: bazin
-      guid: 101720b089ee4064ab8dfab5ca22231d
+      guid: 0e7c873a2cf12564390b39906102e6eb
       position: {x: -36, y: 384, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
       length: 50
@@ -11634,7 +14117,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: coapsa_inainte
-      guid: 341078845bfc85f41a02bcfb498215c1
+      guid: 06a06338a85aa8443a28eb5181f5e191
       position: {x: -24.999996, y: -45, z: 0}
       rotation: {x: 0, y: 0, z: -0.9583472, w: 0.2856058}
       length: 158.92766
@@ -11643,7 +14126,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921449
     - name: gamba_inainte
-      guid: a1f4ce9b275f92d4981f61c511992f3e
+      guid: 52c073653651537478a6da0a2af7ccd6
       position: {x: 158.92766, y: 0.0000024735928, z: 0}
       rotation: {x: 0, y: 0, z: -0.37754953, w: 0.9259894}
       length: 165.13025
@@ -11652,7 +14135,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4291972351
     - name: laba_inainte
-      guid: 8ec9973f936dde247a366d9c5b278437
+      guid: ae12870e0f9ea944eacf5e658d8188d9
       position: {x: 165.13025, y: -0.000025510788, z: 0}
       rotation: {x: 0, y: 0, z: 0.6025239, w: 0.7981008}
       length: 101.07423
@@ -15679,7 +18162,7 @@ ScriptedImporter:
     spriteID: 7c334145000000000000000000000000
     spriteBone:
     - name: bazin
-      guid: 101720b089ee4064ab8dfab5ca22231d
+      guid: 0e7c873a2cf12564390b39906102e6eb
       position: {x: 229, y: 403, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
       length: 50
@@ -15688,7 +18171,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: coapsa_inapoi
-      guid: a52ec9fc36253c04a927f57a6065925b
+      guid: 4b2ada46046059f4ca2b5ab4fe20d256
       position: {x: -25.000002, y: 44.999996, z: 0}
       rotation: {x: 0, y: 0, z: -0.9710385, w: -0.23892306}
       length: 165.94577
@@ -15697,7 +18180,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294932812
     - name: gamba_inapoi
-      guid: 21a4133a30e47024088859185c1e6a2f
+      guid: eb1c9a8655a0d564dbceda371070684c
       position: {x: 165.94577, y: 0.00000834465, z: 0}
       rotation: {x: 0, y: 0, z: 0.090027146, w: 0.9959393}
       length: 178.0702
@@ -15706,7 +18189,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921315
     - name: laba_inapoi
-      guid: ebddf9460dcf5694fa28a4127cabe97e
+      guid: f2559584111a4db4a89d5812a53a0c82
       position: {x: 178.07022, y: 0.00004541874, z: 0}
       rotation: {x: 0, y: 0, z: -0.17322493, w: 0.9848823}
       length: 57.801384
@@ -19120,7 +21603,7 @@ ScriptedImporter:
   characterData:
     bones:
     - name: bazin
-      guid: 101720b089ee4064ab8dfab5ca22231d
+      guid: 0e7c873a2cf12564390b39906102e6eb
       position: {x: 240, y: 404, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
       length: 50
@@ -19129,7 +21612,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: trunchi
-      guid: 764dcb0405f77ff4fae4840d8bd4bc6e
+      guid: ec794775879c79645a6854dbc17025fa
       position: {x: 9.999999, y: 0.00000059604645, z: 0}
       rotation: {x: 0, y: 0, z: 0.0036763523, w: 0.99999326}
       length: 272.00735
@@ -19138,7 +21621,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283207679
     - name: cap
-      guid: cdccb65ab8ba8164ba9ce88f671e4c84
+      guid: 3209614f7fd61ae46834f9fdc9d47f0c
       position: {x: 275.00726, y: -0.022049308, z: 0}
       rotation: {x: 0, y: 0, z: -0.06199091, w: 0.99807674}
       length: 145.99315
@@ -19147,7 +21630,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283224831
     - name: brat_sus
-      guid: af3ca717ecd75dd4096f122173adc8a7
+      guid: 3665b5488b4e36b43bd443f3b16ee295
       position: {x: 255.72836, y: 98.12235, z: 0}
       rotation: {x: 0, y: 0, z: -0.9328233, w: -0.3603341}
       length: 127.47549
@@ -19156,7 +21639,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236329
     - name: antebrat
-      guid: fee4567237805a8489f42252fb8577e3
+      guid: 1181c8bfa4ae3854abbf011acd9a9713
       position: {x: 127.47548, y: -0.00002682209, z: 0}
       rotation: {x: 0, y: 0, z: 0.7105732, w: 0.7036233}
       length: 75.82216
@@ -19165,7 +21648,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236262
     - name: mana
-      guid: 5c7d18624829dc647ae20a4a3d996c42
+      guid: 8b6ed083231c6d945a30344cf246513e
       position: {x: 75.82216, y: 0.000006645918, z: 0}
       rotation: {x: 0, y: 0, z: 0.21267031, w: 0.97712404}
       length: 41.761227
@@ -19174,7 +21657,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236195
     - name: scut
-      guid: ae4155a461dbe4c40891f507262abdb1
+      guid: bcc445b06af1f304a8ed70b6db7c1a85
       position: {x: 264.5149, y: -66.94671, z: 0}
       rotation: {x: 0, y: 0, z: -0.9528401, w: 0.30347282}
       length: 154.02922
@@ -19183,7 +21666,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4286185292
     - name: pulpana_st
-      guid: 5759bc2721e11144eb51b7bdeca74cdb
+      guid: e24b04fbb7cd2c5488d2e528b49cf1b8
       position: {x: 4.9999957, y: 65, z: 0}
       rotation: {x: 0, y: 0, z: -0.9846005, w: -0.17481947}
       length: 159.76546
@@ -19192,7 +21675,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4290576204
     - name: pulpana_mij
-      guid: c32a45670173142418584c7385b3907f
+      guid: a13f3e4e605a98e4886abe9f71b8282a
       position: {x: 50, y: -59.999992, z: 0}
       rotation: {x: 0, y: 0, z: -0.9985763, w: 0.0533426}
       length: 112.64102
@@ -19201,7 +21684,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294967116
     - name: pulpana_dr
-      guid: 9624d2ff051b33c40bf4e52e455de463
+      guid: 7b1c8c2970045e84cb348eeb67a8ceb0
       position: {x: -9.999993, y: -104.99999, z: 0}
       rotation: {x: 0, y: 0, z: -0.9475334, w: 0.3196567}
       length: 110.60289
@@ -19210,7 +21693,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294949964
     - name: coapsa_inapoi
-      guid: a52ec9fc36253c04a927f57a6065925b
+      guid: 4b2ada46046059f4ca2b5ab4fe20d256
       position: {x: -25.000002, y: 44.999996, z: 0}
       rotation: {x: 0, y: 0, z: -0.9710385, w: -0.23892306}
       length: 165.94577
@@ -19219,7 +21702,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294932812
     - name: gamba_inapoi
-      guid: 21a4133a30e47024088859185c1e6a2f
+      guid: eb1c9a8655a0d564dbceda371070684c
       position: {x: 165.94577, y: 0.00000834465, z: 0}
       rotation: {x: 0, y: 0, z: 0.090027146, w: 0.9959393}
       length: 178.0702
@@ -19228,7 +21711,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921315
     - name: laba_inapoi
-      guid: ebddf9460dcf5694fa28a4127cabe97e
+      guid: f2559584111a4db4a89d5812a53a0c82
       position: {x: 178.07022, y: 0.00004541874, z: 0}
       rotation: {x: 0, y: 0, z: -0.17322493, w: 0.9848823}
       length: 57.801384
@@ -19237,7 +21720,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921382
     - name: coapsa_inainte
-      guid: 341078845bfc85f41a02bcfb498215c1
+      guid: 06a06338a85aa8443a28eb5181f5e191
       position: {x: -24.999996, y: -45, z: 0}
       rotation: {x: 0, y: 0, z: -0.9583472, w: 0.2856058}
       length: 158.92766
@@ -19246,7 +21729,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921449
     - name: gamba_inainte
-      guid: a1f4ce9b275f92d4981f61c511992f3e
+      guid: 52c073653651537478a6da0a2af7ccd6
       position: {x: 158.92766, y: 0.0000024735928, z: 0}
       rotation: {x: 0, y: 0, z: -0.37754953, w: 0.9259894}
       length: 165.13025
@@ -19255,7 +21738,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4291972351
     - name: laba_inainte
-      guid: 8ec9973f936dde247a366d9c5b278437
+      guid: ae12870e0f9ea944eacf5e658d8188d9
       position: {x: 165.13025, y: -0.000025510788, z: 0}
       rotation: {x: 0, y: 0, z: 0.6025239, w: 0.7981008}
       length: 101.07423
@@ -19324,7 +21807,7 @@ ScriptedImporter:
         width: 187
         height: 173
       spriteId: 48d71761000000000000000000000000
-      bones: 07000000i
+      bones: 000000000a000000i
       parentGroup: -1
       order: 6
     - spritePosition:
