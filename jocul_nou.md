@@ -93,6 +93,11 @@ Decis de autor:
     - Fiecare pornește pasul și respirația din alt punct al buclei. Merg 20 s, apoi se opresc în Odihnă; Space îi oprește sau îi pornește din nou.
     - **6 e maximul de personaje din grup** (decis de autor).
 - **Dimineața, seara și noaptea pe drum** (decis de autor): din filtre, nu din imagini noi. **Propus de Claude**: din luminile 2D din Unity (lumina generală, colorată și mai slabă după oră), iar noaptea și torțe care luminează în jurul celor care le poartă; cel mult un cer de noapte generat separat.
+  - **Făcut** (12 decembrie 2026; autorul n-a văzut încă), în `Test_PadureDrum`:
+    - Tastele 1–4 schimbă momentul (dimineață, amiază, seară, noapte), cu o trecere de 2 s. Fiecare moment are lumina generală (culoare și tărie) și câte o culoare pentru fiecare strat (`Surse/Fundaluri/Padure/padure_momente.txt`). Amiaza e cum sunt pictate straturile.
+    - Noaptea, doi din grup poartă torțe. Bățul l-a generat Claude, la cererea autorului (Seedream 5.5, două variante, 3 credite: 254 → 251). Flacăra e din particule, cu un halou, iar lumina 2D a torței pâlpâie. Ea cade pe drum, pe personaje și pe prim-plan, nu și pe cer și pe pădurea din spate.
+    - Noaptea se văd și stele mici din particule; S le arată sau le ascunde, ca să se poată compara.
+    - **De hotărât de autor:** dacă ajung filtrele sau trebuie un cer de noapte generat. Claude: ziua și seara ajung; noaptea merge cu stele și torțe, dar razele de soare pictate în mijlocul pădurii se mai văd puțin, foarte întunecate.
 - **Drumul noaptea** (idee a autorului, de hotărât): o opțiune să continui drumul noaptea, care cere torțe, obosește mai tare, crește șansa unei ambuscade și altele de felul ăsta.
 
 ## Evenimentele de pe drum

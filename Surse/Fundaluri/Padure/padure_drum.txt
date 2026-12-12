@@ -6,10 +6,11 @@ scene=Assets/Scenes/Test_PadureDrum.unity
 camera_size=12.6
 # tălpile (y = 0) la ~190 px de marginea de jos a ecranului
 camera_y=8.2
-# layer=nume|imagine|PPU|y-ul marginii de jos|paralaxă (1 = cu camera, 0 = solul, sub 0 = în față)|ordinea de desenare
-layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50
-layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40
-layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30
+# layer=nume|imagine|PPU|y-ul marginii de jos|paralaxă (1 = cu camera, 0 = solul, sub 0 = în față)|ordinea de desenare|stratul de desenare
+# Cerul, departele și mijlocul stau pe stratul de desenare „Fundal”, unde nu ajunge lumina torțelor.
+layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50|Fundal
+layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40|Fundal
+layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30|Fundal
 # drumul: banda de pământ are ~170 px pe ecran, iar tălpile stau pe mijlocul ei
 layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum.png|60|-4.47|0|-20
 # prim-planul stă doar sub drum (cel mai înalt tufiș, 263 px din imagine, are ~130 px pe ecran), deci nu acoperă personajele
@@ -21,3 +22,11 @@ layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
 # cei mai din spate sunt mai sus și desenați în spatele celorlalți. Sămânța alege așezarea (mereu aceeași).
 # Viteza e cea din _teste/vale_mers/viteza.txt (tălpile nu alunecă); merg 20 s, apoi se opresc în Odihnă.
 group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|20|0.38|2
+
+# Momentul zilei (tastele 1–4: dimineață, amiază, seară, noapte), din padure_momente.txt; noaptea, stele și două torțe
+moments=Surse/Fundaluri/Padure/padure_momente.txt
+stars=1
+# torțele: în mâna din față a primului (care merge în față) și a celui de-al patrulea (la mijlocul grupului)
+torches=1,4
+torch_hand=Mers|mana_fata|0.12,0
+torch_hand=Odihna|brat_fata_mana|0.1,0

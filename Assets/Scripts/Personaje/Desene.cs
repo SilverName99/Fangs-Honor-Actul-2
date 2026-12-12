@@ -26,6 +26,15 @@ namespace FangsHonor.Personaje
         [Tooltip("Ce desen arată fiecare stare din Animator.")]
         public List<Desen> desene = new List<Desen>();
 
+        /// <summary>The drawing shown fully (during a fade, the old one).</summary>
+        public GameObject Jos { get; private set; }
+
+        /// <summary>During a fade, the new drawing, drawn over the old one; otherwise null.</summary>
+        public GameObject Sus { get; private set; }
+
+        /// <summary>How far the fade is, 0..1 (0 when there is none).</summary>
+        public float Trecere { get; private set; }
+
         Animator m_Animator;
         readonly Dictionary<int, GameObject> m_DupaStare = new Dictionary<int, GameObject>();
         readonly Dictionary<GameObject, SpriteRenderer[]> m_Randari = new Dictionary<GameObject, SpriteRenderer[]>();
@@ -80,6 +89,9 @@ namespace FangsHonor.Personaje
         {
             if (jos == null && sus == null)
                 return;
+            Jos = jos ?? sus;
+            Sus = jos != null ? sus : null;
+            Trecere = Sus != null ? t : 0f;
             foreach (var d in m_Randari.Keys)
             {
                 bool vizibil = d == jos || d == sus;

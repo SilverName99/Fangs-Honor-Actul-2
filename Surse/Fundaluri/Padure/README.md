@@ -39,6 +39,11 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 
 **Viteze** (`Paralaxa`, 1 = cu camera, 0 = cu drumul): cer 0.97, departe 0.85, mijloc 0.55, drum 0, prim-plan −0.45.
 
+**Momentul zilei** (`padure_momente.txt`; în Play, tastele 1–4: dimineață, amiază, seară, noapte, cu o trecere de 2 s):
+- doar din lumina generală 2D (culoare și tărie) și din culoarea fiecărui strat, fără imagini noi. Amiaza e cum sunt pictate straturile;
+- noaptea, două torțe (în mâna primului și a celui de-al patrulea) și stele mici din particule. Lumina torțelor cade pe drum, pe personaje și pe prim-plan, dar nu pe cer, departe și mijloc, care stau pe stratul de desenare „Fundal”;
+- S arată sau ascunde stelele, ca să se vadă noaptea și fără ele.
+
 ## Refacerea
 
 Git Bash, din rădăcina proiectului, cu Editorul deschis:

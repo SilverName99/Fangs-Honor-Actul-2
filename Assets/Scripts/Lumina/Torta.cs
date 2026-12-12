@@ -1,0 +1,194 @@
+using System.Collections.Generic;
+using FangsHonor.Personaje;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+namespace FangsHonor.Lumina
+{
+    /// <summary>
+    /// A torch: a painted stick (or, with no sprite, one drawn in code), a flame of particles and a flickering 2D point
+    /// light. The stick's sprite has its pivot where the torch is held, <see cref="sub"/> of the way up. Either held in a
+    /// character's hand (one hand bone per drawing; with Desene it goes from one hand to the other during a fade) or,
+    /// with no hands, standing where it is placed (stuck in the ground). <see cref="aprinsa"/> lights it: 0 hides it
+    /// (daytime), 1 burns fully (night); MomentulZilei sets it.
+    /// </summary>
+    public class Torta : MonoBehaviour
+    {
+        [System.Serializable]
+        public class Mana
+        {
+            [Tooltip("Desenul (copilul personajului) în care e mâna.")]
+            public GameObject desen;
+
+            [Tooltip("Osul mâinii.")]
+            public Transform os;
+
+            [Tooltip("Unde e apucată torța, în coordonatele osului (x de-a lungul lui).")]
+            public Vector2 apucare = new Vector2(0.1f, 0f);
+        }
+
+        [Tooltip("Mâinile care o țin, câte una pentru fiecare desen. Goală: torța stă unde e pusă (înfiptă în pământ).")]
+        public List<Mana> maini = new List<Mana>();
+
+        [Tooltip("Desenele personajului (pentru trecerea de la o mână la alta).")]
+        public Desene desene;
+
+        [Tooltip("Cât de aprinsă e: 0 = stinsă și ascunsă (ziua), 1 = arde de tot (noaptea).")]
+        [Range(0f, 1f)] public float aprinsa = 1f;
+
+        [Header("Cum arată")]
+        public SpriteRenderer bat;
+        public ParticleSystem flacara;
+
+        [Tooltip("Haloul de lumină din jurul flăcării (opțional).")]
+        public ParticleSystem halou;
+        public Light2D lumina;
+
+        [Tooltip("Lungimea bățului, în unități.")]
+        public float lungime = 2.4f;
+
+        [Tooltip("Cât din băț e sub mână (sau în pământ), 0..1.")]
+        [Range(0f, 1f)] public float sub = 0.25f;
+
+        [Tooltip("Cât e aplecată, în grade (cu minus: vârful în dreapta).")]
+        public float aplecare = -18f;
+
+        [Tooltip("Cât din întoarcerea mâinii urmează torța (0 = stă dreaptă).")]
+        [Range(0f, 1f)] public float urmeazaMana = 0.3f;
+
+        [Header("Lumina")]
+        public float intensitate = 6f;
+        public float raza = 7f;
+
+        [Tooltip("Cât pâlpâie lumina (0..1).")]
+        [Range(0f, 1f)] public float palpaire = 0.25f;
+
+        [Tooltip("Câte particule pe secundă are flacăra când arde de tot.")]
+        public float particule = 70f;
+
+        readonly Dictionary<Transform, float> m_Repaus = new Dictionary<Transform, float>();
+        float m_Seed;
+        Vector3 m_LuminaLocal;
+        bool m_FaraMana;   // the drawing shown has no hand for it (e.g. the fighting stance, hands full): hidden
+
+        void Awake()
+        {
+            m_Seed = Random.value * 100f;
+            foreach (var m in maini)
+                if (m.os != null)
+                    m_Repaus[m.os] = m.os.eulerAngles.z;
+            if (bat != null)
+            {
+                if (bat.sprite == null)
+                    bat.sprite = Bat(lungime, sub);
+                float s = lungime / Mathf.Max(0.001f, bat.sprite.bounds.size.y);   // the painted stick, as long as asked
+                bat.transform.localScale = new Vector3(s, s, 1f);
+            }
+            float varf = lungime * (1f - sub);   // the top of the stick, above where it is held
+            if (flacara != null)
+                flacara.transform.localPosition = new Vector3(0f, varf - lungime * 0.06f, 0f);
+            if (halou != null)
+                halou.transform.localPosition = new Vector3(0f, varf + 0.2f, 0f);
+            if (lumina != null)
+                lumina.transform.localPosition = m_LuminaLocal = new Vector3(0f, varf + 0.1f, 0f);
+        }
+
+        /// <summary>The stick: 8×64 px of wood, wrapped in dark pitch-soaked cloth at the top; pivot where it is held.</summary>
+        static Sprite Bat(float lungime, float sub)
+        {
+            const int w = 8, h = 64;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "Torta_bat" };
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float u = (x + 0.5f) / w, edge = Mathf.Abs(u - 0.5f) * 2f;   // 0 in the middle, 1 at the sides
+                bool cap = y >= h - 14;
+                float shade = 1f - 0.45f * edge * edge;
+                Color c = cap ? new Color(0.16f, 0.11f, 0.08f) * shade : new Color(0.42f, 0.28f, 0.16f) * shade;
+                if (!cap && (y * 7 + x * 3) % 11 == 0) c *= 0.85f;                    // grain
+                if (cap && (y % 4 == 0)) c *= 0.7f;                                   // the wrapping
+                bool inside = cap ? edge < 1.01f : edge < 0.78f;                       // the cloth is thicker than the stick
+                c.a = inside ? 1f : 0f;
+                px[y * w + x] = c;
+            }
+            tex.SetPixels32(px);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, sub), h / lungime);
+        }
+
+        void LateUpdate()
+        {
+            Tine();
+            Arde();
+        }
+
+        // Follows the hand of the drawing shown; during a fade, from the old hand to the new one.
+        void Tine()
+        {
+            m_FaraMana = false;
+            if (maini.Count == 0)
+                return;
+            Mana jos = null, sus = null;
+            float t = 0f;
+            if (desene != null && desene.Jos != null)
+            {
+                jos = Gaseste(desene.Jos);
+                sus = desene.Sus != null ? Gaseste(desene.Sus) : null;
+                t = desene.Trecere;
+            }
+            if (jos == null && desene == null)
+                jos = maini.Find(m => m.desen != null && m.desen.activeInHierarchy && m.os != null);
+            if (jos == null)
+            {
+                m_FaraMana = true;
+                return;
+            }
+            Vector3 p = Apucare(jos);
+            float a = Intoarcere(jos);
+            if (sus != null)
+            {
+                p = Vector3.Lerp(p, Apucare(sus), t);
+                a = Mathf.LerpAngle(a, Intoarcere(sus), t);
+            }
+            transform.position = new Vector3(p.x, p.y, transform.position.z);
+            transform.rotation = Quaternion.Euler(0f, 0f, aplecare + urmeazaMana * a);
+        }
+
+        Mana Gaseste(GameObject desen) => maini.Find(m => m.desen == desen && m.os != null);
+
+        static Vector3 Apucare(Mana m) => m.os.TransformPoint(m.apucare);
+
+        float Intoarcere(Mana m) => m_Repaus.TryGetValue(m.os, out var r) ? Mathf.DeltaAngle(r, m.os.eulerAngles.z) : 0f;
+
+        void Arde()
+        {
+            float a = m_FaraMana ? 0f : Mathf.Clamp01(aprinsa);
+            if (bat != null)
+            {
+                bat.enabled = a > 0.001f;
+                var c = bat.color;
+                c.a = Mathf.Clamp01(a * 3f);
+                bat.color = c;
+            }
+            if (flacara != null)
+            {
+                var e = flacara.emission;
+                e.rateOverTime = particule * a;
+            }
+            if (halou != null)
+            {
+                var e = halou.emission;
+                e.rateOverTime = 8f * a;
+            }
+            if (lumina != null)
+            {
+                lumina.enabled = a > 0.001f;
+                float n1 = Mathf.PerlinNoise(m_Seed, Time.time * 9f), n2 = Mathf.PerlinNoise(m_Seed + 7.3f, Time.time * 3.5f);
+                lumina.intensity = intensitate * a * (1f - palpaire + palpaire * 1.6f * n1);
+                lumina.pointLightOuterRadius = raza * (0.92f + 0.16f * n2);
+                lumina.transform.localPosition = m_LuminaLocal + new Vector3(n2 - 0.5f, n1 - 0.5f, 0f) * 0.06f;
+            }
+        }
+    }
+}

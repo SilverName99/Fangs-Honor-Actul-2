@@ -42,6 +42,10 @@ Numele punctelor vin din `labels` din specificații. Punctele care nu țin de oa
 
 Scrie și un `.json` cu pivotul.
 
+## img/: imagini generate (Python)
+
+`crop_alpha.py in.png out.png --height 512` taie o imagine cu fundal transparent pe ce se vede din ea și, opțional, o aduce la o înălțime. Un obiect generat (de exemplu torța) are astfel mărimea și pivotul lui, nu ale pânzei goale din jur.
+
 ## fundal/: straturi de fundal care se repetă (Python)
 
 `tile_h.py in.png out.png` face un strat să se repete fără cusătură pe orizontală.
@@ -79,6 +83,10 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Render`: cadre PNG ale unei animații, în edit mode, pe fundal magenta.
 - `FundalBuilder.cs`
   - `Build`: o scenă văzută din lateral, dintr-un fișier text: camera, straturile de fundal (fiecare cu `Paralaxa`, repetat fără capăt) și, opțional, un grup de personaje care merg împreună spre dreapta, cu camera după ei. Formatul e la începutul fișierului.
+    - Momentul zilei (`moments=`, dintr-un fișier cu `moment=` pe linie): culoarea și tăria luminii generale 2D, culoarea fiecărui strat, cât de aprinse sunt torțele și cât se văd stelele. În scenă, componenta `MomentulZilei` (`Assets/Scripts/Lumina/`) le schimbă lin, cu tastele 1–4; S arată sau ascunde stelele.
+    - Torțele (`torches=`, `torch_hand=`, `ground_torch=`): `Assets/Art/Efecte/Torta.prefab`, cu bățul pictat (`Assets/Art/Efecte/Torta.png`), flacăra din particule, un halou și o lumină 2D care pâlpâie. O torță ținută în mână trece de la o mână la alta odată cu desenul; când desenul n-are mâna liberă (statul în luptă), se ascunde.
+    - Un al șaptelea câmp la `layer=` pune stratul pe alt strat de desenare (de exemplu „Fundal”, făcut dacă lipsește), unde nu ajunge lumina torțelor.
+    - `Torch`: face din nou prefab-ul torței, după ce s-a schimbat ceva la el.
     - Grupul e așezat puțin la întâmplare, nu pe rânduri: unul după altul, la distanța aleasă (fiecare cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului. Cei mai din spate sunt mai sus și desenați în spatele celorlalți. Sămânța alege așezarea, mereu aceeași. Camera ține mijlocul grupului în locul ales de pe ecran.
   - `CapturePlay`: cadre PNG din Play.
 
