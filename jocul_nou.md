@@ -86,7 +86,7 @@ Decis de autor:
     - Banda de pământ a drumului are ~170 px, iar tălpile stau la ~190 px de marginea de jos. Dedesubt rămâne loc pentru prim-plan, care e jos, cel mult ~130 px, deci nu ajunge la personaje.
   - **Ales de Claude: vitezele** (1 = merge cu camera, 0 = merge cu drumul): cer 0.97, departe 0.85, mijloc 0.55, drum 0, prim-plan −0.45. Scriptul `Paralaxa` acceptă acum și valori sub 0, pentru prim-plan, și repetă stratul fără capăt.
 
-- **Grupul pe drum** (cerut de autor, după test): cei 6 strânși ca un grup în stânga-mijlocului ecranului, în două rânduri de câte 3, nu în șir pe toată lățimea; mersul cu 20% mai rapid.
+- **Grupul pe drum** (cerut de autor, după test): cei 6 ca un grup în stânga-mijlocului ecranului, nu în șir pe toată lățimea; așezați puțin la întâmplare, nu soldățește, mai distanțați, unii mai în spate pe drum, nu neapărat pe rânduri; mersul cu 20% mai rapid. **Propus de Claude**: fiecare pornește pasul la alt moment, ca să nu calce toți deodată.
 - **Dimineața, seara și noaptea pe drum** (decis de autor): din filtre, nu din imagini noi. **Propus de Claude**: din luminile 2D din Unity (lumina generală, colorată și mai slabă după oră), iar noaptea și torțe care luminează în jurul celor care le poartă; cel mult un cer de noapte generat separat.
 - **Drumul noaptea** (idee a autorului, de hotărât): o opțiune să continui drumul noaptea, care cere torțe, obosește mai tare, crește șansa unei ambuscade și altele de felul ăsta.
 
@@ -115,6 +115,7 @@ Decis de autor:
 - **Ca în DD** (decis de autor): când un personaj folosește o lovitură, apar mari pe ecran **o imagine cu el** și **una cu cel lovit**, cu puțină mișcare. Sunt imagini, nu animații.
 - **Animații doar pentru mers** (pe drum) **și pentru așteptarea din luptă** (idle) (decis de autor).
 - De hotărât: așezarea, adică cele 4 locuri pe un rând din DD sau cele 3 linii față/spate din Actul 1 (Claude a propus să le păstrăm).
+- **Surprinderea** (decis de autor, asemănător cu DD): dacă grupul e surprins de o luptă, nu-și poate aranja personajele la început; dacă nu e surprins, le aranjează.
 
 ## Echipamentul care se vede
 
