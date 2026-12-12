@@ -19,7 +19,9 @@
 //         ceata_straturi=<density of the fog sheet in front of each layer, in layer order; 0 = none>
 //         ceata_plutire=<density of the drifting fog behind the characters> <and along the ground in front of them>
 //         balti=<png> <png> ...   balti_ppu=<pixels per unit>   balti_y=<low y> <high y>   balti_strat=<layer name>
-//                                 puddles (with ripples) on that layer, one of each per repeat of it, shown in a downpour
+//         balti_numar=<how many>   balti_perioada=<units>
+//                                 puddles (with ripples) on the ground of that layer, shown in a downpour: that many
+//                                 spread along every that many units of road (each comes round again after it)
 //         with rain falling over everything and, when it pours, splashes on the road (y -2.4 .. 1.8)
 //   torches=<1-based group members>          e.g. 1,4: they carry a torch (Assets/Art/Efecte/Torta.prefab, made if missing)
 //   torch_hand=<drawing>|<hand bone>|<x,y>   the hand that holds it in each drawing, and where along the bone
@@ -310,13 +312,17 @@ public static class FundalBuilder
         foreach (var line in spec.TryGetValue("ground_torch", out var gt) ? gt : new List<string>())
         {
             var xy = line.Split(',').Select(x => float.Parse(x.Trim(), CI)).ToArray();
-            var t = ((GameObject)PrefabUtility.InstantiatePrefab(torch)).GetComponent<FangsHonor.Lumina.Torta>();
+            var ground = GroundTorchPrefab();
+            var t = ((GameObject)PrefabUtility.InstantiatePrefab(ground != null ? ground : torch)).GetComponent<FangsHonor.Lumina.Torta>();
             t.name = "Torta in pamant";
             t.transform.position = new Vector3(xy[0], xy[1], 0);
-            t.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder = -5;   // behind the characters, over the road
-            t.lungime = 3.2f;
-            t.sub = 0.25f;
-            t.aplecare = 4f;
+            if (ground == null)   // no mound image: the held torch, longer, stuck a quarter deep
+            {
+                t.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder = -5;   // behind the characters, over the road
+                t.lungime = 3.2f;
+                t.sub = 0.25f;
+                t.aplecare = 4f;
+            }
             mz.torte.Add(t);
             log.Append($"torch in the ground at ({xy[0]}, {xy[1]}); ");
         }
@@ -374,19 +380,20 @@ public static class FundalBuilder
         mz.cadere = size * 2f + 4f;
         mz.stropi = Splashes(cam, screenW, camY, mat);
         mz.picaturiEcran = ScreenDrops(cam, screenW, size);
-        if (w.ContainsKey("balti")) Puddles(w, mz, layers, mat, log);
+        if (w.ContainsKey("balti")) Puddles(w, mz, layers, cam, mat, log);
         log.Append($"weather: {string.Join(", ", mz.vremi.Select(x => x.nume))}, start {mz.vremi[mz.vremeLaPornire].nume}; ");
     }
 
-    // Puddles on the road layer, the same ones on each repeat of it (so they come round with it), each with ripples.
-    static void Puddles(Dictionary<string, List<string>> w, FangsHonor.Lumina.MomentulZilei mz, List<SpriteRenderer> layers, Material mat, StringBuilder log)
+    // Puddles on the road, a few spread along a long stretch of it (each comes round again after it, on its own, so
+    // they do not repeat as often as the road image does), each with ripples.
+    static void Puddles(Dictionary<string, List<string>> w, FangsHonor.Lumina.MomentulZilei mz, List<SpriteRenderer> layers, Transform cam, Material mat, StringBuilder log)
     {
         var pngs = w["balti"][0].Split(' ', StringSplitOptions.RemoveEmptyEntries);
         float ppu = float.Parse(w["balti_ppu"][0], CI);
         var yy = w["balti_y"][0].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => float.Parse(x, CI)).ToArray();
         var road = layers.FirstOrDefault(l => l.name == w["balti_strat"][0].Trim()) ?? throw new Exception("no layer " + w["balti_strat"][0]);
-        float tileW = road.GetComponent<Paralaxa>().repetare, left = -road.size.x / 2f, bottom = road.transform.position.y;
-        int repeats = Mathf.RoundToInt(road.size.x / tileW);
+        int count = w.TryGetValue("balti_numar", out var bn) ? int.Parse(bn[0], CI) : pngs.Length;
+        float period = w.TryGetValue("balti_perioada", out var bp) ? float.Parse(bp[0], CI) : road.GetComponent<Paralaxa>().repetare;
         var sprites = pngs.Select(png =>
         {
             var imp = (TextureImporter)AssetImporter.GetAtPath(png) ?? throw new Exception("no image " + png);
@@ -403,25 +410,30 @@ public static class FundalBuilder
             return AssetDatabase.LoadAssetAtPath<Sprite>(png);
         }).ToArray();
         var rnd = new System.Random(7);
-        var at = sprites.Select((sp, j) => (x: (j + 0.5f + ((float)rnd.NextDouble() - 0.5f) * 0.5f) * tileW / sprites.Length,
-                                             y: yy[0] + (float)rnd.NextDouble() * (yy[1] - yy[0]))).ToArray();
         var puddles = new List<SpriteRenderer>();
         var ripples = new List<ParticleSystem>();
-        for (int k = 0; k < repeats; k++)
-        for (int j = 0; j < sprites.Length; j++)
+        var root = new GameObject("Balti").transform;
+        for (int j = 0; j < count; j++)
         {
-            var go = new GameObject($"Balta {k + 1}.{j + 1}");
-            go.transform.SetParent(road.transform, false);
-            go.transform.localPosition = new Vector3(left + k * tileW + at[j].x, at[j].y - bottom, 0f);
+            var sprite = sprites[j % sprites.Length];
+            float x = cam.position.x - period / 2f + (j + 0.5f + ((float)rnd.NextDouble() - 0.5f) * 0.6f) * period / count;
+            float y = yy[0] + (float)rnd.NextDouble() * (yy[1] - yy[0]);
+            var go = new GameObject($"Balta {j + 1}");
+            go.transform.SetParent(root, false);
+            go.transform.position = new Vector3(x, y, 0f);
+            var par = go.AddComponent<Paralaxa>();   // stays on the ground, comes round again after a period
+            par.camera = cam;
+            par.factor = 0f;
+            par.repetare = period;
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = sprites[j];
+            sr.sprite = sprite;
             sr.sortingLayerID = road.sortingLayerID;
             sr.sortingOrder = road.sortingOrder + 1;
             sr.color = Color.clear;
             sr.enabled = false;
             puddles.Add(sr);
             // ripples: flat rings that spread on the water and fade
-            var b = sprites[j].bounds.size;
+            var b = sprite.bounds.size;
             var ps = go.AddComponent<ParticleSystem>();
             var main = ps.main;
             main.loop = true;
@@ -456,7 +468,7 @@ public static class FundalBuilder
         }
         mz.balti = puddles.ToArray();
         mz.cercuri = ripples.ToArray();
-        log.Append($"{puddles.Count} puddles on {road.name}; ");
+        log.Append($"{puddles.Count} puddles every {period} units of {road.name}; ");
     }
 
     const string FogPath = "Assets/Art/Efecte/Ceata.mat";
@@ -689,14 +701,28 @@ public static class FundalBuilder
     }
 
     const string TorchPath = "Assets/Art/Efecte/Torta.prefab", FlamePath = "Assets/Art/Efecte/Flacara.mat",
-                 StickPath = "Assets/Art/Efecte/Torta.png";   // the painted stick (optional; without it, one drawn in code)
+                 StickPath = "Assets/Art/Efecte/Torta.png",   // the painted stick (optional; without it, one drawn in code)
+                 GroundTorchPath = "Assets/Art/Efecte/TortaPamant.prefab",
+                 GroundStickPath = "Assets/Art/Efecte/Torta_Pamant.png";   // stuck in a little mound of earth (optional)
 
-    /// <summary>Makes (again) the torch prefab and its flame material: Assets/Art/Efecte/Torta.prefab.</summary>
+    /// <summary>Makes (again) the torch prefabs and their flame material: Assets/Art/Efecte/Torta.prefab (held) and, if
+    /// its image is there, TortaPamant.prefab (stuck in the ground, with a little mound of earth).</summary>
     public static string Torch()
     {
         AssetDatabase.DeleteAsset(TorchPath);
+        AssetDatabase.DeleteAsset(GroundTorchPath);
         var p = TorchPrefab();
-        return $"{AssetDatabase.GetAssetPath(p)} with {FlamePath}";
+        var g = GroundTorchPrefab();
+        return $"{AssetDatabase.GetAssetPath(p)}{(g != null ? ", " + AssetDatabase.GetAssetPath(g) : "")} with {FlamePath}";
+    }
+
+    /// <summary>The torch stuck in the ground: the painted torch in its mound, standing on its bottom edge.</summary>
+    static GameObject GroundTorchPrefab()
+    {
+        var existing = AssetDatabase.LoadAssetAtPath<GameObject>(GroundTorchPath);
+        if (existing != null) return existing;
+        if (AssetImporter.GetAtPath(GroundStickPath) == null) return null;
+        return BuildTorch(GroundTorchPath, GroundStickPath, 0f, 3.4f, 0f, -5);   // drawn behind the characters, over the road
     }
 
     static Material FlameMaterial()
@@ -726,16 +752,25 @@ public static class FundalBuilder
     {
         var existing = AssetDatabase.LoadAssetAtPath<GameObject>(TorchPath);
         if (existing != null) return existing;
+        return BuildTorch(TorchPath, StickPath, 0.25f, 2.4f, -18f, 100);   // in a character's hand: over the drawing
+    }
+
+    // A torch prefab: the stick (its image's pivot "sub" of the way up, "length" units long), the flame, a glow and the light.
+    static GameObject BuildTorch(string prefabPath, string stickPath, float sub, float length, float lean, int order)
+    {
         var mat = FlameMaterial();
-        var root = new GameObject("Torta");
+        var root = new GameObject(Path.GetFileNameWithoutExtension(prefabPath));
         var t = root.AddComponent<FangsHonor.Lumina.Torta>();
-        root.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder = 100;   // in a character's hand: over the drawing
+        t.sub = sub;
+        t.lungime = length;
+        t.aplecare = lean;
+        root.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder = order;
 
         var bat = new GameObject("Bat").AddComponent<SpriteRenderer>();
         bat.transform.SetParent(root.transform, false);
         bat.sortingOrder = 100;
         t.bat = bat;
-        if (AssetImporter.GetAtPath(StickPath) is TextureImporter imp)
+        if (AssetImporter.GetAtPath(stickPath) is TextureImporter imp)
         {
             imp.textureType = TextureImporterType.Sprite;
             imp.spriteImportMode = SpriteImportMode.Single;
@@ -748,7 +783,7 @@ public static class FundalBuilder
             s.alphaIsTransparency = true;
             imp.SetTextureSettings(s);
             imp.SaveAndReimport();
-            bat.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(StickPath);
+            bat.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(stickPath);
         }
 
         var fl = new GameObject("Flacara");
@@ -823,15 +858,15 @@ public static class FundalBuilder
         var light = lg.AddComponent<Light2D>();
         light.lightType = Light2D.LightType.Point;
         light.color = new Color(1f, 0.62f, 0.3f);
-        light.intensity = 6f;
-        light.pointLightInnerRadius = 0.6f;
-        light.pointLightOuterRadius = 7f;
+        light.intensity = 3.5f;
+        light.pointLightInnerRadius = 0.5f;
+        light.pointLightOuterRadius = 4.5f;
         light.falloffIntensity = 0.5f;
         light.targetSortingLayers = new[] { SortingLayer.NameToID("Default") };   // the ground and the characters, not the far layers
         t.lumina = light;
 
-        Directory.CreateDirectory(Path.GetDirectoryName(TorchPath));
-        var prefab = PrefabUtility.SaveAsPrefabAsset(root, TorchPath);
+        Directory.CreateDirectory(Path.GetDirectoryName(prefabPath));
+        var prefab = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
         UnityEngine.Object.DestroyImmediate(root);
         return prefab;
     }

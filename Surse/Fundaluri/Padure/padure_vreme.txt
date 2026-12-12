@@ -15,8 +15,11 @@ ceata_straturi=0.3 0.62 0.45 0.16 0
 # ceața care plutește: în spatele personajelor și la sol, prin fața lor
 ceata_plutire=0.45 0.3
 # bălțile de noroi de pe drum, doar când toarnă (generate cu Seedream, Surse/Efecte/README.md): imaginile, PPU, banda de
-# drum în care stau (y de jos, y de sus) și stratul pe care stau (se repetă odată cu el)
+# drum în care stau (y de jos, y de sus) și stratul drumului
 balti=Assets/Art/Efecte/Balta_1.png Assets/Art/Efecte/Balta_2.png Assets/Art/Efecte/Balta_3.png Assets/Art/Efecte/Balta_4.png
 balti_ppu=105
 balti_y=-2.0 1.3
 balti_strat=Drum
+# câte bălți pe câte unități de drum: 3 la 120 (una la ~40 de unități, cam una la un ecran; autorul le-a vrut mult mai rare)
+balti_numar=3
+balti_perioada=120

@@ -60,8 +60,8 @@ namespace FangsHonor.Lumina
         [Range(0f, 1f)] public float urmeazaMana = 0.3f;
 
         [Header("Lumina")]
-        public float intensitate = 6f;
-        public float raza = 7f;
+        public float intensitate = 3.5f;
+        public float raza = 4.5f;
 
         [Tooltip("Cât pâlpâie lumina (0..1).")]
         [Range(0f, 1f)] public float palpaire = 0.25f;
