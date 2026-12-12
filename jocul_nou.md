@@ -132,7 +132,7 @@ Decis de autor:
   - **Făcut** (12 decembrie 2026; autorul n-a văzut încă):
     - F2 deschide panoul în orice scenă: întunecat, simplu, fără grafica jocului, peste joc, cu taburi (deocamdată „Luptă”; restul se adaugă pe parcurs, decis de autor). Se mută în stânga sau în dreapta.
     - Tabul „Luptă” are câți aliați (Vale, 1–6) și câți lupi (1–6), cu cele două grile de 2×3 locuri, ca să se vadă cum se așază, momentul zilei (se schimbă și pe loc) și butonul care pornește lupta.
-    - Lupta de test e scena `Test_LuptaPadure`, pe fundalul pădurii: aliații în stânga, în statul de luptă, lupii în dreapta. Locurile se umplu din față spre spate, pe rând pe cele două linii; linia de sus e mai în spate pe drum și cu o jumătate de loc mai spre margine, ca să se vadă printre cei din față. Încă fără lovituri și ture.
+    - Lupta de test e scena `Test_LuptaPadure`, pe fundalul pădurii: aliații în stânga, în statul de luptă, lupii în dreapta. Locurile se umplu din față spre spate, pe rând pe cele două linii. Fiecare loc din linia de sus stă exact deasupra celui din linia de jos, iar linia de jos e destul de jos pe drum ca din cei de sus să se vadă cam până la brâu (cerut de autor). Încă fără lovituri și ture.
     - Noaptea, în luptă, ard două torțe înfipte în pământ lângă aliați (decis de autor), pentru că Vale are mâinile ocupate cu sabia și scutul.
     - F pune ecranul complet, ca în primul joc; în Editor, Game view-ul umple fereastra Editorului.
 - **Surprinderea** (decis de autor, asemănător cu DD): dacă grupul e surprins de o luptă, nu-și poate aranja personajele la început; dacă nu e surprins, le aranjează.

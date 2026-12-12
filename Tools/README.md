@@ -91,6 +91,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
     - `Torch`: face din nou prefab-ul torței, după ce s-a schimbat ceva la el.
     - Lupta de test (`battle=`): componenta `AsezareLupta` (`Assets/Scripts/Lupta/`) pune aliații în stânga și inamicii în dreapta, pe 2 linii cu câte 3 locuri, toți în statul de luptă. Câți sunt alege panoul de test (F2, `Assets/Scripts/Test/PanouTest.cs`). Torțele `ground_torch=` stau în spatele personajelor, iar `camera_x=` mută camera.
     - Scena făcută intră în Build Settings, ca panoul de test s-o poată deschide.
+- `FontBuilder.cs`
+  - `Static`: un font TextMeshPro cu un set fix de caractere (ASCII, Latin-1, diacriticele românești și semnele din texte), care nu se mai schimbă singur pe disc când rulează jocul.
     - Grupul e așezat puțin la întâmplare, nu pe rânduri: unul după altul, la distanța aleasă (fiecare cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului. Cei mai din spate sunt mai sus și desenați în spatele celorlalți. Sămânța alege așezarea, mereu aceeași. Camera ține mijlocul grupului în locul ales de pe ecran.
   - `CapturePlay`: cadre PNG din Play.
 

@@ -5,7 +5,8 @@ namespace FangsHonor.Lupta
 {
     /// <summary>
     /// Sets up a test fight: allies on the left, enemies on the right, each side on 2 lines (the upper one further back
-    /// on the road, drawn behind) with 3 places each: front (towards the middle), middle and back. Places fill from the
+    /// on the road, drawn behind, each place right above one of the lower line) with 3 places each: front (towards the
+    /// middle), middle and back. Places fill from the
     /// front: front low, front high, middle low, middle high, back low, back high. Everyone stands in the fighting stance,
     /// each starting their loop at another point. The counts come from the test panel (<see cref="Cerut"/>) or, without
     /// it, from <see cref="aliati"/> and <see cref="inamici"/>.

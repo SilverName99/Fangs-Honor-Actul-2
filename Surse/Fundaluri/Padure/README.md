@@ -48,7 +48,7 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 
 `padure_lupta.txt` face scena `Assets/Scenes/Test_LuptaPadure.unity`, pe care o pornește panoul de test (F2):
 - aceleași cinci straturi și aceleași momente ale zilei, cu camera mai aproape și nemișcată (Vale în luptă are ~325 px);
-- aliații (Vale) în stânga, lupii în dreapta, fiecare tabără pe 2 linii cu câte 3 locuri: în față (spre mijloc), la mijloc și în spate. Linia de sus e cu ~90 px mai sus pe drum și cu o jumătate de loc mai spre margine. Locurile lupilor sunt mai rare, pentru că lupii sunt mai lungi;
+- aliații (Vale) în stânga, lupii în dreapta, fiecare tabără pe 2 linii cu câte 3 locuri: în față (spre mijloc), la mijloc și în spate. Fiecare loc de sus stă exact deasupra celui de jos, cu ~140 px mai sus pe drum, ca din cei de sus să se vadă cam până la brâu. Locurile lupilor sunt mai rare, pentru că lupii sunt mai lungi;
 - fără panou, 4 contra 4; cu panoul, câți se aleg acolo;
 - noaptea, două torțe înfipte în pământ, desenate în spatele personajelor.
 

@@ -17,11 +17,11 @@
 //   torches=<1-based group members>          e.g. 1,4: they carry a torch (Assets/Art/Efecte/Torta.prefab, made if missing)
 //   torch_hand=<drawing>|<hand bone>|<x,y>   the hand that holds it in each drawing, and where along the bone
 //   ground_torch=<x>,<y>                     a torch stuck in the ground there, drawn behind the characters
-//   battle=<ally prefab>|<enemy prefab>|<ally front x>|<ally spacing>|<enemy front x>|<enemy spacing>|<line depth>|<allies>|<enemies>
+//   battle=<ally prefab>|<enemy prefab>|<ally front x>|<ally spacing>|<enemy front x>|<enemy spacing>|<low line y>|<high line y>|<allies>|<enemies>
 //         a test fight (AsezareLupta): allies on the left, enemies on the right, each side on 2 lines with 3 places
-//         (front, middle, back; the front ones towards the middle). The high line is <line depth> further back on the
-//         road and half a spacing further out; the lines are centred on y = 0. Allies/enemies: how many without the
-//         test panel. The camera stays still.
+//         (front, middle, back; the front ones towards the middle). Each place of the high line (further back on the
+//         road, drawn behind) is right above the one of the low line. Allies/enemies: how many without the test panel.
+//         The camera stays still.
 // The scene is added to the Build Settings (so the test panel can load it).
 //   group=<prefab>|<count>|<spacing>|<depth>|<speed>|<walk seconds>|<group centre on screen>|<seed>
 //         a group of characters (with TestMers) walking right together, set a little at random, not in ranks: one
@@ -199,17 +199,17 @@ public static class FundalBuilder
             var a = new GameObject("Lupta").AddComponent<FangsHonor.Lupta.AsezareLupta>();
             a.aliat = AssetDatabase.LoadAssetAtPath<GameObject>(f[0]) ?? throw new Exception("no prefab " + f[0]);
             a.inamic = AssetDatabase.LoadAssetAtPath<GameObject>(f[1]) ?? throw new Exception("no prefab " + f[1]);
-            float allyX = N(2), allyStep = N(3), enemyX = N(4), enemyStep = N(5), depth = N(6);
-            a.aliati = int.Parse(f[7], CI);
-            a.inamici = int.Parse(f[8], CI);
+            float allyX = N(2), allyStep = N(3), enemyX = N(4), enemyStep = N(5), lowY = N(6), highY = N(7);
+            a.aliati = int.Parse(f[8], CI);
+            a.inamici = int.Parse(f[9], CI);
             for (int i = 0; i < FangsHonor.Lupta.AsezareLupta.Locuri; i++)
             {
                 var (line, col) = FangsHonor.Lupta.AsezareLupta.Loc(i);
-                float y = line == 1 ? depth / 2f : -depth / 2f;
-                a.locuriAliati[i] = new Vector2(allyX - col * allyStep - line * allyStep / 2f, y);
-                a.locuriInamici[i] = new Vector2(enemyX + col * enemyStep + line * enemyStep / 2f, y);
+                float y = line == 1 ? highY : lowY;
+                a.locuriAliati[i] = new Vector2(allyX - col * allyStep, y);
+                a.locuriInamici[i] = new Vector2(enemyX + col * enemyStep, y);
             }
-            log.Append($"battle: {a.aliat.name} x{a.aliati} from x {allyX}, {a.inamic.name} x{a.inamici} from x {enemyX}, lines {depth} apart; ");
+            log.Append($"battle: {a.aliat.name} x{a.aliati} from x {allyX} every {allyStep}, {a.inamic.name} x{a.inamici} from x {enemyX} every {enemyStep}, lines at y {lowY} and {highY}; ");
         }
 
         Lights(spec, global, layerRenderers, camGo, screenW, size, log);
