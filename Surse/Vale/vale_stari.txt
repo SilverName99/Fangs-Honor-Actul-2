@@ -6,6 +6,9 @@
 controller=Assets/Art/Personaje/Vale/Vale.controller
 param=Viteza,float
 param=Lupta,bool
+# de unde pornesc buclele (0..1): într-un grup, fiecare Vale cu alta, ca să nu pășească și să nu respire toți deodată
+param=Faza,float
+cycle_offset=Faza
 state=Odihna,Assets/Art/Personaje/Vale/Vale_Odihneste.anim
 state=Mers,Assets/Art/Personaje/Vale/Vale_Merge.anim
 state=Stat,Assets/Art/Personaje/Vale/Vale_Stat.anim

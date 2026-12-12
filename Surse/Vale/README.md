@@ -45,7 +45,7 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.WeaponSlot --args '["Asse
 
 **Piciorul din spate** e aproape întins, așa că atunci când corpul coboară se duce și în față (`sway` în `vale_lupta_idle.txt`), ca genunchiul să nu se îndoaie mult. Pulpana din stânga stă pe coapsa din spate și se mișcă odată cu ea (bucată moale pe `bazin` și `coapsa_inapoi`).
 
-**Mărimea:** PPU 175, adică ~4.9 unități, cam 40% din înălțimea ecranului cu camera la `orthographicSize` 6.
+**Mărimea:** PPU 175, adică ~4.9 unități, cam 40% din înălțimea ecranului cu camera la `orthographicSize` 6. În `Vale.prefab`, desenul e mărit de 1,36 ori (al cincilea câmp din `Combined`), ca fața, de la ochi la bărbie, să fie cât în mers: acolo are ~6.6 unități. `Vale_Lupta.prefab` și scena lui rămân la mărimea de aici.
 
 ## Mersul, fără arme
 
@@ -85,7 +85,7 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Controller --args "[\"$
 - După „Salvează”, fișierul din Descărcări se pune peste `Surse/Vale/vale_mers.rig.json` și se reface tot, de la `rig_cut` în jos, plus `RigBuilder.Combined` (repune desenele în `Vale.prefab`).
 - Dacă se schimbă viteza din `_teste/vale_mers/viteza.txt`, se pune aceeași valoare în `TestMers` din scenă.
 
-**Viteza de mers:** 1.89 unități/s, un pas pe secundă. E viteza la care talpa de pe sol nu alunecă, și tot ea e în `TestMers` din scenă.
+**Viteza de mers:** 2.254 unități/s, 1,2 pași pe secundă (`seconds=1.6667`), cu 20% mai repede decât la început, cerut de autor. E viteza la care talpa de pe sol nu alunecă, și tot ea e în `TestMers` din scene.
 
 ## Statul pe loc, fără luptă (Odihna)
 
@@ -94,7 +94,7 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Controller --args "[\"$
 **Specificațiile:**
 - `vale_odihna.rig.json`: cele 19 oase și contururile din primul test (`_teste/rig/scripturi_vechi/rig_data.py`). Brațele și picioarele sunt bucăți moi, pe lanțul lor de oase; pulpanele sunt pixelii care diferă de varianta fără pulpane, sub centură; coapsele de sub pulpane vin din varianta fără pulpane;
 - `vale_odihna_idle.txt`: animația din primul test (2,4 s): pieptul respiră, iar trunchiul, capul, brațele și pulpanele se leagănă, fiecare cu mică întârziere;
-- `vale_stari.txt`: stările lui Vale. Când se oprește din mers, trece în Odihna, sau în statul în luptă dacă e în luptă. Din Odihna trece în luptă doar când începe o luptă, iar când lupta se termină, înapoi în Odihna. Toate trecerile țin 0,15 s.
+- `vale_stari.txt`: stările lui Vale. Când se oprește din mers, trece în Odihna, sau în statul în luptă dacă e în luptă. Din Odihna trece în luptă doar când începe o luptă, iar când lupta se termină, înapoi în Odihna. Toate trecerile țin 0,15 s. Parametrul `Faza` (0..1) spune de unde pornesc buclele, ca într-un grup fiecare Vale să pășească și să respire altfel.
 
 **Mărimea:** PPU 380, ca fața (de la ochi la bărbie) să fie cât în mers. În picioare iese ~6.3 unități.
 
@@ -102,7 +102,7 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Controller --args "[\"$
 - `Assets/Art/Personaje/Vale/Vale_Odihna.psb` și `Vale_Odihna.anim`;
 - în `Vale.prefab`, al treilea copil, `Odihna`, plus componenta `Desene`, care arată desenul stării și face trecerea dintre desene;
 - `Vale.controller` cu „Odihna” (prima), „Mers” și „Stat”, pe parametrii `Viteza` și `Lupta`, plus clipul `Vale_Odihneste.anim`;
-- în scena `Test_ValeMers`: Space = merge din nou, apoi se oprește; L = începe lupta (încă o dată: o termină).
+- în scena `Test_ValeMers`: Space = pornește sau se oprește; L = începe lupta (încă o dată: o termină).
 
 **Refacerea** (după celelalte două):
 
@@ -116,13 +116,13 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$V/V
 $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args "[\"$V/Vale_Odihna.psb\", \"_teste/vale_odihna/vale_odihna.rig.txt\"]"
 $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Vale/vale_odihna_idle.txt"]'
 # Vale cu cele trei desene, fiecare cu starea lui; clipurile doar mișcă oasele, desenele le arată Desene
-$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Combined --args "[\"$V/Vale.prefab\", \"$V/Vale.controller\", [\"Odihna|$V/Vale_Odihna.psb|bazin|Odihna\", \"Mers|$V/Vale_Mers.psb|bazin|Mers\", \"Lupta|$V/Vale_Lupta.prefab|bazin|Stat\"]]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Combined --args "[\"$V/Vale.prefab\", \"$V/Vale.controller\", [\"Odihna|$V/Vale_Odihna.psb|bazin|Odihna\", \"Mers|$V/Vale_Mers.psb|bazin|Mers\", \"Lupta|$V/Vale_Lupta.prefab|bazin|Stat|1.36\"]]"
 $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$V/Vale_Odihna.anim\", \"$V/Vale_Odihneste.anim\", \"Odihna\", []]"
 $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$V/Vale_Mers.anim\", \"$V/Vale_Merge.anim\", \"Mers\", []]"
 $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$V/Vale_Lupta_Stat.anim\", \"$V/Vale_Stat.anim\", \"Lupta\", []]"
 $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Vale/vale_stari.txt"]'
 ```
 
-Cu cele trei desene, ultimele șase comenzi țin locul lui `Combined`, `ForChild` și `Controller` de la mers.
+Cu cele trei desene, ultimele șase comenzi țin locul lui `Combined`, `ForChild` și `Controller` de la mers. `|1.36` după desenul de luptă îl mărește ca fața să fie cât în mers.
 
 **Contururile și oasele** se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Vale/vale_odihna.rig.json _teste/vale_odihna/editor_contururi.html`.

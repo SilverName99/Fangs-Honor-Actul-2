@@ -8,9 +8,12 @@
 //   layer=<name>|<image>|<pixels per unit>|<y of the image's bottom edge>|<parallax factor>|<sorting order>
 //         far to near; the image repeats side by side (Tools/fundal/tile_h.py). Factor: 1 = with the camera, 0 = the
 //         ground the characters walk on, below 0 = in front of them. Sorting order: below 0 behind the characters.
-//   group=<prefab>|<count>|<spacing>|<speed>|<walk seconds>|<delay between two>
-//         a line of characters (with TestMers) walking right, the first one in front; each starts a little after the
-//         one in front of it, so their steps are not all the same; the camera follows the middle of the line.
+//   group=<prefab>|<count>|<per row>|<spacing in a row>|<rows apart>|<speed>|<walk seconds>|<group centre on screen>
+//         a group of characters (with TestMers) walking right together, in rows: the front row lowest on the road and
+//         drawn over the others, each row further back a little higher, set between the ones in front of it (half a
+//         spacing behind). The rows are centred on y = 0. Each copy starts its loops at another point (TestMers.faza,
+//         for an Animator made with cycle_offset, see AnimBuilder.States), so they do not step all at once. The camera
+//         keeps the middle of the group at the given place on the screen (0 = left edge, 0.5 = middle, 1 = right edge).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -114,29 +117,39 @@ public static class FundalBuilder
         {
             var f = groups[0].Split('|').Select(x => x.Trim()).ToArray();
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(f[0]) ?? throw new Exception("no prefab " + f[0]);
-            int count = int.Parse(f[1], CI);
-            float spacing = float.Parse(f[2], CI), speed = float.Parse(f[3], CI), walk = float.Parse(f[4], CI), delay = float.Parse(f[5], CI);
+            int count = int.Parse(f[1], CI), perRow = int.Parse(f[2], CI), rows = (count + perRow - 1) / perRow;
+            float spacing = float.Parse(f[3], CI), depth = float.Parse(f[4], CI), speed = float.Parse(f[5], CI),
+                  walk = float.Parse(f[6], CI), onScreen = float.Parse(f[7], CI);
             var grup = new GameObject("Grup").transform;
             Transform first = null;
+            float left = 0;
             for (int i = 0; i < count; i++)
             {
+                int row = i / perRow, j = i % perRow;   // row 0 is the front one; j = 0 leads its row
                 var c = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
                 c.name = $"{prefab.name} {i + 1}";
                 c.transform.SetParent(grup, false);
-                c.transform.position = new Vector3(-i * spacing, 0, 0);
+                float x = -j * spacing - row * spacing / 2f, y = (row - (rows - 1) / 2f) * depth;
+                c.transform.position = new Vector3(x, y, 0);
+                left = Mathf.Min(left, x);
+                var sg = c.GetComponent<UnityEngine.Rendering.SortingGroup>();
+                if (!sg) sg = c.AddComponent<UnityEngine.Rendering.SortingGroup>();
+                sg.sortingOrder = (rows - 1 - row) * 10 + (perRow - 1 - j);   // front rows over back ones, leaders over followers
                 var t = c.AddComponent<TestMers>();
                 t.viteza = speed;
-                t.pauzaInainte = 1f + i * delay;
+                t.pauzaInainte = 1f;
                 t.durataMers = walk;
+                t.faza = i * 0.618034f % 1f;   // golden ratio steps: no two close to each other
                 if (i == 0) first = c.transform;
             }
-            float middle = -(count - 1) * spacing / 2f;
+            float camX = left / 2f + (0.5f - onScreen) * screenW;   // camera x that puts the group's middle there
             var follow = camGo.AddComponent<CameraUrmarire>();
             follow.tinta = first;
-            follow.decalaj = new Vector2(middle + 1.5f, 0);
-            camGo.transform.position = new Vector3(middle + 1.5f, camY, -10);
+            follow.decalaj = new Vector2(camX, 0);
+            camGo.transform.position = new Vector3(camX, camY, -10);
             foreach (var p in root.GetComponentsInChildren<Paralaxa>()) p.transform.position = new Vector3(camGo.transform.position.x, p.transform.position.y, 0);
-            log.Append($"group: {count} x {prefab.name}, {spacing} units apart, {speed} units/s for {walk}s; ");
+            log.Append($"group: {count} x {prefab.name} in {rows} rows, {spacing} units apart, rows {depth} apart, {speed} units/s for {walk}s, " +
+                       $"middle at {onScreen:0.00} of the screen; ");
         }
 
         EditorSceneManager.SaveScene(scene, scenePath);

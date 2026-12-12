@@ -63,6 +63,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `WeaponSlot`: obiectul „Arma” de pe osul mâinii, desenat în locul stratului cu arma din PSB, plus componenta `ArmaInMana`, cu lista de arme.
   - `Combined`: un personaj făcut din mai multe desene, de exemplu mers și luptă. Rădăcina are Animator-ul, iar fiecare desen e un copil cu bazinul deasupra rădăcinii și tălpile pe y = 0.
     - Cu o stare după fiecare desen (`Nume|cale|bazin|Stare`), rădăcina primește componenta `Desene` (`Assets/Scripts/Personaje/Desene.cs`). Ea arată desenul stării din Animator, iar la o trecere aduce desenul nou peste cel vechi, cât ține trecerea.
+    - Un al cincilea câmp, opțional, mărește desenul doar în personajul acesta (`Nume|cale|bazin|Stare|1.36`), de exemplu ca fața să fie cât în celelalte desene.
 - `AnimBuilder.cs`
   - `Idle` și `Walk`: animațiile de stat pe loc și de mers, din fișiere text. Formatul e la începutul fișierului.
   - `Idle` cu `root`, `bob` și `plant` face statul în luptă: corpul coboară și urcă, iar tălpile rămân pe loc.
@@ -74,9 +75,11 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `ForChild`: clipul unui desen pentru un personaj `Combined`. Cu lista desenelor, arată desenul acela și le ascunde pe celelalte; cu lista goală (`[]`) doar mișcă oasele, iar desenele le arată `Desene`.
   - `Controller`: Animator-ul cu stările „Stat” și „Mers”. Între desene diferite trecerea e instantanee.
   - `States`: un Animator dintr-un fișier text, cu parametri, stări și treceri cu condiții, toate cu aceeași durată (`fade`). Formatul e deasupra metodei.
+    - Cu `cycle_offset=<parametru float>`, fiecare stare își pornește bucla de la valoarea parametrului (0..1). Așa, mai multe copii ale aceluiași personaj (un grup) nu pășesc și nu respiră toate deodată.
   - `Render`: cadre PNG ale unei animații, în edit mode, pe fundal magenta.
 - `FundalBuilder.cs`
-  - `Build`: o scenă văzută din lateral, dintr-un fișier text: camera, straturile de fundal (fiecare cu `Paralaxa`, repetat fără capăt) și, opțional, un grup de personaje care merg spre dreapta, cu camera după ei. Formatul e la începutul fișierului.
+  - `Build`: o scenă văzută din lateral, dintr-un fișier text: camera, straturile de fundal (fiecare cu `Paralaxa`, repetat fără capăt) și, opțional, un grup de personaje care merg împreună spre dreapta, cu camera după ei. Formatul e la începutul fișierului.
+    - Grupul stă pe rânduri: cel din față e cel mai jos pe drum și desenat peste celelalte, iar fiecare rând din spate e puțin mai sus, așezat printre cei din față. Camera ține mijlocul grupului în locul ales de pe ecran.
   - `CapturePlay`: cadre PNG din Play.
 
 Exemplele din capul fișierelor sunt pentru Git Bash. În Windows PowerShell 5.1, ghilimelele din `--args` se scriu `\"`.

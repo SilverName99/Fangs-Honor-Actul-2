@@ -663,6 +663,8 @@ public static class AnimBuilder
     ///   state=<name>,<clip path>
     ///   fade=0.15
     ///   go=<from>><to>: <condition>, <condition>...   conditions: P>0.1  P<0.1  P (bool true or trigger)  !P  P=2
+    ///   cycle_offset=<float parameter>   optional: every state starts its loop that far in (0..1), so several copies of
+    ///                                    one character (a group) do not breathe and step all at once
     /// States, transitions and parameters already in the controller are replaced; the asset (and its GUID) stays.</summary>
     public static string States(string specPath)
     {
@@ -678,6 +680,9 @@ public static class AnimBuilder
             var f = p.Split(',');
             controller.AddParameter(f[0].Trim(), (AnimatorControllerParameterType)Enum.Parse(typeof(AnimatorControllerParameterType), f[1].Trim(), true));
         }
+        string offset = spec.S("cycle_offset", "");
+        if (offset != "" && !controller.parameters.Any(p => p.name == offset && p.type == AnimatorControllerParameterType.Float))
+            throw new Exception("cycle_offset needs a float parameter: param=" + offset + ",float");
         var states = new Dictionary<string, AnimatorState>();
         foreach (var line in spec.All("state"))
         {
@@ -686,6 +691,11 @@ public static class AnimBuilder
             var st = sm.AddState(name);
             st.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath) ?? throw new Exception("no clip " + clipPath);
             st.writeDefaultValues = true;
+            if (offset != "")
+            {
+                st.cycleOffsetParameter = offset;
+                st.cycleOffsetParameterActive = true;
+            }
             if (states.Count == 0) sm.defaultState = st;
             states[name] = st;
         }
@@ -722,7 +732,7 @@ public static class AnimBuilder
         }
         EditorUtility.SetDirty(controller);
         AssetDatabase.SaveAssets();
-        return $"{path}: states {string.Join(", ", states.Keys)} (default {sm.defaultState.name}), {log.Count} transitions of {fade}s, " +
+        return $"{path}: states {string.Join(", ", states.Keys)} (default {sm.defaultState.name}{(offset != "" ? ", loops start at " + offset : "")}), {log.Count} transitions of {fade}s, " +
                $"parameters {string.Join(", ", controller.parameters.Select(p => p.name + ":" + p.type))}";
     }
 

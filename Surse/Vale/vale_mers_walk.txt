@@ -6,7 +6,8 @@ rig=_teste/vale_mers/vale_mers.rig.txt
 clip=Assets/Art/Personaje/Vale/Vale_Mers.anim
 ppu=230
 facing=right
-seconds=2
+# 1,2 pași pe secundă: cu 20% mai repede decât la început (2 s pentru doi pași), cerut de autor
+seconds=1.6667
 keys=48
 root=bazin
 

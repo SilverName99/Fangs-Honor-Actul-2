@@ -301,8 +301,9 @@ public static class RigBuilder
     }
 
     /// <summary>One character made of several drawings (each its own rig, e.g. walking and fighting): a root with the
-    /// Animator and a Sorting Group, one child per drawing ("Name|Assets/.../X.prefab or .psb|pelvis bone[|state]"),
-    /// each placed with its pelvis over the root and its feet on the root's y = 0. The children's own Animators are
+    /// Animator and a Sorting Group, one child per drawing ("Name|Assets/.../X.prefab or .psb|pelvis bone[|state[|scale]]"),
+    /// each placed with its pelvis over the root and its feet on the root's y = 0. The scale (default 1) sizes a drawing
+    /// in this character only, e.g. to give it the same face size as the others. The children's own Animators are
     /// turned off; only the first child is active. With a state after each drawing, the root gets the Desene component
     /// (Assets/Scripts/Personaje/Desene.cs): it shows the drawing of the Animator's state and fades from one drawing
     /// to the next over the transition's duration (see AnimBuilder.States). Without states, the Animator's clips
@@ -330,6 +331,8 @@ public static class RigBuilder
                 var child = found != null ? found.gameObject : (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(f[1]));
                 child.name = f[0];
                 child.transform.SetParent(root.transform, false);
+                float scale = f.Length > 4 && f[4].Trim() != "" ? float.Parse(f[4], System.Globalization.CultureInfo.InvariantCulture) : 1f;
+                child.transform.localScale = new Vector3(scale, scale, 1f);
                 child.SetActive(true);  // to measure it
                 foreach (var a in child.GetComponentsInChildren<Animator>(true)) a.enabled = false;
                 var all = child.GetComponentsInChildren<Transform>(true).Where(t => !t.GetComponent<Renderer>()).ToArray();
@@ -340,7 +343,7 @@ public static class RigBuilder
                 child.transform.localPosition = new Vector3(-(pelvis.position.x - at.x), -(b.min.y - at.y), 0);
                 child.SetActive(i == 0);
                 if (f.Length > 3) states.Add((f[3], child));
-                log.Append($"{f[0]}: {b.size.y:0.00} units tall{(found != null ? " (re-placed)" : "")}; ");
+                log.Append($"{f[0]}: {b.size.y:0.00} units tall{(scale != 1f ? $" (x{scale})" : "")}{(found != null ? " (re-placed)" : "")}; ");
             }
             if (states.Count > 0)
             {
