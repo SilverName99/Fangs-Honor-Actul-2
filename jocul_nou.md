@@ -128,6 +128,12 @@ Decis de autor:
 - **Inamicii au doar statul în luptă**, fără mers (decis de autor): apar direct în luptă.
   - **Făcut: lupul** (12 decembrie 2026; autorul n-a văzut încă): din poza de luptă din Actul 1 (`Personaje/Lup/Lup idle.png`), pe 21 de oase, cu uneltele din `Tools/`. Respiră, corpul coboară și urcă cu labele pe loc, capul mârâie, coada se leagănă și urechile se mișcă puțin. E un lup mare, cu spatele cam la jumătatea înălțimii lui Vale. Fiecare lup din haită pornește bucla din alt punct. Contururile le-a trasat Claude; autorul le poate muta în editorul de contururi. Rețeta: `Surse/Lup/README.md`.
 - **Panoul de test (F2)**, ca în Actul 1 (cerut de autor): pornește o luptă de test, cu câți contra câți, momentul zilei și altele, ca testarea să fie ușoară.
+  - **Făcut** (12 decembrie 2026; autorul n-a văzut încă):
+    - F2 deschide panoul în orice scenă: întunecat, simplu, fără grafica jocului, peste joc, cu taburi (deocamdată „Luptă”; restul se adaugă pe parcurs, decis de autor). Se mută în stânga sau în dreapta.
+    - Tabul „Luptă” are câți aliați (Vale, 1–6) și câți lupi (1–6), cu cele două grile de 2×3 locuri, ca să se vadă cum se așază, momentul zilei (se schimbă și pe loc) și butonul care pornește lupta.
+    - Lupta de test e scena `Test_LuptaPadure`, pe fundalul pădurii: aliații în stânga, în statul de luptă, lupii în dreapta. Locurile se umplu din față spre spate, pe rând pe cele două linii; linia de sus e mai în spate pe drum și cu o jumătate de loc mai spre margine, ca să se vadă printre cei din față. Încă fără lovituri și ture.
+    - Noaptea, în luptă, ard două torțe înfipte în pământ lângă aliați (decis de autor), pentru că Vale are mâinile ocupate cu sabia și scutul.
+    - F pune ecranul complet, ca în primul joc; în Editor, Game view-ul umple fereastra Editorului.
 - **Surprinderea** (decis de autor, asemănător cu DD): dacă grupul e surprins de o luptă, nu-și poate aranja personajele la început; dacă nu e surprins, le aranjează.
 
 ## Echipamentul care se vede

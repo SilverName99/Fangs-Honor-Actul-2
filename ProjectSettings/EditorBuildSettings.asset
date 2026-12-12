@@ -8,5 +8,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Test_PadureDrum.unity
+    guid: 3abc567db00d2f54b8a1101d24070419
+  - enabled: 1
+    path: Assets/Scenes/Test_LuptaPadure.unity
+    guid: 0430c0ed43e8f3b438ea6bc9770e821b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

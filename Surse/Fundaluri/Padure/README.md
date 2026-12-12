@@ -44,6 +44,14 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 - noaptea, două torțe (în mâna primului și a celui de-al patrulea) și stele mici din particule. Lumina torțelor cade pe drum, pe personaje și pe prim-plan, dar nu pe cer, departe și mijloc, care stau pe stratul de desenare „Fundal”;
 - S arată sau ascunde stelele, ca să se vadă noaptea și fără ele.
 
+## Lupta de test
+
+`padure_lupta.txt` face scena `Assets/Scenes/Test_LuptaPadure.unity`, pe care o pornește panoul de test (F2):
+- aceleași cinci straturi și aceleași momente ale zilei, cu camera mai aproape și nemișcată (Vale în luptă are ~325 px);
+- aliații (Vale) în stânga, lupii în dreapta, fiecare tabără pe 2 linii cu câte 3 locuri: în față (spre mijloc), la mijloc și în spate. Linia de sus e cu ~90 px mai sus pe drum și cu o jumătate de loc mai spre margine. Locurile lupilor sunt mai rare, pentru că lupii sunt mai lungi;
+- fără panou, 4 contra 4; cu panoul, câți se aleg acolo;
+- noaptea, două torțe înfipte în pământ, desenate în spatele personajelor.
+
 ## Refacerea
 
 Git Bash, din rădăcina proiectului, cu Editorul deschis:
@@ -56,6 +64,7 @@ python Tools/fundal/tile_h.py $S/padure_3_mijloc.png $A/Padure_Mijloc.png --over
 python Tools/fundal/tile_h.py $S/padure_4_drum.png $A/Padure_Drum.png --overlap 520 --feather 14 --search 0.8
 python Tools/fundal/tile_h.py $S/padure_5_prim_plan.png $A/Padure_PrimPlan.png --overlap 300 --feather 12 --search 0.75
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Padure/padure_drum.txt"]'
+unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Padure/padure_lupta.txt"]'
 ```
 
 - **Departele** se îmbină pe o bandă lată (`--feather 120`), pentru că dealul în ceață din stânga nu se potrivește cu pădurea din dreapta. Așa, ceața apare treptat.

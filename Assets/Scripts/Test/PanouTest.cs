@@ -1,0 +1,371 @@
+using System;
+using System.Collections.Generic;
+using FangsHonor.Lumina;
+using FangsHonor.Lupta;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
+
+namespace FangsHonor.Test
+{
+    /// <summary>
+    /// The test panel, as in Act 1: F2 shows or hides it in every scene. A dark, plain panel over the game, with tabs
+    /// (for now "Luptă"), which can sit on the left or the right of the screen. The fight tab starts a test fight on the
+    /// forest background: how many allies (Vale, 1-6) and wolves (1-6), placed on 2 lines of 3 places, and the time of
+    /// day. F switches full screen (in the Editor: the Game view fills the Editor window).
+    /// </summary>
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
+    public partial class PanouTest : MonoBehaviour
+    {
+        public const string ScenaLupta = "Test_LuptaPadure";
+        static readonly string[] k_Momente = { "Dimineață", "Amiază", "Seară", "Noapte" };
+
+        static readonly Color k_Fundal = new Color(0.07f, 0.07f, 0.09f, 0.94f);
+        static readonly Color k_Antet = new Color(0.12f, 0.12f, 0.15f, 1f);
+        static readonly Color k_Buton = new Color(0.2f, 0.2f, 0.25f, 1f);
+        static readonly Color k_Ales = new Color(0.32f, 0.42f, 0.68f, 1f);
+        static readonly Color k_Text = new Color(0.92f, 0.92f, 0.95f, 1f);
+        static readonly Color k_TextStins = new Color(0.62f, 0.63f, 0.68f, 1f);
+        static readonly Color k_LocGol = new Color(0.18f, 0.18f, 0.21f, 1f);
+        static readonly Color k_LocAliat = new Color(0.36f, 0.56f, 0.9f, 1f);
+        static readonly Color k_LocLup = new Color(0.82f, 0.36f, 0.3f, 1f);
+
+        static PanouTest s_Panou;
+
+        int m_Aliati = 4, m_Lupi = 4, m_Moment = 1;
+        bool m_Dreapta;
+        GameObject m_Canvas;
+        RectTransform m_Panou;
+        TextMeshProUGUI m_TextAliati, m_TextLupi, m_TextMuta;
+        readonly UnityEngine.UI.Image[] m_LocuriAliati = new UnityEngine.UI.Image[AsezareLupta.Locuri];
+        readonly UnityEngine.UI.Image[] m_LocuriLupi = new UnityEngine.UI.Image[AsezareLupta.Locuri];
+        readonly List<UnityEngine.UI.Image> m_ButoaneMoment = new List<UnityEngine.UI.Image>();
+        readonly List<(UnityEngine.UI.Image buton, GameObject continut)> m_Taburi = new List<(UnityEngine.UI.Image, GameObject)>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Porneste()
+        {
+            if (s_Panou != null)
+                return;
+            var go = new GameObject("Panou de test (F2)");
+            DontDestroyOnLoad(go);
+            s_Panou = go.AddComponent<PanouTest>();
+        }
+
+        void Awake()
+        {
+            Construieste();
+            m_Canvas.SetActive(false);
+        }
+
+        void Update()
+        {
+            var k = Keyboard.current;
+            if (k == null)
+                return;
+            if (k.f2Key.wasPressedThisFrame)
+                Arata(!m_Canvas.activeSelf);
+            if (k.fKey.wasPressedThisFrame)
+                EcranComplet();
+        }
+
+        void Arata(bool da)
+        {
+            if (da)
+            {
+                var mz = FindAnyObjectByType<MomentulZilei>();
+                if (mz != null) m_Moment = mz.Curent;
+                if (FindAnyObjectByType<EventSystem>() == null)
+                {
+                    var es = new GameObject("EventSystem", typeof(EventSystem));
+                    es.transform.SetParent(transform, false);
+                    es.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();
+                }
+                Reimprospateaza();
+            }
+            m_Canvas.SetActive(da);
+        }
+
+        /// <summary>Full screen on and off; in the Editor, the Game view fills the Editor window (or goes back).</summary>
+        public static void EcranComplet()
+        {
+#if UNITY_EDITOR
+            var tip = Type.GetType("UnityEditor.GameView,UnityEditor");
+            if (tip == null) return;
+            var w = UnityEditor.EditorWindow.GetWindow(tip, false, null, false);
+            if (w != null) w.maximized = !w.maximized;
+#else
+            if (Screen.fullScreen) Screen.fullScreenMode = FullScreenMode.Windowed;
+            else Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+            Screen.fullScreen = !Screen.fullScreen;
+#endif
+        }
+
+        // ---- what the panel does
+
+        void Schimba(ref int n, int cu) => n = Mathf.Clamp(n + cu, 1, AsezareLupta.Locuri);
+
+        void Moment(int i)
+        {
+            m_Moment = i;
+            var mz = FindAnyObjectByType<MomentulZilei>();
+            if (mz != null) mz.Schimba(i);   // in a scene that has it, at once
+            Reimprospateaza();
+        }
+
+        void PornesteLupta()
+        {
+            AsezareLupta.Cerut = (m_Aliati, m_Lupi);
+            MomentulZilei.Cerut = m_Moment;
+            SceneManager.LoadScene(ScenaLupta);
+        }
+
+        void Muta()
+        {
+            m_Dreapta = !m_Dreapta;
+            Aseaza();
+        }
+
+        void Aseaza()
+        {
+            float x = m_Dreapta ? 1f : 0f;
+            m_Panou.anchorMin = new Vector2(x, 0f);
+            m_Panou.anchorMax = new Vector2(x, 1f);
+            m_Panou.pivot = new Vector2(x, 0.5f);
+            m_Panou.anchoredPosition = new Vector2(m_Dreapta ? -16f : 16f, 0f);
+            m_TextMuta.text = m_Dreapta ? "< În stânga" : "În dreapta >";
+        }
+
+        void Reimprospateaza()
+        {
+            m_TextAliati.text = m_Aliati.ToString();
+            m_TextLupi.text = m_Lupi.ToString();
+            for (int i = 0; i < AsezareLupta.Locuri; i++)
+            {
+                var (linie, coloana) = AsezareLupta.Loc(i);
+                int rand = linie == 1 ? 0 : 1;                        // the high line is drawn on top
+                m_LocuriAliati[rand * 3 + (2 - coloana)].color = i < m_Aliati ? k_LocAliat : k_LocGol;   // allies: back on the left
+                m_LocuriLupi[rand * 3 + coloana].color = i < m_Lupi ? k_LocLup : k_LocGol;               // wolves: front on the left
+            }
+            for (int i = 0; i < m_ButoaneMoment.Count; i++)
+                m_ButoaneMoment[i].color = i == m_Moment ? k_Ales : k_Buton;
+        }
+
+        void Tab(int i)
+        {
+            for (int t = 0; t < m_Taburi.Count; t++)
+            {
+                m_Taburi[t].buton.color = t == i ? k_Ales : k_Buton;
+                m_Taburi[t].continut.SetActive(t == i);
+            }
+        }
+
+        // ---- building it (all in code: plain, no game art)
+
+        void Construieste()
+        {
+            m_Canvas = new GameObject("Canvas", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler), typeof(UnityEngine.UI.GraphicRaycaster));
+            m_Canvas.transform.SetParent(transform, false);
+            var canvas = m_Canvas.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 1000;
+            var scaler = m_Canvas.GetComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            m_Panou = Nou("Panou", m_Canvas.transform);
+            m_Panou.sizeDelta = new Vector2(440f, -32f);
+            Fundal(m_Panou.gameObject, k_Fundal);
+            var vl = m_Panou.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
+            vl.padding = new RectOffset(0, 0, 0, 16);
+            vl.spacing = 0f;
+            vl.childControlWidth = vl.childControlHeight = true;
+            vl.childForceExpandWidth = true;
+            vl.childForceExpandHeight = false;
+
+            // header: title and the button that moves the panel to the other side
+            var antet = Rand(m_Panou, 56f, 12f, k_Antet);
+            Text(antet, "Panou de test", 28f, k_Text, TextAlignmentOptions.Left, true).fontStyle = FontStyles.Bold;
+            m_TextMuta = Buton(antet, "În dreapta >", Muta, 150f, 40f);
+
+            // tabs
+            var taburi = Rand(m_Panou, 48f, 6f, k_Antet);
+            var corp = Nou("Continut", m_Panou);
+            var corpLe = corp.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            corpLe.flexibleHeight = 1f;
+            AdaugaTab(taburi, corp, "Luptă", ConstruiesteLupta);
+            Tab(0);
+
+            Aseaza();
+            Reimprospateaza();
+        }
+
+        void AdaugaTab(RectTransform bara, RectTransform corp, string nume, Action<RectTransform> construieste)
+        {
+            int i = m_Taburi.Count;
+            var continut = Nou(nume, corp);
+            continut.anchorMin = Vector2.zero;
+            continut.anchorMax = Vector2.one;
+            continut.offsetMin = continut.offsetMax = Vector2.zero;
+            var vl = continut.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
+            vl.padding = new RectOffset(20, 20, 16, 16);
+            vl.spacing = 12f;
+            vl.childControlWidth = vl.childControlHeight = true;
+            vl.childForceExpandWidth = true;
+            vl.childForceExpandHeight = false;
+            construieste(continut);
+            var b = Buton(bara, nume, () => Tab(i), 120f, 38f);
+            m_Taburi.Add((b.transform.parent.GetComponent<UnityEngine.UI.Image>(), continut.gameObject));
+        }
+
+        void ConstruiesteLupta(RectTransform c)
+        {
+            Text(c, "Lupta de test, pe fundalul pădurii.", 20f, k_TextStins, TextAlignmentOptions.Left, false);
+
+            m_TextAliati = Numar(c, "Aliați (Vale)", () => { Schimba(ref m_Aliati, -1); Reimprospateaza(); }, () => { Schimba(ref m_Aliati, 1); Reimprospateaza(); });
+            m_TextLupi = Numar(c, "Lupi", () => { Schimba(ref m_Lupi, -1); Reimprospateaza(); }, () => { Schimba(ref m_Lupi, 1); Reimprospateaza(); });
+
+            // the two sides' places: 2 lines (high, low) of 3 places
+            Text(c, "Locurile: 2 linii, câte 3 locuri", 22f, k_Text, TextAlignmentOptions.Left, false);
+            var grile = Rand(c, 118f, 24f, Color.clear);
+            Grila(grile, "aliați", m_LocuriAliati, "spate · mijloc · față");
+            Grila(grile, "lupi", m_LocuriLupi, "față · mijloc · spate");
+
+            Text(c, "Momentul zilei", 22f, k_Text, TextAlignmentOptions.Left, false);
+            var momente = Rand(c, 40f, 6f, Color.clear);
+            for (int i = 0; i < k_Momente.Length; i++)
+            {
+                int m = i;
+                var b = Buton(momente, k_Momente[i], () => Moment(m), 94f, 40f);
+                b.fontSize = 18f;
+                m_ButoaneMoment.Add(b.transform.parent.GetComponent<UnityEngine.UI.Image>());
+            }
+
+            var spatiu = Nou("Spatiu", c).gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            spatiu.minHeight = 8f;
+            var porneste = Rand(c, 56f, 0f, Color.clear);
+            var t = Buton(porneste, "Pornește lupta", PornesteLupta, 400f, 56f);
+            t.fontSize = 26f;
+            t.transform.parent.GetComponent<UnityEngine.UI.Image>().color = k_Ales;
+
+            Text(c, "F2: panoul · F: ecran complet\nÎn luptă: 1–4 schimbă momentul zilei.", 18f, k_TextStins, TextAlignmentOptions.Left, false);
+        }
+
+        TextMeshProUGUI Numar(RectTransform c, string eticheta, UnityEngine.Events.UnityAction minus, UnityEngine.Events.UnityAction plus)
+        {
+            var r = Rand(c, 44f, 10f, Color.clear);
+            Text(r, eticheta, 24f, k_Text, TextAlignmentOptions.Left, true);
+            Buton(r, "−", minus, 44f, 44f);
+            var n = Text(r, "4", 26f, k_Text, TextAlignmentOptions.Center, false);
+            var le = n.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            le.preferredWidth = le.minWidth = 44f;
+            Buton(r, "+", plus, 44f, 44f);
+            return n;
+        }
+
+        void Grila(RectTransform rand, string titlu, UnityEngine.UI.Image[] locuri, string coloane)
+        {
+            var g = Nou("Grila " + titlu, rand);
+            var vl = g.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
+            vl.spacing = 4f;
+            vl.childControlWidth = vl.childControlHeight = true;
+            vl.childForceExpandWidth = true;
+            vl.childForceExpandHeight = false;
+            var le = g.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            le.preferredWidth = 180f;
+            Text(g, titlu, 18f, k_TextStins, TextAlignmentOptions.Center, false);
+            var celule = Nou("Locuri", g);
+            var grid = celule.gameObject.AddComponent<UnityEngine.UI.GridLayoutGroup>();
+            grid.cellSize = new Vector2(52f, 26f);
+            grid.spacing = new Vector2(6f, 6f);
+            grid.constraint = UnityEngine.UI.GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 3;
+            grid.childAlignment = TextAnchor.MiddleCenter;
+            var cle = celule.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            cle.preferredHeight = cle.minHeight = 58f;
+            for (int i = 0; i < locuri.Length; i++)
+            {
+                var loc = Nou("Loc " + i, celule);
+                locuri[i] = Fundal(loc.gameObject, k_LocGol);
+            }
+            Text(g, coloane, 15f, k_TextStins, TextAlignmentOptions.Center, false);
+        }
+
+        // ---- small builders
+
+        static RectTransform Nou(string nume, Transform parinte)
+        {
+            var go = new GameObject(nume, typeof(RectTransform));
+            go.transform.SetParent(parinte, false);
+            return (RectTransform)go.transform;
+        }
+
+        static UnityEngine.UI.Image Fundal(GameObject go, Color c)
+        {
+            var img = go.AddComponent<UnityEngine.UI.Image>();
+            img.color = c;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        static RectTransform Rand(RectTransform parinte, float inaltime, float spatiu, Color fundal)
+        {
+            var r = Nou("Rand", parinte);
+            if (fundal.a > 0f) Fundal(r.gameObject, fundal);
+            var hl = r.gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
+            hl.spacing = spatiu;
+            hl.padding = fundal.a > 0f ? new RectOffset(16, 12, 6, 6) : new RectOffset(0, 0, 0, 0);
+            hl.childAlignment = TextAnchor.MiddleLeft;
+            hl.childControlWidth = hl.childControlHeight = true;
+            hl.childForceExpandWidth = false;
+            hl.childForceExpandHeight = true;
+            var le = r.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            le.preferredHeight = le.minHeight = inaltime;
+            le.flexibleHeight = 0f;   // its own height, not a share of the panel (force-expand would make it flexible)
+            return r;
+        }
+
+        static TextMeshProUGUI Text(RectTransform parinte, string s, float marime, Color c, TextAlignmentOptions aliniere, bool intinde)
+        {
+            var t = Nou("Text", parinte).gameObject.AddComponent<TextMeshProUGUI>();
+            t.text = s;
+            t.fontSize = marime;
+            t.color = c;
+            t.alignment = aliniere;
+            t.raycastTarget = false;
+            t.textWrappingMode = TextWrappingModes.Normal;
+            if (intinde)
+                t.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().flexibleWidth = 1f;
+            return t;
+        }
+
+        static TextMeshProUGUI Buton(RectTransform parinte, string eticheta, UnityEngine.Events.UnityAction apasat, float latime, float inaltime)
+        {
+            var b = Nou("Buton " + eticheta, parinte);
+            var img = b.gameObject.AddComponent<UnityEngine.UI.Image>();
+            img.color = k_Buton;
+            var buton = b.gameObject.AddComponent<UnityEngine.UI.Button>();
+            var cb = buton.colors;
+            cb.normalColor = Color.white;
+            cb.highlightedColor = new Color(1.25f, 1.25f, 1.3f, 1f);
+            cb.pressedColor = new Color(1.6f, 1.6f, 1.7f, 1f);
+            cb.selectedColor = Color.white;
+            cb.colorMultiplier = 1.3f;
+            buton.colors = cb;
+            buton.onClick.AddListener(apasat);
+            var le = b.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            le.preferredWidth = le.minWidth = latime;
+            le.preferredHeight = le.minHeight = inaltime;
+            var t = Text(b, eticheta, 22f, k_Text, TextAlignmentOptions.Center, false);
+            var tr = t.rectTransform;
+            tr.anchorMin = Vector2.zero;
+            tr.anchorMax = Vector2.one;
+            tr.offsetMin = tr.offsetMax = Vector2.zero;
+            return t;
+        }
+    }
+}

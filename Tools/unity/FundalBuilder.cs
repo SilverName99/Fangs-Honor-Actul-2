@@ -5,6 +5,7 @@
 //   scene=Assets/Scenes/X.unity              the scene, made anew each time
 //   camera_size=12.6                         orthographic size (half the screen height, in units)
 //   camera_y=8.2                             camera height
+//   camera_x=0                               optional: where the camera starts (or stays, without a group)
 //   layer=<name>|<image>|<pixels per unit>|<y of the image's bottom edge>|<parallax factor>|<sorting order>[|<sorting layer>]
 //         far to near; the image repeats side by side (Tools/fundal/tile_h.py). Factor: 1 = with the camera, 0 = the
 //         ground the characters walk on, below 0 = in front of them. Sorting order: below 0 behind the characters.
@@ -15,7 +16,13 @@
 //   stars=1                                  stars (particles) in the sky, seen as far as the moment says
 //   torches=<1-based group members>          e.g. 1,4: they carry a torch (Assets/Art/Efecte/Torta.prefab, made if missing)
 //   torch_hand=<drawing>|<hand bone>|<x,y>   the hand that holds it in each drawing, and where along the bone
-//   ground_torch=<x>,<y>                     a torch stuck in the ground there
+//   ground_torch=<x>,<y>                     a torch stuck in the ground there, drawn behind the characters
+//   battle=<ally prefab>|<enemy prefab>|<ally front x>|<ally spacing>|<enemy front x>|<enemy spacing>|<line depth>|<allies>|<enemies>
+//         a test fight (AsezareLupta): allies on the left, enemies on the right, each side on 2 lines with 3 places
+//         (front, middle, back; the front ones towards the middle). The high line is <line depth> further back on the
+//         road and half a spacing further out; the lines are centred on y = 0. Allies/enemies: how many without the
+//         test panel. The camera stays still.
+// The scene is added to the Build Settings (so the test panel can load it).
 //   group=<prefab>|<count>|<spacing>|<depth>|<speed>|<walk seconds>|<group centre on screen>|<seed>
 //         a group of characters (with TestMers) walking right together, set a little at random, not in ranks: one
 //         after another about <spacing> apart (each up to 30% off), each at its own place across the road, within
@@ -103,7 +110,8 @@ public static class FundalBuilder
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = new Color(0.55f, 0.5f, 0.45f);
         camGo.AddComponent<UniversalAdditionalCameraData>();
-        camGo.transform.position = new Vector3(0, camY, -10);
+        float camX0 = spec.TryGetValue("camera_x", out var cx) ? float.Parse(cx[0], CI) : 0f;
+        camGo.transform.position = new Vector3(camX0, camY, -10);
         var global = new GameObject("Global Light 2D").AddComponent<Light2D>();
         global.lightType = Light2D.LightType.Global;
         global.targetSortingLayers = SortingLayer.layers.Select(l => l.id).ToArray();
@@ -120,7 +128,7 @@ public static class FundalBuilder
             int n = Mathf.CeilToInt((screenW + tileW) / tileW) + 1;      // wider than the screen by at least one repeat
             var go = new GameObject(f[0]);
             go.transform.SetParent(root, false);
-            go.transform.position = new Vector3(0, bottom, 0);
+            go.transform.position = new Vector3(camX0, bottom, 0);
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
             sr.drawMode = SpriteDrawMode.Tiled;
@@ -184,8 +192,35 @@ public static class FundalBuilder
                        $"{speed} units/s for {walk}s, middle at {onScreen:0.00} of the screen; ");
         }
 
+        if (spec.TryGetValue("battle", out var battle))
+        {
+            var f = battle[0].Split('|').Select(x => x.Trim()).ToArray();
+            float N(int i) => float.Parse(f[i], CI);
+            var a = new GameObject("Lupta").AddComponent<FangsHonor.Lupta.AsezareLupta>();
+            a.aliat = AssetDatabase.LoadAssetAtPath<GameObject>(f[0]) ?? throw new Exception("no prefab " + f[0]);
+            a.inamic = AssetDatabase.LoadAssetAtPath<GameObject>(f[1]) ?? throw new Exception("no prefab " + f[1]);
+            float allyX = N(2), allyStep = N(3), enemyX = N(4), enemyStep = N(5), depth = N(6);
+            a.aliati = int.Parse(f[7], CI);
+            a.inamici = int.Parse(f[8], CI);
+            for (int i = 0; i < FangsHonor.Lupta.AsezareLupta.Locuri; i++)
+            {
+                var (line, col) = FangsHonor.Lupta.AsezareLupta.Loc(i);
+                float y = line == 1 ? depth / 2f : -depth / 2f;
+                a.locuriAliati[i] = new Vector2(allyX - col * allyStep - line * allyStep / 2f, y);
+                a.locuriInamici[i] = new Vector2(enemyX + col * enemyStep + line * enemyStep / 2f, y);
+            }
+            log.Append($"battle: {a.aliat.name} x{a.aliati} from x {allyX}, {a.inamic.name} x{a.inamici} from x {enemyX}, lines {depth} apart; ");
+        }
+
         Lights(spec, global, layerRenderers, camGo, screenW, size, log);
         EditorSceneManager.SaveScene(scene, scenePath);
+        var inBuild = EditorBuildSettings.scenes.ToList();
+        if (!inBuild.Any(x => x.path == scenePath))
+        {
+            inBuild.Add(new EditorBuildSettingsScene(scenePath, true));
+            EditorBuildSettings.scenes = inBuild.ToArray();
+            log.Append("added to the Build Settings; ");
+        }
         return $"{scenePath}: {log}camera size {size}, y {camY}";
     }
 
@@ -268,6 +303,7 @@ public static class FundalBuilder
             var t = ((GameObject)PrefabUtility.InstantiatePrefab(torch)).GetComponent<FangsHonor.Lumina.Torta>();
             t.name = "Torta in pamant";
             t.transform.position = new Vector3(xy[0], xy[1], 0);
+            t.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder = -5;   // behind the characters, over the road
             t.lungime = 3.2f;
             t.sub = 0.25f;
             t.aplecare = 4f;
@@ -318,6 +354,7 @@ public static class FundalBuilder
         var mat = FlameMaterial();
         var root = new GameObject("Torta");
         var t = root.AddComponent<FangsHonor.Lumina.Torta>();
+        root.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder = 100;   // in a character's hand: over the drawing
 
         var bat = new GameObject("Bat").AddComponent<SpriteRenderer>();
         bat.transform.SetParent(root.transform, false);

@@ -1,0 +1,24 @@
+# Lupta de test în pădure (panoul F2 o pornește): aliații în stânga, lupii în dreapta, pe același fundal ca drumul.
+# Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Padure/padure_lupta.txt"]'
+scene=Assets/Scenes/Test_LuptaPadure.unity
+# camera mai aproape decât pe drum (1080 px = 22 unități, 49 px pe unitate): Vale în luptă are ~325 px, aproape o treime din
+# ecran; tălpile la ~240 px de marginea de jos; camera stă pe mijlocul celor două tabere pline (6 contra 6)
+camera_size=11
+camera_y=6.2
+camera_x=2.2
+# straturile, la fel ca pe drum (padure_drum.txt)
+layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50|Fundal
+layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40|Fundal
+layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30|Fundal
+layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum.png|60|-4.47|0|-20
+layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
+# momentul zilei; noaptea, stele și două torțe înfipte în pământ, în spatele aliaților (în luptă au mâinile ocupate)
+moments=Surse/Fundaluri/Padure/padure_momente.txt
+stars=1
+ground_torch=-0.6,1.7
+ground_torch=-14.8,1.7
+# battle=aliat|inamic|x-ul aliatului din față|distanța dintre aliați|x-ul inamicului din față|distanța dintre inamici|cât de departe e linia de sus|câți aliați|câți inamici
+# Fiecare tabără: 2 linii (sus = mai în spate pe drum, desenată în spate) cu câte 3 locuri: față, mijloc, spate (decis de
+# autor). Linia de sus e cu 1.8 unități (~90 px) mai sus și cu o jumătate de loc mai spre margine, ca să se vadă printre
+# cei din față. Lupii sunt mai lungi decât Vale, deci locurile lor sunt mai rare. Fără panou: 4 contra 4.
+battle=Assets/Art/Personaje/Vale/Vale.prefab|Assets/Art/Personaje/Lup/Lup.prefab|-2.6|4.0|4.6|4.8|1.8|4|4

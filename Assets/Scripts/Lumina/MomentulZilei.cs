@@ -11,7 +11,8 @@ namespace FangsHonor.Lumina
     /// the stars are. Keys 1-4 (or <see cref="Schimba"/>) go to another moment with a smooth change. S shows or hides
     /// the stars. A scene loaded with <see cref="Cerut"/> set starts at that moment.
     /// </summary>
-    public class MomentulZilei : MonoBehaviour
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
+    public partial class MomentulZilei : MonoBehaviour
     {
         [System.Serializable]
         public class Moment
