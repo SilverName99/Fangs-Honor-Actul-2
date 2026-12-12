@@ -2,6 +2,7 @@
 //   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["path/idle.txt"]'
 //   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Walk --args '["path/walk.txt"]'
 //   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Controller --args '["Assets/.../X.controller", "Assets/.../X_Idle.anim", "Assets/.../X_Mers.anim", "Viteza"]'
+//   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["path/states.txt"]'
 //   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Render --args '["Assets/.../X.psb", "Assets/.../X_Mers.anim", 16, "_teste/frames", 800, 900]'
 //   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.CapturePlay --args '["_teste/play", 9.5, 0.1, 960, 540]'
 //
@@ -596,7 +597,8 @@ public static class AnimBuilder
     }
 
     /// <summary>A clip of one drawing, for a character made of several (RigBuilder.Combined): the same curves under
-    /// the child's name, and the child shown while the others are hidden.</summary>
+    /// the child's name, and the child shown while the others (allChildren) are hidden. With an empty allChildren,
+    /// the clip only moves the bones and the Desene component shows the drawings (RigBuilder.Combined with states).</summary>
     public static string ForChild(string srcClipPath, string dstClipPath, string child, string[] allChildren)
     {
         var src = AssetDatabase.LoadAssetAtPath<AnimationClip>(srcClipPath);
@@ -652,6 +654,76 @@ public static class AnimBuilder
         AssetDatabase.SaveAssets();
         return $"{controllerPath}: Stat ({stat.motion?.name ?? "no clip"}) <-> Mers ({mers.motion?.name ?? "no clip"}) on {parameter}" +
                (swap ? ", instant (different drawings)" : "");
+    }
+
+    /// <summary>Animator from a text spec: parameters, states (the first is the default) and transitions with their
+    /// conditions, all with the same fixed duration ("fade", seconds), no exit time.
+    ///   controller=Assets/.../X.controller
+    ///   param=<name>,<float|bool|int|trigger>
+    ///   state=<name>,<clip path>
+    ///   fade=0.15
+    ///   go=<from>><to>: <condition>, <condition>...   conditions: P>0.1  P<0.1  P (bool true or trigger)  !P  P=2
+    /// States, transitions and parameters already in the controller are replaced; the asset (and its GUID) stays.</summary>
+    public static string States(string specPath)
+    {
+        var spec = new Spec(specPath);
+        string path = spec.S("controller");
+        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path) ?? AnimatorController.CreateAnimatorControllerAtPath(path);
+        var sm = controller.layers[0].stateMachine;
+        foreach (var s in sm.states.ToArray()) sm.RemoveState(s.state);
+        foreach (var t in sm.anyStateTransitions.ToArray()) sm.RemoveAnyStateTransition(t);
+        foreach (var p in controller.parameters.ToArray()) controller.RemoveParameter(p);
+        foreach (var p in spec.All("param"))
+        {
+            var f = p.Split(',');
+            controller.AddParameter(f[0].Trim(), (AnimatorControllerParameterType)Enum.Parse(typeof(AnimatorControllerParameterType), f[1].Trim(), true));
+        }
+        var states = new Dictionary<string, AnimatorState>();
+        foreach (var line in spec.All("state"))
+        {
+            var f = line.Split(',');
+            string name = f[0].Trim(), clipPath = f[1].Trim();
+            var st = sm.AddState(name);
+            st.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath) ?? throw new Exception("no clip " + clipPath);
+            st.writeDefaultValues = true;
+            if (states.Count == 0) sm.defaultState = st;
+            states[name] = st;
+        }
+        float fade = spec.F("fade", 0.15f);
+        var types = controller.parameters.ToDictionary(p => p.name, p => p.type);
+        var log = new List<string>();
+        foreach (var line in spec.All("go"))
+        {
+            int colon = line.IndexOf(':');
+            var ends = (colon < 0 ? line : line.Substring(0, colon)).Split('>');
+            var tr = states[ends[0].Trim()].AddTransition(states[ends[1].Trim()]);
+            tr.hasExitTime = false;
+            tr.hasFixedDuration = true;
+            tr.duration = fade;
+            tr.exitTime = 0;
+            tr.canTransitionToSelf = false;
+            var conds = colon < 0 ? new string[0] : line.Substring(colon + 1).Split(',').Select(c => c.Trim()).Where(c => c != "").ToArray();
+            foreach (var c in conds)
+            {
+                int op = c.IndexOfAny(new[] { '>', '<', '=' });
+                if (c.StartsWith("!")) tr.AddCondition(AnimatorConditionMode.IfNot, 0, c.Substring(1).Trim());
+                else if (op < 0) tr.AddCondition(AnimatorConditionMode.If, 0, c);
+                else
+                {
+                    string p = c.Substring(0, op).Trim();
+                    float v = float.Parse(c.Substring(op + 1), CI);
+                    var mode = c[op] == '>' ? AnimatorConditionMode.Greater : c[op] == '<' ? AnimatorConditionMode.Less : AnimatorConditionMode.Equals;
+                    tr.AddCondition(mode, v, p);
+                }
+            }
+            foreach (var cond in tr.conditions)
+                if (!types.ContainsKey(cond.parameter)) throw new Exception("no parameter " + cond.parameter + " in: " + line);
+            log.Add(line.Trim());
+        }
+        EditorUtility.SetDirty(controller);
+        AssetDatabase.SaveAssets();
+        return $"{path}: states {string.Join(", ", states.Keys)} (default {sm.defaultState.name}), {log.Count} transitions of {fade}s, " +
+               $"parameters {string.Join(", ", controller.parameters.Select(p => p.name + ":" + p.type))}";
     }
 
     static (object manager, System.Reflection.MethodInfo update) Deformer()

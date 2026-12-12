@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2808268248313525923}
   - component: {fileID: 8723249635677778609}
   - component: {fileID: 896302446942631952}
+  - component: {fileID: 6318013019956703407}
   m_Layer: 0
   m_Name: Vale
   m_TagString: Untagged
@@ -33,6 +34,7 @@ Transform:
   m_Children:
   - {fileID: 8431304607527576118}
   - {fileID: 5843846627231802722}
+  - {fileID: 7143015578868550457}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &8723249635677778609
@@ -70,6 +72,25 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &6318013019956703407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 844308903157643889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c2cabdd5f6288044af3d18bc0d9b2d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Personaje.Desene
+  desene:
+  - stare: Odihna
+    desen: {fileID: 8352223502631293786}
+  - stare: Mers
+    desen: {fileID: 4742741617399528705}
+  - stare: Stat
+    desen: {fileID: 7334704674102114901}
 --- !u!1001 &5059325242796793020
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -131,6 +152,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 4843985084834002234, guid: 6c21f3a498b815c4581e0bdc59fd0d24, type: 3}
+--- !u!1 &4742741617399528705 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8653719598885068355, guid: 6c21f3a498b815c4581e0bdc59fd0d24, type: 3}
+  m_PrefabInstance: {fileID: 5059325242796793020}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5843846627231802722 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7552582706839291426, guid: 6c21f3a498b815c4581e0bdc59fd0d24, type: 3}
@@ -188,6 +214,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lupta
       objectReference: {fileID: 0}
+    - target: {fileID: 1682839064539621105, guid: 242ab548e5e045e479173e72993709b1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7111668295666165728, guid: 242ab548e5e045e479173e72993709b1, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -197,8 +227,80 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 242ab548e5e045e479173e72993709b1, type: 3}
+--- !u!1 &7334704674102114901 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1682839064539621105, guid: 242ab548e5e045e479173e72993709b1, type: 3}
+  m_PrefabInstance: {fileID: 8255307285506038948}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8431304607527576118 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 545706184863366802, guid: 242ab548e5e045e479173e72993709b1, type: 3}
   m_PrefabInstance: {fileID: 8255307285506038948}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8362833599629587175
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2808268248313525923}
+    m_Modifications:
+    - target: {fileID: -8653719598885068355, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_Name
+      value: Odihna
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.03157878
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.1289475
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 4843985084834002234, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+--- !u!4 &7143015578868550457 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7552582706839291426, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+  m_PrefabInstance: {fileID: 8362833599629587175}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8352223502631293786 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8653719598885068355, guid: 3280a650f6652e44c83290ffedc0f586, type: 3}
+  m_PrefabInstance: {fileID: 8362833599629587175}
   m_PrefabAsset: {fileID: 0}

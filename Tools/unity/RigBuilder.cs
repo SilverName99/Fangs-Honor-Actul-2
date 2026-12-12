@@ -6,7 +6,7 @@
 // Weapons (images from Tools/rig/weapon_prep.py) and the character's prefab variant:
 //   ... --entry RigBuilder.Weapon --args '["Assets/.../Sabie.png", "path/Sabie.json", 175]'
 //   ... --entry RigBuilder.Variant --args '["Assets/.../X.psb", "Assets/.../X.prefab", "Assets/.../X.controller"]'
-//   ... --entry RigBuilder.Combined --args '["Assets/.../Vale.prefab", "Assets/.../Vale.controller", ["Lupta|Assets/.../Vale_Lupta.prefab|bazin", "Mers|Assets/.../Vale_Mers.psb|bazin"]]'
+//   ... --entry RigBuilder.Combined --args '["Assets/.../Vale.prefab", "Assets/.../Vale.controller", ["Odihna|Assets/.../Vale_Odihna.psb|bazin|Odihna", "Mers|Assets/.../Vale_Mers.psb|bazin|Mers"]]'
 //   ... --entry RigBuilder.WeaponSlot --args '["Assets/.../X.prefab", "path/X.rig.txt", "mana", "sabie", 131.6, 340.8, 24.6, 175, ["Sabia de fier|Assets/.../Sabie_Fier.png", "Sabia tatălui|Assets/.../Sabia_Tatalui.png"], "ArmaInMana"]'
 using System.Collections.Generic;
 using System.Globalization;
@@ -301,9 +301,12 @@ public static class RigBuilder
     }
 
     /// <summary>One character made of several drawings (each its own rig, e.g. walking and fighting): a root with the
-    /// Animator and a Sorting Group, one child per drawing ("Name|Assets/.../X.prefab or .psb|pelvis bone"), each
-    /// placed with its pelvis over the root and its feet on the root's y = 0. The children's own Animators are turned
-    /// off; only the first child is active (the Animator's clips switch them, see AnimBuilder.ForChild).
+    /// Animator and a Sorting Group, one child per drawing ("Name|Assets/.../X.prefab or .psb|pelvis bone[|state]"),
+    /// each placed with its pelvis over the root and its feet on the root's y = 0. The children's own Animators are
+    /// turned off; only the first child is active. With a state after each drawing, the root gets the Desene component
+    /// (Assets/Scripts/Personaje/Desene.cs): it shows the drawing of the Animator's state and fades from one drawing
+    /// to the next over the transition's duration (see AnimBuilder.States). Without states, the Animator's clips
+    /// switch the drawings (see AnimBuilder.ForChild with the list of drawings).
     /// Run again after a drawing's rig changed: an existing prefab is updated in place (children re-placed, missing ones
     /// added), so scenes keep their instances and what was added to them.</summary>
     public static string Combined(string prefabPath, string controllerPath, string[] children)
@@ -313,6 +316,7 @@ public static class RigBuilder
         bool exists = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null;
         var root = exists ? PrefabUtility.LoadPrefabContents(prefabPath) : new GameObject(Path.GetFileNameWithoutExtension(prefabPath));
         var log = new StringBuilder();
+        var states = new List<(string state, GameObject child)>();
         try
         {
             var animator = root.GetComponent<Animator>();
@@ -335,7 +339,26 @@ public static class RigBuilder
                 var at = child.transform.position;
                 child.transform.localPosition = new Vector3(-(pelvis.position.x - at.x), -(b.min.y - at.y), 0);
                 child.SetActive(i == 0);
+                if (f.Length > 3) states.Add((f[3], child));
                 log.Append($"{f[0]}: {b.size.y:0.00} units tall{(found != null ? " (re-placed)" : "")}; ");
+            }
+            if (states.Count > 0)
+            {
+                var type = System.AppDomain.CurrentDomain.GetAssemblies()
+                                 .SelectMany(a => { try { return a.GetTypes(); } catch { return new System.Type[0]; } })
+                                 .FirstOrDefault(t => t.Name == "Desene" && typeof(Component).IsAssignableFrom(t))
+                           ?? throw new System.Exception("no Desene component (Assets/Scripts/Personaje/Desene.cs)");
+                var c = root.GetComponent(type) ?? root.AddComponent(type);
+                var so = new SerializedObject(c);
+                var list = so.FindProperty("desene");
+                list.arraySize = states.Count;
+                for (int i = 0; i < states.Count; i++)
+                {
+                    list.GetArrayElementAtIndex(i).FindPropertyRelative("stare").stringValue = states[i].state;
+                    list.GetArrayElementAtIndex(i).FindPropertyRelative("desen").objectReferenceValue = states[i].child;
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+                log.Append($"Desene: {string.Join(", ", states.Select(x => x.state + " -> " + x.child.name))}; ");
             }
             PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
         }

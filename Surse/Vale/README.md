@@ -86,3 +86,43 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Controller --args "[\"$
 - Dacă se schimbă viteza din `_teste/vale_mers/viteza.txt`, se pune aceeași valoare în `TestMers` din scenă.
 
 **Viteza de mers:** 1.89 unități/s, un pas pe secundă. E viteza la care talpa de pe sol nu alunecă, și tot ea e în `TestMers` din scenă.
+
+## Statul pe loc, fără luptă (Odihna)
+
+**Sursa:** `vale_odihna.png` (1664×2496, Seedream 5.5, din primul test: `_teste/vale_idle/seedream-5-5_trei-sferturi.png`) și varianta lui fără pulpane și fără pungă, `vale_odihna_fara_pulpane.png`, din care se iau coapsele ascunse.
+
+**Specificațiile:**
+- `vale_odihna.rig.json`: cele 19 oase și contururile din primul test (`_teste/rig/scripturi_vechi/rig_data.py`). Brațele și picioarele sunt bucăți moi, pe lanțul lor de oase; pulpanele sunt pixelii care diferă de varianta fără pulpane, sub centură; coapsele de sub pulpane vin din varianta fără pulpane;
+- `vale_odihna_idle.txt`: animația din primul test (2,4 s): pieptul respiră, iar trunchiul, capul, brațele și pulpanele se leagănă, fiecare cu mică întârziere;
+- `vale_stari.txt`: stările lui Vale. Când se oprește din mers, trece în Odihna, sau în statul în luptă dacă e în luptă. Din Odihna trece în luptă doar când începe o luptă, iar când lupta se termină, înapoi în Odihna. Toate trecerile țin 0,15 s.
+
+**Mărimea:** PPU 380, ca fața (de la ochi la bărbie) să fie cât în mers. În picioare iese ~6.3 unități.
+
+**Ce iese în Unity:**
+- `Assets/Art/Personaje/Vale/Vale_Odihna.psb` și `Vale_Odihna.anim`;
+- în `Vale.prefab`, al treilea copil, `Odihna`, plus componenta `Desene`, care arată desenul stării și face trecerea dintre desene;
+- `Vale.controller` cu „Odihna” (prima), „Mers” și „Stat”, pe parametrii `Viteza` și `Lupta`, plus clipul `Vale_Odihneste.anim`;
+- în scena `Test_ValeMers`: Space = merge din nou, apoi se oprește; L = începe lupta (încă o dată: o termină).
+
+**Refacerea** (după celelalte două):
+
+```bash
+python Tools/rig/rig_cut.py Surse/Vale/vale_odihna.rig.json _teste/vale_odihna/bucati
+python Tools/rig/rig_mesh.py _teste/vale_odihna/bucati _teste/vale_odihna/vale_odihna.rig.txt
+python Tools/rig/rig_psb.py _teste/vale_odihna/bucati Assets/Art/Personaje/Vale/Vale_Odihna.psb
+U="unity command script run --project-path ."
+V=Assets/Art/Personaje/Vale
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$V/Vale_Odihna.psb\", 380]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args "[\"$V/Vale_Odihna.psb\", \"_teste/vale_odihna/vale_odihna.rig.txt\"]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Vale/vale_odihna_idle.txt"]'
+# Vale cu cele trei desene, fiecare cu starea lui; clipurile doar mișcă oasele, desenele le arată Desene
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Combined --args "[\"$V/Vale.prefab\", \"$V/Vale.controller\", [\"Odihna|$V/Vale_Odihna.psb|bazin|Odihna\", \"Mers|$V/Vale_Mers.psb|bazin|Mers\", \"Lupta|$V/Vale_Lupta.prefab|bazin|Stat\"]]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$V/Vale_Odihna.anim\", \"$V/Vale_Odihneste.anim\", \"Odihna\", []]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$V/Vale_Mers.anim\", \"$V/Vale_Merge.anim\", \"Mers\", []]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$V/Vale_Lupta_Stat.anim\", \"$V/Vale_Stat.anim\", \"Lupta\", []]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Vale/vale_stari.txt"]'
+```
+
+Cu cele trei desene, ultimele șase comenzi țin locul lui `Combined`, `ForChild` și `Controller` de la mers.
+
+**Contururile și oasele** se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Vale/vale_odihna.rig.json _teste/vale_odihna/editor_contururi.html`.

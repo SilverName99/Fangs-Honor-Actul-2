@@ -17,6 +17,7 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
     {"name": "head", "bone": "head", "polygons": [[[x, y], ...]]},
     {"name": "arm", "chain": ["torso", "upper_arm", "forearm", "hand"], "radii": [60, 40, 25], "polygons": [...]},
     {"name": "flap", "bone": "flap", "polygons": [...], "diff_with": {"source": "no_flaps", "threshold": 14}},
+    #   (the pixels that differ from the edit; "min_area": 1500 also drops differing specks smaller than that)
     {"name": "leg", "chain": [...], "radii": [...], "polygons": [...],
      "hidden_from": {"source": "no_flaps", "under": ["flap"]}},
     {"name": "sleeve", ..., "extra": [{"polygon": [...], "min_luma": 115}]},  # plus the light pixels of an area
@@ -88,7 +89,7 @@ def circle(c, r):
     return m > 0
 
 
-def differs(a, b, threshold, blur=3):
+def differs(a, b, threshold, blur=3, min_area=0):
     pa = cv2.GaussianBlur(a[..., :3].astype(np.float32), (0, 0), blur)
     pb = cv2.GaussianBlur(b[..., :3].astype(np.float32), (0, 0), blur)
     d = (np.abs(pa - pb).max(axis=2) > threshold) | ((a[..., 3] > 8) & (b[..., 3] <= 8))
@@ -96,7 +97,11 @@ def differs(a, b, threshold, blur=3):
     d = cv2.morphologyEx(d, cv2.MORPH_CLOSE, np.ones((21, 21), np.uint8))
     ff = d.copy() * 255
     cv2.floodFill(ff, np.zeros((H + 2, W + 2), np.uint8), (0, 0), 128)
-    return (ff == 255) | (ff == 0)  # with enclosed holes filled
+    d = (ff == 255) | (ff == 0)  # with enclosed holes filled
+    if min_area:  # drop specks: small differing spots inside what stayed the same
+        n, lab, st, _ = cv2.connectedComponentsWithStats((d & (a[..., 3] > 8)).astype(np.uint8), connectivity=8)
+        d = (st[:, cv2.CC_STAT_AREA] >= min_area)[lab] & (lab > 0)
+    return d
 
 
 def grow_into(piece, region, steps=220):
@@ -139,7 +144,7 @@ for p in spec["pieces"]:
         m = poly(p["polygons"]) & free
         if "diff_with" in p:
             dw = p["diff_with"]
-            m &= differs(img, sources[dw["source"]], dw.get("threshold", 14), dw.get("blur", 3))
+            m &= differs(img, sources[dw["source"]], dw.get("threshold", 14), dw.get("blur", 3), dw.get("min_area", 0))
         # extra areas taken only where the drawing is light (or dark) enough: e.g. a light sleeve along a dark vest
         for e in p.get("extra", []):
             m |= poly([e["polygon"]]) & free & (luma >= e.get("min_luma", 0)) & (luma <= e.get("max_luma", 255))
