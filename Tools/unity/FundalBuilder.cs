@@ -32,6 +32,8 @@
 //         road, drawn behind) is right above the one of the low line. Allies/enemies: how many without the test panel.
 //         The camera stays still. The strike images (ImaginiLovitura assets, Tools/unity/LovituraBuilder.cs) go to
 //         each fighter; a Lovitura on the same object shows the strikes (for now from the test panel: F2, Space, L).
+//         Four more fields: the ally's and the enemy's sheets (FisaLuptator, Tools/unity/LuptatoriBuilder.cs), the
+//         interface theme (TemaInterfata) and the group's items (ObiecteGrup): the fight's interface (InterfataLupta).
 //   clock=<interface theme asset>            the day/night clock at the top middle of the screen (CeasPeEcran), showing
 //         the hour of MomentulZilei; the fight's interface has its own
 // The scene is added to the Build Settings (so the test panel can load it).
@@ -235,6 +237,16 @@ public static class FundalBuilder
                 lovitura.neluminat = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
                 lovitura.lumina = global;
                 log.Append($"strikes: {a.imaginiAliat.name} and {a.imaginiInamic.name}; ");
+            }
+            if (f.Length > 15)
+            {
+                a.fisaAliat = AssetDatabase.LoadAssetAtPath<FangsHonor.Lupta.FisaLuptator>(f[12]) ?? throw new Exception("no fighter sheet " + f[12] + " (LuptatoriBuilder)");
+                a.fisaInamic = AssetDatabase.LoadAssetAtPath<FangsHonor.Lupta.FisaLuptator>(f[13]) ?? throw new Exception("no fighter sheet " + f[13] + " (LuptatoriBuilder)");
+                var ui = a.gameObject.AddComponent<FangsHonor.Interfata.InterfataLupta>();
+                ui.asezare = a;
+                ui.tema = AssetDatabase.LoadAssetAtPath<FangsHonor.Interfata.TemaInterfata>(f[14]) ?? throw new Exception("no interface theme " + f[14] + " (InterfataBuilder)");
+                ui.obiecte = AssetDatabase.LoadAssetAtPath<FangsHonor.Lupta.ObiecteGrup>(f[15]) ?? throw new Exception("no group items " + f[15] + " (LuptatoriBuilder)");
+                log.Append($"sheets {a.fisaAliat.name} and {a.fisaInamic.name}, fight interface; ");
             }
         }
 

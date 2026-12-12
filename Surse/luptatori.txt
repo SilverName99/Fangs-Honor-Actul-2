@@ -1,0 +1,46 @@
+# Luptătorii, abilitățile lor și obiectele de luptă ale grupului.
+# Construit cu: unity command script run --file Tools/unity/LuptatoriBuilder.cs --entry LuptatoriBuilder.Build --args '["Surse/luptatori.txt"]'
+# (după InterfataBuilder, care importă iconițele, și după LovituraBuilder, care face fișele de lovituri).
+#
+# Locurile, ca grila de 2×3, din față spre spate: „<linia de sus>/<linia de jos>”; de exemplu 110/110 = față și mijloc,
+# pe amândouă liniile. La „din” sunt locurile taberei lui, la „pe” ale inamicilor (sau ale taberei lui, cu ținta „aliat”).
+# Efectele: Sangerare (pierde <tărie> viață la începutul turei), Ametire (pierde tura), Garda (<tărie> armură în plus),
+# Marcat (ia <tărie>% daune în plus), Incurajare (<tărie> precizie și critic în plus).
+#
+# abilitate=<asset>|<nume>|<iconiță>|<imaginea din lovitură sau ->|<din>|<pe>|<ținta: inamic, aliat, sine>|<toți deodată>|
+#           <cât din daune>|<precizie>|<critic>|<efect>|<runde>|<tărie>|<provizorie>|<descriere>|<unde se învață>
+
+# Abilitățile lui Vale: PROVIZORII (de hotărât de autor), doar ca să se vadă cum merge lupta și panoul grupului.
+abilitate=Assets/Date/Abilitati/Vale_Lovitura.asset|Lovitura|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Vale_Impunsatura.png|110/110|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu sabia un inamic din față sau de la mijloc.|
+abilitate=Assets/Date/Abilitati/Vale_Impunsatura.asset|Împunsătura|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Vale_Impunsatura.png|100/100|100/100|inamic|0|1.25|5|5|Sangerare|2|2|1|Împunge adânc un inamic din față; rana sângerează două runde.|
+abilitate=Assets/Date/Abilitati/Vale_LovituraScut.asset|Lovitura cu scutul|Assets/Art/Interfata/Iconite/LovituraScut.png|Assets/Art/Lovituri/Vale_LovituraScut.png|100/100|100/100|inamic|0|0.5|10|0|Ametire|1|0|1|Izbește cu scutul un inamic din față și îl amețește: își pierde tura următoare.|
+abilitate=Assets/Date/Abilitati/Vale_TaieturaLarga.asset|Tăietura largă|Assets/Art/Interfata/Iconite/TaieturaLarga.png|Assets/Art/Lovituri/Vale_TaieturaLarga.png|110/110|100/100|inamic|1|0.6|0|0|Niciunul|0|0|1|O tăietură largă care îi atinge pe amândoi inamicii din față, cu mai puțină putere.|
+abilitate=Assets/Date/Abilitati/Vale_Garda.asset|Garda|Assets/Art/Interfata/Iconite/Garda.png|Assets/Art/Lovituri/Vale_Garda.png|111/111|111/111|aliat|0|0|0|0|Garda|2|6|1|Ridică scutul pentru un tovarăș: îi dă 6 armură în plus, două runde.|
+abilitate=Assets/Date/Abilitati/Vale_Strigat.asset|Strigătul de luptă|Assets/Art/Interfata/Iconite/Strigat.png|Assets/Art/Lovituri/Vale_Strigat.png|111/111|111/111|aliat|1|0|0|0|Incurajare|3|10|1|Strigă și îi îmbărbătează pe toți: 10 precizie și 10% critic în plus, trei runde.|Se învață la tabăra militară.
+abilitate=Assets/Date/Abilitati/Vale_Contraatac.asset|Contraatacul|Assets/Art/Interfata/Iconite/Contraatac.png|Assets/Art/Lovituri/Vale_Impunsatura.png|100/100|100/100|inamic|0|0.9|0|10|Niciunul|0|0|1|Lovește un inamic din față; dacă Vale a fost lovit în runda asta, cu o dată și jumătate mai tare.|Se învață de la un maestru de sabie.
+abilitate=Assets/Date/Abilitati/Vale_OchiulDragonului.asset|Ochiul dragonului|Assets/Art/Interfata/Iconite/OchiulDragonului.png|Assets/Art/Lovituri/Vale_Strigat.png|111/111|111/111|inamic|0|0|15|0|Marcat|3|25|1|Privirea lui Osaryon cade pe un inamic: ia cu 25% mai multe daune, trei runde.|Se trezește odată cu legătura lui Vale cu dragonul.
+
+# Abilitățile lupului (atacă singur).
+abilitate=Assets/Date/Abilitati/Lup_Muscatura.asset|Mușcătura|Assets/Art/Interfata/Iconite/Lovitura.png|-|110/110|110/110|inamic|0|1|0|0|Niciunul|0|0|0|Mușcă un luptător din față sau de la mijloc.|
+abilitate=Assets/Date/Abilitati/Lup_Sfasiere.asset|Sfâșierea|Assets/Art/Interfata/Iconite/Impunsatura.png|-|100/100|100/100|inamic|0|0.8|0|0|Sangerare|2|2|0|Sfâșie pe cel din față; rana sângerează două runde.|
+
+# luptator=<asset>|<nume>|<fața>|<portretul>|<arma>|<setul sau ->|<numele setului>|<viața>|<armura>|<viteza>|<precizia>|
+#          <eschiva>|<daune min>|<daune max>|<critic>|<imaginile de lovitură>|<ce face>
+# Cifrele lui Vale și ale lupului sunt PROVIZORII (propuse de Claude).
+luptator=Assets/Date/Luptatori/Vale.asset|Vale|Assets/Art/Interfata/Fete/Vale.png|Assets/Art/Interfata/Fete/Vale_Portret.png|Assets/Art/Interfata/Iteme/Sabie.png|-|Fără set|32|4|5|85|10|5|9|6|Assets/Art/Lovituri/Vale.asset|Vale Lightfinder, cu sabia și scutul de lemn.
+abilitati=Assets/Date/Luptatori/Vale.asset|Assets/Date/Abilitati/Vale_Lovitura.asset,Assets/Date/Abilitati/Vale_Impunsatura.asset,Assets/Date/Abilitati/Vale_LovituraScut.asset,Assets/Date/Abilitati/Vale_TaieturaLarga.asset,Assets/Date/Abilitati/Vale_Garda.asset,Assets/Date/Abilitati/Vale_Strigat.asset,Assets/Date/Abilitati/Vale_Contraatac.asset,Assets/Date/Abilitati/Vale_OchiulDragonului.asset
+stiute=Assets/Date/Luptatori/Vale.asset|Assets/Date/Abilitati/Vale_Lovitura.asset,Assets/Date/Abilitati/Vale_Impunsatura.asset,Assets/Date/Abilitati/Vale_LovituraScut.asset,Assets/Date/Abilitati/Vale_TaieturaLarga.asset,Assets/Date/Abilitati/Vale_Garda.asset
+active=Assets/Date/Luptatori/Vale.asset|Assets/Date/Abilitati/Vale_Lovitura.asset,Assets/Date/Abilitati/Vale_Impunsatura.asset,Assets/Date/Abilitati/Vale_LovituraScut.asset,Assets/Date/Abilitati/Vale_TaieturaLarga.asset
+
+luptator=Assets/Date/Luptatori/Lup.asset|Lup cenușiu|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|18|0|6|80|15|3|6|5|Assets/Art/Lovituri/Lup.asset|Atacă în haită: mușcă pe cei din față și uneori sfâșie, lăsând răni care sângerează.
+abilitati=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset,Assets/Date/Abilitati/Lup_Sfasiere.asset
+stiute=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset,Assets/Date/Abilitati/Lup_Sfasiere.asset
+active=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset,Assets/Date/Abilitati/Lup_Sfasiere.asset
+
+# Obiectele de luptă ale grupului (din iteme/ ale Actului 1). Folosirea lor nu încheie tura (ca în DD).
+# obiect=<nume>|<iconiță>|<câte>|<efect: Vindecare, Pansament, Vigoare>|<tărie>|<descriere>
+obiecte=Assets/Date/ObiecteGrup.asset
+obiect=Poțiune de viață|Assets/Art/Interfata/Iteme/PotiuneViata.png|2|Vindecare|12|Celui la rând: 12 viață înapoi.
+obiect=Pansament|Assets/Art/Interfata/Iteme/Pansament.png|3|Pansament|4|Oprește sângerarea și dă 4 viață înapoi.
+obiect=Poțiune de vigoare|Assets/Art/Interfata/Iteme/PotiuneVigoare.png|1|Vigoare|10|10 precizie și 10% critic în plus, trei runde.
+obiect=Pâine|Assets/Art/Interfata/Iteme/Paine.png|2|Vindecare|5|5 viață înapoi.

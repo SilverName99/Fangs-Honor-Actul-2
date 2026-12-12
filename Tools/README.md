@@ -103,6 +103,9 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `LovituraBuilder.cs`
   - `Build`: din `Surse/lovituri.txt`, fișa de lovituri a fiecărui personaj (`ImaginiLovitura`, în `Assets/Art/Lovituri/`): imaginea cu el lovind și cea cu el lovit, importate ca sprite-uri. Află singur la ce margini e tăiată fiecare imagine (pixeli opaci pe margine), ca lupta să țină marginile acelea în afara ecranului. Imaginile vin tăiate la alfa fără margine (`crop_alpha.py --margin 0`).
   - Lupta le ia prin `battle=` (două câmpuri în plus), iar componenta `Lovitura` le arată.
+- `LuptatoriBuilder.cs`
+  - `Build`: din `Surse/luptatori.txt`, abilitățile (`Abilitate`, în `Assets/Date/Abilitati/`: de unde se folosesc și pe cine lovesc, pe grila de 2×3, daunele, efectul, imaginea din lovitură), fișele luptătorilor (`FisaLuptator`: cifrele, fața, portretul, arma, setul, abilitățile știute și cele 4 active) și obiectele de luptă ale grupului (`ObiecteGrup`).
+  - Lupta le ia prin `battle=` (încă patru câmpuri: fișele, tema interfeței și obiectele), iar `InterfataLupta` face interfața de luptă.
 - `InterfataBuilder.cs`
   - `Build`: din `Surse/interfata.txt`, cum se importă fiecare folder de imagini al interfeței (sprite-uri, mărimea, marginile 9-slice) și tema (`TemaInterfata`, `Assets/Art/Interfata/Tema.asset`): fiecare cheie pune câmpul cu același nume.
   - Ceasul zi/noapte (`CeasZiNoapte`) îl ia din temă; pe drum îl pune `clock=` din `FundalBuilder` (`CeasPeEcran`), în luptă interfața de luptă.

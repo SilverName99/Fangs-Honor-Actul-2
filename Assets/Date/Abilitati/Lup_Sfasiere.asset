@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Lup_Sfasiere
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: "Sf\xE2\u0219ierea"
+  descriere: "Sf\xE2\u0219ie pe cel din fa\u021B\u0103; rana s\xE2ngereaz\u0103 dou\u0103 runde."
+  iconita: {fileID: 21300000, guid: e503e947059f72c4585a438020fed77b, type: 3}
+  imagine:
+    sprite: {fileID: 0}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+  dinLocuri: 010100000000y
+  peLocuri: 010100000000y
+  peAliati: 0
+  peSine: 0
+  toateDeodata: 0
+  daune: 0.8
+  precizie: 0
+  critic: 0
+  efect: 1
+  efectRunde: 2
+  efectTarie: 2
+  seInvata: 
+  deHotarat: 0

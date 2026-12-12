@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Vale_Impunsatura
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: "\xCEmpuns\u0103tura"
+  descriere: "\xCEmpunge ad\xE2nc un inamic din fa\u021B\u0103; rana s\xE2ngereaz\u0103 dou\u0103 runde."
+  iconita: {fileID: 21300000, guid: e503e947059f72c4585a438020fed77b, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: 767972f7609b77e48bad6eed656dc5a5, type: 3}
+    taiatJos: 1
+    taiatSus: 0
+    taiatStanga: 1
+    taiatDreapta: 0
+  dinLocuri: 010100000000y
+  peLocuri: 010100000000y
+  peAliati: 0
+  peSine: 0
+  toateDeodata: 0
+  daune: 1.25
+  precizie: 5
+  critic: 5
+  efect: 1
+  efectRunde: 2
+  efectTarie: 2
+  seInvata: 
+  deHotarat: 1

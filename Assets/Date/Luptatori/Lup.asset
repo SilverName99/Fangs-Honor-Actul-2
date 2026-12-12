@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: Lup
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: "Lup cenu\u0219iu"
+  descriere: "Atac\u0103 \xEEn hait\u0103: mu\u0219c\u0103 pe cei din fa\u021B\u0103 \u0219i uneori sf\xE2\u0219ie, l\u0103s\xE2nd r\u0103ni care s\xE2ngereaz\u0103."
+  fata: {fileID: 21300000, guid: c0ec80ee3520bb44ba995ea8760bf574, type: 3}
+  portret: {fileID: 21300000, guid: c0ec80ee3520bb44ba995ea8760bf574, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: '-'
+  viata: 18
+  armura: 0
+  viteza: 6
+  precizie: 80
+  eschiva: 15
+  dauneMin: 3
+  dauneMax: 6
+  critic: 5
+  abilitati:
+  - {fileID: 11400000, guid: 8c1a6a246e13b104badad0788fb68406, type: 2}
+  - {fileID: 11400000, guid: f208d1d9f3e220f41bb26a7f018da905, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: 8c1a6a246e13b104badad0788fb68406, type: 2}
+  - {fileID: 11400000, guid: f208d1d9f3e220f41bb26a7f018da905, type: 2}
+  active:
+  - {fileID: 11400000, guid: 8c1a6a246e13b104badad0788fb68406, type: 2}
+  - {fileID: 11400000, guid: f208d1d9f3e220f41bb26a7f018da905, type: 2}
+  imagini: {fileID: 11400000, guid: c845329f7e176e148b69dbeb95cdec28, type: 2}

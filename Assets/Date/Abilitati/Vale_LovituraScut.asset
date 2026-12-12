@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Vale_LovituraScut
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: Lovitura cu scutul
+  descriere: "Izbe\u0219te cu scutul un inamic din fa\u021B\u0103 \u0219i \xEEl ame\u021Be\u0219te: \xEE\u0219i pierde tura urm\u0103toare."
+  iconita: {fileID: 21300000, guid: 9158f89784636534695e3951d2385d3f, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: 33c5e06dd57221946902495fcedca96e, type: 3}
+    taiatJos: 1
+    taiatSus: 0
+    taiatStanga: 1
+    taiatDreapta: 1
+  dinLocuri: 010100000000y
+  peLocuri: 010100000000y
+  peAliati: 0
+  peSine: 0
+  toateDeodata: 0
+  daune: 0.5
+  precizie: 10
+  critic: 0
+  efect: 2
+  efectRunde: 1
+  efectTarie: 0
+  seInvata: 
+  deHotarat: 1

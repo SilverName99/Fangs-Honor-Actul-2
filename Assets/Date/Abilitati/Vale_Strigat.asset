@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Vale_Strigat
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: "Strig\u0103tul de lupt\u0103"
+  descriere: "Strig\u0103 \u0219i \xEEi \xEEmb\u0103rb\u0103teaz\u0103 pe to\u021Bi: 10 precizie \u0219i 10% critic \xEEn plus, trei runde."
+  iconita: {fileID: 21300000, guid: ceb08c5f7eafd394496b768550b1a851, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: 88efea2ba75912a45aba4c6734ca468b, type: 3}
+    taiatJos: 1
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+  dinLocuri: 010101010101y
+  peLocuri: 010101010101y
+  peAliati: 1
+  peSine: 0
+  toateDeodata: 1
+  daune: 0
+  precizie: 0
+  critic: 0
+  efect: 5
+  efectRunde: 3
+  efectTarie: 10
+  seInvata: "Se \xEEnva\u021B\u0103 la tab\u0103ra militar\u0103."
+  deHotarat: 1

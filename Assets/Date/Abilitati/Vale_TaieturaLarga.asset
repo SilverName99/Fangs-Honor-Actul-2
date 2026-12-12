@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Vale_TaieturaLarga
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: "T\u0103ietura larg\u0103"
+  descriere: "O t\u0103ietur\u0103 larg\u0103 care \xEEi atinge pe am\xE2ndoi inamicii din fa\u021B\u0103, cu mai pu\u021Bin\u0103 putere."
+  iconita: {fileID: 21300000, guid: 08d1571ff4a9bcf488e188403d3ab9a3, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: e032e4265eae4d04d993198d43a959f6, type: 3}
+    taiatJos: 1
+    taiatSus: 0
+    taiatStanga: 1
+    taiatDreapta: 0
+  dinLocuri: 010101010000y
+  peLocuri: 010100000000y
+  peAliati: 0
+  peSine: 0
+  toateDeodata: 1
+  daune: 0.6
+  precizie: 0
+  critic: 0
+  efect: 0
+  efectRunde: 0
+  efectTarie: 0
+  seInvata: 
+  deHotarat: 1

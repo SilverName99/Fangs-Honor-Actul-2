@@ -1,8 +1,21 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FangsHonor.Lupta
 {
-    /// <summary>A fighter in a fight: their side, their place and their strike images. Put on by <see cref="AsezareLupta"/>.</summary>
+    /// <summary>Something an ability left on a fighter, for a few more rounds.</summary>
+    [System.Serializable]
+    public class Stare
+    {
+        public Efect efect;
+        public int runde;
+        public int tarie;
+    }
+
+    /// <summary>
+    /// A fighter in a fight: their side, their place, their sheet and how they are now (health, armour, active
+    /// abilities, what is on them). Put on by <see cref="AsezareLupta"/>.
+    /// </summary>
     public class InLupta : MonoBehaviour
     {
         [Tooltip("Aliat (în stânga) sau inamic (în dreapta).")]
@@ -13,5 +26,112 @@ namespace FangsHonor.Lupta
 
         [Tooltip("Imaginile lui de lovitură.")]
         public ImaginiLovitura imagini;
+
+        [Tooltip("Fișa lui.")]
+        public FisaLuptator fisa;
+
+        public int viata, viataMax, armura, armuraMax;
+
+        [Tooltip("Cele 4 abilități active.")]
+        public List<Abilitate> active = new List<Abilitate>();
+
+        public List<Stare> stari = new List<Stare>();
+
+        /// <summary>Whether he has already acted this round.</summary>
+        [System.NonSerialized] public bool aJucat;
+
+        /// <summary>Whether he was struck this round (for the counterattack).</summary>
+        [System.NonSerialized] public bool lovitRundaAsta;
+
+        public bool Viu => viata > 0;
+        public string Nume => fisa != null ? fisa.nume : name;
+
+        /// <summary>Takes his numbers and active abilities from his sheet.</summary>
+        public void Pregateste(FisaLuptator f)
+        {
+            fisa = f;
+            if (f == null) return;
+            viataMax = viata = f.viata;
+            armuraMax = armura = f.armura;
+            active = new List<Abilitate>(f.active);
+            if (imagini == null) imagini = f.imagini;
+        }
+
+        int Suma(Efect e)
+        {
+            int s = 0;
+            foreach (var st in stari) if (st.efect == e) s += st.tarie;
+            return s;
+        }
+
+        public bool Are(Efect e) => stari.Exists(s => s.efect == e);
+
+        public int Viteza => fisa != null ? fisa.viteza : 5;
+        public int Precizie => (fisa != null ? fisa.precizie : 80) + Suma(Efect.Incurajare);
+        public int Eschiva => fisa != null ? fisa.eschiva : 5;
+        public int Critic => (fisa != null ? fisa.critic : 5) + Suma(Efect.Incurajare);
+        public int DauneMin => fisa != null ? fisa.dauneMin : 3;
+        public int DauneMax => fisa != null ? fisa.dauneMax : 6;
+
+        /// <summary>His armour now, with the guard on him.</summary>
+        public int Armura => armura + Suma(Efect.Garda);
+
+        /// <summary>How much more damage he takes, in percent (the dragon's mark).</summary>
+        public int DaunaInPlus => Suma(Efect.Marcat);
+
+        /// <summary>Takes damage: the guard goes first, then the armour, then health. Returns the health lost.</summary>
+        public int IaDauna(int dauna)
+        {
+            foreach (var st in stari)
+            {
+                if (dauna <= 0) break;
+                if (st.efect != Efect.Garda) continue;
+                int luat = Mathf.Min(st.tarie, dauna);
+                st.tarie -= luat;
+                dauna -= luat;
+            }
+            stari.RemoveAll(s => s.efect == Efect.Garda && s.tarie <= 0);
+            int dinArmura = Mathf.Min(armura, dauna);
+            armura -= dinArmura;
+            dauna -= dinArmura;
+            int pierdut = Mathf.Min(viata, dauna);
+            viata -= pierdut;
+            return pierdut;
+        }
+
+        /// <summary>Puts an effect on him (a new one of the same kind takes the place of the old one).</summary>
+        public void PuneStare(Efect e, int runde, int tarie)
+        {
+            if (e == Efect.Niciunul) return;
+            stari.RemoveAll(s => s.efect == e);
+            stari.Add(new Stare { efect = e, runde = runde, tarie = tarie });
+        }
+
+        public void Vindeca(int cat) => viata = Mathf.Min(viataMax, viata + cat);
+
+        /// <summary>
+        /// The shares of the health ring (and bar): the whole is his health and armour when whole, so both show even at
+        /// full health; red for the health left, grey after it for the armour left (with the guard), dark for the rest.
+        /// </summary>
+        public (float viata, float armura) Parti()
+        {
+            float tot = viataMax + Mathf.Max(armuraMax, Armura);
+            if (tot <= 0f) return (0f, 0f);
+            return (viata / tot, Armura / tot);
+        }
+
+        /// <summary>The box around what is drawn of him now (without the rings on the ground).</summary>
+        public Bounds Margini()
+        {
+            var b = new Bounds(transform.position, Vector3.zero);
+            bool first = true;
+            foreach (var r in GetComponentsInChildren<SpriteRenderer>())
+            {
+                if (!r.enabled || r.sprite == null || r.gameObject.name.StartsWith("Inel")) continue;
+                if (first) { b = r.bounds; first = false; }
+                else b.Encapsulate(r.bounds);
+            }
+            return b;
+        }
     }
 }

@@ -1,0 +1,178 @@
+// The fighters' sheets (FangsHonor.Lupta.FisaLuptator), their abilities (Abilitate) and the group's fight items
+// (ObiecteGrup), from a spec such as Surse/luptatori.txt. An ability's strike image is imported as a sprite and its cut
+// edges found (as LovituraBuilder does), so the strike keeps them off the screen.
+// Outside Assets/; run in the open Editor, not in Play mode:
+//   unity command script run --file Tools/unity/LuptatoriBuilder.cs --entry LuptatoriBuilder.Build --args '["Surse/luptatori.txt"]'
+// Spec lines (# starts a comment; fields apart by |):
+//   abilitate=<asset>|<name>|<icon png>|<strike png or ->|<from places>|<on places>|<target: inamic, aliat or sine>|
+//             <all at once 0/1>|<damage share>|<precision>|<critical>|<effect>|<rounds>|<strength>|<provisional 0/1>|
+//             <description>|<where it is learned>
+//       places as the 2x3 grid, front to back: "<high line>/<low line>", e.g. 110/110 = front and middle, both lines
+//       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare
+//   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
+//            <precision>|<dodge>|<damage min>|<damage max>|<critical>|<strike images asset>|<description>
+//   abilitati=<fighter asset>|<ability asset>,<ability asset>,...   all, in the book's order (also: stiute=, active=)
+//   obiecte=<asset>
+//   obiect=<name>|<icon png>|<count>|<effect: Vindecare, Pansament, Vigoare>|<strength>|<description>
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using FangsHonor.Lupta;
+using UnityEditor;
+using UnityEngine;
+
+public static class LuptatoriBuilder
+{
+    static readonly CultureInfo CI = CultureInfo.InvariantCulture;
+    const float k_Cut = 0.03f;
+
+    public static string Build(string specPath)
+    {
+        var log = new StringBuilder();
+        var lines = File.ReadAllLines(specPath).Select(l => l.Split('#')[0].Trim()).Where(l => l.Contains('=')).ToList();
+        string[] F(string l) => l.Substring(l.IndexOf('=') + 1).Split('|').Select(x => x.Trim()).ToArray();
+
+        int n = 0;
+        foreach (var l in lines.Where(l => l.StartsWith("abilitate=")))
+        {
+            var f = F(l);
+            if (f.Length < 17) throw new Exception("abilitate needs 17 fields: " + l);
+            var a = Load<Abilitate>(f[0]);
+            a.nume = f[1];
+            a.iconita = Sprite(f[2]);
+            a.imagine = f[3] == "-" ? new ImaginiLovitura.Imagine() : Strike(f[3]);
+            a.dinLocuri = Places(f[4]);
+            a.peLocuri = Places(f[5]);
+            a.peAliati = f[6] == "aliat";
+            a.peSine = f[6] == "sine";
+            a.toateDeodata = f[7] == "1";
+            a.daune = float.Parse(f[8], CI);
+            a.precizie = int.Parse(f[9], CI);
+            a.critic = int.Parse(f[10], CI);
+            a.efect = (Efect)Enum.Parse(typeof(Efect), f[11]);
+            a.efectRunde = int.Parse(f[12], CI);
+            a.efectTarie = int.Parse(f[13], CI);
+            a.deHotarat = f[14] == "1";
+            a.descriere = f[15];
+            a.seInvata = f[16];
+            EditorUtility.SetDirty(a);
+            n++;
+        }
+        log.Append($"{n} abilities; ");
+
+        foreach (var l in lines.Where(l => l.StartsWith("luptator=")))
+        {
+            var f = F(l);
+            if (f.Length < 17) throw new Exception("luptator needs 17 fields: " + l);
+            var s = Load<FisaLuptator>(f[0]);
+            s.nume = f[1];
+            s.fata = Sprite(f[2]);
+            s.portret = Sprite(f[3]);
+            s.arma = Sprite(f[4]);
+            s.set = f[5] == "-" ? null : Sprite(f[5]);
+            s.numeSet = f[6];
+            s.viata = int.Parse(f[7], CI);
+            s.armura = int.Parse(f[8], CI);
+            s.viteza = int.Parse(f[9], CI);
+            s.precizie = int.Parse(f[10], CI);
+            s.eschiva = int.Parse(f[11], CI);
+            s.dauneMin = int.Parse(f[12], CI);
+            s.dauneMax = int.Parse(f[13], CI);
+            s.critic = int.Parse(f[14], CI);
+            s.imagini = AssetDatabase.LoadAssetAtPath<ImaginiLovitura>(f[15]) ?? throw new Exception("no strike images " + f[15] + " (LovituraBuilder)");
+            s.descriere = f[16];
+            foreach (var (key, list) in new[] { ("abilitati=", s.abilitati), ("stiute=", s.stiute), ("active=", s.active) })
+            {
+                var al = lines.FirstOrDefault(x => x.StartsWith(key) && F(x)[0] == f[0]);
+                list.Clear();
+                if (al == null) continue;
+                foreach (var path in F(al)[1].Split(',').Select(x => x.Trim()).Where(x => x.Length > 0))
+                    list.Add(AssetDatabase.LoadAssetAtPath<Abilitate>(path) ?? throw new Exception("no ability " + path));
+            }
+            if (s.active.Count > 4) throw new Exception(s.nume + ": more than 4 active abilities");
+            EditorUtility.SetDirty(s);
+            log.Append($"{s.nume}: {s.abilitati.Count} abilities, {s.stiute.Count} known, {s.active.Count} active; ");
+        }
+
+        var ol = lines.FirstOrDefault(l => l.StartsWith("obiecte="));
+        if (ol != null)
+        {
+            var o = Load<ObiecteGrup>(F(ol)[0]);
+            o.obiecte.Clear();
+            foreach (var l in lines.Where(l => l.StartsWith("obiect=")))
+            {
+                var f = F(l);
+                o.obiecte.Add(new ObiecteGrup.Obiect
+                {
+                    nume = f[0], iconita = Sprite(f[1]), cate = int.Parse(f[2], CI),
+                    efect = (EfectObiect)Enum.Parse(typeof(EfectObiect), f[3]), tarie = int.Parse(f[4], CI), descriere = f[5],
+                });
+            }
+            EditorUtility.SetDirty(o);
+            log.Append($"{o.obiecte.Count} items; ");
+        }
+        AssetDatabase.SaveAssets();
+        return log.ToString();
+    }
+
+    static T Load<T>(string path) where T : ScriptableObject
+    {
+        var a = AssetDatabase.LoadAssetAtPath<T>(path);
+        if (a != null) return a;
+        a = ScriptableObject.CreateInstance<T>();
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        AssetDatabase.CreateAsset(a, path);
+        return a;
+    }
+
+    static Sprite Sprite(string png) => AssetDatabase.LoadAssetAtPath<Sprite>(png) ?? throw new Exception("no sprite " + png + " (imported as a sprite?)");
+
+    /// <summary>"110/110": the high line then the low line, each front to back.</summary>
+    static bool[] Places(string s)
+    {
+        var rows = s.Split('/');
+        if (rows.Length != 2 || rows[0].Length != 3 || rows[1].Length != 3) throw new Exception("places must look like 110/110: " + s);
+        var r = new bool[AsezareLupta.Locuri];
+        for (int row = 0; row < 2; row++)
+            for (int col = 0; col < 3; col++)
+                r[Abilitate.LocDinGrila(row, col)] = rows[row][col] == '1';
+        return r;
+    }
+
+    static ImaginiLovitura.Imagine Strike(string png)
+    {
+        var imp = AssetImporter.GetAtPath(png) as TextureImporter ?? throw new Exception("no image " + png);
+        imp.textureType = TextureImporterType.Sprite;
+        imp.spriteImportMode = SpriteImportMode.Single;
+        imp.spritePixelsPerUnit = 100f;
+        imp.alphaIsTransparency = true;
+        imp.mipmapEnabled = true;
+        imp.filterMode = FilterMode.Trilinear;
+        imp.maxTextureSize = 2048;
+        imp.textureCompression = TextureImporterCompression.CompressedHQ;
+        var st = new TextureImporterSettings();
+        imp.ReadTextureSettings(st);
+        st.spriteMeshType = SpriteMeshType.FullRect;
+        st.spriteAlignment = (int)SpriteAlignment.Center;
+        imp.SetTextureSettings(st);
+        imp.SaveAndReimport();
+        var t = new Texture2D(2, 2);
+        t.LoadImage(File.ReadAllBytes(png));
+        var px = t.GetPixels32();
+        int w = t.width, h = t.height;
+        float Share(Func<int, int> index, int count) => Enumerable.Range(0, count).Count(i => px[index(i)].a > 128) / (float)count;
+        var im = new ImaginiLovitura.Imagine
+        {
+            sprite = AssetDatabase.LoadAssetAtPath<Sprite>(png),
+            taiatJos = Share(i => i, w) > k_Cut,
+            taiatSus = Share(i => (h - 1) * w + i, w) > k_Cut,
+            taiatStanga = Share(i => i * w, h) > k_Cut,
+            taiatDreapta = Share(i => i * w + w - 1, h) > k_Cut,
+        };
+        UnityEngine.Object.DestroyImmediate(t);
+        return im;
+    }
+}

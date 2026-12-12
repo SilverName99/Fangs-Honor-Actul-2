@@ -33,6 +33,12 @@ namespace FangsHonor.Lupta
         [Tooltip("Imaginile de lovitură ale inamicului.")]
         public ImaginiLovitura imaginiInamic;
 
+        [Tooltip("Fișa aliatului (cifrele, abilitățile, fața).")]
+        public FisaLuptator fisaAliat;
+
+        [Tooltip("Fișa inamicului.")]
+        public FisaLuptator fisaInamic;
+
         /// <summary>The fighters put on the field, in the order of their places.</summary>
         public readonly List<InLupta> aliatiPusi = new List<InLupta>(), inamiciPusi = new List<InLupta>();
 
@@ -55,12 +61,12 @@ namespace FangsHonor.Lupta
         {
             int na = Mathf.Clamp(Cerut?.aliati ?? aliati, 0, Locuri), ni = Mathf.Clamp(Cerut?.inamici ?? inamici, 0, Locuri);
             var tabara = new GameObject("Aliati").transform;
-            for (int i = 0; i < na; i++) Adauga(aliatiPusi, Pune(aliat, locuriAliati[i], i, tabara, $"Aliat {i + 1}"), true, i, imaginiAliat);
+            for (int i = 0; i < na; i++) Adauga(aliatiPusi, Pune(aliat, locuriAliati[i], i, tabara, $"Aliat {i + 1}"), true, i, imaginiAliat, fisaAliat);
             tabara = new GameObject("Inamici").transform;
-            for (int i = 0; i < ni; i++) Adauga(inamiciPusi, Pune(inamic, locuriInamici[i], i, tabara, $"Inamic {i + 1}"), false, i, imaginiInamic);
+            for (int i = 0; i < ni; i++) Adauga(inamiciPusi, Pune(inamic, locuriInamici[i], i, tabara, $"Inamic {i + 1}"), false, i, imaginiInamic, fisaInamic);
         }
 
-        static void Adauga(List<InLupta> lista, GameObject go, bool esteAliat, int loc, ImaginiLovitura imagini)
+        static void Adauga(List<InLupta> lista, GameObject go, bool esteAliat, int loc, ImaginiLovitura imagini, FisaLuptator fisa)
         {
             if (go == null)
                 return;
@@ -69,7 +75,18 @@ namespace FangsHonor.Lupta
             l.aliat = esteAliat;
             l.loc = loc;
             l.imagini = imagini;
+            l.Pregateste(fisa);
             lista.Add(l);
+        }
+
+        /// <summary>Where a fighter's feet stand at a place.</summary>
+        public Vector2 Locul(bool esteAliat, int loc) => esteAliat ? locuriAliati[loc] : locuriInamici[loc];
+
+        /// <summary>Sorting order of a place: the low line over the high one, the front over the back.</summary>
+        public static int OrdineaLocului(int loc)
+        {
+            var (linie, coloana) = Loc(loc);
+            return (linie == 0 ? 10 : 0) + (2 - coloana);
         }
 
         /// <summary>The place index's line: 0 = low (in front), 1 = high (further back); and column: 0 = front .. 2 = back.</summary>
