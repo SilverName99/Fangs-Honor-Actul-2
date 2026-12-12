@@ -386,6 +386,8 @@ public static class AnimBuilder
     ///   lift=<px the swinging foot rises>   rise=<most px the body rises at mid-stance>
     ///   swing=<near bone>,<far bone>[,<lag 0..1>]    e.g. the arms: the near one drawn back, the far one forward
     ///   wobble2=<bone>,<degrees>,<phase>              twice per loop (once per step)
+    ///   follow=<bone>,<thigh>,<scale>,<lag 0..1>      e.g. a coat panel on its own bone, hanging from the belt: it
+    ///                                                 swings with the thigh, less and a little later
     ///   speed_out=<file>
     /// </summary>
     public static string WalkContact(string specPath)
@@ -489,8 +491,11 @@ public static class AnimBuilder
                                                                                 lag: f.Length > 2 ? float.Parse(f[2], CI) : 0f)).ToList();
             var wobbles = spec.All("wobble2").Select(w => w.Split(','))
                               .Select(f => (t: find(f[0].Trim()), amp: sign * float.Parse(f[1], CI), phase: float.Parse(f[2], CI))).ToList();
+            var follows = spec.All("follow").Select(s => s.Split(',')).Select(f => (t: find(f[0].Trim()), thigh: find(f[1].Trim()),
+                              scale: float.Parse(f[2], CI), lag: float.Parse(f[3], CI))).ToList();
             var rotated = legs.SelectMany(l => new[] { l.thigh, l.shin, l.foot })
-                              .Concat(swings.SelectMany(s => new[] { s.near, s.far })).Concat(wobbles.Select(w => w.t)).Distinct().ToList();
+                              .Concat(swings.SelectMany(s => new[] { s.near, s.far })).Concat(wobbles.Select(w => w.t))
+                              .Concat(follows.Select(f => f.t)).Distinct().ToList();
             var baseRot = rotated.ToDictionary(t => t, t => t.localEulerAngles);
             var curves = rotated.ToDictionary(t => t, t => new AnimationCurve());
             var posY = new AnimationCurve();
@@ -531,6 +536,21 @@ public static class AnimBuilder
                 }
                 foreach (var t in rotated)
                     curves[t].AddKey(time, baseRot[t].z + Mathf.DeltaAngle(baseRot[t].z, t.localEulerAngles.z));
+            }
+
+            // Followers (coat panels): their thigh's swing, scaled and delayed, added to their own curve.
+            foreach (var f in follows)
+            {
+                int lagKeys = Mathf.RoundToInt(f.lag * keys);
+                var own = curves[f.t].keys;
+                var thigh = curves[f.thigh].keys;
+                var c = new AnimationCurve();
+                for (int k = 0; k <= keys; k++)
+                {
+                    int j = ((k - lagKeys) % keys + keys) % keys;
+                    c.AddKey(own[k].time, own[k].value + f.scale * (thigh[j].value - baseRot[f.thigh].z));
+                }
+                curves[f.t] = c;
             }
 
             var clip = new AnimationClip { frameRate = 30 };

@@ -104,6 +104,39 @@
     825
    ]
   },
+  "pulpana_st": {
+   "parent": "bazin",
+   "head": [
+    330,
+    822
+   ],
+   "tail": [
+    310,
+    1050
+   ]
+  },
+  "pulpana_mij": {
+   "parent": "bazin",
+   "head": [
+    520,
+    756
+   ],
+   "tail": [
+    522,
+    905
+   ]
+  },
+  "pulpana_dr": {
+   "parent": "bazin",
+   "head": [
+    636,
+    756
+   ],
+   "tail": [
+    660,
+    1025
+   ]
+  },
   "coapsa_fata": {
    "parent": "bazin",
    "head": [
@@ -255,9 +288,32 @@
     "mana_fata"
    ],
    "radii": [
-    34,
+    16,
     28,
     18
+   ],
+   "extra": [
+    {
+     "polygon": [
+      [
+       336,
+       282
+      ],
+      [
+       372,
+       282
+      ],
+      [
+       372,
+       560
+      ],
+      [
+       336,
+       560
+      ]
+     ],
+     "min_luma": 120
+    }
    ],
    "polygons": [
     [
@@ -341,9 +397,32 @@
     "mana_spate"
    ],
    "radii": [
-    34,
+    16,
     28,
     18
+   ],
+   "extra": [
+    {
+     "polygon": [
+      [
+       636,
+       296
+      ],
+      [
+       666,
+       296
+      ],
+      [
+       674,
+       706
+      ],
+      [
+       636,
+       706
+      ]
+     ],
+     "min_luma": 66
+    }
    ],
    "polygons": [
     [
@@ -406,16 +485,16 @@
    "name": "pulpana_st",
    "chain": [
     "bazin",
-    "coapsa_spate"
+    "pulpana_st"
    ],
    "radii": [
-    95
+    32
    ],
    "planes": [
     {
      "at": [
       330,
-      905
+      852
      ],
      "axis": [
       0,
@@ -472,16 +551,16 @@
    "name": "pulpana_mij",
    "chain": [
     "bazin",
-    "coapsa_fata"
+    "pulpana_mij"
    ],
    "radii": [
-    80
+    28
    ],
    "planes": [
     {
      "at": [
       520,
-      832
+      784
      ],
      "axis": [
       0,
@@ -518,16 +597,16 @@
    "name": "pulpana_dr",
    "chain": [
     "bazin",
-    "coapsa_fata"
+    "pulpana_dr"
    ],
    "radii": [
-    125
+    30
    ],
    "planes": [
     {
      "at": [
-      630,
-      880
+      636,
+      788
      ],
      "axis": [
       0,
@@ -674,6 +753,31 @@
  ],
  "fills": [
   {
+   "grow": "picior_fata",
+   "under": [
+    "pulpana_mij",
+    "pulpana_dr"
+   ],
+   "polygon": [
+    [
+     430,
+     790
+    ],
+    [
+     700,
+     790
+    ],
+    [
+     700,
+     1040
+    ],
+    [
+     430,
+     1040
+    ]
+   ]
+  },
+  {
    "grow": "picior_spate",
    "under": [
     "picior_fata",
@@ -708,29 +812,36 @@
    }
   },
   {
-   "grow": "picior_fata",
+   "grow": "picior_spate",
    "under": [
-    "pulpana_mij",
-    "pulpana_dr"
+    "picior_fata"
    ],
+   "include_empty": true,
    "polygon": [
     [
-     430,
-     790
+     408,
+     852
     ],
     [
-     700,
-     790
+     532,
+     918
     ],
     [
-     700,
-     1040
+     400,
+     1165
     ],
     [
-     430,
-     1040
+     276,
+     1099
     ]
-   ]
+   ],
+   "copy_from": {
+    "piece": "picior_fata",
+    "from": "coapsa_fata",
+    "to": "coapsa_spate",
+    "shade": 0.92,
+    "feather": 8
+   }
   },
   {
    "grow": "trunchi",
@@ -772,7 +883,15 @@
      330,
      292
     ]
-   ]
+   ],
+   "copy_from": {
+    "piece": "trunchi",
+    "offset": [
+     42,
+     0
+    ],
+    "feather": 4
+   }
   },
   {
    "grow": "brat_spate",
@@ -863,33 +982,6 @@
      455,
      792
     ]
-   ]
-  }
- ],
- "blends": [
-  {
-   "center": [
-    330,
-    960
-   ],
-   "radius": 260,
-   "bone": "bazin",
-   "max": 0.4,
-   "pieces": [
-    "pulpana_st"
-   ]
-  },
-  {
-   "center": [
-    600,
-    900
-   ],
-   "radius": 230,
-   "bone": "bazin",
-   "max": 0.35,
-   "pieces": [
-    "pulpana_mij",
-    "pulpana_dr"
    ]
   }
  ],

@@ -11,6 +11,8 @@ Instalare: `pip install -r Tools/rig/requirements.txt` (numpy, Pillow, OpenCV).
 3. `rig_cut.py X.rig.json bucati/` taie desenul. Fiecare pixel vizibil ajunge într-o singură bucată. Unealta umple ce rămâne ascuns sub alte bucăți și verifică dacă bucățile puse la loc refac desenul.
    - O bucată se completează doar sub bucăți desenate deasupra ei. Altfel, completarea ar acoperi desenul.
    - O parte mare ascunsă, cum e coapsa din spate, se poate completa cu pixelii altei bucăți (`copy_from`): pânza coapsei din față, mutată de pe osul ei pe cel din spate, cu culoarea potrivită și margini line.
+   - `copy_from` cu `offset` clonează de alături, de exemplu vesta de sub o mânecă. `include_empty` umple și fundalul dintr-o zonă: forma întreagă a coapsei, acolo unde desenul are un gol între picioare.
+   - `extra` dă unei bucăți pixelii unei zone doar dacă sunt destul de deschiși la culoare (`min_luma`), de exemplu mâneca deschisă de lângă vesta închisă.
    - `alpha_clean` scoate ceața aproape invizibilă din jurul unui desen și face opac un desen aproape opac.
    - `planes` pune îmbinarea unei bucăți moi pe o direcție aleasă. De exemplu, o pulpană care atârnă de centură urmează coapsa cu atât mai mult cu cât e mai jos.
 4. `rig_pose.py bucati/ poza.png 0.5 os=grade ...` face o previzualizare rapidă, rigidă, pe magenta, ca să se vadă găurile.
@@ -49,6 +51,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
     - Gleznele urmează un drum: pe sol merg înapoi cu viteză constantă, deci tălpile nu alunecă.
     - Genunchii se calculează, labele se rulează de la călcâi la vârf, iar brațele își schimbă locurile la fiecare pas.
     - Corpul urcă la mijlocul pasului cât îi permit picioarele.
+    - `follow` leagănă o pulpană a hainei, aflată pe osul ei, odată cu coapsa ei, dar mai puțin și puțin mai târziu.
   - `ForChild`: clipul unui desen pentru un personaj `Combined`. Arată desenul acela și le ascunde pe celelalte.
   - `Controller`: Animator-ul cu stările „Stat” și „Mers”. Între desene diferite trecerea e instantanee.
   - `Render`: cadre PNG ale unei animații, în edit mode, pe fundal magenta.

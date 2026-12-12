@@ -17,6 +17,7 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
     {"name": "flap", "bone": "flap", "polygons": [...], "diff_with": {"source": "no_flaps", "threshold": 14}},
     {"name": "leg", "chain": [...], "radii": [...], "polygons": [...],
      "hidden_from": {"source": "no_flaps", "under": ["flap"]}},
+    {"name": "sleeve", ..., "extra": [{"polygon": [...], "min_luma": 115}]},  # plus the light pixels of an area
     {"name": "torso", "bone": "torso", "rest": true}            # takes every pixel left over
   ],
   "drop": [[[x, y], ...]],                       # optional: pixels here belong to no piece
@@ -26,6 +27,9 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
             {"grow": "leg_far", "under": ["leg_near", "coat"], "polygon": [...],  # under several pieces, and the
              "copy_from": {"piece": "leg_near", "from": "thigh_near", "to": "thigh_far", "shade": 0.9, "feather": 10}}],
              # hidden part copied from another piece's pixels, moved from one bone onto another, colour-matched
+             # (or "copy_from": {"piece": "torso", "offset": [dx, dy]}: cloned from beside, e.g. vest under a sleeve)
+             # "include_empty": true also fills the background inside the area (e.g. a thigh's full width at the
+             # crotch, where the drawing shows a gap that a moving leg must not keep)
   "blends": [{"center": [x, y], "radius": 150, "bone": "pelvis", "max": 0.7}],    # used by rig_mesh.py
   "draw_order": ["arm_far", "leg_far", ..., "arm_near"],      # bottom to top; every piece once
   "mesh_cell": 24,
@@ -119,6 +123,7 @@ def grow_into(piece, region, steps=220):
 
 # 1. Assign every visible pixel to one piece.
 visible = img[..., 3] > 0
+luma = cv2.GaussianBlur((img[..., 0] * 0.30 + img[..., 1] * 0.59 + img[..., 2] * 0.11).astype(np.float32), (0, 0), 1.2)
 free = visible.copy()
 for pts in spec.get("drop", []):
     free &= ~poly([pts])
@@ -131,6 +136,9 @@ for p in spec["pieces"]:
         if "diff_with" in p:
             dw = p["diff_with"]
             m &= differs(img, sources[dw["source"]], dw.get("threshold", 14), dw.get("blur", 3))
+        # extra areas taken only where the drawing is light (or dark) enough: e.g. a light sleeve along a dark vest
+        for e in p.get("extra", []):
+            m |= poly([e["polygon"]]) & free & (luma >= e.get("min_luma", 0)) & (luma <= e.get("max_luma", 255))
     owner[p["name"]] = owner.get(p["name"], np.zeros((H, W), bool)) | m
     free &= ~m
 print("visible pixels with no piece:", int((free & visible).sum()))
@@ -196,7 +204,10 @@ def copy_fill(piece, region, cf):
     base = piece.copy()
     n = grow_into(base, region)
     src = pieces[cf["piece"]].astype(np.float32)
-    M = bone_map(cf["from"], cf["to"])
+    if "offset" in cf:  # clone from beside: the pixel at (x + dx, y + dy) fills (x, y)
+        M = np.array([[1.0, 0.0, -cf["offset"][0]], [0.0, 1.0, -cf["offset"][1]]])
+    else:
+        M = bone_map(cf["from"], cf["to"])
     moved = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
     have = (moved[..., 3] > 200) & region & ~known
     # colour match: the piece's own visible pixels where the moved copy also lies (or all of them, if none)
@@ -223,6 +234,8 @@ for f in spec.get("fills", []):
         for u in unders:
             region |= pieces[u][..., 3] > 250
         region &= area
+        if f.get("include_empty"):  # also the drawing's background inside the area (a limb's full shape)
+            region |= area & ~visible
         if f.get("stop_below_center"):
             region[int(f["center"][1]):, :] = False
         if "copy_from" in f:

@@ -52,8 +52,8 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.WeaponSlot --args '["Asse
 **Sursa:** `vale_mers.png` (1024×1536, făcut în ChatGPT). Desenul e poza de contact: piciorul din față pune călcâiul, cel din spate împinge.
 
 **Specificațiile:**
-- `vale_mers.rig.json`: oasele, bucățile, coapsa din spate completată cu pânza coapsei din față, și pulpanele care atârnă de centură și urmează coapsele;
-- `vale_mers_walk.txt`: mersul.
+- `vale_mers.rig.json`: oasele, bucățile, coapsa din spate completată cu pânza coapsei din față (cu forma ei întreagă), mânecile tăiate pe marginea vestei, și cele trei pulpane ale hainei, fiecare pe osul ei, atârnate de centură;
+- `vale_mers_walk.txt`: mersul. Pulpanele se leagănă cu coapsele (`follow`), cu un sfert până la o treime din mișcarea lor și cu o mică întârziere.
 
 **Mărimea:** PPU 230, ca să aibă capul cât Vale din luptă. În picioare iese ~6.5 unități.
 
