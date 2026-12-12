@@ -78,8 +78,14 @@ namespace FangsHonor.Interfata
         public Sprite crit;
 
         [Header("Text")]
-        [Tooltip("Fontul (gol = cel implicit al TextMeshPro).")]
+        [Tooltip("Fontul textului (Alegreya; gol = cel implicit al TextMeshPro).")]
         public TMP_FontAsset font;
+
+        [Tooltip("Fontul titlurilor, numelor, butoanelor și cifrelor din lovitură (Cinzel; gol = cel al textului).")]
+        public TMP_FontAsset fontTitlu;
+
+        /// <summary>The titles' font, or the text's when there is none.</summary>
+        public TMP_FontAsset FontTitlu => fontTitlu != null ? fontTitlu : font;
 
         /// <summary>The weather icon for the weather index of <c>MomentulZilei</c> (senin, ceață, ploaie, torențială).</summary>
         public Sprite Vreme(int i) => i switch { 1 => vremeCeata, 2 => vremePloaie, 3 => vremeTorentiala, _ => vremeSenin };

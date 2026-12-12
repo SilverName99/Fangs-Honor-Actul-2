@@ -98,7 +98,7 @@ namespace FangsHonor.Lupta
             var go = new GameObject("Lovitura: numar");
             go.transform.SetParent(m_Cam.transform, false);
             var t = go.AddComponent<TextMeshPro>();
-            if (tema != null && tema.font != null) t.font = tema.font;
+            if (tema != null && tema.FontTitlu != null) t.font = tema.FontTitlu;
             t.alignment = TextAlignmentOptions.Center;
             t.fontStyle = FontStyles.Bold;
             t.textWrappingMode = TextWrappingModes.NoWrap;

@@ -57,4 +57,5 @@ MonoBehaviour:
   sange: {fileID: 21300000, guid: 1cab32909f3cae14fa9ad5570e2533ff, type: 3}
   urma: {fileID: 21300000, guid: ce749b0fdd9ca7043b72aa08b8c85a53, type: 3}
   crit: {fileID: 21300000, guid: 7e7205caad8359340b01d5c85a20fac8, type: 3}
-  font: {fileID: 0}
+  font: {fileID: 11400000, guid: 6d98c8b934e77544bbbf08dfe2c7ea9e, type: 2}
+  fontTitlu: {fileID: 11400000, guid: 052bb8c9d475dd7469f8c4e557d7c645, type: 2}

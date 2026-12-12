@@ -68,10 +68,12 @@ namespace FangsHonor.Interfata
 
             // left page: the faces, name and numbers, the active abilities, the explanation
             var titlu = Text("Titlu", "Grupul", 34f, new Vector2(170f, -86f), new Vector2(540f, 44f), TextAlignmentOptions.Center);
+            titlu.font = m_Tema.FontTitlu;
             titlu.fontStyle = FontStyles.Bold;
             m_Fete = Ui.Nou("Fete", m_Carte);
             Ui.Pune(m_Fete, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(540f, 80f), new Vector2(170f, -132f));
-            m_Nume = Text("Nume", "", 28f, new Vector2(170f, -218f), new Vector2(540f, 38f), TextAlignmentOptions.Center);
+            m_Nume = Text("Nume", "", 27f, new Vector2(170f, -218f), new Vector2(540f, 38f), TextAlignmentOptions.Center);
+            m_Nume.font = m_Tema.FontTitlu;
             m_Nume.fontStyle = FontStyles.Bold;
             m_Cifre = Text("Cifre", "", 18f, new Vector2(190f, -256f), new Vector2(500f, 50f), TextAlignmentOptions.Center);
             Text("Active", "Abilitățile active (cel mult 4)", 19f, new Vector2(170f, -306f), new Vector2(540f, 28f), TextAlignmentOptions.Center).fontStyle = FontStyles.Italic;
@@ -106,7 +108,8 @@ namespace FangsHonor.Interfata
             Ui.Umple(m_DetImagine.rectTransform);
             m_DetImagine.preserveAspect = true;
             m_DetImagine.raycastTarget = false;
-            m_DetTitlu = Text("Titlu ab", "", 23f, new Vector2(400f, -520f), new Vector2(320f, 32f), TextAlignmentOptions.TopLeft);
+            m_DetTitlu = Text("Titlu ab", "", 22f, new Vector2(400f, -520f), new Vector2(320f, 32f), TextAlignmentOptions.TopLeft);
+            m_DetTitlu.font = m_Tema.FontTitlu;
             m_DetTitlu.fontStyle = FontStyles.Bold;
             m_DetText = Text("Text ab", "", 16.5f, new Vector2(400f, -556f), new Vector2(316f, 160f), TextAlignmentOptions.TopLeft);
             m_DetGrila = MiniGrila.Creeaza(m_Carte, 15f, m_Tema.font, Maro);
@@ -114,6 +117,7 @@ namespace FangsHonor.Interfata
 
             // right page: all his abilities
             var t2 = Text("Titlu2", "Abilitățile", 34f, new Vector2(790f, -86f), new Vector2(560f, 44f), TextAlignmentOptions.Center);
+            t2.font = m_Tema.FontTitlu;
             t2.fontStyle = FontStyles.Bold;
             Text("Ajutor", "Clic pe una știută: activă sau nu. Cele cu lacăt se învață pe drum.", 16f, new Vector2(800f, -128f), new Vector2(540f, 26f), TextAlignmentOptions.Center).fontStyle = FontStyles.Italic;
             for (int i = 0; i < 8; i++)
@@ -134,7 +138,7 @@ namespace FangsHonor.Interfata
                 Ui.Pune(c.lacat.rectTransform, new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(34f, 34f), new Vector2(-6f, 8f));
                 c.lacat.preserveAspect = true;
                 c.lacat.raycastTarget = false;
-                c.nume = Ui.Text("Nume", c.fond.rectTransform, "", 19f, Maro, TextAlignmentOptions.TopLeft, m_Tema.font);
+                c.nume = Ui.Text("Nume", c.fond.rectTransform, "", 17f, Maro, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
                 Ui.Pune(c.nume.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(166f, 50f), new Vector2(94f, -10f));
                 c.nume.fontStyle = FontStyles.Bold;
                 c.stare = Ui.Text("Stare", c.fond.rectTransform, "", 14f, MaroStins, TextAlignmentOptions.TopLeft, m_Tema.font);
@@ -152,7 +156,7 @@ namespace FangsHonor.Interfata
             var inchide = Ui.Imagine("Inchide", m_Carte, m_Tema.eticheta);
             inchide.type = UnityEngine.UI.Image.Type.Sliced;
             Ui.Pune(inchide.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(180f, 56f), new Vector2(-170f, 86f));
-            var it = Ui.Text("Text", inchide.rectTransform, "Închide", 20f, new Color(0.97f, 0.9f, 0.76f), TextAlignmentOptions.Center, m_Tema.font);
+            var it = Ui.Text("Text", inchide.rectTransform, "Închide", 19f, new Color(0.97f, 0.9f, 0.76f), TextAlignmentOptions.Center, m_Tema.FontTitlu);
             Ui.Umple(it.rectTransform, 8f, 4f);
             var im = LaMouse.Pe(inchide.gameObject);
             im.clic = () => Arata(false);

@@ -173,7 +173,7 @@ namespace FangsHonor.Interfata
 
             m_Carte = Fereastra("Carte", 340f, 150f, out m_CarteText);
             m_Explicatie = Fereastra("Explicatie", 484f, 330f, out m_ExText);
-            m_ExTitlu = Ui.Text("Titlu", m_Explicatie, "", 26f, Maro, TextAlignmentOptions.TopLeft, tema.font);
+            m_ExTitlu = Ui.Text("Titlu", m_Explicatie, "", 25f, Maro, TextAlignmentOptions.TopLeft, tema.FontTitlu);
             m_ExTitlu.fontStyle = FontStyles.Bold;
             Ui.Pune(m_ExTitlu.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(380f, 34f), new Vector2(52f, -46f));
             Ui.Pune(m_ExText.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(380f, 130f), new Vector2(52f, -82f));
@@ -237,7 +237,7 @@ namespace FangsHonor.Interfata
             var nume = Ui.Imagine("Nume", m_Panou, tema.nume);
             nume.type = UnityEngine.UI.Image.Type.Sliced;
             Ui.Pune(nume.rectTransform, Vector2.zero, Vector2.zero, new Vector2(300f, 48f), new Vector2(240f, 196f));
-            m_Nume = Ui.Text("Text", nume.rectTransform, "", 24f, Auriu, TextAlignmentOptions.Center, tema.font);
+            m_Nume = Ui.Text("Text", nume.rectTransform, "", 23f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu);
             Ui.Umple(m_Nume.rectTransform, 20f, 4f);
             var rama = Ui.Imagine("Viata", m_Panou, tema.baraRama);
             rama.type = UnityEngine.UI.Image.Type.Sliced;
@@ -331,7 +331,7 @@ namespace FangsHonor.Interfata
             Ui.Pune(im.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(34f, 34f), new Vector2(14f, 0f));
             im.preserveAspect = true;
             im.raycastTarget = false;
-            var t = Ui.Text("Text", b.rectTransform, text, 17f, Crem, TextAlignmentOptions.MidlineLeft, tema.font);
+            var t = Ui.Text("Text", b.rectTransform, text, 15f, Crem, TextAlignmentOptions.MidlineLeft, tema.FontTitlu);
             Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(98f, 50f), new Vector2(50f, 0f));
             var m = LaMouse.Pe(b.gameObject);
             m.intra = () => b.color = new Color(1f, 0.92f, 0.75f);
@@ -360,7 +360,7 @@ namespace FangsHonor.Interfata
             b.type = UnityEngine.UI.Image.Type.Sliced;
             m_Banner = b.rectTransform;
             Ui.Pune(m_Banner, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(620f, 260f), new Vector2(0f, 120f));
-            m_BannerTitlu = Ui.Text("Titlu", m_Banner, "", 46f, Maro, TextAlignmentOptions.Center, tema.font);
+            m_BannerTitlu = Ui.Text("Titlu", m_Banner, "", 46f, Maro, TextAlignmentOptions.Center, tema.FontTitlu);
             m_BannerTitlu.fontStyle = FontStyles.Bold;
             Ui.Pune(m_BannerTitlu.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(560f, 64f), new Vector2(0f, -28f));
             m_BannerText = Ui.Text("Text", m_Banner, "", 21f, Maro, TextAlignmentOptions.Center, tema.font);
@@ -368,7 +368,7 @@ namespace FangsHonor.Interfata
             var but = Ui.Imagine("Buton", m_Banner, tema.eticheta);
             but.type = UnityEngine.UI.Image.Type.Sliced;
             Ui.Pune(but.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(260f, 60f), new Vector2(0f, 26f));
-            m_BannerBuon = Ui.Text("Text", but.rectTransform, "", 21f, Crem, TextAlignmentOptions.Center, tema.font);
+            m_BannerBuon = Ui.Text("Text", but.rectTransform, "", 19f, Crem, TextAlignmentOptions.Center, tema.FontTitlu);
             Ui.Umple(m_BannerBuon.rectTransform, 10f, 4f);
             var m = LaMouse.Pe(but.gameObject);
             m.intra = () => but.color = new Color(1f, 0.92f, 0.75f);
@@ -472,7 +472,7 @@ namespace FangsHonor.Interfata
         {
             var cam = Camera.main;
             if (cam == null) yield break;
-            var t = Ui.Text("Numar", m_Canvas, text, marime, culoare, TextAlignmentOptions.Center, tema.font);
+            var t = Ui.Text("Numar", m_Canvas, text, marime, culoare, TextAlignmentOptions.Center, tema.FontTitlu);
             t.fontStyle = FontStyles.Bold;
             t.outlineWidth = 0.22f;
             t.outlineColor = new Color32(20, 8, 4, 255);

@@ -86,3 +86,8 @@ ceasRaza=0.4154
 sange=Assets/Art/Interfata/Efecte/Sange.png
 urma=Assets/Art/Interfata/Efecte/Urma.png
 crit=Assets/Art/Interfata/Efecte/Crit.png
+
+# fonturile (licență liberă, SIL OFL; descărcate din Google Fonts cu acordul autorului; Tools/unity/FontBuilder.cs Create):
+# Alegreya pentru text, Cinzel pentru titluri, nume, butoane și cifrele din lovitură
+font=Assets/Fonts/Alegreya/Alegreya SDF.asset
+fontTitlu=Assets/Fonts/Cinzel/Cinzel SDF.asset

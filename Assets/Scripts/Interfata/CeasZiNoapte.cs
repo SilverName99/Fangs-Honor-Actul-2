@@ -61,7 +61,7 @@ namespace FangsHonor.Interfata
                 pr.pivot = new Vector2(0f, 0f);
                 pr.sizeDelta = new Vector2(latime * 0.52f, inaltime * 0.36f);
                 pr.anchoredPosition = new Vector2(-latime * 0.02f, inaltime * 0.02f);
-                ceas.m_Runda = Ui.Text("Text", pr, "Runda 1", inaltime * 0.17f, new Color(0.96f, 0.88f, 0.7f), TextAlignmentOptions.Center, tema.font);
+                ceas.m_Runda = Ui.Text("Text", pr, "Runda 1", inaltime * 0.135f, new Color(0.96f, 0.88f, 0.7f), TextAlignmentOptions.Center, tema.FontTitlu);
                 Ui.Umple(ceas.m_Runda.rectTransform, 8f, 4f);
                 ceas.m_Placuta = p.gameObject;
             }

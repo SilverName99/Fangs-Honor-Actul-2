@@ -67,4 +67,11 @@ unity command script run --file Tools/unity/InterfataBuilder.cs --entry Interfat
 
 Scriptul curăță aburul alb pe care GPT Image îl lasă uneori pe fundalul „transparent” (`Tools/img/clean_haze.py` face același lucru pe o singură imagine), taie fiecare imagine la partea ei vizibilă și scrie unde cade golul ramei ceasului (orizontul și raza discului, puse în `Surse/interfata.txt`).
 
-**Textul** folosește deocamdată fontul implicit al TextMeshPro (LiberationSans): pe PC nu e niciun font fantasy cu licență liberă, iar un font nou trebuie descărcat (propus: Cinzel pentru titluri și Alegreya pentru text, ambele cu licență liberă și cu ș, ț).
+**Textul** (12 decembrie 2026, descărcate cu acordul autorului din Google Fonts, licență liberă SIL OFL, cu `OFL.txt` lângă fiecare): **Alegreya** pentru text și **Cinzel** pentru titluri, nume, butoane, rundă și cifrele din lovitură (`Assets/Fonts/`). Fonturile TextMeshPro sunt statice, cu diacriticele românești:
+
+```
+unity command script run --file Tools/unity/FontBuilder.cs --entry FontBuilder.Create --args '["Assets/Fonts/Cinzel/Cinzel.ttf", "Assets/Fonts/Cinzel/Cinzel SDF.asset", 72, ""]' --project-path .
+unity command script run --file Tools/unity/FontBuilder.cs --entry FontBuilder.Create --args '["Assets/Fonts/Alegreya/Alegreya.ttf", "Assets/Fonts/Alegreya/Alegreya SDF.asset", 72, ""]' --project-path .
+```
+
+Tema le ia din `font=` și `fontTitlu=` (`Surse/interfata.txt`).
