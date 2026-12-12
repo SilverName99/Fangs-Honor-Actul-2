@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -9,7 +10,8 @@ namespace FangsHonor.Lupta
     /// middle), middle and back. Places fill from the
     /// front: front low, front high, middle low, middle high, back low, back high. Everyone stands in the fighting stance,
     /// each starting their loop at another point. The counts come from the test panel (<see cref="Cerut"/>) or, without
-    /// it, from <see cref="aliati"/> and <see cref="inamici"/>.
+    /// it, from <see cref="aliati"/> and <see cref="inamici"/>. Each one gets an <see cref="InLupta"/> with their side,
+    /// place and strike images (for <see cref="Lovitura"/>).
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
     public partial class AsezareLupta : MonoBehaviour
@@ -24,6 +26,15 @@ namespace FangsHonor.Lupta
 
         [Tooltip("Inamicul (de exemplu Lup.prefab).")]
         public GameObject inamic;
+
+        [Tooltip("Imaginile de lovitură ale aliatului.")]
+        public ImaginiLovitura imaginiAliat;
+
+        [Tooltip("Imaginile de lovitură ale inamicului.")]
+        public ImaginiLovitura imaginiInamic;
+
+        /// <summary>The fighters put on the field, in the order of their places.</summary>
+        public readonly List<InLupta> aliatiPusi = new List<InLupta>(), inamiciPusi = new List<InLupta>();
 
         [Range(1, Locuri)] public int aliati = 4;
         [Range(1, Locuri)] public int inamici = 4;
@@ -44,18 +55,30 @@ namespace FangsHonor.Lupta
         {
             int na = Mathf.Clamp(Cerut?.aliati ?? aliati, 0, Locuri), ni = Mathf.Clamp(Cerut?.inamici ?? inamici, 0, Locuri);
             var tabara = new GameObject("Aliati").transform;
-            for (int i = 0; i < na; i++) Pune(aliat, locuriAliati[i], i, tabara, $"Aliat {i + 1}");
+            for (int i = 0; i < na; i++) Adauga(aliatiPusi, Pune(aliat, locuriAliati[i], i, tabara, $"Aliat {i + 1}"), true, i, imaginiAliat);
             tabara = new GameObject("Inamici").transform;
-            for (int i = 0; i < ni; i++) Pune(inamic, locuriInamici[i], i, tabara, $"Inamic {i + 1}");
+            for (int i = 0; i < ni; i++) Adauga(inamiciPusi, Pune(inamic, locuriInamici[i], i, tabara, $"Inamic {i + 1}"), false, i, imaginiInamic);
+        }
+
+        static void Adauga(List<InLupta> lista, GameObject go, bool esteAliat, int loc, ImaginiLovitura imagini)
+        {
+            if (go == null)
+                return;
+            var l = go.GetComponent<InLupta>();
+            if (l == null) l = go.AddComponent<InLupta>();
+            l.aliat = esteAliat;
+            l.loc = loc;
+            l.imagini = imagini;
+            lista.Add(l);
         }
 
         /// <summary>The place index's line: 0 = low (in front), 1 = high (further back); and column: 0 = front .. 2 = back.</summary>
         public static (int linie, int coloana) Loc(int i) => (i % 2, i / 2);
 
-        void Pune(GameObject prefab, Vector2 loc, int i, Transform parinte, string nume)
+        GameObject Pune(GameObject prefab, Vector2 loc, int i, Transform parinte, string nume)
         {
             if (prefab == null)
-                return;
+                return null;
             var go = Instantiate(prefab, parinte);
             go.name = nume;
             // feet on the place, middle of the body over it (from what is drawn now)
@@ -80,6 +103,7 @@ namespace FangsHonor.Lupta
                 }
                 if (a.HasState(0, Animator.StringToHash(stareLupta))) a.Play(stareLupta, 0, 0f);
             }
+            return go;
         }
     }
 }

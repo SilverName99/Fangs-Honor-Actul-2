@@ -1,0 +1,7 @@
+# Imaginile de lovitură (ca în DD) ale fiecărui personaj: când lovește și când e lovit. Le face
+# Tools/unity/LovituraBuilder.cs; lupta (FundalBuilder, battle=) le ia de aici.
+#   lovituri=<fișa (asset)>|<el lovind>|<el lovit>|<cel mult cât din înălțimea ecranului>|<cel mult cât din lățimea ecranului>
+# Imaginile vin tăiate la alfa, fără margine (Tools/img/crop_alpha.py --margin 0), din Surse/Vale și Surse/Lup
+# (rețetele, în README-urile lor).
+lovituri=Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Vale_Impunsatura.png|Assets/Art/Lovituri/Vale_Lovit.png|0.95|0.45
+lovituri=Assets/Art/Lovituri/Lup.asset|Assets/Art/Lovituri/Lup_Atac.png|Assets/Art/Lovituri/Lup_Lovit.png|0.7|0.52

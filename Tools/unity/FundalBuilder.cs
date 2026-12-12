@@ -26,11 +26,12 @@
 //   torches=<1-based group members>          e.g. 1,4: they carry a torch (Assets/Art/Efecte/Torta.prefab, made if missing)
 //   torch_hand=<drawing>|<hand bone>|<x,y>   the hand that holds it in each drawing, and where along the bone
 //   ground_torch=<x>,<y>                     a torch stuck in the ground there, drawn behind the characters
-//   battle=<ally prefab>|<enemy prefab>|<ally front x>|<ally spacing>|<enemy front x>|<enemy spacing>|<low line y>|<high line y>|<allies>|<enemies>
+//   battle=<ally prefab>|<enemy prefab>|<ally front x>|<ally spacing>|<enemy front x>|<enemy spacing>|<low line y>|<high line y>|<allies>|<enemies>[|<ally strike images>|<enemy strike images>]
 //         a test fight (AsezareLupta): allies on the left, enemies on the right, each side on 2 lines with 3 places
 //         (front, middle, back; the front ones towards the middle). Each place of the high line (further back on the
 //         road, drawn behind) is right above the one of the low line. Allies/enemies: how many without the test panel.
-//         The camera stays still.
+//         The camera stays still. The strike images (ImaginiLovitura assets, Tools/unity/LovituraBuilder.cs) go to
+//         each fighter; a Lovitura on the same object shows the strikes (for now from the test panel: F2, Space, L).
 // The scene is added to the Build Settings (so the test panel can load it).
 //   group=<prefab>|<count>|<spacing>|<depth>|<speed>|<walk seconds>|<group centre on screen>|<seed>
 //         a group of characters (with TestMers) walking right together, set a little at random, not in ranks: one
@@ -224,6 +225,15 @@ public static class FundalBuilder
                 a.locuriInamici[i] = new Vector2(enemyX + col * enemyStep, y);
             }
             log.Append($"battle: {a.aliat.name} x{a.aliati} from x {allyX} every {allyStep}, {a.inamic.name} x{a.inamici} from x {enemyX} every {enemyStep}, lines at y {lowY} and {highY}; ");
+            if (f.Length > 11)
+            {
+                a.imaginiAliat = AssetDatabase.LoadAssetAtPath<FangsHonor.Lupta.ImaginiLovitura>(f[10]) ?? throw new Exception("no strike images " + f[10] + " (LovituraBuilder)");
+                a.imaginiInamic = AssetDatabase.LoadAssetAtPath<FangsHonor.Lupta.ImaginiLovitura>(f[11]) ?? throw new Exception("no strike images " + f[11] + " (LovituraBuilder)");
+                var lovitura = a.gameObject.AddComponent<FangsHonor.Lupta.Lovitura>();
+                lovitura.neluminat = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+                lovitura.lumina = global;
+                log.Append($"strikes: {a.imaginiAliat.name} and {a.imaginiInamic.name}; ");
+            }
         }
 
         Lights(spec, global, layerRenderers, camGo, screenW, size, camY, log);

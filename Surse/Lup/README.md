@@ -40,3 +40,25 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$L/Lup
 ```
 
 **Contururile și oasele** se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Lup/lup_idle.rig.json _teste/lup/editor_contururi.html`.
+
+## Loviturile (imagini mari, ca în DD)
+
+Când lupul atacă sau e lovit, pe ecran apare mare o imagine cu el (decis de autor: imaginile loviturilor se generează din nou, la rezoluție mare, tăiate). Generate cu Seedream 5.5 (2K, fundal transparent, 3:2, 1,5 credite fiecare), la cererea autorului (12 decembrie 2026):
+
+- `lup_atac_mare.png` (2496×1664): se aruncă spre stânga, cu fălcile deschise și labele din față întinse; încadrat strâns pe cap, piept și labele din față.
+- `lup_lovit_mare.png` (2496×1664): se trage înapoi, cu capul dat pe spate, mârâind de durere; aceeași încadrare.
+
+Referințele, din Actul 1 („Fangs&Honor Visual Novel/Actul 1/Personaje/Lup/”): `Lup idle.png` (imaginea 1) și `Lup atac.png` sau `Lup lovit.png` (imaginea 2).
+
+Promptul la atac (la lovit diferă doar acțiunea):
+
+> The same grey wolf as in image 1 and image 2: same thick grey fur with cream and tan, dark markings on the muzzle, amber eyes, same build. Action: the wolf lunges toward the left to attack, jaws wide open showing sharp fangs, both front paws stretched forward with claws out, ears pinned back, savage. The wolf faces left. Framing: tight on the head, chest and front legs, the rest of the body cut off by the right edge of the frame, the wolf fills the frame. Painterly semi-realistic illustration in exactly the style of the references, warm dramatic lighting with deep shadows. Transparent background, nothing else in the image: no ground, no effects, no blood, no text.
+
+Acțiunea la lovit: *the wolf has just been struck and recoils backward (toward the right), head thrown back, snarling in pain with jaws open and teeth bared, ears flat, front paws lifting off the ground.*
+
+**În joc:** tăiate la alfa, fără margine (ca tăietura să rămână pe chenar), cel mult 2048 px lățime, în `Assets/Art/Lovituri/`, apoi fișa `Lup.asset` (`Surse/lovituri.txt`, `Tools/unity/LovituraBuilder.cs`):
+
+```bash
+python Tools/img/crop_alpha.py Surse/Lup/lup_atac_mare.png Assets/Art/Lovituri/Lup_Atac.png --height 1365 --margin 0 --threshold 30
+python Tools/img/crop_alpha.py Surse/Lup/lup_lovit_mare.png Assets/Art/Lovituri/Lup_Lovit.png --height 1577 --margin 0 --threshold 30
+```

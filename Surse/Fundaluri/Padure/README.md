@@ -58,7 +58,8 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 - aceleași cinci straturi și aceleași momente ale zilei, cu camera mai aproape și nemișcată (Vale în luptă are ~325 px). Marginea de jos a ecranului cade pe drum, altfel se vede sub el o fâșie de cer; `FundalBuilder` dă un avertisment dacă se întâmplă;
 - aliații (Vale) în stânga, lupii în dreapta, fiecare tabără pe 2 linii cu câte 3 locuri: în față (spre mijloc), la mijloc și în spate. Fiecare loc de sus stă exact deasupra celui de jos, cu ~140 px mai sus pe drum, ca din cei de sus să se vadă cam până la brâu. Locurile lupilor sunt mai rare, pentru că lupii sunt mai lungi;
 - fără panou, 4 contra 4; cu panoul, câți se aleg acolo;
-- noaptea, două torțe înfipte în pământ, desenate în spatele personajelor.
+- noaptea, două torțe înfipte în pământ, desenate în spatele personajelor;
+- lovitura, ca în DD (componenta `Lovitura`): lupta se întunecă, camera se apropie puțin și apar mari cel care lovește, pe partea lui, și cel lovit, pe cealaltă. Cel care lovește înaintează spre mijloc, cel lovit tresare, se înroșește o clipă și e împins înapoi; în 1,6 s totul revine. Marginile tăiate ale imaginilor rămân în afara ecranului. Deocamdată se pornește din panoul de test (F2) sau cu Space (Vale lovește lupul din față) și L (lupul îl lovește pe Vale).
 
 ## Refacerea
 

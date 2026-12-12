@@ -19,10 +19,10 @@ stars=1
 weather=Surse/Fundaluri/Padure/padure_vreme.txt
 ground_torch=-0.6,1.7
 ground_torch=-14.8,1.7
-# battle=aliat|inamic|x-ul aliatului din față|distanța dintre aliați|x-ul inamicului din față|distanța dintre inamici|y-ul liniei de jos|y-ul liniei de sus|câți aliați|câți inamici
+# battle=aliat|inamic|x-ul aliatului din față|distanța dintre aliați|x-ul inamicului din față|distanța dintre inamici|y-ul liniei de jos|y-ul liniei de sus|câți aliați|câți inamici|imaginile de lovitură ale aliatului|ale inamicului (din Surse/lovituri.txt)
 # Fiecare tabără: 2 linii (sus = mai în spate pe drum, desenată în spate) cu câte 3 locuri: față, mijloc, spate (decis de
 # autor). Fiecare loc de sus stă exact deasupra celui de jos (cerut de autor). Liniile sunt la 2.8 unități (~140 px) una
 # de alta, ca din cei de sus să se vadă cam până la brâu (brâul lui Vale e la ~3.9 unități de tălpi, iar el are 6.6);
 # amândouă stau pe banda de pământ a drumului (y -2.35 .. 1.7). Lupii (~5,6 unități lungime) sunt mai lungi decât Vale,
 # deci locurile lor sunt mai rare. Fără panou: 4 contra 4.
-battle=Assets/Art/Personaje/Vale/Vale.prefab|Assets/Art/Personaje/Lup/Lup.prefab|-2.6|4.6|4.9|5.9|-1.7|1.1|4|4
+battle=Assets/Art/Personaje/Vale/Vale.prefab|Assets/Art/Personaje/Lup/Lup.prefab|-2.6|4.6|4.9|5.9|-1.7|1.1|4|4|Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Lup.asset

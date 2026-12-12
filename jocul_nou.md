@@ -133,6 +133,9 @@ Decis de autor:
 ## Lupta
 
 - **Ca în DD** (decis de autor): când un personaj folosește o lovitură, apar mari pe ecran **o imagine cu el** și **una cu cel lovit**, cu puțină mișcare. Sunt imagini, nu animații.
+  - **Făcut: prima lovitură** (12 decembrie 2026), în lupta de test, cu imaginile noi (cerute de autor, Seedream, 7,5 credite: 245 → 237,5): Vale împunge cu sabia (autorul a vrut împunsătură în locul tăieturii, unde sabia era îndreptată înapoi), Vale lovit, lupul atacă, lupul lovit. Rețetele, în `Surse/Vale/README.md` și `Surse/Lup/README.md`.
+    - **Propus de Claude**, cum arată: lupta se întunecă, camera se apropie puțin, iar cel care lovește apare mare pe partea lui (aliații în stânga, inamicii în dreapta) și cel lovit pe cealaltă. Cel care lovește înaintează spre mijloc și crește puțin; cel lovit tresare, se înroșește o clipă și e împins înapoi. Totul ține 1,6 s. Marginile la care e tăiată o imagine (genunchii, trupul din spate) rămân în afara ecranului. Noaptea imaginile sunt puțin mai întunecate.
+    - Deocamdată, fără ture: se pornește din panoul F2 („Vale lovește”, „Lupul atacă”) sau cu Space și L. Sângele, „Crit!”, numerele și sunetul nu sunt încă.
 - **Animații doar pentru mers** (pe drum) **și pentru așteptarea din luptă** (idle) (decis de autor).
 - **Așezarea în luptă** (decis de autor): cel mult **6 contra 6** (la DD sunt 4 contra 4; 9 ar lungi prea mult luptele). Fiecare tabără are **2 linii, una sus și una jos, cu câte 3 locuri: în față, la mijloc și în spate** (nu cele 3 linii cu față și spate din Actul 1). **Unele abilități se pot folosi doar din anumite locuri** (decis de autor); care anume, de hotărât la fiecare abilitate.
 - **Inamicii au doar statul în luptă**, fără mers (decis de autor): apar direct în luptă.

@@ -15,7 +15,8 @@ namespace FangsHonor.Test
     /// The test panel, as in Act 1: F2 shows or hides it in every scene. A dark, plain panel over the game, with tabs
     /// (for now "Luptă"), which can sit on the left or the right of the screen. The fight tab starts a test fight on the
     /// forest background: how many allies (Vale, 1-6) and wolves (1-6), placed on 2 lines of 3 places, the time of day
-    /// and the weather (both also change the scene that is open, at once: the road or the fight). F switches full screen
+    /// and the weather (both also change the scene that is open, at once: the road or the fight). In the fight, it shows
+    /// a strike (Vale strikes the front wolf, or the wolf strikes Vale); Space and L do the same. F switches full screen
     /// (in the Editor: the Game view fills the Editor window).
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
@@ -73,6 +74,17 @@ namespace FangsHonor.Test
                 Arata(!m_Canvas.activeSelf);
             if (k.fKey.wasPressedThisFrame)
                 EcranComplet();
+            if (k.spaceKey.wasPressedThisFrame)
+                Loveste(true);
+            if (k.lKey.wasPressedThisFrame)
+                Loveste(false);
+        }
+
+        /// <summary>In the fight: the front ally strikes the front enemy (or the other way round), as in DD.</summary>
+        static void Loveste(bool aliatulLoveste)
+        {
+            var l = FindAnyObjectByType<Lovitura>();
+            if (l != null) l.Testeaza(aliatulLoveste);
         }
 
         void Arata(bool da)
@@ -269,6 +281,11 @@ namespace FangsHonor.Test
                 m_ButoaneVreme.Add(b.transform.parent.GetComponent<UnityEngine.UI.Image>());
             }
 
+            Text(c, "Lovitura (în luptă)", 22f, k_Text, TextAlignmentOptions.Left, false);
+            var lovituri = Rand(c, 40f, 6f, Color.clear);
+            Buton(lovituri, "Vale lovește", () => Loveste(true), 194f, 40f).fontSize = 18f;
+            Buton(lovituri, "Lupul atacă", () => Loveste(false), 194f, 40f).fontSize = 18f;
+
             var spatiu = Nou("Spatiu", c).gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             spatiu.minHeight = 8f;
             var porneste = Rand(c, 56f, 0f, Color.clear);
@@ -276,7 +293,7 @@ namespace FangsHonor.Test
             t.fontSize = 26f;
             t.transform.parent.GetComponent<UnityEngine.UI.Image>().color = k_Ales;
 
-            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nF2: panoul · F: ecran complet · 1–4: momentul zilei · V: vremea", 18f, k_TextStins, TextAlignmentOptions.Left, false);
+            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nF2: panoul · F: ecran complet · 1–4: momentul zilei · V: vremea\nÎn luptă: Space: Vale lovește · L: lupul atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);
         }
 
         TextMeshProUGUI Numar(RectTransform c, string eticheta, UnityEngine.Events.UnityAction minus, UnityEngine.Events.UnityAction plus)
@@ -381,6 +398,7 @@ namespace FangsHonor.Test
             cb.colorMultiplier = 1.3f;
             buton.colors = cb;
             buton.onClick.AddListener(apasat);
+            buton.onClick.AddListener(() => { if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null); });   // so Space does not press it again
             var le = b.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             le.preferredWidth = le.minWidth = latime;
             le.preferredHeight = le.minHeight = inaltime;

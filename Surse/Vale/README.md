@@ -126,3 +126,28 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/
 Cu cele trei desene, ultimele șase comenzi țin locul lui `Combined`, `ForChild` și `Controller` de la mers. `|1.36` după desenul de luptă îl mărește ca fața să fie cât în mers.
 
 **Contururile și oasele** se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Vale/vale_odihna.rig.json _teste/vale_odihna/editor_contururi.html`.
+
+## Loviturile (imagini mari, ca în DD)
+
+Când Vale lovește sau e lovit, pe ecran apare mare o imagine cu el (decis de autor: imaginile loviturilor se generează din nou, la rezoluție mare, tăiate). Generate cu Seedream 5.5 (2K, fundal transparent, 2:3, 1,5 credite fiecare), la cererea autorului (12 decembrie 2026):
+
+- `vale_lovitura_sabie_mare.png` (1664×2496): tăietura cu sabia în diagonală spre dreapta, aplecat în lovitură, cu scutul pe celălalt braț; de la cap până la genunchi. Prima încercare a eșuat la Higgsfield (fără cost), a doua a mers.
+- `vale_lovit_mare.png` (1664×2496): se trage înapoi, cu scutul ridicat prea târziu și fața îndurerată.
+- `vale_impunsatura_sabie_mare.png` (1664×2496): împunge cu sabia drept înainte, spre dreapta, cu brațul întins și lama orizontală. Autorul a vrut-o în locul tăieturii, unde sabia era îndreptată în sus și înapoi, peste umăr. Generată din tăietură (imaginea 1, ca să rămână fața, hainele și încadrarea), cu poza de atac din Actul 1 (care e tot o împunsătură), sabia și scutul (imaginile 2–4); 1,5 credite.
+
+Referințele, din Actul 1 („Fangs&Honor Visual Novel/Actul 1/”): `Personaje/Vale Lightfinder/Sabie scut/vale_sabie_scut_idle.png.png` (fața și hainele), `..._atac.png.png` la lovitură, `..._lovit.png.png` la lovit, plus `Interfata/iteme/sabie.png` și `scut_lemn.png`, în ordinea asta (imaginile 1–4 din prompt).
+
+Promptul la lovitură (la lovit diferă doar acțiunea):
+
+> The same young man as in image 1 and image 2: same face, messy brown hair, cream linen shirt with rolled-up sleeves, dark brown leather vest with laces, leather belt with a pouch, layered brown tunic skirt, brown trousers, exactly the same clothes. In his right hand he holds exactly the sword from image 3; on his left arm exactly the round wooden shield with iron rim, rivets and iron boss from image 4. Action: a powerful diagonal sword swing toward the right, the blade sweeping down from high left to low right, his whole body leaning into the swing, weight on the front leg, the shield held on the other arm close to his chest, face fierce and focused. Three-quarter view, facing right. Framing: from the top of his head down to his knees, cropped at the knees, he fills the frame. Painterly semi-realistic illustration in exactly the style of the references, warm dramatic lighting with deep shadows, rich browns. Transparent background, nothing else in the image: no ground, no effects, no text.
+
+Acțiunea la împunsătură, cu tăietura ca imagine 1: *Change only his action: he thrusts the sword straight forward to the right, a powerful stab toward an enemy on the right, his sword arm fully extended forward, the blade held level and pointing to the right with the tip toward the right edge of the frame, his body lunging forward into the thrust like in image 2, weight on the front leg, face fierce and focused.*
+
+Acțiunea la lovit: *he has just been struck and recoils backward, staggering back to the left, upper body thrown back, the shield raised too late, the sword arm flung down and out, his face twisted in pain, eyes squeezed, mouth open.*
+
+**În joc:** tăiate la alfa, fără margine (ca tăietura să rămână pe chenar), în `Assets/Art/Lovituri/`, apoi fișa `Vale.asset` (`Surse/lovituri.txt`, `Tools/unity/LovituraBuilder.cs`):
+
+```bash
+python Tools/img/crop_alpha.py Surse/Vale/vale_impunsatura_sabie_mare.png Assets/Art/Lovituri/Vale_Impunsatura.png --height 2048 --margin 0 --threshold 30
+python Tools/img/crop_alpha.py Surse/Vale/vale_lovit_mare.png Assets/Art/Lovituri/Vale_Lovit.png --height 2048 --margin 0 --threshold 30
+```
