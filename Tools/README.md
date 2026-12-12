@@ -1,6 +1,6 @@
 # Tools
 
-Unelte pentru personajele animate din oase (2D Animation, PSD Importer). Stau în afara `Assets/`, deci Unity nu le compilează în joc.
+Unelte pentru personajele animate din oase (2D Animation, PSD Importer) și pentru fundalurile în mișcare. Stau în afara `Assets/`, deci Unity nu le compilează în joc.
 
 ## rig/: de la un desen la un PSB cu bucăți (Python)
 
@@ -42,6 +42,14 @@ Numele punctelor vin din `labels` din specificații. Punctele care nu țin de oa
 
 Scrie și un `.json` cu pivotul.
 
+## fundal/: straturi de fundal care se repetă (Python)
+
+`tile_h.py in.png out.png` face un strat să se repete fără cusătură pe orizontală.
+- Suprapune capetele imaginii și le îmbină pe drumul unde diferă cel mai puțin, cu margini line. La un strat transparent, tăietura trece mai ales prin golurile dintre copaci.
+- `--search 0.8` folosește doar partea din imagine (cel puțin 80% din lățime) ale cărei capete se potrivesc cel mai bine. Lasă afară, de exemplu, un tufiș tăiat de marginea imaginii.
+- `--feather` lat, de exemplu 120, dă o îmbinare foarte lină, bună la straturile îndepărtate, în ceață.
+- `--flatten` scoate o diferență de lumină de la stânga la dreapta, de exemplu un cer mai luminos într-o parte. `--cols` și `--crop` taie coloane sau rânduri înainte, iar `--check` scrie stratul de două ori, alăturat, ca să vezi îmbinarea.
+
 ## unity/: în Editorul deschis
 
 Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Clasă.Metodă> --args '[...]'`:
@@ -67,6 +75,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Controller`: Animator-ul cu stările „Stat” și „Mers”. Între desene diferite trecerea e instantanee.
   - `States`: un Animator dintr-un fișier text, cu parametri, stări și treceri cu condiții, toate cu aceeași durată (`fade`). Formatul e deasupra metodei.
   - `Render`: cadre PNG ale unei animații, în edit mode, pe fundal magenta.
+- `FundalBuilder.cs`
+  - `Build`: o scenă văzută din lateral, dintr-un fișier text: camera, straturile de fundal (fiecare cu `Paralaxa`, repetat fără capăt) și, opțional, un grup de personaje care merg spre dreapta, cu camera după ei. Formatul e la începutul fișierului.
   - `CapturePlay`: cadre PNG din Play.
 
 Exemplele din capul fișierelor sunt pentru Git Bash. În Windows PowerShell 5.1, ghilimelele din `--args` se scriu `\"`.

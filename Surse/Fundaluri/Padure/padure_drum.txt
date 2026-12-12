@@ -1,0 +1,18 @@
+# Drumul prin pădure, văzut din lateral (grupul care merge, ca în Darkest Dungeon), la 1920×1080.
+# Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Padure/padure_drum.txt"]'
+scene=Assets/Scenes/Test_PadureDrum.unity
+# 1080 px = 25.2 unități, deci 42.9 px pe unitate: Vale (6.3-6.5 unități) are ~275 px, iar 6 personaje la 6.5 unități
+# unul de altul (280 px) încap în ~1550 px din 1920.
+camera_size=12.6
+# tălpile (y = 0) la ~190 px de marginea de jos a ecranului
+camera_y=8.2
+# layer=nume|imagine|PPU|y-ul marginii de jos|paralaxă (1 = cu camera, 0 = solul, sub 0 = în față)|ordinea de desenare
+layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50
+layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40
+layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30
+# drumul: banda de pământ are ~170 px pe ecran, iar tălpile stau pe mijlocul ei
+layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum.png|60|-4.47|0|-20
+# prim-planul stă doar sub drum (cel mai înalt tufiș, 263 px din imagine, are ~130 px pe ecran), deci nu acoperă personajele
+layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
+# group=prefab|câți|distanța dintre ei|viteza|cât merg (s)|cât pornește fiecare după cel din fața lui (s)
+group=Assets/Art/Personaje/Vale/Vale.prefab|6|6.5|1.878|10|0.15

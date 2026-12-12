@@ -70,6 +70,21 @@ Decis de autor:
 - Într-un colț, sus, se văd în continuare **timpul care curge și indicatorul care merge pe hartă**, ca o hartă mică (decis de autor).
 - Și aici **personajele vorbesc între ele** (decis de autor).
 - Propus de Claude: fundalul are 2–3 straturi care curg cu viteze diferite, ca să pară adânc. Câteva fundaluri refolosite: drumul mare, pădurea, trecătoarea, malul râului, noaptea.
+- **Decis de autor:** fundalul are cinci straturi:
+  - cerul;
+  - departele (dealuri, copaci estompați);
+  - mijlocul;
+  - solul, cu drumul pe care merg personajele;
+  - un prim-plan rar (tufișuri, trunchiuri), care nu acoperă personajele.
+
+  Fiecare strat se repetă fără cusătură pe orizontală și curge cu altă viteză. E mereu toamnă, niciodată iarnă. Pe drum încap lejer 6 personaje cât Vale, unul după altul, ca grupul din DD.
+- **Făcut: pădurea** (12 decembrie 2026; autorul i-a lăsat lui Claude mână liberă, dar n-a văzut-o încă). Scena de test e `Test_PadureDrum`: șase Vale merg prin pădure, cu camera după ei, apoi se opresc în Odihnă. Sursele și rețeta sunt în `Surse/Fundaluri/Padure/README.md`.
+  - **Ales de Claude: straturile.** Le-am generat cu Seedream 5.5 (Higgsfield), în format lat 21:9, la 2k, câte un strat pe imagine, cu fundal transparent la cele de peste cer. Le-am dat ca referință aceleași cinci imagini de pădure din Actul 1: zona pădurii, harta de luptă, urmele, locul de campare și drumul prin pădure. Seedream ieșise cel mai bine la primul test, iar un strat pe imagine îi dă fiecăruia fundalul lui transparent. Am cheltuit 7,5 credite, cu toate cinci reușite din prima.
+  - **Ales de Claude: repetarea.** Straturile se repetă cu o unealtă nouă, `Tools/fundal/tile_h.py`. Ea îmbină capetele imaginii pe drumul unde diferă cel mai puțin și poate alege porțiunea din imagine cu capetele cele mai potrivite. N-am cerut modelului imagini care se repetă, pentru că nu le face sigur.
+  - **Ales de Claude: mărimea, la 1920×1080.**
+    - Vale are ~275 px, cam un sfert din înălțimea ecranului, iar între doi vecini sunt 280 px. Cei șase ocupă ~1550 px din 1920 și rămâne loc pe margini; la DD eroii sunt mai mari, dar sunt doar patru.
+    - Banda de pământ a drumului are ~170 px, iar tălpile stau la ~190 px de marginea de jos. Dedesubt rămâne loc pentru prim-plan, care e jos, cel mult ~130 px, deci nu ajunge la personaje.
+  - **Ales de Claude: vitezele** (1 = merge cu camera, 0 = merge cu drumul): cer 0.97, departe 0.85, mijloc 0.55, drum 0, prim-plan −0.45. Scriptul `Paralaxa` acceptă acum și valori sub 0, pentru prim-plan, și repetă stratul fără capăt.
 
 ## Evenimentele de pe drum
 
