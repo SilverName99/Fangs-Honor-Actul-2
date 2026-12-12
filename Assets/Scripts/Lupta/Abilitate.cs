@@ -71,6 +71,9 @@ namespace FangsHonor.Lupta
         [Tooltip("De câte ori mai tare lovește dacă cel care o folosește a fost lovit în runda asta (contraatacul).")]
         public float dacaLovit = 1f;
 
+        [Tooltip("Lasă în lovitură urma de lumină a sabiei (nu la lovitura cu scutul, de exemplu).")]
+        public bool cuUrma = true;
+
         [Tooltip("Pentru una încă neînvățată: unde sau cum se învață.")]
         [TextArea] public string seInvata;
 

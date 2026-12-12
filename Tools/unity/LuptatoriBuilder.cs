@@ -6,7 +6,7 @@
 // Spec lines (# starts a comment; fields apart by |):
 //   abilitate=<asset>|<name>|<icon png>|<strike png or ->|<from places>|<on places>|<target: inamic, aliat or sine>|
 //             <all at once 0/1>|<damage share>|<precision>|<critical>|<effect>|<rounds>|<strength>|<provisional 0/1>|
-//             <description>|<where it is learned>[|<damage times this if the user was struck this round>]
+//             <description>|<where it is learned>[|<damage times this if the user was struck this round>[|<sword trail 0/1>]]
 //       places as the 2x3 grid, front to back: "<high line>/<low line>", e.g. 110/110 = front and middle, both lines
 //       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
@@ -59,6 +59,7 @@ public static class LuptatoriBuilder
             a.descriere = f[15];
             a.seInvata = f[16];
             a.dacaLovit = f.Length > 17 && f[17].Length > 0 ? float.Parse(f[17], CI) : 1f;
+            a.cuUrma = !(f.Length > 18 && f[18] == "0");
             EditorUtility.SetDirty(a);
             n++;
         }

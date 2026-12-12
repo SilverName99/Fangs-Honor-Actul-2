@@ -246,6 +246,12 @@ public static class FundalBuilder
                 ui.asezare = a;
                 ui.tema = AssetDatabase.LoadAssetAtPath<FangsHonor.Interfata.TemaInterfata>(f[14]) ?? throw new Exception("no interface theme " + f[14] + " (InterfataBuilder)");
                 ui.obiecte = AssetDatabase.LoadAssetAtPath<FangsHonor.Lupta.ObiecteGrup>(f[15]) ?? throw new Exception("no group items " + f[15] + " (LuptatoriBuilder)");
+                var lov = a.GetComponent<FangsHonor.Lupta.Lovitura>();
+                if (lov != null)
+                {
+                    lov.tema = ui.tema;
+                    lov.estompare = BlurMaterial();
+                }
                 var runde = a.gameObject.AddComponent<FangsHonor.Lupta.LuptaPeRunde>();
                 runde.asezare = a;
                 runde.ui = ui;
@@ -646,6 +652,19 @@ public static class FundalBuilder
         mat = new Material(shader) { name = "CeataSilueta" };
         Directory.CreateDirectory(Path.GetDirectoryName(VeilPath));
         AssetDatabase.CreateAsset(mat, VeilPath);
+        return mat;
+    }
+
+    const string BlurPath = "Assets/Art/Efecte/EstompareFundal.mat";
+
+    /// <summary>The material that blurs and darkens the fight behind a strike (shader FangsHonor/EstompareFundal), made if missing.</summary>
+    static Material BlurMaterial()
+    {
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(BlurPath);
+        if (mat != null) return mat;
+        var shader = Shader.Find("FangsHonor/EstompareFundal") ?? throw new Exception("no shader FangsHonor/EstompareFundal (Assets/Shaders)");
+        mat = new Material(shader) { name = "EstompareFundal" };
+        AssetDatabase.CreateAsset(mat, BlurPath);
         return mat;
     }
 
