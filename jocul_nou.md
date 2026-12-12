@@ -86,6 +86,10 @@ Decis de autor:
     - Banda de pământ a drumului are ~170 px, iar tălpile stau la ~190 px de marginea de jos. Dedesubt rămâne loc pentru prim-plan, care e jos, cel mult ~130 px, deci nu ajunge la personaje.
   - **Ales de Claude: vitezele** (1 = merge cu camera, 0 = merge cu drumul): cer 0.97, departe 0.85, mijloc 0.55, drum 0, prim-plan −0.45. Scriptul `Paralaxa` acceptă acum și valori sub 0, pentru prim-plan, și repetă stratul fără capăt.
 
+- **Grupul pe drum** (cerut de autor, după test): cei 6 strânși ca un grup în stânga-mijlocului ecranului, în două rânduri de câte 3, nu în șir pe toată lățimea; mersul cu 20% mai rapid.
+- **Dimineața, seara și noaptea pe drum** (decis de autor): din filtre, nu din imagini noi. **Propus de Claude**: din luminile 2D din Unity (lumina generală, colorată și mai slabă după oră), iar noaptea și torțe care luminează în jurul celor care le poartă; cel mult un cer de noapte generat separat.
+- **Drumul noaptea** (idee a autorului, de hotărât): o opțiune să continui drumul noaptea, care cere torțe, obosește mai tare, crește șansa unei ambuscade și altele de felul ăsta.
+
 ## Evenimentele de pe drum
 
 - Pe drum se întâmplă evenimente, de exemplu **o haită de lupi** atacă grupul în pădure (decis de autor).
