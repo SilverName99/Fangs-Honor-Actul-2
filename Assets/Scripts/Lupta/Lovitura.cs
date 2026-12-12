@@ -82,6 +82,28 @@ namespace FangsHonor.Lupta
             else Joaca(a.inamiciPusi[0], a.aliatiPusi[0]);
         }
 
+        /// <summary>
+        /// Shows an ability used in the fight: the strike of the user on the first one reached, then over each one what
+        /// it did (the damage, "Crit!", "Ratat", or the ability's name on an ally). Ends when all of it is over.
+        /// </summary>
+        public IEnumerator Joaca(InLupta atacator, Abilitate a, System.Collections.Generic.List<LuptaPeRunde.Rezultat> rez)
+        {
+            var ui = FindAnyObjectByType<FangsHonor.Interfata.InterfataLupta>();
+            if (a.Loveste && rez.Count > 0)
+            {
+                Joaca(atacator, rez[0].tinta);
+                while (Ruleaza) yield return null;
+            }
+            foreach (var r in rez)
+            {
+                if (ui == null) break;
+                if (!a.Loveste) ui.Numar(r.tinta, a.nume, new Color(1f, 0.85f, 0.4f), 28f);
+                else if (r.ratat) ui.Numar(r.tinta, "Ratat", new Color(0.9f, 0.88f, 0.8f), 30f);
+                else ui.Numar(r.tinta, (r.critic ? "Crit! " : "") + r.dauna, r.critic ? new Color(1f, 0.6f, 0.15f) : new Color(0.95f, 0.2f, 0.12f), r.critic ? 44f : 38f);
+            }
+            yield return new WaitForSeconds(0.5f);
+        }
+
         /// <summary>Shows the strike of <paramref name="atacator"/> on <paramref name="tinta"/> (nothing if one is already on).</summary>
         public void Joaca(InLupta atacator, InLupta tinta)
         {

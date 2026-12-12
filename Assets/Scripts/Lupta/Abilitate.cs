@@ -68,6 +68,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Cât de tare e efectul (viață pe tură, armură, procente; după efect).")]
         public int efectTarie;
 
+        [Tooltip("De câte ori mai tare lovește dacă cel care o folosește a fost lovit în runda asta (contraatacul).")]
+        public float dacaLovit = 1f;
+
         [Tooltip("Pentru una încă neînvățată: unde sau cum se învață.")]
         [TextArea] public string seInvata;
 

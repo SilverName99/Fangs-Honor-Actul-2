@@ -246,7 +246,11 @@ public static class FundalBuilder
                 ui.asezare = a;
                 ui.tema = AssetDatabase.LoadAssetAtPath<FangsHonor.Interfata.TemaInterfata>(f[14]) ?? throw new Exception("no interface theme " + f[14] + " (InterfataBuilder)");
                 ui.obiecte = AssetDatabase.LoadAssetAtPath<FangsHonor.Lupta.ObiecteGrup>(f[15]) ?? throw new Exception("no group items " + f[15] + " (LuptatoriBuilder)");
-                log.Append($"sheets {a.fisaAliat.name} and {a.fisaInamic.name}, fight interface; ");
+                var runde = a.gameObject.AddComponent<FangsHonor.Lupta.LuptaPeRunde>();
+                runde.asezare = a;
+                runde.ui = ui;
+                runde.lovitura = a.GetComponent<FangsHonor.Lupta.Lovitura>();
+                log.Append($"sheets {a.fisaAliat.name} and {a.fisaInamic.name}, fight interface, rounds; ");
             }
         }
 

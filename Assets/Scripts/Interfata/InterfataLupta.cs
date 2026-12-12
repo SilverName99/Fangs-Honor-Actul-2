@@ -438,6 +438,36 @@ namespace FangsHonor.Interfata
             m_BannerApasat = apasat;
         }
 
+        /// <summary>A number or a word rising over a fighter and fading (damage from bleeding, health given back, "Amețit").</summary>
+        public void Numar(InLupta l, string text, Color culoare, float marime = 36f)
+        {
+            if (m_Gata && l != null) StartCoroutine(NumarCo(l, text, culoare, marime));
+        }
+
+        System.Collections.IEnumerator NumarCo(InLupta l, string text, Color culoare, float marime)
+        {
+            var cam = Camera.main;
+            if (cam == null) yield break;
+            var t = Ui.Text("Numar", m_Canvas, text, marime, culoare, TextAlignmentOptions.Center, tema.font);
+            t.fontStyle = FontStyles.Bold;
+            t.outlineWidth = 0.22f;
+            t.outlineColor = new Color32(20, 8, 4, 255);
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            var rt = t.rectTransform;
+            var b = l.Margini();
+            var ecran = cam.WorldToScreenPoint(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f, 0f));
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, ecran, null, out var local);
+            Ui.Pune(rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, 60f), local);
+            for (float s = 0f; s < 1.3f; s += Time.deltaTime)
+            {
+                rt.anchoredPosition = local + new Vector2(0f, 70f * Mathf.Sqrt(s / 1.3f));
+                t.alpha = Mathf.Clamp01((1.3f - s) / 0.45f);
+                rt.localScale = Vector3.one * (1f + 0.25f * Mathf.Exp(-s * 10f));
+                yield return null;
+            }
+            Destroy(t.gameObject);
+        }
+
         /// <summary>Everything shown again from the fighters as they are now.</summary>
         public void Actualizeaza()
         {
