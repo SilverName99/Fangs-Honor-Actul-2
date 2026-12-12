@@ -157,6 +157,8 @@ Decis de autor:
   - jos, panoul: în stânga cel la rând (fața, numele, viața, câteva cifre, arma și setul purtat), abilitățile cu iconițe, plus Apărare, Schimbă locul, Fugi; la mouse peste o abilitate, ce face și o mini-grilă de 2×3 cu locurile de unde se folosește și pe care le lovește; în dreapta, obiectele de luptă ale grupului (decis de autor);
   - la mouse peste un inamic: numele, viața și ce face;
   - grafica în stilul interfeței din Actul 1, simplă, nu încărcată.
+  - **Așezarea aleasă de autor** (din 3 schițe, 12 decembrie 2026): sus-stânga, rândul rundei (fețe, cel la rând mare, cei care au jucat stinși la capăt); viața nu stă pe scenă, ci pe fețele din colțurile de jos, așezate ca în luptă (grila noastră în stânga, a lor în dreapta), cu un inel roșu pentru viață și gri pentru armură; sus la mijloc, ceasul cu runda și cristalul; sus-dreapta, vremea; luptătorii urcă pe ecran; jos, panoul: cel la rând, cele 4 abilități cu Apărare, Schimbă locul, Fugi, iar în dreapta obiectele grupului; explicația abilității și detaliile inamicului apar la mouse.
+  - **Ceasul** (decis de autor): fără limbi și fără cifre. O fereastră în formă de semicerc, în care trec lin, una după alta, ziua (cerul albastru, soarele) și noaptea (cerul închis, luna, stele), ca la cadranele vechi zi/noapte. Același ceas poate sta și pe drum.
 
 ## Echipamentul care se vede
 
