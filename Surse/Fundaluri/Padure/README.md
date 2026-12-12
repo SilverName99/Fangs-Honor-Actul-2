@@ -29,12 +29,12 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 ## Ce iese în Unity
 
 - `Assets/Art/Fundaluri/Padure/Padure_Cer.png`, `_Departe`, `_Mijloc`, `_Drum`, `_PrimPlan`: straturile, făcute să se repete fără cusătură (`Tools/fundal/tile_h.py`);
-- scena `Assets/Scenes/Test_PadureDrum.unity`, făcută din `padure_drum.txt`: cele cinci straturi, fiecare cu `Paralaxa` și repetat fără capăt, plus șase Vale care merg împreună spre dreapta, în două rânduri de câte trei, cu camera după ei. După 20 s se opresc în Odihnă. În Play: Space = se opresc sau pornesc din nou, L = intră în luptă (încă o dată: ies).
+- scena `Assets/Scenes/Test_PadureDrum.unity`, făcută din `padure_drum.txt`: cele cinci straturi, fiecare cu `Paralaxa` și repetat fără capăt, plus șase Vale care merg împreună spre dreapta, așezați puțin la întâmplare, cu camera după ei. După 20 s se opresc în Odihnă. În Play: Space = se opresc sau pornesc din nou, L = intră în luptă (încă o dată: ies).
 
 **Mărimile, la 1920×1080:**
 - Vale are ~275 px înălțime;
-- grupul (decis de autor): două rânduri de câte trei, cu cel din spate cu 43 px mai sus pe drum, așezat printre cei din față și desenat în spatele lor. Pe un rând sunt 154 px de la unul la altul, deci fiecare din spate intră puțin peste vecinii lui. Tot grupul are ~520 px, cu mijlocul la 38% din lățimea ecranului, iar camera îl ține acolo;
-- banda de pământ a drumului are ~170 px, iar cele două rânduri stau pe mijlocul ei, la ~170 și ~210 px de marginea de jos;
+- grupul (cerut de autor): așezat puțin la întâmplare, nu pe rânduri. Vale merg unul după altul la ~125 px (cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului, pe ~77 px; cei mai din spate sunt mai sus și desenați în spatele celorlalți. Așezarea e sămânța 2 din `padure_drum.txt`, aleasă dintre șase. Tot grupul are ~760 px, cu mijlocul la 38% din lățimea ecranului, iar camera îl ține acolo;
+- banda de pământ a drumului are ~170 px, iar tălpile stau pe mijlocul ei, între ~150 și ~230 px de marginea de jos;
 - prim-planul stă doar sub drum: cel mai înalt tufiș are ~130 px și nu ajunge la tălpi.
 
 **Viteze** (`Paralaxa`, 1 = cu camera, 0 = cu drumul): cer 0.97, departe 0.85, mijloc 0.55, drum 0, prim-plan −0.45.

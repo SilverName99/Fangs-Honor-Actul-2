@@ -79,7 +79,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Render`: cadre PNG ale unei animații, în edit mode, pe fundal magenta.
 - `FundalBuilder.cs`
   - `Build`: o scenă văzută din lateral, dintr-un fișier text: camera, straturile de fundal (fiecare cu `Paralaxa`, repetat fără capăt) și, opțional, un grup de personaje care merg împreună spre dreapta, cu camera după ei. Formatul e la începutul fișierului.
-    - Grupul stă pe rânduri: cel din față e cel mai jos pe drum și desenat peste celelalte, iar fiecare rând din spate e puțin mai sus, așezat printre cei din față. Camera ține mijlocul grupului în locul ales de pe ecran.
+    - Grupul e așezat puțin la întâmplare, nu pe rânduri: unul după altul, la distanța aleasă (fiecare cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului. Cei mai din spate sunt mai sus și desenați în spatele celorlalți. Sămânța alege așezarea, mereu aceeași. Camera ține mijlocul grupului în locul ales de pe ecran.
   - `CapturePlay`: cadre PNG din Play.
 
 Exemplele din capul fișierelor sunt pentru Git Bash. În Windows PowerShell 5.1, ghilimelele din `--args` se scriu `\"`.

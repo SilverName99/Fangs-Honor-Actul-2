@@ -8,12 +8,14 @@
 //   layer=<name>|<image>|<pixels per unit>|<y of the image's bottom edge>|<parallax factor>|<sorting order>
 //         far to near; the image repeats side by side (Tools/fundal/tile_h.py). Factor: 1 = with the camera, 0 = the
 //         ground the characters walk on, below 0 = in front of them. Sorting order: below 0 behind the characters.
-//   group=<prefab>|<count>|<per row>|<spacing in a row>|<rows apart>|<speed>|<walk seconds>|<group centre on screen>
-//         a group of characters (with TestMers) walking right together, in rows: the front row lowest on the road and
-//         drawn over the others, each row further back a little higher, set between the ones in front of it (half a
-//         spacing behind). The rows are centred on y = 0. Each copy starts its loops at another point (TestMers.faza,
-//         for an Animator made with cycle_offset, see AnimBuilder.States), so they do not step all at once. The camera
-//         keeps the middle of the group at the given place on the screen (0 = left edge, 0.5 = middle, 1 = right edge).
+//   group=<prefab>|<count>|<spacing>|<depth>|<speed>|<walk seconds>|<group centre on screen>|<seed>
+//         a group of characters (with TestMers) walking right together, set a little at random, not in ranks: one
+//         after another about <spacing> apart (each up to 30% off), each at its own place across the road, within
+//         <depth> around y = 0 (two neighbours never at nearly the same depth). Further back means higher on the road
+//         and drawn behind. The seed picks the arrangement, the same one each time. Each copy starts its loops at
+//         another point (TestMers.faza, for an Animator made with cycle_offset, see AnimBuilder.States), so they do
+//         not step all at once. The camera keeps the middle of the group at the given place on the screen (0 = left
+//         edge, 0.5 = middle, 1 = right edge).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -117,39 +119,48 @@ public static class FundalBuilder
         {
             var f = groups[0].Split('|').Select(x => x.Trim()).ToArray();
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(f[0]) ?? throw new Exception("no prefab " + f[0]);
-            int count = int.Parse(f[1], CI), perRow = int.Parse(f[2], CI), rows = (count + perRow - 1) / perRow;
-            float spacing = float.Parse(f[3], CI), depth = float.Parse(f[4], CI), speed = float.Parse(f[5], CI),
-                  walk = float.Parse(f[6], CI), onScreen = float.Parse(f[7], CI);
-            var grup = new GameObject("Grup").transform;
-            Transform first = null;
-            float left = 0;
+            int count = int.Parse(f[1], CI), seed = int.Parse(f[7], CI);
+            float spacing = float.Parse(f[2], CI), depth = float.Parse(f[3], CI), speed = float.Parse(f[4], CI),
+                  walk = float.Parse(f[5], CI), onScreen = float.Parse(f[6], CI);
+            var rnd = new System.Random(seed);
+            float Rand(float a, float b) => a + (float)rnd.NextDouble() * (b - a);
+            var at = new List<Vector2>();
             for (int i = 0; i < count; i++)
             {
-                int row = i / perRow, j = i % perRow;   // row 0 is the front one; j = 0 leads its row
+                float x = -i * spacing + Rand(-0.3f, 0.3f) * spacing, y = Rand(-depth / 2f, depth / 2f);
+                for (int k = 0; k < 100 && i > 0 && Mathf.Abs(y - at[i - 1].y) < depth * 0.3f; k++) y = Rand(-depth / 2f, depth / 2f);
+                at.Add(new Vector2(x, y));
+            }
+            var byDepth = Enumerable.Range(0, count).OrderByDescending(i => at[i].y).ToList();   // the furthest back first
+            var grup = new GameObject("Grup").transform;
+            Transform first = null;
+            var where = new StringBuilder();
+            for (int i = 0; i < count; i++)
+            {
                 var c = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
                 c.name = $"{prefab.name} {i + 1}";
                 c.transform.SetParent(grup, false);
-                float x = -j * spacing - row * spacing / 2f, y = (row - (rows - 1) / 2f) * depth;
-                c.transform.position = new Vector3(x, y, 0);
-                left = Mathf.Min(left, x);
+                c.transform.position = new Vector3(at[i].x, at[i].y, 0);
                 var sg = c.GetComponent<UnityEngine.Rendering.SortingGroup>();
                 if (!sg) sg = c.AddComponent<UnityEngine.Rendering.SortingGroup>();
-                sg.sortingOrder = (rows - 1 - row) * 10 + (perRow - 1 - j);   // front rows over back ones, leaders over followers
+                sg.sortingOrder = byDepth.IndexOf(i);   // further back on the road, drawn behind
                 var t = c.AddComponent<TestMers>();
                 t.viteza = speed;
                 t.pauzaInainte = 1f;
                 t.durataMers = walk;
                 t.faza = i * 0.618034f % 1f;   // golden ratio steps: no two close to each other
                 if (i == 0) first = c.transform;
+                where.Append($"({at[i].x:0.0}, {at[i].y:0.00}) ");
             }
-            float camX = left / 2f + (0.5f - onScreen) * screenW;   // camera x that puts the group's middle there
+            float middle = (at.Max(p => p.x) + at.Min(p => p.x)) / 2f;
+            float camX = middle + (0.5f - onScreen) * screenW;   // camera x that puts the group's middle there
             var follow = camGo.AddComponent<CameraUrmarire>();
             follow.tinta = first;
-            follow.decalaj = new Vector2(camX, 0);
+            follow.decalaj = new Vector2(camX - at[0].x, 0);
             camGo.transform.position = new Vector3(camX, camY, -10);
             foreach (var p in root.GetComponentsInChildren<Paralaxa>()) p.transform.position = new Vector3(camGo.transform.position.x, p.transform.position.y, 0);
-            log.Append($"group: {count} x {prefab.name} in {rows} rows, {spacing} units apart, rows {depth} apart, {speed} units/s for {walk}s, " +
-                       $"middle at {onScreen:0.00} of the screen; ");
+            log.Append($"group: {count} x {prefab.name} at {where}(seed {seed}), {at.Max(p => p.x) - at.Min(p => p.x):0.0} units from first to last, " +
+                       $"{speed} units/s for {walk}s, middle at {onScreen:0.00} of the screen; ");
         }
 
         EditorSceneManager.SaveScene(scene, scenePath);

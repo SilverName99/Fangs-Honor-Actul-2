@@ -14,9 +14,10 @@ layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30
 layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum.png|60|-4.47|0|-20
 # prim-planul stă doar sub drum (cel mai înalt tufiș, 263 px din imagine, are ~130 px pe ecran), deci nu acoperă personajele
 layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
-# group=prefab|câți|câți pe rând|distanța dintre doi de pe un rând|cât de sus e rândul din spate|viteza|cât merg (s)|unde e mijlocul grupului pe ecran (0 = stânga, 1 = dreapta)
-# Grupul strâns, ca în DD (decis de autor): două rânduri de câte 3; cel din spate cu 43 px mai sus pe drum, așezat printre cei din față
-# și desenat în spatele lor. 6 e maximul de personaje din grup. Pe rând sunt 3.6 unități (154 px) de la unul la altul, așa că
-# fiecare din spate intră puțin peste vecinii lui din față. Tot grupul are ~520 px, cu mijlocul la 38% din lățimea ecranului.
+# group=prefab|câți|distanța medie dintre doi|cât de adânc e drumul pe care stau|viteza|cât merg (s)|unde e mijlocul grupului pe ecran (0 = stânga, 1 = dreapta)|sămânța așezării
+# Grupul pe drum (cerut de autor): cei 6 ca un grup în stânga-mijlocului ecranului, așezați puțin la întâmplare, nu soldățește,
+# mai distanțați, unii mai în spate pe drum, nu pe rânduri. 6 e maximul de personaje din grup. Unul după altul la ~2.9 unități
+# (~125 px, fiecare cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului, pe 1.8 unități (~77 px);
+# cei mai din spate sunt mai sus și desenați în spatele celorlalți. Sămânța alege așezarea (mereu aceeași).
 # Viteza e cea din _teste/vale_mers/viteza.txt (tălpile nu alunecă); merg 20 s, apoi se opresc în Odihnă.
-group=Assets/Art/Personaje/Vale/Vale.prefab|6|3|3.6|1.0|2.254|20|0.38
+group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|20|0.38|2
