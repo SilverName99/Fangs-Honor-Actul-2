@@ -119,7 +119,9 @@ Decis de autor:
 
 - **Ca în DD** (decis de autor): când un personaj folosește o lovitură, apar mari pe ecran **o imagine cu el** și **una cu cel lovit**, cu puțină mișcare. Sunt imagini, nu animații.
 - **Animații doar pentru mers** (pe drum) **și pentru așteptarea din luptă** (idle) (decis de autor).
-- **Așezarea în luptă** (decis de autor): cel mult **6 contra 6** (la DD sunt 4 contra 4; 9 ar lungi prea mult luptele). Fiecare tabără are **2 linii, una sus și una jos, cu câte 3 locuri: în față, la mijloc și în spate** (nu cele 3 linii cu față și spate din Actul 1). De hotărât: din ce loc poate lovi fiecare atac (de exemplu, de aproape doar din față).
+- **Așezarea în luptă** (decis de autor): cel mult **6 contra 6** (la DD sunt 4 contra 4; 9 ar lungi prea mult luptele). Fiecare tabără are **2 linii, una sus și una jos, cu câte 3 locuri: în față, la mijloc și în spate** (nu cele 3 linii cu față și spate din Actul 1). **Unele abilități se pot folosi doar din anumite locuri** (decis de autor); care anume, de hotărât la fiecare abilitate.
+- **Inamicii au doar statul în luptă**, fără mers (decis de autor): apar direct în luptă.
+- **Panoul de test (F2)**, ca în Actul 1 (cerut de autor): pornește o luptă de test, cu câți contra câți, momentul zilei și altele, ca testarea să fie ușoară.
 - **Surprinderea** (decis de autor, asemănător cu DD): dacă grupul e surprins de o luptă, nu-și poate aranja personajele la început; dacă nu e surprins, le aranjează.
 
 ## Echipamentul care se vede
