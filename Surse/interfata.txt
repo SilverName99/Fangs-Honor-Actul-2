@@ -1,0 +1,87 @@
+# Imaginile interfeței și tema ei (FangsHonor.Interfata.TemaInterfata).
+# Imaginile se pun în Assets/Art/Interfata cu: python Tools/img/pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>"
+# (piese din interfața Actului 1, fețe tăiate din portretele lui și imaginile generate pentru Actul 2; vezi Surse/Interfata/README.md).
+# Construit cu: unity command script run --file Tools/unity/InterfataBuilder.cs --entry InterfataBuilder.Build --args '["Surse/interfata.txt"]'
+
+# cum se importă fiecare folder: import=<folder>|<mărimea maximă>
+import=Assets/Art/Interfata/Panou|2048
+import=Assets/Art/Interfata/Scena|1024
+import=Assets/Art/Interfata/Grupul|2048
+import=Assets/Art/Interfata/Iconite|512
+import=Assets/Art/Interfata/Iteme|512
+import=Assets/Art/Interfata/Vreme|512
+import=Assets/Art/Interfata/Stari|256
+import=Assets/Art/Interfata/Fete|1024
+import=Assets/Art/Interfata/Ceas|1024
+import=Assets/Art/Interfata/Efecte|2048
+
+# marginile care nu se întind (9-slice), în pixeli: stânga, jos, dreapta, sus
+border=Assets/Art/Interfata/Panou/Panou.png|90,70,90,70
+border=Assets/Art/Interfata/Panou/Explicatie.png|70,70,70,70
+border=Assets/Art/Interfata/Panou/Placuta.png|60,40,60,40
+border=Assets/Art/Interfata/Panou/Nume.png|70,30,70,30
+border=Assets/Art/Interfata/Panou/Eticheta.png|60,40,60,40
+border=Assets/Art/Interfata/Panou/BaraRama.png|40,20,40,20
+
+tema=Assets/Art/Interfata/Tema.asset
+
+# panoul și ramele (din Actul 1)
+panou=Assets/Art/Interfata/Panou/Panou.png
+rama=Assets/Art/Interfata/Panou/Rama.png
+ramaInamic=Assets/Art/Interfata/Panou/RamaInamic.png
+buton=Assets/Art/Interfata/Panou/Buton.png
+butonHover=Assets/Art/Interfata/Panou/ButonHover.png
+eticheta=Assets/Art/Interfata/Panou/Eticheta.png
+explicatie=Assets/Art/Interfata/Panou/Explicatie.png
+baraViata=Assets/Art/Interfata/Panou/BaraViata.png
+baraRama=Assets/Art/Interfata/Panou/BaraRama.png
+placuta=Assets/Art/Interfata/Panou/Placuta.png
+nume=Assets/Art/Interfata/Panou/Nume.png
+ornament=Assets/Art/Interfata/Panou/Ornament.png
+slot=Assets/Art/Interfata/Panou/Slot.png
+slotHover=Assets/Art/Interfata/Panou/SlotHover.png
+# generată, ca rama din Actul 1, dar rotundă
+medalion=Assets/Art/Interfata/Panou/Medalion.png
+
+# pe scenă (din Actul 1)
+inel=Assets/Art/Interfata/Scena/Inel.png
+inelTinta=Assets/Art/Interfata/Scena/InelTinta.png
+
+# panoul grupului: cartea din Actul 1
+cartea=Assets/Art/Interfata/Grupul/Cartea.png
+paginaStanga=Assets/Art/Interfata/Grupul/Stanga.png
+paginaDreapta=Assets/Art/Interfata/Grupul/Dreapta.png
+
+# iconițe (din Actul 1, plus lacătul și cristalul generate)
+aparare=Assets/Art/Interfata/Iconite/Aparare.png
+schimba=Assets/Art/Interfata/Iconite/Schimba.png
+fugi=Assets/Art/Interfata/Iconite/Fugi.png
+obiect=Assets/Art/Interfata/Iconite/Obiect.png
+set=Assets/Art/Interfata/Iconite/Set.png
+lacat=Assets/Art/Interfata/Iconite/Lacat.png
+cristal=Assets/Art/Interfata/Iconite/Cristal.png
+
+# vremea (generate)
+vremeSenin=Assets/Art/Interfata/Vreme/Senin.png
+vremeCeata=Assets/Art/Interfata/Vreme/Ceata.png
+vremePloaie=Assets/Art/Interfata/Vreme/Ploaie.png
+vremeTorentiala=Assets/Art/Interfata/Vreme/Torentiala.png
+
+# stările (sângerarea și amețeala generate; garda, semnul și încurajarea refolosesc iconițele abilităților)
+stareSangerare=Assets/Art/Interfata/Stari/Sangerare.png
+stareAmetit=Assets/Art/Interfata/Stari/Ametit.png
+stareGarda=Assets/Art/Interfata/Iconite/Aparare.png
+stareMarcat=Assets/Art/Interfata/Iconite/OchiulDragonului.png
+stareIncurajat=Assets/Art/Interfata/Iconite/Strigat.png
+
+# ceasul (generat): discul zi/noapte, rama și golul ei; orizontul și raza le scrie pregateste_interfata.py
+ceasDisc=Assets/Art/Interfata/Ceas/Disc.png
+ceasRama=Assets/Art/Interfata/Ceas/Rama.png
+ceasFereastra=Assets/Art/Interfata/Ceas/Fereastra.png
+ceasOrizont=0.4961,0.1341
+ceasRaza=0.4154
+
+# lovitura (generate)
+sange=Assets/Art/Interfata/Efecte/Sange.png
+urma=Assets/Art/Interfata/Efecte/Urma.png
+crit=Assets/Art/Interfata/Efecte/Crit.png

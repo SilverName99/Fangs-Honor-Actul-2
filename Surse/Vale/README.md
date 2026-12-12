@@ -143,6 +143,13 @@ Promptul la lovitură (la lovit diferă doar acțiunea):
 
 Acțiunea la împunsătură, cu tăietura ca imagine 1: *Change only his action: he thrusts the sword straight forward to the right, a powerful stab toward an enemy on the right, his sword arm fully extended forward, the blade held level and pointing to the right with the tip toward the right edge of the frame, his body lunging forward into the thrust like in image 2, weight on the front leg, face fierce and focused.*
 
+Loviturile abilităților provizorii (12 decembrie 2026, pentru interfața de luptă; sunt și ilustrațiile din panoul grupului): aceleași referințe, dar cu împunsătura ca imagine 1 (`vale_impunsatura_sabie_mare.png`, ca să rămână fața, hainele și încadrarea), apoi poza de atac din Actul 1, sabia și scutul; promptul începe cu *The same young man as in image 1: …* și continuă cu *Change only his action:*
+
+- `vale_lovitura_scut_mare.png`: *he slams his round wooden shield forward to the right into an enemy, the shield driven forward at shoulder height with his shoulder behind it, his body lunging forward, weight on the front leg, the sword held low and back in his right hand pointing down, face fierce, teeth clenched.*
+- `vale_strigat_mare.png`: *he raises his sword high above his head, the blade pointing straight up to the sky, and shouts a battle cry with his mouth wide open to rally his companions, chest out, the shield held at his side, eyes blazing* (încadrat de la vârful sabiei ridicate).
+- `vale_taietura_larga_mare.png`: *he finishes a wide horizontal sweeping slash toward the right at waist height, his sword arm extended out in front of him to the right, the blade level and pointing forward to the right, in front of his body (never behind him, never over his shoulder), his body twisting into the swing, the shield pulled in close to his chest.*
+- `vale_garda_mare.png`: *he steps forward and raises his round wooden shield high in front of him toward the right, crouching a little behind it to protect a companion behind him, braced for a blow, the sword held ready low at his side, determined face looking over the shield's rim.*
+
 Acțiunea la lovit: *he has just been struck and recoils backward, staggering back to the left, upper body thrown back, the shield raised too late, the sword arm flung down and out, his face twisted in pain, eyes squeezed, mouth open.*
 
 **În joc:** tăiate la alfa, fără margine (ca tăietura să rămână pe chenar), în `Assets/Art/Lovituri/`, apoi fișa `Vale.asset` (`Surse/lovituri.txt`, `Tools/unity/LovituraBuilder.cs`):
@@ -150,4 +157,8 @@ Acțiunea la lovit: *he has just been struck and recoils backward, staggering ba
 ```bash
 python Tools/img/crop_alpha.py Surse/Vale/vale_impunsatura_sabie_mare.png Assets/Art/Lovituri/Vale_Impunsatura.png --height 2048 --margin 0 --threshold 30
 python Tools/img/crop_alpha.py Surse/Vale/vale_lovit_mare.png Assets/Art/Lovituri/Vale_Lovit.png --height 2048 --margin 0 --threshold 30
+python Tools/img/crop_alpha.py Surse/Vale/vale_lovitura_scut_mare.png Assets/Art/Lovituri/Vale_LovituraScut.png --height 2048 --margin 0 --threshold 30
+python Tools/img/crop_alpha.py Surse/Vale/vale_strigat_mare.png Assets/Art/Lovituri/Vale_Strigat.png --height 2048 --margin 0 --threshold 30
+python Tools/img/crop_alpha.py Surse/Vale/vale_taietura_larga_mare.png Assets/Art/Lovituri/Vale_TaieturaLarga.png --height 2048 --margin 0 --threshold 30
+python Tools/img/crop_alpha.py Surse/Vale/vale_garda_mare.png Assets/Art/Lovituri/Vale_Garda.png --height 2048 --margin 0 --threshold 30
 ```

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43c35e34645c31148aab9f0e52b438b0, type: 3}
+  m_Name: Tema
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Interfata.TemaInterfata
+  panou: {fileID: 21300000, guid: cc112b8d29621c941a1779c54299a9ba, type: 3}
+  rama: {fileID: 21300000, guid: 734e699bcf111f446a66c82073cd3f6d, type: 3}
+  ramaInamic: {fileID: 21300000, guid: 1dfb1967ef6616a4da03f3454d3fcefe, type: 3}
+  buton: {fileID: 21300000, guid: 15840a99b774c9e4ea1dd65b30222a84, type: 3}
+  butonHover: {fileID: 21300000, guid: f9807e46e96bf8845b4c4093d72b9aed, type: 3}
+  eticheta: {fileID: 21300000, guid: c16b8ce56f578c74b93b4208bf1c1b27, type: 3}
+  explicatie: {fileID: 21300000, guid: 1b9a2f377243be6429ad56f5bc3371d6, type: 3}
+  baraViata: {fileID: 21300000, guid: ca3c01362879eb248821bc70e131f9a6, type: 3}
+  baraRama: {fileID: 21300000, guid: 2a3d62770e936cb498e883f1f0415762, type: 3}
+  placuta: {fileID: 21300000, guid: f7b5e46cf27e9e845816da867846a3e8, type: 3}
+  nume: {fileID: 21300000, guid: b0e4c2dc0fd476c4582776c921c44a28, type: 3}
+  ornament: {fileID: 21300000, guid: 467f1021b00d95143a328e892b4dc98c, type: 3}
+  slot: {fileID: 21300000, guid: c56489fdbd020f5419c74ef2b0c96256, type: 3}
+  slotHover: {fileID: 21300000, guid: df52cd04c2d6b7f4e89550001b84aece, type: 3}
+  medalion: {fileID: 21300000, guid: ce4dc53a888ab784891e08460281e5ae, type: 3}
+  inel: {fileID: 21300000, guid: 5a8204b6f2412824f92337f4a6a90a45, type: 3}
+  inelTinta: {fileID: 21300000, guid: 22de30bcb283205468b7b8e6546e8030, type: 3}
+  cartea: {fileID: 21300000, guid: 251a44f808ba47644bd2dd26e84299f2, type: 3}
+  paginaStanga: {fileID: 21300000, guid: cda5bd9ed03308046a03cf258aa20257, type: 3}
+  paginaDreapta: {fileID: 21300000, guid: cdd3aff1b0509644cb199d5f8a198e8e, type: 3}
+  aparare: {fileID: 21300000, guid: da62631230fecff4a9850661825334f7, type: 3}
+  schimba: {fileID: 21300000, guid: 43f11bc75f5a6c044aed89ddd65b3204, type: 3}
+  fugi: {fileID: 21300000, guid: d3497b6d1dcca0a4981bbd01b85861a2, type: 3}
+  obiect: {fileID: 21300000, guid: 9252779fb2238564d9787db8560e8e66, type: 3}
+  set: {fileID: 21300000, guid: 3aab9eab291d6664aba3003e905512df, type: 3}
+  lacat: {fileID: 21300000, guid: fd66c88eef28ede4ebcdbdf5a0ece339, type: 3}
+  cristal: {fileID: 21300000, guid: c655e1cfe8634ff47899dd4770a631c1, type: 3}
+  vremeSenin: {fileID: 21300000, guid: 8a105127ef8a9804a88658393ed949b5, type: 3}
+  vremeCeata: {fileID: 21300000, guid: bacde9038994c634aba36ce36df3ff52, type: 3}
+  vremePloaie: {fileID: 21300000, guid: 42ef45fdba2ecb24da2f6e7ebc1624f1, type: 3}
+  vremeTorentiala: {fileID: 21300000, guid: d3bdcf3d346e90440bc8c89b8f3f16cf, type: 3}
+  stareSangerare: {fileID: 21300000, guid: 1958bd41c52f5514990e7db7add5f537, type: 3}
+  stareAmetit: {fileID: 21300000, guid: 80b635ef13fe835408c3e34197119c95, type: 3}
+  stareGarda: {fileID: 21300000, guid: da62631230fecff4a9850661825334f7, type: 3}
+  stareMarcat: {fileID: 21300000, guid: fb4cd8c7d5c05ed4fb19b84ea78b45ad, type: 3}
+  stareIncurajat: {fileID: 21300000, guid: ceb08c5f7eafd394496b768550b1a851, type: 3}
+  ceasDisc: {fileID: 21300000, guid: 61c58f903c0f2de4dbfe7d1fcea91cf7, type: 3}
+  ceasRama: {fileID: 21300000, guid: ccff78bcf5339dc48b89898fd152fd29, type: 3}
+  ceasFereastra: {fileID: 21300000, guid: 2b5c347bbb4af924bb6995252966ca86, type: 3}
+  ceasOrizont: {x: 0.4961, y: 0.1341}
+  ceasRaza: 0.4154
+  sange: {fileID: 21300000, guid: 1cab32909f3cae14fa9ad5570e2533ff, type: 3}
+  urma: {fileID: 21300000, guid: ce749b0fdd9ca7043b72aa08b8c85a53, type: 3}
+  crit: {fileID: 21300000, guid: 7e7205caad8359340b01d5c85a20fac8, type: 3}
+  font: {fileID: 0}
