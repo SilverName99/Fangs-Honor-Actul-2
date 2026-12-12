@@ -6,10 +6,14 @@ using UnityEngine.Rendering.Universal;
 namespace FangsHonor.Lumina
 {
     /// <summary>
-    /// The time of day of a scene, from lights and colours only (no other images): each moment sets the colour and
-    /// strength of the global 2D light, a colour for each background layer, how lit the torches are and how visible
-    /// the stars are. Keys 1-4 (or <see cref="Schimba"/>) go to another moment with a smooth change. S shows or hides
-    /// the stars. A scene loaded with <see cref="Cerut"/> set starts at that moment.
+    /// The time of day and the weather of a scene, from lights, colours and particles only (no other images).
+    /// A moment sets the colour and strength of the global 2D light, a colour for each background layer, how lit the
+    /// torches are and how visible the stars are. The weather goes over the moment: it makes the light greyer and
+    /// weaker, sinks the far layers into fog (sheets of fog in front of them, fog drifting behind the characters and
+    /// along the ground), lets rain fall (with splashes on the road when it pours, and drops sliding down the screen, as
+    /// on a wet lens, bending what is behind them: few and faint in light rain, many and clear in a downpour), dims the
+    /// torches and hides the stars. Both change smoothly. Keys: 1-4 the moment, V the next weather, S the stars on or off. A scene loaded with
+    /// <see cref="Cerut"/> / <see cref="CerutaVreme"/> set (by the test panel) starts with them.
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
     public partial class MomentulZilei : MonoBehaviour
@@ -35,8 +39,32 @@ namespace FangsHonor.Lumina
             [Range(0f, 1f)] public float stele;
         }
 
+        [System.Serializable]
+        public class Vreme
+        {
+            public string nume;
+
+            [Tooltip("Cât din tăria luminii rămâne (1 = toată).")]
+            public float lumina = 1f;
+
+            [Tooltip("Cât de cenușii devin lumina și straturile (0..1).")]
+            [Range(0f, 1f)] public float gri;
+
+            [Tooltip("Cât de deasă e ceața (0..1).")]
+            [Range(0f, 1f)] public float ceata;
+
+            [Tooltip("Cât de tare plouă (0..1; de la jumătate în sus sar și stropi pe drum).")]
+            [Range(0f, 1f)] public float ploaie;
+
+            [Tooltip("Cât din lumina torțelor rămâne (1 = toată).")]
+            [Range(0f, 1f)] public float torte = 1f;
+        }
+
         /// <summary>The moment the next scene starts with (set by the test panel); null: the scene's own.</summary>
         public static int? Cerut;
+
+        /// <summary>The weather the next scene starts with (set by the test panel); null: the scene's own.</summary>
+        public static int? CerutaVreme;
 
         public Light2D luminaGenerala;
 
@@ -57,23 +85,150 @@ namespace FangsHonor.Lumina
         [Tooltip("Momentul de la pornire (0 = primul).")]
         public int laPornire = 1;
 
-        [Tooltip("Cât ține trecerea de la un moment la altul, în secunde.")]
+        [Tooltip("Cât ține trecerea de la un moment (sau o vreme) la alta, în secunde.")]
         public float durata = 2f;
 
-        [Tooltip("Dacă tastele 1-4 și S lucrează.")]
+        [Tooltip("Dacă tastele 1-4, V și S lucrează.")]
         public bool taste = true;
 
-        public int Curent { get; private set; }
+        [Header("Vremea")]
+        public List<Vreme> vremi = new List<Vreme>();
 
-        Moment m_De, m_Spre;
-        float m_T = 1f;
-        float m_Stele;
+        [Tooltip("Vremea de la pornire (0 = prima).")]
+        public int vremeLaPornire;
+
+        [Tooltip("Pânzele de ceață din fața straturilor, de departe în aproape.")]
+        public SpriteRenderer[] panzeCeata = new SpriteRenderer[0];
+
+        [Tooltip("Cât de deasă e fiecare pânză la ceață deplină (0..1).")]
+        public float[] desimePanze = new float[0];
+
+        [Tooltip("Ceața care plutește: în spatele personajelor și la sol, prin fața lor.")]
+        public ParticleSystem[] ceataPlutind = new ParticleSystem[0];
+
+        [Tooltip("Cât de deasă e fiecare la ceață deplină (0..1).")]
+        public float[] desimePlutire = new float[0];
+
+        public ParticleSystem ploaie;
+
+        [Tooltip("Stropii care sar de pe drum când toarnă.")]
+        public ParticleSystem stropi;
+
+        [Tooltip("Câte picături pe secundă la ploaie deplină.")]
+        public float picaturi = 2400f;
+
+        [Tooltip("Câți stropi pe secundă sar de pe drum la ploaie deplină.")]
+        public float stropiPeSecunda = 180f;
+
+        [Tooltip("De la ce înălțime cad picăturile până jos, în unități (pentru cât trăiesc).")]
+        public float cadere = 30f;
+
+        [Tooltip("Bălțile de pe drum: apar când toarnă.")]
+        public SpriteRenderer[] balti = new SpriteRenderer[0];
+
+        [Tooltip("Cercurile picăturilor pe bălți.")]
+        public ParticleSystem[] cercuri = new ParticleSystem[0];
+
+        [Tooltip("Câte cercuri pe secundă pe o baltă, când toarnă.")]
+        public float cercuriPeSecunda = 9f;
+
+        [Tooltip("Picăturile de pe ecran (ca pe o lentilă udă).")]
+        public ParticleSystem picaturiEcran;
+
+        [Tooltip("Câte picături pe ecran pe secundă la ploaie deplină.")]
+        public float picaturiEcranPeSecunda = 6f;
+
+        public int Curent { get; private set; }
+        public int VremeaCurenta { get; private set; }
+
+        Moment m_M, m_MDe, m_MSpre;
+        float m_MT = 1f;
+        Vreme m_V, m_VDe, m_VSpre;
+        float m_VT = 1f;
         MaterialPropertyBlock m_Bloc;
         static readonly int k_BaseColor = Shader.PropertyToID("_BaseColor");
+        readonly Vreme m_Senin = new Vreme { nume = "senin" };
+
+        void Awake()
+        {
+            // the fog sheets are plain colour: a white square, coloured and faded by the weather
+            var alb = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height),
+                                    new Vector2(0.5f, 0.5f), Texture2D.whiteTexture.width);
+            foreach (var p in panzeCeata)
+                if (p != null && p.sprite == null)
+                    p.sprite = alb;
+            if (cercuri.Length > 0)
+            {
+                Material inel = null;
+                foreach (var c in cercuri)
+                {
+                    if (c == null) continue;
+                    var r = c.GetComponent<ParticleSystemRenderer>();
+                    if (inel == null && r.sharedMaterial != null)
+                    {
+                        inel = new Material(r.sharedMaterial) { name = "Cerc" };
+                        inel.SetTexture("_BaseMap", Cerc());
+                    }
+                    r.sharedMaterial = inel;
+                }
+            }
+            if (picaturiEcran != null)
+            {
+                // only the rivulets show (no drop head); they bend what is behind them (shader FangsHonor/PicaturaEcran)
+                var r = picaturiEcran.GetComponent<ParticleSystemRenderer>();
+                if (r.trailMaterial != null)
+                {
+                    var dara = new Material(r.trailMaterial) { name = "Dara" };
+                    dara.SetTexture("_BaseMap", Dara());
+                    r.trailMaterial = dara;
+                }
+            }
+        }
+
+        /// <summary>A ripple on a puddle (64×64): a thin soft ring.</summary>
+        static Texture2D Cerc()
+        {
+            const int n = 64;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "Cerc" };
+            var px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+                float ring = Mathf.Clamp01(1f - Mathf.Abs(Mathf.Sqrt(u * u + v * v) - 0.8f) / 0.12f);
+                px[y * n + x] = new Color(1f, 1f, 1f, ring * ring);
+            }
+            tex.SetPixels(px);
+            tex.Apply();
+            return tex;
+        }
+
+        /// <summary>The rivulet a sliding drop leaves (32×32, along u from the running end, across v): rounded across and at
+        /// its running end; its normal across it in R (0.5 = flat).</summary>
+        static Texture2D Dara()
+        {
+            const int n = 32;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false, true) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "Dara" };
+            var px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float across = (y + 0.5f) / n * 2f - 1f, along = (x + 0.5f) / n;
+                float cap = Mathf.Clamp01(along / 0.12f);                                     // the running end, rounded
+                float halfWidth = Mathf.Sqrt(Mathf.Max(0f, cap * (2f - cap)));
+                float mask = Mathf.Clamp01((halfWidth - Mathf.Abs(across)) / 0.35f);
+                px[y * n + x] = new Color(0.5f + 0.5f * across, 0.5f, 0f, mask);
+            }
+            tex.SetPixels(px);
+            tex.Apply();
+            return tex;
+        }
 
         void Start()
         {
-            Curent = Mathf.Clamp(Cerut ?? laPornire, 0, momente.Count - 1);
+            Curent = Mathf.Clamp(Cerut ?? laPornire, 0, Mathf.Max(0, momente.Count - 1));
+            VremeaCurenta = Mathf.Clamp(CerutaVreme ?? vremeLaPornire, 0, Mathf.Max(0, vremi.Count - 1));
+            m_V = vremi.Count > 0 ? vremi[VremeaCurenta] : m_Senin;
             AplicaAcum(Curent);
         }
 
@@ -82,21 +237,43 @@ namespace FangsHonor.Lumina
         {
             if (i < 0 || i >= momente.Count)
                 return;
-            m_De = Acum();
-            m_Spre = momente[i];
-            m_T = 0f;
+            m_MDe = m_M ?? momente[i];
+            m_MSpre = momente[i];
+            m_MT = 0f;
             Curent = i;
         }
 
-        /// <summary>Moment i at once (also in edit mode).</summary>
+        /// <summary>Goes to weather i over <see cref="durata"/> seconds.</summary>
+        public void SchimbaVremea(int i)
+        {
+            if (i < 0 || i >= vremi.Count)
+                return;
+            m_VDe = m_V ?? vremi[i];
+            m_VSpre = vremi[i];
+            m_VT = 0f;
+            VremeaCurenta = i;
+        }
+
+        /// <summary>Moment i at once (also in edit mode), with the weather there is now.</summary>
         public void AplicaAcum(int i)
         {
             if (i < 0 || i >= momente.Count)
                 return;
             Curent = i;
-            m_T = 1f;
-            m_Spre = momente[i];
-            Aplica(m_Spre);
+            m_M = momente[i];
+            m_MT = 1f;
+            Compune();
+        }
+
+        /// <summary>Weather i at once (also in edit mode).</summary>
+        public void AplicaVremeaAcum(int i)
+        {
+            if (i < 0 || i >= vremi.Count)
+                return;
+            VremeaCurenta = i;
+            m_V = vremi[i];
+            m_VT = 1f;
+            Compune();
         }
 
         void Update()
@@ -108,41 +285,38 @@ namespace FangsHonor.Lumina
                 for (int i = 0; i < Mathf.Min(cifre.Length, momente.Count); i++)
                     if (k[cifre[i]].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame)
                         Schimba(i);
+                if (k.vKey.wasPressedThisFrame && vremi.Count > 0)
+                    SchimbaVremea((VremeaCurenta + 1) % vremi.Count);
                 if (k.sKey.wasPressedThisFrame)
                 {
                     cuStele = !cuStele;
-                    Aplica(Acum());
+                    Compune();
                 }
             }
-            if (m_T < 1f)
+            bool schimbat = false;
+            if (m_MT < 1f)
             {
-                m_T = Mathf.Min(1f, m_T + Time.deltaTime / Mathf.Max(0.01f, durata));
-                float s = m_T * m_T * (3f - 2f * m_T);
-                Aplica(Amesteca(m_De, m_Spre, s));
+                m_MT = Mathf.Min(1f, m_MT + Time.deltaTime / Mathf.Max(0.01f, durata));
+                m_M = Amesteca(m_MDe, m_MSpre, Lin(m_MT));
+                schimbat = true;
             }
+            if (m_VT < 1f)
+            {
+                m_VT = Mathf.Min(1f, m_VT + Time.deltaTime / Mathf.Max(0.01f, durata));
+                m_V = Amesteca(m_VDe, m_VSpre, Lin(m_VT));
+                schimbat = true;
+            }
+            if (schimbat)
+                Compune();
         }
 
-        // What is shown now (during a change, part way).
-        Moment Acum()
-        {
-            var m = new Moment
-            {
-                nume = "acum",
-                lumina = luminaGenerala != null ? luminaGenerala.color : Color.white,
-                intensitate = luminaGenerala != null ? luminaGenerala.intensity : 1f,
-                straturi = new Color[straturi.Length],
-                torte = torte.Count > 0 && torte[0] != null ? torte[0].aprinsa : 0f,
-                stele = m_Stele,
-            };
-            for (int i = 0; i < straturi.Length; i++)
-                m.straturi[i] = straturi[i] != null ? straturi[i].color : Color.white;
-            return m;
-        }
+        static float Lin(float t) => t * t * (3f - 2f * t);
 
         static Moment Amesteca(Moment a, Moment b, float t)
         {
             var m = new Moment
             {
+                nume = t < 0.5f ? a.nume : b.nume,
                 lumina = Color.Lerp(a.lumina, b.lumina, t),
                 intensitate = Mathf.Lerp(a.intensitate, b.intensitate, t),
                 straturi = new Color[Mathf.Max(a.straturi.Length, b.straturi.Length)],
@@ -154,34 +328,118 @@ namespace FangsHonor.Lumina
             return m;
         }
 
-        void Aplica(Moment m)
+        static Vreme Amesteca(Vreme a, Vreme b, float t) => new Vreme
         {
+            nume = t < 0.5f ? a.nume : b.nume,
+            lumina = Mathf.Lerp(a.lumina, b.lumina, t),
+            gri = Mathf.Lerp(a.gri, b.gri, t),
+            ceata = Mathf.Lerp(a.ceata, b.ceata, t),
+            ploaie = Mathf.Lerp(a.ploaie, b.ploaie, t),
+            torte = Mathf.Lerp(a.torte, b.torte, t),
+        };
+
+        static Color Gri(Color c)
+        {
+            float g = c.r * 0.3f + c.g * 0.59f + c.b * 0.11f;
+            return new Color(g, g, g, c.a);
+        }
+
+        // The moment with the weather over it, on the lights, layers, torches, stars, fog and rain.
+        void Compune()
+        {
+            if (m_M == null)
+                return;
+            var m = m_M;
+            var v = m_V ?? m_Senin;
+
+            var lumina = Color.Lerp(m.lumina, Gri(m.lumina), v.gri);
+            float tarie = m.intensitate * v.lumina;
             if (luminaGenerala != null)
             {
-                luminaGenerala.color = m.lumina;
-                luminaGenerala.intensity = m.intensitate;
+                luminaGenerala.color = lumina;
+                luminaGenerala.intensity = tarie;
             }
             for (int i = 0; i < straturi.Length && i < m.straturi.Length; i++)
                 if (straturi[i] != null)
                 {
-                    var c = m.straturi[i];
+                    var c = Color.Lerp(m.straturi[i], Gri(m.straturi[i]), v.gri * 0.8f);
                     c.a = straturi[i].color.a;
                     straturi[i].color = c;
                 }
             foreach (var t in torte)
                 if (t != null)
+                {
                     t.aprinsa = m.torte;
-            m_Stele = m.stele;
-            if (stele != null)
+                    t.vreme = v.torte;
+                }
+            Culoare(stele, Color.white, (cuStele ? m.stele : 0f) * (1f - Mathf.Max(v.ceata, v.ploaie)));
+
+            // fog and rain take the colour of the light: pale grey by day, dark blue-grey at night
+            var ceata = Color.Lerp(Gri(lumina), lumina, 0.3f) * Mathf.Clamp(0.75f * tarie, 0.08f, 0.85f);
+            for (int i = 0; i < panzeCeata.Length; i++)
+                if (panzeCeata[i] != null)
+                {
+                    float a = v.ceata * (i < desimePanze.Length ? desimePanze[i] : 0f);
+                    panzeCeata[i].color = new Color(ceata.r, ceata.g, ceata.b, a);
+                    panzeCeata[i].enabled = a > 0.001f;
+                }
+            for (int i = 0; i < ceataPlutind.Length; i++)
+                Culoare(ceataPlutind[i], ceata, v.ceata * (i < desimePlutire.Length ? desimePlutire[i] : 0f));
+
+            var apa = Color.Lerp(Gri(lumina), lumina, 0.2f) * Mathf.Clamp(0.9f * tarie, 0.18f, 0.95f);
+            if (ploaie != null)
             {
-                float a = cuStele ? m.stele : 0f;
-                var r = stele.GetComponent<ParticleSystemRenderer>();
-                m_Bloc ??= new MaterialPropertyBlock();
-                r.GetPropertyBlock(m_Bloc);
-                m_Bloc.SetColor(k_BaseColor, new Color(1f, 1f, 1f, a));
-                r.SetPropertyBlock(m_Bloc);
-                r.enabled = a > 0.001f;
+                float viteza = Mathf.Lerp(13f, 24f, v.ploaie);
+                var e = ploaie.emission;
+                e.rateOverTime = picaturi * v.ploaie * v.ploaie;   // light rain is sparse, a downpour very dense
+                var vel = ploaie.velocityOverLifetime;
+                vel.x = new ParticleSystem.MinMaxCurve(-Mathf.Lerp(1.5f, 4.5f, v.ploaie));
+                vel.y = new ParticleSystem.MinMaxCurve(-viteza);
+                var main = ploaie.main;
+                main.startLifetime = cadere / viteza;
+                Culoare(ploaie, apa, Mathf.Lerp(0.6f, 1f, v.ploaie), v.ploaie > 0.001f || ploaie.particleCount > 0);
             }
+            float toarna = Mathf.Clamp01((v.ploaie - 0.5f) * 2f);   // a downpour: puddles, ripples, splashes
+            foreach (var b in balti)
+                if (b != null)
+                {
+                    b.color = new Color(1f, 1f, 1f, toarna);
+                    b.enabled = toarna > 0.001f;
+                }
+            foreach (var c in cercuri)
+                if (c != null)
+                {
+                    var e = c.emission;
+                    e.rateOverTime = cercuriPeSecunda * toarna;
+                    Culoare(c, Color.Lerp(apa, Color.white, 0.3f), 0.8f * toarna, toarna > 0.001f || c.particleCount > 0);
+                }
+            if (picaturiEcran != null)
+            {
+                var e = picaturiEcran.emission;
+                e.rateOverTime = picaturiEcranPeSecunda * v.ploaie * v.ploaie;   // light rain: a few; a downpour: many
+                Culoare(picaturiEcran, Color.Lerp(apa, Color.white, 0.5f), 0.25f + 0.65f * v.ploaie * v.ploaie,
+                        v.ploaie > 0.001f || picaturiEcran.particleCount > 0);
+            }
+            if (stropi != null)
+            {
+                float s = Mathf.Clamp01((v.ploaie - 0.5f) * 2f);
+                var e = stropi.emission;
+                e.rateOverTime = stropiPeSecunda * s;
+                Culoare(stropi, apa, 1f, s > 0.001f || stropi.particleCount > 0);
+            }
+        }
+
+        // A particle system's colour and opacity, through its renderer (also for the particles already there).
+        void Culoare(ParticleSystem ps, Color c, float a, bool? vizibil = null)
+        {
+            if (ps == null)
+                return;
+            var r = ps.GetComponent<ParticleSystemRenderer>();
+            m_Bloc ??= new MaterialPropertyBlock();
+            r.GetPropertyBlock(m_Bloc);
+            m_Bloc.SetColor(k_BaseColor, new Color(c.r, c.g, c.b, a));
+            r.SetPropertyBlock(m_Bloc);
+            r.enabled = vizibil ?? a > 0.001f;
         }
     }
 }

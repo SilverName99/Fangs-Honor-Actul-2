@@ -36,6 +36,9 @@ namespace FangsHonor.Lumina
         [Tooltip("Cât de aprinsă e: 0 = stinsă și ascunsă (ziua), 1 = arde de tot (noaptea).")]
         [Range(0f, 1f)] public float aprinsa = 1f;
 
+        [Tooltip("Cât din lumina ei lasă vremea (1 = senin; pe ceață și pe ploaie, mai puțin: mai slabă și mai scurtă).")]
+        [Range(0f, 1f)] public float vreme = 1f;
+
         [Header("Cum arată")]
         public SpriteRenderer bat;
         public ParticleSystem flacara;
@@ -185,8 +188,8 @@ namespace FangsHonor.Lumina
             {
                 lumina.enabled = a > 0.001f;
                 float n1 = Mathf.PerlinNoise(m_Seed, Time.time * 9f), n2 = Mathf.PerlinNoise(m_Seed + 7.3f, Time.time * 3.5f);
-                lumina.intensity = intensitate * a * (1f - palpaire + palpaire * 1.6f * n1);
-                lumina.pointLightOuterRadius = raza * (0.92f + 0.16f * n2);
+                lumina.intensity = intensitate * a * vreme * (1f - palpaire + palpaire * 1.6f * n1);
+                lumina.pointLightOuterRadius = raza * Mathf.Lerp(0.6f, 1f, vreme) * (0.92f + 0.16f * n2);
                 lumina.transform.localPosition = m_LuminaLocal + new Vector3(n2 - 0.5f, n1 - 0.5f, 0f) * 0.06f;
             }
         }

@@ -26,6 +26,8 @@ group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|20|0.38|2
 # Momentul zilei (tastele 1–4: dimineață, amiază, seară, noapte), din padure_momente.txt; noaptea, stele și două torțe
 moments=Surse/Fundaluri/Padure/padure_momente.txt
 stars=1
+# vremea (panoul F2 sau tasta V): senin, ceață, ploaie ușoară, ploaie torențială
+weather=Surse/Fundaluri/Padure/padure_vreme.txt
 # torțele: în mâna din față a primului (care merge în față) și a celui de-al patrulea (la mijlocul grupului)
 torches=1,4
 torch_hand=Mers|mana_fata|0.12,0

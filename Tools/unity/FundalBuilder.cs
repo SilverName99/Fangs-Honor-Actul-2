@@ -14,6 +14,13 @@
 //         moment=<name>|<light colour>|<light strength>|<colour of each layer, in layer order>|<torches 0..1>|<stars 0..1>
 //         start=<1-based moment at start>   fade=<seconds of a change>      colours as #rrggbb, layer colours apart by spaces
 //   stars=1                                  stars (particles) in the sky, seen as far as the moment says
+//   weather=<file>                           the weather (over the moment; MomentulZilei), from a file of lines:
+//         vreme=<name>|<light left 0..1>|<greyer 0..1>|<fog 0..1>|<rain 0..1>|<torch light left 0..1>   start=<1-based>
+//         ceata_straturi=<density of the fog sheet in front of each layer, in layer order; 0 = none>
+//         ceata_plutire=<density of the drifting fog behind the characters> <and along the ground in front of them>
+//         balti=<png> <png> ...   balti_ppu=<pixels per unit>   balti_y=<low y> <high y>   balti_strat=<layer name>
+//                                 puddles (with ripples) on that layer, one of each per repeat of it, shown in a downpour
+//         with rain falling over everything and, when it pours, splashes on the road (y -2.4 .. 1.8)
 //   torches=<1-based group members>          e.g. 1,4: they carry a torch (Assets/Art/Efecte/Torta.prefab, made if missing)
 //   torch_hand=<drawing>|<hand bone>|<x,y>   the hand that holds it in each drawing, and where along the bone
 //   ground_torch=<x>,<y>                     a torch stuck in the ground there, drawn behind the characters
@@ -212,7 +219,7 @@ public static class FundalBuilder
             log.Append($"battle: {a.aliat.name} x{a.aliati} from x {allyX} every {allyStep}, {a.inamic.name} x{a.inamici} from x {enemyX} every {enemyStep}, lines at y {lowY} and {highY}; ");
         }
 
-        Lights(spec, global, layerRenderers, camGo, screenW, size, log);
+        Lights(spec, global, layerRenderers, camGo, screenW, size, camY, log);
         EditorSceneManager.SaveScene(scene, scenePath);
         var inBuild = EditorBuildSettings.scenes.ToList();
         if (!inBuild.Any(x => x.path == scenePath))
@@ -224,15 +231,16 @@ public static class FundalBuilder
         return $"{scenePath}: {log}camera size {size}, y {camY}";
     }
 
-    /// <summary>The id of a sorting layer, made (behind all the others) if there is none of that name.</summary>
-    static int SortingLayerId(string name)
+    /// <summary>The id of a sorting layer, made if there is none of that name: behind all the others, or in front.</summary>
+    static int SortingLayerId(string name, bool inFront = false)
     {
         foreach (var l in SortingLayer.layers)
             if (l.name == name) return l.id;
         var tags = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
         var list = tags.FindProperty("m_SortingLayers");
-        list.InsertArrayElementAtIndex(0);
-        var e = list.GetArrayElementAtIndex(0);
+        int at = inFront ? list.arraySize : 0;
+        list.InsertArrayElementAtIndex(at);
+        var e = list.GetArrayElementAtIndex(at);
         e.FindPropertyRelative("name").stringValue = name;
         e.FindPropertyRelative("uniqueID").longValue = (uint)new System.Random(name.GetHashCode()).Next(1, int.MaxValue);
         e.FindPropertyRelative("locked").boolValue = false;
@@ -245,7 +253,7 @@ public static class FundalBuilder
 
     // Times of day, stars and torches.
     static void Lights(Dictionary<string, List<string>> spec, Light2D global, List<SpriteRenderer> layers, GameObject camGo,
-                       float screenW, float size, StringBuilder log)
+                       float screenW, float size, float camY, StringBuilder log)
     {
         if (!spec.TryGetValue("moments", out var mf)) return;
         var m = Read(mf[0]);
@@ -272,6 +280,8 @@ public static class FundalBuilder
             mz.stele = Stars(camGo.transform, screenW, size, layers.Count > 0 ? layers[0] : null);
             log.Append("stars; ");
         }
+
+        if (spec.TryGetValue("weather", out var wf)) Weather(Read(wf[0]), mz, layers, camGo.transform, screenW, size, camY, log);
 
         var torch = TorchPrefab();
         var hands = spec.TryGetValue("torch_hand", out var th) ? th.Select(l => l.Split('|').Select(x => x.Trim()).ToArray()).ToList() : new List<string[]>();
@@ -311,6 +321,371 @@ public static class FundalBuilder
             log.Append($"torch in the ground at ({xy[0]}, {xy[1]}); ");
         }
         log.Append($"times of day: {string.Join(", ", mz.momente.Select(x => x.nume))}, start {mz.momente[mz.laPornire].nume}; ");
+    }
+
+    static void Weather(Dictionary<string, List<string>> w, FangsHonor.Lumina.MomentulZilei mz, List<SpriteRenderer> layers, Transform cam,
+                        float screenW, float size, float camY, StringBuilder log)
+    {
+        float[] Floats(string key) => w.TryGetValue(key, out var l) ? l[0].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => float.Parse(x, CI)).ToArray() : new float[0];
+        foreach (var line in w["vreme"])
+        {
+            var f = line.Split('|').Select(x => x.Trim()).ToArray();
+            mz.vremi.Add(new FangsHonor.Lumina.MomentulZilei.Vreme
+            {
+                nume = f[0], lumina = float.Parse(f[1], CI), gri = float.Parse(f[2], CI), ceata = float.Parse(f[3], CI),
+                ploaie = float.Parse(f[4], CI), torte = float.Parse(f[5], CI),
+            });
+        }
+        mz.vremeLaPornire = w.TryGetValue("start", out var st) ? int.Parse(st[0], CI) - 1 : 0;
+
+        // a sheet of fog right in front of each layer that fades into it: the farther, the denser (plain colour, unlit)
+        var dens = Floats("ceata_straturi");
+        if (dens.Length != layers.Count) throw new Exception($"ceata_straturi: {dens.Length} values for {layers.Count} layers");
+        var unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+        var sheets = new List<SpriteRenderer>();
+        var sheetDens = new List<float>();
+        for (int i = 0; i < layers.Count; i++)
+        {
+            if (dens[i] <= 0f) continue;
+            var go = new GameObject("Ceata peste " + layers[i].name);
+            go.transform.SetParent(cam, false);
+            go.transform.localPosition = new Vector3(0f, 0f, 10f);
+            go.transform.localScale = new Vector3(screenW * 1.3f, size * 2.6f, 1f);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sharedMaterial = unlit;
+            sr.sortingLayerID = layers[i].sortingLayerID;
+            sr.sortingOrder = layers[i].sortingOrder + 3;   // over the layer (and the stars at +1, puddles at +1, ripples at +2)
+            sr.color = Color.clear;
+            sr.enabled = false;
+            sheets.Add(sr);
+            sheetDens.Add(dens[i]);
+        }
+        mz.panzeCeata = sheets.ToArray();
+        mz.desimePanze = sheetDens.ToArray();
+
+        var mat = FogMaterial();
+        mz.ceataPlutind = new[]
+        {
+            FogBand("Ceata in spate", cam, screenW, camY, -2.5f, 6f, 7f, 14f, -16, mat),   // behind the characters, over the road
+            FogBand("Ceata la sol", cam, screenW, camY, -3f, 0.5f, 6f, 11f, 45, mat),      // along the ground, in front of them
+        };
+        mz.desimePlutire = Floats("ceata_plutire");
+        mz.ploaie = Rain(cam, screenW, size, mat);
+        mz.cadere = size * 2f + 4f;
+        mz.stropi = Splashes(cam, screenW, camY, mat);
+        mz.picaturiEcran = ScreenDrops(cam, screenW, size);
+        if (w.ContainsKey("balti")) Puddles(w, mz, layers, mat, log);
+        log.Append($"weather: {string.Join(", ", mz.vremi.Select(x => x.nume))}, start {mz.vremi[mz.vremeLaPornire].nume}; ");
+    }
+
+    // Puddles on the road layer, the same ones on each repeat of it (so they come round with it), each with ripples.
+    static void Puddles(Dictionary<string, List<string>> w, FangsHonor.Lumina.MomentulZilei mz, List<SpriteRenderer> layers, Material mat, StringBuilder log)
+    {
+        var pngs = w["balti"][0].Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        float ppu = float.Parse(w["balti_ppu"][0], CI);
+        var yy = w["balti_y"][0].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => float.Parse(x, CI)).ToArray();
+        var road = layers.FirstOrDefault(l => l.name == w["balti_strat"][0].Trim()) ?? throw new Exception("no layer " + w["balti_strat"][0]);
+        float tileW = road.GetComponent<Paralaxa>().repetare, left = -road.size.x / 2f, bottom = road.transform.position.y;
+        int repeats = Mathf.RoundToInt(road.size.x / tileW);
+        var sprites = pngs.Select(png =>
+        {
+            var imp = (TextureImporter)AssetImporter.GetAtPath(png) ?? throw new Exception("no image " + png);
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            var s = new TextureImporterSettings();
+            imp.ReadTextureSettings(s);
+            s.spriteAlignment = (int)SpriteAlignment.Center;
+            s.spritePixelsPerUnit = ppu;
+            s.mipmapEnabled = true;
+            s.alphaIsTransparency = true;
+            imp.SetTextureSettings(s);
+            imp.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Sprite>(png);
+        }).ToArray();
+        var rnd = new System.Random(7);
+        var at = sprites.Select((sp, j) => (x: (j + 0.5f + ((float)rnd.NextDouble() - 0.5f) * 0.5f) * tileW / sprites.Length,
+                                             y: yy[0] + (float)rnd.NextDouble() * (yy[1] - yy[0]))).ToArray();
+        var puddles = new List<SpriteRenderer>();
+        var ripples = new List<ParticleSystem>();
+        for (int k = 0; k < repeats; k++)
+        for (int j = 0; j < sprites.Length; j++)
+        {
+            var go = new GameObject($"Balta {k + 1}.{j + 1}");
+            go.transform.SetParent(road.transform, false);
+            go.transform.localPosition = new Vector3(left + k * tileW + at[j].x, at[j].y - bottom, 0f);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprites[j];
+            sr.sortingLayerID = road.sortingLayerID;
+            sr.sortingOrder = road.sortingOrder + 1;
+            sr.color = Color.clear;
+            sr.enabled = false;
+            puddles.Add(sr);
+            // ripples: flat rings that spread on the water and fade
+            var b = sprites[j].bounds.size;
+            var ps = go.AddComponent<ParticleSystem>();
+            var main = ps.main;
+            main.loop = true;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.5f, 0.8f);
+            main.startSpeed = 0f;
+            main.startSize3D = true;
+            main.startSizeX = new ParticleSystem.MinMaxCurve(0.3f, 0.6f);
+            main.startSizeY = new ParticleSystem.MinMaxCurve(0.08f, 0.16f);
+            main.startSizeZ = 1f;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            main.maxParticles = 30;
+            var e = ps.emission;
+            e.rateOverTime = 0f;
+            var sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Box;
+            sh.scale = new Vector3(b.x * 0.55f, b.y * 0.3f, 0.01f);
+            var sz = ps.sizeOverLifetime;
+            sz.enabled = true;
+            sz.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.25f, 1f, 1f));
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                      new[] { new GradientAlphaKey(0.9f, 0f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var r = go.GetComponent<ParticleSystemRenderer>();
+            r.sharedMaterial = mat;
+            r.sortingLayerID = road.sortingLayerID;
+            r.sortingOrder = road.sortingOrder + 2;
+            r.enabled = false;
+            ripples.Add(ps);
+        }
+        mz.balti = puddles.ToArray();
+        mz.cercuri = ripples.ToArray();
+        log.Append($"{puddles.Count} puddles on {road.name}; ");
+    }
+
+    const string FogPath = "Assets/Art/Efecte/Ceata.mat";
+
+    /// <summary>The material of fog and rain: soft dots, blended over (not added like the flame).</summary>
+    static Material FogMaterial()
+    {
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(FogPath);
+        if (mat != null) return mat;
+        var src = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/ParticlesUnlit.mat")
+                  ?? throw new Exception("no URP ParticlesUnlit material");
+        mat = new Material(src) { name = "Ceata" };
+        mat.SetFloat("_Surface", 1);
+        mat.SetFloat("_Blend", 0);   // alpha
+        mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        mat.SetFloat("_SrcBlendAlpha", (float)UnityEngine.Rendering.BlendMode.One);
+        mat.SetFloat("_DstBlendAlpha", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        mat.SetFloat("_ZWrite", 0);
+        mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        mat.renderQueue = 3000;
+        var dot = AssetDatabase.GetBuiltinExtraResource<Texture2D>("Default-Particle.psd");
+        if (dot != null) mat.SetTexture("_BaseMap", dot);
+        Directory.CreateDirectory(Path.GetDirectoryName(FogPath));
+        AssetDatabase.CreateAsset(mat, FogPath);
+        return mat;
+    }
+
+    static ParticleSystem Particles(string name, Transform cam, Vector3 at, Material mat, int order)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(cam, false);
+        go.transform.localPosition = at;
+        var ps = go.AddComponent<ParticleSystem>();
+        var r = go.GetComponent<ParticleSystemRenderer>();
+        r.sharedMaterial = mat;
+        r.sortingOrder = order;
+        r.enabled = false;
+        var e = ps.emission;
+        e.rateOverTime = 0f;
+        return ps;
+    }
+
+    // Big soft patches of fog drifting slowly left, in a band of the world (y from low to high), around the camera.
+    static ParticleSystem FogBand(string name, Transform cam, float screenW, float camY, float low, float high, float min, float max, int order, Material mat)
+    {
+        var ps = Particles(name, cam, new Vector3(0f, (low + high) / 2f - camY, 10f), mat, order);
+        var main = ps.main;
+        main.loop = true;
+        main.prewarm = true;
+        main.duration = 10f;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(14f, 22f);
+        main.startSpeed = 0f;
+        main.startSize = new ParticleSystem.MinMaxCurve(min, max);
+        main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 1f, 1f, 0.5f), new Color(1f, 1f, 1f, 0.9f));
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.maxParticles = 90;
+        var e = ps.emission;
+        e.rateOverTime = 4.5f;   // always on; the weather shows it or not
+        var sh = ps.shape;
+        sh.shapeType = ParticleSystemShapeType.Box;
+        sh.scale = new Vector3(screenW * 1.6f, high - low, 0.01f);
+        var vel = ps.velocityOverLifetime;
+        vel.enabled = true;
+        vel.space = ParticleSystemSimulationSpace.World;
+        vel.x = new ParticleSystem.MinMaxCurve(-0.6f, -0.2f);
+        vel.y = new ParticleSystem.MinMaxCurve(-0.02f, 0.02f);
+        vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+        var col = ps.colorOverLifetime;
+        col.enabled = true;
+        var g = new Gradient();
+        g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                  new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.25f), new GradientAlphaKey(1f, 0.75f), new GradientAlphaKey(0f, 1f) });
+        col.color = g;
+        return ps;
+    }
+
+    // Rain: thin streaks falling a little slanted (the wind from the right), over everything; how much, how fast and
+    // what colour MomentulZilei sets from the weather and the light.
+    static ParticleSystem Rain(Transform cam, float screenW, float size, Material mat)
+    {
+        var ps = Particles("Ploaie", cam, new Vector3(screenW * 0.15f, size + 2f, 10f), mat, 60);
+        var main = ps.main;
+        main.loop = true;
+        main.startLifetime = 2f;
+        main.startSpeed = 0f;
+        main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.13f);
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 1f, 1f, 0.45f), new Color(1f, 1f, 1f, 0.85f));
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.maxParticles = 6000;
+        var sh = ps.shape;
+        sh.shapeType = ParticleSystemShapeType.Box;
+        sh.scale = new Vector3(screenW * 1.7f, 0.5f, 0.01f);
+        var vel = ps.velocityOverLifetime;
+        vel.enabled = true;
+        vel.space = ParticleSystemSimulationSpace.World;
+        vel.x = new ParticleSystem.MinMaxCurve(-3f);
+        vel.y = new ParticleSystem.MinMaxCurve(-18f);
+        vel.z = new ParticleSystem.MinMaxCurve(0f);
+        var r = ps.GetComponent<ParticleSystemRenderer>();
+        r.renderMode = ParticleSystemRenderMode.Stretch;
+        r.velocityScale = 0.06f;
+        r.lengthScale = 1f;
+        return ps;
+    }
+
+    const string DropPath = "Assets/Art/Efecte/PicaturaEcran.mat";
+
+    /// <summary>The 2D renderer keeps what was drawn up to the Default sorting layer (Camera Sorting Layer Texture), so
+    /// the drops on the screen, on the "Ecran" layer in front, can bend it.</summary>
+    static string ScreenBehindDrops()
+    {
+        var guid = AssetDatabase.FindAssets("t:Renderer2DData").FirstOrDefault() ?? throw new Exception("no 2D renderer data");
+        var data = AssetDatabase.LoadMainAssetAtPath(AssetDatabase.GUIDToAssetPath(guid));
+        var so = new SerializedObject(data);
+        so.FindProperty("m_UseCameraSortingLayersTexture").boolValue = true;
+        so.FindProperty("m_CameraSortingLayersTextureBound").intValue = SortingLayer.NameToID("Default");
+        so.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(data);
+        AssetDatabase.SaveAssets();
+        return AssetDatabase.GUIDToAssetPath(guid);
+    }
+
+    static Material DropMaterial()
+    {
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(DropPath);
+        if (mat == null)
+        {
+            var shader = Shader.Find("FangsHonor/PicaturaEcran") ?? throw new Exception("no shader FangsHonor/PicaturaEcran (Assets/Shaders)");
+            mat = new Material(shader) { name = "PicaturaEcran" };
+            Directory.CreateDirectory(Path.GetDirectoryName(DropPath));
+            AssetDatabase.CreateAsset(mat, DropPath);
+        }
+        mat.SetFloat("_Refractie", 0.032f);   // how much it bends what is behind
+        mat.SetFloat("_Luciu", 0.45f);        // how bright the water is
+        EditorUtility.SetDirty(mat);
+        return mat;
+    }
+
+    // Rivulets on the screen, as on a wet lens: drops (not drawn themselves) stay with the camera and slide down,
+    // wavering, each leaving a trail that bends what is behind it. Its shape (drawn in code) MomentulZilei puts on at
+    // start; how many and how clear, from the rain.
+    static ParticleSystem ScreenDrops(Transform cam, float screenW, float size)
+    {
+        int ecran = SortingLayerId("Ecran", inFront: true);
+        ScreenBehindDrops();
+        var mat = DropMaterial();
+        var ps = Particles("Picaturi pe ecran", cam, new Vector3(0f, 0f, 9f), mat, 0);
+        var r = ps.GetComponent<ParticleSystemRenderer>();
+        r.sortingLayerID = ecran;
+        r.renderMode = ParticleSystemRenderMode.None;   // no drop head: only the rivulet it leaves
+        r.trailMaterial = mat;
+        var main = ps.main;
+        main.loop = true;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(1.5f, 6f);   // some stop soon, some run far
+        main.startSpeed = 0f;
+        main.startSize = new ParticleSystem.MinMaxCurve(0.5f, 1.4f);   // big, as on a lens close to the eye
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 1f, 1f, 0.7f), new Color(1f, 1f, 1f, 1f));
+        main.simulationSpace = ParticleSystemSimulationSpace.Local;   // on the lens: they move with the camera
+        main.maxParticles = 60;
+        var sh = ps.shape;
+        sh.shapeType = ParticleSystemShapeType.Box;
+        sh.scale = new Vector3(screenW, size * 2f, 0.01f);
+        sh.position = new Vector3(0f, size * 0.3f, 0f);   // most start in the upper part and run down
+        var vel = ps.velocityOverLifetime;
+        vel.enabled = true;
+        vel.space = ParticleSystemSimulationSpace.Local;
+        vel.x = new ParticleSystem.MinMaxCurve(0f, 0f);
+        vel.y = new ParticleSystem.MinMaxCurve(-3.5f, -0.1f);   // some crawl, some run
+        vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+        var noise = ps.noise;   // the wavering run, left and right
+        noise.enabled = true;
+        noise.separateAxes = true;
+        noise.strengthX = new ParticleSystem.MinMaxCurve(0.2f);
+        noise.strengthY = new ParticleSystem.MinMaxCurve(0.1f);
+        noise.strengthZ = new ParticleSystem.MinMaxCurve(0f);
+        noise.frequency = 0.35f;
+        noise.scrollSpeed = 0.15f;
+        noise.damping = true;
+        var col = ps.colorOverLifetime;
+        col.enabled = true;
+        var g = new Gradient();
+        g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                  new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.05f), new GradientAlphaKey(1f, 0.75f), new GradientAlphaKey(0f, 1f) });
+        col.color = g;
+        var tr = ps.trails;
+        tr.enabled = true;
+        tr.ratio = 1f;
+        tr.lifetime = new ParticleSystem.MinMaxCurve(0.6f);
+        tr.minVertexDistance = 0.04f;
+        tr.dieWithParticles = true;
+        tr.inheritParticleColor = true;
+        tr.textureMode = ParticleSystemTrailTextureMode.Stretch;
+        tr.widthOverTrail = new ParticleSystem.MinMaxCurve(0.8f, AnimationCurve.Linear(0f, 1f, 1f, 0.35f));   // thinning slowly behind
+        var tg = new Gradient();
+        tg.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                   new[] { new GradientAlphaKey(0.9f, 0f), new GradientAlphaKey(0f, 1f) });
+        tr.colorOverTrail = tg;
+        return ps;
+    }
+
+    // Splashes jumping up from the road when it pours.
+    static ParticleSystem Splashes(Transform cam, float screenW, float camY, Material mat)
+    {
+        const float low = -2.4f, high = 1.8f;
+        var ps = Particles("Stropi", cam, new Vector3(0f, (low + high) / 2f - camY, 10f), mat, -10);
+        var main = ps.main;
+        main.loop = true;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.25f, 0.4f);
+        main.startSpeed = 0f;
+        main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.11f);
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 1f, 1f, 0.4f), new Color(1f, 1f, 1f, 0.75f));
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.gravityModifier = 0.5f;
+        main.maxParticles = 800;
+        var sh = ps.shape;
+        sh.shapeType = ParticleSystemShapeType.Box;
+        sh.scale = new Vector3(screenW * 1.2f, high - low, 0.01f);
+        var vel = ps.velocityOverLifetime;
+        vel.enabled = true;
+        vel.space = ParticleSystemSimulationSpace.World;
+        vel.x = new ParticleSystem.MinMaxCurve(-0.4f, 0.4f);
+        vel.y = new ParticleSystem.MinMaxCurve(1.2f, 2.4f);
+        vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+        var sz = ps.sizeOverLifetime;
+        sz.enabled = true;
+        sz.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0.4f));
+        return ps;
     }
 
     const string TorchPath = "Assets/Art/Efecte/Torta.prefab", FlamePath = "Assets/Art/Efecte/Flacara.mat",

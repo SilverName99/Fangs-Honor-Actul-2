@@ -27,3 +27,19 @@ unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --
 ```
 
 După `Torch`, scenele cu torțe se fac din nou (de exemplu `padure_drum.txt` cu `FundalBuilder.Build`).
+
+## Bălțile de noroi
+
+**Sursa:** `balti.png` (3120×1328), Seedream 5.5, 21:9, 2k, fundal transparent, cu drumul pădurii (`Surse/Fundaluri/Padure/padure_4_drum.png`) ca referință. Am făcut două variante, deci 3 credite, aprobate de autor (251 → 248). Am ales-o pe a doua, cu bălți mai variate și mai plate (`generat/balti_b.png`); cealaltă e `generat/balti_a.png`.
+
+**Promptul:**
+
+> Four separate muddy rain puddles for a side-scrolling 2D game, on a fully transparent background, spread apart in a single row with wide empty gaps between them. Each puddle is seen from the side at a very low angle like the dirt road in the reference, so it is a flat, wide, thin horizontal shape (about six times wider than tall), with irregular soft edges of wet brown mud. The water is murky brown-grey, slightly reflective, catching a faint pale grey sky glint along its far edge, with a few fallen autumn leaves floating in one of them. Match the painting style, colours and lighting of the reference road exactly: painterly semi-realistic hand-painted illustration. Only the puddles and their wet muddy rims: no road around them, no grass, no stones, no people, no text, no frame, no shadow, nothing else.
+
+**Ce iese în Unity:** `Assets/Art/Efecte/Balta_1.png` … `Balta_4.png`, câte o baltă pe imagine, pe care `FundalBuilder` le pune pe drum (`balti=` în `Surse/Fundaluri/Padure/padure_vreme.txt`).
+
+**Refacerea:**
+
+```bash
+python Tools/img/split_alpha.py Surse/Efecte/balti.png Assets/Art/Efecte/Balta --join 10
+```

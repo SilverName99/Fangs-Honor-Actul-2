@@ -44,6 +44,14 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 - noaptea, două torțe (în mâna primului și a celui de-al patrulea) și stele mici din particule. Lumina torțelor cade pe drum, pe personaje și pe prim-plan, dar nu pe cer, departe și mijloc, care stau pe stratul de desenare „Fundal”;
 - S arată sau ascunde stelele, ca să se vadă noaptea și fără ele.
 
+## Vremea
+
+`padure_vreme.txt`: senin, ceață, ploaie ușoară, ploaie torențială. Se aleg din panoul F2 sau cu tasta V, în ambele scene.
+- Fiecare vreme spune cât din lumină rămâne, cât de cenușii devin lumina și straturile, cât de deasă e ceața, cât de tare plouă și cât din lumina torțelor rămâne. Se pune peste momentul zilei.
+- Ceața: pânze de ceață în fața straturilor (`ceata_straturi`, cele mai dese la depărtare) și ceață care plutește (`ceata_plutire`).
+- Ploaia: dungi din particule peste tot; când toarnă, stropi pe drum, bălți de noroi cu cercuri de picături și fire de apă care se scurg pe ecran și deformează ce e în spate (shaderul `Assets/Shaders/PicaturaEcran.shader`, pe stratul de desenare „Ecran”).
+- Bălțile (`balti=`) stau pe stratul drumului, câte una din fiecare pe fiecare bucată a lui, ca să vină odată cu el.
+
 ## Lupta de test
 
 `padure_lupta.txt` face scena `Assets/Scenes/Test_LuptaPadure.unity`, pe care o pornește panoul de test (F2):

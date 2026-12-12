@@ -15,6 +15,8 @@ layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
 # momentul zilei; noaptea, stele și două torțe înfipte în pământ, în spatele aliaților (în luptă au mâinile ocupate)
 moments=Surse/Fundaluri/Padure/padure_momente.txt
 stars=1
+# vremea (panoul F2 sau tasta V): senin, ceață, ploaie ușoară, ploaie torențială
+weather=Surse/Fundaluri/Padure/padure_vreme.txt
 ground_torch=-0.6,1.7
 ground_torch=-14.8,1.7
 # battle=aliat|inamic|x-ul aliatului din față|distanța dintre aliați|x-ul inamicului din față|distanța dintre inamici|y-ul liniei de jos|y-ul liniei de sus|câți aliați|câți inamici

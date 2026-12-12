@@ -100,6 +100,14 @@ Decis de autor:
     - **De hotărât de autor:** dacă ajung filtrele sau trebuie un cer de noapte generat. Claude: ziua și seara ajung; noaptea merge cu stele și torțe, dar razele de soare pictate în mijlocul pădurii se mai văd puțin, foarte întunecate.
 - **Drumul noaptea** (idee a autorului, de hotărât): o opțiune să continui drumul noaptea, care cere torțe, obosește mai tare, crește șansa unei ambuscade și altele de felul ăsta.
 - **Vremea** (decis de autor): ceață, ploaie ușoară și ploaie torențială, pe drum și în luptă. Ceața și ploaia torențială au efecte și în luptă, și pe drum (care anume, de hotărât). Lumina torțelor e mai slabă și mai scurtă pe ploaie și pe ceață. Torța înfiptă în pământ, în luptă, are la bază o grămăjoară de pământ (imagine generată).
+  - **Făcut** (12 decembrie 2026; autorul a văzut pe parcurs):
+    - Vremea se alege din panoul F2 (rândul „Vremea”, cerut de autor), sau cu tasta V. Se schimbă pe loc în scena deschisă (drum sau luptă) și rămâne aleasă pentru lupta pornită din panou. Se pune peste momentul zilei, cu o trecere de 2 s.
+    - Lumina e mai cenușie și mai slabă pe ceață și pe ploaie, cel mai slabă pe ploaie torențială; torțele luminează mai slab și mai aproape.
+    - Ceața: pânze de ceață în fața straturilor (departele aproape dispare, mijlocul se estompează) și ceață care plutește în spatele personajelor și la sol, prin fața lor.
+    - Ploaia: dungi oblice din particule, rare la ploaia ușoară, dese la cea torențială, cu stropi care sar de pe drum.
+    - Picăturile pe ecran (cerute de autor): fire de apă care se scurg pe ecran, ca pe o lentilă udă, și deformează ce e în spatele lor. Puține și șterse la ploaia ușoară, mai multe și mai clare la cea torențială; mari, rare, cu viteze și drumuri diferite, fără cap (autorul: capul semăna cu un spermatozoid).
+    - Bălțile de noroi (cerute de autor), doar la ploaia torențială, cu cercuri de picături pe ele. Imaginea e generată cu Seedream (două variante, 3 credite: 251 → 248).
+    - Totul e din lumini, culori și particule, în afară de bălți: fără imagini noi pentru cer sau ploaie.
 
 ## Evenimentele de pe drum
 

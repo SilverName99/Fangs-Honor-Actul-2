@@ -14,14 +14,16 @@ namespace FangsHonor.Test
     /// <summary>
     /// The test panel, as in Act 1: F2 shows or hides it in every scene. A dark, plain panel over the game, with tabs
     /// (for now "Luptă"), which can sit on the left or the right of the screen. The fight tab starts a test fight on the
-    /// forest background: how many allies (Vale, 1-6) and wolves (1-6), placed on 2 lines of 3 places, and the time of
-    /// day. F switches full screen (in the Editor: the Game view fills the Editor window).
+    /// forest background: how many allies (Vale, 1-6) and wolves (1-6), placed on 2 lines of 3 places, the time of day
+    /// and the weather (both also change the scene that is open, at once: the road or the fight). F switches full screen
+    /// (in the Editor: the Game view fills the Editor window).
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
     public partial class PanouTest : MonoBehaviour
     {
         public const string ScenaLupta = "Test_LuptaPadure";
         static readonly string[] k_Momente = { "Dimineață", "Amiază", "Seară", "Noapte" };
+        static readonly string[] k_Vremi = { "Senin", "Ceață", "Ploaie", "Torențială" };
 
         static readonly Color k_Fundal = new Color(0.07f, 0.07f, 0.09f, 0.94f);
         static readonly Color k_Antet = new Color(0.12f, 0.12f, 0.15f, 1f);
@@ -35,7 +37,7 @@ namespace FangsHonor.Test
 
         static PanouTest s_Panou;
 
-        int m_Aliati = 4, m_Lupi = 4, m_Moment = 1;
+        int m_Aliati = 4, m_Lupi = 4, m_Moment = 1, m_Vreme;
         bool m_Dreapta;
         GameObject m_Canvas;
         RectTransform m_Panou;
@@ -43,6 +45,7 @@ namespace FangsHonor.Test
         readonly UnityEngine.UI.Image[] m_LocuriAliati = new UnityEngine.UI.Image[AsezareLupta.Locuri];
         readonly UnityEngine.UI.Image[] m_LocuriLupi = new UnityEngine.UI.Image[AsezareLupta.Locuri];
         readonly List<UnityEngine.UI.Image> m_ButoaneMoment = new List<UnityEngine.UI.Image>();
+        readonly List<UnityEngine.UI.Image> m_ButoaneVreme = new List<UnityEngine.UI.Image>();
         readonly List<(UnityEngine.UI.Image buton, GameObject continut)> m_Taburi = new List<(UnityEngine.UI.Image, GameObject)>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -77,7 +80,7 @@ namespace FangsHonor.Test
             if (da)
             {
                 var mz = FindAnyObjectByType<MomentulZilei>();
-                if (mz != null) m_Moment = mz.Curent;
+                if (mz != null) { m_Moment = mz.Curent; m_Vreme = mz.VremeaCurenta; }
                 if (FindAnyObjectByType<EventSystem>() == null)
                 {
                     var es = new GameObject("EventSystem", typeof(EventSystem));
@@ -116,10 +119,19 @@ namespace FangsHonor.Test
             Reimprospateaza();
         }
 
+        void Vreme(int i)
+        {
+            m_Vreme = i;
+            var mz = FindAnyObjectByType<MomentulZilei>();
+            if (mz != null) mz.SchimbaVremea(i);   // in a scene that has it, at once
+            Reimprospateaza();
+        }
+
         void PornesteLupta()
         {
             AsezareLupta.Cerut = (m_Aliati, m_Lupi);
             MomentulZilei.Cerut = m_Moment;
+            MomentulZilei.CerutaVreme = m_Vreme;
             SceneManager.LoadScene(ScenaLupta);
         }
 
@@ -152,6 +164,8 @@ namespace FangsHonor.Test
             }
             for (int i = 0; i < m_ButoaneMoment.Count; i++)
                 m_ButoaneMoment[i].color = i == m_Moment ? k_Ales : k_Buton;
+            for (int i = 0; i < m_ButoaneVreme.Count; i++)
+                m_ButoaneVreme[i].color = i == m_Vreme ? k_Ales : k_Buton;
         }
 
         void Tab(int i)
@@ -245,6 +259,16 @@ namespace FangsHonor.Test
                 m_ButoaneMoment.Add(b.transform.parent.GetComponent<UnityEngine.UI.Image>());
             }
 
+            Text(c, "Vremea", 22f, k_Text, TextAlignmentOptions.Left, false);
+            var vremi = Rand(c, 40f, 6f, Color.clear);
+            for (int i = 0; i < k_Vremi.Length; i++)
+            {
+                int v = i;
+                var b = Buton(vremi, k_Vremi[i], () => Vreme(v), 94f, 40f);
+                b.fontSize = 18f;
+                m_ButoaneVreme.Add(b.transform.parent.GetComponent<UnityEngine.UI.Image>());
+            }
+
             var spatiu = Nou("Spatiu", c).gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             spatiu.minHeight = 8f;
             var porneste = Rand(c, 56f, 0f, Color.clear);
@@ -252,7 +276,7 @@ namespace FangsHonor.Test
             t.fontSize = 26f;
             t.transform.parent.GetComponent<UnityEngine.UI.Image>().color = k_Ales;
 
-            Text(c, "F2: panoul · F: ecran complet\nÎn luptă: 1–4 schimbă momentul zilei.", 18f, k_TextStins, TextAlignmentOptions.Left, false);
+            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nF2: panoul · F: ecran complet · 1–4: momentul zilei · V: vremea", 18f, k_TextStins, TextAlignmentOptions.Left, false);
         }
 
         TextMeshProUGUI Numar(RectTransform c, string eticheta, UnityEngine.Events.UnityAction minus, UnityEngine.Events.UnityAction plus)
