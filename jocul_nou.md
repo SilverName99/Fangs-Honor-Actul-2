@@ -99,6 +99,7 @@ Decis de autor:
     - Noaptea se văd și stele mici din particule; S le arată sau le ascunde, ca să se poată compara.
     - **De hotărât de autor:** dacă ajung filtrele sau trebuie un cer de noapte generat. Claude: ziua și seara ajung; noaptea merge cu stele și torțe, dar razele de soare pictate în mijlocul pădurii se mai văd puțin, foarte întunecate.
 - **Drumul noaptea** (idee a autorului, de hotărât): o opțiune să continui drumul noaptea, care cere torțe, obosește mai tare, crește șansa unei ambuscade și altele de felul ăsta.
+- **Vremea** (decis de autor): ceață, ploaie ușoară și ploaie torențială, pe drum și în luptă. Ceața și ploaia torențială au efecte și în luptă, și pe drum (care anume, de hotărât). Lumina torțelor e mai slabă și mai scurtă pe ploaie și pe ceață. Torța înfiptă în pământ, în luptă, are la bază o grămăjoară de pământ (imagine generată).
 
 ## Evenimentele de pe drum
 
