@@ -32,6 +32,8 @@
 //         road, drawn behind) is right above the one of the low line. Allies/enemies: how many without the test panel.
 //         The camera stays still. The strike images (ImaginiLovitura assets, Tools/unity/LovituraBuilder.cs) go to
 //         each fighter; a Lovitura on the same object shows the strikes (for now from the test panel: F2, Space, L).
+//   clock=<interface theme asset>            the day/night clock at the top middle of the screen (CeasPeEcran), showing
+//         the hour of MomentulZilei; the fight's interface has its own
 // The scene is added to the Build Settings (so the test panel can load it).
 //   group=<prefab>|<count>|<spacing>|<depth>|<speed>|<walk seconds>|<group centre on screen>|<seed>
 //         a group of characters (with TestMers) walking right together, set a little at random, not in ranks: one
@@ -234,6 +236,13 @@ public static class FundalBuilder
                 lovitura.lumina = global;
                 log.Append($"strikes: {a.imaginiAliat.name} and {a.imaginiInamic.name}; ");
             }
+        }
+
+        if (spec.TryGetValue("clock", out var clock))
+        {
+            var ceas = new GameObject("Ceas").AddComponent<FangsHonor.Interfata.CeasPeEcran>();
+            ceas.tema = AssetDatabase.LoadAssetAtPath<FangsHonor.Interfata.TemaInterfata>(clock[0]) ?? throw new Exception("no interface theme " + clock[0] + " (InterfataBuilder)");
+            log.Append("day/night clock; ");
         }
 
         Lights(spec, global, layerRenderers, camGo, screenW, size, camY, log);

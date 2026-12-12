@@ -28,6 +28,8 @@ moments=Surse/Fundaluri/Padure/padure_momente.txt
 stars=1
 # vremea (panoul F2 sau tasta V): senin, ceață, ploaie ușoară, ploaie torențială
 weather=Surse/Fundaluri/Padure/padure_vreme.txt
+# ceasul zi/noapte, sus la mijloc (arată ora momentului zilei; tastele 1–4 duc ora înainte la momentul ales)
+clock=Assets/Art/Interfata/Tema.asset
 # torțele: în mâna din față a primului (care merge în față) și a celui de-al patrulea (la mijlocul grupului)
 torches=1,4
 torch_hand=Mers|mana_fata|0.12,0

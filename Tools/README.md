@@ -50,6 +50,10 @@ Scrie și un `.json` cu pivotul.
 
 `split_alpha.py in.png prefix --join 10` desparte o imagine cu mai multe lucruri pe fundal transparent (de exemplu bălțile) în câte o imagine pentru fiecare. Stropii mai apropiați de un lucru decât `--join` pixeli rămân cu el.
 
+`clean_haze.py in.png out.png` șterge aburul alb, aproape transparent, pe care GPT Image îl lasă uneori pe un fundal „transparent” (pixelii aproape transparenți și aproape albi).
+
+`pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>"` pune imaginile interfeței de luptă în `Assets/Art/Interfata`: piese din interfața Actului 1, fețe tăiate din portrete și imaginile generate (`Surse/Interfata/generate`), curățate de abur și tăiate la ce se vede. Taie și golul ramei ceasului într-o mască și scrie unde cad orizontul și raza discului. Ce, de unde și de ce: `Surse/Interfata/README.md`.
+
 ## fundal/: straturi de fundal care se repetă (Python)
 
 `tile_h.py in.png out.png` face un strat să se repete fără cusătură pe orizontală.
@@ -99,6 +103,9 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `LovituraBuilder.cs`
   - `Build`: din `Surse/lovituri.txt`, fișa de lovituri a fiecărui personaj (`ImaginiLovitura`, în `Assets/Art/Lovituri/`): imaginea cu el lovind și cea cu el lovit, importate ca sprite-uri. Află singur la ce margini e tăiată fiecare imagine (pixeli opaci pe margine), ca lupta să țină marginile acelea în afara ecranului. Imaginile vin tăiate la alfa fără margine (`crop_alpha.py --margin 0`).
   - Lupta le ia prin `battle=` (două câmpuri în plus), iar componenta `Lovitura` le arată.
+- `InterfataBuilder.cs`
+  - `Build`: din `Surse/interfata.txt`, cum se importă fiecare folder de imagini al interfeței (sprite-uri, mărimea, marginile 9-slice) și tema (`TemaInterfata`, `Assets/Art/Interfata/Tema.asset`): fiecare cheie pune câmpul cu același nume.
+  - Ceasul zi/noapte (`CeasZiNoapte`) îl ia din temă; pe drum îl pune `clock=` din `FundalBuilder` (`CeasPeEcran`), în luptă interfața de luptă.
 - `FontBuilder.cs`
   - `Static`: un font TextMeshPro cu un set fix de caractere (ASCII, Latin-1, diacriticele românești și semnele din texte), care nu se mai schimbă singur pe disc când rulează jocul.
     - Grupul e așezat puțin la întâmplare, nu pe rânduri: unul după altul, la distanța aleasă (fiecare cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului. Cei mai din spate sunt mai sus și desenați în spatele celorlalți. Sămânța alege așezarea, mereu aceeași. Camera ține mijlocul grupului în locul ales de pe ecran.

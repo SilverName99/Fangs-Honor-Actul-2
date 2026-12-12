@@ -12,7 +12,10 @@ namespace FangsHonor.Lumina
     /// weaker, sinks the far layers into fog (sheets of fog in front of them, fog drifting behind the characters and
     /// along the ground), lets rain fall (with splashes on the road when it pours, and drops sliding down the screen, as
     /// on a wet lens, bending what is behind them: few and faint in light rain, many and clear in a downpour), dims the
-    /// torches and hides the stars. Both change smoothly. Keys: 1-4 the moment, V the next weather, S the stars on or off. A scene loaded with
+    /// torches and hides the stars. Both change smoothly. The light follows an hour of the day (<see cref="Ora"/>, shown by
+    /// the day/night clock): each moment is whole at its hour and the light passes from one to the next in between, so
+    /// a fight's rounds, each moving the hour on a little, take it slowly towards evening. Choosing a moment moves the
+    /// hour forward to it. Keys: 1-4 the moment, V the next weather, S the stars on or off. A scene loaded with
     /// <see cref="Cerut"/> / <see cref="CerutaVreme"/> set (by the test panel) starts with them.
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
@@ -91,6 +94,16 @@ namespace FangsHonor.Lumina
         [Tooltip("Dacă tastele 1-4, V și S lucrează.")]
         public bool taste = true;
 
+        [Header("Ora")]
+        [Tooltip("Ora din zi la care e deplin fiecare moment, în ordinea din „Momente” (dimineață, amiază, seară, noapte). Între ele, lumina trece treptat de la unul la altul.")]
+        public float[] oreMomente = { 7.5f, 13f, 18.5f, 22f };
+
+        [Tooltip("Momentul care e noaptea: rămâne deplin de la ora lui până la „Sfârșitul nopții”.")]
+        public int noaptea = 3;
+
+        [Tooltip("Ora la care se termină noaptea deplină și începe să se lumineze.")]
+        public float sfarsitNoapte = 4.5f;
+
         [Header("Vremea")]
         public List<Vreme> vremi = new List<Vreme>();
 
@@ -138,11 +151,18 @@ namespace FangsHonor.Lumina
         [Tooltip("Câte picături pe ecran pe secundă la ploaie deplină.")]
         public float picaturiEcranPeSecunda = 2.5f;
 
+        /// <summary>The moment nearest to the hour now (the one the light is closest to).</summary>
         public int Curent { get; private set; }
         public int VremeaCurenta { get; private set; }
 
-        Moment m_M, m_MDe, m_MSpre;
-        float m_MT = 1f;
+        /// <summary>The hour of the day now, 0..24 (the clock shows it).</summary>
+        public float Ora => Mathf.Repeat(m_Ora, 24f);
+
+        /// <summary>True while the hour is moving towards a new one.</summary>
+        public bool OraSeMisca => m_OraT < 1f;
+
+        Moment m_M;
+        float m_Ora = 13f, m_OraDe, m_OraSpre, m_OraT = 1f, m_OraDurata = 2f;
         Vreme m_V, m_VDe, m_VSpre;
         float m_VT = 1f;
         MaterialPropertyBlock m_Bloc;
@@ -234,15 +254,81 @@ namespace FangsHonor.Lumina
             AplicaAcum(Curent);
         }
 
-        /// <summary>Goes to moment i over <see cref="durata"/> seconds.</summary>
+        /// <summary>
+        /// Goes to moment i over <see cref="durata"/> seconds: the hour moves forward to the moment's hour (through the
+        /// moments between, so from noon to night the light passes through evening).
+        /// </summary>
         public void Schimba(int i)
         {
             if (i < 0 || i >= momente.Count)
                 return;
-            m_MDe = m_M ?? momente[i];
-            m_MSpre = momente[i];
-            m_MT = 0f;
+            if (!AreOra(i))
+            {
+                m_M = momente[i];
+                Curent = i;
+                Compune();
+                return;
+            }
+            float inainte = Mathf.Repeat(oreMomente[i] - Ora, 24f);
+            if (inainte > 0.01f)
+                MutaOra(m_Ora + inainte, durata);
             Curent = i;
+        }
+
+        /// <summary>Moves the hour forward by <paramref name="ore"/> hours over <paramref name="secunde"/> seconds (a fight's round: 10 minutes).</summary>
+        public void AvanseazaOra(float ore, float secunde)
+        {
+            float de = m_OraT < 1f ? m_OraSpre : m_Ora;   // a move already under way: the new one starts where it ends
+            MutaOra(de + ore, secunde);
+        }
+
+        /// <summary>The hour, at once (0..24).</summary>
+        public void SeteazaOra(float ora)
+        {
+            m_Ora = ora;
+            m_OraT = 1f;
+            m_M = MomentLaOra(m_Ora, out int aproape);
+            Curent = aproape;
+            Compune();
+        }
+
+        void MutaOra(float spre, float secunde)
+        {
+            m_OraDe = m_Ora;
+            m_OraSpre = spre;
+            m_OraDurata = Mathf.Max(0.01f, secunde);
+            m_OraT = 0f;
+        }
+
+        bool AreOra(int i) => oreMomente != null && i < oreMomente.Length;
+
+        /// <summary>
+        /// The light at an hour: the two moments around it, mixed by how far the hour is between theirs. The night
+        /// stays whole from its hour until <see cref="sfarsitNoapte"/>.
+        /// </summary>
+        Moment MomentLaOra(float ora, out int aproape)
+        {
+            int n = Mathf.Min(momente.Count, oreMomente?.Length ?? 0);
+            aproape = Mathf.Clamp(Curent, 0, Mathf.Max(0, momente.Count - 1));
+            if (n == 0)
+                return momente.Count > 0 ? momente[aproape] : null;
+            bool cuNoapte = noaptea >= 0 && noaptea < n;
+            var ore = new float[n + (cuNoapte ? 1 : 0)];
+            var ce = new int[ore.Length];
+            for (int i = 0; i < n; i++) { ore[i] = Mathf.Repeat(oreMomente[i], 24f); ce[i] = i; }
+            if (cuNoapte) { ore[n] = Mathf.Repeat(sfarsitNoapte, 24f); ce[n] = noaptea; }
+            System.Array.Sort(ore, ce);
+            float h = Mathf.Repeat(ora, 24f);
+            int k = ore.Length - 1;                      // the last point at or before h (wrapping round midnight)
+            for (int i = 0; i < ore.Length; i++)
+                if (ore[i] <= h) k = i;
+            int k2 = (k + 1) % ore.Length;
+            float de = ore[k], spre = ore[k2];
+            if (spre <= de) spre += 24f;
+            float hh = h < de ? h + 24f : h;
+            float t = Mathf.Clamp01((hh - de) / Mathf.Max(0.01f, spre - de));
+            aproape = t < 0.5f ? ce[k] : ce[k2];
+            return ce[k] == ce[k2] ? momente[ce[k]] : Amesteca(momente[ce[k]], momente[ce[k2]], Lin(t));
         }
 
         /// <summary>Goes to weather i over <see cref="durata"/> seconds.</summary>
@@ -256,14 +342,15 @@ namespace FangsHonor.Lumina
             VremeaCurenta = i;
         }
 
-        /// <summary>Moment i at once (also in edit mode), with the weather there is now.</summary>
+        /// <summary>Moment i at once (also in edit mode), with the weather there is now; the hour goes to the moment's hour.</summary>
         public void AplicaAcum(int i)
         {
             if (i < 0 || i >= momente.Count)
                 return;
             Curent = i;
             m_M = momente[i];
-            m_MT = 1f;
+            if (AreOra(i)) m_Ora = oreMomente[i];
+            m_OraT = 1f;
             Compune();
         }
 
@@ -296,10 +383,12 @@ namespace FangsHonor.Lumina
                 }
             }
             bool schimbat = false;
-            if (m_MT < 1f)
+            if (m_OraT < 1f)
             {
-                m_MT = Mathf.Min(1f, m_MT + Time.deltaTime / Mathf.Max(0.01f, durata));
-                m_M = Amesteca(m_MDe, m_MSpre, Lin(m_MT));
+                m_OraT = Mathf.Min(1f, m_OraT + Time.deltaTime / m_OraDurata);
+                m_Ora = Mathf.Lerp(m_OraDe, m_OraSpre, Lin(m_OraT));
+                m_M = MomentLaOra(m_Ora, out int aproape);
+                Curent = aproape;
                 schimbat = true;
             }
             if (m_VT < 1f)
