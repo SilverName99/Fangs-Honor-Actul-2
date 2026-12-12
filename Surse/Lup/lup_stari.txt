@@ -1,0 +1,7 @@
+# Stările lupului (Lup.controller): doar statul în luptă (inamicii n-au mers, decis de autor). Faza (0..1) spune de unde
+# pornește bucla, ca într-o haită fiecare lup să respire altfel.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Lup/lup_stari.txt"]'
+controller=Assets/Art/Personaje/Lup/Lup.controller
+param=Faza,float
+cycle_offset=Faza
+state=Stat,Assets/Art/Personaje/Lup/Lup_Stat.anim

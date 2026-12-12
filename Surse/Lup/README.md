@@ -1,0 +1,42 @@
+# Lupul: sursele
+
+Imaginile stau doar pe PC (prin `.gitignore`); în git intră doar specificațiile, adică fișierele text de aici.
+
+## Statul în luptă
+
+Inamicii au doar statul în luptă, fără mers (decis de autor).
+
+**Sursa:** `lup_idle.png` (717×472), copiată din Actul 1 (`Actul 1/Personaje/Lup/Lup idle.png`), la cererea autorului, adusă la RGBA. Lupul privește spre stânga.
+
+**Specificațiile:**
+- `lup_idle.rig.json`: 21 de oase și 9 bucăți.
+  - Oasele: spatele (rădăcina, la șold), pieptul, gâtul, capul, cele două urechi, coada din 3 bucăți și 4 picioare cu câte 3 oase. Picioarele sunt `a` și `b` în față, `c` și `d` în spate; `a` și `d` sunt cele dinspre noi.
+  - Bucățile sunt moi, pe lanțurile lor de oase, în afară de urechi.
+  - Completările acoperă ce e ascuns: gâtul sub cap, vârful piciorului din față sub falcă, pieptul și șoldul sub picioarele dinspre noi, capetele picioarelor dinspre fundal sub trunchi, rădăcina cozii și marginea ei de lângă piciorul din spate.
+  - Contururile le-a trasat Claude după desen; se pot muta în editorul de contururi (mai jos).
+- `lup_idle.txt`: animația (1,6 s). Corpul coboară 4 px și se lasă puțin în față, iar labele rămân pe loc. Pieptul respiră, capul mârâie ușor după corp, urechile se mișcă puțin, pe rând, iar coada se leagănă mai mult spre vârf.
+- `lup_stari.txt`: Animator-ul, cu o singură stare, „Stat”. Parametrul `Faza` (0..1) spune de unde pornește bucla, ca într-o haită fiecare lup să respire altfel.
+
+**Mărimea:** PPU 135, adică ~3,2 unități: un lup mare, cu spatele cam la jumătatea înălțimii lui Vale în luptă (6,6 unități).
+
+**Ce iese în Unity:**
+- `Assets/Art/Personaje/Lup/Lup.psb`;
+- `Lup_Stat.anim` și `Lup.controller`;
+- `Lup.prefab`, varianta PSB-ului cu Animator și Sorting Group.
+
+**Refacerea** (Git Bash, din rădăcina proiectului, cu Editorul deschis):
+
+```bash
+python Tools/rig/rig_cut.py Surse/Lup/lup_idle.rig.json _teste/lup/bucati
+python Tools/rig/rig_mesh.py _teste/lup/bucati _teste/lup/lup_idle.rig.txt
+python Tools/rig/rig_psb.py _teste/lup/bucati Assets/Art/Personaje/Lup/Lup.psb
+U="unity command script run --project-path ."
+L=Assets/Art/Personaje/Lup
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$L/Lup.psb\", 135]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args "[\"$L/Lup.psb\", \"_teste/lup/lup_idle.rig.txt\"]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Lup/lup_idle.txt"]'
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Lup/lup_stari.txt"]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$L/Lup.psb\", \"$L/Lup.prefab\", \"$L/Lup.controller\"]"
+```
+
+**Contururile și oasele** se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Lup/lup_idle.rig.json _teste/lup/editor_contururi.html`.

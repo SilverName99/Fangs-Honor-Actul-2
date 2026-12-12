@@ -1,0 +1,32 @@
+# Lupul stă în luptă, ca în Darkest Dungeon: e gata de atac, corpul coboară și urcă puțin, labele rămân pe loc, pieptul
+# respiră, capul mârâie ușor, coada se leagănă, urechile se mișcă puțin. Lupul privește spre stânga, cum e desenat.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Lup/lup_idle.txt"]'
+psb=Assets/Art/Personaje/Lup/Lup.psb
+clip=Assets/Art/Personaje/Lup/Lup_Stat.anim
+seconds=1.6
+keys=32
+facing=left
+ppu=135
+
+# corpul: coboară 4 px și se lasă 3 px în față; pieptul se umflă (faza 0.5 = plin când e sus)
+root=spate
+bob=4,0
+sway=3,0
+breathe=piept,0.004,0.015,0.5
+plant=umar_a,antebrat_a,laba_a
+plant=umar_b,antebrat_b,laba_b
+plant=coapsa_c,gamba_c,laba_c
+plant=coapsa_d,gamba_d,laba_d
+
+# gâtul și capul: mârâitul, capul coboară și urcă puțin după corp
+wobble=gat,-1.0,0.10
+wobble=cap,1.6,0.22
+
+# urechile, puțin și pe rând
+wobble=ureche_aproape,3.0,0.30
+wobble=ureche_departe,-2.5,0.45
+
+# coada se leagănă, vârful mai mult și mai târziu (la rădăcină puțin, ca să nu se depărteze de piciorul din spate)
+wobble=coada1,1.2,0.15
+wobble=coada2,3.0,0.25
+wobble=coada3,5.0,0.35

@@ -126,6 +126,7 @@ Decis de autor:
 - **Animații doar pentru mers** (pe drum) **și pentru așteptarea din luptă** (idle) (decis de autor).
 - **Așezarea în luptă** (decis de autor): cel mult **6 contra 6** (la DD sunt 4 contra 4; 9 ar lungi prea mult luptele). Fiecare tabără are **2 linii, una sus și una jos, cu câte 3 locuri: în față, la mijloc și în spate** (nu cele 3 linii cu față și spate din Actul 1). **Unele abilități se pot folosi doar din anumite locuri** (decis de autor); care anume, de hotărât la fiecare abilitate.
 - **Inamicii au doar statul în luptă**, fără mers (decis de autor): apar direct în luptă.
+  - **Făcut: lupul** (12 decembrie 2026; autorul n-a văzut încă): din poza de luptă din Actul 1 (`Personaje/Lup/Lup idle.png`), pe 21 de oase, cu uneltele din `Tools/`. Respiră, corpul coboară și urcă cu labele pe loc, capul mârâie, coada se leagănă și urechile se mișcă puțin. E un lup mare, cu spatele cam la jumătatea înălțimii lui Vale. Fiecare lup din haită pornește bucla din alt punct. Contururile le-a trasat Claude; autorul le poate muta în editorul de contururi. Rețeta: `Surse/Lup/README.md`.
 - **Panoul de test (F2)**, ca în Actul 1 (cerut de autor): pornește o luptă de test, cu câți contra câți, momentul zilei și altele, ca testarea să fie ușoară.
 - **Surprinderea** (decis de autor, asemănător cu DD): dacă grupul e surprins de o luptă, nu-și poate aranja personajele la început; dacă nu e surprins, le aranjează.
 
