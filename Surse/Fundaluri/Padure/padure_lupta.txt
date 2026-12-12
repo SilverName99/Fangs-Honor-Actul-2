@@ -20,5 +20,5 @@ ground_torch=-14.8,1.7
 # battle=aliat|inamic|x-ul aliatului din față|distanța dintre aliați|x-ul inamicului din față|distanța dintre inamici|cât de departe e linia de sus|câți aliați|câți inamici
 # Fiecare tabără: 2 linii (sus = mai în spate pe drum, desenată în spate) cu câte 3 locuri: față, mijloc, spate (decis de
 # autor). Linia de sus e cu 1.8 unități (~90 px) mai sus și cu o jumătate de loc mai spre margine, ca să se vadă printre
-# cei din față. Lupii sunt mai lungi decât Vale, deci locurile lor sunt mai rare. Fără panou: 4 contra 4.
-battle=Assets/Art/Personaje/Vale/Vale.prefab|Assets/Art/Personaje/Lup/Lup.prefab|-2.6|4.0|4.6|4.8|1.8|4|4
+# cei din față. Lupii (~5,6 unități lungime) sunt mai lungi decât Vale, deci locurile lor sunt mai rare. Fără panou: 4 contra 4.
+battle=Assets/Art/Personaje/Vale/Vale.prefab|Assets/Art/Personaje/Lup/Lup.prefab|-2.6|4.0|4.9|5.3|1.8|4|4

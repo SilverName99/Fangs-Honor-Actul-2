@@ -35,7 +35,7 @@ ScriptedImporter:
     spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 135
+    spritePixelsToUnits: 120.5
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -112,7 +112,7 @@ ScriptedImporter:
     spriteID: 954bc995000000000000000000000000
     spriteBone:
     - name: ureche_aproape
-      guid: cc59835f8d9b96b48a1c1c8400d09226
+      guid: ed55fe4d48e355b46a66bb1df3668c61
       position: {x: 35, y: 11, z: 0}
       rotation: {x: 0, y: 0, z: 0.5473487, w: 0.83690464}
       length: 69.856995
@@ -187,7 +187,7 @@ ScriptedImporter:
     spriteID: 2b783391000000000000000000000000
     spriteBone:
     - name: gat
-      guid: d447fa3a27e5057409e1b7370e0c9224
+      guid: ac7653fee7be1f54da42ce9f98684a30
       position: {x: 248, y: 158, z: 0}
       rotation: {x: 0, y: 0, z: -0.99443513, w: 0.105350815}
       length: 71.5891
@@ -196,7 +196,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283216895
     - name: cap
-      guid: ad5ba70c22b4dd045bceb2c338de1390
+      guid: 81a56c7688bbc7348970c61d853decee
       position: {x: 71.58911, y: 0.00000059604645, z: 0}
       rotation: {x: 0, y: 0, z: 0.15962955, w: 0.987177}
       length: 177.50775
@@ -3497,7 +3497,7 @@ ScriptedImporter:
     spriteID: aa4fca83000000000000000000000000
     spriteBone:
     - name: ureche_departe
-      guid: cb8c556fefb810a4593bdbb0d437db97
+      guid: 42fc0d36ff27b3143ad8a1a63709d2eb
       position: {x: 21, y: 31, z: 0}
       rotation: {x: 0, y: 0, z: 0.81289065, w: 0.5824163}
       length: 55.97321
@@ -3572,7 +3572,7 @@ ScriptedImporter:
     spriteID: a3468be7000000000000000000000000
     spriteBone:
     - name: piept
-      guid: cef1d3a99b1f5c743ad2e61c4e992c14
+      guid: ae74a612e372edf468202a2020b709ee
       position: {x: 373, y: 284, z: 0}
       rotation: {x: 0, y: 0, z: -0.99581176, w: 0.09142746}
       length: 137.2953
@@ -3581,7 +3581,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283203839
     - name: umar_a
-      guid: 253a36b88ae6c3a41aa2ed93af5bbad8
+      guid: 471ee510c3666e04187280e8537ff5da
       position: {x: 159.58302, y: 32.484756, z: 0}
       rotation: {x: 0, y: 0, z: 0.49116305, w: 0.87106764}
       length: 56.648037
@@ -3590,7 +3590,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236223
     - name: antebrat_a
-      guid: 6b92addea17f1144cb772d3c0a0f54ab
+      guid: bc207e617ee7d7a4e82f5fbafbc71cce
       position: {x: 56.648033, y: -0.0000054836273, z: 0}
       rotation: {x: 0, y: 0, z: -0.21869482, w: 0.9757933}
       length: 129.41792
@@ -3599,7 +3599,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236172
     - name: laba_a
-      guid: dc0308dc33ba71942a2ee0640a3a9046
+      guid: 6322cb27f88cd814f8d0191c2dfe7dfa
       position: {x: 129.41794, y: 0.000011444092, z: 0}
       rotation: {x: 0, y: 0, z: -0.030681726, w: 0.9995292}
       length: 109.22454
@@ -5644,7 +5644,7 @@ ScriptedImporter:
     spriteID: 7b092de0000000000000000000000000
     spriteBone:
     - name: spate
-      guid: a3b18b87b5a19854cb3fd9badeec6cfa
+      guid: 6bf0f8fd1be6f8b49a86f899c1fa8882
       position: {x: 72, y: 292, z: 0}
       rotation: {x: 0, y: 0, z: -0.99797475, w: 0.063610926}
       length: 126.01984
@@ -5653,7 +5653,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: coapsa_d
-      guid: 927fce01189927542a23a00f7da96ccc
+      guid: 09e4ae7272b1ecf4488b66fdf76a86a5
       position: {x: 21.409328, y: 25.488047, z: 0}
       rotation: {x: 0, y: 0, z: 0.8555506, w: 0.51771927}
       length: 165.89455
@@ -5662,7 +5662,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921343
     - name: gamba_d
-      guid: 10292fb0d009b3e4a81ebabe56fd24ff
+      guid: 9a8afcf6bbf0e9a4aad5d50bafa95768
       position: {x: 165.89455, y: 0.000008404255, z: 0}
       rotation: {x: 0, y: 0, z: -0.18890594, w: 0.98199517}
       length: 79.07591
@@ -5671,7 +5671,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921395
     - name: laba_d
-      guid: f8e9a198eef87c34f9ba831a2f11c164
+      guid: c9fa068526ea87f46b11613b046c1253
       position: {x: 79.07591, y: -0.000014543533, z: 0}
       rotation: {x: 0, y: 0, z: 0.086007655, w: 0.9962945}
       length: 43.462627
@@ -8578,7 +8578,7 @@ ScriptedImporter:
     spriteID: a2521ba7000000000000000000000000
     spriteBone:
     - name: spate
-      guid: a3b18b87b5a19854cb3fd9badeec6cfa
+      guid: 6bf0f8fd1be6f8b49a86f899c1fa8882
       position: {x: 434, y: 214, z: 0}
       rotation: {x: 0, y: 0, z: -0.99797475, w: 0.063610926}
       length: 126.01984
@@ -8587,7 +8587,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: piept
-      guid: cef1d3a99b1f5c743ad2e61c4e992c14
+      guid: ae74a612e372edf468202a2020b709ee
       position: {x: 126.01983, y: -0.000008746982, z: 0}
       rotation: {x: 0, y: 0, z: 0.027897786, w: 0.9996108}
       length: 137.2953
@@ -8596,7 +8596,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283203839
     - name: gat
-      guid: d447fa3a27e5057409e1b7370e0c9224
+      guid: ac7653fee7be1f54da42ce9f98684a30
       position: {x: 137.2953, y: 0.000027045608, z: 0}
       rotation: {x: 0, y: 0, z: 0.0139908595, w: 0.9999021}
       length: 71.5891
@@ -17545,7 +17545,7 @@ ScriptedImporter:
     spriteID: 0b344c90000000000000000000000000
     spriteBone:
     - name: spate
-      guid: a3b18b87b5a19854cb3fd9badeec6cfa
+      guid: 6bf0f8fd1be6f8b49a86f899c1fa8882
       position: {x: 10, y: 245, z: 0}
       rotation: {x: 0, y: 0, z: -0.99797475, w: 0.063610926}
       length: 126.01984
@@ -17554,7 +17554,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: coada1
-      guid: dfb1dbdfb2cc4ab40a1c5af52d22034a
+      guid: 7fbd5537841c83643879d28cd0063d90
       position: {x: -15.989548, y: -38.279682, z: 0}
       rotation: {x: 0, y: 0, z: 0.8612231, w: 0.50822705}
       length: 120.20815
@@ -17563,7 +17563,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4293283071
     - name: coada2
-      guid: 82dfe09372e59fc49a8e7e486c9e595c
+      guid: f8aba866853c0c740964a72169ffaaac
       position: {x: 120.20815, y: 0.0000024735928, z: 0}
       rotation: {x: 0, y: 0, z: -0.13547958, w: 0.9907801}
       length: 90.824005
@@ -17572,7 +17572,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4289875199
     - name: coada3
-      guid: 4fc05d567b2b7b646a1e0a7ed2118ae5
+      guid: 4147093ad0628c547a251548aa48143f
       position: {x: 90.824005, y: 0.00000333786, z: 0}
       rotation: {x: 0, y: 0, z: -0.011218331, w: 0.99993706}
       length: 99.62429
@@ -20005,7 +20005,7 @@ ScriptedImporter:
     spriteID: 61506b01000000000000000000000000
     spriteBone:
     - name: spate
-      guid: a3b18b87b5a19854cb3fd9badeec6cfa
+      guid: 6bf0f8fd1be6f8b49a86f899c1fa8882
       position: {x: 190, y: 281, z: 0}
       rotation: {x: 0, y: 0, z: -0.99797475, w: 0.063610926}
       length: 126.01984
@@ -20014,7 +20014,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: coapsa_c
-      guid: 13155c37432b66f42a4d0c40b4686bd6
+      guid: 8124054df710cd24b9ee460a1b386010
       position: {x: 147.69896, y: 74.85328, z: 0}
       rotation: {x: 0, y: 0, z: 0.8764668, w: 0.48146233}
       length: 100.12492
@@ -20023,7 +20023,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294947404
     - name: gamba_c
-      guid: c8e7998ee2592514bbf7a41355d5bc5d
+      guid: 981464e9e1a4a74439387a21155b0d3f
       position: {x: 100.12492, y: -0.000003695488, z: 0}
       rotation: {x: 0, y: 0, z: -0.57437265, w: 0.818594}
       length: 67.23094
@@ -20032,7 +20032,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294934348
     - name: laba_c
-      guid: ce3fdf138a8347b48b210330f7b22359
+      guid: 0c512925edd9de743bb077e22a771283
       position: {x: 67.23094, y: -0.0000060796738, z: 0}
       rotation: {x: 0, y: 0, z: -0.18991694, w: 0.98180014}
       length: 67.00746
@@ -21791,7 +21791,7 @@ ScriptedImporter:
     spriteID: 48531b76000000000000000000000000
     spriteBone:
     - name: piept
-      guid: cef1d3a99b1f5c743ad2e61c4e992c14
+      guid: ae74a612e372edf468202a2020b709ee
       position: {x: 183, y: 296, z: 0}
       rotation: {x: 0, y: 0, z: -0.99581176, w: 0.09142746}
       length: 137.2953
@@ -21800,7 +21800,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283203839
     - name: umar_b
-      guid: c48aadd8fc1d7b344a64ca158743274b
+      guid: d7a4fab613af525499a6b8c58eee3204
       position: {x: 65.333626, y: 12.309247, z: 0}
       rotation: {x: 0, y: 0, z: 0.861931, w: 0.50702554}
       length: 59.665737
@@ -21809,7 +21809,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4289920844
     - name: antebrat_b
-      guid: fa581c5997b415945911e7fd6d513186
+      guid: 272161f27a7a13148882ded139897434
       position: {x: 59.665737, y: -0.00000071525574, z: 0}
       rotation: {x: 0, y: 0, z: -0.5550142, w: 0.8318409}
       length: 177.58942
@@ -21818,7 +21818,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4293328716
     - name: laba_b
-      guid: b6628c76f80e77743a7239b3bb772bc1
+      guid: 13beb65b7f2674a41bed8b080b0aaf69
       position: {x: 177.58942, y: 0.000012040138, z: 0}
       rotation: {x: 0, y: 0, z: -0.105765395, w: 0.9943911}
       length: 73.109505
@@ -25036,7 +25036,7 @@ ScriptedImporter:
   characterData:
     bones:
     - name: spate
-      guid: a3b18b87b5a19854cb3fd9badeec6cfa
+      guid: 6bf0f8fd1be6f8b49a86f899c1fa8882
       position: {x: 545, y: 313, z: 0}
       rotation: {x: 0, y: 0, z: -0.99797475, w: 0.063610926}
       length: 126.01984
@@ -25045,7 +25045,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: piept
-      guid: cef1d3a99b1f5c743ad2e61c4e992c14
+      guid: ae74a612e372edf468202a2020b709ee
       position: {x: 126.01983, y: -0.000008746982, z: 0}
       rotation: {x: 0, y: 0, z: 0.027897786, w: 0.9996108}
       length: 137.2953
@@ -25054,7 +25054,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283203839
     - name: gat
-      guid: d447fa3a27e5057409e1b7370e0c9224
+      guid: ac7653fee7be1f54da42ce9f98684a30
       position: {x: 137.2953, y: 0.000027045608, z: 0}
       rotation: {x: 0, y: 0, z: 0.0139908595, w: 0.9999021}
       length: 71.5891
@@ -25063,7 +25063,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283216895
     - name: cap
-      guid: ad5ba70c22b4dd045bceb2c338de1390
+      guid: 81a56c7688bbc7348970c61d853decee
       position: {x: 71.58911, y: 0.00000059604645, z: 0}
       rotation: {x: 0, y: 0, z: 0.15962955, w: 0.987177}
       length: 177.50775
@@ -25072,7 +25072,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283229951
     - name: ureche_departe
-      guid: cb8c556fefb810a4593bdbb0d437db97
+      guid: 42fc0d36ff27b3143ad8a1a63709d2eb
       position: {x: 108.70509, y: -95.26908, z: 0}
       rotation: {x: 0, y: 0, z: 0.77553385, w: -0.631306}
       length: 55.97321
@@ -25081,7 +25081,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236326
     - name: ureche_aproape
-      guid: cc59835f8d9b96b48a1c1c8400d09226
+      guid: ed55fe4d48e355b46a66bb1df3668c61
       position: {x: 26.87206, y: -33.20982, z: 0}
       rotation: {x: 0, y: 0, z: 0.9513122, w: -0.3082291}
       length: 69.856995
@@ -25090,7 +25090,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236274
     - name: umar_a
-      guid: 253a36b88ae6c3a41aa2ed93af5bbad8
+      guid: 471ee510c3666e04187280e8537ff5da
       position: {x: 159.58302, y: 32.484756, z: 0}
       rotation: {x: 0, y: 0, z: 0.49116305, w: 0.87106764}
       length: 56.648037
@@ -25099,7 +25099,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236223
     - name: antebrat_a
-      guid: 6b92addea17f1144cb772d3c0a0f54ab
+      guid: bc207e617ee7d7a4e82f5fbafbc71cce
       position: {x: 56.648033, y: -0.0000054836273, z: 0}
       rotation: {x: 0, y: 0, z: -0.21869482, w: 0.9757933}
       length: 129.41792
@@ -25108,7 +25108,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236172
     - name: laba_a
-      guid: dc0308dc33ba71942a2ee0640a3a9046
+      guid: 6322cb27f88cd814f8d0191c2dfe7dfa
       position: {x: 129.41794, y: 0.000011444092, z: 0}
       rotation: {x: 0, y: 0, z: -0.030681726, w: 0.9995292}
       length: 109.22454
@@ -25117,7 +25117,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4286644044
     - name: umar_b
-      guid: c48aadd8fc1d7b344a64ca158743274b
+      guid: d7a4fab613af525499a6b8c58eee3204
       position: {x: 65.333626, y: 12.309247, z: 0}
       rotation: {x: 0, y: 0, z: 0.861931, w: 0.50702554}
       length: 59.665737
@@ -25126,7 +25126,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4289920844
     - name: antebrat_b
-      guid: fa581c5997b415945911e7fd6d513186
+      guid: 272161f27a7a13148882ded139897434
       position: {x: 59.665737, y: -0.00000071525574, z: 0}
       rotation: {x: 0, y: 0, z: -0.5550142, w: 0.8318409}
       length: 177.58942
@@ -25135,7 +25135,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4293328716
     - name: laba_b
-      guid: b6628c76f80e77743a7239b3bb772bc1
+      guid: 13beb65b7f2674a41bed8b080b0aaf69
       position: {x: 177.58942, y: 0.000012040138, z: 0}
       rotation: {x: 0, y: 0, z: -0.105765395, w: 0.9943911}
       length: 73.109505
@@ -25144,7 +25144,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294960460
     - name: coapsa_c
-      guid: 13155c37432b66f42a4d0c40b4686bd6
+      guid: 8124054df710cd24b9ee460a1b386010
       position: {x: 147.69896, y: 74.85328, z: 0}
       rotation: {x: 0, y: 0, z: 0.8764668, w: 0.48146233}
       length: 100.12492
@@ -25153,7 +25153,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294947404
     - name: gamba_c
-      guid: c8e7998ee2592514bbf7a41355d5bc5d
+      guid: 981464e9e1a4a74439387a21155b0d3f
       position: {x: 100.12492, y: -0.000003695488, z: 0}
       rotation: {x: 0, y: 0, z: -0.57437265, w: 0.818594}
       length: 67.23094
@@ -25162,7 +25162,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294934348
     - name: laba_c
-      guid: ce3fdf138a8347b48b210330f7b22359
+      guid: 0c512925edd9de743bb077e22a771283
       position: {x: 67.23094, y: -0.0000060796738, z: 0}
       rotation: {x: 0, y: 0, z: -0.18991694, w: 0.98180014}
       length: 67.00746
@@ -25171,7 +25171,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921292
     - name: coapsa_d
-      guid: 927fce01189927542a23a00f7da96ccc
+      guid: 09e4ae7272b1ecf4488b66fdf76a86a5
       position: {x: 21.409328, y: 25.488047, z: 0}
       rotation: {x: 0, y: 0, z: 0.8555506, w: 0.51771927}
       length: 165.89455
@@ -25180,7 +25180,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921343
     - name: gamba_d
-      guid: 10292fb0d009b3e4a81ebabe56fd24ff
+      guid: 9a8afcf6bbf0e9a4aad5d50bafa95768
       position: {x: 165.89455, y: 0.000008404255, z: 0}
       rotation: {x: 0, y: 0, z: -0.18890594, w: 0.98199517}
       length: 79.07591
@@ -25189,7 +25189,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921395
     - name: laba_d
-      guid: f8e9a198eef87c34f9ba831a2f11c164
+      guid: c9fa068526ea87f46b11613b046c1253
       position: {x: 79.07591, y: -0.000014543533, z: 0}
       rotation: {x: 0, y: 0, z: 0.086007655, w: 0.9962945}
       length: 43.462627
@@ -25198,7 +25198,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921446
     - name: coada1
-      guid: dfb1dbdfb2cc4ab40a1c5af52d22034a
+      guid: 7fbd5537841c83643879d28cd0063d90
       position: {x: -15.989548, y: -38.279682, z: 0}
       rotation: {x: 0, y: 0, z: 0.8612231, w: 0.50822705}
       length: 120.20815
@@ -25207,7 +25207,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4293283071
     - name: coada2
-      guid: 82dfe09372e59fc49a8e7e486c9e595c
+      guid: f8aba866853c0c740964a72169ffaaac
       position: {x: 120.20815, y: 0.0000024735928, z: 0}
       rotation: {x: 0, y: 0, z: -0.13547958, w: 0.9907801}
       length: 90.824005
@@ -25216,7 +25216,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4289875199
     - name: coada3
-      guid: 4fc05d567b2b7b646a1e0a7ed2118ae5
+      guid: 4147093ad0628c547a251548aa48143f
       position: {x: 90.824005, y: 0.00000333786, z: 0}
       rotation: {x: 0, y: 0, z: -0.011218331, w: 0.99993706}
       length: 99.62429

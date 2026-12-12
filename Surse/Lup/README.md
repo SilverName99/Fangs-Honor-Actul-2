@@ -17,7 +17,7 @@ Inamicii au doar statul în luptă, fără mers (decis de autor).
 - `lup_idle.txt`: animația (1,6 s). Șoldurile coboară 3 px, iar pieptul doar ~1,5 px (spatele se rotește puțin în jurul șoldului), ca la un lup gata de salt; labele rămân pe loc. Picioarele din față se îndoaie ușor din umăr și din cot, pe oasele puse de autor: un umăr scurt, un antebraț lung și laba. Pieptul respiră, capul mârâie ușor după corp, iar urechile se mișcă puțin, pe rând. Coada se leagănă doar spre piciorul din spate și înapoi, mai mult spre vârf: dacă s-ar depărta de el, s-ar vedea golul și completarea dintre ei.
 - `lup_stari.txt`: Animator-ul, cu o singură stare, „Stat”. Parametrul `Faza` (0..1) spune de unde pornește bucla, ca într-o haită fiecare lup să respire altfel.
 
-**Mărimea:** PPU 135, adică ~3,2 unități: un lup mare, cu spatele cam la jumătatea înălțimii lui Vale în luptă (6,6 unități).
+**Mărimea:** PPU 120,5, adică ~3,6 unități înălțime și ~5,6 lungime: un lup mare, cu spatele puțin peste jumătatea înălțimii lui Vale în luptă (6,6 unități). La început era PPU 135; autorul l-a vrut cu 12% mai mare.
 
 **Ce iese în Unity:**
 - `Assets/Art/Personaje/Lup/Lup.psb`;
@@ -32,7 +32,7 @@ python Tools/rig/rig_mesh.py _teste/lup/bucati _teste/lup/lup_idle.rig.txt
 python Tools/rig/rig_psb.py _teste/lup/bucati Assets/Art/Personaje/Lup/Lup.psb
 U="unity command script run --project-path ."
 L=Assets/Art/Personaje/Lup
-$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$L/Lup.psb\", 135]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$L/Lup.psb\", 120.5]"
 $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args "[\"$L/Lup.psb\", \"_teste/lup/lup_idle.rig.txt\"]"
 $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Lup/lup_idle.txt"]'
 $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Lup/lup_stari.txt"]'

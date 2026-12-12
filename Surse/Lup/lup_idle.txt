@@ -6,7 +6,7 @@ clip=Assets/Art/Personaje/Lup/Lup_Stat.anim
 seconds=1.6
 keys=32
 facing=left
-ppu=135
+ppu=120.5
 
 # corpul: șoldurile coboară 3 px, iar pieptul doar ~1,5 px (spatele se rotește puțin în jurul șoldului, cât coboară), ca
 # la un lup gata de salt; picioarele din față se îndoaie ușor din umăr și din cot. Pieptul se umflă puțin (faza 0.5 =
