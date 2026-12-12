@@ -136,7 +136,7 @@ namespace FangsHonor.Lumina
         public ParticleSystem picaturiEcran;
 
         [Tooltip("Câte picături pe ecran pe secundă la ploaie deplină.")]
-        public float picaturiEcranPeSecunda = 6f;
+        public float picaturiEcranPeSecunda = 2.5f;
 
         public int Curent { get; private set; }
         public int VremeaCurenta { get; private set; }
@@ -203,8 +203,9 @@ namespace FangsHonor.Lumina
             return tex;
         }
 
-        /// <summary>The rivulet a sliding drop leaves (32×32, along u from the running end, across v): rounded across and at
-        /// its running end; its normal across it in R (0.5 = flat).</summary>
+        /// <summary>The rivulet a sliding drop leaves (32×32, along u from the running end, across v): rounded across, round
+        /// at its running end and narrowing to a rounded tip at the other, so neither end looks cut off; its normal across
+        /// it in R (0.5 = flat).</summary>
         static Texture2D Dara()
         {
             const int n = 32;
@@ -214,8 +215,9 @@ namespace FangsHonor.Lumina
             for (int x = 0; x < n; x++)
             {
                 float across = (y + 0.5f) / n * 2f - 1f, along = (x + 0.5f) / n;
-                float cap = Mathf.Clamp01(along / 0.12f);                                     // the running end, rounded
-                float halfWidth = Mathf.Sqrt(Mathf.Max(0f, cap * (2f - cap)));
+                float cap = Mathf.Clamp01(along / 0.15f);                                     // the running end, rounded
+                float tip = Mathf.Clamp01((1f - along) / 0.35f);                              // the other end, tapering
+                float halfWidth = Mathf.Min(Mathf.Sqrt(Mathf.Max(0f, cap * (2f - cap))), Mathf.Sqrt(tip) * (0.4f + 0.6f * tip));
                 float mask = Mathf.Clamp01((halfWidth - Mathf.Abs(across)) / 0.35f);
                 px[y * n + x] = new Color(0.5f + 0.5f * across, 0.5f, 0f, mask);
             }
@@ -416,7 +418,7 @@ namespace FangsHonor.Lumina
             if (picaturiEcran != null)
             {
                 var e = picaturiEcran.emission;
-                e.rateOverTime = picaturiEcranPeSecunda * v.ploaie * v.ploaie;   // light rain: a few; a downpour: many
+                e.rateOverTime = picaturiEcranPeSecunda * Mathf.Pow(v.ploaie, 1.3f);   // light rain: about one a second; a downpour: a few more
                 Culoare(picaturiEcran, Color.Lerp(apa, Color.white, 0.5f), 0.25f + 0.65f * v.ploaie * v.ploaie,
                         v.ploaie > 0.001f || picaturiEcran.particleCount > 0);
             }

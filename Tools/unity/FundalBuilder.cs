@@ -201,6 +201,11 @@ public static class FundalBuilder
                        $"{speed} units/s for {walk}s, middle at {onScreen:0.00} of the screen; ");
         }
 
+        // the ground layer (factor 0) must reach below the screen's bottom edge, or the sky shows under it
+        foreach (var l in layerRenderers)
+            if (Mathf.Approximately(l.GetComponent<Paralaxa>().factor, 0f) && l.transform.position.y > camY - size + 0.01f)
+                log.Append($"WARNING: the screen's bottom edge (y {camY - size:0.00}) is below the bottom of {l.name} (y {l.transform.position.y:0.00}): raise camera_y; ");
+
         if (spec.TryGetValue("battle", out var battle))
         {
             var f = battle[0].Split('|').Select(x => x.Trim()).ToArray();
@@ -344,7 +349,8 @@ public static class FundalBuilder
         }
         mz.vremeLaPornire = w.TryGetValue("start", out var st) ? int.Parse(st[0], CI) - 1 : 0;
 
-        // a sheet of fog right in front of each layer that fades into it: the farther, the denser (plain colour, unlit)
+        // a sheet of fog right in front of each layer that fades into it: the farther, the denser (plain colour, unlit);
+        // a layer in front of the characters (parallax factor below 0) gets it only over its own shape, not the screen
         var dens = Floats("ceata_straturi");
         if (dens.Length != layers.Count) throw new Exception($"ceata_straturi: {dens.Length} values for {layers.Count} layers");
         var unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
@@ -353,6 +359,24 @@ public static class FundalBuilder
         for (int i = 0; i < layers.Count; i++)
         {
             if (dens[i] <= 0f) continue;
+            if (layers[i].GetComponent<Paralaxa>().factor < 0f)
+            {
+                var veil = new GameObject("Ceata peste " + layers[i].name);
+                veil.transform.SetParent(layers[i].transform, false);   // moves with the layer
+                var vr = veil.AddComponent<SpriteRenderer>();
+                vr.sprite = layers[i].sprite;
+                vr.drawMode = layers[i].drawMode;
+                vr.tileMode = layers[i].tileMode;
+                vr.size = layers[i].size;
+                vr.sharedMaterial = VeilMaterial();
+                vr.sortingLayerID = layers[i].sortingLayerID;
+                vr.sortingOrder = layers[i].sortingOrder + 3;
+                vr.color = Color.clear;
+                vr.enabled = false;
+                sheets.Add(vr);
+                sheetDens.Add(dens[i]);
+                continue;
+            }
             var go = new GameObject("Ceata peste " + layers[i].name);
             go.transform.SetParent(cam, false);
             go.transform.localPosition = new Vector3(0f, 0f, 10f);
@@ -373,7 +397,7 @@ public static class FundalBuilder
         mz.ceataPlutind = new[]
         {
             FogBand("Ceata in spate", cam, screenW, camY, -2.5f, 6f, 7f, 14f, -16, mat),   // behind the characters, over the road
-            FogBand("Ceata la sol", cam, screenW, camY, -3f, 0.5f, 6f, 11f, 45, mat),      // along the ground, in front of them
+            FogBand("Ceata la sol", cam, screenW, camY, -3f, 0.5f, 6f, 11f, 55, mat),      // along the ground, in front of them and of the foreground
         };
         mz.desimePlutire = Floats("ceata_plutire");
         mz.ploaie = Rain(cam, screenW, size, mat);
@@ -576,6 +600,20 @@ public static class FundalBuilder
         return ps;
     }
 
+    const string VeilPath = "Assets/Art/Efecte/CeataSilueta.mat";
+
+    // Fog over one sprite's shape only (FangsHonor/SilhuetaCeata): colour and thickness from the SpriteRenderer's colour.
+    static Material VeilMaterial()
+    {
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(VeilPath);
+        if (mat != null) return mat;
+        var shader = Shader.Find("FangsHonor/SilhuetaCeata") ?? throw new Exception("no shader FangsHonor/SilhuetaCeata (Assets/Shaders)");
+        mat = new Material(shader) { name = "CeataSilueta" };
+        Directory.CreateDirectory(Path.GetDirectoryName(VeilPath));
+        AssetDatabase.CreateAsset(mat, VeilPath);
+        return mat;
+    }
+
     const string DropPath = "Assets/Art/Efecte/PicaturaEcran.mat";
 
     /// <summary>The 2D renderer keeps what was drawn up to the Default sorting layer (Camera Sorting Layer Texture), so
@@ -663,10 +701,10 @@ public static class FundalBuilder
         tr.dieWithParticles = true;
         tr.inheritParticleColor = true;
         tr.textureMode = ParticleSystemTrailTextureMode.Stretch;
-        tr.widthOverTrail = new ParticleSystem.MinMaxCurve(0.8f, AnimationCurve.Linear(0f, 1f, 1f, 0.35f));   // thinning slowly behind
+        tr.widthOverTrail = new ParticleSystem.MinMaxCurve(0.8f, new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(0.7f, 0.6f), new Keyframe(1f, 0.2f)));   // thinning behind, to a tip
         var tg = new Gradient();
         tg.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                   new[] { new GradientAlphaKey(0.9f, 0f), new GradientAlphaKey(0f, 1f) });
+                   new[] { new GradientAlphaKey(0.9f, 0f), new GradientAlphaKey(0.55f, 0.6f), new GradientAlphaKey(0f, 1f) });
         tr.colorOverTrail = tg;
         return ps;
     }

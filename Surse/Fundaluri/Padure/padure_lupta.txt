@@ -2,9 +2,9 @@
 # Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Padure/padure_lupta.txt"]'
 scene=Assets/Scenes/Test_LuptaPadure.unity
 # camera mai aproape decât pe drum (1080 px = 22 unități, 49 px pe unitate): Vale în luptă are ~325 px, aproape o treime din
-# ecran; tălpile la ~240 px de marginea de jos; camera stă pe mijlocul celor două tabere pline (6 contra 6)
+# ecran; marginea de jos a ecranului (y -4.35) cade pe drum (care începe la y -4.47), altfel se vede jos o fâșie de cer; camera stă pe mijlocul celor două tabere pline (6 contra 6)
 camera_size=11
-camera_y=6.2
+camera_y=6.65
 camera_x=2.9
 # straturile, la fel ca pe drum (padure_drum.txt)
 layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50|Fundal

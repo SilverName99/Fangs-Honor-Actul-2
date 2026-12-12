@@ -10,9 +10,10 @@ vreme=Ploaie torentiala|0.58|0.6|0.35|1|0.5
 # vremea de la pornire (1 = prima)
 start=1
 # cât de deasă e pânza de ceață din fața fiecărui strat, la ceață deplină (cer departe mijloc drum prim-plan; 0 = fără):
-# departele aproape dispare, mijlocul se estompează, drumul doar puțin
-ceata_straturi=0.3 0.62 0.45 0.16 0
-# ceața care plutește: în spatele personajelor și la sol, prin fața lor
+# departele aproape dispare, mijlocul se estompează, drumul doar puțin; prim-planul (în fața personajelor) e acoperit
+# doar pe forma lui, nu tot ecranul
+ceata_straturi=0.3 0.62 0.45 0.16 0.4
+# ceața care plutește: în spatele personajelor și la sol, prin fața lor și a prim-planului
 ceata_plutire=0.45 0.3
 # bălțile de noroi de pe drum, doar când toarnă (generate cu Seedream, Surse/Efecte/README.md): imaginile, PPU, banda de
 # drum în care stau (y de jos, y de sus) și stratul drumului

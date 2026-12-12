@@ -48,14 +48,14 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 
 `padure_vreme.txt`: senin, ceață, ploaie ușoară, ploaie torențială. Se aleg din panoul F2 sau cu tasta V, în ambele scene.
 - Fiecare vreme spune cât din lumină rămâne, cât de cenușii devin lumina și straturile, cât de deasă e ceața, cât de tare plouă și cât din lumina torțelor rămâne. Se pune peste momentul zilei.
-- Ceața: pânze de ceață în fața straturilor (`ceata_straturi`, cele mai dese la depărtare) și ceață care plutește (`ceata_plutire`).
+- Ceața: pânze de ceață în fața straturilor (`ceata_straturi`, cele mai dese la depărtare) și ceață care plutește (`ceata_plutire`). Prim-planul, fiind în fața personajelor, nu primește o pânză pe tot ecranul, ci una doar pe forma lui (shaderul `Assets/Shaders/SilhuetaCeata.shader`); ceața de la sol trece și peste el.
 - Ploaia: dungi din particule peste tot; când toarnă, stropi pe drum, bălți de noroi cu cercuri de picături și fire de apă care se scurg pe ecran și deformează ce e în spate (shaderul `Assets/Shaders/PicaturaEcran.shader`, pe stratul de desenare „Ecran”).
 - Bălțile (`balti=`) stau pe stratul drumului, câte una din fiecare pe fiecare bucată a lui, ca să vină odată cu el.
 
 ## Lupta de test
 
 `padure_lupta.txt` face scena `Assets/Scenes/Test_LuptaPadure.unity`, pe care o pornește panoul de test (F2):
-- aceleași cinci straturi și aceleași momente ale zilei, cu camera mai aproape și nemișcată (Vale în luptă are ~325 px);
+- aceleași cinci straturi și aceleași momente ale zilei, cu camera mai aproape și nemișcată (Vale în luptă are ~325 px). Marginea de jos a ecranului cade pe drum, altfel se vede sub el o fâșie de cer; `FundalBuilder` dă un avertisment dacă se întâmplă;
 - aliații (Vale) în stânga, lupii în dreapta, fiecare tabără pe 2 linii cu câte 3 locuri: în față (spre mijloc), la mijloc și în spate. Fiecare loc de sus stă exact deasupra celui de jos, cu ~140 px mai sus pe drum, ca din cei de sus să se vadă cam până la brâu. Locurile lupilor sunt mai rare, pentru că lupii sunt mai lungi;
 - fără panou, 4 contra 4; cu panoul, câți se aleg acolo;
 - noaptea, două torțe înfipte în pământ, desenate în spatele personajelor.
