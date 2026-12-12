@@ -46,6 +46,8 @@ Scrie și un `.json` cu pivotul.
 
 `crop_alpha.py in.png out.png --height 512` taie o imagine cu fundal transparent pe ce se vede din ea și, opțional, o aduce la o înălțime. Un obiect generat (de exemplu torța) are astfel mărimea și pivotul lui, nu ale pânzei goale din jur.
 
+`mask_ellipse.py in.png out.png --center x,y --radii rx,ry --below y` estompează, sub o linie, tot ce e în afara unei elipse, de exemplu ca să rămână doar puțin pământ la baza unui băț. Cutiile `--keep` rămân neatinse.
+
 `split_alpha.py in.png prefix --join 10` desparte o imagine cu mai multe lucruri pe fundal transparent (de exemplu bălțile) în câte o imagine pentru fiecare. Stropii mai apropiați de un lucru decât `--join` pixeli rămân cu el.
 
 ## fundal/: straturi de fundal care se repetă (Python)

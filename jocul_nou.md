@@ -107,7 +107,7 @@ Decis de autor:
     - Ploaia: dungi oblice din particule, rare la ploaia ușoară, dese la cea torențială, cu stropi care sar de pe drum.
     - Picăturile pe ecran (cerute de autor): fire de apă care se scurg pe ecran, ca pe o lentilă udă, și deformează ce e în spatele lor. Puține și șterse la ploaia ușoară, mai multe și mai clare la cea torențială; mari, rare, cu viteze și drumuri diferite, fără cap (autorul: capul semăna cu un spermatozoid).
     - Bălțile de noroi (cerute de autor), doar la ploaia torențială, cu cercuri de picături pe ele, rare (3 la 120 de unități de drum, cam una la un ecran; autorul le-a vrut mult mai rare). Imaginea e generată cu Seedream (două variante, 3 credite: 251 → 248).
-    - Torțele (cerute de autor): lumina lor e mai slabă și mai scurtă (tăria 3,5 în loc de 6, raza 4,5 în loc de 7), și mai slabă pe ceață și pe ploaie. Torța înfiptă în pământ, în luptă, stă într-o grămăjoară de pământ cu pietre și frunze, generată cu Seedream (două variante, 3 credite: 248 → 245).
+    - Torțele (cerute de autor): lumina lor e mai slabă și mai scurtă (tăria 3,5 în loc de 6, raza 4,5 în loc de 7), și mai slabă pe ceață și pe ploaie. Torța înfiptă în pământ, în luptă, are la bază puțin pământ, abia vizibil (autorul a vrut grămăjoara mult mai mică); imaginea e generată cu Seedream (două variante, 3 credite: 248 → 245).
     - Totul e din lumini, culori și particule, în afară de bălți: fără imagini noi pentru cer sau ploaie.
 
 ## Evenimentele de pe drum

@@ -52,11 +52,14 @@ python Tools/img/split_alpha.py Surse/Efecte/balti.png Assets/Art/Efecte/Balta -
 
 > The same unlit wooden torch as in the first reference (rough dark wooden shaft, top wrapped in dark pitch-soaked cloth bound with twine, charred at the very top), stuck upright into the ground: its lower end is pushed into a small low mound of brown earth piled around it, with three or four small grey stones and a couple of fallen autumn leaves at the base. Seen from the side, centered, standing straight up, on a fully transparent background. No fire, no flame, no smoke, no glow. Match the painting style, colours and lighting of the references exactly (the torch and the forest road): painterly semi-realistic hand-painted game art, soft warm light from the upper left. Only the torch and its little mound of earth and stones, nothing else: no road around it, no grass patch, no hand, no text, no frame, no cast shadow.
 
-**Ce iese în Unity:** `Assets/Art/Efecte/Torta_Pamant.png` (768 px înălțime) și `TortaPamant.prefab`, cu grămăjoara pe sol și flacăra pe vârful bățului, desenată în spatele personajelor. `FundalBuilder` îl folosește la `ground_torch=`.
+**Grămăjoara mai mică:** autorul a vrut-o mult mai mică, abia vizibilă. Din imagine rămâne doar puțin pământ la baza bățului, mai șters (`mask_ellipse.py`); restul grămăjoarei și pietrele se estompează până dispar.
+
+**Ce iese în Unity:** `Assets/Art/Efecte/Torta_Pamant.png` (768 px înălțime) și `TortaPamant.prefab`, cu baza pe sol și flacăra pe vârful bățului, desenată în spatele personajelor. `FundalBuilder` îl folosește la `ground_torch=`.
 
 **Refacerea:**
 
 ```bash
-python Tools/img/crop_alpha.py Surse/Efecte/torta_pamant.png Assets/Art/Efecte/Torta_Pamant.png --height 768
+python Tools/img/mask_ellipse.py Surse/Efecte/torta_pamant.png _teste/torte/torta_pamant_mica.png --center 695,2300 --radii 125,42 --below 2090 --feather 50 --fade 0.6 --keep 632,0,758,2290
+python Tools/img/crop_alpha.py _teste/torte/torta_pamant_mica.png Assets/Art/Efecte/Torta_Pamant.png --height 768 --threshold 30
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Torch
 ```
