@@ -32,6 +32,7 @@ MonoBehaviour:
   cartea: {fileID: 21300000, guid: 251a44f808ba47644bd2dd26e84299f2, type: 3}
   paginaStanga: {fileID: 21300000, guid: cda5bd9ed03308046a03cf258aa20257, type: 3}
   paginaDreapta: {fileID: 21300000, guid: cdd3aff1b0509644cb199d5f8a198e8e, type: 3}
+  grupul: {fileID: 21300000, guid: ddb448e46c7f48349b611e9771c4ed7c, type: 3}
   aparare: {fileID: 21300000, guid: da62631230fecff4a9850661825334f7, type: 3}
   schimba: {fileID: 21300000, guid: 43f11bc75f5a6c044aed89ddd65b3204, type: 3}
   fugi: {fileID: 21300000, guid: d3497b6d1dcca0a4981bbd01b85861a2, type: 3}

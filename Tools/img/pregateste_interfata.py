@@ -44,6 +44,7 @@ ACT1 = [
     ('Lupta/fugi.png', 'Iconite/Fugi.png'),
     ('Lupta/obiect.png', 'Iconite/Obiect.png'),
     ('Inventar/ui_slot_haina.png', 'Iconite/Set.png'),
+    ('pe harta/ui_icon_personaje.png', 'Iconite/Grupul.png'),
     ('iteme/potiune_viata.png', 'Iteme/PotiuneViata.png'),
     ('iteme/pansament.png', 'Iteme/Pansament.png'),
     ('iteme/potiune_vigoare.png', 'Iteme/PotiuneVigoare.png'),

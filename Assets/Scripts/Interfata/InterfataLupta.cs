@@ -61,6 +61,7 @@ namespace FangsHonor.Interfata
         TextMeshProUGUI m_ExTitlu, m_ExText, m_CarteText;
         MiniGrila m_ExGrila;
         RectTransform m_Banner;
+        PanoulGrupului m_Grupul;
         TextMeshProUGUI m_BannerTitlu, m_BannerText, m_BannerBuon;
         Action m_BannerApasat;
 
@@ -180,7 +181,30 @@ namespace FangsHonor.Interfata
             Ui.Pune((RectTransform)m_ExGrila.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), ((RectTransform)m_ExGrila.transform).sizeDelta, new Vector2(0f, 52f));
 
             ConstruiesteBanner();
+
+            // the group's panel (the book), from a book button under the round's row, or G
+            var carte = Ui.Imagine("Grupul", sus, tema.grupul);
+            carte.preserveAspect = true;
+            Ui.Pune(carte.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(84f, 50f), new Vector2(22f, -116f));
+            var gm = LaMouse.Pe(carte.gameObject);
+            gm.intra = () => { carte.color = new Color(1f, 0.92f, 0.75f); ArataCarte("Grupul (G)", "Abilitățile fiecăruia: alege cele 4 active.", carte.rectTransform, 0f); };
+            gm.iese = () => { carte.color = Color.white; AscundeCarte(); };
+            gm.clic = () => DeschideGrupul(!m_Grupul.Deschis);
+            m_Grupul = PanoulGrupului.Creeaza(m_Canvas, tema, m_Forme, asezare, Actualizeaza);
         }
+
+        /// <summary>Opens or closes the group's panel (on the one at turn, if he is ours).</summary>
+        public void DeschideGrupul(bool da)
+        {
+            if (m_Grupul == null || m_Intunecat) return;
+            AscundeCarte();
+            AscundeExplicatia();
+            m_Grupul.Arata(da, m_Curent);
+            laGrup?.Invoke();
+        }
+
+        /// <summary>True while the group's panel is open (the fight waits for it).</summary>
+        public bool GrupulDeschis => m_Grupul != null && m_Grupul.Deschis;
 
         Medalion MedalionInGrila(RectTransform grila, int loc, bool noi)
         {
@@ -589,8 +613,11 @@ namespace FangsHonor.Interfata
                 m_Vreme.sprite = tema.Vreme(m_VremeAratata);
                 Actualizeaza();
             }
+            var tast = Keyboard.current;
+            if (tast != null && tast.gKey.wasPressedThisFrame) DeschideGrupul(!GrupulDeschis);
+            if (GrupulDeschis && tast != null && tast.escapeKey.wasPressedThisFrame) { DeschideGrupul(false); return; }
             var mouse = Mouse.current;
-            if (mouse == null || m_Intunecat) return;
+            if (mouse == null || m_Intunecat || GrupulDeschis) return;
             bool pesteUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             if (!pesteUi)
             {

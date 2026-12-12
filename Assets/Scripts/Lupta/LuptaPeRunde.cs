@@ -170,6 +170,7 @@ namespace FangsHonor.Lupta
         IEnumerator TuraInamicului(InLupta l)
         {
             yield return new WaitForSeconds(pauzaInamic);
+            while (ui.GrupulDeschis) yield return null;   // nobody attacks while the group's book is open
             var bune = l.active.FindAll(a => ReguliLupta.PoateFolosi(l, a, asezare));
             if (bune.Count == 0)
             {

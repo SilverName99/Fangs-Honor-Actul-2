@@ -37,6 +37,8 @@ namespace FangsHonor.Interfata
         public Sprite cartea;
         public Sprite paginaStanga;
         public Sprite paginaDreapta;
+        [Tooltip("Iconița care deschide panoul grupului (cartea din Actul 1).")]
+        public Sprite grupul;
 
         [Header("Iconițe")]
         public Sprite aparare;

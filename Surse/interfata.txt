@@ -51,6 +51,7 @@ inelTinta=Assets/Art/Interfata/Scena/InelTinta.png
 cartea=Assets/Art/Interfata/Grupul/Cartea.png
 paginaStanga=Assets/Art/Interfata/Grupul/Stanga.png
 paginaDreapta=Assets/Art/Interfata/Grupul/Dreapta.png
+grupul=Assets/Art/Interfata/Iconite/Grupul.png
 
 # iconițe (din Actul 1, plus lacătul și cristalul generate)
 aparare=Assets/Art/Interfata/Iconite/Aparare.png
