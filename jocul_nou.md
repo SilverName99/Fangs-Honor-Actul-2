@@ -148,6 +148,15 @@ Decis de autor:
     - Noaptea, în luptă, ard două torțe înfipte în pământ lângă aliați (decis de autor), pentru că Vale are mâinile ocupate cu sabia și scutul.
     - F pune ecranul complet, ca în primul joc; în Editor, Game view-ul umple fereastra Editorului.
 - **Surprinderea** (decis de autor, asemănător cu DD): dacă grupul e surprins de o luptă, nu-și poate aranja personajele la început; dacă nu e surprins, le aranjează.
+- **Turele pe runde, ca în DD** (decis de autor): în fiecare rundă, fiecare luptător acționează o dată, în ordinea vitezei.
+- **Ceasul din luptă** (idee a autorului, decisă): în interfață se vede ceasul cu momentul zilei, iar fiecare rundă îl duce puțin înainte. O luptă care se lungește poate ajunge până seara, iar lumina se schimbă treptat. Cât timp ține o rundă, de hotărât (**propus de Claude**: vreo 10 minute din joc).
+- **Panoul grupului** (decis de autor, ca în DD): înainte de o luptă alegi abilitățile active ale fiecăruia din grup, Vale inclusiv. Se văd și cele știute, și cele încă neînvățate, explicate pe înțeles, cu ilustrații (de exemplu, din ce locuri se folosesc și pe ce locuri lovesc). Câte abilități active, de hotărât (**propus de Claude**: 4, ca în DD).
+- **Interfața de luptă** (propusă de Claude, acceptată de autor; detaliile le arată schița):
+  - sus, scena cu cele două grupuri; sub fiecare luptător, bara de viață, cu armura gri, și iconițe mici pentru stări; semnul celui la rând și inelul roșu la țintire;
+  - sus, la mijloc, ceasul cu momentul zilei și runda; cristalul apare și el, undeva; într-un colț, vremea, cu efectul ei la mouse;
+  - jos, panoul: în stânga cel la rând (fața, numele, viața, câteva cifre, arma și setul purtat), abilitățile cu iconițe, plus Apărare, Schimbă locul, Fugi; la mouse peste o abilitate, ce face și o mini-grilă de 2×3 cu locurile de unde se folosește și pe care le lovește; în dreapta, obiectele de luptă ale grupului (decis de autor);
+  - la mouse peste un inamic: numele, viața și ce face;
+  - grafica în stilul interfeței din Actul 1, simplă, nu încărcată.
 
 ## Echipamentul care se vede
 
