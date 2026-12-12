@@ -1644,7 +1644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4305de9412e0cb4aa3c502ef2a8b760, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Test.TestMers
-  viteza: 1.891
+  viteza: 1.878
   pauzaInainte: 1
   durataMers: 6
   parametru: Viteza

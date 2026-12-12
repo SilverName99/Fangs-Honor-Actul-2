@@ -383,9 +383,12 @@ public static class AnimBuilder
     /// Spec (walk_contact.txt):
     ///   psb= rig= clip= ppu= facing=right seconds=2 keys=48 root=<pelvis bone>
     ///   leg=<thigh>,<shin>,<foot>,<heel x:y> <ball x:y> <toe x:y>    the front (landing) leg first, then the back one
+    ///       (or @name for a named point of the rig spec, e.g. @heel_near)
     ///   lift=<px the swinging foot rises>   rise=<most px the body rises at mid-stance>
     ///   swing=<near bone>,<far bone>[,<lag 0..1>]    e.g. the arms: the near one drawn back, the far one forward
-    ///   wobble2=<bone>,<degrees>,<phase>              twice per loop (once per step)
+    ///   wobble2=<bone>,<degrees>,<phase>              twice per loop (once per step); wobble= once per loop,
+    ///                                                 wobble3= three times (a flutter); tilt=<bone>,<degrees> constant
+    ///                                                 (e.g. a coat panel blown back while walking); all of them add up
     ///   follow=<bone>,<thigh>,<scale>,<lag 0..1>      e.g. a coat panel on its own bone, hanging from the belt: it
     ///                                                 swings with the thigh, less and a little later
     ///   speed_out=<file>
@@ -399,11 +402,13 @@ public static class AnimBuilder
         const float stance = 0.5f;
         float H = 0;
         var heads = new Dictionary<string, Vector2>();
+        var points = new Dictionary<string, string>();  // named points of the spec (M lines), as "x:y"
         foreach (var line in File.ReadAllLines(spec.S("rig")))
         {
             var f = line.Split(',');
             if (f[0] == "C") H = float.Parse(f[2], CI);
             if (f[0] == "B") heads[f[1]] = new Vector2(float.Parse(f[3], CI), float.Parse(f[4], CI));
+            if (f[0] == "M") points[f[1]] = f[2] + ":" + f[3];
         }
         var inst = (GameObject)UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(spec.S("psb")));
         try
@@ -413,7 +418,12 @@ public static class AnimBuilder
             string PathOf(Transform t) => AnimationUtility.CalculateTransformPath(t, inst.transform);
             var root = find(spec.S("root"));
             Vector3 anchor = root.position - new Vector3(heads[spec.S("root")].x / ppu, (H - heads[spec.S("root")].y) / ppu, 0);
-            Vector3 World(string xy) { var p = xy.Split(':'); return anchor + new Vector3(float.Parse(p[0], CI) / ppu, (H - float.Parse(p[1], CI)) / ppu, 0); }
+            Vector3 World(string xy)
+            {
+                if (xy.StartsWith("@")) xy = points.TryGetValue(xy.Substring(1), out var named) ? named : throw new Exception("no point " + xy);
+                var p = xy.Split(':');
+                return anchor + new Vector3(float.Parse(p[0], CI) / ppu, (H - float.Parse(p[1], CI)) / ppu, 0);
+            }
             float SoleAngle(Vector3 heel, Vector3 ball) => Mathf.Atan2(ball.y - heel.y, sign * (ball.x - heel.x)) * Mathf.Rad2Deg;  // + = toe up
 
             var legs = spec.All("leg").Select(l => l.Split(',')).Select(f =>
@@ -489,8 +499,13 @@ public static class AnimBuilder
 
             var swings = spec.All("swing").Select(s => s.Split(',')).Select(f => (near: find(f[0].Trim()), far: find(f[1].Trim()),
                                                                                 lag: f.Length > 2 ? float.Parse(f[2], CI) : 0f)).ToList();
-            var wobbles = spec.All("wobble2").Select(w => w.Split(','))
-                              .Select(f => (t: find(f[0].Trim()), amp: sign * float.Parse(f[1], CI), phase: float.Parse(f[2], CI))).ToList();
+            // wobble (once per loop), wobble2 (once per step), wobble3 (a quicker flutter), tilt (constant): they add up
+            var wobbles = new[] { ("wobble", 1f), ("wobble2", 2f), ("wobble3", 3f) }
+                .SelectMany(k => spec.All(k.Item1).Select(w => w.Split(','))
+                    .Select(f => (t: find(f[0].Trim()), amp: sign * float.Parse(f[1], CI), phase: float.Parse(f[2], CI), freq: k.Item2)))
+                .Concat(spec.All("tilt").Select(w => w.Split(','))
+                    .Select(f => (t: find(f[0].Trim()), amp: sign * float.Parse(f[1], CI), phase: 0f, freq: 0f)))
+                .ToList();
             var follows = spec.All("follow").Select(s => s.Split(',')).Select(f => (t: find(f[0].Trim()), thigh: find(f[1].Trim()),
                               scale: float.Parse(f[2], CI), lag: float.Parse(f[3], CI))).ToList();
             var rotated = legs.SelectMany(l => new[] { l.thigh, l.shin, l.foot })
@@ -515,7 +530,7 @@ public static class AnimBuilder
                     s.far.localEulerAngles = baseRot[s.far] - new Vector3(0, 0, half * c);
                 }
                 foreach (var w in wobbles)
-                    w.t.localEulerAngles = baseRot[w.t] + new Vector3(0, 0, w.amp * Mathf.Sin(4 * Mathf.PI * (phi - w.phase)));
+                    w.t.localEulerAngles += new Vector3(0, 0, w.freq == 0 ? w.amp : w.amp * Mathf.Sin(2 * Mathf.PI * w.freq * (phi - w.phase)));
                 for (int i = 0; i < 2; i++)
                 {
                     var g = legs[i];

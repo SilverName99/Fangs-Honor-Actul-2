@@ -303,35 +303,47 @@ public static class RigBuilder
     /// <summary>One character made of several drawings (each its own rig, e.g. walking and fighting): a root with the
     /// Animator and a Sorting Group, one child per drawing ("Name|Assets/.../X.prefab or .psb|pelvis bone"), each
     /// placed with its pelvis over the root and its feet on the root's y = 0. The children's own Animators are turned
-    /// off; only the first child is active (the Animator's clips switch them, see AnimBuilder.ForChild).</summary>
+    /// off; only the first child is active (the Animator's clips switch them, see AnimBuilder.ForChild).
+    /// Run again after a drawing's rig changed: an existing prefab is updated in place (children re-placed, missing ones
+    /// added), so scenes keep their instances and what was added to them.</summary>
     public static string Combined(string prefabPath, string controllerPath, string[] children)
     {
         var controller = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(controllerPath)
                          ?? UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
-        var root = new GameObject(Path.GetFileNameWithoutExtension(prefabPath));
+        bool exists = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null;
+        var root = exists ? PrefabUtility.LoadPrefabContents(prefabPath) : new GameObject(Path.GetFileNameWithoutExtension(prefabPath));
         var log = new StringBuilder();
         try
         {
-            root.AddComponent<Animator>().runtimeAnimatorController = controller;
-            root.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            var animator = root.GetComponent<Animator>();
+            if (animator == null) animator = root.AddComponent<Animator>();
+            animator.runtimeAnimatorController = controller;
+            if (!root.GetComponent<UnityEngine.Rendering.SortingGroup>()) root.AddComponent<UnityEngine.Rendering.SortingGroup>();
             for (int i = 0; i < children.Length; i++)
             {
                 var f = children[i].Split('|');
-                var child = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(f[1]));
+                var found = root.transform.Find(f[0]);
+                var child = found != null ? found.gameObject : (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(f[1]));
                 child.name = f[0];
                 child.transform.SetParent(root.transform, false);
+                child.SetActive(true);  // to measure it
                 foreach (var a in child.GetComponentsInChildren<Animator>(true)) a.enabled = false;
                 var all = child.GetComponentsInChildren<Transform>(true).Where(t => !t.GetComponent<Renderer>()).ToArray();
                 var pelvis = all.FirstOrDefault(t => t.name == f[2]) ?? all.First(t => t.name == f[2] + "_1");
                 var b = child.GetComponentsInChildren<Renderer>().Where(r => r.enabled && r.gameObject.activeInHierarchy)
                              .Select(r => r.bounds).Aggregate((x, y) => { x.Encapsulate(y); return x; });
-                child.transform.localPosition = new Vector3(-pelvis.position.x, -b.min.y, 0);
+                var at = child.transform.position;
+                child.transform.localPosition = new Vector3(-(pelvis.position.x - at.x), -(b.min.y - at.y), 0);
                 child.SetActive(i == 0);
-                log.Append($"{f[0]}: {b.size.y:0.00} units tall; ");
+                log.Append($"{f[0]}: {b.size.y:0.00} units tall{(found != null ? " (re-placed)" : "")}; ");
             }
             PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
         }
-        finally { Object.DestroyImmediate(root); }
+        finally
+        {
+            if (exists) PrefabUtility.UnloadPrefabContents(root);
+            else Object.DestroyImmediate(root);
+        }
         return $"{prefabPath}: {log}Animator {Path.GetFileName(controllerPath)}";
     }
 

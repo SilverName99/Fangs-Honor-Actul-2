@@ -10,6 +10,7 @@ Usage: python rig_mesh.py <pieces_dir> <out.rig.txt>
 Output lines (bones and layout in canvas pixels, y down; meshes in sprite-local pixels, origin bottom-left, y up):
   C,<width>,<height>
   B,<bone>,<parent or empty>,<head x>,<head y>,<tail x>,<tail y>
+  M,<point>,<x>,<y>                    named points of the spec (e.g. heel, ball and toe of each foot)
   L,<piece>,<main bone>,<left>,<top>,<right>,<bottom>
   P,<piece>,<bone>|<bone>|...          bones of the piece, parent first (vertex weights index this list)
   V,x,y,i0,w0,i1,w1,i2,w2,i3,w3
@@ -84,6 +85,8 @@ def apply_blends(px, py, chain, w, name):
 lines = [f"C,{W},{H}"]
 for name, b in bones.items():
     lines.append(f"B,{name},{b['parent'] or ''},{b['head'][0]},{b['head'][1]},{b['tail'][0]},{b['tail'][1]}")
+for name, (x, y) in meta.get("points", {}).items():
+    lines.append(f"M,{name},{x},{y}")
 for p in meta["pieces"]:
     main = p["chain"][1] if len(p["chain"]) > 1 else p["chain"][0]
     lines.append(f"L,{p['name']},{main},{p['left']},{p['top']},{p['right']},{p['bottom']}")

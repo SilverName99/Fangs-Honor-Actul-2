@@ -11,6 +11,8 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
   "image": "drawing.png",                       # relative to the spec file
   "sources": {"no_flaps": "drawing_edit.png"},  # optional aligned edits of the same drawing
   "bones": {"name": {"parent": null, "head": [x, y], "tail": [x, y]}, ...},   # parents first
+  "points": {"heel_near": [x, y], ...},          # optional named points (e.g. where a foot touches the ground)
+  "labels": {"thigh.head": "hip", "heel_near": "heel", ...},   # optional names shown by rig_editor.html
   "pieces": [                                    # assignment order: first match wins
     {"name": "head", "bone": "head", "polygons": [[[x, y], ...]]},
     {"name": "arm", "chain": ["torso", "upper_arm", "forearm", "hand"], "radii": [60, 40, 25], "polygons": [...]},
@@ -21,6 +23,7 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
     {"name": "torso", "bone": "torso", "rest": true}            # takes every pixel left over
   ],
   "drop": [[[x, y], ...]],                       # optional: pixels here belong to no piece
+  "leftovers": [{"to": "coat", "polygon": [...]}],   # optional: what the rest piece got here goes to another piece
   "split_by_gap": [{"left": "leg_near", "right": "leg_far", "from_y": 1345, "x_range": [680, 980], "start_x": 825}],
   "fills": [{"grow": "neck", "under": "head", "center": [x, y], "radius": 70, "stop_below_center": false},
             {"grow": "torso", "under": "sword", "polygon": [[x, y], ...]},    # a polygon instead of a circle
@@ -34,7 +37,8 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
   "draw_order": ["arm_far", "leg_far", ..., "arm_near"],      # bottom to top; every piece once
   "mesh_cell": 24,
   "crumb_alpha": 8,
-  "alpha_clean": [12, 249]                       # optional: drop a faint haze, make a nearly opaque figure opaque
+  "alpha_clean": [12, 249],                      # optional: drop a faint haze, make a nearly opaque figure opaque
+  "underlap": 3                                  # optional: each piece reaches 3 px under the pieces above it
 }
 A piece has either "bone" (rigid) or "chain" + "radii" (soft: one bone per segment, a bending band of
 half-width radii[i] around each joint after the first bone). "planes": [{"at": [x, y], "axis": [dx, dy]}, ...] (one
@@ -143,6 +147,16 @@ for p in spec["pieces"]:
     free &= ~m
 print("visible pixels with no piece:", int((free & visible).sum()))
 
+# Leftovers: pixels the rest piece got inside an area go to another piece instead (e.g. the bits of a ragged
+# hem that no outline caught, which would otherwise stay on the torso while the hem swings).
+rest_name = next((p["name"] for p in spec["pieces"] if p.get("rest")), None)
+for o in spec.get("leftovers", []):
+    if rest_name:
+        moved = owner[rest_name] & poly([o["polygon"]])
+        owner[rest_name] &= ~moved
+        owner[o["to"]] = owner.get(o["to"], np.zeros((H, W), bool)) | moved
+        print(f"leftovers: {int(moved.sum())} px from {rest_name} to {o['to']}")
+
 # 2. Optional: split two neighbouring pieces along the empty gap between them, row by row.
 for s in spec.get("split_by_gap", []):
     both = owner[s["left"]] | owner[s["right"]]
@@ -248,6 +262,21 @@ for f in spec.get("fills", []):
 # 5. Check the rest pose against the drawing, then save in draw order.
 order = spec["draw_order"]
 assert sorted(order) == sorted(pieces), f"draw_order must list every piece once: {sorted(set(pieces) ^ set(order))}"
+
+# Underlap: each piece reaches a few pixels under the pieces drawn above it, inside the figure, so where two
+# pieces only touch, the smoothed edge of the upper one never shows the background through a 1-pixel seam.
+ul = spec.get("underlap", 0)
+if ul:
+    k = np.ones((2 * ul + 1, 2 * ul + 1), np.uint8)
+    for i, name in enumerate(order):
+        above = np.zeros((H, W), bool)
+        for other in order[i + 1:]:
+            above |= pieces[other][..., 3] > 250
+        own = pieces[name][..., 3] > 8
+        band = cv2.dilate(own.astype(np.uint8), k) > 0
+        n = grow_into(pieces[name], band & above & visible & ~own, steps=ul + 1)
+        if n:
+            print(f"underlap: {name} +{n} px")
 comp = np.zeros((H, W, 4), np.float32)
 for name in order:
     pf = pieces[name].astype(np.float32) / 255
@@ -259,7 +288,7 @@ err = np.abs(comp[..., :3] - ref[..., :3] * ref[..., 3:4]).max(axis=2) * 255
 print(f"rest pose vs drawing: {int((err[visible] > 10).sum())} of {int(visible.sum())} px off by more than 10 levels")
 
 crumb = spec.get("crumb_alpha", 8)
-meta = {"canvas": [W, H], "bones": spec["bones"], "blends": spec.get("blends", []),
+meta = {"canvas": [W, H], "bones": spec["bones"], "blends": spec.get("blends", []), "points": spec.get("points", {}),
         "mesh_cell": spec.get("mesh_cell", 24), "pieces": []}
 for name in order:
     pi = pieces[name]

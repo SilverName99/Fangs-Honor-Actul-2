@@ -10,23 +10,33 @@ seconds=2
 keys=48
 root=bazin
 
-# tălpile: călcâi, ballul piciorului, vârf (pe desen); întâi piciorul din față, apoi cel din spate
-leg=coapsa_fata,gamba_fata,laba_fata,690:1521 780:1470 848:1404
-leg=coapsa_spate,gamba_spate,laba_spate,200:1470 300:1498 350:1480
+# tălpile: călcâi, talpă, vârf (punctele cu nume din vale_mers.rig.json); întâi piciorul din față, apoi cel din spate
+leg=coapsa_fata,gamba_fata,laba_fata,@calcai_fata @talpa_fata @varf_fata
+leg=coapsa_spate,gamba_spate,laba_spate,@calcai_spate @talpa_spate @varf_spate
 lift=45
 rise=14
 
 # brațele își schimbă locurile la fiecare pas (cel apropiat e desenat în spate, cel îndepărtat în față)
 swing=brat_sus_fata,brat_sus_spate
-swing=antebrat_fata,antebrat_spate,0.04
-swing=mana_fata,mana_spate,0.08
+swing=antebrat_fata,antebrat_spate,0
+swing=mana_fata,mana_spate,0.02
+# mâna din față ținută puțin mai sus (cotul puțin mai îndoit), fără să rămână în urmă
+tilt=antebrat_fata,6
+tilt=mana_fata,4
+# ...și degetele se ridică din încheietură când brațul vine în față (la jumătatea buclei)
+wobble=mana_fata,10,0.25
 
 # haina: fiecare pulpană atârnă de centură pe osul ei și se leagănă cu coapsa ei, mai puțin și puțin mai târziu
 follow=pulpana_st,coapsa_spate,0.32,0.08
 follow=pulpana_mij,coapsa_fata,0.25,0.08
-follow=pulpana_dr,coapsa_fata,0.3,0.1
 wobble2=pulpana_st,1.2,0.2
-wobble2=pulpana_dr,1.0,0.25
+
+# pulpana din dreapta nu ține de picior: atârnă de centură, dusă puțin în spate de vânt cât merge,
+# se leagănă încet și flutură
+tilt=pulpana_dr,-4
+wobble=pulpana_dr,2.5,0.15
+wobble2=pulpana_dr,1.5,0.3
+wobble3=pulpana_dr,0.8,0.1
 
 # trunchiul și capul, la fiecare pas
 wobble2=trunchi,0.8,0.1

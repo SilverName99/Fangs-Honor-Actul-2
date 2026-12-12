@@ -21,6 +21,15 @@ Instalare: `pip install -r Tools/rig/requirements.txt` (numpy, Pillow, OpenCV).
    - `blends` cu `pieces` țin o bucată legată doar parțial de un os.
 6. `rig_psb.py bucati/ X.psb` scrie PSB-ul cu straturi și îl citește înapoi, ca verificare.
 
+`rig_editor.py X.rig.json editor.html` face o pagină de editat contururile și oasele: îi faci dublu-clic și se deschide în browser, cu desenul și specificațiile înăuntru. Pagina conține desenul, așa că ține-o doar pe PC (în `_teste/`).
+- Tragi de puncte și vezi pe loc, colorat, ce pixeli ajung în fiecare bucată.
+- La „Oase” apare fiecare punct cu numele lui (umăr, cot, genunchi, călcâi...).
+- „Salvează” scrie `X.rig.json`.
+
+Numele punctelor vin din `labels` din specificații. Punctele care nu țin de oase, cum sunt călcâiul, talpa și vârful piciorului, sunt în `points`; mersul le folosește cu `@nume`.
+
+`underlap` (în specificații): fiecare bucată intră câțiva pixeli sub bucățile desenate deasupra ei, ca la îndoire să nu apară cusături.
+
 `rig_overlay.py X.rig.json bucati/ contur.png [scară] [x0,y0,x1,y1]` desenează conturul fiecărei bucăți și oasele peste desen. Ce s-a completat sub alte bucăți apare hașurat. Cu el verifici și corectezi contururile.
 
 `img_align.py original.png editat.png aliniat.png` aliniază o editare a desenului, de exemplu din AI, peste original, înainte să iei din ea părți ascunse.

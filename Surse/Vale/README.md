@@ -80,4 +80,9 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$V/
 $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Controller --args "[\"$V/Vale.controller\", \"$V/Vale_Stat.anim\", \"$V/Vale_Merge.anim\", \"Viteza\"]"
 ```
 
+**Contururile și oasele** le-a trasat autorul în editor.
+- Pagina se face cu `python Tools/rig/rig_editor.py Surse/Vale/vale_mers.rig.json _teste/vale_mers/editor_contururi.html` și se deschide cu dublu-clic.
+- După „Salvează”, fișierul din Descărcări se pune peste `Surse/Vale/vale_mers.rig.json` și se reface tot, de la `rig_cut` în jos, plus `RigBuilder.Combined` (repune desenele în `Vale.prefab`).
+- Dacă se schimbă viteza din `_teste/vale_mers/viteza.txt`, se pune aceeași valoare în `TestMers` din scenă.
+
 **Viteza de mers:** 1.89 unități/s, un pas pe secundă. E viteza la care talpa de pe sol nu alunecă, și tot ea e în `TestMers` din scenă.

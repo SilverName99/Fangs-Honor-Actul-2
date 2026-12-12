@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Editor de contururi</title>
+<style>
+  :root { --bg: #1e1e1e; --panel: #2a2a2a; --text: #e8e8e8; --muted: #9a9a9a; --accent: #4fa3ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  #app { display: flex; height: 100%; }
+  #side { width: 290px; padding: 12px; background: var(--panel); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  #side h1 { font-size: 16px; margin: 0; }
+  .hint { color: var(--muted); font-size: 12.5px; }
+  .hint b { color: var(--text); font-weight: 600; }
+  #pieces { display: flex; flex-direction: column; gap: 3px; }
+  .piece { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+  .piece:hover { background: #343434; }
+  .piece.sel { border-color: var(--accent); background: #333b46; }
+  .swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+  .piece small { color: var(--muted); margin-left: auto; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { background: #3a3a3a; color: var(--text); border: 1px solid #4a4a4a; border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; }
+  button:hover { background: #454545; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  label.toggle { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+  #status { color: var(--muted); font-size: 12px; min-height: 1.4em; }
+  #stage { flex: 1; position: relative; overflow: hidden; background: #777; cursor: crosshair; }
+  canvas { position: absolute; inset: 0; }
+  #load { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; background: var(--bg); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="side">
+    <h1>Contururile bucăților</h1>
+    <div class="hint">
+      <b>Alege o bucată</b> din listă: conturul ei apare cu puncte.<br>
+      <b>Trage</b> de un punct ca să-l muți. <b>Clic pe o margine</b> adaugă un punct. <b>Clic dreapta</b> pe un punct îl șterge.<br>
+      <b>Rotița</b> mărește, <b>clic dreapta ținut</b> (sau Spațiu + trage) mută imaginea. <b>Ctrl+Z</b> anulează.<br>
+      Culoarea peste desen arată ce pixeli ajung în fiecare bucată. Ce nu e în nicio bucată ajunge în cea fără contur (trunchiul).
+    </div>
+    <div id="pieces"></div>
+    <div class="row">
+      <label class="toggle"><input type="checkbox" id="showFill" checked> culori</label>
+      <label class="toggle"><input type="checkbox" id="showAll" checked> toate contururile</label>
+      <label class="toggle"><input type="checkbox" id="showBones" checked> oase</label>
+    </div>
+    <div class="hint">Oasele: alege <b>„Oase”</b> din listă. Fiecare punct își arată numele (umăr, cot, genunchi...); trage-l unde e locul lui. Romburile galbene sunt călcâiul, talpa și vârful piciorului: unde atinge gheata pământul.</div>
+    <div class="row">
+      <button class="primary" id="save">Salvează</button>
+      <button id="undo">Anulează</button>
+      <button id="fit">Tot desenul</button>
+    </div>
+    <div id="status"></div>
+  </div>
+  <div id="stage">
+    <canvas id="view"></canvas>
+    <div id="load">
+      <div>Alege desenul și fișierul de specificații (<code>.rig.json</code>):</div>
+      <input type="file" id="fileImg" accept="image/*">
+      <input type="file" id="fileSpec" accept=".json">
+    </div>
+  </div>
+</div>
+<script>
+// Filled in by rig_editor.py (or loaded with the file pickers).
+let SPEC = /*SPEC*/null;
+const IMAGE = "/*IMAGE*/";
+const NAME = "/*NAME*/";
+
+const stage = document.getElementById('stage');
+const view = document.getElementById('view');
+const ctx = view.getContext('2d');
+const img = new Image();
+let W = 0, H = 0, scale = 1, ox = 0, oy = 0;
+let sel = 0;                 // selected piece index (pieces.length = bones)
+let drag = null;             // {kind:'vertex'|'joint'|'pan', ...}
+let undo = [];
+let overlay = null, overlayDirty = true;
+const BONES = -1;
+
+function colorOf(i, n, a) { return `hsla(${Math.round(360 * i / Math.max(n, 1))}, 85%, 55%, ${a})`; }
+function editable() { return SPEC.pieces.filter(p => !p.rest); }
+function snapshot() { undo.push(JSON.stringify(SPEC)); if (undo.length > 200) undo.shift(); }
+function status(t) { document.getElementById('status').textContent = t; }
+
+function buildList() {
+  const box = document.getElementById('pieces');
+  box.innerHTML = '';
+  const n = SPEC.pieces.length;
+  SPEC.pieces.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'piece' + (i === sel ? ' sel' : '');
+    d.innerHTML = `<span class="swatch" style="background:${colorOf(i, n, 1)}"></span>${p.name}` +
+                  (p.rest ? '<small>restul</small>' : `<small>${(p.polygons || []).length} contur${(p.polygons || []).length === 1 ? '' : 'uri'}</small>`);
+    d.onclick = () => { sel = i; buildList(); draw(); };
+    box.appendChild(d);
+  });
+  const b = document.createElement('div');
+  b.className = 'piece' + (sel === BONES ? ' sel' : '');
+  b.innerHTML = `<span class="swatch" style="background:#fff"></span>Oase<small>${Object.keys(SPEC.bones).length}</small>`;
+  b.onclick = () => { sel = BONES; buildList(); draw(); };
+  box.appendChild(b);
+}
+
+// Which pixels each piece gets: the first piece (in list order) whose contours hold a pixel takes it;
+// the piece marked "rest" takes the rest. Shown as a tint over the drawing.
+function rebuildOverlay() {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const n = SPEC.pieces.length;
+  const rest = SPEC.pieces.findIndex(p => p.rest);
+  if (rest >= 0) { g.fillStyle = colorOf(rest, n, 1); g.fillRect(0, 0, W, H); }
+  for (let i = n - 1; i >= 0; i--) {       // the first piece ends on top
+    const p = SPEC.pieces[i];
+    if (p.rest) continue;
+    g.fillStyle = colorOf(i, n, 1);
+    for (const poly of p.polygons || []) {
+      g.beginPath(); poly.forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill();
+    }
+  }
+  g.globalCompositeOperation = 'destination-in';   // only where the drawing is
+  g.drawImage(img, 0, 0);
+  overlay = c; overlayDirty = false;
+}
+
+function toScreen(x, y) { return [ox + x * scale, oy + y * scale]; }
+function toImage(sx, sy) { return [(sx - ox) / scale, (sy - oy) / scale]; }
+
+function draw() {
+  const r = stage.getBoundingClientRect();
+  view.width = r.width * devicePixelRatio; view.height = r.height * devicePixelRatio;
+  view.style.width = r.width + 'px'; view.style.height = r.height + 'px';
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  ctx.clearRect(0, 0, r.width, r.height);
+  if (!W) return;
+  ctx.imageSmoothingEnabled = scale < 2;
+  ctx.drawImage(img, ox, oy, W * scale, H * scale);
+  if (document.getElementById('showFill').checked) {
+    if (overlayDirty) rebuildOverlay();
+    ctx.globalAlpha = 0.38; ctx.drawImage(overlay, ox, oy, W * scale, H * scale); ctx.globalAlpha = 1;
+  }
+  const n = SPEC.pieces.length;
+  const showAll = document.getElementById('showAll').checked;
+  SPEC.pieces.forEach((p, i) => {
+    if (p.rest || (!showAll && i !== sel)) return;
+    const isSel = i === sel;
+    ctx.lineWidth = isSel ? 2 : 1;
+    ctx.strokeStyle = colorOf(i, n, isSel ? 1 : 0.8);
+    for (const poly of p.polygons || []) {
+      ctx.beginPath();
+      poly.forEach(([x, y], k) => { const [sx, sy] = toScreen(x, y); k ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+      ctx.closePath(); ctx.stroke();
+      if (isSel) for (const [x, y] of poly) {
+        const [sx, sy] = toScreen(x, y);
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, 7); ctx.fill();
+        ctx.fillStyle = colorOf(i, n, 1); ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, 7); ctx.fill();
+      }
+    }
+  });
+  if (document.getElementById('showBones').checked) {
+    const big = sel === BONES;
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    for (const b of Object.values(SPEC.bones)) {
+      const [hx, hy] = toScreen(...b.head), [tx, ty] = toScreen(...b.tail);
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
+    }
+    // joints: one dot per place (where one bone ends and the next begins), with its name
+    const done = new Set();
+    for (const [name, b] of Object.entries(SPEC.bones)) for (const end of ['head', 'tail']) {
+      const id = b[end].join(',');
+      if (done.has(id)) continue;
+      done.add(id);
+      const label = jointLabel(b[end]);
+      const [sx, sy] = toScreen(...b[end]);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx, sy, label ? (big ? 6 : 4) : (big ? 3.5 : 2), 0, 7); ctx.fill();
+      if (big && label) tag(label, sx, sy);
+    }
+    // named points (e.g. heel, ball and toe of each foot): diamonds
+    for (const [name, at] of Object.entries(SPEC.points || {})) {
+      const [sx, sy] = toScreen(...at), r = big ? 7 : 5;
+      ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(sx, sy - r); ctx.lineTo(sx + r, sy); ctx.lineTo(sx, sy + r); ctx.lineTo(sx - r, sy); ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (big) tag((SPEC.labels || {})[name] || name, sx, sy);
+    }
+  }
+}
+
+// The name of a joint: the label of any bone end at that place ("thigh.head": "hip"), else nothing.
+function jointLabel(at) {
+  const labels = SPEC.labels || {};
+  for (const [name, b] of Object.entries(SPEC.bones)) for (const end of ['head', 'tail'])
+    if (b[end][0] === at[0] && b[end][1] === at[1] && labels[`${name}.${end}`]) return labels[`${name}.${end}`];
+  return null;
+}
+function tag(text, sx, sy) {
+  ctx.font = '600 12px system-ui';
+  const w = ctx.measureText(text).width;
+  ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(sx + 8, sy - 18, w + 8, 17);
+  ctx.fillStyle = '#fff'; ctx.fillText(text, sx + 12, sy - 5);
+}
+
+function fit() {
+  const r = stage.getBoundingClientRect();
+  scale = Math.min(r.width / W, r.height / H) * 0.95;
+  ox = (r.width - W * scale) / 2; oy = (r.height - H * scale) / 2;
+  draw();
+}
+
+function nearestVertex(sx, sy) {
+  const p = SPEC.pieces[sel]; if (!p || p.rest) return null;
+  let best = null, bd = 9;
+  (p.polygons || []).forEach((poly, pi) => poly.forEach(([x, y], vi) => {
+    const [px, py] = toScreen(x, y), d = Math.hypot(px - sx, py - sy);
+    if (d < bd) { bd = d; best = { pi, vi }; }
+  }));
+  return best;
+}
+function nearestEdge(sx, sy) {
+  const p = SPEC.pieces[sel]; if (!p || p.rest) return null;
+  let best = null, bd = 7;
+  (p.polygons || []).forEach((poly, pi) => poly.forEach((a, vi) => {
+    const b = poly[(vi + 1) % poly.length];
+    const [ax, ay] = toScreen(...a), [bx, by] = toScreen(...b);
+    const L = (bx - ax) ** 2 + (by - ay) ** 2; if (!L) return;
+    const t = Math.max(0, Math.min(1, ((sx - ax) * (bx - ax) + (sy - ay) * (by - ay)) / L));
+    const d = Math.hypot(sx - (ax + t * (bx - ax)), sy - (ay + t * (by - ay)));
+    if (d < bd) { bd = d; best = { pi, at: vi + 1 }; }
+  }));
+  return best;
+}
+function nearestJoint(sx, sy) {
+  let best = null, bd = 10;
+  for (const [name, at] of Object.entries(SPEC.points || {})) {
+    const [px, py] = toScreen(...at), d = Math.hypot(px - sx, py - sy);
+    if (d < bd) { bd = d; best = { point: name }; }
+  }
+  for (const b of Object.values(SPEC.bones)) for (const end of ['head', 'tail']) {
+    const [px, py] = toScreen(...b[end]), d = Math.hypot(px - sx, py - sy);
+    if (d < bd) { bd = d; best = { at: b[end].slice() }; }
+  }
+  return best;
+}
+
+let spaceDown = false;
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { spaceDown = true; e.preventDefault(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); }
+});
+addEventListener('keyup', e => { if (e.code === 'Space') spaceDown = false; });
+view.addEventListener('contextmenu', e => e.preventDefault());
+
+view.addEventListener('mousedown', e => {
+  const r = view.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  if (e.button === 1 || (e.button === 0 && spaceDown)) { drag = { kind: 'pan', sx, sy, ox, oy }; return; }
+  if (sel === BONES && e.button === 0) {
+    const j = nearestJoint(sx, sy);
+    if (j && j.point) { snapshot(); drag = { kind: 'point', name: j.point }; }
+    else if (j) { snapshot(); drag = { kind: 'joint', at: j.at }; }
+    return;
+  }
+  const v = nearestVertex(sx, sy);
+  if (e.button === 2) {
+    if (v) {
+      const poly = SPEC.pieces[sel].polygons[v.pi];
+      if (poly.length > 3) { snapshot(); poly.splice(v.vi, 1); overlayDirty = true; draw(); }
+      else status('Un contur are nevoie de cel puțin 3 puncte.');
+    } else drag = { kind: 'pan', sx, sy, ox, oy };
+    return;
+  }
+  if (v) { snapshot(); drag = { kind: 'vertex', ...v }; return; }
+  const ed = nearestEdge(sx, sy);
+  if (ed) {
+    snapshot();
+    const [x, y] = toImage(sx, sy);
+    SPEC.pieces[sel].polygons[ed.pi].splice(ed.at, 0, [Math.round(x), Math.round(y)]);
+    drag = { kind: 'vertex', pi: ed.pi, vi: ed.at };
+    overlayDirty = true; draw();
+  }
+});
+addEventListener('mousemove', e => {
+  if (!drag) return;
+  const r = view.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  if (drag.kind === 'pan') { ox = drag.ox + sx - drag.sx; oy = drag.oy + sy - drag.sy; draw(); return; }
+  const [x, y] = toImage(sx, sy).map(Math.round);
+  if (drag.kind === 'vertex') {
+    SPEC.pieces[sel].polygons[drag.pi][drag.vi] = [Math.max(0, Math.min(W, x)), Math.max(0, Math.min(H, y))];
+    overlayDirty = true;
+  } else if (drag.kind === 'point') {
+    SPEC.points[drag.name] = [x, y];
+  } else if (drag.kind === 'joint') {
+    // a joint is where one bone ends and the next begins: move every end at that point
+    for (const b of Object.values(SPEC.bones)) for (const end of ['head', 'tail'])
+      if (Math.abs(b[end][0] - drag.at[0]) < 0.5 && Math.abs(b[end][1] - drag.at[1]) < 0.5) b[end] = [x, y];
+    drag.at = [x, y];
+  }
+  draw();
+  status(`x ${x}, y ${y}`);
+});
+addEventListener('mouseup', () => { drag = null; });
+view.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = view.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  const [x, y] = toImage(sx, sy);
+  scale = Math.max(0.1, Math.min(12, scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+  ox = sx - x * scale; oy = sy - y * scale; draw();
+}, { passive: false });
+
+function doUndo() {
+  if (!undo.length) { status('Nimic de anulat.'); return; }
+  SPEC = JSON.parse(undo.pop()); overlayDirty = true; buildList(); draw(); status('Anulat.');
+}
+document.getElementById('undo').onclick = doUndo;
+document.getElementById('fit').onclick = fit;
+['showFill', 'showAll', 'showBones'].forEach(id => document.getElementById(id).onchange = draw);
+
+document.getElementById('save').onclick = async () => {
+  const text = JSON.stringify(SPEC, null, 1);
+  const name = NAME && !NAME.startsWith('/*') ? NAME : 'spec.rig.json';
+  if (window.showSaveFilePicker) {
+    try {
+      const h = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
+      const w = await h.createWritable(); await w.write(text); await w.close();
+      status(`Salvat: ${h.name}`); return;
+    } catch (err) { if (err.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name; a.click();
+  status(`Descărcat: ${name} (în Descărcări).`);
+};
+
+function start() {
+  W = img.naturalWidth; H = img.naturalHeight;
+  sel = SPEC.pieces.findIndex(p => !p.rest);
+  buildList(); overlayDirty = true; fit();
+  status(`${SPEC.pieces.length} bucăți, ${Object.keys(SPEC.bones).length} oase. Desen ${W}×${H}.`);
+}
+addEventListener('resize', draw);
+
+if (SPEC && IMAGE && !IMAGE.startsWith('/*')) {
+  img.onload = start; img.src = IMAGE;
+} else {
+  document.getElementById('load').style.display = 'flex';
+  let gotImg = false, gotSpec = false;
+  const ready = () => { if (gotImg && gotSpec) { document.getElementById('load').style.display = 'none'; start(); } };
+  document.getElementById('fileImg').onchange = e => { const f = e.target.files[0]; img.onload = () => { gotImg = true; ready(); }; img.src = URL.createObjectURL(f); };
+  document.getElementById('fileSpec').onchange = async e => { SPEC = JSON.parse(await e.target.files[0].text()); gotSpec = true; ready(); };
+}
+</script>
+</body>
+</html>
