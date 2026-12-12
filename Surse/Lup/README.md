@@ -13,8 +13,8 @@ Inamicii au doar statul în luptă, fără mers (decis de autor).
   - Oasele: spatele (rădăcina, la șold), pieptul, gâtul, capul, cele două urechi, coada din 3 bucăți și 4 picioare cu câte 3 oase. Picioarele sunt `a` și `b` în față, `c` și `d` în spate; `a` și `d` sunt cele dinspre noi.
   - Bucățile sunt moi, pe lanțurile lor de oase, în afară de urechi.
   - Completările acoperă ce e ascuns: gâtul sub cap, vârful piciorului din față sub falcă, pieptul și șoldul sub picioarele dinspre noi, capetele picioarelor dinspre fundal sub trunchi, rădăcina cozii și marginea ei de lângă piciorul din spate.
-  - Contururile le-a trasat Claude după desen; se pot muta în editorul de contururi (mai jos).
-- `lup_idle.txt`: animația (1,6 s). Corpul coboară 4 px și se lasă puțin în față, iar labele rămân pe loc. Pieptul respiră, capul mârâie ușor după corp, urechile se mișcă puțin, pe rând, iar coada se leagănă mai mult spre vârf.
+  - Contururile și oasele le-a pus autorul în editorul de contururi (mai jos). Cele dintâi, trasate de Claude, tăiau laba din față dinspre noi și laba din spate dinspre fundal când se mișcau. Acum picioarele urcă până în umeri și șolduri, iar completările sunt potrivite după ele.
+- `lup_idle.txt`: animația (1,6 s). Șoldurile coboară 3 px, iar pieptul doar ~1,5 px (spatele se rotește puțin în jurul șoldului), ca la un lup gata de salt; labele rămân pe loc. Picioarele din față se îndoaie ușor din umăr și din cot, pe oasele puse de autor: un umăr scurt, un antebraț lung și laba. Pieptul respiră, capul mârâie ușor după corp, iar urechile se mișcă puțin, pe rând. Coada se leagănă doar spre piciorul din spate și înapoi, mai mult spre vârf: dacă s-ar depărta de el, s-ar vedea golul și completarea dintre ei.
 - `lup_stari.txt`: Animator-ul, cu o singură stare, „Stat”. Parametrul `Faza` (0..1) spune de unde pornește bucla, ca într-o haită fiecare lup să respire altfel.
 
 **Mărimea:** PPU 135, adică ~3,2 unități: un lup mare, cu spatele cam la jumătatea înălțimii lui Vale în luptă (6,6 unități).

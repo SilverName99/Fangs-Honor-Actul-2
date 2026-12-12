@@ -8,11 +8,14 @@ keys=32
 facing=left
 ppu=135
 
-# corpul: coboară 4 px și se lasă 3 px în față; pieptul se umflă (faza 0.5 = plin când e sus)
+# corpul: șoldurile coboară 3 px, iar pieptul doar ~1,5 px (spatele se rotește puțin în jurul șoldului, cât coboară), ca
+# la un lup gata de salt; picioarele din față se îndoaie ușor din umăr și din cot. Pieptul se umflă puțin (faza 0.5 =
+# plin când e sus).
 root=spate
-bob=4,0
-sway=3,0
-breathe=piept,0.004,0.015,0.5
+bob=3,0
+wobble=spate,0.3,0,one
+breathe=piept,0.003,0.008,0.5
+# picioarele din față se îndoaie din cot spre partea în care sunt desenate îndoite (oasele puse de autor)
 plant=umar_a,antebrat_a,laba_a
 plant=umar_b,antebrat_b,laba_b
 plant=coapsa_c,gamba_c,laba_c
@@ -26,7 +29,8 @@ wobble=cap,1.6,0.22
 wobble=ureche_aproape,3.0,0.30
 wobble=ureche_departe,-2.5,0.45
 
-# coada se leagănă, vârful mai mult și mai târziu (la rădăcină puțin, ca să nu se depărteze de piciorul din spate)
-wobble=coada1,1.2,0.15
-wobble=coada2,3.0,0.25
-wobble=coada3,5.0,0.35
+# coada se leagănă doar spre piciorul din spate și înapoi ("one"), ca să nu se depărteze de el (s-ar vedea golul dintre
+# ei); vârful mai mult și mai târziu
+wobble=coada1,1.5,0.15,one
+wobble=coada2,2.5,0.25,one
+wobble=coada3,7.0,0.35,one

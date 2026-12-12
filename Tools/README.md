@@ -71,6 +71,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `AnimBuilder.cs`
   - `Idle` și `Walk`: animațiile de stat pe loc și de mers, din fișiere text. Formatul e la începutul fișierului.
   - `Idle` cu `root`, `bob` și `plant` face statul în luptă: corpul coboară și urcă, iar tălpile rămân pe loc.
+  - `plant=coapsă,gambă,talpă,back` (sau `forward`) alege în ce parte se îndoaie genunchiul. Fără ea, partea e cea din desen, care la un picior aproape drept poate ieși pe dos.
+  - `wobble=os,grade,fază,one` mișcă osul doar într-o parte și înapoi, de exemplu o coadă care nu trebuie să se depărteze de piciorul lângă care stă.
   - `WalkContact`: mersul pornit dintr-un desen în poza de contact (un călcâi pune, celălalt picior împinge). Formatul e la începutul metodei.
     - Gleznele urmează un drum: pe sol merg înapoi cu viteză constantă, deci tălpile nu alunecă.
     - Genunchii se calculează, labele se rulează de la călcâi la vârf, iar brațele își schimbă locurile la fiecare pas.

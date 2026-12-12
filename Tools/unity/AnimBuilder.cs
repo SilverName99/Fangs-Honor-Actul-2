@@ -16,6 +16,8 @@
 //   keys=24                                    ppu=500
 //   facing=right                               facing=right               (or left)
 //   wobble=<bone>,<degrees>,<phase 0..1>       seconds=2                  (one step per second)
+//   wobble=<bone>,<degrees>,<phase>,one        (only one way and back: 0 -> degrees -> 0, e.g. a tail that must
+//                                               not swing away from the leg it touches)
 //   breathe=<bone>,<along>,<across>[,<phase>]  keys=48
 //   (fighting stance, feet planted:)
 //   ppu=175
@@ -23,7 +25,9 @@
 //   sway=<pixels forward>,<phase>                    (and shifts its weight forward as it sinks, same 0 -> 1 -> 0
 //                                                     shape as bob: with phase as bob's, a nearly straight back leg
 //                                                     keeps its length and does not have to bend much)
-//   plant=<thigh>,<shin>,<foot>   once per leg: the foot stays where it is, the knee bends to follow the body
+//   plant=<thigh>,<shin>,<foot>[,back|forward]   once per leg: the foot stays where it is, the knee bends to follow
+//                                 the body, towards the side it is drawn bent to; back/forward choose the side (a
+//                                 nearly straight leg may be drawn just past straight)
 //                                              root=<pelvis bone>         (rises and falls with the feet)
 //                                              leg=<thigh>,<shin>,<foot>,<x:y x:y ...>   sole points; twice: near, far
 //                                              arm=<upper arm>,<forearm>,<hand>          twice: same side as each leg
@@ -126,23 +130,28 @@ public static class AnimBuilder
             float Breath(float phi, float phase) => 0.5f - 0.5f * Mathf.Cos(2 * Mathf.PI * (phi - phase));  // 0 -> 1 -> 0
 
             var wobbles = spec.All("wobble").Select(w => w.Split(','))
-                              .Select(f => (t: find(f[0].Trim()), amp: sign * float.Parse(f[1], CI), phase: float.Parse(f[2], CI))).ToList();
+                              .Select(f => (t: find(f[0].Trim()), amp: sign * float.Parse(f[1], CI), phase: float.Parse(f[2], CI),
+                                            one: f.Length > 3 && f[3].Trim() == "one")).ToList();
             var breathes = spec.All("breathe").Select(b => b.Split(','))
                                .Select(f => (t: find(f[0].Trim()), along: float.Parse(f[1], CI), across: float.Parse(f[2], CI),
                                              phase: f.Length > 3 ? float.Parse(f[3], CI) : 0f)).ToList();
             var root = spec.S("root", "") == "" ? null : find(spec.S("root"));
             float[] bob = spec.Fs("bob", 0, 0), sway = spec.Fs("sway", 0, 0);
-            var legs = spec.All("plant").Select(l => l.Split(',').Select(n => find(n.Trim())).ToArray()).ToList();
+            var plantLines = spec.All("plant").Select(l => l.Split(',').Select(x => x.Trim()).ToArray()).ToList();
+            var legs = plantLines.Select(f => f.Take(3).Select(n => find(n)).ToArray()).ToList();
+            var bendSide = plantLines.Select(f => f.Length > 3 ? f[3] : "").ToList();   // "", "back" or "forward"
 
             // Rest state.
             var rotated = wobbles.Select(w => w.t).Concat(legs.SelectMany(l => l)).Distinct().ToList();
             var baseRot = rotated.ToDictionary(t => t, t => t.localEulerAngles);
             var baseScale = breathes.ToDictionary(b => b.t, b => b.t.localScale);
             Vector3 basePos = root ? root.localPosition : Vector3.zero;
-            var rest = legs.Select(l =>
+            var rest = legs.Select((l, i) =>
             {
                 Vector2 hip = l[0].position, knee = l[1].position, ankle = l[2].position;
-                return (ankle, footZ: l[2].eulerAngles.z, bend: Mathf.Sign(Vector2.SignedAngle(ankle - hip, knee - hip)),
+                // + turns the hip-to-ankle line counter-clockwise: for a leg hanging down, the knee goes to +x
+                float bend = bendSide[i] == "back" ? -sign : bendSide[i] == "forward" ? sign : Mathf.Sign(Vector2.SignedAngle(ankle - hip, knee - hip));
+                return (ankle, footZ: l[2].eulerAngles.z, bend,
                         l1: (knee - hip).magnitude, l2: (ankle - knee).magnitude);
             }).ToList();
 
@@ -155,7 +164,7 @@ public static class AnimBuilder
             {
                 float phi = (float)k / keys, time = phi * T;
                 foreach (var t in rotated) t.localEulerAngles = baseRot[t];
-                foreach (var w in wobbles) w.t.localEulerAngles = baseRot[w.t] + new Vector3(0, 0, w.amp * Wave(phi, w.phase));
+                foreach (var w in wobbles) w.t.localEulerAngles = baseRot[w.t] + new Vector3(0, 0, w.amp * (w.one ? Breath(phi, w.phase) : Wave(phi, w.phase)));
                 foreach (var b in breathes)
                 {
                     float s = Breath(phi, b.phase);

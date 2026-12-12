@@ -1,77 +1,1272 @@
 {
-  "image": "lup_idle.png",
-  "bones": {
-    "spate": {"parent": null, "head": [560, 215], "tail": [420, 175]},
-    "piept": {"parent": "spate", "head": [420, 175], "tail": [285, 200]},
-    "gat": {"parent": "piept", "head": [285, 200], "tail": [215, 215]},
-    "cap": {"parent": "gat", "head": [215, 215], "tail": [62, 305]},
-    "ureche_departe": {"parent": "cap", "head": [82, 192], "tail": [55, 135]},
-    "ureche_aproape": {"parent": "cap", "head": [185, 200], "tail": [202, 135]},
-    "umar_a": {"parent": "piept", "head": [250, 270], "tail": [200, 330]},
-    "antebrat_a": {"parent": "umar_a", "head": [200, 330], "tail": [140, 412]},
-    "laba_a": {"parent": "antebrat_a", "head": [140, 412], "tail": [88, 445]},
-    "umar_b": {"parent": "piept", "head": [345, 262], "tail": [330, 335]},
-    "antebrat_b": {"parent": "umar_b", "head": [330, 335], "tail": [302, 415]},
-    "laba_b": {"parent": "antebrat_b", "head": [302, 415], "tail": [270, 450]},
-    "coapsa_c": {"parent": "spate", "head": [530, 245], "tail": [488, 318]},
-    "gamba_c": {"parent": "coapsa_c", "head": [488, 318], "tail": [430, 400]},
-    "laba_c": {"parent": "gamba_c", "head": [430, 400], "tail": [385, 428]},
-    "coapsa_d": {"parent": "spate", "head": [560, 225], "tail": [615, 318]},
-    "gamba_d": {"parent": "coapsa_d", "head": [615, 318], "tail": [632, 410]},
-    "laba_d": {"parent": "gamba_d", "head": [632, 410], "tail": [657, 440]},
-    "coada1": {"parent": "spate", "head": [585, 185], "tail": [635, 250]},
-    "coada2": {"parent": "coada1", "head": [635, 250], "tail": [672, 320]},
-    "coada3": {"parent": "coada2", "head": [672, 320], "tail": [692, 395]}
+ "image": "lup_idle.png",
+ "bones": {
+  "spate": {
+   "parent": null,
+   "head": [
+    545,
+    159
+   ],
+   "tail": [
+    420,
+    175
+   ]
   },
-  "labels": {
-    "spate.head": "șold", "piept.head": "mijlocul spatelui", "gat.head": "umeri", "cap.head": "ceafă", "cap.tail": "bot",
-    "ureche_departe.head": "urechea din spate", "ureche_aproape.head": "urechea din față",
-    "umar_a.head": "umărul (piciorul din față, aproape)", "antebrat_a.head": "cot", "laba_a.head": "încheietură",
-    "umar_b.head": "umărul (piciorul din față, departe)", "antebrat_b.head": "cot", "laba_b.head": "încheietură",
-    "coapsa_c.head": "șold (piciorul din spate, departe)", "gamba_c.head": "genunchi", "laba_c.head": "gleznă",
-    "coapsa_d.head": "șold (piciorul din spate, aproape)", "gamba_d.head": "genunchi", "laba_d.head": "gleznă",
-    "coada1.head": "rădăcina cozii", "coada3.tail": "vârful cozii"
+  "piept": {
+   "parent": "spate",
+   "head": [
+    420,
+    175
+   ],
+   "tail": [
+    285,
+    200
+   ]
   },
-  "pieces": [
-    {"name": "ureche_departe", "bone": "ureche_departe",
-     "polygons": [[[42, 135], [55, 124], [95, 145], [108, 170], [100, 196], [75, 201], [55, 196], [45, 170]]]},
-    {"name": "ureche_aproape", "bone": "ureche_aproape",
-     "polygons": [[[145, 140], [175, 127], [212, 126], [224, 150], [222, 200], [200, 210], [160, 206], [145, 186]]]},
-    {"name": "cap", "chain": ["gat", "cap"], "radii": [30],
-     "polygons": [[[32, 200], [48, 125], [105, 148], [145, 128], [218, 128], [242, 180], [252, 240], [238, 298], [224, 316],
-                   [140, 318], [126, 346], [96, 362], [58, 348], [34, 302], [28, 240]]]},
-    {"name": "picior_d", "chain": ["spate", "coapsa_d", "gamba_d", "laba_d"], "radii": [40, 24, 16],
-     "polygons": [[[490, 225], [560, 205], [600, 230], [612, 290], [632, 314], [645, 360], [658, 405], [692, 424], [692, 455],
-                   [598, 455], [604, 420], [604, 380], [585, 356], [540, 356], [500, 330], [484, 280]]]},
-    {"name": "coada", "chain": ["spate", "coada1", "coada2", "coada3"], "radii": [22, 22, 18],
-     "polygons": [[[565, 150], [600, 138], [642, 178], [682, 238], [707, 300], [716, 360], [702, 410], [678, 408], [655, 352],
-                   [640, 322], [615, 272], [595, 232], [574, 200]]]},
-    {"name": "picior_a", "chain": ["piept", "umar_a", "antebrat_a", "laba_a"], "radii": [28, 22, 14],
-     "polygons": [[[150, 318], [255, 311], [263, 330], [206, 385], [180, 410], [166, 425], [166, 464], [38, 464], [40, 425],
-                   [95, 407], [118, 399], [135, 360]]]},
-    {"name": "picior_b", "chain": ["piept", "umar_b", "antebrat_b", "laba_b"], "radii": [24, 20, 14],
-     "polygons": [[[290, 322], [353, 311], [361, 350], [341, 400], [336, 425], [341, 468], [226, 468], [234, 425], [275, 410],
-                   [290, 370]]]},
-    {"name": "picior_c", "chain": ["spate", "coapsa_c", "gamba_c", "laba_c"], "radii": [28, 20, 14],
-     "polygons": [[[400, 292], [492, 294], [502, 320], [483, 360], [456, 398], [446, 442], [348, 444], [351, 410], [404, 397],
-                   [430, 360], [420, 330]]]},
-    {"name": "trunchi", "chain": ["spate", "piept", "gat"], "radii": [50, 40], "rest": true}
-  ],
-  "fills": [
-    {"grow": "trunchi", "under": "cap", "polygon": [[165, 165], [260, 165], [260, 320], [165, 320]]},
-    {"grow": "picior_a", "under": "cap", "polygon": [[150, 290], [250, 290], [250, 330], [150, 330]]},
-    {"grow": "trunchi", "under": "picior_a", "polygon": [[200, 280], [290, 280], [290, 360], [200, 360]]},
-    {"grow": "trunchi", "under": "picior_d", "polygon": [[490, 200], [610, 200], [610, 330], [490, 330]]},
-    {"grow": "picior_b", "under": "trunchi", "polygon": [[285, 290], [360, 290], [360, 335], [285, 335]]},
-    {"grow": "picior_c", "under": "trunchi", "polygon": [[400, 260], [520, 260], [520, 310], [400, 310]]},
-    {"grow": "coada", "under": "trunchi", "polygon": [[560, 160], [620, 160], [620, 230], [560, 230]]},
-    {"grow": "coada", "under": "picior_d", "polygon": [[606, 250], [668, 250], [668, 360], [622, 360], [608, 310]]},
-    {"grow": "cap", "under": "ureche_aproape", "center": [185, 205], "radius": 22},
-    {"grow": "trunchi", "under": "ureche_aproape", "center": [214, 172], "radius": 24},
-    {"grow": "ureche_departe", "under": "cap", "center": [85, 195], "radius": 18}
-  ],
-  "draw_order": ["picior_b", "picior_c", "coada", "trunchi", "picior_d", "picior_a", "ureche_departe", "cap", "ureche_aproape"],
-  "mesh_cell": 12,
-  "alpha_clean": [12, 249],
-  "underlap": 5
+  "gat": {
+   "parent": "piept",
+   "head": [
+    285,
+    200
+   ],
+   "tail": [
+    215,
+    215
+   ]
+  },
+  "cap": {
+   "parent": "gat",
+   "head": [
+    215,
+    215
+   ],
+   "tail": [
+    62,
+    305
+   ]
+  },
+  "ureche_departe": {
+   "parent": "cap",
+   "head": [
+    73,
+    188
+   ],
+   "tail": [
+    55,
+    135
+   ]
+  },
+  "ureche_aproape": {
+   "parent": "cap",
+   "head": [
+    175,
+    200
+   ],
+   "tail": [
+    203,
+    136
+   ]
+  },
+  "umar_a": {
+   "parent": "piept",
+   "head": [
+    269,
+    236
+   ],
+   "tail": [
+    249,
+    289
+   ]
+  },
+  "antebrat_a": {
+   "parent": "umar_a",
+   "head": [
+    249,
+    289
+   ],
+   "tail": [
+    156,
+    379
+   ]
+  },
+  "laba_a": {
+   "parent": "antebrat_a",
+   "head": [
+    156,
+    379
+   ],
+   "tail": [
+    73,
+    450
+   ]
+  },
+  "umar_b": {
+   "parent": "piept",
+   "head": [
+    358,
+    199
+   ],
+   "tail": [
+    396,
+    245
+   ]
+  },
+  "antebrat_b": {
+   "parent": "umar_b",
+   "head": [
+    396,
+    245
+   ],
+   "tail": [
+    313,
+    402
+   ]
+  },
+  "laba_b": {
+   "parent": "antebrat_b",
+   "head": [
+    313,
+    402
+   ],
+   "tail": [
+    266,
+    458
+   ]
+  },
+  "coapsa_c": {
+   "parent": "spate",
+   "head": [
+    408,
+    252
+   ],
+   "tail": [
+    472,
+    329
+   ]
+  },
+  "gamba_c": {
+   "parent": "coapsa_c",
+   "head": [
+    472,
+    329
+   ],
+   "tail": [
+    438,
+    387
+   ]
+  },
+  "laba_c": {
+   "parent": "gamba_c",
+   "head": [
+    438,
+    387
+   ],
+   "tail": [
+    385,
+    428
+   ]
+  },
+  "coapsa_d": {
+   "parent": "spate",
+   "head": [
+    527,
+    187
+   ],
+   "tail": [
+    622,
+    323
+   ]
+  },
+  "gamba_d": {
+   "parent": "coapsa_d",
+   "head": [
+    622,
+    323
+   ],
+   "tail": [
+    640,
+    400
+   ]
+  },
+  "laba_d": {
+   "parent": "gamba_d",
+   "head": [
+    640,
+    400
+   ],
+   "tail": [
+    657,
+    440
+   ]
+  },
+  "coada1": {
+   "parent": "spate",
+   "head": [
+    556,
+    119
+   ],
+   "tail": [
+    627,
+    216
+   ]
+  },
+  "coada2": {
+   "parent": "coada1",
+   "head": [
+    627,
+    216
+   ],
+   "tail": [
+    659,
+    301
+   ]
+  },
+  "coada3": {
+   "parent": "coada2",
+   "head": [
+    659,
+    301
+   ],
+   "tail": [
+    692,
+    395
+   ]
+  }
+ },
+ "labels": {
+  "spate.head": "șold",
+  "piept.head": "mijlocul spatelui",
+  "gat.head": "umeri",
+  "cap.head": "ceafă",
+  "cap.tail": "bot",
+  "ureche_departe.head": "urechea din spate",
+  "ureche_aproape.head": "urechea din față",
+  "umar_a.head": "umărul (piciorul din față, aproape)",
+  "antebrat_a.head": "cot",
+  "laba_a.head": "încheietură",
+  "umar_b.head": "umărul (piciorul din față, departe)",
+  "antebrat_b.head": "cot",
+  "laba_b.head": "încheietură",
+  "coapsa_c.head": "șold (piciorul din spate, departe)",
+  "gamba_c.head": "genunchi",
+  "laba_c.head": "gleznă",
+  "coapsa_d.head": "șold (piciorul din spate, aproape)",
+  "gamba_d.head": "genunchi",
+  "laba_d.head": "gleznă",
+  "coada1.head": "rădăcina cozii",
+  "coada3.tail": "vârful cozii"
+ },
+ "pieces": [
+  {
+   "name": "ureche_departe",
+   "bone": "ureche_departe",
+   "polygons": [
+    [
+     [
+      42,
+      135
+     ],
+     [
+      55,
+      124
+     ],
+     [
+      100,
+      150
+     ],
+     [
+      100,
+      164
+     ],
+     [
+      86,
+      180
+     ],
+     [
+      79,
+      189
+     ],
+     [
+      66,
+      198
+     ],
+     [
+      55,
+      196
+     ],
+     [
+      45,
+      170
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ureche_aproape",
+   "bone": "ureche_aproape",
+   "polygons": [
+    [
+     [
+      149,
+      165
+     ],
+     [
+      155,
+      161
+     ],
+     [
+      169,
+      152
+     ],
+     [
+      196,
+      133
+     ],
+     [
+      205,
+      134
+     ],
+     [
+      210,
+      141
+     ],
+     [
+      212,
+      154
+     ],
+     [
+      213,
+      180
+     ],
+     [
+      214,
+      198
+     ],
+     [
+      214,
+      204
+     ],
+     [
+      200,
+      210
+     ],
+     [
+      185,
+      210
+     ],
+     [
+      170,
+      204
+     ],
+     [
+      154,
+      198
+     ],
+     [
+      146,
+      190
+     ],
+     [
+      140,
+      182
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "cap",
+   "chain": [
+    "gat",
+    "cap"
+   ],
+   "radii": [
+    30
+   ],
+   "polygons": [
+    [
+     [
+      32,
+      200
+     ],
+     [
+      31,
+      140
+     ],
+     [
+      49,
+      116
+     ],
+     [
+      87,
+      120
+     ],
+     [
+      109,
+      132
+     ],
+     [
+      145,
+      128
+     ],
+     [
+      218,
+      128
+     ],
+     [
+      242,
+      180
+     ],
+     [
+      257,
+      242
+     ],
+     [
+      239,
+      280
+     ],
+     [
+      209,
+      310
+     ],
+     [
+      180,
+      314
+     ],
+     [
+      170,
+      321
+     ],
+     [
+      153,
+      326
+     ],
+     [
+      139,
+      325
+     ],
+     [
+      126,
+      346
+     ],
+     [
+      96,
+      362
+     ],
+     [
+      58,
+      348
+     ],
+     [
+      34,
+      302
+     ],
+     [
+      28,
+      240
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "picior_d",
+   "chain": [
+    "spate",
+    "coapsa_d",
+    "gamba_d",
+    "laba_d"
+   ],
+   "radii": [
+    40,
+    24,
+    16
+   ],
+   "polygons": [
+    [
+     [
+      477,
+      244
+     ],
+     [
+      473,
+      222
+     ],
+     [
+      480,
+      199
+     ],
+     [
+      489,
+      166
+     ],
+     [
+      506,
+      143
+     ],
+     [
+      535,
+      126
+     ],
+     [
+      560,
+      133
+     ],
+     [
+      580,
+      158
+     ],
+     [
+      594,
+      190
+     ],
+     [
+      595,
+      235
+     ],
+     [
+      603,
+      254
+     ],
+     [
+      596,
+      262
+     ],
+     [
+      598,
+      279
+     ],
+     [
+      611,
+      297
+     ],
+     [
+      636,
+      318
+     ],
+     [
+      643,
+      345
+     ],
+     [
+      647,
+      358
+     ],
+     [
+      654,
+      378
+     ],
+     [
+      664,
+      394
+     ],
+     [
+      692,
+      424
+     ],
+     [
+      692,
+      455
+     ],
+     [
+      598,
+      455
+     ],
+     [
+      604,
+      420
+     ],
+     [
+      582,
+      395
+     ],
+     [
+      572,
+      378
+     ],
+     [
+      558,
+      367
+     ],
+     [
+      533,
+      341
+     ],
+     [
+      520,
+      312
+     ],
+     [
+      488,
+      281
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "coada",
+   "chain": [
+    "spate",
+    "coada1",
+    "coada2",
+    "coada3"
+   ],
+   "radii": [
+    22,
+    22,
+    18
+   ],
+   "polygons": [
+    [
+     [
+      552,
+      107
+     ],
+     [
+      571,
+      107
+     ],
+     [
+      600,
+      138
+     ],
+     [
+      642,
+      178
+     ],
+     [
+      682,
+      238
+     ],
+     [
+      707,
+      300
+     ],
+     [
+      716,
+      360
+     ],
+     [
+      702,
+      410
+     ],
+     [
+      678,
+      402
+     ],
+     [
+      653,
+      371
+     ],
+     [
+      647,
+      354
+     ],
+     [
+      637,
+      318
+     ],
+     [
+      611,
+      296
+     ],
+     [
+      600,
+      279
+     ],
+     [
+      597,
+      262
+     ],
+     [
+      604,
+      254
+     ],
+     [
+      601,
+      246
+     ],
+     [
+      596,
+      234
+     ],
+     [
+      596,
+      224
+     ],
+     [
+      596,
+      205
+     ],
+     [
+      595,
+      189
+     ],
+     [
+      590,
+      177
+     ],
+     [
+      582,
+      160
+     ],
+     [
+      564,
+      136
+     ],
+     [
+      559,
+      131
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "picior_a",
+   "chain": [
+    "piept",
+    "umar_a",
+    "antebrat_a",
+    "laba_a"
+   ],
+   "radii": [
+    28,
+    22,
+    14
+   ],
+   "polygons": [
+    [
+     [
+      161,
+      324
+     ],
+     [
+      182,
+      314
+     ],
+     [
+      205,
+      311
+     ],
+     [
+      210,
+      311
+     ],
+     [
+      240,
+      280
+     ],
+     [
+      257,
+      246
+     ],
+     [
+      277,
+      256
+     ],
+     [
+      291,
+      279
+     ],
+     [
+      301,
+      313
+     ],
+     [
+      276,
+      325
+     ],
+     [
+      263,
+      330
+     ],
+     [
+      206,
+      385
+     ],
+     [
+      180,
+      410
+     ],
+     [
+      166,
+      425
+     ],
+     [
+      155,
+      455
+     ],
+     [
+      122,
+      471
+     ],
+     [
+      38,
+      464
+     ],
+     [
+      40,
+      425
+     ],
+     [
+      80,
+      397
+     ],
+     [
+      110,
+      385
+     ],
+     [
+      135,
+      360
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "picior_b",
+   "chain": [
+    "piept",
+    "umar_b",
+    "antebrat_b",
+    "laba_b"
+   ],
+   "radii": [
+    24,
+    20,
+    14
+   ],
+   "polygons": [
+    [
+     [
+      334,
+      263
+     ],
+     [
+      351,
+      186
+     ],
+     [
+      393,
+      198
+     ],
+     [
+      420,
+      226
+     ],
+     [
+      435,
+      246
+     ],
+     [
+      428,
+      271
+     ],
+     [
+      413,
+      287
+     ],
+     [
+      397,
+      318
+     ],
+     [
+      377,
+      358
+     ],
+     [
+      353,
+      397
+     ],
+     [
+      346,
+      407
+     ],
+     [
+      340,
+      426
+     ],
+     [
+      341,
+      468
+     ],
+     [
+      305,
+      472
+     ],
+     [
+      260,
+      472
+     ],
+     [
+      226,
+      468
+     ],
+     [
+      234,
+      425
+     ],
+     [
+      275,
+      410
+     ],
+     [
+      290,
+      370
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "picior_c",
+   "chain": [
+    "spate",
+    "coapsa_c",
+    "gamba_c",
+    "laba_c"
+   ],
+   "radii": [
+    28,
+    20,
+    14
+   ],
+   "polygons": [
+    [
+     [
+      416,
+      286
+     ],
+     [
+      429,
+      271
+     ],
+     [
+      436,
+      247
+     ],
+     [
+      447,
+      251
+     ],
+     [
+      454,
+      257
+     ],
+     [
+      463,
+      272
+     ],
+     [
+      468,
+      286
+     ],
+     [
+      482,
+      306
+     ],
+     [
+      502,
+      320
+     ],
+     [
+      483,
+      360
+     ],
+     [
+      456,
+      398
+     ],
+     [
+      446,
+      442
+     ],
+     [
+      348,
+      444
+     ],
+     [
+      356,
+      407
+     ],
+     [
+      403,
+      386
+     ],
+     [
+      427,
+      358
+     ],
+     [
+      403,
+      308
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "trunchi",
+   "chain": [
+    "spate",
+    "piept",
+    "gat"
+   ],
+   "radii": [
+    50,
+    40
+   ],
+   "rest": true
+  }
+ ],
+ "fills": [
+  {
+   "grow": "trunchi",
+   "under": "cap",
+   "polygon": [
+    [
+     165,
+     165
+    ],
+    [
+     260,
+     165
+    ],
+    [
+     260,
+     320
+    ],
+    [
+     165,
+     320
+    ]
+   ]
+  },
+  {
+   "grow": "picior_a",
+   "under": "cap",
+   "polygon": [
+    [
+     150,
+     290
+    ],
+    [
+     250,
+     290
+    ],
+    [
+     250,
+     330
+    ],
+    [
+     150,
+     330
+    ]
+   ]
+  },
+  {
+   "grow": "trunchi",
+   "under": "picior_a",
+   "polygon": [
+    [
+     225,
+     240
+    ],
+    [
+     305,
+     240
+    ],
+    [
+     305,
+     335
+    ],
+    [
+     225,
+     335
+    ]
+   ]
+  },
+  {
+   "grow": "trunchi",
+   "under": "picior_d",
+   "polygon": [
+    [
+     470,
+     120
+    ],
+    [
+     610,
+     120
+    ],
+    [
+     610,
+     320
+    ],
+    [
+     560,
+     320
+    ],
+    [
+     520,
+     300
+    ],
+    [
+     470,
+     290
+    ]
+   ]
+  },
+  {
+   "grow": "picior_b",
+   "under": "trunchi",
+   "polygon": [
+    [
+     280,
+     175
+    ],
+    [
+     445,
+     175
+    ],
+    [
+     445,
+     300
+    ],
+    [
+     345,
+     340
+    ],
+    [
+     280,
+     340
+    ]
+   ]
+  },
+  {
+   "grow": "picior_c",
+   "under": "trunchi",
+   "polygon": [
+    [
+     395,
+     235
+    ],
+    [
+     515,
+     235
+    ],
+    [
+     515,
+     325
+    ],
+    [
+     395,
+     325
+    ]
+   ]
+  },
+  {
+   "grow": "coada",
+   "under": "trunchi",
+   "polygon": [
+    [
+     540,
+     100
+    ],
+    [
+     600,
+     100
+    ],
+    [
+     600,
+     175
+    ],
+    [
+     540,
+     175
+    ]
+   ]
+  },
+  {
+   "grow": "coada",
+   "under": "picior_d",
+   "polygon": [
+    [
+     570,
+     110
+    ],
+    [
+     615,
+     110
+    ],
+    [
+     620,
+     240
+    ],
+    [
+     648,
+     295
+    ],
+    [
+     652,
+     335
+    ],
+    [
+     630,
+     335
+    ],
+    [
+     605,
+     312
+    ],
+    [
+     585,
+     290
+    ],
+    [
+     575,
+     250
+    ]
+   ]
+  },
+  {
+   "grow": "cap",
+   "under": "ureche_aproape",
+   "center": [
+    185,
+    205
+   ],
+   "radius": 22
+  },
+  {
+   "grow": "trunchi",
+   "under": "ureche_aproape",
+   "center": [
+    214,
+    172
+   ],
+   "radius": 24
+  },
+  {
+   "grow": "ureche_departe",
+   "under": "cap",
+   "center": [
+    85,
+    195
+   ],
+   "radius": 18
+  }
+ ],
+ "draw_order": [
+  "picior_b",
+  "picior_c",
+  "coada",
+  "trunchi",
+  "picior_d",
+  "picior_a",
+  "ureche_departe",
+  "cap",
+  "ureche_aproape"
+ ],
+ "mesh_cell": 12,
+ "alpha_clean": [
+  12,
+  249
+ ],
+ "underlap": 5
 }
