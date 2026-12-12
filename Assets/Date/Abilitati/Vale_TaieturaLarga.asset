@@ -33,6 +33,8 @@ MonoBehaviour:
   efectRunde: 0
   efectTarie: 0
   dacaLovit: 1
-  cuUrma: 1
+  urma: 2
+  varf: {x: 0.98, y: 0.32}
+  maner: 0.55
   seInvata: 
   deHotarat: 1

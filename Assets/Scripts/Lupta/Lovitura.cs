@@ -59,6 +59,7 @@ namespace FangsHonor.Lupta
 
         Camera m_Cam;
         SpriteRenderer m_Fond, m_Atacator, m_Urma;
+        Sprite m_Dara, m_Arc;
         readonly List<SpriteRenderer> m_Tinte = new List<SpriteRenderer>(), m_Sange = new List<SpriteRenderer>(), m_Crit = new List<SpriteRenderer>();
         readonly List<TextMeshPro> m_Numere = new List<TextMeshPro>();
         MaterialPropertyBlock m_Bloc;
@@ -74,8 +75,9 @@ namespace FangsHonor.Lupta
             m_Fond = Nou("Lovitura: fundalul estompat", k_Fond, estompare);
             m_Fond.sprite = alb;
             m_Atacator = Nou("Lovitura: cel care loveste", k_Fond + 20, neluminat);
-            m_Urma = Nou("Lovitura: urma sabiei", k_Fond + 25, neluminat);
-            if (tema != null) m_Urma.sprite = tema.urma;
+            m_Urma = Nou("Lovitura: urma armei", k_Fond + 25, neluminat);
+            m_Dara = Dara();
+            m_Arc = Arc();
         }
 
         SpriteRenderer Nou(string nume, int ordine, Material mat)
@@ -163,7 +165,8 @@ namespace FangsHonor.Lupta
                 n.fontSize = arata[i].ratat ? 16f : arata[i].critic ? 26f : 21f;
             }
             float unghiSange = Random.Range(-25f, 25f);
-            bool cuUrma = loveste && a.cuUrma && atacator.aliat && tema != null && tema.urma != null;   // the sword's arc: Vale's sword blows
+            bool cuUrma = loveste && a.urma != TipUrma.Niciuna;
+            if (cuUrma) m_Urma.sprite = a.urma == TipUrma.Taietura ? m_Arc : m_Dara;
 
             // an ability on allies: the one using it, and its name
             TextMeshPro numeAbil = null;
@@ -242,15 +245,39 @@ namespace FangsHonor.Lupta
                     }
                 }
 
-                // the arc of light the sword leaves, sweeping across the ones struck
-                m_Urma.enabled = cuUrma && dupa > -0.06f && dupa < 0.55f;
+                // the weapon's trail, in its direction (asked by the author): a thrust leaves a straight streak along the
+                // blade, shooting on beyond its tip; a cut, an arc swept from the tip. Pale, like steel, not blue: a plain
+                // iron sword (a magic weapon could have its own colour)
+                m_Urma.enabled = cuUrma && dupa > -0.08f && dupa < 0.42f;
                 if (m_Urma.enabled)
                 {
-                    float viata = Mathf.Clamp01((dupa + 0.06f) / 0.61f);
-                    float k = W * 0.42f / m_Urma.sprite.bounds.size.x * (0.85f + 0.25f * Mathf.Sqrt(viata));
-                    m_Urma.transform.localPosition = new Vector3(W * 0.08f, H * 0.04f, 9f);
-                    m_Urma.transform.localScale = new Vector3(k, k, 1f);
-                    m_Urma.color = new Color(1f, 1f, 1f, Mathf.Clamp01(1f - viata) * Mathf.Clamp01(viata * 6f) * vizibil);
+                    float viata = Mathf.Clamp01((dupa + 0.08f) / 0.5f);
+                    var bAt = m_Atacator.sprite.bounds;
+                    float kAt = m_Atacator.transform.localScale.x;
+                    float wAt = bAt.size.x * kAt, hAt = bAt.size.y * kAt;
+                    Vector2 colt = (Vector2)m_Atacator.transform.localPosition + (Vector2)bAt.center * kAt - new Vector2(wAt, -hAt) * 0.5f;   // top-left
+                    float sens = atacator.aliat ? 1f : -1f;   // an enemy's image would face the other way
+                    var varf = new Vector2(colt.x + a.varf.x * wAt, colt.y - a.varf.y * hAt);
+                    float lama = Mathf.Max(0.05f * W, (a.varf.x - a.maner) * wAt);
+                    float alfa = Mathf.Clamp01(viata * 5f) * Mathf.Clamp01(1f - viata) * vizibil;
+                    if (a.urma == TipUrma.Impunsatura)
+                    {
+                        float lung = lama * 2.1f, gros = H * 0.06f;
+                        float inainte = W * 0.07f * Mathf.Sqrt(viata);            // the streak shoots on with the blow
+                        float capat = varf.x + sens * (lama * 0.45f + inainte);   // its front end, ahead of the tip
+                        m_Urma.transform.localPosition = new Vector3(capat - sens * lung * 0.5f, varf.y, 9f);
+                        m_Urma.transform.localScale = new Vector3(sens * lung / m_Urma.sprite.bounds.size.x, gros / m_Urma.sprite.bounds.size.y, 1f);
+                        m_Urma.transform.localRotation = Quaternion.identity;
+                        m_Urma.color = new Color(0.95f, 0.94f, 0.9f, 0.9f * alfa);
+                    }
+                    else
+                    {
+                        float lat = W * 0.36f, inalt = H * 0.2f;
+                        m_Urma.transform.localPosition = new Vector3(varf.x + sens * lat * 0.42f, varf.y - inalt * 0.15f, 9f);
+                        m_Urma.transform.localScale = new Vector3(sens * lat / m_Urma.sprite.bounds.size.x * (0.9f + 0.15f * viata), inalt / m_Urma.sprite.bounds.size.y, 1f);
+                        m_Urma.transform.localRotation = Quaternion.Euler(0f, 0f, -sens * 6f);
+                        m_Urma.color = new Color(0.95f, 0.94f, 0.9f, 0.85f * alfa);
+                    }
                 }
 
                 if (numeAbil != null)
@@ -270,6 +297,53 @@ namespace FangsHonor.Lupta
             foreach (var x in m_Numere) x.gameObject.SetActive(false);
             foreach (var r in ascunse) if (r != null) r.enabled = true;
             Ruleaza = false;
+        }
+
+        /// <summary>A thrust's streak (256×32), drawn in code, white: a thin bright core, bright near its front end (+x) and
+        /// fading in a long tail behind, with two faint speed lines beside it.</summary>
+        static Sprite Dara()
+        {
+            const int w = 256, h = 32;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = "Dara", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float u = (x + 0.5f) / w, v = (y + 0.5f) / h * 2f - 1f;
+                    float lung = Mathf.Pow(u, 1.6f) * Mathf.Clamp01((1f - u) / 0.06f);               // long tail, sharp front
+                    float miez = Mathf.Exp(-v * v / 0.012f) + 0.35f * Mathf.Exp(-v * v / 0.08f);       // core and soft halo
+                    float linii = 0.3f * (Mathf.Exp(-(v - 0.55f) * (v - 0.55f) / 0.004f) + Mathf.Exp(-(v + 0.6f) * (v + 0.6f) / 0.004f))
+                                  * Mathf.Clamp01((u - 0.25f) / 0.4f) * Mathf.Clamp01((0.92f - u) / 0.1f);
+                    float a = Mathf.Clamp01(lung * miez + linii);
+                    px[y * w + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(true);
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        /// <summary>A cut's arc (256×128), drawn in code, white: a crescent, thickest in its middle and thin at both ends,
+        /// brighter towards its front end (+x).</summary>
+        static Sprite Arc()
+        {
+            const int w = 256, h = 128;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = "Arc", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            var px = new Color32[w * h];
+            var c = new Vector2(0.5f, -0.5f);   // the arc's centre, below the image (in units of the width)
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    var p = new Vector2((x + 0.5f) / w, (y + 0.5f) / w);
+                    var d = p - c;
+                    float r = d.magnitude, ang = Mathf.Atan2(d.x, d.y);   // 0 at the top, + to the right
+                    float t = Mathf.InverseLerp(-0.55f, 0.55f, ang);        // 0..1 along the arc, left to right
+                    float gros = 0.085f * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI) + 0.005f;
+                    float a = t <= 0f || t >= 1f ? 0f : Mathf.Clamp01(1f - Mathf.Abs(r - 0.9f) / gros) * (0.35f + 0.65f * t);
+                    px[y * w + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(true);
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
         }
 
         /// <summary>Hides a fighter at his place for the strike (remembering what to show again).</summary>

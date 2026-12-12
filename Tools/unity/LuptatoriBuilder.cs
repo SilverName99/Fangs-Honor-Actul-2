@@ -6,7 +6,9 @@
 // Spec lines (# starts a comment; fields apart by |):
 //   abilitate=<asset>|<name>|<icon png>|<strike png or ->|<from places>|<on places>|<target: inamic, aliat or sine>|
 //             <all at once 0/1>|<damage share>|<precision>|<critical>|<effect>|<rounds>|<strength>|<provisional 0/1>|
-//             <description>|<where it is learned>[|<damage times this if the user was struck this round>[|<sword trail 0/1>]]
+//             <description>|<where it is learned>[|<damage times this if the user was struck this round>[|<weapon trail>]]
+//       weapon trail: 0 = none; "i <tip x> <tip y> <guard x>" = a thrust, "t ..." = a cut; the blade's tip and guard in the
+//       strike image (from the left and from the top, 0..1)
 //       places as the 2x3 grid, front to back: "<high line>/<low line>", e.g. 110/110 = front and middle, both lines
 //       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
@@ -59,7 +61,18 @@ public static class LuptatoriBuilder
             a.descriere = f[15];
             a.seInvata = f[16];
             a.dacaLovit = f.Length > 17 && f[17].Length > 0 ? float.Parse(f[17], CI) : 1f;
-            a.cuUrma = !(f.Length > 18 && f[18] == "0");
+            // the weapon's trail: "0" none, "i <tip x> <tip y> <guard x>" a thrust, "t <tip x> <tip y> <guard x>" a cut
+            a.urma = TipUrma.Impunsatura;
+            if (f.Length > 18 && f[18].Length > 0)
+            {
+                var u = f[18].Split(' ').Where(x => x.Length > 0).ToArray();
+                a.urma = u[0] == "0" ? TipUrma.Niciuna : u[0] == "t" ? TipUrma.Taietura : TipUrma.Impunsatura;
+                if (u.Length >= 4)
+                {
+                    a.varf = new Vector2(float.Parse(u[1], CI), float.Parse(u[2], CI));
+                    a.maner = float.Parse(u[3], CI);
+                }
+            }
             EditorUtility.SetDirty(a);
             n++;
         }

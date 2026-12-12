@@ -18,6 +18,16 @@ namespace FangsHonor.Lupta
         Incurajare,
     }
 
+    /// <summary>How the weapon's trail runs in the strike: none, straight forward along the blade, or an arc.</summary>
+    public enum TipUrma
+    {
+        Niciuna,
+        /// <summary>A thrust: a straight streak along the blade, beyond its tip.</summary>
+        Impunsatura,
+        /// <summary>A cut: an arc swept in the blow's direction, from the blade's tip.</summary>
+        Taietura,
+    }
+
     /// <summary>
     /// An ability, as in DD: from which places of one's own side it can be used and which places it reaches (on the
     /// enemy side, or on one's own), how much of the user's damage it does, and what it leaves behind. The places are
@@ -71,8 +81,14 @@ namespace FangsHonor.Lupta
         [Tooltip("De câte ori mai tare lovește dacă cel care o folosește a fost lovit în runda asta (contraatacul).")]
         public float dacaLovit = 1f;
 
-        [Tooltip("Lasă în lovitură urma de lumină a sabiei (nu la lovitura cu scutul, de exemplu).")]
-        public bool cuUrma = true;
+        [Tooltip("Urma armei în lovitură: niciuna (lovitura cu scutul), dreaptă înainte (împunsătura) sau un arc (tăietura).")]
+        public TipUrma urma = TipUrma.Impunsatura;
+
+        [Tooltip("Vârful lamei în imaginea din lovitură: din lățime de la stânga, din înălțime de sus.")]
+        public Vector2 varf = new Vector2(0.99f, 0.36f);
+
+        [Tooltip("Unde începe lama (garda), din lățimea imaginii.")]
+        public float maner = 0.52f;
 
         [Tooltip("Pentru una încă neînvățată: unde sau cum se învață.")]
         [TextArea] public string seInvata;
