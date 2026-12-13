@@ -6,14 +6,14 @@ clip=Assets/Art/Personaje/Vale/Vale_Lupta_Stat.anim
 seconds=1.6
 keys=32
 facing=right
-ppu=175
+ppu=327.7
 
-# corpul: coboară 5 px și în același timp își mută greutatea 7 px în față, ca piciorul din spate (aproape întins)
+# corpul: coboară 9,4 px și în același timp își mută greutatea 13,1 px în față (pe desenul mare, de 1,87 ori cât cel vechi), ca piciorul din spate (aproape întins)
 # să-și păstreze lungimea; altfel genunchiul lui se îndoaie mult și coapsa iese de sub pulpană.
 # Respiră sus (faza 0.5 = plin când e sus).
 root=bazin
-bob=5,0
-sway=7,0
+bob=9.4,0
+sway=13.1,0
 breathe=trunchi,0.012,0.006,0.5
 plant=coapsa_inapoi,gamba_inapoi,laba_inapoi
 plant=coapsa_inainte,gamba_inainte,laba_inainte

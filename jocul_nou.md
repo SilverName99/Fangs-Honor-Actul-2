@@ -219,7 +219,7 @@ Decis de autor:
     - Inamicii: câți din fiecare fel, cel mult 6 în total. Primele feluri stau în față: lupii, mistreții, orcii, Zdrobitorii, Aruncătorii, Toboșarii.
     - Tabul „Luptă” arată pe scurt cine luptă.
     - Lista vine din `Surse/luptatori.txt` (`lista=`). Un personaj apare în panou abia când e gata.
-  - **Făcut**: Roderick, Elian, Bram, Kaia pe jos (potrivită după statură, ~6,9 unități: are capul desenat mic, cu glugă și mască; după cap ar fi ieșit cu o treime mai înaltă decât Vale), Kaia pe Ember (Ember are la greabăn cam 1,2 m, deci ~9,7 unități lungime), Finn, mistrețul (spatele cam la brâul lui Vale), orcul normal (~8,5 unități: orcii au capul desenat mare, așa că sunt potriviți după statură, cu 20% mai înalți decât oamenii, nu după cap), Zdrobitorul (~9 unități, cel mai masiv), Aruncătorul, Toboșarul.
+  - **Făcut**: Roderick, Elian, Bram, Kaia pe jos (potrivită după statură, ~6,9 unități: are capul desenat mic, cu glugă și mască; după cap ar fi ieșit cu o treime mai înaltă decât Vale), Kaia pe Ember (Ember are la greabăn cam 1,2 m, deci ~9,7 unități lungime), Finn, mistrețul (spatele cam la brâul lui Vale), orcul normal (~8,5 unități: orcii au capul desenat mare, așa că sunt potriviți după statură, cu 20% mai înalți decât oamenii, nu după cap), Zdrobitorul (~9 unități, cel mai masiv), Aruncătorul, Toboșarul. Apoi Vale, refăcut pe desenul mare: aceleași oase, bucăți și animație (aprobate de autor), cu fiecare punct mutat pe desenul nou, și aceeași mărime în lume.
 
 ## Echipamentul care se vede
 
