@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "Strig\u0103tul Str\u0103jii"
   descriere: "Strig\u0103tul de lupt\u0103 al Str\u0103jii: to\u021Bi alia\u021Bii lovesc cu 25% mai tare, dou\u0103 runde. De oriunde."
-  iconita: {fileID: 21300000, guid: 8292e220f3ea31146b72e64dabc048ff, type: 3}
+  iconita: {fileID: 21300000, guid: 77ef5d1b95004fd41a7e91e555dfb9ef, type: 3}
   imagine:
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 40db96b7a906208479086be8047f63a0, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
+    parte: 1.19
   dinLocuri: 010101010101y
   peLocuri: 010101010101y
   peAliati: 1
@@ -30,6 +30,13 @@ MonoBehaviour:
   toateDeodata: 1
   strapunge: 0
   deDeparte: 1
+  peLinie: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  contraMortiVii: 1
+  vizual: 5
+  palme: []
   daune: 0
   precizie: 0
   critic: 0

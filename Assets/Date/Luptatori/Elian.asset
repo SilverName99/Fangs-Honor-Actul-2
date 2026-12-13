@@ -23,6 +23,7 @@ MonoBehaviour:
   armura: 0
   numeArmura: roba Cercului Luminii
   armuraPeNivel: 1
+  mortViu: 0
   viteza: 5
   precizie: 85
   eschiva: 10
@@ -30,11 +31,20 @@ MonoBehaviour:
   dauneMax: 6
   critic: 5
   abilitati:
-  - {fileID: 11400000, guid: a0c17bf902dca6741b68b41c279576b0, type: 2}
+  - {fileID: 11400000, guid: e77e31fea9f83264090b9fd0280a7d95, type: 2}
+  - {fileID: 11400000, guid: 116b84313870d5f4bb44eff0f1fe01ea, type: 2}
+  - {fileID: 11400000, guid: 1e4759adeaca2784f9cb71bd640e1923, type: 2}
+  - {fileID: 11400000, guid: d4183fdaaa95f7546bb3621e3f26b6da, type: 2}
   stiute:
-  - {fileID: 11400000, guid: a0c17bf902dca6741b68b41c279576b0, type: 2}
+  - {fileID: 11400000, guid: e77e31fea9f83264090b9fd0280a7d95, type: 2}
+  - {fileID: 11400000, guid: 116b84313870d5f4bb44eff0f1fe01ea, type: 2}
+  - {fileID: 11400000, guid: 1e4759adeaca2784f9cb71bd640e1923, type: 2}
+  - {fileID: 11400000, guid: d4183fdaaa95f7546bb3621e3f26b6da, type: 2}
   active:
-  - {fileID: 11400000, guid: a0c17bf902dca6741b68b41c279576b0, type: 2}
+  - {fileID: 11400000, guid: e77e31fea9f83264090b9fd0280a7d95, type: 2}
+  - {fileID: 11400000, guid: 116b84313870d5f4bb44eff0f1fe01ea, type: 2}
+  - {fileID: 11400000, guid: 1e4759adeaca2784f9cb71bd640e1923, type: 2}
+  - {fileID: 11400000, guid: d4183fdaaa95f7546bb3621e3f26b6da, type: 2}
   imagini: {fileID: 11400000, guid: d4eab0f920fcc734294739260e9b6355, type: 2}
   prefab: {fileID: 6376470812609617794, guid: fa3b44a04e812ec408337e6d2ab02bc0, type: 3}
   persoana: 

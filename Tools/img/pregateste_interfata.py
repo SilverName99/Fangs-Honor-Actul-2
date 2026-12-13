@@ -4,8 +4,9 @@ with their faint haze cleared and cut to their visible part. It also makes the c
 clock frame, as a white mask the size of the frame, and prints where the disc's centre and edge fall in it.
 
 Usage (from the project folder):
-  python Tools/img/pregateste_interfata.py "<folder Fangs&Honor Visual Novel>" [fete]
-With "fete", only the faces (FETE) are cut again; the other images stay as they are.
+  python Tools/img/pregateste_interfata.py "<folder Fangs&Honor Visual Novel>" [fete|iconite]
+With "fete", only the faces (FETE) are cut again; with "iconite", only the author's ability icons (iconita_*, also those
+kept with their character in Surse/<Name>/); the other images stay as they are.
 """
 import os
 import sys
@@ -123,6 +124,15 @@ GENERATE = [
     ('iconita_garda.png', 'Abilitati/Garda.png'),
     ('ab_strigat.png', 'Abilitati/Strigat.png'),
     ('ab_contraatac.png', 'Abilitati/Contraatac.png'),
+    # Roderick's and Elian's abilities: the author's icons (ChatGPT, 13 December 2026), kept with their characters
+    ('../../Roderick/roderick_iconita_lovitura.png', 'Abilitati/Roderick_Lovitura.png'),
+    ('../../Roderick/roderick_iconita_strapungerea.png', 'Abilitati/Roderick_Strapungere.png'),
+    ('../../Roderick/roderick_iconita_riposta.png', 'Abilitati/Roderick_Riposta.png'),
+    ('../../Roderick/roderick_iconita_strigatul_strajii.png', 'Abilitati/Roderick_Strigat.png'),
+    ('../../Elian/elian_iconita_vindecarea.png', 'Abilitati/Elian_Vindecarea.png'),
+    ('../../Elian/elian_iconita_lumina_orbitoare.png', 'Abilitati/Elian_LuminaOrbitoare.png'),
+    ('../../Elian/elian_iconita_scutul_de_lumina.png', 'Abilitati/Elian_ScutulDeLumina.png'),
+    ('../../Elian/elian_iconita_razele_arzatoare.png', 'Abilitati/Elian_RazeleArzatoare.png'),
     ('ab_ochiul_dragonului.png', 'Abilitati/OchiulDragonului.png'),
     ('cer_senin.png', 'Cer/Senin.png'),
     ('cer_innorat.png', 'Cer/Innorat.png'),
@@ -246,11 +256,27 @@ def fereastra(rama):
     return Image.fromarray(mask)
 
 
+def iconita(im):
+    """One of the author's ability icons: a palette png, its parchment at alpha 252-253 and a faint ring at 1 round it."""
+    a = np.array(im)
+    a[a[:, :, 3] <= 10, 3] = 0
+    a[a[:, :, 3] >= 245, 3] = 255
+    im = taie(Image.fromarray(a))
+    return im.resize((512, round(512 * im.height / im.width)), Image.LANCZOS)   # shown at ~100 px
+
+
 def main():
     vn = sys.argv[1]
     ui = os.path.join(vn, 'Actul 1', 'Interfata')
     pers = os.path.join(vn, 'Actul 1', 'Personaje')
     doar_fete = len(sys.argv) > 2 and sys.argv[2] == 'fete'
+    doar_iconite = len(sys.argv) > 2 and sys.argv[2] == 'iconite'
+    if doar_iconite:
+        print('the author\'s ability icons:')
+        for src, dst in GENERATE:
+            if 'iconita_' in os.path.basename(src) and os.path.exists(os.path.join(GEN, src)):
+                salveaza(iconita(Image.open(os.path.join(GEN, src)).convert('RGBA')), dst)
+        return
     if not doar_fete:
         print('Act 1 pieces:')
         for src, dst in ACT1:
@@ -279,12 +305,8 @@ def main():
             print(f'  (missing {src})')
             continue
         im = Image.open(os.path.join(GEN, src)).convert('RGBA')
-        if src.startswith('iconita_'):   # a palette png: its parchment at alpha 252-253 and a faint ring at 1 round it
-            a = np.array(im)
-            a[a[:, :, 3] <= 10, 3] = 0
-            a[a[:, :, 3] >= 245, 3] = 255
-            im = taie(Image.fromarray(a))
-            im = im.resize((512, round(512 * im.height / im.width)), Image.LANCZOS)   # shown at ~100 px
+        if 'iconita_' in os.path.basename(src):
+            im = iconita(im)
         elif src == 'medalion.png':   # a faint tan haze all round the ring, and a whiter band along its top edge
             a = np.array(im)
             a[a[:, :, 3] < 60, 3] = 0

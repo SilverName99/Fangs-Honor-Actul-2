@@ -10,27 +10,36 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
-  m_Name: Elian_Lovitura
+  m_Name: Elian_Vindecarea
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
-  nume: Lumina
-  descriere: "Arunc\u0103 o raz\u0103 de lumin\u0103 asupra unui inamic, oriunde ar fi."
-  iconita: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  nume: Vindecarea
+  descriere: "Lumina din palmele lui \xEEnchide r\u0103nile unui tovar\u0103\u0219, oriunde ar fi, sau ridic\u0103 unul c\u0103zut."
+  iconita: {fileID: 21300000, guid: 9bd17d5b6bff0104d9b0848668ffcdc4, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 0a0a7bb1c119b474fa0f447033cca569, type: 3}
+    sprite: {fileID: 21300000, guid: 73384191f4d19bc41900479cc4e89b48, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
-  dinLocuri: 010101010101y
+    parte: 1.03
+  dinLocuri: 000001010101y
   peLocuri: 010101010101y
-  peAliati: 0
+  peAliati: 1
   peSine: 0
   langa: 0
   toateDeodata: 0
   strapunge: 0
   deDeparte: 1
-  daune: 1
+  peLinie: 0
+  ridica: 1
+  vindecareMin: 5
+  vindecareMax: 7
+  contraMortiVii: 1
+  vizual: 1
+  palme:
+  - {x: 0.661, y: 0.213}
+  - {x: 0.925, y: 0.18}
+  daune: 0
   precizie: 0
   critic: 0
   efect: 0
@@ -42,4 +51,4 @@ MonoBehaviour:
   maner: 0.52
   manerY: -1
   seInvata: 
-  deHotarat: 1
+  deHotarat: 0

@@ -35,6 +35,12 @@ namespace FangsHonor.Lupta
         [Tooltip("El, în picioare: de exemplu aliatul apărat la Gardă, lângă cel care îl apără. Desenul lui de pe câmp.")]
         public Imagine stat = new Imagine();
 
+        [Tooltip("El, căzut: rămâne pe câmp până la sfârșitul luptei și respiră ușor (din cod, fără oase). Mărimea: cât de înaltă e imaginea față de el în picioare.")]
+        public Imagine cazut = new Imagine();
+
+        [Tooltip("Imaginea „căzut” e provizorie (de hotărât), până o face autorul.")]
+        public bool cazutProvizoriu;
+
         [Tooltip("Cât de înaltă e imaginea față de el pe câmp (una întreagă, în poza loviturii, poate fi mai joasă sau mai înaltă; una tăiată jos, de la cap la tăietură).")]
         [Range(0.3f, 1.6f)] public float parte = 0.78f;
 

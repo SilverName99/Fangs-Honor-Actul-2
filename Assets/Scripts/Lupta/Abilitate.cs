@@ -28,6 +28,29 @@ namespace FangsHonor.Lupta
         Riposta,
         /// <summary>Does <see cref="Abilitate.efectTarie"/>% more damage while it lasts (Roderick's Strigătul Străjii).</summary>
         Atac,
+        /// <summary>Blinded (Elian's Lumina orbitoare): loses his next turn.</summary>
+        Orbit,
+        /// <summary>
+        /// Elian's Scutul de lumină: stops the next blow completely (no damage, nothing left behind) and breaks. It does not
+        /// count down: it stays until it stops a blow, or the fight ends.
+        /// </summary>
+        ScutLumina,
+    }
+
+    /// <summary>The moving light an ability shows, in the strike and on the field (Elian's powers, Roderick's cry).</summary>
+    public enum EfectVizual
+    {
+        Niciunul,
+        /// <summary>Light flows from the healer's palms to the comrade, who glows warm, with sparks rising.</summary>
+        Vindecarea,
+        /// <summary>A white flash on the foe; then a small "blinded" sign over his head while he loses his turn.</summary>
+        Orbire,
+        /// <summary>A shield of light comes up in front of the comrade and stays on the field, flickering.</summary>
+        Scut,
+        /// <summary>Rays of light fall from above on each foe struck, with sparks; burnt marks stay on the ground.</summary>
+        Raze,
+        /// <summary>A small warm glow with embers on each comrade who hears the cry (Strigătul Străjii).</summary>
+        Strigat,
     }
 
     /// <summary>How the weapon's trail runs in the strike: none, straight forward along the blade, or an arc.</summary>
@@ -82,6 +105,27 @@ namespace FangsHonor.Lupta
         [Tooltip("Lovește de departe (aruncat, rază), nu de aproape: Riposta nu-i răspunde.")]
         public bool deDeparte;
 
+        [Tooltip("Îi atinge pe toți cei de pe linia țintei (sus sau jos), nu doar pe ea (Razele arzătoare).")]
+        public bool peLinie;
+
+        [Tooltip("Poate ridica un aliat căzut (Vindecarea): îl pune din nou în picioare, cu viața dată.")]
+        public bool ridica;
+
+        [Tooltip("Câtă viață dă înapoi (cel puțin; 0 = nu vindecă).")]
+        public int vindecareMin;
+
+        [Tooltip("Câtă viață dă înapoi (cel mult).")]
+        public int vindecareMax;
+
+        [Tooltip("De câte ori mai mult lovește în morții vii (Razele arzătoare: de două ori).")]
+        public float contraMortiVii = 1f;
+
+        [Tooltip("Lumina care se mișcă, în lovitură și pe câmp (puterile lui Elian, Strigătul lui Roderick).")]
+        public EfectVizual vizual;
+
+        [Tooltip("Palmele din care pleacă lumina, în imaginea din lovitură (din lățime de la stânga, din înălțime de sus).")]
+        public Vector2[] palme = new Vector2[0];
+
         [Tooltip("Cât din dauna lui face (1 = toată, 0 = deloc).")]
         public float daune = 1f;
 
@@ -125,5 +169,11 @@ namespace FangsHonor.Lupta
 
         /// <summary>True when it does damage.</summary>
         public bool Loveste => daune > 0f && !peAliati && !peSine;
+
+        /// <summary>True when it is aimed at the foes (a blow, or a power like the blinding light): it can miss.</summary>
+        public bool PeInamici => !peAliati && !peSine;
+
+        /// <summary>True when it gives health back.</summary>
+        public bool Vindeca => vindecareMax > 0;
     }
 }

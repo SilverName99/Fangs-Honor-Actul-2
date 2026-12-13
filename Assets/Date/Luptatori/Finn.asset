@@ -23,6 +23,7 @@ MonoBehaviour:
   armura: 0
   numeArmura: hainele de drum
   armuraPeNivel: 1
+  mortViu: 0
   viteza: 8
   precizie: 90
   eschiva: 18

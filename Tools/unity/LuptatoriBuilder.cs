@@ -10,12 +10,15 @@
 //       weapon trail: 0 = none; "i <tip x> <tip y> <guard x>" = a thrust, "t ..." = a cut; the blade's tip and guard in the
 //       strike image (from the left and from the top, 0..1)
 //       places as the 2x3 grid, front to back: "<high line>/<low line>", e.g. 110/110 = front and middle, both lines
-//       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare, Aparat, Riposta, Atac
-//       target: inamic, aliat, sine, langa (a comrade next to him); "inamic strapunge" also strikes the one behind the target
-//       [|<image height>[|<from afar: 1, or 0 for close by; missing = from afar if it reaches the back places>]]
+//       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare, Aparat, Riposta, Atac, Orbit, ScutLumina
+//       target: inamic, aliat, sine, langa (a comrade next to him); "inamic strapunge" also strikes the one behind the target,
+//       "inamic linie" all on the target's line, "aliat ridica" can also be aimed at a fallen comrade and raises him
+//       [|<image height>[|<from afar: 1, or 0 for close by; missing = from afar if it reaches the back places>
+//       [|<words: vindeca=<min>-<max> (health back), mortivii=<times> (against the undead), vizual=<EfectVizual>,
+//       palme=<x>,<y>;<x>,<y> (where the light leaves his palms in the strike image, 0..1)>]]]
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
 //            <precision>|<dodge>|<damage min>|<damage max>|<critical>|<strike images asset>|<description>
-//            [|<prefab on the field or ->[|<person, when one character has several sheets>]]
+//            [|<prefab on the field or ->[|<person, when one character has several sheets>[|mortviu (undead)]]]
 //   abilitati=<fighter asset>|<ability asset>,<ability asset>,...   all, in the book's order (also: stiute=, active=)
 //   armura=<fighter asset>|<the armour's name>|<armour more for each level above 1>   (the group's armour, levels 1-3)
 //   lista=<asset under Resources>   the list the test panel (F2) picks from, with:
@@ -59,6 +62,8 @@ public static class LuptatoriBuilder
             a.langa = tinta[0] == "langa";   // a comrade next to him (Garda)
             a.peSine = tinta[0] == "sine";
             a.strapunge = tinta.Contains("strapunge");   // and the one behind the target (Străpungerea)
+            a.peLinie = tinta.Contains("linie");         // all on the target's line (Razele arzătoare)
+            a.ridica = tinta.Contains("ridica");         // can raise a fallen comrade (Vindecarea)
             a.toateDeodata = f[7] == "1";
             a.daune = float.Parse(f[8], CI);
             a.precizie = int.Parse(f[9], CI);
@@ -87,6 +92,27 @@ public static class LuptatoriBuilder
             if (f.Length > 19 && f[19].Length > 0 && a.imagine != null) a.imagine.parte = float.Parse(f[19], CI);
             // from afar (thrown, a ray): Riposta does not answer it; missing, from afar when it reaches the back places
             a.deDeparte = f.Length > 20 && f[20].Length > 0 ? f[20] == "1" : a.peLocuri.Length > 5 && (a.peLocuri[4] || a.peLocuri[5]);
+            // the rest, as words: vindeca=<min>-<max>, mortivii=<times>, vizual=<EfectVizual>
+            a.vindecareMin = a.vindecareMax = 0;
+            a.contraMortiVii = 1f;
+            a.vizual = EfectVizual.Niciunul;
+            a.palme = new Vector2[0];
+            if (f.Length > 21)
+                foreach (var w in f[21].Split(' ').Where(x => x.Length > 0))
+                {
+                    var kv = w.Split('=');
+                    if (kv[0] == "vindeca")
+                    {
+                        var mm = kv[1].Split('-');
+                        a.vindecareMin = int.Parse(mm[0], CI);
+                        a.vindecareMax = mm.Length > 1 ? int.Parse(mm[1], CI) : a.vindecareMin;
+                    }
+                    else if (kv[0] == "mortivii") a.contraMortiVii = float.Parse(kv[1], CI);
+                    else if (kv[0] == "vizual") a.vizual = (EfectVizual)Enum.Parse(typeof(EfectVizual), kv[1]);
+                    else if (kv[0] == "palme")   // palme=x,y;x,y: where the light leaves his palms in the strike image
+                        a.palme = kv[1].Split(';').Select(p => p.Split(',')).Select(p => new Vector2(float.Parse(p[0], CI), float.Parse(p[1], CI))).ToArray();
+                    else throw new Exception("unknown word " + w + " in " + f[0]);
+                }
             EditorUtility.SetDirty(a);
             n++;
         }
@@ -117,6 +143,7 @@ public static class LuptatoriBuilder
                 ? AssetDatabase.LoadAssetAtPath<GameObject>(f[17]) ?? throw new Exception("no prefab " + f[17])
                 : null;
             s.persoana = f.Length > 18 ? f[18] : "";
+            s.mortViu = f.Length > 19 && f[19] == "mortviu";   // undead: the burning rays strike harder
             foreach (var (key, list) in new[] { ("abilitati=", s.abilitati), ("stiute=", s.stiute), ("active=", s.active) })
             {
                 var al = lines.FirstOrDefault(x => x.StartsWith(key) && F(x)[0] == f[0]);

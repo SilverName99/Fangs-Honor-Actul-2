@@ -6,9 +6,10 @@
 // Spec lines (# starts a comment):
 //   lovituri=<asset>|<striking png>|<struck png>|<most of the screen's height>|<most of the screen's width>[|<how much of
 //            his height an image cut at the bottom shows, for the strike at his place>[|<dodging png or ->|<its height
-//            against him on the field>[|<standing png or ->|<its height>]]]
+//            against him on the field>[|<standing png or ->|<its height>[|<fallen png or ->|<its height against him
+//            standing>[|1 = the fallen image is provisional]]]]]
 // The dodging image shows when a blow misses him; the standing one (his drawing on the field) shows him beside a comrade
-// who guards him (Garda).
+// who guards him (Garda); the fallen one lies on the field from his fall to the fight's end (or till he is raised).
 // The pngs are already cropped to their opaque box with no margin (Tools/img/crop_alpha.py --margin 0), so a cut edge
 // lies on the image's border.
 using System;
@@ -48,6 +49,10 @@ public static class LovituraBuilder
             if (f.Length > 7 && f[6] != "-") fisa.ferit.parte = float.Parse(f[7], System.Globalization.CultureInfo.InvariantCulture);
             fisa.stat = f.Length > 8 && f[8] != "-" ? Image(f[8], log) : new ImaginiLovitura.Imagine();
             if (f.Length > 9 && f[8] != "-") fisa.stat.parte = float.Parse(f[9], System.Globalization.CultureInfo.InvariantCulture);
+            // fallen: lying on the field till the fight ends; its height against him standing; a provisional one is marked
+            fisa.cazut = f.Length > 10 && f[10] != "-" ? Image(f[10], log) : new ImaginiLovitura.Imagine();
+            if (f.Length > 11 && f[10] != "-") fisa.cazut.parte = float.Parse(f[11], System.Globalization.CultureInfo.InvariantCulture);
+            fisa.cazutProvizoriu = f.Length > 12 && f[12] == "1";
             EditorUtility.SetDirty(fisa);
             log.Append($"=> {f[0]}; ");
         }

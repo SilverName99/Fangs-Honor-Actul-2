@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Elian_ScutulDeLumina
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: "Scutul de lumin\u0103"
+  descriere: "Ridic\u0103 un scut de lumin\u0103 \xEEn fa\u021Ba unui tovar\u0103\u0219: opre\u0219te de tot urm\u0103toarea lovitur\u0103, apoi se sparge."
+  iconita: {fileID: 21300000, guid: a24326ea9990d4440bdf9d8dbcbb2291, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: 5d6e58e2a605f354cbb6b86d7a3d66e9, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1.036
+  dinLocuri: 000001010101y
+  peLocuri: 010101010101y
+  peAliati: 1
+  peSine: 0
+  langa: 0
+  toateDeodata: 0
+  strapunge: 0
+  deDeparte: 1
+  peLinie: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  contraMortiVii: 1
+  vizual: 3
+  palme:
+  - {x: 0.843, y: 0.153}
+  daune: 0
+  precizie: 0
+  critic: 0
+  efect: 10
+  efectRunde: 99
+  efectTarie: 0
+  dacaLovit: 1
+  urma: 0
+  varf: {x: 0.99, y: 0.36}
+  maner: 0.52
+  manerY: -1
+  seInvata: 
+  deHotarat: 0

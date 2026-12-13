@@ -71,7 +71,11 @@ Scrie și un `.json` cu pivotul.
 
 `clean_haze.py in.png out.png` șterge aburul alb, aproape transparent, pe care GPT Image îl lasă uneori pe un fundal „transparent” (pixelii aproape transparenți și aproape albi).
 
-`pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>"` pune imaginile interfeței de luptă în `Assets/Art/Interfata`: piese din interfața Actului 1, fețe tăiate din portrete și imaginile generate (`Surse/Interfata/generate`), curățate de abur și tăiate la ce se vede. Taie și golul ramei ceasului într-o mască și scrie unde cad orizontul și raza discului. Ce, de unde și de ce: `Surse/Interfata/README.md`. Cu `fete` după folder, taie doar fețele (lista `FETE`), iar restul rămâne cum e.
+`pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>"` pune imaginile interfeței de luptă în `Assets/Art/Interfata`: piese din interfața Actului 1, fețe tăiate din portrete și imaginile generate (`Surse/Interfata/generate`), curățate de abur și tăiate la ce se vede. Taie și golul ramei ceasului într-o mască și scrie unde cad orizontul și raza discului. Ce, de unde și de ce: `Surse/Interfata/README.md`. Cu `fete` după folder, taie doar fețele (lista `FETE`), iar restul rămâne cum e. Cu `iconite`, pune doar iconițele de abilități făcute de autor (`iconita_*`, și cele ținute lângă personaj, în `Surse/<Nume>/`, de exemplu `roderick_iconita_lovitura.png`).
+
+`efecte_lumina.py` pregătește efectele luminii din luptă (puterile lui Elian) din imaginile generate din `Surse/Efecte/lumina`: lumina pe negru (raza, scutul, fulgerul, firul) cu negrul curat, tăiată și micșorată, firul estompat la capete, raza sus; urma arsă fără inelul nisipos de pe margine; semnul de orbit tăiat la 256 px. Le pune în `Assets/Art/Efecte/Lumina/` (vezi `Surse/Efecte/lumina/README.md`).
+
+`cazut_provizoriu.py Stat.png Cazut.png` face o imagine „căzut” **provizorie** (de hotărât, până o face autorul): desenul de pe câmp, culcat pe spate cu capul în spatele lui, puțin mai închis și mai gri. Scrie înălțimea imaginii față de el în picioare, pentru `Surse/lovituri.txt`.
 
 `lovituri_act1.py idle.png atac.png lovit.png Atac.png Lovit.png` face imaginile de lovitură provizorii din pozele de luptă din Actul 1. Le pune pe o pânză cât cea mai înaltă dintre ele și statul în luptă, ca un fandat să rămână mai jos decât cineva în picioare, și scrie cât e pânza față de statul în luptă (ultimul număr din `Surse/lovituri.txt`).
 
@@ -155,6 +159,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Build`: din `Surse/lovituri.txt`, fișa de lovituri a fiecărui personaj (`ImaginiLovitura`, în `Assets/Art/Lovituri/`): imaginea cu el lovind și cea cu el lovit, importate ca sprite-uri. Află singur la ce margini e tăiată fiecare imagine (pixeli opaci pe margine), ca lupta să țină marginile acelea în afara ecranului. Imaginile vin tăiate la alfa fără margine (`crop_alpha.py --margin 0`).
   - Lupta le ia prin `battle=` (două câmpuri în plus), iar componenta `Lovitura` le arată.
   - Opțional, o fișă mai are imaginea „ferit”, arătată când o lovitură îl ratează, și pe cea „în picioare” (desenul lui de pe câmp), arătată când un tovarăș îl apără. Fiecare imagine își are mărimea ei față de el pe câmp.
+  - Și imaginea „căzut”: lui rămâne pe câmp de la căderea lui până la sfârșitul luptei (sau până îl ridică Vindecarea) și respiră ușor din cod (`SemnePeCamp`). Mărimea ei e înălțimea față de el în picioare; un al treilea câmp, `1`, o marchează provizorie (de hotărât).
 - `LuptatoriBuilder.cs`
   - `Build`: din `Surse/luptatori.txt`, abilitățile (`Abilitate`, în `Assets/Date/Abilitati/`: de unde se folosesc și pe cine lovesc, pe grila de 2×3, daunele, efectul, imaginea din lovitură), fișele luptătorilor (`FisaLuptator`: cifrele, fața, portretul, arma, setul, abilitățile știute și cele 4 active) și obiectele de luptă ale grupului (`ObiecteGrup`).
   - Lupta le ia prin `battle=` (încă patru câmpuri: fișele, tema interfeței și obiectele), iar `InterfataLupta` face interfața de luptă.
@@ -164,7 +169,11 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - O abilitate poate ținti `langa` (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie), ca Garda lui Vale. Efectul `Aparat` trimite la el loviturile pentru aliat, până la tura lui următoare, și îi dă armură în plus.
   - Un câmp în plus spune cât de înaltă e imaginea întreagă a abilității față de el pe câmp. La o tăietură, al cincilea număr al urmei (înălțimea gărzii) face arcul să vină de sus și să coboare la vârf.
   - O abilitate din `abilitati=` care nu e în `stiute=` e încuiată (lacăt în cartea grupului). În panoul de test (F2, „Luptători”), o bifă o deblochează doar de încercat (`FisaLuptator.Deblocate`), fără să schimbe fișele.
+  - Ținte noi: `inamic linie` (toți de pe linia țintei, Razele arzătoare) și `aliat ridica` (poate fi îndreptată și spre un tovarăș căzut, pe care îl ridică: Vindecarea). Efecte noi: `Orbit` (pierde tura următoare) și `ScutLumina` (oprește de tot următoarea lovitură și se sparge; nu scade cu rundele).
+  - Ultimul câmp, cuvinte: `vindeca=<min>-<max>` (viață înapoi), `mortivii=<de câte ori>` (contra morților vii; fișa unui mort viu are `mortviu` după persoană), `vizual=<Vindecarea, Orbire, Scut, Raze, Strigat>` (lumina care se mișcă, `LuminaInLovitura` și `SemnePeCamp`), `palme=<x>,<y>;<x>,<y>` (de unde pleacă lumina, în imaginea din lovitură).
   - `lista=` face lista din care alege panoul de test (`ListaLuptatori`, în `Assets/Resources/`): aliații care pot intra în grup și felurile de inamici. O fișă fără prefab nu apare în panou.
+- `EfecteBuilder.cs`
+  - `Build`: importă ca sprite-uri imaginile din `Assets/Art/Efecte/Lumina/` (făcute de `img/efecte_lumina.py`), face materialul `Lumina.mat` (shaderul `FangsHonor/Lumina`, care adună lumina peste ce e în spate) și umple `Assets/Resources/EfecteLumina.asset`, pe care lupta îl încarcă singură. Se rulează înaintea lui `InterfataBuilder`, fiindcă semnul de orbit e și iconița stării.
 - `InterfataBuilder.cs`
   - `Build`: din `Surse/interfata.txt`, cum se importă fiecare folder de imagini al interfeței (sprite-uri, mărimea, marginile 9-slice) și tema (`TemaInterfata`, `Assets/Art/Interfata/Tema.asset`): fiecare cheie pune câmpul cu același nume.
   - Ceasul zi/noapte (`CeasZiNoapte`) îl ia din temă; pe drum îl pune `clock=` din `FundalBuilder` (`CeasPeEcran`), în luptă interfața de luptă.

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de185feae43585f439256ad89a96005c, type: 3}
+  m_Name: EfecteLumina
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.EfecteLumina
+  lumina: {fileID: 2100000, guid: 1c818217f1686f4418b70091c8419f90, type: 2}
+  neluminat: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  raza: {fileID: 21300000, guid: b382fdac8f8c96b4181b7394a561c219, type: 3}
+  scut: {fileID: 21300000, guid: d8a0cb2fed884b448a7ab265f8384690, type: 3}
+  fulger: {fileID: 21300000, guid: 9b977434b8feb8f41b51e94f332f8cfe, type: 3}
+  flux: {fileID: 21300000, guid: 2999e5c1f08bac243b60fbce46109c94, type: 3}
+  arsura: {fileID: 21300000, guid: d15507546354b2645b61cc1a44b9ee1e, type: 3}
+  orbit: {fileID: 21300000, guid: f5dee47ef640f2544b0052a03acc7544, type: 3}

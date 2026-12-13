@@ -46,6 +46,15 @@ namespace FangsHonor.Lupta
         [System.NonSerialized] public bool lovitRundaAsta;
 
         public bool Viu => viata > 0;
+
+        /// <summary>Fallen: no health left, but still lying on the field (the group's fallen stay till the fight ends, so
+        /// Vindecarea can raise them; decided by the author).</summary>
+        public bool Cazut => viata <= 0 && gameObject.activeInHierarchy;
+
+        SemnePeCamp m_Semne;
+
+        /// <summary>What shows on the field round him: his shield of light, the blinded sign, him fallen (added by the fight).</summary>
+        public SemnePeCamp Semne => m_Semne != null ? m_Semne : m_Semne = GetComponent<SemnePeCamp>();
         public string Nume => fisa != null ? fisa.nume : name;
 
         /// <summary>Takes his numbers and active abilities from his sheet.</summary>
@@ -106,6 +115,10 @@ namespace FangsHonor.Lupta
             return pierdut;
         }
 
+        /// <summary>How much health a blow of <paramref name="dauna"/> would take now (after the guard and the armour),
+        /// without taking it.</summary>
+        public int PierdeViata(int dauna) => Mathf.Min(viata, Mathf.Max(0, dauna - Suma(Efect.Garda) - armura));
+
         /// <summary>Puts an effect on him (a new one of the same kind takes the place of the old one).</summary>
         public void PuneStare(Efect e, int runde, int tarie, InLupta dinPartea = null)
         {
@@ -122,6 +135,13 @@ namespace FangsHonor.Lupta
         }
 
         public void Vindeca(int cat) => viata = Mathf.Min(viataMax, viata + cat);
+
+        /// <summary>Raised from the fallen with <paramref name="cat"/> health (Vindecarea), with nothing left on him.</summary>
+        public void Ridica(int cat)
+        {
+            stari.Clear();
+            viata = Mathf.Clamp(cat, 1, viataMax);
+        }
 
         /// <summary>
         /// The shares of the health ring (and bar): the whole is his health and armour when whole, so both show even at

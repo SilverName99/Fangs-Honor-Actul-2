@@ -206,6 +206,8 @@ namespace FangsHonor.Interfata
             Efect.Incurajare => m_Tema.stareIncurajat,
             Efect.Riposta => m_Tema.stareRiposta,
             Efect.Atac => m_Tema.stareAtac,
+            Efect.Orbit => m_Tema.stareOrbit,
+            Efect.ScutLumina => m_Tema.stareScutLumina,
             _ => null,
         };
 

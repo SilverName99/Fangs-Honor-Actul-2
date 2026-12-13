@@ -896,6 +896,8 @@ namespace FangsHonor.Interfata
             Efect.Incurajare => tema.stareIncurajat,
             Efect.Riposta => tema.stareRiposta,
             Efect.Atac => tema.stareAtac,
+            Efect.Orbit => tema.stareOrbit,
+            Efect.ScutLumina => tema.stareScutLumina,
             _ => null,
         };
 
@@ -921,7 +923,7 @@ namespace FangsHonor.Interfata
                 }
                 bool tinta = m_Tinte.Contains(l) || Strapuns(l);
                 bool curent = l == m_Curent;
-                sr.enabled = l.Viu && !m_Intunecat && !m_Ascuns && (curent || tinta);
+                sr.enabled = (l.Viu || tinta && l.Cazut) && !m_Intunecat && !m_Ascuns && (curent || tinta);
                 if (!sr.enabled) continue;
                 sr.sprite = curent ? tema.inel : tema.inelTinta;
                 bool tare = curent || l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata || Strapuns(l);
@@ -1036,7 +1038,7 @@ namespace FangsHonor.Interfata
             int bestOrdine = int.MinValue;
             foreach (var l in Toti())
             {
-                if (!l.Viu || !l.gameObject.activeInHierarchy) continue;
+                if (!(l.Viu || l.Cazut && m_Tinte.Contains(l)) || !l.gameObject.activeInHierarchy) continue;   // a fallen one, only to be raised
                 var b = l.Margini();
                 // a little narrower than the box (the box takes in the sword and tail)
                 if (p.x < b.min.x + b.size.x * 0.12f || p.x > b.max.x - b.size.x * 0.12f || p.y < b.min.y || p.y > b.max.y - b.size.y * 0.05f) continue;
@@ -1070,7 +1072,9 @@ namespace FangsHonor.Interfata
                 foreach (var s in l.stari)
                     stari += s.efect == Efect.Aparat && s.dinPartea != null
                         ? $"\n<i>Apărat de {s.dinPartea.Nume}, până la tura lui</i>"
+                        : s.efect == Efect.ScutLumina ? $"\n<i>{NumeStare(s.efect)}: până oprește o lovitură</i>"
                         : $"\n<i>{NumeStare(s.efect)}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>";
+                if (l.Cazut) stari += "\n<i>Căzut: îl poate ridica Vindecarea</i>";
                 m_CarteLText.text = (l.aliat ? $"Viteză {l.Viteza} · Precizie {l.Precizie} · Critic {l.Critic}%" : l.fisa?.descriere) + stari;
                 float ht = m_CarteLText.GetPreferredValues(m_CarteLText.text, 262f, 0f).y;
                 m_CarteLText.rectTransform.sizeDelta = new Vector2(262f, ht);
@@ -1093,6 +1097,8 @@ namespace FangsHonor.Interfata
             Efect.Incurajare => "Îmbărbătat",
             Efect.Riposta => "Gata de ripostă",
             Efect.Atac => "Atac în plus",
+            Efect.Orbit => "Orbit",
+            Efect.ScutLumina => "Scut de lumină",
             _ => "",
         };
 
@@ -1200,6 +1206,10 @@ namespace FangsHonor.Interfata
                 int min = Mathf.Max(1, Mathf.RoundToInt(c.DauneMin * k)), max = Mathf.Max(1, Mathf.RoundToInt(c.DauneMax * k));
                 s += $"\n<b>Daune {min}–{max}</b>  ·  Precizie {c.Precizie + a.precizie}  ·  Critic {c.Critic + a.critic}%";
             }
+            else if (a.PeInamici && c != null)   // a power on the foes without damage (Lumina orbitoare): it can miss
+                s += $"\n<b>Precizie {c.Precizie + a.precizie}</b>";
+            if (a.Vindeca) s += $"\n<b>Vindecă {a.vindecareMin}–{a.vindecareMax}</b>" + (a.ridica ? "  ·  ridică și un căzut" : "");
+            if (a.contraMortiVii > 1f) s += $"\nDe {(a.contraMortiVii == 2f ? "două ori" : a.contraMortiVii.ToString("0.#") + " ori")} mai tare în morții vii.";
             if (!poate) s += "\n<color=#e07050><i>Nu se poate folosi de unde stă acum.</i></color>";
             return s;
         }

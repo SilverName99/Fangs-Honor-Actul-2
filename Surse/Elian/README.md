@@ -49,8 +49,39 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Eli
 
 **Contururile și oasele** le-a trasat Claude, apoi autorul le-a mutat în editor (13 decembrie 2026). A pus din nou tot scheletul (trunchiul, șoldurile și genunchii mai sus, umerii și coatele), a tras mâinile strâns, fără rasa din spatele lor, și a lăsat brațele de sus cu trunchiul: bucata fiecărui braț începe de la cot. Editorul: `python Tools/rig/rig_editor.py Surse/Elian/elian_lupta.rig.json _teste/elian/editor_contururi.html`; „Salvează” descarcă fișierul, care se pune în locul celui de aici.
 
-## În luptă (provizoriu)
+## În luptă
 
-- Fișa: `Surse/luptatori.txt` (cifre propuse de Claude și o singură abilitate, Lumina (lovește un inamic oriunde ar fi); **de hotărât** de autor).
-- Imaginile de lovitură: pozele de atac și lovit din Actul 1 (`elian_atac_act1.png`, `elian_lovit_act1.png`), puse pe aceeași pânză cu `Tools/img/lovituri_act1.py` (vezi `Surse/lovituri.txt`). Se generează din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului.
-- Fața și portretul: din `Fratele Elian normal.png` (`Tools/img/pregateste_interfata.py`). Imaginea „atacului” e `Fratele Elian heal.png` (lumina din mână), fiindcă Elian n-are o poză de atac.
+- Fișa și cele 4 abilități (Vindecarea, Lumina orbitoare, Scutul de lumină, Razele arzătoare, alese de autor): `Surse/luptatori.txt`. Cifrele sunt **de hotărât**.
+- Fața și portretul: din `Fratele Elian normal.png` (`Tools/img/pregateste_interfata.py`).
+
+### Imaginile autorului (13 decembrie 2026)
+
+Autorul le-a făcut în ChatGPT; originalele stau în `Fangs&Honor Visual Novel/Actul 2/Personaje/Elian` și n-au fost atinse. Aici sunt copiate cu nume după regulă:
+
+| Aici | Originalul |
+|---|---|
+| `elian_vindecarea.png` | `Vindecarea.png` |
+| `elian_lumina_orbitoare.png` | `Lumina orbitoare.png` |
+| `elian_scutul_de_lumina.png` | `Scutul de lumină.png` |
+| `elian_razele_arzatoare.png` | `Razele arzătoare.png` |
+| `elian_lovit.png` | `Lovit.png` |
+| `elian_ferit.png` | `Ferit.png` |
+| `elian_cazut.png` | `Cazut.png` |
+| `elian_iconita_vindecarea.png` | `Iconița Vindecarea.png` |
+| `elian_iconita_lumina_orbitoare.png` | `Iconița Lumina orbitoare.png` |
+| `elian_iconita_scutul_de_lumina.png` | `Iconița Scutul de lumină.png` |
+| `elian_iconita_razele_arzatoare.png` | `Iconița Razele arzătoare.png` |
+
+**În joc**, ca la Vale și Roderick: `python Tools/img/curata_desen.py Surse/Elian/elian_<nume>.png Assets/Art/Lovituri/Elian_<Nume>.png --margin 4 --denoise 5` (Vindecarea, LuminaOrbitoare, ScutulDeLumina, RazeleArzatoare, Lovit, Ferit, Cazut), iar iconițele cu `pregateste_interfata.py ... iconite` (în `Assets/Art/Interfata/Abilitati/Elian_*.png`).
+
+**Mărimea**, potrivită după cap cu `Elian_Stat.png`: Vindecarea 1,03, Lumina orbitoare 1,10, Scutul 1,036, Razele 1,15, Lovit 1,04, Ferit 1,05. Căzut: înălțimea imaginii e 0,35 din el în picioare, iar lungimea ei cam cât el în picioare.
+
+**Palmele** din care pleacă lumina, în fiecare imagine (`palme=` în `Surse/luptatori.txt`): Vindecarea 0,661/0,213 și 0,925/0,18; Lumina orbitoare 0,864/0,09; Scutul, ovalul din mână, 0,843/0,153; Razele, ambele mâini ridicate, 0,151/0,045 și 0,864/0,108.
+
+**Efectele** se mișcă în joc și sunt alese de Claude (cu mână liberă de la autor); vezi `Surse/Efecte/lumina/README.md`:
+- **Vindecarea:** lumina curge din palmă spre aliat, care se luminează cald, cu scântei care urcă și viața primită (verde). Un căzut e ridicat: o rază cade pe el și se ridică.
+- **Lumina orbitoare:** o rază scurtă din palmă și un fulger alb pe fața inamicului, cu „Orbit”; apoi, pe câmp, semnul mic de orbit deasupra lui, cât își pierde tura. Poate rata (precizia lui contra eschivei).
+- **Scutul de lumină:** lumina curge spre aliat, iar scutul apare în fața lui și rămâne pe câmp, pâlpâind, până oprește o lovitură. Atunci se sparge în cioburi de lumină, cu „Oprit”.
+- **Razele arzătoare:** pe fiecare inamic de pe linia aleasă cade o rază, una după alta. Razele vin oblic, din stânga sus, mai groase cu cât e dauna mai mare, și se opresc pe inamic, cu scântei acolo unde îl ating (cerut de autor). Una care ratează intră în pământ lângă el și lasă urma arsă; una care nimerește lasă la picioarele lui doar o urmă mică, din scânteile care cad.
+
+**Căzut:** imaginea autorului, culcat, pe câmp până la sfârșitul luptei, respirând ușor din cod (`SemnePeCamp`).

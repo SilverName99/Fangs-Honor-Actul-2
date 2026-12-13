@@ -23,6 +23,7 @@ MonoBehaviour:
   armura: 5
   numeArmura: 
   armuraPeNivel: 0
+  mortViu: 0
   viteza: 2
   precizie: 75
   eschiva: 2

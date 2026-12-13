@@ -18,7 +18,7 @@ namespace FangsHonor.Lupta
             bool peAliatiLui = a.peAliati;
             var tabara = (cine.aliat == peAliatiLui) ? s.aliatiPusi : s.inamiciPusi;
             foreach (var l in tabara)
-                if (l.Viu && l.loc >= 0 && l.loc < a.peLocuri.Length && a.peLocuri[l.loc] && (!a.langa || Langa(cine.loc, l.loc)))
+                if ((l.Viu || a.ridica && peAliatiLui && l.Cazut) && l.loc >= 0 && l.loc < a.peLocuri.Length && a.peLocuri[l.loc] && (!a.langa || Langa(cine.loc, l.loc)))
                     r.Add(l);
             return r;
         }
@@ -42,11 +42,19 @@ namespace FangsHonor.Lupta
             return r;
         }
 
-        /// <summary>Whom an ability aimed at <paramref name="t"/> strikes: all in its places at once, the target and the
-        /// one behind it (a piercing blow), or the target alone.</summary>
+        /// <summary>Whom an ability aimed at <paramref name="t"/> strikes: all in its places at once, all on the target's
+        /// line, the target and the one behind it (a piercing blow), or the target alone.</summary>
         public static List<InLupta> Loviti(InLupta cine, Abilitate a, InLupta t, AsezareLupta s)
         {
             if (a.toateDeodata) return Tinte(cine, a, s);
+            if (a.peLinie)   // all alive on the target's line (Razele arzătoare), front first
+            {
+                int linie = AsezareLupta.Loc(t.loc).linie;
+                var pe = (t.aliat ? s.aliatiPusi : s.inamiciPusi).FindAll(l => l.Viu && l.loc >= 0 && AsezareLupta.Loc(l.loc).linie == linie);
+                pe.Sort((x, y) => x.loc.CompareTo(y.loc));
+                if (!pe.Contains(t)) pe.Insert(0, t);
+                return pe;
+            }
             var r = new List<InLupta> { t };
             if (a.strapunge)
             {

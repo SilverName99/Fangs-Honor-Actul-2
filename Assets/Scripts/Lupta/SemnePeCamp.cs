@@ -1,0 +1,306 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace FangsHonor.Lupta
+{
+    /// <summary>
+    /// What shows round a fighter on the field, besides him (added by <see cref="LuptaPeRunde"/>): his shield of light,
+    /// in front of him and flickering, while he has <see cref="Efect.ScutLumina"/>; the small "blinded" sign over his
+    /// head while he has <see cref="Efect.Orbit"/>; and him fallen. A fallen comrade stays on the field till the fight
+    /// ends (decided by the author): his drawing on the bones fades into his "fallen" image, lying where he stood, which
+    /// breathes slowly, in code, without bones (proposed by Claude). Raised by Vindecarea, a ray of light falls on him
+    /// and he stands again. Also the burnt marks the rays leave on the ground (<see cref="Arsura"/>).
+    /// </summary>
+    public class SemnePeCamp : MonoBehaviour
+    {
+        InLupta m_L;
+        SpriteRenderer m_Scut, m_ScutHalou, m_Orbit, m_OrbitHalou, m_ImgCazut, m_Raza;
+        readonly List<SpriteRenderer> m_Corp = new List<SpriteRenderer>();
+        readonly List<Color> m_Culori = new List<Color>();
+        Bounds m_InPicioare;          // his box standing, from his position (measured as the fight starts)
+        bool m_Masurat;
+        float m_Cazut;                // 0 standing .. 1 lying
+        float m_Faza;
+
+        /// <summary>True while he lies fallen (or is falling).</summary>
+        public bool EsteCazut { get; private set; }
+
+        /// <summary>How much the fallen image shows (a body moved to the back of the line fades out and in again).</summary>
+        public float Vizibil { get; set; } = 1f;
+
+        void Start()
+        {
+            m_L = GetComponent<InLupta>();
+            m_Faza = Random.value * 10f;
+            foreach (var r in GetComponentsInChildren<SpriteRenderer>(true))
+                if (!r.gameObject.name.StartsWith("Inel")) m_Corp.Add(r);
+            Masoara();
+        }
+
+        void Masoara()
+        {
+            if (m_Masurat || m_L == null) return;
+            var b = m_L.Margini();
+            b.center -= transform.position;
+            m_InPicioare = b;
+            m_Masurat = true;
+        }
+
+        /// <summary>His box standing, where he is now.</summary>
+        Bounds InPicioare
+        {
+            get
+            {
+                var b = m_InPicioare;
+                b.center += transform.position;
+                return b;
+            }
+        }
+
+        /// <summary>Whether he is drawn now (the strike hides the fighters it shows big).</summary>
+        bool Vazut()
+        {
+            if (m_Cazut >= 1f) return m_ImgCazut != null && m_ImgCazut.enabled;
+            foreach (var r in m_Corp) if (r != null && r.enabled) return true;
+            return false;
+        }
+
+        SpriteRenderer Nou(string nume, Sprite s, Material m, int ordine)
+        {
+            var go = new GameObject(nume);
+            go.transform.SetParent(transform, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = s;
+            if (m != null) sr.sharedMaterial = m;
+            sr.sortingOrder = ordine;   // inside his sorting group
+            sr.enabled = false;
+            return sr;
+        }
+
+        void LateUpdate()
+        {
+            if (m_L == null) return;
+            var ef = EfecteLumina.Toate;
+            if (ef == null) return;
+            Masoara();
+            bool vazut = Vazut();
+            var b = InPicioare;
+            float h = b.size.y;
+            float t = Time.time + m_Faza;
+            float fata = m_L.aliat ? 1f : -1f;   // the side facing the foes
+
+            // the shield of light, in front of him, breathing a little and flickering
+            bool scut = vazut && m_L.Viu && m_L.Are(Efect.ScutLumina) && ef.scut != null;
+            if (scut && m_Scut == null)
+            {
+                m_ScutHalou = Nou("Scutul de lumina: halou", EfecteLumina.Halou, ef.lumina, 60);
+                m_Scut = Nou("Scutul de lumina", ef.scut, ef.lumina, 61);
+            }
+            if (m_Scut != null)
+            {
+                m_Scut.enabled = m_ScutHalou.enabled = scut;
+                if (scut)
+                {
+                    float k = h * 0.6f / ef.scut.bounds.size.y * (1f + 0.012f * Mathf.Sin(t * 2.1f));
+                    var p = new Vector3(b.center.x + fata * b.size.x * 0.36f, b.min.y + h * 0.5f, 0f);
+                    m_Scut.transform.position = p;
+                    m_Scut.transform.localScale = new Vector3(k, k, 1f);
+                    float a = 0.32f + 0.05f * Mathf.Sin(t * 3.3f) + 0.03f * Mathf.Sin(t * 11.7f) + 0.03f * Mathf.PerlinNoise(t * 4f, 0.3f);
+                    m_Scut.color = new Color(1f, 0.84f, 0.58f, a);
+                    float kh = h * 0.9f / EfecteLumina.Halou.bounds.size.y;
+                    m_ScutHalou.transform.position = p;
+                    m_ScutHalou.transform.localScale = new Vector3(kh * 0.8f, kh, 1f);
+                    m_ScutHalou.color = new Color(1f, 0.7f, 0.35f, 0.12f + 0.03f * Mathf.Sin(t * 3.3f));
+                }
+            }
+
+            // the small blinded sign over his head, bobbing, in a soft glow
+            bool orbit = vazut && m_L.Viu && m_L.Are(Efect.Orbit) && ef.orbit != null;
+            if (orbit && m_Orbit == null)
+            {
+                m_OrbitHalou = Nou("Orbit: halou", EfecteLumina.Halou, ef.lumina, 70);
+                m_Orbit = Nou("Orbit", ef.orbit, ef.neluminat, 71);
+            }
+            if (m_Orbit != null)
+            {
+                m_Orbit.enabled = m_OrbitHalou.enabled = orbit;
+                if (orbit)
+                {
+                    float w = Mathf.Clamp(h * 0.16f, 0.6f, 1.1f);
+                    var p = new Vector3(b.center.x, b.max.y + w * 0.75f + 0.08f * Mathf.Sin(t * 2.6f), 0f);
+                    float k = w / ef.orbit.bounds.size.x;
+                    m_Orbit.transform.position = p;
+                    m_Orbit.transform.localScale = new Vector3(k, k, 1f);
+                    m_Orbit.color = Color.white;
+                    float kh = w * 2.2f / EfecteLumina.Halou.bounds.size.x;
+                    m_OrbitHalou.transform.position = p;
+                    m_OrbitHalou.transform.localScale = new Vector3(kh, kh, 1f);
+                    m_OrbitHalou.color = new Color(1f, 0.9f, 0.65f, 0.3f + 0.08f * Mathf.Sin(t * 5f));
+                }
+            }
+
+            // fallen: his image lying where he stood, breathing slowly (the chest rises: the image grows a little upwards)
+            if (m_ImgCazut != null && m_ImgCazut.enabled)
+            {
+                var sb = m_ImgCazut.sprite.bounds;
+                float hc = h * Parte();
+                float k = hc / sb.size.y;
+                float resp = Mathf.Sin(t * Mathf.PI * 2f / 3.8f);
+                float ky = k * (1f + 0.014f * resp), kx = k * (1f - 0.003f * resp);
+                float jos = b.min.y - hc * 0.02f;
+                float x = b.center.x;
+                bool intors = !m_L.aliat;   // the images lie with the head behind him: a foe's is mirrored
+                m_ImgCazut.transform.position = new Vector3(x - sb.center.x * kx * (intors ? -1f : 1f), jos + sb.size.y * ky * 0.5f - sb.center.y * ky, 0f);
+                m_ImgCazut.transform.localScale = new Vector3(intors ? -kx : kx, ky, 1f);
+                m_ImgCazut.color = new Color(1f, 1f, 1f, Mathf.Clamp01(m_Cazut) * Vizibil);
+            }
+        }
+
+        float Parte()
+        {
+            var im = m_L != null && m_L.imagini != null ? m_L.imagini.cazut : null;
+            return im != null && im.parte > 0f ? im.parte : 0.35f;
+        }
+
+        /// <summary>He falls: his drawing fades into his fallen image, lying where he stood.</summary>
+        public IEnumerator Cade()
+        {
+            if (EsteCazut) yield break;
+            Masoara();
+            EsteCazut = true;
+            var im = m_L != null && m_L.imagini != null ? m_L.imagini.cazut : null;
+            if (im == null || im.sprite == null)
+            {
+                // no fallen image: he fades away, as before
+                yield return Estompeaza(1f, 0f, 0.7f);
+                foreach (var r in m_Corp) if (r != null) r.enabled = false;
+                yield break;
+            }
+            if (m_ImgCazut == null)
+            {
+                var mat = m_Corp.Count > 0 && m_Corp[0] != null ? m_Corp[0].sharedMaterial : null;   // lit like his drawing
+                m_ImgCazut = Nou("Cazut", im.sprite, mat, 0);
+            }
+            m_Cazut = 0f;
+            m_ImgCazut.enabled = true;
+            m_ImgCazut.color = new Color(1f, 1f, 1f, 0f);
+            for (float t = 0f; t < 0.7f; t += Time.deltaTime)
+            {
+                float u = Mathf.SmoothStep(0f, 1f, t / 0.7f);
+                SetCorp(1f - u);
+                m_Cazut = u;
+                yield return null;
+            }
+            m_Cazut = 1f;
+            SetCorp(1f);
+            foreach (var r in m_Corp) if (r != null) r.enabled = false;   // out of his box, so the lying image is his place
+        }
+
+        /// <summary>Raised (Vindecarea): a ray of light falls on him and he stands again.</summary>
+        public IEnumerator Ridica()
+        {
+            if (!EsteCazut) yield break;
+            var ef = EfecteLumina.Toate;
+            var b = InPicioare;
+            var cam = Camera.main;
+            if (ef != null && ef.raza != null && cam != null)
+            {
+                if (m_Raza == null) m_Raza = Nou("Raza: ridicarea", ef.raza, ef.lumina, 200);
+                m_Raza.enabled = true;
+            }
+            foreach (var r in m_Corp) if (r != null) r.enabled = true;
+            SetCorp(0f, false);
+            float sus = cam != null ? cam.transform.position.y + cam.orthographicSize + 1f : b.max.y + 10f;
+            const float durata = 1.1f;
+            for (float t = 0f; t < durata; t += Time.deltaTime)
+            {
+                float u = t / durata;
+                if (m_Raza != null)
+                {
+                    float coboara = Mathf.Clamp01(t / 0.2f), jos = Mathf.Lerp(sus, b.min.y, coboara);
+                    float lung = sus - jos, lat = b.size.y * 0.75f;
+                    var sb = m_Raza.sprite.bounds;
+                    m_Raza.transform.position = new Vector3(b.center.x, jos + lung * 0.5f, 0f);
+                    m_Raza.transform.localScale = new Vector3(lat / sb.size.x, Mathf.Max(0.01f, lung) / sb.size.y, 1f);
+                    m_Raza.color = new Color(1f, 0.88f, 0.62f, 0.9f * Mathf.Clamp01(t / 0.08f) * Mathf.Clamp01((durata - t) / 0.35f));
+                }
+                float s = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((u - 0.25f) / 0.5f));   // he rises in the light
+                m_Cazut = 1f - s;
+                SetCorp(s, false);
+                yield return null;
+            }
+            if (m_Raza != null) m_Raza.enabled = false;
+            m_Cazut = 0f;
+            if (m_ImgCazut != null) m_ImgCazut.enabled = false;
+            SetCorp(1f);
+            EsteCazut = false;
+        }
+
+        void SetCorp(float alfa, bool restaureaza = true)
+        {
+            if (m_Culori.Count != m_Corp.Count)
+            {
+                m_Culori.Clear();
+                foreach (var r in m_Corp) m_Culori.Add(r != null ? r.color : Color.white);
+            }
+            for (int i = 0; i < m_Corp.Count; i++)
+            {
+                var r = m_Corp[i];
+                if (r == null) continue;
+                var c = m_Culori[i];
+                r.color = new Color(c.r, c.g, c.b, c.a * (restaureaza && alfa >= 1f ? 1f : alfa));
+            }
+        }
+
+        IEnumerator Estompeaza(float de, float la, float durata)
+        {
+            for (float t = 0f; t < durata; t += Time.deltaTime)
+            {
+                SetCorp(Mathf.Lerp(de, la, t / durata), false);
+                yield return null;
+            }
+            SetCorp(la, false);
+        }
+
+        // ---------------------------------------------------------------- the burnt marks
+
+        /// <summary>A burnt mark on the ground where a ray fell, at a fighter's feet, <paramref name="langa"/> of his width
+        /// aside (a ray that missed him); <paramref name="marime"/>: how big. It smokes a while, then fades.</summary>
+        public static void Arsura(InLupta l, float marime = 1f, float langa = 0f)
+        {
+            var ef = EfecteLumina.Toate;
+            if (l == null || ef == null || ef.arsura == null) return;
+            var b = l.Margini();
+            var go = new GameObject("Urma arsa");
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = ef.arsura;
+            var corp = l.GetComponentInChildren<SpriteRenderer>();
+            if (corp != null) sr.sharedMaterial = corp.sharedMaterial;   // lit by the scene, like the ground
+            var sg = l.GetComponent<SortingGroup>();
+            if (sg != null) sr.sortingLayerID = sg.sortingLayerID;
+            sr.sortingOrder = -50;   // under all the fighters
+            float w = Mathf.Clamp(b.size.x * 0.8f, 2f, 4.5f) * marime;
+            float k = w / ef.arsura.bounds.size.x;
+            go.transform.position = new Vector3(b.center.x + langa * b.size.x, b.min.y + w * 0.02f, 0f);
+            go.transform.localScale = new Vector3(k * (Random.value < 0.5f ? -1f : 1f), k, 1f);
+            go.AddComponent<UrmaArsa>();
+        }
+
+        /// <summary>A burnt mark's life: it shows at once, stays a while, then fades and goes.</summary>
+        class UrmaArsa : MonoBehaviour
+        {
+            float m_T;
+            SpriteRenderer m_R;
+            void Awake() => m_R = GetComponent<SpriteRenderer>();
+            void Update()
+            {
+                m_T += Time.deltaTime;
+                float a = Mathf.Clamp01(m_T / 0.25f) * Mathf.Clamp01((14f - m_T) / 4f);
+                m_R.color = new Color(1f, 1f, 1f, a);
+                if (m_T > 14f) Destroy(gameObject);
+            }
+        }
+    }
+}

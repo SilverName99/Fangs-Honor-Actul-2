@@ -39,6 +39,9 @@ namespace FangsHonor.Lupta
 
         [Tooltip("Câtă armură în plus dă fiecare nivel al armurii peste 1 (îmbunătățirea armurii de acum, fără imagini noi).")]
         public int armuraPeNivel;
+        [Tooltip("Mort viu (strigoi, schelet, ...): Razele arzătoare îl ard de două ori mai tare.")]
+        public bool mortViu;
+
         public int viteza = 5;
         public int precizie = 85;
         public int eschiva = 5;

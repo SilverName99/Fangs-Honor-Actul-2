@@ -50,8 +50,49 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Rod
 
 **Contururile și oasele** le-a trasat Claude, apoi autorul le-a mutat în editor (13 decembrie 2026). A pus din nou tot scheletul (trunchiul, șoldurile și genunchii mai sus, umerii, coatele, încheieturile) și a tras strâns capul, mâna cu sabia, sabia, brațele și picioarele. Editorul: `python Tools/rig/rig_editor.py Surse/Roderick/roderick_lupta.rig.json _teste/roderick/editor_contururi.html`; „Salvează” descarcă fișierul, care se pune în locul celui de aici.
 
-## În luptă (provizoriu)
+## În luptă
 
-- Fișa: `Surse/luptatori.txt` (cifre propuse de Claude și o singură abilitate, Lovitura; **de hotărât** de autor).
-- Imaginile de lovitură: pozele `Roderick atac.png` și `Roderick lovit.png` din Actul 1 (`roderick_atac_act1.png`, `roderick_lovit_act1.png`), puse pe aceeași pânză (vezi `Surse/lovituri.txt`). Se generează din nou, întregi, după ce autorul aprobă cele ale lui Vale și ale lupului.
+- Fișa și cele 4 abilități (Lovitura, Străpungerea, Riposta, Strigătul Străjii, alese de autor): `Surse/luptatori.txt`. Cifrele sunt **de hotărât**.
 - Fața și portretul: din `Roderick Lightfinder normal.png` (`Tools/img/pregateste_interfata.py`).
+
+### Imaginile autorului (13 decembrie 2026)
+
+Autorul le-a făcut în ChatGPT; originalele stau în `Fangs&Honor Visual Novel/Actul 2/Personaje/Roderick` și n-au fost atinse. Aici sunt copiate cu nume după regulă:
+
+| Aici | Originalul |
+|---|---|
+| `roderick_lovitura.png` | `Lovitura.png` |
+| `roderick_strapungerea.png` | `Străpungerea.png` |
+| `roderick_riposta.png` | `Riposta.png` |
+| `roderick_strigatul_strajii.png` | `Strigătul Străjii.png` |
+| `roderick_lovit.png` | `Lovit.png` |
+| `roderick_ferit.png` | `Ferit.png` |
+| `roderick_iconita_lovitura.png` | `Iconița Lovitura.png` |
+| `roderick_iconita_strapungerea.png` | `iconita Străpungerea.png` |
+| `roderick_iconita_riposta.png` | `iconita Riposta.png` |
+| `roderick_iconita_strigatul_strajii.png` | `iconita Strigătul Străjii.png` |
+
+**În joc, prin `Tools/img/curata_desen.py`, la fel ca la Vale** (scoate praful de pe margine, face opac trupul, netezește granulația paletei, taie cu 4 px margine):
+
+```bash
+python Tools/img/curata_desen.py Surse/Roderick/roderick_lovitura.png Assets/Art/Lovituri/Roderick_Lovitura.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Roderick/roderick_strapungerea.png Assets/Art/Lovituri/Roderick_Strapungere.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Roderick/roderick_riposta.png Assets/Art/Lovituri/Roderick_Riposta.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Roderick/roderick_strigatul_strajii.png Assets/Art/Lovituri/Roderick_Strigat.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Roderick/roderick_lovit.png Assets/Art/Lovituri/Roderick_Lovit.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Roderick/roderick_ferit.png Assets/Art/Lovituri/Roderick_Ferit.png --margin 4 --denoise 5
+python Tools/img/pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>" iconite   # iconițele, în Assets/Art/Interfata/Abilitati/Roderick_*.png
+```
+
+**Mărimea** fiecăreia față de el pe câmp (`Surse/luptatori.txt`, ultimul număr la abilități; `Surse/lovituri.txt` la lovit și ferit), potrivită după cap cu desenul de pe câmp (`Roderick_Stat.png`). Fața s-a potrivit automat (OpenCV, SIFT, cu RANSAC); la „Lovit”, unde capul e dat pe spate, după ochi. Ies: Lovitura 0,93, Străpungerea 0,73 (fandare joasă), Riposta 0,96, Strigătul 1,19 (cu sabia sus), Lovit 0,97, Ferit 0,945.
+
+**Urmele** (cerut de autor):
+- Lovitura: un arc pe direcția tăieturii, de deasupra gărzii până la vârf (vârful la 0,993/0,785, garda la 0,56/0,47);
+- Străpungerea (sabia ținută cu două mâini): dâra dreaptă pe linia lamei (vârful la 0,996/0,285, garda la x 0,667);
+- Riposta și Strigătul: niciuna.
+
+**Riposta** (cerut de autor): cât ține, cine îl lovește de aproape și îl lasă în picioare primește înapoi Lovitura, cu imaginea și arcul ei, **în aceeași scenă a loviturii**. Cei doi nu se mai retrag la locurile lor: după lovitură, Roderick își întoarce Lovitura asupra celui care l-a lovit, care apare la rândul lui lovit (sau ferindu-se). Abia apoi se retrag amândoi.
+
+**Strigătul Străjii:** pe fiecare aliat care primește atacul în plus, un efect mic și cald, o strălucire portocalie cu jar care urcă (`vizual=Strigat`, desenat în cod).
+
+**Căzut:** deocamdată o imagine **provizorie, de hotărât**: desenul de pe câmp, culcat pe spate (`Tools/img/cazut_provizoriu.py`). Imaginea adevărată o face autorul.

@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: Lovitura
   descriere: "Lovitura unui veteran: puternic\u0103, cu mai multe \u0219anse de lovitur\u0103 critic\u0103. Din fa\u021B\u0103 sau de la mijloc, dar ajunge doar la inamicii din fa\u021B\u0103."
-  iconita: {fileID: 21300000, guid: c91ac3bf3e68a23488309be88e18a164, type: 3}
+  iconita: {fileID: 21300000, guid: 2ebb933aa1bf1ec46b52265c44d5069d, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 6f26d2712fed13e4a9fd7eff0b1ca277, type: 3}
+    sprite: {fileID: 21300000, guid: 884d66d90179cdd4483d22712cef1023, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
+    parte: 0.93
   dinLocuri: 010101010000y
   peLocuri: 010100000000y
   peAliati: 0
@@ -30,6 +30,13 @@ MonoBehaviour:
   toateDeodata: 0
   strapunge: 0
   deDeparte: 0
+  peLinie: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  contraMortiVii: 1
+  vizual: 0
+  palme: []
   daune: 1.1
   precizie: 0
   critic: 8
@@ -37,9 +44,9 @@ MonoBehaviour:
   efectRunde: 0
   efectTarie: 0
   dacaLovit: 1
-  urma: 0
-  varf: {x: 0.99, y: 0.36}
-  maner: 0.52
-  manerY: -1
+  urma: 2
+  varf: {x: 0.993, y: 0.785}
+  maner: 0.56
+  manerY: 0.47
   seInvata: 
   deHotarat: 0

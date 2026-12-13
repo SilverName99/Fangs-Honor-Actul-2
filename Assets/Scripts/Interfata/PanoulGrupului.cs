@@ -258,6 +258,7 @@ namespace FangsHonor.Interfata
             m_DetTitlu.text = a.nume + (a.deHotarat ? "  <size=60%><color=#7a5a3a>(provizorie)</color></size>" : "");
             var s = InterfataLupta.TextAbilitate(a, m_Ales, true);
             if (a.efect == Efect.Aparat) s += "\nȚine până la tura lui următoare.";
+            else if (a.efect == Efect.ScutLumina) s += "\nȚine până oprește o lovitură.";
             else if (a.efect != Efect.Niciunul && a.efectRunde > 0) s += $"\nȚine {a.efectRunde} {(a.efectRunde == 1 ? "rundă" : "runde")}.";
             if (!stie) s += $"\n<color=#8a2a1a><i>Neînvățată. {a.seInvata}</i></color>";
             m_DetText.text = s;

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Elian
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: 0a0a7bb1c119b474fa0f447033cca569, type: 3}
+    sprite: {fileID: 21300000, guid: ce2a0e1ea9ce3844d97d7fe15ec3cdf3, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -27,12 +27,12 @@ MonoBehaviour:
     taiatDreapta: 0
     parte: 0
   ferit:
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 879f18cfe1fb029409fdcd63b7ccc120, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
+    parte: 1.05
   stat:
     sprite: {fileID: 21300000, guid: b3f0263334db73b4998dacd99568957c, type: 3}
     taiatJos: 0
@@ -40,6 +40,14 @@ MonoBehaviour:
     taiatStanga: 0
     taiatDreapta: 0
     parte: 1
-  parte: 1
+  cazut:
+    sprite: {fileID: 21300000, guid: e94a73e89341ce24985280c8e02b8d0b, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0.35
+  cazutProvizoriu: 0
+  parte: 1.04
   inaltimeMaxima: 0.95
   latimeMaxima: 0.45

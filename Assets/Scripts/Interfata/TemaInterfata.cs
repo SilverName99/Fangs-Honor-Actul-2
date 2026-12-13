@@ -115,6 +115,10 @@ namespace FangsHonor.Interfata
         public Sprite stareRiposta;
         [Tooltip("Atac în plus (Strigătul Străjii).")]
         public Sprite stareAtac;
+        [Tooltip("Orbit (Lumina orbitoare a lui Elian): își pierde tura următoare.")]
+        public Sprite stareOrbit;
+        [Tooltip("Scutul de lumină al lui Elian: oprește următoarea lovitură.")]
+        public Sprite stareScutLumina;
 
         [Header("Ceasul")]
         public Sprite ceasDisc;

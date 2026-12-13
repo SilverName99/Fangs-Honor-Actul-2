@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Roderick
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: 6f26d2712fed13e4a9fd7eff0b1ca277, type: 3}
+    sprite: {fileID: 21300000, guid: 884d66d90179cdd4483d22712cef1023, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -27,12 +27,12 @@ MonoBehaviour:
     taiatDreapta: 0
     parte: 0
   ferit:
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: ca397d3ac009e8d45bce1f3aef1076bb, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
+    parte: 0.945
   stat:
     sprite: {fileID: 21300000, guid: 40a1085c0cd764141848d324bb7781dd, type: 3}
     taiatJos: 0
@@ -40,6 +40,14 @@ MonoBehaviour:
     taiatStanga: 0
     taiatDreapta: 0
     parte: 1
-  parte: 1
+  cazut:
+    sprite: {fileID: 21300000, guid: 946c47da066947945af445202e3acd99, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0.638
+  cazutProvizoriu: 1
+  parte: 0.97
   inaltimeMaxima: 0.95
   latimeMaxima: 0.62

@@ -23,6 +23,7 @@ MonoBehaviour:
   armura: 4
   numeArmura: "haina de Str\u0103jer"
   armuraPeNivel: 2
+  mortViu: 0
   viteza: 7
   precizie: 88
   eschiva: 10

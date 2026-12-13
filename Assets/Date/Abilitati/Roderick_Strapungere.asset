@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "Str\u0103pungerea"
   descriere: "\xCEnfige sabia prin inamicul din fa\u021B\u0103 \u0219i ajunge \u0219i la cel din spatele lui, pe aceea\u0219i linie: daune \xEEntregi la am\xE2ndoi. Doar din fa\u021B\u0103."
-  iconita: {fileID: 21300000, guid: e503e947059f72c4585a438020fed77b, type: 3}
+  iconita: {fileID: 21300000, guid: c2a7fb30c6dc3ea4d8e434f23b43239c, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 6f26d2712fed13e4a9fd7eff0b1ca277, type: 3}
+    sprite: {fileID: 21300000, guid: cd078efa079d67149863ce4135f1207c, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
+    parte: 0.73
   dinLocuri: 010100000000y
   peLocuri: 010100000000y
   peAliati: 0
@@ -30,6 +30,13 @@ MonoBehaviour:
   toateDeodata: 0
   strapunge: 1
   deDeparte: 0
+  peLinie: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  contraMortiVii: 1
+  vizual: 0
+  palme: []
   daune: 1
   precizie: 0
   critic: 0
@@ -37,9 +44,9 @@ MonoBehaviour:
   efectRunde: 0
   efectTarie: 0
   dacaLovit: 1
-  urma: 0
-  varf: {x: 0.99, y: 0.36}
-  maner: 0.52
+  urma: 1
+  varf: {x: 0.996, y: 0.285}
+  maner: 0.667
   manerY: -1
   seInvata: 
   deHotarat: 0

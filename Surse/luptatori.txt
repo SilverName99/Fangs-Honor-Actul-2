@@ -9,7 +9,11 @@
 # Riposta (cât ține, cine îl lovește de aproape primește înapoi prima lui abilitate care lovește), Atac (<tărie>% daune
 # în plus).
 # Ținta: inamic, aliat, sine sau langa (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie);
-# „inamic strapunge” lovește și pe cel din spatele țintei, pe aceeași linie, cu aceleași daune.
+# „inamic strapunge” lovește și pe cel din spatele țintei, pe aceeași linie, cu aceleași daune; „inamic linie” îi lovește pe
+# toți de pe linia țintei; „aliat ridica” poate fi îndreptată și spre un tovarăș căzut, pe care îl ridică.
+# Efectele noi: Orbit (pierde tura următoare, ca amețeala), ScutLumina (oprește de tot următoarea lovitură și se sparge; nu
+# scade cu rundele). Ultimul câmp, cuvinte: vindeca=<min>-<max> (viață înapoi), mortivii=<de câte ori> (contra morților vii),
+# vizual=<Vindecarea, Orbire, Scut, Raze, Strigat> (lumina care se mișcă), palme=<x>,<y>;<x>,<y> (de unde pleacă lumina).
 # De departe (aruncat, rază): Riposta nu-i răspunde. Fără câmpul lui, e de departe cea care ajunge la locurile din spate.
 #
 # abilitate=<asset>|<nume>|<iconiță>|<imaginea din lovitură sau ->|<din>|<pe>|<ținta: inamic, aliat, sine>|<toți deodată>|
@@ -53,9 +57,8 @@ active=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset
 
 # Ceilalți luptători (13 decembrie 2026): DE HOTĂRÂT de autor. Cifrele (propuse de Claude, după cum arată fiecare) și o
 # singură abilitate, o lovitură de bază, ca să se poată încerca în luptă; imaginea ei e poza de atac din Actul 1. Se poate
-# folosi din orice loc. Arma din panou e deocamdată iconița loviturii, la cei fără imaginea armei.
+# folosi din orice loc. (Roderick și Elian au acum abilitățile lor, mai jos.) Arma din panou e deocamdată iconița loviturii, la cei fără imaginea armei.
 # Cifrele, în ordine: viața, armura, viteza, precizia, eschiva, daune min, daune max, critic.
-abilitate=Assets/Date/Abilitati/Elian_Lovitura.asset|Lumina|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Elian_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă o rază de lumină asupra unui inamic, oriunde ar fi.||1|0
 abilitate=Assets/Date/Abilitati/Bram_Lovitura.asset|Lovitura cu toporul|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Bram_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un inamic din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Kaia_Lovitura.asset|Glaiva|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Kaia_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă glaiva spre un inamic, oriunde ar fi; glaiva se întoarce la ea.||1|0
 abilitate=Assets/Date/Abilitati/KaiaEmber_Lovitura.asset|Atacul lui Ember|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/KaiaEmber_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Ember se aruncă asupra unui inamic din față sau de la mijloc.||1|0
@@ -69,19 +72,34 @@ abilitate=Assets/Date/Abilitati/Tobosar_Lovitura.asset|Bățul de tobă|Assets/A
 # Abilitățile lui Roderick (alese de autor, 13 decembrie 2026; steagul satului l-a lăsat în sat). Cifrele, DE HOTĂRÂT
 # (propuse de Claude): Lovitura, a unui veteran, cu daune 1,1 și critic +8 (Vale: +0); Străpungerea, cu daune întregi la
 # amândoi; Riposta, două runde; Strigătul Străjii, 25% daune în plus, două runde, la toți aliații, și la el. Imaginile din
-# lovitură sunt deocamdată poza lui de atac din Actul 1 (le face autorul pe cele noi); iconițele, provizorii, din cele vechi.
-abilitate=Assets/Date/Abilitati/Roderick_Lovitura.asset|Lovitura|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Roderick_Atac.png|110/110|100/100|inamic|0|1.1|0|8|Niciunul|0|0|0|Lovitura unui veteran: puternică, cu mai multe șanse de lovitură critică. Din față sau de la mijloc, dar ajunge doar la inamicii din față.||1|0
-abilitate=Assets/Date/Abilitati/Roderick_Strapungere.asset|Străpungerea|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Roderick_Atac.png|100/100|100/100|inamic strapunge|0|1|0|0|Niciunul|0|0|0|Înfige sabia prin inamicul din față și ajunge și la cel din spatele lui, pe aceeași linie: daune întregi la amândoi. Doar din față.||1|0
-abilitate=Assets/Date/Abilitati/Roderick_Riposta.asset|Riposta|Assets/Art/Interfata/Iconite/Contraatac.png|-|110/110|110/110|sine|0|0|0|0|Riposta|2|0|0|Se pregătește de ripostă: două runde, cine îl lovește de aproape primește înapoi Lovitura lui.||1|0
-abilitate=Assets/Date/Abilitati/Roderick_StrigatulStrajii.asset|Strigătul Străjii|Assets/Art/Interfata/Abilitati/Strigat.png|-|111/111|111/111|aliat|1|0|0|0|Atac|2|25|0|Strigătul de luptă al Străjii: toți aliații lovesc cu 25% mai tare, două runde. De oriunde.||1|0
+# lovitură și iconițele le-a făcut autorul în ChatGPT (13 decembrie 2026; în Surse/Roderick/). Mărimea fiecăreia (ultimul
+# număr), potrivită după cap cu desenul lui de pe câmp. Urmele (cerut de autor): la Lovitura, un arc pe direcția tăieturii,
+# de deasupra gărzii până la vârf; la Străpungerea (sabia ținută cu două mâini), dâra dreaptă pe linia lamei; la Riposta și
+# la Strigăt, niciuna. Când Riposta lovește înapoi, e Lovitura lui, cu imaginea ei. La Strigăt, pe fiecare aliat care
+# primește atacul în plus, un efect mic, cald (vizual=Strigat).
+abilitate=Assets/Date/Abilitati/Roderick_Lovitura.asset|Lovitura|Assets/Art/Interfata/Abilitati/Roderick_Lovitura.png|Assets/Art/Lovituri/Roderick_Lovitura.png|110/110|100/100|inamic|0|1.1|0|8|Niciunul|0|0|0|Lovitura unui veteran: puternică, cu mai multe șanse de lovitură critică. Din față sau de la mijloc, dar ajunge doar la inamicii din față.||1|t 0.993 0.785 0.56 0.47|0.93
+abilitate=Assets/Date/Abilitati/Roderick_Strapungere.asset|Străpungerea|Assets/Art/Interfata/Abilitati/Roderick_Strapungere.png|Assets/Art/Lovituri/Roderick_Strapungere.png|100/100|100/100|inamic strapunge|0|1|0|0|Niciunul|0|0|0|Înfige sabia prin inamicul din față și ajunge și la cel din spatele lui, pe aceeași linie: daune întregi la amândoi. Doar din față.||1|i 0.996 0.285 0.667|0.73
+abilitate=Assets/Date/Abilitati/Roderick_Riposta.asset|Riposta|Assets/Art/Interfata/Abilitati/Roderick_Riposta.png|Assets/Art/Lovituri/Roderick_Riposta.png|110/110|110/110|sine|0|0|0|0|Riposta|2|0|0|Se pregătește de ripostă: două runde, cine îl lovește de aproape primește înapoi Lovitura lui.||1|0|0.96
+abilitate=Assets/Date/Abilitati/Roderick_StrigatulStrajii.asset|Strigătul Străjii|Assets/Art/Interfata/Abilitati/Roderick_Strigat.png|Assets/Art/Lovituri/Roderick_Strigat.png|111/111|111/111|aliat|1|0|0|0|Atac|2|25|0|Strigătul de luptă al Străjii: toți aliații lovesc cu 25% mai tare, două runde. De oriunde.||1|0|1.19||vizual=Strigat
 luptator=Assets/Date/Luptatori/Roderick.asset|Roderick|Assets/Art/Interfata/Fete/Roderick.png|Assets/Art/Interfata/Fete/Roderick_Portret.png|Assets/Art/Interfata/Iteme/Sabie.png|-|Fără set|36|6|4|85|8|5|10|6|Assets/Art/Lovituri/Roderick.asset|Roderick Lightfinder, cu sabia, fost soldat.|Assets/Art/Personaje/Roderick/Roderick.prefab
 abilitati=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset,Assets/Date/Abilitati/Roderick_Strapungere.asset,Assets/Date/Abilitati/Roderick_Riposta.asset,Assets/Date/Abilitati/Roderick_StrigatulStrajii.asset
 stiute=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset,Assets/Date/Abilitati/Roderick_Strapungere.asset,Assets/Date/Abilitati/Roderick_Riposta.asset,Assets/Date/Abilitati/Roderick_StrigatulStrajii.asset
 active=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset,Assets/Date/Abilitati/Roderick_Strapungere.asset,Assets/Date/Abilitati/Roderick_Riposta.asset,Assets/Date/Abilitati/Roderick_StrigatulStrajii.asset
+# Abilitățile lui Fratele Elian (alese de autor, 13 decembrie 2026), toate de la mijloc sau din spate. Imaginile din lovitură
+# și iconițele le-a făcut autorul în ChatGPT (în Surse/Elian/). Cifrele, DE HOTĂRÂT (propuse de Claude): Vindecarea 5–7 viață,
+# pe oricine din grup, și pe el, și ridică un căzut (ca în Actul 1); Lumina orbitoare nu face daune, dar poate rata, ca o
+# lovitură (precizia lui contra eschivei), și ține o rundă (își pierde tura următoare); Scutul de lumină ține până oprește o
+# lovitură; Razele arzătoare, jumătate din dauna lui pe fiecare inamic de pe linia aleasă, de două ori mai mult în morții vii.
+# Efectele care se mișcă (vizual=, cu palmele de unde pleacă lumina în imagine): Tools/unity/EfecteBuilder.cs și
+# Surse/Efecte/lumina/README.md.
+abilitate=Assets/Date/Abilitati/Elian_Vindecarea.asset|Vindecarea|Assets/Art/Interfata/Abilitati/Elian_Vindecarea.png|Assets/Art/Lovituri/Elian_Vindecarea.png|011/011|111/111|aliat ridica|0|0|0|0|Niciunul|0|0|0|Lumina din palmele lui închide rănile unui tovarăș, oriunde ar fi, sau ridică unul căzut.||1|0|1.03||vindeca=5-7 vizual=Vindecarea palme=0.661,0.213;0.925,0.18
+abilitate=Assets/Date/Abilitati/Elian_LuminaOrbitoare.asset|Lumina orbitoare|Assets/Art/Interfata/Abilitati/Elian_LuminaOrbitoare.png|Assets/Art/Lovituri/Elian_LuminaOrbitoare.png|011/011|111/111|inamic|0|0|0|0|Orbit|1|0|0|Un fulger de lumină albă orbește un inamic, oriunde ar fi: își pierde tura următoare.||1|0|1.10|1|vizual=Orbire palme=0.864,0.09
+abilitate=Assets/Date/Abilitati/Elian_ScutulDeLumina.asset|Scutul de lumină|Assets/Art/Interfata/Abilitati/Elian_ScutulDeLumina.png|Assets/Art/Lovituri/Elian_ScutulDeLumina.png|011/011|111/111|aliat|0|0|0|0|ScutLumina|99|0|0|Ridică un scut de lumină în fața unui tovarăș: oprește de tot următoarea lovitură, apoi se sparge.||1|0|1.036||vizual=Scut palme=0.843,0.153
+abilitate=Assets/Date/Abilitati/Elian_RazeleArzatoare.asset|Razele arzătoare|Assets/Art/Interfata/Abilitati/Elian_RazeleArzatoare.png|Assets/Art/Lovituri/Elian_RazeleArzatoare.png|011/011|111/111|inamic linie|0|0.5|0|0|Niciunul|0|0|0|Raze de lumină cad din cer pe toți inamicii de pe o linie, sus sau jos: daune mici, de două ori mai mari în morții vii.||1|0|1.15|1|mortivii=2 vizual=Raze palme=0.151,0.045;0.864,0.108
 luptator=Assets/Date/Luptatori/Elian.asset|Fratele Elian|Assets/Art/Interfata/Fete/Elian.png|Assets/Art/Interfata/Fete/Elian_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|26|0|5|85|10|3|6|5|Assets/Art/Lovituri/Elian.asset|Fratele Elian, călugăr al Cercului Luminii.|Assets/Art/Personaje/Elian/Elian.prefab
-abilitati=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Lovitura.asset
-stiute=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Lovitura.asset
-active=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Lovitura.asset
+abilitati=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Vindecarea.asset,Assets/Date/Abilitati/Elian_LuminaOrbitoare.asset,Assets/Date/Abilitati/Elian_ScutulDeLumina.asset,Assets/Date/Abilitati/Elian_RazeleArzatoare.asset
+stiute=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Vindecarea.asset,Assets/Date/Abilitati/Elian_LuminaOrbitoare.asset,Assets/Date/Abilitati/Elian_ScutulDeLumina.asset,Assets/Date/Abilitati/Elian_RazeleArzatoare.asset
+active=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Vindecarea.asset,Assets/Date/Abilitati/Elian_LuminaOrbitoare.asset,Assets/Date/Abilitati/Elian_ScutulDeLumina.asset,Assets/Date/Abilitati/Elian_RazeleArzatoare.asset
 luptator=Assets/Date/Luptatori/Bram.asset|Bram|Assets/Art/Interfata/Fete/Bram.png|Assets/Art/Interfata/Fete/Bram_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|38|4|3|80|5|6|11|5|Assets/Art/Lovituri/Bram.asset|Bram Emberforge, fierarul, cu toporul.|Assets/Art/Personaje/Bram/Bram.prefab
 abilitati=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_Lovitura.asset
 stiute=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_Lovitura.asset

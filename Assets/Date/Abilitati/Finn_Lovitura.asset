@@ -30,6 +30,13 @@ MonoBehaviour:
   toateDeodata: 0
   strapunge: 0
   deDeparte: 0
+  peLinie: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  contraMortiVii: 1
+  vizual: 0
+  palme: []
   daune: 1
   precizie: 0
   critic: 0

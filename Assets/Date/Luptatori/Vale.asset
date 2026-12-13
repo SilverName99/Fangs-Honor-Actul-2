@@ -23,6 +23,7 @@ MonoBehaviour:
   armura: 4
   numeArmura: vesta de piele
   armuraPeNivel: 2
+  mortViu: 0
   viteza: 5
   precizie: 85
   eschiva: 10

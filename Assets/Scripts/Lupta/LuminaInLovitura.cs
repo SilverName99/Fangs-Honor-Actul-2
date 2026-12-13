@@ -1,0 +1,370 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace FangsHonor.Lupta
+{
+    /// <summary>
+    /// The moving light over the strike (<see cref="Lovitura"/>), for the abilities that have it (asked by the author,
+    /// 13 December 2026; how each looks, chosen by Claude): Vindecarea, light streaming from the healer's palm to the
+    /// comrade, who glows warm while sparks rise from him; Lumina orbitoare, a beam from the palm and a white flash on the
+    /// foe; Scutul de lumină, the light streaming to the comrade and the shield coming up in front of him; Razele
+    /// arzătoare, a ray falling from above on each foe struck, with a burst of sparks where it hits; Strigătul Străjii, a
+    /// small warm glow with embers on each comrade. And for any blow stopped by a shield of light: the shield in front of
+    /// the one struck, breaking into shards of light. Drawn with the light images of <see cref="EfecteLumina"/>, which add
+    /// themselves to what is behind.
+    /// </summary>
+    public class LuminaInLovitura
+    {
+        readonly Func<int, Material, SpriteRenderer> m_Nou;
+        readonly List<SpriteRenderer> m_Pool = new List<SpriteRenderer>();
+        int m_N;
+        EfecteLumina m_Ef;
+        Abilitate m_A;
+        float m_Sens;
+        List<LuptaPeRunde.Rezultat> m_Rez;
+        bool m_PeSine;
+        readonly float[] m_Zar = new float[256];
+
+        const int k_Spate = -37;   // behind the images (over the blurred fight at -40, under the ones struck at -30)
+        const int k_Fata = -14;    // over the images and the weapon's trail, under the blood and the numbers
+
+        /// <param name="nou">Makes a renderer on the strike's layer, at a sorting order, with a material.</param>
+        public LuminaInLovitura(Func<int, Material, SpriteRenderer> nou)
+        {
+            m_Nou = nou;
+        }
+
+        /// <summary>Whether there is light to show in this strike: the ability's, or a shield of light that breaks.</summary>
+        public bool Incepe(Abilitate a, float sens, List<LuptaPeRunde.Rezultat> arata, bool peSine)
+        {
+            m_Ef = EfecteLumina.Toate;
+            m_A = a;
+            m_Sens = sens;
+            m_Rez = arata;
+            m_PeSine = peSine;
+            var r = new System.Random(Environment.TickCount);
+            for (int i = 0; i < m_Zar.Length; i++) m_Zar[i] = (float)r.NextDouble();
+            bool oprit = arata.Exists(x => x.oprit);
+            return m_Ef != null && (a.vizual != EfectVizual.Niciunul || oprit);
+        }
+
+        /// <summary>One frame of the light. <paramref name="dupa"/>: seconds since the blow landed (below 0 before it);
+        /// <paramref name="efecte"/>: how much the effects show (they go as the images draw back).</summary>
+        public void Cadru(float dupa, float efecte, Lovitura.Loc at, IList<Lovitura.Loc> tinte, Camera cam)
+        {
+            m_N = 0;
+            if (m_Ef == null || m_A == null) { Ascunde(); return; }
+            float susEcran = cam.transform.position.y + cam.orthographicSize;
+            switch (m_A.vizual)
+            {
+                case EfectVizual.Vindecarea:
+                    Palme(at, dupa, efecte, 0.55f);
+                    for (int i = 0; i < tinte.Count; i++) Vindecare(at, tinte[i], dupa, efecte, i);
+                    if (m_PeSine) Vindecare(at, at, dupa, efecte, 7, false);
+                    break;
+                case EfectVizual.Scut:
+                    Palme(at, dupa, efecte, 0.5f);
+                    for (int i = 0; i < tinte.Count; i++) ScutNou(at, tinte[i], dupa, efecte, i, true);
+                    if (m_PeSine) ScutNou(at, at, dupa, efecte, 7, false);
+                    break;
+                case EfectVizual.Orbire:
+                    Palme(at, dupa, efecte, 0.7f);
+                    for (int i = 0; i < tinte.Count; i++) Orbire(at, tinte[i], dupa, efecte, i);
+                    break;
+                case EfectVizual.Raze:
+                    Palme(at, dupa, efecte, 0.8f);
+                    for (int i = 0; i < tinte.Count; i++) Raza(tinte[i], dupa, efecte, i, susEcran);
+                    break;
+                case EfectVizual.Strigat:
+                    Strigat(at, dupa, efecte, 9);
+                    for (int i = 0; i < tinte.Count; i++) Strigat(tinte[i], dupa - 0.08f * (i + 1), efecte, i);
+                    break;
+            }
+            // a blow stopped by a shield of light: the shield in front of the one struck, breaking into shards
+            for (int i = 0; i < tinte.Count && i < m_Rez.Count; i++)
+                if (m_Rez[i].oprit) Sparge(tinte[i], dupa, efecte, i);
+            Ascunde();
+        }
+
+        public void Termina()
+        {
+            m_N = 0;
+            Ascunde();
+        }
+
+        void Ascunde()
+        {
+            for (int i = m_N; i < m_Pool.Count; i++) m_Pool[i].enabled = false;
+        }
+
+        // ---------------------------------------------------------------- the powers
+
+        /// <summary>The healer's palms glowing.</summary>
+        void Palme(Lovitura.Loc at, float dupa, float efecte, float tarie)
+        {
+            if (m_A.palme == null) return;
+            float a = Mathf.Clamp01((dupa + 0.15f) / 0.12f) * Mathf.Clamp01((1.15f - dupa) / 0.35f) * efecte * tarie;
+            for (int i = 0; i < m_A.palme.Length; i++)
+            {
+                var p = Punct(at, m_A.palme[i]);
+                float puls = 1f + 0.12f * Mathf.Sin(dupa * 18f + i);
+                Rotund(Ia(EfecteLumina.Halou, k_Fata), p, at.inaltime * 0.2f * puls, new Color(1f, 0.78f, 0.45f, 0.7f * a));
+                Rotund(Ia(EfecteLumina.Halou, k_Fata), p, at.inaltime * 0.07f * puls, new Color(1f, 0.95f, 0.8f, 0.8f * a));
+            }
+        }
+
+        Vector2 Palma(Lovitura.Loc at) => m_A.palme != null && m_A.palme.Length > 0 ? Punct(at, m_A.palme[0]) : Piept(at) + new Vector2(m_Sens * at.latime * 0.3f, 0f);
+
+        void Vindecare(Lovitura.Loc at, Lovitura.Loc lt, float dupa, float efecte, int k, bool flux = true)
+        {
+            var de = Palma(at);
+            var spre = Piept(lt);
+            // the stream of light, growing from the palm to him, then fading
+            if (flux && m_Ef.flux != null)
+            {
+                float creste = Mathf.Clamp01((dupa + 0.1f) / 0.28f);
+                float a = Mathf.Clamp01((dupa + 0.1f) / 0.08f) * Mathf.Clamp01((1.05f - dupa) / 0.3f) * efecte;
+                Fir(Ia(m_Ef.flux, k_Fata), de, Vector2.Lerp(de, spre, creste), lt.inaltime * 0.2f, new Color(1f, 0.84f, 0.52f, 0.7f * a));
+                // motes running along it
+                for (int j = 0; j < 7; j++)
+                {
+                    float u = Mathf.Repeat(dupa * 1.4f + j / 7f, 1f);
+                    if (u > creste) continue;
+                    var d = spre - de;
+                    var n = new Vector2(-d.y, d.x).normalized;
+                    var p = de + d * u + n * Mathf.Sin(u * 9f + j) * lt.inaltime * 0.025f;
+                    Rotund(Ia(EfecteLumina.Scanteie, k_Fata), p, lt.inaltime * 0.04f, new Color(1f, 0.95f, 0.8f, a * Mathf.Sin(u * Mathf.PI)));
+                }
+            }
+            // he glows warm, more as the light reaches him
+            float ajunge = Mathf.Clamp01((dupa - 0.15f) / 0.3f) * Mathf.Clamp01((1.3f - dupa) / 0.4f) * efecte;
+            Rotund(Ia(EfecteLumina.Halou, k_Spate), spre, lt.inaltime * 1.1f, new Color(1f, 0.72f, 0.36f, 0.42f * ajunge));
+            Rotund(Ia(EfecteLumina.Halou, k_Fata), spre, lt.inaltime * 0.7f, new Color(1f, 0.78f, 0.45f, 0.2f * ajunge * (1f + 0.3f * Mathf.Sin(dupa * 9f))));
+            Scantei(lt, dupa - 0.2f, efecte, k, 18, new Color(1f, 0.9f, 0.6f), 1.1f, 1.5f);
+        }
+
+        void ScutNou(Lovitura.Loc at, Lovitura.Loc lt, float dupa, float efecte, int k, bool flux)
+        {
+            var scut = new Vector2(lt.centru.x + m_Sens * lt.latime * 0.38f, lt.sus - lt.inaltime * 0.45f);
+            if (flux && m_Ef.flux != null)
+            {
+                var de = Palma(at);
+                float creste = Mathf.Clamp01((dupa + 0.1f) / 0.25f);
+                float a = Mathf.Clamp01((dupa + 0.1f) / 0.08f) * Mathf.Clamp01((0.7f - dupa) / 0.3f) * efecte;
+                Fir(Ia(m_Ef.flux, k_Fata), de, Vector2.Lerp(de, scut, creste), lt.inaltime * 0.16f, new Color(1f, 0.84f, 0.52f, 0.65f * a));
+            }
+            if (m_Ef.scut == null) return;
+            // the shield comes up in front of him, a little too big at first, and stays, flickering
+            float vine = Mathf.Clamp01((dupa - 0.12f) / 0.3f);
+            float marime = Mathf.Lerp(0.6f, 1f, vine) + 0.08f * Mathf.Sin(vine * Mathf.PI);
+            float alfa = vine * (0.5f + 0.06f * Mathf.Sin(dupa * 13f) + 0.04f * Mathf.Sin(dupa * 31f)) * efecte;
+            float h = lt.inaltime * 0.62f * marime;
+            Inalt(Ia(m_Ef.scut, k_Fata), scut, h, 0f, new Color(1f, 0.84f, 0.58f, alfa));
+            Rotund(Ia(EfecteLumina.Halou, k_Spate), scut, h * 1.4f, new Color(1f, 0.7f, 0.35f, 0.22f * vine * efecte));
+            float sclipire = Mathf.Clamp01(1f - Mathf.Abs(dupa - 0.3f) / 0.15f);   // a flash as it closes
+            Rotund(Ia(EfecteLumina.Halou, k_Fata), scut, h * 0.9f, new Color(1f, 0.92f, 0.75f, 0.45f * sclipire * efecte));
+        }
+
+        void Orbire(Lovitura.Loc at, Lovitura.Loc lt, float dupa, float efecte, int k)
+        {
+            var r = k < m_Rez.Count ? m_Rez[k] : default;
+            var de = Palma(at);
+            var cap = Cap(lt);
+            // a quick beam from the palm to his face
+            if (m_Ef.raza != null)
+            {
+                float a = Mathf.Clamp01((dupa + 0.12f) / 0.05f) * Mathf.Clamp01((0.18f - dupa) / 0.12f) * efecte;
+                var spre = r.ratat ? cap + new Vector2(0f, lt.inaltime * 0.25f) : cap;   // a miss goes over him
+                var d = spre - de;
+                var sr = Ia(m_Ef.raza, k_Fata);
+                var sb = m_Ef.raza.bounds;
+                sr.transform.position = (de + spre) * 0.5f;
+                sr.transform.localScale = new Vector3(lt.inaltime * 0.12f / sb.size.x, d.magnitude / sb.size.y, 1f);
+                sr.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg - 90f);
+                sr.color = new Color(1f, 0.97f, 0.9f, a);
+            }
+            if (r.ratat) return;
+            // the white flash on him, bursting and fading
+            if (m_Ef.fulger != null && dupa > -0.02f)
+            {
+                float u = Mathf.Clamp01(dupa / 0.55f);
+                float m = lt.inaltime * Mathf.Lerp(0.45f, 1.05f, Mathf.Sqrt(u));
+                float a = Mathf.Pow(1f - u, 1.5f) * efecte;
+                Rotund(Ia(m_Ef.fulger, k_Fata), cap, m, new Color(1f, 0.97f, 0.88f, a), dupa * 12f);
+                Rotund(Ia(EfecteLumina.Halou, k_Fata), cap, lt.inaltime * 0.7f, new Color(1f, 0.97f, 0.9f, 0.7f * a * a));
+            }
+        }
+
+        void Raza(Lovitura.Loc lt, float dupa, float efecte, int k, float susEcran)
+        {
+            var r = k < m_Rez.Count ? m_Rez[k] : default;
+            float u = dupa + 0.1f - k * 0.08f;   // one after the other along the line, the first as the blow lands
+            if (u < 0f) return;
+            // slanting, from up on the user's side (asked by the author); it stops on him, on his upper body (asked by the
+            // author); a miss goes past him into the ground beside him, just over the bottom panel
+            float unghi = 18f * m_Sens;
+            var dir = new Vector2(-Mathf.Sin(unghi * Mathf.Deg2Rad), Mathf.Cos(unghi * Mathf.Deg2Rad));   // from where it hits, up to where it comes from
+            var p = r.ratat ? new Vector2(lt.centru.x - m_Sens * lt.latime * 0.42f, lt.sus - lt.inaltime * 0.84f)
+                            : new Vector2(lt.centru.x - m_Sens * lt.latime * 0.08f, lt.sus - lt.inaltime * 0.2f);
+            var start = p + dir * ((susEcran + 1.5f - p.y) / dir.y);
+            float creste = Mathf.Clamp01(u / 0.1f);
+            float a = Mathf.Clamp01(u / 0.04f) * Mathf.Clamp01((0.85f - u) / 0.35f) * efecte;
+            // the more damage, the thicker the ray (a little; asked by the author)
+            float gros = r.ratat ? 0.8f : Mathf.Clamp(0.8f + 0.1f * r.dauna, 0.8f, 1.5f);
+            float hRef = Mathf.Min(lt.inaltime, 7f);
+            if (m_Ef.raza != null)
+            {
+                var capat = Vector2.Lerp(start, p, creste);
+                var sr = Ia(m_Ef.raza, k_Fata);
+                var sb = m_Ef.raza.bounds;
+                float lung = (start - capat).magnitude;
+                sr.transform.position = (start + capat) * 0.5f;
+                sr.transform.localScale = new Vector3(hRef * 0.5f * gros / sb.size.x, Mathf.Max(0.01f, lung) / sb.size.y, 1f);
+                sr.transform.localRotation = Quaternion.Euler(0f, 0f, unghi);
+                sr.color = new Color(1f, 0.82f, 0.55f, 0.8f * a);
+            }
+            if (creste < 1f) return;
+            float v = u - 0.1f;   // since it hit
+            Rotund(Ia(EfecteLumina.Halou, k_Fata), p, hRef * 0.5f * gros, new Color(1f, 0.72f, 0.38f, 0.65f * Mathf.Exp(-v * 3f) * efecte));
+            if (!r.ratat) Rotund(Ia(EfecteLumina.Halou, k_Spate), Piept(lt), lt.inaltime * 0.9f, new Color(1f, 0.55f, 0.2f, 0.3f * Mathf.Exp(-v * 2.5f) * efecte));
+            // sparks bursting from where it hit, away from where it came, and falling again
+            for (int j = 0; j < 16; j++)
+            {
+                float z1 = Zar(k * 31 + j), z2 = Zar(k * 31 + j + 16), z3 = Zar(k * 31 + j + 32);
+                float t = v - z3 * 0.08f;
+                if (t < 0f || t > 0.7f) continue;
+                float ung = (Mathf.Lerp(-10f, 150f, z1) - unghi * 1.5f) * Mathf.Deg2Rad, vit = lt.inaltime * Mathf.Lerp(0.5f, 1.4f, z2);
+                if (m_Sens < 0f) ung = Mathf.PI - ung;
+                var q = p + new Vector2(Mathf.Cos(ung), Mathf.Sin(ung)) * vit * t + new Vector2(0f, -lt.inaltime * 1.8f * t * t);
+                Rotund(Ia(EfecteLumina.Scanteie, k_Fata), q, lt.inaltime * Mathf.Lerp(0.035f, 0.07f, z3) * gros,
+                       new Color(1f, Mathf.Lerp(0.6f, 0.9f, z1), 0.35f, efecte * Mathf.Clamp01(1f - t / 0.7f)));
+            }
+        }
+
+        void Strigat(Lovitura.Loc lt, float dupa, float efecte, int k)
+        {
+            float a = Mathf.Clamp01(dupa / 0.2f) * Mathf.Clamp01((1.2f - dupa) / 0.45f) * efecte;
+            if (a <= 0f) return;
+            float puls = 1f + 0.08f * Mathf.Sin(dupa * 10f);
+            Rotund(Ia(EfecteLumina.Halou, k_Spate), Piept(lt), lt.inaltime * 0.8f * puls, new Color(1f, 0.5f, 0.18f, 0.32f * a));
+            Scantei(lt, dupa, efecte, k, 14, new Color(1f, 0.6f, 0.22f), 0.8f, 1.8f);
+        }
+
+        void Sparge(Lovitura.Loc lt, float dupa, float efecte, int k)
+        {
+            if (m_Ef.scut == null) return;
+            var c = new Vector2(lt.centru.x - m_Sens * lt.latime * 0.4f, lt.sus - lt.inaltime * 0.45f);   // between him and the striker
+            float h = lt.inaltime * 0.62f;
+            if (dupa < 0.03f)
+            {
+                Inalt(Ia(m_Ef.scut, k_Fata), c, h, 0f, new Color(1f, 0.84f, 0.58f, 0.5f * efecte));
+                return;
+            }
+            // the blow lands on it: a flash, the shield's light going out, and shards of light flying apart
+            float t = dupa - 0.03f;
+            Rotund(Ia(EfecteLumina.Halou, k_Fata), c, h * 1.2f, new Color(1f, 0.92f, 0.75f, 0.9f * Mathf.Exp(-t * 7f) * efecte));
+            Inalt(Ia(m_Ef.scut, k_Fata), c, h * (1f + 0.25f * t), 0f, new Color(1f, 0.84f, 0.58f, 0.4f * Mathf.Clamp01(1f - t / 0.18f) * efecte));
+            for (int j = 0; j < 22; j++)
+            {
+                float z1 = Zar(k * 23 + j), z2 = Zar(k * 23 + j + 22), z3 = Zar(k * 23 + j + 44);
+                float ung = (z1 * 360f) * Mathf.Deg2Rad;
+                var dir = new Vector2(Mathf.Cos(ung) * 0.8f + m_Sens * 0.5f, Mathf.Sin(ung));
+                var o = new Vector2(Mathf.Cos(ung) * h * 0.3f * z2, Mathf.Sin(ung) * h * 0.45f * z2);   // from all over the shield
+                var vit = dir * lt.inaltime * Mathf.Lerp(0.5f, 1.4f, z3);
+                var p = c + o + vit * t + new Vector2(0f, -lt.inaltime * 0.8f * t * t);
+                var v = vit + new Vector2(0f, -lt.inaltime * 1.6f * t);
+                float a = Mathf.Clamp01(1f - t / Mathf.Lerp(0.45f, 0.8f, z2)) * efecte;
+                if (a <= 0f) continue;
+                // a glint stretched along its flight: a shard of light
+                var sr = Ia(EfecteLumina.Scanteie, k_Fata);
+                var sb = EfecteLumina.Scanteie.bounds;
+                float lung = lt.inaltime * Mathf.Lerp(0.07f, 0.15f, z1), gros = lt.inaltime * Mathf.Lerp(0.02f, 0.04f, z3);
+                sr.transform.position = p;
+                sr.transform.localScale = new Vector3(lung / sb.size.x, gros / sb.size.y, 1f);
+                sr.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg);
+                sr.color = new Color(1f, Mathf.Lerp(0.8f, 0.95f, z2), Mathf.Lerp(0.5f, 0.8f, z1), a);
+            }
+        }
+
+        /// <summary>Sparks rising round a figure, swaying, each in its own time.</summary>
+        void Scantei(Lovitura.Loc lt, float dupa, float efecte, int k, int cate, Color c, float durata, float marime = 1f)
+        {
+            for (int j = 0; j < cate; j++)
+            {
+                float z1 = Zar(k * 41 + j), z2 = Zar(k * 41 + j + 20), z3 = Zar(k * 41 + j + 40);
+                float t = dupa - z2 * durata * 0.6f;
+                float viata = 0.55f + 0.35f * z3;
+                if (t < 0f || t > viata) continue;
+                float u = t / viata;
+                var p = new Vector2(lt.centru.x + (z1 - 0.5f) * lt.latime * 0.55f + Mathf.Sin(u * 6f + j) * lt.latime * 0.03f,
+                                    lt.sus - lt.inaltime * Mathf.Lerp(0.85f, 0.1f, u * (0.7f + 0.3f * z3)));
+                Rotund(Ia(EfecteLumina.Scanteie, k_Fata), p, lt.inaltime * Mathf.Lerp(0.022f, 0.045f, z3) * marime, new Color(c.r, c.g, c.b, Mathf.Sin(u * Mathf.PI) * efecte));
+            }
+        }
+
+        // ---------------------------------------------------------------- helpers
+
+        float Zar(int i) => m_Zar[((i % m_Zar.Length) + m_Zar.Length) % m_Zar.Length];
+
+        SpriteRenderer Ia(Sprite s, int ordine)
+        {
+            SpriteRenderer sr;
+            if (m_N < m_Pool.Count) sr = m_Pool[m_N];
+            else
+            {
+                sr = m_Nou(ordine, m_Ef.lumina);
+                m_Pool.Add(sr);
+            }
+            m_N++;
+            sr.sprite = s;
+            sr.sharedMaterial = m_Ef.lumina;
+            sr.sortingOrder = ordine;
+            sr.transform.localRotation = Quaternion.identity;
+            sr.enabled = true;
+            return sr;
+        }
+
+        /// <summary>A point of a strike image, from its fractions (from the left and from the top; mirrored for one facing left).</summary>
+        Vector2 Punct(Lovitura.Loc l, Vector2 f) =>
+            new Vector2(l.centru.x - l.latime * 0.5f + (m_Sens > 0f ? f.x : 1f - f.x) * l.latime, l.sus - f.y * l.inaltime);
+
+        static Vector2 Piept(Lovitura.Loc l) => new Vector2(l.centru.x, l.sus - l.inaltime * 0.33f);
+        static Vector2 Cap(Lovitura.Loc l) => new Vector2(l.centru.x, l.sus - l.inaltime * 0.11f);
+
+        /// <summary>A sprite as wide as <paramref name="d"/> (square scale), turned by <paramref name="unghi"/>.</summary>
+        static void Rotund(SpriteRenderer sr, Vector2 p, float d, Color c, float unghi = 0f)
+        {
+            var sb = sr.sprite.bounds;
+            float k = d / Mathf.Max(sb.size.x, sb.size.y);
+            sr.transform.position = new Vector3(p.x - sb.center.x * k, p.y - sb.center.y * k, 0f);
+            sr.transform.localScale = new Vector3(k, k, 1f);
+            sr.transform.localRotation = Quaternion.Euler(0f, 0f, unghi);
+            sr.color = c;
+        }
+
+        /// <summary>A sprite as tall as <paramref name="h"/>, centred at <paramref name="p"/>.</summary>
+        static void Inalt(SpriteRenderer sr, Vector2 p, float h, float unghi, Color c)
+        {
+            var sb = sr.sprite.bounds;
+            float k = h / sb.size.y;
+            sr.transform.position = new Vector3(p.x, p.y, 0f);
+            sr.transform.localScale = new Vector3(k, k, 1f);
+            sr.transform.localRotation = Quaternion.Euler(0f, 0f, unghi);
+            sr.color = c;
+        }
+
+        /// <summary>A horizontal light image stretched from <paramref name="de"/> to <paramref name="la"/>, <paramref name="gros"/> thick.</summary>
+        static void Fir(SpriteRenderer sr, Vector2 de, Vector2 la, float gros, Color c)
+        {
+            var d = la - de;
+            float lung = d.magnitude;
+            if (lung < 0.01f) { sr.enabled = false; return; }
+            var sb = sr.sprite.bounds;
+            sr.transform.position = (de + la) * 0.5f;
+            sr.transform.localScale = new Vector3(lung / sb.size.x, gros / sb.size.y, 1f);
+            sr.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+            sr.color = c;
+        }
+    }
+}

@@ -14,7 +14,9 @@ namespace FangsHonor.Lupta
     /// the interface (or Wait, which skips the turn, Swap places, Flee; an item is free, as in DD; there is no Defend,
     /// decided by the author: armour instead); the enemies attack by themselves. What an
     /// ability left on someone counts down at the start of each of his turns (bleeding strikes then; a stunned one loses
-    /// the turn). The dead fade away and those behind them on the same line step forward. Each round moves the day's
+    /// the turn). Fallen enemies fade away; the group's fallen stay on the field, lying, till the fight ends (decided by
+    /// the author), so Vindecarea can raise them; on each line those standing step forward past the fallen and the dead,
+    /// whose bodies go to the back of the line. Each round moves the day's
     /// hour on by 10 minutes, so the light changes slowly. The fight ends when one side has no one left.
     /// </summary>
     public class LuptaPeRunde : MonoBehaviour
@@ -67,6 +69,8 @@ namespace FangsHonor.Lupta
             m_Timp = FindAnyObjectByType<MomentulZilei>();
             yield return null;   // the fighters are put on the field in AsezareLupta.Start
             yield return null;   // and the interface is built
+            foreach (var l in Toti())   // the shield, the blinded sign and the fallen image on the field
+                if (l.GetComponent<SemnePeCamp>() == null) l.gameObject.AddComponent<SemnePeCamp>();
             while (!m_Gata)
             {
                 Runda++;
@@ -125,16 +129,16 @@ namespace FangsHonor.Lupta
             foreach (var o in asezare.aliatiPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
             foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
             // what is on him counts down; bleeding strikes, stun takes the turn
-            bool ametit = false;
+            bool ametit = false, orbit = false;
             foreach (var s in new List<Stare>(l.stari))
             {
-                if (s.efect == Efect.Aparat) continue;   // ends with his guard's turn, not his own
+                if (s.efect == Efect.Aparat || s.efect == Efect.ScutLumina) continue;   // the guard ends with his guard's turn; the shield when it stops a blow
                 if (s.efect == Efect.Sangerare)
                 {
                     int p = l.IaDauna(s.tarie);
                     ui.Numar(l, $"-{p}", new Color(0.9f, 0.15f, 0.1f));
                 }
-                if (s.efect == Efect.Ametire) ametit = true;
+                if (s.efect == Efect.Ametire || s.efect == Efect.Orbit) { ametit = true; orbit |= s.efect == Efect.Orbit; }
                 s.runde--;
             }
             l.stari.RemoveAll(s => s.runde <= 0);
@@ -147,7 +151,7 @@ namespace FangsHonor.Lupta
             }
             if (ametit)
             {
-                ui.Numar(l, "Amețit", new Color(1f, 0.85f, 0.4f), 30f);
+                ui.Numar(l, orbit ? "Orbit" : "Amețit", new Color(1f, 0.85f, 0.4f), 30f);
                 yield return new WaitForSeconds(1f);
                 yield break;
             }
@@ -297,6 +301,11 @@ namespace FangsHonor.Lupta
             public InLupta tinta;
             public bool ratat, critic;
             public int dauna;
+            /// <summary>The blow was stopped by his shield of light (Scutul de lumină): no damage, nothing left on him.</summary>
+            public bool oprit;
+            /// <summary>Health given back (Vindecarea); <see cref="ridicat"/>: he was fallen and stands up again.</summary>
+            public int vindecat;
+            public bool ridicat;
         }
 
         IEnumerator Executa(InLupta cine, Abilitate a, List<InLupta> tinte, bool raspuns = false)
@@ -312,43 +321,49 @@ namespace FangsHonor.Lupta
                 tinte = alt;
             }
             var rez = new List<Rezultat>();
-            foreach (var t in tinte)
-            {
-                var r = new Rezultat { tinta = t };
-                if (a.Loveste)
+            foreach (var t in tinte) rez.Add(Arunca(cine, a, t));
+
+            // Riposta: one struck from close by while he has it, and still standing after the blow, gives his basic blow
+            // back (his first ability that strikes), in the same strike (asked by the author); an answer is not answered
+            Raspuns rip = null;
+            if (a.Loveste && !a.deDeparte && !raspuns)
+                foreach (var r in rez)
                 {
-                    int sansa = Mathf.Clamp(cine.Precizie + a.precizie - EfectVreme.Precizie(Vreme) - t.Eschiva, 5, 95);
-                    r.ratat = UnityEngine.Random.Range(0, 100) >= sansa;
-                    if (!r.ratat)
-                    {
-                        float d = UnityEngine.Random.Range(cine.DauneMin, cine.DauneMax + 1) * a.daune;
-                        r.critic = UnityEngine.Random.Range(0, 100) < cine.Critic + a.critic;
-                        if (r.critic) d *= 1.5f;
-                        if (cine.lovitRundaAsta) d *= a.dacaLovit;
-                        d *= 1f + cine.AtacInPlus / 100f;   // Strigătul Străjii
-                        d *= 1f + t.DaunaInPlus / 100f;
-                        r.dauna = Mathf.Max(1, Mathf.RoundToInt(d));
-                    }
+                    var t = r.tinta;
+                    if (r.ratat || r.oprit || !t.Viu || !cine.Viu || t.aliat == cine.aliat || !t.Are(Efect.Riposta)) continue;
+                    if (t.PierdeViata(r.dauna) >= t.viata) continue;   // he falls under the blow
+                    var cu = t.fisa != null ? t.fisa.abilitati.Find(x => x != null && x.Loveste && t.fisa.Stie(x)) : null;
+                    if (cu == null) continue;
+                    rip = new Raspuns { cine = t, cu = cu, rez = Arunca(t, cu, cine) };
+                    break;
                 }
-                rez.Add(r);
-            }
 
             // the strike on screen, with the numbers in it
             if (lovitura != null)
             {
                 ui.Intunecat(true);
-                yield return lovitura.Joaca(cine, a, rez);
+                yield return lovitura.Joaca(cine, a, rez, rip);
                 ui.Intunecat(false);
             }
 
             foreach (var r in rez)
             {
                 var t = r.tinta;
-                if (a.Loveste)
+                if (a.PeInamici)
                 {
+                    if (a.vizual == EfectVizual.Raze)   // burnt marks: a ray that missed went into the ground beside him; one that hit stopped on him, its sparks falling at his feet
+                        SemnePeCamp.Arsura(t, r.ratat ? 1f : 0.55f, r.ratat ? 0.42f * Mathf.Sign(cine.transform.position.x - t.transform.position.x) : 0f);
                     if (r.ratat) continue;
-                    t.IaDauna(r.dauna);
-                    t.lovitRundaAsta = true;
+                    if (r.oprit)
+                    {
+                        t.stari.RemoveAll(s => s.efect == Efect.ScutLumina);   // it broke, stopping the blow
+                        continue;
+                    }
+                    if (a.Loveste)
+                    {
+                        t.IaDauna(r.dauna);
+                        t.lovitRundaAsta = true;
+                    }
                     if (t.Viu && a.efect != Efect.Niciunul) t.PuneStare(a.efect, a.efectRunde, a.efectTarie);
                 }
                 else if (a.efect == Efect.Aparat)
@@ -361,27 +376,80 @@ namespace FangsHonor.Lupta
                 }
                 else
                 {
+                    if (r.ridicat)
+                    {
+                        t.Ridica(r.vindecat);   // Vindecarea raises a fallen comrade (as in Act 1)
+                        if (t.Semne != null) yield return t.Semne.Ridica();
+                        ui.Numar(t, $"+{r.vindecat}", new Color(0.55f, 0.95f, 0.45f));
+                    }
+                    else if (r.vindecat > 0)
+                    {
+                        t.Vindeca(r.vindecat);
+                        if (lovitura == null) ui.Numar(t, $"+{r.vindecat}", new Color(0.55f, 0.95f, 0.45f));
+                    }
                     t.PuneStare(a.efect, a.efectRunde, a.efectTarie);
                     if (lovitura == null) ui.Numar(t, a.nume, new Color(1f, 0.85f, 0.4f), 28f);
                 }
             }
+            // the answer lands on the striker
+            if (rip != null)
+            {
+                var rr = rip.rez;
+                if (lovitura == null) ui.Numar(rip.cine, "Riposta", new Color(1f, 0.85f, 0.4f), 30f);
+                if (!rr.ratat)
+                {
+                    if (rr.oprit) cine.stari.RemoveAll(s => s.efect == Efect.ScutLumina);
+                    else
+                    {
+                        cine.IaDauna(rr.dauna);
+                        cine.lovitRundaAsta = true;
+                        if (cine.Viu && rip.cu.efect != Efect.Niciunul) cine.PuneStare(rip.cu.efect, rip.cu.efectRunde, rip.cu.efectTarie);
+                    }
+                }
+            }
             ui.Actualizeaza();
 
-            // Riposta: one struck from close by while he has it gives his basic blow back (an answer is not answered)
-            if (a.Loveste && !a.deDeparte && !raspuns)
-                foreach (var r in rez)
-                {
-                    var t = r.tinta;
-                    if (r.ratat || !t.Viu || !cine.Viu || t.aliat == cine.aliat || !t.Are(Efect.Riposta)) continue;
-                    var raspunsCu = t.fisa != null ? t.fisa.abilitati.Find(x => x != null && x.Loveste && t.fisa.Stie(x)) : null;
-                    if (raspunsCu == null) continue;
-                    ui.Numar(t, "Riposta", new Color(1f, 0.85f, 0.4f), 30f);
-                    yield return new WaitForSeconds(0.35f);
-                    yield return Executa(t, raspunsCu, new List<InLupta> { cine }, true);
-                }
-
             foreach (var r in rez)
-                if (!r.tinta.Viu && r.tinta.gameObject.activeSelf) yield return Moare(r.tinta);
+                if (!r.tinta.Viu && r.tinta.gameObject.activeSelf && !(r.tinta.Semne != null && r.tinta.Semne.EsteCazut)) yield return Moare(r.tinta);
+            if (rip != null && !cine.Viu && cine.gameObject.activeSelf && !(cine.Semne != null && cine.Semne.EsteCazut)) yield return Moare(cine);
+        }
+
+        /// <summary>Who answers a blow (Riposta), with what, and what his answer does to the striker.</summary>
+        public class Raspuns
+        {
+            public InLupta cine;
+            public Abilitate cu;
+            public Rezultat rez;
+        }
+
+        /// <summary>What an ability of <paramref name="cine"/> does to <paramref name="t"/>: whether it misses or is stopped
+        /// by a shield of light, how much damage and whether critical, how much health it gives back.</summary>
+        Rezultat Arunca(InLupta cine, Abilitate a, InLupta t)
+        {
+            var r = new Rezultat { tinta = t };
+            if (a.PeInamici)   // a blow, or a power on the foes (Lumina orbitoare): it can miss
+            {
+                int sansa = Mathf.Clamp(cine.Precizie + a.precizie - EfectVreme.Precizie(Vreme) - t.Eschiva, 5, 95);
+                r.ratat = UnityEngine.Random.Range(0, 100) >= sansa;
+                r.oprit = !r.ratat && t.Are(Efect.ScutLumina);   // his shield of light stops it whole
+                if (!r.ratat && !r.oprit && a.Loveste)
+                {
+                    float d = UnityEngine.Random.Range(cine.DauneMin, cine.DauneMax + 1) * a.daune;
+                    r.critic = UnityEngine.Random.Range(0, 100) < cine.Critic + a.critic;
+                    if (r.critic) d *= 1.5f;
+                    if (cine.lovitRundaAsta) d *= a.dacaLovit;
+                    d *= 1f + cine.AtacInPlus / 100f;   // Strigătul Străjii
+                    d *= 1f + t.DaunaInPlus / 100f;
+                    if (t.fisa != null && t.fisa.mortViu) d *= a.contraMortiVii;   // Razele arzătoare burn the undead harder
+                    r.dauna = Mathf.Max(1, Mathf.RoundToInt(d));
+                }
+            }
+            if (a.Vindeca)
+            {
+                r.vindecat = UnityEngine.Random.Range(a.vindecareMin, a.vindecareMax + 1);
+                r.ridicat = !t.Viu;
+            }
+            return r;
         }
 
         // ---------------------------------------------------------------- death and places
@@ -390,6 +458,16 @@ namespace FangsHonor.Lupta
         {
             foreach (var o in asezare.aliatiPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);   // no guard any more
             foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
+            l.stari.Clear();
+            if (l.aliat && l.Semne != null)
+            {
+                // the group's fallen stay on the field, lying, till the fight ends (decided by the author)
+                yield return l.Semne.Cade();
+                ui.Actualizeaza();
+                yield return InainteazaLocurile(true);
+                ui.Actualizeaza();
+                yield break;
+            }
             var rs = l.GetComponentsInChildren<SpriteRenderer>();
             var c0 = new Color[rs.Length];
             for (int i = 0; i < rs.Length; i++) c0[i] = rs[i].color;
@@ -404,15 +482,16 @@ namespace FangsHonor.Lupta
             ui.Actualizeaza();
         }
 
-        /// <summary>On each line of a side, those behind an empty place step forward into it.</summary>
+        /// <summary>On each line of a side, those standing step forward into the empty places and past the fallen, whose
+        /// bodies go to the back of the line (proposed by Claude: so the fallen stay on the field without blocking it).</summary>
         IEnumerator InainteazaLocurile(bool aliati)
         {
             var tabara = aliati ? asezare.aliatiPusi : asezare.inamiciPusi;
             var mutari = new List<(InLupta, int)>();
             for (int linie = 0; linie < 2; linie++)
             {
-                var pe = tabara.FindAll(l => l.Viu && AsezareLupta.Loc(l.loc).linie == linie);
-                pe.Sort((a, b) => a.loc.CompareTo(b.loc));
+                var pe = tabara.FindAll(l => (l.Viu || l.Cazut) && AsezareLupta.Loc(l.loc).linie == linie);
+                pe.Sort((a, b) => a.Viu != b.Viu ? (a.Viu ? -1 : 1) : a.loc.CompareTo(b.loc));
                 for (int col = 0; col < pe.Count; col++)
                 {
                     int loc = col * 2 + linie;
@@ -441,10 +520,24 @@ namespace FangsHonor.Lupta
             for (float t = 0f; t < 0.5f; t += Time.deltaTime)
             {
                 float u = Mathf.SmoothStep(0f, 1f, t / 0.5f);
-                for (int i = 0; i < mutari.Count; i++) mutari[i].l.transform.position = Vector3.Lerp(de[i], spre[i], u);
+                for (int i = 0; i < mutari.Count; i++)
+                {
+                    var l = mutari[i].l;
+                    if (l.Cazut && l.Semne != null)
+                    {
+                        // a body does not slide: it fades out where it lies and in again at the back
+                        l.Semne.Vizibil = Mathf.Abs(1f - 2f * u);
+                        l.transform.position = u < 0.5f ? de[i] : spre[i];
+                    }
+                    else l.transform.position = Vector3.Lerp(de[i], spre[i], u);
+                }
                 yield return null;
             }
-            for (int i = 0; i < mutari.Count; i++) mutari[i].l.transform.position = spre[i];
+            for (int i = 0; i < mutari.Count; i++)
+            {
+                mutari[i].l.transform.position = spre[i];
+                if (mutari[i].l.Semne != null) mutari[i].l.Semne.Vizibil = 1f;
+            }
             ui.Actualizeaza();
         }
 

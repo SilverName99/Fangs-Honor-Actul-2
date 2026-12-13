@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Elian_LuminaOrbitoare
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: Lumina orbitoare
+  descriere: "Un fulger de lumin\u0103 alb\u0103 orbe\u0219te un inamic, oriunde ar fi: \xEE\u0219i pierde tura urm\u0103toare."
+  iconita: {fileID: 21300000, guid: c74858208261c94489242f33f4cb4a97, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: ce2a0e1ea9ce3844d97d7fe15ec3cdf3, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1.1
+  dinLocuri: 000001010101y
+  peLocuri: 010101010101y
+  peAliati: 0
+  peSine: 0
+  langa: 0
+  toateDeodata: 0
+  strapunge: 0
+  deDeparte: 1
+  peLinie: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  contraMortiVii: 1
+  vizual: 2
+  palme:
+  - {x: 0.864, y: 0.09}
+  daune: 0
+  precizie: 0
+  critic: 0
+  efect: 9
+  efectRunde: 1
+  efectTarie: 0
+  dacaLovit: 1
+  urma: 0
+  varf: {x: 0.99, y: 0.36}
+  maner: 0.52
+  manerY: -1
+  seInvata: 
+  deHotarat: 0

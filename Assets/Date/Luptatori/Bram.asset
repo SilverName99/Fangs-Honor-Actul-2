@@ -23,6 +23,7 @@ MonoBehaviour:
   armura: 4
   numeArmura: "\u0219or\u021Bul de piele al fierarului"
   armuraPeNivel: 2
+  mortViu: 0
   viteza: 3
   precizie: 80
   eschiva: 5

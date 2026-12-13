@@ -23,6 +23,7 @@ MonoBehaviour:
   armura: 6
   numeArmura: armura de soldat
   armuraPeNivel: 3
+  mortViu: 0
   viteza: 4
   precizie: 85
   eschiva: 8

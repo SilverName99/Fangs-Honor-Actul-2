@@ -1,0 +1,98 @@
+"""Prepares the light effects of the fight (Elian's powers) from the generated images in Surse/Efecte/lumina:
+light on black (the ray, the shield, the flash, the stream), shown in the game so that they add themselves to what is
+behind (shader FangsHonor/Lumina), and two images with transparency (the burnt mark, the blinded sign).
+
+- light on black: the near-black is pressed to black (so it adds nothing), the image is cut to its light and made smaller;
+  the stream fades at both ends, the ray at its top;
+- the burnt mark: its light sandy ring fades away towards the edge, so only the charred middle and its embers stay;
+- the blinded sign: cut to what shows and made 256 px wide.
+
+Usage (from the project folder):
+  python Tools/img/efecte_lumina.py
+"""
+import os
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SRC = os.path.join(ROOT, 'Surse', 'Efecte', 'lumina')
+OUT = os.path.join(ROOT, 'Assets', 'Art', 'Efecte', 'Lumina')
+
+
+def negru(a, prag=10):
+    """Light on black: near-black to black, the rest stretched back to full."""
+    a = a.astype(np.float32)
+    a = np.clip((a - prag) / (255 - prag), 0, 1) * 255
+    return a
+
+
+def taie_lumina(a, prag=6, margine=16):
+    l = a[:, :, :3].max(axis=2)
+    ys, xs = np.nonzero(l > prag)
+    y0, y1 = max(0, ys.min() - margine), min(a.shape[0], ys.max() + margine + 1)
+    x0, x1 = max(0, xs.min() - margine), min(a.shape[1], xs.max() + margine + 1)
+    return a[y0:y1, x0:x1]
+
+
+def salveaza(a, nume, latime=None, inaltime=None):
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA' if a.shape[2] == 4 else 'RGB').convert('RGBA')
+    if latime:
+        im = im.resize((latime, round(latime * im.height / im.width)), Image.LANCZOS)
+    elif inaltime:
+        im = im.resize((round(inaltime * im.width / im.height), inaltime), Image.LANCZOS)
+    os.makedirs(OUT, exist_ok=True)
+    im.save(os.path.join(OUT, nume))
+    print(nume, im.size)
+
+
+def lumina(src):
+    a = np.array(Image.open(os.path.join(SRC, src)).convert('RGB'))
+    return negru(a)
+
+
+def main():
+    # the ray falling from above: fades in at its top, so its end above the screen is soft
+    a = lumina('raza.png')
+    h = a.shape[0]
+    a *= np.clip(np.arange(h) / (h * 0.08), 0, 1)[:, None, None]
+    salveaza(a, 'Raza.png', inaltime=1360)
+
+    # the shield of light, cut to its light
+    salveaza(taie_lumina(lumina('scut.png')), 'Scut.png', inaltime=900)
+
+    # the blinding flash
+    salveaza(taie_lumina(lumina('fulger.png')), 'Fulger.png', latime=1024)
+
+    # the stream of healing light: the band where it runs, fading at both ends
+    a = taie_lumina(lumina('flux.png'), prag=20)
+    w = a.shape[1]
+    x = np.arange(w) / w
+    a *= (np.clip(x / 0.14, 0, 1) * np.clip((1 - x) / 0.14, 0, 1))[None, :, None]
+    salveaza(a, 'Flux.png', latime=1600)
+
+    # the burnt mark: its sandy ring fades towards the edge, the charred middle stays
+    im = np.array(Image.open(os.path.join(SRC, 'arsura.png')).convert('RGBA')).astype(np.float32)
+    al = im[:, :, 3]
+    ys, xs = np.nonzero(al > 20)
+    cy, cx = (ys.min() + ys.max()) / 2, (xs.min() + xs.max()) / 2
+    ry, rx = (ys.max() - ys.min()) / 2, (xs.max() - xs.min()) / 2
+    yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]]
+    r = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)
+    lum = im[:, :, :3].mean(axis=2) / 255
+    pastreaza = np.clip((0.95 - r) / 0.35, 0, 1)                   # fades out towards the edge
+    pastreaza = np.maximum(pastreaza, np.clip((0.5 - lum) / 0.25, 0, 1) * np.clip((1.05 - r) / 0.2, 0, 1))   # the dark stays a little further
+    im[:, :, 3] = al * pastreaza
+    ys, xs = np.nonzero(im[:, :, 3] > 8)
+    im = im[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    salveaza(im, 'Arsura.png', latime=1200)
+
+    # the blinded sign
+    im = np.array(Image.open(os.path.join(SRC, 'orbit.png')).convert('RGBA'))
+    im[im[:, :, 3] <= 10, 3] = 0
+    ys, xs = np.nonzero(im[:, :, 3] > 10)
+    im = im[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    salveaza(im.astype(np.float32), 'Orbit.png', latime=256)
+
+
+if __name__ == '__main__':
+    main()
