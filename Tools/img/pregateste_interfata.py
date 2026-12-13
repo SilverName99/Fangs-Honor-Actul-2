@@ -4,9 +4,10 @@ with their faint haze cleared and cut to their visible part. It also makes the c
 clock frame, as a white mask the size of the frame, and prints where the disc's centre and edge fall in it.
 
 Usage (from the project folder):
-  python Tools/img/pregateste_interfata.py "<folder Fangs&Honor Visual Novel>" [fete|iconite]
+  python Tools/img/pregateste_interfata.py "<folder Fangs&Honor Visual Novel>" [fete|iconite|decor]
 With "fete", only the faces (FETE) are cut again; with "iconite", only the author's ability icons (iconita_*, also those
-kept with their character in Surse/<Name>/); the other images stay as they are.
+kept with their character in Surse/<Name>/); with "decor", only the bottom panel's engraved decorations (decor_*) and its banner; the
+other images stay as they are.
 """
 import os
 import sys
@@ -107,7 +108,7 @@ GENERATE = [
     ('tesatura.png', 'Panou/Tesatura.png'),
     # the third round (13 December 2026), in the style of the author's mockup
     ('m_sectiune.png', 'Panou/Sectiune.png'),
-    ('m_steag.png', 'Panou/Steag.png'),
+    ('steag_drapat.png', 'Panou/Steag.png'),   # the same banner, draped over the panel's rim (asked by the author, 14 December 2026; the old one: m_steag.png)
     ('m_rama_abilitate.png', 'Panou/RamaAbilitate.png'),
     ('m_buton.png', 'Panou/ButonActiune.png'),
     ('m_bara_rand.png', 'Panou/BaraRand.png'),
@@ -134,6 +135,12 @@ GENERATE = [
     ('../../Elian/elian_iconita_scutul_de_lumina.png', 'Abilitati/Elian_ScutulDeLumina.png'),
     ('../../Elian/elian_iconita_razele_arzatoare.png', 'Abilitati/Elian_RazeleArzatoare.png'),
     ('ab_ochiul_dragonului.png', 'Abilitati/OchiulDragonului.png'),
+    # the bottom panel's decorations, gold engraved on its slate (asked by the author, 14 December 2026): the mages' tower
+    # of Wall II, an Oath Pillar of Wall III, the Sol Library, a dragon's eye
+    ('decor_turnul_magilor.png', 'Decor/TurnulMagilor.png'),
+    ('decor_stalpul_juramantului.png', 'Decor/StalpulJuramantului.png'),
+    ('decor_biblioteca_sol.png', 'Decor/BibliotecaSol.png'),
+    ('decor_ochi_dragon.png', 'Decor/OchiDragon.png'),
     ('cer_senin.png', 'Cer/Senin.png'),
     ('cer_innorat.png', 'Cer/Innorat.png'),
     ('cer_furtuna.png', 'Cer/Furtuna.png'),
@@ -265,12 +272,25 @@ def iconita(im):
     return im.resize((512, round(512 * im.height / im.width)), Image.LANCZOS)   # shown at ~100 px
 
 
+def decor(im):
+    """One of the panel's decorations: its faint haze cleared, cut to what shows, its longer side 512 px (shown at ~200)."""
+    im = taie(curata(im))
+    k = 512 / max(im.size)
+    return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+
+
 def main():
     vn = sys.argv[1]
     ui = os.path.join(vn, 'Actul 1', 'Interfata')
     pers = os.path.join(vn, 'Actul 1', 'Personaje')
     doar_fete = len(sys.argv) > 2 and sys.argv[2] == 'fete'
     doar_iconite = len(sys.argv) > 2 and sys.argv[2] == 'iconite'
+    if len(sys.argv) > 2 and sys.argv[2] == 'decor':
+        print('the panel\'s decorations:')
+        for src, dst in GENERATE:
+            if (src.startswith('decor_') or src == 'steag_drapat.png') and os.path.exists(os.path.join(GEN, src)):
+                salveaza(decor(Image.open(os.path.join(GEN, src)).convert('RGBA')), dst)
+        return
     if doar_iconite:
         print('the author\'s ability icons:')
         for src, dst in GENERATE:
@@ -307,6 +327,8 @@ def main():
         im = Image.open(os.path.join(GEN, src)).convert('RGBA')
         if 'iconita_' in os.path.basename(src):
             im = iconita(im)
+        elif src.startswith('decor_') or src == 'steag_drapat.png':
+            im = decor(im)
         elif src == 'medalion.png':   # a faint tan haze all round the ring, and a whiter band along its top edge
             a = np.array(im)
             a[a[:, :, 3] < 60, 3] = 0

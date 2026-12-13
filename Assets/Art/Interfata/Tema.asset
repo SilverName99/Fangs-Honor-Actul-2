@@ -37,6 +37,9 @@ MonoBehaviour:
   actiuneAsteapta: {fileID: 21300000, guid: dc2aa0ed6cba7a84f894033df688d0c7, type: 3}
   actiuneSchimba: {fileID: 21300000, guid: 285e56db6b704c646a42008acab00f09, type: 3}
   actiuneFugi: {fileID: 21300000, guid: 3554fb7b60dc5ed46b47b623f7303dbb, type: 3}
+  butonAsteapta: {fileID: 21300000, guid: d361daa8fc5fbff4881b161cdddc572f, type: 3}
+  butonSchimba: {fileID: 21300000, guid: b031e76b50878794ba1b42c8ff32d787, type: 3}
+  butonFugi: {fileID: 21300000, guid: f0b1eec6dc3c7c247bc45549f3550cda, type: 3}
   fereastra: {fileID: 21300000, guid: af734ba1938a5f94e9c4b64228fa351d, type: 3}
   fereastraRosie: {fileID: 21300000, guid: 2bd2ee937801a3344baf4f2d8a938c30, type: 3}
   inelAur: {fileID: 21300000, guid: 74adc8fbfeb008046aad07b5f07e9f7e, type: 3}
@@ -69,6 +72,10 @@ MonoBehaviour:
   vremeCeata: {fileID: 21300000, guid: bacde9038994c634aba36ce36df3ff52, type: 3}
   vremePloaie: {fileID: 21300000, guid: 42ef45fdba2ecb24da2f6e7ebc1624f1, type: 3}
   vremeTorentiala: {fileID: 21300000, guid: d3bdcf3d346e90440bc8c89b8f3f16cf, type: 3}
+  decorTurn: {fileID: 21300000, guid: f7f5ee41c9e594c46b4691cd4de404f4, type: 3}
+  decorStalp: {fileID: 21300000, guid: 1a2375da95647ad4baed6d6617c010d5, type: 3}
+  decorBiblioteca: {fileID: 21300000, guid: c951dece21ba07c448bc5556dea00212, type: 3}
+  decorOchi: {fileID: 21300000, guid: 6185e7c4def1d244ab7c4a944caab529, type: 3}
   stareSangerare: {fileID: 21300000, guid: 1958bd41c52f5514990e7db7add5f537, type: 3}
   stareAmetit: {fileID: 21300000, guid: 80b635ef13fe835408c3e34197119c95, type: 3}
   stareGarda: {fileID: 21300000, guid: da62631230fecff4a9850661825334f7, type: 3}

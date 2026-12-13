@@ -73,6 +73,10 @@ Scrie și un `.json` cu pivotul.
 
 `pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>"` pune imaginile interfeței de luptă în `Assets/Art/Interfata`: piese din interfața Actului 1, fețe tăiate din portrete și imaginile generate (`Surse/Interfata/generate`), curățate de abur și tăiate la ce se vede. Taie și golul ramei ceasului într-o mască și scrie unde cad orizontul și raza discului. Ce, de unde și de ce: `Surse/Interfata/README.md`. Cu `fete` după folder, taie doar fețele (lista `FETE`), iar restul rămâne cum e. Cu `iconite`, pune doar iconițele de abilități făcute de autor (`iconita_*`, și cele ținute lângă personaj, în `Surse/<Nume>/`, de exemplu `roderick_iconita_lovitura.png`).
 
+Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și steagul lui.
+
+`butoane_actiuni.py foaie.png <folder>` face cele trei butoane ale acțiunilor (Așteaptă, Schimbă locul, Fugi) din foaia autorului: scoate fondul alb-gri (o umflare de la margini peste pixelii deschiși și gri; din umbra de sub ele rămâne o umbră slabă) și o desparte pe coloanele goale în `ButonAsteapta.png`, `ButonSchimba.png` și `ButonFugi.png`.
+
 `efecte_lumina.py` pregătește efectele luminii din luptă (puterile lui Elian) din imaginile generate din `Surse/Efecte/lumina`: lumina pe negru (raza, scutul, fulgerul, firul) cu negrul curat, tăiată și micșorată, firul estompat la capete, raza sus; urma arsă fără inelul nisipos de pe margine; semnul de orbit tăiat la 256 px. Le pune în `Assets/Art/Efecte/Lumina/` (vezi `Surse/Efecte/lumina/README.md`).
 
 `cazut_provizoriu.py Stat.png Cazut.png` face o imagine „căzut” **provizorie** (de hotărât, până o face autorul): desenul de pe câmp, culcat pe spate cu capul în spatele lui, puțin mai închis și mai gri. Scrie înălțimea imaginii față de el în picioare, pentru `Surse/lovituri.txt`.

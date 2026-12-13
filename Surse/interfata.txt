@@ -17,6 +17,7 @@ import=Assets/Art/Interfata/Efecte|2048
 import=Assets/Art/Interfata/Abilitati|512
 import=Assets/Art/Interfata/Mici|128
 import=Assets/Art/Interfata/Cer|512
+import=Assets/Art/Interfata/Decor|512
 
 # marginile care nu se întind (9-slice), în pixeli: stânga, jos, dreapta, sus
 border=Assets/Art/Interfata/Panou/Panou.png|90,70,90,70
@@ -46,6 +47,10 @@ butonActiune=Assets/Art/Interfata/Panou/ButonActiune.png
 actiuneAsteapta=Assets/Art/Interfata/Iconite/Asteapta.png
 actiuneSchimba=Assets/Art/Interfata/Iconite/SchimbaLocul.png
 actiuneFugi=Assets/Art/Interfata/Iconite/FugiOm.png
+# Butoanele acțiunilor făcute de autor (14 decembrie 2026), întregi, cu iconița pe ele (Tools/img/butoane_actiuni.py):
+butonAsteapta=Assets/Art/Interfata/Panou/ButonAsteapta.png
+butonSchimba=Assets/Art/Interfata/Panou/ButonSchimba.png
+butonFugi=Assets/Art/Interfata/Panou/ButonFugi.png
 fereastra=Assets/Art/Interfata/Panou/Fereastra.png
 fereastraRosie=Assets/Art/Interfata/Panou/FereastraRosie.png
 inelAur=Assets/Art/Interfata/Panou/InelAur.png
@@ -108,6 +113,12 @@ vremePloaie=Assets/Art/Interfata/Vreme/Ploaie.png
 vremeTorentiala=Assets/Art/Interfata/Vreme/Torentiala.png
 
 # stările (sângerarea și amețeala generate; garda, semnul și încurajarea refolosesc iconițele abilităților)
+# Decorurile panoului de jos (cerut de autor, 14 decembrie 2026): din lumea noastră, gravate în auriu pe ardezie, discrete.
+# Din referințele autorului (Codexul Aldariei), cu GPT Image 2.6; vezi Surse/Interfata/README.md.
+decorTurn=Assets/Art/Interfata/Decor/TurnulMagilor.png
+decorStalp=Assets/Art/Interfata/Decor/StalpulJuramantului.png
+decorBiblioteca=Assets/Art/Interfata/Decor/BibliotecaSol.png
+decorOchi=Assets/Art/Interfata/Decor/OchiDragon.png
 stareSangerare=Assets/Art/Interfata/Stari/Sangerare.png
 stareAmetit=Assets/Art/Interfata/Stari/Ametit.png
 stareGarda=Assets/Art/Interfata/Iconite/Aparare.png

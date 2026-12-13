@@ -74,7 +74,8 @@ namespace FangsHonor.Camere
             if (m_Mat != null) Destroy(m_Mat);
         }
 
-        static RenderTexture TexturaNoua(int latura, string nume) => new RenderTexture(latura, latura, 0, RenderTextureFormat.ARGB32)
+        // the one the camera draws into needs a depth buffer, or the render graph warns every frame ("must have a depth buffer")
+        static RenderTexture TexturaNoua(int latura, string nume, int adancime = 0) => new RenderTexture(latura, latura, adancime, RenderTextureFormat.ARGB32)
         {
             name = nume,
             useMipMap = true,   // the faces in the round's row are much smaller: no shimmering rain there; the 1-pixel level is the average
@@ -85,7 +86,7 @@ namespace FangsHonor.Camere
 
         void Pregateste()
         {
-            m_RT = TexturaNoua(rezolutie, "Zona portretelor");
+            m_RT = TexturaNoua(rezolutie, "Zona portretelor", 24);
             var sh = luminare != null ? luminare : Shader.Find("FangsHonor/LuminarePortret");
             if (sh != null && SystemInfo.supportsAsyncGPUReadback)
             {

@@ -80,6 +80,7 @@ namespace FangsHonor.Interfata
         readonly UnityEngine.UI.Image[] m_ButAbil = new UnityEngine.UI.Image[4], m_IcoAbil = new UnityEngine.UI.Image[4], m_GlowAbil = new UnityEngine.UI.Image[4];
         readonly List<UnityEngine.UI.Image> m_IcoObiecte = new List<UnityEngine.UI.Image>();
         readonly List<TextMeshProUGUI> m_CateText = new List<TextMeshProUGUI>();
+        readonly List<UnityEngine.UI.Image> m_Buline = new List<UnityEngine.UI.Image>();
         readonly List<Medalion> m_MedRand = new List<Medalion>();
         RectTransform m_Explicatie, m_Carte, m_CarteL;
         TextMeshProUGUI m_ExTitlu, m_ExText, m_CarteText, m_CarteLNume, m_CarteLViata, m_CarteLText;
@@ -278,6 +279,24 @@ namespace FangsHonor.Interfata
                 dm.raycastTarget = false;
             }
 
+            // decorations from our world, engraved in gold on the panel's slate like a bas-relief, faint so they do not
+            // draw the eye (asked by the author): the mages' tower of Wall II between the one at turn and the actions, an Oath
+            // Pillar of Wall III between the actions and the items, the Sol Library sketched on the left, a dragon's eye on
+            // the right, its pupil glowing a little
+            Decor(tema.decorTurn, new Vector2(804.5f, 30f), 200f);
+            Decor(tema.decorStalp, new Vector2(1329.5f, 30f), 204f);
+            Decor(tema.decorBiblioteca, new Vector2(46f, 40f), 0f, 82f);
+            var ochi = Decor(tema.decorOchi, new Vector2(1864f, 108f), 0f, 96f);   // the right end has no banner: in the middle of its height
+            if (ochi != null)
+            {
+                var pupila = Ui.Imagine("Pupila", ochi.rectTransform, Lupta.EfecteLumina.Halou, new Color(1f, 0.74f, 0.3f, 0.4f));
+                pupila.raycastTarget = false;
+                var pr = pupila.rectTransform;
+                pr.anchorMin = pr.anchorMax = new Vector2(0.496f, 0.475f);   // where the slit is in the image (from the bottom)
+                pr.sizeDelta = new Vector2(20f, 34f);
+                pupila.gameObject.AddComponent<Palpaie>();
+            }
+
             // the one at turn
             Sectiune(new Vector2(92f, 24f), new Vector2(680f, 232f));
             var rp = Ui.Imagine("Rama portret", m_Panou, tema.ramaAbilitate);
@@ -324,9 +343,9 @@ namespace FangsHonor.Interfata
             }
 
             // the abilities and the three buttons
-            Sectiune(new Vector2(790f, 24f), new Vector2(460f, 232f));
+            Sectiune(new Vector2(837f, 24f), new Vector2(460f, 232f));
             var ab = Ui.Nou("Abilitati", m_Panou);
-            Ui.Pune(ab, Vector2.zero, Vector2.zero, new Vector2(460f, 232f), new Vector2(790f, 24f));
+            Ui.Pune(ab, Vector2.zero, Vector2.zero, new Vector2(460f, 232f), new Vector2(837f, 24f));
             m_Abilitati = ab.gameObject.AddComponent<CanvasGroup>();
             for (int i = 0; i < 4; i++)
             {
@@ -345,54 +364,112 @@ namespace FangsHonor.Interfata
                 m.iese = AscundeExplicatia;
                 m.clic = () => ApasaAbilitatea(k);
             }
-            ButonActiune(ab, 0, "Așteaptă", tema.actiuneAsteapta, () => laAsteapta?.Invoke());   // in place of Defend (decided by the author)
-            ButonActiune(ab, 1, "Schimbă locul", tema.actiuneSchimba, () => laSchimba?.Invoke());
-            ButonActiune(ab, 2, "Fugi", tema.actiuneFugi, () => laFugi?.Invoke());
+            ButonActiune(ab, 0, "Așteaptă", tema.actiuneAsteapta, tema.butonAsteapta, () => laAsteapta?.Invoke());   // in place of Defend (decided by the author)
+            ButonActiune(ab, 1, "Schimbă locul", tema.actiuneSchimba, tema.butonSchimba, () => laSchimba?.Invoke());
+            ButonActiune(ab, 2, "Fugi", tema.actiuneFugi, tema.butonFugi, () => laFugi?.Invoke());
             m_Info = Ui.Text("Info", m_Panou, "", 24f, Crem, TextAlignmentOptions.Center, tema.font);
-            Ui.Pune(m_Info.rectTransform, Vector2.zero, Vector2.zero, new Vector2(440f, 220f), new Vector2(800f, 30f));
+            Ui.Pune(m_Info.rectTransform, Vector2.zero, Vector2.zero, new Vector2(440f, 220f), new Vector2(847f, 30f));
             m_Info.fontStyle = FontStyles.Italic;
 
-            // the group's items, two rows of four (the empty slots show too)
-            Sectiune(new Vector2(1268f, 24f), new Vector2(562f, 232f));
+            // the group's items: one shelf with a common frame (the section), two rows of four boxes as big and as far apart
+            // as the abilities' (asked by the author); the item fills about 3/4 of its box, its count in a small round badge
+            // in the corner; the empty boxes sunk in and darker
+            Sectiune(new Vector2(1362f, 24f), new Vector2(446f, 232f));
             for (int i = 0; i < 8; i++)
             {
                 int k = i;
                 var o = obiecte != null && i < obiecte.obiecte.Count ? obiecte.obiecte[i] : null;
-                var slot = Ui.Imagine("Obiect", m_Panou, tema.sectiune);
-                slot.type = UnityEngine.UI.Image.Type.Sliced;
-                slot.pixelsPerUnitMultiplier = 2.4f;
-                Ui.Pune(slot.rectTransform, Vector2.zero, Vector2.zero, new Vector2(98f, 98f), new Vector2(1300f + (i % 4) * 126f, i < 4 ? 144f : 36f));
-                if (o == null) continue;
+                var poz = new Vector2(1374f + (i % 4) * 108f, i < 4 ? 141f : 33f);
+                var fund = Ui.Imagine("Fund", m_Panou, Adancit, o == null ? new Color(0f, 0f, 0f, 0.82f) : new Color(0f, 0f, 0f, 0.4f));
+                fund.raycastTarget = false;
+                Ui.Pune(fund.rectTransform, Vector2.zero, Vector2.zero, new Vector2(88f, 88f), poz + new Vector2(5f, 5f));
+                var slot = Ui.Imagine("Obiect", m_Panou, tema.ramaAbilitate, o == null ? new Color(0.5f, 0.45f, 0.4f) : Color.white);
+                Ui.Pune(slot.rectTransform, Vector2.zero, Vector2.zero, new Vector2(98f, 98f), poz);
+                if (o == null) { slot.raycastTarget = false; continue; }
                 var ic = Ui.Imagine("Iconita", slot.rectTransform, o.iconita);
-                Ui.Umple(ic.rectTransform, 16f, 16f);
+                Ui.Umple(ic.rectTransform, 12f, 12f);   // about 3/4 of the box
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
                 m_IcoObiecte.Add(ic);
-                var t = Ui.Text("Cate", slot.rectTransform, "", 19f, Color.white, TextAlignmentOptions.BottomRight, tema.font);
-                Ui.Umple(t.rectTransform, 10f, 6f);
+                var bul = Ui.Imagine("Bulina", slot.rectTransform, Bulina);
+                bul.raycastTarget = false;
+                Ui.Pune(bul.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(28f, 28f), new Vector2(-4f, 4f));
+                var t = Ui.Text("Cate", bul.rectTransform, "", 16f, Crem, TextAlignmentOptions.Center, tema.font);
+                Ui.Umple(t.rectTransform);
                 t.fontStyle = FontStyles.Bold;
-                t.outlineWidth = 0.25f;
-                t.outlineColor = new Color32(0, 0, 0, 255);
                 m_CateText.Add(t);
+                m_Buline.Add(bul);
                 var m = LaMouse.Pe(slot.gameObject);
                 m.intra = () => ArataCarte(o.nume, o.descriere + $"\n<i>Mai sunt {cateObiecte[k]}.</i>", slot.rectTransform, 10f);
                 m.iese = AscundeCarte;
                 m.clic = () => { if (m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0) laObiect?.Invoke(k); };
             }
 
-            foreach (var dreapta in new[] { false, true })
+            // one banner, at the left end, draped over the panel's top rim and flowing down in folds (asked by the author:
+            // only one, the same rhombus, but lying differently on the panel)
             {
                 var st = Ui.Imagine("Steag", jos, tema.steag);
                 st.preserveAspect = true;
                 st.raycastTarget = false;
-                var colt = new Vector2(dreapta ? 1f : 0f, 1f);
-                Ui.Pune(st.rectTransform, colt, new Vector2(0.5f, 1f), new Vector2(72f, 128f), new Vector2(dreapta ? -36f : 36f, 6f));
+                Ui.Pune(st.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(80f, 146f), new Vector2(40f, 12f));   // its fold over the panel's rim
             }
 
             // darker during a strike
             m_PanouUmbra = Ui.Imagine("Umbra", jos, null, new Color(0f, 0f, 0f, 0.78f));   // linear blending: about half as bright
             Ui.Umple(m_PanouUmbra.rectTransform, 10f, 10f);
             m_PanouUmbra.enabled = false;
+        }
+
+        /// <summary>
+        /// A decoration engraved in gold on the slate, standing on <paramref name="jos"/> (its bottom middle): as tall as
+        /// <paramref name="inaltime"/>, or as wide as <paramref name="latime"/>. Faint, with a dark edge under it, as if cut in.
+        /// </summary>
+        UnityEngine.UI.Image Decor(Sprite sp, Vector2 jos, float inaltime, float latime = 0f)
+        {
+            if (sp == null) return null;
+            var marime = inaltime > 0f ? new Vector2(inaltime * sp.rect.width / sp.rect.height, inaltime) : new Vector2(latime, latime * sp.rect.height / sp.rect.width);
+            var umbra = Ui.Imagine("Decor umbra", m_Panou, sp, new Color(0f, 0f, 0f, 0.55f));
+            umbra.raycastTarget = false;
+            Ui.Pune(umbra.rectTransform, Vector2.zero, new Vector2(0.5f, 0f), marime, jos + new Vector2(1.5f, -1.5f));
+            var d = Ui.Imagine("Decor", m_Panou, sp, new Color(1f, 0.92f, 0.78f, 0.4f));
+            d.raycastTarget = false;
+            Ui.Pune(d.rectTransform, Vector2.zero, new Vector2(0.5f, 0f), marime, jos);
+            return d;
+        }
+
+        static Sprite s_Adancit, s_Bulina;
+
+        /// <summary>A box sunk in: darker towards its edges, as if its walls threw a shadow inside.</summary>
+        static Sprite Adancit => s_Adancit != null ? s_Adancit : s_Adancit = Desen("Adancit", 64, (x, y) =>
+        {
+            float e = Mathf.Max(Mathf.Abs(x), Mathf.Abs(y));
+            float sus = Mathf.Clamp01((y - 0.35f) / 0.65f);   // the light comes from above: the top wall shades more
+            return new Color(1f, 1f, 1f, Mathf.Clamp01(0.55f + 0.45f * Mathf.SmoothStep(0.55f, 1f, e) + 0.25f * sus));
+        });
+
+        /// <summary>The small round badge of an item's count: dark, with a thin gold rim.</summary>
+        static Sprite Bulina => s_Bulina != null ? s_Bulina : s_Bulina = Desen("Bulina", 64, (x, y) =>
+        {
+            float r = Mathf.Sqrt(x * x + y * y);
+            float a = Mathf.Clamp01((1f - r) * 32f);
+            var aur = new Color(0.86f, 0.66f, 0.3f);
+            var fond = Color.Lerp(new Color(0.16f, 0.12f, 0.09f), new Color(0.07f, 0.05f, 0.04f), (1f - y) * 0.5f);
+            float rama = Mathf.Clamp01((r - 0.78f) * 30f);
+            var c = Color.Lerp(fond, aur, rama);
+            return new Color(c.r, c.g, c.b, a);
+        });
+
+        /// <summary>A small sprite drawn in code from a colour for each point (x and y from -1 to 1).</summary>
+        static Sprite Desen(string nume, int w, Func<float, float, Color> f)
+        {
+            var tex = new Texture2D(w, w, TextureFormat.RGBA32, false) { name = nume, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color[w * w];
+            for (int y = 0; y < w; y++)
+                for (int x = 0; x < w; x++)
+                    px[y * w + x] = f((x + 0.5f) / w * 2f - 1f, (y + 0.5f) / w * 2f - 1f);
+            tex.SetPixels(px);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, w, w), new Vector2(0.5f, 0.5f), 100f);
         }
 
         /// <summary>One of the panel's three parts: a dark field with a thin gold edge.</summary>
@@ -448,19 +525,37 @@ namespace FangsHonor.Interfata
             return (plin, t);
         }
 
-        /// <summary>One of the three buttons under the abilities: the blue plaque with a gold frame, a gold icon and its name.</summary>
-        void ButonActiune(RectTransform parinte, int i, string text, Sprite ico, Action apasat)
+        /// <summary>One of the three buttons under the abilities: the author's whole button (blue plaque, gold frame with
+        /// diamonds at its ends, the gold icon on it) with its name on the blue beside the icon; without it, the plaque with
+        /// a separate icon.</summary>
+        void ButonActiune(RectTransform parinte, int i, string text, Sprite ico, Sprite intreg, Action apasat)
         {
-            var b = Ui.Imagine(text, parinte, tema.butonActiune);
-            b.type = UnityEngine.UI.Image.Type.Sliced;
-            b.pixelsPerUnitMultiplier = 2.2f;
-            Ui.Pune(b.rectTransform, Vector2.zero, Vector2.zero, new Vector2(138f, 56f), new Vector2(14f + i * 146f, 24f));
-            var im = Ui.Imagine("Iconita", b.rectTransform, ico);
-            Ui.Pune(im.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(28f, 28f), new Vector2(14f, 0f));
-            im.preserveAspect = true;
-            im.raycastTarget = false;
-            var t = Ui.Text("Text", b.rectTransform, text, 15f, Crem, TextAlignmentOptions.Midline, tema.FontTitlu);
-            Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(92f, 48f), new Vector2(42f, 0f));
+            UnityEngine.UI.Image b;
+            TextMeshProUGUI t;
+            if (intreg != null)
+            {
+                b = Ui.Imagine(text, parinte, intreg);
+                b.preserveAspect = true;
+                float w = 148f, h = w * intreg.rect.height / intreg.rect.width;
+                Ui.Pune(b.rectTransform, Vector2.zero, Vector2.zero, new Vector2(w, h), new Vector2(4f + i * 152f, 24f));
+                t = Ui.Text("Text", b.rectTransform, text, 15f, Crem, TextAlignmentOptions.Midline, tema.FontTitlu);
+                t.rectTransform.anchorMin = new Vector2(0.31f, 0.12f);   // the blue right of the icon, inside the diamonds
+                t.rectTransform.anchorMax = new Vector2(0.9f, 0.88f);
+                t.rectTransform.offsetMin = t.rectTransform.offsetMax = Vector2.zero;
+            }
+            else
+            {
+                b = Ui.Imagine(text, parinte, tema.butonActiune);
+                b.type = UnityEngine.UI.Image.Type.Sliced;
+                b.pixelsPerUnitMultiplier = 2.2f;
+                Ui.Pune(b.rectTransform, Vector2.zero, Vector2.zero, new Vector2(138f, 56f), new Vector2(14f + i * 146f, 24f));
+                var im = Ui.Imagine("Iconita", b.rectTransform, ico);
+                Ui.Pune(im.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(28f, 28f), new Vector2(14f, 0f));
+                im.preserveAspect = true;
+                im.raycastTarget = false;
+                t = Ui.Text("Text", b.rectTransform, text, 15f, Crem, TextAlignmentOptions.Midline, tema.FontTitlu);
+                Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(92f, 48f), new Vector2(42f, 0f));
+            }
             var m = LaMouse.Pe(b.gameObject);
             m.intra = () => b.color = new Color(1f, 0.92f, 0.72f);
             m.iese = () => b.color = Color.white;
@@ -791,6 +886,7 @@ namespace FangsHonor.Interfata
             {
                 m_CateText[i].text = cateObiecte[i].ToString();
                 m_IcoObiecte[i].color = cateObiecte[i] > 0 ? Color.white : new Color(1f, 1f, 1f, 0.25f);
+                m_Buline[i].color = cateObiecte[i] > 0 ? Color.white : new Color(1f, 1f, 1f, 0.45f);   // none left: dimmed
             }
             ActualizeazaInele();
             ActualizeazaBare();

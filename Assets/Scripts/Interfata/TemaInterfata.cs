@@ -49,6 +49,8 @@ namespace FangsHonor.Interfata
         public Sprite actiuneAsteapta;
         public Sprite actiuneSchimba;
         public Sprite actiuneFugi;
+        [Tooltip("Butoanele întregi ale acțiunilor, cu iconița pe ele (făcute de autor): Așteaptă, Schimbă locul, Fugi. Goale: placa și iconițele de mai sus.")]
+        public Sprite butonAsteapta, butonSchimba, butonFugi;
         [Tooltip("Fereastra explicației și a fișei unui aliat: albastru-închis, cu ramă aurie.")]
         public Sprite fereastra;
         [Tooltip("Fișa unui inamic: cu ramă roșie.")]
@@ -104,6 +106,16 @@ namespace FangsHonor.Interfata
         public Sprite vremeCeata;
         public Sprite vremePloaie;
         public Sprite vremeTorentiala;
+
+        [Header("Decorurile panoului de jos")]
+        [Tooltip("Turnul magilor de pe Zidul II, gravat în auriu: între panoul celui la rând și acțiuni.")]
+        public Sprite decorTurn;
+        [Tooltip("Un Stâlp al Jurământului de pe Zidul III, gravat: între acțiuni și obiecte.")]
+        public Sprite decorStalp;
+        [Tooltip("Biblioteca Sol, schiță gravată: în stânga panoului celui la rând.")]
+        public Sprite decorBiblioteca;
+        [Tooltip("Un ochi de dragon, gravat, cu pupila care strălucește puțin: în dreapta obiectelor.")]
+        public Sprite decorOchi;
 
         [Header("Stările")]
         public Sprite stareSangerare;
