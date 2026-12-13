@@ -1,0 +1,32 @@
+# Aruncătorul stă în luptă cu câte un topor în fiecare mână, unul ridicat, gata de aruncat, și unul jos: corpul coboară și
+# urcă din genunchi, tălpile rămân pe loc, pieptul respiră, toporul ridicat se leagănă ca înainte de aruncare. Privește
+# spre stânga.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Aruncator/aruncator_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Aruncator/Aruncator.psb
+clip=Assets/Art/Personaje/Aruncator/Aruncator_Stat.anim
+seconds=1.5
+keys=30
+facing=left
+ppu=188
+
+# corpul: coboară 8 px și își mută puțin greutatea în față
+root=bazin
+bob=8,0
+sway=4,0
+breathe=trunchi,0.010,0.006,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+
+# trunchiul și capul
+wobble=trunchi,-0.6,0.15
+wobble=cap,1.0,0.25
+
+# toporul ridicat se leagănă, ca înainte de aruncare
+wobble=brat_sus_f,1.5,0.12
+wobble=antebrat_f,-2.0,0.20
+wobble=mana_f,3.0,0.30
+
+# toporul de jos
+wobble=brat_sus_s,1.0,0.16
+wobble=antebrat_s,-1.5,0.24
+wobble=mana_s,2.0,0.34
