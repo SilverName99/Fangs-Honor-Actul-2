@@ -34,5 +34,5 @@ MonoBehaviour:
   active:
   - {fileID: 11400000, guid: 9bc94c3376654ad4c8d9afd71355e7d1, type: 2}
   imagini: {fileID: 11400000, guid: b077ebbd30566034a88d04b16026629b, type: 2}
-  prefab: {fileID: 0}
+  prefab: {fileID: 9175062294155264617, guid: afdbd0313c86fd84faf94001c94f5c41, type: 3}
   persoana: 

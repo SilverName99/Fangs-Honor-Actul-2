@@ -1,0 +1,6 @@
+# Stările mistrețului (Mistret.controller): deocamdată doar statul în luptă. Faza (0..1) spune de unde pornește bucla.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Mistret/mistret_stari.txt"]'
+controller=Assets/Art/Personaje/Mistret/Mistret.controller
+param=Faza,float
+cycle_offset=Faza
+state=Stat,Assets/Art/Personaje/Mistret/Mistret_Stat.anim

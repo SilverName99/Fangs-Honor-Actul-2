@@ -1,0 +1,51 @@
+{
+ "image": "mistret_idle.png",
+ "bones": {
+  "spate": {"parent": null, "head": [1200, 700], "tail": [850, 650]},
+  "piept": {"parent": "spate", "head": [850, 650], "tail": [560, 700]},
+  "gat": {"parent": "piept", "head": [560, 700], "tail": [460, 720]},
+  "cap": {"parent": "gat", "head": [460, 720], "tail": [130, 900]},
+  "coada1": {"parent": "spate", "head": [1420, 640], "tail": [1500, 720]},
+  "coada2": {"parent": "coada1", "head": [1500, 720], "tail": [1540, 860]},
+  "umar_a": {"parent": "piept", "head": [780, 800], "tail": [740, 1010]},
+  "antebrat_a": {"parent": "umar_a", "head": [740, 1010], "tail": [710, 1170]},
+  "laba_a": {"parent": "antebrat_a", "head": [710, 1170], "tail": [700, 1270]},
+  "umar_b": {"parent": "piept", "head": [330, 980], "tail": [260, 1110]},
+  "antebrat_b": {"parent": "umar_b", "head": [260, 1110], "tail": [220, 1190]},
+  "laba_b": {"parent": "antebrat_b", "head": [220, 1190], "tail": [200, 1265]},
+  "coapsa_c": {"parent": "spate", "head": [1060, 900], "tail": [1060, 1080]},
+  "gamba_c": {"parent": "coapsa_c", "head": [1060, 1080], "tail": [1020, 1190]},
+  "laba_c": {"parent": "gamba_c", "head": [1020, 1190], "tail": [990, 1245]},
+  "coapsa_d": {"parent": "spate", "head": [1380, 880], "tail": [1450, 1050]},
+  "gamba_d": {"parent": "coapsa_d", "head": [1450, 1050], "tail": [1500, 1180]},
+  "laba_d": {"parent": "gamba_d", "head": [1500, 1180], "tail": [1510, 1255]}
+ },
+ "labels": {
+  "spate.head": "șold", "piept.head": "mijlocul spatelui", "gat.head": "umeri", "cap.head": "ceafă", "cap.tail": "rât",
+  "umar_a.head": "umăr față (spre noi)", "antebrat_a.head": "cot față (spre noi)", "laba_a.head": "încheietură față (spre noi)",
+  "umar_b.head": "umăr față", "antebrat_b.head": "cot față", "laba_b.head": "încheietură față",
+  "coapsa_c.head": "șold spate", "gamba_c.head": "genunchi spate", "laba_c.head": "gleznă spate",
+  "coapsa_d.head": "șold spate (spre noi)", "gamba_d.head": "genunchi spate (spre noi)", "laba_d.head": "gleznă spate (spre noi)"
+ },
+ "pieces": [
+  {"name": "cap", "chain": ["gat", "cap"], "radii": [60], "polygons": [[[130, 445], [250, 465], [330, 425], [480, 415], [615, 385], [625, 560], [565, 640], [545, 760], [505, 900], [455, 1000], [350, 1085], [200, 1055], [55, 985], [-5, 880], [5, 755], [100, 695], [158, 620]]]},
+  {"name": "coada", "chain": ["spate", "coada1", "coada2"], "radii": [40, 40], "polygons": [[[1400, 595], [1500, 575], [1610, 700], [1610, 905], [1515, 912], [1478, 802], [1428, 702]]]},
+  {"name": "picior_a", "chain": ["piept", "umar_a", "antebrat_a", "laba_a"], "radii": [60, 34, 30], "polygons": [[[605, 830], [700, 795], [865, 785], [875, 900], [855, 1000], [872, 1150], [875, 1295], [595, 1295], [635, 1150], [645, 1000], [615, 900]]]},
+  {"name": "picior_b", "chain": ["piept", "umar_b", "antebrat_b", "laba_b"], "radii": [50, 30, 26], "polygons": [[[140, 1080], [250, 1035], [345, 1015], [385, 1100], [362, 1180], [358, 1280], [105, 1280], [135, 1180]]]},
+  {"name": "picior_c", "chain": ["spate", "coapsa_c", "gamba_c", "laba_c"], "radii": [50, 30, 26], "polygons": [[[925, 1000], [1050, 955], [1125, 1000], [1145, 1100], [1140, 1180], [1145, 1255], [915, 1255], [945, 1180], [975, 1100]]]},
+  {"name": "picior_d", "chain": ["spate", "coapsa_d", "gamba_d", "laba_d"], "radii": [60, 34, 30], "polygons": [[[1375, 950], [1480, 915], [1565, 975], [1565, 1100], [1595, 1180], [1608, 1270], [1400, 1270], [1405, 1180], [1398, 1100], [1385, 1020]]]},
+  {"name": "corp", "chain": ["spate", "piept"], "radii": [90], "rest": true}
+ ],
+ "fills": [
+  {"grow": "corp", "under": "cap", "polygon": [[420, 400], [660, 400], [660, 1000], [420, 1000]]},
+  {"grow": "corp", "under": "coada", "polygon": [[1380, 580], [1500, 580], [1500, 760], [1380, 760]]},
+  {"grow": "picior_b", "under": ["corp", "cap"], "polygon": [[150, 960], [380, 960], [380, 1080], [150, 1080]]},
+  {"grow": "picior_c", "under": "corp", "polygon": [[920, 880], [1130, 880], [1130, 1010], [920, 1010]]},
+  {"grow": "corp", "under": "picior_a", "polygon": [[595, 760], [885, 760], [885, 1120], [595, 1120]]},
+  {"grow": "corp", "under": "picior_d", "polygon": [[1370, 860], [1570, 860], [1570, 1080], [1370, 1080]]}
+ ],
+ "draw_order": ["picior_b", "picior_c", "corp", "coada", "picior_d", "picior_a", "cap"],
+ "mesh_cell": 22,
+ "alpha_clean": [10, 245],
+ "underlap": 4
+}

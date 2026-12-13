@@ -1,0 +1,27 @@
+# Mistrețul stă în luptă, gata să se năpustească: corpul coboară și urcă puțin, copitele rămân pe loc, pieptul respiră,
+# capul cu colții se mișcă după corp, iar coada se leagănă. Privește spre stânga, cum e desenat.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Mistret/mistret_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Mistret/Mistret.psb
+clip=Assets/Art/Personaje/Mistret/Mistret_Stat.anim
+seconds=1.5
+keys=30
+facing=left
+ppu=300
+
+# corpul: șoldurile coboară 7 px, spatele se rotește puțin în jurul lor; pieptul respiră
+root=spate
+bob=7,0
+wobble=spate,0.3,0,one
+breathe=piept,0.004,0.008,0.5
+plant=umar_a,antebrat_a,laba_a
+plant=umar_b,antebrat_b,laba_b
+plant=coapsa_c,gamba_c,laba_c
+plant=coapsa_d,gamba_d,laba_d
+
+# gâtul și capul: pufnește, capul coboară și urcă după corp
+wobble=gat,-0.8,0.10
+wobble=cap,1.5,0.22
+
+# coada
+wobble=coada1,3.0,0.15
+wobble=coada2,6.0,0.30

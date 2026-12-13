@@ -54,8 +54,8 @@
   {"grow": "tigru", "under": "coada", "polygon": [[280, 770], [425, 770], [425, 905], [280, 905]]},
   {"grow": "picior_c", "under": "tigru", "polygon": [[480, 890], [705, 890], [705, 1020], [480, 1020]]},
   {"grow": "picior_b", "under": "tigru", "polygon": [[1280, 870], [1525, 870], [1525, 1010], [1280, 1010]]},
-  {"grow": "tigru", "under": "picior_d", "polygon": [[200, 880], [420, 880], [420, 1000], [200, 1000]]},
-  {"grow": "tigru", "under": "picior_a", "polygon": [[880, 880], [1125, 880], [1125, 1000], [880, 1000]]}
+  {"grow": "tigru", "under": "picior_d", "polygon": [[150, 880], [420, 880], [420, 1100], [150, 1100]]},
+  {"grow": "tigru", "under": "picior_a", "polygon": [[880, 880], [1130, 880], [1130, 1110], [880, 1110]]}
  ],
  "draw_order": ["picior_c", "picior_b", "tigru", "picior_d", "coada", "picior_a", "cap_t", "kaia", "glaiva", "brat_g", "kaia_cap"],
  "mesh_cell": 22,
