@@ -21,6 +21,13 @@ namespace FangsHonor.Lupta
         /// has <see cref="Abilitate.efectTarie"/> armour more meanwhile (<see cref="Garda"/> on the guard).
         /// </summary>
         Aparat,
+        /// <summary>
+        /// Roderick's Riposta: while it lasts, whoever strikes him from close by (not <see cref="Abilitate.deDeparte"/>)
+        /// gets his basic blow back (his first ability that strikes), right after the blow.
+        /// </summary>
+        Riposta,
+        /// <summary>Does <see cref="Abilitate.efectTarie"/>% more damage while it lasts (Roderick's Strigătul Străjii).</summary>
+        Atac,
     }
 
     /// <summary>How the weapon's trail runs in the strike: none, straight forward along the blade, or an arc.</summary>
@@ -68,6 +75,12 @@ namespace FangsHonor.Lupta
 
         [Tooltip("Îi atinge pe toți din locurile alese deodată, nu pe unul ales.")]
         public bool toateDeodata;
+
+        [Tooltip("Străpunge: lovește și pe cel din spatele țintei, pe aceeași linie, cu aceleași daune (Străpungerea lui Roderick).")]
+        public bool strapunge;
+
+        [Tooltip("Lovește de departe (aruncat, rază), nu de aproape: Riposta nu-i răspunde.")]
+        public bool deDeparte;
 
         [Tooltip("Cât din dauna lui face (1 = toată, 0 = deloc).")]
         public float daune = 1f;

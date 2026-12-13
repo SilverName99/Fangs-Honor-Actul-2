@@ -23,6 +23,39 @@ namespace FangsHonor.Lupta
             return r;
         }
 
+        /// <summary>
+        /// The one standing behind <paramref name="t"/> on the same line (the nearest one alive further back), or null:
+        /// the second one struck by a piercing blow (<see cref="Abilitate.strapunge"/>).
+        /// </summary>
+        public static InLupta CelDinSpate(InLupta t, AsezareLupta s)
+        {
+            if (t == null || s == null) return null;
+            var (linie, col) = AsezareLupta.Loc(t.loc);
+            InLupta r = null;
+            int cel = int.MaxValue;
+            foreach (var l in t.aliat ? s.aliatiPusi : s.inamiciPusi)
+            {
+                if (l == t || !l.Viu || l.loc < 0) continue;
+                var (li, co) = AsezareLupta.Loc(l.loc);
+                if (li == linie && co > col && co < cel) { r = l; cel = co; }
+            }
+            return r;
+        }
+
+        /// <summary>Whom an ability aimed at <paramref name="t"/> strikes: all in its places at once, the target and the
+        /// one behind it (a piercing blow), or the target alone.</summary>
+        public static List<InLupta> Loviti(InLupta cine, Abilitate a, InLupta t, AsezareLupta s)
+        {
+            if (a.toateDeodata) return Tinte(cine, a, s);
+            var r = new List<InLupta> { t };
+            if (a.strapunge)
+            {
+                var spate = CelDinSpate(t, s);
+                if (spate != null) r.Add(spate);
+            }
+            return r;
+        }
+
         /// <summary>Whether two places of one side are next to each other: one above the other, or side by side on a line.</summary>
         public static bool Langa(int a, int b)
         {

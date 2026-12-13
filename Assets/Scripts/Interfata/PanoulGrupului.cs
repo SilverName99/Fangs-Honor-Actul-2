@@ -213,7 +213,7 @@ namespace FangsHonor.Interfata
             var f = l != null ? l.fisa : null;
             m_Nume.text = f != null ? (grup.Count > 1 ? $"{f.nume} <size=70%>({grup.IndexOf(l) + 1})</size>" : f.nume) : "";
             m_Cifre.text = f != null
-                ? $"Viață {l.viata}/{l.viataMax}  ·  Armură {l.Armura}  ·  Viteză {l.Viteza}\nPrecizie {l.Precizie}  ·  Eschivă {l.Eschiva}  ·  Critic {l.Critic}%  ·  Daune {l.DauneMin}–{l.DauneMax}"
+                ? $"Viață {l.viata}/{l.viataMax}  ·  Armură {l.Armura}{(f.armuraPeNivel > 0 ? $" <size=80%>(nivelul {f.NivelArmura})</size>" : "")}  ·  Viteză {l.Viteza}\nPrecizie {l.Precizie}  ·  Eschivă {l.Eschiva}  ·  Critic {l.Critic}%  ·  Daune {l.DauneMin}–{l.DauneMax}"
                 : "";
             for (int i = 0; i < 4; i++)
             {

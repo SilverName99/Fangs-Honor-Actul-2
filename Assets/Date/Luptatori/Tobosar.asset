@@ -21,6 +21,8 @@ MonoBehaviour:
   numeSet: '-'
   viata: 28
   armura: 2
+  numeArmura: 
+  armuraPeNivel: 0
   viteza: 3
   precizie: 75
   eschiva: 3

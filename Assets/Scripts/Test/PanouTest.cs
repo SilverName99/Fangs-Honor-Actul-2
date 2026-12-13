@@ -50,6 +50,7 @@ namespace FangsHonor.Test
         readonly Dictionary<FisaLuptator, int> m_Cati = new Dictionary<FisaLuptator, int>();
         readonly List<(FisaLuptator fisa, TextMeshProUGUI text)> m_ButoaneGrup = new List<(FisaLuptator, TextMeshProUGUI)>();
         readonly List<(FisaLuptator fisa, Abilitate abil, TextMeshProUGUI text)> m_ButoaneDeblocare = new List<(FisaLuptator, Abilitate, TextMeshProUGUI)>();
+        readonly List<(string persoana, int nivel, TextMeshProUGUI text)> m_ButoaneArmura = new List<(string, int, TextMeshProUGUI)>();
         readonly List<(FisaLuptator fisa, TextMeshProUGUI text)> m_TexteInamici = new List<(FisaLuptator, TextMeshProUGUI)>();
         readonly UnityEngine.UI.Image[] m_LocuriAliati = new UnityEngine.UI.Image[AsezareLupta.Locuri];
         readonly UnityEngine.UI.Image[] m_LocuriLupi = new UnityEngine.UI.Image[AsezareLupta.Locuri];
@@ -175,6 +176,32 @@ namespace FangsHonor.Test
             var ui = FindAnyObjectByType<FangsHonor.Interfata.InterfataLupta>();
             if (ui != null) ui.Actualizeaza();
             ArataDeblocari();
+        }
+
+        /// <summary>Sets the level a person's armour is improved to (to try it; the place where it is done comes later): in a
+        /// fight on now, his armour grows or shrinks at once by the difference.</summary>
+        void NivelArmura(string persoana, int nivel)
+        {
+            FisaLuptator.NiveluriArmura[persoana] = nivel;
+            foreach (var l in FindObjectsByType<InLupta>())
+            {
+                if (l.fisa == null || l.fisa.Persoana != persoana) continue;
+                int nou = l.fisa.ArmuraCuNivel;
+                l.armura = Mathf.Clamp(l.armura + nou - l.armuraMax, 0, nou);
+                l.armuraMax = nou;
+            }
+            var ui = FindAnyObjectByType<FangsHonor.Interfata.InterfataLupta>();
+            if (ui != null) ui.Actualizeaza();
+            ArataArmura();
+        }
+
+        void ArataArmura()
+        {
+            foreach (var (p, n, t) in m_ButoaneArmura)
+            {
+                int acum = FisaLuptator.NiveluriArmura.TryGetValue(p, out int x) ? x : 1;
+                t.transform.parent.GetComponent<UnityEngine.UI.Image>().color = n == acum ? k_Ales : k_Buton;
+            }
         }
 
         void ArataDeblocari()
@@ -335,10 +362,26 @@ namespace FangsHonor.Test
         void AdaugaTab(RectTransform bara, RectTransform corp, string nume, Action<RectTransform> construieste)
         {
             int i = m_Taburi.Count;
-            var continut = Nou(nume, corp);
-            continut.anchorMin = Vector2.zero;
+            // it scrolls when taller than the window (the fighters' tab grew with the armour): nothing gets squeezed together
+            var vedere = Nou(nume, corp);
+            vedere.anchorMin = Vector2.zero;
+            vedere.anchorMax = Vector2.one;
+            vedere.offsetMin = vedere.offsetMax = Vector2.zero;
+            Fundal(vedere.gameObject, new Color(0f, 0f, 0f, 0f)).raycastTarget = true;   // catches the wheel
+            vedere.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
+            var continut = Nou("Continut", vedere);
+            continut.anchorMin = new Vector2(0f, 1f);
             continut.anchorMax = Vector2.one;
+            continut.pivot = new Vector2(0.5f, 1f);
             continut.offsetMin = continut.offsetMax = Vector2.zero;
+            continut.gameObject.AddComponent<UnityEngine.UI.ContentSizeFitter>().verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
+            var sr = vedere.gameObject.AddComponent<UnityEngine.UI.ScrollRect>();
+            sr.content = continut;
+            sr.viewport = vedere;
+            sr.horizontal = false;
+            sr.movementType = UnityEngine.UI.ScrollRect.MovementType.Clamped;
+            sr.inertia = false;
+            sr.scrollSensitivity = 40f;
             var vl = continut.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
             vl.padding = new RectOffset(20, 20, 16, 16);
             vl.spacing = 12f;
@@ -347,7 +390,7 @@ namespace FangsHonor.Test
             vl.childForceExpandHeight = false;
             construieste(continut);
             var b = Buton(bara, nume, () => Tab(i), 120f, 38f);
-            m_Taburi.Add((b.transform.parent.GetComponent<UnityEngine.UI.Image>(), continut.gameObject));
+            m_Taburi.Add((b.transform.parent.GetComponent<UnityEngine.UI.Image>(), vedere.gameObject));
         }
 
         void ConstruiesteLupta(RectTransform c)
@@ -444,6 +487,35 @@ namespace FangsHonor.Test
                     m_ButoaneDeblocare.Add((f, a, t));
                 }
                 ArataDeblocari();
+            }
+
+            // the level of each one's armour (asked by the author, to try it): 1-3, each level gives more armour
+            var persoane = new List<string>();
+            foreach (var f in gata)
+            {
+                if (persoane.Contains(f.Persoana) || f.armuraPeNivel <= 0) continue;
+                persoane.Add(f.Persoana);
+            }
+            if (persoane.Count > 0)
+            {
+                Text(c, "Armura", 22f, k_Text, TextAlignmentOptions.Left, false);
+                Text(c, "Nivelul armurii de acum, 1–3; fiecare nivel dă armură în plus. Se vede pe loc în luptă.", 17f, k_TextStins, TextAlignmentOptions.Left, false);
+                foreach (var p in persoane)
+                {
+                    var foi = gata.FindAll(f => f.Persoana == p);
+                    var f0 = foi[0];
+                    string cifre = string.Join(" · ", System.Linq.Enumerable.Select(System.Linq.Enumerable.Range(0, FisaLuptator.NivelMaxim), i => (f0.armura + i * f0.armuraPeNivel).ToString()));
+                    var r = Rand(c, 48f, 6f, Color.clear);   // room for a long armour name on two lines
+                    Text(r, $"{p}: {f0.numeArmura} <size=80%><color=#a89a80>({cifre})</color></size>", 18f, k_Text, TextAlignmentOptions.Left, true);
+                    for (int n = 1; n <= FisaLuptator.NivelMaxim; n++)
+                    {
+                        int nivel = n;
+                        var t = Buton(r, n.ToString(), () => NivelArmura(p, nivel), 44f, 40f);
+                        t.fontSize = 19f;
+                        m_ButoaneArmura.Add((p, n, t));
+                    }
+                }
+                ArataArmura();
             }
 
             Text(c, "Inamicii", 22f, k_Text, TextAlignmentOptions.Left, false);

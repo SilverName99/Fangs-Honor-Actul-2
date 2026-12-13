@@ -21,6 +21,8 @@ MonoBehaviour:
   numeSet: "F\u0103r\u0103 set"
   viata: 38
   armura: 4
+  numeArmura: "\u0219or\u021Bul de piele al fierarului"
+  armuraPeNivel: 2
   viteza: 3
   precizie: 80
   eschiva: 5

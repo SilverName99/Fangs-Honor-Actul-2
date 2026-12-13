@@ -36,7 +36,7 @@ namespace FangsHonor.Interfata
         // what the player picks (LuptaPeRunde listens)
         public Action<Abilitate> laAbilitate;
         public Action<InLupta> laTinta;
-        public Action laAparare, laSchimba, laFugi, laGrup;
+        public Action laAsteapta, laSchimba, laFugi, laGrup;
         public Action<int> laObiect;
 
         /// <summary>Whether the one at turn can use an ability now (from his place, with a target in reach). Set by the fight.</summary>
@@ -56,6 +56,7 @@ namespace FangsHonor.Interfata
         RectTransform m_Canvas, m_Panou, m_Rand, m_BaraRand, m_Bare;
         Camera m_CamUi;
         CanvasGroup m_Sus, m_Abilitati, m_Jos;
+        RectTransform m_JosRT;   // the bottom panel: hidden, it slides down out of the screen with the camera
         UnityEngine.UI.Image m_ButonAscunde;
         bool m_Ascuns, m_PesteOchi;
         float m_CamY0, m_CamSus, m_CamViteza, m_CamX0, m_Unghi, m_UnghiViteza;
@@ -259,6 +260,7 @@ namespace FangsHonor.Interfata
             jos.sizeDelta = new Vector2(0f, k_PanouH);
             jos.anchoredPosition = Vector2.zero;
             m_Jos = jos.gameObject.AddComponent<CanvasGroup>();
+            m_JosRT = jos;
             var pim = Ui.Imagine("Panou", jos, tema.panou);
             pim.type = UnityEngine.UI.Image.Type.Sliced;
             pim.pixelsPerUnitMultiplier = 1.2f;
@@ -343,7 +345,7 @@ namespace FangsHonor.Interfata
                 m.iese = AscundeExplicatia;
                 m.clic = () => ApasaAbilitatea(k);
             }
-            ButonActiune(ab, 0, "Apără", tema.actiuneApara, () => laAparare?.Invoke());
+            ButonActiune(ab, 0, "Așteaptă", tema.actiuneAsteapta, () => laAsteapta?.Invoke());   // in place of Defend (decided by the author)
             ButonActiune(ab, 1, "Schimbă locul", tema.actiuneSchimba, () => laSchimba?.Invoke());
             ButonActiune(ab, 2, "Fugi", tema.actiuneFugi, () => laFugi?.Invoke());
             m_Info = Ui.Text("Info", m_Panou, "", 24f, Crem, TextAlignmentOptions.Center, tema.font);
@@ -745,7 +747,7 @@ namespace FangsHonor.Interfata
             if (!m_Gata) return;
             m_Sus.alpha = m_Intunecat || m_Ascuns ? 0f : 1f;
             m_Sus.blocksRaycasts = !m_Intunecat && !m_Ascuns;
-            m_Jos.alpha = m_Ascuns ? 0f : 1f;
+            m_Jos.alpha = 1f;   // hidden, it slides down out of the screen as the camera rises (see Update), never leaving a gap
             m_Jos.blocksRaycasts = !m_Ascuns;
             m_PanouUmbra.enabled = m_Intunecat;
             m_ButonAscunde.gameObject.SetActive(!m_Intunecat);
@@ -892,6 +894,8 @@ namespace FangsHonor.Interfata
             Efect.Aparat => tema.stareGarda,
             Efect.Marcat => tema.stareMarcat,
             Efect.Incurajare => tema.stareIncurajat,
+            Efect.Riposta => tema.stareRiposta,
+            Efect.Atac => tema.stareAtac,
             _ => null,
         };
 
@@ -915,12 +919,12 @@ namespace FangsHonor.Interfata
                     sr.sortingOrder = -100;   // inside the fighter's sorting group, under him
                     m_Inele[l] = sr;
                 }
-                bool tinta = m_Tinte.Contains(l);
+                bool tinta = m_Tinte.Contains(l) || Strapuns(l);
                 bool curent = l == m_Curent;
                 sr.enabled = l.Viu && !m_Intunecat && !m_Ascuns && (curent || tinta);
                 if (!sr.enabled) continue;
                 sr.sprite = curent ? tema.inel : tema.inelTinta;
-                bool tare = curent || l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata;
+                bool tare = curent || l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata || Strapuns(l);
                 sr.color = new Color(1f, 1f, 1f, tare ? 1f : 0.45f);
                 var b = l.Margini();
                 float w = Mathf.Min(b.size.x * 0.95f, 3.4f);
@@ -929,6 +933,10 @@ namespace FangsHonor.Interfata
                 sr.transform.localScale = new Vector3(k / l.transform.lossyScale.x, k / l.transform.lossyScale.y, 1f);
             }
         }
+
+        /// <summary>Whether he is the one behind the target under the mouse, struck too by a piercing blow (Străpungerea).</summary>
+        bool Strapuns(InLupta l) => m_Aleasa != null && m_Aleasa.strapunge && m_SubMouse != null && m_SubMouse != l
+                                     && m_Tinte.Contains(m_SubMouse) && ReguliLupta.CelDinSpate(m_SubMouse, asezare) == l;
 
         IEnumerable<InLupta> Toti()
         {
@@ -988,6 +996,10 @@ namespace FangsHonor.Interfata
                     var p = m_CamUi.transform.position;
                     m_CamUi.transform.position = new Vector3(m_CamX0, m_CamY0 + m_CamSus, p.z);
                     if (m_Orbita != null) m_Orbita.unghi = m_Unghi;
+                    // the panel goes down just as far as the land comes up: under the road's picture there is nothing,
+                    // and with the panel gone at once that was seen until the camera got there (told by the author)
+                    if (m_JosRT != null && m_Canvas.rect.height > 0f)
+                        m_JosRT.anchoredPosition = new Vector2(0f, -m_CamSus * m_Canvas.rect.height / (2f * m_CamUi.orthographicSize));
                 }
             }
             var tast = Keyboard.current;
@@ -1079,6 +1091,8 @@ namespace FangsHonor.Interfata
             Efect.Aparat => "Apărat",
             Efect.Marcat => "Însemnat de dragon",
             Efect.Incurajare => "Îmbărbătat",
+            Efect.Riposta => "Gata de ripostă",
+            Efect.Atac => "Atac în plus",
             _ => "",
         };
 
@@ -1182,7 +1196,8 @@ namespace FangsHonor.Interfata
             var s = a.descriere;
             if (a.Loveste && c != null)
             {
-                int min = Mathf.Max(1, Mathf.RoundToInt(c.DauneMin * a.daune)), max = Mathf.Max(1, Mathf.RoundToInt(c.DauneMax * a.daune));
+                float k = a.daune * (1f + c.AtacInPlus / 100f);   // with the attack he has in plus (Strigătul Străjii)
+                int min = Mathf.Max(1, Mathf.RoundToInt(c.DauneMin * k)), max = Mathf.Max(1, Mathf.RoundToInt(c.DauneMax * k));
                 s += $"\n<b>Daune {min}–{max}</b>  ·  Precizie {c.Precizie + a.precizie}  ·  Critic {c.Critic + a.critic}%";
             }
             if (!poate) s += "\n<color=#e07050><i>Nu se poate folosi de unde stă acum.</i></color>";

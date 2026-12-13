@@ -34,7 +34,7 @@ MonoBehaviour:
   diamant: {fileID: 21300000, guid: 21f0d16d97a6215429d3ba8129a9a0c4, type: 3}
   ramaAbilitate: {fileID: 21300000, guid: 2ad0a5e4512ab3d4d88f2c64a3c10569, type: 3}
   butonActiune: {fileID: 21300000, guid: b08f429048b5b9744b21160eb57e9a93, type: 3}
-  actiuneApara: {fileID: 21300000, guid: f386332ed4c321c4692fb58da561f1f5, type: 3}
+  actiuneAsteapta: {fileID: 21300000, guid: dc2aa0ed6cba7a84f894033df688d0c7, type: 3}
   actiuneSchimba: {fileID: 21300000, guid: 285e56db6b704c646a42008acab00f09, type: 3}
   actiuneFugi: {fileID: 21300000, guid: 3554fb7b60dc5ed46b47b623f7303dbb, type: 3}
   fereastra: {fileID: 21300000, guid: af734ba1938a5f94e9c4b64228fa351d, type: 3}
@@ -59,7 +59,6 @@ MonoBehaviour:
   paginaStanga: {fileID: 21300000, guid: cda5bd9ed03308046a03cf258aa20257, type: 3}
   paginaDreapta: {fileID: 21300000, guid: cdd3aff1b0509644cb199d5f8a198e8e, type: 3}
   grupul: {fileID: 21300000, guid: ddb448e46c7f48349b611e9771c4ed7c, type: 3}
-  aparare: {fileID: 21300000, guid: da62631230fecff4a9850661825334f7, type: 3}
   schimba: {fileID: 21300000, guid: 43f11bc75f5a6c044aed89ddd65b3204, type: 3}
   fugi: {fileID: 21300000, guid: d3497b6d1dcca0a4981bbd01b85861a2, type: 3}
   obiect: {fileID: 21300000, guid: 9252779fb2238564d9787db8560e8e66, type: 3}
@@ -75,6 +74,8 @@ MonoBehaviour:
   stareGarda: {fileID: 21300000, guid: da62631230fecff4a9850661825334f7, type: 3}
   stareMarcat: {fileID: 21300000, guid: fb4cd8c7d5c05ed4fb19b84ea78b45ad, type: 3}
   stareIncurajat: {fileID: 21300000, guid: ceb08c5f7eafd394496b768550b1a851, type: 3}
+  stareRiposta: {fileID: 21300000, guid: 87da52ee44ad6094193c601cff0e3133, type: 3}
+  stareAtac: {fileID: 21300000, guid: 8292e220f3ea31146b72e64dabc048ff, type: 3}
   ceasDisc: {fileID: 21300000, guid: 61c58f903c0f2de4dbfe7d1fcea91cf7, type: 3}
   ceasRama: {fileID: 21300000, guid: ccff78bcf5339dc48b89898fd152fd29, type: 3}
   ceasFereastra: {fileID: 21300000, guid: 2b5c347bbb4af924bb6995252966ca86, type: 3}

@@ -30,7 +30,15 @@ namespace FangsHonor.Lupta
         public string numeSet;
 
         public int viata = 30;
+
+        [Tooltip("Armura de pornire, la nivelul 1 al armurii (poate fi 0).")]
         public int armura;
+
+        [Tooltip("Ce armură poartă (se vede în panoul de test și în cartea grupului).")]
+        public string numeArmura;
+
+        [Tooltip("Câtă armură în plus dă fiecare nivel al armurii peste 1 (îmbunătățirea armurii de acum, fără imagini noi).")]
+        public int armuraPeNivel;
         public int viteza = 5;
         public int precizie = 85;
         public int eschiva = 5;
@@ -53,6 +61,25 @@ namespace FangsHonor.Lupta
 
         /// <summary>Whether he knows it (or it is unlocked for a try).</summary>
         public bool Stie(Abilitate a) => a != null && (stiute.Contains(a) || Deblocate.Contains(a));
+
+        /// <summary>The highest level of one's armour (decided by the author: improved up to level 3).</summary>
+        public const int NivelMaxim = 3;
+
+        /// <summary>
+        /// The level each person's armour is improved to (1 when missing), by <see cref="Persoana"/>. Chosen in the test
+        /// panel (F2) for now; where the improving is done is still to be decided.
+        /// </summary>
+        public static readonly Dictionary<string, int> NiveluriArmura = new Dictionary<string, int>();
+
+        /// <summary>The level his armour is improved to, 1..<see cref="NivelMaxim"/>.</summary>
+        public int NivelArmura
+        {
+            get => NiveluriArmura.TryGetValue(Persoana, out int n) ? Mathf.Clamp(n, 1, NivelMaxim) : 1;
+            set => NiveluriArmura[Persoana] = Mathf.Clamp(value, 1, NivelMaxim);
+        }
+
+        /// <summary>His armour at its level: the starting one, plus <see cref="armuraPeNivel"/> for each level above 1.</summary>
+        public int ArmuraCuNivel => armura + (NivelArmura - 1) * armuraPeNivel;
 
         [Tooltip("Imaginile lui de lovitură (cea obișnuită și cea lovit).")]
         public ImaginiLovitura imagini;

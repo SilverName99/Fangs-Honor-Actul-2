@@ -28,6 +28,8 @@ MonoBehaviour:
   peSine: 0
   langa: 1
   toateDeodata: 0
+  strapunge: 0
+  deDeparte: 1
   daune: 0
   precizie: 0
   critic: 0

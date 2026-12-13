@@ -54,14 +54,14 @@ namespace FangsHonor.Lupta
             fisa = f;
             if (f == null) return;
             viataMax = viata = f.viata;
-            armuraMax = armura = f.armura;
+            armuraMax = armura = f.ArmuraCuNivel;   // with its level (improved armour)
             active = new List<Abilitate>(f.active);
             foreach (var a in f.abilitati)   // unlocked for a try (F2): into a free slot
                 if (FisaLuptator.Deblocate.Contains(a) && !active.Contains(a) && active.Count < 4) active.Add(a);
             if (imagini == null) imagini = f.imagini;
         }
 
-        int Suma(Efect e)
+        public int Suma(Efect e)
         {
             int s = 0;
             foreach (var st in stari) if (st.efect == e) s += st.tarie;
@@ -79,6 +79,9 @@ namespace FangsHonor.Lupta
 
         /// <summary>His armour now, with the guard on him.</summary>
         public int Armura => armura + Suma(Efect.Garda);
+
+        /// <summary>How much more damage he does, in percent (Strigătul Străjii).</summary>
+        public int AtacInPlus => Suma(Efect.Atac);
 
         /// <summary>How much more damage he takes, in percent (the dragon's mark).</summary>
         public int DaunaInPlus => Suma(Efect.Marcat);

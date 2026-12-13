@@ -10,11 +10,14 @@
 //       weapon trail: 0 = none; "i <tip x> <tip y> <guard x>" = a thrust, "t ..." = a cut; the blade's tip and guard in the
 //       strike image (from the left and from the top, 0..1)
 //       places as the 2x3 grid, front to back: "<high line>/<low line>", e.g. 110/110 = front and middle, both lines
-//       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare
+//       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare, Aparat, Riposta, Atac
+//       target: inamic, aliat, sine, langa (a comrade next to him); "inamic strapunge" also strikes the one behind the target
+//       [|<image height>[|<from afar: 1, or 0 for close by; missing = from afar if it reaches the back places>]]
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
 //            <precision>|<dodge>|<damage min>|<damage max>|<critical>|<strike images asset>|<description>
 //            [|<prefab on the field or ->[|<person, when one character has several sheets>]]
 //   abilitati=<fighter asset>|<ability asset>,<ability asset>,...   all, in the book's order (also: stiute=, active=)
+//   armura=<fighter asset>|<the armour's name>|<armour more for each level above 1>   (the group's armour, levels 1-3)
 //   lista=<asset under Resources>   the list the test panel (F2) picks from, with:
 //   aliati=<fighter asset>,...   inamici=<fighter asset>,...   (in the panel's order; a sheet without a prefab stays out)
 //   obiecte=<asset>
@@ -51,9 +54,11 @@ public static class LuptatoriBuilder
             a.imagine = f[3] == "-" ? new ImaginiLovitura.Imagine() : Strike(f[3]);
             a.dinLocuri = Places(f[4]);
             a.peLocuri = Places(f[5]);
-            a.peAliati = f[6] == "aliat" || f[6] == "langa";
-            a.langa = f[6] == "langa";   // a comrade next to him (Garda)
-            a.peSine = f[6] == "sine";
+            var tinta = f[6].Split(' ');
+            a.peAliati = tinta[0] == "aliat" || tinta[0] == "langa";
+            a.langa = tinta[0] == "langa";   // a comrade next to him (Garda)
+            a.peSine = tinta[0] == "sine";
+            a.strapunge = tinta.Contains("strapunge");   // and the one behind the target (Străpungerea)
             a.toateDeodata = f[7] == "1";
             a.daune = float.Parse(f[8], CI);
             a.precizie = int.Parse(f[9], CI);
@@ -80,6 +85,8 @@ public static class LuptatoriBuilder
             }
             // how tall the ability's own (whole) image is against him on the field
             if (f.Length > 19 && f[19].Length > 0 && a.imagine != null) a.imagine.parte = float.Parse(f[19], CI);
+            // from afar (thrown, a ray): Riposta does not answer it; missing, from afar when it reaches the back places
+            a.deDeparte = f.Length > 20 && f[20].Length > 0 ? f[20] == "1" : a.peLocuri.Length > 5 && (a.peLocuri[4] || a.peLocuri[5]);
             EditorUtility.SetDirty(a);
             n++;
         }
@@ -119,6 +126,9 @@ public static class LuptatoriBuilder
                     list.Add(AssetDatabase.LoadAssetAtPath<Abilitate>(path) ?? throw new Exception("no ability " + path));
             }
             if (s.active.Count > 4) throw new Exception(s.nume + ": more than 4 active abilities");
+            var arm = lines.FirstOrDefault(x => x.StartsWith("armura=") && F(x)[0] == f[0]);   // the armour's levels
+            s.numeArmura = arm != null ? F(arm)[1] : "";
+            s.armuraPeNivel = arm != null ? int.Parse(F(arm)[2], CI) : 0;
             EditorUtility.SetDirty(s);
             log.Append($"{s.nume}: {s.abilitati.Count} abilities, {s.stiute.Count} known, {s.active.Count} active; ");
         }

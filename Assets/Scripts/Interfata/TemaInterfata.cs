@@ -43,9 +43,10 @@ namespace FangsHonor.Interfata
         public Sprite diamant;
         [Tooltip("Rama aurie a unei abilități.")]
         public Sprite ramaAbilitate;
-        [Tooltip("Butonul albastru cu ramă aurie (Apără, Schimbă locul, Fugi, runda).")]
+        [Tooltip("Butonul albastru cu ramă aurie (Așteaptă, Schimbă locul, Fugi, runda).")]
         public Sprite butonActiune;
-        public Sprite actiuneApara;
+        [Tooltip("Clepsidra butonului „Așteaptă” (sare tura), în locul Apărării.")]
+        public Sprite actiuneAsteapta;
         public Sprite actiuneSchimba;
         public Sprite actiuneFugi;
         [Tooltip("Fereastra explicației și a fișei unui aliat: albastru-închis, cu ramă aurie.")]
@@ -91,7 +92,6 @@ namespace FangsHonor.Interfata
         public Sprite grupul;
 
         [Header("Iconițe")]
-        public Sprite aparare;
         public Sprite schimba;
         public Sprite fugi;
         public Sprite obiect;
@@ -111,6 +111,10 @@ namespace FangsHonor.Interfata
         public Sprite stareGarda;
         public Sprite stareMarcat;
         public Sprite stareIncurajat;
+        [Tooltip("Riposta lui Roderick: răspunde cu lovitura lui celui care îl lovește de aproape.")]
+        public Sprite stareRiposta;
+        [Tooltip("Atac în plus (Strigătul Străjii).")]
+        public Sprite stareAtac;
 
         [Header("Ceasul")]
         public Sprite ceasDisc;

@@ -20,7 +20,9 @@ MonoBehaviour:
   set: {fileID: 0}
   numeSet: "F\u0103r\u0103 set"
   viata: 26
-  armura: 2
+  armura: 0
+  numeArmura: roba Cercului Luminii
+  armuraPeNivel: 1
   viteza: 5
   precizie: 85
   eschiva: 10

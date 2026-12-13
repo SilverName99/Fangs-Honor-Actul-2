@@ -61,6 +61,8 @@ Scrie și un `.json` cu pivotul.
 - cu `--denoise`, netezește granulația unei imagini salvate cu paletă de 256 de culori, păstrând marginile;
 - o decupează cu o margine goală: la o figură întreagă, tălpile nu ating marginea, iar lovitura n-o ia drept tăiată.
 
+`iconita_clepsidra.py out.png` desenează clepsidra aurie a butonului „Așteaptă” (provizorie, în stilul celorlalte iconițe).
+
 `crop_alpha.py in.png out.png --height 512` taie o imagine cu fundal transparent pe ce se vede din ea și, opțional, o aduce la o înălțime. Un obiect generat (de exemplu torța) are astfel mărimea și pivotul lui, nu ale pânzei goale din jur.
 
 `mask_ellipse.py in.png out.png --center x,y --radii rx,ry --below y` estompează, sub o linie, tot ce e în afara unei elipse, de exemplu ca să rămână doar puțin pământ la baza unui băț. Cutiile `--keep` rămân neatinse.
@@ -129,6 +131,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Build`: din `Surse/luptatori.txt`, abilitățile (`Abilitate`, în `Assets/Date/Abilitati/`: de unde se folosesc și pe cine lovesc, pe grila de 2×3, daunele, efectul, imaginea din lovitură), fișele luptătorilor (`FisaLuptator`: cifrele, fața, portretul, arma, setul, abilitățile știute și cele 4 active) și obiectele de luptă ale grupului (`ObiecteGrup`).
   - Lupta le ia prin `battle=` (încă patru câmpuri: fișele, tema interfeței și obiectele), iar `InterfataLupta` face interfața de luptă.
   - O fișă poate avea și prefab-ul luptătorului pe câmp și „persoana”, când același personaj are mai multe fișe (Kaia pe jos și Kaia pe Ember): în grup intră doar una.
+  - Ținta `inamic strapunge` lovește și pe cel din spatele țintei, pe aceeași linie (Străpungerea lui Roderick). Un câmp opțional spune dacă lovește de departe; Riposta nu răspunde la o lovitură de departe. Fără câmp, de departe e cea care ajunge la locurile din spate. Efecte noi: `Riposta` și `Atac`.
+  - `armura=<fișa>|<numele armurii>|<armură pe nivel>`: armura grupului are nivelurile 1–3, alese deocamdată din panoul de test (F2).
   - O abilitate poate ținti `langa` (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie), ca Garda lui Vale. Efectul `Aparat` trimite la el loviturile pentru aliat, până la tura lui următoare, și îi dă armură în plus.
   - Un câmp în plus spune cât de înaltă e imaginea întreagă a abilității față de el pe câmp. La o tăietură, al cincilea număr al urmei (înălțimea gărzii) face arcul să vină de sus și să coboare la vârf.
   - O abilitate din `abilitati=` care nu e în `stiute=` e încuiată (lacăt în cartea grupului). În panoul de test (F2, „Luptători”), o bifă o deblochează doar de încercat (`FisaLuptator.Deblocate`), fără să schimbe fișele.

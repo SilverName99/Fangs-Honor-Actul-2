@@ -5,12 +5,17 @@
 # Locurile, ca grila de 2×3, din față spre spate: „<linia de sus>/<linia de jos>”; de exemplu 110/110 = față și mijloc,
 # pe amândouă liniile. La „din” sunt locurile taberei lui, la „pe” ale inamicilor (sau ale taberei lui, cu ținta „aliat”).
 # Efectele: Sangerare (pierde <tărie> viață la începutul turei), Ametire (pierde tura), Garda (<tărie> armură în plus),
-# Marcat (ia <tărie>% daune în plus), Incurajare (<tărie> precizie și critic în plus), Aparat (Garda lui Vale, mai jos).
-# Ținta: inamic, aliat, sine sau langa (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie).
+# Marcat (ia <tărie>% daune în plus), Incurajare (<tărie> precizie și critic în plus), Aparat (Garda lui Vale, mai jos),
+# Riposta (cât ține, cine îl lovește de aproape primește înapoi prima lui abilitate care lovește), Atac (<tărie>% daune
+# în plus).
+# Ținta: inamic, aliat, sine sau langa (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie);
+# „inamic strapunge” lovește și pe cel din spatele țintei, pe aceeași linie, cu aceleași daune.
+# De departe (aruncat, rază): Riposta nu-i răspunde. Fără câmpul lui, e de departe cea care ajunge la locurile din spate.
 #
 # abilitate=<asset>|<nume>|<iconiță>|<imaginea din lovitură sau ->|<din>|<pe>|<ținta: inamic, aliat, sine>|<toți deodată>|
 #           <cât din daune>|<precizie>|<critic>|<efect>|<runde>|<tărie>|<provizorie>|<descriere>|<unde se învață>[|<de câte ori
-#           mai tare dacă a fost lovit în runda asta>[|<urma armei>[|<cât de înaltă e imaginea față de el pe câmp>]]]
+#           mai tare dacă a fost lovit în runda asta>[|<urma armei>[|<cât de înaltă e imaginea față de el pe câmp>[|<de departe:
+#           1, sau 0 = de aproape>]]]]
 # Urma armei în lovitură, în direcția ei (cerut de autor): 0 = fără; „i <x vârf> <y vârf> <x gardă>” = împunsătură, o dâră
 # dreaptă pe linia lamei, înainte; „t ...” = tăietură, un arc. Vârful și garda lamei în imaginea din lovitură (0..1, de la
 # stânga și de sus). La o sabie obișnuită urma e palidă, ca de oțel, nu albastră (cerut de autor).
@@ -50,7 +55,6 @@ active=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset
 # singură abilitate, o lovitură de bază, ca să se poată încerca în luptă; imaginea ei e poza de atac din Actul 1. Se poate
 # folosi din orice loc. Arma din panou e deocamdată iconița loviturii, la cei fără imaginea armei.
 # Cifrele, în ordine: viața, armura, viteza, precizia, eschiva, daune min, daune max, critic.
-abilitate=Assets/Date/Abilitati/Roderick_Lovitura.asset|Lovitura|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Roderick_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu sabia un inamic din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Elian_Lovitura.asset|Lumina|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Elian_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă o rază de lumină asupra unui inamic, oriunde ar fi.||1|0
 abilitate=Assets/Date/Abilitati/Bram_Lovitura.asset|Lovitura cu toporul|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Bram_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un inamic din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Kaia_Lovitura.asset|Glaiva|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Kaia_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă glaiva spre un inamic, oriunde ar fi; glaiva se întoarce la ea.||1|0
@@ -62,11 +66,19 @@ abilitate=Assets/Date/Abilitati/Zdrobitor_Lovitura.asset|Ciocanul|Assets/Art/Int
 abilitate=Assets/Date/Abilitati/Aruncator_Lovitura.asset|Toporul aruncat|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Aruncator_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă un topor spre oricine din grup.||1|0
 abilitate=Assets/Date/Abilitati/Tobosar_Lovitura.asset|Bățul de tobă|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Tobosar_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu bățul tobei pe unul din față sau de la mijloc.||1|0
 
-luptator=Assets/Date/Luptatori/Roderick.asset|Roderick|Assets/Art/Interfata/Fete/Roderick.png|Assets/Art/Interfata/Fete/Roderick_Portret.png|Assets/Art/Interfata/Iteme/Sabie.png|-|Fără set|36|5|4|85|8|5|10|6|Assets/Art/Lovituri/Roderick.asset|Roderick Lightfinder, cu sabia, fost soldat.|Assets/Art/Personaje/Roderick/Roderick.prefab
-abilitati=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset
-stiute=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset
-active=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset
-luptator=Assets/Date/Luptatori/Elian.asset|Fratele Elian|Assets/Art/Interfata/Fete/Elian.png|Assets/Art/Interfata/Fete/Elian_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|26|2|5|85|10|3|6|5|Assets/Art/Lovituri/Elian.asset|Fratele Elian, călugăr al Cercului Luminii.|Assets/Art/Personaje/Elian/Elian.prefab
+# Abilitățile lui Roderick (alese de autor, 13 decembrie 2026; steagul satului l-a lăsat în sat). Cifrele, DE HOTĂRÂT
+# (propuse de Claude): Lovitura, a unui veteran, cu daune 1,1 și critic +8 (Vale: +0); Străpungerea, cu daune întregi la
+# amândoi; Riposta, două runde; Strigătul Străjii, 25% daune în plus, două runde, la toți aliații, și la el. Imaginile din
+# lovitură sunt deocamdată poza lui de atac din Actul 1 (le face autorul pe cele noi); iconițele, provizorii, din cele vechi.
+abilitate=Assets/Date/Abilitati/Roderick_Lovitura.asset|Lovitura|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Roderick_Atac.png|110/110|100/100|inamic|0|1.1|0|8|Niciunul|0|0|0|Lovitura unui veteran: puternică, cu mai multe șanse de lovitură critică. Din față sau de la mijloc, dar ajunge doar la inamicii din față.||1|0
+abilitate=Assets/Date/Abilitati/Roderick_Strapungere.asset|Străpungerea|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Roderick_Atac.png|100/100|100/100|inamic strapunge|0|1|0|0|Niciunul|0|0|0|Înfige sabia prin inamicul din față și ajunge și la cel din spatele lui, pe aceeași linie: daune întregi la amândoi. Doar din față.||1|0
+abilitate=Assets/Date/Abilitati/Roderick_Riposta.asset|Riposta|Assets/Art/Interfata/Iconite/Contraatac.png|-|110/110|110/110|sine|0|0|0|0|Riposta|2|0|0|Se pregătește de ripostă: două runde, cine îl lovește de aproape primește înapoi Lovitura lui.||1|0
+abilitate=Assets/Date/Abilitati/Roderick_StrigatulStrajii.asset|Strigătul Străjii|Assets/Art/Interfata/Abilitati/Strigat.png|-|111/111|111/111|aliat|1|0|0|0|Atac|2|25|0|Strigătul de luptă al Străjii: toți aliații lovesc cu 25% mai tare, două runde. De oriunde.||1|0
+luptator=Assets/Date/Luptatori/Roderick.asset|Roderick|Assets/Art/Interfata/Fete/Roderick.png|Assets/Art/Interfata/Fete/Roderick_Portret.png|Assets/Art/Interfata/Iteme/Sabie.png|-|Fără set|36|6|4|85|8|5|10|6|Assets/Art/Lovituri/Roderick.asset|Roderick Lightfinder, cu sabia, fost soldat.|Assets/Art/Personaje/Roderick/Roderick.prefab
+abilitati=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset,Assets/Date/Abilitati/Roderick_Strapungere.asset,Assets/Date/Abilitati/Roderick_Riposta.asset,Assets/Date/Abilitati/Roderick_StrigatulStrajii.asset
+stiute=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset,Assets/Date/Abilitati/Roderick_Strapungere.asset,Assets/Date/Abilitati/Roderick_Riposta.asset,Assets/Date/Abilitati/Roderick_StrigatulStrajii.asset
+active=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset,Assets/Date/Abilitati/Roderick_Strapungere.asset,Assets/Date/Abilitati/Roderick_Riposta.asset,Assets/Date/Abilitati/Roderick_StrigatulStrajii.asset
+luptator=Assets/Date/Luptatori/Elian.asset|Fratele Elian|Assets/Art/Interfata/Fete/Elian.png|Assets/Art/Interfata/Fete/Elian_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|26|0|5|85|10|3|6|5|Assets/Art/Lovituri/Elian.asset|Fratele Elian, călugăr al Cercului Luminii.|Assets/Art/Personaje/Elian/Elian.prefab
 abilitati=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Lovitura.asset
 stiute=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Lovitura.asset
 active=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Lovitura.asset
@@ -82,7 +94,7 @@ luptator=Assets/Date/Luptatori/KaiaEmber.asset|Kaia și Ember|Assets/Art/Interfa
 abilitati=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Lovitura.asset
 stiute=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Lovitura.asset
 active=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Lovitura.asset
-luptator=Assets/Date/Luptatori/Finn.asset|Finn|Assets/Art/Interfata/Fete/Finn.png|Assets/Art/Interfata/Fete/Finn_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|24|1|8|90|18|3|7|12|Assets/Art/Lovituri/Finn.asset|Finn, hoțul, cu cuțitul.|Assets/Art/Personaje/Finn/Finn.prefab
+luptator=Assets/Date/Luptatori/Finn.asset|Finn|Assets/Art/Interfata/Fete/Finn.png|Assets/Art/Interfata/Fete/Finn_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|24|0|8|90|18|3|7|12|Assets/Art/Lovituri/Finn.asset|Finn, hoțul, cu cuțitul.|Assets/Art/Personaje/Finn/Finn.prefab
 abilitati=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
 stiute=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
 active=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
@@ -106,6 +118,20 @@ luptator=Assets/Date/Luptatori/Tobosar.asset|Toboșarul|Assets/Art/Interfata/Fet
 abilitati=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
 stiute=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
 active=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
+
+# Armura grupului (decis de autor, 13 decembrie 2026: fără „Apărare”; armura crește cu haine noi găsite sau prin
+# îmbunătățirea armurii de acum, până la nivelul 3, fără imagini noi). Viața și armura de pornire sunt în „luptator=”, mai
+# sus (armura poate fi 0: Elian în robă, Finn în haine de drum). Aici: ce armură poartă și câtă armură în plus dă fiecare
+# nivel peste 1. Nivelul se alege deocamdată în panoul de test (F2); locul unde se îmbunătățește îl hotărăște autorul.
+# Toate cifrele, DE HOTĂRÂT (propuse de Claude, după cum arată fiecare).
+# armura=<fișa>|<ce armură poartă>|<armură în plus pe nivel>
+armura=Assets/Date/Luptatori/Vale.asset|vesta de piele|2
+armura=Assets/Date/Luptatori/Roderick.asset|armura de soldat|3
+armura=Assets/Date/Luptatori/Elian.asset|roba Cercului Luminii|1
+armura=Assets/Date/Luptatori/Bram.asset|șorțul de piele al fierarului|2
+armura=Assets/Date/Luptatori/Kaia.asset|haina de Străjer|2
+armura=Assets/Date/Luptatori/KaiaEmber.asset|haina de Străjer|2
+armura=Assets/Date/Luptatori/Finn.asset|hainele de drum|1
 
 # Lista din care alege panoul de test (F2): cine poate intra în grup și felurile de inamici, în ordinea din panou (la
 # inamici, primele feluri stau în față). O fișă fără prefab încă nu e gata și nu apare în panou.

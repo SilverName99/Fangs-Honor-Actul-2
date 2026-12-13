@@ -136,3 +136,11 @@ Stilul ales de autor: desen în cerneală, ca o gravură în lemn, pe o bucată 
 - le aduce la 512 px.
 
 Stau pe butoanele abilităților și în cartea grupului, în aceleași rame aurii, pe tot interiorul ramei, cu marginile rupte ale pergamentului pe fondul întunecat.
+
+## „Așteaptă” în locul „Apărării” (13 decembrie 2026, decis de autor)
+
+Fără „Apărare”, la toți, iar în locul ei un buton „Așteaptă”, care sare tura, ca în DD.
+- **Clepsidra** butonului, `Iconite/Asteapta.png`, e desenată în cod: `python Tools/img/iconita_clepsidra.py Assets/Art/Interfata/Iconite/Asteapta.png`. E aurie, în relief, cu contur maro-închis, ca scutul, săgețile și omul care fuge. E provizorie și s-a făcut fără credite, până hotărăște autorul dacă generăm una.
+- **Scutul** (`Iconite/Apara.png`) nu mai e în temă. Fișierul a rămas pe disc.
+- `Iconite/Aparare.png` rămâne iconița stării „În gardă” (Garda lui Vale).
+- **Stările noi**, cu iconițe provizorii: Riposta (`Iconite/Contraatac.png`) și Atacul în plus (`Abilitati/Strigat.png`).

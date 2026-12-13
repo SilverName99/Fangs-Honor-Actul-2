@@ -43,7 +43,7 @@ steag=Assets/Art/Interfata/Panou/Steag.png
 diamant=Assets/Art/Interfata/Panou/Diamant.png
 ramaAbilitate=Assets/Art/Interfata/Panou/RamaAbilitate.png
 butonActiune=Assets/Art/Interfata/Panou/ButonActiune.png
-actiuneApara=Assets/Art/Interfata/Iconite/Apara.png
+actiuneAsteapta=Assets/Art/Interfata/Iconite/Asteapta.png
 actiuneSchimba=Assets/Art/Interfata/Iconite/SchimbaLocul.png
 actiuneFugi=Assets/Art/Interfata/Iconite/FugiOm.png
 fereastra=Assets/Art/Interfata/Panou/Fereastra.png
@@ -94,7 +94,6 @@ paginaDreapta=Assets/Art/Interfata/Grupul/Dreapta.png
 grupul=Assets/Art/Interfata/Iconite/Grupul.png
 
 # iconițe (din Actul 1, plus lacătul și cristalul generate)
-aparare=Assets/Art/Interfata/Iconite/Aparare.png
 schimba=Assets/Art/Interfata/Iconite/Schimba.png
 fugi=Assets/Art/Interfata/Iconite/Fugi.png
 obiect=Assets/Art/Interfata/Iconite/Obiect.png
@@ -114,6 +113,8 @@ stareAmetit=Assets/Art/Interfata/Stari/Ametit.png
 stareGarda=Assets/Art/Interfata/Iconite/Aparare.png
 stareMarcat=Assets/Art/Interfata/Iconite/OchiulDragonului.png
 stareIncurajat=Assets/Art/Interfata/Iconite/Strigat.png
+stareRiposta=Assets/Art/Interfata/Iconite/Contraatac.png
+stareAtac=Assets/Art/Interfata/Abilitati/Strigat.png
 
 # ceasul (generat): discul zi/noapte, rama și golul ei; orizontul și raza le scrie pregateste_interfata.py
 ceasDisc=Assets/Art/Interfata/Ceas/Disc.png

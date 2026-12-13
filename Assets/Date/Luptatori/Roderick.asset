@@ -20,7 +20,9 @@ MonoBehaviour:
   set: {fileID: 0}
   numeSet: "F\u0103r\u0103 set"
   viata: 36
-  armura: 5
+  armura: 6
+  numeArmura: armura de soldat
+  armuraPeNivel: 3
   viteza: 4
   precizie: 85
   eschiva: 8
@@ -29,10 +31,19 @@ MonoBehaviour:
   critic: 6
   abilitati:
   - {fileID: 11400000, guid: 291df1d412fbcec4ab6c85a2fcc0de4d, type: 2}
+  - {fileID: 11400000, guid: 00b8bd4616c57144c85737dd54315ef5, type: 2}
+  - {fileID: 11400000, guid: 6ba0e015a94b82649a3b3edd8cc80305, type: 2}
+  - {fileID: 11400000, guid: 7281425ad2565d544858eeb8aa9f2f3b, type: 2}
   stiute:
   - {fileID: 11400000, guid: 291df1d412fbcec4ab6c85a2fcc0de4d, type: 2}
+  - {fileID: 11400000, guid: 00b8bd4616c57144c85737dd54315ef5, type: 2}
+  - {fileID: 11400000, guid: 6ba0e015a94b82649a3b3edd8cc80305, type: 2}
+  - {fileID: 11400000, guid: 7281425ad2565d544858eeb8aa9f2f3b, type: 2}
   active:
   - {fileID: 11400000, guid: 291df1d412fbcec4ab6c85a2fcc0de4d, type: 2}
+  - {fileID: 11400000, guid: 00b8bd4616c57144c85737dd54315ef5, type: 2}
+  - {fileID: 11400000, guid: 6ba0e015a94b82649a3b3edd8cc80305, type: 2}
+  - {fileID: 11400000, guid: 7281425ad2565d544858eeb8aa9f2f3b, type: 2}
   imagini: {fileID: 11400000, guid: 44a672720e88a9d47bdeb78b1eb62671, type: 2}
   prefab: {fileID: 305186854681270126, guid: 1b5bcf6c45a80324b82685d19032f416, type: 3}
   persoana: 

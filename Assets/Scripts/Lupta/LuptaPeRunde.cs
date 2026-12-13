@@ -11,7 +11,8 @@ namespace FangsHonor.Lupta
     /// <summary>
     /// The fight in rounds, as in DD: in each round everyone acts once, in the order of their speed (plus a small roll,
     /// as in DD, so equals do not always go the same way). On Vale's turn the player chooses an ability and a target in
-    /// the interface (or Defend, Swap places, Flee; an item is free, as in DD); the wolves attack by themselves. What an
+    /// the interface (or Wait, which skips the turn, Swap places, Flee; an item is free, as in DD; there is no Defend,
+    /// decided by the author: armour instead); the enemies attack by themselves. What an
     /// ability left on someone counts down at the start of each of his turns (bleeding strikes then; a stunned one loses
     /// the turn). The dead fade away and those behind them on the same line step forward. Each round moves the day's
     /// hour on by 10 minutes, so the light changes slowly. The fight ends when one side has no one left.
@@ -34,9 +35,6 @@ namespace FangsHonor.Lupta
         [Tooltip("Cât de mare e zarul aruncat peste viteză (ca în DD).")]
         public int zarViteza = 3;
 
-        [Tooltip("Armura dată de Apărare, până la tura următoare.")]
-        public int armuraAparare = 5;
-
         public int Runda { get; private set; }
 
         MomentulZilei m_Timp;
@@ -53,7 +51,7 @@ namespace FangsHonor.Lupta
             if (lovitura == null) lovitura = GetComponent<Lovitura>();
             ui.laAbilitate = AlegeAbilitatea;
             ui.laTinta = AlegeTinta;
-            ui.laAparare = Apara;
+            ui.laAsteapta = Asteapta;
             ui.laSchimba = Schimba;
             ui.laFugi = Fuge;
             ui.laObiect = FolosesteObiect;
@@ -185,7 +183,7 @@ namespace FangsHonor.Lupta
             // the bite most of the time, the tearing now and then
             var a = bune.Count > 1 && UnityEngine.Random.value < 0.35f ? bune[1] : bune[0];
             var tinte = ReguliLupta.Tinte(l, a, asezare);
-            var alese = a.toateDeodata ? tinte : new List<InLupta> { tinte[UnityEngine.Random.Range(0, tinte.Count)] };
+            var alese = ReguliLupta.Loviti(l, a, tinte[UnityEngine.Random.Range(0, tinte.Count)], asezare);
             ui.Tinte(a, alese);
             yield return new WaitForSeconds(0.45f);
             ui.Tinte(null, null);
@@ -211,23 +209,22 @@ namespace FangsHonor.Lupta
                 m_DeFacut = () => SchimbaLocul(c, t);
                 return;
             }
-            var tinte = a.toateDeodata ? ReguliLupta.Tinte(c, a, asezare) : new List<InLupta> { t };
+            var tinte = ReguliLupta.Loviti(c, a, t, asezare);
             m_DeFacut = () => Executa(c, a, tinte);
         }
 
-        void Apara()
+        /// <summary>Wait: skips his turn, as in DD (in place of Defend, decided by the author).</summary>
+        void Asteapta()
         {
             var c = m_Curent;
             if (c == null || m_DeFacut != null) return;
-            m_DeFacut = () => Apararea(c);
+            m_DeFacut = () => Asteptarea(c);
         }
 
-        IEnumerator Apararea(InLupta c)
+        IEnumerator Asteptarea(InLupta c)
         {
-            c.PuneStare(Efect.Garda, 1, armuraAparare);
-            ui.Numar(c, $"+{armuraAparare} armură", new Color(0.8f, 0.82f, 0.86f), 30f);
-            ui.Actualizeaza();
-            yield return new WaitForSeconds(0.7f);
+            ui.Numar(c, "Așteaptă", new Color(0.9f, 0.85f, 0.75f), 28f);
+            yield return new WaitForSeconds(0.6f);
         }
 
         void Schimba()
@@ -302,7 +299,7 @@ namespace FangsHonor.Lupta
             public int dauna;
         }
 
-        IEnumerator Executa(InLupta cine, Abilitate a, List<InLupta> tinte)
+        IEnumerator Executa(InLupta cine, Abilitate a, List<InLupta> tinte, bool raspuns = false)
         {
             if (a.Loveste)   // a blow meant for a guarded fighter goes to his guard (Vale's Garda)
             {
@@ -328,6 +325,7 @@ namespace FangsHonor.Lupta
                         r.critic = UnityEngine.Random.Range(0, 100) < cine.Critic + a.critic;
                         if (r.critic) d *= 1.5f;
                         if (cine.lovitRundaAsta) d *= a.dacaLovit;
+                        d *= 1f + cine.AtacInPlus / 100f;   // Strigătul Străjii
                         d *= 1f + t.DaunaInPlus / 100f;
                         r.dauna = Mathf.Max(1, Mathf.RoundToInt(d));
                     }
@@ -368,8 +366,22 @@ namespace FangsHonor.Lupta
                 }
             }
             ui.Actualizeaza();
+
+            // Riposta: one struck from close by while he has it gives his basic blow back (an answer is not answered)
+            if (a.Loveste && !a.deDeparte && !raspuns)
+                foreach (var r in rez)
+                {
+                    var t = r.tinta;
+                    if (r.ratat || !t.Viu || !cine.Viu || t.aliat == cine.aliat || !t.Are(Efect.Riposta)) continue;
+                    var raspunsCu = t.fisa != null ? t.fisa.abilitati.Find(x => x != null && x.Loveste && t.fisa.Stie(x)) : null;
+                    if (raspunsCu == null) continue;
+                    ui.Numar(t, "Riposta", new Color(1f, 0.85f, 0.4f), 30f);
+                    yield return new WaitForSeconds(0.35f);
+                    yield return Executa(t, raspunsCu, new List<InLupta> { cine }, true);
+                }
+
             foreach (var r in rez)
-                if (!r.tinta.Viu) yield return Moare(r.tinta);
+                if (!r.tinta.Viu && r.tinta.gameObject.activeSelf) yield return Moare(r.tinta);
         }
 
         // ---------------------------------------------------------------- death and places

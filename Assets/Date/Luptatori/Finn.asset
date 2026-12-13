@@ -20,7 +20,9 @@ MonoBehaviour:
   set: {fileID: 0}
   numeSet: "F\u0103r\u0103 set"
   viata: 24
-  armura: 1
+  armura: 0
+  numeArmura: hainele de drum
+  armuraPeNivel: 1
   viteza: 8
   precizie: 90
   eschiva: 18

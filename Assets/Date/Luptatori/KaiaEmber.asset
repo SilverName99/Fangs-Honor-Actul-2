@@ -21,6 +21,8 @@ MonoBehaviour:
   numeSet: "F\u0103r\u0103 set"
   viata: 40
   armura: 4
+  numeArmura: "haina de Str\u0103jer"
+  armuraPeNivel: 2
   viteza: 7
   precizie: 88
   eschiva: 10
