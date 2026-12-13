@@ -1,0 +1,31 @@
+# Roderick stă în luptă, cu sabia ținută jos, ca în Darkest Dungeon: corpul coboară și urcă din genunchi, tălpile rămân
+# pe loc, pieptul respiră, brațele și capul urmează cu mică întârziere. Privește spre dreapta, cum e desenat.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Roderick/roderick_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Roderick/Roderick.psb
+clip=Assets/Art/Personaje/Roderick/Roderick_Stat.anim
+seconds=1.6
+keys=32
+facing=right
+ppu=226
+
+# corpul: coboară 9 px (desenul are 1600 px, aproape de două ori cât al lui Vale) și își mută puțin greutatea în față
+root=bazin
+bob=9,0
+sway=6,0
+breathe=trunchi,0.010,0.006,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+
+# trunchiul și capul
+wobble=trunchi,-0.6,0.15
+wobble=cap,0.8,0.25
+
+# brațul cu sabia: vârful sabiei urcă și coboară puțin, cu întârziere
+wobble=brat_sus_s,1.0,0.10
+wobble=antebrat_s,-1.2,0.18
+wobble=mana_s,0.6,0.26
+
+# brațul din față, cu mâna deschisă
+wobble=brat_sus_f,1.2,0.12
+wobble=antebrat_f,-1.5,0.20
+wobble=mana_f,2.0,0.30

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: Tobosar
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: "Tobo\u0219arul"
+  descriere: "Un orc gras, cu toba de r\u0103zboi."
+  fata: {fileID: 21300000, guid: 316b41b228cd18a45bcd32b432a3277b, type: 3}
+  portret: {fileID: 21300000, guid: 316b41b228cd18a45bcd32b432a3277b, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: '-'
+  viata: 28
+  armura: 2
+  viteza: 3
+  precizie: 75
+  eschiva: 3
+  dauneMin: 2
+  dauneMax: 5
+  critic: 3
+  abilitati:
+  - {fileID: 11400000, guid: 2de1ad1b808e52c4a8088736b2d286c6, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: 2de1ad1b808e52c4a8088736b2d286c6, type: 2}
+  active:
+  - {fileID: 11400000, guid: 2de1ad1b808e52c4a8088736b2d286c6, type: 2}
+  imagini: {fileID: 11400000, guid: 7b4fd59307f21374294171c06df0cb15, type: 2}
+  prefab: {fileID: 0}
+  persoana: 

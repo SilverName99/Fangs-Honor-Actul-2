@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: KaiaEmber
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: "Kaia \u0219i Ember"
+  descriere: "Kaia c\u0103lare pe Ember."
+  fata: {fileID: 21300000, guid: ec6fa5db12c42a54588614cd98b20391, type: 3}
+  portret: {fileID: 21300000, guid: a39f15d6b124a5c40b13e51e13124ad9, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: "F\u0103r\u0103 set"
+  viata: 40
+  armura: 4
+  viteza: 7
+  precizie: 88
+  eschiva: 10
+  dauneMin: 6
+  dauneMax: 11
+  critic: 7
+  abilitati:
+  - {fileID: 11400000, guid: 2a806881b09d611409c0475b9b07d188, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: 2a806881b09d611409c0475b9b07d188, type: 2}
+  active:
+  - {fileID: 11400000, guid: 2a806881b09d611409c0475b9b07d188, type: 2}
+  imagini: {fileID: 11400000, guid: f2cfc682125fca0479a5fcc58dc93963, type: 2}
+  prefab: {fileID: 0}
+  persoana: Kaia

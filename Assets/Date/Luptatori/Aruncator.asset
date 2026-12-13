@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: Aruncator
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: "Arunc\u0103torul"
+  descriere: "Un orc care arunc\u0103 topoare de departe."
+  fata: {fileID: 21300000, guid: 25a3417d652818c4b88a920271f3d8ea, type: 3}
+  portret: {fileID: 21300000, guid: 25a3417d652818c4b88a920271f3d8ea, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: '-'
+  viata: 22
+  armura: 1
+  viteza: 6
+  precizie: 85
+  eschiva: 10
+  dauneMin: 3
+  dauneMax: 7
+  critic: 6
+  abilitati:
+  - {fileID: 11400000, guid: 6b0aebd2fe1b06c499fdc1e092f31b15, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: 6b0aebd2fe1b06c499fdc1e092f31b15, type: 2}
+  active:
+  - {fileID: 11400000, guid: 6b0aebd2fe1b06c499fdc1e092f31b15, type: 2}
+  imagini: {fileID: 11400000, guid: c740b03dbcadabc48afa38b519e83066, type: 2}
+  prefab: {fileID: 0}
+  persoana: 

@@ -31,17 +31,85 @@ abilitate=Assets/Date/Abilitati/Lup_Muscatura.asset|Mușcătura|Assets/Art/Inter
 abilitate=Assets/Date/Abilitati/Lup_Sfasiere.asset|Sfâșierea|Assets/Art/Interfata/Iconite/Impunsatura.png|-|100/100|100/100|inamic|0|0.8|0|0|Sangerare|2|2|0|Sfâșie pe cel din față; rana sângerează două runde.||1|0
 
 # luptator=<asset>|<nume>|<fața>|<portretul>|<arma>|<setul sau ->|<numele setului>|<viața>|<armura>|<viteza>|<precizia>|
-#          <eschiva>|<daune min>|<daune max>|<critic>|<imaginile de lovitură>|<ce face>
+#          <eschiva>|<daune min>|<daune max>|<critic>|<imaginile de lovitură>|<ce face>|<el pe câmp (prefab) sau ->|
+#          <persoana, când același personaj are mai multe fișe>
 # Cifrele lui Vale și ale lupului sunt PROVIZORII (propuse de Claude).
-luptator=Assets/Date/Luptatori/Vale.asset|Vale|Assets/Art/Interfata/Fete/Vale.png|Assets/Art/Interfata/Fete/Vale_Portret.png|Assets/Art/Interfata/Iteme/Sabie.png|-|Fără set|32|4|5|85|10|5|9|6|Assets/Art/Lovituri/Vale.asset|Vale Lightfinder, cu sabia și scutul de lemn.
+luptator=Assets/Date/Luptatori/Vale.asset|Vale|Assets/Art/Interfata/Fete/Vale.png|Assets/Art/Interfata/Fete/Vale_Portret.png|Assets/Art/Interfata/Iteme/Sabie.png|-|Fără set|32|4|5|85|10|5|9|6|Assets/Art/Lovituri/Vale.asset|Vale Lightfinder, cu sabia și scutul de lemn.|Assets/Art/Personaje/Vale/Vale.prefab
 abilitati=Assets/Date/Luptatori/Vale.asset|Assets/Date/Abilitati/Vale_Lovitura.asset,Assets/Date/Abilitati/Vale_Impunsatura.asset,Assets/Date/Abilitati/Vale_LovituraScut.asset,Assets/Date/Abilitati/Vale_TaieturaLarga.asset,Assets/Date/Abilitati/Vale_Garda.asset,Assets/Date/Abilitati/Vale_Strigat.asset,Assets/Date/Abilitati/Vale_Contraatac.asset,Assets/Date/Abilitati/Vale_OchiulDragonului.asset
 stiute=Assets/Date/Luptatori/Vale.asset|Assets/Date/Abilitati/Vale_Lovitura.asset,Assets/Date/Abilitati/Vale_Impunsatura.asset,Assets/Date/Abilitati/Vale_LovituraScut.asset,Assets/Date/Abilitati/Vale_TaieturaLarga.asset,Assets/Date/Abilitati/Vale_Garda.asset
 active=Assets/Date/Luptatori/Vale.asset|Assets/Date/Abilitati/Vale_Lovitura.asset,Assets/Date/Abilitati/Vale_Impunsatura.asset,Assets/Date/Abilitati/Vale_LovituraScut.asset,Assets/Date/Abilitati/Vale_TaieturaLarga.asset
 
-luptator=Assets/Date/Luptatori/Lup.asset|Lup cenușiu|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|18|0|6|80|15|3|6|5|Assets/Art/Lovituri/Lup.asset|Atacă în haită: mușcă pe cei din față și uneori sfâșie, lăsând răni care sângerează.
+luptator=Assets/Date/Luptatori/Lup.asset|Lup cenușiu|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|18|0|6|80|15|3|6|5|Assets/Art/Lovituri/Lup.asset|Atacă în haită: mușcă pe cei din față și uneori sfâșie, lăsând răni care sângerează.|Assets/Art/Personaje/Lup/Lup.prefab
 abilitati=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset,Assets/Date/Abilitati/Lup_Sfasiere.asset
 stiute=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset,Assets/Date/Abilitati/Lup_Sfasiere.asset
 active=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset,Assets/Date/Abilitati/Lup_Sfasiere.asset
+
+# Ceilalți luptători (13 decembrie 2026): DE HOTĂRÂT de autor. Cifrele (propuse de Claude, după cum arată fiecare) și o
+# singură abilitate, o lovitură de bază, ca să se poată încerca în luptă; imaginea ei e poza de atac din Actul 1. Se poate
+# folosi din orice loc. Arma din panou e deocamdată iconița loviturii, la cei fără imaginea armei.
+# Cifrele, în ordine: viața, armura, viteza, precizia, eschiva, daune min, daune max, critic.
+abilitate=Assets/Date/Abilitati/Roderick_Lovitura.asset|Lovitura|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Roderick_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu sabia un inamic din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Elian_Lovitura.asset|Lumina|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Elian_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă o rază de lumină asupra unui inamic, oriunde ar fi.||1|0
+abilitate=Assets/Date/Abilitati/Bram_Lovitura.asset|Lovitura cu toporul|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Bram_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un inamic din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Kaia_Lovitura.asset|Glaiva|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Kaia_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă glaiva spre un inamic, oriunde ar fi; glaiva se întoarce la ea.||1|0
+abilitate=Assets/Date/Abilitati/KaiaEmber_Lovitura.asset|Atacul lui Ember|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/KaiaEmber_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Ember se aruncă asupra unui inamic din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Finn_Lovitura.asset|Cuțitul|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Finn_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Înjunghie repede un inamic din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Mistret_Lovitura.asset|Colții|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Mistret_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Se năpustește cu colții asupra unuia din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Orc_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul pe unul din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Zdrobitor_Lovitura.asset|Ciocanul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Zdrobitor_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Zdrobește cu ciocanul pe unul din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Aruncator_Lovitura.asset|Toporul aruncat|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Aruncator_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă un topor spre oricine din grup.||1|0
+abilitate=Assets/Date/Abilitati/Tobosar_Lovitura.asset|Bățul de tobă|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Tobosar_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu bățul tobei pe unul din față sau de la mijloc.||1|0
+
+luptator=Assets/Date/Luptatori/Roderick.asset|Roderick|Assets/Art/Interfata/Fete/Roderick.png|Assets/Art/Interfata/Fete/Roderick_Portret.png|Assets/Art/Interfata/Iteme/Sabie.png|-|Fără set|36|5|4|85|8|5|10|6|Assets/Art/Lovituri/Roderick.asset|Roderick Lightfinder, cu sabia, fost soldat.|Assets/Art/Personaje/Roderick/Roderick.prefab
+abilitati=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset
+stiute=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset
+active=Assets/Date/Luptatori/Roderick.asset|Assets/Date/Abilitati/Roderick_Lovitura.asset
+luptator=Assets/Date/Luptatori/Elian.asset|Fratele Elian|Assets/Art/Interfata/Fete/Elian.png|Assets/Art/Interfata/Fete/Elian_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|26|2|5|85|10|3|6|5|Assets/Art/Lovituri/Elian.asset|Fratele Elian, călugăr al Cercului Luminii.|-
+abilitati=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Lovitura.asset
+stiute=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Lovitura.asset
+active=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Lovitura.asset
+luptator=Assets/Date/Luptatori/Bram.asset|Bram|Assets/Art/Interfata/Fete/Bram.png|Assets/Art/Interfata/Fete/Bram_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|38|4|3|80|5|6|11|5|Assets/Art/Lovituri/Bram.asset|Bram Emberforge, fierarul, cu toporul.|-
+abilitati=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_Lovitura.asset
+stiute=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_Lovitura.asset
+active=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_Lovitura.asset
+luptator=Assets/Date/Luptatori/Kaia.asset|Kaia|Assets/Art/Interfata/Fete/Kaia.png|Assets/Art/Interfata/Fete/Kaia_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|28|2|7|90|15|4|8|8|Assets/Art/Lovituri/Kaia.asset|Kaia, Străjer, pe jos, cu glaiva.|-|Kaia
+abilitati=Assets/Date/Luptatori/Kaia.asset|Assets/Date/Abilitati/Kaia_Lovitura.asset
+stiute=Assets/Date/Luptatori/Kaia.asset|Assets/Date/Abilitati/Kaia_Lovitura.asset
+active=Assets/Date/Luptatori/Kaia.asset|Assets/Date/Abilitati/Kaia_Lovitura.asset
+luptator=Assets/Date/Luptatori/KaiaEmber.asset|Kaia și Ember|Assets/Art/Interfata/Fete/Kaia.png|Assets/Art/Interfata/Fete/Kaia_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|40|4|7|88|10|6|11|7|Assets/Art/Lovituri/KaiaEmber.asset|Kaia călare pe Ember.|-|Kaia
+abilitati=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Lovitura.asset
+stiute=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Lovitura.asset
+active=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Lovitura.asset
+luptator=Assets/Date/Luptatori/Finn.asset|Finn|Assets/Art/Interfata/Fete/Finn.png|Assets/Art/Interfata/Fete/Finn_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|24|1|8|90|18|3|7|12|Assets/Art/Lovituri/Finn.asset|Finn, hoțul, cu cuțitul.|-
+abilitati=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
+stiute=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
+active=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
+luptator=Assets/Date/Luptatori/Mistret.asset|Mistreț|Assets/Art/Interfata/Fete/Mistret.png|Assets/Art/Interfata/Fete/Mistret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|24|3|4|80|5|4|8|5|Assets/Art/Lovituri/Mistret.asset|Un mistreț sălbatic: se năpustește cu colții asupra celor din față.|-
+abilitati=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset
+stiute=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset
+active=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset
+luptator=Assets/Date/Luptatori/Orc.asset|Orc|Assets/Art/Interfata/Fete/Orc.png|Assets/Art/Interfata/Fete/Orc.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|30|3|4|80|5|5|9|5|Assets/Art/Lovituri/Orc.asset|Un orc cu toporul.|-
+abilitati=Assets/Date/Luptatori/Orc.asset|Assets/Date/Abilitati/Orc_Lovitura.asset
+stiute=Assets/Date/Luptatori/Orc.asset|Assets/Date/Abilitati/Orc_Lovitura.asset
+active=Assets/Date/Luptatori/Orc.asset|Assets/Date/Abilitati/Orc_Lovitura.asset
+luptator=Assets/Date/Luptatori/Zdrobitor.asset|Zdrobitorul|Assets/Art/Interfata/Fete/Zdrobitor.png|Assets/Art/Interfata/Fete/Zdrobitor.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|40|5|2|75|2|7|12|6|Assets/Art/Lovituri/Zdrobitor.asset|Un orc uriaș, cu ciocanul: încet, dar lovește greu.|-
+abilitati=Assets/Date/Luptatori/Zdrobitor.asset|Assets/Date/Abilitati/Zdrobitor_Lovitura.asset
+stiute=Assets/Date/Luptatori/Zdrobitor.asset|Assets/Date/Abilitati/Zdrobitor_Lovitura.asset
+active=Assets/Date/Luptatori/Zdrobitor.asset|Assets/Date/Abilitati/Zdrobitor_Lovitura.asset
+luptator=Assets/Date/Luptatori/Aruncator.asset|Aruncătorul|Assets/Art/Interfata/Fete/Aruncator.png|Assets/Art/Interfata/Fete/Aruncator.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|22|1|6|85|10|3|7|6|Assets/Art/Lovituri/Aruncator.asset|Un orc care aruncă topoare de departe.|-
+abilitati=Assets/Date/Luptatori/Aruncator.asset|Assets/Date/Abilitati/Aruncator_Lovitura.asset
+stiute=Assets/Date/Luptatori/Aruncator.asset|Assets/Date/Abilitati/Aruncator_Lovitura.asset
+active=Assets/Date/Luptatori/Aruncator.asset|Assets/Date/Abilitati/Aruncator_Lovitura.asset
+luptator=Assets/Date/Luptatori/Tobosar.asset|Toboșarul|Assets/Art/Interfata/Fete/Tobosar.png|Assets/Art/Interfata/Fete/Tobosar.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|28|2|3|75|3|2|5|3|Assets/Art/Lovituri/Tobosar.asset|Un orc gras, cu toba de război.|-
+abilitati=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
+stiute=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
+active=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
+
+# Lista din care alege panoul de test (F2): cine poate intra în grup și felurile de inamici, în ordinea din panou (la
+# inamici, primele feluri stau în față). O fișă fără prefab încă nu e gata și nu apare în panou.
+lista=Assets/Resources/ListaLuptatori.asset
+aliati=Assets/Date/Luptatori/Vale.asset,Assets/Date/Luptatori/Roderick.asset,Assets/Date/Luptatori/Elian.asset,Assets/Date/Luptatori/Bram.asset,Assets/Date/Luptatori/Kaia.asset,Assets/Date/Luptatori/KaiaEmber.asset,Assets/Date/Luptatori/Finn.asset
+inamici=Assets/Date/Luptatori/Lup.asset,Assets/Date/Luptatori/Mistret.asset,Assets/Date/Luptatori/Orc.asset,Assets/Date/Luptatori/Zdrobitor.asset,Assets/Date/Luptatori/Aruncator.asset,Assets/Date/Luptatori/Tobosar.asset
 
 # Obiectele de luptă ale grupului (din iteme/ ale Actului 1). Folosirea lor nu încheie tura (ca în DD).
 # obiect=<nume>|<iconiță>|<câte>|<efect: Vindecare, Pansament, Vigoare>|<tărie>|<descriere>

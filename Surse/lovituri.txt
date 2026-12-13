@@ -7,3 +7,21 @@
 # 2026): Vale împungând și lovit, lupul atacând și lovit; în Surse, *_intreg.png.
 lovituri=Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Vale_Impunsatura.png|Assets/Art/Lovituri/Vale_Lovit.png|0.95|0.45|0.95
 lovituri=Assets/Art/Lovituri/Lup.asset|Assets/Art/Lovituri/Lup_Atac.png|Assets/Art/Lovituri/Lup_Lovit.png|0.7|0.52|1.15
+
+# Ceilalți luptători (13 decembrie 2026): imagini PROVIZORII, pozele de atac și lovit din Actul 1 (Surse/<Nume>/*_act1.png),
+# până le generăm din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului. Fiecare e pusă pe o pânză
+# cât cea mai înaltă dintre statul în luptă, atac și lovit (golul deasupra), ca un fandat să rămână mai jos decât cineva în
+# picioare; ultimul număr e înălțimea pânzei față de statul în luptă. Făcute cu Tools/img/lovituri_act1.py, de exemplu:
+#   python Tools/img/lovituri_act1.py Surse/Roderick/roderick_idle_act1.png Surse/Roderick/roderick_atac_act1.png \
+#     Surse/Roderick/roderick_lovit_act1.png Assets/Art/Lovituri/Roderick_Atac.png Assets/Art/Lovituri/Roderick_Lovit.png
+lovituri=Assets/Art/Lovituri/Roderick.asset|Assets/Art/Lovituri/Roderick_Atac.png|Assets/Art/Lovituri/Roderick_Lovit.png|0.95|0.62|1.00
+lovituri=Assets/Art/Lovituri/Elian.asset|Assets/Art/Lovituri/Elian_Atac.png|Assets/Art/Lovituri/Elian_Lovit.png|0.95|0.45|1.00
+lovituri=Assets/Art/Lovituri/Bram.asset|Assets/Art/Lovituri/Bram_Atac.png|Assets/Art/Lovituri/Bram_Lovit.png|0.95|0.5|1.02
+lovituri=Assets/Art/Lovituri/Kaia.asset|Assets/Art/Lovituri/Kaia_Atac.png|Assets/Art/Lovituri/Kaia_Lovit.png|0.95|0.45|1.01
+lovituri=Assets/Art/Lovituri/KaiaEmber.asset|Assets/Art/Lovituri/KaiaEmber_Atac.png|Assets/Art/Lovituri/KaiaEmber_Lovit.png|0.8|0.62|1.00
+lovituri=Assets/Art/Lovituri/Finn.asset|Assets/Art/Lovituri/Finn_Atac.png|Assets/Art/Lovituri/Finn_Lovit.png|0.95|0.5|1.01
+lovituri=Assets/Art/Lovituri/Mistret.asset|Assets/Art/Lovituri/Mistret_Atac.png|Assets/Art/Lovituri/Mistret_Lovit.png|0.75|0.55|1.16
+lovituri=Assets/Art/Lovituri/Orc.asset|Assets/Art/Lovituri/Orc_Atac.png|Assets/Art/Lovituri/Orc_Lovit.png|0.95|0.5|1.00
+lovituri=Assets/Art/Lovituri/Zdrobitor.asset|Assets/Art/Lovituri/Zdrobitor_Atac.png|Assets/Art/Lovituri/Zdrobitor_Lovit.png|0.95|0.5|1.00
+lovituri=Assets/Art/Lovituri/Aruncator.asset|Assets/Art/Lovituri/Aruncator_Atac.png|Assets/Art/Lovituri/Aruncator_Lovit.png|0.95|0.45|1.01
+lovituri=Assets/Art/Lovituri/Tobosar.asset|Assets/Art/Lovituri/Tobosar_Atac.png|Assets/Art/Lovituri/Tobosar_Lovit.png|0.95|0.45|1.00

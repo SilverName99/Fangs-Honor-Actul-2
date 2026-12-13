@@ -49,5 +49,14 @@ namespace FangsHonor.Lupta
 
         [Tooltip("Imaginile lui de lovitură (cea obișnuită și cea lovit).")]
         public ImaginiLovitura imagini;
+
+        [Tooltip("El pe câmp: prefab-ul cu statul în luptă (gol = încă nu e gata).")]
+        public GameObject prefab;
+
+        [Tooltip("Cine e, când același personaj are mai multe fișe (de exemplu Kaia pe jos și Kaia pe Ember): în grup intră doar una. Gol = numele.")]
+        public string persoana;
+
+        /// <summary>Who this sheet is: two sheets of the same person never fight in one group.</summary>
+        public string Persoana => string.IsNullOrEmpty(persoana) ? nume : persoana;
     }
 }

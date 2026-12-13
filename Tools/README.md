@@ -52,7 +52,9 @@ Scrie și un `.json` cu pivotul.
 
 `clean_haze.py in.png out.png` șterge aburul alb, aproape transparent, pe care GPT Image îl lasă uneori pe un fundal „transparent” (pixelii aproape transparenți și aproape albi).
 
-`pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>"` pune imaginile interfeței de luptă în `Assets/Art/Interfata`: piese din interfața Actului 1, fețe tăiate din portrete și imaginile generate (`Surse/Interfata/generate`), curățate de abur și tăiate la ce se vede. Taie și golul ramei ceasului într-o mască și scrie unde cad orizontul și raza discului. Ce, de unde și de ce: `Surse/Interfata/README.md`.
+`pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>"` pune imaginile interfeței de luptă în `Assets/Art/Interfata`: piese din interfața Actului 1, fețe tăiate din portrete și imaginile generate (`Surse/Interfata/generate`), curățate de abur și tăiate la ce se vede. Taie și golul ramei ceasului într-o mască și scrie unde cad orizontul și raza discului. Ce, de unde și de ce: `Surse/Interfata/README.md`. Cu `fete` după folder, taie doar fețele (lista `FETE`), iar restul rămâne cum e.
+
+`lovituri_act1.py idle.png atac.png lovit.png Atac.png Lovit.png` face imaginile de lovitură provizorii din pozele de luptă din Actul 1. Le pune pe o pânză cât cea mai înaltă dintre ele și statul în luptă, ca un fandat să rămână mai jos decât cineva în picioare, și scrie cât e pânza față de statul în luptă (ultimul număr din `Surse/lovituri.txt`).
 
 ## fundal/: straturi de fundal care se repetă (Python)
 
@@ -98,7 +100,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
     - Torțele (`torches=`, `torch_hand=`, `ground_torch=`): `Assets/Art/Efecte/Torta.prefab`, cu bățul pictat (`Assets/Art/Efecte/Torta.png`), flacăra din particule, un halou și o lumină 2D care pâlpâie. O torță ținută în mână trece de la o mână la alta odată cu desenul; când desenul n-are mâna liberă (statul în luptă), se ascunde.
     - Un al șaptelea câmp la `layer=` pune stratul pe alt strat de desenare (de exemplu „Fundal”, făcut dacă lipsește), unde nu ajunge lumina torțelor.
     - `Torch`: face din nou prefab-urile torțelor: cea ținută în mână (`Torta.prefab`) și, dacă e imaginea ei, cea înfiptă în pământ, cu grămăjoara (`TortaPamant.prefab`, folosită de `ground_torch=`).
-    - Lupta de test (`battle=`): componenta `AsezareLupta` (`Assets/Scripts/Lupta/`) pune aliații în stânga și inamicii în dreapta, pe 2 linii cu câte 3 locuri, toți în statul de luptă. Câți sunt alege panoul de test (F2, `Assets/Scripts/Test/PanouTest.cs`). Torțele `ground_torch=` stau în spatele personajelor, iar `camera_x=` mută camera.
+    - Lupta de test (`battle=`): componenta `AsezareLupta` (`Assets/Scripts/Lupta/`) pune aliații în stânga și inamicii în dreapta, pe 2 linii cu câte 3 locuri, toți în statul de luptă. Cine luptă alege panoul de test (F2, `Assets/Scripts/Test/PanouTest.cs`, tabul „Luptători”); fără el, luptă luptătorii din `battle=`. Torțele `ground_torch=` stau în spatele personajelor, iar `camera_x=` mută camera.
     - Scena făcută intră în Build Settings, ca panoul de test s-o poată deschide.
 - `LovituraBuilder.cs`
   - `Build`: din `Surse/lovituri.txt`, fișa de lovituri a fiecărui personaj (`ImaginiLovitura`, în `Assets/Art/Lovituri/`): imaginea cu el lovind și cea cu el lovit, importate ca sprite-uri. Află singur la ce margini e tăiată fiecare imagine (pixeli opaci pe margine), ca lupta să țină marginile acelea în afara ecranului. Imaginile vin tăiate la alfa fără margine (`crop_alpha.py --margin 0`).
@@ -106,6 +108,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `LuptatoriBuilder.cs`
   - `Build`: din `Surse/luptatori.txt`, abilitățile (`Abilitate`, în `Assets/Date/Abilitati/`: de unde se folosesc și pe cine lovesc, pe grila de 2×3, daunele, efectul, imaginea din lovitură), fișele luptătorilor (`FisaLuptator`: cifrele, fața, portretul, arma, setul, abilitățile știute și cele 4 active) și obiectele de luptă ale grupului (`ObiecteGrup`).
   - Lupta le ia prin `battle=` (încă patru câmpuri: fișele, tema interfeței și obiectele), iar `InterfataLupta` face interfața de luptă.
+  - O fișă poate avea și prefab-ul luptătorului pe câmp și „persoana”, când același personaj are mai multe fișe (Kaia pe jos și Kaia pe Ember): în grup intră doar una.
+  - `lista=` face lista din care alege panoul de test (`ListaLuptatori`, în `Assets/Resources/`): aliații care pot intra în grup și felurile de inamici. O fișă fără prefab nu apare în panou.
 - `InterfataBuilder.cs`
   - `Build`: din `Surse/interfata.txt`, cum se importă fiecare folder de imagini al interfeței (sprite-uri, mărimea, marginile 9-slice) și tema (`TemaInterfata`, `Assets/Art/Interfata/Tema.asset`): fiecare cheie pune câmpul cu același nume.
   - Ceasul zi/noapte (`CeasZiNoapte`) îl ia din temă; pe drum îl pune `clock=` din `FundalBuilder` (`CeasPeEcran`), în luptă interfața de luptă.

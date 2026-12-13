@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59598ae3cf261f246aa0731a871dcae1, type: 3}
+  m_Name: ListaLuptatori
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ListaLuptatori
+  aliati:
+  - {fileID: 11400000, guid: 587f77bc17d168b4aab2ef8c9c1ac3bb, type: 2}
+  - {fileID: 11400000, guid: 32f222d8994c1a146aa64e861b78d620, type: 2}
+  - {fileID: 11400000, guid: a8e961ef989a50b47820eaa28c2090cb, type: 2}
+  - {fileID: 11400000, guid: 7ff4bc2ecce6027488c42682b4667622, type: 2}
+  - {fileID: 11400000, guid: b30c212bca93d4d4d94eb7f52b1ff03b, type: 2}
+  - {fileID: 11400000, guid: 9c7ce6da9263d644498276386fdd2c8c, type: 2}
+  - {fileID: 11400000, guid: 870194b41d45e384580ec35fe7028ed1, type: 2}
+  inamici:
+  - {fileID: 11400000, guid: 6b25d7556432d9d40a92866a4dd97523, type: 2}
+  - {fileID: 11400000, guid: b7fa4f622ece9a24c89d23a8bd5eb191, type: 2}
+  - {fileID: 11400000, guid: 8012de659730d3645a47d87f2c1bb506, type: 2}
+  - {fileID: 11400000, guid: 5cfac18c5d331694cb97a68deecb2fab, type: 2}
+  - {fileID: 11400000, guid: ae253b434057e714a8ec1a0d2da9098f, type: 2}
+  - {fileID: 11400000, guid: 1e4235a5ccbdb1941a74891915f8513b, type: 2}

@@ -205,6 +205,22 @@ Decis de autor:
   - **Lovitura ca în DD**: cel care lovește și cei loviți vin repede din locurile lor în mijloc (în 0,22 s), crescând; acolo se întâlnesc, pe panoul de jos, cu partea de jos în spatele lui, cu restul luptei estompat; apoi se retrag la locurile lor (în 0,45 s), micșorându-se, iar fundalul se limpezește, și luptătorii apar iar la locul lor. Cel care lovește stă dinspre partea lui, la 36% din lățimea ecranului, primul lovit la 62%, următorii mai departe, din 15 în 15% (**propus de Claude**).
   - **Imaginile din lovitură sunt acum întregi** (autorul: greșise când le ceruse tăiate). Întâi doar 4, ca să le vadă autorul: Vale împungând, Vale lovit, lupul atacând, lupul lovit (Seedream, 6 credite: 166,25 → 160,25). **De făcut, după ce le aprobă**: cu scutul, strigătul, tăietura largă, garda, plus eschiva (la ratare) și „întărit” (cel ajutat, care ar veni și el în mijloc). Până atunci, acelea rămân tăiate, cu marginea estompată.
 
+- **Cerut de autor** (13 decembrie 2026, cât e plecat, cu mână liberă, cel mult 50 de credite): **statul în luptă al celorlalți**, din pozele lor de luptă din Actul 1 (`idle`), pe oase, cu uneltele din `Tools/`: respiră, se mișcă puțin, picioarele stau pe loc. În ordinea: Roderick (fără steag), Elian, Bram, Kaia pe jos și Kaia pe Ember, Finn, mistrețul, orcul normal, Zdrobitorul, Aruncătorul și Toboșarul, apoi Vale refăcut, dacă e nevoie. Aliații privesc spre dreapta, inamicii spre stânga. Mărimea după statura fiecăruia față de Vale, potrivită după cap; **orcii sunt cu 20% mai mari decât oamenii** (decis de autor). În panoul F2: cine e în grup și ce inamici, câți din fiecare.
+  - **Ales de Claude** (autorul n-a văzut încă):
+    - Pozele din Actul 1 sunt mici (~600×880, cu 256 de culori) și se pixelează pe un ecran mare. Fiecare a fost **regenerată cu Seedream 5.5** (2K, fundal transparent, 1,5 credite), cu poza din Actul 1 ca referință și promptul „aceeași imagine, la rezoluție mare”. Iese aproape la pixel aceeași poză, mult mai clară. Toate 12 (cu Vale), 18 credite (160,25 → 142,25). Desenul din care se fac oasele are 1600 px înălțime, cam de două ori cât cel de acum al lui Vale. Prompturile sunt în README-ul fiecăruia (`Surse/<Nume>`).
+    - Contururile și oasele le-a trasat Claude; autorul le poate muta în editorul de contururi.
+    - **Mărimea, după cap**: fața (de la ochi la bărbie) cât a lui Vale în luptă, 0,42 unități; la orci, cu 20% mai mare. Restul vine din desen: Bram e mai scund și mai lat, Finn stă ghemuit.
+    - **Imaginile de lovitură, provizorii**: pozele de atac și lovit din Actul 1, fără credite. Sunt puse pe o pânză cât cea mai înaltă dintre ele și statul în luptă, ca un fandat să rămână mai jos decât cineva în picioare. Se generează din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului.
+    - **Fețele** din interfață sunt tăiate din portretele „normal” din Actul 1. Kaia și Kaia & Ember au aceeași față, iar mistrețul o are din poza lui de luptă, ca lupul.
+    - **De hotărât: cifrele și abilitățile lor.** Acum fiecare are o singură lovitură de bază, din orice loc, cu cifre propuse de Claude după cum arată fiecare (`Surse/luptatori.txt`).
+    - Kaia pe jos și Kaia pe Ember sunt aceeași persoană, deci în grup intră doar una. Kaia & Ember stă pe un singur loc și se suprapune puțin cu vecinii; **de hotărât** dacă ia două locuri, ca monștrii mari din DD.
+  - **Panoul F2**: un tab nou, „Luptători”.
+    - Grupul: clic pe nume, iar personajul intră sau iese. Sunt cel mult 6, iar ordinea în care îi alegi e ordinea locurilor, din față.
+    - Inamicii: câți din fiecare fel, cel mult 6 în total. Primele feluri stau în față: lupii, mistreții, orcii, Zdrobitorii, Aruncătorii, Toboșarii.
+    - Tabul „Luptă” arată pe scurt cine luptă.
+    - Lista vine din `Surse/luptatori.txt` (`lista=`). Un personaj apare în panou abia când e gata.
+  - **Făcut**: Roderick.
+
 ## Echipamentul care se vede
 
 - **Cerut de autor**: obiectele pe care le are personajul să se vadă pe el, fără să generăm imagini pentru fiecare combinație.

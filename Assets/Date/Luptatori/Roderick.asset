@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: Roderick
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: Roderick
+  descriere: Roderick Lightfinder, cu sabia, fost soldat.
+  fata: {fileID: 21300000, guid: 491c34784eda3bc44b4448d7b8dd24a4, type: 3}
+  portret: {fileID: 21300000, guid: 642e840650f43d1488e2447bb7e896c4, type: 3}
+  arma: {fileID: 21300000, guid: dba2e8745ae189c419eb5c65acf9a8bb, type: 3}
+  set: {fileID: 0}
+  numeSet: "F\u0103r\u0103 set"
+  viata: 36
+  armura: 5
+  viteza: 4
+  precizie: 85
+  eschiva: 8
+  dauneMin: 5
+  dauneMax: 10
+  critic: 6
+  abilitati:
+  - {fileID: 11400000, guid: 291df1d412fbcec4ab6c85a2fcc0de4d, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: 291df1d412fbcec4ab6c85a2fcc0de4d, type: 2}
+  active:
+  - {fileID: 11400000, guid: 291df1d412fbcec4ab6c85a2fcc0de4d, type: 2}
+  imagini: {fileID: 11400000, guid: 44a672720e88a9d47bdeb78b1eb62671, type: 2}
+  prefab: {fileID: 305186854681270126, guid: 1b5bcf6c45a80324b82685d19032f416, type: 3}
+  persoana: 

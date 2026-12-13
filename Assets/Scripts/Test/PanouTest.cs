@@ -12,12 +12,14 @@ using UnityEngine.SceneManagement;
 namespace FangsHonor.Test
 {
     /// <summary>
-    /// The test panel, as in Act 1: F2 shows or hides it in every scene. A dark, plain panel over the game, with tabs
-    /// (for now "Luptă"), which can sit on the left or the right of the screen. The fight tab starts a test fight on the
-    /// forest background: how many allies (Vale, 1-6) and wolves (1-6), placed on 2 lines of 3 places, the time of day
-    /// and the weather (both also change the scene that is open, at once: the road or the fight). In the fight, it shows
-    /// a strike (Vale strikes the front wolf, or the wolf strikes Vale); Space and L do the same. F switches full screen
-    /// (in the Editor: the Game view fills the Editor window).
+    /// The test panel, as in Act 1: F2 shows or hides it in every scene. A dark, plain panel over the game, with tabs,
+    /// which can sit on the left or the right of the screen. The fight tab starts a test fight on the forest background:
+    /// the places taken on 2 lines of 3, the time of day and the weather (both also change the scene that is open, at
+    /// once: the road or the fight). The fighters tab picks who fights: the group (1-6 of the allies who are ready, each
+    /// once; the order picked is the order of the places, from the front) and how many enemies of each kind (1-6 in all),
+    /// from <see cref="ListaLuptatori"/>. In the fight, it shows a strike (the front ally strikes the front enemy, or the
+    /// other way round); Space and L do the same. F switches full screen (in the Editor: the Game view fills the Editor
+    /// window).
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
     public partial class PanouTest : MonoBehaviour
@@ -38,11 +40,16 @@ namespace FangsHonor.Test
 
         static PanouTest s_Panou;
 
-        int m_Aliati = 4, m_Lupi = 4, m_Moment = 1, m_Vreme;
+        int m_Moment = 1, m_Vreme;
         bool m_Dreapta;
         GameObject m_Canvas;
         RectTransform m_Panou;
-        TextMeshProUGUI m_TextAliati, m_TextLupi, m_TextMuta;
+        TextMeshProUGUI m_TextMuta, m_Rezumat;
+        ListaLuptatori m_Lista;
+        readonly List<FisaLuptator> m_Grup = new List<FisaLuptator>();
+        readonly Dictionary<FisaLuptator, int> m_Cati = new Dictionary<FisaLuptator, int>();
+        readonly List<(FisaLuptator fisa, TextMeshProUGUI text)> m_ButoaneGrup = new List<(FisaLuptator, TextMeshProUGUI)>();
+        readonly List<(FisaLuptator fisa, TextMeshProUGUI text)> m_TexteInamici = new List<(FisaLuptator, TextMeshProUGUI)>();
         readonly UnityEngine.UI.Image[] m_LocuriAliati = new UnityEngine.UI.Image[AsezareLupta.Locuri];
         readonly UnityEngine.UI.Image[] m_LocuriLupi = new UnityEngine.UI.Image[AsezareLupta.Locuri];
         readonly List<UnityEngine.UI.Image> m_ButoaneMoment = new List<UnityEngine.UI.Image>();
@@ -61,6 +68,15 @@ namespace FangsHonor.Test
 
         void Awake()
         {
+            // who fights at first: up to 4 of the allies who are ready, and 4 of the first kind of enemy
+            m_Lista = ListaLuptatori.Incarca();
+            if (m_Lista != null)
+            {
+                foreach (var f in m_Lista.aliati)
+                    if (f != null && f.prefab != null && m_Grup.Count < 4 && !m_Grup.Exists(g => g.Persoana == f.Persoana)) m_Grup.Add(f);
+                foreach (var f in m_Lista.inamici)
+                    if (f != null && f.prefab != null) m_Cati[f] = m_Cati.Count == 0 ? 4 : 0;
+            }
             Construieste();
             m_Canvas.SetActive(false);
         }
@@ -121,7 +137,36 @@ namespace FangsHonor.Test
 
         // ---- what the panel does
 
-        void Schimba(ref int n, int cu) => n = Mathf.Clamp(n + cu, 1, AsezareLupta.Locuri);
+        int TotiInamicii()
+        {
+            int n = 0;
+            foreach (var kv in m_Cati) n += kv.Value;
+            return n;
+        }
+
+        /// <summary>An ally joins the group at the next place, or leaves it; another sheet of the same person leaves.</summary>
+        void ComutaAliat(FisaLuptator f)
+        {
+            if (m_Grup.Remove(f))
+            {
+                if (m_Grup.Count == 0) m_Grup.Add(f);   // at least one
+            }
+            else
+            {
+                m_Grup.RemoveAll(g => g.Persoana == f.Persoana);
+                if (m_Grup.Count < AsezareLupta.Locuri) m_Grup.Add(f);
+            }
+            Reimprospateaza();
+        }
+
+        void SchimbaInamic(FisaLuptator f, int cu)
+        {
+            int total = TotiInamicii();
+            if (cu > 0 && total >= AsezareLupta.Locuri || cu < 0 && (m_Cati[f] == 0 || total <= 1))
+                return;
+            m_Cati[f] += cu;
+            Reimprospateaza();
+        }
 
         void Moment(int i)
         {
@@ -141,7 +186,15 @@ namespace FangsHonor.Test
 
         void PornesteLupta()
         {
-            AsezareLupta.Cerut = (m_Aliati, m_Lupi);
+            if (m_Lista != null && m_Grup.Count > 0 && TotiInamicii() > 0)
+            {
+                var inamici = new List<FisaLuptator>();
+                foreach (var f in m_Lista.inamici)   // in the list's order: the first kinds take the front places
+                    if (m_Cati.TryGetValue(f, out int n))
+                        for (int i = 0; i < n; i++) inamici.Add(f);
+                AsezareLupta.Cerut = (new List<FisaLuptator>(m_Grup), inamici);
+            }
+            else AsezareLupta.Cerut = null;   // the scene's own fighters
             MomentulZilei.Cerut = m_Moment;
             MomentulZilei.CerutaVreme = m_Vreme;
             SceneManager.LoadScene(ScenaLupta);
@@ -165,14 +218,34 @@ namespace FangsHonor.Test
 
         void Reimprospateaza()
         {
-            m_TextAliati.text = m_Aliati.ToString();
-            m_TextLupi.text = m_Lupi.ToString();
+            int na = m_Lista != null ? m_Grup.Count : 4, ni = m_Lista != null ? TotiInamicii() : 4;
             for (int i = 0; i < AsezareLupta.Locuri; i++)
             {
                 var (linie, coloana) = AsezareLupta.Loc(i);
                 int rand = linie == 1 ? 0 : 1;                        // the high line is drawn on top
-                m_LocuriAliati[rand * 3 + (2 - coloana)].color = i < m_Aliati ? k_LocAliat : k_LocGol;   // allies: back on the left
-                m_LocuriLupi[rand * 3 + coloana].color = i < m_Lupi ? k_LocLup : k_LocGol;               // wolves: front on the left
+                m_LocuriAliati[rand * 3 + (2 - coloana)].color = i < na ? k_LocAliat : k_LocGol;   // allies: back on the left
+                m_LocuriLupi[rand * 3 + coloana].color = i < ni ? k_LocLup : k_LocGol;             // enemies: front on the left
+            }
+            foreach (var (f, t) in m_ButoaneGrup)
+            {
+                int i = m_Grup.IndexOf(f);
+                t.text = i >= 0 ? $"{i + 1}. {f.nume}" : f.nume;
+                t.transform.parent.GetComponent<UnityEngine.UI.Image>().color = i >= 0 ? k_Ales : k_Buton;
+            }
+            foreach (var (f, t) in m_TexteInamici)
+                t.text = m_Cati[f].ToString();
+            if (m_Rezumat != null)
+            {
+                if (m_Lista == null) m_Rezumat.text = "Lipsește lista luptătorilor: luptă Vale cu lupii.";
+                else
+                {
+                    var grup = new List<string>();
+                    foreach (var f in m_Grup) grup.Add(f.nume);
+                    var inamici = new List<string>();
+                    foreach (var f in m_Lista.inamici)
+                        if (m_Cati.TryGetValue(f, out int n) && n > 0) inamici.Add($"{n} × {f.nume}");
+                    m_Rezumat.text = $"Grupul: {string.Join(", ", grup)}\nInamicii: {string.Join(", ", inamici)}\n(se aleg în tabul „Luptători”)";
+                }
             }
             for (int i = 0; i < m_ButoaneMoment.Count; i++)
                 m_ButoaneMoment[i].color = i == m_Moment ? k_Ales : k_Buton;
@@ -224,6 +297,7 @@ namespace FangsHonor.Test
             var corpLe = corp.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             corpLe.flexibleHeight = 1f;
             AdaugaTab(taburi, corp, "Luptă", ConstruiesteLupta);
+            AdaugaTab(taburi, corp, "Luptători", ConstruiesteLuptatori);
             Tab(0);
 
             Aseaza();
@@ -252,14 +326,13 @@ namespace FangsHonor.Test
         {
             Text(c, "Lupta de test, pe fundalul pădurii.", 20f, k_TextStins, TextAlignmentOptions.Left, false);
 
-            m_TextAliati = Numar(c, "Aliați (Vale)", () => { Schimba(ref m_Aliati, -1); Reimprospateaza(); }, () => { Schimba(ref m_Aliati, 1); Reimprospateaza(); });
-            m_TextLupi = Numar(c, "Lupi", () => { Schimba(ref m_Lupi, -1); Reimprospateaza(); }, () => { Schimba(ref m_Lupi, 1); Reimprospateaza(); });
+            m_Rezumat = Text(c, "", 18f, k_Text, TextAlignmentOptions.Left, false);
 
             // the two sides' places: 2 lines (high, low) of 3 places
             Text(c, "Locurile: 2 linii, câte 3 locuri", 22f, k_Text, TextAlignmentOptions.Left, false);
             var grile = Rand(c, 118f, 24f, Color.clear);
             Grila(grile, "aliați", m_LocuriAliati, "spate · mijloc · față");
-            Grila(grile, "lupi", m_LocuriLupi, "față · mijloc · spate");
+            Grila(grile, "inamici", m_LocuriLupi, "față · mijloc · spate");
 
             Text(c, "Momentul zilei", 22f, k_Text, TextAlignmentOptions.Left, false);
             var momente = Rand(c, 40f, 6f, Color.clear);
@@ -283,17 +356,56 @@ namespace FangsHonor.Test
 
             Text(c, "Lovitura (în luptă)", 22f, k_Text, TextAlignmentOptions.Left, false);
             var lovituri = Rand(c, 40f, 6f, Color.clear);
-            Buton(lovituri, "Vale lovește", () => Loveste(true), 194f, 40f).fontSize = 18f;
-            Buton(lovituri, "Lupul atacă", () => Loveste(false), 194f, 40f).fontSize = 18f;
+            Buton(lovituri, "Aliatul lovește", () => Loveste(true), 194f, 40f).fontSize = 18f;
+            Buton(lovituri, "Inamicul atacă", () => Loveste(false), 194f, 40f).fontSize = 18f;
 
+            ButonPorneste(c);
+
+            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nF2: panoul · F: ecran complet · 1–4: momentul zilei · V: vremea\nÎn luptă: Space: primul aliat lovește · L: primul inamic atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);
+        }
+
+        void ButonPorneste(RectTransform c)
+        {
             var spatiu = Nou("Spatiu", c).gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             spatiu.minHeight = 8f;
             var porneste = Rand(c, 56f, 0f, Color.clear);
             var t = Buton(porneste, "Pornește lupta", PornesteLupta, 400f, 56f);
             t.fontSize = 26f;
             t.transform.parent.GetComponent<UnityEngine.UI.Image>().color = k_Ales;
+        }
 
-            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nF2: panoul · F: ecran complet · 1–4: momentul zilei · V: vremea\nÎn luptă: Space: Vale lovește · L: lupul atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);
+        void ConstruiesteLuptatori(RectTransform c)
+        {
+            if (m_Lista == null)
+            {
+                Text(c, "Lipsește lista luptătorilor (Resources/ListaLuptatori, din Tools/unity/LuptatoriBuilder.cs).", 20f, k_TextStins, TextAlignmentOptions.Left, false);
+                return;
+            }
+            Text(c, "Grupul", 22f, k_Text, TextAlignmentOptions.Left, false);
+            Text(c, "Cel mult 6. Clic: intră sau iese; ordinea alegerii e ordinea locurilor, din față.", 17f, k_TextStins, TextAlignmentOptions.Left, false);
+            var gata = m_Lista.aliati.FindAll(f => f != null && f.prefab != null);
+            var grila = Nou("Grupul", c);
+            var grid = grila.gameObject.AddComponent<UnityEngine.UI.GridLayoutGroup>();
+            grid.cellSize = new Vector2(194f, 40f);
+            grid.spacing = new Vector2(12f, 8f);
+            grid.constraint = UnityEngine.UI.GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 2;
+            var gle = grila.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            gle.preferredHeight = gle.minHeight = (gata.Count + 1) / 2 * 48f;
+            foreach (var f in gata)
+            {
+                var t = Buton(grila, f.nume, () => ComutaAliat(f), 194f, 40f);
+                t.fontSize = 19f;
+                m_ButoaneGrup.Add((f, t));
+            }
+
+            Text(c, "Inamicii", 22f, k_Text, TextAlignmentOptions.Left, false);
+            Text(c, "Cel mult 6 în total; primele feluri stau în față.", 17f, k_TextStins, TextAlignmentOptions.Left, false);
+            foreach (var f in m_Lista.inamici)
+                if (f != null && f.prefab != null)
+                    m_TexteInamici.Add((f, Numar(c, f.nume, () => SchimbaInamic(f, -1), () => SchimbaInamic(f, 1))));
+
+            ButonPorneste(c);
         }
 
         TextMeshProUGUI Numar(RectTransform c, string eticheta, UnityEngine.Events.UnityAction minus, UnityEngine.Events.UnityAction plus)

@@ -421,8 +421,8 @@ namespace FangsHonor.Lupta
             if (aliati && inamici) return;
             m_Gata = true;
             ui.CelLaRand(null, false);
-            if (aliati) ui.Mesaj("Victorie", $"Lupii au fost învinși în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Încă o luptă", Reia);
-            else ui.Mesaj("Înfrângere", "Grupul a căzut. Lupii au rămas stăpâni pe drum.", "Încearcă din nou", Reia);
+            if (aliati) ui.Mesaj("Victorie", $"Inamicii au fost învinși în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Încă o luptă", Reia);
+            else ui.Mesaj("Înfrângere", "Grupul a căzut. Inamicii au rămas stăpâni pe drum.", "Încearcă din nou", Reia);
         }
 
         static void Reia() => SceneManager.LoadScene(SceneManager.GetActiveScene().name);

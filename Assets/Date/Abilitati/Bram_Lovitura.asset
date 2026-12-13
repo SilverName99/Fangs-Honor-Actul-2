@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Bram_Lovitura
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: Lovitura cu toporul
+  descriere: "Love\u0219te cu toporul un inamic din fa\u021B\u0103 sau de la mijloc."
+  iconita: {fileID: 21300000, guid: c91ac3bf3e68a23488309be88e18a164, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: 37d9119d2365c6240acb0a40a781f7a4, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+  dinLocuri: 010101010101y
+  peLocuri: 010101010000y
+  peAliati: 0
+  peSine: 0
+  toateDeodata: 0
+  daune: 1
+  precizie: 0
+  critic: 0
+  efect: 0
+  efectRunde: 0
+  efectTarie: 0
+  dacaLovit: 1
+  urma: 0
+  varf: {x: 0.99, y: 0.36}
+  maner: 0.52
+  seInvata: 
+  deHotarat: 1

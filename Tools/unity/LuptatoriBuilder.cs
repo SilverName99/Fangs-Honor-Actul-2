@@ -13,7 +13,10 @@
 //       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
 //            <precision>|<dodge>|<damage min>|<damage max>|<critical>|<strike images asset>|<description>
+//            [|<prefab on the field or ->[|<person, when one character has several sheets>]]
 //   abilitati=<fighter asset>|<ability asset>,<ability asset>,...   all, in the book's order (also: stiute=, active=)
+//   lista=<asset under Resources>   the list the test panel (F2) picks from, with:
+//   aliati=<fighter asset>,...   inamici=<fighter asset>,...   (in the panel's order; a sheet without a prefab stays out)
 //   obiecte=<asset>
 //   obiect=<name>|<icon png>|<count>|<effect: Vindecare, Pansament, Vigoare>|<strength>|<description>
 using System;
@@ -99,6 +102,10 @@ public static class LuptatoriBuilder
             s.critic = int.Parse(f[14], CI);
             s.imagini = AssetDatabase.LoadAssetAtPath<ImaginiLovitura>(f[15]) ?? throw new Exception("no strike images " + f[15] + " (LovituraBuilder)");
             s.descriere = f[16];
+            s.prefab = f.Length > 17 && f[17].Length > 0 && f[17] != "-"
+                ? AssetDatabase.LoadAssetAtPath<GameObject>(f[17]) ?? throw new Exception("no prefab " + f[17])
+                : null;
+            s.persoana = f.Length > 18 ? f[18] : "";
             foreach (var (key, list) in new[] { ("abilitati=", s.abilitati), ("stiute=", s.stiute), ("active=", s.active) })
             {
                 var al = lines.FirstOrDefault(x => x.StartsWith(key) && F(x)[0] == f[0]);
@@ -110,6 +117,22 @@ public static class LuptatoriBuilder
             if (s.active.Count > 4) throw new Exception(s.nume + ": more than 4 active abilities");
             EditorUtility.SetDirty(s);
             log.Append($"{s.nume}: {s.abilitati.Count} abilities, {s.stiute.Count} known, {s.active.Count} active; ");
+        }
+
+        var ll = lines.FirstOrDefault(l => l.StartsWith("lista="));
+        if (ll != null)
+        {
+            var lista = Load<ListaLuptatori>(F(ll)[0]);
+            foreach (var (key, list) in new[] { ("aliati=", lista.aliati), ("inamici=", lista.inamici) })
+            {
+                list.Clear();
+                var al = lines.FirstOrDefault(x => x.StartsWith(key));
+                if (al == null) continue;
+                foreach (var path in al.Substring(key.Length).Split(',').Select(x => x.Trim()).Where(x => x.Length > 0))
+                    list.Add(AssetDatabase.LoadAssetAtPath<FisaLuptator>(path) ?? throw new Exception("no fighter " + path));
+            }
+            EditorUtility.SetDirty(lista);
+            log.Append($"list: {lista.aliati.Count(x => x.prefab != null)}/{lista.aliati.Count} allies and {lista.inamici.Count(x => x.prefab != null)}/{lista.inamici.Count} enemies ready; ");
         }
 
         var ol = lines.FirstOrDefault(l => l.StartsWith("obiecte="));

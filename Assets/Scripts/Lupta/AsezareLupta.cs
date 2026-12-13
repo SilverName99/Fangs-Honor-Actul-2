@@ -9,15 +9,17 @@ namespace FangsHonor.Lupta
     /// on the road, drawn behind, each place right above one of the lower line) with 3 places each: front (towards the
     /// middle), middle and back. Places fill from the
     /// front: front low, front high, middle low, middle high, back low, back high. Everyone stands in the fighting stance,
-    /// each starting their loop at another point. The counts come from the test panel (<see cref="Cerut"/>) or, without
-    /// it, from <see cref="aliati"/> and <see cref="inamici"/>. Each one gets an <see cref="InLupta"/> with their side,
-    /// place and strike images (for <see cref="Lovitura"/>).
+    /// each starting their loop at another point. Who fights comes from the test panel (<see cref="Cerut"/>: one sheet
+    /// per place, each with its prefab and strike images) or, without it, <see cref="aliati"/> copies of
+    /// <see cref="aliat"/> and <see cref="inamici"/> of <see cref="inamic"/>. Each one gets an <see cref="InLupta"/> with
+    /// their side, place and strike images (for <see cref="Lovitura"/>).
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
     public partial class AsezareLupta : MonoBehaviour
     {
-        /// <summary>What the test panel asked for, for the next fight scene: allies, enemies (1-6 each).</summary>
-        public static (int aliati, int inamici)? Cerut;
+        /// <summary>What the test panel asked for, for the next fight scene: the allies' and the enemies' sheets, one per
+        /// place, in the order the places fill (1-6 each).</summary>
+        public static (List<FisaLuptator> aliati, List<FisaLuptator> inamici)? Cerut;
 
         public const int Locuri = 6;
 
@@ -59,11 +61,24 @@ namespace FangsHonor.Lupta
 
         void Start()
         {
-            int na = Mathf.Clamp(Cerut?.aliati ?? aliati, 0, Locuri), ni = Mathf.Clamp(Cerut?.inamici ?? inamici, 0, Locuri);
-            var tabara = new GameObject("Aliati").transform;
-            for (int i = 0; i < na; i++) Adauga(aliatiPusi, Pune(aliat, locuriAliati[i], i, tabara, $"Aliat {i + 1}"), true, i, imaginiAliat, fisaAliat);
-            tabara = new GameObject("Inamici").transform;
-            for (int i = 0; i < ni; i++) Adauga(inamiciPusi, Pune(inamic, locuriInamici[i], i, tabara, $"Inamic {i + 1}"), false, i, imaginiInamic, fisaInamic);
+            PuneTabara(true, Cerut?.aliati, aliati, aliat, imaginiAliat, fisaAliat);
+            PuneTabara(false, Cerut?.inamici, inamici, inamic, imaginiInamic, fisaInamic);
+        }
+
+        /// <summary>One side: the sheets asked for (each with its own prefab and images), or <paramref name="cati"/>
+        /// copies of the scene's own fighter.</summary>
+        void PuneTabara(bool esteAliat, List<FisaLuptator> cerute, int cati, GameObject prefab, ImaginiLovitura imagini, FisaLuptator fisa)
+        {
+            var tabara = new GameObject(esteAliat ? "Aliati" : "Inamici").transform;
+            int n = cerute != null ? Mathf.Min(cerute.Count, Locuri) : Mathf.Clamp(cati, 0, Locuri);
+            for (int i = 0; i < n; i++)
+            {
+                var f = cerute != null && cerute[i] != null ? cerute[i] : fisa;
+                var p = cerute != null && f != null && f.prefab != null ? f.prefab : prefab;
+                var im = cerute != null && f != null && f.imagini != null ? f.imagini : imagini;
+                string nume = (f != null ? f.nume : esteAliat ? "Aliat" : "Inamic") + " " + (i + 1);
+                Adauga(esteAliat ? aliatiPusi : inamiciPusi, Pune(p, Locul(esteAliat, i), i, tabara, nume), esteAliat, i, im, f);
+            }
         }
 
         static void Adauga(List<InLupta> lista, GameObject go, bool esteAliat, int loc, ImaginiLovitura imagini, FisaLuptator fisa)

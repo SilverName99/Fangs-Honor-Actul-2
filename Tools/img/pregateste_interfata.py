@@ -4,7 +4,8 @@ with their faint haze cleared and cut to their visible part. It also makes the c
 clock frame, as a white mask the size of the frame, and prints where the disc's centre and edge fall in it.
 
 Usage (from the project folder):
-  python Tools/img/pregateste_interfata.py "<folder Fangs&Honor Visual Novel>"
+  python Tools/img/pregateste_interfata.py "<folder Fangs&Honor Visual Novel>" [fete]
+With "fete", only the faces (FETE) are cut again; the other images stay as they are.
 """
 import os
 import sys
@@ -59,6 +60,23 @@ FETE = [
     ('Vale Lightfinder/Vale Lightfinder normal.png', (175, 130, 505, 460), 'Fete/Vale.png'),
     ('Vale Lightfinder/Vale Lightfinder normal.png', (30, 10, 690, 670), 'Fete/Vale_Portret.png'),
     ('Lup/Lup idle.png', (8, 128, 248, 368), 'Fete/Lup.png'),
+    # the other fighters (13 December 2026): the face from the portrait ("normal"), the allies also the portrait for the
+    # bottom panel; Kaia & Ember use Kaia's face, the boar's face comes from his fighting picture, as the wolf's
+    ('Roderick Lightfinder/Roderick Lightfinder normal.png', (140, 40, 460, 360), 'Fete/Roderick.png'),
+    ('Roderick Lightfinder/Roderick Lightfinder normal.png', (0, 0, 647, 647), 'Fete/Roderick_Portret.png'),
+    ('Fratele Elian/Fratele Elian normal.png', (170, 60, 490, 380), 'Fete/Elian.png'),
+    ('Fratele Elian/Fratele Elian normal.png', (0, 0, 673, 673), 'Fete/Elian_Portret.png'),
+    ('Bram Emberforge/Bram Emberforge normal.png', (290, 20, 650, 380), 'Fete/Bram.png'),
+    ('Bram Emberforge/Bram Emberforge normal.png', (20, 0, 809, 789), 'Fete/Bram_Portret.png'),
+    ('Kaia & Ember/Kaia normala.png', (170, 85, 490, 405), 'Fete/Kaia.png'),
+    ('Kaia & Ember/Kaia normala.png', (0, 0, 696, 696), 'Fete/Kaia_Portret.png'),
+    ('Finn/Hot normal.png', (130, 90, 470, 430), 'Fete/Finn.png'),
+    ('Finn/Hot normal.png', (0, 0, 683, 683), 'Fete/Finn_Portret.png'),
+    ('Mistret/Mistres idle.png', (20, 250, 280, 510), 'Fete/Mistret.png'),
+    ('Orc normal/Orc normal normal.png', (195, 0, 525, 330), 'Fete/Orc.png'),
+    ('Orc zdrobitor/orc_zdrobitor_normal.png', (60, 30, 320, 290), 'Fete/Zdrobitor.png'),
+    ('Orc aruncator/orc_aruncator_normal.png', (35, 65, 285, 315), 'Fete/Aruncator.png'),
+    ('Orcul la toba/orc_toba_normal.png', (90, 15, 490, 415), 'Fete/Tobosar.png'),
 ]
 
 # generated images: (file in Surse/Interfata/generate, path under Assets/Art/Interfata)
@@ -230,12 +248,16 @@ def main():
     vn = sys.argv[1]
     ui = os.path.join(vn, 'Actul 1', 'Interfata')
     pers = os.path.join(vn, 'Actul 1', 'Personaje')
-    print('Act 1 pieces:')
-    for src, dst in ACT1:
-        salveaza(Image.open(os.path.join(ui, src)).convert('RGBA'), dst)
+    doar_fete = len(sys.argv) > 2 and sys.argv[2] == 'fete'
+    if not doar_fete:
+        print('Act 1 pieces:')
+        for src, dst in ACT1:
+            salveaza(Image.open(os.path.join(ui, src)).convert('RGBA'), dst)
     print('faces:')
     for src, box, dst in FETE:
         salveaza(Image.open(os.path.join(pers, src)).convert('RGBA').crop(box), dst)
+    if doar_fete:
+        return
     print('generated:')
     pan = os.path.join(GEN, 'm_panou.png')
     if os.path.exists(pan):

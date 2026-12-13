@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: Mistret
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: "Mistre\u021B"
+  descriere: "Un mistre\u021B s\u0103lbatic: se n\u0103puste\u0219te cu col\u021Bii asupra celor din fa\u021B\u0103."
+  fata: {fileID: 21300000, guid: 6e7c2da4ebd7c1448b18fd3b6aabeeb0, type: 3}
+  portret: {fileID: 21300000, guid: 6e7c2da4ebd7c1448b18fd3b6aabeeb0, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: '-'
+  viata: 24
+  armura: 3
+  viteza: 4
+  precizie: 80
+  eschiva: 5
+  dauneMin: 4
+  dauneMax: 8
+  critic: 5
+  abilitati:
+  - {fileID: 11400000, guid: 9bc94c3376654ad4c8d9afd71355e7d1, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: 9bc94c3376654ad4c8d9afd71355e7d1, type: 2}
+  active:
+  - {fileID: 11400000, guid: 9bc94c3376654ad4c8d9afd71355e7d1, type: 2}
+  imagini: {fileID: 11400000, guid: b077ebbd30566034a88d04b16026629b, type: 2}
+  prefab: {fileID: 0}
+  persoana: 
