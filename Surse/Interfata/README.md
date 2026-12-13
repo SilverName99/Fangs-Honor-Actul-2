@@ -150,8 +150,10 @@ Fără „Apărare”, la toți, iar în locul ei un buton „Așteaptă”, car
 **Decorurile**, din lumea noastră, gravate în auriu pe ardezia panoului ca un basorelief, discrete (alese de Claude, cu mână liberă de la autor):
 - **turnul magilor de pe Zidul II**, între panoul celui la rând și acțiuni;
 - **un Stâlp al Jurământului de pe Zidul III**, între acțiuni și obiecte;
-- **Biblioteca Sol**, mică, schițată (domul cu rombul), în stânga, sub steag;
+- **Biblioteca Sol**, schițată (domul cu rombul), în stânga;
 - **un ochi de dragon**, în dreapta, cu pupila care strălucește puțin (`Palpaie`, o lumină caldă care respiră încet).
+
+Biblioteca și ochiul sunt **mari, fără chenar** (cerut de autor): fiecare stă în mijlocul pătratului gol de la capătul panoului, între rama de piatră și prima (sau ultima) parte, cât îl lasă pătratul, atingându-i marginile. Pătratul e mai lat pe un ecran mai lat, așa că `CapatPanou` le măsoară din nou când se schimbă lățimea. Ca să le fac loc, panoul celui la rând s-a strâns de la 680 la 570, cu barele mai scurte, iar golurile dintre părți au 50 px. Steagul atârnă peste colțul de sus al bibliotecii.
 
 Referințele autorului nu erau în `Actul 2/Referinte/` (folderul nu există). Am folosit pozele din `Codexul Aldariei/Harta si locatii Aldenor/Altaris/` (`Turnul magiilor zidul II.png`, `Cele 7 turnuri de protectie de pe zidul III.png`, `Libraria.png`) și ochiul trimis de autor în conversație. Toate sunt copiate în `referinte/` (doar pe PC), iar originalele n-au fost atinse.
 
@@ -160,11 +162,11 @@ S-au făcut cu **GPT Image 2.6** (high, fundal transparent), câte o imagine din
 | Fișier | Promptul, pe scurt |
 |---|---|
 | `decor_turnul_magilor.png` (9:16) | *the mage tower from the reference image … rendered only as polished gold line engraving with a little soft gold relief shading, like a gold-inlaid bas-relief carved into dark slate; straight front view* |
-| `decor_stalpul_juramantului.png` (9:16) | *one single Oath Pillar from the reference image … gold line engraving …; front view of the one pillar, no wall* |
+| `decor_stalpul_juramantului.png` (9:16) | refăcut cu un zidișor cu creneluri la bază, ca la turn, pentru continuitate (cerut de autor): *the same pillar of image 1, unchanged, but standing on a short crenellated wall at its foot, exactly like the low wall at the base of the tower in image 2*, cu stâlpul și turnul ca referințe; 2 variante (aleasă `variante/stalp_zid_a.png`; cel fără zid e `variante/stalp_fara_zid.png`) |
 | `decor_biblioteca_sol.png` (3:2) | *a minimal sketch of the library: the outline of its great ribbed dome with the diamond-shaped finial, the columns and arched windows, the steps, a few fine polished gold engraved lines* |
 | `decor_ochi_dragon.png` (3:2) | *the dragon's eye as a gold engraving, a vertical slit pupil, iris lines, brow plates and scales …; no flowers, no petals* |
 
-`python Tools/img/pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>" decor` le curăță de abur, le taie și le aduce la 512 px (în `Decor/`). Pe panou stau la 40% tărie, cu o margine întunecată dedesubt, ca tăiate în piatră. Turnul și stâlpul stau în golurile dintre cele trei părți, lărgite pentru ele la 65 px; zidul cu creneluri de la baza turnului intră sub ramele părților.
+`python Tools/img/pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>" decor` le curăță de abur, le taie și le aduce la 512 px (în `Decor/`). Pe panou stau la 40% tărie, cu o margine întunecată dedesubt, ca tăiate în piatră. Turnul și stâlpul stau în golurile dintre cele trei părți, la aceeași înălțime, ca zidurile lor să fie la un nivel; zidul cu creneluri de la bază intră sub ramele părților, deci pare același zid care trece pe sub panou.
 
 **Obiectele:** un singur raft, chiar partea a treia cu rama ei. Are două rânduri de câte patru căsuțe, cât cele ale abilităților (98 px) și la aceeași distanță (10 px), în aceeași ramă aurie. Obiectul ocupă cam ¾ din căsuță, iar numărul stă într-o bulină mică în colț, închisă la culoare, cu margine aurie. Căsuțele goale sunt adâncite: mai întunecate, cu umbră pe margini, mai ales sus, și cu rama mai stinsă. Bulina și adâncitura sunt desenate în cod.
 
@@ -172,4 +174,4 @@ S-au făcut cu **GPT Image 2.6** (high, fundal transparent), câte o imagine din
 
 **Steagul:** a rămas unul singur, în stânga (cerut de autor). E același steag, cu același romb și același chenar, dar așezat altfel: pus peste marginea de sus a panoului, cu un fald, curge în falduri și are vârful puțin într-o parte. GPT Image 2.6, cu steagul vechi ca referință: 2 variante, plus 2 dintr-o primă încercare cu emblema schimbată, pe care autorul n-a vrut-o. Toate sunt în `generate/variante/`; aleasă e `steag_drapat.png`, iar cel vechi e `m_steag.png`.
 
-**Credite:** 5 pe decoruri și 5 pe steaguri, în total **10**, cât a dat autorul (75,25 → 65,25).
+**Credite:** 5 pe decoruri și 5 pe steaguri, în total **10**, cât a dat autorul (75,25 → 65,25); apoi 2,5 pe stâlpul cu zid, cerut de autor (65,25 → 62,75).

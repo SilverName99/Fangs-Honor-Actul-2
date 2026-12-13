@@ -281,27 +281,16 @@ namespace FangsHonor.Interfata
 
             // decorations from our world, engraved in gold on the panel's slate like a bas-relief, faint so they do not
             // draw the eye (asked by the author): the mages' tower of Wall II between the one at turn and the actions, an Oath
-            // Pillar of Wall III between the actions and the items, the Sol Library sketched on the left, a dragon's eye on
-            // the right, its pupil glowing a little
-            Decor(tema.decorTurn, new Vector2(804.5f, 30f), 200f);
-            Decor(tema.decorStalp, new Vector2(1329.5f, 30f), 204f);
-            Decor(tema.decorBiblioteca, new Vector2(46f, 40f), 0f, 82f);
-            var ochi = Decor(tema.decorOchi, new Vector2(1864f, 108f), 0f, 96f);   // the right end has no banner: in the middle of its height
-            if (ochi != null)
-            {
-                var pupila = Ui.Imagine("Pupila", ochi.rectTransform, Lupta.EfecteLumina.Halou, new Color(1f, 0.74f, 0.3f, 0.4f));
-                pupila.raycastTarget = false;
-                var pr = pupila.rectTransform;
-                pr.anchorMin = pr.anchorMax = new Vector2(0.496f, 0.475f);   // where the slit is in the image (from the bottom)
-                pr.sizeDelta = new Vector2(20f, 34f);
-                pupila.gameObject.AddComponent<Palpaie>();
-            }
+            // Pillar of Wall III between the actions and the items, both on the same low wall that goes on under the frames
+            // (the two ends: Capat, below)
+            Decor(tema.decorTurn, new Vector2(767f, 30f), 202f);    // as tall as the pillar, so their walls stand at one height
+            Decor(tema.decorStalp, new Vector2(1277f, 30f), 202f);
 
-            // the one at turn
-            Sectiune(new Vector2(92f, 24f), new Vector2(680f, 232f));
+            // the one at turn (a little narrower than before, to make room for the two ends)
+            Sectiune(new Vector2(172f, 24f), new Vector2(570f, 232f));
             var rp = Ui.Imagine("Rama portret", m_Panou, tema.ramaAbilitate);
             rp.raycastTarget = false;
-            Ui.Pune(rp.rectTransform, Vector2.zero, Vector2.zero, new Vector2(204f, 204f), new Vector2(108f, 38f));
+            Ui.Pune(rp.rectTransform, Vector2.zero, Vector2.zero, new Vector2(204f, 204f), new Vector2(188f, 38f));
             var interior = Ui.Nou("Interior", rp.rectTransform);
             // right under the frame's inner edge (34 of its 806 px, ~8.6 here), so no dark band shows between them
             // (asked by the author); the square's corners stay under the frame's cut corners
@@ -323,15 +312,15 @@ namespace FangsHonor.Interfata
             interior.SetSiblingIndex(rp.transform.GetSiblingIndex());
 
             m_Nume = Ui.Text("Nume", m_Panou, "", 30f, Auriu, TextAlignmentOptions.MidlineLeft, tema.FontTitlu);
-            Ui.Pune(m_Nume.rectTransform, Vector2.zero, Vector2.zero, new Vector2(430f, 40f), new Vector2(330f, 196f));
-            (m_ViataBara, m_ViataText) = BaraPanou(new Vector2(330f, 164f), tema.inima, new Color(0.82f, 0.14f, 0.1f));
-            (m_ArmuraBara, m_ArmuraText) = BaraPanou(new Vector2(330f, 130f), tema.scutMic, new Color(0.7f, 0.7f, 0.74f));
+            Ui.Pune(m_Nume.rectTransform, Vector2.zero, Vector2.zero, new Vector2(310f, 40f), new Vector2(410f, 196f));
+            (m_ViataBara, m_ViataText) = BaraPanou(new Vector2(410f, 164f), tema.inima, new Color(0.82f, 0.14f, 0.1f), 172f);
+            (m_ArmuraBara, m_ArmuraText) = BaraPanou(new Vector2(410f, 130f), tema.scutMic, new Color(0.7f, 0.7f, 0.74f), 172f);
             var linie = Ui.Imagine("Linie", m_Panou, null, new Color(0.85f, 0.66f, 0.32f, 0.55f));
-            Ui.Pune(linie.rectTransform, Vector2.zero, Vector2.zero, new Vector2(420f, 2f), new Vector2(330f, 120f));
+            Ui.Pune(linie.rectTransform, Vector2.zero, Vector2.zero, new Vector2(302f, 2f), new Vector2(410f, 120f));
             linie.raycastTarget = false;
             var ico = new[] { tema.viteza, tema.precizie, tema.daune, tema.eschiva, tema.critic };
             // two columns, as in the mockup: speed, damage and crit on the left, precision and dodge on the right
-            var pos = new[] { new Vector2(330f, 100f), new Vector2(560f, 100f), new Vector2(330f, 77f), new Vector2(560f, 77f), new Vector2(330f, 54f) };
+            var pos = new[] { new Vector2(410f, 100f), new Vector2(568f, 100f), new Vector2(410f, 77f), new Vector2(568f, 77f), new Vector2(410f, 54f) };
             for (int i = 0; i < 5; i++)
             {
                 var ic = Ui.Imagine("Iconita", m_Panou, ico[i]);
@@ -339,13 +328,13 @@ namespace FangsHonor.Interfata
                 ic.raycastTarget = false;
                 Ui.Pune(ic.rectTransform, Vector2.zero, new Vector2(0f, 0.5f), new Vector2(24f, 24f), pos[i]);
                 m_Cifre[i] = Ui.Text("Cifra", m_Panou, "", 19f, Crem, TextAlignmentOptions.MidlineLeft, tema.font);
-                Ui.Pune(m_Cifre[i].rectTransform, Vector2.zero, new Vector2(0f, 0.5f), new Vector2(190f, 28f), pos[i] + new Vector2(34f, 0f));
+                Ui.Pune(m_Cifre[i].rectTransform, Vector2.zero, new Vector2(0f, 0.5f), new Vector2(150f, 28f), pos[i] + new Vector2(34f, 0f));
             }
 
             // the abilities and the three buttons
-            Sectiune(new Vector2(837f, 24f), new Vector2(460f, 232f));
+            Sectiune(new Vector2(792f, 24f), new Vector2(460f, 232f));
             var ab = Ui.Nou("Abilitati", m_Panou);
-            Ui.Pune(ab, Vector2.zero, Vector2.zero, new Vector2(460f, 232f), new Vector2(837f, 24f));
+            Ui.Pune(ab, Vector2.zero, Vector2.zero, new Vector2(460f, 232f), new Vector2(792f, 24f));
             m_Abilitati = ab.gameObject.AddComponent<CanvasGroup>();
             for (int i = 0; i < 4; i++)
             {
@@ -368,18 +357,18 @@ namespace FangsHonor.Interfata
             ButonActiune(ab, 1, "Schimbă locul", tema.actiuneSchimba, tema.butonSchimba, () => laSchimba?.Invoke());
             ButonActiune(ab, 2, "Fugi", tema.actiuneFugi, tema.butonFugi, () => laFugi?.Invoke());
             m_Info = Ui.Text("Info", m_Panou, "", 24f, Crem, TextAlignmentOptions.Center, tema.font);
-            Ui.Pune(m_Info.rectTransform, Vector2.zero, Vector2.zero, new Vector2(440f, 220f), new Vector2(847f, 30f));
+            Ui.Pune(m_Info.rectTransform, Vector2.zero, Vector2.zero, new Vector2(440f, 220f), new Vector2(802f, 30f));
             m_Info.fontStyle = FontStyles.Italic;
 
             // the group's items: one shelf with a common frame (the section), two rows of four boxes as big and as far apart
             // as the abilities' (asked by the author); the item fills about 3/4 of its box, its count in a small round badge
             // in the corner; the empty boxes sunk in and darker
-            Sectiune(new Vector2(1362f, 24f), new Vector2(446f, 232f));
+            Sectiune(new Vector2(1302f, 24f), new Vector2(446f, 232f));
             for (int i = 0; i < 8; i++)
             {
                 int k = i;
                 var o = obiecte != null && i < obiecte.obiecte.Count ? obiecte.obiecte[i] : null;
-                var poz = new Vector2(1374f + (i % 4) * 108f, i < 4 ? 141f : 33f);
+                var poz = new Vector2(1314f + (i % 4) * 108f, i < 4 ? 141f : 33f);
                 var fund = Ui.Imagine("Fund", m_Panou, Adancit, o == null ? new Color(0f, 0f, 0f, 0.82f) : new Color(0f, 0f, 0f, 0.4f));
                 fund.raycastTarget = false;
                 Ui.Pune(fund.rectTransform, Vector2.zero, Vector2.zero, new Vector2(88f, 88f), poz + new Vector2(5f, 5f));
@@ -404,6 +393,11 @@ namespace FangsHonor.Interfata
                 m.iese = AscundeCarte;
                 m.clic = () => { if (m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0) laObiect?.Invoke(k); };
             }
+
+            // at the two ends, big, without frames, in the middle of their squares and touching their edges (asked by the
+            // author): the Sol Library on the left, the dragon's eye on the right, its pupil glowing a little
+            Capat(jos, tema.decorBiblioteca, false, 172f, null);
+            Capat(jos, tema.decorOchi, true, 1748f, new Vector2(0.496f, 0.475f));
 
             // one banner, at the left end, draped over the panel's top rim and flowing down in folds (asked by the author:
             // only one, the same rhombus, but lying differently on the panel)
@@ -435,6 +429,35 @@ namespace FangsHonor.Interfata
             d.raycastTarget = false;
             Ui.Pune(d.rectTransform, Vector2.zero, new Vector2(0.5f, 0f), marime, jos);
             return d;
+        }
+
+        /// <summary>
+        /// An engraving at one end of the panel, in the middle of the empty square there, as big as it lets it (asked by the
+        /// author), strong gold with a dark edge under it, as if cut in (<see cref="CapatPanou"/> sizes it to the screen).
+        /// <paramref name="pupila"/>: where a dragon's pupil is in the image, to glow there a little.
+        /// </summary>
+        void Capat(RectTransform panou, Sprite sp, bool dreapta, float marginePartii, Vector2? pupila)
+        {
+            if (sp == null) return;
+            var umbra = Ui.Imagine("Capat " + sp.name, panou, sp, new Color(0f, 0f, 0f, 0.6f));
+            umbra.raycastTarget = false;
+            var c = umbra.gameObject.AddComponent<CapatPanou>();
+            c.panou = panou;
+            c.dreapta = dreapta;
+            c.marginePartii = marginePartii;
+            c.imagine = new Vector2(sp.rect.width, sp.rect.height);
+            var d = Ui.Imagine("Gravura", umbra.rectTransform, sp, new Color(1f, 0.94f, 0.82f, 0.9f));
+            d.raycastTarget = false;
+            Ui.Umple(d.rectTransform);
+            d.rectTransform.anchoredPosition = new Vector2(-1.5f, 1.5f);   // the dark under it shows a little below and right
+            if (pupila == null) return;
+            var p = Ui.Imagine("Pupila", d.rectTransform, Lupta.EfecteLumina.Halou, new Color(1f, 0.74f, 0.3f, 0.4f));
+            p.raycastTarget = false;
+            // an oval round the slit, growing with the eye
+            p.rectTransform.anchorMin = pupila.Value - new Vector2(0.055f, 0.23f);
+            p.rectTransform.anchorMax = pupila.Value + new Vector2(0.055f, 0.23f);
+            p.rectTransform.offsetMin = p.rectTransform.offsetMax = Vector2.zero;
+            p.gameObject.AddComponent<Palpaie>();
         }
 
         static Sprite s_Adancit, s_Bulina;
@@ -497,7 +520,7 @@ namespace FangsHonor.Interfata
             rt.offsetMax = new Vector2(2f + f * w, -2f);
         }
 
-        (UnityEngine.UI.Image, TextMeshProUGUI) BaraPanou(Vector2 pos, Sprite icon, Color culoare)
+        (UnityEngine.UI.Image, TextMeshProUGUI) BaraPanou(Vector2 pos, Sprite icon, Color culoare, float lungime = 290f)
         {
             var ic = Ui.Imagine("Iconita", m_Panou, icon);
             ic.preserveAspect = true;
@@ -506,7 +529,7 @@ namespace FangsHonor.Interfata
             var t = Ui.Text("Text", m_Panou, "", 21f, Crem, TextAlignmentOptions.MidlineLeft, tema.font);
             Ui.Pune(t.rectTransform, Vector2.zero, Vector2.zero, new Vector2(90f, 28f), pos + new Vector2(36f, -1f));
             var fond = Ui.Imagine("Bara", m_Panou, null, new Color(0.05f, 0.04f, 0.04f, 1f));
-            Ui.Pune(fond.rectTransform, Vector2.zero, Vector2.zero, new Vector2(290f, 18f), pos + new Vector2(130f, 4f));
+            Ui.Pune(fond.rectTransform, Vector2.zero, Vector2.zero, new Vector2(lungime, 18f), pos + new Vector2(130f, 4f));
             fond.raycastTarget = false;
             var plin = Ui.Imagine("Plin", fond.rectTransform, null, culoare);
             Ui.Umple(plin.rectTransform, 2f, 2f);   // how far it reaches: UmpleBara
