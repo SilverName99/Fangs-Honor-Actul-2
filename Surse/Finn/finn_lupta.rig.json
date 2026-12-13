@@ -1,0 +1,51 @@
+{
+ "image": "finn_idle.png",
+ "bones": {
+  "bazin": {"parent": null, "head": [520, 830], "tail": [520, 780]},
+  "trunchi": {"parent": "bazin", "head": [520, 820], "tail": [690, 300]},
+  "cap": {"parent": "trunchi", "head": [690, 300], "tail": [700, 20]},
+  "brat_sus_s": {"parent": "trunchi", "head": [400, 350], "tail": [250, 520]},
+  "antebrat_s": {"parent": "brat_sus_s", "head": [250, 520], "tail": [460, 530]},
+  "mana_s": {"parent": "antebrat_s", "head": [460, 530], "tail": [580, 520]},
+  "brat_sus_f": {"parent": "trunchi", "head": [820, 380], "tail": [910, 520]},
+  "antebrat_f": {"parent": "brat_sus_f", "head": [910, 520], "tail": [1010, 670]},
+  "mana_f": {"parent": "antebrat_f", "head": [1010, 670], "tail": [1180, 700]},
+  "coapsa_s": {"parent": "bazin", "head": [420, 860], "tail": [170, 1100]},
+  "gamba_s": {"parent": "coapsa_s", "head": [170, 1100], "tail": [100, 1470]},
+  "laba_s": {"parent": "gamba_s", "head": [100, 1470], "tail": [60, 1565]},
+  "coapsa_f": {"parent": "bazin", "head": [580, 850], "tail": [990, 960]},
+  "gamba_f": {"parent": "coapsa_f", "head": [990, 960], "tail": [850, 1310]},
+  "laba_f": {"parent": "gamba_f", "head": [850, 1310], "tail": [1040, 1370]}
+ },
+ "labels": {
+  "bazin.head": "bazin", "trunchi.tail": "gât", "cap.tail": "creștet",
+  "brat_sus_s.head": "umăr (cuțit)", "antebrat_s.head": "cot (cuțit)", "mana_s.head": "încheietură (cuțit)",
+  "brat_sus_f.head": "umăr", "antebrat_f.head": "cot", "mana_f.head": "încheietură",
+  "coapsa_s.head": "șold spate", "gamba_s.head": "genunchi spate", "laba_s.head": "gleznă spate",
+  "coapsa_f.head": "șold față", "gamba_f.head": "genunchi față", "laba_f.head": "gleznă față"
+ },
+ "pieces": [
+  {"name": "cap", "chain": ["trunchi", "cap"], "radii": [40], "polygons": [[[545, 60], [600, -5], [780, -5], [832, 80], [822, 200], [792, 272], [742, 302], [690, 302], [640, 252], [600, 202], [560, 172]]]},
+  {"name": "mana_s", "bone": "mana_s", "polygons": [[[450, 478], [530, 468], [590, 498], [602, 560], [562, 592], [480, 592], [450, 560]]]},
+  {"name": "cutit", "bone": "mana_s", "polygons": [[[452, 548], [492, 548], [492, 594], [452, 594]], [[583, 462], [627, 462], [627, 552], [583, 552]], [[612, 452], [826, 422], [826, 444], [612, 524]]]},
+  {"name": "brat_s", "chain": ["trunchi", "brat_sus_s", "antebrat_s"], "radii": [36, 30], "polygons": [[[212, 432], [300, 398], [362, 428], [382, 466], [472, 466], [472, 594], [330, 594], [258, 584], [216, 542]]]},
+  {"name": "brat_f", "chain": ["trunchi", "brat_sus_f", "antebrat_f", "mana_f"], "radii": [40, 30, 24], "polygons": [[[858, 438], [922, 466], [962, 528], [1012, 558], [1072, 638], [1205, 655], [1205, 765], [1028, 755], [988, 694], [928, 644], [878, 562], [848, 500]]]},
+  {"name": "picior_s", "chain": ["bazin", "coapsa_s", "gamba_s", "laba_s"], "radii": [60, 34, 30], "polygons": [[[118, 1060], [198, 958], [300, 898], [420, 878], [472, 958], [472, 1100], [332, 1205], [272, 1305], [178, 1460], [172, 1605], [-5, 1605], [-5, 1380], [60, 1200]]]},
+  {"name": "picior_f", "chain": ["bazin", "coapsa_f", "gamba_f", "laba_f"], "radii": [60, 34, 30], "polygons": [[[638, 880], [800, 796], [952, 826], [1046, 896], [1055, 1000], [1045, 1080], [990, 1190], [965, 1262], [1062, 1330], [1062, 1408], [742, 1408], [740, 1262], [780, 1150], [826, 1062], [700, 1052], [638, 980]]]},
+  {"name": "trunchi", "chain": ["bazin", "trunchi"], "radii": [60], "rest": true}
+ ],
+ "fills": [
+  {"grow": "trunchi", "under": "cap", "polygon": [[600, 220], [820, 220], [820, 330], [600, 330]]},
+  {"grow": "trunchi", "under": "brat_s", "polygon": [[300, 420], [480, 420], [480, 600], [300, 600]]},
+  {"grow": "brat_s", "under": "mana_s", "polygon": [[430, 470], [480, 470], [480, 595], [430, 595]]},
+  {"grow": "trunchi", "under": "mana_s", "polygon": [[440, 460], [610, 460], [610, 600], [440, 600]]},
+  {"grow": "trunchi", "under": "cutit", "polygon": [[580, 420], [830, 420], [830, 560], [580, 560]]},
+  {"grow": "brat_f", "under": "trunchi", "polygon": [[790, 380], [880, 380], [880, 580], [790, 580]]},
+  {"grow": "picior_s", "under": "trunchi", "polygon": [[150, 800], [480, 800], [480, 1000], [150, 1000]]},
+  {"grow": "picior_f", "under": "trunchi", "polygon": [[580, 770], [820, 770], [820, 1000], [580, 1000]]}
+ ],
+ "draw_order": ["brat_f", "picior_s", "picior_f", "trunchi", "cap", "brat_s", "cutit", "mana_s"],
+ "mesh_cell": 22,
+ "alpha_clean": [10, 245],
+ "underlap": 4
+}
