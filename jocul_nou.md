@@ -219,7 +219,7 @@ Decis de autor:
     - Inamicii: câți din fiecare fel, cel mult 6 în total. Primele feluri stau în față: lupii, mistreții, orcii, Zdrobitorii, Aruncătorii, Toboșarii.
     - Tabul „Luptă” arată pe scurt cine luptă.
     - Lista vine din `Surse/luptatori.txt` (`lista=`). Un personaj apare în panou abia când e gata.
-  - **Făcut**: Roderick.
+  - **Făcut**: Roderick, Elian.
 
 ## Echipamentul care se vede
 

@@ -1,0 +1,28 @@
+# Fratele Elian stă în luptă, cu mâinile deschise, în care strălucește lumina: corpul coboară și urcă puțin din genunchi
+# (sub rasă), cizmele rămân pe loc, pieptul respiră, mânecile largi și mâinile se leagănă încet. Privește spre dreapta.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Elian/elian_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Elian/Elian.psb
+clip=Assets/Art/Personaje/Elian/Elian_Stat.anim
+seconds=1.8
+keys=36
+facing=right
+ppu=221
+
+# corpul: coboară 6 px, fără să-și mute greutatea (rasa ar aluneca peste cizme)
+root=bazin
+bob=6,0
+breathe=trunchi,0.010,0.006,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+
+# trunchiul și capul (cu gluga)
+wobble=trunchi,-0.5,0.15
+wobble=cap,0.8,0.25
+
+# mânecile și mâinile, ca și cum ar ține lumina
+wobble=brat_sus_s,0.8,0.12
+wobble=antebrat_s,-1.2,0.20
+wobble=mana_s,2.5,0.30
+wobble=brat_sus_f,0.8,0.18
+wobble=antebrat_f,-1.2,0.26
+wobble=mana_f,2.5,0.36
