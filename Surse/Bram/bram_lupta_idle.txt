@@ -10,10 +10,12 @@ keys=36
 facing=right
 ppu=238
 
-# corpul: coboară 9 px și își mută puțin greutatea în față
+# corpul: coboară 6 px și își mută greutatea 10 px în față, pe piciorul din față. Piciorul din spate (dreptul lui) e
+# aproape întins, așa că o coborâre dreaptă i-ar îndoi mult genunchiul; mutarea în față îl lungește la loc, deci se
+# îndoaie cam pe jumătate (cerut de autor: piciorul drept să se flexeze mai puțin)
 root=bazin
-bob=9,0
-sway=4,0
+bob=6,0
+sway=10,0
 breathe=trunchi,0.008,0.008,0.5
 plant=coapsa_s,gamba_s,laba_s
 plant=coapsa_f,gamba_f,laba_f

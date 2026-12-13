@@ -246,6 +246,7 @@ Decis de autor:
     - **Cerut de autor**: Bram să-și miște și toporul și brațele. **Propus de Claude**, făcut: toporul are osul lui, cu pivotul în mâna de jos, și se rotește 1,5°, deci fierul urcă și coboară. Pumnul de sus merge cu el, iar antebrațul de sub pumn îl urmează treptat; ambele mâini rămân pe coadă, cu degetele peste ea. Cârpa atârnă acum de topor.
     - **Apoi autorul a tras strâns în editor toporul, mâinile și antebrațul de sus** (decis de autor).
     - **Văzut de autor**: piciorul din spate ieșea puțin pe lângă șorț. **Făcut**: coapsa e completată sub șorț mai departe de marginea lui, ca să rămână ascunsă și când genunchiul se îndoaie.
+    - **Cerut de autor**: piciorul drept (cel din spate) să se îndoaie mai puțin. Piciorul e aproape întins, deci la o coborâre dreaptă genunchiul se îndoaie mult. **Făcut**: corpul coboară mai puțin (6 px în loc de 9) și își mută greutatea mai mult în față (10 px în loc de 4); genunchiul drept se îndoaie ~7° în loc de 13°, cel din față ca înainte.
   - **Barele din panoul de jos** (cerut de autor: cu armura 0, bara să fie goală). Barele erau mereu pline, și cea de viață: o imagine fără desen în Unity nu ține seama de cât e umplută. **Făcut**: bara se taie acum la lungimea ei și dispare la 0.
 
 ## Echipamentul care se vede
