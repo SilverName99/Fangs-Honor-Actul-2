@@ -25,6 +25,12 @@ namespace FangsHonor.Test
     public partial class PanouTest : MonoBehaviour
     {
         public const string ScenaLupta = "Test_LuptaPadure";
+
+        /// <summary>Where the test fight is: its scene and its name in the panel (the fight's place, chosen in F2).</summary>
+        static readonly (string scena, string nume)[] k_Locuri = { ("Test_LuptaPadure", "Pădure"), ("Test_LuptaCampie", "Câmpie") };
+
+        /// <summary>The place chosen (kept from one fight to the next while in Play).</summary>
+        static int s_Loc = -1;
         static readonly string[] k_Momente = { "Dimineață", "Amiază", "Seară", "Noapte" };
         static readonly string[] k_Vremi = { "Senin", "Ceață", "Ploaie", "Torențială" };
 
@@ -56,6 +62,7 @@ namespace FangsHonor.Test
         readonly UnityEngine.UI.Image[] m_LocuriLupi = new UnityEngine.UI.Image[AsezareLupta.Locuri];
         readonly List<UnityEngine.UI.Image> m_ButoaneMoment = new List<UnityEngine.UI.Image>();
         readonly List<UnityEngine.UI.Image> m_ButoaneVreme = new List<UnityEngine.UI.Image>();
+        readonly List<UnityEngine.UI.Image> m_ButoaneLoc = new List<UnityEngine.UI.Image>();
         readonly List<(UnityEngine.UI.Image buton, GameObject continut)> m_Taburi = new List<(UnityEngine.UI.Image, GameObject)>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -252,7 +259,18 @@ namespace FangsHonor.Test
             else AsezareLupta.Cerut = null;   // the scene's own fighters
             MomentulZilei.Cerut = m_Moment;
             MomentulZilei.CerutaVreme = m_Vreme;
-            SceneManager.LoadScene(ScenaLupta);
+            SceneManager.LoadScene(k_Locuri[Mathf.Max(0, Loc)].scena);
+        }
+
+        /// <summary>The place of the fight: the one chosen, or else the scene's own (the forest if it is not a fight scene).</summary>
+        int Loc
+        {
+            get
+            {
+                if (s_Loc >= 0) return s_Loc;
+                int i = System.Array.FindIndex(k_Locuri, l => l.scena == SceneManager.GetActiveScene().name);
+                return i >= 0 ? i : 0;
+            }
         }
 
         void Muta()
@@ -306,6 +324,8 @@ namespace FangsHonor.Test
                 m_ButoaneMoment[i].color = i == m_Moment ? k_Ales : k_Buton;
             for (int i = 0; i < m_ButoaneVreme.Count; i++)
                 m_ButoaneVreme[i].color = i == m_Vreme ? k_Ales : k_Buton;
+            for (int i = 0; i < m_ButoaneLoc.Count; i++)
+                m_ButoaneLoc[i].color = i == Loc ? k_Ales : k_Buton;
         }
 
         void Tab(int i)
@@ -395,7 +415,18 @@ namespace FangsHonor.Test
 
         void ConstruiesteLupta(RectTransform c)
         {
-            Text(c, "Lupta de test, pe fundalul pădurii.", 20f, k_TextStins, TextAlignmentOptions.Left, false);
+            Text(c, "Lupta de test.", 20f, k_TextStins, TextAlignmentOptions.Left, false);
+
+            // where: the forest or the plains (each with its own scene)
+            Text(c, "Locul", 22f, k_Text, TextAlignmentOptions.Left, false);
+            var locuri = Rand(c, 40f, 6f, Color.clear);
+            for (int i = 0; i < k_Locuri.Length; i++)
+            {
+                int l = i;
+                var b = Buton(locuri, k_Locuri[i].nume, () => { s_Loc = l; Reimprospateaza(); }, 120f, 40f);
+                b.fontSize = 18f;
+                m_ButoaneLoc.Add(b.transform.parent.GetComponent<UnityEngine.UI.Image>());
+            }
 
             m_Rezumat = Text(c, "", 18f, k_Text, TextAlignmentOptions.Left, false);
 

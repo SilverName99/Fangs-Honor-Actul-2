@@ -14,5 +14,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Test_LuptaPadure.unity
     guid: 0430c0ed43e8f3b438ea6bc9770e821b
+  - enabled: 1
+    path: Assets/Scenes/Test_CampieDrum.unity
+    guid: 025e7e05180347e418cdd01ea23271ee
+  - enabled: 1
+    path: Assets/Scenes/Test_LuptaCampie.unity
+    guid: b8239b28a9c83694585262984445182b
+  - enabled: 1
+    path: Assets/Scenes/Test_DrumPadureCampie.unity
+    guid: 2424fad3ed40a8e41b6dc7054a550478
+  - enabled: 1
+    path: Assets/Scenes/Test_DrumCampiePadure.unity
+    guid: fa47a4f38027792409c439faf7e3826f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

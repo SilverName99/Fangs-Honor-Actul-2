@@ -38,6 +38,18 @@
 //         the ground need not reach below it
 //   clock=<interface theme asset>            the day/night clock at the top middle of the screen (CeasPeEcran), showing
 //         the hour of MomentulZilei; the fight's interface has its own
+//   portrait_zone=<x>|<y>|<side>              the square of land behind the faces in the fight's interface (ZonaPortret,
+//         drawn live by its own camera, lighter at night with Assets/Shaders/LuminarePortret.shader)
+//   route=<layer>|<d1>,<d2>,...|<piece>,<piece>,...
+//         a walk from one place into another: that layer is laid out of pieces end to end instead of one repeating
+//         image (PieseStrat). A piece is a png (imported with the layer's pixels per unit); "<png>*" repeats as often
+//         as needed (before the first fixed piece, between two anchors, after the last); "@<png>" is an anchor: its
+//         middle is in the middle of the screen once the camera has gone d1 (then d2, ...) units from its start.
+//         The strips and the pieces just before and after them come from Tools/fundal/trecere.py.
+//   fade=<layer>|in or out|<d0>|<d1>[|<d2>|<d3>]   that layer fades in (or out) while the camera goes from d0 to d1
+//         units from its start, and back between d2 and d3 (ApareCuCamera): the sky and the far hills, which barely
+//         move with the camera, change little by little
+//   fast_key=1                               T makes time go four times faster in Play (GrabesteTimpul), for long walks
 // The scene is added to the Build Settings (so the test panel can load it).
 //   group=<prefab>|<count>|<spacing>|<depth>|<speed>|<walk seconds>|<group centre on screen>|<seed>
 //         a group of characters (with TestMers) walking right together, set a little at random, not in ranks: one
@@ -98,7 +110,8 @@ public static class FundalBuilder
         s.wrapMode = TextureWrapMode.Clamp;
         s.alphaIsTransparency = true;
         imp.SetTextureSettings(s);
-        imp.maxTextureSize = 4096;
+        imp.GetSourceTextureWidthAndHeight(out int srcW, out int srcH);
+        imp.maxTextureSize = Mathf.Max(srcW, srcH) > 4096 ? 8192 : 4096;   // a longer tile (two plains middles) stays sharp
         imp.textureCompression = TextureImporterCompression.CompressedHQ;
         imp.SaveAndReimport();
         return AssetDatabase.LoadAssetAtPath<Sprite>(png);
@@ -276,6 +289,9 @@ public static class FundalBuilder
         }
 
         Lights(spec, global, layerRenderers, camGo, screenW, size, camY, log);
+        Routes(spec, layerRenderers, camGo.transform, screenW, log);
+        PortraitZone(spec, log);
+        if (spec.ContainsKey("fast_key")) new GameObject("Grabeste timpul").AddComponent<GrabesteTimpul>();
         EditorSceneManager.SaveScene(scene, scenePath);
         var inBuild = EditorBuildSettings.scenes.ToList();
         if (!inBuild.Any(x => x.path == scenePath))
@@ -303,6 +319,121 @@ public static class FundalBuilder
         tags.ApplyModifiedPropertiesWithoutUndo();
         AssetDatabase.SaveAssets();
         return SortingLayer.layers.First(l => l.name == name).id;
+    }
+
+    // A walk from one place into another: layers laid out of pieces (route=) and far layers that fade (fade=).
+    static void Routes(Dictionary<string, List<string>> spec, List<SpriteRenderer> layers, Transform cam, float screenW, StringBuilder log)
+    {
+        float camStart = cam.position.x, travel = 0f;
+        if (spec.TryGetValue("group", out var g))
+        {
+            var gf = g[0].Split('|').Select(x => x.Trim()).ToArray();
+            travel = float.Parse(gf[4], CI) * float.Parse(gf[5], CI);
+        }
+        float hw = screenW / 2f + 4f;   // half the widest screen, and a little more
+        foreach (var line in spec.TryGetValue("route", out var rl) ? rl : new List<string>())
+        {
+            var f = line.Split('|').Select(x => x.Trim()).ToArray();
+            var sr = layers.FirstOrDefault(l => l.name == f[0]) ?? throw new Exception("route: no layer " + f[0]);
+            var par = sr.GetComponent<Paralaxa>();
+            float k = 1f - par.factor;   // how far along the layer the screen goes for each unit the camera goes
+            float ppu = sr.sprite.pixelsPerUnit;
+            var anchors = f[1].Split(',').Select(x => camStart + float.Parse(x, CI)).ToArray();
+            var toks = f[2].Split(',').Select(x => x.Trim()).Where(x => x.Length > 0)
+                           .Select(t => (png: t.TrimStart('@').TrimEnd('*'), rep: t.EndsWith("*"), anchor: t.StartsWith("@"))).ToList();
+            var sprites = toks.Select(t => Layer(t.png, ppu)).ToList();
+            float W(int i) => sprites[i].rect.width / ppu;
+            float U(float camX) => (camX - camStart) * k;   // the point of the layer in the screen's middle with the camera at camX
+            int first = toks.FindIndex(t => t.anchor);
+            if (first < 0) throw new Exception("route " + f[0] + ": no anchor (@)");
+            var placed = new List<(int i, float left)>();
+            float x0 = U(anchors[0]) - W(first) / 2f, cur = x0;
+            placed.Add((first, x0));
+            for (int j = first - 1; j >= 0; j--)   // leftwards, down to beyond the screen at the start
+            {
+                if (toks[j].rep) while (cur > -hw) { cur -= W(j); placed.Add((j, cur)); }
+                else { cur -= W(j); placed.Add((j, cur)); }
+            }
+            cur = x0 + W(first);
+            int a = 1;
+            float rightLimit = U(camStart + travel) + hw;
+            for (int j = first + 1; j < toks.Count; j++)   // rightwards: as many repeats as bring the next anchor to its place
+            {
+                if (toks[j].rep)
+                {
+                    int next = toks.FindIndex(j + 1, t => t.anchor), n;
+                    if (next >= 0 && a < anchors.Length)
+                    {
+                        float fixedW = 0f;
+                        for (int q = j + 1; q < next; q++) fixedW += W(q);
+                        n = Mathf.Max(0, Mathf.RoundToInt((U(anchors[a]) - W(next) / 2f - fixedW - cur) / W(j)));
+                    }
+                    else n = Mathf.Max(1, Mathf.CeilToInt((rightLimit - cur) / W(j)));
+                    for (int q = 0; q < n; q++) { placed.Add((j, cur)); cur += W(j); }
+                }
+                else
+                {
+                    if (toks[j].anchor) a++;
+                    placed.Add((j, cur));
+                    cur += W(j);
+                }
+            }
+            placed.Sort((p, q) => p.left.CompareTo(q.left));
+            void Pieces(SpriteRenderer host)
+            {
+                var list = new List<SpriteRenderer>();
+                foreach (var (i, left) in placed)
+                {
+                    var go = new GameObject($"{host.name}: {Path.GetFileNameWithoutExtension(toks[i].png)}");
+                    go.transform.SetParent(host.transform, false);
+                    go.transform.localPosition = new Vector3(left + W(i) / 2f, 0f, 0f);   // the sprites' pivot is at the bottom middle
+                    var r = go.AddComponent<SpriteRenderer>();
+                    r.sprite = sprites[i];
+                    r.sharedMaterial = host.sharedMaterial;
+                    r.sortingLayerID = host.sortingLayerID;
+                    r.sortingOrder = host.sortingOrder;
+                    r.color = host.color;
+                    r.enabled = host.enabled;
+                    list.Add(r);
+                }
+                host.sprite = null;   // it draws nothing now; its colour and on/off (time of day, fog) go to the pieces
+                var ps = host.gameObject.AddComponent<PieseStrat>();
+                ps.sursa = host;
+                ps.piese = list.ToArray();
+            }
+            var veil = sr.transform.Find("Ceata peste " + sr.name)?.GetComponent<SpriteRenderer>();   // a near layer's own fog
+            Pieces(sr);
+            if (veil != null) Pieces(veil);
+            par.repetare = 0f;
+            log.Append($"route {f[0]}: {placed.Count} pieces from x {placed[0].left:0.0} to {cur:0.0} (layer units), anchors at camera +{f[1]}; ");
+        }
+        foreach (var line in spec.TryGetValue("fade", out var fl) ? fl : new List<string>())
+        {
+            var f = line.Split('|').Select(x => x.Trim()).ToArray();
+            var sr = layers.FirstOrDefault(l => l.name == f[0]) ?? throw new Exception("fade: no layer " + f[0]);
+            var ap = sr.gameObject.AddComponent<ApareCuCamera>();
+            ap.camera = cam;
+            ap.apare = f[1] == "in";
+            float D(int i) => camStart + float.Parse(f[i], CI);
+            ap.schimbare = new Vector2(D(2), D(3));
+            if (f.Length > 5) ap.inapoi = new Vector2(D(4), D(5));
+            var c = sr.color;
+            c.a = ap.apare ? 0f : 1f;
+            sr.color = c;
+            log.Append($"fade {f[0]} {f[1]} at camera +{f[2]}..{f[3]}{(f.Length > 5 ? $", back +{f[4]}..{f[5]}" : "")}; ");
+        }
+    }
+
+    // The square of land behind the faces in the fight's interface.
+    static void PortraitZone(Dictionary<string, List<string>> spec, StringBuilder log)
+    {
+        if (!spec.TryGetValue("portrait_zone", out var pz)) return;
+        var f = pz[0].Split('|').Select(x => float.Parse(x.Trim(), CI)).ToArray();
+        var z = new GameObject("Zona portretului").AddComponent<ZonaPortret>();
+        z.transform.position = new Vector3(f[0], f[1], 0f);
+        z.latura = f[2];
+        z.luminare = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Shaders/LuminarePortret.shader");
+        log.Append($"portrait zone at ({f[0]}, {f[1]}), side {f[2]}; ");
     }
 
     static Color Hex(string s) => ColorUtility.TryParseHtmlString(s.Trim(), out var c) ? c : throw new Exception("not a colour: " + s);

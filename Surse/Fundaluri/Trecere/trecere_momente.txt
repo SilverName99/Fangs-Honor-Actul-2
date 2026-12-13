@@ -1,0 +1,8 @@
+# Momentele zilei pe drumul din pădure în câmpie: aceleași culori ca în pădure, cu cerul și departele câmpiei la fel
+# ca ale pădurii. Culorile straturilor, în ordinea lor: cer, cer câmpie, departe, departe câmpie, mijloc, drum, prim-plan.
+moment=Dimineata|#e6e8f2|0.95|#f4d8dc #f4d8dc #c8d2e8 #c8d2e8 #d8dfec #eef0f4 #e4e8f0|0|0
+moment=Amiaza|#fffaf2|1.05|#e4ecff #e4ecff #f4f6fa #f4f6fa #f6f6f4 #ffffff #ffffff|0|0
+moment=Seara|#ffc8a0|0.85|#ff9c74 #ff9c74 #e09472 #e09472 #d8a284 #ecbc9c #c89c84|0|0
+moment=Noapte|#7f93d2|0.32|#34446e #34446e #3c4a6e #3c4a6e #48547a #8a98c0 #5c688c|1|1
+start=2
+fade=2

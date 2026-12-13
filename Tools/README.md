@@ -83,6 +83,20 @@ Scrie și un `.json` cu pivotul.
 - `--feather` lat, de exemplu 120, dă o îmbinare foarte lină, bună la straturile îndepărtate, în ceață.
 - `--flatten` scoate o diferență de lumină de la stânga la dreapta, de exemplu un cer mai luminos într-o parte. `--cols` și `--crop` taie coloane sau rânduri înainte, iar `--check` scrie stratul de două ori, alăturat, ca să vezi îmbinarea.
 
+`trecere.py out.png a.png b.png [c.png ...]` lipește imagini una după alta, fără cusătură, cu aceeași tăietură ca `tile_h.py`. Are două folosiri:
+- **O bandă de trecere** dintr-un loc în altul, de exemplu repetarea pădurii, liziera și repetarea câmpiei. Marginea ei din stânga continuă prima imagine, iar cea din dreapta ultima.
+- **Cu `--tile`, o repetare mai lungă din mai multe imagini**, ca același copac să revină mai rar.
+
+Opțiunile:
+- `--match` aduce culorile fiecărei imagini la cele dinaintea ei.
+- `--shifts 0,auto,0` coboară sau ridică fiecare imagine; `auto` caută singur, până la `--dy` pixeli.
+- `--grow` întinde o imagine în jos.
+- `--mirror 2` întoarce o imagine în oglindă.
+- `--fill-bottom 0.8` prelungește pământul în jos, până la margine.
+- `--head N --head-rest` și `--tail N --tail-rest` păstrează în bandă doar câte N coloane din prima și din ultima imagine. Restul merge în bucăți puse chiar înainte și chiar după bandă, ca banda să încapă într-o singură textură.
+
+Exemple: `Surse/Fundaluri/Campie/README.md` și `Surse/Fundaluri/Trecere/README.md`.
+
 ## unity/: în Editorul deschis
 
 Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Clasă.Metodă> --args '[...]'`:
@@ -122,6 +136,12 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
     - Un al șaptelea câmp la `layer=` pune stratul pe alt strat de desenare (de exemplu „Fundal”, făcut dacă lipsește), unde nu ajunge lumina torțelor.
     - `Torch`: face din nou prefab-urile torțelor: cea ținută în mână (`Torta.prefab`) și, dacă e imaginea ei, cea înfiptă în pământ, cu grămăjoara (`TortaPamant.prefab`, folosită de `ground_torch=`).
     - Lupta de test (`battle=`): componenta `AsezareLupta` (`Assets/Scripts/Lupta/`) pune aliații în stânga și inamicii în dreapta, pe 2 linii cu câte 3 locuri, toți în statul de luptă. Coloanele se întind după cameră, de la golul din mijloc până la marginile ecranului; x-urile din `battle=` contează doar cu întinderea oprită (`peTotEcranul`). Cine luptă alege panoul de test (F2, `Assets/Scripts/Test/PanouTest.cs`, tabul „Luptători”); fără el, luptă luptătorii din `battle=`. Torțele `ground_torch=` stau în spatele personajelor, iar `camera_x=` mută camera.
+    - Zona din spatele fețelor din interfața de luptă (`portrait_zone=x|y|latura`): componenta `ZonaPortret`, desenată în timp real de camera ei.
+    - Un drum dintr-un loc în altul:
+      - `route=<strat>|<distanțe>|<bucăți>` pune un strat din bucăți cap la cap, nu dintr-o imagine care se repetă (`PieseStrat`). `<png>*` se repetă cât trebuie, iar `@<png>` e o bandă care ajunge la mijlocul ecranului după ce camera a mers distanța ei.
+      - `fade=<strat>|in sau out|d0|d1` face un strat îndepărtat să apară sau să dispară treptat cât merge camera (`ApareCuCamera`).
+      - `fast_key=1` pune tasta T, care grăbește timpul de 4 ori în Play.
+      - O imagine mai lată de 4096 px se importă până la 8192.
     - Scena făcută intră în Build Settings, ca panoul de test s-o poată deschide.
 - `LovituraBuilder.cs`
   - `Build`: din `Surse/lovituri.txt`, fișa de lovituri a fiecărui personaj (`ImaginiLovitura`, în `Assets/Art/Lovituri/`): imaginea cu el lovind și cea cu el lovit, importate ca sprite-uri. Află singur la ce margini e tăiată fiecare imagine (pixeli opaci pe margine), ca lupta să țină marginile acelea în afara ecranului. Imaginile vin tăiate la alfa fără margine (`crop_alpha.py --margin 0`).

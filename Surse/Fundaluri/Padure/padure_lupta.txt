@@ -24,6 +24,9 @@ stars=1
 weather=Surse/Fundaluri/Padure/padure_vreme.txt
 ground_torch=-0.6,1.7
 ground_torch=-14.8,1.7
+# zona din fundal din spatele fețelor (ZonaPortret): dealurile de toamnă cu cer, în dreapta luptei, unde nu ajunge
+# niciun luptător (aleasă de Claude din 5, 13 decembrie 2026)
+portrait_zone=23|10|8
 # battle=aliat|inamic|x-ul aliatului din față|distanța dintre aliați|x-ul inamicului din față|distanța dintre inamici|y-ul liniei de jos|y-ul liniei de sus|câți aliați|câți inamici|imaginile de lovitură ale aliatului|ale inamicului (din Surse/lovituri.txt)|fișa aliatului|fișa inamicului (din Surse/luptatori.txt)|tema interfeței (Surse/interfata.txt)|obiectele grupului
 # Fiecare tabără: 2 linii (sus = mai în spate pe drum, desenată în spate) cu câte 3 locuri: față, mijloc, spate (decis de
 # autor). Fiecare loc de sus stă exact deasupra celui de jos (cerut de autor). Liniile sunt la 2.8 unități (~140 px) una
