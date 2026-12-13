@@ -26,7 +26,7 @@ python Tools/img/crop_alpha.py Surse/Roderick/roderick_idle_gen.png Surse/Roderi
   - cele două picioare, care urcă sub haină;
   - trunchiul cu haina.
   - Completările acoperă ce e ascuns: gâtul sub cap, haina sub sabie și sub mână, umerii sub brațe, coapsele sub haină.
-- `roderick_lupta_idle.txt`: animația (1,6 s). Corpul coboară 9 px și își mută puțin greutatea în față, tălpile rămân pe loc, pieptul respiră, capul și brațele urmează cu mică întârziere.
+- `roderick_lupta_idle.txt`: animația (1,6 s). Corpul coboară 9 px și își mută puțin greutatea în față, tălpile rămân pe loc, pieptul respiră, capul și brațele urmează cu mică întârziere. Brațul din față, cu mâna deschisă, se mișcă mai mult decât cel cu sabia: 3° de la umăr, iar palma 6°, în urma antebrațului, cu o mică legănare în plus (cerut de autor, 13 decembrie 2026). Conturul brațului cuprinde toată marginea de jos a mânecii, până la golul de sub ea, ca să nu rămână nimic pe loc.
 - `roderick_stari.txt`: Animator-ul, cu o singură stare, „Stat”. Parametrul `Faza` spune de unde pornește bucla.
 
 **Mărimea:** PPU 226, ca fața (de la ochi la bărbie, ~95 px pe desen) să fie cât a lui Vale în luptă (0,42 unități). Roderick are ~7,1 unități, puțin mai înalt decât Vale (6,6).
@@ -48,7 +48,7 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/
 $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Roderick.psb\", \"$R/Roderick.prefab\", \"$R/Roderick.controller\"]"
 ```
 
-**Contururile și oasele** se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Roderick/roderick_lupta.rig.json _teste/roderick/editor_contururi.html`.
+**Contururile și oasele** le-a trasat Claude, apoi autorul le-a mutat în editor (13 decembrie 2026). A pus din nou tot scheletul (trunchiul, șoldurile și genunchii mai sus, umerii, coatele, încheieturile) și a tras strâns capul, mâna cu sabia, sabia, brațele și picioarele. Editorul: `python Tools/rig/rig_editor.py Surse/Roderick/roderick_lupta.rig.json _teste/roderick/editor_contururi.html`; „Salvează” descarcă fișierul, care se pune în locul celui de aici.
 
 ## În luptă (provizoriu)
 

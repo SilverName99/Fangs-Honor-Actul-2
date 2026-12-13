@@ -268,7 +268,9 @@ namespace FangsHonor.Interfata
             rp.raycastTarget = false;
             Ui.Pune(rp.rectTransform, Vector2.zero, Vector2.zero, new Vector2(204f, 204f), new Vector2(108f, 38f));
             var interior = Ui.Nou("Interior", rp.rectTransform);
-            Ui.Umple(interior, 14f, 14f);
+            // right under the frame's inner edge (34 of its 806 px, ~8.6 here), so no dark band shows between them
+            // (asked by the author); the square's corners stay under the frame's cut corners
+            Ui.Umple(interior, 8f, 8f);
             interior.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
             m_PortretCer = Ui.Imagine("Cer", interior, tema.cerSenin);
             Ui.Umple(m_PortretCer.rectTransform);

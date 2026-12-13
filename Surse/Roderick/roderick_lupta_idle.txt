@@ -25,7 +25,9 @@ wobble=brat_sus_s,1.0,0.10
 wobble=antebrat_s,-1.2,0.18
 wobble=mana_s,0.6,0.26
 
-# brațul din față, cu mâna deschisă
-wobble=brat_sus_f,1.2,0.12
-wobble=antebrat_f,-1.5,0.20
-wobble=mana_f,2.0,0.30
+# brațul din față, cu mâna deschisă: se mișcă mai mult decât cel cu sabia (cerut de autor), ca și cum ar ține
+# distanța față de dușman; palma rămâne în urma antebrațului, cu o mică legănare în plus (de două ori pe buclă)
+wobble=brat_sus_f,3.0,0.12
+wobble=antebrat_f,-3.0,0.22
+wobble=mana_f,6.0,0.34
+wobble2=mana_f,1.5,0.10
