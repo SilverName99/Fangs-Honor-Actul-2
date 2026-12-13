@@ -1,0 +1,26 @@
+# Vremea pe podiș (la fel ca în pădure, deocamdată) (panoul F2 sau tasta V în scenă): senin, ceață, ploaie ușoară, ploaie torențială (decis de autor).
+# Doar din lumini, culori și particule, fără imagini noi. Vremea se pune peste momentul zilei: lumina e mai cenușie și mai
+# slabă pe ceață și pe ploaie, iar lumina torțelor mai slabă și mai scurtă. Efectele ceții și ale ploii torențiale în
+# luptă și pe drum se hotărăsc mai târziu.
+# vreme=nume|cât din tăria luminii rămâne|cât de cenușii devin lumina și straturile|ceața 0..1|ploaia 0..1|cât din lumina torțelor rămâne
+vreme=Senin|1|0|0|0|1
+vreme=Ceata|0.82|0.5|1|0|0.65
+vreme=Ploaie usoara|0.8|0.4|0.12|0.45|0.75
+vreme=Ploaie torentiala|0.58|0.6|0.35|1|0.5
+# vremea de la pornire (1 = prima)
+start=1
+# cât de deasă e pânza de ceață din fața fiecărui strat, la ceață deplină (cer departe mijloc drum prim-plan; 0 = fără):
+# departele aproape dispare, mijlocul se estompează, drumul doar puțin; prim-planul (în fața personajelor) e acoperit
+# doar pe forma lui, nu tot ecranul
+ceata_straturi=0.3 0.62 0.45 0.16 0.4
+# ceața care plutește: în spatele personajelor și la sol, prin fața lor și a prim-planului
+ceata_plutire=0.45 0.3
+# bălțile de noroi de pe drum, doar când toarnă (generate cu Seedream, Surse/Efecte/README.md): imaginile, PPU, banda de
+# drum în care stau (y de jos, y de sus) și stratul drumului
+balti=Assets/Art/Efecte/Balta_1.png Assets/Art/Efecte/Balta_2.png Assets/Art/Efecte/Balta_3.png Assets/Art/Efecte/Balta_4.png
+balti_ppu=105
+balti_y=-2.0 1.3
+balti_strat=Drum
+# câte bălți pe câte unități de drum: 3 la 120 (una la ~40 de unități, cam una la un ecran; autorul le-a vrut mult mai rare)
+balti_numar=3
+balti_perioada=120

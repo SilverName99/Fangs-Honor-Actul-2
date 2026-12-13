@@ -92,10 +92,17 @@ Opțiunile:
 - `--shifts 0,auto,0` coboară sau ridică fiecare imagine; `auto` caută singur, până la `--dy` pixeli.
 - `--grow` întinde o imagine în jos.
 - `--mirror 2` întoarce o imagine în oglindă.
-- `--fill-bottom 0.8` prelungește pământul în jos, până la margine.
+- `--fit 2` caută singur, pentru imaginea din mijloc, cât s-o întindă în jos și cât s-o miște. `--slant 2` îi înclină treptat un capăt, ca să se potrivească la ambii vecini.
+- `--match-ends 2` îi aduce culorile la ale vecinului din stânga la un capăt și la ale celui din dreapta la celălalt.
+- `--fill-bottom 0.8 --fill-with g.png` pune sub golurile de jos pământul altui strat.
 - `--head N --head-rest` și `--tail N --tail-rest` păstrează în bandă doar câte N coloane din prima și din ultima imagine. Restul merge în bucăți puse chiar înainte și chiar după bandă, ca banda să încapă într-o singură textură.
 
-Exemple: `Surse/Fundaluri/Campie/README.md` și `Surse/Fundaluri/Trecere/README.md`.
+Exemple: `Surse/Fundaluri/Trecere/README.md`.
+
+`egalizeaza.py in.png out.png [--sigma 90] [--strength 0.7] [--rows y0,y1] [--wrap] [--color]` netezește lumina și umbra mare dintr-un strat, păstrându-i textura.
+- Rezolvă umbrele pictate pe care nu le aruncă nimic și care revin la fiecare repetare, sau o pată de soare cu marginea dreaptă.
+- `--wrap` măsoară și peste lipitura repetării, ca stratul să se repete în continuare fără cusătură.
+- `--color` egalizează fiecare culoare separat, de exemplu o ceață care spală culorile într-o parte.
 
 ## unity/: în Editorul deschis
 
@@ -139,7 +146,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
     - Zona din spatele fețelor din interfața de luptă (`portrait_zone=x|y|latura`): componenta `ZonaPortret`, desenată în timp real de camera ei.
     - Un drum dintr-un loc în altul:
       - `route=<strat>|<distanțe>|<bucăți>` pune un strat din bucăți cap la cap, nu dintr-o imagine care se repetă (`PieseStrat`). `<png>*` se repetă cât trebuie, iar `@<png>` e o bandă care ajunge la mijlocul ecranului după ce camera a mers distanța ei.
-      - `fade=<strat>|in sau out|d0|d1` face un strat îndepărtat să apară sau să dispară treptat cât merge camera (`ApareCuCamera`).
+      - `fade=<strat>|in sau out|d0|d1[|urca=N]` face un strat îndepărtat să apară sau să dispară treptat cât merge camera (`ApareCuCamera`); cu `urca=`, urcă de jos cât apare.
+      - `rare=<png>|PPU|y|paralaxă|perioadă|ordine|strat de desenare|d|stratul a cărui culoare o ia` pune ceva ce apare doar din când în când, de exemplu moara din lanuri, cam o dată la 10 ecrane.
       - `fast_key=1` pune tasta T, care grăbește timpul de 4 ori în Play.
       - O imagine mai lată de 4096 px se importă până la 8192.
     - Scena făcută intră în Build Settings, ca panoul de test s-o poată deschide.

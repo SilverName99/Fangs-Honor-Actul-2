@@ -19,13 +19,21 @@ Options:
                  must then be given to the tiles that repeat after it (the scene places them as much lower)
   --grow a,b,c   stretch each image down by that many pixels, its top staying (a forest edge whose ground stands
                  higher than the forest's: moved down instead, its trunks would end below the top edge)
+  --fit i        find for that image (counted from 1, one in the middle) the stretch down and the shift that best
+                 match both its neighbours, as they are: a forest edge between the forest and a plain
+  --slant i      for that image (one in the middle), find how far down its left end best meets its left neighbour and
+                 its right end its right neighbour, and move each column by as much, from one to the other: hills drawn
+                 higher than the plateau they come down from, flattening into a plain that stays where it is
+  --match-ends i bring that image's colours (one in the middle) to its left neighbour's at its left end and to its right
+                 neighbour's at its right end, from one to the other across it: no step in tone at either join
   --mirror i,j   mirror these images (counted from 1) left to right first: a forest edge or a road change used the
                  other way round
   --head N --head-rest p.png   keep only the first image's last N columns in the strip; the rest goes to p.png, to be
                  placed just before the strip (so the strip stays narrow enough for one texture)
   --tail N --tail-rest p.png   keep only the last image's first N columns; the rest goes to p.png, placed just after
-  --fill-bottom F  below that fraction of the height, each column's lowest ground is drawn on down to the bottom edge:
-                 a forest edge whose ground ends higher than the forest's would leave a gap above the road's verge
+  --fill-bottom F --fill-with g.png   below that fraction of the height, what is see-through gets g.png's ground under it
+                 (repeated side by side, the same rows): a forest edge whose ground ends higher than the forest's would
+                 leave a gap above the road's verge, where the sky shows
 
 Usage: python trecere.py out.png in1.png in2.png [in3.png ...] [--overlap 520] [--feather 14] [--match] [--tile]
                          [--shifts 0,0,auto] [--dy 160] [--grow 0,86,0] [--mirror 2] [--head N --head-rest p] [--tail N --tail-rest p]
@@ -46,6 +54,9 @@ ap.add_argument("--dy", type=int, default=160)
 ap.add_argument("--shifts", default="")
 ap.add_argument("--mirror", default="")
 ap.add_argument("--grow", default="")
+ap.add_argument("--fit", type=int, default=0)
+ap.add_argument("--slant", type=int, default=0)
+ap.add_argument("--match-ends", type=int, default=0)
 ap.add_argument("--head", type=int, default=0)
 ap.add_argument("--head-rest", default="")
 ap.add_argument("--tail", type=int, default=0)
@@ -53,6 +64,7 @@ ap.add_argument("--tail-rest", default="")
 ap.add_argument("--tile", action="store_true")
 ap.add_argument("--match", action="store_true")
 ap.add_argument("--fill-bottom", type=float, default=0)
+ap.add_argument("--fill-with", default="")
 ap.add_argument("--check", default="")
 a = ap.parse_args()
 O, FE = a.overlap, a.feather
@@ -142,6 +154,40 @@ for i, g in enumerate(int(x) for x in a.grow.split(",") if a.grow):
         print(f"{a.src[i]}: stretched down by {g} px")
 shifts = a.shifts.split(",") if a.shifts else ["0"] * len(imgs)
 assert len(shifts) == len(imgs), "one shift for each image"
+if a.fit:
+    i = a.fit - 1
+    Lft, Rgt = imgs[i - 1][:, -O:], imgs[i + 1][:, :O]
+    src = Image.fromarray(np.clip(imgs[i], 0, 255).astype(np.uint8), "RGBA")
+    best = None
+    for g in range(0, 241, 15):
+        st = np.array(src.resize((src.width, H + g), Image.LANCZOS)).astype(np.float32)[:H]
+        for d in range(-160, 161, 8):
+            t = shift(st, d)
+            sc = np.abs(premult(Lft) - premult(t[:, :O])).mean() + np.abs(premult(t[:, -O:]) - premult(Rgt)).mean()
+            if best is None or sc < best[0]:
+                best = (sc, g, d, t)
+    imgs[i] = best[3]
+    shifts[i] = "0"
+    print(f"{a.src[i]}: fitted, stretched down by {best[1]} px and moved {best[2]:+d} px")
+if a.slant:
+    i = a.slant - 1
+    Lft, Rgt, im = imgs[i - 1][:, -O:], imgs[i + 1][:, :O], imgs[i]
+    rng = range(-260, 261, 4)
+    dl = min(rng, key=lambda d: np.abs(premult(Lft) - premult(shift(im[:, :O], d))).mean())
+    dr = min(rng, key=lambda d: np.abs(premult(shift(im[:, -O:], d)) - premult(Rgt)).mean())
+    out = np.zeros_like(im)
+    Wi = im.shape[1]
+    for x in range(Wi):
+        d = int(round(dl + (dr - dl) * x / (Wi - 1)))
+        if d > 0:
+            out[d:, x] = im[:-d, x]
+        elif d < 0:
+            out[:d, x] = im[-d:, x]
+        else:
+            out[:, x] = im[:, x]
+    imgs[i] = out
+    shifts[i] = "0"
+    print(f"{a.src[i]}: slanted, left end moved {dl:+d} px, right end {dr:+d} px")
 if a.head:
     imgs[0] = shift(imgs[0], int(shifts[0]))
     shifts[0] = "0"
@@ -149,6 +195,30 @@ if a.head:
         save(imgs[0][:, :-a.head], a.head_rest)
         print(f"{a.head_rest}: {imgs[0].shape[1] - a.head}x{H}")
     imgs[0] = imgs[0][:, -a.head:]
+
+if a.match_ends:
+    i = a.match_ends - 1
+    im = imgs[i]
+    Wi = im.shape[1]
+
+    def lin(ref, part):
+        m = (ref[..., 3] > 200) & (part[..., 3] > 200)
+        out = []
+        for c in range(3):
+            r, p = ref[..., c][m], part[..., c][m]
+            k = r.std() / max(p.std(), 1e-3) if m.sum() > 500 else 1.0
+            out.append((k, p.mean() if m.sum() > 500 else 0.0, r.mean() if m.sum() > 500 else 0.0))
+        return out
+
+    L = lin(imgs[i - 1][:, -O:], im[:, :O])
+    R = lin(imgs[i + 1][:, :O], im[:, -O:])
+    t = (np.arange(Wi) / (Wi - 1))[None, :]
+    for c in range(3):
+        left = (im[..., c] - L[c][1]) * L[c][0] + L[c][2]
+        right = (im[..., c] - R[c][1]) * R[c][0] + R[c][2]
+        im[..., c] = np.clip(left * (1 - t) + right * t, 0, 255)
+    imgs[i] = im
+    print(f"{a.src[i]}: colours matched to both neighbours")
 
 strip = shift(imgs[0], int(shifts[0]))
 for i, nxt in enumerate(imgs[1:], 1):
@@ -175,10 +245,15 @@ if a.tile:   # the end over the start, so it repeats
     s, diff = seam(strip[:, W - O:], strip[:, :O])
     strip = np.concatenate([s, strip[:, O:W - O]], 1)
     print(f"repeat join: mean difference along the cut {diff:.1f}")
-if a.fill_bottom:   # each column's last ground goes on down, so nothing shows through under it
-    for y in range(int(a.fill_bottom * H) + 1, H):
-        hole = (strip[y, :, 3] < 250) & (strip[y - 1, :, 3] > strip[y, :, 3])
-        strip[y, hole] = strip[y - 1, hole]
+if a.fill_bottom and a.fill_with:   # another layer's ground under the gaps at the bottom, so nothing shows through
+    y0 = int(a.fill_bottom * H)
+    g = load(a.fill_with, H)
+    reps = strip.shape[1] // g.shape[1] + 1
+    under = np.concatenate([g] * reps, 1)[:, :strip.shape[1]]
+    top, bot = premult(strip[y0:]), premult(under[y0:])
+    mix = top + bot * (1 - top[..., 3:4] / 255)
+    al = mix[..., 3:4]
+    strip[y0:] = np.concatenate([np.where(al > 0, mix[..., :3] * 255 / np.maximum(al, 1e-3), 0), al], -1)
 save(strip, a.dst)
 print(f"{a.dst}: {strip.shape[1]}x{strip.shape[0]}")
 

@@ -1,4 +1,4 @@
-# Vremea pe drumul din pădure în câmpie (ca în pădure; cerul și departele câmpiei, ca ale pădurii) (panoul F2 sau tasta V în scenă): senin, ceață, ploaie ușoară, ploaie torențială (decis de autor).
+# Vremea pe drumurile dintre pădure și podiș (sau câmpie): ca în pădure; cerul și departele celuilalt loc, ca ale pădurii (panoul F2 sau tasta V în scenă): senin, ceață, ploaie ușoară, ploaie torențială (decis de autor).
 # Doar din lumini, culori și particule, fără imagini noi. Vremea se pune peste momentul zilei: lumina e mai cenușie și mai
 # slabă pe ceață și pe ploaie, iar lumina torțelor mai slabă și mai scurtă. Efectele ceții și ale ploii torențiale în
 # luptă și pe drum se hotărăsc mai târziu.
@@ -9,7 +9,7 @@ vreme=Ploaie usoara|0.8|0.4|0.12|0.45|0.75
 vreme=Ploaie torentiala|0.58|0.6|0.35|1|0.5
 # vremea de la pornire (1 = prima)
 start=1
-# cât de deasă e pânza de ceață din fața fiecărui strat, la ceață deplină (cer, cer câmpie, departe, departe câmpie, mijloc, drum, prim-plan; 0 = fără):
+# cât de deasă e pânza de ceață din fața fiecărui strat, la ceață deplină (cer, cer al celuilalt loc, departe, departe al celuilalt loc, mijloc, drum, prim-plan; 0 = fără):
 # departele aproape dispare, mijlocul se estompează, drumul doar puțin; prim-planul (în fața personajelor) e acoperit
 # doar pe forma lui, nu tot ecranul
 ceata_straturi=0.3 0.3 0.62 0.62 0.45 0.16 0.4

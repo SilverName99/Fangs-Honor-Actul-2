@@ -98,23 +98,27 @@ Decis de autor:
     - Noaptea, doi din grup poartă torțe. Bățul l-a generat Claude, la cererea autorului (Seedream 5.5, două variante, 3 credite: 254 → 251). Flacăra e din particule, cu un halou, iar lumina 2D a torței pâlpâie. Ea cade pe drum, pe personaje și pe prim-plan, nu și pe cer și pe pădurea din spate.
     - Noaptea se văd și stele mici din particule; S le arată sau le ascunde, ca să se poată compara.
     - **De hotărât de autor:** dacă ajung filtrele sau trebuie un cer de noapte generat. Claude: ziua și seara ajung; noaptea merge cu stele și torțe, dar razele de soare pictate în mijlocul pădurii se mai văd puțin, foarte întunecate.
-- **Câmpia** (cerută de autor, 13 decembrie 2026, cu 20–30 de credite pe zonă nouă): o zonă cu câmpii, de două feluri, fără plantații și cu plantații. Fără clădiri sau castele. **Moara de vânt** (decis de autor) apare doar la câmpia cu plantații și foarte rar, ca să nu pară că treci mereu pe lângă aceeași moară.
-  - **Ales de Claude: întâi câmpia fără plantații.** E baza, iar cea cu plantații îi poate refolosi cerul, departele și prim-planul, schimbând doar mijlocul și marginea drumului.
-  - **Făcut** (13 decembrie 2026): cinci straturi ca la pădure, generate cu Seedream 5.5, câte două variante. Referințele: câmpul de luptă, ferma și drumurile de țară din Actul 1, plus harta regiunii trimisă de autor.
-    - Straturile: cer larg la apus, dealuri line cu păduri de toamnă în ceață, pajiști cu copaci răzleți și un zid vechi de piatră, drum de pământ prin iarbă aurie, câteva smocuri, un scaiete și un măceș.
-    - Mijlocul și departele sunt făcute din ambele variante, una după alta, ca același copac să revină mai rar.
-    - Scenele: `Test_CampieDrum` (drumul) și `Test_LuptaCampie` (lupta). **În F2**, tabul „Luptă” are rândul nou „Locul”: pădure sau câmpie.
-    - În spatele fețelor e un mesteacăn în fața pădurii de toamnă, cu cer (`ZonaPortret`).
-    - Detaliile: `Surse/Fundaluri/Campie/README.md`.
-- **Trecerea dintre pădure și câmpie** (cerută de autor, 13 decembrie 2026: în timp ce grupul merge, sus o să fie harta, iar ar arăta bine cum iese grupul din pădure sau cum intră; autorul a lăsat la Claude ce generează).
-  - **Cum (propus de Claude):** straturile se schimbă unul câte unul, fiecare cu viteza lui, așa că pădurea se rărește treptat.
-    - Cerul și departele trec încet unul în celălalt cât merge grupul.
-    - Mijlocul are o lizieră generată: pădurea se rărește cu mesteceni tineri și tufișuri, apoi vine pajiștea. E câte una pentru ieșire și pentru intrare, ca lumina să vină mereu din stânga.
-    - Drumul are o bucată în care rădăcinile și frunzele fac loc ierbii; prim-planul se schimbă unde nu e nimic.
-  - **Făcut:** cele 5 straturi ale câmpiei și cele 6 imagini de trecere au costat 24 de credite (142,25 → 118,25).
-    - Scenele de test: `Test_DrumPadureCampie` (ieșirea din pădure) și `Test_DrumCampiePadure` (intrarea). Liziera ajunge la mijlocul ecranului după ~49 s de mers, iar T grăbește timpul de 4 ori.
-    - Sunt două scene, nu una: mijlocul abia se mișcă, iar câmpia dintre cele două lizieri ar fi cerut peste trei minute de mers.
-    - Detaliile: `Surse/Fundaluri/Trecere/README.md`.
+- **Podișul** (făcut pe 13 decembrie 2026 drept „câmpia fără plantații”). Autorul: „Astea nu sunt câmpii, sunt podișuri... dealuri mai mici.” Rămâne zonă separată, pentru că o voia oricum.
+  - Straturile: cer larg la apus, dealuri line cu păduri de toamnă în ceață, pajiști cu copaci răzleți și un zid vechi de piatră, drum prin iarbă aurie, câteva smocuri, un scaiete și un măceș.
+  - Scenele: `Test_PodisDrum` și `Test_LuptaPodis`. Detaliile: `Surse/Fundaluri/Podis/README.md`.
+  - **Reparat** (cerut de autor):
+    - zonele „blurate” de sub lizieră erau pământ întins în jos peste un gol; acum golul e acoperit cu iarbă;
+    - podișul care „apărea de după copac”, prea devreme și prea sus, apare acum abia cât se rărește pădurea și urcă de jos;
+    - umbrele: pe drum erau umbre pictate pe care nu le arunca nimic, iar pe deal o lipitură între două variante luminate diferit. Lumina e egalizată, iar dealul e făcut dintr-o singură variantă.
+- **Câmpiile** (cerut de autor: „lanuri întinse... câmpii”, plate, cu 20–30 de credite pe zonă; mână liberă la generare). Sunt două feluri:
+  - **Câmpia fără plantații**: iarbă sălbatică aurie, plată până la orizont, doi copaci singuratici, șiruri de copaci departe. Scenele `Test_CampieDrum` și `Test_LuptaCampie`.
+  - **Lanurile**: grâu, miriște cu snopi și baloți, arătură, în benzi paralele cu drumul. Scenele `Test_LanuriDrum` și `Test_LuptaLanuri`.
+  - **Moara de vânt** (decis de autor: doar la lanuri, foarte rar) apare cam o dată la 10 ecrane de mers și se întunecă odată cu lanurile.
+  - Cerul, drumul și prim-planul sunt ale podișului. **În F2**, „Locul” are acum pădure, podiș, câmpie și lanuri.
+  - Detaliile: `Surse/Fundaluri/Campie/README.md` și `Surse/Fundaluri/Lanuri/README.md`.
+- **Trecerile** (cerute de autor: cum iese grupul din pădure sau intră în ea, apoi și dintre podiș și câmpie; autorul a lăsat la Claude ce generează).
+  - **Cum (propus de Claude):** straturile se schimbă unul câte unul, fiecare cu viteza lui.
+    - Cerul și departele trec încet unul în celălalt; departele locului nou urcă de jos cât apare.
+    - Mijlocul are o imagine generată pentru fiecare trecere: liziera, dealurile care coboară, marginea lanului cu gard viu.
+    - Drumul se schimbă doar la pădure.
+  - Trecerile făcute: pădure ↔ podiș, pădure ↔ câmpie, podiș ↔ câmpie și câmpie ↔ lanuri, câte o scenă de test pentru fiecare sens (`Test_Trecere…`). T grăbește timpul.
+  - **Costul:** podișul și trecerile lui spre pădure, 24 de credite (142,25 → 118,25); câmpia, lanurile, moara și celelalte treceri, 25,5 credite (118,25 → 92,75).
+  - Detaliile: `Surse/Fundaluri/Trecere/README.md`.
 - **Drumul noaptea** (idee a autorului, de hotărât): o opțiune să continui drumul noaptea, care cere torțe, obosește mai tare, crește șansa unei ambuscade și altele de felul ăsta.
 - **Vremea** (decis de autor): ceață, ploaie ușoară și ploaie torențială, pe drum și în luptă. Ceața și ploaia torențială au efecte și în luptă, și pe drum (care anume, de hotărât). Lumina torțelor e mai slabă și mai scurtă pe ploaie și pe ceață. Torța înfiptă în pământ, în luptă, are la bază o grămăjoară de pământ (imagine generată).
   - **Făcut** (12 decembrie 2026; autorul a văzut pe parcurs):

@@ -1,46 +1,70 @@
-# Trecerea dintre pădure și câmpie
+# Trecerile dintre locuri: pădure, podiș, câmpie, lanuri
 
-Cerută de autor pe 13 decembrie 2026: în timp ce grupul merge, sus o să fie o hartă care arată unde e. Ar arăta bine cum iese grupul din pădure și cum intră în ea. Autorul a lăsat la Claude ce generează pentru asta.
+Cerute de autor pe 13 decembrie 2026: în timp ce grupul merge, sus o să fie o hartă care arată unde e. Ar arăta bine cum iese grupul din pădure sau cum intră în ea, apoi și dintre podiș și câmpie. Autorul a lăsat la Claude ce generează.
 
 ## Cum (propus de Claude)
 
-Straturile se schimbă unul câte unul, fiecare cu viteza lui, așa că pădurea se rărește treptat în loc să fie tăiată.
-- **Cerul și departele** abia se mișcă cu camera. Ar trebui să mergi mult prea mult ca să treci de o bandă de trecere pe ele, așa că se estompează unul în celălalt cât merge camera (`fade=`, componenta `ApareCuCamera`), fără imagini noi.
-- **Mijlocul** are liziera, generată: pădurea deasă care se rărește, cu mesteceni tineri, puieți și tufișuri, apoi pajiștea. Sunt două imagini, una pentru ieșire și una pentru intrare, ca lumina să vină mereu din stânga.
-- **Drumul**: o bucată în care rădăcinile, frunzele și ferigile de pe margine fac loc ierbii și trifoiului. Pentru intrarea în pădure e întoarsă în oglindă.
-- **Prim-planul**: tufișurile pădurii, apoi plantele câmpiei, lipite unde nu e nimic între ele.
+Straturile se schimbă unul câte unul, fiecare cu viteza lui. Așa pădurea se rărește treptat, iar dealurile coboară încet în câmpie.
+- **Cerul și departele** abia se mișcă cu camera, așa că trec încet unul în celălalt cât merge grupul (`fade=`, componenta `ApareCuCamera`).
+  - Se schimbă abia cât se rărește pădurea. Departele locului nou urcă de jos cât apare (`urca=`). Cerut de autor: podișul apărea prea devreme și prea sus, „de după copac”.
+- **Mijlocul** are o imagine generată pentru fiecare trecere: liziera, dealurile care coboară, marginea lanului.
+- **Drumul**, la pădure, are o bucată în care rădăcinile și frunzele fac loc ierbii (pentru intrare, întoarsă în oglindă). Câmpia și lanurile au drumul podișului, deci între ele drumul nu se schimbă.
+- **Prim-planul** se schimbă acolo unde nu e nimic.
 
-| Fișier | Ce e | Ales din |
-|---|---|---|
-| `Surse/Fundaluri/Campie/trecere_iesire_padure.png` | liziera la ieșirea din pădure (pădurea în stânga) | 2 (`variante/iesire_padure_b.png`) |
-| `Surse/Fundaluri/Campie/trecere_intrare_padure.png` | liziera la intrarea în pădure (pădurea în dreapta) | 2 (`variante/intrare_padure_b.png`) |
-| `Surse/Fundaluri/Campie/trecere_drum.png` | drumul pădurii trecând în drumul câmpiei | 2 (`variante/drum_trecere_b.png`) |
-
-Seedream 5.5, 21:9, 2k, cu referințele mijlocul (sau drumul) pădurii și cel ales al câmpiei, ca să se potrivească la amândouă capetele. Prompturile spun „the forest of image 1 ends and the open meadow of image 2 begins, read from left to right” (la intrare, invers) și cer aceeași scară, aceeași înălțime a pământului și același stil.
+| Trecerea | Mijlocul (generat) | Drumul și prim-planul | Cerul și departele |
+|---|---|---|---|
+| pădure ↔ podiș | `Podis/trecere_iesire_padure.png`, `trecere_intrare_padure.png` | benzile pădure ↔ podiș | se estompează |
+| pădure ↔ câmpie | `Campie/trecere_iesire_padure.png`, `trecere_intrare_padure.png` | aceleași ca la podiș | se estompează |
+| podiș ↔ câmpie | `Campie/trecere_din_podis.png`, `trecere_spre_podis.png` | la fel (ale podișului) | departele se estompează |
+| câmpie ↔ lanuri | `Lanuri/trecere_din_campie.png` (pentru întoarcere, în oglindă) | la fel | la fel |
 
 ## Benzile și bucățile
 
-`Tools/fundal/trecere.py` lipește, fără cusătură, ultima parte a unei repetări din pădure, liziera și prima parte a unei repetări din câmpie, într-o bandă de cel mult 4080 px. Restul celor două repetări merge în două bucăți puse chiar înainte și chiar după bandă. Toate sunt în `Assets/Art/Fundaluri/Trecere/`: `Iesire_<strat>.png`, `Iesire_<strat>_Inainte.png`, `Iesire_<strat>_Dupa.png` și la fel pentru `Intrare_`.
-- **Liziera ieșirii** e întinsă în jos cu 90 px (`--grow`), ca pământul ei să stea la înălțimea pădurii, iar trunchiurile să ajungă tot până sus.
-- **Liziera intrării** e ridicată cu 64 px, unde se potrivește cel mai bine la amândouă capetele.
-- Sub amândouă, pământul e prelungit în jos (`--fill-bottom 0.8`), altfel se vedea cerul printre ele și iarba din spatele drumului.
+`Tools/fundal/trecere.py` lipește, fără cusătură, ultima parte a unei repetări din primul loc, imaginea de trecere și prima parte a unei repetări din al doilea loc, într-o bandă de cel mult 4080 px. Restul celor două repetări merge în bucăți puse chiar înainte și chiar după bandă. Toate sunt în `Assets/Art/Fundaluri/Trecere/`, numite `<De>_<La>_<strat>.png`, `_Inainte.png` și `_Dupa.png`, de exemplu `Padure_Campie_Mijloc.png`.
+- **Înălțimea**: o imagine de trecere nu stă la aceeași înălțime cu vecinii ei.
+  - La lizieră, unealta caută singură cât s-o întindă în jos și cât s-o miște (`--fit`), ca trunchiurile să ajungă tot sus.
+  - Între podiș și câmpie, își înclină treptat un capăt (`--slant`), pentru că podișul e coborât, iar câmpia nu.
+- **Culorile** imaginii de trecere sunt aduse la ale vecinului din stânga la un capăt și la ale celui din dreapta la celălalt (`--match-ends`). Fără asta, pe drum se vedea o treaptă de ton, ca o umbră.
+- **Golul de jos**: sub lizieră rămânea un gol prin care se vedea cerul, deasupra ierbii din spatele drumului. Prima dată l-am umplut întinzând pământul în jos, iar autorul a văzut „zone blurate”. Acum sub goluri vine iarba locului (`--fill-bottom 0.8 --fill-with`).
 
-Scenele, cu bucățile puse cap la cap (`route=`) și liziera la mijlocul ecranului după 110 unități de mers (~49 s):
-- `Test_DrumPadureCampie` (`trecere_padure_campie.txt`): grupul iese din pădure în câmpie.
-- `Test_DrumCampiePadure` (`trecere_campie_padure.txt`): grupul intră din câmpie în pădure.
+## Scenele
 
-În Play, T grăbește timpul de 4 ori. Sunt două scene, nu una cu ieșire și intrare: mijlocul abia se mișcă, iar câmpia dintre cele două lizieri ar fi cerut peste trei minute de mers. Momentele zilei și vremea sunt cele ale pădurii, cu cerul și departele câmpiei colorate la fel ca ale ei (`trecere_momente.txt`, `trecere_vreme.txt`).
+Toate au liziera (sau trecerea) la mijlocul ecranului după 110 unități de mers (~49 s). În Play, T grăbește timpul de 4 ori.
+
+| Scena | Fișierul |
+|---|---|
+| `Test_TrecerePadurePodis`, `Test_TrecerePodisPadure` | `trecere_padure_podis.txt`, `trecere_podis_padure.txt` |
+| `Test_TrecerePadureCampie`, `Test_TrecereCampiePadure` | `trecere_padure_campie.txt`, `trecere_campie_padure.txt` |
+| `Test_TrecerePodisCampie`, `Test_TrecereCampiePodis` | `trecere_podis_campie.txt`, `trecere_campie_podis.txt` |
+| `Test_TrecereCampieLanuri`, `Test_TrecereLanuriCampie` | `trecere_campie_lanuri.txt`, `trecere_lanuri_campie.txt` (cu moara, în lanuri) |
+
+Fiecare sens are scena lui: mijlocul abia se mișcă, iar o plimbare cu amândouă trecerile ar fi cerut minute întregi de mers între ele. Momentele zilei și vremea:
+- cu pădurea: `trecere_momente.txt` și `trecere_vreme.txt` (7 straturi);
+- între podiș și câmpie: `trecere6_momente.txt` și `trecere6_vreme.txt` (6 straturi);
+- între câmpie și lanuri: ale câmpiei.
 
 ## Refacerea
 
+Benzile, în ordine (Git Bash, din rădăcina proiectului; imaginile de trecere sunt cele din tabelul de sus):
+
 ```bash
-S=Surse/Fundaluri/Campie; P=Assets/Art/Fundaluri/Padure; A=Assets/Art/Fundaluri/Campie; T=Assets/Art/Fundaluri/Trecere
-python Tools/fundal/trecere.py $T/Iesire_Mijloc.png $P/Padure_Mijloc.png $S/trecere_iesire_padure.png $A/Campie_Mijloc.png --grow 0,90,0 --head 1000 --head-rest $T/Iesire_Mijloc_Inainte.png --tail 1000 --tail-rest $T/Iesire_Mijloc_Dupa.png --fill-bottom 0.8
-python Tools/fundal/trecere.py $T/Intrare_Mijloc.png $A/Campie_Mijloc.png $S/trecere_intrare_padure.png $P/Padure_Mijloc.png --shifts 0,-64,0 --head 1000 --head-rest $T/Intrare_Mijloc_Inainte.png --tail 1000 --tail-rest $T/Intrare_Mijloc_Dupa.png --fill-bottom 0.8
-python Tools/fundal/trecere.py $T/Iesire_Drum.png $P/Padure_Drum.png $S/trecere_drum.png $A/Campie_Drum.png --shifts 0,auto,0 --dy 80 --head 1000 --head-rest $T/Iesire_Drum_Inainte.png --tail 1000 --tail-rest $T/Iesire_Drum_Dupa.png
-python Tools/fundal/trecere.py $T/Intrare_Drum.png $A/Campie_Drum.png $S/trecere_drum.png $P/Padure_Drum.png --mirror 2 --shifts 0,auto,0 --dy 80 --head 1000 --head-rest $T/Intrare_Drum_Inainte.png --tail 1000 --tail-rest $T/Intrare_Drum_Dupa.png
-python Tools/fundal/trecere.py $T/Iesire_PrimPlan.png $P/Padure_PrimPlan.png $A/Campie_PrimPlan.png --overlap 300 --feather 12 --head 1500 --head-rest $T/Iesire_PrimPlan_Inainte.png --tail 1500 --tail-rest $T/Iesire_PrimPlan_Dupa.png
-python Tools/fundal/trecere.py $T/Intrare_PrimPlan.png $A/Campie_PrimPlan.png $P/Padure_PrimPlan.png --overlap 300 --feather 12 --head 1500 --head-rest $T/Intrare_PrimPlan_Inainte.png --tail 1500 --tail-rest $T/Intrare_PrimPlan_Dupa.png
-unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/trecere_padure_campie.txt"]'
-unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/trecere_campie_padure.txt"]'
+P=Assets/Art/Fundaluri/Padure; PO=Assets/Art/Fundaluri/Podis; A=Assets/Art/Fundaluri/Campie; AL=Assets/Art/Fundaluri/Lanuri; T=Assets/Art/Fundaluri/Trecere
+SP=Surse/Fundaluri/Podis; SC=Surse/Fundaluri/Campie; SL=Surse/Fundaluri/Lanuri
+b() { python Tools/fundal/trecere.py "$@"; }
+r() { echo --head 1000 --head-rest $T/$1_Inainte.png --tail 1000 --tail-rest $T/$1_Dupa.png; }
+b $T/Padure_Podis_Mijloc.png $P/Padure_Mijloc.png $SP/trecere_iesire_padure.png $PO/Podis_Mijloc.png --grow 0,90,0 --match-ends 2 $(r Padure_Podis_Mijloc) --fill-bottom 0.8 --fill-with $PO/Podis_Mijloc.png
+b $T/Podis_Padure_Mijloc.png $PO/Podis_Mijloc.png $SP/trecere_intrare_padure.png $P/Padure_Mijloc.png --shifts 0,-64,0 --match-ends 2 $(r Podis_Padure_Mijloc) --fill-bottom 0.8 --fill-with $PO/Podis_Mijloc.png
+b $T/Padure_Podis_Drum.png $P/Padure_Drum.png $SP/trecere_drum.png $PO/Podis_Drum.png --shifts 0,auto,0 --dy 80 --match-ends 2 $(r Padure_Podis_Drum)
+b $T/Podis_Padure_Drum.png $PO/Podis_Drum.png $SP/trecere_drum.png $P/Padure_Drum.png --mirror 2 --shifts 0,auto,0 --dy 80 --match-ends 2 $(r Podis_Padure_Drum)
+b $T/Padure_Podis_PrimPlan.png $P/Padure_PrimPlan.png $PO/Podis_PrimPlan.png --overlap 300 --feather 12 --head 1500 --head-rest $T/Padure_Podis_PrimPlan_Inainte.png --tail 1500 --tail-rest $T/Padure_Podis_PrimPlan_Dupa.png
+b $T/Podis_Padure_PrimPlan.png $PO/Podis_PrimPlan.png $P/Padure_PrimPlan.png --overlap 300 --feather 12 --head 1500 --head-rest $T/Podis_Padure_PrimPlan_Inainte.png --tail 1500 --tail-rest $T/Podis_Padure_PrimPlan_Dupa.png
+b $T/Padure_Campie_Mijloc.png $P/Padure_Mijloc.png $SC/trecere_iesire_padure.png $A/Campie_Mijloc.png --fit 2 --match-ends 2 $(r Padure_Campie_Mijloc) --fill-bottom 0.8 --fill-with $A/Campie_Mijloc.png
+b $T/Campie_Padure_Mijloc.png $A/Campie_Mijloc.png $SC/trecere_intrare_padure.png $P/Padure_Mijloc.png --fit 2 --match-ends 2 $(r Campie_Padure_Mijloc) --fill-bottom 0.8 --fill-with $A/Campie_Mijloc.png
+b $T/Podis_Campie_Mijloc.png $PO/Podis_Mijloc.png $SC/trecere_din_podis.png $A/Campie_Mijloc.png --slant 2 --match-ends 2 $(r Podis_Campie_Mijloc) --fill-bottom 0.8 --fill-with $A/Campie_Mijloc.png
+b $T/Campie_Podis_Mijloc.png $A/Campie_Mijloc.png $SC/trecere_spre_podis.png $PO/Podis_Mijloc.png --slant 2 --match-ends 2 $(r Campie_Podis_Mijloc) --fill-bottom 0.8 --fill-with $PO/Podis_Mijloc.png
+b $T/Campie_Lanuri_Mijloc.png $A/Campie_Mijloc.png $SL/trecere_din_campie.png $AL/Lanuri_Mijloc.png --slant 2 --match-ends 2 $(r Campie_Lanuri_Mijloc) --fill-bottom 0.6 --fill-with $A/Campie_Mijloc.png
+b $T/Lanuri_Campie_Mijloc.png $AL/Lanuri_Mijloc.png $SL/trecere_din_campie.png $A/Campie_Mijloc.png --mirror 2 --slant 2 --match-ends 2 $(r Lanuri_Campie_Mijloc) --fill-bottom 0.6 --fill-with $A/Campie_Mijloc.png
+# la lanuri, ceața semitransparentă de sus a benzii (rândurile 0..760, alfa sub 200) e tăiată, ca la câmpie
 ```
+
+Apoi fiecare scenă: `unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/<fișierul>"]'`.

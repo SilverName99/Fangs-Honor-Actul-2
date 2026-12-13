@@ -1,4 +1,4 @@
-# Drumul prin câmpie (fără plantații), văzut din lateral (grupul care merge, ca în Darkest Dungeon), la 1920×1080.
+# Drumul prin câmpie (câmpia plată, fără plantații), văzut din lateral (grupul care merge, ca în Darkest Dungeon), la 1920×1080.
 # Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Campie/campie_drum.txt"]'
 scene=Assets/Scenes/Test_CampieDrum.unity
 # 1080 px = 25.2 unități, deci 42.9 px pe unitate: Vale (6.3-6.5 unități) are ~275 px, iar 6 personaje la 6.5 unități
@@ -7,16 +7,16 @@ camera_size=12.6
 # tălpile (y = 0) la ~190 px de marginea de jos a ecranului
 camera_y=8.2
 # layer=nume|imagine|PPU|y-ul marginii de jos|paralaxă (1 = cu camera, 0 = solul, sub 0 = în față)|ordinea de desenare|stratul de desenare
-# Aceleași mărimi și înălțimi ca în pădure (padure_drum.txt), ca trecerea dintre ele să se potrivească; mijlocul
-# câmpiei e coborât în imagine cu 178 px, iar prim-planul cu 30 px (Surse/Fundaluri/Campie/README.md).
+# Aceleași mărimi ca în pădure și pe podiș; cerul, drumul și prim-planul sunt ale podișului. Departele stă mai sus (y 7,8),
+# deasupra orizontului câmpiei, care e mai sus decât al pădurii.
 # Cerul, departele și mijlocul stau pe stratul de desenare „Fundal”, unde nu ajunge lumina torțelor.
-layer=Cer|Assets/Art/Fundaluri/Campie/Campie_Cer.png|49|-5.4|0.97|-50|Fundal
-layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|3.8|0.85|-40|Fundal
+layer=Cer|Assets/Art/Fundaluri/Podis/Podis_Cer.png|49|-5.4|0.97|-50|Fundal
+layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|7.8|0.85|-40|Fundal
 layer=Mijloc|Assets/Art/Fundaluri/Campie/Campie_Mijloc.png|68|2.0|0.55|-30|Fundal
 # drumul: banda de pământ are ~170 px pe ecran, iar tălpile stau pe mijlocul ei
-layer=Drum|Assets/Art/Fundaluri/Campie/Campie_Drum.png|60|-4.47|0|-20
+layer=Drum|Assets/Art/Fundaluri/Podis/Podis_Drum.png|60|-4.47|0|-20
 # prim-planul stă doar sub drum (cel mai înalt tufiș, 263 px din imagine, are ~130 px pe ecran), deci nu acoperă personajele
-layer=PrimPlan|Assets/Art/Fundaluri/Campie/Campie_PrimPlan.png|87|-6.14|-0.45|50
+layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
 # group=prefab|câți|distanța medie dintre doi|cât de adânc e drumul pe care stau|viteza|cât merg (s)|unde e mijlocul grupului pe ecran (0 = stânga, 1 = dreapta)|sămânța așezării
 # Grupul pe drum (cerut de autor): cei 6 ca un grup în stânga-mijlocului ecranului, așezați puțin la întâmplare, nu soldățește,
 # mai distanțați, unii mai în spate pe drum, nu pe rânduri. 6 e maximul de personaje din grup. Unul după altul la ~2.9 unități

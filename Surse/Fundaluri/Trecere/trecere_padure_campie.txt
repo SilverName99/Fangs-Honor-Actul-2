@@ -1,27 +1,27 @@
-# Drumul din pădure în câmpie: ieșirea din pădure (cerut de autor: „cum ieșim din pădure sau cum intrăm în pădure”), la
-# 1920×1080, ca drumul prin pădure (padure_drum.txt), cu aceleași mărimi.
-# Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/trecere_padure_campie.txt"]'
-scene=Assets/Scenes/Test_DrumPadureCampie.unity
+# Drumul din pădure în câmpie: ieșirea din pădure în câmpia plată (cerut de autor), la 1920×1080, ca drumul prin pădure.
+# Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/Test_TrecerePadureCampie"]'
+scene=Assets/Scenes/Test_TrecerePadureCampie.unity
 camera_size=12.6
 camera_y=8.2
 # Straturile se schimbă unul câte unul, fiecare cu viteza lui, așa că pădurea se rărește treptat (propus de Claude):
 # - cerul și departele, care abia se mișcă, trec încet unul în celălalt cât merge camera (fade=);
-# - mijlocul, drumul și prim-planul sunt bucăți puse cap la cap (route=): pădurea, liziera, câmpia, cu
-#   pădurea (intrarea înapoi: trecere_campie_padure.txt). Benzile de trecere și bucățile de dinainte și de după ele: Tools/fundal/trecere.py (README-ul de aici).
+# - mijlocul, drumul și prim-planul sunt bucăți puse cap la cap (route=): pădurea, liziera, podișul, cu
+#   pădurea (intrarea înapoi: trecere_podis_padure.txt). Benzile de trecere și bucățile de dinainte și de după ele: Tools/fundal/trecere.py (README-ul de aici).
 layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50|Fundal
-layer=CerCampie|Assets/Art/Fundaluri/Campie/Campie_Cer.png|49|-5.4|0.97|-49|Fundal
+layer=CerCampie|Assets/Art/Fundaluri/Podis/Podis_Cer.png|49|-5.4|0.97|-49|Fundal
 layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40|Fundal
-layer=DepartaCampie|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|3.8|0.85|-39|Fundal
+layer=DeparteCampie|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|7.8|0.85|-39|Fundal
 layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30|Fundal
 layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum.png|60|-4.47|0|-20
 layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
-# Ieșirea din pădure (liziera) e la mijlocul ecranului după 110 unități de mers (~49 s; T grăbește timpul).
-route=Mijloc|110|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png*,Assets/Art/Fundaluri/Trecere/Iesire_Mijloc_Inainte.png,@Assets/Art/Fundaluri/Trecere/Iesire_Mijloc.png,Assets/Art/Fundaluri/Trecere/Iesire_Mijloc_Dupa.png,Assets/Art/Fundaluri/Campie/Campie_Mijloc.png*
-route=Drum|110|Assets/Art/Fundaluri/Padure/Padure_Drum.png*,Assets/Art/Fundaluri/Trecere/Iesire_Drum_Inainte.png,@Assets/Art/Fundaluri/Trecere/Iesire_Drum.png,Assets/Art/Fundaluri/Trecere/Iesire_Drum_Dupa.png,Assets/Art/Fundaluri/Campie/Campie_Drum.png*
-route=PrimPlan|110|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png*,Assets/Art/Fundaluri/Trecere/Iesire_PrimPlan_Inainte.png,@Assets/Art/Fundaluri/Trecere/Iesire_PrimPlan.png,Assets/Art/Fundaluri/Trecere/Iesire_PrimPlan_Dupa.png,Assets/Art/Fundaluri/Campie/Campie_PrimPlan.png*
-fade=CerCampie|in|70|150
-fade=Departe|out|70|150
-fade=DepartaCampie|in|70|150
+
+# Liziera (sau trecerea) e la mijlocul ecranului după 110 unități de mers (~49 s; T grăbește timpul).
+route=Mijloc|110|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png*,Assets/Art/Fundaluri/Trecere/Padure_Campie_Mijloc_Inainte.png,@Assets/Art/Fundaluri/Trecere/Padure_Campie_Mijloc.png,Assets/Art/Fundaluri/Trecere/Padure_Campie_Mijloc_Dupa.png,Assets/Art/Fundaluri/Campie/Campie_Mijloc.png*
+route=Drum|110|Assets/Art/Fundaluri/Padure/Padure_Drum.png*,Assets/Art/Fundaluri/Trecere/Padure_Podis_Drum_Inainte.png,@Assets/Art/Fundaluri/Trecere/Padure_Podis_Drum.png,Assets/Art/Fundaluri/Trecere/Padure_Podis_Drum_Dupa.png,Assets/Art/Fundaluri/Podis/Podis_Drum.png*
+route=PrimPlan|110|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png*,Assets/Art/Fundaluri/Trecere/Padure_Podis_PrimPlan_Inainte.png,@Assets/Art/Fundaluri/Trecere/Padure_Podis_PrimPlan.png,Assets/Art/Fundaluri/Trecere/Padure_Podis_PrimPlan_Dupa.png,Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png*
+fade=CerCampie|in|100|170
+fade=Departe|out|100|170|urca=2
+fade=DeparteCampie|in|100|170|urca=4
 # grupul, ca pe drumul prin pădure, dar merge 100 s; în Play, T grăbește timpul de 4 ori
 group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|100|0.38|2
 fast_key=1

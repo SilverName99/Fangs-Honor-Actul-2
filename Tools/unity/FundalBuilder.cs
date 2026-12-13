@@ -46,10 +46,15 @@
 //         as needed (before the first fixed piece, between two anchors, after the last); "@<png>" is an anchor: its
 //         middle is in the middle of the screen once the camera has gone d1 (then d2, ...) units from its start.
 //         The strips and the pieces just before and after them come from Tools/fundal/trecere.py.
-//   fade=<layer>|in or out|<d0>|<d1>[|<d2>|<d3>]   that layer fades in (or out) while the camera goes from d0 to d1
-//         units from its start, and back between d2 and d3 (ApareCuCamera): the sky and the far hills, which barely
-//         move with the camera, change little by little
+//   fade=<layer>|in or out|<d0>|<d1>[|<d2>|<d3>][|urca=<units>]   that layer fades in (or out) while the camera goes
+//         from d0 to d1 units from its start, and back between d2 and d3 (ApareCuCamera): the sky and the far hills,
+//         which barely move with the camera, change little by little; with urca=, it rises from that much lower as it
+//         appears (and sinks as it goes)
 //   fast_key=1                               T makes time go four times faster in Play (GrabesteTimpul), for long walks
+//   rare=<png>|<pixels per unit>|<y of its bottom>|<parallax factor>|<period>|<sorting order>|<sorting layer>|<d>|<layer>
+//         something seen only now and then (a windmill on the fields): one copy that comes round once the camera has
+//         gone <period> / (1 - factor) units, first in the middle of the screen after d units of walking; it takes the
+//         named layer's colour (the time of day, the fog) through PieseStrat
 // The scene is added to the Build Settings (so the test panel can load it).
 //   group=<prefab>|<count>|<spacing>|<depth>|<speed>|<walk seconds>|<group centre on screen>|<seed>
 //         a group of characters (with TestMers) walking right together, set a little at random, not in ranks: one
@@ -291,6 +296,7 @@ public static class FundalBuilder
         Lights(spec, global, layerRenderers, camGo, screenW, size, camY, log);
         Routes(spec, layerRenderers, camGo.transform, screenW, log);
         PortraitZone(spec, log);
+        Rare(spec, layerRenderers, camGo.transform, log);
         if (spec.ContainsKey("fast_key")) new GameObject("Grabeste timpul").AddComponent<GrabesteTimpul>();
         EditorSceneManager.SaveScene(scene, scenePath);
         var inBuild = EditorBuildSettings.scenes.ToList();
@@ -409,9 +415,12 @@ public static class FundalBuilder
         }
         foreach (var line in spec.TryGetValue("fade", out var fl) ? fl : new List<string>())
         {
-            var f = line.Split('|').Select(x => x.Trim()).ToArray();
+            var all = line.Split('|').Select(x => x.Trim()).ToArray();
+            var f = all.Where(x => !x.StartsWith("urca=")).ToArray();
             var sr = layers.FirstOrDefault(l => l.name == f[0]) ?? throw new Exception("fade: no layer " + f[0]);
             var ap = sr.gameObject.AddComponent<ApareCuCamera>();
+            var urca = all.FirstOrDefault(x => x.StartsWith("urca="));
+            if (urca != null) ap.urcare = float.Parse(urca.Substring(5), CI);
             ap.camera = cam;
             ap.apare = f[1] == "in";
             float D(int i) => camStart + float.Parse(f[i], CI);
@@ -421,6 +430,33 @@ public static class FundalBuilder
             c.a = ap.apare ? 0f : 1f;
             sr.color = c;
             log.Append($"fade {f[0]} {f[1]} at camera +{f[2]}..{f[3]}{(f.Length > 5 ? $", back +{f[4]}..{f[5]}" : "")}; ");
+        }
+    }
+
+    // Something seen only now and then along the way (rare=).
+    static void Rare(Dictionary<string, List<string>> spec, List<SpriteRenderer> layers, Transform cam, StringBuilder log)
+    {
+        foreach (var line in spec.TryGetValue("rare", out var rl) ? rl : new List<string>())
+        {
+            var f = line.Split('|').Select(x => x.Trim()).ToArray();
+            float N(int i) => float.Parse(f[i], CI);
+            float factor = N(3), period = N(4), first = N(7);
+            var go = new GameObject(Path.GetFileNameWithoutExtension(f[0]));
+            // in the middle of the screen once the camera has gone `first`: start + first * factor = camStart + first
+            go.transform.position = new Vector3(cam.position.x + first * (1f - factor), N(2), 0f);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = Layer(f[0], N(1));
+            sr.sortingOrder = (int)N(5);
+            if (f[6] != "") sr.sortingLayerID = SortingLayerId(f[6]);
+            var par = go.AddComponent<Paralaxa>();
+            par.camera = cam;
+            par.factor = factor;
+            par.repetare = period;
+            var layer = layers.FirstOrDefault(l => l.name == f[8]) ?? throw new Exception("rare: no layer " + f[8]);
+            var ps = go.AddComponent<PieseStrat>();
+            ps.sursa = layer;
+            ps.piese = new[] { sr };
+            log.Append($"rare {go.name}: first after {first} units, then every {period / (1f - factor):0} units of walking, coloured like {f[8]}; ");
         }
     }
 

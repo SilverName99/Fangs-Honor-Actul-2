@@ -1,4 +1,4 @@
-# Lupta de test în câmpie (panoul F2 o pornește, cu locul „Câmpie”): pe același fundal ca drumul prin câmpie.
+# Lupta de test în câmpie (panoul F2 o pornește, cu locul „Câmpie”): pe același fundal ca drumul.
 # Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Campie/campie_lupta.txt"]'
 scene=Assets/Scenes/Test_LuptaCampie.unity
 # camera mai aproape decât pe drum (1080 px = 22 de unități, 49 px pe unitate): Vale în luptă are ~325 px, aproape o treime
@@ -12,11 +12,11 @@ camera_x=2.9
 # cât acoperă jos interfața, în pixeli la 1080 (sub ea poate lipsi desenul)
 ui_bottom=280
 # straturile, la fel ca pe drum (campie_drum.txt)
-layer=Cer|Assets/Art/Fundaluri/Campie/Campie_Cer.png|49|-5.4|0.97|-50|Fundal
-layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|3.8|0.85|-40|Fundal
+layer=Cer|Assets/Art/Fundaluri/Podis/Podis_Cer.png|49|-5.4|0.97|-50|Fundal
+layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|7.8|0.85|-40|Fundal
 layer=Mijloc|Assets/Art/Fundaluri/Campie/Campie_Mijloc.png|68|2.0|0.55|-30|Fundal
-layer=Drum|Assets/Art/Fundaluri/Campie/Campie_Drum.png|60|-4.47|0|-20
-layer=PrimPlan|Assets/Art/Fundaluri/Campie/Campie_PrimPlan.png|87|-6.14|-0.45|50
+layer=Drum|Assets/Art/Fundaluri/Podis/Podis_Drum.png|60|-4.47|0|-20
+layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
 # momentul zilei; noaptea, stele și două torțe înfipte în pământ, în spatele aliaților (în luptă au mâinile ocupate)
 moments=Surse/Fundaluri/Campie/campie_momente.txt
 stars=1
@@ -24,9 +24,9 @@ stars=1
 weather=Surse/Fundaluri/Campie/campie_vreme.txt
 ground_torch=-0.6,1.7
 ground_torch=-14.8,1.7
-# zona din fundal din spatele fețelor (ZonaPortret): un mesteacăn în fața pădurii de toamnă, cu cer, deasupra aliaților
-# (aleasă de Claude din 5, 13 decembrie 2026; destul de sus ca să nu intre niciun luptător)
-portrait_zone=-12|13|8
+# zona din fundal din spatele fețelor (ZonaPortret): un copac singuratic, șiruri de copaci la orizont și un nor, deasupra
+# luptătorilor (aleasă de Claude din 5, 13 decembrie 2026)
+portrait_zone=-2|13|8
 # battle=aliat|inamic|x-ul aliatului din față|distanța dintre aliați|x-ul inamicului din față|distanța dintre inamici|y-ul liniei de jos|y-ul liniei de sus|câți aliați|câți inamici|imaginile de lovitură ale aliatului|ale inamicului (din Surse/lovituri.txt)|fișa aliatului|fișa inamicului (din Surse/luptatori.txt)|tema interfeței (Surse/interfata.txt)|obiectele grupului
 # Fiecare tabără: 2 linii (sus = mai în spate pe drum, desenată în spate) cu câte 3 locuri: față, mijloc, spate (decis de
 # autor). Fiecare loc de sus stă exact deasupra celui de jos (cerut de autor). Liniile sunt la 2.8 unități (~140 px) una

@@ -1,0 +1,36 @@
+# Drumul de pe podiș în pădure: intrarea în pădure (cerut de autor: „cum ieșim din pădure sau cum intrăm în pădure”), la
+# 1920×1080, ca drumul prin pădure (padure_drum.txt), cu aceleași mărimi.
+# Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/trecere_podis_padure.txt"]'
+scene=Assets/Scenes/Test_TrecerePodisPadure.unity
+camera_size=12.6
+camera_y=8.2
+# Straturile se schimbă unul câte unul, fiecare cu viteza lui, așa că pădurea se rărește treptat (propus de Claude):
+# - cerul și departele, care abia se mișcă, trec încet unul în celălalt cât merge camera (fade=);
+# - mijlocul, drumul și prim-planul sunt bucăți puse cap la cap (route=): podișul, liziera, pădurea, cu
+#   pădurea (ieșirea: trecere_padure_podis.txt). Benzile de trecere și bucățile de dinainte și de după ele: Tools/fundal/trecere.py (README-ul de aici).
+layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50|Fundal
+layer=CerPodis|Assets/Art/Fundaluri/Podis/Podis_Cer.png|49|-5.4|0.97|-49|Fundal
+layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40|Fundal
+layer=DepartePodis|Assets/Art/Fundaluri/Podis/Podis_Departe.png|73|3.8|0.85|-39|Fundal
+layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30|Fundal
+layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum.png|60|-4.47|0|-20
+layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
+# Intrarea în pădure (liziera) e la mijlocul ecranului după 110 unități de mers (~49 s; T grăbește timpul).
+route=Mijloc|110|Assets/Art/Fundaluri/Podis/Podis_Mijloc.png*,Assets/Art/Fundaluri/Trecere/Podis_Padure_Mijloc_Inainte.png,@Assets/Art/Fundaluri/Trecere/Podis_Padure_Mijloc.png,Assets/Art/Fundaluri/Trecere/Podis_Padure_Mijloc_Dupa.png,Assets/Art/Fundaluri/Padure/Padure_Mijloc.png*
+route=Drum|110|Assets/Art/Fundaluri/Podis/Podis_Drum.png*,Assets/Art/Fundaluri/Trecere/Podis_Padure_Drum_Inainte.png,@Assets/Art/Fundaluri/Trecere/Podis_Padure_Drum.png,Assets/Art/Fundaluri/Trecere/Podis_Padure_Drum_Dupa.png,Assets/Art/Fundaluri/Padure/Padure_Drum.png*
+route=PrimPlan|110|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png*,Assets/Art/Fundaluri/Trecere/Podis_Padure_PrimPlan_Inainte.png,@Assets/Art/Fundaluri/Trecere/Podis_Padure_PrimPlan.png,Assets/Art/Fundaluri/Trecere/Podis_Padure_PrimPlan_Dupa.png,Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png*
+# Cerul și departele se schimbă abia cât se rărește pădurea (cerut de autor: podișul apărea prea devreme și prea sus,
+# „de după copac”); departele celuilalt loc urcă de jos cât apare.
+fade=CerPodis|out|50|120
+fade=Departe|in|50|120|urca=2
+fade=DepartePodis|out|50|120|urca=4
+# grupul, ca pe drumul prin pădure, dar merge 100 s; în Play, T grăbește timpul de 4 ori
+group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|100|0.38|2
+fast_key=1
+moments=Surse/Fundaluri/Trecere/trecere_momente.txt
+stars=1
+weather=Surse/Fundaluri/Trecere/trecere_vreme.txt
+clock=Assets/Art/Interfata/Tema.asset
+torches=1,4
+torch_hand=Mers|mana_fata|0.12,0
+torch_hand=Odihna|brat_fata_mana|0.1,0

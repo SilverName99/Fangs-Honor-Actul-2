@@ -27,7 +27,7 @@ namespace FangsHonor.Test
         public const string ScenaLupta = "Test_LuptaPadure";
 
         /// <summary>Where the test fight is: its scene and its name in the panel (the fight's place, chosen in F2).</summary>
-        static readonly (string scena, string nume)[] k_Locuri = { ("Test_LuptaPadure", "Pădure"), ("Test_LuptaCampie", "Câmpie") };
+        static readonly (string scena, string nume)[] k_Locuri = { ("Test_LuptaPadure", "Pădure"), ("Test_LuptaPodis", "Podiș"), ("Test_LuptaCampie", "Câmpie"), ("Test_LuptaLanuri", "Lanuri") };
 
         /// <summary>The place chosen (kept from one fight to the next while in Play).</summary>
         static int s_Loc = -1;
@@ -417,13 +417,13 @@ namespace FangsHonor.Test
         {
             Text(c, "Lupta de test.", 20f, k_TextStins, TextAlignmentOptions.Left, false);
 
-            // where: the forest or the plains (each with its own scene)
+            // where: the forest, the plateau, the plains or the fields (each with its own scene)
             Text(c, "Locul", 22f, k_Text, TextAlignmentOptions.Left, false);
             var locuri = Rand(c, 40f, 6f, Color.clear);
             for (int i = 0; i < k_Locuri.Length; i++)
             {
                 int l = i;
-                var b = Buton(locuri, k_Locuri[i].nume, () => { s_Loc = l; Reimprospateaza(); }, 120f, 40f);
+                var b = Buton(locuri, k_Locuri[i].nume, () => { s_Loc = l; Reimprospateaza(); }, 94f, 40f);
                 b.fontSize = 18f;
                 m_ButoaneLoc.Add(b.transform.parent.GetComponent<UnityEngine.UI.Image>());
             }
