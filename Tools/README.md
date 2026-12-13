@@ -32,6 +32,8 @@ Numele punctelor vin din `labels` din specificații. Punctele care nu țin de oa
 
 `underlap` (în specificații): fiecare bucată intră câțiva pixeli sub bucățile desenate deasupra ei, ca la îndoire să nu apară cusături.
 
+`haze_clean` (în specificații, `[alfa, lumină]`): scoate pixelii aproape transparenți și aproape albi, aburul lăsat de generator pe marginea desenului. Pe fundalul jocului, aburul se vede ca o pată alb-gri, de exemplu sub tivul șorțului lui Bram.
+
 `rig_overlay.py X.rig.json bucati/ contur.png [scară] [x0,y0,x1,y1]` desenează conturul fiecărei bucăți și oasele peste desen. Ce s-a completat sub alte bucăți apare hașurat. Cu el verifici și corectezi contururile.
 
 `img_align.py original.png editat.png aliniat.png` aliniază o editare a desenului, de exemplu din AI, peste original, înainte să iei din ea părți ascunse.

@@ -46,5 +46,6 @@
  "draw_order": ["picior_s", "picior_f", "trunchi", "brat_f", "topor", "carpa", "mana_f", "mana_s", "cap", "basma"],
  "mesh_cell": 22,
  "alpha_clean": [10, 245],
+ "haze_clean": [60, 150],
  "underlap": 4
 }

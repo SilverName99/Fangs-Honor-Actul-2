@@ -112,7 +112,7 @@ ScriptedImporter:
     spriteID: c71db1a1000000000000000000000000
     spriteBone:
     - name: basma
-      guid: f6dc6492bcd891b4ba3eaa0928fa70f0
+      guid: cb938d82f3633d74697c436824ffbc8a
       position: {x: 85, y: 78, z: 0}
       rotation: {x: 0, y: 0, z: -0.9333791, w: 0.358892}
       length: 110.45361
@@ -187,7 +187,7 @@ ScriptedImporter:
     spriteID: 2b783391000000000000000000000000
     spriteBone:
     - name: trunchi
-      guid: 164939af7d9770b40b05f416449c84cb
+      guid: d6ccd38cbe62bce42b434b12613ba9c9
       position: {x: 123, y: -305, z: 0}
       rotation: {x: 0, y: 0, z: 0.6883153, w: 0.72541165}
       length: 457.62976
@@ -196,7 +196,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283210239
     - name: cap
-      guid: 6d3b476548a3a3f48a12825bdc13653f
+      guid: 797db4537d5bd594c9c0665d3d35a085
       position: {x: 457.62976, y: 0.000008761883, z: 0}
       rotation: {x: 0, y: 0, z: -0.03913002, w: 0.99923414}
       length: 329.8151
@@ -2955,7 +2955,7 @@ ScriptedImporter:
     spriteID: 1e3a9374000000000000000000000000
     spriteBone:
     - name: topor
-      guid: 4e57eae69496a1f4f8ba09eac7296828
+      guid: 59cc4c9c199b7a4409d8a8602ef08065
       position: {x: 109, y: 64, z: 0}
       rotation: {x: 0, y: 0, z: 0.261751, w: 0.96513546}
       length: 765.9569
@@ -3030,7 +3030,7 @@ ScriptedImporter:
     spriteID: c0744ea2000000000000000000000000
     spriteBone:
     - name: mana_f
-      guid: 3af4341b5573fda49bc02df89d236a6f
+      guid: 1e56c038b7189fc4a89646e6a89acb65
       position: {x: 79, y: 25, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
       length: 145
@@ -3105,7 +3105,7 @@ ScriptedImporter:
     spriteID: 1eef5d95000000000000000000000000
     spriteBone:
     - name: topor
-      guid: 4e57eae69496a1f4f8ba09eac7296828
+      guid: 59cc4c9c199b7a4409d8a8602ef08065
       position: {x: 164, y: 412, z: 0}
       rotation: {x: 0, y: 0, z: 0.261751, w: 0.96513546}
       length: 765.9569
@@ -3114,7 +3114,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294927948
     - name: carpa1
-      guid: 9972066684532fd419af222674f4f7f7
+      guid: c4915f6ce99096c419acf22108a980d2
       position: {x: -86.662834, y: -43.12253, z: 0}
       rotation: {x: 0, y: 0, z: -0.91726565, w: 0.398276}
       length: 136.34148
@@ -3123,7 +3123,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921420
     - name: carpa2
-      guid: cd7f583b14300af408112d4344f843a6
+      guid: 78fb85edbb67eb94d80d0bbe9b5e6269
       position: {x: 136.34149, y: 0.0000056028366, z: 0}
       rotation: {x: 0, y: 0, z: 0.037170697, w: 0.99930894}
       length: 176.92088
@@ -4302,7 +4302,7 @@ ScriptedImporter:
     spriteID: 0795aa12000000000000000000000000
     spriteBone:
     - name: topor
-      guid: 4e57eae69496a1f4f8ba09eac7296828
+      guid: 59cc4c9c199b7a4409d8a8602ef08065
       position: {x: 152, y: 111, z: 0}
       rotation: {x: 0, y: 0, z: 0.261751, w: 0.96513546}
       length: 765.9569
@@ -4377,7 +4377,7 @@ ScriptedImporter:
     spriteID: 2496c7e3000000000000000000000000
     spriteBone:
     - name: trunchi
-      guid: 164939af7d9770b40b05f416449c84cb
+      guid: d6ccd38cbe62bce42b434b12613ba9c9
       position: {x: -197, y: -79, z: 0}
       rotation: {x: 0, y: 0, z: 0.6883153, w: 0.72541165}
       length: 457.62976
@@ -4386,7 +4386,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283210239
     - name: mana_f
-      guid: 3af4341b5573fda49bc02df89d236a6f
+      guid: 1e56c038b7189fc4a89646e6a89acb65
       position: {x: 122, y: 129, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
       length: 145
@@ -5831,7 +5831,7 @@ ScriptedImporter:
     spriteID: a2521ba7000000000000000000000000
     spriteBone:
     - name: bazin
-      guid: 1a4184864cd40d94d924a6c26b7ab077
+      guid: cda73e3b2b2c26b4f89e57fcd757739c
       position: {x: 476, y: 282, z: 0}
       rotation: {x: 0, y: 0, z: 0.6194461, w: 0.7850392}
       length: 94.59387
@@ -5840,7 +5840,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: trunchi
-      guid: 164939af7d9770b40b05f416449c84cb
+      guid: d6ccd38cbe62bce42b434b12613ba9c9
       position: {x: 106.68768, y: 44.019745, z: 0}
       rotation: {x: 0, y: 0, z: 0.09100104, w: 0.9958508}
       length: 457.62976
@@ -20505,7 +20505,7 @@ ScriptedImporter:
     spriteID: b91fcd06000000000000000000000000
     spriteBone:
     - name: bazin
-      guid: 1a4184864cd40d94d924a6c26b7ab077
+      guid: cda73e3b2b2c26b4f89e57fcd757739c
       position: {x: -64, y: 689, z: 0}
       rotation: {x: 0, y: 0, z: 0.6194461, w: 0.7850392}
       length: 94.59387
@@ -20514,7 +20514,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: coapsa_f
-      guid: f1d31dbb853885b4a9520d7422e71df6
+      guid: 940867c5affa2bb4e9f562be2031395e
       position: {x: 125.94895, y: -88.12413, z: 0}
       rotation: {x: 0, y: 0, z: -0.9260486, w: 0.3774043}
       length: 444.01013
@@ -20523,7 +20523,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4289920844
     - name: gamba_f
-      guid: 2a5a1658f33397645a6a3a11a6654f8b
+      guid: 5e30fca473e08854296a5038139dd2fa
       position: {x: 444.01013, y: 0.000018239021, z: 0}
       rotation: {x: 0, y: 0, z: -0.30432513, w: 0.95256823}
       length: 252.7924
@@ -20532,7 +20532,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294967116
     - name: laba_f
-      guid: 4a998e181ec1a324ab36fb724b2eb2b7
+      guid: 12f9b4ebdeda0dd4ea5a6a1d9c6d433d
       position: {x: 252.7924, y: 0.000010967255, z: 0}
       rotation: {x: 0, y: 0, z: 0.5059005, w: 0.86259186}
       length: 242.95885
@@ -24767,7 +24767,7 @@ ScriptedImporter:
     spriteID: 275110d0000000000000000000000000
     spriteBone:
     - name: bazin
-      guid: 1a4184864cd40d94d924a6c26b7ab077
+      guid: cda73e3b2b2c26b4f89e57fcd757739c
       position: {x: 484, y: 675, z: 0}
       rotation: {x: 0, y: 0, z: 0.6194461, w: 0.7850392}
       length: 94.59387
@@ -24776,7 +24776,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: coapsa_s
-      guid: b379a761c78f9524dae80aa301aa27dd
+      guid: 0994296404d7e1944a0637ee8ce196ca
       position: {x: 27.253393, y: 221.4097, z: 0}
       rotation: {x: 0, y: 0, z: -0.9997981, w: -0.020092372}
       length: 364.6944
@@ -24785,7 +24785,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236300
     - name: gamba_s
-      guid: e6553b0265da8de4581d78abf66a842d
+      guid: 327e89b07650a3f4da99fb46f3c90dd3
       position: {x: 364.6944, y: 0.000046133995, z: 0}
       rotation: {x: 0, y: 0, z: 0.056466512, w: 0.9984045}
       length: 254.32657
@@ -24794,7 +24794,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236223
     - name: laba_s
-      guid: a15d942919c554e49a453558e270dbca
+      guid: 273f7fd22f34b5346b243b184f8e29d4
       position: {x: 254.32654, y: 0.00003504753, z: 0}
       rotation: {x: 0, y: 0, z: -0.18134625, w: 0.9834193}
       length: 149.21796
@@ -27980,7 +27980,7 @@ ScriptedImporter:
   characterData:
     bones:
     - name: bazin
-      guid: 1a4184864cd40d94d924a6c26b7ab077
+      guid: cda73e3b2b2c26b4f89e57fcd757739c
       position: {x: 492, y: 689, z: 0}
       rotation: {x: 0, y: 0, z: 0.6194461, w: 0.7850392}
       length: 94.59387
@@ -27989,7 +27989,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283190527
     - name: trunchi
-      guid: 164939af7d9770b40b05f416449c84cb
+      guid: d6ccd38cbe62bce42b434b12613ba9c9
       position: {x: 106.68768, y: 44.019745, z: 0}
       rotation: {x: 0, y: 0, z: 0.09100104, w: 0.9958508}
       length: 457.62976
@@ -27998,7 +27998,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283210239
     - name: cap
-      guid: 6d3b476548a3a3f48a12825bdc13653f
+      guid: 797db4537d5bd594c9c0665d3d35a085
       position: {x: 457.62976, y: 0.000008761883, z: 0}
       rotation: {x: 0, y: 0, z: -0.03913002, w: 0.99923414}
       length: 329.8151
@@ -28007,7 +28007,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283229951
     - name: coapsa_s
-      guid: b379a761c78f9524dae80aa301aa27dd
+      guid: 0994296404d7e1944a0637ee8ce196ca
       position: {x: 27.253393, y: 221.4097, z: 0}
       rotation: {x: 0, y: 0, z: -0.9997981, w: -0.020092372}
       length: 364.6944
@@ -28016,7 +28016,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236300
     - name: gamba_s
-      guid: e6553b0265da8de4581d78abf66a842d
+      guid: 327e89b07650a3f4da99fb46f3c90dd3
       position: {x: 364.6944, y: 0.000046133995, z: 0}
       rotation: {x: 0, y: 0, z: 0.056466512, w: 0.9984045}
       length: 254.32657
@@ -28025,7 +28025,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4283236223
     - name: laba_s
-      guid: a15d942919c554e49a453558e270dbca
+      guid: 273f7fd22f34b5346b243b184f8e29d4
       position: {x: 254.32654, y: 0.00003504753, z: 0}
       rotation: {x: 0, y: 0, z: -0.18134625, w: 0.9834193}
       length: 149.21796
@@ -28034,7 +28034,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4284940108
     - name: coapsa_f
-      guid: f1d31dbb853885b4a9520d7422e71df6
+      guid: 940867c5affa2bb4e9f562be2031395e
       position: {x: 125.94895, y: -88.12413, z: 0}
       rotation: {x: 0, y: 0, z: -0.9260486, w: 0.3774043}
       length: 444.01013
@@ -28043,7 +28043,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4289920844
     - name: gamba_f
-      guid: 2a5a1658f33397645a6a3a11a6654f8b
+      guid: 5e30fca473e08854296a5038139dd2fa
       position: {x: 444.01013, y: 0.000018239021, z: 0}
       rotation: {x: 0, y: 0, z: -0.30432513, w: 0.95256823}
       length: 252.7924
@@ -28052,7 +28052,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294967116
     - name: laba_f
-      guid: 4a998e181ec1a324ab36fb724b2eb2b7
+      guid: 12f9b4ebdeda0dd4ea5a6a1d9c6d433d
       position: {x: 252.7924, y: 0.000010967255, z: 0}
       rotation: {x: 0, y: 0, z: 0.5059005, w: 0.86259186}
       length: 242.95885
@@ -28061,7 +28061,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294947404
     - name: topor
-      guid: 4e57eae69496a1f4f8ba09eac7296828
+      guid: 59cc4c9c199b7a4409d8a8602ef08065
       position: {x: 38.961624, y: 135.2294, z: 0}
       rotation: {x: 0, y: 0, z: -0.4744402, w: 0.8802877}
       length: 765.9569
@@ -28070,7 +28070,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294927948
     - name: mana_f
-      guid: 3af4341b5573fda49bc02df89d236a6f
+      guid: 1e56c038b7189fc4a89646e6a89acb65
       position: {x: 471.91428, y: -88.571556, z: 0}
       rotation: {x: 0, y: 0, z: 0.49736786, w: 0.86753976}
       length: 145
@@ -28079,7 +28079,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921343
     - name: carpa1
-      guid: 9972066684532fd419af222674f4f7f7
+      guid: c4915f6ce99096c419acf22108a980d2
       position: {x: -86.662834, y: -43.12253, z: 0}
       rotation: {x: 0, y: 0, z: -0.91726565, w: 0.398276}
       length: 136.34148
@@ -28088,7 +28088,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4294921420
     - name: carpa2
-      guid: cd7f583b14300af408112d4344f843a6
+      guid: 78fb85edbb67eb94d80d0bbe9b5e6269
       position: {x: 136.34149, y: 0.0000056028366, z: 0}
       rotation: {x: 0, y: 0, z: 0.037170697, w: 0.99930894}
       length: 176.92088
@@ -28097,7 +28097,7 @@ ScriptedImporter:
         serializedVersion: 2
         rgba: 4293283071
     - name: basma
-      guid: f6dc6492bcd891b4ba3eaa0928fa70f0
+      guid: cb938d82f3633d74697c436824ffbc8a
       position: {x: 186.81984, y: 113.32411, z: 0}
       rotation: {x: 0, y: 0, z: -0.9383594, w: -0.34566122}
       length: 110.45361

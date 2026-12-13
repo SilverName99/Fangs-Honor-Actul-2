@@ -43,6 +43,7 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
   "mesh_cell": 24,
   "crumb_alpha": 8,
   "alpha_clean": [12, 249],                      # optional: drop a faint haze, make a nearly opaque figure opaque
+  "haze_clean": [60, 185],                       # optional: drop nearly transparent, nearly white pixels (generator haze)
   "underlap": 3                                  # optional: each piece reaches 3 px under the pieces above it
 }
 A piece has either "bone" (rigid) or "chain" + "radii" (soft: one bone per segment, a bending band of
@@ -70,6 +71,9 @@ def load(rel):
         low, high = spec["alpha_clean"]
         a[a[..., 3] <= low] = 0
         a[a[..., 3] >= high, 3] = 255
+    if "haze_clean" in spec:  # [alpha, light]: nearly transparent and nearly white is background haze, not the figure
+        amax, light = spec["haze_clean"]
+        a[(a[..., 3] < amax) & (a[..., :3].min(axis=2) > light), 3] = 0
     return a
 
 
