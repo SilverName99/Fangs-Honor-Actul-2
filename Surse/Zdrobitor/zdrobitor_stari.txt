@@ -1,0 +1,6 @@
+# Stările Zdrobitorului (Zdrobitor.controller): deocamdată doar statul în luptă. Faza (0..1) spune de unde pornește bucla.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Zdrobitor/zdrobitor_stari.txt"]'
+controller=Assets/Art/Personaje/Zdrobitor/Zdrobitor.controller
+param=Faza,float
+cycle_offset=Faza
+state=Stat,Assets/Art/Personaje/Zdrobitor/Zdrobitor_Stat.anim
