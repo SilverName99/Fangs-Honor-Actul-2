@@ -5047,7 +5047,7 @@ MonoBehaviour:
   tema: {fileID: 11400000, guid: a1553804f8407bd4891b801902aea709, type: 2}
   obiecte: {fileID: 11400000, guid: c0a49689cf54d0645a5304562af8f006, type: 2}
   asezare: {fileID: 338879264}
-  aplecare: 0.7
+  orbita: 2.5
 --- !u!114 &338879263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5112,6 +5112,10 @@ MonoBehaviour:
   - {x: 16.7, y: 1.1}
   parametruLupta: Lupta
   stareLupta: Stat
+  peTotEcranul: 1
+  golMijloc: 2.5
+  latimeMinima: 1.7777778
+  margine: 1.2
 --- !u!4 &338879265
 Transform:
   m_ObjectHideFlags: 0
@@ -15241,6 +15245,55 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &1352050647
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1352050649}
+  - component: {fileID: 1352050648}
+  m_Layer: 0
+  m_Name: Zona portretului
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1352050648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352050647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f86bf807acc4364384bce635887e937, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Camere.ZonaPortret
+  latura: 8
+  rezolutie: 256
+  luminaMinima: 0.13
+  luminareMaxima: 8
+  luminare: {fileID: 4800000, guid: 138b5583aac185046a1f3c1c2f310b70, type: 3}
+--- !u!4 &1352050649
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352050647}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 23, y: 10, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1415530674
 GameObject:
   m_ObjectHideFlags: 0
@@ -22827,3 +22880,4 @@ SceneRoots:
   - {fileID: 1195470429}
   - {fileID: 899041973}
   - {fileID: 1903608390}
+  - {fileID: 1352050649}

@@ -109,7 +109,7 @@ namespace FangsHonor.Lupta
         /// <summary>A renderer on the strike's layer: on the camera (the blur over the whole screen) or in the world.</summary>
         SpriteRenderer Nou(string nume, int ordine, Material mat, bool peCamera)
         {
-            var go = new GameObject(nume);
+            var go = new GameObject(nume) { layer = Camere.ZonaPortret.StratEcran };   // not in the faces' background
             go.transform.SetParent(peCamera && m_Cam != null ? m_Cam.transform : transform, false);
             go.transform.localPosition = new Vector3(0f, 0f, peCamera ? 9f : 0f);
             var sr = go.AddComponent<SpriteRenderer>();
@@ -122,7 +122,7 @@ namespace FangsHonor.Lupta
 
         TextMeshPro Text(int ordine)
         {
-            var go = new GameObject("Lovitura: numar");
+            var go = new GameObject("Lovitura: numar") { layer = Camere.ZonaPortret.StratEcran };
             go.transform.SetParent(transform, false);
             var t = go.AddComponent<TextMeshPro>();
             if (tema != null && tema.FontTitlu != null) t.font = tema.FontTitlu;
@@ -242,7 +242,7 @@ namespace FangsHonor.Lupta
 
             float marime0 = m_Cam.orthographicSize;
             var nuanta = Nuanta();
-            float impact = venire + 0.04f;   // the blow lands as they meet
+            float impact = venire * 0.5f;   // the blow lands as they meet: by then they are nearly in the middle (eased in), the blade already at the target
             bool vazuti = false;
             for (float t = 0f; t < durata; t += Time.deltaTime)
             {

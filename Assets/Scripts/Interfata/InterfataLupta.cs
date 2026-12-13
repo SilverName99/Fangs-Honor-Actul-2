@@ -63,6 +63,17 @@ namespace FangsHonor.Interfata
         ConturLuptator m_Contur;
         CeasZiNoapte m_Ceas;
         UnityEngine.UI.Image m_Portret, m_PortretCer, m_Vreme, m_PanouUmbra, m_ViataBara, m_ArmuraBara;
+        UnityEngine.UI.RawImage m_PortretLoc;   // the spot of the land behind the portrait (Camere.ZonaPortret)
+
+        /// <summary>The spot of the land behind the faces, drawn live; null without one (the painted skies then).</summary>
+        Texture m_Loc
+        {
+            get
+            {
+                var z = Camere.ZonaPortret.Activa;
+                return z != null ? z.Textura : null;
+            }
+        }
         TextMeshProUGUI m_Nume, m_ViataText, m_ArmuraText, m_Info;
         readonly TextMeshProUGUI[] m_Cifre = new TextMeshProUGUI[5];
         readonly UnityEngine.UI.Image[] m_ButAbil = new UnityEngine.UI.Image[4], m_IcoAbil = new UnityEngine.UI.Image[4], m_GlowAbil = new UnityEngine.UI.Image[4];
@@ -234,7 +245,7 @@ namespace FangsHonor.Interfata
             ConstruiestePanoul();
             ConstruiesteFerestrele();
             ConstruiesteBanner();
-            m_Grupul = PanoulGrupului.Creeaza(m_Canvas, tema, m_Forme, asezare, Actualizeaza, CerCurent);
+            m_Grupul = PanoulGrupului.Creeaza(m_Canvas, tema, m_Forme, asezare, Actualizeaza, CerPe);
         }
 
         void ConstruiestePanoul()
@@ -278,6 +289,10 @@ namespace FangsHonor.Interfata
             m_PortretCer = Ui.Imagine("Cer", interior, tema.cerSenin);
             Ui.Umple(m_PortretCer.rectTransform);
             m_PortretCer.raycastTarget = false;
+            m_PortretLoc = Ui.Nou("Locul", interior).gameObject.AddComponent<UnityEngine.UI.RawImage>();
+            Ui.Umple(m_PortretLoc.rectTransform);
+            m_PortretLoc.raycastTarget = false;
+            m_PortretLoc.enabled = false;
             m_Portret = Ui.Imagine("Portret", interior, null);
             Ui.Umple(m_Portret.rectTransform);
             m_Portret.preserveAspect = true;
@@ -578,15 +593,26 @@ namespace FangsHonor.Interfata
 
         bool Noapte => m_Timp != null && (m_Timp.Ora >= 20f || m_Timp.Ora < 5.5f);
 
-        /// <summary>The sky behind the faces now: the night's at night, otherwise the weather's.</summary>
+        /// <summary>The painted sky behind the faces now, for a scene with no spot of its own: the night's at night, otherwise the weather's.</summary>
         public Sprite CerCurent() => tema.Cer(m_Timp != null ? m_Timp.VremeaCurenta : 0, Noapte);
+
+        /// <summary>
+        /// The background behind the faces (asked by the author): a fine spot of the scene's own land, drawn live, so it
+        /// follows the hour and the weather there (<see cref="Camere.ZonaPortret"/>); without one, the painted sky.
+        /// </summary>
+        void CerPe(Medalion m) => m.Cer(CerCurent(), m_Loc);
 
         void PuneCerul()
         {
-            var cer = CerCurent();
-            if (m_PortretCer != null) m_PortretCer.sprite = cer;
-            foreach (var m in m_MedRand) m.Cer(cer);
-            if (m_CarteLFata != null) m_CarteLFata.Cer(cer);
+            if (m_PortretCer != null)
+            {
+                m_PortretCer.sprite = CerCurent();
+                m_PortretCer.enabled = m_Loc == null;
+                m_PortretLoc.texture = m_Loc;
+                m_PortretLoc.enabled = m_Loc != null;
+            }
+            foreach (var m in m_MedRand) CerPe(m);
+            if (m_CarteLFata != null) CerPe(m_CarteLFata);
         }
 
         // ---------------------------------------------------------------- what the fight tells it
@@ -600,7 +626,6 @@ namespace FangsHonor.Interfata
             if (!m_Gata) return;
             int n = 0;
             float x = 6f, primul = 0f, ultimul = 0f;
-            var cer = CerCurent();
             void Pune(InLupta l, float d, bool stins, bool mare)
             {
                 if (n >= m_MedRand.Count)
@@ -614,7 +639,7 @@ namespace FangsHonor.Interfata
                 var m = m_MedRand[n++];
                 m.gameObject.SetActive(true);
                 m.Arata(l);
-                m.Cer(cer);
+                CerPe(m);
                 m.Stins(stins);
                 // the frame: gold with a moving glow for the one at turn, bronze for ours, red for the enemies
                 if (mare) m.PuneRama(tema.inelAur, 0.667f);
@@ -1025,7 +1050,7 @@ namespace FangsHonor.Interfata
                 // his card: red for an enemy, navy for ours; face on the sky, name, health and what he does
                 m_CarteLFond.sprite = l.aliat ? tema.fereastra : tema.fereastraRosie;
                 m_CarteLFata.Arata(l);
-                m_CarteLFata.Cer(CerCurent());
+                CerPe(m_CarteLFata);
                 if (l.aliat) m_CarteLFata.PuneRama(tema.medalion, 0.84f); else m_CarteLFata.PuneRama(tema.inelRosu, 0.84f);
                 m_CarteLNume.text = l.Nume;
                 m_CarteLViata.text = $"{l.viata} / {l.viataMax}" + (l.Armura > 0 ? $"   <color=#c8c8cc>armură {l.Armura}</color>" : "");

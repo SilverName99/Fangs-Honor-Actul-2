@@ -15,6 +15,7 @@ namespace FangsHonor.Interfata
         public InLupta luptator;
 
         UnityEngine.UI.Image m_Fata, m_Viata, m_Armura, m_Rama, m_Semn, m_Stins, m_Cer, m_Stralucire;
+        UnityEngine.UI.RawImage m_Loc;   // the spot of the land behind the face, when the scene has one (Camere.ZonaPortret)
         float m_D;
         bool m_Magic;
         UnityEngine.UI.Image[] m_Stari;
@@ -52,6 +53,10 @@ namespace FangsHonor.Interfata
             m.m_Cer = Ui.Imagine("Cer", fond.transform, tema.Cer(0, false), Color.white);   // the sky, after the weather
             Ui.Umple(m.m_Cer.rectTransform);
             m.m_Cer.raycastTarget = false;
+            m.m_Loc = Ui.Nou("Locul", fond.transform).gameObject.AddComponent<UnityEngine.UI.RawImage>();
+            Ui.Umple(m.m_Loc.rectTransform);
+            m.m_Loc.raycastTarget = false;
+            m.m_Loc.enabled = false;
             m.m_Fata = Ui.Imagine("Fata", fond.transform, null);
             Ui.Umple(m.m_Fata.rectTransform);
             m.m_Fata.raycastTarget = false;
@@ -91,8 +96,18 @@ namespace FangsHonor.Interfata
             return m;
         }
 
-        /// <summary>The sky behind the face (after the weather and the hour).</summary>
-        public void Cer(Sprite cer) { if (cer != null && m_Cer != null) m_Cer.sprite = cer; }
+        /// <summary>
+        /// The background behind the face: the spot of the land drawn live (<paramref name="loc"/>, from the scene's
+        /// <see cref="Camere.ZonaPortret"/>), or without one the painted sky (after the weather and the hour).
+        /// </summary>
+        public void Cer(Sprite cer, Texture loc = null)
+        {
+            if (m_Cer == null) return;
+            if (cer != null) m_Cer.sprite = cer;
+            m_Loc.texture = loc;
+            m_Loc.enabled = loc != null;
+            m_Cer.enabled = loc == null;
+        }
 
         /// <summary>
         /// Another frame round the face: <paramref name="gol"/> is how much of the frame's width its hole takes, so the
