@@ -6,7 +6,8 @@ namespace FangsHonor.Camere
     /// Moves a background layer along with the camera by a factor: 1 = stays with the camera (very far away), 0 = stays in
     /// the world (the ground the characters walk on), below 0 = passes faster than the ground (in front of the characters).
     /// With a repeat width (a tiled sprite at least one repeat wider than the screen), the layer jumps by whole repeats,
-    /// unseen, so it never runs out.
+    /// unseen, so it never runs out. While the fight camera turns (<see cref="OrbitaCamerei"/>), the layer slides as if the
+    /// camera had moved sideways by as much as the turn.
     /// </summary>
     public class Paralaxa : MonoBehaviour
     {
@@ -34,7 +35,7 @@ namespace FangsHonor.Camere
         {
             if (camera == null)
                 return;
-            float x = m_Start.x + (camera.position.x - m_CameraStart) * factor;
+            float x = m_Start.x + (camera.position.x - m_CameraStart + OrbitaCamerei.Deplasare) * factor;
             if (repetare > 0f)
                 x += Mathf.Round((camera.position.x - x) / repetare) * repetare;
             transform.position = new Vector3(x, m_Start.y, m_Start.z);

@@ -394,7 +394,7 @@ namespace FangsHonor.Lupta
             for (int i = 0; i < mutari.Count; i++)
             {
                 var (l, loc) = mutari[i];
-                Vector3 d = asezare.Locul(l.aliat, loc) - asezare.Locul(l.aliat, l.loc);
+                Vector3 d = asezare.Mutare(l, l.loc, loc);
                 de[i] = l.transform.position;
                 spre[i] = de[i] + d;
                 l.loc = loc;

@@ -30,4 +30,6 @@ ground_torch=-14.8,1.7
 # de alta, ca din cei de sus să se vadă cam până la brâu (brâul lui Vale e la ~3.9 unități de tălpi, iar el are 6.6);
 # amândouă stau pe banda de pământ a drumului (y -2.35 .. 1.7). Lupii (~5,6 unități lungime) sunt mai lungi decât Vale,
 # deci locurile lor sunt mai rare. Fără panou: 4 contra 4.
+# În joc, coloanele se întind după cameră pe toată lățimea ecranului (cerut de autor; AsezareLupta.peTotEcranul), deci
+# x-urile și distanțele de aici contează doar cu întinderea oprită; y-urile liniilor rămân.
 battle=Assets/Art/Personaje/Vale/Vale.prefab|Assets/Art/Personaje/Lup/Lup.prefab|-2.6|4.6|4.9|5.9|-1.7|1.1|4|4|Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Lup.asset|Assets/Date/Luptatori/Vale.asset|Assets/Date/Luptatori/Lup.asset|Assets/Art/Interfata/Tema.asset|Assets/Date/ObiecteGrup.asset

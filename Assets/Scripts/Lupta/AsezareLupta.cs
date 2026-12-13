@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -8,7 +9,8 @@ namespace FangsHonor.Lupta
     /// Sets up a test fight: allies on the left, enemies on the right, each side on 2 lines (the upper one further back
     /// on the road, drawn behind, each place right above one of the lower line) with 3 places each: front (towards the
     /// middle), middle and back. Places fill from the
-    /// front: front low, front high, middle low, middle high, back low, back high. Everyone stands in the fighting stance,
+    /// front: front low, front high, middle low, middle high, back low, back high. With <see cref="peTotEcranul"/> the
+    /// columns spread with the camera, from the gap in the middle to the screen's edges. Everyone stands in the fighting stance,
     /// each starting their loop at another point. Who fights comes from the test panel (<see cref="Cerut"/>: one sheet
     /// per place, each with its prefab and strike images) or, without it, <see cref="aliati"/> copies of
     /// <see cref="aliat"/> and <see cref="inamici"/> of <see cref="inamic"/>. Each one gets an <see cref="InLupta"/> with
@@ -59,10 +61,82 @@ namespace FangsHonor.Lupta
         [Tooltip("Starea de luptă din Animator.")]
         public string stareLupta = "Stat";
 
+        [Header("Pe toată lățimea ecranului")]
+        [Tooltip("Coloanele se întind după cameră, de la golul din mijloc până la marginile ecranului (cerut de autor); altfel rămân x-urile de mai sus.")]
+        public bool peTotEcranul = true;
+
+        [Tooltip("Golul dintre cele două tabere, la mijlocul ecranului, în unități.")]
+        public float golMijloc = 2.5f;
+
+        [Tooltip("Cât rămâne liber la marginea ecranului, în unități (și pentru rotirea camerei, care apropie și mărește tabăra de la rând).")]
+        public float margine = 1.2f;
+
+        float m_Cx, m_Hw;
+        bool m_Intins;
+        readonly Dictionary<InLupta, float> m_Jumatate = new Dictionary<InLupta, float>();
+
         void Start()
         {
             PuneTabara(true, Cerut?.aliati, aliati, aliat, imaginiAliat, fisaAliat);
             PuneTabara(false, Cerut?.inamici, inamici, inamic, imaginiInamic, fisaInamic);
+            if (peTotEcranul) Intinde();
+            var orbita = FangsHonor.Camere.OrbitaCamerei.Pe(Camera.main);
+            if (orbita != null)
+                foreach (var l in aliatiPusi.Concat(inamiciPusi)) orbita.corpuri.Add(l.transform);
+        }
+
+        /// <summary>Spreads each side's 3 columns over its half of the screen: the front one by the gap in the middle,
+        /// the back one by the screen's edge, the middle one halfway. How far in from the middle and from the edge
+        /// comes from a usual fighter of that side (the median width: one long tiger does not squeeze all the others).</summary>
+        void Intinde()
+        {
+            var cam = Camera.main;
+            if (cam == null || !cam.orthographic) return;
+            m_Cx = cam.transform.position.x;
+            m_Hw = cam.orthographicSize * cam.aspect;
+            m_Intins = true;
+            IntindeTabara(true, aliatiPusi);
+            IntindeTabara(false, inamiciPusi);
+        }
+
+        void IntindeTabara(bool esteAliat, List<InLupta> pusi)
+        {
+            var locuri = esteAliat ? locuriAliati : locuriInamici;
+            var jumatati = new List<float>();
+            foreach (var l in pusi)
+            {
+                float j = l.Margini().extents.x;
+                m_Jumatate[l] = j;
+                jumatati.Add(j);
+            }
+            jumatati.Sort();
+            float j0 = jumatati.Count > 0 ? jumatati[jumatati.Count / 2] : 2f;
+            float s = esteAliat ? -1f : 1f;
+            float fata = golMijloc * 0.5f + j0, spate = Mathf.Max(fata, m_Hw - margine - j0);   // from the middle
+            for (int i = 0; i < Locuri; i++)
+                locuri[i] = new Vector2(m_Cx + s * Mathf.Lerp(fata, spate, Loc(i).coloana / 2f), locuri[i].y);
+            foreach (var l in pusi)
+                l.transform.position += new Vector3(LoculX(l, l.loc) - l.Margini().center.x, 0f, 0f);
+        }
+
+        /// <summary>Where a fighter's middle stands at a place: the place, moved only as much as keeps all of him
+        /// between the screen's edge and the gap in the middle (a long tiger at the back keeps its tail on screen).</summary>
+        float LoculX(InLupta l, int loc)
+        {
+            float x = Locul(l.aliat, loc).x;
+            if (!m_Intins || !m_Jumatate.TryGetValue(l, out float j)) return x;
+            float s = l.aliat ? -1f : 1f;
+            float aproape = golMijloc * 0.5f + j, departe = m_Hw - margine - j;
+            float d = s * (x - m_Cx);
+            d = departe >= aproape ? Mathf.Clamp(d, aproape, departe) : (aproape + departe) * 0.5f;
+            return m_Cx + s * d;
+        }
+
+        /// <summary>How far a fighter moves going from one place to another.</summary>
+        public Vector3 Mutare(InLupta l, int de, int la)
+        {
+            Vector2 a = Locul(l.aliat, de), b = Locul(l.aliat, la);
+            return new Vector3(LoculX(l, la) - LoculX(l, de), b.y - a.y, 0f);
         }
 
         /// <summary>One side: the sheets asked for (each with its own prefab and images), or <paramref name="cati"/>

@@ -30,8 +30,8 @@ namespace FangsHonor.Interfata
         public ObiecteGrup obiecte;
         public AsezareLupta asezare;
 
-        [Tooltip("Cât se apleacă camera spre tabăra care e la rând, în unități (ca în DD: spre noi la rândul nostru, spre ei la al lor, niciodată la mijloc).")]
-        public float aplecare = 0.7f;
+        [Tooltip("Cât se rotește camera în jurul luptei spre tabăra care e la rând, în grade (cerut de autor: rămâne pe mijloc și se rotește 2–3 grade, ca și cum ar porni spre spatele taberei de la rând; doar de efect).")]
+        public float orbita = 2.5f;
 
         // what the player picks (LuptaPeRunde listens)
         public Action<Abilitate> laAbilitate;
@@ -58,7 +58,8 @@ namespace FangsHonor.Interfata
         CanvasGroup m_Sus, m_Abilitati, m_Jos;
         UnityEngine.UI.Image m_ButonAscunde;
         bool m_Ascuns, m_PesteOchi;
-        float m_CamY0, m_CamSus, m_CamViteza, m_CamX0, m_CamAplecat, m_CamVitezaX;
+        float m_CamY0, m_CamSus, m_CamViteza, m_CamX0, m_Unghi, m_UnghiViteza;
+        FangsHonor.Camere.OrbitaCamerei m_Orbita;
         CeasZiNoapte m_Ceas;
         UnityEngine.UI.Image m_Portret, m_PortretCer, m_Vreme, m_PanouUmbra, m_ViataBara, m_ArmuraBara;
         TextMeshProUGUI m_Nume, m_ViataText, m_ArmuraText, m_Info;
@@ -104,7 +105,12 @@ namespace FangsHonor.Interfata
             if (obiecte != null) foreach (var o in obiecte.obiecte) cateObiecte.Add(o.cate);
             Construieste();
             m_Gata = true;
-            if (m_CamUi != null) { m_CamY0 = m_CamUi.transform.position.y; m_CamX0 = m_CamUi.transform.position.x; }
+            if (m_CamUi != null)
+            {
+                m_CamY0 = m_CamUi.transform.position.y;
+                m_CamX0 = m_CamUi.transform.position.x;
+                m_Orbita = FangsHonor.Camere.OrbitaCamerei.Pe(m_CamUi);
+            }
             var lov = FindAnyObjectByType<Lovitura>();
             if (lov != null) lov.susPanou = SusPanou;
             if (laAbilitate == null)   // no fight driving it: a still preview (the first ally at turn, the order by speed)
@@ -679,7 +685,7 @@ namespace FangsHonor.Interfata
             t.textWrappingMode = TextWrappingModes.NoWrap;
             var rt = t.rectTransform;
             var b = l.Margini();
-            var local = EcranLaCanvas(cam.WorldToScreenPoint(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f, 0f)));
+            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f, 0f))));
             Ui.Pune(rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, 60f), local);
             for (float s = 0f; s < 1.3f; s += Time.deltaTime)
             {
@@ -821,7 +827,7 @@ namespace FangsHonor.Interfata
                 bool sus = AsezareLupta.Loc(l.loc).linie == 1;
                 var p = l.transform.position;
                 var lume = new Vector3(p.x, p.y, 0f) + (sus ? b.sus : b.jos);
-                var pos = EcranLaCanvas(cam.WorldToScreenPoint(lume));
+                var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(lume)));
                 b.root.anchorMin = b.root.anchorMax = new Vector2(0.5f, 0.5f);
                 b.root.pivot = new Vector2(0.5f, sus ? 0f : 1f);
                 b.root.anchoredPosition = pos + new Vector2(0f, sus ? 26f : 0f);   // above: room for the statuses under it
@@ -923,20 +929,22 @@ namespace FangsHonor.Interfata
             }
             // the interface hidden: the camera rises by the panel's height, so the land fills the screen down to its
             // bottom edge (under the panel the road's picture ends); back down when it shows again
-            // and it leans a little towards the side whose turn it is, as in DD (asked by the author): towards us on our
-            // turn, towards them on theirs; it never comes back to the middle
+            // and it turns a little around the fight towards the side whose turn it is (asked by the author): it stays
+            // on the middle and swings 2-3 degrees, as if setting off towards behind us on our turn, behind them on
+            // theirs; it never comes back straight
             if (m_CamUi != null)
             {
                 float tinta = m_Ascuns ? m_CamUi.orthographicSize * 2f * (k_PanouH / 1080f) * InaltimeScalata() : 0f;
-                float tintaX = (m_Curent == null || m_Curent.aliat ? -1f : 1f) * aplecare;
+                float tintaUnghi = (m_Curent == null || m_Curent.aliat ? -1f : 1f) * orbita;
                 bool misca = Mathf.Abs(tinta - m_CamSus) > 0.0005f || Mathf.Abs(m_CamViteza) > 0.0005f
-                          || Mathf.Abs(tintaX - m_CamAplecat) > 0.0005f || Mathf.Abs(m_CamVitezaX) > 0.0005f;
+                          || Mathf.Abs(tintaUnghi - m_Unghi) > 0.0005f || Mathf.Abs(m_UnghiViteza) > 0.0005f;
                 if (misca)
                 {
                     m_CamSus = Mathf.SmoothDamp(m_CamSus, tinta, ref m_CamViteza, 0.35f, Mathf.Infinity, Time.unscaledDeltaTime);
-                    m_CamAplecat = Mathf.SmoothDamp(m_CamAplecat, tintaX, ref m_CamVitezaX, 0.8f, Mathf.Infinity, Time.unscaledDeltaTime);
+                    m_Unghi = Mathf.SmoothDamp(m_Unghi, tintaUnghi, ref m_UnghiViteza, 0.8f, Mathf.Infinity, Time.unscaledDeltaTime);
                     var p = m_CamUi.transform.position;
-                    m_CamUi.transform.position = new Vector3(m_CamX0 + m_CamAplecat, m_CamY0 + m_CamSus, p.z);
+                    m_CamUi.transform.position = new Vector3(m_CamX0, m_CamY0 + m_CamSus, p.z);
+                    if (m_Orbita != null) m_Orbita.unghi = m_Unghi;
                 }
             }
             var tast = Keyboard.current;
@@ -968,7 +976,7 @@ namespace FangsHonor.Interfata
         {
             var cam = Camera.main;
             if (cam == null) return null;
-            Vector2 p = cam.ScreenToWorldPoint(ecran);
+            Vector2 p = FangsHonor.Camere.OrbitaCamerei.Inapoi(cam.ScreenToWorldPoint(ecran));   // the point of the fight seen there
             InLupta best = null;
             int bestOrdine = int.MinValue;
             foreach (var l in Toti())
@@ -1037,7 +1045,7 @@ namespace FangsHonor.Interfata
             var cam = Camera.main;
             if (cam == null || !m_CarteL.gameObject.activeSelf) return;
             var b = l.Margini();
-            var local = EcranLaCanvas(cam.WorldToScreenPoint(new Vector3(b.center.x, b.max.y, 0f)));
+            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(b.center.x, b.max.y, 0f))));
             PuneInEcran(m_CarteL, local + new Vector2(0f, 72f));   // over his health bar
         }
 
@@ -1063,6 +1071,9 @@ namespace FangsHonor.Interfata
         }
 
         /// <summary>A point of the interface (a corner of one of its pieces), in the canvas's own coordinates.</summary>
+        /// <summary>Where a point of the fight is seen, with the camera turned (<see cref="FangsHonor.Camere.OrbitaCamerei"/>).</summary>
+        static Vector3 Vazut(Vector3 lume) => FangsHonor.Camere.OrbitaCamerei.Proiecteaza(lume);
+
         Vector2 UiLaCanvas(Vector3 lume) => EcranLaCanvas(RectTransformUtility.WorldToScreenPoint(m_CamUi, lume));
 
         void PuneInEcran(RectTransform rt, Vector2 pos)
