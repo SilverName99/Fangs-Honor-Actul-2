@@ -47,6 +47,13 @@ namespace FangsHonor.Lupta
         [Tooltip("Cele active la început (cel mult 4).")]
         public List<Abilitate> active = new List<Abilitate>();
 
+        /// <summary>Abilities unlocked for trying them out (the test panel, F2), without changing the sheets on disk: such
+        /// as Vale's Tăietura largă, which he learns in the tutorial.</summary>
+        public static readonly HashSet<Abilitate> Deblocate = new HashSet<Abilitate>();
+
+        /// <summary>Whether he knows it (or it is unlocked for a try).</summary>
+        public bool Stie(Abilitate a) => a != null && (stiute.Contains(a) || Deblocate.Contains(a));
+
         [Tooltip("Imaginile lui de lovitură (cea obișnuită și cea lovit).")]
         public ImaginiLovitura imagini;
 

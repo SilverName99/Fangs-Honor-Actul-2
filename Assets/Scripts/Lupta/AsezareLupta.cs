@@ -68,6 +68,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Golul dintre cele două tabere, la mijlocul ecranului, în unități.")]
         public float golMijloc = 2.5f;
 
+        [Tooltip("Cel mai îngust raport lățime/înălțime după care se întind locurile (16:9): într-o fereastră mai îngustă luptătorii nu se strâng, ci ies la margini.")]
+        public float latimeMinima = 16f / 9f;
+
         [Tooltip("Cât rămâne liber la marginea ecranului, în unități (și pentru rotirea camerei, care apropie și mărește tabăra de la rând).")]
         public float margine = 1.2f;
 
@@ -93,7 +96,8 @@ namespace FangsHonor.Lupta
             var cam = Camera.main;
             if (cam == null || !cam.orthographic) return;
             m_Cx = cam.transform.position.x;
-            m_Hw = cam.orthographicSize * cam.aspect;
+            // at least as wide as the game's 16:9: a narrow Game view in the Editor does not squeeze the fight together
+            m_Hw = cam.orthographicSize * Mathf.Max(cam.aspect, latimeMinima);
             m_Intins = true;
             IntindeTabara(true, aliatiPusi);
             IntindeTabara(false, inamiciPusi);

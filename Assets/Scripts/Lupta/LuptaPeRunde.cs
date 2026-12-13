@@ -123,10 +123,14 @@ namespace FangsHonor.Lupta
 
         IEnumerator Tura(InLupta l)
         {
+            // his guard over a comrade ends as his own turn comes (Garda)
+            foreach (var o in asezare.aliatiPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
+            foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
             // what is on him counts down; bleeding strikes, stun takes the turn
             bool ametit = false;
             foreach (var s in new List<Stare>(l.stari))
             {
+                if (s.efect == Efect.Aparat) continue;   // ends with his guard's turn, not his own
                 if (s.efect == Efect.Sangerare)
                 {
                     int p = l.IaDauna(s.tarie);
@@ -300,6 +304,16 @@ namespace FangsHonor.Lupta
 
         IEnumerator Executa(InLupta cine, Abilitate a, List<InLupta> tinte)
         {
+            if (a.Loveste)   // a blow meant for a guarded fighter goes to his guard (Vale's Garda)
+            {
+                var alt = new List<InLupta>();
+                foreach (var t in tinte)
+                {
+                    var p = t.CinePrimeste();
+                    if (!alt.Contains(p)) alt.Add(p);
+                }
+                tinte = alt;
+            }
             var rez = new List<Rezultat>();
             foreach (var t in tinte)
             {
@@ -339,6 +353,14 @@ namespace FangsHonor.Lupta
                     t.lovitRundaAsta = true;
                     if (t.Viu && a.efect != Efect.Niciunul) t.PuneStare(a.efect, a.efectRunde, a.efectTarie);
                 }
+                else if (a.efect == Efect.Aparat)
+                {
+                    // Garda: the comrade is guarded until the user's next turn, and the user has more armour meanwhile
+                    t.PuneStare(Efect.Aparat, 1, 0, cine);
+                    cine.PuneStare(Efect.Garda, 1, a.efectTarie);
+                    ui.Numar(cine, $"+{a.efectTarie} armură", new Color(0.8f, 0.82f, 0.86f), 26f);
+                    if (lovitura == null) ui.Numar(t, a.nume, new Color(1f, 0.85f, 0.4f), 28f);
+                }
                 else
                 {
                     t.PuneStare(a.efect, a.efectRunde, a.efectTarie);
@@ -354,6 +376,8 @@ namespace FangsHonor.Lupta
 
         IEnumerator Moare(InLupta l)
         {
+            foreach (var o in asezare.aliatiPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);   // no guard any more
+            foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
             var rs = l.GetComponentsInChildren<SpriteRenderer>();
             var c0 = new Color[rs.Length];
             for (int i = 0; i < rs.Length; i++) c0[i] = rs[i].color;

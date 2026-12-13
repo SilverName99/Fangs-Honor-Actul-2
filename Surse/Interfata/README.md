@@ -118,3 +118,21 @@ unity command script run --file Tools/unity/FontBuilder.cs --entry FontBuilder.C
 ```
 
 Tema le ia din `font=` și `fontTitlu=` (`Surse/interfata.txt`).
+
+## Iconițele abilităților lui Vale, făcute de autor (13 decembrie 2026)
+
+Stilul ales de autor: desen în cerneală, ca o gravură în lemn, pe o bucată pătrată de pergament vechi cu marginile rupte, fără ramă trasată și fără ornamente. Le-a făcut în ChatGPT. Aici, în `generate/`, sunt copiate cu nume după regulă; originalele, din `Fangs&Honor Visual Novel/Actul 2`, n-au fost atinse:
+
+| Aici | Originalul |
+|---|---|
+| `iconita_impunsatura.png` | `Iconița Împunsătura.png` |
+| `iconita_lovitura_scut.png` | `iconita Lovitura cu scutul.png` |
+| `iconita_garda.png` | `iconita Garda.png` |
+| `iconita_taietura_larga.png` | `iconita Tăietura largă.png` |
+
+`pregateste_interfata.py` le pune în `Abilitati/`, în locul celor pictate (`ab_*.png`, rămase în folder):
+- face opac pergamentul și scoate pixelii aproape invizibili de pe margine (fișierele sunt cu paletă);
+- le taie la ce se vede;
+- le aduce la 512 px.
+
+Stau pe butoanele abilităților și în cartea grupului, în aceleași rame aurii, pe tot interiorul ramei, cu marginile rupte ale pergamentului pe fondul întunecat.

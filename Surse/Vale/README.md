@@ -188,3 +188,41 @@ python Tools/img/crop_alpha.py Surse/Vale/vale_lovit_intreg.png Assets/Art/Lovit
 ```
 
 Vârful sabiei în împunsătura întreagă: 0,99 / 0,234, garda la 0,65 din lățime (`Surse/luptatori.txt`, la Lovitura, Împunsătura și Contraatacul).
+
+## Loviturile abilităților, făcute de autor (13 decembrie 2026)
+
+Autorul a făcut în ChatGPT imaginile din lovitură pentru cele 4 abilități alese de el, plus „Ferit”: personajul întreg, de la cap la picioare, nu tăiat. Originalele stau în folderul lui (`Fangs&Honor Visual Novel/Actul 2`); aici sunt copiate cu nume după regulă, iar originalele n-au fost atinse:
+
+| Aici | Originalul |
+|---|---|
+| `vale_impunsatura.png` | `Împunsătura.png` |
+| `vale_lovitura_scut.png` | `Lovitura cu scutul.png` |
+| `vale_garda.png` | `Garda.png` |
+| `vale_taietura_larga.png` | `Tăietura largă.png` |
+| `vale_ferit.png` | `Ferit.png` |
+
+Fundalul e transparent cu adevărat. Fișierele sunt însă salvate cu paletă, cu doar ~220 de culori, iar la mărime mare se vede o granulație fină: punctele paletei. În joc ajung prin `Tools/img/curata_desen.py`, care:
+- scoate pixelii aproape invizibili de pe margine (opacitate 1) și firimiturile;
+- face opac trupul, salvat la 252–253;
+- netezește blând granulația (`--denoise 5`);
+- le decupează cu 4 px de margine, ca tălpile să nu atingă marginea și lovitura să nu le ia drept tăiate.
+
+```bash
+python Tools/img/curata_desen.py Surse/Vale/vale_impunsatura.png Assets/Art/Lovituri/Vale_Impunsatura.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Vale/vale_lovitura_scut.png Assets/Art/Lovituri/Vale_LovituraScut.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Vale/vale_garda.png Assets/Art/Lovituri/Vale_Garda.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Vale/vale_taietura_larga.png Assets/Art/Lovituri/Vale_TaieturaLarga.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Vale/vale_ferit.png Assets/Art/Lovituri/Vale_Ferit.png --margin 4 --denoise 5
+python Tools/img/curata_desen.py Surse/Vale/vale_sabie_scut_idle_mare.png Assets/Art/Lovituri/Vale_Stat.png --margin 4
+```
+
+**Mărimea în lovitură:** fiecare imagine are mărimea ei față de Vale pe câmp, ultimul câmp din `Surse/luptatori.txt`; pentru „Ferit”, cel din `Surse/lovituri.txt`.
+- Potrivirea s-a făcut după cap. În toate cele cinci, capul are ~200 px lățime, iar în imaginea veche a împunsăturii, deja potrivită (2048 px, factor 0,95), ~350 px.
+- Așa ies: Împunsătura 0,82 (fandare joasă), Lovitura cu scutul 1,06, Garda 1,06, Tăietura largă 1,11, Ferit 1,09.
+
+**Urmele:**
+- Împunsătura: dâra dreaptă pe lamă (vârful la 0,996/0,166, garda la x 0,650).
+- Tăietura largă: un arc care pornește de deasupra gărzii și coboară în față, la vârf (vârful la 0,992/0,608, garda la 0,541/0,439).
+- Scutul și Garda: niciuna.
+
+**Celelalte:** `Vale_Stat.png` e desenul lui de pe câmp, pentru când e apărat el. Imaginile vechi (`*_mare.png`, `*_intreg.png`) au rămas aici; în joc, doar `Vale_Lovit.png` mai e folosită.

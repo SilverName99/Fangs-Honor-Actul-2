@@ -51,7 +51,8 @@ public static class LuptatoriBuilder
             a.imagine = f[3] == "-" ? new ImaginiLovitura.Imagine() : Strike(f[3]);
             a.dinLocuri = Places(f[4]);
             a.peLocuri = Places(f[5]);
-            a.peAliati = f[6] == "aliat";
+            a.peAliati = f[6] == "aliat" || f[6] == "langa";
+            a.langa = f[6] == "langa";   // a comrade next to him (Garda)
             a.peSine = f[6] == "sine";
             a.toateDeodata = f[7] == "1";
             a.daune = float.Parse(f[8], CI);
@@ -75,7 +76,10 @@ public static class LuptatoriBuilder
                     a.varf = new Vector2(float.Parse(u[1], CI), float.Parse(u[2], CI));
                     a.maner = float.Parse(u[3], CI);
                 }
+                a.manerY = u.Length >= 5 ? float.Parse(u[4], CI) : -1f;
             }
+            // how tall the ability's own (whole) image is against him on the field
+            if (f.Length > 19 && f[19].Length > 0 && a.imagine != null) a.imagine.parte = float.Parse(f[19], CI);
             EditorUtility.SetDirty(a);
             n++;
         }

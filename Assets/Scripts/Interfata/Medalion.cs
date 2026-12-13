@@ -186,6 +186,7 @@ namespace FangsHonor.Interfata
             Efect.Sangerare => m_Tema.stareSangerare,
             Efect.Ametire => m_Tema.stareAmetit,
             Efect.Garda => m_Tema.stareGarda,
+            Efect.Aparat => m_Tema.stareGarda,
             Efect.Marcat => m_Tema.stareMarcat,
             Efect.Incurajare => m_Tema.stareIncurajat,
             _ => null,

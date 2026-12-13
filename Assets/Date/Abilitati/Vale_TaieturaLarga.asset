@@ -13,18 +13,20 @@ MonoBehaviour:
   m_Name: Vale_TaieturaLarga
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "T\u0103ietura larg\u0103"
-  descriere: "O t\u0103ietur\u0103 larg\u0103 care \xEEi atinge pe am\xE2ndoi inamicii din fa\u021B\u0103, cu mai pu\u021Bin\u0103 putere."
+  descriere: "O t\u0103ietur\u0103 larg\u0103, de sus, care \xEEi atinge pe am\xE2ndoi inamicii din fa\u021B\u0103, sus \u0219i jos, cu mai pu\u021Bin\u0103 putere."
   iconita: {fileID: 21300000, guid: 1c35a537da076c44caa50877add21875, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: e032e4265eae4d04d993198d43a959f6, type: 3}
-    taiatJos: 1
+    taiatJos: 0
     taiatSus: 0
-    taiatStanga: 1
+    taiatStanga: 0
     taiatDreapta: 0
-  dinLocuri: 010101010000y
+    parte: 1.11
+  dinLocuri: 010100000000y
   peLocuri: 010100000000y
   peAliati: 0
   peSine: 0
+  langa: 0
   toateDeodata: 1
   daune: 0.6
   precizie: 0
@@ -34,7 +36,8 @@ MonoBehaviour:
   efectTarie: 0
   dacaLovit: 1
   urma: 2
-  varf: {x: 0.98, y: 0.32}
-  maner: 0.55
-  seInvata: 
-  deHotarat: 1
+  varf: {x: 0.992, y: 0.608}
+  maner: 0.541
+  manerY: 0.439
+  seInvata: "Se \xEEnva\u021B\u0103 \xEEn tutorial."
+  deHotarat: 0

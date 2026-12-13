@@ -18,6 +18,9 @@ namespace FangsHonor.Lupta
 
             [Tooltip("Marginile la care desenul e tăiat: rămân în afara ecranului.")]
             public bool taiatJos, taiatSus, taiatStanga, taiatDreapta;
+
+            [Tooltip("Cât de înaltă e imaginea asta față de el pe câmp (0: cât spune fișa). O imagine întreagă are mărimea ei: într-o fandare e mai jos decât în picioare.")]
+            public float parte;
         }
 
         [Tooltip("El, când lovește.")]
@@ -25,6 +28,12 @@ namespace FangsHonor.Lupta
 
         [Tooltip("El, când e lovit.")]
         public Imagine lovit = new Imagine();
+
+        [Tooltip("El, când o lovitură îl ratează (se ferește). Goală: imaginea „lovit”, sărind înapoi.")]
+        public Imagine ferit = new Imagine();
+
+        [Tooltip("El, în picioare: de exemplu aliatul apărat la Gardă, lângă cel care îl apără. Desenul lui de pe câmp.")]
+        public Imagine stat = new Imagine();
 
         [Tooltip("Cât de înaltă e imaginea față de el pe câmp (una întreagă, în poza loviturii, poate fi mai joasă sau mai înaltă; una tăiată jos, de la cap la tăietură).")]
         [Range(0.3f, 1.6f)] public float parte = 0.78f;

@@ -21,10 +21,12 @@ MonoBehaviour:
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
+    parte: 0
   dinLocuri: 010100000000y
   peLocuri: 010100000000y
   peAliati: 0
   peSine: 0
+  langa: 0
   toateDeodata: 0
   daune: 0.8
   precizie: 0
@@ -36,5 +38,6 @@ MonoBehaviour:
   urma: 0
   varf: {x: 0.99, y: 0.36}
   maner: 0.52
+  manerY: -1
   seInvata: 
   deHotarat: 0

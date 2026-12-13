@@ -16,6 +16,11 @@ namespace FangsHonor.Lupta
         Marcat,
         /// <summary>Has <see cref="Abilitate.efectTarie"/> precision and critical chance more while it lasts.</summary>
         Incurajare,
+        /// <summary>
+        /// Guarded by a comrade (Vale's Garda): until the guard's next turn, the blows meant for him go to the guard, who
+        /// has <see cref="Abilitate.efectTarie"/> armour more meanwhile (<see cref="Garda"/> on the guard).
+        /// </summary>
+        Aparat,
     }
 
     /// <summary>How the weapon's trail runs in the strike: none, straight forward along the blade, or an arc.</summary>
@@ -58,6 +63,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Doar pe el însuși.")]
         public bool peSine;
 
+        [Tooltip("Doar pe un aliat de lângă el (deasupra, dedesubt sau alături, pe aceeași linie), nu pe el.")]
+        public bool langa;
+
         [Tooltip("Îi atinge pe toți din locurile alese deodată, nu pe unul ales.")]
         public bool toateDeodata;
 
@@ -89,6 +97,9 @@ namespace FangsHonor.Lupta
 
         [Tooltip("Unde începe lama (garda), din lățimea imaginii.")]
         public float maner = 0.52f;
+
+        [Tooltip("Garda, din înălțimea imaginii, de sus (sub 0: necunoscută). La o tăietură, arcul pornește de deasupra ei și coboară la vârf.")]
+        public float manerY = -1f;
 
         [Tooltip("Pentru una încă neînvățată: unde sau cum se învață.")]
         [TextArea] public string seInvata;

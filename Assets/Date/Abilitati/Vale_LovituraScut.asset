@@ -13,18 +13,20 @@ MonoBehaviour:
   m_Name: Vale_LovituraScut
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: Lovitura cu scutul
-  descriere: "Izbe\u0219te cu scutul un inamic din fa\u021B\u0103 \u0219i \xEEl ame\u021Be\u0219te: \xEE\u0219i pierde tura urm\u0103toare."
+  descriere: "Izbe\u0219te cu scutul inamicul din fa\u021B\u0103: daune mici, dar dac\u0103 nimere\u0219te, \xEEl ame\u021Be\u0219te \u0219i \xEE\u0219i pierde tura urm\u0103toare."
   iconita: {fileID: 21300000, guid: 7673afb3894dd7d45b8138094decd402, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 33c5e06dd57221946902495fcedca96e, type: 3}
-    taiatJos: 1
+    taiatJos: 0
     taiatSus: 0
-    taiatStanga: 1
-    taiatDreapta: 1
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1.06
   dinLocuri: 010100000000y
   peLocuri: 010100000000y
   peAliati: 0
   peSine: 0
+  langa: 0
   toateDeodata: 0
   daune: 0.5
   precizie: 10
@@ -36,5 +38,6 @@ MonoBehaviour:
   urma: 0
   varf: {x: 0.99, y: 0.36}
   maner: 0.52
+  manerY: -1
   seInvata: 
-  deHotarat: 1
+  deHotarat: 0

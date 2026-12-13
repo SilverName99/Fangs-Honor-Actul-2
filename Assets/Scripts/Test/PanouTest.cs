@@ -49,6 +49,7 @@ namespace FangsHonor.Test
         readonly List<FisaLuptator> m_Grup = new List<FisaLuptator>();
         readonly Dictionary<FisaLuptator, int> m_Cati = new Dictionary<FisaLuptator, int>();
         readonly List<(FisaLuptator fisa, TextMeshProUGUI text)> m_ButoaneGrup = new List<(FisaLuptator, TextMeshProUGUI)>();
+        readonly List<(FisaLuptator fisa, Abilitate abil, TextMeshProUGUI text)> m_ButoaneDeblocare = new List<(FisaLuptator, Abilitate, TextMeshProUGUI)>();
         readonly List<(FisaLuptator fisa, TextMeshProUGUI text)> m_TexteInamici = new List<(FisaLuptator, TextMeshProUGUI)>();
         readonly UnityEngine.UI.Image[] m_LocuriAliati = new UnityEngine.UI.Image[AsezareLupta.Locuri];
         readonly UnityEngine.UI.Image[] m_LocuriLupi = new UnityEngine.UI.Image[AsezareLupta.Locuri];
@@ -157,6 +158,33 @@ namespace FangsHonor.Test
                 if (m_Grup.Count < AsezareLupta.Locuri) m_Grup.Add(f);
             }
             Reimprospateaza();
+        }
+
+        /// <summary>Unlocks (or locks again) an ability for trying it: the sheets on disk stay as they are; in a fight on now,
+        /// it goes into (or out of) his slots at once.</summary>
+        void Deblocheaza(FisaLuptator f, Abilitate a)
+        {
+            bool acum = !FisaLuptator.Deblocate.Contains(a);
+            if (acum) FisaLuptator.Deblocate.Add(a); else FisaLuptator.Deblocate.Remove(a);
+            foreach (var l in FindObjectsByType<InLupta>())
+            {
+                if (l.fisa != f) continue;
+                if (acum && !l.active.Contains(a) && l.active.Count < 4) l.active.Add(a);
+                if (!acum && !f.stiute.Contains(a)) l.active.Remove(a);
+            }
+            var ui = FindAnyObjectByType<FangsHonor.Interfata.InterfataLupta>();
+            if (ui != null) ui.Actualizeaza();
+            ArataDeblocari();
+        }
+
+        void ArataDeblocari()
+        {
+            foreach (var (f, a, t) in m_ButoaneDeblocare)
+            {
+                bool da = FisaLuptator.Deblocate.Contains(a);
+                t.text = $"{(da ? "[x]" : "[ ]")}  {f.nume}: {a.nume}";
+                t.transform.parent.GetComponent<UnityEngine.UI.Image>().color = da ? k_Ales : k_Buton;
+            }
         }
 
         void SchimbaInamic(FisaLuptator f, int cu)
@@ -397,6 +425,25 @@ namespace FangsHonor.Test
                 var t = Buton(grila, f.nume, () => ComutaAliat(f), 194f, 40f);
                 t.fontSize = 19f;
                 m_ButoaneGrup.Add((f, t));
+            }
+
+            // abilities not learned yet, to try them out (asked by the author: Vale's Tăietura largă, learned in the tutorial)
+            var incuiate = new List<(FisaLuptator, Abilitate)>();
+            foreach (var f in gata)
+                foreach (var a in f.abilitati)
+                    if (a != null && !f.stiute.Contains(a)) incuiate.Add((f, a));
+            if (incuiate.Count > 0)
+            {
+                Text(c, "De încercat", 22f, k_Text, TextAlignmentOptions.Left, false);
+                Text(c, "Abilități încă neînvățate. Bifată, intră în luptă pe loc, doar pentru încercare.", 17f, k_TextStins, TextAlignmentOptions.Left, false);
+                foreach (var (f, a) in incuiate)
+                {
+                    var r = Rand(c, 40f, 6f, Color.clear);
+                    var t = Buton(r, "", () => Deblocheaza(f, a), 400f, 40f);
+                    t.fontSize = 19f;
+                    m_ButoaneDeblocare.Add((f, a, t));
+                }
+                ArataDeblocari();
             }
 
             Text(c, "Inamicii", 22f, k_Text, TextAlignmentOptions.Left, false);

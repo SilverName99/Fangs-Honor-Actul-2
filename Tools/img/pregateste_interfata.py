@@ -115,10 +115,12 @@ GENERATE = [
     ('m_inel_aur.png', 'Panou/InelAur.png'),
     ('m_inel_rosu.png', 'Panou/InelRosu.png'),
     ('ab_lovitura.png', 'Abilitati/Lovitura.png'),
-    ('ab_impunsatura.png', 'Abilitati/Impunsatura.png'),
-    ('ab_lovitura_scut.png', 'Abilitati/LovituraScut.png'),
-    ('ab_taietura_larga.png', 'Abilitati/TaieturaLarga.png'),
-    ('ab_garda.png', 'Abilitati/Garda.png'),
+    # Vale's 4 abilities: the author's icons (ink drawing on old parchment, made in ChatGPT, 13 December 2026), in place
+    # of the painted ones (ab_*.png, still in the folder)
+    ('iconita_impunsatura.png', 'Abilitati/Impunsatura.png'),
+    ('iconita_lovitura_scut.png', 'Abilitati/LovituraScut.png'),
+    ('iconita_taietura_larga.png', 'Abilitati/TaieturaLarga.png'),
+    ('iconita_garda.png', 'Abilitati/Garda.png'),
     ('ab_strigat.png', 'Abilitati/Strigat.png'),
     ('ab_contraatac.png', 'Abilitati/Contraatac.png'),
     ('ab_ochiul_dragonului.png', 'Abilitati/OchiulDragonului.png'),
@@ -277,10 +279,16 @@ def main():
             print(f'  (missing {src})')
             continue
         im = Image.open(os.path.join(GEN, src)).convert('RGBA')
-        if src == 'medalion.png':   # a faint tan haze all round the ring
+        if src.startswith('iconita_'):   # a palette png: its parchment at alpha 252-253 and a faint ring at 1 round it
+            a = np.array(im)
+            a[a[:, :, 3] <= 10, 3] = 0
+            a[a[:, :, 3] >= 245, 3] = 255
+            im = taie(Image.fromarray(a))
+            im = im.resize((512, round(512 * im.height / im.width)), Image.LANCZOS)   # shown at ~100 px
+        elif src == 'medalion.png':   # a faint tan haze all round the ring, and a whiter band along its top edge
             a = np.array(im)
             a[a[:, :, 3] < 60, 3] = 0
-            im = taie(Image.fromarray(a))
+            im = taie(curata(Image.fromarray(a), alpha=100, light=200))
         else:
             im = taie(im if src in FARA_CURATARE else curata(im))
         salveaza(im, dst)

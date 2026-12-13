@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Vale_Impunsatura
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "\xCEmpuns\u0103tura"
-  descriere: "\xCEmpunge ad\xE2nc un inamic din fa\u021B\u0103; rana s\xE2ngereaz\u0103 dou\u0103 runde."
+  descriere: "\xCEmpinge sabia \xEEnainte, \xEEntr-un inamic din fa\u021B\u0103 sau de la mijloc."
   iconita: {fileID: 21300000, guid: ac170056c0b18414d9456c1e2a84bca5, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 767972f7609b77e48bad6eed656dc5a5, type: 3}
@@ -21,20 +21,23 @@ MonoBehaviour:
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-  dinLocuri: 010100000000y
-  peLocuri: 010100000000y
+    parte: 0.82
+  dinLocuri: 010101010000y
+  peLocuri: 010101010000y
   peAliati: 0
   peSine: 0
+  langa: 0
   toateDeodata: 0
-  daune: 1.25
-  precizie: 5
-  critic: 5
-  efect: 1
-  efectRunde: 2
-  efectTarie: 2
+  daune: 1
+  precizie: 0
+  critic: 0
+  efect: 0
+  efectRunde: 0
+  efectTarie: 0
   dacaLovit: 1
   urma: 1
-  varf: {x: 0.99, y: 0.234}
+  varf: {x: 0.996, y: 0.166}
   maner: 0.65
+  manerY: -1
   seInvata: 
-  deHotarat: 1
+  deHotarat: 0

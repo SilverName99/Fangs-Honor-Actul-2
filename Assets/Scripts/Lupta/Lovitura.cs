@@ -81,7 +81,8 @@ namespace FangsHonor.Lupta
 
         Camera m_Cam;
         SpriteRenderer m_Fond, m_Atacator, m_Urma;
-        Sprite m_Dara, m_Arc;
+        Sprite m_Dara, m_Arc, m_ArcSus;
+        const float k_RazaArc = 0.46f, k_CapatArc = -45f;   // the arc from above: its radius (of its width) and where it ends (degrees)
         readonly List<SpriteRenderer> m_Tinte = new List<SpriteRenderer>(), m_Sange = new List<SpriteRenderer>(), m_Crit = new List<SpriteRenderer>();
         readonly List<TextMeshPro> m_Numere = new List<TextMeshPro>();
         MaterialPropertyBlock m_Bloc;
@@ -102,6 +103,7 @@ namespace FangsHonor.Lupta
             m_Urma = Nou("Lovitura: urma armei", k_Fond + 25, neluminat, false);
             m_Dara = Dara();
             m_Arc = Arc();
+            m_ArcSus = ArcSus();
         }
 
         /// <summary>A renderer on the strike's layer: on the camera (the blur over the whole screen) or in the world.</summary>
@@ -168,9 +170,21 @@ namespace FangsHonor.Lupta
             Ruleaza = true;
             bool loveste = a.Loveste;
 
-            // the ones struck, each at his place; the fighters on the field are hidden meanwhile
+            // the ones struck, each at his place (dodging, on a miss, if he has that image); for an ability on a comrade,
+            // the comrade standing beside the user (Garda: the one he guards); the fighters on the field are hidden meanwhile
             var arata = new List<LuptaPeRunde.Rezultat>();
-            if (loveste) foreach (var r in rez) if (r.tinta != null && r.tinta.imagini != null && r.tinta.imagini.lovit.sprite != null) arata.Add(r);
+            var imTinte = new List<ImaginiLovitura.Imagine>();
+            foreach (var r in rez)
+            {
+                if (r.tinta == null || r.tinta.imagini == null) continue;
+                var im = !loveste ? (r.tinta != atacator ? r.tinta.imagini.stat : null)
+                       : r.ratat && r.tinta.imagini.ferit != null && r.tinta.imagini.ferit.sprite != null ? r.tinta.imagini.ferit
+                       : r.tinta.imagini.lovit;
+                if (im == null || im.sprite == null) continue;
+                arata.Add(r);
+                imTinte.Add(im);
+            }
+            bool aparati = !loveste && arata.Count > 0;
             while (m_Tinte.Count < arata.Count)
             {
                 m_Tinte.Add(Nou("Lovitura: cel lovit", k_Fond + 10, imagine != null ? imagine : neluminat, false));
@@ -189,7 +203,7 @@ namespace FangsHonor.Lupta
             m_Atacator.enabled = m_Fond.enabled = true;
             for (int i = 0; i < arata.Count; i++)
             {
-                m_Tinte[i].sprite = arata[i].tinta.imagini.lovit.sprite;
+                m_Tinte[i].sprite = imTinte[i].sprite;
                 m_Tinte[i].sortingOrder = k_Fond + 10 + i;
                 m_Tinte[i].enabled = true;
                 m_Sange[i].sprite = tema != null ? tema.sange : null;
@@ -201,9 +215,9 @@ namespace FangsHonor.Lupta
             }
             float unghiSange = Random.Range(-25f, 25f);
             bool cuUrma = loveste && a.urma != TipUrma.Niciuna;
-            if (cuUrma) m_Urma.sprite = a.urma == TipUrma.Taietura ? m_Arc : m_Dara;
+            if (cuUrma) m_Urma.sprite = a.urma == TipUrma.Taietura ? (a.manerY >= 0f ? m_ArcSus : m_Arc) : m_Dara;
             // towards the ones struck (or the enemy's side)
-            float sens = arata.Count > 0 ? Mathf.Sign(bTinte[0].center.x - bAt.center.x) : (atacator.aliat ? 1f : -1f);
+            float sens = loveste && arata.Count > 0 ? Mathf.Sign(bTinte[0].center.x - bAt.center.x) : (atacator.aliat ? 1f : -1f);
 
             TextMeshPro numeAbil = null;
             if (!loveste)
@@ -221,7 +235,7 @@ namespace FangsHonor.Lupta
             var fTinte = new float[arata.Count];
             for (int i = 0; i < arata.Count; i++)
             {
-                float f = locTinta + i * pasTinte;
+                float f = aparati ? locAtacator - 0.13f - i * 0.1f : locTinta + i * pasTinte;   // a guarded comrade: behind the user
                 fTinte[i] = sens > 0f ? f : 1f - f;
                 m_Tinte[i].sortingOrder = k_Fond + 10 + (arata.Count - i);   // the one nearest the middle over the others
             }
@@ -260,10 +274,17 @@ namespace FangsHonor.Lupta
                 for (int i = 0; i < arata.Count; i++)
                 {
                     var r = arata[i];
+                    if (aparati)
+                    {
+                        // the comrade he guards, standing behind him, untouched
+                        Aseaza(m_Tinte[i], imTinte[i], r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), 0f, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
+                        m_Sange[i].enabled = m_Crit[i].enabled = false;
+                        continue;
+                    }
                     float tremur = r.ratat || dupa < 0f ? 0f : Mathf.Sin(dupa * 70f) * Mathf.Exp(-dupa * 9f) * 0.12f;
                     float inapoi = (r.ratat ? impingere * 1.5f : impingere) * Mathf.Clamp01(dupa / 0.3f) * w;   // a miss: he leaps aside
                     var rosu = r.ratat || dupa < 0f ? Color.white : Color.Lerp(new Color(1f, 0.5f, 0.45f), Color.white, Mathf.Clamp01(dupa / 0.35f));
-                    var lt = Aseaza(m_Tinte[i], r.tinta.imagini.lovit, r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), sens * (inapoi + tremur),
+                    var lt = Aseaza(m_Tinte[i], imTinte[i], r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), sens * (inapoi + tremur),
                                     new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil));
 
                     // blood bursting from the upper body, towards the striker's side
@@ -324,6 +345,20 @@ namespace FangsHonor.Lupta
                         m_Urma.transform.localRotation = Quaternion.identity;
                         m_Urma.color = new Color(0.95f, 0.94f, 0.9f, 0.9f * alfa);
                     }
+                    else if (a.manerY >= 0f)
+                    {
+                        // a cut from above (asked by the author): the arc starts high over the guard and comes down in
+                        // front, along the blow, to the blade's tip
+                        float gx = sens > 0f ? a.maner : 1f - a.maner;
+                        var garda = new Vector2(stanga + gx * lAt.latime, susAt - a.manerY * lAt.inaltime);
+                        var d = varf - garda;
+                        float raza = d.magnitude * 1.08f, unghi = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
+                        float k = raza / (k_RazaArc * m_ArcSus.bounds.size.x) * (0.92f + 0.1f * viata);
+                        m_Urma.transform.position = new Vector3(garda.x, garda.y, 0f);
+                        m_Urma.transform.localScale = new Vector3(sens > 0f ? k : -k, k, 1f);
+                        m_Urma.transform.localRotation = Quaternion.Euler(0f, 0f, sens > 0f ? unghi - k_CapatArc : unghi - (180f - k_CapatArc));
+                        m_Urma.color = new Color(0.95f, 0.94f, 0.9f, 0.85f * alfa);
+                    }
                     else
                     {
                         float spre = arata.Count > 0 ? Mathf.Abs(bTinte[0].center.x - varf.x) : lAt.latime;
@@ -370,7 +405,7 @@ namespace FangsHonor.Lupta
         {
             float scara = Mathf.Lerp(1f, marire, w);
             float hFig = b.size.y * scara, wFig = b.size.x * scara;
-            float h = hFig * (fisa != null ? fisa.parte : 1f);
+            float h = hFig * (im.parte > 0f ? im.parte : fisa != null ? fisa.parte : 1f);   // a whole image: its own size
             var sb = sr.sprite.bounds;
             float k = h / sb.size.y, latime = sb.size.x * k;
 
@@ -425,6 +460,36 @@ namespace FangsHonor.Lupta
 
         /// <summary>A cut's arc (256×128), drawn in code, white: a crescent, thickest in its middle and thin at both ends,
         /// brighter towards its front end (+x).</summary>
+        /// <summary>A cut's arc from above (256×256), drawn in code, white, round its centre: it starts thin and faint over
+        /// the top, a little behind, sweeps forward and comes down to <see cref="k_CapatArc"/> degrees, bright and broad near
+        /// its end, where the blade's tip is.</summary>
+        static Sprite ArcSus()
+        {
+            const int w = 256;
+            const float start = 125f;
+            var tex = new Texture2D(w, w, TextureFormat.RGBA32, true) { name = "ArcSus", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            var px = new Color32[w * w];
+            for (int y = 0; y < w; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    var d = new Vector2((x + 0.5f) / w - 0.5f, (y + 0.5f) / w - 0.5f);
+                    float r = d.magnitude, ang = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
+                    float t = (start - ang) / (start - k_CapatArc);   // 0 where it starts, 1 at its end
+                    float a = 0f;
+                    if (t > 0f && t < 1f)
+                    {
+                        float gros = 0.008f + 0.05f * Mathf.Pow(t, 1.3f);
+                        float miez = Mathf.Clamp01(1f - Mathf.Abs(r - k_RazaArc) / gros);
+                        float halo = 0.3f * Mathf.Clamp01(1f - Mathf.Abs(r - k_RazaArc + gros * 0.6f) / (gros * 2.2f));
+                        a = Mathf.Clamp01(miez + halo) * Mathf.Pow(t, 0.9f) * Mathf.Clamp01((1f - t) / 0.05f);
+                    }
+                    px[y * w + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(true);
+            return Sprite.Create(tex, new Rect(0, 0, w, w), new Vector2(0.5f, 0.5f), 100f);
+        }
+
         static Sprite Arc()
         {
             const int w = 256, h = 128;

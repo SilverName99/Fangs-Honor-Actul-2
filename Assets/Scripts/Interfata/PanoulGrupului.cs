@@ -229,7 +229,7 @@ namespace FangsHonor.Interfata
                 c.abilitate = a;
                 c.fond.gameObject.SetActive(a != null);
                 if (a == null) continue;
-                bool stie = f.stiute.Contains(a), activa = l.active.Contains(a);
+                bool stie = f.Stie(a), activa = l.active.Contains(a);
                 c.iconita.sprite = a.iconita;
                 c.iconita.color = stie ? Color.white : new Color(0.55f, 0.5f, 0.45f, 0.75f);
                 c.buton.sprite = activa ? m_Tema.butonHover : m_Tema.buton;
@@ -254,10 +254,11 @@ namespace FangsHonor.Interfata
             var img = a.imagine != null && a.imagine.sprite != null ? a.imagine.sprite : m_Ales?.imagini?.lovitura.sprite;
             m_DetImagine.sprite = img;
             m_DetImagine.enabled = img != null;
-            bool stie = m_Ales != null && m_Ales.fisa.stiute.Contains(a);
+            bool stie = m_Ales != null && m_Ales.fisa.Stie(a);
             m_DetTitlu.text = a.nume + (a.deHotarat ? "  <size=60%><color=#7a5a3a>(provizorie)</color></size>" : "");
             var s = InterfataLupta.TextAbilitate(a, m_Ales, true);
-            if (a.efect != Efect.Niciunul && a.efectRunde > 0) s += $"\nȚine {a.efectRunde} {(a.efectRunde == 1 ? "rundă" : "runde")}.";
+            if (a.efect == Efect.Aparat) s += "\nȚine până la tura lui următoare.";
+            else if (a.efect != Efect.Niciunul && a.efectRunde > 0) s += $"\nȚine {a.efectRunde} {(a.efectRunde == 1 ? "rundă" : "runde")}.";
             if (!stie) s += $"\n<color=#8a2a1a><i>Neînvățată. {a.seInvata}</i></color>";
             m_DetText.text = s;
             m_DetGrila.Arata(a);
@@ -268,7 +269,7 @@ namespace FangsHonor.Interfata
         {
             var l = m_Ales;
             if (l == null || l.fisa == null) return;
-            if (!l.fisa.stiute.Contains(a)) { m_Mesaj.text = $"„{a.nume}” nu e încă învățată."; return; }
+            if (!l.fisa.Stie(a)) { m_Mesaj.text = $"„{a.nume}” nu e încă învățată."; return; }
             if (l.active.Contains(a))
             {
                 if (l.active.Count <= 1) { m_Mesaj.text = "Trebuie să rămână cel puțin una activă."; return; }

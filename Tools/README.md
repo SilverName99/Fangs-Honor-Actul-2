@@ -55,6 +55,12 @@ Scrie și un `.json` cu pivotul.
 - `"copy"` copiază o dungă întreagă de mai încolo, cu marginile și cusăturile ei; cu `edge` îi urmează marginea măsurată, dacă dunga e puțin curbă.
 - Rezultatul îl ia specificația ca sursă (`sources`), iar bucata de dedesubt își ia din el partea ascunsă (`hidden_from`).
 
+`curata_desen.py in.png out.png --margin 4 [--denoise 5]` curăță o imagine pe fundal transparent înainte să intre în joc:
+- face opac ce e aproape opac și scoate pixelii aproape invizibili de pe margine;
+- scoate firimiturile desprinse de figură;
+- cu `--denoise`, netezește granulația unei imagini salvate cu paletă de 256 de culori, păstrând marginile;
+- o decupează cu o margine goală: la o figură întreagă, tălpile nu ating marginea, iar lovitura n-o ia drept tăiată.
+
 `crop_alpha.py in.png out.png --height 512` taie o imagine cu fundal transparent pe ce se vede din ea și, opțional, o aduce la o înălțime. Un obiect generat (de exemplu torța) are astfel mărimea și pivotul lui, nu ale pânzei goale din jur.
 
 `mask_ellipse.py in.png out.png --center x,y --radii rx,ry --below y` estompează, sub o linie, tot ce e în afara unei elipse, de exemplu ca să rămână doar puțin pământ la baza unui băț. Cutiile `--keep` rămân neatinse.
@@ -118,10 +124,14 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `LovituraBuilder.cs`
   - `Build`: din `Surse/lovituri.txt`, fișa de lovituri a fiecărui personaj (`ImaginiLovitura`, în `Assets/Art/Lovituri/`): imaginea cu el lovind și cea cu el lovit, importate ca sprite-uri. Află singur la ce margini e tăiată fiecare imagine (pixeli opaci pe margine), ca lupta să țină marginile acelea în afara ecranului. Imaginile vin tăiate la alfa fără margine (`crop_alpha.py --margin 0`).
   - Lupta le ia prin `battle=` (două câmpuri în plus), iar componenta `Lovitura` le arată.
+  - Opțional, o fișă mai are imaginea „ferit”, arătată când o lovitură îl ratează, și pe cea „în picioare” (desenul lui de pe câmp), arătată când un tovarăș îl apără. Fiecare imagine își are mărimea ei față de el pe câmp.
 - `LuptatoriBuilder.cs`
   - `Build`: din `Surse/luptatori.txt`, abilitățile (`Abilitate`, în `Assets/Date/Abilitati/`: de unde se folosesc și pe cine lovesc, pe grila de 2×3, daunele, efectul, imaginea din lovitură), fișele luptătorilor (`FisaLuptator`: cifrele, fața, portretul, arma, setul, abilitățile știute și cele 4 active) și obiectele de luptă ale grupului (`ObiecteGrup`).
   - Lupta le ia prin `battle=` (încă patru câmpuri: fișele, tema interfeței și obiectele), iar `InterfataLupta` face interfața de luptă.
   - O fișă poate avea și prefab-ul luptătorului pe câmp și „persoana”, când același personaj are mai multe fișe (Kaia pe jos și Kaia pe Ember): în grup intră doar una.
+  - O abilitate poate ținti `langa` (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie), ca Garda lui Vale. Efectul `Aparat` trimite la el loviturile pentru aliat, până la tura lui următoare, și îi dă armură în plus.
+  - Un câmp în plus spune cât de înaltă e imaginea întreagă a abilității față de el pe câmp. La o tăietură, al cincilea număr al urmei (înălțimea gărzii) face arcul să vină de sus și să coboare la vârf.
+  - O abilitate din `abilitati=` care nu e în `stiute=` e încuiată (lacăt în cartea grupului). În panoul de test (F2, „Luptători”), o bifă o deblochează doar de încercat (`FisaLuptator.Deblocate`), fără să schimbe fișele.
   - `lista=` face lista din care alege panoul de test (`ListaLuptatori`, în `Assets/Resources/`): aliații care pot intra în grup și felurile de inamici. O fișă fără prefab nu apare în panou.
 - `InterfataBuilder.cs`
   - `Build`: din `Surse/interfata.txt`, cum se importă fiecare folder de imagini al interfeței (sprite-uri, mărimea, marginile 9-slice) și tema (`TemaInterfata`, `Assets/Art/Interfata/Tema.asset`): fiecare cheie pune câmpul cu același nume.

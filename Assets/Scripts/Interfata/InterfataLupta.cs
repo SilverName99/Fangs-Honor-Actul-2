@@ -60,6 +60,7 @@ namespace FangsHonor.Interfata
         bool m_Ascuns, m_PesteOchi;
         float m_CamY0, m_CamSus, m_CamViteza, m_CamX0, m_Unghi, m_UnghiViteza;
         FangsHonor.Camere.OrbitaCamerei m_Orbita;
+        ConturLuptator m_Contur;
         CeasZiNoapte m_Ceas;
         UnityEngine.UI.Image m_Portret, m_PortretCer, m_Vreme, m_PanouUmbra, m_ViataBara, m_ArmuraBara;
         TextMeshProUGUI m_Nume, m_ViataText, m_ArmuraText, m_Info;
@@ -88,6 +89,7 @@ namespace FangsHonor.Interfata
             public bool masurat;
         }
         readonly Dictionary<InLupta, Bara> m_BareLuptatori = new Dictionary<InLupta, Bara>();
+        readonly Dictionary<InLupta, Vector3> m_Crestet = new Dictionary<InLupta, Vector3>();   // over the head, from where he stands (taken once)
 
         InLupta m_Curent, m_SubMouse;
         bool m_AlJucatorului, m_Intunecat, m_MouseDinUi;
@@ -110,6 +112,7 @@ namespace FangsHonor.Interfata
                 m_CamY0 = m_CamUi.transform.position.y;
                 m_CamX0 = m_CamUi.transform.position.x;
                 m_Orbita = FangsHonor.Camere.OrbitaCamerei.Pe(m_CamUi);
+                m_Contur = ConturLuptator.Pe(m_CamUi);   // the glow round the one under the mouse
             }
             var lov = FindAnyObjectByType<Lovitura>();
             if (lov != null) lov.susPanou = SusPanou;
@@ -861,6 +864,7 @@ namespace FangsHonor.Interfata
             Efect.Sangerare => tema.stareSangerare,
             Efect.Ametire => tema.stareAmetit,
             Efect.Garda => tema.stareGarda,
+            Efect.Aparat => tema.stareGarda,
             Efect.Marcat => tema.stareMarcat,
             Efect.Incurajare => tema.stareIncurajat,
             _ => null,
@@ -1010,6 +1014,7 @@ namespace FangsHonor.Interfata
         {
             m_MouseDinUi = l != null && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             m_SubMouse = l;
+            if (m_Contur != null) m_Contur.Arata(l);   // gold round ours, red round theirs (asked by the author)
             if (l == null)
             {
                 m_CarteL.gameObject.SetActive(false);
@@ -1025,7 +1030,10 @@ namespace FangsHonor.Interfata
                 m_CarteLNume.text = l.Nume;
                 m_CarteLViata.text = $"{l.viata} / {l.viataMax}" + (l.Armura > 0 ? $"   <color=#c8c8cc>armură {l.Armura}</color>" : "");
                 string stari = "";
-                foreach (var s in l.stari) stari += $"\n<i>{NumeStare(s.efect)}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>";
+                foreach (var s in l.stari)
+                    stari += s.efect == Efect.Aparat && s.dinPartea != null
+                        ? $"\n<i>Apărat de {s.dinPartea.Nume}, până la tura lui</i>"
+                        : $"\n<i>{NumeStare(s.efect)}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>";
                 m_CarteLText.text = (l.aliat ? $"Viteză {l.Viteza} · Precizie {l.Precizie} · Critic {l.Critic}%" : l.fisa?.descriere) + stari;
                 float ht = m_CarteLText.GetPreferredValues(m_CarteLText.text, 262f, 0f).y;
                 m_CarteLText.rectTransform.sizeDelta = new Vector2(262f, ht);
@@ -1043,6 +1051,7 @@ namespace FangsHonor.Interfata
             Efect.Sangerare => "Sângerează",
             Efect.Ametire => "Amețit",
             Efect.Garda => "În gardă",
+            Efect.Aparat => "Apărat",
             Efect.Marcat => "Însemnat de dragon",
             Efect.Incurajare => "Îmbărbătat",
             _ => "",
@@ -1058,8 +1067,15 @@ namespace FangsHonor.Interfata
         {
             var cam = Camera.main;
             if (cam == null || !m_CarteL.gameObject.activeSelf) return;
-            var b = l.Margini();
-            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(b.center.x, b.max.y, 0f))));
+            // measured once, like his health bar, so the card does not bob with his breath and sword (asked by the author)
+            if (!m_Crestet.TryGetValue(l, out var crestet))
+            {
+                var b = l.Margini();
+                var p0 = l.transform.position;
+                m_Crestet[l] = crestet = new Vector3(b.center.x - p0.x, b.max.y - p0.y, 0f);
+            }
+            var p = l.transform.position;
+            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(p.x + crestet.x, p.y + crestet.y, 0f))));
             PuneInEcran(m_CarteL, local + new Vector2(0f, 72f));   // over his health bar
         }
 

@@ -18,12 +18,28 @@ MonoBehaviour:
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
+    parte: 0
   lovit:
     sprite: {fileID: 21300000, guid: b06d34a29512c534b9923ac85b66012c, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
+    parte: 0
+  ferit:
+    sprite: {fileID: 0}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0
+  stat:
+    sprite: {fileID: 21300000, guid: f77ffab01cb07094ba1af621278df749, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1
   parte: 1.01
   inaltimeMaxima: 0.95
   latimeMaxima: 0.5

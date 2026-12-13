@@ -10,6 +10,8 @@ namespace FangsHonor.Lupta
         public Efect efect;
         public int runde;
         public int tarie;
+        /// <summary>For <see cref="Efect.Aparat"/>: the comrade who takes his blows.</summary>
+        public InLupta dinPartea;
     }
 
     /// <summary>
@@ -54,6 +56,8 @@ namespace FangsHonor.Lupta
             viataMax = viata = f.viata;
             armuraMax = armura = f.armura;
             active = new List<Abilitate>(f.active);
+            foreach (var a in f.abilitati)   // unlocked for a try (F2): into a free slot
+                if (FisaLuptator.Deblocate.Contains(a) && !active.Contains(a) && active.Count < 4) active.Add(a);
             if (imagini == null) imagini = f.imagini;
         }
 
@@ -100,11 +104,18 @@ namespace FangsHonor.Lupta
         }
 
         /// <summary>Puts an effect on him (a new one of the same kind takes the place of the old one).</summary>
-        public void PuneStare(Efect e, int runde, int tarie)
+        public void PuneStare(Efect e, int runde, int tarie, InLupta dinPartea = null)
         {
             if (e == Efect.Niciunul) return;
             stari.RemoveAll(s => s.efect == e);
-            stari.Add(new Stare { efect = e, runde = runde, tarie = tarie });
+            stari.Add(new Stare { efect = e, runde = runde, tarie = tarie, dinPartea = dinPartea });
+        }
+
+        /// <summary>Who takes the blows meant for him now (a guarding comrade still standing), or himself.</summary>
+        public InLupta CinePrimeste()
+        {
+            var s = stari.Find(x => x.efect == Efect.Aparat);
+            return s != null && s.dinPartea != null && s.dinPartea != this && s.dinPartea.Viu ? s.dinPartea : this;
         }
 
         public void Vindeca(int cat) => viata = Mathf.Min(viataMax, viata + cat);

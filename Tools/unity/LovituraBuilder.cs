@@ -5,7 +5,10 @@
 //   unity command script run --file Tools/unity/LovituraBuilder.cs --entry LovituraBuilder.Build --args '["Surse/lovituri.txt"]'
 // Spec lines (# starts a comment):
 //   lovituri=<asset>|<striking png>|<struck png>|<most of the screen's height>|<most of the screen's width>[|<how much of
-//            his height an image cut at the bottom shows, for the strike at his place>]
+//            his height an image cut at the bottom shows, for the strike at his place>[|<dodging png or ->|<its height
+//            against him on the field>[|<standing png or ->|<its height>]]]
+// The dodging image shows when a blow misses him; the standing one (his drawing on the field) shows him beside a comrade
+// who guards him (Garda).
 // The pngs are already cropped to their opaque box with no margin (Tools/img/crop_alpha.py --margin 0), so a cut edge
 // lies on the image's border.
 using System;
@@ -41,6 +44,10 @@ public static class LovituraBuilder
             fisa.inaltimeMaxima = float.Parse(f[3], System.Globalization.CultureInfo.InvariantCulture);
             fisa.latimeMaxima = float.Parse(f[4], System.Globalization.CultureInfo.InvariantCulture);
             if (f.Length > 5) fisa.parte = float.Parse(f[5], System.Globalization.CultureInfo.InvariantCulture);
+            fisa.ferit = f.Length > 6 && f[6] != "-" ? Image(f[6], log) : new ImaginiLovitura.Imagine();
+            if (f.Length > 7 && f[6] != "-") fisa.ferit.parte = float.Parse(f[7], System.Globalization.CultureInfo.InvariantCulture);
+            fisa.stat = f.Length > 8 && f[8] != "-" ? Image(f[8], log) : new ImaginiLovitura.Imagine();
+            if (f.Length > 9 && f[8] != "-") fisa.stat.parte = float.Parse(f[9], System.Globalization.CultureInfo.InvariantCulture);
             EditorUtility.SetDirty(fisa);
             log.Append($"=> {f[0]}; ");
         }
