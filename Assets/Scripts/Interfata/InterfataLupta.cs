@@ -536,9 +536,10 @@ namespace FangsHonor.Interfata
             {
                 b = Ui.Imagine(text, parinte, intreg);
                 b.preserveAspect = true;
-                float w = 148f, h = w * intreg.rect.height / intreg.rect.width;
-                Ui.Pune(b.rectTransform, Vector2.zero, Vector2.zero, new Vector2(w, h), new Vector2(4f + i * 152f, 24f));
-                t = Ui.Text("Text", b.rectTransform, text, 15f, Crem, TextAlignmentOptions.Midline, tema.FontTitlu);
+                // in line with the abilities' boxes above (18 to 440), clear of the section's frame all round (asked by the author)
+                float w = 135f, h = w * intreg.rect.height / intreg.rect.width;
+                Ui.Pune(b.rectTransform, Vector2.zero, Vector2.zero, new Vector2(w, h), new Vector2(18f + i * 143.5f, 32f));
+                t = Ui.Text("Text", b.rectTransform, text, 14f, Crem, TextAlignmentOptions.Midline, tema.FontTitlu);
                 t.rectTransform.anchorMin = new Vector2(0.31f, 0.12f);   // the blue right of the icon, inside the diamonds
                 t.rectTransform.anchorMax = new Vector2(0.9f, 0.88f);
                 t.rectTransform.offsetMin = t.rectTransform.offsetMax = Vector2.zero;
