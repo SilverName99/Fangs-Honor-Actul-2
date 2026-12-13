@@ -49,3 +49,49 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Kai
 - Fișa: `Surse/luptatori.txt` (cifre propuse de Claude și o singură abilitate, Glaiva (o aruncă spre un inamic, oriunde ar fi); **de hotărât** de autor).
 - Imaginile de lovitură: pozele de atac și lovit din Actul 1 (`kaia_atac_act1.png`, `kaia_lovit_act1.png`), puse pe aceeași pânză cu `Tools/img/lovituri_act1.py` (vezi `Surse/lovituri.txt`). Se generează din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului.
 - Fața și portretul: din `Kaia normala.png` (`Tools/img/pregateste_interfata.py`), aceleași ca la Kaia & Ember. Kaia pe jos și Kaia & Ember sunt aceeași persoană: în grup intră doar una.
+
+## Kaia călare pe Ember: statul în luptă
+
+Cerut de autor (13 decembrie 2026), ca la Kaia pe jos; aici e ceva mai mult de lucru: tigrul are patru picioare, iar Kaia stă în șa.
+
+**Sursa:**
+- `kaia_ember_idle_act1.png`: poza din Actul 1 (`Actul 1/Personaje/Kaia & Ember/Kaia & Ember idle.png`, 719×469), adusă la RGBA.
+- `kaia_ember_idle_gen.png` (2496×1664): aceeași poză, regenerată mare cu Seedream 5.5 (2K, fundal transparent, 3:2, 1,5 credite). Promptul:
+
+  > Redraw image 1 exactly, at much higher resolution and with crisp fine detail. Keep everything identical: the same woman warrior with the same blue-plumed helmet and blue and silver armor, riding the same large orange striped saber-toothed tiger with the same green mane, the same armored saddle and leg armor, the same ring-shaped bladed glaive raised in her hand, the same pose of the tiger's legs, head and tail, the same pose of the arms, legs and feet, the same proportions and the same side view facing right. Do not change the pose, the design or the colors. Framing: the whole tiger from its nose to the tip of its tail, all four paws, the whole rider and the whole glaive inside the frame, nothing cut off, with a little empty space around. Painterly semi-realistic illustration in exactly the style of image 1, warm lighting. Transparent background, nothing else in the image: no ground, no shadow on the ground, no effects, no text.
+
+- `kaia_ember_idle.png` (1741×1300): cea regenerată, tăiată la ce se vede și adusă la 1300 px înălțime.
+
+```bash
+python Tools/img/crop_alpha.py Surse/Kaia/kaia_ember_idle_gen.png Surse/Kaia/kaia_ember_idle.png --height 1300 --margin 12 --threshold 30
+```
+
+**Specificațiile:**
+- `kaia_ember_lupta.rig.json`: 23 de oase și 11 bucăți, trasate de Claude.
+  - Ember, ca lupul: spatele (rădăcina, la șold), pieptul, gâtul, capul, coada din 3 bucăți și 4 picioare cu câte 3 oase. `a` și `b` sunt picioarele din față, `c` și `d` cele din spate; `a` și `d` sunt cele dinspre noi.
+  - Kaia: trunchiul, capul cu coiful și pana, și brațul cu glaiva. Glaiva e o bucată pe antebraț, iar mâna cu frâul rămâne pe trunchi.
+  - Coada e desenată peste corp, picioarele dinspre noi tot peste corp, cele din spate sub el.
+  - Completările: corpul sub coadă, cap și picioarele dinspre noi, picioarele din spate sub corp, trunchiul Kaiei sub cap și braț, iar șaua sub trunchiul ei.
+- `kaia_ember_lupta_idle.txt`: animația (1,8 s). Tigrul coboară 6 px din șolduri, spatele se rotește puțin în jurul lor, labele rămân pe loc, pieptul respiră, capul mârâie după corp, iar coada se leagănă, vârful mai mult. Kaia se mișcă odată cu el și își leagănă puțin trunchiul, capul și brațul cu glaiva.
+- `kaia_ember_stari.txt`: Animator-ul, cu o singură stare, „Stat”.
+
+**Mărimea:** PPU 180: ~9,7 unități lungime și ~7,2 înălțime. **Ales de Claude**: Ember are la greabăn cam 1,2 m, iar Kaia, cât Vale (~6,9 unități, adică 1,75 m), așa că tigrul iese mare. Capul Kaiei (în coif) iese cam cât pe jos. Stă pe un singur loc și se suprapune cu vecinii; **de hotărât** dacă ia două locuri, ca monștrii mari din DD.
+
+**Ce iese în Unity:** `Assets/Art/Personaje/KaiaEmber/`: `KaiaEmber.psb`, `KaiaEmber_Stat.anim`, `KaiaEmber.controller` și `KaiaEmber.prefab`.
+
+**Refacerea** (după cea de sus, cu aceleași comenzi, schimbând numele):
+
+```bash
+python Tools/rig/rig_cut.py Surse/Kaia/kaia_ember_lupta.rig.json _teste/kaia_ember/bucati
+python Tools/rig/rig_mesh.py _teste/kaia_ember/bucati _teste/kaia_ember/kaia_ember_lupta.rig.txt
+python Tools/rig/rig_psb.py _teste/kaia_ember/bucati Assets/Art/Personaje/KaiaEmber/KaiaEmber.psb
+U="unity command script run --project-path ."
+R=Assets/Art/Personaje/KaiaEmber
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$R/KaiaEmber.psb\", 180]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args "[\"$R/KaiaEmber.psb\", \"_teste/kaia_ember/kaia_ember_lupta.rig.txt\"]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Kaia/kaia_ember_lupta_idle.txt"]'
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Kaia/kaia_ember_stari.txt"]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/KaiaEmber.psb\", \"$R/KaiaEmber.prefab\", \"$R/KaiaEmber.controller\"]"
+```
+
+**În luptă (provizoriu):** fișa `KaiaEmber` din `Surse/luptatori.txt` (o singură abilitate, Atacul lui Ember; **de hotărât**). Imaginile de lovitură sunt `Kaia & Ember atac.png` și `Kaia & Ember livita.png` din Actul 1, iar fața e cea a Kaiei.

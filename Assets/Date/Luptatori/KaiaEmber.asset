@@ -34,5 +34,5 @@ MonoBehaviour:
   active:
   - {fileID: 11400000, guid: 2a806881b09d611409c0475b9b07d188, type: 2}
   imagini: {fileID: 11400000, guid: f2cfc682125fca0479a5fcc58dc93963, type: 2}
-  prefab: {fileID: 0}
+  prefab: {fileID: 2866313593135771078, guid: 998d17fa21a4dfe47a66f271f1f40651, type: 3}
   persoana: Kaia
