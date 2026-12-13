@@ -1,0 +1,20 @@
+# Orcul stă în luptă, cu toporul ținut drept cu amândouă mâinile: corpul greu coboară și urcă din genunchi, tălpile goale
+# rămân pe loc, pieptul respiră, capul se mișcă după corp. Brațele și toporul merg odată cu trunchiul. Privește spre stânga.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Orc/orc_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Orc/Orc.psb
+clip=Assets/Art/Personaje/Orc/Orc_Stat.anim
+seconds=1.8
+keys=36
+facing=left
+ppu=188
+
+# corpul: coboară 9 px, fără să-și mute greutatea (stă larg, cu picioarele depărtate)
+root=bazin
+bob=9,0
+breathe=trunchi,0.010,0.008,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+
+# trunchiul (cu toporul) și capul
+wobble=trunchi,-0.6,0.15
+wobble=cap,1.2,0.28
