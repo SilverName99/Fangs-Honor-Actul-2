@@ -203,7 +203,7 @@ Decis de autor:
 
 - **Cerut de autor, după tura a treia** (13 decembrie 2026, „suntem pe drumul cel bun”), și **făcut**:
   - **Ceasul stă iar normal**, sus la mijloc, cu arcul în sus (autorul l-a vrut întâi întors, apoi înapoi); la fel și pe drum.
-  - **Camera se apleacă** puțin spre tabăra care e la rând, ca în DD: spre noi la rândul nostru, spre lupi la al lor, lin, și nu se mai întoarce la mijloc (0,7 unități, **propus de Claude**).
+  - **Camera se apleacă** puțin spre tabăra care e la rând, ca în DD: spre noi la rândul nostru, spre lupi la al lor, lin, și nu se mai întoarce la mijloc (0,7 unități, **propus de Claude**). **Înlocuit** (decis de autor): camera rămâne pe mijloc și se rotește puțin (mai jos).
   - **Lovitura ca în DD**: cel care lovește și cei loviți vin repede din locurile lor în mijloc (în 0,22 s), crescând; acolo se întâlnesc, pe panoul de jos, cu partea de jos în spatele lui, cu restul luptei estompat; apoi se retrag la locurile lor (în 0,45 s), micșorându-se, iar fundalul se limpezește, și luptătorii apar iar la locul lor. Cel care lovește stă dinspre partea lui, la 36% din lățimea ecranului, primul lovit la 62%, următorii mai departe, din 15 în 15% (**propus de Claude**).
   - **Imaginile din lovitură sunt acum întregi** (autorul: greșise când le ceruse tăiate). Întâi doar 4, ca să le vadă autorul: Vale împungând, Vale lovit, lupul atacând, lupul lovit (Seedream, 6 credite: 166,25 → 160,25). **De făcut, după ce le aprobă**: cu scutul, strigătul, tăietura largă, garda, plus eschiva (la ratare) și „întărit” (cel ajutat, care ar veni și el în mijloc). Până atunci, acelea rămân tăiate, cu marginea estompată.
 
@@ -215,13 +215,29 @@ Decis de autor:
     - **Imaginile de lovitură, provizorii**: pozele de atac și lovit din Actul 1, fără credite. Sunt puse pe o pânză cât cea mai înaltă dintre ele și statul în luptă, ca un fandat să rămână mai jos decât cineva în picioare. Se generează din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului.
     - **Fețele** din interfață sunt tăiate din portretele „normal” din Actul 1. Kaia și Kaia & Ember au aceeași față, iar mistrețul o are din poza lui de luptă, ca lupul.
     - **De hotărât: cifrele și abilitățile lor.** Acum fiecare are o singură lovitură de bază, din orice loc, cu cifre propuse de Claude după cum arată fiecare (`Surse/luptatori.txt`).
-    - Kaia pe jos și Kaia pe Ember sunt aceeași persoană, deci în grup intră doar una. Kaia & Ember stă pe un singur loc și se suprapune puțin cu vecinii; **de hotărât** dacă ia două locuri, ca monștrii mari din DD.
+    - Kaia pe jos și Kaia pe Ember sunt aceeași persoană, deci în grup intră doar una. Kaia & Ember stă pe un singur loc și se suprapune puțin cu vecinii (**decis de autor**: un singur loc).
   - **Panoul F2**: un tab nou, „Luptători”.
     - Grupul: clic pe nume, iar personajul intră sau iese. Sunt cel mult 6, iar ordinea în care îi alegi e ordinea locurilor, din față.
     - Inamicii: câți din fiecare fel, cel mult 6 în total. Primele feluri stau în față: lupii, mistreții, orcii, Zdrobitorii, Aruncătorii, Toboșarii.
     - Tabul „Luptă” arată pe scurt cine luptă.
     - Lista vine din `Surse/luptatori.txt` (`lista=`). Un personaj apare în panou abia când e gata.
   - **Făcut**: Roderick, Elian, Bram, Kaia pe jos (potrivită după statură, ~6,9 unități: are capul desenat mic, cu glugă și mască; după cap ar fi ieșit cu o treime mai înaltă decât Vale), Kaia pe Ember (Ember are la greabăn cam 1,2 m, deci ~9,7 unități lungime), Finn, mistrețul (spatele cam la brâul lui Vale), orcul normal (~8,5 unități: orcii au capul desenat mare, așa că sunt potriviți după statură, cu 20% mai înalți decât oamenii, nu după cap), Zdrobitorul (~9 unități, cel mai masiv), Aruncătorul, Toboșarul. Apoi Vale, refăcut pe desenul mare: aceleași oase, bucăți și animație (aprobate de autor), cu fiecare punct mutat pe desenul nou, și aceeași mărime în lume.
+
+- **Cerut de autor, după ce i-a văzut pe toți în luptă** (13 decembrie 2026, „ca primă impresie e super ok”), și **făcut**:
+  - **Mai mult loc între luptători** (decis de autor): taberele folosesc tot drumul, până la marginile ecranului. Kaia & Ember ia un singur loc (decis de autor).
+    - **Propus de Claude**, cum: fiecare tabără își întinde cele 3 coloane pe jumătatea ei de ecran, după cameră. Coloana din față stă lângă golul din mijloc (2,5 unități între tabere), cea din spate lângă margine (1,2 unități liber, cu tot cu rotirea camerei), iar cea din mijloc la jumătate.
+    - Cât de departe de mijloc și de margine se socotește după un luptător obișnuit al taberei (lățimea mijlocie), ca tigrul lung să nu-i strângă pe toți. Cine e mai lat decât locul lui (Ember în spate) e mutat spre interior doar cât să nu iasă din ecran și să nu treacă de gol.
+    - Pe un ecran mai lat se întind mai mult, iar pe unul îngust se strâng.
+  - **Camera rămâne pe mijloc și se rotește puțin în jurul luptei** (decis de autor, în locul aplecării de 0,7 unități): 2–3 grade spre tabăra de la rând, ca și cum ar porni spre spatele ei. E doar de efect.
+    - **Propus de Claude**, cum: 2,5 grade, cu camera socotită la 30 de unități de luptă. Nu se mișcă nimic de-adevăratelea. Tabăra de la rând se vede cu ~2–3% mai mare și puțin mai depărtată de mijloc, iar cealaltă cu atât mai mică.
+    - Pădurea din spate alunecă puțin în aceeași parte cu camera (cerul ~1,3 unități), iar prim-planul în partea cealaltă, ca la o rotire adevărată.
+    - Barele de viață, numerele și mouse-ul urmează ce se vede.
+  - **Mai multă mișcare la fiecare, începând cu Fratele Elian** (cerut de autor): cele două sfori cu ciucuri de la brâu și partea care atârnă din mâneci se clatină puțin. La fel urmează și ceilalți, pe rând (decis de autor).
+    - **Propus de Claude**, oasele: câte două pentru fiecare sfoară (de la nod la mijloc și de la mijloc la ciucure) și câte unul pentru partea care atârnă din fiecare mânecă.
+    - Legănarea: după corp și după antebraț, puțin mai târziu, plus o a doua legănare, mai mică, de două ori pe buclă, ca să nu bată ca un pendul.
+    - Mânecile nu mai iau din rasă: înainte, o fâșie din rasă se mișca odată cu brațul.
+    - Sforile sunt tăiate după culoare, ca să nu ia din tabard; sub ele, tabardul e completat.
+    - **Apoi autorul a mutat oasele și contururile lui Elian** în editor (decis de autor). A pus din nou scheletul, a tras mâinile strâns, fără rasa din spatele lor, și a lăsat brațele de sus cu trunchiul; bucata fiecărui braț începe de la cot.
 
 ## Echipamentul care se vede
 

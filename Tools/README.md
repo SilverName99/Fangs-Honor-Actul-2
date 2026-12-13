@@ -83,6 +83,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Idle` cu `root`, `bob` și `plant` face statul în luptă: corpul coboară și urcă, iar tălpile rămân pe loc.
   - `plant=coapsă,gambă,talpă,back` (sau `forward`) alege în ce parte se îndoaie genunchiul. Fără ea, partea e cea din desen, care la un picior aproape drept poate ieși pe dos.
   - `wobble=os,grade,fază,one` mișcă osul doar într-o parte și înapoi, de exemplu o coadă care nu trebuie să se depărteze de piciorul lângă care stă.
+  - `wobble2=os,grade,fază` adaugă o legănare de două ori pe buclă peste `wobble=` pe același os, ca o sfoară sau o mânecă care atârnă să nu bată ca un pendul.
   - `WalkContact`: mersul pornit dintr-un desen în poza de contact (un călcâi pune, celălalt picior împinge). Formatul e la începutul metodei.
     - Gleznele urmează un drum: pe sol merg înapoi cu viteză constantă, deci tălpile nu alunecă.
     - Genunchii se calculează, labele se rulează de la călcâi la vârf, iar brațele își schimbă locurile la fiecare pas.
@@ -100,7 +101,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
     - Torțele (`torches=`, `torch_hand=`, `ground_torch=`): `Assets/Art/Efecte/Torta.prefab`, cu bățul pictat (`Assets/Art/Efecte/Torta.png`), flacăra din particule, un halou și o lumină 2D care pâlpâie. O torță ținută în mână trece de la o mână la alta odată cu desenul; când desenul n-are mâna liberă (statul în luptă), se ascunde.
     - Un al șaptelea câmp la `layer=` pune stratul pe alt strat de desenare (de exemplu „Fundal”, făcut dacă lipsește), unde nu ajunge lumina torțelor.
     - `Torch`: face din nou prefab-urile torțelor: cea ținută în mână (`Torta.prefab`) și, dacă e imaginea ei, cea înfiptă în pământ, cu grămăjoara (`TortaPamant.prefab`, folosită de `ground_torch=`).
-    - Lupta de test (`battle=`): componenta `AsezareLupta` (`Assets/Scripts/Lupta/`) pune aliații în stânga și inamicii în dreapta, pe 2 linii cu câte 3 locuri, toți în statul de luptă. Cine luptă alege panoul de test (F2, `Assets/Scripts/Test/PanouTest.cs`, tabul „Luptători”); fără el, luptă luptătorii din `battle=`. Torțele `ground_torch=` stau în spatele personajelor, iar `camera_x=` mută camera.
+    - Lupta de test (`battle=`): componenta `AsezareLupta` (`Assets/Scripts/Lupta/`) pune aliații în stânga și inamicii în dreapta, pe 2 linii cu câte 3 locuri, toți în statul de luptă. Coloanele se întind după cameră, de la golul din mijloc până la marginile ecranului; x-urile din `battle=` contează doar cu întinderea oprită (`peTotEcranul`). Cine luptă alege panoul de test (F2, `Assets/Scripts/Test/PanouTest.cs`, tabul „Luptători”); fără el, luptă luptătorii din `battle=`. Torțele `ground_torch=` stau în spatele personajelor, iar `camera_x=` mută camera.
     - Scena făcută intră în Build Settings, ca panoul de test s-o poată deschide.
 - `LovituraBuilder.cs`
   - `Build`: din `Surse/lovituri.txt`, fișa de lovituri a fiecărui personaj (`ImaginiLovitura`, în `Assets/Art/Lovituri/`): imaginea cu el lovind și cea cu el lovit, importate ca sprite-uri. Află singur la ce margini e tăiată fiecare imagine (pixeli opaci pe margine), ca lupta să țină marginile acelea în afara ecranului. Imaginile vin tăiate la alfa fără margine (`crop_alpha.py --margin 0`).

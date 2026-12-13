@@ -1,5 +1,6 @@
 # Fratele Elian stă în luptă, cu mâinile deschise, în care strălucește lumina: corpul coboară și urcă puțin din genunchi
-# (sub rasă), cizmele rămân pe loc, pieptul respiră, mânecile largi și mâinile se leagănă încet. Privește spre dreapta.
+# (sub rasă), cizmele rămân pe loc, pieptul respiră, mânecile largi și mâinile se leagănă încet. Partea care atârnă din
+# mâneci și cele două sfori cu ciucuri de la brâu se clatină și ele, puțin după corp (cerut de autor). Privește spre dreapta.
 # Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Elian/elian_lupta_idle.txt"]'
 psb=Assets/Art/Personaje/Elian/Elian.psb
 clip=Assets/Art/Personaje/Elian/Elian_Stat.anim
@@ -26,3 +27,18 @@ wobble=mana_s,2.5,0.30
 wobble=brat_sus_f,0.8,0.18
 wobble=antebrat_f,-1.2,0.26
 wobble=mana_f,2.5,0.36
+
+# partea care atârnă din fiecare mânecă: se clatină după antebraț, puțin mai târziu (wobble2: de două ori pe buclă,
+# ca să nu bată ca un pendul de ceas)
+wobble=maneca_s,7,0.40
+wobble2=maneca_s,1.5,0.15
+wobble=maneca_f,6,0.46
+wobble2=maneca_f,1.5,0.25
+
+# sforile de la brâu: de la nod în jos, partea de jos (cu ciucurele) rămâne în urma celei de sus
+wobble=snur_a1,4,0.30
+wobble=snur_a2,6,0.42
+wobble2=snur_a2,2,0.10
+wobble=snur_b1,4,0.34
+wobble=snur_b2,7,0.48
+wobble2=snur_b2,2.5,0.20

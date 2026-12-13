@@ -18,6 +18,8 @@
 //   wobble=<bone>,<degrees>,<phase 0..1>       seconds=2                  (one step per second)
 //   wobble=<bone>,<degrees>,<phase>,one        (only one way and back: 0 -> degrees -> 0, e.g. a tail that must
 //                                               not swing away from the leg it touches)
+//   wobble2=<bone>,<degrees>,<phase>           twice per loop, added to wobble= on the same bone (a hanging
+//                                               cord or sleeve that does not swing like a clock's pendulum)
 //   breathe=<bone>,<along>,<across>[,<phase>]  keys=48
 //   (fighting stance, feet planted:)
 //   ppu=175
@@ -129,9 +131,10 @@ public static class AnimBuilder
             float Wave(float phi, float phase) => Mathf.Sin(2 * Mathf.PI * (phi - phase));
             float Breath(float phi, float phase) => 0.5f - 0.5f * Mathf.Cos(2 * Mathf.PI * (phi - phase));  // 0 -> 1 -> 0
 
-            var wobbles = spec.All("wobble").Select(w => w.Split(','))
-                              .Select(f => (t: find(f[0].Trim()), amp: sign * float.Parse(f[1], CI), phase: float.Parse(f[2], CI),
-                                            one: f.Length > 3 && f[3].Trim() == "one")).ToList();
+            var wobbles = spec.All("wobble").Select(w => (w, n: 1)).Concat(spec.All("wobble2").Select(w => (w, n: 2)))
+                              .Select(x => (f: x.w.Split(','), x.n))
+                              .Select(x => (t: find(x.f[0].Trim()), amp: sign * float.Parse(x.f[1], CI), phase: float.Parse(x.f[2], CI),
+                                            one: x.f.Length > 3 && x.f[3].Trim() == "one", times: x.n)).ToList();
             var breathes = spec.All("breathe").Select(b => b.Split(','))
                                .Select(f => (t: find(f[0].Trim()), along: float.Parse(f[1], CI), across: float.Parse(f[2], CI),
                                              phase: f.Length > 3 ? float.Parse(f[3], CI) : 0f)).ToList();
@@ -164,7 +167,7 @@ public static class AnimBuilder
             {
                 float phi = (float)k / keys, time = phi * T;
                 foreach (var t in rotated) t.localEulerAngles = baseRot[t];
-                foreach (var w in wobbles) w.t.localEulerAngles = baseRot[w.t] + new Vector3(0, 0, w.amp * (w.one ? Breath(phi, w.phase) : Wave(phi, w.phase)));
+                foreach (var w in wobbles) w.t.localEulerAngles += new Vector3(0, 0, w.amp * (w.one ? Breath(phi * w.times, w.phase) : Wave(phi * w.times, w.phase)));
                 foreach (var b in breathes)
                 {
                     float s = Breath(phi, b.phase);
