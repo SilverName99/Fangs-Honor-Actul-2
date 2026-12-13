@@ -1,0 +1,6 @@
+# Stările lui Bram (Bram.controller): deocamdată doar statul în luptă. Faza (0..1) spune de unde pornește bucla.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Bram/bram_stari.txt"]'
+controller=Assets/Art/Personaje/Bram/Bram.controller
+param=Faza,float
+cycle_offset=Faza
+state=Stat,Assets/Art/Personaje/Bram/Bram_Stat.anim
