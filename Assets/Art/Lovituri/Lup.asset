@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
     sprite: {fileID: 21300000, guid: 886b5040755ff71439ded5d802fcc5fb, type: 3}
-    taiatJos: 1
+    taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
-    taiatDreapta: 1
+    taiatDreapta: 0
   lovit:
     sprite: {fileID: 21300000, guid: c06df1766220245499bb7bf9d8bb6350, type: 3}
-    taiatJos: 1
+    taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
-    taiatDreapta: 1
-  parte: 0.95
+    taiatDreapta: 0
+  parte: 1.15
   inaltimeMaxima: 0.7
   latimeMaxima: 0.52

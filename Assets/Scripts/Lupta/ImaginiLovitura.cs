@@ -26,8 +26,8 @@ namespace FangsHonor.Lupta
         [Tooltip("El, când e lovit.")]
         public Imagine lovit = new Imagine();
 
-        [Tooltip("Cât din înălțimea lui arată o imagine tăiată jos (de la cap la genunchi la Vale; aproape tot, la lup).")]
-        [Range(0.4f, 1f)] public float parte = 0.78f;
+        [Tooltip("Cât de înaltă e imaginea față de el pe câmp (una întreagă, în poza loviturii, poate fi mai joasă sau mai înaltă; una tăiată jos, de la cap la tăietură).")]
+        [Range(0.3f, 1.6f)] public float parte = 0.78f;
 
         [Tooltip("Cel mult cât din înălțimea ecranului ocupă o imagine (lovitura de dinainte, mare pe ecran).")]
         [Range(0.2f, 1f)] public float inaltimeMaxima = 0.9f;

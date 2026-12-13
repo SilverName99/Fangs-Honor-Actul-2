@@ -8,20 +8,33 @@ using UnityEngine.Rendering.Universal;
 namespace FangsHonor.Lupta
 {
     /// <summary>
-    /// The strike: the rest of the fight goes behind, blurred, greyer and darkened (shader FangsHonor/EstompareFundal),
-    /// and the one who strikes and the ones struck stay where they stand, each shown by his strike image (the pose of
-    /// the blow, or of being hit), 20% bigger than he is on the field and growing to it there (asked by the author:
-    /// not big from the screen's sides). The edges at which an image is cut off (the knees, the body behind) fade out
-    /// (shader FangsHonor/ImagineEstompata). Over them: the weapon's trail in its direction, blood, the damage and
-    /// "Crit!", or "Ratat" for a miss; an ability on allies shows its user and its name. The striker lunges a little
-    /// towards his target; the ones struck jolt, flash red and are pushed back. The images are not lit by the scene's
-    /// lights but tinted by the general light, so they are darker at night. The bottom panel stays, darkened (by the
-    /// interface).
+    /// The strike, as in DD (asked by the author, 13 December 2026): the one who strikes and the ones struck, each shown
+    /// by his strike image (the pose of the blow, or of being hit), rush from where they stand to the middle of the
+    /// screen, growing as they come; there they meet, standing on the bottom panel with their lower part behind it,
+    /// while the rest of the fight goes behind, blurred, greyer and darkened (shader FangsHonor/EstompareFundal); then
+    /// they draw back to their places, shrinking to their size on the field, and the fighters are seen there again.
+    /// Over them: the weapon's trail in its direction, blood, the damage and "Crit!", or "Ratat" for a miss; an ability
+    /// on allies shows its user and its name. The striker lunges a little towards his target; the ones struck jolt,
+    /// flash red and are pushed back. The edges at which an older image is cut off fade out (shader
+    /// FangsHonor/ImagineEstompata). The images are not lit by the scene's lights but tinted by the general light, so
+    /// they are darker at night. The bottom panel stays, darkened (by the interface).
     /// </summary>
     public class Lovitura : MonoBehaviour
     {
         [Tooltip("Cât durează toată lovitura, în secunde.")]
-        public float durata = 1.8f;
+        public float durata = 1.9f;
+
+        [Tooltip("Cât le ia să vină din locurile lor în mijloc, în secunde.")]
+        public float venire = 0.22f;
+
+        [Tooltip("Cât le ia să se retragă la locurile lor, în secunde.")]
+        public float retragere = 0.45f;
+
+        [Tooltip("Unde stau în mijloc, din lățimea ecranului: cel care lovește (dinspre partea lui) și primul lovit.")]
+        public float locAtacator = 0.36f, locTinta = 0.62f;
+
+        [Tooltip("Cât de departe unul de altul stau ceilalți loviți, din lățimea ecranului.")]
+        public float pasTinte = 0.15f;
 
         [Tooltip("Cât de mare e fiecare în lovitură, față de cât e pe câmp (1.32 = cu 20% și apoi încă 10% mai mare).")]
         public float marire = 1.32f;   // 20% asked first, then 10% more (13 December 2026)
@@ -184,7 +197,7 @@ namespace FangsHonor.Lupta
                 var n = m_Numere[i];
                 n.text = arata[i].ratat ? "Ratat" : arata[i].dauna.ToString();
                 n.color = arata[i].ratat ? new Color(0.92f, 0.9f, 0.84f) : arata[i].critic ? new Color(1f, 0.62f, 0.14f) : new Color(0.96f, 0.22f, 0.12f);
-                n.fontSize = arata[i].ratat ? 15f : arata[i].critic ? 22f : 19f;
+                n.fontSize = arata[i].ratat ? 11f : arata[i].critic ? 22f : 19f;
             }
             float unghiSange = Random.Range(-25f, 25f);
             bool cuUrma = loveste && a.urma != TipUrma.Niciuna;
@@ -202,47 +215,56 @@ namespace FangsHonor.Lupta
                 numeAbil.fontSize = 16f;
             }
 
-            // two struck in the same column (the high line behind the low one): the one behind stands a little higher,
-            // smaller, and is drawn under the other, as if further back
-            var inSpate = new bool[arata.Count];
+            // where each stands in the middle, as a part of the screen's width: the striker on his own side, the ones
+            // struck on the other, the first nearest the middle (the side of the screen follows the side of the fight)
+            float fAt = sens > 0f ? locAtacator : 1f - locAtacator;
+            var fTinte = new float[arata.Count];
             for (int i = 0; i < arata.Count; i++)
-                for (int j = 0; j < arata.Count; j++)
-                    if (i != j && AsezareLupta.Loc(arata[i].tinta.loc).linie == 1 && AsezareLupta.Loc(arata[j].tinta.loc).linie == 0
-                        && Mathf.Abs(bTinte[i].center.x - bTinte[j].center.x) < bTinte[i].size.x * 0.5f)
-                        inSpate[i] = true;
-            for (int i = 0; i < arata.Count; i++) m_Tinte[i].sortingOrder = k_Fond + 10 + (inSpate[i] ? 0 : 5) + i;
+            {
+                float f = locTinta + i * pasTinte;
+                fTinte[i] = sens > 0f ? f : 1f - f;
+                m_Tinte[i].sortingOrder = k_Fond + 10 + (arata.Count - i);   // the one nearest the middle over the others
+            }
 
             float marime0 = m_Cam.orthographicSize;
             var nuanta = Nuanta();
-            const float impact = 0.24f;
+            float impact = venire + 0.04f;   // the blow lands as they meet
+            bool vazuti = false;
             for (float t = 0f; t < durata; t += Time.deltaTime)
             {
-                float u = t / durata;
-                float vizibil = Mathf.Clamp01(t / 0.12f) * Mathf.Clamp01((durata - t) / 0.28f);
-                float mers = 1f - Mathf.Pow(1f - u, 3f);
-                float creste = Mathf.Lerp(1f, marire, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / 0.18f)));   // grows where he stands
-                creste = Mathf.Lerp(creste, 1f, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - (durata - 0.28f)) / 0.28f)));   // and back
-                m_Cam.orthographicSize = marime0 * (1f - apropiere * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / 0.2f)) * Mathf.Clamp01((durata - t) / 0.3f));
+                // how far they are from their places towards the middle: they rush in, stay, and draw back
+                float intra = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / venire), 3f);
+                float iese = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - (durata - retragere)) / retragere));
+                float w = intra * (1f - iese);
+                float vizibil = Mathf.Clamp01(t / 0.05f) * Mathf.Clamp01((durata - t) / 0.1f);
+                float efecte = vizibil * Mathf.Clamp01(1f - iese * 2.5f);   // blood and numbers go as they draw back
+                if (!vazuti && t > durata - 0.12f)
+                {
+                    // back at their places: the fighters show again under the images, which fade out over them
+                    foreach (var r in ascunse) if (r != null) r.enabled = true;
+                    vazuti = true;
+                }
+                m_Cam.orthographicSize = marime0 * (1f - apropiere * w);
                 float H = m_Cam.orthographicSize * 2f, W = H * m_Cam.aspect;
 
                 m_Fond.transform.localScale = new Vector3(W * 1.1f, H * 1.1f, 1f);
                 m_Fond.GetPropertyBlock(m_Bloc);
-                m_Bloc.SetFloat(m_Intensitate, vizibil);
+                m_Bloc.SetFloat(m_Intensitate, w);
                 m_Fond.SetPropertyBlock(m_Bloc);
 
                 // the striker, lunging a little towards his target
-                float avantAcum = avant * Mathf.Sin(Mathf.Clamp01(t / (impact * 1.6f)) * Mathf.PI * 0.5f);
-                var lAt = Aseaza(m_Atacator, imAt, atacator.imagini, bAt, creste, sens * avantAcum, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
+                float avantAcum = avant * Mathf.Sin(Mathf.Clamp01((t - venire * 0.5f) / (impact * 1.6f)) * Mathf.PI * 0.5f) * w;
+                var lAt = Aseaza(m_Atacator, imAt, atacator.imagini, bAt, w, LaEcran(fAt), sens * avantAcum, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
 
                 float dupa = t - impact;   // the effects start at the blow
                 for (int i = 0; i < arata.Count; i++)
                 {
                     var r = arata[i];
-                    float tremur = r.ratat ? 0f : Mathf.Sin(t * 70f) * Mathf.Exp(-t * 9f) * 0.12f;
-                    float inapoi = (r.ratat ? impingere * 1.5f : impingere) * Mathf.Clamp01(dupa / 0.3f);   // a miss: he leaps aside
+                    float tremur = r.ratat || dupa < 0f ? 0f : Mathf.Sin(dupa * 70f) * Mathf.Exp(-dupa * 9f) * 0.12f;
+                    float inapoi = (r.ratat ? impingere * 1.5f : impingere) * Mathf.Clamp01(dupa / 0.3f) * w;   // a miss: he leaps aside
                     var rosu = r.ratat || dupa < 0f ? Color.white : Color.Lerp(new Color(1f, 0.5f, 0.45f), Color.white, Mathf.Clamp01(dupa / 0.35f));
-                    var lt = Aseaza(m_Tinte[i], r.tinta.imagini.lovit, r.tinta.imagini, bTinte[i], creste, sens * (inapoi + tremur),
-                                    new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil), inSpate[i]);
+                    var lt = Aseaza(m_Tinte[i], r.tinta.imagini.lovit, r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), sens * (inapoi + tremur),
+                                    new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil));
 
                     // blood bursting from the upper body, towards the striker's side
                     var sa = m_Sange[i];
@@ -254,7 +276,7 @@ namespace FangsHonor.Lupta
                         sa.transform.position = new Vector3(lt.centru.x - sens * lt.latime * 0.12f, lt.sus - lt.inaltime * 0.38f, 0f);
                         sa.transform.localScale = new Vector3(sens > 0f ? k : -k, k, 1f);
                         sa.transform.localRotation = Quaternion.Euler(0f, 0f, unghiSange + i * 40f);
-                        sa.color = new Color(1f, 1f, 1f, vizibil * Mathf.Clamp01((durata - 0.35f - t) / 0.5f + 0.4f));
+                        sa.color = new Color(1f, 1f, 1f, efecte);
                     }
 
                     // the damage rising over his head, and "Crit!" over it
@@ -265,7 +287,7 @@ namespace FangsHonor.Lupta
                         float pop = 1f + 0.5f * Mathf.Exp(-dupa * 12f);
                         n.transform.position = new Vector3(lt.centru.x, lt.sus + lt.inaltime * (0.04f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupa))), 0f);
                         n.transform.localScale = Vector3.one * pop * lt.inaltime / 7f;
-                        n.alpha = vizibil;
+                        n.alpha = efecte;
                     }
                     var cr = m_Crit[i];
                     cr.enabled = r.critic && dupa > 0f && cr.sprite != null;
@@ -276,7 +298,7 @@ namespace FangsHonor.Lupta
                         cr.transform.position = new Vector3(lt.centru.x, lt.sus + lt.inaltime * (0.24f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupa))), 0f);
                         cr.transform.localScale = new Vector3(k, k, 1f);
                         cr.transform.localRotation = Quaternion.Euler(0f, 0f, 6f);
-                        cr.color = new Color(1f, 1f, 1f, vizibil);
+                        cr.color = new Color(1f, 1f, 1f, efecte);
                     }
                 }
 
@@ -291,7 +313,7 @@ namespace FangsHonor.Lupta
                     float fx = sens > 0f ? a.varf.x : 1f - a.varf.x;   // the images face right; one facing left is mirrored
                     var varf = new Vector2(stanga + fx * lAt.latime, susAt - a.varf.y * lAt.inaltime);
                     float lama = Mathf.Max(0.3f, (a.varf.x - a.maner) * lAt.latime);
-                    float alfa = Mathf.Clamp01(viata * 5f) * Mathf.Clamp01(1f - viata) * vizibil;
+                    float alfa = Mathf.Clamp01(viata * 5f) * Mathf.Clamp01(1f - viata) * efecte;
                     if (a.urma == TipUrma.Impunsatura)
                     {
                         float lung = lama * 2.1f, gros = lAt.inaltime * 0.06f;
@@ -318,7 +340,7 @@ namespace FangsHonor.Lupta
                     numeAbil.gameObject.SetActive(t > impact);
                     numeAbil.transform.position = new Vector3(lAt.centru.x, lAt.sus + lAt.inaltime * 0.08f, 0f);
                     numeAbil.transform.localScale = Vector3.one * lAt.inaltime / 7f;
-                    numeAbil.alpha = vizibil;
+                    numeAbil.alpha = efecte;
                 }
                 yield return null;
             }
@@ -328,47 +350,54 @@ namespace FangsHonor.Lupta
             foreach (var x in m_Sange) x.enabled = false;
             foreach (var x in m_Crit) x.enabled = false;
             foreach (var x in m_Numere) x.gameObject.SetActive(false);
-            foreach (var r in ascunse) if (r != null) r.enabled = true;
+            if (!vazuti) foreach (var r in ascunse) if (r != null) r.enabled = true;
             Ruleaza = false;
         }
 
+        /// <summary>A part of the screen's width (0 left, 1 right) as a world x, where the camera is now.</summary>
+        float LaEcran(float parte) => m_Cam.ScreenToWorldPoint(new Vector3(parte * m_Cam.pixelWidth, 0f, 0f)).x;
+
         /// <summary>
-        /// Puts a fighter's strike image where he stands across the screen, <paramref name="scara"/> times as big as he is
-        /// there. With the interface's panel shown it stands on the panel, its lower part behind it (<see cref="subPanou"/>);
-        /// without it, his feet stay put. An image cut at the bottom covers his sheet's <see cref="ImaginiLovitura.parte"/> of him from the head down; one cut at a
-        /// side keeps its whole side on his matching edge (the wolf's head, Vale's sword). The images already face the
-        /// foe (Vale's to the right, the wolves' to the left). Its cut edges fade. Moved by <paramref name="dx"/>.
+        /// Puts a fighter's strike image between his place on the field (<paramref name="w"/> = 0: as big as he is there,
+        /// his feet where they are) and his place in the middle (<paramref name="w"/> = 1: at <paramref name="xScena"/>,
+        /// <see cref="marire"/> times as big, standing on the bottom panel with its lower part behind it; without the
+        /// panel, on his feet). The image is his sheet's <see cref="ImaginiLovitura.parte"/> of his height. An older image
+        /// cut at the bottom covers him from the head down and fades at the cut; one cut at a side keeps its whole side on
+        /// his matching edge. The images already face the foe (Vale's to the right, the wolves' to the left). Moved by
+        /// <paramref name="dx"/>.
         /// </summary>
-        Loc Aseaza(SpriteRenderer sr, ImaginiLovitura.Imagine im, ImaginiLovitura fisa, Bounds b, float scara, float dx, Color culoare, bool inSpate = false)
+        Loc Aseaza(SpriteRenderer sr, ImaginiLovitura.Imagine im, ImaginiLovitura fisa, Bounds b, float w, float xScena, float dx, Color culoare)
         {
-            if (inSpate) scara *= 0.92f;
+            float scara = Mathf.Lerp(1f, marire, w);
             float hFig = b.size.y * scara, wFig = b.size.x * scara;
-            float h = im.taiatJos ? hFig * (fisa != null ? fisa.parte : 0.78f) : hFig;
+            float h = hFig * (fisa != null ? fisa.parte : 1f);
             var sb = sr.sprite.bounds;
-            float k = h / sb.size.y, w = sb.size.x * k;
-            float sus = b.min.y + hFig;
+            float k = h / sb.size.y, latime = sb.size.x * k;
+
+            // on the field: an image cut at the bottom from his head down, a whole one on his feet
+            float susLoc = im.taiatJos ? b.min.y + hFig : b.min.y + h;
+            float xLoc;
+            if (im.taiatDreapta && !im.taiatStanga) xLoc = b.center.x - wFig * 0.5f + latime * 0.5f;        // its left side on his left edge
+            else if (im.taiatStanga && !im.taiatDreapta) xLoc = b.center.x + wFig * 0.5f - latime * 0.5f;   // its right side on his right edge
+            else xLoc = b.center.x;
+
+            // in the middle: on the panel, its lower part behind it
             float px = susPanou != null ? susPanou() : -1f;
             bool pepanou = px >= 0f;   // below 0: no panel shown
-            if (pepanou)
-            {
-                // standing on the panel, its lower part behind it; the one behind a little higher
-                float marginePanou = m_Cam.ScreenToWorldPoint(new Vector3(0f, px, 0f)).y;
-                sus = marginePanou - h * subPanou + h + (inSpate ? h * 0.2f : 0f);
-            }
-            float x;
-            if (im.taiatDreapta && !im.taiatStanga) x = b.center.x - wFig * 0.5f + w * 0.5f;        // its left side on his left edge
-            else if (im.taiatStanga && !im.taiatDreapta) x = b.center.x + wFig * 0.5f - w * 0.5f;   // its right side on his right edge
-            else x = b.center.x;
-            x += dx;
+            float susScena = pepanou ? m_Cam.ScreenToWorldPoint(new Vector3(0f, px, 0f)).y - h * subPanou + h : susLoc;
+
+            float x = Mathf.Lerp(xLoc, xScena, w) + dx;
+            float sus = Mathf.Lerp(susLoc, susScena, w);
             float y = sus - h * 0.5f;
             sr.transform.position = new Vector3(x - sb.center.x * k, y - sb.center.y * k, 0f);
             sr.transform.localScale = new Vector3(k, k, 1f);
             sr.GetPropertyBlock(m_Bloc);
             m_Bloc.SetColor(m_Culoare, culoare);
-            m_Bloc.SetVector(m_Margini, new Vector4(im.taiatJos ? (pepanou && !inSpate ? subPanou * 0.85f : 0.24f) : 0f, im.taiatSus ? 0.15f : 0f, im.taiatStanga ? 0.2f : 0f, im.taiatDreapta ? 0.22f : 0f));
+            float jos = im.taiatJos ? Mathf.Lerp(0.24f, pepanou ? subPanou * 0.85f : 0.24f, w) : 0f;
+            m_Bloc.SetVector(m_Margini, new Vector4(jos, im.taiatSus ? 0.15f : 0f, im.taiatStanga ? 0.2f : 0f, im.taiatDreapta ? 0.22f : 0f));
             sr.SetPropertyBlock(m_Bloc);
             sr.color = culoare;   // for the plain material, without the fading
-            return new Loc { centru = new Vector2(x, y), latime = w, inaltime = h, sus = sus };
+            return new Loc { centru = new Vector2(x, y), latime = latime, inaltime = h, sus = sus };
         }
 
         /// <summary>A thrust's streak (256×32), drawn in code, white: a thin bright core, bright near its front end (+x) and

@@ -62,3 +62,13 @@ Acțiunea la lovit: *the wolf has just been struck and recoils backward (toward 
 python Tools/img/crop_alpha.py Surse/Lup/lup_atac_mare.png Assets/Art/Lovituri/Lup_Atac.png --height 1365 --margin 0 --threshold 30
 python Tools/img/crop_alpha.py Surse/Lup/lup_lovit_mare.png Assets/Art/Lovituri/Lup_Lovit.png --height 1577 --margin 0 --threshold 30
 ```
+
+**Întregi** (cerut de autor, 13 decembrie 2026, ca la Vale): tot lupul, de la bot la coadă. Seedream 5.5, 2K, fundal transparent, 1,5 credite fiecare: atacul 16:9, lovit 4:3. Referințele: imaginea tăiată de până acum și poza întreagă din Actul 1 (`Lup atac.png`, `Lup lovit.png`).
+
+- `lup_atac_intreg.png` (2720×1536): *The same grey wolf as in image 1 and image 2: same thick grey fur with cream and tan, dark markings on the muzzle, amber eyes, same build. Action: the wolf leaps toward the left to attack, exactly like the pose in image 2, its whole body stretched in the air, jaws wide open showing sharp fangs, both front paws stretched forward with claws out, hind legs pushing off behind, tail streaming back, ears pinned back, savage. The wolf faces left. Framing: the whole wolf from the nose to the tip of the tail, all four legs and the whole tail inside the frame, nothing cut off, with a little empty space around it. Painterly semi-realistic illustration in exactly the style of image 1, warm dramatic lighting with deep shadows. Transparent background, nothing else in the image: no ground, no shadow on the ground, no effects, no blood, no text.*
+- `lup_lovit_intreg.png` (2352×1760): *The same grey wolf as in image 1 and image 2: same thick grey fur with cream and tan, dark markings on the muzzle, amber eyes, same build. Action: the wolf has just been struck and recoils backward toward the right, exactly like the pose in image 2, rearing up on its hind legs, head thrown back, snarling in pain with jaws open and teeth bared, ears flat, front paws lifted off the ground, tail tucked. Its head and chest face left, where the blow came from. Framing: the whole wolf from the nose to the tip of the tail, all four legs and the whole tail inside the frame, nothing cut off, with a little empty space around it. Painterly semi-realistic illustration in exactly the style of image 1, warm dramatic lighting with deep shadows. Transparent background, nothing else in the image: no ground, no shadow on the ground, no effects, no blood, no text.*
+
+```
+python Tools/img/crop_alpha.py Surse/Lup/lup_atac_intreg.png Assets/Art/Lovituri/Lup_Atac.png --height 1145 --margin 0 --threshold 30
+python Tools/img/crop_alpha.py Surse/Lup/lup_lovit_intreg.png Assets/Art/Lovituri/Lup_Lovit.png --height 1575 --margin 0 --threshold 30
+```

@@ -17,9 +17,9 @@ MonoBehaviour:
   iconita: {fileID: 21300000, guid: c91ac3bf3e68a23488309be88e18a164, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 767972f7609b77e48bad6eed656dc5a5, type: 3}
-    taiatJos: 1
+    taiatJos: 0
     taiatSus: 0
-    taiatStanga: 1
+    taiatStanga: 0
     taiatDreapta: 0
   dinLocuri: 010101010000y
   peLocuri: 010101010000y
@@ -34,7 +34,7 @@ MonoBehaviour:
   efectTarie: 0
   dacaLovit: 1
   urma: 1
-  varf: {x: 0.99, y: 0.357}
-  maner: 0.52
+  varf: {x: 0.99, y: 0.234}
+  maner: 0.65
   seInvata: 
   deHotarat: 1

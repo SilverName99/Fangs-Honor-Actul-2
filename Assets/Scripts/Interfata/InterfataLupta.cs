@@ -30,6 +30,9 @@ namespace FangsHonor.Interfata
         public ObiecteGrup obiecte;
         public AsezareLupta asezare;
 
+        [Tooltip("Cât se apleacă camera spre tabăra care e la rând, în unități (ca în DD: spre noi la rândul nostru, spre ei la al lor, niciodată la mijloc).")]
+        public float aplecare = 0.7f;
+
         // what the player picks (LuptaPeRunde listens)
         public Action<Abilitate> laAbilitate;
         public Action<InLupta> laTinta;
@@ -55,7 +58,7 @@ namespace FangsHonor.Interfata
         CanvasGroup m_Sus, m_Abilitati, m_Jos;
         UnityEngine.UI.Image m_ButonAscunde;
         bool m_Ascuns, m_PesteOchi;
-        float m_CamY0, m_CamSus, m_CamViteza;
+        float m_CamY0, m_CamSus, m_CamViteza, m_CamX0, m_CamAplecat, m_CamVitezaX;
         CeasZiNoapte m_Ceas;
         UnityEngine.UI.Image m_Portret, m_PortretCer, m_Vreme, m_PanouUmbra, m_ViataBara, m_ArmuraBara;
         TextMeshProUGUI m_Nume, m_ViataText, m_ArmuraText, m_Info;
@@ -101,7 +104,7 @@ namespace FangsHonor.Interfata
             if (obiecte != null) foreach (var o in obiecte.obiecte) cateObiecte.Add(o.cate);
             Construieste();
             m_Gata = true;
-            if (m_CamUi != null) m_CamY0 = m_CamUi.transform.position.y;
+            if (m_CamUi != null) { m_CamY0 = m_CamUi.transform.position.y; m_CamX0 = m_CamUi.transform.position.x; }
             var lov = FindAnyObjectByType<Lovitura>();
             if (lov != null) lov.susPanou = SusPanou;
             if (laAbilitate == null)   // no fight driving it: a still preview (the first ally at turn, the order by speed)
@@ -171,10 +174,10 @@ namespace FangsHonor.Interfata
             bara.raycastTarget = false;
             m_BaraRand = bara.rectTransform;
 
-            // the clock, hanging from the top edge (asked by the author), with the round beside it
-            m_Ceas = CeasZiNoapte.Creeaza(sus, tema, 190f, true, true);
+            // the clock, standing again at the top (the author had it turned upside down, then back), the round beside it
+            m_Ceas = CeasZiNoapte.Creeaza(sus, tema, 170f, true);
             var cr = (RectTransform)m_Ceas.transform;
-            Ui.Pune(cr, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), cr.sizeDelta, new Vector2(-50f, 0f));
+            Ui.Pune(cr, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), cr.sizeDelta, new Vector2(-40f, -10f));
 
             // the weather, in a small frame
             var vf = Ui.Imagine("Vremea", sus, tema.sectiune);
@@ -920,14 +923,20 @@ namespace FangsHonor.Interfata
             }
             // the interface hidden: the camera rises by the panel's height, so the land fills the screen down to its
             // bottom edge (under the panel the road's picture ends); back down when it shows again
+            // and it leans a little towards the side whose turn it is, as in DD (asked by the author): towards us on our
+            // turn, towards them on theirs; it never comes back to the middle
             if (m_CamUi != null)
             {
                 float tinta = m_Ascuns ? m_CamUi.orthographicSize * 2f * (k_PanouH / 1080f) * InaltimeScalata() : 0f;
-                if (Mathf.Abs(tinta - m_CamSus) > 0.0005f || Mathf.Abs(m_CamViteza) > 0.0005f)
+                float tintaX = (m_Curent == null || m_Curent.aliat ? -1f : 1f) * aplecare;
+                bool misca = Mathf.Abs(tinta - m_CamSus) > 0.0005f || Mathf.Abs(m_CamViteza) > 0.0005f
+                          || Mathf.Abs(tintaX - m_CamAplecat) > 0.0005f || Mathf.Abs(m_CamVitezaX) > 0.0005f;
+                if (misca)
                 {
                     m_CamSus = Mathf.SmoothDamp(m_CamSus, tinta, ref m_CamViteza, 0.35f, Mathf.Infinity, Time.unscaledDeltaTime);
+                    m_CamAplecat = Mathf.SmoothDamp(m_CamAplecat, tintaX, ref m_CamVitezaX, 0.8f, Mathf.Infinity, Time.unscaledDeltaTime);
                     var p = m_CamUi.transform.position;
-                    m_CamUi.transform.position = new Vector3(p.x, m_CamY0 + m_CamSus, p.z);
+                    m_CamUi.transform.position = new Vector3(m_CamX0 + m_CamAplecat, m_CamY0 + m_CamSus, p.z);
                 }
             }
             var tast = Keyboard.current;
