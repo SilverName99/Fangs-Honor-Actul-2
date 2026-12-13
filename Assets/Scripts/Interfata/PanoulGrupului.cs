@@ -24,6 +24,7 @@ namespace FangsHonor.Interfata
         Forme m_Forme;
         AsezareLupta m_Asezare;
         Action m_Schimbat;
+        Func<Sprite> m_Cer;
         RectTransform m_Carte, m_Fete;
         TextMeshProUGUI m_Nume, m_Cifre, m_Mesaj, m_DetTitlu, m_DetText;
         UnityEngine.UI.Image m_DetImagine;
@@ -43,7 +44,8 @@ namespace FangsHonor.Interfata
 
         public bool Deschis => gameObject.activeSelf;
 
-        public static PanoulGrupului Creeaza(Transform canvas, TemaInterfata tema, Forme forme, AsezareLupta asezare, Action schimbat)
+        /// <summary>The book, hidden; <paramref name="cer"/> gives the sky behind the faces (after the weather and the night).</summary>
+        public static PanoulGrupului Creeaza(Transform canvas, TemaInterfata tema, Forme forme, AsezareLupta asezare, Action schimbat, Func<Sprite> cer = null)
         {
             var root = Ui.Nou("Panoul grupului", canvas);
             Ui.Umple(root);
@@ -52,6 +54,7 @@ namespace FangsHonor.Interfata
             p.m_Forme = forme;
             p.m_Asezare = asezare;
             p.m_Schimbat = schimbat;
+            p.m_Cer = cer;
             var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, 0.55f));
             Ui.Umple(umbra.rectTransform);
             LaMouse.Pe(umbra.gameObject).clic = () => p.Arata(false);
@@ -202,6 +205,7 @@ namespace FangsHonor.Interfata
                 med.gameObject.SetActive(i < grup.Count);
                 if (i >= grup.Count) continue;
                 med.Arata(grup[i]);
+                if (m_Cer != null) med.Cer(m_Cer());
                 med.Marcheaza(grup[i] == m_Ales ? Medalion.Semn.Curent : Medalion.Semn.Niciunul);
                 Ui.Pune((RectTransform)med.transform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(58f, 58f), new Vector2(start + i * 80f, 0f));
             }

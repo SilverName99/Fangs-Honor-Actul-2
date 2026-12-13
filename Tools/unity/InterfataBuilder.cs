@@ -92,6 +92,7 @@ public static class InterfataBuilder
 
     static void Import(string png, int max, Vector4 border)
     {
+        if (AssetImporter.GetAtPath(png) == null) AssetDatabase.ImportAsset(png);   // a new image the Editor has not seen yet
         var imp = AssetImporter.GetAtPath(png) as TextureImporter ?? throw new Exception("no image " + png);
         imp.textureType = TextureImporterType.Sprite;
         imp.spriteImportMode = SpriteImportMode.Single;

@@ -1,13 +1,16 @@
 # Lupta de test în pădure (panoul F2 o pornește): aliații în stânga, lupii în dreapta, pe același fundal ca drumul.
 # Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Padure/padure_lupta.txt"]'
 scene=Assets/Scenes/Test_LuptaPadure.unity
-# camera mai aproape decât pe drum (1080 px = 20 de unități, 54 px pe unitate): Vale în luptă are ~355 px, cam o treime din
-# ecran (cu interfața de luptă, luptătorii au urcat și camera s-a apropiat puțin, ca panoul de jos să nu-i acopere);
-# marginea de jos a ecranului (y -4.35) cade pe drum (care începe la y -4.47), altfel se vede jos o fâșie de cer; camera
-# stă pe mijlocul celor două tabere pline (6 contra 6)
-camera_size=10
-camera_y=5.65
+# camera mai aproape decât pe drum (1080 px = 22 de unități, 49 px pe unitate): Vale în luptă are ~325 px, aproape o treime
+# din ecran. Cu interfața de luptă (cerut de autor, ca în schița aleasă): camera e coborâtă cu 210 px (4,28 unități), ca
+# luptătorii să stea pe drum deasupra panoului de jos, care e lat cât tot ecranul și acoperă ce e sub drum (cerut de
+# autor: fără teren adăugat); camera stă pe mijlocul celor două
+# tabere pline (6 contra 6)
+camera_size=11
+camera_y=2.37
 camera_x=2.9
+# cât acoperă jos interfața, în pixeli la 1080 (sub ea poate lipsi desenul)
+ui_bottom=280
 # straturile, la fel ca pe drum (padure_drum.txt)
 layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50|Fundal
 layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40|Fundal
@@ -19,13 +22,12 @@ moments=Surse/Fundaluri/Padure/padure_momente.txt
 stars=1
 # vremea (panoul F2 sau tasta V): senin, ceață, ploaie ușoară, ploaie torențială
 weather=Surse/Fundaluri/Padure/padure_vreme.txt
-ground_torch=-0.6,2.3
-ground_torch=-14.1,2.3
+ground_torch=-0.6,1.7
+ground_torch=-14.8,1.7
 # battle=aliat|inamic|x-ul aliatului din față|distanța dintre aliați|x-ul inamicului din față|distanța dintre inamici|y-ul liniei de jos|y-ul liniei de sus|câți aliați|câți inamici|imaginile de lovitură ale aliatului|ale inamicului (din Surse/lovituri.txt)|fișa aliatului|fișa inamicului (din Surse/luptatori.txt)|tema interfeței (Surse/interfata.txt)|obiectele grupului
 # Fiecare tabără: 2 linii (sus = mai în spate pe drum, desenată în spate) cu câte 3 locuri: față, mijloc, spate (decis de
 # autor). Fiecare loc de sus stă exact deasupra celui de jos (cerut de autor). Liniile sunt la 2.8 unități (~140 px) una
 # de alta, ca din cei de sus să se vadă cam până la brâu (brâul lui Vale e la ~3.9 unități de tălpi, iar el are 6.6);
-# linia de jos stă pe marginea din spate a drumului (y 1.0, chiar deasupra panoului de jos al interfeței), cea de sus pe
-# iarba din spatele lui (y 3.8). Lupii (~5,6 unități lungime) sunt mai lungi decât Vale,
+# amândouă stau pe banda de pământ a drumului (y -2.35 .. 1.7). Lupii (~5,6 unități lungime) sunt mai lungi decât Vale,
 # deci locurile lor sunt mai rare. Fără panou: 4 contra 4.
-battle=Assets/Art/Personaje/Vale/Vale.prefab|Assets/Art/Personaje/Lup/Lup.prefab|-2.6|4.6|4.9|5.9|1.0|3.8|4|4|Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Lup.asset|Assets/Date/Luptatori/Vale.asset|Assets/Date/Luptatori/Lup.asset|Assets/Art/Interfata/Tema.asset|Assets/Date/ObiecteGrup.asset
+battle=Assets/Art/Personaje/Vale/Vale.prefab|Assets/Art/Personaje/Lup/Lup.prefab|-2.6|4.6|4.9|5.9|-1.7|1.1|4|4|Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Lup.asset|Assets/Date/Luptatori/Vale.asset|Assets/Date/Luptatori/Lup.asset|Assets/Art/Interfata/Tema.asset|Assets/Date/ObiecteGrup.asset

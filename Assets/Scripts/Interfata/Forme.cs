@@ -13,6 +13,52 @@ namespace FangsHonor.Interfata
         /// <summary>A ring whose band runs from 80% to 100% of the radius.</summary>
         public readonly Sprite inel = Fa("Inel", 0.8f, 1f);
 
+        /// <summary>A soft glow: brightest at 72% of the radius, fading inwards and outwards (round a magic frame).</summary>
+        public readonly Sprite halo = Halou();
+
+        /// <summary>An open eye, white (tinted by the image): the almond outline and the iris with its pupil.</summary>
+        public readonly Sprite ochi = Ochi();
+
+        static Sprite Ochi()
+        {
+            const int n = 128;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { name = "Ochi", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            var px = new Color32[n * n];
+            float soft = 2f / n;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+                    float migdala = Mathf.Abs(v) - 0.5f * (1f - u * u);              // under 0 inside the almond
+                    float contur = Mathf.Clamp01((0.075f - Mathf.Abs(migdala)) / soft) * Mathf.Clamp01((0.98f - Mathf.Abs(u)) / soft);
+                    float r = Mathf.Sqrt(u * u + v * v);
+                    float iris = Mathf.Clamp01((0.3f - r) / soft) * Mathf.Clamp01((r - 0.11f) / soft);
+                    float a = Mathf.Max(contur, iris);
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(true);
+            return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        static Sprite Halou()
+        {
+            const int n = 256;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { name = "Halo", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+                    float r = Mathf.Sqrt(u * u + v * v), d = (r - 0.72f) / (r < 0.72f ? 0.16f : 0.12f);
+                    float a = Mathf.Exp(-d * d) * Mathf.Clamp01((1f - r) / 0.04f);
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(true);
+            return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+        }
+
         static Sprite Fa(string nume, float dinauntru, float dinafara)
         {
             const int n = 256;

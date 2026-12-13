@@ -14,12 +14,23 @@ namespace FangsHonor.Interfata
 
         public InLupta luptator;
 
-        UnityEngine.UI.Image m_Fata, m_Viata, m_Armura, m_Rama, m_Semn, m_Stins;
+        UnityEngine.UI.Image m_Fata, m_Viata, m_Armura, m_Rama, m_Semn, m_Stins, m_Cer, m_Stralucire;
+        float m_D;
+        bool m_Magic;
         UnityEngine.UI.Image[] m_Stari;
         TemaInterfata m_Tema;
         bool m_CuStari;
 
-        /// <summary>Builds one <paramref name="d"/> across (the face; the ring and frame stand a little out of it).</summary>
+        /// <summary>How far the bronze frame stands out of the face, of the face's width (the frame's hole is 84% of it).</summary>
+        public const float Rama = 0.08f;
+
+        /// <summary>How far the health ring stands out of the face, of the face's width (it rings the frame, touching it).</summary>
+        public const float InelViata = 0.2f;
+
+        /// <summary>
+        /// Builds one with a face <paramref name="d"/> across, on royal blue fabric, in a bronze frame that hugs it
+        /// (<see cref="Rama"/> out of it); with the health ring just around the frame (<see cref="InelViata"/> out).
+        /// </summary>
         public static Medalion Creeaza(Transform parinte, TemaInterfata tema, Forme forme, float d, bool cuStari, bool cuViata = true)
         {
             var root = Ui.Nou("Medalion", parinte);
@@ -27,22 +38,29 @@ namespace FangsHonor.Interfata
             var m = root.gameObject.AddComponent<Medalion>();
             m.m_Tema = tema;
             m.m_CuStari = cuStari;
+            float afara = (cuViata ? InelViata : Rama) * d;
 
-            m.m_Semn = Ui.Imagine("Semn", root, forme.inel);   // the glow behind: gold for the one at turn, red for a target
-            Ui.Umple(m.m_Semn.rectTransform, -d * 0.22f, -d * 0.22f);
+            m.m_Semn = Ui.Imagine("Semn", root, forme.inel);   // the glow round it: gold for the one at turn, red for a target
+            Ui.Umple(m.m_Semn.rectTransform, -afara - d * 0.1f, -afara - d * 0.1f);
             m.m_Semn.raycastTarget = false;
 
-            var fond = Ui.Imagine("Fond", root, forme.disc, new Color(0.08f, 0.06f, 0.05f, 1f));
+            // the face, cut round, on royal blue fabric
+            var fond = Ui.Imagine("Fond", root, forme.disc, Color.white);
             Ui.Umple(fond.rectTransform);
-            fond.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic = true;
+            fond.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic = false;
+            m.m_D = d;
+            m.m_Cer = Ui.Imagine("Cer", fond.transform, tema.Cer(0, false), Color.white);   // the sky, after the weather
+            Ui.Umple(m.m_Cer.rectTransform);
+            m.m_Cer.raycastTarget = false;
             m.m_Fata = Ui.Imagine("Fata", fond.transform, null);
-            Ui.Umple(m.m_Fata.rectTransform, d * 0.04f, d * 0.04f);
+            Ui.Umple(m.m_Fata.rectTransform);
             m.m_Fata.raycastTarget = false;
-            m.m_Stins = Ui.Imagine("Stins", fond.transform, forme.disc, new Color(0f, 0f, 0f, 0.6f));
+            m.m_Stins = Ui.Imagine("Stins", fond.transform, null, new Color(0f, 0f, 0f, 0.6f));
             Ui.Umple(m.m_Stins.rectTransform);
             m.m_Stins.raycastTarget = false;
 
-            float r = d * 0.13f;   // the ring sits just outside the face
+            // the health ring round the frame
+            float r = InelViata * d;
             var gol = Ui.Imagine("Inel", root, forme.inel, new Color(0.12f, 0.03f, 0.02f, 0.95f));
             Ui.Umple(gol.rectTransform, -r, -r);
             gol.raycastTarget = false;
@@ -50,18 +68,19 @@ namespace FangsHonor.Interfata
             m.m_Armura = Inel(root, forme, new Color(0.7f, 0.7f, 0.72f, 1f), r);
             gol.enabled = m.m_Viata.enabled = m.m_Armura.enabled = cuViata;   // the round's row shows faces only
 
+            // the bronze frame, hugging the face
             m.m_Rama = Ui.Imagine("Rama", root, tema.medalion);
-            Ui.Umple(m.m_Rama.rectTransform, -d * 0.2f, -d * 0.2f);
+            Ui.Umple(m.m_Rama.rectTransform, -Rama * d, -Rama * d);
             m.m_Rama.raycastTarget = false;
 
             if (cuStari)
             {
                 m.m_Stari = new UnityEngine.UI.Image[3];
-                float s = d * 0.34f;
+                float s = d * 0.36f;
                 for (int i = 0; i < 3; i++)
                 {
                     var st = Ui.Imagine("Stare", root, null);
-                    Ui.Pune(st.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(s, s), new Vector2((i - 1) * s * 1.05f, -d * 0.16f));
+                    Ui.Pune(st.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(s, s), new Vector2((i - 1) * s * 1.05f, -r - d * 0.02f));
                     st.preserveAspect = true;
                     st.raycastTarget = false;
                     m.m_Stari[i] = st;
@@ -71,6 +90,47 @@ namespace FangsHonor.Interfata
             m.Marcheaza(Semn.Niciunul);
             return m;
         }
+
+        /// <summary>The sky behind the face (after the weather and the hour).</summary>
+        public void Cer(Sprite cer) { if (cer != null && m_Cer != null) m_Cer.sprite = cer; }
+
+        /// <summary>
+        /// Another frame round the face: <paramref name="gol"/> is how much of the frame's width its hole takes, so the
+        /// frame hugs the face whatever its shape (the gold ring with its glow has a smaller hole).
+        /// </summary>
+        public void PuneRama(Sprite rama, float gol)
+        {
+            if (rama == null) return;
+            m_Rama.sprite = rama;
+            float afara = (m_D / Mathf.Max(0.3f, gol + 0.02f) - m_D) * 0.5f;
+            Ui.Umple(m_Rama.rectTransform, -afara, -afara);
+        }
+
+        /// <summary>A gold glow that breathes round the frame: the one at turn ("magic").</summary>
+        public void Magic(bool da, Forme forme)
+        {
+            m_Magic = da;
+            if (da && m_Stralucire == null)
+            {
+                m_Stralucire = Ui.Imagine("Stralucire", transform, forme.halo, new Color(1f, 0.82f, 0.4f, 0.5f));
+                m_Stralucire.transform.SetSiblingIndex(0);
+                Ui.Umple(m_Stralucire.rectTransform, -m_D * 0.36f, -m_D * 0.36f);   // brightest just outside the gold ring
+                m_Stralucire.raycastTarget = false;
+            }
+            if (m_Stralucire != null) m_Stralucire.enabled = da;
+        }
+
+        void Update()
+        {
+            if (!m_Magic || m_Stralucire == null) return;
+            float t = Time.unscaledTime;
+            float puls = 0.5f + 0.5f * Mathf.Sin(t * 2.6f);
+            m_Stralucire.color = new Color(1f, 0.8f, 0.38f, 0.25f + 0.4f * puls);
+            m_Stralucire.rectTransform.localScale = Vector3.one * (1f + 0.05f * puls);
+        }
+
+        /// <summary>How wide one is in all, frame and ring included, for a face <paramref name="d"/> across.</summary>
+        public static float Latime(float d, bool cuViata) => d * (1f + 2f * (cuViata ? InelViata : Rama));
 
         static UnityEngine.UI.Image Inel(Transform root, Forme forme, Color c, float r)
         {

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: Lovitura cu scutul
   descriere: "Izbe\u0219te cu scutul un inamic din fa\u021B\u0103 \u0219i \xEEl ame\u021Be\u0219te: \xEE\u0219i pierde tura urm\u0103toare."
-  iconita: {fileID: 21300000, guid: 9158f89784636534695e3951d2385d3f, type: 3}
+  iconita: {fileID: 21300000, guid: 7673afb3894dd7d45b8138094decd402, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 33c5e06dd57221946902495fcedca96e, type: 3}
     taiatJos: 1

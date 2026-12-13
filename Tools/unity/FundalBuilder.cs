@@ -34,6 +34,8 @@
 //         each fighter; a Lovitura on the same object shows the strikes (for now from the test panel: F2, Space, L).
 //         Four more fields: the ally's and the enemy's sheets (FisaLuptator, Tools/unity/LuptatoriBuilder.cs), the
 //         interface theme (TemaInterfata) and the group's items (ObiecteGrup): the fight's interface (InterfataLupta).
+//   ui_bottom=<pixels at 1080>               how much of the screen's bottom the interface covers (the fight's panel):
+//         the ground need not reach below it
 //   clock=<interface theme asset>            the day/night clock at the top middle of the screen (CeasPeEcran), showing
 //         the hour of MomentulZilei; the fight's interface has its own
 // The scene is added to the Build Settings (so the test panel can load it).
@@ -206,10 +208,15 @@ public static class FundalBuilder
                        $"{speed} units/s for {walk}s, middle at {onScreen:0.00} of the screen; ");
         }
 
-        // the ground layer (factor 0) must reach below the screen's bottom edge, or the sky shows under it
-        foreach (var l in layerRenderers)
-            if (Mathf.Approximately(l.GetComponent<Paralaxa>().factor, 0f) && l.transform.position.y > camY - size + 0.01f)
-                log.Append($"WARNING: the screen's bottom edge (y {camY - size:0.00}) is below the bottom of {l.name} (y {l.transform.position.y:0.00}): raise camera_y; ");
+        // the ground (the layers of factor 0) must reach below the screen's bottom edge, or the sky shows under it
+        var ground = layerRenderers.Where(l => Mathf.Approximately(l.GetComponent<Paralaxa>().factor, 0f)).ToList();
+        if (ground.Count > 0)
+        {
+            var lowest = ground.OrderBy(l => l.transform.position.y).First();
+            float covered = spec.TryGetValue("ui_bottom", out var ub) ? float.Parse(ub[0], CI) / 1080f * 2f * size : 0f;   // under the interface
+            if (lowest.transform.position.y > camY - size + covered + 0.01f)
+                log.Append($"WARNING: the screen's bottom edge (y {camY - size:0.00}) is below the bottom of {lowest.name} (y {lowest.transform.position.y:0.00}): raise camera_y or add ground under it; ");
+        }
 
         if (spec.TryGetValue("battle", out var battle))
         {
@@ -251,6 +258,7 @@ public static class FundalBuilder
                 {
                     lov.tema = ui.tema;
                     lov.estompare = BlurMaterial();
+                    lov.imagine = FadeMaterial();
                 }
                 var runde = a.gameObject.AddComponent<FangsHonor.Lupta.LuptaPeRunde>();
                 runde.asezare = a;
@@ -668,6 +676,19 @@ public static class FundalBuilder
         return mat;
     }
 
+    const string FadePath = "Assets/Art/Efecte/ImagineEstompata.mat";
+
+    /// <summary>The material that fades a strike image's cut edges (shader FangsHonor/ImagineEstompata), made if missing.</summary>
+    static Material FadeMaterial()
+    {
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(FadePath);
+        if (mat != null) return mat;
+        var shader = Shader.Find("FangsHonor/ImagineEstompata") ?? throw new Exception("no shader FangsHonor/ImagineEstompata (Assets/Shaders)");
+        mat = new Material(shader) { name = "ImagineEstompata" };
+        AssetDatabase.CreateAsset(mat, FadePath);
+        return mat;
+    }
+
     const string DropPath = "Assets/Art/Efecte/PicaturaEcran.mat";
 
     /// <summary>The 2D renderer keeps what was drawn up to the Default sorting layer (Camera Sorting Layer Texture), so
@@ -712,6 +733,7 @@ public static class FundalBuilder
         var ps = Particles("Picaturi pe ecran", cam, new Vector3(0f, 0f, 9f), mat, 0);
         var r = ps.GetComponent<ParticleSystemRenderer>();
         r.sortingLayerID = ecran;
+        r.sortingOrder = -60;   // under the fight's strike (blur, images) and its interface, on the same layer
         r.renderMode = ParticleSystemRenderMode.None;   // no drop head: only the rivulet it leaves
         r.trailMaterial = mat;
         var main = ps.main;

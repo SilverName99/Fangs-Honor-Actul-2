@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "\xCEmpuns\u0103tura"
   descriere: "\xCEmpunge ad\xE2nc un inamic din fa\u021B\u0103; rana s\xE2ngereaz\u0103 dou\u0103 runde."
-  iconita: {fileID: 21300000, guid: e503e947059f72c4585a438020fed77b, type: 3}
+  iconita: {fileID: 21300000, guid: ac170056c0b18414d9456c1e2a84bca5, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 767972f7609b77e48bad6eed656dc5a5, type: 3}
     taiatJos: 1

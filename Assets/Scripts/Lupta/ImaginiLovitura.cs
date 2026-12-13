@@ -4,9 +4,9 @@ using UnityEngine;
 namespace FangsHonor.Lupta
 {
     /// <summary>
-    /// A fighter's strike images, as in DD: a big one of them striking and one of them struck, shown over the fight by
-    /// <see cref="Lovitura"/>. Each image knows which of its edges are cut off (at the knees, the body behind), so those
-    /// stay outside the screen. Made by Tools/unity/LovituraBuilder.cs from Surse/lovituri.txt.
+    /// A fighter's strike images, as in DD: one of them striking and one of them struck, shown at his place in the
+    /// fight by <see cref="Lovitura"/>. Each image knows which of its edges are cut off (at the knees, the body behind),
+    /// so those fade out. Made by Tools/unity/LovituraBuilder.cs from Surse/lovituri.txt.
     /// </summary>
     [CreateAssetMenu(menuName = "Fangs&Honor/Imaginile loviturii", fileName = "Lovituri")]
     public class ImaginiLovitura : ScriptableObject
@@ -26,7 +26,10 @@ namespace FangsHonor.Lupta
         [Tooltip("El, când e lovit.")]
         public Imagine lovit = new Imagine();
 
-        [Tooltip("Cel mult cât din înălțimea ecranului ocupă o imagine.")]
+        [Tooltip("Cât din înălțimea lui arată o imagine tăiată jos (de la cap la genunchi la Vale; aproape tot, la lup).")]
+        [Range(0.4f, 1f)] public float parte = 0.78f;
+
+        [Tooltip("Cel mult cât din înălțimea ecranului ocupă o imagine (lovitura de dinainte, mare pe ecran).")]
         [Range(0.2f, 1f)] public float inaltimeMaxima = 0.9f;
 
         [Tooltip("Cel mult cât din lățimea ecranului ocupă o imagine.")]

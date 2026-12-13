@@ -11,15 +11,18 @@ using UnityEngine.InputSystem.UI;
 namespace FangsHonor.Interfata
 {
     /// <summary>
-    /// The fight's interface, as chosen by the author (12 December 2026): at the top left the round's row (faces, the one
-    /// at turn big, those who have acted dimmed at the end); at the top middle the day/night clock with the round and the
-    /// crystal; at the top right the weather (its effect under the mouse). Health is not on the scene but on the faces in
-    /// the bottom corners, set out as in the fight (ours on the left, theirs on the right): a red ring for health, grey
-    /// for armour. At the bottom, the panel: the one at turn (face, name, health, numbers, weapon and set), his 4
-    /// abilities with Defend, Swap places and Flee, and on the right the group's items. Under the mouse: an ability's
-    /// explanation with its 2×3 grids; over a fighter, his face with the health ring (and for an enemy, what he is and
-    /// does). On the ground, the gold ring under the one at turn and red rings under the targets. Built in code from
-    /// <see cref="TemaInterfata"/>; <see cref="LuptaPeRunde"/> drives it through the methods and callbacks below.
+    /// The fight's interface, in the style of the author's mockup (13 December 2026). At the top left the round's row:
+    /// faces in rings (the one at turn big, in a gold ring with a magic glow; ours in bronze, the enemies in red; those
+    /// who have acted dimmed at the end), linked by a bar with gold diamonds at its ends. At the top middle the day/night
+    /// clock hanging from the top edge, with the round beside it; at the top right the weather in a small frame. Over
+    /// each fighter (above the head on the high line, under the feet on the low one) his health bar, red for health and
+    /// grey for armour, with what is on him in small squares. At the bottom, across the whole width, the dark panel with
+    /// the blue banners at its ends and three parts: the one at turn (portrait on a sky after the weather, name, health
+    /// and armour bars, numbers with icons), his 4 abilities in gold frames with Defend, Swap places and Flee, and the
+    /// group's items. Under the mouse: an ability's explanation with its 2×3 grids (navy window, gold frame) and a
+    /// fighter's card (red for enemies). Behind every face, a sky after the weather (and the night). On the ground, the
+    /// gold ring under the one at turn and red rings under the targets. Built in code from <see cref="TemaInterfata"/>;
+    /// <see cref="LuptaPeRunde"/> drives it through the methods and callbacks below.
     /// </summary>
     public class InterfataLupta : MonoBehaviour
     {
@@ -39,39 +42,56 @@ namespace FangsHonor.Interfata
         /// <summary>The counts of the group's items left.</summary>
         public readonly List<int> cateObiecte = new List<int>();
 
-        const float k_PanouL = 1440f, k_PanouH = 280f;
+        const float k_PanouL = 1920f, k_PanouH = 280f;
+        const float k_DFata = 60f;   // the faces are built this wide and scaled
 
-        static Color Crem => new Color(0.97f, 0.9f, 0.76f);
-        static Color Maro => new Color(0.24f, 0.15f, 0.08f);
-        static Color Auriu => new Color(1f, 0.82f, 0.45f);
+        static Color Crem => new Color(0.95f, 0.9f, 0.8f);
+        static Color CremStins => new Color(0.75f, 0.7f, 0.62f);
+        static Color Auriu => new Color(1f, 0.84f, 0.5f);
 
         Forme m_Forme;
-        RectTransform m_Canvas, m_Panou, m_Rand, m_GrilaNoi, m_GrilaEi;
-        CanvasGroup m_Sus, m_Abilitati, m_Colturi;
+        RectTransform m_Canvas, m_Panou, m_Rand, m_BaraRand, m_Bare;
+        Camera m_CamUi;
+        CanvasGroup m_Sus, m_Abilitati, m_Jos;
+        UnityEngine.UI.Image m_ButonAscunde;
+        bool m_Ascuns, m_PesteOchi;
+        float m_CamY0, m_CamSus, m_CamViteza;
         CeasZiNoapte m_Ceas;
-        UnityEngine.UI.Image m_Portret, m_RamaPortret, m_Vreme, m_PanouUmbra, m_ViataBara, m_ArmuraBara, m_Arma, m_Set;
-        TextMeshProUGUI m_Nume, m_ViataText, m_Cifre, m_Info;
-        readonly UnityEngine.UI.Image[] m_ButAbil = new UnityEngine.UI.Image[4], m_IcoAbil = new UnityEngine.UI.Image[4];
+        UnityEngine.UI.Image m_Portret, m_PortretCer, m_Vreme, m_PanouUmbra, m_ViataBara, m_ArmuraBara;
+        TextMeshProUGUI m_Nume, m_ViataText, m_ArmuraText, m_Info;
+        readonly TextMeshProUGUI[] m_Cifre = new TextMeshProUGUI[5];
+        readonly UnityEngine.UI.Image[] m_ButAbil = new UnityEngine.UI.Image[4], m_IcoAbil = new UnityEngine.UI.Image[4], m_GlowAbil = new UnityEngine.UI.Image[4];
         readonly List<UnityEngine.UI.Image> m_IcoObiecte = new List<UnityEngine.UI.Image>();
         readonly List<TextMeshProUGUI> m_CateText = new List<TextMeshProUGUI>();
         readonly List<Medalion> m_MedRand = new List<Medalion>();
-        readonly Medalion[] m_MedNoi = new Medalion[AsezareLupta.Locuri], m_MedEi = new Medalion[AsezareLupta.Locuri];
-        Medalion m_MedMouse;
-        RectTransform m_Explicatie, m_Carte;
-        TextMeshProUGUI m_ExTitlu, m_ExText, m_CarteText;
+        RectTransform m_Explicatie, m_Carte, m_CarteL;
+        TextMeshProUGUI m_ExTitlu, m_ExText, m_CarteText, m_CarteLNume, m_CarteLViata, m_CarteLText;
+        UnityEngine.UI.Image m_ExIcon, m_CarteLFond;
+        RectTransform m_ExDesparte;
+        Medalion m_CarteLFata;
         MiniGrila m_ExGrila;
         RectTransform m_Banner;
         PanoulGrupului m_Grupul;
         TextMeshProUGUI m_BannerTitlu, m_BannerText, m_BannerBuon;
         Action m_BannerApasat;
 
+        class Bara
+        {
+            public RectTransform root;
+            public UnityEngine.UI.Image viata, armura;
+            public UnityEngine.UI.Image[] stari, rame;
+            public Vector3 sus, jos;   // over the head and under the feet, from where he stands (taken once)
+            public bool masurat;
+        }
+        readonly Dictionary<InLupta, Bara> m_BareLuptatori = new Dictionary<InLupta, Bara>();
+
         InLupta m_Curent, m_SubMouse;
-        bool m_AlJucatorului, m_Intunecat;
+        bool m_AlJucatorului, m_Intunecat, m_MouseDinUi;
         Abilitate m_Aleasa;
         readonly List<InLupta> m_Tinte = new List<InLupta>();
         readonly Dictionary<InLupta, SpriteRenderer> m_Inele = new Dictionary<InLupta, SpriteRenderer>();
         MomentulZilei m_Timp;
-        int m_VremeAratata = -1;
+        int m_VremeAratata = -1, m_CerArtat = -1;
         bool m_Gata;
 
         void Start()
@@ -81,6 +101,9 @@ namespace FangsHonor.Interfata
             if (obiecte != null) foreach (var o in obiecte.obiecte) cateObiecte.Add(o.cate);
             Construieste();
             m_Gata = true;
+            if (m_CamUi != null) m_CamY0 = m_CamUi.transform.position.y;
+            var lov = FindAnyObjectByType<Lovitura>();
+            if (lov != null) lov.susPanou = SusPanou;
             if (laAbilitate == null)   // no fight driving it: a still preview (the first ally at turn, the order by speed)
             {
                 poateFolosi ??= (l, a) => ReguliLupta.PoateFolosi(l, a, asezare);
@@ -115,8 +138,15 @@ namespace FangsHonor.Interfata
             }
             m_Canvas = Ui.Nou("Interfata lupta", transform);
             var c = m_Canvas.gameObject.AddComponent<Canvas>();
-            c.renderMode = RenderMode.ScreenSpaceOverlay;
-            c.sortingOrder = 50;
+            // in the camera's space, on the strike's layer: the strike's images and the weapon's trail (lower) come out
+            // from behind the panel (asked by the author), its blood and numbers (higher) over it; the blurred fight
+            // and the drops on the screen go under it
+            m_CamUi = Camera.main;
+            c.renderMode = RenderMode.ScreenSpaceCamera;
+            c.worldCamera = m_CamUi;
+            c.planeDistance = 1f;
+            c.sortingLayerName = "Ecran";
+            c.sortingOrder = -12;
             var scaler = m_Canvas.gameObject.AddComponent<UnityEngine.UI.CanvasScaler>();
             scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -127,228 +157,340 @@ namespace FangsHonor.Interfata
             var sus = Ui.Nou("Sus", m_Canvas);
             Ui.Umple(sus);
             m_Sus = sus.gameObject.AddComponent<CanvasGroup>();
-            m_Sus.blocksRaycasts = true;
 
+            // the health bars over the fighters, under everything else
+            m_Bare = Ui.Nou("Bare", sus);
+            Ui.Umple(m_Bare);
+
+            // the round's row, on its bar with diamonds at the ends
             m_Rand = Ui.Nou("Randul rundei", sus);
-            Ui.Pune(m_Rand, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(760f, 110f), new Vector2(18f, -14f));
+            Ui.Pune(m_Rand, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(760f, 110f), new Vector2(18f, -10f));
+            var bara = Ui.Imagine("Bara", m_Rand, tema.baraRand);
+            bara.type = UnityEngine.UI.Image.Type.Sliced;
+            bara.pixelsPerUnitMultiplier = 1.4f;
+            bara.raycastTarget = false;
+            m_BaraRand = bara.rectTransform;
 
-            m_Ceas = CeasZiNoapte.Creeaza(sus, tema, 300f, true);
+            // the clock, hanging from the top edge (asked by the author), with the round beside it
+            m_Ceas = CeasZiNoapte.Creeaza(sus, tema, 190f, true, true);
             var cr = (RectTransform)m_Ceas.transform;
-            Ui.Pune(cr, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), cr.sizeDelta, new Vector2(0f, -6f));
-            var cristal = Ui.Imagine("Cristal", sus, tema.cristal);
-            cristal.preserveAspect = true;
-            Ui.Pune(cristal.rectTransform, new Vector2(0.5f, 1f), new Vector2(1f, 1f), new Vector2(62f, 70f), new Vector2(-cr.sizeDelta.x * 0.5f - 6f, -cr.sizeDelta.y + 70f));
-            var cm = LaMouse.Pe(cristal.gameObject);
-            cm.intra = () => ArataCarte("Cristalul de lumină", "Ce arată în luptă e încă de hotărât.", cristal.rectTransform, 0f);
-            cm.iese = AscundeCarte;
+            Ui.Pune(cr, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), cr.sizeDelta, new Vector2(-50f, 0f));
 
-            m_Vreme = Ui.Imagine("Vremea", sus, tema.vremeSenin);
+            // the weather, in a small frame
+            var vf = Ui.Imagine("Vremea", sus, tema.sectiune);
+            vf.type = UnityEngine.UI.Image.Type.Sliced;
+            vf.pixelsPerUnitMultiplier = 2.6f;
+            Ui.Pune(vf.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(92f, 86f), new Vector2(-18f, -12f));
+            m_Vreme = Ui.Imagine("Iconita", vf.rectTransform, tema.vremeSenin);
+            Ui.Umple(m_Vreme.rectTransform, 14f, 12f);
             m_Vreme.preserveAspect = true;
-            Ui.Pune(m_Vreme.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(92f, 92f), new Vector2(-22f, -16f));
-            var vm = LaMouse.Pe(m_Vreme.gameObject);
-            vm.intra = () => { int v = m_Timp != null ? m_Timp.VremeaCurenta : 0; ArataCarte(EfectVreme.Nume(v), EfectVreme.Text(v), m_Vreme.rectTransform, 0f); };
+            m_Vreme.raycastTarget = false;
+            var vm = LaMouse.Pe(vf.gameObject);
+            vm.intra = () => { int v = m_Timp != null ? m_Timp.VremeaCurenta : 0; ArataCarte(EfectVreme.Nume(v), EfectVreme.Text(v), vf.rectTransform, 0f); };
             vm.iese = AscundeCarte;
 
-            // the corner grids: faces with health, set out as in the fight
-            var colturi = Ui.Nou("Colturi", sus);
-            Ui.Umple(colturi);
-            m_Colturi = colturi.gameObject.AddComponent<CanvasGroup>();
-            m_GrilaNoi = Ui.Nou("Grila noastra", colturi);
-            Ui.Pune(m_GrilaNoi, Vector2.zero, Vector2.zero, new Vector2(232f, 250f), new Vector2(4f, 6f));
-            m_GrilaEi = Ui.Nou("Grila lor", colturi);
-            Ui.Pune(m_GrilaEi, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(232f, 250f), new Vector2(-4f, 6f));
-            for (int i = 0; i < AsezareLupta.Locuri; i++)
+            // beside the weather, an eye that hides the whole interface, to look at the land (asked by the author); it
+            // stays, faint, while the rest is hidden, to bring it back (also H)
+            var ba = Ui.Imagine("Ascunde", m_Canvas, tema.sectiune);
+            ba.type = UnityEngine.UI.Image.Type.Sliced;
+            ba.pixelsPerUnitMultiplier = 3f;
+            Ui.Pune(ba.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(64f, 60f), new Vector2(-120f, -25f));
+            var ochi = Ui.Imagine("Ochi", ba.rectTransform, m_Forme.ochi, Auriu);
+            Ui.Umple(ochi.rectTransform, 12f, 12f);
+            ochi.preserveAspect = true;
+            ochi.raycastTarget = false;
+            m_ButonAscunde = ba;
+            var am = LaMouse.Pe(ba.gameObject);
+            am.intra = () =>
             {
-                m_MedNoi[i] = MedalionInGrila(m_GrilaNoi, i, true);
-                m_MedEi[i] = MedalionInGrila(m_GrilaEi, i, false);
-            }
+                m_PesteOchi = true;
+                Actualizeaza();
+                if (!m_Ascuns) ArataCarte("Ascunde interfața (H)", "Doar peisajul; încă un clic o aduce înapoi.", ba.rectTransform, 0f);
+            };
+            am.iese = () => { m_PesteOchi = false; AscundeCarte(); Actualizeaza(); };
+            am.clic = () => Ascunde(!m_Ascuns);
 
-            ConstruiestePanoul();
-
-            // under the mouse: the face over a fighter, the small card, the ability's explanation
-            m_MedMouse = Medalion.Creeaza(m_Canvas, tema, m_Forme, 70f, true);
-            Ui.Pune((RectTransform)m_MedMouse.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), new Vector2(70f, 70f), Vector2.zero);
-            m_MedMouse.gameObject.SetActive(false);
-            SetRaycast(m_MedMouse.gameObject, false);
-
-            m_Carte = Fereastra("Carte", 340f, 150f, out m_CarteText);
-            m_Explicatie = Fereastra("Explicatie", 484f, 330f, out m_ExText);
-            m_ExTitlu = Ui.Text("Titlu", m_Explicatie, "", 25f, Maro, TextAlignmentOptions.TopLeft, tema.FontTitlu);
-            m_ExTitlu.fontStyle = FontStyles.Bold;
-            Ui.Pune(m_ExTitlu.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(380f, 34f), new Vector2(52f, -46f));
-            Ui.Pune(m_ExText.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(380f, 130f), new Vector2(52f, -82f));
-            m_ExGrila = MiniGrila.Creeaza(m_Explicatie, 20f, tema.font, Maro);
-            Ui.Pune((RectTransform)m_ExGrila.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), ((RectTransform)m_ExGrila.transform).sizeDelta, new Vector2(0f, 52f));
-
-            ConstruiesteBanner();
-
-            // the group's panel (the book), from a book button under the round's row, or G
+            // the group's book, under the row
             var carte = Ui.Imagine("Grupul", sus, tema.grupul);
             carte.preserveAspect = true;
-            Ui.Pune(carte.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(84f, 50f), new Vector2(22f, -116f));
+            Ui.Pune(carte.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(72f, 44f), new Vector2(26f, -112f));
             var gm = LaMouse.Pe(carte.gameObject);
             gm.intra = () => { carte.color = new Color(1f, 0.92f, 0.75f); ArataCarte("Grupul (G)", "Abilitățile fiecăruia: alege cele 4 active.", carte.rectTransform, 0f); };
             gm.iese = () => { carte.color = Color.white; AscundeCarte(); };
             gm.clic = () => DeschideGrupul(!m_Grupul.Deschis);
-            m_Grupul = PanoulGrupului.Creeaza(m_Canvas, tema, m_Forme, asezare, Actualizeaza);
-        }
 
-        /// <summary>Opens or closes the group's panel (on the one at turn, if he is ours).</summary>
-        public void DeschideGrupul(bool da)
-        {
-            if (m_Grupul == null || m_Intunecat) return;
-            AscundeCarte();
-            AscundeExplicatia();
-            m_Grupul.Arata(da, m_Curent);
-            laGrup?.Invoke();
-        }
-
-        /// <summary>True while the group's panel is open (the fight waits for it).</summary>
-        public bool GrupulDeschis => m_Grupul != null && m_Grupul.Deschis;
-
-        Medalion MedalionInGrila(RectTransform grila, int loc, bool noi)
-        {
-            var (linie, coloana) = AsezareLupta.Loc(loc);
-            var m = Medalion.Creeaza(grila, tema, m_Forme, 58f, true);
-            float x = noi ? 196f - coloana * 74f : 36f + coloana * 74f;   // the front column towards the middle of the screen
-            float y = linie == 1 ? 182f : 82f;                            // the high line on top
-            Ui.Pune((RectTransform)m.transform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(58f, 58f), new Vector2(x, y));
-            var mm = LaMouse.Pe(m.transform.Find("Fond").gameObject);
-            mm.intra = () => { if (m.luptator != null) MouseLa(m.luptator); };
-            mm.iese = () => MouseLa(null);
-            mm.clic = () => { if (m.luptator != null) Clic(m.luptator); };
-            return m;
+            ConstruiestePanoul();
+            ConstruiesteFerestrele();
+            ConstruiesteBanner();
+            m_Grupul = PanoulGrupului.Creeaza(m_Canvas, tema, m_Forme, asezare, Actualizeaza, CerCurent);
         }
 
         void ConstruiestePanoul()
         {
-            m_Panou = Ui.Imagine("Panou", m_Canvas, tema.panou).rectTransform;
-            var pim = m_Panou.GetComponent<UnityEngine.UI.Image>();
+            // the dark panel across the whole width of the screen, however wide (asked by the author), the banners at
+            // its ends; its three parts and the gold diamonds in the middle
+            var jos = Ui.Nou("Jos", m_Canvas);
+            jos.anchorMin = Vector2.zero;
+            jos.anchorMax = new Vector2(1f, 0f);
+            jos.pivot = new Vector2(0.5f, 0f);
+            jos.sizeDelta = new Vector2(0f, k_PanouH);
+            jos.anchoredPosition = Vector2.zero;
+            m_Jos = jos.gameObject.AddComponent<CanvasGroup>();
+            var pim = Ui.Imagine("Panou", jos, tema.panou);
             pim.type = UnityEngine.UI.Image.Type.Sliced;
+            pim.pixelsPerUnitMultiplier = 1.2f;
+            // past the screen's edges by the image's soft, ragged rim, so the frame sits flush with them (asked by the author)
+            pim.rectTransform.anchorMin = Vector2.zero;
+            pim.rectTransform.anchorMax = Vector2.one;
+            pim.rectTransform.offsetMin = new Vector2(-12f, -8f);
+            pim.rectTransform.offsetMax = new Vector2(12f, 0f);
+            m_Panou = Ui.Nou("Continut", jos);
             Ui.Pune(m_Panou, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(k_PanouL, k_PanouH), Vector2.zero);
+            foreach (var (x, y) in new[] { (960f, k_PanouH - 6f), (960f, 6f) })
+            {
+                var dm = Ui.Imagine("Diamant", m_Panou, tema.diamant);
+                Ui.Pune(dm.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(46f, 26f), new Vector2(x, y));
+                dm.raycastTarget = false;
+            }
 
             // the one at turn
-            m_Portret = Ui.Imagine("Portret", m_Panou, null);
-            Ui.Pune(m_Portret.rectTransform, Vector2.zero, Vector2.zero, new Vector2(164f, 164f), new Vector2(50f, 58f));
+            Sectiune(new Vector2(92f, 24f), new Vector2(680f, 232f));
+            var rp = Ui.Imagine("Rama portret", m_Panou, tema.ramaAbilitate);
+            rp.raycastTarget = false;
+            Ui.Pune(rp.rectTransform, Vector2.zero, Vector2.zero, new Vector2(204f, 204f), new Vector2(108f, 38f));
+            var interior = Ui.Nou("Interior", rp.rectTransform);
+            Ui.Umple(interior, 14f, 14f);
+            interior.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
+            m_PortretCer = Ui.Imagine("Cer", interior, tema.cerSenin);
+            Ui.Umple(m_PortretCer.rectTransform);
+            m_PortretCer.raycastTarget = false;
+            m_Portret = Ui.Imagine("Portret", interior, null);
+            Ui.Umple(m_Portret.rectTransform);
+            m_Portret.preserveAspect = true;
             m_Portret.raycastTarget = false;
-            m_RamaPortret = Ui.Imagine("Rama", m_Panou, tema.rama);
-            Ui.Pune(m_RamaPortret.rectTransform, Vector2.zero, Vector2.zero, new Vector2(196f, 196f), new Vector2(34f, 42f));
-            m_RamaPortret.raycastTarget = false;
-            var nume = Ui.Imagine("Nume", m_Panou, tema.nume);
-            nume.type = UnityEngine.UI.Image.Type.Sliced;
-            Ui.Pune(nume.rectTransform, Vector2.zero, Vector2.zero, new Vector2(300f, 48f), new Vector2(240f, 196f));
-            m_Nume = Ui.Text("Text", nume.rectTransform, "", 23f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu);
-            Ui.Umple(m_Nume.rectTransform, 20f, 4f);
-            var rama = Ui.Imagine("Viata", m_Panou, tema.baraRama);
-            rama.type = UnityEngine.UI.Image.Type.Sliced;
-            Ui.Pune(rama.rectTransform, Vector2.zero, Vector2.zero, new Vector2(300f, 36f), new Vector2(240f, 156f));
-            var fond = Ui.Imagine("Gol", rama.rectTransform, null, new Color(0.1f, 0.03f, 0.02f, 1f));
-            Ui.Umple(fond.rectTransform, 13f, 9f);
-            m_ViataBara = Ui.Imagine("Viata", fond.rectTransform, tema.baraViata);
-            Ui.Umple(m_ViataBara.rectTransform);
-            m_ViataBara.type = UnityEngine.UI.Image.Type.Filled;
-            m_ViataBara.fillMethod = UnityEngine.UI.Image.FillMethod.Horizontal;
-            m_ArmuraBara = Ui.Imagine("Armura", fond.rectTransform, null, new Color(0.68f, 0.68f, 0.7f, 1f));
-            m_ViataText = Ui.Text("Text", rama.rectTransform, "", 17f, Color.white, TextAlignmentOptions.Center, tema.font);
-            Ui.Umple(m_ViataText.rectTransform);
-            m_ViataText.fontStyle = FontStyles.Bold;
-            m_ViataText.outlineWidth = 0.2f;
-            m_ViataText.outlineColor = new Color32(0, 0, 0, 255);
-            m_Cifre = Ui.Text("Cifre", m_Panou, "", 17f, Crem, TextAlignmentOptions.TopLeft, tema.font);
-            Ui.Pune(m_Cifre.rectTransform, Vector2.zero, Vector2.zero, new Vector2(228f, 104f), new Vector2(244f, 44f));
-            m_Arma = Slot("Arma", new Vector2(478f, 118f), 66f, out _);
-            m_Set = Slot("Set", new Vector2(478f, 44f), 66f, out _);
+            rp.transform.SetAsLastSibling();   // the gold frame over the portrait
+            interior.SetParent(m_Panou, true);
+            interior.SetSiblingIndex(rp.transform.GetSiblingIndex());
+
+            m_Nume = Ui.Text("Nume", m_Panou, "", 30f, Auriu, TextAlignmentOptions.MidlineLeft, tema.FontTitlu);
+            Ui.Pune(m_Nume.rectTransform, Vector2.zero, Vector2.zero, new Vector2(430f, 40f), new Vector2(330f, 196f));
+            (m_ViataBara, m_ViataText) = BaraPanou(new Vector2(330f, 164f), tema.inima, new Color(0.82f, 0.14f, 0.1f));
+            (m_ArmuraBara, m_ArmuraText) = BaraPanou(new Vector2(330f, 130f), tema.scutMic, new Color(0.7f, 0.7f, 0.74f));
+            var linie = Ui.Imagine("Linie", m_Panou, null, new Color(0.85f, 0.66f, 0.32f, 0.55f));
+            Ui.Pune(linie.rectTransform, Vector2.zero, Vector2.zero, new Vector2(420f, 2f), new Vector2(330f, 120f));
+            linie.raycastTarget = false;
+            var ico = new[] { tema.viteza, tema.precizie, tema.daune, tema.eschiva, tema.critic };
+            // two columns, as in the mockup: speed, damage and crit on the left, precision and dodge on the right
+            var pos = new[] { new Vector2(330f, 100f), new Vector2(560f, 100f), new Vector2(330f, 77f), new Vector2(560f, 77f), new Vector2(330f, 54f) };
+            for (int i = 0; i < 5; i++)
+            {
+                var ic = Ui.Imagine("Iconita", m_Panou, ico[i]);
+                ic.preserveAspect = true;
+                ic.raycastTarget = false;
+                Ui.Pune(ic.rectTransform, Vector2.zero, new Vector2(0f, 0.5f), new Vector2(24f, 24f), pos[i]);
+                m_Cifre[i] = Ui.Text("Cifra", m_Panou, "", 19f, Crem, TextAlignmentOptions.MidlineLeft, tema.font);
+                Ui.Pune(m_Cifre[i].rectTransform, Vector2.zero, new Vector2(0f, 0.5f), new Vector2(190f, 28f), pos[i] + new Vector2(34f, 0f));
+            }
 
             // the abilities and the three buttons
+            Sectiune(new Vector2(790f, 24f), new Vector2(460f, 232f));
             var ab = Ui.Nou("Abilitati", m_Panou);
-            Ui.Pune(ab, Vector2.zero, Vector2.zero, new Vector2(460f, 250f), new Vector2(574f, 16f));
+            Ui.Pune(ab, Vector2.zero, Vector2.zero, new Vector2(460f, 232f), new Vector2(790f, 24f));
             m_Abilitati = ab.gameObject.AddComponent<CanvasGroup>();
             for (int i = 0; i < 4; i++)
             {
                 int k = i;
-                m_ButAbil[i] = Ui.Imagine("Abilitate", ab, tema.buton);
-                Ui.Pune(m_ButAbil[i].rectTransform, Vector2.zero, Vector2.zero, new Vector2(102f, 102f), new Vector2(6f + i * 114f, 124f));
-                m_IcoAbil[i] = Ui.Imagine("Iconita", m_ButAbil[i].rectTransform, null);
-                Ui.Umple(m_IcoAbil[i].rectTransform, 17f, 17f);
-                m_IcoAbil[i].preserveAspect = true;
+                var x = 18f + i * 108f;
+                m_GlowAbil[i] = Ui.Imagine("Stralucire", ab, tema.ramaAbilitate, new Color(1f, 0.8f, 0.35f, 0f));
+                Ui.Pune(m_GlowAbil[i].rectTransform, Vector2.zero, Vector2.zero, new Vector2(112f, 112f), new Vector2(x - 7f, 106f));
+                m_GlowAbil[i].raycastTarget = false;
+                m_IcoAbil[i] = Ui.Imagine("Iconita", ab, null);
+                Ui.Pune(m_IcoAbil[i].rectTransform, Vector2.zero, Vector2.zero, new Vector2(86f, 86f), new Vector2(x + 6f, 119f));
                 m_IcoAbil[i].raycastTarget = false;
+                m_ButAbil[i] = Ui.Imagine("Abilitate", ab, tema.ramaAbilitate);
+                Ui.Pune(m_ButAbil[i].rectTransform, Vector2.zero, Vector2.zero, new Vector2(98f, 98f), new Vector2(x, 113f));
                 var m = LaMouse.Pe(m_ButAbil[i].gameObject);
                 m.intra = () => ArataExplicatia(k);
                 m.iese = AscundeExplicatia;
                 m.clic = () => ApasaAbilitatea(k);
             }
-            ButonActiune(ab, 0, "Apărare", tema.aparare, () => laAparare?.Invoke());
-            ButonActiune(ab, 1, "Schimbă locul", tema.schimba, () => laSchimba?.Invoke());
-            ButonActiune(ab, 2, "Fugi", tema.fugi, () => laFugi?.Invoke());
+            ButonActiune(ab, 0, "Apără", tema.actiuneApara, () => laAparare?.Invoke());
+            ButonActiune(ab, 1, "Schimbă locul", tema.actiuneSchimba, () => laSchimba?.Invoke());
+            ButonActiune(ab, 2, "Fugi", tema.actiuneFugi, () => laFugi?.Invoke());
             m_Info = Ui.Text("Info", m_Panou, "", 24f, Crem, TextAlignmentOptions.Center, tema.font);
-            Ui.Pune(m_Info.rectTransform, Vector2.zero, Vector2.zero, new Vector2(460f, 250f), new Vector2(574f, 16f));
+            Ui.Pune(m_Info.rectTransform, Vector2.zero, Vector2.zero, new Vector2(440f, 220f), new Vector2(800f, 30f));
             m_Info.fontStyle = FontStyles.Italic;
 
-            // the group's items
-            if (obiecte != null)
-                for (int i = 0; i < obiecte.obiecte.Count && i < 8; i++)
-                {
-                    int k = i;
-                    var o = obiecte.obiecte[i];
-                    var ico = Slot("Obiect", new Vector2(1048f + (i % 4) * 88f, i < 4 ? 146f : 54f), 80f, out var slot);
-                    ico.sprite = o.iconita;
-                    m_IcoObiecte.Add(ico);
-                    var t = Ui.Text("Cate", slot.rectTransform, "", 20f, Color.white, TextAlignmentOptions.BottomRight, tema.font);
-                    Ui.Umple(t.rectTransform, 9f, 5f);
-                    t.fontStyle = FontStyles.Bold;
-                    t.outlineWidth = 0.25f;
-                    t.outlineColor = new Color32(0, 0, 0, 255);
-                    m_CateText.Add(t);
-                    var m = LaMouse.Pe(slot.gameObject);
-                    m.intra = () => ArataCarte(o.nume, o.descriere + $"\n<i>Mai sunt {cateObiecte[k]}.</i>", slot.rectTransform, 10f);
-                    m.iese = AscundeCarte;
-                    m.clic = () => { if (m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0) laObiect?.Invoke(k); };
-                }
+            // the group's items, two rows of four (the empty slots show too)
+            Sectiune(new Vector2(1268f, 24f), new Vector2(562f, 232f));
+            for (int i = 0; i < 8; i++)
+            {
+                int k = i;
+                var o = obiecte != null && i < obiecte.obiecte.Count ? obiecte.obiecte[i] : null;
+                var slot = Ui.Imagine("Obiect", m_Panou, tema.sectiune);
+                slot.type = UnityEngine.UI.Image.Type.Sliced;
+                slot.pixelsPerUnitMultiplier = 2.4f;
+                Ui.Pune(slot.rectTransform, Vector2.zero, Vector2.zero, new Vector2(98f, 98f), new Vector2(1300f + (i % 4) * 126f, i < 4 ? 144f : 36f));
+                if (o == null) continue;
+                var ic = Ui.Imagine("Iconita", slot.rectTransform, o.iconita);
+                Ui.Umple(ic.rectTransform, 16f, 16f);
+                ic.preserveAspect = true;
+                ic.raycastTarget = false;
+                m_IcoObiecte.Add(ic);
+                var t = Ui.Text("Cate", slot.rectTransform, "", 19f, Color.white, TextAlignmentOptions.BottomRight, tema.font);
+                Ui.Umple(t.rectTransform, 10f, 6f);
+                t.fontStyle = FontStyles.Bold;
+                t.outlineWidth = 0.25f;
+                t.outlineColor = new Color32(0, 0, 0, 255);
+                m_CateText.Add(t);
+                var m = LaMouse.Pe(slot.gameObject);
+                m.intra = () => ArataCarte(o.nume, o.descriere + $"\n<i>Mai sunt {cateObiecte[k]}.</i>", slot.rectTransform, 10f);
+                m.iese = AscundeCarte;
+                m.clic = () => { if (m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0) laObiect?.Invoke(k); };
+            }
+
+            foreach (var dreapta in new[] { false, true })
+            {
+                var st = Ui.Imagine("Steag", jos, tema.steag);
+                st.preserveAspect = true;
+                st.raycastTarget = false;
+                var colt = new Vector2(dreapta ? 1f : 0f, 1f);
+                Ui.Pune(st.rectTransform, colt, new Vector2(0.5f, 1f), new Vector2(72f, 128f), new Vector2(dreapta ? -36f : 36f, 6f));
+            }
 
             // darker during a strike
-            m_PanouUmbra = Ui.Imagine("Umbra", m_Panou, null, new Color(0f, 0f, 0f, 0.6f));
-            Ui.Umple(m_PanouUmbra.rectTransform, 6f, 6f);
+            m_PanouUmbra = Ui.Imagine("Umbra", jos, null, new Color(0f, 0f, 0f, 0.78f));   // linear blending: about half as bright
+            Ui.Umple(m_PanouUmbra.rectTransform, 10f, 10f);
             m_PanouUmbra.enabled = false;
         }
 
-        UnityEngine.UI.Image Slot(string nume, Vector2 pos, float d, out UnityEngine.UI.Image slot)
+        /// <summary>One of the panel's three parts: a dark field with a thin gold edge.</summary>
+        void Sectiune(Vector2 pos, Vector2 marime)
         {
-            slot = Ui.Imagine(nume, m_Panou, tema.slot);
-            Ui.Pune(slot.rectTransform, Vector2.zero, Vector2.zero, new Vector2(d, d), pos);
-            var ico = Ui.Imagine("Iconita", slot.rectTransform, null);
-            Ui.Umple(ico.rectTransform, d * 0.16f, d * 0.16f);
-            ico.preserveAspect = true;
-            ico.raycastTarget = false;
-            return ico;
+            var s = Ui.Imagine("Sectiune", m_Panou, tema.sectiune);
+            s.type = UnityEngine.UI.Image.Type.Sliced;
+            s.pixelsPerUnitMultiplier = 1.6f;
+            s.raycastTarget = false;
+            Ui.Pune(s.rectTransform, Vector2.zero, Vector2.zero, marime, pos);
         }
 
+        /// <summary>A bar of the panel with its icon and numbers before it: health or armour.</summary>
+        (UnityEngine.UI.Image, TextMeshProUGUI) BaraPanou(Vector2 pos, Sprite icon, Color culoare)
+        {
+            var ic = Ui.Imagine("Iconita", m_Panou, icon);
+            ic.preserveAspect = true;
+            ic.raycastTarget = false;
+            Ui.Pune(ic.rectTransform, Vector2.zero, Vector2.zero, new Vector2(26f, 26f), pos);
+            var t = Ui.Text("Text", m_Panou, "", 21f, Crem, TextAlignmentOptions.MidlineLeft, tema.font);
+            Ui.Pune(t.rectTransform, Vector2.zero, Vector2.zero, new Vector2(90f, 28f), pos + new Vector2(36f, -1f));
+            var fond = Ui.Imagine("Bara", m_Panou, null, new Color(0.05f, 0.04f, 0.04f, 1f));
+            Ui.Pune(fond.rectTransform, Vector2.zero, Vector2.zero, new Vector2(290f, 18f), pos + new Vector2(130f, 4f));
+            fond.raycastTarget = false;
+            var plin = Ui.Imagine("Plin", fond.rectTransform, null, culoare);
+            Ui.Umple(plin.rectTransform, 2f, 2f);
+            plin.type = UnityEngine.UI.Image.Type.Filled;
+            plin.fillMethod = UnityEngine.UI.Image.FillMethod.Horizontal;
+            plin.raycastTarget = false;
+            var luciu = Ui.Imagine("Luciu", plin.rectTransform, null, new Color(1f, 1f, 1f, 0.18f));   // a little shine on top
+            luciu.rectTransform.anchorMin = new Vector2(0f, 0.55f);
+            luciu.rectTransform.anchorMax = Vector2.one;
+            luciu.rectTransform.offsetMin = luciu.rectTransform.offsetMax = Vector2.zero;
+            luciu.raycastTarget = false;
+            var rama = Ui.Imagine("Rama", fond.rectTransform, tema.sectiune);
+            rama.type = UnityEngine.UI.Image.Type.Sliced;
+            rama.pixelsPerUnitMultiplier = 8f;
+            rama.fillCenter = false;
+            Ui.Umple(rama.rectTransform, -2f, -2f);
+            rama.raycastTarget = false;
+            return (plin, t);
+        }
+
+        /// <summary>One of the three buttons under the abilities: the blue plaque with a gold frame, a gold icon and its name.</summary>
         void ButonActiune(RectTransform parinte, int i, string text, Sprite ico, Action apasat)
         {
-            var b = Ui.Imagine(text, parinte, tema.eticheta);
+            var b = Ui.Imagine(text, parinte, tema.butonActiune);
             b.type = UnityEngine.UI.Image.Type.Sliced;
-            Ui.Pune(b.rectTransform, Vector2.zero, Vector2.zero, new Vector2(150f, 62f), new Vector2(i * 155f, 34f));
+            b.pixelsPerUnitMultiplier = 2.2f;
+            Ui.Pune(b.rectTransform, Vector2.zero, Vector2.zero, new Vector2(138f, 56f), new Vector2(14f + i * 146f, 24f));
             var im = Ui.Imagine("Iconita", b.rectTransform, ico);
-            Ui.Pune(im.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(34f, 34f), new Vector2(14f, 0f));
+            Ui.Pune(im.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(28f, 28f), new Vector2(14f, 0f));
             im.preserveAspect = true;
             im.raycastTarget = false;
-            var t = Ui.Text("Text", b.rectTransform, text, 15f, Crem, TextAlignmentOptions.MidlineLeft, tema.FontTitlu);
-            Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(98f, 50f), new Vector2(50f, 0f));
+            var t = Ui.Text("Text", b.rectTransform, text, 15f, Crem, TextAlignmentOptions.Midline, tema.FontTitlu);
+            Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(92f, 48f), new Vector2(42f, 0f));
             var m = LaMouse.Pe(b.gameObject);
-            m.intra = () => b.color = new Color(1f, 0.92f, 0.75f);
+            m.intra = () => b.color = new Color(1f, 0.92f, 0.72f);
             m.iese = () => b.color = Color.white;
             m.clic = () => { if (m_AlJucatorului && !m_Intunecat) apasat(); };
         }
 
-        /// <summary>A parchment window in its frame, with a text, hidden at first.</summary>
-        RectTransform Fereastra(string nume, float w, float h, out TextMeshProUGUI text)
+        void ConstruiesteFerestrele()
         {
-            var im = Ui.Imagine(nume, m_Canvas, tema.explicatie);
+            // a small card (weather, items, the book), the ability's explanation, a fighter's card
+            m_Carte = Fereastra("Carte", tema.fereastra, 380f, 150f, out m_CarteText);
+
+            m_Explicatie = Fereastra("Explicatie", tema.fereastra, 486f, 318f, out m_ExText);
+            var rf = Ui.Imagine("Rama", m_Explicatie, tema.ramaAbilitate);
+            Ui.Pune(rf.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(66f, 66f), new Vector2(28f, -26f));
+            rf.raycastTarget = false;
+            m_ExIcon = Ui.Imagine("Iconita", m_Explicatie, null);
+            Ui.Pune(m_ExIcon.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(56f, 56f), new Vector2(33f, -31f));
+            m_ExIcon.raycastTarget = false;
+            rf.transform.SetAsLastSibling();
+            m_ExTitlu = Ui.Text("Titlu", m_Explicatie, "", 23f, Auriu, TextAlignmentOptions.TopLeft, tema.FontTitlu);
+            Ui.Pune(m_ExTitlu.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(360f, 32f), new Vector2(108f, -28f));
+            Ui.Pune(m_ExText.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(350f, 110f), new Vector2(108f, -60f));
+            // under the text: a gold line with a diamond in its middle, then the two grids
+            m_ExDesparte = Ui.Nou("Desparte", m_Explicatie);
+            Ui.Pune(m_ExDesparte, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(400f, 22f), new Vector2(0f, -182f));
+            var dv = Ui.Imagine("Diamant", m_ExDesparte, tema.diamant);
+            Ui.Pune(dv.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(40f, 22f), Vector2.zero);
+            dv.raycastTarget = false;
+            foreach (var sx in new[] { -1f, 1f })
+            {
+                var l = Ui.Imagine("Linie", m_ExDesparte, null, new Color(0.85f, 0.66f, 0.32f, 0.55f));
+                Ui.Pune(l.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(sx < 0 ? 1f : 0f, 0.5f), new Vector2(170f, 2f), new Vector2(sx * 26f, 0f));
+                l.raycastTarget = false;
+            }
+            m_ExGrila = MiniGrila.Creeaza(m_Explicatie, 20f, tema.font, Crem, "Poziții valide", "Ținte");
+            Ui.Pune((RectTransform)m_ExGrila.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), ((RectTransform)m_ExGrila.transform).sizeDelta, new Vector2(0f, -200f));
+
+            // a fighter under the mouse: his face on the sky, his name, health and what he does
+            var cl = Ui.Imagine("Luptator", m_Canvas, tema.fereastraRosie);
+            cl.type = UnityEngine.UI.Image.Type.Sliced;
+            cl.pixelsPerUnitMultiplier = 1.6f;
+            cl.raycastTarget = false;
+            m_CarteLFond = cl;
+            m_CarteL = cl.rectTransform;
+            Ui.Pune(m_CarteL, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), new Vector2(400f, 132f), Vector2.zero);
+            m_CarteLFata = Medalion.Creeaza(m_CarteL, tema, m_Forme, k_DFata, false, false);
+            Ui.Pune((RectTransform)m_CarteLFata.transform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(k_DFata, k_DFata), new Vector2(66f, 0f));
+            m_CarteLFata.transform.localScale = Vector3.one * 1.15f;
+            SetRaycast(m_CarteLFata.gameObject, false);
+            m_CarteLNume = Ui.Text("Nume", m_CarteL, "", 21f, Auriu, TextAlignmentOptions.TopLeft, tema.FontTitlu);
+            Ui.Pune(m_CarteLNume.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(270f, 28f), new Vector2(120f, -16f));
+            var inima = Ui.Imagine("Inima", m_CarteL, tema.inima);
+            inima.preserveAspect = true;
+            inima.raycastTarget = false;
+            Ui.Pune(inima.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, 20f), new Vector2(120f, -48f));
+            m_CarteLViata = Ui.Text("Viata", m_CarteL, "", 18f, Crem, TextAlignmentOptions.TopLeft, tema.font);
+            Ui.Pune(m_CarteLViata.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(240f, 24f), new Vector2(148f, -46f));
+            m_CarteLText = Ui.Text("Text", m_CarteL, "", 16f, Crem, TextAlignmentOptions.TopLeft, tema.font);
+            Ui.Pune(m_CarteLText.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(262f, 70f), new Vector2(120f, -72f));
+            m_CarteL.gameObject.SetActive(false);
+        }
+
+        /// <summary>A navy window with a gold frame (or another frame), with a text, hidden at first.</summary>
+        RectTransform Fereastra(string nume, Sprite rama, float w, float h, out TextMeshProUGUI text)
+        {
+            var im = Ui.Imagine(nume, m_Canvas, rama);
             im.type = UnityEngine.UI.Image.Type.Sliced;
+            im.pixelsPerUnitMultiplier = 1.6f;
             im.raycastTarget = false;
             var rt = im.rectTransform;
             Ui.Pune(rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), new Vector2(w, h), Vector2.zero);
-            text = Ui.Text("Text", rt, "", 19f, Maro, TextAlignmentOptions.TopLeft, tema.font);
-            Ui.Umple(text.rectTransform, 48f, 40f);
+            text = Ui.Text("Text", rt, "", 18f, Crem, TextAlignmentOptions.TopLeft, tema.font);
+            Ui.Umple(text.rectTransform, 34f, 26f);
             text.richText = true;
             rt.gameObject.SetActive(false);
             return rt;
@@ -356,22 +498,23 @@ namespace FangsHonor.Interfata
 
         void ConstruiesteBanner()
         {
-            var b = Ui.Imagine("Banner", m_Canvas, tema.explicatie);
+            var b = Ui.Imagine("Banner", m_Canvas, tema.fereastra);
             b.type = UnityEngine.UI.Image.Type.Sliced;
+            b.pixelsPerUnitMultiplier = 1.2f;
             m_Banner = b.rectTransform;
-            Ui.Pune(m_Banner, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(620f, 260f), new Vector2(0f, 120f));
-            m_BannerTitlu = Ui.Text("Titlu", m_Banner, "", 46f, Maro, TextAlignmentOptions.Center, tema.FontTitlu);
-            m_BannerTitlu.fontStyle = FontStyles.Bold;
-            Ui.Pune(m_BannerTitlu.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(560f, 64f), new Vector2(0f, -28f));
-            m_BannerText = Ui.Text("Text", m_Banner, "", 21f, Maro, TextAlignmentOptions.Center, tema.font);
-            Ui.Pune(m_BannerText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(540f, 70f), new Vector2(0f, -94f));
-            var but = Ui.Imagine("Buton", m_Banner, tema.eticheta);
+            Ui.Pune(m_Banner, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(640f, 270f), new Vector2(0f, 120f));
+            m_BannerTitlu = Ui.Text("Titlu", m_Banner, "", 46f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu);
+            Ui.Pune(m_BannerTitlu.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(560f, 64f), new Vector2(0f, -30f));
+            m_BannerText = Ui.Text("Text", m_Banner, "", 21f, Crem, TextAlignmentOptions.Center, tema.font);
+            Ui.Pune(m_BannerText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(540f, 70f), new Vector2(0f, -98f));
+            var but = Ui.Imagine("Buton", m_Banner, tema.butonActiune);
             but.type = UnityEngine.UI.Image.Type.Sliced;
-            Ui.Pune(but.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(260f, 60f), new Vector2(0f, 26f));
+            but.pixelsPerUnitMultiplier = 2f;
+            Ui.Pune(but.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(260f, 58f), new Vector2(0f, 30f));
             m_BannerBuon = Ui.Text("Text", but.rectTransform, "", 19f, Crem, TextAlignmentOptions.Center, tema.FontTitlu);
             Ui.Umple(m_BannerBuon.rectTransform, 10f, 4f);
             var m = LaMouse.Pe(but.gameObject);
-            m.intra = () => but.color = new Color(1f, 0.92f, 0.75f);
+            m.intra = () => but.color = new Color(1f, 0.92f, 0.72f);
             m.iese = () => but.color = Color.white;
             m.clic = () => m_BannerApasat?.Invoke();
             m_Banner.gameObject.SetActive(false);
@@ -380,6 +523,44 @@ namespace FangsHonor.Interfata
         static void SetRaycast(GameObject go, bool da)
         {
             foreach (var g in go.GetComponentsInChildren<UnityEngine.UI.Graphic>(true)) g.raycastTarget = da;
+        }
+
+        /// <summary>Where the panel ends at the top, in pixels from the bottom of the screen; below 0 while it is hidden.</summary>
+        public float SusPanou()
+        {
+            if (m_Ascuns) return -1f;
+            var colt = new Vector3[4];
+            m_Panou.GetWorldCorners(colt);
+            return RectTransformUtility.WorldToScreenPoint(m_CamUi, colt[1]).y;
+        }
+
+        /// <summary>Hides the whole interface but its eye, to look at the land; or brings it back.</summary>
+        public void Ascunde(bool da)
+        {
+            m_Ascuns = da;
+            if (da) { AscundeCarte(); AscundeExplicatia(); MouseLa(null); if (GrupulDeschis) m_Grupul.Arata(false); }
+            Actualizeaza();
+        }
+
+        /// <summary>How much of the screen's height 1080 canvas units are (the scaler matches width and height halfway).</summary>
+        float InaltimeScalata() => m_Canvas.rect.height > 0f ? 1080f / m_Canvas.rect.height : 1f;
+
+        /// <summary>True while the interface is hidden.</summary>
+        public bool Ascuns => m_Ascuns;
+
+        // ---------------------------------------------------------------- the sky behind the faces
+
+        bool Noapte => m_Timp != null && (m_Timp.Ora >= 20f || m_Timp.Ora < 5.5f);
+
+        /// <summary>The sky behind the faces now: the night's at night, otherwise the weather's.</summary>
+        public Sprite CerCurent() => tema.Cer(m_Timp != null ? m_Timp.VremeaCurenta : 0, Noapte);
+
+        void PuneCerul()
+        {
+            var cer = CerCurent();
+            if (m_PortretCer != null) m_PortretCer.sprite = cer;
+            foreach (var m in m_MedRand) m.Cer(cer);
+            if (m_CarteLFata != null) m_CarteLFata.Cer(cer);
         }
 
         // ---------------------------------------------------------------- what the fight tells it
@@ -392,12 +573,13 @@ namespace FangsHonor.Interfata
         {
             if (!m_Gata) return;
             int n = 0;
-            float x = 0f;
+            float x = 6f, primul = 0f, ultimul = 0f;
+            var cer = CerCurent();
             void Pune(InLupta l, float d, bool stins, bool mare)
             {
                 if (n >= m_MedRand.Count)
                 {
-                    var nou = Medalion.Creeaza(m_Rand, tema, m_Forme, 60f, false, false);
+                    var nou = Medalion.Creeaza(m_Rand, tema, m_Forme, k_DFata, false, false);
                     var mm = LaMouse.Pe(nou.transform.Find("Fond").gameObject);
                     mm.intra = () => { if (nou.luptator != null) MouseLa(nou.luptator); };
                     mm.iese = () => MouseLa(null);
@@ -406,18 +588,32 @@ namespace FangsHonor.Interfata
                 var m = m_MedRand[n++];
                 m.gameObject.SetActive(true);
                 m.Arata(l);
+                m.Cer(cer);
                 m.Stins(stins);
-                m.Marcheaza(mare ? Medalion.Semn.Curent : Medalion.Semn.Niciunul);
+                // the frame: gold with a moving glow for the one at turn, bronze for ours, red for the enemies
+                if (mare) m.PuneRama(tema.inelAur, 0.667f);
+                else if (l.aliat) m.PuneRama(tema.medalion, 0.84f);
+                else m.PuneRama(tema.inelRosu, 0.84f);
+                m.Magic(mare, m_Forme);
+                m.Marcheaza(Medalion.Semn.Niciunul);
                 var rt = (RectTransform)m.transform;
-                x += d * 0.5f + (n == 1 ? 12f : 8f);
-                Ui.Pune(rt, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(d, d), new Vector2(x, -52f));
-                x += d * 0.5f + (mare ? 14f : 0f);
+                float k = d / k_DFata;
+                float w = d * (mare ? 1.5f : 1.2f);                  // the face with its frame
+                x += w * 0.5f;
+                Ui.Pune(rt, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(k_DFata, k_DFata), new Vector2(x, -50f));
+                rt.localScale = Vector3.one * k;
+                if (n == 1) primul = x;
+                ultimul = x;
+                x += w * 0.5f + 8f;                                   // the same gap between frames
             }
-            if (curent != null) Pune(curent, 74f, false, true);
-            foreach (var l in urmeaza) Pune(l, 42f, false, false);
-            if (auJucat.Count > 0) x += 14f;
-            foreach (var l in auJucat) Pune(l, 32f, true, false);
+            if (curent != null) Pune(curent, 66f, false, true);
+            foreach (var l in urmeaza) Pune(l, 40f, false, false);
+            if (auJucat.Count > 0) x += 8f;
+            foreach (var l in auJucat) Pune(l, 30f, true, false);
             for (int i = n; i < m_MedRand.Count; i++) m_MedRand[i].gameObject.SetActive(false);
+            // the bar behind them, from the first to past the last, its diamonds just outside
+            Ui.Pune(m_BaraRand, new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(ultimul - primul + 90f, 22f), new Vector2(primul - 45f, -50f));
+            m_BaraRand.SetAsFirstSibling();
         }
 
         /// <summary>Whose turn it is; the abilities can be used only on the player's own fighters.</summary>
@@ -456,6 +652,7 @@ namespace FangsHonor.Interfata
             if (!m_Gata) return;
             m_Banner.gameObject.SetActive(titlu != null);
             if (titlu == null) return;
+            m_Banner.SetAsLastSibling();
             m_BannerTitlu.text = titlu;
             m_BannerText.text = text;
             m_BannerBuon.text = buton;
@@ -479,8 +676,7 @@ namespace FangsHonor.Interfata
             t.textWrappingMode = TextWrappingModes.NoWrap;
             var rt = t.rectTransform;
             var b = l.Margini();
-            var ecran = cam.WorldToScreenPoint(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f, 0f));
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, ecran, null, out var local);
+            var local = EcranLaCanvas(cam.WorldToScreenPoint(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f, 0f)));
             Ui.Pune(rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, 60f), local);
             for (float s = 0f; s < 1.3f; s += Time.deltaTime)
             {
@@ -496,52 +692,34 @@ namespace FangsHonor.Interfata
         public void Actualizeaza()
         {
             if (!m_Gata) return;
-            m_Sus.alpha = m_Intunecat ? 0f : 1f;
-            m_Sus.blocksRaycasts = !m_Intunecat;
+            m_Sus.alpha = m_Intunecat || m_Ascuns ? 0f : 1f;
+            m_Sus.blocksRaycasts = !m_Intunecat && !m_Ascuns;
+            m_Jos.alpha = m_Ascuns ? 0f : 1f;
+            m_Jos.blocksRaycasts = !m_Ascuns;
             m_PanouUmbra.enabled = m_Intunecat;
-
-            // the corner grids
-            for (int i = 0; i < AsezareLupta.Locuri; i++) { m_MedNoi[i].Arata(null); m_MedEi[i].Arata(null); }
-            if (asezare != null)
-            {
-                foreach (var l in asezare.aliatiPusi) if (l.loc >= 0 && l.loc < AsezareLupta.Locuri) m_MedNoi[l.loc].Arata(l);
-                foreach (var l in asezare.inamiciPusi) if (l.loc >= 0 && l.loc < AsezareLupta.Locuri) m_MedEi[l.loc].Arata(l);
-            }
-            foreach (var g in new[] { m_MedNoi, m_MedEi })
-                foreach (var m in g)
-                {
-                    var l = m.luptator;
-                    m.Marcheaza(l == null ? Medalion.Semn.Niciunul
-                              : l == m_Curent ? Medalion.Semn.Curent
-                              : m_Tinte.Contains(l) ? (l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata ? Medalion.Semn.Tinta : Medalion.Semn.TintaPosibila)
-                              : Medalion.Semn.Niciunul);
-                }
+            m_ButonAscunde.gameObject.SetActive(!m_Intunecat);
+            m_ButonAscunde.color = m_PesteOchi ? new Color(1f, 0.92f, 0.75f, 1f)
+                                 : new Color(1f, 1f, 1f, m_Ascuns ? 0.45f : 1f);   // faint while the rest is hidden
             foreach (var m in m_MedRand) if (m.gameObject.activeSelf) m.Actualizeaza();
 
-            // the panel
+            // the one at turn
             var c = m_Curent;
             bool are = c != null && c.fisa != null;
             m_Portret.enabled = are;
             if (are) m_Portret.sprite = c.fisa.portret;
-            m_RamaPortret.sprite = are && !c.aliat ? tema.ramaInamic : tema.rama;
             m_Nume.text = are ? c.Nume : "";
-            var (viata, armura) = are ? c.Parti() : (0f, 0f);
+            float viata = are && c.viataMax > 0 ? (float)c.viata / c.viataMax : 0f;
+            int armMax = are ? Mathf.Max(c.armuraMax, c.Armura) : 0;
             m_ViataBara.fillAmount = viata;
-            var ar = m_ArmuraBara.rectTransform;
-            ar.anchorMin = new Vector2(viata, 0f);
-            ar.anchorMax = new Vector2(viata + armura, 1f);
-            ar.offsetMin = ar.offsetMax = Vector2.zero;
-            m_ViataText.text = are ? $"{c.viata} / {c.viataMax}" + (c.Armura > 0 ? $"  <size=80%><color=#d8d8dc>+{c.Armura}</color></size>" : "") : "";
+            m_ArmuraBara.fillAmount = armMax > 0 ? (float)c.Armura / armMax : 0f;
+            m_ViataText.text = are ? $"{c.viata}/{c.viataMax}" : "";
+            m_ArmuraText.text = are ? $"{c.Armura}/{armMax}" : "";
             int vreme = m_Timp != null ? m_Timp.VremeaCurenta : 0;
-            m_Cifre.text = are
-                ? $"Viteză <b>{c.Viteza - EfectVreme.Viteza(vreme)}</b><pos=52%>Precizie <b>{c.Precizie - EfectVreme.Precizie(vreme)}</b>\n" +
-                  $"Eschivă <b>{c.Eschiva}</b><pos=52%>Critic <b>{c.Critic}%</b>\n" +
-                  $"Daune <b>{c.DauneMin}–{c.DauneMax}</b>"
-                : "";
-            m_Arma.enabled = are && c.fisa.arma != null;
-            if (m_Arma.enabled) m_Arma.sprite = c.fisa.arma;
-            m_Set.sprite = are && c.fisa.set != null ? c.fisa.set : tema.set;
-            m_Set.color = are && c.fisa.set != null ? Color.white : new Color(1f, 1f, 1f, 0.3f);
+            m_Cifre[0].text = are ? $"Viteză <b>{c.Viteza - EfectVreme.Viteza(vreme)}</b>" : "";
+            m_Cifre[1].text = are ? $"Precizie <b>{c.Precizie - EfectVreme.Precizie(vreme)}</b>" : "";
+            m_Cifre[2].text = are ? $"Daune <b>{c.DauneMin}–{c.DauneMax}</b>" : "";
+            m_Cifre[3].text = are ? $"Eschivă <b>{c.Eschiva}</b>" : "";
+            m_Cifre[4].text = are ? $"Critic <b>{c.Critic}%</b>" : "";
 
             bool abil = are && m_AlJucatorului && !m_Intunecat;
             m_Abilitati.alpha = abil ? 1f : 0f;
@@ -553,9 +731,8 @@ namespace FangsHonor.Interfata
                 m_IcoAbil[i].enabled = a != null;
                 if (a != null) m_IcoAbil[i].sprite = a.iconita;
                 bool poate = a != null && (poateFolosi == null || poateFolosi(c, a));
-                m_ButAbil[i].sprite = a != null && a == m_Aleasa ? tema.butonHover : tema.buton;
-                m_ButAbil[i].color = poate ? Color.white : new Color(0.45f, 0.42f, 0.4f, 1f);
-                m_IcoAbil[i].color = poate ? Color.white : new Color(0.5f, 0.5f, 0.5f, 0.7f);
+                m_IcoAbil[i].color = poate ? Color.white : new Color(0.35f, 0.33f, 0.32f, 1f);
+                m_ButAbil[i].color = a != null && a == m_Aleasa ? new Color(1f, 0.95f, 0.75f) : poate ? Color.white : new Color(0.6f, 0.55f, 0.5f);
             }
             for (int i = 0; i < m_CateText.Count; i++)
             {
@@ -563,6 +740,112 @@ namespace FangsHonor.Interfata
                 m_IcoObiecte[i].color = cateObiecte[i] > 0 ? Color.white : new Color(1f, 1f, 1f, 0.25f);
             }
             ActualizeazaInele();
+            ActualizeazaBare();
+        }
+
+        // ---------------------------------------------------------------- the health bars over the fighters
+
+        Bara BaraNoua(InLupta l)
+        {
+            var b = new Bara();
+            b.root = Ui.Nou("Bara " + l.name, m_Bare);
+            b.root.sizeDelta = new Vector2(136f, 15f);
+            var fond = Ui.Imagine("Fond", b.root, null, new Color(0.04f, 0.03f, 0.03f, 0.92f));
+            Ui.Umple(fond.rectTransform);
+            fond.raycastTarget = false;
+            b.viata = Ui.Imagine("Viata", b.root, null, new Color(0.82f, 0.14f, 0.1f));
+            b.armura = Ui.Imagine("Armura", b.root, null, new Color(0.7f, 0.7f, 0.74f));
+            foreach (var p in new[] { b.viata, b.armura }) p.raycastTarget = false;
+            var rama = Ui.Imagine("Rama", b.root, tema.sectiune);
+            rama.type = UnityEngine.UI.Image.Type.Sliced;
+            rama.pixelsPerUnitMultiplier = 8f;
+            rama.fillCenter = false;
+            Ui.Umple(rama.rectTransform, -2f, -2f);
+            rama.raycastTarget = false;
+            b.stari = new UnityEngine.UI.Image[3];
+            b.rame = new UnityEngine.UI.Image[3];
+            for (int i = 0; i < 3; i++)
+            {
+                var r = Ui.Imagine("Stare", b.root, tema.sectiune);
+                r.type = UnityEngine.UI.Image.Type.Sliced;
+                r.pixelsPerUnitMultiplier = 7f;
+                r.raycastTarget = false;
+                Ui.Pune(r.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(22f, 22f), new Vector2(i * 25f, -4f));
+                var ic = Ui.Imagine("Iconita", r.rectTransform, null);
+                Ui.Umple(ic.rectTransform, 3f, 3f);
+                ic.preserveAspect = true;
+                ic.raycastTarget = false;
+                b.rame[i] = r;
+                b.stari[i] = ic;
+            }
+            return b;
+        }
+
+        void ActualizeazaBare()
+        {
+            if (asezare == null) return;
+            var cam = Camera.main;
+            foreach (var l in Toti())
+            {
+                if (!m_BareLuptatori.TryGetValue(l, out var b)) m_BareLuptatori[l] = b = BaraNoua(l);
+                bool vede = l.Viu && l.gameObject.activeInHierarchy;
+                b.root.gameObject.SetActive(vede);
+                if (!vede || cam == null) continue;
+                var (pv, pa) = l.Parti();
+                Pune(b.viata.rectTransform, 0f, pv);
+                Pune(b.armura.rectTransform, pv, pv + pa);
+                int i = 0;
+                foreach (var s in l.stari)
+                {
+                    if (i >= 3) break;
+                    var sp = IconitaStare(s.efect);
+                    if (sp == null) continue;
+                    b.stari[i].sprite = sp;
+                    b.rame[i].gameObject.SetActive(true);
+                    i++;
+                }
+                for (; i < 3; i++) b.rame[i].gameObject.SetActive(false);
+                // above the head on the high line, under the feet on the low one; measured once from where he stands,
+                // so the bar does not shake as his sword and breath move his box
+                if (!b.masurat)
+                {
+                    var bb = l.Margini();
+                    var p0 = l.transform.position;
+                    b.sus = new Vector3(bb.center.x - p0.x, bb.max.y - p0.y + 0.12f, 0f);
+                    b.jos = new Vector3(bb.center.x - p0.x, bb.min.y - p0.y - 0.12f, 0f);
+                    b.masurat = true;
+                }
+                bool sus = AsezareLupta.Loc(l.loc).linie == 1;
+                var p = l.transform.position;
+                var lume = new Vector3(p.x, p.y, 0f) + (sus ? b.sus : b.jos);
+                var pos = EcranLaCanvas(cam.WorldToScreenPoint(lume));
+                b.root.anchorMin = b.root.anchorMax = new Vector2(0.5f, 0.5f);
+                b.root.pivot = new Vector2(0.5f, sus ? 0f : 1f);
+                b.root.anchoredPosition = pos + new Vector2(0f, sus ? 26f : 0f);   // above: room for the statuses under it
+            }
+        }
+
+        static void Pune(RectTransform rt, float de, float pana)
+        {
+            rt.anchorMin = new Vector2(de, 0f);
+            rt.anchorMax = new Vector2(Mathf.Max(de, pana), 1f);
+            rt.offsetMin = new Vector2(2f, 2f);
+            rt.offsetMax = new Vector2(-2f, -2f);
+        }
+
+        Sprite IconitaStare(Efect e) => e switch
+        {
+            Efect.Sangerare => tema.stareSangerare,
+            Efect.Ametire => tema.stareAmetit,
+            Efect.Garda => tema.stareGarda,
+            Efect.Marcat => tema.stareMarcat,
+            Efect.Incurajare => tema.stareIncurajat,
+            _ => null,
+        };
+
+        void LateUpdate()
+        {
+            if (m_Gata && !m_Intunecat) ActualizeazaBare();   // the fighters breathe and move: the bars follow them
         }
 
         // ---------------------------------------------------------------- the rings on the ground
@@ -582,7 +865,7 @@ namespace FangsHonor.Interfata
                 }
                 bool tinta = m_Tinte.Contains(l);
                 bool curent = l == m_Curent;
-                sr.enabled = l.Viu && !m_Intunecat && (curent || tinta);
+                sr.enabled = l.Viu && !m_Intunecat && !m_Ascuns && (curent || tinta);
                 if (!sr.enabled) continue;
                 sr.sprite = curent ? tema.inel : tema.inelTinta;
                 bool tare = curent || l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata;
@@ -602,20 +885,59 @@ namespace FangsHonor.Interfata
             foreach (var l in asezare.inamiciPusi) yield return l;
         }
 
+        // ---------------------------------------------------------------- the group's book
+
+        /// <summary>Opens or closes the group's panel (on the one at turn, if he is ours).</summary>
+        public void DeschideGrupul(bool da)
+        {
+            if (m_Grupul == null || m_Intunecat || m_Ascuns && da) return;
+            AscundeCarte();
+            AscundeExplicatia();
+            m_Grupul.Arata(da, m_Curent);
+            laGrup?.Invoke();
+        }
+
+        /// <summary>True while the group's panel is open (the fight waits for it).</summary>
+        public bool GrupulDeschis => m_Grupul != null && m_Grupul.Deschis;
+
         // ---------------------------------------------------------------- the mouse
 
         void Update()
         {
             if (!m_Gata) return;
-            if (m_Timp != null && m_Timp.VremeaCurenta != m_VremeAratata)
+            int vreme = m_Timp != null ? m_Timp.VremeaCurenta : 0;
+            int cer = vreme * 2 + (Noapte ? 1 : 0);
+            if (vreme != m_VremeAratata)
             {
-                m_VremeAratata = m_Timp.VremeaCurenta;
-                m_Vreme.sprite = tema.Vreme(m_VremeAratata);
+                m_VremeAratata = vreme;
+                m_Vreme.sprite = tema.Vreme(vreme);
                 Actualizeaza();
             }
+            if (cer != m_CerArtat)
+            {
+                m_CerArtat = cer;
+                PuneCerul();
+            }
+            // the interface hidden: the camera rises by the panel's height, so the land fills the screen down to its
+            // bottom edge (under the panel the road's picture ends); back down when it shows again
+            if (m_CamUi != null)
+            {
+                float tinta = m_Ascuns ? m_CamUi.orthographicSize * 2f * (k_PanouH / 1080f) * InaltimeScalata() : 0f;
+                if (Mathf.Abs(tinta - m_CamSus) > 0.0005f || Mathf.Abs(m_CamViteza) > 0.0005f)
+                {
+                    m_CamSus = Mathf.SmoothDamp(m_CamSus, tinta, ref m_CamViteza, 0.35f, Mathf.Infinity, Time.unscaledDeltaTime);
+                    var p = m_CamUi.transform.position;
+                    m_CamUi.transform.position = new Vector3(p.x, m_CamY0 + m_CamSus, p.z);
+                }
+            }
             var tast = Keyboard.current;
+            if (tast != null && tast.hKey.wasPressedThisFrame && !m_Intunecat) Ascunde(!m_Ascuns);
+            if (m_Ascuns) return;
             if (tast != null && tast.gKey.wasPressedThisFrame) DeschideGrupul(!GrupulDeschis);
             if (GrupulDeschis && tast != null && tast.escapeKey.wasPressedThisFrame) { DeschideGrupul(false); return; }
+            for (int i = 0; i < 4; i++)   // the chosen ability's frame glows, breathing
+                m_GlowAbil[i].color = new Color(1f, 0.8f, 0.35f, m_Curent != null && i < m_Curent.active.Count && m_Curent.active[i] == m_Aleasa
+                                                                   ? 0.55f + 0.35f * Mathf.Sin(Time.unscaledTime * 4f) : 0f);
             var mouse = Mouse.current;
             if (mouse == null || m_Intunecat || GrupulDeschis) return;
             bool pesteUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
@@ -627,12 +949,10 @@ namespace FangsHonor.Interfata
             }
             else if (m_SubMouse != null && !m_MouseDinUi)
                 MouseLa(null);
-            if (m_SubMouse != null) PuneLaLuptator(m_SubMouse);
+            if (m_SubMouse != null) PuneCarteaLuptatorului(m_SubMouse);
             if (m_Aleasa != null && (mouse.rightButton.wasPressedThisFrame || Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame))
                 laAbilitate?.Invoke(null);   // let go of the chosen ability
         }
-
-        bool m_MouseDinUi;
 
         /// <summary>The fighter under a point of the screen (the front ones first).</summary>
         InLupta LuptatorLa(Vector2 ecran)
@@ -661,21 +981,28 @@ namespace FangsHonor.Interfata
             m_SubMouse = l;
             if (l == null)
             {
-                m_MedMouse.gameObject.SetActive(false);
+                m_CarteL.gameObject.SetActive(false);
                 AscundeCarte();
             }
             else
             {
-                m_MedMouse.gameObject.SetActive(true);
-                m_MedMouse.Arata(l);
-                PuneLaLuptator(l);
-                if (!l.aliat)
-                {
-                    string stari = "";
-                    foreach (var s in l.stari) stari += $"\n<i>{NumeStare(s.efect)}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>";
-                    ArataCarteLa(l, l.Nume, $"Viață <b>{l.viata} / {l.viataMax}</b>\n{l.fisa?.descriere}{stari}");
-                }
-                else AscundeCarte();
+                // his card: red for an enemy, navy for ours; face on the sky, name, health and what he does
+                m_CarteLFond.sprite = l.aliat ? tema.fereastra : tema.fereastraRosie;
+                m_CarteLFata.Arata(l);
+                m_CarteLFata.Cer(CerCurent());
+                if (l.aliat) m_CarteLFata.PuneRama(tema.medalion, 0.84f); else m_CarteLFata.PuneRama(tema.inelRosu, 0.84f);
+                m_CarteLNume.text = l.Nume;
+                m_CarteLViata.text = $"{l.viata} / {l.viataMax}" + (l.Armura > 0 ? $"   <color=#c8c8cc>armură {l.Armura}</color>" : "");
+                string stari = "";
+                foreach (var s in l.stari) stari += $"\n<i>{NumeStare(s.efect)}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>";
+                m_CarteLText.text = (l.aliat ? $"Viteză {l.Viteza} · Precizie {l.Precizie} · Critic {l.Critic}%" : l.fisa?.descriere) + stari;
+                float ht = m_CarteLText.GetPreferredValues(m_CarteLText.text, 262f, 0f).y;
+                m_CarteLText.rectTransform.sizeDelta = new Vector2(262f, ht);
+                m_CarteL.sizeDelta = new Vector2(400f, Mathf.Max(132f, 72f + ht + 28f));
+                m_CarteL.gameObject.SetActive(true);
+                m_CarteL.SetAsLastSibling();
+                PuneCarteaLuptatorului(l);
+                AscundeCarte();
             }
             Actualizeaza();
         }
@@ -695,46 +1022,39 @@ namespace FangsHonor.Interfata
             if (m_Aleasa != null && m_Tinte.Contains(l)) laTinta?.Invoke(l);
         }
 
-        /// <summary>The face over a fighter's head.</summary>
-        void PuneLaLuptator(InLupta l)
+        /// <summary>The fighter's card, over his head (and inside the screen).</summary>
+        void PuneCarteaLuptatorului(InLupta l)
         {
             var cam = Camera.main;
-            if (cam == null) return;
+            if (cam == null || !m_CarteL.gameObject.activeSelf) return;
             var b = l.Margini();
-            var ecran = cam.WorldToScreenPoint(new Vector3(b.center.x, b.max.y, 0f));
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, ecran, null, out var local);
-            local.y = Mathf.Min(local.y + 8f, m_Canvas.rect.height * 0.5f - 200f);   // not under the row and the clock
-            ((RectTransform)m_MedMouse.transform).anchoredPosition = local;
-        }
-
-        void ArataCarteLa(InLupta l, string titlu, string text)
-        {
-            var cam = Camera.main;
-            if (cam == null) return;
-            var b = l.Margini();
-            var ecran = cam.WorldToScreenPoint(new Vector3(b.center.x, b.max.y, 0f));
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, ecran, null, out var local);
-            m_CarteText.text = $"<size=120%><b>{titlu}</b></size>\n{text}";
-            m_Carte.gameObject.SetActive(true);
-            m_Carte.sizeDelta = new Vector2(380f, 84f + m_CarteText.GetPreferredValues(m_CarteText.text, 284f, 0f).y);
-            var pos = local + new Vector2(0f, 96f);
-            PuneInEcran(m_Carte, pos);
+            var local = EcranLaCanvas(cam.WorldToScreenPoint(new Vector3(b.center.x, b.max.y, 0f)));
+            PuneInEcran(m_CarteL, local + new Vector2(0f, 72f));   // over his health bar
         }
 
         void ArataCarte(string titlu, string text, RectTransform langa, float peste)
         {
             m_CarteText.text = $"<size=120%><b>{titlu}</b></size>\n{text}";
             m_Carte.gameObject.SetActive(true);
-            m_Carte.sizeDelta = new Vector2(380f, 84f + m_CarteText.GetPreferredValues(m_CarteText.text, 284f, 0f).y);
+            m_Carte.sizeDelta = new Vector2(380f, 70f + m_CarteText.GetPreferredValues(m_CarteText.text, 312f, 0f).y);
             Vector3[] colt = new Vector3[4];
             langa.GetWorldCorners(colt);
-            Vector2 mijlocSus = (colt[1] + colt[2]) * 0.5f, mijlocJos = (colt[0] + colt[3]) * 0.5f;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, mijlocSus, null, out var sus);
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, mijlocJos, null, out var jos);
+            var sus = UiLaCanvas((colt[1] + colt[2]) * 0.5f);
+            var jos = UiLaCanvas((colt[0] + colt[3]) * 0.5f);
             // above it if it is low on the screen, under it if high
             var pos = sus.y < 0f ? sus + new Vector2(0f, peste) : jos - new Vector2(0f, m_Carte.sizeDelta.y + 8f);
             PuneInEcran(m_Carte, pos);
         }
+
+        /// <summary>A point of the screen (pixels), in the canvas's own coordinates.</summary>
+        Vector2 EcranLaCanvas(Vector2 ecran)
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, ecran, m_CamUi, out var local);
+            return local;
+        }
+
+        /// <summary>A point of the interface (a corner of one of its pieces), in the canvas's own coordinates.</summary>
+        Vector2 UiLaCanvas(Vector3 lume) => EcranLaCanvas(RectTransformUtility.WorldToScreenPoint(m_CamUi, lume));
 
         void PuneInEcran(RectTransform rt, Vector2 pos)
         {
@@ -763,14 +1083,22 @@ namespace FangsHonor.Interfata
             var c = m_Curent;
             if (c == null || i >= c.active.Count) return;
             var a = c.active[i];
-            m_ExTitlu.text = a.nume + (a.deHotarat ? "  <size=60%><color=#7a5a3a>(provizorie)</color></size>" : "");
+            m_ExIcon.sprite = a.iconita;
+            m_ExTitlu.text = a.nume + (a.deHotarat ? "  <size=60%><color=#a89878>(provizorie)</color></size>" : "");
             m_ExText.text = TextAbilitate(a, c, poateFolosi == null || poateFolosi(c, a));
             m_ExGrila.Arata(a);
+            float hText = Mathf.Max(52f, m_ExText.GetPreferredValues(m_ExText.text, 350f, 0f).y);
+            m_ExText.rectTransform.sizeDelta = new Vector2(350f, hText);
+            float y = -Mathf.Max(60f + hText, 98f) - 20f;   // under the text, or under the icon if the text is short
+            m_ExDesparte.anchoredPosition = new Vector2(0f, y);
+            var gr = (RectTransform)m_ExGrila.transform;
+            gr.anchoredPosition = new Vector2(0f, y - 22f);
+            m_Explicatie.sizeDelta = new Vector2(486f, -y + 22f + gr.sizeDelta.y + 30f);
             m_Explicatie.gameObject.SetActive(true);
             Vector3[] colt = new Vector3[4];
             m_ButAbil[i].rectTransform.GetWorldCorners(colt);
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, (colt[1] + colt[2]) * 0.5f, null, out var sus);
-            PuneInEcran(m_Explicatie, sus + new Vector2(0f, 12f));
+            var sus = UiLaCanvas((colt[1] + colt[2]) * 0.5f);
+            PuneInEcran(m_Explicatie, sus + new Vector2(0f, 14f));
         }
 
         /// <summary>What an ability does, in words and numbers, for the one who would use it.</summary>
@@ -782,7 +1110,7 @@ namespace FangsHonor.Interfata
                 int min = Mathf.Max(1, Mathf.RoundToInt(c.DauneMin * a.daune)), max = Mathf.Max(1, Mathf.RoundToInt(c.DauneMax * a.daune));
                 s += $"\n<b>Daune {min}–{max}</b>  ·  Precizie {c.Precizie + a.precizie}  ·  Critic {c.Critic + a.critic}%";
             }
-            if (!poate) s += "\n<color=#8a2a1a><i>Nu se poate folosi de unde stă acum.</i></color>";
+            if (!poate) s += "\n<color=#e07050><i>Nu se poate folosi de unde stă acum.</i></color>";
             return s;
         }
 

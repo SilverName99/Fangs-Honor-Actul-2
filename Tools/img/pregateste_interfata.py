@@ -83,11 +83,45 @@ GENERATE = [
     ('sange_a.png', 'Efecte/Sange.png'),
     ('urma_sabiei.png', 'Efecte/Urma.png'),
     ('crit.png', 'Efecte/Crit.png'),
+    ('panou_a.png', 'Panou/PanouJos.png'),
+    ('buton.png', 'Panou/Placa.png'),
+    ('tesatura.png', 'Panou/Tesatura.png'),
+    # the third round (13 December 2026), in the style of the author's mockup
+    ('m_sectiune.png', 'Panou/Sectiune.png'),
+    ('m_steag.png', 'Panou/Steag.png'),
+    ('m_rama_abilitate.png', 'Panou/RamaAbilitate.png'),
+    ('m_buton.png', 'Panou/ButonActiune.png'),
+    ('m_bara_rand.png', 'Panou/BaraRand.png'),
+    ('m_fereastra.png', 'Panou/Fereastra.png'),
+    ('m_fereastra_rosie.png', 'Panou/FereastraRosie.png'),
+    ('m_inel_aur.png', 'Panou/InelAur.png'),
+    ('m_inel_rosu.png', 'Panou/InelRosu.png'),
+    ('ab_lovitura.png', 'Abilitati/Lovitura.png'),
+    ('ab_impunsatura.png', 'Abilitati/Impunsatura.png'),
+    ('ab_lovitura_scut.png', 'Abilitati/LovituraScut.png'),
+    ('ab_taietura_larga.png', 'Abilitati/TaieturaLarga.png'),
+    ('ab_garda.png', 'Abilitati/Garda.png'),
+    ('ab_strigat.png', 'Abilitati/Strigat.png'),
+    ('ab_contraatac.png', 'Abilitati/Contraatac.png'),
+    ('ab_ochiul_dragonului.png', 'Abilitati/OchiulDragonului.png'),
+    ('cer_senin.png', 'Cer/Senin.png'),
+    ('cer_innorat.png', 'Cer/Innorat.png'),
+    ('cer_furtuna.png', 'Cer/Furtuna.png'),
+    ('cer_noapte.png', 'Cer/Noapte.png'),
+]
+
+# sheets of several icons, split along their empty rows and columns: (file, [names in reading order])
+FOI = [
+    ('m_actiuni.png', ['Iconite/Apara.png', 'Iconite/SchimbaLocul.png', 'Iconite/FugiOm.png']),
+    ('m_mici.png', ['Mici/Inima.png', 'Mici/Scut.png', 'Mici/Viteza.png', 'Mici/Precizie.png',
+                    'Mici/Daune.png', 'Mici/Critic.png', 'Mici/Eschiva.png', 'Mici/Clepsidra.png']),
 ]
 
 
 # light glows that must keep their soft edges: no haze clearing
-FARA_CURATARE = {'urma_sabiei.png', 'cristal_a.png', 'disc_b.png'}
+FARA_CURATARE = {'urma_sabiei.png', 'cristal_a.png', 'disc_b.png', 'tesatura.png', 'cer_senin.png', 'cer_innorat.png',
+                 'cer_furtuna.png', 'cer_noapte.png', 'ab_lovitura.png', 'ab_impunsatura.png', 'ab_lovitura_scut.png',
+                 'ab_taietura_larga.png', 'ab_garda.png', 'ab_strigat.png', 'ab_contraatac.png', 'ab_ochiul_dragonului.png'}
 
 
 def curata(im, alpha=140, light=185):
@@ -110,6 +144,59 @@ def salveaza(im, rel):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     im.save(path)
     print(f'  {rel} {im.size[0]}x{im.size[1]}')
+
+
+def segmente(proiectie, prag=0, gol=6):
+    """The runs of a projection above a threshold, joined over gaps shorter than gol."""
+    runs, start = [], None
+    for i, v in enumerate(proiectie):
+        if v > prag and start is None:
+            start = i
+        elif v <= prag and start is not None:
+            runs.append([start, i])
+            start = None
+    if start is not None:
+        runs.append([start, len(proiectie)])
+    joined = []
+    for r in runs:
+        if joined and r[0] - joined[-1][1] < gol:
+            joined[-1][1] = r[1]
+        else:
+            joined.append(r)
+    return [r for r in joined if r[1] - r[0] > 8]
+
+
+def imparte(im):
+    """The icons of a sheet, in reading order: rows by the empty rows between them, then icons by the empty columns."""
+    a = np.array(im)[:, :, 3] > 40
+    out = []
+    for y0, y1 in segmente(a.sum(axis=1), gol=20):
+        for x0, x1 in segmente(a[y0:y1].sum(axis=0), gol=20):
+            out.append(taie(im.crop((x0, y0, x1, y1))))
+    return out
+
+
+def panou_fara_tinte(im):
+    """The bottom panel's frame without the small gold diamonds in the middle of its top and bottom edges (a stretched
+    frame would stretch them too): each is covered with the plain edge beside it, and the top one is kept apart, to be
+    put back unstretched."""
+    a = np.array(im)
+    h, w = a.shape[:2]
+    cx, lat, inalt = w // 2, 26, 40
+    # the diamond: gold pixels of the top-middle, filled across each row between its outermost gold pixels
+    reg = a[0:inalt, cx - lat:cx + lat].copy()
+    r, g, b = reg[:, :, 0].astype(int), reg[:, :, 1].astype(int), reg[:, :, 2].astype(int)
+    aur = (r > 110) & (r - b > 45) & (reg[:, :, 3] > 100)
+    masca = np.zeros_like(aur)
+    for y in range(inalt):
+        xs = np.nonzero(aur[y])[0]
+        if len(xs) > 1:
+            masca[y, xs.min():xs.max() + 1] = True
+    diamant = reg.copy()
+    diamant[~masca, 3] = 0
+    for y0, y1 in ((0, inalt), (h - inalt, h)):
+        a[y0:y1, cx - lat:cx + lat] = a[y0:y1, cx - lat - 2 * lat:cx - lat]
+    return Image.fromarray(a), taie(Image.fromarray(diamant))
 
 
 def fereastra(rama):
@@ -150,7 +237,23 @@ def main():
     for src, box, dst in FETE:
         salveaza(Image.open(os.path.join(pers, src)).convert('RGBA').crop(box), dst)
     print('generated:')
+    pan = os.path.join(GEN, 'm_panou.png')
+    if os.path.exists(pan):
+        rama, diamant = panou_fara_tinte(taie(Image.open(pan).convert('RGBA')))
+        salveaza(rama, 'Panou/PanouLupta.png')
+        salveaza(diamant, 'Panou/Diamant.png')
+    for src, nume in FOI:
+        if not os.path.exists(os.path.join(GEN, src)):
+            continue
+        bucati = imparte(curata(Image.open(os.path.join(GEN, src)).convert('RGBA')))
+        if len(bucati) != len(nume):
+            print(f'  {src}: {len(bucati)} pieces, {len(nume)} names expected')
+        for im, dst in zip(bucati, nume):
+            salveaza(im, dst)
     for src, dst in GENERATE:
+        if not os.path.exists(os.path.join(GEN, src)):
+            print(f'  (missing {src})')
+            continue
         im = Image.open(os.path.join(GEN, src)).convert('RGBA')
         if src == 'medalion.png':   # a faint tan haze all round the ring
             a = np.array(im)

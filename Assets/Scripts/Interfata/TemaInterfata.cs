@@ -13,7 +13,12 @@ namespace FangsHonor.Interfata
     public class TemaInterfata : ScriptableObject
     {
         [Header("Panoul și ramele")]
+        [Tooltip("Panoul de jos (și rama portretului): lemn, bronz și un câmp albastru, care se întinde (9-slice).")]
         public Sprite panou;
+        [Tooltip("Plăcuța butoanelor, a numelui și a rundei: bronz și albastru, care se întinde (9-slice).")]
+        public Sprite placa;
+        [Tooltip("Țesătura albastră regală din spatele fețelor.")]
+        public Sprite tesatura;
         public Sprite rama;
         public Sprite ramaInamic;
         public Sprite buton;
@@ -28,6 +33,51 @@ namespace FangsHonor.Interfata
         public Sprite slot;
         public Sprite slotHover;
         public Sprite medalion;
+
+        [Header("Stilul machetei autorului (13 decembrie 2026)")]
+        [Tooltip("Rama unei părți a panoului (și a căsuțelor obiectelor, a vremii): un câmp închis cu margine aurie subțire.")]
+        public Sprite sectiune;
+        [Tooltip("Steagul albastru cu diamantul auriu, la capetele panoului.")]
+        public Sprite steag;
+        [Tooltip("Diamantul auriu de pe marginea panoului.")]
+        public Sprite diamant;
+        [Tooltip("Rama aurie a unei abilități.")]
+        public Sprite ramaAbilitate;
+        [Tooltip("Butonul albastru cu ramă aurie (Apără, Schimbă locul, Fugi, runda).")]
+        public Sprite butonActiune;
+        public Sprite actiuneApara;
+        public Sprite actiuneSchimba;
+        public Sprite actiuneFugi;
+        [Tooltip("Fereastra explicației și a fișei unui aliat: albastru-închis, cu ramă aurie.")]
+        public Sprite fereastra;
+        [Tooltip("Fișa unui inamic: cu ramă roșie.")]
+        public Sprite fereastraRosie;
+        [Tooltip("Inelul auriu al celui la rând (cu o strălucire care se mișcă).")]
+        public Sprite inelAur;
+        [Tooltip("Inelul roșu al inamicilor din rândul rundei.")]
+        public Sprite inelRosu;
+        [Tooltip("Bara cu diamante la capete care leagă fețele din rândul rundei.")]
+        public Sprite baraRand;
+        public Sprite inima;
+        public Sprite scutMic;
+        public Sprite viteza;
+        public Sprite precizie;
+        public Sprite daune;
+        public Sprite critic;
+        public Sprite eschiva;
+
+        [Header("Cerul din spatele fețelor, după vreme și noaptea")]
+        public Sprite cerSenin;
+        public Sprite cerInnorat;
+        public Sprite cerFurtuna;
+        public Sprite cerNoapte;
+
+        /// <summary>The sky behind the faces: the night's at night, otherwise the weather's (clear, fog, rain, downpour).</summary>
+        public Sprite Cer(int vreme, bool noapte)
+        {
+            var c = noapte ? cerNoapte : vreme switch { 1 => cerInnorat, 2 => cerFurtuna, 3 => cerFurtuna, _ => cerSenin };
+            return c != null ? c : tesatura;
+        }
 
         [Header("Pe scenă")]
         public Sprite inel;

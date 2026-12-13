@@ -11,10 +11,10 @@ namespace FangsHonor.Interfata
         public TemaInterfata tema;
 
         [Tooltip("Lățimea ceasului, în pixeli la 1920×1080.")]
-        public float latime = 260f;
+        public float latime = 200f;
 
-        [Tooltip("Cât de jos de marginea de sus stă, în pixeli la 1920×1080.")]
-        public float sus = 14f;
+        [Tooltip("Cât de jos de marginea de sus stă, în pixeli la 1920×1080 (0 = lipit de ea).")]
+        public float sus = 0f;
 
         void Start()
         {
@@ -28,7 +28,7 @@ namespace FangsHonor.Interfata
             scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
-            var ceas = CeasZiNoapte.Creeaza(canvas, tema, latime, false);
+            var ceas = CeasZiNoapte.Creeaza(canvas, tema, latime, false, true);   // hanging from the top edge, as in the fight
             var rt = (RectTransform)ceas.transform;
             Ui.Pune(rt, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), rt.sizeDelta, new Vector2(0f, -sus));
         }

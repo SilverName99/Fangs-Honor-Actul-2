@@ -4,7 +4,8 @@
 // Outside Assets/; run in the open Editor, not in Play mode:
 //   unity command script run --file Tools/unity/LovituraBuilder.cs --entry LovituraBuilder.Build --args '["Surse/lovituri.txt"]'
 // Spec lines (# starts a comment):
-//   lovituri=<asset>|<striking png>|<struck png>|<most of the screen's height>|<most of the screen's width>
+//   lovituri=<asset>|<striking png>|<struck png>|<most of the screen's height>|<most of the screen's width>[|<how much of
+//            his height an image cut at the bottom shows, for the strike at his place>]
 // The pngs are already cropped to their opaque box with no margin (Tools/img/crop_alpha.py --margin 0), so a cut edge
 // lies on the image's border.
 using System;
@@ -39,6 +40,7 @@ public static class LovituraBuilder
             fisa.lovit = Image(f[2], log);
             fisa.inaltimeMaxima = float.Parse(f[3], System.Globalization.CultureInfo.InvariantCulture);
             fisa.latimeMaxima = float.Parse(f[4], System.Globalization.CultureInfo.InvariantCulture);
+            if (f.Length > 5) fisa.parte = float.Parse(f[5], System.Globalization.CultureInfo.InvariantCulture);
             EditorUtility.SetDirty(fisa);
             log.Append($"=> {f[0]}; ");
         }

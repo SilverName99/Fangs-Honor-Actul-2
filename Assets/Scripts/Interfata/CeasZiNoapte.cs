@@ -20,21 +20,28 @@ namespace FangsHonor.Interfata
         RectTransform m_Disc;
         TextMeshProUGUI m_Runda;
         GameObject m_Placuta;
+        bool m_Atarnat;
 
         /// <summary>
-        /// Builds the clock under <paramref name="parinte"/>, <paramref name="latime"/> wide (in canvas units), its
-        /// bottom-middle at the parent's anchor point; with a small round plaque on its right when <paramref name="cuRunda"/>.
+        /// Builds the clock under <paramref name="parinte"/>, <paramref name="latime"/> wide (in canvas units); with a
+        /// small round plaque on its right when <paramref name="cuRunda"/>. <paramref name="atarnat"/>: turned upside
+        /// down (asked by the author), its arch hanging from the top edge of the screen; then the sun stands at the bottom
+        /// of the window at noon and passes from the left to the right through the day.
         /// </summary>
-        public static CeasZiNoapte Creeaza(Transform parinte, TemaInterfata tema, float latime, bool cuRunda)
+        public static CeasZiNoapte Creeaza(Transform parinte, TemaInterfata tema, float latime, bool cuRunda, bool atarnat = false)
         {
             var rama = tema.ceasRama;
             float inaltime = latime * rama.rect.height / rama.rect.width;
             var root = Ui.Nou("Ceas", parinte);
             root.sizeDelta = new Vector2(latime, inaltime);
             var ceas = root.gameObject.AddComponent<CeasZiNoapte>();
+            ceas.m_Atarnat = atarnat;
+            var arc = Ui.Nou("Arc", root);   // the frame and its window, turned when hanging
+            Ui.Umple(arc);
+            if (atarnat) arc.localRotation = Quaternion.Euler(0f, 0f, 180f);
 
             // the window: the hole of the frame, as a mask; the disc turns behind it
-            var fereastra = Ui.Imagine("Fereastra", root, tema.ceasFereastra);
+            var fereastra = Ui.Imagine("Fereastra", arc, tema.ceasFereastra);
             Ui.Umple(fereastra.rectTransform);
             fereastra.raycastTarget = false;
             fereastra.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic = false;
@@ -47,22 +54,25 @@ namespace FangsHonor.Interfata
             ceas.m_Disc.sizeDelta = new Vector2(d, d);
             ceas.m_Disc.anchoredPosition = Vector2.zero;
 
-            var r = Ui.Imagine("Rama", root, rama);
+            var r = Ui.Imagine("Rama", arc, rama);
             Ui.Umple(r.rectTransform);
             r.raycastTarget = false;
 
             if (cuRunda)
             {
-                var p = Ui.Imagine("Runda", root, tema.placuta);
+                // the round, on the blue and gold plaque, at the right of the clock's straight edge
+                var placa = tema.butonActiune != null ? tema.butonActiune : tema.placa != null ? tema.placa : tema.placuta;
+                var p = Ui.Imagine("Runda", root, placa);
                 p.type = UnityEngine.UI.Image.Type.Sliced;
+                p.pixelsPerUnitMultiplier = 2.8f;
                 p.raycastTarget = false;
                 var pr = p.rectTransform;
-                pr.anchorMin = pr.anchorMax = new Vector2(1f, 0f);
-                pr.pivot = new Vector2(0f, 0f);
-                pr.sizeDelta = new Vector2(latime * 0.52f, inaltime * 0.36f);
-                pr.anchoredPosition = new Vector2(-latime * 0.02f, inaltime * 0.02f);
-                ceas.m_Runda = Ui.Text("Text", pr, "Runda 1", inaltime * 0.135f, new Color(0.96f, 0.88f, 0.7f), TextAlignmentOptions.Center, tema.FontTitlu);
-                Ui.Umple(ceas.m_Runda.rectTransform, 8f, 4f);
+                pr.anchorMin = pr.anchorMax = atarnat ? new Vector2(1f, 1f) : new Vector2(1f, 0f);
+                pr.pivot = atarnat ? new Vector2(0f, 1f) : new Vector2(0f, 0f);
+                pr.sizeDelta = new Vector2(latime * 0.66f, latime * 0.22f);
+                pr.anchoredPosition = atarnat ? new Vector2(latime * 0.0f, -inaltime * 0.06f) : new Vector2(latime * 0.03f, inaltime * 0.03f);
+                ceas.m_Runda = Ui.Text("Text", pr, "Runda 1", latime * 0.088f, new Color(0.96f, 0.88f, 0.7f), TextAlignmentOptions.Center, tema.FontTitlu);
+                Ui.Umple(ceas.m_Runda.rectTransform, 8f, 2f);
                 ceas.m_Placuta = p.gameObject;
             }
             ceas.Actualizeaza();
@@ -86,8 +96,11 @@ namespace FangsHonor.Interfata
         {
             if (timp == null) timp = FindAnyObjectByType<MomentulZilei>();
             if (timp == null || m_Disc == null) return;
-            // the disc turns clockwise through the day: the sun at the left horizon at 6, at the top at 12, at the right at 18
-            m_Disc.localRotation = Quaternion.Euler(0f, 0f, -(timp.Ora - 12f) * 15f);
+            // standing: the disc turns clockwise through the day, the sun at the left horizon at 6, at the top at 12, at
+            // the right at 18; hanging (the frame turned upside down), it turns the other way inside the turned frame, so
+            // on the screen the sun comes in at the left at 6, stands at the bottom at 12 and leaves at the right at 18
+            float u = (timp.Ora - 12f) * 15f;
+            m_Disc.localRotation = Quaternion.Euler(0f, 0f, m_Atarnat ? u : -u);
         }
     }
 }

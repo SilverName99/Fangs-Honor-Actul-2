@@ -14,9 +14,20 @@ import=Assets/Art/Interfata/Stari|256
 import=Assets/Art/Interfata/Fete|1024
 import=Assets/Art/Interfata/Ceas|1024
 import=Assets/Art/Interfata/Efecte|2048
+import=Assets/Art/Interfata/Abilitati|512
+import=Assets/Art/Interfata/Mici|128
+import=Assets/Art/Interfata/Cer|512
 
 # marginile care nu se întind (9-slice), în pixeli: stânga, jos, dreapta, sus
 border=Assets/Art/Interfata/Panou/Panou.png|90,70,90,70
+border=Assets/Art/Interfata/Panou/PanouJos.png|66,66,66,66
+border=Assets/Art/Interfata/Panou/Placa.png|46,46,46,46
+border=Assets/Art/Interfata/Panou/PanouLupta.png|60,56,60,56
+border=Assets/Art/Interfata/Panou/Sectiune.png|34,34,34,34
+border=Assets/Art/Interfata/Panou/ButonActiune.png|40,32,40,32
+border=Assets/Art/Interfata/Panou/Fereastra.png|46,46,46,46
+border=Assets/Art/Interfata/Panou/FereastraRosie.png|34,30,34,30
+border=Assets/Art/Interfata/Panou/BaraRand.png|36,0,36,0
 border=Assets/Art/Interfata/Panou/Explicatie.png|70,70,70,70
 border=Assets/Art/Interfata/Panou/Placuta.png|60,40,60,40
 border=Assets/Art/Interfata/Panou/Nume.png|70,30,70,30
@@ -25,8 +36,37 @@ border=Assets/Art/Interfata/Panou/BaraRama.png|40,20,40,20
 
 tema=Assets/Art/Interfata/Tema.asset
 
-# panoul și ramele (din Actul 1)
-panou=Assets/Art/Interfata/Panou/Panou.png
+# panoul de jos în stilul machetei autorului (13 decembrie 2026): gresie și metal închis, cu aur
+panou=Assets/Art/Interfata/Panou/PanouLupta.png
+sectiune=Assets/Art/Interfata/Panou/Sectiune.png
+steag=Assets/Art/Interfata/Panou/Steag.png
+diamant=Assets/Art/Interfata/Panou/Diamant.png
+ramaAbilitate=Assets/Art/Interfata/Panou/RamaAbilitate.png
+butonActiune=Assets/Art/Interfata/Panou/ButonActiune.png
+actiuneApara=Assets/Art/Interfata/Iconite/Apara.png
+actiuneSchimba=Assets/Art/Interfata/Iconite/SchimbaLocul.png
+actiuneFugi=Assets/Art/Interfata/Iconite/FugiOm.png
+fereastra=Assets/Art/Interfata/Panou/Fereastra.png
+fereastraRosie=Assets/Art/Interfata/Panou/FereastraRosie.png
+inelAur=Assets/Art/Interfata/Panou/InelAur.png
+inelRosu=Assets/Art/Interfata/Panou/InelRosu.png
+baraRand=Assets/Art/Interfata/Panou/BaraRand.png
+inima=Assets/Art/Interfata/Mici/Inima.png
+scutMic=Assets/Art/Interfata/Mici/Scut.png
+viteza=Assets/Art/Interfata/Mici/Viteza.png
+precizie=Assets/Art/Interfata/Mici/Precizie.png
+daune=Assets/Art/Interfata/Mici/Daune.png
+critic=Assets/Art/Interfata/Mici/Critic.png
+eschiva=Assets/Art/Interfata/Mici/Eschiva.png
+cerSenin=Assets/Art/Interfata/Cer/Senin.png
+cerInnorat=Assets/Art/Interfata/Cer/Innorat.png
+cerFurtuna=Assets/Art/Interfata/Cer/Furtuna.png
+cerNoapte=Assets/Art/Interfata/Cer/Noapte.png
+# a doua tură (panoul albastru, plăcuța, țesătura): rămân în proiect
+
+placa=Assets/Art/Interfata/Panou/Placa.png
+tesatura=Assets/Art/Interfata/Panou/Tesatura.png
+# ramele (din Actul 1)
 rama=Assets/Art/Interfata/Panou/Rama.png
 ramaInamic=Assets/Art/Interfata/Panou/RamaInamic.png
 buton=Assets/Art/Interfata/Panou/Buton.png

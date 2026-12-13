@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: Ochiul dragonului
   descriere: 'Privirea lui Osaryon cade pe un inamic: ia cu 25% mai multe daune, trei runde.'
-  iconita: {fileID: 21300000, guid: fb4cd8c7d5c05ed4fb19b84ea78b45ad, type: 3}
+  iconita: {fileID: 21300000, guid: 25159ac0497fefb4f86c42e29e6972b9, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 88efea2ba75912a45aba4c6734ca468b, type: 3}
     taiatJos: 1

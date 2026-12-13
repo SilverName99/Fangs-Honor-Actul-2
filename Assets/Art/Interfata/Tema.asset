@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43c35e34645c31148aab9f0e52b438b0, type: 3}
   m_Name: Tema
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Interfata.TemaInterfata
-  panou: {fileID: 21300000, guid: cc112b8d29621c941a1779c54299a9ba, type: 3}
+  panou: {fileID: 21300000, guid: 8639e8bc560c25041b1dae19ac177b94, type: 3}
+  placa: {fileID: 21300000, guid: 8aa7ae18556ee5b408034959a95bd16d, type: 3}
+  tesatura: {fileID: 21300000, guid: ca48ca9ffaa7e9042b437834c6adb81b, type: 3}
   rama: {fileID: 21300000, guid: 734e699bcf111f446a66c82073cd3f6d, type: 3}
   ramaInamic: {fileID: 21300000, guid: 1dfb1967ef6616a4da03f3454d3fcefe, type: 3}
   buton: {fileID: 21300000, guid: 15840a99b774c9e4ea1dd65b30222a84, type: 3}
@@ -27,6 +29,30 @@ MonoBehaviour:
   slot: {fileID: 21300000, guid: c56489fdbd020f5419c74ef2b0c96256, type: 3}
   slotHover: {fileID: 21300000, guid: df52cd04c2d6b7f4e89550001b84aece, type: 3}
   medalion: {fileID: 21300000, guid: ce4dc53a888ab784891e08460281e5ae, type: 3}
+  sectiune: {fileID: 21300000, guid: ef62103e7ea1e354297eba55bea18ae5, type: 3}
+  steag: {fileID: 21300000, guid: d2fa4fdf4425e5845b1491d8fa4439f9, type: 3}
+  diamant: {fileID: 21300000, guid: 21f0d16d97a6215429d3ba8129a9a0c4, type: 3}
+  ramaAbilitate: {fileID: 21300000, guid: 2ad0a5e4512ab3d4d88f2c64a3c10569, type: 3}
+  butonActiune: {fileID: 21300000, guid: b08f429048b5b9744b21160eb57e9a93, type: 3}
+  actiuneApara: {fileID: 21300000, guid: f386332ed4c321c4692fb58da561f1f5, type: 3}
+  actiuneSchimba: {fileID: 21300000, guid: 285e56db6b704c646a42008acab00f09, type: 3}
+  actiuneFugi: {fileID: 21300000, guid: 3554fb7b60dc5ed46b47b623f7303dbb, type: 3}
+  fereastra: {fileID: 21300000, guid: af734ba1938a5f94e9c4b64228fa351d, type: 3}
+  fereastraRosie: {fileID: 21300000, guid: 2bd2ee937801a3344baf4f2d8a938c30, type: 3}
+  inelAur: {fileID: 21300000, guid: 74adc8fbfeb008046aad07b5f07e9f7e, type: 3}
+  inelRosu: {fileID: 21300000, guid: 0b907f5d32ea09e4cbc26a4e132ca27c, type: 3}
+  baraRand: {fileID: 21300000, guid: e158fa3ca3f6c914fb0f17fadd86d6c0, type: 3}
+  inima: {fileID: 21300000, guid: 9d24c350e08e87141b2ea5d5db56e10f, type: 3}
+  scutMic: {fileID: 21300000, guid: 18170c5ca63f30247969d7db6e6af2c4, type: 3}
+  viteza: {fileID: 21300000, guid: fa1edd26f2c5da94eb2a41a7b71d93f8, type: 3}
+  precizie: {fileID: 21300000, guid: e9947a662a61ccc49ac105c36f3717cc, type: 3}
+  daune: {fileID: 21300000, guid: 38a30e6b0f6a1144182e2ff76c4b6bd6, type: 3}
+  critic: {fileID: 21300000, guid: f34e877844ff41c49a8096d939b9fb37, type: 3}
+  eschiva: {fileID: 21300000, guid: 4bd5c19a1446b704ea91f98bc7f174a5, type: 3}
+  cerSenin: {fileID: 21300000, guid: ba450c1d3dd2db84080dc3465a5cee92, type: 3}
+  cerInnorat: {fileID: 21300000, guid: 8bf8985b27ea9974fb57263eeba3d944, type: 3}
+  cerFurtuna: {fileID: 21300000, guid: 564819518fa3c484181d2d006e44c600, type: 3}
+  cerNoapte: {fileID: 21300000, guid: 9fad73bc64a963c4d9fb1d5e7431f006, type: 3}
   inel: {fileID: 21300000, guid: 5a8204b6f2412824f92337f4a6a90a45, type: 3}
   inelTinta: {fileID: 21300000, guid: 22de30bcb283205468b7b8e6546e8030, type: 3}
   cartea: {fileID: 21300000, guid: 251a44f808ba47644bd2dd26e84299f2, type: 3}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "Strig\u0103tul de lupt\u0103"
   descriere: "Strig\u0103 \u0219i \xEEi \xEEmb\u0103rb\u0103teaz\u0103 pe to\u021Bi: 10 precizie \u0219i 10% critic \xEEn plus, trei runde."
-  iconita: {fileID: 21300000, guid: ceb08c5f7eafd394496b768550b1a851, type: 3}
+  iconita: {fileID: 21300000, guid: 8292e220f3ea31146b72e64dabc048ff, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 88efea2ba75912a45aba4c6734ca468b, type: 3}
     taiatJos: 1

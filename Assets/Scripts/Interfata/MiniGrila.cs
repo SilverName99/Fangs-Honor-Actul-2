@@ -13,16 +13,19 @@ namespace FangsHonor.Interfata
     {
         UnityEngine.UI.Image[] m_Noi = new UnityEngine.UI.Image[AsezareLupta.Locuri], m_Ei = new UnityEngine.UI.Image[AsezareLupta.Locuri];
         TextMeshProUGUI m_EtichetaEi;
+        string m_PeCine;
         UnityEngine.UI.Image m_Toti;
 
         static Color Gol => new Color(0.35f, 0.28f, 0.2f, 0.55f);
 
-        public static MiniGrila Creeaza(Transform parinte, float celula, TMP_FontAsset font, Color text)
+        /// <summary>The two grids side by side, with their labels under them (by default "de unde" and "pe cine").</summary>
+        public static MiniGrila Creeaza(Transform parinte, float celula, TMP_FontAsset font, Color text, string deUnde = "de unde", string peCine = "pe cine")
         {
             float pas = celula * 1.18f, gap = celula * 1.2f;
             var root = Ui.Nou("MiniGrila", parinte);
             root.sizeDelta = new Vector2(pas * 6f + gap, pas * 2f + celula * 0.9f);
             var g = root.gameObject.AddComponent<MiniGrila>();
+            g.m_PeCine = peCine;
             for (int rand = 0; rand < 2; rand++)
                 for (int col = 0; col < 3; col++)
                 {
@@ -32,10 +35,12 @@ namespace FangsHonor.Interfata
                     g.m_Noi[loc] = Celula(root, new Vector2((2 - col) * pas, y), celula);
                     g.m_Ei[loc] = Celula(root, new Vector2(pas * 3f + gap + col * pas, y), celula);
                 }
-            var dinT = Ui.Text("De unde", root, "de unde", celula * 0.78f, text, TextAlignmentOptions.Center, font);
-            Ui.Pune(dinT.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(pas * 3f, celula), new Vector2(0f, -pas * 2f));
-            g.m_EtichetaEi = Ui.Text("Pe cine", root, "pe cine", celula * 0.78f, text, TextAlignmentOptions.Center, font);
-            Ui.Pune(g.m_EtichetaEi.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(pas * 3f, celula), new Vector2(pas * 3f + gap, -pas * 2f));
+            var dinT = Ui.Text("De unde", root, deUnde, celula * 0.78f, text, TextAlignmentOptions.Center, font);
+            Ui.Pune(dinT.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(pas * 5f, celula), new Vector2(pas * 1.5f, -pas * 2f));
+            dinT.textWrappingMode = TextWrappingModes.NoWrap;
+            g.m_EtichetaEi = Ui.Text("Pe cine", root, peCine, celula * 0.78f, text, TextAlignmentOptions.Center, font);
+            Ui.Pune(g.m_EtichetaEi.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(pas * 5f, celula), new Vector2(pas * 4.5f + gap, -pas * 2f));
+            g.m_EtichetaEi.textWrappingMode = TextWrappingModes.NoWrap;
             g.m_Toti = Ui.Imagine("Toti", root, null, new Color(0.75f, 0.15f, 0.1f, 0.9f));
             Ui.Pune(g.m_Toti.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(pas * 3f - (pas - celula), celula * 0.12f), new Vector2(pas * 3f + gap, -pas * 2f + celula * 0.05f));
             return g;
@@ -58,7 +63,7 @@ namespace FangsHonor.Interfata
                 m_Noi[i].color = a.dinLocuri[i] ? aur : Gol;
                 m_Ei[i].color = !a.peSine && a.peLocuri[i] ? tinta : Gol;
             }
-            m_EtichetaEi.text = a.peSine ? "pe sine" : a.peAliati ? "pe ai noștri" : "pe cine";
+            m_EtichetaEi.text = a.peSine ? "pe sine" : a.peAliati ? "pe ai noștri" : m_PeCine;
             m_Toti.enabled = a.toateDeodata;
             m_Toti.color = tinta;
         }

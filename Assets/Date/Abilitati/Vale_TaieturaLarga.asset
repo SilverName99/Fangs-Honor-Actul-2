@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "T\u0103ietura larg\u0103"
   descriere: "O t\u0103ietur\u0103 larg\u0103 care \xEEi atinge pe am\xE2ndoi inamicii din fa\u021B\u0103, cu mai pu\u021Bin\u0103 putere."
-  iconita: {fileID: 21300000, guid: 08d1571ff4a9bcf488e188403d3ab9a3, type: 3}
+  iconita: {fileID: 21300000, guid: 1c35a537da076c44caa50877add21875, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: e032e4265eae4d04d993198d43a959f6, type: 3}
     taiatJos: 1

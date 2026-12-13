@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: Contraatacul
   descriere: "Love\u0219te un inamic din fa\u021B\u0103; dac\u0103 Vale a fost lovit \xEEn runda asta, cu o dat\u0103 \u0219i jum\u0103tate mai tare."
-  iconita: {fileID: 21300000, guid: 87da52ee44ad6094193c601cff0e3133, type: 3}
+  iconita: {fileID: 21300000, guid: 1f9e61fd6f50aa044b0efef71b6dbb1f, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 767972f7609b77e48bad6eed656dc5a5, type: 3}
     taiatJos: 1

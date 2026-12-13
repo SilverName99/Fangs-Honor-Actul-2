@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: Lovitura
   descriere: "Love\u0219te cu sabia un inamic din fa\u021B\u0103 sau de la mijloc."
-  iconita: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  iconita: {fileID: 21300000, guid: c91ac3bf3e68a23488309be88e18a164, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 767972f7609b77e48bad6eed656dc5a5, type: 3}
     taiatJos: 1
