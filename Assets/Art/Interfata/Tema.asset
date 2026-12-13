@@ -76,6 +76,7 @@ MonoBehaviour:
   decorStalp: {fileID: 21300000, guid: 1a2375da95647ad4baed6d6617c010d5, type: 3}
   decorBiblioteca: {fileID: 21300000, guid: c951dece21ba07c448bc5556dea00212, type: 3}
   decorOchi: {fileID: 21300000, guid: 6185e7c4def1d244ab7c4a944caab529, type: 3}
+  decorOchiPiatra: {fileID: 21300000, guid: e9d5373c71acc284eab1a5ef918ef5ed, type: 3}
   stareSangerare: {fileID: 21300000, guid: 1958bd41c52f5514990e7db7add5f537, type: 3}
   stareAmetit: {fileID: 21300000, guid: 80b635ef13fe835408c3e34197119c95, type: 3}
   stareGarda: {fileID: 21300000, guid: da62631230fecff4a9850661825334f7, type: 3}

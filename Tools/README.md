@@ -77,6 +77,8 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 
 `butoane_actiuni.py foaie.png <folder>` face cele trei butoane ale acțiunilor (Așteaptă, Schimbă locul, Fugi) din foaia autorului: scoate fondul alb-gri (o umflare de la margini peste pixelii deschiși și gri; din umbra de sub ele rămâne o umbră slabă) și o desparte pe coloanele goale în `ButonAsteapta.png`, `ButonSchimba.png` și `ButonFugi.png`.
 
+`gravura_piatra.py sculptura.png out.png [--gri]` face ca o sculptură generată în piatră (ochiul de dragon) să se topească în ardezia panoului: îi potrivește piatra cu cea din `Panou/PanouLupta.png` (media și împrăștierea marginii) și îi estompează marginea într-un oval. Cu `--gri`, ia doar luminozitatea, în culoarea ardeziei, deci nu rămâne nicio urmă caldă.
+
 `efecte_lumina.py` pregătește efectele luminii din luptă (puterile lui Elian) din imaginile generate din `Surse/Efecte/lumina`: lumina pe negru (raza, scutul, fulgerul, firul) cu negrul curat, tăiată și micșorată, firul estompat la capete, raza sus; urma arsă fără inelul nisipos de pe margine; semnul de orbit tăiat la 256 px. Le pune în `Assets/Art/Efecte/Lumina/` (vezi `Surse/Efecte/lumina/README.md`).
 
 `cazut_provizoriu.py Stat.png Cazut.png` face o imagine „căzut” **provizorie** (de hotărât, până o face autorul): desenul de pe câmp, culcat pe spate cu capul în spatele lui, puțin mai închis și mai gri. Scrie înălțimea imaginii față de el în picioare, pentru `Surse/lovituri.txt`.

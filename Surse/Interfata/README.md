@@ -151,7 +151,7 @@ Fără „Apărare”, la toți, iar în locul ei un buton „Așteaptă”, car
 - **turnul magilor de pe Zidul II**, între panoul celui la rând și acțiuni;
 - **un Stâlp al Jurământului de pe Zidul III**, între acțiuni și obiecte;
 - **Biblioteca Sol**, schițată (domul cu rombul), în stânga;
-- **un ochi de dragon**, în dreapta, cu pupila care strălucește puțin (`Palpaie`, o lumină caldă care respiră încet).
+- **un ochi de dragon**, în dreapta, **sculptat chiar în ardezia panoului** (cerut de autor), fără nicio urmă caldă și fără să licărească.
 
 Biblioteca și ochiul sunt **mari, fără chenar** (cerut de autor): fiecare stă în mijlocul pătratului gol de la capătul panoului, între rama de piatră și prima (sau ultima) parte, cât îl lasă pătratul, atingându-i marginile. Pătratul e mai lat pe un ecran mai lat, așa că `CapatPanou` le măsoară din nou când se schimbă lățimea. Ca să le fac loc, panoul celui la rând s-a strâns de la 680 la 570, cu barele mai scurte, iar golurile dintre părți au 50 px. Steagul atârnă peste colțul de sus al bibliotecii.
 
@@ -174,4 +174,6 @@ S-au făcut cu **GPT Image 2.6** (high, fundal transparent), câte o imagine din
 
 **Steagul:** a rămas unul singur, în stânga (cerut de autor). E același steag, cu același romb și același chenar, dar așezat altfel: pus peste marginea de sus a panoului, cu un fald, curge în falduri și are vârful puțin într-o parte. GPT Image 2.6, cu steagul vechi ca referință: 2 variante, plus 2 dintr-o primă încercare cu emblema schimbată, pe care autorul n-a vrut-o. Toate sunt în `generate/variante/`; aleasă e `steag_drapat.png`, iar cel vechi e `m_steag.png`.
 
-**Credite:** 5 pe decoruri și 5 pe steaguri, în total **10**, cât a dat autorul (75,25 → 65,25); apoi 2,5 pe stâlpul cu zid, cerut de autor (65,25 → 62,75).
+**Ochiul sculptat în piatră** (cerut de autor, să pară parte din panou): GPT Image 2.6, cu ochiul autorului și o bucată din ardezia panoului ca referințe (`referinte/ref_ardezie_panou.png`, din `Panou/PanouLupta.png`); 2 variante, în `generate/variante/ochi_piatra_a.png` și `_b.png`. Autorul a ales-o pe prima, fără urma caldă din pupilă (`decor_ochi_piatra.png`). `python Tools/img/gravura_piatra.py Surse/Interfata/generate/decor_ochi_piatra.png Assets/Art/Interfata/Decor/OchiPiatra.png --gri` o face din aceeași piatră ca panoul: îi ia doar luminozitatea, în culoarea ardeziei, cu reliefului puțin mai blând, și îi estompează marginea într-un oval, ca să se topească în panou. În temă e `decorOchiPiatra`; fără el, revine ochiul auriu (`Decor/OchiDragon.png`, cu o lumină caldă, nemișcată, pe pupilă). Licărirea pupilei e scoasă (autorul n-o vrea).
+
+**Credite:** 5 pe decoruri și 5 pe steaguri, în total **10**, cât a dat autorul (75,25 → 65,25); apoi 2,5 pe stâlpul cu zid (→ 62,75) și 2,5 pe ochiul în piatră (→ 60,25), cerute de autor.

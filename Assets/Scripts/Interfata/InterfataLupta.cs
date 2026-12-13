@@ -397,7 +397,8 @@ namespace FangsHonor.Interfata
             // at the two ends, big, without frames, in the middle of their squares and touching their edges (asked by the
             // author): the Sol Library on the left, the dragon's eye on the right, its pupil glowing a little
             Capat(jos, tema.decorBiblioteca, false, 172f, null);
-            Capat(jos, tema.decorOchi, true, 1748f, new Vector2(0.496f, 0.475f));
+            if (tema.decorOchiPiatra != null) Capat(jos, tema.decorOchiPiatra, true, 1748f, new Vector2(0.606f, 0.47f), true);   // carved in the slate
+            else Capat(jos, tema.decorOchi, true, 1748f, new Vector2(0.496f, 0.475f));
 
             // one banner, at the left end, draped over the panel's top rim and flowing down in folds (asked by the author:
             // only one, the same rhombus, but lying differently on the panel)
@@ -433,31 +434,32 @@ namespace FangsHonor.Interfata
 
         /// <summary>
         /// An engraving at one end of the panel, in the middle of the empty square there, as big as it lets it (asked by the
-        /// author), strong gold with a dark edge under it, as if cut in (<see cref="CapatPanou"/> sizes it to the screen).
-        /// <paramref name="pupila"/>: where a dragon's pupil is in the image, to glow there a little.
+        /// author), strong gold with a dark edge under it, as if cut in, or carved in the slate itself (<paramref name="inPiatra"/>)
+        /// (<see cref="CapatPanou"/> sizes it to the screen). <paramref name="pupila"/>: where a dragon's pupil is in the image.
         /// </summary>
-        void Capat(RectTransform panou, Sprite sp, bool dreapta, float marginePartii, Vector2? pupila)
+        void Capat(RectTransform panou, Sprite sp, bool dreapta, float marginePartii, Vector2? pupila, bool inPiatra = false)
         {
             if (sp == null) return;
-            var umbra = Ui.Imagine("Capat " + sp.name, panou, sp, new Color(0f, 0f, 0f, 0.6f));
+            // carved in the slate: the stone itself, as it is (no dark edge under it, no gold tint), its pupil glowing less
+            var umbra = Ui.Imagine("Capat " + sp.name, panou, sp, inPiatra ? new Color(0f, 0f, 0f, 0f) : new Color(0f, 0f, 0f, 0.6f));
             umbra.raycastTarget = false;
             var c = umbra.gameObject.AddComponent<CapatPanou>();
             c.panou = panou;
             c.dreapta = dreapta;
             c.marginePartii = marginePartii;
             c.imagine = new Vector2(sp.rect.width, sp.rect.height);
-            var d = Ui.Imagine("Gravura", umbra.rectTransform, sp, new Color(1f, 0.94f, 0.82f, 0.9f));
+            var d = Ui.Imagine("Gravura", umbra.rectTransform, sp, inPiatra ? Color.white : new Color(1f, 0.94f, 0.82f, 0.9f));
             d.raycastTarget = false;
             Ui.Umple(d.rectTransform);
-            d.rectTransform.anchoredPosition = new Vector2(-1.5f, 1.5f);   // the dark under it shows a little below and right
-            if (pupila == null) return;
-            var p = Ui.Imagine("Pupila", d.rectTransform, Lupta.EfecteLumina.Halou, new Color(1f, 0.74f, 0.3f, 0.4f));
+            if (!inPiatra) d.rectTransform.anchoredPosition = new Vector2(-1.5f, 1.5f);   // the dark under it shows a little below and right
+            // the gold one: a still, faint warm light on its pupil; the one in stone has its own, carved in, and nothing
+            // over it (the author does not want the eye to flicker)
+            if (pupila == null || inPiatra) return;
+            var p = Ui.Imagine("Pupila", d.rectTransform, Lupta.EfecteLumina.Halou, new Color(1f, 0.74f, 0.3f, 0.3f));
             p.raycastTarget = false;
-            // an oval round the slit, growing with the eye
-            p.rectTransform.anchorMin = pupila.Value - new Vector2(0.055f, 0.23f);
+            p.rectTransform.anchorMin = pupila.Value - new Vector2(0.055f, 0.23f);   // an oval round the slit, growing with the eye
             p.rectTransform.anchorMax = pupila.Value + new Vector2(0.055f, 0.23f);
             p.rectTransform.offsetMin = p.rectTransform.offsetMax = Vector2.zero;
-            p.gameObject.AddComponent<Palpaie>();
         }
 
         static Sprite s_Adancit, s_Bulina;

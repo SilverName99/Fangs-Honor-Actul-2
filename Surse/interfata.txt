@@ -119,6 +119,8 @@ decorTurn=Assets/Art/Interfata/Decor/TurnulMagilor.png
 decorStalp=Assets/Art/Interfata/Decor/StalpulJuramantului.png
 decorBiblioteca=Assets/Art/Interfata/Decor/BibliotecaSol.png
 decorOchi=Assets/Art/Interfata/Decor/OchiDragon.png
+# sculptat în ardezia panoului (cerut de autor; Tools/img/gravura_piatra.py); fără linia asta, revine cel auriu
+decorOchiPiatra=Assets/Art/Interfata/Decor/OchiPiatra.png
 stareSangerare=Assets/Art/Interfata/Stari/Sangerare.png
 stareAmetit=Assets/Art/Interfata/Stari/Ametit.png
 stareGarda=Assets/Art/Interfata/Iconite/Aparare.png

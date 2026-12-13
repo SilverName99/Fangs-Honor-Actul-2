@@ -116,6 +116,8 @@ namespace FangsHonor.Interfata
         public Sprite decorBiblioteca;
         [Tooltip("Un ochi de dragon, gravat, cu pupila care strălucește puțin: în dreapta obiectelor.")]
         public Sprite decorOchi;
+        [Tooltip("Ochiul de dragon sculptat în ardezia panoului (încercarea cerută de autor): dacă e pus, stă în locul celui auriu.")]
+        public Sprite decorOchiPiatra;
 
         [Header("Stările")]
         public Sprite stareSangerare;
