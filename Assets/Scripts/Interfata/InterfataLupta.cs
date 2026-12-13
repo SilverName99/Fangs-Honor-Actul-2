@@ -386,6 +386,20 @@ namespace FangsHonor.Interfata
         }
 
         /// <summary>A bar of the panel with its icon and numbers before it: health or armour.</summary>
+        /// <summary>A panel bar's colour reaching that part of the way (none at 0, asked by the author). An image without
+        /// a sprite ignores fillAmount and draws whole, so the bar is cut to length instead.</summary>
+        static void UmpleBara(UnityEngine.UI.Image plin, float f)
+        {
+            f = Mathf.Clamp01(f);
+            var rt = plin.rectTransform;
+            float w = ((RectTransform)rt.parent).rect.width - 4f;
+            plin.gameObject.SetActive(f * w >= 1f);
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = new Vector2(0f, 1f);
+            rt.offsetMin = new Vector2(2f, 2f);
+            rt.offsetMax = new Vector2(2f + f * w, -2f);
+        }
+
         (UnityEngine.UI.Image, TextMeshProUGUI) BaraPanou(Vector2 pos, Sprite icon, Color culoare)
         {
             var ic = Ui.Imagine("Iconita", m_Panou, icon);
@@ -398,9 +412,7 @@ namespace FangsHonor.Interfata
             Ui.Pune(fond.rectTransform, Vector2.zero, Vector2.zero, new Vector2(290f, 18f), pos + new Vector2(130f, 4f));
             fond.raycastTarget = false;
             var plin = Ui.Imagine("Plin", fond.rectTransform, null, culoare);
-            Ui.Umple(plin.rectTransform, 2f, 2f);
-            plin.type = UnityEngine.UI.Image.Type.Filled;
-            plin.fillMethod = UnityEngine.UI.Image.FillMethod.Horizontal;
+            Ui.Umple(plin.rectTransform, 2f, 2f);   // how far it reaches: UmpleBara
             plin.raycastTarget = false;
             var luciu = Ui.Imagine("Luciu", plin.rectTransform, null, new Color(1f, 1f, 1f, 0.18f));   // a little shine on top
             luciu.rectTransform.anchorMin = new Vector2(0f, 0.55f);
@@ -721,8 +733,8 @@ namespace FangsHonor.Interfata
             m_Nume.text = are ? c.Nume : "";
             float viata = are && c.viataMax > 0 ? (float)c.viata / c.viataMax : 0f;
             int armMax = are ? Mathf.Max(c.armuraMax, c.Armura) : 0;
-            m_ViataBara.fillAmount = viata;
-            m_ArmuraBara.fillAmount = armMax > 0 ? (float)c.Armura / armMax : 0f;
+            UmpleBara(m_ViataBara, viata);
+            UmpleBara(m_ArmuraBara, armMax > 0 ? (float)c.Armura / armMax : 0f);
             m_ViataText.text = are ? $"{c.viata}/{c.viataMax}" : "";
             m_ArmuraText.text = are ? $"{c.Armura}/{armMax}" : "";
             int vreme = m_Timp != null ? m_Timp.VremeaCurenta : 0;
