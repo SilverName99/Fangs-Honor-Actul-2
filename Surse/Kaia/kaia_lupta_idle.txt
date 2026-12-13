@@ -1,0 +1,26 @@
+# Kaia (pe jos) stă în luptă, cu glaiva în mâna dinspre noi și cealaltă mână întinsă spre inamic: corpul coboară și urcă
+# din genunchi, tălpile rămân pe loc, pieptul respiră, mâna întinsă se mișcă puțin. Privește spre dreapta.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Kaia/kaia_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Kaia/Kaia.psb
+clip=Assets/Art/Personaje/Kaia/Kaia_Stat.anim
+seconds=1.5
+keys=30
+facing=right
+ppu=232
+
+# corpul: coboară 9 px și își mută puțin greutatea în față (stă larg, gata de salt)
+root=bazin
+bob=9,0
+sway=5,0
+breathe=trunchi,0.010,0.006,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+
+# trunchiul (cu glaiva) și capul
+wobble=trunchi,-0.6,0.15
+wobble=cap,0.8,0.25
+
+# brațul întins spre inamic
+wobble=brat_sus_f,1.2,0.12
+wobble=antebrat_f,-1.0,0.20
+wobble=mana_f,3.0,0.30
