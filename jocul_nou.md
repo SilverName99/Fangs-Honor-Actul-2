@@ -240,7 +240,7 @@ Decis de autor:
     - **Apoi autorul a mutat oasele și contururile lui Elian** în editor (decis de autor). A pus din nou scheletul, a tras mâinile strâns, fără rasa din spatele lor, și a lăsat brațele de sus cu trunchiul; bucata fiecărui braț începe de la cot.
     - **Cerut de autor**: în spatele sforilor, când se mișcă, să fie curat. **Propus de Claude**, făcut: sub sfori, tabardul e refăcut din petice de țesătură de alături, iar dunga aurie e copiată întreagă de mai jos, cu cusătura ei. Înainte era o pată ștearsă. Fiecare sfoară își ia cu ea umbra de pe tabard, estompată spre margine, ca să nu rămână pe loc.
   - **Portretul din panoul de jos stă lipit de ramă** (cerut de autor: între ramă și portret se vedea o margine închisă). Portretul începe acum chiar sub marginea interioară a ramei, iar colțurile lui rămân sub colțurile ei teșite.
-  - **Roderick: mâna fără sabie se mișcă mai mult** (cerut de autor). **Propus de Claude**: brațul din față se mișcă de 2,5 ori mai mult decât până acum, iar palma de 3 ori, cu o mică legănare în plus. Conturul brațului coboară sub mânecă, ca marginea ei de jos să nu mai rămână pe loc.
+  - **Roderick: mâna fără sabie se mișcă mai mult** (cerut de autor). Întâi brațul s-a rotit mai mult; apoi, **cerut de autor**: mâna să nu se rotească, ci să urce și să coboare puțin de tot. **Făcut**: încheietura urcă și coboară 12 px, cotul o urmează, iar palma își păstrează unghiul. Conturul brațului coboară sub mânecă, ca marginea ei de jos să nu mai rămână pe loc.
     - **Apoi autorul a mutat oasele și contururile lui Roderick** în editor (decis de autor). A pus din nou tot scheletul și a tras strâns capul, mâna cu sabia, sabia, brațele și picioarele.
 
 ## Echipamentul care se vede

@@ -90,6 +90,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Idle` cu `root`, `bob` și `plant` face statul în luptă: corpul coboară și urcă, iar tălpile rămân pe loc.
   - `plant=coapsă,gambă,talpă,back` (sau `forward`) alege în ce parte se îndoaie genunchiul. Fără ea, partea e cea din desen, care la un picior aproape drept poate ieși pe dos.
   - `wobble=os,grade,fază,one` mișcă osul doar într-o parte și înapoi, de exemplu o coadă care nu trebuie să se depărteze de piciorul lângă care stă.
+  - `reach=braț,antebraț,mână,px înainte,px în jos,fază` mută încheietura atât și înapoi (și tot atât în partea cealaltă), de unde o duce corpul; cotul o urmează, iar palma își păstrează unghiul. Așa, o mână urcă și coboară în loc să se rotească.
   - `wobble2=os,grade,fază` adaugă o legănare de două ori pe buclă peste `wobble=` pe același os, ca o sfoară sau o mânecă care atârnă să nu bată ca un pendul.
   - `WalkContact`: mersul pornit dintr-un desen în poza de contact (un călcâi pune, celălalt picior împinge). Formatul e la începutul metodei.
     - Gleznele urmează un drum: pe sol merg înapoi cu viteză constantă, deci tălpile nu alunecă.

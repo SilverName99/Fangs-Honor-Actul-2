@@ -30,6 +30,10 @@
 //   plant=<thigh>,<shin>,<foot>[,back|forward]   once per leg: the foot stays where it is, the knee bends to follow
 //                                 the body, towards the side it is drawn bent to; back/forward choose the side (a
 //                                 nearly straight leg may be drawn just past straight)
+//   reach=<upper arm>,<forearm>,<hand>,<pixels forward>,<pixels down>,<phase>   the wrist goes that far and back
+//                                 (a sine, so as far the other way too) from where the body carries it, the elbow
+//                                 bends to follow, and the hand keeps its angle: a hand that moves up and down
+//                                 instead of turning
 //                                              root=<pelvis bone>         (rises and falls with the feet)
 //                                              leg=<thigh>,<shin>,<foot>,<x:y x:y ...>   sole points; twice: near, far
 //                                              arm=<upper arm>,<forearm>,<hand>          twice: same side as each leg
@@ -143,9 +147,12 @@ public static class AnimBuilder
             var plantLines = spec.All("plant").Select(l => l.Split(',').Select(x => x.Trim()).ToArray()).ToList();
             var legs = plantLines.Select(f => f.Take(3).Select(n => find(n)).ToArray()).ToList();
             var bendSide = plantLines.Select(f => f.Length > 3 ? f[3] : "").ToList();   // "", "back" or "forward"
+            var arms = spec.All("reach").Select(l => l.Split(',').Select(x => x.Trim()).ToArray())
+                           .Select(f => (bones: f.Take(3).Select(n => find(n)).ToArray(), dx: float.Parse(f[3], CI),
+                                         dy: float.Parse(f[4], CI), phase: f.Length > 5 ? float.Parse(f[5], CI) : 0f)).ToList();
 
             // Rest state.
-            var rotated = wobbles.Select(w => w.t).Concat(legs.SelectMany(l => l)).Distinct().ToList();
+            var rotated = wobbles.Select(w => w.t).Concat(legs.SelectMany(l => l)).Concat(arms.SelectMany(a => a.bones)).Distinct().ToList();
             var baseRot = rotated.ToDictionary(t => t, t => t.localEulerAngles);
             var baseScale = breathes.ToDictionary(b => b.t, b => b.t.localScale);
             Vector3 basePos = root ? root.localPosition : Vector3.zero;
@@ -158,6 +165,11 @@ public static class AnimBuilder
                         l1: (knee - hip).magnitude, l2: (ankle - knee).magnitude);
             }).ToList();
 
+            var armRest = arms.Select(arm =>
+            {
+                Vector2 sh = arm.bones[0].position, el = arm.bones[1].position, wr = arm.bones[2].position;
+                return (bend: Mathf.Sign(Vector2.SignedAngle(wr - sh, el - sh)), l1: (el - sh).magnitude, l2: (wr - el).magnitude);
+            }).ToList();
             var rotCurves = rotated.ToDictionary(t => t, t => new AnimationCurve());
             var scaleCurves = breathes.ToDictionary(b => b.t, b => (x: new AnimationCurve(), y: new AnimationCurve()));
             var posX = new AnimationCurve();
@@ -195,6 +207,22 @@ public static class AnimBuilder
                                       Vector2.SignedAngle((Vector2)(foot.position - shin.position), target - (Vector2)shin.position));
                     foot.RotateAround(foot.position, Vector3.forward, Mathf.DeltaAngle(foot.eulerAngles.z, r.footZ));
                 }
+                for (int i = 0; i < arms.Count; i++)
+                {
+                    // the wrist off where the body carries it; two-bone IK from the shoulder; the hand keeps its angle
+                    Transform up = arms[i].bones[0], fore = arms[i].bones[1], hand = arms[i].bones[2];
+                    var r = armRest[i];
+                    float handZ = hand.eulerAngles.z;
+                    Vector2 sh = up.position;
+                    Vector2 target = (Vector2)hand.position + new Vector2(sign * arms[i].dx, -arms[i].dy) / ppu * Wave(phi, arms[i].phase);
+                    float d = Mathf.Clamp((target - sh).magnitude, Mathf.Abs(r.l1 - r.l2) + 1e-4f, r.l1 + r.l2 - 1e-4f);
+                    float a = Mathf.Acos(Mathf.Clamp((r.l1 * r.l1 + d * d - r.l2 * r.l2) / (2 * r.l1 * d), -1f, 1f)) * Mathf.Rad2Deg;
+                    Vector2 elbow = sh + (Vector2)(Quaternion.Euler(0, 0, r.bend * a) * (target - sh).normalized) * r.l1;
+                    up.RotateAround(up.position, Vector3.forward, Vector2.SignedAngle((Vector2)fore.position - sh, elbow - sh));
+                    fore.RotateAround(fore.position, Vector3.forward,
+                                      Vector2.SignedAngle((Vector2)(hand.position - fore.position), target - (Vector2)fore.position));
+                    hand.RotateAround(hand.position, Vector3.forward, Mathf.DeltaAngle(hand.eulerAngles.z, handZ));
+                }
                 foreach (var t in rotated)
                     rotCurves[t].AddKey(time, baseRot[t].z + Mathf.DeltaAngle(baseRot[t].z, t.localEulerAngles.z));
             }
@@ -218,7 +246,8 @@ public static class AnimBuilder
                 clip.SetCurve(PathOf(root), typeof(Transform), "m_LocalPosition.z", AnimationCurve.Constant(0, T, basePos.z));
             }
             SaveLooping(clip, spec.S("clip"));
-            var legInfo = legs.Count > 0 ? $"; {legs.Count} planted legs, longest reach {maxReach * 100:0}% of the leg" : "";
+            var legInfo = (legs.Count > 0 ? $"; {legs.Count} planted legs, longest reach {maxReach * 100:0}% of the leg" : "")
+                        + (arms.Count > 0 ? $"; {arms.Count} reaching arms" : "");
             return $"idle clip {spec.S("clip")}: {T}s, {wobbles.Count} wobbling bones, {breathes.Count} breathing{legInfo}";
         }
         finally
