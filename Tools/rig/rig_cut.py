@@ -20,6 +20,9 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
     #   (the pixels that differ from the edit; "min_area": 1500 also drops differing specks smaller than that)
     {"name": "leg", "chain": [...], "radii": [...], "polygons": [...],
      "hidden_from": {"source": "no_flaps", "under": ["flap"]}},
+    #   (also on the rest piece, e.g. a tabard under hanging cords, from the drawing filled by umple_textura.py)
+    {"name": "cord", ..., "feather": {"core": [[[x, y], ...]], "px": 10}},   # what lies past the core (the cord's
+    #   shadow on the cloth, cut with it) fades out over px pixels
     {"name": "sleeve", ..., "extra": [{"polygon": [...], "min_luma": 115}]},  # plus the light pixels of an area
     {"name": "torso", "bone": "torso", "rest": true}            # takes every pixel left over
   ],
@@ -202,7 +205,8 @@ for p in spec["pieces"]:
         covered = np.zeros((H, W), bool)
         for other in hf["under"]:
             covered |= owner.get(other, np.zeros((H, W), bool))
-        m = poly(p["polygons"]) & covered & (src[..., 3] > 8) & visible
+        inside = poly(p["polygons"]) if "polygons" in p else np.ones((H, W), bool)   # the rest piece: anywhere
+        m = inside & covered & (src[..., 3] > 8) & visible
         pieces[p["name"]][m] = src[m]
 
 def bone_map(src_bone, dst_bone):
@@ -282,6 +286,15 @@ if ul:
         n = grow_into(pieces[name], band & above & visible & ~own, steps=ul + 1)
         if n:
             print(f"underlap: {name} +{n} px")
+# Feather: a piece that carries a soft edge of the cloth around it (a cord's shadow) fades it out past its core, so
+# where it moves over something else (a gold stripe) the edge darkens it like a shadow, not a patch of cloth.
+for p in spec["pieces"]:
+    fe = p.get("feather")
+    if fe and p["name"] in pieces:
+        d = cv2.distanceTransform((~poly(fe["core"])).astype(np.uint8), cv2.DIST_L2, 5)
+        pi = pieces[p["name"]]
+        pi[..., 3] = (pi[..., 3] * np.clip(1 - d / (fe["px"] + 1), 0, 1)).astype(np.uint8)
+        print(f"feather: {p['name']} fades over {fe['px']} px past its core")
 comp = np.zeros((H, W, 4), np.float32)
 for name in order:
     pf = pieces[name].astype(np.float32) / 255

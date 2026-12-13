@@ -21,7 +21,9 @@ python Tools/img/crop_alpha.py Surse/Elian/elian_idle_gen.png Surse/Elian/elian_
 **Specificațiile:**
 - `elian_lupta.rig.json`: 21 de oase și 10 bucăți: capul cu gluga, cele două mâneci largi de la cot în jos, mâinile (fiecare o bucată pe osul ei, cu contur strâns), cele două sfori cu ciucuri de la brâu, cizmele și rasa, cu brațele de sus. Picioarele au oase, dar sub rasă se văd doar cizmele. Brațul din dreapta (cel din spate) e desenat în spatele rasei. Completările: gâtul sub glugă, rasa sub mâneca dinspre noi și sub mână, mâneca din spate sub rasă, cizmele sub tivul rasei, tabardul sub sfori.
   - Partea care atârnă din fiecare mânecă are osul ei (`maneca_s`, `maneca_f`, din antebraț), iar mânecile sunt tăiate prin golul dintre ele și rasă, ca rasa să rămână pe trunchi.
-  - Fiecare sfoară are două oase (`snur_a1`, `snur_a2` pentru cea scurtă; `snur_b1`, `snur_b2` pentru cea lungă), din nod. Contururile lor sunt trase după culoare (sfoara e deschisă și caldă, tabardul albastru închis, dunga aurie mai saturată), ca să nu ia din tabard.
+  - Fiecare sfoară are două oase (`snur_a1`, `snur_a2` pentru cea scurtă; `snur_b1`, `snur_b2` pentru cea lungă), din nod. Contururile lor sunt trase după culoare (sfoara e deschisă și caldă, tabardul albastru închis, dunga aurie mai saturată).
+  - Fiecare sfoară își ia cu ea și umbra de pe tabard: marginea închisă de până la 6 px din jur și, sub ciucuri, umbra aruncată, până la 14 px. Altfel umbra ar rămâne pe loc când sfoara pleacă. Ce e dincolo de sfoara propriu-zisă (`feather.core`) se estompează pe 10 px. Așa, peste dunga aurie, umbra o întunecă puțin, fără să lase un petic de tabard.
+  - Sub sfori, rasa își ia partea ascunsă (`hidden_from`) din `elian_idle_fara_sfori.png`: desenul fără sfori, refăcut cu `Tools/img/umple_textura.py`, din petice de țesătură de alături. Zonele sunt în `elian_umplere.json`: dunga aurie se umple doar din dungă, rasa din rasă, iar tabardul din tabard. Brâul nu e luat ca model. Dunga e copiată întreagă, de cu 180 px mai jos, după marginea ei măsurată (e puțin curbă), cu tot cu cusătura (cerut de autor, 13 decembrie 2026: în spatele sforilor să fie curat).
 - `elian_lupta_idle.txt`: animația (1,8 s). Corpul coboară 6 px din genunchi, fără să-și mute greutatea, ca rasa să nu alunece peste cizme; cizmele rămân pe loc. Pieptul respiră, capul se mișcă puțin, iar mânecile și mâinile se leagănă încet, ca și cum ar ține lumina. Partea care atârnă din mâneci și sforile se clatină după antebraț și după corp, puțin mai târziu, cu o a doua legănare mică de două ori pe buclă (cerut de autor, 13 decembrie 2026).
 - `elian_stari.txt`: Animator-ul, cu o singură stare, „Stat”. Parametrul `Faza` spune de unde pornește bucla.
 
@@ -32,6 +34,7 @@ python Tools/img/crop_alpha.py Surse/Elian/elian_idle_gen.png Surse/Elian/elian_
 **Refacerea** (Git Bash, din rădăcina proiectului, cu Editorul deschis):
 
 ```bash
+python Tools/img/umple_textura.py Surse/Elian/elian_lupta.rig.json snur_a,snur_b Surse/Elian/elian_idle_fara_sfori.png --regions Surse/Elian/elian_umplere.json --near 0.01
 python Tools/rig/rig_cut.py Surse/Elian/elian_lupta.rig.json _teste/elian/bucati
 python Tools/rig/rig_mesh.py _teste/elian/bucati _teste/elian/elian_lupta.rig.txt
 python Tools/rig/rig_psb.py _teste/elian/bucati Assets/Art/Personaje/Elian/Elian.psb

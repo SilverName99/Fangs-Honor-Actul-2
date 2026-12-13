@@ -238,6 +238,7 @@ Decis de autor:
     - Mânecile nu mai iau din rasă: înainte, o fâșie din rasă se mișca odată cu brațul.
     - Sforile sunt tăiate după culoare, ca să nu ia din tabard; sub ele, tabardul e completat.
     - **Apoi autorul a mutat oasele și contururile lui Elian** în editor (decis de autor). A pus din nou scheletul, a tras mâinile strâns, fără rasa din spatele lor, și a lăsat brațele de sus cu trunchiul; bucata fiecărui braț începe de la cot.
+    - **Cerut de autor**: în spatele sforilor, când se mișcă, să fie curat. **Propus de Claude**, făcut: sub sfori, tabardul e refăcut din petice de țesătură de alături, iar dunga aurie e copiată întreagă de mai jos, cu cusătura ei. Înainte era o pată ștearsă. Fiecare sfoară își ia cu ea umbra de pe tabard, estompată spre margine, ca să nu rămână pe loc.
 
 ## Echipamentul care se vede
 

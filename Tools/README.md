@@ -13,7 +13,8 @@ Instalare: `pip install -r Tools/rig/requirements.txt` (numpy, Pillow, OpenCV).
    - O parte mare ascunsă, cum e coapsa din spate, se poate completa cu pixelii altei bucăți (`copy_from`): pânza coapsei din față, mutată de pe osul ei pe cel din spate, cu culoarea potrivită și margini line.
    - `copy_from` cu `offset` clonează de alături, de exemplu vesta de sub o mânecă. `include_empty` umple și fundalul dintr-o zonă: forma întreagă a coapsei, acolo unde desenul are un gol între picioare.
    - `extra` dă unei bucăți pixelii unei zone doar dacă sunt destul de deschiși la culoare (`min_luma`), de exemplu mâneca deschisă de lângă vesta închisă.
-   - Cu o variantă aliniată a desenului (`sources`), o bucată poate lua doar pixelii care diferă de ea (`diff_with`, de exemplu pulpanele hainei față de varianta fără pulpane; `min_area` aruncă petele mici), iar alta își ia părțile ascunse din ea (`hidden_from`, de exemplu coapsele de sub pulpane).
+   - Cu o variantă aliniată a desenului (`sources`), o bucată poate lua doar pixelii care diferă de ea (`diff_with`, de exemplu pulpanele hainei față de varianta fără pulpane; `min_area` aruncă petele mici), iar alta își ia părțile ascunse din ea (`hidden_from`, de exemplu coapsele de sub pulpane). Merge și pe bucata „rest”, de exemplu tabardul de sub sforile lui Elian, dintr-un desen refăcut cu `img/umple_textura.py`.
+   - `feather` (`core` și `px`) estompează ce duce o bucată dincolo de miezul ei, de exemplu umbra unei sfori tăiată odată cu ea: peste altceva, umbra doar întunecă, fără să lase un petic de pânză.
    - `alpha_clean` scoate ceața aproape invizibilă din jurul unui desen și face opac un desen aproape opac.
    - `planes` pune îmbinarea unei bucăți moi pe o direcție aleasă. De exemplu, o pulpană care atârnă de centură urmează coapsa cu atât mai mult cu cât e mai jos.
 4. `rig_pose.py bucati/ poza.png 0.5 os=grade ...` face o previzualizare rapidă, rigidă, pe magenta, ca să se vadă găurile.
@@ -43,6 +44,12 @@ Numele punctelor vin din `labels` din specificații. Punctele care nu țin de oa
 Scrie și un `.json` cu pivotul.
 
 ## img/: imagini generate (Python)
+
+`umple_textura.py X.rig.json bucata,bucata desen_umplut.png --regions zone.json` reface pânza de sub bucățile date (de exemplu tabardul de sub sfori), din petice de țesătură de alături, nu printr-o pată întinsă.
+- Umple întâi marginea, apoi spre interior, cu peticul cel mai potrivit din apropiere (`--search`; `--near` le preferă pe cele mai apropiate, ca lumina să rămână aceeași).
+- `--regions` împarte pânza în zone (o dungă, rasa de lângă ea, brâul). Fiecare zonă se umple doar din ea însăși, deci dunga nu crește în tabard. `"source": false` nu ia o zonă drept model, iar `"patch"` îi dă alt petic.
+- `"copy"` copiază o dungă întreagă de mai încolo, cu marginile și cusăturile ei; cu `edge` îi urmează marginea măsurată, dacă dunga e puțin curbă.
+- Rezultatul îl ia specificația ca sursă (`sources`), iar bucata de dedesubt își ia din el partea ascunsă (`hidden_from`).
 
 `crop_alpha.py in.png out.png --height 512` taie o imagine cu fundal transparent pe ce se vede din ea și, opțional, o aduce la o înălțime. Un obiect generat (de exemplu torța) are astfel mărimea și pivotul lui, nu ale pânzei goale din jur.
 
