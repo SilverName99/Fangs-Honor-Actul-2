@@ -242,6 +242,9 @@ Decis de autor:
   - **Portretul din panoul de jos stă lipit de ramă** (cerut de autor: între ramă și portret se vedea o margine închisă). Portretul începe acum chiar sub marginea interioară a ramei, iar colțurile lui rămân sub colțurile ei teșite.
   - **Roderick: mâna fără sabie se mișcă mai mult** (cerut de autor). Întâi brațul s-a rotit mai mult; apoi, **cerut de autor**: mâna să nu se rotească, ci să urce și să coboare puțin de tot. **Făcut**: încheietura urcă și coboară 12 px, cotul o urmează, iar palma își păstrează unghiul. Conturul brațului coboară sub mânecă, ca marginea ei de jos să nu mai rămână pe loc.
     - **Apoi autorul a mutat oasele și contururile lui Roderick** în editor (decis de autor). A pus din nou tot scheletul și a tras strâns capul, mâna cu sabia, sabia, brațele și picioarele.
+  - **Bram: mai multă mișcare** (cerut de autor, ca la ceilalți). **Propus de Claude**, făcut: cârpa de la coada toporului se leagănă din inel, iar capetele basmalei de la ceafă se clatină din nod. Sub cârpă, șorțul e refăcut din petice de șorț, cu lumina potrivită cu a celui din jur. Apoi autorul a mutat oasele și contururile în editor (decis de autor).
+    - **Cerut de autor**: Bram să-și miște și toporul și brațele. **Propus de Claude**, făcut: toporul are osul lui, cu pivotul în mâna de jos, și se rotește 1,5°, deci fierul urcă și coboară. Pumnul de sus merge cu el, iar antebrațul de sub pumn îl urmează treptat; ambele mâini rămân pe coadă, cu degetele peste ea. Cârpa atârnă acum de topor.
+    - **Apoi autorul a tras strâns în editor toporul, mâinile și antebrațul de sus** (decis de autor).
 
 ## Echipamentul care se vede
 

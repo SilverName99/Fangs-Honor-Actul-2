@@ -1,5 +1,7 @@
 # Bram stă în luptă, cu toporul ținut cu amândouă mâinile: corpul greu coboară și urcă din genunchi, cizmele rămân pe loc,
-# pieptul respiră, capul cu barba urmează cu mică întârziere. Toporul și brațele merg odată cu trunchiul. Privește spre dreapta.
+# pieptul respiră, capul cu barba urmează cu mică întârziere. Toporul se ridică și coboară puțin în jurul mâinii de jos,
+# iar pumnul de sus merge cu el (brațul de sub pumn îl urmează treptat). Cârpa de la coada toporului și capetele
+# basmalei se clatină puțin, după topor și după cap. Privește spre dreapta.
 # Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Bram/bram_lupta_idle.txt"]'
 psb=Assets/Art/Personaje/Bram/Bram.psb
 clip=Assets/Art/Personaje/Bram/Bram_Stat.anim
@@ -19,3 +21,17 @@ plant=coapsa_f,gamba_f,laba_f
 # trunchiul (cu brațele și toporul) se apleacă puțin, capul urmează
 wobble=trunchi,-0.7,0.15
 wobble=cap,1.0,0.28
+
+# toporul: se rotește 1,5 grade în jurul mâinii de jos, deci fierul urcă și coboară, puțin după corp (cerut de autor:
+# toporul și brațele să se miște, cu mâinile pe coadă)
+wobble=topor,1.5,0.20
+
+# cârpa de la coada toporului: de la inel în jos, partea de jos rămâne în urma celei de sus (wobble2: de două ori pe
+# buclă, ca să nu bată ca un pendul)
+wobble=carpa1,3,0.32
+wobble=carpa2,5,0.45
+wobble2=carpa2,1.5,0.15
+
+# capetele basmalei, de la nodul de la ceafă, după cap
+wobble=basma,6,0.40
+wobble2=basma,2,0.12

@@ -20,7 +20,8 @@ Spec (pixel coordinates, y down, on the drawing's canvas):
     #   (the pixels that differ from the edit; "min_area": 1500 also drops differing specks smaller than that)
     {"name": "leg", "chain": [...], "radii": [...], "polygons": [...],
      "hidden_from": {"source": "no_flaps", "under": ["flap"]}},
-    #   (also on the rest piece, e.g. a tabard under hanging cords, from the drawing filled by umple_textura.py)
+    #   (also on the rest piece, e.g. a tabard under hanging cords, from the drawing filled by umple_textura.py;
+    #   "polygon": [[x, y], ...] keeps it to where the body is behind, not where an axe sticks out into the air)
     {"name": "cord", ..., "feather": {"core": [[[x, y], ...]], "px": 10}},   # what lies past the core (the cord's
     #   shadow on the cloth, cut with it) fades out over px pixels
     {"name": "sleeve", ..., "extra": [{"polygon": [...], "min_luma": 115}]},  # plus the light pixels of an area
@@ -206,6 +207,8 @@ for p in spec["pieces"]:
         for other in hf["under"]:
             covered |= owner.get(other, np.zeros((H, W), bool))
         inside = poly(p["polygons"]) if "polygons" in p else np.ones((H, W), bool)   # the rest piece: anywhere
+        if "polygon" in hf:   # only where something lies behind (not where an axe sticks out into the air)
+            inside &= poly([hf["polygon"]])
         m = inside & covered & (src[..., 3] > 8) & visible
         pieces[p["name"]][m] = src[m]
 

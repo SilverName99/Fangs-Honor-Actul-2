@@ -1,0 +1,11 @@
+{
+ "_": "Zonele pentru umple_textura.py: sub topor, mâna de jos și cârpă se pune doar șorț și cămașă; brațele, barba, uneltele din buzunar și sforile de care atârnă cârpa nu sunt luate ca model; fierul toporului, peste aer, nu se umple.",
+ "regions": [
+  {"name": "fier", "fill": false, "source": false, "polygon": [[700, 150], [1174, 150], [1174, 600], [700, 600]]},
+  {"name": "brat_aproape", "source": false, "polygon": [[0, 400], [300, 400], [300, 782], [0, 782]]},
+  {"name": "brat_departe", "source": false, "polygon": [[676, 300], [910, 300], [910, 750], [676, 750]]},
+  {"name": "barba", "source": false, "polygon": [[530, 260], [650, 260], [650, 505], [530, 505]]},
+  {"name": "unelte", "source": false, "polygon": [[340, 775], [700, 775], [700, 930], [340, 930]]},
+  {"name": "legaturi", "source": false, "polygon": [[256, 806], [326, 806], [330, 880], [300, 892], [262, 880]]}
+ ]
+}

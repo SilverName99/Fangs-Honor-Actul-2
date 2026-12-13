@@ -3,19 +3,24 @@ Criminisi et al. 2004), so that what shows behind a piece that moves (a cord ove
 and its stripes, not a smear.
 
 Usage: python umple_textura.py <spec.json> <piece,piece,...> <out.png> [--regions zone.json] [--patch 9]
-                                [--search 70,120] [--near 0.02] [--lines 0]
+                                [--search 70,120] [--near 0.02] [--lines 0] [--light 0]
 
 The area is the named pieces' polygons in the spec, on the spec's drawing. The pixel on the area's edge that has the
 most known pixels around it is filled first (from the edge inwards, which suits a weave), with the best-matching patch
 of known drawing within --search pixels (x, y) of it; --near prefers the nearer ones, so the light stays the same.
 --lines above 0 also fills first where a strong line runs into the area (Criminisi's data term), for a structure that
-must carry on; on a weave it draws streaks. The result is the drawing with the area filled: the spec takes it as a source ("sources") and the piece
+must carry on; on a weave it draws streaks.
+--light N (pixels) then evens the light: the fill's broad brightness is brought to what the cloth around it has,
+spread over about N pixels, while the weave stays. Without it, a hole ringed by a shadow fills darker than the cloth
+(the darkest patches carry inwards) and shows the hidden thing's shape when it moves. The result is the drawing with the area filled: the spec takes it as a source ("sources") and the piece
 below takes its hidden part from it ("hidden_from").
 
 --regions: a JSON file with "regions": [{"name", "polygon", "source": true, "patch": 15, "copy": ...}] that part
 the cloth (a stripe, the robe
 beside it, a belt). Each region is filled only from itself and matched only on itself, so a stripe does not grow into
-the tabard; what no region holds is one more region. "source": false keeps a region from being copied (a belt's rope);
+the tabard; what no region holds is one more region. "source": false keeps a region from being copied (a belt's rope,
+the strings a rag hangs by): what of the area falls in it is filled with the rest;
+"fill": false leaves what of the area falls in a region as it is (an axe head over the air, with nothing behind it).
 "patch" gives a region its own patch size. "copy": [dx, dy] first takes each pixel of the region from (x + dx, y + dy),
 where that pixel is known: a stripe copied whole from further along it, with its edges and seams. For a stripe that
 bends, "copy": {"dy": 180, "edge": [[y, x], ...]} follows one of its edges: dx = edge(y + dy) - edge(y), row by row.
@@ -38,6 +43,7 @@ ap.add_argument("--search", default="70,120")
 ap.add_argument("--near", type=float, default=0.02)
 ap.add_argument("--regions")
 ap.add_argument("--lines", type=float, default=0.0)
+ap.add_argument("--light", type=float, default=0.0)
 args = ap.parse_args()
 
 spec = json.load(open(args.spec, encoding="utf-8-sig"))
@@ -79,14 +85,29 @@ ch, cw = todo_all.shape
 # the regions, on the crop: label 0 = what no region holds
 label = np.zeros((ch, cw), np.int32)
 names_r, sourcing, patches, copies = ["rest"], [True], [args.patch | 1], [None]
+nosource = np.zeros((ch, cw), bool)              # never copied from; filled as part of the rest
+keep = np.zeros((ch, cw), bool)                  # not filled at all
 for i, r in enumerate(regions, start=1):
     m = np.zeros((ch, cw), np.uint8)
     cv2.fillPoly(m, [np.array(r["polygon"], np.int32) - (x0, y0)], 1)
+    if not r.get("fill", True):
+        keep |= m > 0
+    if not r.get("source", True):
+        nosource |= m > 0
+        label[m > 0] = 0
+        names_r.append(r["name"])
+        sourcing.append(False)
+        patches.append(args.patch | 1)
+        copies.append(None)
+        continue
     label[m > 0] = i
     names_r.append(r["name"])
     sourcing.append(r.get("source", True))
     patches.append(r.get("patch", args.patch) | 1)
     copies.append(r.get("copy"))
+
+
+todo_all &= ~keep
 
 
 def isophotes(known):
@@ -128,9 +149,9 @@ for c in range(len(names_r)):
         copied = len(fy)
     P = patches[c]
     h = P // 2
-    src = ~todo_all & opaque & inside           # patches come only from this region
+    src = ~todo_all & opaque & inside & ~nosource   # patches come only from this region
     valid = cv2.erode(src.astype(np.uint8), np.ones((P, P), np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=0) > 0
-    if not sourcing[c] or not valid.any():
+    if not valid.any():
         raise SystemExit(f"region {names_r[c]}: {n0} px to fill but nothing to copy from")
     C = (~F & inside).astype(np.float32)        # confidence: known pixels of this region
     ins = inside.astype(np.float32)
@@ -170,8 +191,19 @@ for c in range(len(names_r)):
     steps += k_steps
     report.append(f"{names_r[c]} {n0} px" + (f" ({copied} copied whole)" if copied else "") + f", {P}x{P}")
 
+filled = area[y0:y1, x0:x1].astype(bool) & ~keep
+if args.light > 0:
+    # broad brightness of the cloth around (normalized blur of the known pixels) against the fill's own
+    lum = im @ np.array([0.299, 0.587, 0.114], np.float32)
+    known = (~filled & opaque).astype(np.float32)
+    sig = args.light
+    around = cv2.GaussianBlur(lum * known, (0, 0), sig) / (cv2.GaussianBlur(known, (0, 0), sig) + 1e-6)
+    f = filled.astype(np.float32)
+    own = cv2.GaussianBlur(lum * f, (0, 0), sig / 2) / (cv2.GaussianBlur(f, (0, 0), sig / 2) + 1e-6)
+    gain = np.clip(around / (own + 1e-3), 0.6, 1.7)
+    im[filled] = im[filled] * gain[filled][:, None]
+
 out = img.copy()
-filled = area[y0:y1, x0:x1].astype(bool)
 crop = out[y0:y1, x0:x1]
 crop[filled, :3] = np.clip(im[filled], 0, 255).astype(np.uint8)
 crop[filled, 3] = 255

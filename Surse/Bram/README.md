@@ -19,8 +19,13 @@ python Tools/img/crop_alpha.py Surse/Bram/bram_idle_gen.png Surse/Bram/bram_idle
 ```
 
 **Specificațiile:**
-- `bram_lupta.rig.json`: 9 oase și 4 bucăți: capul (cu basmaua, barba și coada din barbă), trunchiul (cu brațele, șorțul și toporul ținut cu amândouă mâinile) și cele două picioare, care urcă sub șorț. Brațele și toporul merg odată cu trunchiul, ca mâinile să nu se desprindă de coadă. Completările: gâtul sub barbă, coapsele sub șorț.
-- `bram_lupta_idle.txt`: animația (1,8 s). Corpul greu coboară 9 px și își mută puțin greutatea în față, cizmele rămân pe loc, pieptul respiră, trunchiul (cu toporul) se apleacă puțin, iar capul cu barba urmează cu mică întârziere.
+- `bram_lupta.rig.json`: 14 oase și 10 bucăți: capul (cu basmaua, barba și coada din barbă), capetele basmalei de la ceafă, toporul (fierul, coada, capătul și inelul cârpei), cele două mâini, antebrațul de sus, cârpa, trunchiul (cu brațele de sus și șorțul) și cele două picioare, care urcă sub șorț. Completările: gâtul sub barbă, coapsele sub șorț, părul sub capetele basmalei, mâneca de sus sub coadă și sub pumn, corpul sub antebrațul de sus.
+  - **Toporul și brațele** (cerut de autor, 13 decembrie 2026): toporul are osul lui (`topor`), cu pivotul în mâna de jos. Mâna de jos e pe el, iar pumnul de sus e pe `mana_f`, copilul lui, deci amândouă rămân pe coadă. Palmele sunt desenate peste coadă, ca degetele s-o cuprindă. Antebrațul de sus (`brat_f`) urmează pumnul cu atât mai puțin cu cât e mai departe de încheietură (`blends`, pe 150 px). Brațul de sus e îndoit spre noi, așa că o încheietură prinsă prin IK ar fi făcut cotul să sară.
+  - Sub topor, mâna de jos și cârpă, șorțul își ia partea ascunsă din `bram_idle_fara_topor.png`, dar numai unde e corpul în spate (`hidden_from.polygon`), nu sub fierul din aer.
+  - Cârpa (cerut de autor, 13 decembrie 2026: mai multă mișcare la fiecare) are două oase din inelul de la coada toporului (`carpa1`, `carpa2`, pe topor). E tăiată după luminozitate, fiindcă e mult mai deschisă decât șorțul, și își ia cu ea marginea de 4 px, estompată (`feather`).
+  - Desenul fără topor, mână și cârpă e refăcut cu `Tools/img/umple_textura.py`: din petice de șorț și cămașă, fără brațe, barbă, uneltele din buzunar și sforile cârpei (`bram_umplere.json`), cu fierul lăsat neumplut și lumina potrivită cu a pânzei din jur (`--light 8`).
+  - Capetele basmalei sunt o bucată pe osul lor (`basma`), din nodul de la ceafă.
+- `bram_lupta_idle.txt`: animația (1,8 s). Corpul greu coboară 9 px și își mută puțin greutatea în față, cizmele rămân pe loc, pieptul respiră, trunchiul (cu toporul) se apleacă puțin, iar capul cu barba urmează cu mică întârziere. Toporul se rotește 1,5° în jurul mâinii de jos, deci fierul urcă și coboară, puțin după corp. Cârpa se leagănă după topor, iar capetele basmalei după cap, puțin mai târziu, cu o a doua legănare mică de două ori pe buclă.
 - `bram_stari.txt`: Animator-ul, cu o singură stare, „Stat”. Parametrul `Faza` spune de unde pornește bucla.
 
 **Mărimea:** PPU 238, ca fața (de la ochi la bărbie, ~100 px pe desen, bărbia sub barbă) să fie cât a lui Vale în luptă (0,42 unități). Bram are ~6,7 unități: mai scund și mai lat decât Roderick.
@@ -30,6 +35,7 @@ python Tools/img/crop_alpha.py Surse/Bram/bram_idle_gen.png Surse/Bram/bram_idle
 **Refacerea** (Git Bash, din rădăcina proiectului, cu Editorul deschis):
 
 ```bash
+python Tools/img/umple_textura.py Surse/Bram/bram_lupta.rig.json carpa,topor,mana_s Surse/Bram/bram_idle_fara_topor.png --regions Surse/Bram/bram_umplere.json --near 0.002 --light 8
 python Tools/rig/rig_cut.py Surse/Bram/bram_lupta.rig.json _teste/bram/bucati
 python Tools/rig/rig_mesh.py _teste/bram/bucati _teste/bram/bram_lupta.rig.txt
 python Tools/rig/rig_psb.py _teste/bram/bucati Assets/Art/Personaje/Bram/Bram.psb
@@ -42,7 +48,7 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/
 $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Bram.psb\", \"$R/Bram.prefab\", \"$R/Bram.controller\"]"
 ```
 
-**Contururile și oasele** le-a trasat Claude; se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Bram/bram_lupta.rig.json _teste/bram/editor_contururi.html`.
+**Contururile și oasele** le-a trasat Claude, iar autorul le-a mutat apoi în editor (13 decembrie 2026): a pus din nou scheletul și contururile capului, basmalei, cârpei și picioarelor. Toporul, mâinile și antebrațul de sus le-a adăugat Claude după aceea, iar autorul le-a tras apoi strâns în editor: mâinile, pumnul de sus, coada, capătul și inelul, plus osul toporului și încheietura de sus. Ca sforile cârpei și vârful ei să nu se estompeze, miezul cârpei (`feather.core`) le cuprinde și pe ele. Mâneca e completată și sub partea de sus a pumnului, până unde e mânecă în spate, nu aer. Editorul: `python Tools/rig/rig_editor.py Surse/Bram/bram_lupta.rig.json _teste/bram/editor_contururi.html`.
 
 ## În luptă (provizoriu)
 
