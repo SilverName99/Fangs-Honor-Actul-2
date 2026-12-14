@@ -18,7 +18,14 @@ else. Both sides are the same picture, so the repaint only has to continue it, n
      ghosts), and the sky colour is taken back out. --ceata-pana Y (a far layer whose top fades into a level haze) gives
      the repainted rows above Y the layer's usual opacity for each row, so the haze edge stays level; --sterge-deasupra Y
      makes what stood above row Y on the right side see-through, as in step 1. --acopera covers a leftover the repaint
-     kept (e.g. a cut-off trunk) with the same rows copied from dx px aside, softly.
+     kept (e.g. a cut-off trunk) with the same rows copied from dx px aside, softly. --cheie rebuilds the opacity of the
+     repainted part from the sky colour instead (for a layer whose top is not level, rolling hills or a forest outline,
+     where the repaint may take a tree away or change the outline): the sky the repaint kept is measured in its top rows,
+     and whatever differs from it is opaque. --contrast N also brings the repaint's contrast to the left side's at the
+     mask's edge, fading out over N px (a repaint clearer than the hazy picture beside it). Put the strip's top row above everything that stands out (--rows) and the
+     mask from that row too (--mask-top), so the repaint may also paint sky where a tree stood.
+  --deplasare D (in both steps) moves the strip D px to the right of the axis (the mask still starts 150 px left of
+  the axis), for something on the right side too wide for 900 px, e.g. a big oak.
 """
 import argparse
 
@@ -35,49 +42,51 @@ def load(path):
     return np.array(Image.open(path).convert("RGBA")).astype(np.float32)
 
 
-def centred(im, axa):
-    """The layer turned so that the chosen axis sits at x = W/2, and the shift to turn it back."""
+def centred(im, axa, dep=0):
+    """The layer turned so that the strip's middle (the chosen axis, moved right by dep) sits at x = W/2, and the
+    shift to turn it back."""
     W = im.shape[1]
-    shift = W // 2 if axa == "capat" else 0
+    shift = (W // 2 if axa == "capat" else 0) - dep
     return np.roll(im, shift, axis=1), shift
 
 
-def above_cols(r, y):
+def above_cols(r, y, dep=0):
     """Columns of the strip, right of the axis, where something stands above row y (a tree, bush tops)."""
-    ax = r.shape[1] // 2
-    cols = np.where((r[:y, ax:ax + HALF, 3] > 40).sum(0) > 3)[0]
+    ax = r.shape[1] // 2 - dep
+    cols = np.where((r[:y, ax:ax + HALF + dep, 3] > 40).sum(0) > 3)[0]
     if len(cols) == 0:
         return None
-    return HALF + cols.min() - 20, HALF + min(cols.max() + 20, HALF - 1)
+    return HALF - dep + cols.min() - 20, HALF - dep + min(cols.max() + 20, HALF + dep - 1)
 
 
 def pregateste(a):
-    r, _ = centred(load(a.layer), a.axa)
+    r, _ = centred(load(a.layer), a.axa, a.deplasare)
     x0 = r.shape[1] // 2 - HALF
     crop = r[a.rows:, x0:x0 + 2 * HALF]
     al = crop[..., 3:4] / 255
     comp = (crop[..., :3] * al + SKY * (1 - al)).astype(np.uint8)
     if a.sterge_deasupra:
-        c = above_cols(r, a.sterge_deasupra)
+        c = above_cols(r, a.sterge_deasupra, a.deplasare)
         if c:
             comp[:a.sterge_deasupra - a.rows, c[0]:c[1]] = SKY.astype(np.uint8)
     Image.fromarray(comp).save(a.strip)
     m = np.zeros(comp.shape[:2], np.uint8)
-    m[a.mask_top - a.rows:, HALF - LEFT:] = 255
+    m[a.mask_top - a.rows:, HALF - LEFT - a.deplasare:] = 255
     Image.fromarray(m).save(a.mask)
-    print(f"{a.strip}: {comp.shape[1]}x{comp.shape[0]}, mask from x {HALF - LEFT} and row {a.mask_top - a.rows}")
+    print(f"{a.strip}: {comp.shape[1]}x{comp.shape[0]}, mask from x {HALF - LEFT - a.deplasare} and row {a.mask_top - a.rows}")
 
 
 def lipeste(a):
-    R, shift = centred(load(a.layer), a.axa)
+    R, shift = centred(load(a.layer), a.axa, a.deplasare)
     H, W, _ = R.shape
     ax = W // 2
-    x0, r0, ml = ax - HALF, a.rows, HALF - LEFT
+    x0, r0, ml = ax - HALF, a.rows, HALF - LEFT - a.deplasare
     o = R[r0:, x0:x0 + 2 * HALF].copy()
     al = o[..., 3:4] / 255
     oc = o[..., :3] * al + SKY * (1 - al)
     g = np.array(Image.open(a.repaint).convert("RGB").resize((2 * HALF, H - r0), Image.LANCZOS)).astype(np.float32)
     h = g.shape[0]
+    g0 = g.copy()                                                            # as painted, for reading its sky
     ra = R[r0:, x0 + 2 * HALF:x0 + 2 * HALF + 40]
     right = ra[..., :3] * (ra[..., 3:4] / 255) + SKY * (1 - ra[..., 3:4] / 255)
 
@@ -90,6 +99,13 @@ def lipeste(a):
     wl = np.clip(1 - (x - ml) / 350, 0, 1) * (x >= ml)
     wr = np.clip(1 - (2 * HALF - x) / 350, 0, 1)
     g = g + dl[:, None, :] * wl[None, :, None] + dr[:, None, :] * wr[None, :, None]
+    if a.contrast:                                       # also bring the repaint's contrast (haze) to the left side's
+        def band_std(im, x0, x1):
+            return np.maximum(cv2.GaussianBlur(im[:, x0:x1].std(1).reshape(-1, 1, 3), (0, 0), sigmaX=0.1, sigmaY=8).reshape(-1, 3), 2)
+        gain = np.clip(band_std(oc, ml - 120, ml - 10) / band_std(g, ml + 10, ml + 120), 0.4, 1.6)
+        mean = cv2.GaussianBlur(g, (0, 0), 40)
+        k = 1 + (gain[:, None, :] - 1) * np.clip(1 - (x - ml) / a.contrast, 0, 1)[None, :, None] * (x >= ml - 30)[None, :, None]
+        g = mean + (g - mean) * k
     lo, hi = 2 * HALF - 200, 2 * HALF                                        # the join on the right: least-difference cut
     cost = np.abs(g[:, lo:hi] - oc[:, lo:hi]).sum(2)
     acc = cost.copy()
@@ -113,9 +129,18 @@ def lipeste(a):
         rows = np.arange(h) + r0 < a.ceata_pana
         alpha[rows] = alpha[rows] * (1 - wx[rows, :, 0]) + med[rows, None] * wx[rows, :, 0]
     if a.sterge_deasupra:
-        c = above_cols(R, a.sterge_deasupra)
+        c = above_cols(R, a.sterge_deasupra, a.deplasare)
         if c:
             alpha[:a.sterge_deasupra - r0, c[0]:c[1]] = 0
+    if a.cheie:
+        top = g0[:12, ml:]                                                   # the sky the repaint kept, at its top
+        sky = np.median(top.reshape(-1, 3), axis=0)
+        spread = float(np.percentile(np.sqrt(((top - sky) ** 2).sum(2)), 95))
+        d = np.minimum(np.sqrt(((g0 - sky) ** 2).sum(2)), np.sqrt(((g0 - SKY) ** 2).sum(2)))
+        key = np.clip((d - (spread + 6)) / 20, 0, 1) * 255
+        alpha = alpha * (1 - wx[..., 0]) + key * wx[..., 0]
+        mix = mix - (sky - SKY) * (1 - key[..., None] / 255.0) * wx          # the repaint's own sky tint out of the edges
+        print(f"sky in the repaint {tuple(int(v) for v in sky)}, spread {spread:.1f}")
     aa = alpha[..., None] / 255.0
     rgb = np.where(aa > 0.15, (mix - SKY * (1 - aa)) / np.maximum(aa, 0.15), o[..., :3])
     o[..., :3] = np.clip(rgb, 0, 255)
@@ -146,10 +171,13 @@ p2.add_argument("repaint")
 p2.add_argument("out")
 p2.add_argument("--ceata-pana", type=int, default=0)
 p2.add_argument("--acopera", default="")
+p2.add_argument("--cheie", action="store_true")
+p2.add_argument("--contrast", type=int, default=0)
 for p in (p1, p2):
     p.add_argument("--axa", choices=["capat", "mijloc"], required=True)
     p.add_argument("--rows", type=int, required=True)
     p.add_argument("--sterge-deasupra", type=int, default=0)
+    p.add_argument("--deplasare", type=int, default=0)
 p1.add_argument("--mask-top", type=int, required=True)
 args = ap.parse_args()
 pregateste(args) if args.cmd == "pregateste" else lipeste(args)

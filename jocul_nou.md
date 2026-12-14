@@ -99,6 +99,7 @@ Decis de autor:
     - Noaptea se văd și stele mici din particule; S le arată sau le ascunde, ca să se poată compara.
     - **De hotărât de autor:** dacă ajung filtrele sau trebuie un cer de noapte generat. Claude: ziua și seara ajung; noaptea merge cu stele și torțe, dar razele de soare pictate în mijlocul pădurii se mai văd puțin, foarte întunecate.
 - **Podișul** (făcut pe 13 decembrie 2026 drept „câmpia fără plantații”). Autorul: „Astea nu sunt câmpii, sunt podișuri... dealuri mai mici.” Rămâne zonă separată, pentru că o voia oricum.
+  - **Refăcut prin oglindire** (cerut de autor, 14 decembrie 2026: dintre drumuri, doar cel de podiș mai trebuia refăcut). Mijlocul e oglindit, cu cele două axe repictate fără copacul din pereche; departele e oglindit fără repictări (ales de autor: repictările lui lăsau pete). 14 credite. Detaliile: `Surse/Fundaluri/Podis/README.md`.
   - Straturile: cer larg la apus, dealuri line cu păduri de toamnă în ceață, pajiști cu copaci răzleți și un zid vechi de piatră, drum prin iarbă aurie, câteva smocuri, un scaiete și un măceș.
   - Scenele: `Test_PodisDrum` și `Test_LuptaPodis`. Detaliile: `Surse/Fundaluri/Podis/README.md`.
   - **Reparat** (cerut de autor):
