@@ -36,6 +36,12 @@ namespace FangsHonor.Lupta
         [Tooltip("Semnul mic de „orbit”, deasupra capului, cât își pierde tura.")]
         public Sprite orbit;
 
+        [Tooltip("Glaive-ul Kaiei în zbor (desenul din Actul 1; o imagine cu transparență, nu lumină).")]
+        public Sprite glaive;
+
+        [Tooltip("Semnul vânătoarei: ținta din iconița autorului, albă, colorată în joc.")]
+        public Sprite semn;
+
         static EfecteLumina s_Toate;
         static Sprite s_Halou, s_Scanteie;
 

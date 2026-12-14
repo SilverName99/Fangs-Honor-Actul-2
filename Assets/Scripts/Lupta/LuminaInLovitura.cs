@@ -30,6 +30,7 @@ namespace FangsHonor.Lupta
 
         const int k_Spate = -37;   // behind the images (over the blurred fight at -40, under the ones struck at -30)
         const int k_Fata = -14;    // over the images and the weapon's trail, under the blood and the numbers
+        const int k_Peste = -9;    // over the blood too (Ember's claw marks, which the blood would hide)
 
         /// <summary>The shield of light (the author's, from Act 1): as tall as the one it guards (asked by the author), and
         /// its tint (it is golden already: only a little warmer).</summary>
@@ -92,6 +93,18 @@ namespace FangsHonor.Lupta
                     Ciocan(at, dupa, efecte);
                     for (int i = 0; i < tinte.Count; i++) Fierar(tinte[i], dupa, efecte, i);
                     if (m_PeSine) Fierar(at, dupa, efecte, 7);
+                    break;
+                case EfectVizual.Glaive:
+                    Glaive(at, tinte, dupa, efecte);
+                    break;
+                case EfectVizual.Gheare:
+                    for (int i = 0; i < tinte.Count; i++) Gheare(tinte[i], dupa, efecte, i);
+                    break;
+                case EfectVizual.Raget:
+                    Val(at, tinte, dupa, efecte);
+                    break;
+                case EfectVizual.Semn:
+                    for (int i = 0; i < tinte.Count; i++) Semn(tinte[i], dupa, efecte);
                     break;
             }
             // a blow stopped by a shield of light: the shield in front of the one struck, breaking into shards
@@ -274,6 +287,172 @@ namespace FangsHonor.Lupta
         }
 
         // ---------------------------------------------------------------- Bram's Mâna de fierar
+
+        // ---------------------------------------------------------------- Kaia and Ember
+
+        /// <summary>How long the glaive takes from one foe to the next (the ones struck answer one after the other).</summary>
+        public const float k_PasGlaive = 0.24f;
+        /// <summary>How long the roar's wave takes from one foe to the next.</summary>
+        public const float k_PasRaget = 0.12f;
+        /// <summary>The glaive's way back to her hand, after the last foe.</summary>
+        public const float k_IntoarcereGlaive = 0.34f;
+
+        /// <summary>
+        /// The glaive (asked by the author): it leaves her hand spinning, strikes each foe in turn, leaping visibly from one
+        /// to the next on a low arc, then flies back into her hand. The Act 1 drawing, spinning; no other trail.
+        /// </summary>
+        void Glaive(Lovitura.Loc at, IList<Lovitura.Loc> tinte, float dupa, float efecte)
+        {
+            if (m_Ef.glaive == null || tinte.Count == 0) return;
+            var mana = Palma(at);
+            float plecare = -0.2f, sfarsit = (tinte.Count - 1) * k_PasGlaive + k_IntoarcereGlaive;
+            float d = at.inaltime * 0.3f;   // a little bigger than in her hand, so it is seen flying
+            for (int urma = 2; urma >= 0; urma--)   // two faint copies behind it: the speed
+            {
+                float t = dupa - urma * 0.025f;
+                if (t < plecare || t > sfarsit) continue;
+                Vector2 de, la;
+                float u;
+                if (t < 0f) { de = mana; la = Piept(tinte[0]); u = (t - plecare) / -plecare; }
+                else
+                {
+                    int i = Mathf.FloorToInt(t / k_PasGlaive);
+                    if (i < tinte.Count - 1) { de = Piept(tinte[i]); la = Piept(tinte[i + 1]); u = (t - i * k_PasGlaive) / k_PasGlaive; }
+                    else { de = Piept(tinte[tinte.Count - 1]); la = mana; u = Mathf.Clamp01((t - (tinte.Count - 1) * k_PasGlaive) / k_IntoarcereGlaive); }
+                }
+                var p = Vector2.Lerp(de, la, u) + new Vector2(0f, Mathf.Sin(u * Mathf.PI) * at.inaltime * 0.1f);   // a low arc
+                var sr = IaNormal(m_Ef.glaive, k_Fata);
+                Inalt(sr, p, d * m_Ef.glaive.bounds.size.y / m_Ef.glaive.bounds.size.x, -t * 1080f * m_Sens,
+                      new Color(1f, 1f, 1f, efecte * (urma == 0 ? 1f : urma == 1 ? 0.35f : 0.15f)));
+            }
+        }
+
+        /// <summary>Ember's claws: three short bright slashes raking down across the foe, as the paw lands.</summary>
+        void Gheare(Lovitura.Loc lt, float dupa, float efecte, int k)
+        {
+            if (dupa < -0.02f) return;
+            var r = k < m_Rez.Count ? m_Rez[k] : default;
+            if (r.ratat) return;
+            var c = Piept(lt);
+            float h = lt.inaltime;
+            var dir = new Vector2(m_Sens * 0.55f, -0.85f).normalized;   // from up on Ember's side down across him
+            var per = new Vector2(-dir.y, dir.x);
+            for (int j = 0; j < 3; j++)
+            {
+                float t = dupa - j * 0.03f;
+                if (t < 0f) continue;
+                float creste = Mathf.Clamp01(t / 0.08f);
+                float a = Mathf.Clamp01(1f - (t - 0.12f) / 0.35f) * efecte;
+                var mij = c + per * ((j - 1) * h * 0.08f) + dir * (h * 0.02f * (j - 1));
+                var de = mij - dir * h * 0.22f;
+                var la = Vector2.Lerp(de, mij + dir * h * 0.22f, creste);
+                Fir(Ia(Zgarietura, k_Peste), de, la, h * 0.05f, new Color(1f, 0.82f + 0.15f * (1f - creste), 0.75f, a));   // over the blood
+            }
+            float fl = Mathf.Clamp01(1f - dupa / 0.15f) * efecte;
+            if (fl > 0f) Rotund(Ia(EfecteLumina.Halou, k_Peste), c, h * 0.4f, new Color(1f, 0.75f, 0.55f, 0.5f * fl));
+        }
+
+        /// <summary>
+        /// Ember's roar: a wave from his open mouth runs over the foes, reaching each as he starts (their start is the
+        /// strike's, <see cref="k_PasRaget"/> apart): three bent fronts of shaken, dusty air, and motes blown along.
+        /// </summary>
+        void Val(Lovitura.Loc at, IList<Lovitura.Loc> tinte, float dupa, float efecte)
+        {
+            if (tinte.Count == 0) return;
+            var gura = Palma(at);
+            // where the front is at a moment: from the mouth to the first foe as the strike lands, then on from one to the
+            // next, and past the last at the same speed
+            float Front(float t)
+            {
+                float x0 = gura.x, x1 = Piept(tinte[0]).x;
+                if (t < 0f) return Mathf.Lerp(x0, x1, Mathf.Clamp01((t + 0.15f) / 0.15f));
+                int i = Mathf.FloorToInt(t / k_PasRaget);
+                if (i < tinte.Count - 1) return Mathf.Lerp(Piept(tinte[i]).x, Piept(tinte[i + 1]).x, (t - i * k_PasRaget) / k_PasRaget);
+                float ultim = Piept(tinte[tinte.Count - 1]).x, prev = tinte.Count > 1 ? Piept(tinte[tinte.Count - 2]).x : x0;
+                float v = tinte.Count > 1 ? (ultim - prev) / k_PasRaget : (x1 - x0) / 0.15f;
+                return ultim + v * (t - (tinte.Count - 1) * k_PasRaget);
+            }
+            float h = at.inaltime;
+            for (int k = 0; k < 3; k++)
+            {
+                float t = dupa - k * 0.07f;
+                if (t < -0.15f) continue;
+                float a = Mathf.Clamp01((t + 0.15f) / 0.06f) * Mathf.Clamp01(1f - (t - (tinte.Count - 1) * k_PasRaget) / 0.45f) * efecte * (1f - k * 0.25f);
+                if (a <= 0f) continue;
+                float x = Front(t);
+                float dist = Mathf.Abs(x - gura.x);
+                float inalt = h * Mathf.Lerp(0.35f, 1.1f, Mathf.Clamp01(dist / (h * 1.5f)));   // it widens as it goes
+                var p = new Vector2(x, gura.y - h * 0.05f);
+                var sr = Ia(EfecteLumina.Halou, k_Fata);
+                var sb = EfecteLumina.Halou.bounds;
+                sr.transform.position = p;
+                sr.transform.localScale = new Vector3(h * 0.1f / sb.size.x, inalt / sb.size.y, 1f);
+                sr.color = new Color(1f, 0.86f, 0.62f, 0.6f * a);
+                var sl = Ia(EfecteLumina.Halou, k_Spate);   // a wide faint band behind it: the air pushed along
+                sl.transform.position = p - new Vector2(m_Sens * h * 0.1f, 0f);
+                sl.transform.localScale = new Vector3(h * 0.3f / sb.size.x, inalt * 1.1f / sb.size.y, 1f);
+                sl.color = new Color(0.95f, 0.8f, 0.55f, 0.25f * a);
+            }
+            // dust motes blown along by the front
+            for (int j = 0; j < 14; j++)
+            {
+                float z1 = Zar(j), z2 = Zar(j + 14), z3 = Zar(j + 28);
+                float t = dupa - z3 * 0.15f;
+                if (t < -0.1f) continue;
+                float x = Front(t) - m_Sens * h * 0.15f * z1;
+                float a = Mathf.Clamp01((t + 0.1f) / 0.1f) * Mathf.Clamp01(1f - (t - (tinte.Count - 1) * k_PasRaget) / 0.4f) * efecte;
+                var p = new Vector2(x, gura.y + (z2 - 0.5f) * h * 0.8f);
+                Rotund(Ia(EfecteLumina.Scanteie, k_Fata), p, h * Mathf.Lerp(0.015f, 0.035f, z1), new Color(1f, 0.85f, 0.6f, 0.6f * a));
+            }
+        }
+
+        /// <summary>The hunter's sign (asked by the author): the crosshair comes down onto the foe, big at first, and stays on
+        /// him, red, breathing a little, with a dark edge to stand out and a red glow.</summary>
+        void Semn(Lovitura.Loc lt, float dupa, float efecte)
+        {
+            if (m_Ef.semn == null || dupa < 0f) return;
+            float u = Mathf.Clamp01(dupa / 0.25f);
+            float m = Mathf.Lerp(1.8f, 1f, 1f - (1f - u) * (1f - u)) * (1f + 0.04f * Mathf.Sin(dupa * 9f));
+            float d = lt.inaltime * 0.42f * m;
+            var c = Piept(lt);
+            float a = Mathf.Clamp01(dupa / 0.12f) * efecte;
+            float rot = (1f - u) * 40f * m_Sens;
+            Rotund(Ia(EfecteLumina.Halou, k_Fata), c, d * 1.4f, new Color(1f, 0.2f, 0.1f, 0.3f * a));
+            Inalt(IaNormal(m_Ef.semn, k_Fata), c, d * 1.08f, rot, new Color(0.12f, 0.02f, 0.02f, 0.7f * a));   // the dark edge
+            Inalt(IaNormal(m_Ef.semn, k_Fata), c, d, rot, new Color(0.95f, 0.18f, 0.1f, a));
+        }
+
+        /// <summary>A pooled renderer drawing an ordinary picture (not light): the glaive, the sign.</summary>
+        SpriteRenderer IaNormal(Sprite s, int ordine)
+        {
+            var sr = Ia(s, ordine);
+            if (m_Ef.neluminat != null) sr.sharedMaterial = m_Ef.neluminat;
+            return sr;
+        }
+
+        static Sprite s_Zgarietura;
+        /// <summary>A claw's slash (128×16), drawn in code, white: a thin bright core, tapering at both ends.</summary>
+        static Sprite Zgarietura
+        {
+            get
+            {
+                if (s_Zgarietura != null) return s_Zgarietura;
+                const int w = 128, h = 16;
+                var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { name = "Zgarietura", wrapMode = TextureWrapMode.Clamp };
+                var px = new Color32[w * h];
+                for (int y = 0; y < h; y++)
+                    for (int x = 0; x < w; x++)
+                    {
+                        float fx = (x + 0.5f) / w, fy = Mathf.Abs((y + 0.5f) / h * 2f - 1f);
+                        float lat = Mathf.Sin(fx * Mathf.PI);                       // thin at both ends
+                        float a = Mathf.Clamp01(1f - fy / Mathf.Max(0.05f, lat)) * Mathf.Pow(lat, 0.6f);
+                        px[y * w + x] = new Color32(255, 255, 255, (byte)(255 * a * a));
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return s_Zgarietura = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
 
         /// <summary>When the hammer falls on the armour: three quick blows, as on the anvil.</summary>
         static readonly float[] k_Batai = { 0f, 0.24f, 0.46f };

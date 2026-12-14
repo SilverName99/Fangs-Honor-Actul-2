@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: KaiaEmber
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: 4db40e7ea414bf34f8efa5d625965837, type: 3}
+    sprite: {fileID: 21300000, guid: 63c1aabd175d3ae44a7dede253811c3e, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
     parte: 0
-    piept: {x: 0.49658242, y: 0.32803124}
+    piept: {x: 0.49658242, y: 0.33090904}
   lovit:
     sprite: {fileID: 21300000, guid: c94025881f7c0f8418edcded2e41c002, type: 3}
     taiatJos: 0
@@ -27,15 +27,15 @@ MonoBehaviour:
     taiatStanga: 0
     taiatDreapta: 0
     parte: 0
-    piept: {x: 0.56209034, y: 0.3498562}
+    piept: {x: 0.56209034, y: 0.3413576}
   ferit:
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 3b5fd11973a095247a9ed68d7f4af46d, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
-    piept: {x: 0, y: 0}
+    parte: 1.2
+    piept: {x: 0.42983818, y: 0.32169285}
   stat:
     sprite: {fileID: 21300000, guid: 6f398f4e3c40ce3409f285810a9be37c, type: 3}
     taiatJos: 0
@@ -45,14 +45,14 @@ MonoBehaviour:
     parte: 1
     piept: {x: 0.49306676, y: 0.33390537}
   cazut:
-    sprite: {fileID: 21300000, guid: 3b640b0eef8bbbe4282b66d069df83ab, type: 3}
+    sprite: {fileID: 21300000, guid: bee808b8fae89c943a0f5e6a1add43c0, type: 3}
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0.73
-    piept: {x: 0.48189682, y: 0.34875396}
-  cazutProvizoriu: 1
-  parte: 1
+    parte: 0.58
+    piept: {x: 0.55896795, y: 0.30550247}
+  cazutProvizoriu: 0
+  parte: 0.98
   inaltimeMaxima: 0.8
   latimeMaxima: 0.62

@@ -87,6 +87,8 @@ MonoBehaviour:
   stareOrbit: {fileID: 21300000, guid: f5dee47ef640f2544b0052a03acc7544, type: 3}
   stareScutLumina: {fileID: 21300000, guid: a24326ea9990d4440bdf9d8dbcbb2291, type: 3}
   stareZid: {fileID: 21300000, guid: 4f4f6b0503320824599913b7726ee0b5, type: 3}
+  stareIngrozit: {fileID: 21300000, guid: f2ffda3a1c4652a409561535fb38a93c, type: 3}
+  stareVanat: {fileID: 21300000, guid: 56ed37e98d012594bb91a712e5808ab0, type: 3}
   barutaGoala: {fileID: 21300000, guid: 96209de92d6742a498441368ecafd2d9, type: 3}
   barutaRama: {fileID: 21300000, guid: 98b0c1a492b3a3e42a5b1937c2c53dfb, type: 3}
   barutaViata: {fileID: 21300000, guid: 86907b283b328704a9bedec08e3ae564, type: 3}

@@ -59,10 +59,21 @@ active=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset
 
 # Ceilalți luptători (13 decembrie 2026): DE HOTĂRÂT de autor. Cifrele (propuse de Claude, după cum arată fiecare) și o
 # singură abilitate, o lovitură de bază, ca să se poată încerca în luptă; imaginea ei e poza de atac din Actul 1. Se poate
-# folosi din orice loc. (Roderick, Elian și Bram au acum abilitățile lor, mai jos.) Arma din panou e deocamdată iconița loviturii, la cei fără imaginea armei.
+# folosi din orice loc. (Roderick, Elian, Bram și Kaia pe Ember au acum abilitățile lor, mai jos.) Arma din panou e deocamdată iconița loviturii, la cei fără imaginea armei.
 # Cifrele, în ordine: viața, armura, viteza, precizia, eschiva, daune min, daune max, critic.
 abilitate=Assets/Date/Abilitati/Kaia_Lovitura.asset|Glaiva|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Kaia_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă glaiva spre un inamic, oriunde ar fi; glaiva se întoarce la ea.||1|0
-abilitate=Assets/Date/Abilitati/KaiaEmber_Lovitura.asset|Atacul lui Ember|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/KaiaEmber_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Ember se aruncă asupra unui inamic din față sau de la mijloc.||1|0
+# Kaia călare pe Ember: cele 4 abilități alese de autor (14 decembrie 2026), cu imaginile lui din ChatGPT (în Surse/Kaia/).
+# Cifrele, propuse de Claude, sunt de hotărât: Glaive-ul face 0,8 din dauna ei la primul inamic, apoi ricoșează în încă
+# doi, cel mai apropiat de fiecare dată, cu 25% mai puțin la fiecare (100%, 75%, 50%); Saltul face dauna întreagă și
+# sângerare 2 pe tură, 3 ture, apoi Kaia și Ember sar pe primul loc al liniei lor (lafata=1); Răgetul îi îngrozește pe
+# toți inamicii două runde (15 precizie și 15% daune mai puțin), Semnul îl face pe unul vânat două runde (oricine îl
+# lovește are 15 precizie și 15% daune în plus). Răgetul și Semnul nu ratează (sigur=1). Glaive-ul vine de departe, deci
+# nu primește ripostă; Saltul e de aproape. palme=: mâna din care pleacă glaive-ul, gura din care pleacă răgetul, degetul
+# care arată (în imaginea fiecăreia). Mărimile (al 20-lea câmp): după capul tigrului și al Kaiei, față de desenul de pe câmp.
+abilitate=Assets/Date/Abilitati/KaiaEmber_Glaive.asset|Glaive-ul|Assets/Art/Interfata/Abilitati/KaiaEmber_Glaive.png|Assets/Art/Lovituri/KaiaEmber_Glaive.png|011/011|111/111|inamic|0|0.8|0|0|Niciunul|0|0|0|Kaia aruncă glaive-ul: lovește un inamic, oriunde, apoi ricoșează în cel mai apropiat și în încă unul, fiecare lovit o singură dată, cu daune tot mai mici. De la mijloc sau din spate.||1|0|0.99||ricoseu=2,0.25 vizual=Glaive palme=0.70,0.17
+abilitate=Assets/Date/Abilitati/KaiaEmber_Saltul.asset|Saltul lui Ember|Assets/Art/Interfata/Abilitati/KaiaEmber_Saltul.png|Assets/Art/Lovituri/KaiaEmber_Saltul.png|111/111|110/110|inamic|0|1|0|0|Sangerare|3|2|0|Ember sare asupra unui inamic din față sau de la mijloc și îl sfâșie: daune și sângerare. După salt ajung pe primul loc al liniei lor, iar cel de acolo trece în locul lor. De oriunde.||1|0|1.0|0|lafata=1 vizual=Gheare
+abilitate=Assets/Date/Abilitati/KaiaEmber_Raget.asset|Răgetul lui Ember|Assets/Art/Interfata/Abilitati/KaiaEmber_Raget.png|Assets/Art/Lovituri/KaiaEmber_Raget.png|110/110|111/111|inamic|1|0|0|0|Ingrozit|2|15|0|Ember răcnește: toți inamicii se sperie și lovesc mai prost și puțin mai slab, două runde. Din față sau de la mijloc.||1|0|1.15|1|sigur=1 vizual=Raget palme=0.88,0.55
+abilitate=Assets/Date/Abilitati/KaiaEmber_Semnul.asset|Semnul vânătoarei|Assets/Art/Interfata/Abilitati/KaiaEmber_Semnul.png|Assets/Art/Lovituri/KaiaEmber_Semnul.png|011/011|111/111|inamic|0|0|0|0|Vanat|2|15|0|Kaia arată spre un inamic și îl însemnează: două runde, toți aliații îl lovesc mai sigur și mai tare. Nu din față.||1|0|1.01|1|sigur=1 vizual=Semn palme=0.79,0.20
 abilitate=Assets/Date/Abilitati/Finn_Lovitura.asset|Cuțitul|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Finn_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Înjunghie repede un inamic din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Mistret_Lovitura.asset|Colții|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Mistret_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Se năpustește cu colții asupra unuia din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Orc_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul pe unul din față sau de la mijloc.||1|0
@@ -126,9 +137,9 @@ abilitati=Assets/Date/Luptatori/Kaia.asset|Assets/Date/Abilitati/Kaia_Lovitura.a
 stiute=Assets/Date/Luptatori/Kaia.asset|Assets/Date/Abilitati/Kaia_Lovitura.asset
 active=Assets/Date/Luptatori/Kaia.asset|Assets/Date/Abilitati/Kaia_Lovitura.asset
 luptator=Assets/Date/Luptatori/KaiaEmber.asset|Kaia și Ember|Assets/Art/Interfata/Fete/Kaia.png|Assets/Art/Interfata/Fete/Kaia_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|40|4|7|88|10|6|11|7|Assets/Art/Lovituri/KaiaEmber.asset|Kaia călare pe Ember.|Assets/Art/Personaje/KaiaEmber/KaiaEmber.prefab|Kaia
-abilitati=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Lovitura.asset
-stiute=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Lovitura.asset
-active=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Lovitura.asset
+abilitati=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Glaive.asset,Assets/Date/Abilitati/KaiaEmber_Saltul.asset,Assets/Date/Abilitati/KaiaEmber_Raget.asset,Assets/Date/Abilitati/KaiaEmber_Semnul.asset
+stiute=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Glaive.asset,Assets/Date/Abilitati/KaiaEmber_Saltul.asset,Assets/Date/Abilitati/KaiaEmber_Raget.asset,Assets/Date/Abilitati/KaiaEmber_Semnul.asset
+active=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Glaive.asset,Assets/Date/Abilitati/KaiaEmber_Saltul.asset,Assets/Date/Abilitati/KaiaEmber_Raget.asset,Assets/Date/Abilitati/KaiaEmber_Semnul.asset
 luptator=Assets/Date/Luptatori/Finn.asset|Finn|Assets/Art/Interfata/Fete/Finn.png|Assets/Art/Interfata/Fete/Finn_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|24|0|8|90|18|3|7|12|Assets/Art/Lovituri/Finn.asset|Finn, hoțul, cu cuțitul.|Assets/Art/Personaje/Finn/Finn.prefab
 abilitati=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
 stiute=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset

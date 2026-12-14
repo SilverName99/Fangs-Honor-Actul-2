@@ -65,6 +65,35 @@ def main():
     a = a[:, :, :3] * (a[:, :, 3:4] / 255.0)
     salveaza(taie_lumina(a), 'Scut.png', inaltime=900)
 
+    # Kaia's glaive in flight (asked by the author: the Act 1 drawing, Surse/Kaia/kaia_glaive.png): an image with
+    # transparency, not light; cut to what shows
+    g = np.array(Image.open(os.path.join(ROOT, 'Surse', 'Kaia', 'kaia_glaive.png')).convert('RGBA')).astype(np.float32)
+    ys, xs = np.nonzero(g[:, :, 3] > 8)
+    salveaza(g[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 'Glaive.png', latime=320)
+
+    # the hunter's sign (Semnul vânătoarei): the crosshair from the author's icon (Surse/Kaia/
+    # kaia_ember_iconita_semnul_vanatoarei.png), only the ring and its cross (not the speed lines by the finger); its
+    # ink becomes white with that opacity, so the game tints it
+    ic = np.array(Image.open(os.path.join(ROOT, 'Surse', 'Kaia', 'kaia_ember_iconita_semnul_vanatoarei.png')).convert('RGB')).astype(np.float32)
+    h0, w0 = ic.shape[:2]
+    cx, cy = 965 * w0 / 1254, 600 * h0 / 1254
+    yy, xx = np.mgrid[0:h0, 0:w0]
+    k = w0 / 1254
+    masca = (np.hypot(xx - cx, yy - cy) < 208 * k) | ((np.abs(xx - cx) < 28 * k) & (np.abs(yy - cy) < 275 * k)) \
+            | ((np.abs(yy - cy) < 22 * k) & (xx - cx > -212 * k) & (xx - cx < 212 * k))   # the ticks, not the burnt edge nor the speed lines
+    luma = ic @ np.array([0.299, 0.587, 0.114], np.float32)
+    alfa = np.clip((150.0 - luma) / 90.0, 0, 1) * masca
+    # only the crosshair: its biggest piece and the ones at least 3% of it (not the ends of the speed lines)
+    import cv2
+    n, lab, st, _ = cv2.connectedComponentsWithStats((alfa > 0.1).astype(np.uint8), 8)
+    if n > 1:
+        mare = st[1:, cv2.CC_STAT_AREA].max()
+        tine = [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] >= 0.03 * mare]
+        alfa = alfa * np.isin(lab, tine)
+    semn = np.dstack([np.full_like(luma, 255), np.full_like(luma, 255), np.full_like(luma, 255), alfa * 255])
+    ys, xs = np.nonzero(alfa > 0.05)
+    salveaza(semn[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 'Semn.png', latime=256)
+
     # the blinding flash
     salveaza(taie_lumina(lumina('fulger.png')), 'Fulger.png', latime=1024)
 

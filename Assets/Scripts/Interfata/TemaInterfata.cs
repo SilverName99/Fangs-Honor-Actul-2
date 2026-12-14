@@ -135,6 +135,10 @@ namespace FangsHonor.Interfata
         public Sprite stareScutLumina;
         [Tooltip("Zidul lui Bram: loviturile spre cei din spatele lui, de pe linia lui, le primește el.")]
         public Sprite stareZid;
+        [Tooltip("Îngrozit de Răgetul lui Ember: lovește mai prost și puțin mai slab.")]
+        public Sprite stareIngrozit;
+        [Tooltip("Vânat (Semnul vânătoarei al Kaiei): toți îl lovesc mai sigur și mai tare.")]
+        public Sprite stareVanat;
 
         [Header("Bara de viață și armură de deasupra luptătorilor (a autorului, 14 decembrie 2026)")]
         [Tooltip("Bara goală: rama de bronz cu interiorul întunecat (spatele barei).")]

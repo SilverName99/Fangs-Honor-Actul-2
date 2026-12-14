@@ -132,6 +132,9 @@ stareAtac=Assets/Art/Interfata/Abilitati/Roderick_Strigat.png
 stareOrbit=Assets/Art/Efecte/Lumina/Orbit.png
 stareScutLumina=Assets/Art/Interfata/Abilitati/Elian_ScutulDeLumina.png
 stareZid=Assets/Art/Interfata/Abilitati/Bram_Zidul.png
+# stările Kaiei pe Ember: îngrozit (Răgetul), vânat (Semnul vânătoarei), cu iconițele abilităților făcute de autor
+stareIngrozit=Assets/Art/Interfata/Abilitati/KaiaEmber_Raget.png
+stareVanat=Assets/Art/Interfata/Abilitati/KaiaEmber_Semnul.png
 
 # Bara de viață și armură de deasupra luptătorilor (autorul, 14 decembrie 2026; Actul 2/Personaje/Weathered Bronze Health
 # Bar.png și Empty Ornate Bronze Bar Frame.png, copiate în Surse/Interfata/bara_plina.png și bara_goala.png), tăiată în

@@ -56,6 +56,25 @@ namespace FangsHonor.Lupta
                 return pe;
             }
             var r = new List<InLupta> { t };
+            if (a.ricoseuri > 0)   // the glaive (Kaia): it bounces on, each time to the nearest foe not struck yet, anywhere
+            {
+                var cel = t;
+                for (int k = 0; k < a.ricoseuri; k++)
+                {
+                    InLupta urm = null;
+                    float best = float.MaxValue;
+                    foreach (var l in t.aliat ? s.aliatiPusi : s.inamiciPusi)
+                    {
+                        if (!l.Viu || l.loc < 0 || r.Contains(l) || !l.gameObject.activeInHierarchy) continue;
+                        float d = (l.transform.position - cel.transform.position).sqrMagnitude;
+                        if (d < best) { best = d; urm = l; }
+                    }
+                    if (urm == null) break;
+                    r.Add(urm);
+                    cel = urm;
+                }
+                return r;
+            }
             if (a.strapunge)
             {
                 var spate = CelDinSpate(t, s);

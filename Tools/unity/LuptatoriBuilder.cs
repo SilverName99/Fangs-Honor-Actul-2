@@ -10,14 +10,17 @@
 //       weapon trail: 0 = none; "i <tip x> <tip y> <guard x>" = a thrust, "t ..." = a cut; the blade's tip and guard in the
 //       strike image (from the left and from the top, 0..1)
 //       places as the 2x3 grid, front to back: "<high line>/<low line>", e.g. 110/110 = front and middle, both lines
-//       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare, Aparat, Riposta, Atac, Orbit, ScutLumina, Zid
+//       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare, Aparat, Riposta, Atac, Orbit, ScutLumina, Zid,
+//       Ingrozit, Vanat
 //       target: inamic, aliat, sine, langa (a comrade next to him); "inamic strapunge" also strikes the one behind the target,
 //       "inamic linie" all on the target's line, "aliat ridica" can also be aimed at a fallen comrade and raises him
 //       [|<image height>[|<from afar: 1, or 0 for close by; missing = from afar if it reaches the back places>
 //       [|<words: vindeca=<min>-<max> (health back), mortivii=<times> (against the undead), vizual=<EfectVizual>,
 //       palme=<x>,<y>;<x>,<y> (where the light leaves his palms in the strike image, 0..1), armura=<min>-<max> (armour
 //       beaten straight again), arc=<degrees> (how much of a circle a cut's arc sweeps), inainte=<steps> (after it he
-//       steps forward on his line, swapping places with the one in front)>]]]
+//       steps forward on his line, swapping places with the one in front), lafata=1 (after it he leaps to the front of
+//       his line, the one there taking his place), ricoseu=<more foes>,<damage less at each bounce> (it bounces on to
+//       the nearest foe not struck yet), sigur=1 (it does not miss)>]]]
 //       target "langa sine": him or a comrade next to him; trail "u ..." like "t ...", but the arc rises from below.
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
 //            <precision>|<dodge>|<damage min>|<damage max>|<critical>|<strike images asset>|<description>
@@ -101,6 +104,10 @@ public static class LuptatoriBuilder
             a.armuraMin = a.armuraMax = 0;
             a.arc = 170f;
             a.inainte = 0;
+            a.laFata = false;
+            a.ricoseuri = 0;
+            a.scadeRicoseu = 0f;
+            a.sigur = false;
             a.contraMortiVii = 1f;
             a.vizual = EfectVizual.Niciunul;
             a.palme = new Vector2[0];
@@ -122,6 +129,14 @@ public static class LuptatoriBuilder
                     }
                     else if (kv[0] == "arc") a.arc = float.Parse(kv[1], CI);   // how much of a circle the cut's arc sweeps
                     else if (kv[0] == "inainte") a.inainte = int.Parse(kv[1], CI);   // steps forward after it (Străpungerea)
+                    else if (kv[0] == "lafata") a.laFata = kv[1] == "1";              // leaps to the front of his line after it (Saltul)
+                    else if (kv[0] == "ricoseu")   // ricoseu=<more foes>,<damage less at each bounce> (the glaive)
+                    {
+                        var rr = kv[1].Split(',');
+                        a.ricoseuri = int.Parse(rr[0], CI);
+                        a.scadeRicoseu = rr.Length > 1 ? float.Parse(rr[1], CI) : 0f;
+                    }
+                    else if (kv[0] == "sigur") a.sigur = kv[1] == "1";   // it does not miss (a roar, a sign)
                     else if (kv[0] == "mortivii") a.contraMortiVii = float.Parse(kv[1], CI);
                     else if (kv[0] == "vizual") a.vizual = (EfectVizual)Enum.Parse(typeof(EfectVizual), kv[1]);
                     else if (kv[0] == "palme")   // palme=x,y;x,y: where the light leaves his palms in the strike image

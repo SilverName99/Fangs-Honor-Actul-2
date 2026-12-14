@@ -330,7 +330,8 @@ namespace FangsHonor.Lupta
                 tinte = alt;
             }
             var rez = new List<Rezultat>();
-            foreach (var t in tinte) rez.Add(Arunca(cine, a, t));
+            for (int i = 0; i < tinte.Count; i++)   // a bouncing glaive does less at each bounce
+                rez.Add(Arunca(cine, a, tinte[i], a.ricoseuri > 0 ? Mathf.Max(0.2f, 1f - i * a.scadeRicoseu) : 1f));
 
             // Riposta: one struck from close by while he has it, and still standing after the blow, gives his basic blow
             // back (his first ability that strikes), in the same strike (asked by the author); an answer is not answered
@@ -432,6 +433,14 @@ namespace FangsHonor.Lupta
                 if (!r.tinta.Viu && r.tinta.gameObject.activeSelf && !(r.tinta.Semne != null && r.tinta.Semne.EsteCazut)) yield return Moare(r.tinta);
             if (rip != null && !cine.Viu && cine.gameObject.activeSelf && !(cine.Semne != null && cine.Semne.EsteCazut)) yield return Moare(cine);
 
+            // a leap to the front of his line after it (Saltul lui Ember, asked by the author): the one there takes his place
+            if (a.laFata && cine.Viu && !raspuns && AsezareLupta.Loc(cine.loc).coloana > 0)
+            {
+                int loc = AsezareLupta.Loc(cine.loc).linie;   // column 0 of his line
+                var cel = (cine.aliat ? asezare.aliatiPusi : asezare.inamiciPusi).Find(l => l != cine && l.loc == loc);
+                yield return Muta(cel != null ? new[] { (cine, loc), (cel, cine.loc) } : new[] { (cine, loc) });
+            }
+
             // a step forward after it (Străpungerea, asked by the author): he swaps places with the one in front of him
             if (a.inainte > 0 && cine.Viu && !raspuns)
                 for (int k = 0; k < a.inainte; k++)
@@ -456,17 +465,18 @@ namespace FangsHonor.Lupta
 
         /// <summary>What an ability of <paramref name="cine"/> does to <paramref name="t"/>: whether it misses or is stopped
         /// by a shield of light, how much damage and whether critical, how much health it gives back.</summary>
-        Rezultat Arunca(InLupta cine, Abilitate a, InLupta t)
+        Rezultat Arunca(InLupta cine, Abilitate a, InLupta t, float parte = 1f)
         {
             var r = new Rezultat { tinta = t };
-            if (a.PeInamici)   // a blow, or a power on the foes (Lumina orbitoare): it can miss
+            if (a.PeInamici)   // a blow, or a power on the foes (Lumina orbitoare): it can miss (a roar, a sign: not)
             {
-                int sansa = Mathf.Clamp(cine.Precizie + a.precizie - EfectVreme.Precizie(Vreme) - t.Eschiva, 5, 95);
-                r.ratat = UnityEngine.Random.Range(0, 100) >= sansa;
+                // the hunter's sign on him: everyone strikes him more surely
+                int sansa = Mathf.Clamp(cine.Precizie + a.precizie - EfectVreme.Precizie(Vreme) - t.Eschiva + t.Suma(Efect.Vanat), 5, 95);
+                r.ratat = !a.sigur && UnityEngine.Random.Range(0, 100) >= sansa;
                 r.oprit = !r.ratat && t.Are(Efect.ScutLumina);   // his shield of light stops it whole
                 if (!r.ratat && !r.oprit && a.Loveste)
                 {
-                    float d = UnityEngine.Random.Range(cine.DauneMin, cine.DauneMax + 1) * a.daune;
+                    float d = UnityEngine.Random.Range(cine.DauneMin, cine.DauneMax + 1) * a.daune * parte;
                     r.critic = UnityEngine.Random.Range(0, 100) < cine.Critic + a.critic;
                     if (r.critic) d *= 1.5f;
                     if (cine.lovitRundaAsta) d *= a.dacaLovit;

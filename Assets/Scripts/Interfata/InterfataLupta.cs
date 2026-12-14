@@ -1055,6 +1055,8 @@ namespace FangsHonor.Interfata
             Efect.Orbit => tema.stareOrbit,
             Efect.ScutLumina => tema.stareScutLumina,
             Efect.Zid => tema.stareZid,
+            Efect.Ingrozit => tema.stareIngrozit,
+            Efect.Vanat => tema.stareVanat,
             _ => null,
         };
 
@@ -1321,6 +1323,8 @@ namespace FangsHonor.Interfata
                 Efect.Orbit => ("Orbit", $"Lumina l-a orbit: își pierde tura următoare.\n<i>{runde}</i>"),
                 Efect.ScutLumina => ("Scut de lumină", "Oprește în întregime următoarea lovitură: fără daune și fără efect. Apoi se sparge.\n<i>Ține până oprește o lovitură.</i>"),
                 Efect.Zid => ("Zidul", $"Loviturile îndreptate spre cei din spatele lui, de pe linia lui, le primește el. Cât ține, are și armură în plus (vezi „În gardă”).\n<i>{runde}</i>"),
+                Efect.Ingrozit => ("Îngrozit", $"Răgetul lui Ember l-a speriat: are {s.tarie} precizie mai puțin și face cu {s.tarie}% mai puține daune.\n<i>{runde}</i>"),
+                Efect.Vanat => ("Vânat", $"Semnul vânătoarei e pe el: oricine îl lovește are {s.tarie} precizie în plus și face cu {s.tarie}% mai multe daune.\n<i>{runde}</i>"),
                 _ => (NumeStare(s.efect), runde),
             };
         }
@@ -1338,6 +1342,8 @@ namespace FangsHonor.Interfata
             Efect.Orbit => "Orbit",
             Efect.ScutLumina => "Scut de lumină",
             Efect.Zid => "Zid: apără linia",
+            Efect.Ingrozit => "Îngrozit",
+            Efect.Vanat => "Vânat",
             _ => "",
         };
 
@@ -1449,6 +1455,8 @@ namespace FangsHonor.Interfata
             else if (a.PeInamici && c != null)   // a power on the foes without damage (Lumina orbitoare): it can miss
                 s += $"\n<b>Precizie {c.Precizie + a.precizie}</b>";
             if (a.Vindeca) s += $"\n<b>Vindecă {a.vindecareMin}–{a.vindecareMax}</b>" + (a.ridica ? "  ·  ridică și un căzut" : "");
+            if (a.ricoseuri > 0)
+                s += $"\nRicoșează în încă {a.ricoseuri} {(a.ricoseuri == 1 ? "inamic" : "inamici")}, cel mai apropiat de fiecare dată; daunele scad cu {Mathf.RoundToInt(a.scadeRicoseu * 100f)}% la fiecare ricoșeu.";
             if (a.contraMortiVii > 1f) s += $"\nDe {(a.contraMortiVii == 2f ? "două ori" : a.contraMortiVii.ToString("0.#") + " ori")} mai tare în morții vii.";
             if (!poate) s += "\n<color=#e07050><i>Nu se poate folosi de unde stă acum.</i></color>";
             return s;

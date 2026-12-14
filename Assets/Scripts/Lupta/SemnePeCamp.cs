@@ -16,7 +16,7 @@ namespace FangsHonor.Lupta
     public class SemnePeCamp : MonoBehaviour
     {
         InLupta m_L;
-        SpriteRenderer m_Scut, m_ScutHalou, m_Orbit, m_OrbitHalou, m_ImgCazut, m_Raza, m_Zid;
+        SpriteRenderer m_Scut, m_ScutHalou, m_Orbit, m_OrbitHalou, m_ImgCazut, m_Raza, m_Zid, m_Vanat, m_VanatMargine, m_VanatHalou;
         readonly SpriteRenderer[] m_ZidScantei = new SpriteRenderer[4];
         AsezareLupta m_Asezare;
         readonly List<SpriteRenderer> m_Corp = new List<SpriteRenderer>();
@@ -166,6 +166,38 @@ namespace FangsHonor.Lupta
                     m_OrbitHalou.transform.position = p;
                     m_OrbitHalou.transform.localScale = new Vector3(kh, kh, 1f);
                     m_OrbitHalou.color = new Color(1f, 0.9f, 0.65f, 0.3f + 0.08f * Mathf.Sin(t * 5f));
+                }
+            }
+
+            // the hunter's sign (Kaia's Semnul vânătoarei, asked by the author): the red crosshair over his head, turning
+            // slowly, with a dark edge and a red glow; over the blinded sign if he has both
+            bool vanat = vazut && m_L.Viu && m_L.Are(Efect.Vanat) && ef.semn != null;
+            if (vanat && m_Vanat == null)
+            {
+                m_VanatHalou = Nou("Vanat: halou", EfecteLumina.Halou, ef.lumina, 72);
+                m_VanatMargine = Nou("Vanat: margine", ef.semn, ef.neluminat, 73);
+                m_Vanat = Nou("Vanat", ef.semn, ef.neluminat, 74);
+            }
+            if (m_Vanat != null)
+            {
+                m_Vanat.enabled = m_VanatMargine.enabled = m_VanatHalou.enabled = vanat;
+                if (vanat)
+                {
+                    float w = Mathf.Clamp(h * 0.2f, 0.75f, 1.3f);
+                    float sus = orbit ? Mathf.Clamp(h * 0.16f, 0.6f, 1.1f) * 1.6f : 0f;
+                    var p = new Vector3(b.center.x, b.max.y + w * 0.7f + sus + 0.06f * Mathf.Sin(t * 2.2f), 0f);
+                    float k = w / ef.semn.bounds.size.x * (1f + 0.04f * Mathf.Sin(t * 4f));
+                    var rot = Quaternion.Euler(0f, 0f, t * 25f);
+                    m_Vanat.transform.SetPositionAndRotation(p, rot);
+                    m_Vanat.transform.localScale = new Vector3(k, k, 1f);
+                    m_Vanat.color = new Color(0.95f, 0.18f, 0.1f, 1f);
+                    m_VanatMargine.transform.SetPositionAndRotation(p, rot);
+                    m_VanatMargine.transform.localScale = new Vector3(k * 1.1f, k * 1.1f, 1f);
+                    m_VanatMargine.color = new Color(0.1f, 0.02f, 0.02f, 0.75f);
+                    float kh = w * 2f / EfecteLumina.Halou.bounds.size.x;
+                    m_VanatHalou.transform.position = p;
+                    m_VanatHalou.transform.localScale = new Vector3(kh, kh, 1f);
+                    m_VanatHalou.color = new Color(1f, 0.25f, 0.12f, 0.28f + 0.07f * Mathf.Sin(t * 4f));
                 }
             }
 

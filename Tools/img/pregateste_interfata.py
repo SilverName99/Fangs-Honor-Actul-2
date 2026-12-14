@@ -138,6 +138,10 @@ GENERATE = [
     ('../../Bram/bram_iconita_despicatura.png', 'Abilitati/Bram_Despicatura.png'),
     ('../../Bram/bram_iconita_zidul.png', 'Abilitati/Bram_Zidul.png'),
     ('../../Bram/bram_iconita_mana_de_fierar.png', 'Abilitati/Bram_ManaDeFierar.png'),
+    ('../../Kaia/kaia_ember_iconita_glaive_ul.png', 'Abilitati/KaiaEmber_Glaive.png'),
+    ('../../Kaia/kaia_ember_iconita_saltul_lui_ember.png', 'Abilitati/KaiaEmber_Saltul.png'),
+    ('../../Kaia/kaia_ember_iconita_ragetul_lui_ember.png', 'Abilitati/KaiaEmber_Raget.png'),
+    ('../../Kaia/kaia_ember_iconita_semnul_vanatoarei.png', 'Abilitati/KaiaEmber_Semnul.png'),
     ('ab_ochiul_dragonului.png', 'Abilitati/OchiulDragonului.png'),
     # the bottom panel's decorations, gold engraved on its slate (asked by the author, 14 December 2026): the mages' tower
     # of Wall II, an Oath Pillar of Wall III, the Sol Library, a dragon's eye

@@ -83,7 +83,7 @@ python Tools/img/crop_alpha.py Surse/Kaia/kaia_ember_idle_gen.png Surse/Kaia/kai
 - `kaia_ember_lupta_idle.txt`: animația (1,8 s). Tigrul coboară 6 px din șolduri, spatele se rotește puțin în jurul lor, labele rămân pe loc, pieptul respiră, capul mârâie după corp, iar coada se leagănă, vârful mai mult. Kaia se mișcă odată cu el și își leagănă puțin trunchiul, capul și brațul cu glaiva.
 - `kaia_ember_stari.txt`: Animator-ul, cu o singură stare, „Stat”.
 
-**Mărimea:** PPU 180: ~9,7 unități lungime și ~7,2 înălțime. **Ales de Claude**: Ember are la greabăn cam 1,2 m, iar Kaia, cât Vale (~6,9 unități, adică 1,75 m), așa că tigrul iese mare. Capul Kaiei (în coif) iese cam cât pe jos. Stă pe un singur loc și se suprapune cu vecinii; **de hotărât** dacă ia două locuri, ca monștrii mari din DD.
+**Mărimea:** PPU 180: ~9,7 unități lungime și ~7,2 înălțime. **Ales de Claude**: Ember are la greabăn cam 1,2 m, iar Kaia, cât Vale (~6,9 unități, adică 1,75 m), așa că tigrul iese mare. Capul Kaiei (în coif) iese cam cât pe jos. Stă pe un singur loc și se suprapune cu vecinii; **decis de autor** (14 decembrie 2026): ocupă un singur loc.
 
 **Ce iese în Unity:** `Assets/Art/Personaje/KaiaEmber/`: `KaiaEmber.psb`, `KaiaEmber_Stat.anim`, `KaiaEmber.controller` și `KaiaEmber.prefab`.
 
@@ -102,4 +102,47 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/
 $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/KaiaEmber.psb\", \"$R/KaiaEmber.prefab\", \"$R/KaiaEmber.controller\"]"
 ```
 
-**În luptă (provizoriu):** fișa `KaiaEmber` din `Surse/luptatori.txt` (o singură abilitate, Atacul lui Ember; **de hotărât**). Imaginile de lovitură sunt `Kaia & Ember atac.png` și `Kaia & Ember livita.png` din Actul 1, iar fața e cea a Kaiei.
+**În luptă:** fișa `KaiaEmber` din `Surse/luptatori.txt`, cu cele 4 abilități de mai jos. Fața e cea a Kaiei. **Kaia călare pe Ember ocupă un singur loc** (decis de autor, 14 decembrie 2026).
+
+### Abilitățile, cu imaginile autorului (14 decembrie 2026)
+
+Autorul le-a făcut în ChatGPT; originalele stau în `Fangs&Honor Visual Novel/Actul 2/Personaje/Kaia` și n-au fost atinse. Aici sunt copiate cu nume după regulă:
+
+| Aici | Originalul |
+|---|---|
+| `kaia_ember_glaive_ul.png` | `Glaive-ul.png` (e chiar `Kaia & Ember atac.png` din Actul 1, ales de autor) |
+| `kaia_ember_saltul_lui_ember.png` | `Saltul lui Ember.png` |
+| `kaia_ember_ragetul_lui_ember.png` | `Răgetul lui Ember.png` |
+| `kaia_ember_semnul_vanatoarei.png` | `Semnul vânătoarei.png` |
+| `kaia_ember_lovit.png` | `Kaia & Ember livita.png` (tot cel din Actul 1) |
+| `kaia_ember_ferit.png` | `Ferit.png` |
+| `kaia_ember_cazut.png` | `Cazut.png` |
+| `kaia_ember_iconita_glaive_ul.png`, `…_saltul_lui_ember.png`, `…_ragetul_lui_ember.png`, `…_semnul_vanatoarei.png` | `Iconița Glaive-ul.png`, `Iconița Saltul lui Ember.png`, `Iconița Răgetul lui Ember.png`, `Iconița Semnul vânătoarei.png` |
+| `kaia_glaive.png` | `Actul 1/Personaje/Kaia & Ember/Glaive.png`: glaive-ul care zboară |
+
+**În joc:** `python Tools/img/curata_desen.py Surse/Kaia/kaia_ember_<nume>.png Assets/Art/Lovituri/KaiaEmber_<Nume>.png --margin 4 --denoise 5` (Glaive, Saltul, Raget, Semnul, Lovit, Ferit, Cazut). Iconițele se fac cu `pregateste_interfata.py ... iconite`, în `Assets/Art/Interfata/Abilitati/KaiaEmber_*.png`. Glaive-ul din zbor și semnul vânătoarei le face `Tools/img/efecte_lumina.py`, în `Assets/Art/Efecte/Lumina/`:
+- `Glaive.png` e desenul din Actul 1, tăiat la ce se vede;
+- `Semn.png` e ținta din iconița Semnului (cercul și crucea, fără liniile de viteză), cu cerneala albă, ca jocul s-o coloreze în roșu.
+
+**Mărimea**, față de desenul de pe câmp (`KaiaEmber_Stat.png`), după capul tigrului și al Kaiei. S-a potrivit automat (SIFT cu RANSAC), iar unde reperele nu s-au înțeles, cu ochiul, pe imagini puse alături:
+- Glaive-ul 0,99, Saltul 1,0, Semnul 1,01, Lovit 0,98;
+- Răgetul 1,15, cu glaive-ul ridicat deasupra;
+- Ferit 1,2;
+- Căzut 0,58 (culcat, cam cât e de lung în picioare).
+
+**Punctele** (`palme=`): mâna din care pleacă glaive-ul (0,70/0,17), gura din care pleacă răgetul (0,88/0,55), degetul care arată (0,79/0,20).
+
+**Abilitățile** (regulile, alese de autor; cifrele, propuse de Claude, **de hotărât**):
+- **Glaive-ul**: de la mijloc sau din spate, pe oricine. Lovește inamicul ales, apoi ricoșează în cel mai apropiat neatins și încă o dată, fiecare lovit o singură dată (`ricoseu=2,0.25`). Daunele scad de fiecare dată: 0,8, apoi 0,6, apoi 0,4 din daunele ei. Vine de departe, deci nu primește ripostă.
+  - Efectul: glaive-ul pleacă din mâna ei, se rotește, sare vizibil pe un arc mic de la un inamic la altul și se întoarce în mâna ei. Nu lasă altă urmă.
+  - Inamicii lovesc pe rând, la 0,24 s unul după altul. La mouse se luminează toți trei.
+- **Saltul lui Ember**: de oriunde, pe un inamic din față sau de la mijloc. Face daunele întregi și sângerare: 2 pe tură, 3 ture. După salt, Kaia și Ember ajung pe primul loc al liniei lor, iar cel de acolo trece în locul lor (`lafata=1`).
+  - Efectul: trei zgârieturi albe de gheare peste piept, desenate peste sânge, și sângele.
+- **Răgetul lui Ember**: din față sau de la mijloc, pe toți inamicii, două runde. Ei capătă starea **Îngrozit**: 15 precizie mai puțin și 15% daune mai puțin. Nu ratează (`sigur=1`).
+  - Efectul: un val de aer cald pornește din gura lui și trece peste inamici; fiecare tresare când îl atinge valul. „Îngrozit” apare o singură dată.
+  - Iconița stării e iconița Răgetului.
+- **Semnul vânătoarei**: nu din față, pe un inamic, oriunde, două runde. El capătă starea **Vânat**: oricine îl lovește are 15 precizie și 15% daune în plus. Nu ratează.
+  - Efectul: ținta roșie (din iconița autorului) coboară pe pieptul lui.
+  - Pe câmp, cât ține, ținta stă deasupra capului lui și se rotește încet, cu margine închisă și o strălucire roșie. Iconița stării e cea a Semnului.
+
+Când lovitura are 3 inamici sau mai mulți, scena îi strânge puțin, ca toți să încapă pe ecran.

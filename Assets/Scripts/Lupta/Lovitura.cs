@@ -248,7 +248,7 @@ namespace FangsHonor.Lupta
                 var n = m_Numere[i];
                 var ri = arata[i];
                 n.text = ri.doarArata ? "" : ri.ratat ? "Ratat" : ri.oprit ? "Oprit" : ri.vindecat > 0 ? $"+{ri.vindecat}" : a.RefaceArmura ? (ri.armura > 0 ? $"+{ri.armura}" : "Întreagă")
-                       : !loveste ? (a.efect == Efect.Orbit ? "Orbit" : "") : ri.dauna.ToString();
+                       : !loveste ? (a.toateDeodata && i > 0 ? "" : a.efect == Efect.Orbit ? "Orbit" : a.efect == Efect.Ingrozit ? "Îngrozit" : a.efect == Efect.Vanat ? "Vânat" : "") : ri.dauna.ToString();   // on all at once: the word once
                 n.color = ri.ratat ? new Color(0.92f, 0.9f, 0.84f) : ri.oprit ? new Color(1f, 0.86f, 0.45f) : ri.vindecat > 0 ? new Color(0.55f, 0.95f, 0.45f)
                         : a.RefaceArmura ? LuptaPeRunde.CuloareArmura
                         : !loveste ? new Color(1f, 0.96f, 0.78f) : ri.critic ? new Color(1f, 0.62f, 0.14f) : new Color(0.96f, 0.22f, 0.12f);
@@ -278,7 +278,10 @@ namespace FangsHonor.Lupta
                 if (imRip == null || imRip.sprite == null || imAtLovit == null || imAtLovit.sprite == null) iRip = -1;
             }
             const float tRip = 0.85f;                                // when he answers: the blow has been read by then
-            float durataTot = durata + (iRip >= 0 ? 0.95f : 0f);     // they stay in the middle a little longer
+            // the glaive and the roar reach the foes one after the other: each answers in turn, and the glaive flies back
+            float pasTinta = a.vizual == EfectVizual.Glaive ? LuminaInLovitura.k_PasGlaive : a.vizual == EfectVizual.Raget ? LuminaInLovitura.k_PasRaget : 0f;
+            float durataTot = durata + (iRip >= 0 ? 0.95f : 0f)      // they stay in the middle a little longer
+                            + Mathf.Max(0, arata.Count - 1) * pasTinta + (a.vizual == EfectVizual.Glaive ? LuminaInLovitura.k_IntoarcereGlaive : 0f);
             if (iRip >= 0)
             {
                 if (m_SangeAt == null)
@@ -322,7 +325,10 @@ namespace FangsHonor.Lupta
             var fTinte = new float[arata.Count];
             for (int i = 0; i < arata.Count; i++)
             {
-                float f = aparati ? locAtacator - 0.13f - i * 0.1f : locTinta + i * pasTinte;   // a guarded comrade: behind the user
+                // three foes or more (the glaive, the roar) come closer together, so the last stays on the screen
+                float start = arata.Count >= 3 ? locTinta - 0.03f : locTinta;
+                float pas = arata.Count >= 3 ? Mathf.Min(pasTinte, (0.82f - start) / (arata.Count - 1)) : pasTinte;
+                float f = aparati ? locAtacator - 0.13f - i * 0.1f : start + i * pas;   // a guarded comrade: behind the user
                 fTinte[i] = sens > 0f ? f : 1f - f;
                 m_Tinte[i].sortingOrder = k_Fond + 10 + (arata.Count - i);   // the one nearest the middle over the others
             }
@@ -418,20 +424,23 @@ namespace FangsHonor.Lupta
                         Urma(m_UrmaRip, rip.cu, lr, -sens, d2, efecte, Mathf.Abs(lAt.centru.x - lr.centru.x));
                         continue;
                     }
+                    // the glaive's foes and the roar's answer one after the other, as it reaches each (asked by the author)
+                    float dupaT = dupa - i * pasTinta;
                     bool atins = loveste && !r.ratat && !r.oprit && !r.doarArata;   // struck for real: he jolts, flashes red and bleeds
-                    float tremur = !atins && !(r.oprit && dupa > 0f) || dupa < 0f ? 0f : Mathf.Sin(dupa * 70f) * Mathf.Exp(-dupa * 9f) * (atins ? 0.12f : 0.05f);
-                    float inapoi = r.doarArata ? 0f : (r.ratat ? impingere * 1.5f : r.oprit ? impingere * 0.35f : impingere) * Mathf.Clamp01(dupa / 0.3f) * w;   // a miss: he leaps aside
-                    var rosu = !atins || dupa < 0f ? Color.white : Color.Lerp(new Color(1f, 0.5f, 0.45f), Color.white, Mathf.Clamp01(dupa / 0.35f));
+                    bool tresare = a.vizual == EfectVizual.Raget && !r.ratat && !r.doarArata;   // the roar's wave shakes him
+                    float tremur = !atins && !tresare && !(r.oprit && dupaT > 0f) || dupaT < 0f ? 0f : Mathf.Sin(dupaT * 70f) * Mathf.Exp(-dupaT * 9f) * (atins ? 0.12f : tresare ? 0.09f : 0.05f);
+                    float inapoi = r.doarArata ? 0f : (r.ratat ? impingere * 1.5f : r.oprit ? impingere * 0.35f : impingere) * Mathf.Clamp01(dupaT / 0.3f) * w;   // a miss: he leaps aside
+                    var rosu = !atins || dupaT < 0f ? Color.white : Color.Lerp(new Color(1f, 0.5f, 0.45f), Color.white, Mathf.Clamp01(dupaT / 0.35f));
                     var lt = Aseaza(m_Tinte[i], imTinte[i], r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), sens * (inapoi + tremur),
                                     new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil));
                     m_LocTinte.Add(lt);
 
                     // blood bursting from the upper body, towards the striker's side (not from burns or light)
                     var sa = m_Sange[i];
-                    sa.enabled = atins && a.vizual != EfectVizual.Raze && dupa > 0f && sa.sprite != null;
+                    sa.enabled = atins && a.vizual != EfectVizual.Raze && dupaT > 0f && sa.sprite != null;
                     if (sa.enabled)
                     {
-                        float s = Mathf.Lerp(0.55f, 1f, Mathf.Clamp01(dupa / 0.12f)) * (r.critic ? 1.25f : 1f);
+                        float s = Mathf.Lerp(0.55f, 1f, Mathf.Clamp01(dupaT / 0.12f)) * (r.critic ? 1.25f : 1f);
                         float k = lt.inaltime * 0.55f / sa.sprite.bounds.size.y * s;
                         sa.transform.position = new Vector3(lt.centru.x - sens * lt.latime * 0.12f, lt.sus - lt.inaltime * 0.38f, 0f);
                         sa.transform.localScale = new Vector3(sens > 0f ? k : -k, k, 1f);
@@ -441,15 +450,15 @@ namespace FangsHonor.Lupta
 
                     // the damage rising over his head, and "Crit!" over it
                     var n = m_Numere[i];
-                    n.gameObject.SetActive(dupa > 0f && n.text.Length > 0 && efecte1 > 0f);
-                    if (dupa > 0f) Numar(n, lt, dupa, efecte1);
+                    n.gameObject.SetActive(dupaT > 0f && n.text.Length > 0 && efecte1 > 0f);
+                    if (dupaT > 0f) Numar(n, lt, dupaT, efecte1);
                     var cr = m_Crit[i];
-                    cr.enabled = atins && r.critic && dupa > 0f && cr.sprite != null;
+                    cr.enabled = atins && r.critic && dupaT > 0f && cr.sprite != null;
                     if (cr.enabled)
                     {
-                        float pop = 1f + 0.6f * Mathf.Exp(-dupa * 10f);
+                        float pop = 1f + 0.6f * Mathf.Exp(-dupaT * 10f);
                         float k = lt.inaltime * 0.2f / cr.sprite.bounds.size.y * pop;
-                        cr.transform.position = new Vector3(lt.centru.x, lt.sus + lt.inaltime * (0.24f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupa))), 0f);
+                        cr.transform.position = new Vector3(lt.centru.x, lt.sus + lt.inaltime * (0.24f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupaT))), 0f);
                         cr.transform.localScale = new Vector3(k, k, 1f);
                         cr.transform.localRotation = Quaternion.Euler(0f, 0f, 6f);
                         cr.color = new Color(1f, 1f, 1f, efecte1);

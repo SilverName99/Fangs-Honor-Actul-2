@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: KaiaEmber_Glaive
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: Glaive-ul
+  descriere: "Kaia arunc\u0103 glaive-ul: love\u0219te un inamic, oriunde, apoi rico\u0219eaz\u0103 \xEEn cel mai apropiat \u0219i \xEEn \xEEnc\u0103 unul, fiecare lovit o singur\u0103 dat\u0103, cu daune tot mai mici. De la mijloc sau din spate."
+  iconita: {fileID: 21300000, guid: 59f47383dfa229343ac335c7b0121efa, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: 63c1aabd175d3ae44a7dede253811c3e, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0.99
+    piept: {x: 0, y: 0}
+  dinLocuri: 000001010101y
+  peLocuri: 010101010101y
+  peAliati: 0
+  peSine: 0
+  langa: 0
+  siPeSine: 0
+  toateDeodata: 0
+  strapunge: 0
+  deDeparte: 1
+  peLinie: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  armuraMin: 0
+  armuraMax: 0
+  contraMortiVii: 1
+  vizual: 7
+  palme:
+  - {x: 0.7, y: 0.17}
+  daune: 0.8
+  precizie: 0
+  critic: 0
+  efect: 0
+  efectRunde: 0
+  efectTarie: 0
+  dacaLovit: 1
+  urma: 0
+  varf: {x: 0.99, y: 0.36}
+  maner: 0.52
+  manerY: -1
+  arc: 170
+  inainte: 0
+  laFata: 0
+  ricoseuri: 2
+  scadeRicoseu: 0.25
+  sigur: 0
+  seInvata: 
+  deHotarat: 0

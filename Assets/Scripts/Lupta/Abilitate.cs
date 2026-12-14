@@ -40,6 +40,16 @@ namespace FangsHonor.Lupta
         /// him; with it he has <see cref="Abilitate.efectTarie"/> armour more (<see cref="Garda"/> on him, for as long).
         /// </summary>
         Zid,
+        /// <summary>
+        /// Ember's Răget: he hits worse, <see cref="Abilitate.efectTarie"/> precision less, and a little weaker, as many
+        /// percent of damage less, while it lasts.
+        /// </summary>
+        Ingrozit,
+        /// <summary>
+        /// Kaia's Semnul vânătoarei: whoever strikes him has <see cref="Abilitate.efectTarie"/> precision more against him,
+        /// and he takes as many percent more damage, while it lasts. A sign shows over his head.
+        /// </summary>
+        Vanat,
     }
 
     /// <summary>The moving light an ability shows, in the strike and on the field (Elian's powers, Roderick's cry).</summary>
@@ -58,6 +68,14 @@ namespace FangsHonor.Lupta
         Strigat,
         /// <summary>Forge sparks flying off the armour the smith beats straight again (Bram's Mâna de fierar).</summary>
         Fierar,
+        /// <summary>Kaia's glaive flies from her hand, spinning, to each foe it strikes in turn and back to her hand.</summary>
+        Glaive,
+        /// <summary>A short arc of claw marks on the foe (Ember's Salt).</summary>
+        Gheare,
+        /// <summary>A wave from the roaring mouth over the foes, each starting as it reaches him (Ember's Răget).</summary>
+        Raget,
+        /// <summary>The hunter's sign over the foe's head (Kaia's Semnul vânătoarei).</summary>
+        Semn,
     }
 
     /// <summary>How the weapon's trail runs in the strike: none, straight forward along the blade, or an arc.</summary>
@@ -181,6 +199,18 @@ namespace FangsHonor.Lupta
 
         [Tooltip("După ce o folosește, face atâția pași în față pe linia lui, schimbând locul cu cel din fața lui (Străpungerea lui Roderick: unul).")]
         public int inainte;
+
+        [Tooltip("După ea sare pe primul loc al liniei lui, iar cel de acolo trece în locul lui (Saltul lui Ember).")]
+        public bool laFata;
+
+        [Tooltip("În câți inamici ricoșează după primul, cel mai apropiat de fiecare dată, fiecare lovit o singură dată (glaive-ul Kaiei: 2).")]
+        public int ricoseuri;
+
+        [Tooltip("Cât scad daunele la fiecare ricoșeu, din cele întregi (0,25: 100%, 75%, 50%).")]
+        public float scadeRicoseu;
+
+        [Tooltip("Nu ratează (un răget, un semn): ajunge la toți cei vizați.")]
+        public bool sigur;
 
         [Tooltip("Pentru una încă neînvățată: unde sau cum se învață.")]
         [TextArea] public string seInvata;
