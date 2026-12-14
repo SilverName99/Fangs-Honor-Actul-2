@@ -91,6 +91,7 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 - Suprapune capetele imaginii și le îmbină pe drumul unde diferă cel mai puțin, cu margini line. La un strat transparent, tăietura trece mai ales prin golurile dintre copaci.
 - `--search 0.8` folosește doar partea din imagine (cel puțin 80% din lățime) ale cărei capete se potrivesc cel mai bine. Lasă afară, de exemplu, un tufiș tăiat de marginea imaginii.
 - `--feather` lat, de exemplu 120, dă o îmbinare foarte lină, bună la straturile îndepărtate, în ceață.
+- `--low 12` îmbină în două benzi. Ce e lent (ceața, lumina, culoarea; un blur de atâția pixeli) trece uniform de la un capăt la celălalt pe toată suprapunerea, iar ce e fin (iarba, copacii) se îmbină pe tăietură, ca înainte. Așa, o ceață mai deasă la un capăt nu mai apare ca o dungă la fiecare repetare, iar iarba nu se încețoșează. Folosit la câmpie: 12 la mijloc, 25 la departe (la 12, copacii mari se văd ca niște pete).
 - `--flatten` scoate o diferență de lumină de la stânga la dreapta, de exemplu un cer mai luminos într-o parte. `--cols` și `--crop` taie coloane sau rânduri înainte, iar `--check` scrie stratul de două ori, alăturat, ca să vezi îmbinarea.
 
 `trecere.py out.png a.png b.png [c.png ...]` lipește imagini una după alta, fără cusătură, cu aceeași tăietură ca `tile_h.py`. Are două folosiri:

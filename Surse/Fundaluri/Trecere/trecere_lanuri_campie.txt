@@ -16,7 +16,7 @@ layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
 # Liziera (sau trecerea) e la mijlocul ecranului după 110 unități de mers (~49 s; T grăbește timpul).
 route=Mijloc|110|Assets/Art/Fundaluri/Lanuri/Lanuri_Mijloc.png*,Assets/Art/Fundaluri/Trecere/Lanuri_Campie_Mijloc_Inainte.png,@Assets/Art/Fundaluri/Trecere/Lanuri_Campie_Mijloc.png,Assets/Art/Fundaluri/Trecere/Lanuri_Campie_Mijloc_Dupa.png,Assets/Art/Fundaluri/Campie/Campie_Mijloc.png*
 # moara de vânt, rară, aici în lanuri, înainte de trecere
-rare=Assets/Art/Fundaluri/Lanuri/Moara.png|267|7.3|0.55|200|-29|Fundal|35|Mijloc
+rare=Assets/Art/Fundaluri/Lanuri/Moara_Departe.png|138|10.35|0.55|200|-29|Fundal|35|Mijloc
 # grupul, ca pe drumul prin pădure, dar merge 100 s; în Play, T grăbește timpul de 4 ori
 group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|100|0.38|2
 fast_key=1

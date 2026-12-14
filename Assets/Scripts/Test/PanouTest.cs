@@ -27,6 +27,16 @@ namespace FangsHonor.Test
         public const string ScenaLupta = "Test_LuptaPadure";
 
         /// <summary>Where the test fight is: its scene and its name in the panel (the fight's place, chosen in F2).</summary>
+        static readonly float[] k_Viteze = { 1f, 2f, 4f };
+        readonly List<(UnityEngine.UI.Image img, float v)> m_ButoaneViteza = new List<(UnityEngine.UI.Image, float)>();
+
+        /// <summary>The game's speed, x1, x2 or x4 (Time.timeScale; it stays when another scene opens).</summary>
+        void Viteza(float v)
+        {
+            Time.timeScale = v;
+            Reimprospateaza();
+        }
+
         static readonly (string scena, string nume)[] k_Locuri = { ("Test_LuptaPadure", "Pădure"), ("Test_LuptaPodis", "Podiș"), ("Test_LuptaCampie", "Câmpie"), ("Test_LuptaLanuri", "Lanuri") };
 
         /// <summary>The place chosen (kept from one fight to the next while in Play).</summary>
@@ -326,6 +336,8 @@ namespace FangsHonor.Test
                 m_ButoaneVreme[i].color = i == m_Vreme ? k_Ales : k_Buton;
             for (int i = 0; i < m_ButoaneLoc.Count; i++)
                 m_ButoaneLoc[i].color = i == Loc ? k_Ales : k_Buton;
+            foreach (var (img, v) in m_ButoaneViteza)
+                img.color = Mathf.Approximately(Time.timeScale, v) ? k_Ales : k_Buton;
         }
 
         void Tab(int i)
@@ -454,6 +466,18 @@ namespace FangsHonor.Test
                 var b = Buton(vremi, k_Vremi[i], () => Vreme(v), 94f, 40f);
                 b.fontSize = 18f;
                 m_ButoaneVreme.Add(b.transform.parent.GetComponent<UnityEngine.UI.Image>());
+            }
+
+            // how fast the game goes (asked by the author: to walk the long roads faster); all of it at once, so the steps
+            // still match the ground
+            Text(c, "Viteza (mersul pe drum)", 22f, k_Text, TextAlignmentOptions.Left, false);
+            var viteze = Rand(c, 40f, 6f, Color.clear);
+            foreach (var v in k_Viteze)
+            {
+                float x = v;
+                var b = Buton(viteze, $"x{v:0}", () => Viteza(x), 94f, 40f);
+                b.fontSize = 18f;
+                m_ButoaneViteza.Add((b.transform.parent.GetComponent<UnityEngine.UI.Image>(), v));
             }
 
             Text(c, "Lovitura (în luptă)", 22f, k_Text, TextAlignmentOptions.Left, false);

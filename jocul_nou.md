@@ -108,8 +108,9 @@ Decis de autor:
 - **Câmpiile** (cerut de autor: „lanuri întinse... câmpii”, plate, cu 20–30 de credite pe zonă; mână liberă la generare). Sunt două feluri:
   - **Câmpia fără plantații**: iarbă sălbatică aurie, plată până la orizont, doi copaci singuratici, șiruri de copaci departe. Scenele `Test_CampieDrum` și `Test_LuptaCampie`.
   - **Lanurile**: grâu, miriște cu snopi și baloți, arătură, în benzi paralele cu drumul. Scenele `Test_LanuriDrum` și `Test_LuptaLanuri`.
-  - **Moara de vânt** (decis de autor: doar la lanuri, foarte rar) apare cam o dată la 10 ecrane de mers și se întunecă odată cu lanurile.
-  - Cerul, drumul și prim-planul sunt ale podișului. **În F2**, „Locul” are acum pădure, podiș, câmpie și lanuri.
+  - **Moara de vânt** (decis de autor: doar la lanuri, foarte rar) apare cam o dată la 10 ecrane de mers și se întunecă odată cu lanurile. Stă departe, pe benzile de lan de la orizont, mică, puțin estompată și în ceață (cerut de autor, 14 decembrie 2026: „mai în spate și puțin nefocusată”).
+  - **Reparat** (14 decembrie 2026, văzut de autor): departele câmpiei părea „munți tăiați”, iar mijlocul avea o dungă la fiecare repetare („par lipite între ele”). Ambele veneau din felul în care tăiasem ceața și îmbinasem capetele. Acum ceața trece lin peste îmbinare, iar departele se pierde uniform în cer.
+  - Cerul, drumul și prim-planul sunt ale podișului. **În F2**, „Locul” are acum pădure, podiș, câmpie și lanuri, iar „Viteza” are x1, x2 și x4 (cerut de autor: tot jocul merge mai repede, deci pașii rămân potriviți cu drumul; T face tot x4).
   - Detaliile: `Surse/Fundaluri/Campie/README.md` și `Surse/Fundaluri/Lanuri/README.md`.
 - **Trecerile** (cerute de autor: cum iese grupul din pădure sau intră în ea, apoi și dintre podiș și câmpie; autorul a lăsat la Claude ce generează).
   - **Cum (propus de Claude):** straturile se schimbă unul câte unul, fiecare cu viteza lui.

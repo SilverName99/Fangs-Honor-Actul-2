@@ -27,7 +27,7 @@ group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|20|0.38|2
 
 # moara de vânt (decis de autor: doar la lanuri, foarte rar): pe miriștea din mijlocul lanurilor, cam o dată la 10 ecrane de mers;
 # în scena de test, prima dată după ~13 s
-rare=Assets/Art/Fundaluri/Lanuri/Moara.png|267|7.3|0.55|200|-29|Fundal|30|Mijloc
+rare=Assets/Art/Fundaluri/Lanuri/Moara_Departe.png|138|10.35|0.55|200|-29|Fundal|30|Mijloc
 # Momentul zilei (tastele 1–4: dimineață, amiază, seară, noapte), din padure_momente.txt; noaptea, stele și două torțe
 moments=Surse/Fundaluri/Lanuri/lanuri_momente.txt
 stars=1

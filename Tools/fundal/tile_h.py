@@ -6,7 +6,7 @@ layer with transparency the cut runs mostly through the empty gaps (between tree
 The result is `overlap` pixels narrower than the input, and its right edge continues into its left edge.
 
 Usage: python tile_h.py in.png out.png [--overlap 400] [--feather 10] [--flatten] [--crop y0,y1] [--cols x0,x1]
-                                        [--search 0.6] [--width W] [--check check.png]
+                                        [--search 0.6] [--low 40] [--width W] [--check check.png]
   --overlap   width of the overlap in pixels (default: 1/7 of the width)
   --feather   half-width of the soft join along the cut
   --flatten   first take out a slow left-to-right change of brightness and colour (e.g. a sky brighter on one side),
@@ -15,6 +15,9 @@ Usage: python tile_h.py in.png out.png [--overlap 400] [--feather 10] [--flatten
   --cols      keep only columns x0..x1 first (e.g. to leave out a part that should not repeat)
   --search    use only the part of the image (at least this fraction of its width) whose two ends match best: e.g.
               leaves out an object cut by the image's edge, or a stretch of hills that does not fit the other end
+  --low       join in two bands: the slow part (haze, light, colour; a blur of this many pixels) changes evenly from
+              one end to the other across the whole overlap, while the fine part (grass, trees) is joined along the
+              cut as before, so a haze denser at one end does not show as a stripe and the detail does not blur
   --width     scale the result to this width (height in proportion) at the end
   --check     write the result twice side by side, with the join marked, to look at
 """
@@ -33,6 +36,7 @@ ap.add_argument("--flatten", action="store_true")
 ap.add_argument("--crop", default="")
 ap.add_argument("--cols", default="")
 ap.add_argument("--search", type=float, default=0)
+ap.add_argument("--low", type=float, default=0)
 ap.add_argument("--width", type=int, default=0)
 ap.add_argument("--check", default="")
 a = ap.parse_args()
@@ -92,7 +96,16 @@ if a.flatten:  # remove a linear left-to-right trend of each channel (alpha-weig
 
 R = img[:, W - O:]          # the end: goes on the left of the join
 L = img[:, :O]              # the start: goes on the right of the join
-cost = np.abs(premult(R) - premult(L)).sum(-1)
+pR, pL = premult(R), premult(L)
+if a.low:   # the slow part of the whole image, blurred round its own ends (it repeats), cut to the two overlaps
+    pi = premult(img)
+    pad = int(a.low * 3)
+    big = np.concatenate([pi[:, -pad:], pi, pi[:, :pad]], 1)
+    low = cv2.GaussianBlur(big, (0, 0), a.low)[:, pad:pad + W]
+    lowR, lowL = low[:, W - O:], low[:, :O]
+    cost = np.abs((pR - lowR) - (pL - lowL)).sum(-1)   # the cut looks only at the fine part
+else:
+    cost = np.abs(pR - pL).sum(-1)
 cost = cv2.GaussianBlur(cost, (0, 0), 2)
 m = 2 * a.feather                     # keep the cut away from the overlap's edges, so the feather fits
 cost[:, :m] = cost[:, -m:] = 1e9
@@ -104,8 +117,13 @@ for y in range(H - 1, 0, -1):
 
 xs = np.arange(O)[None, :]
 wL = np.clip((xs - cut[:, None] + a.feather) / (2 * a.feather), 0, 1)[..., None]   # 0 = R, 1 = L
-pR, pL = premult(R), premult(L)
-mix = pR * (1 - wL) + pL * wL
+if a.low:
+    r = (xs / (O - 1))[..., None]   # the slow part: from the end to the start, evenly
+    mix = lowR * (1 - r) + lowL * r + (pR - lowR) * (1 - wL) + (pL - lowL) * wL
+    mix[..., 3:4] = np.clip(mix[..., 3:4], 0, 255)
+    mix[..., :3] = np.clip(mix[..., :3], 0, mix[..., 3:4])
+else:
+    mix = pR * (1 - wL) + pL * wL
 alpha = mix[..., 3:4]
 seam = np.concatenate([np.where(alpha > 0, mix[..., :3] * 255 / np.maximum(alpha, 1e-3), 0), alpha], -1)
 out = np.concatenate([seam, img[:, O:W - O]], 1)

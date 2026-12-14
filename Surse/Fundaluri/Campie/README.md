@@ -26,7 +26,12 @@ Seedream 5.5 (Higgsfield), 21:9, 2k, câte două variante. Câmpia, lanurile, mo
 ## Ce iese în Unity
 
 `Assets/Art/Fundaluri/Campie/Campie_Departe.png` și `Campie_Mijloc.png`:
-- **Ceața de la orizont** era mai deasă într-o parte a imaginilor. Ar fi apărut ca o dâră la fiecare repetare, exact „blurul” de care se plângea autorul la podiș. Ceața semitransparentă de deasupra orizontului e tăiată, iar culorile benzii orizontului sunt egalizate și peste lipitura repetării (`egalizeaza.py --color --wrap`).
+- **Ceața de la orizont** e mai deasă într-o parte a imaginilor. Prima dată am tăiat-o tare (tot ce era sub o anumită opacitate), dar autorul a văzut (14 decembrie 2026): departe, dealurile păreau „munți tăiați”, cu vârful drept și o treaptă la repetare; la mijloc, o dungă verticală, mai cețoasă într-o parte, la fiecare repetare („par lipite între ele”). Acum:
+  - **repetarea se îmbină în două benzi** (`tile_h.py --low`): ceața și lumina trec uniform de la un capăt la celălalt pe toată suprapunerea, iar iarba și copacii se îmbină pe tăietură, deci rămân clare;
+  - **departele** folosește coloanele 700–3120 ale sursei, fără pâlcul mare de copaci din stânga (amestecat cu ceața, lăsa pete), și are 1820 px. Vârful lui se estompează uniform în cer (rândurile 965–1035), la fel pe toată lățimea, ca un orizont în ceață, fără dealuri tăiate;
+  - **mijlocul** își estompează lin ceața slabă de deasupra orizontului (opacitatea 110–230), fără muchie tare;
+  - culorile benzii orizontului sunt egalizate și peste lipitura repetării (`egalizeaza.py --color --wrap`).
+- Benzile trecerilor spre câmpie (din pădure, din podiș, spre lanuri și înapoi) s-au refăcut cu noul mijloc, ca să se lege de el; bucata trecerii pădure → câmpie e aceeași, la fel de întinsă și mutată.
 - **Departele** e mai sus decât la pădure și podiș (y 7,8): orizontul câmpiei e mai sus decât al pădurii, iar altfel s-ar fi ascuns în spatele mijlocului.
 
 Scenele:
@@ -38,14 +43,15 @@ Scenele:
 
 ```bash
 S=Surse/Fundaluri/Campie; A=Assets/Art/Fundaluri/Campie; C=/tmp/campie; mkdir -p $C
-python Tools/fundal/tile_h.py $S/campie_2_departe.png $C/cd.png --cols 320,3120 --overlap 640 --feather 30 --search 0.8 --flatten
+python Tools/fundal/tile_h.py $S/campie_2_departe.png $C/cd.png --cols 700,3120 --overlap 600 --feather 30 --flatten --low 25
 python Tools/fundal/egalizeaza.py $C/cd.png $C/cd2.png --sigma 80 --strength 0.8 --rows 940,1328 --wrap
-python -c "import numpy as np; from PIL import Image; a=np.array(Image.open('$C/cd2.png')); al=a[:1060,:,3]; al[al<170]=0; a[:1060,:,3]=al; Image.fromarray(a).save('$C/cd3.png')"
+python -c "import numpy as np; from PIL import Image; a=np.array(Image.open('$C/cd2.png').convert('RGBA')).astype(np.float32); y=np.arange(a.shape[0],dtype=np.float32); t=np.clip((y-965)/70,0,1); a[...,3]*=(t*t*(3-2*t))[:,None]; Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save('$C/cd3.png')"
 python Tools/fundal/egalizeaza.py $C/cd3.png $A/Campie_Departe.png --sigma 45 --strength 1 --rows 900,1200 --wrap --color
-python Tools/fundal/tile_h.py $S/campie_3_mijloc.png $C/cm.png --overlap 600 --feather 24 --search 0.8 --flatten
+python Tools/fundal/tile_h.py $S/campie_3_mijloc.png $C/cm.png --overlap 800 --feather 24 --search 0.8 --flatten --low 12
 python Tools/fundal/egalizeaza.py $C/cm.png $C/cm2.png --sigma 70 --strength 0.85 --rows 760,1050 --wrap
-python -c "import numpy as np; from PIL import Image; a=np.array(Image.open('$C/cm2.png')); al=a[:840,:,3]; al[al<200]=0; a[:840,:,3]=al; Image.fromarray(a).save('$C/cm3.png')"
+python -c "import numpy as np; from PIL import Image; a=np.array(Image.open('$C/cm2.png').convert('RGBA')).astype(np.float32); al=a[:840,:,3]; t=np.clip((al-110)/120,0,1); a[:840,:,3]=al*(t*t*(3-2*t)); Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save('$C/cm3.png')"
 python Tools/fundal/egalizeaza.py $C/cm3.png $A/Campie_Mijloc.png --sigma 45 --strength 1 --rows 780,880 --wrap --color
+# apoi benzile trecerilor (Surse/Fundaluri/Trecere/README.md) și scenele: câmpia, lanurile (au același departe) și trecerile
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Campie/campie_drum.txt"]'
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Campie/campie_lupta.txt"]'
 ```

@@ -20,7 +20,7 @@ Departele e al câmpiei, iar cerul, drumul și prim-planul sunt ale podișului. 
 
 - `Assets/Art/Fundaluri/Lanuri/Lanuri_Mijloc.png`: ceața de la orizont e tăiată și egalizată, ca la câmpie.
 - `Moara.png`: tăiată la ce se vede, 1200 px înălțime.
-  - Pe drum stă pe miriștea din mijlocul lanurilor (`rare=`, `FundalBuilder`) și are ~190 px pe ecran.
+  - Pe drum stă **departe** (cerut de autor, 14 decembrie 2026: „mai în spate și puțin nefocusată”), pe benzile de lan de la orizont: `Moara_Departe.png`, aceeași moară, la 400 px înălțime, puțin estompată (blur de 1,6 px), cu 28% din ceața câmpurilor îndepărtate și ceva mai puțin contrast. Pe ecran are ~110 px; `rare=…Moara_Departe.png|138|10.35|0.55|…`. Paralaxa e a mijlocului, ca să nu alunece pe câmpul pe care stă.
   - Apare cam o dată la 10 ecrane de mers, adică la ~3 minute. În scena de test apare după ~13 s.
   - Ia culoarea mijlocului, deci se întunecă seara și noaptea odată cu el.
   - În luptă nu apare: ar fi fost în fiecare luptă din lanuri.
@@ -39,6 +39,8 @@ python Tools/fundal/egalizeaza.py $C/lm.png $C/lm2.png --sigma 70 --strength 0.8
 python -c "import numpy as np; from PIL import Image; a=np.array(Image.open('$C/lm2.png')); al=a[:710,:,3]; al[al<200]=0; a[:710,:,3]=al; Image.fromarray(a).save('$C/lm3.png')"
 python Tools/fundal/egalizeaza.py $C/lm3.png $A/Lanuri_Mijloc.png --sigma 45 --strength 1 --rows 660,760 --wrap --color
 python Tools/img/crop_alpha.py $S/moara.png $A/Moara.png --height 1200 --margin 4 --threshold 30
+# moara de departe: mai mică, puțin estompată, în ceață (vezi „Ce iese în Unity”)
+python -c "import numpy as np; from PIL import Image, ImageFilter; s=Image.open('$A/Moara.png').convert('RGBA'); im=s.resize((round(s.width*400/s.height),400),Image.LANCZOS); p=Image.new('RGBA',(im.width+16,im.height+16)); p.paste(im,(8,8)); a=np.array(p).astype(np.float32); a[...,:3]*=a[...,3:4]/255; b=np.array(Image.fromarray(a.astype(np.uint8),'RGBA').filter(ImageFilter.GaussianBlur(1.6))).astype(np.float32); al=b[...,3:4]; rgb=np.where(al>0,b[...,:3]*255/np.maximum(al,1e-3),0)*0.72+np.array([214,188,150])*0.28; rgb=(rgb-rgb.mean())*0.85+rgb.mean(); Image.fromarray(np.dstack([np.clip(rgb,0,255),al]).astype(np.uint8),'RGBA').save('$A/Moara_Departe.png')"
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Lanuri/lanuri_drum.txt"]'
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Lanuri/lanuri_lupta.txt"]'
 ```
