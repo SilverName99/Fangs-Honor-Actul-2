@@ -10,7 +10,7 @@ Seedream 5.5 (Higgsfield), 21:9, 2k, câte două variante. Câmpia, lanurile, mo
 
 | Fișier | Stratul | Ales din |
 |---|---|---|
-| `campie_2_departe.png` | orizontul drept al unei câmpii întinse, cu șiruri de copaci și benzi de câmp departe, ceață doar sus | **regenerat** pe 14 decembrie 2026 (cerut de autor: primul părea șters și cu „stânci” la orizont), 2 variante, 3 credite; ales `variante/departe2_a.png`, cu orizontul drept (celălalt, `departe2_b.png`, repeta dealurile vechi). Primul departe (cel ales atunci) e acum `variante/departe_a.png`, iar celălalt de atunci `variante/departe_b.png` |
+| `campie_2_departe.png` | orizontul drept al unei câmpii întinse, cu șiruri de copaci departe, în ceață | 2 (`variante/departe_b.png`, mai ceață decât orizont). Sursa e și în `variante/departe_a.png`. Pe 14 decembrie 2026 l-am regenerat cu orizontul drept (`variante/departe2_a.png`, `departe2_b.png`, 3 credite) și apoi i-am repictat îmbinarea cu FLUX 3.1 după o mască (`variante/imbinare2_a.png`, `imbinare2_b.png`, 8 credite, din care 4 pe o mască pusă greșit), dar autorul a văzut că arăta „mult mai rău” decât acesta, deci a rămas acesta |
 | `campie_3_mijloc.png` | iarbă sălbatică înaltă, aurie, plată până departe, câțiva tufani și doi copaci singuratici | 2 (`variante/mijloc_b.png`) |
 | `trecere_iesire_padure.png`, `trecere_intrare_padure.png` | liziera pădurii spre câmpia plată (ieșirea și intrarea) | câte 2 (`variante/`) |
 | `trecere_din_podis.png`, `trecere_spre_podis.png` | dealurile podișului coborând în câmpie, și invers | câte 2 (`variante/`) |
@@ -28,7 +28,7 @@ Seedream 5.5 (Higgsfield), 21:9, 2k, câte două variante. Câmpia, lanurile, mo
 `Assets/Art/Fundaluri/Campie/Campie_Departe.png` și `Campie_Mijloc.png`:
 - **Ceața de la orizont** e mai deasă într-o parte a imaginilor. Prima dată am tăiat-o tare (tot ce era sub o anumită opacitate), dar autorul a văzut (14 decembrie 2026): departe, dealurile păreau „munți tăiați”, cu vârful drept și o treaptă la repetare; la mijloc, o dungă verticală, mai cețoasă într-o parte, la fiecare repetare („par lipite între ele”). Acum:
   - **repetarea se îmbină în două benzi** (`tile_h.py --low`): ceața și lumina trec uniform de la un capăt la celălalt pe toată suprapunerea, iar iarba și copacii se îmbină pe tăietură, deci rămân clare;
-  - **departele** e regenerat cu orizontul drept, făcut pentru repetare (promptul cere un pământ îndepărtat plat, în benzi, aceeași lumină și aceeași ceață pe toată lățimea, ceață doar sus, culori vii). Pământul lui se termina mai sus de marginea de jos, deci e coborât până la ea (partea de jos stă oricum ascunsă în spatele mijlocului). Se repetă din coloanele 800–3120, fără colțul din stânga, cu un pâlc și o strălucire, și are 1720 px. Nu mai are ceață pusă peste;
+  - **departele** folosește coloanele 700–3120 ale sursei, fără pâlcul mare de copaci din stânga (amestecat cu ceața, lăsa pete), și are 1820 px. Deasupra lui stă o bandă de ceață, la fel pe toată lățimea: o umbră a dealurilor se termina ca un vârf de stâncă (văzut de autor), iar ceața o acoperă, apoi se pierde lin în cer, fără dealuri tăiate;
   - **mijlocul** își estompează lin ceața slabă de deasupra orizontului (opacitatea 110–230), fără muchie tare;
   - culorile benzii orizontului sunt egalizate și peste lipitura repetării (`egalizeaza.py --color --wrap`).
 - Benzile trecerilor spre câmpie (din pădure, din podiș, spre lanuri și înapoi) s-au refăcut cu noul mijloc, ca să se lege de el; bucata trecerii pădure → câmpie e aceeași, la fel de întinsă și mutată.
@@ -43,10 +43,12 @@ Scenele:
 
 ```bash
 S=Surse/Fundaluri/Campie; A=Assets/Art/Fundaluri/Campie; C=/tmp/campie; mkdir -p $C
-python -c "import numpy as np; from PIL import Image; im=np.array(Image.open('$S/campie_2_departe.png').convert('RGBA')); m=im[...,3].mean(1); jos=max(y for y in range(im.shape[0]) if m[y]>250); d=im.shape[0]-1-jos; o=np.zeros_like(im); o[d:]=im[:im.shape[0]-d]; Image.fromarray(o).save('$C/d2.png')"
-python Tools/fundal/tile_h.py $C/d2.png $C/cd.png --cols 800,3120 --overlap 600 --feather 30 --flatten --low 25
-python Tools/fundal/egalizeaza.py $C/cd.png $C/cd2.png --sigma 80 --strength 0.7 --rows 1000,1328 --wrap
-python Tools/fundal/egalizeaza.py $C/cd2.png $A/Campie_Departe.png --sigma 45 --strength 0.8 --rows 1000,1120 --wrap --color
+python Tools/fundal/tile_h.py $S/campie_2_departe.png $C/cd.png --cols 700,3120 --overlap 600 --feather 30 --flatten --low 25
+python Tools/fundal/egalizeaza.py $C/cd.png $C/cd2.png --sigma 80 --strength 0.8 --rows 940,1328 --wrap
+# banda de ceață peste cd2.png (ss = smoothstep, y = rândul): culoarea ceții e media pixelilor opaci din rândurile 1030–1070,
+# cam (169,148,128); sub conturul dealurilor golurile se umplu cu ea, cu opacitatea ss((y-975)/65); peste pământ se pune
+# ceață în față, cu tăria (1-ss((y-990)/85))*0.85; la sfârșit opacitatea se înmulțește cu ss((y-990)/70) -> $C/cd3.png
+python Tools/fundal/egalizeaza.py $C/cd3.png $A/Campie_Departe.png --sigma 45 --strength 1 --rows 900,1200 --wrap --color
 python Tools/fundal/tile_h.py $S/campie_3_mijloc.png $C/cm.png --overlap 800 --feather 24 --search 0.8 --flatten --low 12
 python Tools/fundal/egalizeaza.py $C/cm.png $C/cm2.png --sigma 70 --strength 0.85 --rows 760,1050 --wrap
 python -c "import numpy as np; from PIL import Image; a=np.array(Image.open('$C/cm2.png').convert('RGBA')).astype(np.float32); al=a[:840,:,3]; t=np.clip((al-110)/120,0,1); a[:840,:,3]=al*(t*t*(3-2*t)); Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save('$C/cm3.png')"
