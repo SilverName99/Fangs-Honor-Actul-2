@@ -1,6 +1,6 @@
 # Kaia călare pe Ember stă în luptă: tigrul e gata de salt, corpul coboară și urcă puțin, labele rămân pe loc, pieptul
 # respiră, capul mârâie ușor după corp, iar coada se leagănă. Kaia se mișcă odată cu el, cu glaiva ridicată, și își
-# leagănă puțin trunchiul, capul și brațul cu glaiva. Privesc spre dreapta.
+# leagănă puțin trunchiul, capul și brațul cu glaiva; pana coifului flutură. Privesc spre dreapta.
 # Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Kaia/kaia_ember_lupta_idle.txt"]'
 psb=Assets/Art/Personaje/KaiaEmber/KaiaEmber.psb
 clip=Assets/Art/Personaje/KaiaEmber/KaiaEmber_Stat.anim
@@ -28,7 +28,13 @@ wobble=coada1,2.0,0.15
 wobble=coada2,3.0,0.25
 wobble=coada3,5.0,0.35
 
-# Kaia: trunchiul, capul și brațul cu glaiva
+# Kaia: trunchiul, capul și brațul cu glaiva; brațul se îndoaie mai mult, cotul după umăr (cerut de autor, 14 decembrie 2026)
 wobble=kaia_trunchi,-0.8,0.20
 wobble=kaia_cap,1.0,0.30
-wobble=brat_sus_g,1.5,0.28
+wobble=brat_sus_g,2.6,0.28
+wobble=antebrat_g,2.2,0.38
+
+# pana albastră a coifului, pe oasele ei (cerut de autor, 14 decembrie 2026): se leagănă după cap, vârful mai mult și mai târziu
+wobble=pana1,1.5,0.38
+wobble=pana2,3.0,0.48
+wobble=pana3,5.5,0.58

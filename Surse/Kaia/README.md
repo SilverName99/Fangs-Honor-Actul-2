@@ -67,7 +67,15 @@ python Tools/img/crop_alpha.py Surse/Kaia/kaia_ember_idle_gen.png Surse/Kaia/kai
 ```
 
 **Specificațiile:**
-- `kaia_ember_lupta.rig.json`: 23 de oase și 11 bucăți, trasate de Claude.
+- `kaia_ember_lupta.rig.json`: 23 de oase și 11 bucăți, trasate întâi de Claude.
+  - **Refăcute de autor** (14 decembrie 2026) în editorul de contururi (`Tools/rig/rig_editor.py`). A mutat toate oasele pe desen: spatele mai sus, pe linia coloanei, iar umerii, coatele și genunchii la încheieturile din desen. A trasat contururile pe marginile adevărate ale bucăților: Kaia are acum 215 puncte în loc de 17, iar brațul cu glaiva 69. Umplerile și ordinea de desenare au rămas aceleași. Claude a refăcut din ele bucățile, rețelele, PSB-ul, prefab-ul și animația de stat, cu comenzile de mai jos. Proba în luptă: fără găuri, iar respirația se mișcă lin.
+  - **Pana albastră a coifului** (cerut de autor, 14 decembrie 2026): până atunci era în bucata „rest” a tigrului, deci se mișca odată cu corpul lui, nu cu capul Kaiei.
+    - Acum are bucata ei, `pana`, moale pe lanțul cap → `pana1` (de la creastă în sus) → `pana2` (spre stânga) → `pana3` (în jos, până la vârf).
+    - E desenată sub coif și sub trunchiul Kaiei, cu o completare sub marginea coifului, ca rădăcina să nu se vadă goală când se leagănă.
+    - Oasele le-a pus întâi Claude, apoi autorul le-a mutat în editor (14 decembrie 2026). Rădăcina e acum la 772/73 și creasta la 747/23. Mijlocul penei a coborât la 701/121, de unde ultimul os cade spre vârf, la 598/211. Tot atunci autorul a potrivit pe umăr marginea de jos a conturului.
+  - **Animația** (cerut de autor, 14 decembrie 2026):
+    - brațul cu glaiva se îndoaie mai mult: umărul 2,6° în loc de 1,5°, iar cotul îl urmează, 2,2°;
+    - pana se leagănă după cap, vârful mai mult și mai târziu (1,5°, 3°, 5,5°).
   - Ember, ca lupul: spatele (rădăcina, la șold), pieptul, gâtul, capul, coada din 3 bucăți și 4 picioare cu câte 3 oase. `a` și `b` sunt picioarele din față, `c` și `d` cele din spate; `a` și `d` sunt cele dinspre noi.
   - Kaia: trunchiul, capul cu coiful și pana, și brațul cu glaiva. Glaiva e o bucată pe antebraț, iar mâna cu frâul rămâne pe trunchi.
   - Coada e desenată peste corp, picioarele dinspre noi tot peste corp, cele din spate sub el.
