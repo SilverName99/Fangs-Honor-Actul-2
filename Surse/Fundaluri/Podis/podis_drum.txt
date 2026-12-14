@@ -22,8 +22,8 @@ layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
 # mai distanțați, unii mai în spate pe drum, nu pe rânduri. 6 e maximul de personaje din grup. Unul după altul la ~2.9 unități
 # (~125 px, fiecare cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului, pe 1.8 unități (~77 px);
 # cei mai din spate sunt mai sus și desenați în spatele celorlalți. Sămânța alege așezarea (mereu aceeași).
-# Viteza e cea din _teste/vale_mers/viteza.txt (tălpile nu alunecă); merg 20 s, apoi se opresc în Odihnă.
-group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|20|0.38|2
+# Viteza e cea din _teste/vale_mers/viteza.txt (tălpile nu alunecă); merg 300 s (cerut de autor, 14 decembrie 2026: după 20 s se opreau prea repede), apoi se opresc în Odihnă; Space îi oprește sau îi pornește oricând.
+group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|300|0.38|2
 
 # Momentul zilei (tastele 1–4: dimineață, amiază, seară, noapte), din padure_momente.txt; noaptea, stele și două torțe
 moments=Surse/Fundaluri/Podis/podis_momente.txt

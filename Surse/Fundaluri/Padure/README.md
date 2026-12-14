@@ -29,7 +29,7 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 ## Ce iese în Unity
 
 - `Assets/Art/Fundaluri/Padure/Padure_Cer.png`, `_Departe`, `_Mijloc`, `_Drum`, `_PrimPlan`: straturile, făcute să se repete fără cusătură (`Tools/fundal/tile_h.py`);
-- scena `Assets/Scenes/Test_PadureDrum.unity`, făcută din `padure_drum.txt`: cele cinci straturi, fiecare cu `Paralaxa` și repetat fără capăt, plus șase Vale care merg împreună spre dreapta, așezați puțin la întâmplare, cu camera după ei. După 20 s se opresc în Odihnă. În Play: Space = se opresc sau pornesc din nou, L = intră în luptă (încă o dată: ies).
+- scena `Assets/Scenes/Test_PadureDrum.unity`, făcută din `padure_drum.txt`: cele cinci straturi, fiecare cu `Paralaxa` și repetat fără capăt, plus șase Vale care merg împreună spre dreapta, așezați puțin la întâmplare, cu camera după ei. După 300 s se opresc în Odihnă (cerut de autor: după 20 s se opreau prea repede). În Play: Space = se opresc sau pornesc din nou, L = intră în luptă (încă o dată: ies).
 
 **Mărimile, la 1920×1080:**
 - Vale are ~275 px înălțime;

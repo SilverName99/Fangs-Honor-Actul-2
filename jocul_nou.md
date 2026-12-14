@@ -90,7 +90,7 @@ Decis de autor:
   - **Făcut** (12 decembrie 2026; autorul n-a văzut încă), în `Test_PadureDrum`:
     - Vale merg unul după altul la ~125 px (fiecare cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului, pe ~77 px. Cei mai din spate sunt mai sus și desenați în spatele celorlalți.
     - Din șase așezări la întâmplare, Claude a ales-o pe cea mai firească: doi câte doi, cu unii singuri. Grupul are ~760 px, cu mijlocul la 38% din lățimea ecranului.
-    - Fiecare pornește pasul și respirația din alt punct al buclei. Merg 20 s, apoi se opresc în Odihnă; Space îi oprește sau îi pornește din nou.
+    - Fiecare pornește pasul și respirația din alt punct al buclei. Merg 300 s (cerut de autor, 14 decembrie 2026: după 20 s se opreau prea repede), apoi se opresc în Odihnă; Space îi oprește sau îi pornește din nou. La treceri merg 100 s, cât să treacă de bandă.
     - **6 e maximul de personaje din grup** (decis de autor).
 - **Dimineața, seara și noaptea pe drum** (decis de autor): din filtre, nu din imagini noi. **Propus de Claude**: din luminile 2D din Unity (lumina generală, colorată și mai slabă după oră), iar noaptea și torțe care luminează în jurul celor care le poartă; cel mult un cer de noapte generat separat.
   - **Făcut** (12 decembrie 2026; autorul n-a văzut încă), în `Test_PadureDrum`:
