@@ -21,6 +21,9 @@ namespace FangsHonor.Lupta
 
             [Tooltip("Cât de înaltă e imaginea asta față de el pe câmp (0: cât spune fișa). O imagine întreagă are mărimea ei: într-o fandare e mai jos decât în picioare.")]
             public float parte;
+
+            [Tooltip("Unde îi e pieptul în imagine (parte din lățime de la stânga, din înălțime de sus), măsurat din desen de LovituraBuilder: acolo cad razele și strălucirile. 0,0: nemăsurat (o treime de sus, la mijloc).")]
+            public Vector2 piept;
         }
 
         [Tooltip("El, când lovește.")]

@@ -92,10 +92,30 @@ public static class LovituraBuilder
             taiatStanga = Share(i => i * w, h) > k_Cut,
             taiatDreapta = Share(i => i * w + w - 1, h) > k_Cut,
         };
+        im.piept = Piept(px, w, h);
         UnityEngine.Object.DestroyImmediate(t);
         var cut = new[] { (im.taiatJos, "bottom"), (im.taiatSus, "top"), (im.taiatStanga, "left"), (im.taiatDreapta, "right") }
             .Where(c => c.Item1).Select(c => c.Item2).ToArray();
-        log.Append($"{Path.GetFileName(png)} {w}x{h}, cut at {(cut.Length > 0 ? string.Join("+", cut) : "no edge")}; ");
+        log.Append($"{Path.GetFileName(png)} {w}x{h}, cut at {(cut.Length > 0 ? string.Join("+", cut) : "no edge")}, chest {im.piept.x:0.00},{im.piept.y:0.00}; ");
         return im;
+    }
+
+    // Where his chest is in the picture, as parts of its width (from the left) and height (from the top): the middle of
+    // the opaque pixels in the upper half of the figure (from the top of what is drawn, not of the picture: some have
+    // room above the head). The rays and glows land there, on the body, whatever the pose (a wolf rearing, an orc bent).
+    static Vector2 Piept(Color32[] px, int w, int h)
+    {
+        int top = -1, bottom = -1;   // rows counted from the top
+        for (int r = 0; r < h && top < 0; r++)
+            for (int x = 0; x < w; x++) if (px[(h - 1 - r) * w + x].a > 128) { top = r; break; }
+        for (int r = h - 1; r >= 0 && bottom < 0; r--)
+            for (int x = 0; x < w; x++) if (px[(h - 1 - r) * w + x].a > 128) { bottom = r; break; }
+        if (top < 0) return Vector2.zero;
+        int half = top + (bottom - top) / 2;
+        double sx = 0, sy = 0; long n = 0;
+        for (int r = top; r <= half; r++)
+            for (int x = 0; x < w; x++)
+                if (px[(h - 1 - r) * w + x].a > 128) { sx += x; sy += r; n++; }
+        return n == 0 ? Vector2.zero : new Vector2((float)(sx / n / w), (float)(sy / n / h));
     }
 }

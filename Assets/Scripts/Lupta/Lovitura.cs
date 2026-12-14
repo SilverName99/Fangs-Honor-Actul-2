@@ -168,6 +168,10 @@ namespace FangsHonor.Lupta
         {
             public Vector2 centru;
             public float latime, inaltime, sus;
+            /// <summary>His chest, where the rays and glows land (measured in his picture, see <see cref="ImaginiLovitura.Imagine.piept"/>).</summary>
+            public Vector2 piept;
+            /// <summary>The ground under him that can be seen: his feet, or the bottom panel's top if they are behind it.</summary>
+            public float sol;
         }
 
         /// <summary>Shows an ability used in the fight, with what it did to each one it reached; ends when it is over. With
@@ -612,7 +616,10 @@ namespace FangsHonor.Lupta
             m_Bloc.SetVector(m_Margini, new Vector4(jos, im.taiatSus ? 0.15f : 0f, im.taiatStanga ? 0.2f : 0f, im.taiatDreapta ? 0.22f : 0f));
             sr.SetPropertyBlock(m_Bloc);
             sr.color = culoare;   // for the plain material, without the fading
-            return new Loc { centru = new Vector2(x, y), latime = latime, inaltime = h, sus = sus };
+            var piept = im.piept != Vector2.zero ? new Vector2(x - latime * 0.5f + im.piept.x * latime, sus - im.piept.y * h)
+                                                  : new Vector2(x, sus - h * 0.33f);
+            float sol = pepanou ? Mathf.Max(sus - h, m_Cam.ScreenToWorldPoint(new Vector3(0f, px, 0f)).y) : sus - h;
+            return new Loc { centru = new Vector2(x, y), latime = latime, inaltime = h, sus = sus, piept = piept, sol = sol };
         }
 
         /// <summary>A thrust's streak (256×32), drawn in code, white: a thin bright core, bright near its front end (+x) and

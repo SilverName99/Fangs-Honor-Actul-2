@@ -21,7 +21,8 @@ MonoBehaviour:
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 1.15
+    parte: 1.225
+    piept: {x: 0, y: 0}
   dinLocuri: 000001010101y
   peLocuri: 010101010101y
   peAliati: 0
@@ -40,8 +41,8 @@ MonoBehaviour:
   contraMortiVii: 2
   vizual: 4
   palme:
-  - {x: 0.151, y: 0.045}
-  - {x: 0.864, y: 0.108}
+  - {x: 0.199, y: 0.104}
+  - {x: 0.814, y: 0.163}
   daune: 0.5
   precizie: 0
   critic: 0

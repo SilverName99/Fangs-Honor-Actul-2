@@ -19,6 +19,7 @@ MonoBehaviour:
     taiatStanga: 0
     taiatDreapta: 0
     parte: 0
+    piept: {x: 0.5123213, y: 0.2988971}
   lovit:
     sprite: {fileID: 21300000, guid: 472d7842167d4f04c978d148f368cb47, type: 3}
     taiatJos: 0
@@ -26,6 +27,7 @@ MonoBehaviour:
     taiatStanga: 0
     taiatDreapta: 0
     parte: 0
+    piept: {x: 0.50576955, y: 0.33108795}
   ferit:
     sprite: {fileID: 0}
     taiatJos: 0
@@ -33,6 +35,7 @@ MonoBehaviour:
     taiatStanga: 0
     taiatDreapta: 0
     parte: 0
+    piept: {x: 0, y: 0}
   stat:
     sprite: {fileID: 0}
     taiatJos: 0
@@ -40,6 +43,7 @@ MonoBehaviour:
     taiatStanga: 0
     taiatDreapta: 0
     parte: 0
+    piept: {x: 0, y: 0}
   cazut:
     sprite: {fileID: 0}
     taiatJos: 0
@@ -47,6 +51,7 @@ MonoBehaviour:
     taiatStanga: 0
     taiatDreapta: 0
     parte: 0
+    piept: {x: 0, y: 0}
   cazutProvizoriu: 0
   parte: 1
   inaltimeMaxima: 0.95

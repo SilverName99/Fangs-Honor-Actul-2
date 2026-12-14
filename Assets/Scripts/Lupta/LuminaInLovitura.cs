@@ -25,6 +25,8 @@ namespace FangsHonor.Lupta
         List<LuptaPeRunde.Rezultat> m_Rez;
         bool m_PeSine;
         readonly float[] m_Zar = new float[256];
+        readonly Vector2[] m_Ratare = new Vector2[8];   // where a ray that missed lands, fixed as it starts (he leaps aside after)
+        readonly bool[] m_RatarePusa = new bool[8];
 
         const int k_Spate = -37;   // behind the images (over the blurred fight at -40, under the ones struck at -30)
         const int k_Fata = -14;    // over the images and the weapon's trail, under the blood and the numbers
@@ -45,6 +47,7 @@ namespace FangsHonor.Lupta
             m_PeSine = peSine;
             var r = new System.Random(Environment.TickCount);
             for (int i = 0; i < m_Zar.Length; i++) m_Zar[i] = (float)r.NextDouble();
+            Array.Clear(m_RatarePusa, 0, m_RatarePusa.Length);
             bool oprit = arata.Exists(x => x.oprit);
             return m_Ef != null && (a.vizual != EfectVizual.Niciunul || oprit);
         }
@@ -206,22 +209,29 @@ namespace FangsHonor.Lupta
             var r = k < m_Rez.Count ? m_Rez[k] : default;
             float u = dupa + 0.1f - k * 0.08f;   // one after the other along the line, the first as the blow lands
             if (u < 0f) return;
-            // slanting, from up on the user's side (asked by the author); it stops on him, on his upper body (asked by the
-            // author); a miss goes past him into the ground beside him, just over the bottom panel
+            // slanting, from up on the user's side (asked by the author); it lands on him, on his chest as his picture
+            // shows it (asked by the author: before, on a picture with room above the head, it stopped over him); a miss
+            // falls behind him, into the ground past his back, and behind his picture (asked by the author)
             float unghi = 18f * m_Sens;
             var dir = new Vector2(-Mathf.Sin(unghi * Mathf.Deg2Rad), Mathf.Cos(unghi * Mathf.Deg2Rad));   // from where it hits, up to where it comes from
-            var p = r.ratat ? new Vector2(lt.centru.x - m_Sens * lt.latime * 0.42f, lt.sus - lt.inaltime * 0.84f)
-                            : new Vector2(lt.centru.x - m_Sens * lt.latime * 0.08f, lt.sus - lt.inaltime * 0.2f);
+            float hRef = Mathf.Min(lt.inaltime, 7f);
+            bool rataRaza = r.ratat && k < m_Ratare.Length;
+            if (rataRaza && !m_RatarePusa[k])
+            {
+                m_Ratare[k] = new Vector2(lt.centru.x + m_Sens * (lt.latime * 0.5f + hRef * 0.2f), lt.sol + hRef * 0.05f);
+                m_RatarePusa[k] = true;
+            }
+            var p = rataRaza ? m_Ratare[k] : Piept(lt);
+            int strat = rataRaza ? k_Spate : k_Fata;
             var start = p + dir * ((susEcran + 1.5f - p.y) / dir.y);
             float creste = Mathf.Clamp01(u / 0.1f);
             float a = Mathf.Clamp01(u / 0.04f) * Mathf.Clamp01((0.85f - u) / 0.35f) * efecte;
             // the more damage, the thicker the ray (a little; asked by the author)
             float gros = r.ratat ? 0.8f : Mathf.Clamp(0.8f + 0.1f * r.dauna, 0.8f, 1.5f);
-            float hRef = Mathf.Min(lt.inaltime, 7f);
             if (m_Ef.raza != null)
             {
                 var capat = Vector2.Lerp(start, p, creste);
-                var sr = Ia(m_Ef.raza, k_Fata);
+                var sr = Ia(m_Ef.raza, strat);
                 var sb = m_Ef.raza.bounds;
                 float lung = (start - capat).magnitude;
                 sr.transform.position = (start + capat) * 0.5f;
@@ -231,7 +241,7 @@ namespace FangsHonor.Lupta
             }
             if (creste < 1f) return;
             float v = u - 0.1f;   // since it hit
-            Rotund(Ia(EfecteLumina.Halou, k_Fata), p, hRef * 0.5f * gros, new Color(1f, 0.72f, 0.38f, 0.65f * Mathf.Exp(-v * 3f) * efecte));
+            Rotund(Ia(EfecteLumina.Halou, strat), p, hRef * 0.5f * gros, new Color(1f, 0.72f, 0.38f, 0.65f * Mathf.Exp(-v * 3f) * efecte));
             if (!r.ratat) Rotund(Ia(EfecteLumina.Halou, k_Spate), Piept(lt), lt.inaltime * 0.9f, new Color(1f, 0.55f, 0.2f, 0.3f * Mathf.Exp(-v * 2.5f) * efecte));
             // sparks bursting from where it hit, away from where it came, and falling again
             for (int j = 0; j < 16; j++)
@@ -242,7 +252,7 @@ namespace FangsHonor.Lupta
                 float ung = (Mathf.Lerp(-10f, 150f, z1) - unghi * 1.5f) * Mathf.Deg2Rad, vit = lt.inaltime * Mathf.Lerp(0.5f, 1.4f, z2);
                 if (m_Sens < 0f) ung = Mathf.PI - ung;
                 var q = p + new Vector2(Mathf.Cos(ung), Mathf.Sin(ung)) * vit * t + new Vector2(0f, -lt.inaltime * 1.8f * t * t);
-                Rotund(Ia(EfecteLumina.Scanteie, k_Fata), q, lt.inaltime * Mathf.Lerp(0.035f, 0.07f, z3) * gros,
+                Rotund(Ia(EfecteLumina.Scanteie, strat), q, lt.inaltime * Mathf.Lerp(0.035f, 0.07f, z3) * gros,
                        new Color(1f, Mathf.Lerp(0.6f, 0.9f, z1), 0.35f, efecte * Mathf.Clamp01(1f - t / 0.7f)));
             }
         }
@@ -393,7 +403,7 @@ namespace FangsHonor.Lupta
         Vector2 Punct(Lovitura.Loc l, Vector2 f) =>
             new Vector2(l.centru.x - l.latime * 0.5f + (m_Sens > 0f ? f.x : 1f - f.x) * l.latime, l.sus - f.y * l.inaltime);
 
-        static Vector2 Piept(Lovitura.Loc l) => new Vector2(l.centru.x, l.sus - l.inaltime * 0.33f);
+        static Vector2 Piept(Lovitura.Loc l) => l.piept != Vector2.zero ? l.piept : new Vector2(l.centru.x, l.sus - l.inaltime * 0.33f);
         static Vector2 Cap(Lovitura.Loc l) => new Vector2(l.centru.x, l.sus - l.inaltime * 0.11f);
 
         /// <summary>A sprite as wide as <paramref name="d"/> (square scale), turned by <paramref name="unghi"/>.</summary>

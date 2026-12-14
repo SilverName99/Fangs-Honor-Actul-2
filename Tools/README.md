@@ -61,6 +61,13 @@ Scrie și un `.json` cu pivotul.
 - cu `--denoise`, netezește granulația unei imagini salvate cu paletă de 256 de culori, păstrând marginile;
 - o decupează cu o margine goală: la o figură întreagă, tălpile nu ating marginea, iar lovitura n-o ia drept tăiată.
 
+`lumina_rotunda.py in.png out.png --margine 100,80 --lumina fx,fy,raza [--lumina ...] [--puncte ...]` întregește o lumină desenată (de exemplu în jurul unei mâini) pe care curățarea a lăsat-o zdrențuită sau pe care marginea desenului a tăiat-o:
+- lărgește pânza cu pixeli goi, sus și la fel în ambele lături (nu jos: tălpile rămân pe loc);
+- estompează lin, de-a lungul vechii margini, partea străvezie a luminii tăiate (figura rămâne);
+- pune sub imagine, la fiecare lumină, o strălucire rotundă în culoarea ei: unde imaginea e opacă nu se schimbă nimic, iar unde e străvezie se vede strălucirea, așa că lumina pare întreagă și rotundă.
+
+Scrie cu cât a crescut înălțimea (mărimea abilității, `parte`, crește la fel) și unde ajung în noua imagine punctele date (de exemplu `palme`).
+
 `iconita_clepsidra.py out.png` desenează clepsidra aurie a butonului „Așteaptă” (provizorie, în stilul celorlalte iconițe).
 
 `crop_alpha.py in.png out.png --height 512` taie o imagine cu fundal transparent pe ce se vede din ea și, opțional, o aduce la o înălțime. Un obiect generat (de exemplu torța) are astfel mărimea și pivotul lui, nu ale pânzei goale din jur.
@@ -179,7 +186,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
       - O imagine mai lată de 4096 px se importă până la 8192.
     - Scena făcută intră în Build Settings, ca panoul de test s-o poată deschide.
 - `LovituraBuilder.cs`
-  - `Build`: din `Surse/lovituri.txt`, fișa de lovituri a fiecărui personaj (`ImaginiLovitura`, în `Assets/Art/Lovituri/`): imaginea cu el lovind și cea cu el lovit, importate ca sprite-uri. Află singur la ce margini e tăiată fiecare imagine (pixeli opaci pe margine), ca lupta să țină marginile acelea în afara ecranului. Imaginile vin tăiate la alfa fără margine (`crop_alpha.py --margin 0`).
+  - `Build`: din `Surse/lovituri.txt`, fișa de lovituri a fiecărui personaj (`ImaginiLovitura`, în `Assets/Art/Lovituri/`): imaginea cu el lovind și cea cu el lovit, importate ca sprite-uri. Află singur la ce margini e tăiată fiecare imagine (pixeli opaci pe margine), ca lupta să țină marginile acelea în afara ecranului. Măsoară și unde e pieptul în fiecare imagine: mijlocul pixelilor opaci din jumătatea de sus a figurii, socotită de la ce e desenat, nu de la marginea imaginii. Acolo cad razele și strălucirile, oricum ar sta figura (un lup ridicat în două labe, un orc aplecat). Imaginile vin tăiate la alfa fără margine (`crop_alpha.py --margin 0`).
   - Lupta le ia prin `battle=` (două câmpuri în plus), iar componenta `Lovitura` le arată.
   - Opțional, o fișă mai are imaginea „ferit”, arătată când o lovitură îl ratează, și pe cea „în picioare” (desenul lui de pe câmp), arătată când un tovarăș îl apără. Fiecare imagine își are mărimea ei față de el pe câmp.
   - Și imaginea „căzut”: lui rămâne pe câmp de la căderea lui până la sfârșitul luptei (sau până îl ridică Vindecarea) și respiră ușor din cod (`SemnePeCamp`). Mărimea ei e înălțimea față de el în picioare; un al treilea câmp, `1`, o marchează provizorie (de hotărât).

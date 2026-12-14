@@ -349,7 +349,7 @@ namespace FangsHonor.Lupta
             if (corp != null) sr.sharedMaterial = corp.sharedMaterial;   // lit by the scene, like the ground
             var sg = l.GetComponent<SortingGroup>();
             if (sg != null) sr.sortingLayerID = sg.sortingLayerID;
-            sr.sortingOrder = -50;   // under all the fighters
+            sr.sortingOrder = -15;   // on the road (-20), under the fighters and the signs on the ground (-10)
             float w = Mathf.Clamp(b.size.x * 0.8f, 2f, 4.5f) * marime;
             float k = w / ef.arsura.bounds.size.x;
             go.transform.position = new Vector3(b.center.x + langa * b.size.x, b.min.y + w * 0.02f, 0f);

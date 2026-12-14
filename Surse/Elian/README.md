@@ -74,14 +74,20 @@ Autorul le-a făcut în ChatGPT; originalele stau în `Fangs&Honor Visual Novel/
 
 **În joc**, ca la Vale și Roderick: `python Tools/img/curata_desen.py Surse/Elian/elian_<nume>.png Assets/Art/Lovituri/Elian_<Nume>.png --margin 4 --denoise 5` (Vindecarea, LuminaOrbitoare, ScutulDeLumina, RazeleArzatoare, Lovit, Ferit, Cazut), iar iconițele cu `pregateste_interfata.py ... iconite` (în `Assets/Art/Interfata/Abilitati/Elian_*.png`).
 
+La **Razele arzătoare**, lumina din mâna dreaptă e desenată ca un fum de lumină. După curățare, părțile ei subțiri rămân străvezii, iar pe fundalul întunecat arată ca o bucată tăiată din lumină. Lumina din stânga o tăia marginea de sus a desenului. **Cerut de autor** (14 decembrie 2026): să nu mai pară tăiată. Imaginea din joc trece și prin `Tools/img/lumina_rotunda.py`, care pune sub fiecare mână o strălucire rotundă în culoarea luminii:
+
+`python Tools/img/lumina_rotunda.py Assets/Art/Lovituri/Elian_RazeleArzatoare.png Assets/Art/Lovituri/Elian_RazeleArzatoare.png --margine 100,80 --lumina 0.866,0.101,0.085 --lumina 0.19,0.06,0.07 --puncte "0.151,0.045;0.864,0.108"`
+
+Pânza crește cu 100 px sus și câte 80 px în lături (1002×1526 → 1162×1626), ca strălucirile să se stingă înainte de margine. Mărimea abilității crește la fel, de la 1,15 la 1,225, așa că figura rămâne cât era. Palmele ajung la 0,199/0,104 și 0,814/0,163.
+
 **Mărimea**, potrivită după cap cu `Elian_Stat.png`: Vindecarea 1,03, Lumina orbitoare 1,10, Scutul 1,036, Razele 1,15, Lovit 1,04, Ferit 1,05. Căzut: înălțimea imaginii e 0,35 din el în picioare, iar lungimea ei cam cât el în picioare.
 
-**Palmele** din care pleacă lumina, în fiecare imagine (`palme=` în `Surse/luptatori.txt`): Vindecarea 0,661/0,213 și 0,925/0,18; Lumina orbitoare 0,864/0,09; Scutul, ovalul din mână, 0,843/0,153; Razele, ambele mâini ridicate, 0,151/0,045 și 0,864/0,108.
+**Palmele** din care pleacă lumina, în fiecare imagine (`palme=` în `Surse/luptatori.txt`): Vindecarea 0,661/0,213 și 0,925/0,18; Lumina orbitoare 0,864/0,09; Scutul, ovalul din mână, 0,843/0,153; Razele, ambele mâini ridicate, 0,199/0,104 și 0,814/0,163 (pe imaginea lărgită; pe cea curățată erau 0,151/0,045 și 0,864/0,108).
 
 **Efectele** se mișcă în joc și sunt alese de Claude (cu mână liberă de la autor); vezi `Surse/Efecte/lumina/README.md`:
 - **Vindecarea:** lumina curge din palmă spre aliat, care se luminează cald, cu scântei care urcă și viața primită (verde). Un căzut e ridicat: o rază cade pe el și se ridică.
 - **Lumina orbitoare:** o rază scurtă din palmă și un fulger alb pe fața inamicului, cu „Orbit”; apoi, pe câmp, semnul mic de orbit deasupra lui, cât își pierde tura. Poate rata (precizia lui contra eschivei).
 - **Scutul de lumină:** lumina curge spre aliat, iar scutul apare în fața lui și rămâne pe câmp, pâlpâind, până oprește o lovitură. Atunci se sparge în cioburi de lumină, cu „Oprit”.
-- **Razele arzătoare:** pe fiecare inamic de pe linia aleasă cade o rază, una după alta. Razele vin oblic, din stânga sus, mai groase cu cât e dauna mai mare, și se opresc pe inamic, cu scântei acolo unde îl ating (cerut de autor). Una care ratează intră în pământ lângă el și lasă urma arsă; una care nimerește lasă la picioarele lui doar o urmă mică, din scânteile care cad.
+- **Razele arzătoare:** pe fiecare inamic de pe linia aleasă cade o rază, una după alta. Razele vin oblic, din stânga sus, mai groase cu cât e dauna mai mare, și se opresc pe inamic, cu scântei acolo unde îl ating (cerut de autor). Cad pe pieptul lui, măsurat în imaginea lui de `LovituraBuilder`; înainte, la o imagine cu loc gol deasupra capului (orcul lovit), se opreau deasupra lui (cerut de autor, 14 decembrie 2026). Una care ratează cade în spatele lui (cerut de autor): trece pe după el, desenată în spatele imaginii lui, și intră în pământ dincolo de spatele lui, unde se vede, deasupra panoului. Pe câmp, urma arsă rămâne tot în spatele lui (peste drum, sub luptători; înainte stătea sub drum și nu se vedea); una care nimerește lasă la picioarele lui doar o urmă mică, din scânteile care cad.
 
 **Căzut:** imaginea autorului, culcat, pe câmp până la sfârșitul luptei, respirând ușor din cod (`SemnePeCamp`).

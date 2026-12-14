@@ -356,8 +356,8 @@ namespace FangsHonor.Lupta
                 var t = r.tinta;
                 if (a.PeInamici)
                 {
-                    if (a.vizual == EfectVizual.Raze)   // burnt marks: a ray that missed went into the ground beside him; one that hit stopped on him, its sparks falling at his feet
-                        SemnePeCamp.Arsura(t, r.ratat ? 1f : 0.55f, r.ratat ? 0.42f * Mathf.Sign(cine.transform.position.x - t.transform.position.x) : 0f);
+                    if (a.vizual == EfectVizual.Raze)   // burnt marks: a ray that missed went into the ground behind him (asked by the author); one that hit stopped on him, its sparks falling at his feet
+                        SemnePeCamp.Arsura(t, r.ratat ? 1f : 0.55f, r.ratat ? 0.6f * Mathf.Sign(t.transform.position.x - cine.transform.position.x) : 0f);
                     if (r.ratat) continue;
                     if (r.oprit)
                     {
