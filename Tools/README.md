@@ -110,6 +110,20 @@ Opțiunile:
 
 Exemple: `Surse/Fundaluri/Trecere/README.md`.
 
+`oglinda.py in.png out.png [--check c.png]` face un strat să se repete **prin oglindire**: imaginea întreagă, apoi aceeași imagine întoarsă în oglindă (cerut de autor, 14 decembrie 2026).
+- Nu taie nimic, îmbinările se continuă pixel cu pixel, iar stratul e de două ori mai lung, deci se repetă de două ori mai rar. E metoda de folosit când `tile_h.py` lasă o dungă sau pete la îmbinare ori când repetarea iese mai scurtă decât ecranul.
+- Ce se poate vedea sunt cele două axe ale oglinzii (la capătul stratului și la mijlocul lui): un copac sau un pâlc apare de două ori, față în față, iar liniile oblice fac un „V”. Acoperă-le cu ceva **pe același strat** (pe alt strat, paralaxa îl mută de pe axă) sau repictează partea din dreapta a axei cu `axa_oglinda.py`.
+- Lumina se întoarce în jumătatea oglindită (soarele bate din partea cealaltă). La departe și la mijloc nu se observă; la drum și la prim-plan s-ar putea vedea.
+- O imagine mai lată de 4096 px se importă cu limita 8192 (`FundalBuilder` o pune singur), deci rămâne clară.
+- Folosit la câmpie (mijlocul și departele): `Surse/Fundaluri/Campie/README.md`.
+
+`axa_oglinda.py pregateste|lipeste ...` strică simetria la o axă a unui strat oglindit:
+- `pregateste` taie o fâșie de 1800 px în jurul axei (`--axa capat` sau `mijloc`), pusă peste o culoare de cer, și o mască peste partea din dreapta a axei. Cu `--sterge-deasupra Y` scoate întâi ce stă deasupra rândului Y în dreapta (un copac de care vrei să scapi), ca repictarea să nu-l continue.
+- Fâșia se repictează cu FLUX 3.1 Image după mască (cam 2 credite): promptul cere să continue partea din stânga, dar clar altfel, nu în oglindă. Cele două părți sunt aceeași imagine, deci repictarea doar o continuă; nu are de legat lucruri diferite, ca la o îmbinare tăiată.
+- `lipeste` o pune înapoi: îi potrivește lumina spre ambele margini, o leagă în dreapta pe drumul unde diferă cel mai puțin (fără amestec lat, deci fără pete) și scoate culoarea cerului. `--ceata-pana Y` păstrează marginea de ceață dreaptă la un strat îndepărtat; `--acopera` acoperă cu iarba de alături o rămășiță pe care repictarea a lăsat-o (de exemplu un trunchi).
+
+`ceata_orizont.py in.png out.png` pune o bandă de ceață peste vârful unui strat îndepărtat, la fel pe toată lățimea: golurile dintre dealuri se umplu cu ceață, pământul de sub vârf devine tot mai cețos spre el, iar vârful se pierde în cer. Ascunde siluetele tăiate ale dealurilor (de exemplu o umbră care se termină ca un vârf de stâncă). Rândurile se aleg cu `--color-rows`, `--fill`, `--front` și `--fade`.
+
 `egalizeaza.py in.png out.png [--sigma 90] [--strength 0.7] [--rows y0,y1] [--wrap] [--color]` netezește lumina și umbra mare dintr-un strat, păstrându-i textura.
 - Rezolvă umbrele pictate pe care nu le aruncă nimic și care revin la fiecare repetare, sau o pată de soare cu marginea dreaptă.
 - `--wrap` măsoară și peste lipitura repetării, ca stratul să se repete în continuare fără cusătură.
