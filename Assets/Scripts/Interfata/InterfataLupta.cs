@@ -96,12 +96,15 @@ namespace FangsHonor.Interfata
         class Bara
         {
             public RectTransform root;
-            public UnityEngine.UI.Image viata, armura;
+            public UnityEngine.UI.Image viata, armura, capat;
             public UnityEngine.UI.Image[] stari, rame;
+            public Stare[] ce;   // what each square shows, for its explanation under the mouse
             public Vector3 sus, jos;   // over the head and under the feet, from where he stands (taken once)
             public bool masurat;
         }
         readonly Dictionary<InLupta, Bara> m_BareLuptatori = new Dictionary<InLupta, Bara>();
+        Bara m_StareBara;   // the status square whose explanation shows (the mouse on it)
+        int m_StareIdx;
         readonly Dictionary<InLupta, Vector3> m_Crestet = new Dictionary<InLupta, Vector3>();   // over the head, from where he stands (taken once)
 
         InLupta m_Curent, m_SubMouse;
@@ -924,28 +927,47 @@ namespace FangsHonor.Interfata
         {
             var b = new Bara();
             b.root = Ui.Nou("Bara " + l.name, m_Bare);
-            b.root.sizeDelta = new Vector2(136f, 15f);
-            var fond = Ui.Imagine("Fond", b.root, null, new Color(0.04f, 0.03f, 0.03f, 0.92f));
+            // the author's bar (14 December 2026): the empty bronze bar behind; in its opening the red of the health and,
+            // after it, the grey of the armour, each shown as far as it goes; the bronze frame over them cuts their
+            // corners at its bevelled ends (Tools/img/bara_viata.py)
+            b.root.sizeDelta = new Vector2(150f, 150f / k_BaraAspect);
+            var fond = Ui.Imagine("Fond", b.root, tema.barutaGoala);
             Ui.Umple(fond.rectTransform);
             fond.raycastTarget = false;
-            b.viata = Ui.Imagine("Viata", b.root, null, new Color(0.82f, 0.14f, 0.1f));
-            b.armura = Ui.Imagine("Armura", b.root, null, new Color(0.7f, 0.7f, 0.74f));
-            foreach (var p in new[] { b.viata, b.armura }) p.raycastTarget = false;
-            var rama = Ui.Imagine("Rama", b.root, tema.sectiune);
-            rama.type = UnityEngine.UI.Image.Type.Sliced;
-            rama.pixelsPerUnitMultiplier = 8f;
-            rama.fillCenter = false;
-            Ui.Umple(rama.rectTransform, -2f, -2f);
+            var interior = Ui.Nou("Interior", b.root);
+            interior.anchorMin = k_BaraDeschisMin;
+            interior.anchorMax = k_BaraDeschisMax;
+            interior.offsetMin = interior.offsetMax = Vector2.zero;
+            b.armura = Ui.Imagine("Armura", interior, tema.barutaArmura);
+            b.viata = Ui.Imagine("Viata", interior, tema.barutaViata);
+            foreach (var p in new[] { b.viata, b.armura })
+            {
+                Ui.Umple(p.rectTransform);
+                p.type = UnityEngine.UI.Image.Type.Filled;   // shown as far as it goes, not squeezed
+                p.fillMethod = UnityEngine.UI.Image.FillMethod.Horizontal;
+                p.fillOrigin = (int)UnityEngine.UI.Image.OriginHorizontal.Left;
+                p.raycastTarget = false;
+            }
+            b.capat = Ui.Imagine("Capat", interior, null, new Color(0.05f, 0.02f, 0.02f, 0.85f));   // the dark line where the red ends
+            b.capat.raycastTarget = false;
+            var rama = Ui.Imagine("Rama", b.root, tema.barutaRama);
+            Ui.Umple(rama.rectTransform);
             rama.raycastTarget = false;
             b.stari = new UnityEngine.UI.Image[3];
             b.rame = new UnityEngine.UI.Image[3];
+            b.ce = new Stare[3];
             for (int i = 0; i < 3; i++)
             {
                 var r = Ui.Imagine("Stare", b.root, tema.sectiune);
                 r.type = UnityEngine.UI.Image.Type.Sliced;
                 r.pixelsPerUnitMultiplier = 7f;
-                r.raycastTarget = false;
-                Ui.Pune(r.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(22f, 22f), new Vector2(i * 25f, -4f));
+                // the mouse on it: a card with what it is and what it does (asked by the author)
+                int k = i;
+                var m = LaMouse.Pe(r.gameObject);
+                m.intra = () => ArataStare(b, k);
+                m.iese = AscundeStare;
+                // over the bar (asked by the author: under it, those of the low line went under the bottom panel)
+                Ui.Pune(r.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 0f), new Vector2(22f, 22f), new Vector2(i * 25f, 4f));
                 var ic = Ui.Imagine("Iconita", r.rectTransform, null);
                 Ui.Umple(ic.rectTransform, 3f, 3f);
                 ic.preserveAspect = true;
@@ -967,8 +989,18 @@ namespace FangsHonor.Interfata
                 b.root.gameObject.SetActive(vede);
                 if (!vede || cam == null) continue;
                 var (pv, pa) = l.Parti();
-                Pune(b.viata.rectTransform, 0f, pv);
-                Pune(b.armura.rectTransform, pv, pv + pa);
+                b.viata.fillAmount = pv;
+                b.armura.fillAmount = pv + pa;
+                bool capat = pv > 0.001f && pv < 0.999f;
+                b.capat.enabled = capat;
+                if (capat)
+                {
+                    var cr = b.capat.rectTransform;
+                    cr.anchorMin = new Vector2(pv, 0f);
+                    cr.anchorMax = new Vector2(pv, 1f);
+                    cr.sizeDelta = new Vector2(1.5f, 0f);
+                    cr.anchoredPosition = Vector2.zero;
+                }
                 int i = 0;
                 foreach (var s in l.stari)
                 {
@@ -976,10 +1008,12 @@ namespace FangsHonor.Interfata
                     var sp = IconitaStare(s.efect);
                     if (sp == null) continue;
                     b.stari[i].sprite = sp;
+                    b.ce[i] = s;
                     b.rame[i].gameObject.SetActive(true);
                     i++;
                 }
-                for (; i < 3; i++) b.rame[i].gameObject.SetActive(false);
+                for (; i < 3; i++) { b.rame[i].gameObject.SetActive(false); b.ce[i] = null; }
+                if (m_StareBara == b && (b.ce[m_StareIdx] == null || !b.root.gameObject.activeInHierarchy)) AscundeStare();   // it went (ran out, or he fell)
                 // above the head on the high line, under the feet on the low one; measured once from where he stands,
                 // so the bar does not shake as his sword and breath move his box
                 if (!b.masurat)
@@ -996,17 +1030,14 @@ namespace FangsHonor.Interfata
                 var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(lume)));
                 b.root.anchorMin = b.root.anchorMax = new Vector2(0.5f, 0.5f);
                 b.root.pivot = new Vector2(0.5f, sus ? 0f : 1f);
-                b.root.anchoredPosition = pos + new Vector2(0f, sus ? 26f : 0f);   // above: room for the statuses under it
+                b.root.anchoredPosition = pos;   // the statuses stand over the bar
             }
         }
 
-        static void Pune(RectTransform rt, float de, float pana)
-        {
-            rt.anchorMin = new Vector2(de, 0f);
-            rt.anchorMax = new Vector2(Mathf.Max(de, pana), 1f);
-            rt.offsetMin = new Vector2(2f, 2f);
-            rt.offsetMax = new Vector2(-2f, -2f);
-        }
+        /// <summary>The author's bar: its width against its height, and its opening (where the red and grey show), as parts of
+        /// it from its bottom left corner; measured by Tools/img/bara_viata.py.</summary>
+        const float k_BaraAspect = 9.156f;
+        static readonly Vector2 k_BaraDeschisMin = new Vector2(0.0268f, 0.2406f), k_BaraDeschisMax = new Vector2(0.9717f, 0.7594f);
 
         Sprite IconitaStare(Efect e) => e switch
         {
@@ -1180,7 +1211,7 @@ namespace FangsHonor.Interfata
             if (l == null)
             {
                 m_CarteL.gameObject.SetActive(false);
-                AscundeCarte();
+                if (m_StareBara == null) AscundeCarte();   // not the card of the status square the mouse came onto
             }
             else
             {
@@ -1208,6 +1239,47 @@ namespace FangsHonor.Interfata
                 AscundeCarte();
             }
             Actualizeaza();
+        }
+
+        /// <summary>The card of a status square under the mouse: what it is, what it does and how long it stays.</summary>
+        void ArataStare(Bara b, int k)
+        {
+            var s = b.ce[k];
+            if (s == null || m_Intunecat || m_Ascuns) return;
+            var (titlu, text) = ExplicaStare(s);
+            ArataCarte(titlu, text, b.rame[k].rectTransform, 8f);
+            m_StareBara = b;
+            m_StareIdx = k;
+        }
+
+        void AscundeStare()
+        {
+            if (m_StareBara == null) return;
+            m_StareBara = null;
+            AscundeCarte();
+        }
+
+        /// <summary>A status in words: its name, what it does (with its numbers) and how long it stays.</summary>
+        static (string, string) ExplicaStare(Stare s)
+        {
+            string runde = $"Încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}.";
+            return s.efect switch
+            {
+                Efect.Sangerare => ("Sângerează", $"La începutul fiecărei ture a lui pierde {s.tarie}: întâi din armură, apoi din viață.\n<i>{runde}</i>"),
+                Efect.Ametire => ("Amețit", $"Își pierde tura următoare.\n<i>{runde}</i>"),
+                Efect.Garda => ("În gardă", $"Are {s.tarie} armură în plus. Loviturile o iau pe ea întâi, înaintea armurii lui și a vieții.\n<i>{runde}</i>"),
+                Efect.Aparat => ("Apărat", s.dinPartea != null
+                    ? $"Loviturile îndreptate spre el le primește {s.dinPartea.Nume}.\n<i>Până la tura lui {s.dinPartea.Nume}.</i>"
+                    : "Loviturile îndreptate spre el le primește un camarad."),
+                Efect.Marcat => ("Însemnat de dragon", $"Primește cu {s.tarie}% mai multe daune.\n<i>{runde}</i>"),
+                Efect.Incurajare => ("Îmbărbătat", $"Are {s.tarie} precizie și {s.tarie}% șansă de lovitură critică în plus.\n<i>{runde}</i>"),
+                Efect.Riposta => ("Gata de ripostă", $"Cine îl lovește de aproape primește înapoi lovitura lui de bază, chiar după lovitură.\n<i>{runde}</i>"),
+                Efect.Atac => ("Atac în plus", $"Face cu {s.tarie}% mai multe daune.\n<i>{runde}</i>"),
+                Efect.Orbit => ("Orbit", $"Lumina l-a orbit: își pierde tura următoare.\n<i>{runde}</i>"),
+                Efect.ScutLumina => ("Scut de lumină", "Oprește în întregime următoarea lovitură: fără daune și fără efect. Apoi se sparge.\n<i>Ține până oprește o lovitură.</i>"),
+                Efect.Zid => ("Zidul", $"Loviturile îndreptate spre cei din spatele lui, de pe linia lui, le primește el. Cât ține, are și armură în plus (vezi „În gardă”).\n<i>{runde}</i>"),
+                _ => (NumeStare(s.efect), runde),
+            };
         }
 
         static string NumeStare(Efect e) => e switch
@@ -1250,6 +1322,7 @@ namespace FangsHonor.Interfata
 
         void ArataCarte(string titlu, string text, RectTransform langa, float peste)
         {
+            m_StareBara = null;   // another card in its place (a status square's sets itself again after)
             m_CarteText.text = $"<size=120%><b>{titlu}</b></size>\n{text}";
             m_Carte.gameObject.SetActive(true);
             m_Carte.sizeDelta = new Vector2(380f, 70f + m_CarteText.GetPreferredValues(m_CarteText.text, 312f, 0f).y);

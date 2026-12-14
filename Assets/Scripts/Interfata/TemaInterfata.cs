@@ -136,6 +136,16 @@ namespace FangsHonor.Interfata
         [Tooltip("Zidul lui Bram: loviturile spre cei din spatele lui, de pe linia lui, le primește el.")]
         public Sprite stareZid;
 
+        [Header("Bara de viață și armură de deasupra luptătorilor (a autorului, 14 decembrie 2026)")]
+        [Tooltip("Bara goală: rama de bronz cu interiorul întunecat (spatele barei).")]
+        public Sprite barutaGoala;
+        [Tooltip("Rama de bronz cu deschizătura străvezie, pusă peste umpluturi: capetele ei teșite le taie colțurile.")]
+        public Sprite barutaRama;
+        [Tooltip("Roșul vieții, cât e deschizătura de lung.")]
+        public Sprite barutaViata;
+        [Tooltip("Griul armurii, cât e deschizătura de lung.")]
+        public Sprite barutaArmura;
+
         [Header("Ceasul")]
         public Sprite ceasDisc;
         public Sprite ceasRama;

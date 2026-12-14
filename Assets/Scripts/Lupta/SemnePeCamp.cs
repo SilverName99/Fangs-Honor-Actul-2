@@ -130,12 +130,13 @@ namespace FangsHonor.Lupta
                 m_Scut.enabled = m_ScutHalou.enabled = scut;
                 if (scut)
                 {
-                    float k = h * 0.6f / ef.scut.bounds.size.y * (1f + 0.012f * Mathf.Sin(t * 2.1f));
+                    float k = h * LuminaInLovitura.k_ScutH / ef.scut.bounds.size.y * (1f + 0.012f * Mathf.Sin(t * 2.1f));
+                    m_Scut.flipX = fata < 0f;   // the author's shield has its bright rim to the right: towards the foes
                     var p = new Vector3(b.center.x + fata * b.size.x * 0.36f, b.min.y + h * 0.5f, 0f);
                     m_Scut.transform.position = p;
                     m_Scut.transform.localScale = new Vector3(k, k, 1f);
                     float a = 0.32f + 0.05f * Mathf.Sin(t * 3.3f) + 0.03f * Mathf.Sin(t * 11.7f) + 0.03f * Mathf.PerlinNoise(t * 4f, 0.3f);
-                    m_Scut.color = new Color(1f, 0.84f, 0.58f, a);
+                    m_Scut.color = LuminaInLovitura.k_ScutCuloare * new Color(1f, 1f, 1f, a);
                     float kh = h * 0.9f / EfecteLumina.Halou.bounds.size.y;
                     m_ScutHalou.transform.position = p;
                     m_ScutHalou.transform.localScale = new Vector3(kh * 0.8f, kh, 1f);

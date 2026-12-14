@@ -31,6 +31,11 @@ namespace FangsHonor.Lupta
         const int k_Spate = -37;   // behind the images (over the blurred fight at -40, under the ones struck at -30)
         const int k_Fata = -14;    // over the images and the weapon's trail, under the blood and the numbers
 
+        /// <summary>The shield of light (the author's, from Act 1): as tall as the one it guards (asked by the author), and
+        /// its tint (it is golden already: only a little warmer).</summary>
+        public const float k_ScutH = 1f;
+        public static readonly Color k_ScutCuloare = new Color(1f, 0.94f, 0.82f, 1f);
+
         /// <param name="nou">Makes a renderer on the strike's layer, at a sorting order, with a material.</param>
         public LuminaInLovitura(Func<int, Material, SpriteRenderer> nou)
         {
@@ -154,7 +159,7 @@ namespace FangsHonor.Lupta
 
         void ScutNou(Lovitura.Loc at, Lovitura.Loc lt, float dupa, float efecte, int k, bool flux)
         {
-            var scut = new Vector2(lt.centru.x + m_Sens * lt.latime * 0.38f, lt.sus - lt.inaltime * 0.45f);
+            var scut = new Vector2(lt.centru.x + m_Sens * lt.latime * 0.38f, lt.sus - lt.inaltime * 0.5f);   // as tall as he is, over his middle
             if (flux && m_Ef.flux != null)
             {
                 var de = Palma(at);
@@ -167,8 +172,10 @@ namespace FangsHonor.Lupta
             float vine = Mathf.Clamp01((dupa - 0.12f) / 0.3f);
             float marime = Mathf.Lerp(0.6f, 1f, vine) + 0.08f * Mathf.Sin(vine * Mathf.PI);
             float alfa = vine * (0.5f + 0.06f * Mathf.Sin(dupa * 13f) + 0.04f * Mathf.Sin(dupa * 31f)) * efecte;
-            float h = lt.inaltime * 0.62f * marime;
-            Inalt(Ia(m_Ef.scut, k_Fata), scut, h, 0f, new Color(1f, 0.84f, 0.58f, alfa));
+            float h = lt.inaltime * k_ScutH * marime;
+            var ss = Ia(m_Ef.scut, k_Fata);
+            ss.flipX = m_Sens < 0f;   // the author's shield is drawn with its bright rim to the right: towards the foes
+            Inalt(ss, scut, h, 0f, k_ScutCuloare * new Color(1f, 1f, 1f, alfa));
             Rotund(Ia(EfecteLumina.Halou, k_Spate), scut, h * 1.4f, new Color(1f, 0.7f, 0.35f, 0.22f * vine * efecte));
             float sclipire = Mathf.Clamp01(1f - Mathf.Abs(dupa - 0.3f) / 0.15f);   // a flash as it closes
             Rotund(Ia(EfecteLumina.Halou, k_Fata), scut, h * 0.9f, new Color(1f, 0.92f, 0.75f, 0.45f * sclipire * efecte));
@@ -328,17 +335,22 @@ namespace FangsHonor.Lupta
         void Sparge(Lovitura.Loc lt, float dupa, float efecte, int k)
         {
             if (m_Ef.scut == null) return;
-            var c = new Vector2(lt.centru.x - m_Sens * lt.latime * 0.4f, lt.sus - lt.inaltime * 0.45f);   // between him and the striker
-            float h = lt.inaltime * 0.62f;
+            var c = new Vector2(lt.centru.x - m_Sens * lt.latime * 0.4f, lt.sus - lt.inaltime * 0.5f);   // between him and the striker
+            float h = lt.inaltime * k_ScutH;
+            bool spreStanga = m_Sens > 0f;   // its bright rim towards the striker
             if (dupa < 0.03f)
             {
-                Inalt(Ia(m_Ef.scut, k_Fata), c, h, 0f, new Color(1f, 0.84f, 0.58f, 0.5f * efecte));
+                var s0 = Ia(m_Ef.scut, k_Fata);
+                s0.flipX = spreStanga;
+                Inalt(s0, c, h, 0f, k_ScutCuloare * new Color(1f, 1f, 1f, 0.5f * efecte));
                 return;
             }
             // the blow lands on it: a flash, the shield's light going out, and shards of light flying apart
             float t = dupa - 0.03f;
             Rotund(Ia(EfecteLumina.Halou, k_Fata), c, h * 1.2f, new Color(1f, 0.92f, 0.75f, 0.9f * Mathf.Exp(-t * 7f) * efecte));
-            Inalt(Ia(m_Ef.scut, k_Fata), c, h * (1f + 0.25f * t), 0f, new Color(1f, 0.84f, 0.58f, 0.4f * Mathf.Clamp01(1f - t / 0.18f) * efecte));
+            var s1 = Ia(m_Ef.scut, k_Fata);
+            s1.flipX = spreStanga;
+            Inalt(s1, c, h * (1f + 0.25f * t), 0f, k_ScutCuloare * new Color(1f, 1f, 1f, 0.4f * Mathf.Clamp01(1f - t / 0.18f) * efecte));
             for (int j = 0; j < 22; j++)
             {
                 float z1 = Zar(k * 23 + j), z2 = Zar(k * 23 + j + 22), z3 = Zar(k * 23 + j + 44);
@@ -394,6 +406,7 @@ namespace FangsHonor.Lupta
             sr.sprite = s;
             sr.sharedMaterial = m_Ef.lumina;
             sr.sortingOrder = ordine;
+            sr.flipX = false;
             sr.transform.localRotation = Quaternion.identity;
             sr.enabled = true;
             return sr;

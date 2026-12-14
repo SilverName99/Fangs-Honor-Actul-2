@@ -68,6 +68,8 @@ Scrie și un `.json` cu pivotul.
 
 Scrie cu cât a crescut înălțimea (mărimea abilității, `parte`, crește la fel) și unde ajung în noua imagine punctele date (de exemplu `palme`).
 
+`bara_viata.py [bara_plina.png] [bara_goala.png]` taie bara de viață a autorului (plină și goală) în piesele barei de deasupra luptătorilor: bara goală în spate, rama cu deschizătura străvezie deasupra, roșul vieții și griul armurii. Scrie unde e deschizătura, pentru joc (vezi `Surse/Interfata/README.md`).
+
 `iconita_clepsidra.py out.png` desenează clepsidra aurie a butonului „Așteaptă” (provizorie, în stilul celorlalte iconițe).
 
 `crop_alpha.py in.png out.png --height 512` taie o imagine cu fundal transparent pe ce se vede din ea și, opțional, o aduce la o înălțime. Un obiect generat (de exemplu torța) are astfel mărimea și pivotul lui, nu ale pânzei goale din jur.

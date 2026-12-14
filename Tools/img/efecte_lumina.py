@@ -1,5 +1,6 @@
 """Prepares the light effects of the fight (Elian's powers) from the generated images in Surse/Efecte/lumina:
-light on black (the ray, the shield, the flash, the stream), shown in the game so that they add themselves to what is
+light on black (the ray, the flash, the stream; the shield is the author's, drawn with transparency, and made light on
+black here), shown in the game so that they add themselves to what is
 behind (shader FangsHonor/Lumina), and two images with transparency (the burnt mark, the blinded sign).
 
 - light on black: the near-black is pressed to black (so it adds nothing), the image is cut to its light and made smaller;
@@ -57,8 +58,12 @@ def main():
     a *= np.clip(np.arange(h) / (h * 0.08), 0, 1)[:, None, None]
     salveaza(a, 'Raza.png', inaltime=1360)
 
-    # the shield of light, cut to its light
-    salveaza(taie_lumina(lumina('scut.png')), 'Scut.png', inaltime=900)
+    # the shield of light: the author's, from Act 1 (Surse/Elian/elian_scutul.png, asked by the author on 14 December
+    # 2026, in place of the generated one, Surse/Efecte/lumina/scut.png): drawn with transparency, so it becomes light on
+    # black by its colour times its opacity; cut to its light
+    a = np.array(Image.open(os.path.join(ROOT, 'Surse', 'Elian', 'elian_scutul.png')).convert('RGBA')).astype(np.float32)
+    a = a[:, :, :3] * (a[:, :, 3:4] / 255.0)
+    salveaza(taie_lumina(a), 'Scut.png', inaltime=900)
 
     # the blinding flash
     salveaza(taie_lumina(lumina('fulger.png')), 'Fulger.png', latime=1024)

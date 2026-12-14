@@ -18,6 +18,7 @@ import=Assets/Art/Interfata/Abilitati|512
 import=Assets/Art/Interfata/Mici|128
 import=Assets/Art/Interfata/Cer|512
 import=Assets/Art/Interfata/Decor|512
+import=Assets/Art/Interfata/Bara|1024
 
 # marginile care nu se întind (9-slice), în pixeli: stânga, jos, dreapta, sus
 border=Assets/Art/Interfata/Panou/Panou.png|90,70,90,70
@@ -131,6 +132,14 @@ stareAtac=Assets/Art/Interfata/Abilitati/Roderick_Strigat.png
 stareOrbit=Assets/Art/Efecte/Lumina/Orbit.png
 stareScutLumina=Assets/Art/Interfata/Abilitati/Elian_ScutulDeLumina.png
 stareZid=Assets/Art/Interfata/Abilitati/Bram_Zidul.png
+
+# Bara de viață și armură de deasupra luptătorilor (autorul, 14 decembrie 2026; Actul 2/Personaje/Weathered Bronze Health
+# Bar.png și Empty Ornate Bronze Bar Frame.png, copiate în Surse/Interfata/bara_plina.png și bara_goala.png), tăiată în
+# piese cu: python Tools/img/bara_viata.py
+barutaGoala=Assets/Art/Interfata/Bara/BaraGoala.png
+barutaRama=Assets/Art/Interfata/Bara/BaraRama.png
+barutaViata=Assets/Art/Interfata/Bara/BaraViata.png
+barutaArmura=Assets/Art/Interfata/Bara/BaraArmura.png
 
 # Cursorul mouse-ului (autorul, 14 decembrie 2026; Actul 2/Mouse/ui_cursor.png și ui_cursor_click.png, copiate în
 # Surse/Interfata/cursor.png și cursor_clic.png): mănușa de piele care arată, iar cât e apăsat un buton al mouse-ului,

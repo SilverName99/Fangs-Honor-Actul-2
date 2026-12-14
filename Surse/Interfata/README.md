@@ -183,3 +183,17 @@ S-au făcut cu **GPT Image 2.6** (high, fundal transparent), câte o imagine din
 Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Mouse/` (`ui_cursor.png`, `ui_cursor_click.png`, 100×100), copiate aici ca `cursor.png` și `cursor_clic.png`: o mănușă de piele care arată, iar la clic aceeași mănușă cu vârful degetului aprins.
 - În joc: aduse la 48 px (Lanczos, **propus de Claude**: mărimea obișnuită a unui cursor pe 1080p), în `Assets/Resources/Cursor/Cursor.png` și `CursorClic.png`, importate ca cursoare (rândurile `cursor=` din `Surse/interfata.txt`, `Tools/unity/InterfataBuilder.cs`).
 - `Assets/Scripts/Interfata/CursorJoc.cs` îl pune la pornire și îl păstrează în toate scenele: cursorul obișnuit, iar cât e apăsat un buton al mouse-ului, cel de clic. Vârful degetului e punctul clicului.
+
+## Bara de viață și armură de deasupra luptătorilor (14 decembrie 2026, cerut de autor)
+
+Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Personaje/`: `Weathered Bronze Health Bar.png` (bara plină: roșu pentru viață, gri la capăt pentru armură) și `Empty Ornate Bronze Bar Frame.png` (bara goală). Sunt copiate aici ca `bara_plina.png` și `bara_goala.png`; originalele n-au fost atinse.
+
+`python Tools/img/bara_viata.py` le taie în patru piese, în `Assets/Art/Interfata/Bara/` (rândurile `baruta…` din `Surse/interfata.txt`, câmpurile `baruta…` din temă, ca să nu se încurce cu bara din panoul de jos):
+- `BaraGoala.png`: bara goală, în spate;
+- `BaraRama.png`: aceeași ramă, cu deschizătura străvezie, pusă peste umpluturi: capetele teșite le taie colțurile, iar umbra ei interioară cade peste ele;
+- `BaraViata.png`: roșul din bara plină;
+- `BaraArmura.png`: griul de la capătul ei, oglindit pe toată lungimea.
+
+În joc (`InterfataLupta`), bara are 150 px lățime și proporția desenului (9,156). Roșul și griul se văd cât merg (umplere orizontală), nu se strâng. Ce s-a pierdut rămâne întunecat, ca în bara goală. O linie închisă de 1,5 px desparte roșul de ce urmează, ca în desen. Unealta măsoară unde e deschizătura (x 0,0268–0,9717; y 0,2406–0,7594 de jos) și o scrie; dacă se schimbă desenul, cifrele se pun în `k_BaraDeschisMin/Max`.
+
+**Stările** stau acum în pătrățele deasupra barei, la toți (cerut de autor: sub bară, cele de pe linia de jos intrau sub panoul de jos). Cu mouse-ul pe un pătrățel apare căsuța mică a interfeței, cu numele stării, ce face (cu cifrele ei) și cât mai ține (cerut de autor). Textele sunt propuse de Claude (`ExplicaStare`).
