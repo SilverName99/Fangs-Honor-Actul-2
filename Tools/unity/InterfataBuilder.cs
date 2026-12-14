@@ -44,6 +44,20 @@ public static class InterfataBuilder
             }
         }
         log.Append($"{count} images imported; ");
+        // the mouse cursor's pictures: imported as cursors (readable, uncompressed, no mipmaps), for Cursor.SetCursor
+        foreach (var l in lines.Where(l => l.StartsWith("cursor=")))
+        {
+            string png = l.Substring(7).Trim();
+            if (AssetImporter.GetAtPath(png) == null) AssetDatabase.ImportAsset(png);
+            var ci = AssetImporter.GetAtPath(png) as TextureImporter ?? throw new Exception("no image " + png);
+            ci.textureType = TextureImporterType.Cursor;
+            ci.isReadable = true;
+            ci.mipmapEnabled = false;
+            ci.alphaIsTransparency = true;
+            ci.textureCompression = TextureImporterCompression.Uncompressed;
+            ci.SaveAndReimport();
+            log.Append($"cursor {png}; ");
+        }
 
         var temaLine = lines.FirstOrDefault(l => l.StartsWith("tema="));
         if (temaLine != null)
@@ -61,7 +75,7 @@ public static class InterfataBuilder
             {
                 int eq = l.IndexOf('=');
                 string key = l.Substring(0, eq).Trim(), val = l.Substring(eq + 1).Trim();
-                if (key == "import" || key == "border" || key == "tema") continue;
+                if (key == "import" || key == "border" || key == "tema" || key == "cursor") continue;
                 var p = so.FindProperty(key) ?? throw new Exception("the theme has no field " + key);
                 switch (p.propertyType)
                 {

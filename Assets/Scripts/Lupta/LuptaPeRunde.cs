@@ -306,16 +306,21 @@ namespace FangsHonor.Lupta
             /// <summary>Health given back (Vindecarea); <see cref="ridicat"/>: he was fallen and stands up again.</summary>
             public int vindecat;
             public bool ridicat;
+            /// <summary>Armour given back (Mâna de fierar), as much as was missing.</summary>
+            public int armura;
         }
+
+        /// <summary>The colour of armour numbers: cold steel.</summary>
+        public static readonly Color CuloareArmura = new Color(0.74f, 0.84f, 0.95f);
 
         IEnumerator Executa(InLupta cine, Abilitate a, List<InLupta> tinte, bool raspuns = false)
         {
-            if (a.Loveste)   // a blow meant for a guarded fighter goes to his guard (Vale's Garda)
+            if (a.Loveste)   // a blow meant for a guarded fighter goes to his guard (Vale's Garda), or to the wall before him (Bram's Zidul)
             {
                 var alt = new List<InLupta>();
                 foreach (var t in tinte)
                 {
-                    var p = t.CinePrimeste();
+                    var p = ReguliLupta.CinePrimeste(t, asezare);
                     if (!alt.Contains(p)) alt.Add(p);
                 }
                 tinte = alt;
@@ -387,6 +392,12 @@ namespace FangsHonor.Lupta
                         t.Vindeca(r.vindecat);
                         if (lovitura == null) ui.Numar(t, $"+{r.vindecat}", new Color(0.55f, 0.95f, 0.45f));
                     }
+                    if (a.RefaceArmura)   // Mâna de fierar: his armour beaten straight again
+                    {
+                        t.RefaArmura(r.armura);
+                        if (lovitura == null) ui.Numar(t, r.armura > 0 ? $"+{r.armura} armură" : "Armura e întreagă", CuloareArmura, 26f);
+                    }
+                    if (a.efect == Efect.Zid) t.PuneStare(Efect.Garda, a.efectRunde, a.efectTarie);   // Zidul: armour more while it stands
                     t.PuneStare(a.efect, a.efectRunde, a.efectTarie);
                     if (lovitura == null) ui.Numar(t, a.nume, new Color(1f, 0.85f, 0.4f), 28f);
                 }
@@ -449,6 +460,7 @@ namespace FangsHonor.Lupta
                 r.vindecat = UnityEngine.Random.Range(a.vindecareMin, a.vindecareMax + 1);
                 r.ridicat = !t.Viu;
             }
+            if (a.RefaceArmura) r.armura = t.ArmuraDeRefacut(UnityEngine.Random.Range(a.armuraMin, a.armuraMax + 1));
             return r;
         }
 

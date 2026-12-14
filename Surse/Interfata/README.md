@@ -177,3 +177,9 @@ S-au făcut cu **GPT Image 2.6** (high, fundal transparent), câte o imagine din
 **Ochiul sculptat în piatră** (cerut de autor, să pară parte din panou): GPT Image 2.6, cu ochiul autorului și o bucată din ardezia panoului ca referințe (`referinte/ref_ardezie_panou.png`, din `Panou/PanouLupta.png`); 2 variante, în `generate/variante/ochi_piatra_a.png` și `_b.png`. Autorul a ales-o pe prima, fără urma caldă din pupilă (`decor_ochi_piatra.png`). `python Tools/img/gravura_piatra.py Surse/Interfata/generate/decor_ochi_piatra.png Assets/Art/Interfata/Decor/OchiPiatra.png --gri` o face din aceeași piatră ca panoul: îi ia doar luminozitatea, în culoarea ardeziei, cu reliefului puțin mai blând, și îi estompează marginea într-un oval, ca să se topească în panou. În temă e `decorOchiPiatra`; fără el, revine ochiul auriu (`Decor/OchiDragon.png`, cu o lumină caldă, nemișcată, pe pupilă). Licărirea pupilei e scoasă (autorul n-o vrea).
 
 **Credite:** 5 pe decoruri și 5 pe steaguri, în total **10**, cât a dat autorul (75,25 → 65,25); apoi 2,5 pe stâlpul cu zid (→ 62,75) și 2,5 pe ochiul în piatră (→ 60,25), cerute de autor.
+
+## Cursorul mouse-ului (14 decembrie 2026, cerut de autor)
+
+Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Mouse/` (`ui_cursor.png`, `ui_cursor_click.png`, 100×100), copiate aici ca `cursor.png` și `cursor_clic.png`: o mănușă de piele care arată, iar la clic aceeași mănușă cu vârful degetului aprins.
+- În joc: aduse la 48 px (Lanczos, **propus de Claude**: mărimea obișnuită a unui cursor pe 1080p), în `Assets/Resources/Cursor/Cursor.png` și `CursorClic.png`, importate ca cursoare (rândurile `cursor=` din `Surse/interfata.txt`, `Tools/unity/InterfataBuilder.cs`).
+- `Assets/Scripts/Interfata/CursorJoc.cs` îl pune la pornire și îl păstrează în toate scenele: cursorul obișnuit, iar cât e apăsat un buton al mouse-ului, cel de clic. Vârful degetului e punctul clicului.

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Bram_Despicatura
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: "Despic\u0103tura"
+  descriere: "Despic\u0103 de jos \xEEn sus, cu toat\u0103 puterea: \xEEi atinge pe am\xE2ndoi inamicii din fa\u021B\u0103, sus \u0219i jos, cu 30% mai mult. Doar din fa\u021B\u0103."
+  iconita: {fileID: 21300000, guid: 050bd78a24da7804fbfbbdcc3e9f62be, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: 70afb91c38e944d488304e7bde595e1a, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1.15
+  dinLocuri: 010100000000y
+  peLocuri: 010100000000y
+  peAliati: 0
+  peSine: 0
+  langa: 0
+  siPeSine: 0
+  toateDeodata: 1
+  strapunge: 0
+  deDeparte: 0
+  peLinie: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  armuraMin: 0
+  armuraMax: 0
+  contraMortiVii: 1
+  vizual: 0
+  palme: []
+  daune: 1.3
+  precizie: 0
+  critic: 0
+  efect: 0
+  efectRunde: 0
+  efectTarie: 0
+  dacaLovit: 1
+  urma: 3
+  varf: {x: 0.87, y: 0.09}
+  maner: 0.59
+  manerY: 0.34
+  arc: 170
+  seInvata: 
+  deHotarat: 0

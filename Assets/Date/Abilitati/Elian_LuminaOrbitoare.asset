@@ -27,6 +27,7 @@ MonoBehaviour:
   peAliati: 0
   peSine: 0
   langa: 0
+  siPeSine: 0
   toateDeodata: 0
   strapunge: 0
   deDeparte: 1
@@ -34,6 +35,8 @@ MonoBehaviour:
   ridica: 0
   vindecareMin: 0
   vindecareMax: 0
+  armuraMin: 0
+  armuraMax: 0
   contraMortiVii: 1
   vizual: 2
   palme:
@@ -49,5 +52,6 @@ MonoBehaviour:
   varf: {x: 0.99, y: 0.36}
   maner: 0.52
   manerY: -1
+  arc: 170
   seInvata: 
   deHotarat: 0

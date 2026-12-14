@@ -12,7 +12,9 @@
 # „inamic strapunge” lovește și pe cel din spatele țintei, pe aceeași linie, cu aceleași daune; „inamic linie” îi lovește pe
 # toți de pe linia țintei; „aliat ridica” poate fi îndreptată și spre un tovarăș căzut, pe care îl ridică.
 # Efectele noi: Orbit (pierde tura următoare, ca amețeala), ScutLumina (oprește de tot următoarea lovitură și se sparge; nu
-# scade cu rundele). Ultimul câmp, cuvinte: vindeca=<min>-<max> (viață înapoi), mortivii=<de câte ori> (contra morților vii),
+# scade cu rundele), Zid (Bram: cât ține, loviturile spre cei din spatele lui, de pe linia lui, le primește el, cu <tărie>
+# armură în plus). Ținta „langa sine”: el sau un aliat de lângă el. Cuvintele armura=<min>-<max> (armură refăcută, până la
+# cea întreagă) și arc=<grade> (cât din cerc mătură arcul tăieturii). Urma „u ...” e ca „t ...”, dar arcul urcă de jos. Ultimul câmp, cuvinte: vindeca=<min>-<max> (viață înapoi), mortivii=<de câte ori> (contra morților vii),
 # vizual=<Vindecarea, Orbire, Scut, Raze, Strigat> (lumina care se mișcă), palme=<x>,<y>;<x>,<y> (de unde pleacă lumina).
 # De departe (aruncat, rază): Riposta nu-i răspunde. Fără câmpul lui, e de departe cea care ajunge la locurile din spate.
 #
@@ -57,9 +59,8 @@ active=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset
 
 # Ceilalți luptători (13 decembrie 2026): DE HOTĂRÂT de autor. Cifrele (propuse de Claude, după cum arată fiecare) și o
 # singură abilitate, o lovitură de bază, ca să se poată încerca în luptă; imaginea ei e poza de atac din Actul 1. Se poate
-# folosi din orice loc. (Roderick și Elian au acum abilitățile lor, mai jos.) Arma din panou e deocamdată iconița loviturii, la cei fără imaginea armei.
+# folosi din orice loc. (Roderick, Elian și Bram au acum abilitățile lor, mai jos.) Arma din panou e deocamdată iconița loviturii, la cei fără imaginea armei.
 # Cifrele, în ordine: viața, armura, viteza, precizia, eschiva, daune min, daune max, critic.
-abilitate=Assets/Date/Abilitati/Bram_Lovitura.asset|Lovitura cu toporul|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Bram_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un inamic din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Kaia_Lovitura.asset|Glaiva|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Kaia_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă glaiva spre un inamic, oriunde ar fi; glaiva se întoarce la ea.||1|0
 abilitate=Assets/Date/Abilitati/KaiaEmber_Lovitura.asset|Atacul lui Ember|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/KaiaEmber_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Ember se aruncă asupra unui inamic din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Finn_Lovitura.asset|Cuțitul|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Finn_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Înjunghie repede un inamic din față sau de la mijloc.||1|0
@@ -100,10 +101,24 @@ luptator=Assets/Date/Luptatori/Elian.asset|Fratele Elian|Assets/Art/Interfata/Fe
 abilitati=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Vindecarea.asset,Assets/Date/Abilitati/Elian_LuminaOrbitoare.asset,Assets/Date/Abilitati/Elian_ScutulDeLumina.asset,Assets/Date/Abilitati/Elian_RazeleArzatoare.asset
 stiute=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Vindecarea.asset,Assets/Date/Abilitati/Elian_LuminaOrbitoare.asset,Assets/Date/Abilitati/Elian_ScutulDeLumina.asset,Assets/Date/Abilitati/Elian_RazeleArzatoare.asset
 active=Assets/Date/Luptatori/Elian.asset|Assets/Date/Abilitati/Elian_Vindecarea.asset,Assets/Date/Abilitati/Elian_LuminaOrbitoare.asset,Assets/Date/Abilitati/Elian_ScutulDeLumina.asset,Assets/Date/Abilitati/Elian_RazeleArzatoare.asset
+# Abilitățile lui Bram (propuse de Claude, alese de autor, 13 decembrie 2026), cu toporul mare din desenul lui. Imaginile din
+# lovitură și iconițele le-a făcut autorul în ChatGPT (14 decembrie 2026; în Surse/Bram/). Cifrele, DE HOTĂRÂT (propuse de
+# Claude): Lovitura de topor, daune 1,25; Despicătura, 1,3 la amândoi inamicii din față (cu 30% mai mult); Zidul, două runde,
+# 4 armură în plus; Mâna de fierar reface 3–5 armură, până la armura întreagă. Mărimea fiecărei imagini (al 20-lea câmp),
+# potrivită după cap cu desenul de pe câmp (media potrivirii automate a feței, SIFT și după șablon).
+# Urmele (cerut de autor): la Lovitura de topor, un arc scurt de sus în jos, în jurul mâinii de jos, până la tăiș („t”, cu
+# arc=85 de grade); la Despicătură, un arc mare care urcă de jos în sus pe direcția toporului („u”, arcul întors); la Zid și
+# la Mâna de fierar, niciuna. Ținta „langa sine”: el sau un aliat de lângă el. Efectul Zid: cât ține, loviturile spre cei din
+# spatele lui, de pe linia lui, le primește el (cu armura în plus, ca o gardă). vizual=Fierar: scânteile de forjă pe cel a
+# cărui armură se reface, din ciocanul din imagine (palme=).
+abilitate=Assets/Date/Abilitati/Bram_LovituraDeTopor.asset|Lovitura de topor|Assets/Art/Interfata/Abilitati/Bram_LovituraDeTopor.png|Assets/Art/Lovituri/Bram_LovituraDeTopor.png|100/100|100/100|inamic|0|1.25|0|0|Niciunul|0|0|0|Coboară toporul greu, de sus, în inamicul din față: daune mari. Doar din față.||1|t 0.91 0.66 0.66 0.56|1.08||arc=85
+abilitate=Assets/Date/Abilitati/Bram_Despicatura.asset|Despicătura|Assets/Art/Interfata/Abilitati/Bram_Despicatura.png|Assets/Art/Lovituri/Bram_Despicatura.png|100/100|100/100|inamic|1|1.3|0|0|Niciunul|0|0|0|Despică de jos în sus, cu toată puterea: îi atinge pe amândoi inamicii din față, sus și jos, cu 30% mai mult. Doar din față.||1|u 0.87 0.09 0.59 0.34|1.15
+abilitate=Assets/Date/Abilitati/Bram_Zidul.asset|Zidul|Assets/Art/Interfata/Abilitati/Bram_Zidul.png|Assets/Art/Lovituri/Bram_Zidul.png|100/100|100/100|sine|0|0|0|0|Zid|2|4|0|Se pune cu toporul în fața liniei lui: două runde, loviturile spre cei din spatele lui, de pe linia lui, le primește el, cu 4 armură în plus. Doar din primul loc.||1|0|0.99
+abilitate=Assets/Date/Abilitati/Bram_ManaDeFierar.asset|Mâna de fierar|Assets/Art/Interfata/Abilitati/Bram_ManaDeFierar.png|Assets/Art/Lovituri/Bram_ManaDeFierar.png|110/110|111/111|langa sine|0|0|0|0|Niciunul|0|0|0|Bate cu ciocanul armura lui sau a unui tovarăș de lângă el și o îndreaptă: îi reface 3–5 armură. Din față sau de la mijloc.||1|0|1.06||armura=3-5 vizual=Fierar palme=0.89,0.16
 luptator=Assets/Date/Luptatori/Bram.asset|Bram|Assets/Art/Interfata/Fete/Bram.png|Assets/Art/Interfata/Fete/Bram_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|38|4|3|80|5|6|11|5|Assets/Art/Lovituri/Bram.asset|Bram Emberforge, fierarul, cu toporul.|Assets/Art/Personaje/Bram/Bram.prefab
-abilitati=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_Lovitura.asset
-stiute=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_Lovitura.asset
-active=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_Lovitura.asset
+abilitati=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_LovituraDeTopor.asset,Assets/Date/Abilitati/Bram_Despicatura.asset,Assets/Date/Abilitati/Bram_Zidul.asset,Assets/Date/Abilitati/Bram_ManaDeFierar.asset
+stiute=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_LovituraDeTopor.asset,Assets/Date/Abilitati/Bram_Despicatura.asset,Assets/Date/Abilitati/Bram_Zidul.asset,Assets/Date/Abilitati/Bram_ManaDeFierar.asset
+active=Assets/Date/Luptatori/Bram.asset|Assets/Date/Abilitati/Bram_LovituraDeTopor.asset,Assets/Date/Abilitati/Bram_Despicatura.asset,Assets/Date/Abilitati/Bram_Zidul.asset,Assets/Date/Abilitati/Bram_ManaDeFierar.asset
 luptator=Assets/Date/Luptatori/Kaia.asset|Kaia|Assets/Art/Interfata/Fete/Kaia.png|Assets/Art/Interfata/Fete/Kaia_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|28|2|7|90|15|4|8|8|Assets/Art/Lovituri/Kaia.asset|Kaia, Străjer, pe jos, cu glaiva.|Assets/Art/Personaje/Kaia/Kaia.prefab|Kaia
 abilitati=Assets/Date/Luptatori/Kaia.asset|Assets/Date/Abilitati/Kaia_Lovitura.asset
 stiute=Assets/Date/Luptatori/Kaia.asset|Assets/Date/Abilitati/Kaia_Lovitura.asset

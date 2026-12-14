@@ -95,4 +95,4 @@ python Tools/img/pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>" i
 
 **Strigătul Străjii:** pe fiecare aliat care primește atacul în plus, un efect mic și cald, o strălucire portocalie cu jar care urcă (`vizual=Strigat`, desenat în cod).
 
-**Căzut:** deocamdată o imagine **provizorie, de hotărât**: desenul de pe câmp, culcat pe spate (`Tools/img/cazut_provizoriu.py`). Imaginea adevărată o face autorul.
+**Căzut:** imaginea autorului (ChatGPT, 14 decembrie 2026; originalul `Actul 2/Personaje/Roderick/Cazut.png`, aici `roderick_cazut.png`), culcat, cu sabia lângă el: `python Tools/img/curata_desen.py Surse/Roderick/roderick_cazut.png Assets/Art/Lovituri/Roderick_Cazut.png --margin 4 --denoise 5`. Mărimea, ca la Elian: lungimea imaginii cam cât el în picioare, deci 0,30. În locul celei provizorii (desenul de pe câmp, culcat pe spate).

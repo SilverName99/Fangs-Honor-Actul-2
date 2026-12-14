@@ -86,6 +86,7 @@ MonoBehaviour:
   stareAtac: {fileID: 21300000, guid: 77ef5d1b95004fd41a7e91e555dfb9ef, type: 3}
   stareOrbit: {fileID: 21300000, guid: f5dee47ef640f2544b0052a03acc7544, type: 3}
   stareScutLumina: {fileID: 21300000, guid: a24326ea9990d4440bdf9d8dbcbb2291, type: 3}
+  stareZid: {fileID: 21300000, guid: 4f4f6b0503320824599913b7726ee0b5, type: 3}
   ceasDisc: {fileID: 21300000, guid: 61c58f903c0f2de4dbfe7d1fcea91cf7, type: 3}
   ceasRama: {fileID: 21300000, guid: ccff78bcf5339dc48b89898fd152fd29, type: 3}
   ceasFereastra: {fileID: 21300000, guid: 2b5c347bbb4af924bb6995252966ca86, type: 3}

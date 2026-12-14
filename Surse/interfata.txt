@@ -130,6 +130,14 @@ stareRiposta=Assets/Art/Interfata/Abilitati/Roderick_Riposta.png
 stareAtac=Assets/Art/Interfata/Abilitati/Roderick_Strigat.png
 stareOrbit=Assets/Art/Efecte/Lumina/Orbit.png
 stareScutLumina=Assets/Art/Interfata/Abilitati/Elian_ScutulDeLumina.png
+stareZid=Assets/Art/Interfata/Abilitati/Bram_Zidul.png
+
+# Cursorul mouse-ului (autorul, 14 decembrie 2026; Actul 2/Mouse/ui_cursor.png și ui_cursor_click.png, copiate în
+# Surse/Interfata/cursor.png și cursor_clic.png): mănușa de piele care arată, iar cât e apăsat un buton al mouse-ului,
+# aceeași mănușă cu vârful degetului aprins. Aduse de la 100 la 48 px (Lanczos), vârful degetului e punctul clicului.
+# Le pune Assets/Scripts/Interfata/CursorJoc.cs, în toate scenele.
+cursor=Assets/Resources/Cursor/Cursor.png
+cursor=Assets/Resources/Cursor/CursorClic.png
 
 # ceasul (generat): discul zi/noapte, rama și golul ei; orizontul și raza le scrie pregateste_interfata.py
 ceasDisc=Assets/Art/Interfata/Ceas/Disc.png

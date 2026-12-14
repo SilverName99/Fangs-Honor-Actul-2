@@ -50,8 +50,40 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Bra
 
 **Contururile și oasele** le-a trasat Claude, iar autorul le-a mutat apoi în editor (13 decembrie 2026): a pus din nou scheletul și contururile capului, basmalei, cârpei și picioarelor. Toporul, mâinile și antebrațul de sus le-a adăugat Claude după aceea, iar autorul le-a tras apoi strâns în editor: mâinile, pumnul de sus, coada, capătul și inelul, plus osul toporului și încheietura de sus. Ca sforile cârpei și vârful ei să nu se estompeze, miezul cârpei (`feather.core`) le cuprinde și pe ele. Mâneca e completată și sub partea de sus a pumnului, până unde e mânecă în spate, nu aer. Sub tivul șorțului și sub cizme, desenul avea un abur alb aproape transparent, care în joc se vedea ca o pată alb-gri (văzut de autor); `haze_clean` îl scoate la tăiere. Coapsa din spate e completată sub șorț doar până la vreo 50 px de marginea lui din stânga (lângă tiv urmează colțul șorțului), fiindcă la îndoirea genunchiului coapsa se mută până la ~30 px și ieșea pe lângă șorț (văzut de autor). Editorul: `python Tools/rig/rig_editor.py Surse/Bram/bram_lupta.rig.json _teste/bram/editor_contururi.html`.
 
-## În luptă (provizoriu)
+## În luptă
 
-- Fișa: `Surse/luptatori.txt` (cifre propuse de Claude și o singură abilitate, Lovitura cu toporul; **de hotărât** de autor).
-- Imaginile de lovitură: pozele de atac și lovit din Actul 1 (`bram_atac_act1.png`, `bram_lovit_act1.png`), puse pe aceeași pânză cu `Tools/img/lovituri_act1.py` (vezi `Surse/lovituri.txt`). Se generează din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului.
+- Fișa și cele 4 abilități (Lovitura de topor, Despicătura, Zidul, Mâna de fierar, alese de autor): `Surse/luptatori.txt`. Cifrele sunt **de hotărât** (propuse de Claude): Lovitura de topor, daune 1,25; Despicătura, 1,3 la amândoi inamicii din față; Zidul, două runde, 4 armură în plus; Mâna de fierar, 3–5 armură refăcută, până la cea întreagă.
 - Fața și portretul: din `Bram Emberforge normal.png` (`Tools/img/pregateste_interfata.py`).
+
+### Imaginile autorului (14 decembrie 2026)
+
+Autorul le-a făcut în ChatGPT; originalele stau în `Fangs&Honor Visual Novel/Actul 2/Personaje/Bram` și n-au fost atinse. Aici sunt copiate cu nume după regulă:
+
+| Aici | Originalul |
+|---|---|
+| `bram_lovitura_de_topor.png` | `Lovitura de topor.png` |
+| `bram_despicatura.png` | `Despicătura.png` |
+| `bram_zidul.png` | `Zidul.png` |
+| `bram_mana_de_fierar.png` | `Mâna de fierar.png` |
+| `bram_lovit.png` | `Lovit.png` |
+| `bram_ferit.png` | `Ferit.png` |
+| `bram_cazut.png` | `Cazut.png` |
+| `bram_iconita_lovitura_de_topor.png` | `Iconița Lovitura de topor.png` |
+| `bram_iconita_despicatura.png` | `Iconița Despicătura.png` |
+| `bram_iconita_zidul.png` | `Vintage Woodcut Axe Wielder.png` (iconița Zidului: toporul ținut orizontal, ca o barieră) |
+| `bram_iconita_mana_de_fierar.png` | `Iconița Mâna de fierar.png` |
+
+**În joc**, ca la ceilalți: `python Tools/img/curata_desen.py Surse/Bram/bram_<nume>.png Assets/Art/Lovituri/Bram_<Nume>.png --margin 4 --denoise 5` (LovituraDeTopor, Despicatura, Zidul, ManaDeFierar, Lovit, Ferit, Cazut), iar iconițele cu `pregateste_interfata.py ... iconite` (în `Assets/Art/Interfata/Abilitati/Bram_*.png`). La Mâna de fierar, curățarea scoate scânteile mici desenate lângă ciocan (le ia drept praf); scânteile vin din efectul jocului, care se mișcă.
+
+**Mărimea** față de el pe câmp (`Bram_Stat.png`), potrivită după cap: media a două potriviri automate ale feței (SIFT cu RANSAC și după șablon, pe mai multe mărimi și unghiuri), care au ieșit apropiate. Lovitura de topor 1,08, Despicătura 1,15 (cu toporul sus), Zidul 0,99, Mâna de fierar 1,06, Lovit 1,04, Ferit 1,17. Căzut: 0,36, ca la Elian (lungimea imaginii cam cât el în picioare).
+
+**Urmele** (cerut de autor):
+- Lovitura de topor: un arc scurt (85 de grade) de sus în jos, în jurul mâinii de jos (0,66/0,56), până la tăiș (0,91/0,66);
+- Despicătura: un arc mare care urcă de jos în sus pe direcția toporului, în jurul mâinii de jos (0,59/0,34), până la tăișul de sus (0,87/0,09): arcul de tăietură obișnuit, întors pe dos;
+- Zidul și Mâna de fierar: niciuna.
+
+**Efectele** (desenate în cod, fără credite; alese de Claude, cu mână liberă de la autor):
+- **Zidul**: cât stă zidul, pe pământ, o linie caldă, aurie, care pleacă de la Bram înapoi pe linia lui, pe sub cei pe care îi apără, cu câteva sclipiri care aleargă pe ea (`SemnePeCamp`). În cartea luptătorului, starea „Zid: apără linia”, cu iconița Zidului. O lovitură spre cineva din spatele lui, de pe linia lui, ajunge la Bram, care apare lovit; armura în plus o ia întâi.
+- **Mâna de fierar**: la fiecare din cele trei bătăi de ciocan, o sclipire pe ciocan și, pe pieptul celui a cărui armură se reface, un fulger cald și scântei de forjă care sar și cad; apoi armura lucește puțin, rece, ca oțelul proaspăt. Cifra armurii primite, în culoarea oțelului („+4”; pe el însuși, „+4 armură”).
+
+**Căzut:** imaginea autorului, culcat, cu toporul lângă el; respiră ușor din cod (`SemnePeCamp`).

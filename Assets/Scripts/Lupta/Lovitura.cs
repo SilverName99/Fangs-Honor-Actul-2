@@ -184,7 +184,7 @@ namespace FangsHonor.Lupta
             // the ones struck, each at his place (dodging, on a miss, if he has that image); for an ability on a comrade,
             // the comrade standing beside the user (Garda: the one he guards); the fighters on the field are hidden meanwhile
             bool peInamici = a.PeInamici;   // a blow, or a power on the foes: they show struck (or dodging)
-            bool inFata = !peInamici && (a.vizual == EfectVizual.Vindecarea || a.vizual == EfectVizual.Scut);   // the comrade in front of the user
+            bool inFata = !peInamici && (a.vizual == EfectVizual.Vindecarea || a.vizual == EfectVizual.Scut || a.vizual == EfectVizual.Fierar);   // the comrade in front of the user
             var arata = new List<LuptaPeRunde.Rezultat>();
             var imTinte = new List<ImaginiLovitura.Imagine>();
             bool peSine = false;
@@ -230,20 +230,23 @@ namespace FangsHonor.Lupta
                 m_Crit[i].sprite = tema != null ? tema.crit : null;
                 var n = m_Numere[i];
                 var ri = arata[i];
-                n.text = ri.ratat ? "Ratat" : ri.oprit ? "Oprit" : ri.vindecat > 0 ? $"+{ri.vindecat}" : !loveste ? (a.efect == Efect.Orbit ? "Orbit" : "") : ri.dauna.ToString();
+                n.text = ri.ratat ? "Ratat" : ri.oprit ? "Oprit" : ri.vindecat > 0 ? $"+{ri.vindecat}" : a.RefaceArmura ? (ri.armura > 0 ? $"+{ri.armura}" : "Întreagă")
+                       : !loveste ? (a.efect == Efect.Orbit ? "Orbit" : "") : ri.dauna.ToString();
                 n.color = ri.ratat ? new Color(0.92f, 0.9f, 0.84f) : ri.oprit ? new Color(1f, 0.86f, 0.45f) : ri.vindecat > 0 ? new Color(0.55f, 0.95f, 0.45f)
+                        : a.RefaceArmura ? LuptaPeRunde.CuloareArmura
                         : !loveste ? new Color(1f, 0.96f, 0.78f) : ri.critic ? new Color(1f, 0.62f, 0.14f) : new Color(0.96f, 0.22f, 0.12f);
-                n.fontSize = ri.ratat ? 11f : ri.oprit ? 14f : ri.vindecat > 0 ? 19f : !loveste ? 13f : ri.critic ? 22f : 19f;
+                n.fontSize = ri.ratat ? 11f : ri.oprit ? 14f : ri.vindecat > 0 ? 19f : a.RefaceArmura ? (ri.armura > 0 ? 19f : 13f) : !loveste ? 13f : ri.critic ? 22f : 19f;
             }
             bool cuLumina = m_Lumina.Incepe(a, atacator.aliat ? 1f : -1f, arata, peSine);
-            // healing himself: the health given back over his own head
-            var sine = rez.Find(x => x.tinta == atacator && x.vindecat > 0);
+            // on himself: the health or armour given back over his own head (Zidul: the armour it adds)
+            var sine = rez.Find(x => x.tinta == atacator && (x.vindecat > 0 || a.RefaceArmura || a.efect == Efect.Zid));
             if (sine.tinta != null)
             {
                 if (m_NumarSine == null) m_NumarSine = Text(k_Fond + 31);
-                m_NumarSine.text = $"+{sine.vindecat}";
-                m_NumarSine.color = new Color(0.55f, 0.95f, 0.45f);
-                m_NumarSine.fontSize = 19f;
+                bool armura = a.RefaceArmura || a.efect == Efect.Zid;
+                m_NumarSine.text = sine.vindecat > 0 ? $"+{sine.vindecat}" : a.RefaceArmura ? TextArmura(sine.armura) : $"+{a.efectTarie} armură";
+                m_NumarSine.color = armura ? LuptaPeRunde.CuloareArmura : new Color(0.55f, 0.95f, 0.45f);
+                m_NumarSine.fontSize = armura ? 15f : 19f;
             }
             // the answer (Riposta): who of the ones shown answers, his image striking, and the striker's image struck
             int iRip = rip != null ? arata.FindIndex(x => x.tinta == rip.cine) : -1;
@@ -278,11 +281,11 @@ namespace FangsHonor.Lupta
                 m_TextRip.text = "Riposta";
                 m_TextRip.color = new Color(1f, 0.86f, 0.45f);
                 m_TextRip.fontSize = 14f;
-                m_UrmaRip.sprite = rip.cu.urma == TipUrma.Niciuna ? null : rip.cu.urma == TipUrma.Taietura ? (rip.cu.manerY >= 0f ? m_ArcSus : m_Arc) : m_Dara;
+                m_UrmaRip.sprite = rip.cu.urma == TipUrma.Niciuna ? null : SpriteUrma(rip.cu);
             }
             float unghiSange = Random.Range(-25f, 25f);
             bool cuUrma = loveste && a.urma != TipUrma.Niciuna;
-            if (cuUrma) m_Urma.sprite = a.urma == TipUrma.Taietura ? (a.manerY >= 0f ? m_ArcSus : m_Arc) : m_Dara;
+            if (cuUrma) m_Urma.sprite = SpriteUrma(a);
             // towards the ones struck (or the enemy's side)
             float sens = peInamici && arata.Count > 0 ? Mathf.Sign(bTinte[0].center.x - bAt.center.x) : (atacator.aliat ? 1f : -1f);
 
@@ -365,9 +368,13 @@ namespace FangsHonor.Lupta
                         m_LocTinte.Add(lc);
                         m_Sange[i].enabled = m_Crit[i].enabled = false;
                         var nc = m_Numere[i];
-                        bool cuNumar = r.vindecat > 0 && dupa > 0.25f;   // the health given back, as the light reaches him
+                        bool cuNumar = (r.vindecat > 0 || a.RefaceArmura) && dupa > 0.25f;   // the health (or armour) given back, as it reaches him
                         nc.gameObject.SetActive(cuNumar);
-                        if (cuNumar) Numar(nc, lc, dupa - 0.25f, efecte);
+                        if (cuNumar)
+                        {
+                            Numar(nc, lc, dupa - 0.25f, efecte);
+                            nc.transform.position += new Vector3(0f, lc.inaltime * 0.1f, 0f);   // clear of the user's ability name beside it
+                        }
                         continue;
                     }
                     if (raspunde && i == iRip)
@@ -437,7 +444,7 @@ namespace FangsHonor.Lupta
                     if (are)
                     {
                         Numar(m_NumarSine, lAt, dupa - 0.25f, efecte);
-                        m_NumarSine.transform.position += new Vector3(0f, lAt.inaltime * 0.12f, 0f);   // over his ability's name
+                        m_NumarSine.transform.position += new Vector3(0f, lAt.inaltime * (m_NumarSine.fontSize < 18f ? 0.17f : 0.12f), 0f);   // over his ability's name
                     }
                 }
 
@@ -498,15 +505,19 @@ namespace FangsHonor.Lupta
             else if (a.manerY >= 0f)
             {
                 // a cut from above (asked by the author): the arc starts high over the guard and comes down in front,
-                // along the blow, to the blade's tip
+                // along the blow, to the blade's tip; a cut from below (Despicătura) rises round the grip, from under it,
+                // up to the blade: the same arc, turned upside down
                 float gx = sens > 0f ? a.maner : 1f - a.maner;
                 var garda = new Vector2(stanga + gx * l.latime, sus - a.manerY * l.inaltime);
                 var d = varf - garda;
                 float raza = d.magnitude * 1.08f, unghi = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
-                float k = raza / (k_RazaArc * m_ArcSus.bounds.size.x) * (0.92f + 0.1f * viata);
+                float k = raza / (k_RazaArc * sr.sprite.bounds.size.x) * (0.92f + 0.1f * viata);
+                bool urca = a.urma == TipUrma.TaieturaSus;
                 sr.transform.position = new Vector3(garda.x, garda.y, 0f);
-                sr.transform.localScale = new Vector3(sens > 0f ? k : -k, k, 1f);
-                sr.transform.localRotation = Quaternion.Euler(0f, 0f, sens > 0f ? unghi - k_CapatArc : unghi - (180f - k_CapatArc));
+                sr.transform.localScale = new Vector3(sens > 0f ? k : -k, urca ? -k : k, 1f);
+                float rot = urca ? (sens > 0f ? unghi + k_CapatArc : unghi - (180f + k_CapatArc))
+                                 : (sens > 0f ? unghi - k_CapatArc : unghi - (180f - k_CapatArc));
+                sr.transform.localRotation = Quaternion.Euler(0f, 0f, rot);
                 sr.color = new Color(0.95f, 0.94f, 0.9f, 0.85f * alfa);
             }
             else
@@ -545,6 +556,9 @@ namespace FangsHonor.Lupta
                 crit.color = new Color(1f, 1f, 1f, efecte);
             }
         }
+
+        /// <summary>The armour given back (Mâna de fierar), or that it was whole already.</summary>
+        static string TextArmura(int n) => n > 0 ? $"+{n} armură" : "Armura e întreagă";
 
         /// <summary>A number rising over a figure's head, popping as it comes.</summary>
         static void Numar(TextMeshPro n, Loc l, float dupa, float efecte)
@@ -629,10 +643,23 @@ namespace FangsHonor.Lupta
         /// <summary>A cut's arc from above (256×256), drawn in code, white, round its centre: it starts thin and faint over
         /// the top, a little behind, sweeps forward and comes down to <see cref="k_CapatArc"/> degrees, bright and broad near
         /// its end, where the blade's tip is.</summary>
-        static Sprite ArcSus()
+        /// <summary>The trail image of an ability: the thrust's streak, the cut's arc from above (with its own sweep), or
+        /// the flat arc of a cut without a known guard.</summary>
+        Sprite SpriteUrma(Abilitate a)
+        {
+            if (a.urma == TipUrma.Impunsatura) return m_Dara;
+            if (a.manerY < 0f) return m_Arc;
+            if (Mathf.Abs(a.arc - 170f) < 1f) return m_ArcSus;
+            int cheie = Mathf.RoundToInt(a.arc);
+            if (!m_Arce.TryGetValue(cheie, out var s)) m_Arce[cheie] = s = ArcSus(k_CapatArc + cheie);
+            return s;
+        }
+
+        readonly Dictionary<int, Sprite> m_Arce = new Dictionary<int, Sprite>();
+
+        static Sprite ArcSus(float start = 125f)
         {
             const int w = 256;
-            const float start = 125f;
             var tex = new Texture2D(w, w, TextureFormat.RGBA32, true) { name = "ArcSus", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
             var px = new Color32[w * w];
             for (int y = 0; y < w; y++)

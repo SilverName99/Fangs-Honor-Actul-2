@@ -10,12 +10,14 @@
 //       weapon trail: 0 = none; "i <tip x> <tip y> <guard x>" = a thrust, "t ..." = a cut; the blade's tip and guard in the
 //       strike image (from the left and from the top, 0..1)
 //       places as the 2x3 grid, front to back: "<high line>/<low line>", e.g. 110/110 = front and middle, both lines
-//       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare, Aparat, Riposta, Atac, Orbit, ScutLumina
+//       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare, Aparat, Riposta, Atac, Orbit, ScutLumina, Zid
 //       target: inamic, aliat, sine, langa (a comrade next to him); "inamic strapunge" also strikes the one behind the target,
 //       "inamic linie" all on the target's line, "aliat ridica" can also be aimed at a fallen comrade and raises him
 //       [|<image height>[|<from afar: 1, or 0 for close by; missing = from afar if it reaches the back places>
 //       [|<words: vindeca=<min>-<max> (health back), mortivii=<times> (against the undead), vizual=<EfectVizual>,
-//       palme=<x>,<y>;<x>,<y> (where the light leaves his palms in the strike image, 0..1)>]]]
+//       palme=<x>,<y>;<x>,<y> (where the light leaves his palms in the strike image, 0..1), armura=<min>-<max> (armour
+//       beaten straight again), arc=<degrees> (how much of a circle a cut's arc sweeps)>]]]
+//       target "langa sine": him or a comrade next to him; trail "u ..." like "t ...", but the arc rises from below.
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
 //            <precision>|<dodge>|<damage min>|<damage max>|<critical>|<strike images asset>|<description>
 //            [|<prefab on the field or ->[|<person, when one character has several sheets>[|mortviu (undead)]]]
@@ -60,6 +62,7 @@ public static class LuptatoriBuilder
             var tinta = f[6].Split(' ');
             a.peAliati = tinta[0] == "aliat" || tinta[0] == "langa";
             a.langa = tinta[0] == "langa";   // a comrade next to him (Garda)
+            a.siPeSine = a.langa && tinta.Contains("sine");   // "langa sine": him, or a comrade next to him (Mâna de fierar)
             a.peSine = tinta[0] == "sine";
             a.strapunge = tinta.Contains("strapunge");   // and the one behind the target (Străpungerea)
             a.peLinie = tinta.Contains("linie");         // all on the target's line (Razele arzătoare)
@@ -80,7 +83,7 @@ public static class LuptatoriBuilder
             if (f.Length > 18 && f[18].Length > 0)
             {
                 var u = f[18].Split(' ').Where(x => x.Length > 0).ToArray();
-                a.urma = u[0] == "0" ? TipUrma.Niciuna : u[0] == "t" ? TipUrma.Taietura : TipUrma.Impunsatura;
+                a.urma = u[0] == "0" ? TipUrma.Niciuna : u[0] == "t" ? TipUrma.Taietura : u[0] == "u" ? TipUrma.TaieturaSus : TipUrma.Impunsatura;
                 if (u.Length >= 4)
                 {
                     a.varf = new Vector2(float.Parse(u[1], CI), float.Parse(u[2], CI));
@@ -94,6 +97,8 @@ public static class LuptatoriBuilder
             a.deDeparte = f.Length > 20 && f[20].Length > 0 ? f[20] == "1" : a.peLocuri.Length > 5 && (a.peLocuri[4] || a.peLocuri[5]);
             // the rest, as words: vindeca=<min>-<max>, mortivii=<times>, vizual=<EfectVizual>
             a.vindecareMin = a.vindecareMax = 0;
+            a.armuraMin = a.armuraMax = 0;
+            a.arc = 170f;
             a.contraMortiVii = 1f;
             a.vizual = EfectVizual.Niciunul;
             a.palme = new Vector2[0];
@@ -107,6 +112,13 @@ public static class LuptatoriBuilder
                         a.vindecareMin = int.Parse(mm[0], CI);
                         a.vindecareMax = mm.Length > 1 ? int.Parse(mm[1], CI) : a.vindecareMin;
                     }
+                    else if (kv[0] == "armura")   // armura=<min>-<max>: armour beaten straight again (Mâna de fierar)
+                    {
+                        var mm = kv[1].Split('-');
+                        a.armuraMin = int.Parse(mm[0], CI);
+                        a.armuraMax = mm.Length > 1 ? int.Parse(mm[1], CI) : a.armuraMin;
+                    }
+                    else if (kv[0] == "arc") a.arc = float.Parse(kv[1], CI);   // how much of a circle the cut's arc sweeps
                     else if (kv[0] == "mortivii") a.contraMortiVii = float.Parse(kv[1], CI);
                     else if (kv[0] == "vizual") a.vizual = (EfectVizual)Enum.Parse(typeof(EfectVizual), kv[1]);
                     else if (kv[0] == "palme")   // palme=x,y;x,y: where the light leaves his palms in the strike image

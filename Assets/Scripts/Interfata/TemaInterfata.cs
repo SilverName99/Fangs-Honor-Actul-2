@@ -133,6 +133,8 @@ namespace FangsHonor.Interfata
         public Sprite stareOrbit;
         [Tooltip("Scutul de lumină al lui Elian: oprește următoarea lovitură.")]
         public Sprite stareScutLumina;
+        [Tooltip("Zidul lui Bram: loviturile spre cei din spatele lui, de pe linia lui, le primește el.")]
+        public Sprite stareZid;
 
         [Header("Ceasul")]
         public Sprite ceasDisc;

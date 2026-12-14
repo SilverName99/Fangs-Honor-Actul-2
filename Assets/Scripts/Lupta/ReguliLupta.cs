@@ -18,7 +18,7 @@ namespace FangsHonor.Lupta
             bool peAliatiLui = a.peAliati;
             var tabara = (cine.aliat == peAliatiLui) ? s.aliatiPusi : s.inamiciPusi;
             foreach (var l in tabara)
-                if ((l.Viu || a.ridica && peAliatiLui && l.Cazut) && l.loc >= 0 && l.loc < a.peLocuri.Length && a.peLocuri[l.loc] && (!a.langa || Langa(cine.loc, l.loc)))
+                if ((l.Viu || a.ridica && peAliatiLui && l.Cazut) && l.loc >= 0 && l.loc < a.peLocuri.Length && (a.peLocuri[l.loc] && (!a.langa || Langa(cine.loc, l.loc)) || a.siPeSine && l == cine))
                     r.Add(l);
             return r;
         }
@@ -60,6 +60,42 @@ namespace FangsHonor.Lupta
             {
                 var spate = CelDinSpate(t, s);
                 if (spate != null) r.Add(spate);
+            }
+            return r;
+        }
+
+        /// <summary>
+        /// Who takes a blow meant for <paramref name="t"/>: a comrade guarding him (Vale's Garda); else the nearest one
+        /// standing in front of him on his line with a wall up (Bram's Zidul); else he himself.
+        /// </summary>
+        public static InLupta CinePrimeste(InLupta t, AsezareLupta s)
+        {
+            if (t == null) return t;
+            var p = t.CinePrimeste();
+            if (p != t || s == null || t.loc < 0) return p;
+            var (linie, col) = AsezareLupta.Loc(t.loc);
+            InLupta zid = null;
+            int cel = -1;
+            foreach (var l in t.aliat ? s.aliatiPusi : s.inamiciPusi)
+            {
+                if (l == t || !l.Viu || l.loc < 0 || !l.Are(Efect.Zid)) continue;
+                var (li, co) = AsezareLupta.Loc(l.loc);
+                if (li == linie && co < col && co > cel) { zid = l; cel = co; }
+            }
+            return zid != null ? zid : t;
+        }
+
+        /// <summary>The ones a wall (Bram's Zidul) of <paramref name="zid"/> shelters now: those alive behind him on his line.</summary>
+        public static List<InLupta> InSpateleZidului(InLupta zid, AsezareLupta s)
+        {
+            var r = new List<InLupta>();
+            if (zid == null || s == null || zid.loc < 0) return r;
+            var (linie, col) = AsezareLupta.Loc(zid.loc);
+            foreach (var l in zid.aliat ? s.aliatiPusi : s.inamiciPusi)
+            {
+                if (l == zid || !l.Viu || l.loc < 0) continue;
+                var (li, co) = AsezareLupta.Loc(l.loc);
+                if (li == linie && co > col) r.Add(l);
             }
             return r;
         }

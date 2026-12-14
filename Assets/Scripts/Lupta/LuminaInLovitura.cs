@@ -80,6 +80,11 @@ namespace FangsHonor.Lupta
                     Strigat(at, dupa, efecte, 9);
                     for (int i = 0; i < tinte.Count; i++) Strigat(tinte[i], dupa - 0.08f * (i + 1), efecte, i);
                     break;
+                case EfectVizual.Fierar:
+                    Ciocan(at, dupa, efecte);
+                    for (int i = 0; i < tinte.Count; i++) Fierar(tinte[i], dupa, efecte, i);
+                    if (m_PeSine) Fierar(at, dupa, efecte, 7);
+                    break;
             }
             // a blow stopped by a shield of light: the shield in front of the one struck, breaking into shards
             for (int i = 0; i < tinte.Count && i < m_Rez.Count; i++)
@@ -249,6 +254,65 @@ namespace FangsHonor.Lupta
             float puls = 1f + 0.08f * Mathf.Sin(dupa * 10f);
             Rotund(Ia(EfecteLumina.Halou, k_Spate), Piept(lt), lt.inaltime * 0.8f * puls, new Color(1f, 0.5f, 0.18f, 0.32f * a));
             Scantei(lt, dupa, efecte, k, 14, new Color(1f, 0.6f, 0.22f), 0.8f, 1.8f);
+        }
+
+        // ---------------------------------------------------------------- Bram's Mâna de fierar
+
+        /// <summary>When the hammer falls on the armour: three quick blows, as on the anvil.</summary>
+        static readonly float[] k_Batai = { 0f, 0.24f, 0.46f };
+
+        /// <summary>A glint on the smith's hammer at each blow (where <see cref="Abilitate.palme"/> puts the hammer).</summary>
+        void Ciocan(Lovitura.Loc at, float dupa, float efecte)
+        {
+            if (m_A.palme == null || m_A.palme.Length == 0) return;
+            var p = Punct(at, m_A.palme[0]);
+            foreach (float b in k_Batai)
+            {
+                float t = dupa - b;
+                if (t < 0f || t > 0.2f) continue;
+                float a = Mathf.Exp(-t * 16f) * efecte;
+                Rotund(Ia(EfecteLumina.Halou, k_Fata), p, at.inaltime * 0.12f, new Color(1f, 0.75f, 0.4f, 0.8f * a));
+            }
+        }
+
+        /// <summary>
+        /// Forge sparks on the comrade whose armour is beaten straight: at each blow a hot flash on his chest and a spray of
+        /// sparks flying off it, short streaks that fall away, yellow-white cooling to orange; then the mended armour
+        /// gleams a little, cold, like fresh steel.
+        /// </summary>
+        void Fierar(Lovitura.Loc lt, float dupa, float efecte, int k)
+        {
+            var c = Piept(lt) + new Vector2(-m_Sens * lt.latime * 0.06f, -lt.inaltime * 0.02f);
+            for (int bi = 0; bi < k_Batai.Length; bi++)
+            {
+                float t = dupa - k_Batai[bi];
+                if (t < 0f) continue;
+                float fl = Mathf.Exp(-t * 14f) * efecte;
+                if (fl > 0.01f) Rotund(Ia(EfecteLumina.Halou, k_Fata), c, lt.inaltime * 0.3f, new Color(1f, 0.82f, 0.5f, 0.85f * fl));
+                for (int j = 0; j < 15; j++)
+                {
+                    int z = k * 97 + bi * 31 + j;
+                    float z1 = Zar(z), z2 = Zar(z + 11), z3 = Zar(z + 22);
+                    float viata = Mathf.Lerp(0.3f, 0.6f, z2);
+                    if (t > viata) continue;
+                    float ung = Mathf.Lerp(15f, 165f, z1) * Mathf.Deg2Rad;   // up and out, mostly
+                    var vit = new Vector2(Mathf.Cos(ung) * (0.6f + 0.4f * z3), Mathf.Sin(ung)) * lt.inaltime * Mathf.Lerp(0.7f, 1.45f, z3);
+                    var p = c + vit * t + new Vector2(0f, -lt.inaltime * 1.9f * t * t);
+                    var v = vit + new Vector2(0f, -lt.inaltime * 3.8f * t);
+                    float u = t / viata;
+                    float a = (1f - u) * efecte;
+                    var sr = Ia(EfecteLumina.Scanteie, k_Fata);
+                    var sb = EfecteLumina.Scanteie.bounds;
+                    float lung = lt.inaltime * Mathf.Lerp(0.07f, 0.13f, z1) * (1f - 0.5f * u), gros = lt.inaltime * 0.024f;
+                    sr.transform.position = p;
+                    sr.transform.localScale = new Vector3(lung / sb.size.x, gros / sb.size.y, 1f);
+                    sr.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg);
+                    sr.color = Color.Lerp(new Color(1f, 0.95f, 0.75f, a), new Color(1f, 0.5f, 0.15f, a), u);
+                }
+            }
+            // the mended armour gleams, cold
+            float rece = Mathf.Clamp01((dupa - 0.5f) / 0.2f) * Mathf.Clamp01((1.3f - dupa) / 0.4f) * efecte;
+            if (rece > 0f) Rotund(Ia(EfecteLumina.Halou, k_Fata), c, lt.inaltime * 0.5f, new Color(0.7f, 0.82f, 1f, 0.28f * rece));
         }
 
         void Sparge(Lovitura.Loc lt, float dupa, float efecte, int k)

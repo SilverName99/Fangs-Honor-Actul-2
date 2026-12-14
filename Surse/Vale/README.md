@@ -226,3 +226,7 @@ python Tools/img/curata_desen.py Surse/Vale/vale_sabie_scut_idle_mare.png Assets
 - Scutul și Garda: niciuna.
 
 **Celelalte:** `Vale_Stat.png` e desenul lui de pe câmp, pentru când e apărat el. Imaginile vechi (`*_mare.png`, `*_intreg.png`) au rămas aici; în joc, doar `Vale_Lovit.png` mai e folosită.
+
+## Căzut, făcut de autor (14 decembrie 2026)
+
+Imaginea autorului (ChatGPT; originalul `Actul 2/Personaje/Vale/Sabie fier si scut lemn/Cazut.png`, aici `vale_cazut.png`): Vale culcat, cu scutul și sabia lângă el. În joc: `python Tools/img/curata_desen.py Surse/Vale/vale_cazut.png Assets/Art/Lovituri/Vale_Cazut.png --margin 4 --denoise 5`. Mărimea, ca la Elian: lungimea imaginii cam cât el în picioare, deci 0,36 (`Surse/lovituri.txt`). În locul celei provizorii (desenul de pe câmp, culcat pe spate). Pe câmp respiră ușor din cod (`SemnePeCamp`).

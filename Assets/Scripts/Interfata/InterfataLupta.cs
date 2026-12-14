@@ -1020,6 +1020,7 @@ namespace FangsHonor.Interfata
             Efect.Atac => tema.stareAtac,
             Efect.Orbit => tema.stareOrbit,
             Efect.ScutLumina => tema.stareScutLumina,
+            Efect.Zid => tema.stareZid,
             _ => null,
         };
 
@@ -1221,6 +1222,7 @@ namespace FangsHonor.Interfata
             Efect.Atac => "Atac în plus",
             Efect.Orbit => "Orbit",
             Efect.ScutLumina => "Scut de lumină",
+            Efect.Zid => "Zid: apără linia",
             _ => "",
         };
 

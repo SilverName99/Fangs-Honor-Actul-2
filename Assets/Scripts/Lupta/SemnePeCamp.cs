@@ -16,7 +16,9 @@ namespace FangsHonor.Lupta
     public class SemnePeCamp : MonoBehaviour
     {
         InLupta m_L;
-        SpriteRenderer m_Scut, m_ScutHalou, m_Orbit, m_OrbitHalou, m_ImgCazut, m_Raza;
+        SpriteRenderer m_Scut, m_ScutHalou, m_Orbit, m_OrbitHalou, m_ImgCazut, m_Raza, m_Zid;
+        readonly SpriteRenderer[] m_ZidScantei = new SpriteRenderer[4];
+        AsezareLupta m_Asezare;
         readonly List<SpriteRenderer> m_Corp = new List<SpriteRenderer>();
         readonly List<Color> m_Culori = new List<Color>();
         Bounds m_InPicioare;          // his box standing, from his position (measured as the fight starts)
@@ -79,6 +81,31 @@ namespace FangsHonor.Lupta
             return sr;
         }
 
+        /// <summary>A sign outside his sorting group (on the ground, under all the fighters): Zidul's line.</summary>
+        SpriteRenderer PePamant(string nume, Sprite s, Material m)
+        {
+            var go = new GameObject(nume);
+            go.transform.SetParent(transform.parent, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = s;
+            if (m != null) sr.sharedMaterial = m;
+            sr.sortingOrder = -10;   // over the road (-20), under the fighters
+            sr.enabled = false;
+            return sr;
+        }
+
+        void OnDisable()
+        {
+            if (m_Zid != null) m_Zid.enabled = false;
+            foreach (var g in m_ZidScantei) if (g != null) g.enabled = false;
+        }
+
+        void OnDestroy()
+        {
+            if (m_Zid != null) Destroy(m_Zid.gameObject);
+            foreach (var g in m_ZidScantei) if (g != null) Destroy(g.gameObject);
+        }
+
         void LateUpdate()
         {
             if (m_L == null) return;
@@ -138,6 +165,48 @@ namespace FangsHonor.Lupta
                     m_OrbitHalou.transform.position = p;
                     m_OrbitHalou.transform.localScale = new Vector3(kh, kh, 1f);
                     m_OrbitHalou.color = new Color(1f, 0.9f, 0.65f, 0.3f + 0.08f * Mathf.Sin(t * 5f));
+                }
+            }
+
+            // Zidul (Bram): while the wall stands, a low warm glow on the ground along his line, from him back under the
+            // ones he shelters, with a few glints running along it
+            bool zid = vazut && m_L.Viu && m_L.Are(Efect.Zid);
+            if (zid && m_Zid == null)
+            {
+                m_Zid = PePamant("Zidul: linia aparata", EfecteLumina.Halou, ef.lumina);
+                for (int i = 0; i < m_ZidScantei.Length; i++) m_ZidScantei[i] = PePamant("Zidul: sclipire", EfecteLumina.Scanteie, ef.lumina);
+            }
+            if (m_Zid != null)
+            {
+                m_Zid.enabled = zid;
+                foreach (var g in m_ZidScantei) g.enabled = zid;
+                if (zid)
+                {
+                    if (m_Asezare == null) m_Asezare = FindAnyObjectByType<AsezareLupta>();
+                    float spate = -fata;
+                    float x0 = b.center.x - spate * b.extents.x * 0.15f;
+                    float x1 = b.center.x + spate * b.size.x * 1.3f;   // a little way back even with nobody there
+                    foreach (var o in ReguliLupta.InSpateleZidului(m_L, m_Asezare))
+                    {
+                        var ob = o.Margini();
+                        float xe = ob.center.x + spate * ob.extents.x * 1.1f;   // on under him, past his back
+                        if (spate * (xe - x1) > 0f) x1 = xe;
+                    }
+                    float y = b.min.y + h * 0.015f, lung = Mathf.Abs(x1 - x0);
+                    var hb = EfecteLumina.Halou.bounds.size;
+                    m_Zid.transform.position = new Vector3((x0 + x1) * 0.5f, y, 0f);
+                    m_Zid.transform.localScale = new Vector3(lung * 1.35f / hb.x, h * 0.07f / hb.y, 1f);
+                    m_Zid.color = new Color(1f, 0.78f, 0.45f, 0.32f + 0.06f * Mathf.Sin(t * 2.2f));
+                    var sb = EfecteLumina.Scanteie.bounds.size;
+                    for (int i = 0; i < m_ZidScantei.Length; i++)
+                    {
+                        float u = Mathf.Repeat(t * 0.3f + i / (float)m_ZidScantei.Length, 1f);
+                        var g = m_ZidScantei[i];
+                        g.transform.position = new Vector3(Mathf.Lerp(x0, x1, u), y + h * 0.004f, 0f);
+                        float k = h * 0.035f / sb.y;
+                        g.transform.localScale = new Vector3(k * 2.2f, k, 1f);
+                        g.color = new Color(1f, 0.9f, 0.65f, 0.75f * Mathf.Sin(u * Mathf.PI));
+                    }
                 }
             }
 

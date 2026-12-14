@@ -10,7 +10,7 @@
 # Ultimul număr: cât de înaltă e imaginea față de el pe câmp. Imaginile sunt acum întregi (cerut de autor, 13 decembrie
 # 2026): Vale împungând și lovit, lupul atacând și lovit; în Surse, *_intreg.png.
 # Vale ferindu-se (autorul, ChatGPT, 13 decembrie 2026; Surse/Vale/vale_ferit.png), potrivit după cap ca imaginile abilităților.
-lovituri=Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Vale_Impunsatura.png|Assets/Art/Lovituri/Vale_Lovit.png|0.95|0.45|0.95|Assets/Art/Lovituri/Vale_Ferit.png|1.09|Assets/Art/Lovituri/Vale_Stat.png|1|Assets/Art/Lovituri/Vale_Cazut.png|0.547|1
+lovituri=Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Vale_Impunsatura.png|Assets/Art/Lovituri/Vale_Lovit.png|0.95|0.45|0.95|Assets/Art/Lovituri/Vale_Ferit.png|1.09|Assets/Art/Lovituri/Vale_Stat.png|1|Assets/Art/Lovituri/Vale_Cazut.png|0.36|0
 lovituri=Assets/Art/Lovituri/Lup.asset|Assets/Art/Lovituri/Lup_Atac.png|Assets/Art/Lovituri/Lup_Lovit.png|0.7|0.52|1.15
 
 # Ceilalți luptători (13 decembrie 2026): imagini PROVIZORII, pozele de atac și lovit din Actul 1 (Surse/<Nume>/*_act1.png),
@@ -19,9 +19,9 @@ lovituri=Assets/Art/Lovituri/Lup.asset|Assets/Art/Lovituri/Lup_Atac.png|Assets/A
 # picioare; ultimul număr e înălțimea pânzei față de statul în luptă. Făcute cu Tools/img/lovituri_act1.py, de exemplu:
 #   python Tools/img/lovituri_act1.py Surse/Roderick/roderick_idle_act1.png Surse/Roderick/roderick_atac_act1.png \
 #     Surse/Roderick/roderick_lovit_act1.png Assets/Art/Lovituri/Roderick_Atac.png Assets/Art/Lovituri/Roderick_Lovit.png
-lovituri=Assets/Art/Lovituri/Roderick.asset|Assets/Art/Lovituri/Roderick_Lovitura.png|Assets/Art/Lovituri/Roderick_Lovit.png|0.95|0.62|0.97|Assets/Art/Lovituri/Roderick_Ferit.png|0.945|Assets/Art/Lovituri/Roderick_Stat.png|1|Assets/Art/Lovituri/Roderick_Cazut.png|0.638|1
+lovituri=Assets/Art/Lovituri/Roderick.asset|Assets/Art/Lovituri/Roderick_Lovitura.png|Assets/Art/Lovituri/Roderick_Lovit.png|0.95|0.62|0.97|Assets/Art/Lovituri/Roderick_Ferit.png|0.945|Assets/Art/Lovituri/Roderick_Stat.png|1|Assets/Art/Lovituri/Roderick_Cazut.png|0.30|0
 lovituri=Assets/Art/Lovituri/Elian.asset|Assets/Art/Lovituri/Elian_LuminaOrbitoare.png|Assets/Art/Lovituri/Elian_Lovit.png|0.95|0.45|1.04|Assets/Art/Lovituri/Elian_Ferit.png|1.05|Assets/Art/Lovituri/Elian_Stat.png|1|Assets/Art/Lovituri/Elian_Cazut.png|0.35|0
-lovituri=Assets/Art/Lovituri/Bram.asset|Assets/Art/Lovituri/Bram_Atac.png|Assets/Art/Lovituri/Bram_Lovit.png|0.95|0.5|1.02|-|0|Assets/Art/Lovituri/Bram_Stat.png|1|Assets/Art/Lovituri/Bram_Cazut.png|0.727|1
+lovituri=Assets/Art/Lovituri/Bram.asset|Assets/Art/Lovituri/Bram_LovituraDeTopor.png|Assets/Art/Lovituri/Bram_Lovit.png|0.95|0.55|1.04|Assets/Art/Lovituri/Bram_Ferit.png|1.17|Assets/Art/Lovituri/Bram_Stat.png|1|Assets/Art/Lovituri/Bram_Cazut.png|0.36|0
 lovituri=Assets/Art/Lovituri/Kaia.asset|Assets/Art/Lovituri/Kaia_Atac.png|Assets/Art/Lovituri/Kaia_Lovit.png|0.95|0.45|1.01|-|0|Assets/Art/Lovituri/Kaia_Stat.png|1|Assets/Art/Lovituri/Kaia_Cazut.png|0.740|1
 lovituri=Assets/Art/Lovituri/KaiaEmber.asset|Assets/Art/Lovituri/KaiaEmber_Atac.png|Assets/Art/Lovituri/KaiaEmber_Lovit.png|0.8|0.62|1.00|-|0|Assets/Art/Lovituri/KaiaEmber_Stat.png|1|Assets/Art/Lovituri/Kaia_Cazut.png|0.73|1
 lovituri=Assets/Art/Lovituri/Finn.asset|Assets/Art/Lovituri/Finn_Atac.png|Assets/Art/Lovituri/Finn_Lovit.png|0.95|0.5|1.01|-|0|Assets/Art/Lovituri/Finn_Stat.png|1|Assets/Art/Lovituri/Finn_Cazut.png|0.750|1
@@ -35,6 +35,9 @@ lovituri=Assets/Art/Lovituri/Tobosar.asset|Assets/Art/Lovituri/Tobosar_Atac.png|
 # lovit, ferit, iar la Elian și căzut. Mărimea fiecăreia, potrivită după cap cu desenul lui de pe câmp (Roderick_Stat,
 # Elian_Stat): fața potrivită automat (OpenCV, SIFT), unde a mers; altfel, după ochi.
 # Căzuții (decis de autor): rămân pe câmp până la sfârșitul luptei, cu imaginea „căzut”, care respiră ușor din cod, fără
-# oase. Doar Elian are deocamdată una adevărată; ceilalți din grup au una PROVIZORIE, DE HOTĂRÂT (ultimul câmp 1): desenul
-# lor de pe câmp, culcat pe spate (Tools/img/cazut_provizoriu.py). Kaia pe Ember o folosește pe a Kaiei. Imaginea lui
-# Roderick o face autorul. Inamicii nu au: dispar ca înainte.
+# oase. Elian, Vale, Roderick și Bram au una adevărată, a autorului (cele trei din urmă din 14 decembrie 2026, în
+# Surse/<Nume>/<nume>_cazut.png); mărimea lor e cea a lui Elian: lungimea imaginii cam cât el în picioare, deci înălțimea ei
+# e cea a imaginii față de lungimea ei. Kaia și Finn au încă una PROVIZORIE, DE HOTĂRÂT (ultimul câmp 1): desenul lor de pe
+# câmp, culcat pe spate (Tools/img/cazut_provizoriu.py). Kaia pe Ember o folosește pe a Kaiei. Inamicii nu au: dispar ca
+# înainte.
+# Bram (autorul, ChatGPT, 14 decembrie 2026; Surse/Bram/): lovit și ferit, potrivite după cap ca imaginile abilităților.

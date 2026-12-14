@@ -31,11 +31,20 @@ MonoBehaviour:
   dauneMax: 11
   critic: 5
   abilitati:
-  - {fileID: 11400000, guid: b4b7b3e165ebe0c4b909b6245da928c4, type: 2}
+  - {fileID: 11400000, guid: 8e08f23d9201f684ab88581c8047467b, type: 2}
+  - {fileID: 11400000, guid: 39cef50ce441e0c4baf2d6864bead0ee, type: 2}
+  - {fileID: 11400000, guid: b097e2f6afdfe43438ba33b0e7dbd17c, type: 2}
+  - {fileID: 11400000, guid: fb5207a57c7410a4ba9b8340e6cf4e57, type: 2}
   stiute:
-  - {fileID: 11400000, guid: b4b7b3e165ebe0c4b909b6245da928c4, type: 2}
+  - {fileID: 11400000, guid: 8e08f23d9201f684ab88581c8047467b, type: 2}
+  - {fileID: 11400000, guid: 39cef50ce441e0c4baf2d6864bead0ee, type: 2}
+  - {fileID: 11400000, guid: b097e2f6afdfe43438ba33b0e7dbd17c, type: 2}
+  - {fileID: 11400000, guid: fb5207a57c7410a4ba9b8340e6cf4e57, type: 2}
   active:
-  - {fileID: 11400000, guid: b4b7b3e165ebe0c4b909b6245da928c4, type: 2}
+  - {fileID: 11400000, guid: 8e08f23d9201f684ab88581c8047467b, type: 2}
+  - {fileID: 11400000, guid: 39cef50ce441e0c4baf2d6864bead0ee, type: 2}
+  - {fileID: 11400000, guid: b097e2f6afdfe43438ba33b0e7dbd17c, type: 2}
+  - {fileID: 11400000, guid: fb5207a57c7410a4ba9b8340e6cf4e57, type: 2}
   imagini: {fileID: 11400000, guid: 2351bb12b590314499f7018d315f3ad5, type: 2}
   prefab: {fileID: 8937505818168871201, guid: 9c188016f3900724dbd655ad3629ae61, type: 3}
   persoana: 

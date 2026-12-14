@@ -136,6 +136,12 @@ namespace FangsHonor.Lupta
 
         public void Vindeca(int cat) => viata = Mathf.Min(viataMax, viata + cat);
 
+        /// <summary>How much armour <paramref name="cat"/> would give back now: up to his whole armour, no more.</summary>
+        public int ArmuraDeRefacut(int cat) => Mathf.Clamp(armuraMax - armura, 0, Mathf.Max(0, cat));
+
+        /// <summary>Armour beaten straight again (Mâna de fierar), up to his whole armour.</summary>
+        public void RefaArmura(int cat) => armura = Mathf.Min(armuraMax, armura + Mathf.Max(0, cat));
+
         /// <summary>Raised from the fallen with <paramref name="cat"/> health (Vindecarea), with nothing left on him.</summary>
         public void Ridica(int cat)
         {

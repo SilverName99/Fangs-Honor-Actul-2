@@ -35,6 +35,11 @@ namespace FangsHonor.Lupta
         /// count down: it stays until it stops a blow, or the fight ends.
         /// </summary>
         ScutLumina,
+        /// <summary>
+        /// Bram's Zidul: while it lasts, the blows meant for the ones behind him on his line (further from the foes) come to
+        /// him; with it he has <see cref="Abilitate.efectTarie"/> armour more (<see cref="Garda"/> on him, for as long).
+        /// </summary>
+        Zid,
     }
 
     /// <summary>The moving light an ability shows, in the strike and on the field (Elian's powers, Roderick's cry).</summary>
@@ -51,6 +56,8 @@ namespace FangsHonor.Lupta
         Raze,
         /// <summary>A small warm glow with embers on each comrade who hears the cry (Strigătul Străjii).</summary>
         Strigat,
+        /// <summary>Forge sparks flying off the armour the smith beats straight again (Bram's Mâna de fierar).</summary>
+        Fierar,
     }
 
     /// <summary>How the weapon's trail runs in the strike: none, straight forward along the blade, or an arc.</summary>
@@ -61,6 +68,8 @@ namespace FangsHonor.Lupta
         Impunsatura,
         /// <summary>A cut: an arc swept in the blow's direction, from the blade's tip.</summary>
         Taietura,
+        /// <summary>A cut from below: an arc rising round the grip, from under it up to the blade (Bram's Despicătura).</summary>
+        TaieturaSus,
     }
 
     /// <summary>
@@ -96,6 +105,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Doar pe un aliat de lângă el (deasupra, dedesubt sau alături, pe aceeași linie), nu pe el.")]
         public bool langa;
 
+        [Tooltip("Cu „Lângă”: și pe el însuși (Mâna de fierar: pe el sau pe un aliat de lângă el).")]
+        public bool siPeSine;
+
         [Tooltip("Îi atinge pe toți din locurile alese deodată, nu pe unul ales.")]
         public bool toateDeodata;
 
@@ -116,6 +128,12 @@ namespace FangsHonor.Lupta
 
         [Tooltip("Câtă viață dă înapoi (cel mult).")]
         public int vindecareMax;
+
+        [Tooltip("Câtă armură reface (cel puțin; 0 = nu reface), până la armura lui întreagă (Mâna de fierar).")]
+        public int armuraMin;
+
+        [Tooltip("Câtă armură reface (cel mult).")]
+        public int armuraMax;
 
         [Tooltip("De câte ori mai mult lovește în morții vii (Razele arzătoare: de două ori).")]
         public float contraMortiVii = 1f;
@@ -158,6 +176,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Garda, din înălțimea imaginii, de sus (sub 0: necunoscută). La o tăietură, arcul pornește de deasupra ei și coboară la vârf.")]
         public float manerY = -1f;
 
+        [Tooltip("Cât din cerc mătură arcul tăieturii din jurul gărzii, în grade (scurt la Lovitura de topor, mare la Despicătură).")]
+        public float arc = 170f;
+
         [Tooltip("Pentru una încă neînvățată: unde sau cum se învață.")]
         [TextArea] public string seInvata;
 
@@ -175,5 +196,8 @@ namespace FangsHonor.Lupta
 
         /// <summary>True when it gives health back.</summary>
         public bool Vindeca => vindecareMax > 0;
+
+        /// <summary>True when it beats armour straight again (Mâna de fierar).</summary>
+        public bool RefaceArmura => armuraMax > 0;
     }
 }
