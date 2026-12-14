@@ -209,6 +209,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `InterfataBuilder.cs`
   - `Build`: din `Surse/interfata.txt`, cum se importă fiecare folder de imagini al interfeței (sprite-uri, mărimea, marginile 9-slice) și tema (`TemaInterfata`, `Assets/Art/Interfata/Tema.asset`): fiecare cheie pune câmpul cu același nume.
   - Ceasul zi/noapte (`CeasZiNoapte`) îl ia din temă; pe drum îl pune `clock=` din `FundalBuilder` (`CeasPeEcran`), în luptă interfața de luptă.
+- `SuneteBuilder.cs`
+  - `Build`: din `Surse/sunete.txt`, felurile de sunet și variantele lor (`BancaSunete`, `Assets/Resources/Sunete.asset`), pentru panoul sunetelor (F3). Importă sunetele pentru efecte scurte (decomprimate la încărcare, Vorbis). Vezi `Surse/Sunete/README.md`.
 - `FontBuilder.cs`
   - `Static`: un font TextMeshPro cu un set fix de caractere (ASCII, Latin-1, diacriticele românești și semnele din texte), care nu se mai schimbă singur pe disc când rulează jocul.
   - `Create`: un font TextMeshPro static nou, dintr-un fișier de font (de exemplu Cinzel și Alegreya, în `Assets/Fonts/`), cu același set de caractere.

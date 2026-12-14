@@ -32,14 +32,19 @@ namespace FangsHonor.Lupta
 
         Camera m_Main, m_Cam;
         RenderTexture m_RT;
-        InLupta m_Tinta;
+        readonly List<InLupta> m_Tinte = new List<InLupta>();
         readonly List<(GameObject go, int strat)> m_Mutate = new List<(GameObject, int)>();
-        GameObject m_Quad;
-        MeshRenderer m_QuadR;
-        Mesh m_Mesh;
-        Material m_Mat;
-        readonly Vector3[] m_V = new Vector3[4];
-        readonly Vector2[] m_UV = new Vector2[4];
+        /// <summary>One quad per outlined fighter, inside his sorting group (several when a blow strikes several: asked by the author).</summary>
+        class Quad
+        {
+            public GameObject go;
+            public MeshRenderer r;
+            public Mesh mesh;
+            public Material mat;
+            public readonly Vector3[] v = new Vector3[4];
+            public readonly Vector2[] uv = new Vector2[4];
+        }
+        readonly List<Quad> m_Quaduri = new List<Quad>();
 
         /// <summary>The camera's own, added if it has none.</summary>
         public static ConturLuptator Pe(Camera cam)
@@ -55,45 +60,66 @@ namespace FangsHonor.Lupta
             if (m_Main != null) m_Main.cullingMask |= 1 << Strat;   // the fighter stays on screen while he is outlined
         }
 
-        void OnDisable() => Arata(null);
+        void OnDisable() => Arata((InLupta)null);
 
         void OnDestroy()
         {
             if (m_RT != null) m_RT.Release();
-            if (m_Mat != null) Destroy(m_Mat);
-            if (m_Mesh != null) Destroy(m_Mesh);
+            foreach (var q in m_Quaduri)
+            {
+                if (q.mat != null) Destroy(q.mat);
+                if (q.mesh != null) Destroy(q.mesh);
+            }
         }
 
         /// <summary>Outlines this fighter (null: none).</summary>
         public void Arata(InLupta l)
         {
-            if (l == m_Tinta && (l == null || m_Quad != null && m_Quad.activeSelf)) return;
+            m_Una[0] = l;
+            Arata(l != null ? m_Una : null);
+        }
+        readonly InLupta[] m_Una = new InLupta[1];
+
+        /// <summary>Outlines these fighters (null or none: no one): all a blow would strike.</summary>
+        public void Arata(IList<InLupta> toti)
+        {
+            int n = toti?.Count ?? 0;
+            bool la = n == m_Tinte.Count && (n == 0 || m_Cam != null && m_Cam.enabled);
+            for (int i = 0; la && i < n; i++) la = toti[i] == m_Tinte[i];
+            if (la) return;
             foreach (var (go, strat) in m_Mutate) if (go != null) go.layer = strat;
             m_Mutate.Clear();
-            m_Tinta = l;
-            if (l == null)
+            m_Tinte.Clear();
+            for (int i = 0; i < n; i++) if (toti[i] != null && !m_Tinte.Contains(toti[i])) m_Tinte.Add(toti[i]);
+            if (m_Tinte.Count == 0)
             {
-                if (m_Quad != null) m_Quad.SetActive(false);
+                foreach (var q in m_Quaduri) if (q.go != null) q.go.SetActive(false);
                 if (m_Cam != null) m_Cam.enabled = false;
                 return;
             }
-            int stratSortare = 0;
-            foreach (var r in l.GetComponentsInChildren<SpriteRenderer>(true))
-            {
-                if (r.gameObject.name.StartsWith("Inel")) continue;   // not the rings on the ground
-                m_Mutate.Add((r.gameObject, r.gameObject.layer));
-                r.gameObject.layer = Strat;
-                stratSortare = r.sortingLayerID;
-            }
             Pregateste();
-            m_Quad.transform.SetParent(l.transform, false);
-            m_Quad.transform.localPosition = Vector3.zero;
-            m_Quad.transform.localRotation = Quaternion.identity;
-            m_Quad.transform.localScale = Vector3.one;
-            m_QuadR.sortingLayerID = stratSortare;
-            m_QuadR.sortingOrder = -32000;   // under all his pieces, inside his sorting group
-            m_Mat.SetColor("_Color", l.aliat ? auriu : rosu);
-            m_Quad.SetActive(true);
+            for (int k = 0; k < m_Tinte.Count; k++)
+            {
+                var l = m_Tinte[k];
+                int stratSortare = 0;
+                foreach (var r in l.GetComponentsInChildren<SpriteRenderer>(true))
+                {
+                    if (r.gameObject.name.StartsWith("Inel")) continue;   // not the rings on the ground
+                    m_Mutate.Add((r.gameObject, r.gameObject.layer));
+                    r.gameObject.layer = Strat;
+                    stratSortare = r.sortingLayerID;
+                }
+                var q = QuadNr(k);
+                q.go.transform.SetParent(l.transform, false);
+                q.go.transform.localPosition = Vector3.zero;
+                q.go.transform.localRotation = Quaternion.identity;
+                q.go.transform.localScale = Vector3.one;
+                q.r.sortingLayerID = stratSortare;
+                q.r.sortingOrder = -32000;   // under all his pieces, inside his sorting group
+                q.mat.SetColor("_Color", l.aliat ? auriu : rosu);
+                q.go.SetActive(true);
+            }
+            for (int k = m_Tinte.Count; k < m_Quaduri.Count; k++) if (m_Quaduri[k].go != null) m_Quaduri[k].go.SetActive(false);
             m_Cam.enabled = true;
         }
 
@@ -110,25 +136,39 @@ namespace FangsHonor.Lupta
                 m_Cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
                 m_Cam.enabled = false;
             }
-            if (m_Quad == null)
+        }
+
+        Quad QuadNr(int k)
+        {
+            while (m_Quaduri.Count <= k)
             {
-                m_Quad = new GameObject("Contur");
-                m_Mesh = new Mesh { name = "Contur" };
-                m_Mesh.vertices = m_V;
-                m_Mesh.uv = m_UV;
-                m_Mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
-                m_Quad.AddComponent<MeshFilter>().sharedMesh = m_Mesh;
-                m_QuadR = m_Quad.AddComponent<MeshRenderer>();
-                m_Mat = new Material(shader != null ? shader : Shader.Find("FangsHonor/ConturLuptator"));
-                m_QuadR.sharedMaterial = m_Mat;
-                m_Quad.SetActive(false);
+                var q = new Quad();
+                q.go = new GameObject("Contur");
+                q.mesh = new Mesh { name = "Contur" };
+                q.mesh.vertices = q.v;
+                q.mesh.uv = q.uv;
+                q.mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+                q.go.AddComponent<MeshFilter>().sharedMesh = q.mesh;
+                q.r = q.go.AddComponent<MeshRenderer>();
+                q.mat = new Material(shader != null ? shader : Shader.Find("FangsHonor/ConturLuptator"));
+                if (m_RT != null) q.mat.SetTexture("_MainTex", m_RT);
+                q.r.sharedMaterial = q.mat;
+                q.go.SetActive(false);
+                m_Quaduri.Add(q);
             }
+            return m_Quaduri[k];
         }
 
         void LateUpdate()
         {
-            if (m_Tinta == null || m_Main == null) return;
-            if (!m_Tinta.gameObject.activeInHierarchy || !m_Tinta.Viu) { Arata(null); return; }
+            if (m_Tinte.Count == 0 || m_Main == null) return;
+            if (m_Tinte.Exists(t => t == null || !t.gameObject.activeInHierarchy || !t.Viu))
+            {
+                var vii = m_Tinte.FindAll(t => t != null && t.gameObject.activeInHierarchy && t.Viu);
+                m_Tinte.Clear();   // so the same ones are set again
+                Arata(vii);
+                if (m_Tinte.Count == 0) return;
+            }
 
             // the outline camera: the main one's view, at the main one's size
             m_Cam.transform.SetPositionAndRotation(m_Main.transform.position, m_Main.transform.rotation);
@@ -139,27 +179,30 @@ namespace FangsHonor.Lupta
                 if (m_RT != null) m_RT.Release();
                 m_RT = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { name = "Contur" };
                 m_Cam.targetTexture = m_RT;
-                m_Mat.SetTexture("_MainTex", m_RT);
+                foreach (var q in m_Quaduri) q.mat.SetTexture("_MainTex", m_RT);
             }
             m_Cam.aspect = (float)w / h;
             m_Cam.depth = m_Main.depth - 1;   // drawn before the main camera, every frame
-            m_Mat.SetFloat("_Grosime", grosime);
-            m_Mat.SetFloat("_Moale", moale);
-
-            // the quad: his box and room for the glow; each corner shows where it falls on that texture
-            var b = m_Tinta.Margini();
             float pad = (grosime + moale) * 2f * m_Main.orthographicSize * 2f / h;
-            b.Expand(new Vector3(pad * 2f, pad * 2f, 0f));
-            var c = new[] { new Vector3(b.min.x, b.min.y), new Vector3(b.min.x, b.max.y), new Vector3(b.max.x, b.max.y), new Vector3(b.max.x, b.min.y) };
-            var t = m_Tinta.transform;
-            for (int i = 0; i < 4; i++)
+            for (int k = 0; k < m_Tinte.Count; k++)
             {
-                m_V[i] = t.InverseTransformPoint(c[i]);
-                m_UV[i] = m_Main.WorldToViewportPoint(c[i]);
+                var q = m_Quaduri[k];
+                q.mat.SetFloat("_Grosime", grosime);
+                q.mat.SetFloat("_Moale", moale);
+                // the quad: his box and room for the glow; each corner shows where it falls on that texture
+                var b = m_Tinte[k].Margini();
+                b.Expand(new Vector3(pad * 2f, pad * 2f, 0f));
+                var c = new[] { new Vector3(b.min.x, b.min.y), new Vector3(b.min.x, b.max.y), new Vector3(b.max.x, b.max.y), new Vector3(b.max.x, b.min.y) };
+                var t = m_Tinte[k].transform;
+                for (int i = 0; i < 4; i++)
+                {
+                    q.v[i] = t.InverseTransformPoint(c[i]);
+                    q.uv[i] = m_Main.WorldToViewportPoint(c[i]);
+                }
+                q.mesh.vertices = q.v;
+                q.mesh.uv = q.uv;
+                q.mesh.RecalculateBounds();
             }
-            m_Mesh.vertices = m_V;
-            m_Mesh.uv = m_UV;
-            m_Mesh.RecalculateBounds();
         }
     }
 }

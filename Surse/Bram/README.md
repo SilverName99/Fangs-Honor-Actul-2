@@ -52,7 +52,7 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Bra
 
 ## În luptă
 
-- Fișa și cele 4 abilități (Lovitura de topor, Despicătura, Zidul, Mâna de fierar, alese de autor): `Surse/luptatori.txt`. Cifrele sunt **de hotărât** (propuse de Claude): Lovitura de topor, daune 1,25; Despicătura, 1,3 la amândoi inamicii din față; Zidul, două runde, 4 armură în plus; Mâna de fierar, 3–5 armură refăcută, până la cea întreagă.
+- Fișa și cele 4 abilități (Lovitura de topor, Despicătura, Zidul, Mâna de fierar, alese de autor): `Surse/luptatori.txt`. Mâna de fierar ajunge la orice aliat, oriunde ar sta (cerut de autor, 14 decembrie 2026). Cifrele sunt **de hotărât** (propuse de Claude): Lovitura de topor, daune 1,25; Despicătura, 1,3 la amândoi inamicii din față; Zidul, două runde, 4 armură în plus; Mâna de fierar, 3–5 armură refăcută, până la cea întreagă.
 - Fața și portretul: din `Bram Emberforge normal.png` (`Tools/img/pregateste_interfata.py`).
 
 ### Imaginile autorului (14 decembrie 2026)

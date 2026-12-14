@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bram_ManaDeFierar
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "M\xE2na de fierar"
-  descriere: "Bate cu ciocanul armura lui sau a unui tovar\u0103\u0219 de l\xE2ng\u0103 el \u0219i o \xEEndreapt\u0103: \xEEi reface 3\u20135 armur\u0103. Din fa\u021B\u0103 sau de la mijloc."
+  descriere: "Bate cu ciocanul armura lui sau a oric\u0103rui tovar\u0103\u0219 \u0219i o \xEEndreapt\u0103: \xEEi reface 3\u20135 armur\u0103. Din fa\u021B\u0103 sau de la mijloc."
   iconita: {fileID: 21300000, guid: ecbc15a612b11774997a58ede98378f7, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 8a5d468ee5e10f248b154777df7bf319, type: 3}
@@ -27,8 +27,8 @@ MonoBehaviour:
   peLocuri: 010101010101y
   peAliati: 1
   peSine: 0
-  langa: 1
-  siPeSine: 1
+  langa: 0
+  siPeSine: 0
   toateDeodata: 0
   strapunge: 0
   deDeparte: 1
@@ -54,5 +54,6 @@ MonoBehaviour:
   maner: 0.52
   manerY: -1
   arc: 170
+  inainte: 0
   seInvata: 
   deHotarat: 0

@@ -111,6 +111,8 @@ namespace FangsHonor.Interfata
         bool m_AlJucatorului, m_Intunecat, m_MouseDinUi;
         Abilitate m_Aleasa;
         readonly List<InLupta> m_Tinte = new List<InLupta>();
+        readonly List<InLupta> m_Loviti = new List<InLupta>();   // all the chosen ability would strike, aimed at the one under the mouse
+        bool m_Clipire;   // the ones a foe aims at flicker (the outline is theirs meanwhile)
         readonly Dictionary<InLupta, SpriteRenderer> m_Inele = new Dictionary<InLupta, SpriteRenderer>();
         MomentulZilei m_Timp;
         int m_VremeAratata = -1, m_CerArtat = -1;
@@ -811,6 +813,7 @@ namespace FangsHonor.Interfata
             m_Aleasa = a;
             m_Tinte.Clear();
             if (tinte != null) m_Tinte.AddRange(tinte);
+            PuneConturul();
             Actualizeaza();
         }
 
@@ -1080,7 +1083,7 @@ namespace FangsHonor.Interfata
                 sr.enabled = (l.Viu || tinta && l.Cazut) && !m_Intunecat && !m_Ascuns && (curent || tinta);
                 if (!sr.enabled) continue;
                 sr.sprite = curent ? tema.inel : tema.inelTinta;
-                bool tare = curent || l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata || Strapuns(l);
+                bool tare = curent || l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata || Strapuns(l) || m_Loviti.Contains(l);
                 sr.color = new Color(1f, 1f, 1f, tare ? 1f : 0.45f);
                 var b = l.Margini();
                 float w = Mathf.Min(b.size.x * 0.95f, 3.4f);
@@ -1088,6 +1091,46 @@ namespace FangsHonor.Interfata
                 sr.transform.position = new Vector3(b.center.x, b.min.y + 0.05f, l.transform.position.z);
                 sr.transform.localScale = new Vector3(k / l.transform.lossyScale.x, k / l.transform.lossyScale.y, 1f);
             }
+        }
+
+        /// <summary>
+        /// The glow round the one under the mouse, gold round ours, red round theirs (asked by the author); with an ability
+        /// chosen and him a target, round all it would strike: the whole line for Razele arzătoare, both for Despicătura,
+        /// the one behind for Străpungerea (asked by the author).
+        /// </summary>
+        void PuneConturul()
+        {
+            if (m_Clipire) return;
+            m_Loviti.Clear();
+            var l = m_SubMouse;
+            if (l != null)
+            {
+                if (m_Aleasa != null && m_Curent != null && m_Tinte.Contains(l) && asezare != null)
+                    m_Loviti.AddRange(ReguliLupta.Loviti(m_Curent, m_Aleasa, l, asezare));
+                else m_Loviti.Add(l);
+            }
+            if (m_Contur != null) m_Contur.Arata(m_Loviti);
+            if (m_Gata) ActualizeazaInele();
+        }
+
+        /// <summary>
+        /// Before a foe's blow: the ones he aims at flicker three times, their outline coming and going, so it is seen whom
+        /// he goes for (asked by the author).
+        /// </summary>
+        public System.Collections.IEnumerator Clipeste(IList<InLupta> tinte)
+        {
+            if (m_Contur == null || tinte == null || tinte.Count == 0) yield break;
+            m_Clipire = true;
+            var lista = new List<InLupta>(tinte);
+            for (int k = 0; k < 3; k++)
+            {
+                m_Contur.Arata(lista);
+                yield return new WaitForSeconds(0.17f);
+                m_Contur.Arata((InLupta)null);
+                yield return new WaitForSeconds(0.1f);
+            }
+            m_Clipire = false;
+            PuneConturul();
         }
 
         /// <summary>Whether he is the one behind the target under the mouse, struck too by a piercing blow (Străpungerea).</summary>
@@ -1167,7 +1210,7 @@ namespace FangsHonor.Interfata
                 m_GlowAbil[i].color = new Color(1f, 0.8f, 0.35f, m_Curent != null && i < m_Curent.active.Count && m_Curent.active[i] == m_Aleasa
                                                                    ? 0.55f + 0.35f * Mathf.Sin(Time.unscaledTime * 4f) : 0f);
             var mouse = Mouse.current;
-            if (mouse == null || m_Intunecat || GrupulDeschis) return;
+            if (mouse == null || m_Intunecat || GrupulDeschis || FangsHonor.Sunete.PanouSunete.Deschis) return;   // not through the sounds panel (F3)
             bool pesteUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             if (!pesteUi)
             {
@@ -1207,7 +1250,7 @@ namespace FangsHonor.Interfata
         {
             m_MouseDinUi = l != null && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             m_SubMouse = l;
-            if (m_Contur != null) m_Contur.Arata(l);   // gold round ours, red round theirs (asked by the author)
+            PuneConturul();
             if (l == null)
             {
                 m_CarteL.gameObject.SetActive(false);

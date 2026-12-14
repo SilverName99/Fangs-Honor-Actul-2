@@ -208,6 +208,19 @@ namespace FangsHonor.Lupta
                 arata.Add(r);
                 imTinte.Add(im);
             }
+            // the one guarded, who answers a blow his guard took (asked by the author): he stands behind his guard, untouched,
+            // then steps out in front of him and strikes
+            int iPazitor = -1;
+            if (rip != null && rip.pazitor != null && !arata.Exists(x => x.tinta == rip.cine) && rip.cine.imagini != null
+                && rip.cine.imagini.stat != null && rip.cine.imagini.stat.sprite != null)
+            {
+                iPazitor = arata.FindIndex(x => x.tinta == rip.pazitor);
+                if (iPazitor >= 0)
+                {
+                    arata.Add(new LuptaPeRunde.Rezultat { tinta = rip.cine, doarArata = true });
+                    imTinte.Add(rip.cine.imagini.stat);
+                }
+            }
             bool aparati = !peInamici && arata.Count > 0 && !inFata;
             while (m_Tinte.Count < arata.Count)
             {
@@ -234,7 +247,7 @@ namespace FangsHonor.Lupta
                 m_Crit[i].sprite = tema != null ? tema.crit : null;
                 var n = m_Numere[i];
                 var ri = arata[i];
-                n.text = ri.ratat ? "Ratat" : ri.oprit ? "Oprit" : ri.vindecat > 0 ? $"+{ri.vindecat}" : a.RefaceArmura ? (ri.armura > 0 ? $"+{ri.armura}" : "Întreagă")
+                n.text = ri.doarArata ? "" : ri.ratat ? "Ratat" : ri.oprit ? "Oprit" : ri.vindecat > 0 ? $"+{ri.vindecat}" : a.RefaceArmura ? (ri.armura > 0 ? $"+{ri.armura}" : "Întreagă")
                        : !loveste ? (a.efect == Efect.Orbit ? "Orbit" : "") : ri.dauna.ToString();
                 n.color = ri.ratat ? new Color(0.92f, 0.9f, 0.84f) : ri.oprit ? new Color(1f, 0.86f, 0.45f) : ri.vindecat > 0 ? new Color(0.55f, 0.95f, 0.45f)
                         : a.RefaceArmura ? LuptaPeRunde.CuloareArmura
@@ -383,10 +396,18 @@ namespace FangsHonor.Lupta
                     }
                     if (raspunde && i == iRip)
                     {
-                        // he answers: his blow's image, lunging at the striker (Riposta)
+                        // he answers: his blow's image, lunging at the striker (Riposta); from behind his guard, out in
+                        // front of him, and over him
                         m_Tinte[i].sprite = imRip.sprite;
-                        float av = avant * Mathf.Sin(Mathf.Clamp01((t - tRip) / 0.18f) * Mathf.PI * 0.5f) * w;
-                        var lr = Aseaza(m_Tinte[i], imRip, r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), -sens * av, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
+                        float uRip = Mathf.Clamp01((t - tRip) / 0.18f);
+                        float av = avant * Mathf.Sin(uRip * Mathf.PI * 0.5f) * w;
+                        float pasIn = 0f;
+                        if (iPazitor >= 0)
+                        {
+                            pasIn = (LaEcran(fTinte[iPazitor]) - LaEcran(fTinte[i])) * Mathf.SmoothStep(0f, 1f, uRip) * w;
+                            m_Tinte[i].sortingOrder = k_Fond + 10 + arata.Count + 1;
+                        }
+                        var lr = Aseaza(m_Tinte[i], imRip, r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), pasIn - sens * av, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
                         m_LocTinte.Add(lr);
                         m_Sange[i].enabled = m_Crit[i].enabled = false;
                         m_Numere[i].gameObject.SetActive(false);
@@ -397,9 +418,9 @@ namespace FangsHonor.Lupta
                         Urma(m_UrmaRip, rip.cu, lr, -sens, d2, efecte, Mathf.Abs(lAt.centru.x - lr.centru.x));
                         continue;
                     }
-                    bool atins = loveste && !r.ratat && !r.oprit;   // struck for real: he jolts, flashes red and bleeds
+                    bool atins = loveste && !r.ratat && !r.oprit && !r.doarArata;   // struck for real: he jolts, flashes red and bleeds
                     float tremur = !atins && !(r.oprit && dupa > 0f) || dupa < 0f ? 0f : Mathf.Sin(dupa * 70f) * Mathf.Exp(-dupa * 9f) * (atins ? 0.12f : 0.05f);
-                    float inapoi = (r.ratat ? impingere * 1.5f : r.oprit ? impingere * 0.35f : impingere) * Mathf.Clamp01(dupa / 0.3f) * w;   // a miss: he leaps aside
+                    float inapoi = r.doarArata ? 0f : (r.ratat ? impingere * 1.5f : r.oprit ? impingere * 0.35f : impingere) * Mathf.Clamp01(dupa / 0.3f) * w;   // a miss: he leaps aside
                     var rosu = !atins || dupa < 0f ? Color.white : Color.Lerp(new Color(1f, 0.5f, 0.45f), Color.white, Mathf.Clamp01(dupa / 0.35f));
                     var lt = Aseaza(m_Tinte[i], imTinte[i], r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), sens * (inapoi + tremur),
                                     new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil));

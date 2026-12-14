@@ -179,6 +179,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Cât din cerc mătură arcul tăieturii din jurul gărzii, în grade (scurt la Lovitura de topor, mare la Despicătură).")]
         public float arc = 170f;
 
+        [Tooltip("După ce o folosește, face atâția pași în față pe linia lui, schimbând locul cu cel din fața lui (Străpungerea lui Roderick: unul).")]
+        public int inainte;
+
         [Tooltip("Pentru una încă neînvățată: unde sau cum se învață.")]
         [TextArea] public string seInvata;
 

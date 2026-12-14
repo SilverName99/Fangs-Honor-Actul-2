@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Roderick_Strapungere
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "Str\u0103pungerea"
-  descriere: "\xCEnfige sabia prin inamicul din fa\u021B\u0103 \u0219i ajunge \u0219i la cel din spatele lui, pe aceea\u0219i linie: daune \xEEntregi la am\xE2ndoi. Doar din fa\u021B\u0103."
+  descriere: "\xCEnfige sabia prin inamicul din fa\u021B\u0103 \u0219i ajunge \u0219i la cel din spatele lui, pe aceea\u0219i linie: daune \xEEntregi la am\xE2ndoi. Din fa\u021B\u0103 sau de la mijloc; dup\u0103 ea face un pas \xEEn fa\u021B\u0103."
   iconita: {fileID: 21300000, guid: c2a7fb30c6dc3ea4d8e434f23b43239c, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: cd078efa079d67149863ce4135f1207c, type: 3}
@@ -23,7 +23,7 @@ MonoBehaviour:
     taiatDreapta: 0
     parte: 0.73
     piept: {x: 0, y: 0}
-  dinLocuri: 010100000000y
+  dinLocuri: 010101010000y
   peLocuri: 010100000000y
   peAliati: 0
   peSine: 0
@@ -53,5 +53,6 @@ MonoBehaviour:
   maner: 0.667
   manerY: -1
   arc: 170
+  inainte: 1
   seInvata: 
   deHotarat: 0

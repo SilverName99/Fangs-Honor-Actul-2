@@ -1,0 +1,237 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7a9e5c4e003e914e9d7e96b40f85362, type: 3}
+  m_Name: Sunete
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Sunete.BancaSunete
+  feluri:
+  - cheie: sabie
+    nume: "Lovitur\u0103 de sabie"
+    descriere: "Vale \u0219i Roderick: lama nimere\u0219te (carne sau armur\u0103)."
+    variante:
+    - clip: {fileID: 8300000, guid: 9fb3075af75fc9749ba33d4102b7a9fe, type: 3}
+      sursa: StarNinjas, 20 Sword Sound Effects (CC0)
+    - clip: {fileID: 8300000, guid: bae21d0114a5aa14989adfbfaf906c4f, type: 3}
+      sursa: StarNinjas, 20 Sword Sound Effects (CC0)
+    - clip: {fileID: 8300000, guid: 7701f8327365b7041a2f169b97122c3d, type: 3}
+      sursa: StarNinjas, 20 Sword Sound Effects (CC0)
+    - clip: {fileID: 8300000, guid: e971bb02c5618ef48a9a2ccd72780c85, type: 3}
+      sursa: StarNinjas, 20 Sword Sound Effects (CC0)
+    - clip: {fileID: 8300000, guid: 565986eae1fb1214bb318685fbdd6569, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+    - clip: {fileID: 8300000, guid: 8f85ddb495e879e40a167df3e83c831c, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+  - cheie: topor
+    nume: "Lovitur\u0103 de topor"
+    descriere: "Bram \u0219i orcii: lovitur\u0103 grea, t\u0103ietoare."
+    variante:
+    - clip: {fileID: 8300000, guid: ae6668e1e05b6754c882284d60886a64, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+    - clip: {fileID: 8300000, guid: 8f7b106a5d98a2c47acb579fb1f06208, type: 3}
+      sursa: StarNinjas, 20 Sword Sound Effects (CC0)
+    - clip: {fileID: 8300000, guid: e7cb4e1600188ab4c9de9717b842354b, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 35389cacc30440147b67296573a96f29, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: a19d8a811d68e574abb6ebfe8ef95498, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 33540e615c4d51c4f91d92dbedbcd5ac, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+  - cheie: ratare
+    nume: "Ratare (v\xE2j\xE2it)"
+    descriere: "Orice lovitur\u0103 care nu nimere\u0219te: arma taie aerul."
+    variante:
+    - clip: {fileID: 8300000, guid: b4fd28632d4a0d644b74031553945bda, type: 3}
+      sursa: artisticdude, Swishes Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: caceef72fd5017641a71e0af83cd7dc2, type: 3}
+      sursa: artisticdude, Swishes Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: b62a673a0b1ea03458943b6b47088eee, type: 3}
+      sursa: artisticdude, Swishes Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 150a7e1314318ea408e9514661ca6b77, type: 3}
+      sursa: artisticdude, Swishes Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: c630c1288f3afee4badef88df0db7dc5, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 89f44dfd90dc1064f99682cd133e1bd4, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 088ba28a014fdec4f940be6958b85a93, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+  - cheie: scut
+    nume: "Lovitur\u0103 cu scutul"
+    descriere: "Vale, Lovitura cu scutul: lemn \u0219i metal izbite."
+    variante:
+    - clip: {fileID: 8300000, guid: c8f9ae68bc8261742af131efd5093372, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 2bc777263cfe98e408ffff0e622125d4, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 1eb14d128940e5d42ac8d8a4a0921de7, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: ac4a0181aa7fe1c46b1611fabe683ec4, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 0af1c5a4f5029504cac3869c91e4f464, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+  - cheie: muscatura
+    nume: "Mu\u0219c\u0103tur\u0103"
+    descriere: "Lupii: m\xE2r\xE2it \u0219i col\u021Bi."
+    variante:
+    - clip: {fileID: 8300000, guid: 5c9b9ec10901b614bbb9322e02997c4e, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 7e83f020d6908dd4cb7a053ccf5790f7, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 1ca4a2791e653b545a1c52ed1ff85dc3, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 33e9739862a6fc4419492026c2ca0d94, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 01db7ed2b8e757c4589e71a90add8e69, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 0936c2df9ef0d7944b4139a17830adab, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+  - cheie: critic
+    nume: "Lovitur\u0103 critic\u0103"
+    descriere: "Peste lovitura obi\u0219nuit\u0103, c\xE2nd e critic\u0103: un accent greu."
+    variante:
+    - clip: {fileID: 8300000, guid: 8ddc7fc45756fb746a0c2af2b788ea07, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 198ae784fc1278f4db1521eb6eed16df, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: e491c9ecff4d36d498039c9ee5af676c, type: 3}
+      sursa: StarNinjas, 20 Sword Sound Effects (CC0)
+    - clip: {fileID: 8300000, guid: e0eb177902446f64ca296c7088e25053, type: 3}
+      sursa: StarNinjas, 20 Sword Sound Effects (CC0)
+    - clip: {fileID: 8300000, guid: 4c69a7c296ed84840b05b79c0f33ed11, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+  - cheie: scut_lumina
+    nume: "Scutul de lumin\u0103 apare"
+    descriere: "Elian ridic\u0103 scutul \xEEn fa\u021Ba unui aliat."
+    variante:
+    - clip: {fileID: 8300000, guid: be0da43fd801b874c9407c669c2cc83c, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: 53a9bbc7c3da8c645a5a857334b31168, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: 3828ea3252892c9419e9af4411ffca9d, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: d2ae21238d7eef94c97a7d8491797bf3, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 57f92e6498d35ea4b8ec894d7e97ddb0, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+  - cheie: scut_sparge
+    nume: "Scutul de lumin\u0103 se sparge"
+    descriere: "Scutul opre\u0219te o lovitur\u0103 \u0219i se sparge \xEEn cioburi."
+    variante:
+    - clip: {fileID: 8300000, guid: 25370ad8ab567804f99ec07b05d1547b, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: c2d3220d89ec4a947aafeb6962409b06, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: b73679c32c3b6a14cb41e679fe4a241c, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 22adcdaf2e77d4c45b6dbb13d31e5427, type: 3}
+      sursa: StarNinjas, 20 Sword Sound Effects (CC0)
+  - cheie: raze
+    nume: "Razele arz\u0103toare"
+    descriere: Razele lui Elian cad din cer pe inamici.
+    variante:
+    - clip: {fileID: 8300000, guid: 1b317cb09f549af40ab2d2e4b32b9a78, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: 71cd5afa657a1ab4d9fb1e3a314a5c77, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: 8d271fdefb1851c4498d35ad586fd3b3, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: ad8e3227e12ee164fa88c9e0254c99ed, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: 57f92e6498d35ea4b8ec894d7e97ddb0, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+  - cheie: vindecare
+    nume: Vindecarea
+    descriere: Lumina curge din palmele lui Elian spre un aliat.
+    variante:
+    - clip: {fileID: 8300000, guid: 53a9bbc7c3da8c645a5a857334b31168, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: 3828ea3252892c9419e9af4411ffca9d, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: ad8e3227e12ee164fa88c9e0254c99ed, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: d2ae21238d7eef94c97a7d8491797bf3, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+  - cheie: orbire
+    nume: Lumina orbitoare
+    descriere: "Fulgerul alb pe fa\u021Ba inamicului."
+    variante:
+    - clip: {fileID: 8300000, guid: 1b317cb09f549af40ab2d2e4b32b9a78, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: 71cd5afa657a1ab4d9fb1e3a314a5c77, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: 8d271fdefb1851c4498d35ad586fd3b3, type: 3}
+      sursa: Magic Spell SFX, OpenGameArt (CC0)
+    - clip: {fileID: 8300000, guid: 57f92e6498d35ea4b8ec894d7e97ddb0, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+  - cheie: ciocan
+    nume: "M\xE2na de fierar"
+    descriere: "Ciocanul lui Bram bate armura (trei b\u0103t\u0103i)."
+    variante:
+    - clip: {fileID: 8300000, guid: 755123e3561dc5a4ea321dd18867bc4d, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 8f8a91e03a7900e489cdcdc52d8f129d, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 8c16e1587f96cca47a3dd93525ac71ef, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 6b4b42fe31b6a5348ab41399073e7da2, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: dfb622d391882e24d859691d7c57979a, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+    - clip: {fileID: 8300000, guid: 732a6e430d88e954e91a5115c0a2638a, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+  - cheie: cadere
+    nume: "Cade un lupt\u0103tor"
+    descriere: "Un trup care cade la p\u0103m\xE2nt."
+    variante:
+    - clip: {fileID: 8300000, guid: a67ba5472c51d164fb0ea4c5f445aa23, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+    - clip: {fileID: 8300000, guid: 826a517662a077d478c72cb97a0bfd1a, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 9596be321f48b3a47b248e64c072e1e3, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 79f26d507821cf543a8454bc9a746768, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 31ec703fa21cc7e48b009c4eeca7b2f5, type: 3}
+      sursa: rubberduck, 100 CC0 metal and wood SFX (CC0)
+  - cheie: pas
+    nume: "Pa\u0219i (schimb\u0103 locul)"
+    descriere: "Doi lupt\u0103tori \xEE\u0219i schimb\u0103 locurile, Str\u0103pungerea cu pasul \xEEnainte."
+    variante:
+    - clip: {fileID: 8300000, guid: c7fdd5873d7df984a9bc86b2429e7a6c, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+    - clip: {fileID: 8300000, guid: ce3cf92836656704893c8f1d008442d8, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+    - clip: {fileID: 8300000, guid: 77ee68c95a8814a438de95f3668dfdba, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+    - clip: {fileID: 8300000, guid: 3b27070e508855144bbe741c91b6a11b, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+    - clip: {fileID: 8300000, guid: 669ea4c8455cbf748870f18a7d36e3c6, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+    - clip: {fileID: 8300000, guid: 06754ee831f15f84d81fe872c5a11276, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)
+  - cheie: clic
+    nume: "Clic \xEEn interfa\u021B\u0103"
+    descriere: "Butoanele, abilit\u0103\u021Bile, obiectele."
+    variante:
+    - clip: {fileID: 8300000, guid: 7294aa4fd4802df449e703dbf716e214, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 6ff8ca21a511526439929f42fc9b0544, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 0514bf32a17399e4a9c543111ca85246, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: db48b47b91ef52a4ea4ed70c5afe108a, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 7882c3eda924828488f65221c387dd69, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: 879201175d8c2624593f149ea5ba9ceb, type: 3}
+      sursa: artisticdude, RPG Sound Pack (CC0)
+    - clip: {fileID: 8300000, guid: c3c2cd2695e756c4196fe37983c1e144, type: 3}
+      sursa: Kenney, 50 RPG sound effects (CC0)

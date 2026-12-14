@@ -16,7 +16,8 @@
 //       [|<image height>[|<from afar: 1, or 0 for close by; missing = from afar if it reaches the back places>
 //       [|<words: vindeca=<min>-<max> (health back), mortivii=<times> (against the undead), vizual=<EfectVizual>,
 //       palme=<x>,<y>;<x>,<y> (where the light leaves his palms in the strike image, 0..1), armura=<min>-<max> (armour
-//       beaten straight again), arc=<degrees> (how much of a circle a cut's arc sweeps)>]]]
+//       beaten straight again), arc=<degrees> (how much of a circle a cut's arc sweeps), inainte=<steps> (after it he
+//       steps forward on his line, swapping places with the one in front)>]]]
 //       target "langa sine": him or a comrade next to him; trail "u ..." like "t ...", but the arc rises from below.
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
 //            <precision>|<dodge>|<damage min>|<damage max>|<critical>|<strike images asset>|<description>
@@ -99,6 +100,7 @@ public static class LuptatoriBuilder
             a.vindecareMin = a.vindecareMax = 0;
             a.armuraMin = a.armuraMax = 0;
             a.arc = 170f;
+            a.inainte = 0;
             a.contraMortiVii = 1f;
             a.vizual = EfectVizual.Niciunul;
             a.palme = new Vector2[0];
@@ -119,6 +121,7 @@ public static class LuptatoriBuilder
                         a.armuraMax = mm.Length > 1 ? int.Parse(mm[1], CI) : a.armuraMin;
                     }
                     else if (kv[0] == "arc") a.arc = float.Parse(kv[1], CI);   // how much of a circle the cut's arc sweeps
+                    else if (kv[0] == "inainte") a.inainte = int.Parse(kv[1], CI);   // steps forward after it (Străpungerea)
                     else if (kv[0] == "mortivii") a.contraMortiVii = float.Parse(kv[1], CI);
                     else if (kv[0] == "vizual") a.vizual = (EfectVizual)Enum.Parse(typeof(EfectVizual), kv[1]);
                     else if (kv[0] == "palme")   // palme=x,y;x,y: where the light leaves his palms in the strike image

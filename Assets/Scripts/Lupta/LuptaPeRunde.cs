@@ -189,7 +189,7 @@ namespace FangsHonor.Lupta
             var tinte = ReguliLupta.Tinte(l, a, asezare);
             var alese = ReguliLupta.Loviti(l, a, tinte[UnityEngine.Random.Range(0, tinte.Count)], asezare);
             ui.Tinte(a, alese);
-            yield return new WaitForSeconds(0.45f);
+            yield return ui.Clipeste(alese);   // the ones he goes for flicker first (asked by the author)
             ui.Tinte(null, null);
             yield return Executa(l, a, alese);
         }
@@ -308,6 +308,8 @@ namespace FangsHonor.Lupta
             public bool ridicat;
             /// <summary>Armour given back (Mâna de fierar), as much as was missing.</summary>
             public int armura;
+            /// <summary>Only shown in the strike, untouched: the guarded one behind his guard, who answers the blow (Riposta).</summary>
+            public bool doarArata;
         }
 
         /// <summary>The colour of armour numbers: cold steel.</summary>
@@ -315,6 +317,7 @@ namespace FangsHonor.Lupta
 
         IEnumerator Executa(InLupta cine, Abilitate a, List<InLupta> tinte, bool raspuns = false)
         {
+            var tintit = new Dictionary<InLupta, InLupta>();   // the one who took a blow meant for another: whom it was meant for
             if (a.Loveste)   // a blow meant for a guarded fighter goes to his guard (Vale's Garda), or to the wall before him (Bram's Zidul)
             {
                 var alt = new List<InLupta>();
@@ -322,6 +325,7 @@ namespace FangsHonor.Lupta
                 {
                     var p = ReguliLupta.CinePrimeste(t, asezare);
                     if (!alt.Contains(p)) alt.Add(p);
+                    if (p != t && !tintit.ContainsKey(p)) tintit[p] = t;
                 }
                 tinte = alt;
             }
@@ -335,11 +339,16 @@ namespace FangsHonor.Lupta
                 foreach (var r in rez)
                 {
                     var t = r.tinta;
-                    if (r.ratat || r.oprit || !t.Viu || !cine.Viu || t.aliat == cine.aliat || !t.Are(Efect.Riposta)) continue;
-                    if (t.PierdeViata(r.dauna) >= t.viata) continue;   // he falls under the blow
-                    var cu = t.fisa != null ? t.fisa.abilitati.Find(x => x != null && x.Loveste && t.fisa.Stie(x)) : null;
+                    if (r.ratat || r.oprit || !cine.Viu) continue;
+                    // he answers a blow on himself; and one meant for him that his guard took (asked by the author: Vale
+                    // takes it, Roderick steps out from behind him and strikes)
+                    InLupta cel = null, pazitor = null;
+                    if (t.Viu && t.Are(Efect.Riposta) && t.PierdeViata(r.dauna) < t.viata) cel = t;   // not if he falls under the blow
+                    else if (tintit.TryGetValue(t, out var o) && o.Viu && o.Are(Efect.Riposta)) { cel = o; pazitor = t; }
+                    if (cel == null || cel.aliat == cine.aliat) continue;
+                    var cu = cel.fisa != null ? cel.fisa.abilitati.Find(x => x != null && x.Loveste && cel.fisa.Stie(x)) : null;
                     if (cu == null) continue;
-                    rip = new Raspuns { cine = t, cu = cu, rez = Arunca(t, cu, cine) };
+                    rip = new Raspuns { cine = cel, cu = cu, rez = Arunca(cel, cu, cine), pazitor = pazitor };
                     break;
                 }
 
@@ -356,8 +365,7 @@ namespace FangsHonor.Lupta
                 var t = r.tinta;
                 if (a.PeInamici)
                 {
-                    if (a.vizual == EfectVizual.Raze)   // burnt marks: a ray that missed went into the ground behind him (asked by the author); one that hit stopped on him, its sparks falling at his feet
-                        SemnePeCamp.Arsura(t, r.ratat ? 1f : 0.55f, r.ratat ? 0.6f * Mathf.Sign(t.transform.position.x - cine.transform.position.x) : 0f);
+                    // the rays leave no burnt marks on the ground (asked by the author, 14 December 2026)
                     if (r.ratat) continue;
                     if (r.oprit)
                     {
@@ -423,6 +431,17 @@ namespace FangsHonor.Lupta
             foreach (var r in rez)
                 if (!r.tinta.Viu && r.tinta.gameObject.activeSelf && !(r.tinta.Semne != null && r.tinta.Semne.EsteCazut)) yield return Moare(r.tinta);
             if (rip != null && !cine.Viu && cine.gameObject.activeSelf && !(cine.Semne != null && cine.Semne.EsteCazut)) yield return Moare(cine);
+
+            // a step forward after it (Străpungerea, asked by the author): he swaps places with the one in front of him
+            if (a.inainte > 0 && cine.Viu && !raspuns)
+                for (int k = 0; k < a.inainte; k++)
+                {
+                    var (linie, col) = AsezareLupta.Loc(cine.loc);
+                    if (col == 0) break;
+                    int loc = (col - 1) * 2 + linie;
+                    var cel = (cine.aliat ? asezare.aliatiPusi : asezare.inamiciPusi).Find(l => l != cine && l.loc == loc);
+                    yield return Muta(cel != null ? new[] { (cine, loc), (cel, cine.loc) } : new[] { (cine, loc) });
+                }
         }
 
         /// <summary>Who answers a blow (Riposta), with what, and what his answer does to the striker.</summary>
@@ -431,6 +450,8 @@ namespace FangsHonor.Lupta
             public InLupta cine;
             public Abilitate cu;
             public Rezultat rez;
+            /// <summary>The guard who took the blow meant for him (Vale's Garda); null: he took it himself.</summary>
+            public InLupta pazitor;
         }
 
         /// <summary>What an ability of <paramref name="cine"/> does to <paramref name="t"/>: whether it misses or is stopped
