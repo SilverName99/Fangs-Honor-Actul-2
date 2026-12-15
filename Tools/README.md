@@ -133,6 +133,13 @@ Exemple: `Surse/Fundaluri/Trecere/README.md`.
 - La un strat cu marginea de sus neregulată (dealuri, pădure), `--cheie` reface transparența cerului după culoarea lui, nu după un rând fix, ca repictarea să poată scoate un copac și să lase cer în locul lui. `--deplasare D` mută fâșia spre dreapta, pentru ceva mai lat decât fâșia (un stejar mare); `--contrast N` aduce și contrastul repictării la al vecinului din stânga. Folosit la podiș.
 - Merge bine la straturile cu iarbă, tufișuri și copaci răzleți. La un departe cu dealuri oblice în ceață n-a mers (podișul): FLUX picta mai clar decât ceața din jur și lăsa o pată la marginea măștii, așa că acolo departele a rămas oglindit fără repictări.
 
+`mai_putina_ceata.py in.png out.png --culoare R,G,B --tarie D --pana y0,y1 [--alfa-taie a] [--culori c] [--contrast k] [--umbra u]` ia înapoi o mare parte din ceața de deasupra unui strat îndepărtat, fără să-l refacă. Lucrează la fel pe toată lățimea, deci și pe axele repictate:
+- lumina se depărtează de culoarea ceții, cu D deasupra rândului y0 și tot mai puțin până la y1 (doar lumina, ca o ceață mai rece să nu se albăstrească);
+- pe aceleași rânduri, culori mai pline, mai mult contrast și o lumină puțin mai joasă, așa că ceața pictată în imagine devine pământ;
+- opacitatea sub a dispare, deci trecerea în cer e mai scurtă.
+
+`moara_departe.py Moara.png Moara_Departe.png` face moara de departe a lanurilor: mai mică, puțin estompată, puțin în ceață, cu movila de sub ea trasă spre culoarea miriștii și estompată într-o elipsă în jurul bazei turnului, ca să nu se vadă un petic de iarbă pe câmp.
+
 `ceata_orizont.py in.png out.png` pune o bandă de ceață peste vârful unui strat îndepărtat, la fel pe toată lățimea: golurile dintre dealuri se umplu cu ceață, pământul de sub vârf devine tot mai cețos spre el, iar vârful se pierde în cer. Ascunde siluetele tăiate ale dealurilor (de exemplu o umbră care se termină ca un vârf de stâncă). Rândurile se aleg cu `--color-rows`, `--fill`, `--front` și `--fade`.
 
 `egalizeaza.py in.png out.png [--sigma 90] [--strength 0.7] [--rows y0,y1] [--wrap] [--color]` netezește lumina și umbra mare dintr-un strat, păstrându-i textura.
