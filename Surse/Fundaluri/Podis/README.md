@@ -34,7 +34,9 @@ Cinci straturi, ca la pădure, generate cu Seedream 5.5 (Higgsfield), format 21:
 
 **Repetarea prin oglindire** (14 decembrie 2026; autorul a cerut ca drumul de podiș să fie „refăcut puțin”, iar metoda e cea de la câmpie, `Tools/README.md`):
 - **Mijlocul** e `podis_3_mijloc_a.png` întreagă, urmată de ea însăși în oglindă (6240 px, cam două ecrane), deci fără îmbinări. La cele două axe ale oglinzii stăteau față în față câte doi copaci (doi stejari, doi peri): partea din dreapta e repictată cu FLUX 3.1 după o mască, fără copacul din pereche (`variante/axa_mijloc_capat2.png`, `axa_mijloc_mijloc.png`), iar cerul repictat e decupat după culoarea lui (`axa_oglinda.py --cheie`). La axa de la capăt, stejarul e mai lat decât o fâșie obișnuită, deci fâșia e mutată 500 px spre dreapta (`--deplasare 500`); prima încercare, pe fâșia obișnuită, lăsase jumătate din stejar (`variante/axa_mijloc_capat.png`). Pe o repetare rămân patru copaci: un stejar, un păr și doi mesteceni departe unul de altul.
-- **Departele** e `podis_2_departe.png` întreagă, urmată de ea însăși în oglindă, **fără repictări** (ales de autor dintre trei variante). Dealurile oblice fac la axe un „V” și pădurea o masă simetrică, dar departele merge încet și nu are nici pete, nici îmbinări. Înainte era făcut din două variante lipite, cu două îmbinări care se vedeau ca benzi verticale cețoase prin pădure. Repictările axelor n-au ieșit: FLUX picta un peisaj clar și mărunt lângă dealurile încețoșate (`variante/axa_departe_capat.png`, `axa_departe_mijloc.png`), iar peste un fond estompat lăsa la marginea măștii o pată cețoasă (`axa_departe_capat2.png`, `axa_departe_mijloc2.png`).
+  - **Repictate din nou cu Nano Banana 3** (cerut de autor, 15 decembrie 2026: FLUX nu păstra lumina și stilul). Fâșiile sunt tăiate din stratul de până atunci (cu repictările FLUX, care oricum cad sub mască), câte două variante. Alese: axa din mijloc `variante/axa_nb_mijloc_mijloc_1_15dec.png` (pajiște cu tufe roșcate și câteva pietre, fără copac), axa de la capăt `axa_nb_mijloc_capat_2_15dec.png` (cealaltă păstra aproape tot ce pictase FLUX). Stratul cu FLUX e în `variante/mijloc_flux_14dec.png`.
+- **Departele** e `podis_2_departe.png` întreagă, urmată de ea însăși în oglindă. **Pe 15 decembrie 2026 are și el axele repictate, cu Nano Banana 3** (cerut de autor: „la fel și la podiș”), fiindcă acesta ține ceața și scara dealurilor, unde FLUX nu reușise (mai jos). Nu mai e „V”-ul dealurilor și nici masa simetrică de pădure. Alese: capăt `variante/axa_nb_departe_capat_2_15dec.png`, mijloc `axa_nb_departe_mijloc_1_15dec.png`, lipite cu `--cheie --contrast 600` (contrastul repictării e adus la al pădurii încețoșate din stânga). Două coroane pictate albăstrui (x 2940–3120, rândurile 570–670; x 3780–4040, rândurile 695–805) sunt aduse spre cenușiul cald al ceții. Stratul de dinainte, **fără repictări** (ales atunci de autor dintre trei variante), e în `variante/departe_fara_repictari_15dec.png`.
+- Înainte de 15 decembrie, departele era **fără repictări** (ales de autor dintre trei variante). Dealurile oblice fac la axe un „V” și pădurea o masă simetrică, dar departele merge încet și nu are nici pete, nici îmbinări. Înainte era făcut din două variante lipite, cu două îmbinări care se vedeau ca benzi verticale cețoase prin pădure. Repictările axelor n-au ieșit: FLUX picta un peisaj clar și mărunt lângă dealurile încețoșate (`variante/axa_departe_capat.png`, `axa_departe_mijloc.png`), iar peste un fond estompat lăsa la marginea măștii o pată cețoasă (`axa_departe_capat2.png`, `axa_departe_mijloc2.png`).
 - Straturile de dinainte de oglindire, cu benzile lor, sunt în `inainte_de_oglinda/` (doar pe PC).
 - Credite: 14 (6 pe mijloc, 8 pe încercările de la departe).
 
@@ -56,7 +58,13 @@ Git Bash, din rădăcina proiectului, cu Editorul deschis:
 ```bash
 S=Surse/Fundaluri/Podis; A=Assets/Art/Fundaluri/Podis; C=/tmp/podis; mkdir -p $C
 python Tools/fundal/tile_h.py $S/podis_1_cer.png $A/Podis_Cer.png --overlap 520 --feather 60 --flatten
-python Tools/fundal/oglinda.py $S/podis_2_departe.png $A/Podis_Departe.png
+python Tools/fundal/oglinda.py $S/podis_2_departe.png $C/d.png
+# axele departelui (15 decembrie 2026): fâșiile, repictarea cu Nano Banana 3 (masca albă = se schimbă), lipirea cu cerul decupat
+# după culoare și contrastul adus la ceața din stânga; apoi cele două coroane albăstrui aduse spre cenușiul cald (vezi mai sus)
+python Tools/fundal/axa_oglinda.py pregateste $C/d.png $C/dc.png $C/dc_m.png --axa capat --rows 560 --mask-top 560
+python Tools/fundal/axa_oglinda.py pregateste $C/d.png $C/dm.png $C/dm_m.png --axa mijloc --rows 560 --mask-top 560
+python Tools/fundal/axa_oglinda.py lipeste $C/d.png $S/variante/axa_nb_departe_capat_2_15dec.png $C/d2.png --axa capat --rows 560 --cheie --contrast 600
+python Tools/fundal/axa_oglinda.py lipeste $C/d2.png $S/variante/axa_nb_departe_mijloc_1_15dec.png $A/Podis_Departe.png --axa mijloc --rows 560 --cheie --contrast 600
 python Tools/fundal/egalizeaza.py $S/podis_3_mijloc_a.png $C/m_eg.png --sigma 120 --strength 0.6 --rows 600,1328
 python Tools/fundal/oglinda.py $C/m_eg.png $C/m_o.png
 python -c "import numpy as np; from PIL import Image; a=np.array(Image.open('$C/m_o.png')); o=np.zeros_like(a); o[178:]=a[:-178]; Image.fromarray(o).save('$C/m.png')"
@@ -65,7 +73,12 @@ python -c "import numpy as np; from PIL import Image; a=np.array(Image.open('$C/
 python Tools/fundal/axa_oglinda.py pregateste $C/m.png $C/mm.png $C/mm_m.png --axa mijloc --rows 570 --mask-top 570
 python Tools/fundal/axa_oglinda.py lipeste $C/m.png $S/variante/axa_mijloc_mijloc.png $C/m2.png --axa mijloc --rows 570 --cheie
 python Tools/fundal/axa_oglinda.py pregateste $C/m2.png $C/mc.png $C/mc_m.png --axa capat --rows 380 --mask-top 380 --deplasare 500
-python Tools/fundal/axa_oglinda.py lipeste $C/m2.png $S/variante/axa_mijloc_capat2.png $A/Podis_Mijloc.png --axa capat --rows 380 --cheie --deplasare 500
+python Tools/fundal/axa_oglinda.py lipeste $C/m2.png $S/variante/axa_mijloc_capat2.png $C/m3.png --axa capat --rows 380 --cheie --deplasare 500
+# apoi (15 decembrie 2026) aceleași două axe, repictate din nou cu Nano Banana 3, din fâșiile tăiate din m3
+python Tools/fundal/axa_oglinda.py pregateste $C/m3.png $C/nm.png $C/nm_m.png --axa mijloc --rows 570 --mask-top 570
+python Tools/fundal/axa_oglinda.py pregateste $C/m3.png $C/nc.png $C/nc_m.png --axa capat --rows 380 --mask-top 380 --deplasare 500
+python Tools/fundal/axa_oglinda.py lipeste $C/m3.png $S/variante/axa_nb_mijloc_mijloc_1_15dec.png $C/m4.png --axa mijloc --rows 570 --cheie
+python Tools/fundal/axa_oglinda.py lipeste $C/m4.png $S/variante/axa_nb_mijloc_capat_2_15dec.png $A/Podis_Mijloc.png --axa capat --rows 380 --cheie --deplasare 500
 # apoi benzile trecerilor podișului (Surse/Fundaluri/Trecere/README.md) și scenele: podișul și cele patru treceri ale lui
 python Tools/fundal/egalizeaza.py $S/podis_4_drum.png $C/d_eg.png --sigma 70 --strength 0.85 --rows 760,1240
 python Tools/fundal/tile_h.py $C/d_eg.png $A/Podis_Drum.png --overlap 520 --feather 30 --search 0.8 --flatten

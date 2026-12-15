@@ -28,6 +28,7 @@ Seedream 5.5 (Higgsfield), 21:9, 2k, câte două variante. Câmpia, lanurile, mo
 `Assets/Art/Fundaluri/Campie/Campie_Departe.png` și `Campie_Mijloc.png` se repetă **prin oglindire** (cerut de autor, 14 decembrie 2026), nu prin tăiere:
 - **Fiecare strat e imaginea generată întreagă, urmată de aceeași imagine întoarsă în oglindă** (`Tools/fundal/oglinda.py`). Îmbinările se continuă pixel cu pixel, nu se taie nimic (ambii copaci singuratici rămân), iar un strat are 6240 px, adică vreo două ecrane până se repetă. Înainte, `tile_h.py` tăia capetele și le suprapunea, deci rămânea o bucată de 1840 px (mai puțin de un ecran), cu un singur copac care revenea des, iar pe unde capetele nu se potriveau se vedea o dungă sau o pată.
 - **Cele patru axe ale oglinzii** (la capătul și la mijlocul fiecărui strat) se vedeau: copaci și pâlcuri față în față, un arc simetric al șirului de copaci. La fiecare, partea din dreapta e repictată cu FLUX 3.1 după o mască (`Tools/fundal/axa_oglinda.py`, 8 credite în total), ca să fie altfel decât cea din stânga: la mijloc a dispărut copacul din dreapta, cu alte tufișuri și scaieți; la departe, pâlcurile întunecate și arcul s-au rupt în grupuri mici de copaci în ceață. La axa din mijloc a mijlocului, FLUX lăsase trunchiul copacului: l-am acoperit cu iarba de alături, de pe aceleași rânduri. La axa din mijloc a departelui, repictarea ieșise mai luminoasă la orizont: e adusă puțin spre lumina vecinilor (cerut de autor). La axa de la capăt a mijlocului, iarba închisă din stânga trecea brusc în repictarea mai deschisă: lumina trece acum treptat, pe vreo 1000 px, iar iarba de sus are o ceață ușoară care se stinge spre dreapta (cerut de autor). Repictările sunt în `variante/axa_*.png`.
+  - **Repictate din nou cu Nano Banana 3** (cerut de autor, 15 decembrie 2026: FLUX nu păstra lumina și stilul). Câte două variante pe axă, din fâșiile stratului de dinainte de repictări; Nano Banana lasă neatins ce e în afara măștii și ține lumina și ceața, așa că nu mai trebuie nici trunchiul acoperit, nici lumina adusă treptat la axa de la capăt a mijlocului. Alese: departe capăt `variante/axa_nb_departe_capat_1_15dec.png`, departe mijloc `axa_nb_departe_mijloc_2_15dec.png`, mijloc capăt `axa_nb_mijloc_capat_2_15dec.png`, mijloc mijloc `axa_nb_mijloc_mijloc_2_15dec.png` (celelalte: la departe, pâlcul închis se oprea brusc la axă sau ceața de la orizont ieșea mai albă; la mijloc, marginea pajiștii urca puțin). Straturile cu FLUX sunt în `variante/departe_flux_15dec.png` și `mijloc_flux_14dec.png`.
 - **Departele** are deasupra o bandă de ceață, la fel pe toată lățimea (`Tools/fundal/ceata_orizont.py`): o umbră a dealurilor se termina ca un vârf de stâncă (văzut de autor), iar ceața o acoperă, apoi se pierde lin în cer. Acum are și pâlcul de copaci din stânga sursei, pe care îl lăsam afară când capetele se amestecau.
   - **Refăcut pe 15 decembrie 2026** (cerut de autor). Banda de ceață era prea groasă: peste șirul de copaci se vedea o bandă cenușie-albicioasă. Am încercat întâi s-o scot din stratul gata făcut (`Tools/fundal/mai_putina_ceata.py`). Cu trecerea în cer scurtată, stratul părea tăiat; cu trecerea întreagă, rămânea un fum peste copaci și „tot nu prea” îi plăcea autorului. Autorul a văzut apoi desenul gol, fără niciun efect, și a hotărât: trebuie un efect ca pământul să se piardă în cer, iar axele repictate, cu un efect peste ele. Acum:
     - **Banda de ceață e ușoară și în culoarea cerului** de la orizont (170, 158, 152, cum se vede în joc), nu în bejul pământului. Vălul peste copaci e 0,4 în loc de 0,85, iar trecerea în cer rămâne lungă (`ceata_orizont.py --color --front 990,85,0.4`).
@@ -59,23 +60,20 @@ python Tools/fundal/oglinda.py $S/campie_3_mijloc.png $C/cm.png
 python Tools/fundal/egalizeaza.py $C/cm.png $C/cm2.png --sigma 70 --strength 0.85 --rows 760,1050 --wrap
 python -c "import numpy as np; from PIL import Image; a=np.array(Image.open('$C/cm2.png').convert('RGBA')).astype(np.float32); al=a[:840,:,3]; t=np.clip((al-110)/120,0,1); a[:840,:,3]=al*(t*t*(3-2*t)); Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save('$C/cm3.png')"
 python Tools/fundal/egalizeaza.py $C/cm3.png $C/cm4.png --sigma 45 --strength 1 --rows 780,880 --wrap --color
-# axele: fâșiile de repictat (FLUX 3.1 Image, 2k, quality, match_first_image; promptul: continuă partea din stânga, clar
-# altfel, nu în oglindă; la mijloc fără copac, la departe fără pâlc mare și fără arc), apoi lipirea lor
+# axele: fâșiile de repictat (Nano Banana 3, 2k, aspect auto, câte 2 variante; masca albă = se schimbă; promptul: partea din
+# dreapta e acum oglinda celei din stânga, repictează-o clar altfel, în același stil, aceeași lumină și ceață; la departe orizontul
+# drept, fără pâlc mare și fără arc; la mijloc fără copac), apoi lipirea variantelor alese
 python Tools/fundal/axa_oglinda.py pregateste $C/cd4.png $C/dc.png $C/dc_m.png --axa capat --rows 728 --mask-top 960
+python Tools/fundal/axa_oglinda.py pregateste $C/cd4.png $C/dm.png $C/dm_m.png --axa mijloc --rows 728 --mask-top 960
 python Tools/fundal/axa_oglinda.py pregateste $C/cm4.png $C/mc.png $C/mc_m.png --axa capat --rows 700 --mask-top 806 --sterge-deasupra 812
-python Tools/fundal/axa_oglinda.py lipeste $C/cd4.png $V/axa_departe_15dec.png $C/cd5.png --axa capat --rows 728 --ceata-pana 1070
-python Tools/fundal/axa_oglinda.py lipeste $C/cm4.png $V/axa_mijloc.png $C/cm5.png --axa capat --rows 700 --sterge-deasupra 812
-python Tools/fundal/axa_oglinda.py pregateste $C/cd5.png $C/dm.png $C/dm_m.png --axa mijloc --rows 728 --mask-top 960
-python Tools/fundal/axa_oglinda.py pregateste $C/cm5.png $C/mm.png $C/mm_m.png --axa mijloc --rows 700 --mask-top 806 --sterge-deasupra 812
-python Tools/fundal/axa_oglinda.py lipeste $C/cd5.png $V/axa_departe_mijloc_15dec.png $C/cd6.png --axa mijloc --rows 728 --ceata-pana 1070
+python Tools/fundal/axa_oglinda.py pregateste $C/cm4.png $C/mm.png $C/mm_m.png --axa mijloc --rows 700 --mask-top 806 --sterge-deasupra 812
+python Tools/fundal/axa_oglinda.py lipeste $C/cd4.png $V/axa_nb_departe_capat_1_15dec.png $C/cd5.png --axa capat --rows 728 --ceata-pana 1070
+python Tools/fundal/axa_oglinda.py lipeste $C/cd5.png $V/axa_nb_departe_mijloc_2_15dec.png $C/cd6.png --axa mijloc --rows 728 --ceata-pana 1070
 # peste îmbinările departelui, o ceață ușoară, locală, în culoarea cerului: lângă fiecare axă și la marginea din dreapta
 # a fiecărei repictări
 python Tools/fundal/ceata_locala.py $C/cd6.png $A/Campie_Departe.png --x 6150,820,3030,3900 --latime 170 --rows 990,1040,1090,1140 --culoare 170,158,152 --tarie 0.22
-python Tools/fundal/axa_oglinda.py lipeste $C/cm5.png $V/axa_mijloc_mijloc.png $A/Campie_Mijloc.png --axa mijloc --rows 700 --sterge-deasupra 812 --acopera 3640,3890,806,868,-270
-# apoi, la axa de la capăt a mijlocului (văzut de autor: iarba închisă din stânga trecea brusc în repictarea deschisă),
-# lumina mare trece treptat: între 650 px la stânga și 850 px la dreapta axei, de la rândul 830 în jos, se adaugă diferența
-# dintre lumina pe ~400 px (blur 420x15) și cea pe ~110 px (blur 110x15), deci tufișurile își păstrează umbrele; și în iarba
-# de sus (rândurile 812–1010) o ceață ușoară (blur 2,5 amestecat 30% cu ceața din stânga axei) se stinge spre dreapta pe 300 px
+python Tools/fundal/axa_oglinda.py lipeste $C/cm4.png $V/axa_nb_mijloc_capat_2_15dec.png $C/cm5.png --axa capat --rows 700 --sterge-deasupra 812
+python Tools/fundal/axa_oglinda.py lipeste $C/cm5.png $V/axa_nb_mijloc_mijloc_2_15dec.png $A/Campie_Mijloc.png --axa mijloc --rows 700 --sterge-deasupra 812
 # apoi benzile trecerilor (Surse/Fundaluri/Trecere/README.md) și scenele: câmpia, lanurile (au același departe) și trecerile
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Campie/campie_drum.txt"]'
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Campie/campie_lupta.txt"]'
