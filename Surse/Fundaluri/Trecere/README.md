@@ -27,6 +27,11 @@ Straturile se schimbă unul câte unul, fiecare cu viteza lui. Așa pădurea se 
   - Între podiș și câmpie, își înclină treptat un capăt (`--slant`), pentru că podișul e coborât, iar câmpia nu.
 - **Culorile** imaginii de trecere sunt aduse la ale vecinului din stânga la un capăt și la ale celui din dreapta la celălalt (`--match-ends`). Fără asta, pe drum se vedea o treaptă de ton, ca o umbră.
 - **Golul de jos**: sub lizieră rămânea un gol prin care se vedea cerul, deasupra ierbii din spatele drumului. Prima dată l-am umplut întinzând pământul în jos, iar autorul a văzut „zone blurate”. Acum sub goluri vine iarba locului (`--fill-bottom 0.8 --fill-with`).
+- **Întinderea lizierei câmpie → pădure e fixată** (`--grow 0,30,0`, nu `--fit 2`). Pe 15 decembrie 2026 mijlocul pădurii a fost umplut jos (`Surse/Fundaluri/Padure/README.md`), iar `--fit` ar fi ales altă întindere (45 px în loc de 30), deci altă trecere decât cea aprobată de autor. Benzile refăcute atunci diferă de cele vechi doar jos și cu cel mult câteva niveluri de culoare în rest.
+- **Repictări după lipire** (văzute de autor, 15 decembrie 2026), cu Nano Banana 3 și o mască (`Tools/fundal/repictare.py`; 6 imagini, câte două pe loc, 4,5 credite; toate în `variante/`):
+  - **cusăturile de la lanuri**: unde `trecere.py` taie între lanuri și imaginea de trecere, rândul de grâu, gardul viu și brazdele nu se potriveau, iar tăietura se vedea ca o linie verticală („se putea puțin mai bine îmbinarea”). Repictate pe 560 px în jurul tăieturii (la x ~540 în `Lanuri_Campie_Mijloc` și ~3530 în `Campie_Lanuri_Mijloc`), din rândul 690 în jos. Alese `cusatura_nb_lc_1_15dec.png` și `cusatura_nb_cl_1_15dec.png`; în variantele 2 se mai vedea o linie în brazde;
+  - **bolovanul cu mușchi de la ieșirea din pădure spre podiș**: imaginea de trecere se termina jos într-o fâșie oblică de pământ, întinsă și ștearsă, care cădea peste iarba podișului, iar sub bolovan apăreau pietrele din iarba podișului (`--fill-with`). Umplută în oglindă, ca mijlocul pădurii, se vedea bolovanul răsturnat, ca în apă. Acum e repictat locul (x 2000–3250, de la rândul 1115): bolovanul stă pe pământul pădurii, cu frunze, rădăcini și ferigi, care trece treptat în iarba aurie. Aleasă `bolovan_nb_2_15dec.png` (mai mult pământ de pădure); varianta 1 e mai luminoasă, cu bolovanul în iarbă.
+  - Se refac după bandă: `trecere.py` ar scrie peste ele.
 
 ## Scenele
 
@@ -60,7 +65,7 @@ b $T/Podis_Padure_Drum.png $PO/Podis_Drum.png $SP/trecere_drum.png $P/Padure_Dru
 b $T/Padure_Podis_PrimPlan.png $P/Padure_PrimPlan.png $PO/Podis_PrimPlan.png --overlap 300 --feather 12 --head 1500 --head-rest $T/Padure_Podis_PrimPlan_Inainte.png --tail 1500 --tail-rest $T/Padure_Podis_PrimPlan_Dupa.png
 b $T/Podis_Padure_PrimPlan.png $PO/Podis_PrimPlan.png $P/Padure_PrimPlan.png --overlap 300 --feather 12 --head 1500 --head-rest $T/Podis_Padure_PrimPlan_Inainte.png --tail 1500 --tail-rest $T/Podis_Padure_PrimPlan_Dupa.png
 b $T/Padure_Campie_Mijloc.png $P/Padure_Mijloc.png $SC/trecere_iesire_padure.png $A/Campie_Mijloc.png --fit 2 --match-ends 2 $(r Padure_Campie_Mijloc) --fill-bottom 0.8 --fill-with $A/Campie_Mijloc.png
-b $T/Campie_Padure_Mijloc.png $A/Campie_Mijloc.png $SC/trecere_intrare_padure.png $P/Padure_Mijloc.png --fit 2 --match-ends 2 $(r Campie_Padure_Mijloc) --fill-bottom 0.8 --fill-with $A/Campie_Mijloc.png
+b $T/Campie_Padure_Mijloc.png $A/Campie_Mijloc.png $SC/trecere_intrare_padure.png $P/Padure_Mijloc.png --grow 0,30,0 --match-ends 2 $(r Campie_Padure_Mijloc) --fill-bottom 0.8 --fill-with $A/Campie_Mijloc.png
 b $T/Podis_Campie_Mijloc.png $PO/Podis_Mijloc.png $SC/trecere_din_podis.png $A/Campie_Mijloc.png --slant 2 --match-ends 2 $(r Podis_Campie_Mijloc) --fill-bottom 0.8 --fill-with $A/Campie_Mijloc.png
 b $T/Campie_Podis_Mijloc.png $A/Campie_Mijloc.png $SC/trecere_spre_podis.png $PO/Podis_Mijloc.png --slant 2 --match-ends 2 $(r Campie_Podis_Mijloc) --fill-bottom 0.8 --fill-with $PO/Podis_Mijloc.png
 b $T/Campie_Lanuri_Mijloc.png $A/Campie_Mijloc.png $SL/trecere_din_campie.png $AL/Lanuri_Mijloc.png --slant 2 --match-ends 2 $(r Campie_Lanuri_Mijloc) --fill-bottom 0.6 --fill-with $A/Campie_Mijloc.png
@@ -68,6 +73,15 @@ b $T/Lanuri_Campie_Mijloc.png $AL/Lanuri_Mijloc.png $SL/trecere_din_campie.png $
 # la lanuri, ceața semitransparentă de sus a benzii (rândurile 0..760, alfa sub 200) e tăiată, ca la câmpie, dar nu și pe cei
 # 1000 px de lanuri de la capătul benzii (Campie_Lanuri: la sfârșit; Lanuri_Campie: la început), cu o trecere de 100 px:
 # marginea lanurilor e înmuiată anume (Surse/Fundaluri/Lanuri/README.md)
+R="python Tools/fundal/retus.py"
+$R taie-ceata $T/Campie_Lanuri_Mijloc.png $T/Campie_Lanuri_Mijloc.png --rows 760 --pastreaza sfarsit
+$R taie-ceata $T/Lanuri_Campie_Mijloc.png $T/Lanuri_Campie_Mijloc.png --rows 760 --pastreaza inceput
+# apoi repictările (vezi „Repictări după lipire”; V = Surse/Fundaluri/Trecere/variante)
+V=Surse/Fundaluri/Trecere/variante; RP="python Tools/fundal/repictare.py lipeste"
+$RP $T/Lanuri_Campie_Mijloc_Inainte.png,$T/Lanuri_Campie_Mijloc.png $V/cusatura_nb_lc_1_15dec.png $T/Lanuri_Campie_Mijloc_Inainte.png,$T/Lanuri_Campie_Mijloc.png --x 5780 --rows 600 --masca 5500,6060,690
+$RP $T/Campie_Lanuri_Mijloc.png,$T/Campie_Lanuri_Mijloc_Dupa.png $V/cusatura_nb_cl_1_15dec.png $T/Campie_Lanuri_Mijloc.png,$T/Campie_Lanuri_Mijloc_Dupa.png --x 3530 --rows 600 --masca 3250,3810,690
+$RP $T/Padure_Podis_Mijloc.png $V/bolovan_nb_2_15dec.png $T/Padure_Podis_Mijloc.png --x 2780 --rows 700 --masca 2000,3250,1115
+# (fâșiile și măștile pentru Nano Banana: aceleași argumente, cu „pregateste piese strip.png mask.png” în loc de „lipeste”)
 ```
 
 Apoi fiecare scenă: `unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/<fișierul>"]'`.

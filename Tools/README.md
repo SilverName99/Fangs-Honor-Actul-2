@@ -142,7 +142,15 @@ Exemple: `Surse/Fundaluri/Trecere/README.md`.
 - `margine-cer`: franjurile de cer pe care le lasă cheia de culoare pe o margine (podișul);
 - `nuanta`: o tentă albastră pe care a dat-o repictarea (un trunchi, o coroană), adusă la griul cald al stratului (pădurea);
 - `acopera`: un loc acoperit cu aceleași rânduri copiate de alături, cu margini moi: `umbra` (un gard viu tăiat de îmbinare), `margini`, `ton` (copia adusă întâi la lumina, culoarea și opacitatea din jur);
-- `franjuri-jos`: o franjură deschisă pe marginea de jos a unui strat (pădurea).
+- `franjuri-jos`: o franjură deschisă pe marginea de jos a unui strat (pădurea);
+- `umple-jos`: o margine de jos decupată, ridicată pe alocuri de o repictare, lasă cerul să se vadă deasupra ierbii drumului; sub ea, stratul e umplut până la un rând dat cu aceeași coloană, în oglindă (pădurea);
+- `dezalbeste`: câmpuri spălate, albicioase, pe o bandă de rânduri, iau tenta aurie a pixelilor aurii din jur, la aceeași luminozitate (lanurile);
+- `taie-ceata`: ceața străvezie de sus a unei benzi de trecere, tăiată, dar nu și pe capătul cu lanuri (câmpie ↔ lanuri).
+
+`repictare.py pregateste|lipeste piese ...` repictează cu Nano Banana 3 un singur loc al unui strat, oriunde, nu doar la o axă: o cusătură lăsată de `trecere.py` între două picturi diferite, o pată ștearsă.
+- Piesele se dau una după alta (de exemplu bucata `_Inainte` și banda), ca fâșia să vadă ce e de o parte și de alta a marginii unei piese.
+- `pregateste` taie o fâșie de 1800 px în jurul coloanei `--x`, de la rândul `--rows`, peste culoarea cerului, și o mască albă doar peste dreptunghiul `--masca X0,X1,Y0[,Y1]`: masca are imagine de ambele părți, deci repictarea leagă două lucruri diferite.
+- `lipeste` pune înapoi doar ce e în mască, adus rând cu rând la lumina din stânga și din dreapta ei, cu margini moi (`--pana`, 24 px). Opacitatea rămâne a stratului. Folosit la trecerile câmpie ↔ lanuri și pădure → podiș (`Surse/Fundaluri/Trecere/README.md`).
 
 `mai_putina_ceata.py in.png out.png --culoare R,G,B --tarie D --pana y0,y1 [--alfa-taie a] [--culori c] [--contrast k] [--umbra u]` ia înapoi o mare parte din ceața de deasupra unui strat îndepărtat, fără să-l refacă. Lucrează la fel pe toată lățimea, deci și pe axele repictate:
 - lumina se depărtează de culoarea ceții, cu D deasupra rândului y0 și tot mai puțin până la y1 (doar lumina, ca o ceață mai rece să nu se albăstrească);

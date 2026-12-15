@@ -4,6 +4,12 @@ for a flaw the author saw in the game (15 December 2026). Every command reads a 
   jos-cald IN OUT --rows Y0,Y1
       a greyish haze at the bottom of a far layer (a repaint) is pulled toward the warm colour the same rows have
       elsewhere, from row Y0 (none) to Y1 (all of it) and below; the texture stays. (Plains far layer.)
+  dezalbeste IN OUT --rows Y0,Y1,Y2,Y3 [--putere 1] [--intunecare 0.06]
+      pale, washed-out (whitish) fields on a band of rows get the warm tint of the golden pixels near them: each pixel
+      keeps its lightness and takes the tint, the more the less warm it was; from none at row Y0 to all of it at Y1,
+      all of it to Y2, none again at Y3. --putere scales it, --intunecare darkens what changed a little; --prag-auriu
+      (0.55) is how warm a pixel must be (red minus blue, over its lightness) for its tint to count: higher, a
+      stronger gold. (Fields middle layer: the far fields right under the far layer.)
   margine-calda IN OUT --rows Y0,Y1 [--fade 30]
       a grey-blue line on a layer's top edge (a repainted misty horizon) is warmed to the colour the edge has elsewhere,
       on rows Y0..Y1 and fading out below; then the bluish pixels left right on the edge take the colour of the edge
@@ -29,6 +35,16 @@ for a flaw the author saw in the game (15 December 2026). Every command reads a 
   franjuri-jos IN OUT --x X0,X1[,...] --de-la-rand Y [--lat 5]
       a light, bluish fringe on a layer's bottom edge (below row Y), in the given columns: those pixels take the
       colour from a little above them.
+  taie-ceata IN OUT --rows R --pastreaza inceput|sfarsit [--lat 1000]
+      on a transition strip (Tools/fundal/trecere.py), the see-through haze at the top (rows 0..R, opacity under 200)
+      is cut away, as on the plains, but not on the --lat px of fields at the strip's start or end, whose edge was
+      softened on purpose, with a 100 px ramp between. (Plains <-> fields strips.)
+  umple-jos IN OUT --pana-la-rand R
+      a ragged bottom edge that rides high in places (a repaint) leaves a gap above the road's verge where the sky
+      shows: in every column whose solid part ends above row R, what is below it down to row R is filled with the
+      same column mirrored upward from 6 rows above the edge (its highest point nearby), so the pale fringe the
+      cut-out left on the edge goes too; small see-through holes just above take the colour above them. Below R,
+      nothing changes. (Forest middle layer.)
 
 Usage: python retus.py <command> in.png out.png [options]
 """
@@ -80,6 +96,31 @@ def jos_cald(a, y0, y1):
     ry = ry * ry * (3 - 2 * ry)
     w = np.clip(w * ry[:, None], 0, 1)
     a[..., :3] = np.clip(rgb * (T / np.maximum(L, 1)) ** w[..., None], 0, 255)
+    return a
+
+
+def dezalbeste(a, y0, y1, y2, y3, putere, intunecare, prag_auriu=0.55):
+    H, W = a.shape[:2]
+    rgb = a[..., :3]
+    lum = np.maximum(rgb @ LUM, 1)[..., None]
+    warm = (rgb[..., 0] - rgb[..., 2]) / lum[..., 0]                 # how warm (red over blue, for the lightness)
+    solid = a[..., 3] > 200
+    ys = np.arange(H)
+    ry = np.minimum(np.clip((ys - y0) / (y1 - y0), 0, 1), np.clip((y3 - ys) / (y3 - y2), 0, 1))
+    ry = ry * ry * (3 - 2 * ry)
+    gold = solid & (warm > prag_auriu)                                # the golden pixels: their tint
+    sub, m = (rgb / lum)[y1:y3 + 40], gold[y1:y3 + 40]
+    fall = np.median(sub[m], 0) if m.sum() > 500 else np.array([1.3, 1.0, 0.6])
+    tint = np.tile(fall.astype(np.float32), (H, 1))
+    for y in range(max(0, y0 - 2), min(H, y3 + 2)):
+        m = gold[max(0, y - 15):y + 16]
+        tint[y] = np.median((rgb / lum)[max(0, y - 15):y + 16][m], 0) if m.sum() > 300 else fall
+    tint = cv2.GaussianBlur(tint[:, None, :], (0, 0), sigmaX=0.1, sigmaY=4)[:, 0, :]
+    target = (tint[:, None, 0] - tint[:, None, 2]) / (tint[:, None, :] @ LUM)
+    w = np.clip((target - warm) / np.maximum(target, 0.1), 0, 1) * ry[:, None] * putere
+    w = wrap_blur(w, W, 2)
+    new = lum * tint[:, None, :] * (1 - intunecare * w[..., None])
+    a[..., :3] = np.clip(rgb * (1 - w[..., None]) + new * w[..., None], 0, 255)
     return a
 
 
@@ -273,9 +314,58 @@ def franjuri_jos(a, xs, y_from, lat):
     return a
 
 
+def taie_ceata(a, R, keep, lat):
+    W = a.shape[1]
+    al = a[:R, :, 3].copy()
+    cut = np.where(al < 200, 0, al)
+    w = np.ones(W, np.float32)
+    if keep == "sfarsit":
+        w[W - lat:] = 0
+        w[W - lat - 100:W - lat] = np.linspace(1, 0, 100)
+    else:
+        w[:lat] = 0
+        w[lat:lat + 100] = np.linspace(0, 1, 100)
+    a[:R, :, 3] = np.floor(cut * w[None, :] + al * (1 - w[None, :]))
+    return a
+
+
+def umple_jos(a, R):
+    H, W = a.shape[:2]
+    al = a[..., 3]
+    solid = al >= 250
+    ys = np.arange(H)[:, None]
+    e = np.where(solid.any(0), (solid * ys).max(0), -1)                        # last solid row per column
+    k = 9                                                                         # edge smoothed toward its highest
+    ep = np.concatenate([e[-k:], e, e[:k]])
+    ep = np.where(ep < 0, H, ep)
+    b = np.min(np.lib.stride_tricks.sliding_window_view(ep, 2 * k + 1), 1) - 6    # above the pale rows of the cut
+    cols = (e >= 0) & (b < R)
+    src = np.clip(2 * b[None, :] - ys, 0, H - 1)                                 # the column mirrored up from b
+    fill = np.take_along_axis(a[..., :3], np.repeat(src[..., None], 3, 2), 0)
+    zone = (ys > b[None, :]) & (ys <= R) & cols[None, :]
+    fa = np.where(zone, 255.0, 0.0)
+    for y in range(R + 1, min(H, R + 7)):                                         # no hard line under it
+        fa[y] = np.where(cols, 255.0 * (1 - (y - R) / 7), 0)
+        fill[y] = fill[R]
+    t = np.where(zone, 0.0, al / 255.0)                                          # the pale fringe of the cut goes
+    al = t * 255.0
+    outa = al + fa * (1 - t)
+    rgb = (a[..., :3] * t[..., None] + fill * (fa / 255.0 * (1 - t))[..., None]) / np.maximum(outa / 255.0, 1e-6)[..., None]
+    a[..., :3] = np.where(outa[..., None] > 0, rgb, a[..., :3])
+    a[..., 3] = outa
+    top = R - 120                                    # small see-through holes left just above it: the colour above them
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a[top:R, :, 3] < 250).astype(np.uint8), connectivity=8)
+    for i in range(1, n):
+        if st[i, 1] > 0 and st[i, 4] < 500:
+            for y, x in sorted(zip(*np.where(lab == i))):
+                a[top + y, x, :3] = a[top + y - 1, x, :3]
+                a[top + y, x, 3] = 255
+    return a
+
+
 ap = argparse.ArgumentParser()
-ap.add_argument("cmd", choices=["jos-cald", "margine-calda", "margine-moale", "margine-cer", "nuanta", "acopera",
-                                "franjuri-jos"])
+ap.add_argument("cmd", choices=["jos-cald", "dezalbeste", "margine-calda", "margine-moale", "margine-cer", "nuanta", "acopera",
+                                "franjuri-jos", "umple-jos", "taie-ceata"])
 ap.add_argument("src")
 ap.add_argument("dst")
 ap.add_argument("--rows", default="")
@@ -290,12 +380,20 @@ ap.add_argument("--turcoaz", action="store_true")
 ap.add_argument("--croma", default="")
 ap.add_argument("--orig", default="")
 ap.add_argument("--de-la-rand", type=int, default=0)
-ap.add_argument("--lat", type=int, default=5)
+ap.add_argument("--lat", type=int, default=None)
+ap.add_argument("--pana-la-rand", type=int, default=0)
+ap.add_argument("--putere", type=float, default=1.0)
+ap.add_argument("--intunecare", type=float, default=0.06)
+ap.add_argument("--prag-auriu", type=float, default=0.55)
+ap.add_argument("--pastreaza", choices=["inceput", "sfarsit"], default="inceput")
 args = ap.parse_args()
 img = load(args.src)
-r0, r1 = (int(v) for v in args.rows.split(",")) if args.rows else (0, 0)
+rows = [int(v) for v in args.rows.split(",")] if args.rows else [0, 0]
+r0, r1 = (rows + [0])[:2]
 if args.cmd == "jos-cald":
     img = jos_cald(img, r0, r1)
+elif args.cmd == "dezalbeste":
+    img = dezalbeste(img, *rows[:4], args.putere, args.intunecare, args.prag_auriu)
 elif args.cmd == "margine-calda":
     img = margine_calda(img, r0, r1, args.fade)
 elif args.cmd == "margine-moale":
@@ -307,7 +405,11 @@ elif args.cmd == "nuanta":
 elif args.cmd == "acopera":
     (x0, x1), = pairs(args.x)
     img = acopera(img, x0, x1, r0, r1, args.dx, args.stil)
+elif args.cmd == "taie-ceata":
+    img = taie_ceata(img, r0, args.pastreaza, args.lat or 1000)
+elif args.cmd == "umple-jos":
+    img = umple_jos(img, args.pana_la_rand)
 else:
-    img = franjuri_jos(img, pairs(args.x), args.de_la_rand, args.lat)
+    img = franjuri_jos(img, pairs(args.x), args.de_la_rand, args.lat or 5)
 save(img, args.dst)
 print(f"{args.dst}: {args.cmd}")

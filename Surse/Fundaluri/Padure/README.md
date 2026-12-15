@@ -40,6 +40,7 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
   - repictarea dăduse o tentă albastră unui trunchi de la axa de la capăt, câtorva coroane de pe marginea departelui și, la axa din mijloc, baza unui trunchi subțire, verde-albăstruie; toate sunt aduse la griul cald al stratului (`nuanta`);
   - la axa de la capăt, masca începe la 150 px în stânga axei, deci repictarea continuase simetric o rozetă de crengi chiar pe axă. Jumătatea ei din dreapta e acoperită cu coroane: sus cu ale repictării de la 330 px în dreapta, iar mai jos cu cele de la 200 px în stânga, mutate, nu oglindite (`acopera`);
   - pe marginea de jos a mijlocului, sub ferigi (ascunsă oricum de drum), rămăsese o franjură deschisă (`franjuri-jos`).
+- **O gaură spre cer sub ferigi** (văzută de autor, 15 decembrie 2026, la trecerea pădure → câmpie: „o mică gaură”). Repictarea axelor lăsase marginea de jos a mijlocului mai sus în câteva locuri (până la y 3,40, la x 3009–3549; înainte, cel mult 3,31). Unde iarba drumului are o adâncitură (marginea lui coboară până la y 3,13), între ele se vedea cerul, ca o dungă albicioasă. Acum, sub marginea de jos, mijlocul e umplut până la rândul 1273 (y 2,80, mereu sub drum) cu aceeași coloană, în oglindă, de la 6 rânduri deasupra marginii. Așa dispare și franjura deschisă de pe margine (`umple-jos`). Stratul de dinainte e în `variante/mijloc_margine_jos_sus_15dec.png`. Doar pădurea are mijlocul decupat jos; câmpia, podișul și lanurile sunt pline până la marginea de jos.
 
 **Mărimile, la 1920×1080:**
 - Vale are ~275 px înălțime;
@@ -97,7 +98,8 @@ $R nuanta $C/m3.png $C/m4.png --x -160,920 --rows 0,1328 --albastru --orig $C/m.
 $R acopera $C/m4.png $C/m5.png --x -10,170 --rows 0,300 --dx 330 --stil margini
 $R acopera $C/m5.png $C/m6.png --x 2,88 --rows 110,610 --dx -200 --stil ton
 $R nuanta $C/m6.png $C/m7.png --x 2960,4040 --rows 0,1328 --albastru --turcoaz --croma 9.6,-1.1,-19.7
-$R franjuri-jos $C/m7.png $A/Padure_Mijloc.png --x 2960,4040,6080,6240,0,930 --de-la-rand 1100 --lat 5
+$R franjuri-jos $C/m7.png $C/m8.png --x 2960,4040,6080,6240,0,930 --de-la-rand 1100 --lat 5
+$R umple-jos $C/m8.png $A/Padure_Mijloc.png --pana-la-rand 1273
 # apoi benzile trecerilor pădurii (Surse/Fundaluri/Trecere/README.md) și scenele: pădurea și cele patru treceri ale ei
 python Tools/fundal/tile_h.py $S/padure_4_drum.png $A/Padure_Drum.png --overlap 520 --feather 14 --search 0.8
 python Tools/fundal/tile_h.py $S/padure_5_prim_plan.png $A/Padure_PrimPlan.png --overlap 300 --feather 12 --search 0.75

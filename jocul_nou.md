@@ -140,6 +140,10 @@ Decis de autor:
     - Mijlocul are o imagine generată pentru fiecare trecere: liziera, dealurile care coboară, marginea lanului cu gard viu.
     - Drumul se schimbă doar la pădure.
   - Trecerile făcute: pădure ↔ podiș, pădure ↔ câmpie, podiș ↔ câmpie și câmpie ↔ lanuri, câte o scenă de test pentru fiecare sens (`Test_Trecere…`). T grăbește timpul.
+  - **Văzute de autor** (15 decembrie 2026: „în rest trecerile sunt super”), și reparate:
+    - la lanuri, câmpurile de sub departe erau prea albicioase: acum sunt aurii, iar cele ale departelui rămân puțin mai palide (`Surse/Fundaluri/Lanuri/README.md`);
+    - cusătura dintre lanuri și imaginea de trecere (la baloți), în ambele sensuri, și bolovanul cu mușchi de la ieșirea din pădure spre podiș, așezat pe o fâșie ștearsă și pe pietre: repictate cu Nano Banana 3 (6 imagini, 4,5 credite);
+    - o mică gaură spre cer sub ferigi, la pădure: marginea de jos a mijlocului pădurii e umplută (`Surse/Fundaluri/Padure/README.md`).
   - **Costul:** podișul și trecerile lui spre pădure, 24 de credite (142,25 → 118,25); câmpia, lanurile, moara și celelalte treceri, 25,5 credite (118,25 → 92,75).
   - Detaliile: `Surse/Fundaluri/Trecere/README.md`.
 - **Drumul noaptea** (idee a autorului, de hotărât): o opțiune să continui drumul noaptea, care cere torțe, obosește mai tare, crește șansa unei ambuscade și altele de felul ăsta.
