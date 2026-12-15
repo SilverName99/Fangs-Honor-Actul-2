@@ -32,6 +32,18 @@ Propus de Claude:
 - **Convoiul ca ceas**: pe hartă merge și convoiul, mai încet decât un călăreț (în lore ține cam două luni până la capitală, „înainte de prima zăpadă”). Ai timp de ocolișuri, dar nu nelimitat. Dacă ajungi după el, povestea se schimbă; nu e game over.
 - **Demo mic**: doar Sectorul 6 (Baum, 2–3 locuri de interes, tabăra militară), câteva evenimente și lupte pe drum, o tabără la foc, iar demo-ul se termină la marginea sectorului.
 
+## Actul 2: drumul spre Altaris (decis de autor, 15 decembrie 2026)
+
+- **Jocul are mai multe acte**, nu doar Actul 2. **Actul 2 e drumul spre Altaris.**
+- **După fiecare act, îl scriem ca o carte**, ca la sfârșit să avem o carte întreagă, cu actele una după alta.
+- **Drumul ține cam 30 de zile.** Convoiul orcilor, mare și greoi, ajunge în **60 de zile** și abia atunci începe asediul, deci grupul ajunge înaintea lui.
+- **Începutul:** la 3 zile după finalul Actului 1, Vale face 26 de ani și are visul. **Actul 2 începe cu acest vis**: un filmuleț în care dragonul îi spune să meargă la Altaris și să-i avertizeze de armata orcilor care e pe drum (de hotărât cât de lung și cum se face).
+- **Apoi:** Vale merge întâi la **Elian** și îi spune visul; Elian: nu e timp de pierdut, în **două zile** plecăm. În cele două zile, Vale trece pe la fiecare personaj important și vorbește cu el. Între timp **Finn se alătură** grupului.
+- **Kaia** îi spune că îi așteaptă într-un **sătuc la 10 zile de mers de Baum**, unde cresc cai și animale de călărie pe care merg doi. Ea ajunge mai repede, călare pe Ember, și vorbește deja cu **boierul satului** despre drumul lor spre Altaris. **În locul** ideii de mai jos, în care Bram le dădea un cal și Kaia animalul.
+- Primele 10 zile, grupul merge pe jos, cu peripețiile drumului, până la sătuc.
+- **Finn** are în Actul 2 **haine noi, din piele de mistreț**, cusute de Miriam după eliberarea satului.
+- **De hotărât:** cine pleacă cu Vale de la început (Elian și Finn; Roderick rămânea în sat, după ideea de mai jos; Bram?), dacă Kaia vine apoi cu grupul sau se întoarce la Străjeri, ce știe sătucul despre război și ce animale cresc acolo.
+
 ## Harta: Aldenor > sector > locuri de interes
 
 - **Harta Aldenorului e împărțită în sectoare** (decis de autor; cel mai probabil și în lore). Deocamdată se numesc „Sectorul 1, 2, 3...”; numele vin mai târziu.
