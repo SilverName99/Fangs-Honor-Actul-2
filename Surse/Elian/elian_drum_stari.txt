@@ -1,0 +1,15 @@
+# Stările lui Elian pe drum (Elian_Drum.controller): Mers și Stat (deocamdată statul din luptă, cu lumina în palme).
+# Când se oprește din mers trece în Stat; când pornește, în Mers. Fiecare trecere ține 0,15 s: desenul nou apare peste
+# cel vechi (componenta Desene din Elian_Drum.prefab).
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Elian/elian_drum_stari.txt"]'
+controller=Assets/Art/Personaje/Elian/Elian_Drum.controller
+param=Viteza,float
+param=Lupta,bool
+# de unde pornesc buclele (0..1): într-un grup, fiecare cu alta, ca să nu pășească toți deodată
+param=Faza,float
+cycle_offset=Faza
+state=Stat,Assets/Art/Personaje/Elian/Elian_Drum_Stat.anim
+state=Mers,Assets/Art/Personaje/Elian/Elian_Merge.anim
+fade=0.15
+go=Stat>Mers: Viteza>0.1
+go=Mers>Stat: Viteza<0.1

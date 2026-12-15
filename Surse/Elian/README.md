@@ -49,6 +49,63 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Eli
 
 **Contururile și oasele** le-a trasat Claude, apoi autorul le-a mutat în editor (13 decembrie 2026). A pus din nou tot scheletul (trunchiul, șoldurile și genunchii mai sus, umerii și coatele), a tras mâinile strâns, fără rasa din spatele lor, și a lăsat brațele de sus cu trunchiul: bucata fiecărui braț începe de la cot. Editorul: `python Tools/rig/rig_editor.py Surse/Elian/elian_lupta.rig.json _teste/elian/editor_contururi.html`; „Salvează” descarcă fișierul, care se pune în locul celui de aici.
 
+## Mersul, cu mâinile în mâneci
+
+Cerut de autor (15 decembrie 2026): animația de mers a lui Elian, ca a lui Vale.
+
+**Sursa:** trei desene de mers generate cu Seedream 5.5 (2K, fundal transparent, 2:3, 1,5 credite fiecare, 4,5 în total), cu `elian_idle.png` (imaginea 1, personajul) și `Surse/Vale/vale_mers.png` (imaginea 2, poza și încadrarea) ca referințe. Toate sunt în poza de contact, din lateral, spre dreapta: piciorul din față pune călcâiul, cel din spate împinge.
+- Ales de autor: **cu mâinile în mâneci** (antebrațele încrucișate în fața burții, fiecare mână în mâneca celeilalte), ca un călugăr care merge gânditor: `elian_mers_gen.png` (1664×2496), tăiat la ce se vede și adus la 1600 px înălțime în `elian_mers.png` (906×1600).
+- Celelalte două, cu brațele legănate ca la Vale: `elian_mers_varianta_brate.png` și `elian_mers_varianta_brate_2.png`.
+
+```bash
+python Tools/img/crop_alpha.py Surse/Elian/elian_mers_gen.png Surse/Elian/elian_mers.png --height 1600 --margin 12 --threshold 30
+# lumina de pe marginea din spate a cizmei din spate, mai stinsă (vezi mai jos)
+python Tools/img/margine_stinsa.py Surse/Elian/elian_mers.png Surse/Elian/elian_mers.png --box 45,1392,128,1522 --lat 6 --putere 0.55
+```
+
+**Specificațiile:**
+- `elian_mers.rig.json`: 14 oase și 8 bucăți. **Oasele și contururile le-a potrivit autorul** în editor, pornind de la prima variantă a lui Claude. Apoi, la cererea lui, Claude a mutat șoldurile și genunchii (mai jos, la „Pasul”) și a schimbat ce ia fiecare cizmă de pe marginea ei.
+  - Capul cu gluga; trunchiul cu ambele mâneci și mâinile din ele, deasupra brâului (brațele nu se mișcă singure).
+  - Rasa de sub brâu e în trei bucăți, fiecare cu osul ei, atârnată de brâu: tabardul albastru (`tabard_jos`), jumătatea din spate (`rasa_spate`, după piciorul din spate) și cea din față (`rasa_fata`, după piciorul din față). Cele două jumătăți se întâlnesc în spatele tabardului, deci despărțirea nu se vede; fiecare e completată sub tabard și sub sfori.
+  - Sforile au osul lor (`snur`).
+  - Cizmele sunt desenate sub toată rasa, deci se vede doar ce iese de sub tiv. Sub rasă, carâmbul fiecăreia e prelungit puțin în sus (25–60 px, cât carâmbul de lat), ca să nu apară o margine tăiată când rasa se ridică. Prelungit mai mult, ieșea de sub rasă, ca un pătrat întunecat deasupra cizmei.
+  - **Dunga de lângă cizmă** (văzută de autor, 15 decembrie 2026): pe marginea de sus a fiecărei cizme stăteau câteva fire deschise din franjurii tivului, iar cizma le lua cu ea când pleca de sub rasă. Acum, pe fâșia de sub tiv, pixelii închiși (`max_luma 79`) sunt ai cizmei, iar cei deschiși ai rasei (`extra`). Umbra de sub tiv, din stânga cizmei din față, sub linia tivului, nu e a nimănui (`drop`): cu cizma, mergea după ea ca o clapă; cu rasa, atârna sub tiv ca o dungă.
+  - Cizma din spate avea pe marginea din spate o lumină caldă (de la soare, din spate), care se vedea ca o dungă deschisă când piciorul venea în față, pe drum. E stinsă pe desen: marginea e mai întunecată, cel mai mult chiar la contur (`Tools/img/margine_stinsa.py`).
+  - Punctele tălpilor (călcâi, talpă, vârf) sunt cele din editor.
+- `elian_mers_walk.txt`: mersul. Fiecare jumătate a rasei se leagănă cu piciorul care vine spre ea (`follow`, 0,12 din mișcarea coapsei, puțin mai târziu): cea din față cu piciorul din spate, când acesta iese în față, iar cea din spate cu piciorul din față, când acesta merge în spate. În poza din desen amândouă stau ca în desen. Când fiecare urma piciorul ei, cea din față se ducea în spate tocmai când piciorul din spate ieșea în față. Tabardul abia se mișcă, sforile se clatină la fiecare pas.
+- **Pasul** (cerut de autor, 15 decembrie 2026: piciorul din spate să vină mai în față). Mersul măsoară cât de în față și cât de în spate ajunge fiecare talpă de la șoldul ei. În editor, șoldurile erau la 170 px unul de altul (x 419 și 589), deci piciorul din spate ajungea în față cu 170 px mai puțin decât cel din față. Din lateral, șoldurile stau unul peste altul: acum sunt amândouă la x 530, iar fiecare talpă ajunge exact unde e cea din față și cea din spate în desen. Ca să ajungă, genunchii sunt puțin îndoiți spre față (cel din față la 726,1143, cel din spate la 401,1191); sub rasă nu se văd.
+- `elian_drum_stari.txt`: stările lui pe drum, „Stat” și „Mers”, pe parametrul `Viteza`, cu trecere de 0,15 s între desene (`Desene`).
+
+**Mărimea:** PPU 246, ca fața (de la ochi la bărbie, 93 px pe desen) să fie cât a lui Vale în mers (~87 px la PPU 230, 0,38 unități). În picioare iese ~6,4 unități, cât Vale.
+
+**Viteza:** pasul e cel din desen, 559 px (2,27 unități), mai lung decât al lui Vale, așa că, ca să înainteze cu grupul (2,254 unități/s, fără să-i alunece talpa), pășește mai rar: o buclă de 2,016 s, ~1 pas pe secundă (la Vale, 1,2).
+
+**Ce iese în Unity:**
+- `Assets/Art/Personaje/Elian/Elian_Mers.psb` și `Elian_Mers.anim`;
+- `Elian_Drum.prefab`, Elian pentru drum, cu două desene: `Mers` și `Stat`. `Stat` e deocamdată statul din luptă (`Elian.prefab`, cu lumina în palme), micșorat la 0,9, ca fața să fie cât în mers. `Elian.prefab` din luptă rămâne neatins;
+- `Elian_Drum.controller`, cu clipurile `Elian_Merge.anim` și `Elian_Drum_Stat.anim`;
+- scena de probă `Assets/Scenes/Test_ElianMers.unity` (`elian_mers_test.txt`): drumul prin pădure, cu Vale, Elian și Vale. Space îi oprește sau îi pornește.
+
+**Refacerea** (Git Bash, din rădăcina proiectului, cu Editorul deschis):
+
+```bash
+python Tools/rig/rig_cut.py Surse/Elian/elian_mers.rig.json _teste/elian_mers/bucati
+python Tools/rig/rig_mesh.py _teste/elian_mers/bucati _teste/elian_mers/elian_mers.rig.txt
+python Tools/rig/rig_psb.py _teste/elian_mers/bucati Assets/Art/Personaje/Elian/Elian_Mers.psb
+U="unity command script run --project-path ."
+E=Assets/Art/Personaje/Elian
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$E/Elian_Mers.psb\", 246]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args "[\"$E/Elian_Mers.psb\", \"_teste/elian_mers/elian_mers.rig.txt\"]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.WalkContact --args '["Surse/Elian/elian_mers_walk.txt"]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Combined --args "[\"$E/Elian_Drum.prefab\", \"$E/Elian_Drum.controller\", [\"Stat|$E/Elian.prefab|bazin|Stat|0.9\", \"Mers|$E/Elian_Mers.psb|bazin|Mers\"]]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$E/Elian_Mers.anim\", \"$E/Elian_Merge.anim\", \"Mers\", []]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$E/Elian_Stat.anim\", \"$E/Elian_Drum_Stat.anim\", \"Stat\", []]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Elian/elian_drum_stari.txt"]'
+$U --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Elian/elian_mers_test.txt"]'
+```
+
+**Contururile și oasele** se mută în editor: `python Tools/rig/rig_editor.py Surse/Elian/elian_mers.rig.json _teste/elian_mers/editor_contururi.html`. După „Salvează”, fișierul din Descărcări se pune peste `Surse/Elian/elian_mers.rig.json` și se reface tot de mai sus.
+
 ## În luptă
 
 - Fișa și cele 4 abilități (Vindecarea, Lumina orbitoare, Scutul de lumină, Razele arzătoare, alese de autor): `Surse/luptatori.txt`. Cifrele sunt **de hotărât**.

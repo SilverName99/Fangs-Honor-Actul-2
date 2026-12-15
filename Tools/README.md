@@ -74,6 +74,8 @@ Scrie cu cât a crescut înălțimea (mărimea abilității, `parte`, crește la
 
 `crop_alpha.py in.png out.png --height 512` taie o imagine cu fundal transparent pe ce se vede din ea și, opțional, o aduce la o înălțime. Un obiect generat (de exemplu torța) are astfel mărimea și pivotul lui, nu ale pânzei goale din jur.
 
+`margine_stinsa.py in.png out.png --box x0,y0,x1,y1 [--lat 6] [--putere 0.45]` stinge o lumină de pe conturul unui desen, într-un dreptunghi: marginea se întunecă, cel mai mult chiar la contur. Pentru o lumină din spate care, când partea iese la vedere (cizma din spate a lui Elian, când vine în față), se vede ca o dungă deschisă.
+
 `mask_ellipse.py in.png out.png --center x,y --radii rx,ry --below y` estompează, sub o linie, tot ce e în afara unei elipse, de exemplu ca să rămână doar puțin pământ la baza unui băț. Cutiile `--keep` rămân neatinse.
 
 `split_alpha.py in.png prefix --join 10` desparte o imagine cu mai multe lucruri pe fundal transparent (de exemplu bălțile) în câte o imagine pentru fiecare. Stropii mai apropiați de un lucru decât `--join` pixeli rămân cu el.
@@ -202,6 +204,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Render`: cadre PNG ale unei animații, în edit mode, pe fundal magenta.
 - `FundalBuilder.cs`
   - `Build`: o scenă văzută din lateral, dintr-un fișier text: camera, straturile de fundal (fiecare cu `Paralaxa`, repetat fără capăt) și, opțional, un grup de personaje care merg împreună spre dreapta, cu camera după ei. Formatul e la începutul fișierului.
+    - Grupul (`group=`) poate avea mai multe personaje: cu mai multe prefaburi, despărțite prin virgulă, membrii le iau pe rând (de exemplu Vale, Elian, Vale).
     - Momentul zilei (`moments=`, dintr-un fișier cu `moment=` pe linie): culoarea și tăria luminii generale 2D, culoarea fiecărui strat, cât de aprinse sunt torțele și cât se văd stelele. În scenă, componenta `MomentulZilei` (`Assets/Scripts/Lumina/`) le schimbă lin, cu tastele 1–4; S arată sau ascunde stelele.
     - Vremea (`weather=`, dintr-un fișier cu `vreme=` pe linie): peste momentul zilei, lumina mai cenușie și mai slabă, pânze de ceață în fața straturilor și ceață care plutește, ploaie, stropi pe drum, bălți cu cercuri (`balti=`) și fire de apă pe ecran. Firele deformează ce e în spate, cu shaderul `Assets/Shaders/PicaturaEcran.shader`; pentru asta, unealta pornește în rendererul 2D textura cu ce s-a desenat până la stratul Default (Camera Sorting Layer Texture) și face stratul de desenare „Ecran”, în față.
     - Torțele (`torches=`, `torch_hand=`, `ground_torch=`): `Assets/Art/Efecte/Torta.prefab`, cu bățul pictat (`Assets/Art/Efecte/Torta.png`), flacăra din particule, un halou și o lumină 2D care pâlpâie. O torță ținută în mână trece de la o mână la alta odată cu desenul; când desenul n-are mâna liberă (statul în luptă), se ascunde.

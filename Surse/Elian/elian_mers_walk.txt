@@ -1,0 +1,40 @@
+# Elian merge (desenul de mers, cu mâinile în mâneci). Desenul e poza de contact: piciorul din față pune călcâiul,
+# cel din spate împinge. Construit cu:
+#   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.WalkContact --args '["Surse/Elian/elian_mers_walk.txt"]'
+psb=Assets/Art/Personaje/Elian/Elian_Mers.psb
+rig=_teste/elian_mers/elian_mers.rig.txt
+clip=Assets/Art/Personaje/Elian/Elian_Mers.anim
+ppu=246
+facing=right
+# pasul e cel din desen (559 px, de la călcâiul din față la vârful din spate; ambele picioare ajung la fel de departe),
+# mai lung decât al lui Vale, deci ca să meargă cu grupul (2,254 unități/s, fără să alunece talpa) pășește mai rar:
+# o buclă de 2,016 s, ~1 pas pe secundă (la Vale, 1,2)
+seconds=2.016
+keys=48
+root=bazin
+
+# tălpile: călcâi, talpă, vârf (punctele cu nume din elian_mers.rig.json); întâi piciorul din față, apoi cel din spate
+leg=coapsa_fata,gamba_fata,laba_fata,@calcai_fata @talpa_fata @varf_fata
+leg=coapsa_spate,gamba_spate,laba_spate,@calcai_spate @talpa_spate @varf_spate
+lift=40
+rise=12
+
+# mâinile stau în mâneci, deci brațele nu se leagănă: se mișcă doar cu pieptul
+# rasa: cele două jumătăți atârnă de brâu și se leagănă, mai puțin și puțin mai târziu, cu piciorul care vine spre ele:
+# cea din față cu piciorul din spate (când acesta vine în față, rasa vine cu el și îi acoperă carâmbul), cea din spate
+# cu piciorul din față (când acesta merge în spate). În poza din desen amândouă stau ca în desen. Când fiecare jumătate
+# urma piciorul ei, cea din față se ducea în spate tocmai când piciorul din spate ieșea în față, iar carâmbul lui se
+# vedea pe deasupra cizmei (văzut de autor, 15 decembrie 2026);
+# tabardul abia se mișcă, iar sforile se clatină la fiecare pas
+follow=rasa_fata,coapsa_spate,0.12,0.08
+follow=rasa_spate,coapsa_fata,0.12,0.08
+follow=tabard,coapsa_fata,0.06,0.12
+wobble2=tabard,0.6,0.2
+wobble2=snur,2.5,0.25
+wobble=snur,1.5,0.1
+
+# trunchiul și capul, la fiecare pas
+wobble2=trunchi,0.7,0.1
+wobble2=cap,-0.7,0.15
+
+speed_out=_teste/elian_mers/viteza.txt

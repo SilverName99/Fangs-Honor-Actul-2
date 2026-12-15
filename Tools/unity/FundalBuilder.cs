@@ -56,7 +56,8 @@
 //         gone <period> / (1 - factor) units, first in the middle of the screen after d units of walking; it takes the
 //         named layer's colour (the time of day, the fog) through PieseStrat
 // The scene is added to the Build Settings (so the test panel can load it).
-//   group=<prefab>|<count>|<spacing>|<depth>|<speed>|<walk seconds>|<group centre on screen>|<seed>
+//   group=<prefab>[,<prefab>...]|<count>|<spacing>|<depth>|<speed>|<walk seconds>|<group centre on screen>|<seed>
+//         (several prefabs: the members take them in turn, e.g. Vale, Elian, Vale...)
 //         a group of characters (with TestMers) walking right together, set a little at random, not in ranks: one
 //         after another about <spacing> apart (each up to 30% off), each at its own place across the road, within
 //         <depth> around y = 0 (two neighbours never at nearly the same depth). Further back means higher on the road
@@ -181,7 +182,8 @@ public static class FundalBuilder
         if (spec.TryGetValue("group", out var groups))
         {
             var f = groups[0].Split('|').Select(x => x.Trim()).ToArray();
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(f[0]) ?? throw new Exception("no prefab " + f[0]);
+            var prefabs = f[0].Split(',').Select(x => x.Trim())
+                              .Select(x => AssetDatabase.LoadAssetAtPath<GameObject>(x) ?? throw new Exception("no prefab " + x)).ToArray();
             int count = int.Parse(f[1], CI), seed = int.Parse(f[7], CI);
             float spacing = float.Parse(f[2], CI), depth = float.Parse(f[3], CI), speed = float.Parse(f[4], CI),
                   walk = float.Parse(f[5], CI), onScreen = float.Parse(f[6], CI);
@@ -200,6 +202,7 @@ public static class FundalBuilder
             var where = new StringBuilder();
             for (int i = 0; i < count; i++)
             {
+                var prefab = prefabs[i % prefabs.Length];
                 var c = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
                 c.name = $"{prefab.name} {i + 1}";
                 c.transform.SetParent(grup, false);
@@ -222,7 +225,7 @@ public static class FundalBuilder
             follow.decalaj = new Vector2(camX - at[0].x, 0);
             camGo.transform.position = new Vector3(camX, camY, -10);
             foreach (var p in root.GetComponentsInChildren<Paralaxa>()) p.transform.position = new Vector3(camGo.transform.position.x, p.transform.position.y, 0);
-            log.Append($"group: {count} x {prefab.name} at {where}(seed {seed}), {at.Max(p => p.x) - at.Min(p => p.x):0.0} units from first to last, " +
+            log.Append($"group: {count} x {string.Join("/", prefabs.Select(p => p.name))} at {where}(seed {seed}), {at.Max(p => p.x) - at.Min(p => p.x):0.0} units from first to last, " +
                        $"{speed} units/s for {walk}s, middle at {onScreen:0.00} of the screen; ");
         }
 
