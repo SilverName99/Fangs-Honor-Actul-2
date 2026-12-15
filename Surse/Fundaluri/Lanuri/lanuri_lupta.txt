@@ -13,7 +13,7 @@ camera_x=2.9
 ui_bottom=280
 # straturile, la fel ca pe drum (lanuri_drum.txt)
 layer=Cer|Assets/Art/Fundaluri/Podis/Podis_Cer.png|49|-5.4|0.97|-50|Fundal
-layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|9.8|0.85|-40|Fundal
+layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|9.5|0.85|-40|Fundal
 layer=Mijloc|Assets/Art/Fundaluri/Lanuri/Lanuri_Mijloc.png|68|2.0|0.55|-30|Fundal
 layer=Drum|Assets/Art/Fundaluri/Podis/Podis_Drum.png|60|-4.47|0|-20
 layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50

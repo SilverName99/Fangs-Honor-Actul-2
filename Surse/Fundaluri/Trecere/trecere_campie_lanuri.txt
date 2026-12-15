@@ -8,16 +8,16 @@ camera_y=8.2
 # - mijlocul, drumul și prim-planul sunt bucăți puse cap la cap (route=): pădurea, liziera, podișul, cu
 #   pădurea (intrarea înapoi: trecere_podis_padure.txt). Benzile de trecere și bucățile de dinainte și de după ele: Tools/fundal/trecere.py (README-ul de aici).
 layer=Cer|Assets/Art/Fundaluri/Podis/Podis_Cer.png|49|-5.4|0.97|-50|Fundal
-layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|9.8|0.85|-40|Fundal
+layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|9.5|0.85|-40|Fundal
 layer=Mijloc|Assets/Art/Fundaluri/Campie/Campie_Mijloc.png|68|2.0|0.55|-30|Fundal
 layer=Drum|Assets/Art/Fundaluri/Podis/Podis_Drum.png|60|-4.47|0|-20
 layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
 
 # Liziera (sau trecerea) e la mijlocul ecranului după 110 unități de mers (~49 s; T grăbește timpul).
 route=Mijloc|110|Assets/Art/Fundaluri/Campie/Campie_Mijloc.png*,Assets/Art/Fundaluri/Trecere/Campie_Lanuri_Mijloc_Inainte.png,@Assets/Art/Fundaluri/Trecere/Campie_Lanuri_Mijloc.png,Assets/Art/Fundaluri/Trecere/Campie_Lanuri_Mijloc_Dupa.png,Assets/Art/Fundaluri/Lanuri/Lanuri_Mijloc.png*
-# departele e același, dar la lanuri stă mai sus (y 9,8, la câmpie 7,8): urcă încet, fără să se estompeze, cât trece pe ecran
+# departele e același, dar la lanuri stă mai sus (y 9,5, la câmpie 7,8): urcă încet, fără să se estompeze, cât trece pe ecran
 # imaginea de trecere a mijlocului (camera la +80..+140)
-fade=Departe|in|80|140|urca=2|muta
+fade=Departe|in|80|140|urca=1.7|muta
 # moara de vânt, rară (decis de autor: doar la lanuri), aici în lanuri, după trecere
 rare=Assets/Art/Fundaluri/Lanuri/Moara_Departe.png|138|10.35|0.55|200|-29|Fundal|190|Mijloc
 # grupul, ca pe drumul prin pădure, dar merge 100 s; în Play, T grăbește timpul de 4 ori

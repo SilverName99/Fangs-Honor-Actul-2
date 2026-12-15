@@ -7,7 +7,7 @@ Cerute de autor pe 13 decembrie 2026: în timp ce grupul merge, sus o să fie o 
 Straturile se schimbă unul câte unul, fiecare cu viteza lui. Așa pădurea se rărește treptat, iar dealurile coboară încet în câmpie.
 - **Cerul și departele** abia se mișcă cu camera, așa că trec încet unul în celălalt cât merge grupul (`fade=`, componenta `ApareCuCamera`).
   - Se schimbă abia cât se rărește pădurea. Departele locului nou urcă de jos cât apare (`urca=`). Cerut de autor: podișul apărea prea devreme și prea sus, „de după copac”.
-  - Între câmpie și lanuri departele e același, dar la lanuri stă cu 2 unități mai sus (cerut de autor, 15 decembrie 2026). Acolo nu se estompează, doar urcă sau coboară încet cât trece imaginea de trecere (`fade=Departe|in|80|140|urca=2|muta`).
+  - Între câmpie și lanuri departele e același, dar la lanuri stă cu 1,7 unități mai sus (cerut de autor, 15 decembrie 2026; întâi 2, apoi coborât puțin). Acolo nu se estompează, doar urcă sau coboară încet cât trece imaginea de trecere (`fade=Departe|in|80|140|urca=1.7|muta`).
 - **Mijlocul** are o imagine generată pentru fiecare trecere: liziera, dealurile care coboară, marginea lanului.
 - **Drumul**, la pădure, are o bucată în care rădăcinile și frunzele fac loc ierbii (pentru intrare, întoarsă în oglindă). Câmpia și lanurile au drumul podișului, deci între ele drumul nu se schimbă.
 - **Prim-planul** se schimbă acolo unde nu e nimic.
