@@ -7,6 +7,7 @@ Cerute de autor pe 13 decembrie 2026: în timp ce grupul merge, sus o să fie o 
 Straturile se schimbă unul câte unul, fiecare cu viteza lui. Așa pădurea se rărește treptat, iar dealurile coboară încet în câmpie.
 - **Cerul și departele** abia se mișcă cu camera, așa că trec încet unul în celălalt cât merge grupul (`fade=`, componenta `ApareCuCamera`).
   - Se schimbă abia cât se rărește pădurea. Departele locului nou urcă de jos cât apare (`urca=`). Cerut de autor: podișul apărea prea devreme și prea sus, „de după copac”.
+  - Între câmpie și lanuri departele e același, dar la lanuri stă cu 2 unități mai sus (cerut de autor, 15 decembrie 2026). Acolo nu se estompează, doar urcă sau coboară încet cât trece imaginea de trecere (`fade=Departe|in|80|140|urca=2|muta`).
 - **Mijlocul** are o imagine generată pentru fiecare trecere: liziera, dealurile care coboară, marginea lanului.
 - **Drumul**, la pădure, are o bucată în care rădăcinile și frunzele fac loc ierbii (pentru intrare, întoarsă în oglindă). Câmpia și lanurile au drumul podișului, deci între ele drumul nu se schimbă.
 - **Prim-planul** se schimbă acolo unde nu e nimic.
@@ -64,7 +65,9 @@ b $T/Podis_Campie_Mijloc.png $PO/Podis_Mijloc.png $SC/trecere_din_podis.png $A/C
 b $T/Campie_Podis_Mijloc.png $A/Campie_Mijloc.png $SC/trecere_spre_podis.png $PO/Podis_Mijloc.png --slant 2 --match-ends 2 $(r Campie_Podis_Mijloc) --fill-bottom 0.8 --fill-with $PO/Podis_Mijloc.png
 b $T/Campie_Lanuri_Mijloc.png $A/Campie_Mijloc.png $SL/trecere_din_campie.png $AL/Lanuri_Mijloc.png --slant 2 --match-ends 2 $(r Campie_Lanuri_Mijloc) --fill-bottom 0.6 --fill-with $A/Campie_Mijloc.png
 b $T/Lanuri_Campie_Mijloc.png $AL/Lanuri_Mijloc.png $SL/trecere_din_campie.png $A/Campie_Mijloc.png --mirror 2 --slant 2 --match-ends 2 $(r Lanuri_Campie_Mijloc) --fill-bottom 0.6 --fill-with $A/Campie_Mijloc.png
-# la lanuri, ceața semitransparentă de sus a benzii (rândurile 0..760, alfa sub 200) e tăiată, ca la câmpie
+# la lanuri, ceața semitransparentă de sus a benzii (rândurile 0..760, alfa sub 200) e tăiată, ca la câmpie, dar nu și pe cei
+# 1000 px de lanuri de la capătul benzii (Campie_Lanuri: la sfârșit; Lanuri_Campie: la început), cu o trecere de 100 px:
+# marginea lanurilor e înmuiată anume (Surse/Fundaluri/Lanuri/README.md)
 ```
 
 Apoi fiecare scenă: `unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/<fișierul>"]'`.

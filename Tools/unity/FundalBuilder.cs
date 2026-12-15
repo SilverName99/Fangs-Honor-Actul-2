@@ -46,10 +46,10 @@
 //         as needed (before the first fixed piece, between two anchors, after the last); "@<png>" is an anchor: its
 //         middle is in the middle of the screen once the camera has gone d1 (then d2, ...) units from its start.
 //         The strips and the pieces just before and after them come from Tools/fundal/trecere.py.
-//   fade=<layer>|in or out|<d0>|<d1>[|<d2>|<d3>][|urca=<units>]   that layer fades in (or out) while the camera goes
+//   fade=<layer>|in or out|<d0>|<d1>[|<d2>|<d3>][|urca=<units>][|muta]   that layer fades in (or out) while the camera goes
 //         from d0 to d1 units from its start, and back between d2 and d3 (ApareCuCamera): the sky and the far hills,
 //         which barely move with the camera, change little by little; with urca=, it rises from that much lower as it
-//         appears (and sinks as it goes)
+//         appears (and sinks as it goes); with muta, it doesn't fade, it only rises (in) or sinks (out) by urca=
 //   fast_key=1                               T makes time go four times faster in Play (GrabesteTimpul), for long walks
 //   rare=<png>|<pixels per unit>|<y of its bottom>|<parallax factor>|<period>|<sorting order>|<sorting layer>|<d>|<layer>
 //         something seen only now and then (a windmill on the fields): one copy that comes round once the camera has
@@ -416,7 +416,7 @@ public static class FundalBuilder
         foreach (var line in spec.TryGetValue("fade", out var fl) ? fl : new List<string>())
         {
             var all = line.Split('|').Select(x => x.Trim()).ToArray();
-            var f = all.Where(x => !x.StartsWith("urca=")).ToArray();
+            var f = all.Where(x => !x.StartsWith("urca=") && x != "muta").ToArray();
             var sr = layers.FirstOrDefault(l => l.name == f[0]) ?? throw new Exception("fade: no layer " + f[0]);
             var ap = sr.gameObject.AddComponent<ApareCuCamera>();
             var urca = all.FirstOrDefault(x => x.StartsWith("urca="));
@@ -426,10 +426,14 @@ public static class FundalBuilder
             float D(int i) => camStart + float.Parse(f[i], CI);
             ap.schimbare = new Vector2(D(2), D(3));
             if (f.Length > 5) ap.inapoi = new Vector2(D(4), D(5));
-            var c = sr.color;
-            c.a = ap.apare ? 0f : 1f;
-            sr.color = c;
-            log.Append($"fade {f[0]} {f[1]} at camera +{f[2]}..{f[3]}{(f.Length > 5 ? $", back +{f[4]}..{f[5]}" : "")}; ");
+            ap.doarMuta = all.Contains("muta");
+            if (!ap.doarMuta)
+            {
+                var c = sr.color;
+                c.a = ap.apare ? 0f : 1f;
+                sr.color = c;
+            }
+            log.Append($"fade {f[0]} {f[1]}{(ap.doarMuta ? " (moves only)" : "")} at camera +{f[2]}..{f[3]}{(f.Length > 5 ? $", back +{f[4]}..{f[5]}" : "")}; ");
         }
     }
 

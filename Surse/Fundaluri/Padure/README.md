@@ -31,6 +31,16 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 - `Assets/Art/Fundaluri/Padure/Padure_Cer.png`, `_Departe`, `_Mijloc`, `_Drum`, `_PrimPlan`: straturile, făcute să se repete fără cusătură (`Tools/fundal/tile_h.py`);
 - scena `Assets/Scenes/Test_PadureDrum.unity`, făcută din `padure_drum.txt`: cele cinci straturi, fiecare cu `Paralaxa` și repetat fără capăt, plus șase Vale care merg împreună spre dreapta, așezați puțin la întâmplare, cu camera după ei. După 300 s se opresc în Odihnă (cerut de autor: după 20 s se opreau prea repede). În Play: Space = se opresc sau pornesc din nou, L = intră în luptă (încă o dată: ies).
 
+**Repetarea prin oglindire** (cerut de autor, 15 decembrie 2026: „fă-mi și la pădure același lucru ca la câmpie și podiș”):
+- **Departele și mijlocul** sunt acum sursa întreagă, urmată de ea însăși în oglindă (`Tools/fundal/oglinda.py`): 6240 px fiecare, deci se repetă de vreo trei ori mai rar și fără îmbinări tăiate. Înainte, `tile_h.py` le tăia la 1652 și 2048 px (straturile vechi: `variante/departe_tile_h_15dec.png`, `mijloc_tile_h_15dec.png`).
+- **Cele patru axe ale oglinzii se vedeau:** la mijloc, doi trunchiuri mari față în față, cu crengile într-un „V” sau cu coroanele într-un arc; la departe, perechi de brazi și, la capăt, un deal cețos ca un dom. Partea din dreapta a fiecărei axe e repictată cu Nano Banana 3 (`Tools/fundal/axa_oglinda.py`; 8 imagini, câte două pe axă, 6 credite). Fâșiile departelui încep la rândul 540, iar ale mijlocului acoperă toată înălțimea, fiindcă trunchiurile ies prin marginea de sus.
+- **Alese:** departe capăt `variante/axa_nb_departe_capat_2_15dec.png` (domul e rupt de o a doua culme; varianta 1 lăsa o margine albăstruie pe culme), departe mijloc `axa_nb_departe_mijloc_1_15dec.png` (alți brazi, dealuri în ceață; varianta 2 ținea brazii aproape în pereche), mijloc capăt `axa_nb_mijloc_capat_1_15dec.png` (în locul trunchiului din pereche, copaci mai subțiri, cu frunze ruginii; varianta 2 avea o cusătură în pământ), mijloc mijloc `axa_nb_mijloc_mijloc_1_15dec.png` (fără trunchiurile în „V”; varianta 2 pictase o potecă spre pădure).
+- **La mijloc, golurile dintre trunchiuri sunt decupate după albastrul plat pus în fâșie** (`--cheie-plata`). Cheia obișnuită ia cerul din rândurile de sus ale repictării, dar la pădure acolo sunt coroane, așa că scotea aproape toată repictarea.
+- **Retușuri după lipire** (`Tools/fundal/retus.py`):
+  - repictarea dăduse o tentă albastră unui trunchi de la axa de la capăt, câtorva coroane de pe marginea departelui și, la axa din mijloc, baza unui trunchi subțire, verde-albăstruie; toate sunt aduse la griul cald al stratului (`nuanta`);
+  - la axa de la capăt, masca începe la 150 px în stânga axei, deci repictarea continuase simetric o rozetă de crengi chiar pe axă. Jumătatea ei din dreapta e acoperită cu coroane: sus cu ale repictării de la 330 px în dreapta, iar mai jos cu cele de la 200 px în stânga, mutate, nu oglindite (`acopera`);
+  - pe marginea de jos a mijlocului, sub ferigi (ascunsă oricum de drum), rămăsese o franjură deschisă (`franjuri-jos`).
+
 **Mărimile, la 1920×1080:**
 - Vale are ~275 px înălțime;
 - grupul (cerut de autor): așezat puțin la întâmplare, nu pe rânduri. Vale merg unul după altul la ~125 px (cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului, pe ~77 px; cei mai din spate sunt mai sus și desenați în spatele celorlalți. Așezarea e sămânța 2 din `padure_drum.txt`, aleasă dintre șase. Tot grupul are ~760 px, cu mijlocul la 38% din lățimea ecranului, iar camera îl ține acolo;
@@ -68,8 +78,27 @@ Git Bash, din rădăcina proiectului, cu Editorul deschis:
 ```bash
 S=Surse/Fundaluri/Padure; A=Assets/Art/Fundaluri/Padure
 python Tools/fundal/tile_h.py $S/padure_1_cer.png $A/Padure_Cer.png --overlap 520 --feather 60 --flatten
-python Tools/fundal/tile_h.py $S/padure_2_departe.png $A/Padure_Departe.png --overlap 640 --feather 120 --search 0.55
-python Tools/fundal/tile_h.py $S/padure_3_mijloc.png $A/Padure_Mijloc.png --overlap 520 --feather 12 --search 0.8
+# departele și mijlocul, oglindite (15 decembrie 2026), cu axele repictate cu Nano Banana 3 (masca albă = se schimbă; promptul:
+# partea din dreapta e oglinda celei din stânga, repictează-o clar altfel, în același stil, aceeași lumină și ceață, cu golurile
+# dintre trunchiuri în același albastru plat), apoi retușurile (vezi mai sus)
+V=$S/variante; C=/tmp/padure; mkdir -p $C; R="python Tools/fundal/retus.py"
+python Tools/fundal/oglinda.py $S/padure_2_departe.png $C/d.png
+python Tools/fundal/oglinda.py $S/padure_3_mijloc.png $C/m.png
+python Tools/fundal/axa_oglinda.py pregateste $C/d.png $C/dc.png $C/dc_m.png --axa capat --rows 540 --mask-top 540
+python Tools/fundal/axa_oglinda.py pregateste $C/d.png $C/dm.png $C/dm_m.png --axa mijloc --rows 540 --mask-top 540
+python Tools/fundal/axa_oglinda.py pregateste $C/m.png $C/mc.png $C/mc_m.png --axa capat --rows 0 --mask-top 0
+python Tools/fundal/axa_oglinda.py pregateste $C/m.png $C/mm.png $C/mm_m.png --axa mijloc --rows 0 --mask-top 0
+python Tools/fundal/axa_oglinda.py lipeste $C/d.png $V/axa_nb_departe_capat_2_15dec.png $C/d2.png --axa capat --rows 540 --cheie
+python Tools/fundal/axa_oglinda.py lipeste $C/d2.png $V/axa_nb_departe_mijloc_1_15dec.png $C/d3.png --axa mijloc --rows 540 --cheie
+$R nuanta $C/d3.png $A/Padure_Departe.png --x 2960,4040,6080,6240,0,930 --rows 540,900 --prag-din $C/d.png
+python Tools/fundal/axa_oglinda.py lipeste $C/m.png $V/axa_nb_mijloc_capat_1_15dec.png $C/m2.png --axa capat --rows 0 --cheie-plata
+python Tools/fundal/axa_oglinda.py lipeste $C/m2.png $V/axa_nb_mijloc_mijloc_1_15dec.png $C/m3.png --axa mijloc --rows 0 --cheie-plata
+$R nuanta $C/m3.png $C/m4.png --x -160,920 --rows 0,1328 --albastru --orig $C/m.png
+$R acopera $C/m4.png $C/m5.png --x -10,170 --rows 0,300 --dx 330 --stil margini
+$R acopera $C/m5.png $C/m6.png --x 2,88 --rows 110,610 --dx -200 --stil ton
+$R nuanta $C/m6.png $C/m7.png --x 2960,4040 --rows 0,1328 --albastru --turcoaz --croma 9.6,-1.1,-19.7
+$R franjuri-jos $C/m7.png $A/Padure_Mijloc.png --x 2960,4040,6080,6240,0,930 --de-la-rand 1100 --lat 5
+# apoi benzile trecerilor pădurii (Surse/Fundaluri/Trecere/README.md) și scenele: pădurea și cele patru treceri ale ei
 python Tools/fundal/tile_h.py $S/padure_4_drum.png $A/Padure_Drum.png --overlap 520 --feather 14 --search 0.8
 python Tools/fundal/tile_h.py $S/padure_5_prim_plan.png $A/Padure_PrimPlan.png --overlap 300 --feather 12 --search 0.75
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Padure/padure_drum.txt"]'

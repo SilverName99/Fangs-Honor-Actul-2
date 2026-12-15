@@ -22,7 +22,10 @@ else. Both sides are the same picture, so the repaint only has to continue it, n
      repainted part from the sky colour instead (for a layer whose top is not level, rolling hills or a forest outline,
      where the repaint may take a tree away or change the outline): the sky the repaint kept is measured in its top rows,
      and whatever differs from it is opaque. --contrast N also brings the repaint's contrast to the left side's at the
-     mask's edge, fading out over N px (a repaint clearer than the hazy picture beside it). Put the strip's top row above everything that stands out (--rows) and the
+     mask's edge, fading out over N px (a repaint clearer than the hazy picture beside it). --cheie-plata keys the
+     same way, but measures the sky in the gaps that kept the strip's flat blue, wherever they are, and fades the opacity
+     over a wider range of colours: a layer with no sky along its top (tall trunks whose crowns leave the image), where
+     light rays and haze between the trunks are see-through. Put the strip's top row above everything that stands out (--rows) and the
      mask from that row too (--mask-top), so the repaint may also paint sky where a tree stood.
   --deplasare D (in both steps) moves the strip D px to the right of the axis (the mask still starts 150 px left of
   the axis), for something on the right side too wide for 900 px, e.g. a big oak.
@@ -132,12 +135,17 @@ def lipeste(a):
         c = above_cols(R, a.sterge_deasupra, a.deplasare)
         if c:
             alpha[:a.sterge_deasupra - r0, c[0]:c[1]] = 0
-    if a.cheie:
+    if a.cheie or a.cheie_plata:
         top = g0[:12, ml:]                                                   # the sky the repaint kept, at its top
+        ramp = 20
+        if a.cheie_plata:                                                    # or in the gaps, wherever they are
+            right = g0[:, ml:].reshape(-1, 3)
+            top = right[np.sqrt(((right - SKY) ** 2).sum(1)) < 30][:, None, :]
+            ramp = 45
         sky = np.median(top.reshape(-1, 3), axis=0)
         spread = float(np.percentile(np.sqrt(((top - sky) ** 2).sum(2)), 95))
         d = np.minimum(np.sqrt(((g0 - sky) ** 2).sum(2)), np.sqrt(((g0 - SKY) ** 2).sum(2)))
-        key = np.clip((d - (spread + 6)) / 20, 0, 1) * 255
+        key = np.clip((d - (spread + 6)) / ramp, 0, 1) * 255
         alpha = alpha * (1 - wx[..., 0]) + key * wx[..., 0]
         mix = mix - (sky - SKY) * (1 - key[..., None] / 255.0) * wx          # the repaint's own sky tint out of the edges
         print(f"sky in the repaint {tuple(int(v) for v in sky)}, spread {spread:.1f}")
@@ -172,6 +180,7 @@ p2.add_argument("out")
 p2.add_argument("--ceata-pana", type=int, default=0)
 p2.add_argument("--acopera", default="")
 p2.add_argument("--cheie", action="store_true")
+p2.add_argument("--cheie-plata", action="store_true")
 p2.add_argument("--contrast", type=int, default=0)
 for p in (p1, p2):
     p.add_argument("--axa", choices=["capat", "mijloc"], required=True)

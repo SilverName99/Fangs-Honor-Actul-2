@@ -132,6 +132,17 @@ Exemple: `Surse/Fundaluri/Trecere/README.md`.
 - `lipeste` o pune înapoi: îi potrivește lumina spre ambele margini, o leagă în dreapta pe drumul unde diferă cel mai puțin (fără amestec lat, deci fără pete) și scoate culoarea cerului. `--ceata-pana Y` păstrează marginea de ceață dreaptă la un strat îndepărtat; `--acopera` acoperă cu iarba de alături o rămășiță pe care repictarea a lăsat-o (de exemplu un trunchi).
 - La un strat cu marginea de sus neregulată (dealuri, pădure), `--cheie` reface transparența cerului după culoarea lui, nu după un rând fix, ca repictarea să poată scoate un copac și să lase cer în locul lui. `--deplasare D` mută fâșia spre dreapta, pentru ceva mai lat decât fâșia (un stejar mare); `--contrast N` aduce și contrastul repictării la al vecinului din stânga. Folosit la podiș.
 - Merge bine la straturile cu iarbă, tufișuri și copaci răzleți. La un departe cu dealuri oblice în ceață n-a mers (podișul): FLUX picta mai clar decât ceața din jur și lăsa o pată la marginea măștii, așa că acolo departele a rămas oglindit fără repictări.
+- **Din 15 decembrie 2026, repictările se fac cu Nano Banana 3** (0,75 credite pe imagine; masca albă = se schimbă): lasă neatins ce e în afara măștii și ține lumina, ceața și pensulația, deci merge și la departele în ceață.
+- `--cheie-plata` e pentru un strat fără cer de-a lungul marginii de sus (trunchiuri înalte, cu coroanele ieșind din imagine, la pădure): cerul se măsoară în golurile dintre trunchiuri, iar opacitatea trece mai lin, ca razele de lumină și ceața dintre trunchiuri să rămână străvezii. `--cheie` ar fi luat drept cer chiar coroanele din rândurile de sus.
+
+`retus.py <comandă> in.png out.png ...` are retușurile mici de după repictarea axelor, fiecare pentru un cusur văzut de autor în joc (15 decembrie 2026; detaliile în docstring):
+- `jos-cald`: o ceață cenușie de la baza unui departe, adusă la culoarea caldă a acelorași rânduri (câmpia);
+- `margine-calda`: o linie cenușie-albăstruie pe marginea de sus a unui strat (un orizont cețos repictat), adusă la culoarea pe care marginea o are în rest (câmpia);
+- `margine-moale`: o margine de sus decupată (pâlcuri de ceață cu contur tare) înmuiată, ca să se citească drept ceață (lanurile);
+- `margine-cer`: franjurile de cer pe care le lasă cheia de culoare pe o margine (podișul);
+- `nuanta`: o tentă albastră pe care a dat-o repictarea (un trunchi, o coroană), adusă la griul cald al stratului (pădurea);
+- `acopera`: un loc acoperit cu aceleași rânduri copiate de alături, cu margini moi: `umbra` (un gard viu tăiat de îmbinare), `margini`, `ton` (copia adusă întâi la lumina, culoarea și opacitatea din jur);
+- `franjuri-jos`: o franjură deschisă pe marginea de jos a unui strat (pădurea).
 
 `mai_putina_ceata.py in.png out.png --culoare R,G,B --tarie D --pana y0,y1 [--alfa-taie a] [--culori c] [--contrast k] [--umbra u]` ia înapoi o mare parte din ceața de deasupra unui strat îndepărtat, fără să-l refacă. Lucrează la fel pe toată lățimea, deci și pe axele repictate:
 - lumina se depărtează de culoarea ceții, cu D deasupra rândului y0 și tot mai puțin până la y1 (doar lumina, ca o ceață mai rece să nu se albăstrească);
