@@ -29,11 +29,11 @@ Seedream 5.5 (Higgsfield), 21:9, 2k, câte două variante. Câmpia, lanurile, mo
 - **Fiecare strat e imaginea generată întreagă, urmată de aceeași imagine întoarsă în oglindă** (`Tools/fundal/oglinda.py`). Îmbinările se continuă pixel cu pixel, nu se taie nimic (ambii copaci singuratici rămân), iar un strat are 6240 px, adică vreo două ecrane până se repetă. Înainte, `tile_h.py` tăia capetele și le suprapunea, deci rămânea o bucată de 1840 px (mai puțin de un ecran), cu un singur copac care revenea des, iar pe unde capetele nu se potriveau se vedea o dungă sau o pată.
 - **Cele patru axe ale oglinzii** (la capătul și la mijlocul fiecărui strat) se vedeau: copaci și pâlcuri față în față, un arc simetric al șirului de copaci. La fiecare, partea din dreapta e repictată cu FLUX 3.1 după o mască (`Tools/fundal/axa_oglinda.py`, 8 credite în total), ca să fie altfel decât cea din stânga: la mijloc a dispărut copacul din dreapta, cu alte tufișuri și scaieți; la departe, pâlcurile întunecate și arcul s-au rupt în grupuri mici de copaci în ceață. La axa din mijloc a mijlocului, FLUX lăsase trunchiul copacului: l-am acoperit cu iarba de alături, de pe aceleași rânduri. La axa din mijloc a departelui, repictarea ieșise mai luminoasă la orizont: e adusă puțin spre lumina vecinilor (cerut de autor). La axa de la capăt a mijlocului, iarba închisă din stânga trecea brusc în repictarea mai deschisă: lumina trece acum treptat, pe vreo 1000 px, iar iarba de sus are o ceață ușoară care se stinge spre dreapta (cerut de autor). Repictările sunt în `variante/axa_*.png`.
 - **Departele** are deasupra o bandă de ceață, la fel pe toată lățimea (`Tools/fundal/ceata_orizont.py`): o umbră a dealurilor se termina ca un vârf de stâncă (văzut de autor), iar ceața o acoperă, apoi se pierde lin în cer. Acum are și pâlcul de copaci din stânga sursei, pe care îl lăsam afară când capetele se amestecau.
-  - **Mult mai puțină ceață** (cerut de autor, 15 decembrie 2026, pe senin). Peste șirul de copaci se vedea o bandă cenușie-albicioasă. `Tools/fundal/mai_putina_ceata.py` o ia înapoi din stratul gata făcut, la fel pe toată lățimea, deci și pe axele repictate:
-    - lumina se întoarce dinspre culoarea ceții (159, 139, 121), cu 0,6 deasupra rândului 1050 și tot mai puțin până la rândul 1200;
-    - pe aceleași rânduri, culorile sunt mai pline, cu mai mult contrast și o lumină puțin mai joasă, așa că ceața pictată în imagine devine câmp auriu, iar copacii ies clar;
-    - trecerea în cer e mai scurtă: opacitatea sub 0,45 dispare.
-  - Stratul de dinainte e păstrat în `variante/departe_cu_ceata_14dec.png`, ca să ne putem întoarce. Lanurile au același departe, deci și acolo e mai puțină ceață.
+  - **Refăcut pe 15 decembrie 2026** (cerut de autor). Banda de ceață era prea groasă: peste șirul de copaci se vedea o bandă cenușie-albicioasă. Am încercat întâi s-o scot din stratul gata făcut (`Tools/fundal/mai_putina_ceata.py`). Cu trecerea în cer scurtată, stratul părea tăiat; cu trecerea întreagă, rămânea un fum peste copaci și „tot nu prea” îi plăcea autorului. Autorul a văzut apoi desenul gol, fără niciun efect, și a hotărât: trebuie un efect ca pământul să se piardă în cer, iar axele repictate, cu un efect peste ele. Acum:
+    - **Banda de ceață e ușoară și în culoarea cerului** de la orizont (170, 158, 152, cum se vede în joc), nu în bejul pământului. Vălul peste copaci e 0,4 în loc de 0,85, iar trecerea în cer rămâne lungă (`ceata_orizont.py --color --front 990,85,0.4`).
+    - **Cele două axe sunt repictate din nou** cu FLUX 3.1, pe stratul cu ceața ușoară (4 credite: `variante/axa_departe_15dec.png`, `axa_departe_mijloc_15dec.png`). Repictările vechi aveau înăuntru ceața grea și ar fi ieșit ca pete. La capăt, pâlcul mare din dreapta, față în față cu cel din stânga, a devenit câmp deschis cu grupuri mici de copaci; la mijloc, arcul simetric s-a rupt în pâlcuri neregulate.
+    - **Peste fiecare îmbinare stă o ceață ușoară, locală**, în aceeași culoare (`Tools/fundal/ceata_locala.py`): lângă fiecare axă și la marginea din dreapta a fiecărei repictări, 0,22 în mijloc, stinsă în lături și pe verticală.
+  - Variantele de dinainte sunt păstrate: `variante/departe_cu_ceata_14dec.png` (ceața groasă) și `departe_mai_putina_ceata_15dec.png` (ceața scoasă după). Lanurile au același departe.
 - **Mijlocul** își estompează lin ceața slabă de deasupra orizontului (opacitatea 110–230), fără muchie tare.
 - Lumina mare și culorile benzii orizontului sunt egalizate (`egalizeaza.py --wrap`, cu `--color` la urmă); stratul oglindit se repetă, deci `--wrap` măsoară corect și peste îmbinare.
 - Benzile trecerilor spre câmpie (din pădure, din podiș, spre lanuri și înapoi) s-au refăcut cu noul mijloc, ca să se lege de el.
@@ -49,10 +49,10 @@ Scenele:
 
 ```bash
 S=Surse/Fundaluri/Campie; A=Assets/Art/Fundaluri/Campie; V=$S/variante; C=/tmp/campie; mkdir -p $C
-# departele: oglindit, egalizat, banda de ceață, egalizat pe culori
+# departele: oglindit, egalizat, banda de ceață ușoară în culoarea cerului (15 decembrie 2026), egalizat pe culori
 python Tools/fundal/oglinda.py $S/campie_2_departe.png $C/cd.png
 python Tools/fundal/egalizeaza.py $C/cd.png $C/cd2.png --sigma 80 --strength 0.8 --rows 940,1328 --wrap
-python Tools/fundal/ceata_orizont.py $C/cd2.png $C/cd3.png
+python Tools/fundal/ceata_orizont.py $C/cd2.png $C/cd3.png --color 170,158,152 --front 990,85,0.4
 python Tools/fundal/egalizeaza.py $C/cd3.png $C/cd4.png --sigma 45 --strength 1 --rows 900,1200 --wrap --color
 # mijlocul: oglindit, egalizat, ceața slabă de sus estompată, egalizat pe culori
 python Tools/fundal/oglinda.py $S/campie_3_mijloc.png $C/cm.png
@@ -63,21 +63,19 @@ python Tools/fundal/egalizeaza.py $C/cm3.png $C/cm4.png --sigma 45 --strength 1 
 # altfel, nu în oglindă; la mijloc fără copac, la departe fără pâlc mare și fără arc), apoi lipirea lor
 python Tools/fundal/axa_oglinda.py pregateste $C/cd4.png $C/dc.png $C/dc_m.png --axa capat --rows 728 --mask-top 960
 python Tools/fundal/axa_oglinda.py pregateste $C/cm4.png $C/mc.png $C/mc_m.png --axa capat --rows 700 --mask-top 806 --sterge-deasupra 812
-python Tools/fundal/axa_oglinda.py lipeste $C/cd4.png $V/axa_departe.png $C/cd5.png --axa capat --rows 728 --ceata-pana 1070
+python Tools/fundal/axa_oglinda.py lipeste $C/cd4.png $V/axa_departe_15dec.png $C/cd5.png --axa capat --rows 728 --ceata-pana 1070
 python Tools/fundal/axa_oglinda.py lipeste $C/cm4.png $V/axa_mijloc.png $C/cm5.png --axa capat --rows 700 --sterge-deasupra 812
 python Tools/fundal/axa_oglinda.py pregateste $C/cd5.png $C/dm.png $C/dm_m.png --axa mijloc --rows 728 --mask-top 960
 python Tools/fundal/axa_oglinda.py pregateste $C/cm5.png $C/mm.png $C/mm_m.png --axa mijloc --rows 700 --mask-top 806 --sterge-deasupra 812
-python Tools/fundal/axa_oglinda.py lipeste $C/cd5.png $V/axa_departe_mijloc.png $A/Campie_Departe.png --axa mijloc --rows 728 --ceata-pana 1070
-# apoi repictarea axei din mijloc a departelui, mai luminoasă la orizont (văzut de autor: „un patch care merită puțin blenduit”),
-# e adusă 60% spre lumina vecinilor: coloanele 2950–4060, rândurile 985–1260; lumina mare (blur 90x12) trece liniar
-# de la cea din coloana 2900 la cea din coloana 4100, iar diferența se adaugă cu 0,6, mai slab spre margini
+python Tools/fundal/axa_oglinda.py lipeste $C/cd5.png $V/axa_departe_mijloc_15dec.png $C/cd6.png --axa mijloc --rows 728 --ceata-pana 1070
+# peste îmbinările departelui, o ceață ușoară, locală, în culoarea cerului: lângă fiecare axă și la marginea din dreapta
+# a fiecărei repictări
+python Tools/fundal/ceata_locala.py $C/cd6.png $A/Campie_Departe.png --x 6150,820,3030,3900 --latime 170 --rows 990,1040,1090,1140 --culoare 170,158,152 --tarie 0.22
 python Tools/fundal/axa_oglinda.py lipeste $C/cm5.png $V/axa_mijloc_mijloc.png $A/Campie_Mijloc.png --axa mijloc --rows 700 --sterge-deasupra 812 --acopera 3640,3890,806,868,-270
 # apoi, la axa de la capăt a mijlocului (văzut de autor: iarba închisă din stânga trecea brusc în repictarea deschisă),
 # lumina mare trece treptat: între 650 px la stânga și 850 px la dreapta axei, de la rândul 830 în jos, se adaugă diferența
 # dintre lumina pe ~400 px (blur 420x15) și cea pe ~110 px (blur 110x15), deci tufișurile își păstrează umbrele; și în iarba
 # de sus (rândurile 812–1010) o ceață ușoară (blur 2,5 amestecat 30% cu ceața din stânga axei) se stinge spre dreapta pe 300 px
-# apoi, mult mai puțină ceață pe departe (cerut de autor, 15 decembrie 2026), pornind de la stratul de până atunci:
-python Tools/fundal/mai_putina_ceata.py $V/departe_cu_ceata_14dec.png $A/Campie_Departe.png --culoare 159,139,121 --tarie 0.6 --pana 1050,1200 --alfa-taie 0.45 --culori 0.6 --contrast 0.4 --umbra 0.12
 # apoi benzile trecerilor (Surse/Fundaluri/Trecere/README.md) și scenele: câmpia, lanurile (au același departe) și trecerile
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Campie/campie_drum.txt"]'
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Campie/campie_lupta.txt"]'

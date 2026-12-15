@@ -136,11 +136,14 @@ Exemple: `Surse/Fundaluri/Trecere/README.md`.
 `mai_putina_ceata.py in.png out.png --culoare R,G,B --tarie D --pana y0,y1 [--alfa-taie a] [--culori c] [--contrast k] [--umbra u]` ia înapoi o mare parte din ceața de deasupra unui strat îndepărtat, fără să-l refacă. Lucrează la fel pe toată lățimea, deci și pe axele repictate:
 - lumina se depărtează de culoarea ceții, cu D deasupra rândului y0 și tot mai puțin până la y1 (doar lumina, ca o ceață mai rece să nu se albăstrească);
 - pe aceleași rânduri, culori mai pline, mai mult contrast și o lumină puțin mai joasă, așa că ceața pictată în imagine devine pământ;
-- opacitatea sub a dispare, deci trecerea în cer e mai scurtă.
+- cu `--cer R,G,B` (culoarea cerului la orizont, cum o arată jocul), partea aproape străvezie de sus ia culoarea cerului, cu atât mai mult cu cât e mai străvezie, deci se topește în cer în loc să rămână o bandă;
+- `--alfa-taie a` scurtează trecerea în cer, dar de obicei e mai bine să nu se folosească: scurtată, marginea de sus a pământului se vede ca o linie dreaptă care retează vârfurile copacilor.
+
+`ceata_locala.py in.png out.png --x x1,x2,... --latime px --rows y0,y1,y2,y3 --culoare R,G,B --tarie t` pune o ceață ușoară, locală, peste câteva locuri ale unui strat, de exemplu peste îmbinările unei axe repictate. Ceața e cea mai tare pe coloana din mijloc și se stinge în lături (gaussian) și pe verticală, între rândurile date. Stratul se repetă, deci un loc de la un capăt ajunge și peste celălalt.
 
 `moara_departe.py Moara.png Moara_Departe.png` face moara de departe a lanurilor: mai mică, puțin estompată, puțin în ceață, cu movila de sub ea trasă spre culoarea miriștii și estompată într-o elipsă în jurul bazei turnului, ca să nu se vadă un petic de iarbă pe câmp.
 
-`ceata_orizont.py in.png out.png` pune o bandă de ceață peste vârful unui strat îndepărtat, la fel pe toată lățimea: golurile dintre dealuri se umplu cu ceață, pământul de sub vârf devine tot mai cețos spre el, iar vârful se pierde în cer. Ascunde siluetele tăiate ale dealurilor (de exemplu o umbră care se termină ca un vârf de stâncă). Rândurile se aleg cu `--color-rows`, `--fill`, `--front` și `--fade`.
+`ceata_orizont.py in.png out.png` pune o bandă de ceață peste vârful unui strat îndepărtat, la fel pe toată lățimea: golurile dintre dealuri se umplu cu ceață, pământul de sub vârf devine tot mai cețos spre el, iar vârful se pierde în cer. Ascunde siluetele tăiate ale dealurilor (de exemplu o umbră care se termină ca un vârf de stâncă). Rândurile se aleg cu `--color-rows`, `--fill`, `--front` și `--fade`. Cu `--color R,G,B` ceața are culoarea dată, de exemplu a cerului de la orizont, și nu media rândurilor; așa, pământul se pierde în cer fără bandă albicioasă.
 
 `egalizeaza.py in.png out.png [--sigma 90] [--strength 0.7] [--rows y0,y1] [--wrap] [--color]` netezește lumina și umbra mare dintr-un strat, păstrându-i textura.
 - Rezolvă umbrele pictate pe care nu le aruncă nimic și care revin la fiecare repetare, sau o pată de soare cu marginea dreaptă.
