@@ -1,0 +1,36 @@
+# Finn merge (desenul de mers, în hainele din Actul 2). Desenul e poza de contact: piciorul din față pune călcâiul,
+# cel din spate împinge. Construit cu:
+#   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.WalkContact --args '["Surse/Finn/finn_mers_walk.txt"]'
+psb=Assets/Art/Personaje/Finn/Finn_Mers.psb
+rig=_teste/finn_mers/finn_mers.rig.txt
+clip=Assets/Art/Personaje/Finn/Finn_Mers.anim
+ppu=246
+facing=right
+# pasul e cel din desen (de la glezna din față la cea din spate, măsurat din același șold), iar bucla e cât să meargă
+# cu grupul (2,254 unități/s) fără să-i alunece talpa
+seconds=1.721
+keys=48
+root=bazin
+
+# tălpile: călcâi, talpă, vârf (punctele cu nume din finn_mers.rig.json); întâi piciorul din față, apoi cel din spate
+leg=coapsa_fata,gamba_fata,laba_fata,@calcai_fata @talpa_fata @varf_fata
+leg=coapsa_spate,gamba_spate,laba_spate,@calcai_spate @talpa_spate @varf_spate
+lift=45
+rise=14
+
+# brațele își schimbă locurile la fiecare pas (cel apropiat, desenat deasupra, e în spate; cel îndepărtat, în față)
+swing=brat_sus_fata,brat_sus_spate
+swing=antebrat_fata,antebrat_spate,0
+swing=mana_fata,mana_spate,0.02
+
+# tunica: fiecare pulpană atârnă de curea pe osul ei și se leagănă cu coapsa de sub ea, mai puțin și puțin mai târziu
+follow=pulpana_spate,coapsa_spate,0.25,0.08
+follow=pulpana_fata,coapsa_fata,0.2,0.08
+wobble2=pulpana_spate,1.0,0.2
+wobble2=pulpana_fata,0.8,0.25
+
+# trunchiul și capul, la fiecare pas
+wobble2=trunchi,0.8,0.1
+wobble2=cap,-0.8,0.15
+
+speed_out=_teste/finn_mers/viteza.txt

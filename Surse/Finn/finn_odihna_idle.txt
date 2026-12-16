@@ -1,0 +1,32 @@
+# Finn stă pe loc, fără luptă (Odihna), în hainele din Actul 2: brațele lăsate, greutatea pe un picior. Corpul coboară
+# și urcă puțin din genunchi, tălpile rămân pe loc, pieptul respiră, capul se mișcă puțin; brațele și tunica de sub
+# curea se clatină încet, puțin după corp. Privește spre dreapta.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Finn/finn_odihna_idle.txt"]'
+psb=Assets/Art/Personaje/Finn/Finn_Odihna.psb
+clip=Assets/Art/Personaje/Finn/Finn_Odihna.anim
+seconds=2.4
+keys=36
+facing=right
+ppu=246
+
+# corpul: coboară 4 px și își mută puțin greutatea
+root=bazin
+bob=4,1.5
+breathe=trunchi,0.010,0.006,0.5
+plant=coapsa_spate,gamba_spate,laba_spate
+plant=coapsa_fata,gamba_fata,laba_fata
+
+# trunchiul și capul
+wobble=trunchi,-0.5,0.15
+wobble=cap,0.7,0.25
+
+# brațele urmează, din umăr până în mână, fiecare încheietură puțin după cea de deasupra
+wobble=brat_sus_aproape,1.2,0.10
+wobble=antebrat_aproape,0.9,0.18
+wobble=mana_aproape,1.2,0.25
+wobble=brat_sus_departe,-1.0,0.12
+wobble=antebrat_departe,-0.8,0.20
+wobble=mana_departe,-1.0,0.27
+
+# tunica de sub curea
+wobble=pulpana,0.5,0.25

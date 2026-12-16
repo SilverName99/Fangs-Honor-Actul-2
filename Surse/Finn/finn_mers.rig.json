@@ -1,0 +1,1167 @@
+{
+ "image": "finn_mers.png",
+ "alpha_clean": [
+  12,
+  249
+ ],
+ "haze_clean": [
+  60,
+  185
+ ],
+ "bones": {
+  "bazin": {
+   "parent": null,
+   "head": [
+    439,
+    806
+   ],
+   "tail": [
+    442,
+    664
+   ]
+  },
+  "trunchi": {
+   "parent": "bazin",
+   "head": [
+    442,
+    664
+   ],
+   "tail": [
+    437,
+    465
+   ]
+  },
+  "piept": {
+   "parent": "trunchi",
+   "head": [
+    437,
+    465
+   ],
+   "tail": [
+    430,
+    275
+   ]
+  },
+  "cap": {
+   "parent": "piept",
+   "head": [
+    430,
+    275
+   ],
+   "tail": [
+    458,
+    41
+   ]
+  },
+  "brat_sus_fata": {
+   "parent": "piept",
+   "head": [
+    265,
+    340
+   ],
+   "tail": [
+    151,
+    554
+   ]
+  },
+  "antebrat_fata": {
+   "parent": "brat_sus_fata",
+   "head": [
+    151,
+    554
+   ],
+   "tail": [
+    67,
+    787
+   ]
+  },
+  "mana_fata": {
+   "parent": "antebrat_fata",
+   "head": [
+    67,
+    787
+   ],
+   "tail": [
+    53,
+    950
+   ]
+  },
+  "brat_sus_spate": {
+   "parent": "piept",
+   "head": [
+    537,
+    348
+   ],
+   "tail": [
+    583,
+    585
+   ]
+  },
+  "antebrat_spate": {
+   "parent": "brat_sus_spate",
+   "head": [
+    583,
+    585
+   ],
+   "tail": [
+    728,
+    730
+   ]
+  },
+  "mana_spate": {
+   "parent": "antebrat_spate",
+   "head": [
+    728,
+    730
+   ],
+   "tail": [
+    797,
+    830
+   ]
+  },
+  "pulpana_spate": {
+   "parent": "bazin",
+   "head": [
+    312,
+    813
+   ],
+   "tail": [
+    191,
+    991
+   ]
+  },
+  "pulpana_fata": {
+   "parent": "bazin",
+   "head": [
+    485,
+    808
+   ],
+   "tail": [
+    539,
+    951
+   ]
+  },
+  "coapsa_fata": {
+   "parent": "bazin",
+   "head": [
+    422,
+    806
+   ],
+   "tail": [
+    510,
+    1124
+   ]
+  },
+  "gamba_fata": {
+   "parent": "coapsa_fata",
+   "head": [
+    510,
+    1124
+   ],
+   "tail": [
+    592,
+    1470
+   ]
+  },
+  "laba_fata": {
+   "parent": "gamba_fata",
+   "head": [
+    592,
+    1470
+   ],
+   "tail": [
+    775,
+    1459
+   ]
+  },
+  "coapsa_spate": {
+   "parent": "bazin",
+   "head": [
+    422,
+    806
+   ],
+   "tail": [
+    307,
+    1142
+   ]
+  },
+  "gamba_spate": {
+   "parent": "coapsa_spate",
+   "head": [
+    307,
+    1142
+   ],
+   "tail": [
+    115,
+    1415
+   ]
+  },
+  "laba_spate": {
+   "parent": "gamba_spate",
+   "head": [
+    115,
+    1415
+   ],
+   "tail": [
+    248,
+    1552
+   ]
+  }
+ },
+ "points": {
+  "calcai_fata": [
+   590,
+   1590
+  ],
+  "talpa_fata": [
+   689,
+   1539
+  ],
+  "varf_fata": [
+   775,
+   1459
+  ],
+  "calcai_spate": [
+   34,
+   1476
+  ],
+  "talpa_spate": [
+   113,
+   1524
+  ],
+  "varf_spate": [
+   248,
+   1552
+  ]
+ },
+ "labels": {
+  "bazin.head": "șold",
+  "trunchi.head": "brâu",
+  "piept.head": "piept",
+  "cap.head": "gât",
+  "cap.tail": "creștet",
+  "coapsa_fata.tail": "genunchi (față)",
+  "gamba_fata.tail": "gleznă (față)",
+  "laba_fata.tail": "vârf (față)",
+  "coapsa_spate.tail": "genunchi (spate)",
+  "gamba_spate.tail": "gleznă (spate)",
+  "laba_spate.tail": "vârf (spate)",
+  "brat_sus_fata.head": "umăr (brațul din față)",
+  "antebrat_fata.head": "cot",
+  "mana_fata.head": "încheietură",
+  "brat_sus_spate.head": "umăr (brațul din spate)",
+  "antebrat_spate.head": "cot",
+  "mana_spate.head": "încheietură",
+  "pulpana_spate.head": "pulpana din spate",
+  "pulpana_fata.head": "pulpana din față",
+  "calcai_fata": "călcâi",
+  "talpa_fata": "talpă",
+  "varf_fata": "vârf",
+  "calcai_spate": "călcâi",
+  "talpa_spate": "talpă",
+  "varf_spate": "vârf"
+ },
+ "pieces": [
+  {
+   "name": "cap",
+   "chain": [
+    "piept",
+    "cap"
+   ],
+   "radii": [
+    28
+   ],
+   "polygons": [
+    [
+     [
+      290,
+      0
+     ],
+     [
+      570,
+      0
+     ],
+     [
+      560,
+      200
+     ],
+     [
+      520,
+      250
+     ],
+     [
+      497,
+      252
+     ],
+     [
+      492,
+      255
+     ],
+     [
+      484,
+      256
+     ],
+     [
+      474,
+      255
+     ],
+     [
+      467,
+      252
+     ],
+     [
+      461,
+      251
+     ],
+     [
+      458,
+      253
+     ],
+     [
+      456,
+      261
+     ],
+     [
+      453,
+      271
+     ],
+     [
+      449,
+      279
+     ],
+     [
+      448,
+      290
+     ],
+     [
+      452,
+      299
+     ],
+     [
+      455,
+      307
+     ],
+     [
+      450,
+      315
+     ],
+     [
+      436,
+      316
+     ],
+     [
+      424,
+      311
+     ],
+     [
+      414,
+      308
+     ],
+     [
+      408,
+      296
+     ],
+     [
+      389,
+      277
+     ],
+     [
+      377,
+      265
+     ],
+     [
+      367,
+      255
+     ],
+     [
+      358,
+      247
+     ],
+     [
+      350,
+      239
+     ],
+     [
+      340,
+      224
+     ],
+     [
+      337,
+      219
+     ],
+     [
+      326,
+      202
+     ],
+     [
+      304,
+      190
+     ],
+     [
+      290,
+      150
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "brat_fata",
+   "chain": [
+    "piept",
+    "brat_sus_fata",
+    "antebrat_fata",
+    "mana_fata"
+   ],
+   "radii": [
+    16,
+    26,
+    16
+   ],
+   "polygons": [
+    [
+     [
+      251,
+      294
+     ],
+     [
+      285,
+      300
+     ],
+     [
+      310,
+      311
+     ],
+     [
+      326,
+      326
+     ],
+     [
+      334,
+      338
+     ],
+     [
+      339,
+      354
+     ],
+     [
+      337,
+      377
+     ],
+     [
+      334,
+      401
+     ],
+     [
+      324,
+      423
+     ],
+     [
+      317,
+      447
+     ],
+     [
+      303,
+      480
+     ],
+     [
+      282,
+      490
+     ],
+     [
+      260,
+      505
+     ],
+     [
+      248,
+      524
+     ],
+     [
+      222,
+      612
+     ],
+     [
+      152,
+      762
+     ],
+     [
+      121,
+      832
+     ],
+     [
+      102,
+      952
+     ],
+     [
+      28,
+      960
+     ],
+     [
+      0,
+      913
+     ],
+     [
+      0,
+      832
+     ],
+     [
+      0,
+      699
+     ],
+     [
+      32,
+      544
+     ],
+     [
+      108,
+      427
+     ],
+     [
+      142,
+      365
+     ],
+     [
+      173,
+      320
+     ],
+     [
+      218,
+      305
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "brat_spate",
+   "chain": [
+    "piept",
+    "brat_sus_spate",
+    "antebrat_spate",
+    "mana_spate"
+   ],
+   "radii": [
+    16,
+    26,
+    16
+   ],
+   "polygons": [
+    [
+     [
+      524,
+      322
+     ],
+     [
+      574,
+      320
+     ],
+     [
+      613,
+      401
+     ],
+     [
+      645,
+      444
+     ],
+     [
+      655,
+      555
+     ],
+     [
+      702,
+      640
+     ],
+     [
+      762,
+      718
+     ],
+     [
+      810,
+      757
+     ],
+     [
+      812,
+      790
+     ],
+     [
+      802,
+      862
+     ],
+     [
+      740,
+      862
+     ],
+     [
+      700,
+      802
+     ],
+     [
+      640,
+      722
+     ],
+     [
+      562,
+      673
+     ],
+     [
+      531,
+      623
+     ],
+     [
+      519,
+      596
+     ],
+     [
+      517,
+      570
+     ],
+     [
+      523,
+      508
+     ],
+     [
+      535,
+      460
+     ],
+     [
+      523,
+      407
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "pulpana_spate",
+   "chain": [
+    "bazin",
+    "pulpana_spate"
+   ],
+   "radii": [
+    30
+   ],
+   "planes": [
+    {
+     "at": [
+      300,
+      840
+     ],
+     "axis": [
+      0,
+      1
+     ]
+    }
+   ],
+   "polygons": [
+    [
+     [
+      168,
+      800
+     ],
+     [
+      229,
+      797
+     ],
+     [
+      330,
+      803
+     ],
+     [
+      338,
+      896
+     ],
+     [
+      319,
+      916
+     ],
+     [
+      269,
+      950
+     ],
+     [
+      196,
+      1000
+     ],
+     [
+      182,
+      1000
+     ],
+     [
+      175,
+      995
+     ],
+     [
+      157,
+      907
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "pulpana_fata",
+   "chain": [
+    "bazin",
+    "pulpana_fata"
+   ],
+   "radii": [
+    28
+   ],
+   "planes": [
+    {
+     "at": [
+      470,
+      850
+     ],
+     "axis": [
+      0,
+      1
+     ]
+    }
+   ],
+   "polygons": [
+    [
+     [
+      473,
+      865
+     ],
+     [
+      462,
+      801
+     ],
+     [
+      476,
+      797
+     ],
+     [
+      499,
+      799
+     ],
+     [
+      519,
+      809
+     ],
+     [
+      527,
+      862
+     ],
+     [
+      534,
+      889
+     ],
+     [
+      545,
+      901
+     ],
+     [
+      562,
+      962
+     ],
+     [
+      524,
+      958
+     ],
+     [
+      505,
+      945
+     ],
+     [
+      489,
+      940
+     ],
+     [
+      489,
+      891
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "picior_fata",
+   "chain": [
+    "bazin",
+    "coapsa_fata",
+    "gamba_fata",
+    "laba_fata"
+   ],
+   "radii": [
+    45,
+    36,
+    24
+   ],
+   "polygons": [
+    [
+     [
+      393,
+      869
+     ],
+     [
+      422,
+      854
+     ],
+     [
+      451,
+      844
+     ],
+     [
+      463,
+      861
+     ],
+     [
+      467,
+      871
+     ],
+     [
+      472,
+      900
+     ],
+     [
+      489,
+      940
+     ],
+     [
+      542,
+      1050
+     ],
+     [
+      575,
+      1178
+     ],
+     [
+      622,
+      1300
+     ],
+     [
+      661,
+      1399
+     ],
+     [
+      792,
+      1440
+     ],
+     [
+      792,
+      1502
+     ],
+     [
+      642,
+      1600
+     ],
+     [
+      560,
+      1600
+     ],
+     [
+      523,
+      1499
+     ],
+     [
+      470,
+      1376
+     ],
+     [
+      398,
+      1260
+     ],
+     [
+      374,
+      1114
+     ],
+     [
+      316,
+      1004
+     ],
+     [
+      286,
+      938
+     ],
+     [
+      319,
+      916
+     ],
+     [
+      338,
+      896
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "picior_spate",
+   "chain": [
+    "bazin",
+    "coapsa_spate",
+    "gamba_spate",
+    "laba_spate"
+   ],
+   "radii": [
+    45,
+    36,
+    24
+   ],
+   "polygons": [
+    [
+     [
+      286,
+      938
+     ],
+     [
+      292,
+      950
+     ],
+     [
+      314,
+      1000
+     ],
+     [
+      374,
+      1114
+     ],
+     [
+      355,
+      1166
+     ],
+     [
+      291,
+      1275
+     ],
+     [
+      249,
+      1398
+     ],
+     [
+      262,
+      1562
+     ],
+     [
+      30,
+      1572
+     ],
+     [
+      12,
+      1427
+     ],
+     [
+      36,
+      1288
+     ],
+     [
+      22,
+      1235
+     ],
+     [
+      82,
+      1175
+     ],
+     [
+      218,
+      1045
+     ],
+     [
+      257,
+      958
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "trunchi",
+   "chain": [
+    "bazin",
+    "trunchi",
+    "piept"
+   ],
+   "radii": [
+    50,
+    60
+   ],
+   "rest": true
+  }
+ ],
+ "fills": [
+  {
+   "grow": "trunchi",
+   "under": "cap",
+   "center": [
+    420,
+    300
+   ],
+   "radius": 55
+  },
+  {
+   "grow": "trunchi",
+   "under": [
+    "brat_fata"
+   ],
+   "polygon": [
+    [
+     300,
+     285
+    ],
+    [
+     240,
+     298
+    ],
+    [
+     214,
+     330
+    ],
+    [
+     220,
+     385
+    ],
+    [
+     232,
+     450
+    ],
+    [
+     238,
+     530
+    ],
+    [
+     236,
+     600
+    ],
+    [
+     222,
+     640
+    ],
+    [
+     186,
+     660
+    ],
+    [
+     186,
+     900
+    ],
+    [
+     400,
+     900
+    ],
+    [
+     400,
+     285
+    ]
+   ]
+  },
+  {
+   "grow": "brat_spate",
+   "under": [
+    "trunchi"
+   ],
+   "polygon": [
+    [
+     470,
+     320
+    ],
+    [
+     620,
+     320
+    ],
+    [
+     620,
+     600
+    ],
+    [
+     470,
+     600
+    ]
+   ]
+  },
+  {
+   "grow": "picior_spate",
+   "under": [
+    "picior_fata",
+    "pulpana_spate",
+    "pulpana_fata",
+    "trunchi"
+   ],
+   "polygon": [
+    [
+     300,
+     850
+    ],
+    [
+     418,
+     842
+    ],
+    [
+     395,
+     950
+    ],
+    [
+     375,
+     1050
+    ],
+    [
+     365,
+     1110
+    ],
+    [
+     314,
+     1000
+    ],
+    [
+     292,
+     950
+    ],
+    [
+     290,
+     900
+    ]
+   ],
+   "copy_from": {
+    "piece": "picior_fata",
+    "from": "coapsa_fata",
+    "to": "coapsa_spate",
+    "shade": 0.92,
+    "feather": 12
+   }
+  },
+  {
+   "grow": "picior_fata",
+   "under": [
+    "pulpana_fata",
+    "pulpana_spate"
+   ],
+   "polygon": [
+    [
+     380,
+     835
+    ],
+    [
+     445,
+     812
+    ],
+    [
+     458,
+     860
+    ],
+    [
+     472,
+     900
+    ],
+    [
+     489,
+     940
+    ],
+    [
+     495,
+     965
+    ],
+    [
+     380,
+     965
+    ]
+   ]
+  }
+ ],
+ "draw_order": [
+  "brat_spate",
+  "picior_spate",
+  "trunchi",
+  "picior_fata",
+  "pulpana_spate",
+  "pulpana_fata",
+  "cap",
+  "brat_fata"
+ ],
+ "mesh_cell": 16,
+ "underlap": 3
+}

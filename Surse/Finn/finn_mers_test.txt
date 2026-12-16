@@ -1,0 +1,20 @@
+# Proba mersului lui Finn: pe drumul prin pădure, cu grupul (Vale, Elian, Finn), la 1920×1080.
+# Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Finn/finn_mers_test.txt"]'
+scene=Assets/Scenes/Test_FinnMers.unity
+camera_size=12.6
+camera_y=8.2
+layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50|Fundal
+layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40|Fundal
+layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30|Fundal
+layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum.png|60|-4.47|0|-20
+layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
+# grupul: Vale, Elian, Finn (prefaburile se iau pe rând), cu viteza lui Vale; merg 300 s, Space îi oprește sau îi pornește
+group=Assets/Art/Personaje/Vale/Vale.prefab,Assets/Art/Personaje/Elian/Elian_Drum.prefab,Assets/Art/Personaje/Finn/Finn_Drum.prefab|3|2.9|1.8|2.254|300|0.45|2
+moments=Surse/Fundaluri/Padure/padure_momente.txt
+stars=1
+weather=Surse/Fundaluri/Padure/padure_vreme.txt
+clock=Assets/Art/Interfata/Tema.asset
+# torța: doar în mâna lui Vale
+torches=1
+torch_hand=Mers|mana_fata|0.12,0
+torch_hand=Odihna|brat_fata_mana|0.1,0

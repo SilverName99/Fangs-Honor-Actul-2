@@ -44,6 +44,68 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Fin
 
 **Contururile și oasele** le-a trasat Claude; se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Finn/finn_lupta.rig.json _teste/finn/editor_contururi.html`.
 
+## Actul 2: hainele noi, mersul și statul pe loc
+
+Cerut de autor (15 decembrie 2026): Finn arată altfel decât în Actul 1, cu haine noi: tunică de piele ruginie, peticită, cu gluga lăsată pe umeri, o curea peste piept cu trei cuțite de aruncat, centura cu o pungă și o teacă cu trei cuțite, apărători de antebraț legate în cruce, pantaloni peticiți și cizme legate. Autorul l-a pus în A-pose, din față și din spate, în `Fangs&Honor Visual Novel/Actul 2/Personaje/Finn/`; copiile de aici: `finn_apose_fata.png`, `finn_apose_spate.png`.
+
+**Desenele**, generate cu Seedream 5.5 (2K, fundal transparent, 2:3, 1,5 credite fiecare, 6 în total), din cele două A-pose, plus o referință de poză:
+- mersul (poza de contact, din lateral, spre dreapta, cu brațele legănate; poza din `Surse/Vale/vale_mers.png`): `finn_mers_gen_1.png` (ales, cu fața refăcută mai jos, 812×1600 în `finn_mers.png`) și `finn_mers_gen_2.png`;
+- statul pe loc (din trei sferturi, spre dreapta; încadrarea din `Surse/Vale/vale_odihna.png`): `finn_odihna_gen_1.png`, cu brațele lăsate și greutatea pe un picior (ales, cu fața refăcută mai jos, 575×1600 în `finn_odihna.png`: cu o mână liberă poate ține și o torță pe drum) și `finn_odihna_gen_2.png`, cu brațele încrucișate.
+
+**Fața din Actul 1** (cerut de autor: fața din desenele noi nu era a lui Finn): capul (fața, părul mai lung și ciufulit, barba nerasă, zgârietura de pe obraz) e pus din nou pe cele două desene alese, cu Nano Banana 3 (2K, cu mască doar pe cap; 0,75 credite imaginea, 3 în total, câte două variante). Referințele, copiate din Actul 1 la cererea autorului: `finn_portret_act1.png` (`Actul 1/Personaje/Finn/Hot normal.png`) și `finn_apose_act1.png` (`Finn A pose fata.png`). Desenul de pornire a fost compus pe gri (128), iar rezultatele sunt pe gri: `finn_mers_cap_gri_1.png` (ales), `finn_mers_cap_gri_2.png`, `finn_odihna_cap_gri_1.png` (ales), `finn_odihna_cap_gri_2.png`. În afara măștii, desenul a rămas neschimbat (diferența medie e sub 1 nivel).
+
+Capul ales e scos de pe gri (alfa după distanța de la gri, iar culoarea e refăcută ca pe un fundal cunoscut; golurile gri dintre șuvițe rămân transparente) și pus peste `finn_<mers|odihna>_gen_1.png` cu marginea măștii estompată: `finn_<mers|odihna>_gen_cap.png`. Desenul final e tăiat cu aceeași cutie ca înainte (cea a lui `gen_1`, cu marginea de 12 px), ca oasele să rămână pe loc: părul nou nu iese deasupra vechiului contur.
+
+```bash
+python Tools/img/crop_alpha.py Surse/Finn/finn_mers_gen_1.png Surse/Finn/finn_mers.png --height 1600 --margin 12 --threshold 30
+python Tools/img/crop_alpha.py Surse/Finn/finn_odihna_gen_1.png Surse/Finn/finn_odihna.png --height 1600 --margin 12 --threshold 30
+```
+
+Comenzile de mai sus dau cutia; cu fața din Actul 1, aceeași cutie se aplică pe `finn_<mers|odihna>_gen_cap.png` (mers: 191, 23, 1435, 2475; stat pe loc: 373, 37, 1247, 2471), adusă la 1600 px înălțime.
+
+**Specificațiile:** oasele și contururile le-a trasat întâi Claude, apoi autorul le-a potrivit în editor (16 decembrie 2026).
+- `finn_mers.rig.json`: 18 oase, 8 bucăți: capul, cele două brațe (umăr, cot, încheietură; cel apropiat e în spate și e desenat deasupra), cele două pulpane ale tunicii (fiecare pe osul ei, atârnată de curea), cele două picioare și trunchiul. Punctele tălpilor (călcâi, talpă, vârf) sunt cele din editor.
+  - **Șoldurile** stau în același punct (422, 806), între cele ale autorului (piciorul din față de la x 375, cel din spate de la x 469, încrucișate). Pasul se măsoară de la șoldul fiecărui picior, deci cu șoldurile încrucișate pașii ieșeau unul scurt, unul lung, ca șchiopătat: la al doilea, picioarele ar fi stat cu 188 px mai depărtate decât în desen. Genunchii și tălpile sunt ale autorului.
+  - **Completările** urmează corpul, nu dreptunghiuri: pieptul de sub brațul apropiat merge până la linia spatelui (din dreptunghi, ieșea o dungă dreaptă în spatele umărului când brațul venea în față), iar fiecare coapsă de sub pulpane, până la marginea ei (din dreptunghi, ieșea o pată maro în fața coapsei). Partea de sus a coapsei din spate, ascunsă sub piciorul din față, e copiată din coapsa din față (`copy_from`, aceeași pânză, puțin mai închisă), ca la Vale: completată prin întinderea culorii, ieșea ca o pată închisă, netedă, când piciorul din spate venea în față.
+- `finn_odihna.rig.json`: 17 oase, 7 bucăți: capul, cele două brațe, tunica de sub curea (pe osul ei), cele două picioare și trunchiul.
+- Paginile editorului: `python Tools/rig/rig_editor.py Surse/Finn/finn_<mers|odihna>.rig.json _teste/finn_<mers|odihna>/editor_contururi.html`.
+
+**Animațiile:**
+- `finn_mers_walk.txt`: mersul, ca la Vale. Brațele își schimbă locurile la fiecare pas, pulpanele se leagănă cu coapsele de sub ele, mai puțin și puțin mai târziu, iar trunchiul și capul se clatină la fiecare pas. Pasul e cel din desen, 477 px (1,94 unități), deci, ca să meargă cu grupul (2,254 unități/s) fără să-i alunece talpa, bucla ține 1,721 s, ~1,16 pași pe secundă.
+- `finn_odihna_idle.txt`: statul pe loc (2,4 s). Corpul coboară 4 px și își mută puțin greutatea, tălpile rămân pe loc, pieptul respiră, capul se mișcă puțin, iar brațele și tunica se clatină încet, după corp.
+- `finn_drum_stari.txt`: Animator-ul de drum, cu Odihna și Mers, ca la Elian. Statul din luptă (`Finn.prefab`) e încă cel din Actul 1, în hainele vechi, așa că nu e pe drum: și în luptă, pe drum, Finn stă în Odihna (**de hotărât**: un desen de luptă în hainele din Actul 2).
+
+**Mărimea:** PPU 246 la amândouă, ca fața (de la ochi la bărbie, ~93 px pe desen) să fie cât a lui Vale în mers (0,378 unități). Iese ~6,4 unități, cât Vale.
+
+**Ce iese în Unity:** `Assets/Art/Personaje/Finn/`:
+- `Finn_Mers.psb`, `Finn_Mers.anim`, `Finn_Odihna.psb`, `Finn_Odihna.anim`;
+- `Finn_Drum.prefab`, Finn pentru drum, cu desenele `Odihna` și `Mers`, și `Finn_Drum.controller`, cu `Finn_Odihneste.anim` și `Finn_Merge.anim`. `Finn.prefab` din luptă rămâne neatins;
+- scena de probă `Assets/Scenes/Test_FinnMers.unity` (`finn_mers_test.txt`): drumul prin pădure, cu Vale, Elian și Finn. Space îi oprește sau îi pornește.
+
+**Refacerea** (Git Bash, din rădăcina proiectului, cu Editorul deschis):
+
+```bash
+for n in mers odihna; do
+  python Tools/rig/rig_cut.py Surse/Finn/finn_$n.rig.json _teste/finn_$n/bucati
+  python Tools/rig/rig_mesh.py _teste/finn_$n/bucati _teste/finn_$n/finn_$n.rig.txt
+done
+python Tools/rig/rig_psb.py _teste/finn_mers/bucati Assets/Art/Personaje/Finn/Finn_Mers.psb
+python Tools/rig/rig_psb.py _teste/finn_odihna/bucati Assets/Art/Personaje/Finn/Finn_Odihna.psb
+U="unity command script run --project-path ."
+F=Assets/Art/Personaje/Finn
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$F/Finn_Mers.psb\", 246]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args "[\"$F/Finn_Mers.psb\", \"_teste/finn_mers/finn_mers.rig.txt\"]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Configure --args "[\"$F/Finn_Odihna.psb\", 246]"
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Rig --args "[\"$F/Finn_Odihna.psb\", \"_teste/finn_odihna/finn_odihna.rig.txt\"]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.WalkContact --args '["Surse/Finn/finn_mers_walk.txt"]'
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Finn/finn_odihna_idle.txt"]'
+$U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Combined --args "[\"$F/Finn_Drum.prefab\", \"$F/Finn_Drum.controller\", [\"Odihna|$F/Finn_Odihna.psb|bazin|Odihna\", \"Mers|$F/Finn_Mers.psb|bazin|Mers\"]]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$F/Finn_Odihna.anim\", \"$F/Finn_Odihneste.anim\", \"Odihna\", []]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.ForChild --args "[\"$F/Finn_Mers.anim\", \"$F/Finn_Merge.anim\", \"Mers\", []]"
+$U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Finn/finn_drum_stari.txt"]'
+$U --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Finn/finn_mers_test.txt"]'
+```
+
 ## În luptă (provizoriu)
 
 - Fișa: `Surse/luptatori.txt` (cifre propuse de Claude și o singură abilitate, Cuțitul; **de hotărât** de autor).

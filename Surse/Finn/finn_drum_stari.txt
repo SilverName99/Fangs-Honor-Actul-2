@@ -1,0 +1,16 @@
+# Stările lui Finn pe drum (Finn_Drum.controller), ca la Vale și la Elian: Odihna (stă pe loc, fără luptă, cu brațele
+# lăsate) și Mers. Statul din luptă e încă cel din Actul 1, în hainele vechi, așa că deocamdată nu e aici: și în
+# luptă, pe drum, Finn stă în Odihna. Fiecare trecere ține 0,15 s: desenul nou apare peste cel vechi (componenta
+# Desene din Finn_Drum.prefab).
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Finn/finn_drum_stari.txt"]'
+controller=Assets/Art/Personaje/Finn/Finn_Drum.controller
+param=Viteza,float
+param=Lupta,bool
+# de unde pornesc buclele (0..1): într-un grup, fiecare cu alta, ca să nu pășească și să nu respire toți deodată
+param=Faza,float
+cycle_offset=Faza
+state=Odihna,Assets/Art/Personaje/Finn/Finn_Odihneste.anim
+state=Mers,Assets/Art/Personaje/Finn/Finn_Merge.anim
+fade=0.15
+go=Odihna>Mers: Viteza>0.1
+go=Mers>Odihna: Viteza<0.1
