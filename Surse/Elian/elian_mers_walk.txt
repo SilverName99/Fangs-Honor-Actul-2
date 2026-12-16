@@ -19,7 +19,7 @@ leg=coapsa_spate,gamba_spate,laba_spate,@calcai_spate @talpa_spate @varf_spate
 lift=40
 rise=12
 
-# mâinile stau în mâneci, deci brațele nu se leagănă: se mișcă doar cu pieptul
+# mâinile stau în mâneci, deci brațele nu se leagănă: se mișcă doar cu pieptul (mânecile, mai jos)
 # rasa: cele două jumătăți atârnă de brâu și se leagănă, mai puțin și puțin mai târziu, cu piciorul care vine spre ele:
 # cea din față cu piciorul din spate (când acesta vine în față, rasa vine cu el și îi acoperă carâmbul), cea din spate
 # cu piciorul din față (când acesta merge în spate). În poza din desen amândouă stau ca în desen. Când fiecare jumătate
@@ -27,11 +27,18 @@ rise=12
 # vedea pe deasupra cizmei (văzut de autor, 15 decembrie 2026);
 # tabardul abia se mișcă, iar sforile se clatină la fiecare pas
 follow=rasa_fata,coapsa_spate,0.12,0.08
-follow=rasa_spate,coapsa_fata,0.12,0.08
+# cea din spate, mai puțin (0,06): la 0,12 se depărta prea mult de el (văzut de autor, 15 decembrie 2026)
+follow=rasa_spate,coapsa_fata,0.06,0.08
 follow=tabard,coapsa_fata,0.06,0.12
 wobble2=tabard,0.6,0.2
 wobble2=snur,2.5,0.25
 wobble=snur,1.5,0.1
+
+# mânecile (partea care atârnă de sub antebraț) se leagănă ușor la fiecare pas, puțin după trunchi, fiecare altfel
+# (cerut de autor, 15 decembrie 2026: „puțin doar”)
+wobble2=maneca_aproape,1.6,0.3
+wobble2=maneca_departe,1.3,0.38
+wobble=maneca_aproape,0.6,0.2
 
 # trunchiul și capul, la fiecare pas
 wobble2=trunchi,0.7,0.1

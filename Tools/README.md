@@ -76,6 +76,8 @@ Scrie cu cât a crescut înălțimea (mărimea abilității, `parte`, crește la
 
 `margine_stinsa.py in.png out.png --box x0,y0,x1,y1 [--lat 6] [--putere 0.45]` stinge o lumină de pe conturul unui desen, într-un dreptunghi: marginea se întunecă, cel mai mult chiar la contur. Pentru o lumină din spate care, când partea iese la vedere (cizma din spate a lui Elian, când vine în față), se vede ca o dungă deschisă.
 
+`recoloreaza_umbra.py in.png out.png --box x0,y0,x1,y1 --mostra x0,y0,x1,y1 [--max-luma 90] [--umbra 0.85]` face dintr-o pată întunecată a unui desen pânza de alături: pixelii mai închiși decât pragul, dintr-un dreptunghi, iau culoarea medie a unei mostre de pânză, puțin mai închisă, cu lumina și umbra lor ca o textură slabă; forma și opacitatea rămân. Pentru umbra de sub tivul lui Elian, care atârna ca o dungă când cizma pleca.
+
 `mask_ellipse.py in.png out.png --center x,y --radii rx,ry --below y` estompează, sub o linie, tot ce e în afara unei elipse, de exemplu ca să rămână doar puțin pământ la baza unui băț. Cutiile `--keep` rămân neatinse.
 
 `split_alpha.py in.png prefix --join 10` desparte o imagine cu mai multe lucruri pe fundal transparent (de exemplu bălțile) în câte o imagine pentru fiecare. Stropii mai apropiați de un lucru decât `--join` pixeli rămân cu el.

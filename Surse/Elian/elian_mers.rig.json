@@ -1,5 +1,8 @@
 {
  "image": "elian_mers.png",
+ "sources": {
+  "fara_tabard": "elian_mers_fara_tabard.png"
+ },
  "alpha_clean": [
   12,
   249
@@ -51,6 +54,28 @@
    "tail": [
     549,
     34
+   ]
+  },
+  "maneca_aproape": {
+   "parent": "piept",
+   "head": [
+    430,
+    620
+   ],
+   "tail": [
+    480,
+    835
+   ]
+  },
+  "maneca_departe": {
+   "parent": "piept",
+   "head": [
+    690,
+    628
+   ],
+   "tail": [
+    718,
+    835
    ]
   },
   "coapsa_fata": {
@@ -211,7 +236,9 @@
   "varf_fata": "vârf",
   "calcai_spate": "călcâi",
   "talpa_spate": "talpă",
-  "varf_spate": "vârf"
+  "varf_spate": "vârf",
+  "maneca_aproape.head": "mâneca din față",
+  "maneca_departe.head": "mâneca din spate"
  },
  "pieces": [
   {
@@ -348,6 +375,150 @@
      [
       360,
       120
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "maneca_aproape",
+   "chain": [
+    "piept",
+    "maneca_aproape"
+   ],
+   "radii": [
+    40
+   ],
+   "planes": [
+    {
+     "at": [
+      430,
+      660
+     ],
+     "axis": [
+      0,
+      1
+     ]
+    }
+   ],
+   "polygons": [
+    [
+     [
+      258,
+      620
+     ],
+     [
+      595,
+      620
+     ],
+     [
+      592,
+      680
+     ],
+     [
+      575,
+      740
+     ],
+     [
+      552,
+      800
+     ],
+     [
+      520,
+      842
+     ],
+     [
+      495,
+      836
+     ],
+     [
+      440,
+      818
+     ],
+     [
+      390,
+      798
+     ],
+     [
+      340,
+      772
+     ],
+     [
+      298,
+      752
+     ],
+     [
+      282,
+      720
+     ],
+     [
+      268,
+      680
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "maneca_departe",
+   "chain": [
+    "piept",
+    "maneca_departe"
+   ],
+   "radii": [
+    36
+   ],
+   "planes": [
+    {
+     "at": [
+      690,
+      668
+     ],
+     "axis": [
+      0,
+      1
+     ]
+    }
+   ],
+   "polygons": [
+    [
+     [
+      600,
+      640
+     ],
+     [
+      772,
+      630
+     ],
+     [
+      778,
+      700
+     ],
+     [
+      765,
+      760
+     ],
+     [
+      745,
+      812
+     ],
+     [
+      730,
+      845
+     ],
+     [
+      702,
+      838
+     ],
+     [
+      680,
+      800
+     ],
+     [
+      640,
+      740
+     ],
+     [
+      612,
+      690
      ]
     ]
    ]
@@ -1528,8 +1699,35 @@
       ]
      ],
      "min_luma": 80
+    },
+    {
+     "polygon": [
+      [
+       560,
+       1402
+      ],
+      [
+       646,
+       1402
+      ],
+      [
+       646,
+       1462
+      ],
+      [
+       560,
+       1462
+      ]
+     ]
     }
-   ]
+   ],
+   "hidden_from": {
+    "source": "fara_tabard",
+    "under": [
+     "tabard_jos",
+     "snur"
+    ]
+   }
   },
   {
    "name": "rasa_spate",
@@ -1674,7 +1872,14 @@
      ],
      "min_luma": 80
     }
-   ]
+   ],
+   "hidden_from": {
+    "source": "fara_tabard",
+    "under": [
+     "tabard_jos",
+     "snur"
+    ]
+   }
   },
   {
    "name": "trunchi",
@@ -1690,26 +1895,6 @@
    "rest": true
   }
  ],
- "drop": [
-  [
-   [
-    598,
-    1403
-   ],
-   [
-    645,
-    1403
-   ],
-   [
-    645,
-    1458
-   ],
-   [
-    598,
-    1458
-   ]
-  ]
- ],
  "fills": [
   {
    "grow": "trunchi",
@@ -1719,88 +1904,6 @@
     292
    ],
    "radius": 60
-  },
-  {
-   "grow": "rasa_spate",
-   "under": [
-    "tabard_jos",
-    "snur"
-   ],
-   "polygon": [
-    [
-     440,
-     860
-    ],
-    [
-     600,
-     860
-    ],
-    [
-     585,
-     1050
-    ],
-    [
-     540,
-     1250
-    ],
-    [
-     505,
-     1430
-    ],
-    [
-     330,
-     1430
-    ],
-    [
-     370,
-     1250
-    ],
-    [
-     410,
-     1050
-    ]
-   ]
-  },
-  {
-   "grow": "rasa_fata",
-   "under": [
-    "tabard_jos",
-    "snur"
-   ],
-   "polygon": [
-    [
-     440,
-     860
-    ],
-    [
-     620,
-     860
-    ],
-    [
-     600,
-     1050
-    ],
-    [
-     555,
-     1250
-    ],
-    [
-     510,
-     1430
-    ],
-    [
-     330,
-     1430
-    ],
-    [
-     370,
-     1250
-    ],
-    [
-     410,
-     1050
-    ]
-   ]
   },
   {
    "grow": "tabard_jos",
@@ -1905,6 +2008,31 @@
      1360
     ]
    ]
+  },
+  {
+   "grow": "trunchi",
+   "under": [
+    "maneca_aproape",
+    "maneca_departe"
+   ],
+   "polygon": [
+    [
+     255,
+     620
+    ],
+    [
+     780,
+     620
+    ],
+    [
+     780,
+     850
+    ],
+    [
+     255,
+     850
+    ]
+   ]
   }
  ],
  "draw_order": [
@@ -1915,6 +2043,8 @@
   "tabard_jos",
   "snur",
   "trunchi",
+  "maneca_departe",
+  "maneca_aproape",
   "cap"
  ],
  "mesh_cell": 16,

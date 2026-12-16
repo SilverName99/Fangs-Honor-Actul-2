@@ -1,0 +1,29 @@
+# Fratele Elian stă pe loc, fără luptă (Odihna), cu mâinile în mâneci: corpul coboară și urcă puțin din genunchi
+# (sub rasă), cizmele rămân pe loc, pieptul respiră, capul se mișcă puțin. Mânecile, sforile, tabardul și rasa se
+# clatină încet, puțin după corp. Privește spre dreapta.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Elian/elian_odihna_idle.txt"]'
+psb=Assets/Art/Personaje/Elian/Elian_Odihna.psb
+clip=Assets/Art/Personaje/Elian/Elian_Odihna.anim
+seconds=2.6
+keys=36
+facing=right
+ppu=233
+
+# corpul: coboară 4 px, fără să-și mute greutatea (rasa ar aluneca peste cizme)
+root=bazin
+bob=4,0
+breathe=trunchi,0.010,0.006,0.5
+plant=coapsa_spate,gamba_spate,laba_spate
+plant=coapsa_fata,gamba_fata,laba_fata
+
+# trunchiul și capul (cu gluga)
+wobble=trunchi,-0.4,0.15
+wobble=cap,0.6,0.25
+
+# mânecile (partea care atârnă), sforile, tabardul și rasa, după corp
+wobble=maneca_aproape,1.2,0.30
+wobble=maneca_departe,1.0,0.36
+wobble=snur,2.0,0.35
+wobble2=snur,0.6,0.5
+wobble=tabard,0.4,0.30
+wobble=rasa,0.3,0.25

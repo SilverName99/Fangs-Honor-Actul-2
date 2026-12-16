@@ -1,0 +1,152 @@
+{
+ "_": "Zonele pentru umple_textura.py, la desenul de mers: sub tabard și sfori se pune rasa, luată doar din rasa simplă din dreapta tabardului (din stânga, unde sunt peticul mare și marginea aurie a tabardului, ieșeau pete și dungi). Nu se ia nimic de deasupra brâului, din cele două petice cusute pe rasă, din dunga aurie de la deschizătura rasei și din rasa din stânga; zonele fără sursă stau înaintea rasei: rasa le ia pixelii (de umplut), dar nu-i folosește ca model.",
+ "regions": [
+  {
+   "name": "tors",
+   "source": false,
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     906,
+     0
+    ],
+    [
+     906,
+     862
+    ],
+    [
+     0,
+     862
+    ]
+   ]
+  },
+  {
+   "name": "petic_stanga",
+   "source": false,
+   "polygon": [
+    [
+     90,
+     1060
+    ],
+    [
+     295,
+     1060
+    ],
+    [
+     295,
+     1240
+    ],
+    [
+     90,
+     1240
+    ]
+   ]
+  },
+  {
+   "name": "petic_dreapta",
+   "source": false,
+   "polygon": [
+    [
+     605,
+     1225
+    ],
+    [
+     730,
+     1225
+    ],
+    [
+     730,
+     1345
+    ],
+    [
+     605,
+     1345
+    ]
+   ]
+  },
+  {
+   "name": "dunga_deschizatura",
+   "source": false,
+   "polygon": [
+    [
+     585,
+     820
+    ],
+    [
+     690,
+     820
+    ],
+    [
+     690,
+     1010
+    ],
+    [
+     585,
+     1010
+    ]
+   ]
+  },
+  {
+   "name": "rasa_din_stanga",
+   "source": false,
+   "polygon": [
+    [
+     0,
+     820
+    ],
+    [
+     470,
+     820
+    ],
+    [
+     440,
+     1000
+    ],
+    [
+     400,
+     1150
+    ],
+    [
+     370,
+     1260
+    ],
+    [
+     345,
+     1340
+    ],
+    [
+     320,
+     1440
+    ],
+    [
+     0,
+     1440
+    ]
+   ]
+  },
+  {
+   "name": "rasa",
+   "polygon": [
+    [
+     0,
+     820
+    ],
+    [
+     906,
+     820
+    ],
+    [
+     906,
+     1600
+    ],
+    [
+     0,
+     1600
+    ]
+   ]
+  }
+ ]
+}
