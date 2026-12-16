@@ -6,17 +6,50 @@ rig=_teste/finn_mers/finn_mers.rig.txt
 clip=Assets/Art/Personaje/Finn/Finn_Mers.anim
 ppu=246
 facing=right
-# pasul e cel din desen (de la glezna din față la cea din spate, măsurat din același șold), iar bucla e cât să meargă
-# cu grupul (2,254 unități/s) fără să-i alunece talpa
-seconds=1.721
+# Picioarele (cerut de autor, 16 decembrie 2026: „are picioarele mult prea îndoite”, „în față piciorul mai drept, în spate
+# mai puțin drept”, „să stea puțin de tot aplecat în față”): piciorul din față pune călcâiul aproape drept (11–14°, cât în
+# desen), cel din spate împinge cu genunchiul puțin îndoit (20°) și apoi ridică întâi călcâiul în spatele corpului.
+# Ce le îndoia: corpul mergea pe un val fix, deci stătea jos tot pasul ca să încapă în cel mai greu moment, iar tălpile
+# erau pe două linii (cea din spate, desenată mai sus cu 38 px). Încercat întâi cu talpa din spate împinsă cu 40 px mai
+# în spate (back=40): trăgea corpul în jos și îndoia piciorul din față, iar cel din spate rămânea întins, adică invers.
+# pasul: din desen, dar talpa din spate se desprinde cu 10 px mai aproape de corp (întâi 50, apoi autorul a cerut-o de
+# două ori mai în spate, câte 20 px), 467 px; bucla e cât să meargă cu grupul (2,254 unități/s) fără să-i alunece
+# talpa: ~1,2 pași pe secundă
+seconds=1.6847
 keys=48
 root=bazin
 
 # tălpile: călcâi, talpă, vârf (punctele cu nume din finn_mers.rig.json); întâi piciorul din față, apoi cel din spate
 leg=coapsa_fata,gamba_fata,laba_fata,@calcai_fata @talpa_fata @varf_fata
 leg=coapsa_spate,gamba_spate,laba_spate,@calcai_spate @talpa_spate @varf_spate
+back=-10
+# amândouă tălpile pe aceeași linie (a celei din față); a celei din spate, cu 14 px mai sus, fiindcă laba din spate e
+# desenată mai scurtă (din trei sferturi) și își ține glezna mai jos: așa ambele picioare pun călcâiul la fel de drepte
+ground=same
+ground_back=14
+# corpul urmează cât îl lasă picioarele (netezit), nu un val fix: piciorul de sprijin stă aproape drept tot pasul
+# (unde nicio talpă nu-l ține, trece drept de la o înălțime la alta: înainte urca acolo dintr-odată, ca o săritură)
+path=hug
+# corpul urcă și coboară cel mult 14 px într-un pas (cerut de autor, 16 decembrie 2026: să nu pară că sare puțin în sus
+# când se împinge în piciorul din spate; fără limită, cu talpa mai în spate, urca 30 px după fiecare coborâre)
+bob=14
+# lin la ambele capete ale pasului (cerut de autor, 16 decembrie 2026: „un mic smucit când duce piciorul din față în față
+# de tot și în spate”; „nu e obligatoriu să fie drept, dar să fie smooth”): laba care pleacă și cea care pune o fac cu
+# viteza tălpii de pe sol (după împins mai merge puțin înapoi, la sfârșit întinde puțin și se așază)
+step=smooth
+# iar piciorul nu se îndreaptă dintr-odată: în ultimii 20 px până la întins, genunchiul se mai îndreaptă tot mai încet, iar
+# corpul stă puțin mai jos (cel mult 98% din lungimea piciorului de sprijin). Cu 30 px și corpul mai sus, talpa de pe sol
+# rămânea până la 12,6 px în urma locului ei și apoi îl prindea din urmă, iar corpul părea că se dă în față când ridica
+# piciorul din spate (văzut de autor); acum cel mult 3,5 px. Smucitura genunchiului: 5,5° (la început 19,8°); genunchii
+# stau îndoiți 23–36°
+straight=0.98
+soft=20
+rise=43
+# talpa care pleacă e cea mai sus la un sfert din drum (călcâiul urcă în spatele corpului, genunchiul se îndoaie), apoi
+# coboară repede (lift_fall 2), ca piciorul să vină în față aproape drept, nu cu genunchiul ridicat
 lift=45
-rise=14
+lift_peak=0.25
+lift_fall=2
 
 # brațele își schimbă locurile la fiecare pas (cel apropiat, desenat deasupra, e în spate; cel îndepărtat, în față)
 swing=brat_sus_fata,brat_sus_spate
@@ -29,6 +62,10 @@ follow=pulpana_fata,coapsa_fata,0.2,0.08
 wobble2=pulpana_spate,1.0,0.2
 wobble2=pulpana_fata,0.8,0.25
 
+# trunchiul e aplecat foarte puțin în față, din brâu, iar capul se ridică puțin înapoi, să privească drept
+# (cerut de autor, 16 decembrie 2026)
+tilt=trunchi,-2.5
+tilt=cap,1
 # trunchiul și capul, la fiecare pas
 wobble2=trunchi,0.8,0.1
 wobble2=cap,-0.8,0.15

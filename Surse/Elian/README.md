@@ -89,7 +89,7 @@ python Tools/img/umple_textura.py Surse/Elian/elian_mers.rig.json tabard_jos,snu
 - `Assets/Art/Personaje/Elian/Elian_Mers.psb` și `Elian_Mers.anim`;
 - `Elian_Drum.prefab`, Elian pentru drum, cu desenele `Mers` și `Stat` (statul din luptă, `Elian.prefab`, cu lumina în palme, micșorat la 0,9, ca fața să fie cât în mers) și, de la statul pe loc (mai jos), `Odihna`. `Elian.prefab` din luptă rămâne neatins;
 - `Elian_Drum.controller`, cu clipurile `Elian_Merge.anim` și `Elian_Drum_Stat.anim`;
-- scena de probă `Assets/Scenes/Test_ElianMers.unity` (`elian_mers_test.txt`): drumul prin pădure, cu Vale, Elian și Vale. Space îi oprește sau îi pornește.
+- scena de probă `Assets/Scenes/Test_ElianMers.unity` (`elian_mers_test.txt`): drumul prin pădure, cu Vale, Elian și Finn (până la 16 decembrie 2026, Vale, Elian și Vale). Space îi oprește sau îi pornește.
 
 **Refacerea** (Git Bash, din rădăcina proiectului, cu Editorul deschis):
 

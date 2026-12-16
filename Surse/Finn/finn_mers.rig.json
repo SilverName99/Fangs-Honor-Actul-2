@@ -1117,21 +1117,34 @@
   {
    "grow": "picior_fata",
    "under": [
+    "trunchi",
     "pulpana_fata",
     "pulpana_spate"
    ],
    "polygon": [
     [
-     380,
-     835
+     300,
+     945
     ],
     [
-     445,
+     288,
+     900
+    ],
+    [
+     320,
+     850
+    ],
+    [
+     380,
+     822
+    ],
+    [
+     440,
      812
     ],
     [
-     458,
-     860
+     460,
+     840
     ],
     [
      472,
@@ -1146,7 +1159,7 @@
      965
     ],
     [
-     380,
+     300,
      965
     ]
    ]
@@ -1155,8 +1168,8 @@
  "draw_order": [
   "brat_spate",
   "picior_spate",
-  "trunchi",
   "picior_fata",
+  "trunchi",
   "pulpana_spate",
   "pulpana_fata",
   "cap",

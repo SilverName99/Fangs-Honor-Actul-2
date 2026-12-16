@@ -427,6 +427,28 @@ public static class AnimBuilder
     ///   leg=<thigh>,<shin>,<foot>,<heel x:y> <ball x:y> <toe x:y>    the front (landing) leg first, then the back one
     ///       (or @name for a named point of the rig spec, e.g. @heel_near)
     ///   lift=<px the swinging foot rises>   rise=<most px the body rises at mid-stance>
+    ///   lift_peak=<0..1>   when in the swing the foot is highest (0.5: halfway; 0.3: early, the heel comes up behind
+    ///               the body right after push-off and the back knee bends, as in a real step)
+    ///   ground_back=<px>   with ground=same, the back foot's line that much higher (feet drawn differently: the ankle
+    ///               of a foreshortened foot sits lower, so its leg is always straighter than the other)
+    ///   step=smooth   the swinging foot leaves and lands at the planted foot's speed and lifts and sets down gently
+    ///               (no jerk at either end of the step)   straight=<0..1>   how far the body may stretch a planted leg
+    ///               (0.995; a little less, e.g. 0.985, keeps the knee from snapping straight)
+    ///   soft=<px>   within that much of full stretch a leg straightens ever more slowly instead of snapping straight;
+    ///               a planted foot then falls a little short of its spot (it slides): keep it small (~20) with straight<1
+    ///   bob=<px>   with path=hug, the most the body goes up and down in a step (a little less bounce; the planted
+    ///               knee bends a little more where the body would have risen higher)
+    ///   path=hug   the body follows what the legs allow, smoothed (else a wave, low at each landing, high at
+    ///               mid-stance): the planted legs stay nearly straight all through the step
+    ///   ground=same   both feet on one ground line, the lower of the drawn ones (else each keeps its own, as in a
+    ///               three-quarter view where the far foot stands higher: the leg on the higher line is always more bent)
+    ///   heel_off=<0.18..0.48>   when the planted heel starts to rise (0.38); hold=<0.2..0.5> until when the planted foot
+    ///               holds the body up (0.42). Earlier (e.g. 0.28 and 0.36), the back foot rolls onto its toes sooner and no
+    ///               longer pulls the body down: the front leg lands straight and the back knee bends as it pushes off
+    ///   lift_fall=<power>   after its highest point the foot comes down that much sooner (1: a sine; 2: low again
+    ///               by the time it passes in front, so the leg reaches forward nearly straight)
+    ///   back=<px>   the foot pushes off that much further back than drawn (a longer stride; the front foot lands
+    ///               where drawn); the body sinks at the landing as much as the legs need, rise lifts it again
     ///   swing=<near bone>,<far bone>[,<lag 0..1>]    e.g. the arms: the near one drawn back, the far one forward
     ///   wobble2=<bone>,<degrees>,<phase>              twice per loop (once per step); wobble= once per loop,
     ///                                                 wobble3= three times (a flutter); tilt=<bone>,<degrees> constant
@@ -441,6 +463,15 @@ public static class AnimBuilder
         float T = spec.F("seconds", 2f), ppu = spec.F("ppu", 100f), sign = spec.S("facing", "right") == "left" ? -1 : 1;
         int keys = (int)spec.F("keys", 48);
         float lift = spec.F("lift", 50) / ppu, riseMax = spec.F("rise", 20) / ppu;
+        float liftPeak = Mathf.Clamp(spec.F("lift_peak", 0.5f), 0.1f, 0.9f), liftFall = Mathf.Max(spec.F("lift_fall", 1f), 0.1f);
+        // when (0..0.5 of the loop) the planted heel starts to rise, and until when the planted foot holds the body up
+        float heelOff = Mathf.Clamp(spec.F("heel_off", 0.38f), 0.18f, 0.48f), hold = Mathf.Clamp(spec.F("hold", 0.42f), 0.2f, 0.5f);
+        // step=smooth: the swinging foot leaves and lands at the planted foot's speed (no jerk at either end of the step);
+        // straight=<0..1>: how far the body may stretch a planted leg (0.995: nearly straight; less keeps the knee from snapping)
+        bool smoothStep = spec.S("step", "") == "smooth";
+        float straight = Mathf.Clamp(spec.F("straight", 0.995f), 0.9f, 0.999f);
+        // soft=<px>: within that much of full stretch, a leg straightens ever more slowly (the foot lags a few px) instead of snapping
+        float soft = Mathf.Max(spec.F("soft", 0f), 0f) / ppu;
         const float stance = 0.5f;
         float H = 0;
         var heads = new Dictionary<string, Vector2>();
@@ -478,10 +509,16 @@ public static class AnimBuilder
                         l1: (shin.position - thigh.position).magnitude, l2: (foot.position - shin.position).magnitude);
             }).ToList();
             if (legs.Count != 2) throw new Exception("walk needs two leg= lines: the front (landing) leg, then the back one");
+            if (spec.S("ground", "") == "same")  // both feet on one ground line, the lower of the drawn ones (a side view)
+            {
+                float g = Mathf.Min(legs[0].ground, legs[1].ground);
+                for (int i = 0; i < 2; i++) { var l = legs[i]; l.ground = g; legs[i] = l; }
+                var b = legs[1]; b.ground += spec.F("ground_back", 0) / ppu; legs[1] = b;  // the back foot's line, px up
+            }
             // How far each foot lands in front of its hip and pushes off behind it, as drawn (front leg, back leg); the
             // hips are not at the same place in three-quarter view, so each leg measures from its own hip.
             float frontReach = sign * (legs[0].ankle.x - legs[0].thigh.position.x);
-            float backReach = sign * (legs[1].thigh.position.x - legs[1].ankle.x);
+            float backReach = sign * (legs[1].thigh.position.x - legs[1].ankle.x) + spec.F("back", 0) / ppu;
             float stride = frontReach + backReach;
             float Front(int i) => legs[i].thigh.position.x + sign * frontReach;
             float Back(int i) => legs[i].thigh.position.x - sign * backReach;
@@ -489,7 +526,7 @@ public static class AnimBuilder
             // Sole angle over a leg's cycle: heel strike (as drawn on the front foot), flat, push-off (as drawn on the
             // back foot), toe-off, swing.
             float s0 = legs[0].sole, s1 = legs[1].sole;
-            var roll = new List<(float u, float v)> { (0f, s0), (0.09f, s0 * 0.3f), (0.17f, 0f), (0.38f, 0f), (0.5f, s1),
+            var roll = new List<(float u, float v)> { (0f, s0), (0.09f, s0 * 0.3f), (0.17f, 0f), (heelOff, 0f), (0.5f, s1),
                                                       (0.6f, s1 - 15f), (0.76f, -6f), (0.9f, s0 * 0.6f) };
             float Sole(float u) => Periodic(roll, u);
             // Ankle height that puts the lowest of heel, ball and toe on the leg's ground line, for a sole angle.
@@ -507,7 +544,21 @@ public static class AnimBuilder
                 }
                 float w = (u - stance) / (1f - stance), e = w * w * (3 - 2 * w);
                 float y0 = AnkleY(i, Sole(stance)), y1 = AnkleY(i, Sole(0f));
-                return new Vector2(Mathf.Lerp(Back(i), Front(i), e), Mathf.Lerp(y0, y1, w) + lift * Mathf.Sin(Mathf.PI * w));
+                // the foot is highest at liftPeak of the swing: early, the heel comes up behind the body (the knee bends)
+                float wl = w < liftPeak ? 0.5f * w / liftPeak : 0.5f + 0.5f * (w - liftPeak) / (1f - liftPeak);
+                float up = Mathf.Sin(Mathf.PI * wl);
+                if (w > liftPeak) up = Mathf.Pow(up, liftFall);  // comes down sooner: the leg reaches forward nearly straight
+                if (smoothStep)
+                {
+                    // forward along a curve that starts and ends at the planted foot's speed: after push-off the foot goes on
+                    // back a little and slows, at the end it reaches a little past and settles back onto the heel; it lifts
+                    // and sets down gently (sin^2), so neither end of the step jerks
+                    float h = w * (-4 * w * w + 6 * w - 1);
+                    float sn = Mathf.Sin(Mathf.PI * wl);
+                    up = w > liftPeak ? Mathf.Pow(sn, 2 * liftFall) : sn * sn;
+                    return new Vector2(Mathf.LerpUnclamped(Back(i), Front(i), h), Mathf.Lerp(y0, y1, e) + lift * up);
+                }
+                return new Vector2(Mathf.Lerp(Back(i), Front(i), e), Mathf.Lerp(y0, y1, w) + lift * up);
             }
 
             // Body height at each moment: as high as the legs allow (nearly straight at most), never more than rise.
@@ -519,9 +570,9 @@ public static class AnimBuilder
                 for (int i = 0; i < 2; i++)
                 {
                     float u = (phi + i * 0.5f) % 1f;
-                    if (u > stance - 0.08f) continue;  // a foot pushing off or in the air does not hold the body up
+                    if (u > hold) continue;  // a foot pushing off or in the air does not hold the body up
                     var a = AnkleTarget(i, u);
-                    float L = 0.995f * (legs[i].l1 + legs[i].l2), dx = a.x - hips[i].x;
+                    float L = straight * (legs[i].l1 + legs[i].l2), dx = a.x - hips[i].x;
                     h = Mathf.Min(h, Mathf.Sqrt(Mathf.Max(L * L - dx * dx, 0)) - (hips[i].y - a.y));
                 }
                 return h;
@@ -538,6 +589,47 @@ public static class AnimBuilder
             }
             var smooth = wave.Select(w => bestC + bestA * w).ToArray();
             float rise = bestA;
+            if (spec.S("path", "") == "hug")
+            {
+                // the body follows what the legs allow, smoothed from below (never higher than allowed, at most rise):
+                // the planted legs stay as straight as they can all through the step, not only at its highest point
+                // where no foot holds the body (the back one has let go, the front one is not down yet) nothing limits it:
+                // there it goes straight from where it was to where it lands, not up and back down (a hop)
+                var lim = heights.Select(h => Mathf.Min(h, riseMax)).ToArray();
+                var held = heights.Select(h => h < riseMax - 1e-5f).ToArray();
+                for (int k = 0; k < keys; k++)
+                {
+                    if (held[k] || !held.Any(x => x)) continue;
+                    int a = k, b = k;
+                    while (!held[(a + keys) % keys]) a--;
+                    while (!held[b % keys]) b++;
+                    float t = (float)(k - a) / (b - a);
+                    lim[k] = Mathf.Lerp(lim[(a + keys) % keys], lim[b % keys], t);
+                }
+                float[] Hug(float[] cap)
+                {
+                    var p = cap.ToArray();
+                    for (int it = 0; it < keys / 6; it++)
+                    {
+                        var q = new float[keys];
+                        for (int k = 0; k < keys; k++)
+                            q[k] = Mathf.Min(cap[k], (p[(k + keys - 1) % keys] + p[k] + p[(k + 1) % keys]) / 3f);
+                        p = q;
+                    }
+                    return p;
+                }
+                var p = Hug(lim);
+                // bob=<px>: the body goes up and down at most that much in a step (it does not rise sharply after the low point
+                // before each landing, like a little hop at push-off); where it would have risen more, the planted knee bends more
+                float bob = spec.F("bob", 0f) / ppu;
+                if (bob > 0)
+                {
+                    float top = p.Min() + bob;
+                    p = Hug(lim.Select(v => Mathf.Min(v, top)).ToArray());
+                }
+                smooth = p;
+                rise = p.Max() - p.Min();
+            }
 
             var swings = spec.All("swing").Select(s => s.Split(',')).Select(f => (near: find(f[0].Trim()), far: find(f[1].Trim()),
                                                                                 lag: f.Length > 2 ? float.Parse(f[2], CI) : 0f)).ToList();
@@ -557,7 +649,9 @@ public static class AnimBuilder
             var curves = rotated.ToDictionary(t => t, t => new AnimationCurve());
             var posY = new AnimationCurve();
             var slide = new List<(int leg, float time, float x)>();
-            float maxReach = 0;
+            float maxReach = 0, kneeLand = 0, kneeMid = 0, kneePush = 0;  // how bent each knee is (degrees off straight)
+            var bends = new float[2, keys + 1];  // to measure how evenly each knee moves
+            float missPlanted = 0;
             for (int k = 0; k <= keys; k++)
             {
                 float phi = (float)k / keys, time = phi * T;
@@ -580,8 +674,18 @@ public static class AnimBuilder
                     Vector2 target = AnkleTarget(i, u), hip = g.thigh.position;
                     float reach = (target - hip).magnitude;
                     maxReach = Mathf.Max(maxReach, reach / (g.l1 + g.l2));
-                    float d = Mathf.Clamp(reach, Mathf.Abs(g.l1 - g.l2) + 1e-4f, g.l1 + g.l2 - 1e-4f);
+                    float dIn = reach, dSoft = g.l1 + g.l2 - soft;
+                    // eases into straight (a planted foot then falls a little short of its spot: keep soft small, and the body
+                    // a little lower with straight=, so it stays within a few px; the result says by how much)
+                    if (soft > 0 && dIn > dSoft) dIn = dSoft + soft * (1f - Mathf.Exp(-(dIn - dSoft) / soft));
+                    float d = Mathf.Clamp(dIn, Mathf.Abs(g.l1 - g.l2) + 1e-4f, g.l1 + g.l2 - 1e-4f);
                     float a = Mathf.Acos(Mathf.Clamp((g.l1 * g.l1 + d * d - g.l2 * g.l2) / (2 * g.l1 * d), -1f, 1f)) * Mathf.Rad2Deg;
+                    float bend = 180f - Mathf.Acos(Mathf.Clamp((g.l1 * g.l1 + g.l2 * g.l2 - d * d) / (2 * g.l1 * g.l2), -1f, 1f)) * Mathf.Rad2Deg;
+                    if (Mathf.Abs(u) < 1e-3f) kneeLand = Mathf.Max(kneeLand, bend);
+                    if (Mathf.Abs(u - 0.25f) < 1e-3f) kneeMid = Mathf.Max(kneeMid, bend);
+                    if (Mathf.Abs(u - stance) < 1e-3f) kneePush = Mathf.Max(kneePush, bend);
+                    bends[i, k] = bend;
+                    if (u < stance) missPlanted = Mathf.Max(missPlanted, reach - d);  // how far a planted ankle falls short of its spot
                     Vector2 knee = hip + (Vector2)(Quaternion.Euler(0, 0, sign * a) * (target - hip).normalized) * g.l1;  // knees bend forward
                     g.thigh.RotateAround(g.thigh.position, Vector3.forward, Vector2.SignedAngle((Vector2)g.shin.position - hip, knee - hip));
                     g.shin.RotateAround(g.shin.position, Vector3.forward,
@@ -620,6 +724,14 @@ public static class AnimBuilder
             SaveLooping(clip, spec.S("clip"));
 
             float speed = stride / (stance * T);  // the planted ankle goes back one stride while its foot is down
+            float jerk = 0, jerkAt = 0;
+            for (int i = 0; i < 2; i++)
+                for (int k = 0; k < keys; k++)
+                {
+                    float b0 = bends[i, (k + keys - 1) % keys], b1 = bends[i, k], b2 = bends[i, (k + 1) % keys];
+                    float j = Mathf.Abs(b2 - 2 * b1 + b0);
+                    if (j > jerk) { jerk = j; jerkAt = ((float)k / keys + i * 0.5f) % 1f; }
+                }
             var speedOut = spec.S("speed_out", "");
             if (speedOut != "") File.WriteAllText(speedOut, speed.ToString("0.000", CI));
             float slip = 0;
@@ -629,7 +741,9 @@ public static class AnimBuilder
                 slip = Mathf.Max(slip, xs.Max() - xs.Min());
             }
             return $"walk clip {spec.S("clip")}: {T}s, stride {stride * ppu:0} px, speed {speed:0.00} units/s, body rises {rise * ppu:0.0} px, " +
-                   $"longest reach {maxReach * 100:0}% of the leg, planted ball slides {slip * ppu:0.0} px; heel strike {s0:0}°, push-off {s1:0}°";
+                   $"longest reach {maxReach * 100:0}% of the leg, planted ball slides {slip * ppu:0.0} px; heel strike {s0:0}°, push-off {s1:0}°; " +
+                   $"knee bent {kneeLand:0}° at landing, {kneeMid:0}° at mid-stance, {kneePush:0}° at push-off; " +
+                   $"planted foot off its spot by up to {missPlanted * ppu:0.0} px; knee jerk (largest change of its turning speed from one key to the next) {jerk:0.0}° (at {jerkAt:0.00} of its leg's loop: 0 landing, 0.5 push-off)";
         }
         finally
         {

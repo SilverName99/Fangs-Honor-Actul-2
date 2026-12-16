@@ -18,21 +18,22 @@ layer=Drum|Assets/Art/Fundaluri/Podis/Podis_Drum.png|60|-4.47|0|-20
 # prim-planul stă doar sub drum (cel mai înalt tufiș, 263 px din imagine, are ~130 px pe ecran), deci nu acoperă personajele
 layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
 # group=prefab|câți|distanța medie dintre doi|cât de adânc e drumul pe care stau|viteza|cât merg (s)|unde e mijlocul grupului pe ecran (0 = stânga, 1 = dreapta)|sămânța așezării
-# Grupul pe drum (cerut de autor): cei 6 ca un grup în stânga-mijlocului ecranului, așezați puțin la întâmplare, nu soldățește,
+# Grupul pe drum (cerut de autor): ca un grup în stânga-mijlocului ecranului, așezați puțin la întâmplare, nu soldățește,
 # mai distanțați, unii mai în spate pe drum, nu pe rânduri. 6 e maximul de personaje din grup. Unul după altul la ~2.9 unități
 # (~125 px, fiecare cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului, pe 1.8 unități (~77 px);
 # cei mai din spate sunt mai sus și desenați în spatele celorlalți. Sămânța alege așezarea (mereu aceeași).
 # Viteza e cea din _teste/vale_mers/viteza.txt (tălpile nu alunecă); merg 300 s (cerut de autor, 14 decembrie 2026: după 20 s se opreau prea repede), apoi se opresc în Odihnă; Space îi oprește sau îi pornește oricând.
-group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|300|0.38|2
+# cei din grup: Vale, Elian și Finn, în ordinea asta (prefaburile se iau pe rând; cerut de autor, 16 decembrie 2026: în toate testele de mers, cei trei; înainte, 6 de Vale)
+group=Assets/Art/Personaje/Vale/Vale.prefab,Assets/Art/Personaje/Elian/Elian_Drum.prefab,Assets/Art/Personaje/Finn/Finn_Drum.prefab|3|2.9|1.8|2.254|300|0.38|2
 
-# Momentul zilei (tastele 1–4: dimineață, amiază, seară, noapte), din padure_momente.txt; noaptea, stele și două torțe
+# Momentul zilei (tastele 1–4: dimineață, amiază, seară, noapte), din padure_momente.txt; noaptea, stele și o torță
 moments=Surse/Fundaluri/Campie/campie_momente.txt
 stars=1
 # vremea (panoul F2 sau tasta V): senin, ceață, ploaie ușoară, ploaie torențială
 weather=Surse/Fundaluri/Campie/campie_vreme.txt
 # ceasul zi/noapte, sus la mijloc (arată ora momentului zilei; tastele 1–4 duc ora înainte la momentul ales)
 clock=Assets/Art/Interfata/Tema.asset
-# torțele: în mâna din față a primului (care merge în față) și a celui de-al patrulea (la mijlocul grupului)
-torches=1,4
+# torța: în mâna din față a lui Vale, primul (care merge în față); Elian își ține mâinile în mâneci
+torches=1
 torch_hand=Mers|mana_fata|0.12,0
 torch_hand=Odihna|brat_fata_mana|0.1,0

@@ -19,12 +19,13 @@ route=Mijloc|110|Assets/Art/Fundaluri/Podis/Podis_Mijloc.png*,Assets/Art/Fundalu
 fade=Departe|out|80|160|urca=3
 fade=DeparteCampie|in|80|160|urca=3
 # grupul, ca pe drumul prin pădure, dar merge 100 s; în Play, T grăbește timpul de 4 ori
-group=Assets/Art/Personaje/Vale/Vale.prefab|6|2.9|1.8|2.254|100|0.38|2
+# cei din grup: Vale, Elian și Finn, în ordinea asta (prefaburile se iau pe rând; cerut de autor, 16 decembrie 2026: în toate testele de mers, cei trei; înainte, 6 de Vale)
+group=Assets/Art/Personaje/Vale/Vale.prefab,Assets/Art/Personaje/Elian/Elian_Drum.prefab,Assets/Art/Personaje/Finn/Finn_Drum.prefab|3|2.9|1.8|2.254|100|0.38|2
 fast_key=1
 moments=Surse/Fundaluri/Trecere/trecere6_momente.txt
 stars=1
 weather=Surse/Fundaluri/Trecere/trecere6_vreme.txt
 clock=Assets/Art/Interfata/Tema.asset
-torches=1,4
+torches=1
 torch_hand=Mers|mana_fata|0.12,0
 torch_hand=Odihna|brat_fata_mana|0.1,0

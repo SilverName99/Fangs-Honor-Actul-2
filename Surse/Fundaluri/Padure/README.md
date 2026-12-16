@@ -29,7 +29,7 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 ## Ce iese în Unity
 
 - `Assets/Art/Fundaluri/Padure/Padure_Cer.png`, `_Departe`, `_Mijloc`, `_Drum`, `_PrimPlan`: straturile, făcute să se repete fără cusătură (`Tools/fundal/tile_h.py`);
-- scena `Assets/Scenes/Test_PadureDrum.unity`, făcută din `padure_drum.txt`: cele cinci straturi, fiecare cu `Paralaxa` și repetat fără capăt, plus șase Vale care merg împreună spre dreapta, așezați puțin la întâmplare, cu camera după ei. După 300 s se opresc în Odihnă (cerut de autor: după 20 s se opreau prea repede). În Play: Space = se opresc sau pornesc din nou, L = intră în luptă (încă o dată: ies).
+- scena `Assets/Scenes/Test_PadureDrum.unity`, făcută din `padure_drum.txt`: cele cinci straturi, fiecare cu `Paralaxa` și repetat fără capăt, plus grupul, Vale, Elian și Finn (până la 16 decembrie 2026, șase Vale), care merg împreună spre dreapta, așezați puțin la întâmplare, cu camera după ei. După 300 s se opresc în Odihnă (cerut de autor: după 20 s se opreau prea repede). În Play: Space = se opresc sau pornesc din nou, L = intră în luptă (încă o dată: ies).
 
 **Repetarea prin oglindire** (cerut de autor, 15 decembrie 2026: „fă-mi și la pădure același lucru ca la câmpie și podiș”):
 - **Departele și mijlocul** sunt acum sursa întreagă, urmată de ea însăși în oglindă (`Tools/fundal/oglinda.py`): 6240 px fiecare, deci se repetă de vreo trei ori mai rar și fără îmbinări tăiate. Înainte, `tile_h.py` le tăia la 1652 și 2048 px (straturile vechi: `variante/departe_tile_h_15dec.png`, `mijloc_tile_h_15dec.png`).
@@ -52,7 +52,7 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 
 **Momentul zilei** (`padure_momente.txt`; în Play, tastele 1–4: dimineață, amiază, seară, noapte, cu o trecere de 2 s):
 - doar din lumina generală 2D (culoare și tărie) și din culoarea fiecărui strat, fără imagini noi. Amiaza e cum sunt pictate straturile;
-- noaptea, două torțe (în mâna primului și a celui de-al patrulea) și stele mici din particule. Lumina torțelor cade pe drum, pe personaje și pe prim-plan, dar nu pe cer, departe și mijloc, care stau pe stratul de desenare „Fundal”;
+- noaptea, o torță, în mâna lui Vale, primul (cu șase Vale erau două, în mâna primului și a celui de-al patrulea; Elian își ține mâinile în mâneci), și stele mici din particule. Lumina torțelor cade pe drum, pe personaje și pe prim-plan, dar nu pe cer, departe și mijloc, care stau pe stratul de desenare „Fundal”;
 - S arată sau ascunde stelele, ca să se vadă noaptea și fără ele.
 
 ## Vremea
