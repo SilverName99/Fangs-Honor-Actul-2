@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Finn_CutitulOtravit
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: "Cu\u021Bitul otr\u0103vit"
+  descriere: "Finn arunc\u0103 un cu\u021Bit cu v\xE2rful otr\u0103vit spre un inamic, oriunde: daune mici, dar otrava \xEEi ia via\u021B\u0103 la \xEEnceputul fiec\u0103rei ture, trei ture, \u0219i trece prin armur\u0103. De oriunde."
+  iconita: {fileID: 21300000, guid: 38d837d00ce688d43b420f721817199e, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: 514b3f9a8943adf4284a637dd35f661e, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1.05
+    piept: {x: 0, y: 0}
+  dinLocuri: 010101010101y
+  peLocuri: 010101010101y
+  peAliati: 0
+  peSine: 0
+  langa: 0
+  siPeSine: 0
+  toateDeodata: 0
+  strapunge: 0
+  deDeparte: 1
+  peLinie: 0
+  peColoana: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  armuraMin: 0
+  armuraMax: 0
+  contraMortiVii: 1
+  vizual: 12
+  palme:
+  - {x: 0.85, y: 0.18}
+  daune: 0.5
+  precizie: 0
+  critic: 0
+  efect: 14
+  efectRunde: 3
+  efectTarie: 2
+  dacaLovit: 1
+  urma: 0
+  varf: {x: 0.99, y: 0.36}
+  maner: 0.52
+  manerY: -1
+  arc: 170
+  inainte: 0
+  laFata: 0
+  inapoi: 0
+  ricoseuri: 0
+  scadeRicoseu: 0
+  sigur: 0
+  seInvata: 
+  deHotarat: 0

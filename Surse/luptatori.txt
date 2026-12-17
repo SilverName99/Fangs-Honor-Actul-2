@@ -74,7 +74,18 @@ abilitate=Assets/Date/Abilitati/KaiaEmber_Glaive.asset|Glaive-ul|Assets/Art/Inte
 abilitate=Assets/Date/Abilitati/KaiaEmber_Saltul.asset|Saltul lui Ember|Assets/Art/Interfata/Abilitati/KaiaEmber_Saltul.png|Assets/Art/Lovituri/KaiaEmber_Saltul.png|111/111|110/110|inamic|0|1|0|0|Sangerare|3|2|0|Ember sare asupra unui inamic din față sau de la mijloc și îl sfâșie: daune și sângerare. După salt ajung pe primul loc al liniei lor, iar cel de acolo trece în locul lor. De oriunde.||1|0|1.0|0|lafata=1 vizual=Gheare
 abilitate=Assets/Date/Abilitati/KaiaEmber_Raget.asset|Răgetul lui Ember|Assets/Art/Interfata/Abilitati/KaiaEmber_Raget.png|Assets/Art/Lovituri/KaiaEmber_Raget.png|110/110|111/111|inamic|1|0|0|0|Ingrozit|2|15|0|Ember răcnește: toți inamicii se sperie și lovesc mai prost și puțin mai slab, două runde. Din față sau de la mijloc.||1|0|1.15|1|sigur=1 vizual=Raget palme=0.88,0.55
 abilitate=Assets/Date/Abilitati/KaiaEmber_Semnul.asset|Semnul vânătoarei|Assets/Art/Interfata/Abilitati/KaiaEmber_Semnul.png|Assets/Art/Lovituri/KaiaEmber_Semnul.png|011/011|111/111|inamic|0|0|0|0|Vanat|2|15|0|Kaia arată spre un inamic și îl însemnează: două runde, toți aliații îl lovesc mai sigur și mai tare. Nu din față.||1|0|1.01|1|sigur=1 vizual=Semn palme=0.79,0.20
-abilitate=Assets/Date/Abilitati/Finn_Lovitura.asset|Cuțitul|Assets/Art/Interfata/Abilitati/Lovitura.png|Assets/Art/Lovituri/Finn_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Înjunghie repede un inamic din față sau de la mijloc.||1|0
+# Finn, cu hainele din piele de mistreț: cele 4 abilități alese de autor (17 decembrie 2026), cu imaginile lui din ChatGPT
+# (în Surse/Finn/). Regulile sunt ale autorului; cifrele și locurile pe care autorul le-a lăsat de hotărât sunt propuse de
+# Claude (de hotărât): Cuțitul aruncat, dauna întreagă și critic +10 (22% cu al lui); Cuțitele gemene, 0,7 la fiecare
+# din coloana aleasă, de la mijloc sau din spate (ca Cuțitul aruncat); Pas în umbră, de oriunde, se retrage o coloană
+# (inapoi=1), 30 eschivă în plus până la tura lui următoare (Umbra) și următorul cuțit sigur critic (Pândă); Cuțitul
+# otrăvit, de oriunde, 0,5 și otravă 2 pe tură, 3 ture, prin armură. Cuțitele vin de departe (fără ripostă). palme=: mâna
+# din care pleacă cuțitul (la gemene, două puncte în mâna din față). Mărimile (al 20-lea câmp): după cap, față de desenul
+# de pe câmp (Finn_Stat).
+abilitate=Assets/Date/Abilitati/Finn_CutitulAruncat.asset|Cuțitul aruncat|Assets/Art/Interfata/Abilitati/Finn_CutitulAruncat.png|Assets/Art/Lovituri/Finn_CutitulAruncat.png|011/011|111/111|inamic|0|1|0|10|Niciunul|0|0|0|Finn aruncă un cuțit spre un inamic, oriunde ar fi: daune obișnuite, cu șansă mare de lovitură critică. De la mijloc sau din spate.||1|0|1.05|1|vizual=Cutit palme=0.875,0.14
+abilitate=Assets/Date/Abilitati/Finn_CutiteleGemene.asset|Cuțitele gemene|Assets/Art/Interfata/Abilitati/Finn_CutiteleGemene.png|Assets/Art/Lovituri/Finn_CutiteleGemene.png|011/011|111/111|inamic coloana|0|0.7|0|0|Niciunul|0|0|0|Finn aruncă două cuțite deodată, câte unul în fiecare inamic din coloana aleasă (prima, a doua sau a treia), sus și jos, cu ceva mai puțină putere. De la mijloc sau din spate.||1|0|0.84|1|vizual=Cutit palme=0.77,0.53;0.75,0.57
+abilitate=Assets/Date/Abilitati/Finn_PasInUmbra.asset|Pas în umbră|Assets/Art/Interfata/Abilitati/Finn_PasInUmbra.png|Assets/Art/Lovituri/Finn_PasInUmbra.png|111/111|111/111|sine|0|0|0|0|Umbra|1|30|0|Finn se trage în umbră și se retrage o coloană: până la tura lui următoare e greu de nimerit, iar următorul lui cuțit e sigur o lovitură critică. De oriunde.||1|0|0.81|0|inapoi=1 vizual=Umbra
+abilitate=Assets/Date/Abilitati/Finn_CutitulOtravit.asset|Cuțitul otrăvit|Assets/Art/Interfata/Abilitati/Finn_CutitulOtravit.png|Assets/Art/Lovituri/Finn_CutitulOtravit.png|111/111|111/111|inamic|0|0.5|0|0|Otrava|3|2|0|Finn aruncă un cuțit cu vârful otrăvit spre un inamic, oriunde: daune mici, dar otrava îi ia viață la începutul fiecărei ture, trei ture, și trece prin armură. De oriunde.||1|0|1.05|1|vizual=CutitOtravit palme=0.85,0.18
 abilitate=Assets/Date/Abilitati/Mistret_Lovitura.asset|Colții|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Mistret_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Se năpustește cu colții asupra unuia din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Orc_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul pe unul din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Zdrobitor_Lovitura.asset|Ciocanul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Zdrobitor_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Zdrobește cu ciocanul pe unul din față sau de la mijloc.||1|0
@@ -140,10 +151,10 @@ luptator=Assets/Date/Luptatori/KaiaEmber.asset|Kaia și Ember|Assets/Art/Interfa
 abilitati=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Glaive.asset,Assets/Date/Abilitati/KaiaEmber_Saltul.asset,Assets/Date/Abilitati/KaiaEmber_Raget.asset,Assets/Date/Abilitati/KaiaEmber_Semnul.asset
 stiute=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Glaive.asset,Assets/Date/Abilitati/KaiaEmber_Saltul.asset,Assets/Date/Abilitati/KaiaEmber_Raget.asset,Assets/Date/Abilitati/KaiaEmber_Semnul.asset
 active=Assets/Date/Luptatori/KaiaEmber.asset|Assets/Date/Abilitati/KaiaEmber_Glaive.asset,Assets/Date/Abilitati/KaiaEmber_Saltul.asset,Assets/Date/Abilitati/KaiaEmber_Raget.asset,Assets/Date/Abilitati/KaiaEmber_Semnul.asset
-luptator=Assets/Date/Luptatori/Finn.asset|Finn|Assets/Art/Interfata/Fete/Finn.png|Assets/Art/Interfata/Fete/Finn_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|24|0|8|90|18|3|7|12|Assets/Art/Lovituri/Finn.asset|Finn, hoțul, cu cuțitul.|Assets/Art/Personaje/Finn/Finn.prefab
-abilitati=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
-stiute=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
-active=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_Lovitura.asset
+luptator=Assets/Date/Luptatori/Finn.asset|Finn|Assets/Art/Interfata/Fete/Finn.png|Assets/Art/Interfata/Fete/Finn_Portret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|Fără set|24|0|8|90|18|3|7|12|Assets/Art/Lovituri/Finn.asset|Finn, hoțul, cu cuțitele lui de aruncat, în hainele din piele de mistreț.|Assets/Art/Personaje/Finn/Finn.prefab
+abilitati=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_CutitulAruncat.asset,Assets/Date/Abilitati/Finn_CutiteleGemene.asset,Assets/Date/Abilitati/Finn_PasInUmbra.asset,Assets/Date/Abilitati/Finn_CutitulOtravit.asset
+stiute=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_CutitulAruncat.asset,Assets/Date/Abilitati/Finn_CutiteleGemene.asset,Assets/Date/Abilitati/Finn_PasInUmbra.asset,Assets/Date/Abilitati/Finn_CutitulOtravit.asset
+active=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_CutitulAruncat.asset,Assets/Date/Abilitati/Finn_CutiteleGemene.asset,Assets/Date/Abilitati/Finn_PasInUmbra.asset,Assets/Date/Abilitati/Finn_CutitulOtravit.asset
 luptator=Assets/Date/Luptatori/Mistret.asset|Mistreț|Assets/Art/Interfata/Fete/Mistret.png|Assets/Art/Interfata/Fete/Mistret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|24|3|4|80|5|4|8|5|Assets/Art/Lovituri/Mistret.asset|Un mistreț sălbatic: se năpustește cu colții asupra celor din față.|Assets/Art/Personaje/Mistret/Mistret.prefab
 abilitati=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset
 stiute=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset
@@ -177,7 +188,7 @@ armura=Assets/Date/Luptatori/Elian.asset|roba Cercului Luminii|1
 armura=Assets/Date/Luptatori/Bram.asset|șorțul de piele al fierarului|2
 armura=Assets/Date/Luptatori/Kaia.asset|haina de Străjer|2
 armura=Assets/Date/Luptatori/KaiaEmber.asset|haina de Străjer|2
-armura=Assets/Date/Luptatori/Finn.asset|hainele de drum|1
+armura=Assets/Date/Luptatori/Finn.asset|hainele din piele de mistreț|1
 
 # Lista din care alege panoul de test (F2): cine poate intra în grup și felurile de inamici, în ordinea din panou (la
 # inamici, primele feluri stau în față). O fișă fără prefab încă nu e gata și nu apare în panou.

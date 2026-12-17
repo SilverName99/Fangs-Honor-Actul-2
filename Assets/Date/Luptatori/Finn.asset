@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Finn
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: Finn
-  descriere: "Finn, ho\u021Bul, cu cu\u021Bitul."
+  descriere: "Finn, ho\u021Bul, cu cu\u021Bitele lui de aruncat, \xEEn hainele din piele de mistre\u021B."
   fata: {fileID: 21300000, guid: 1cbb88b696b33d74fadd5b3ba26d4828, type: 3}
   portret: {fileID: 21300000, guid: c0bc5b7b2136d4245945c2b9ff5c723a, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
@@ -21,7 +21,7 @@ MonoBehaviour:
   numeSet: "F\u0103r\u0103 set"
   viata: 24
   armura: 0
-  numeArmura: hainele de drum
+  numeArmura: "hainele din piele de mistre\u021B"
   armuraPeNivel: 1
   mortViu: 0
   viteza: 8
@@ -31,11 +31,20 @@ MonoBehaviour:
   dauneMax: 7
   critic: 12
   abilitati:
-  - {fileID: 11400000, guid: 8aaf2590fd033bb4eb0fcd371a0e8310, type: 2}
+  - {fileID: 11400000, guid: 83f01b95591a92945a05bf514369ae0c, type: 2}
+  - {fileID: 11400000, guid: c22ca4559e8ce8d4d9c0414cd6918719, type: 2}
+  - {fileID: 11400000, guid: bb97ec434c977ff4f98df80826e2a32d, type: 2}
+  - {fileID: 11400000, guid: 77867f5e4a7c6b1488b1611e2bce0478, type: 2}
   stiute:
-  - {fileID: 11400000, guid: 8aaf2590fd033bb4eb0fcd371a0e8310, type: 2}
+  - {fileID: 11400000, guid: 83f01b95591a92945a05bf514369ae0c, type: 2}
+  - {fileID: 11400000, guid: c22ca4559e8ce8d4d9c0414cd6918719, type: 2}
+  - {fileID: 11400000, guid: bb97ec434c977ff4f98df80826e2a32d, type: 2}
+  - {fileID: 11400000, guid: 77867f5e4a7c6b1488b1611e2bce0478, type: 2}
   active:
-  - {fileID: 11400000, guid: 8aaf2590fd033bb4eb0fcd371a0e8310, type: 2}
+  - {fileID: 11400000, guid: 83f01b95591a92945a05bf514369ae0c, type: 2}
+  - {fileID: 11400000, guid: c22ca4559e8ce8d4d9c0414cd6918719, type: 2}
+  - {fileID: 11400000, guid: bb97ec434c977ff4f98df80826e2a32d, type: 2}
+  - {fileID: 11400000, guid: 77867f5e4a7c6b1488b1611e2bce0478, type: 2}
   imagini: {fileID: 11400000, guid: c0c39a54ac586bf459fc721e0326f19b, type: 2}
   prefab: {fileID: 7487891587175993864, guid: 5c1f5cb477be09c49856b176fef9b1b8, type: 3}
   persoana: 

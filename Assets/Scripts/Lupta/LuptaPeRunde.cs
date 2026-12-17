@@ -132,11 +132,17 @@ namespace FangsHonor.Lupta
             bool ametit = false, orbit = false;
             foreach (var s in new List<Stare>(l.stari))
             {
-                if (s.efect == Efect.Aparat || s.efect == Efect.ScutLumina) continue;   // the guard ends with his guard's turn; the shield when it stops a blow
+                // the guard ends with his guard's turn; the shield when it stops a blow; the sure critical with his next knife
+                if (s.efect == Efect.Aparat || s.efect == Efect.ScutLumina || s.efect == Efect.CriticSigur) continue;
                 if (s.efect == Efect.Sangerare)
                 {
                     int p = l.IaDauna(s.tarie);
                     ui.Numar(l, $"-{p}", new Color(0.9f, 0.15f, 0.1f));
+                }
+                if (s.efect == Efect.Otrava)   // poison: straight from his health, through the armour
+                {
+                    int p = l.PierdeDinViata(s.tarie);
+                    ui.Numar(l, $"-{p}", CuloareOtrava);
                 }
                 if (s.efect == Efect.Ametire || s.efect == Efect.Orbit) { ametit = true; orbit |= s.efect == Efect.Orbit; }
                 s.runde--;
@@ -315,6 +321,9 @@ namespace FangsHonor.Lupta
         /// <summary>The colour of armour numbers: cold steel.</summary>
         public static readonly Color CuloareArmura = new Color(0.74f, 0.84f, 0.95f);
 
+        /// <summary>The colour of poison (its numbers, the poisoned one's tint): a sickly green.</summary>
+        public static readonly Color CuloareOtrava = new Color(0.62f, 0.92f, 0.22f);
+
         IEnumerator Executa(InLupta cine, Abilitate a, List<InLupta> tinte, bool raspuns = false)
         {
             var tintit = new Dictionary<InLupta, InLupta>();   // the one who took a blow meant for another: whom it was meant for
@@ -332,6 +341,7 @@ namespace FangsHonor.Lupta
             var rez = new List<Rezultat>();
             for (int i = 0; i < tinte.Count; i++)   // a bouncing glaive does less at each bounce
                 rez.Add(Arunca(cine, a, tinte[i], a.ricoseuri > 0 ? Mathf.Max(0.2f, 1f - i * a.scadeRicoseu) : 1f));
+            if (a.Loveste && !raspuns) cine.stari.RemoveAll(s => s.efect == Efect.CriticSigur);   // the sure critical is spent, hit or miss
 
             // Riposta: one struck from close by while he has it, and still standing after the blow, gives his basic blow
             // back (his first ability that strikes), in the same strike (asked by the author); an answer is not answered
@@ -407,6 +417,7 @@ namespace FangsHonor.Lupta
                         if (lovitura == null) ui.Numar(t, r.armura > 0 ? $"+{r.armura} armură" : "Armura e întreagă", CuloareArmura, 26f);
                     }
                     if (a.efect == Efect.Zid) t.PuneStare(Efect.Garda, a.efectRunde, a.efectTarie);   // Zidul: armour more while it stands
+                    if (a.efect == Efect.Umbra) t.PuneStare(Efect.CriticSigur, 1, 0);   // Pas în umbră: and his next knife surely critical
                     t.PuneStare(a.efect, a.efectRunde, a.efectTarie);
                     if (lovitura == null) ui.Numar(t, a.nume, new Color(1f, 0.85f, 0.4f), 28f);
                 }
@@ -451,6 +462,26 @@ namespace FangsHonor.Lupta
                     var cel = (cine.aliat ? asezare.aliatiPusi : asezare.inamiciPusi).Find(l => l != cine && l.loc == loc);
                     yield return Muta(cel != null ? new[] { (cine, loc), (cel, cine.loc) } : new[] { (cine, loc) });
                 }
+
+            // a step back into the shadows after it (Pas în umbră): he withdraws one column on his line
+            if (a.inapoi > 0 && cine.Viu && !raspuns) yield return Retrage(cine, a.inapoi);
+        }
+
+        /// <summary>
+        /// A step back after it (Pas în umbră, asked by the author): he swaps places with the one behind him on his line, or
+        /// takes the empty place there. Not behind a fallen comrade: the bodies stay at the back of the line.
+        /// </summary>
+        IEnumerator Retrage(InLupta cine, int pasi)
+        {
+            for (int k = 0; k < pasi; k++)
+            {
+                var (linie, col) = AsezareLupta.Loc(cine.loc);
+                if (col >= 2) yield break;
+                int loc = (col + 1) * 2 + linie;
+                var cel = (cine.aliat ? asezare.aliatiPusi : asezare.inamiciPusi).Find(l => l != cine && l.loc == loc && l.gameObject.activeInHierarchy);
+                if (cel != null && !cel.Viu) yield break;
+                yield return Muta(cel != null ? new[] { (cine, loc), (cel, cine.loc) } : new[] { (cine, loc) });
+            }
         }
 
         /// <summary>Who answers a blow (Riposta), with what, and what his answer does to the striker.</summary>
@@ -477,7 +508,8 @@ namespace FangsHonor.Lupta
                 if (!r.ratat && !r.oprit && a.Loveste)
                 {
                     float d = UnityEngine.Random.Range(cine.DauneMin, cine.DauneMax + 1) * a.daune * parte;
-                    r.critic = UnityEngine.Random.Range(0, 100) < cine.Critic + a.critic;
+                    // out of the shadows (Pas în umbră), his next knife is surely critical
+                    r.critic = cine.Are(Efect.CriticSigur) || UnityEngine.Random.Range(0, 100) < cine.Critic + a.critic;
                     if (r.critic) d *= 1.5f;
                     if (cine.lovitRundaAsta) d *= a.dacaLovit;
                     d *= 1f + cine.AtacInPlus / 100f;   // Strigătul Străjii

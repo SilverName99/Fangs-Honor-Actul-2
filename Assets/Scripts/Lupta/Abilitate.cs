@@ -50,6 +50,21 @@ namespace FangsHonor.Lupta
         /// and he takes as many percent more damage, while it lasts. A sign shows over his head.
         /// </summary>
         Vanat,
+        /// <summary>
+        /// Finn's Cuțitul otrăvit: loses <see cref="Abilitate.efectTarie"/> health at the start of each of his turns, as
+        /// bleeding does, but straight from his health: armour does not stop poison (proposed by Claude). He shows green.
+        /// </summary>
+        Otrava,
+        /// <summary>
+        /// Finn's Pas în umbră: in the shadows till his next turn, hard to hit (<see cref="Abilitate.efectTarie"/> dodge
+        /// more); he shows faded and dark. With it he gets <see cref="CriticSigur"/>.
+        /// </summary>
+        Umbra,
+        /// <summary>
+        /// After Pas în umbră: his next knife is surely critical. It does not count down: it goes with the next ability of
+        /// his that strikes, hit or miss.
+        /// </summary>
+        CriticSigur,
     }
 
     /// <summary>The moving light an ability shows, in the strike and on the field (Elian's powers, Roderick's cry).</summary>
@@ -76,6 +91,13 @@ namespace FangsHonor.Lupta
         Raget,
         /// <summary>The hunter's sign over the foe's head (Kaia's Semnul vânătoarei).</summary>
         Semn,
+        /// <summary>Finn's knife (the Act 1 drawing) flies spinning from his hand to each foe struck, all at once (one knife
+        /// each: Cuțitul aruncat, Cuțitele gemene).</summary>
+        Cutit,
+        /// <summary>The same knife, its tip leaving a greenish trail; a green puff where it strikes (Cuțitul otrăvit).</summary>
+        CutitOtravit,
+        /// <summary>Dark smoke rises round him and he fades into the shadow (Pas în umbră).</summary>
+        Umbra,
     }
 
     /// <summary>How the weapon's trail runs in the strike: none, straight forward along the blade, or an arc.</summary>
@@ -137,6 +159,9 @@ namespace FangsHonor.Lupta
 
         [Tooltip("Îi atinge pe toți cei de pe linia țintei (sus sau jos), nu doar pe ea (Razele arzătoare).")]
         public bool peLinie;
+
+        [Tooltip("Îi atinge pe toți cei din coloana țintei, sus și jos (Cuțitele gemene: câte un cuțit fiecăruia).")]
+        public bool peColoana;
 
         [Tooltip("Poate ridica un aliat căzut (Vindecarea): îl pune din nou în picioare, cu viața dată.")]
         public bool ridica;
@@ -202,6 +227,9 @@ namespace FangsHonor.Lupta
 
         [Tooltip("După ea sare pe primul loc al liniei lui, iar cel de acolo trece în locul lui (Saltul lui Ember).")]
         public bool laFata;
+
+        [Tooltip("După ce o folosește, se retrage atâtea coloane pe linia lui, schimbând locul cu cel din spatele lui (Pas în umbră: una).")]
+        public int inapoi;
 
         [Tooltip("În câți inamici ricoșează după primul, cel mai apropiat de fiecare dată, fiecare lovit o singură dată (glaive-ul Kaiei: 2).")]
         public int ricoseuri;

@@ -42,6 +42,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Semnul vânătoarei: ținta din iconița autorului, albă, colorată în joc.")]
         public Sprite semn;
 
+        [Tooltip("Cuțitul de aruncat al lui Finn în zbor (desenul din Actul 1; o imagine cu transparență, cu vârful spre dreapta).")]
+        public Sprite cutit;
+
         static EfecteLumina s_Toate;
         static Sprite s_Halou, s_Scanteie;
 

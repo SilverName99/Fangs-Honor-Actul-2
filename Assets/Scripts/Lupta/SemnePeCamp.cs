@@ -38,7 +38,80 @@ namespace FangsHonor.Lupta
             m_Faza = Random.value * 10f;
             foreach (var r in GetComponentsInChildren<SpriteRenderer>(true))
                 if (!r.gameObject.name.StartsWith("Inel")) m_Corp.Add(r);
+            m_Culori.Clear();   // his own colours, before any tint (poison, shadow)
+            foreach (var r in m_Corp) m_Culori.Add(r != null ? r.color : Color.white);
             Masoara();
+        }
+
+        Color m_Nuanta = Color.white;   // the tint on him now: green while poisoned, faded and dark in the shadows
+        bool m_Nuantat;
+        readonly SpriteRenderer[] m_Bule = new SpriteRenderer[4];
+        SpriteRenderer m_Balta;
+
+        /// <summary>
+        /// Poisoned (Finn's Cuțitul otrăvit): a sickly green tint on him, breathing slowly, with a few green motes rising
+        /// off him, while it lasts. In the shadows (Pas în umbră): faded and dark till his next turn. Eased in and out.
+        /// </summary>
+        void Nuanta(float t, Bounds b, EfecteLumina ef, bool vazut)
+        {
+            if (!m_L.Viu || EsteCazut || m_Cazut > 0f)   // falling or fading away: that has its own colours
+            {
+                m_Nuanta = Color.white;
+                m_Nuantat = false;
+                foreach (var g in m_Bule) if (g != null) g.enabled = false;
+                if (m_Balta != null) m_Balta.enabled = false;
+                return;
+            }
+            bool otravit = m_L.Are(Efect.Otrava);
+            var tinta = Color.white;
+            if (otravit) tinta *= Color.Lerp(new Color(0.8f, 1f, 0.6f, 1f), new Color(0.66f, 0.94f, 0.46f, 1f), 0.5f + 0.5f * Mathf.Sin(t * 2.4f));
+            // in the shadows: dark and only a little see-through (more would show the seams between his pieces)
+            bool umbra = m_L.Are(Efect.Umbra);
+            if (umbra) tinta *= new Color(0.4f, 0.4f, 0.52f, 0.82f);
+            m_Nuanta = Color.Lerp(m_Nuanta, tinta, 1f - Mathf.Exp(-Time.deltaTime * 5f));
+            float dif = Mathf.Abs(m_Nuanta.r - 1f) + Mathf.Abs(m_Nuanta.g - 1f) + Mathf.Abs(m_Nuanta.b - 1f) + Mathf.Abs(m_Nuanta.a - 1f);
+            if (dif < 0.004f && tinta == Color.white) m_Nuanta = Color.white;
+            if (m_Nuanta != Color.white || m_Nuantat)
+            {
+                for (int i = 0; i < m_Corp.Count && i < m_Culori.Count; i++)
+                    if (m_Corp[i] != null) m_Corp[i].color = m_Culori[i] * m_Nuanta;
+                m_Nuantat = m_Nuanta != Color.white;
+            }
+
+            // in the shadows: a pool of shadow on the ground under him
+            if (umbra && vazut && m_Balta == null) m_Balta = PePamant("Umbra: balta", EfecteLumina.Halou, ef.neluminat);
+            if (m_Balta != null)
+            {
+                float u = 1f - Mathf.Abs(m_Nuanta.a - 0.82f) / 0.18f;   // with his fading in and out
+                m_Balta.enabled = vazut && u > 0.02f && (umbra || m_Nuantat);
+                if (m_Balta.enabled)
+                {
+                    var hb = EfecteLumina.Halou.bounds.size;
+                    m_Balta.transform.position = new Vector3(b.center.x, b.min.y + b.size.y * 0.02f, 0f);
+                    m_Balta.transform.localScale = new Vector3(b.size.x * 1.6f / hb.x, b.size.y * 0.12f / hb.y, 1f);
+                    m_Balta.color = new Color(0.03f, 0.02f, 0.05f, 0.6f * Mathf.Clamp01(u) * (1f + 0.06f * Mathf.Sin(t * 1.7f)));
+                }
+            }
+
+            // the green motes, rising slowly off the poisoned one and fading
+            bool bule = otravit && vazut;
+            if (bule && m_Bule[0] == null)
+                for (int i = 0; i < m_Bule.Length; i++) m_Bule[i] = Nou("Otrava: bula", EfecteLumina.Scanteie, ef.lumina, 75);
+            if (m_Bule[0] == null) return;
+            float h = b.size.y;
+            for (int i = 0; i < m_Bule.Length; i++)
+            {
+                var g = m_Bule[i];
+                g.enabled = bule;
+                if (!bule) continue;
+                float u = Mathf.Repeat(t * 0.35f + i / (float)m_Bule.Length + 0.13f * i * i, 1f);
+                float x = b.center.x + (Mathf.Repeat(i * 0.618f, 1f) - 0.5f) * b.size.x * 0.5f + Mathf.Sin(u * 6f + i) * b.size.x * 0.04f;
+                g.transform.position = new Vector3(x, b.min.y + h * Mathf.Lerp(0.35f, 0.95f, u), 0f);
+                float k = h * 0.035f / EfecteLumina.Scanteie.bounds.size.y;
+                g.transform.localScale = new Vector3(k, k, 1f);
+                var c = LuptaPeRunde.CuloareOtrava;
+                g.color = new Color(c.r, c.g, c.b, 0.8f * Mathf.Sin(u * Mathf.PI));
+            }
         }
 
         void Masoara()
@@ -98,12 +171,14 @@ namespace FangsHonor.Lupta
         {
             if (m_Zid != null) m_Zid.enabled = false;
             foreach (var g in m_ZidScantei) if (g != null) g.enabled = false;
+            if (m_Balta != null) m_Balta.enabled = false;
         }
 
         void OnDestroy()
         {
             if (m_Zid != null) Destroy(m_Zid.gameObject);
             foreach (var g in m_ZidScantei) if (g != null) Destroy(g.gameObject);
+            if (m_Balta != null) Destroy(m_Balta.gameObject);
         }
 
         void LateUpdate()
@@ -117,6 +192,7 @@ namespace FangsHonor.Lupta
             float h = b.size.y;
             float t = Time.time + m_Faza;
             float fata = m_L.aliat ? 1f : -1f;   // the side facing the foes
+            Nuanta(t, b, ef, vazut);
 
             // the shield of light, in front of him, breathing a little and flickering
             bool scut = vazut && m_L.Viu && m_L.Are(Efect.ScutLumina) && ef.scut != null;

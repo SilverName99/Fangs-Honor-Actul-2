@@ -1057,6 +1057,9 @@ namespace FangsHonor.Interfata
             Efect.Zid => tema.stareZid,
             Efect.Ingrozit => tema.stareIngrozit,
             Efect.Vanat => tema.stareVanat,
+            Efect.Otrava => tema.stareOtrava,
+            Efect.Umbra => tema.stareUmbra,
+            Efect.CriticSigur => tema.stareCriticSigur,
             _ => null,
         };
 
@@ -1272,6 +1275,7 @@ namespace FangsHonor.Interfata
                     stari += s.efect == Efect.Aparat && s.dinPartea != null
                         ? $"\n<i>Apărat de {s.dinPartea.Nume}, până la tura lui</i>"
                         : s.efect == Efect.ScutLumina ? $"\n<i>{NumeStare(s.efect)}: până oprește o lovitură</i>"
+                        : s.efect == Efect.CriticSigur ? $"\n<i>{NumeStare(s.efect)}: la următorul cuțit</i>"
                         : $"\n<i>{NumeStare(s.efect)}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>";
                 if (l.Cazut) stari += "\n<i>Căzut: îl poate ridica Vindecarea</i>";
                 m_CarteLText.text = (l.aliat ? $"Viteză {l.Viteza} · Precizie {l.Precizie} · Critic {l.Critic}%" : l.fisa?.descriere) + stari;
@@ -1325,6 +1329,9 @@ namespace FangsHonor.Interfata
                 Efect.Zid => ("Zidul", $"Loviturile îndreptate spre cei din spatele lui, de pe linia lui, le primește el. Cât ține, are și armură în plus (vezi „În gardă”).\n<i>{runde}</i>"),
                 Efect.Ingrozit => ("Îngrozit", $"Răgetul lui Ember l-a speriat: are {s.tarie} precizie mai puțin și face cu {s.tarie}% mai puține daune.\n<i>{runde}</i>"),
                 Efect.Vanat => ("Vânat", $"Semnul vânătoarei e pe el: oricine îl lovește are {s.tarie} precizie în plus și face cu {s.tarie}% mai multe daune.\n<i>{runde}</i>"),
+                Efect.Otrava => ("Otrăvit", $"Otrava îl roade: la începutul fiecărei ture a lui pierde {s.tarie} viață. Armura nu-l apără de ea.\n<i>{runde}</i>"),
+                Efect.Umbra => ("În umbră", $"S-a tras în umbră: e greu de nimerit, cu {s.tarie} eschivă în plus.\n<i>Până la tura lui următoare.</i>"),
+                Efect.CriticSigur => ("Pândă", "Din umbră, și-a ales ținta: următorul lui cuțit e sigur o lovitură critică, dacă nimerește.\n<i>Până la următorul cuțit.</i>"),
                 _ => (NumeStare(s.efect), runde),
             };
         }
@@ -1344,6 +1351,9 @@ namespace FangsHonor.Interfata
             Efect.Zid => "Zid: apără linia",
             Efect.Ingrozit => "Îngrozit",
             Efect.Vanat => "Vânat",
+            Efect.Otrava => "Otrăvit",
+            Efect.Umbra => "În umbră",
+            Efect.CriticSigur => "Pândă",
             _ => "",
         };
 

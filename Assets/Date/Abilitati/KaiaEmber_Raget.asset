@@ -33,6 +33,7 @@ MonoBehaviour:
   strapunge: 0
   deDeparte: 1
   peLinie: 0
+  peColoana: 0
   ridica: 0
   vindecareMin: 0
   vindecareMax: 0
@@ -56,6 +57,7 @@ MonoBehaviour:
   arc: 170
   inainte: 0
   laFata: 0
+  inapoi: 0
   ricoseuri: 0
   scadeRicoseu: 0
   sigur: 1

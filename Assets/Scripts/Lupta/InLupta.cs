@@ -81,7 +81,7 @@ namespace FangsHonor.Lupta
 
         public int Viteza => fisa != null ? fisa.viteza : 5;
         public int Precizie => (fisa != null ? fisa.precizie : 80) + Suma(Efect.Incurajare) - Suma(Efect.Ingrozit);
-        public int Eschiva => fisa != null ? fisa.eschiva : 5;
+        public int Eschiva => (fisa != null ? fisa.eschiva : 5) + Suma(Efect.Umbra);   // in the shadows: hard to hit (Pas în umbră)
         public int Critic => (fisa != null ? fisa.critic : 5) + Suma(Efect.Incurajare);
         public int DauneMin => fisa != null ? fisa.dauneMin : 3;
         public int DauneMax => fisa != null ? fisa.dauneMax : 6;
@@ -111,6 +111,15 @@ namespace FangsHonor.Lupta
             armura -= dinArmura;
             dauna -= dinArmura;
             int pierdut = Mathf.Min(viata, dauna);
+            viata -= pierdut;
+            return pierdut;
+        }
+
+        /// <summary>Poison (Cuțitul otrăvit) takes health straight away: neither the guard nor the armour stop it. Returns
+        /// the health lost.</summary>
+        public int PierdeDinViata(int cat)
+        {
+            int pierdut = Mathf.Clamp(cat, 0, viata);
             viata -= pierdut;
             return pierdut;
         }

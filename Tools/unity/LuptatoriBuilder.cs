@@ -11,16 +11,18 @@
 //       strike image (from the left and from the top, 0..1)
 //       places as the 2x3 grid, front to back: "<high line>/<low line>", e.g. 110/110 = front and middle, both lines
 //       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare, Aparat, Riposta, Atac, Orbit, ScutLumina, Zid,
-//       Ingrozit, Vanat
+//       Ingrozit, Vanat, Otrava, Umbra (also gives CriticSigur)
 //       target: inamic, aliat, sine, langa (a comrade next to him); "inamic strapunge" also strikes the one behind the target,
-//       "inamic linie" all on the target's line, "aliat ridica" can also be aimed at a fallen comrade and raises him
+//       "inamic linie" all on the target's line, "inamic coloana" all in the target's column (high and low),
+//       "aliat ridica" can also be aimed at a fallen comrade and raises him
 //       [|<image height>[|<from afar: 1, or 0 for close by; missing = from afar if it reaches the back places>
 //       [|<words: vindeca=<min>-<max> (health back), mortivii=<times> (against the undead), vizual=<EfectVizual>,
 //       palme=<x>,<y>;<x>,<y> (where the light leaves his palms in the strike image, 0..1), armura=<min>-<max> (armour
 //       beaten straight again), arc=<degrees> (how much of a circle a cut's arc sweeps), inainte=<steps> (after it he
 //       steps forward on his line, swapping places with the one in front), lafata=1 (after it he leaps to the front of
 //       his line, the one there taking his place), ricoseu=<more foes>,<damage less at each bounce> (it bounces on to
-//       the nearest foe not struck yet), sigur=1 (it does not miss)>]]]
+//       the nearest foe not struck yet), sigur=1 (it does not miss), inapoi=<steps> (after it he steps back on his
+//       line, swapping places with the one behind)>]]]
 //       target "langa sine": him or a comrade next to him; trail "u ..." like "t ...", but the arc rises from below.
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
 //            <precision>|<dodge>|<damage min>|<damage max>|<critical>|<strike images asset>|<description>
@@ -70,6 +72,7 @@ public static class LuptatoriBuilder
             a.peSine = tinta[0] == "sine";
             a.strapunge = tinta.Contains("strapunge");   // and the one behind the target (Străpungerea)
             a.peLinie = tinta.Contains("linie");         // all on the target's line (Razele arzătoare)
+            a.peColoana = tinta.Contains("coloana");     // all in the target's column (Cuțitele gemene)
             a.ridica = tinta.Contains("ridica");         // can raise a fallen comrade (Vindecarea)
             a.toateDeodata = f[7] == "1";
             a.daune = float.Parse(f[8], CI);
@@ -105,6 +108,7 @@ public static class LuptatoriBuilder
             a.arc = 170f;
             a.inainte = 0;
             a.laFata = false;
+            a.inapoi = 0;
             a.ricoseuri = 0;
             a.scadeRicoseu = 0f;
             a.sigur = false;
@@ -130,6 +134,7 @@ public static class LuptatoriBuilder
                     else if (kv[0] == "arc") a.arc = float.Parse(kv[1], CI);   // how much of a circle the cut's arc sweeps
                     else if (kv[0] == "inainte") a.inainte = int.Parse(kv[1], CI);   // steps forward after it (Străpungerea)
                     else if (kv[0] == "lafata") a.laFata = kv[1] == "1";              // leaps to the front of his line after it (Saltul)
+                    else if (kv[0] == "inapoi") a.inapoi = int.Parse(kv[1], CI);      // steps back after it (Pas în umbră)
                     else if (kv[0] == "ricoseu")   // ricoseu=<more foes>,<damage less at each bounce> (the glaive)
                     {
                         var rr = kv[1].Split(',');

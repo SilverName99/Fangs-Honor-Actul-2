@@ -71,6 +71,14 @@ def main():
     ys, xs = np.nonzero(g[:, :, 3] > 8)
     salveaza(g[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 'Glaive.png', latime=320)
 
+    # Finn's throwing knife in flight (asked by the author: the Act 1 drawing, Surse/Finn/finn_cutit_act1.png, from
+    # "Actul 1/Personaje/Finn/cutit_aruncat.png"): its faint haze round it goes (alpha under 24), then cut to what shows;
+    # it lies flat, its tip to the right
+    c = np.array(Image.open(os.path.join(ROOT, 'Surse', 'Finn', 'finn_cutit_act1.png')).convert('RGBA')).astype(np.float32)
+    c[:, :, 3] = np.where(c[:, :, 3] < 24, 0, c[:, :, 3])
+    ys, xs = np.nonzero(c[:, :, 3] > 0)
+    salveaza(c[max(0, ys.min() - 2):ys.max() + 3, max(0, xs.min() - 2):xs.max() + 3], 'Cutit.png', latime=320)
+
     # the hunter's sign (Semnul vânătoarei): the crosshair from the author's icon (Surse/Kaia/
     # kaia_ember_iconita_semnul_vanatoarei.png), only the ring and its cross (not the speed lines by the finger); its
     # ink becomes white with that opacity, so the game tints it

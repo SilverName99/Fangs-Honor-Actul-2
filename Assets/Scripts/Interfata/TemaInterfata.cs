@@ -139,6 +139,12 @@ namespace FangsHonor.Interfata
         public Sprite stareIngrozit;
         [Tooltip("Vânat (Semnul vânătoarei al Kaiei): toți îl lovesc mai sigur și mai tare.")]
         public Sprite stareVanat;
+        [Tooltip("Otrăvit (Cuțitul otrăvit al lui Finn): pierde viață la fiecare tură, prin armură.")]
+        public Sprite stareOtrava;
+        [Tooltip("În umbră (Pas în umbră al lui Finn): greu de nimerit până la tura lui următoare.")]
+        public Sprite stareUmbra;
+        [Tooltip("Pândă (după Pas în umbră): următorul cuțit al lui Finn e sigur critic.")]
+        public Sprite stareCriticSigur;
 
         [Header("Bara de viață și armură de deasupra luptătorilor (a autorului, 14 decembrie 2026)")]
         [Tooltip("Bara goală: rama de bronz cu interiorul întunecat (spatele barei).")]

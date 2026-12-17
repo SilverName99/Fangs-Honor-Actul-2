@@ -280,8 +280,11 @@ namespace FangsHonor.Lupta
             const float tRip = 0.85f;                                // when he answers: the blow has been read by then
             // the glaive and the roar reach the foes one after the other: each answers in turn, and the glaive flies back
             float pasTinta = a.vizual == EfectVizual.Glaive ? LuminaInLovitura.k_PasGlaive : a.vizual == EfectVizual.Raget ? LuminaInLovitura.k_PasRaget : 0f;
+            // Finn's knives fly a moment before they strike, so they are seen spinning: the ones struck answer as they land
+            bool cutit = a.vizual == EfectVizual.Cutit || a.vizual == EfectVizual.CutitOtravit;
+            float zbor = cutit ? LuminaInLovitura.k_ZborCutit : 0f;
             float durataTot = durata + (iRip >= 0 ? 0.95f : 0f)      // they stay in the middle a little longer
-                            + Mathf.Max(0, arata.Count - 1) * pasTinta + (a.vizual == EfectVizual.Glaive ? LuminaInLovitura.k_IntoarcereGlaive : 0f);
+                            + Mathf.Max(0, arata.Count - 1) * pasTinta + (a.vizual == EfectVizual.Glaive ? LuminaInLovitura.k_IntoarcereGlaive : 0f) + zbor;
             if (iRip >= 0)
             {
                 if (m_SangeAt == null)
@@ -365,7 +368,16 @@ namespace FangsHonor.Lupta
                 // the striker, lunging a little towards his target; when he is answered, struck in his turn
                 float avantAcum = avant * Mathf.Sin(Mathf.Clamp01((t - venire * 0.5f) / (impact * 1.6f)) * Mathf.PI * 0.5f) * w;
                 Loc lAt;
-                if (!raspunde) lAt = Aseaza(m_Atacator, imAt, atacator.imagini, bAt, w, LaEcran(fAt), sens * avantAcum, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
+                if (!raspunde)
+                {
+                    var cAt = new Color(nuanta.r, nuanta.g, nuanta.b, vizibil);
+                    if (a.vizual == EfectVizual.Umbra)   // Pas în umbră: he darkens and fades a little into the shadow
+                    {
+                        float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - impact - 0.15f) / 0.6f));
+                        cAt = new Color(cAt.r * Mathf.Lerp(1f, 0.5f, u), cAt.g * Mathf.Lerp(1f, 0.5f, u), cAt.b * Mathf.Lerp(1f, 0.6f, u), cAt.a * Mathf.Lerp(1f, 0.85f, u));
+                    }
+                    lAt = Aseaza(m_Atacator, imAt, atacator.imagini, bAt, w, LaEcran(fAt), sens * avantAcum, cAt);
+                }
                 else
                 {
                     var rr = rip.rez;
@@ -425,12 +437,14 @@ namespace FangsHonor.Lupta
                         continue;
                     }
                     // the glaive's foes and the roar's answer one after the other, as it reaches each (asked by the author)
-                    float dupaT = dupa - i * pasTinta;
+                    float dupaT = dupa - i * pasTinta - zbor;
                     bool atins = loveste && !r.ratat && !r.oprit && !r.doarArata;   // struck for real: he jolts, flashes red and bleeds
                     bool tresare = a.vizual == EfectVizual.Raget && !r.ratat && !r.doarArata;   // the roar's wave shakes him
                     float tremur = !atins && !tresare && !(r.oprit && dupaT > 0f) || dupaT < 0f ? 0f : Mathf.Sin(dupaT * 70f) * Mathf.Exp(-dupaT * 9f) * (atins ? 0.12f : tresare ? 0.09f : 0.05f);
                     float inapoi = r.doarArata ? 0f : (r.ratat ? impingere * 1.5f : r.oprit ? impingere * 0.35f : impingere) * Mathf.Clamp01(dupaT / 0.3f) * w;   // a miss: he leaps aside
                     var rosu = !atins || dupaT < 0f ? Color.white : Color.Lerp(new Color(1f, 0.5f, 0.45f), Color.white, Mathf.Clamp01(dupaT / 0.35f));
+                    if (atins && a.vizual == EfectVizual.CutitOtravit && dupaT > 0.15f)   // the poison takes him: a sickly green tint
+                        rosu = Color.Lerp(rosu, new Color(0.74f, 1f, 0.6f), Mathf.Clamp01((dupaT - 0.15f) / 0.35f));
                     var lt = Aseaza(m_Tinte[i], imTinte[i], r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), sens * (inapoi + tremur),
                                     new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil));
                     m_LocTinte.Add(lt);

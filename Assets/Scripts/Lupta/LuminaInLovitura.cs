@@ -106,6 +106,15 @@ namespace FangsHonor.Lupta
                 case EfectVizual.Semn:
                     for (int i = 0; i < tinte.Count; i++) Semn(tinte[i], dupa, efecte);
                     break;
+                case EfectVizual.Cutit:
+                    Cutite(at, tinte, dupa, efecte, false);
+                    break;
+                case EfectVizual.CutitOtravit:
+                    Cutite(at, tinte, dupa, efecte, true);
+                    break;
+                case EfectVizual.Umbra:
+                    Umbra(at, dupa, efecte);
+                    break;
             }
             // a blow stopped by a shield of light: the shield in front of the one struck, breaking into shards
             for (int i = 0; i < tinte.Count && i < m_Rez.Count; i++)
@@ -420,6 +429,176 @@ namespace FangsHonor.Lupta
             Rotund(Ia(EfecteLumina.Halou, k_Fata), c, d * 1.4f, new Color(1f, 0.2f, 0.1f, 0.3f * a));
             Inalt(IaNormal(m_Ef.semn, k_Fata), c, d * 1.08f, rot, new Color(0.12f, 0.02f, 0.02f, 0.7f * a));   // the dark edge
             Inalt(IaNormal(m_Ef.semn, k_Fata), c, d, rot, new Color(0.95f, 0.18f, 0.1f, a));
+        }
+
+        // ---------------------------------------------------------------- Finn
+
+        /// <summary>How long Finn's knife flies before it strikes, after the strike's usual moment (the ones struck answer
+        /// then). It leaves his hand <see cref="k_PlecareCutit"/> before that moment.</summary>
+        public const float k_ZborCutit = 0.2f;
+        const float k_PlecareCutit = -0.05f;
+
+        /// <summary>The colour of poison in the light: a sickly green.</summary>
+        static readonly Color k_Verde = new Color(0.55f, 1f, 0.25f, 1f);
+
+        /// <summary>Where a knife is at <paramref name="t"/> (seconds since the strike's usual moment), its turn, and how
+        /// much it shows.</summary>
+        struct PozCutit { public Vector2 p; public float unghi, alfa; public bool zboara; }
+
+        PozCutit Cutit(Vector2 mana, Lovitura.Loc lt, LuptaPeRunde.Rezultat r, float t)
+        {
+            var tinta = Piept(lt);
+            if (r.ratat) tinta += new Vector2(m_Sens * lt.latime * 0.05f, lt.inaltime * 0.24f);   // over his shoulder, as he leaps aside
+            var d = tinta - mana;
+            float dir = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
+            float h = lt.inaltime;
+            if (t <= k_ZborCutit)
+            {
+                // spinning on a low arc, two turns, landing tip first (asked by the author: it flies spinning)
+                float u = Mathf.Clamp01((t - k_PlecareCutit) / (k_ZborCutit - k_PlecareCutit));
+                var p = Vector2.Lerp(mana, tinta, u) + new Vector2(0f, Mathf.Sin(u * Mathf.PI) * h * 0.05f);
+                return new PozCutit { p = p, unghi = dir - m_Sens * 720f * (1f - u), alfa = Mathf.Clamp01((t - k_PlecareCutit) / 0.03f), zboara = true };
+            }
+            float s = t - k_ZborCutit;
+            var n = d.normalized;
+            if (r.ratat)   // on past him, still spinning, and gone
+            {
+                float v = d.magnitude / (k_ZborCutit - k_PlecareCutit);
+                return new PozCutit { p = tinta + n * v * s, unghi = dir - m_Sens * 720f * s / (k_ZborCutit - k_PlecareCutit) * 0.5f, alfa = Mathf.Clamp01(1f - s / 0.2f), zboara = true };
+            }
+            if (r.oprit)   // it rings off the shield of light and falls
+            {
+                var p = tinta - n * h * 0.1f + new Vector2(-m_Sens * h * 0.35f * s, h * 0.5f * s - h * 2.2f * s * s);
+                return new PozCutit { p = p, unghi = dir + m_Sens * 600f * s, alfa = Mathf.Clamp01(1f - s / 0.35f), zboara = false };
+            }
+            // in him: it stays a moment where it went in, moving with him, then goes
+            return new PozCutit { p = Piept(lt) - n * h * 0.035f, unghi = dir, alfa = Mathf.Clamp01(1f - (s - 0.2f) / 0.12f), zboara = false };
+        }
+
+        /// <summary>
+        /// Finn's knives (asked by the author): the Act 1 throwing knife flies spinning from his hand to each foe struck, all
+        /// at once (Cuțitele gemene: one knife to each of the two in the column, from the points of
+        /// <see cref="Abilitate.palme"/>). It stays a moment in the one it strikes; a miss flies on past him; a shield of
+        /// light sends it falling. The poisoned one's tip leaves a greenish trail, with drops falling from it, and a green
+        /// puff rises where it strikes.
+        /// </summary>
+        void Cutite(Lovitura.Loc at, IList<Lovitura.Loc> tinte, float dupa, float efecte, bool otravit)
+        {
+            if (m_Ef.cutit == null) return;
+            float lung = at.inaltime * 0.22f;   // bigger than the knives in his belt, so it is seen flying
+            var sb = m_Ef.cutit.bounds;
+            for (int i = 0; i < tinte.Count; i++)
+            {
+                var r = i < m_Rez.Count ? m_Rez[i] : default;
+                if (r.doarArata) continue;
+                var mana = m_A.palme != null && m_A.palme.Length > 0 ? Punct(at, m_A.palme[Mathf.Min(i, m_A.palme.Length - 1)]) : Palma(at);
+                var lt = tinte[i];
+                if (dupa < k_PlecareCutit) continue;
+                var c = Cutit(mana, lt, r, dupa);
+                Vector2 Varf(PozCutit q) => q.p + (Vector2)(Quaternion.Euler(0f, 0f, q.unghi) * new Vector3(lung * 0.5f, 0f, 0f));
+
+                if (otravit)
+                {
+                    // the green trail its tip leaves: a soft ribbon through where the tip was (it curls, as the knife spins),
+                    // thinning and fading behind
+                    Vector2 prev = Vector2.zero;
+                    bool are = false;
+                    for (int k = 0; k <= 40; k++)
+                    {
+                        float tk = dupa - k * 0.005f;
+                        if (tk < k_PlecareCutit) break;
+                        var q = Cutit(mana, lt, r, tk);
+                        if (!q.zboara) { are = false; continue; }
+                        var v = Varf(q);
+                        float f = 1f - k / 41f;
+                        if (are)
+                        {
+                            var dv = v - prev;   // each piece reaches well into the next, so the ribbon runs on without gaps
+                            Fir(Ia(EfecteLumina.Halou, k_Fata), prev - dv * 0.6f, v + dv * 0.6f, lung * Mathf.Lerp(0.04f, 0.12f, f),
+                                new Color(k_Verde.r, k_Verde.g, k_Verde.b, 0.5f * f * q.alfa * efecte));
+                        }
+                        prev = v;
+                        are = true;
+                    }
+                    if (c.zboara) Rotund(Ia(EfecteLumina.Halou, k_Fata), Varf(c), lung * 0.4f, new Color(k_Verde.r, k_Verde.g, k_Verde.b, 0.55f * c.alfa * efecte));
+                    // drops of poison falling from its way
+                    for (int j = 0; j < 5; j++)
+                    {
+                        float tj = k_PlecareCutit + (j + 0.5f) / 5f * (k_ZborCutit - k_PlecareCutit);
+                        float s = dupa - tj;
+                        if (s < 0f || s > 0.45f) continue;
+                        var q = Cutit(mana, lt, r, tj);
+                        var p = Varf(q) + new Vector2(0f, -lt.inaltime * 1.4f * s * s - lt.inaltime * 0.05f * s);
+                        Rotund(Ia(EfecteLumina.Scanteie, k_Fata), p, lung * 0.1f, new Color(k_Verde.r, k_Verde.g, k_Verde.b, 0.9f * (1f - s / 0.45f) * efecte));
+                    }
+                }
+
+                if (c.alfa > 0f)
+                    Inalt(IaNormal(m_Ef.cutit, r.ratat || c.zboara ? k_Fata : k_Peste), c.p, lung * sb.size.y / sb.size.x, c.unghi, new Color(1f, 1f, 1f, c.alfa * efecte));
+
+                // where it strikes: a quick glint, and for the poisoned one a green puff with motes rising from him
+                float dupaT = dupa - k_ZborCutit;
+                if (dupaT < 0f || r.ratat) continue;
+                var piept = Piept(lt);
+                float fl = Mathf.Exp(-dupaT * 14f) * efecte;
+                if (fl > 0.02f) Rotund(Ia(EfecteLumina.Halou, k_Peste), piept, lt.inaltime * 0.16f, new Color(1f, 0.95f, 0.85f, 0.6f * fl));
+                if (otravit && !r.oprit)
+                {
+                    float pf = Mathf.Clamp01(dupaT / 0.12f) * Mathf.Clamp01((1.1f - dupaT) / 0.5f) * efecte;
+                    Rotund(Ia(EfecteLumina.Halou, k_Fata), piept, lt.inaltime * Mathf.Lerp(0.3f, 0.65f, Mathf.Clamp01(dupaT / 0.5f)), new Color(k_Verde.r, k_Verde.g, k_Verde.b, 0.4f * pf));
+                    for (int j = 0; j < 12; j++)
+                    {
+                        float z1 = Zar(i * 37 + j), z2 = Zar(i * 37 + j + 12), z3 = Zar(i * 37 + j + 24);
+                        float s = dupaT - z3 * 0.35f;
+                        float viata = 0.5f + 0.4f * z2;
+                        if (s < 0f || s > viata) continue;
+                        float u = s / viata;
+                        var p = piept + new Vector2((z1 - 0.5f) * lt.latime * 0.45f + Mathf.Sin(u * 7f + j) * lt.latime * 0.03f, lt.inaltime * (u * 0.35f - 0.12f + 0.1f * z2));
+                        Rotund(Ia(EfecteLumina.Scanteie, k_Fata), p, lt.inaltime * Mathf.Lerp(0.025f, 0.05f, z3), new Color(k_Verde.r, k_Verde.g, k_Verde.b, Mathf.Sin(u * Mathf.PI) * efecte));
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Pas în umbră: dark smoke rises from the ground round him and wraps him (some behind him, some over him, thinner),
+        /// on a dark pool spreading under his feet, while his image darkens (in <see cref="Lovitura"/>).
+        /// </summary>
+        void Umbra(Lovitura.Loc at, float dupa, float efecte)
+        {
+            if (dupa < -0.05f) return;
+            float h = at.inaltime;
+            var fum = new Color(0.05f, 0.045f, 0.075f, 1f);
+            var fumDeschis = new Color(0.2f, 0.18f, 0.26f, 1f);   // the wisps over him: a little lighter, so they show on the dark fight
+            float jos = at.sus - h;
+            // the pool of shadow under him
+            float b = Mathf.Clamp01((dupa + 0.05f) / 0.35f) * efecte;
+            var pool = IaNormal(EfecteLumina.Halou, k_Spate);
+            var hb = EfecteLumina.Halou.bounds.size;
+            pool.transform.position = new Vector3(at.centru.x, jos + h * 0.04f, 0f);
+            pool.transform.localScale = new Vector3(at.latime * 1.5f / hb.x, h * 0.16f / hb.y, 1f);
+            pool.color = new Color(fum.r, fum.g, fum.b, 0.65f * b);
+            for (int j = 0; j < 30; j++)
+            {
+                float z1 = Zar(j), z2 = Zar(j + 30), z3 = Zar(j + 60);
+                float s = dupa + 0.05f - z3 * 0.5f;
+                float viata = 0.8f + 0.5f * z2;
+                if (s < 0f || s > viata) continue;
+                float u = s / viata;
+                bool inFata = j % 2 == 0;
+                // from the ground, rising and curling round him, growing and thinning
+                float x = at.centru.x + (z1 - 0.5f) * at.latime * 1.1f + Mathf.Sin(u * 4f + j) * at.latime * 0.1f;
+                float y = jos + h * (0.04f + u * Mathf.Lerp(0.5f, 1f, z2));
+                float d = h * Mathf.Lerp(0.2f, 0.55f, u) * Mathf.Lerp(0.8f, 1.2f, z3);
+                float a = Mathf.Sin(u * Mathf.PI) * (inFata ? 0.45f : 0.85f) * efecte;
+                var cf = inFata ? fumDeschis : fum;
+                // a wisp: taller than wide, leaning as it sways, thinner as it rises
+                var sr = IaNormal(EfecteLumina.Halou, inFata ? k_Fata : k_Spate);
+                sr.transform.position = new Vector3(x, y, 0f);
+                sr.transform.localScale = new Vector3(d * Mathf.Lerp(0.75f, 0.4f, u) / hb.x, d * Mathf.Lerp(1.1f, 1.7f, u) / hb.y, 1f);
+                sr.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Cos(u * 4f + j) * 18f);
+                sr.color = new Color(cf.r, cf.g, cf.b, a);
+            }
         }
 
         /// <summary>A pooled renderer drawing an ordinary picture (not light): the glaive, the sign.</summary>

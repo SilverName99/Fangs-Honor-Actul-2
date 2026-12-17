@@ -114,11 +114,49 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/
 $U --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Finn/finn_mers_test.txt"]'
 ```
 
-## În luptă (provizoriu)
+## În luptă
 
-- Fișa: `Surse/luptatori.txt` (cifre propuse de Claude și o singură abilitate, Cuțitul; **de hotărât** de autor).
-- Imaginile de lovitură: pozele de atac și lovit din Actul 1 (`finn_atac_act1.png`, `finn_lovit_act1.png`), puse pe aceeași pânză cu `Tools/img/lovituri_act1.py` (vezi `Surse/lovituri.txt`). Se generează din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului.
+- Fișa: `Surse/luptatori.txt`, cu cele 4 abilități de mai jos. Armura se numește acum „hainele din piele de mistreț” (tot 0, +1 pe nivel; doar numele e schimbat, ales de Claude).
 - Fața și portretul: din `Hot normal.png` (`Tools/img/pregateste_interfata.py`).
+- Desenul de pe câmp (`Finn.prefab`) e încă cel din Actul 1, în hainele vechi: imaginile loviturilor sunt în hainele noi (**de hotărât**: un desen de luptă în hainele din Actul 2).
+
+### Abilitățile, cu imaginile autorului (17 decembrie 2026)
+
+Autorul le-a făcut în ChatGPT; originalele stau în `Fangs&Honor Visual Novel/Actul 2/Personaje/Finn` și n-au fost atinse. Aici sunt copiate cu nume după regulă:
+
+| Aici | Originalul |
+|---|---|
+| `finn_cutitul_aruncat.png` | `Cuțitul aruncat.png` |
+| `finn_cutitele_gemene.png` | `Cuțitele gemene.png` |
+| `finn_pas_in_umbra.png` | `Pas în umbră.png` |
+| `finn_cutitul_otravit.png` | `Cuțitul otrăvit.png` |
+| `finn_lovit.png` | `Lovit.png` |
+| `finn_ferit.png` | `Ferit.png` |
+| `finn_cazut.png` | `Căzut.png` |
+| `finn_iconita_cutitul_aruncat.png`, `…_cutitele_gemene.png`, `…_pas_in_umbra.png`, `…_cutitul_otravit.png` | `Iconița Cuțitul aruncat.png`, `Iconița Cuțitele gemene.png`, `Iconița Pas în umbră.png`, `Iconița Cuțitul otrăvit.png` |
+| `finn_cutit_act1.png` | `Actul 1/Personaje/Finn/cutit_aruncat.png`: cuțitul care zboară (cerut de autor) |
+
+Vechile imagini provizorii (`finn_atac_act1.png`, `finn_lovit_act1.png` și „căzut”-ul din desenul de pe câmp) nu mai sunt folosite; vechea abilitate „Cuțitul” (`Finn_Lovitura.asset`) a rămas pe disc, nefolosită.
+
+**În joc:** `python Tools/img/curata_desen.py Surse/Finn/finn_<nume>.png Assets/Art/Lovituri/Finn_<Nume>.png --margin 4 --denoise 5` (CutitulAruncat, CutiteleGemene, PasInUmbra, CutitulOtravit, Lovit, Ferit, Cazut). Iconițele, cu `pregateste_interfata.py ... iconite`, în `Assets/Art/Interfata/Abilitati/Finn_*.png`. Cuțitul din zbor îl face `Tools/img/efecte_lumina.py` (`Assets/Art/Efecte/Lumina/Cutit.png`): desenul din Actul 1, fără aburul slab din jur, tăiat la ce se vede. Apoi, în Editor: `EfecteBuilder`, `InterfataBuilder`, `LovituraBuilder`, `LuptatoriBuilder`.
+
+**Mărimea**, față de desenul de pe câmp (`Finn_Stat.png`), după cap (de la ochi la bărbie). Potrivirea automată n-a mers (desenele diferă prea mult), așa că fața e măsurată pe grilă, în fiecare imagine (**ales de Claude**): Cuțitul aruncat și Cuțitul otrăvit 1,05 (în picioare, cu brațul întins; media celor două, care stau la fel), Cuțitele gemene 0,84 și Pas în umbră 0,81 (ghemuit), Lovit și Ferit 0,96, Căzut 0,30 (lungimea imaginii cam cât el în picioare).
+
+**Punctele** (`palme=`): mâna din care pleacă cuțitul la Cuțitul aruncat (0,875/0,14) și la Cuțitul otrăvit (0,85/0,18); la Cuțitele gemene, două puncte în mâna din față (0,77/0,53 și 0,75/0,57), ca să nu treacă un cuțit prin el din mâna din spate.
+
+**Abilitățile** (regulile, ale autorului; cifrele și ce era de hotărât, propuse de Claude, **de hotărât**):
+- **Cuțitul aruncat**: de la mijloc sau din spate, pe un inamic, oriunde. Dauna întreagă, critic +10 (22% cu al lui, față de 12%). Vine de departe, deci nu primește ripostă.
+- **Cuțitele gemene**: de la mijloc sau din spate (ca Cuțitul aruncat). Alegi un inamic, iar cuțitele îi lovesc pe toți din coloana lui, sus și jos, câte unul fiecăruia, cu 0,7 din daune. Dacă în coloană e unul singur, zboară un singur cuțit. La mouse se luminează amândoi.
+- **Pas în umbră**: de oriunde, pe el. Se retrage o coloană pe linia lui, schimbând locul cu cel din spate (dacă e deja în spate, rămâne pe loc; nu trece în spatele unui căzut). Capătă două stări:
+  - **În umbră**: 30 eschivă în plus, până la tura lui următoare;
+  - **Pândă**: următorul lui cuțit (orice abilitate care lovește) e sigur critic, dacă nimerește. Nu se stinge cu rundele; se duce la primul cuțit, nimerit sau ratat.
+- **Cuțitul otrăvit**: de oriunde, pe un inamic, oriunde. Daune mici (0,5) și **Otrăvit**: 2 viață la începutul fiecărei ture a lui, 3 ture. Spre deosebire de sângerare, otrava trece prin armură.
+
+**Efectele** (desenate în cod, fără credite; din cele 10 date, nu s-a folosit niciunul: soldul a rămas 1130):
+- Cuțitul din Actul 1 pleacă din mâna lui și zboară pe un arc mic, rotindu-se de două ori, și intră cu vârful în față în pieptul țintei, unde rămâne o clipă, cu o sclipire. Ținta tresare când ajunge cuțitul (lovitura cade cu 0,2 s mai târziu decât la celelalte, ca să se vadă zborul). Unul ratat trece pe lângă umărul lui și dispare; unul oprit de scutul de lumină sare înapoi și cade.
+- La Cuțitele gemene, două cuțite zboară deodată, câte unul spre fiecare inamic din coloană.
+- La Cuțitul otrăvit, vârful lasă în urmă o panglică verzuie care se răsucește odată cu cuțitul, cu picături care cad din ea; unde lovește, se ridică un nor verde cu bule, iar ținta se înverzește. Pe câmp, cât ține otrava, ținta are o tentă verde care respiră încet și câteva bule verzi care urcă de pe ea; iconița stării e picătura sângerării, făcută verde (`Tools/img/iconita_otrava.py`).
+- La Pas în umbră, în lovitură, fum întunecat urcă din pământ în jurul lui, pe o baltă de umbră, iar el se întunecă și se estompează puțin. Apoi, pe câmp, se retrage la locul din spate; acolo, până la tura lui, rămâne întunecat și puțin străveziu, pe o baltă de umbră. Iconițele stărilor: „În umbră”, iconița lui Pas în umbră; „Pândă”, steaua criticului din panou.
 
 ## Torța în pumn, pe drum, noaptea
 

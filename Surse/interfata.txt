@@ -135,6 +135,11 @@ stareZid=Assets/Art/Interfata/Abilitati/Bram_Zidul.png
 # stările Kaiei pe Ember: îngrozit (Răgetul), vânat (Semnul vânătoarei), cu iconițele abilităților făcute de autor
 stareIngrozit=Assets/Art/Interfata/Abilitati/KaiaEmber_Raget.png
 stareVanat=Assets/Art/Interfata/Abilitati/KaiaEmber_Semnul.png
+# stările lui Finn (17 decembrie 2026, alese de Claude): otrăvit, picătura sângerării făcută verde (Tools/img/iconita_otrava.py);
+# în umbră, iconița lui Pas în umbră, a autorului; pânda (următorul cuțit e sigur critic), steaua criticului din panou
+stareOtrava=Assets/Art/Interfata/Stari/Otrava.png
+stareUmbra=Assets/Art/Interfata/Abilitati/Finn_PasInUmbra.png
+stareCriticSigur=Assets/Art/Interfata/Mici/Critic.png
 
 # Bara de viață și armură de deasupra luptătorilor (autorul, 14 decembrie 2026; Actul 2/Personaje/Weathered Bronze Health
 # Bar.png și Empty Ornate Bronze Bar Frame.png, copiate în Surse/Interfata/bara_plina.png și bara_goala.png), tăiată în

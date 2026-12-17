@@ -55,6 +55,13 @@ namespace FangsHonor.Lupta
                 if (!pe.Contains(t)) pe.Insert(0, t);
                 return pe;
             }
+            if (a.peColoana)   // all alive in the target's column, high and low (Cuțitele gemene), the target first
+            {
+                int col = AsezareLupta.Loc(t.loc).coloana;
+                var pe = (t.aliat ? s.aliatiPusi : s.inamiciPusi).FindAll(l => l.Viu && l.loc >= 0 && l != t && AsezareLupta.Loc(l.loc).coloana == col);
+                pe.Insert(0, t);
+                return pe;
+            }
             var r = new List<InLupta> { t };
             if (a.ricoseuri > 0)   // the glaive (Kaia): it bounces on, each time to the nearest foe not struck yet, anywhere
             {
