@@ -16,8 +16,8 @@ public static class EfecteBuilder
 
     public static string Build()
     {
-        string[] imagini = { "Raza", "Scut", "Fulger", "Flux", "Arsura", "Orbit", "Glaive", "Semn", "Cutit" };
-        foreach (var n in imagini) Import($"{k_Folder}/{n}.png", n == "Orbit" || n == "Semn" ? 256 : n == "Glaive" || n == "Cutit" ? 512 : 2048);
+        string[] imagini = { "Raza", "Scut", "Fulger", "Flux", "Arsura", "Orbit", "Glaive", "Semn", "Cutit", "Fum" };
+        foreach (var n in imagini) Import($"{k_Folder}/{n}.png", n == "Orbit" || n == "Semn" ? 256 : n == "Glaive" || n == "Cutit" ? 512 : n == "Fum" ? 1024 : 2048);
 
         var matPath = $"{k_Folder}/Lumina.mat";
         var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
@@ -48,6 +48,7 @@ public static class EfecteBuilder
         ef.glaive = Sprite("Glaive");
         ef.semn = Sprite("Semn");
         ef.cutit = Sprite("Cutit");
+        ef.fum = Sprite("Fum");
         EditorUtility.SetDirty(ef);
         AssetDatabase.SaveAssets();
         return $"{k_Asset}: {imagini.Length} images, material {matPath}";

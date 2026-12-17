@@ -79,6 +79,19 @@ def main():
     ys, xs = np.nonzero(c[:, :, 3] > 0)
     salveaza(c[max(0, ys.min() - 2):ys.max() + 3, max(0, xs.min() - 2):xs.max() + 3], 'Cutit.png', latime=320)
 
+    # the smoke of Finn's Pas în umbră (generated, Surse/Efecte/lumina/fum.png): white smoke on black becomes white with
+    # its brightness as opacity, so the game can tint it dark; it fades out towards the frame's edges and is cut to it
+    f = np.array(Image.open(os.path.join(SRC, 'fum.png')).convert('RGB')).astype(np.float32)
+    l = f.max(axis=2)
+    alfa = np.clip((l - 12.0) / (150.0 - 12.0), 0, 1)   # its brightest wisps (~150 and up) fully opaque
+    h, w = alfa.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    margine = np.minimum(np.minimum(xx, w - 1 - xx) / (w * 0.08), np.minimum(yy, h - 1 - yy) / (h * 0.06))
+    alfa *= np.clip(margine, 0, 1)
+    ys, xs = np.nonzero(alfa > 0.02)
+    a = np.dstack([np.full_like(alfa, 255), np.full_like(alfa, 255), np.full_like(alfa, 255), alfa * 255])
+    salveaza(a[max(0, ys.min() - 8):ys.max() + 9, max(0, xs.min() - 8):xs.max() + 9], 'Fum.png', inaltime=900)
+
     # the hunter's sign (Semnul vânătoarei): the crosshair from the author's icon (Surse/Kaia/
     # kaia_ember_iconita_semnul_vanatoarei.png), only the ring and its cross (not the speed lines by the finger); its
     # ink becomes white with that opacity, so the game tints it

@@ -23,3 +23,4 @@ MonoBehaviour:
   glaive: {fileID: 21300000, guid: 7218038e348874e45bbddf70545d3bf2, type: 3}
   semn: {fileID: 21300000, guid: 295ab3375fc72934cbfc8a694d1e749d, type: 3}
   cutit: {fileID: 21300000, guid: bace64b4d56b9a24694272977d930b72, type: 3}
+  fum: {fileID: 21300000, guid: 2850f52d5ad9502478e6f1c8dfc685f1, type: 3}

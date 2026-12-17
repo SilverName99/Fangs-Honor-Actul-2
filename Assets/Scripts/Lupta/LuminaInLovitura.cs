@@ -568,8 +568,10 @@ namespace FangsHonor.Lupta
         {
             if (dupa < -0.05f) return;
             float h = at.inaltime;
-            var fum = new Color(0.05f, 0.045f, 0.075f, 1f);
-            var fumDeschis = new Color(0.2f, 0.18f, 0.26f, 1f);   // the wisps over him: a little lighter, so they show on the dark fight
+            var fum = new Color(0.05f, 0.045f, 0.075f, 1f);   // the pool on the ground
+            // the wisps: a dark violet grey, those over him a little lighter, so they show on the dark fight behind
+            var fumSpate = new Color(0.15f, 0.13f, 0.2f, 1f);
+            var fumDeschis = new Color(0.25f, 0.22f, 0.31f, 1f);
             float jos = at.sus - h;
             // the pool of shadow under him
             float b = Mathf.Clamp01((dupa + 0.05f) / 0.35f) * efecte;
@@ -591,13 +593,30 @@ namespace FangsHonor.Lupta
                 float y = jos + h * (0.04f + u * Mathf.Lerp(0.5f, 1f, z2));
                 float d = h * Mathf.Lerp(0.2f, 0.55f, u) * Mathf.Lerp(0.8f, 1.2f, z3);
                 float a = Mathf.Sin(u * Mathf.PI) * (inFata ? 0.45f : 0.85f) * efecte;
-                var cf = inFata ? fumDeschis : fum;
-                // a wisp: taller than wide, leaning as it sways, thinner as it rises
-                var sr = IaNormal(EfecteLumina.Halou, inFata ? k_Fata : k_Spate);
-                sr.transform.position = new Vector3(x, y, 0f);
-                sr.transform.localScale = new Vector3(d * Mathf.Lerp(0.75f, 0.4f, u) / hb.x, d * Mathf.Lerp(1.1f, 1.7f, u) / hb.y, 1f);
-                sr.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Cos(u * 4f + j) * 18f);
-                sr.color = new Color(cf.r, cf.g, cf.b, a);
+                var cf = inFata ? fumDeschis : fumSpate;
+                if (m_Ef.fum != null)
+                {
+                    // a wisp of the generated smoke, rising from its foot, leaning as it sways, stretching as it goes up
+                    var sr = IaNormal(m_Ef.fum, inFata ? k_Fata : k_Spate);
+                    var fb = m_Ef.fum.bounds.size;
+                    float hf = d * Mathf.Lerp(1.6f, 2.4f, u), k = hf / fb.y;
+                    float ung = Mathf.Cos(u * 3f + j) * 14f + (z1 - 0.5f) * 30f;
+                    sr.flipX = z2 > 0.5f;
+                    var jos2 = new Vector2(x, y - d * 0.6f);   // its foot, low by him
+                    sr.transform.localRotation = Quaternion.Euler(0f, 0f, ung);
+                    sr.transform.localScale = new Vector3(k * Mathf.Lerp(1.6f, 2.1f, u), k, 1f);   // wider than the thin wisp it was
+                    sr.transform.position = jos2 + (Vector2)(Quaternion.Euler(0f, 0f, ung) * new Vector3(0f, hf * 0.5f, 0f));
+                    sr.color = new Color(cf.r, cf.g, cf.b, Mathf.Min(1f, a * 1.25f));
+                }
+                else
+                {
+                    // without it: a soft wisp, taller than wide, leaning as it sways, thinner as it rises
+                    var sr = IaNormal(EfecteLumina.Halou, inFata ? k_Fata : k_Spate);
+                    sr.transform.position = new Vector3(x, y, 0f);
+                    sr.transform.localScale = new Vector3(d * Mathf.Lerp(0.75f, 0.4f, u) / hb.x, d * Mathf.Lerp(1.1f, 1.7f, u) / hb.y, 1f);
+                    sr.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Cos(u * 4f + j) * 18f);
+                    sr.color = new Color(cf.r, cf.g, cf.b, a);
+                }
             }
         }
 

@@ -21,6 +21,8 @@ Am ales câte una (aici, cu numele scurt), iar cealaltă e în `variante/`:
 
 Credite: 10 imagini Seedream (15) și 2 GPT Image (2,5), în total **17,5 credite** din cele 25 date de autor.
 
+**Fumul lui Pas în umbră** (Finn; cerut de autor pe 17 decembrie 2026, după ce fumul din cod ieșea prea slab): `fum.png`, un fir de fum alb pe negru, **Nano Banana 3**, 2K, 2:3, o singură imagine, 0,75 credite (1130 → 1129,25). Promptul: *A single wisp of smoke rising and curling upward, soft and thin, isolated in the middle of the frame. Pure white smoke on a pure solid black background, no other light, no ground, no floor, no particles, no text. The plume starts narrow at the bottom, rises in soft curling tendrils and fades out at the top; its edges are soft and wispy, with fine swirls inside. Real smoke photographed against black, high detail, centered, with empty black space all around it.* Nu e lumină: `efecte_lumina.py` îl face alb, cu luminozitatea ca opacitate (12 → 0, 150 și peste → plin), estompat spre marginile cadrului, iar jocul îl colorează violet-închis.
+
 Prompturile (pe scurt; toate cu *isolated on a pure solid black background, nothing else*, în afară de urmă și semn):
 - raza: *a single vertical shaft of holy warm golden light falling straight down from the top edge of the frame to the bottom edge, a bright white-gold core with soft glowing edges, faint drifting sparks and tiny embers, a little wider at the bottom where it strikes the ground with a small bright glow*;
 - scutul: *an oval magical shield made purely of warm golden light, taller than wide, seen straight from the front, a translucent glowing surface with a bright luminous rim, faint concentric rings, a softly glowing sigil of an open palm at its centre*;

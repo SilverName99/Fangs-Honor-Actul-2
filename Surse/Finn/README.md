@@ -152,11 +152,11 @@ Vechile imagini provizorii (`finn_atac_act1.png`, `finn_lovit_act1.png` și „c
   - **Pândă**: următorul lui cuțit (orice abilitate care lovește) e sigur critic, dacă nimerește. Nu se stinge cu rundele; se duce la primul cuțit, nimerit sau ratat.
 - **Cuțitul otrăvit**: de oriunde, pe un inamic, oriunde. Daune mici (0,5) și **Otrăvit**: 2 viață la începutul fiecărei ture a lui, 3 ture. Spre deosebire de sângerare, otrava trece prin armură.
 
-**Efectele** (desenate în cod, fără credite; din cele 10 date, nu s-a folosit niciunul: soldul a rămas 1130):
+**Efectele** (desenate în cod, în afară de fum; din cele 10 credite date, 0,75: soldul 1130 → 1129,25):
 - Cuțitul din Actul 1 pleacă din mâna lui și zboară pe un arc mic, rotindu-se de două ori, și intră cu vârful în față în pieptul țintei, unde rămâne o clipă, cu o sclipire. Ținta tresare când ajunge cuțitul (lovitura cade cu 0,2 s mai târziu decât la celelalte, ca să se vadă zborul). Unul ratat trece pe lângă umărul lui și dispare; unul oprit de scutul de lumină sare înapoi și cade.
 - La Cuțitele gemene, două cuțite zboară deodată, câte unul spre fiecare inamic din coloană.
 - La Cuțitul otrăvit, vârful lasă în urmă o panglică verzuie care se răsucește odată cu cuțitul, cu picături care cad din ea; unde lovește, se ridică un nor verde cu bule, iar ținta se înverzește. Pe câmp, cât ține otrava, ținta are o tentă verde care respiră încet și câteva bule verzi care urcă de pe ea; iconița stării e picătura sângerării, făcută verde (`Tools/img/iconita_otrava.py`).
-- La Pas în umbră, în lovitură, fum întunecat urcă din pământ în jurul lui, pe o baltă de umbră, iar el se întunecă și se estompează puțin. Apoi, pe câmp, se retrage la locul din spate; acolo, până la tura lui, rămâne întunecat și puțin străveziu, pe o baltă de umbră. Iconițele stărilor: „În umbră”, iconița lui Pas în umbră; „Pândă”, steaua criticului din panou.
+- La Pas în umbră, în lovitură, fire de fum violet-închis urcă din pământ și se răsucesc în jurul lui, pe o baltă de umbră, iar el se întunecă și se estompează puțin. Fumul e generat (cerut de autor, 17 decembrie 2026, după ce fumul desenat în cod ieșea prea slab): un fir de fum alb pe negru, cu Nano Banana 3 (2K, 2:3, 0,75 credite), în `Surse/Efecte/lumina/fum.png`. `Tools/img/efecte_lumina.py` îl face alb, cu luminozitatea ca opacitate (`Assets/Art/Efecte/Lumina/Fum.png`), iar jocul îl colorează. Fiecare fir e unul din cele ~30 de copii, întoarse și lățite. Apoi, pe câmp, se retrage la locul din spate; acolo, până la tura lui, rămâne întunecat și puțin străveziu, pe o baltă de umbră. Iconițele stărilor: „În umbră”, iconița lui Pas în umbră; „Pândă”, steaua criticului din panou.
 
 ## Torța în pumn, pe drum, noaptea
 

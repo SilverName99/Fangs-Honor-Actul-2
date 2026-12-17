@@ -45,6 +45,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Cuțitul de aruncat al lui Finn în zbor (desenul din Actul 1; o imagine cu transparență, cu vârful spre dreapta).")]
         public Sprite cutit;
 
+        [Tooltip("Un fir de fum care urcă (generat, alb pe transparent; jocul îl colorează): fumul lui Pas în umbră.")]
+        public Sprite fum;
+
         static EfecteLumina s_Toate;
         static Sprite s_Halou, s_Scanteie;
 
