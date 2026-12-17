@@ -1932,26 +1932,36 @@
   {
    "grow": "rasa_spate",
    "under": [
-    "rasa_fata"
+    "rasa_fata",
+    "tabard_jos"
    ],
    "polygon": [
     [
      440,
-     1380
+     1120
     ],
     [
-     600,
-     1380
+     565,
+     1120
     ],
     [
-     600,
+     565,
      1520
     ],
     [
      440,
      1520
     ]
-   ]
+   ],
+   "copy_from": {
+    "piece": "rasa_fata",
+    "offset": [
+     50,
+     0
+    ],
+    "shade": 0.8,
+    "feather": 10
+   }
   },
   {
    "grow": "picior_fata",
