@@ -5,8 +5,8 @@ moments=Surse/Baum/momente.txt
 theme=Assets/Art/Interfata/Tema.asset
 program=Surse/Baum/program.txt
 start=harta
-steps=Assets/Audio/Baum/pasi.mp3
-door=Assets/Audio/Baum/usa.mp3
+steps=Assets/Audio/Baum/efecte/pasi.mp3
+door=Assets/Audio/Baum/efecte/usa.mp3
 # ploaia și ceața (tasta V), afară
 weather=Surse/Baum/vreme.txt
 
@@ -21,26 +21,33 @@ view=taverna_etaj|Camera de sus|taverna|Surse/Baum/taverna_etaj.txt|Assets/Art/B
 view=taverna_pivnita|Pivnița|taverna_parter|Surse/Baum/taverna_pivnita.txt|Assets/Art/Baum/TavernaPivnita|1
 view=piata|Piața|harta|Surse/Baum/piata.txt|Assets/Art/Baum/Piata|0
 
-# ambianța, ca în Actul 1 (data/sunete.json): satul ziua și noaptea
-sound=harta|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|1|1|0|0||
+# Sunetele, ca în Actul 1 (data/sunete.json; cerut de autor, 18 decembrie 2026). Fișierele sunt cele pe care le
+# folosește jocul Actului 1 acum, luate de pe site-ul lui (assets/sunete/ambianta, efecte, muzica), doar pe PC, în
+# Assets/Audio/Baum/. Câteva diferă de cele din folderul Actului 1 (sat_noapte, padure_zi, muzica de final): cele de pe
+# site sunt mai noi. O scenă fără sunet al ei îl ia pe al celei de deasupra (loc → zonă → hartă).
+# ambianța, ca în Actul 1: satul ziua și noaptea
+sound=harta|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|1|0|0||
 # afară la casă satul se aude puțin mai încet; în bucătărie și în camere, prin pereți (puțin ziua, mult noaptea), iar
 # în bucătărie peste el focul din vatră
-sound=casa|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|0.9|0.8|0|0||
-sound=bucatarie|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|0.75|0.8|1|2|Assets/Audio/Baum/casa.mp3|1
-sound=camera_vale|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|0.75|0.8|1|2||
-sound=camera_mama|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|0.75|0.8|1|2||
+sound=casa|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|0.9|0.8|0|0||
+sound=bucatarie|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|0.75|0.8|1|2|Assets/Audio/Baum/ambianta/casa.mp3|1
+sound=camera_vale|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|0.75|0.8|1|2||
+sound=camera_mama|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|0.75|0.8|1|2||
 # taverna: muzica ei, înfundată de afară și de sus, clară în sală; cât e închisă (2–9), satul (Actul 1)
-sound=taverna|Assets/Audio/Baum/taverna_muzica.mp3||0.8|0.8|2|2||
-sound_hour=taverna|Assets/Audio/Baum/sat_noapte.mp3|02:00|05:00|0.8|0
-sound_hour=taverna|Assets/Audio/Baum/sat_zi.mp3|05:00|09:00|0.9|0
-sound=taverna_parter|Assets/Audio/Baum/taverna_muzica.mp3||1|1|0|0||
-sound=taverna_etaj|Assets/Audio/Baum/taverna_muzica.mp3||0.7|0.7|2|2||
-sound_hour=taverna_etaj|Assets/Audio/Baum/sat_noapte.mp3|02:00|05:00|0.8|0
-sound_hour=taverna_etaj|Assets/Audio/Baum/sat_zi.mp3|05:00|09:00|0.75|1
-sound=taverna_pivnita|Assets/Audio/Baum/taverna_muzica.mp3||0.6|0.6|2|2||
+sound=taverna|Assets/Audio/Baum/ambianta/taverna_muzica.mp3||0.8|0.8|2|2||
+sound_hour=taverna|Assets/Audio/Baum/ambianta/sat_noapte.mp3|02:00|05:00|0.8|0
+sound_hour=taverna|Assets/Audio/Baum/ambianta/sat_zi.mp3|05:00|09:00|0.9|0
+sound=taverna_parter|Assets/Audio/Baum/ambianta/taverna_muzica.mp3||1|1|0|0||
+sound=taverna_etaj|Assets/Audio/Baum/ambianta/taverna_muzica.mp3||0.7|0.7|2|2||
+sound_hour=taverna_etaj|Assets/Audio/Baum/ambianta/sat_noapte.mp3|02:00|05:00|0.8|0
+sound_hour=taverna_etaj|Assets/Audio/Baum/ambianta/sat_zi.mp3|05:00|09:00|0.75|1
+sound=taverna_pivnita|Assets/Audio/Baum/ambianta/taverna_muzica.mp3||0.6|0.6|2|2||
 # piața: zgomotul ei ziua, satul noaptea și de la 20
-sound=piata|Assets/Audio/Baum/piata.mp3|Assets/Audio/Baum/sat_noapte.mp3|1|0.8|0|0||
-sound_hour=piata|Assets/Audio/Baum/sat_noapte.mp3|20:00|05:00|0.8|0
+sound=piata|Assets/Audio/Baum/ambianta/piata.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
+sound_hour=piata|Assets/Audio/Baum/ambianta/sat_noapte.mp3|20:00|05:00|0.8|0
 # cât de tare e fiecare fișier față de celelalte (Actul 1: data/aranjare/volume_sunete.json) și ușa încuiată
-file_volume=Assets/Audio/Baum/taverna_muzica.mp3|1.05
-locked=Assets/Audio/Baum/usa_incuiata.mp3
+file_volume=Assets/Audio/Baum/ambianta/taverna_muzica.mp3|1.05
+file_volume=Assets/Audio/Baum/ambianta/biserica.mp3|0.9
+file_volume=Assets/Audio/Baum/ambianta/moara_vant.mp3|0.75
+file_volume=Assets/Audio/Baum/ambianta/campuri.mp3|0.75
+locked=Assets/Audio/Baum/efecte/usa_incuiata.mp3

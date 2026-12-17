@@ -1,5 +1,5 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
-miriam_gateste|1048.54|301.00|2.0000
-miriam_cina|1049.60|322.70|1.9346
+miriam_gateste|1049.88|332.86|2.0000
+miriam_cina|564.42|387.83|1.9346

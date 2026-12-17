@@ -43,6 +43,25 @@ AURIU = (255 / 255, 214 / 255, 120 / 255)
 CONTUR = (255 / 255, 225 / 255, 150 / 255)
 
 
+def cu_aranjare(spec, spec_cale):
+    """Ce a așezat autorul în editorul satului (Tools/img/sat_editor.py), din <vedere>.aranjare.txt de lângă
+    specificație: locul și mărimea personajelor."""
+    cale = os.path.splitext(spec_cale)[0] + '.aranjare.txt'
+    if not os.path.exists(cale):
+        return spec
+    a = citeste(cale)
+    locuri = {f.split('|')[0]: f.split('|')[1:4] for f in a.get('personaj_loc', [])}
+    noi = []
+    for linie in spec.get('personaj', []):
+        f = linie.split('|')
+        if f[0] in locuri:
+            f[2:5] = locuri[f[0]]
+        noi.append('|'.join(f))
+    if noi:
+        spec['personaj'] = noi
+    return spec
+
+
 def citeste(cale):
     d = {}
     with open(cale, encoding='utf-8') as f:
@@ -224,7 +243,7 @@ def geam(harta, x, y, w, h, scara=2.0):
 def main():
     spec_cale, iesire = sys.argv[1], sys.argv[2]
     radacina = os.getcwd()
-    spec = citeste(spec_cale)
+    spec = cu_aranjare(citeste(spec_cale), spec_cale)
     os.makedirs(iesire, exist_ok=True)
     benzi = [(float(a), float(b)) for a, b in (x.split('|') for x in spec.get('estompare', []))]
     tranzitie = float(spec.get('tranzitie', ['0.08'])[0])

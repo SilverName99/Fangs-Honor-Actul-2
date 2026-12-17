@@ -151,3 +151,28 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   - un loc fără sunet al lui îl ia pe al zonei, iar o zonă pe al hărții;
   - același fișier nu repornește de la un loc la altul: i se potrivesc doar volumul și filtrul.
 - **Credite**: 1,5 (porumbeii): 1118,75 → 1117,25.
+
+## Editorul satului (18 decembrie 2026, cerut de autor)
+
+Autorul așază singur personajele și trasează limitele găinilor și porumbeilor:
+
+```
+python Tools/img/sat_editor.py Surse/Baum/<vedere>.txt _teste/editor/<vedere>.html
+```
+
+Pagina (cu imaginile înăuntru, deci doar pe PC) salvează `<vedere>.aranjare.txt`, care se pune lângă specificație, în `Surse/Baum/`. Apoi `sat_imagini.py` și `SatBuilder.cs` o citesc peste specificație:
+- `personaj_loc=<id>|<x>|<y>|<mărime>`: locul și mărimea fiecărui personaj;
+- `gaini_zona=<x,y> ...`: conturul în care umblă găinile (sau porumbeii), care nu ies din el nici pe drum.
+
+Primele aranjări ale autorului:
+- găinile, în curtea dintre uși și fântână, deasupra gardului;
+- Miriam la oală, puțin mai jos;
+- Miriam la cină, la masa din stânga.
+
+## Sunetele, toate (18 decembrie 2026)
+
+- Toate cele 62 de sunete din `data/sunete.json` ale Actului 1 (ambianțe, efecte, muzică) sunt luate de pe site, cum le folosește jocul acum, în `Assets/Audio/Baum/ambianta`, `efecte`, `muzica`, doar pe PC.
+- Față de folderul Actului 1, sunt mai noi pe site: `sat_noapte`, `padure_zi`, `campsite`, `casa`, `piata`, `poarta`, `padure_noapte`, `sat_zi` și muzica `final`.
+- Fișierele care stăteau separat în folder (`moara_vant`, `poarta_zi`, `taverna_muzica`, `lupta_val` și celelalte) sunt aceleași ca pe site.
+- Numele vechi, care nu mai apar în `sunete.json`, nu sunt folosite.
+- Volumele fișierelor vin din `volume_sunete.json`: biserica 90%, moara 75%, câmpurile 75%, muzica tavernei 105%.

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Editorul satului</title>
+<style>
+  body { margin: 0; background: #17130f; color: #eadfc8; font: 15px Georgia, serif; }
+  #bara { padding: 8px 12px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #4a3a26; }
+  #bara b { color: #f2cf86; font-size: 17px; }
+  button { font: 15px Georgia, serif; color: #f3e6c8; background: linear-gradient(#3a2c1d, #24190f); border: 1px solid #a7854f;
+           border-radius: 6px; padding: 5px 14px; cursor: pointer; }
+  button:hover { border-color: #f2cf86; }
+  label { cursor: pointer; white-space: nowrap; }
+  #info { color: #c9b896; }
+  #ajutor { padding: 6px 12px; color: #a99a7c; font-size: 13px; }
+  canvas { display: block; margin: 6px auto; box-shadow: 0 0 0 1px #4a3a26; }
+</style>
+</head>
+<body>
+<div id="bara">
+  <b id="titlu"></b>
+  <span id="lista"></span>
+  <button id="salveaza">Salvează</button>
+  <button id="inapoi">Ca la început</button>
+  <span id="info"></span>
+</div>
+<div id="ajutor"></div>
+<canvas id="c"></canvas>
+<script>
+const DATE = /*DATE*/null;
+const W = 1920, H = 1080;
+const c = document.getElementById('c'), g = c.getContext('2d');
+let k = 1;
+let pers = JSON.parse(JSON.stringify(DATE.personaje));
+let zona = DATE.zona ? JSON.parse(JSON.stringify(DATE.zona)) : null;
+const ascunse = new Set();
+let ales = pers.length ? 0 : -1;
+let trage = null;   // {fel: 'pers'|'colt', i, dx, dy}
+let modificat = false;
+
+document.getElementById('titlu').textContent = 'Editorul satului: ' + DATE.vedere;
+document.getElementById('ajutor').textContent =
+  'Personajele: trage-le cu mouse-ul; rotița le mărește sau le micșorează; săgețile le mută câte un pixel (cu Shift, câte 10), ' +
+  '+ și - le măresc puțin. ' + (zona ? `Conturul în care umblă ${DATE.felZona}: trage colțurile; dublu-clic pe o margine adaugă un colț; ` +
+  'clic dreapta pe un colț îl șterge. ' : '') + 'Apoi „Salvează” (în Surse/Baum).';
+
+const fundal = new Image();
+fundal.src = DATE.fundal;
+const imagini = pers.map(p => { const im = new Image(); im.src = p.img; return im; });
+let gata = 0;
+[fundal, ...imagini].forEach(im => im.onload = () => { if (++gata === imagini.length + 1) potriveste(); });
+
+const lista = document.getElementById('lista');
+pers.forEach((p, i) => {
+  const l = document.createElement('label');
+  const b = document.createElement('input');
+  b.type = 'checkbox'; b.checked = true;
+  b.onchange = () => { b.checked ? ascunse.delete(i) : ascunse.add(i); deseneaza(); };
+  l.append(b, ' ' + p.id + ' (' + p.ore + ')');
+  lista.append(l);
+});
+
+function potriveste() {
+  const lat = Math.min(window.innerWidth - 24, W, (window.innerHeight - 110) * W / H);
+  k = lat / W;
+  c.width = Math.round(W * k); c.height = Math.round(H * k);
+  deseneaza();
+}
+window.onresize = potriveste;
+
+function cutie(i) {
+  const p = pers[i], im = imagini[i];
+  const h = p.scara * H, w = h * im.naturalWidth / im.naturalHeight;
+  return { x: p.x * W - w / 2, y: p.y * H - h, w, h };
+}
+
+function deseneaza() {
+  g.clearRect(0, 0, c.width, c.height);
+  g.drawImage(fundal, 0, 0, c.width, c.height);
+  g.setLineDash([6, 5]);
+  g.strokeStyle = 'rgba(255,225,150,0.55)';
+  g.lineWidth = 1.5;
+  for (const ct of DATE.contururi) {
+    g.beginPath();
+    ct.pts.forEach(([x, y], j) => j ? g.lineTo(x * k, y * k) : g.moveTo(x * k, y * k));
+    g.closePath(); g.stroke();
+  }
+  g.setLineDash([]);
+  if (zona) {
+    g.beginPath();
+    zona.forEach(([x, y], j) => j ? g.lineTo(x * k, y * k) : g.moveTo(x * k, y * k));
+    g.closePath();
+    g.fillStyle = 'rgba(120,220,120,0.18)'; g.fill();
+    g.strokeStyle = 'rgba(140,240,140,0.95)'; g.lineWidth = 2; g.stroke();
+    for (const [x, y] of zona) {
+      g.beginPath(); g.arc(x * k, y * k, 6, 0, Math.PI * 2);
+      g.fillStyle = '#9ef59e'; g.fill(); g.strokeStyle = '#173d17'; g.stroke();
+    }
+  }
+  pers.forEach((p, i) => {
+    if (ascunse.has(i)) return;
+    const b = cutie(i);
+    g.drawImage(imagini[i], b.x * k, b.y * k, b.w * k, b.h * k);
+    if (i === ales) {
+      g.strokeStyle = '#f2cf86'; g.lineWidth = 2;
+      g.strokeRect(b.x * k, b.y * k, b.w * k, b.h * k);
+      g.beginPath(); g.arc(p.x * W * k, p.y * H * k, 5, 0, Math.PI * 2); g.fillStyle = '#f2cf86'; g.fill();
+    }
+  });
+  const p = pers[ales];
+  document.getElementById('info').textContent = p
+    ? `${p.id}: x ${p.x.toFixed(4)}, y ${p.y.toFixed(4)}, mărime ${p.scara.toFixed(4)}${modificat ? '  · nesalvat' : ''}`
+    : (modificat ? 'nesalvat' : '');
+}
+
+function punct(e) {
+  const r = c.getBoundingClientRect();
+  return [(e.clientX - r.left) / k, (e.clientY - r.top) / k];
+}
+
+function coltLa(x, y) {
+  if (!zona) return -1;
+  for (let i = 0; i < zona.length; i++)
+    if (Math.hypot(zona[i][0] - x, zona[i][1] - y) * k < 10) return i;
+  return -1;
+}
+
+function personajLa(x, y) {
+  for (let i = pers.length - 1; i >= 0; i--) {
+    if (ascunse.has(i)) continue;
+    const b = cutie(i);
+    if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return i;
+  }
+  return -1;
+}
+
+c.addEventListener('mousedown', e => {
+  const [x, y] = punct(e);
+  const ci = coltLa(x, y);
+  if (e.button === 2) return;
+  if (ci >= 0) { trage = { fel: 'colt', i: ci }; return; }
+  const pi = personajLa(x, y);
+  if (pi >= 0) {
+    ales = pi;
+    trage = { fel: 'pers', i: pi, dx: pers[pi].x * W - x, dy: pers[pi].y * H - y };
+  }
+  deseneaza();
+});
+window.addEventListener('mousemove', e => {
+  if (!trage) return;
+  let [x, y] = punct(e);
+  x = Math.max(0, Math.min(W, x)); y = Math.max(0, Math.min(H, y));
+  if (trage.fel === 'colt') zona[trage.i] = [Math.round(x), Math.round(y)];
+  else { pers[trage.i].x = (x + trage.dx) / W; pers[trage.i].y = (y + trage.dy) / H; }
+  modificat = true;
+  deseneaza();
+});
+window.addEventListener('mouseup', () => trage = null);
+c.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  const [x, y] = punct(e);
+  const ci = coltLa(x, y);
+  if (ci >= 0 && zona.length > 3) { zona.splice(ci, 1); modificat = true; deseneaza(); }
+});
+c.addEventListener('dblclick', e => {
+  if (!zona) return;
+  const [x, y] = punct(e);
+  // the nearest edge gets a new corner where the mouse is
+  let best = -1, dist = 1e9;
+  for (let i = 0; i < zona.length; i++) {
+    const [ax, ay] = zona[i], [bx, by] = zona[(i + 1) % zona.length];
+    const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+    const d = Math.hypot(ax + t * dx - x, ay + t * dy - y);
+    if (d < dist) { dist = d; best = i; }
+  }
+  if (dist * k < 14) { zona.splice(best + 1, 0, [Math.round(x), Math.round(y)]); modificat = true; deseneaza(); }
+});
+c.addEventListener('wheel', e => {
+  const [x, y] = punct(e);
+  const pi = personajLa(x, y);
+  const i = pi >= 0 ? pi : ales;
+  if (i < 0) return;
+  e.preventDefault();
+  ales = i;
+  pers[i].scara *= e.deltaY < 0 ? 1.02 : 1 / 1.02;
+  modificat = true;
+  deseneaza();
+}, { passive: false });
+window.addEventListener('keydown', e => {
+  const p = pers[ales];
+  if (!p) return;
+  const pas = e.shiftKey ? 10 : 1;
+  if (e.key === 'ArrowLeft') p.x -= pas / W;
+  else if (e.key === 'ArrowRight') p.x += pas / W;
+  else if (e.key === 'ArrowUp') p.y -= pas / H;
+  else if (e.key === 'ArrowDown') p.y += pas / H;
+  else if (e.key === '+' || e.key === '=') p.scara *= 1.01;
+  else if (e.key === '-') p.scara /= 1.01;
+  else return;
+  e.preventDefault();
+  modificat = true;
+  deseneaza();
+});
+
+document.getElementById('inapoi').onclick = () => {
+  pers = JSON.parse(JSON.stringify(DATE.personaje));
+  zona = DATE.zona ? JSON.parse(JSON.stringify(DATE.zona)) : null;
+  modificat = false;
+  deseneaza();
+};
+
+function text() {
+  const r = [`# Aranjarea vederii „${DATE.vedere}”, din editorul satului (Tools/img/sat_editor.py), făcută de autor.`,
+             '# personaj_loc=<id>|<x>|<y>|<mărime>   (x, y: mijlocul de jos, 0..1 pe ecran; mărimea: înălțimea, din ecran)'];
+  for (const p of pers) r.push(`personaj_loc=${p.id}|${p.x.toFixed(4)}|${p.y.toFixed(4)}|${p.scara.toFixed(4)}`);
+  if (zona) {
+    r.push(`# gaini_zona=<x,y> ...   conturul în care umblă ${DATE.felZona}, în pixeli pe imaginea de 1920×1080`);
+    r.push('gaini_zona=' + zona.map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).join(' '));
+  }
+  return r.join('\n') + '\n';
+}
+
+document.getElementById('salveaza').onclick = async () => {
+  const nume = DATE.vedere + '.aranjare.txt', t = text();
+  try {
+    if (window.showSaveFilePicker) {
+      const h = await window.showSaveFilePicker({ suggestedName: nume, types: [{ description: 'Text', accept: { 'text/plain': ['.txt'] } }] });
+      const w = await h.createWritable(); await w.write(t); await w.close();
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' }));
+      a.download = nume; a.click();
+    }
+    modificat = false;
+    deseneaza();
+    document.getElementById('info').textContent += '  · salvat: ' + nume;
+  } catch (err) { if (err.name !== 'AbortError') alert('Nu s-a putut salva: ' + err.message); }
+};
+</script>
+</body>
+</html>

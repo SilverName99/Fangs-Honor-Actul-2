@@ -423,9 +423,32 @@ public static class SatBuilder
         return AssetDatabase.LoadAssetAtPath<AudioClip>(path) ?? throw new Exception("no sound " + path);
     }
 
-    static VedereSat Vedere(string id, string nume, string parinte, string specPath, string dosar, bool interior, StringBuilder log)
+    /// <summary>A view's spec, with what the author placed in the village editor (Tools/img/sat_editor.py) over it,
+    /// from <view>.aranjare.txt beside it: the people's places and sizes, the outline the hens keep to.</summary>
+    static Dictionary<string, List<string>> CuAranjare(string specPath)
     {
         var spec = Read(specPath);
+        var cale = Path.ChangeExtension(specPath, null) + ".aranjare.txt";
+        if (!File.Exists(cale)) return spec;
+        var a = Read(cale);
+        var locuri = All(a, "personaj_loc").Select(F).ToDictionary(f => f[0]);
+        if (spec.TryGetValue("personaj", out var pl))
+            for (int i = 0; i < pl.Count; i++)
+            {
+                var f = F(pl[i]);
+                if (!locuri.TryGetValue(f[0], out var l)) continue;
+                f[2] = l[1];
+                f[3] = l[2];
+                f[4] = l[3];
+                pl[i] = string.Join("|", f);
+            }
+        if (a.TryGetValue("gaini_zona", out var gz)) spec["gaini_zona"] = gz;
+        return spec;
+    }
+
+    static VedereSat Vedere(string id, string nume, string parinte, string specPath, string dosar, bool interior, StringBuilder log)
+    {
+        var spec = CuAranjare(specPath);
         var az = CitesteAsezare(dosar);
         var root = new GameObject("Vedere " + id);
         var spate = new GameObject("Spate").transform;   // all but the front layer (it moves less with the mouse)
@@ -1037,6 +1060,8 @@ public static class SatBuilder
             gs.mijloc = new Vector2(P(f[0]), P(f[1]));
             gs.marime = new Vector2(P(f[2]), P(f[3]));
             gs.cate = int.Parse(f[4], CI);
+            if (spec.TryGetValue("gaini_zona", out var gz))
+                gs.zona = gz[0].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).ToList();
             string fel = f.Length > 5 ? f[5] : "gaina";
             gs.inaltime = f.Length > 6 ? P(f[6]) : 46f;
             for (int i = 1; File.Exists($"{Efecte}/{fel}_{i}.png"); i++)

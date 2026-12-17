@@ -1,0 +1,4 @@
+# Aranjarea vederii „casa”, din editorul satului (Tools/img/sat_editor.py), făcută de autor.
+# personaj_loc=<id>|<x>|<y>|<mărime>   (x, y: mijlocul de jos, 0..1 pe ecran; mărimea: înălțimea, din ecran)
+# gaini_zona=<x,y> ...   conturul în care umblă găinile, în pixeli pe imaginea de 1920×1080
+gaini_zona=874,661 1291,632 1294,677 889,706

@@ -18,6 +18,8 @@ namespace FangsHonor.Sat
         public List<Fel> feluri = new List<Fel>();
         [Tooltip("Locul lor: mijlocul și mărimea, în pixeli pe imaginea de 1920×1080.")]
         public Vector2 mijloc, marime;
+        [Tooltip("Sau conturul în care umblă (pixeli pe imaginea de 1920×1080), desenat în editorul satului: nu ies din el.")]
+        public List<Vector2> zona = new List<Vector2>();
         public int cate = 4;
         public float inaltime = 34f;
         public float de = 6.5f, pana = 19f;
@@ -38,7 +40,38 @@ namespace FangsHonor.Sat
 
         static Vector2 Lume(Vector2 px) => new Vector2(px.x / 100f - 9.6f, 5.4f - px.y / 100f);
 
-        Vector2 Undeva() => mijloc + new Vector2(Random.Range(-0.5f, 0.5f) * marime.x, Random.Range(-0.5f, 0.5f) * marime.y);
+        Vector2 Undeva()
+        {
+            if (zona.Count < 3) return mijloc + new Vector2(Random.Range(-0.5f, 0.5f) * marime.x, Random.Range(-0.5f, 0.5f) * marime.y);
+            Vector2 min = zona[0], max = zona[0];
+            foreach (var p in zona) { min = Vector2.Min(min, p); max = Vector2.Max(max, p); }
+            for (int i = 0; i < 200; i++)
+            {
+                var p = new Vector2(Random.Range(min.x, max.x), Random.Range(min.y, max.y));
+                if (Inauntru(p)) return p;
+            }
+            return zona[0];
+        }
+
+        bool Inauntru(Vector2 p)
+        {
+            if (zona.Count < 3) return Mathf.Abs(p.x - mijloc.x) <= marime.x / 2f && Mathf.Abs(p.y - mijloc.y) <= marime.y / 2f;
+            bool in_ = false;
+            for (int i = 0, j = zona.Count - 1; i < zona.Count; j = i++)
+                if ((zona[i].y > p.y) != (zona[j].y > p.y) &&
+                    p.x < (zona[j].x - zona[i].x) * (p.y - zona[i].y) / (zona[j].y - zona[i].y) + zona[i].x)
+                    in_ = !in_;
+            return in_;
+        }
+
+        /// <summary>The whole way from a to b stays inside (checked every few pixels).</summary>
+        bool DrumInauntru(Vector2 a, Vector2 b)
+        {
+            int n = Mathf.CeilToInt((b - a).magnitude / 6f);
+            for (int i = 1; i <= n; i++)
+                if (!Inauntru(Vector2.Lerp(a, b, i / (float)n))) return false;
+            return true;
+        }
 
         void Start()
         {
@@ -88,11 +121,16 @@ namespace FangsHonor.Sat
                     g.s.sprite = g.ciugulit > 0f ? g.f.ciuguleste : g.f.sta;
                     if (g.asteapta <= 0f)
                     {
-                        var t = g.poz + Random.insideUnitCircle * new Vector2(140f, 35f) * (inaltime / 46f);
-                        t.x = Mathf.Clamp(t.x, mijloc.x - marime.x / 2f, mijloc.x + marime.x / 2f);
-                        t.y = Mathf.Clamp(t.y, mijloc.y - marime.y / 2f, mijloc.y + marime.y / 2f);
-                        g.tinta = t;
-                        g.merge = true;
+                        // a few steps somewhere, never out of its patch (nor across its edge on the way)
+                        g.asteapta = Random.Range(0.5f, 1.5f);
+                        for (int i = 0; i < 12; i++)
+                        {
+                            var t = g.poz + Random.insideUnitCircle * new Vector2(140f, 35f) * (inaltime / 46f);
+                            if (!DrumInauntru(g.poz, t)) continue;
+                            g.tinta = t;
+                            g.merge = true;
+                            break;
+                        }
                     }
                 }
                 float bob = g.merge ? Mathf.Abs(Mathf.Sin(g.faza)) * 1.5f : 0f;

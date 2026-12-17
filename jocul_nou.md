@@ -134,6 +134,8 @@ Propus de Claude:
   - **Ales de Claude**: camera de sus și pivnița sunt deschise, ca după misiunile lui Agnes din Actul 1.
   - **De hotărât**: unde stau Bram, Elian și Finn (lipsesc și din tavernă).
   - 1,5 credite (porumbeii).
+- **Editorul satului** (cerut de autor, 18 decembrie 2026): o pagină în care autorul așază personajele și trasează unde umblă găinile și porumbeii (`Tools/img/sat_editor.py`). Autorul a pus deja găinile departe de gard și pe Miriam la oală și la cină.
+- **Sunetele, ca în Actul 1** (descrise de autor): toate fișierele din `sunete.json`, de pe site; unde diferă de folderul Actului 1, cele de pe site.
 
 ## Harta: Aldenor > sector > locuri de interes
 

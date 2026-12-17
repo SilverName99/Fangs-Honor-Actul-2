@@ -1,0 +1,4 @@
+# Aranjarea vederii „bucatarie”, din editorul satului (Tools/img/sat_editor.py), făcută de autor.
+# personaj_loc=<id>|<x>|<y>|<mărime>   (x, y: mijlocul de jos, 0..1 pe ecran; mărimea: înălțimea, din ecran)
+personaj_loc=miriam_gateste|0.6236|0.7175|0.4093
+personaj_loc=miriam_cina|0.3746|0.7889|0.4298
