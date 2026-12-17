@@ -48,6 +48,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Un fir de fum care urcă (generat, alb pe transparent; jocul îl colorează): fumul lui Pas în umbră.")]
         public Sprite fum;
 
+        [Tooltip("Petele de sânge din lovitură, mate, ca în DD (generate; Tools/img/pete_sange.py): 0-1 și 6-7 mari, 2-3 și 8-9 medii, restul stropi mici.")]
+        public Sprite[] pete = new Sprite[0];
+
         static EfecteLumina s_Toate;
         static Sprite s_Halou, s_Scanteie;
 

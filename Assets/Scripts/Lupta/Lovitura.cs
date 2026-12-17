@@ -87,6 +87,20 @@ namespace FangsHonor.Lupta
         Sprite m_Dara, m_Arc, m_ArcSus;
         const float k_RazaArc = 0.46f, k_CapatArc = -45f;   // the arc from above: its radius (of its width) and where it ends (degrees)
         readonly List<SpriteRenderer> m_Tinte = new List<SpriteRenderer>(), m_Sange = new List<SpriteRenderer>(), m_Crit = new List<SpriteRenderer>();
+        /// <summary>The blood as in DD (asked by the author, 17 December 2026): a big dark splash behind each one struck,
+        /// thrown away from the striker, and a few drops flying off him.</summary>
+        readonly List<SpriteRenderer> m_SangeSpate = new List<SpriteRenderer>(), m_SangeMic = new List<SpriteRenderer>(), m_SangeEcran = new List<SpriteRenderer>();
+
+        /// <summary>For each one struck, chosen at random as the strike starts: which splatters, how turned and mirrored,
+        /// and where the one on the screen falls (as in DD: blood thrown about by the blow, asked by the author).</summary>
+        struct Pete { public int piept, spate, mic, ecran; public float unghi, ex, ey; public bool oglinda; }
+        readonly List<Pete> m_Pete = new List<Pete>();
+
+        /// <summary>The generated splatters (Tools/img/pete_sange.py): big, medium and small sprays, by their numbers.</summary>
+        static readonly int[] k_PeteMari = { 0, 1, 6, 7 }, k_PeteMedii = { 2, 3, 8, 9 }, k_PeteMici = { 4, 5, 10, 11 };
+
+        /// <summary>Everyone in the strike 15% bigger than before (asked by the author, 17 December 2026).</summary>
+        const float k_MaiMari = 1.15f;
         readonly List<TextMeshPro> m_Numere = new List<TextMeshPro>();
         readonly List<Loc> m_LocTinte = new List<Loc>();
         LuminaInLovitura m_Lumina;
@@ -226,6 +240,9 @@ namespace FangsHonor.Lupta
             {
                 m_Tinte.Add(Nou("Lovitura: cel lovit", k_Fond + 10, imagine != null ? imagine : neluminat, false));
                 m_Sange.Add(Nou("Lovitura: sange", k_Fond + 30, neluminat, false));
+                m_SangeSpate.Add(Nou("Lovitura: sange (in spate)", k_Fond + 5, neluminat, false));   // over the blurred fight, behind the images
+                m_SangeMic.Add(Nou("Lovitura: stropi", k_Fond + 29, neluminat, false));
+                m_SangeEcran.Add(Nou("Lovitura: sange (pe ecran)", k_Fond + 4, neluminat, false));
                 m_Crit.Add(Nou("Lovitura: crit", k_Fond + 32, neluminat, false));
                 m_Numere.Add(Text(k_Fond + 31));
             }
@@ -243,7 +260,22 @@ namespace FangsHonor.Lupta
                 m_Tinte[i].sprite = imTinte[i].sprite;
                 m_Tinte[i].sortingOrder = k_Fond + 10 + i;
                 m_Tinte[i].enabled = true;
-                m_Sange[i].sprite = tema != null ? tema.sange : null;
+                m_Sange[i].sprite = m_SangeSpate[i].sprite = m_SangeMic[i].sprite = m_SangeEcran[i].sprite = tema != null ? tema.sange : null;
+                var pete = EfecteLumina.Toate != null ? EfecteLumina.Toate.pete : null;
+                var pt = new Pete
+                {
+                    piept = Alege(Random.value < 0.5f ? k_PeteMari : k_PeteMedii), spate = Alege(k_PeteMari), mic = Alege(k_PeteMici),
+                    ecran = Alege(k_PeteMari), unghi = Random.Range(-30f, 30f), oglinda = Random.value < 0.5f,
+                    ex = Random.Range(-0.4f, 1.1f), ey = Random.Range(0.05f, 0.75f),
+                };
+                if (pete != null && pete.Length >= 12)
+                {
+                    m_Sange[i].sprite = pete[pt.piept];
+                    m_SangeSpate[i].sprite = pete[pt.spate];
+                    m_SangeMic[i].sprite = pete[pt.mic];
+                    m_SangeEcran[i].sprite = pete[pt.ecran];
+                }
+                if (m_Pete.Count <= i) m_Pete.Add(pt); else m_Pete[i] = pt;
                 m_Crit[i].sprite = tema != null ? tema.crit : null;
                 var n = m_Numere[i];
                 var ri = arata[i];
@@ -281,8 +313,7 @@ namespace FangsHonor.Lupta
             // the glaive and the roar reach the foes one after the other: each answers in turn, and the glaive flies back
             float pasTinta = a.vizual == EfectVizual.Glaive ? LuminaInLovitura.k_PasGlaive : a.vizual == EfectVizual.Raget ? LuminaInLovitura.k_PasRaget : 0f;
             // Finn's knives fly a moment before they strike, so they are seen spinning: the ones struck answer as they land
-            bool cutit = a.vizual == EfectVizual.Cutit || a.vizual == EfectVizual.CutitOtravit;
-            float zbor = cutit ? LuminaInLovitura.k_ZborCutit : 0f;
+            float zbor = a.vizual == EfectVizual.Cutit ? LuminaInLovitura.k_ZborCutitDrept : a.vizual == EfectVizual.CutitOtravit ? LuminaInLovitura.k_ZborCutit : 0f;
             float durataTot = durata + (iRip >= 0 ? 0.95f : 0f)      // they stay in the middle a little longer
                             + Mathf.Max(0, arata.Count - 1) * pasTinta + (a.vizual == EfectVizual.Glaive ? LuminaInLovitura.k_IntoarcereGlaive : 0f) + zbor;
             if (iRip >= 0)
@@ -295,7 +326,8 @@ namespace FangsHonor.Lupta
                     m_NumarAt = Text(k_Fond + 31);
                     m_TextRip = Text(k_Fond + 31);
                 }
-                m_SangeAt.sprite = tema != null ? tema.sange : null;
+                var peteAt = EfecteLumina.Toate != null ? EfecteLumina.Toate.pete : null;
+                m_SangeAt.sprite = peteAt != null && peteAt.Length >= 12 ? peteAt[Alege(k_PeteMedii)] : tema != null ? tema.sange : null;
                 m_CritAt.sprite = tema != null ? tema.crit : null;
                 var rr = rip.rez;
                 m_NumarAt.text = rr.ratat ? "Ratat" : rr.oprit ? "Oprit" : rr.dauna.ToString();
@@ -323,13 +355,29 @@ namespace FangsHonor.Lupta
             }
 
             // where each stands in the middle, as a part of the screen's width: the striker on his own side, the ones
-            // struck on the other, the first nearest the middle (the side of the screen follows the side of the fight)
-            float fAt = sens > 0f ? locAtacator : 1f - locAtacator;
+            // struck on the other, the first nearest the middle (the side of the screen follows the side of the fight).
+            // As in DD (asked by the author, 17 December 2026): a blow from afar (a throw, a ray) keeps the striker well
+            // away from them; a blow from close by brings him right up to the one he strikes, his weapon nearly touching him
+            bool deDeparte = peInamici && a.deDeparte && arata.Count > 0;
+            bool deAproape = peInamici && !a.deDeparte && arata.Count > 0;
+            // a little further apart than at first (asked by the author, 17 December 2026)
+            float locAt = deDeparte ? 0.22f : locAtacator - 0.02f, locT = deDeparte ? 0.7f : deAproape ? 0.62f : locTinta + 0.02f;
+            float fAt = sens > 0f ? locAt : 1f - locAt;
+            float latAt = LatimeFinala(imAt, atacator.imagini, bAt);
+            float latT0 = arata.Count > 0 ? LatimeFinala(imTinte[0], arata[0].tinta.imagini, bTinte[0]) : 0f;
+            // how far before his middle his weapon reaches (its tip in the image, or most of his width)
+            float atinge = Mathf.Max(((a.urma != TipUrma.Niciuna ? a.varf.x : 0.85f) - 0.5f) * latAt, latAt * 0.25f);
             var fTinte = new float[arata.Count];
+            float XAtacator()
+            {
+                if (!deAproape) return LaEcran(fAt);
+                // his weapon just before the front of the one struck (a little apart, asked by the author)
+                return LaEcran(fTinte[0]) - sens * (latT0 * 0.48f + atinge + 0.25f);
+            }
             for (int i = 0; i < arata.Count; i++)
             {
                 // three foes or more (the glaive, the roar) come closer together, so the last stays on the screen
-                float start = arata.Count >= 3 ? locTinta - 0.03f : locTinta;
+                float start = arata.Count >= 3 ? locT - 0.03f : locT;
                 float pas = arata.Count >= 3 ? Mathf.Min(pasTinte, (0.82f - start) / (arata.Count - 1)) : pasTinte;
                 float f = aparati ? locAtacator - 0.13f - i * 0.1f : start + i * pas;   // a guarded comrade: behind the user
                 fTinte[i] = sens > 0f ? f : 1f - f;
@@ -340,8 +388,16 @@ namespace FangsHonor.Lupta
             var nuanta = Nuanta();
             float impact = venire * 0.5f;   // the blow lands as they meet: by then they are nearly in the middle (eased in), the blade already at the target
             bool vazuti = false;
+            // a critical blow shakes the screen and punches in a little, for a heavier impact (asked by the author)
+            float tCrit = -1f;
+            if (loveste)
+                for (int i = 0; i < arata.Count; i++)
+                    if (arata[i].critic && !arata[i].ratat && !arata[i].oprit && !arata[i].doarArata) { tCrit = impact + i * pasTinta + zbor; break; }
+            if (iRip >= 0 && rip.rez.critic && !rip.rez.ratat && !rip.rez.oprit) tCrit = tCrit < 0f ? tRip + 0.1f : tCrit;
+            var camBaza = m_Cam.transform.position;
             for (float t = 0f; t < durataTot; t += Time.deltaTime)
             {
+                m_Cam.transform.position = camBaza;
                 // how far they are from their places towards the middle: they rush in, stay, and draw back
                 float intra = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / venire), 3f);
                 float iese = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - (durataTot - retragere)) / retragere));
@@ -358,6 +414,7 @@ namespace FangsHonor.Lupta
                     vazuti = true;
                 }
                 m_Cam.orthographicSize = marime0 * (1f - apropiere * w);
+                if (tCrit >= 0f && t > tCrit) m_Cam.orthographicSize *= 1f - 0.035f * Mathf.Exp(-(t - tCrit) * 11f);   // the punch
                 float H = m_Cam.orthographicSize * 2f, W = H * m_Cam.aspect;
 
                 m_Fond.transform.localScale = new Vector3(W * 1.1f, H * 1.1f, 1f);
@@ -376,7 +433,7 @@ namespace FangsHonor.Lupta
                         float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - impact - 0.15f) / 0.6f));
                         cAt = new Color(cAt.r * Mathf.Lerp(1f, 0.5f, u), cAt.g * Mathf.Lerp(1f, 0.5f, u), cAt.b * Mathf.Lerp(1f, 0.6f, u), cAt.a * Mathf.Lerp(1f, 0.85f, u));
                     }
-                    lAt = Aseaza(m_Atacator, imAt, atacator.imagini, bAt, w, LaEcran(fAt), sens * avantAcum, cAt);
+                    lAt = Aseaza(m_Atacator, imAt, atacator.imagini, bAt, w, XAtacator(), sens * avantAcum, cAt);
                 }
                 else
                 {
@@ -386,7 +443,7 @@ namespace FangsHonor.Lupta
                     float tremur = !atinsAt || d2 < 0f ? 0f : Mathf.Sin(d2 * 70f) * Mathf.Exp(-d2 * 9f) * 0.12f;
                     float inapoi = (rr.ratat ? impingere * 1.5f : rr.oprit ? impingere * 0.35f : impingere) * Mathf.Clamp01(Mathf.Max(0f, d2) / 0.3f) * w;
                     var rosu = !atinsAt || d2 < 0f ? Color.white : Color.Lerp(new Color(1f, 0.5f, 0.45f), Color.white, Mathf.Clamp01(d2 / 0.35f));
-                    lAt = Aseaza(m_Atacator, imAtLovit, atacator.imagini, bAt, w, LaEcran(fAt), sens * avantAcum * 0.3f - sens * (inapoi + tremur),
+                    lAt = Aseaza(m_Atacator, imAtLovit, atacator.imagini, bAt, w, XAtacator(), sens * avantAcum * 0.3f - sens * (inapoi + tremur),
                                  new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil));
                     Semne(m_SangeAt, m_CritAt, m_NumarAt, lAt, atinsAt, rr.critic, d2, -sens, efecte, unghiSange + 20f);
                 }
@@ -452,27 +509,53 @@ namespace FangsHonor.Lupta
                     // blood bursting from the upper body, towards the striker's side (not from burns or light)
                     var sa = m_Sange[i];
                     sa.enabled = atins && a.vizual != EfectVizual.Raze && dupaT > 0f && sa.sprite != null;
+                    var ss = m_SangeSpate[i];
+                    var sm = m_SangeMic[i];
+                    var se = m_SangeEcran[i];
+                    ss.enabled = sm.enabled = se.enabled = sa.enabled;
                     if (sa.enabled)
                     {
-                        float s = Mathf.Lerp(0.55f, 1f, Mathf.Clamp01(dupaT / 0.12f)) * (r.critic ? 1.25f : 1f);
-                        float k = lt.inaltime * 0.55f / sa.sprite.bounds.size.y * s;
-                        sa.transform.position = new Vector3(lt.centru.x - sens * lt.latime * 0.12f, lt.sus - lt.inaltime * 0.38f, 0f);
-                        sa.transform.localScale = new Vector3(sens > 0f ? k : -k, k, 1f);
-                        sa.transform.localRotation = Quaternion.Euler(0f, 0f, unghiSange + i * 40f);
-                        sa.color = new Color(1f, 1f, 1f, efecte1);
+                        // as in DD (asked by the author): matte splatters thrown about by the blow, chosen at random for each
+                        // strike: one on his chest, a big one behind him, away from the striker, drops flying off him, and one
+                        // on the screen round him; bigger for a critical
+                        var pt = m_Pete[i];
+                        float mc = r.critic ? 1.3f : 1f, o = pt.oglinda ? -1f : 1f;
+                        float creste = Mathf.Lerp(0.5f, 1f, Mathf.Clamp01(dupaT / 0.1f)) * mc;
+                        var lum = new Color(nuanta.r, nuanta.g, nuanta.b, 1f);   // darker at night, like the images
+                        float k = lt.inaltime * 0.6f / sa.sprite.bounds.size.x * creste;
+                        sa.transform.position = new Vector3(lt.centru.x - sens * lt.latime * 0.06f, lt.sus - lt.inaltime * 0.36f, 0f);
+                        sa.transform.localScale = new Vector3(o * k, k, 1f);
+                        sa.transform.localRotation = Quaternion.Euler(0f, 0f, pt.unghi);
+                        sa.color = lum * new Color(1f, 1f, 1f, 0.95f * efecte1);
+                        float k2 = lt.inaltime * 1.1f / ss.sprite.bounds.size.x * creste;
+                        ss.transform.position = new Vector3(lt.centru.x + sens * lt.latime * 0.32f, lt.sus - lt.inaltime * 0.4f, 0f);
+                        ss.transform.localScale = new Vector3(-o * k2, k2, 1f);
+                        ss.transform.localRotation = Quaternion.Euler(0f, 0f, -pt.unghi * 0.6f);
+                        ss.color = lum * new Color(0.8f, 0.8f, 0.8f, 0.85f * efecte1);
+                        float zb = Mathf.Clamp01(dupaT / 0.3f);
+                        float k3 = lt.inaltime * 0.4f / sm.sprite.bounds.size.x * Mathf.Lerp(0.6f, 1f, zb) * mc;
+                        sm.transform.position = new Vector3(lt.centru.x + sens * lt.latime * (0.25f + 0.3f * zb), lt.sus - lt.inaltime * (0.24f - 0.06f * zb), 0f);
+                        sm.transform.localScale = new Vector3(o * k3, k3, 1f);
+                        sm.transform.localRotation = Quaternion.Euler(0f, 0f, 30f + pt.unghi);
+                        sm.color = lum * new Color(1f, 1f, 1f, 0.9f * efecte1);
+                        float k4 = lt.inaltime * 1.3f / se.sprite.bounds.size.x * Mathf.Lerp(0.7f, 1f, Mathf.Clamp01(dupaT / 0.08f)) * mc;
+                        se.transform.position = new Vector3(lt.centru.x + sens * lt.latime * pt.ex, lt.sus - lt.inaltime * pt.ey, 0f);
+                        se.transform.localScale = new Vector3(o * k4, k4, 1f);
+                        se.transform.localRotation = Quaternion.Euler(0f, 0f, pt.unghi * 1.5f + 20f);
+                        se.color = lum * new Color(0.85f, 0.85f, 0.85f, 0.7f * efecte1);
                     }
 
                     // the damage rising over his head, and "Crit!" over it
                     var n = m_Numere[i];
                     n.gameObject.SetActive(dupaT > 0f && n.text.Length > 0 && efecte1 > 0f);
-                    if (dupaT > 0f) Numar(n, lt, dupaT, efecte1);
+                    if (dupaT > 0f) Numar(n, lt, dupaT, efecte1, Coborare(lt));
                     var cr = m_Crit[i];
                     cr.enabled = atins && r.critic && dupaT > 0f && cr.sprite != null;
                     if (cr.enabled)
                     {
                         float pop = 1f + 0.6f * Mathf.Exp(-dupaT * 10f);
                         float k = lt.inaltime * 0.2f / cr.sprite.bounds.size.y * pop;
-                        cr.transform.position = new Vector3(lt.centru.x, lt.sus + lt.inaltime * (0.24f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupaT))), 0f);
+                        cr.transform.position = new Vector3(lt.centru.x, lt.sus + lt.inaltime * (0.24f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupaT))) - Coborare(lt), 0f);
                         cr.transform.localScale = new Vector3(k, k, 1f);
                         cr.transform.localRotation = Quaternion.Euler(0f, 0f, 6f);
                         cr.color = new Color(1f, 1f, 1f, efecte1);
@@ -499,12 +582,19 @@ namespace FangsHonor.Lupta
                 if (numeAbil != null)
                 {
                     numeAbil.gameObject.SetActive(t > impact);
-                    numeAbil.transform.position = new Vector3(lAt.centru.x, lAt.sus + lAt.inaltime * 0.08f, 0f);
+                    numeAbil.transform.position = new Vector3(lAt.centru.x, Mathf.Min(lAt.sus + lAt.inaltime * 0.08f, SusEcran - lAt.inaltime * 0.06f), 0f);
                     numeAbil.transform.localScale = Vector3.one * lAt.inaltime / 7f;
                     numeAbil.alpha = efecte;
                 }
+                if (tCrit >= 0f && t > tCrit)
+                {
+                    // the shake: everything placed this frame moves with the camera's jolt (the panel stays)
+                    float sc = t - tCrit, amp = 0.34f * Mathf.Exp(-sc * 7f);
+                    m_Cam.transform.position = camBaza + new Vector3(Mathf.Sin(sc * 63f), Mathf.Cos(sc * 51f) * 0.7f, 0f) * amp;
+                }
                 yield return null;
             }
+            m_Cam.transform.position = camBaza;
             m_Cam.orthographicSize = marime0;
             m_Lumina.Termina();
             if (m_NumarSine != null) m_NumarSine.gameObject.SetActive(false);
@@ -518,6 +608,9 @@ namespace FangsHonor.Lupta
             }
             foreach (var x in m_Tinte) x.enabled = false;
             foreach (var x in m_Sange) x.enabled = false;
+            foreach (var x in m_SangeSpate) x.enabled = false;
+            foreach (var x in m_SangeMic) x.enabled = false;
+            foreach (var x in m_SangeEcran) x.enabled = false;
             foreach (var x in m_Crit) x.enabled = false;
             foreach (var x in m_Numere) x.gameObject.SetActive(false);
             if (!vazuti) foreach (var r in ascunse) if (r != null) r.enabled = true;
@@ -592,13 +685,13 @@ namespace FangsHonor.Lupta
                 sange.color = new Color(1f, 1f, 1f, efecte);
             }
             numar.gameObject.SetActive(dupa > 0f);
-            if (dupa > 0f) Numar(numar, l, dupa, efecte);
+            if (dupa > 0f) Numar(numar, l, dupa, efecte, Coborare(l));
             crit.enabled = atins && critic && dupa > 0f && crit.sprite != null;
             if (crit.enabled)
             {
                 float pop = 1f + 0.6f * Mathf.Exp(-dupa * 10f);
                 float k = l.inaltime * 0.2f / crit.sprite.bounds.size.y * pop;
-                crit.transform.position = new Vector3(l.centru.x, l.sus + l.inaltime * (0.24f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupa))), 0f);
+                crit.transform.position = new Vector3(l.centru.x, l.sus + l.inaltime * (0.24f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupa))) - Coborare(l), 0f);
                 crit.transform.localScale = new Vector3(k, k, 1f);
                 crit.transform.localRotation = Quaternion.Euler(0f, 0f, 6f);
                 crit.color = new Color(1f, 1f, 1f, efecte);
@@ -609,10 +702,17 @@ namespace FangsHonor.Lupta
         static string TextArmura(int n) => n > 0 ? $"+{n} armură" : "Armura e întreagă";
 
         /// <summary>A number rising over a figure's head, popping as it comes.</summary>
-        static void Numar(TextMeshPro n, Loc l, float dupa, float efecte)
+        /// <summary>The top of the screen, in the world (with the camera unshaken).</summary>
+        float SusEcran => m_Cam.transform.position.y + m_Cam.orthographicSize;
+
+        /// <summary>How much lower the number and "Crit!" over a figure must go to stay on the screen (the images are
+        /// bigger now, and a tall one would push them over its top).</summary>
+        float Coborare(Loc l) => Mathf.Max(0f, l.sus + l.inaltime * 0.44f - (SusEcran - 0.15f));
+
+        static void Numar(TextMeshPro n, Loc l, float dupa, float efecte, float coborare = 0f)
         {
             float pop = 1f + 0.5f * Mathf.Exp(-dupa * 12f);
-            n.transform.position = new Vector3(l.centru.x, l.sus + l.inaltime * (0.04f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupa))), 0f);
+            n.transform.position = new Vector3(l.centru.x, l.sus + l.inaltime * (0.04f + 0.08f * Mathf.Sqrt(Mathf.Clamp01(dupa))) - coborare, 0f);
             n.transform.localScale = Vector3.one * pop * l.inaltime / 7f;
             n.alpha = efecte;
         }
@@ -631,7 +731,7 @@ namespace FangsHonor.Lupta
         /// </summary>
         Loc Aseaza(SpriteRenderer sr, ImaginiLovitura.Imagine im, ImaginiLovitura fisa, Bounds b, float w, float xScena, float dx, Color culoare)
         {
-            float scara = Mathf.Lerp(1f, marire, w);
+            float scara = Mathf.Lerp(1f, marire * k_MaiMari, w);
             float hFig = b.size.y * scara, wFig = b.size.x * scara;
             float h = hFig * (im.parte > 0f ? im.parte : fisa != null ? fisa.parte : 1f);   // a whole image: its own size
             var sb = sr.sprite.bounds;
@@ -664,6 +764,17 @@ namespace FangsHonor.Lupta
                                                   : new Vector2(x, sus - h * 0.33f);
             float sol = pepanou ? Mathf.Max(sus - h, m_Cam.ScreenToWorldPoint(new Vector3(0f, px, 0f)).y) : sus - h;
             return new Loc { centru = new Vector2(x, y), latime = latime, inaltime = h, sus = sus, piept = piept, sol = sol };
+        }
+
+        static int Alege(int[] din) => din[Random.Range(0, din.Length)];
+
+        /// <summary>How wide an image is in the middle of the strike (fully come in), in world units.</summary>
+        float LatimeFinala(ImaginiLovitura.Imagine im, ImaginiLovitura fisa, Bounds b)
+        {
+            if (im == null || im.sprite == null) return 0f;
+            float parte = im.parte > 0f ? im.parte : fisa != null ? fisa.parte : 1f;
+            var sb = im.sprite.bounds;
+            return b.size.y * marire * k_MaiMari * parte * sb.size.x / sb.size.y;
         }
 
         /// <summary>A thrust's streak (256×32), drawn in code, white: a thin bright core, bright near its front end (+x) and

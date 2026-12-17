@@ -49,9 +49,40 @@ public static class EfecteBuilder
         ef.semn = Sprite("Semn");
         ef.cutit = Sprite("Cutit");
         ef.fum = Sprite("Fum");
+        // the blood splatters (Tools/img/pete_sange.py), as many as there are
+        var pete = new System.Collections.Generic.List<Sprite>();
+        for (int i = 1; ; i++)
+        {
+            var png = $"Assets/Art/Efecte/Sange/Pata_{i:00}.png";
+            if (AssetImporter.GetAtPath(png) == null) break;
+            ImportPata(png);
+            pete.Add(AssetDatabase.LoadAssetAtPath<Sprite>(png));
+        }
+        ef.pete = pete.ToArray();
         EditorUtility.SetDirty(ef);
         AssetDatabase.SaveAssets();
-        return $"{k_Asset}: {imagini.Length} images, material {matPath}";
+        return $"{k_Asset}: {imagini.Length} images, {ef.pete.Length} blood splatters, material {matPath}";
+    }
+
+    /// <summary>A blood splatter: an ordinary picture with transparency, cut to its shape (not light on black).</summary>
+    static void ImportPata(string png)
+    {
+        var imp = (TextureImporter)AssetImporter.GetAtPath(png);
+        imp.textureType = TextureImporterType.Sprite;
+        imp.spriteImportMode = SpriteImportMode.Single;
+        imp.mipmapEnabled = true;
+        imp.alphaIsTransparency = true;
+        imp.maxTextureSize = 512;
+        imp.textureCompression = TextureImporterCompression.CompressedHQ;
+        imp.wrapMode = TextureWrapMode.Clamp;
+        imp.filterMode = FilterMode.Trilinear;
+        var st = new TextureImporterSettings();
+        imp.ReadTextureSettings(st);
+        st.spriteMeshType = SpriteMeshType.FullRect;
+        st.spriteAlignment = (int)SpriteAlignment.Center;
+        st.spritePixelsPerUnit = 100;
+        imp.SetTextureSettings(st);
+        imp.SaveAndReimport();
     }
 
     static Sprite Sprite(string n) =>

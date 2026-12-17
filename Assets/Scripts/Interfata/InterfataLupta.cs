@@ -83,9 +83,10 @@ namespace FangsHonor.Interfata
         readonly List<UnityEngine.UI.Image> m_Buline = new List<UnityEngine.UI.Image>();
         readonly List<Medalion> m_MedRand = new List<Medalion>();
         RectTransform m_Explicatie, m_Carte, m_CarteL;
-        TextMeshProUGUI m_ExTitlu, m_ExText, m_CarteText, m_CarteLNume, m_CarteLViata, m_CarteLText;
-        UnityEngine.UI.Image m_ExIcon, m_CarteLFond;
-        RectTransform m_ExDesparte;
+        TextMeshProUGUI m_ExTitlu, m_ExSub, m_ExText, m_CarteText, m_CarteLNume, m_CarteLViata, m_CarteLText;
+        UnityEngine.UI.Image m_CarteLFond;
+        /// <summary>The ability's card: its width.</summary>
+        const float k_ExL = 300f;
         Medalion m_CarteLFata;
         MiniGrila m_ExGrila;
         RectTransform m_Banner;
@@ -280,7 +281,7 @@ namespace FangsHonor.Interfata
             foreach (var (x, y) in new[] { (960f, k_PanouH - 6f), (960f, 6f) })
             {
                 var dm = Ui.Imagine("Diamant", m_Panou, tema.diamant);
-                Ui.Pune(dm.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(46f, 26f), new Vector2(x, y));
+                Ui.Pune(dm.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(27f, 26f), new Vector2(x, y));   // only the rhombus, without the bars of edging beside it
                 dm.raycastTarget = false;
             }
 
@@ -598,31 +599,18 @@ namespace FangsHonor.Interfata
             // a small card (weather, items, the book), the ability's explanation, a fighter's card
             m_Carte = Fereastra("Carte", tema.fereastra, 380f, 150f, out m_CarteText);
 
-            m_Explicatie = Fereastra("Explicatie", tema.fereastra, 486f, 318f, out m_ExText);
-            var rf = Ui.Imagine("Rama", m_Explicatie, tema.ramaAbilitate);
-            Ui.Pune(rf.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(66f, 66f), new Vector2(28f, -26f));
-            rf.raycastTarget = false;
-            m_ExIcon = Ui.Imagine("Iconita", m_Explicatie, null);
-            Ui.Pune(m_ExIcon.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(56f, 56f), new Vector2(33f, -31f));
-            m_ExIcon.raycastTarget = false;
-            rf.transform.SetAsLastSibling();
-            m_ExTitlu = Ui.Text("Titlu", m_Explicatie, "", 23f, Auriu, TextAlignmentOptions.TopLeft, tema.FontTitlu);
-            Ui.Pune(m_ExTitlu.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(360f, 32f), new Vector2(108f, -28f));
-            Ui.Pune(m_ExText.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(350f, 110f), new Vector2(108f, -60f));
-            // under the text: a gold line with a diamond in its middle, then the two grids
-            m_ExDesparte = Ui.Nou("Desparte", m_Explicatie);
-            Ui.Pune(m_ExDesparte, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(400f, 22f), new Vector2(0f, -182f));
-            var dv = Ui.Imagine("Diamant", m_ExDesparte, tema.diamant);
-            Ui.Pune(dv.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(40f, 22f), Vector2.zero);
-            dv.raycastTarget = false;
-            foreach (var sx in new[] { -1f, 1f })
-            {
-                var l = Ui.Imagine("Linie", m_ExDesparte, null, new Color(0.85f, 0.66f, 0.32f, 0.55f));
-                Ui.Pune(l.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(sx < 0 ? 1f : 0f, 0.5f), new Vector2(170f, 2f), new Vector2(sx * 26f, 0f));
-                l.raycastTarget = false;
-            }
-            m_ExGrila = MiniGrila.Creeaza(m_Explicatie, 20f, tema.font, Crem, "Poziții valide", "Ținte");
-            Ui.Pune((RectTransform)m_ExGrila.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), ((RectTransform)m_ExGrila.transform).sizeDelta, new Vector2(0f, -200f));
+            // the ability under the mouse, short, as in DD (asked by the author, 17 December 2026: no more description in
+            // words): the places as small squares on top (gold: from where; red: whom it reaches; green: ours), its name,
+            // what kind it is, and a few short lines of numbers and effects, each in its colour
+            m_Explicatie = Fereastra("Explicatie", tema.fereastra, k_ExL, 200f, out m_ExText);
+            m_ExGrila = MiniGrila.Creeaza(m_Explicatie, 13f, tema.font, Crem, "", "");
+            var gr0 = (RectTransform)m_ExGrila.transform;
+            Ui.Pune(gr0, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), gr0.sizeDelta, new Vector2(0f, -22f));
+            m_ExTitlu = Ui.Text("Titlu", m_Explicatie, "", 21f, Auriu, TextAlignmentOptions.Top, tema.FontTitlu);
+            m_ExSub = Ui.Text("Fel", m_Explicatie, "", 15f, new Color(0.7f, 0.67f, 0.6f), TextAlignmentOptions.Top, tema.font);
+            m_ExText.alignment = TextAlignmentOptions.Top;
+            m_ExText.fontSize = 17f;
+            m_ExText.lineSpacing = -6f;
 
             // a fighter under the mouse: his face on the sky, his name, health and what he does
             var cl = Ui.Imagine("Luptator", m_Canvas, tema.fereastraRosie);
@@ -799,6 +787,7 @@ namespace FangsHonor.Interfata
         public void CelLaRand(InLupta l, bool alJucatorului)
         {
             m_Curent = l;
+            m_Selectat = null;   // the panel shows the one at turn again
             m_AlJucatorului = alJucatorului;
             m_Aleasa = null;
             m_Tinte.Clear();
@@ -882,9 +871,12 @@ namespace FangsHonor.Interfata
                                  : new Color(1f, 1f, 1f, m_Ascuns ? 0.45f : 1f);   // faint while the rest is hidden
             foreach (var m in m_MedRand) if (m.gameObject.activeSelf) m.Actualizeaza();
 
-            // the one at turn
-            var c = m_Curent;
+            // the one at turn, or the comrade clicked on (asked by the author: his health and numbers on the left, and the
+            // items go to him); the abilities stay those of the one at turn
+            var c = Selectat;
             bool are = c != null && c.fisa != null;
+            var cr = m_Curent;
+            bool areCr = cr != null && cr.fisa != null;
             m_Portret.enabled = are;
             if (are) m_Portret.sprite = c.fisa.portret;
             m_Nume.text = are ? c.Nume : "";
@@ -901,16 +893,16 @@ namespace FangsHonor.Interfata
             m_Cifre[3].text = are ? $"Eschivă <b>{c.Eschiva}</b>" : "";
             m_Cifre[4].text = are ? $"Critic <b>{c.Critic}%</b>" : "";
 
-            bool abil = are && m_AlJucatorului && !m_Intunecat;
+            bool abil = areCr && m_AlJucatorului && !m_Intunecat;
             m_Abilitati.alpha = abil ? 1f : 0f;
             m_Abilitati.blocksRaycasts = abil;
-            m_Info.text = are && !m_AlJucatorului && !m_Intunecat ? $"{c.Nume} se pregătește să atace…" : "";
+            m_Info.text = areCr && !m_AlJucatorului && !m_Intunecat ? $"{cr.Nume} se pregătește să atace…" : "";
             for (int i = 0; i < 4; i++)
             {
-                var a = are && i < c.active.Count ? c.active[i] : null;
+                var a = areCr && i < cr.active.Count ? cr.active[i] : null;
                 m_IcoAbil[i].enabled = a != null;
                 if (a != null) m_IcoAbil[i].sprite = a.iconita;
-                bool poate = a != null && (poateFolosi == null || poateFolosi(c, a));
+                bool poate = a != null && (poateFolosi == null || poateFolosi(cr, a));
                 m_IcoAbil[i].color = poate ? Color.white : new Color(0.35f, 0.33f, 0.32f, 1f);
                 m_ButAbil[i].color = a != null && a == m_Aleasa ? new Color(1f, 0.95f, 0.75f) : poate ? Color.white : new Color(0.6f, 0.55f, 0.5f);
             }
@@ -933,7 +925,7 @@ namespace FangsHonor.Interfata
             // the author's bar (14 December 2026): the empty bronze bar behind; in its opening the red of the health and,
             // after it, the grey of the armour, each shown as far as it goes; the bronze frame over them cuts their
             // corners at its bevelled ends (Tools/img/bara_viata.py)
-            b.root.sizeDelta = new Vector2(150f, 150f / k_BaraAspect);
+            b.root.sizeDelta = new Vector2(k_BaraL, k_BaraL / k_BaraAspect);   // 10% wider than at first (asked by the author)
             var fond = Ui.Imagine("Fond", b.root, tema.barutaGoala);
             Ui.Umple(fond.rectTransform);
             fond.raycastTarget = false;
@@ -963,16 +955,17 @@ namespace FangsHonor.Interfata
             {
                 var r = Ui.Imagine("Stare", b.root, tema.sectiune);
                 r.type = UnityEngine.UI.Image.Type.Sliced;
-                r.pixelsPerUnitMultiplier = 7f;
+                r.pixelsPerUnitMultiplier = 5.2f;   // its frame as thick, for its size, as at 22 px
                 // the mouse on it: a card with what it is and what it does (asked by the author)
                 int k = i;
                 var m = LaMouse.Pe(r.gameObject);
                 m.intra = () => ArataStare(b, k);
                 m.iese = AscundeStare;
                 // over the bar (asked by the author: under it, those of the low line went under the bottom panel)
-                Ui.Pune(r.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 0f), new Vector2(22f, 22f), new Vector2(i * 25f, 4f));
+                // 35% bigger than at first (asked by the author, 17 December 2026)
+                Ui.Pune(r.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 0f), new Vector2(k_StareL, k_StareL), new Vector2(i * (k_StareL + 4f), 5f));
                 var ic = Ui.Imagine("Iconita", r.rectTransform, null);
-                Ui.Umple(ic.rectTransform, 3f, 3f);
+                Ui.Umple(ic.rectTransform, 4f, 4f);
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
                 b.rame[i] = r;
@@ -1040,6 +1033,9 @@ namespace FangsHonor.Interfata
         /// <summary>The author's bar: its width against its height, and its opening (where the red and grey show), as parts of
         /// it from its bottom left corner; measured by Tools/img/bara_viata.py.</summary>
         const float k_BaraAspect = 9.156f;
+        /// <summary>The bar's width (165, 10% more than the first 150, asked by the author) and the status squares' side
+        /// (30, ~35% more than the first 22).</summary>
+        const float k_BaraL = 165f, k_StareL = 30f;
         static readonly Vector2 k_BaraDeschisMin = new Vector2(0.0268f, 0.2406f), k_BaraDeschisMax = new Vector2(0.9717f, 0.7594f);
 
         Sprite IconitaStare(Efect e) => e switch
@@ -1119,23 +1115,20 @@ namespace FangsHonor.Interfata
         }
 
         /// <summary>
-        /// Before a foe's blow: the ones he aims at flicker three times, their outline coming and going, so it is seen whom
-        /// he goes for (asked by the author).
+        /// Before a foe's blow: the ones he aims at show as if the mouse were on them, so it is seen whom he goes for (asked
+        /// by the author, 17 December 2026, in place of the flicker): their outline, steady, and the card of the first over
+        /// his head; then it goes as the blow comes.
         /// </summary>
         public System.Collections.IEnumerator Clipeste(IList<InLupta> tinte)
         {
             if (m_Contur == null || tinte == null || tinte.Count == 0) yield break;
-            m_Clipire = true;
             var lista = new List<InLupta>(tinte);
-            for (int k = 0; k < 3; k++)
-            {
-                m_Contur.Arata(lista);
-                yield return new WaitForSeconds(0.17f);
-                m_Contur.Arata((InLupta)null);
-                yield return new WaitForSeconds(0.1f);
-            }
+            MouseLa(lista[0]);   // his card, as under the mouse
+            m_Clipire = true;
+            m_Contur.Arata(lista);
+            yield return new WaitForSeconds(0.85f);
             m_Clipire = false;
-            PuneConturul();
+            MouseLa(null);
         }
 
         /// <summary>Whether he is the one behind the target under the mouse, struck too by a piercing blow (Străpungerea).</summary>
@@ -1220,10 +1213,10 @@ namespace FangsHonor.Interfata
             if (!pesteUi)
             {
                 var l = LuptatorLa(mouse.position.ReadValue());
-                if (l != m_SubMouse) MouseLa(l);
+                if (l != m_SubMouse && !m_Clipire) MouseLa(l);   // not while a foe's targets show
                 if (mouse.leftButton.wasPressedThisFrame && l != null) Clic(l);
             }
-            else if (m_SubMouse != null && !m_MouseDinUi)
+            else if (m_SubMouse != null && !m_MouseDinUi && !m_Clipire)
                 MouseLa(null);
             if (m_SubMouse != null) PuneCarteaLuptatorului(m_SubMouse);
             if (m_Aleasa != null && (mouse.rightButton.wasPressedThisFrame || Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame))
@@ -1296,7 +1289,7 @@ namespace FangsHonor.Interfata
             var s = b.ce[k];
             if (s == null || m_Intunecat || m_Ascuns) return;
             var (titlu, text) = ExplicaStare(s);
-            ArataCarte(titlu, text, b.rame[k].rectTransform, 8f);
+            ArataCarte(titlu, text, b.rame[k].rectTransform, 8f, 300f);
             m_StareBara = b;
             m_StareIdx = k;
         }
@@ -1308,30 +1301,32 @@ namespace FangsHonor.Interfata
             AscundeCarte();
         }
 
-        /// <summary>A status in words: its name, what it does (with its numbers) and how long it stays.</summary>
+        /// <summary>
+        /// A status, short, as in DD (asked by the author, 17 December 2026): its name in its colour, then one line with what
+        /// it does (its numbers) and how long it stays, in grey.
+        /// </summary>
         static (string, string) ExplicaStare(Stare s)
         {
-            string runde = $"Încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}.";
+            string runde = $"<color={k_Gri}>· încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</color>";
+            string Titlu(string c) => $"<color={c}>{NumeStare(s.efect)}</color>";
             return s.efect switch
             {
-                Efect.Sangerare => ("Sângerează", $"La începutul fiecărei ture a lui pierde {s.tarie}: întâi din armură, apoi din viață.\n<i>{runde}</i>"),
-                Efect.Ametire => ("Amețit", $"Își pierde tura următoare.\n<i>{runde}</i>"),
-                Efect.Garda => ("În gardă", $"Are {s.tarie} armură în plus. Loviturile o iau pe ea întâi, înaintea armurii lui și a vieții.\n<i>{runde}</i>"),
-                Efect.Aparat => ("Apărat", s.dinPartea != null
-                    ? $"Loviturile îndreptate spre el le primește {s.dinPartea.Nume}.\n<i>Până la tura lui {s.dinPartea.Nume}.</i>"
-                    : "Loviturile îndreptate spre el le primește un camarad."),
-                Efect.Marcat => ("Însemnat de dragon", $"Primește cu {s.tarie}% mai multe daune.\n<i>{runde}</i>"),
-                Efect.Incurajare => ("Îmbărbătat", $"Are {s.tarie} precizie și {s.tarie}% șansă de lovitură critică în plus.\n<i>{runde}</i>"),
-                Efect.Riposta => ("Gata de ripostă", $"Cine îl lovește de aproape primește înapoi lovitura lui de bază, chiar după lovitură.\n<i>{runde}</i>"),
-                Efect.Atac => ("Atac în plus", $"Face cu {s.tarie}% mai multe daune.\n<i>{runde}</i>"),
-                Efect.Orbit => ("Orbit", $"Lumina l-a orbit: își pierde tura următoare.\n<i>{runde}</i>"),
-                Efect.ScutLumina => ("Scut de lumină", "Oprește în întregime următoarea lovitură: fără daune și fără efect. Apoi se sparge.\n<i>Ține până oprește o lovitură.</i>"),
-                Efect.Zid => ("Zidul", $"Loviturile îndreptate spre cei din spatele lui, de pe linia lui, le primește el. Cât ține, are și armură în plus (vezi „În gardă”).\n<i>{runde}</i>"),
-                Efect.Ingrozit => ("Îngrozit", $"Răgetul lui Ember l-a speriat: are {s.tarie} precizie mai puțin și face cu {s.tarie}% mai puține daune.\n<i>{runde}</i>"),
-                Efect.Vanat => ("Vânat", $"Semnul vânătoarei e pe el: oricine îl lovește are {s.tarie} precizie în plus și face cu {s.tarie}% mai multe daune.\n<i>{runde}</i>"),
-                Efect.Otrava => ("Otrăvit", $"Otrava îl roade: la începutul fiecărei ture a lui pierde {s.tarie} viață. Armura nu-l apără de ea.\n<i>{runde}</i>"),
-                Efect.Umbra => ("În umbră", $"S-a tras în umbră: e greu de nimerit, cu {s.tarie} eschivă în plus.\n<i>Până la tura lui următoare.</i>"),
-                Efect.CriticSigur => ("Pândă", "Din umbră, și-a ales ținta: următorul lui cuțit e sigur o lovitură critică, dacă nimerește.\n<i>Până la următorul cuțit.</i>"),
+                Efect.Sangerare => (Titlu(k_Rosu), $"−{s.tarie} pe tură {runde}"),
+                Efect.Otrava => (Titlu(k_Verde), $"−{s.tarie} viață pe tură, prin armură {runde}"),
+                Efect.Ametire => (Titlu(k_Galben), $"Pierde tura {runde}"),
+                Efect.Orbit => (Titlu(k_Galben), $"Pierde tura {runde}"),
+                Efect.Garda => (Titlu(k_Otel), $"+{s.tarie} armură {runde}"),
+                Efect.Aparat => (Titlu(k_Otel), s.dinPartea != null ? $"Loviturile le primește {s.dinPartea.Nume} <color={k_Gri}>· până la tura lui</color>" : "Loviturile le primește un camarad"),
+                Efect.Marcat => (Titlu(k_Rosu), $"+{s.tarie}% daune primite {runde}"),
+                Efect.Incurajare => (Titlu(k_Galben), $"+{s.tarie} precizie, +{s.tarie}% critic {runde}"),
+                Efect.Riposta => (Titlu(k_Galben), $"Răspunde loviturilor de aproape {runde}"),
+                Efect.Atac => (Titlu(k_Galben), $"+{s.tarie}% daune {runde}"),
+                Efect.ScutLumina => (Titlu(k_Galben), $"Oprește următoarea lovitură <color={k_Gri}>· până atunci</color>"),
+                Efect.Zid => (Titlu(k_Otel), $"Primește loviturile celor din spatele lui {runde}"),
+                Efect.Ingrozit => (Titlu(k_Rosu), $"−{s.tarie} precizie, −{s.tarie}% daune {runde}"),
+                Efect.Vanat => (Titlu(k_Rosu), $"+{s.tarie} precizie și +{s.tarie}% daune pe el {runde}"),
+                Efect.Umbra => (Titlu(k_Albastru), $"+{s.tarie} eschivă <color={k_Gri}>· până la tura lui</color>"),
+                Efect.CriticSigur => (Titlu(k_Galben), $"Următorul cuțit: critic sigur <color={k_Gri}>· până la el</color>"),
                 _ => (NumeStare(s.efect), runde),
             };
         }
@@ -1360,7 +1355,20 @@ namespace FangsHonor.Interfata
         void Clic(InLupta l)
         {
             if (m_Aleasa != null && m_Tinte.Contains(l)) laTinta?.Invoke(l);
+            else if (l != null && l.aliat && l.Viu)
+            {
+                // a comrade clicked on, whoever's turn it is (asked by the author): he shows on the left and stays chosen,
+                // so the items can go to him too
+                m_Selectat = l == m_Curent ? null : l;
+                Actualizeaza();
+            }
         }
+
+        InLupta m_Selectat;
+
+        /// <summary>The one shown on the left of the panel: the comrade clicked on, or else the one at turn. The items go
+        /// to him.</summary>
+        public InLupta Selectat => m_Selectat != null && m_Selectat.Viu && m_Selectat.gameObject.activeInHierarchy ? m_Selectat : m_Curent;
 
         /// <summary>The fighter's card, over his head (and inside the screen).</summary>
         void PuneCarteaLuptatorului(InLupta l)
@@ -1379,12 +1387,12 @@ namespace FangsHonor.Interfata
             PuneInEcran(m_CarteL, local + new Vector2(0f, 72f));   // over his health bar
         }
 
-        void ArataCarte(string titlu, string text, RectTransform langa, float peste)
+        void ArataCarte(string titlu, string text, RectTransform langa, float peste, float latime = 380f)
         {
             m_StareBara = null;   // another card in its place (a status square's sets itself again after)
             m_CarteText.text = $"<size=120%><b>{titlu}</b></size>\n{text}";
             m_Carte.gameObject.SetActive(true);
-            m_Carte.sizeDelta = new Vector2(380f, 70f + m_CarteText.GetPreferredValues(m_CarteText.text, 312f, 0f).y);
+            m_Carte.sizeDelta = new Vector2(latime, 70f + m_CarteText.GetPreferredValues(m_CarteText.text, latime - 68f, 0f).y);
             Vector3[] colt = new Vector3[4];
             langa.GetWorldCorners(colt);
             var sus = UiLaCanvas((colt[1] + colt[2]) * 0.5f);
@@ -1434,22 +1442,92 @@ namespace FangsHonor.Interfata
             var c = m_Curent;
             if (c == null || i >= c.active.Count) return;
             var a = c.active[i];
-            m_ExIcon.sprite = a.iconita;
-            m_ExTitlu.text = a.nume + (a.deHotarat ? "  <size=60%><color=#a89878>(provizorie)</color></size>" : "");
-            m_ExText.text = TextAbilitate(a, c, poateFolosi == null || poateFolosi(c, a));
+            bool poate = poateFolosi == null || poateFolosi(c, a);
             m_ExGrila.Arata(a);
-            float hText = Mathf.Max(52f, m_ExText.GetPreferredValues(m_ExText.text, 350f, 0f).y);
-            m_ExText.rectTransform.sizeDelta = new Vector2(350f, hText);
-            float y = -Mathf.Max(60f + hText, 98f) - 20f;   // under the text, or under the icon if the text is short
-            m_ExDesparte.anchoredPosition = new Vector2(0f, y);
             var gr = (RectTransform)m_ExGrila.transform;
-            gr.anchoredPosition = new Vector2(0f, y - 22f);
-            m_Explicatie.sizeDelta = new Vector2(486f, -y + 22f + gr.sizeDelta.y + 30f);
+            float y = -22f - gr.sizeDelta.y + 4f;
+            m_ExTitlu.text = a.nume;
+            Ui.Pune(m_ExTitlu.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_ExL - 40f, 28f), new Vector2(0f, y));
+            y -= 27f;
+            m_ExSub.text = FelAbilitate(a);
+            Ui.Pune(m_ExSub.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_ExL - 40f, 20f), new Vector2(0f, y));
+            y -= 26f;
+            m_ExText.text = RanduriAbilitate(a, c, poate);
+            float hText = m_ExText.GetPreferredValues(m_ExText.text, k_ExL - 40f, 0f).y;
+            m_ExText.rectTransform.anchorMin = m_ExText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            m_ExText.rectTransform.pivot = new Vector2(0.5f, 1f);
+            m_ExText.rectTransform.sizeDelta = new Vector2(k_ExL - 40f, hText);
+            m_ExText.rectTransform.anchoredPosition = new Vector2(0f, y);
+            m_Explicatie.sizeDelta = new Vector2(k_ExL, -y + hText + 24f);
             m_Explicatie.gameObject.SetActive(true);
             Vector3[] colt = new Vector3[4];
             m_ButAbil[i].rectTransform.GetWorldCorners(colt);
             var sus = UiLaCanvas((colt[1] + colt[2]) * 0.5f);
             PuneInEcran(m_Explicatie, sus + new Vector2(0f, 14f));
+        }
+
+        /// <summary>What kind of ability it is, in a word or two: close by, from afar, on ours, on himself.</summary>
+        static string FelAbilitate(Abilitate a) =>
+            a.peSine ? "Pe el" : a.peAliati ? "Pe ai noștri" : a.deDeparte ? "De la distanță" : "Corp la corp";
+
+        const string k_Gri = "#a39a8c", k_Rosu = "#e2604a", k_Verde = "#a8e05a", k_Galben = "#f0cf6a", k_Otel = "#bcd6f2", k_Albastru = "#8fc4f0";
+
+        /// <summary>
+        /// The ability's card in short lines, as in DD (asked by the author): precision, damage and critical for the one who
+        /// would use it (with what the ability changes, in grey), then whom it reaches and what it leaves, each in its colour.
+        /// </summary>
+        public static string RanduriAbilitate(Abilitate a, InLupta c, bool poate)
+        {
+            var r = new List<string>();
+            if (a.PeInamici && c != null) r.Add(a.sigur ? "Nu ratează" : $"Precizie {c.Precizie + a.precizie}" + (a.precizie != 0 ? $" <color={k_Gri}>({a.precizie:+0;-0})</color>" : ""));
+            if (a.Loveste && c != null)
+            {
+                float k = a.daune * (1f + c.AtacInPlus / 100f);
+                int min = Mathf.Max(1, Mathf.RoundToInt(c.DauneMin * k)), max = Mathf.Max(1, Mathf.RoundToInt(c.DauneMax * k));
+                int mod = Mathf.RoundToInt((a.daune - 1f) * 100f);
+                r.Add($"Daune {min}–{max}" + (mod != 0 ? $" <color={k_Gri}>({mod:+0;-0}%)</color>" : ""));
+                r.Add($"Critic {c.Critic + a.critic}%" + (a.critic != 0 ? $" <color={k_Gri}>({a.critic:+0;-0})</color>" : ""));
+            }
+            if (a.Vindeca) r.Add($"<color={k_Verde}>Vindecă {a.vindecareMin}–{a.vindecareMax}</color>" + (a.ridica ? $" <color={k_Gri}>· ridică un căzut</color>" : ""));
+            if (a.RefaceArmura) r.Add($"<color={k_Otel}>Armură +{a.armuraMin}–{a.armuraMax}</color>");
+            if (a.peLinie) r.Add("Toată linia țintei");
+            if (a.peColoana) r.Add("Toată coloana țintei, sus și jos");
+            if (a.toateDeodata && a.PeInamici) r.Add("Toți deodată");
+            if (a.strapunge) r.Add("Și pe cel din spatele ei");
+            if (a.ricoseuri > 0) r.Add($"Ricoșează în încă {a.ricoseuri} <color={k_Gri}>(−{Mathf.RoundToInt(a.scadeRicoseu * 100f)}% la fiecare)</color>");
+            var e = EfectScurt(a);
+            if (e != null) r.Add(e);
+            if (a.contraMortiVii > 1f) r.Add($"<color={k_Galben}>×{a.contraMortiVii:0.#} contra morților vii</color>");
+            if (a.inainte > 0) r.Add($"<color={k_Gri}>Apoi face un pas în față</color>");
+            if (a.laFata) r.Add($"<color={k_Gri}>Apoi sare pe primul loc</color>");
+            if (a.inapoi > 0) r.Add($"<color={k_Gri}>Apoi se retrage o coloană</color>");
+            if (!poate) r.Add($"<color={k_Rosu}>Nu de unde stă acum</color>");
+            return string.Join("\n", r);
+        }
+
+        /// <summary>What an ability leaves, in one short coloured line (none: null).</summary>
+        static string EfectScurt(Abilitate a)
+        {
+            string runde = $"{a.efectRunde} {(a.efectRunde == 1 ? "rundă" : "runde")}";
+            return a.efect switch
+            {
+                Efect.Sangerare => $"<color={k_Rosu}>Sângerare {a.efectTarie}</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Otrava => $"<color={k_Verde}>Otravă {a.efectTarie}, prin armură</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Ametire => $"<color={k_Galben}>Amețește: pierde tura</color>",
+                Efect.Orbit => $"<color={k_Galben}>Orbește: pierde tura</color>",
+                Efect.Aparat => $"<color={k_Otel}>Îl apără, +{a.efectTarie} armură</color> <color={k_Gri}>· până la tura lui</color>",
+                Efect.Garda => $"<color={k_Otel}>+{a.efectTarie} armură</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Riposta => $"<color={k_Galben}>Ripostă</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Atac => $"<color={k_Galben}>+{a.efectTarie}% daune, la toți</color> <color={k_Gri}>· {runde}</color>",
+                Efect.ScutLumina => $"<color={k_Galben}>Oprește următoarea lovitură</color>",
+                Efect.Zid => $"<color={k_Otel}>Zid, +{a.efectTarie} armură</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Ingrozit => $"<color={k_Rosu}>Îngrozit: −{a.efectTarie} precizie, −{a.efectTarie}% daune</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Vanat => $"<color={k_Rosu}>Vânat: +{a.efectTarie} precizie, +{a.efectTarie}% daune pe el</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Marcat => $"<color={k_Rosu}>+{a.efectTarie}% daune primite</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Incurajare => $"<color={k_Galben}>+{a.efectTarie} precizie și critic</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Umbra => $"<color={k_Albastru}>+{a.efectTarie} eschivă</color> <color={k_Gri}>· până la tura lui</color>\n<color={k_Galben}>Următorul cuțit: critic sigur</color>",
+                _ => null,
+            };
         }
 
         /// <summary>What an ability does, in words and numbers, for the one who would use it.</summary>

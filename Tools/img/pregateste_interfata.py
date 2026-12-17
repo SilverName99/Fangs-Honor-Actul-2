@@ -72,8 +72,9 @@ FETE = [
     ('Bram Emberforge/Bram Emberforge normal.png', (20, 0, 809, 789), 'Fete/Bram_Portret.png'),
     ('Kaia & Ember/Kaia normala.png', (170, 85, 490, 405), 'Fete/Kaia.png'),
     ('Kaia & Ember/Kaia normala.png', (0, 0, 696, 696), 'Fete/Kaia_Portret.png'),
-    ('Finn/Hot normal.png', (130, 90, 470, 430), 'Fete/Finn.png'),
-    ('Finn/Hot normal.png', (0, 0, 683, 683), 'Fete/Finn_Portret.png'),
+    # Finn in his boar-leather clothes (asked by the author, 17 December 2026): from his new fight drawing, not Act 1
+    ('Surse/Finn/finn_lupta.png', (345, 75, 565, 295), 'Fete/Finn.png'),
+    ('Surse/Finn/finn_lupta.png', (235, 0, 665, 430), 'Fete/Finn_Portret.png'),
     ('Mistret/Mistres idle.png', (20, 250, 280, 510), 'Fete/Mistret.png'),
     ('Orc normal/Orc normal normal.png', (195, 0, 525, 330), 'Fete/Orc.png'),
     ('Orc zdrobitor/orc_zdrobitor_normal.png', (60, 30, 320, 290), 'Fete/Zdrobitor.png'),
@@ -245,7 +246,18 @@ def panou_fara_tinte(im):
     diamant[~masca, 3] = 0
     for y0, y1 in ((0, inalt), (h - inalt, h)):
         a[y0:y1, cx - lat:cx + lat] = a[y0:y1, cx - lat - 2 * lat:cx - lat]
-    return Image.fromarray(a), taie(Image.fromarray(diamant))
+    return Image.fromarray(a), doar_rombul(taie(Image.fromarray(diamant)))
+
+
+def doar_rombul(im):
+    """Only the stud's rhombus: the rows of the frame's gold edging that run through it were taken whole, as bars on
+    both sides of it, and showed as a stray line over the panel's edge (seen by the author, 17 December 2026)."""
+    a = np.array(im)
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    romb = np.abs(xx + 0.5 - w / 2) / (w * 0.31) + np.abs(yy + 0.5 - h / 2) / (h / 2) <= 1.0
+    a[~romb, 3] = 0
+    return taie(Image.fromarray(a))
 
 
 def fereastra(rama):
@@ -315,7 +327,8 @@ def main():
             salveaza(Image.open(os.path.join(ui, src)).convert('RGBA'), dst)
     print('faces:')
     for src, box, dst in FETE:
-        salveaza(Image.open(os.path.join(pers, src)).convert('RGBA').crop(box), dst)
+        cale = os.path.join(ROOT, src) if src.startswith('Surse/') else os.path.join(pers, src)   # ours, or from Act 1
+        salveaza(Image.open(cale).convert('RGBA').crop(box), dst)
     if doar_fete:
         return
     print('generated:')

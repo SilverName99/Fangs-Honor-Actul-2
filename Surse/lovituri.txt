@@ -24,7 +24,7 @@ lovituri=Assets/Art/Lovituri/Elian.asset|Assets/Art/Lovituri/Elian_LuminaOrbitoa
 lovituri=Assets/Art/Lovituri/Bram.asset|Assets/Art/Lovituri/Bram_LovituraDeTopor.png|Assets/Art/Lovituri/Bram_Lovit.png|0.95|0.55|1.04|Assets/Art/Lovituri/Bram_Ferit.png|1.17|Assets/Art/Lovituri/Bram_Stat.png|1|Assets/Art/Lovituri/Bram_Cazut.png|0.36|0
 lovituri=Assets/Art/Lovituri/Kaia.asset|Assets/Art/Lovituri/Kaia_Atac.png|Assets/Art/Lovituri/Kaia_Lovit.png|0.95|0.45|1.01|-|0|Assets/Art/Lovituri/Kaia_Stat.png|1|Assets/Art/Lovituri/Kaia_Cazut.png|0.740|1
 lovituri=Assets/Art/Lovituri/KaiaEmber.asset|Assets/Art/Lovituri/KaiaEmber_Glaive.png|Assets/Art/Lovituri/KaiaEmber_Lovit.png|0.8|0.62|0.98|Assets/Art/Lovituri/KaiaEmber_Ferit.png|1.2|Assets/Art/Lovituri/KaiaEmber_Stat.png|1|Assets/Art/Lovituri/KaiaEmber_Cazut.png|0.58|0
-lovituri=Assets/Art/Lovituri/Finn.asset|Assets/Art/Lovituri/Finn_CutitulAruncat.png|Assets/Art/Lovituri/Finn_Lovit.png|0.95|0.5|0.96|Assets/Art/Lovituri/Finn_Ferit.png|0.96|Assets/Art/Lovituri/Finn_Stat.png|1|Assets/Art/Lovituri/Finn_Cazut.png|0.30|0
+lovituri=Assets/Art/Lovituri/Finn.asset|Assets/Art/Lovituri/Finn_CutitulAruncat.png|Assets/Art/Lovituri/Finn_Lovit.png|0.95|0.5|1.13|Assets/Art/Lovituri/Finn_Ferit.png|1.13|Assets/Art/Lovituri/Finn_Stat.png|1|Assets/Art/Lovituri/Finn_Cazut.png|0.29|0
 lovituri=Assets/Art/Lovituri/Mistret.asset|Assets/Art/Lovituri/Mistret_Atac.png|Assets/Art/Lovituri/Mistret_Lovit.png|0.75|0.55|1.16
 lovituri=Assets/Art/Lovituri/Orc.asset|Assets/Art/Lovituri/Orc_Atac.png|Assets/Art/Lovituri/Orc_Lovit.png|0.95|0.5|1.00
 lovituri=Assets/Art/Lovituri/Zdrobitor.asset|Assets/Art/Lovituri/Zdrobitor_Atac.png|Assets/Art/Lovituri/Zdrobitor_Lovit.png|0.95|0.5|1.00
@@ -42,5 +42,5 @@ lovituri=Assets/Art/Lovituri/Tobosar.asset|Assets/Art/Lovituri/Tobosar_Atac.png|
 # înainte.
 # Bram (autorul, ChatGPT, 14 decembrie 2026; Surse/Bram/): lovit și ferit, potrivite după cap ca imaginile abilităților.
 # Finn, cu hainele din piele de mistreț (autorul, ChatGPT, 17 decembrie 2026; Surse/Finn/): lovit, ferit și căzut, în locul
-# celor provizorii. Lovit și ferit, potrivite după cap cu desenul lui de pe câmp (0,96); căzut 0,30 (lungimea imaginii cam
-# cât el în picioare). Lovitura obișnuită e Cuțitul aruncat.
+# celor provizorii. Lovit și ferit, potrivite după cap cu desenul lui de pe câmp, cel nou, în hainele din piele de mistreț
+# (1,13); căzut 0,29 (lungimea imaginii cam cât el în picioare). Lovitura obișnuită e Cuțitul aruncat.

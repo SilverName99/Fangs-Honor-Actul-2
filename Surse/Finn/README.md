@@ -117,8 +117,19 @@ $U --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Sur
 ## În luptă
 
 - Fișa: `Surse/luptatori.txt`, cu cele 4 abilități de mai jos. Armura se numește acum „hainele din piele de mistreț” (tot 0, +1 pe nivel; doar numele e schimbat, ales de Claude).
-- Fața și portretul: din `Hot normal.png` (`Tools/img/pregateste_interfata.py`).
-- Desenul de pe câmp (`Finn.prefab`) e încă cel din Actul 1, în hainele vechi: imaginile loviturilor sunt în hainele noi (**de hotărât**: un desen de luptă în hainele din Actul 2).
+- Fața și portretul (cerut de autor, 17 decembrie 2026: „fă tu o captură”): decupate din noul desen de luptă, `finn_lupta.png` (fața 345,75–565,295; portretul 235,0–665,430), cu `Tools/img/pregateste_interfata.py ... fete`. Înainte erau din `Hot normal.png` (Actul 1, hainele vechi).
+
+### Statul în luptă, în hainele din piele de mistreț (17 decembrie 2026)
+
+Desenul e al autorului (ChatGPT, `Actul 2/Personaje/Finn/Idle in lupta.png`), copiat în `finn_lupta_gen.png`: Finn în picioare, cu câte un cuțit în fiecare mână, unul ridicat lângă cap, celălalt jos, în față. Curățat (`curata_desen.py --margin 12 --denoise 5`) și adus la 1600 px înălțime în `finn_lupta.png` (922×1600). Înlocuiește statul din Actul 1 (`finn_idle.png`, rămas pe disc).
+
+- `finn_lupta.rig.json`: 15 oase și 8 bucăți (capul, brațul ridicat și pumnul cu cuțitul, brațul de jos și mâna cu cuțitul, cele două picioare, trunchiul). **Oasele și contururile le-a pus autorul** în editor, pornind de la o schiță a lui Claude. Completările (gâtul sub cap, trunchiul sub brațul ridicat, umărul brațului de jos sub trunchi, încheieturile sub pumni, coapsele sub tunică) le-a adăugat Claude.
+- `finn_lupta_idle.txt`: 1,4 s. Piciorul din spate (stângul, cum ne uităm) e aproape întins în desen, deci orice coborâre îl îndoia mult: corpul coboară doar 3 px și se mută 7 px în față, iar genunchiul lui se îndoaie puțin (~7°) **spre față** (cerut de autor; în desen era îndoit spre spate cu mai puțin de un grad, așa că fără `forward` se îndoia spre spate). Cuțitele se mișcă puțin, gata de aruncat.
+- **Mărimea:** PPU 229, ca fața (de la ochi la bărbie, 96 px) să fie 0,42 unități, ca la Vale în luptă. Are ~7 unități.
+- `Assets/Art/Lovituri/Finn_Stat.png` e acum acest desen; mărimile loviturilor sunt potrivite din nou după cap cu el: Cuțitul aruncat 1,15, Cuțitul otrăvit 1,04, Cuțitele gemene 0,97, Pas în umbră 0,83, Lovit și Ferit 1,13, Căzut 0,29.
+- Pe drum, `Finn_Drum.prefab` are încă doar Odihna și Mersul (**de hotărât**: statul din luptă și pe drum, ca la Vale și Elian; trebuie refăcute atunci și scenele de mers, pentru torța din pumn).
+
+Refacerea, ca la ceilalți: `rig_cut.py`, `rig_mesh.py`, `rig_psb.py` pe `_teste/finn/`, apoi `RigBuilder.Configure` (229), `RigBuilder.Rig`, `AnimBuilder.Idle` (`finn_lupta_idle.txt`), `AnimBuilder.States` (`finn_stari.txt`), `RigBuilder.Variant` pe `Finn.prefab`.
 
 ### Abilitățile, cu imaginile autorului (17 decembrie 2026)
 
@@ -153,7 +164,7 @@ Vechile imagini provizorii (`finn_atac_act1.png`, `finn_lovit_act1.png` și „c
 - **Cuțitul otrăvit**: de oriunde, pe un inamic, oriunde. Daune mici (0,5) și **Otrăvit**: 2 viață la începutul fiecărei ture a lui, 3 ture. Spre deosebire de sângerare, otrava trece prin armură.
 
 **Efectele** (desenate în cod, în afară de fum; din cele 10 credite date, 0,75: soldul 1130 → 1129,25):
-- Cuțitul din Actul 1 pleacă din mâna lui și zboară pe un arc mic, rotindu-se de două ori, și intră cu vârful în față în pieptul țintei, unde rămâne o clipă, cu o sclipire. Ținta tresare când ajunge cuțitul (lovitura cade cu 0,2 s mai târziu decât la celelalte, ca să se vadă zborul). Unul ratat trece pe lângă umărul lui și dispare; unul oprit de scutul de lumină sare înapoi și cade.
+- Cuțitul din Actul 1 pleacă din mâna lui. La Cuțitul aruncat și la Cuțitele gemene zboară **drept**, cu vârful înainte, mai repede (0,17 s) și puțin mai mare (cerut de autor); cel otrăvit zboară pe un arc mic, rotindu-se de două ori (0,25 s). Ținta tresare când ajunge cuțitul. Acolo **intră** (cerut de autor): vârful i se ascunde în corp (treimea din față a cuțitului nu se mai desenează), cu o rană închisă în jur, tremură o clipă și **rămâne înfipt** până se termină lovitura, mișcându-se cu el. Unul ratat trece pe lângă umărul lui și dispare; unul oprit de scutul de lumină sare înapoi și cade.
 - La Cuțitele gemene, două cuțite zboară deodată, câte unul spre fiecare inamic din coloană.
 - La Cuțitul otrăvit, vârful lasă în urmă o panglică verzuie care se răsucește odată cu cuțitul, cu picături care cad din ea; unde lovește, se ridică un nor verde cu bule, iar ținta se înverzește. Pe câmp, cât ține otrava, ținta are o tentă verde care respiră încet și câteva bule verzi care urcă de pe ea; iconița stării e picătura sângerării, făcută verde (`Tools/img/iconita_otrava.py`).
 - La Pas în umbră, în lovitură, fire de fum violet-închis urcă din pământ și se răsucesc în jurul lui, pe o baltă de umbră, iar el se întunecă și se estompează puțin. Fumul e generat (cerut de autor, 17 decembrie 2026, după ce fumul desenat în cod ieșea prea slab): un fir de fum alb pe negru, cu Nano Banana 3 (2K, 2:3, 0,75 credite), în `Surse/Efecte/lumina/fum.png`. `Tools/img/efecte_lumina.py` îl face alb, cu luminozitatea ca opacitate (`Assets/Art/Efecte/Lumina/Fum.png`), iar jocul îl colorează. Fiecare fir e unul din cele ~30 de copii, întoarse și lățite. Apoi, pe câmp, se retrage la locul din spate; acolo, până la tura lui, rămâne întunecat și puțin străveziu, pe o baltă de umbră. Iconițele stărilor: „În umbră”, iconița lui Pas în umbră; „Pândă”, steaua criticului din panou.

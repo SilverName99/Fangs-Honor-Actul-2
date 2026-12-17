@@ -1,31 +1,36 @@
-# Finn stă în luptă ghemuit, cu cuțitul în față: corpul coboară și urcă puțin din genunchi, tălpile rămân pe loc, pieptul
-# respiră repede, cuțitul și mâna întinsă se mișcă, ca la cineva gata să sară. Privește spre dreapta.
+# Finn stă în luptă în hainele din piele de mistreț, cu câte un cuțit în fiecare mână: unul ridicat lângă cap, gata de
+# aruncat, celălalt jos, în față (desenul autorului, 17 decembrie 2026; oasele și contururile le-a pus autorul în editor).
+# Corpul coboară și urcă puțin din genunchi, tălpile rămân pe loc, pieptul respiră, cuțitele se mișcă puțin, ca la
+# cineva gata să arunce. Privește spre dreapta.
 # Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Finn/finn_lupta_idle.txt"]'
 psb=Assets/Art/Personaje/Finn/Finn.psb
 clip=Assets/Art/Personaje/Finn/Finn_Stat.anim
-seconds=1.3
-keys=26
+seconds=1.4
+keys=28
 facing=right
-ppu=233
+ppu=229
 
-# corpul: coboară 8 px și își mută puțin greutatea în față
+# corpul: piciorul din spate (stângul, cum ne uităm) e aproape întins, deci orice coborâre îl îndoaie mult (cerut de autor:
+# să se îndoaie mult mai puțin, și spre față, nu spre spate). Coboară doar 3 px și își mută greutatea 7 px în față:
+# genunchiul lui se îndoaie puțin (~7°), spre față, iar cel din față (deja îndoit) se îndoaie puțin.
 root=bazin
-bob=8,0
-sway=5,0
+bob=3,0
+sway=7,0
 breathe=trunchi,0.012,0.006,0.5
-plant=coapsa_s,gamba_s,laba_s
-plant=coapsa_f,gamba_f,laba_f
+# în desen, genunchiul din spate e îndoit spre spate cu mai puțin de un grad, deci fără „forward” s-ar îndoi spre spate
+plant=coapsa_a,gamba_a,laba_a,forward
+plant=coapsa_d,gamba_d,laba_d
 
 # trunchiul și capul
-wobble=trunchi,-0.7,0.15
-wobble=cap,1.0,0.25
+wobble=trunchi,-0.6,0.15
+wobble=cap,0.9,0.25
 
-# brațul cu cuțitul: vârful cuțitului se mișcă puțin
-wobble=brat_sus_s,1.2,0.10
-wobble=antebrat_s,-1.5,0.18
-wobble=mana_s,2.0,0.26
+# cuțitul ridicat: vârful se mișcă puțin, gata de aruncat
+wobble=brat_sus_a,1.0,0.10
+wobble=antebrat_a,-1.4,0.18
+wobble=mana_a,2.2,0.26
 
-# mâna întinsă
-wobble=brat_sus_f,1.2,0.14
-wobble=antebrat_f,-1.5,0.22
-wobble=mana_f,3.0,0.32
+# cuțitul de jos
+wobble=brat_sus_d,1.0,0.14
+wobble=antebrat_d,-1.3,0.22
+wobble=mana_d,2.5,0.32

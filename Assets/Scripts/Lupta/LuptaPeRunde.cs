@@ -276,8 +276,10 @@ namespace FangsHonor.Lupta
 
         void FolosesteObiect(int i)
         {
-            var c = m_Curent;
-            if (c == null || !c.aliat || ui.obiecte == null || i >= ui.cateObiecte.Count || ui.cateObiecte[i] <= 0) return;
+            // on the player's turn, on the comrade chosen on the left (clicked on; asked by the author), or the one at turn
+            if (m_Curent == null || !m_Curent.aliat || ui.obiecte == null || i >= ui.cateObiecte.Count || ui.cateObiecte[i] <= 0) return;
+            var c = ui.Selectat;
+            if (c == null || !c.aliat || !c.Viu) c = m_Curent;
             var o = ui.obiecte.obiecte[i];
             ui.cateObiecte[i]--;
             switch (o.efect)

@@ -21,7 +21,7 @@ MonoBehaviour:
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0.84
+    parte: 0.97
     piept: {x: 0, y: 0}
   dinLocuri: 000001010101y
   peLocuri: 010101010101y

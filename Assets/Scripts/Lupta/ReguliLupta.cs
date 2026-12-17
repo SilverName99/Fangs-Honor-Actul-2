@@ -126,13 +126,15 @@ namespace FangsHonor.Lupta
             return r;
         }
 
-        /// <summary>Whether two places of one side are next to each other: one above the other, or side by side on a line.</summary>
+        /// <summary>Whether two places of one side are next to each other: one above the other, side by side on a line, or
+        /// on the next column of the other line (diagonally; asked by the author, 17 December 2026: Vale in front, low, could
+        /// not guard Finn at the middle, high).</summary>
         public static bool Langa(int a, int b)
         {
             if (a == b || a < 0 || b < 0) return false;
-            var (la, ca) = AsezareLupta.Loc(a);
-            var (lb, cb) = AsezareLupta.Loc(b);
-            return ca == cb || la == lb && System.Math.Abs(ca - cb) == 1;
+            var (_, ca) = AsezareLupta.Loc(a);
+            var (_, cb) = AsezareLupta.Loc(b);
+            return System.Math.Abs(ca - cb) <= 1;
         }
 
         /// <summary>Whether <paramref name="cine"/> can use the ability from where he stands, with someone in reach.</summary>

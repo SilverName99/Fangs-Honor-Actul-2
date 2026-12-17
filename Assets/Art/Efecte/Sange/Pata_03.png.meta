@@ -1,0 +1,809 @@
+fileFormatVersion: 2
+guid: 3e7332da525eebc45ac7d0f75b955675
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5419027056141603577
+    second: Pata_03_0
+  - first:
+      213: -1225328608045632148
+    second: Pata_03_1
+  - first:
+      213: -1426632718750165103
+    second: Pata_03_2
+  - first:
+      213: 1690181811711820103
+    second: Pata_03_3
+  - first:
+      213: 7042919202500704740
+    second: Pata_03_4
+  - first:
+      213: -4592567107881510260
+    second: Pata_03_5
+  - first:
+      213: -4821002798088895070
+    second: Pata_03_6
+  - first:
+      213: 2589168067469796425
+    second: Pata_03_7
+  - first:
+      213: -4122206624199347034
+    second: Pata_03_8
+  - first:
+      213: -3613402951494529191
+    second: Pata_03_9
+  - first:
+      213: 5610251829006821633
+    second: Pata_03_10
+  - first:
+      213: 5098307059060133436
+    second: Pata_03_11
+  - first:
+      213: -5873414062181634795
+    second: Pata_03_12
+  - first:
+      213: -6957112317747963970
+    second: Pata_03_13
+  - first:
+      213: 7150491879004749620
+    second: Pata_03_14
+  - first:
+      213: -1702448871685523999
+    second: Pata_03_15
+  - first:
+      213: 7333178609630599645
+    second: Pata_03_16
+  - first:
+      213: -4618566012423592860
+    second: Pata_03_17
+  - first:
+      213: 7071678455867010261
+    second: Pata_03_18
+  - first:
+      213: 4021868541025317385
+    second: Pata_03_19
+  - first:
+      213: -67393614140770833
+    second: Pata_03_20
+  - first:
+      213: 5728536111899936064
+    second: Pata_03_21
+  - first:
+      213: -74750307590699603
+    second: Pata_03_22
+  - first:
+      213: -8497560289120895563
+    second: Pata_03_23
+  - first:
+      213: 7802243574961625666
+    second: Pata_03_24
+  - first:
+      213: -8252533926196151735
+    second: Pata_03_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pata_03_0
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 327
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f21d857560443b40800000000000000
+      internalID: 5419027056141603577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_1
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 300
+        width: 39
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c65f0508f12cefee0800000000000000
+      internalID: -1225328608045632148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_2
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 318
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19752f5d915933ce0800000000000000
+      internalID: -1426632718750165103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_3
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 301
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741c8ec176bb47710800000000000000
+      internalID: 1690181811711820103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_4
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 36
+        width: 349
+        height: 271
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9f4de13b97db160800000000000000
+      internalID: 7042919202500704740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_5
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 301
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a549f3c8ce340c0800000000000000
+      internalID: -4592567107881510260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_6
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 300
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a54fb67f7b581db0800000000000000
+      internalID: -4821002798088895070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_7
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 271
+        width: 38
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 944625da3a29ee320800000000000000
+      internalID: 2589168067469796425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_8
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 250
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a4f5d96aeafac6c0800000000000000
+      internalID: -4122206624199347034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_9
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 210
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f02d5092d9addc0800000000000000
+      internalID: -3613402951494529191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_10
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 194
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 109ef68605e9bdd40800000000000000
+      internalID: 5610251829006821633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_11
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 206
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3e452b1243d0c640800000000000000
+      internalID: 5098307059060133436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_12
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 193
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d21e477017d7ea0800000000000000
+      internalID: -5873414062181634795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_13
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 175
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb75326153f537f90800000000000000
+      internalID: -6957112317747963970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_14
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 162
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fb461aa76ab3360800000000000000
+      internalID: 7150491879004749620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_15
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 172
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e57bea65cfaf58e0800000000000000
+      internalID: -1702448871685523999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_16
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 163
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd95685b71fa4c560800000000000000
+      internalID: 7333178609630599645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_17
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 118
+        width: 41
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464acc19eae87efb0800000000000000
+      internalID: -4618566012423592860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_18
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 135
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc6cb79616a32260800000000000000
+      internalID: 7071678455867010261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_19
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 143
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 902f129112c80d730800000000000000
+      internalID: 4021868541025317385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_20
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 118
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe572017dd1901ff0800000000000000
+      internalID: -67393614140770833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_21
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 92
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0450bc02e39df7f40800000000000000
+      internalID: 5728536111899936064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_22
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 84
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da58435cdfe66fef0800000000000000
+      internalID: -74750307590699603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_23
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 23
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bdbb7560f9921a80800000000000000
+      internalID: -8497560289120895563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_24
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 31
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a59a08133274c60800000000000000
+      internalID: 7802243574961625666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pata_03_25
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 6
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94af7303e1c197d80800000000000000
+      internalID: -8252533926196151735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pata_03_0: 5419027056141603577
+      Pata_03_1: -1225328608045632148
+      Pata_03_10: 5610251829006821633
+      Pata_03_11: 5098307059060133436
+      Pata_03_12: -5873414062181634795
+      Pata_03_13: -6957112317747963970
+      Pata_03_14: 7150491879004749620
+      Pata_03_15: -1702448871685523999
+      Pata_03_16: 7333178609630599645
+      Pata_03_17: -4618566012423592860
+      Pata_03_18: 7071678455867010261
+      Pata_03_19: 4021868541025317385
+      Pata_03_2: -1426632718750165103
+      Pata_03_20: -67393614140770833
+      Pata_03_21: 5728536111899936064
+      Pata_03_22: -74750307590699603
+      Pata_03_23: -8497560289120895563
+      Pata_03_24: 7802243574961625666
+      Pata_03_25: -8252533926196151735
+      Pata_03_3: 1690181811711820103
+      Pata_03_4: 7042919202500704740
+      Pata_03_5: -4592567107881510260
+      Pata_03_6: -4821002798088895070
+      Pata_03_7: 2589168067469796425
+      Pata_03_8: -4122206624199347034
+      Pata_03_9: -3613402951494529191
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -67,7 +67,7 @@ namespace FangsHonor.Lupta
             if (otravit) tinta *= Color.Lerp(new Color(0.8f, 1f, 0.6f, 1f), new Color(0.66f, 0.94f, 0.46f, 1f), 0.5f + 0.5f * Mathf.Sin(t * 2.4f));
             // in the shadows: dark and only a little see-through (more would show the seams between his pieces)
             bool umbra = m_L.Are(Efect.Umbra);
-            if (umbra) tinta *= new Color(0.4f, 0.4f, 0.52f, 0.82f);
+            if (umbra) tinta *= new Color(0.56f, 0.56f, 0.68f, 0.9f);   // a little more visible than at first (asked by the author)
             m_Nuanta = Color.Lerp(m_Nuanta, tinta, 1f - Mathf.Exp(-Time.deltaTime * 5f));
             float dif = Mathf.Abs(m_Nuanta.r - 1f) + Mathf.Abs(m_Nuanta.g - 1f) + Mathf.Abs(m_Nuanta.b - 1f) + Mathf.Abs(m_Nuanta.a - 1f);
             if (dif < 0.004f && tinta == Color.white) m_Nuanta = Color.white;
@@ -82,7 +82,7 @@ namespace FangsHonor.Lupta
             if (umbra && vazut && m_Balta == null) m_Balta = PePamant("Umbra: balta", EfecteLumina.Halou, ef.neluminat);
             if (m_Balta != null)
             {
-                float u = 1f - Mathf.Abs(m_Nuanta.a - 0.82f) / 0.18f;   // with his fading in and out
+                float u = 1f - Mathf.Abs(m_Nuanta.a - 0.9f) / 0.1f;   // with his fading in and out
                 m_Balta.enabled = vazut && u > 0.02f && (umbra || m_Nuantat);
                 if (m_Balta.enabled)
                 {
