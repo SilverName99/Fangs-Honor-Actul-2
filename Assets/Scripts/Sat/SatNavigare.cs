@@ -30,6 +30,12 @@ namespace FangsHonor.Sat
         /// <summary>The view asked at start (tests).</summary>
         public static string Cerut;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaCererea() => Cerut = null;
+
+        [Tooltip("Vremea (ploaia, ceața): se vede doar în vederile de afară.")]
+        public GameObject vreme;
+
         public static SatNavigare Instanta { get; private set; }
         public VedereSat Curenta { get; private set; }
         public bool Trece { get; private set; }
@@ -41,6 +47,7 @@ namespace FangsHonor.Sat
         void Start()
         {
             if (cam == null) cam = Camera.main;
+            Benzi();
             foreach (var v in vederi) v.gameObject.SetActive(false);
             Arata(Gaseste(Cerut ?? start));
             Cerut = null;
@@ -57,6 +64,7 @@ namespace FangsHonor.Sat
             if (Curenta != null) Curenta.gameObject.SetActive(false);
             Curenta = v;
             v.gameObject.SetActive(true);
+            if (vreme != null) vreme.SetActive(v.cuVreme);
             if (interfata != null) interfata.Vedere(v);
             if (ambianta != null) ambianta.Pune(v);
             Sub(null);
@@ -64,7 +72,33 @@ namespace FangsHonor.Sat
 
         public void Arata(string id) => Arata(Gaseste(id));
 
-        float Plin => Mathf.Min(jumatate, jumatate * 16f / 9f / Mathf.Max(0.1f, cam.aspect));
+        // the whole picture, always (asked by the author: the church was cut at the top on a wide window); on a screen
+        // of another shape, dark bands beside it or above and below it
+        float Plin => Mathf.Max(jumatate, jumatate * 16f / 9f / Mathf.Max(0.1f, cam.aspect));
+
+        void Benzi()
+        {
+            var alb = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height),
+                                    new Vector2(0.5f, 0.5f), Texture2D.whiteTexture.width);
+            float w = jumatate * 16f / 9f, h = jumatate, d = 60f;
+            var benzi = new GameObject("Benzi");
+            benzi.transform.SetParent(transform, false);
+            foreach (var (poz, marime) in new[]
+            {
+                (new Vector2(-w - d / 2f, 0f), new Vector2(d, 2f * (h + d))), (new Vector2(w + d / 2f, 0f), new Vector2(d, 2f * (h + d))),
+                (new Vector2(0f, h + d / 2f), new Vector2(2f * (w + d), d)), (new Vector2(0f, -h - d / 2f), new Vector2(2f * (w + d), d)),
+            })
+            {
+                var go = new GameObject("Banda");
+                go.transform.SetParent(benzi.transform, false);
+                go.transform.position = poz;
+                go.transform.localScale = new Vector3(marime.x, marime.y, 1f);
+                var s = go.AddComponent<SpriteRenderer>();
+                s.sprite = alb;
+                s.color = new Color(0.02f, 0.02f, 0.025f);
+                s.sortingOrder = 32700;
+            }
+        }
 
         /// <summary>Puts the camera over a point, at a part of the full size, kept inside the picture.</summary>
         void Incadreaza(Vector2 c, float parte)

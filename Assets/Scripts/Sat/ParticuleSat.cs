@@ -31,7 +31,7 @@ namespace FangsHonor.Sat
             {
                 case Fel.Praf:
                     // only while the sun shines in: not in the evening, not at night
-                    tinta = ore ? (1f - TimpSat.Noapte) * (1f - TimpSat.Foc * 0.85f) : 0f;
+                    tinta = ore ? (1f - TimpSat.Noapte) * (1f - TimpSat.Foc * 0.85f) * (1f - TimpSat.Acoperit) : 0f;
                     break;
                 case Fel.Frunze:
                     tinta = Mathf.Lerp(1f, 0.25f, TimpSat.Noapte);

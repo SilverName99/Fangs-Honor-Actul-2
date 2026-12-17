@@ -284,7 +284,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `SuneteBuilder.cs`
   - `Build`: din `Surse/sunete.txt`, felurile de sunet și variantele lor (`BancaSunete`, `Assets/Resources/Sunete.asset`), pentru panoul sunetelor (F3). Importă sunetele pentru efecte scurte (decomprimate la încărcare, Vorbis). Vezi `Surse/Sunete/README.md`.
 - `SatBuilder.cs`
-  - `Build`: satul Baum dintr-o specificație (`Surse/Baum/sat.txt`): o scenă cu vederile satului (harta, zonele, locurile), ca în Actul 1. Conține piesele de zi și de noapte, zonele de clic cu strălucirea lor, fișa de sub mouse, navigarea (camera coboară spre locul ales), ambianța și viața fiecărei vederi (fum, ferestre, păsări, lilieci, licurici, nori, ceață, săteni, moara).
+  - `Build`: satul Baum dintr-o specificație (`Surse/Baum/sat.txt`): o scenă cu vederile satului (harta, zonele, locurile), ca în Actul 1. Conține piesele de zi și de noapte, zonele de clic cu strălucirea lor, fișa de sub mouse, navigarea (camera coboară spre locul ales), ambianța și viața fiecărei vederi (fum, ferestre, păsări, lilieci, licurici, nori, ceață, săteni, moara) și vremea (ploaia și ceața, tasta V).
   - Scena se face alături de cea deschisă și se închide după salvare. Vezi `Surse/Baum/README.md`.
 - `FontBuilder.cs`
   - `Static`: un font TextMeshPro cu un set fix de caractere (ASCII, Latin-1, diacriticele românești și semnele din texte), care nu se mai schimbă singur pe disc când rulează jocul.

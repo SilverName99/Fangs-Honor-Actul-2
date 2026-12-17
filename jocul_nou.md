@@ -99,6 +99,14 @@ Propus de Claude:
       - praful în raza de soare;
       - felinarul și luna, în camera lui Vale.
   - 1,5 credite (găinile).
+- **Cerut de autor, după ce a încercat harta** (18 decembrie 2026). Făcut în aceeași zi:
+  - scoși sătenii și căruța de pe hartă;
+  - repararea clicului pe casa lui Vale (rămăsese mouse-ul de test al lui Claude);
+  - păsări care dau mai rar din aripi;
+  - umbre de nori care se văd;
+  - ploaie și ceață (tasta V);
+  - toată imaginea pe ecran (biserica era tăiată sus pe un ecran lat): pe alte forme de ecran apar benzi întunecate pe margini.
+  - Autorului i-au plăcut fumul din hornuri, poarta nouă („mult”) și moara care se învârte („mult”).
 
 ## Harta: Aldenor > sector > locuri de interes
 

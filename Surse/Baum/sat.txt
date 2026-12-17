@@ -7,10 +7,12 @@ program=Surse/Baum/program.txt
 start=harta
 steps=Assets/Audio/Baum/pasi.mp3
 door=Assets/Audio/Baum/usa.mp3
+# ploaia și ceața (tasta V), afară
+weather=Surse/Baum/vreme.txt
 
 view=harta|Satul Baum||Surse/Baum/harta.txt|Assets/Art/Baum/Harta|0
 view=casa|Casa lui Vale|harta|Surse/Baum/casa.txt|Assets/Art/Baum/Casa|0
-view=bucatarie|Bucătăria|casa|Surse/Baum/bucatarie.txt|Assets/Art/Baum/Bucatarie|0
+view=bucatarie|Bucătăria|casa|Surse/Baum/bucatarie.txt|Assets/Art/Baum/Bucatarie|0|0
 view=camera_vale|Camera lui Vale|casa|Surse/Baum/camera_vale.txt|Assets/Art/Baum/CameraVale|1
 view=camera_mama|Camera mamei|casa|Surse/Baum/camera_mama.txt|Assets/Art/Baum/CameraMama|1
 

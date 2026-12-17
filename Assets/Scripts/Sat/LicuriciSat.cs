@@ -17,7 +17,7 @@ namespace FangsHonor.Sat
         {
             float cat = Mathf.Max(Mathf.Clamp01((TimpSat.Noapte - 0.2f) / 0.6f), 0.25f * TimpSat.Foc * (1f - TimpSat.Noapte));
             var em = m_P.emission;
-            em.rateOverTime = rata * cat;
+            em.rateOverTime = rata * cat * (1f - Mathf.Clamp01(TimpSat.Ploaie * 2f));
         }
     }
 }

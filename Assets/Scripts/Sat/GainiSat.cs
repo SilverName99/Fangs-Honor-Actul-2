@@ -59,7 +59,7 @@ namespace FangsHonor.Sat
 
         void Update()
         {
-            float tinta = TimpSat.Intre(TimpSat.Ora, de, pana) && TimpSat.Noapte < 0.5f ? 1f : 0f;
+            float tinta = TimpSat.Intre(TimpSat.Ora, de, pana) && TimpSat.Noapte < 0.5f && TimpSat.Ploaie < 0.3f ? 1f : 0f;
             m_A = m_A < 0f ? tinta : Mathf.MoveTowards(m_A, tinta, Time.deltaTime / 2f);
             var lumina = Color.Lerp(Color.white, new Color(0.45f, 0.48f, 0.65f), TimpSat.Noapte);
             foreach (var g in m_G)

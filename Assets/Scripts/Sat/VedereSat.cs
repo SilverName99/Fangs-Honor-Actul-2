@@ -19,6 +19,9 @@ namespace FangsHonor.Sat
         [Tooltip("O cameră: se intră pe ușă (sunetul ușii, nu pașii).")]
         public bool interior;
 
+        [Tooltip("Se vede vremea (ploaia, ceața): afară da, în camere și sub șopron nu.")]
+        public bool cuVreme = true;
+
         [Header("Sunetul")]
         public AudioClip ambiantaZi;
         public AudioClip ambiantaNoapte;

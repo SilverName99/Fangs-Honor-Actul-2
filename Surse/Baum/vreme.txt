@@ -1,0 +1,13 @@
+# Vremea în satul Baum (tasta V; cerut de autor, 18 decembrie 2026): senin, ceață, ploaie ușoară, ploaie torențială,
+# ca pe drumuri (Surse/Fundaluri/Padure/padure_vreme.txt). Se pune peste momentul zilei: lumina e mai cenușie și mai
+# slabă. Se vede afară (harta, curtea), nu în camere și nici sub șopronul bucătăriei. Pe ploaie și ceață nu zboară
+# păsările, nu se văd umbrele norilor și nici razele de soare din camere; pe ploaie găinile intră.
+# vreme=nume|cât din tăria luminii rămâne|cât de cenușie devine lumina|ceața 0..1|ploaia 0..1|cât din lumina torțelor rămâne
+vreme=Senin|1|0|0|0|1
+vreme=Ceata|0.86|0.45|1|0|0.7
+vreme=Ploaie usoara|0.82|0.4|0.15|0.45|0.8
+vreme=Ploaie torentiala|0.6|0.6|0.35|1|0.55
+start=1
+# cât de deasă e pânza de ceață peste tot, și ceața care plutește, la ceață deplină
+ceata_desime=0.42
+ceata_plutire=0.7

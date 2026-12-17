@@ -12,11 +12,15 @@
 //   start=<view id>                       the view at start
 //   steps=<audio>   door=<audio>          the sounds of going between views (map ↔ zone; zone ↔ room)
 //   at_hour=<audio>|<hour>|<volume>       a sound once a day, outside (the cock at dawn, the church bell at noon)
-//   view=<id>|<name>|<parent view or empty>|<view spec>|<pictures folder>|<inside 0/1>
+//   view=<id>|<name>|<parent view or empty>|<view spec>|<pictures folder>|<inside 0/1>[|<weather shows 0/1>]
+//         (the weather shows outside by default; not inside, nor under the kitchen's lean-to)
 //         the view spec is the one Tools/img/sat_imagini.py read (Surse/Baum/harta.txt): its fundal=, piesa=, varianta=,
 //         loc=, contur= make the view; and, here only:
 //         blocat=<place>|<place in the program>|<line of the program>|<what Vale says>   locked while that line holds
 //   sound=<view>|<day>|<night or empty>|<volume>|<night volume>|<muffled 0..2>|<at night>|<layer or empty>|<layer volume>
+//   weather=<file>                         rain and fog (MomentulZilei's weather, key V), from a file of lines:
+//         vreme=<name>|<light left 0..1>|<greyer 0..1>|<fog 0..1>|<rain 0..1>|<torch light left>   start=<1-based>
+//         ceata_desime=<the veil over everything at full fog>   ceata_plutire=<the drifting fog at full fog>
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -136,19 +140,33 @@ public static class SatBuilder
         var log = new StringBuilder();
         string scenePath = spec["scene"][0];
 
-        // made beside the open scene, which stays open and active
+        // made beside the open scene, which stays open and active; if the open scene is this one (and saved), it is
+        // made anew in its place, so it stays open with what is new
         var inainte = SceneManager.GetActiveScene();
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
-        SceneManager.SetActiveScene(scene);
-        try
+        var deschisa = SceneManager.GetSceneByPath(scenePath);
+        if (deschisa.IsValid() && deschisa.isLoaded)
         {
+            if (deschisa.isDirty) throw new Exception(scenePath + " is open with unsaved changes: nothing was done");
+            if (SceneManager.sceneCount > 1) throw new Exception(scenePath + " is open with other scenes: nothing was done");
+            var noua = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Construieste(spec, log);
-            EditorSceneManager.SaveScene(scene, scenePath);
+            EditorSceneManager.SaveScene(noua, scenePath);
+            log.Append("made anew in place of the open one; ");
         }
-        finally
+        else
         {
-            if (inainte.IsValid()) SceneManager.SetActiveScene(inainte);
-            EditorSceneManager.CloseScene(scene, true);
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            SceneManager.SetActiveScene(scene);
+            try
+            {
+                Construieste(spec, log);
+                EditorSceneManager.SaveScene(scene, scenePath);
+            }
+            finally
+            {
+                if (inainte.IsValid()) SceneManager.SetActiveScene(inainte);
+                EditorSceneManager.CloseScene(scene, true);
+            }
         }
         var inBuild = EditorBuildSettings.scenes.ToList();
         if (!inBuild.Any(s => s.path == scenePath))
@@ -215,12 +233,15 @@ public static class SatBuilder
                 prog.intrari.Add(new ProgramSat.Intrare { loc = f[0], de = Ora(f[1]), pana = Ora(f[2]), text = f[3] });
             }
 
+        if (spec.TryGetValue("weather", out var wv)) Vreme(wv[0], mz, nav, log);
+
         var sunete = All(spec, "sound").Select(F).ToDictionary(f => f[0]);
         foreach (var line in All(spec, "view"))
         {
             var f = F(line);
             var v = Vedere(f[0], f[1], f[2], f[3], f[4], f[5] == "1", log);
             v.transform.SetParent(nav.transform, false);
+            v.cuVreme = f.Length > 6 && f[6] != "" ? f[6] == "1" : !v.interior;
             if (sunete.TryGetValue(v.id, out var s))
             {
                 v.ambiantaZi = Sunet(s[1]);
@@ -234,6 +255,115 @@ public static class SatBuilder
             }
             nav.vederi.Add(v);
         }
+    }
+
+    // Rain and fog over the village (the views outside): MomentulZilei mixes them in, over the moment's light.
+    static void Vreme(string path, MomentulZilei mz, SatNavigare nav, StringBuilder log)
+    {
+        var w = Read(path);
+        foreach (var line in w["vreme"])
+        {
+            var f = F(line);
+            mz.vremi.Add(new MomentulZilei.Vreme { nume = f[0], lumina = P(f[1]), gri = P(f[2]), ceata = P(f[3]), ploaie = P(f[4]), torte = P(f[5]) });
+        }
+        mz.vremeLaPornire = w.TryGetValue("start", out var st) ? int.Parse(st[0], CI) - 1 : 0;
+        var root = new GameObject("Vreme");
+        root.transform.SetParent(nav.transform, false);
+        nav.vreme = root;
+        var fog = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Ceata.mat") ?? throw new Exception("no Assets/Art/Efecte/Ceata.mat (FundalBuilder makes it)");
+        float lat = LatimeJumatate * 2f + 2f, inalt = Jumatate * 2f + 2f;
+
+        // a veil over everything (a plain sheet: MomentulZilei gives it its white square), and fog drifting over the village
+        var sheet = new GameObject("Ceata peste tot");
+        sheet.transform.SetParent(root.transform, false);
+        sheet.transform.localScale = new Vector3(lat, inalt, 1f);
+        var sr = sheet.AddComponent<SpriteRenderer>();
+        sr.sharedMaterial = Neluminat;
+        sr.sortingOrder = 30600;
+        sr.color = Color.clear;
+        sr.enabled = false;
+        mz.panzeCeata = new[] { sr };
+        mz.desimePanze = new[] { P(w["ceata_desime"][0]) };
+
+        var plutind = Particule(root.transform, "Ceata plutind", Vector2.zero, fog, 30550);
+        var pm = plutind.main;
+        pm.prewarm = true;
+        pm.startLifetime = new ParticleSystem.MinMaxCurve(14f, 22f);
+        pm.startSpeed = 0f;
+        pm.startSize = new ParticleSystem.MinMaxCurve(3.5f, 7f);
+        pm.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+        pm.maxParticles = 80;
+        var pe = plutind.emission;
+        pe.rateOverTime = 3.5f;
+        var psh = plutind.shape;
+        psh.shapeType = ParticleSystemShapeType.Box;
+        psh.scale = new Vector3(lat + 6f, inalt, 0.01f);
+        var pv = plutind.velocityOverLifetime;
+        pv.enabled = true;
+        pv.space = ParticleSystemSimulationSpace.World;
+        pv.x = new ParticleSystem.MinMaxCurve(0.1f, 0.25f);
+        pv.y = new ParticleSystem.MinMaxCurve(-0.03f, 0.03f);
+        pv.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+        var pc = plutind.colorOverLifetime;
+        pc.enabled = true;
+        var g = new Gradient();
+        g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                  new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.6f, 0.3f), new GradientAlphaKey(0.6f, 0.7f), new GradientAlphaKey(0f, 1f) });
+        pc.color = g;
+        mz.ceataPlutind = new[] { plutind };
+        mz.desimePlutire = new[] { P(w["ceata_plutire"][0]) };
+
+        // the rain: streaks over the whole picture, a little slanted (MomentulZilei sets how many and how fast)
+        var rain = Particule(root.transform, "Ploaie", new Vector2(1.5f, Jumatate + 1.2f), fog, 30800);
+        var rm = rain.main;
+        rm.startLifetime = 1f;
+        rm.startSpeed = 0f;
+        rm.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.09f);
+        rm.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 1f, 1f, 0.45f), new Color(1f, 1f, 1f, 0.85f));
+        rm.maxParticles = 6000;
+        var re = rain.emission;
+        re.rateOverTime = 0f;
+        var rsh = rain.shape;
+        rsh.shapeType = ParticleSystemShapeType.Box;
+        rsh.scale = new Vector3(lat + 6f, 0.5f, 0.01f);
+        var rv = rain.velocityOverLifetime;
+        rv.enabled = true;
+        rv.space = ParticleSystemSimulationSpace.World;
+        rv.x = new ParticleSystem.MinMaxCurve(-3f);
+        rv.y = new ParticleSystem.MinMaxCurve(-18f);
+        rv.z = new ParticleSystem.MinMaxCurve(0f);
+        var rr = rain.GetComponent<ParticleSystemRenderer>();
+        rr.renderMode = ParticleSystemRenderMode.Stretch;
+        rr.velocityScale = 0.045f;
+        rr.lengthScale = 1f;
+        mz.ploaie = rain;
+        mz.cadere = inalt + 2.5f;
+        mz.picaturi = 2600f;
+
+        // splashes on the ground when it pours
+        var sp = Particule(root.transform, "Stropi", new Vector2(0f, -0.6f), fog, 30700);
+        var sm = sp.main;
+        sm.startLifetime = new ParticleSystem.MinMaxCurve(0.12f, 0.25f);
+        sm.startSpeed = 0f;
+        sm.startSize = new ParticleSystem.MinMaxCurve(0.04f, 0.08f);
+        sm.maxParticles = 400;
+        var se = sp.emission;
+        se.rateOverTime = 0f;
+        var ssh = sp.shape;
+        ssh.shapeType = ParticleSystemShapeType.Box;
+        ssh.scale = new Vector3(lat - 2f, inalt - 3f, 0.01f);
+        var ssz = sp.sizeOverLifetime;
+        ssz.enabled = true;
+        ssz.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.4f, 1f, 1.3f));
+        var sc = sp.colorOverLifetime;
+        sc.enabled = true;
+        var sg = new Gradient();
+        sg.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                   new[] { new GradientAlphaKey(0.9f, 0f), new GradientAlphaKey(0f, 1f) });
+        sc.color = sg;
+        mz.stropi = sp;
+        mz.stropiPeSecunda = 260f;
+        log.Append($"weather: {string.Join(", ", mz.vremi.Select(x => x.nume))}; ");
     }
 
     static float Ora(string s)
@@ -589,7 +719,7 @@ public static class SatBuilder
             s.sprite = glow;
             s.sharedMaterial = lumMat;
             s.color = new Color(1f, 0.62f, 0.28f, 0f);
-            s.sortingOrder = 27000;
+            s.sortingOrder = 30500;
             var l = go.AddComponent<LuminaSat>();
             l.de = P(f[3]);
             l.pana = P(f[4]);
@@ -652,7 +782,7 @@ public static class SatBuilder
             s.sprite = glow;
             s.sharedMaterial = lumMat;
             s.color = new Color(1f, 0.55f, 0.22f, 0f);
-            s.sortingOrder = 27000;
+            s.sortingOrder = 30500;
             var l = go.AddComponent<LuminaSat>();
             l.de = fs.de;
             l.pana = fs.pana;
@@ -794,7 +924,7 @@ public static class SatBuilder
         {
             var f = F(line);
             fi++;
-            var s = Pune(dosar, az, $"fereastra_{fi}", viata, 27000, false, lumMat);
+            var s = Pune(dosar, az, $"fereastra_{fi}", viata, 30500, false, lumMat);
             s.color = new Color(1f, 0.7f, 0.34f, 0f);
             var l = s.gameObject.AddComponent<LuminaSat>();
             l.de = P(f[4]);
@@ -904,6 +1034,7 @@ public static class SatBuilder
             nr.nor = Efect("nor", new Vector2(0.5f, 0.5f));
             nr.tarie = P(f[0]);
             nr.vant = P(f[1]);
+            nr.ordine = 30300;   // over all the pieces (the mill is drawn over the others)
             n++;
         }
         foreach (var line in All(spec, "ceata"))
@@ -919,7 +1050,7 @@ public static class SatBuilder
             nr.zonaY = new Vector2(P(f[3]), P(f[4]));
             nr.vant = 6f;
             nr.cati = 9;
-            nr.ordine = 28800;
+            nr.ordine = 30400;
             n++;
         }
 

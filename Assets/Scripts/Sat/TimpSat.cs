@@ -28,6 +28,15 @@ namespace FangsHonor.Sat
         /// <summary>0..1: how much the hearths, the windows and the fires burn (evening and night).</summary>
         public static float Foc => Momentul != null && Momentul.Acum != null ? Momentul.Acum.torte : 0f;
 
+        /// <summary>0..1: how hard it rains now.</summary>
+        public static float Ploaie => Momentul != null && Momentul.VremeAcum != null ? Momentul.VremeAcum.ploaie : 0f;
+
+        /// <summary>0..1: how thick the fog is now.</summary>
+        public static float Ceata => Momentul != null && Momentul.VremeAcum != null ? Momentul.VremeAcum.ceata : 0f;
+
+        /// <summary>0..1: how much the sky is covered (rain or fog): no sun, no cloud shadows, no birds.</summary>
+        public static float Acoperit => Mathf.Clamp01(Mathf.Max(Ploaie * 1.6f, Ceata));
+
         /// <summary>The hour, 0..24.</summary>
         public static float Ora => Momentul != null ? Momentul.Ora : 13f;
 

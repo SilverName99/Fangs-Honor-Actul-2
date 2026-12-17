@@ -32,6 +32,10 @@ namespace FangsHonor.Sat
         /// <summary>Tests: the mouse is here (screen pixels), not where the real one is.</summary>
         public static Vector2? MouseTest;
 
+        // Play starts without reloading the scripts: a test's mouse must not stay for the next Play.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaMouseTest() => MouseTest = null;
+
         /// <summary>Where the mouse is on the screen (or the tests' one).</summary>
         public static Vector2 Mouse => MouseTest ?? (UnityEngine.InputSystem.Mouse.current != null ? UnityEngine.InputSystem.Mouse.current.position.ReadValue() : Vector2.zero);
 

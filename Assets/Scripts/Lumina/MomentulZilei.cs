@@ -164,6 +164,18 @@ namespace FangsHonor.Lumina
         /// <summary>The moment now, mixed from the two around the hour (null before the first is applied).</summary>
         public Moment Acum => m_M;
 
+        /// <summary>The weather now, mixed while it changes (null before the first is applied).</summary>
+        public Vreme VremeAcum => m_V;
+
+        // The project enters Play without reloading the scripts (Enter Play Mode Options), so what a test asked for
+        // would stay for the next Play: forgotten at each start.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaCererile()
+        {
+            Cerut = null;
+            CerutaVreme = null;
+        }
+
         Moment m_M;
         float m_Ora = 13f, m_OraDe, m_OraSpre, m_OraT = 1f, m_OraDurata = 2f;
         Vreme m_V, m_VDe, m_VSpre;

@@ -78,8 +78,8 @@ def nor():
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     r = np.hypot((x - w / 2) / (w / 2), (y - h / 2) / (h / 2))
     z = zgomot(w, h, (16, 32, 64, 128))
-    a = np.clip((z * 1.1 - 0.1) - r * 0.85, 0, 1)
-    a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 24)
+    a = np.clip((1.15 - r * 1.1) + (z - 0.5) * 0.7, 0, 1)   # a full soft patch, its edge broken by the noise
+    a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 18)
     img = np.dstack([np.zeros((h, w, 3), np.uint8), (np.clip(a / max(1e-6, a.max()), 0, 1) * 255).astype(np.uint8)])
     salveaza(Image.fromarray(img, 'RGBA'), 'nor.png')
 

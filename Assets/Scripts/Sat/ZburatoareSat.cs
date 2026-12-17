@@ -39,7 +39,7 @@ namespace FangsHonor.Sat
         void Update()
         {
             m_Urmatoarea -= Time.deltaTime;
-            bool acum = TimpSat.Intre(TimpSat.Ora, de, pana);
+            bool acum = TimpSat.Intre(TimpSat.Ora, de, pana) && TimpSat.Acoperit < 0.4f;
             if (m_Urmatoarea <= 0f)
             {
                 m_Urmatoarea = Random.Range(pauza.x, pauza.y);
@@ -63,14 +63,14 @@ namespace FangsHonor.Sat
                     if (t > 7f) z.vit = Vector2.Lerp(z.vit, (Lume(iesire) - z.poz).normalized * z.viteza, Time.deltaTime * 0.8f);
                 }
                 z.poz += z.vit * Time.deltaTime;
-                z.faza += Time.deltaTime * (fel == Fel.Lilieci ? 14f : 7f);
-                // birds beat their wings a while, then glide
+                z.faza += Time.deltaTime * (fel == Fel.Lilieci ? 14f : 1f);
+                // birds beat their wings slowly a while (about twice a second, asked by the author: faster looked
+                // comic), then glide with them still
                 int k;
                 if (fel == Fel.Pasari)
                 {
-                    float ciclu = Mathf.Repeat(z.faza, 10f);
-                    k = ciclu < 6f ? (int)(Mathf.Repeat(z.faza * 1.4f, 1f) * 4f) % 4 : 1;
-                    k = k == 3 ? 1 : k;
+                    float ciclu = Mathf.Repeat(z.faza, 4.2f);
+                    k = ciclu < 1.8f ? new[] { 0, 1, 2, 1 }[(int)(Mathf.Repeat(z.faza * 2f, 1f) * 4f) % 4] : 1;
                 }
                 else k = (int)(Mathf.Repeat(z.faza, 1f) * 2f);
                 z.s.sprite = cadre[Mathf.Clamp(k, 0, cadre.Length - 1)];
@@ -97,7 +97,7 @@ namespace FangsHonor.Sat
             s.sortingOrder = ordine;
             float px = marime * scara;
             go.transform.localScale = Vector3.one * (px / 100f) / Mathf.Max(0.01f, cadre[0].bounds.size.x);
-            var z = new Zburator { s = s, poz = poz, vit = vit, faza = Random.value * 10f, viteza = vit.magnitude };
+            var z = new Zburator { s = s, poz = poz, vit = vit, faza = Random.value * 4f, viteza = vit.magnitude };
             m_Z.Add(z);
             return z;
         }

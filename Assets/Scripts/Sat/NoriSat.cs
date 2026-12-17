@@ -61,7 +61,7 @@ namespace FangsHonor.Sat
                 }
                 cat *= 1f - TimpSat.Noapte;
             }
-            else cat = Mathf.Clamp01(Mathf.Min((ora - 6f) / 3f, (19.5f - ora) / 3f)) * (1f - TimpSat.Noapte);
+            else cat = Mathf.Clamp01(Mathf.Min((ora - 6f) / 3f, (19.5f - ora) / 3f)) * (1f - TimpSat.Noapte) * (1f - TimpSat.Acoperit);
 
             var c = fel == Fel.Ceata ? new Color(0.93f, 0.93f, 0.96f) : new Color(0.05f, 0.04f, 0.06f);
             foreach (var s in m_N)

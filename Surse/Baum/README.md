@@ -52,7 +52,8 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   - aripile morii se învârt (`Tools/img/moara.py`);
   - stoluri de păsări ziua, lilieci la amurg, licurici noaptea;
   - umbre de nori ziua, ceață joasă dimineața;
-  - 8 săteni pe trei ulițe (generați, Seedream 5.5) și, din când în când, căruța cu cal pe drumul mare.
+  - 8 săteni pe trei ulițe (generați, Seedream 5.5) și, din când în când, căruța cu cal pe drumul mare. **Scoși** la
+    cererea autorului (18 decembrie 2026); `TrecatoriSat` și imaginile rămân, dacă vor fi vreodată folosite.
 - **Fișa de sub mouse**: numele locului și cine e acolo acum, din programul Actului 1. Elian, Bram și Finn lipsesc
   până se hotărăște unde stau în cele două zile de rămas-bun.
 - **Interfața**: plăcuța cu numele locului (stânga sus) și „Înapoi”, ceasul zi/noapte (dreapta sus, ca să nu acopere
@@ -87,3 +88,18 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   - în camera mamei: praful din raza de soare.
 - **Sunetul**: satul înfundat prin pereți (puțin ziua, mult noaptea), focul din vatră în bucătărie, ca în Actul 1.
 - **Credite**: 1,5 (găinile): 1120,25 → 1118,75.
+
+## După prima încercare a autorului (18 decembrie 2026)
+
+- **Clicul pe casă nu mergea.** Proiectul intră în Play fără să reîncarce scripturile (Enter Play Mode Options), deci
+  mouse-ul de test al lui Claude rămăsese setat și îl înlocuia pe cel adevărat; tot de aceea harta pornea la ora
+  ultimului test. Acum cererile testelor se uită la fiecare Play.
+- **Toată imaginea, mereu**: pe un ecran mai lat decât 16:9 se vedea fără bucata de sus (biserica tăiată). Acum se
+  vede toată, cu benzi întunecate pe margini când ecranul are altă formă.
+- **Păsările** dau din aripi de vreo cinci ori mai rar (erau „puțin comice”) și planează mai mult.
+- **Umbrele norilor** se văd acum: pete mai pline și mai tari, peste toate piesele (și peste moară).
+- **Vremea** (tasta V): senin, ceață, ploaie ușoară, ploaie torențială (`vreme.txt`), ca pe drumuri: lumina mai
+  cenușie, ceață care plutește peste sat, ploaie oblică și stropi pe pământ când toarnă. Se vede afară (harta,
+  curtea), nu în camere și nici sub șopronul bucătăriei. Pe ploaie și ceață nu zboară păsările, nu se văd norii și nici
+  razele de soare din camere, licuricii dispar, iar găinile intră. Sunetul ploii așteaptă sunetele noi.
+- **Scena deschisă**: dacă autorul are `Baum.unity` deschisă (și salvată), `SatBuilder` o face din nou în locul ei.

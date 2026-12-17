@@ -85,13 +85,7 @@ licurici=120|500|240|160|2
 licurici=1280|640|500|80|2
 # aripile morii se învârt (Tools/img/moara.py le-a desprins de turn și a făcut crucea întreagă): fișierul ei și piesa
 moara=Surse/Baum/harta/moara_aripi.txt|moara
-# umbrele norilor, ziua
-nori=0.2|14
+# umbrele norilor, ziua (fără ele pe ploaie și ceață). Sătenii și căruța au fost scoși (cerut de autor, 18 decembrie 2026).
+nori=0.3|12
 # ceața de dimineață, joasă peste câmpuri și pajiști, care se ridică până la 10
-ceata=0.9|5|10.5|540|1000
-# sătenii pe ulițe (ocolesc piața și fierăria, ca să nu treacă pe sub ele), căruța pe drumul mare
-drum=casa|30,640 150,612 255,565 380,527 520,520 650,548 760,585 880,600
-drum=poarta|880,600 960,588 1010,578 1060,558 1100,532 1190,502 1300,480 1360,472 1420,464 1500,456
-drum=jos|880,605 862,655 805,720 725,772
-drum=sat|30,640 150,612 255,565 380,527 520,520 650,548 760,585 880,600 960,588 1010,578 1060,558 1100,532 1190,502 1300,480 1360,472 1420,464 1500,456
-trecatori=5|6.5|20.5|sat
+ceata=0.55|5|10.5|540|1000
