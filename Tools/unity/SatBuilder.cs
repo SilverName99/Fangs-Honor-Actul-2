@@ -1,0 +1,690 @@
+// The village of Baum (Act 2): one scene with its views (the map, the zones, the places), from text specs, as in Act 1.
+// Outside Assets/; run in the open Editor (the scene is made beside the open one, saved and closed: the open one stays):
+//   unity command script run --file Tools/unity/SatBuilder.cs --entry SatBuilder.Build --args '["Surse/Baum/sat.txt"]'
+// First the pictures of each view, with Tools/img/sat_imagini.py (they bring asezare.txt, where each one goes).
+//
+// sat.txt (one "key=value" per line; "#" starts a comment):
+//   scene=Assets/Scenes/X.unity          the scene, made anew each time (and put in the Build Settings)
+//   moments=<file>                        the times of day (MomentulZilei): moment=<name>|<light>|<strength>||<fires 0..1>|<night 0..1>
+//                                         (the night is how much the night pictures cover the day ones), start=, fade=
+//   theme=<TemaInterfata asset>           the interface's theme (the fight's)
+//   program=<file>                        who is where by the hour: <place>|<from hour>|<to hour>|<line on the card>
+//   start=<view id>                       the view at start
+//   steps=<audio>   door=<audio>          the sounds of going between views (map ↔ zone; zone ↔ room)
+//   at_hour=<audio>|<hour>|<volume>       a sound once a day, outside (the cock at dawn, the church bell at noon)
+//   view=<id>|<name>|<parent view or empty>|<view spec>|<pictures folder>|<inside 0/1>
+//         the view spec is the one Tools/img/sat_imagini.py read (Surse/Baum/harta.txt): its fundal=, piesa=, varianta=,
+//         loc=, contur= make the view; and, here only:
+//         blocat=<place>|<place in the program>|<line of the program>|<what Vale says>   locked while that line holds
+//   sound=<view>|<day>|<night or empty>|<volume>|<night volume>|<muffled 0..2>|<at night>|<layer or empty>|<layer volume>
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using FangsHonor.Lumina;
+using FangsHonor.Sat;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+
+public static class SatBuilder
+{
+    static readonly CultureInfo CI = CultureInfo.InvariantCulture;
+    const float Jumatate = 5.4f, LatimeJumatate = 9.6f;
+
+    static Dictionary<string, List<string>> Read(string path)
+    {
+        var d = new Dictionary<string, List<string>>();
+        foreach (var raw in File.ReadAllLines(path, Encoding.UTF8))
+        {
+            var line = raw.Trim();
+            if (line.Length == 0 || line.StartsWith("#")) continue;
+            int eq = line.IndexOf('=');
+            if (eq <= 0) continue;
+            var key = line.Substring(0, eq).Trim();
+            if (!d.TryGetValue(key, out var l)) d[key] = l = new List<string>();
+            l.Add(line.Substring(eq + 1).Trim());
+        }
+        return d;
+    }
+
+    static List<string> All(Dictionary<string, List<string>> d, string k) => d.TryGetValue(k, out var l) ? l : new List<string>();
+    static string[] F(string line) => line.Split('|').Select(x => x.Trim()).ToArray();
+    static float P(string s) => float.Parse(s, CI);
+    static Color Hex(string s) => ColorUtility.TryParseHtmlString(s.Trim(), out var c) ? c : throw new Exception("not a colour: " + s);
+
+    /// <summary>A picture made by sat_imagini.py: one sprite, its top left corner as pivot, as many pixels per unit as
+    /// its scale says (100 at 1080), with mipmaps (it is drawn smaller on small screens) and, for the pieces you can
+    /// click, a physics shape from its outline.</summary>
+    static Sprite Import(string png, float scara, bool forma)
+    {
+        var imp = (TextureImporter)AssetImporter.GetAtPath(png) ?? throw new Exception("no image " + png);
+        imp.textureType = TextureImporterType.Sprite;
+        imp.spriteImportMode = SpriteImportMode.Single;
+        var s = new TextureImporterSettings();
+        imp.ReadTextureSettings(s);
+        s.spriteAlignment = (int)SpriteAlignment.Custom;
+        s.spritePivot = new Vector2(0f, 1f);
+        s.spritePixelsPerUnit = 100f * scara;
+        s.spriteMeshType = forma ? SpriteMeshType.Tight : SpriteMeshType.FullRect;
+        s.spriteGenerateFallbackPhysicsOutline = forma;
+        s.mipmapEnabled = true;
+        s.filterMode = FilterMode.Trilinear;
+        s.wrapMode = TextureWrapMode.Clamp;
+        s.alphaIsTransparency = true;
+        imp.SetTextureSettings(s);
+        imp.GetSourceTextureWidthAndHeight(out int w, out int h);
+        imp.maxTextureSize = Mathf.Max(w, h) > 4096 ? 8192 : Mathf.Max(w, h) > 2048 ? 4096 : 2048;
+        imp.textureCompression = TextureImporterCompression.CompressedHQ;
+        imp.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Sprite>(png) ?? throw new Exception("no sprite " + png);
+    }
+
+    /// <summary>A screen point of the 1920×1080 picture (0..1 each way, 0,0 at the top left) in the scene.</summary>
+    public static Vector2 Lume(float x, float y) => new Vector2(x * 2f * LatimeJumatate - LatimeJumatate, Jumatate - y * 2f * Jumatate);
+
+    class Asezare { public float stanga, sus, scara; }
+
+    static Dictionary<string, Asezare> CitesteAsezare(string dosar)
+    {
+        var d = new Dictionary<string, Asezare>();
+        foreach (var raw in File.ReadAllLines(Path.Combine(dosar, "asezare.txt"), Encoding.UTF8))
+        {
+            if (raw.StartsWith("#") || raw.Trim().Length == 0) continue;
+            var f = F(raw);
+            d[f[0]] = new Asezare { stanga = P(f[1]), sus = P(f[2]), scara = P(f[3]) };
+        }
+        return d;
+    }
+
+    static SpriteRenderer Pune(string dosar, Dictionary<string, Asezare> az, string nume, Transform parinte, int ordine, bool forma, Material mat = null)
+    {
+        if (!az.TryGetValue(nume, out var a)) throw new Exception($"{nume} is not in {dosar}/asezare.txt (run Tools/img/sat_imagini.py)");
+        var go = new GameObject(nume);
+        go.transform.SetParent(parinte, false);
+        go.transform.position = new Vector3(a.stanga / 100f - LatimeJumatate, Jumatate - a.sus / 100f, 0f);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = Import($"{dosar}/{nume}.png", a.scara, forma);
+        sr.sortingOrder = ordine;
+        if (mat != null) sr.sharedMaterial = mat;
+        return sr;
+    }
+
+    static Material Neluminat => AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+
+    public static string Build(string specPath)
+    {
+        var spec = Read(specPath);
+        var log = new StringBuilder();
+        string scenePath = spec["scene"][0];
+
+        // made beside the open scene, which stays open and active
+        var inainte = SceneManager.GetActiveScene();
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+        SceneManager.SetActiveScene(scene);
+        try
+        {
+            Construieste(spec, log);
+            EditorSceneManager.SaveScene(scene, scenePath);
+        }
+        finally
+        {
+            if (inainte.IsValid()) SceneManager.SetActiveScene(inainte);
+            EditorSceneManager.CloseScene(scene, true);
+        }
+        var inBuild = EditorBuildSettings.scenes.ToList();
+        if (!inBuild.Any(s => s.path == scenePath))
+        {
+            inBuild.Add(new EditorBuildSettingsScene(scenePath, true));
+            EditorBuildSettings.scenes = inBuild.ToArray();
+            log.Append("added to the Build Settings; ");
+        }
+        return $"{scenePath}: {log}";
+    }
+
+    static void Construieste(Dictionary<string, List<string>> spec, StringBuilder log)
+    {
+        var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
+        var cam = camGo.AddComponent<Camera>();
+        cam.orthographic = true;
+        cam.orthographicSize = Jumatate;
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = Color.black;
+        camGo.AddComponent<UniversalAdditionalCameraData>();
+        camGo.AddComponent<AudioListener>();
+        camGo.transform.position = new Vector3(0f, 0f, -10f);
+
+        var global = new GameObject("Global Light 2D").AddComponent<Light2D>();
+        global.lightType = Light2D.LightType.Global;
+        global.targetSortingLayers = SortingLayer.layers.Select(l => l.id).ToArray();
+
+        // the times of day
+        var mz = new GameObject("Momentul zilei").AddComponent<MomentulZilei>();
+        mz.luminaGenerala = global;
+        var m = Read(spec["moments"][0]);
+        foreach (var line in m["moment"])
+        {
+            var f = F(line);
+            mz.momente.Add(new MomentulZilei.Moment
+            {
+                nume = f[0], lumina = Hex(f[1]), intensitate = P(f[2]), straturi = new Color[0], torte = P(f[4]), stele = P(f[5]),
+            });
+        }
+        mz.laPornire = m.TryGetValue("start", out var st) ? int.Parse(st[0], CI) - 1 : 0;
+        if (m.TryGetValue("fade", out var fd)) mz.durata = P(fd[0]);
+        log.Append($"times of day: {string.Join(", ", mz.momente.Select(x => x.nume))}; ");
+
+        var nav = new GameObject("Satul").AddComponent<SatNavigare>();
+        nav.cam = cam;
+        nav.start = spec.TryGetValue("start", out var sv) ? sv[0] : "harta";
+        var ui = nav.gameObject.AddComponent<InterfataSat>();
+        ui.tema = AssetDatabase.LoadAssetAtPath<FangsHonor.Interfata.TemaInterfata>(spec["theme"][0]) ?? throw new Exception("no theme " + spec["theme"][0]);
+        nav.interfata = ui;
+        var amb = nav.gameObject.AddComponent<AmbiantaSat>();
+        nav.ambianta = amb;
+        amb.pasi = Sunet(All(spec, "steps").FirstOrDefault());
+        amb.usa = Sunet(All(spec, "door").FirstOrDefault());
+        foreach (var line in All(spec, "at_hour"))
+        {
+            var f = F(line);
+            amb.laOre.Add(new AmbiantaSat.LaOra { sunet = Sunet(f[0]), ora = P(f[1]), volum = P(f[2]) });
+        }
+        var prog = nav.gameObject.AddComponent<ProgramSat>();
+        if (spec.TryGetValue("program", out var pv))
+            foreach (var line in Read(pv[0]).TryGetValue("p", out var pl) ? pl : new List<string>())
+            {
+                var f = F(line);
+                prog.intrari.Add(new ProgramSat.Intrare { loc = f[0], de = Ora(f[1]), pana = Ora(f[2]), text = f[3] });
+            }
+
+        var sunete = All(spec, "sound").Select(F).ToDictionary(f => f[0]);
+        foreach (var line in All(spec, "view"))
+        {
+            var f = F(line);
+            var v = Vedere(f[0], f[1], f[2], f[3], f[4], f[5] == "1", log);
+            v.transform.SetParent(nav.transform, false);
+            if (sunete.TryGetValue(v.id, out var s))
+            {
+                v.ambiantaZi = Sunet(s[1]);
+                v.ambiantaNoapte = Sunet(s[2]);
+                v.volum = P(s[3]);
+                v.volumNoapte = P(s[4]);
+                v.infundat = int.Parse(s[5], CI);
+                v.infundatNoapte = int.Parse(s[6], CI);
+                v.strat = Sunet(s[7]);
+                v.volumStrat = s.Length > 8 && s[8] != "" ? P(s[8]) : 1f;
+            }
+            nav.vederi.Add(v);
+        }
+    }
+
+    static float Ora(string s)
+    {
+        var p = s.Split(':');
+        return P(p[0]) + (p.Length > 1 ? P(p[1]) / 60f : 0f);
+    }
+
+    static AudioClip Sunet(string path)
+    {
+        if (string.IsNullOrEmpty(path)) return null;
+        return AssetDatabase.LoadAssetAtPath<AudioClip>(path) ?? throw new Exception("no sound " + path);
+    }
+
+    static VedereSat Vedere(string id, string nume, string parinte, string specPath, string dosar, bool interior, StringBuilder log)
+    {
+        var spec = Read(specPath);
+        var az = CitesteAsezare(dosar);
+        var root = new GameObject("Vedere " + id);
+        var v = root.AddComponent<VedereSat>();
+        v.id = id;
+        v.nume = nume;
+        v.parinte = parinte;
+        v.interior = interior;
+
+        // the background, day under night
+        var fundal = new GameObject("Fundal");
+        fundal.transform.SetParent(root.transform, false);
+        var zn = fundal.AddComponent<ZiNoapte>();
+        zn.zi = Pune(dosar, az, "fundal", fundal.transform, 0, false);
+        if (az.ContainsKey("fundal_noapte")) zn.noapte = Pune(dosar, az, "fundal_noapte", fundal.transform, 1, false);
+
+        // the places you can click
+        var locuri = new Dictionary<string, TintaSat>();
+        foreach (var line in All(spec, "loc"))
+        {
+            var f = F(line);
+            var go = new GameObject("Loc " + f[0]);
+            go.transform.SetParent(root.transform, false);
+            var t = go.AddComponent<TintaSat>();
+            t.nume = f[1];
+            t.loc = f[0];
+            t.vedere = f.Length > 2 && f[2] != "-" ? f[2] : "";
+            locuri[f[0]] = t;
+        }
+        foreach (var line in All(spec, "blocat"))
+        {
+            var f = F(line);
+            var t = locuri[f[0]];
+            t.blocatLoc = f[1];
+            t.blocatCand = f[2];
+            t.blocatMesaj = f[3];
+        }
+
+        // the pieces: lower on the picture = in front; "deasupra" over all
+        var variante = All(spec, "varianta").Select(F).ToList();
+        foreach (var line in All(spec, "piesa"))
+        {
+            var f = F(line);
+            string pid = f[0];
+            var t = locuri.TryGetValue(f[1], out var tt) ? tt : throw new Exception($"piece {pid}: no place {f[1]}");
+            int ordine = 100 + Mathf.RoundToInt(P(f[3]) * 1000f) * 10 + (f.Length > 7 && f[7] == "deasupra" ? 20000 : 0);
+            var piesa = new GameObject("Piesa " + pid);
+            piesa.transform.SetParent(t.transform, false);
+            var zp = piesa.AddComponent<ZiNoapte>();
+            zp.zi = Pune(dosar, az, pid, piesa.transform, ordine, true);
+            zp.zi.gameObject.AddComponent<PolygonCollider2D>();
+            zp.stingeZiua = true;
+            zp.noapte = Pune(dosar, az, pid + "_noapte", piesa.transform, ordine + 1, false);
+            int j = 0;
+            foreach (var vf in variante.Where(x => x[0] == pid))
+            {
+                j++;
+                zp.variante.Add(new ZiNoapte.Varianta { imagine = Pune(dosar, az, $"{pid}_v{j}", piesa.transform, ordine + 1 + j, false), de = P(vf[2]), pana = P(vf[3]) });
+            }
+            var gl = Pune(dosar, az, pid + "_contur", piesa.transform, ordine - 1, false, Neluminat);
+            gl.color = new Color(1f, 1f, 1f, 0f);
+            gl.enabled = false;
+            t.straluciri.Add(gl);
+        }
+
+        // the places without a piece: a polygon that glows a little
+        foreach (var line in All(spec, "contur"))
+        {
+            var f = F(line);
+            var t = locuri.TryGetValue(f[0], out var tt) ? tt : throw new Exception($"outline: no place {f[0]}");
+            var gl = Pune(dosar, az, "contur_" + f[0], t.transform, 30000, false, Neluminat);
+            gl.color = new Color(1f, 1f, 1f, 0f);
+            var pts = f[1].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => Lume(P(q[0]), P(q[1]))).ToArray();
+            var pc = gl.gameObject.AddComponent<PolygonCollider2D>();
+            pc.points = pts.Select(p => (Vector2)gl.transform.InverseTransformPoint(p)).ToArray();
+            t.straluciri.Add(gl);
+            t.vizibila = true;
+            t.aprinsa = 0.6f;
+        }
+        Viata(spec, root.transform, log, dosar, az);
+        log.Append($"view {id}: {locuri.Count} places; ");
+        return v;
+    }
+
+    // ---- what makes a view alive (Claude): smoke, lit windows, birds, bats, fireflies, clouds, people on the paths ----
+    // In the view spec, in pixels on the 1920×1080 picture:
+    //   fum=<x>|<y>|<vatra or fierarie>|<from hour>|<to hour>       smoke from a chimney (the forge's: darker, with sparks)
+    //   lumina=<x>|<y>|<size px>|<from>|<to>|<strength>|<only with the hearths 1/0>|<by day 0..1>   a warm light (window, fire)
+    //   pasari=<y top>|<y bottom>|<from>|<to>                      flocks crossing the sky
+    //   lilieci=<x>|<y>|<from>|<to>                               bats from that point (the forest)
+    //   licurici=<x>|<y>|<width>|<height>|<per second>            fireflies over that patch at night
+    //   nori=<strength 0..1>|<wind px/s>                           cloud shadows by day
+    //   ceata=<strength 0..1>|<from>|<to>|<y top>|<y bottom>        the morning mist, low over the fields, lifting
+    //   moara=<sails file (Tools/img/moara.py)>|<piece>              the mill's sails, turning
+    //   fereastra=<x>|<y>|<w>|<h>|<from>|<to>|<strength>             a window lit from inside, the shape of its panes
+    //   drum=<name>|<x,y x,y ...>                                  a path the villagers walk
+    //   trecatori=<how many>|<from>|<to>|<the cart's path>         villagers (and the cart) on the paths
+    const string Efecte = "Assets/Art/Baum/Efecte";
+
+    static Vector2 Px(string x, string y) => new Vector2(P(x) / 100f - LatimeJumatate, Jumatate - P(y) / 100f);
+
+    /// <summary>M = [[a, b], [c, d]] as R(alfa) · scale(sx, sy) · R(beta), in degrees (sy may be negative).</summary>
+    static void Descompune(float a, float b, float c, float d, out float alfa, out float sx, out float sy, out float beta)
+    {
+        float e = (a + d) / 2f, f = (a - d) / 2f, g = (c + b) / 2f, h = (c - b) / 2f;
+        float q = Mathf.Sqrt(e * e + h * h), r = Mathf.Sqrt(f * f + g * g);
+        sx = q + r;
+        sy = q - r;
+        float a1 = Mathf.Atan2(g, f), a2 = Mathf.Atan2(h, e);
+        beta = (a2 - a1) / 2f * Mathf.Rad2Deg;
+        alfa = (a2 + a1) / 2f * Mathf.Rad2Deg;
+    }
+
+    static Sprite Efect(string nume, Vector2 pivot) => Sprite_($"{Efecte}/{nume}.png", pivot);
+
+    static Sprite Sprite_(string png, Vector2 pivot)
+    {
+        var imp = (TextureImporter)AssetImporter.GetAtPath(png) ?? throw new Exception("no image " + png + " (Tools/img/sat_efecte.py)");
+        imp.textureType = TextureImporterType.Sprite;
+        imp.spriteImportMode = SpriteImportMode.Single;
+        var s = new TextureImporterSettings();
+        imp.ReadTextureSettings(s);
+        s.spriteAlignment = (int)SpriteAlignment.Custom;
+        s.spritePivot = pivot;
+        s.spritePixelsPerUnit = 100f;
+        s.spriteMeshType = SpriteMeshType.FullRect;
+        s.mipmapEnabled = true;
+        s.filterMode = FilterMode.Trilinear;
+        s.wrapMode = TextureWrapMode.Clamp;
+        s.alphaIsTransparency = true;
+        imp.SetTextureSettings(s);
+        imp.textureCompression = TextureImporterCompression.Uncompressed;
+        imp.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Sprite>(png);
+    }
+
+    /// <summary>A particles material (URP Particles/Unlit): blended over, or added (light).</summary>
+    static Material Particule(string nume, string png, bool adauga)
+    {
+        string path = $"{Efecte}/{nume}.mat";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (mat == null)
+        {
+            var src = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/ParticlesUnlit.mat")
+                      ?? throw new Exception("no URP ParticlesUnlit material");
+            mat = new Material(src) { name = nume };
+            AssetDatabase.CreateAsset(mat, path);
+        }
+        mat.SetFloat("_Surface", 1);
+        mat.SetFloat("_Blend", adauga ? 2 : 0);
+        mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        mat.SetFloat("_DstBlend", (float)(adauga ? UnityEngine.Rendering.BlendMode.One : UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha));
+        mat.SetFloat("_SrcBlendAlpha", (float)UnityEngine.Rendering.BlendMode.One);
+        mat.SetFloat("_DstBlendAlpha", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        mat.SetFloat("_ZWrite", 0);
+        mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        mat.renderQueue = 3000;
+        var imp = (TextureImporter)AssetImporter.GetAtPath(png);
+        if (imp != null && imp.textureType != TextureImporterType.Default)
+        {
+            imp.textureType = TextureImporterType.Default;
+            imp.alphaIsTransparency = true;
+            imp.mipmapEnabled = true;
+            imp.SaveAndReimport();
+        }
+        mat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(png));
+        EditorUtility.SetDirty(mat);
+        return mat;
+    }
+
+    static ParticleSystem Particule(Transform parinte, string nume, Vector2 poz, Material mat, int ordine)
+    {
+        var go = new GameObject(nume);
+        go.transform.SetParent(parinte, false);
+        go.transform.position = poz;
+        var ps = go.AddComponent<ParticleSystem>();
+        var pr = go.GetComponent<ParticleSystemRenderer>();
+        pr.sharedMaterial = mat;
+        pr.sortingOrder = ordine;
+        var main = ps.main;
+        main.loop = true;
+        main.playOnAwake = true;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+        return ps;
+    }
+
+    static void Viata(Dictionary<string, List<string>> spec, Transform root, StringBuilder log, string dosar, Dictionary<string, Asezare> az)
+    {
+        var viata = new GameObject("Viata").transform;
+        viata.SetParent(root, false);
+        int n = 0;
+
+        foreach (var line in All(spec, "fum"))
+        {
+            var f = F(line);
+            bool fierarie = f[2] == "fierarie";
+            var ps = Particule(viata, "Fum " + f[2], Px(f[0], f[1]), Particule("Fum", $"{Efecte}/fum.png", false), 28000);
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(5f, 7.5f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.16f, 0.26f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.16f, 0.24f);
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.maxParticles = 120;
+            var sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Cone;
+            sh.angle = 7f;
+            sh.radius = 0.03f;
+            sh.rotation = new Vector3(-90f, 0f, 0f);
+            var vel = ps.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.World;
+            vel.x = new ParticleSystem.MinMaxCurve(0.08f, 0.15f);   // the wind
+            vel.y = new ParticleSystem.MinMaxCurve(0f, 0f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+            var sz = ps.sizeOverLifetime;
+            sz.enabled = true;
+            sz.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.6f), new Keyframe(1f, 3.4f)));
+            var rot = ps.rotationOverLifetime;
+            rot.enabled = true;
+            rot.z = new ParticleSystem.MinMaxCurve(-0.4f, 0.4f);
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                      new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.85f, 0.1f), new GradientAlphaKey(0.45f, 0.55f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var noise = ps.noise;
+            noise.enabled = true;
+            noise.strength = 0.06f;
+            noise.frequency = 0.5f;
+            var fs = ps.gameObject.AddComponent<FumSat>();
+            fs.de = P(f[3]);
+            fs.pana = P(f[4]);
+            fs.culoare = fierarie ? new Color(0.56f, 0.54f, 0.53f, 0.6f) : new Color(0.88f, 0.86f, 0.83f, 0.42f);
+            fs.rata = fierarie ? 10f : 8f;
+            if (fierarie)
+            {
+                var sc = Particule(viata, "Scantei", Px(f[0], f[1]), AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 28001);
+                var sm = sc.main;
+                sm.startLifetime = new ParticleSystem.MinMaxCurve(0.8f, 1.8f);
+                sm.startSpeed = new ParticleSystem.MinMaxCurve(0.35f, 0.7f);
+                sm.startSize = new ParticleSystem.MinMaxCurve(0.025f, 0.045f);
+                sm.gravityModifier = 0.06f;
+                sm.maxParticles = 40;
+                var ss = sc.shape;
+                ss.shapeType = ParticleSystemShapeType.Cone;
+                ss.angle = 22f;
+                ss.radius = 0.03f;
+                ss.rotation = new Vector3(-90f, 0f, 0f);
+                var scol = sc.colorOverLifetime;
+                scol.enabled = true;
+                var sg = new Gradient();
+                sg.SetKeys(new[] { new GradientColorKey(new Color(1f, 0.85f, 0.5f), 0f), new GradientColorKey(new Color(1f, 0.35f, 0.1f), 1f) },
+                           new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.8f, 0.5f), new GradientAlphaKey(0f, 1f) });
+                scol.color = sg;
+                var sf = sc.gameObject.AddComponent<FumSat>();
+                sf.aprins = true;
+                sf.noaptea = 1f;
+                sf.culoare = Color.white;
+                sf.de = fs.de;
+                sf.pana = fs.pana;
+                sf.rata = 3f;
+            }
+            n++;
+        }
+
+        var glow = Efect("stralucire", new Vector2(0.5f, 0.5f));
+        var lumMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Lumina/Lumina.mat") ?? throw new Exception("no Assets/Art/Efecte/Lumina/Lumina.mat");
+        foreach (var line in All(spec, "lumina"))
+        {
+            var f = F(line);
+            var go = new GameObject("Lumina");
+            go.transform.SetParent(viata, false);
+            go.transform.position = Px(f[0], f[1]);
+            float px = P(f[2]);
+            go.transform.localScale = Vector3.one * px / 128f;
+            var s = go.AddComponent<SpriteRenderer>();
+            s.sprite = glow;
+            s.sharedMaterial = lumMat;
+            s.color = new Color(1f, 0.62f, 0.28f, 0f);
+            s.sortingOrder = 27000;
+            var l = go.AddComponent<LuminaSat>();
+            l.de = P(f[3]);
+            l.pana = P(f[4]);
+            l.tarie = P(f[5]);
+            l.dupaFoc = f[6] == "1";
+            l.ziua = f.Length > 7 ? P(f[7]) : 0f;
+            n++;
+        }
+
+        // the windows: the shape of the panes (sat_imagini.py), lit from inside
+        int fi = 0;
+        foreach (var line in All(spec, "fereastra"))
+        {
+            var f = F(line);
+            fi++;
+            var s = Pune(dosar, az, $"fereastra_{fi}", viata, 27000, false, lumMat);
+            s.color = new Color(1f, 0.7f, 0.34f, 0f);
+            var l = s.gameObject.AddComponent<LuminaSat>();
+            l.de = P(f[4]);
+            l.pana = P(f[5]);
+            l.tarie = P(f[6]);
+            l.palpaire = 0.18f;
+            l.dupaFoc = true;
+            n++;
+        }
+
+        foreach (var line in All(spec, "pasari"))
+        {
+            var f = F(line);
+            var z = new GameObject("Pasari").AddComponent<ZburatoareSat>();
+            z.transform.SetParent(viata, false);
+            z.fel = ZburatoareSat.Fel.Pasari;
+            z.cadre = new[] { Efect("pasare_0", new Vector2(0.5f, 0.5f)), Efect("pasare_1", new Vector2(0.5f, 0.5f)), Efect("pasare_2", new Vector2(0.5f, 0.5f)) };
+            z.zona = new Vector2(P(f[0]), P(f[1]));
+            z.de = P(f[2]);
+            z.pana = P(f[3]);
+            z.marime = 16f;
+            n++;
+        }
+        foreach (var line in All(spec, "lilieci"))
+        {
+            var f = F(line);
+            var z = new GameObject("Lilieci").AddComponent<ZburatoareSat>();
+            z.transform.SetParent(viata, false);
+            z.fel = ZburatoareSat.Fel.Lilieci;
+            z.cadre = new[] { Efect("liliac_0", new Vector2(0.5f, 0.5f)), Efect("liliac_1", new Vector2(0.5f, 0.5f)) };
+            z.iesire = new Vector2(P(f[0]), P(f[1]));
+            z.de = P(f[2]);
+            z.pana = P(f[3]);
+            z.pauza = new Vector2(6f, 16f);
+            z.marime = 13f;
+            n++;
+        }
+
+        foreach (var line in All(spec, "licurici"))
+        {
+            var f = F(line);
+            var c = Px(f[0], f[1]);
+            var ps = Particule(viata, "Licurici", c, AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 28500);
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(3f, 6f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.01f, 0.05f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.08f);
+            main.startColor = new Color(0.85f, 1f, 0.45f, 1f);
+            main.maxParticles = 60;
+            var sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Box;
+            sh.scale = new Vector3(P(f[2]) / 100f, P(f[3]) / 100f, 0.01f);
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                      new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.15f), new GradientAlphaKey(0.15f, 0.4f), new GradientAlphaKey(1f, 0.6f), new GradientAlphaKey(0.2f, 0.8f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var noise = ps.noise;
+            noise.enabled = true;
+            noise.strength = 0.18f;
+            noise.frequency = 0.4f;
+            ps.gameObject.AddComponent<LicuriciSat>().rata = P(f[4]);
+            n++;
+        }
+
+        // the mill's sails (Tools/img/moara.py): a cross seen through the plane's matrix A, turning in its plane
+        foreach (var line in All(spec, "moara"))
+        {
+            var f = F(line);
+            var m = Read(f[0]);
+            var b = F(m["butuc"][0]);
+            var a = F(m["A"][0]).Select(P).ToArray();
+            // the picture's y goes down, the scene's up
+            Descompune(a[0], -a[1], -a[2], a[3], out float alfa, out float sx, out float sy, out float beta);
+            var piesa = root.GetComponentsInChildren<ZiNoapte>(true).First(z => z.name == "Piesa " + f[1]);
+            int ordine = piesa.zi.sortingOrder - 4;
+            var plan = new GameObject("Aripile morii");
+            plan.transform.SetParent(piesa.transform, false);
+            plan.transform.position = Px(b[0], b[1]);
+            plan.transform.localRotation = Quaternion.Euler(0f, 0f, alfa);
+            plan.transform.localScale = new Vector3(sx, sy, 1f);
+            var rotor = new GameObject("Rotor");
+            rotor.transform.SetParent(plan.transform, false);
+            var rot = rotor.AddComponent<RotireSat>();
+            rot.baza = beta;
+            rot.viteza = P(m["viteza"][0]);
+            var zn = rotor.AddComponent<ZiNoapte>();
+            zn.stingeZiua = true;
+            foreach (var (nume, o) in new[] { ("moara_aripi", 0), ("moara_aripi_noapte", 1) })
+            {
+                var go = new GameObject(nume);
+                go.transform.SetParent(rotor.transform, false);
+                var s = go.AddComponent<SpriteRenderer>();
+                s.sprite = Sprite_(dosar + "/" + nume + ".png", new Vector2(0.5f, 0.5f));
+                s.sortingOrder = ordine + o;
+                if (o == 0) zn.zi = s; else zn.noapte = s;
+            }
+            n++;
+        }
+
+        foreach (var line in All(spec, "nori"))
+        {
+            var f = F(line);
+            var nr = new GameObject("Nori").AddComponent<NoriSat>();
+            nr.transform.SetParent(viata, false);
+            nr.nor = Efect("nor", new Vector2(0.5f, 0.5f));
+            nr.tarie = P(f[0]);
+            nr.vant = P(f[1]);
+            n++;
+        }
+        foreach (var line in All(spec, "ceata"))
+        {
+            var f = F(line);
+            var nr = new GameObject("Ceata").AddComponent<NoriSat>();
+            nr.transform.SetParent(viata, false);
+            nr.fel = NoriSat.Fel.Ceata;
+            nr.nor = Efect("nor", new Vector2(0.5f, 0.5f));
+            nr.tarie = P(f[0]);
+            nr.de = P(f[1]);
+            nr.pana = P(f[2]);
+            nr.zonaY = new Vector2(P(f[3]), P(f[4]));
+            nr.vant = 6f;
+            nr.cati = 9;
+            nr.ordine = 28800;
+            n++;
+        }
+
+        if (spec.TryGetValue("trecatori", out var tl))
+        {
+            var f = F(tl[0]);
+            var tr = new GameObject("Trecatori").AddComponent<TrecatoriSat>();
+            tr.transform.SetParent(viata, false);
+            tr.cati = int.Parse(f[0], CI);
+            tr.de = P(f[1]);
+            tr.pana = P(f[2]);
+            tr.drumCaruta = f.Length > 3 ? f[3] : "";
+            foreach (var d in All(spec, "drum"))
+            {
+                var df = F(d);
+                tr.drumuri.Add(new TrecatoriSat.Drum
+                {
+                    nume = df[0],
+                    puncte = df[1].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).ToList(),
+                });
+            }
+            for (int i = 1; File.Exists($"{Efecte}/satean_{i}.png"); i++) tr.oameni.Add(Efect($"satean_{i}", new Vector2(0.5f, 0f)));
+            tr.caruta = File.Exists($"{Efecte}/caruta.png") ? Efect("caruta", new Vector2(0.5f, 0.05f)) : null;
+            tr.umbra = Efect("umbra", new Vector2(0.5f, 0.5f));
+            log.Append($"{tr.oameni.Count} villagers on {tr.drumuri.Count} paths; ");
+        }
+        log.Append($"{n} living things; ");
+    }
+}

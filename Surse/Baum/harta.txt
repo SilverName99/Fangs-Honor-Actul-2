@@ -1,0 +1,97 @@
+# Harta satului Baum în Actul 2, compusă ca în Actul 1 (data/aranjare/harta.json și data/locations.json din
+# SilverName99/Fangs-Honor-Visual-Novel): harta goală, cu piesele clădirilor puse peste ea. Starea: satul la trei zile
+# după eliberare (poarta liberă, piața fără prizonier, acoperișul casei lui Vale reparat).
+# Citită de Tools/img/sat_imagini.py (imaginile) și de Tools/unity/SatBuilder.cs (scena).
+#
+# Coordonatele sunt de la 0 la 1 pe scena de 1920×1080 (0,0 = stânga sus).
+# fundal=<imaginea de zi>|<imaginea de noapte>                 ecranul întreg
+# estompare=<de la y>|<blur, în pixeli la 1080>                 estomparea de jos (ca o fotografie cu focus), peste fundal
+#                                                              și peste piese; benzile se adaugă una peste alta
+# tranzitie=<cât ține trecerea în fiecare bandă>
+# loc=<id>|<nume>|<vederea în care duce, sau -> pe unde se merge mai departe; „-” = încă nu e făcut
+# piesa=<id>|<locul>|<x>|<y>|<scara>|<zi>|<noapte>[|deasupra]
+#       (x, y) e mijlocul marginii de jos a piesei; scara = înălțimea ei, din înălțimea ecranului. Piesele mai de jos
+#       stau în fața celor de sus; „deasupra” = peste toate (moara peste câmpurile de lângă ea)
+# varianta=<piesa>|<imagine>|<de la ora>|<până la ora>          noaptea, între orele astea, în locul imaginii de noapte
+# contur=<locul>|<x,y> <x,y> ...                               un loc fără piesă: o zonă de clic, care strălucește puțin
+#                                                              și fără mouse, ca să se știe că se poate da clic
+
+fundal=Surse/Baum/harta/harta.png|Surse/Baum/harta/harta_noapte.png
+estompare=0.7|1.5
+estompare=0.8|3
+estompare=0.9|5
+tranzitie=0.08
+
+loc=casa|Casa|casa
+loc=fierar|Fierăria|-
+loc=taverna|Taverna|-
+loc=piata|Piața|-
+loc=campuri|Câmpurile|-
+loc=moara|Moara|-
+loc=padure|Pădurea|-
+loc=poarta|Poarta|-
+loc=biserica|Biserica|-
+loc=marginea|Marginea satului|-
+
+piesa=casa|casa|0.237|0.7724|0.29|Surse/Baum/harta/piesa_casa.png|Surse/Baum/harta/piesa_casa_noapte.png
+piesa=biserica|biserica|0.529|0.2448|0.2|Surse/Baum/harta/piesa_biserica.png|Surse/Baum/harta/piesa_biserica_noapte.png
+piesa=poarta|poarta|0.8838|0.4521|0.2553|Surse/Baum/harta/piesa_poarta_libera.png|Surse/Baum/harta/piesa_poarta_libera_noapte.png
+piesa=piata|piata|0.4662|0.5427|0.2315|Surse/Baum/harta/piesa_piata.png|Surse/Baum/harta/piesa_piata_noapte.png
+piesa=taverna|taverna|0.2421|0.4439|0.2681|Surse/Baum/harta/piesa_taverna.png|Surse/Baum/harta/piesa_taverna_noapte.png
+piesa=ferma|campuri|0.7647|0.8252|0.3104|Surse/Baum/harta/piesa_ferma.png|Surse/Baum/harta/piesa_ferma_noapte.png
+piesa=moara|moara|0.8652|0.9979|0.6146|Surse/Baum/harta/piesa_moara_turn.png|Surse/Baum/harta/piesa_moara_turn_noapte.png|deasupra
+piesa=fierar|fierar|0.676|0.426|0.2|Surse/Baum/harta/piesa_fierar.png|Surse/Baum/harta/piesa_fierar_noapte.png
+piesa=culturi|campuri|0.6688|0.9705|0.3259|Surse/Baum/harta/piesa_culturi.png|Surse/Baum/harta/piesa_culturi_noapte.png
+
+# taverna e plină de lume și luminată până la închidere (ca în Actul 1)
+varianta=taverna|Surse/Baum/harta/piesa_taverna_noapte_luminata.png|23|2
+
+contur=padure|0.189,0.1971 0.1877,0.1893 0.1881,0.182 0.1899,0.1757 0.1891,0.1693 0.1869,0.1618 0.183,0.1564 0.1787,0.1509 0.1733,0.1445 0.1727,0.1399 0.1724,0.1293 0.1742,0.1214 0.1746,0.1133 0.1725,0.1028 0.1795,0.1054 0.1826,0.1049 0.1872,0.1035 0.1902,0.1032 0.1926,0.1052 0.1969,0.1059 0.201,0.1014 0.2017,0.1116 0.2028,0.1157 0.1995,0.1205 0.1984,0.127 0.1996,0.1359 0.1973,0.1391 0.196,0.1464 0.1972,0.1508 0.2027,0.1535 0.206,0.1571 0.2091,0.1656 0.2105,0.17 0.211,0.1784 0.209,0.1841 0.2065,0.187 0.206,0.1924 0.2079,0.197 0.2033,0.2003 0.2005,0.1997
+contur=marginea|0,0.8926 0.0003,0.9993 0.2083,0.9999 0.2092,0.9655 0.2011,0.9468 0.1944,0.9298 0.179,0.9141 0.1662,0.904 0.1667,0.8826 0.1835,0.8556 0.1995,0.8459 0.219,0.8315 0.234,0.8275 0.2242,0.8148 0.2031,0.8109 0.1874,0.8056 0.1719,0.8186 0.1576,0.8427 0.1457,0.8417 0.1221,0.8514 0.0891,0.8769 0.0647,0.887 0.0409,0.8889
+
+# Poarta liberă (Claude, 17 decembrie 2026): piesa Actului 1 editată cu Seedream 5.5 (fără steagurile cu craniu, fără
+# oase și craniul de bou, cu porțile deschise), apoi pusă exact peste cea veche cu Tools/img/aliniaza.py.
+
+# ---- Viața hărții (Claude; formatul e la începutul lui Tools/unity/SatBuilder.cs, partea „Viata”), în pixeli pe
+# imaginea de 1920×1080 ----
+# fumul: casa lui Vale (vatra lui Miriam), taverna (până se închide), fierăria (mai închis, cu scântei)
+fum=330|552|vatra|5.5|23.5
+fum=512|205|vatra|6|2
+fum=1352|255|fierarie|6|22
+# ferestrele care se aprind seara, pe rând, cu forma geamurilor (fereastra=<x>|<y>|<lățimea>|<înălțimea zonei în care
+# e geamul>|<de la ora>|<până la ora>|<tăria>): casa lui Vale (până se culcă Miriam), taverna (până la 2), fierăria,
+# moara, biserica
+fereastra=334|636|16|18|18|23|0.9
+fereastra=332|672|16|22|18|23|0.9
+fereastra=362|307|18|22|17.5|2|0.8
+fereastra=443|327|18|22|17.5|2|0.8
+fereastra=512|328|18|22|17.5|2|0.8
+fereastra=542|327|18|22|17.5|2|0.8
+fereastra=505|290|16|20|17.5|1|0.7
+fereastra=395|377|18|22|17.5|2|0.8
+fereastra=503|387|18|22|17.5|2|0.8
+fereastra=548|380|18|22|17.5|2|0.8
+fereastra=1228|317|18|24|18|22|0.8
+fereastra=1762|785|20|24|18|21.5|0.7
+fereastra=1068|160|20|26|18|22|0.6
+# focul fierăriei, rotund: se vede puțin și ziua
+lumina=1327|377|70|6|22|0.9|0|0.25
+# păsări ziua peste pădurea și dealurile de sus; lilieci din pădure, la amurg și noaptea
+pasari=30|260|6|19.5
+lilieci=190|150|18.5|5
+# licurici: grădina casei, pajiștea din stânga, pajiștea de lângă fermă
+licurici=450|730|420|110|3
+licurici=120|500|240|160|2
+licurici=1280|640|500|80|2
+# aripile morii se învârt (Tools/img/moara.py le-a desprins de turn și a făcut crucea întreagă): fișierul ei și piesa
+moara=Surse/Baum/harta/moara_aripi.txt|moara
+# umbrele norilor, ziua
+nori=0.2|14
+# ceața de dimineață, joasă peste câmpuri și pajiști, care se ridică până la 10
+ceata=0.9|5|10.5|540|1000
+# sătenii pe ulițe (ocolesc piața și fierăria, ca să nu treacă pe sub ele), căruța pe drumul mare
+drum=casa|30,640 150,612 255,565 380,527 520,520 650,548 760,585 880,600
+drum=poarta|880,600 960,588 1010,578 1060,558 1100,532 1190,502 1300,480 1360,472 1420,464 1500,456
+drum=jos|880,605 862,655 805,720 725,772
+drum=sat|30,640 150,612 255,565 380,527 520,520 650,548 760,585 880,600 960,588 1010,578 1060,558 1100,532 1190,502 1300,480 1360,472 1420,464 1500,456
+trecatori=5|6.5|20.5|sat

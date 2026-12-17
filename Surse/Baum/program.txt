@@ -1,0 +1,18 @@
+# Cine e unde în Baum, după oră: rândurile din fișa de sub mouse. Din programul personajelor Actului 1
+# (data/npcs.json), fără misiuni și fără orci (satul e eliberat). Elian, Bram și Finn lipsesc până se hotărăște unde
+# stau în cele două zile de rămas-bun.
+# p=<locul>|<de la>|<până la>|<rândul>
+p=casa|07:00|11:00|Miriam face micul dejun
+p=casa|11:00|14:00|Miriam coase
+p=casa|18:00|23:00|Miriam pregătește cina
+p=casa|23:00|07:00|Miriam doarme
+p=piata|14:00|18:00|Miriam se uită la tarabe
+p=taverna|09:00|12:00|Agnes pregătește taverna
+p=taverna|12:00|16:00|Agnes servește afară
+p=taverna|16:00|02:00|Agnes e la tejghea
+p=taverna|11:00|22:00|Bătrânul Hagen joacă „Masa regelui” afară
+p=taverna|14:00|24:00|Roderick e în tavernă
+p=taverna|02:00|09:00|Taverna e închisă
+p=biserica|10:00|14:00|Roderick se roagă pentru fratele lui
+p=campuri|06:00|13:00|Fermierul Issem lucrează la câmp
+p=poarta|00:00|24:00|Poarta e liberă

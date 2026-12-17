@@ -1,0 +1,81 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace FangsHonor.Sat
+{
+    /// <summary>
+    /// Something in the village you can click (a building on the map, a door, a path): it glows under the mouse like in
+    /// Act 1 (a thin white edge and a golden glow around it) and leads to another view. The colliders are on its pieces
+    /// (children with a SpriteRenderer); <see cref="SatNavigare"/> finds the one in front under the mouse. A place
+    /// without a piece (a path, the forest's edge) glows a little even without the mouse, so it shows it can be clicked.
+    /// </summary>
+    public class TintaSat : MonoBehaviour
+    {
+        [Tooltip("Numele de sub mouse.")]
+        public string nume;
+
+        [Tooltip("Id-ul locului din program (cine e acolo acum); gol = id-ul obiectului.")]
+        public string loc;
+
+        [Tooltip("Vederea în care duce (VedereSat.id); gol = încă nu se poate intra.")]
+        public string vedere;
+
+        [Tooltip("Strălucirile (în spatele pieselor sau pe conturul zonei).")]
+        public List<SpriteRenderer> straluciri = new List<SpriteRenderer>();
+
+        [Tooltip("Strălucește puțin și fără mouse (zonele fără piesă).")]
+        public bool vizibila;
+
+        [Tooltip("Cât de tare strălucește sub mouse (0..1).")]
+        public float aprinsa = 1f;
+
+        [Tooltip("Cât de tare strălucește în repaus, ziua și noaptea (doar dacă e vizibilă).")]
+        public Vector2 repaus = new Vector2(0.3f, 0.2f);
+
+        [Tooltip("Încuiat cât ține un rând din program: locul și textul rândului (Miriam doarme), și ce spune Vale.")]
+        public string blocatLoc, blocatCand, blocatMesaj;
+
+        /// <summary>Why it can't be entered now (Miriam asleep); null = it can.</summary>
+        public System.Func<string> blocat;
+
+        void Awake()
+        {
+            if (blocat == null && !string.IsNullOrEmpty(blocatLoc))
+                blocat = () => ProgramSat.Al != null && ProgramSat.Al.Este(blocatLoc, blocatCand, TimpSat.Ora) ? blocatMesaj : null;
+        }
+
+        /// <summary>The mouse is over it.</summary>
+        public bool Sub { get; set; }
+
+        float m_A = -1f;
+
+        /// <summary>Where the camera goes when it comes in: the middle of its pieces, and their size.</summary>
+        public Bounds Margini
+        {
+            get
+            {
+                var cs = GetComponentsInChildren<Collider2D>();
+                if (cs.Length == 0) return new Bounds(transform.position, Vector3.one);
+                var b = cs[0].bounds;
+                for (int i = 1; i < cs.Length; i++) b.Encapsulate(cs[i].bounds);
+                return b;
+            }
+        }
+
+        void Update()
+        {
+            float tinta = Sub ? aprinsa : vizibila ? Mathf.Lerp(repaus.x, repaus.y, TimpSat.Noapte) : 0f;
+            float a = m_A < 0f ? tinta : Mathf.MoveTowards(m_A, tinta, Time.deltaTime / 0.25f);
+            if (Mathf.Abs(a - m_A) < 0.001f) return;
+            m_A = a;
+            foreach (var s in straluciri)
+            {
+                if (s == null) continue;
+                var c = s.color;
+                c.a = a;
+                s.color = c;
+                s.enabled = a > 0.001f;
+            }
+        }
+    }
+}

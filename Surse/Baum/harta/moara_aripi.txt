@@ -1,0 +1,5 @@
+# Scris de Tools/img/moara.py: butucul pe ecran (pixeli la 1080), A (pixeli de ecran pe pixel al crucii,
+# pe rânduri) și grade pe secundă
+butuc=1680.10|624.21
+A=0.50566|-0.37375|-0.39912|-0.42448
+viteza=12

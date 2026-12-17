@@ -106,6 +106,26 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 
 `lovituri_act1.py idle.png atac.png lovit.png Atac.png Lovit.png` face imaginile de lovitură provizorii din pozele de luptă din Actul 1. Le pune pe o pânză cât cea mai înaltă dintre ele și statul în luptă, ca un fandat să rămână mai jos decât cineva în picioare, și scrie cât e pânza față de statul în luptă (ultimul număr din `Surse/lovituri.txt`).
 
+### Satul (Baum)
+
+`sat_imagini.py <spec> <folder>` pregătește imaginile unei vederi din sat (harta, o zonă, o cameră) din specificația ei (de ex. `Surse/Baum/harta.txt`), ca în Actul 1:
+- fundalul de zi și de noapte și fiecare piesă, la mărimea ei pe ecran (cel mult dublă);
+- estomparea de jos, făcută direct în imagini, după rândurile de ecran;
+- strălucirea pieselor la mouse și a contururilor fără piesă;
+- piesele de noapte puse exact peste cele de zi;
+- geamurile luminate, cu forma lor, din harta de noapte.
+
+Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
+
+`sat_efecte.py` face imaginile mici ale satului:
+- fumul, lumina caldă, umbra de sub un om, umbra norului;
+- o pasăre în zbor (3 poziții), un liliac (2);
+- sătenii și căruța, tăiați din foile generate.
+
+`moara.py` desparte aripile morii de turn și face crucea întreagă a aripilor, văzută din față, din aripa cea mai curată. Scrie și transformarea planului, ca aripile să se învârtă în perspectiva desenului.
+
+`aliniaza.py original.png editata.png iesire.png` pune o imagine editată de un model (care i-a schimbat proporțiile sau a mutat-o puțin) exact peste originalul ei. Folosește colțurile asemănătoare (ORB) și ignoră părțile schimbate (RANSAC).
+
 ## fundal/: straturi de fundal care se repetă (Python)
 
 `tile_h.py in.png out.png` face un strat să se repete fără cusătură pe orizontală.
@@ -256,6 +276,9 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - Ceasul zi/noapte (`CeasZiNoapte`) îl ia din temă; pe drum îl pune `clock=` din `FundalBuilder` (`CeasPeEcran`), în luptă interfața de luptă.
 - `SuneteBuilder.cs`
   - `Build`: din `Surse/sunete.txt`, felurile de sunet și variantele lor (`BancaSunete`, `Assets/Resources/Sunete.asset`), pentru panoul sunetelor (F3). Importă sunetele pentru efecte scurte (decomprimate la încărcare, Vorbis). Vezi `Surse/Sunete/README.md`.
+- `SatBuilder.cs`
+  - `Build`: satul Baum dintr-o specificație (`Surse/Baum/sat.txt`): o scenă cu vederile satului (harta, zonele, locurile), ca în Actul 1. Conține piesele de zi și de noapte, zonele de clic cu strălucirea lor, fișa de sub mouse, navigarea (camera coboară spre locul ales), ambianța și viața fiecărei vederi (fum, ferestre, păsări, lilieci, licurici, nori, ceață, săteni, moara).
+  - Scena se face alături de cea deschisă și se închide după salvare. Vezi `Surse/Baum/README.md`.
 - `FontBuilder.cs`
   - `Static`: un font TextMeshPro cu un set fix de caractere (ASCII, Latin-1, diacriticele românești și semnele din texte), care nu se mai schimbă singur pe disc când rulează jocul.
   - `Create`: un font TextMeshPro static nou, dintr-un fișier de font (de exemplu Cinzel și Alegreya, în `Assets/Fonts/`), cu același set de caractere.

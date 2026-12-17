@@ -55,6 +55,32 @@ Propus de Claude:
 - Se începe cu **harta satului** și **zona casei lui Vale**.
 - Sursele: imaginile Actului 1 din folderul „Fangs&Honor Visual Novel” și datele Actului 1 de pe GitHub (`SilverName99/Fangs-Honor-Visual-Novel`: locurile, aranjarea, programul personajelor), doar citite. **Propus de Claude**: nu e nevoie de parola editorului; nicio parolă nu se scrie în repo.
 - **Satul la 3 zile după eliberare** (decis de autor): poarta liberă, piața fără prizonier, **acoperișul casei lui Vale reparat**.
+- **Decis de autor** (17 decembrie 2026), din propunerile lui Claude pentru un sat mai viu: toate, în afară de Miriam pe oase („deocamdată o lăsăm așa”). În plus, Claude generează fără să mai întrebe, până la 20 de credite pe zonă.
+- **Făcută: harta satului** (17 decembrie 2026; autorul n-a văzut-o încă). Scena e `Assets/Scenes/Baum.unity`; rețeta și sursele sunt în `Surse/Baum/README.md`.
+  - **Ca în Actul 1**:
+    - harta goală, cu piesele clădirilor și estomparea de jos;
+    - strălucirea la mouse;
+    - conturul pădurii și al Marginii satului;
+    - noaptea, imaginile de noapte; seara, tenta portocalie, din lumina 2D.
+  - **Ales de Claude**:
+    - poarta liberă: fără steagurile orcilor, cu porțile deschise, editată din piesa Actului 1;
+    - piesele de noapte, puse exact peste cele de zi.
+  - **Viața** (mână liberă):
+    - fum din coșuri; fierăria are și scântei;
+    - ferestre care se aprind pe rând seara, cu forma geamurilor;
+    - aripile morii, care se învârt;
+    - păsări ziua, lilieci la amurg, licurici noaptea;
+    - umbre de nori ziua, ceață joasă dimineața;
+    - 8 săteni pe ulițe și, din când în când, căruța.
+  - **Din propunerile alese de autor**:
+    - fișa de sub mouse (cine e acolo acum, după programul Actului 1);
+    - camera coboară spre locul ales;
+    - ambianța satului, ziua și noaptea, cu pași și ușă;
+    - interfața comună: plăcuța locului cu „Înapoi”, ceasul zi/noapte, butoanele pentru obiecte, cartea grupului și meniu.
+  - **De hotărât**:
+    - unde stau Elian, Bram și Finn în cele două zile de rămas-bun (lipsesc din fișe);
+    - cocoșul dimineața și clopotul la amiază așteaptă sunetele lor.
+  - 7,5 credite: poarta 4,5, sătenii 1,5, căruța 1,5.
 
 ## Harta: Aldenor > sector > locuri de interes
 

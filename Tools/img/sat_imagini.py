@@ -1,0 +1,302 @@
+"""Pregătește imaginile unei vederi din sat (harta, o zonă, o cameră) pentru Unity, din specificația ei (de ex.
+Surse/Baum/harta.txt), ca în Actul 1:
+
+- fundalul de zi și de noapte, pe tot ecranul (1920×1080);
+- fiecare piesă (clădire) la mărimea ei pe ecran (cel mult de 2 ori mai mare, ca să rămână clară pe ecrane mari);
+- estomparea de jos (benzile „estompare=”), făcută direct în fundal și în piese, după rândurile de ecran pe care le
+  acoperă: ca filtrul „backdrop-filter: blur” din Actul 1, care se aplică peste tot ce e dedesubt;
+- strălucirea fiecărei piese la mouse (ca drop-shadow-ul din Actul 1: 2 px alb, apoi 14 px auriu), pusă în spatele ei;
+- strălucirea fiecărei zone de clic fără piesă („contur=”): doar o linie de 7 px, estompată (fără linia însăși);
+- imaginile de noapte (și variantele) ale unei piese, puse exact peste cea de zi: în Actul 1 unele erau mutate cu
+  câțiva pixeli (casa cu 7), ceea ce se vedea la trecerea de la zi la noapte;
+- geamurile luminate („fereastra=”): forma geamului (pixelii lui întunecați, din imaginea de noapte a hărții
+  întregi), ca lumină care se adaugă peste el, cu un halou moale în jur.
+
+Scrie în dosarul de ieșire imaginile și asezare.txt, câte o linie: <nume>|<stânga>|<sus>|<scara>, cu colțul din
+stânga sus al imaginii în pixeli de ecran la 1080 și câți pixeli de imagine are un pixel de ecran. SatBuilder.cs
+le pune în scenă după ele.
+
+    python sat_imagini.py Surse/Baum/harta.txt Assets/Art/Baum/Harta
+"""
+import math
+import os
+import sys
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw
+
+W, H = 1920, 1080
+MAX_SCARA = 2.0
+AURIU = (255 / 255, 214 / 255, 120 / 255)
+CONTUR = (255 / 255, 225 / 255, 150 / 255)
+
+
+def citeste(cale):
+    d = {}
+    with open(cale, encoding='utf-8') as f:
+        for linie in f:
+            linie = linie.strip()
+            if not linie or linie.startswith('#') or '=' not in linie:
+                continue
+            k, v = linie.split('=', 1)
+            d.setdefault(k.strip(), []).append(v.strip())
+    return d
+
+
+def incarca(cale):
+    return np.asarray(Image.open(cale).convert('RGBA'), dtype=np.float32) / 255.0
+
+
+def salveaza(arr, cale):
+    Image.fromarray(np.clip(arr * 255.0 + 0.5, 0, 255).astype(np.uint8), 'RGBA').save(cale, optimize=True)
+
+
+def cutii(sigma, n=3):
+    """Lățimile a n neclarități în cutie care fac împreună o gaussiană cu deviația sigma."""
+    w = math.sqrt(12 * sigma * sigma / n + 1)
+    wl = int(math.floor(w))
+    if wl % 2 == 0:
+        wl -= 1
+    wu = wl + 2
+    m = round((12 * sigma * sigma - n * wl * wl - 4 * n * wl - 3 * n) / (-4 * wl - 4))
+    return [wl if i < m else wu for i in range(n)]
+
+
+def cutie(a, r, axa, margine):
+    """Media pe 2r+1 pixeli de-a lungul unei axe; în afara imaginii: transparent (0) sau marginea repetată."""
+    if r <= 0:
+        return a
+    pad = [(0, 0)] * a.ndim
+    pad[axa] = (r + 1, r)
+    p = np.pad(a, pad, mode='edge' if margine else 'constant')
+    c = np.cumsum(p, axis=axa, dtype=np.float64)
+    n = a.shape[axa]
+    sus = np.take(c, np.arange(2 * r + 1, 2 * r + 1 + n), axis=axa)
+    jos = np.take(c, np.arange(0, n), axis=axa)
+    return ((sus - jos) / (2 * r + 1)).astype(np.float32)
+
+
+def gauss(a, sigma, margine=False):
+    if sigma < 0.3:
+        return a
+    for w in cutii(sigma):
+        r = (w - 1) // 2
+        a = cutie(a, r, 0, margine)
+        a = cutie(a, r, 1, margine)
+    return a
+
+
+def estompeaza(img, sigma, margine=False):
+    """Neclaritate cu alfa premultiplicat (fără margini întunecate în jurul pieselor)."""
+    a = img[..., 3:4]
+    pm = np.concatenate([img[..., :3] * a, a], -1)
+    b = gauss(pm, sigma, margine)
+    a2 = b[..., 3:4]
+    rgb = np.where(a2 > 1e-4, b[..., :3] / np.maximum(a2, 1e-4), 0.0)
+    return np.concatenate([np.clip(rgb, 0, 1), np.clip(a2, 0, 1)], -1)
+
+
+def benzi_pe(img, sus_ecran, scara, benzi, tranzitie, margine=False):
+    """Estomparea de jos peste o imagine pusă cu marginea de sus la sus_ecran (pixeli la 1080), scara pixeli de
+    imagine pe pixel de ecran: fiecare bandă estompează ce a ieșit din cea de dinainte, de la rândul ei în jos."""
+    h = img.shape[0]
+    y = (sus_ecran + (np.arange(h, dtype=np.float32) + 0.5) / scara) / H
+    for de, blur in benzi:
+        m = np.clip((y - de) / tranzitie, 0, 1)
+        if m.max() <= 0:
+            continue
+        b = estompeaza(img, blur * scara, margine)
+        img = img + (b - img) * m[:, None, None]
+    return img
+
+
+def cu_margine(img, px):
+    return np.pad(img, ((px, px), (px, px), (0, 0)), mode='constant')
+
+
+def peste(sus, jos):
+    """sus peste jos (alfa obișnuit)."""
+    a1, a2 = sus[..., 3:4], jos[..., 3:4]
+    a = a1 + a2 * (1 - a1)
+    rgb = np.where(a > 1e-4, (sus[..., :3] * a1 + jos[..., :3] * a2 * (1 - a1)) / np.maximum(a, 1e-4), 0.0)
+    return np.concatenate([rgb, a], -1)
+
+
+def stralucire(alfa, scara):
+    """Ca drop-shadow(0 0 2px #fff) drop-shadow(0 0 14px rgba(255,214,120,0.95)) din Actul 1, fără piesa însăși."""
+    a = alfa[..., None]
+    alb = gauss(a, 2 * scara)
+    unit = a + alb * (1 - a)
+    aur = gauss(unit, 14 * scara) * 0.95
+    jos = np.concatenate([np.broadcast_to(np.array(AURIU, np.float32), aur.shape[:2] + (3,)), aur], -1)
+    sus = np.concatenate([np.ones(alb.shape[:2] + (3,), np.float32), alb], -1)
+    return peste(sus, jos)
+
+
+def redimensioneaza(img, w, h):
+    """Micșorare cu alfa premultiplicat (Lanczos)."""
+    a = img[..., 3:4]
+    pm = np.concatenate([img[..., :3] * a, a], -1)
+    canale = [np.asarray(Image.fromarray(np.ascontiguousarray(pm[..., c]), "F").resize((w, h), Image.LANCZOS)) for c in range(4)]
+    b = np.clip(np.stack(canale, -1), 0, 1)
+    a2 = b[..., 3:4]
+    rgb = np.where(a2 > 1e-4, b[..., :3] / np.maximum(a2, 1e-4), 0.0)
+    return np.concatenate([np.clip(rgb, 0, 1), a2], -1).astype(np.float32)
+
+
+def potrivire(zi, poz_zi, alta, poz_alta):
+    """Cum se pune `alta` exact peste `zi` (pe ecran): o mărire s și o mutare t, din colțurile asemănătoare (ORB,
+    RANSAC). poz = (stânga, sus, scara). Întoarce poziția nouă a celeilalte, sau pe cea veche dacă nu se potrivesc."""
+    def gri(img):
+        g = cv2.cvtColor((img[..., :3] * img[..., 3:4] * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
+        return cv2.equalizeHist(g)
+    orb = cv2.ORB_create(4000)
+    k1, d1 = orb.detectAndCompute(gri(zi), None)
+    k2, d2 = orb.detectAndCompute(gri(alta), None)
+    if d1 is None or d2 is None:
+        return poz_alta
+    m = sorted(cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(d2, d1), key=lambda x: x.distance)[:800]
+    src = np.float32([k2[x.queryIdx].pt for x in m]) / poz_alta[2] + np.float32(poz_alta[:2])
+    dst = np.float32([k1[x.trainIdx].pt for x in m]) / poz_zi[2] + np.float32(poz_zi[:2])
+    M, inl = cv2.estimateAffinePartial2D(src, dst, method=cv2.RANSAC, ransacReprojThreshold=2.0)
+    if M is None or inl is None or inl.sum() < 40:
+        return poz_alta
+    s = float(np.hypot(M[0, 0], M[1, 0]))
+    if abs(s - 1) > 0.08:
+        return poz_alta
+    st, su = s * np.float32(poz_alta[:2]) + M[:, 2]
+    return float(st), float(su), poz_alta[2] / s
+
+
+def compune_noaptea(iesire, piese, scara=2.0):
+    """Harta întreagă, noaptea, cum o arată jocul (pentru geamuri), la scara dată."""
+    fundal = Image.open(os.path.join(iesire, 'fundal_noapte.png')).convert('RGBA').resize((int(W * scara), int(H * scara)), Image.LANCZOS)
+    az = {}
+    with open(os.path.join(iesire, 'asezare.txt'), encoding='utf-8') as f:
+        for linie in f:
+            if linie.startswith('#') or not linie.strip():
+                continue
+            n, x, y, s = linie.strip().split('|')
+            az[n] = (float(x), float(y), float(s))
+    for nume in piese:
+        x, y, s = az[nume]
+        im = Image.open(os.path.join(iesire, nume + '.png')).convert('RGBA')
+        im = im.resize((max(1, round(im.width * scara / s)), max(1, round(im.height * scara / s))), Image.LANCZOS)
+        strat = Image.new('RGBA', fundal.size, (0, 0, 0, 0))
+        strat.paste(im, (round(x * scara), round(y * scara)))
+        fundal.alpha_composite(strat)
+    return np.asarray(fundal, np.float32) / 255.0
+
+
+def geam(harta, x, y, w, h, scara=2.0):
+    """Lumina unui geam: pixelii lui întunecați (cei mai închiși din jurul punctului), plini, cu un halou moale."""
+    x0, y0 = int((x - w / 2) * scara), int((y - h / 2) * scara)
+    cut = harta[y0:y0 + int(h * scara), x0:x0 + int(w * scara)]
+    lum = cut[..., 0] * 0.3 + cut[..., 1] * 0.59 + cut[..., 2] * 0.11
+    masca = (lum <= np.percentile(lum, 35) + 0.01).astype(np.uint8)
+    n, eti, stat, centre = cv2.connectedComponentsWithStats(masca)
+    if n > 1:
+        c = np.float32([cut.shape[1] / 2, cut.shape[0] / 2])
+        ales = min(range(1, n), key=lambda i: np.hypot(*(centre[i] - c)) - 0.02 * stat[i, cv2.CC_STAT_AREA])
+        masca = (eti == ales).astype(np.uint8)
+    masca = cv2.morphologyEx(masca, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    m = int(14 * scara)
+    pl = np.pad(masca.astype(np.float32), m)
+    geamul = cv2.GaussianBlur(pl, (0, 0), 0.7 * scara)
+    halou = cv2.GaussianBlur(pl, (0, 0), 5 * scara) * 0.6
+    a = np.clip(geamul + halou, 0, 1)
+    img = np.dstack([np.ones(a.shape + (3,), np.float32), a])
+    return img, x0 / scara - m / scara, y0 / scara - m / scara
+
+
+def main():
+    spec_cale, iesire = sys.argv[1], sys.argv[2]
+    radacina = os.getcwd()
+    spec = citeste(spec_cale)
+    os.makedirs(iesire, exist_ok=True)
+    benzi = [(float(a), float(b)) for a, b in (x.split('|') for x in spec.get('estompare', []))]
+    tranzitie = float(spec.get('tranzitie', ['0.08'])[0])
+    asezare = []
+
+    def scrie(nume, img, stanga, sus, scara):
+        salveaza(img, os.path.join(iesire, nume + '.png'))
+        asezare.append(f'{nume}|{stanga:.2f}|{sus:.2f}|{scara:.4f}')
+        print(f'{nume}: {img.shape[1]}x{img.shape[0]} la ({stanga:.0f}, {sus:.0f}), scara {scara:.3f}')
+
+    for i, cale in enumerate(spec['fundal'][0].split('|')):
+        img = incarca(os.path.join(radacina, cale))
+        if img.shape[:2] != (H, W):
+            img = redimensioneaza(img, W, H)
+        img[..., 3] = 1.0
+        img = benzi_pe(img, 0, 1.0, benzi, tranzitie, margine=True)
+        scrie('fundal' if i == 0 else 'fundal_noapte', img, 0, 0, 1.0)
+
+    variante = {}
+    for v in spec.get('varianta', []):
+        f = v.split('|')
+        variante.setdefault(f[0], []).append(f[1])
+
+    for linie in spec.get('piesa', []):
+        f = linie.split('|')
+        pid, x, y, sc = f[0], float(f[2]), float(f[3]), float(f[4])
+        imagini = [('', f[5]), ('_noapte', f[6])] + [(f'_v{j + 1}', c) for j, c in enumerate(variante.get(pid, []))]
+        zi = None
+        for sufix, cale in imagini:
+            src = incarca(os.path.join(radacina, cale))
+            th = sc * H                                        # înălțimea pe ecran
+            tw = th * src.shape[1] / src.shape[0]
+            scara = min(MAX_SCARA, src.shape[0] / th)
+            w, h = max(1, round(tw * scara)), max(1, round(th * scara))
+            img = redimensioneaza(src, w, h) if (w, h) != (src.shape[1], src.shape[0]) else src
+            stanga, sus = x * W - tw / 2, y * H - th            # colțul din stânga sus, pe ecran
+            if zi is None:
+                zi = (img, (stanga, sus, scara))
+            else:                                              # noaptea exact peste ziua
+                stanga, sus, scara = potrivire(zi[0], zi[1], img, (stanga, sus, scara))
+            # loc pentru estompare și strălucire în jur
+            m = int(math.ceil(3 * 16 * scara))
+            img = cu_margine(img, m)
+            stanga -= m / scara
+            sus -= m / scara
+            img = benzi_pe(img, sus, scara, benzi, tranzitie)
+            scrie(pid + sufix, img, stanga, sus, scara)
+            if sufix == '':
+                scrie(pid + '_contur', stralucire(img[..., 3], scara), stanga, sus, scara)
+
+    for linie in spec.get('contur', []):
+        lid, puncte = linie.split('|')
+        p = [tuple(float(c) for c in q.split(',')) for q in puncte.split()]
+        scara = 2.0
+        xs, ys = [q[0] * W for q in p], [q[1] * H for q in p]
+        m = 40
+        st, su = min(xs) - m, min(ys) - m
+        w, h = int((max(xs) + m - st) * scara), int((max(ys) + m - su) * scara)
+        masca = Image.new('F', (w, h), 0.0)
+        d = ImageDraw.Draw(masca)
+        pts = [((a - st) * scara, (b - su) * scara) for a, b in zip(xs, ys)]
+        d.line(pts + [pts[0]], fill=0.95, width=int(7 * scara), joint='curve')
+        a = gauss(np.asarray(masca, np.float32)[..., None], 5 * scara)
+        a = a + a * (1 - a)                                     # feMerge: estomparea de două ori, una peste alta
+        img = np.concatenate([np.broadcast_to(np.array(CONTUR, np.float32), a.shape[:2] + (3,)), a], -1)
+        scrie('contur_' + lid, img, st, su, scara)
+
+    def scrie_asezare():
+        with open(os.path.join(iesire, 'asezare.txt'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)\n')
+            f.write('\n'.join(asezare) + '\n')
+
+    scrie_asezare()
+    ferestre = spec.get('fereastra', [])
+    if ferestre:
+        piese = sorted(spec.get('piesa', []), key=lambda l: float(l.split('|')[3]) + (10 if l.split('|')[7:8] == ['deasupra'] else 0))
+        harta = compune_noaptea(iesire, [l.split('|')[0] + '_noapte' for l in piese])
+        for i, linie in enumerate(ferestre, 1):
+            f = [float(v) for v in linie.split('|')[:4]]
+            img, st, su = geam(harta, *f)
+            scrie(f'fereastra_{i}', img, st, su, 2.0)
+        scrie_asezare()
+
+
+if __name__ == '__main__':
+    main()

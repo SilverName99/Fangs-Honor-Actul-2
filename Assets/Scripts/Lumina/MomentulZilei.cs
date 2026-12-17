@@ -161,6 +161,9 @@ namespace FangsHonor.Lumina
         /// <summary>True while the hour is moving towards a new one.</summary>
         public bool OraSeMisca => m_OraT < 1f;
 
+        /// <summary>The moment now, mixed from the two around the hour (null before the first is applied).</summary>
+        public Moment Acum => m_M;
+
         Moment m_M;
         float m_Ora = 13f, m_OraDe, m_OraSpre, m_OraT = 1f, m_OraDurata = 2f;
         Vreme m_V, m_VDe, m_VSpre;

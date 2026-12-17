@@ -1,0 +1,12 @@
+# Momentele zilei în satul Baum (tastele 1–4): ca în Actul 1. Ziua, imaginile sunt cum sunt pictate; seara, lumina
+# generală 2D le colorează cum le colora Actul 1 (o tentă portocalie, înmulțită: rgba(255,150,80,0.38) = #ffd7bc);
+# noaptea se văd imaginile de noapte ale Actului 1, care sunt deja întunecate, deci lumina rămâne albă. Dimineața
+# (Claude): o lumină puțin mai caldă și mai blândă, și ceața joasă de pe câmpuri (harta.txt, „ceata=”).
+# moment=nume|culoarea luminii|tăria ei||focurile 0..1 (vetre, ferestre)|noaptea 0..1 (cât acoperă imaginile de noapte)
+moment=Dimineata|#f6e7dc|0.97||0|0
+moment=Amiaza|#ffffff|1||0|0
+moment=Seara|#ffd7bc|1||1|0
+moment=Noapte|#ffffff|1||1|1
+# momentul de la pornire (1 = primul; jocul începe dimineața, ca Actul 1) și cât ține o trecere, în secunde
+start=1
+fade=2

@@ -1,0 +1,35 @@
+using UnityEngine;
+
+namespace FangsHonor.Sat
+{
+    /// <summary>
+    /// One view of the village, as in Act 1: the map, a zone (Vale's house from outside) or a place (the kitchen). Only
+    /// the view you are in is active; <see cref="SatNavigare"/> goes from one to another. Its sound is the village's
+    /// ambience, by day or by night, heard clear outside and muffled through the walls inside, with a second sound over
+    /// it (the hearth in the kitchen), as in Act 1 (data/sunete.json).
+    /// </summary>
+    public class VedereSat : MonoBehaviour
+    {
+        public string id;
+        public string nume;
+
+        [Tooltip("Vederea în care duce „Înapoi” (gol = nu are; harta).")]
+        public string parinte;
+
+        [Tooltip("O cameră: se intră pe ușă (sunetul ușii, nu pașii).")]
+        public bool interior;
+
+        [Header("Sunetul")]
+        public AudioClip ambiantaZi;
+        public AudioClip ambiantaNoapte;
+        [Range(0f, 1f)] public float volum = 1f;
+        [Range(0f, 1f)] public float volumNoapte = 1f;
+
+        [Tooltip("Cât de înfundat se aude (prin pereți): 0 = deloc, 1 = puțin, 2 = mult; noaptea, ce e scris la noapte.")]
+        public int infundat, infundatNoapte;
+
+        [Tooltip("Un al doilea sunet, clar, peste ambianță (focul din vatră).")]
+        public AudioClip strat;
+        [Range(0f, 1f)] public float volumStrat = 1f;
+    }
+}

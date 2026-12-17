@@ -1,0 +1,14 @@
+# Satul Baum (Actul 2): o scenă cu vederile lui, ca în Actul 1: harta, zonele, locurile. Citită de
+# Tools/unity/SatBuilder.cs (formatul e descris la începutul lui). Imaginile vin din Tools/img/sat_imagini.py.
+scene=Assets/Scenes/Baum.unity
+moments=Surse/Baum/momente.txt
+theme=Assets/Art/Interfata/Tema.asset
+program=Surse/Baum/program.txt
+start=harta
+steps=Assets/Audio/Baum/pasi.mp3
+door=Assets/Audio/Baum/usa.mp3
+
+view=harta|Satul Baum||Surse/Baum/harta.txt|Assets/Art/Baum/Harta|0
+
+# ambianța, ca în Actul 1 (data/sunete.json): satul ziua și noaptea
+sound=harta|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|1|1|0|0||

@@ -1,0 +1,55 @@
+using FangsHonor.Lumina;
+using UnityEngine;
+
+namespace FangsHonor.Sat
+{
+    /// <summary>
+    /// The time of day as the village reads it, from the scene's <see cref="MomentulZilei"/>: how far into the night
+    /// (the night pictures of Act 1 show over the day ones), how much the fires and windows burn, the hour, and the
+    /// colour of the light. In the village's moments file the night is the moment's "stars" value and the fires are its
+    /// "torches" value (Surse/Baum/momente.txt).
+    /// </summary>
+    public static class TimpSat
+    {
+        static MomentulZilei s_M;
+
+        public static MomentulZilei Momentul
+        {
+            get
+            {
+                if (s_M == null) s_M = Object.FindAnyObjectByType<MomentulZilei>();
+                return s_M;
+            }
+        }
+
+        /// <summary>0 by day, 1 at night: how much the night pictures cover the day ones.</summary>
+        public static float Noapte => Momentul != null && Momentul.Acum != null ? Momentul.Acum.stele : 0f;
+
+        /// <summary>0..1: how much the hearths, the windows and the fires burn (evening and night).</summary>
+        public static float Foc => Momentul != null && Momentul.Acum != null ? Momentul.Acum.torte : 0f;
+
+        /// <summary>The hour, 0..24.</summary>
+        public static float Ora => Momentul != null ? Momentul.Ora : 13f;
+
+        /// <summary>The light's colour times its strength: what unlit things (smoke, birds) take to match the lit ones.</summary>
+        public static Color Lumina
+        {
+            get
+            {
+                var m = Momentul != null ? Momentul.Acum : null;
+                if (m == null) return Color.white;
+                var c = m.lumina * m.intensitate;
+                c.a = 1f;
+                return c;
+            }
+        }
+
+        /// <summary>Whether <paramref name="ora"/> lies between two hours, over midnight too (23 to 2).</summary>
+        public static bool Intre(float ora, float de, float pana) =>
+            de <= pana ? ora >= de && ora < pana : ora >= de || ora < pana;
+
+        /// <summary>The name of the part of the day, as the village talks about it.</summary>
+        public static string Moment(float ora) =>
+            ora >= 5f && ora < 11f ? "dimineața" : ora >= 11f && ora < 17f ? "la amiază" : ora >= 17f && ora < 21.5f ? "seara" : "noaptea";
+    }
+}
