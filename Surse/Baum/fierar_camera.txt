@@ -1,0 +1,9 @@
+# Camera lui Bram, sus (Actul 1: fierar/camera): patul, cufărul, masa cu lumânarea. Bram doarme aici 22–6; atunci
+# ușa e încuiată (vezi fierar_interior.txt). Luminată de lumânare și de felinare: noaptea rămâne așa.
+fundal=Surse/Baum/fierar/fierar_camera.png
+
+# ---- Viața (Claude) ----
+lumina=62|490|90|0|24|0.4|0|1
+lumina=742|228|80|0|24|0.3|0|1
+lumina=1880|380|80|0|24|0.3|0|1
+praf=1580|520|220|300|-20|8|16|3

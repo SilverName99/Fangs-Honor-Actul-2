@@ -13,6 +13,8 @@ personaj=agnes_dimineata|Surse/Baum/taverna/hangita_taverna_parter_dimineata.png
 personaj=agnes|Surse/Baum/taverna/hangita_taverna_parter.png|0.5832|0.6806|0.2909|16|2
 personaj=roderick|Surse/Baum/taverna/soldat_taverna_parter.png|0.9487|0.9212|0.576|14|18
 personaj=roderick_seara|Surse/Baum/taverna/soldat_taverna_parter_seara.png|0.3665|0.7012|0.3712|18|24
+# Bram ia prânzul aici, 12–14 (programul personajelor dat de autor; locul din Actul 1)
+personaj=bram|Surse/Baum/taverna/fierar_taverna_parter.png|0.7148|0.7584|0.3054|12|14
 
 # ---- Viața (Claude) ----
 # lumânările și felinarele pâlpâie (ard toată ziua), focul din vatră, praful din lumina ferestrei

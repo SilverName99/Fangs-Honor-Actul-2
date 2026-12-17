@@ -32,16 +32,29 @@ namespace FangsHonor.Sat
         [Tooltip("Cât de tare strălucește în repaus, ziua și noaptea (doar dacă e vizibilă).")]
         public Vector2 repaus = new Vector2(0.3f, 0.2f);
 
-        [Tooltip("Încuiat cât ține un rând din program: locul și textul rândului (Miriam doarme), și ce spune Vale.")]
-        public string blocatLoc, blocatCand, blocatMesaj;
+        [System.Serializable]
+        public class Blocaj
+        {
+            [Tooltip("Locul și textul rândului din program (Miriam doarme) cât ține ușa încuiată, și ce spune Vale.")]
+            public string loc, cand, mesaj;
+        }
+
+        [Tooltip("De ce e încuiat (primul rând din program care ține acum).")]
+        public List<Blocaj> blocaje = new List<Blocaj>();
 
         /// <summary>Why it can't be entered now (Miriam asleep); null = it can.</summary>
         public System.Func<string> blocat;
 
         void Awake()
         {
-            if (blocat == null && !string.IsNullOrEmpty(blocatLoc))
-                blocat = () => ProgramSat.Al != null && ProgramSat.Al.Este(blocatLoc, blocatCand, TimpSat.Ora) ? blocatMesaj : null;
+            if (blocat == null && blocaje.Count > 0)
+                blocat = () =>
+                {
+                    if (ProgramSat.Al == null) return null;
+                    foreach (var b in blocaje)
+                        if (ProgramSat.Al.Este(b.loc, b.cand, TimpSat.Ora)) return b.mesaj;
+                    return null;
+                };
         }
 
         /// <summary>The mouse is over it.</summary>

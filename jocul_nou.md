@@ -132,10 +132,26 @@ Propus de Claude:
     - ușa încuiată;
     - sunetul zonei pentru locurile fără sunet propriu.
   - **Ales de Claude**: camera de sus și pivnița sunt deschise, ca după misiunile lui Agnes din Actul 1.
-  - **De hotărât**: unde stau Bram, Elian și Finn (lipsesc și din tavernă).
+  - Bram, Elian și Finn: puși după programul personajelor dat de autor (Bram ia prânzul în tavernă, 12–14).
   - 1,5 credite (porumbeii).
 - **Editorul satului** (cerut de autor, 18 decembrie 2026): o pagină în care autorul așază personajele și trasează unde umblă găinile și porumbeii (`Tools/img/sat_editor.py`). Autorul a pus deja găinile departe de gard și pe Miriam la oală și la cină.
 - **Sunetele, ca în Actul 1** (descrise de autor): toate fișierele din `sunete.json`, de pe site; unde diferă de folderul Actului 1, cele de pe site.
+- **Programul personajelor** (dat de autor, 18 decembrie 2026): cine e unde, după oră, în fișele de sub mouse și la ușile încuiate (`Surse/Baum/program.txt`). Jocul n-are încă zilele săptămânii, deci merge programul zilelor de lucru.
+  - **De hotărât** (din program): cine păzește poarta acum, cele două zile ale Kaiei, unde doarme Roderick, ce se schimbă în cele două zile de rămas-bun.
+- **Făcute: fierăria, biserica și poarta** (18 decembrie 2026, cerute de autor: „tot satul și toată marginea satului”; autorul nu le-a văzut încă). Detaliile sunt în `Surse/Baum/README.md`.
+  - **Fierăria**:
+    - Bram la nicovală (6–12, 14–18), cu scântei la fiecare lovitură;
+    - magazinul, cu Bram seara;
+    - camera lui, încuiată cât doarme.
+  - **Biserica**:
+    - Fratele Elian pe scări după-amiaza;
+    - înăuntru: slujba de dimineață, Elian pe bancă, Roderick la altar, Elian dormind noaptea.
+  - **Poarta, după eliberare**:
+    - imaginea Actului 1 editată: fără semnele orcilor, cu porțile deschise;
+    - fără orci și fără Groapă;
+    - torțe și pânză în vânt.
+  - **Ales de Claude**: la fierărie se aude ciocanul doar cât lucrează Bram; la poartă nu mai e sunetul serii cu orcii.
+  - 4,5 credite (poarta).
 
 ## Harta: Aldenor > sector > locuri de interes
 

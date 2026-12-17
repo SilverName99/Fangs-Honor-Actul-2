@@ -1,0 +1,10 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+cer|0.00|0.00|1.0000
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+fundal_vz1|0.00|0.00|1.0000
+fundal_vz2|0.00|0.00|1.0000
+bram|1239.71|579.64|2.0000
+bram_dupa_amiaza|1239.71|579.64|2.0000
+contur_fierar_interior|328.26|499.35|2.0000
+fereastra_1|568.00|286.00|2.0000

@@ -1,0 +1,38 @@
+# Fierăria lui Bram (Actul 2), ca în Actul 1 (data/locations.json, zona „fierar”; data/aranjare/fierar.json): casa de
+# piatră cu forja sub șopron. Bram lucrează afară la nicovală 6–12 și 14–18 (programul personajelor dat de autor);
+# cât nu e acolo, se vede nicovala goală (Actul 1: „fierar_zona_cu_nicovala”, care e și imaginea de noapte).
+# Imaginea cu Bram e pusă peste cea cu nicovala cu Tools/img/aliniaza.py (fierar_zona_bram.png).
+fundal=Surse/Baum/fierar/fierar_zona_cu_nicovala.png|Surse/Baum/fierar/fierar_zona_cu_nicovala_noaptea.png
+varianta_fundal=Surse/Baum/fierar/fierar_zona_bram.png|6|12|zi
+varianta_fundal=Surse/Baum/fierar/fierar_zona_bram.png|14|18|zi
+
+loc=fierar_interior|Magazinul|fierar_interior
+contur=fierar_interior|0.1925,0.7622 0.1918,0.4994 0.2974,0.5014 0.2952,0.7806
+# ușa: încuiată cât doarme Bram și cât e la tavernă (ca în Actul 1, fără gândurile care țin de povestea fierului)
+blocat=fierar_interior|fierar_interior|Bram doarme|La fierărie nu mai arde nicio lumină: Bram s-a culcat. Revin după ce se luminează.
+blocat=fierar_interior|fierar_interior|Bram e la tavernă|Ușa fierăriei e închisă. Bram nu e aici acum; poate îl găsesc mai târziu.
+
+# Bram bate fierul la nicovală (Actul 1: fierar_fierar.png)
+personaj=bram|Surse/Baum/fierar/fierar_fierar.png|0.7184|0.8902|0.3535|6|12
+personaj=bram_dupa_amiaza|Surse/Baum/fierar/fierar_fierar.png|0.7184|0.8902|0.3535|14|18
+# cerul, ca mască: păsările zboară doar pe el, prin spatele casei și al brazilor
+cer=330
+
+# ---- Viața (Claude) ----
+# fumul forjei (mai închis, cu scântei), cât lucrează Bram (afară și seara înăuntru); focul din forja de afară, cât e
+# Bram afară; scânteile ciocanului
+fum=1245|40|fierarie|6|22
+foc=1110|655|130|6|18
+scantei=1360|775|6|12
+scantei=1360|775|14|18
+# felinarele de lângă ușă și de sub șopron și fereastra de sus, seara, cât lucrează Bram înăuntru (după ce se culcă,
+# „la fierărie nu mai arde nicio lumină”, ca în Actul 1)
+lumina=318|598|90|18|22|0.7|1|0
+lumina=1330|612|80|18|22|0.6|1|0
+fereastra=612|330|60|60|18|22|0.85
+# frunzele copacului din stânga
+frunze=110|170|220|260|2.5
+pasari=20|180|6|19.5|10
+lilieci=1700|160|18.5|5
+nori=0.22|12
+ceata=0.4|5|10|700|1080

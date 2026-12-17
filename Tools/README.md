@@ -131,6 +131,8 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `moara.py` desparte aripile morii de turn și face crucea întreagă a aripilor, văzută din față, din aripa cea mai curată. Scrie și transformarea planului, ca aripile să se învârtă în perspectiva desenului.
 
+`act1_zona.py <clona Actului 1> <zona> [--peste]` face ciorna unei zone din satul Actului 1: descarcă de pe site imaginile zonei și ale locurilor ei, personajele și piesele de pe hartă (în `Surse/Baum/<zona>/`) și scrie specificațiile vederilor din `locations.json`, `aranjare/` și `npcs.json`, cu sunetul Actului 1 ca notă. Viața se adaugă de mână după ea. Clona Actului 1 e doar citită.
+
 `sat_editor.py <spec vedere> <pagină.html>` face o pagină în care autorul așază personajele unei vederi și trasează conturul găinilor sau al porumbeilor. Ce face salvează ca `<vedere>.aranjare.txt`, pe care `sat_imagini.py` și `SatBuilder.cs` îl citesc peste specificație. Pagina conține imaginile, deci ține-o pe PC (`_teste/`).
 
 `aliniaza.py original.png editata.png iesire.png` pune o imagine editată de un model (care i-a schimbat proporțiile sau a mutat-o puțin) exact peste originalul ei. Folosește colțurile asemănătoare (ORB) și ignoră părțile schimbate (RANSAC).

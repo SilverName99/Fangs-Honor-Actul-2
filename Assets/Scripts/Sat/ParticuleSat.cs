@@ -18,6 +18,9 @@ namespace FangsHonor.Sat
         [Tooltip("Culoarea de bază; frunzele o iau înmulțită cu lumina momentului.")]
         public Color culoare = Color.white;
 
+        [Tooltip("Doar pornește și oprește emisia (scânteile ciocanului vin în rafale, nu pe secundă).")]
+        public bool rafale;
+
         ParticleSystem m_P;
         float m_Cat = -1f;
 
@@ -42,7 +45,8 @@ namespace FangsHonor.Sat
             }
             m_Cat = m_Cat < 0f ? tinta : Mathf.MoveTowards(m_Cat, tinta, Time.deltaTime / 2f);
             var em = m_P.emission;
-            em.rateOverTime = rata * m_Cat;
+            if (rafale) em.enabled = m_Cat > 0.5f;
+            else em.rateOverTime = rata * m_Cat;
             if (fel == Fel.Frunze)
             {
                 var main = m_P.main;

@@ -1,0 +1,20 @@
+# Interiorul bisericii (Actul 1: biserica/interior): altarul, vitraliul, băncile. Dimineața (5–8) Fratele Elian
+# tămâie, apoi stă pe bancă și privește altarul (8–14); Roderick se roagă pentru fratele lui (10–14); noaptea Elian
+# doarme pe o bancă (programul personajelor dat de autor). Miriam și Bram vin aici doar sâmbăta și duminica: jocul
+# n-are încă zilele săptămânii, deci nu apar.
+fundal=Surse/Baum/biserica/biserica_interior.png|Surse/Baum/biserica/biserica_interior_noaptea.png
+varianta_fundal=Surse/Baum/biserica/biserica_interior_dimineata.png|5|8|zi
+
+personaj=elian_dimineata|Surse/Baum/biserica/mag_biserica_interior_dimineata.png|0.4267|0.6777|0.277|5|8
+personaj=elian|Surse/Baum/biserica/mag_biserica_interior.png|0.1315|1.1276|0.7|8|14
+personaj=roderick|Surse/Baum/biserica/soldat_biserica_interior.png|0.4473|0.6906|0.1875|10|14
+personaj=elian_doarme|Surse/Baum/biserica/mag_biserica_interior_doarme.png|0.5071|0.7982|0.1786|23|5
+
+# ---- Viața (Claude) ----
+# lumânările pâlpâie ziua și seara (noaptea, cât doarme Elian, sunt stinse); praful din raza vitraliului
+lumina=980|560|200|5|23|0.3|0|1
+lumina=720|560|70|5|23|0.3|0|1
+lumina=1240|560|70|5|23|0.3|0|1
+lumina=70|610|80|5|23|0.28|0|1
+lumina=1860|610|80|5|23|0.28|0|1
+praf=960|560|260|500|0|6|18|6

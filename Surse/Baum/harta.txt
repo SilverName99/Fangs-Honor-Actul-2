@@ -23,14 +23,14 @@ estompare=0.9|5
 tranzitie=0.08
 
 loc=casa|Casa|casa
-loc=fierar|Fierăria|-
+loc=fierar|Fierăria|fierar
 loc=taverna|Taverna|taverna
 loc=piata|Piața|piata
 loc=campuri|Câmpurile|-
 loc=moara|Moara|-
 loc=padure|Pădurea|-
-loc=poarta|Poarta|-
-loc=biserica|Biserica|-
+loc=poarta|Poarta|poarta
+loc=biserica|Biserica|biserica
 loc=marginea|Marginea satului|-
 
 piesa=casa|casa|0.237|0.7724|0.29|Surse/Baum/harta/piesa_casa.png|Surse/Baum/harta/piesa_casa_noapte.png

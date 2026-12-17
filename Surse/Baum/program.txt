@@ -1,7 +1,9 @@
-# Cine e unde în Baum, după oră: rândurile din fișa de sub mouse. Din programul personajelor Actului 1
-# (data/npcs.json), fără misiuni și fără orci (satul e eliberat). Elian, Bram și Finn lipsesc până se hotărăște unde
-# stau în cele două zile de rămas-bun.
+# Cine e unde în Baum, după oră: rândurile din fișa de sub mouse și ușile încuiate. Din programul personajelor pe care
+# l-a dat autorul (18 decembrie 2026: „Programul personajelor din Baum”, luat din data/npcs.json al Actului 1), fără
+# excepțiile misiunilor. Deocamdată jocul n-are zilele săptămânii: se folosește programul zilelor de lucru (luni–vineri).
 # p=<locul>|<de la>|<până la>|<rândul>
+#
+# pe hartă (zonele)
 p=casa|07:00|11:00|Miriam face micul dejun
 p=casa|11:00|14:00|Miriam coase
 p=casa|18:00|23:00|Miriam pregătește cina
@@ -11,18 +13,60 @@ p=taverna|09:00|12:00|Agnes pregătește taverna
 p=taverna|12:00|16:00|Agnes servește afară
 p=taverna|16:00|02:00|Agnes e la tejghea
 p=taverna|11:00|22:00|Bătrânul Hagen joacă „Masa regelui” afară
+p=taverna|12:00|14:00|Bram ia prânzul
 p=taverna|14:00|24:00|Roderick e în tavernă
 p=taverna|02:00|09:00|Taverna e închisă
+p=fierar|06:00|12:00|Bram lucrează afară
+p=fierar|14:00|18:00|Bram lucrează afară
+p=fierar|18:00|22:00|Bram lucrează înăuntru
+p=fierar|22:00|06:00|Bram doarme
+p=biserica|05:00|08:00|Fratele Elian tămâie
+p=biserica|08:00|14:00|Fratele Elian stă pe bancă, privește altarul
 p=biserica|10:00|14:00|Roderick se roagă pentru fratele lui
+p=biserica|14:00|23:00|Fratele Elian citește pe scări
+p=biserica|23:00|05:00|Fratele Elian doarme pe o bancă
 p=campuri|06:00|13:00|Fermierul Issem lucrează la câmp
+p=campuri|08:00|13:00|Finn muncește cu ziua la fermier
 p=poarta|00:00|24:00|Poarta e liberă
-# în casă, pe ușile camerelor și ale bucătăriei
+p=padure|05:00|10:00|Kaia și Ember sunt în tabără
+p=padure|10:00|14:00|Kaia și Ember sunt la vânătoare
+p=padure|14:00|05:00|Kaia și Ember sunt în tabără
+#
+# pe Marginea satului
+p=casa_finn|06:00|08:00|Finn face focul, are grijă de mama lui
+p=casa_finn|13:00|23:00|Finn e acasă
+p=casa_finn|06:00|23:00|Marta e acasă
+p=casa_finn|10:00|14:00|Lina se joacă în fața casei
+p=casa_finn|23:00|06:00|Familia lui Finn doarme
+p=coliba|05:00|23:00|Bătrâna Morwen e printre ierburi
+p=coliba|14:00|18:00|Lina o ajută la plante
+p=coliba|23:00|05:00|Bătrâna Morwen doarme
+p=contrabandist|18:00|03:00|Poate e Jarek
+#
+# pe uși
 p=bucatarie|07:00|11:00|Miriam face micul dejun
 p=bucatarie|18:00|23:00|Miriam pregătește cina
 p=camera_mama|11:00|14:00|Miriam coase
 p=camera_mama|23:00|07:00|Miriam doarme
-# pe ușa sălii tavernei, din curtea ei
 p=parter|09:00|12:00|Agnes pregătește taverna
 p=parter|16:00|02:00|Agnes e la tejghea
+p=parter|12:00|14:00|Bram ia prânzul
 p=parter|14:00|24:00|Roderick e înăuntru
 p=parter|02:00|09:00|Taverna e închisă
+p=fierar_interior|18:00|22:00|Bram lucrează înăuntru
+p=fierar_interior|22:00|06:00|Bram doarme
+p=fierar_interior|12:00|14:00|Bram e la tavernă
+p=fierar_camera|22:00|06:00|Bram doarme
+p=biserica_interior|05:00|08:00|Fratele Elian tămâie
+p=biserica_interior|08:00|14:00|Fratele Elian stă pe bancă
+p=biserica_interior|10:00|14:00|Roderick se roagă
+p=biserica_interior|23:00|05:00|Fratele Elian doarme pe o bancă
+p=casa_finn_interior|06:00|23:00|Marta e acasă
+p=casa_finn_interior|23:00|06:00|Familia lui Finn doarme
+p=coliba_interior|05:00|23:00|Bătrâna Morwen e printre ierburi
+p=coliba_interior|23:00|05:00|Bătrâna Morwen doarme
+p=contrabandist_interior|18:00|03:00|Poate e Jarek
+p=contrabandist_interior|03:00|18:00|Lacătul e pus
+p=padure_campsite|05:00|10:00|Kaia și Ember, dimineața
+p=padure_campsite|10:00|14:00|Kaia și Ember sunt la vânătoare
+p=padure_campsite|14:00|05:00|Kaia și Ember

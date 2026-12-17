@@ -499,9 +499,7 @@ public static class SatBuilder
         {
             var f = F(line);
             var t = locuri[f[0]];
-            t.blocatLoc = f[1];
-            t.blocatCand = f[2];
-            t.blocatMesaj = f[3];
+            t.blocaje.Add(new TintaSat.Blocaj { loc = f[1], cand = f[2], mesaj = f[3] });
         }
 
         // the pieces: lower on the picture = in front; "deasupra" over all
@@ -642,6 +640,7 @@ public static class SatBuilder
     //   leagana=<cut-out id>|<hinge x>|<hinge y>|<degrees>|<period>  a cut-out swinging on its hinge (the tavern's sign)
     //   vant=<cut-out id>|<how far>|<waves>|<speed>                  how a cut-out moves in the wind (the awnings)
     //   fantana=<x>|<y>|<speed x px/s>                                water running from a spout
+    //   scantei=<x>|<y>|<from>|<to>                                   the hammer's sparks at an anvil, in bursts
     //   gaini=<x>|<y>|<w>|<h>|<how many>[|<gaina or porumbel>|<height px>]   the birds of a yard or a square
     //   drum=<name>|<x,y x,y ...>                                  a path the villagers walk
     //   trecatori=<how many>|<from>|<to>|<the cart's path>         villagers (and the cart) on the paths
@@ -974,6 +973,50 @@ public static class SatBuilder
             fs.noaptea = 0.6f;
             fs.de = 0f;
             fs.pana = 24f;
+            n++;
+        }
+
+        // the hammer's sparks at the anvil, in bursts, while the smith works (scantei=<x>|<y>|<from>|<to>): small glowing
+        // streaks flying up and out from the blow and falling back (their own additive material: Flacara.mat draws nothing
+        // without the flames' texture sheet)
+        foreach (var line in All(spec, "scantei"))
+        {
+            var f = F(line);
+            var ps = Particule(viata, "Scantei ciocan", Px(f[0], f[1]), Particule("Scanteie", $"{Efecte}/stralucire.png", true), 22);
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.25f, 0.6f);
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.09f);
+            main.startColor = new Color(1f, 0.8f, 0.4f, 1f);
+            main.gravityModifier = 0.9f;
+            main.maxParticles = 80;
+            var em = ps.emission;
+            em.rateOverTime = 0f;
+            em.SetBursts(new[] { new ParticleSystem.Burst(0f, 10, 20, 0, 1.15f) });   // a blow every 1.15 s, for ever
+            var sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Box;
+            sh.scale = new Vector3(0.12f, 0.02f, 0f);
+            var vel = ps.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.World;
+            vel.x = new ParticleSystem.MinMaxCurve(-1.8f, 1.8f);
+            vel.y = new ParticleSystem.MinMaxCurve(0.5f, 2.4f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+            var r = ps.GetComponent<ParticleSystemRenderer>();
+            r.renderMode = ParticleSystemRenderMode.Stretch;
+            r.velocityScale = 0.05f;
+            r.lengthScale = 1.5f;
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(new Color(1f, 0.95f, 0.75f), 0f), new GradientColorKey(new Color(1f, 0.45f, 0.1f), 1f) },
+                      new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.8f, 0.6f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var pa = ps.gameObject.AddComponent<ParticuleSat>();
+            pa.fel = ParticuleSat.Fel.IntreOre;
+            pa.rafale = true;
+            pa.de = P(f[2]);
+            pa.pana = P(f[3]);
             n++;
         }
 

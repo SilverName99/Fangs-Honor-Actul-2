@@ -124,7 +124,7 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   - bătrânul Hagen la masa lui, cu tabla (11–22), și Agnes care servește afară (12–16).
 - **Sala**:
   - goală dimineața, cu lume la prânz (12–14), după-amiaza (14–18) și plină seara (18–2). Sunt imaginile Actului 1, puse peste cea goală după oră (`varianta_fundal=`);
-  - Agnes (9–12 și 16–2) și Roderick (14–18, seara 18–24) sunt după programul Actului 1. Bram lipsește până se hotărăște unde stă;
+  - Agnes (9–12 și 16–2) și Roderick (14–18, seara 18–24) sunt după programul Actului 1. Bram ia prânzul aici, 12–14 (pus după programul dat de autor);
   - e luminată de lumânări: noaptea rămâne cum e pictată.
 - **Camera de sus și pivnița**: în Actul 1 se deschideau cu misiunile lui Agnes. Aici sunt deschise, ca după ele (ales de Claude).
   - Camera de sus n-are imagine de noapte, deci se face din zi.
@@ -176,3 +176,41 @@ Primele aranjări ale autorului:
 - Fișierele care stăteau separat în folder (`moara_vant`, `poarta_zi`, `taverna_muzica`, `lupta_val` și celelalte) sunt aceleași ca pe site.
 - Numele vechi, care nu mai apar în `sunete.json`, nu sunt folosite.
 - Volumele fișierelor vin din `volume_sunete.json`: biserica 90%, moara 75%, câmpurile 75%, muzica tavernei 105%.
+
+## Programul personajelor (18 decembrie 2026, dat de autor)
+
+- `program.txt` urmează acum „Programul personajelor din Baum” (luat de autor din `data/npcs.json` al Actului 1): Miriam, Roderick, Bram, Fratele Elian, Agnes, Kaia și Ember, Finn și familia lui, Morwen, Issem, Hagen, Jarek. Excepțiile misiunilor nu sunt puse.
+- Jocul n-are încă zilele săptămânii, deci merge programul zilelor de lucru: Miriam nu se roagă la biserică, iar Bram nu merge la biserică și nu lucrează dimineața devreme ca în weekend.
+- O ușă poate fi încuiată din mai multe motive (`blocat=` de mai multe ori): primul rând din program care ține acum dă gândul lui Vale.
+- Rămân „de hotărât” (din program): cine păzește poarta acum, cele două zile ale Kaiei, unde doarme Roderick, ce se schimbă în cele două zile de rămas-bun.
+
+## Fierăria, biserica și poarta (făcute pe 18 decembrie 2026)
+
+Imaginile și personajele sunt de pe site-ul Actului 1 (`Tools/img/act1_zona.py` le ia și scrie ciornele de specificații), în `fierar/`, `biserica/`, `poarta/`.
+
+- **Fierăria**:
+  - Bram bate fierul la nicovală afară, 6–12 și 14–18. Cât nu e acolo se vede nicovala goală, imaginea Actului 1 care e și cea de noapte;
+  - imaginea cu Bram e pusă exact peste ea cu `aliniaza.py` (`fierar_zona_bram.png`);
+  - viața: fumul forjei cu scântei, focul din forjă, scânteile ciocanului (`scantei=`, în rafale, cât lovește), felinarele și fereastra de sus seara, cât lucrează Bram înăuntru;
+  - după ce se culcă Bram, la fierărie nu mai arde nicio lumină, ca în gândul lui Vale din Actul 1.
+- **Magazinul**: Bram lustruiește o sabie la tejghea 18–22. Forja arde și felinarele pâlpâie toată ziua.
+  - Ușa e încuiată cât doarme Bram (22–6) și cât e la tavernă (12–14), cu gândurile din Actul 1. Gândurile despre fierul luat de colector țin de poveste, deci nu sunt puse.
+- **Camera lui Bram**: lumânarea și felinarele. E încuiată cât doarme el.
+- **Biserica**:
+  - Fratele Elian citește pe scări 14–23;
+  - porumbei pe drumul din fața scărilor ziua, frunzele arțarului și ale copacului din dreapta;
+  - lumânările din ușa deschisă, iar seara felinarele și vitraliul luminat dinăuntru.
+- **Interiorul bisericii**:
+  - dimineața, slujba Actului 1 (5–8), cu Elian care tămâie;
+  - apoi Elian pe bancă (8–14), Roderick la altar (10–14) și Elian dormind pe o bancă noaptea;
+  - lumânările pâlpâie de la 5 la 23 și praful plutește în raza vitraliului.
+- **Poarta, după eliberare**:
+  - imaginea Actului 1 editată cu Seedream 5.5: fără steagurile cu craniu, fără oase și craniul de bou, cu porțile deschise spre drum. Noaptea e făcută din ea și pusă exact peste ea;
+  - prima noapte, editată din cea veche, avea alt cadru;
+  - orcii au plecat, iar Groapa nu mai e;
+  - viața: torțele (flăcări mici peste cele pictate, cu lumina lor), pânza mesei de taxe în vânt, ciori pe cer, lilieci, ceață, nori.
+- **Sunetele, ca în Actul 1**:
+  - fierăria cu ciocanul, iar cât e Bram la tavernă și după ce se culcă, doar satul. Camera lui are sunetul casei;
+  - la biserică afară se aude satul, înăuntru liniștea bisericii, iar noaptea satul, înfundat;
+  - la poartă, ciori și vânt rece. Sunetul serii din Actul 1 (focul orcilor și mormăielile lor) nu mai are loc.
+- **Credite**: 4,5 pentru poartă (ziua, o noapte care nu se potrivea, noaptea bună): 1117,25 → 1112,75.
