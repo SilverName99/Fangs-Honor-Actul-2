@@ -107,6 +107,13 @@ Propus de Claude:
   - ploaie și ceață (tasta V);
   - toată imaginea pe ecran (biserica era tăiată sus pe un ecran lat): pe alte forme de ecran apar benzi întunecate pe margini.
   - Autorului i-au plăcut fumul din hornuri, poarta nouă („mult”) și moara care se învârte („mult”).
+- **Cerut de autor, după ce a încercat casa** (18 decembrie 2026). Făcut în aceeași zi:
+  - fără adâncimea cu mouse-ul în curte;
+  - trecerea între vederi pe loc, fără apropierea și depărtarea camerei;
+  - găinile departe de rufe;
+  - păsările din curte în spatele casei;
+  - Miriam pusă bine în fața oalei.
+  - Autorului îi plac mult găinile.
 
 ## Harta: Aldenor > sector > locuri de interes
 

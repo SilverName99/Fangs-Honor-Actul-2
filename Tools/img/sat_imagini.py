@@ -17,7 +17,9 @@ Surse/Baum/harta.txt), ca în Actul 1:
   sub marginea lui refăcut, ca să se poată mișca puțin față de restul;
 - personajele („personaj=”), puse ca piesele, fără noapte și fără strălucire;
 - noaptea făcută din zi („noapte_din_zi=1”), pentru locurile fără imagine de noapte: ca tenta de noapte a Actului 1
-  (rgba(40,60,135,0.65), înmulțită).
+  (rgba(40,60,135,0.65), înmulțită);
+- cerul („cer=<până la y>”), din imaginea de zi: pixelii albaștri și norii albi de sus, legați de marginea de sus, ca
+  mască: păsările zboară doar pe cer, deci prin spatele casei și al copacilor.
 
 Scrie în dosarul de ieșire imaginile și asezare.txt, câte o linie: <nume>|<stânga>|<sus>|<scara>, cu colțul din
 stânga sus al imaginii în pixeli de ecran la 1080 și câți pixeli de imagine are un pixel de ecran. SatBuilder.cs
@@ -279,6 +281,24 @@ def main():
             scrie('fata' + sufixe[i], fata, 0, 0, 1.0)
             rgb = (np.clip(img[..., :3], 0, 1) * 255).astype(np.uint8)
             img[..., :3] = cv2.inpaint(rgb, banda, 8, cv2.INPAINT_TELEA).astype(np.float32) / 255
+
+    for linie in spec.get('cer', [])[:1]:
+        jos = int(float(linie))
+        im = fundaluri[0]
+        r, g, b = im[..., 0], im[..., 1], im[..., 2]
+        mx, mn = im[..., :3].max(-1), im[..., :3].min(-1)
+        sat = (mx - mn) / np.maximum(mx, 1e-3)
+        m = (((b > r * 1.02) & (b > g * 0.98) & (mx > 0.3)) | ((mx > 0.62) & (sat < 0.22))).astype(np.uint8)
+        m[jos:] = 0
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        n, eti, stat, _ = cv2.connectedComponentsWithStats(m)
+        cer = np.zeros_like(m)
+        for i in range(1, n):
+            if stat[i, cv2.CC_STAT_TOP] == 0 or stat[i, cv2.CC_STAT_AREA] > 4000:
+                cer[eti == i] = 1
+        cer = cv2.morphologyEx(cer, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+        a = cv2.GaussianBlur(cer.astype(np.float32), (0, 0), 1.0)
+        scrie('cer', np.dstack([np.ones(a.shape + (3,), np.float32), a]), 0, 0, 1.0)
 
     for i, img in enumerate(fundaluri):
         img = benzi_pe(img, 0, 1.0, benzi, tranzitie, margine=True)

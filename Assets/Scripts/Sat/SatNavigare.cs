@@ -8,10 +8,9 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// Goes through the village as in Act 1: map → zone → place. Under the mouse, the thing in front glows and its card
-    /// shows; a click on it goes in: the camera comes down towards it while the screen goes dark, and the new view opens
-    /// settling into place. "Înapoi" (or Esc, or the right button) goes back out: the camera rises, and the view you go
-    /// back to opens from close over the place you left. The camera always shows the whole 1920×1080 picture, cut at
-    /// the sides or top on screens of another shape, never beyond it.
+    /// shows; a click on it goes in at once, with the sound of steps or of a door. "Înapoi" (or Esc, or the right
+    /// button) goes back out. The camera always shows the whole 1920×1080 picture, with dark bands beside it on screens
+    /// of another shape.
     /// </summary>
     public class SatNavigare : MonoBehaviour
     {
@@ -24,8 +23,6 @@ namespace FangsHonor.Sat
         [Tooltip("Jumătatea înălțimii scenei de 1920×1080, în unități (100 de pixeli pe unitate).")]
         public float jumatate = 5.4f;
 
-        [Tooltip("Cât ține coborârea spre un loc și cât așezarea în vederea nouă, în secunde.")]
-        public float coborare = 0.55f, asezare = 0.65f;
 
         /// <summary>The view asked at start (tests).</summary>
         public static string Cerut;
@@ -193,51 +190,17 @@ namespace FangsHonor.Sat
             StartCoroutine(Treci(v, usa, v.parinte == Curenta.id));
         }
 
+        // At once, with the sound of the steps or the door (asked by the author, 18 December 2026: the camera going
+        // down and settling in was not liked).
         IEnumerator Treci(VedereSat spre, TintaSat prin, bool intra)
         {
             Trece = true;
             Sub(null);
             var din = Curenta;
             if (ambianta != null) ambianta.Pasi(intra ? spre.interior : din.interior);
-
-            // out: down towards the place clicked, or up from the view, while it goes dark
-            Vector2 c0 = cam.transform.position;
-            float p0 = cam.orthographicSize / Plin;
-            Vector2 c1 = intra && prin != null ? (Vector2)prin.Margini.center : c0;
-            float p1 = intra ? 0.42f : 0.8f;   // going out: a little closer to the middle as it darkens (the camera may not go past the picture)
-            for (float t = 0f; t < 1f;)
-            {
-                t = Mathf.Min(1f, t + Time.deltaTime / coborare);
-                float e = t * t;
-                if (intra) Incadreaza(Vector2.Lerp(c0, c1, e), Mathf.Lerp(p0, p1, e));
-                else Incadreaza(c0, Mathf.Lerp(p0, p1, e));
-                interfata?.Negru(Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 1f, t)));
-                yield return null;
-            }
-
             Arata(spre);
-
-            // in: settling from a little closer (going in), or from over the place you left (going out)
-            Vector2 d0 = Vector2.zero;
-            float q0 = 1.15f;
-            if (!intra)
-            {
-                foreach (var t in spre.GetComponentsInChildren<TintaSat>())
-                    if (t.vedere == din.id)
-                    {
-                        d0 = t.Margini.center;
-                        q0 = 0.45f;
-                    }
-            }
-            for (float t = 0f; t < 1f;)
-            {
-                t = Mathf.Min(1f, t + Time.deltaTime / asezare);
-                float e = 1f - (1f - t) * (1f - t);
-                Incadreaza(Vector2.Lerp(d0, Vector2.zero, e), Mathf.Lerp(q0, 1f, e));
-                interfata?.Negru(1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.7f, t)));
-                yield return null;
-            }
-            interfata?.Negru(0f);
+            Incadreaza(Vector2.zero, 1f);
+            yield return null;
             Trece = false;
         }
     }

@@ -103,3 +103,13 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   curtea), nu în camere și nici sub șopronul bucătăriei. Pe ploaie și ceață nu zboară păsările, nu se văd norii și nici
   razele de soare din camere, licuricii dispar, iar găinile intră. Sunetul ploii așteaptă sunetele noi.
 - **Scena deschisă**: dacă autorul are `Baum.unity` deschisă (și salvată), `SatBuilder` o face din nou în locul ei.
+
+## După ce a încercat casa (18 decembrie 2026)
+
+- Scoasă adâncimea cu mouse-ul din curte (nu i-a plăcut autorului).
+- Trecerea dintr-o vedere în alta e acum pe loc, doar cu sunetul pașilor sau al ușii. Coborârea camerei spre locul ales
+  și așezarea ei au fost scoase.
+- Găinile stau în curtea din fața ușilor, departe de sârma cu rufe.
+- Păsările din curte zboară doar pe cer (`cer=`: masca cerului, din imaginea de zi), deci prin spatele casei și al copacilor.
+- Miriam amestecă în oală stând pe dalele din fața vetrei, cu lingura în oală. Actul 1 o punea lângă masă. Focul și
+  aburul se desenează acum în spatele ei, nu peste rochie.

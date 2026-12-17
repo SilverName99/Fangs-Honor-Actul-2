@@ -9,8 +9,8 @@ namespace FangsHonor.Sat
     /// <summary>
     /// The village's interface, in the fight's style (the same theme): the day/night clock at the top middle, the plaque
     /// with the place's name at the top left and "Înapoi" under it, the buttons for the items, the group's book and the
-    /// menu at the top right, the card under the mouse (the place's name and who is there now) and the black of the
-    /// changes between views. Built in code at start, like the fight's.
+    /// menu at the top right, the card under the mouse (the place's name and who is there now). Built in code at start,
+    /// like the fight's.
     /// </summary>
     public class InterfataSat : MonoBehaviour
     {
@@ -22,7 +22,6 @@ namespace FangsHonor.Sat
 
         RectTransform m_Canvas, m_Fisa, m_Placa, m_Inapoi;
         TextMeshProUGUI m_FisaTitlu, m_FisaText, m_Nume;
-        Image m_Negru;
         CanvasGroup m_FisaGrup;
         float m_Mesaj;   // how long the message card stays
 
@@ -111,11 +110,6 @@ namespace FangsHonor.Sat
             m_FisaText = Ui.Text("Text", m_Fisa, "", 17f, Crem, TextAlignmentOptions.TopLeft, tema.font);
             m_FisaText.richText = true;
             m_FisaText.lineSpacing = -4f;
-
-            // the black of the changes, over everything
-            m_Negru = Ui.Imagine("Negru", m_Canvas, null, new Color(0f, 0f, 0f, 0f));
-            Ui.Umple(m_Negru.rectTransform);
-            m_Negru.raycastTarget = false;
         }
 
         RectTransform Buton(string nume, string text, Sprite icon, Vector2 ancora, Vector2 pivot, Vector2 marime, Vector2 poz, System.Action clic)
@@ -198,12 +192,6 @@ namespace FangsHonor.Sat
         }
 
         public bool AreMesaj => m_Mesaj > 0f;
-
-        /// <summary>How black the screen is (the changes between views).</summary>
-        public void Negru(float a)
-        {
-            if (m_Negru != null) m_Negru.color = new Color(0f, 0f, 0f, a);
-        }
 
         void LateUpdate()
         {

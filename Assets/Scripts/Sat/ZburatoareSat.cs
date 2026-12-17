@@ -23,6 +23,8 @@ namespace FangsHonor.Sat
         public Vector2 pauza = new Vector2(10f, 28f);
         public float marime = 18f;
         public int ordine = 31000;
+        [Tooltip("Se văd doar pe cer (masca cerului din vedere): prin spatele casei și al copacilor.")]
+        public bool doarPeCer;
 
         class Zburator
         {
@@ -95,6 +97,7 @@ namespace FangsHonor.Sat
             var s = go.AddComponent<SpriteRenderer>();
             s.sprite = cadre[0];
             s.sortingOrder = ordine;
+            if (doarPeCer) s.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
             float px = marime * scara;
             go.transform.localScale = Vector3.one * (px / 100f) / Mathf.Max(0.01f, cadre[0].bounds.size.x);
             var z = new Zburator { s = s, poz = poz, vit = vit, faza = Random.value * 4f, viteza = vit.magnitude };

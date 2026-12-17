@@ -515,7 +515,8 @@ public static class SatBuilder
     // In the view spec, in pixels on the 1920×1080 picture:
     //   fum=<x>|<y>|<vatra or fierarie>|<from hour>|<to hour>       smoke from a chimney (the forge's: darker, with sparks)
     //   lumina=<x>|<y>|<size px>|<from>|<to>|<strength>|<only with the hearths 1/0>|<by day 0..1>   a warm light (window, fire)
-    //   pasari=<y top>|<y bottom>|<from>|<to>                      flocks crossing the sky
+    //   pasari=<y top>|<y bottom>|<from>|<to>[|<size px>]          flocks crossing the sky (only over the sky, behind the
+    //                                                               house and the trees, where the view has cer=)
     //   lilieci=<x>|<y>|<from>|<to>                               bats from that point (the forest)
     //   licurici=<x>|<y>|<width>|<height>|<per second>            fireflies over that patch at night
     //   nori=<strength 0..1>|<wind px/s>                           cloud shadows by day
@@ -737,7 +738,7 @@ public static class SatBuilder
             var f = F(line);
             var c = Px(f[0], f[1]);
             float px = P(f[2]);
-            var ps = Particule(viata, "Foc", c, AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 26000);
+            var ps = Particule(viata, "Foc", c, AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 5);   // behind Miriam (10)
             var main = ps.main;
             main.startLifetime = new ParticleSystem.MinMaxCurve(0.35f, 0.7f);
             main.startSpeed = new ParticleSystem.MinMaxCurve(0.25f, 0.55f);
@@ -795,7 +796,7 @@ public static class SatBuilder
         foreach (var line in All(spec, "abur"))
         {
             var f = F(line);
-            var ps = Particule(viata, "Abur", Px(f[0], f[1]), Particule("Fum", $"{Efecte}/fum.png", false), 26500);
+            var ps = Particule(viata, "Abur", Px(f[0], f[1]), Particule("Fum", $"{Efecte}/fum.png", false), 6);
             var main = ps.main;
             main.startLifetime = new ParticleSystem.MinMaxCurve(2.2f, 3.4f);
             main.startSpeed = new ParticleSystem.MinMaxCurve(0.12f, 0.22f);
@@ -945,7 +946,19 @@ public static class SatBuilder
             z.zona = new Vector2(P(f[0]), P(f[1]));
             z.de = P(f[2]);
             z.pana = P(f[3]);
-            z.marime = 16f;
+            z.marime = f.Length > 4 ? P(f[4]) : 16f;
+            if (az.ContainsKey("cer"))
+            {
+                // the sky as a mask: the birds show only over it
+                var cer = new GameObject("Cerul (masca)");
+                cer.transform.SetParent(viata, false);
+                var a = az["cer"];
+                cer.transform.position = new Vector3(a.stanga / 100f - LatimeJumatate, Jumatate - a.sus / 100f, 0f);
+                var sm = cer.AddComponent<SpriteMask>();
+                sm.sprite = Import($"{dosar}/cer.png", a.scara, false);
+                sm.alphaCutoff = 0.5f;
+                z.doarPeCer = true;
+            }
             n++;
         }
         foreach (var line in All(spec, "lilieci"))
