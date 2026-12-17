@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8723249635677778609}
   - component: {fileID: 896302446942631952}
   - component: {fileID: 6318013019956703407}
+  - component: {fileID: 6263307731907622739}
   m_Layer: 0
   m_Name: Vale
   m_TagString: Untagged
@@ -91,6 +92,29 @@ MonoBehaviour:
     desen: {fileID: 4742741617399528705}
   - stare: Stat
     desen: {fileID: 7334704674102114901}
+--- !u!114 &6263307731907622739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 844308903157643889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01662fe143003894cb5540a711429c9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lumina.TortaInMana
+  prinderi:
+  - desen: Mers
+    os: mana_fata
+    apucare: {x: 0.349793, y: -0.00000036321575}
+    pumn: {fileID: 21300000, guid: 72b4f1211c00cf44eb795d2a01412d87, type: 3}
+    unghi: -40
+  - desen: Odihna
+    os: brat_fata_mana
+    apucare: {x: 0.30472183, y: -0.00000010046644}
+    pumn: {fileID: 21300000, guid: 332b83fe47bf1f743b182a41219ff87b, type: 3}
+    unghi: -40
 --- !u!1001 &5059325242796793020
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -230,3 +230,18 @@ python Tools/img/curata_desen.py Surse/Vale/vale_sabie_scut_idle_mare.png Assets
 ## Căzut, făcut de autor (14 decembrie 2026)
 
 Imaginea autorului (ChatGPT; originalul `Actul 2/Personaje/Vale/Sabie fier si scut lemn/Cazut.png`, aici `vale_cazut.png`): Vale culcat, cu scutul și sabia lângă el. În joc: `python Tools/img/curata_desen.py Surse/Vale/vale_cazut.png Assets/Art/Lovituri/Vale_Cazut.png --margin 4 --denoise 5`. Mărimea, ca la Elian: lungimea imaginii cam cât el în picioare, deci 0,36 (`Surse/lovituri.txt`). În locul celei provizorii (desenul de pe câmp, culcat pe spate). Pe câmp respiră ușor din cod (`SemnePeCamp`).
+
+## Torța în pumn, pe drum, noaptea
+
+Cerut de autor (17 decembrie 2026): torța părea că plutește lângă palma deschisă. Acum Vale o ține în pumn, în ambele desene de drum: mersul (`vale_mers_pumn_gri.png`, varianta 1) și statul pe loc (`vale_odihna_pumn_gri.png`, varianta 1).
+
+- Pumnii sunt făcuți cu Nano Banana 3 (2K, cu mască doar pe mână; câte 2 variante, 0,75 credite imaginea), din brațul din desen (bucata din `rig_cut`, pe gri), cu mânerul torței pus prin mână cum îl pune jocul: la 55% din osul mâinii, aplecat 40° în față (la 18°, cât era, mânerul trecea peste antebraț). Răspunsurile, pe gri, sunt `vale_*_pumn_gri.png`; pumnii tăiați stau în `Assets/Art/Personaje/Vale/Vale_*_Pumn.png`, cu locul lor în `vale_*_pumn.json`.
+- `vale_torta.txt` pune pe prefab mâna și pumnul fiecărui desen (`TortaInMana`). Cât arde torța, mâna deschisă se ascunde, pumnul se desenează peste băț, iar torța se întoarce cu mâna; ziua, mâna rămâne deschisă.
+
+```bash
+python Tools/img/pumn_torta.py pregateste Surse/Vale/vale_mers.rig.json _teste/vale_mers/bucati <osul mâinii> _teste/pumn/vale_mers --grip 0.55 --angle -40 --length <2,4 unități în px>
+python Tools/img/pumn_torta.py extrage _teste/pumn/vale_mers Surse/Vale/vale_mers_pumn_gri.png _teste/pumn/vale_mers_pumn.png --wrist <raza încheieturii>
+unity command script run --project-path . --file Tools/unity/PumnBuilder.cs --entry PumnBuilder.Build --args '["Surse/Vale/vale_torta.txt"]'
+```
+
+(la fel pentru `odihna`; osul, lungimea și raza sunt în `vale_torta.txt` și în `Tools/README.md`). După `RigBuilder.Combined` pe prefab, se rulează din nou `PumnBuilder`.

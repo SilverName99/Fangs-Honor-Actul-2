@@ -119,3 +119,18 @@ $U --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Sur
 - Fișa: `Surse/luptatori.txt` (cifre propuse de Claude și o singură abilitate, Cuțitul; **de hotărât** de autor).
 - Imaginile de lovitură: pozele de atac și lovit din Actul 1 (`finn_atac_act1.png`, `finn_lovit_act1.png`), puse pe aceeași pânză cu `Tools/img/lovituri_act1.py` (vezi `Surse/lovituri.txt`). Se generează din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului.
 - Fața și portretul: din `Hot normal.png` (`Tools/img/pregateste_interfata.py`).
+
+## Torța în pumn, pe drum, noaptea
+
+Cerut de autor (17 decembrie 2026): torța părea că plutește lângă palma deschisă. Acum Finn o ține în pumn, în ambele desene de drum: mersul (`finn_mers_pumn_gri.png`, varianta 2) și statul pe loc (`finn_odihna_pumn_gri.png`, varianta 2).
+
+- Pumnii sunt făcuți cu Nano Banana 3 (2K, cu mască doar pe mână; câte 2 variante, 0,75 credite imaginea), din brațul din desen (bucata din `rig_cut`, pe gri), cu mânerul torței pus prin mână cum îl pune jocul: la 55% din osul mâinii, aplecat 40° în față (la 18°, cât era, mânerul trecea peste antebraț). Răspunsurile, pe gri, sunt `finn_*_pumn_gri.png`; pumnii tăiați stau în `Assets/Art/Personaje/Finn/Finn_*_Pumn.png`, cu locul lor în `finn_*_pumn.json`.
+- `finn_torta.txt` pune pe prefab mâna și pumnul fiecărui desen (`TortaInMana`). Cât arde torța, mâna deschisă se ascunde, pumnul se desenează peste băț, iar torța se întoarce cu mâna; ziua, mâna rămâne deschisă.
+
+```bash
+python Tools/img/pumn_torta.py pregateste Surse/Finn/finn_mers.rig.json _teste/finn_mers/bucati <osul mâinii> _teste/pumn/finn_mers --grip 0.55 --angle -40 --length <2,4 unități în px>
+python Tools/img/pumn_torta.py extrage _teste/pumn/finn_mers Surse/Finn/finn_mers_pumn_gri.png _teste/pumn/finn_mers_pumn.png --wrist <raza încheieturii>
+unity command script run --project-path . --file Tools/unity/PumnBuilder.cs --entry PumnBuilder.Build --args '["Surse/Finn/finn_torta.txt"]'
+```
+
+(la fel pentru `odihna`; osul, lungimea și raza sunt în `finn_torta.txt` și în `Tools/README.md`). După `RigBuilder.Combined` pe prefab, se rulează din nou `PumnBuilder`.

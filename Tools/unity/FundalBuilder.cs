@@ -25,6 +25,8 @@
 //         with rain falling over everything and, when it pours, splashes on the road (y -2.4 .. 1.8)
 //   torches=<1-based group members>          e.g. 1,4: they carry a torch (Assets/Art/Efecte/Torta.prefab, made if missing)
 //   torch_hand=<drawing>|<hand bone>|<x,y>   the hand that holds it in each drawing, and where along the bone
+//                                            (a character with its own hands and fists, FangsHonor.Lumina.TortaInMana from
+//                                            Tools/unity/PumnBuilder.cs, holds it in those instead)
 //   ground_torch=<x>,<y>                     a torch stuck in the ground there, drawn behind the characters
 //   battle=<ally prefab>|<enemy prefab>|<ally front x>|<ally spacing>|<enemy front x>|<enemy spacing>|<low line y>|<high line y>|<allies>|<enemies>[|<ally strike images>|<enemy strike images>]
 //         a test fight (AsezareLupta): allies on the left, enemies on the right, each side on 2 lines with 3 places
@@ -524,6 +526,21 @@ public static class FundalBuilder
                 var t = ((GameObject)PrefabUtility.InstantiatePrefab(torch)).GetComponent<FangsHonor.Lumina.Torta>();
                 t.transform.SetParent(who, false);
                 t.desene = who.GetComponent<FangsHonor.Personaje.Desene>();
+                // the character's own hands and fists (Tools/unity/PumnBuilder.cs), else the hands this scene names
+                var own = who.GetComponent<FangsHonor.Lumina.TortaInMana>();
+                if (own != null && own.prinderi.Count > 0)
+                {
+                    foreach (var pr in own.prinderi)
+                    {
+                        var drawing = who.Find(pr.desen) ?? throw new Exception($"no drawing {pr.desen} in {who.name}");
+                        var bone = drawing.GetComponentsInChildren<Transform>(true).FirstOrDefault(b => b.name == pr.os)
+                                   ?? throw new Exception($"no bone {pr.os} in {pr.desen}");
+                        t.maini.Add(new FangsHonor.Lumina.Torta.Mana { desen = drawing.gameObject, os = bone, apucare = pr.apucare, pumn = pr.pumn, unghi = pr.unghi });
+                    }
+                    mz.torte.Add(t);
+                    log.Append($"torch in {who.name}'s fist; ");
+                    continue;
+                }
                 foreach (var h in hands)
                 {
                     var drawing = who.Find(h[0]) ?? throw new Exception($"no drawing {h[0]} in {who.name}");

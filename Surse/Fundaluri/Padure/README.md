@@ -52,7 +52,7 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 
 **Momentul zilei** (`padure_momente.txt`; în Play, tastele 1–4: dimineață, amiază, seară, noapte, cu o trecere de 2 s):
 - doar din lumina generală 2D (culoare și tărie) și din culoarea fiecărui strat, fără imagini noi. Amiaza e cum sunt pictate straturile;
-- noaptea, o torță, în mâna lui Vale, primul (cu șase Vale erau două, în mâna primului și a celui de-al patrulea; Elian își ține mâinile în mâneci), și stele mici din particule. Lumina torțelor cade pe drum, pe personaje și pe prim-plan, dar nu pe cer, departe și mijloc, care stau pe stratul de desenare „Fundal”;
+- noaptea, două torțe, în pumnul lui Vale (primul) și al lui Finn (al treilea), strâns pe mâner (cu șase Vale erau tot două, în mâna primului și a celui de-al patrulea; Elian își ține mâinile în mâneci), și stele mici din particule. Lumina torțelor cade pe drum, pe personaje și pe prim-plan, dar nu pe cer, departe și mijloc, care stau pe stratul de desenare „Fundal”;
 - S arată sau ascunde stelele, ca să se vadă noaptea și fără ele.
 
 ## Vremea

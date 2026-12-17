@@ -1,0 +1,7 @@
+# Mâna în care Finn ține torța noaptea (cea apropiată, liberă), în fiecare desen de drum, cu pumnul strâns pe mâner
+# (cerut de autor, 17 decembrie 2026). Pumnii: Nano Banana 3, din mâna din desen, cu mânerul pus prin ea
+# (Tools/img/pumn_torta.py; vezi Surse/Finn/README.md).
+# Construit cu: unity command script run --file Tools/unity/PumnBuilder.cs --entry PumnBuilder.Build --args '["Surse/Finn/finn_torta.txt"]'
+prefab=Assets/Art/Personaje/Finn/Finn_Drum.prefab
+hand=Mers|mana_fata|Surse/Finn/finn_mers_pumn.json|Assets/Art/Personaje/Finn/Finn_Mers_Pumn.png
+hand=Odihna|mana_aproape|Surse/Finn/finn_odihna_pumn.json|Assets/Art/Personaje/Finn/Finn_Odihna_Pumn.png

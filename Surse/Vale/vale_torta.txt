@@ -1,0 +1,7 @@
+# Mâna în care Vale ține torța noaptea, în fiecare desen de drum, cu pumnul strâns pe mâner (cerut de autor,
+# 17 decembrie 2026: torța părea că plutește lângă palmă). Pumnii: Nano Banana 3, din mâna din desen, cu mânerul pus
+# prin ea (Tools/img/pumn_torta.py; vezi Surse/Vale/README.md).
+# Construit cu: unity command script run --file Tools/unity/PumnBuilder.cs --entry PumnBuilder.Build --args '["Surse/Vale/vale_torta.txt"]'
+prefab=Assets/Art/Personaje/Vale/Vale.prefab
+hand=Mers|mana_fata|Surse/Vale/vale_mers_pumn.json|Assets/Art/Personaje/Vale/Vale_Mers_Pumn.png
+hand=Odihna|brat_fata_mana|Surse/Vale/vale_odihna_pumn.json|Assets/Art/Personaje/Vale/Vale_Odihna_Pumn.png

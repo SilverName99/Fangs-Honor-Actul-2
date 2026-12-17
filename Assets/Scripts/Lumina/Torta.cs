@@ -10,7 +10,9 @@ namespace FangsHonor.Lumina
     /// light. The stick's sprite has its pivot where the torch is held, <see cref="sub"/> of the way up. Either held in a
     /// character's hand (one hand bone per drawing; with Desene it goes from one hand to the other during a fade) or,
     /// with no hands, standing where it is placed (stuck in the ground). <see cref="aprinsa"/> lights it: 0 hides it
-    /// (daytime), 1 burns fully (night); MomentulZilei sets it.
+    /// (daytime), 1 burns fully (night); MomentulZilei sets it. A hand may have a fist (<see cref="Mana.pumn"/>, a picture of
+    /// the hand closed on the handle, its pivot on the wrist): while the torch burns, the open hand of the drawing is hidden
+    /// (its bone shrunk to nothing), the fist is drawn over the stick, and the torch turns with the hand.
     /// </summary>
     public class Torta : MonoBehaviour
     {
@@ -25,6 +27,14 @@ namespace FangsHonor.Lumina
 
             [Tooltip("Unde e apucată torța, în coordonatele osului (x de-a lungul lui).")]
             public Vector2 apucare = new Vector2(0.1f, 0f);
+
+            [Tooltip("Pumnul strâns pe mâner (cu pivotul pe încheietură, cât desenul). Gol: mâna din desen, deschisă.")]
+            public Sprite pumn;
+
+            [Tooltip("Cu pumn: unghiul torței când mâna stă ca în desen; apoi se întoarce cu mâna, întocmai.")]
+            public float unghi = -40f;
+
+            [System.NonSerialized] public SpriteRenderer pumnDesenat;
         }
 
         [Tooltip("Mâinile care o țin, câte una pentru fiecare desen. Goală: torța stă unde e pusă (înfiptă în pământ).")]
@@ -78,8 +88,19 @@ namespace FangsHonor.Lumina
         {
             m_Seed = Random.value * 100f;
             foreach (var m in maini)
+            {
                 if (m.os != null)
                     m_Repaus[m.os] = m.os.eulerAngles.z;
+                if (m.pumn != null && m.os != null)
+                {
+                    var go = new GameObject("Pumn_" + (m.desen != null ? m.desen.name : m.os.name));
+                    go.transform.SetParent(transform, false);
+                    m.pumnDesenat = go.AddComponent<SpriteRenderer>();
+                    m.pumnDesenat.sprite = m.pumn;
+                    m.pumnDesenat.sortingOrder = (bat != null ? bat.sortingOrder : 100) + 10;   // over the stick
+                    m.pumnDesenat.enabled = false;
+                }
+            }
             if (bat != null)
             {
                 if (bat.sprite == null)
@@ -124,12 +145,51 @@ namespace FangsHonor.Lumina
         {
             Tine();
             Arde();
+            Pumni();
+        }
+
+        Mana m_Jos, m_Sus;
+        float m_Trecere;
+
+        void OnDisable()
+        {
+            foreach (var m in maini)   // the open hands back as drawn
+                if (m.pumnDesenat != null && m.os != null)
+                    m.os.localScale = Vector3.one;
+        }
+
+        // While it burns, the hands that have a fist hide their open hand (the bone shrunk: what is skinned to it
+        // goes to the wrist) and show the fist, on the wrist, turned as the hand; during a fade, both, crossfading.
+        void Pumni()
+        {
+            bool arde = !m_FaraMana && aprinsa > 0.001f;
+            foreach (var m in maini)
+            {
+                if (m.pumnDesenat == null || m.os == null)
+                    continue;
+                float vede = !arde ? 0f : m == m_Jos ? (m_Sus != null ? 1f - m_Trecere : 1f) : m == m_Sus ? m_Trecere : 0f;
+                bool arata = vede > 0.001f;
+                m.os.localScale = arata ? Vector3.one * 0.001f : Vector3.one;
+                m.pumnDesenat.enabled = arata;
+                if (!arata)
+                    continue;
+                var t = m.pumnDesenat.transform;
+                t.position = new Vector3(m.os.position.x, m.os.position.y, transform.position.z);
+                t.rotation = Quaternion.Euler(0f, 0f, Intoarcere(m));
+                float s = (m.desen != null ? m.desen.transform.lossyScale.x : 1f) / Mathf.Max(1e-4f, transform.lossyScale.x);
+                t.localScale = new Vector3(s, s, 1f);
+                var c = m.pumnDesenat.color;
+                c.a = vede * Mathf.Clamp01(aprinsa * 3f);
+                m.pumnDesenat.color = c;
+            }
         }
 
         // Follows the hand of the drawing shown; during a fade, from the old hand to the new one.
         void Tine()
         {
             m_FaraMana = false;
+            m_Jos = m_Sus = null;
+            m_Trecere = 0f;
             if (maini.Count == 0)
                 return;
             Mana jos = null, sus = null;
@@ -147,20 +207,29 @@ namespace FangsHonor.Lumina
                 m_FaraMana = true;
                 return;
             }
+            m_Jos = jos;
+            m_Sus = sus;
+            m_Trecere = t;
             Vector3 p = Apucare(jos);
-            float a = Intoarcere(jos);
+            float a = Unghi(jos);
             if (sus != null)
             {
                 p = Vector3.Lerp(p, Apucare(sus), t);
-                a = Mathf.LerpAngle(a, Intoarcere(sus), t);
+                a = Mathf.LerpAngle(a, Unghi(sus), t);
             }
             transform.position = new Vector3(p.x, p.y, transform.position.z);
-            transform.rotation = Quaternion.Euler(0f, 0f, aplecare + urmeazaMana * a);
+            transform.rotation = Quaternion.Euler(0f, 0f, a);
         }
 
         Mana Gaseste(GameObject desen) => maini.Find(m => m.desen == desen && m.os != null);
 
-        static Vector3 Apucare(Mana m) => m.os.TransformPoint(m.apucare);
+        // where it is held, as if the bone were not shrunk (a hand with a fist is, while the torch burns)
+        static Vector3 Apucare(Mana m) => m.os.parent != null
+            ? m.os.parent.TransformPoint(m.os.localPosition + m.os.localRotation * (Vector3)m.apucare)
+            : m.os.position + m.os.rotation * (Vector3)m.apucare;
+
+        // the torch's angle: in a fist, as the hand turns; in an open hand, leaning, following the hand a little
+        float Unghi(Mana m) => m.pumn != null ? m.unghi + Intoarcere(m) : aplecare + urmeazaMana * Intoarcere(m);
 
         float Intoarcere(Mana m) => m_Repaus.TryGetValue(m.os, out var r) ? Mathf.DeltaAngle(r, m.os.eulerAngles.z) : 0f;
 
