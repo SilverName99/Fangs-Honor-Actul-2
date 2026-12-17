@@ -1,0 +1,35 @@
+# Zona casei lui Vale (Actul 2), ca în Actul 1 (data/locations.json, zona „casa”; data/aranjare/casa.json): casa cu
+# acoperișul reparat, cu ușile spre camere și bucătăria de sub șopron. Citită de Tools/img/sat_imagini.py și
+# Tools/unity/SatBuilder.cs (formatul: începutul lui harta.txt și „Viata” din SatBuilder.cs).
+fundal=Surse/Baum/casa/casa_zona.png|Surse/Baum/casa/casa_zona_noapte.png
+
+loc=bucatarie|Bucătăria|bucatarie
+loc=camera_mama|Camera mamei|camera_mama
+loc=camera_vale|Camera lui Vale|camera_vale
+# contururile ușilor și al bucătăriei, din data/aranjare/casa.json (0..1 pe ecran)
+contur=bucatarie|0.2101,0.3194 0.0693,0.3921 0.0699,0.4018 0.0776,0.3971 0.0771,0.4093 0.0836,0.4082 0.0848,0.4966 0.1134,0.5405 0.1193,0.5402 0.2041,0.5253 0.2042,0.3864
+contur=camera_mama|0.3297,0.4360 0.3297,0.4511 0.3357,0.4529 0.3362,0.5758 0.3796,0.5758 0.3821,0.4502 0.3878,0.4493 0.3881,0.4329
+contur=camera_vale|0.4440,0.4294 0.4447,0.4467 0.4510,0.4462 0.4510,0.5740 0.5054,0.5727 0.5044,0.4431 0.5121,0.4431 0.5121,0.4232
+# noaptea, cât doarme Miriam, camera ei e încuiată (ca în Actul 1)
+blocat=camera_mama|camera_mama|Miriam doarme|Nu o deranjez pe mama mea la ora asta. Trebuie să se odihnească.
+
+# rufele de pe sârmă se mișcă în vânt (fiecare cearșaf, conturat)
+decupaj=rufe|1338,555 1402,561 1397,633 1336,623;1405,561 1453,562 1453,638 1407,637;1458,562 1503,560 1502,638 1463,642;1525,558 1571,551 1572,630 1528,637;1573,549 1615,537 1618,613 1582,620
+# adâncime cu mouse-ul: gardul și drumul (sub linia asta) se mișcă mai mult decât casa
+paralaxa=0,540 60,548 200,600 420,640 590,668 850,670 1160,682 1240,692 1430,680 1750,650 1920,665
+
+# ---- Viața (Claude) ----
+fum=460|140|vatra|5.5|23.5
+fereastra=470|508|40|64|18|23|0.85
+fereastra=1158|518|64|66|18|23|0.85
+# frunze din copacii galbeni (stânga, dreapta și cel din spatele șopronului)
+frunze=100|150|260|260|3
+frunze=1840|260|200|260|2.5
+frunze=1540|210|140|120|1
+pasari=20|170|6|19.5
+lilieci=1650|170|18.5|5
+licurici=900|690|1500|120|4
+licurici=700|930|1300|140|3
+ceata=0.7|5|10.5|860|1080
+nori=0.12|12
+gaini=900|668|900|70|5

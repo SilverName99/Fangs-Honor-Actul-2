@@ -1,0 +1,12 @@
+# Bucătăria lui Miriam, sub șopron (Actul 1: data/aranjare/casa.bucatarie.json): Miriam face micul dejun dimineața și
+# pregătește cina seara (data/npcs.json); vatra arde cât gătește, cu aburi din oală.
+fundal=Surse/Baum/casa/bucatarie.png|Surse/Baum/casa/bucatarie_noapte.png
+# personaj=<id>|<imagine>|<x>|<y>|<scara>|<de la ora>|<până la ora>   (x, y: mijlocul de jos, ca piesele)
+personaj=miriam_gateste|Surse/Baum/miriam/miriam_gateste.png|0.3971|0.7635|0.4093|7|11
+personaj=miriam_cina|Surse/Baum/miriam/miriam_cina.png|0.6273|0.7286|0.4298|18|23
+# ---- Viața (Claude) ----
+foc=1312|612|120|5.5|23
+abur=1300|468|7|11
+abur=1300|468|18|23
+frunze=80|160|180|220|1.5
+licurici=180|700|320|240|2

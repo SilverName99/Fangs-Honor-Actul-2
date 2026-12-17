@@ -1,0 +1,8 @@
+# Camera lui Vale (Actul 1: casa.camera_vale). Ziua intră soarele pe geam; seara și noaptea arde felinarul de pe raft.
+fundal=Surse/Baum/casa/camera_vale.png|Surse/Baum/casa/camera_vale_noapte.png
+# ---- Viața (Claude) ----
+# praf=<x>|<y>|<lățime>|<înălțime>|<unghi>|<de la ora>|<până la ora>|<câte pe secundă>: firele de praf din raza soarelui
+praf=1120|640|560|380|-32|8|17|7
+# felinarul (lumina=...|<culoare>) și luna care intră pe geam noaptea
+lumina=621|158|105|18|1|0.75|0|0|#ffa04a
+lumina=1388|290|300|21|5|0.35|0|0|#7a9cff

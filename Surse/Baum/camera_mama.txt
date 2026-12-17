@@ -1,0 +1,7 @@
+# Camera lui Miriam (Actul 1: casa.camera_mama). La amiază coase aici; noaptea doarme și camera e încuiată (zona casei).
+# Actul 1 n-are imagine de noapte pentru ea: se face din zi, cu tenta lui de noapte.
+fundal=Surse/Baum/casa/camera_mama.png
+noapte_din_zi=1
+personaj=miriam_coase|Surse/Baum/miriam/miriam_coase.png|0.3719|0.7335|0.3898|11|14
+# ---- Viața (Claude) ----
+praf=520|560|520|420|34|8|17|6

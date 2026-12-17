@@ -16,3 +16,8 @@ p=taverna|02:00|09:00|Taverna e închisă
 p=biserica|10:00|14:00|Roderick se roagă pentru fratele lui
 p=campuri|06:00|13:00|Fermierul Issem lucrează la câmp
 p=poarta|00:00|24:00|Poarta e liberă
+# în casă, pe ușile camerelor și ale bucătăriei
+p=bucatarie|07:00|11:00|Miriam face micul dejun
+p=bucatarie|18:00|23:00|Miriam pregătește cina
+p=camera_mama|11:00|14:00|Miriam coase
+p=camera_mama|23:00|07:00|Miriam doarme

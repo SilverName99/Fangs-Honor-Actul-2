@@ -81,6 +81,24 @@ Propus de Claude:
     - unde stau Elian, Bram și Finn în cele două zile de rămas-bun (lipsesc din fișe);
     - cocoșul dimineața și clopotul la amiază așteaptă sunetele lor.
   - 7,5 credite: poarta 4,5, sătenii 1,5, căruța 1,5.
+- **Făcută: casa lui Vale** (17 decembrie 2026; autorul n-a văzut-o încă): curtea, bucătăria, camera lui Vale și camera mamei, în aceeași scenă (`Surse/Baum/README.md`).
+  - **Ca în Actul 1**: ușile și bucătăria se văd după contururile lor. Camera mamei e încuiată cât doarme Miriam.
+  - **Miriam, după programul Actului 1**, cu desenele lui (nu pe oase, decis de autor):
+    - micul dejun și cina în bucătărie;
+    - coase la amiază în camera ei;
+    - respiră încet.
+  - **Viața** (Claude):
+    - în curte:
+      - rufele se mișcă în vânt;
+      - găini prin curte, generate;
+      - frunze din copaci;
+      - fum, ferestre aprinse, păsări, lilieci, licurici, ceață;
+      - adâncime cu mouse-ul (gardul se mișcă mai mult decât casa);
+    - în bucătărie: focul din vatră și abur din oală;
+    - în camere:
+      - praful în raza de soare;
+      - felinarul și luna, în camera lui Vale.
+  - 1,5 credite (găinile).
 
 ## Harta: Aldenor > sector > locuri de interes
 

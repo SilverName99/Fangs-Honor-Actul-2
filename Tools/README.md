@@ -115,12 +115,19 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 - piesele de noapte puse exact peste cele de zi;
 - geamurile luminate, cu forma lor, din harta de noapte.
 
+Mai poate face:
+- o bucată decupată după contururi, cu fundalul de sub ea refăcut (rufele care se mișcă în vânt);
+- stratul din față, de sub o linie (paralaxa);
+- personajele;
+- noaptea din zi, pentru locurile fără imagine de noapte.
+
 Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `sat_efecte.py` face imaginile mici ale satului:
 - fumul, lumina caldă, umbra de sub un om, umbra norului;
 - o pasăre în zbor (3 poziții), un liliac (2);
-- sătenii și căruța, tăiați din foile generate.
+- sătenii, căruța și găinile, tăiați din foile generate;
+- frunza.
 
 `moara.py` desparte aripile morii de turn și face crucea întreagă a aripilor, văzută din față, din aripa cea mai curată. Scrie și transformarea planului, ca aripile să se învârtă în perspectiva desenului.
 

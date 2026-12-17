@@ -1,0 +1,12 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+rufe|1326.00|527.00|1.0000
+rufe_noapte|1326.00|527.00|1.0000
+fata|0.00|0.00|1.0000
+fata_noapte|0.00|0.00|1.0000
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+contur_bucatarie|93.06|304.95|2.0000
+contur_camera_mama|593.02|427.53|2.0000
+contur_camera_vale|812.48|417.06|2.0000
+fereastra_1|436.00|462.00|2.0000
+fereastra_2|1112.00|471.00|2.0000

@@ -114,6 +114,20 @@ public static class SatBuilder
         return sr;
     }
 
+    const string VantPath = "Assets/Art/Baum/Efecte/Vant.mat";
+
+    static Material VantMat()
+    {
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(VantPath);
+        if (mat != null) return mat;
+        var sh = Shader.Find("FangsHonor/Vant") ?? throw new Exception("no shader FangsHonor/Vant (Assets/Shaders/Vant.shader)");
+        mat = new Material(sh) { name = "Vant" };
+        mat.SetVector("_Unde", new Vector4(0.012f, 3f, 1.3f, 0.25f));
+        Directory.CreateDirectory(Path.GetDirectoryName(VantPath));
+        AssetDatabase.CreateAsset(mat, VantPath);
+        return mat;
+    }
+
     static Material Neluminat => AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
 
     public static string Build(string specPath)
@@ -239,6 +253,8 @@ public static class SatBuilder
         var spec = Read(specPath);
         var az = CitesteAsezare(dosar);
         var root = new GameObject("Vedere " + id);
+        var spate = new GameObject("Spate").transform;   // all but the front layer (it moves less with the mouse)
+        spate.SetParent(root.transform, false);
         var v = root.AddComponent<VedereSat>();
         v.id = id;
         v.nume = nume;
@@ -247,7 +263,7 @@ public static class SatBuilder
 
         // the background, day under night
         var fundal = new GameObject("Fundal");
-        fundal.transform.SetParent(root.transform, false);
+        fundal.transform.SetParent(spate, false);
         var zn = fundal.AddComponent<ZiNoapte>();
         zn.zi = Pune(dosar, az, "fundal", fundal.transform, 0, false);
         if (az.ContainsKey("fundal_noapte")) zn.noapte = Pune(dosar, az, "fundal_noapte", fundal.transform, 1, false);
@@ -258,7 +274,7 @@ public static class SatBuilder
         {
             var f = F(line);
             var go = new GameObject("Loc " + f[0]);
-            go.transform.SetParent(root.transform, false);
+            go.transform.SetParent(spate, false);
             var t = go.AddComponent<TintaSat>();
             t.nume = f[1];
             t.loc = f[0];
@@ -315,7 +331,52 @@ public static class SatBuilder
             t.vizibila = true;
             t.aprinsa = 0.6f;
         }
-        Viata(spec, root.transform, log, dosar, az);
+        Viata(spec, spate, log, dosar, az);
+
+        // the front layer (the fence, the road), a little depth with the mouse
+        if (spec.ContainsKey("paralaxa"))
+        {
+            var fata = new GameObject("Fata").transform;
+            fata.SetParent(root.transform, false);
+            var zf = fata.gameObject.AddComponent<ZiNoapte>();
+            zf.zi = Pune(dosar, az, "fata", fata, 20000, false);
+            if (az.ContainsKey("fata_noapte")) zf.noapte = Pune(dosar, az, "fata_noapte", fata, 20001, false);
+            var px = root.AddComponent<ParalaxaSat>();
+            px.spate = spate;
+            px.fata = fata;
+            log.Append("parallax; ");
+        }
+
+        // a piece cut out of the background that moves in the wind (the washing on the line)
+        foreach (var line in All(spec, "decupaj"))
+        {
+            var did = F(line)[0];
+            var go = new GameObject("Decupaj " + did);
+            go.transform.SetParent(spate, false);
+            var zd = go.AddComponent<ZiNoapte>();
+            var mat = VantMat();
+            zd.zi = Pune(dosar, az, did, go.transform, 2, false, mat);
+            zd.zi.gameObject.AddComponent<CuLuminaSat>();
+            if (az.ContainsKey(did + "_noapte"))
+            {
+                zd.noapte = Pune(dosar, az, did + "_noapte", go.transform, 3, false, mat);
+                zd.noapte.gameObject.AddComponent<CuLuminaSat>();
+            }
+        }
+
+        // the people of the place, by the hours of their day
+        foreach (var line in All(spec, "personaj"))
+        {
+            var f = F(line);
+            var picioare = new GameObject("Personaj " + f[0]);
+            picioare.transform.SetParent(spate, false);
+            picioare.transform.position = Lume(P(f[2]), P(f[3]));
+            var s = Pune(dosar, az, f[0], picioare.transform, 10, false);
+            s.transform.SetParent(picioare.transform, true);
+            var ps = picioare.AddComponent<PersonajSat>();
+            ps.de = P(f[5]);
+            ps.pana = P(f[6]);
+        }
         log.Append($"view {id}: {locuri.Count} places; ");
         return v;
     }
@@ -331,6 +392,17 @@ public static class SatBuilder
     //   ceata=<strength 0..1>|<from>|<to>|<y top>|<y bottom>        the morning mist, low over the fields, lifting
     //   moara=<sails file (Tools/img/moara.py)>|<piece>              the mill's sails, turning
     //   fereastra=<x>|<y>|<w>|<h>|<from>|<to>|<strength>             a window lit from inside, the shape of its panes
+    //   lumina=<x>|<y>|<size px>|<from>|<to>|<strength>|<hearths 1/0>|<by day>|<#colour>   a round warm light (a lantern)
+    //   foc=<x>|<y>|<size px>|<from>|<to>                           a fire in the hearth: flames and their light
+    //   abur=<x>|<y>|<from>|<to>                                    steam from a pot
+    //   praf=<x>|<y>|<w>|<h>|<angle>|<from>|<to>|<per second>       dust shining in a sunbeam (only while the sun is in)
+    //   frunze=<x>|<y>|<w>|<h>|<per second>                         leaves falling from a tree
+    //   gaini=<x>|<y>|<w>|<h>|<how many>                            hens in a yard by day
+    // Also in a view spec (the pictures from sat_imagini.py):
+    //   personaj=<id>|<picture>|<x>|<y>|<scale>|<from>|<to>         someone there by the hours of their day (PersonajSat)
+    //   decupaj=<id>|<outlines>                                     a piece of the background moving in the wind
+    //   paralaxa=<line>                                              the front layer under that line, deeper with the mouse
+    //   noapte_din_zi=1                                              a night made from the day (Act 1's night tint)
     //   drum=<name>|<x,y x,y ...>                                  a path the villagers walk
     //   trecatori=<how many>|<from>|<to>|<the cart's path>         villagers (and the cart) on the paths
     const string Efecte = "Assets/Art/Baum/Efecte";
@@ -524,6 +596,195 @@ public static class SatBuilder
             l.tarie = P(f[5]);
             l.dupaFoc = f[6] == "1";
             l.ziua = f.Length > 7 ? P(f[7]) : 0f;
+            if (f.Length > 8) s.color = Hex(f[8]) * new Color(1f, 1f, 1f, 0f);
+            n++;
+        }
+
+        // a fire in the hearth: flames and its warm light, between two hours (the day pictures have it painted, the
+        // night ones not); steam from the pot while someone cooks
+        foreach (var line in All(spec, "foc"))
+        {
+            var f = F(line);
+            var c = Px(f[0], f[1]);
+            float px = P(f[2]);
+            var ps = Particule(viata, "Foc", c, AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 26000);
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.35f, 0.7f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.25f, 0.55f);
+            main.startSize = new ParticleSystem.MinMaxCurve(px * 0.0035f, px * 0.0065f);
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.maxParticles = 120;
+            var sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Box;
+            sh.scale = new Vector3(px / 100f * 0.7f, 0.05f, 0.01f);
+            var vel = ps.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.World;
+            vel.x = new ParticleSystem.MinMaxCurve(0f, 0f);
+            vel.y = new ParticleSystem.MinMaxCurve(0.15f, 0.35f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(new Color(1f, 0.95f, 0.7f), 0f), new GradientColorKey(new Color(1f, 0.55f, 0.18f), 0.45f), new GradientColorKey(new Color(0.7f, 0.15f, 0.05f), 1f) },
+                      new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.85f, 0.15f), new GradientAlphaKey(0.4f, 0.6f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var sz = ps.sizeOverLifetime;
+            sz.enabled = true;
+            sz.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0.3f));
+            var noise = ps.noise;
+            noise.enabled = true;
+            noise.strength = 0.12f;
+            noise.frequency = 3f;
+            var fs = ps.gameObject.AddComponent<FumSat>();
+            fs.aprins = true;
+            fs.noaptea = 1f;
+            fs.culoare = Color.white;
+            fs.rata = px * 0.45f;
+            fs.de = P(f[3]);
+            fs.pana = P(f[4]);
+            // its light on the hearth and around
+            var go = new GameObject("Lumina focului");
+            go.transform.SetParent(viata, false);
+            go.transform.position = c + new Vector2(0f, px * 0.002f);
+            go.transform.localScale = Vector3.one * px * 2.8f / 128f;
+            var s = go.AddComponent<SpriteRenderer>();
+            s.sprite = glow;
+            s.sharedMaterial = lumMat;
+            s.color = new Color(1f, 0.55f, 0.22f, 0f);
+            s.sortingOrder = 27000;
+            var l = go.AddComponent<LuminaSat>();
+            l.de = fs.de;
+            l.pana = fs.pana;
+            l.tarie = 0.42f;
+            l.palpaire = 0.45f;
+            l.dupaFoc = false;
+            l.ziua = 0.35f;
+            n++;
+        }
+        foreach (var line in All(spec, "abur"))
+        {
+            var f = F(line);
+            var ps = Particule(viata, "Abur", Px(f[0], f[1]), Particule("Fum", $"{Efecte}/fum.png", false), 26500);
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(2.2f, 3.4f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.12f, 0.22f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.18f, 0.3f);
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.maxParticles = 50;
+            var sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Cone;
+            sh.angle = 12f;
+            sh.radius = 0.12f;
+            sh.rotation = new Vector3(-90f, 0f, 0f);
+            var sz = ps.sizeOverLifetime;
+            sz.enabled = true;
+            sz.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.5f), new Keyframe(1f, 2.6f)));
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                      new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.5f, 0.2f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var noise = ps.noise;
+            noise.enabled = true;
+            noise.strength = 0.08f;
+            noise.frequency = 0.8f;
+            var fs = ps.gameObject.AddComponent<FumSat>();
+            fs.culoare = new Color(1f, 1f, 1f, 0.38f);
+            fs.rata = 5f;
+            fs.noaptea = 0.7f;
+            fs.de = P(f[2]);
+            fs.pana = P(f[3]);
+            n++;
+        }
+
+        // dust shining in the sunbeams through a window
+        foreach (var line in All(spec, "praf"))
+        {
+            var f = F(line);
+            var ps = Particule(viata, "Praf", Px(f[0], f[1]), AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 26800);
+            ps.transform.rotation = Quaternion.Euler(0f, 0f, P(f[4]));
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(5f, 9f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0f, 0.02f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.025f, 0.05f);
+            main.startColor = new Color(1f, 0.92f, 0.75f, 0.9f);
+            main.maxParticles = 120;
+            var sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Box;
+            sh.scale = new Vector3(P(f[2]) / 100f, P(f[3]) / 100f, 0.01f);
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                      new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.8f, 0.2f), new GradientAlphaKey(0.3f, 0.5f), new GradientAlphaKey(0.8f, 0.75f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var noise = ps.noise;
+            noise.enabled = true;
+            noise.strength = 0.05f;
+            noise.frequency = 0.3f;
+            var pa = ps.gameObject.AddComponent<ParticuleSat>();
+            pa.fel = ParticuleSat.Fel.Praf;
+            pa.de = P(f[5]);
+            pa.pana = P(f[6]);
+            pa.rata = P(f[7]);
+            n++;
+        }
+
+        // leaves falling from the autumn trees, turning and swaying as they fall
+        foreach (var line in All(spec, "frunze"))
+        {
+            var f = F(line);
+            var ps = Particule(viata, "Frunze", Px(f[0], f[1]), Particule("Frunza", $"{Efecte}/frunza.png", false), 28200);
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(5f, 8f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0f, 0.05f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.09f, 0.15f);
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.gravityModifier = 0.012f;
+            main.maxParticles = 60;
+            var sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Box;
+            sh.scale = new Vector3(P(f[2]) / 100f, P(f[3]) / 100f, 0.01f);
+            var vel = ps.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.World;
+            vel.x = new ParticleSystem.MinMaxCurve(0.05f, 0.25f);
+            vel.y = new ParticleSystem.MinMaxCurve(-0.2f, -0.1f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+            var rot = ps.rotationOverLifetime;
+            rot.enabled = true;
+            rot.z = new ParticleSystem.MinMaxCurve(-2.5f, 2.5f);
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                      new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.08f), new GradientAlphaKey(1f, 0.85f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var noise = ps.noise;
+            noise.enabled = true;
+            noise.strength = 0.25f;
+            noise.frequency = 0.5f;
+            var pa = ps.gameObject.AddComponent<ParticuleSat>();
+            pa.fel = ParticuleSat.Fel.Frunze;
+            pa.rata = P(f[4]);
+            pa.culoare = new Color(0.95f, 0.62f, 0.2f, 1f);
+            n++;
+        }
+
+        // hens in the yard by day
+        foreach (var line in All(spec, "gaini"))
+        {
+            var f = F(line);
+            var gs = new GameObject("Gaini").AddComponent<GainiSat>();
+            gs.transform.SetParent(viata, false);
+            gs.mijloc = new Vector2(P(f[0]), P(f[1]));
+            gs.marime = new Vector2(P(f[2]), P(f[3]));
+            gs.cate = int.Parse(f[4], CI);
+            gs.inaltime = 46f;
+            for (int i = 1; File.Exists($"{Efecte}/gaina_{i}.png"); i++)
+                gs.feluri.Add(new GainiSat.Fel { sta = Efect($"gaina_{i}", new Vector2(0.5f, 0.04f)), ciuguleste = Efect($"gaina_{i}c", new Vector2(0.5f, 0.04f)) });
             n++;
         }
 

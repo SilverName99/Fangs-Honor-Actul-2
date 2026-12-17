@@ -59,3 +59,31 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   biserica), butoanele pentru obiecte, cartea grupului și meniu (dreapta jos; ferestrele lor vin mai târziu).
 - **Sunetul**: satul ziua și noaptea, ca în Actul 1. Pașii la trecerea hartă ↔ zonă, ușa la camere.
 - **Credite**: 7,5 (poarta: 3 variante, 4,5; sătenii 1,5; căruța 1,5): 1127,75 → 1120,25.
+
+## Casa lui Vale: curtea, bucătăria, camerele (făcute pe 17 decembrie 2026)
+
+- **Ca în Actul 1**:
+  - zona casei, cu acoperișul reparat, ziua și noaptea;
+  - ușile spre camera mamei și camera lui Vale și bucătăria de sub șopron, cu contururile din `casa.json`;
+  - camerele, cu imaginile lor de zi și de noapte;
+  - camera mamei n-are imagine de noapte: se face din zi, cu tenta Actului 1;
+  - noaptea, cât doarme Miriam (23–7), camera ei e încuiată, cu replica din Actul 1.
+- **Miriam, după programul ei din Actul 1** (cu desenele Actului 1, nu pe oase, decis de autor):
+  - micul dejun în bucătărie (7–11);
+  - coase în camera ei (11–14);
+  - cina în bucătărie (18–23).
+  
+  Respiră încet, iar noaptea e mai întunecată, ca personajele Actului 1.
+- **Viața** (Claude):
+  - în curte:
+    - fum din coș și ferestrele aprinse seara;
+    - frunze care cad din cei trei copaci galbeni;
+    - rufele de pe sârmă se mișcă în vânt (shaderul `Assets/Shaders/Vant.shader`);
+    - 5 găini prin curte ziua (generate, Seedream 5.5, 1,5 credite);
+    - păsări, lilieci, licurici, ceață pe drum dimineața, umbre de nori;
+    - adâncime cu mouse-ul: gardul și drumul se mișcă mai mult decât casa (`paralaxa=`);
+  - în bucătărie: focul din vatră (flăcări și lumina lor; noaptea imaginea Actului 1 n-are foc, iar Miriam gătește până la 23), abur din oală cât gătește, frunze și licurici afară;
+  - în camera lui Vale: praful care sclipește în raza de soare, felinarul seara, luna pe geam noaptea;
+  - în camera mamei: praful din raza de soare.
+- **Sunetul**: satul înfundat prin pereți (puțin ziua, mult noaptea), focul din vatră în bucătărie, ca în Actul 1.
+- **Credite**: 1,5 (găinile): 1120,25 → 1118,75.

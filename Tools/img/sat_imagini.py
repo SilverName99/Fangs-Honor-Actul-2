@@ -10,7 +10,14 @@ Surse/Baum/harta.txt), ca în Actul 1:
 - imaginile de noapte (și variantele) ale unei piese, puse exact peste cea de zi: în Actul 1 unele erau mutate cu
   câțiva pixeli (casa cu 7), ceea ce se vedea la trecerea de la zi la noapte;
 - geamurile luminate („fereastra=”): forma geamului (pixelii lui întunecați, din imaginea de noapte a hărții
-  întregi), ca lumină care se adaugă peste el, cu un halou moale în jur.
+  întregi), ca lumină care se adaugă peste el, cu un halou moale în jur;
+- o bucată decupată din fundal după contururi („decupaj=”, de ex. rufele de pe sârmă, care se mișcă în vânt), cu
+  fundalul de sub ea refăcut (cv2.inpaint), ca să nu se vadă dublă când se mișcă;
+- stratul din față („paralaxa=”, de ex. gardul și drumul): tot ce e sub o linie, ca imagine aparte, cu fundalul de
+  sub marginea lui refăcut, ca să se poată mișca puțin față de restul;
+- personajele („personaj=”), puse ca piesele, fără noapte și fără strălucire;
+- noaptea făcută din zi („noapte_din_zi=1”), pentru locurile fără imagine de noapte: ca tenta de noapte a Actului 1
+  (rgba(40,60,135,0.65), înmulțită).
 
 Scrie în dosarul de ieșire imaginile și asezare.txt, câte o linie: <nume>|<stânga>|<sus>|<scara>, cu colțul din
 stânga sus al imaginii în pixeli de ecran la 1080 și câți pixeli de imagine are un pixel de ecran. SatBuilder.cs
@@ -224,13 +231,58 @@ def main():
         asezare.append(f'{nume}|{stanga:.2f}|{sus:.2f}|{scara:.4f}')
         print(f'{nume}: {img.shape[1]}x{img.shape[0]} la ({stanga:.0f}, {sus:.0f}), scara {scara:.3f}')
 
-    for i, cale in enumerate(spec['fundal'][0].split('|')):
+    fundaluri = []
+    for cale in spec['fundal'][0].split('|'):
         img = incarca(os.path.join(radacina, cale))
         if img.shape[:2] != (H, W):
             img = redimensioneaza(img, W, H)
         img[..., 3] = 1.0
+        fundaluri.append(img)
+    if spec.get('noapte_din_zi', ['0'])[0] == '1' and len(fundaluri) == 1:
+        nt = fundaluri[0].copy()
+        nt[..., :3] *= np.float32([1 - 0.65 + 0.65 * 40 / 255, 1 - 0.65 + 0.65 * 60 / 255, 1 - 0.65 + 0.65 * 135 / 255])
+        fundaluri.append(nt)
+    sufixe = ['', '_noapte']
+
+    def poligon(text):
+        return [tuple(float(c) for c in q.split(',')) for q in text.split()]
+
+    for linie in spec.get('decupaj', []):
+        did, poli = linie.split('|', 1)
+        masca = Image.new('L', (W, H), 0)
+        d = ImageDraw.Draw(masca)
+        for pl in poli.split(';'):
+            d.polygon(poligon(pl), fill=255)
+        m = np.asarray(masca) > 0
+        ys, xs = np.nonzero(m)
+        x0, y0, x1, y1 = max(0, xs.min() - 10), max(0, ys.min() - 10), min(W, xs.max() + 11), min(H, ys.max() + 11)
+        moale = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8)
+        umplut = cv2.dilate(m.astype(np.uint8), np.ones((7, 7), np.uint8))
+        for i, img in enumerate(fundaluri):
+            bucata = img.copy()
+            bucata[..., 3] = moale
+            scrie(did + sufixe[i], bucata[y0:y1, x0:x1], x0, y0, 1.0)
+            rgb = (np.clip(img[..., :3], 0, 1) * 255).astype(np.uint8)
+            img[..., :3] = cv2.inpaint(rgb, umplut, 6, cv2.INPAINT_TELEA).astype(np.float32) / 255
+
+    for linie in spec.get('paralaxa', [])[:1]:
+        pts = poligon(linie.split('|')[0])
+        sub = np.zeros((H, W), np.float32)
+        xs = np.arange(W, dtype=np.float32)
+        ylin = np.interp(xs, [p[0] for p in pts], [p[1] for p in pts])
+        rows = np.arange(H, dtype=np.float32)[:, None]
+        sub = np.clip((rows - ylin[None, :]) / 1.5 + 0.5, 0, 1)           # 1 sub linie, cu o margine moale
+        banda = ((rows >= ylin[None, :] - 2) & (rows <= ylin[None, :] + 26)).astype(np.uint8)
+        for i, img in enumerate(fundaluri):
+            fata = img.copy()
+            fata[..., 3] = sub
+            scrie('fata' + sufixe[i], fata, 0, 0, 1.0)
+            rgb = (np.clip(img[..., :3], 0, 1) * 255).astype(np.uint8)
+            img[..., :3] = cv2.inpaint(rgb, banda, 8, cv2.INPAINT_TELEA).astype(np.float32) / 255
+
+    for i, img in enumerate(fundaluri):
         img = benzi_pe(img, 0, 1.0, benzi, tranzitie, margine=True)
-        scrie('fundal' if i == 0 else 'fundal_noapte', img, 0, 0, 1.0)
+        scrie('fundal' + sufixe[i], img, 0, 0, 1.0)
 
     variante = {}
     for v in spec.get('varianta', []):
@@ -263,6 +315,17 @@ def main():
             scrie(pid + sufix, img, stanga, sus, scara)
             if sufix == '':
                 scrie(pid + '_contur', stralucire(img[..., 3], scara), stanga, sus, scara)
+
+    for linie in spec.get('personaj', []):
+        f = linie.split('|')
+        pid, x, y, sc = f[0], float(f[2]), float(f[3]), float(f[4])
+        src = incarca(os.path.join(radacina, f[1]))
+        th = sc * H
+        tw = th * src.shape[1] / src.shape[0]
+        scara = min(MAX_SCARA, src.shape[0] / th)
+        w, h = max(1, round(tw * scara)), max(1, round(th * scara))
+        img = redimensioneaza(src, w, h) if (w, h) != (src.shape[1], src.shape[0]) else src
+        scrie(pid, img, x * W - tw / 2, y * H - th, scara)
 
     for linie in spec.get('contur', []):
         lid, puncte = linie.split('|')

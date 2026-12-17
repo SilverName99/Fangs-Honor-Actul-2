@@ -7,7 +7,10 @@ foile generate (Surse/Baum/harta/sateni_gen.png, caruta_gen.png; Seedream 5.5, c
 - nor.png: umbra unui nor, moale și neregulată, care alunecă peste sat ziua;
 - pasare_0..2.png: o pasăre în zbor, de departe (trei poziții ale aripilor), neagră;
 - liliac_0..1.png: un liliac (două poziții ale aripilor), negru;
-- satean_1..8.png, caruta.png: tăiați, cu o margine mică, micșorați la cel mult 160 px înălțime.
+- satean_1..8.png, caruta.png: tăiați, cu o margine mică, micșorați la cel mult 160 px înălțime;
+- frunza.png: o frunză albă (particulele o colorează de toamnă);
+- gaina_1..3.png (în picioare) și gaina_1c..3c.png (ciugulind): din Surse/Baum/casa/gaini_gen.png (Seedream 5.5),
+  toate cu capul spre dreapta (două din cele care ciugulesc erau întoarse).
 
     python Tools/img/sat_efecte.py
 """
@@ -146,6 +149,41 @@ def sateni():
     salveaza(taie(caruta, 220), 'caruta.png')
 
 
+def frunza():
+    w, h, k = 48, 48, 4
+    img = Image.new('L', (w * k, h * k), 0)
+    d = ImageDraw.Draw(img)
+    cx, cy = w * k / 2, h * k / 2
+    pts = []
+    for i in range(41):
+        t = i / 40 * 2 * math.pi
+        r = (1 - 0.18 * math.cos(5 * t) ** 2) * (0.9 + 0.1 * math.sin(3 * t))
+        pts.append((cx + math.cos(t) * r * 20 * k * 0.62, cy + math.sin(t) * r * 20 * k))
+    d.polygon(pts, fill=255)
+    d.line([(cx, cy + 20 * k), (cx, cy + 23 * k)], fill=255, width=int(1.5 * k))
+    a = np.asarray(img.rotate(25, resample=Image.BICUBIC).resize((w, h), Image.LANCZOS), np.float32) / 255
+    salveaza(alb_cu_alfa(a), 'frunza.png')
+
+
+def gaini():
+    cale = os.path.join(ROOT, 'Surse', 'Baum', 'casa', 'gaini_gen.png')
+    if not os.path.exists(cale):
+        return
+    img = Image.open(cale).convert('RGBA')
+    a = (np.asarray(img)[:, :, 3] > 8).astype(np.uint8)
+    n, eti, stat, centre = cv2.connectedComponentsWithStats(cv2.dilate(a, np.ones((25, 25), np.uint8)))
+    grupuri = [i for i in range(1, n) if stat[i, cv2.CC_STAT_AREA] > 20000]
+    grupuri.sort(key=lambda i: (centre[i][1] > img.height / 2, centre[i][0]))
+    for k, i in enumerate(grupuri):
+        arr = np.asarray(img).copy()
+        arr[~((eti == i) & (a > 0))] = 0
+        g = taie(Image.fromarray(arr, 'RGBA'))
+        jos = k >= 3
+        if jos and k % 3 != 0:                 # cea maro și cocoșul ciugulesc spre stânga
+            g = g.transpose(Image.FLIP_LEFT_RIGHT)
+        salveaza(g, f'gaina_{k % 3 + 1}{"c" if jos else ""}.png')
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fum()
@@ -157,6 +195,8 @@ def main():
     liliac('liliac_0.png', True)
     liliac('liliac_1.png', False)
     sateni()
+    frunza()
+    gaini()
 
 
 if __name__ == '__main__':

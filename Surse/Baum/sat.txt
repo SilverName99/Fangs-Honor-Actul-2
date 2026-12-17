@@ -9,6 +9,16 @@ steps=Assets/Audio/Baum/pasi.mp3
 door=Assets/Audio/Baum/usa.mp3
 
 view=harta|Satul Baum||Surse/Baum/harta.txt|Assets/Art/Baum/Harta|0
+view=casa|Casa lui Vale|harta|Surse/Baum/casa.txt|Assets/Art/Baum/Casa|0
+view=bucatarie|Bucătăria|casa|Surse/Baum/bucatarie.txt|Assets/Art/Baum/Bucatarie|0
+view=camera_vale|Camera lui Vale|casa|Surse/Baum/camera_vale.txt|Assets/Art/Baum/CameraVale|1
+view=camera_mama|Camera mamei|casa|Surse/Baum/camera_mama.txt|Assets/Art/Baum/CameraMama|1
 
 # ambianța, ca în Actul 1 (data/sunete.json): satul ziua și noaptea
 sound=harta|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|1|1|0|0||
+# afară la casă satul se aude puțin mai încet; în bucătărie și în camere, prin pereți (puțin ziua, mult noaptea), iar
+# în bucătărie peste el focul din vatră
+sound=casa|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|0.9|0.8|0|0||
+sound=bucatarie|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|0.75|0.8|1|2|Assets/Audio/Baum/casa.mp3|1
+sound=camera_vale|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|0.75|0.8|1|2||
+sound=camera_mama|Assets/Audio/Baum/sat_zi.mp3|Assets/Audio/Baum/sat_noapte.mp3|0.75|0.8|1|2||
