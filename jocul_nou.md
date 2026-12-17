@@ -53,6 +53,7 @@ Propus de Claude:
 - Jocul începe în Baum (cele două zile de rămas-bun), deci satul se face acum, după drum și luptă.
 - **Fiecare zonă e „vie”** în cele 4 momente ale zilei (dimineață, amiază, seară, noapte). Sesiunea are mână liberă și poate adăuga lucruri noi, cu **10, cel mult 20 de credite pe zonă**.
 - Se începe cu **harta satului** și **zona casei lui Vale**.
+- **Programul personajelor** (ce face fiecare, la ce oră și unde), luat din Actul 1: `program_personaje.md`.
 - Sursele: imaginile Actului 1 din folderul „Fangs&Honor Visual Novel” și datele Actului 1 de pe GitHub (`SilverName99/Fangs-Honor-Visual-Novel`: locurile, aranjarea, programul personajelor), doar citite. **Propus de Claude**: nu e nevoie de parola editorului; nicio parolă nu se scrie în repo.
 - **Satul la 3 zile după eliberare** (decis de autor): poarta liberă, piața fără prizonier, **acoperișul casei lui Vale reparat**.
 - **Decis de autor** (17 decembrie 2026), din propunerile lui Claude pentru un sat mai viu: toate, în afară de Miriam pe oase („deocamdată o lăsăm așa”). În plus, Claude generează fără să mai întrebe, până la 20 de credite pe zonă.
