@@ -389,6 +389,10 @@ namespace FangsHonor.Lupta
             float impact = venire * 0.5f;   // the blow lands as they meet: by then they are nearly in the middle (eased in), the blade already at the target
             bool vazuti = false;
             // a critical blow shakes the screen and punches in a little, for a heavier impact (asked by the author)
+            // a slow drift while they stand in the middle, in the direction of what each does (asked by the author, 17
+            // December 2026, as in DD): a blow carries the striker on towards the ones struck, and them the same way, less;
+            // a step into the shadows takes him back; a leap carries him on further; a roar pushes the foes more
+            var (vAt, vT) = Alunecare(a, peInamici, inFata, aparati);
             float tCrit = -1f;
             if (loveste)
                 for (int i = 0; i < arata.Count; i++)
@@ -424,6 +428,10 @@ namespace FangsHonor.Lupta
 
                 // the striker, lunging a little towards his target; when he is answered, struck in his turn
                 float avantAcum = avant * Mathf.Sin(Mathf.Clamp01((t - venire * 0.5f) / (impact * 1.6f)) * Mathf.PI * 0.5f) * w;
+                // the drift: it starts gently as they meet, goes on at an even pace, and goes as they draw back
+                float sd = Mathf.Max(0f, t - venire * 0.5f);
+                float cale = (sd - 0.25f * (1f - Mathf.Exp(-sd / 0.25f))) * w;   // eased in over a quarter of a second
+                float driftAt = sens * vAt * cale, driftT = sens * vT * cale;
                 Loc lAt;
                 if (!raspunde)
                 {
@@ -433,7 +441,7 @@ namespace FangsHonor.Lupta
                         float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - impact - 0.15f) / 0.6f));
                         cAt = new Color(cAt.r * Mathf.Lerp(1f, 0.5f, u), cAt.g * Mathf.Lerp(1f, 0.5f, u), cAt.b * Mathf.Lerp(1f, 0.6f, u), cAt.a * Mathf.Lerp(1f, 0.85f, u));
                     }
-                    lAt = Aseaza(m_Atacator, imAt, atacator.imagini, bAt, w, XAtacator(), sens * avantAcum, cAt);
+                    lAt = Aseaza(m_Atacator, imAt, atacator.imagini, bAt, w, XAtacator(), sens * avantAcum + driftAt, cAt);
                 }
                 else
                 {
@@ -443,7 +451,7 @@ namespace FangsHonor.Lupta
                     float tremur = !atinsAt || d2 < 0f ? 0f : Mathf.Sin(d2 * 70f) * Mathf.Exp(-d2 * 9f) * 0.12f;
                     float inapoi = (rr.ratat ? impingere * 1.5f : rr.oprit ? impingere * 0.35f : impingere) * Mathf.Clamp01(Mathf.Max(0f, d2) / 0.3f) * w;
                     var rosu = !atinsAt || d2 < 0f ? Color.white : Color.Lerp(new Color(1f, 0.5f, 0.45f), Color.white, Mathf.Clamp01(d2 / 0.35f));
-                    lAt = Aseaza(m_Atacator, imAtLovit, atacator.imagini, bAt, w, XAtacator(), sens * avantAcum * 0.3f - sens * (inapoi + tremur),
+                    lAt = Aseaza(m_Atacator, imAtLovit, atacator.imagini, bAt, w, XAtacator(), sens * avantAcum * 0.3f - sens * (inapoi + tremur) + driftAt,
                                  new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil));
                     Semne(m_SangeAt, m_CritAt, m_NumarAt, lAt, atinsAt, rr.critic, d2, -sens, efecte, unghiSange + 20f);
                 }
@@ -456,7 +464,7 @@ namespace FangsHonor.Lupta
                     if (!peInamici)
                     {
                         // the comrade he guards (behind him) or heals or shields (in front of him), untouched
-                        var lc = Aseaza(m_Tinte[i], imTinte[i], r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), 0f, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
+                        var lc = Aseaza(m_Tinte[i], imTinte[i], r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), driftT, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
                         m_LocTinte.Add(lc);
                         m_Sange[i].enabled = m_Crit[i].enabled = false;
                         var nc = m_Numere[i];
@@ -482,7 +490,7 @@ namespace FangsHonor.Lupta
                             pasIn = (LaEcran(fTinte[iPazitor]) - LaEcran(fTinte[i])) * Mathf.SmoothStep(0f, 1f, uRip) * w;
                             m_Tinte[i].sortingOrder = k_Fond + 10 + arata.Count + 1;
                         }
-                        var lr = Aseaza(m_Tinte[i], imRip, r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), pasIn - sens * av, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
+                        var lr = Aseaza(m_Tinte[i], imRip, r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), pasIn - sens * av + driftT, new Color(nuanta.r, nuanta.g, nuanta.b, vizibil));
                         m_LocTinte.Add(lr);
                         m_Sange[i].enabled = m_Crit[i].enabled = false;
                         m_Numere[i].gameObject.SetActive(false);
@@ -502,7 +510,7 @@ namespace FangsHonor.Lupta
                     var rosu = !atins || dupaT < 0f ? Color.white : Color.Lerp(new Color(1f, 0.5f, 0.45f), Color.white, Mathf.Clamp01(dupaT / 0.35f));
                     if (atins && a.vizual == EfectVizual.CutitOtravit && dupaT > 0.15f)   // the poison takes him: a sickly green tint
                         rosu = Color.Lerp(rosu, new Color(0.74f, 1f, 0.6f), Mathf.Clamp01((dupaT - 0.15f) / 0.35f));
-                    var lt = Aseaza(m_Tinte[i], imTinte[i], r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), sens * (inapoi + tremur),
+                    var lt = Aseaza(m_Tinte[i], imTinte[i], r.tinta.imagini, bTinte[i], w, LaEcran(fTinte[i]), sens * (inapoi + tremur) + (r.doarArata ? 0f : driftT),
                                     new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil));
                     m_LocTinte.Add(lt);
 
@@ -767,6 +775,26 @@ namespace FangsHonor.Lupta
         }
 
         static int Alege(int[] din) => din[Random.Range(0, din.Length)];
+
+        /// <summary>
+        /// How fast the striker and the ones he reaches drift while they stand in the middle, in units a second, towards
+        /// the foes' side (below 0: back). Chosen by Claude, after what each ability does (asked by the author: Vale's
+        /// thrust carries him on to the right, and the foe struck too, less; Finn stepping into the shadows drifts left).
+        /// </summary>
+        static (float at, float tinte) Alunecare(Abilitate a, bool peInamici, bool inFata, bool aparati)
+        {
+            if (peInamici)
+            {
+                if (a.laFata) return (1.6f, 0.65f);                     // a leap: carried on, far
+                if (a.vizual == EfectVizual.Raget) return (0.2f, 0.9f);  // a roar: he stands, the wave pushes them
+                if (!a.Loveste) return (0.45f, 0.25f);                   // a power on them without damage (a flash, a sign)
+                return a.deDeparte ? (0.65f, 0.55f) : (1f, 0.55f);      // a throw or a ray follows through; a blow carries on
+            }
+            if (a.peSine) return a.inapoi > 0 ? (-0.9f, 0f) : (0.25f, 0f);   // into the shadows: back; on himself: barely on
+            if (a.efect == Efect.Aparat) return (0.55f, 0.2f);            // stepping in front of the one he guards
+            if (inFata) return (0.35f, 0f);                               // reaching out to heal or shield a comrade
+            return (0.25f, 0.12f);                                        // a cry to all
+        }
 
         /// <summary>How wide an image is in the middle of the strike (fully come in), in world units.</summary>
         float LatimeFinala(ImaginiLovitura.Imagine im, ImaginiLovitura fisa, Bounds b)
