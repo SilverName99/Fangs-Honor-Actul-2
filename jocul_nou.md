@@ -54,7 +54,7 @@ Propus de Claude:
 - **Fiecare zonă e „vie”** în cele 4 momente ale zilei (dimineață, amiază, seară, noapte). Sesiunea are mână liberă și poate adăuga lucruri noi, cu **10, cel mult 20 de credite pe zonă**.
 - Se începe cu **harta satului** și **zona casei lui Vale**.
 - Sursele: imaginile Actului 1 din folderul „Fangs&Honor Visual Novel” și datele Actului 1 de pe GitHub (`SilverName99/Fangs-Honor-Visual-Novel`: locurile, aranjarea, programul personajelor), doar citite. **Propus de Claude**: nu e nevoie de parola editorului; nicio parolă nu se scrie în repo.
-- **De hotărât**: cum arată satul la 3 zile după eliberare (poarta liberă, piața fără prizonier; acoperișul casei, reparat sau nu).
+- **Satul la 3 zile după eliberare** (decis de autor): poarta liberă, piața fără prizonier, **acoperișul casei lui Vale reparat**.
 
 ## Harta: Aldenor > sector > locuri de interes
 
