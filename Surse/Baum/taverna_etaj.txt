@@ -1,0 +1,9 @@
+# Camera de sus a tavernei (Actul 1: taverna/etaj). Actul 1 n-are imagine de noapte pentru ea: se face din zi.
+fundal=Surse/Baum/taverna/taverna_etaj.png
+noapte_din_zi=1
+# ---- Viața (Claude) ----
+praf=680|620|300|700|37|8|17|6
+# felinarul de pe perete și lumânările, aprinse seara și noaptea
+lumina=150|170|110|18|6|0.8|0|0|#ffa04a
+lumina=210|440|50|18|6|0.6|0|0
+lumina=940|480|50|18|6|0.6|0|0

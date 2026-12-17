@@ -67,7 +67,7 @@ namespace FangsHonor.Sat
                 if (g.merge)
                 {
                     var d = g.tinta - g.poz;
-                    float pas = 38f * Time.deltaTime;   // px/s
+                    float pas = 38f * (inaltime / 46f) * Time.deltaTime;   // px/s, slower for smaller birds
                     if (d.magnitude <= pas)
                     {
                         g.poz = g.tinta;
@@ -88,7 +88,7 @@ namespace FangsHonor.Sat
                     g.s.sprite = g.ciugulit > 0f ? g.f.ciuguleste : g.f.sta;
                     if (g.asteapta <= 0f)
                     {
-                        var t = g.poz + Random.insideUnitCircle * new Vector2(140f, 35f);
+                        var t = g.poz + Random.insideUnitCircle * new Vector2(140f, 35f) * (inaltime / 46f);
                         t.x = Mathf.Clamp(t.x, mijloc.x - marime.x / 2f, mijloc.x + marime.x / 2f);
                         t.y = Mathf.Clamp(t.y, mijloc.y - marime.y / 2f, mijloc.y + marime.y / 2f);
                         g.tinta = t;

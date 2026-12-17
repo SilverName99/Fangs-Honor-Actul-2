@@ -24,8 +24,8 @@ tranzitie=0.08
 
 loc=casa|Casa|casa
 loc=fierar|Fierăria|-
-loc=taverna|Taverna|-
-loc=piata|Piața|-
+loc=taverna|Taverna|taverna
+loc=piata|Piața|piata
 loc=campuri|Câmpurile|-
 loc=moara|Moara|-
 loc=padure|Pădurea|-

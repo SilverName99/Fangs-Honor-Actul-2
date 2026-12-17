@@ -10,7 +10,9 @@ foile generate (Surse/Baum/harta/sateni_gen.png, caruta_gen.png; Seedream 5.5, c
 - satean_1..8.png, caruta.png: tăiați, cu o margine mică, micșorați la cel mult 160 px înălțime;
 - frunza.png: o frunză albă (particulele o colorează de toamnă);
 - gaina_1..3.png (în picioare) și gaina_1c..3c.png (ciugulind): din Surse/Baum/casa/gaini_gen.png (Seedream 5.5),
-  toate cu capul spre dreapta (două din cele care ciugulesc erau întoarse).
+  toate cu capul spre dreapta (două din cele care ciugulesc erau întoarse);
+- porumbel_1..3.png și porumbel_1c..3c.png, la fel, din Surse/Baum/piata/porumbei_gen.png (al treilea care ciugulește
+  era întors).
 
     python Tools/img/sat_efecte.py
 """
@@ -166,7 +168,13 @@ def frunza():
 
 
 def gaini():
-    cale = os.path.join(ROOT, 'Surse', 'Baum', 'casa', 'gaini_gen.png')
+    pasari_curte(os.path.join(ROOT, 'Surse', 'Baum', 'casa', 'gaini_gen.png'), 'gaina', {2, 3})
+    pasari_curte(os.path.join(ROOT, 'Surse', 'Baum', 'piata', 'porumbei_gen.png'), 'porumbel', {3})
+
+
+def pasari_curte(cale, nume, intoarse):
+    """O foaie cu trei păsări în picioare (sus) și aceleași trei ciugulind (jos); cele de jos din `intoarse` (1..3)
+    privesc spre stânga și se întorc."""
     if not os.path.exists(cale):
         return
     img = Image.open(cale).convert('RGBA')
@@ -179,9 +187,9 @@ def gaini():
         arr[~((eti == i) & (a > 0))] = 0
         g = taie(Image.fromarray(arr, 'RGBA'))
         jos = k >= 3
-        if jos and k % 3 != 0:                 # cea maro și cocoșul ciugulesc spre stânga
+        if jos and (k % 3 + 1) in intoarse:
             g = g.transpose(Image.FLIP_LEFT_RIGHT)
-        salveaza(g, f'gaina_{k % 3 + 1}{"c" if jos else ""}.png')
+        salveaza(g, f'{nume}_{k % 3 + 1}{"c" if jos else ""}.png')
 
 
 def main():

@@ -1,0 +1,11 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+firma|1552.00|452.00|1.0000
+firma_noapte|1552.00|452.00|1.0000
+cer|0.00|0.00|1.0000
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+fundal_vn1|0.00|0.00|1.0000
+hagen|731.18|748.55|2.0000
+agnes_afara|1164.42|694.22|2.0000
+contur_parter|889.66|626.14|2.0000
+contur_etaj|274.11|317.80|2.0000

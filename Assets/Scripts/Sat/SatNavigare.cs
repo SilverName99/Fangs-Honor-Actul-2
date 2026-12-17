@@ -160,6 +160,7 @@ namespace FangsHonor.Sat
             string blocat = t.blocat?.Invoke();
             if (blocat != null)
             {
+                if (ambianta != null) ambianta.Incuiat();
                 interfata?.Mesaj(t.nume, blocat);
                 return;
             }

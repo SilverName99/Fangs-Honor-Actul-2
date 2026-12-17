@@ -114,6 +114,25 @@ Propus de Claude:
   - păsările din curte în spatele casei;
   - Miriam pusă bine în fața oalei.
   - Autorului îi plac mult găinile.
+- **Făcute: taverna și piața** (18 decembrie 2026, cerute de autor; autorul nu le-a văzut încă). Detaliile sunt în `Surse/Baum/README.md`.
+  - **Taverna**:
+    - curtea, cu firma care se leagănă și felinarele;
+    - sala, cu lume după oră, Agnes și Roderick, lumânări, vatră;
+    - camera de sus;
+    - pivnița.
+  - **Piața**:
+    - copertine în vânt;
+    - apa fântânii;
+    - porumbei, generați;
+    - taraba negustorului și Miriam la tarabe.
+  - **Sunetele, cum le-a descris autorul**:
+    - ca în Actul 1, cu fișierele de pe site;
+    - volumul fiecărui fișier;
+    - ușa încuiată;
+    - sunetul zonei pentru locurile fără sunet propriu.
+  - **Ales de Claude**: camera de sus și pivnița sunt deschise, ca după misiunile lui Agnes din Actul 1.
+  - **De hotărât**: unde stau Bram, Elian și Finn (lipsesc și din tavernă).
+  - 1,5 credite (porumbeii).
 
 ## Harta: Aldenor > sector > locuri de interes
 

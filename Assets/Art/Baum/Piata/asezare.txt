@@ -1,0 +1,10 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+tenda_stanga|702.00|156.00|1.0000
+tenda_stanga_noapte|702.00|156.00|1.0000
+tenda_dreapta|1292.00|178.00|1.0000
+tenda_dreapta_noapte|1292.00|178.00|1.0000
+cer|0.00|0.00|1.0000
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+negustor|-0.04|256.50|1.0746
+miriam|1408.71|388.58|2.0000

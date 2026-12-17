@@ -18,6 +18,8 @@ Surse/Baum/harta.txt), ca în Actul 1:
 - personajele („personaj=”), puse ca piesele, fără noapte și fără strălucire;
 - noaptea făcută din zi („noapte_din_zi=1”), pentru locurile fără imagine de noapte: ca tenta de noapte a Actului 1
   (rgba(40,60,135,0.65), înmulțită);
+- alte imagini de fundal între ore („varianta_fundal=<imagine>|<de la>|<până la>|<zi sau noapte>”): peste imaginea de zi
+  (sala tavernei la prânz, plină seara) sau în locul celei de noapte (taverna luminată cât e deschisă);
 - cerul („cer=<până la y>”), din imaginea de zi: pixelii albaștri și norii albi de sus, legați de marginea de sus, ca
   mască: păsările zboară doar pe cer, deci prin spatele casei și al copacilor.
 
@@ -245,6 +247,21 @@ def main():
         nt[..., :3] *= np.float32([1 - 0.65 + 0.65 * 40 / 255, 1 - 0.65 + 0.65 * 60 / 255, 1 - 0.65 + 0.65 * 135 / 255])
         fundaluri.append(nt)
     sufixe = ['', '_noapte']
+    nume_fundal = ['fundal', 'fundal_noapte'][:len(fundaluri)]
+    nz = nn = 0
+    for linie in spec.get('varianta_fundal', []):
+        f = linie.split('|')
+        img = incarca(os.path.join(radacina, f[0]))
+        if img.shape[:2] != (H, W):
+            img = redimensioneaza(img, W, H)
+        img[..., 3] = 1.0
+        fundaluri.append(img)
+        if f[3] == 'noapte':
+            nn += 1
+            nume_fundal.append(f'fundal_vn{nn}')
+        else:
+            nz += 1
+            nume_fundal.append(f'fundal_vz{nz}')
 
     def poligon(text):
         return [tuple(float(c) for c in q.split(',')) for q in text.split()]
@@ -261,9 +278,10 @@ def main():
         moale = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8)
         umplut = cv2.dilate(m.astype(np.uint8), np.ones((7, 7), np.uint8))
         for i, img in enumerate(fundaluri):
-            bucata = img.copy()
-            bucata[..., 3] = moale
-            scrie(did + sufixe[i], bucata[y0:y1, x0:x1], x0, y0, 1.0)
+            if i < 2:
+                bucata = img.copy()
+                bucata[..., 3] = moale
+                scrie(did + sufixe[i], bucata[y0:y1, x0:x1], x0, y0, 1.0)
             rgb = (np.clip(img[..., :3], 0, 1) * 255).astype(np.uint8)
             img[..., :3] = cv2.inpaint(rgb, umplut, 6, cv2.INPAINT_TELEA).astype(np.float32) / 255
 
@@ -276,9 +294,10 @@ def main():
         sub = np.clip((rows - ylin[None, :]) / 1.5 + 0.5, 0, 1)           # 1 sub linie, cu o margine moale
         banda = ((rows >= ylin[None, :] - 2) & (rows <= ylin[None, :] + 26)).astype(np.uint8)
         for i, img in enumerate(fundaluri):
-            fata = img.copy()
-            fata[..., 3] = sub
-            scrie('fata' + sufixe[i], fata, 0, 0, 1.0)
+            if i < 2:
+                fata = img.copy()
+                fata[..., 3] = sub
+                scrie('fata' + sufixe[i], fata, 0, 0, 1.0)
             rgb = (np.clip(img[..., :3], 0, 1) * 255).astype(np.uint8)
             img[..., :3] = cv2.inpaint(rgb, banda, 8, cv2.INPAINT_TELEA).astype(np.float32) / 255
 
@@ -302,7 +321,7 @@ def main():
 
     for i, img in enumerate(fundaluri):
         img = benzi_pe(img, 0, 1.0, benzi, tranzitie, margine=True)
-        scrie('fundal' + sufixe[i], img, 0, 0, 1.0)
+        scrie(nume_fundal[i], img, 0, 0, 1.0)
 
     variante = {}
     for v in spec.get('varianta', []):

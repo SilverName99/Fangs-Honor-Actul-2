@@ -1,0 +1,9 @@
+# Pivnița lui Agnes (Actul 1: taverna/pivnita), sub sală. E luminată doar de felinare: nu o schimbă momentul zilei.
+fundal=Surse/Baum/taverna/taverna_pivnita.png
+fara_lumina=1
+# ---- Viața (Claude) ----
+lumina=1020|232|170|0|24|0.4|0|1
+lumina=760|410|90|0|24|0.35|0|1
+lumina=544|464|90|0|24|0.35|0|1
+# praful care plutește în lumina felinarului (mereu: „|mereu” la capăt)
+praf=1020|440|520|420|0|0|24|4|mereu

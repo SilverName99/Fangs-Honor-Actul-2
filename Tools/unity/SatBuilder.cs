@@ -18,6 +18,10 @@
 //         loc=, contur= make the view; and, here only:
 //         blocat=<place>|<place in the program>|<line of the program>|<what Vale says>   locked while that line holds
 //   sound=<view>|<day>|<night or empty>|<volume>|<night volume>|<muffled 0..2>|<at night>|<layer or empty>|<layer volume>
+//         (a view with no sound line hears its zone's, a zone the map's)
+//   sound_hour=<view>|<audio>|<from>|<to>|<volume>|<muffled 0..2>   another sound between two hours (the first that holds)
+//   file_volume=<audio>|<factor>           how loud a file is against the others (Act 1: volume_sunete.json)
+//   locked=<audio>                         a locked door
 //   weather=<file>                         rain and fog (MomentulZilei's weather, key V), from a file of lines:
 //         vreme=<name>|<light left 0..1>|<greyer 0..1>|<fog 0..1>|<rain 0..1>|<torch light left>   start=<1-based>
 //         ceata_desime=<the veil over everything at full fog>   ceata_plutire=<the drifting fog at full fog>
@@ -120,6 +124,21 @@ public static class SatBuilder
 
     const string VantPath = "Assets/Art/Baum/Efecte/Vant.mat";
 
+    /// <summary>A wind material of its own (the awnings move less and in more waves than the washing).</summary>
+    static Material VantMat(string id, float departe, float unde, float viteza)
+    {
+        string path = $"Assets/Art/Baum/Efecte/Vant_{id}.mat";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (mat == null)
+        {
+            mat = new Material(VantMat()) { name = "Vant_" + id };
+            AssetDatabase.CreateAsset(mat, path);
+        }
+        mat.SetVector("_Unde", new Vector4(departe, unde, viteza, 0.25f));
+        EditorUtility.SetDirty(mat);
+        return mat;
+    }
+
     static Material VantMat()
     {
         var mat = AssetDatabase.LoadAssetAtPath<Material>(VantPath);
@@ -220,6 +239,12 @@ public static class SatBuilder
         nav.ambianta = amb;
         amb.pasi = Sunet(All(spec, "steps").FirstOrDefault());
         amb.usa = Sunet(All(spec, "door").FirstOrDefault());
+        amb.usaIncuiata = Sunet(All(spec, "locked").FirstOrDefault());
+        foreach (var line in All(spec, "file_volume"))
+        {
+            var f = F(line);
+            amb.volumeFisiere.Add(new AmbiantaSat.VolumFisier { sunet = Sunet(f[0]), cat = P(f[1]) });
+        }
         foreach (var line in All(spec, "at_hour"))
         {
             var f = F(line);
@@ -253,7 +278,27 @@ public static class SatBuilder
                 v.strat = Sunet(s[7]);
                 v.volumStrat = s.Length > 8 && s[8] != "" ? P(s[8]) : 1f;
             }
+            foreach (var so in All(spec, "sound_hour").Select(F).Where(x => x[0] == v.id))
+                v.laOre.Add(new VedereSat.SunetLaOra { sunet = Sunet(so[1]), de = Ora(so[2]), pana = Ora(so[3]), volum = P(so[4]), infundat = int.Parse(so[5], CI) });
             nav.vederi.Add(v);
+        }
+        // a place without a sound of its own has its zone's, a zone without one the map's (as in Act 1)
+        foreach (var v in nav.vederi)
+        {
+            if (v.ambiantaZi != null) continue;
+            for (var p = nav.vederi.Find(x => x.id == v.parinte); p != null; p = nav.vederi.Find(x => x.id == p.parinte))
+                if (p.ambiantaZi != null)
+                {
+                    v.ambiantaZi = p.ambiantaZi;
+                    v.ambiantaNoapte = p.ambiantaNoapte;
+                    v.volum = p.volum;
+                    v.volumNoapte = p.volumNoapte;
+                    v.infundat = p.infundat;
+                    v.infundatNoapte = p.infundatNoapte;
+                    if (v.laOre.Count == 0) v.laOre.AddRange(p.laOre);
+                    log.Append($"{v.id} hears {p.id}; ");
+                    break;
+                }
         }
     }
 
@@ -395,8 +440,24 @@ public static class SatBuilder
         var fundal = new GameObject("Fundal");
         fundal.transform.SetParent(spate, false);
         var zn = fundal.AddComponent<ZiNoapte>();
-        zn.zi = Pune(dosar, az, "fundal", fundal.transform, 0, false);
-        if (az.ContainsKey("fundal_noapte")) zn.noapte = Pune(dosar, az, "fundal_noapte", fundal.transform, 1, false);
+        var matFundal = spec.TryGetValue("fara_lumina", out var fl) && fl[0] == "1" ? Neluminat : null;
+        zn.zi = Pune(dosar, az, "fundal", fundal.transform, 0, false, matFundal);
+        if (az.ContainsKey("fundal_noapte")) zn.noapte = Pune(dosar, az, "fundal_noapte", fundal.transform, 5, false, matFundal);
+        int vz = 0, vn = 0;
+        foreach (var line in All(spec, "varianta_fundal"))
+        {
+            var f = F(line);
+            if (f[3] == "noapte")
+            {
+                vn++;
+                zn.variante.Add(new ZiNoapte.Varianta { imagine = Pune(dosar, az, $"fundal_vn{vn}", fundal.transform, 5 + vn, false, matFundal), de = P(f[1]), pana = P(f[2]) });
+            }
+            else
+            {
+                vz++;
+                zn.peste.Add(new ZiNoapte.Varianta { imagine = Pune(dosar, az, $"fundal_vz{vz}", fundal.transform, vz, false, matFundal), de = P(f[1]), pana = P(f[2]) });
+            }
+        }
 
         // the places you can click
         var locuri = new Dictionary<string, TintaSat>();
@@ -483,14 +544,32 @@ public static class SatBuilder
             var did = F(line)[0];
             var go = new GameObject("Decupaj " + did);
             go.transform.SetParent(spate, false);
-            var zd = go.AddComponent<ZiNoapte>();
-            var mat = VantMat();
-            zd.zi = Pune(dosar, az, did, go.transform, 2, false, mat);
-            zd.zi.gameObject.AddComponent<CuLuminaSat>();
+            // swinging on a hinge (the tavern's sign), or moving in the wind (the washing, the awnings)
+            var leagana = All(spec, "leagana").Select(F).FirstOrDefault(x => x[0] == did);
+            Transform tinta = go.transform;
+            Material mat = null;
+            if (leagana != null)
+            {
+                go.transform.position = Px(leagana[1], leagana[2]);
+                var lg = go.AddComponent<LeganareSat>();
+                lg.grade = P(leagana[3]);
+                lg.perioada = P(leagana[4]);
+                var z0 = new GameObject("Imagini");
+                z0.transform.SetParent(go.transform, false);
+                tinta = z0.transform;
+            }
+            else
+            {
+                var vf = All(spec, "vant").Select(F).FirstOrDefault(x => x[0] == did);
+                mat = vf != null ? VantMat(did, P(vf[1]), P(vf[2]), P(vf[3])) : VantMat();
+            }
+            var zd = tinta.gameObject.AddComponent<ZiNoapte>();
+            zd.zi = Pune(dosar, az, did, tinta, 12, false, mat);
+            if (mat != null) zd.zi.gameObject.AddComponent<CuLuminaSat>();
             if (az.ContainsKey(did + "_noapte"))
             {
-                zd.noapte = Pune(dosar, az, did + "_noapte", go.transform, 3, false, mat);
-                zd.noapte.gameObject.AddComponent<CuLuminaSat>();
+                zd.noapte = Pune(dosar, az, did + "_noapte", tinta, 13, false, mat);
+                if (mat != null) zd.noapte.gameObject.AddComponent<CuLuminaSat>();
             }
         }
 
@@ -501,7 +580,7 @@ public static class SatBuilder
             var picioare = new GameObject("Personaj " + f[0]);
             picioare.transform.SetParent(spate, false);
             picioare.transform.position = Lume(P(f[2]), P(f[3]));
-            var s = Pune(dosar, az, f[0], picioare.transform, 10, false);
+            var s = Pune(dosar, az, f[0], picioare.transform, 20, false);
             s.transform.SetParent(picioare.transform, true);
             var ps = picioare.AddComponent<PersonajSat>();
             ps.de = P(f[5]);
@@ -534,6 +613,13 @@ public static class SatBuilder
     //   decupaj=<id>|<outlines>                                     a piece of the background moving in the wind
     //   paralaxa=<line>                                              the front layer under that line, deeper with the mouse
     //   noapte_din_zi=1                                              a night made from the day (Act 1's night tint)
+    //   varianta_fundal=<picture>|<from>|<to>|<zi or noapte>          another background between two hours: over the day
+    //                                                               one, or in place of the night one
+    //   fara_lumina=1                                                not lit by the moment (a cellar)
+    //   leagana=<cut-out id>|<hinge x>|<hinge y>|<degrees>|<period>  a cut-out swinging on its hinge (the tavern's sign)
+    //   vant=<cut-out id>|<how far>|<waves>|<speed>                  how a cut-out moves in the wind (the awnings)
+    //   fantana=<x>|<y>|<speed x px/s>                                water running from a spout
+    //   gaini=<x>|<y>|<w>|<h>|<how many>[|<gaina or porumbel>|<height px>]   the birds of a yard or a square
     //   drum=<name>|<x,y x,y ...>                                  a path the villagers walk
     //   trecatori=<how many>|<from>|<to>|<the cart's path>         villagers (and the cart) on the paths
     const string Efecte = "Assets/Art/Baum/Efecte";
@@ -738,7 +824,7 @@ public static class SatBuilder
             var f = F(line);
             var c = Px(f[0], f[1]);
             float px = P(f[2]);
-            var ps = Particule(viata, "Foc", c, AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 5);   // behind Miriam (10)
+            var ps = Particule(viata, "Foc", c, AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 14);   // behind the people (20)
             var main = ps.main;
             main.startLifetime = new ParticleSystem.MinMaxCurve(0.35f, 0.7f);
             main.startSpeed = new ParticleSystem.MinMaxCurve(0.25f, 0.55f);
@@ -796,7 +882,7 @@ public static class SatBuilder
         foreach (var line in All(spec, "abur"))
         {
             var f = F(line);
-            var ps = Particule(viata, "Abur", Px(f[0], f[1]), Particule("Fum", $"{Efecte}/fum.png", false), 6);
+            var ps = Particule(viata, "Abur", Px(f[0], f[1]), Particule("Fum", $"{Efecte}/fum.png", false), 15);
             var main = ps.main;
             main.startLifetime = new ParticleSystem.MinMaxCurve(2.2f, 3.4f);
             main.startSpeed = new ParticleSystem.MinMaxCurve(0.12f, 0.22f);
@@ -830,6 +916,44 @@ public static class SatBuilder
             n++;
         }
 
+        // water running from a spout into a trough (the market's fountain)
+        foreach (var line in All(spec, "fantana"))
+        {
+            var f = F(line);
+            var ps = Particule(viata, "Fantana", Px(f[0], f[1]), Particule("Fum", $"{Efecte}/fum.png", false), 16);
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.32f, 0.4f);
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.035f, 0.06f);
+            main.startColor = new Color(0.85f, 0.92f, 1f, 0.8f);
+            main.gravityModifier = 0.55f;
+            main.maxParticles = 300;
+            var em = ps.emission;
+            em.rateOverTime = 160f;
+            var sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Circle;
+            sh.radius = 0.01f;
+            var vel = ps.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.World;
+            vel.x = new ParticleSystem.MinMaxCurve(P(f[2]) / 100f * 0.9f, P(f[2]) / 100f * 1.1f);
+            vel.y = new ParticleSystem.MinMaxCurve(-0.15f, -0.05f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                      new[] { new GradientAlphaKey(0.9f, 0f), new GradientAlphaKey(0.7f, 0.8f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            var fs = ps.gameObject.AddComponent<FumSat>();   // coloured by the light, always running
+            fs.culoare = new Color(0.85f, 0.92f, 1f, 0.75f);
+            fs.rata = 160f;
+            fs.noaptea = 0.6f;
+            fs.de = 0f;
+            fs.pana = 24f;
+            n++;
+        }
+
         // dust shining in the sunbeams through a window
         foreach (var line in All(spec, "praf"))
         {
@@ -856,7 +980,7 @@ public static class SatBuilder
             noise.strength = 0.05f;
             noise.frequency = 0.3f;
             var pa = ps.gameObject.AddComponent<ParticuleSat>();
-            pa.fel = ParticuleSat.Fel.Praf;
+            pa.fel = f.Length > 8 && f[8] == "mereu" ? ParticuleSat.Fel.IntreOre : ParticuleSat.Fel.Praf;   // a cellar's dust: always
             pa.de = P(f[5]);
             pa.pana = P(f[6]);
             pa.rata = P(f[7]);
@@ -913,9 +1037,10 @@ public static class SatBuilder
             gs.mijloc = new Vector2(P(f[0]), P(f[1]));
             gs.marime = new Vector2(P(f[2]), P(f[3]));
             gs.cate = int.Parse(f[4], CI);
-            gs.inaltime = 46f;
-            for (int i = 1; File.Exists($"{Efecte}/gaina_{i}.png"); i++)
-                gs.feluri.Add(new GainiSat.Fel { sta = Efect($"gaina_{i}", new Vector2(0.5f, 0.04f)), ciuguleste = Efect($"gaina_{i}c", new Vector2(0.5f, 0.04f)) });
+            string fel = f.Length > 5 ? f[5] : "gaina";
+            gs.inaltime = f.Length > 6 ? P(f[6]) : 46f;
+            for (int i = 1; File.Exists($"{Efecte}/{fel}_{i}.png"); i++)
+                gs.feluri.Add(new GainiSat.Fel { sta = Efect($"{fel}_{i}", new Vector2(0.5f, 0.04f)), ciuguleste = Efect($"{fel}_{i}c", new Vector2(0.5f, 0.04f)) });
             n++;
         }
 

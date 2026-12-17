@@ -7,7 +7,8 @@ namespace FangsHonor.Sat
     /// <summary>
     /// A picture of the village with its day and night versions (Act 1): the night one, drawn over the day one, shows as
     /// the night comes (<see cref="TimpSat.Noapte"/>). A variant takes the night picture's place between two hours (the
-    /// tavern lit and full of people until it closes); the change between them fades over a second.
+    /// tavern lit and full of people until it closes); the change between them fades over a second. Other pictures may
+    /// show over the day one between two hours, day or night (the taproom at lunch, in the afternoon, full at night).
     /// </summary>
     public class ZiNoapte : MonoBehaviour
     {
@@ -26,15 +27,33 @@ namespace FangsHonor.Sat
         public bool stingeZiua;
         public List<Varianta> variante = new List<Varianta>();
 
+        [Tooltip("Peste imaginea de zi, între ore, și ziua și noaptea (sala tavernei la prânz, după-amiază, plină).")]
+        public List<Varianta> peste = new List<Varianta>();
+
         [Tooltip("Cât ține trecerea de la o variantă la alta, în secunde.")]
         public float trecere = 1f;
 
-        float[] m_Pondere;
+        float[] m_Pondere, m_Peste;
 
         void Awake()
         {
             m_Pondere = new float[variante.Count + 1];
             Pune(Alege(), 1f);
+            m_Peste = new float[peste.Count];
+            PunePeste(1f);
+        }
+
+        void PunePeste(float pas)
+        {
+            int ales = -1;
+            for (int i = 0; i < peste.Count && ales < 0; i++)
+                if (TimpSat.Intre(TimpSat.Ora, peste[i].de, peste[i].pana))
+                    ales = i;
+            for (int i = 0; i < peste.Count; i++)
+            {
+                m_Peste[i] = Mathf.MoveTowards(m_Peste[i], i == ales ? 1f : 0f, pas);
+                Alfa(peste[i].imagine, m_Peste[i]);
+            }
         }
 
         int Alege()
@@ -55,6 +74,7 @@ namespace FangsHonor.Sat
         void LateUpdate()
         {
             Pune(Alege(), Time.deltaTime / Mathf.Max(0.01f, trecere));
+            PunePeste(Time.deltaTime / Mathf.Max(0.01f, trecere));
             float n = TimpSat.Noapte;
             if (stingeZiua) Alfa(zi, 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.4f, 1f, n)));
             Alfa(noapte, n * m_Pondere[0]);

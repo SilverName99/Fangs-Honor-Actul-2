@@ -1,0 +1,10 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+fundal|0.00|0.00|1.0000
+fundal_vz1|0.00|0.00|1.0000
+fundal_vz2|0.00|0.00|1.0000
+fundal_vz3|0.00|0.00|1.0000
+agnes_dimineata|827.61|383.18|2.0000
+agnes|1029.49|420.88|2.0000
+roderick|1584.91|372.82|0.7925
+roderick_seara|621.45|356.40|2.0000
+contur_pivnita|218.05|620.10|2.0000

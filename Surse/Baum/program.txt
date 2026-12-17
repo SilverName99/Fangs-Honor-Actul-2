@@ -21,3 +21,8 @@ p=bucatarie|07:00|11:00|Miriam face micul dejun
 p=bucatarie|18:00|23:00|Miriam pregătește cina
 p=camera_mama|11:00|14:00|Miriam coase
 p=camera_mama|23:00|07:00|Miriam doarme
+# pe ușa sălii tavernei, din curtea ei
+p=parter|09:00|12:00|Agnes pregătește taverna
+p=parter|16:00|02:00|Agnes e la tejghea
+p=parter|14:00|24:00|Roderick e înăuntru
+p=parter|02:00|09:00|Taverna e închisă

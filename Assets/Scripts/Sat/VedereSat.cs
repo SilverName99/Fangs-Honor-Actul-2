@@ -34,5 +34,17 @@ namespace FangsHonor.Sat
         [Tooltip("Un al doilea sunet, clar, peste ambianță (focul din vatră).")]
         public AudioClip strat;
         [Range(0f, 1f)] public float volumStrat = 1f;
+
+        [System.Serializable]
+        public class SunetLaOra
+        {
+            public AudioClip sunet;
+            public float de, pana;
+            [Range(0f, 1f)] public float volum = 1f;
+            public int infundat;
+        }
+
+        [Tooltip("Între ore, alt sunet în locul ambianței (taverna închisă: satul; Actul 1, data/sunete.json): primul care se potrivește.")]
+        public System.Collections.Generic.List<SunetLaOra> laOre = new System.Collections.Generic.List<SunetLaOra>();
     }
 }

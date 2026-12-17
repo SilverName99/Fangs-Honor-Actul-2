@@ -113,3 +113,41 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
 - Păsările din curte zboară doar pe cer (`cer=`: masca cerului, din imaginea de zi), deci prin spatele casei și al copacilor.
 - Miriam amestecă în oală stând pe dalele din fața vetrei, cu lingura în oală. Actul 1 o punea lângă masă. Focul și
   aburul se desenează acum în spatele ei, nu peste rochie.
+
+## Taverna și piața (făcute pe 18 decembrie 2026)
+
+- **Imaginile** (zona, sala, camera de sus, pivnița, piața fără prizonier) și personajele lor sunt luate de pe
+  site-ul Actului 1 (`assets/locations`, `assets/sprites`, fără parolă), în `taverna/` și `piata/`.
+- **Taverna, ca în Actul 1**:
+  - curtea, cu scările spre camera de sus și ușa sălii (contururile din `taverna.json`);
+  - noaptea e luminată și plină cât e deschisă. Actul 1 o arăta așa doar de la 23; aici de când se întunecă, ca ferestrele de pe hartă;
+  - bătrânul Hagen la masa lui, cu tabla (11–22), și Agnes care servește afară (12–16).
+- **Sala**:
+  - goală dimineața, cu lume la prânz (12–14), după-amiaza (14–18) și plină seara (18–2). Sunt imaginile Actului 1, puse peste cea goală după oră (`varianta_fundal=`);
+  - Agnes (9–12 și 16–2) și Roderick (14–18, seara 18–24) sunt după programul Actului 1. Bram lipsește până se hotărăște unde stă;
+  - e luminată de lumânări: noaptea rămâne cum e pictată.
+- **Camera de sus și pivnița**: în Actul 1 se deschideau cu misiunile lui Agnes. Aici sunt deschise, ca după ele (ales de Claude).
+  - Camera de sus n-are imagine de noapte, deci se face din zi.
+  - Pivnița e luminată doar de felinare, deci n-o schimbă ora (`fara_lumina=1`).
+- **Viața tavernei** (Claude):
+  - firma cu halba se leagănă în lanțuri (`leagana=`);
+  - fum din horn și felinarele de la ușă aprinse seara;
+  - frunze, păsări pe cer, lilieci, licurici, ceață, nori;
+  - în sală: lumânările și felinarele pâlpâie, focul din vatră și praful din lumina ferestrei;
+  - sus: praful în raza de soare, felinarul și lumânările seara;
+  - în pivniță: felinarele și praful din lumina lor.
+- **Piața, ca în Actul 1**: fără prizonier. Taraba negustorului se vede dimineața, la amiază și seara, iar Miriam se uită la tarabe între 14 și 18.
+- **Viața pieței** (Claude):
+  - copertinele tarabelor fâlfâie în vânt (`vant=`: mai încet decât rufele);
+  - apa curge din țeava fântânii (`fantana=`);
+  - porumbei care ciugulesc prin piață ziua (generați, Seedream 5.5, 1,5 credite);
+  - frunze, păsări pe cer, lilieci, licurici, ceață, nori.
+- **Sunetele, ca în Actul 1** (`data/sunete.json`), cu fișierele luate de pe site (`assets/sunete`):
+  - taverna se aude înfundat de afară și de sus, clar în sală, și mai încet din pivniță;
+  - cât e închisă, de afară și de sus se aude satul (2–5 noaptea, 5–9 ziua);
+  - piața ziua, satul noaptea și de la 20;
+  - volumul fiecărui fișier vine din `volume_sunete.json` (`file_volume=`);
+  - la ușa încuiată (camera mamei, noaptea) se aude `usa_incuiata`;
+  - un loc fără sunet al lui îl ia pe al zonei, iar o zonă pe al hărții;
+  - același fișier nu repornește de la un loc la altul: i se potrivesc doar volumul și filtrul.
+- **Credite**: 1,5 (porumbeii): 1118,75 → 1117,25.

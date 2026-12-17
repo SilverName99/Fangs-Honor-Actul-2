@@ -28,8 +28,18 @@ namespace FangsHonor.Sat
 
         public List<LaOra> laOre = new List<LaOra>();
 
-        [Tooltip("Pașii (hartă ↔ zonă) și ușa (zonă ↔ cameră).")]
-        public AudioClip pasi, usa;
+        [Tooltip("Pașii (hartă ↔ zonă), ușa (zonă ↔ cameră) și ușa încuiată.")]
+        public AudioClip pasi, usa, usaIncuiata;
+
+        [System.Serializable]
+        public class VolumFisier
+        {
+            public AudioClip sunet;
+            public float cat = 1f;
+        }
+
+        [Tooltip("Cât de tare e fiecare fișier față de celelalte (Actul 1: data/aranjare/volume_sunete.json).")]
+        public List<VolumFisier> volumeFisiere = new List<VolumFisier>();
 
         class Sursa
         {
@@ -49,6 +59,15 @@ namespace FangsHonor.Sat
 
         public void Pasi(bool interior) => Efect(interior ? usa : pasi, interior ? 0.8f : 0.55f);
 
+        public void Incuiat() => Efect(usaIncuiata, 0.8f);
+
+        float CatDeTare(AudioClip c)
+        {
+            foreach (var v in volumeFisiere)
+                if (v.sunet == c) return v.cat;
+            return 1f;
+        }
+
         public void Efect(AudioClip c, float volum)
         {
             if (c == null) return;
@@ -57,7 +76,7 @@ namespace FangsHonor.Sat
                 m_Efect = gameObject.AddComponent<AudioSource>();
                 m_Efect.playOnAwake = false;
             }
-            m_Efect.PlayOneShot(c, volum * volumGeneral);
+            m_Efect.PlayOneShot(c, volum * volumGeneral * CatDeTare(c));
         }
 
         Sursa Ia(AudioClip c)
@@ -79,7 +98,27 @@ namespace FangsHonor.Sat
         {
             foreach (var s in m_Surse.Values) s.tinta = 0f;
             float n = TimpSat.Noapte;
+            VedereSat.SunetLaOra acum = null;
             if (m_V != null)
+                foreach (var l in m_V.laOre)
+                    if (l.sunet != null && TimpSat.Intre(TimpSat.Ora, l.de, l.pana))
+                    {
+                        acum = l;
+                        break;
+                    }
+            if (acum != null)
+            {
+                var s = Ia(acum.sunet);
+                s.tinta = acum.volum;
+                s.taiere = k_Taiere[Mathf.Clamp(acum.infundat, 0, 2)];
+                if (m_V.strat != null)
+                {
+                    var st = Ia(m_V.strat);
+                    st.tinta = Mathf.Max(st.tinta, m_V.volumStrat);
+                    st.taiere = 22000f;
+                }
+            }
+            else if (m_V != null)
             {
                 var v = m_V;
                 bool doarZi = v.ambiantaNoapte == null || v.ambiantaNoapte == v.ambiantaZi;
@@ -106,7 +145,7 @@ namespace FangsHonor.Sat
             float pas = Time.deltaTime / Mathf.Max(0.05f, trecere);
             foreach (var s in m_Surse.Values)
             {
-                float t = s.tinta * volumGeneral;
+                float t = s.tinta * volumGeneral * CatDeTare(s.a.clip);
                 s.a.volume = Mathf.MoveTowards(s.a.volume, t, pas);
                 // the muffling moves in octaves, so a door closing sounds like one
                 float lg = Mathf.MoveTowards(Mathf.Log(s.f.cutoffFrequency, 2f), Mathf.Log(s.taiere, 2f), pas * 6f);
