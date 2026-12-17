@@ -48,6 +48,14 @@ Propus de Claude:
 - **Sătucul** (propus de Claude, acceptat de autor): e **o stație de cai a regelui**, de unde pleacă de generații mesagerii spre Altaris. Boierul a trimis deja vești despre orci, dar niciun mesager nu s-a mai întors: iscoadele orcilor pândesc drumul mare. De aceea Altaris nu știe nimic. **De ce n-au cucerit orcii sătucul** (decis de autor, după propunerea lui Claude): orcii sunt în Aldenor de ani buni (în Actul 1, războiul ține de 10 ani), iar sătucul le plătește **bir în animale**, ca Baum în monede, deci îl lasă în pace fiindcă le e de folos. Caii sunt prea firavi pentru orci, dar animalele pe care merg doi îi duc; sătucul mai are doar câteva, iar cel dat lui Vale **era promis orcilor**: e un sacrificiu. Boierul trimite pe ascuns mesageri spre Altaris, dar nu mai aude nimic de la ei; de aici povestea arcașei și misiunea grupului.
 - **Animalul pe care merg doi** (pe lângă un cal; decis de autor): seamănă puțin cu un zimbru, dar e un animal care nu există în lumea reală. Se generează întâi el, apoi Osaryon. **Cum arată** (ales de autor, 15 decembrie 2026): trup greu și musculos de zimbru, cu cocoașă, o coamă crem, ca de leu, pe ceafă și pe umeri (mai scurtă decât în prima variantă, ca să încapă șaua), blană ruginie, fără coarne, fața blândă, ochi aurii, coadă cu smoc, copite despicate. **Numele speciei: zimbrac** (ales de autor, dintre propunerile lui Claude). **Șaua**: o singură șa lungă, pentru doi, cu două locuri și un mic despărțitor între ele, scări pentru fiecare, căpăstru care înconjoară botul și un singur frâu pe fiecare parte, până la locul din față; desagi și o pătură făcută sul în spate. E și în Codexul Aldariei (cap. 7, „Animalele oamenilor”). Cel primit de Vale poate avea și un nume al lui (de hotărât).
 
+## Satul Baum în Actul 2 (decis de autor, 17 decembrie 2026)
+
+- Jocul începe în Baum (cele două zile de rămas-bun), deci satul se face acum, după drum și luptă.
+- **Fiecare zonă e „vie”** în cele 4 momente ale zilei (dimineață, amiază, seară, noapte). Sesiunea are mână liberă și poate adăuga lucruri noi, cu **10, cel mult 20 de credite pe zonă**.
+- Se începe cu **harta satului** și **zona casei lui Vale**.
+- Sursele: imaginile Actului 1 din folderul „Fangs&Honor Visual Novel” și datele Actului 1 de pe GitHub (`SilverName99/Fangs-Honor-Visual-Novel`: locurile, aranjarea, programul personajelor), doar citite. **Propus de Claude**: nu e nevoie de parola editorului; nicio parolă nu se scrie în repo.
+- **De hotărât**: cum arată satul la 3 zile după eliberare (poarta liberă, piața fără prizonier; acoperișul casei, reparat sau nu).
+
 ## Harta: Aldenor > sector > locuri de interes
 
 - **Harta Aldenorului e împărțită în sectoare** (decis de autor; cel mai probabil și în lore). Deocamdată se numesc „Sectorul 1, 2, 3...”; numele vin mai târziu.
