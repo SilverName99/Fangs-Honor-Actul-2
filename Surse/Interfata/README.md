@@ -323,3 +323,21 @@ Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar refer
   - **PROVIZORIU** (propus de Claude): piesele, armura lor și setul. Armura din echipament se vede, dar încă nu intră în luptă, iar înfățișarea cu tot setul vine când se desenează.
 - `python Tools/img/interfata_v2.py` taie și pregătește toate piesele noi.
 - **Credite**: 20 (1080,25 → 1060,25). Interfața are acum 46,5 din cele 100.
+
+## A treia trecere (18 decembrie 2026)
+
+- **Interfața încape toată pe orice ecran**: pânza se lărgește (Expand), deci tot dreptunghiul de 1920×1080 se vede. În fereastra Game din Editor, mai lată, semnele cărții ieșeau tăiate sus.
+- **Semnele de carte sunt butoane întregi** (cerut de autor: „butoane, nu jumătăți de butoane”): aceeași catifea, cu șnurul auriu și jos (`SemnButon.png`, făcut din semnul vechi în `interfata_v2.py`). Stau întregi pe marginea de sus a cărții, iar cel deschis e ridicat și luminat.
+- **În spatele ferestrelor** (cartea, inventarul, echipamentul), ecranul e estompat (cerut de autor). Se copiază la deschidere și se estompează de câteva ori, pe o copie mică (`FundalEstompat.cs`, `Resources/Interfata/EstompareEcran.shader`).
+- **Echipamentul are „‹ Înapoi”** când e deschis din carte sau din inventar, și te întoarce acolo. Deschis altfel, are „Închide”. Esc și un clic pe lângă fac la fel.
+- **Haina** are locul în dreapta personajului, lângă mâna a doua (cerut de autor).
+- **Înălțimile**: Elian e cel mai înalt, Vale e cu foarte puțin mai scund, iar Finn e aproape cât Vale (cerut de autor). Toți trei sunt la aceeași măsură, în aceeași ramă (puțin mai mare).
+- **Personajele stau pe pământ**: în imaginile abilităților din carte și în A-pose, tălpile stau pe o pată de lumină caldă, cu o umbră scurtă sub ele, ca pe pământul din luptă (cerut de autor: nu ca un abțibild). Tălpile se găsesc singure, din imaginea fiecăruia.
+- **Inventarul, partea stângă** (cerut de autor: altceva decât arma și setul). Pentru fiecare: fața, cu numele centrat sub ea, bara vieții și a armurii (cu ce adaugă echipamentul) și nivelul armurii. Apoi cele patru abilități active (un clic le deschide în carte) și butonul „Echipamentul”.
+- **Rațiile și monedele**: plăcuțele sunt cât textul, iar iconițele sunt mai mici și nu mai ating vârful din stânga.
+- **Cadranul zilei e la jumătate** (cerut de autor). Ora și data stau pe cartușul lor, mai lat decât cadranul, ca să se citească.
+- **Titlurile**: literele sunt cu 15% mai mici, iar benzile au mărimea de dinainte (cerut de autor). Titlurile aurii au o umbră moale.
+- **La mouse**: butoanele (cele pătrate de sus, „Înapoi”, „Închide”, semnele, căsuțele cu obiecte, abilitățile, fețele) cresc puțin și se apasă la clic.
+- **Sătenii de pe harta satului**, jos, unde harta e estompată, sunt și ei estompați, cu atât mai tare cu cât sunt mai jos (`Mers.shader`, `TrecatoriSat.estompare`).
+- **Hărțile**: în locul lui „Înapoi” e acum o iconiță cu o hartă (cerut de autor). În sat, harta zonei duce pe harta sectorului; acolo, harta mare duce pe harta Aldenorului. Pe harta Aldenorului, harta zonei duce înapoi în sector. Iconițele sunt generate în stilul iconiței hărții din Actul 1 (`v3/iconite_harta.png`). Detaliile: `Surse/Sector6/README.md` și `Surse/Aldenor/README.md`.
+

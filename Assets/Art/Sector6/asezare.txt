@@ -1,8 +1,16 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
-contur_baum|1049.98|600.01|2.0000
-contur_castel|650.05|260.02|2.0000
-contur_tabara|84.99|315.00|2.0000
-contur_capela|560.00|800.02|2.0000
-contur_apus|-40.00|380.01|2.0000
+contur_baum|1040.77|600.33|2.0000
+contur_castel|837.06|419.97|2.0000
+contur_tabara|703.04|657.03|2.0000
+contur_satuc|-35.01|495.03|2.0000
+contur_copac|1288.06|403.02|2.0000
+contur_tabara_kaiei|1062.08|503.02|2.0000
+contur_pod_ars|1056.90|292.21|2.0000
+contur_poarta_piatra|676.93|122.97|2.0000
+contur_piatra|918.08|117.03|2.0000
+contur_crapatura|1058.62|35.92|2.0000
+contur_fort|1511.94|349.02|2.0000
+contur_turn_tacut|1640.00|183.99|2.0000
+contur_trecatoare|1683.01|412.95|2.0000

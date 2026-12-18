@@ -332,7 +332,7 @@ namespace FangsHonor.Sat
             {
                 bool are = i < p.popasuri.Count;
                 m_Corturi[i].gameObject.SetActive(are);
-                if (are) Pune(m_Corturi[i], HartaSectorului.PeCale(p.puncte, p.popasuri[i] / p.oreMers));
+                if (are) Pune(m_Corturi[i], p.La(p.popasuri[i] / p.oreMers));
             }
             if (m_TintaMica != null)
             {

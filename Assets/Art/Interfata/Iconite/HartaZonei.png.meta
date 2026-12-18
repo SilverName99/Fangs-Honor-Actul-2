@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 385946feb8ccd06489cae8a733bc1a40
+guid: 270b6fcf6a222524abeb65772b825f14
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2163412524300294259
-    second: contur_capela_0
+      213: -4881590414664445857
+    second: HartaZonei_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,11 +49,11 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 9
-  spritePivot: {x: 0, y: 1}
-  spritePixelsToUnits: 200
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: contur_capela_0
+      name: HartaZonei_0
       rect:
         serializedVersion: 2
-        x: 47
-        y: 48
-        width: 387
-        height: 314
+        x: 0
+        y: 0
+        width: 512
+        height: 392
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d87237a75c30af1e0800000000000000
-      internalID: -2163412524300294259
+      spriteID: f5059f2b16b114cb0800000000000000
+      internalID: -4881590414664445857
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      contur_capela_0: -2163412524300294259
+      HartaZonei_0: -4881590414664445857
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

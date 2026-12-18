@@ -122,6 +122,8 @@ namespace FangsHonor.Interfata
         [Header("Iconițele Actului 2 (afară din luptă)")]
         [Tooltip("Generate după iconițele luptei (Tools/img/iconite_actul2.py): butoanele de sus, proviziile, semnele drumului, tabăra.")]
         public Sprite iconRucsac, iconMeniu, iconEcranComplet, iconInapoi, iconRatii, iconMonede, iconConvoi, iconCal, iconZimbrac, iconPeJos, iconObosit, iconFoc, iconLemne, iconVanatoare, iconPansament, iconPovesti, iconHarta, iconCort, iconDesagi;
+        [Tooltip("În locul lui „Înapoi” (cerut de autor): harta zonei (din sat spre harta sectorului) și harta mare (spre harta Aldenorului).")]
+        public Sprite iconHartaZonei, iconHartaMare;
 
         [Header("Vremea")]
         public Sprite vremeSenin;

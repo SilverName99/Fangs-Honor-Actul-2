@@ -69,3 +69,6 @@ p=contrabandist_interior|18:00|03:00|Poate e Jarek
 p=padure_campsite|05:00|10:00|Kaia și Ember, dimineața
 p=padure_campsite|10:00|14:00|Kaia și Ember sunt la vânătoare
 p=padure_campsite|14:00|05:00|Kaia și Ember
+#
+# pe harta Aldenorului: fișa sectorului
+p=sector6|00:00|23:59|Al lui Baum, la capătul de răsărit al drumului mare, sub Munții Străjii.

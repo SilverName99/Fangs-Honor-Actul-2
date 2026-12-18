@@ -143,6 +143,8 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `aliniaza.py original.png editata.png iesire.png` pune o imagine editată de un model (care i-a schimbat proporțiile sau a mutat-o puțin) exact peste originalul ei. Folosește colțurile asemănătoare (ORB) și ignoră părțile schimbate (RANSAC).
 
+`stinge.py intrare.png iesire.png x0,y0,x1,y1 ...` stinge luminile calde (foc, felinar, geam aprins) din zonele date ale unei imagini de noapte (în părți din imagine). Pixelii mai calzi primesc tonul rece al nopții, la aceeași luminozitate, cu marginea zonei moale. Așa a rămas stins Turnul tăcut pe harta Sectorului 6, unde modelul aprinsese un foc.
+
 ## fundal/: straturi de fundal care se repetă (Python)
 
 `tile_h.py in.png out.png` face un strat să se repete fără cusătură pe orizontală.
@@ -310,4 +312,4 @@ Din imaginile generate în `Surse/Tabara/generate`, fiecare tabără cu focul st
 
 ## Piesele celei de-a doua treceri prin interfață: `Tools/img/interfata_v2.py`
 
-Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul de carte, chenarul pătrățelelor, fundalul portretelor, rama vieții, iconițele echipamentului și ale rucsacului (două foi de 2×4). Pregătește și A-pose-urile din `Surse/Echipament`. Totul ajunge în `Assets/Art/Interfata` și `Assets/Resources/Echipament`. Detaliile: `Surse/Interfata/README.md`.
+Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul de carte (și, din el, butonul întreg al semnului), chenarul pătrățelelor, fundalul portretelor, rama vieții, iconițele echipamentului și ale rucsacului (două foi de 2×4). Pregătește și A-pose-urile din `Surse/Echipament`. Totul ajunge în `Assets/Art/Interfata` și `Assets/Resources/Echipament`. Detaliile: `Surse/Interfata/README.md`.

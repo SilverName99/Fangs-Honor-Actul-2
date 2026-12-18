@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7a6aa00630c3e6c41b4208eec9142bf0
+guid: 39e5951021fff1f49b63530d400795d6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2104351301126280141
-    second: contur_apus_0
+      213: -7608749197328658075
+    second: contur_copac_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: contur_apus_0
+      name: contur_copac_0
       rect:
         serializedVersion: 2
-        x: 46
-        y: 46
-        width: 256
-        height: 211
+        x: 47
+        y: 48
+        width: 346
+        height: 310
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dc3534aeb58243d10800000000000000
-      internalID: 2104351301126280141
+      spriteID: 561df2cfaea486690800000000000000
+      internalID: -7608749197328658075
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      contur_apus_0: 2104351301126280141
+      contur_copac_0: -7608749197328658075
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -660,6 +660,7 @@ public static class SatBuilder
                     eticheta = f.Length > 5 && f[5] != "" ? new Vector2(P(f[5].Split(',')[0]), P(f[5].Split(',')[1])) : Vector2.zero,
                     nume = locuri.TryGetValue(f[0], out var lt) ? lt.nume : f[0],
                     vedere = locuri.TryGetValue(f[0], out var lv) ? lv.vedere : "",
+                    mic = f.Length > 6 && f[6].Trim() == "mic",
                 });
             }
             foreach (var line in All(spec, "sector_nod"))
@@ -676,6 +677,7 @@ public static class SatBuilder
                     spre = f[1],
                     puncte = f[2].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).ToList(),
                     teren = f.Length > 3 ? f[3] : "",
+                    ore = f.Length > 4 && f[4].Trim() != "" ? P(f[4]) : 0f,
                 });
             }
             foreach (var line in All(spec, "sector_teren"))

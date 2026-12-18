@@ -225,6 +225,16 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - titlurile mai mici;
     - iconițele în stilul obiectelor din Actul 1.
     - **Echipamentul** e într-o fereastră a lui: personajul în A-pose, cinci locuri, drag&drop din rucsac și setul de vânător. Piesele și setul sunt **provizorii**.
+  - **A treia trecere** (cerută de autor; `Surse/Interfata/README.md`):
+    - semnele cărții, butoane întregi;
+    - ecranul estompat în spatele ferestrelor;
+    - „Înapoi” din echipament spre fereastra de dinainte;
+    - haina în dreapta personajului, iar Elian cel mai înalt;
+    - personajele pe pământ, cu umbră sub tălpi;
+    - inventarul, cu altă parte stângă: viața, armura, abilitățile active și butonul spre echipament;
+    - rațiile și monedele potrivite textului, cadranul la jumătate, titlurile cu litere mai mici;
+    - efecte la mouse;
+    - sătenii estompați jos pe harta satului.
   - Credite: 46,5 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
 ## Harta: Aldenor > sector > locuri de interes
@@ -234,6 +244,16 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
 - Un clic pe un sector face o **animație de apropiere**, ca o cameră care coboară, și se deschide **harta sectorului**: o ilustrație separată, mai frumoasă și mai detaliată, cu **locurile de interes** evidențiate (decis de autor). Propus de Claude: apropierea pornește pe harta mare, pe bucata sectorului, apoi trece lin în ilustrația sectorului.
 - Pe harta sectorului, deasupra locului unde e grupul, stă **un indicator cu iconița lui Vale** (decis de autor).
 - Exemplu de la autor: în Sectorul 6, pe lângă Baum, un **castel mic pe o stâncă**.
+- **Navigarea între hărți** (decis de autor, 18 decembrie 2026): în locul lui „Înapoi”, din sat o iconiță cu harta zonei duce pe harta sectorului, iar de pe harta sectorului o iconiță cu harta mare duce pe **harta Aldenorului**. Harta mare e cea din „Cronica Aldariei”, iar Sectorul 6 e conturul tras de autor pe ea. **Făcut** (`Surse/Aldenor/README.md`); animația de apropiere încă nu.
+- **Harta Sectorului 6, a doua** (cerută de autor, 18 decembrie 2026): fidelă hărții Aldenorului și locurilor din Actul 1. **Făcută** (`Surse/Sector6/README.md`), cu lista autorului verificată pe ea:
+  - Baum, cu Marginea și copacul mare;
+  - tabăra Kaiei;
+  - drumul de pe harta soldatului, până la locul crăpăturii, închise acum;
+  - Straja Hotarelor și Turnul tăcut;
+  - drumul mare cu ocolișuri, castelul, tabăra militară;
+  - sătucul cu cai, la marginea de apus.
+  - Decis de autor: sătucul e la 10 zile. Din Actul 1: crăpătura e la 3 zile.
+  - **Provizoriu** (propus de Claude): numele și textele noi (Fortul Străjii, Trecătoarea, fișele locurilor) și orele celorlalte drumuri.
 
 ## Călătoria pe harta sectorului
 

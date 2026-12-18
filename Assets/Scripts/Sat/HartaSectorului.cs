@@ -35,6 +35,8 @@ namespace FangsHonor.Sat
             public string vedere;
             [Tooltip("Unde stă numele lui, în pixeli (0,0 = sub indicator).")]
             public Vector2 eticheta;
+            [Tooltip("Un loc mai mic (podul ars, piatra cu semne): numele lui, mai mic și mai stins, se aprinde sub mouse.")]
+            public bool mic;
         }
 
         [Serializable]
@@ -51,6 +53,8 @@ namespace FangsHonor.Sat
             [Tooltip("Locul prin care trece: padure, campie, lanuri, podis (drumul văzut de aproape).")]
             public string teren;
             public List<Vector2> puncte = new List<Vector2>();
+            [Tooltip("Câte ore de mers ține, după poveste (harta nu e la scară); 0 = după lungime (orePe100).")]
+            public float ore;
         }
 
         [Serializable]
@@ -112,23 +116,56 @@ namespace FangsHonor.Sat
             public float plecare = 7f, seara = 19f;
             public float lungime;                 // px
             public float oreMers;                 // hours of walking
+            public List<float> ore;               // the hours of walking up to each point (the ways keep their own hours)
             public float acum, pornire, sosire;   // hours since the first day's midnight
             public readonly List<float> popasuri = new List<float>();   // after how many hours of walking each night's stop comes
             public int Nopti => popasuri.Count;
             public int Ratii => Nopti * Grupul.Membri.Count;
 
-            /// <summary>The land at a part (0..1) of the way.</summary>
+            /// <summary>The land at a part (0..1) of the hours of walking.</summary>
             public string TerenLa(float parte)
             {
                 if (terenuri == null || puncte.Count < 2) return null;
-                float d = Mathf.Clamp01(parte) * Lungime(puncte);
-                for (int i = 1; i < puncte.Count; i++)
+                return terenuri[Bucata(parte, out _)];
+            }
+
+            /// <summary>Where the group is after a part (0..1) of the hours of walking.</summary>
+            public Vector2 La(float parte)
+            {
+                if (puncte.Count == 0) return Vector2.zero;
+                if (puncte.Count == 1) return puncte[0];
+                int i = Bucata(parte, out float u);
+                return Vector2.Lerp(puncte[i - 1], puncte[i], u);
+            }
+
+            // the piece of way (ending at point i) after a part of the hours, and how far along it
+            int Bucata(float parte, out float u)
+            {
+                u = 1f;
+                if (ore == null || ore.Count != puncte.Count)
                 {
-                    float s = Vector2.Distance(puncte[i - 1], puncte[i]);
-                    if (d <= s || i == puncte.Count - 1) return terenuri[i];
-                    d -= s;
+                    float d = Mathf.Clamp01(parte) * Lungime(puncte);
+                    for (int i = 1; i < puncte.Count; i++)
+                    {
+                        float s = Vector2.Distance(puncte[i - 1], puncte[i]);
+                        if (d <= s || i == puncte.Count - 1)
+                        {
+                            u = s <= 0f ? 1f : Mathf.Clamp01(d / s);
+                            return i;
+                        }
+                        d -= s;
+                    }
+                    return puncte.Count - 1;
                 }
-                return terenuri[terenuri.Count - 1];
+                float h = Mathf.Clamp01(parte) * oreMers;
+                for (int i = 1; i < puncte.Count; i++)
+                    if (h <= ore[i] || i == puncte.Count - 1)
+                    {
+                        float s = ore[i] - ore[i - 1];
+                        u = s <= 0f ? 1f : Mathf.Clamp01((h - ore[i - 1]) / s);
+                        return i;
+                    }
+                return puncte.Count - 1;
             }
         }
 
@@ -141,6 +178,7 @@ namespace FangsHonor.Sat
         Forme m_Forme;
         RectTransform m_Panza, m_Strat, m_Fise;
         readonly Dictionary<string, (Image banda, TextMeshProUGUI text)> m_Etichete = new Dictionary<string, (Image, TextMeshProUGUI)>();
+        readonly HashSet<string> m_Mici = new HashSet<string>();
         RectTransform m_Indicator, m_Tinta;
         Image m_Calare;
         readonly List<Image> m_Puncte = new List<Image>();
@@ -173,8 +211,18 @@ namespace FangsHonor.Sat
             return s;
         }
 
-        /// <summary>The shortest way between two nodes, as the points along it (null = none), with each point's land.</summary>
-        List<Vector2> Cale(string de, string spre, List<string> terenuri)
+        // how long a way takes, and how many hours each pixel of it is
+        float OreDrum(Drum d) => d.ore > 0f ? d.ore : Lungime(d.puncte) / 100f * orePe100;
+
+        float Rata(Drum d)
+        {
+            float l = Lungime(d.puncte);
+            return d.ore > 0f && l > 0.01f ? d.ore / l : orePe100 / 100f;
+        }
+
+        /// <summary>The quickest way between two nodes, as the points along it (null = none), with each point's land and
+        /// the hours per pixel of the piece ending at it.</summary>
+        List<Vector2> Cale(string de, string spre, List<string> terenuri, List<float> rate)
         {
             var dist = new Dictionary<string, float> { [de] = 0f };
             var prin = new Dictionary<string, (string nod, Drum drum)>();
@@ -190,7 +238,7 @@ namespace FangsHonor.Sat
                 {
                     string alt = d.de == n ? d.spre : d.spre == n ? d.de : null;
                     if (alt == null || vazute.Contains(alt)) continue;
-                    float nd = dist[n] + Lungime(d.puncte);
+                    float nd = dist[n] + OreDrum(d);
                     if (dist.TryGetValue(alt, out var vechi) && vechi <= nd) continue;
                     dist[alt] = nd;
                     prin[alt] = (n, d);
@@ -200,6 +248,7 @@ namespace FangsHonor.Sat
             if (de != spre && !prin.ContainsKey(spre)) return null;
             var puncte = new List<Vector2> { PozNod(spre) };
             var ter = new List<string>();
+            var rt = new List<float>();
             for (string n = spre; n != de; n = prin[n].nod)
             {
                 var (inapoi, d) = prin[n];
@@ -208,13 +257,17 @@ namespace FangsHonor.Sat
                 {
                     puncte.Add(p[i]);
                     ter.Add(d.teren);
+                    rt.Add(Rata(d));
                 }
             }
             puncte.Reverse();
             ter.Reverse();
+            rt.Reverse();
             // the first point has no piece of way ending at it: the land of the next
             ter.Insert(0, ter.Count > 0 ? ter[0] : null);
+            rt.Insert(0, orePe100 / 100f);
             terenuri.AddRange(ter);
+            rate?.AddRange(rt);
             return puncte;
         }
 
@@ -226,7 +279,8 @@ namespace FangsHonor.Sat
             var aici = Aici;
             if (aici == null || spre == null || aici == spre) return null;
             var ter = new List<string>();
-            var cale = Cale(aici.nod, spre.nod, ter);
+            var rate = new List<float>();
+            var cale = Cale(aici.nod, spre.nod, ter, rate);
             if (cale == null) return null;
             var p = new Plan { spre = spre, puncte = new List<Vector2> { aici.poz }, terenuri = new List<string> { ter.Count > 0 ? ter[0] : null }, plecare = plecare, seara = popas };
             p.puncte.AddRange(cale);
@@ -234,7 +288,15 @@ namespace FangsHonor.Sat
             p.puncte.Add(spre.poz);
             p.terenuri.Add(ter.Count > 0 ? ter[ter.Count - 1] : null);
             p.lungime = Lungime(p.puncte);
-            p.oreMers = p.lungime / 100f * orePe100;
+            // the hours up to each point: each way its own (from the place to its node and back, as on foot)
+            float baza = orePe100 / 100f;
+            p.ore = new List<float> { 0f };
+            for (int i = 1; i < p.puncte.Count; i++)
+            {
+                float r = i >= 2 && i - 1 < rate.Count && i < p.puncte.Count - 1 ? rate[i - 1] : baza;
+                p.ore.Add(p.ore[i - 1] + Vector2.Distance(p.puncte[i - 1], p.puncte[i]) * r);
+            }
+            p.oreMers = p.ore[p.ore.Count - 1];
             float t = Momentul != null ? Momentul.OraTotala : 9f;
             p.acum = t;
             // at night they set out at dawn
@@ -383,15 +445,17 @@ namespace FangsHonor.Sat
             {
                 var b = Ui.Imagine("Nume " + l.id, m_Strat, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
                 b.type = Image.Type.Sliced;
-                b.pixelsPerUnitMultiplier = m_Tema.banda != null ? 3.2f : 2f;
+                b.pixelsPerUnitMultiplier = m_Tema.banda != null ? (l.mic ? 4.2f : 3.2f) : 2f;
                 b.raycastTarget = false;
-                var e = Ui.Text("Text", b.rectTransform, l.nume, 19f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
+                // the small places' names smaller (they light up under the mouse); the letters clear of the pointed ends
+                var e = Ui.Umbra(Ui.Text("Text", b.rectTransform, l.nume, l.mic ? 15f : 19f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
                 e.textWrappingMode = TextWrappingModes.NoWrap;
-                float w = e.GetPreferredValues(l.nume, 1000f, 40f).x + 70f;
-                Ui.Umple(e.rectTransform, 30f, 1f);
+                float w = e.GetPreferredValues(l.nume, 1000f, 40f).x + (l.mic ? 76f : 92f);
+                Ui.Umple(e.rectTransform, l.mic ? 34f : 42f, 1f);
                 var poz = l.eticheta != Vector2.zero ? l.eticheta : l.poz + new Vector2(0f, 64f);
                 bool stanga = poz.x - w / 2f < 4f;
-                Ui.Pune(b.rectTransform, Vector2.up, new Vector2(stanga ? 0f : 0.5f, 0.5f), new Vector2(w, 34f), new Vector2(stanga ? 2f : poz.x, -poz.y));
+                Ui.Pune(b.rectTransform, Vector2.up, new Vector2(stanga ? 0f : 0.5f, 0.5f), new Vector2(w, l.mic ? 28f : 34f), new Vector2(stanga ? 2f : poz.x, -poz.y));
+                if (l.mic) m_Mici.Add(l.id);
                 m_Etichete[l.id] = (b, e);
             }
 
@@ -464,8 +528,9 @@ namespace FangsHonor.Sat
             foreach (var kv in m_Etichete)
             {
                 bool aprins = kv.Key == m_Sub || (m_Plan != null && kv.Key == m_Plan.spre.id);
-                kv.Value.text.color = aprins ? new Color(1f, 0.96f, 0.8f) : Auriu;
-                kv.Value.banda.color = aprins ? new Color(1.25f, 1.2f, 1.05f) : Color.white;
+                float stins = aprins || !m_Mici.Contains(kv.Key) || kv.Key == (LoculGrupului ?? start) ? 1f : 0.72f;
+                kv.Value.text.color = aprins ? new Color(1f, 0.96f, 0.8f) : new Color(1f, 0.84f, 0.5f, stins);
+                kv.Value.banda.color = aprins ? new Color(1.25f, 1.2f, 1.05f) : new Color(1f, 1f, 1f, stins);
                 kv.Value.banda.transform.localScale = Vector3.one * (aprins ? 1.08f : 1f);
             }
             if (m_Tinta.gameObject.activeSelf)
@@ -732,7 +797,7 @@ namespace FangsHonor.Sat
                     if (k >= m_Popasuri.Count) m_Popasuri.Add(Popas());
                     var r = m_Popasuri[k++];
                     r.gameObject.SetActive(true);
-                    var poz = PeCale(p.puncte, ore / p.oreMers);
+                    var poz = p.La(ore / p.oreMers);
                     Ui.Pune(r, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(34f, 34f), new Vector2(poz.x, -poz.y));
                     r.SetAsLastSibling();
                 }

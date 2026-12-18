@@ -11,8 +11,11 @@ door=Assets/Audio/Baum/efecte/usa.mp3
 # ploaia și ceața (tasta V), afară
 weather=Surse/Baum/vreme.txt
 
-# harta sectorului, deasupra hărții satului (Surse/Sector6/sector.txt): „Înapoi” de pe harta satului duce acolo
-view=sector|Sectorul 6||Surse/Sector6/sector.txt|Assets/Art/Sector6|0
+# harta Aldenorului (Surse/Aldenor/aldenor.txt), deasupra hărții sectorului (Surse/Sector6/sector.txt), deasupra hărții
+# satului: din sat, iconița cu harta zonei duce pe harta sectorului; de acolo, iconița cu harta mare, pe harta Aldenorului
+# (cerut de autor, în locul lui „Înapoi”)
+view=aldenor|Aldenor||Surse/Aldenor/aldenor.txt|Assets/Art/Aldenor|0
+view=sector|Sectorul 6|aldenor|Surse/Sector6/sector.txt|Assets/Art/Sector6|0
 view=harta|Satul Baum|sector|Surse/Baum/harta.txt|Assets/Art/Baum/Harta|0
 view=casa|Casa lui Vale|harta|Surse/Baum/casa.txt|Assets/Art/Baum/Casa|0
 view=bucatarie|Bucătăria|casa|Surse/Baum/bucatarie.txt|Assets/Art/Baum/Bucatarie|0|0
@@ -51,6 +54,7 @@ view=antrenament|Locul de antrenament|marginea|Surse/Baum/antrenament.txt|Assets
 # site sunt mai noi. O scenă fără sunet al ei îl ia pe al celei de deasupra (loc → zonă → hartă).
 # ambianța, ca în Actul 1: satul ziua și noaptea
 # harta sectorului: vântul și ciorile de la poartă ziua, pădurea noaptea (văzute de sus, departe de sat)
+sound=aldenor|Assets/Audio/Baum/ambianta/poarta_zi.mp3|Assets/Audio/Baum/ambianta/padure_noapte.mp3|0.6|0.5|0|0||
 sound=sector|Assets/Audio/Baum/ambianta/poarta_zi.mp3|Assets/Audio/Baum/ambianta/padure_noapte.mp3|0.8|0.7|0|0||
 sound=harta|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|1|0|0||
 # afară la casă satul se aude puțin mai încet; în bucătărie și în camere, prin pereți (puțin ziua, mult noaptea), iar

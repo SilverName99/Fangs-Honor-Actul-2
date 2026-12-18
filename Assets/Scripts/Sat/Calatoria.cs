@@ -80,7 +80,7 @@ namespace FangsHonor.Sat
         public static float Parte => Plan == null || Plan.oreMers <= 0f ? 0f : Mathf.Clamp01(Mers / Plan.oreMers);
 
         /// <summary>Where the group is now, in pixels on the sector's picture.</summary>
-        public static Vector2 Poz => Plan == null ? Vector2.zero : HartaSectorului.PeCale(Plan.puncte, Parte);
+        public static Vector2 Poz => Plan == null ? Vector2.zero : Plan.La(Parte);
 
         /// <summary>The kind of land the group walks through now (padure, campie, lanuri, podis).</summary>
         public static string Teren => Plan?.TerenLa(Parte);

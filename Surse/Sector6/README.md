@@ -1,43 +1,74 @@
 # Harta Sectorului 6 (Actul 2)
 
 Harta sectorului Baumului, cerută în `interfata_actul2.md` și în `jocul_nou.md` („Harta: Aldenor > sector > locuri de interes”, „Călătoria pe harta sectorului”). E o vedere a scenei satului (`Assets/Scenes/Baum.unity`), deasupra hărții satului:
-- „Înapoi” de pe harta satului duce aici;
+- din sat, iconița cu harta zonei (jos în dreapta, în locul lui „Înapoi”, cerut de autor) duce aici;
+- de aici, iconița cu harta mare duce pe harta Aldenorului (`Surse/Aldenor/README.md`);
 - un clic pe Baum, cât grupul e acolo, duce înapoi în sat (15 minute, ca orice hartă).
 
-## Ilustrația
+## Ilustrația (a doua, 18 decembrie 2026)
 
-Seedream 5.5, 4K (16:9), după două imagini de referință:
-- harta Aldenorului din Codex (`Codexul Aldariei/Harta si locatii Aldenor/Harta Aldenor.png`), doar ca stil și ca loc: Baum e la poalele munților din răsărit, cu stepele roșii dincolo de ei;
-- harta satului (`Surse/Baum/harta/harta.png`), ca Baum să semene cu el, văzut de departe.
+Autorul a cerut o hartă nouă, în același stil, dar fidelă hărții Aldenorului (`Surse/Aldenor/README.md`) și locurilor din Actul 1. Cine a jucat Actul 1 trebuie să le recunoască, mai ales drumul de pe harta soldatului; aici se petrece și tutorialul Actului 2.
 
-Promptul, pe scurt: *a painted fantasy region map in exactly the style of image 1 …, zoomed in on one small poor frontier province at the eastern edge of the kingdom*. În el:
-- un zid de munți în dreapta, cu o trecătoare spre stepa roșie;
-- Baum cu palisadă jos în dreapta;
-- un castel mic pe o stâncă înaltă (exemplul autorului);
-- o tabără militară cu palisadă și corturi;
-- pădurea, râul cu podul de piatră și o capelă în ruine;
-- un singur drum, de la poarta satului spre apus;
-- fără text și fără ramă; sus, doar cer și munți, ca să încapă interfața.
+**Orientarea**, ca pe harta mare: nordul sus. Baum stă la capătul de răsărit al drumului mare, sub Munții Străjii, lângă trecătoarea spre Stepele Roșii (dincolo de munți, la răsărit). Drumul mare pleacă din Baum spre apus, spre Altaris. E toamnă.
 
-Din 2 variante am ales-o pe prima (`generate/sector_gen_a.png`, copiată ca `sector_zi.png`). Cealaltă e `generate/sector_gen_b.png`.
+**Cum s-a făcut** (Nano Banana 3, 4K):
+1. O schiță exactă, cu fiecare loc pus unde trebuie (`generate/schita.png`, desenată în Python).
+2. Două variante, după schiță, după harta de dinainte (pentru stil) și după satul văzut în joc (ca Baum să se recunoască). Am ales-o pe a doua (`generate/v2_b.png`). Prima e `generate/v2_a.png`.
+3. O editare a ei (`generate/v2_b_edit.png`, copiată ca `sector_zi.png`):
+   - crăpătura închisă: o dungă de pământ, nu o râpă;
+   - podul ars: pari carbonizați și o singură bârnă;
+   - la Margine: o căsuță, coliba vracilei cu ierburi, locul de antrenament și gardul putred cu o spărtură;
+   - fără niciun scris pe clădiri.
+4. **Noaptea** e editată din ea: lună, câteva lumini (taverna, poarta, tabăra militară, castelul, conacul de la sătuc, focul din pădure, fortul). În noaptea generată, Turnul tăcut avea un foc, așa că l-am stins cu `Tools/img/stinge.py`. Apoi am pus-o exact peste zi cu `Tools/img/aliniaza.py` (`sector_noapte.png`).
 
-**Noaptea** e editată din ea (Seedream 5.5, 4K): aceeași hartă, cu lună și lumini mici doar în tabără, pe castel și una-două în sat (`generate/sector_noapte_gen.png`). Am pus-o exact peste zi cu `Tools/img/aliniaza.py`. Marginile, pe care modelul le întunecase ca o ramă, le-am îndulcit cu ziua întunecată la fel (`sector_noapte.png`).
+Harta de dinainte e păstrată în `generate/v1_sector_zi.png` și `v1_sector_noapte.png`.
 
 `python Tools/img/sat_imagini.py Surse/Sector6/sector.txt Assets/Art/Sector6` face fundalul de zi și de noapte (1920×1080) și strălucirea fiecărui loc.
 
-**Credite:** 5 pe cele două variante, 2,5 pe noapte, în total **7,5** (1098,25 → 1090,75).
+**Credite:** 4 pe cele două variante, 2 pe editare, 2 pe noapte, plus 0,75 pe cele două iconițe de hartă (`Surse/Interfata/README.md`): **8,75** din cele 20 date de autor (1060,25 → 1051,5).
 
-## Locurile (PROVIZORII, propuse de Claude, de hotărât de autor)
+### Ce trebuia să apară (lista autorului), verificat pe hartă
 
-| Loc | Ce scrie despre el | Se poate intra? |
-|---|---|---|
-| Baum | Satul vostru, la poalele munților, liber de trei zile. | da, în sat |
-| Castelul de pe stâncă | Un castel mic, pe o stâncă înaltă, deasupra drumului mare. | încă nu |
-| Tabăra militară | Aici se vor putea antrena personajele, câteva zile. | încă nu |
-| Capela părăsită | Zidurile unei capele vechi, lângă râu. | încă nu |
-| Drumul spre apus | Spre sătucul cu cai (cam 10 zile pe jos) și spre Altaris. Aici se termină Sectorul 6. | încă nu |
+1. **Baum**: satul cu biserica, moara, câmpurile de grâu, zidul ridicat de orci și poarta deschisă, spre apus. Pădurea e lângă sat.
+2. **Marginea satului**, la nord, în afara zidului:
+   - cimitirul, cu crucea;
+   - o căsuță și coliba vracilei, la marginea pădurii;
+   - locul de antrenament, cu o momâie;
+   - gardul putred, cu o spărtură.
 
-Numai Baum și castelul de pe stâncă vin de la autor; numele, locurile și textele celorlalte sunt de hotărât.
+   Mici la scara asta. Marginea are oricum vederea ei, în sat.
+3. **Copacul mare**, dincolo de gard: un stejar auriu pe un câmp cu sulițe rupte și movile, câmpul bătăliei celor 23.
+4. **Pădurea de lângă Baum**, cu tabăra Kaiei (focul și adăpostul) și locurile de vânătoare.
+5. **Drumul de pe harta soldatului**, spre nord: pădurea, râul cu podul ars (o singură bârnă), pădurea de lângă pod, dealurile, casa surpată lângă poarta de piatră, piatra înaltă, urcușul printre stânci, apoi locul crăpăturii, o dungă lungă de pământ în iarba albă de brumă. Urmele de gheare de pe piatră nu se văd la scara asta; le spune fișa ei.
+6. **Munții Străjii**, cu turnurile de piatră ale Străjii Hotarelor și fortul. Pe culmea vecină, Turnul tăcut, ars și negru. Dincolo, Stepele Roșii.
+7. **Drumul mare spre apus** și drumurile laterale: unul prin nord, peste vad, și unul prin sud, prin lanuri, peste podul de lemn, pentru ocolirea convoiului orcilor.
+8. **Castelul de pe stâncă**, lângă Baum, și **tabăra militară**, cu palisadă și corturi.
+9. **Sătucul cu cai**, la marginea de apus: grajduri, conacul, țarcuri cu cai și pășuni cu zimbraci.
+10. **Detaliile**: pârâul din pădure, crânguri, stâna cu oi, turnul în ruine de pe deal, ferma cu căpițe, podul de piatră și cel de lemn.
+
+## Locurile
+
+Textele și numele noi sunt PROVIZORII, propuse de Claude. „Fortul Străjii” și „Trecătoarea” sunt nume noi; „Copacul mare”, „Podul ars” și „Turnul tăcut” vin din Actul 1. Locurile mici au numele mai mic și mai stins, care se aprinde sub mouse.
+
+| Loc | Mic | Ore de mers de la Baum | Se poate intra? |
+|---|---|---|---|
+| Baum | | | da, în sat |
+| Castelul de pe stâncă | | 10,5 | încă nu |
+| Tabăra militară | | 9 | încă nu |
+| Sătucul cu cai | | 121: 10 zile (decis de autor) | încă nu |
+| Copacul mare | da | 1 | încă nu |
+| Tabăra Kaiei | da | 2 | încă nu |
+| Podul ars | da | 13 | încă nu |
+| Poarta de piatră | da | 27 | încă nu |
+| Piatra cu semne | da | 32 | încă nu |
+| Locul crăpăturii | | 37: 3 zile, ca în Actul 1 („Drumul trezirii”) | încă nu |
+| Fortul Străjii | | 11 | încă nu |
+| Turnul tăcut | da | 14,5 | încă nu |
+| Trecătoarea | da | 11,5 | încă nu |
+
+O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
+
+**Orele de mers** sunt ale fiecărui drum (`sector_drum=…|<ore>`), după poveste, nu după lungimea lui pe hartă. Harta nu e la scară: drumul soldatului e cam cât drumul mare, dar ține 3 zile, iar sătucul e la 10. Indicatorul merge pe fiecare drum în ritmul lui.
 
 ## Cum se merge (`Assets/Scripts/Sat/HartaSectorului.cs`)
 
@@ -49,7 +80,7 @@ Numai Baum și castelul de pe stâncă vin de la autor; numele, locurile și tex
   - câte nopți în tabără;
   - câte rații trebuie (o rație pe personaj pe zi, decis de autor; aici, câte una la fiecare tabără) și câte are grupul. Cu roșu, când nu ajung.
   - Cardul se pune acolo unde acoperă cel mai puțin din drum.
-- **Ziua de mers**: grupul pornește la 7 și se oprește la 19 (`sector_zi=`). Noaptea, pornesc în zori. Pe jos, 1,5 ore de mers la 100 px de drum (`sector_ore=`): Baum–castel 14 ore, Baum–tabără 18, Baum–marginea sectorului 23.
+- **Ziua de mers**: grupul pornește la 7 și se oprește la 19 (`sector_zi=`). Noaptea, pornesc în zori. Pe jos, fiecare drum își are orele lui (vezi „Locurile”); unde un drum nu și le spune, 1,5 ore la 100 px (`sector_ore=`).
 - **La pornire**:
   - drumul punctat, cu o iconiță de cort la fiecare oprire de noapte, și rombul auriu deasupra locului spre care merg (decis de autor);
   - indicatorul merge pe drum, iar ora curge (o oră de mers ține 0,8 secunde);

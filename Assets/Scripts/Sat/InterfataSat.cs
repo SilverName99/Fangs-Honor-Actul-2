@@ -36,6 +36,15 @@ namespace FangsHonor.Sat
         /// <summary>Clicked "Înapoi".</summary>
         public System.Action inapoi;
 
+        /// <summary>Clicked the map's icon: go to that view (the sector's map, Aldenor's).</summary>
+        public System.Action<string> mergi;
+
+        // the map's icon at the bottom right, in "Înapoi"'s place on the maps (asked by the author)
+        RectTransform m_Harta;
+        Image m_HartaImg;
+        TextMeshProUGUI m_HartaText;
+        string m_HartaSpre, m_HartaTitlu, m_HartaFisa;
+
         /// <summary>Tests: the mouse is here (screen pixels), not where the real one is.</summary>
         public static Vector2? MouseTest;
 
@@ -98,6 +107,31 @@ namespace FangsHonor.Sat
             // "Înapoi", at the bottom right, on every level (as in Act 1)
             m_Inapoi = ButonPlaca("Inapoi", "Înapoi", tema.iconInapoi, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(270f, 58f),
                                   new Vector2(-24f, 22f), () => inapoi?.Invoke());
+
+            // on the maps, in its place, the map one level up (asked by the author): from the village the zone's map, from
+            // the sector the big map; on the big map, the zone's again. The map drawn in a slate frame, its name under it.
+            var hf = Ui.Imagine("Harta", m_Canvas, tema.sectiune);
+            hf.type = Image.Type.Sliced;
+            hf.pixelsPerUnitMultiplier = 2.4f;
+            m_Harta = hf.rectTransform;
+            Ui.Pune(m_Harta, new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(132f, 108f), new Vector2(-104f, 52f));
+            m_HartaImg = Ui.Imagine("Iconita", m_Harta, null);
+            m_HartaImg.preserveAspect = true;
+            m_HartaImg.raycastTarget = false;
+            Ui.Umple(m_HartaImg.rectTransform, 9f, 8f);
+            var hb = Ui.Imagine("Nume", m_Harta, tema.banda != null ? tema.banda : tema.placa);
+            hb.type = Image.Type.Sliced;
+            hb.pixelsPerUnitMultiplier = 3.2f;
+            hb.raycastTarget = false;
+            Ui.Pune(hb.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(196f, 36f), new Vector2(0f, 6f));
+            m_HartaText = Ui.Umbra(Ui.Text("Text", hb.rectTransform, "", 17f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu));
+            Ui.Umple(m_HartaText.rectTransform, 30f, 1f);
+            m_HartaText.textWrappingMode = TextWrappingModes.NoWrap;
+            var hm = LaMouse.Buton(hf.gameObject, 1.06f);
+            hm.intra = () => { hf.color = new Color(1.25f, 1.2f, 1.05f); if (m_Mesaj <= 0f) Fisa(m_HartaTitlu, m_HartaFisa); };
+            hm.iese = () => { hf.color = Color.white; if (m_Mesaj <= 0f) Fisa(null, null); };
+            hm.clic = () => { Fisa(null, null); if (m_HartaSpre != null) mergi?.Invoke(m_HartaSpre); };
+            m_Harta.gameObject.SetActive(false);
 
             // the square buttons, icons only, at the top right (as in Act 1): the items, the book, the menu, the full
             // screen; the name shows under the mouse. Their windows come later.
@@ -227,7 +261,37 @@ namespace FangsHonor.Sat
             m_Nume.text = v.nume;
             float w = Mathf.Max(240f, m_Nume.GetPreferredValues(v.nume, 1000f, 60f).x + 160f);   // the band's pointed ends
             m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
-            m_Inapoi.gameObject.SetActive(!string.IsNullOrEmpty(v.parinte));
+            m_Placa.gameObject.SetActive(v.id != "aldenor");   // the big map has its name painted on it
+            // the maps: the map one level up (or, on Aldenor's, the sector's) instead of "Înapoi"
+            string spre = null, nume = null, titlu = null, fisa = null;
+            Sprite ic = null;
+            if (v.id == "aldenor" || v.parinte == "sector")
+            {
+                spre = "sector";
+                ic = tema.iconHartaZonei;
+                nume = "Sectorul 6";
+                titlu = "Harta sectorului";
+                fisa = "Sectorul 6, al Baumului: drumurile și locurile din jur, până la sătucul cu cai.";
+            }
+            else if (v.parinte == "aldenor")
+            {
+                spre = "aldenor";
+                ic = tema.iconHartaMare;
+                nume = "Aldenor";
+                titlu = "Harta Aldenorului";
+                fisa = "Harta mare a regatului. Sectorul 6 e la capătul de răsărit al drumului mare.";
+            }
+            bool cuHarta = spre != null && ic != null && m_Harta != null;
+            if (cuHarta)
+            {
+                m_HartaSpre = spre;
+                m_HartaImg.sprite = ic;
+                m_HartaText.text = nume;
+                m_HartaTitlu = titlu;
+                m_HartaFisa = fisa;
+            }
+            if (m_Harta != null) m_Harta.gameObject.SetActive(cuHarta);
+            m_Inapoi.gameObject.SetActive(!cuHarta && !string.IsNullOrEmpty(v.parinte));
         }
 
         /// <summary>A name at the top without a view (the road seen up close), and whether "Înapoi" shows.</summary>
@@ -238,6 +302,8 @@ namespace FangsHonor.Sat
             float w = Mathf.Max(240f, m_Nume.GetPreferredValues(nume, 1000f, 60f).x + 160f);
             m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
             m_Inapoi.gameObject.SetActive(cuInapoi);
+            m_Placa.gameObject.SetActive(true);
+            if (m_Harta != null) m_Harta.gameObject.SetActive(false);
         }
 
         /// <summary>The card for what's under the mouse (null = none): its name and what is there now.</summary>

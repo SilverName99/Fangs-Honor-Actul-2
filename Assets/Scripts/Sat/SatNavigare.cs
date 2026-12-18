@@ -50,7 +50,24 @@ namespace FangsHonor.Sat
             Arata(Gaseste(Cerut ?? start));
             Cerut = null;
             Incadreaza(Vector2.zero, 1f);
-            if (interfata != null) interfata.inapoi = Inapoi;
+            if (interfata != null)
+            {
+                interfata.inapoi = Inapoi;
+                interfata.mergi = SpreHarta;
+            }
+        }
+
+        /// <summary>The map's icon (asked by the author: instead of "Înapoi"): up to the map above, or down to the sector.</summary>
+        public void SpreHarta(string id)
+        {
+            if (Trece || Curenta == null) return;
+            if (m_Sector != null && m_Sector.Merge)
+            {
+                interfata?.Mesaj("Grupul e pe drum", "Harta mare se deschide când se opresc.");
+                return;
+            }
+            if (Curenta.parinte == id) Inapoi();
+            else Mergi(id);
         }
 
         public VedereSat Gaseste(string id) => vederi.Find(v => v.id == id);
@@ -205,6 +222,7 @@ namespace FangsHonor.Sat
         public void Inapoi()
         {
             if (Trece || Curenta == null || string.IsNullOrEmpty(Curenta.parinte)) return;
+            if (m_Sector != null && m_Sector.Merge) return;   // walking on the sector's map: it stays
             var v = Gaseste(Curenta.parinte);
             if (v != null) StartCoroutine(Treci(v, null, false));
         }

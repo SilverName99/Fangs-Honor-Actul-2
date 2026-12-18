@@ -97,6 +97,8 @@ MonoBehaviour:
   iconHarta: {fileID: 21300000, guid: 885912ae3ef4988418b6170e9e804ac6, type: 3}
   iconCort: {fileID: 21300000, guid: 297b127eaa4a6024895e30634256dfa4, type: 3}
   iconDesagi: {fileID: 21300000, guid: 2b7bf1538efc82d428b11680c9b34eb7, type: 3}
+  iconHartaZonei: {fileID: 21300000, guid: 270b6fcf6a222524abeb65772b825f14, type: 3}
+  iconHartaMare: {fileID: 21300000, guid: 285823435a6fe594d9d9c41ea320a23e, type: 3}
   vremeSenin: {fileID: 21300000, guid: 8a105127ef8a9804a88658393ed949b5, type: 3}
   vremeCeata: {fileID: 21300000, guid: bacde9038994c634aba36ce36df3ff52, type: 3}
   vremePloaie: {fileID: 21300000, guid: 42ef45fdba2ecb24da2f6e7ebc1624f1, type: 3}

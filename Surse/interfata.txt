@@ -133,6 +133,10 @@ iconRucsac=Assets/Art/Interfata/Iconite/Rucsac.png
 iconMeniu=Assets/Art/Interfata/Iconite/Meniu.png
 iconEcranComplet=Assets/Art/Interfata/Iconite/EcranComplet.png
 iconInapoi=Assets/Art/Interfata/Iconite/Inapoi.png
+# în locul lui „Înapoi” (cerut de autor): din sat, harta zonei duce pe harta sectorului; de acolo, harta mare duce pe
+# harta Aldenorului (Nano Banana 3, după iconița hărții din Actul 1; Surse/Interfata/Actul2/v3/iconite_harta.png)
+iconHartaZonei=Assets/Art/Interfata/Iconite/HartaZonei.png
+iconHartaMare=Assets/Art/Interfata/Iconite/HartaMare.png
 iconRatii=Assets/Art/Interfata/Iconite/Ratii.png
 iconMonede=Assets/Art/Interfata/Iconite/Monede.png
 iconConvoi=Assets/Art/Interfata/Iconite/Convoi.png
