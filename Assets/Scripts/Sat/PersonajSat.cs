@@ -5,24 +5,21 @@ namespace FangsHonor.Sat
     /// <summary>
     /// Someone in a place of the village by the hours of their day (Miriam cooking in the kitchen in the morning, sewing
     /// in her room at noon): shown between two hours, faded in and out. At night darker, like the pictures around
-    /// (Act 1 darkened its characters at night: brightness 0.6). She breathes: a slow rise and fall from the feet.
+    /// (Act 1 darkened its characters at night: brightness 0.6). They stand still: the breathing was taken out (asked by
+    /// the author, 18 December 2026).
     /// </summary>
     public class PersonajSat : MonoBehaviour
     {
         public float de, pana;
-        [Tooltip("Cât de mult se mișcă respirând (0..1, din înălțime).")]
-        public float respiratie = 0.008f;
-        public float perioada = 4.2f;
         [Tooltip("Noaptea, culoarea cu care se înmulțește (lângă foc, mai caldă).")]
         public Color noaptea = new Color(0.62f, 0.56f, 0.56f);
 
         SpriteRenderer[] m_S;
-        float m_A = -1f, m_Faza;
+        float m_A = -1f;
 
         void Awake()
         {
             m_S = GetComponentsInChildren<SpriteRenderer>(true);
-            m_Faza = Random.value * 10f;
         }
 
         void Update()
@@ -36,8 +33,6 @@ namespace FangsHonor.Sat
                 s.color = c;
                 s.enabled = m_A > 0.002f;
             }
-            float r = Mathf.Sin((Time.time + m_Faza) * Mathf.PI * 2f / perioada);
-            transform.localScale = new Vector3(1f - r * respiratie * 0.4f, 1f + r * respiratie, 1f);
         }
 
         /// <summary>She is there now.</summary>

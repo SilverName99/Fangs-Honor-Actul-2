@@ -282,6 +282,10 @@ public static class SatBuilder
                 v.laOre.Add(new VedereSat.SunetLaOra { sunet = Sunet(so[1]), de = Ora(so[2]), pana = Ora(so[3]), volum = P(so[4]), infundat = int.Parse(so[5], CI) });
             nav.vederi.Add(v);
         }
+        // how long the way there takes (as in Act 1, config.timp): 15 minutes to a zone or a map, 2 to a place
+        bool EsteHarta(VedereSat x) => x != null && x.GetComponentsInChildren<ZiNoapte>(true).Any(z => z.name.StartsWith("Piesa "));
+        foreach (var v in nav.vederi)
+            v.minute = EsteHarta(v) || EsteHarta(nav.vederi.Find(x => x.id == v.parinte)) ? 15f : 2f;
         // a place without a sound of its own has its zone's, a zone without one the map's (as in Act 1)
         foreach (var v in nav.vederi)
         {
@@ -443,6 +447,9 @@ public static class SatBuilder
                 pl[i] = string.Join("|", f);
             }
         if (a.TryGetValue("gaini_zona", out var gz)) spec["gaini_zona"] = gz;
+        // drawn by the author in the village editor: the yards of the hens and pigeons, the walkers' paths and sizes
+        foreach (var k in new[] { "curte", "drum", "trecatori_aproape", "trecatori_departe" })
+            if (a.TryGetValue(k, out var v)) spec[k] = v;
         return spec;
     }
 
@@ -643,8 +650,10 @@ public static class SatBuilder
     //   fantana=<x>|<y>|<speed x px/s>                                water running from a spout
     //   scantei=<x>|<y>|<from>|<to>                                   the hammer's sparks at an anvil, in bursts
     //   gaini=<x>|<y>|<w>|<h>|<how many>[|<gaina or porumbel>|<height px>]   the birds of a yard or a square
-    //   drum=<name>|<x,y x,y ...>                                  a path the villagers walk
-    //   trecatori=<how many>|<from>|<to>|<the cart's path>         villagers (and the cart) on the paths
+    // From the author's arrangement (<view>.aranjare.txt, the village editor, Tools/img/sat_editor.py):
+    //   curte=<gaina or porumbel>|<how many>|<height px>|<x,y ...>   a yard drawn by the author (in place of gaini=)
+    //   drum=<name>|<how many at once>|<x,y x,y ...>               a path the villagers walk, end to end
+    //   trecatori_aproape=<x>|<y>|<height px>, trecatori_departe=…   how tall a villager is low and high on the picture
     const string Efecte = "Assets/Art/Baum/Efecte";
 
     static Vector2 Px(string x, string y) => new Vector2(P(x) / 100f - LatimeJumatate, Jumatate - P(y) / 100f);
@@ -685,6 +694,25 @@ public static class SatBuilder
     }
 
     /// <summary>A particles material (URP Particles/Unlit): blended over, or added (light).</summary>
+    // the walkers' material (FangsHonor/Mers): the stride closing and opening at each step
+    static Material Mers
+    {
+        get
+        {
+            string path = $"{Efecte}/Mers.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = new Material(Shader.Find("FangsHonor/Mers") ?? throw new Exception("no shader FangsHonor/Mers")) { name = "Mers" };
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            return mat;
+        }
+    }
+
+    // how many of the leaves written in the views fall (asked by the author, 18 December 2026: fewer leaves)
+    const float FrunzeMaiPutine = 0.35f;
+
     static Material Particule(string nume, string png, bool adauga)
     {
         string path = $"{Efecte}/{nume}.mat";
@@ -1090,13 +1118,34 @@ public static class SatBuilder
             noise.frequency = 0.5f;
             var pa = ps.gameObject.AddComponent<ParticuleSat>();
             pa.fel = ParticuleSat.Fel.Frunze;
-            pa.rata = P(f[4]);
+            pa.rata = P(f[4]) * FrunzeMaiPutine;
             pa.culoare = new Color(0.95f, 0.62f, 0.2f, 1f);
             n++;
         }
 
         // hens in the yard by day
-        foreach (var line in All(spec, "gaini"))
+        // the yards the author drew (curte=<gaina|porumbel>|<how many>|<height px>|<x,y ...>) take the place of gaini=
+        bool peHarta = root.GetComponentsInChildren<ZiNoapte>(true).Any(z => z.name.StartsWith("Piesa "));
+        foreach (var line in All(spec, "curte"))
+        {
+            var f = F(line);
+            var zona = f[3].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).ToList();
+            if (zona.Count < 3) continue;
+            var gs = new GameObject("Curte " + f[0]).AddComponent<GainiSat>();
+            gs.transform.SetParent(viata, false);
+            gs.zona = zona;
+            Vector2 min = zona[0], max = zona[0];
+            foreach (var q in zona) { min = Vector2.Min(min, q); max = Vector2.Max(max, q); }
+            gs.mijloc = (min + max) / 2f;
+            gs.marime = max - min;
+            gs.cate = int.Parse(f[1], CI);
+            gs.inaltime = P(f[2]);
+            gs.peHarta = peHarta;
+            for (int i = 1; File.Exists($"{Efecte}/{f[0]}_{i}.png"); i++)
+                gs.feluri.Add(new GainiSat.Fel { sta = Efect($"{f[0]}_{i}", new Vector2(0.5f, 0.04f)), ciuguleste = Efect($"{f[0]}_{i}c", new Vector2(0.5f, 0.04f)) });
+            n++;
+        }
+        foreach (var line in spec.ContainsKey("curte") ? new List<string>() : All(spec, "gaini"))
         {
             var f = F(line);
             var gs = new GameObject("Gaini").AddComponent<GainiSat>();
@@ -1264,27 +1313,35 @@ public static class SatBuilder
             n++;
         }
 
-        if (spec.TryGetValue("trecatori", out var tl))
+        // villagers on the paths the author drew (drum=<name>|<how many>|<x,y ...>), as tall as the two sizes he set
+        // (trecatori_aproape / trecatori_departe=<x>|<y of the feet>|<height>, in pixels), walking with FangsHonor/Mers
+        var drumuri = All(spec, "drum").Select(F).Where(d => d.Length > 2).ToList();
+        if (drumuri.Count > 0)
         {
-            var f = F(tl[0]);
             var tr = new GameObject("Trecatori").AddComponent<TrecatoriSat>();
             tr.transform.SetParent(viata, false);
-            tr.cati = int.Parse(f[0], CI);
-            tr.de = P(f[1]);
-            tr.pana = P(f[2]);
-            tr.drumCaruta = f.Length > 3 ? f[3] : "";
-            foreach (var d in All(spec, "drum"))
-            {
-                var df = F(d);
+            foreach (var df in drumuri)
                 tr.drumuri.Add(new TrecatoriSat.Drum
                 {
                     nume = df[0],
-                    puncte = df[1].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).ToList(),
+                    cati = int.Parse(df[1], CI),
+                    puncte = df[2].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).ToList(),
+                });
+            if (spec.TryGetValue("trecatori_aproape", out var ap)) { var q = F(ap[0]); tr.aproape = new Vector2(P(q[1]), P(q[2])); }
+            if (spec.TryGetValue("trecatori_departe", out var dp)) { var q = F(dp[0]); tr.departe = new Vector2(P(q[1]), P(q[2])); }
+            tr.peHarta = peHarta;
+            foreach (var l in File.ReadAllLines($"{Efecte}/trecatori.txt"))
+            {
+                if (l.StartsWith("#") || !l.Contains("|")) continue;
+                var q = F(l);
+                tr.oameni.Add(new TrecatoriSat.Om
+                {
+                    sprite = Efect(q[0], new Vector2(0.5f, 0.02f)),
+                    mijloc = P(q[1]), pas = P(q[2]), sold = P(q[3]), banda = P(q[4]),
                 });
             }
-            for (int i = 1; File.Exists($"{Efecte}/satean_{i}.png"); i++) tr.oameni.Add(Efect($"satean_{i}", new Vector2(0.5f, 0f)));
-            tr.caruta = File.Exists($"{Efecte}/caruta.png") ? Efect("caruta", new Vector2(0.5f, 0.05f)) : null;
             tr.umbra = Efect("umbra", new Vector2(0.5f, 0.5f));
+            tr.mers = Mers;
             log.Append($"{tr.oameni.Count} villagers on {tr.drumuri.Count} paths; ");
         }
         log.Append($"{n} living things; ");

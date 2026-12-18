@@ -272,3 +272,29 @@ A doua hartă, ca în Actul 1: `marginea.txt`, cu harta, piesele și contururile
   - evenimentele și gândurile din Actul 1 (mormântul tatălui, gardul putred, manechinul) țin de poveste, deci nu sunt puse.
 - **Sunetele**: în Actul 1, Marginea n-are sunete ale ei, deci se aude satul, ca acolo (un loc fără sunet îl ia pe al hărții).
 - **Credite**: niciunul.
+
+## Oamenii pe drumuri, editorul nou, ora (18 decembrie 2026, cerute de autor)
+
+- **Sătenii care se plimbă** (`TrecatoriSat`):
+  - merg doar pe drumurile pe care le desenează autorul în editor (`drum=` în `<vedere>.aranjare.txt`), în orice vedere: harta, Marginea, o zonă;
+  - apar la un capăt al drumului și dispar la celălalt, deci capetele se pun la o ușă, la poartă sau la marginea imaginii;
+  - sunt mai mici mai sus pe imagine, după cei doi săteni de probă pe care îi așază autorul („aproape” și „departe”);
+  - pe o hartă se ascund după casele din fața lor;
+  - ziua merg toți, seara jumătate, iar pe ploaie o treime, grăbiți. Noaptea pleacă acasă.
+- **Cei 16 săteni noi** sunt generați cu Seedream 5.5 (două foi, 3 credite), în stilul foii vechi, văzuți din profil, cu picioarele depărtate.
+  - `Tools/img/trecatori.py` îi taie și le găsește mersul: unde se despart picioarele, cât vine fiecare talpă, șoldul și banda picioarelor.
+  - Shaderul `FangsHonor/Mers` închide și deschide pasul la fiecare pas, cât merg, cu corpul puțin mai sus când tălpile sunt împreună. Așa nu mai țopăie.
+  - Ce țin în mâini mai departe de picioare, ca gălețile, rămâne pe loc; sulița paznicului și bastonul bătrânului se îndoaie puțin jos.
+  - Sătenii vechi (`satean_*`) și căruța nu mai sunt folosiți.
+- **Editorul satului** (`sat_editor.py`, rescris ca editorul de contururi al personajelor din oase), pentru fiecare vedere:
+  - personajele, contururile găinilor și ale porumbeilor (mai multe, fiecare cu câte și cât de mari: `curte=`), drumurile oamenilor și cei doi săteni de probă;
+  - „plimbă-i” trimite sătenii pe drumuri, ca în joc;
+  - pe o hartă, piesele caselor sunt puse peste harta goală;
+  - conturul vechi al găinilor (`gaini_zona=`) e citit mai departe până se salvează din nou.
+- **Mai puține frunze**: 35% din cât e scris în vederi (`FrunzeMaiPutine` în `SatBuilder.cs`).
+- **Personajele nu mai respiră.**
+- **Ora**:
+  - sub cadranul zi/noapte, pe o plăcuță, ora exactă și partea zilei (dimineața, la amiază, seara, noaptea, ca în Actul 1);
+  - drumul ia timp, ca în Actul 1: 15 minute spre o zonă sau o hartă și 2 spre un loc, iar ieșirea nu ia timp;
+  - în F2, la „Ora”: −1 oră, −15 min, +15 min, +1 oră.
+- **Credite**: 3 (sătenii), 1109,75 → 1106,75.

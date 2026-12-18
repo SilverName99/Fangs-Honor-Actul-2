@@ -8,9 +8,9 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// Goes through the village as in Act 1: map → zone → place. Under the mouse, the thing in front glows and its card
-    /// shows; a click on it goes in at once, with the sound of steps or of a door. "Înapoi" (or Esc, or the right
-    /// button) goes back out. The camera always shows the whole 1920×1080 picture, with dark bands beside it on screens
-    /// of another shape.
+    /// shows; a click on it goes in at once, with the sound of steps or of a door, and the way there takes time (15
+    /// minutes to a zone, 2 to a place, as in Act 1). "Înapoi" (or Esc, or the right button) goes back out, at no
+    /// cost. The camera always shows the whole 1920×1080 picture, with dark bands beside it on screens of another shape.
     /// </summary>
     public class SatNavigare : MonoBehaviour
     {
@@ -199,6 +199,9 @@ namespace FangsHonor.Sat
             Sub(null);
             var din = Curenta;
             if (ambianta != null) ambianta.Pasi(intra ? spre.interior : din.interior);
+            // the way there takes time, as in Act 1 (going back out does not): the hour moves on quickly
+            if (intra && spre.minute > 0f && TimpSat.Momentul != null)
+                TimpSat.Momentul.AvanseazaOra(spre.minute / 60f, 0.6f);
             Arata(spre);
             Incadreaza(Vector2.zero, 1f);
             yield return null;

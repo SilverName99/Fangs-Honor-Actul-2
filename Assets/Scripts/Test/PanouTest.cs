@@ -107,6 +107,12 @@ namespace FangsHonor.Test
                 return;
             if (k.f2Key.wasPressedThisFrame)
                 Arata(!m_Canvas.activeSelf);
+            if (m_Ora != null && m_Canvas.activeSelf)
+            {
+                var mz = FindAnyObjectByType<MomentulZilei>();
+                int minut = mz != null ? Mathf.FloorToInt(mz.Ora * 60f + 0.001f) % (24 * 60) : -1;
+                m_Ora.text = minut < 0 ? "" : $"  acum {minut / 60:00}:{minut % 60:00}";
+            }
             if (k.fKey.wasPressedThisFrame)
                 EcranComplet();
             if (k.spaceKey.wasPressedThisFrame)
@@ -246,6 +252,15 @@ namespace FangsHonor.Test
             var mz = FindAnyObjectByType<MomentulZilei>();
             if (mz != null) mz.Schimba(i);   // in a scene that has it, at once
             Reimprospateaza();
+        }
+
+        TextMeshProUGUI m_Ora;
+
+        void MutaOra(float ore)
+        {
+            var mz = FindAnyObjectByType<MomentulZilei>();
+            if (mz == null) return;
+            mz.AvanseazaOra(ore, 0.4f);   // quickly, so the light passes through the hours between
         }
 
         void Vreme(int i)
@@ -458,6 +473,16 @@ namespace FangsHonor.Test
                 m_ButoaneMoment.Add(b.transform.parent.GetComponent<UnityEngine.UI.Image>());
             }
 
+            // the hour of the open scene, back and forth (asked by the author: to see the village at any hour)
+            Text(c, "Ora", 22f, k_Text, TextAlignmentOptions.Left, false);
+            var ore = Rand(c, 40f, 6f, Color.clear);
+            foreach (var (eticheta, cat) in new[] { ("−1 oră", -1f), ("−15 min", -0.25f), ("+15 min", 0.25f), ("+1 oră", 1f) })
+            {
+                float h = cat;
+                Buton(ore, eticheta, () => MutaOra(h), 94f, 40f).fontSize = 18f;
+            }
+            m_Ora = Text(ore, "", 20f, k_Text, TextAlignmentOptions.Left, false);
+
             Text(c, "Vremea", 22f, k_Text, TextAlignmentOptions.Left, false);
             var vremi = Rand(c, 40f, 6f, Color.clear);
             for (int i = 0; i < k_Vremi.Length; i++)
@@ -487,7 +512,7 @@ namespace FangsHonor.Test
 
             ButonPorneste(c);
 
-            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nF2: panoul · F: ecran complet · 1–4: momentul zilei · V: vremea\nÎn luptă: Space: primul aliat lovește · L: primul inamic atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);
+            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nF2: panoul · F: ecran complet · 1–4: momentul zilei · V: vremea · Ora: înainte și înapoi\nÎn luptă: Space: primul aliat lovește · L: primul inamic atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);
         }
 
         void ButonPorneste(RectTransform c)

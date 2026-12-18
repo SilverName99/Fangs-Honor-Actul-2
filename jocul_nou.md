@@ -136,6 +136,12 @@ Propus de Claude:
   - 1,5 credite (porumbeii).
 - **Editorul satului** (cerut de autor, 18 decembrie 2026): o pagină în care autorul așază personajele și trasează unde umblă găinile și porumbeii (`Tools/img/sat_editor.py`). Autorul a pus deja găinile departe de gard și pe Miriam la oală și la cină.
 - **Sunetele, ca în Actul 1** (descrise de autor): toate fișierele din `sunete.json`, de pe site; unde diferă de folderul Actului 1, cele de pe site.
+- **Cerute de autor după ce a încercat satul (18 decembrie 2026)**, detaliile în `Surse/Baum/README.md`:
+  - **Oameni care se plimbă** pe drumurile pe care le desenează autorul în editorul satului, unii ieșind pe poartă sau intrând, cu 16 săteni noi (3 credite) care merg fără să țopăie (shaderul `FangsHonor/Mers` închide și deschide pasul).
+  - **Contururile găinilor și porumbeilor**, desenate în același editor, oricâte.
+  - Mai puține frunze.
+  - Personajele nu mai respiră.
+  - **Ora exactă**, sub cadranul zi/noapte. Drumul ia timp, ca în Actul 1: 15 minute spre o zonă, 2 spre un loc. În F2 se poate muta ora cu ±1 oră și ±15 minute.
 - **Programul personajelor** (dat de autor, 18 decembrie 2026): cine e unde, după oră, în fișele de sub mouse și la ușile încuiate (`Surse/Baum/program.txt`). Jocul n-are încă zilele săptămânii, deci merge programul zilelor de lucru.
   - **De hotărât** (din program): cine păzește poarta acum, cele două zile ale Kaiei, unde doarme Roderick, ce se schimbă în cele două zile de rămas-bun.
 - **Făcute: fierăria, biserica și poarta** (18 decembrie 2026, cerute de autor: „tot satul și toată marginea satului”; autorul nu le-a văzut încă). Detaliile sunt în `Surse/Baum/README.md`.

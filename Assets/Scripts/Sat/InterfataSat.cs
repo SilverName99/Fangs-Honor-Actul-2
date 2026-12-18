@@ -61,7 +61,7 @@ namespace FangsHonor.Sat
             if (tema.ceasRama != null)
             {
                 // at the top right: the middle of the map's top is the church's
-                var ceas = CeasZiNoapte.Creeaza(m_Canvas, tema, 230f, false);
+                var ceas = CeasZiNoapte.Creeaza(m_Canvas, tema, 230f, false, false, true);   // with the exact hour under it
                 var rt = (RectTransform)ceas.transform;
                 Ui.Pune(rt, new Vector2(1f, 1f), new Vector2(1f, 1f), rt.sizeDelta, new Vector2(-22f, -12f));
             }

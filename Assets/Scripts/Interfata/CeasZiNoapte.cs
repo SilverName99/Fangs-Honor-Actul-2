@@ -18,7 +18,8 @@ namespace FangsHonor.Interfata
         public MomentulZilei timp;
 
         RectTransform m_Disc;
-        TextMeshProUGUI m_Runda;
+        TextMeshProUGUI m_Runda, m_Ora, m_Moment;
+        int m_MinutAratat = -1;
         GameObject m_Placuta;
         bool m_Atarnat;
 
@@ -28,7 +29,7 @@ namespace FangsHonor.Interfata
         /// down (asked by the author), its arch hanging from the top edge of the screen; then the sun stands at the bottom
         /// of the window at noon and passes from the left to the right through the day.
         /// </summary>
-        public static CeasZiNoapte Creeaza(Transform parinte, TemaInterfata tema, float latime, bool cuRunda, bool atarnat = false)
+        public static CeasZiNoapte Creeaza(Transform parinte, TemaInterfata tema, float latime, bool cuRunda, bool atarnat = false, bool cuOra = false)
         {
             var rama = tema.ceasRama;
             float inaltime = latime * rama.rect.height / rama.rect.width;
@@ -75,6 +76,25 @@ namespace FangsHonor.Interfata
                 Ui.Umple(ceas.m_Runda.rectTransform, 8f, 2f);
                 ceas.m_Placuta = p.gameObject;
             }
+            if (cuOra && !atarnat)
+            {
+                // the exact hour, on a small plaque hanging under the clock's straight edge: the hour in gold, and under
+                // it, small, the part of the day (as Act 1 names them)
+                var placa = tema.placa != null ? tema.placa : tema.placuta;
+                var p = Ui.Imagine("Ora", root, placa);
+                p.type = UnityEngine.UI.Image.Type.Sliced;
+                p.pixelsPerUnitMultiplier = 1.6f;
+                p.raycastTarget = false;
+                var pr = p.rectTransform;
+                pr.anchorMin = pr.anchorMax = new Vector2(0.5f, 0f);
+                pr.pivot = new Vector2(0.5f, 1f);
+                pr.sizeDelta = new Vector2(latime * 0.62f, latime * 0.3f);
+                pr.anchoredPosition = new Vector2(0f, inaltime * 0.02f);
+                ceas.m_Ora = Ui.Text("Ora", pr, "", latime * 0.13f, new Color(0.95f, 0.8f, 0.48f), TextAlignmentOptions.Center, tema.FontTitlu);
+                Ui.Pune(ceas.m_Ora.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(latime * 0.6f, latime * 0.16f), new Vector2(0f, -latime * 0.035f));
+                ceas.m_Moment = Ui.Text("Momentul", pr, "", latime * 0.068f, new Color(0.93f, 0.87f, 0.74f), TextAlignmentOptions.Center, tema.font);
+                Ui.Pune(ceas.m_Moment.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(latime * 0.6f, latime * 0.09f), new Vector2(0f, latime * 0.04f));
+            }
             ceas.Actualizeaza();
             return ceas;
         }
@@ -101,6 +121,25 @@ namespace FangsHonor.Interfata
             // on the screen the sun comes in at the left at 6, stands at the bottom at 12 and leaves at the right at 18
             float u = (timp.Ora - 12f) * 15f;
             m_Disc.localRotation = Quaternion.Euler(0f, 0f, m_Atarnat ? u : -u);
+            if (m_Ora != null)
+            {
+                int minut = Mathf.FloorToInt(timp.Ora * 60f + 0.001f) % (24 * 60);
+                if (minut != m_MinutAratat)
+                {
+                    m_MinutAratat = minut;
+                    m_Ora.text = $"{minut / 60:00}:{minut % 60:00}";
+                    m_Moment.text = Partea(minut);
+                }
+            }
+        }
+
+        /// <summary>The part of the day at a minute of the day, as Act 1 names them (src/timp.js: 5–10, 10–18, 18–23, 23–5).</summary>
+        public static string Partea(int minut)
+        {
+            if (minut >= 300 && minut < 600) return "dimineața";
+            if (minut >= 600 && minut < 1080) return "la amiază";
+            if (minut >= 1080 && minut < 1380) return "seara";
+            return "noaptea";
         }
     }
 }

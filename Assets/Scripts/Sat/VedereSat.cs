@@ -22,6 +22,9 @@ namespace FangsHonor.Sat
         [Tooltip("Se vede vremea (ploaia, ceața): afară da, în camere și sub șopron nu.")]
         public bool cuVreme = true;
 
+        [Tooltip("Câte minute trec până ajungi aici, intrând (ca în Actul 1: 15 spre o zonă sau o hartă, 2 spre un loc). Ieșirea, înapoi, nu ia timp.")]
+        public float minute;
+
         [Header("Sunetul")]
         public AudioClip ambiantaZi;
         public AudioClip ambiantaNoapte;

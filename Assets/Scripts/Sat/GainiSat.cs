@@ -24,6 +24,8 @@ namespace FangsHonor.Sat
         public float inaltime = 34f;
         public float de = 6.5f, pana = 19f;
         public int ordineBaza = 5000;
+        [Tooltip("Pe o hartă: în fața caselor de mai sus și în spatele celor de mai jos, ca piesele (100 + y×10).")]
+        public bool peHarta;
 
         class Gaina
         {
@@ -136,7 +138,7 @@ namespace FangsHonor.Sat
                 float bob = g.merge ? Mathf.Abs(Mathf.Sin(g.faza)) * 1.5f : 0f;
                 var w = Lume(g.poz + new Vector2(0f, -bob));
                 g.t.position = new Vector3(w.x, w.y, 0f);
-                g.s.sortingOrder = ordineBaza + Mathf.RoundToInt(g.poz.y);
+                g.s.sortingOrder = peHarta ? 100 + Mathf.RoundToInt(g.poz.y / 1080f * 1000f) * 10 + 4 : ordineBaza + Mathf.RoundToInt(g.poz.y);
                 var c = lumina;
                 c.a = m_A;
                 g.s.color = c;
