@@ -291,15 +291,20 @@ namespace FangsHonor.Sat
 
             const float m = 100f, pas = 110f;
             int total = k_PeJos + k_Sa + k_Cal;
+            // the saddles open once the boyar of the hamlet gives the zimbrac and the horse (PovesteaSat)
+            bool zimbrac = Povestea.Are("zimbrac"), cal = Povestea.Are("cal");
+            int j = 0;
             for (int i = 0; i < total; i++)
             {
                 int col = i % k_Coloane, rand = i / k_Coloane;
                 // the rows of the saddles a little apart, under their names
                 var pos = new Vector2(x0 + col * pas, -110f - rand * pas - (rand >= 2 ? 40f : 0f) - (rand >= 3 ? 40f : 0f));
-                if (i < k_PeJos)
+                bool deschisa = i < k_PeJos || (i < k_PeJos + k_Sa ? zimbrac : cal);
+                if (deschisa)
                 {
-                    var l = i < lucruri.Count ? lucruri[i] : default;
-                    bool are = i < lucruri.Count;
+                    var l = j < lucruri.Count ? lucruri[j] : default;
+                    bool are = j < lucruri.Count;
+                    j++;
                     Caseta(m_Continut, pos, m, are ? l.icon : null, !are, are ? l.nume : null, are ? l.text : null, are ? l.cate : 0);
                 }
                 else
@@ -321,7 +326,7 @@ namespace FangsHonor.Sat
                     ic.preserveAspect = true;
                     ic.raycastTarget = false;
                     Ui.Pune(ic.rectTransform, Vector2.up, Vector2.up, new Vector2(26f, 26f), new Vector2(x0, pos.y + 30f));
-                    Text(m_Continut, sa ? "Șaua zimbracului <size=80%>(după sătucul cu cai)</size>" : "Șaua calului", 16f, Stins,
+                    Text(m_Continut, sa ? (zimbrac ? "Șaua zimbracului" : "Șaua zimbracului <size=80%>(după sătucul cu cai)</size>") : "Șaua calului", 16f, Stins,
                          new Vector2(x0 + 32f, pos.y + 31f), new Vector2(560f, 26f), TextAlignmentOptions.TopLeft);
                 }
             }

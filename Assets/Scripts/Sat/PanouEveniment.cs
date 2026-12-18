@@ -25,6 +25,10 @@ namespace FangsHonor.Sat
         public bool Gata { get; private set; }
         public float Ore { get; private set; }
         public string Lupta { get; private set; }
+        /// <summary>The option chosen (a talk may go on with another).</summary>
+        public Calatoria.Optiune Aleasa { get; private set; }
+
+        bool m_Jurnal = true;
 
         TemaInterfata m_Tema;
         RectTransform m_Panou;
@@ -32,7 +36,9 @@ namespace FangsHonor.Sat
         readonly List<GameObject> m_Butoane = new List<GameObject>();
         Calatoria.Eveniment m_E;
 
-        public static PanouEveniment Arata(RectTransform panza, TemaInterfata tema, Calatoria.Eveniment e)
+        /// <summary>Shows it; <paramref name="jurnal"/> = what is chosen goes in the road's journal (not for the talks in
+        /// a village).</summary>
+        public static PanouEveniment Arata(RectTransform panza, TemaInterfata tema, Calatoria.Eveniment e, bool jurnal = true)
         {
             // the world darkens behind it, and takes no clicks
             var fond = Ui.Imagine("Eveniment", panza, null, new Color(0f, 0f, 0f, 0.45f));
@@ -40,6 +46,7 @@ namespace FangsHonor.Sat
             var p = fond.gameObject.AddComponent<PanouEveniment>();
             p.m_Tema = tema;
             p.m_E = e;
+            p.m_Jurnal = jurnal;
             var f = Ui.Imagine("Panou", fond.rectTransform, tema.fereastra);
             f.type = Image.Type.Sliced;
             f.pixelsPerUnitMultiplier = 1.3f;
@@ -117,9 +124,16 @@ namespace FangsHonor.Sat
             foreach (var b in m_Butoane) Destroy(b);
             m_Butoane.Clear();
             var linii = Calatoria.Aplica(o, out float ore, out string lupta);
-            JurnalulDrumului.Scrie($"{m_E.titlu}. {o.text}: {o.urmare}");
+            if (m_Jurnal) JurnalulDrumului.Scrie($"{m_E.titlu}. {o.text}: {o.urmare}");
             Ore = ore;
             Lupta = lupta;
+            Aleasa = o;
+            // a talk that only goes on with another, with nothing to show: at once
+            if (string.IsNullOrEmpty(o.urmare) && linii.Count == 0 && lupta == null)
+            {
+                Gata = true;
+                return;
+            }
             // what follows, and what it cost or brought
             string text = o.urmare;
             if (linii.Count > 0)

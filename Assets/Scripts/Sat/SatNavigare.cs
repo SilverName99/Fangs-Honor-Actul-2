@@ -185,6 +185,9 @@ namespace FangsHonor.Sat
             {
                 var t = c.GetComponentInParent<TintaSat>();
                 if (t == null || !t.isActiveAndEnabled) continue;
+                // someone not there at this hour can't be clicked
+                var ps = t.GetComponent<PersonajSat>();
+                if (ps != null && !ps.Aici) continue;
                 var sr = c.GetComponent<SpriteRenderer>();
                 int o = sr != null ? sr.sortingOrder : 0;
                 if (o > ordine)
@@ -201,6 +204,12 @@ namespace FangsHonor.Sat
             if (m_Sector != null)
             {
                 m_Sector.Clic(t);
+                return;
+            }
+            // someone to talk to (PovesteaSat)
+            if (!string.IsNullOrEmpty(t.discutie) && string.IsNullOrEmpty(t.vedere))
+            {
+                if (!PovesteaSat.Deschide(t.discutie)) interfata?.Mesaj(t.nume, "Acum nu are nimic de spus.");
                 return;
             }
             string blocat = t.blocat?.Invoke();
@@ -242,6 +251,7 @@ namespace FangsHonor.Sat
         // down and settling in was not liked).
         IEnumerator Treci(VedereSat spre, TintaSat prin, bool intra)
         {
+            PovesteaSat.Inchide();   // a talk stays where it was had
             Trece = true;
             Sub(null);
             var din = Curenta;

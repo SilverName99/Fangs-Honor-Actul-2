@@ -47,6 +47,17 @@ view=cimitir|Cimitirul|marginea|Surse/Baum/cimitir.txt|Assets/Art/Baum/Cimitir|0
 view=coliba|Coliba ierbăresei|marginea|Surse/Baum/coliba.txt|Assets/Art/Baum/Coliba|0
 view=coliba_interior|Coliba ierbăresei|coliba|Surse/Baum/coliba_interior.txt|Assets/Art/Baum/ColibaInterior|1
 view=antrenament|Locul de antrenament|marginea|Surse/Baum/antrenament.txt|Assets/Art/Baum/Antrenament|0
+# sătucul cu cai, la marginea de apus a sectorului (Surse/Satuc/README.md; PROVIZORIU, propus de Claude)
+view=satuc|Sătucul cu cai|sector|Surse/Satuc/satuc.txt|Assets/Art/Satuc/Harta|0
+view=han|Hanul de la drumul mare|satuc|Surse/Satuc/han.txt|Assets/Art/Satuc/Han|0
+view=posta|Casa mesagerilor|satuc|Surse/Satuc/posta.txt|Assets/Art/Satuc/Posta|0
+view=grajduri|Grajdurile regelui|satuc|Surse/Satuc/grajduri.txt|Assets/Art/Satuc/Grajduri|0
+view=tarc|Țarcul zimbracilor|satuc|Surse/Satuc/tarc.txt|Assets/Art/Satuc/Tarc|0
+view=conac|Curtea boierului|satuc|Surse/Satuc/conac.txt|Assets/Art/Satuc/Conac|0
+# discuțiile cu oamenii și misiunile lor (PovesteaSat; PROVIZORII, propuse de Claude)
+discutii=Surse/Baum/discutii.txt
+discutii=Surse/Satuc/discutii.txt
+misiuni=Surse/Satuc/misiuni.txt
 
 # Sunetele, ca în Actul 1 (data/sunete.json; cerut de autor, 18 decembrie 2026). Fișierele sunt cele pe care le
 # folosește jocul Actului 1 acum, luate de pe site-ul lui (assets/sunete/ambianta, efecte, muzica), doar pe PC, în
@@ -89,6 +100,12 @@ sound=biserica_interior|Assets/Audio/Baum/ambianta/biserica.mp3|Assets/Audio/Bau
 # loc: orcii au plecat.
 sound=poarta|Assets/Audio/Baum/ambianta/poarta_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
 # câmpurile și moara: vântul prin lanuri, aripile morii; noaptea, satul
+sound=satuc|Assets/Audio/Baum/ambianta/campuri.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
+sound=han|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0|Assets/Audio/Baum/ambianta/taverna_muzica.mp3|0.35
+sound=posta|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
+sound=grajduri|Assets/Audio/Baum/ambianta/campuri.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
+sound=tarc|Assets/Audio/Baum/ambianta/campuri.mp3|Assets/Audio/Baum/ambianta/padure_noapte.mp3|1|0.8|0|0||
+sound=conac|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
 sound=campuri|Assets/Audio/Baum/ambianta/campuri.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
 sound=moara|Assets/Audio/Baum/ambianta/moara_vant.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
 # pădurea: ziua și noaptea ei (noaptea de la 21); adâncul pădurii o ia pe a ei. Tabăra: focul ei mereu, peste pădure

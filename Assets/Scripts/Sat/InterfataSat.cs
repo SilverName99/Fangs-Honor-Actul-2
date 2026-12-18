@@ -324,7 +324,9 @@ namespace FangsHonor.Sat
             }
             var randuri = ProgramSat.Al != null ? ProgramSat.Al.Acum(string.IsNullOrEmpty(t.loc) ? t.name : t.loc, TimpSat.Ora).ToList() : new System.Collections.Generic.List<string>();
             string blocat = t.blocat?.Invoke();
-            if (blocat != null) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>{blocat}</i></color>");
+            if (!string.IsNullOrEmpty(t.discutie) && string.IsNullOrEmpty(t.vedere))
+                randuri.Add(PovesteaSat.AreCeSpune(t.discutie) ? "<i>Un clic: vorbiți.</i>" : $"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Acum nu are nimic de spus.</i></color>");
+            else if (blocat != null) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>{blocat}</i></color>");
             else if (string.IsNullOrEmpty(t.vedere)) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Încă nu se poate intra.</i></color>");
             Fisa(t.nume, string.Join("\n", randuri));
             m_FisaLoc = true;
@@ -369,7 +371,7 @@ namespace FangsHonor.Sat
         EchipamentulGrupului m_Echipament;
 
         /// <summary>The book, the inventory or the gear's window is open (the walk waits).</summary>
-        public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis;
+        public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis || PovesteaSat.Deschisa;
 
         /// <summary>Opens one's gear, in its own window (asked by the author). Opened from the book or the inventory,
         /// its "Înapoi" goes back there (asked by the author); otherwise it is "Închide".</summary>
@@ -410,6 +412,11 @@ namespace FangsHonor.Sat
         /// <summary>Closes the open window (the gear's goes back where it was opened from), if one is open.</summary>
         public bool InchideFereastra()
         {
+            if (PovesteaSat.Deschisa)
+            {
+                PovesteaSat.Inchide();
+                return true;
+            }
             if (InchideCartea()) return true;
             if (m_Echipament != null && m_Echipament.Activ)
             {

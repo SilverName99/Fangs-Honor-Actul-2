@@ -1,0 +1,16 @@
+# Hanul de la drumul mare (sătucul cu cai; PROVIZORIU, propus de Claude). Hangița vinde rații pentru drum, dă un pat
+# pentru o noapte și știe veștile drumului (Surse/Satuc/discutii.txt).
+fundal=Surse/Satuc/zone/han.png|Surse/Satuc/zone/han_noapte.png
+
+personaj=hangita|Surse/Satuc/oameni/hangita.png|0.27|0.93|0.4|6|23
+vorbeste=hangita|Hangița|hangita
+cer=330
+
+# ---- Viața (Claude) ----
+fum=1380|120|vatra|5|24
+lumina=610|636|110|18|24|0.8|0|0
+lumina=1210|596|110|18|24|0.8|0|0
+frunze=100|200|260|280|2.5
+pasari=20|200|6|19.5|8
+nori=0.25|12
+ceata=0.4|5|10|700|1080

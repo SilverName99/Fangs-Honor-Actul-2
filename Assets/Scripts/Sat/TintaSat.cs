@@ -20,6 +20,9 @@ namespace FangsHonor.Sat
         [Tooltip("Vederea în care duce (VedereSat.id); gol = încă nu se poate intra.")]
         public string vedere;
 
+        [Tooltip("Cine vorbește la clic (PovesteaSat: discuțiile lui); gol = nimeni.")]
+        public string discutie;
+
         [Tooltip("Strălucirile (în spatele pieselor sau pe conturul zonei).")]
         public List<SpriteRenderer> straluciri = new List<SpriteRenderer>();
 

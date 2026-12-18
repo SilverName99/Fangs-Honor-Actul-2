@@ -462,9 +462,11 @@ namespace FangsHonor.Sat
                 principala = true,
                 text = "În vis, Osaryon, dragonul primordial al morții, i-a arătat lui Vale armata orcilor care merge spre Altaris. Capitala trebuie avertizată înainte să ajungă convoiul.",
             };
+            bool ajuns = Povestea.Are("ajuns_satuc"), animale = Povestea.Are("animale");
             drum.pasi.Add(("Plecați din Baum, cu Elian și Finn.", plecat, !plecat));
-            drum.pasi.Add(("Ajungeți la sătucul cu cai, unde vă așteaptă Kaia (cam 10 zile pe jos).", false, plecat));
-            drum.pasi.Add(($"Ajungeți la Altaris înaintea convoiului (mai are cam {Grupul.ZileConvoi(ziua)} de zile).", false, false));
+            drum.pasi.Add(("Ajungeți la sătucul cu cai, unde vă așteaptă Kaia (cam 10 zile pe jos).", ajuns, plecat && !ajuns));
+            drum.pasi.Add(("Vorbiți cu Kaia și cu boierul, în curtea conacului: calul și zimbracul.", animale, ajuns && !animale));
+            drum.pasi.Add(($"Ajungeți la Altaris înaintea convoiului (mai are cam {Grupul.ZileConvoi(ziua)} de zile).", false, animale));
             var ramas = new Misiune
             {
                 titlu = "Rămas-bun",
@@ -472,7 +474,24 @@ namespace FangsHonor.Sat
                 gata = plecat,
             };
             ramas.pasi.Add(("Vorbiți cu oamenii din sat (se leagă de dialogurile satului).", plecat, !plecat));
-            return new List<Misiune> { drum, ramas };
+            var lista = new List<Misiune> { drum, ramas };
+            // the missions of the talks (PovesteaSat), once started
+            if (PovesteaSat.Instanta != null)
+                foreach (var md in PovesteaSat.Instanta.misiuni)
+                {
+                    if (!Povestea.Are("misiune:" + md.id)) continue;
+                    var m = new Misiune { titlu = md.titlu, text = md.text, principala = md.principala };
+                    bool primul = true;
+                    foreach (var p in md.pasi)
+                    {
+                        bool g = Povestea.Toate(p.semne);
+                        m.pasi.Add((p.text, g, !g && primul));
+                        if (!g) primul = false;
+                    }
+                    m.gata = m.pasi.Count > 0 && m.pasi.All(p => p.gata);
+                    lista.Add(m);
+                }
+            return lista;
         }
 
         void Misiuni()

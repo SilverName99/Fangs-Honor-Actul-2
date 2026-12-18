@@ -1,0 +1,20 @@
+# Casa mesagerilor (sătucul cu cai; PROVIZORIU, propus de Claude): de aici pleacă mesagerii regelui spre Altaris. Pe
+# perete, tabla cu numele lor. Arcașa (idee a autorului, încă de hotărât) trage cu arcul în ținte.
+fundal=Surse/Satuc/zone/posta.png|Surse/Satuc/zone/posta_noapte.png
+
+loc=tabla|Tabla mesagerilor|-
+contur=tabla|0.5104,0.5093 0.5781,0.5093 0.5781,0.6111 0.5104,0.6111
+vorbeste=tabla|Tabla mesagerilor|tabla
+
+personaj=arcasa|Surse/Satuc/oameni/arcasa.png|0.72|0.93|0.4|7|19
+vorbeste=arcasa|Arcașa|arcasa
+cer=330
+
+# ---- Viața (Claude) ----
+fum=760|200|vatra|6|21
+lumina=820|580|100|18|23|0.7|0|0
+lumina=1590|580|90|18|23|0.6|0|0
+frunze=1500|120|380|300|3
+pasari=20|200|6|19.5|8
+nori=0.25|12
+ceata=0.4|5|10|700|1080

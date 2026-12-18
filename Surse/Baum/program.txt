@@ -79,3 +79,10 @@ p=sector4|00:00|23:59|Orașul dragonilor oamenilor și cetatea Ordinului Flăcă
 p=sector5|00:00|23:59|Lanuri, podgorii și sătuce pe drumul mare, cu o cetate lângă statuia regelui Aldric și cu turmele de zimbraci.
 p=sector6|00:00|23:59|Valea de sub Caldrath: lanuri și păduri, o cetate mică și două sătuce, pe drumul care urcă spre orașul dragonilor.
 p=altaris|00:00|23:59|Capitala, pe insula dintre brațele râului, cu cele trei ziduri. Spre ea merge convoiul orcilor.
+# sătucul cu cai (PROVIZORIU, propus de Claude): cine e în fiecare loc
+p=han|06:00|23:00|Hangița e la han: rații, un pat, vești.
+p=posta|07:00|19:00|Arcașa trage cu arcul în ținte.
+p=grajduri|05:00|21:00|Grăjdarul e la grajduri.
+p=tarc|06:00|19:00|Crescătoarea e la țarcul zimbracilor.
+p=conac|08:00|20:00|Boierul e în curte.
+p=conac|07:00|22:00|Kaia și Ember vă așteaptă în curte.

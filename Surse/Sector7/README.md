@@ -91,7 +91,7 @@ Textele și numele noi sunt PROVIZORII, propuse de Claude. „Fortul Străjii”
 |---|---|---|---|
 | Baum | | | da, în sat |
 | Castelul de pe stâncă | | 26: două zile, peste vad (mutat de autor mai departe) | încă nu |
-| Sătucul cu cai | | 121: 10 zile (decis de autor) | încă nu |
+| Sătucul cu cai | | 121: 10 zile (decis de autor) | da: harta lui și cinci locuri (`Surse/Satuc/README.md`) |
 | Copacul mare | da | 1 | încă nu |
 | Tabăra Kaiei | da | 2 | încă nu |
 | Podul ars | da | 13 | încă nu |

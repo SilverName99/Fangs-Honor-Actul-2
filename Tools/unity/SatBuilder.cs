@@ -265,6 +265,48 @@ public static class SatBuilder
 
         if (spec.TryGetValue("weather", out var wv)) Vreme(wv[0], mz, nav, log);
 
+        // the talks with the people and the missions they give (PovesteaSat): discutii=<file>, misiuni=<file>
+        var poveste = nav.gameObject.AddComponent<PovesteaSat>();
+        foreach (var fis in All(spec, "discutii"))
+        {
+            var povFis = Read(fis);
+            foreach (var povL in All(povFis, "discutie"))
+            {
+                var povF = F(povL);
+                poveste.discutii.Add(new PovesteaSat.Discutie { id = povF[0], cine = povF[1], cere = povF[2], titlu = povF[3], text = povF[4] });
+            }
+            foreach (var povL in All(povFis, "optiune"))
+            {
+                var povF = F(povL);
+                var povD = poveste.discutii.Find(x => x.id == povF[0]) ?? throw new Exception("option for no talk " + povF[0]);
+                povD.optiuni.Add(new Calatoria.Optiune
+                {
+                    text = povF[1], cine = povF[2], cere = povF[3], efecte = povF[4],
+                    urmare = povF.Length > 5 ? povF[5] : "", apoi = povF.Length > 6 ? povF[6] : "",
+                });
+            }
+        }
+        foreach (var fis in All(spec, "misiuni"))
+        {
+            var povFis = Read(fis);
+            foreach (var povL in All(povFis, "misiune"))
+            {
+                var povF = F(povL);
+                poveste.misiuni.Add(new PovesteaSat.Misiune { id = povF[0], titlu = povF[1], text = povF[2], principala = povF.Length > 3 && povF[3] == "1" });
+            }
+            foreach (var povL in All(povFis, "pas"))
+            {
+                var povF = F(povL);
+                var povM = poveste.misiuni.Find(x => x.id == povF[0]) ?? throw new Exception("step for no mission " + povF[0]);
+                povM.pasi.Add(new PovesteaSat.Pas { text = povF[1], semne = povF[2] });
+            }
+        }
+        foreach (var povD2 in poveste.discutii)
+            foreach (var povO in povD2.optiuni)
+                if (!string.IsNullOrEmpty(povO.apoi) && poveste.discutii.All(x => x.id != povO.apoi))
+                    throw new Exception($"talk {povD2.id}: option „{povO.text}” goes on with no talk {povO.apoi}");
+        if (poveste.discutii.Count > 0) log.Append($"{poveste.discutii.Count} talks, {poveste.misiuni.Count} missions; ");
+
         var sunete = All(spec, "sound").Select(F).ToDictionary(f => f[0]);
         foreach (var line in All(spec, "view"))
         {
@@ -650,7 +692,21 @@ public static class SatBuilder
             var ps = picioare.AddComponent<PersonajSat>();
             ps.de = P(f[5]);
             ps.pana = P(f[6]);
+            // someone to talk to (vorbeste=<id>|<name>): a click on them opens their talk (PovesteaSat)
+            var vb = All(spec, "vorbeste").Select(F).FirstOrDefault(x => x[0] == f[0]);
+            if (vb != null)
+            {
+                var tv = picioare.AddComponent<TintaSat>();
+                tv.nume = vb.Length > 1 ? vb[1] : f[0];
+                tv.loc = f[0];
+                tv.discutie = vb.Length > 2 && vb[2] != "" ? vb[2] : f[0];
+                s.gameObject.AddComponent<BoxCollider2D>();
+            }
         }
+        // a place that talks (vorbeste= with a loc= id): its outline opens the talk
+        foreach (var vb in All(spec, "vorbeste").Select(F))
+            if (locuri.TryGetValue(vb[0], out var tl))
+                tl.discutie = vb.Length > 2 && vb[2] != "" ? vb[2] : vb[0];
         // the sector's map: its places' marker points, the ways between them and the hours of walking
         if (spec.ContainsKey("sector_loc"))
         {

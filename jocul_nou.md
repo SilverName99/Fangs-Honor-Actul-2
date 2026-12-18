@@ -379,6 +379,17 @@ Decis de autor:
     - Torțele (cerute de autor): lumina lor e mai slabă și mai scurtă (tăria 3,5 în loc de 6, raza 4,5 în loc de 7), și mai slabă pe ceață și pe ploaie. Torța înfiptă în pământ, în luptă, are la bază puțin pământ, abia vizibil (autorul a vrut grămăjoara mult mai mică); imaginea e generată cu Seedream (două variante, 3 credite: 248 → 245).
     - Totul e din lumini, culori și particule, în afară de bălți: fără imagini noi pentru cer sau ploaie.
 
+## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
+
+- **Sătucul se poate juca** (`Surse/Satuc/README.md`): drumul de la Baum ține 10 zile, cu nopți în tabără și evenimente. Ajunși acolo, un clic pe sătuc deschide harta lui.
+- **Cinci locuri**: hanul de la drumul mare, casa mesagerilor, grajdurile regelui, țarcul zimbracilor și curtea boierului, ziua și noaptea.
+- **Oamenii**: hangița, arcașa, grăjdarul, crescătoarea de zimbraci și boierul, plus Kaia și Ember.
+- **Discuții** (un clic pe cineva): cu opțiuni care dau sau iau rații și monede, pornesc misiuni și lasă semne în poveste.
+- **Patru misiuni** în carte: scrisoarea boierului, mesagerul care nu s-a întors, zimbracul promis, caii neliniștiți. Misiunea principală are acum și pasul cu Kaia și boierul.
+- **Darul boierului**: calul și zimbracul deschid șeile din rucsac.
+- **Rații**: negustorul din piața Baumului vinde rații pentru drum.
+- **Tot e PROVIZORIU, propus de Claude**: locurile, oamenii, ce spun, misiunile, prețurile. Numele sătucului, al boierului și al arcașei rămân de hotărât. Dacă arcașa vine cu grupul e doar un semn (`arcasa_vine`); în grup nu intră încă.
+
 ## Evenimentele de pe drum
 
 - Pe drum se întâmplă evenimente, de exemplu **o haită de lupi** atacă grupul în pădure (decis de autor).

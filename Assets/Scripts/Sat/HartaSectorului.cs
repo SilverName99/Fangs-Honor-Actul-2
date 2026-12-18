@@ -931,6 +931,7 @@ namespace FangsHonor.Sat
             PuneIndicatorul(p.spre.poz);
             Merge = false;
             ArataCalea(null, false);
+            Povestea.Pune("ajuns_" + p.spre.id);   // the story knows where the group has been (the missions)
             SatNavigare.Instanta.interfata?.Mesaj(p.spre.nume, string.IsNullOrEmpty(p.spre.vedere) ? "Ați ajuns." : "Ați ajuns. Un clic pe loc: intrați.");
         }
 

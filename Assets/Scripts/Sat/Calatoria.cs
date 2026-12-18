@@ -192,6 +192,8 @@ namespace FangsHonor.Sat
         public class Optiune
         {
             public string text, cine, cere, efecte, urmare;
+            [UnityEngine.Tooltip("Discuția care urmează (doar la discuțiile din sat; gol = se închide).")]
+            public string apoi;
         }
 
         [Serializable]
@@ -240,13 +242,14 @@ namespace FangsHonor.Sat
         static bool EInGrup(string cine) => Grupul.Membri.Any(m => m.fisa != null && m.fisa.nume == cine);
 
         /// <summary>The option shows: whoever it needs is in the group.</summary>
-        public static bool Vizibila(Optiune o) => string.IsNullOrEmpty(o.cine) || EInGrup(o.cine);
+        public static bool Vizibila(Optiune o) => (string.IsNullOrEmpty(o.cine) || EInGrup(o.cine)) && Povestea.Indeplinite(o.cere);
 
         /// <summary>Why the option can't be chosen now (null = it can).</summary>
         public static string DeCeNu(Optiune o)
         {
             foreach (var kv in Chei(o.cere))
             {
+                if (kv.Key != "ratii" && kv.Key != "monede") continue;   // the story's signs and hours: PovesteaSat
                 int n = Mathf.RoundToInt(Numar(kv.Value));
                 if (kv.Key == "ratii" && Grupul.Ratii < n) return "nu aveți destule rații";
                 if (kv.Key == "monede" && Grupul.Monede < n) return "nu aveți destule monede";
@@ -294,10 +297,30 @@ namespace FangsHonor.Sat
                     case "ore":
                         ore = Numar(kv.Value);
                         int min = Mathf.RoundToInt(ore * 60f);
-                        linii.Add((min >= 60 && min % 60 == 0 ? $"−{HartaSectorului.Cate(min / 60, "oră", "ore")} de drum" : $"−{min} de minute", false));
+                        // on the road, time lost; in a village (a talk), time that passes
+                        string cat = min >= 60 && min % 60 == 0 ? HartaSectorului.Cate(min / 60, "oră", "ore") : $"{min} de minute";
+                        linii.Add((Activa ? (min >= 60 && min % 60 == 0 ? $"−{cat} de drum" : $"−{cat}") : $"trec {cat}", false));
                         break;
                     case "lupta":
                         lupta = kv.Value;
+                        break;
+                    // the story (the talks in the villages): signs, a new mission, what was received
+                    case "semn":
+                        foreach (var s in kv.Value.Split(',')) Povestea.Pune(s);
+                        break;
+                    case "misiune":
+                    {
+                        string id = kv.Value.Trim();
+                        if (!Povestea.Are("misiune:" + id))
+                        {
+                            Povestea.Pune("misiune:" + id);
+                            var m = PovesteaSat.MisiuneaCu(id);
+                            linii.Add(($"Misiune nouă: {(m != null ? m.titlu : id)}", true));
+                        }
+                        break;
+                    }
+                    case "primiti":
+                        linii.Add(($"Primiți {kv.Value}", true));
                         break;
                 }
             }

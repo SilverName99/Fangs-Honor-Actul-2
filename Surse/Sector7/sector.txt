@@ -33,7 +33,7 @@ fundal=Surse/Sector7/sector_zi.png|Surse/Sector7/sector_noapte.png
 
 loc=baum|Baum|harta
 loc=castel|Castelul de pe stâncă|-
-loc=satuc|Sătucul cu cai|-
+loc=satuc|Sătucul cu cai|satuc
 loc=copac|Copacul mare|-
 loc=tabara_kaiei|Tabăra Kaiei|-
 loc=pod_ars|Podul ars|-

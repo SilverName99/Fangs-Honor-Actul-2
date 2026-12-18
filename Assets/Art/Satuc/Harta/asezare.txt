@@ -1,0 +1,8 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+contur_conac|819.97|20.05|2.0000
+contur_grajduri|520.06|319.96|2.0000
+contur_tarc|-40.00|190.04|2.0000
+contur_posta|809.98|550.00|2.0000
+contur_han|1309.95|480.02|2.0000

@@ -1,0 +1,14 @@
+# Țarcul zimbracilor (sătucul cu cai; PROVIZORIU, propus de Claude): zimbracii (decis de autor: animalul pe care merg
+# doi) și șopronul cu șeile pentru doi. Crescătoarea de zimbraci.
+fundal=Surse/Satuc/zone/tarc.png|Surse/Satuc/zone/tarc_noapte.png
+
+personaj=crescatoare|Surse/Satuc/oameni/crescatoare.png|0.15|0.97|0.44|6|19
+vorbeste=crescatoare|Crescătoarea de zimbraci|crescatoare
+cer=280
+
+# ---- Viața (Claude) ----
+fum=1160|250|vatra|5|22
+lumina=1560|760|100|18|24|0.6|0|0
+pasari=20|180|6|19.5|8
+nori=0.3|12
+ceata=0.55|5|10.5|600|1000

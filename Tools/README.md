@@ -108,6 +108,11 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 
 ### Satul (Baum)
 
+**Discuțiile cu oamenii și misiunile** (`PovesteaSat`) se scriu în fișiere text, numite în `Surse/Baum/sat.txt` (`discutii=`, `misiuni=`); formatul e în capul lui `Surse/Satuc/discutii.txt` și `misiuni.txt`.
+- În specificația unei zone, `vorbeste=<personaj sau loc>|<nume>|<cine în discuții>` face omul (sau locul) bun de clic: un clic deschide prima lui discuție care ține acum.
+- Discuțiile și opțiunile pot cere semne (`semn=`, `fara=`) sau o oră (`ora=21-5`).
+- Efectele pot pune semne, porni misiuni și da sau lua rații, monede, viață și timp.
+
 `sat_imagini.py <spec> <folder>` pregătește imaginile unei vederi din sat (harta, o zonă, o cameră) din specificația ei (de ex. `Surse/Baum/harta.txt`), ca în Actul 1:
 - fundalul de zi și de noapte și fiecare piesă, la mărimea ei pe ecran (cel mult dublă);
 - estomparea de jos, făcută direct în imagini, după rândurile de ecran;

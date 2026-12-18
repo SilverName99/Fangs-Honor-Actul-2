@@ -2,6 +2,7 @@
 fundal=Surse/Baum/piata/piata_zona_fara_prizonier.png|Surse/Baum/piata/piata_zona_noapte_fara_prizonier.png
 
 # taraba negustorului (decor), dimineața, la amiază și seara; Miriam se uită la tarabe între 14 și 18 (Actul 1)
+vorbeste=negustor|Negustorul|negustor
 personaj=negustor|Surse/Baum/piata/negustor_piata.png|0.1432|0.7114|0.4739|5.5|20
 personaj=miriam|Surse/Baum/piata/miriam_piata.png|0.791|0.6652|0.3054|14|18
 
