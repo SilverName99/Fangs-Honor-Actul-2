@@ -11,11 +11,11 @@ door=Assets/Audio/Baum/efecte/usa.mp3
 # ploaia și ceața (tasta V), afară
 weather=Surse/Baum/vreme.txt
 
-# harta Aldenorului (Surse/Aldenor/aldenor.txt), deasupra hărții sectorului (Surse/Sector6/sector.txt), deasupra hărții
+# harta Aldenorului (Surse/Aldenor/aldenor.txt), deasupra hărții sectorului (Surse/Sector7/sector.txt), deasupra hărții
 # satului: din sat, iconița cu harta zonei duce pe harta sectorului; de acolo, iconița cu harta mare, pe harta Aldenorului
 # (cerut de autor, în locul lui „Înapoi”)
 view=aldenor|Aldenor||Surse/Aldenor/aldenor.txt|Assets/Art/Aldenor|0
-view=sector|Sectorul 6|aldenor|Surse/Sector6/sector.txt|Assets/Art/Sector6|0
+view=sector|Sectorul 7|aldenor|Surse/Sector7/sector.txt|Assets/Art/Sector7|0
 view=harta|Satul Baum|sector|Surse/Baum/harta.txt|Assets/Art/Baum/Harta|0
 view=casa|Casa lui Vale|harta|Surse/Baum/casa.txt|Assets/Art/Baum/Casa|0
 view=bucatarie|Bucătăria|casa|Surse/Baum/bucatarie.txt|Assets/Art/Baum/Bucatarie|0|0

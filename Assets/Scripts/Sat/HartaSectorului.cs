@@ -20,7 +20,7 @@ namespace FangsHonor.Sat
     /// icon at each night's stop, and the marker walks on it while the hour passes; at dusk the group camps (a ration
     /// for each) and sets out again at dawn. While it walks, the group talks: a face and its line, without stopping
     /// (decided by the author). A click on the place where the group is goes into it (Baum: the village).
-    /// The places, the ways and the hours are read by SatBuilder from the view's spec (Surse/Sector6/sector.txt).
+    /// The places, the ways and the hours are read by SatBuilder from the view's spec (Surse/Sector7/sector.txt).
     /// What the group says on the way and the names of the places are PROVISIONAL (proposed by Claude).
     /// </summary>
     public class HartaSectorului : MonoBehaviour

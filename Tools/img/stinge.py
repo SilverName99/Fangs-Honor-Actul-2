@@ -1,7 +1,7 @@
 """Stinge luminile calde (foc, felinar, geam aprins) dintr-o zonă a unei imagini de noapte: pixelii mai calzi decât
 noaptea din jur primesc tonul rece al nopții, la aceeași luminozitate, mai stinsă, cu marginea zonei moale. Pentru
 imaginile de noapte generate în care modelul a aprins ceva ce trebuie să rămână stins (Turnul tăcut, pe harta
-Sectorului 6).
+Sectorului 7, al Baumului).
 
     python Tools/img/stinge.py <intrare.png> <iesire.png> <x0,y0,x1,y1> [<x0,y0,x1,y1> ...]
 

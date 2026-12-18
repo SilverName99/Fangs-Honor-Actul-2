@@ -1,10 +1,11 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
-contur_sector6|1251.78|376.66|2.0000
-contur_sector1|-40.00|731.98|2.0000
-contur_sector2|-40.00|49.96|2.0000
-contur_sector3|380.10|70.05|2.0000
-contur_sector4|890.05|20.05|2.0000
-contur_sector5|560.00|410.04|2.0000
+contur_sector1|-40.00|706.17|2.0000
+contur_sector2|68.10|122.00|2.0000
+contur_sector3|351.10|111.96|2.0000
+contur_sector4|972.99|5.04|2.0000
+contur_sector5|453.06|415.98|2.0000
+contur_sector6|993.92|261.00|2.0000
+contur_sector7|1220.10|473.97|2.0000
 contur_altaris|123.01|461.98|2.0000

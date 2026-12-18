@@ -1,4 +1,4 @@
-"""Lipește înapoi, într-o imagine mare, o bucată din ea repictată de un model (de ex. Sectorul 6 pe harta
+"""Lipește înapoi, într-o imagine mare, o bucată din ea repictată de un model (de ex. sectorul lui Baum pe harta
 Aldenorului, cerut de autor: hărțile se pot face pe bucăți și lipite). Bucata repictată e pusă întâi exact peste
 bucata veche (Tools/img/aliniaza.py: modelul o mută sau o întinde puțin), apoi intră în imaginea mare cu marginile
 pierdute treptat, ca să nu se vadă unde s-a lipit.

@@ -18,7 +18,7 @@
 //         the view spec is the one Tools/img/sat_imagini.py read (Surse/Baum/harta.txt): its fundal=, piesa=, varianta=,
 //         loc=, contur= make the view; and, here only:
 //         blocat=<place>|<place in the program>|<line of the program>|<what Vale says>   locked while that line holds
-//         the sector's map (Surse/Sector6/sector.txt): sector_ore=, sector_zi=, sector_start=, sector_loc=, sector_nod=,
+//         the sector's map (Surse/Sector7/sector.txt): sector_ore=, sector_zi=, sector_start=, sector_loc=, sector_nod=,
 //         sector_drum= (described there) make its HartaSectorului: the places, the ways between them, the hours of walking
 //   sound=<view>|<day>|<night or empty>|<volume>|<night volume>|<muffled 0..2>|<at night>|<layer or empty>|<layer volume>
 //         (a view with no sound line hears its zone's, a zone the map's)

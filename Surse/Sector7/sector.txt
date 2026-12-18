@@ -1,11 +1,11 @@
-# Harta Sectorului 6, al Baumului (Actul 2; jocul_nou.md, „Harta: Aldenor > sector > locuri de interes”). E o vedere
+# Harta Sectorului 7, al Baumului (Sectorul 6 până pe 18 decembrie 2026, decis de autor; Actul 2; jocul_nou.md, „Harta: Aldenor > sector > locuri de interes”). E o vedere
 # a scenei satului, între harta satului și harta Aldenorului: iconița cu harta zonei de pe harta satului duce aici,
 # iconița cu harta mare duce pe harta Aldenorului, iar un clic pe Baum duce înapoi în sat. Citită de
 # Tools/img/sat_imagini.py (imaginile) și de Tools/unity/SatBuilder.cs (scena), ca harta satului.
 #
 # Ilustrația (a doua, cerută de autor, 18 decembrie 2026: fidelă hărții Aldenorului și locurilor din Actul 1): Nano
 # Banana 3, după o schiță cu tot ce trebuie să apară, după harta de dinainte (stilul) și după harta satului (Baum);
-# noaptea, din ea (Surse/Sector6/README.md). Orientarea, ca pe harta mare: nordul sus; Baum la capătul de răsărit al
+# noaptea, din ea (Surse/Sector7/README.md). Orientarea, ca pe harta mare: nordul sus; Baum la capătul de răsărit al
 # drumului mare, sub Munții Străjii, lângă trecătoarea spre Stepele Roșii; drumul mare pleacă spre apus.
 #
 # Locurile: Baum, castelul de pe stâncă (jocul_nou.md; mutat de autor mai departe de Baum, deasupra vadului; tabăra
@@ -29,7 +29,7 @@
 # sector_teren=<loc>|<scena>                  scena drumului văzut de aproape pentru fiecare fel de loc
 # sector_nod=<nod>|<x>|<y>                    unde e un nod (capetele drumurilor care nu sunt locuri)
 
-fundal=Surse/Sector6/sector_zi.png|Surse/Sector6/sector_noapte.png
+fundal=Surse/Sector7/sector_zi.png|Surse/Sector7/sector_noapte.png
 
 loc=baum|Baum|harta
 loc=castel|Castelul de pe stâncă|-
@@ -63,7 +63,7 @@ sector_start=baum
 
 sector_loc=baum|1360|760|baum|Satul vostru, la capătul de răsărit al drumului mare, sub Munții Străjii. Liber de trei zile; poarta zidului ridicat de orci stă deschisă.|1395,955
 sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, la vreo două zile de Baum.|640,512
-sector_loc=satuc|205|655|satuc_drum|Stația de cai a regelui: grajduri și pășuni pentru cai și zimbraci. Aici vă așteaptă Kaia. Cam 10 zile pe jos de Baum; aici se termină Sectorul 6.|205,770
+sector_loc=satuc|205|655|satuc_drum|Stația de cai a regelui: grajduri și pășuni pentru cai și zimbraci. Aici vă așteaptă Kaia. Cam 10 zile pe jos de Baum; aici se termină Sectorul 7.|205,770
 sector_loc=copac|1398|522|copac|Dincolo de gardul putred al Marginii. Pe câmpul de sub el au căzut cei 23, printre ei Edwin.|1398,585|mic
 sector_loc=tabara_kaiei|1162|594|tabara_kaiei|Locul de campare din pădurea de lângă Baum, unde vâna Kaia cu Ember.|1140,640|mic
 sector_loc=pod_ars|1150|374|pod_ars|Podul ars de orci, pe drumul de pe harta soldatului. A rămas o singură bârnă: Vale și Roderick au trecut pe ea legați cu frânghia.|1150,432|mic

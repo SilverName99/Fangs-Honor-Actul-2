@@ -6,11 +6,11 @@ Harta mare a regatului, cerută de autor (18 decembrie 2026): de pe harta sector
 1. **Toată harta, din nou** (Nano Banana 3, 4K; `generate/v2_a.png`, `v2_b.png`, aleasă a doua). Referințele:
    - harta din Codex, pentru așezare;
    - Altaris din Codex;
-   - harta Sectorului 6;
+   - harta sectorului lui Baum (atunci Sectorul 6, acum Sectorul 7);
    - mina Kor, marginea pădurii Sylvareth și Stepele Roșii, din Codex.
 
    **Altaris** e acum orașul rotund din Codex: trei inele de ziduri cu turnuri cu acoperiș albastru, palatul și biblioteca cu cupola aurie în mijloc, râul de jur împrejur și podurile de piatră.
-2. **Sectorul 6, pe bucăți** (cum a propus autorul). În harta nouă, satul ieșise jos, pe jumătate în afara conturului. Bucata cu sectorul a fost tăiată și repictată după harta sectorului (`generate/sector_a.png`; varianta `sector_b.png` a rămas nefolosită). Acum Baum stă sub numele lui, la poalele munților:
+2. **Sectorul lui Baum, pe bucăți** (cum a propus autorul; atunci era Sectorul 6, acum e Sectorul 7). În harta nouă, satul ieșise jos, pe jumătate în afara conturului. Bucata cu sectorul a fost tăiată și repictată după harta sectorului (`generate/sector_a.png`; varianta `sector_b.png` a rămas nefolosită). Acum Baum stă sub numele lui, la poalele munților:
    - palisada, biserica și moara;
    - stejarul cel mare la nord și râul din munți;
    - castelul pe stâncă, mai spre apus;
@@ -40,10 +40,13 @@ Harta mare a regatului, cerută de autor (18 decembrie 2026): de pe harta sector
 - Sectorul 3, Kor;
 - Sectorul 4, Caldrath;
 - Sectorul 5, Inima regatului;
-- Sectorul 6, Baum, conturul tras de autor;
+- Sectorul 6, Valea de sub Caldrath (numele, propus de Claude);
+- Sectorul 7, Baum (decis de autor, 18 decembrie 2026; până atunci, Baum era Sectorul 6);
 - Altaris, capitala, de sine stătătoare.
 
-Fiecare se aprinde sub mouse, cu fișa lui (`Surse/Baum/program.txt`). Doar Sectorul 6 se deschide; celelalte arată „Încă nu se poate intra”. Fără mouse, contururile abia se văd (`repaus=` în `aldenor.txt`).
+**Hotarele** sectoarelor 1–5 și 7 le-a tras autorul, în pagina de mai jos (18 decembrie 2026), și sunt acum în `aldenor.txt`. Sectorul 6 l-a lăsat liber: valea de deasupra lui Baum, de sub Caldrath, cu cetatea mică și cele două sătuce. Claude l-a trasat pe hotarele vecinilor (3, 4, 5 și 7, cu colțurile lor), iar la răsărit, unde nu are vecin, pe poala Munților Străjii.
+
+Fiecare se aprinde sub mouse, cu fișa lui (`Surse/Baum/program.txt`). Doar Sectorul 7 se deschide; celelalte arată „Încă nu se poate intra”. Fără mouse, contururile abia se văd (`repaus=` în `aldenor.txt`).
 
 **Hotarele le trage autorul** în pagina de contururi:
 
@@ -57,7 +60,7 @@ Numele sunt pictate pe hartă, ca în Codex (decis de autor în Actul 1): ALDENO
 
 **Credite:** 28 din cele 30 date de autor:
 - 4 pe cele două hărți întregi;
-- 4 pe cele două bucăți cu Sectorul 6;
+- 4 pe cele două bucăți cu sectorul lui Baum;
 - 12 pe cele șase sectoare;
 - 2 pe Altaris;
 - 6 pe cele trei locuri cu sătuce.
@@ -66,8 +69,8 @@ Soldul a scăzut de la 1051,5 la 1021,5, cu cele 2 credite ale hărții sectorul
 
 **Noaptea** e tenta de noapte a Actului 1, făcută din zi (`noapte_din_zi=1`), pentru că harta e una singură.
 
-**Sectorul 6** e conturul tras de autor cu roșu pe harta mare, scos din imaginea trimisă de el (`contur=sector6` în `aldenor.txt`). E la capătul de răsărit al drumului mare, sub Munții Străjii. Sub mouse, conturul se aprinde și fișa spune al cui e. Un clic pe el, sau iconița cu harta zonei, duce înapoi pe harta sectorului.
+**Sectorul 7**, al lui Baum, are conturul tras de autor (`contur=sector7` în `aldenor.txt`). Primul l-a desenat cu roșu pe harta mare, într-o imagine trimisă de el; al doilea, în pagina de contururi. E la capătul de răsărit al drumului mare, sub Munții Străjii. Sub mouse, conturul se aprinde și fișa spune al cui e. Un clic pe el, sau iconița cu harta zonei, duce înapoi pe harta sectorului.
 
-Celelalte sectoare n-au încă nume și hotare (`jocul_nou.md`: „Sectorul 1, 2, 3...”). Nici animația de apropiere spre sector nu e încă făcută.
+Nici animația de apropiere spre sector nu e încă făcută.
 
 `python Tools/img/sat_imagini.py Surse/Aldenor/aldenor.txt Assets/Art/Aldenor` face fundalul de zi și de noapte și strălucirea sectorului. Vederea e în `Surse/Baum/sat.txt` (`view=aldenor`), deasupra hărții sectorului.

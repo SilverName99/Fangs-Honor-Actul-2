@@ -241,8 +241,8 @@ Autorul a ales schița A, cu cadranul, vremea și ora mutate între titlu și ce
 
 ## Harta sectorului (18 decembrie 2026)
 
-Detaliile sunt în `Surse/Sector6/README.md`. Pe scurt:
-- **Harta Sectorului 6** e o ilustrație nouă, ziua și noaptea, deasupra hărții satului: „Înapoi” de pe harta satului duce la ea.
+Detaliile sunt în `Surse/Sector7/README.md`. Pe scurt:
+- **Harta Sectorului 7** (al Baumului; atunci, Sectorul 6) e o ilustrație nouă, ziua și noaptea, deasupra hărții satului: „Înapoi” de pe harta satului duce la ea.
 - **Interfața e aceeași ca în sat**, așezarea A: grupul și proviziile sus în stânga, numele sus la mijloc, cadranul cu ora și data, butoanele.
 - **Locurile** au numele pe benzi mici, sub ele, și strălucesc puțin.
 - **Indicatorul** e fața lui Vale în rama de bronz, cu iconița mersului lângă el.
@@ -255,7 +255,7 @@ Detaliile sunt în `Surse/Sector6/README.md`. Pe scurt:
 
 ## Drumul văzut de aproape și evenimentele (18 decembrie 2026)
 
-Detaliile sunt în `Surse/Sector6/README.md`. Pe scurt:
+Detaliile sunt în `Surse/Sector7/README.md`. Pe scurt:
 - **Drumul de aproape** are interfața din sat (așezarea A), cu „Spre <loc>” sus și „Înapoi” spre hartă.
 - **Harta mică** e într-o fereastră de ardezie, sub plăcuța convoiului. Arată drumul punctat, corturile, ținta și fața lui Vale.
 - **Replicile** apar jos în stânga, ca pe hartă.
@@ -339,7 +339,7 @@ Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar refer
 - **Titlurile**: literele sunt cu 15% mai mici, iar benzile au mărimea de dinainte (cerut de autor). Titlurile aurii au o umbră moale.
 - **La mouse**: butoanele (cele pătrate de sus, „Înapoi”, „Închide”, semnele, căsuțele cu obiecte, abilitățile, fețele) cresc puțin și se apasă la clic.
 - **Sătenii de pe harta satului**, jos, unde harta e estompată, sunt și ei estompați, cu atât mai tare cu cât sunt mai jos (`Mers.shader`, `TrecatoriSat.estompare`).
-- **Hărțile**: în locul lui „Înapoi” e acum o iconiță cu o hartă (cerut de autor). În sat, harta zonei duce pe harta sectorului; acolo, harta mare duce pe harta Aldenorului. Pe harta Aldenorului, harta zonei duce înapoi în sector. Iconițele sunt generate în stilul iconiței hărții din Actul 1 (`v3/iconite_harta.png`). Detaliile: `Surse/Sector6/README.md` și `Surse/Aldenor/README.md`.
+- **Hărțile**: în locul lui „Înapoi” e acum o iconiță cu o hartă (cerut de autor). În sat, harta zonei duce pe harta sectorului; acolo, harta mare duce pe harta Aldenorului. Pe harta Aldenorului, harta zonei duce înapoi în sector. Iconițele sunt generate în stilul iconiței hărții din Actul 1 (`v3/iconite_harta.png`). Detaliile: `Surse/Sector7/README.md` și `Surse/Aldenor/README.md`.
 - **Trecerea prin tot scrisul** (cerută de autor):
   - textul nu mai intră sub vârfurile benzilor (numele locurilor de pe hartă, „Înapoi”, butonul „Echipamentul”);
   - opțiunile evenimentelor se micșorează singure dacă sunt prea lungi;

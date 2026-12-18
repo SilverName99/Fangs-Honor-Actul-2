@@ -71,10 +71,11 @@ p=padure_campsite|10:00|14:00|Kaia și Ember sunt la vânătoare
 p=padure_campsite|14:00|05:00|Kaia și Ember
 #
 # pe harta Aldenorului: fișa sectorului
-p=sector6|00:00|23:59|Al lui Baum, la capătul de răsărit al drumului mare, sub Munții Străjii.
+p=sector7|00:00|23:59|Al lui Baum, la capătul de răsărit al drumului mare, sub Munții Străjii.
 p=sector1|00:00|23:59|Portul cu far de la vărsarea râului, cu scheletul uriaș al unei fiare de mare pe plajă.
 p=sector2|00:00|23:59|Hotarul cu pădurea elfilor de pădure, ținut de copacii de argint și de pietrele albe.
 p=sector3|00:00|23:59|Mina din munții de la izvoarele râului, cu cristale care lucesc în stâncă.
 p=sector4|00:00|23:59|Orașul dragonilor oamenilor și cetatea Ordinului Flăcării.
-p=sector5|00:00|23:59|Lanuri, podgorii și cetăți pe drumul mare, sub statuia regelui Aldric și cu turmele de zimbraci.
+p=sector5|00:00|23:59|Lanuri, podgorii și sătuce pe drumul mare, cu o cetate lângă statuia regelui Aldric și cu turmele de zimbraci.
+p=sector6|00:00|23:59|Valea de sub Caldrath: lanuri și păduri, o cetate mică și două sătuce, pe drumul care urcă spre orașul dragonilor.
 p=altaris|00:00|23:59|Capitala, pe insula dintre brațele râului, cu cele trei ziduri. Spre ea merge convoiul orcilor.

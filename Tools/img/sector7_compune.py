@@ -1,11 +1,11 @@
-"""Harta Sectorului 6 fără tabăra militară din fața Baumului și cu castelul de pe stâncă mai departe (cerut de autor):
+"""Harta Sectorului 7 (al Baumului; atunci, Sectorul 6) fără tabăra militară din fața Baumului și cu castelul de pe stâncă mai departe (cerut de autor):
 din editarea modelului (aliniată peste hartă cu aliniaza.py) se iau doar locul taberei și locul castelului vechi;
 castelul pe stânca lui, pe care modelul îl pusese pe podișul cu brumă (peste locul crăpăturii), e mutat în pădurea de
 deasupra vadului; restul hărții rămâne neatins. Noaptea: aceleași bucăți, întunecate ca restul hărții de noapte
 (o potrivire de culori zi → noapte, învățată din perechea veche), puse în noaptea veche.
 
-    cd Surse/Sector6/generate
-    python ../../../Tools/img/sector6_compune.py v2_d_compus.png v2_noapte_aliniat.png v2_d_noapte.png
+    cd Surse/Sector7/generate
+    python ../../../Tools/img/sector7_compune.py v2_d_compus.png v2_noapte_aliniat.png v2_d_noapte.png
 """
 import sys
 import numpy as np

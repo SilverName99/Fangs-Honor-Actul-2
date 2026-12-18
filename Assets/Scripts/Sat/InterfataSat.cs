@@ -272,9 +272,9 @@ namespace FangsHonor.Sat
             {
                 spre = "sector";
                 ic = tema.iconHartaZonei;
-                nume = "Sectorul 6";
+                nume = "Sectorul 7";
                 titlu = "Harta sectorului";
-                fisa = "Sectorul 6, al Baumului: drumurile și locurile din jur, până la sătucul cu cai.";
+                fisa = "Sectorul 7, al Baumului: drumurile și locurile din jur, până la sătucul cu cai.";
             }
             else if (v.parinte == "aldenor")
             {
@@ -282,7 +282,7 @@ namespace FangsHonor.Sat
                 ic = tema.iconHartaMare;
                 nume = "Aldenor";
                 titlu = "Harta Aldenorului";
-                fisa = "Harta mare a regatului. Sectorul 6 e la capătul de răsărit al drumului mare.";
+                fisa = "Harta mare a regatului. Sectorul 7, al Baumului, e la capătul de răsărit al drumului mare.";
             }
             bool cuHarta = spre != null && ic != null && m_Harta != null;
             if (cuHarta)

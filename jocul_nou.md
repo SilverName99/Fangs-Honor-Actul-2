@@ -30,7 +30,7 @@ Propus de Claude:
   - Elian a fost trimis să găsească trezirea și acum știe că e a lui Vale, deci trebuie să-l ducă la Cercul Luminii, în capitală;
   - Finn e util în oraș (lacăte, oameni, umbre), iar familia lui rămâne în grija lui Roderick.
 - **Convoiul ca ceas**: pe hartă merge și convoiul, mai încet decât un călăreț (în lore ține cam două luni până la capitală, „înainte de prima zăpadă”). Ai timp de ocolișuri, dar nu nelimitat. Dacă ajungi după el, povestea se schimbă; nu e game over.
-- **Demo mic**: doar Sectorul 6 (Baum, 2–3 locuri de interes, tabăra militară), câteva evenimente și lupte pe drum, o tabără la foc, iar demo-ul se termină la marginea sectorului.
+- **Demo mic**: doar Sectorul 7 (Baum, 2–3 locuri de interes, tabăra militară), câteva evenimente și lupte pe drum, o tabără la foc, iar demo-ul se termină la marginea sectorului.
 
 ## Actul 2: drumul spre Altaris (decis de autor, 15 decembrie 2026)
 
@@ -196,11 +196,11 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - numele locului sus la mijloc, butoanele pătrate dreapta-sus, „Înapoi” jos în dreapta.
   - **Calendarul, provizoriu** (de hotărât de autor): lunile vechi românești, câte 30 de zile; jocul începe pe 15 Brumărel, anul 1112, iar ziua 1 e luni.
   - **Cerut de autor**: fără lumini seara la geamurile caselor; rămân doar la tavernă.
-  - **Harta sectorului, făcută** (`Surse/Sector6/README.md`): o ilustrație nouă a Sectorului 6, ziua și noaptea, deasupra hărții satului.
+  - **Harta sectorului, făcută** (`Surse/Sector7/README.md`): o ilustrație nouă a sectorului lui Baum (acum Sectorul 7), ziua și noaptea, deasupra hărții satului.
     - Indicatorul cu fața lui Vale și cardul fiecărui loc: zile și ore de drum, nopți în tabără, rații.
     - Pe drum: drumul punctat cu un cort la fiecare noapte, ora care curge, rațiile mâncate la tabără, replicile grupului.
     - **Provizoriu** (propus de Claude, de hotărât): locurile în afară de Baum și de castelul de pe stâncă (tabăra militară, capela părăsită, drumul spre apus), textele lor, replicile, pornirea la 7 și oprirea la 19, iar pe jos 1,5 ore de mers la 100 px de hartă (Baum–marginea sectorului: două zile).
-  - **Drumul văzut de aproape și evenimentele, făcute** (`Surse/Sector6/README.md`):
+  - **Drumul văzut de aproape și evenimentele, făcute** (`Surse/Sector7/README.md`):
     - un clic pe indicator, cât merge grupul, deschide drumul locului prin care trece, cu harta mică în colț, ora care curge și replicile;
     - la apus, tabăra (deocamdată doar noaptea și rațiile);
     - evenimentele vin cu opțiuni, iar „Luptați” pornește lupta și apoi duce înapoi pe drum.
@@ -240,12 +240,12 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
 ## Harta: Aldenor > sector > locuri de interes
 
 - **Harta Aldenorului e împărțită în sectoare** (decis de autor; cel mai probabil și în lore). Deocamdată se numesc „Sectorul 1, 2, 3...”; numele vin mai târziu.
-- Unele sectoare sunt mai dezvoltate și mai importante decât altele. **Sectorul lui Baum (Sectorul 6) e cel mai sărac și mai neînsemnat**: de aceea nu l-a salvat nimeni și a trebuit să vină revolta (decis de autor).
+- Unele sectoare sunt mai dezvoltate și mai importante decât altele. **Sectorul lui Baum (Sectorul 7; până pe 18 decembrie 2026, Sectorul 6) e cel mai sărac și mai neînsemnat**: de aceea nu l-a salvat nimeni și a trebuit să vină revolta (decis de autor).
 - Un clic pe un sector face o **animație de apropiere**, ca o cameră care coboară, și se deschide **harta sectorului**: o ilustrație separată, mai frumoasă și mai detaliată, cu **locurile de interes** evidențiate (decis de autor). Propus de Claude: apropierea pornește pe harta mare, pe bucata sectorului, apoi trece lin în ilustrația sectorului.
 - Pe harta sectorului, deasupra locului unde e grupul, stă **un indicator cu iconița lui Vale** (decis de autor).
-- Exemplu de la autor: în Sectorul 6, pe lângă Baum, un **castel mic pe o stâncă**.
-- **Navigarea între hărți** (decis de autor, 18 decembrie 2026): în locul lui „Înapoi”, din sat o iconiță cu harta zonei duce pe harta sectorului, iar de pe harta sectorului o iconiță cu harta mare duce pe **harta Aldenorului**. Harta mare e cea din „Cronica Aldariei”, iar Sectorul 6 e conturul tras de autor pe ea. **Făcut** (`Surse/Aldenor/README.md`); animația de apropiere încă nu.
-- **Harta Sectorului 6, a doua** (cerută de autor, 18 decembrie 2026): fidelă hărții Aldenorului și locurilor din Actul 1. **Făcută** (`Surse/Sector6/README.md`), cu lista autorului verificată pe ea:
+- Exemplu de la autor: în Sectorul 7, pe lângă Baum, un **castel mic pe o stâncă**.
+- **Navigarea între hărți** (decis de autor, 18 decembrie 2026): în locul lui „Înapoi”, din sat o iconiță cu harta zonei duce pe harta sectorului, iar de pe harta sectorului o iconiță cu harta mare duce pe **harta Aldenorului**. Harta mare e cea din „Cronica Aldariei”, iar sectorul lui Baum e conturul tras de autor pe ea. **Făcut** (`Surse/Aldenor/README.md`); animația de apropiere încă nu.
+- **Harta Sectorului 7 (al Baumului), a doua** (cerută de autor, 18 decembrie 2026): fidelă hărții Aldenorului și locurilor din Actul 1. **Făcută** (`Surse/Sector7/README.md`), cu lista autorului verificată pe ea:
   - Baum, cu Marginea și copacul mare;
   - tabăra Kaiei;
   - drumul de pe harta soldatului, până la locul crăpăturii, închise acum;
@@ -255,7 +255,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
   - Decis de autor: sătucul e la 10 zile. Din Actul 1: crăpătura e la 3 zile.
   - **Provizoriu** (propus de Claude): numele și textele noi (Fortul Străjii, Trecătoarea, fișele locurilor) și orele celorlalte drumuri.
   - **Cerut de autor** (18 decembrie 2026): tabăra militară din fața Baumului e scoasă de pe hartă, iar castelul de pe stâncă e mutat mai departe, în pădurea de deasupra vadului (cam două zile de Baum).
-- **Harta Aldenorului, pictată din nou** (cerută de autor: „foarte importantă”; `Surse/Aldenor/README.md`): aceeași hartă, de la aceeași depărtare, cu aceleași nume, dar mult mai clară. Altaris e ca în Codex (orașul rotund, cu trei inele de ziduri și râul de jur împrejur), iar Sectorul 6 e ca pe harta lui, repictat pe bucăți și lipit înapoi.
+- **Harta Aldenorului, pictată din nou** (cerută de autor: „foarte importantă”; `Surse/Aldenor/README.md`): aceeași hartă, de la aceeași depărtare, cu aceleași nume, dar mult mai clară. Altaris e ca în Codex (orașul rotund, cu trei inele de ziduri și râul de jur împrejur), iar sectorul lui Baum e ca pe harta lui, repictat pe bucăți și lipit înapoi.
   - **Apoi, din bucăți** (cerut de autor, ca încercare): fiecare sector repictat separat și lipit la loc, capitala separat, fiecare cu ceva nou. Totul e **PROPUS** de Claude:
     - scheletul uriaș de la Solmar;
     - copacii de argint de la hotarul Sylvarethului, cu ciutele de rouă;
@@ -263,8 +263,12 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - dragonii Ordinului deasupra Caldrathului;
     - statuia regelui Aldric și turmele de zimbraci din inima regatului;
     - wyvernii deasupra stepei.
-  - **Sectoarele 1–5 pe harta din joc** (**PROPUSE** de Claude: împărțirea, numerele și numele): Solmar, Marginea Sylvarethului, Kor, Caldrath, Inima regatului. Altaris e de sine stătător. Doar Sectorul 6 se deschide.
+  - **Sectoarele 1–5 pe harta din joc** (**PROPUSE** de Claude: împărțirea, numerele și numele): Solmar, Marginea Sylvarethului, Kor, Caldrath, Inima regatului. Altaris e de sine stătător. Doar sectorul lui Baum se deschide.
     - Hotarele lor le trage autorul, într-o pagină de contururi (`Surse/Aldenor/README.md`).
+  - **Baum e acum Sectorul 7** (decis de autor, 18 decembrie 2026). **Sectorul 6** e valea de deasupra lui, de sub Caldrath, cu cetatea mică și cele două sătuce:
+    - hotarele sectoarelor 1–5 și 7 le-a tras autorul;
+    - Sectorul 6 l-a lăsat liber, iar Claude l-a trasat pe hotarele vecinilor;
+    - numele „Valea de sub Caldrath” e **PROPUS** de Claude.
   - **Mai puține cetăți, mai multe sătuce** (cerut de autor), repictate în trei locuri:
     - sub Caldrath, o singură cetate mică, cu două sătuce;
     - la nord-est de Altaris, trei sătuce în locul unei cetăți;
@@ -381,7 +385,7 @@ Decis de autor:
 - Grupul e anunțat și are **mai multe opțiuni**, de exemplu să fugă sau să lupte. Dacă luptă, începe lupta (decis de autor).
 - Propus de Claude: unele opțiuni depind de cine e în grup (de exemplu, Kaia poate alunga lupii fără luptă).
 - Propuse de Claude, ca exemple: un călător, o răscruce, o capelă părăsită, o căruță răsturnată.
-- **Făcut** (18 decembrie 2026, PROVIZORIU): lupii, mistrețul, călătorul și căruța răsturnată, în `Surse/Drum/evenimente.txt`; unele opțiuni doar cu Finn sau cu Elian. Detaliile: `Surse/Sector6/README.md`.
+- **Făcut** (18 decembrie 2026, PROVIZORIU): lupii, mistrețul, călătorul și căruța răsturnată, în `Surse/Drum/evenimente.txt`; unele opțiuni doar cu Finn sau cu Elian. Detaliile: `Surse/Sector7/README.md`.
 
 ## Grupul, abilitățile și antrenamentul
 
@@ -653,7 +657,7 @@ Decis de autor:
 
 - **Unity**, pentru uneltele lui 2D (decis de autor). Claude lucrează în el prin pluginul Unity, dintr-o sesiune pornită în aplicația de desktop, pe calculatorul autorului.
 - **Imaginile**: autorul îi dă lui Claude acces la un generator de imagini, iar Claude face cel puțin animațiile de mers (decis de autor). Regula din Actul 1, că Claude nu generează imagini, rămâne doar pentru Actul 1. Imaginile le face Claude din sesiunea de pe calculatorul autorului, cu imaginile din Actul 1 (folderul „Fangs&Honor Visual Novel”, făcute toate în ChatGPT) ca referință; autorul doar le aprobă sau cere alta, fără să mai copieze prompturi. **Generatorul: întâi teste cu Higgsfield** (decis de autor; un cont Starter): are un server MCP pentru Claude, iar printre modele e și GPT Image (din aceeași familie cu ChatGPT, deci stilul se poate păstra) și Nano Banana; consumă creditele contului. **Legat** (contul Starter, 280 de credite pe lună): conectorul personalizat „Higgsfield Generare”, cu adresa `https://mcp.higgsfield.ai/mcp`; cel din lista Claude („Higgsfield AI”) doar răsfoiește, fără generare. Modelele cu imagini de referință: GPT Image 2.6 (modelul implicit, până la 16 referințe, și fundal transparent), Nano Banana Pro (până la 14), Nano Banana 3 și Seedream 5.5 (fundal transparent); are și eliminarea fundalului și mărirea imaginii. O imagine costă cam 1–2 credite (estimarea lor, fără referințe). **Primul test** (Vale întreg, în A-pose, din „Vale A pose fata” și portretul lui, 2K, același prompt la toate trei; ~6,5 credite): **Seedream 5.5 a ieșit cel mai bine** (decis de autor; fața cea mai apropiată de portret, stilul din Actul 1, fundalul transparent curat, ~1,5 credite); GPT Image 2.6 a ținut hainele, dar fața e puțin alta, iar fundalul nu e chiar transparent, cu un mic halou; Nano Banana Pro n-are fundal transparent, iar eliminarea lui a lăsat un contur alb în păr. ChatGPT Plus nu se poate lega de Claude; API-ul OpenAI ar fi separat, plătit pe imagine. Meshy rămâne pentru 3D. Proiectul: folderul „Fangs&Honor Actul 2” de pe desktop; Unity 6.7 LTS (instalat de autor).
-- **De unde începem** (propus de Claude): proiectul Unity 2D, cu un repo nou (**făcut**: proiectul „Universal 2D”, cu URP, 2D Animation și PSD Importer, făcut de sesiunea de pe calculatorul autorului, în folderul „Fangs&Honor Actul 2”, cu Unity 6.7; git local pe `main`, fără imagini, sunete și video (vezi mai jos), și un `CLAUDE.md` scurt; acest document stă acum în repo-ul proiectului și e copia principală, decis de autor; în repo-ul Actului 1, `docs/jocul_nou.md` doar trimite aici; repo-ul online: `SilverName99/Fangs-Honor-Actul-2`, public deocamdată, decis de autor); apoi încercarea cea mai grea, Vale pe schelet 2D, cu coiful și sabia schimbate și cu mersul; apoi prima bucată jucabilă: harta Sectorului 6, drumul, tabăra și lupta cu lupii.
+- **De unde începem** (propus de Claude): proiectul Unity 2D, cu un repo nou (**făcut**: proiectul „Universal 2D”, cu URP, 2D Animation și PSD Importer, făcut de sesiunea de pe calculatorul autorului, în folderul „Fangs&Honor Actul 2”, cu Unity 6.7; git local pe `main`, fără imagini, sunete și video (vezi mai jos), și un `CLAUDE.md` scurt; acest document stă acum în repo-ul proiectului și e copia principală, decis de autor; în repo-ul Actului 1, `docs/jocul_nou.md` doar trimite aici; repo-ul online: `SilverName99/Fangs-Honor-Actul-2`, public deocamdată, decis de autor); apoi încercarea cea mai grea, Vale pe schelet 2D, cu coiful și sabia schimbate și cu mersul; apoi prima bucată jucabilă: harta sectorului lui Baum (acum Sectorul 7), drumul, tabăra și lupta cu lupii.
 - **Fișierele media stau doar pe PC** (decis de autor, 11 decembrie 2026): imaginile, sunetele și video-urile din `Assets/` (png, jpg, psb, psd, webp, mp3, wav, ogg, mp4) nu mai intră în git (prin `.gitignore`); în git intră doar fișierele lor `.meta`, plus scripturile, scenele, prefab-urile și animațiile. `Vale_Straturi.psb` a fost scos din git și rămâne pe disc; în istoria de dinainte a repo-ului (public) încă există. Propus de Claude: o copie de siguranță a fișierelor media în afara git-ului, fiindcă o clonă nouă a repo-ului nu le are.
 
 Ce s-a cântărit înainte (propus de Claude):

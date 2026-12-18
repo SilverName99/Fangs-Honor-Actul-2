@@ -2,7 +2,7 @@
 # de exemplu o haită de lupi; grupul e anunțat și are mai multe opțiuni, de exemplu să fugă sau să lupte, iar dacă
 # luptă, începe lupta. Propus de Claude: unele opțiuni depind de cine e în grup.
 # Evenimentele de aici sunt PROVIZORII (propuse de Claude, de hotărât de autor).
-# Citite de Tools/unity/SatBuilder.cs, prin harta sectorului (evenimente= în Surse/Sector6/sector.txt).
+# Citite de Tools/unity/SatBuilder.cs, prin harta sectorului (evenimente= în Surse/Sector7/sector.txt).
 #
 # sansa=<cât de des, pe oră de mers>          0.06 = cam o dată la două zile de mers; cel mult unul pe zi
 # eveniment=<id>|<unde: padure,campie,lanuri,podis sau *>|<titlul>|<ce se întâmplă>

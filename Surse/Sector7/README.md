@@ -1,4 +1,6 @@
-# Harta Sectorului 6 (Actul 2)
+# Harta Sectorului 7 (Actul 2)
+
+Sectorul lui Baum. Până pe 18 decembrie 2026 era Sectorul 6; autorul l-a făcut Sectorul 7, iar Sectorul 6 e acum valea de deasupra lui, de sub Caldrath (`Surse/Aldenor/README.md`).
 
 Harta sectorului Baumului, cerută în `interfata_actul2.md` și în `jocul_nou.md` („Harta: Aldenor > sector > locuri de interes”, „Călătoria pe harta sectorului”). E o vedere a scenei satului (`Assets/Scenes/Baum.unity`), deasupra hărții satului:
 - din sat, iconița cu harta zonei (jos în dreapta, în locul lui „Înapoi”, cerut de autor) duce aici;
@@ -27,11 +29,11 @@ Harta de dinainte e păstrată în `generate/v1_sector_zi.png` și `v1_sector_no
 - tabăra militară din fața Baumului a fost scoasă; în locul ei sunt acum pajiște și lanuri;
 - castelul de pe stâncă e mutat mai departe de Baum, în pădurea de deasupra vadului, peste râu (la două zile de mers).
 
-Modelul a făcut bine locurile golite, dar a pus castelul peste locul crăpăturii. Așa că am luat din editarea lui doar locurile golite și castelul, pe care l-am mutat deasupra vadului (`Tools/img/sector6_compune.py`). Restul hărții a rămas neatins. Noaptea a ieșit la fel, fără o generare nouă: bucățile au fost întunecate ca restul nopții.
+Modelul a făcut bine locurile golite, dar a pus castelul peste locul crăpăturii. Așa că am luat din editarea lui doar locurile golite și castelul, pe care l-am mutat deasupra vadului (`Tools/img/sector7_compune.py`). Restul hărții a rămas neatins. Noaptea a ieșit la fel, fără o generare nouă: bucățile au fost întunecate ca restul nopții.
 
 Imaginile: `generate/v2_c_fara_tabara.png` (editarea), `v2_d_compus.png` și `v2_d_noapte.png` (ce e în joc). Credite: 2.
 
-`python Tools/img/sat_imagini.py Surse/Sector6/sector.txt Assets/Art/Sector6` face fundalul de zi și de noapte (1920×1080) și strălucirea fiecărui loc.
+`python Tools/img/sat_imagini.py Surse/Sector7/sector.txt Assets/Art/Sector7` face fundalul de zi și de noapte (1920×1080) și strălucirea fiecărui loc.
 
 **Credite:** 4 pe cele două variante, 2 pe editare, 2 pe noapte, plus 0,75 pe cele două iconițe de hartă (`Surse/Interfata/README.md`): **8,75** din cele 20 date de autor (1060,25 → 1051,5).
 
