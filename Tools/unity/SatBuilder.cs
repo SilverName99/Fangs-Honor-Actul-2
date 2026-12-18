@@ -685,6 +685,27 @@ public static class SatBuilder
                 var f = F(line);
                 hs.lupte.Add(new HartaSectorului.DrumDeAproape { teren = f[0], scena = f[1] });
             }
+            // the night's camp: the pictures (forest, open land; the fire burning and out) and its sound
+            if (spec.TryGetValue("sector_tabara", out var tb))
+            {
+                var f = F(tb[0]);
+                Sprite Img(string png)
+                {
+                    var imp = (TextureImporter)AssetImporter.GetAtPath(png) ?? throw new Exception("no image " + png);
+                    imp.textureType = TextureImporterType.Sprite;
+                    imp.spriteImportMode = SpriteImportMode.Single;
+                    imp.mipmapEnabled = false;
+                    imp.maxTextureSize = 2048;
+                    imp.SaveAndReimport();
+                    return AssetDatabase.LoadAssetAtPath<Sprite>(png);
+                }
+                hs.taberaPadure = Img(f[0]);
+                hs.taberaPadureStinsa = Img(f[1]);
+                hs.taberaCamp = Img(f[2]);
+                hs.taberaCampStinsa = Img(f[3]);
+                hs.taberaSunet = f.Length > 4 ? Sunet(f[4]) : null;
+                log.Append("night camp; ");
+            }
             // what happens on the road (Surse/Drum/evenimente.txt)
             if (spec.TryGetValue("evenimente", out var ev))
             {

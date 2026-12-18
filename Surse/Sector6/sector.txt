@@ -76,3 +76,7 @@ sector_lupta=podis|Test_LuptaPodis
 
 # ce se poate întâmpla pe drum (PROVIZORIU, propus de Claude)
 evenimente=Surse/Drum/evenimente.txt
+
+# tabăra de noapte (Assets/Scripts/Sat/TaberaNoptii.cs): în pădure și pe loc deschis, cu focul aprins și stins
+# (Tools/img/tabara.py), și sunetul ei (locul de campare din Actul 1)
+sector_tabara=Assets/Art/Tabara/Padure.png|Assets/Art/Tabara/PadureStinsa.png|Assets/Art/Tabara/Camp.png|Assets/Art/Tabara/CampStinsa.png|Assets/Audio/Baum/ambianta/campsite.mp3

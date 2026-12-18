@@ -206,7 +206,12 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - evenimentele vin cu opțiuni, iar „Luptați” pornește lupta și apoi duce înapoi pe drum.
     - **Grupul** e acum Vale, Elian și Finn (decis de autor: doar ei pleacă din Baum).
     - **Provizoriu** (propus de Claude): cele patru evenimente (lupii, mistrețul, călătorul, căruța), cât de des vin, ce dau, și înfrângerea, după care grupul scapă cu trei ore pierdute.
-  - Credite: 16 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
+  - **Tabăra de noapte, făcută** (`Surse/Tabara/README.md`): la fiecare oprire, tabăra pictată (în pădure sau în câmp, cu focul aprins sau stins).
+    - Fiecare din grup alege ce face noaptea: odihnă, lemne, vânat, oblojit.
+    - Focul cere lemne, iar cina, o rație de fiecare.
+    - La foc se spun povești.
+    - **Provizoriu** (propus de Claude): cât de priceput e fiecare, ce dă locul și ce dă noaptea, cele cinci schimburi de vorbe de la foc.
+  - Credite: 26,5 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
 ## Harta: Aldenor > sector > locuri de interes
 
@@ -232,6 +237,7 @@ Decis de autor:
 - Trebuie să dea **o senzație de liniște, calm și siguranță**.
 - **Pentru foc trebuie lemne.** Lângă o pădure, poți trimite pe cineva din grup să adune lemne sau să vâneze.
 - **Unele personaje sunt mai bune decât altele** la unele treburi (lemne, vânat...).
+- **Făcut** (18 decembrie 2026): `Surse/Tabara/README.md`. Priceperile, ce dă fiecare loc și fiecare treabă și poveștile sunt PROVIZORII (propuse de Claude).
 
 ## Animalele de călărie și căruța
 

@@ -262,3 +262,12 @@ Detaliile sunt în `Surse/Sector6/README.md`. Pe scurt:
 - **Panoul unui eveniment** e la mijloc, peste lumea întunecată. Are titlul cu rombul auriu, textul și opțiunile pe banda albastră. Opțiunile care nu se pot alege sunt stinse, cu motivul.
 - **După alegere**, panoul arată ce urmează și ce s-a câștigat (verde) sau pierdut (roșu), cu „Mai departe” sau „La luptă”.
 - **În luptă**, la sfârșit, „Mai departe” duce înapoi pe drum, în loc de „Încă o luptă”.
+
+## Tabăra de noapte (18 decembrie 2026)
+
+Detaliile sunt în `Surse/Tabara/README.md`. Pe scurt:
+- La apus, peste hartă sau peste drum, apare tabăra pictată (în pădure sau în câmp), cu focul aprins sau stins, și sunetul ei.
+- Jos e panoul taberei, o fereastră de ardezie. Fiecare din grup are fața, viața și patru butoane pătrate cu iconițe: odihnă, lemne, vânat, oblojit. Cel ales are marginea aurie.
+- În dreapta: focul, cina și poveștile.
+- „Dormiți” arată cum a trecut noaptea, cu verde ce s-a câștigat și cu roșu ce s-a pierdut, plus vorbele de la foc. Apoi „La drum, în zori”.
+- Credite: 10,5 (1090,75 → 1080,25). Interfața are acum 26,5 din cele 100.

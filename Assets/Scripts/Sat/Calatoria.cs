@@ -30,6 +30,10 @@ namespace FangsHonor.Sat
         /// <summary>The sector's picture by day and by night (the road's small map shows it).</summary>
         public static Sprite HartaZi, HartaNoapte;
 
+        /// <summary>The night's camp painted, in the forest and in the open, with the fire burning and out; its sound.</summary>
+        public static Sprite TaberaPadure, TaberaPadureStinsa, TaberaCamp, TaberaCampStinsa;
+        public static AudioClip TaberaSunet;
+
         /// <summary>The scene of the sector's map (to go back to it).</summary>
         public static string ScenaHartii;
 

@@ -149,17 +149,20 @@ namespace FangsHonor.Sat
             {
                 if (Calatoria.LaTabara)
                 {
-                    // dusk: they stop and camp, a ration for each; the night passes, and at dawn they walk again
-                    // (the camp's own screen comes later)
+                    // dusk: they stop and camp (the fire, the supper, the wounds, the stories); the night passes, and at
+                    // dawn they walk again
                     Opriti(true);
-                    int cat = Calatoria.Tabara();
-                    m_Ui.Mesaj("Tabăra", cat > 0 ? $"Vă opriți pentru noapte. −{HartaSectorului.Cate(cat, "rație", "rații")}." : "Vă opriți pentru noapte. Nu mai sunt rații!");
-                    yield return new WaitForSeconds(1.2f);
+                    yield return new WaitForSeconds(0.8f);
+                    m_Mica.gameObject.SetActive(false);
+                    var tab = TaberaNoptii.Arata(m_Ui, 0);
+                    while (!tab.Gata) yield return null;
                     if (mz != null)
                     {
                         mz.AvanseazaOra(Calatoria.Zori(mz.OraTotala) - mz.OraTotala, secundeNoapte);
                         while (mz.OraSeMisca) yield return null;
                     }
+                    yield return tab.Iesi();
+                    m_Mica.gameObject.SetActive(true);
                     Opriti(false);
                     continue;
                 }

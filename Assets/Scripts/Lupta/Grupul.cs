@@ -37,6 +37,9 @@ namespace FangsHonor.Lupta
         static List<Membru> s_Membri;
         public static int Ratii = 18;
         public static int Monede = 42;
+
+        /// <summary>The firewood carried, in armfuls: one burns each night at the camp (PROVISIONAL: 2 at the start).</summary>
+        public static int Lemne = 2;
         public const int ZileConvoiLaStart = 60;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -45,6 +48,7 @@ namespace FangsHonor.Lupta
             s_Membri = null;
             Ratii = 18;
             Monede = 42;
+            Lemne = 2;
         }
 
         public static IReadOnlyList<Membru> Membri

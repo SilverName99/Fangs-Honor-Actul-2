@@ -303,3 +303,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `CapturePlay`: cadre PNG din Play.
 
 Exemplele din capul fișierelor sunt pentru Git Bash. În Windows PowerShell 5.1, ghilimelele din `--args` se scriu `\"`.
+
+## Tabăra de noapte: `Tools/img/tabara.py`
+
+Din imaginile generate în `Surse/Tabara/generate`, fiecare tabără cu focul stins e pusă exact peste cea cu focul aprins (`aliniaza.py`). Toate patru sunt aduse la 1920×1080, în `Assets/Art/Tabara/`. Detaliile: `Surse/Tabara/README.md`.

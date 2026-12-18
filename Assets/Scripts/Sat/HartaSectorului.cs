@@ -71,6 +71,11 @@ namespace FangsHonor.Sat
         [Tooltip("Cât de des, pe oră de mers (cel mult o dată pe zi).")]
         public float sansa = 0.06f;
 
+        [Header("Tabăra de noapte")]
+        public Sprite taberaPadure;
+        public Sprite taberaPadureStinsa, taberaCamp, taberaCampStinsa;
+        public AudioClip taberaSunet;
+
         public List<Loc> locuri = new List<Loc>();
         public List<Nod> noduri = new List<Nod>();
         public List<Drum> drumuri = new List<Drum>();
@@ -339,6 +344,11 @@ namespace FangsHonor.Sat
             Calatoria.Evenimente.Clear();
             Calatoria.Evenimente.AddRange(evenimente);
             Calatoria.Sansa = sansa;
+            Calatoria.TaberaPadure = taberaPadure;
+            Calatoria.TaberaPadureStinsa = taberaPadureStinsa;
+            Calatoria.TaberaCamp = taberaCamp;
+            Calatoria.TaberaCampStinsa = taberaCampStinsa;
+            Calatoria.TaberaSunet = taberaSunet;
             Calatoria.ScenaHartii = gameObject.scene.name;
             // back from the road seen up close: the walk goes on
             if (Calatoria.Activa && !Merge) StartCoroutine(Mergi());
@@ -788,15 +798,15 @@ namespace FangsHonor.Sat
             {
                 if (Calatoria.LaTabara)
                 {
-                    // dusk: the camp; a ration for each, then the night passes and they set out at dawn
-                    // (the camp's own screen comes later: interfata_actul2.md, the night's camp)
-                    int cat = Calatoria.Tabara();
-                    Pluteste(cat > 0 ? $"−{Cate(cat, "rație", "rații")}" : "Nu mai sunt rații!", Rosu);
+                    // dusk: the night's camp (the fire, the supper, the wounds, the stories), then the night passes
+                    var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, 1);
+                    while (!tab.Gata) yield return null;
                     if (mz != null)
                     {
                         mz.AvanseazaOra(Calatoria.Zori(mz.OraTotala) - mz.OraTotala, secundeNoapte);
                         while (mz.OraSeMisca) yield return null;
                     }
+                    yield return tab.Iesi();
                     continue;
                 }
                 float d = Calatoria.Mergi(Time.deltaTime / Mathf.Max(0.05f, secundePeOra));
