@@ -267,7 +267,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - Hotarele lor le trage autorul, într-o pagină de contururi (`Surse/Aldenor/README.md`).
   - **Baum e acum Sectorul 7** (decis de autor, 18 decembrie 2026). **Sectorul 6** e valea de deasupra lui, de sub Caldrath, cu cetatea mică și cele două sătuce:
     - hotarele sectoarelor 1–5 și 7 le-a tras autorul;
-    - Sectorul 6 l-a lăsat liber, iar Claude l-a trasat pe hotarele vecinilor;
+    - Sectorul 6 l-a lăsat liber; Claude l-a trasat pe hotarele vecinilor, iar autorul l-a potrivit;
     - numele „Valea de sub Caldrath” e **PROPUS** de Claude.
   - **Mai puține cetăți, mai multe sătuce** (cerut de autor), repictate în trei locuri:
     - sub Caldrath, o singură cetate mică, cu două sătuce;

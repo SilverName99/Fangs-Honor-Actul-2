@@ -44,7 +44,7 @@ Harta mare a regatului, cerută de autor (18 decembrie 2026): de pe harta sector
 - Sectorul 7, Baum (decis de autor, 18 decembrie 2026; până atunci, Baum era Sectorul 6);
 - Altaris, capitala, de sine stătătoare.
 
-**Hotarele** sectoarelor 1–5 și 7 le-a tras autorul, în pagina de mai jos (18 decembrie 2026), și sunt acum în `aldenor.txt`. Sectorul 6 l-a lăsat liber: valea de deasupra lui Baum, de sub Caldrath, cu cetatea mică și cele două sătuce. Claude l-a trasat pe hotarele vecinilor (3, 4, 5 și 7, cu colțurile lor), iar la răsărit, unde nu are vecin, pe poala Munților Străjii.
+**Hotarele** sectoarelor 1–5 și 7 le-a tras autorul, în pagina de mai jos (18 decembrie 2026), și sunt acum în `aldenor.txt`. Sectorul 6 l-a lăsat liber: valea de deasupra lui Baum, de sub Caldrath, cu cetatea mică și cele două sătuce. Claude l-a trasat pe hotarele vecinilor (3, 4, 5 și 7, cu colțurile lor), iar autorul l-a potrivit apoi: spre apus, până în strunga dintre Kor și Caldrath, iar la răsărit, pe munți.
 
 Fiecare se aprinde sub mouse, cu fișa lui (`Surse/Baum/program.txt`). Doar Sectorul 7 se deschide; celelalte arată „Încă nu se poate intra”. Fără mouse, contururile abia se văd (`repaus=` în `aldenor.txt`).
 
