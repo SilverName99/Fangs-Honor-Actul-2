@@ -172,6 +172,10 @@ Propus de Claude:
     - ușa lui Jarek e deschisă;
     - evenimentele și gândurile Actului 1 de aici nu sunt puse.
 
+## Interfața Actului 2 (cerută de autor, 18 decembrie 2026)
+
+Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm (panoul grupului, rațiile, cadranul cu data, harta sectorului, mini-harta, tabăra): `interfata_actul2.md`. Sesiunea are mână liberă la design, cel mult 50 de credite.
+
 ## Harta: Aldenor > sector > locuri de interes
 
 - **Harta Aldenorului e împărțită în sectoare** (decis de autor; cel mai probabil și în lore). Deocamdată se numesc „Sectorul 1, 2, 3...”; numele vin mai târziu.
