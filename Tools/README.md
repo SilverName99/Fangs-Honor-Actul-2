@@ -147,6 +147,8 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `aliniaza.py original.png editata.png iesire.png` pune o imagine editată de un model (care i-a schimbat proporțiile sau a mutat-o puțin) exact peste originalul ei. Folosește colțurile asemănătoare (ORB) și ignoră părțile schimbate (RANSAC).
 
+`noapte_din_editare.py zi_veche.png noapte_veche.png zi_noua.png noapte_noua.png` face noaptea unei imagini de zi editate, fără o generare nouă (așa s-a mutat poarta lui Baum pe harta Sectorului 7). Unde ziua nouă diferă de cea veche, ia ziua nouă întunecată ca noaptea din jur; culorile sunt învățate din perechea veche, pentru fiecare loc schimbat. În rest rămâne noaptea veche. Flăcările (făcliile) rămân aprinse, cu o lumină caldă în jur.
+
 `lipeste_bucata.py mare.png bucata.png x0,y0,x1,y1 iesire.png` lipește înapoi o bucată dintr-o imagine mare, repictată de un model (așa s-a făcut sectorul lui Baum pe harta Aldenorului). Bucata e pusă întâi exact peste cea veche (`aliniaza.py`), apoi marginile ei se pierd treptat, ca să nu se vadă lipitura.
 
 `aldenor_mozaic.py baza.png iesire.png bucati.txt` face harta Aldenorului din bucăți repictate (cerut de autor): baza e mărită de două ori, apoi fiecare bucată e pusă exact peste locul ei, cu marginile pierdute treptat. Ce trebuie să rămână ca pe bază (numele tăiate de margini) se pune înapoi la sfârșit.

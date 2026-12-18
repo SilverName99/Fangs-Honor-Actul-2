@@ -31,7 +31,19 @@ Harta de dinainte e păstrată în `generate/v1_sector_zi.png` și `v1_sector_no
 
 Modelul a făcut bine locurile golite, dar a pus castelul peste locul crăpăturii. Așa că am luat din editarea lui doar locurile golite și castelul, pe care l-am mutat deasupra vadului (`Tools/img/sector7_compune.py`). Restul hărții a rămas neatins. Noaptea a ieșit la fel, fără o generare nouă: bucățile au fost întunecate ca restul nopții.
 
-Imaginile: `generate/v2_c_fara_tabara.png` (editarea), `v2_d_compus.png` și `v2_d_noapte.png` (ce e în joc). Credite: 2.
+Imaginile: `generate/v2_c_fara_tabara.png` (editarea), `v2_d_compus.png` și `v2_d_noapte.png` (în joc până la Baum-ul nou, mai jos). Credite: 2.
+
+**Baum, pictat din nou** (cerut de autor: să fie continuitate cu satul). Baum de pe hartă e acum același sat ca pe harta satului, văzut de sus. Referințele modelului au fost harta satului cu piesele ei, plus poarta, gardul putred, marginea și biserica din zonele lor:
+- la nord, biserica de piatră pe terasa ei, lângă stâncile albe și cimitir;
+- la nord-vest, pădurea intră în sat, cu cărarea spre ea (spre tabăra Kaiei);
+- la vest, taverna; în mijloc, piața cu tarabe și jgheab; la est de piață, fierăria cu focul aprins;
+- la sud-vest, casa lui Vale; la sud, șopronul cu vaci și lanul cu clăi; la sud-est, moara de piatră;
+- **poarta principală, cu cele două turnuri și făclii, e la vest**, unde vine drumul mare (cerut de autor), chiar pe nodul `poarta_baum`; la est e doar o portiță în gard;
+- gardul de pe latura de vest și de sud-vest e putred și pe jumătate căzut, iar dincolo de el sunt loturile cu garduri rupte ale marginii.
+
+Bucata e `generate/v3_baum_zi.png` (prima, cu poarta la est), apoi `v3_baum_zi_poarta.png` (poarta mutată). Noaptea e `v3_baum_noapte.png`, generată după prima. Pentru poartă, noaptea e făcută din zi fără o generare nouă (`Tools/img/noapte_din_editare.py`): locurile schimbate sunt întunecate ca noaptea din jur, iar făcliile rămân aprinse. Bucățile sunt lipite cu `lipeste_bucata.py` la 2080,1190,3520,2000 (pe imaginea de 3840×2160). În joc sunt `generate/v3_zi.png` și `v3_noapte.png`; cele dinainte sunt `v2_d_compus_inainte_de_baum.png` și `v2_noapte_inainte_de_baum.png`.
+
+Credite: 6 (ziua, noaptea, poarta), din cele 20 date pentru harta sectorului: 18,75 folosite (1021,5 → 1015,5).
 
 `python Tools/img/sat_imagini.py Surse/Sector7/sector.txt Assets/Art/Sector7` face fundalul de zi și de noapte (1920×1080) și strălucirea fiecărui loc.
 
