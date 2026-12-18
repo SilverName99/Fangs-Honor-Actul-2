@@ -290,6 +290,16 @@ Decis de autor:
 - Trebuie să dea **o senzație de liniște, calm și siguranță**.
 - **Pentru foc trebuie lemne.** Lângă o pădure, poți trimite pe cineva din grup să adune lemne sau să vâneze.
 - **Unele personaje sunt mai bune decât altele** la unele treburi (lemne, vânat...).
+- **Ce face fiecare în tabără** (propus de Claude, ales de autor, 18 decembrie 2026): în fiecare seară, fiecare personaj face **un singur lucru**: o treabă obișnuită sau abilitatea lui de tabără.
+  - **Treburile pe care le poate face oricine:** **Adună lemne** (focul cere lemne; fără foc odihna e mai slabă și fiarele găsesc tabăra mai ușor), **Stă de strajă** (scade șansa unui atac noaptea), **Se odihnește** (își reface puterile; o rană mică se vindecă puțin).
+  - **Vale:** **Vorba bună** (stă la foc cu fiecare; crește încrederea în grup) și **Ultimul de strajă** (ia straja cea mai grea; tabăra e greu de surprins, iar ceilalți dorm mai bine; Vale nu se odihnește). **Fără vise din tabără** (decis de autor): visele sunt momente de poveste, puse anume.
+  - **Elian:** **Oblojirea** (cu ierburi și lumină din palme, vindecă rănile tuturor, mult mai bine decât odihna) și **Ceaiul de mușețel** (ca în Actul 1; scoate otrava și sângerarea și alungă oboseala).
+  - **Finn:** **La ceaun** (ca în Actul 1, gătește mai bine din ce au; grupul folosește mai puține rații în seara aceea) și **Iscoada** (cercetează împrejurimile noaptea; poate găsi monede sau ierburi sau vede ce îi așteaptă a doua zi pe drum, iar lupta de a doua zi nu-i mai prinde pe nepregătite).
+  - **Kaia:** **Vânătoarea cu Ember** (aduce carne, deci rații pentru toți) și **Citește urmele** (arată ce fiare sunt pe drum).
+  - **Roderick:** **Povestea de la foc** (ca în „Drumul trezirii”; crește încrederea și curajul) și **Straja veteranului** (cea mai bună strajă).
+  - **Bram:** **Nicovala de drum** (repară armura tuturor) și **Ascuțirea** (a doua zi lovesc mai tare).
+  - **Arcașa:** de hotărât (ceva legat de cai și de potecile mesagerilor).
+  - Cifrele (cât vindecă, cât scade șansa unui atac etc.), de hotărât.
 - **Făcut** (18 decembrie 2026): `Surse/Tabara/README.md`. Priceperile, ce dă fiecare loc și fiecare treabă și poveștile sunt PROVIZORII (propuse de Claude).
 
 ## Animalele de călărie și căruța
