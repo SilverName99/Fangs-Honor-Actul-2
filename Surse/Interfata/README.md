@@ -271,3 +271,21 @@ Detaliile sunt în `Surse/Tabara/README.md`. Pe scurt:
 - În dreapta: focul, cina și poveștile.
 - „Dormiți” arată cum a trecut noaptea, cu verde ce s-a câștigat și cu roșu ce s-a pierdut, plus vorbele de la foc. Apoi „La drum, în zori”.
 - Credite: 10,5 (1090,75 → 1080,25). Interfața are acum 26,5 din cele 100.
+
+## Cartea (18 decembrie 2026)
+
+Se deschide din butonul cărții (dreapta sus), cu tasta C sau cu un clic pe o față din grup. Se închide cu „Închide”, cu Esc, cu C sau cu un clic lângă ea. Cât e deschisă, mersul așteaptă.
+
+Cartea deschisă e cea din Actul 1, ca panoul grupului din luptă. Peste ea, patru semne de carte: Grupul, Abilitățile, Misiunile, Jurnalul (`Assets/Scripts/Sat/CarteaJocului.cs`).
+- **Grupul**:
+  - în stânga, fețele celor din grup, portretul celui ales în ramă și cifrele lui (viața de acum, armura, viteza, precizia, eschiva, daunele, criticul);
+  - în dreapta, cine e și de ce merge, după ce a hotărât autorul în `jocul_nou.md`;
+  - încrederea în Vale, PROVIZORIE, până vine încrederea din Actul 1.
+- **Abilitățile**:
+  - cele 4 active (se aleg înainte de luptă, nu aici);
+  - abilitatea de sub mouse, explicată, cu imaginea ei și grilele;
+  - în dreapta, toate, iar cele neînvățate stinse, cu lacăt și locul unde se învață.
+- **Misiunile**, PROVIZORII, după ce a hotărât autorul:
+  - „Drumul spre Altaris”, cu pașii ei: plecarea din Baum, sătucul cu cai unde așteaptă Kaia, Altarisul înaintea convoiului (cu zilele rămase);
+  - „Rămas-bun”, cele două zile din sat.
+- **Jurnalul drumului**, zi cu zi, scris singur pe drum: plecările și sosirile, fiecare noapte în tabără (unde, cu foc sau fără, vânatul, cei flămânzi), ce s-a întâmplat pe drum și ce s-a ales, luptele. Pagini câte două, cu „înapoi” și „înainte”; se deschide la cele mai noi.

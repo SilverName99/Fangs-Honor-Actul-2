@@ -357,6 +357,7 @@ namespace FangsHonor.Sat
             string R(string s) => $"<color=#{ColorUtility.ToHtmlStringRGB(Rosu)}>{s}</color>";
 
             // the wood and the game, brought before dark
+            var vanat = new List<string>();
             foreach (var kv in m_Treburi.ToList())
             {
                 var m = kv.Key;
@@ -374,6 +375,7 @@ namespace FangsHonor.Sat
                     Grupul.Ratii += r;
                     string ce = pr.vanat >= 2 ? "un iepure" : "o potârniche";
                     linii.Add(prins ? $"{m.fisa.nume} a prins {ce}. {V($"+{HartaSectorului.Cate(r, "rație", "rații")}")}" : $"{m.fisa.nume} s-a întors cu mâna goală.");
+                    vanat.Add(prins ? $"{m.fisa.nume} a prins {ce}" : $"{m.fisa.nume} n-a prins nimic");
                 }
             }
             // the fire
@@ -430,6 +432,13 @@ namespace FangsHonor.Sat
                     poveste = "\n<i>" + string.Join("\n", p.Select(r => $"<color=#{ColorUtility.ToHtmlStringRGB(Auriu)}>{(r.cine == "Fratele Elian" ? "Elian" : r.cine)}:</color> {r.text}")) + "</i>";
                 }
             }
+
+            // the journal: where they camped, the fire, the game, the hungry
+            string unde = m_Teren == "padure" ? "în pădure" : "în câmp";
+            var jurnal = new List<string> { $"Tabără {unde}" + (m_ArdeAzi ? ", la foc" : ", fără foc") };
+            jurnal.AddRange(vanat);
+            if (flamanzi.Count > 0) jurnal.Add($"{flamanzi.Count} s-au culcat flămânzi");
+            JurnalulDrumului.Scrie(string.Join("; ", jurnal) + ".");
 
             // the panel shows how the night went
             m_Coloane.gameObject.SetActive(false);

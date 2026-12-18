@@ -776,6 +776,7 @@ namespace FangsHonor.Sat
                 mz.AvanseazaOra(p.pornire - mz.OraTotala, 1.6f);
                 while (mz.OraSeMisca) yield return null;
             }
+            JurnalulDrumului.Scrie($"Ați pornit din {Aici?.nume} spre {p.spre.nume}.");
             Calatoria.Porneste(p);
             yield return Mergi();
         }
@@ -796,6 +797,11 @@ namespace FangsHonor.Sat
             }
             while (!Calatoria.Ajuns)
             {
+                if (CarteaJocului.Deschisa)
+                {
+                    yield return null;   // the book open: the walk waits
+                    continue;
+                }
                 if (Calatoria.LaTabara)
                 {
                     // dusk: the night's camp (the fire, the supper, the wounds, the stories), then the night passes

@@ -211,6 +211,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - Focul cere lemne, iar cina, o rație de fiecare.
     - La foc se spun povești.
     - **Provizoriu** (propus de Claude): cât de priceput e fiecare, ce dă locul și ce dă noaptea, cele cinci schimburi de vorbe de la foc.
+  - **Cartea, făcută** (`Surse/Interfata/README.md`): grupul (cifrele, cine e, încrederea, provizorie), abilitățile (și cele neînvățate), misiunile (provizorii) și jurnalul drumului, zi cu zi, scris singur.
   - Credite: 26,5 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
 ## Harta: Aldenor > sector > locuri de interes

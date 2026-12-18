@@ -62,7 +62,7 @@ namespace FangsHonor.Sat
             // hour moved between the place's name and the four buttons (asked by him):
             // the group at the top left, its faces with health and armour, the rations and the coins under them
             BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); },
-                                 mb => Mesaj(mb.fisa != null ? mb.fisa.nume : "", "Cartea vine curând."));
+                                 mb => DeschideCartea(0, mb));
             // the dial with the hour and the date and the weather, left of the buttons; the convoy's days under the buttons
             if (tema.ceasRama != null)
                 SemneleZilei.Creeaza(m_Canvas, tema, 356f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); });
@@ -94,7 +94,7 @@ namespace FangsHonor.Sat
             var butoane = new (string nume, Sprite icon, string titlu, string text, System.Action clic)[]
             {
                 ("Inventar", tema.iconRucsac, "Inventarul (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => Mesaj("Inventarul", "În curând.")),
-                ("Cartea", tema.grupul, "Cartea (C)", "Misiunile, personajele și abilitățile lor.", () => Mesaj("Cartea", "În curând.")),
+                ("Cartea", tema.grupul, "Cartea (C)", "Grupul, abilitățile, misiunile și jurnalul drumului.", () => DeschideCartea()),
                 ("Meniu", tema.iconMeniu, "Meniul", "Continuă, salvează, încarcă, opțiunile.", () => Mesaj("Meniul", "În curând.")),
                 ("Ecran", tema.iconEcranComplet, "Ecran complet (F)", "", () => FangsHonor.Test.PanouTest.EcranComplet()),
             };
@@ -230,6 +230,25 @@ namespace FangsHonor.Sat
 
         public bool AreMesaj => m_Mesaj > 0f;
 
+        CarteaJocului m_Cartea;
+
+        /// <summary>Opens the book (interfata_actul2.md) at a bookmark: 0 the group, 1 the abilities, 2 the missions, 3 the journal.</summary>
+        public void DeschideCartea(int fila = -1, FangsHonor.Lupta.Grupul.Membru pe = null)
+        {
+            if (tema == null || tema.cartea == null) return;
+            if (m_Cartea == null) m_Cartea = CarteaJocului.Creeaza(m_Canvas, tema);
+            Fisa(null, null);
+            m_Cartea.Arata(true, fila, pe);
+        }
+
+        /// <summary>Closes the book, if it is open.</summary>
+        public bool InchideCartea()
+        {
+            if (m_Cartea == null || !m_Cartea.Deschis) return false;
+            m_Cartea.Arata(false);
+            return true;
+        }
+
         /// <summary>The interface's canvas (the sector's map puts its marker, its ways and its cards on it).</summary>
         public RectTransform Panza => m_Canvas;
 
@@ -238,7 +257,11 @@ namespace FangsHonor.Sat
             var k = UnityEngine.InputSystem.Keyboard.current;
             if (k == null) return;
             if (k.iKey.wasPressedThisFrame) Mesaj("Inventarul", "În curând.");
-            if (k.cKey.wasPressedThisFrame) Mesaj("Cartea", "În curând.");
+            if (k.cKey.wasPressedThisFrame)
+            {
+                if (CarteaJocului.Deschisa) InchideCartea();
+                else DeschideCartea();
+            }
         }
 
         void LateUpdate()

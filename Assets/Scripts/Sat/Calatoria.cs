@@ -159,6 +159,7 @@ namespace FangsHonor.Sat
         {
             if (Plan == null) return;
             HartaSectorului.LoculGrupului = Plan.spre.id;
+            JurnalulDrumului.Scrie($"Ați ajuns la {Plan.spre.nume}.");
             Plan = null;
         }
 
@@ -350,6 +351,7 @@ namespace FangsHonor.Sat
                 m.armura = Mathf.Max(0, l.armura);
             }
             Rezultat = victorie ? "Ați învins. Drumul e liber." : "Ați scăpat cu greu, răniți, și ați pierdut trei ore.";
+            JurnalulDrumului.Scrie(victorie ? "Lupta: ați învins." : "Lupta: ați fost învinși și ați scăpat cu greu.");
             if (s_Revenire == ScenaHartii) SatNavigare.Cerut = "sector";
             Incarca(s_Revenire);
             if (!victorie && MomentulZilei.OraCeruta.HasValue)

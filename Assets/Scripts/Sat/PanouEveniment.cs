@@ -113,6 +113,7 @@ namespace FangsHonor.Sat
             foreach (var b in m_Butoane) Destroy(b);
             m_Butoane.Clear();
             var linii = Calatoria.Aplica(o, out float ore, out string lupta);
+            JurnalulDrumului.Scrie($"{m_E.titlu}. {o.text}: {o.urmare}");
             Ore = ore;
             Lupta = lupta;
             // what follows, and what it cost or brought

@@ -116,6 +116,14 @@ namespace FangsHonor.Sat
             if (!Trece) Incadreaza(cam.transform.position, cam.orthographicSize / Plin);
             var mouse = Mouse.current;
             if (Trece || mouse == null) return;
+            // the book open: Esc or the right button close it, the village waits
+            if (CarteaJocului.Deschisa)
+            {
+                Sub(null);
+                var kb = Keyboard.current;
+                if ((kb != null && kb.escapeKey.wasPressedThisFrame) || mouse.rightButton.wasPressedThisFrame) interfata?.InchideCartea();
+                return;
+            }
             if (m_Sector != null && m_Sector.Merge)
             {
                 Sub(null);
