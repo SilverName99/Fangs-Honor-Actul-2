@@ -50,7 +50,7 @@ namespace FangsHonor.Sat
 
         float Titlu(float y)
         {
-            var t = Ui.Text("Titlu", m_Panou, m_E.titlu, 27f, Auriu, TextAlignmentOptions.Top, m_Tema.FontTitlu);
+            var t = Ui.Umbra(Ui.Text("Titlu", m_Panou, m_E.titlu, 27f, Auriu, TextAlignmentOptions.Top, m_Tema.FontTitlu));
             Ui.Pune(t.rectTransform, Vector2.up, Vector2.up, new Vector2(k_Latime - 60f, 44f), new Vector2(30f, -y));
             y += 44f;
             if (m_Tema.ornament != null)
@@ -92,16 +92,20 @@ namespace FangsHonor.Sat
             im.type = Image.Type.Sliced;
             im.pixelsPerUnitMultiplier = m_Tema.banda != null ? 2.2f : 1.4f;
             Ui.Pune(im.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_Latime - 60f, 52f), new Vector2(0f, -y));
-            var t = Ui.Text("Text", im.rectTransform, text, 21f, poate ? Auriu : Stins, TextAlignmentOptions.Center, m_Tema.FontTitlu);
+            var t = Ui.Umbra(Ui.Text("Text", im.rectTransform, text, 21f, poate ? Auriu : Stins, TextAlignmentOptions.Center, m_Tema.FontTitlu));
             t.richText = true;
             t.textWrappingMode = TextWrappingModes.NoWrap;
+            // a long option shrinks to fit its band (the text was checked on every band)
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 15f;
+            t.fontSizeMax = 21f;
             Ui.Umple(t.rectTransform, 50f, 2f);
             if (!poate)
             {
                 im.color = new Color(0.6f, 0.6f, 0.6f, 0.8f);
                 return im.gameObject;
             }
-            var lm = LaMouse.Pe(im.gameObject);
+            var lm = LaMouse.Buton(im.gameObject, 1.03f);
             lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
             lm.iese += () => im.color = Color.white;
             lm.clic += () => clic?.Invoke();

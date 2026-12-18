@@ -492,7 +492,7 @@ namespace FangsHonor.Sat
             m_Calare.preserveAspect = true;
             m_Calare.raycastTarget = false;
             Ui.Umple(m_Calare.rectTransform, 4f, 4f);
-            var lm = LaMouse.Pe(m.gameObject);
+            var lm = LaMouse.Buton(m.gameObject, 1.08f);
             lm.intra += () => ui.Fisa("Grupul", Merge
                 ? (Calatoria.ScenaDrumului != null ? "Pe drum, pe jos. Un clic: drumul văzut de aproape." : "Pe drum, pe jos.")
                 : $"Aici: {Aici?.nume}. Merg pe jos.");
@@ -566,7 +566,7 @@ namespace FangsHonor.Sat
             m_Card = f.rectTransform;
             m_CardGrup = f.gameObject.AddComponent<CanvasGroup>();
             Ui.Pune(m_Card, Vector2.zero, new Vector2(0f, 1f), new Vector2(430f, 300f), Vector2.zero);
-            m_CardTitlu = Ui.Text("Titlu", m_Card, "", 24f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
+            m_CardTitlu = Ui.Umbra(Ui.Text("Titlu", m_Card, "", 24f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu));
             m_CardText = Ui.Text("Text", m_Card, "", 18f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
             m_CardText.fontStyle = FontStyles.Italic;
             for (int i = 0; i < 4; i++)
@@ -597,12 +597,12 @@ namespace FangsHonor.Sat
                 ic.raycastTarget = false;
                 Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(26f, 24f), new Vector2(50f, 0f));
             }
-            t = Ui.Text("Text", rt, text, 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
+            t = Ui.Umbra(Ui.Text("Text", rt, text, 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
             t.textWrappingMode = TextWrappingModes.NoWrap;
             Ui.Umple(t.rectTransform, 2f, 2f);
             t.rectTransform.offsetMin = new Vector2(icon != null ? 80f : 44f, t.rectTransform.offsetMin.y);
             t.rectTransform.offsetMax = new Vector2(-44f, t.rectTransform.offsetMax.y);
-            var lm = LaMouse.Pe(rt.gameObject);
+            var lm = LaMouse.Buton(rt.gameObject, 1.04f);
             lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
             lm.iese += () => im.color = Color.white;
             lm.clic += () => clic?.Invoke();
@@ -766,6 +766,14 @@ namespace FangsHonor.Sat
             ic.preserveAspect = true;
             ic.raycastTarget = false;
             Ui.Umple(ic.rectTransform, 5f, 5f);
+            // several nights at one spot (a long way drawn short): how many, in a small badge
+            var b = Ui.Imagine("Cate", d.rectTransform, m_Forme.disc, new Color(0.55f, 0.12f, 0.08f, 0.97f));
+            b.raycastTarget = false;
+            Ui.Pune(b.rectTransform, new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(20f, 20f), new Vector2(-2f, 2f));
+            var bt = Ui.Text("Text", b.rectTransform, "", 12f, Crem, TextAlignmentOptions.Center, m_Tema.font);
+            bt.fontStyle = FontStyles.Bold;
+            Ui.Umple(bt.rectTransform);
+            b.gameObject.SetActive(false);
             return d.rectTransform;
         }
 
@@ -792,15 +800,31 @@ namespace FangsHonor.Sat
             for (int i = n; i < m_Puncte.Count; i++) m_Puncte[i].gameObject.SetActive(false);
             int k = 0;
             if (p != null)
+            {
+                // the nights close together (a way of many days drawn short) as one tent in their middle, with how many
+                var grupe = new List<List<Vector2>>();
                 foreach (var ore in p.popasuri)
                 {
+                    var poz = p.La(ore / p.oreMers);
+                    var g = grupe.Count > 0 ? grupe[grupe.Count - 1] : null;
+                    if (g != null && Vector2.Distance(poz, g[g.Count - 1]) < 44f) g.Add(poz);
+                    else grupe.Add(new List<Vector2> { poz });
+                }
+                foreach (var g in grupe)
+                {
+                    var poz = Vector2.zero;
+                    foreach (var q in g) poz += q;
+                    poz /= g.Count;
                     if (k >= m_Popasuri.Count) m_Popasuri.Add(Popas());
                     var r = m_Popasuri[k++];
                     r.gameObject.SetActive(true);
-                    var poz = p.La(ore / p.oreMers);
+                    var b = r.Find("Cate");
+                    b.gameObject.SetActive(g.Count > 1);
+                    b.GetComponentInChildren<TextMeshProUGUI>().text = g.Count.ToString();
                     Ui.Pune(r, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(34f, 34f), new Vector2(poz.x, -poz.y));
                     r.SetAsLastSibling();
                 }
+            }
             for (int i = k; i < m_Popasuri.Count; i++) m_Popasuri[i].gameObject.SetActive(false);
             m_Plan = p;
             m_Tinta.gameObject.SetActive(p != null);

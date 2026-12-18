@@ -41,6 +41,7 @@ namespace FangsHonor.Sat
 
         // the map's icon at the bottom right, in "Înapoi"'s place on the maps (asked by the author)
         RectTransform m_Harta;
+        CanvasGroup m_HartaGrup;
         Image m_HartaImg;
         TextMeshProUGUI m_HartaText;
         string m_HartaSpre, m_HartaTitlu, m_HartaFisa;
@@ -114,6 +115,7 @@ namespace FangsHonor.Sat
             hf.type = Image.Type.Sliced;
             hf.pixelsPerUnitMultiplier = 2.4f;
             m_Harta = hf.rectTransform;
+            m_HartaGrup = hf.gameObject.AddComponent<CanvasGroup>();
             Ui.Pune(m_Harta, new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(132f, 108f), new Vector2(-104f, 52f));
             m_HartaImg = Ui.Imagine("Iconita", m_Harta, null);
             m_HartaImg.preserveAspect = true;
@@ -244,9 +246,10 @@ namespace FangsHonor.Sat
                 ic.raycastTarget = false;
                 Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(30f, 26f), new Vector2(72f, 0f));
             }
-            var t = Ui.Text("Text", rt, text, 26f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu);
+            var t = Ui.Umbra(Ui.Text("Text", rt, text, 25f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu));
             Ui.Umple(t.rectTransform, icon != null ? 96f : 10f, 4f);
-            t.rectTransform.offsetMax = new Vector2(-12f, t.rectTransform.offsetMax.y);
+            t.rectTransform.offsetMax = new Vector2(-52f, t.rectTransform.offsetMax.y);   // clear of the pointed end
+            t.textWrappingMode = TextWrappingModes.NoWrap;
             var lm = LaMouse.Buton(rt.gameObject, 1.04f);
             lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
             lm.iese += () => im.color = Color.white;
@@ -452,6 +455,13 @@ namespace FangsHonor.Sat
         void LateUpdate()
         {
             if (m_Fundal != null && m_Fundal.gameObject.activeSelf && !m_Prinde && !FereastraDeschisa) m_Fundal.gameObject.SetActive(false);
+            // the map's icon hides under the night's camp
+            if (m_Harta != null && m_HartaSpre != null)
+            {
+                bool tabara = TaberaNoptii.Deschisa;
+                m_HartaGrup.alpha = tabara ? 0f : 1f;
+                m_HartaGrup.blocksRaycasts = !tabara;
+            }
             if (m_Fisa == null) return;
             if (m_Mesaj > 0f)
             {

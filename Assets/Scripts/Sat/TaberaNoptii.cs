@@ -21,6 +21,16 @@ namespace FangsHonor.Sat
     /// </summary>
     public class TaberaNoptii : MonoBehaviour
     {
+        /// <summary>The camp is on the screen (the map's icon hides under it).</summary>
+        public static bool Deschisa => s_Cate > 0;
+        static int s_Cate;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaDeschisa() => s_Cate = 0;
+
+        void OnEnable() => s_Cate++;
+        void OnDisable() => s_Cate = Mathf.Max(0, s_Cate - 1);
+
         public enum Treaba { Odihna, Lemne, Vanat, Oblojit }
 
         // how good each is at gathering wood, hunting and tending wounds, 0..3 (PROVISIONAL, proposed by Claude)
@@ -131,7 +141,7 @@ namespace FangsHonor.Sat
             var mz = TimpSat.Momentul;
             var cal = Calendar.Data(mz != null ? mz.Ziua : 1);
             string d = $"{cal.ziSaptamana}, {cal.zi} {cal.luna}";
-            var titlu = Ui.Text("Titlu", m_Panou, $"Tabăra de noapte <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>· {d}</color></size>", 24f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
+            var titlu = Ui.Umbra(Ui.Text("Titlu", m_Panou, $"Tabăra de noapte <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>· {d}</color></size>", 24f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu));
             titlu.richText = true;
             Ui.Pune(titlu.rectTransform, Vector2.up, Vector2.up, new Vector2(latime - 60f, 40f), new Vector2(30f, -20f));
 
@@ -192,7 +202,7 @@ namespace FangsHonor.Sat
             Ui.Pune((RectTransform)med.transform, Vector2.up, Vector2.up, new Vector2(64f, 64f), new Vector2(14f, -14f));
             med.ArataMembru(m);
             m_Medalioane[m] = med;
-            var n = Ui.Text("Nume", c, m.fisa.nume, 20f, Auriu, TextAlignmentOptions.MidlineLeft, m_Tema.FontTitlu);
+            var n = Ui.Umbra(Ui.Text("Nume", c, m.fisa.nume, 20f, Auriu, TextAlignmentOptions.MidlineLeft, m_Tema.FontTitlu));
             n.textWrappingMode = TextWrappingModes.NoWrap;
             Ui.Pune(n.rectTransform, Vector2.up, Vector2.up, new Vector2(col - 100f, 30f), new Vector2(98f, -20f));
             var ce = Ui.Text("Ce face", c, "", 16f, Stins, TextAlignmentOptions.MidlineLeft, m_Tema.font);
@@ -220,7 +230,7 @@ namespace FangsHonor.Sat
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
                 Ui.Umple(ic.rectTransform, 9f, 9f);
-                var lm = LaMouse.Pe(b.gameObject);
+                var lm = LaMouse.Buton(b.gameObject, 1.1f);
                 var membru = m;
                 lm.intra += () => m_Ui.Fisa($"{m.fisa.nume}: {tr.nume.ToLowerInvariant()}", tr.cum);
                 lm.iese += () => m_Ui.Fisa(null, null);
@@ -279,12 +289,12 @@ namespace FangsHonor.Sat
                 ic.raycastTarget = false;
                 Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(26f, 24f), new Vector2(50f, 0f));
             }
-            t = Ui.Text("Text", im.rectTransform, text, 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
+            t = Ui.Umbra(Ui.Text("Text", im.rectTransform, text, 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
             t.textWrappingMode = TextWrappingModes.NoWrap;
             Ui.Umple(t.rectTransform, 2f, 2f);
             t.rectTransform.offsetMin = new Vector2(icon != null ? 80f : 44f, t.rectTransform.offsetMin.y);
             t.rectTransform.offsetMax = new Vector2(-44f, t.rectTransform.offsetMax.y);
-            var lm = LaMouse.Pe(im.gameObject);
+            var lm = LaMouse.Buton(im.gameObject, 1.04f);
             lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
             lm.iese += () => im.color = Color.white;
             lm.clic += () => clic?.Invoke();

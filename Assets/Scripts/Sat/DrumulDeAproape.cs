@@ -242,7 +242,7 @@ namespace FangsHonor.Sat
             rama.pixelsPerUnitMultiplier = 1.6f;
             m_Mica = rama.rectTransform;
             Ui.Pune(m_Mica, Vector2.one, Vector2.one, new Vector2(k_Latime + 24f, k_Inaltime + 24f), new Vector2(-22f, -232f));
-            var lm = LaMouse.Pe(rama.gameObject);
+            var lm = LaMouse.Buton(rama.gameObject, 1.03f);
             lm.intra += () => { rama.color = new Color(1.15f, 1.12f, 1.05f); m_Ui.Fisa("Harta sectorului", "Un clic: înapoi pe hartă (drumul merge mai departe)."); };
             lm.iese += () => { rama.color = Color.white; m_Ui.Fisa(null, null); };
             lm.clic += Inapoi;

@@ -241,10 +241,10 @@ namespace FangsHonor.Sat
                 // his gear, in its own window ("Înapoi" comes back here)
                 var eb = Ui.Imagine("Echipamentul", m_Continut, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
                 eb.type = Image.Type.Sliced;
-                eb.pixelsPerUnitMultiplier = 2.6f;
-                Ui.Pune(eb.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(200f, 46f), new Vector2(632f, y - 92f));
+                eb.pixelsPerUnitMultiplier = 3.6f;   // small pointed ends: the letters stay clear of them
+                Ui.Pune(eb.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(206f, 46f), new Vector2(632f, y - 92f));
                 var et = Ui.Umbra(Ui.Text("Text", eb.rectTransform, "Echipamentul", 15.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
-                Ui.Umple(et.rectTransform, 28f, 2f);
+                Ui.Umple(et.rectTransform, 44f, 2f);
                 et.textWrappingMode = TextWrappingModes.NoWrap;
                 et.enableAutoSizing = true;
                 et.fontSizeMin = 12f;
