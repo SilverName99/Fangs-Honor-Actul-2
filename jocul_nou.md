@@ -254,6 +254,8 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
   - sătucul cu cai, la marginea de apus.
   - Decis de autor: sătucul e la 10 zile. Din Actul 1: crăpătura e la 3 zile.
   - **Provizoriu** (propus de Claude): numele și textele noi (Fortul Străjii, Trecătoarea, fișele locurilor) și orele celorlalte drumuri.
+  - **Cerut de autor** (18 decembrie 2026): tabăra militară din fața Baumului e scoasă de pe hartă, iar castelul de pe stâncă e mutat mai departe, în pădurea de deasupra vadului (cam două zile de Baum).
+- **Harta Aldenorului, pictată din nou** (cerută de autor: „foarte importantă”; `Surse/Aldenor/README.md`): aceeași hartă, de la aceeași depărtare, cu aceleași nume, dar mult mai clară. Altaris e ca în Codex (orașul rotund, cu trei inele de ziduri și râul de jur împrejur), iar Sectorul 6 e ca pe harta lui, repictat pe bucăți și lipit înapoi.
 
 ## Călătoria pe harta sectorului
 

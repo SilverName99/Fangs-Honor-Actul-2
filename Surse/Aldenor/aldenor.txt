@@ -1,5 +1,6 @@
-# Harta Aldenorului (Actul 2): harta cea mare, din Codexul Aldariei („Harta si locatii Aldenor/Harta Aldenor.png”, aceeași
-# cu map/aldenor_harta.png din Actul 1, „Cronica Aldariei”; cerută de autor). E o vedere a scenei satului, deasupra
+# Harta Aldenorului (Actul 2): harta cea mare, pictată din nou după cea din Codexul Aldariei („Harta si locatii
+# Aldenor/Harta Aldenor.png”, aceeași cu map/aldenor_harta.png din Actul 1; cerută de autor), cu Altaris ca în Codex și
+# Sectorul 6 ca pe harta lui (Surse/Aldenor/README.md). E o vedere a scenei satului, deasupra
 # hărții sectorului: iconița cu harta mare de pe harta sectorului duce aici, iar un clic pe Sectorul 6 duce înapoi.
 # Citită de Tools/img/sat_imagini.py (imaginile) și de Tools/unity/SatBuilder.cs (scena), ca harta satului.
 #

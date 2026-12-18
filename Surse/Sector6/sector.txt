@@ -8,7 +8,8 @@
 # noaptea, din ea (Surse/Sector6/README.md). Orientarea, ca pe harta mare: nordul sus; Baum la capătul de răsărit al
 # drumului mare, sub Munții Străjii, lângă trecătoarea spre Stepele Roșii; drumul mare pleacă spre apus.
 #
-# Locurile: Baum, castelul de pe stâncă și tabăra militară (jocul_nou.md), sătucul cu cai (la 10 zile pe jos, unde se
+# Locurile: Baum, castelul de pe stâncă (jocul_nou.md; mutat de autor mai departe de Baum, deasupra vadului; tabăra
+# militară din fața satului a scos-o, 18 decembrie 2026), sătucul cu cai (la 10 zile pe jos, unde se
 # termină tutorialul), locurile din Actul 1 (copacul mare, tabăra Kaiei, drumul de pe harta soldatului până la locul
 # crăpăturii, Straja Hotarelor și Turnul tăcut) și trecătoarea. Textele și numele noi (Fortul Străjii, Trecătoarea)
 # sunt PROVIZORII, propuse de Claude.
@@ -32,7 +33,6 @@ fundal=Surse/Sector6/sector_zi.png|Surse/Sector6/sector_noapte.png
 
 loc=baum|Baum|harta
 loc=castel|Castelul de pe stâncă|-
-loc=tabara|Tabăra militară|-
 loc=satuc|Sătucul cu cai|-
 loc=copac|Copacul mare|-
 loc=tabara_kaiei|Tabăra Kaiei|-
@@ -45,8 +45,7 @@ loc=turn_tacut|Turnul tăcut|-
 loc=trecatoare|Trecătoarea|-
 
 contur=baum|0.8902,0.7111 0.8799,0.7657 0.8461,0.8151 0.7942,0.8517 0.7320,0.8700 0.6690,0.8673 0.6147,0.8438 0.5774,0.8033 0.5629,0.7518 0.5733,0.6973 0.6070,0.6479 0.6589,0.6113 0.7211,0.5929 0.7842,0.5957 0.8384,0.6191 0.8757,0.6597
-contur=castel|0.5453,0.5231 0.5419,0.5604 0.5323,0.5919 0.5180,0.6130 0.5010,0.6204 0.4841,0.6130 0.4697,0.5919 0.4601,0.5604 0.4568,0.5231 0.4601,0.4859 0.4697,0.4544 0.4841,0.4333 0.5010,0.4259 0.5180,0.4333 0.5323,0.4544 0.5419,0.4859
-contur=tabara|0.5172,0.7148 0.5122,0.7414 0.4981,0.7639 0.4770,0.7790 0.4521,0.7843 0.4272,0.7790 0.4060,0.7639 0.3919,0.7414 0.3870,0.7148 0.3919,0.6882 0.4060,0.6657 0.4272,0.6507 0.4521,0.6454 0.4770,0.6507 0.4981,0.6657 0.5122,0.6882
+contur=castel|0.3812,0.4000 0.3784,0.4312 0.3703,0.4576 0.3581,0.4753 0.3438,0.4815 0.3294,0.4753 0.3172,0.4576 0.3091,0.4312 0.3063,0.4000 0.3091,0.3688 0.3172,0.3424 0.3294,0.3247 0.3438,0.3185 0.3581,0.3247 0.3703,0.3424 0.3784,0.3688
 contur=satuc|0.2109,0.5926 0.2030,0.6298 0.1804,0.6613 0.1466,0.6824 0.1068,0.6898 0.0669,0.6824 0.0331,0.6613 0.0105,0.6298 0.0026,0.5926 0.0105,0.5554 0.0331,0.5238 0.0669,0.5028 0.1068,0.4954 0.1466,0.5028 0.1804,0.5238 0.2030,0.5554
 contur=copac|0.7646,0.4676 0.7618,0.4896 0.7539,0.5082 0.7421,0.5206 0.7281,0.5250 0.7142,0.5206 0.7023,0.5082 0.6944,0.4896 0.6917,0.4676 0.6944,0.4456 0.7023,0.4270 0.7142,0.4146 0.7281,0.4102 0.7421,0.4146 0.7539,0.4270 0.7618,0.4456
 contur=tabara_kaiei|0.6344,0.5417 0.6321,0.5565 0.6255,0.5692 0.6157,0.5776 0.6042,0.5806 0.5926,0.5776 0.5828,0.5692 0.5763,0.5565 0.5740,0.5417 0.5763,0.5268 0.5828,0.5142 0.5926,0.5057 0.6042,0.5028 0.6157,0.5057 0.6255,0.5142 0.6321,0.5268
@@ -63,8 +62,7 @@ sector_zi=7|19
 sector_start=baum
 
 sector_loc=baum|1360|760|baum|Satul vostru, la capătul de răsărit al drumului mare, sub Munții Străjii. Liber de trei zile; poarta zidului ridicat de orci stă deschisă.|1395,955
-sector_loc=castel|962|512|castel_poarta|Un castel mic, pe o stâncă înaltă, deasupra drumului mare, aproape de Baum.|962,665
-sector_loc=tabara|868|768|tabara_poarta|Soldați lângă drumul mare. Aici se vor putea antrena personajele, câteva zile.|868,862
+sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, la vreo două zile de Baum.|640,512
 sector_loc=satuc|205|655|satuc_drum|Stația de cai a regelui: grajduri și pășuni pentru cai și zimbraci. Aici vă așteaptă Kaia. Cam 10 zile pe jos de Baum; aici se termină Sectorul 6.|205,770
 sector_loc=copac|1398|522|copac|Dincolo de gardul putred al Marginii. Pe câmpul de sub el au căzut cei 23, printre ei Edwin.|1398,585|mic
 sector_loc=tabara_kaiei|1162|594|tabara_kaiei|Locul de campare din pădurea de lângă Baum, unde vâna Kaia cu Ember.|1140,640|mic
@@ -81,9 +79,8 @@ sector_nod=gard_putred|1325|632
 sector_nod=rascruce_trecatoare|1505|662
 sector_nod=rascruce_fort|1640|585
 sector_nod=fort_poarta|1622|490
-sector_nod=tabara_poarta|935|700
-sector_nod=sub_castel|900|692
-sector_nod=castel_poarta|938|585
+sector_nod=rascruce_vad|900|692
+sector_nod=castel_poarta|672|470
 sector_nod=pod_piatra|600|705
 sector_nod=satuc_drum|250|700
 sector_nod=vad|725|550
@@ -94,14 +91,14 @@ sector_nod=pod_lemn|470|848
 sector_drum=baum|poarta_baum|1360,760 1300,790 1260,810 1225,826|lanuri|0.3
 sector_drum=baum|gard_putred|1360,760 1350,720 1340,680 1330,650 1325,632|lanuri|0.4
 sector_drum=baum|rascruce_trecatoare|1360,760 1420,740 1470,700 1505,662|lanuri|0.5
-# drumul mare, spre apus: pe lângă tabără și castel, peste podul de piatră, până la sătucul cu cai (10 zile)
-sector_drum=poarta_baum|tabara_poarta|1225,826 1200,828 1160,812 1120,795 1085,775 1060,752 1045,728 1020,708 985,698 935,700|lanuri|7
-sector_drum=tabara_poarta|sub_castel|935,700 900,692|campie|1
-sector_drum=sub_castel|castel_poarta|900,692 890,665 905,640 925,610 938,585|podis|1
-sector_drum=sub_castel|pod_piatra|900,692 850,692 800,695 750,700 700,704 645,705 600,705|campie|10
+# drumul mare, spre apus: peste podul de piatră, până la sătucul cu cai (10 zile)
+sector_drum=poarta_baum|rascruce_vad|1225,826 1200,828 1160,812 1120,795 1085,775 1060,752 1045,728 1020,708 985,698 935,700 900,692|lanuri|8
+sector_drum=rascruce_vad|pod_piatra|900,692 850,692 800,695 750,700 700,704 645,705 600,705|campie|10
 sector_drum=pod_piatra|satuc_drum|600,705 540,704 480,702 420,702 350,701 290,700 250,700|campie|102
 # pe ocolite (convoiul orcilor e înaintea grupului pe drumul mare): prin nord, peste vad, și prin sud, prin lanuri
-sector_drum=sub_castel|vad|900,692 880,640 840,590 790,562 725,550|padure|14
+sector_drum=rascruce_vad|vad|900,692 880,640 840,590 790,562 725,550|padure|14
+# castelul de pe stâncă, în pădurea de deasupra vadului (mutat mai departe de Baum, cerut de autor)
+sector_drum=vad|castel_poarta|725,550 708,522 692,494 672,470|padure|3
 sector_drum=vad|satuc_drum|725,550 660,530 610,515 560,490 510,482 450,488 405,502 355,528 300,556 265,590 255,640 250,700|padure|112
 sector_drum=poarta_baum|ferma|1225,826 1195,848 1140,866 1080,878 1010,888 940,896 870,900 800,890 720,878|lanuri|16
 sector_drum=ferma|pod_lemn|720,878 640,872 560,862 470,848|lanuri|12

@@ -143,6 +143,10 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `aliniaza.py original.png editata.png iesire.png` pune o imagine editată de un model (care i-a schimbat proporțiile sau a mutat-o puțin) exact peste originalul ei. Folosește colțurile asemănătoare (ORB) și ignoră părțile schimbate (RANSAC).
 
+`lipeste_bucata.py mare.png bucata.png x0,y0,x1,y1 iesire.png` lipește înapoi o bucată dintr-o imagine mare, repictată de un model (așa s-a făcut Sectorul 6 pe harta Aldenorului). Bucata e pusă întâi exact peste cea veche (`aliniaza.py`), apoi marginile ei se pierd treptat, ca să nu se vadă lipitura.
+
+`sector6_compune.py` scoate tabăra militară de pe harta Sectorului 6 și mută castelul de pe stâncă, ziua și noaptea, din editarea modelului. Restul hărții rămâne neatins (detaliile în capul fișierului).
+
 `stinge.py intrare.png iesire.png x0,y0,x1,y1 ...` stinge luminile calde (foc, felinar, geam aprins) din zonele date ale unei imagini de noapte (în părți din imagine). Pixelii mai calzi primesc tonul rece al nopții, la aceeași luminozitate, cu marginea zonei moale. Așa a rămas stins Turnul tăcut pe harta Sectorului 6, unde modelul aprinsese un foc.
 
 ## fundal/: straturi de fundal care se repetă (Python)

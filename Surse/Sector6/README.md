@@ -23,6 +23,14 @@ Autorul a cerut o hartă nouă, în același stil, dar fidelă hărții Aldenoru
 
 Harta de dinainte e păstrată în `generate/v1_sector_zi.png` și `v1_sector_noapte.png`.
 
+**Fără tabăra militară, cu castelul mai departe** (cerut de autor, 18 decembrie 2026):
+- tabăra militară din fața Baumului a fost scoasă; în locul ei sunt acum pajiște și lanuri;
+- castelul de pe stâncă e mutat mai departe de Baum, în pădurea de deasupra vadului, peste râu (la două zile de mers).
+
+Modelul a făcut bine locurile golite, dar a pus castelul peste locul crăpăturii. Așa că am luat din editarea lui doar locurile golite și castelul, pe care l-am mutat deasupra vadului (`Tools/img/sector6_compune.py`). Restul hărții a rămas neatins. Noaptea a ieșit la fel, fără o generare nouă: bucățile au fost întunecate ca restul nopții.
+
+Imaginile: `generate/v2_c_fara_tabara.png` (editarea), `v2_d_compus.png` și `v2_d_noapte.png` (ce e în joc). Credite: 2.
+
 `python Tools/img/sat_imagini.py Surse/Sector6/sector.txt Assets/Art/Sector6` face fundalul de zi și de noapte (1920×1080) și strălucirea fiecărui loc.
 
 **Credite:** 4 pe cele două variante, 2 pe editare, 2 pe noapte, plus 0,75 pe cele două iconițe de hartă (`Surse/Interfata/README.md`): **8,75** din cele 20 date de autor (1060,25 → 1051,5).
@@ -42,7 +50,7 @@ Harta de dinainte e păstrată în `generate/v1_sector_zi.png` și `v1_sector_no
 5. **Drumul de pe harta soldatului**, spre nord: pădurea, râul cu podul ars (o singură bârnă), pădurea de lângă pod, dealurile, casa surpată lângă poarta de piatră, piatra înaltă, urcușul printre stânci, apoi locul crăpăturii, o dungă lungă de pământ în iarba albă de brumă. Urmele de gheare de pe piatră nu se văd la scara asta; le spune fișa ei.
 6. **Munții Străjii**, cu turnurile de piatră ale Străjii Hotarelor și fortul. Pe culmea vecină, Turnul tăcut, ars și negru. Dincolo, Stepele Roșii.
 7. **Drumul mare spre apus** și drumurile laterale: unul prin nord, peste vad, și unul prin sud, prin lanuri, peste podul de lemn, pentru ocolirea convoiului orcilor.
-8. **Castelul de pe stâncă**, lângă Baum, și **tabăra militară**, cu palisadă și corturi.
+8. **Castelul de pe stâncă** și **tabăra militară** (apoi, cerut de autor: tabăra scoasă, castelul mutat mai departe, peste vad).
 9. **Sătucul cu cai**, la marginea de apus: grajduri, conacul, țarcuri cu cai și pășuni cu zimbraci.
 10. **Detaliile**: pârâul din pădure, crânguri, stâna cu oi, turnul în ruine de pe deal, ferma cu căpițe, podul de piatră și cel de lemn.
 
@@ -53,8 +61,7 @@ Textele și numele noi sunt PROVIZORII, propuse de Claude. „Fortul Străjii”
 | Loc | Mic | Ore de mers de la Baum | Se poate intra? |
 |---|---|---|---|
 | Baum | | | da, în sat |
-| Castelul de pe stâncă | | 10,5 | încă nu |
-| Tabăra militară | | 9 | încă nu |
+| Castelul de pe stâncă | | 26: două zile, peste vad (mutat de autor mai departe) | încă nu |
 | Sătucul cu cai | | 121: 10 zile (decis de autor) | încă nu |
 | Copacul mare | da | 1 | încă nu |
 | Tabăra Kaiei | da | 2 | încă nu |
@@ -96,7 +103,7 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
   - lanuri, de la Baum până la pod;
   - pădure, de la pod până sub stâncă;
   - podiș, pe urcușul spre castel;
-  - lanuri, până la tabăra militară;
+  - lanuri, spre apus, pe drumul mare;
   - câmpie, spre apus.
 
   Deocamdată sunt scenele de test ale drumurilor (`sector_teren=`).
