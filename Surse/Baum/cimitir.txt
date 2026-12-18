@@ -1,0 +1,12 @@
+# Cimitirul (Actul 1: zona „cimitir”): crucile, pietrele și mormântul tatălui lui Vale, cu flori. Vizita la mormânt
+# e un eveniment al Actului 1: nu e pus.
+fundal=Surse/Baum/cimitir/cimitir_zona.png|Surse/Baum/cimitir/cimitir_zona_noapte.png
+
+# ---- Viața (Claude) ----
+# frunzele copacului din dreapta; licurici printre morminte și ceață joasă și noaptea
+frunze=1750|150|300|250|2.5
+lilieci=1750|150|19|5
+licurici=1000|720|1000|200|3
+nori=0.3|10
+ceata=0.6|5|10.5|500|1080
+ceata=0.4|21|4|600|1080

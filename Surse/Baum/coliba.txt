@@ -1,0 +1,19 @@
+# Coliba ierbăresei (Actul 1: zona „coliba”): coliba cu mușchi pe acoperiș, ierburile puse la uscat, grădina. Morwen e
+# aici 5–23; noaptea doarme și coliba e încuiată (programul personajelor dat de autor; gândul din Actul 1).
+fundal=Surse/Baum/coliba/coliba_zona.png|Surse/Baum/coliba/coliba_zona_noapte.png
+loc=coliba_interior|Coliba ierbăresei|coliba_interior
+contur=coliba_interior|0.4525,0.7467 0.4526,0.4745 0.4472,0.4741 0.4477,0.4457 0.5482,0.4526 0.5493,0.4832 0.5434,0.4844 0.5432,0.7678 0.5380,0.7726 0.5305,0.7686 0.5301,0.7597 0.4737,0.7436 0.4643,0.7506
+blocat=coliba_interior|coliba_interior|Bătrâna Morwen doarme|E întuneric la geam. Bătrâna doarme; mă întorc mâine.
+
+# mănunchiurile de ierburi de sub streașină se leagănă în vânt
+decupaj=ierburi|1190,455 1560,455 1560,610 1190,610
+vant=ierburi|0.004|3|0.9
+
+# ---- Viața (Claude) ----
+fum=725|70|vatra|5|23
+fereastra=680|560|70|80|18|23|0.85
+frunze=100|100|250|200|2
+lilieci=1700|150|18.5|5
+licurici=350|780|500|120|3
+nori=0.25|12
+ceata=0.5|5|10.5|600|1080

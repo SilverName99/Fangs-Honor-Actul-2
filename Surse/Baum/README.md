@@ -240,3 +240,35 @@ Imaginile și personajele sunt de pe site-ul Actului 1 (`act1_zona.py`), în `ca
   - pădurea ziua și noaptea, cu noaptea de la 21; adâncul pădurii o ia pe a ei;
   - tabăra are mereu focul ei, peste pădurea de noapte (decis de autor în Actul 1).
 - **Credite**: 3 pentru moara fără aripi (zi și noapte): 1112,75 → 1109,75.
+
+## Marginea satului (făcută pe 18 decembrie 2026)
+
+A doua hartă, ca în Actul 1: `marginea.txt`, cu harta, piesele și contururile din `data/aranjare/marginea.json`, în `marginea/`. Zonele sunt făcute cu `act1_zona.py`.
+
+- **Drumul**:
+  - din harta satului, conturul „Marginea satului” (jos, în stânga) duce aici;
+  - drumul din dreapta („Satul”) duce înapoi.
+  - În Actul 1, trecerea apărea după eliberarea lui Finn. În Actul 2 e mereu acolo.
+- **Harta**:
+  - casa lui Finn, coliba ierbăresei, cocioaba lui Jarek, cimitirul și gardul vechi (Ieșirea);
+  - locul de antrenament, cu manechinul rămas după „Antrenamentul”. În Actul 1 era ascuns până la misiune;
+  - viața: fum din hornul lui Finn și al colibei, licurici, lilieci, frunze, nori, ceață.
+- **Casa lui Finn**, după vindecarea Martei:
+  - afară, Lina se joacă 10–14;
+  - înăuntru, Marta stă pe scaun lângă vatră 6–23, Finn face focul 6–8 și e acasă de la 13, iar Lina e acasă 6–10 și 18–23;
+  - vatra arde și praful plutește în raza ferestrei;
+  - noaptea casa e încuiată, cu gândul din Actul 1.
+- **Coliba ierbăresei**:
+  - ierburile de sub streașină se leagănă, iar din horn iese fum;
+  - înăuntru, Morwen e printre ierburi 5–23 și Lina o ajută 14–18. Arde vatra, ceaunul aburește și pâlpâie felinarul și lumânările;
+  - noaptea e încuiată.
+- **Cocioaba lui Jarek**:
+  - felinarul de la ușă pâlpâie;
+  - înăuntru e luminată doar de felinar;
+  - Jarek nu apare: vine doar după ce Vale îl așteaptă pe scăunel, ceea ce ține de poveste;
+  - ușa e deschisă, ca după misiunile Actului 1 (ales de Claude).
+- **Cimitirul, Ieșirea, locul de antrenament**:
+  - frunze, licurici, ceață, la cimitir și noaptea;
+  - evenimentele și gândurile din Actul 1 (mormântul tatălui, gardul putred, manechinul) țin de poveste, deci nu sunt puse.
+- **Sunetele**: în Actul 1, Marginea n-are sunete ale ei, deci se aude satul, ca acolo (un loc fără sunet îl ia pe al hărții).
+- **Credite**: niciunul.

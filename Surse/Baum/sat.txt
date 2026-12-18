@@ -31,6 +31,16 @@ view=moara|Moara|harta|Surse/Baum/moara.txt|Assets/Art/Baum/Moara|0
 view=padure|Pădurea|harta|Surse/Baum/padure.txt|Assets/Art/Baum/Padure|0
 view=padure_interior|Adâncul pădurii|padure|Surse/Baum/padure_interior.txt|Assets/Art/Baum/PadureInterior|0
 view=padure_campsite|Locul de campare|padure|Surse/Baum/padure_campsite.txt|Assets/Art/Baum/PadureCampsite|0
+view=marginea|Marginea satului|harta|Surse/Baum/marginea.txt|Assets/Art/Baum/Marginea|0
+view=casa_finn|Casa lui Finn|marginea|Surse/Baum/casa_finn.txt|Assets/Art/Baum/CasaFinn|0
+view=casa_finn_interior|Casa lui Finn|casa_finn|Surse/Baum/casa_finn_interior.txt|Assets/Art/Baum/CasaFinnInterior|1
+view=iesirea|Ieșirea|marginea|Surse/Baum/iesirea.txt|Assets/Art/Baum/Iesirea|0
+view=contrabandist|Contrabandistul|marginea|Surse/Baum/contrabandist.txt|Assets/Art/Baum/Contrabandist|0
+view=contrabandist_interior|Cocioaba|contrabandist|Surse/Baum/contrabandist_interior.txt|Assets/Art/Baum/ContrabandistInterior|1
+view=cimitir|Cimitirul|marginea|Surse/Baum/cimitir.txt|Assets/Art/Baum/Cimitir|0
+view=coliba|Coliba ierbăresei|marginea|Surse/Baum/coliba.txt|Assets/Art/Baum/Coliba|0
+view=coliba_interior|Coliba ierbăresei|coliba|Surse/Baum/coliba_interior.txt|Assets/Art/Baum/ColibaInterior|1
+view=antrenament|Locul de antrenament|marginea|Surse/Baum/antrenament.txt|Assets/Art/Baum/Antrenament|0
 
 # Sunetele, ca în Actul 1 (data/sunete.json; cerut de autor, 18 decembrie 2026). Fișierele sunt cele pe care le
 # folosește jocul Actului 1 acum, luate de pe site-ul lui (assets/sunete/ambianta, efecte, muzica), doar pe PC, în

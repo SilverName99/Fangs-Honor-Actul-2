@@ -1,0 +1,8 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+panza_finn|330.00|545.00|1.0000
+panza_finn_noapte|330.00|545.00|1.0000
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+lina|1515.20|639.68|2.0000
+contur_casa_finn_interior|908.29|464.36|2.0000
+fereastra_1|1206.00|506.00|2.0000

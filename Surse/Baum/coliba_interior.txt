@@ -1,0 +1,16 @@
+# Coliba ierbăresei, înăuntru (Actul 1: coliba/interior): ierburile atârnate, borcanele, vatra cu ceaunul. Morwen e
+# printre ierburi 5–23; Lina o ajută la plante 14–18 (programul personajelor dat de autor).
+fundal=Surse/Baum/coliba/coliba_interior.png
+noapte_din_zi=1
+
+personaj=morwen|Surse/Baum/coliba/ierbareasa_coliba_interior.png|0.7275|1.0031|0.635|5|23
+personaj=lina|Surse/Baum/coliba/sora_finn_coliba_interior.png|0.5032|0.5328|0.1786|14|18
+
+# ---- Viața (Claude) ----
+# focul din vatră și aburul din ceaun; felinarul și lumânările; praful din raza ferestrei
+foc=1690|590|110|5|23
+abur=1640|540|5|23
+lumina=230|130|100|0|24|0.3|0|1
+lumina=1580|300|70|5|23|0.3|0|1
+lumina=210|600|60|5|23|0.3|0|1
+praf=330|420|200|260|-20|7|17|4

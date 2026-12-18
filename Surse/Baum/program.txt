@@ -66,7 +66,6 @@ p=casa_finn_interior|23:00|06:00|Familia lui Finn doarme
 p=coliba_interior|05:00|23:00|Bătrâna Morwen e printre ierburi
 p=coliba_interior|23:00|05:00|Bătrâna Morwen doarme
 p=contrabandist_interior|18:00|03:00|Poate e Jarek
-p=contrabandist_interior|03:00|18:00|Lacătul e pus
 p=padure_campsite|05:00|10:00|Kaia și Ember, dimineața
 p=padure_campsite|10:00|14:00|Kaia și Ember sunt la vânătoare
 p=padure_campsite|14:00|05:00|Kaia și Ember

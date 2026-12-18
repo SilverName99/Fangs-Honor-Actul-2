@@ -163,6 +163,14 @@ Propus de Claude:
     - câmpul de arat, ferma de vaci și ușa morii (fără imagini în Actul 1) nu sunt puse;
     - focul taberei arde seara cât sunt Kaia și Ember treji.
   - 3 credite (moara).
+- **Făcută: Marginea satului** (18 decembrie 2026; autorul n-a văzut-o încă): a doua hartă, legată de harta satului. Detaliile sunt în `Surse/Baum/README.md`.
+  - **Casa lui Finn**: Marta vindecată lângă vatră, Finn și Lina după program.
+  - **Coliba lui Morwen**: cu Lina după-amiaza.
+  - **Cocioaba lui Jarek, cimitirul, Ieșirea și locul de antrenament**, cu manechinul.
+  - **Ales de Claude**:
+    - trecerea spre Margine e mereu deschisă;
+    - ușa lui Jarek e deschisă;
+    - evenimentele și gândurile Actului 1 de aici nu sunt puse.
 
 ## Harta: Aldenor > sector > locuri de interes
 

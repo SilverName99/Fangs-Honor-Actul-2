@@ -1,0 +1,17 @@
+# Casa lui Finn, înăuntru (Actul 1: casa_finn/interior), după vindecarea Martei: vatra, masa, patul. Marta stă pe un
+# scaun lângă vatră, cu un șal (6–23); Finn face focul dimineața (6–8) și e acasă de la 13; Lina e acasă 6–10 și 18–23
+# (programul personajelor dat de autor; locurile din Actul 1). Noaptea e încuiată.
+fundal=Surse/Baum/casa_finn/casa_finn_interior.png
+noapte_din_zi=1
+
+personaj=marta|Surse/Baum/casa_finn/mama_finn_casa_finn_interior.png|0.4555|0.6795|0.4298|6|23
+personaj=finn_dimineata|Surse/Baum/casa_finn/hot_casa_finn_interior.png|0.242|0.7843|0.4298|6|8
+personaj=finn|Surse/Baum/casa_finn/hot_casa_finn_interior.png|0.242|0.7843|0.4298|13|23
+personaj=lina|Surse/Baum/casa_finn/sora_finn_casa_finn_interior.png|0.8377|0.8042|0.3712|6|10
+personaj=lina_seara|Surse/Baum/casa_finn/sora_finn_casa_finn_interior.png|0.8377|0.8042|0.3712|18|23
+
+# ---- Viața (Claude) ----
+# focul din vatră, cât sunt treji; praful din raza ferestrei
+foc=160|575|110|6|23
+lumina=160|520|300|6|23|0.3|0|1
+praf=1580|300|240|300|-25|8|16|4

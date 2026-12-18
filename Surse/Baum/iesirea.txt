@@ -1,0 +1,10 @@
+# Ieșirea (Actul 1: zona „iesirea”): gardul vechi și putred al satului, ușor de sărit, pe unde l-a scos Roderick pe
+# Vale. Gândurile lui Vale de aici țin de poveste: nu sunt puse.
+fundal=Surse/Baum/iesirea/iesirea_zona.png|Surse/Baum/iesirea/iesirea_zona_noapte.png
+
+# ---- Viața (Claude) ----
+frunze=1600|120|500|260|3
+lilieci=300|120|18.5|5
+licurici=900|880|1400|140|3
+nori=0.3|12
+ceata=0.55|5|10.5|500|1080

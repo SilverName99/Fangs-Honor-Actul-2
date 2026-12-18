@@ -31,7 +31,7 @@ loc=moara|Moara|moara
 loc=padure|Pădurea|padure
 loc=poarta|Poarta|poarta
 loc=biserica|Biserica|biserica
-loc=marginea|Marginea satului|-
+loc=marginea|Marginea satului|marginea
 
 piesa=casa|casa|0.237|0.7724|0.29|Surse/Baum/harta/piesa_casa.png|Surse/Baum/harta/piesa_casa_noapte.png
 piesa=biserica|biserica|0.529|0.2448|0.2|Surse/Baum/harta/piesa_biserica.png|Surse/Baum/harta/piesa_biserica_noapte.png

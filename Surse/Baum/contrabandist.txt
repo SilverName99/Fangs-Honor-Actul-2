@@ -1,0 +1,16 @@
+# Cocioaba lui Jarek, contrabandistul (Actul 1: zona „contrabandist”): ușa cu lacăt și felinarul. Jarek vine aici
+# 18–3, doar după ce Vale îl așteaptă pe scăunel (programul personajelor dat de autor): ține de poveste, deci nu apare.
+# Ușa e deschisă, ca după misiunile Actului 1 (ales de Claude).
+fundal=Surse/Baum/contrabandist/contrabandist_zona.png|Surse/Baum/contrabandist/contrabandist_zona_noapte.png
+loc=contrabandist_interior|Cocioaba|contrabandist_interior
+contur=contrabandist_interior|0.6010,0.4733 0.5368,0.4768 0.5365,0.5093 0.5669,0.5075 0.5686,0.5198 0.5652,0.5208 0.5644,0.5611 0.5655,0.5639 0.5912,0.5618 0.5921,0.5200 0.5892,0.5190 0.5887,0.5049 0.6022,0.5045
+
+# ---- Viața (Claude) ----
+# felinarul de la ușă pâlpâie (noaptea e stins, ca în imaginea de noapte)
+lumina=1330|330|130|5|21|0.45|0|0.3
+frunze=150|80|300|160|2
+frunze=1700|300|200|200|1.5
+lilieci=1700|100|18.5|5
+licurici=1000|900|1200|120|2
+nori=0.25|12
+ceata=0.5|5|10.5|600|1080

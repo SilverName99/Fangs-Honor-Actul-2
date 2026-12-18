@@ -1,0 +1,8 @@
+# Înăuntru la Jarek (Actul 1: contrabandist/interior): butoaie, lăzi, saci și scăunelul de sub felinar. E luminată doar
+# de felinar, deci n-o schimbă ora.
+fundal=Surse/Baum/contrabandist/contrabandist_interior.png
+fara_lumina=1
+
+# ---- Viața (Claude) ----
+lumina=640|290|170|0|24|0.4|0|1
+praf=650|560|360|380|0|0|24|3|mereu

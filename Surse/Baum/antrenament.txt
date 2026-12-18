@@ -1,0 +1,11 @@
+# Locul de antrenament (Actul 1: zona „antrenament”), cu manechinul de paie care a rămas după „Antrenamentul” (Actul 1:
+# „antrenament_zona_manechin” și noaptea ei). Gândurile lui Vale la manechin țin de poveste: nu sunt puse.
+fundal=Surse/Baum/antrenament/antrenament_zona_manechin.png|Surse/Baum/antrenament/antrenament_zona_manechin_noapte.png
+
+# ---- Viața (Claude) ----
+frunze=1850|500|150|200|1.5
+pasari=10|110|6|19.5|8
+lilieci=300|100|18.5|5
+licurici=1000|900|1400|120|3
+nori=0.3|12
+ceata=0.55|5|10.5|550|1080

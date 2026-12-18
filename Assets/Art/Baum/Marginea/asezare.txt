@@ -1,0 +1,20 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+casa_finn|-44.70|524.66|0.9876
+casa_finn_contur|-44.70|524.66|0.9876
+casa_finn_noapte|-37.56|526.29|0.9953
+coliba|1249.40|209.45|1.0342
+coliba_contur|1249.40|209.45|1.0342
+coliba_noapte|1252.37|195.06|1.0253
+contrabandist|325.77|226.35|1.3399
+contrabandist_contur|325.77|226.35|1.3399
+contrabandist_noapte|324.91|227.03|1.3376
+cimitir|945.16|179.77|1.3864
+cimitir_contur|945.16|179.77|1.3864
+cimitir_noapte|945.17|180.01|1.3873
+antrenament|767.92|120.37|2.0000
+antrenament_contur|767.92|120.37|2.0000
+antrenament_noapte|767.97|119.16|1.9977
+contur_spre_harta|1334.72|575.06|2.0000
+contur_iesirea|493.76|74.91|2.0000

@@ -1,0 +1,34 @@
+# Marginea satului (Actul 2): a doua hartă, ca în Actul 1 (data/locations.json, „harti”; data/aranjare/marginea.json):
+# casa lui Finn, coliba ierbăresei, cocioaba contrabandistului, cimitirul, locul de antrenament și gardul vechi. Se ajunge
+# din harta satului (conturul „Marginea satului”) și se întoarce pe drum, la dreapta. Formatul: începutul lui harta.txt.
+# Locul de antrenament, ascuns în Actul 1 până la „Antrenamentul”, e aici cu manechinul care a rămas după el.
+fundal=Surse/Baum/marginea/marginea_harta.png|Surse/Baum/marginea/marginea_harta_noapte.png
+
+loc=spre_harta|Satul|harta
+loc=casa_finn|Casa lui Finn|casa_finn
+loc=coliba|Coliba ierbăresei|coliba
+loc=contrabandist|Contrabandistul|contrabandist
+loc=cimitir|Cimitirul|cimitir
+loc=antrenament|Locul de antrenament|antrenament
+loc=iesirea|Ieșirea|iesirea
+
+piesa=casa_finn|casa_finn|0.146|0.873|0.3422|Surse/Baum/marginea/piesa_casa_finn.png|Surse/Baum/marginea/piesa_casa_finn_noapte.png
+piesa=coliba|coliba|0.8134|0.5646|0.3259|Surse/Baum/marginea/piesa_coliba.png|Surse/Baum/marginea/piesa_coliba_noapte.png
+piesa=contrabandist|contrabandist|0.2927|0.486|0.2315|Surse/Baum/marginea/piesa_contrabandist.png|Surse/Baum/marginea/piesa_contrabandist_noapte.png
+piesa=cimitir|cimitir|0.62|0.4543|0.2431|Surse/Baum/marginea/piesa_cimitir.png|Surse/Baum/marginea/piesa_cimitir_noapte.png
+piesa=antrenament|antrenament|0.4944|0.3205|0.1646|Surse/Baum/marginea/piesa_antrenament_manechin.png|Surse/Baum/marginea/piesa_antrenament_manechin_noapte.png
+
+contur=spre_harta|0.9998,0.8707 0.9998,0.6877 0.9625,0.6598 0.9214,0.6381 0.8904,0.6216 0.8517,0.6046 0.8222,0.5904 0.7961,0.5799 0.7732,0.5695 0.7398,0.5748 0.7287,0.5835 0.7160,0.5985 0.7240,0.6189 0.7320,0.6250 0.7464,0.6267 0.7630,0.6367 0.7907,0.6475 0.8080,0.6579 0.8396,0.6737 0.8718,0.6980 0.8940,0.7172 0.9122,0.7406 0.9263,0.7729 0.9395,0.8153 0.9506,0.8406 0.9735,0.8740 0.9882,0.8846
+contur=iesirea|0.2780,0.1231 0.2827,0.1144 0.2849,0.1231 0.2878,0.1201 0.2881,0.1317 0.2911,0.1493 0.2945,0.1520 0.2957,0.1498 0.3012,0.1520 0.3060,0.1469 0.3109,0.1475 0.3154,0.1479 0.3184,0.1336 0.3188,0.1462 0.3240,0.1389 0.3277,0.1432 0.3297,0.1397 0.3370,0.1439 0.3421,0.1442 0.3458,0.1391 0.3482,0.1288 0.3511,0.1237 0.3510,0.1134 0.3535,0.1075 0.3570,0.1064 0.3593,0.2111 0.3532,0.2153 0.3495,0.2184 0.3423,0.2188 0.3364,0.2218 0.3318,0.2234 0.3264,0.2248 0.3212,0.2266 0.3150,0.2259 0.3057,0.2286 0.3000,0.2300 0.2905,0.2290 0.2838,0.2271 0.2822,0.2113 0.2800,0.1794 0.2802,0.1673 0.2802,0.1493
+
+# ---- Viața (Claude), în pixeli pe imaginea de 1920×1080 ----
+# fumul din hornul casei lui Finn și al colibei, cât sunt treji
+fum=394|590|vatra|6|23
+fum=1466|318|vatra|5|23
+lilieci=1700|120|18.5|5
+licurici=800|700|700|180|3
+licurici=300|900|500|120|2
+frunze=100|360|200|200|1.5
+frunze=1500|60|200|160|1.5
+nori=0.3|12
+ceata=0.55|5|10.5|400|1080
