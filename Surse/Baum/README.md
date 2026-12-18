@@ -302,3 +302,16 @@ A doua hartă, ca în Actul 1: `marginea.txt`, cu harta, piesele și contururile
 ## Fără lumini la geamuri (18 decembrie 2026, cerut de autor)
 
 Seara nu se mai aprind geamurile caselor, nici pe hartă (casa lui Vale, fierăria, moara, biserica), nici în zone (casa, fierăria, casa lui Finn, coliba, vitraliul bisericii). Rămân doar cele ale tavernei. Felinarele, focurile și lumânările rămân.
+
+## Drumurile autorului pe hartă, în față și în spate, pașii care se încrucișează (18 decembrie 2026)
+
+- **Drumurile pe hartă** le-a desenat autorul în editor (`harta.aranjare.txt`): trei drumuri (de la poartă prin fața pieței și prin spatele casei lui Vale; de jos, prin piață, pe lângă tavernă, înapoi la poartă; de la stânga, prin fața tavernei, până în piață), găini lângă fermă și porumbei pe câmp.
+- **În față sau în spate** (cerut de autor):
+  - o piesă se desena după marginea de jos a imaginii ei, care e curtea, gardul sau pământul din față, mai jos decât casa. Cine trecea pe drum prin fața tavernei sau prin piață ajungea în spatele ei;
+  - acum fiecare piesă are linia temeliei (`temelie=` în `harta.txt`), unde casa atinge pământul;
+  - cine are tălpile sub linie merge prin fața piesei, cine le are deasupra prin spatele ei (`AdancimeHarta`), la fel pentru găinile și porumbeii de pe hartă;
+  - la poartă, linia urcă în deschizătură: cine iese pe poartă se vede prin ea.
+- **Pașii** (cerut de autor: picioarele să se suprapună la mijloc):
+  - la sătenii cu două picioare, ele trec acum unul pe lângă altul. Fiecare picior e luat din jumătatea lui de desen și mutat până își schimbă locul, cel din față peste celălalt;
+  - la cei cu fustă lungă (8 din 16), pasul doar se strânge și se deschide. Două jumătăți de fustă care se încrucișează ar arăta ciudat;
+  - `trecatori.py` vede singur care cum e, după lumina dintre gambe.

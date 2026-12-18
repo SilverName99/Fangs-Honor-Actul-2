@@ -24,8 +24,9 @@ namespace FangsHonor.Sat
         public float inaltime = 34f;
         public float de = 6.5f, pana = 19f;
         public int ordineBaza = 5000;
-        [Tooltip("Pe o hartă: în fața caselor de mai sus și în spatele celor de mai jos, ca piesele (100 + y×10).")]
+        [Tooltip("Pe o hartă: în fața caselor de mai sus și în spatele celor de mai jos, după linia temeliei fiecăreia (AdancimeHarta).")]
         public bool peHarta;
+        AdancimeHarta m_Adancime;
 
         class Gaina
         {
@@ -138,7 +139,13 @@ namespace FangsHonor.Sat
                 float bob = g.merge ? Mathf.Abs(Mathf.Sin(g.faza)) * 1.5f : 0f;
                 var w = Lume(g.poz + new Vector2(0f, -bob));
                 g.t.position = new Vector3(w.x, w.y, 0f);
-                g.s.sortingOrder = peHarta ? 100 + Mathf.RoundToInt(g.poz.y / 1080f * 1000f) * 10 + 4 : ordineBaza + Mathf.RoundToInt(g.poz.y);
+                if (peHarta)
+                {
+                    int o = 100 + Mathf.RoundToInt(g.poz.y / 1080f * 1000f) * 10 + 4;
+                    if (m_Adancime == null) m_Adancime = GetComponentInParent<AdancimeHarta>();
+                    g.s.sortingOrder = m_Adancime != null ? m_Adancime.Ordine(g.poz, inaltime, inaltime, o) : o;
+                }
+                else g.s.sortingOrder = ordineBaza + Mathf.RoundToInt(g.poz.y);
                 var c = lumina;
                 c.a = m_A;
                 g.s.color = c;

@@ -141,6 +141,7 @@ Propus de Claude:
   - **Contururile găinilor și porumbeilor**, desenate în același editor, oricâte.
   - Mai puține frunze.
   - Personajele nu mai respiră.
+  - **Drumurile de pe hartă**, desenate de autor. Cine trece prin spatele unei case trece prin spate, cine trece prin față, prin față, după linia temeliei fiecărei piese. La sătenii cu picioare, pașii se încrucișează (cerut de autor).
   - **Ora exactă**, sub cadranul zi/noapte. Drumul ia timp, ca în Actul 1: 15 minute spre o zonă, 2 spre un loc. În F2 se poate muta ora cu ±1 oră și ±15 minute.
 - **Programul personajelor** (dat de autor, 18 decembrie 2026): cine e unde, după oră, în fișele de sub mouse și la ușile încuiate (`Surse/Baum/program.txt`). Jocul n-are încă zilele săptămânii, deci merge programul zilelor de lucru.
   - **De hotărât** (din program): cine păzește poarta acum, cele două zile ale Kaiei, unde doarme Roderick, ce se schimbă în cele două zile de rămas-bun.

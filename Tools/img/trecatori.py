@@ -7,9 +7,11 @@ ca stil) au câte 8 săteni văzuți din profil, spre dreapta, la jumătatea pas
 1. taie fiecare sătean (cu ce ține în mână: petele apropiate se unesc), cu o margine mică, micșorat la cel mult
    320 px înălțime: Assets/Art/Baum/Efecte/trecator_<n>.png;
 2. găsește mersul lui: tălpile (cele două pete cele mai mari din rândurile de jos), mijlocul dintre ele (unde se
-   despart picioarele), cât trebuie să vină fiecare talpă spre mijloc ca să se apropie pasul, șoldul (puțin sub
-   jumătatea înălțimii) și banda din jurul picioarelor în care se mișcă (ce ține în mâini mai departe, o suliță sau
-   două găleți, rămâne pe loc). Le scrie în Assets/Art/Baum/Efecte/trecatori.txt, citit de Tools/unity/SatBuilder.cs, pentru
+   despart picioarele), cât e jumătatea pasului, șoldul (puțin sub jumătatea înălțimii), banda din jurul picioarelor
+   în care se mișcă (ce ține în mâini mai departe, o suliță sau două găleți, rămâne pe loc) și dacă are două picioare
+   despărțite (lumină între gambe) sau o fustă lungă. Cu picioare, ele trec unul pe lângă altul la fiecare pas (cerut
+   de autor: să se suprapună la mijloc), fiecare ca un strat al lui, cel din față peste celălalt; cu fustă, pasul doar
+   se strânge și se deschide, cum era la început. Le scrie în Assets/Art/Baum/Efecte/trecatori.txt, citit de Tools/unity/SatBuilder.cs, pentru
    shaderul FangsHonor/Mers;
 3. cu --proba <gif>, face un GIF cu toți mergând pe loc, cum îi mișcă shaderul (pentru verificat).
 
@@ -52,20 +54,62 @@ def mers(img):
     n, eti, st, centre = cv2.connectedComponentsWithStats(banda.astype(np.uint8))
     pete = sorted(range(1, n), key=lambda i: -st[i, cv2.CC_STAT_AREA])[:2]
     W = img.width
+    picioare = False
     if len(pete) == 2 and st[pete[1], cv2.CC_STAT_AREA] > st[pete[0], cv2.CC_STAT_AREA] * 0.2:
         xs = sorted(centre[i][0] for i in pete)
         mijloc, departe = (xs[0] + xs[1]) / 2, (xs[1] - xs[0]) / 2
+        # two legs, not a skirt: at the shins there is light between them
+        gambe = a[jos - int(h * 0.22):jos - int(h * 0.12), int(xs[0]):int(xs[1]) + 1]
+        picioare = bool((~gambe.any(axis=0)).any())
     else:
         # fusta ascunde picioarele: marginile tivului
         cols = np.nonzero(banda.any(axis=0))[0]
         mijloc, departe = (cols.min() + cols.max()) / 2, (cols.max() - cols.min()) * 0.3
     sold = (img.height - 1 - jos + h * SOLD) / img.height        # de jos, cu margine
     banda = (departe + h * 0.15) / W                                # până dincolo de vârful și călcâiul tălpii
-    return mijloc / W, departe * INCHIDE / W, sold, banda
+    return mijloc / W, departe / W, sold, banda, picioare
+
+
+def mers_cadru(arr, mij, pas, sold, banda, picioare, p):
+    """Ce face shaderul FangsHonor/Mers după p pași (p întreg: ca în desen)."""
+    hh, ww = arr.shape[:2]
+    ys, xs = np.mgrid[0:hh, 0:ww].astype(np.float32)
+    v = 1 - (ys + 0.5) / hh
+    u = (xs + 0.5) / ww
+    jos = np.clip((sold - v) / sold, 0, 1)
+    jos = jos * jos * (3 - 2 * jos)
+
+    def in_banda(uu):
+        t = np.clip((np.abs(uu - mij) - (banda - 0.08)) / 0.08, 0, 1)
+        return 1 - t * t * (3 - 2 * t)
+
+    def ia(uu):
+        return cv2.remap(arr, (uu * ww - 0.5).astype(np.float32), ys, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+
+    if picioare:
+        d = pas * (1 - np.cos(np.pi * p)) * jos                    # 0 → 2× jumătatea pasului: picioarele își schimbă locul
+        uf, ub = u + d, u - d
+        cf = ia(uf) * ((uf >= mij) * in_banda(uf))[..., None]
+        cb = ia(ub) * ((ub < mij) * in_banda(ub))[..., None]
+        af, ab = cf[..., 3:4] / 255, cb[..., 3:4] / 255
+        c0 = arr * (1 - (jos > 0) * in_banda(u))[..., None]       # ce nu e picior (sulița, gălețile) rămâne
+        a0 = c0[..., 3:4] / 255
+        rgb_p = cf[..., :3] * af + cb[..., :3] * ab * (1 - af)    # piciorul din față peste celălalt
+        a_p = af + ab * (1 - af)
+        rgb = rgb_p + c0[..., :3] * a0 * (1 - a_p)
+        a = a_p + a0 * (1 - a_p)
+        out = np.dstack([rgb / np.maximum(a, 1e-4), a * 255])
+        sus = np.sin(np.pi * p) ** 2
+    else:
+        inchis = 0.5 - 0.5 * np.cos(2 * np.pi * p)
+        cat = inchis * pas * INCHIDE * jos * in_banda(u)
+        out = ia(u + np.where(u >= mij, cat, -cat))
+        sus = inchis
+    return out, sus
 
 
 def proba(oameni, cale):
-    """Toți pe loc, cu mersul shaderului: deschis → închis → deschis la fiecare pas, corpul puțin mai sus la mijloc."""
+    """Toți pe loc, cu mersul shaderului, corpul puțin mai sus când tălpile sunt împreună."""
     H = 150
     mici = []
     for im, m in oameni:
@@ -73,30 +117,18 @@ def proba(oameni, cale):
         mici.append((im.resize((max(1, round(im.width * k)), H), Image.LANCZOS), m))
     W = sum(i.width for i, _ in mici) + 10 * len(mici)
     cadre = []
-    for f in range(16):
-        inchis = 0.5 - 0.5 * np.cos(2 * np.pi * f / 16)
+    for f in range(24):
+        p = f / 12                                                   # doi pași
         c = Image.new('RGB', (W, H + 20), (96, 92, 84))
         x = 5
-        for im, (mij, pas, sold, banda) in mici:
+        for im, (mij, pas, sold, banda, picioare) in mici:
             arr = np.asarray(im).astype(np.float32)
-            hh, ww = arr.shape[:2]
-            ys, xs = np.mgrid[0:hh, 0:ww].astype(np.float32)
-            v = 1 - (ys + 0.5) / hh
-            u = (xs + 0.5) / ww
-            jos = np.clip((sold - v) / sold, 0, 1)
-            jos = jos * jos * (3 - 2 * jos)
-            d = np.abs(u - mij)
-            t = np.clip((d - (banda - 0.08)) / 0.08, 0, 1)
-            cat = inchis * pas * jos * (1 - t * t * (3 - 2 * t))
-            u2 = u + np.where(u >= mij, cat, -cat)
-            mapx = (u2 * ww - 0.5).astype(np.float32)
-            out = cv2.remap(arr, mapx, ys, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-            sus = round(inchis * hh * 0.012)
+            out, sus = mers_cadru(arr, mij, pas, sold, banda, picioare, p)
             o = Image.fromarray(out.clip(0, 255).astype(np.uint8), 'RGBA')
-            c.paste(o, (x, 10 - sus), o)
-            x += ww + 10
+            c.paste(o, (x, 10 - round(sus * im.height * 0.012)), o)
+            x += im.width + 10
         cadre.append(c)
-    cadre[0].save(cale, save_all=True, append_images=cadre[1:], duration=45, loop=0)
+    cadre[0].save(cale, save_all=True, append_images=cadre[1:], duration=50, loop=0)
 
 
 def main():
@@ -119,11 +151,12 @@ def main():
             om.save(os.path.join(OUT, f'trecator_{k}.png'))
             oameni.append((om, mers(om)))
     with open(os.path.join(OUT, 'trecatori.txt'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# Scris de Tools/img/trecatori.py: pentru fiecare sătean, mijlocul dintre picioare, cât vine fiecare talpă spre\n'
-                '# el (în părți din lățime), șoldul (din înălțime, de jos) și banda din jurul picioarelor (din lățime)\n')
-        for i, (om, (mij, pas, sold, banda)) in enumerate(oameni, 1):
-            f.write(f'trecator_{i}|{mij:.4f}|{pas:.4f}|{sold:.4f}|{banda:.4f}\n')
-            print(f'trecator_{i}: {om.width}x{om.height}, mijloc {mij:.3f}, pas {pas:.3f}, șold {sold:.3f}')
+        f.write('# Scris de Tools/img/trecatori.py: pentru fiecare sătean, mijlocul dintre picioare și jumătatea pasului (în\n'
+                '# părți din lățime), șoldul (din înălțime, de jos), banda din jurul picioarelor (din lățime) și 1 pentru două\n'
+                '# picioare care trec unul pe lângă altul, 0 pentru o fustă lungă (pasul doar se strânge și se deschide)\n')
+        for i, (om, (mij, pas, sold, banda, picioare)) in enumerate(oameni, 1):
+            f.write(f'trecator_{i}|{mij:.4f}|{pas:.4f}|{sold:.4f}|{banda:.4f}|{1 if picioare else 0}\n')
+            print(f'trecator_{i}: {om.width}x{om.height}, mijloc {mij:.3f}, pas {pas:.3f}, șold {sold:.3f}, {"picioare" if picioare else "fustă"}')
     if '--proba' in sys.argv:
         proba(oameni, sys.argv[sys.argv.index('--proba') + 1])
 

@@ -29,8 +29,10 @@ namespace FangsHonor.Sat
         public class Om
         {
             public Sprite sprite;
-            [Tooltip("Mersul (Tools/img/trecatori.py): mijlocul dintre picioare, cât vine o talpă spre el, șoldul, banda picioarelor.")]
+            [Tooltip("Mersul (Tools/img/trecatori.py): mijlocul dintre picioare, jumătatea pasului, șoldul, banda picioarelor.")]
             public float mijloc = 0.5f, pas = 0.15f, sold = 0.46f, banda = 0.4f;
+            [Tooltip("Două picioare, care trec unul pe lângă altul la fiecare pas; altfel o fustă lungă, al cărei pas doar se strânge și se deschide.")]
+            public bool picioare = true;
         }
 
         public List<Drum> drumuri = new List<Drum>();
@@ -64,6 +66,7 @@ namespace FangsHonor.Sat
         readonly List<Trecator> m_T = new List<Trecator>();
         readonly Dictionary<Drum, float> m_Urmatorul = new Dictionary<Drum, float>();
         MaterialPropertyBlock m_Bloc;
+        AdancimeHarta m_Adancime;
         static readonly int k_Pas = Shader.PropertyToID("_Pas"), k_Banda = Shader.PropertyToID("_Banda");
 
         static Vector2 Lume(Vector2 px) => new Vector2(px.x / 100f - 9.6f, 5.4f - px.y / 100f);
@@ -158,21 +161,41 @@ namespace FangsHonor.Sat
             float h = Inaltime(px.y);
 
             // the stride closes and opens again at each step, as far as they have walked
+            // at each step, as far as they have walked: two legs pass each other (one step: they change places), a skirt
+            // closes and opens; the body a little higher when the feet are together
             float pasi = t.d / Mathf.Max(1f, h * lungimePas);
-            float inchis = 0.5f - 0.5f * Mathf.Cos(pasi * Mathf.PI * 2f);
+            float cat, sus;
+            if (t.om.picioare)
+            {
+                cat = t.om.pas * (1f - Mathf.Cos(pasi * Mathf.PI));
+                float s = Mathf.Sin(pasi * Mathf.PI);
+                sus = s * s;
+            }
+            else
+            {
+                sus = 0.5f - 0.5f * Mathf.Cos(pasi * Mathf.PI * 2f);
+                cat = sus * t.om.pas * 0.8f;
+            }
             var p = Lume(px);
             t.t.position = new Vector3(p.x, p.y, 0f);
             float sc = h / 100f / Mathf.Max(0.001f, t.s.sprite.bounds.size.y);
             t.t.localScale = new Vector3(sc, sc, 1f);
-            t.corp.localPosition = new Vector3(0f, inchis * h * 0.012f / 100f / sc, 0f);   // a little higher, feet together
+            t.corp.localPosition = new Vector3(0f, sus * h * 0.012f / 100f / sc, 0f);
             t.s.flipX = dir.x < 0f;
 
             t.s.GetPropertyBlock(m_Bloc);
-            m_Bloc.SetVector(k_Pas, new Vector4(inchis, t.om.pas, t.om.sold, t.om.mijloc));   // flipped, the uv stay: no change
+            m_Bloc.SetVector(k_Pas, new Vector4(cat, t.om.picioare ? 1f : 0f, t.om.sold, t.om.mijloc));   // flipped, the uv stay
             m_Bloc.SetFloat(k_Banda, t.om.banda);
             t.s.SetPropertyBlock(m_Bloc);
 
-            int o = peHarta ? 100 + Mathf.RoundToInt(px.y / 1080f * 1000f) * 10 + 5 : ordine;
+            int o = ordine;
+            if (peHarta)
+            {
+                // in front of the houses whose foundation is above their feet, behind the others (AdancimeHarta)
+                o = 100 + Mathf.RoundToInt(px.y / 1080f * 1000f) * 10 + 5;
+                if (m_Adancime == null) m_Adancime = GetComponentInParent<AdancimeHarta>();
+                if (m_Adancime != null) o = m_Adancime.Ordine(px, h * 0.5f, h, o);
+            }
             t.s.sortingOrder = o;
             t.u.sortingOrder = o - 1;
             var c = Color.Lerp(Color.white, new Color(0.42f, 0.45f, 0.62f), TimpSat.Noapte);

@@ -43,6 +43,20 @@ piesa=moara|moara|0.8652|0.9979|0.6146|Surse/Baum/harta/piesa_moara_turn.png|Sur
 piesa=fierar|fierar|0.676|0.426|0.2|Surse/Baum/harta/piesa_fierar.png|Surse/Baum/harta/piesa_fierar_noapte.png
 piesa=culturi|campuri|0.6688|0.9705|0.3259|Surse/Baum/harta/piesa_culturi.png|Surse/Baum/harta/piesa_culturi_noapte.png
 
+# Linia temeliei fiecărei piese (cerut de autor, 18 decembrie 2026: cine trece prin spatele unei case să treacă prin
+# spate, cine trece prin față, prin față): unde atinge clădirea pământul, în pixeli. Cine are tălpile sub ea merge prin
+# fața piesei, cine le are deasupra, prin spatele ei. Fără ea, ar fi marginea de jos a desenului (curtea, gardul,
+# pământul din față, mai jos decât casa). La poartă, linia urcă în deschizătură: cine iese pe poartă se vede prin ea.
+temelie=taverna|285,415 380,420 450,440 620,440 645,430
+temelie=piata|709,505 790,505 830,480 950,480 960,530 1010,530 1030,500 1083,500
+temelie=casa|221,690 380,712 470,705 560,690 689,680
+temelie=fierar|1142,410 1300,425 1455,410
+temelie=biserica|873,245 1159,250
+temelie=poarta|1471,400 1640,420 1700,430 1716,372 1764,372 1778,440 1920,450
+temelie=ferma|986,700 1300,690 1920,690
+temelie=culturi|757,760 1000,745 1650,760 1811,760
+temelie=moara|1410,1010 1920,1010
+
 # taverna e plină de lume și luminată până la închidere (ca în Actul 1)
 varianta=taverna|Surse/Baum/harta/piesa_taverna_noapte_luminata.png|23|2
 

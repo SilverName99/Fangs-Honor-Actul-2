@@ -511,6 +511,9 @@ public static class SatBuilder
 
         // the pieces: lower on the picture = in front; "deasupra" over all
         var variante = All(spec, "varianta").Select(F).ToList();
+        // who walks in front of a piece and who behind it: its foundation line (temelie=<piece>|<x,y ...>)
+        var temelii = All(spec, "temelie").Select(F).ToDictionary(x => x[0], x => x[1]);
+        AdancimeHarta adancime = null;
         foreach (var line in All(spec, "piesa"))
         {
             var f = F(line);
@@ -534,6 +537,18 @@ public static class SatBuilder
             gl.color = new Color(1f, 1f, 1f, 0f);
             gl.enabled = false;
             t.straluciri.Add(gl);
+
+            if (adancime == null) adancime = root.AddComponent<AdancimeHarta>();
+            var b = zp.zi.bounds;
+            var ap = new AdancimeHarta.Piesa
+            {
+                nume = pid,
+                ordine = ordine,
+                cutie = new Vector4((b.min.x + 9.6f) * 100f, (5.4f - b.max.y) * 100f, (b.max.x + 9.6f) * 100f, (5.4f - b.min.y) * 100f),
+            };
+            if (temelii.TryGetValue(pid, out var tl))
+                ap.temelie = tl.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).OrderBy(q => q.x).ToList();
+            adancime.piese.Add(ap);
         }
 
         // the places without a piece: a polygon that glows a little
@@ -652,6 +667,9 @@ public static class SatBuilder
     //   gaini=<x>|<y>|<w>|<h>|<how many>[|<gaina or porumbel>|<height px>]   the birds of a yard or a square
     // From the author's arrangement (<view>.aranjare.txt, the village editor, Tools/img/sat_editor.py):
     //   curte=<gaina or porumbel>|<how many>|<height px>|<x,y ...>   a yard drawn by the author (in place of gaini=)
+    // In a map's spec:
+    //   temelie=<piece>|<x,y x,y ...>   where the building meets the ground: whoever's feet are under it walks in front
+    //                                   of the piece, above it behind (AdancimeHarta); without it, the picture's bottom
     //   drum=<name>|<how many at once>|<x,y x,y ...>               a path the villagers walk, end to end
     //   trecatori_aproape=<x>|<y>|<height px>, trecatori_departe=…   how tall a villager is low and high on the picture
     const string Efecte = "Assets/Art/Baum/Efecte";
@@ -1338,6 +1356,7 @@ public static class SatBuilder
                 {
                     sprite = Efect(q[0], new Vector2(0.5f, 0.02f)),
                     mijloc = P(q[1]), pas = P(q[2]), sold = P(q[3]), banda = P(q[4]),
+                    picioare = q.Length <= 5 || q[5] == "1",
                 });
             }
             tr.umbra = Efect("umbra", new Vector2(0.5f, 0.5f));
