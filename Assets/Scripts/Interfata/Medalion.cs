@@ -196,6 +196,36 @@ namespace FangsHonor.Interfata
             }
         }
 
+        /// <summary>One of the group outside the fight (the group's panel, Grupul): face, health, armour, states.</summary>
+        public void ArataMembru(Grupul.Membru mb)
+        {
+            luptator = null;
+            bool are = mb != null && mb.fisa != null;
+            m_Fata.enabled = are;
+            if (are) m_Fata.sprite = mb.fisa.fata;
+            m_Rama.color = Color.white;
+            var (viata, armura) = are ? mb.Parti() : (0f, 0f);
+            m_Viata.fillAmount = viata;
+            m_Armura.fillAmount = armura;
+            m_Armura.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -viata * 360f);
+            m_Stins.enabled = !are || !mb.Viu;
+            if (m_CuStari)
+            {
+                int i = 0;
+                if (are && mb.Viu)
+                    foreach (var e in mb.stari)
+                    {
+                        if (i >= m_Stari.Length) break;
+                        var sp = Iconita(e);
+                        if (sp == null) continue;
+                        m_Stari[i].sprite = sp;
+                        m_Stari[i].enabled = true;
+                        i++;
+                    }
+                for (; i < m_Stari.Length; i++) m_Stari[i].enabled = false;
+            }
+        }
+
         Sprite Iconita(Efect e) => e switch
         {
             Efect.Sangerare => m_Tema.stareSangerare,

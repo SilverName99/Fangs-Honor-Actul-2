@@ -182,7 +182,13 @@ Propus de Claude:
 
 Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm (panoul grupului, rațiile, cadranul cu data, harta sectorului, mini-harta, tabăra): `interfata_actul2.md`. Sesiunea are mână liberă la design, cel mult 50 de credite.
 - **Interfața Actului 2, început** (18 decembrie 2026). Detaliile sunt în `Surse/Interfata/README.md`.
-  - **Trei schițe de așezare** sunt trimise autorului: A, totul sus; B, bara de jos ca în luptă; C, colțuri. **De hotărât** (autorul): care.
+  - **Așezarea: schița A** (aleasă de autor, cu cadranul, vremea și ora mutate între titlu și cele 4 butoane). Satul e făcut așa:
+    - grupul, cu viața și armura fiecăruia, și proviziile (rațiile, monedele) sus în stânga;
+    - numele locului sus la mijloc;
+    - vremea și cadranul cu ora și data, apoi butoanele;
+    - convoiul sub butoane;
+    - „Înapoi” jos în dreapta.
+  - **Provizoriu** (de hotărât): cine e în grup și ce duce (deocamdată cei 6 din lupte, 18 rații, 42 de monede) și zilele convoiului (60 în ziua 1).
   - **Piesele comune, făcute**:
     - 19 iconițe noi, în stilul luptei;
     - cartușul cu ora și data și banda numelui (în locul plăcii cu nituri, care nu i-a plăcut autorului);

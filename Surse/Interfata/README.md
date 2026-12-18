@@ -224,3 +224,17 @@ Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Personaje/`: `Weather
   - Esc încă duce înapoi, până există meniul.
   - Cadranul cu ora stă deocamdată sus în stânga, ca în schițele B și C.
 - **Credite**: 8,5 (iconițele, 3 foi: 4; plăcile, 3 variante: 4,5), 1106,75 → 1098,25.
+
+## Satul, în așezarea A (18 decembrie 2026, aleasă de autor)
+
+Autorul a ales schița A, cu cadranul, vremea și ora mutate între titlu și cele 4 butoane.
+
+- **Sus în stânga, panoul grupului** (`BaraGrupului`):
+  - fețele celor 6, fiecare în medalionul din luptă, cu inelul roșu de viață, armura gri și stările dedesubt;
+  - la mouse, numele, viața și armura; un clic îl va deschide în carte (deocamdată „Cartea vine curând”).
+- **Sub fețe, proviziile**: rațiile, cu câte sunt și pentru câte zile ajung (o rație pe personaj pe zi; când ajung pentru 2 zile sau mai puțin, numărul pulsează roșu), și monedele.
+- **Sus la mijloc**: numele locului, pe bandă.
+- **Între nume și butoane** (`SemneleZilei`): vremea, cu ce face la mouse ca în luptă, și cadranul zi/noapte cu ora și data.
+- **Sus în dreapta**: cele 4 butoane, iar sub ele zilele până la convoi (iconița cu steagul orcilor).
+- **Jos în dreapta**: „Înapoi”.
+- **Starea grupului** (`Grupul`) e PROVIZORIE: cei 6 aliați din lista luptelor (Vale, Roderick, Elian, Bram, Kaia și Ember, Finn), odihniți, cu 18 rații și 42 de monede, iar convoiul la vreo 60 de zile în ziua 1 (de hotărât cine vine când și ce duce).

@@ -7,10 +7,11 @@ using UnityEngine.UI;
 namespace FangsHonor.Sat
 {
     /// <summary>
-    /// The village's interface, in the fight's style (the same theme), as in Act 1 (interfata_actul2.md): the place's
-    /// name at the top middle on its band, the square buttons at the top right (items, book, menu, full screen), "Înapoi"
-    /// at the bottom right, the day/night dial with the hour and the date, the card under the mouse (the place's name and
-    /// who is there now). Built in code at start, like the fight's.
+    /// The village's interface, in the fight's style (the same theme), as in Act 1 and in layout A chosen by the author
+    /// (interfata_actul2.md): the group's faces and the provisions at the top left, the place's name at the top middle on
+    /// its band, the day/night dial with the hour and the date and the weather between it and the square buttons at the
+    /// top right (items, book, menu, full screen), the convoy's days under them, "Înapoi" at the bottom right, the card
+    /// under the mouse (the place's name and who is there now). Built in code at start, like the fight's.
     /// </summary>
     public class InterfataSat : MonoBehaviour
     {
@@ -57,15 +58,14 @@ namespace FangsHonor.Sat
 
             if (tema == null) return;
 
-            // The pieces common to the three layouts sent to the author (interfata_actul2.md, 18 December 2026); where
-            // the group, the provisions and the signs go waits for his choice.
-            // the day/night dial with the exact hour and the date: at the top left for now
+            // Layout A (chosen by the author, 18 December 2026, interfata_actul2.md), with the dial, the weather and the
+            // hour moved between the place's name and the four buttons (asked by him):
+            // the group at the top left, its faces with health and armour, the rations and the coins under them
+            BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); },
+                                 mb => Mesaj(mb.fisa != null ? mb.fisa.nume : "", "Cartea vine curând."));
+            // the dial with the hour and the date and the weather, left of the buttons; the convoy's days under the buttons
             if (tema.ceasRama != null)
-            {
-                var ceas = CeasZiNoapte.Creeaza(m_Canvas, tema, 230f, false, false, true);
-                var rt = (RectTransform)ceas.transform;
-                Ui.Pune(rt, new Vector2(0f, 1f), new Vector2(0f, 1f), rt.sizeDelta, new Vector2(22f, -12f));
-            }
+                SemneleZilei.Creeaza(m_Canvas, tema, 356f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); });
 
             // the place's name, at the top middle, on the long navy band with the gold diamond over it (as in Act 1)
             var pl = Ui.Imagine("Locul", m_Canvas, tema.banda != null ? tema.banda : tema.placa);
