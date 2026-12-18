@@ -672,7 +672,36 @@ public static class SatBuilder
                     de = f[0],
                     spre = f[1],
                     puncte = f[2].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).ToList(),
+                    teren = f.Length > 3 ? f[3] : "",
                 });
+            }
+            foreach (var line in All(spec, "sector_teren"))
+            {
+                var f = F(line);
+                hs.deAproape.Add(new HartaSectorului.DrumDeAproape { teren = f[0], scena = f[1] });
+            }
+            foreach (var line in All(spec, "sector_lupta"))
+            {
+                var f = F(line);
+                hs.lupte.Add(new HartaSectorului.DrumDeAproape { teren = f[0], scena = f[1] });
+            }
+            // what happens on the road (Surse/Drum/evenimente.txt)
+            if (spec.TryGetValue("evenimente", out var ev))
+            {
+                var e = Read(ev[0]);
+                if (e.TryGetValue("sansa", out var sa)) hs.sansa = P(sa[0]);
+                foreach (var line in All(e, "eveniment"))
+                {
+                    var f = F(line);
+                    hs.evenimente.Add(new Calatoria.Eveniment { id = f[0], unde = f[1], titlu = f[2], text = f[3] });
+                }
+                foreach (var line in All(e, "optiune"))
+                {
+                    var f = F(line);
+                    var evm = hs.evenimente.Find(x => x.id == f[0]) ?? throw new Exception("option for no event " + f[0]);
+                    evm.optiuni.Add(new Calatoria.Optiune { text = f[1], cine = f[2], cere = f[3], efecte = f[4], urmare = f.Length > 5 ? f[5] : "" });
+                }
+                log.Append($"{hs.evenimente.Count} road events; ");
             }
             log.Append($"sector: {hs.locuri.Count} places, {hs.drumuri.Count} ways; ");
         }

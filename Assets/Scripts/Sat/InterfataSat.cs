@@ -175,6 +175,16 @@ namespace FangsHonor.Sat
             m_Inapoi.gameObject.SetActive(!string.IsNullOrEmpty(v.parinte));
         }
 
+        /// <summary>A name at the top without a view (the road seen up close), and whether "Înapoi" shows.</summary>
+        public void Titlu(string nume, bool cuInapoi)
+        {
+            if (m_Nume == null) return;
+            m_Nume.text = nume;
+            float w = Mathf.Max(260f, m_Nume.GetPreferredValues(nume, 1000f, 60f).x + 150f);
+            m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
+            m_Inapoi.gameObject.SetActive(cuInapoi);
+        }
+
         /// <summary>The card for what's under the mouse (null = none): its name and what is there now.</summary>
         public void Fisa(TintaSat t)
         {

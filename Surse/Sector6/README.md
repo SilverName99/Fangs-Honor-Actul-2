@@ -57,3 +57,33 @@ Numai Baum și castelul de pe stâncă vin de la autor; numele, locurile și tex
   - cât merg, vorbesc între ei: fața celui care vorbește și replica lui, jos în stânga, fără să oprească mersul (decis de autor). Replicile sunt PROVIZORII, câte două-trei pentru fiecare.
   - Panoul taberei vine la partea „tabăra de noapte”.
 - **Locul grupului** se ține cât ține jocul pornit; fără salvări încă.
+
+## Drumul văzut de aproape și evenimentele (18 decembrie 2026)
+
+- **Grupul** e cel care pleacă din Baum: Vale, Elian și Finn (decis de autor). Până acum erau, provizoriu, cei 6 din lupte. O rație pe zi pentru fiecare: 18 rații ajung 6 zile.
+- **Un clic pe indicator, cât merge grupul**, deschide drumul văzut de aproape (decis de autor): cei trei merg din profil pe drumul locului prin care trec. Fiecare bucată de drum de pe hartă are un loc (`sector_drum=…|<loc>`):
+  - lanuri, de la Baum până la pod;
+  - pădure, de la pod până sub stâncă;
+  - podiș, pe urcușul spre castel;
+  - lanuri, până la tabăra militară;
+  - câmpie, spre apus.
+
+  Deocamdată sunt scenele de test ale drumurilor (`sector_teren=`).
+  - **Interfața** e cea din sat, așezarea A. Sus scrie „Spre <loc>”, iar „Înapoi” (sau Esc) duce pe hartă, unde mersul continuă.
+  - **Harta mică**, sub plăcuța convoiului, arată bucata de hartă din jurul grupului, cu drumul punctat, corturile, ținta și fața lui Vale care merge (decis de autor). Un clic pe ea duce tot pe hartă.
+  - **Timpul curge mai încet** decât pe hartă: o oră de mers ține 4 secunde.
+    - La apus, grupul se oprește, mănâncă câte o rație, noaptea trece și în zori merge mai departe.
+    - Când se schimbă locul (din pădure în lanuri), se schimbă și drumul, cu o trecere prin negru.
+    - Când ajung, se întorc pe hartă.
+  - **Ora, ziua și vremea** trec dintr-o scenă în alta (`MomentulZilei.OraCeruta`), la fel și mersul (`Assets/Scripts/Sat/Calatoria.cs`).
+- **Evenimentele de pe drum** (decis de autor: grupul e anunțat și alege, de exemplu să fugă sau să lupte; dacă luptă, începe lupta). Sunt PROVIZORII, propuse de Claude, în `Surse/Drum/evenimente.txt`, ușor de schimbat:
+  - o haită de lupi (în pădure și pe podiș);
+  - un mistreț în drum (în pădure și în lanuri);
+  - un călător cu pâine și vești;
+  - o căruță răsturnată (în lanuri și pe câmpie).
+
+  Cum apar:
+  - Vin cam o dată la două zile de mers, cel mult una pe zi, pe hartă sau pe drumul de aproape. Mersul așteaptă.
+  - Unele opțiuni apar doar cu cineva în grup (Finn, Elian). Altele cer rații sau monede: fără ele, se văd stinse, cu motivul.
+  - Ce urmează arată și ce s-a câștigat sau pierdut: rații, monede, viață, timp. Timpul pierdut mută și opririle de noapte.
+  - **„Luptați”** pornește lupta în scena de luptă a locului (`sector_lupta=`): cei trei, cu rănile lor, contra lupilor sau a mistrețului. După luptă, „Mai departe” îi duce înapoi unde erau, iar rănile rămân. Învinși, scapă cu greu și pierd trei ore.

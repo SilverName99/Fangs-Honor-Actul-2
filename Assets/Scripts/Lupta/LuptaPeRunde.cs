@@ -627,9 +627,24 @@ namespace FangsHonor.Lupta
             if (aliati && inamici) return;
             m_Gata = true;
             ui.CelLaRand(null, false);
+            // a fight on the road: on with the walk afterwards
+            if (LaSfarsit != null)
+            {
+                var sfarsit = LaSfarsit;
+                var ai = asezare.aliatiPusi;
+                if (aliati) ui.Mesaj("Victorie", $"Inamicii au fost învinși în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Mai departe", () => sfarsit(true, ai));
+                else ui.Mesaj("Înfrângere", "Grupul a căzut, dar scapă cu viață, cu greu.", "Mai departe", () => sfarsit(false, ai));
+                return;
+            }
             if (aliati) ui.Mesaj("Victorie", $"Inamicii au fost învinși în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Încă o luptă", Reia);
             else ui.Mesaj("Înfrângere", "Grupul a căzut. Inamicii au rămas stăpâni pe drum.", "Încearcă din nou", Reia);
         }
+
+        /// <summary>A fight on the road (Sat.Calatoria): what follows it, won or lost, with the allies as they are at the end.</summary>
+        public static System.Action<bool, List<InLupta>> LaSfarsit;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaSfarsitul() => LaSfarsit = null;
 
         static void Reia() => SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }

@@ -23,6 +23,12 @@ namespace FangsHonor.Lupta
         /// place, in the order the places fill (1-6 each).</summary>
         public static (List<FisaLuptator> aliati, List<FisaLuptator> inamici)? Cerut;
 
+        /// <summary>How an ally comes into the fight (a fight on the road: with the group's wounds); null = whole.</summary>
+        public static System.Func<FisaLuptator, (int viata, int armura)?> Stare;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaStarea() => Stare = null;
+
         public const int Locuri = 6;
 
         [Tooltip("Aliatul (de exemplu Vale.prefab).")]
@@ -169,6 +175,12 @@ namespace FangsHonor.Lupta
             l.loc = loc;
             l.imagini = imagini;
             l.Pregateste(fisa);
+            var st = esteAliat && Stare != null && fisa != null ? Stare(fisa) : null;
+            if (st.HasValue)
+            {
+                l.viata = Mathf.Clamp(st.Value.viata, 1, l.viataMax);
+                l.armura = Mathf.Clamp(st.Value.armura, 0, l.armuraMax);
+            }
             lista.Add(l);
         }
 

@@ -200,6 +200,12 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - Indicatorul cu fața lui Vale și cardul fiecărui loc: zile și ore de drum, nopți în tabără, rații.
     - Pe drum: drumul punctat cu un cort la fiecare noapte, ora care curge, rațiile mâncate la tabără, replicile grupului.
     - **Provizoriu** (propus de Claude, de hotărât): locurile în afară de Baum și de castelul de pe stâncă (tabăra militară, capela părăsită, drumul spre apus), textele lor, replicile, pornirea la 7 și oprirea la 19, iar pe jos 1,5 ore de mers la 100 px de hartă (Baum–marginea sectorului: două zile).
+  - **Drumul văzut de aproape și evenimentele, făcute** (`Surse/Sector6/README.md`):
+    - un clic pe indicator, cât merge grupul, deschide drumul locului prin care trece, cu harta mică în colț, ora care curge și replicile;
+    - la apus, tabăra (deocamdată doar noaptea și rațiile);
+    - evenimentele vin cu opțiuni, iar „Luptați” pornește lupta și apoi duce înapoi pe drum.
+    - **Grupul** e acum Vale, Elian și Finn (decis de autor: doar ei pleacă din Baum).
+    - **Provizoriu** (propus de Claude): cele patru evenimente (lupii, mistrețul, călătorul, căruța), cât de des vin, ce dau, și înfrângerea, după care grupul scapă cu trei ore pierdute.
   - Credite: 16 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
 ## Harta: Aldenor > sector > locuri de interes
@@ -320,6 +326,7 @@ Decis de autor:
 - Grupul e anunțat și are **mai multe opțiuni**, de exemplu să fugă sau să lupte. Dacă luptă, începe lupta (decis de autor).
 - Propus de Claude: unele opțiuni depind de cine e în grup (de exemplu, Kaia poate alunga lupii fără luptă).
 - Propuse de Claude, ca exemple: un călător, o răscruce, o capelă părăsită, o căruță răsturnată.
+- **Făcut** (18 decembrie 2026, PROVIZORIU): lupii, mistrețul, călătorul și căruța răsturnată, în `Surse/Drum/evenimente.txt`; unele opțiuni doar cu Finn sau cu Elian. Detaliile: `Surse/Sector6/README.md`.
 
 ## Grupul, abilitățile și antrenamentul
 

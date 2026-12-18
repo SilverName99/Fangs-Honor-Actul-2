@@ -252,3 +252,13 @@ Detaliile sunt în `Surse/Sector6/README.md`. Pe scurt:
   - rațiile mâncate urcă cu roșu;
   - replicile apar jos în stânga, cu fața celui care vorbește.
 - **Credite**: 7,5 (1098,25 → 1090,75). Interfața are acum 16 din cele 100 date de autor.
+
+## Drumul văzut de aproape și evenimentele (18 decembrie 2026)
+
+Detaliile sunt în `Surse/Sector6/README.md`. Pe scurt:
+- **Drumul de aproape** are interfața din sat (așezarea A), cu „Spre <loc>” sus și „Înapoi” spre hartă.
+- **Harta mică** e într-o fereastră de ardezie, sub plăcuța convoiului. Arată drumul punctat, corturile, ținta și fața lui Vale.
+- **Replicile** apar jos în stânga, ca pe hartă.
+- **Panoul unui eveniment** e la mijloc, peste lumea întunecată. Are titlul cu rombul auriu, textul și opțiunile pe banda albastră. Opțiunile care nu se pot alege sunt stinse, cu motivul.
+- **După alegere**, panoul arată ce urmează și ce s-a câștigat (verde) sau pierdut (roșu), cu „Mai departe” sau „La luptă”.
+- **În luptă**, la sfârșit, „Mai departe” duce înapoi pe drum, în loc de „Încă o luptă”.

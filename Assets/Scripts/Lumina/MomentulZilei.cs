@@ -69,6 +69,10 @@ namespace FangsHonor.Lumina
         /// <summary>The weather the next scene starts with (set by the test panel); null: the scene's own.</summary>
         public static int? CerutaVreme;
 
+        /// <summary>The day and the hour asked for at the next start, as hours since the first day's midnight (a walk
+        /// going from the sector's map to the road and back keeps its time); used once.</summary>
+        public static float? OraCeruta;
+
         public Light2D luminaGenerala;
 
         [Tooltip("Straturile fundalului, cele care își schimbă culoarea.")]
@@ -177,6 +181,7 @@ namespace FangsHonor.Lumina
         {
             Cerut = null;
             CerutaVreme = null;
+            OraCeruta = null;
         }
 
         Moment m_M;
@@ -270,6 +275,11 @@ namespace FangsHonor.Lumina
             VremeaCurenta = Mathf.Clamp(CerutaVreme ?? vremeLaPornire, 0, Mathf.Max(0, vremi.Count - 1));
             m_V = vremi.Count > 0 ? vremi[VremeaCurenta] : m_Senin;
             AplicaAcum(Curent);
+            if (OraCeruta.HasValue)
+            {
+                PuneOraTotala(OraCeruta.Value);
+                OraCeruta = null;
+            }
         }
 
         /// <summary>

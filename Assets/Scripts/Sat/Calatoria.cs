@@ -1,0 +1,358 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using FangsHonor.Lumina;
+using FangsHonor.Lupta;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Random = UnityEngine.Random;
+
+namespace FangsHonor.Sat
+{
+    /// <summary>
+    /// The group's walk across the sector, kept between the scenes: on the sector's map the marker walks on it; a click
+    /// on the marker opens the road seen up close (jocul_nou.md, decided by the author), and the walk goes on there,
+    /// slower, then on the map again. Here are the way, how many hours of it are walked and which night's stop comes
+    /// next; the hour itself is the scene's (MomentulZilei), handed over at each change of scene.
+    /// </summary>
+    public static class Calatoria
+    {
+        /// <summary>The way being walked (null = none).</summary>
+        public static HartaSectorului.Plan Plan { get; private set; }
+
+        /// <summary>How many hours of the way are walked.</summary>
+        public static float Mers { get; private set; }
+
+        /// <summary>The next night's stop (an index into the plan's stops).</summary>
+        public static int Popas { get; private set; }
+
+        /// <summary>The sector's picture by day and by night (the road's small map shows it).</summary>
+        public static Sprite HartaZi, HartaNoapte;
+
+        /// <summary>The scene of the sector's map (to go back to it).</summary>
+        public static string ScenaHartii;
+
+        /// <summary>The road seen up close for each kind of land (padure → its scene).</summary>
+        public static readonly Dictionary<string, string> Drumuri = new Dictionary<string, string>();
+
+        /// <summary>The fight's scene for each kind of land (padure → Test_LuptaPadure).</summary>
+        public static readonly Dictionary<string, string> Lupte = new Dictionary<string, string>();
+
+        /// <summary>What happens on the road (Surse/Drum/evenimente.txt): PROVISIONAL, proposed by Claude.</summary>
+        public static readonly List<Eveniment> Evenimente = new List<Eveniment>();
+
+        /// <summary>How often something happens, per hour of walking (at most once a day).</summary>
+        public static float Sansa = 0.06f;
+
+        /// <summary>The next event, at once (tests: F2, a check).</summary>
+        public static string Fortat;
+
+        /// <summary>A message to show once back from a fight (null = none).</summary>
+        public static string Rezultat;
+
+        static int s_ZiuaUltimului;
+        static string s_Ultimul, s_Revenire;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Uita()
+        {
+            Plan = null;
+            Mers = 0f;
+            Popas = 0;
+            HartaZi = HartaNoapte = null;
+            ScenaHartii = null;
+            Drumuri.Clear();
+            Lupte.Clear();
+            Evenimente.Clear();
+            Rezultat = null;
+            s_ZiuaUltimului = -1;
+            s_Ultimul = s_Revenire = null;
+        }
+
+        public static bool Activa => Plan != null;
+
+        /// <summary>How much of the way is walked, 0..1.</summary>
+        public static float Parte => Plan == null || Plan.oreMers <= 0f ? 0f : Mathf.Clamp01(Mers / Plan.oreMers);
+
+        /// <summary>Where the group is now, in pixels on the sector's picture.</summary>
+        public static Vector2 Poz => Plan == null ? Vector2.zero : HartaSectorului.PeCale(Plan.puncte, Parte);
+
+        /// <summary>The kind of land the group walks through now (padure, campie, lanuri, podis).</summary>
+        public static string Teren => Plan?.TerenLa(Parte);
+
+        static float Oprire => Popas < Plan.popasuri.Count ? Plan.popasuri[Popas] : Plan.oreMers;
+
+        /// <summary>The group has walked to tonight's stop: the camp.</summary>
+        public static bool LaTabara => Plan != null && Popas < Plan.popasuri.Count && Mers >= Plan.popasuri[Popas] - 0.0001f;
+
+        /// <summary>The group has got there.</summary>
+        public static bool Ajuns => Plan != null && Mers >= Plan.oreMers - 0.0001f;
+
+        public static void Porneste(HartaSectorului.Plan p)
+        {
+            Plan = p;
+            Mers = 0f;
+            Popas = 0;
+        }
+
+        /// <summary>Walks up to <paramref name="ore"/> hours, not past tonight's stop; how many were walked.</summary>
+        public static float Mergi(float ore)
+        {
+            if (Plan == null) return 0f;
+            float d = Mathf.Clamp(ore, 0f, Mathf.Max(0f, Oprire - Mers));
+            Mers += d;
+            return d;
+        }
+
+        /// <summary>Tonight's camp: a ration for each (one a day, decided by the author); how many were eaten.</summary>
+        public static int Tabara()
+        {
+            int cat = Mathf.Min(Grupul.Ratii, Grupul.Membri.Count);
+            Grupul.Ratii -= cat;
+            Popas++;
+            return cat;
+        }
+
+        /// <summary>
+        /// The night's stops of the rest of the way, anew from the hour <paramref name="acum"/> (time lost on the road,
+        /// a fight): the group camps when the evening comes, wherever it is then.
+        /// </summary>
+        public static void Reprogrameaza(float acum)
+        {
+            var p = Plan;
+            if (p == null) return;
+            p.popasuri.RemoveRange(Popas, p.popasuri.Count - Popas);
+            float t = acum, mers = Mers, rest = p.oreMers - Mers;
+            while (rest > 0.0001f)
+            {
+                float panaSeara = Mathf.Floor(t / 24f) * 24f + p.seara - t;
+                if (Mathf.Repeat(t, 24f) < p.plecare) panaSeara = -1f;   // before dawn: still the night
+                if (panaSeara <= 0.0001f)
+                {
+                    p.popasuri.Add(mers);
+                    t = Mathf.Repeat(t, 24f) < p.plecare ? Mathf.Floor(t / 24f) * 24f + p.plecare : Zori(t);
+                    continue;
+                }
+                float d = Mathf.Min(rest, panaSeara);
+                t += d;
+                mers += d;
+                rest -= d;
+                if (rest > 0.0001f)
+                {
+                    p.popasuri.Add(mers);
+                    t = Zori(t);
+                }
+            }
+            p.sosire = t;
+        }
+
+        /// <summary>When they set out again after a night at <paramref name="t"/> (hours since the first day's midnight).</summary>
+        public static float Zori(float t) => Mathf.Floor(t / 24f) * 24f + 24f + (Plan != null ? Plan.plecare : 7f);
+
+        /// <summary>The group is there: the walk ends.</summary>
+        public static void Termina()
+        {
+            if (Plan == null) return;
+            HartaSectorului.LoculGrupului = Plan.spre.id;
+            Plan = null;
+        }
+
+        /// <summary>Goes to another scene, keeping the hour and the weather.</summary>
+        public static void Incarca(string scena)
+        {
+            var mz = TimpSat.Momentul;
+            if (mz != null)
+            {
+                MomentulZilei.OraCeruta = mz.OraTotala;
+                MomentulZilei.CerutaVreme = mz.VremeaCurenta;
+            }
+            SceneManager.LoadScene(scena);
+        }
+
+        /// <summary>The road seen up close for the land the group walks through now (null = none).</summary>
+        public static string ScenaDrumului => Teren != null && Drumuri.TryGetValue(Teren, out var s) ? s : null;
+
+        /// <summary>Back to the sector's map (the walk goes on there).</summary>
+        public static void InapoiPeHarta()
+        {
+            if (string.IsNullOrEmpty(ScenaHartii)) return;
+            SatNavigare.Cerut = "sector";
+            Incarca(ScenaHartii);
+        }
+
+        // ---------------------------------------------------------------- what happens on the road
+
+        [Serializable]
+        public class Optiune
+        {
+            public string text, cine, cere, efecte, urmare;
+        }
+
+        [Serializable]
+        public class Eveniment
+        {
+            public string id, unde, titlu, text;
+            public List<Optiune> optiuni = new List<Optiune>();
+        }
+
+        /// <summary>After walking <paramref name="ore"/> hours on day <paramref name="ziua"/>: something happens now (null = no).
+        /// At most once a day, not in the first hour and a half of the way nor in its last hour.</summary>
+        public static Eveniment Poate(float ore, int ziua)
+        {
+            if (Fortat != null && Plan != null)
+            {
+                var f = Evenimente.Find(e => e.id == Fortat);
+                Fortat = null;
+                if (f != null) return f;
+            }
+            if (Plan == null || ore <= 0f || ziua == s_ZiuaUltimului || Mers < 1.5f || Plan.oreMers - Mers < 1f) return null;
+            if (Random.value > Sansa * ore) return null;
+            var t = Teren;
+            var posibile = Evenimente.Where(e => e.unde == "*" || e.unde.Split(',').Select(x => x.Trim()).Contains(t)).ToList();
+            if (posibile.Count > 1) posibile.RemoveAll(e => e.id == s_Ultimul);
+            if (posibile.Count == 0) return null;
+            s_ZiuaUltimului = ziua;
+            var ales = posibile[Random.Range(0, posibile.Count)];
+            s_Ultimul = ales.id;
+            return ales;
+        }
+
+        static Dictionary<string, string> Chei(string text)
+        {
+            var d = new Dictionary<string, string>();
+            if (string.IsNullOrEmpty(text)) return d;
+            foreach (var bucata in text.Split(';'))
+            {
+                int eq = bucata.IndexOf('=');
+                if (eq > 0) d[bucata.Substring(0, eq).Trim()] = bucata.Substring(eq + 1).Trim();
+            }
+            return d;
+        }
+
+        static float Numar(string s) => float.Parse(s.Replace("+", ""), CultureInfo.InvariantCulture);
+
+        static bool EInGrup(string cine) => Grupul.Membri.Any(m => m.fisa != null && m.fisa.nume == cine);
+
+        /// <summary>The option shows: whoever it needs is in the group.</summary>
+        public static bool Vizibila(Optiune o) => string.IsNullOrEmpty(o.cine) || EInGrup(o.cine);
+
+        /// <summary>Why the option can't be chosen now (null = it can).</summary>
+        public static string DeCeNu(Optiune o)
+        {
+            foreach (var kv in Chei(o.cere))
+            {
+                int n = Mathf.RoundToInt(Numar(kv.Value));
+                if (kv.Key == "ratii" && Grupul.Ratii < n) return "nu aveți destule rații";
+                if (kv.Key == "monede" && Grupul.Monede < n) return "nu aveți destule monede";
+            }
+            return null;
+        }
+
+        /// <summary>Does what the option says: the rations, the coins, the wounds; the hours lost and the fight are left to
+        /// the caller. Gives each change as a line, good or bad.</summary>
+        public static List<(string text, bool bine)> Aplica(Optiune o, out float ore, out string lupta)
+        {
+            var linii = new List<(string, bool)>();
+            ore = 0f;
+            lupta = null;
+            foreach (var kv in Chei(o.efecte))
+            {
+                switch (kv.Key)
+                {
+                    case "ratii":
+                    {
+                        int n = Mathf.RoundToInt(Numar(kv.Value));
+                        int inainte = Grupul.Ratii;
+                        Grupul.Ratii = Mathf.Max(0, Grupul.Ratii + n);
+                        int d = Grupul.Ratii - inainte;
+                        if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{HartaSectorului.Cate(Mathf.Abs(d), "rație", "rații")}", d > 0));
+                        break;
+                    }
+                    case "monede":
+                    {
+                        int n = Mathf.RoundToInt(Numar(kv.Value));
+                        int inainte = Grupul.Monede;
+                        Grupul.Monede = Mathf.Max(0, Grupul.Monede + n);
+                        int d = Grupul.Monede - inainte;
+                        if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{HartaSectorului.Cate(Mathf.Abs(d), "monedă", "monede")}", d > 0));
+                        break;
+                    }
+                    case "viata":
+                    {
+                        int n = Mathf.RoundToInt(Numar(kv.Value));
+                        foreach (var m in Grupul.Membri)
+                            if (m.Viu) m.viata = Mathf.Clamp(m.viata + n, 1, m.ViataMax);
+                        linii.Add(($"{(n > 0 ? "+" : "−")}{Mathf.Abs(n)} viață fiecăruia", n > 0));
+                        break;
+                    }
+                    case "ore":
+                        ore = Numar(kv.Value);
+                        int min = Mathf.RoundToInt(ore * 60f);
+                        linii.Add((min >= 60 && min % 60 == 0 ? $"−{HartaSectorului.Cate(min / 60, "oră", "ore")} de drum" : $"−{min} de minute", false));
+                        break;
+                    case "lupta":
+                        lupta = kv.Value;
+                        break;
+                }
+            }
+            return linii;
+        }
+
+        /// <summary>
+        /// A fight on the road: the group (as it is, with its wounds) against the enemies named ("Lup cenușiu*3"), in the
+        /// fight's scene of the land it walks through; afterwards back to <paramref name="revenire"/>, the walk going on.
+        /// </summary>
+        public static bool Lupta(string cine, string revenire)
+        {
+            var lista = ListaLuptatori.Incarca();
+            if (lista == null) return false;
+            var inamici = new List<FisaLuptator>();
+            foreach (var bucata in cine.Split(','))
+            {
+                var f = bucata.Split('*');
+                var fisa = lista.inamici.Find(x => x != null && x.nume == f[0].Trim());
+                if (fisa == null) continue;
+                int n = f.Length > 1 ? int.Parse(f[1].Trim(), CultureInfo.InvariantCulture) : 1;
+                for (int i = 0; i < n; i++) inamici.Add(fisa);
+            }
+            var aliati = Grupul.Membri.Where(m => m.Viu && m.fisa != null).Select(m => m.fisa).ToList();
+            if (inamici.Count == 0 || aliati.Count == 0) return false;
+            string scena = Teren != null && Lupte.TryGetValue(Teren, out var s) ? s : Lupte.Values.FirstOrDefault();
+            if (scena == null) return false;
+            AsezareLupta.Cerut = (aliati, inamici);
+            AsezareLupta.Stare = f =>
+            {
+                var m = Grupul.Membri.FirstOrDefault(x => x.fisa == f);
+                return m != null ? (m.viata, m.armura) : ((int, int)?)null;
+            };
+            LuptaPeRunde.LaSfarsit = DupaLupta;
+            s_Revenire = revenire;
+            Incarca(scena);
+            return true;
+        }
+
+        // back from the fight: the wounds stay; beaten, the group gets away with little life and three hours lost
+        static void DupaLupta(bool victorie, List<InLupta> aliati)
+        {
+            LuptaPeRunde.LaSfarsit = null;
+            AsezareLupta.Cerut = null;
+            AsezareLupta.Stare = null;
+            foreach (var l in aliati)
+            {
+                var m = Grupul.Membri.FirstOrDefault(x => x.fisa == l.fisa);
+                if (m == null) continue;
+                m.viata = Mathf.Max(1, l.viata);
+                m.armura = Mathf.Max(0, l.armura);
+            }
+            Rezultat = victorie ? "Ați învins. Drumul e liber." : "Ați scăpat cu greu, răniți, și ați pierdut trei ore.";
+            if (s_Revenire == ScenaHartii) SatNavigare.Cerut = "sector";
+            Incarca(s_Revenire);
+            if (!victorie && MomentulZilei.OraCeruta.HasValue)
+            {
+                MomentulZilei.OraCeruta += 3f;
+                Reprogrameaza(MomentulZilei.OraCeruta.Value);
+            }
+        }
+    }
+}

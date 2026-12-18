@@ -1,0 +1,342 @@
+using System.Collections;
+using System.Collections.Generic;
+using FangsHonor.Interfata;
+using FangsHonor.Test;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace FangsHonor.Sat
+{
+    /// <summary>
+    /// The road seen up close (jocul_nou.md, decided by the author): a click on the marker while the group walks on the
+    /// sector's map opens the group seen from the side, walking, with the background of the land it goes through. The
+    /// road's scene (Test_PadureDrum, …) gets this on loading, while a walk is under way (Calatoria): the interface of
+    /// layout A (the group, the provisions, the dial, the buttons, the convoy), the way's name at the top and "Înapoi" to
+    /// the map, and in the corner under the buttons the small map, with the time flowing and the marker walking on it
+    /// (decided by the author); the group talks as it goes. The walk goes on here, slower than on the map: at dusk
+    /// the group stops and camps, the night passes, and at dawn it walks again. When the land changes, the road
+    /// changes with it; when the group gets there, back to the map.
+    /// </summary>
+    public class DrumulDeAproape : MonoBehaviour
+    {
+        [Tooltip("Câte secunde ține aici o oră de mers.")]
+        public float secundePeOra = 4f;
+
+        [Tooltip("Câte secunde ține aici o noapte în tabără.")]
+        public float secundeNoapte = 5f;
+
+        TemaInterfata m_Tema;
+        InterfataSat m_Ui;
+        ReplicileGrupului m_Replici;
+        readonly List<TestMers> m_Grup = new List<TestMers>();
+        string m_Teren;
+        Image m_Negru;
+        bool m_Pleaca;
+
+        // the small map
+        RectTransform m_Mica, m_Fereastra, m_Marcaj, m_TintaMica;
+        RawImage m_Zi, m_Noapte;
+        readonly List<Image> m_Puncte = new List<Image>();
+        readonly List<RectTransform> m_Corturi = new List<RectTransform>();
+        const float k_Latime = 400f, k_Inaltime = 225f, k_Vede = 760f;   // the window, and how many of the map's pixels it shows across
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Leaga()
+        {
+            SceneManager.sceneLoaded -= LaIncarcare;
+            SceneManager.sceneLoaded += LaIncarcare;
+        }
+
+        // a road's scene, loaded while the group walks: this takes it over (before its own Start)
+        static void LaIncarcare(Scene s, LoadSceneMode m)
+        {
+            if (!Calatoria.Activa || FindAnyObjectByType<SatNavigare>() != null || FindAnyObjectByType<DrumulDeAproape>() != null) return;
+            var mers = FindObjectsByType<TestMers>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            if (mers.Length == 0) return;
+            var go = new GameObject("Drumul de aproape");
+            go.SetActive(false);
+            var d = go.AddComponent<DrumulDeAproape>();
+            d.m_Grup.AddRange(mers);
+            // the road's own dial at the top middle gives way to the interface of layout A
+            var ceas = FindAnyObjectByType<CeasPeEcran>();
+            if (ceas != null)
+            {
+                d.m_Tema = ceas.tema;
+                ceas.enabled = false;
+            }
+            d.m_Teren = Calatoria.Teren;
+            go.SetActive(true);
+        }
+
+        void Awake()
+        {
+            if (m_Tema == null) return;
+            // the group walks on as long as the way lasts
+            foreach (var t in m_Grup)
+            {
+                t.durataMers = 1e7f;
+                t.pauzaInainte = 0f;
+            }
+            var ui = new GameObject("Interfata drumului");
+            ui.SetActive(false);
+            ui.transform.SetParent(transform, false);
+            m_Ui = ui.AddComponent<InterfataSat>();
+            m_Ui.tema = m_Tema;
+            ui.SetActive(true);
+            var p = Calatoria.Plan;
+            m_Ui.Titlu(p != null ? $"Spre {p.spre.nume}" : "Pe drum", true);
+            m_Ui.inapoi = Inapoi;
+            var forme = new Forme();
+            m_Replici = ReplicileGrupului.Creeaza(m_Ui.Panza, m_Tema, forme, new Vector2(36f, 30f));
+            HartaMica(forme);
+            // the black that fades in and out at the changes of scene
+            m_Negru = Ui.Imagine("Negru", m_Ui.Panza, null, Color.black);
+            Ui.Umple(m_Negru.rectTransform, -10f, -10f);
+            m_Negru.raycastTarget = false;
+            StartCoroutine(Intra());
+            StartCoroutine(Mergi());
+        }
+
+        IEnumerator Intra()
+        {
+            for (float a = 1f; a > 0f; a -= Time.deltaTime / 0.5f)
+            {
+                m_Negru.color = new Color(0f, 0f, 0f, a);
+                yield return null;
+            }
+            m_Negru.color = Color.clear;
+        }
+
+        IEnumerator Pleaca(System.Action apoi)
+        {
+            if (m_Pleaca) yield break;
+            m_Pleaca = true;
+            for (float a = 0f; a < 1f; a += Time.deltaTime / 0.4f)
+            {
+                m_Negru.color = new Color(0f, 0f, 0f, a);
+                yield return null;
+            }
+            m_Negru.color = Color.black;
+            apoi();
+        }
+
+        void Inapoi()
+        {
+            if (m_Pleaca) return;
+            StartCoroutine(Pleaca(Calatoria.InapoiPeHarta));
+        }
+
+        void Opriti(bool opriti)
+        {
+            foreach (var t in m_Grup)
+                if (opriti) t.Opreste();
+                else t.MergiIar();
+        }
+
+        IEnumerator Mergi()
+        {
+            yield return null;   // the scene's time takes the hour handed over first
+            var mz = TimpSat.Momentul;
+            if (mz != null) Calatoria.Reprogrameaza(mz.OraTotala);
+            if (Calatoria.Rezultat != null)
+            {
+                m_Ui.Mesaj("După luptă", Calatoria.Rezultat);
+                Calatoria.Rezultat = null;
+            }
+            Opriti(false);
+            while (Calatoria.Activa && !Calatoria.Ajuns && !m_Pleaca)
+            {
+                if (Calatoria.LaTabara)
+                {
+                    // dusk: they stop and camp, a ration for each; the night passes, and at dawn they walk again
+                    // (the camp's own screen comes later)
+                    Opriti(true);
+                    int cat = Calatoria.Tabara();
+                    m_Ui.Mesaj("Tabăra", cat > 0 ? $"Vă opriți pentru noapte. −{HartaSectorului.Cate(cat, "rație", "rații")}." : "Vă opriți pentru noapte. Nu mai sunt rații!");
+                    yield return new WaitForSeconds(1.2f);
+                    if (mz != null)
+                    {
+                        mz.AvanseazaOra(Calatoria.Zori(mz.OraTotala) - mz.OraTotala, secundeNoapte);
+                        while (mz.OraSeMisca) yield return null;
+                    }
+                    Opriti(false);
+                    continue;
+                }
+                float d = Calatoria.Mergi(Time.deltaTime / Mathf.Max(0.05f, secundePeOra));
+                if (mz != null) mz.PuneOraTotala(mz.OraTotala + d);
+                m_Replici.Merge(Time.deltaTime);
+                // something happens on the road: the group stops and the walk waits for it
+                var ev = mz != null ? Calatoria.Poate(d, mz.Ziua) : null;
+                if (ev != null)
+                {
+                    Opriti(true);
+                    var pan = PanouEveniment.Arata(m_Ui.Panza, m_Tema, ev);
+                    while (!pan.Gata) yield return null;
+                    Destroy(pan.gameObject);
+                    if (pan.Lupta != null)
+                    {
+                        string aici = gameObject.scene.name, lupta = pan.Lupta;
+                        StartCoroutine(Pleaca(() => { if (!Calatoria.Lupta(lupta, aici)) Calatoria.Incarca(aici); }));
+                        yield break;
+                    }
+                    if (pan.Ore > 0f && mz != null)
+                    {
+                        mz.AvanseazaOra(pan.Ore, 1.2f);
+                        while (mz.OraSeMisca) yield return null;
+                        Calatoria.Reprogrameaza(mz.OraTotala);
+                    }
+                    Opriti(false);
+                }
+                // another land: the road changes with it
+                var t = Calatoria.Teren;
+                if (t != m_Teren && Calatoria.ScenaDrumului != null && Calatoria.ScenaDrumului != gameObject.scene.name)
+                {
+                    var scena = Calatoria.ScenaDrumului;
+                    StartCoroutine(Pleaca(() => Calatoria.Incarca(scena)));
+                    yield break;
+                }
+                m_Teren = t;
+                yield return null;
+            }
+            if (Calatoria.Activa && Calatoria.Ajuns && !m_Pleaca)
+            {
+                // there: they stop, and back to the map
+                Opriti(true);
+                var spre = Calatoria.Plan.spre;
+                Calatoria.Termina();
+                m_Ui.Mesaj(spre.nume, "Ați ajuns.");
+                yield return new WaitForSeconds(2f);
+                StartCoroutine(Pleaca(Calatoria.InapoiPeHarta));
+            }
+        }
+
+        void Update()
+        {
+            var k = UnityEngine.InputSystem.Keyboard.current;
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            if ((k != null && k.escapeKey.wasPressedThisFrame) || (mouse != null && mouse.rightButton.wasPressedThisFrame))
+                Inapoi();
+        }
+
+        // ---------------------------------------------------------------- the small map
+
+        void HartaMica(Forme forme)
+        {
+            // under the convoy's plate, at the top right; a click: back to the sector's map
+            var rama = Ui.Imagine("Harta mica", m_Ui.Panza, m_Tema.fereastra);
+            rama.type = Image.Type.Sliced;
+            rama.pixelsPerUnitMultiplier = 1.6f;
+            m_Mica = rama.rectTransform;
+            Ui.Pune(m_Mica, Vector2.one, Vector2.one, new Vector2(k_Latime + 24f, k_Inaltime + 24f), new Vector2(-22f, -232f));
+            var lm = LaMouse.Pe(rama.gameObject);
+            lm.intra += () => { rama.color = new Color(1.15f, 1.12f, 1.05f); m_Ui.Fisa("Harta sectorului", "Un clic: înapoi pe hartă (drumul merge mai departe)."); };
+            lm.iese += () => { rama.color = Color.white; m_Ui.Fisa(null, null); };
+            lm.clic += Inapoi;
+
+            m_Fereastra = Ui.Nou("Fereastra", m_Mica);
+            Ui.Umple(m_Fereastra, 12f, 12f);
+            m_Fereastra.gameObject.AddComponent<RectMask2D>();
+            m_Zi = Ui.Nou("Zi", m_Fereastra).gameObject.AddComponent<RawImage>();
+            Ui.Umple(m_Zi.rectTransform);
+            m_Zi.raycastTarget = false;
+            m_Zi.texture = Calatoria.HartaZi != null ? Calatoria.HartaZi.texture : null;
+            m_Noapte = Ui.Nou("Noapte", m_Fereastra).gameObject.AddComponent<RawImage>();
+            Ui.Umple(m_Noapte.rectTransform);
+            m_Noapte.raycastTarget = false;
+            m_Noapte.texture = Calatoria.HartaNoapte != null ? Calatoria.HartaNoapte.texture : null;
+            m_Noapte.enabled = m_Noapte.texture != null;
+
+            var p = Calatoria.Plan;
+            if (p != null)
+            {
+                const float pas = 17f;
+                float lung = 0f;
+                for (int i = 1; i < p.puncte.Count; i++) lung += Vector2.Distance(p.puncte[i - 1], p.puncte[i]);
+                int cate = Mathf.Max(2, Mathf.FloorToInt(lung / pas));
+                for (int i = 1; i < cate; i++)
+                {
+                    var d = Ui.Imagine("Punct", m_Fereastra, forme.disc, new Color(0.1f, 0.06f, 0.03f, 0.85f));
+                    d.raycastTarget = false;
+                    var mij = Ui.Imagine("Mijloc", d.rectTransform, forme.disc, new Color(1f, 0.9f, 0.62f));
+                    mij.raycastTarget = false;
+                    Ui.Umple(mij.rectTransform, 1.6f, 1.6f);
+                    d.rectTransform.sizeDelta = new Vector2(6f, 6f);
+                    m_Puncte.Add(d);
+                }
+                for (int k = 0; k < p.popasuri.Count + 2; k++)   // a couple more, for stops that move later
+                {
+                    var c = Ui.Imagine("Cort", m_Fereastra, forme.disc, new Color(0.09f, 0.1f, 0.16f, 0.95f));
+                    c.raycastTarget = false;
+                    var ic = Ui.Imagine("Iconita", c.rectTransform, m_Tema.iconCort);
+                    ic.preserveAspect = true;
+                    ic.raycastTarget = false;
+                    Ui.Umple(ic.rectTransform, 3f, 3f);
+                    c.rectTransform.sizeDelta = new Vector2(22f, 22f);
+                    m_Corturi.Add(c.rectTransform);
+                }
+                var tinta = Ui.Imagine("Tinta", m_Fereastra, m_Tema.diamant != null ? m_Tema.diamant : m_Tema.ornament);
+                tinta.preserveAspect = true;
+                tinta.raycastTarget = false;
+                m_TintaMica = tinta.rectTransform;
+                m_TintaMica.sizeDelta = new Vector2(22f, 22f);
+            }
+            // the marker: Vale's face, small
+            var m = Medalion.Creeaza(m_Fereastra, m_Tema, forme, 34f, false, false);
+            m_Marcaj = (RectTransform)m.transform;
+            var vale = FangsHonor.Lupta.Grupul.Membri.Count > 0 ? FangsHonor.Lupta.Grupul.Membri[0] : null;
+            m.ArataMembru(vale);
+            foreach (var g in m.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
+        }
+
+        // the map's pixels inside the window, centred on the group (kept inside the map)
+        Vector2 m_Colt;
+        float Scara => k_Latime / k_Vede;
+
+        Vector2 InFereastra(Vector2 px) => new Vector2((px.x - m_Colt.x) * Scara, -(px.y - m_Colt.y) * Scara);
+
+        void LateUpdate()
+        {
+            if (m_Mica == null || !Calatoria.Activa) return;
+            var poz = Calatoria.Poz;
+            float vede = k_Vede, vedeY = k_Vede * k_Inaltime / k_Latime;
+            m_Colt = new Vector2(Mathf.Clamp(poz.x - vede / 2f, 0f, 1920f - vede), Mathf.Clamp(poz.y - vedeY / 2f, 0f, 1080f - vedeY));
+            var uv = new Rect(m_Colt.x / 1920f, 1f - (m_Colt.y + vedeY) / 1080f, vede / 1920f, vedeY / 1080f);
+            m_Zi.uvRect = uv;
+            m_Noapte.uvRect = uv;
+            m_Noapte.color = new Color(1f, 1f, 1f, TimpSat.Noapte);
+
+            var p = Calatoria.Plan;
+            int trecute = Mathf.FloorToInt(Calatoria.Parte * (m_Puncte.Count + 1));
+            for (int i = 0; i < m_Puncte.Count; i++)
+            {
+                var d = m_Puncte[i];
+                Pune(d.rectTransform, HartaSectorului.PeCale(p.puncte, (float)(i + 1) / (m_Puncte.Count + 1)));
+                float a = i < trecute ? 0.3f : 1f;
+                d.color = new Color(0.1f, 0.06f, 0.03f, 0.85f * a);
+            }
+            for (int i = 0; i < m_Corturi.Count; i++)
+            {
+                bool are = i < p.popasuri.Count;
+                m_Corturi[i].gameObject.SetActive(are);
+                if (are) Pune(m_Corturi[i], HartaSectorului.PeCale(p.puncte, p.popasuri[i] / p.oreMers));
+            }
+            if (m_TintaMica != null)
+            {
+                Pune(m_TintaMica, p.spre.poz);
+                m_TintaMica.anchoredPosition += new Vector2(0f, 16f + 2f * Mathf.Sin(Time.time * 3f));
+                m_TintaMica.SetAsLastSibling();
+            }
+            Pune(m_Marcaj, poz);
+            m_Marcaj.anchoredPosition += new Vector2(0f, 14f);
+            m_Marcaj.SetAsLastSibling();
+        }
+
+        void Pune(RectTransform rt, Vector2 px)
+        {
+            rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = InFereastra(px);
+        }
+    }
+}

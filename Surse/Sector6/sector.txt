@@ -14,7 +14,9 @@
 # sector_start=<locul unde e grupul la început>
 # sector_loc=<id>|<x>|<y>|<nodul drumului unde se ajunge în el>|<ce scrie despre el>|<unde stă numele: x,y>
 #            (x, y) = unde stă indicatorul cu Vale, deasupra locului; fără loc pentru nume, sub indicator
-# sector_drum=<nod>|<nod>|<x,y x,y ...>      un drum între două noduri, cu punctele lui (de la primul la al doilea)
+# sector_drum=<nod>|<nod>|<x,y x,y ...>|<locul prin care trece>   un drum între două noduri, cu punctele lui (de la
+#            primul la al doilea); locul (padure, campie, lanuri, podis) alege drumul văzut de aproape
+# sector_teren=<loc>|<scena>                  scena drumului văzut de aproape pentru fiecare fel de loc
 # sector_nod=<nod>|<x>|<y>                    unde e un nod (capetele drumurilor care nu sunt locuri)
 
 fundal=Surse/Sector6/sector_zi.png|Surse/Sector6/sector_noapte.png
@@ -51,11 +53,26 @@ sector_nod=poarta_tabara|410|488
 sector_nod=marginea|0|455
 sector_nod=capela_drum|706|944
 
-sector_drum=poarta_baum|rascruce_baum|1226,826 1190,836 1152,838
-sector_drum=rascruce_baum|pod|1152,838 1100,807 1071,757 1057,729 1020,712 986,700 950,692 921,689 905,686
-sector_drum=rascruce_baum|capela_drum|1152,838 1125,850 1050,881 975,906 900,931 840,962 800,975 750,960 706,944
-sector_drum=pod|sub_stanca|905,686 870,672 843,661 805,648 770,636
-sector_drum=sub_stanca|stanca|770,636 774,610 782,580 790,548
-sector_drum=sub_stanca|rascruce_tabara|770,636 714,625 660,608 607,593 550,578 500,564 460,553 430,545
-sector_drum=rascruce_tabara|poarta_tabara|430,545 420,520 410,488
-sector_drum=rascruce_tabara|marginea|430,545 370,548 300,546 250,542 214,536 175,522 143,507 120,485 107,464 71,454 35,454 0,455
+sector_drum=poarta_baum|rascruce_baum|1226,826 1190,836 1152,838|lanuri
+sector_drum=rascruce_baum|pod|1152,838 1100,807 1071,757 1057,729 1020,712 986,700 950,692 921,689 905,686|campie
+sector_drum=rascruce_baum|capela_drum|1152,838 1125,850 1050,881 975,906 900,931 840,962 800,975 750,960 706,944|lanuri
+sector_drum=pod|sub_stanca|905,686 870,672 843,661 805,648 770,636|padure
+sector_drum=sub_stanca|stanca|770,636 774,610 782,580 790,548|podis
+sector_drum=sub_stanca|rascruce_tabara|770,636 714,625 660,608 607,593 550,578 500,564 460,553 430,545|lanuri
+sector_drum=rascruce_tabara|poarta_tabara|430,545 420,520 410,488|campie
+sector_drum=rascruce_tabara|marginea|430,545 370,548 300,546 250,542 214,536 175,522 143,507 120,485 107,464 71,454 35,454 0,455|campie
+
+# drumul văzut de aproape (un clic pe indicator, cât merge grupul): deocamdată scenele de test ale drumurilor
+sector_teren=padure|Test_PadureDrum
+sector_teren=campie|Test_CampieDrum
+sector_teren=lanuri|Test_LanuriDrum
+sector_teren=podis|Test_PodisDrum
+
+# lupta de pe drum (evenimentele): scena de luptă a fiecărui fel de loc
+sector_lupta=padure|Test_LuptaPadure
+sector_lupta=campie|Test_LuptaCampie
+sector_lupta=lanuri|Test_LuptaLanuri
+sector_lupta=podis|Test_LuptaPodis
+
+# ce se poate întâmpla pe drum (PROVIZORIU, propus de Claude)
+evenimente=Surse/Drum/evenimente.txt
