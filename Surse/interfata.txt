@@ -39,6 +39,7 @@ border=Assets/Art/Interfata/Panou/Eticheta.png|60,40,60,40
 border=Assets/Art/Interfata/Panou/BaraRama.png|40,20,40,20
 border=Assets/Art/Interfata/Panou/Banda.png|140,0,140,0
 border=Assets/Art/Interfata/Panou/SemnCarte.png|130,0,130,0
+border=Assets/Art/Interfata/Panou/SemnButon.png|130,30,130,30
 border=Assets/Art/Interfata/Panou/Celula.png|40,40,40,40
 border=Assets/Art/Interfata/Panou/RamaAbilitate.png|60,60,60,60
 
@@ -119,6 +120,8 @@ banda=Assets/Art/Interfata/Panou/Banda.png
 # cerute de autor după prima trecere (Tools/img/interfata_v2.py): semnul de carte, chenarul pătrățelelor, fundalul
 # portretelor și rama vieții, cu gaura și canalul ei măsurate (din jumătatea imaginii)
 semnCarte=Assets/Art/Interfata/Panou/SemnCarte.png
+# a doua trecere: semnele de carte, butoane întregi (cerut de autor), închise jos cu același șnur
+semnButon=Assets/Art/Interfata/Panou/SemnButon.png
 celula=Assets/Art/Interfata/Panou/Celula.png
 fundalPortret=Assets/Art/Interfata/Carte/FundalPortret.png
 inelViata=Assets/Art/Interfata/Panou/InelViata.png

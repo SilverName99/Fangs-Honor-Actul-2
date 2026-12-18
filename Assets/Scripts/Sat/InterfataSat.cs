@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Linq;
 using FangsHonor.Interfata;
 using TMPro;
@@ -55,7 +56,9 @@ namespace FangsHonor.Sat
             var sc = go.AddComponent<CanvasScaler>();
             sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             sc.referenceResolution = new Vector2(1920f, 1080f);
-            sc.matchWidthOrHeight = 0.5f;
+            // the whole 1920×1080 always in sight, on any screen (the book's bookmarks were cut at the top in the
+            // Editor's wide Game view): on a wider screen more room at the sides, on a taller one above and below
+            sc.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             go.AddComponent<GraphicRaycaster>();
             m_Canvas = (RectTransform)go.transform;
             if (FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>() == null)
@@ -79,16 +82,17 @@ namespace FangsHonor.Sat
             pl.pixelsPerUnitMultiplier = tema.banda != null ? 1.5f : 1.4f;
             pl.raycastTarget = false;
             m_Placa = pl.rectTransform;
-            Ui.Pune(m_Placa, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(255f, 51f), new Vector2(0f, -30f));   // 15% smaller (asked by the author)
+            Ui.Pune(m_Placa, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(300f, 60f), new Vector2(0f, -30f));
             if (tema.ornament != null)
             {
                 var romb = Ui.Imagine("Romb", m_Placa, tema.ornament);
                 romb.preserveAspect = true;
                 romb.raycastTarget = false;
-                Ui.Pune(romb.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(102f, 31f), new Vector2(0f, 2f));
+                Ui.Pune(romb.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(120f, 36f), new Vector2(0f, 2f));
             }
-            m_Nume = Ui.Text("Nume", m_Placa, "", 25.5f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu);
-            Ui.Umple(m_Nume.rectTransform, 60f, 5f);
+            // the letters 15% smaller, the band as it was (asked by the author: the letters, not the band)
+            m_Nume = Ui.Umbra(Ui.Text("Nume", m_Placa, "", 25.5f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu));
+            Ui.Umple(m_Nume.rectTransform, 70f, 6f);
             m_Nume.textWrappingMode = TextWrappingModes.NoWrap;
 
             // "Înapoi", at the bottom right, on every level (as in Act 1)
@@ -124,6 +128,51 @@ namespace FangsHonor.Sat
             m_FisaText = Ui.Text("Text", m_Fisa, "", 17f, Crem, TextAlignmentOptions.TopLeft, tema.font);
             m_FisaText.richText = true;
             m_FisaText.lineSpacing = -4f;
+
+            // the screen behind an open window, blurred (asked by the author)
+            m_Fundal = Ui.Nou("Fundal estompat", m_Canvas).gameObject.AddComponent<RawImage>();
+            Ui.Umple(m_Fundal.rectTransform, -10f, -10f);
+            m_Fundal.color = new Color(0.62f, 0.6f, 0.62f);
+            m_Fundal.raycastTarget = false;
+            m_Fundal.gameObject.SetActive(false);
+        }
+
+        RawImage m_Fundal;
+        bool m_Prinde;
+
+        // shows a window over the screen blurred; the screen is copied at the end of this frame, before it shows (when
+        // another window was open, its blurred screen stays)
+        void Arata(Transform fereastra, System.Action arata, bool aveaFereastra)
+        {
+            if (m_Fundal == null || (aveaFereastra && m_Fundal.gameObject.activeSelf))
+            {
+                arata();
+                SubFereastra(fereastra);
+                return;
+            }
+            if (m_Prinde) return;
+            StartCoroutine(Prinde(fereastra, arata));
+        }
+
+        IEnumerator Prinde(Transform fereastra, System.Action arata)
+        {
+            m_Prinde = true;
+            yield return new WaitForEndOfFrame();
+            var tex = FundalEstompat.Prinde();
+            m_Prinde = false;
+            m_Fundal.texture = tex;
+            m_Fundal.uvRect = FundalEstompat.Intors ? new Rect(0f, 1f, 1f, -1f) : new Rect(0f, 0f, 1f, 1f);
+            m_Fundal.gameObject.SetActive(tex != null);
+            arata();
+            SubFereastra(fereastra);
+        }
+
+        void SubFereastra(Transform fereastra)
+        {
+            if (m_Fundal == null || !m_Fundal.gameObject.activeSelf) return;
+            m_Fundal.transform.SetAsLastSibling();
+            fereastra.SetAsLastSibling();
+            m_Fisa.SetAsLastSibling();
         }
 
         // a square button at the top right, like the fight's (the dark slate frame, the icon in it), its card under the mouse
@@ -140,7 +189,7 @@ namespace FangsHonor.Sat
                 ic.raycastTarget = false;
                 Ui.Umple(ic.rectTransform, 12f, 12f);
             }
-            var lm = LaMouse.Pe(im.gameObject);
+            var lm = LaMouse.Buton(im.gameObject, 1.07f);
             lm.intra += () => { im.color = new Color(1.25f, 1.2f, 1.05f); if (m_Mesaj <= 0f) Fisa(titlu, text); };
             lm.iese += () => { im.color = Color.white; if (m_Mesaj <= 0f) Fisa(null, null); };
             lm.clic += () => clic?.Invoke();
@@ -164,7 +213,7 @@ namespace FangsHonor.Sat
             var t = Ui.Text("Text", rt, text, 26f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu);
             Ui.Umple(t.rectTransform, icon != null ? 96f : 10f, 4f);
             t.rectTransform.offsetMax = new Vector2(-12f, t.rectTransform.offsetMax.y);
-            var lm = LaMouse.Pe(rt.gameObject);
+            var lm = LaMouse.Buton(rt.gameObject, 1.04f);
             lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
             lm.iese += () => im.color = Color.white;
             lm.clic += () => clic?.Invoke();
@@ -176,7 +225,7 @@ namespace FangsHonor.Sat
         {
             if (m_Nume == null) return;
             m_Nume.text = v.nume;
-            float w = Mathf.Max(220f, m_Nume.GetPreferredValues(v.nume, 1000f, 60f).x + 128f);   // the band's pointed ends
+            float w = Mathf.Max(240f, m_Nume.GetPreferredValues(v.nume, 1000f, 60f).x + 160f);   // the band's pointed ends
             m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
             m_Inapoi.gameObject.SetActive(!string.IsNullOrEmpty(v.parinte));
         }
@@ -186,7 +235,7 @@ namespace FangsHonor.Sat
         {
             if (m_Nume == null) return;
             m_Nume.text = nume;
-            float w = Mathf.Max(220f, m_Nume.GetPreferredValues(nume, 1000f, 60f).x + 128f);
+            float w = Mathf.Max(240f, m_Nume.GetPreferredValues(nume, 1000f, 60f).x + 160f);
             m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
             m_Inapoi.gameObject.SetActive(cuInapoi);
         }
@@ -245,15 +294,20 @@ namespace FangsHonor.Sat
         /// <summary>The book, the inventory or the gear's window is open (the walk waits).</summary>
         public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis;
 
-        /// <summary>Opens one's gear, in its own window (asked by the author).</summary>
+        /// <summary>Opens one's gear, in its own window (asked by the author). Opened from the book or the inventory,
+        /// its "Înapoi" goes back there (asked by the author); otherwise it is "Închide".</summary>
         public void DeschideEchipamentul(FangsHonor.Lupta.Grupul.Membru pe = null)
         {
             if (tema == null) return;
             if (m_Echipament == null) m_Echipament = EchipamentulGrupului.Creeaza(this, m_Canvas, tema);
-            InchideCartea();
-            if (m_Inventar != null && m_Inventar.Activ) m_Inventar.Arata(false);
+            System.Action inapoi = null;
+            if (m_Cartea != null && m_Cartea.Deschis) inapoi = () => DeschideCartea();
+            else if (m_Inventar != null && m_Inventar.Activ) inapoi = () => DeschideInventarul();
+            else if (m_Echipament.Activ) inapoi = m_Echipament.Inapoi;   // opened again over itself: it keeps where it goes back to
+            bool avea = FereastraDeschisa;
+            InchideCelelalte(m_Echipament);
             Fisa(null, null);
-            m_Echipament.Arata(true, pe);
+            Arata(m_Echipament.transform, () => m_Echipament.Arata(true, pe, inapoi), avea);
         }
 
         /// <summary>Opens the inventory (interfata_actul2.md).</summary>
@@ -262,18 +316,27 @@ namespace FangsHonor.Sat
             if (tema == null) return;
             if (obiecte != null) s_Obiecte = obiecte;
             if (m_Inventar == null) m_Inventar = InventarulGrupului.Creeaza(this, m_Canvas, tema, obiecte != null ? obiecte : s_Obiecte);
-            InchideCartea();
+            bool avea = FereastraDeschisa;
+            InchideCelelalte(m_Inventar);
             Fisa(null, null);
-            m_Inventar.Arata(true);
+            Arata(m_Inventar.transform, () => m_Inventar.Arata(true), avea);
         }
 
-        /// <summary>Closes the book or the inventory, if one is open.</summary>
+        // closes the windows other than the one about to open (its blurred screen stays)
+        void InchideCelelalte(Component pastreaza)
+        {
+            if (m_Cartea != null && m_Cartea != pastreaza && m_Cartea.Deschis) m_Cartea.Arata(false);
+            if (m_Inventar != null && m_Inventar != pastreaza && m_Inventar.Activ) m_Inventar.Arata(false);
+            if (m_Echipament != null && m_Echipament != pastreaza && m_Echipament.Activ) m_Echipament.Arata(false);
+        }
+
+        /// <summary>Closes the open window (the gear's goes back where it was opened from), if one is open.</summary>
         public bool InchideFereastra()
         {
             if (InchideCartea()) return true;
             if (m_Echipament != null && m_Echipament.Activ)
             {
-                m_Echipament.Arata(false);
+                m_Echipament.Iesi();
                 return true;
             }
             if (m_Inventar == null || !m_Inventar.Activ) return false;
@@ -287,9 +350,10 @@ namespace FangsHonor.Sat
         {
             if (tema == null || tema.cartea == null) return;
             if (m_Cartea == null) m_Cartea = CarteaJocului.Creeaza(m_Canvas, tema, Fisa, mb => DeschideEchipamentul(mb));
-            if (m_Inventar != null && m_Inventar.Activ) m_Inventar.Arata(false);
+            bool avea = FereastraDeschisa;
+            InchideCelelalte(m_Cartea);
             Fisa(null, null);
-            m_Cartea.Arata(true, fila, pe);
+            Arata(m_Cartea.transform, () => m_Cartea.Arata(true, fila, pe), avea);
         }
 
         /// <summary>Closes the book, if it is open.</summary>
@@ -321,6 +385,7 @@ namespace FangsHonor.Sat
 
         void LateUpdate()
         {
+            if (m_Fundal != null && m_Fundal.gameObject.activeSelf && !m_Prinde && !FereastraDeschisa) m_Fundal.gameObject.SetActive(false);
             if (m_Fisa == null) return;
             if (m_Mesaj > 0f)
             {

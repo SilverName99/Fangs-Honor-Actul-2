@@ -50,6 +50,8 @@ namespace FangsHonor.Sat
         [Tooltip("Pe o hartă: ascunși după casele din fața lor, ca piesele. Altfel, la ordinea de mai jos.")]
         public bool peHarta;
         public int ordine = 15;
+        [Tooltip("Pe hartă, jos, unde imaginea e estompată (cerut de autor: și oamenii de acolo): de la ce y (pixeli pe imaginea de 1920×1080) începe, unde e cel mai tare și cât de tare (pixeli).")]
+        public Vector3 estompare = new Vector3(735f, 940f, 4.5f);
 
         class Trecator
         {
@@ -67,7 +69,7 @@ namespace FangsHonor.Sat
         readonly Dictionary<Drum, float> m_Urmatorul = new Dictionary<Drum, float>();
         MaterialPropertyBlock m_Bloc;
         AdancimeHarta m_Adancime;
-        static readonly int k_Pas = Shader.PropertyToID("_Pas"), k_Banda = Shader.PropertyToID("_Banda");
+        static readonly int k_Pas = Shader.PropertyToID("_Pas"), k_Banda = Shader.PropertyToID("_Banda"), k_Estompare = Shader.PropertyToID("_Estompare");
 
         static Vector2 Lume(Vector2 px) => new Vector2(px.x / 100f - 9.6f, 5.4f - px.y / 100f);
 
@@ -186,6 +188,11 @@ namespace FangsHonor.Sat
             t.s.GetPropertyBlock(m_Bloc);
             m_Bloc.SetVector(k_Pas, new Vector4(cat, t.om.picioare ? 1f : 0f, t.om.sold, t.om.mijloc));   // flipped, the uv stay
             m_Bloc.SetFloat(k_Banda, t.om.banda);
+            // near the bottom of the map the picture is blurred, and so are they (asked by the author)
+            float est = peHarta && estompare.z > 0f ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(estompare.x, estompare.y, px.y)) * estompare.z : 0f;
+            var marime = t.s.sprite.bounds.size;
+            float ev = est / Mathf.Max(1f, h), eu = ev * marime.y / Mathf.Max(0.001f, marime.x);
+            m_Bloc.SetVector(k_Estompare, new Vector4(eu, ev, 0f, 0f));
             t.s.SetPropertyBlock(m_Bloc);
 
             int o = ordine;
@@ -202,7 +209,7 @@ namespace FangsHonor.Sat
             c = Color.Lerp(c, c * new Color(1f, 0.86f, 0.72f), TimpSat.Foc * (1f - TimpSat.Noapte));   // the evening's warmth
             c.a = t.alfa;
             t.s.color = c;
-            t.u.color = new Color(0f, 0f, 0f, 0.3f * t.alfa * (1f - TimpSat.Acoperit * 0.6f));
+            t.u.color = new Color(0f, 0f, 0f, 0.3f * t.alfa * (1f - TimpSat.Acoperit * 0.6f) / (1f + est * 0.15f));
         }
 
         void Nou(Drum drum, float undeLaStart)

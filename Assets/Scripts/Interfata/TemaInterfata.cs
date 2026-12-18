@@ -108,6 +108,8 @@ namespace FangsHonor.Interfata
         public Sprite banda;
         [Tooltip("Semnul de carte din catifea albastră cu chenar auriu (în locul plăcuței cu nituri, care nu i-a plăcut autorului; 9-slice pe lățime).")]
         public Sprite semnCarte;
+        [Tooltip("Semnul de carte întreg, închis și jos (cerut de autor: butoane, nu jumătăți de butoane).")]
+        public Sprite semnButon;
         [Tooltip("Chenarul fin auriu al fiecărui pătrățel din grilele abilităților (cerut de autor; 9-slice).")]
         public Sprite celula;
         [Tooltip("Fundalul din spatele portretelor și al imaginilor abilităților, în carte (catifea albastră cu lumină caldă).")]

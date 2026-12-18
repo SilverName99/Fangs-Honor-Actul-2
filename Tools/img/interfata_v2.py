@@ -2,6 +2,7 @@
 Surse/Interfata/Actul2/v2 (Seedream 5.5) și din A-pose-urile personajelor (Surse/Echipament):
 
 - semnul de carte (în locul plăcuței cu patru nituri, care nu i-a plăcut autorului): Panou/SemnCarte.png, 9-slice;
+  și din el, închis și jos cu același șnur (a doua trecere: „butoane, nu jumătăți de butoane”), Panou/SemnButon.png;
 - chenarul fin al pătrățelelor din grilele abilităților: Panou/Celula.png, 9-slice;
 - fundalul din spatele portretelor și al imaginilor abilităților: Carte/FundalPortret.png;
 - rama vieții și armurii din jurul fețelor: Panou/InelViata.png, cu razele canalului în care curge viața (scrise
@@ -46,6 +47,15 @@ def main():
     semn = mic(taie(Image.open(os.path.join(SRC, 'semn_a.png')).convert('RGBA')), 1024)
     semn.save(os.path.join(PANOU, 'SemnCarte.png'))
     print('SemnCarte', semn.size)
+    # the whole button: the bookmark's top half, and under it the same, turned over (without the diamond)
+    a = np.asarray(semn.crop((2, 1, 846, 134))).copy()
+    cx = a.shape[1] // 2
+    sus = a[:68].copy()
+    fara = sus.copy()
+    fara[:, cx - 46:cx + 46] = sus[:, cx + 160 - 46:cx + 160 + 46]
+    buton = Image.fromarray(np.concatenate([sus, fara[::-1]], axis=0))
+    buton.save(os.path.join(PANOU, 'SemnButon.png'))
+    print('SemnButon', buton.size)
     cel = mic(taie(Image.open(os.path.join(SRC, 'celula_a.png')).convert('RGBA'), 2), 256)
     cel.save(os.path.join(PANOU, 'Celula.png'))
     print('Celula', cel.size)

@@ -22,6 +22,27 @@ namespace FangsHonor.Interfata
         /// <summary>An open eye, white (tinted by the image): the almond outline and the iris with its pupil.</summary>
         public readonly Sprite ochi = Ochi();
 
+        /// <summary>A soft dark blot, darkest in the middle (the shadow under feet, in the frames of the interface).</summary>
+        public readonly Sprite pata = Pata();
+
+        static Sprite Pata()
+        {
+            const int n = 128;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { name = "Pata", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+                    float r = Mathf.Clamp01(Mathf.Sqrt(u * u + v * v));
+                    float a = (1f - r * r) * (1f - r * r);
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(true);
+            return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+        }
+
         static Sprite Ochi()
         {
             const int n = 128;

@@ -47,7 +47,7 @@ namespace FangsHonor.Sat
             inv.m_Tema = tema;
             inv.m_Obiecte = obiecte;
             inv.m_Forme = new Forme();
-            var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, 0.6f));
+            var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, 0.35f));   // over the blurred screen
             Ui.Umple(umbra.rectTransform, -10f, -10f);
             LaMouse.Pe(umbra.gameObject).clic = () => inv.Arata(false);
             inv.Construieste();
@@ -69,9 +69,10 @@ namespace FangsHonor.Sat
             b.type = Image.Type.Sliced;
             b.pixelsPerUnitMultiplier = 1.5f;
             b.raycastTarget = false;
-            Ui.Pune(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(290f, 53f), new Vector2(0f, 0f));
-            var t = Ui.Text("Titlu", b.rectTransform, "Inventarul", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
-            Ui.Umple(t.rectTransform, 60f, 5f);
+            Ui.Pune(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(350f, 62f), new Vector2(0f, 0f));
+            // the letters 15% smaller, the band as it was (asked by the author)
+            var t = Ui.Umbra(Ui.Text("Titlu", b.rectTransform, "Inventarul", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
+            Ui.Umple(t.rectTransform, 70f, 6f);
             m_Continut = Ui.Nou("Continut", m_Panou);
             Ui.Umple(m_Continut);
 
@@ -79,9 +80,9 @@ namespace FangsHonor.Sat
             inchide.type = Image.Type.Sliced;
             inchide.pixelsPerUnitMultiplier = 2.2f;
             Ui.Pune(inchide.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(200f, 54f), new Vector2(-30f, 26f));
-            var it = Ui.Text("Text", inchide.rectTransform, "Închide", 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
+            var it = Ui.Umbra(Ui.Text("Text", inchide.rectTransform, "Închide", 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
             Ui.Umple(it.rectTransform, 40f, 2f);
-            var lm = LaMouse.Pe(inchide.gameObject);
+            var lm = LaMouse.Buton(inchide.gameObject, 1.04f);
             lm.clic = () => Arata(false);
             lm.intra = () => inchide.color = new Color(1.2f, 1.15f, 1.05f);
             lm.iese = () => inchide.color = Color.white;
@@ -115,7 +116,7 @@ namespace FangsHonor.Sat
             fund.raycastTarget = false;
             Ui.Pune(fund.rectTransform, Vector2.up, Vector2.up, new Vector2(m - 10f, m - 10f), pos + new Vector2(5f, -5f));
             var r = Ui.Imagine("Caseta", p, m_Tema.ramaAbilitate != null ? m_Tema.ramaAbilitate : m_Tema.slot, gol ? new Color(0.5f, 0.45f, 0.4f) : Color.white);
-            Ui.Pune(r.rectTransform, Vector2.up, Vector2.up, new Vector2(m, m), pos);
+            Ui.Pune(r.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(m, m), pos + new Vector2(m / 2f, -m / 2f));
             if (ce != null)
             {
                 var ic = Ui.Imagine("Iconita", r.rectTransform, ce);
@@ -137,7 +138,7 @@ namespace FangsHonor.Sat
             }
             if (titlu != null)
             {
-                var lm = LaMouse.Pe(r.gameObject);
+                var lm = gol ? LaMouse.Pe(r.gameObject) : LaMouse.Buton(r.gameObject, 1.06f);
                 lm.intra = () => { r.color = gol ? new Color(0.65f, 0.6f, 0.55f) : new Color(1.2f, 1.15f, 1.05f); m_Ui.Fisa(titlu, text); };
                 lm.iese = () => { r.color = gol ? new Color(0.5f, 0.45f, 0.4f) : Color.white; m_Ui.Fisa(null, null); };
             }
@@ -145,51 +146,113 @@ namespace FangsHonor.Sat
             return r;
         }
 
-        // ---------------------------------------------------------------- each one's gear
+        // ---------------------------------------------------------------- the group
 
+        static Color Rosu => new Color(0.78f, 0.16f, 0.12f);
+        static Color Otel => new Color(0.62f, 0.66f, 0.72f);
+        static Color Verde => new Color(0.55f, 0.95f, 0.45f);
+        static string Hex(Color c) => ColorUtility.ToHtmlStringRGB(c);
+
+        // a bar in a fine gold frame: the dark channel, filled to a part, and a number beside it
+        void Bara(Vector2 pos, float lung, float parte, Color c, string text)
+        {
+            var fund = Ui.Imagine("Bara", m_Continut, null, new Color(0f, 0f, 0f, 0.6f));
+            fund.raycastTarget = false;
+            Ui.Pune(fund.rectTransform, Vector2.up, Vector2.up, new Vector2(lung, 14f), pos);
+            var plin = Ui.Imagine("Plin", fund.rectTransform, null, c);
+            plin.raycastTarget = false;
+            Ui.Pune(plin.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(Mathf.Clamp01(parte) * (lung - 4f), 10f), new Vector2(2f, 0f));
+            if (m_Tema.celula != null)
+            {
+                var r = Ui.Imagine("Rama", fund.rectTransform, m_Tema.celula);
+                r.type = Image.Type.Sliced;
+                r.pixelsPerUnitMultiplier = 13f;
+                r.raycastTarget = false;
+                Ui.Umple(r.rectTransform, -2f, -2f);
+            }
+            Text(m_Continut, text, 16f, Crem, new Vector2(pos.x + lung + 12f, pos.y + 4f), new Vector2(170f, 24f), TextAlignmentOptions.TopLeft);
+        }
+
+        // the left half (asked by the author: not the weapon and the set, something else): each one with his face, his
+        // health and armour, his active abilities, and the way to his gear
         void Echipament()
         {
-            Text(m_Continut, "Echipamentul", 22f, Auriu, new Vector2(40f, -46f), new Vector2(640f, 36f), TextAlignmentOptions.TopLeft, true);
-            Text(m_Continut, "<i>Arma, setul (cap, haină, pantaloni: cu tot setul, personajul arată altfel) și armura, cu nivelul ei.</i>", 16f, Stins,
-                 new Vector2(40f, -84f), new Vector2(660f, 44f), TextAlignmentOptions.TopLeft);
+            Text(m_Continut, "Grupul", 22f, Auriu, new Vector2(40f, -46f), new Vector2(640f, 36f), TextAlignmentOptions.TopLeft, true);
+            Text(m_Continut, "<i>Viața, armura și abilitățile active ale fiecăruia. Echipamentul se schimbă în fereastra lui.</i>", 16f, Stins,
+                 new Vector2(40f, -84f), new Vector2(680f, 44f), TextAlignmentOptions.TopLeft);
             var membri = Grupul.Membri.Where(m => m.fisa != null).ToList();
             for (int i = 0; i < membri.Count; i++)
             {
                 var m = membri[i];
                 var f = m.fisa;
-                float y = -140f - i * 200f;
+                float y = -132f - i * 196f;
+                // the face, with its name centred under it (asked by the author)
+                const float cx = 104f;
                 var med = Medalion.Creeaza(m_Continut, m_Tema, m_Forme, 70f, false, true);
                 med.ArataMembru(m);
-                Ui.Pune((RectTransform)med.transform, Vector2.up, Vector2.up, new Vector2(70f, 70f), new Vector2(54f, y - 14f));
-                Text(m_Continut, f.nume, 22f, Auriu, new Vector2(40f, y - 104f), new Vector2(130f, 60f), TextAlignmentOptions.Top, true);
-                // the weapon
-                Caseta(m_Continut, new Vector2(190f, y), 112f, f.arma, f.arma == null, "Arma",
-                       $"Daune {f.dauneMin}–{f.dauneMax}  ·  Precizie {f.precizie}  ·  Critic {f.critic}%");
-                Text(m_Continut, "Arma", 15f, Stins, new Vector2(190f, y - 116f), new Vector2(112f, 22f), TextAlignmentOptions.Center);
-                // the set: the hunter's, if he wears it whole; a click opens his gear in the book
-                bool areSet = Echipamentul.AreSetul(m);
-                int piese = Echipamentul.PieseSetVanator.Count(id => Echipamentul.Poarta(m, id));
-                var cs = Caseta(m_Continut, new Vector2(320f, y), 112f, areSet ? Resources.Load<Sprite>("Echipament/Mantie") : null, !areSet,
-                                areSet ? Echipamentul.SetVanator : "Fără set întreg",
-                                (areSet ? $"Capul, haina și pantalonii, împreună: +{Echipamentul.BonusSet} armură, iar personajul arată altfel." : $"{Echipamentul.SetVanator}: {piese} din 3 piese.") +
-                                "\n<i>Un clic: echipamentul lui.</i>");
+                Ui.Pune((RectTransform)med.transform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(70f, 70f), new Vector2(cx, y - 52f));
+                var nume = Ui.Umbra(Text(m_Continut, f.nume, 21f, Auriu, new Vector2(cx - 80f, y - 106f), new Vector2(160f, 56f), TextAlignmentOptions.Top, true));
+                nume.lineSpacing = -12f;
                 var mb = m;
-                LaMouse.Pe(cs.gameObject).clic = () => { Arata(false); m_Ui.DeschideEchipamentul(mb); };
-                Text(m_Continut, "Setul", 15f, Stins, new Vector2(320f, y - 116f), new Vector2(112f, 22f), TextAlignmentOptions.Center);
-                // the armour and its level, as three diamonds
-                int nivel = Mathf.Clamp(f.NivelArmura, 1, FisaLuptator.NivelMaxim);
+                var mt = med.transform;
+                var lmf = LaMouse.Pe(med.transform.Find("Fond").gameObject);
+                lmf.intra = () => { mt.localScale = Vector3.one * 1.07f; m_Ui.Fisa(f.nume, "Un clic îl deschide în carte."); };
+                lmf.iese = () => { mt.localScale = Vector3.one; m_Ui.Fisa(null, null); };
+                lmf.clic = () => m_Ui.DeschideCartea(0, mb);
+
+                // health and armour, as bars
+                const float x0 = 214f, lung = 250f;
+                Text(m_Continut, "Viață", 16f, Stins, new Vector2(x0, y - 2f), new Vector2(80f, 24f), TextAlignmentOptions.TopLeft);
+                Bara(new Vector2(x0 + 78f, y - 6f), lung, m.viata / (float)Mathf.Max(1, m.ViataMax), Rosu, $"{m.viata} / {m.ViataMax}");
                 int ech = Echipamentul.Armura(m);
-                Text(m_Continut, $"<b>Armura</b>\n{(string.IsNullOrEmpty(f.numeArmura) ? "—" : f.numeArmura)}\n<color=#{ColorUtility.ToHtmlStringRGB(Stins)}>{f.ArmuraCuNivel} armură{(ech > 0 ? $" + {ech} din echipament" : "")}</color>", 18f, Crem,
-                     new Vector2(456f, y - 4f), new Vector2(240f, 80f), TextAlignmentOptions.TopLeft);
+                Text(m_Continut, "Armură", 16f, Stins, new Vector2(x0, y - 36f), new Vector2(80f, 24f), TextAlignmentOptions.TopLeft);
+                Bara(new Vector2(x0 + 78f, y - 40f), lung, m.ArmuraMax > 0 ? m.armura / (float)m.ArmuraMax : 0f, Otel,
+                     $"{m.armura}{(ech > 0 ? $" <color=#{Hex(Verde)}>+{ech}</color>" : "")}");
+                // the armour's level, as three diamonds, after it
+                int nivel = Mathf.Clamp(f.NivelArmura, 1, FisaLuptator.NivelMaxim);
                 for (int k = 0; k < FisaLuptator.NivelMaxim; k++)
                 {
                     var d = Ui.Imagine("Nivel", m_Continut, m_Tema.diamant != null ? m_Tema.diamant : m_Tema.ornament, k < nivel ? Color.white : new Color(0.3f, 0.28f, 0.26f, 0.9f));
                     d.preserveAspect = true;
-                    Ui.Pune(d.rectTransform, Vector2.up, Vector2.up, new Vector2(30f, 30f), new Vector2(456f + k * 34f, y - 86f));
-                    var lm = LaMouse.Pe(d.gameObject);
-                    lm.intra = () => m_Ui.Fisa($"Nivelul armurii: {nivel} din {FisaLuptator.NivelMaxim}", "Armura se îmbunătățește la fierar.");
-                    lm.iese = () => m_Ui.Fisa(null, null);
+                    Ui.Pune(d.rectTransform, Vector2.up, Vector2.up, new Vector2(22f, 22f), new Vector2(x0 + 78f + lung + 70f + k * 24f, y - 36f));
+                    var lmd = LaMouse.Pe(d.gameObject);
+                    lmd.intra = () => m_Ui.Fisa($"Armura: {f.numeArmura}", $"{f.ArmuraCuNivel} armură{(ech > 0 ? $", și +{ech} din echipament" : "")}.\nNivelul ei: {nivel} din {FisaLuptator.NivelMaxim}. Se îmbunătățește la fierar.");
+                    lmd.iese = () => m_Ui.Fisa(null, null);
                 }
+
+                // his active abilities (chosen before a fight), small; a click opens them in the book
+                Text(m_Continut, "Active", 16f, Stins, new Vector2(x0, y - 84f), new Vector2(80f, 24f), TextAlignmentOptions.TopLeft);
+                for (int k = 0; k < 4; k++)
+                {
+                    var ab = k < f.active.Count ? f.active[k] : null;
+                    var b = Ui.Imagine("Activa", m_Continut, m_Tema.buton, ab != null ? Color.white : new Color(1f, 1f, 1f, 0.35f));
+                    Ui.Pune(b.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(52f, 52f), new Vector2(x0 + 78f + 26f + k * 58f, y - 92f));
+                    if (ab == null) { b.raycastTarget = false; continue; }
+                    var ic = Ui.Imagine("Iconita", b.rectTransform, ab.iconita);
+                    Ui.Umple(ic.rectTransform, 8f, 8f);
+                    ic.preserveAspect = true;
+                    ic.raycastTarget = false;
+                    var lma = LaMouse.Buton(b.gameObject, 1.1f);
+                    lma.intra = () => m_Ui.Fisa(ab.nume, InterfataLupta.TextAbilitate(ab, null, true) + "\n<i>Un clic: abilitățile lui, în carte.</i>");
+                    lma.iese = () => m_Ui.Fisa(null, null);
+                    lma.clic = () => m_Ui.DeschideCartea(1, mb);
+                }
+
+                // his gear, in its own window ("Înapoi" comes back here)
+                var eb = Ui.Imagine("Echipamentul", m_Continut, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
+                eb.type = Image.Type.Sliced;
+                eb.pixelsPerUnitMultiplier = 2.6f;
+                Ui.Pune(eb.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(200f, 46f), new Vector2(632f, y - 92f));
+                var et = Ui.Umbra(Ui.Text("Text", eb.rectTransform, "Echipamentul", 15.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
+                Ui.Umple(et.rectTransform, 28f, 2f);
+                et.textWrappingMode = TextWrappingModes.NoWrap;
+                et.enableAutoSizing = true;
+                et.fontSizeMin = 12f;
+                et.fontSizeMax = 15.5f;
+                var lme = LaMouse.Buton(eb.gameObject, 1.05f);
+                lme.intra = () => { eb.color = new Color(1.2f, 1.15f, 1.05f); m_Ui.Fisa($"Echipamentul lui {f.nume.Replace("Fratele ", "")}", $"Ce poartă: capul, haina, arma, pantalonii, mâna a doua.{(Echipamentul.AreSetul(m) ? $"\n<color=#{Hex(Verde)}>{Echipamentul.SetVanator}, întreg.</color>" : "")}"); };
+                lme.iese = () => { eb.color = Color.white; m_Ui.Fisa(null, null); };
+                lme.clic = () => m_Ui.DeschideEchipamentul(mb);
             }
             // the line between the two halves
             var linie = Ui.Imagine("Linie", m_Continut, null, new Color(1f, 0.84f, 0.5f, 0.35f));
@@ -223,7 +286,7 @@ namespace FangsHonor.Sat
                     if (o != null && o.cate > 0) lucruri.Add((o.iconita, o.cate, o.nume, o.descriere + "\n<i>Se folosește în luptă.</i>"));
             // the gear nobody wears (put on in the book, on the page of each one's gear)
             foreach (var p in Echipamentul.Rucsac)
-                lucruri.Add((p.Sprite, 1, p.nume, (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + $"\n<i>Se poartă la: {Echipamentul.NumeLoc[(int)p.loc].ToLowerInvariant()}; se pune din echipament (un clic pe set).</i>"));
+                lucruri.Add((p.Sprite, 1, p.nume, (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + $"\n<i>Se poartă la: {Echipamentul.NumeLoc[(int)p.loc].ToLowerInvariant()}; se pune din „Echipamentul” fiecăruia.</i>"));
             lucruri.RemoveAll(l => l.cate <= 0);
 
             const float m = 100f, pas = 110f;

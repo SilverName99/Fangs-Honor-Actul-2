@@ -37,17 +37,18 @@ namespace FangsHonor.Interfata
             s.m_Tema = tema;
             s.m_Fisa = fisa;
 
-            // the dial, with the hour and the date
-            float lat = 230f;
-            var ceas = CeasZiNoapte.Creeaza(root, tema, lat, false, false, true);
+            // the dial, half as big (asked by the author), with the hour and the date on their plaque under it, wider
+            // than the dial so they stay readable
+            const float lat = 118f, placa = 196f;
+            var ceas = CeasZiNoapte.Creeaza(root, tema, lat, false, false, true, placa);
             var cr = (RectTransform)ceas.transform;
-            Ui.Pune(cr, new Vector2(1f, 1f), new Vector2(1f, 1f), cr.sizeDelta, new Vector2(-dreapta, -10f));
+            Ui.Pune(cr, new Vector2(1f, 1f), new Vector2(1f, 1f), cr.sizeDelta, new Vector2(-dreapta - (placa - lat) / 2f, -10f));
 
             // the weather, in a small slate frame on the dial's left, its card under the mouse (as in the fight)
             var vf = Ui.Imagine("Vremea", root, tema.sectiune);
             vf.type = UnityEngine.UI.Image.Type.Sliced;
             vf.pixelsPerUnitMultiplier = 3f;
-            Ui.Pune(vf.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(68f, 64f), new Vector2(-dreapta - lat - 10f, -26f));
+            Ui.Pune(vf.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(60f, 56f), new Vector2(-dreapta - placa - 8f, -22f));
             s.m_Vreme = Ui.Imagine("Iconita", vf.rectTransform, tema.vremeSenin);
             Ui.Umple(s.m_Vreme.rectTransform, 11f, 10f);
             s.m_Vreme.preserveAspect = true;

@@ -16,8 +16,8 @@ namespace FangsHonor.Sat
     /// in the thin gold frame, and round him his five places (the head, the coat, the weapon, the trousers, the second
     /// hand), each joined by a thin gold line to where it sits on him. On the right, the group's backpack: a piece is
     /// dragged onto its place (the places it fits glow), or back into the backpack; a click does the same. Under it,
-    /// the hunter's set. Opened from "Echipamentul lui" in the book or from the set in the inventory; closed with
-    /// "Închide", Esc or a click beside it. While it is open, the walk waits.
+    /// the hunter's set. Opened from "Echipamentul lui" in the book or from the inventory: then "Înapoi" goes back there
+    /// (asked by the author); otherwise "Închide". Esc and a click beside it do the same. While it is open, the walk waits.
     /// </summary>
     public class EchipamentulGrupului : MonoBehaviour
     {
@@ -39,6 +39,10 @@ namespace FangsHonor.Sat
         Forme m_Forme;
         RectTransform m_Panou, m_Continut;
         Grupul.Membru m_Ales;
+        TextMeshProUGUI m_ButonText;
+
+        /// <summary>Where "Înapoi" goes (the book, the inventory); null: "Închide".</summary>
+        public Action Inapoi { get; private set; }
 
         public static EchipamentulGrupului Creeaza(InterfataSat ui, RectTransform canvas, TemaInterfata tema)
         {
@@ -49,9 +53,9 @@ namespace FangsHonor.Sat
             e.m_Tema = tema;
             e.m_Forme = new Forme();
             MiniGrila.Chenar = tema.celula;
-            var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, 0.6f));
+            var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, 0.35f));   // over the blurred screen
             Ui.Umple(umbra.rectTransform, -10f, -10f);
-            LaMouse.Pe(umbra.gameObject).clic = () => e.Arata(false);
+            LaMouse.Pe(umbra.gameObject).clic = () => e.Iesi();
             e.Construieste();
             root.gameObject.SetActive(false);
             return e;
@@ -65,30 +69,32 @@ namespace FangsHonor.Sat
             f.type = Image.Type.Sliced;
             f.pixelsPerUnitMultiplier = 1.1f;
             m_Panou = f.rectTransform;
-            Ui.Pune(m_Panou, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1440f, 780f), new Vector2(0f, -44f));
+            Ui.Pune(m_Panou, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1440f, 812f), new Vector2(0f, -36f));
             var b = Ui.Imagine("Banda", m_Panou, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
             b.type = Image.Type.Sliced;
             b.pixelsPerUnitMultiplier = 1.5f;
             b.raycastTarget = false;
-            Ui.Pune(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(320f, 53f), Vector2.zero);
-            var t = Ui.Text("Titlu", b.rectTransform, "Echipamentul", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
-            Ui.Umple(t.rectTransform, 60f, 5f);
+            Ui.Pune(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(390f, 62f), Vector2.zero);
+            // the letters 15% smaller, the band as it was (asked by the author)
+            var t = Ui.Umbra(Ui.Text("Titlu", b.rectTransform, "Echipamentul", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
+            Ui.Umple(t.rectTransform, 70f, 6f);
             m_Continut = Ui.Nou("Continut", m_Panou);
             Ui.Umple(m_Continut);
             var inchide = Ui.Imagine("Inchide", m_Panou, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
             inchide.type = Image.Type.Sliced;
             inchide.pixelsPerUnitMultiplier = 2.2f;
             Ui.Pune(inchide.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(200f, 52f), new Vector2(-30f, 24f));
-            var it = Ui.Text("Text", inchide.rectTransform, "Închide", 20f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
-            Ui.Umple(it.rectTransform, 40f, 2f);
-            var lm = LaMouse.Pe(inchide.gameObject);
-            lm.clic = () => Arata(false);
+            m_ButonText = Ui.Umbra(Ui.Text("Text", inchide.rectTransform, "Închide", 20f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
+            Ui.Umple(m_ButonText.rectTransform, 40f, 2f);
+            var lm = LaMouse.Buton(inchide.gameObject, 1.04f);
+            lm.clic = Iesi;
             lm.intra = () => inchide.color = new Color(1.2f, 1.15f, 1.05f);
             lm.iese = () => inchide.color = Color.white;
         }
 
-        /// <summary>Opens the window on one of the group (or the last one), or closes it.</summary>
-        public void Arata(bool da, Grupul.Membru pe = null)
+        /// <summary>Opens the window on one of the group (or the last one), with where "Înapoi" goes (null:
+        /// "Închide"), or closes it.</summary>
+        public void Arata(bool da, Grupul.Membru pe = null, Action inapoi = null)
         {
             gameObject.SetActive(da);
             Deschis = da;
@@ -97,6 +103,8 @@ namespace FangsHonor.Sat
                 m_Ui.Fisa(null, null);
                 return;
             }
+            Inapoi = inapoi;
+            m_ButonText.text = inapoi != null ? "‹  Înapoi" : "Închide";
             transform.SetAsLastSibling();
             if (pe != null) m_Ales = pe;
             if (m_Ales == null || !Grupul.Membri.Contains(m_Ales)) m_Ales = Grupul.Membri.FirstOrDefault(x => x.fisa != null);
@@ -104,6 +112,15 @@ namespace FangsHonor.Sat
         }
 
         void OnDisable() => Deschis = false;
+
+        /// <summary>"Înapoi" (to the window it was opened from) or "Închide".</summary>
+        public void Iesi()
+        {
+            var inapoi = Inapoi;
+            Inapoi = null;
+            if (inapoi != null) inapoi();   // the window opened closes this one, over the same blurred screen
+            else Arata(false);
+        }
 
         void Reface()
         {
@@ -127,21 +144,26 @@ namespace FangsHonor.Sat
         static readonly Dictionary<Echipamentul.Loc, Vector2> k_PeCorp = new Dictionary<Echipamentul.Loc, Vector2>
         {
             [Echipamentul.Loc.Cap] = new Vector2(0.5f, 0.07f),
-            [Echipamentul.Loc.Haina] = new Vector2(0.5f, 0.3f),
+            [Echipamentul.Loc.Haina] = new Vector2(0.6f, 0.3f),
             [Echipamentul.Loc.Arma] = new Vector2(0.08f, 0.47f),
             [Echipamentul.Loc.Pantaloni] = new Vector2(0.42f, 0.66f),
             [Echipamentul.Loc.Mana] = new Vector2(0.92f, 0.47f),
         };
 
-        // the places round him: four on the left, his second hand on the right
+        // the places round him: the head, the weapon and the trousers on the left; the coat (asked by the author) and
+        // the second hand on the right
         static readonly Dictionary<Echipamentul.Loc, Vector2> k_Locuri = new Dictionary<Echipamentul.Loc, Vector2>
         {
-            [Echipamentul.Loc.Cap] = new Vector2(70f, -152f),
-            [Echipamentul.Loc.Haina] = new Vector2(70f, -284f),
-            [Echipamentul.Loc.Arma] = new Vector2(70f, -416f),
-            [Echipamentul.Loc.Pantaloni] = new Vector2(70f, -548f),
-            [Echipamentul.Loc.Mana] = new Vector2(604f, -416f),
+            [Echipamentul.Loc.Cap] = new Vector2(64f, -160f),
+            [Echipamentul.Loc.Haina] = new Vector2(600f, -232f),
+            [Echipamentul.Loc.Arma] = new Vector2(64f, -372f),
+            [Echipamentul.Loc.Pantaloni] = new Vector2(64f, -572f),
+            [Echipamentul.Loc.Mana] = new Vector2(600f, -440f),
         };
+
+        // how tall each one is, from the tallest (asked by the author: Elian the tallest, Vale a very little shorter,
+        // Finn almost as Vale)
+        static float Statura(string nume) => nume switch { "Fratele Elian" => 1f, "Vale" => 0.975f, "Finn" => 0.965f, _ => 0.95f };
 
         static string Apoza(string nume) => nume switch { "Vale" => "ApozaVale", "Fratele Elian" => "ApozaElian", "Finn" => "ApozaFinn", _ => null };
 
@@ -166,20 +188,30 @@ namespace FangsHonor.Sat
             var f = m?.fisa;
             if (f == null) return;
 
-            // he stands in the middle, on the velvet, in the thin gold frame
-            const float x0 = 232f, y0 = -122f, w = 296f, h = 560f;
+            // he stands in the middle, on the velvet, in the thin gold frame; all three at one measure, so each is as
+            // tall as he is beside the others
+            const float x0 = 206f, y0 = -122f, w = 340f, h = 580f;
             var scena = Rama(new Vector2(x0, y0), new Vector2(w, h));
             var sp = Resources.Load<Sprite>("Echipament/" + Apoza(f.nume));
             Rect corp = new Rect(x0 + 20f, y0 - 20f, w - 40f, h - 40f);
             if (sp != null)
             {
-                var umbra = Ui.Imagine("Umbra", scena, m_Forme.disc, new Color(0f, 0f, 0f, 0.35f));
+                float hMax = h - 14f - 46f;
+                foreach (var alt in membri)
+                {
+                    var sa = Resources.Load<Sprite>("Echipament/" + Apoza(alt.fisa.nume));
+                    if (sa != null) hMax = Mathf.Min(hMax, (w - 30f) / (sa.rect.width / sa.rect.height) / Statura(alt.fisa.nume));
+                }
+                float ph = hMax * Statura(f.nume), pw = ph * sp.rect.width / sp.rect.height;
+                // he stands on the ground: a pool of warm light, and his short shadow under his feet
+                var lumina = Ui.Imagine("Lumina", scena, m_Forme.pata, new Color(1f, 0.84f, 0.58f, 0.3f));
+                lumina.raycastTarget = false;
+                Ui.Pune(lumina.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(w * 0.95f, 64f), new Vector2(0f, 26f));
+                var umbra = Ui.Imagine("Umbra", scena, m_Forme.pata, new Color(0f, 0f, 0f, 0.85f));
                 umbra.raycastTarget = false;
-                Ui.Pune(umbra.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(w * 0.6f, 26f), new Vector2(0f, 26f));
+                Ui.Pune(umbra.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(pw * 0.8f, 22f), new Vector2(0f, 24f));
                 var p = Ui.Imagine("Apoza", scena, sp);
                 p.raycastTarget = false;
-                float ph = h - 14f - 40f, pw = ph * sp.rect.width / sp.rect.height;
-                if (pw > w - 30f) { pw = w - 30f; ph = pw * sp.rect.height / sp.rect.width; }
                 Ui.Pune(p.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(pw, ph), new Vector2(0f, 22f));
                 corp = new Rect(x0 + 7f + (w - 14f - pw) / 2f, y0 - 7f - (h - 14f - 22f - ph), pw, ph);
             }
@@ -201,7 +233,7 @@ namespace FangsHonor.Sat
             int ech = Echipamentul.Armura(m);
             Text($"<b>Armura</b> {f.ArmuraCuNivel}{(ech > 0 ? $" <color=#{Hex(Verde)}>+ {ech} din echipament</color>" : "")}  ·  <i>{f.numeArmura}</i>\n" +
                  $"<size=80%><color=#{Hex(Stins)}><i>Ce adaugă echipamentul se vede aici; în luptă intră curând (provizoriu).</i></color></size>",
-                 17f, Crem, new Vector2(70f, -712f), new Vector2(640f, 56f), TextAlignmentOptions.TopLeft);
+                 17f, Crem, new Vector2(64f, -716f), new Vector2(660f, 56f), TextAlignmentOptions.TopLeft);
 
             var linie = Ui.Imagine("Despartitor", m_Continut, null, new Color(1f, 0.84f, 0.5f, 0.35f));
             linie.raycastTarget = false;
@@ -295,7 +327,7 @@ namespace FangsHonor.Sat
             fund.raycastTarget = false;
             Ui.Pune(fund.rectTransform, Vector2.up, Vector2.up, new Vector2(s - 10f, s - 10f), poz + new Vector2(5f, -5f));
             var c = Ui.Imagine("Caseta", m_Continut, m_Tema.ramaAbilitate, p == null ? Gol : Color.white);
-            Ui.Pune(c.rectTransform, Vector2.up, Vector2.up, new Vector2(s, s), poz);
+            Ui.Pune(c.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(s, s), poz + new Vector2(s / 2f, -s / 2f));
             var tinta = c.gameObject.AddComponent<TintaPiesa>();
             tinta.loc = loc;
             Sprite sp = p == null ? null : p.fixa && m_Ales?.fisa != null ? m_Ales.fisa.arma : p.Sprite;
@@ -306,7 +338,7 @@ namespace FangsHonor.Sat
                 ic.raycastTarget = false;
                 Ui.Umple(ic.rectTransform, s * 0.13f, s * 0.13f);
             }
-            var lm = LaMouse.Pe(c.gameObject);
+            var lm = p != null ? LaMouse.Buton(c.gameObject, 1.06f) : LaMouse.Pe(c.gameObject);
             lm.intra = () =>
             {
                 if (m_Tras != null) return;

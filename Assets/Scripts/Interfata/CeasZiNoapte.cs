@@ -29,7 +29,8 @@ namespace FangsHonor.Interfata
         /// down (asked by the author), its arch hanging from the top edge of the screen; then the sun stands at the bottom
         /// of the window at noon and passes from the left to the right through the day.
         /// </summary>
-        public static CeasZiNoapte Creeaza(Transform parinte, TemaInterfata tema, float latime, bool cuRunda, bool atarnat = false, bool cuOra = false)
+        public static CeasZiNoapte Creeaza(Transform parinte, TemaInterfata tema, float latime, bool cuRunda, bool atarnat = false, bool cuOra = false,
+                                           float latimeOra = 0f)
         {
             var rama = tema.ceasRama;
             float inaltime = latime * rama.rect.height / rama.rect.width;
@@ -92,12 +93,14 @@ namespace FangsHonor.Interfata
                 var pr = p.rectTransform;
                 pr.anchorMin = pr.anchorMax = new Vector2(0.5f, 0f);
                 pr.pivot = new Vector2(0.5f, 1f);
-                pr.sizeDelta = new Vector2(latime * 0.96f, latime * 0.96f * (tema.placaOra != null ? placa.rect.height / placa.rect.width : 0.375f));
+                // the plaque as wide as asked (the dial can be small and the hour still readable), else as the dial
+                float pw = latimeOra > 0f ? latimeOra : latime * 0.96f, k = latimeOra > 0f ? 1.07f : 1f;
+                pr.sizeDelta = new Vector2(pw, pw * (tema.placaOra != null ? placa.rect.height / placa.rect.width : 0.375f));
                 pr.anchoredPosition = new Vector2(0f, inaltime * 0.06f);
-                ceas.m_Ora = Ui.Text("Ora", pr, "", latime * 0.13f, new Color(0.95f, 0.8f, 0.48f), TextAlignmentOptions.Center, tema.FontTitlu);
-                Ui.Pune(ceas.m_Ora.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(latime * 0.6f, latime * 0.16f), new Vector2(0f, -latime * 0.045f));
-                ceas.m_Moment = Ui.Text("Data", pr, "", latime * 0.064f, new Color(0.93f, 0.87f, 0.74f), TextAlignmentOptions.Center, tema.font);
-                Ui.Pune(ceas.m_Moment.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(latime * 0.78f, latime * 0.09f), new Vector2(0f, latime * 0.07f));
+                ceas.m_Ora = Ui.Umbra(Ui.Text("Ora", pr, "", pw * 0.1354f, new Color(0.95f, 0.8f, 0.48f), TextAlignmentOptions.Center, tema.FontTitlu));
+                Ui.Pune(ceas.m_Ora.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(pw * 0.625f, pw * 0.1667f), new Vector2(0f, -pw * 0.0469f));
+                ceas.m_Moment = Ui.Text("Data", pr, "", pw * 0.0667f * k, new Color(0.93f, 0.87f, 0.74f), TextAlignmentOptions.Center, tema.font);
+                Ui.Pune(ceas.m_Moment.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(pw * 0.8125f * k, pw * 0.09375f * k), new Vector2(0f, pw * 0.0729f));
                 ceas.m_Moment.textWrappingMode = TextWrappingModes.NoWrap;
             }
             ceas.Actualizeaza();

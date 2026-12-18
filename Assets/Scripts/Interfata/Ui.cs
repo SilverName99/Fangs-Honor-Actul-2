@@ -41,6 +41,31 @@ namespace FangsHonor.Interfata
             return t;
         }
 
+        static readonly System.Collections.Generic.Dictionary<Material, Material> s_CuUmbra = new System.Collections.Generic.Dictionary<Material, Material>();
+
+        /// <summary>
+        /// A soft dark shadow under a text, a little down and to the right (asked by the author: shadows, so the gold
+        /// letters stand off the velvet and the slate). One material per font, shared.
+        /// </summary>
+        public static TextMeshProUGUI Umbra(TextMeshProUGUI t, float tarie = 0.75f)
+        {
+            if (t == null || t.font == null) return t;
+            var baza = t.font.material;
+            if (!s_CuUmbra.TryGetValue(baza, out var m) || m == null)
+            {
+                m = new Material(baza) { name = baza.name + " (umbra)" };
+                m.EnableKeyword("UNDERLAY_ON");
+                m.SetColor("_UnderlayColor", new Color(0f, 0f, 0f, tarie));
+                m.SetFloat("_UnderlayOffsetX", 0.55f);
+                m.SetFloat("_UnderlayOffsetY", -0.65f);
+                m.SetFloat("_UnderlayDilate", 0.15f);
+                m.SetFloat("_UnderlaySoftness", 0.45f);
+                s_CuUmbra[baza] = m;
+            }
+            t.fontSharedMaterial = m;
+            return t;
+        }
+
         /// <summary>Stretches <paramref name="rt"/> over its parent, inset by the given margins.</summary>
         public static void Umple(RectTransform rt, float x = 0f, float y = 0f)
         {

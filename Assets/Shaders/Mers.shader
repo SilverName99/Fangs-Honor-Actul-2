@@ -9,6 +9,8 @@
 // _Pas (per figure, through a MaterialPropertyBlock): x how far each leg is moved now (in parts of the picture's
 // width), y the mode, z the hips' height (from the bottom, in parts of the height), w where the legs part (in parts of
 // the width). _Banda: how far from there the legs reach (in parts of the width).
+// _Estompare (per figure): how blurred it is, as the map near the bottom of the screen (asked by the author), x
+// across and y up and down, in parts of the picture; 0 = sharp.
 // In Unity 6 the sprite's colour reaches the shader as unity_SpriteColor (Core2D).
 Shader "FangsHonor/Mers"
 {
@@ -17,6 +19,7 @@ Shader "FangsHonor/Mers"
         _MainTex ("Sprite", 2D) = "white" {}
         _Pas ("Cat, fel, sold, mijloc", Vector) = (0, 1, 0.45, 0.5)
         _Banda ("Banda picioarelor", Float) = 0.35
+        _Estompare ("Estompare (x, y)", Vector) = (0, 0, 0, 0)
     }
     SubShader
     {
@@ -41,6 +44,7 @@ Shader "FangsHonor/Mers"
                 float4 _MainTex_ST;
                 float4 _Pas;
                 float _Banda;
+                float4 _Estompare;
             CBUFFER_END
 
             struct Attributes
@@ -77,12 +81,12 @@ Shader "FangsHonor/Mers"
             half4 Ia(float u, float v)
             {
                 half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, float2(u, v));
-                return c * step(0.0, u) * step(u, 1.0);
+                return c * step(0.0, u) * step(u, 1.0) * step(0.0, v) * step(v, 1.0);
             }
 
-            half4 frag(Varyings i) : SV_Target
+            // the figure at a point of the picture, mid-stride (straight alpha)
+            half4 Mers(float2 uv)
             {
-                float2 uv = i.uv;
                 float sold = max(_Pas.z, 0.01);
                 // 0 at the hips, 1 at the feet; eased, so the thighs move little and the shins more
                 float jos = saturate((sold - uv.y) / sold);
@@ -109,6 +113,34 @@ Shader "FangsHonor/Mers"
                     float fata = step(_Pas.w, uv.x);
                     uv.x += lerp(-d, d, fata) * InBanda(uv.x);
                     c = Ia(uv.x, uv.y);
+                }
+                return c;
+            }
+
+            // a soft blur: the middle and two rings round it, weighed
+            static const float3 k_Puncte[13] =
+            {
+                float3(0, 0, 0.16),
+                float3(0.5, 0, 0.1), float3(-0.5, 0, 0.1), float3(0, 0.5, 0.1), float3(0, -0.5, 0.1),
+                float3(0.71, 0.71, 0.04), float3(-0.71, 0.71, 0.04), float3(0.71, -0.71, 0.04), float3(-0.71, -0.71, 0.04),
+                float3(1, 0, 0.05), float3(-1, 0, 0.05), float3(0, 1, 0.05), float3(0, -1, 0.05),
+            };
+
+            half4 frag(Varyings i) : SV_Target
+            {
+                half4 c;
+                if (_Estompare.y <= 0.0001)
+                    c = Mers(i.uv);
+                else
+                {
+                    half4 s = 0;
+                    [unroll] for (int k = 0; k < 13; k++)
+                    {
+                        half4 t = Mers(i.uv + k_Puncte[k].xy * _Estompare.xy);
+                        s += half4(t.rgb * t.a, t.a) * k_Puncte[k].z;
+                    }
+                    s /= 0.92;
+                    c = half4(s.rgb / max(s.a, 0.0001), s.a);
                 }
                 return half4(c.rgb * i.color.rgb, c.a * i.color.a);
             }

@@ -52,8 +52,8 @@ namespace FangsHonor.Interfata
                 m.Cer(tema.Cer(0, false));
                 int k = i;
                 var lm = LaMouse.Pe(rt.Find("Fond").gameObject);
-                lm.intra = () => b.Arata(k);
-                lm.iese = () => b.m_Fisa?.Invoke(null, null);
+                lm.intra = () => { b.Arata(k); rt.localScale = Vector3.one * 1.06f; };
+                lm.iese = () => { b.m_Fisa?.Invoke(null, null); rt.localScale = Vector3.one; };
                 lm.clic = () => b.m_Clic?.Invoke(Grupul.Membri[k]);
                 b.m_Fete[i] = m;
             }
@@ -69,6 +69,17 @@ namespace FangsHonor.Interfata
             return b;
         }
 
+        // where the text starts on a plate (after the icon) and the room the pointed end at the right takes
+        const float k_TextDe = 78f, k_Capat = 46f;
+
+        // the plate as long as its text, no longer (asked by the author: no room left empty at the right)
+        static void Potriveste(TextMeshProUGUI t)
+        {
+            var rt = (RectTransform)t.transform.parent;
+            float w = k_TextDe + t.GetPreferredValues(t.text, 1000f, 50f).x + k_Capat + 6f;
+            rt.sizeDelta = new Vector2(Mathf.Max(130f, w), rt.sizeDelta.y);
+        }
+
         static TextMeshProUGUI Placa(RectTransform root, TemaInterfata tema, Sprite icon, Vector2 poz, Vector2 marime, string titlu, string text, BaraGrupului b)
         {
             var im = Ui.Imagine("Placa", root, tema.banda != null ? tema.banda : tema.placa);
@@ -80,10 +91,13 @@ namespace FangsHonor.Interfata
                 var ic = Ui.Imagine("Iconita", im.rectTransform, icon);
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
-                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(38f, 36f), new Vector2(30f, 0f));
+                // a little smaller, clear of the band's pointed end (asked by the author)
+                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(31f, 29f), new Vector2(39f, 0f));
             }
-            var t = Ui.Text("Text", im.rectTransform, "", 22f, Auriu, TextAlignmentOptions.Left, tema.FontTitlu);
-            Ui.Umple(t.rectTransform, 74f, 4f);
+            var t = Ui.Umbra(Ui.Text("Text", im.rectTransform, "", 22f, Auriu, TextAlignmentOptions.Left, tema.FontTitlu));
+            Ui.Umple(t.rectTransform, 0f, 4f);
+            t.rectTransform.offsetMin = new Vector2(k_TextDe, t.rectTransform.offsetMin.y);
+            t.rectTransform.offsetMax = new Vector2(-k_Capat, t.rectTransform.offsetMax.y);
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.richText = true;
             var lm = LaMouse.Pe(im.gameObject);
@@ -123,6 +137,8 @@ namespace FangsHonor.Interfata
             m_Ratii.text = $"{Grupul.Ratii} <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>rații · {zile} {(zile == 1 ? "zi" : "zile")}</color></size>";
             if (zile > 2) m_Ratii.color = Auriu;
             m_Monede.text = $"{Grupul.Monede}";
+            Potriveste(m_Ratii);
+            Potriveste(m_Monede);
         }
     }
 }
