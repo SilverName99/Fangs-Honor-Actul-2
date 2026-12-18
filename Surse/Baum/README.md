@@ -214,3 +214,29 @@ Imaginile și personajele sunt de pe site-ul Actului 1 (`Tools/img/act1_zona.py`
   - la biserică afară se aude satul, înăuntru liniștea bisericii, iar noaptea satul, înfundat;
   - la poartă, ciori și vânt rece. Sunetul serii din Actul 1 (focul orcilor și mormăielile lor) nu mai are loc.
 - **Credite**: 4,5 pentru poartă (ziua, o noapte care nu se potrivea, noaptea bună): 1117,25 → 1112,75.
+
+## Câmpurile, moara și pădurea (făcute pe 18 decembrie 2026)
+
+Imaginile și personajele sunt de pe site-ul Actului 1 (`act1_zona.py`), în `campuri/`, `moara/`, `padure/`.
+
+- **Câmpurile**:
+  - dimineața, până la 13, se lucrează la câmp (imaginea „lucru” a Actului 1), cu Issem la plug;
+  - grâul se unduiește în vânt (`decupaj=` cu `vant=`), cad frunze din copac, pe cer trec păsări, iar noaptea apar licurici pe pășune și ceață dimineața.
+  - Câmpul de arat și ferma de vaci (locuri fără imagine în Actul 1, cu misiuni) nu sunt puse: n-ar duce nicăieri, iar contururile lor mari acopereau tot câmpul.
+- **Moara**:
+  - aripile se învârt. Seedream 5.5 a făcut imaginea fără aripi, ziua și noaptea, pusă exact peste cea veche;
+  - `Tools/img/moara_zona.py` decupează aripile din imaginea Actului 1, iar `moara=` le rotește peste turn. Noaptea, aripile sunt prea aproape de cerul nopții, deci se ia conturul de zi cu culorile de noapte;
+  - lanurile se mișcă în vânt și făina plutește în ușa deschisă. Ușa morii (fără imagine în Actul 1) nu e pusă.
+- **Pădurea**:
+  - praful în razele de soare, frunzele arțarilor, licurici pe potecă și ceața dintre copaci;
+  - de aici se ajunge în adâncul pădurii și la tabăra Kaiei.
+- **Adâncul pădurii**: poteca vânătorilor. Noaptea e făcută din zi; ferigile din față se mișcă în vânt.
+- **Tabăra Kaiei**:
+  - Kaia și Ember stau aici 5–10 și 14–23 și dorm aici 23–5. Între 10 și 14 sunt la vânătoare;
+  - seara, cât sunt treji, arde focul: imaginea Actului 1 de la adunarea grupului, cu flăcări și lumină peste ea;
+  - noaptea focul e stins. Ziua iese fum din jar.
+- **Sunetele, ca în Actul 1**:
+  - câmpurile și moara cu vântul lor, iar noaptea satul;
+  - pădurea ziua și noaptea, cu noaptea de la 21; adâncul pădurii o ia pe a ei;
+  - tabăra are mereu focul ei, peste pădurea de noapte (decis de autor în Actul 1).
+- **Credite**: 3 pentru moara fără aripi (zi și noapte): 1112,75 → 1109,75.

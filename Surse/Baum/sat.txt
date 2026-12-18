@@ -26,6 +26,11 @@ view=fierar_camera|Camera fierarului|fierar_interior|Surse/Baum/fierar_camera.tx
 view=biserica|Biserica|harta|Surse/Baum/biserica.txt|Assets/Art/Baum/Biserica|0
 view=biserica_interior|Interiorul bisericii|biserica|Surse/Baum/biserica_interior.txt|Assets/Art/Baum/BisericaInterior|1
 view=poarta|Poarta|harta|Surse/Baum/poarta.txt|Assets/Art/Baum/Poarta|0
+view=campuri|Câmpurile|harta|Surse/Baum/campuri.txt|Assets/Art/Baum/Campuri|0
+view=moara|Moara|harta|Surse/Baum/moara.txt|Assets/Art/Baum/Moara|0
+view=padure|Pădurea|harta|Surse/Baum/padure.txt|Assets/Art/Baum/Padure|0
+view=padure_interior|Adâncul pădurii|padure|Surse/Baum/padure_interior.txt|Assets/Art/Baum/PadureInterior|0
+view=padure_campsite|Locul de campare|padure|Surse/Baum/padure_campsite.txt|Assets/Art/Baum/PadureCampsite|0
 
 # Sunetele, ca în Actul 1 (data/sunete.json; cerut de autor, 18 decembrie 2026). Fișierele sunt cele pe care le
 # folosește jocul Actului 1 acum, luate de pe site-ul lui (assets/sunete/ambianta, efecte, muzica), doar pe PC, în
@@ -64,6 +69,15 @@ sound=biserica_interior|Assets/Audio/Baum/ambianta/biserica.mp3|Assets/Audio/Bau
 # poarta: ciori și vânt rece (poarta_zi). Sunetul serii din Actul 1 („poarta”: focul orcilor, mormăieli) nu mai are
 # loc: orcii au plecat.
 sound=poarta|Assets/Audio/Baum/ambianta/poarta_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
+# câmpurile și moara: vântul prin lanuri, aripile morii; noaptea, satul
+sound=campuri|Assets/Audio/Baum/ambianta/campuri.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
+sound=moara|Assets/Audio/Baum/ambianta/moara_vant.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
+# pădurea: ziua și noaptea ei (noaptea de la 21); adâncul pădurii o ia pe a ei. Tabăra: focul ei mereu, peste pădure
+# noaptea (decis de autor în Actul 1)
+sound=padure|Assets/Audio/Baum/ambianta/padure_zi.mp3|Assets/Audio/Baum/ambianta/padure_noapte.mp3|1|1|0|0||
+sound_hour=padure|Assets/Audio/Baum/ambianta/padure_noapte.mp3|21:00|05:00|1|0
+sound=padure_campsite|Assets/Audio/Baum/ambianta/campsite.mp3|Assets/Audio/Baum/ambianta/padure_noapte.mp3|1|1|0|0|Assets/Audio/Baum/ambianta/campsite.mp3|1
+sound_hour=padure_campsite|Assets/Audio/Baum/ambianta/padure_noapte.mp3|21:00|05:00|1|0
 # cât de tare e fiecare fișier față de celelalte (Actul 1: data/aranjare/volume_sunete.json) și ușa încuiată
 file_volume=Assets/Audio/Baum/ambianta/taverna_muzica.mp3|1.05
 file_volume=Assets/Audio/Baum/ambianta/biserica.mp3|0.9

@@ -152,6 +152,17 @@ Propus de Claude:
     - torțe și pânză în vânt.
   - **Ales de Claude**: la fierărie se aude ciocanul doar cât lucrează Bram; la poartă nu mai e sunetul serii cu orcii.
   - 4,5 credite (poarta).
+- **Făcute: câmpurile, moara și pădurea** (18 decembrie 2026; autorul nu le-a văzut încă). Detaliile sunt în `Surse/Baum/README.md`.
+  - **Câmpurile**: Issem la plug dimineața, grâul în vânt.
+  - **Moara**: aripile se învârt (imaginea fără aripi, făcută cu Seedream, și aripile decupate peste ea).
+  - **Pădurea**:
+    - raze de soare cu praf, frunze și licurici;
+    - adâncul pădurii;
+    - tabăra Kaiei, cu Kaia și Ember după program și focul aprins seara.
+  - **Ales de Claude**:
+    - câmpul de arat, ferma de vaci și ușa morii (fără imagini în Actul 1) nu sunt puse;
+    - focul taberei arde seara cât sunt Kaia și Ember treji.
+  - 3 credite (moara).
 
 ## Harta: Aldenor > sector > locuri de interes
 

@@ -1,0 +1,5 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+contur_padure_interior|798.08|456.58|2.0000
+contur_padure_campsite|1506.75|469.11|2.0000

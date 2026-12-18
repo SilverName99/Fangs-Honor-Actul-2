@@ -1,0 +1,7 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+feriga_dreapta|1440.00|781.00|1.0000
+feriga_dreapta_noapte|1440.00|781.00|1.0000
+feriga_stanga|0.00|790.00|1.0000
+feriga_stanga_noapte|0.00|790.00|1.0000
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000

@@ -1,0 +1,18 @@
+# Pădurea (Actul 2), ca în Actul 1 (data/locations.json, zona „padure”; data/aranjare/padure.json): drumul prin pădurea
+# de toamnă, cu poteca spre adâncul pădurii și cea spre tabăra Kaiei. Kaia și Ember sunt la vânătoare 10–14
+# (programul personajelor dat de autor).
+fundal=Surse/Baum/padure/padure_zona.png|Surse/Baum/padure/padure_zona_noaptea.png
+loc=padure_interior|Adâncul pădurii|padure_interior
+contur=padure_interior|0.4426,0.5340 0.4365,0.5581 0.4480,0.5681 0.4668,0.5671 0.4817,0.5738 0.4997,0.5705 0.5161,0.5745 0.5330,0.5738 0.5479,0.5728 0.5522,0.5621 0.5443,0.5364 0.5324,0.5026 0.5240,0.4912 0.5189,0.4739 0.5180,0.4658 0.5084,0.4598 0.5033,0.4618 0.4958,0.4622 0.4898,0.4615 0.4852,0.4715 0.4792,0.4822 0.4715,0.4929 0.4634,0.5066 0.4537,0.5157
+loc=padure_campsite|Locul de campare|padure_campsite
+contur=padure_campsite|0.8676,0.4714 0.8592,0.4897 0.8487,0.4974 0.8473,0.5191 0.8387,0.5345 0.8295,0.5552 0.8213,0.5701 0.8100,0.5927 0.8075,0.6163 0.8056,0.6336 0.8086,0.6418 0.8121,0.6458 0.8170,0.6472 0.8234,0.6495 0.8285,0.6521 0.8333,0.6532 0.8404,0.6542 0.8447,0.6571 0.8511,0.6585 0.8469,0.6492 0.8437,0.6374 0.8394,0.6255 0.8368,0.6169 0.8369,0.6079 0.8442,0.5998 0.8481,0.5869 0.8496,0.5737 0.8588,0.5645 0.8614,0.5568 0.8645,0.5466 0.8629,0.5333 0.8631,0.5210 0.8716,0.5143 0.8706,0.5043 0.8729,0.4883 0.8785,0.4825
+
+# ---- Viața (Claude) ----
+# praful în razele de soare, frunzele arțarilor, licurici pe potecă noaptea, ceața dintre copaci
+praf=480|300|260|480|20|7|17|4
+praf=1350|260|200|300|-10|7|17|3
+frunze=250|120|500|240|3
+frunze=1700|240|420|300|3
+lilieci=960|120|19|5
+licurici=960|820|800|200|4
+ceata=0.55|5|11|450|1080

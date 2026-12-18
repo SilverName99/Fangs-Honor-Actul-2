@@ -1,0 +1,17 @@
+# Adâncul pădurii (Actul 1: padure/interior): poteca vânătorilor, cu urme în noroi. N-are imagine de noapte: se face
+# din zi (nuanța de noapte a Actului 1).
+fundal=Surse/Baum/padure/padure_interior.png
+noapte_din_zi=1
+
+# ferigile din față se mișcă în vânt
+decupaj=feriga_dreapta|1450,1080 1480,960 1560,880 1680,830 1800,800 1920,790 1920,1080
+decupaj=feriga_stanga|0,820 150,800 330,840 420,920 450,1080 0,1080
+vant=feriga_dreapta|0.006|3|0.8
+vant=feriga_stanga|0.006|3|0.9
+
+# ---- Viața (Claude) ----
+praf=1300|250|240|420|-20|7|17|4
+frunze=1200|80|300|160|2
+frunze=100|100|300|200|1.5
+licurici=900|700|900|200|3
+ceata=0.6|5|11|300|900

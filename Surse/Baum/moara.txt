@@ -1,0 +1,24 @@
+# Moara (Actul 2), ca în Actul 1 (data/locations.json, zona „moara”; data/aranjare/moara.json): moara de piatră cu
+# acoperiș de stuf, între lanuri. Aripile se învârt: Seedream 5.5 a făcut imaginea fără aripi (zi și noapte, Claude,
+# 18 decembrie 2026), pusă exact peste cea veche cu Tools/img/aliniaza.py; aripile, decupate din imaginea Actului 1 cu
+# Tools/img/moara_zona.py, se rotesc peste ea.
+fundal=Surse/Baum/moara/moara_turn.png|Surse/Baum/moara/moara_turn_noapte.png
+moara=Surse/Baum/moara/moara_aripi.txt|-
+
+# ușa morii (un loc fără imagine în Actul 1) nu e pusă: n-ar duce nicăieri
+
+# lanurile din stânga și din dreapta se unduiesc în vânt
+decupaj=lan_stanga|0,770 540,770 545,850 0,855
+decupaj=lan_dreapta|1600,770 1920,770 1920,860 1690,860
+vant=lan_stanga|0.003|6|1
+vant=lan_dreapta|0.003|6|1.1
+
+# ---- Viața (Claude) ----
+# făina care plutește în ușa deschisă, ziua
+praf=960|860|120|200|0|7|18|3
+frunze=100|100|220|220|2
+lilieci=1700|200|18.5|5
+licurici=400|820|600|100|3
+licurici=1500|840|600|100|2
+nori=0.3|12
+ceata=0.55|5|10.5|700|1080

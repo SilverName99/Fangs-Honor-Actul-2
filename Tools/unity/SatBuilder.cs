@@ -621,7 +621,8 @@ public static class SatBuilder
     //   licurici=<x>|<y>|<width>|<height>|<per second>            fireflies over that patch at night
     //   nori=<strength 0..1>|<wind px/s>                           cloud shadows by day
     //   ceata=<strength 0..1>|<from>|<to>|<y top>|<y bottom>        the morning mist, low over the fields, lifting
-    //   moara=<sails file (Tools/img/moara.py)>|<piece>              the mill's sails, turning
+    //   moara=<sails file (Tools/img/moara.py)>|<piece>              the mill's sails, turning (in a zone, piece „-”:
+    //                                                               Tools/img/moara_zona.py)
     //   fereastra=<x>|<y>|<w>|<h>|<from>|<to>|<strength>             a window lit from inside, the shape of its panes
     //   lumina=<x>|<y>|<size px>|<from>|<to>|<strength>|<hearths 1/0>|<by day>|<#colour>   a round warm light (a lantern)
     //   foc=<x>|<y>|<size px>|<from>|<to>                           a fire in the hearth: flames and their light
@@ -1206,10 +1207,13 @@ public static class SatBuilder
             var a = F(m["A"][0]).Select(P).ToArray();
             // the picture's y goes down, the scene's up
             Descompune(a[0], -a[1], -a[2], a[3], out float alfa, out float sx, out float sy, out float beta);
-            var piesa = root.GetComponentsInChildren<ZiNoapte>(true).First(z => z.name == "Piesa " + f[1]);
-            int ordine = piesa.zi.sortingOrder - 4;
+            // on the map the sails hang on the mill's piece (just under it); in a zone (no piece, „-”), over the background
+            // and its variants, under the cut-outs and the people
+            bool pePiesa = f.Length > 1 && f[1] != "" && f[1] != "-";
+            var piesa = pePiesa ? root.GetComponentsInChildren<ZiNoapte>(true).First(z => z.name == "Piesa " + f[1]) : null;
+            int ordine = pePiesa ? piesa.zi.sortingOrder - 4 : 10;
             var plan = new GameObject("Aripile morii");
-            plan.transform.SetParent(piesa.transform, false);
+            plan.transform.SetParent(pePiesa ? piesa.transform : viata, false);
             plan.transform.position = Px(b[0], b[1]);
             plan.transform.localRotation = Quaternion.Euler(0f, 0f, alfa);
             plan.transform.localScale = new Vector3(sx, sy, 1f);

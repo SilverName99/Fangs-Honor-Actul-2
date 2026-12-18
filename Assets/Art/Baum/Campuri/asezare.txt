@@ -1,0 +1,7 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+grau|0.00|390.00|1.0000
+grau_noapte|0.00|390.00|1.0000
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+fundal_vz1|0.00|0.00|1.0000
+issem|37.84|329.29|2.0000

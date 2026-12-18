@@ -1,0 +1,10 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+fundal|0.00|0.00|1.0000
+fundal_noapte|0.00|0.00|1.0000
+fundal_vn1|0.00|0.00|1.0000
+kaia|1613.06|523.37|2.0000
+kaia_dupa_amiaza|1057.62|442.04|2.0000
+kaia_doarme|388.17|432.32|2.0000
+ember|1349.76|382.64|1.6456
+ember_dupa_amiaza|1357.40|360.94|1.8716
+ember_doarme|591.89|427.25|1.8716
