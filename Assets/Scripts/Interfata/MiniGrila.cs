@@ -18,6 +18,9 @@ namespace FangsHonor.Interfata
 
         static Color Gol => new Color(0.35f, 0.28f, 0.2f, 0.55f);
 
+        /// <summary>The fine gold frame round each little square (asked by the author; TemaInterfata.celula); null = none.</summary>
+        public static Sprite Chenar;
+
         /// <summary>The two grids side by side, with their labels under them (by default "de unde" and "pe cine").</summary>
         public static MiniGrila Creeaza(Transform parinte, float celula, TMP_FontAsset font, Color text, string deUnde = "de unde", string peCine = "pe cine")
         {
@@ -51,6 +54,14 @@ namespace FangsHonor.Interfata
             var im = Ui.Imagine("Loc", root, null, Gol);
             Ui.Pune(im.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(celula, celula), pos);
             im.raycastTarget = false;
+            if (Chenar != null)
+            {
+                var c = Ui.Imagine("Chenar", im.rectTransform, Chenar);
+                c.type = UnityEngine.UI.Image.Type.Sliced;
+                c.pixelsPerUnitMultiplier = 256f / Mathf.Max(6f, celula) * 0.32f;   // a fine line, whatever the square's size
+                Ui.Umple(c.rectTransform, -celula * 0.1f, -celula * 0.1f);
+                c.raycastTarget = false;
+            }
             return im;
         }
 

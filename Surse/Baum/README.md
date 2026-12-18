@@ -315,3 +315,9 @@ Seara nu se mai aprind geamurile caselor, nici pe hartă (casa lui Vale, fierăr
   - la sătenii cu două picioare, ele trec acum unul pe lângă altul. Fiecare picior e luat din jumătatea lui de desen și mutat până își schimbă locul, cel din față peste celălalt;
   - la cei cu fustă lungă (8 din 16), pasul doar se strânge și se deschide. Două jumătăți de fustă care se încrucișează ar arăta ciudat;
   - `trecatori.py` vede singur care cum e, după lumina dintre gambe.
+
+## Sătenii mai mari, fără porumbei pe hartă (18 decembrie 2026, cerut de autor)
+
+- Sătenii care se plimbă pe harta satului sunt cu 25% mai mari (`trecatori_aproape` și `trecatori_departe` în `harta.aranjare.txt`: 55 și 27,5 px).
+- Zona porumbeilor de pe harta satului e scoasă.
+- Găinile de pe hartă sunt la jumătate (23 px).

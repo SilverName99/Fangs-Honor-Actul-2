@@ -70,6 +70,13 @@ MonoBehaviour:
   cristal: {fileID: 21300000, guid: c655e1cfe8634ff47899dd4770a631c1, type: 3}
   placaOra: {fileID: 21300000, guid: 3313f288801bb044189746a2acf0865e, type: 3}
   banda: {fileID: 21300000, guid: d1400fc2ddbe2a84cadfbfd68a46049a, type: 3}
+  semnCarte: {fileID: 21300000, guid: 7e8a09ccee2203b4584b38d429d17cc5, type: 3}
+  celula: {fileID: 21300000, guid: bcc81afc1b70d124884f286b85889607, type: 3}
+  fundalPortret: {fileID: 21300000, guid: b4c52f1b163c9494c8c348759795d933, type: 3}
+  inelViata: {fileID: 21300000, guid: 3e1344bde5e67b04fa6890349556e114, type: 3}
+  inelGaura: 0.65
+  inelCanalDe: 0.709
+  inelCanalPana: 0.824
   iconRucsac: {fileID: 21300000, guid: fae24259138920345874bf2064566eac, type: 3}
   iconMeniu: {fileID: 21300000, guid: 04c3f414088395f4c98795e02e28a681, type: 3}
   iconEcranComplet: {fileID: 21300000, guid: 246fad89ab77bce409da8104294a36ba, type: 3}

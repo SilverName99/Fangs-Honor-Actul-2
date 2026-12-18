@@ -69,9 +69,9 @@ namespace FangsHonor.Sat
             b.type = Image.Type.Sliced;
             b.pixelsPerUnitMultiplier = 1.5f;
             b.raycastTarget = false;
-            Ui.Pune(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(340f, 62f), new Vector2(0f, 0f));
-            var t = Ui.Text("Titlu", b.rectTransform, "Inventarul", 30f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
-            Ui.Umple(t.rectTransform, 70f, 6f);
+            Ui.Pune(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(290f, 53f), new Vector2(0f, 0f));
+            var t = Ui.Text("Titlu", b.rectTransform, "Inventarul", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
+            Ui.Umple(t.rectTransform, 60f, 5f);
             m_Continut = Ui.Nou("Continut", m_Panou);
             Ui.Umple(m_Continut);
 
@@ -149,7 +149,7 @@ namespace FangsHonor.Sat
 
         void Echipament()
         {
-            Text(m_Continut, "Echipamentul", 26f, Auriu, new Vector2(40f, -46f), new Vector2(640f, 36f), TextAlignmentOptions.TopLeft, true);
+            Text(m_Continut, "Echipamentul", 22f, Auriu, new Vector2(40f, -46f), new Vector2(640f, 36f), TextAlignmentOptions.TopLeft, true);
             Text(m_Continut, "<i>Arma, setul (cap, haină, pantaloni: cu tot setul, personajul arată altfel) și armura, cu nivelul ei.</i>", 16f, Stins,
                  new Vector2(40f, -84f), new Vector2(660f, 44f), TextAlignmentOptions.TopLeft);
             var membri = Grupul.Membri.Where(m => m.fisa != null).ToList();
@@ -166,14 +166,20 @@ namespace FangsHonor.Sat
                 Caseta(m_Continut, new Vector2(190f, y), 112f, f.arma, f.arma == null, "Arma",
                        $"Daune {f.dauneMin}–{f.dauneMax}  ·  Precizie {f.precizie}  ·  Critic {f.critic}%");
                 Text(m_Continut, "Arma", 15f, Stins, new Vector2(190f, y - 116f), new Vector2(112f, 22f), TextAlignmentOptions.Center);
-                // the set
-                bool areSet = f.set != null;
-                Caseta(m_Continut, new Vector2(320f, y), 112f, f.set, !areSet, areSet ? f.numeSet : "Fără set",
-                       areSet ? "Capul, haina și pantalonii, împreună: personajul arată altfel." : "Încă nu are un set întreg (cap, haină, pantaloni). Se găsesc sau se cumpără pe drum.");
+                // the set: the hunter's, if he wears it whole; a click opens his gear in the book
+                bool areSet = Echipamentul.AreSetul(m);
+                int piese = Echipamentul.PieseSetVanator.Count(id => Echipamentul.Poarta(m, id));
+                var cs = Caseta(m_Continut, new Vector2(320f, y), 112f, areSet ? Resources.Load<Sprite>("Echipament/Mantie") : null, !areSet,
+                                areSet ? Echipamentul.SetVanator : "Fără set întreg",
+                                (areSet ? $"Capul, haina și pantalonii, împreună: +{Echipamentul.BonusSet} armură, iar personajul arată altfel." : $"{Echipamentul.SetVanator}: {piese} din 3 piese.") +
+                                "\n<i>Un clic: echipamentul lui.</i>");
+                var mb = m;
+                LaMouse.Pe(cs.gameObject).clic = () => { Arata(false); m_Ui.DeschideEchipamentul(mb); };
                 Text(m_Continut, "Setul", 15f, Stins, new Vector2(320f, y - 116f), new Vector2(112f, 22f), TextAlignmentOptions.Center);
                 // the armour and its level, as three diamonds
                 int nivel = Mathf.Clamp(f.NivelArmura, 1, FisaLuptator.NivelMaxim);
-                Text(m_Continut, $"<b>Armura</b>\n{(string.IsNullOrEmpty(f.numeArmura) ? "—" : f.numeArmura)}\n<color=#{ColorUtility.ToHtmlStringRGB(Stins)}>{f.ArmuraCuNivel} armură</color>", 18f, Crem,
+                int ech = Echipamentul.Armura(m);
+                Text(m_Continut, $"<b>Armura</b>\n{(string.IsNullOrEmpty(f.numeArmura) ? "—" : f.numeArmura)}\n<color=#{ColorUtility.ToHtmlStringRGB(Stins)}>{f.ArmuraCuNivel} armură{(ech > 0 ? $" + {ech} din echipament" : "")}</color>", 18f, Crem,
                      new Vector2(456f, y - 4f), new Vector2(240f, 80f), TextAlignmentOptions.TopLeft);
                 for (int k = 0; k < FisaLuptator.NivelMaxim; k++)
                 {
@@ -196,7 +202,7 @@ namespace FangsHonor.Sat
         void Rucsac()
         {
             float x0 = 770f;
-            Text(m_Continut, "Rucsacul grupului", 26f, Auriu, new Vector2(x0, -46f), new Vector2(460f, 36f), TextAlignmentOptions.TopLeft, true);
+            Text(m_Continut, "Rucsacul grupului", 22f, Auriu, new Vector2(x0, -46f), new Vector2(460f, 36f), TextAlignmentOptions.TopLeft, true);
             // the coins, beside the title
             var mon = Ui.Imagine("Monede", m_Continut, m_Tema.iconMonede);
             mon.preserveAspect = true;
@@ -205,14 +211,19 @@ namespace FangsHonor.Sat
             Text(m_Continut, $"{Grupul.Monede} <size=75%>monede</size>", 22f, Auriu, new Vector2(x0 + 560f, -46f), new Vector2(160f, 36f), TextAlignmentOptions.TopLeft);
 
             // what is in it: the rations and the wood, then the fight items
+            // in the style of Act 1's items (asked by the author)
+            Sprite Item(string n, Sprite altfel) => Resources.Load<Sprite>("Echipament/" + n) ?? altfel;
             var lucruri = new List<(Sprite icon, int cate, string nume, string text)>
             {
-                (m_Tema.iconRatii, Grupul.Ratii, "Rații", $"Mâncare și băutură: una pe personaj pe zi. Ajung {Grupul.ZileRatii} {(Grupul.ZileRatii == 1 ? "zi" : "zile")}."),
-                (m_Tema.iconLemne, Grupul.Lemne, "Lemne", "Brațe de lemne uscate: unul arde o noapte la tabără."),
+                (Item("Ratii", m_Tema.iconRatii), Grupul.Ratii, "Rații", $"Mâncare și băutură: una pe personaj pe zi. Ajung {Grupul.ZileRatii} {(Grupul.ZileRatii == 1 ? "zi" : "zile")}."),
+                (Item("Lemne", m_Tema.iconLemne), Grupul.Lemne, "Lemne", "Brațe de lemne uscate: unul arde o noapte la tabără."),
             };
             if (m_Obiecte != null)
                 foreach (var o in m_Obiecte.obiecte)
                     if (o != null && o.cate > 0) lucruri.Add((o.iconita, o.cate, o.nume, o.descriere + "\n<i>Se folosește în luptă.</i>"));
+            // the gear nobody wears (put on in the book, on the page of each one's gear)
+            foreach (var p in Echipamentul.Rucsac)
+                lucruri.Add((p.Sprite, 1, p.nume, (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + $"\n<i>Se poartă la: {Echipamentul.NumeLoc[(int)p.loc].ToLowerInvariant()}; se pune din echipament (un clic pe set).</i>"));
             lucruri.RemoveAll(l => l.cate <= 0);
 
             const float m = 100f, pas = 110f;

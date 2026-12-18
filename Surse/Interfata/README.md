@@ -304,3 +304,22 @@ Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar refer
   - rațiile, lemnele și obiectele de luptă (poțiunile, pansamentele, pâinea) la vedere, cu câte sunt; monedele lângă titlu;
   - pe jos are 12 locuri. Șaua zimbracului (după sătucul cu cai) și a calului dau încă câte 6 (decis de autor: șaua dă loc în inventar), arătate deocamdată închise, cu lacăt. Câte locuri sunt e PROVIZORIU (propus de Claude).
 - Obiectele vin din aceeași listă ca în luptă (`Assets/Date/ObiecteGrup.asset`, `items=` în `Surse/Baum/sat.txt`).
+
+## A doua trecere, după ce a văzut autorul (18 decembrie 2026)
+
+- **Fețele grupului** sunt mai distanțate, în bară și în carte. Monedele stau sub rații.
+- **Rama vieții și armurii**: generată (Seedream 5.5; `generate`: `v2/inel_b.png`). E un cerc de bronz și aur, cu un canal întunecat în care curg viața (roșu) și armura (gri), și romburi sus și jos. Gaura și canalul sunt măsurate (`inelGaura`, `inelCanalDe`, `inelCanalPana` în `Surse/interfata.txt`). Toate fețele cu viață o folosesc, și în luptă.
+- **Semnele de carte**: catifea albastră cu chenar auriu fin și un romb (`SemnCarte.png`, 9-slice), în locul plăcuței cu patru nituri. „Închide” din carte stă pe banda albastră.
+- **Ramele cu imagini** (portretul, imaginea abilității): imaginea stă acum sub rama aurie subțire a portretelor din luptă, tăiată exact la deschizătura ei. Dedesubt e un fundal nou, generat: catifea albastră cu o lumină caldă și filigran auriu în colțuri (`FundalPortret.png`).
+- **Pătrățelele grilelor** („de unde”, „pe cine”, „pe ai noștri”) au fiecare un chenar auriu fin (`Celula.png`, generat).
+- **Titlurile** (numele locului, „Inventarul” și celelalte) sunt cu 15% mai mici.
+- **Fișa de la mouse** stă acum deasupra inventarului și a cărții.
+- **Iconițele rucsacului și ale echipamentului** sunt în stilul obiectelor din Actul 1 (cerut de autor): pictate realist, fără contur. Sunt generate cu patru obiecte din Actul 1 ca referință (`scut_lemn`, `vesta_piele`, `gluga`, `jambiere_piele`), în două foi de câte 8: scutul, vesta, roba, tunica, trei perechi de pantaloni, mantia, căciula, gambesonul, coiful, pumnalul, rațiile, lemnele, plosca, ceaunul. O primă foaie, cu contur, a rămas nefolosită.
+- **Echipamentul fiecăruia**, într-o fereastră a lui (cerut de autor: ca la Vale în Actul 1, cu drag&drop, personajul în A-pose; nu în carte). Se deschide din „Echipamentul lui ›” (în carte, sub „Abilitățile lui”) sau cu un clic pe setul din inventar (`EchipamentulGrupului.cs`):
+  - **Personajul** stă în mijloc, în A-pose, pe catifea, în rama aurie. Vale și Elian au A-pose-ul din Actul 1, Finn pe cel nou al autorului (cerut de autor).
+  - **Cele cinci locuri** (capul, haina, arma, pantalonii, mâna a doua) sunt în jurul lui, legate printr-o linie aurie de unde stau pe el.
+  - **În dreapta, rucsacul grupului**: o piesă se trage pe locul ei, și locurile potrivite se aprind; ce era acolo trece în rucsac. O piesă trasă înapoi intră în rucsac, iar pe un loc greșit apare un mesaj. Un clic face același lucru.
+  - **Sub rucsac, setul de vânător**: căciula, mantia și pantalonii de piele, bifate când le poartă. Toate trei dau +1 armură.
+  - **PROVIZORIU** (propus de Claude): piesele, armura lor și setul. Armura din echipament se vede, dar încă nu intră în luptă, iar înfățișarea cu tot setul vine când se desenează.
+- `python Tools/img/interfata_v2.py` taie și pregătește toate piesele noi.
+- **Credite**: 20 (1080,25 → 1060,25). Interfața are acum 46,5 din cele 100.

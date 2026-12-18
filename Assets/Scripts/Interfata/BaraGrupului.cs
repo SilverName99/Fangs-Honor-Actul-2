@@ -43,7 +43,7 @@ namespace FangsHonor.Interfata
             var forme = new Forme();
             var membri = Grupul.Membri;
             b.m_Fete = new Medalion[membri.Count];
-            float pas = Medalion.Latime(d, true) + 8f;
+            float pas = Medalion.Latime(d, true) + 18f;   // room between the rings (asked by the author)
             for (int i = 0; i < membri.Count; i++)
             {
                 var m = Medalion.Creeaza(root, tema, forme, d, true);
@@ -62,7 +62,8 @@ namespace FangsHonor.Interfata
             float y = -pas - d * 0.42f;
             b.m_Ratii = Placa(root, tema, tema.iconRatii, new Vector2(0f, y), new Vector2(262f, 50f), "Rațiile",
                               "O rație pe personaj pe zi, din mâncare și băutură (decis de autor). Arată câte sunt și pentru câte zile ajung.", b);
-            b.m_Monede = Placa(root, tema, tema.iconMonede, new Vector2(270f, y), new Vector2(150f, 50f), "Monedele",
+            // the coins under the rations (asked by the author)
+            b.m_Monede = Placa(root, tema, tema.iconMonede, new Vector2(0f, y - 56f), new Vector2(150f, 50f), "Monedele",
                                "În sate, în sătuc și la Altaris tot se cumpără și se plătește.", b);
             b.Actualizeaza();
             return b;

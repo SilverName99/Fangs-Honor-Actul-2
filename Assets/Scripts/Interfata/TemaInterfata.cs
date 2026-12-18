@@ -106,6 +106,16 @@ namespace FangsHonor.Interfata
         public Sprite placaOra;
         [Tooltip("Banda albastră lungă, cu vârfuri și romburi: numele locului și „Înapoi” (9-slice pe lățime).")]
         public Sprite banda;
+        [Tooltip("Semnul de carte din catifea albastră cu chenar auriu (în locul plăcuței cu nituri, care nu i-a plăcut autorului; 9-slice pe lățime).")]
+        public Sprite semnCarte;
+        [Tooltip("Chenarul fin auriu al fiecărui pătrățel din grilele abilităților (cerut de autor; 9-slice).")]
+        public Sprite celula;
+        [Tooltip("Fundalul din spatele portretelor și al imaginilor abilităților, în carte (catifea albastră cu lumină caldă).")]
+        public Sprite fundalPortret;
+        [Tooltip("Rama vieții și armurii din jurul fețelor (cerută de autor): canalul ei întunecat ține viața și armura.")]
+        public Sprite inelViata;
+        [Tooltip("Rama vieții: cât din jumătatea ei e gaura (fața) și între ce raze e canalul (din jumătatea ei).")]
+        public float inelGaura = 0.65f, inelCanalDe = 0.709f, inelCanalPana = 0.824f;
 
         [Header("Iconițele Actului 2 (afară din luptă)")]
         [Tooltip("Generate după iconițele luptei (Tools/img/iconite_actul2.py): butoanele de sus, proviziile, semnele drumului, tabăra.")]

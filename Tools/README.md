@@ -307,3 +307,7 @@ Exemplele din capul fișierelor sunt pentru Git Bash. În Windows PowerShell 5.1
 ## Tabăra de noapte: `Tools/img/tabara.py`
 
 Din imaginile generate în `Surse/Tabara/generate`, fiecare tabără cu focul stins e pusă exact peste cea cu focul aprins (`aliniaza.py`). Toate patru sunt aduse la 1920×1080, în `Assets/Art/Tabara/`. Detaliile: `Surse/Tabara/README.md`.
+
+## Piesele celei de-a doua treceri prin interfață: `Tools/img/interfata_v2.py`
+
+Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul de carte, chenarul pătrățelelor, fundalul portretelor, rama vieții, iconițele echipamentului și ale rucsacului (două foi de 2×4). Pregătește și A-pose-urile din `Surse/Echipament`. Totul ajunge în `Assets/Art/Interfata` și `Assets/Resources/Echipament`. Detaliile: `Surse/Interfata/README.md`.

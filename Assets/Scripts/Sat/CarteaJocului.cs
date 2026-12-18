@@ -6,6 +6,7 @@ using FangsHonor.Lumina;
 using FangsHonor.Lupta;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace FangsHonor.Sat
@@ -26,6 +27,7 @@ namespace FangsHonor.Sat
         static string Hex(Color c) => ColorUtility.ToHtmlStringRGB(c);
 
         static readonly string[] k_Semne = { "Grupul", "Abilitățile", "Misiunile", "Jurnalul" };
+        const float k_SemnX = 236f, k_SemnPas = 250f, k_SemnL = 216f;
 
         /// <summary>The book is open somewhere (the walk waits, Esc closes it).</summary>
         public static bool Deschisa { get; private set; }
@@ -41,13 +43,21 @@ namespace FangsHonor.Sat
         Grupul.Membru m_Ales;
         int m_PaginaJurnal = -1;
 
-        public static CarteaJocului Creeaza(RectTransform canvas, TemaInterfata tema)
+        Action<string, string> m_Fisa;
+        Action<Grupul.Membru> m_Echipament;
+
+        /// <summary>The book, hidden; <paramref name="fisa"/> shows the card at the mouse (title, text; null hides it),
+        /// <paramref name="echipament"/> opens one's gear in its own window (asked by the author: not in the book).</summary>
+        public static CarteaJocului Creeaza(RectTransform canvas, TemaInterfata tema, Action<string, string> fisa = null, Action<Grupul.Membru> echipament = null)
         {
             var root = Ui.Nou("Cartea", canvas);
             Ui.Umple(root);
             var c = root.gameObject.AddComponent<CarteaJocului>();
             c.m_Tema = tema;
+            c.m_Fisa = fisa;
+            c.m_Echipament = echipament;
             c.m_Forme = new Forme();
+            MiniGrila.Chenar = tema.celula;   // the fine gold frame round each little square (asked by the author)
             var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, 0.6f));
             Ui.Umple(umbra.rectTransform, -10f, -10f);
             LaMouse.Pe(umbra.gameObject).clic = () => c.Arata(false);
@@ -63,16 +73,19 @@ namespace FangsHonor.Sat
             var carte = Ui.Imagine("Carte", transform, m_Tema.cartea);
             m_Carte = carte.rectTransform;
             Ui.Pune(m_Carte, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(k_L, k_H), new Vector2(0f, -6f));
-            // the bookmarks, sticking out over the top of the book
+            // the bookmarks of navy velvet with a gold edge (asked by the author: not the plate with four rivets),
+            // sticking out over the top of the book
             for (int i = 0; i < k_Semne.Length; i++)
             {
                 int k = i;
-                var s = Ui.Imagine("Semn " + k_Semne[i], m_Carte, m_Tema.eticheta);
+                var s = Ui.Imagine("Semn " + k_Semne[i], m_Carte, m_Tema.semnCarte != null ? m_Tema.semnCarte : m_Tema.eticheta);
                 s.type = Image.Type.Sliced;
-                Ui.Pune(s.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 0f), new Vector2(200f, 54f), new Vector2(250f + i * 230f, -38f));
+                s.pixelsPerUnitMultiplier = m_Tema.semnCarte != null ? 4.2f : 1f;
+                Ui.Pune(s.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 0f), new Vector2(k_SemnL, 62f), new Vector2(k_SemnX + i * k_SemnPas, -40f));
                 s.transform.SetAsFirstSibling();   // behind the book: they come out from between its pages
-                var t = Ui.Text("Text", s.rectTransform, k_Semne[i], 21f, new Color(0.97f, 0.9f, 0.76f), TextAlignmentOptions.Center, m_Tema.FontTitlu);
-                Ui.Umple(t.rectTransform, 8f, 4f);
+                var t = Ui.Text("Text", s.rectTransform, k_Semne[i], 19f, new Color(1f, 0.84f, 0.5f), TextAlignmentOptions.Center, m_Tema.FontTitlu);
+                Ui.Umple(t.rectTransform, 18f, 6f);
+                t.rectTransform.offsetMax = new Vector2(t.rectTransform.offsetMax.x, -12f);   // under the gold edge at the top
                 var lm = LaMouse.Pe(s.gameObject);
                 lm.clic = () => Fila(k);
                 lm.intra = () => { if (m_Fila != k) s.color = new Color(1f, 0.92f, 0.78f); };
@@ -82,14 +95,16 @@ namespace FangsHonor.Sat
             m_Pagina = Ui.Nou("Pagini", m_Carte);
             Ui.Umple(m_Pagina);
 
-            var inchide = Ui.Imagine("Inchide", m_Carte, m_Tema.eticheta);
+            // "Închide" on the blue band, as the other buttons out of the fight
+            var inchide = Ui.Imagine("Inchide", m_Carte, m_Tema.banda != null ? m_Tema.banda : m_Tema.eticheta);
             inchide.type = Image.Type.Sliced;
-            Ui.Pune(inchide.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(180f, 56f), new Vector2(-170f, 86f));
-            var it = Ui.Text("Text", inchide.rectTransform, "Închide", 19f, new Color(0.97f, 0.9f, 0.76f), TextAlignmentOptions.Center, m_Tema.FontTitlu);
-            Ui.Umple(it.rectTransform, 8f, 4f);
+            inchide.pixelsPerUnitMultiplier = m_Tema.banda != null ? 2.2f : 1f;
+            Ui.Pune(inchide.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(200f, 52f), new Vector2(-160f, 84f));
+            var it = Ui.Text("Text", inchide.rectTransform, "Închide", 20f, new Color(1f, 0.84f, 0.5f), TextAlignmentOptions.Center, m_Tema.FontTitlu);
+            Ui.Umple(it.rectTransform, 40f, 2f);
             var im = LaMouse.Pe(inchide.gameObject);
             im.clic = () => Arata(false);
-            im.intra = () => inchide.color = new Color(1f, 0.92f, 0.75f);
+            im.intra = () => inchide.color = new Color(1.2f, 1.15f, 1.05f);
             im.iese = () => inchide.color = Color.white;
         }
 
@@ -114,7 +129,7 @@ namespace FangsHonor.Sat
             for (int k = 0; k < m_SemneImg.Count; k++)
             {
                 m_SemneImg[k].color = k == i ? Color.white : new Color(0.72f, 0.66f, 0.6f);
-                m_SemneImg[k].rectTransform.anchoredPosition = new Vector2(250f + k * 230f, k == i ? -30f : -38f);
+                m_SemneImg[k].rectTransform.anchoredPosition = new Vector2(k_SemnX + k * k_SemnPas, k == i ? -30f : -40f);
             }
             foreach (Transform c in m_Pagina) Destroy(c.gameObject);
             switch (i)
@@ -139,24 +154,53 @@ namespace FangsHonor.Sat
 
         void Titluri(string stanga, string dreapta)
         {
-            Text(stanga, 34f, new Vector2(170f, -86f), new Vector2(540f, 44f), TextAlignmentOptions.Center, true);
-            Text(dreapta, 34f, new Vector2(790f, -86f), new Vector2(560f, 44f), TextAlignmentOptions.Center, true);
+            Text(stanga, 29f, new Vector2(170f, -88f), new Vector2(540f, 40f), TextAlignmentOptions.Center, true);
+            Text(dreapta, 29f, new Vector2(790f, -88f), new Vector2(560f, 40f), TextAlignmentOptions.Center, true);
         }
 
         void Fete(float y, Action<Grupul.Membru> ales)
         {
             var membri = Grupul.Membri.Where(x => x.fisa != null).ToList();
-            float start = 440f - (membri.Count - 1) * 40f;
+            // the rings apart, not touching (asked by the author)
+            float pas = Medalion.Latime(58f, true) + 16f;
+            float start = 440f - (membri.Count - 1) * pas / 2f;
             for (int i = 0; i < membri.Count; i++)
             {
                 var mb = membri[i];
                 var med = Medalion.Creeaza(m_Pagina, m_Tema, m_Forme, 58f, false, true);
                 med.ArataMembru(mb);
                 med.Marcheaza(mb == m_Ales ? Medalion.Semn.Curent : Medalion.Semn.Niciunul);
-                Ui.Pune((RectTransform)med.transform, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(58f, 58f), new Vector2(start + i * 80f, y));
+                Ui.Pune((RectTransform)med.transform, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(58f, 58f), new Vector2(start + i * pas, y));
                 var lm = LaMouse.Pe(med.transform.Find("Fond").gameObject);
                 lm.clic = () => ales(mb);
             }
+        }
+
+        /// <summary>
+        /// A picture framed (asked by the author: the pictures sat badly in their frames): the velvet backdrop, the
+        /// picture over it, cut to the frame's opening, and the thin gold frame of the fight's portraits on top.
+        /// Returns where the picture goes.
+        /// </summary>
+        RectTransform Rama(Vector2 pos, Vector2 marime, Transform parinte = null)
+        {
+            var c = Ui.Nou("Rama", parinte != null ? parinte : m_Pagina);
+            Ui.Pune(c, new Vector2(0f, 1f), new Vector2(0f, 1f), marime, pos);
+            var interior = Ui.Nou("Interior", c);
+            Ui.Umple(interior, 7f, 7f);
+            interior.gameObject.AddComponent<RectMask2D>();
+            var fond = Ui.Imagine("Fond", interior, m_Tema.fundalPortret, m_Tema.fundalPortret != null ? Color.white : new Color(0.1f, 0.12f, 0.22f));
+            fond.raycastTarget = false;
+            var fit = fond.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = 0.75f;
+            var continut = Ui.Nou("Continut", interior);
+            Ui.Umple(continut);
+            var r = Ui.Imagine("Chenar", c, m_Tema.ramaAbilitate != null ? m_Tema.ramaAbilitate : m_Tema.rama);
+            r.type = Image.Type.Sliced;
+            r.pixelsPerUnitMultiplier = 4f;
+            r.raycastTarget = false;
+            Ui.Umple(r.rectTransform);
+            return continut;
         }
 
         void Ornament(float x, float y)
@@ -187,14 +231,8 @@ namespace FangsHonor.Sat
             var f = m_Ales?.fisa;
             if (f == null) return;
             // his portrait in the frame, and his numbers beside it
-            var rama = Ui.Imagine("Rama", m_Pagina, m_Tema.rama);
-            rama.raycastTarget = false;
-            Ui.Pune(rama.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(250f, 340f), new Vector2(180f, -228f));
-            var fond = Ui.Imagine("Fond", rama.rectTransform, null, new Color(0.18f, 0.12f, 0.08f, 1f));
-            Ui.Umple(fond.rectTransform, 16f, 16f);
-            fond.gameObject.AddComponent<RectMask2D>();
-            fond.raycastTarget = false;
-            var portret = Ui.Imagine("Portret", fond.rectTransform, f.portret != null ? f.portret : f.fata);
+            var loc = Rama(new Vector2(180f, -228f), new Vector2(250f, 340f));
+            var portret = Ui.Imagine("Portret", loc, f.portret != null ? f.portret : f.fata);
             portret.raycastTarget = false;
             var fit = portret.gameObject.AddComponent<AspectRatioFitter>();   // fills the frame, cut at the edges
             fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
@@ -208,6 +246,11 @@ namespace FangsHonor.Sat
             var abil = Text($"<u>Abilitățile lui</u> ›", 19f, new Vector2(170f, -650f), new Vector2(540f, 30f), TextAlignmentOptions.Center);
             abil.raycastTarget = true;
             LaMouse.Pe(abil.gameObject).clic = () => Fila(1);
+            // his gear, in its own window (asked by the author: a button under "Abilitățile lui")
+            var ech = Text($"<u>Echipamentul lui</u> ›", 19f, new Vector2(170f, -690f), new Vector2(540f, 30f), TextAlignmentOptions.Center);
+            ech.raycastTarget = true;
+            var mb = m_Ales;
+            LaMouse.Pe(ech.gameObject).clic = () => { Arata(false); m_Echipament?.Invoke(mb); };
 
             // the right page: who he is, why he goes, how much he trusts Vale
             string s = $"<i>{f.descriere}</i>";
@@ -250,14 +293,8 @@ namespace FangsHonor.Sat
             }
             Ornament(440f, -386f);
             // the ability under the mouse, explained, with its picture and its grids
-            var ilustr = Ui.Imagine("Ilustratie", m_Pagina, m_Tema.rama);
-            Ui.Pune(ilustr.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(208f, 300f), new Vector2(176f, -446f));
-            ilustr.raycastTarget = false;
-            var fond = Ui.Imagine("Fond", ilustr.rectTransform, null, new Color(0.18f, 0.12f, 0.08f, 1f));
-            Ui.Umple(fond.rectTransform, 16f, 16f);
-            fond.gameObject.AddComponent<RectMask2D>();
-            fond.raycastTarget = false;
-            m_DetImagine = Ui.Imagine("Imagine", fond.rectTransform, null);
+            var ilustr = Rama(new Vector2(176f, -446f), new Vector2(208f, 300f));
+            m_DetImagine = Ui.Imagine("Imagine", ilustr, null);
             Ui.Umple(m_DetImagine.rectTransform);
             m_DetImagine.preserveAspect = true;
             m_DetImagine.raycastTarget = false;

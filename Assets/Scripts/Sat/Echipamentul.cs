@@ -1,0 +1,144 @@
+using System.Collections.Generic;
+using System.Linq;
+using FangsHonor.Lupta;
+using UnityEngine;
+
+namespace FangsHonor.Sat
+{
+    /// <summary>
+    /// Each one's gear (interfata_actul2.md: the weapon, the set of head, coat and trousers, with which the character
+    /// looks different, and the armour), and the pieces in the group's backpack, moved by drag and drop in the book
+    /// (asked by the author, as Vale's gear in Act 1). PROVISIONAL (proposed by Claude): the pieces, their armour and the
+    /// hunter's set, until the story and the shops bring theirs; the armour they give is shown, not yet added in the
+    /// fight. Kept while the game runs (no saves yet). The icons are in Assets/Resources/Echipament.
+    /// </summary>
+    public static class Echipamentul
+    {
+        public enum Loc { Cap, Haina, Pantaloni, Arma, Mana }
+
+        public static readonly string[] NumeLoc = { "Capul", "Haina", "Pantalonii", "Arma", "Mâna a doua" };
+
+        public class Piesa
+        {
+            public string id, nume, iconita, descriere, set;
+            public Loc loc;
+            public int armura;
+            /// <summary>His own, from the start (his weapon): it doesn't leave him.</summary>
+            public bool fixa;
+            public Sprite Sprite => string.IsNullOrEmpty(iconita) ? null : Resources.Load<Sprite>("Echipament/" + iconita);
+        }
+
+        /// <summary>The hunter's set (PROVISIONAL): the three together give a little more armour, and a new look once drawn.</summary>
+        public const string SetVanator = "Setul de vânător";
+        public static readonly string[] PieseSetVanator = { "caciula", "mantie", "pantaloni_piele" };
+        public const int BonusSet = 1;
+
+        static Dictionary<string, Dictionary<Loc, Piesa>> s_Purtat;
+        static List<Piesa> s_Rucsac;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Uita()
+        {
+            s_Purtat = null;
+            s_Rucsac = null;
+        }
+
+        static Piesa P(string id, string nume, Loc loc, string iconita, int armura, string descriere, string set = null) =>
+            new Piesa { id = id, nume = nume, loc = loc, iconita = iconita, armura = armura, descriere = descriere, set = set };
+
+        static void Incepe()
+        {
+            if (s_Purtat != null) return;
+            s_Purtat = new Dictionary<string, Dictionary<Loc, Piesa>>
+            {
+                ["Vale"] = new Dictionary<Loc, Piesa>
+                {
+                    [Loc.Mana] = P("scut", "Scutul de lemn", Loc.Mana, "Scut", 1, "Scutul lui rotund, cu bordura și umbo de fier."),
+                    [Loc.Haina] = P("vesta", "Vesta de piele", Loc.Haina, "Vesta", 0, "Vesta lui de piele, peste cămașă: armura lui de acum."),
+                    [Loc.Pantaloni] = P("pantaloni_panza", "Pantaloni de pânză", Loc.Pantaloni, "PantaloniPanza", 0, "Pantaloni de pânză groasă, de drum."),
+                },
+                ["Fratele Elian"] = new Dictionary<Loc, Piesa>
+                {
+                    [Loc.Haina] = P("roba", "Roba Cercului Luminii", Loc.Haina, "Roba", 0, "Roba de călugăr, cu pieptarul albastru și rombul de aur al Cercului."),
+                },
+                ["Finn"] = new Dictionary<Loc, Piesa>
+                {
+                    [Loc.Haina] = P("tunica", "Tunica din piele de mistreț", Loc.Haina, "Tunica", 0, "Cusută de Miriam după eliberarea satului, cu cureaua cu trei cuțite de aruncat."),
+                    [Loc.Pantaloni] = P("pantaloni_peticiti", "Pantaloni peticiți", Loc.Pantaloni, "PantaloniPeticiti", 0, "Din aceeași piele de mistreț, peticiți."),
+                },
+            };
+            s_Rucsac = new List<Piesa>
+            {
+                P("caciula", "Căciulă de blană", Loc.Cap, "Caciula", 1, "Ține de cald pe drum.", SetVanator),
+                P("mantie", "Mantie de lână", Loc.Haina, "Mantie", 1, "O mantie groasă, cu glugă, pentru nopțile reci.", SetVanator),
+                P("pantaloni_piele", "Pantaloni de piele", Loc.Pantaloni, "PantaloniPiele", 1, "Cu apărători la genunchi.", SetVanator),
+                P("gambeson", "Gambeson", Loc.Haina, "Gambeson", 2, "Haină groasă, căptușită, care oprește o lovitură."),
+                P("coif", "Coif de fier", Loc.Cap, "Coif", 2, "Coif deschis, cu apărătoare de nas."),
+                P("pumnal", "Pumnal", Loc.Mana, "Pumnal", 0, "Un pumnal de oțel, pentru mâna a doua."),
+            };
+        }
+
+        static string Cheie(Grupul.Membru m) => m?.fisa != null ? m.fisa.nume : "";
+
+        /// <summary>What a member wears at a place (null = nothing). The weapon is his own, from his sheet.</summary>
+        public static Piesa Purtat(Grupul.Membru m, Loc loc)
+        {
+            Incepe();
+            if (loc == Loc.Arma && m?.fisa != null)
+                return new Piesa { id = "arma_" + m.fisa.nume, nume = "Arma lui", loc = Loc.Arma, fixa = true, descriere = $"Daune {m.fisa.dauneMin}–{m.fisa.dauneMax} · precizie {m.fisa.precizie} · critic {m.fisa.critic}%" };
+            return s_Purtat.TryGetValue(Cheie(m), out var d) && d.TryGetValue(loc, out var p) ? p : null;
+        }
+
+        public static IReadOnlyList<Piesa> Rucsac
+        {
+            get
+            {
+                Incepe();
+                return s_Rucsac;
+            }
+        }
+
+        /// <summary>Puts a piece from the backpack (or from another place of his) on a member: what was there goes to the backpack.</summary>
+        public static bool Pune(Grupul.Membru m, Piesa p, Loc loc)
+        {
+            Incepe();
+            if (p == null || p.fixa || p.loc != loc) return false;
+            var cheie = Cheie(m);
+            if (!s_Purtat.TryGetValue(cheie, out var d)) s_Purtat[cheie] = d = new Dictionary<Loc, Piesa>();
+            // off from wherever it was: the backpack or someone (him or another)
+            s_Rucsac.Remove(p);
+            foreach (var alt in s_Purtat.Values)
+                foreach (var k in alt.Where(kv => kv.Value == p).Select(kv => kv.Key).ToList()) alt.Remove(k);
+            if (d.TryGetValue(loc, out var vechi) && vechi != null) s_Rucsac.Add(vechi);
+            d[loc] = p;
+            return true;
+        }
+
+        /// <summary>Takes a piece off a member, into the backpack.</summary>
+        public static bool Scoate(Grupul.Membru m, Loc loc)
+        {
+            Incepe();
+            if (!s_Purtat.TryGetValue(Cheie(m), out var d) || !d.TryGetValue(loc, out var p) || p == null || p.fixa) return false;
+            d.Remove(loc);
+            s_Rucsac.Add(p);
+            return true;
+        }
+
+        /// <summary>The armour his pieces add (the set's bonus included).</summary>
+        public static int Armura(Grupul.Membru m)
+        {
+            Incepe();
+            if (!s_Purtat.TryGetValue(Cheie(m), out var d)) return 0;
+            return d.Values.Where(p => p != null).Sum(p => p.armura) + (AreSetul(m) ? BonusSet : 0);
+        }
+
+        /// <summary>He wears the whole hunter's set.</summary>
+        public static bool AreSetul(Grupul.Membru m) => PieseSetVanator.All(id => Poarta(m, id));
+
+        public static bool Poarta(Grupul.Membru m, string id)
+        {
+            Incepe();
+            return s_Purtat.TryGetValue(Cheie(m), out var d) && d.Values.Any(p => p != null && p.id == id);
+        }
+    }
+}

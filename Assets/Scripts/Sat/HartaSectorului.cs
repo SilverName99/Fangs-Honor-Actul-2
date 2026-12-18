@@ -501,7 +501,7 @@ namespace FangsHonor.Sat
             m_Card = f.rectTransform;
             m_CardGrup = f.gameObject.AddComponent<CanvasGroup>();
             Ui.Pune(m_Card, Vector2.zero, new Vector2(0f, 1f), new Vector2(430f, 300f), Vector2.zero);
-            m_CardTitlu = Ui.Text("Titlu", m_Card, "", 28f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
+            m_CardTitlu = Ui.Text("Titlu", m_Card, "", 24f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
             m_CardText = Ui.Text("Text", m_Card, "", 18f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
             m_CardText.fontStyle = FontStyles.Italic;
             for (int i = 0; i < 4; i++)

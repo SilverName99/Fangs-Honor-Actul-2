@@ -50,7 +50,7 @@ namespace FangsHonor.Sat
 
         float Titlu(float y)
         {
-            var t = Ui.Text("Titlu", m_Panou, m_E.titlu, 32f, Auriu, TextAlignmentOptions.Top, m_Tema.FontTitlu);
+            var t = Ui.Text("Titlu", m_Panou, m_E.titlu, 27f, Auriu, TextAlignmentOptions.Top, m_Tema.FontTitlu);
             Ui.Pune(t.rectTransform, Vector2.up, Vector2.up, new Vector2(k_Latime - 60f, 44f), new Vector2(30f, -y));
             y += 44f;
             if (m_Tema.ornament != null)

@@ -13,6 +13,9 @@ namespace FangsHonor.Interfata
         /// <summary>A ring whose band runs from 80% to 100% of the radius.</summary>
         public readonly Sprite inel = Fa("Inel", 0.8f, 1f);
 
+        /// <summary>A thinner ring, from 86% to 100% of the radius: the health and armour in the channel of the designed frame.</summary>
+        public readonly Sprite canal = Fa("Canal", 0.86f, 1f);
+
         /// <summary>A soft glow: brightest at 72% of the radius, fading inwards and outwards (round a magic frame).</summary>
         public readonly Sprite halo = Halou();
 

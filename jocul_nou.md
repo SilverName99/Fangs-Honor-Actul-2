@@ -217,7 +217,15 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - rucsacul grupului, cu rațiile, lemnele și obiectele de luptă;
     - locurile în plus de la șaua zimbracului și a calului, încă închise.
     - **Provizoriu** (propus de Claude): 12 locuri pe jos, câte 6 de la fiecare șa.
-  - Credite: 26,5 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
+  - **A doua trecere** (după autor; `Surse/Interfata/README.md`):
+    - rama vieții, generată;
+    - semnele de carte fără nituri;
+    - ramele cu fundal de catifea;
+    - chenarele pătrățelelor;
+    - titlurile mai mici;
+    - iconițele în stilul obiectelor din Actul 1.
+    - **Echipamentul** e într-o fereastră a lui: personajul în A-pose, cinci locuri, drag&drop din rucsac și setul de vânător. Piesele și setul sunt **provizorii**.
+  - Credite: 46,5 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
 ## Harta: Aldenor > sector > locuri de interes
 

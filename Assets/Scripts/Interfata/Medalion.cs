@@ -26,7 +26,7 @@ namespace FangsHonor.Interfata
         public const float Rama = 0.08f;
 
         /// <summary>How far the health ring stands out of the face, of the face's width (it rings the frame, touching it).</summary>
-        public const float InelViata = 0.2f;
+        public const float InelViata = 0.26f;   // with the designed frame (its hole is 65% of it): ~0.26 of the face on each side
 
         /// <summary>
         /// Builds one with a face <paramref name="d"/> across, on royal blue fabric, in a bronze frame that hugs it
@@ -64,19 +64,34 @@ namespace FangsHonor.Interfata
             Ui.Umple(m.m_Stins.rectTransform);
             m.m_Stins.raycastTarget = false;
 
-            // the health ring round the frame
             float r = InelViata * d;
-            var gol = Ui.Imagine("Inel", root, forme.inel, new Color(0.12f, 0.03f, 0.02f, 0.95f));
-            Ui.Umple(gol.rectTransform, -r, -r);
-            gol.raycastTarget = false;
-            m.m_Viata = Inel(root, forme, new Color(0.85f, 0.13f, 0.1f, 1f), r);
-            m.m_Armura = Inel(root, forme, new Color(0.7f, 0.7f, 0.72f, 1f), r);
-            gol.enabled = m.m_Viata.enabled = m.m_Armura.enabled = cuViata;   // the round's row shows faces only
+            if (cuViata && tema.inelViata != null)
+            {
+                // the designed frame (asked by the author): its hole hugs the face, and the health and the armour run
+                // in its dark channel, over it
+                float s = d / Mathf.Max(0.3f, tema.inelGaura) * 0.985f;
+                m.m_Rama = Ui.Imagine("Rama", root, tema.inelViata);
+                Ui.Umple(m.m_Rama.rectTransform, -(s - d) / 2f, -(s - d) / 2f);
+                m.m_Rama.raycastTarget = false;
+                float exterior = s / 2f * (tema.inelCanalPana - 0.006f);   // the band of Forme.canal: 86%..100% of this
+                m.m_Viata = Inel(root, forme, new Color(0.86f, 0.12f, 0.09f, 1f), exterior - d / 2f, forme.canal);
+                m.m_Armura = Inel(root, forme, new Color(0.74f, 0.75f, 0.78f, 1f), exterior - d / 2f, forme.canal);
+            }
+            else
+            {
+                // the health ring round the frame
+                var gol = Ui.Imagine("Inel", root, forme.inel, new Color(0.12f, 0.03f, 0.02f, 0.95f));
+                Ui.Umple(gol.rectTransform, -r, -r);
+                gol.raycastTarget = false;
+                m.m_Viata = Inel(root, forme, new Color(0.85f, 0.13f, 0.1f, 1f), r);
+                m.m_Armura = Inel(root, forme, new Color(0.7f, 0.7f, 0.72f, 1f), r);
+                gol.enabled = m.m_Viata.enabled = m.m_Armura.enabled = cuViata;   // the round's row shows faces only
 
-            // the bronze frame, hugging the face
-            m.m_Rama = Ui.Imagine("Rama", root, tema.medalion);
-            Ui.Umple(m.m_Rama.rectTransform, -Rama * d, -Rama * d);
-            m.m_Rama.raycastTarget = false;
+                // the bronze frame, hugging the face
+                m.m_Rama = Ui.Imagine("Rama", root, tema.medalion);
+                Ui.Umple(m.m_Rama.rectTransform, -Rama * d, -Rama * d);
+                m.m_Rama.raycastTarget = false;
+            }
 
             if (cuStari)
             {
@@ -147,9 +162,10 @@ namespace FangsHonor.Interfata
         /// <summary>How wide one is in all, frame and ring included, for a face <paramref name="d"/> across.</summary>
         public static float Latime(float d, bool cuViata) => d * (1f + 2f * (cuViata ? InelViata : Rama));
 
-        static UnityEngine.UI.Image Inel(Transform root, Forme forme, Color c, float r)
+
+        static UnityEngine.UI.Image Inel(Transform root, Forme forme, Color c, float r, Sprite forma = null)
         {
-            var im = Ui.Imagine("Inel", root, forme.inel, c);
+            var im = Ui.Imagine("Inel", root, forma != null ? forma : forme.inel, c);
             Ui.Umple(im.rectTransform, -r, -r);
             im.type = UnityEngine.UI.Image.Type.Filled;
             im.fillMethod = UnityEngine.UI.Image.FillMethod.Radial360;

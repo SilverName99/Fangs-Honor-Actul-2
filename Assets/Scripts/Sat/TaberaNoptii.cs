@@ -131,7 +131,7 @@ namespace FangsHonor.Sat
             var mz = TimpSat.Momentul;
             var cal = Calendar.Data(mz != null ? mz.Ziua : 1);
             string d = $"{cal.ziSaptamana}, {cal.zi} {cal.luna}";
-            var titlu = Ui.Text("Titlu", m_Panou, $"Tabăra de noapte <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>· {d}</color></size>", 28f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
+            var titlu = Ui.Text("Titlu", m_Panou, $"Tabăra de noapte <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>· {d}</color></size>", 24f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
             titlu.richText = true;
             Ui.Pune(titlu.rectTransform, Vector2.up, Vector2.up, new Vector2(latime - 60f, 40f), new Vector2(30f, -20f));
 
