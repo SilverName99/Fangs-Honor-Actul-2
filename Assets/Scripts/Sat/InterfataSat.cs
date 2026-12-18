@@ -35,6 +35,7 @@ namespace FangsHonor.Sat
         TextMeshProUGUI m_FisaTitlu, m_FisaText, m_Nume;
         CanvasGroup m_FisaGrup;
         float m_Mesaj;   // how long the message card stays
+        float m_Ascunde;   // the card hides after this, unless the mouse comes over something else first
 
         /// <summary>Clicked "Înapoi".</summary>
         public System.Action inapoi;
@@ -338,9 +339,11 @@ namespace FangsHonor.Sat
             m_FisaLoc = false;
             if (titlu == null)
             {
-                m_FisaGrup.alpha = 0f;
+                // a moment later: from one button to the next (the camp's four) the card stays, it doesn't blink
+                if (m_FisaGrup.alpha > 0f && m_Ascunde <= 0f) m_Ascunde = 0.12f;
                 return;
             }
+            m_Ascunde = 0f;
             m_FisaTitlu.text = titlu;
             m_FisaText.text = text ?? "";
             const float px = 24f, py = 18f, latime = 300f;
@@ -482,6 +485,11 @@ namespace FangsHonor.Sat
             {
                 m_Mesaj -= Time.deltaTime;
                 if (m_Mesaj <= 0f) m_FisaGrup.alpha = 0f;
+            }
+            if (m_Ascunde > 0f)
+            {
+                m_Ascunde -= Time.unscaledDeltaTime;
+                if (m_Ascunde <= 0f) m_FisaGrup.alpha = 0f;
             }
             if (m_FisaGrup.alpha <= 0f) return;
             var r = m_Canvas.rect;

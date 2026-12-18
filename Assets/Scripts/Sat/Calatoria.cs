@@ -34,6 +34,17 @@ namespace FangsHonor.Sat
         public static Sprite TaberaPadure, TaberaPadureStinsa, TaberaCamp, TaberaCampStinsa;
         public static AudioClip TaberaSunet;
 
+        /// <summary>The camp when it rains (asked by the author: ready for the rain, the fire weaker), and the rain's sound.</summary>
+        public static Sprite TaberaPadurePloaie, TaberaCampPloaie;
+        public static AudioClip TaberaPloaie;
+
+        /// <summary>Each of the group at the camp (asked by the author): sitting at the fire, in the rain, about to
+        /// fall asleep, asleep, asleep in the rain.</summary>
+        public static readonly List<OmLaTabara> OameniTabara = new List<OmLaTabara>();
+
+        /// <summary>The camp's icons by name (the chores and the camp abilities, ink on parchment).</summary>
+        public static readonly Dictionary<string, Sprite> IconiteTabara = new Dictionary<string, Sprite>();
+
         /// <summary>The scene of the sector's map (to go back to it).</summary>
         public static string ScenaHartii;
 
@@ -98,6 +109,8 @@ namespace FangsHonor.Sat
             Plan = p;
             Mers = 0f;
             Popas = 0;
+            s_Prevazut = null;
+            s_PrevazutZiua = s_Liber = -1;
         }
 
         /// <summary>Walks up to <paramref name="ore"/> hours, not past tonight's stop; how many were walked.</summary>
@@ -110,13 +123,54 @@ namespace FangsHonor.Sat
         }
 
         /// <summary>Tonight's camp: a ration for each (one a day, decided by the author); how many were eaten.</summary>
-        public static int Tabara()
+        public static int Tabara() => Tabara(Grupul.Membri.Count);
+
+        /// <summary>Tonight's camp, with <paramref name="trebuie"/> rations needed (fewer when Finn cooks): how many
+        /// were eaten.</summary>
+        public static int Tabara(int trebuie)
         {
-            int cat = Mathf.Min(Grupul.Ratii, Grupul.Membri.Count);
+            int cat = Mathf.Min(Grupul.Ratii, Mathf.Max(0, trebuie));
             Grupul.Ratii -= cat;
             Popas++;
             return cat;
         }
+
+        // ---------------------------------------------------------------- tomorrow, foreseen at the camp
+
+        /// <summary>Tomorrow's event, foreseen tonight (Finn's Iscoada, Kaia's Citește urmele): it will come, after
+        /// <see cref="s_PrevazutMers"/> hours of walking; until then nothing else comes that day.</summary>
+        static string s_Prevazut;
+        static int s_PrevazutZiua = -1, s_Liber = -1;
+        static float s_PrevazutMers;
+
+        /// <summary>
+        /// What waits on the road on day <paramref name="ziua"/> (tomorrow), decided now so that what was seen comes
+        /// true: an event (it will come that day), or null when the road is clear (nothing comes that day).
+        /// </summary>
+        public static Eveniment Prevede(int ziua)
+        {
+            if (Plan == null) return null;
+            if (s_Prevazut != null && s_PrevazutZiua == ziua) return Evenimente.Find(e => e.id == s_Prevazut);
+            if (s_Liber == ziua) return null;
+            float maine = Mathf.Min(Plan.oreMers, Mers + 6f);
+            var t = Plan.TerenLa(maine / Mathf.Max(0.01f, Plan.oreMers));
+            var posibile = Evenimente.Where(e => e.unde == "*" || e.unde.Split(',').Select(x => x.Trim()).Contains(t)).ToList();
+            if (posibile.Count > 1) posibile.RemoveAll(e => e.id == s_Ultimul);
+            // about as likely as on any day of walking (one at most), none when the way ends early tomorrow
+            if (posibile.Count == 0 || Plan.oreMers - Mers < 3f || Random.value > Mathf.Clamp01(Sansa * 12f))
+            {
+                s_Liber = ziua;
+                return null;
+            }
+            var ales = posibile[Random.Range(0, posibile.Count)];
+            s_Prevazut = ales.id;
+            s_PrevazutZiua = ziua;
+            s_PrevazutMers = Mathf.Min(Mers + Random.Range(2f, 8f), Plan.oreMers - 1.5f);
+            return ales;
+        }
+
+        /// <summary>The beasts an event sends against the group ("Lup cenușiu"), or none.</summary>
+        public static bool CuFiare(Eveniment e) => e != null && e.optiuni.Any(o => !string.IsNullOrEmpty(o.efecte) && o.efecte.Contains("lupta="));
 
         /// <summary>
         /// The night's stops of the rest of the way, anew from the hour <paramref name="acum"/> (time lost on the road,
@@ -197,6 +251,13 @@ namespace FangsHonor.Sat
         }
 
         [Serializable]
+        public class OmLaTabara
+        {
+            public string nume;   // as in the group (Vale, Fratele Elian, Kaia și Ember, ...)
+            public Sprite sta, staPloaie, adoarme, doarme, doarmePloaie;
+        }
+
+        [Serializable]
         public class Eveniment
         {
             public string id, unde, titlu, text;
@@ -213,6 +274,21 @@ namespace FangsHonor.Sat
                 Fortat = null;
                 if (f != null) return f;
             }
+            // what was foreseen at the camp comes, when its hour comes; until then (and on a day seen clear), nothing
+            if (s_Prevazut != null && Plan != null)
+            {
+                if (ziua > s_PrevazutZiua) s_Prevazut = null;   // a day went by without it (a fight, back on the map)
+                else if (ziua == s_PrevazutZiua)
+                {
+                    if (Mers < s_PrevazutMers) return null;
+                    var p = Evenimente.Find(e => e.id == s_Prevazut);
+                    s_Prevazut = null;
+                    s_ZiuaUltimului = ziua;
+                    if (p != null) s_Ultimul = p.id;
+                    return p;
+                }
+            }
+            if (ziua == s_Liber) return null;
             if (Plan == null || ore <= 0f || ziua == s_ZiuaUltimului || Mers < 1.5f || Plan.oreMers - Mers < 1f) return null;
             if (Random.value > Sansa * ore) return null;
             var t = Teren;
@@ -354,6 +430,13 @@ namespace FangsHonor.Sat
                 var m = Grupul.Membri.FirstOrDefault(x => x.fisa == f);
                 return m != null ? (m.viata, m.armura) : ((int, int)?)null;
             };
+            // what last night's camp left on them: ready, courage, sharpened blades, tiredness, wounds carried
+            bool fiare = inamici.Any(i => i.nume.StartsWith("Lup") || i.nume.StartsWith("Mistreț"));
+            AsezareLupta.Pregatit = (f, l) =>
+            {
+                var m = Grupul.Membri.FirstOrDefault(x => x.fisa == f);
+                if (m != null) TreburiTabara.LaLupta(m, l, fiare);
+            };
             LuptaPeRunde.LaSfarsit = DupaLupta;
             s_Revenire = revenire;
             Incarca(scena);
@@ -366,12 +449,17 @@ namespace FangsHonor.Sat
             LuptaPeRunde.LaSfarsit = null;
             AsezareLupta.Cerut = null;
             AsezareLupta.Stare = null;
+            AsezareLupta.Pregatit = null;
             foreach (var l in aliati)
             {
                 var m = Grupul.Membri.FirstOrDefault(x => x.fisa == l.fisa);
                 if (m == null) continue;
                 m.viata = Mathf.Max(1, l.viata);
                 m.armura = Mathf.Max(0, l.armura);
+                // bleeding or poison still on him when the fight ends: he carries it for a couple of nights
+                if (l.Are(Efect.Sangerare)) m.noptiSangerare = Mathf.Max(m.noptiSangerare, TreburiTabara.NoptiRanaUrata);
+                if (l.Are(Efect.Otrava)) m.noptiOtrava = Mathf.Max(m.noptiOtrava, TreburiTabara.NoptiRanaUrata);
+                m.ArataRanile();
             }
             Rezultat = victorie ? "Ați învins. Drumul e liber." : "Ați scăpat cu greu, răniți, și ați pierdut trei ore.";
             JurnalulDrumului.Scrie(victorie ? "Lupta: ați învins." : "Lupta: ați fost învinși și ați scăpat cu greu.");

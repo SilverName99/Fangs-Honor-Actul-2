@@ -79,6 +79,10 @@ namespace FangsHonor.Sat
         public Sprite taberaPadure;
         public Sprite taberaPadureStinsa, taberaCamp, taberaCampStinsa;
         public AudioClip taberaSunet;
+        public Sprite taberaPadurePloaie, taberaCampPloaie;
+        public AudioClip taberaPloaie;
+        public List<Calatoria.OmLaTabara> taberaOameni = new List<Calatoria.OmLaTabara>();
+        public List<Sprite> taberaIconite = new List<Sprite>();
 
         public List<Loc> locuri = new List<Loc>();
         public List<Nod> noduri = new List<Nod>();
@@ -411,6 +415,13 @@ namespace FangsHonor.Sat
             Calatoria.TaberaCamp = taberaCamp;
             Calatoria.TaberaCampStinsa = taberaCampStinsa;
             Calatoria.TaberaSunet = taberaSunet;
+            Calatoria.TaberaPadurePloaie = taberaPadurePloaie;
+            Calatoria.TaberaCampPloaie = taberaCampPloaie;
+            Calatoria.TaberaPloaie = taberaPloaie;
+            Calatoria.OameniTabara.Clear();
+            Calatoria.OameniTabara.AddRange(taberaOameni);
+            Calatoria.IconiteTabara.Clear();
+            foreach (var s in taberaIconite) if (s != null) Calatoria.IconiteTabara[s.name] = s;
             Calatoria.ScenaHartii = gameObject.scene.name;
             // back from the road seen up close: the walk goes on
             if (Calatoria.Activa && !Merge) StartCoroutine(Mergi());
@@ -766,7 +777,7 @@ namespace FangsHonor.Sat
             ic.preserveAspect = true;
             ic.raycastTarget = false;
             Ui.Umple(ic.rectTransform, 5f, 5f);
-            // several nights at one spot (a long way drawn short): how many, in a small badge
+            // which nights these are (several at one spot when a long way is drawn short: "2–10"), in a small badge
             var b = Ui.Imagine("Cate", d.rectTransform, m_Forme.disc, new Color(0.55f, 0.12f, 0.08f, 0.97f));
             b.raycastTarget = false;
             Ui.Pune(b.rectTransform, new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(20f, 20f), new Vector2(-2f, 2f));
@@ -810,6 +821,7 @@ namespace FangsHonor.Sat
                     if (g != null && Vector2.Distance(poz, g[g.Count - 1]) < 44f) g.Add(poz);
                     else grupe.Add(new List<Vector2> { poz });
                 }
+                int noapte = 0;
                 foreach (var g in grupe)
                 {
                     var poz = Vector2.zero;
@@ -818,9 +830,14 @@ namespace FangsHonor.Sat
                     if (k >= m_Popasuri.Count) m_Popasuri.Add(Popas());
                     var r = m_Popasuri[k++];
                     r.gameObject.SetActive(true);
-                    var b = r.Find("Cate");
-                    b.gameObject.SetActive(g.Count > 1);
-                    b.GetComponentInChildren<TextMeshProUGUI>().text = g.Count.ToString();
+                    // the badge: which nights (the first one is 1), so the tents together add up to all of them
+                    var b = (RectTransform)r.Find("Cate");
+                    b.gameObject.SetActive(true);
+                    int prima = noapte + 1, ultima = noapte + g.Count;
+                    noapte += g.Count;
+                    string cate = prima == ultima ? prima.ToString() : $"{prima}–{ultima}";
+                    b.GetComponentInChildren<TextMeshProUGUI>().text = cate;
+                    b.sizeDelta = new Vector2(cate.Length <= 1 ? 20f : 8f + 7.5f * cate.Length, 20f);
                     Ui.Pune(r, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(34f, 34f), new Vector2(poz.x, -poz.y));
                     r.SetAsLastSibling();
                 }

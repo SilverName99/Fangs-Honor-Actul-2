@@ -142,6 +142,9 @@ namespace FangsHonor.Sat
                 }
             }
 
+            // the night's camp has its own sound only (asked by the author): the rest goes quiet under it
+            if (TaberaNoptii.Deschisa)
+                foreach (var s in m_Surse.Values) s.tinta = 0f;
             float pas = Time.deltaTime / Mathf.Max(0.05f, trecere);
             foreach (var s in m_Surse.Values)
             {

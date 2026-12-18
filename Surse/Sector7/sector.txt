@@ -134,5 +134,19 @@ sector_lupta=podis|Test_LuptaPodis
 evenimente=Surse/Drum/evenimente.txt
 
 # tabăra de noapte (Assets/Scripts/Sat/TaberaNoptii.cs): în pădure și pe loc deschis, cu focul aprins și stins
-# (Tools/img/tabara.py), și sunetul ei (locul de campare din Actul 1)
-sector_tabara=Assets/Art/Tabara/Padure.png|Assets/Art/Tabara/PadureStinsa.png|Assets/Art/Tabara/Camp.png|Assets/Art/Tabara/CampStinsa.png|Assets/Audio/Baum/ambianta/campsite.mp3
+# (Tools/img/tabara.py); sunetul ei, doar al nopții (cerut de autor), și al ploii (încă nu e, câmpul gol); apoi
+# tabăra pe ploaie, în pădure și pe loc deschis (pregătită de ploaie, cu focul mai slab; cerut de autor)
+sector_tabara=Assets/Art/Tabara/Padure.png|Assets/Art/Tabara/PadureStinsa.png|Assets/Art/Tabara/Camp.png|Assets/Art/Tabara/CampStinsa.png|Assets/Audio/Baum/ambianta/padure_noapte.mp3||Assets/Art/Tabara/PadurePloaie.png|Assets/Art/Tabara/CampPloaie.png
+
+# fiecare din grup la tabără (cerut de autor): <prefix>_sta, _sta_ploaie, _adoarme, _doarme, _doarme_ploaie (.png),
+# în stilul Actului 1 (Surse/Tabara/README.md)
+# sector_tabara_om=<numele din grup>|<prefixul imaginilor>
+sector_tabara_om=Vale|Assets/Art/Tabara/Oameni/vale
+sector_tabara_om=Fratele Elian|Assets/Art/Tabara/Oameni/elian
+sector_tabara_om=Finn|Assets/Art/Tabara/Oameni/finn
+sector_tabara_om=Kaia și Ember|Assets/Art/Tabara/Oameni/kaia
+sector_tabara_om=Bram|Assets/Art/Tabara/Oameni/bram
+sector_tabara_om=Roderick|Assets/Art/Tabara/Oameni/roderick
+
+# iconițele taberei (treburile și abilitățile de tabără, în cerneală pe pergament): fiecare imagine din folder, după nume
+sector_tabara_iconite=Assets/Art/Interfata/Tabara

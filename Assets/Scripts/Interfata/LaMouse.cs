@@ -40,7 +40,11 @@ namespace FangsHonor.Interfata
 
         void OnDisable()
         {
+            // hidden while under the mouse (the small map under the night's camp): it never gets the mouse's leaving,
+            // so it leaves now, or its card would stay at the mouse
+            bool peste = m_Peste;
             m_Peste = m_Apasat = false;
+            if (peste) iese?.Invoke();
             if (m_AreBaza) transform.localScale = m_Baza;
         }
 

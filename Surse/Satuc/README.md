@@ -40,7 +40,7 @@ Când grupul primește calul și zimbracul, șeile lor se deschid în rucsac: î
 
 - **Harta**: `harta/harta.png` și `harta_noapte.png`, generate în stilul hărții Baumului (Nano Banana 3, 4K). Contururile locurilor sunt în `satuc.txt`; autorul le poate trage din nou în pagina de contururi (`Tools/img/sat_editor.py --contururi`).
 - **Zonele**: `zone/<loc>.png` și `<loc>_noapte.png`, generate în stilul zonelor Baumului (fierăria și câmpurile ca referință), fiecare după clădirea ei de pe hartă. Noaptea e generată după zi.
-- **Oamenii**: `oameni/*.png`, pe fundal transparent, în stilul oamenilor din Actul 1 (negustorul și fermierul ca referință):
+- **Oamenii**: `oameni/*.png`, pe fundal transparent (refăcuți în stilul Actului 1, mai jos):
   - boierul, arcașa, grăjdarul, crescătoarea și hangița;
   - Kaia în picioare, cu glaiva (după Kaia din Actul 1 și desenul autorului);
   - Ember e cel din Actul 1, stând cu șaua.
@@ -53,3 +53,30 @@ Când grupul primește calul și zimbracul, șeile lor se deschid în rucsac: î
 - harta, ziua și noaptea: 4;
 - cele cinci zone, ziua și noaptea: 20;
 - cei șase oameni: 4,5.
+
+## Refăcut în stilul Actului 1 (19 decembrie 2026)
+
+Cerut de autor: oamenii și imaginile sătucului, în stilul Actului 1.
+
+**Zonele**, ziua (`zone/<loc>.png`):
+- **Cum**: editări ale celor vechi cu **GPT Image 2.6** (2K, high), cu fierăria și taverna din Actul 1 ca referințe de stil. Ies mai clare, mai contrastate și mai bogate, cu aceeași așezare, deci oamenii și contururile rămân la locul lor.
+- **Ce n-a mers**: Nano Banana 3 (editare, apoi o schiță estompată a imaginii vechi) și Seedream 5.5 lăsau imaginea aproape neschimbată.
+
+**Noaptea** (`<loc>_noapte.png`):
+- editată din ziua nouă, cu nopțile fierăriei și ale tavernei din Actul 1 ca referință;
+- pusă exact peste zi cu `Tools/img/aliniaza.py`.
+
+**Oamenii** (`oameni/*.png`):
+- editați la fel, cu A-pose-urile din Actul 1 ca referință de stil;
+- Kaia are A-pose-ul și fața ei.
+- Diferența față de cei vechi e mai mică decât la zone: texturi și fețe mai realiste, aceleași haine și poze.
+
+**Ce n-a fost refăcut**: harta sătucului, care era deja în stilul hărții din Actul 1.
+
+**Unde sunt imaginile**: cele vechi în `vechi/`, cele generate (cu probele) în `act1/`.
+
+**Credite**: 39,75. Cu cele 28,5 de la început, sătucul a folosit 68,25 din 70.
+- 14,25 pe probe;
+- 8 pe patru zone (hanul a ieșit chiar din probă);
+- 10 pe cele cinci nopți;
+- 7,5 pe cei șase oameni.

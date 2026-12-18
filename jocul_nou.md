@@ -301,6 +301,76 @@ Decis de autor:
   - **Arcașa:** de hotărât (ceva legat de cai și de potecile mesagerilor).
   - Cifrele (cât vindecă, cât scade șansa unui atac etc.), de hotărât.
 - **Făcut** (18 decembrie 2026): `Surse/Tabara/README.md`. Priceperile, ce dă fiecare loc și fiecare treabă și poveștile sunt PROVIZORII (propuse de Claude).
+- **Cerute de autor după primul drum** (19 decembrie 2026), făcute:
+  - fiecare din grup se vede la foc: stând, înainte să adoarmă și dormind, în stilul Actului 1;
+  - pe ploaie: altă tabără, pregătită de ploaie, cu focul mai slab, și ei acoperiți;
+  - lumina focului fină, doar în jurul lui;
+  - la tabără doar sunetul nopții. Al ploii lipsește încă.
+  - **Pe drum**: replicile apar în baloane de benzi desenate deasupra celui care vorbește.
+
+### Ce face fiecare în tabără (decis de autor, 19 decembrie 2026)
+
+- **Regula**: în fiecare seară, fiecare din grup face **un singur lucru**: o treabă obișnuită sau una dintre cele două abilități de tabără ale lui. Le alege jucătorul, pe rând, pe fiecare personaj, într-un panou al taberei. Apoi vin rațiile (câte una de fiecare), apoi noaptea și dimineața.
+- **Treburile pe care le poate face oricine**:
+  - **Adună lemne**: fără foc, odihna e mai slabă și fiarele găsesc tabăra mai ușor;
+  - **Stă de strajă**: scade șansa unui atac noaptea;
+  - **Se odihnește**: își reface puterile, iar o rană mică se vindecă puțin.
+- **Abilitățile de tabără**, câte două:
+  - **Vale**:
+    - *Vorba bună*: crește încrederea în grup;
+    - *Ultimul de strajă*: tabăra e greu de surprins și ceilalți dorm mai bine, dar el nu se odihnește.
+    - Fără vise din tabără: visele sunt momente de poveste, puse anume.
+  - **Elian**:
+    - *Oblojirea*: vindecă rănile tuturor, mult mai bine decât odihna;
+    - *Ceaiul de mușețel*: scoate otrava și sângerarea și alungă oboseala.
+  - **Finn**:
+    - *La ceaun*: grupul folosește mai puține rații în seara aceea;
+    - *Iscoada*: poate găsi monede sau ierburi, ori vede ce-i așteaptă a doua zi. Lupta de a doua zi nu-i mai prinde pe nepregătite.
+  - **Kaia**:
+    - *Vânătoarea cu Ember*: aduce carne, deci rații;
+    - *Citește urmele*: arată ce fiare sunt pe drum.
+  - **Roderick**:
+    - *Povestea de la foc*: crește încrederea și curajul;
+    - *Straja veteranului*: cea mai bună strajă.
+  - **Bram**:
+    - *Nicovala de drum*: repară armura tuturor;
+    - *Ascuțirea*: a doua zi lovesc mai tare.
+  - **Arcașa**: hotărăște autorul mai târziu.
+- **Iconițele** abilităților de tabără sunt în stilul celor de luptă (desen în cerneală pe pergament). **Imaginile** cu ce face fiecare la foc le generează autorul mai târziu; până atunci rămân cele de acum, provizorii.
+- **Făcut** (19 decembrie 2026): `Surse/Tabara/README.md`, „Ce face fiecare în tabără”.
+
+**Cifrele, PROVIZORII (propuse de Claude), de hotărât** (în `Assets/Scripts/Sat/TreburiTabara.cs`, sus):
+- **Odihna**:
+  - +3 viață la foc, +1 fără foc;
+  - scapă de oboseală;
+  - cu Vale ultimul de strajă, încă +1;
+  - după un atac, odihna e pe jumătate.
+- **Straja**:
+  - șansa unui atac pe noapte, fără strajă: 20% în pădure, 15% pe podiș, 10% în loc deschis;
+  - fără foc se dublează, pe ploaie e de 0,8 ori;
+  - o strajă obișnuită o înmulțește cu 0,45, iar straja veteranului și ultimul de strajă ca două străji;
+  - cine a stat de strajă e obosit a doua zi: −10 precizie în lupte.
+- **Atacul**:
+  - cu cineva de strajă: fiarele sunt alungate, iar somnul e întrerupt;
+  - fără strajă: −3 viață fiecăruia, 2 rații furate, nicio odihnă.
+  - De hotărât dacă vine o luptă adevărată.
+- **Lemne**: 1–3 brațe în pădure, după pricepere (Bram ★★★, Vale, Finn, Kaia și Roderick ★★, Elian ★). Pe podiș dau 60%, în loc deschis 35%. Focul arde un braț pe noapte.
+- **Oblojirea**: +6 viață fiecăruia, +2 la foc.
+- **Ceaiul de mușețel**: dimineața, scoate otrava, sângerarea și oboseala.
+- **La ceaun**: o rație mai puțin la fiecare trei din grup (3 → 2, 6 → 4).
+- **Iscoada**:
+  - 35%: 3–8 monede;
+  - 25%: ierburi de leac, +3 viață și o rană curățată celui mai rănit;
+  - 40%: vede evenimentul de mâine (care chiar vine), sau că drumul e liber.
+  - Mereu: în luptele de a doua zi, +10 precizie în primele 2 runde.
+- **Vânătoarea cu Ember**: 3–5 rații în pădure, 2–4 pe podiș, 1–3 în loc deschis.
+- **Citește urmele**: spune ce fiare vin mâine. Cu fiarele de a doua zi, +10 precizie în primele 2 runde.
+- **Vorba bună**: +1 încredere la fiecare (cel mult 5).
+- **Povestea de la foc**: +1 încredere celui mai neîncrezător, iar a doua zi +5 precizie în lupte (curajul).
+- **Nicovala de drum**: armura tuturor, întreagă.
+- **Ascuțirea**: +20% daune în luptele de a doua zi.
+- **Otrava și sângerarea** rămase la sfârșitul unei lupte țin 2 nopți: −2 viață pe noapte și reapar în lupta următoare.
+- **Ce face încrederea**: de hotărât. Deocamdată doar se vede în carte.
 
 ## Animalele de călărie și căruța
 
@@ -399,6 +469,7 @@ Decis de autor:
 - **Darul boierului**: calul și zimbracul deschid șeile din rucsac.
 - **Rații**: negustorul din piața Baumului vinde rații pentru drum.
 - **Tot e PROVIZORIU, propus de Claude**: locurile, oamenii, ce spun, misiunile, prețurile. Numele sătucului, al boierului și al arcașei rămân de hotărât. Dacă arcașa vine cu grupul e doar un semn (`arcasa_vine`); în grup nu intră încă.
+- **Refăcut în stilul Actului 1** (cerut de autor, 19 decembrie 2026): zonele (ziua și noaptea) și oamenii, cu aceeași așezare. Harta sătucului a rămas, fiind deja în stilul hărții din Actul 1.
 
 ## Evenimentele de pe drum
 

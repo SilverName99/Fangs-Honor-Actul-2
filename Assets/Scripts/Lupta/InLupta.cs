@@ -80,7 +80,11 @@ namespace FangsHonor.Lupta
         public bool Are(Efect e) => stari.Exists(s => s.efect == e);
 
         public int Viteza => fisa != null ? fisa.viteza : 5;
-        public int Precizie => (fisa != null ? fisa.precizie : 80) + Suma(Efect.Incurajare) - Suma(Efect.Ingrozit);
+        /// <summary>From the night's camp, for this fight: aim (courage from Roderick's story, tiredness from a night
+        /// on watch) and damage in percent (Bram's Ascuțirea). Set by the road's fight (Calatoria.Lupta).</summary>
+        public int precizieTabara, atacTabara;
+
+        public int Precizie => (fisa != null ? fisa.precizie : 80) + Suma(Efect.Incurajare) - Suma(Efect.Ingrozit) + precizieTabara;
         public int Eschiva => (fisa != null ? fisa.eschiva : 5) + Suma(Efect.Umbra);   // in the shadows: hard to hit (Pas în umbră)
         public int Critic => (fisa != null ? fisa.critic : 5) + Suma(Efect.Incurajare);
         public int DauneMin => fisa != null ? fisa.dauneMin : 3;
@@ -90,7 +94,7 @@ namespace FangsHonor.Lupta
         public int Armura => armura + Suma(Efect.Garda);
 
         /// <summary>How much more damage he does, in percent (Strigătul Străjii).</summary>
-        public int AtacInPlus => Suma(Efect.Atac) - Suma(Efect.Ingrozit);   // and less when Ember's roar shook him
+        public int AtacInPlus => Suma(Efect.Atac) - Suma(Efect.Ingrozit) + atacTabara;   // and less when Ember's roar shook him
 
         /// <summary>How much more damage he takes, in percent (the dragon's mark).</summary>
         public int DaunaInPlus => Suma(Efect.Marcat) + Suma(Efect.Vanat);   // and the hunter's sign

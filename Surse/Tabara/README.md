@@ -68,3 +68,86 @@ La apus, pe hartă sau pe drumul de aproape, peste ce se vedea, apare tabăra: i
   - flămânzii pierd 3 viață;
   - vânatul reușit dă 1 + stelele în rații.
 - **Poveștile**: cinci schimburi scurte de vorbe.
+
+## Grupul la tabără, pe ploaie, lumina și sunetul (19 decembrie 2026)
+
+Cerut de autor după primul drum până la sătuc.
+
+**Fiecare din grup se vede la foc.** Sunt Vale, Elian, Finn, Kaia cu Ember, Bram și Roderick, fiecare cu cinci imagini, în `Assets/Art/Tabara/Oameni/`:
+- `_sta`: stă la foc, pe un buștean sau jos, întors spre foc;
+- `_sta_ploaie`: la fel, cu gluga unei mantale cerate trasă pe cap;
+- `_adoarme`: pe culcuș, sprijinit în cot, cu ochii grei;
+- `_doarme`: doarme pe culcuș;
+- `_doarme_ploaie`: doarme sub o pânză cerată.
+
+Ce face fiecare imagine în joc:
+- **Unde stau** (`TaberaNoptii.cs`, `k_LocDeschis` și `k_Padure`): fiecare tabără are patru culcușuri pictate. Primii patru din grup stau la capătul dinspre foc al câte unui culcuș și dorm pe el. Al cincilea și al șaselea stau lângă cort și lângă felinar și dorm în cort.
+- **Cum se schimbă**: la „Dormiți” se întind, iar după două-trei secunde adorm. Pe ploaie adorm direct.
+- **Lumina**: lângă foc sunt calzi, fără foc devin reci.
+
+**Stilul e cel din Actul 1** (cerut de autor după prima încercare, ieșită ca o ilustrație de carte). Referințele, la fiecare:
+- A-pose-ul din Actul 1; Finn are hainele de piele din Actul 2 (`Surse/Echipament/finn_apose_actul2.png`);
+- portretul (fața), din `Assets/Art/Interfata/Fete/`;
+- o imagine din Actul 1 cu ei stând sau dormind: Elian stă, Bram și Roderick mănâncă, Kaia la foc, Elian și Kaia dorm.
+
+Generarea:
+- **Model și format**: nano_banana_3, 2K, cu fundal transparent.
+- **Variantele**: cele pentru ploaie și „adoarme” sunt editări ale imaginii aprobate, ca să rămână același om.
+- **Unde sunt**: sursele în `Surse/Tabara/oameni/`; cele respinse în `oameni/respinse/`.
+- **În joc**: `python Tools/img/tabara_oameni.py` le taie la cât e desenat și le aduce la cel mult 1024 px.
+
+**Pe ploaie** (când `TimpSat.Ploaie` > 0,2):
+- **Tabăra** e alta (`CampPloaie.png`, `PadurePloaie.png`, editări ale celor de noapte, cu același loc). Are o copertină peste foc, cortul închis, pânze peste culcușuri, bălți și focul mai slab.
+- **Ploaia** cade peste ea în două straturi.
+- **Lumina focului** e mai mică.
+
+**Lumina focului**, cerută de autor mai fină și doar în jurul focului:
+- **Fără pâlpâit pe tot ecranul**: s-a dus căldura care pâlpâia peste întreaga imagine.
+- **O pată caldă pe pământ, în jurul focului**, care respiră încet (o variație de câteva procente).
+- **Întunericul de departe**: o umbră ușoară, care nu se mișcă, departe de foc.
+
+**Sunetul**: la tabără se aude doar noaptea (`padure_noapte.mp3`, cerut de autor), iar ambianța hărții tace sub ea.
+- Sunetul ploii are loc în `sector_tabara=` (al șaselea câmp), dar **încă lipsește**: în joc nu e niciun sunet de ploaie. Generările de sunete sunt oprite până cere autorul.
+
+**Credite**: 33,75 din cele 50.
+- 9 pe prima încercare, respinsă;
+- 3 pe proba de stil;
+- 19,5 pe cele 26 de imagini bune;
+- 1,5 pe cele două tabere pe ploaie;
+- 0,75 pe Kaia pe ploaie.
+
+## Ce face fiecare în tabără (19 decembrie 2026)
+
+Decis de autor (`jocul_nou.md`, „Ce face fiecare în tabără”): în fiecare seară fiecare din grup face un singur lucru, o treabă obișnuită (adună lemne, stă de strajă, se odihnește) sau una dintre cele două abilități de tabără ale lui; apoi rațiile, noaptea și dimineața. Cifrele sunt provizorii, de hotărât (lista e în `jocul_nou.md`).
+
+**Panoul** (`TaberaNoptii.cs`), ales de Claude:
+- **Sus**: fețele grupului, fiecare cu o iconiță mică a ceea ce face în seara asta. Cel care alege acum e luminat, ceilalți puțin stinși. Un clic pe o față îi dă rândul.
+- **Dedesubt**: cele cinci alegeri ale lui, ca niște cartonașe. Primele trei sunt treburile, iar ultimele două, abilitățile lui, scrise cu auriu.
+  - La mouse se vede ce face fiecare, cu cifrele (la lemne, priceperea și locul; la strajă, șansa unui atac cu el de strajă).
+  - Un clic pune alegerea și trece la următorul.
+- **În dreapta**:
+  - focul (sunt destule lemne?);
+  - cina (câte rații; Finn la ceaun);
+  - straja (cine veghează și șansa unui atac);
+  - starea grupului (viața, cine e obosit, rănit sau otrăvit).
+- **La început** fiecare are o alegere pusă de Claude, provizorie:
+  - Elian oblojește dacă e cineva rănit, sau face ceai dacă e cineva otrăvit, rănit sau obosit;
+  - Kaia vânează când se termină rațiile (fără ea, Finn gătește la ceaun);
+  - Bram repară armurile îndoite;
+  - Roderick stă de strajă;
+  - cel mai priceput adună lemne, dacă sunt puține;
+  - ceilalți se odihnesc.
+- **„Dormiți”** arată, în stânga, cum a trecut noaptea și, în dreapta, ce rămâne pentru mâine.
+
+**Regulile** sunt în `Assets/Scripts/Sat/TreburiTabara.cs`, cu cifrele sus. Ce rămâne de la o tabără ține până la tabăra următoare:
+- **Pregătirea** (Iscoada, Citește urmele): în luptă, „Încurajare” pe primele runde.
+- **Curajul și armele ascuțite** se adaugă la precizia și daunele din luptă (`InLupta.precizieTabara`, `atacTabara`).
+- **Oboseala** e pe fiecare (`Grupul.Membru.obosit`).
+- **Otrava și sângerarea** rămase după o luptă (`noptiOtrava`, `noptiSangerare`) se văd pe fața lui.
+- **Ce a văzut Finn sau Kaia** chiar vine a doua zi (`Calatoria.Prevede`).
+- **Încrederea** e acum în `Grupul.Incredere` și o arată cartea.
+
+**Iconițele** sunt 15: cele 12 abilități și cele 3 treburi.
+- **Stilul**: cerneală pe pergament, ca cele de luptă, cu trei dintre ele ca referință.
+- **Generarea**: Nano Banana 3, 1K, 7,5 credite din cele 15.
+- **Unde sunt**: sursele în `Surse/Tabara/iconite/`; în joc, `python Tools/img/iconite_tabara.py` le pune în `Assets/Art/Interfata/Tabara/`.

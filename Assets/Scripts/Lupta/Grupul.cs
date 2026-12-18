@@ -19,6 +19,21 @@ namespace FangsHonor.Lupta
             public int viata, armura;
             public readonly List<Efect> stari = new List<Efect>();
 
+            /// <summary>Tired (a night on watch): worse aim in the next day's fights, until he rests.</summary>
+            public bool obosit;
+
+            /// <summary>Bleeding or poison carried out of a fight: for how many more nights (0 = none). Each night it
+            /// takes a little health, until it passes or Elian's chamomile tea takes it away.</summary>
+            public int noptiSangerare, noptiOtrava;
+
+            /// <summary>Puts the bleeding and the poison carried into <see cref="stari"/> (the face shows them).</summary>
+            public void ArataRanile()
+            {
+                stari.RemoveAll(e => e == Efect.Sangerare || e == Efect.Otrava);
+                if (noptiSangerare > 0) stari.Add(Efect.Sangerare);
+                if (noptiOtrava > 0) stari.Add(Efect.Otrava);
+            }
+
             public int ViataMax => fisa != null ? fisa.viata : 1;
             public int ArmuraMax => fisa != null ? fisa.armura : 0;
             public bool Viu => viata > 0;
@@ -35,6 +50,16 @@ namespace FangsHonor.Lupta
         static readonly string[] k_Cine = { "Vale", "Fratele Elian", "Finn" };
 
         static List<Membru> s_Membri;
+
+        /// <summary>How much each one trusts Vale, 0..5 (PROVISIONAL, proposed by Claude, until Act 1's trust is carried
+        /// over); the camp raises it (Vale's Vorba bună, Roderick's story).</summary>
+        public static readonly Dictionary<string, int> Incredere = new Dictionary<string, int>();
+        public const int IncredereMax = 5;
+
+        public static int IncredereaLui(string nume) => Incredere.TryGetValue(nume, out var v) ? v : nume == "Fratele Elian" ? 3 : nume == "Finn" ? 4 : 2;
+
+        public static void CresteIncrederea(string nume, int cat) => Incredere[nume] = Mathf.Clamp(IncredereaLui(nume) + cat, 0, IncredereMax);
+
         public static int Ratii = 18;
         public static int Monede = 42;
 
@@ -46,6 +71,7 @@ namespace FangsHonor.Lupta
         static void DeLaInceput()
         {
             s_Membri = null;
+            Incredere.Clear();
             Ratii = 18;
             Monede = 42;
             Lemne = 2;

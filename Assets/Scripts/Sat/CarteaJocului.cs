@@ -215,9 +215,6 @@ namespace FangsHonor.Sat
             Ui.Pune(o.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(180f, 52f), new Vector2(x, y));
         }
 
-        // PROVISIONAL (proposed by Claude, until Act 1's trust is carried over): how much each one trusts Vale, 0..5
-        static readonly Dictionary<string, int> k_Incredere = new Dictionary<string, int> { ["Fratele Elian"] = 3, ["Finn"] = 4 };
-
         // what each one goes on the road for (from what the author decided, jocul_nou.md)
         static readonly Dictionary<string, string> k_PeDrum = new Dictionary<string, string>
         {
@@ -261,7 +258,7 @@ namespace FangsHonor.Sat
             if (k_PeDrum.TryGetValue(f.nume, out var pd)) s += $"\n\n{pd}";
             if (f.nume != "Vale")
             {
-                int inc = k_Incredere.TryGetValue(f.nume, out var v) ? v : 2;
+                int inc = Grupul.IncredereaLui(f.nume);   // the camp raises it (Vorba bună, Povestea de la foc)
                 s += $"\n\n<b>Încrederea în Vale</b>  <size=120%>{new string('●', inc)}<color=#{Hex(MaroStins)}>{new string('○', 5 - inc)}</color></size>\n<size=85%><color=#{Hex(MaroStins)}><i>(provizorie, până vine încrederea din Actul 1)</i></color></size>";
             }
             Text(s, 20f, new Vector2(810f, -150f), new Vector2(520f, 600f), TextAlignmentOptions.TopLeft);

@@ -89,6 +89,7 @@ namespace FangsHonor.Sat
             m_Ui.inapoi = Inapoi;
             var forme = new Forme();
             m_Replici = ReplicileGrupului.Creeaza(m_Ui.Panza, m_Tema, forme, new Vector2(36f, 30f));
+            m_Replici.undeCapul = UndeCapul;   // a comic bubble over the one who speaks (asked by the author)
             HartaMica(forme);
             // the black that fades in and out at the changes of scene
             m_Negru = Ui.Imagine("Negru", m_Ui.Panza, null, Color.black);
@@ -219,6 +220,30 @@ namespace FangsHonor.Sat
                 yield return new WaitForSeconds(2f);
                 StartCoroutine(Pleaca(Calatoria.InapoiPeHarta));
             }
+        }
+
+        // the one of the group walking here (Vale 1, Elian_Drum 2, ...), by the name's first word that isn't "Fratele"
+        readonly Dictionary<FangsHonor.Lupta.Grupul.Membru, Renderer[]> m_Desene = new Dictionary<FangsHonor.Lupta.Grupul.Membru, Renderer[]>();
+
+        Vector2? UndeCapul(FangsHonor.Lupta.Grupul.Membru mb)
+        {
+            if (mb?.fisa == null) return null;
+            if (!m_Desene.TryGetValue(mb, out var r))
+            {
+                string cheie = null;
+                foreach (var cuv in mb.fisa.nume.Split(' '))
+                    if (cuv != "Fratele" && cuv.Length > 2) { cheie = cuv; break; }
+                var t = cheie == null ? null : m_Grup.Find(g => g != null && g.name.StartsWith(cheie));
+                r = t != null ? t.GetComponentsInChildren<Renderer>() : null;
+                m_Desene[mb] = r;
+            }
+            var cam = Camera.main;
+            if (r == null || r.Length == 0 || cam == null) return null;
+            var b = r[0].bounds;
+            foreach (var x in r) if (x.enabled && x.gameObject.activeInHierarchy) b.Encapsulate(x.bounds);
+            var p = cam.WorldToScreenPoint(new Vector3(b.center.x, b.max.y, b.center.z));
+            if (p.z < 0f || p.x < 0f || p.x > Screen.width) return null;
+            return new Vector2(p.x, p.y);
         }
 
         void Update()

@@ -37,8 +37,19 @@ namespace FangsHonor.Sat
         static Color Auriu => new Color(1f, 0.84f, 0.5f);
         static Color Crem => new Color(0.95f, 0.9f, 0.8f);
 
-        RectTransform m_Root;
+        RectTransform m_Root, m_Parinte;
         CanvasGroup m_Grup;
+
+        /// <summary>On the road seen up close: where the head of one in the group is on the screen (null = not in
+        /// sight). Set, a line shows in a comic bubble over the one who speaks (asked by the author), not at the
+        /// bottom left.</summary>
+        public System.Func<Grupul.Membru, Vector2?> undeCapul;
+
+        RectTransform m_Balon, m_Coada;
+        CanvasGroup m_BalonGrup;
+        TextMeshProUGUI m_BalonText;
+        Grupul.Membru m_Vorbeste;
+        Camera m_CamPanza;
         Medalion m_Fata;
         TextMeshProUGUI m_Nume, m_Text;
         int m_Ultima = -1;
@@ -51,6 +62,8 @@ namespace FangsHonor.Sat
             Ui.Pune(root, Vector2.zero, Vector2.zero, new Vector2(640f, 104f), poz);
             var r = root.gameObject.AddComponent<ReplicileGrupului>();
             r.m_Root = root;
+            r.m_Parinte = parinte;
+            r.Balon(tema);
             r.m_Grup = root.gameObject.AddComponent<CanvasGroup>();
             r.m_Grup.blocksRaycasts = false;
             r.m_Grup.alpha = 0f;
@@ -92,31 +105,147 @@ namespace FangsHonor.Sat
             Spune(mb, k_Replici[ales].text);
         }
 
+        // the comic bubble: a light rounded plate with a dark edge, its tail pointing down at the one who speaks
+        void Balon(TemaInterfata tema)
+        {
+            var go = Ui.Nou("Balonul replicii", m_Parinte);
+            m_Balon = go;
+            m_BalonGrup = go.gameObject.AddComponent<CanvasGroup>();
+            m_BalonGrup.blocksRaycasts = false;
+            m_BalonGrup.alpha = 0f;
+            var coada = Ui.Imagine("Coada", go, Coada(), Color.white);
+            coada.raycastTarget = false;
+            m_Coada = coada.rectTransform;
+            var p = Ui.Imagine("Placa", go, Rotunjit(), Color.white);
+            p.type = Image.Type.Sliced;
+            p.raycastTarget = false;
+            Ui.Umple(p.rectTransform);
+            m_BalonText = Ui.Text("Text", p.rectTransform, "", 20f, new Color(0.2f, 0.13f, 0.08f), TextAlignmentOptions.Center, tema.font);
+            m_BalonText.raycastTarget = false;
+            Ui.Umple(m_BalonText.rectTransform, 18f, 12f);
+            var c = m_Parinte.GetComponentInParent<Canvas>();
+            m_CamPanza = c != null && c.renderMode != RenderMode.ScreenSpaceOverlay ? c.worldCamera : null;
+        }
+
+        static Sprite s_Rotunjit, s_Coada;
+        static readonly Color32 k_Hartie = new Color32(246, 236, 214, 250), k_Margine = new Color32(58, 38, 24, 255);
+
+        // a rounded plate, light, with a dark edge: cut in nine
+        static Sprite Rotunjit()
+        {
+            if (s_Rotunjit != null) return s_Rotunjit;
+            const int n = 64;
+            const float raza = 22f, margine = 3f;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "Balon", wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float cx = Mathf.Clamp(x + 0.5f, raza, n - raza), cy = Mathf.Clamp(y + 0.5f, raza, n - raza);
+                    float d = raza - Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(cx, cy));   // inside: > 0
+                    float a = Mathf.Clamp01(d);
+                    var col = Color32.Lerp(k_Margine, k_Hartie, Mathf.Clamp01(d - margine));
+                    col.a = (byte)(a * col.a);
+                    px[y * n + x] = col;
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            return s_Rotunjit = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(26f, 26f, 26f, 26f));
+        }
+
+        // the bubble's tail: a small triangle pointing down, with the same edge
+        static Sprite Coada()
+        {
+            if (s_Coada != null) return s_Coada;
+            const int w = 40, h = 30;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { name = "Coada", wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    // the tip at the bottom, a little to the left; the top is the plate's edge
+                    float t = (y + 0.5f) / h;
+                    float st = Mathf.Lerp(12f, 2f, t), dr = Mathf.Lerp(12f, 34f, t);
+                    float d = Mathf.Min(x + 0.5f - st, dr - x - 0.5f, (y + 0.5f) * 1.2f);
+                    float a = Mathf.Clamp01(d);
+                    var col = Color32.Lerp(k_Margine, k_Hartie, Mathf.Clamp01(d - 3f));
+                    if (y >= h - 4) col = Color32.Lerp(col, k_Hartie, 1f);   // it joins the plate without an edge
+                    col.a = (byte)(a * col.a);
+                    px[y * w + x] = col;
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            return s_Coada = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), 100f);
+        }
+
+        void LateUpdate()
+        {
+            if (m_Vorbeste == null || m_BalonGrup.alpha <= 0f || undeCapul == null) return;
+            var cap = undeCapul(m_Vorbeste);
+            if (cap == null) return;
+            PuneBalonul(cap.Value);
+        }
+
+        // over the head, kept on the screen; the tail stays over the head
+        void PuneBalonul(Vector2 ecran)
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Parinte, ecran, m_CamPanza, out var p);
+            var r = m_Parinte.rect;
+            var s = m_Balon.sizeDelta;
+            float x = Mathf.Clamp(p.x, r.xMin + s.x / 2f + 12f, r.xMax - s.x / 2f - 12f);
+            float y = Mathf.Min(p.y + 26f, r.yMax - s.y - 12f);
+            m_Balon.anchoredPosition = new Vector2(x, y);
+            m_Coada.anchoredPosition = new Vector2(Mathf.Clamp(p.x - x, -s.x / 2f + 30f, s.x / 2f - 30f), 3f);
+        }
+
         /// <summary>Someone of the group says a given line (the events on the road).</summary>
         public void Spune(Grupul.Membru mb, string text)
         {
+            var cap = undeCapul?.Invoke(mb);
+            if (cap != null)
+            {
+                // on the road: the bubble over the one who speaks
+                m_Vorbeste = mb;
+                m_BalonText.text = text;
+                var m = m_BalonText.GetPreferredValues(text, 340f, 400f);
+                float w = Mathf.Clamp(m.x + 40f, 120f, 380f);
+                float h = m_BalonText.GetPreferredValues(text, w - 36f, 400f).y + 26f;
+                m_Balon.anchorMin = m_Balon.anchorMax = new Vector2(0.5f, 0.5f);
+                m_Balon.pivot = new Vector2(0.5f, 0f);
+                m_Balon.sizeDelta = new Vector2(w, h);
+                m_Coada.anchorMin = m_Coada.anchorMax = new Vector2(0.5f, 0f);
+                m_Coada.pivot = new Vector2(0.5f, 1f);
+                m_Coada.sizeDelta = new Vector2(30f, 22f);
+                PuneBalonul(cap.Value);
+                m_Balon.SetAsLastSibling();
+                StopAllCoroutines();
+                m_Grup.alpha = 0f;
+                StartCoroutine(Arata(m_BalonGrup));
+                return;
+            }
+            m_BalonGrup.alpha = 0f;
             m_Fata.ArataMembru(mb);
             m_Nume.text = mb.fisa != null ? mb.fisa.nume : "";
             m_Text.text = text;
             StopAllCoroutines();
-            StartCoroutine(Arata());
+            StartCoroutine(Arata(m_Grup));
         }
 
-        IEnumerator Arata()
+        IEnumerator Arata(CanvasGroup g)
         {
-            for (float a = m_Grup.alpha; a < 1f; a += Time.deltaTime / 0.3f)
+            for (float a = g.alpha; a < 1f; a += Time.deltaTime / 0.3f)
             {
-                m_Grup.alpha = a;
+                g.alpha = a;
                 yield return null;
             }
-            m_Grup.alpha = 1f;
+            g.alpha = 1f;
             yield return new WaitForSeconds(4.5f);
             for (float a = 1f; a > 0f; a -= Time.deltaTime / 0.5f)
             {
-                m_Grup.alpha = a;
+                g.alpha = a;
                 yield return null;
             }
-            m_Grup.alpha = 0f;
+            g.alpha = 0f;
         }
     }
 }

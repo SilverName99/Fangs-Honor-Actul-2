@@ -782,7 +782,28 @@ public static class SatBuilder
                 hs.taberaCamp = Img(f[2]);
                 hs.taberaCampStinsa = Img(f[3]);
                 hs.taberaSunet = f.Length > 4 ? Sunet(f[4]) : null;
-                log.Append("night camp; ");
+                // the rain: its sound and the camp ready for it (each may be left empty)
+                hs.taberaPloaie = f.Length > 5 ? Sunet(f[5]) : null;
+                hs.taberaPadurePloaie = f.Length > 6 && f[6].Length > 0 ? Img(f[6]) : null;
+                hs.taberaCampPloaie = f.Length > 7 && f[7].Length > 0 ? Img(f[7]) : null;
+                // each of the group at the camp: <prefix>_sta.png, _sta_ploaie, _adoarme, _doarme, _doarme_ploaie
+                hs.taberaOameni.Clear();
+                foreach (var line in All(spec, "sector_tabara_om"))
+                {
+                    var o = F(line);
+                    Sprite Om(string stare)
+                    {
+                        string png = o[1] + "_" + stare + ".png";
+                        return File.Exists(png) ? Img(png) : null;
+                    }
+                    hs.taberaOameni.Add(new Calatoria.OmLaTabara { nume = o[0], sta = Om("sta"), staPloaie = Om("sta_ploaie"), adoarme = Om("adoarme"), doarme = Om("doarme"), doarmePloaie = Om("doarme_ploaie") });
+                }
+                // the camp's icons: every picture in the folder, by its name (Lemne, Straja, VorbaBuna, ...)
+                hs.taberaIconite.Clear();
+                if (spec.TryGetValue("sector_tabara_iconite", out var ti) && Directory.Exists(ti[0]))
+                    foreach (var png in Directory.GetFiles(ti[0], "*.png").OrderBy(x => x))
+                        hs.taberaIconite.Add(Img(png.Replace('\\', '/')));
+                log.Append($"night camp, {hs.taberaOameni.Count} people at it, {hs.taberaIconite.Count} icons; ");
             }
             // what happens on the road (Surse/Drum/evenimente.txt)
             if (spec.TryGetValue("evenimente", out var ev))
