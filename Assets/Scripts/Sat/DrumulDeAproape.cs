@@ -147,11 +147,11 @@ namespace FangsHonor.Sat
             Opriti(false);
             while (Calatoria.Activa && !Calatoria.Ajuns && !m_Pleaca)
             {
-                // the book open: the group waits
-                if (CarteaJocului.Deschisa)
+                // the book or the inventory open: the group waits
+                if (InterfataSat.FereastraDeschisa)
                 {
                     Opriti(true);
-                    while (CarteaJocului.Deschisa) yield return null;
+                    while (InterfataSat.FereastraDeschisa) yield return null;
                     Opriti(false);
                 }
                 if (Calatoria.LaTabara)
@@ -227,7 +227,7 @@ namespace FangsHonor.Sat
             var mouse = UnityEngine.InputSystem.Mouse.current;
             if ((k != null && k.escapeKey.wasPressedThisFrame) || (mouse != null && mouse.rightButton.wasPressedThisFrame))
             {
-                if (m_Ui.InchideCartea()) return;
+                if (m_Ui.InchideFereastra()) return;
                 Inapoi();
             }
         }

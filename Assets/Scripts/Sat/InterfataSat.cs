@@ -17,6 +17,12 @@ namespace FangsHonor.Sat
     {
         public TemaInterfata tema;
 
+        [Tooltip("Obiectele de luptă ale grupului (inventarul le arată).")]
+        public FangsHonor.Lupta.ObiecteGrup obiecte;
+
+        // the last ones known (the road's scenes have none of their own)
+        static FangsHonor.Lupta.ObiecteGrup s_Obiecte;
+
         static Color Crem => new Color(0.95f, 0.9f, 0.8f);
         static Color Auriu => new Color(1f, 0.84f, 0.5f);
         static Color Stins => new Color(0.72f, 0.68f, 0.6f);
@@ -93,7 +99,7 @@ namespace FangsHonor.Sat
             // screen; the name shows under the mouse. Their windows come later.
             var butoane = new (string nume, Sprite icon, string titlu, string text, System.Action clic)[]
             {
-                ("Inventar", tema.iconRucsac, "Inventarul (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => Mesaj("Inventarul", "În curând.")),
+                ("Inventar", tema.iconRucsac, "Inventarul (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => DeschideInventarul()),
                 ("Cartea", tema.grupul, "Cartea (C)", "Grupul, abilitățile, misiunile și jurnalul drumului.", () => DeschideCartea()),
                 ("Meniu", tema.iconMeniu, "Meniul", "Continuă, salvează, încarcă, opțiunile.", () => Mesaj("Meniul", "În curând.")),
                 ("Ecran", tema.iconEcranComplet, "Ecran complet (F)", "", () => FangsHonor.Test.PanouTest.EcranComplet()),
@@ -231,12 +237,38 @@ namespace FangsHonor.Sat
         public bool AreMesaj => m_Mesaj > 0f;
 
         CarteaJocului m_Cartea;
+        InventarulGrupului m_Inventar;
+
+        /// <summary>The book or the inventory is open (the walk waits).</summary>
+        public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis;
+
+        /// <summary>Opens the inventory (interfata_actul2.md).</summary>
+        public void DeschideInventarul()
+        {
+            if (tema == null) return;
+            if (obiecte != null) s_Obiecte = obiecte;
+            if (m_Inventar == null) m_Inventar = InventarulGrupului.Creeaza(this, m_Canvas, tema, obiecte != null ? obiecte : s_Obiecte);
+            InchideCartea();
+            Fisa(null, null);
+            m_Inventar.Arata(true);
+        }
+
+        /// <summary>Closes the book or the inventory, if one is open.</summary>
+        public bool InchideFereastra()
+        {
+            if (InchideCartea()) return true;
+            if (m_Inventar == null || !m_Inventar.Activ) return false;
+            m_Inventar.Arata(false);
+            Fisa(null, null);
+            return true;
+        }
 
         /// <summary>Opens the book (interfata_actul2.md) at a bookmark: 0 the group, 1 the abilities, 2 the missions, 3 the journal.</summary>
         public void DeschideCartea(int fila = -1, FangsHonor.Lupta.Grupul.Membru pe = null)
         {
             if (tema == null || tema.cartea == null) return;
             if (m_Cartea == null) m_Cartea = CarteaJocului.Creeaza(m_Canvas, tema);
+            if (m_Inventar != null && m_Inventar.Activ) m_Inventar.Arata(false);
             Fisa(null, null);
             m_Cartea.Arata(true, fila, pe);
         }
@@ -256,7 +288,11 @@ namespace FangsHonor.Sat
         {
             var k = UnityEngine.InputSystem.Keyboard.current;
             if (k == null) return;
-            if (k.iKey.wasPressedThisFrame) Mesaj("Inventarul", "În curând.");
+            if (k.iKey.wasPressedThisFrame)
+            {
+                if (InventarulGrupului.Deschis) InchideFereastra();
+                else DeschideInventarul();
+            }
             if (k.cKey.wasPressedThisFrame)
             {
                 if (CarteaJocului.Deschisa) InchideCartea();

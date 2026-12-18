@@ -3,6 +3,7 @@
 scene=Assets/Scenes/Baum.unity
 moments=Surse/Baum/momente.txt
 theme=Assets/Art/Interfata/Tema.asset
+items=Assets/Date/ObiecteGrup.asset
 program=Surse/Baum/program.txt
 start=harta
 steps=Assets/Audio/Baum/efecte/pasi.mp3

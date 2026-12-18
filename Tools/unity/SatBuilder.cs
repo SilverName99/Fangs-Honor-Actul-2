@@ -8,6 +8,7 @@
 //   moments=<file>                        the times of day (MomentulZilei): moment=<name>|<light>|<strength>||<fires 0..1>|<night 0..1>
 //                                         (the night is how much the night pictures cover the day ones), start=, fade=
 //   theme=<TemaInterfata asset>           the interface's theme (the fight's)
+//   items=<ObiecteGrup asset>             the group's fight items (the inventory shows them)
 //   program=<file>                        who is where by the hour: <place>|<from hour>|<to hour>|<line on the card>
 //   start=<view id>                       the view at start
 //   steps=<audio>   door=<audio>          the sounds of going between views (map ↔ zone; zone ↔ room)
@@ -236,6 +237,8 @@ public static class SatBuilder
         nav.start = spec.TryGetValue("start", out var sv) ? sv[0] : "harta";
         var ui = nav.gameObject.AddComponent<InterfataSat>();
         ui.tema = AssetDatabase.LoadAssetAtPath<FangsHonor.Interfata.TemaInterfata>(spec["theme"][0]) ?? throw new Exception("no theme " + spec["theme"][0]);
+        if (spec.TryGetValue("items", out var itv))
+            ui.obiecte = AssetDatabase.LoadAssetAtPath<FangsHonor.Lupta.ObiecteGrup>(itv[0]) ?? throw new Exception("no group items " + itv[0]);
         nav.interfata = ui;
         var amb = nav.gameObject.AddComponent<AmbiantaSat>();
         nav.ambianta = amb;

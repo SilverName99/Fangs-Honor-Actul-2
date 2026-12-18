@@ -212,6 +212,11 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - La foc se spun povești.
     - **Provizoriu** (propus de Claude): cât de priceput e fiecare, ce dă locul și ce dă noaptea, cele cinci schimburi de vorbe de la foc.
   - **Cartea, făcută** (`Surse/Interfata/README.md`): grupul (cifrele, cine e, încrederea, provizorie), abilitățile (și cele neînvățate), misiunile (provizorii) și jurnalul drumului, zi cu zi, scris singur.
+  - **Inventarul, făcut** (`Surse/Interfata/README.md`):
+    - echipamentul fiecăruia: arma, setul, armura cu nivelul ei;
+    - rucsacul grupului, cu rațiile, lemnele și obiectele de luptă;
+    - locurile în plus de la șaua zimbracului și a calului, încă închise.
+    - **Provizoriu** (propus de Claude): 12 locuri pe jos, câte 6 de la fiecare șa.
   - Credite: 26,5 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
 ## Harta: Aldenor > sector > locuri de interes

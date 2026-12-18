@@ -289,3 +289,18 @@ Cartea deschisă e cea din Actul 1, ca panoul grupului din luptă. Peste ea, pat
   - „Drumul spre Altaris”, cu pașii ei: plecarea din Baum, sătucul cu cai unde așteaptă Kaia, Altarisul înaintea convoiului (cu zilele rămase);
   - „Rămas-bun”, cele două zile din sat.
 - **Jurnalul drumului**, zi cu zi, scris singur pe drum: plecările și sosirile, fiecare noapte în tabără (unde, cu foc sau fără, vânatul, cei flămânzi), ce s-a întâmplat pe drum și ce s-a ales, luptele. Pagini câte două, cu „înapoi” și „înainte”; se deschide la cele mai noi.
+
+## Inventarul (18 decembrie 2026)
+
+Se deschide din butonul rucsacului (dreapta sus) sau cu tasta I. Se închide cu „Închide”, cu Esc, cu I sau cu un clic lângă el. Cât e deschis, mersul așteaptă (`Assets/Scripts/Sat/InventarulGrupului.cs`).
+
+Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar referință: fereastra de ardezie, numele pe banda albastră și căsuțele aurii ale abilităților și obiectelor din luptă, cu numărul într-o bulină.
+- **Echipamentul fiecăruia** din grup, nu doar al lui Vale:
+  - arma;
+  - setul (cap, haină, pantaloni; cu tot setul, personajul arată altfel). Deocamdată niciunul nu are un set;
+  - armura, cu numele ei și nivelul (1–3) în romburi aurii, ca la fierar.
+  - La mouse, ce face fiecare.
+- **Rucsacul grupului**:
+  - rațiile, lemnele și obiectele de luptă (poțiunile, pansamentele, pâinea) la vedere, cu câte sunt; monedele lângă titlu;
+  - pe jos are 12 locuri. Șaua zimbracului (după sătucul cu cai) și a calului dau încă câte 6 (decis de autor: șaua dă loc în inventar), arătate deocamdată închise, cu lacăt. Câte locuri sunt e PROVIZORIU (propus de Claude).
+- Obiectele vin din aceeași listă ca în luptă (`Assets/Date/ObiecteGrup.asset`, `items=` în `Surse/Baum/sat.txt`).

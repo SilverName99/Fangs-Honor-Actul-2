@@ -797,9 +797,9 @@ namespace FangsHonor.Sat
             }
             while (!Calatoria.Ajuns)
             {
-                if (CarteaJocului.Deschisa)
+                if (InterfataSat.FereastraDeschisa)
                 {
-                    yield return null;   // the book open: the walk waits
+                    yield return null;   // the book or the inventory open: the walk waits
                     continue;
                 }
                 if (Calatoria.LaTabara)
