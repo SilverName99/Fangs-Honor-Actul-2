@@ -14,6 +14,17 @@ SatBuilder.cs îl citesc peste ea. Pe o hartă, piesele caselor sunt puse peste 
 - un personaj se trage cu mouse-ul; Shift + rotița (sau + și -) îl mărește; săgețile îl mută câte un pixel;
 - „Salvează” scrie fișierul (Chrome și Edge întreabă unde: în Surse/Baum; celelalte îl pun în Downloads).
 
+Cu --contururi, pagina e doar pentru contururile locurilor (hotarele sectoarelor pe harta Aldenorului):
+
+    python Tools/img/sat_editor.py Surse/Aldenor/aldenor.txt _teste/editor/aldenor.html --contururi
+
+- punctele se trag, un clic pe o linie adaugă un punct, clic dreapta pe un punct îl șterge;
+- punctele lipite de ale vecinului (hotarul comun) se mută împreună; Alt ținut le dezlipește;
+- „Desenează din nou”: ca un creion (ții apăsat și tragi) sau clic după clic; un clic pe primul punct, dublu-clic sau
+  Enter închide conturul; un punct pus lângă colțul unui vecin se lipește de el;
+- se salvează doar contururile schimbate, ca „contur=” în <vedere>.aranjare.txt (sat_imagini.py și SatBuilder.cs le
+  pun peste cele din specificație).
+
 Pagina conține imaginile, deci ține-o doar pe PC (în _teste/).
 """
 import base64
@@ -46,7 +57,9 @@ def date_url(img, fel='PNG', calitate=88):
 
 
 def main():
-    spec_cale, iesire = sys.argv[1], sys.argv[2]
+    arg = [a for a in sys.argv[1:] if not a.startswith('--')]
+    doar_contururi = '--contururi' in sys.argv
+    spec_cale, iesire = arg[0], arg[1]
     radacina = os.getcwd()
     spec = citeste(spec_cale)
     vedere = os.path.splitext(os.path.basename(spec_cale))[0]
@@ -54,7 +67,9 @@ def main():
     aranjare = citeste(aranjare_cale) if os.path.exists(aranjare_cale) else {}
     locuri = {f.split('|')[0]: f.split('|')[1:] for f in aranjare.get('personaj_loc', [])}
 
-    fundal = Image.open(os.path.join(radacina, spec['fundal'][0].split('|')[0])).convert('RGBA').resize((W, H), Image.LANCZOS)
+    # for the outlines, the picture twice as big (it is drawn zoomed in)
+    k = 2 if doar_contururi else 1
+    fundal = Image.open(os.path.join(radacina, spec['fundal'][0].split('|')[0])).convert('RGBA').resize((W * k, H * k), Image.LANCZOS)
     # on a map, the houses' pieces over the empty map (x, y: the middle of their bottom; the scale: their height), the
     # lower ones in front
     piese = [l.split('|') for l in spec.get('piesa', [])]
@@ -62,7 +77,7 @@ def main():
         pi = Image.open(os.path.join(radacina, f[5])).convert('RGBA')
         h = round(float(f[4]) * H)
         w = round(pi.width * h / pi.height)
-        fundal.alpha_composite(pi.resize((w, h), Image.LANCZOS), (round(float(f[2]) * W - w / 2), round(float(f[3]) * H - h)))
+        fundal.alpha_composite(pi.resize((w * k, h * k), Image.LANCZOS), (round((float(f[2]) * W - w / 2) * k), round((float(f[3]) * H - h) * k)))
     fundal = fundal.convert('RGB')
     personaje = []
     for linie in spec.get('personaj', []):
@@ -108,19 +123,24 @@ def main():
             om = Image.open(cale).convert('RGBA')
             oameni.append(date_url(om.resize((round(om.width * 160 / om.height), 160), Image.LANCZOS)))
 
-    contururi = []
-    for linie in spec.get('contur', []):
-        lid, pts = linie.split('|')
-        contururi.append({'nume': lid, 'pts': [[float(c) * (W if i == 0 else H) for i, c in enumerate(q.split(','))] for q in pts.split()]})
+    # the places' outlines (in px on the 1920x1080 picture): the spec's, with the author's over them
+    px = lambda t: [[round(float(c) * (W if i == 0 else H), 1) for i, c in enumerate(q.split(','))] for q in t.split()]
+    spec_ct = {l.split('|')[0]: px(l.split('|')[1]) for l in spec.get('contur', [])}
+    ale_lui = {l.split('|')[0]: px(l.split('|')[1]) for l in aranjare.get('contur', [])}
+    nume = {l.split('|')[0]: l.split('|')[1] for l in spec.get('loc', []) if '|' in l}
+    contururi = [{'nume': lid, 'pts': ale_lui.get(lid, p)} for lid, p in spec_ct.items()]
+    contururi += [{'nume': lid, 'pts': p} for lid, p in ale_lui.items() if lid not in spec_ct]
 
     date = {'vedere': vedere, 'fundal': date_url(fundal, 'JPEG'), 'personaje': personaje, 'curti': curti,
             'drumuri': drumuri, 'aproape': aproape, 'departe': departe, 'oameni': oameni, 'harta': harta,
-            'contururi': contururi}
+            'contururi': contururi, 'contururiSpec': spec_ct, 'nume': nume, 'doarContururi': doar_contururi,
+            'dosar': os.path.relpath(os.path.dirname(os.path.abspath(spec_cale)), radacina).replace(os.sep, '/')}
     sablon = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sat_editor.html'), encoding='utf-8').read()
     os.makedirs(os.path.dirname(os.path.abspath(iesire)), exist_ok=True)
     with open(iesire, 'w', encoding='utf-8') as f:
         f.write(sablon.replace('/*DATE*/null', json.dumps(date, ensure_ascii=False)))
-    print(f'{iesire}: {len(personaje)} personaje, {len(curti)} curți, {len(drumuri)} drumuri ({os.path.getsize(iesire) // 1024} KB)')
+    print(f'{iesire}: {len(personaje)} personaje, {len(curti)} curți, {len(drumuri)} drumuri, {len(contururi)} contururi '
+          f'({os.path.getsize(iesire) // 1024} KB)')
 
 
 if __name__ == '__main__':

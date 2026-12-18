@@ -26,7 +26,13 @@ Harta mare a regatului, cerută de autor (18 decembrie 2026): de pe harta sector
    - **Inima regatului**: o statuie uriașă a unui rege încoronat, sprijinit în sabie (regele Aldric), la o răscruce a drumului mare; pășuni cu turme de **zimbraci** și o caravană trasă de zimbraci.
    - **Stepele Roșii**: doi **wyverni** deasupra taberelor huranilor (Codexul: wyvernii vin din stepă, stricați de poarta pământului) și herghelii sălbatice.
 
-   Lipirea: harta de mai sus, mărită de două ori (10880×6120), cu fiecare bucată pusă exact peste locul ei și cu marginile pierdute treptat. Numele tăiate de marginea bucăților (CALDRATH, THE RED STEPPES) sunt puse înapoi din harta de bază (`Tools/img/aldenor_mozaic.py`, lista bucăților: `generate/sectoare/bucati.txt`). Harta mare e `generate/v3_mozaic.png`, iar în joc e la 3840×2160 (`aldenor.png`).
+   Lipirea: harta de mai sus, mărită de două ori (10880×6120), cu fiecare bucată pusă exact peste locul ei și cu marginile pierdute treptat. Numele tăiate de marginea bucăților (CALDRATH, THE RED STEPPES) sunt puse înapoi din harta de bază (`Tools/img/aldenor_mozaic.py`, lista bucăților: `generate/sectoare/bucati.txt`). Harta mare e `generate/v3_mozaic.png`.
+4. **Mai puține cetăți, mai multe sătuce** (cerut de autor: „sunt multe cetăți... nu prea sunt sătuce”). Trei locuri au fost tăiate din harta din bucăți, repictate și lipite la loc (`Tools/img/lipeste_bucata.py`, pe rând). Bucățile sunt în `generate/sectoare/`:
+   - sub Caldrath (`e1_cetate.png`, la 5610,1700,9033,3627 pe harta mare): castelul și turnul de piatră au fost scoase, iar cetatea din mijloc a rămas singură, mai mică, cu câte un sătuc de o parte și de alta;
+   - la nord-est de Altaris (`e2_sate.png`, la 3151,2238,5004,3032): în locul cetății sunt trei sătuce de câteva case;
+   - lângă statuia regelui (`e3_statuia.png`, la 4477,3627,7083,5100): a rămas doar cetatea de lângă statuie, cu trei sătuce în jur.
+
+   Harta mare e acum `generate/v4_sate.png`, iar în joc e la 3840×2160 (`aldenor.png`).
 
 **Sectoarele, pe harta din joc** (PROVIZORII, propuse de Claude: împărțirea, numerele și numele; `jocul_nou.md` spune doar „Sectorul 1, 2, 3...”):
 - Sectorul 1, Solmar;
@@ -39,15 +45,24 @@ Harta mare a regatului, cerută de autor (18 decembrie 2026): de pe harta sector
 
 Fiecare se aprinde sub mouse, cu fișa lui (`Surse/Baum/program.txt`). Doar Sectorul 6 se deschide; celelalte arată „Încă nu se poate intra”. Fără mouse, contururile abia se văd (`repaus=` în `aldenor.txt`).
 
+**Hotarele le trage autorul** în pagina de contururi:
+
+```
+python Tools/img/sat_editor.py Surse/Aldenor/aldenor.txt _teste/editor/aldenor.html --contururi
+```
+
+„Salvează” scrie `aldenor.aranjare.txt`, care se pune aici, lângă `aldenor.txt`. Contururile din el trec peste cele din `aldenor.txt` (`sat_imagini.py` și `SatBuilder.cs`), apoi se refac imaginile și scena.
+
 Numele sunt pictate pe hartă, ca în Codex (decis de autor în Actul 1): ALDENOR, SYLVARETH, KOR, CALDRATH, ALTARIS, BAUM, THE RED STEPPES. Banda cu numele locului nu se arată aici.
 
-**Credite:** 22 din cele 30 date de autor:
+**Credite:** 28 din cele 30 date de autor:
 - 4 pe cele două hărți întregi;
 - 4 pe cele două bucăți cu Sectorul 6;
 - 12 pe cele șase sectoare;
-- 2 pe Altaris.
+- 2 pe Altaris;
+- 6 pe cele trei locuri cu sătuce.
 
-Soldul a scăzut de la 1051,5 la 1027,5, cu cele 2 credite ale hărții sectorului.
+Soldul a scăzut de la 1051,5 la 1021,5, cu cele 2 credite ale hărții sectorului.
 
 **Noaptea** e tenta de noapte a Actului 1, făcută din zi (`noapte_din_zi=1`), pentru că harta e una singură.
 

@@ -44,9 +44,24 @@
       <b>Rotița</b> mărește imaginea; <b>clic dreapta ținut</b> (sau Spațiu + trage) o mută. <b>Ctrl+Z</b> anulează.<br>
       La contururi și drumuri: <b>trage</b> de un punct ca să-l muți, <b>clic pe o linie</b> adaugă un punct,
       <b>clic dreapta</b> pe un punct îl șterge.<br>
-      Personajele: <b>trage-le</b>; <b>Shift + rotița</b> (sau + și −) le mărește; săgețile le mută câte un pixel.
+      <span class="satul">Personajele: <b>trage-le</b>; <b>Shift + rotița</b> (sau + și −) le mărește; săgețile le mută câte un pixel.</span>
     </div>
 
+    <div id="sectContururi" style="display:none; flex-direction:column; gap:8px">
+    <h2>Contururile locurilor</h2>
+    <div class="hint">Alege un loc din listă sau cu un <b>clic înăuntrul lui</b>, apoi trage de puncte. Punctele lipite de ale
+      vecinului (hotarul comun) se mută <b>împreună</b>; cu <b>Alt</b> ținut, doar al lui. Un punct dus lângă colțul unui vecin
+      se lipește de el.<br>
+      <b>„Desenează din nou”</b>: ca un creion (ții apăsat și tragi) sau clic după clic; un clic pe <b>primul punct</b>,
+      <b>dublu-clic</b> sau <b>Enter</b> îl închide, <b>Esc</b> renunță.</div>
+    <div class="list" id="listaContururi"></div>
+    <div class="row">
+      <button id="nouContur">+ contur nou</button>
+      <label><input type="checkbox" id="nume" checked> numele</label>
+    </div>
+    </div>
+
+    <div class="satul" style="display:contents">
     <h2>Personaje</h2>
     <div class="list" id="listaPers"></div>
 
@@ -67,6 +82,7 @@
     </div>
     <div class="hint"><b>Cât de mari sunt oamenii</b>: cei doi săteni de probă, „aproape” și „departe”. Trage-i pe drum, unul jos și unul sus,
       și mărește-i cu Shift + rotița cât trebuie să fie acolo. Între ei, mărimea se potrivește singură.</div>
+    </div>
 
     <div id="props"></div>
 
@@ -91,18 +107,28 @@ let st = {
   curti: JSON.parse(JSON.stringify(DATE.curti)),
   drumuri: JSON.parse(JSON.stringify(DATE.drumuri)),
   aproape: { ...DATE.aproape }, departe: { ...DATE.departe },
+  contururi: JSON.parse(JSON.stringify(DATE.contururi)),
 };
-let sel = st.pers.length ? { fel: 'pers', i: 0 } : null;   // {fel: 'pers'|'curte'|'drum'|'ref', i}
+const CONT = !!DATE.doarContururi;   // the page for the places' outlines (the sectors on Aldenor's map)
+let sel = st.pers.length ? { fel: 'pers', i: 0 } : null;   // {fel: 'pers'|'curte'|'drum'|'ref'|'contur', i}
 let drag = null, undo = [], desenez = null, modificat = false, spatiu = false;
 const ascunse = new Set();
 
 const img = s => { const im = new Image(); im.src = s; return im; };
 const fundal = img(DATE.fundal);
+const CULORI_CT = ['#ff8a6b', '#ffd166', '#8fd694', '#7fc8f8', '#c59bff', '#ff9ecb', '#f4a259', '#9be7d8', '#e6e6e6'];
+const culoareCt = i => CULORI_CT[i % CULORI_CT.length];
+const numeCt = ct => (DATE.nume && DATE.nume[ct.nume]) || ct.nume;
 const imPers = st.pers.map(p => img(p.img));
 const imOameni = DATE.oameni.map(img);
 const CULORI = { gaina: '#9ef59e', porumbel: '#8fc6ff' };
 
-document.getElementById('titlu').textContent = 'Editorul satului: ' + DATE.vedere;
+document.getElementById('titlu').textContent = (CONT ? 'Contururile: ' : 'Editorul satului: ') + DATE.vedere;
+if (CONT) {
+  document.getElementById('sectContururi').style.display = 'flex';
+  document.querySelectorAll('.satul').forEach(e => e.style.display = 'none');
+  document.title = 'Contururile: ' + DATE.vedere;
+}
 
 function snapshot() { undo.push(JSON.stringify(st)); if (undo.length > 200) undo.shift(); modificat = true; }
 function status(t) { document.getElementById('status').textContent = t; }
@@ -150,10 +176,30 @@ let timp = 0;
 function draw() {
   g.clearRect(0, 0, c.width, c.height);
   g.drawImage(fundal, ox, oy, W * scale, H * scale);
-  // the places' outlines, for reference
-  g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,225,150,0.45)'; g.lineWidth = 1.2;
-  for (const ct of DATE.contururi) { poly(ct.pts, true); g.stroke(); }
-  g.setLineDash([]);
+  // the places' outlines: for reference, or (on the outlines' page) to be drawn
+  if (!CONT) {
+    g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,225,150,0.45)'; g.lineWidth = 1.2;
+    for (const ct of DATE.contururi) { poly(ct.pts, true); g.stroke(); }
+    g.setLineDash([]);
+  } else {
+    st.contururi.forEach((ct, i) => {
+      const ales = sel && sel.fel === 'contur' && sel.i === i, col = culoareCt(i);
+      if (desenez && desenez.contur === i) return;
+      poly(ct.pts, true);
+      g.fillStyle = col + (ales ? '30' : '14'); g.fill();
+      g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = ales ? 5 : 4; g.stroke();
+      g.strokeStyle = col; g.lineWidth = ales ? 2.6 : 1.8; g.stroke();
+    });
+    if (document.getElementById('nume').checked)
+      st.contururi.forEach((ct, i) => {
+        if (!ct.pts.length) return;
+        const cx = ct.pts.reduce((s, p) => s + p[0], 0) / ct.pts.length, cy = ct.pts.reduce((s, p) => s + p[1], 0) / ct.pts.length;
+        const [sx, sy] = toScreen(cx, cy);
+        g.font = 'bold 15px Georgia'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,0.8)';
+        g.strokeText(numeCt(ct), sx, sy); g.fillStyle = culoareCt(i); g.fillText(numeCt(ct), sx, sy); g.textAlign = 'start';
+      });
+    if (sel && sel.fel === 'contur' && !(desenez && desenez.contur === sel.i)) puncte(st.contururi[sel.i].pts, culoareCt(sel.i));
+  }
 
   // the yards
   st.curti.forEach((z, i) => {
@@ -176,7 +222,16 @@ function draw() {
     }
     if (ales) puncte(d.pts, '#ffd27a');
   });
-  if (desenez) {
+  if (desenez && desenez.contur !== undefined) {
+    // an outline being drawn: the line so far, its first point big (a click there closes it)
+    poly(desenez.pts, false); g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = 4.5; g.stroke();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 2.2; g.stroke();
+    if (desenez.pts.length) {
+      const [sx, sy] = toScreen(...desenez.pts[0]);
+      g.beginPath(); g.arc(sx, sy, 9, 0, Math.PI * 2); g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.stroke();
+    }
+    puncte(desenez.pts.filter(p => p.lipit), '#ffffff');
+  } else if (desenez) {
     poly(desenez.pts, false); g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.setLineDash([4, 4]); g.stroke(); g.setLineDash([]);
     puncte(desenez.pts, '#ffffff');
   }
@@ -252,7 +307,15 @@ function liste() {
   const ld = document.getElementById('listaDrumuri'); ld.innerHTML = '';
   st.drumuri.forEach((d, i) => element(ld, d.nume, `${d.cati} deodată`, '#e8b55a',
                                        sel && sel.fel === 'drum' && sel.i === i, () => { sel = { fel: 'drum', i }; liste(); draw(); }));
+  const lt = document.getElementById('listaContururi'); lt.innerHTML = '';
+  st.contururi.forEach((ct, i) => element(lt, numeCt(ct), (schimbat(ct) ? 'schimbat · ' : '') + ct.pts.length + ' colțuri', culoareCt(i),
+                                          sel && sel.fel === 'contur' && sel.i === i, () => { sel = { fel: 'contur', i }; liste(); draw(); }));
   proprietati();
+}
+// an outline the author changed (only those are saved)
+function schimbat(ct) {
+  const s = DATE.contururiSpec && DATE.contururiSpec[ct.nume];
+  return !s || JSON.stringify(s) !== JSON.stringify(ct.pts.map(p => [p[0], p[1]]));
 }
 
 // the selected thing's settings, under the lists
@@ -292,6 +355,26 @@ function proprietati() {
     sterge.onclick = () => { snapshot(); st.drumuri.splice(sel.i, 1); sel = null; liste(); draw(); };
     r.append(cont, sterge); pr.append(r);
     pr.insertAdjacentHTML('beforeend', `<div class="hint">${d.pts.length} puncte. Oamenii merg în ambele sensuri, de la un capăt la altul.</div>`);
+  } else if (sel.fel === 'contur') {
+    const ct = st.contururi[sel.i];
+    pr.innerHTML = `<div><b>${numeCt(ct)}</b> <span class="hint">(${ct.nume})</span></div>` +
+                   `<div class="hint">${ct.pts.length} colțuri${schimbat(ct) ? ', schimbat' : ', cum e în joc'}.</div>`;
+    const r = document.createElement('div'); r.className = 'row';
+    const din = document.createElement('button'); din.textContent = 'Desenează din nou';
+    din.onclick = () => incepeContur(sel.i);
+    r.append(din);
+    if (DATE.contururiSpec && DATE.contururiSpec[ct.nume] && schimbat(ct)) {
+      const inapoi = document.createElement('button'); inapoi.textContent = 'Cum e în joc';
+      inapoi.title = 'conturul de acum din joc, ca înainte de schimbări';
+      inapoi.onclick = () => { snapshot(); ct.pts = JSON.parse(JSON.stringify(DATE.contururiSpec[ct.nume])); liste(); draw(); };
+      r.append(inapoi);
+    }
+    if (!(DATE.contururiSpec && DATE.contururiSpec[ct.nume])) {
+      const sterge = document.createElement('button'); sterge.textContent = 'Șterge conturul';
+      sterge.onclick = () => { snapshot(); st.contururi.splice(sel.i, 1); sel = null; liste(); draw(); };
+      r.append(sterge);
+    }
+    pr.append(r);
   } else if (sel.fel === 'ref') {
     const r = sel.i === 0 ? st.aproape : st.departe;
     pr.innerHTML = `<div><b>Sătean de probă, ${sel.i === 0 ? 'aproape' : 'departe'}</b></div><div class="hint">tălpile la y ${Math.round(r.y)}, înalt de ${Math.round(r.h)} px</div>`;
@@ -315,8 +398,24 @@ function margine(sx, sy, pts, inchis) {
   return best;
 }
 function inCutie(b, x, y) { return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; }
+function inPoligon(pts, x, y) {
+  let in_ = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) in_ = !in_;
+  }
+  return in_;
+}
+function arie(pts) { let a = 0; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += (pts[j][0] + pts[i][0]) * (pts[j][1] - pts[i][1]); return Math.abs(a / 2); }
 function cineE(sx, sy) {
   const [x, y] = toImage(sx, sy);
+  if (CONT) {
+    // the outline under the mouse: its line, or (the smallest) one it is inside
+    for (let i = st.contururi.length - 1; i >= 0; i--) if (margine(sx, sy, st.contururi[i].pts, true) >= 0) return { fel: 'contur', i };
+    let best = null, ba = Infinity;
+    st.contururi.forEach((ct, i) => { if (inPoligon(ct.pts, x, y) && arie(ct.pts) < ba) { ba = arie(ct.pts); best = { fel: 'contur', i }; } });
+    return best;
+  }
   if (st.drumuri.length || DATE.harta)
     for (const [r, k] of [[st.departe, 1], [st.aproape, 0]]) if (inCutie(cutieRef(r, k), x, y)) return { fel: 'ref', i: k };
   for (let i = st.pers.length - 1; i >= 0; i--) if (!ascunse.has(i) && inCutie(cutiePers(i), x, y)) return { fel: 'pers', i };
@@ -328,7 +427,24 @@ function puncteAlese() {
   if (!sel) return null;
   if (sel.fel === 'curte') return { pts: st.curti[sel.i].pts, inchis: true, min: 3 };
   if (sel.fel === 'drum') return { pts: st.drumuri[sel.i].pts, inchis: false, min: 2 };
+  if (sel.fel === 'contur') return { pts: st.contururi[sel.i].pts, inchis: true, min: 3 };
   return null;
+}
+// the corners of the other outlines (to stick to them), and those right on a point (they move with it)
+function colturiVecine(exceptPts) {
+  const r = [];
+  st.contururi.forEach(ct => { if (ct.pts !== exceptPts) ct.pts.forEach((p, j) => r.push({ pts: ct.pts, j })); });
+  return r;
+}
+function lipeste(x, y, exceptPts, fara) {
+  if (!CONT) return null;
+  let best = null, bd = 10;
+  for (const v of colturiVecine(exceptPts)) {
+    if (fara && fara.some(f => f.pts === v.pts && f.j === v.j)) continue;
+    const [px, py] = toScreen(...v.pts[v.j]), [qx, qy] = toScreen(x, y), d = Math.hypot(px - qx, py - qy);
+    if (d < bd) { bd = d; best = v.pts[v.j]; }
+  }
+  return best ? [best[0], best[1]] : null;
 }
 
 // ---- the mouse and the keys ----
@@ -337,6 +453,15 @@ c.addEventListener('mousedown', e => {
   const r = c.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
   const [x, y] = toImage(sx, sy).map(Math.round);
   if (e.button === 1 || (e.button === 0 && spatiu)) { drag = { fel: 'pan', sx, sy, ox, oy }; return; }
+  if (desenez && desenez.contur !== undefined) {
+    if (e.button !== 0) { drag = { fel: 'pan', sx, sy, ox, oy }; return; }
+    const p = desenez.pts;
+    if (p.length >= 3) { const [fx, fy] = toScreen(...p[0]); if (Math.hypot(fx - sx, fy - sy) < 10) { gataContur(); return; } }
+    const l = e.altKey ? null : lipeste(x, y, st.contururi[desenez.contur].pts);
+    const q = l ? l : [x, y]; if (l) q.lipit = true;
+    q.capat = true; p.push(q); drag = { fel: 'creion' }; draw();
+    return;
+  }
   if (desenez) {
     if (e.button === 0) { desenez.pts.push([x, y]); draw(); }
     else drag = { fel: 'pan', sx, sy, ox, oy };
@@ -353,9 +478,16 @@ c.addEventListener('mousedown', e => {
   }
   if (pa) {
     const v = colt(sx, sy, pa.pts);
-    if (v >= 0) { snapshot(); drag = { fel: 'punct', pts: pa.pts, i: v }; return; }
+    if (v >= 0) {
+      snapshot();
+      // the neighbours' corners right on it move with it (the shared border), unless Alt is held
+      const [px, py] = pa.pts[v];
+      const legate = CONT && !e.altKey ? colturiVecine(pa.pts).filter(c => Math.hypot(c.pts[c.j][0] - px, c.pts[c.j][1] - py) < 0.75) : [];
+      drag = { fel: 'punct', pts: pa.pts, i: v, legate };
+      return;
+    }
     const m = margine(sx, sy, pa.pts, pa.inchis);
-    if (m >= 0) { snapshot(); pa.pts.splice(m, 0, [x, y]); drag = { fel: 'punct', pts: pa.pts, i: m }; liste(); draw(); return; }
+    if (m >= 0) { snapshot(); pa.pts.splice(m, 0, [x, y]); drag = { fel: 'punct', pts: pa.pts, i: m, legate: [] }; liste(); draw(); return; }
   }
   const cine = cineE(sx, sy);
   sel = cine;
@@ -372,14 +504,36 @@ addEventListener('mousemove', e => {
   if (drag.fel === 'pan') { ox = drag.ox + sx - drag.sx; oy = drag.oy + sy - drag.sy; draw(); return; }
   let [x, y] = toImage(sx, sy);
   x = Math.max(0, Math.min(W, x)); y = Math.max(0, Math.min(H, y));
-  if (drag.fel === 'punct') drag.pts[drag.i] = [Math.round(x), Math.round(y)];
+  if (drag.fel === 'creion') {
+    // the pencil: a point every few pixels on screen
+    const p = desenez.pts, [lx, ly] = toScreen(...p[p.length - 1]);
+    if (Math.hypot(lx - sx, ly - sy) >= 4) { p.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10]); draw(); }
+    status(`x ${Math.round(x)}, y ${Math.round(y)}`);
+    return;
+  }
+  if (drag.fel === 'punct') {
+    const l = e.altKey ? null : lipeste(x, y, drag.pts, drag.legate);
+    const q = l || [Math.round(x), Math.round(y)];
+    drag.pts[drag.i] = q;
+    for (const c of drag.legate || []) c.pts[c.j] = [q[0], q[1]];
+  }
   else if (drag.fel === 'pers') { st.pers[drag.i].x = (x + drag.dx) / W; st.pers[drag.i].y = (y + drag.dy) / H; }
   else if (drag.fel === 'ref') { const rf = drag.i === 0 ? st.aproape : st.departe; rf.x = Math.round(x + drag.dx); rf.y = Math.round(y + drag.dy); }
   draw();
   status(`x ${Math.round(x)}, y ${Math.round(y)}`);
 });
-addEventListener('mouseup', () => { if (drag && drag.fel !== 'pan') proprietati(); drag = null; });
-c.addEventListener('dblclick', () => { if (desenez) gataDrum(); });
+addEventListener('mouseup', e => {
+  if (drag && drag.fel === 'creion') {
+    // the end of a stroke sticks to a neighbour's corner too
+    const p = desenez.pts, u = p[p.length - 1];
+    if (!u.capat) { const l = e.altKey ? null : lipeste(u[0], u[1], st.contururi[desenez.contur].pts); if (l) { l.lipit = true; p[p.length - 1] = l; } p[p.length - 1].capat = true; }
+    drag = null; draw(); return;
+  }
+  if (drag && drag.fel === 'punct') liste();
+  if (drag && drag.fel !== 'pan') proprietati();
+  drag = null;
+});
+c.addEventListener('dblclick', () => { if (desenez && desenez.contur !== undefined) gataContur(); else if (desenez) gataDrum(); });
 c.addEventListener('wheel', e => {
   e.preventDefault();
   const r = c.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
@@ -412,6 +566,11 @@ addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
   if (e.code === 'Space') { spatiu = true; e.preventDefault(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); faUndo(); return; }
+  if (desenez && desenez.contur !== undefined && e.key === 'Enter') { gataContur(); return; }
+  if (desenez && desenez.contur !== undefined && e.key === 'Escape') {
+    if (desenez.nou) st.contururi.pop();
+    desenez = null; status('Conturul a rămas cum era.'); liste(); draw(); return;
+  }
   if (desenez && e.key === 'Enter') { gataDrum(); return; }
   if (desenez && e.key === 'Escape') { desenez = null; status('Drumul nou s-a anulat.'); draw(); return; }
   if (!sel || (sel.fel !== 'pers' && sel.fel !== 'ref')) return;
@@ -429,6 +588,51 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { if (e.code === 'Space') spatiu = false; });
 addEventListener('resize', fit);
+
+// ---- an outline drawn anew ----
+function incepeContur(i, nou) {
+  desenez = { pts: [], contur: i, nou: !!nou }; sel = { fel: 'contur', i }; liste(); draw();
+  status('Trasează conturul: ții apăsat și tragi, sau clic după clic. Clic pe primul punct, dublu-clic sau Enter îl închide.');
+}
+// fewer points on the pencil's line, keeping the corners stuck to a neighbour and each stroke's ends
+function simplifica(pts, eps) {
+  if (pts.length < 3) return pts;
+  const d = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return Math.abs(dy * p[0] - dx * p[1] + b[0] * a[1] - b[1] * a[0]) / l; };
+  const rdp = (a, b) => {
+    let m = -1, md = eps;
+    for (let k = a + 1; k < b; k++) { const v = d(pts[k], pts[a], pts[b]); if (v > md) { md = v; m = k; } }
+    return m < 0 ? [a, b] : [...rdp(a, m).slice(0, -1), ...rdp(m, b)];
+  };
+  const ancore = [0]; pts.forEach((p, k) => { if (k && k < pts.length - 1 && (p.lipit || p.capat)) ancore.push(k); }); ancore.push(pts.length - 1);
+  let pastrez = [0];
+  for (let k = 1; k < ancore.length; k++) pastrez = pastrez.concat(rdp(ancore[k - 1], ancore[k]).slice(1));
+  return pastrez.map(k => pts[k]);
+}
+function gataContur() {
+  if (!desenez || desenez.contur === undefined) return;
+  let p = desenez.pts.filter((q, k, a) => !k || Math.hypot(q[0] - a[k - 1][0], q[1] - a[k - 1][1]) >= 2);
+  p = simplifica(p, 1.6);
+  if (p.length >= 2 && Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < 3) p.pop();
+  const i = desenez.contur;
+  if (p.length >= 3) {
+    snapshot();
+    st.contururi[i].pts = p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]);
+    status(`Conturul e gata: ${p.length} colțuri. Trage de puncte ca să-l potrivești.`);
+  } else {
+    if (desenez.nou) st.contururi.pop();
+    status('Un contur are nevoie de cel puțin 3 colțuri.');
+  }
+  desenez = null; sel = st.contururi[i] ? { fel: 'contur', i } : null; liste(); draw();
+}
+document.getElementById('nouContur').onclick = () => {
+  const n = prompt('Numele locului nou (de ex. sector7):', 'sector' + (st.contururi.length + 1));
+  if (!n) return;
+  const id = n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_]+/g, '_');
+  if (!id || st.contururi.some(c => c.nume === id)) { status('Numele e deja folosit sau e gol.'); return; }
+  st.contururi.push({ nume: id, pts: [] });
+  incepeContur(st.contururi.length - 1, true);
+};
+document.getElementById('nume').onchange = draw;
 
 function faUndo() {
   if (!undo.length) { status('Nimic de anulat.'); return; }
@@ -456,8 +660,8 @@ document.getElementById('nouDrum').onclick = () => {
 
 // ---- saving ----
 function text() {
-  const r = [`# Aranjarea vederii „${DATE.vedere}”, din editorul satului (Tools/img/sat_editor.py), făcută de autor.`,
-             '# personaj_loc=<id>|<x>|<y>|<mărime>   (x, y: mijlocul de jos, 0..1 pe ecran; mărimea: înălțimea, din ecran)'];
+  const r = [`# Aranjarea vederii „${DATE.vedere}”, din editorul satului (Tools/img/sat_editor.py), făcută de autor.`];
+  if (st.pers.length) r.push('# personaj_loc=<id>|<x>|<y>|<mărime>   (x, y: mijlocul de jos, 0..1 pe ecran; mărimea: înălțimea, din ecran)');
   for (const p of st.pers) r.push(`personaj_loc=${p.id}|${p.x.toFixed(4)}|${p.y.toFixed(4)}|${p.scara.toFixed(4)}`);
   if (st.curti.length) {
     r.push('# curte=<gaina|porumbel>|<câte>|<înălțimea, în px>|<x,y> ...   unde umblă găinile sau porumbeii (pixeli pe imaginea de 1920×1080)');
@@ -470,6 +674,11 @@ function text() {
     r.push(`trecatori_aproape=${Math.round(st.aproape.x)}|${Math.round(st.aproape.y)}|${st.aproape.h.toFixed(1)}`);
     r.push(`trecatori_departe=${Math.round(st.departe.x)}|${Math.round(st.departe.y)}|${st.departe.h.toFixed(1)}`);
   }
+  const ct = st.contururi.filter(c => c.pts.length >= 3 && schimbat(c));
+  if (ct.length) {
+    r.push('# contur=<loc>|<x,y> ...   contururile locurilor trase din nou de autor, în locul celor din specificație (0..1 pe imagine)');
+    for (const c of ct) r.push(`contur=${c.nume}|` + c.pts.map(([x, y]) => `${(x / W).toFixed(4)},${(y / H).toFixed(4)}`).join(' '));
+  }
   return r.join('\n') + '\n';
 }
 document.getElementById('salveaza').onclick = async () => {
@@ -478,7 +687,7 @@ document.getElementById('salveaza').onclick = async () => {
     if (window.showSaveFilePicker) {
       const h = await window.showSaveFilePicker({ suggestedName: nume, types: [{ description: 'Text', accept: { 'text/plain': ['.txt'] } }] });
       const w = await h.createWritable(); await w.write(t); await w.close();
-      status('Salvat: ' + h.name + ' (îl pui în Surse/Baum).');
+      status('Salvat: ' + h.name + ' (îl pui în ' + (DATE.dosar || 'Surse/Baum') + ').');
     } else {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' }));

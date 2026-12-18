@@ -45,7 +45,7 @@ CONTUR = (255 / 255, 225 / 255, 150 / 255)
 
 def cu_aranjare(spec, spec_cale):
     """Ce a așezat autorul în editorul satului (Tools/img/sat_editor.py), din <vedere>.aranjare.txt de lângă
-    specificație: locul și mărimea personajelor."""
+    specificație: locul și mărimea personajelor, contururile locurilor pe care le-a tras din nou."""
     cale = os.path.splitext(spec_cale)[0] + '.aranjare.txt'
     if not os.path.exists(cale):
         return spec
@@ -59,6 +59,17 @@ def cu_aranjare(spec, spec_cale):
         noi.append('|'.join(f))
     if noi:
         spec['personaj'] = noi
+    # the outlines he drew again, in place of the spec's (a new one only if its place is in the spec)
+    ale_lui = {l.split('|')[0]: l for l in a.get('contur', [])}
+    if ale_lui:
+        locuri_spec = {l.split('|')[0] for l in spec.get('loc', [])}
+        vechi = spec.get('contur', [])
+        ids = [l.split('|')[0] for l in vechi]
+        spec['contur'] = [ale_lui.get(i, l) for i, l in zip(ids, vechi)] + \
+                         [l for i, l in ale_lui.items() if i not in ids and i in locuri_spec]
+        for i in ale_lui:
+            if i not in ids and i not in locuri_spec:
+                print(f'aranjare: conturul „{i}” nu are loc= în specificație, rămâne deoparte')
     return spec
 
 

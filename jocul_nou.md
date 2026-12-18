@@ -264,6 +264,11 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - statuia regelui Aldric și turmele de zimbraci din inima regatului;
     - wyvernii deasupra stepei.
   - **Sectoarele 1–5 pe harta din joc** (**PROPUSE** de Claude: împărțirea, numerele și numele): Solmar, Marginea Sylvarethului, Kor, Caldrath, Inima regatului. Altaris e de sine stătător. Doar Sectorul 6 se deschide.
+    - Hotarele lor le trage autorul, într-o pagină de contururi (`Surse/Aldenor/README.md`).
+  - **Mai puține cetăți, mai multe sătuce** (cerut de autor), repictate în trei locuri:
+    - sub Caldrath, o singură cetate mică, cu două sătuce;
+    - la nord-est de Altaris, trei sătuce în locul unei cetăți;
+    - lângă statuia regelui, o singură cetate, cu trei sătuce în jur.
 
 ## Călătoria pe harta sectorului
 

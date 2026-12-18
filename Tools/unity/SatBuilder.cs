@@ -455,6 +455,17 @@ public static class SatBuilder
         // drawn by the author in the village editor: the yards of the hens and pigeons, the walkers' paths and sizes
         foreach (var k in new[] { "curte", "drum", "trecatori_aproape", "trecatori_departe" })
             if (a.TryGetValue(k, out var v)) spec[k] = v;
+        // the places' outlines he drew again (the sectors on Aldenor's map), in place of the spec's; a new one only if
+        // its place is in the spec
+        if (a.TryGetValue("contur", out var ct))
+        {
+            var aleLui = ct.ToDictionary(l => F(l)[0]);
+            var locuriSpec = All(spec, "loc").Select(l => F(l)[0]).ToHashSet();
+            var vechi = All(spec, "contur").ToList();
+            var ids = vechi.Select(l => F(l)[0]).ToList();
+            spec["contur"] = vechi.Select((l, i) => aleLui.TryGetValue(ids[i], out var n) ? n : l)
+                .Concat(aleLui.Where(p => !ids.Contains(p.Key) && locuriSpec.Contains(p.Key)).Select(p => p.Value)).ToList();
+        }
         return spec;
     }
 
