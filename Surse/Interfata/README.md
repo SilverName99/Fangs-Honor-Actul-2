@@ -223,4 +223,4 @@ Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Personaje/`: `Weather
   - Ferestrele inventarului, ale cărții și ale meniului vin mai târziu; deocamdată, „În curând”. Tastele I și C fac același lucru.
   - Esc încă duce înapoi, până există meniul.
   - Cadranul cu ora stă deocamdată sus în stânga, ca în schițele B și C.
-- **Credite**: 9 (iconițele, 3 foi: 4,5; plăcile, 3 variante: 4,5), 1106,75 → 1097,75.
+- **Credite**: 8,5 (iconițele, 3 foi: 4; plăcile, 3 variante: 4,5), 1106,75 → 1098,25.

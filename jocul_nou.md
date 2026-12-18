@@ -189,7 +189,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - numele locului sus la mijloc, butoanele pătrate dreapta-sus, „Înapoi” jos în dreapta.
   - **Calendarul, provizoriu** (de hotărât de autor): lunile vechi românești, câte 30 de zile; jocul începe pe 15 Brumărel, anul 1112, iar ziua 1 e luni.
   - **Cerut de autor**: fără lumini seara la geamurile caselor; rămân doar la tavernă.
-  - Credite: 9 din cele 50.
+  - Credite: 8,5 din cele 50.
 
 ## Harta: Aldenor > sector > locuri de interes
 
