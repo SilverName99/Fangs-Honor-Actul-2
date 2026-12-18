@@ -35,6 +35,7 @@ border=Assets/Art/Interfata/Panou/Placuta.png|60,40,60,40
 border=Assets/Art/Interfata/Panou/Nume.png|70,30,70,30
 border=Assets/Art/Interfata/Panou/Eticheta.png|60,40,60,40
 border=Assets/Art/Interfata/Panou/BaraRama.png|40,20,40,20
+border=Assets/Art/Interfata/Panou/Banda.png|140,0,140,0
 
 tema=Assets/Art/Interfata/Tema.asset
 
@@ -107,6 +108,29 @@ set=Assets/Art/Interfata/Iconite/Set.png
 lacat=Assets/Art/Interfata/Iconite/Lacat.png
 cristal=Assets/Art/Interfata/Iconite/Cristal.png
 
+# plăcile Actului 2, afară din luptă (generate, Tools/img/iconite_actul2.py): ora și data, numele locului și „Înapoi”
+placaOra=Assets/Art/Interfata/Panou/PlacaOra.png
+banda=Assets/Art/Interfata/Panou/Banda.png
+# iconițele Actului 2, afară din luptă (generate după cele ale luptei, Tools/img/iconite_actul2.py; vezi interfata_actul2.md)
+iconRucsac=Assets/Art/Interfata/Iconite/Rucsac.png
+iconMeniu=Assets/Art/Interfata/Iconite/Meniu.png
+iconEcranComplet=Assets/Art/Interfata/Iconite/EcranComplet.png
+iconInapoi=Assets/Art/Interfata/Iconite/Inapoi.png
+iconRatii=Assets/Art/Interfata/Iconite/Ratii.png
+iconMonede=Assets/Art/Interfata/Iconite/Monede.png
+iconConvoi=Assets/Art/Interfata/Iconite/Convoi.png
+iconCal=Assets/Art/Interfata/Iconite/Cal.png
+iconZimbrac=Assets/Art/Interfata/Iconite/Zimbrac.png
+iconPeJos=Assets/Art/Interfata/Iconite/PeJos.png
+iconObosit=Assets/Art/Interfata/Iconite/Obosit.png
+iconFoc=Assets/Art/Interfata/Iconite/Foc.png
+iconLemne=Assets/Art/Interfata/Iconite/Lemne.png
+iconVanatoare=Assets/Art/Interfata/Iconite/Vanatoare.png
+iconPansament=Assets/Art/Interfata/Iconite/Pansament.png
+iconPovesti=Assets/Art/Interfata/Iconite/Povesti.png
+iconHarta=Assets/Art/Interfata/Iconite/Harta.png
+iconCort=Assets/Art/Interfata/Iconite/Cort.png
+iconDesagi=Assets/Art/Interfata/Iconite/Desagi.png
 # vremea (generate)
 vremeSenin=Assets/Art/Interfata/Vreme/Senin.png
 vremeCeata=Assets/Art/Interfata/Vreme/Ceata.png

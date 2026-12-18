@@ -197,3 +197,30 @@ Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Personaje/`: `Weather
 În joc (`InterfataLupta`), bara are 150 px lățime și proporția desenului (9,156). Roșul și griul se văd cât merg (umplere orizontală), nu se strâng. Ce s-a pierdut rămâne întunecat, ca în bara goală. O linie închisă de 1,5 px desparte roșul de ce urmează, ca în desen. Unealta măsoară unde e deschizătura (x 0,0268–0,9717; y 0,2406–0,7594 de jos) și o scrie; dacă se schimbă desenul, cifrele se pun în `k_BaraDeschisMin/Max`.
 
 **Stările** stau acum în pătrățele deasupra barei, la toți (cerut de autor: sub bară, cele de pe linia de jos intrau sub panoul de jos). Cu mouse-ul pe un pătrățel apare căsuța mică a interfeței, cu numele stării, ce face (cu cifrele ei) și cât mai ține (cerut de autor). Textele sunt propuse de Claude (`ExplicaStare`).
+
+## Interfața Actului 2, afară din luptă: piesele comune (18 decembrie 2026, `interfata_actul2.md`)
+
+- **Trei schițe de așezare** trimise autorului (satul și drumul, făcute din piesele jocului: `_teste/interfata2/schita_*`):
+  - A, totul sus;
+  - B, o bară jos, ca în luptă;
+  - C, colțuri.
+  Până alege el, sunt făcute piesele comune.
+- **Iconițele noi** sunt 19, generate cu Seedream 5.5 după iconițele luptei, ca referință de stil (bronz și aur în relief, fundal transparent).
+  - Pentru zimbrac am pornit de la desenul autorului (fără coarne, cu botul de bou): primele două încercări aveau coarne sau semănau cu un leu.
+  - `Tools/img/iconite_actul2.py` le taie din foile din `Surse/Interfata/Actul2/` în `Assets/Art/Interfata/Iconite/`: Rucsac, Meniu, EcranComplet, Inapoi, Ratii, Monede, Convoi, Cal, Zimbrac, PeJos, Obosit, Foc, Lemne, Vanatoare, Pansament, Povesti, Harta, Cort, Desagi. În temă se numesc `icon<Nume>`.
+- **Plăcile noi**, cerute de autor fiindcă placa cu patru nituri în colțuri nu i-a plăcut:
+  - cartușul albastru cu romburi aurii sus și jos (`PlacaOra`), pentru ora și data de sub cadran;
+  - banda albastră lungă, cu vârfuri și romburi (`Banda`, 9-slice pe lățime), pentru numele locului și „Înapoi”.
+  - Din trei variante (Seedream 5.5, după piesele subțiri ale luptei, `Nume`, `Fereastra`, steagul), au rămas acestea două.
+- **Data**:
+  - pe cartușul de sub cadran sunt ora și ziua săptămânii, ziua, luna și anul;
+  - zilele trec odată cu ora, la miezul nopții (`MomentulZilei.Ziua`);
+  - calendarul e PROVIZORIU, de hotărât: lunile cu numele vechi românești (Gerar … Undrea), câte 30 de zile, începutul pe 15 Brumărel, anul 1112, iar ziua 1 e luni, ca în Actul 1 (`Assets/Scripts/Lumina/Calendar.cs`).
+- **În sat, ca în Actul 1 și în toate cele trei schițe**:
+  - numele locului sus la mijloc, pe bandă, cu rombul deasupra;
+  - butoanele pătrate dreapta-sus, doar cu iconițe (Inventar, Cartea, Meniu, Ecran complet), cu numele lor la mouse;
+  - „Înapoi” jos în dreapta.
+  - Ferestrele inventarului, ale cărții și ale meniului vin mai târziu; deocamdată, „În curând”. Tastele I și C fac același lucru.
+  - Esc încă duce înapoi, până există meniul.
+  - Cadranul cu ora stă deocamdată sus în stânga, ca în schițele B și C.
+- **Credite**: 9 (iconițele, 3 foi: 4,5; plăcile, 3 variante: 4,5), 1106,75 → 1097,75.

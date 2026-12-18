@@ -11,7 +11,6 @@ vant=ierburi|0.004|3|0.9
 
 # ---- Viața (Claude) ----
 fum=725|70|vatra|5|23
-fereastra=680|560|70|80|18|23|0.85
 frunze=100|100|250|200|2
 lilieci=1700|150|18.5|5
 licurici=350|780|500|120|3

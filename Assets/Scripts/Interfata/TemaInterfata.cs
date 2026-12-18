@@ -101,6 +101,16 @@ namespace FangsHonor.Interfata
         public Sprite lacat;
         public Sprite cristal;
 
+        [Header("Plăcile Actului 2 (afară din luptă)")]
+        [Tooltip("Cartușul albastru cu romburi aurii, sub cadranul zi/noapte: ora și data (în locul plăcii cu nituri, care nu i-a plăcut autorului).")]
+        public Sprite placaOra;
+        [Tooltip("Banda albastră lungă, cu vârfuri și romburi: numele locului și „Înapoi” (9-slice pe lățime).")]
+        public Sprite banda;
+
+        [Header("Iconițele Actului 2 (afară din luptă)")]
+        [Tooltip("Generate după iconițele luptei (Tools/img/iconite_actul2.py): butoanele de sus, proviziile, semnele drumului, tabăra.")]
+        public Sprite iconRucsac, iconMeniu, iconEcranComplet, iconInapoi, iconRatii, iconMonede, iconConvoi, iconCal, iconZimbrac, iconPeJos, iconObosit, iconFoc, iconLemne, iconVanatoare, iconPansament, iconPovesti, iconHarta, iconCort, iconDesagi;
+
         [Header("Vremea")]
         public Sprite vremeSenin;
         public Sprite vremeCeata;

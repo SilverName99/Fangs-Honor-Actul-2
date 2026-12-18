@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 969871727f34a7f43bb32aa073f338b0
+guid: ae2b9bfe2f056fe4683edb820b7863b5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6735991419409447863
-    second: fereastra_9_0
+      213: 6751042660703271952
+    second: Pansament_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,11 +49,11 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 9
-  spritePivot: {x: 0, y: 1}
-  spritePixelsToUnits: 200
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fereastra_9_0
+      name: Pansament_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 5
-        width: 92
-        height: 91
+        x: 1
+        y: 2
+        width: 254
+        height: 215
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 944450c2e73f482a0800000000000000
-      internalID: -6735991419409447863
+      spriteID: 01cf9b6088580bd50800000000000000
+      internalID: 6751042660703271952
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fereastra_9_0: -6735991419409447863
+      Pansament_0: 6751042660703271952
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

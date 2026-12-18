@@ -158,6 +158,9 @@ namespace FangsHonor.Lumina
         /// <summary>The hour of the day now, 0..24 (the clock shows it).</summary>
         public float Ora => Mathf.Repeat(m_Ora, 24f);
 
+        /// <summary>The day of the game, from 1: one more each time the hour passes midnight (<see cref="Calendar"/>).</summary>
+        public int Ziua => 1 + Mathf.FloorToInt(m_Ora / 24f);
+
         /// <summary>True while the hour is moving towards a new one.</summary>
         public bool OraSeMisca => m_OraT < 1f;
 
@@ -297,10 +300,10 @@ namespace FangsHonor.Lumina
             MutaOra(de + ore, secunde);
         }
 
-        /// <summary>The hour, at once (0..24).</summary>
+        /// <summary>The hour, at once (0..24), on the same day.</summary>
         public void SeteazaOra(float ora)
         {
-            m_Ora = ora;
+            m_Ora = Mathf.Floor(m_Ora / 24f) * 24f + Mathf.Repeat(ora, 24f);
             m_OraT = 1f;
             m_M = MomentLaOra(m_Ora, out int aproape);
             Curent = aproape;

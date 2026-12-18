@@ -181,6 +181,15 @@ Propus de Claude:
 ## Interfața Actului 2 (cerută de autor, 18 decembrie 2026)
 
 Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm (panoul grupului, rațiile, cadranul cu data, harta sectorului, mini-harta, tabăra): `interfata_actul2.md`. Sesiunea are mână liberă la design, cel mult 50 de credite.
+- **Interfața Actului 2, început** (18 decembrie 2026). Detaliile sunt în `Surse/Interfata/README.md`.
+  - **Trei schițe de așezare** sunt trimise autorului: A, totul sus; B, bara de jos ca în luptă; C, colțuri. **De hotărât** (autorul): care.
+  - **Piesele comune, făcute**:
+    - 19 iconițe noi, în stilul luptei;
+    - cartușul cu ora și data și banda numelui (în locul plăcii cu nituri, care nu i-a plăcut autorului);
+    - numele locului sus la mijloc, butoanele pătrate dreapta-sus, „Înapoi” jos în dreapta.
+  - **Calendarul, provizoriu** (de hotărât de autor): lunile vechi românești, câte 30 de zile; jocul începe pe 15 Brumărel, anul 1112, iar ziua 1 e luni.
+  - **Cerut de autor**: fără lumini seara la geamurile caselor; rămân doar la tavernă.
+  - Credite: 9 din cele 50.
 
 ## Harta: Aldenor > sector > locuri de interes
 

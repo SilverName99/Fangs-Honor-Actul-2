@@ -8,12 +8,12 @@ personaj=elian|Surse/Baum/biserica/mag_biserica.png|0.7183|0.9879|0.2517|14|23
 cer=470
 
 # ---- Viața (Claude) ----
-# lumânările din ușa deschisă (noaptea ușa e închisă), felinarele de lângă ușă (seara), vitraliul luminat dinăuntru seara
+# lumânările din ușa deschisă (noaptea ușa e închisă), felinarele de lângă ușă (seara); vitraliul nu se mai luminează
+# seara (cerut de autor: fără lumini la geamuri, doar la tavernă)
 lumina=1170|690|170|5|23|0.3|0|0.5
 lumina=1325|600|100|18|6|0.7|1|0
 lumina=1016|584|80|18|6|0.6|1|0
 lumina=1860|500|80|18|6|0.6|1|0
-lumina=1150|300|130|18|23|0.35|0|0|#ffcf7a
 # frunzele arțarului de sus și ale copacului din dreapta
 frunze=160|110|320|200|3
 frunze=1760|420|260|280|2.5

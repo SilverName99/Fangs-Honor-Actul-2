@@ -137,6 +137,8 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `sat_editor.py <spec vedere> <pagină.html>` face o pagină, ca editorul de contururi al personajelor din oase, în care autorul așază personajele unei vederi, trasează contururile găinilor și ale porumbeilor (`curte=`) și desenează drumurile oamenilor (`drum=`), cu doi săteni de probă pentru mărimea lor jos și sus. Pe o hartă, piesele caselor sunt puse peste harta goală. Ce face salvează ca `<vedere>.aranjare.txt`, pe care `sat_imagini.py` și `SatBuilder.cs` îl citesc peste specificație. Pagina conține imaginile, deci ține-o pe PC (`_teste/`).
 
+`iconite_actul2.py` taie iconițele interfeței Actului 2 (afară din luptă) din foile generate după iconițele luptei (`Surse/Interfata/Actul2/iconite_gen_*.png`) în `Assets/Art/Interfata/Iconite/`, și plăcile noi (cartușul orei, banda numelui) în `Assets/Art/Interfata/Panou/`.
+
 `trecatori.py [--proba x.gif]` taie sătenii care se plimbă din foile generate (`Surse/Baum/harta/trecatori_gen_*.png`) și le găsește mersul pentru shaderul `FangsHonor/Mers`: unde se despart picioarele, cât vine fiecare talpă spre mijloc, șoldul și banda picioarelor (`Assets/Art/Baum/Efecte/trecatori.txt`). Cu `--proba`, un GIF cu toți mergând pe loc.
 
 `aliniaza.py original.png editata.png iesire.png` pune o imagine editată de un model (care i-a schimbat proporțiile sau a mutat-o puțin) exact peste originalul ei. Folosește colțurile asemănătoare (ORB) și ignoră părțile schimbate (RANSAC).

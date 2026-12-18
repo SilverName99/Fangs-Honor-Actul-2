@@ -21,8 +21,7 @@ cer=420
 
 # ---- Viața (Claude) ----
 fum=460|140|vatra|5.5|23.5
-fereastra=470|508|40|64|18|23|0.85
-fereastra=1158|518|64|66|18|23|0.85
+# (fără lumini seara la geamuri: cerut de autor, 18 decembrie 2026; doar la tavernă rămân)
 # frunze din copacii galbeni (stânga, dreapta și cel din spatele șopronului)
 frunze=100|150|260|260|3
 frunze=1840|260|200|260|2.5

@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 33fb5cf0d4f047440ae5d982885ea66f
+guid: 246fad89ab77bce409da8104294a36ba
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5930985729769445126
-    second: fereastra_2_0
+      213: 1530248040046292688
+    second: EcranComplet_0
+  - first:
+      213: -8771053665278164007
+    second: EcranComplet_1
+  - first:
+      213: 7141745256915373924
+    second: EcranComplet_2
+  - first:
+      213: -6406453153104719599
+    second: EcranComplet_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,11 +58,11 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 9
-  spritePivot: {x: 0, y: 1}
-  spritePixelsToUnits: 200
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -74,7 +83,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -115,13 +124,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fereastra_2_0
+      name: EcranComplet_0
       rect:
         serializedVersion: 2
-        x: 67
-        y: 0
-        width: 117
-        height: 188
+        x: 2
+        y: 140
+        width: 112
+        height: 109
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +139,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 60791d6f8181f4250800000000000000
-      internalID: 5930985729769445126
+      spriteID: 0de623d1c788c3510800000000000000
+      internalID: 1530248040046292688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EcranComplet_1
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 140
+        width: 112
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d305379925f64680800000000000000
+      internalID: -8771053665278164007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EcranComplet_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 3
+        width: 113
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f85caf8739c1360800000000000000
+      internalID: 7141745256915373924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EcranComplet_3
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 3
+        width: 112
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1111303dcc4b717a0800000000000000
+      internalID: -6406453153104719599
       vertices: []
       indices: 
       edges: []
@@ -150,7 +225,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fereastra_2_0: 5930985729769445126
+      EcranComplet_0: 1530248040046292688
+      EcranComplet_1: -8771053665278164007
+      EcranComplet_2: 7141745256915373924
+      EcranComplet_3: -6406453153104719599
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

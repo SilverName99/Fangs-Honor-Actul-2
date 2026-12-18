@@ -79,21 +79,26 @@ namespace FangsHonor.Interfata
             if (cuOra && !atarnat)
             {
                 // the exact hour, on a small plaque hanging under the clock's straight edge: the hour in gold, and under
-                // it, small, the part of the day (as Act 1 names them)
-                var placa = tema.placa != null ? tema.placa : tema.placuta;
+                // it, small, the date (Calendar: the day of the week, the day, the month, the year; provisional)
+                // (the navy cartouche with the gold diamonds, whole; without it the old plate, sliced)
+                var placa = tema.placaOra != null ? tema.placaOra : tema.placa != null ? tema.placa : tema.placuta;
                 var p = Ui.Imagine("Ora", root, placa);
-                p.type = UnityEngine.UI.Image.Type.Sliced;
-                p.pixelsPerUnitMultiplier = 1.6f;
+                if (tema.placaOra == null)
+                {
+                    p.type = UnityEngine.UI.Image.Type.Sliced;
+                    p.pixelsPerUnitMultiplier = 1.6f;
+                }
                 p.raycastTarget = false;
                 var pr = p.rectTransform;
                 pr.anchorMin = pr.anchorMax = new Vector2(0.5f, 0f);
                 pr.pivot = new Vector2(0.5f, 1f);
-                pr.sizeDelta = new Vector2(latime * 0.62f, latime * 0.3f);
-                pr.anchoredPosition = new Vector2(0f, inaltime * 0.02f);
+                pr.sizeDelta = new Vector2(latime * 0.96f, latime * 0.96f * (tema.placaOra != null ? placa.rect.height / placa.rect.width : 0.375f));
+                pr.anchoredPosition = new Vector2(0f, inaltime * 0.06f);
                 ceas.m_Ora = Ui.Text("Ora", pr, "", latime * 0.13f, new Color(0.95f, 0.8f, 0.48f), TextAlignmentOptions.Center, tema.FontTitlu);
-                Ui.Pune(ceas.m_Ora.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(latime * 0.6f, latime * 0.16f), new Vector2(0f, -latime * 0.035f));
-                ceas.m_Moment = Ui.Text("Momentul", pr, "", latime * 0.068f, new Color(0.93f, 0.87f, 0.74f), TextAlignmentOptions.Center, tema.font);
-                Ui.Pune(ceas.m_Moment.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(latime * 0.6f, latime * 0.09f), new Vector2(0f, latime * 0.04f));
+                Ui.Pune(ceas.m_Ora.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(latime * 0.6f, latime * 0.16f), new Vector2(0f, -latime * 0.045f));
+                ceas.m_Moment = Ui.Text("Data", pr, "", latime * 0.064f, new Color(0.93f, 0.87f, 0.74f), TextAlignmentOptions.Center, tema.font);
+                Ui.Pune(ceas.m_Moment.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(latime * 0.78f, latime * 0.09f), new Vector2(0f, latime * 0.07f));
+                ceas.m_Moment.textWrappingMode = TextWrappingModes.NoWrap;
             }
             ceas.Actualizeaza();
             return ceas;
@@ -124,11 +129,13 @@ namespace FangsHonor.Interfata
             if (m_Ora != null)
             {
                 int minut = Mathf.FloorToInt(timp.Ora * 60f + 0.001f) % (24 * 60);
-                if (minut != m_MinutAratat)
+                int cheie = timp.Ziua * 1440 + minut;
+                if (cheie != m_MinutAratat)
                 {
-                    m_MinutAratat = minut;
+                    m_MinutAratat = cheie;
                     m_Ora.text = $"{minut / 60:00}:{minut % 60:00}";
-                    m_Moment.text = Partea(minut);
+                    var d = Calendar.Data(timp.Ziua);
+                    m_Moment.text = $"{d.ziSaptamana}, {d.zi} {d.luna} · {d.an}";
                 }
             }
         }

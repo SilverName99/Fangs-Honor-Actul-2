@@ -59,10 +59,8 @@ fum=330|552|vatra|5.5|23.5
 fum=512|205|vatra|6|2
 fum=1352|255|fierarie|6|22
 # ferestrele care se aprind seara, pe rând, cu forma geamurilor (fereastra=<x>|<y>|<lățimea>|<înălțimea zonei în care
-# e geamul>|<de la ora>|<până la ora>|<tăria>): casa lui Vale (până se culcă Miriam), taverna (până la 2), fierăria,
-# moara, biserica
-fereastra=334|636|16|18|18|23|0.9
-fereastra=332|672|16|22|18|23|0.9
+# e geamul>|<de la ora>|<până la ora>|<tăria>): doar la tavernă, până la 2 (cerut de autor, 18 decembrie 2026: fără
+# lumini la geamurile caselor)
 fereastra=362|307|18|22|17.5|2|0.8
 fereastra=443|327|18|22|17.5|2|0.8
 fereastra=512|328|18|22|17.5|2|0.8
@@ -71,9 +69,6 @@ fereastra=505|290|16|20|17.5|1|0.7
 fereastra=395|377|18|22|17.5|2|0.8
 fereastra=503|387|18|22|17.5|2|0.8
 fereastra=548|380|18|22|17.5|2|0.8
-fereastra=1228|317|18|24|18|22|0.8
-fereastra=1762|785|20|24|18|21.5|0.7
-fereastra=1068|160|20|26|18|22|0.6
 # focul fierăriei, rotund: se vede puțin și ziua
 lumina=1327|377|70|6|22|0.9|0|0.25
 # păsări ziua peste pădurea și dealurile de sus; lilieci din pădure, la amurg și noaptea

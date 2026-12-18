@@ -25,11 +25,10 @@ fum=1245|40|fierarie|6|22
 foc=1110|655|130|6|18
 scantei=1360|775|6|12
 scantei=1360|775|14|18
-# felinarele de lângă ușă și de sub șopron și fereastra de sus, seara, cât lucrează Bram înăuntru (după ce se culcă,
-# „la fierărie nu mai arde nicio lumină”, ca în Actul 1)
+# felinarele de lângă ușă și de sub șopron, seara, cât lucrează Bram înăuntru (după ce se culcă, „la fierărie nu mai
+# arde nicio lumină”, ca în Actul 1); fără lumină la geam (cerut de autor: doar la tavernă)
 lumina=318|598|90|18|22|0.7|1|0
 lumina=1330|612|80|18|22|0.6|1|0
-fereastra=612|330|60|60|18|22|0.85
 # frunzele copacului din stânga
 frunze=110|170|220|260|2.5
 pasari=20|180|6|19.5|10

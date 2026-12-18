@@ -298,3 +298,7 @@ A doua hartă, ca în Actul 1: `marginea.txt`, cu harta, piesele și contururile
   - drumul ia timp, ca în Actul 1: 15 minute spre o zonă sau o hartă și 2 spre un loc, iar ieșirea nu ia timp;
   - în F2, la „Ora”: −1 oră, −15 min, +15 min, +1 oră.
 - **Credite**: 3 (sătenii), 1109,75 → 1106,75.
+
+## Fără lumini la geamuri (18 decembrie 2026, cerut de autor)
+
+Seara nu se mai aprind geamurile caselor, nici pe hartă (casa lui Vale, fierăria, moara, biserica), nici în zone (casa, fierăria, casa lui Finn, coliba, vitraliul bisericii). Rămân doar cele ale tavernei. Felinarele, focurile și lumânările rămân.

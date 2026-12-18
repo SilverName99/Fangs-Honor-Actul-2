@@ -7,10 +7,10 @@ using UnityEngine.UI;
 namespace FangsHonor.Sat
 {
     /// <summary>
-    /// The village's interface, in the fight's style (the same theme): the day/night clock at the top middle, the plaque
-    /// with the place's name at the top left and "Înapoi" under it, the buttons for the items, the group's book and the
-    /// menu at the top right, the card under the mouse (the place's name and who is there now). Built in code at start,
-    /// like the fight's.
+    /// The village's interface, in the fight's style (the same theme), as in Act 1 (interfata_actul2.md): the place's
+    /// name at the top middle on its band, the square buttons at the top right (items, book, menu, full screen), "Înapoi"
+    /// at the bottom right, the day/night dial with the hour and the date, the card under the mouse (the place's name and
+    /// who is there now). Built in code at start, like the fight's.
     /// </summary>
     public class InterfataSat : MonoBehaviour
     {
@@ -57,43 +57,51 @@ namespace FangsHonor.Sat
 
             if (tema == null) return;
 
-            // the clock, at the top middle
+            // The pieces common to the three layouts sent to the author (interfata_actul2.md, 18 December 2026); where
+            // the group, the provisions and the signs go waits for his choice.
+            // the day/night dial with the exact hour and the date: at the top left for now
             if (tema.ceasRama != null)
             {
-                // at the top right: the middle of the map's top is the church's
-                var ceas = CeasZiNoapte.Creeaza(m_Canvas, tema, 230f, false, false, true);   // with the exact hour under it
+                var ceas = CeasZiNoapte.Creeaza(m_Canvas, tema, 230f, false, false, true);
                 var rt = (RectTransform)ceas.transform;
-                Ui.Pune(rt, new Vector2(1f, 1f), new Vector2(1f, 1f), rt.sizeDelta, new Vector2(-22f, -12f));
+                Ui.Pune(rt, new Vector2(0f, 1f), new Vector2(0f, 1f), rt.sizeDelta, new Vector2(22f, -12f));
             }
 
-            // the place's name, at the top left, and "Înapoi" under it
-            var pl = Ui.Imagine("Locul", m_Canvas, tema.placa);
+            // the place's name, at the top middle, on the long navy band with the gold diamond over it (as in Act 1)
+            var pl = Ui.Imagine("Locul", m_Canvas, tema.banda != null ? tema.banda : tema.placa);
             pl.type = Image.Type.Sliced;
-            pl.pixelsPerUnitMultiplier = 1.4f;
+            pl.pixelsPerUnitMultiplier = tema.banda != null ? 1.5f : 1.4f;
             pl.raycastTarget = false;
             m_Placa = pl.rectTransform;
-            Ui.Pune(m_Placa, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(300f, 64f), new Vector2(24f, -20f));
+            Ui.Pune(m_Placa, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(300f, 60f), new Vector2(0f, -30f));
+            if (tema.ornament != null)
+            {
+                var romb = Ui.Imagine("Romb", m_Placa, tema.ornament);
+                romb.preserveAspect = true;
+                romb.raycastTarget = false;
+                Ui.Pune(romb.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(120f, 36f), new Vector2(0f, 2f));
+            }
             m_Nume = Ui.Text("Nume", m_Placa, "", 30f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu);
-            Ui.Umple(m_Nume.rectTransform, 22f, 6f);
+            Ui.Umple(m_Nume.rectTransform, 70f, 6f);
             m_Nume.textWrappingMode = TextWrappingModes.NoWrap;
 
-            m_Inapoi = Buton("Inapoi", "Înapoi", null, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(170f, 50f), new Vector2(24f, -92f),
-                             () => inapoi?.Invoke());
+            // "Înapoi", at the bottom right, on every level (as in Act 1)
+            m_Inapoi = ButonPlaca("Inapoi", "Înapoi", tema.iconInapoi, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(270f, 58f),
+                                  new Vector2(-24f, 22f), () => inapoi?.Invoke());
 
-            // the items, the group's book, the menu: at the bottom right (their windows come later)
-            var butoane = new (string nume, Sprite icon, string text)[]
+            // the square buttons, icons only, at the top right (as in Act 1): the items, the book, the menu, the full
+            // screen; the name shows under the mouse. Their windows come later.
+            var butoane = new (string nume, Sprite icon, string titlu, string text, System.Action clic)[]
             {
-                ("Obiecte", tema.obiect, "Obiectele grupului"), ("Grupul", tema.grupul, "Cartea grupului"), ("Meniu", tema.set, "Meniul"),
+                ("Inventar", tema.iconRucsac, "Inventarul (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => Mesaj("Inventarul", "În curând.")),
+                ("Cartea", tema.grupul, "Cartea (C)", "Misiunile, personajele și abilitățile lor.", () => Mesaj("Cartea", "În curând.")),
+                ("Meniu", tema.iconMeniu, "Meniul", "Continuă, salvează, încarcă, opțiunile.", () => Mesaj("Meniul", "În curând.")),
+                ("Ecran", tema.iconEcranComplet, "Ecran complet (F)", "", () => FangsHonor.Test.PanouTest.EcranComplet()),
             };
             for (int i = 0; i < butoane.Length; i++)
             {
                 var b = butoane[i];
-                string titlu = b.text;
-                var rt = Buton(b.nume, b.icon == null ? b.nume : "", b.icon, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(64f, 64f),
-                               new Vector2(-24f - (butoane.Length - 1 - i) * 74f, 22f), () => Mesaj(titlu, "În curând."));
-                var lm = LaMouse.Pe(rt.gameObject);
-                lm.intra += () => { if (m_Mesaj <= 0f) Fisa(titlu, ""); };
-                lm.iese += () => { if (m_Mesaj <= 0f) Fisa(null, null); };
+                ButonPatrat(b.nume, b.icon, b.titlu, b.text, new Vector2(-24f - (butoane.Length - 1 - i) * 78f, -18f), b.clic);
             }
 
             // the card under the mouse
@@ -112,27 +120,46 @@ namespace FangsHonor.Sat
             m_FisaText.lineSpacing = -4f;
         }
 
-        RectTransform Buton(string nume, string text, Sprite icon, Vector2 ancora, Vector2 pivot, Vector2 marime, Vector2 poz, System.Action clic)
+        // a square button at the top right, like the fight's (the dark slate frame, the icon in it), its card under the mouse
+        void ButonPatrat(string nume, Sprite icon, string titlu, string text, Vector2 poz, System.Action clic)
         {
-            var im = Ui.Imagine(nume, m_Canvas, tema.buton);
+            var im = Ui.Imagine(nume, m_Canvas, tema.sectiune);
             im.type = Image.Type.Sliced;
-            im.pixelsPerUnitMultiplier = 1.6f;
-            var rt = im.rectTransform;
-            Ui.Pune(rt, ancora, pivot, marime, poz);
+            im.pixelsPerUnitMultiplier = 3f;
+            Ui.Pune(im.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(68f, 66f), poz);
             if (icon != null)
             {
-                var ic = Ui.Imagine("Iconita", rt, icon, Crem);
+                var ic = Ui.Imagine("Iconita", im.rectTransform, icon);
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
                 Ui.Umple(ic.rectTransform, 12f, 12f);
             }
-            if (!string.IsNullOrEmpty(text))
+            var lm = LaMouse.Pe(im.gameObject);
+            lm.intra += () => { im.color = new Color(1.25f, 1.2f, 1.05f); if (m_Mesaj <= 0f) Fisa(titlu, text); };
+            lm.iese += () => { im.color = Color.white; if (m_Mesaj <= 0f) Fisa(null, null); };
+            lm.clic += () => clic?.Invoke();
+        }
+
+        // a button on the blue band (Înapoi): its icon on the left, its name beside it
+        RectTransform ButonPlaca(string nume, string text, Sprite icon, Vector2 ancora, Vector2 pivot, Vector2 marime, Vector2 poz, System.Action clic)
+        {
+            var im = Ui.Imagine(nume, m_Canvas, tema.banda != null ? tema.banda : tema.placa);
+            im.type = Image.Type.Sliced;
+            im.pixelsPerUnitMultiplier = tema.banda != null ? 1.5f : 1.4f;
+            var rt = im.rectTransform;
+            Ui.Pune(rt, ancora, pivot, marime, poz);
+            if (icon != null)
             {
-                var t = Ui.Text("Text", rt, text, 22f, Crem, TextAlignmentOptions.Center, tema.FontTitlu);
-                Ui.Umple(t.rectTransform, 8f, 2f);
+                var ic = Ui.Imagine("Iconita", rt, icon);
+                ic.preserveAspect = true;
+                ic.raycastTarget = false;
+                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(30f, 26f), new Vector2(72f, 0f));
             }
+            var t = Ui.Text("Text", rt, text, 26f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu);
+            Ui.Umple(t.rectTransform, icon != null ? 96f : 10f, 4f);
+            t.rectTransform.offsetMax = new Vector2(-12f, t.rectTransform.offsetMax.y);
             var lm = LaMouse.Pe(rt.gameObject);
-            lm.intra += () => im.color = new Color(1.25f, 1.2f, 1.05f);
+            lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
             lm.iese += () => im.color = Color.white;
             lm.clic += () => clic?.Invoke();
             return rt;
@@ -143,7 +170,7 @@ namespace FangsHonor.Sat
         {
             if (m_Nume == null) return;
             m_Nume.text = v.nume;
-            float w = Mathf.Max(200f, m_Nume.GetPreferredValues(v.nume, 1000f, 60f).x + 60f);
+            float w = Mathf.Max(260f, m_Nume.GetPreferredValues(v.nume, 1000f, 60f).x + 150f);   // the band's pointed ends
             m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
             m_Inapoi.gameObject.SetActive(!string.IsNullOrEmpty(v.parinte));
         }
@@ -192,6 +219,14 @@ namespace FangsHonor.Sat
         }
 
         public bool AreMesaj => m_Mesaj > 0f;
+
+        void Update()
+        {
+            var k = UnityEngine.InputSystem.Keyboard.current;
+            if (k == null) return;
+            if (k.iKey.wasPressedThisFrame) Mesaj("Inventarul", "În curând.");
+            if (k.cKey.wasPressedThisFrame) Mesaj("Cartea", "În curând.");
+        }
 
         void LateUpdate()
         {

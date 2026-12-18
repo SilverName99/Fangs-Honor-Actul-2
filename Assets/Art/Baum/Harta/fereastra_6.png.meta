@@ -118,9 +118,9 @@ TextureImporter:
       name: fereastra_6_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 8
-        width: 87
+        x: 9
+        y: 5
+        width: 71
         height: 92
       alignment: 0
       pivot: {x: 0, y: 0}

@@ -68,6 +68,27 @@ MonoBehaviour:
   set: {fileID: 21300000, guid: 3aab9eab291d6664aba3003e905512df, type: 3}
   lacat: {fileID: 21300000, guid: fd66c88eef28ede4ebcdbdf5a0ece339, type: 3}
   cristal: {fileID: 21300000, guid: c655e1cfe8634ff47899dd4770a631c1, type: 3}
+  placaOra: {fileID: 21300000, guid: 3313f288801bb044189746a2acf0865e, type: 3}
+  banda: {fileID: 21300000, guid: d1400fc2ddbe2a84cadfbfd68a46049a, type: 3}
+  iconRucsac: {fileID: 21300000, guid: fae24259138920345874bf2064566eac, type: 3}
+  iconMeniu: {fileID: 21300000, guid: 04c3f414088395f4c98795e02e28a681, type: 3}
+  iconEcranComplet: {fileID: 21300000, guid: 246fad89ab77bce409da8104294a36ba, type: 3}
+  iconInapoi: {fileID: 21300000, guid: 6563dfafda2518c4b82d49f0c0f6f343, type: 3}
+  iconRatii: {fileID: 21300000, guid: d7c2109953a70af4f882c43334743e80, type: 3}
+  iconMonede: {fileID: 21300000, guid: 7f5835533a622164b935d13aef792669, type: 3}
+  iconConvoi: {fileID: 21300000, guid: ea3336c2065bf4f48b884c060baa34c2, type: 3}
+  iconCal: {fileID: 21300000, guid: 9e632d48846b4074b8116a06b9cfcb0f, type: 3}
+  iconZimbrac: {fileID: 21300000, guid: 4f3e2ec3029d7104898a06b13c0a2225, type: 3}
+  iconPeJos: {fileID: 21300000, guid: 37c4a69c5e333984caabba096983941c, type: 3}
+  iconObosit: {fileID: 21300000, guid: a1665c2ca2c8aa446b344e180ff93da1, type: 3}
+  iconFoc: {fileID: 21300000, guid: 167a1ce7d2137e14cbe53b21219c0946, type: 3}
+  iconLemne: {fileID: 21300000, guid: f10889967676f0c4c9930e8aeb006153, type: 3}
+  iconVanatoare: {fileID: 21300000, guid: d4b0c3f7eaf603847be05a99dd99d6fd, type: 3}
+  iconPansament: {fileID: 21300000, guid: ae2b9bfe2f056fe4683edb820b7863b5, type: 3}
+  iconPovesti: {fileID: 21300000, guid: 1655f0e63c4bbb24483c27fbe9c28b80, type: 3}
+  iconHarta: {fileID: 21300000, guid: 885912ae3ef4988418b6170e9e804ac6, type: 3}
+  iconCort: {fileID: 21300000, guid: 297b127eaa4a6024895e30634256dfa4, type: 3}
+  iconDesagi: {fileID: 21300000, guid: 2b7bf1538efc82d428b11680c9b34eb7, type: 3}
   vremeSenin: {fileID: 21300000, guid: 8a105127ef8a9804a88658393ed949b5, type: 3}
   vremeCeata: {fileID: 21300000, guid: bacde9038994c634aba36ce36df3ff52, type: 3}
   vremePloaie: {fileID: 21300000, guid: 42ef45fdba2ecb24da2f6e7ebc1624f1, type: 3}

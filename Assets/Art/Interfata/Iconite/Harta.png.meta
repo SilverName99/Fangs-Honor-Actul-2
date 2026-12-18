@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 818c1fb3f83a5244a8df85bde29ed6e3
+guid: 885912ae3ef4988418b6170e9e804ac6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6115431376861329979
-    second: fereastra_11_0
+      213: -2714665259858105005
+    second: Harta_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,11 +49,11 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 9
-  spritePivot: {x: 0, y: 1}
-  spritePixelsToUnits: 200
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fereastra_11_0
+      name: Harta_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 4
-        width: 86
-        height: 94
+        x: 2
+        y: 1
+        width: 253
+        height: 196
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b3af812bf606ed450800000000000000
-      internalID: 6115431376861329979
+      spriteID: 35d601e3452935ad0800000000000000
+      internalID: -2714665259858105005
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fereastra_11_0: 6115431376861329979
+      Harta_0: -2714665259858105005
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
