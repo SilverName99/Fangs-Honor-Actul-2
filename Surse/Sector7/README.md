@@ -33,17 +33,24 @@ Modelul a făcut bine locurile golite, dar a pus castelul peste locul crăpătur
 
 Imaginile: `generate/v2_c_fara_tabara.png` (editarea), `v2_d_compus.png` și `v2_d_noapte.png` (în joc până la Baum-ul nou, mai jos). Credite: 2.
 
-**Baum, pictat din nou** (cerut de autor: să fie continuitate cu satul). Baum de pe hartă e acum același sat ca pe harta satului, văzut de sus. Referințele modelului au fost harta satului cu piesele ei, plus poarta, gardul putred, marginea și biserica din zonele lor:
-- la nord, biserica de piatră pe terasa ei, lângă stâncile albe și cimitir;
-- la nord-vest, pădurea intră în sat, cu cărarea spre ea (spre tabăra Kaiei);
-- la vest, taverna; în mijloc, piața cu tarabe și jgheab; la est de piață, fierăria cu focul aprins;
-- la sud-vest, casa lui Vale; la sud, șopronul cu vaci și lanul cu clăi; la sud-est, moara de piatră;
-- **poarta principală, cu cele două turnuri și făclii, e la vest**, unde vine drumul mare (cerut de autor), chiar pe nodul `poarta_baum`; la est e doar o portiță în gard;
-- gardul de pe latura de vest și de sud-vest e putred și pe jumătate căzut, iar dincolo de el sunt loturile cu garduri rupte ale marginii.
+**Baum, pictat din nou** (cerut de autor: să fie continuitate cu satul, cu Marginea și cu pădurea). După mai multe încercări, autorul a ales o așezare; din prima încercare i-a plăcut cum arată clădirile (par chiar satul văzut de sus). În joc e așezarea aleasă, cu clădirile acelea:
+- harta satului e oglindită stânga-dreapta (decis de autor: din sat, poarta e la dreapta; de sus, la stânga), deci:
+  - **poarta principală**, cu cele două turnuri și făclii, e **la vest**, pe drumul mare, chiar pe nodul `poarta_baum`;
+  - fierăria e la nord-vest, biserica (pe terasa ei, cu stâncile albe) la nord, taverna la nord-est;
+  - piața e în mijloc, cu moara, căsuțele, șopronul cu vaci și clăile în jur;
+- **pădurea** deasă coboară de la tabăra Kaiei și intră în sat la nord-vest, unde nu e zid (cerut de autor);
+- **palisada** înconjoară restul satului, până la pădure; spre est (spre Margine) e răpănoasă, cu o bucată joasă, ușor de sărit (cerut de autor);
+- **Marginea**, la est și la sud-est, în afara palisadei: coliba ierbăresei, cimitirul cu manechinul, cocioaba contrabandistului și casa lui Finn; cimitirul de la nord a fost scos.
 
-Bucata e `generate/v3_baum_zi.png` (prima, cu poarta la est), apoi `v3_baum_zi_poarta.png` (poarta mutată). Noaptea e `v3_baum_noapte.png`, generată după prima. Pentru poartă, noaptea e făcută din zi fără o generare nouă (`Tools/img/noapte_din_editare.py`): locurile schimbate sunt întunecate ca noaptea din jur, iar făcliile rămân aprinse. Bucățile sunt lipite cu `lipeste_bucata.py` la 2080,1190,3520,2000 (pe imaginea de 3840×2160). În joc sunt `generate/v3_zi.png` și `v3_noapte.png`; cele dinainte sunt `v2_d_compus_inainte_de_baum.png` și `v2_noapte_inainte_de_baum.png`.
+Cum s-a făcut:
+- bucata e mai mare decât prima, la 1960,1090,3660,2046 pe imaginea de 3840×2160;
+- așezarea e `generate/v4_baum_zi_b.png`, aleasă de autor;
+- clădirile vin din `v3_baum_zi.png`, date modelului ca planșă, fiecare decupată separat, fără așezare;
+- rezultatul e `v7_baum_zi.png`, cu noaptea `v7_baum_noapte.png`;
+- în joc sunt `generate/v7_zi.png` și `v7_noapte.png`; harta de dinainte de Baum e în `v2_d_compus_inainte_de_baum.png` și `v2_noapte_inainte_de_baum.png`;
+- încercările lăsate deoparte sunt v3–v6.
 
-Credite: 6 (ziua, noaptea, poarta), din cele 20 date pentru harta sectorului: 18,75 folosite (1021,5 → 1015,5).
+Credite: 6 pe prima încercare (din cele 20 ale hărții sectorului, 18,75 folosite), apoi 18 din cele 20 date de autor pentru Baum (zilele, nopțile și editările).
 
 `python Tools/img/sat_imagini.py Surse/Sector7/sector.txt Assets/Art/Sector7` face fundalul de zi și de noapte (1920×1080) și strălucirea fiecărui loc.
 
