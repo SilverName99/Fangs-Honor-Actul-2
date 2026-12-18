@@ -570,6 +570,12 @@ public static class SatBuilder
             t.vizibila = true;
             t.aprinsa = 0.6f;
         }
+        // how much the outlined places glow at rest, by day and by night (repaus=<day>|<night>; Aldenor's map: little)
+        if (spec.TryGetValue("repaus", out var rp))
+        {
+            var f = F(rp[0]);
+            foreach (var t in locuri.Values) t.repaus = new Vector2(P(f[0]), P(f[1]));
+        }
         Viata(spec, spate, log, dosar, az);
 
         // the front layer (the fence, the road), a little depth with the mouse

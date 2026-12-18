@@ -1,0 +1,12 @@
+# Harta Aldenorului din bucăți: imaginea repictată și unde stă pe harta de bază (5440x3060)
+t2_sylvareth.png 0,170,1700,1870
+t3_kor.png 1303,340,3173,1586
+t4_caldrath.png 2720,141,4533,1501
+t6_stepa.png 4250,425,5383,1841
+t5_inima.png 1530,1586,3740,3060
+t1_solmar.png 0,1813,1870,3060
+# capitala, de sine stătătoare, repictată separat, ultima
+t0_altaris.png 340,1332,2465,2244
+# numele tăiate de marginea bucăților, înapoi din bază
+pastreaza 4038,391,4661,561 dreptunghi
+pastreaza 4987,802,5440,1043 dreptunghi

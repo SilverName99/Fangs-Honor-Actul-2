@@ -256,6 +256,14 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
   - **Provizoriu** (propus de Claude): numele și textele noi (Fortul Străjii, Trecătoarea, fișele locurilor) și orele celorlalte drumuri.
   - **Cerut de autor** (18 decembrie 2026): tabăra militară din fața Baumului e scoasă de pe hartă, iar castelul de pe stâncă e mutat mai departe, în pădurea de deasupra vadului (cam două zile de Baum).
 - **Harta Aldenorului, pictată din nou** (cerută de autor: „foarte importantă”; `Surse/Aldenor/README.md`): aceeași hartă, de la aceeași depărtare, cu aceleași nume, dar mult mai clară. Altaris e ca în Codex (orașul rotund, cu trei inele de ziduri și râul de jur împrejur), iar Sectorul 6 e ca pe harta lui, repictat pe bucăți și lipit înapoi.
+  - **Apoi, din bucăți** (cerut de autor, ca încercare): fiecare sector repictat separat și lipit la loc, capitala separat, fiecare cu ceva nou. Totul e **PROPUS** de Claude:
+    - scheletul uriaș de la Solmar;
+    - copacii de argint de la hotarul Sylvarethului, cu ciutele de rouă;
+    - cristalele și cascada de la Kor;
+    - dragonii Ordinului deasupra Caldrathului;
+    - statuia regelui Aldric și turmele de zimbraci din inima regatului;
+    - wyvernii deasupra stepei.
+  - **Sectoarele 1–5 pe harta din joc** (**PROPUSE** de Claude: împărțirea, numerele și numele): Solmar, Marginea Sylvarethului, Kor, Caldrath, Inima regatului. Altaris e de sine stătător. Doar Sectorul 6 se deschide.
 
 ## Călătoria pe harta sectorului
 
