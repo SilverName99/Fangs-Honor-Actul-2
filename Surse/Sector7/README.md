@@ -35,6 +35,14 @@ Imaginile: `generate/v2_c_fara_tabara.png` (editarea), `v2_d_compus.png` și `v2
 
 `python Tools/img/sat_imagini.py Surse/Sector7/sector.txt Assets/Art/Sector7` face fundalul de zi și de noapte (1920×1080) și strălucirea fiecărui loc.
 
+**Contururile locurilor le trage autorul** (cerut de el), în pagina de contururi:
+
+```
+python Tools/img/sat_editor.py Surse/Sector7/sector.txt _teste/editor/sector7.html --contururi
+```
+
+„Salvează” scrie `sector.aranjare.txt`, care se pune aici, lângă `sector.txt`. Contururile din el trec peste cele de aici, apoi se refac imaginile și scena.
+
 **Credite:** 4 pe cele două variante, 2 pe editare, 2 pe noapte, plus 0,75 pe cele două iconițe de hartă (`Surse/Interfata/README.md`): **8,75** din cele 20 date de autor (1060,25 → 1051,5).
 
 ### Ce trebuia să apară (lista autorului), verificat pe hartă

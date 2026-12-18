@@ -29,6 +29,9 @@ namespace FangsHonor.Sat
         static Color Stins => new Color(0.72f, 0.68f, 0.6f);
 
         RectTransform m_Canvas, m_Fisa, m_Placa, m_Inapoi;
+        BaraGrupului m_Bara;
+        // on the big map (Aldenor's) a place's card stays at the left, under the coins (asked by the author)
+        bool m_HartaMare, m_FisaLoc;
         TextMeshProUGUI m_FisaTitlu, m_FisaText, m_Nume;
         CanvasGroup m_FisaGrup;
         float m_Mesaj;   // how long the message card stays
@@ -80,7 +83,7 @@ namespace FangsHonor.Sat
             // Layout A (chosen by the author, 18 December 2026, interfata_actul2.md), with the dial, the weather and the
             // hour moved between the place's name and the four buttons (asked by him):
             // the group at the top left, its faces with health and armour, the rations and the coins under them
-            BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); },
+            m_Bara = BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); },
                                  mb => DeschideCartea(0, mb));
             // the dial with the hour and the date and the weather, left of the buttons; the convoy's days under the buttons
             if (tema.ceasRama != null)
@@ -265,6 +268,7 @@ namespace FangsHonor.Sat
             float w = Mathf.Max(240f, m_Nume.GetPreferredValues(v.nume, 1000f, 60f).x + 160f);   // the band's pointed ends
             m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
             m_Placa.gameObject.SetActive(v.id != "aldenor");   // the big map has its name painted on it
+            m_HartaMare = v.id == "aldenor";
             // the maps: the map one level up (or, on Aldenor's, the sector's) instead of "Înapoi"
             string spre = null, nume = null, titlu = null, fisa = null;
             Sprite ic = null;
@@ -306,6 +310,7 @@ namespace FangsHonor.Sat
             m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
             m_Inapoi.gameObject.SetActive(cuInapoi);
             m_Placa.gameObject.SetActive(true);
+            m_HartaMare = false;
             if (m_Harta != null) m_Harta.gameObject.SetActive(false);
         }
 
@@ -322,11 +327,13 @@ namespace FangsHonor.Sat
             if (blocat != null) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>{blocat}</i></color>");
             else if (string.IsNullOrEmpty(t.vedere)) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Încă nu se poate intra.</i></color>");
             Fisa(t.nume, string.Join("\n", randuri));
+            m_FisaLoc = true;
         }
 
         public void Fisa(string titlu, string text)
         {
             if (m_Fisa == null) return;
+            m_FisaLoc = false;
             if (titlu == null)
             {
                 m_FisaGrup.alpha = 0f;
@@ -350,6 +357,7 @@ namespace FangsHonor.Sat
         public void Mesaj(string titlu, string text)
         {
             Fisa(titlu, text);
+            m_FisaLoc = true;   // about a place (on the big map: at the left, as its card)
             m_Mesaj = 1.8f;
         }
 
@@ -469,9 +477,19 @@ namespace FangsHonor.Sat
                 if (m_Mesaj <= 0f) m_FisaGrup.alpha = 0f;
             }
             if (m_FisaGrup.alpha <= 0f) return;
+            var r = m_Canvas.rect;
+            // on the big map, a sector's card at the left, under the coins (asked by the author)
+            var monede = m_Bara != null ? m_Bara.PlacaMonede : null;
+            if (m_HartaMare && m_FisaLoc && monede != null)
+            {
+                var c = new Vector3[4];
+                monede.GetWorldCorners(c);
+                var jos = (Vector2)m_Canvas.InverseTransformPoint(c[0]) - r.min;
+                m_Fisa.anchoredPosition = new Vector2(jos.x, jos.y - 14f);
+                return;
+            }
             // next to the mouse, kept on the screen
             RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, Mouse, null, out var p);
-            var r = m_Canvas.rect;
             p -= r.min;
             var s = m_Fisa.sizeDelta;
             float x = p.x + 26f, y = p.y - 26f;

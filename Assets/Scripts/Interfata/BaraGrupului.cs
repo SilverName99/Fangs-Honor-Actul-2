@@ -22,6 +22,9 @@ namespace FangsHonor.Interfata
         Action<Grupul.Membru> m_Clic;
         float m_Pana;
 
+        /// <summary>The coins' plate, the lowest of the bar (the big map's card goes under it).</summary>
+        public RectTransform PlacaMonede => m_Monede != null ? (RectTransform)m_Monede.transform.parent : null;
+
         static Color Auriu => new Color(1f, 0.84f, 0.5f);
         static Color Crem => new Color(0.93f, 0.88f, 0.76f);
         static Color Rosu => new Color(1f, 0.45f, 0.36f);

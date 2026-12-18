@@ -340,6 +340,7 @@ Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar refer
 - **La mouse**: butoanele (cele pătrate de sus, „Înapoi”, „Închide”, semnele, căsuțele cu obiecte, abilitățile, fețele) cresc puțin și se apasă la clic.
 - **Sătenii de pe harta satului**, jos, unde harta e estompată, sunt și ei estompați, cu atât mai tare cu cât sunt mai jos (`Mers.shader`, `TrecatoriSat.estompare`).
 - **Hărțile**: în locul lui „Înapoi” e acum o iconiță cu o hartă (cerut de autor). În sat, harta zonei duce pe harta sectorului; acolo, harta mare duce pe harta Aldenorului. Pe harta Aldenorului, harta zonei duce înapoi în sector. Iconițele sunt generate în stilul iconiței hărții din Actul 1 (`v3/iconite_harta.png`). Detaliile: `Surse/Sector7/README.md` și `Surse/Aldenor/README.md`.
+- **Pe harta Aldenorului, fișa unui sector** nu mai stă lângă mouse, ci în stânga, sub monede (cerut de autor). La fel și mesajul „Încă nu se poate intra”. Fișele fețelor, ale plăcilor și ale butoanelor rămân lângă mouse.
 - **Trecerea prin tot scrisul** (cerută de autor):
   - textul nu mai intră sub vârfurile benzilor (numele locurilor de pe hartă, „Înapoi”, butonul „Echipamentul”);
   - opțiunile evenimentelor se micșorează singure dacă sunt prea lungi;
