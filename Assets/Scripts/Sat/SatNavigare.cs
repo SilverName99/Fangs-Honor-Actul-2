@@ -38,6 +38,7 @@ namespace FangsHonor.Sat
         public bool Trece { get; private set; }
 
         TintaSat m_Sub;
+        HartaSectorului m_Sector;   // the current view is the sector's map: its places open their way's card
 
         void Awake() => Instanta = this;
 
@@ -60,6 +61,7 @@ namespace FangsHonor.Sat
             if (v == null) return;
             if (Curenta != null) Curenta.gameObject.SetActive(false);
             Curenta = v;
+            m_Sector = v.GetComponent<HartaSectorului>();
             v.gameObject.SetActive(true);
             if (vreme != null) vreme.SetActive(v.cuVreme);
             if (interfata != null) interfata.Vedere(v);
@@ -114,6 +116,11 @@ namespace FangsHonor.Sat
             if (!Trece) Incadreaza(cam.transform.position, cam.orthographicSize / Plin);
             var mouse = Mouse.current;
             if (Trece || mouse == null) return;
+            if (m_Sector != null && m_Sector.Merge)
+            {
+                Sub(null);
+                return;
+            }
 
             bool peUi = InterfataSat.MouseTest == null && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             Vector2 p = cam.ScreenToWorldPoint(InterfataSat.Mouse);
@@ -123,7 +130,10 @@ namespace FangsHonor.Sat
                 Clic(m_Sub);
             var k = Keyboard.current;
             if ((k != null && k.escapeKey.wasPressedThisFrame) || mouse.rightButton.wasPressedThisFrame)
+            {
+                if (m_Sector != null && m_Sector.InchideCardul()) return;
                 Inapoi();
+            }
         }
 
         void Sub(TintaSat t)
@@ -132,6 +142,12 @@ namespace FangsHonor.Sat
             if (m_Sub != null) m_Sub.Sub = false;
             m_Sub = t;
             if (t != null) t.Sub = true;
+            if (m_Sector != null)
+            {
+                m_Sector.Sub(t);
+                if (interfata != null && !interfata.AreMesaj) interfata.Fisa(t != null ? t.nume : null, m_Sector.FisaScurta(t));
+                return;
+            }
             if (interfata != null && !interfata.AreMesaj) interfata.Fisa(t);
         }
 
@@ -157,6 +173,11 @@ namespace FangsHonor.Sat
 
         void Clic(TintaSat t)
         {
+            if (m_Sector != null)
+            {
+                m_Sector.Clic(t);
+                return;
+            }
             string blocat = t.blocat?.Invoke();
             if (blocat != null)
             {

@@ -196,7 +196,11 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - numele locului sus la mijloc, butoanele pătrate dreapta-sus, „Înapoi” jos în dreapta.
   - **Calendarul, provizoriu** (de hotărât de autor): lunile vechi românești, câte 30 de zile; jocul începe pe 15 Brumărel, anul 1112, iar ziua 1 e luni.
   - **Cerut de autor**: fără lumini seara la geamurile caselor; rămân doar la tavernă.
-  - Credite: 8,5 din cele 50.
+  - **Harta sectorului, făcută** (`Surse/Sector6/README.md`): o ilustrație nouă a Sectorului 6, ziua și noaptea, deasupra hărții satului.
+    - Indicatorul cu fața lui Vale și cardul fiecărui loc: zile și ore de drum, nopți în tabără, rații.
+    - Pe drum: drumul punctat cu un cort la fiecare noapte, ora care curge, rațiile mâncate la tabără, replicile grupului.
+    - **Provizoriu** (propus de Claude, de hotărât): locurile în afară de Baum și de castelul de pe stâncă (tabăra militară, capela părăsită, drumul spre apus), textele lor, replicile, pornirea la 7 și oprirea la 19, iar pe jos 1,5 ore de mers la 100 px de hartă (Baum–marginea sectorului: două zile).
+  - Credite: 16 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
 ## Harta: Aldenor > sector > locuri de interes
 

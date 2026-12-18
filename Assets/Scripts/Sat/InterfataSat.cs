@@ -220,6 +220,9 @@ namespace FangsHonor.Sat
 
         public bool AreMesaj => m_Mesaj > 0f;
 
+        /// <summary>The interface's canvas (the sector's map puts its marker, its ways and its cards on it).</summary>
+        public RectTransform Panza => m_Canvas;
+
         void Update()
         {
             var k = UnityEngine.InputSystem.Keyboard.current;

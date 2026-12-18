@@ -17,6 +17,8 @@
 //         the view spec is the one Tools/img/sat_imagini.py read (Surse/Baum/harta.txt): its fundal=, piesa=, varianta=,
 //         loc=, contur= make the view; and, here only:
 //         blocat=<place>|<place in the program>|<line of the program>|<what Vale says>   locked while that line holds
+//         the sector's map (Surse/Sector6/sector.txt): sector_ore=, sector_zi=, sector_start=, sector_loc=, sector_nod=,
+//         sector_drum= (described there) make its HartaSectorului: the places, the ways between them, the hours of walking
 //   sound=<view>|<day>|<night or empty>|<volume>|<night volume>|<muffled 0..2>|<at night>|<layer or empty>|<layer volume>
 //         (a view with no sound line hears its zone's, a zone the map's)
 //   sound_hour=<view>|<audio>|<from>|<to>|<volume>|<muffled 0..2>   another sound between two hours (the first that holds)
@@ -628,6 +630,51 @@ public static class SatBuilder
             var ps = picioare.AddComponent<PersonajSat>();
             ps.de = P(f[5]);
             ps.pana = P(f[6]);
+        }
+        // the sector's map: its places' marker points, the ways between them and the hours of walking
+        if (spec.ContainsKey("sector_loc"))
+        {
+            var hs = root.AddComponent<HartaSectorului>();
+            if (spec.TryGetValue("sector_ore", out var so)) hs.orePe100 = P(so[0]);
+            if (spec.TryGetValue("sector_zi", out var sz))
+            {
+                var f = F(sz[0]);
+                hs.plecare = P(f[0]);
+                hs.popas = P(f[1]);
+            }
+            if (spec.TryGetValue("sector_start", out var ss)) hs.start = ss[0];
+            // the places glow a little less at night, on the dark map
+            foreach (var t in locuri.Values) t.repaus = new Vector2(0.3f, 0.12f);
+            foreach (var line in All(spec, "sector_loc"))
+            {
+                var f = F(line);
+                hs.locuri.Add(new HartaSectorului.Loc
+                {
+                    id = f[0],
+                    poz = new Vector2(P(f[1]), P(f[2])),
+                    nod = f[3],
+                    descriere = f.Length > 4 ? f[4] : "",
+                    eticheta = f.Length > 5 && f[5] != "" ? new Vector2(P(f[5].Split(',')[0]), P(f[5].Split(',')[1])) : Vector2.zero,
+                    nume = locuri.TryGetValue(f[0], out var lt) ? lt.nume : f[0],
+                    vedere = locuri.TryGetValue(f[0], out var lv) ? lv.vedere : "",
+                });
+            }
+            foreach (var line in All(spec, "sector_nod"))
+            {
+                var f = F(line);
+                hs.noduri.Add(new HartaSectorului.Nod { id = f[0], poz = new Vector2(P(f[1]), P(f[2])) });
+            }
+            foreach (var line in All(spec, "sector_drum"))
+            {
+                var f = F(line);
+                hs.drumuri.Add(new HartaSectorului.Drum
+                {
+                    de = f[0],
+                    spre = f[1],
+                    puncte = f[2].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).ToList(),
+                });
+            }
+            log.Append($"sector: {hs.locuri.Count} places, {hs.drumuri.Count} ways; ");
         }
         log.Append($"view {id}: {locuri.Count} places; ");
         return v;

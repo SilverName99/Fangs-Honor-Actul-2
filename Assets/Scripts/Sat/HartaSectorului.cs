@@ -1,0 +1,870 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using FangsHonor.Interfata;
+using FangsHonor.Lumina;
+using FangsHonor.Lupta;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace FangsHonor.Sat
+{
+    /// <summary>
+    /// The sector's map (jocul_nou.md, decided by the author): a view above the village's map, with its places of
+    /// interest. Over the place where the group is stands the marker with Vale's face, and beside it how the group goes
+    /// (on foot, riding, the zimbrac). Under the mouse, a place says how long the way there is; a click on it opens its
+    /// card: how long the way takes (days, hours), how many nights in the camp and how many rations the group needs (one
+    /// a day for each, decided by the author), and when it gets there. On setting out, the dotted way shows, with an
+    /// icon at each night's stop, and the marker walks on it while the hour passes; at dusk the group camps (a ration
+    /// for each) and sets out again at dawn. While it walks, the group talks: a face and its line, without stopping
+    /// (decided by the author). A click on the place where the group is goes into it (Baum: the village).
+    /// The places, the ways and the hours are read by SatBuilder from the view's spec (Surse/Sector6/sector.txt).
+    /// What the group says on the way and the names of the places are PROVISIONAL (proposed by Claude).
+    /// </summary>
+    public class HartaSectorului : MonoBehaviour
+    {
+        [Serializable]
+        public class Loc
+        {
+            public string id, nume, nod, descriere;
+            [Tooltip("Unde stă indicatorul cu Vale, deasupra locului, în pixeli pe imaginea de 1920×1080.")]
+            public Vector2 poz;
+            [Tooltip("Vederea în care se intră (Baum: harta satului); gol = încă nu se poate.")]
+            public string vedere;
+            [Tooltip("Unde stă numele lui, în pixeli (0,0 = sub indicator).")]
+            public Vector2 eticheta;
+        }
+
+        [Serializable]
+        public class Nod
+        {
+            public string id;
+            public Vector2 poz;
+        }
+
+        [Serializable]
+        public class Drum
+        {
+            public string de, spre;
+            public List<Vector2> puncte = new List<Vector2>();
+        }
+
+        public List<Loc> locuri = new List<Loc>();
+        public List<Nod> noduri = new List<Nod>();
+        public List<Drum> drumuri = new List<Drum>();
+
+        [Tooltip("Ore de mers pe jos la 100 de pixeli de drum.")]
+        public float orePe100 = 1.5f;
+
+        [Tooltip("Ora la care pornește grupul dimineața și ora la care se oprește pentru noapte.")]
+        public float plecare = 7f, popas = 19f;
+
+        public string start = "baum";
+
+        [Tooltip("Câte secunde ține pe hartă o oră de mers.")]
+        public float secundePeOra = 0.8f;
+
+        [Tooltip("Câte secunde ține pe hartă o noapte în tabără.")]
+        public float secundeNoapte = 2.6f;
+
+        /// <summary>Where the group is (a place's id). PROVISIONAL: no saves yet, so at each Play it starts at <see cref="start"/>.</summary>
+        public static string LoculGrupului;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Uita() => LoculGrupului = null;
+
+        /// <summary>True while the group walks on the map (the map takes no clicks then).</summary>
+        public bool Merge { get; private set; }
+
+        /// <summary>How long a way takes, from the hour it is asked at.</summary>
+        public class Plan
+        {
+            public Loc spre;
+            public List<Vector2> puncte;
+            public float lungime;                 // px
+            public float oreMers;                 // hours of walking
+            public float acum, pornire, sosire;   // hours since the first day's midnight
+            public readonly List<float> popasuri = new List<float>();   // after how many hours of walking each night's stop comes
+            public int Nopti => popasuri.Count;
+            public int Ratii => Nopti * Grupul.Membri.Count;
+        }
+
+        static Color Auriu => new Color(1f, 0.84f, 0.5f);
+        static Color Crem => new Color(0.95f, 0.9f, 0.8f);
+        static Color Stins => new Color(0.72f, 0.68f, 0.6f);
+        static Color Rosu => new Color(1f, 0.45f, 0.36f);
+
+        TemaInterfata m_Tema;
+        Forme m_Forme;
+        RectTransform m_Panza, m_Strat, m_Fise;
+        readonly Dictionary<string, (Image banda, TextMeshProUGUI text)> m_Etichete = new Dictionary<string, (Image, TextMeshProUGUI)>();
+        RectTransform m_Indicator, m_Tinta;
+        Image m_Calare;
+        readonly List<Image> m_Puncte = new List<Image>();
+        readonly List<RectTransform> m_Popasuri = new List<RectTransform>();
+        RectTransform m_Card;
+        CanvasGroup m_CardGrup;
+        RectTransform m_Replica;
+        CanvasGroup m_ReplicaGrup;
+        Medalion m_ReplicaFata;
+        TextMeshProUGUI m_ReplicaNume, m_ReplicaText;
+        Vector2 m_Grup;   // where the marker stands now, px
+        string m_Sub;     // the place under the mouse
+
+        static MomentulZilei Momentul => TimpSat.Momentul;
+
+        Loc Gaseste(string id) => locuri.Find(l => l.id == id);
+        Loc Aici => Gaseste(LoculGrupului ?? start) ?? (locuri.Count > 0 ? locuri[0] : null);
+
+        // ---------------------------------------------------------------- the ways
+
+        Vector2 PozNod(string id)
+        {
+            var n = noduri.Find(x => x.id == id);
+            if (n != null) return n.poz;
+            var l = Gaseste(id);
+            return l != null ? l.poz : Vector2.zero;
+        }
+
+        static float Lungime(IReadOnlyList<Vector2> p)
+        {
+            float s = 0f;
+            for (int i = 1; i < p.Count; i++) s += Vector2.Distance(p[i - 1], p[i]);
+            return s;
+        }
+
+        /// <summary>The shortest way between two nodes, as the points along it (null = none).</summary>
+        List<Vector2> Cale(string de, string spre)
+        {
+            var dist = new Dictionary<string, float> { [de] = 0f };
+            var prin = new Dictionary<string, (string nod, Drum drum)>();
+            var deschise = new List<string> { de };
+            var vazute = new HashSet<string>();
+            while (deschise.Count > 0)
+            {
+                var n = deschise.OrderBy(x => dist[x]).First();
+                deschise.Remove(n);
+                if (n == spre) break;
+                if (!vazute.Add(n)) continue;
+                foreach (var d in drumuri)
+                {
+                    string alt = d.de == n ? d.spre : d.spre == n ? d.de : null;
+                    if (alt == null || vazute.Contains(alt)) continue;
+                    float nd = dist[n] + Lungime(d.puncte);
+                    if (dist.TryGetValue(alt, out var vechi) && vechi <= nd) continue;
+                    dist[alt] = nd;
+                    prin[alt] = (n, d);
+                    if (!deschise.Contains(alt)) deschise.Add(alt);
+                }
+            }
+            if (de != spre && !prin.ContainsKey(spre)) return null;
+            var puncte = new List<Vector2> { PozNod(spre) };
+            for (string n = spre; n != de; n = prin[n].nod)
+            {
+                var (inapoi, d) = prin[n];
+                var p = d.de == inapoi ? d.puncte : Enumerable.Reverse(d.puncte).ToList();
+                for (int i = p.Count - 2; i >= 0; i--) puncte.Add(p[i]);
+            }
+            puncte.Reverse();
+            return puncte;
+        }
+
+        float Dimineata(float t) => Mathf.Floor(t / 24f) * 24f + plecare;
+
+        /// <summary>The way from where the group is to <paramref name="spre"/>, if it set out now.</summary>
+        public Plan Planifica(Loc spre)
+        {
+            var aici = Aici;
+            if (aici == null || spre == null || aici == spre) return null;
+            var cale = Cale(aici.nod, spre.nod);
+            if (cale == null) return null;
+            var p = new Plan { spre = spre, puncte = new List<Vector2> { aici.poz } };
+            p.puncte.AddRange(cale);
+            p.puncte.Add(spre.poz);
+            p.lungime = Lungime(p.puncte);
+            p.oreMers = p.lungime / 100f * orePe100;
+            float t = Momentul != null ? Momentul.OraTotala : 9f;
+            p.acum = t;
+            // at night they set out at dawn
+            float ora = Mathf.Repeat(t, 24f);
+            if (ora >= popas) t = Dimineata(t) + 24f;
+            else if (ora < plecare) t = Dimineata(t);
+            p.pornire = t;
+            float rest = p.oreMers, mers = 0f;
+            while (rest > 0.0001f)
+            {
+                float panaSeara = Mathf.Floor(t / 24f) * 24f + popas - t;
+                if (rest <= panaSeara)
+                {
+                    t += rest;
+                    mers += rest;
+                    rest = 0f;
+                }
+                else
+                {
+                    t += panaSeara;
+                    mers += panaSeara;
+                    rest -= panaSeara;
+                    p.popasuri.Add(mers);
+                    t = Dimineata(t) + 24f;
+                }
+            }
+            p.sosire = t;
+            return p;
+        }
+
+        static Vector2 PeCale(IReadOnlyList<Vector2> p, float parte)
+        {
+            float tot = Lungime(p), d = Mathf.Clamp01(parte) * tot;
+            for (int i = 1; i < p.Count; i++)
+            {
+                float s = Vector2.Distance(p[i - 1], p[i]);
+                if (d <= s || i == p.Count - 1) return Vector2.Lerp(p[i - 1], p[i], s <= 0f ? 1f : Mathf.Clamp01(d / s));
+                d -= s;
+            }
+            return p.Count > 0 ? p[p.Count - 1] : Vector2.zero;
+        }
+
+        // ---------------------------------------------------------------- words
+
+        /// <summary>A number with its noun, in Romanian: 1 oră, 3 ore, 20 de ore.</summary>
+        public static string Cate(int n, string unu, string multe)
+        {
+            if (n == 1) return "1 " + unu;
+            int r = n % 100;
+            return n > 0 && (r == 0 || r >= 20) ? $"{n} de {multe}" : $"{n} {multe}";
+        }
+
+        public static string Durata(float ore)
+        {
+            int h = Mathf.Max(1, Mathf.RoundToInt(ore));
+            int zile = h / 24;
+            h %= 24;
+            if (zile == 0) return Cate(h, "oră", "ore");
+            return h == 0 ? Cate(zile, "zi", "zile") : $"{Cate(zile, "zi", "zile")} și {Cate(h, "oră", "ore")}";
+        }
+
+        static string Ora(float t)
+        {
+            float o = Mathf.Repeat(t, 24f);
+            int m = Mathf.RoundToInt(o * 60f / 15f) * 15;
+            return $"{(m / 60) % 24}:{m % 60:00}";
+        }
+
+        static string Ziua(float t, float acum)
+        {
+            int z = 1 + Mathf.FloorToInt(t / 24f), azi = 1 + Mathf.FloorToInt(acum / 24f);
+            if (z == azi) return "azi";
+            if (z == azi + 1) return "mâine";
+            var d = Calendar.Data(z);
+            return $"{d.ziSaptamana.ToLowerInvariant()}, {d.zi} {d.luna}";
+        }
+
+        static string Culoare(Color c) => ColorUtility.ToHtmlStringRGB(c);
+
+        /// <summary>The short card under the mouse: how far a place is, or that the group is there.</summary>
+        public string FisaScurta(TintaSat t)
+        {
+            if (t == null) return null;
+            var l = Gaseste(t.loc);
+            if (l == null) return null;
+            if (l == Aici)
+                return string.IsNullOrEmpty(l.vedere) ? "Sunteți aici." : "Sunteți aici. Un clic: intrați.";
+            var p = Planifica(l);
+            if (p == null) return $"<color=#{Culoare(Stins)}><i>Nu e drum până acolo.</i></color>";
+            string s = $"{Durata(p.sosire - p.pornire)} de drum";
+            if (p.Nopti > 0) s += $" · {Cate(p.Nopti, "noapte", "nopți")} în tabără";
+            return s + "\n<size=85%>Un clic: drumul și rațiile.</size>";
+        }
+
+        // ---------------------------------------------------------------- the interface on the map
+
+        void OnEnable()
+        {
+            if (m_Strat != null) m_Strat.gameObject.SetActive(true);
+            m_Grup = Aici != null ? Aici.poz : Vector2.zero;
+            if (m_Indicator != null) PuneIndicatorul(m_Grup);
+        }
+
+        void OnDisable()
+        {
+            if (m_Strat != null) m_Strat.gameObject.SetActive(false);
+            if (m_Fise != null) m_Fise.gameObject.SetActive(false);
+            InchideCardul();
+        }
+
+        bool Construieste()
+        {
+            if (m_Strat != null) return true;
+            var ui = SatNavigare.Instanta != null ? SatNavigare.Instanta.interfata : null;
+            if (ui == null || ui.Panza == null || ui.tema == null) return false;
+            m_Tema = ui.tema;
+            m_Panza = ui.Panza;
+            m_Forme = new Forme();
+
+            // the layer that sits on the picture: under the rest of the interface, its units the picture's pixels
+            m_Strat = Ui.Nou("Harta sectorului", m_Panza);
+            m_Strat.SetSiblingIndex(0);
+            m_Strat.anchorMin = m_Strat.anchorMax = new Vector2(0.5f, 0.5f);
+            m_Strat.pivot = new Vector2(0f, 1f);
+            m_Strat.sizeDelta = new Vector2(1920f, 1080f);
+
+            // the names of the places, under them, each on a small band like the place's name at the top
+            foreach (var l in locuri)
+            {
+                var b = Ui.Imagine("Nume " + l.id, m_Strat, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
+                b.type = Image.Type.Sliced;
+                b.pixelsPerUnitMultiplier = m_Tema.banda != null ? 3.2f : 2f;
+                b.raycastTarget = false;
+                var e = Ui.Text("Text", b.rectTransform, l.nume, 19f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
+                e.textWrappingMode = TextWrappingModes.NoWrap;
+                float w = e.GetPreferredValues(l.nume, 1000f, 40f).x + 70f;
+                Ui.Umple(e.rectTransform, 30f, 1f);
+                var poz = l.eticheta != Vector2.zero ? l.eticheta : l.poz + new Vector2(0f, 64f);
+                bool stanga = poz.x - w / 2f < 4f;
+                Ui.Pune(b.rectTransform, Vector2.up, new Vector2(stanga ? 0f : 0.5f, 0.5f), new Vector2(w, 34f), new Vector2(stanga ? 2f : poz.x, -poz.y));
+                m_Etichete[l.id] = (b, e);
+            }
+
+            // the destination's gold diamond
+            var tinta = Ui.Imagine("Tinta", m_Strat, m_Tema.diamant != null ? m_Tema.diamant : m_Tema.ornament);
+            tinta.preserveAspect = true;
+            tinta.raycastTarget = false;
+            m_Tinta = tinta.rectTransform;
+            Ui.Pune(m_Tinta, Vector2.up, new Vector2(0.5f, 0f), new Vector2(34f, 34f), Vector2.zero);
+            m_Tinta.gameObject.SetActive(false);
+
+            // the marker: Vale's face in the bronze frame, a little above the ground, and how the group goes beside it
+            m_Indicator = Ui.Nou("Indicator", m_Strat);
+            Ui.Pune(m_Indicator, Vector2.up, new Vector2(0.5f, 0f), new Vector2(60f, 90f), Vector2.zero);
+            var umbra = Ui.Imagine("Umbra", m_Indicator, m_Forme.disc, new Color(0f, 0f, 0f, 0.45f));
+            umbra.raycastTarget = false;
+            Ui.Pune(umbra.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(34f, 11f), Vector2.zero);
+            var coada = Ui.Imagine("Coada", m_Indicator, m_Tema.diamant != null ? m_Tema.diamant : m_Tema.ornament);
+            coada.preserveAspect = true;
+            coada.raycastTarget = false;
+            Ui.Pune(coada.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(22f, 26f), new Vector2(0f, 4f));
+            var m = Medalion.Creeaza(m_Indicator, m_Tema, m_Forme, 60f, false, false);
+            var mr = (RectTransform)m.transform;
+            Ui.Pune(mr, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(60f, 60f), new Vector2(0f, 30f));
+            var vale = Grupul.Membri.Count > 0 ? Grupul.Membri[0] : null;
+            m.ArataMembru(vale);
+            var calare = Ui.Imagine("Calare", m_Indicator, m_Forme.disc, new Color(0.09f, 0.1f, 0.16f, 0.95f));
+            calare.raycastTarget = false;
+            Ui.Pune(calare.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(30f, 30f), new Vector2(36f, 36f));
+            var inel = Ui.Imagine("Inel", calare.rectTransform, m_Tema.inelAur != null ? m_Tema.inelAur : m_Forme.inel, Auriu);
+            inel.raycastTarget = false;
+            Ui.Umple(inel.rectTransform, -2f, -2f);
+            m_Calare = Ui.Imagine("Iconita", calare.rectTransform, m_Tema.iconPeJos);
+            m_Calare.preserveAspect = true;
+            m_Calare.raycastTarget = false;
+            Ui.Umple(m_Calare.rectTransform, 4f, 4f);
+            var lm = LaMouse.Pe(m.gameObject);
+            lm.intra += () => ui.Fisa("Grupul", Merge ? "Pe drum, pe jos." : $"Aici: {Aici?.nume}. Merg pe jos.");
+            lm.iese += () => ui.Fisa(null, null);
+
+            // the cards and the group's lines: over the rest of the interface
+            m_Fise = Ui.Nou("Fisele sectorului", m_Panza);
+            Ui.Umple(m_Fise);
+            CardGol();
+            Replica();
+            PuneIndicatorul(m_Grup);
+            m_Strat.gameObject.SetActive(isActiveAndEnabled);
+            m_Fise.gameObject.SetActive(isActiveAndEnabled);
+            return true;
+        }
+
+        // the picture's pixels on the canvas: the camera shows the whole picture
+        void LateUpdate()
+        {
+            if (!Construieste()) return;
+            var cam = SatNavigare.Instanta.cam;
+            if (cam == null) return;
+            var a = cam.WorldToScreenPoint(new Vector3(-9.6f, 5.4f, 0f));
+            var b = cam.WorldToScreenPoint(new Vector3(9.6f, -5.4f, 0f));
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Panza, a, null, out var la);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Panza, b, null, out var lb);
+            float k = (lb.x - la.x) / 1920f;
+            m_Strat.anchoredPosition = la;
+            m_Strat.localScale = new Vector3(k, k, 1f);
+
+            // the place under the mouse, and the group's, a little brighter
+            foreach (var kv in m_Etichete)
+            {
+                bool aprins = kv.Key == m_Sub || (m_Plan != null && kv.Key == m_Plan.spre.id);
+                kv.Value.text.color = aprins ? new Color(1f, 0.96f, 0.8f) : Auriu;
+                kv.Value.banda.color = aprins ? new Color(1.25f, 1.2f, 1.05f) : Color.white;
+                kv.Value.banda.transform.localScale = Vector3.one * (aprins ? 1.08f : 1f);
+            }
+            if (m_Tinta.gameObject.activeSelf)
+                m_Tinta.anchoredPosition = new Vector2(m_Plan.spre.poz.x, -m_Plan.spre.poz.y + 34f + 4f * Mathf.Sin(Time.time * 3f));
+        }
+
+        void PuneIndicatorul(Vector2 px)
+        {
+            m_Grup = px;
+            if (m_Indicator == null) return;
+            float sus = Merge ? Mathf.Abs(Mathf.Sin(Time.time * 7f)) * 3f : 0f;
+            m_Indicator.anchoredPosition = new Vector2(px.x, -px.y + sus);
+            m_Indicator.SetAsLastSibling();
+        }
+
+        /// <summary>The place under the mouse (null = none): its name brightens.</summary>
+        public void Sub(TintaSat t) => m_Sub = t != null ? t.loc : null;
+
+        // ---------------------------------------------------------------- the card of a place
+
+        TextMeshProUGUI m_CardTitlu, m_CardText;
+        readonly List<(Image icon, TextMeshProUGUI text)> m_CardRanduri = new List<(Image, TextMeshProUGUI)>();
+        RectTransform m_BtnPorneste, m_BtnInchide;
+        TextMeshProUGUI m_BtnPornesteText;
+        Plan m_Plan, m_Arata;
+        Loc m_CardLoc;
+
+        void CardGol()
+        {
+            var f = Ui.Imagine("Cardul locului", m_Fise, m_Tema.fereastra);
+            f.type = Image.Type.Sliced;
+            f.pixelsPerUnitMultiplier = 1.4f;
+            m_Card = f.rectTransform;
+            m_CardGrup = f.gameObject.AddComponent<CanvasGroup>();
+            Ui.Pune(m_Card, Vector2.zero, new Vector2(0f, 1f), new Vector2(430f, 300f), Vector2.zero);
+            m_CardTitlu = Ui.Text("Titlu", m_Card, "", 28f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
+            m_CardText = Ui.Text("Text", m_Card, "", 18f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
+            m_CardText.fontStyle = FontStyles.Italic;
+            for (int i = 0; i < 4; i++)
+            {
+                var ic = Ui.Imagine("Iconita", m_Card, null);
+                ic.preserveAspect = true;
+                ic.raycastTarget = false;
+                var tx = Ui.Text("Rand", m_Card, "", 19f, Crem, TextAlignmentOptions.MidlineLeft, m_Tema.font);
+                tx.richText = true;
+                m_CardRanduri.Add((ic, tx));
+            }
+            m_BtnPorneste = Buton(m_Card, "Pornește", m_Tema.iconPeJos, out m_BtnPornesteText, () => Porneste());
+            m_BtnInchide = Buton(m_Card, "Închide", null, out _, () => InchideCardul());
+            m_Card.gameObject.SetActive(false);
+        }
+
+        // a button on the blue band, as "Înapoi"
+        RectTransform Buton(Transform parinte, string text, Sprite icon, out TextMeshProUGUI t, Action clic)
+        {
+            var im = Ui.Imagine("Buton " + text, parinte, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
+            im.type = Image.Type.Sliced;
+            im.pixelsPerUnitMultiplier = m_Tema.banda != null ? 2.2f : 1.4f;
+            var rt = im.rectTransform;
+            if (icon != null)
+            {
+                var ic = Ui.Imagine("Iconita", rt, icon);
+                ic.preserveAspect = true;
+                ic.raycastTarget = false;
+                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(26f, 24f), new Vector2(50f, 0f));
+            }
+            t = Ui.Text("Text", rt, text, 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu);
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Umple(t.rectTransform, 2f, 2f);
+            t.rectTransform.offsetMin = new Vector2(icon != null ? 80f : 44f, t.rectTransform.offsetMin.y);
+            t.rectTransform.offsetMax = new Vector2(-44f, t.rectTransform.offsetMax.y);
+            var lm = LaMouse.Pe(rt.gameObject);
+            lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
+            lm.iese += () => im.color = Color.white;
+            lm.clic += () => clic?.Invoke();
+            return rt;
+        }
+
+        void Rand(int i, Sprite icon, string text, ref float y, float latime)
+        {
+            var (ic, tx) = m_CardRanduri[i];
+            bool are = text != null;
+            ic.gameObject.SetActive(are && icon != null);
+            tx.gameObject.SetActive(are);
+            if (!are) return;
+            ic.sprite = icon;
+            tx.text = text;
+            float h = Mathf.Max(30f, tx.GetPreferredValues(text, latime - 70f, 200f).y + 4f);
+            Ui.Pune(ic.rectTransform, Vector2.up, new Vector2(0f, 0.5f), new Vector2(28f, 28f), new Vector2(26f, -y - h / 2f));
+            Ui.Pune(tx.rectTransform, Vector2.up, new Vector2(0f, 1f), new Vector2(latime - 70f - 26f, h), new Vector2(62f, -y));
+            y += h + 4f;
+        }
+
+        /// <summary>A click on a place: going in where the group is, else the way there.</summary>
+        public void Clic(TintaSat t)
+        {
+            if (Merge || t == null) return;
+            var l = Gaseste(t.loc);
+            if (l == null) return;
+            var ui = SatNavigare.Instanta.interfata;
+            if (l == Aici)
+            {
+                InchideCardul();
+                if (string.IsNullOrEmpty(l.vedere)) ui.Mesaj(l.nume, "Sunteți aici. Încă nu se poate intra.");
+                else SatNavigare.Instanta.Mergi(l.vedere);
+                return;
+            }
+            ArataCardul(l);
+        }
+
+        void ArataCardul(Loc l)
+        {
+            m_CardLoc = l;
+            m_Arata = Planifica(l);
+            SatNavigare.Instanta.interfata?.Fisa(null, null);
+            const float latime = 460f, px = 30f;
+            float y = 26f;
+            m_CardTitlu.text = l.nume;
+            var mt = m_CardTitlu.GetPreferredValues(l.nume, latime - 2 * px, 100f);
+            Ui.Pune(m_CardTitlu.rectTransform, Vector2.up, Vector2.up, new Vector2(latime - 2 * px, mt.y + 4f), new Vector2(px, -y));
+            y += mt.y + 6f;
+            m_CardText.text = l.descriere ?? "";
+            var md = m_CardText.GetPreferredValues(m_CardText.text, latime - 2 * px, 300f);
+            Ui.Pune(m_CardText.rectTransform, Vector2.up, Vector2.up, new Vector2(latime - 2 * px, md.y + 4f), new Vector2(px, -y));
+            y += md.y + 14f;
+
+            var p = m_Arata;
+            if (p == null)
+            {
+                Rand(0, null, $"<color=#{Culoare(Stins)}><i>Nu e drum până acolo.</i></color>", ref y, latime);
+                for (int i = 1; i < 4; i++) Rand(i, null, null, ref y, latime);
+            }
+            else
+            {
+                int membri = Grupul.Membri.Count;
+                // on the road from setting out (at night they wait for the dawn), and how much of it walking
+                string pornire = p.pornire > p.acum + 0.01f ? $"Porniți {Ziua(p.pornire, p.acum)} în zori, la {Ora(p.pornire)}. " : "";
+                string mers = p.Nopti > 0 ? $" ({Cate(Mathf.RoundToInt(p.oreMers), "oră", "ore")} de mers)" : "";
+                Rand(0, m_Tema.iconPeJos, $"{pornire}<b>{Durata(p.sosire - p.pornire)}</b> de drum, pe jos{mers}", ref y, latime);
+                Rand(1, m_Tema.iconHarta, $"Ajungeți {Ziua(p.sosire, p.acum)} pe la {Ora(p.sosire)}", ref y, latime);
+                if (p.Nopti == 0)
+                {
+                    Rand(2, m_Tema.iconCort, "Ajungeți înainte de noapte.", ref y, latime);
+                    Rand(3, m_Tema.iconRatii, $"Nu trebuie rații pe drum (aveți {Grupul.Ratii}).", ref y, latime);
+                }
+                else
+                {
+                    Rand(2, m_Tema.iconCort, $"{Cate(p.Nopti, "noapte", "nopți")} în tabără, pe drum", ref y, latime);
+                    bool ajung = Grupul.Ratii >= p.Ratii;
+                    string r = $"{Cate(p.Ratii, "rație", "rații")} ({Cate(p.Nopti, "noapte", "nopți")} × {membri}); aveți {Grupul.Ratii}";
+                    if (!ajung) r = $"<color=#{Culoare(Rosu)}>{r}: nu ajung!</color>";
+                    Rand(3, m_Tema.iconRatii, r, ref y, latime);
+                }
+            }
+            y += 10f;
+            m_BtnPorneste.gameObject.SetActive(p != null);
+            Ui.Pune(m_BtnPorneste, Vector2.up, Vector2.up, new Vector2(240f, 54f), new Vector2(px - 12f, -y));
+            Ui.Pune(m_BtnInchide, Vector2.up, new Vector2(1f, 1f), new Vector2(190f, 54f), new Vector2(latime - px + 12f, -y));
+            if (p == null) Ui.Pune(m_BtnInchide, Vector2.up, Vector2.up, new Vector2(190f, 54f), new Vector2(px - 12f, -y));
+            y += 54f + 24f;
+            m_Card.sizeDelta = new Vector2(latime, y);
+            m_Card.anchorMin = m_Card.anchorMax = new Vector2(0.5f, 0.5f);
+            m_Card.anchoredPosition = UndeCardul(l, p, new Vector2(latime, y));
+            m_Card.gameObject.SetActive(true);
+            m_Card.SetAsLastSibling();
+            ArataCalea(p, false);
+        }
+
+        Vector2 PeEcran(Vector2 px) => m_Strat.anchoredPosition + new Vector2(px.x, -px.y) * m_Strat.localScale.x;
+
+        // where the card goes: of a few spots (beside the place, the four sides of the screen, clear of the interface),
+        // the one that hides the least of the way and of the two places (its top left corner, from the canvas' middle)
+        Vector2 UndeCardul(Loc l, Plan p, Vector2 m)
+        {
+            var r = m_Panza.rect;
+            var c = PeEcran(l.poz);
+            var locuri = new List<Vector2>
+            {
+                new Vector2(c.x + 70f, c.y + m.y / 2f), new Vector2(c.x - 70f - m.x, c.y + m.y / 2f),
+                new Vector2(r.xMin + 24f, r.yMax - 230f), new Vector2(r.xMax - 24f - m.x, r.yMax - 240f),
+                new Vector2(r.xMin + 24f, r.yMin + 24f + m.y), new Vector2(r.xMax - 24f - m.x, r.yMin + 100f + m.y),
+            };
+            var puncte = new List<(Vector2 p, float cat)> { (c, 40f) };
+            if (Aici != null) puncte.Add((PeEcran(Aici.poz), 40f));
+            if (p != null)
+                for (float s = 0f; s <= 1f; s += 0.02f) puncte.Add((PeEcran(PeCale(p.puncte, s)), 1f));
+            Vector2 ales = locuri[0];
+            float best = float.MaxValue;
+            foreach (var o in locuri)
+            {
+                var x = new Vector2(Mathf.Clamp(o.x, r.xMin + 20f, r.xMax - 20f - m.x), Mathf.Clamp(o.y, r.yMin + 20f + m.y, r.yMax - 230f));
+                var dr = new Rect(x.x - 30f, x.y - m.y - 30f, m.x + 60f, m.y + 60f);
+                float cost = 0f;
+                foreach (var (q, cat) in puncte) if (dr.Contains(q)) cost += cat;
+                if (cost < best - 0.01f)
+                {
+                    best = cost;
+                    ales = x;
+                }
+            }
+            return ales;
+        }
+
+        /// <summary>Closes the card, if one is open (Esc, the right button).</summary>
+        public bool InchideCardul()
+        {
+            if (m_Card == null || !m_Card.gameObject.activeSelf) return false;
+            m_Card.gameObject.SetActive(false);
+            if (!Merge) ArataCalea(null, false);
+            return true;
+        }
+
+        // ---------------------------------------------------------------- the dotted way
+
+        Image Punct()
+        {
+            var p = Ui.Imagine("Punct", m_Strat, m_Forme.disc, new Color(0.1f, 0.06f, 0.03f, 0.85f));
+            p.raycastTarget = false;
+            var mij = Ui.Imagine("Mijloc", p.rectTransform, m_Forme.disc, new Color(1f, 0.9f, 0.62f));
+            mij.raycastTarget = false;
+            Ui.Umple(mij.rectTransform, 2.5f, 2.5f);
+            return p;
+        }
+
+        RectTransform Popas()
+        {
+            var d = Ui.Imagine("Popas", m_Strat, m_Forme.disc, new Color(0.09f, 0.1f, 0.16f, 0.95f));
+            d.raycastTarget = false;
+            var inel = Ui.Imagine("Inel", d.rectTransform, m_Tema.inelAur != null ? m_Tema.inelAur : m_Forme.inel, Auriu);
+            inel.raycastTarget = false;
+            Ui.Umple(inel.rectTransform, -2f, -2f);
+            var ic = Ui.Imagine("Cort", d.rectTransform, m_Tema.iconCort);
+            ic.preserveAspect = true;
+            ic.raycastTarget = false;
+            Ui.Umple(ic.rectTransform, 5f, 5f);
+            return d.rectTransform;
+        }
+
+        // the dots of the way (faint on the card, whole once set out) and the night's stops
+        void ArataCalea(Plan p, bool pornit)
+        {
+            if (m_Strat == null) return;
+            int n = 0;
+            if (p != null)
+            {
+                const float pas = 17f;
+                int cate = Mathf.Max(2, Mathf.FloorToInt(p.lungime / pas));
+                for (int i = 1; i < cate; i++)
+                {
+                    if (n >= m_Puncte.Count) m_Puncte.Add(Punct());
+                    var d = m_Puncte[n++];
+                    d.gameObject.SetActive(true);
+                    var poz = PeCale(p.puncte, (float)i / cate);
+                    Ui.Pune(d.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(9f, 9f), new Vector2(poz.x, -poz.y));
+                    d.color = new Color(0.1f, 0.06f, 0.03f, pornit ? 0.85f : 0.55f);
+                    d.transform.GetChild(0).GetComponent<Image>().color = new Color(1f, 0.9f, 0.62f, pornit ? 1f : 0.6f);
+                }
+            }
+            for (int i = n; i < m_Puncte.Count; i++) m_Puncte[i].gameObject.SetActive(false);
+            int k = 0;
+            if (p != null)
+                foreach (var ore in p.popasuri)
+                {
+                    if (k >= m_Popasuri.Count) m_Popasuri.Add(Popas());
+                    var r = m_Popasuri[k++];
+                    r.gameObject.SetActive(true);
+                    var poz = PeCale(p.puncte, ore / p.oreMers);
+                    Ui.Pune(r, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(34f, 34f), new Vector2(poz.x, -poz.y));
+                    r.SetAsLastSibling();
+                }
+            for (int i = k; i < m_Popasuri.Count; i++) m_Popasuri[i].gameObject.SetActive(false);
+            m_Plan = p;
+            m_Tinta.gameObject.SetActive(p != null);
+            m_Tinta.SetAsLastSibling();
+            m_Indicator.SetAsLastSibling();
+        }
+
+        // ---------------------------------------------------------------- the walk
+
+        void Porneste()
+        {
+            if (Merge || m_CardLoc == null) return;
+            var p = Planifica(m_CardLoc);   // anew: the hour may have moved since the card opened
+            if (p == null) return;
+            m_Card.gameObject.SetActive(false);
+            StartCoroutine(Mergi(p));
+        }
+
+        /// <summary>Sets out towards a place at once (tests).</summary>
+        public bool PornesteSpre(string id)
+        {
+            var p = Planifica(Gaseste(id));
+            if (p == null || Merge || !isActiveAndEnabled) return false;
+            InchideCardul();
+            StartCoroutine(Mergi(p));
+            return true;
+        }
+
+        IEnumerator Mergi(Plan p)
+        {
+            Merge = true;
+            ArataCalea(p, true);
+            var nav = SatNavigare.Instanta;
+            nav.ambianta?.Pasi(false);
+            var mz = Momentul;
+            // at night, they wait at the place for the dawn
+            if (mz != null && p.pornire > mz.OraTotala + 0.01f)
+            {
+                mz.AvanseazaOra(p.pornire - mz.OraTotala, 1.6f);
+                while (mz.OraSeMisca) yield return null;
+            }
+            float t = p.pornire, mers = 0f, replica = UnityEngine.Random.Range(2.5f, 4.5f);
+            int popas = 0;
+            while (mers < p.oreMers - 0.0001f)
+            {
+                float pana = popas < p.popasuri.Count ? p.popasuri[popas] : p.oreMers;
+                while (mers < pana - 0.0001f)
+                {
+                    float dt = Mathf.Min(Time.deltaTime / Mathf.Max(0.05f, secundePeOra), pana - mers);
+                    mers += dt;
+                    t += dt;
+                    if (mz != null) mz.PuneOraTotala(t);
+                    float parte = mers / p.oreMers;
+                    PuneIndicatorul(PeCale(p.puncte, parte));
+                    StingeTrecute(p, parte);
+                    replica -= Time.deltaTime;
+                    if (replica <= 0f)
+                    {
+                        SpuneCeva();
+                        replica = UnityEngine.Random.Range(8f, 12f);
+                    }
+                    yield return null;
+                }
+                if (popas < p.popasuri.Count)
+                {
+                    // dusk: the camp; a ration for each, then the night passes and they set out at dawn
+                    // (the camp's own screen comes later: interfata_actul2.md, the night's camp)
+                    int cat = Mathf.Min(Grupul.Ratii, Grupul.Membri.Count);
+                    Grupul.Ratii -= cat;
+                    Pluteste(cat > 0 ? $"−{Cate(cat, "rație", "rații")}" : "Nu mai sunt rații!", Rosu);
+                    float zori = Dimineata(t) + 24f;
+                    if (mz != null)
+                    {
+                        mz.AvanseazaOra(zori - t, secundeNoapte);
+                        while (mz.OraSeMisca) yield return null;
+                    }
+                    t = zori;
+                    popas++;
+                }
+            }
+            LoculGrupului = p.spre.id;
+            PuneIndicatorul(p.spre.poz);
+            Merge = false;
+            ArataCalea(null, false);
+            nav.interfata?.Mesaj(p.spre.nume, string.IsNullOrEmpty(p.spre.vedere) ? "Ați ajuns." : "Ați ajuns. Un clic pe loc: intrați.");
+        }
+
+        void StingeTrecute(Plan p, float parte)
+        {
+            int cate = 0;
+            foreach (var d in m_Puncte) if (d.gameObject.activeSelf) cate++;
+            int trecute = Mathf.FloorToInt(parte * (cate + 1));
+            for (int i = 0; i < cate; i++)
+            {
+                float a = i < trecute ? 0.3f : 1f;
+                m_Puncte[i].color = new Color(0.1f, 0.06f, 0.03f, 0.85f * a);
+                m_Puncte[i].transform.GetChild(0).GetComponent<Image>().color = new Color(1f, 0.9f, 0.62f, a);
+            }
+        }
+
+        // a few words rising over the marker (the rations eaten at the camp), as the rewards of Act 1
+        void Pluteste(string text, Color c)
+        {
+            var t = Ui.Text("Pluteste", m_Strat, text, 24f, c, TextAlignmentOptions.Center, m_Tema.FontTitlu);
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            t.outlineWidth = 0.25f;
+            t.outlineColor = new Color32(15, 8, 5, 255);
+            Ui.Pune(t.rectTransform, Vector2.up, new Vector2(0.5f, 0f), new Vector2(300f, 34f), new Vector2(m_Grup.x, -m_Grup.y + 96f));
+            StartCoroutine(Urca(t));
+        }
+
+        IEnumerator Urca(TextMeshProUGUI t)
+        {
+            var start = t.rectTransform.anchoredPosition;
+            for (float s = 0f; s < 1f; s += Time.deltaTime / 2.2f)
+            {
+                t.rectTransform.anchoredPosition = start + new Vector2(0f, 50f * s);
+                var c = t.color;
+                c.a = s < 0.7f ? 1f : 1f - (s - 0.7f) / 0.3f;
+                t.color = c;
+                yield return null;
+            }
+            Destroy(t.gameObject);
+        }
+
+        // ---------------------------------------------------------------- the group's lines on the way
+
+        // PROVISIONAL (proposed by Claude): a few lines for each, until the story writes theirs; only those in the group speak
+        static readonly (string cine, string text)[] k_Replici =
+        {
+            ("Finn", "Mai e mult? Mi s-au tocit tălpile."),
+            ("Finn", "Hainele de la Miriam țin cald, dar scârțâie la fiecare pas."),
+            ("Finn", "Dacă vedeți ceva strălucitor pe drum, e al meu."),
+            ("Fratele Elian", "Lumina ne arată drumul. Noi doar trebuie să-l mergem."),
+            ("Fratele Elian", "Altaris trebuie să afle de convoi înaintea primei zăpezi."),
+            ("Vale", "Să nu ne oprim până la apus."),
+            ("Vale", "Am visat iar ochiul acela. Auriu, ca focul."),
+            ("Bram", "Dacă se rupe o cataramă, o repar diseară, la foc."),
+            ("Bram", "Picioarele mele sunt făcute pentru nicovală, nu pentru drum."),
+            ("Kaia și Ember", "Ember a simțit ceva în pădure. Țineți-vă aproape."),
+            ("Kaia și Ember", "Urmele astea sunt de ieri. Lupi, nu oameni."),
+            ("Roderick", "Țineți ochii pe margini. Drumurile mari au și ele ochi."),
+            ("Roderick", "Am mers pe drumul ăsta acum zece ani. Era mai lat."),
+        };
+
+        int m_UltimaReplica = -1;
+
+        void Replica()
+        {
+            m_Replica = Ui.Nou("Replica", m_Fise);
+            Ui.Pune(m_Replica, Vector2.zero, Vector2.zero, new Vector2(640f, 104f), new Vector2(36f, 30f));
+            m_ReplicaGrup = m_Replica.gameObject.AddComponent<CanvasGroup>();
+            m_ReplicaGrup.blocksRaycasts = false;
+            m_ReplicaGrup.alpha = 0f;
+            var f = Ui.Imagine("Placa", m_Replica, m_Tema.fereastra);
+            f.type = Image.Type.Sliced;
+            f.pixelsPerUnitMultiplier = 1.6f;
+            f.raycastTarget = false;
+            Ui.Pune(f.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(570f, 92f), new Vector2(66f, 0f));
+            m_ReplicaFata = Medalion.Creeaza(m_Replica, m_Tema, m_Forme, 84f, false, false);
+            Ui.Pune((RectTransform)m_ReplicaFata.transform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(84f, 84f), new Vector2(8f, 0f));
+            m_ReplicaNume = Ui.Text("Nume", f.rectTransform, "", 22f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
+            Ui.Pune(m_ReplicaNume.rectTransform, Vector2.up, Vector2.up, new Vector2(470f, 30f), new Vector2(64f, -12f));
+            m_ReplicaText = Ui.Text("Text", f.rectTransform, "", 20f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
+            Ui.Pune(m_ReplicaText.rectTransform, Vector2.up, Vector2.up, new Vector2(480f, 50f), new Vector2(64f, -42f));
+        }
+
+        void SpuneCeva()
+        {
+            var membri = Grupul.Membri;
+            var posibile = new List<int>();
+            for (int i = 0; i < k_Replici.Length; i++)
+                if (i != m_UltimaReplica && membri.Any(m => m.fisa != null && m.fisa.nume == k_Replici[i].cine)) posibile.Add(i);
+            if (posibile.Count == 0) return;
+            int ales = posibile[UnityEngine.Random.Range(0, posibile.Count)];
+            m_UltimaReplica = ales;
+            var mb = membri.First(m => m.fisa.nume == k_Replici[ales].cine);
+            m_ReplicaFata.ArataMembru(mb);
+            m_ReplicaNume.text = mb.fisa.nume;
+            m_ReplicaText.text = k_Replici[ales].text;
+            StopCoroutine(nameof(ArataReplica));
+            StartCoroutine(nameof(ArataReplica));
+        }
+
+        IEnumerator ArataReplica()
+        {
+            for (float a = m_ReplicaGrup.alpha; a < 1f; a += Time.deltaTime / 0.3f)
+            {
+                m_ReplicaGrup.alpha = a;
+                yield return null;
+            }
+            m_ReplicaGrup.alpha = 1f;
+            yield return new WaitForSeconds(4.5f);
+            for (float a = 1f; a > 0f; a -= Time.deltaTime / 0.5f)
+            {
+                m_ReplicaGrup.alpha = a;
+                yield return null;
+            }
+            m_ReplicaGrup.alpha = 0f;
+        }
+    }
+}

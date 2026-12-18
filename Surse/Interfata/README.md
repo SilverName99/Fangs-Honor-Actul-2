@@ -238,3 +238,17 @@ Autorul a ales schița A, cu cadranul, vremea și ora mutate între titlu și ce
 - **Sus în dreapta**: cele 4 butoane, iar sub ele zilele până la convoi (iconița cu steagul orcilor).
 - **Jos în dreapta**: „Înapoi”.
 - **Starea grupului** (`Grupul`) e PROVIZORIE: cei 6 aliați din lista luptelor (Vale, Roderick, Elian, Bram, Kaia și Ember, Finn), odihniți, cu 18 rații și 42 de monede, iar convoiul la vreo 60 de zile în ziua 1 (de hotărât cine vine când și ce duce).
+
+## Harta sectorului (18 decembrie 2026)
+
+Detaliile sunt în `Surse/Sector6/README.md`. Pe scurt:
+- **Harta Sectorului 6** e o ilustrație nouă, ziua și noaptea, deasupra hărții satului: „Înapoi” de pe harta satului duce la ea.
+- **Interfața e aceeași ca în sat**, așezarea A: grupul și proviziile sus în stânga, numele sus la mijloc, cadranul cu ora și data, butoanele.
+- **Locurile** au numele pe benzi mici, sub ele, și strălucesc puțin.
+- **Indicatorul** e fața lui Vale în rama de bronz, cu iconița mersului lângă el.
+- **Cardul unui loc** e o fereastră de ardezie, ca în luptă. Arată cât ține drumul, când ajung, câte nopți în tabără și câte rații trebuie. Butoanele „Pornește” și „Închide” sunt pe banda albastră.
+- **Pe drum**:
+  - drumul punctat, cu un cort la fiecare noapte și rombul auriu deasupra țintei;
+  - rațiile mâncate urcă cu roșu;
+  - replicile apar jos în stânga, cu fața celui care vorbește.
+- **Credite**: 7,5 (1098,25 → 1090,75). Interfața are acum 16 din cele 100 date de autor.

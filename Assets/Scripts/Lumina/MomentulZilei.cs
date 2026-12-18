@@ -300,6 +300,19 @@ namespace FangsHonor.Lumina
             MutaOra(de + ore, secunde);
         }
 
+        /// <summary>The hours since the first day's midnight: the day and the hour together (the sector's map walks on it).</summary>
+        public float OraTotala => m_Ora;
+
+        /// <summary>The day and the hour at once, as hours since the first day's midnight (a walk on the sector's map).</summary>
+        public void PuneOraTotala(float ore)
+        {
+            m_Ora = Mathf.Max(0f, ore);
+            m_OraT = 1f;
+            m_M = MomentLaOra(m_Ora, out int aproape);
+            Curent = aproape;
+            Compune();
+        }
+
         /// <summary>The hour, at once (0..24), on the same day.</summary>
         public void SeteazaOra(float ora)
         {
