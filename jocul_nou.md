@@ -30,7 +30,7 @@ Propus de Claude:
   - Elian a fost trimis să găsească trezirea și acum știe că e a lui Vale, deci trebuie să-l ducă la Cercul Luminii, în capitală;
   - Finn e util în oraș (lacăte, oameni, umbre), iar familia lui rămâne în grija lui Roderick.
 - **Convoiul ca ceas**: pe hartă merge și convoiul, mai încet decât un călăreț (în lore ține cam două luni până la capitală, „înainte de prima zăpadă”). Ai timp de ocolișuri, dar nu nelimitat. Dacă ajungi după el, povestea se schimbă; nu e game over.
-- **Demo mic**: doar Sectorul 7 (Baum, 2–3 locuri de interes, tabăra militară), câteva evenimente și lupte pe drum, o tabără la foc, iar demo-ul se termină la marginea sectorului.
+- **Demo mic**: doar Sectorul 7 (Baum, 2–3 locuri de interes), câteva evenimente și lupte pe drum, o tabără la foc, iar demo-ul se termină la marginea sectorului. **Fără tabără militară în Sectorul 7** (decis de autor, 19 decembrie 2026): n-ar avea sens una lângă un Baum ocupat de orci; ea vine mai târziu, în alt sector.
 
 ## Actul 2: drumul spre Altaris (decis de autor, 15 decembrie 2026)
 
@@ -255,6 +255,10 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
   - Decis de autor: sătucul e la 10 zile. Din Actul 1: crăpătura e la 3 zile.
   - **Provizoriu** (propus de Claude): numele și textele noi (Fortul Străjii, Trecătoarea, fișele locurilor) și orele celorlalte drumuri.
   - **Cerut de autor** (18 decembrie 2026): tabăra militară din fața Baumului e scoasă de pe hartă, iar castelul de pe stâncă e mutat mai departe, în pădurea de deasupra vadului (cam două zile de Baum).
+  - **Fortul Străjii** e fosta garnizoană a lui Roderick (decis de autor), deci rămâne pe hartă.
+  - **Calendarul** de pe hartă („Luni, 15 Brumărel · 1112”) rămâne așa deocamdată (decis de autor); provizoriu.
+  - **Distanțele și garnizoana de la pod** (decis de autor, 19 decembrie 2026): crăpătura e la 3 zile, ca în Actul 1; pe drumul mare, sătucul ar fi doar la vreo 3 zile și jumătate. Dar la podul de piatră de pe drumul mare, la apus de Baum, stă **o garnizoană de orci** care păzește podul și a pus **o taxă pe pod**. Grupul trebuie să **ocolească**, iar ocolișul trece prin celelalte locuri de interes, de unde cele ~10 zile până la sătuc.
+    - **Propus de Claude**: ocolișul trece pe la **podul ars**, cel cu o singură bârnă din „Drumul trezirii” (Vale știe drumul de pe harta soldatului), apoi spre apus, pe lângă poarta de piatră și castelul de pe stâncă, până la sătuc. Garnizoana e mică, ține doar podul și taxa, și așteaptă convoiul cel mare; de aceea **rămân Roderick și Bram în sat**, să-l apere dacă vin orcii de la pod. Pe hartă: palisada, steagurile orcilor și o barieră pe pod; drumul drept apare închis, iar la clic pe sătuc jocul propune ocolișul.
 - **Harta Aldenorului, pictată din nou** (cerută de autor: „foarte importantă”; `Surse/Aldenor/README.md`): aceeași hartă, de la aceeași depărtare, cu aceleași nume, dar mult mai clară. Altaris e ca în Codex (orașul rotund, cu trei inele de ziduri și râul de jur împrejur), iar sectorul lui Baum e ca pe harta lui, repictat pe bucăți și lipit înapoi.
   - **Apoi, din bucăți** (cerut de autor, ca încercare): fiecare sector repictat separat și lipit la loc, capitala separat, fiecare cu ceva nou. Totul e **PROPUS** de Claude:
     - scheletul uriaș de la Solmar;
