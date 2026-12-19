@@ -1,0 +1,1509 @@
+{
+ "harta": "Surse/Sector7/sector_zi.png (1920×1080)",
+ "piese": [
+  {
+   "tip": "biserica",
+   "nume": "Biserica",
+   "x": 1247,
+   "y": 723,
+   "latime": 100,
+   "intoarsa": true
+  },
+  {
+   "tip": "fierar",
+   "nume": "Fierăria",
+   "x": 1259,
+   "y": 798,
+   "latime": 100,
+   "intoarsa": true
+  },
+  {
+   "tip": "piata",
+   "nume": "Piața",
+   "x": 1392,
+   "y": 808,
+   "latime": 130,
+   "intoarsa": true
+  },
+  {
+   "tip": "moara",
+   "nume": "Moara",
+   "x": 1371,
+   "y": 876,
+   "latime": 62,
+   "intoarsa": true
+  },
+  {
+   "tip": "taverna",
+   "nume": "Taverna",
+   "x": 1368,
+   "y": 738,
+   "latime": 120,
+   "intoarsa": true
+  },
+  {
+   "tip": "poarta",
+   "nume": "Poarta",
+   "x": 1223,
+   "y": 864,
+   "latime": 120,
+   "intoarsa": false
+  },
+  {
+   "tip": "casa",
+   "nume": "Casa lui Vale",
+   "x": 1501,
+   "y": 808,
+   "latime": 100,
+   "intoarsa": true
+  },
+  {
+   "tip": "ferma",
+   "nume": "Ferma (pășunea)",
+   "x": 1430,
+   "y": 886,
+   "latime": 140,
+   "intoarsa": true
+  },
+  {
+   "tip": "culturi",
+   "nume": "Lanul de grâu",
+   "x": 1408,
+   "y": 873,
+   "latime": 170,
+   "intoarsa": true
+  },
+  {
+   "tip": "cimitir",
+   "nume": "Cimitirul",
+   "x": 1621,
+   "y": 839,
+   "latime": 79,
+   "intoarsa": true
+  },
+  {
+   "tip": "antrenament",
+   "nume": "Manechinul",
+   "x": 1660,
+   "y": 821,
+   "latime": 53,
+   "intoarsa": true
+  },
+  {
+   "tip": "casa_finn",
+   "nume": "Casa lui Finn",
+   "x": 1525,
+   "y": 977,
+   "latime": 78,
+   "intoarsa": true
+  },
+  {
+   "tip": "contrabandist",
+   "nume": "Contrabandistul",
+   "x": 1608,
+   "y": 905,
+   "latime": 68,
+   "intoarsa": true
+  },
+  {
+   "tip": "coliba",
+   "nume": "Coliba ierbăresei",
+   "x": 1560,
+   "y": 837,
+   "latime": 78,
+   "intoarsa": true
+  },
+  {
+   "tip": "casa_mica",
+   "nume": "Casă de sat (alta)",
+   "x": 1480,
+   "y": 710,
+   "latime": 62,
+   "intoarsa": false
+  },
+  {
+   "tip": "casa_mica",
+   "nume": "Casă de sat (alta)",
+   "x": 1176,
+   "y": 765,
+   "latime": 66,
+   "intoarsa": false
+  },
+  {
+   "tip": "casa_mica",
+   "nume": "Casă de sat (alta)",
+   "x": 1531,
+   "y": 737,
+   "latime": 48,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1434,
+   "y": 731,
+   "latime": 26,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1500,
+   "y": 739,
+   "latime": 26,
+   "intoarsa": false
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1542,
+   "y": 702,
+   "latime": 26,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1307,
+   "y": 742,
+   "latime": 26,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1322,
+   "y": 703,
+   "latime": 26,
+   "intoarsa": true
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1192,
+   "y": 699,
+   "latime": 16,
+   "intoarsa": false
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1208,
+   "y": 690,
+   "latime": 16,
+   "intoarsa": true
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1280,
+   "y": 674,
+   "latime": 16,
+   "intoarsa": false
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1269,
+   "y": 678,
+   "latime": 16,
+   "intoarsa": false
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1249,
+   "y": 683,
+   "latime": 16,
+   "intoarsa": true
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1230,
+   "y": 689,
+   "latime": 16,
+   "intoarsa": true
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1299,
+   "y": 690,
+   "latime": 16,
+   "intoarsa": true
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1297,
+   "y": 680,
+   "latime": 16,
+   "intoarsa": false
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1313,
+   "y": 670,
+   "latime": 16,
+   "intoarsa": true
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1336,
+   "y": 666,
+   "latime": 16,
+   "intoarsa": true
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1344,
+   "y": 651,
+   "latime": 16,
+   "intoarsa": true
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1361,
+   "y": 650,
+   "latime": 16,
+   "intoarsa": false
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1198,
+   "y": 708,
+   "latime": 16,
+   "intoarsa": false
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1187,
+   "y": 717,
+   "latime": 16,
+   "intoarsa": true
+  },
+  {
+   "tip": "brad",
+   "nume": "Brad",
+   "x": 1172,
+   "y": 717,
+   "latime": 16,
+   "intoarsa": false
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1227,
+   "y": 743,
+   "latime": 26,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1140,
+   "y": 735,
+   "latime": 26,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1314,
+   "y": 745,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1332,
+   "y": 736,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1340,
+   "y": 735,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1338,
+   "y": 750,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1327,
+   "y": 749,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1441,
+   "y": 740,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1461,
+   "y": 731,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1536,
+   "y": 753,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1560,
+   "y": 731,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1558,
+   "y": 716,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1422,
+   "y": 655,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1511,
+   "y": 825,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1515,
+   "y": 824,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1517,
+   "y": 822,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1523,
+   "y": 817,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1529,
+   "y": 812,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1535,
+   "y": 808,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1540,
+   "y": 803,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1542,
+   "y": 800,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1554,
+   "y": 794,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1557,
+   "y": 792,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1565,
+   "y": 787,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1568,
+   "y": 784,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1570,
+   "y": 781,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1585,
+   "y": 770,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1585,
+   "y": 770,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1581,
+   "y": 774,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1579,
+   "y": 781,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1577,
+   "y": 786,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1573,
+   "y": 787,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1568,
+   "y": 787,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1584,
+   "y": 774,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1545,
+   "y": 799,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1522,
+   "y": 809,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1520,
+   "y": 817,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1500,
+   "y": 828,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1490,
+   "y": 833,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1492,
+   "y": 839,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1494,
+   "y": 841,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1492,
+   "y": 851,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1492,
+   "y": 851,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1492,
+   "y": 859,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1492,
+   "y": 859,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1496,
+   "y": 859,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1499,
+   "y": 870,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1497,
+   "y": 876,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1484,
+   "y": 884,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1470,
+   "y": 891,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1468,
+   "y": 895,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1454,
+   "y": 901,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1427,
+   "y": 905,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1422,
+   "y": 912,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1408,
+   "y": 918,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1395,
+   "y": 920,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1426,
+   "y": 909,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1439,
+   "y": 911,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1409,
+   "y": 916,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1420,
+   "y": 911,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1441,
+   "y": 905,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1423,
+   "y": 916,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1424,
+   "y": 916,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1450,
+   "y": 905,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1449,
+   "y": 901,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1468,
+   "y": 893,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1459,
+   "y": 901,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1476,
+   "y": 891,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1492,
+   "y": 878,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1498,
+   "y": 878,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1501,
+   "y": 871,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1510,
+   "y": 864,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1510,
+   "y": 859,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1506,
+   "y": 848,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1499,
+   "y": 837,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1495,
+   "y": 834,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1506,
+   "y": 857,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1509,
+   "y": 867,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1492,
+   "y": 876,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1499,
+   "y": 876,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1481,
+   "y": 892,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1464,
+   "y": 901,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1428,
+   "y": 915,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1403,
+   "y": 920,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1467,
+   "y": 901,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1484,
+   "y": 891,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1498,
+   "y": 881,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1501,
+   "y": 878,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1501,
+   "y": 865,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1506,
+   "y": 858,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1506,
+   "y": 852,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1523,
+   "y": 815,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1522,
+   "y": 806,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1537,
+   "y": 795,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1544,
+   "y": 791,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1562,
+   "y": 784,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1576,
+   "y": 781,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1578,
+   "y": 775,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1581,
+   "y": 770,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1581,
+   "y": 767,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1581,
+   "y": 764,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1581,
+   "y": 761,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1581,
+   "y": 760,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1581,
+   "y": 760,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1573,
+   "y": 784,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1562,
+   "y": 795,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1595,
+   "y": 777,
+   "latime": 13,
+   "intoarsa": true
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1593,
+   "y": 777,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "tufa",
+   "nume": "Tufă deasă",
+   "x": 1566,
+   "y": 791,
+   "latime": 13,
+   "intoarsa": false
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1488,
+   "y": 928,
+   "latime": 26,
+   "intoarsa": false
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1548,
+   "y": 903,
+   "latime": 26,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1565,
+   "y": 862,
+   "latime": 26,
+   "intoarsa": false
+  },
+  {
+   "tip": "copac",
+   "nume": "Copac de toamnă",
+   "x": 1607,
+   "y": 795,
+   "latime": 26,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac_verde",
+   "nume": "Copac verde",
+   "x": 1505,
+   "y": 921,
+   "latime": 24,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac_verde",
+   "nume": "Copac verde",
+   "x": 1569,
+   "y": 892,
+   "latime": 24,
+   "intoarsa": false
+  },
+  {
+   "tip": "copac_verde",
+   "nume": "Copac verde",
+   "x": 1307,
+   "y": 750,
+   "latime": 24,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac_verde",
+   "nume": "Copac verde",
+   "x": 1214,
+   "y": 795,
+   "latime": 24,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac_verde",
+   "nume": "Copac verde",
+   "x": 1576,
+   "y": 948,
+   "latime": 24,
+   "intoarsa": true
+  },
+  {
+   "tip": "copac_verde",
+   "nume": "Copac verde",
+   "x": 1654,
+   "y": 863,
+   "latime": 24,
+   "intoarsa": false
+  }
+ ],
+ "ziduri": [
+  {
+   "fel": "zid",
+   "puncte": [
+    [
+     1247,
+     842
+    ],
+    [
+     1262,
+     853
+    ],
+    [
+     1301,
+     871
+    ],
+    [
+     1329,
+     885
+    ],
+    [
+     1367,
+     912
+    ],
+    [
+     1386,
+     926
+    ],
+    [
+     1401,
+     931
+    ],
+    [
+     1431,
+     931
+    ],
+    [
+     1450,
+     937
+    ],
+    [
+     1469,
+     946
+    ],
+    [
+     1459,
+     961
+    ],
+    [
+     1448,
+     976
+    ],
+    [
+     1469,
+     993
+    ],
+    [
+     1500,
+     1001
+    ],
+    [
+     1525,
+     1001
+    ],
+    [
+     1554,
+     986
+    ],
+    [
+     1576,
+     975
+    ],
+    [
+     1609,
+     962
+    ],
+    [
+     1637,
+     943
+    ],
+    [
+     1649,
+     910
+    ],
+    [
+     1659,
+     889
+    ],
+    [
+     1680,
+     851
+    ]
+   ]
+  },
+  {
+   "fel": "cazut",
+   "puncte": [
+    [
+     1679,
+     853
+    ],
+    [
+     1689,
+     833
+    ],
+    [
+     1689,
+     827
+    ],
+    [
+     1693,
+     817
+    ]
+   ]
+  },
+  {
+   "fel": "zid",
+   "puncte": [
+    [
+     1370,
+     643
+    ],
+    [
+     1409,
+     641
+    ],
+    [
+     1438,
+     643
+    ],
+    [
+     1457,
+     652
+    ],
+    [
+     1484,
+     658
+    ],
+    [
+     1501,
+     661
+    ],
+    [
+     1526,
+     672
+    ],
+    [
+     1539,
+     680
+    ],
+    [
+     1551,
+     689
+    ],
+    [
+     1570,
+     708
+    ],
+    [
+     1577,
+     723
+    ],
+    [
+     1582,
+     745
+    ],
+    [
+     1585,
+     755
+    ],
+    [
+     1595,
+     764
+    ],
+    [
+     1616,
+     767
+    ],
+    [
+     1625,
+     767
+    ],
+    [
+     1646,
+     777
+    ],
+    [
+     1656,
+     781
+    ],
+    [
+     1685,
+     795
+    ],
+    [
+     1696,
+     814
+    ]
+   ]
+  },
+  {
+   "fel": "zid",
+   "puncte": [
+    [
+     1167,
+     828
+    ],
+    [
+     1163,
+     809
+    ],
+    [
+     1145,
+     796
+    ],
+    [
+     1134,
+     776
+    ],
+    [
+     1123,
+     759
+    ],
+    [
+     1112,
+     744
+    ],
+    [
+     1123,
+     717
+    ],
+    [
+     1141,
+     710
+    ],
+    [
+     1169,
+     701
+    ],
+    [
+     1174,
+     702
+    ],
+    [
+     1179,
+     700
+    ]
+   ]
+  }
+ ],
+ "turnuri": [
+  [
+   1305,
+   873
+  ]
+ ]
+}

@@ -154,3 +154,61 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
   - Unele opțiuni apar doar cu cineva în grup (Finn, Elian). Altele cer rații sau monede: fără ele, se văd stinse, cu motivul.
   - Ce urmează arată și ce s-a câștigat sau pierdut: rații, monede, viață, timp. Timpul pierdut mută și opririle de noapte.
   - **„Luptați”** pornește lupta în scena de luptă a locului (`sector_lupta=`): cei trei, cu rănile lor, contra lupilor sau a mistrețului. După luptă, „Mai departe” îi duce înapoi unde erau, iar rănile rămân. Învinși, scapă cu greu și pierd trei ore.
+
+## Baum, aranjat de autor (19 decembrie 2026)
+
+Autorul a cerut să aranjeze el clădirile Baumului pe harta sectorului, apoi să fie pictat din nou după aranjarea lui. Clădirile sunt cele din hărțile Baumului văzute de aproape. Tot autorul a tras palisada, bucata căzută și un turn de pază.
+
+Unde stau lucrurile:
+- **Pagina** a fost făcută cu `Tools/img/baum_aranjare.py`.
+- **Aranjarea lui** e în `baum_nou/baum.aranjare.txt`, în pixelii hărții de 1920×1080.
+- **Ghidul** pentru model e `baum_nou/colaj.png`, făcut cu `Tools/img/baum_colaj.py`.
+
+Ce conține ghidul:
+- partea hărții din jurul Baumului, de patru ori mai mare;
+- satul vechi, șters în interiorul zidurilor noi;
+- clădirile, palisada și turnul, puse unde le-a pus autorul.
+
+**Pădurea de la nord-vest** umple colțul dintre capătul zidului de vest și începutul celui de nord, în spatele bisericii și al tavernei. Acolo nu e zid (spus de autor: „acolo trebuie să fie peste tot pădure”), iar pădurea coboară de la tabăra Kaiei.
+
+**Prima pictare** (Nano Banana 3, 4K, două variante, 4 credite):
+- variantele sunt `baum_nou/zi_a.png` și `zi_b.png`;
+- autorul a ales-o pe A;
+- pusă pe hartă cu `Tools/img/baum_pune.py`, ea dă `generate/v8_zi_a.png`.
+
+Observațiile autorului la varianta A:
+- poarta nu se leagă bine de palisadă;
+- sub casa lui Vale sunt două grădini de legume îngrădite, care deranjează;
+- vrea să pună el copaci și tufe dese, fiecare separat.
+
+**Pagina pentru copaci** pornește de la aranjarea lui, peste harta cu varianta A:
+
+```
+python Tools/img/baum_aranjare.py _teste/baum_aranjare/baum_copaci.html --din Surse/Sector7/baum_nou/baum.aranjare.txt --fundal Surse/Sector7/generate/v8_zi_a.png
+```
+
+**Ghidul următor** (`baum_colaj.py --peste zi_a.png`) e varianta A, cu trei lucruri adăugate peste ea:
+- copacii și tufele lui, ca semne;
+- legăturile porții: zidurile care se termină la poartă pornesc acum din capetele aripilor ei;
+- locul grădinilor, șters.
+
+**A doua pictare, cea din joc** (Nano Banana 3, 4K, 2 credite pe zi și 2 pe noapte):
+- **aranjarea**: `baum_nou/baum.aranjare.txt` e cea cu copacii, tufele și zidul de vest refăcut de autor, care pornește din poartă; prima aranjare e în `baum.aranjare_cladiri.txt`;
+- **ghidul**: `baum_nou/colaj2.png`, adică varianta A cu:
+  - semnele copacilor (cei din spatele clădirilor sunt ascunși de ele);
+  - zidul vechi de vest șters, iar cel nou tras;
+  - grădinile de sub casa lui Vale șterse;
+- **ziua** e `baum_nou/zi_c.png`:
+  - copacii și brazii sunt pictați, iar brazii din spatele bisericii și al tavernei fac marginea pădurii;
+  - tufele dese sunt un gard viu, cu goluri pe unde trec cărările;
+  - grădinile au dispărut;
+  - palisada se leagă de poartă pe ambele părți;
+- **noaptea** e `baum_nou/noapte_c.png`, făcută din zi, cu lumina nopții vechi; lumini sunt la tavernă, la fierărie, la faclele porții și la focul taberei.
+
+Puse pe hartă cu `baum_pune.py`, ele sunt `generate/v8_zi.png` și `v8_noapte.png`, copiate ca `sector_zi.png` și `sector_noapte.png`. Hărțile de dinainte sunt `generate/v7_*`.
+
+Drumul spre gardul putred trecea peste taverna nouă. Acum ocolește taverna prin vest, prin pădure.
+
+**Conturul Baumului** (`contur=baum`) e cel vechi. Prinde tot satul, în afară de marginea de sud, de la casa lui Finn. Rămâne ca autorul să-l retragă, dacă vrea.
+
+Credite pentru Baumul aranjat de autor: 8 (cele 8 aprobate), deci 4 pe primele două variante, 2 pe zi și 2 pe noapte.

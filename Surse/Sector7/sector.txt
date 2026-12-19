@@ -89,7 +89,7 @@ sector_nod=pod_lemn|470|848
 
 # în sat: de la piață la poarta de apus, la gardul putred al Marginii (nord) și spre trecătoare (răsărit)
 sector_drum=baum|poarta_baum|1360,760 1300,790 1260,810 1225,826|lanuri|0.3
-sector_drum=baum|gard_putred|1360,760 1350,720 1340,680 1330,650 1325,632|lanuri|0.4
+sector_drum=baum|gard_putred|1360,760 1322,752 1306,722 1310,684 1318,654 1325,632|lanuri|0.4
 sector_drum=baum|rascruce_trecatoare|1360,760 1420,740 1470,700 1505,662|lanuri|0.5
 # drumul mare, spre apus: peste podul de piatră, până la sătucul cu cai (10 zile)
 sector_drum=poarta_baum|rascruce_vad|1225,826 1200,828 1160,812 1120,795 1085,775 1060,752 1045,728 1020,708 985,698 935,700 900,692|lanuri|8

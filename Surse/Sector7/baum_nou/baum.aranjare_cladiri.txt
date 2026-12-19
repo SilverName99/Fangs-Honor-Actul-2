@@ -1,0 +1,385 @@
+{
+ "harta": "Surse/Sector7/sector_zi.png (1920×1080)",
+ "piese": [
+  {
+   "tip": "biserica",
+   "nume": "Biserica",
+   "x": 1247,
+   "y": 723,
+   "latime": 100,
+   "intoarsa": true
+  },
+  {
+   "tip": "fierar",
+   "nume": "Fierăria",
+   "x": 1259,
+   "y": 798,
+   "latime": 100,
+   "intoarsa": true
+  },
+  {
+   "tip": "piata",
+   "nume": "Piața",
+   "x": 1392,
+   "y": 808,
+   "latime": 130,
+   "intoarsa": true
+  },
+  {
+   "tip": "moara",
+   "nume": "Moara",
+   "x": 1371,
+   "y": 876,
+   "latime": 62,
+   "intoarsa": true
+  },
+  {
+   "tip": "taverna",
+   "nume": "Taverna",
+   "x": 1368,
+   "y": 738,
+   "latime": 120,
+   "intoarsa": true
+  },
+  {
+   "tip": "poarta",
+   "nume": "Poarta",
+   "x": 1223,
+   "y": 864,
+   "latime": 120,
+   "intoarsa": false
+  },
+  {
+   "tip": "casa",
+   "nume": "Casa lui Vale",
+   "x": 1501,
+   "y": 808,
+   "latime": 100,
+   "intoarsa": true
+  },
+  {
+   "tip": "ferma",
+   "nume": "Ferma (pășunea)",
+   "x": 1430,
+   "y": 886,
+   "latime": 140,
+   "intoarsa": true
+  },
+  {
+   "tip": "culturi",
+   "nume": "Lanul de grâu",
+   "x": 1408,
+   "y": 873,
+   "latime": 170,
+   "intoarsa": true
+  },
+  {
+   "tip": "cimitir",
+   "nume": "Cimitirul",
+   "x": 1621,
+   "y": 839,
+   "latime": 79,
+   "intoarsa": true
+  },
+  {
+   "tip": "antrenament",
+   "nume": "Manechinul",
+   "x": 1660,
+   "y": 821,
+   "latime": 53,
+   "intoarsa": true
+  },
+  {
+   "tip": "casa_finn",
+   "nume": "Casa lui Finn",
+   "x": 1525,
+   "y": 977,
+   "latime": 78,
+   "intoarsa": true
+  },
+  {
+   "tip": "contrabandist",
+   "nume": "Contrabandistul",
+   "x": 1608,
+   "y": 905,
+   "latime": 68,
+   "intoarsa": true
+  },
+  {
+   "tip": "coliba",
+   "nume": "Coliba ierbăresei",
+   "x": 1560,
+   "y": 837,
+   "latime": 78,
+   "intoarsa": true
+  },
+  {
+   "tip": "casa_mica",
+   "nume": "Casă de sat (alta)",
+   "x": 1480,
+   "y": 710,
+   "latime": 62,
+   "intoarsa": false
+  },
+  {
+   "tip": "casa_mica",
+   "nume": "Casă de sat (alta)",
+   "x": 1176,
+   "y": 765,
+   "latime": 66,
+   "intoarsa": false
+  },
+  {
+   "tip": "casa_mica",
+   "nume": "Casă de sat (alta)",
+   "x": 1531,
+   "y": 737,
+   "latime": 48,
+   "intoarsa": true
+  }
+ ],
+ "ziduri": [
+  {
+   "fel": "zid",
+   "puncte": [
+    [
+     1247,
+     842
+    ],
+    [
+     1262,
+     853
+    ],
+    [
+     1301,
+     871
+    ],
+    [
+     1329,
+     885
+    ],
+    [
+     1367,
+     912
+    ],
+    [
+     1386,
+     926
+    ],
+    [
+     1401,
+     931
+    ],
+    [
+     1431,
+     931
+    ],
+    [
+     1450,
+     937
+    ],
+    [
+     1469,
+     946
+    ],
+    [
+     1459,
+     961
+    ],
+    [
+     1448,
+     976
+    ],
+    [
+     1469,
+     993
+    ],
+    [
+     1500,
+     1001
+    ],
+    [
+     1525,
+     1001
+    ],
+    [
+     1554,
+     986
+    ],
+    [
+     1576,
+     975
+    ],
+    [
+     1609,
+     962
+    ],
+    [
+     1637,
+     943
+    ],
+    [
+     1649,
+     910
+    ],
+    [
+     1659,
+     889
+    ],
+    [
+     1680,
+     851
+    ]
+   ]
+  },
+  {
+   "fel": "cazut",
+   "puncte": [
+    [
+     1679,
+     853
+    ],
+    [
+     1689,
+     833
+    ],
+    [
+     1689,
+     827
+    ],
+    [
+     1693,
+     817
+    ]
+   ]
+  },
+  {
+   "fel": "zid",
+   "puncte": [
+    [
+     1370,
+     643
+    ],
+    [
+     1409,
+     641
+    ],
+    [
+     1438,
+     643
+    ],
+    [
+     1457,
+     652
+    ],
+    [
+     1484,
+     658
+    ],
+    [
+     1501,
+     661
+    ],
+    [
+     1526,
+     672
+    ],
+    [
+     1539,
+     680
+    ],
+    [
+     1551,
+     689
+    ],
+    [
+     1570,
+     708
+    ],
+    [
+     1577,
+     723
+    ],
+    [
+     1582,
+     745
+    ],
+    [
+     1585,
+     755
+    ],
+    [
+     1595,
+     764
+    ],
+    [
+     1616,
+     767
+    ],
+    [
+     1625,
+     767
+    ],
+    [
+     1646,
+     777
+    ],
+    [
+     1656,
+     781
+    ],
+    [
+     1685,
+     795
+    ],
+    [
+     1696,
+     814
+    ]
+   ]
+  },
+  {
+   "fel": "zid",
+   "puncte": [
+    [
+     1186,
+     813
+    ],
+    [
+     1157,
+     787
+    ],
+    [
+     1134,
+     768
+    ],
+    [
+     1113,
+     756
+    ],
+    [
+     1113,
+     741
+    ],
+    [
+     1129,
+     719
+    ],
+    [
+     1162,
+     707
+    ],
+    [
+     1181,
+     701
+    ]
+   ]
+  }
+ ],
+ "turnuri": [
+  [
+   1305,
+   873
+  ]
+ ]
+}

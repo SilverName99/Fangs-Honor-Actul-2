@@ -158,6 +158,12 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `aldenor_mozaic.py baza.png iesire.png bucati.txt` face harta Aldenorului din bucăți repictate (cerut de autor): baza e mărită de două ori, apoi fiecare bucată e pusă exact peste locul ei, cu marginile pierdute treptat. Ce trebuie să rămână ca pe bază (numele tăiate de margini) se pune înapoi la sfârșit.
 
+`baum_aranjare.py` face o pagină (`_teste/baum_aranjare/baum_aranjare.html`), cerută de autor, în care el aranjează Baumul pe harta Sectorului 7. Clădirile sunt piesele hărților Baumului văzute de aproape, puse inițial unde sunt acum pe hartă. Pe pagină autorul:
+- mută clădirile, le mărește, le întoarce, le dublează sau le scoate;
+- trage zidurile de lemn, bucata unde zidul e căzut și turnurile de pază.
+
+„Salvează” dă `baum.aranjare.txt`, cu pozițiile în pixelii hărții de 1920×1080, iar „Imaginea” dă o imagine a aranjării. Din ele se pictează Baumul din nou. Pagina conține imaginile, deci ține-o pe PC.
+
 `sector7_compune.py` scoate tabăra militară de pe harta Sectorului 7 (a Baumului) și mută castelul de pe stâncă, ziua și noaptea, din editarea modelului. Restul hărții rămâne neatins (detaliile în capul fișierului).
 
 `stinge.py intrare.png iesire.png x0,y0,x1,y1 ...` stinge luminile calde (foc, felinar, geam aprins) din zonele date ale unei imagini de noapte (în părți din imagine). Pixelii mai calzi primesc tonul rece al nopții, la aceeași luminozitate, cu marginea zonei moale. Așa a rămas stins Turnul tăcut pe harta Sectorului 6, unde modelul aprinsese un foc.
