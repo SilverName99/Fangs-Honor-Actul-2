@@ -376,6 +376,22 @@ Decis de autor:
 - **Otrava și sângerarea** rămase la sfârșitul unei lupte țin 2 nopți: −2 viață pe noapte și reapar în lupta următoare.
 - **Ce face încrederea**: de hotărât. Deocamdată doar se vede în carte.
 
+**Cerute de autor după prima încercare** (19 decembrie 2026):
+- **Atacul de noapte e o luptă adevărată**: deocamdată vin doar lupi.
+  - De făcut: după „Dormiți” vine „Luptați cu lupii!”; lupta e noaptea, iar după ea grupul pornește în zori.
+  - Provizoriu (propus de Claude):
+    - 2 lupi în loc deschis, 3 în pădure;
+    - cu cineva de strajă, grupul e pregătit (+10 precizie în primele 2 runde);
+    - fără strajă, lupii îi prind în somn (+20% daune primite în primele 2 runde);
+    - învinși, pierd 2 rații.
+- **Baloanele de vorbă stau pe loc** cât sunt pe ecran.
+- **Panoul taberei, pe rânduri**: fiecare personaj cu fața în stânga și alegerile lui în dreapta. Mai mult de trei rânduri se derulează cu un slider.
+- **Imaginile taberei, de refăcut**:
+  - fundalurile doar cu focul în mijloc (fără culcușuri, cort sau bagaje);
+  - personajele nu toate cu spatele: unele cu fața spre foc;
+  - fiecare stă pe sacul lui de dormit, iar apoi doarme în el, în aceeași poziție.
+  - Ca probă: tabăra pe câmpie și Finn (făcute). Restul, după ce le vede autorul.
+
 ## Animalele de călărie și căruța
 
 - Grupul poate **cumpăra cai**, sau poate **animale de călărie specifice Aldariei** (de inventat), ca drumul să fie mai scurt (decis de autor).

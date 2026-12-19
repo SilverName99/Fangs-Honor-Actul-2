@@ -32,7 +32,9 @@ namespace FangsHonor.Sat
         public const int DormMaiBine = 1;                        // more for each one resting, while Vale keeps the last watch
         public const int Oblojire = 6, OblojireCuFoc = 2;        // Elian's Oblojirea, to each
         public const int Flamand = 3;                            // health lost going to sleep hungry
-        public const int AtacRana = 3, AtacRatii = 2;            // beasts falling on a camp asleep
+        public const int AtacRatii = 2;                          // rations lost when the wolves win the night's fight
+        public const int LupiPadure = 3, LupiDeschis = 2;        // how many wolves come at night
+        public const int SurprinsiDauna = 20, SurprinsiRunde = 2;   // caught asleep: more damage taken, the first rounds
         public const int RanaUrataPeNoapte = 2, NoptiRanaUrata = 2;   // bleeding or poison carried out of a fight
         public const float AtacPadure = 0.20f, AtacPodis = 0.15f, AtacDeschis = 0.10f;   // a night attack, with nobody on watch
         public const float AtacFaraFoc = 2f, AtacPloaie = 0.8f;  // without a fire the beasts find the camp more easily
@@ -119,6 +121,9 @@ namespace FangsHonor.Sat
         /// <summary>Courage tomorrow (Roderick's story), sharpened blades (Bram's Ascuțirea).</summary>
         public static bool Curaj, Ascutit;
 
+        /// <summary>Tests: the wolves come tonight, whatever the chance.</summary>
+        public static bool Fortat;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita() => Pregatiti = PregatitiFiare = Curaj = Ascutit = false;
 
@@ -131,6 +136,16 @@ namespace FangsHonor.Sat
             if (Pregatiti || (PregatitiFiare && fiare)) l.PuneStare(Efect.Incurajare, PregatitiRunde, PregatitiPrecizie);
             l.precizieTabara = (Curaj ? CurajPrecizie : 0) - (m.obosit ? ObositPrecizie : 0);
             l.atacTabara = Ascutit ? AscutitDauna : 0;
+            if (m.noptiSangerare > 0) l.PuneStare(Efect.Sangerare, 3, RanaUrataPeNoapte);
+            if (m.noptiOtrava > 0) l.PuneStare(Efect.Otrava, 3, RanaUrataPeNoapte);
+        }
+
+        /// <summary>At the night's fight (the wolves on the camp), on one of the group: ready when someone kept watch,
+        /// caught asleep when nobody did; his wounds carried.</summary>
+        public static void LaLuptaDeNoapte(Grupul.Membru m, InLupta l, bool surprinsi)
+        {
+            if (surprinsi) l.PuneStare(Efect.Marcat, SurprinsiRunde, SurprinsiDauna);
+            else l.PuneStare(Efect.Incurajare, PregatitiRunde, PregatitiPrecizie);
             if (m.noptiSangerare > 0) l.PuneStare(Efect.Sangerare, 3, RanaUrataPeNoapte);
             if (m.noptiOtrava > 0) l.PuneStare(Efect.Otrava, 3, RanaUrataPeNoapte);
         }
@@ -151,7 +166,8 @@ namespace FangsHonor.Sat
             public readonly List<string> linii = new List<string>();     // how the night went
             public readonly List<string> maine = new List<string>();     // what it leaves for tomorrow
             public readonly List<string> jurnal = new List<string>();    // for the journal of the road
-            public bool arde, atac;
+            public bool arde, atac, surprinsi;
+            public int lupi;   // the wolves coming to the camp (a fight, when atac)
         }
 
         static string Verde(string s) => $"<color=#8CF273>{s}</color>";
@@ -280,23 +296,20 @@ namespace FangsHonor.Sat
             // the night: the beasts, perhaps
             int paza = Paza(t.Values);
             float sansa = SansaAtac(teren, n.arde, ploua, paza);
-            n.atac = Random.value < sansa;
+            // only wolves, for now (decided by the author); the fight comes after the panel
+            n.atac = Random.value < sansa || Fortat;
+            Fortat = false;
             bool surprinsi = n.atac && paza == 0;
+            n.surprinsi = surprinsi;
             if (n.atac)
             {
+                n.lupi = teren == "padure" ? LupiPadure : LupiDeschis;
                 if (!surprinsi)
                 {
                     var straja = t.Where(kv => Toate[kv.Value].paza > 0).Select(kv => N(kv.Key)).ToList();
-                    n.linii.Add($"Noaptea, fiarele au dat târcoale taberei. {string.Join(" și ", straja)} le-{(straja.Count > 1 ? "au" : "a")} simțit la timp și le-ați alungat cu tăciuni. {Rosu("somn întrerupt")}");
-                    n.jurnal.Add("fiarele au dat târcoale, straja le-a alungat");
+                    n.linii.Add(Rosu($"Noaptea, {n.lupi} lupi se apropie de tabără. {string.Join(" și ", straja)} i-{(straja.Count > 1 ? "au" : "a")} văzut la timp: toți în picioare, cu armele în mână!"));
                 }
-                else
-                {
-                    int luat = Mathf.Min(AtacRatii, Grupul.Ratii);
-                    Grupul.Ratii -= luat;
-                    n.linii.Add(Rosu($"Noaptea, fiarele au căzut peste tabăra adormită: mușcături, somn pierdut{(luat > 0 ? $", {HartaSectorului.Cate(luat, "rație furată", "rații furate")}" : "")} (−{AtacRana} viață fiecăruia)."));
-                    n.jurnal.Add("fiarele au atacat tabăra adormită");
-                }
+                else n.linii.Add(Rosu($"Noaptea, {n.lupi} lupi cad peste tabăra adormită! Nimeni n-a stat de strajă."));
             }
 
             // the rest
@@ -314,7 +327,6 @@ namespace FangsHonor.Sat
                     m.obosit = false;
                 }
                 if (flamand.Contains(m)) cat -= Flamand;
-                if (surprinsi) cat -= AtacRana;
                 if (m.noptiSangerare > 0) { cat -= RanaUrataPeNoapte; m.noptiSangerare--; }
                 if (m.noptiOtrava > 0) { cat -= RanaUrataPeNoapte; m.noptiOtrava--; }
                 int inainte = m.viata;

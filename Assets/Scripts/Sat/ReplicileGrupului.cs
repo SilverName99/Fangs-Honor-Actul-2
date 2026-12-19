@@ -42,7 +42,7 @@ namespace FangsHonor.Sat
 
         /// <summary>On the road seen up close: where the head of one in the group is on the screen (null = not in
         /// sight). Set, a line shows in a comic bubble over the one who speaks (asked by the author), not at the
-        /// bottom left.</summary>
+        /// bottom left. The bubble is put there when the line comes and stays still (asked by the author).</summary>
         public System.Func<Grupul.Membru, Vector2?> undeCapul;
 
         RectTransform m_Balon, m_Coada;
@@ -176,14 +176,6 @@ namespace FangsHonor.Sat
             tex.SetPixels32(px);
             tex.Apply();
             return s_Coada = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), 100f);
-        }
-
-        void LateUpdate()
-        {
-            if (m_Vorbeste == null || m_BalonGrup.alpha <= 0f || undeCapul == null) return;
-            var cap = undeCapul(m_Vorbeste);
-            if (cap == null) return;
-            PuneBalonul(cap.Value);
         }
 
         // over the head, kept on the screen; the tail stays over the head

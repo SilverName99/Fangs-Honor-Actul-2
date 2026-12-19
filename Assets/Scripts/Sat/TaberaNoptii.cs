@@ -71,16 +71,19 @@ namespace FangsHonor.Sat
             public Vector2 pat;          // the bedroll's middle (0 = no bedroll: they sleep in the tent)
             public float lungime, unghi; // the bedroll's length and tilt
             public bool capulDreapta;    // the pillow on the right: the sleeping picture is mirrored
+            public bool spate;           // behind the fire, facing us (the flames are drawn over him)
         }
 
+        // the open field with only the fire (asked by the author, 19 December 2026): round the ring, nothing painted on
+        // the ground; each sleeps where he sits (his own sleeping bag, or the mat of the older pictures)
         static readonly Culcus[] k_LocDeschis =
         {
-            new Culcus { sta = new Vector2(1185f, 668f), inaltime = 225f, spreStanga = true, pat = new Vector2(1307f, 637f), lungime = 430f, unghi = 6f, capulDreapta = true },
-            new Culcus { sta = new Vector2(615f, 603f), inaltime = 200f, pat = new Vector2(507f, 562f), lungime = 370f, unghi = -9f },
-            new Culcus { sta = new Vector2(1140f, 532f), inaltime = 165f, spreStanga = true, pat = new Vector2(1242f, 502f), lungime = 340f, unghi = 8f, capulDreapta = true },
-            new Culcus { sta = new Vector2(805f, 515f), inaltime = 160f, pat = new Vector2(727f, 485f), lungime = 305f, unghi = -7f },
-            new Culcus { sta = new Vector2(470f, 470f), inaltime = 150f },
-            new Culcus { sta = new Vector2(1460f, 578f), inaltime = 175f, spreStanga = true },
+            new Culcus { sta = new Vector2(705f, 645f), inaltime = 215f, pat = new Vector2(690f, 600f), lungime = 330f },
+            new Culcus { sta = new Vector2(1210f, 645f), inaltime = 215f, spreStanga = true, pat = new Vector2(1225f, 600f), lungime = 330f, capulDreapta = true },
+            new Culcus { sta = new Vector2(755f, 528f), inaltime = 175f, pat = new Vector2(745f, 492f), lungime = 270f },
+            new Culcus { sta = new Vector2(1160f, 528f), inaltime = 175f, spreStanga = true, pat = new Vector2(1170f, 492f), lungime = 270f, capulDreapta = true },
+            new Culcus { sta = new Vector2(540f, 600f), inaltime = 195f, pat = new Vector2(530f, 560f), lungime = 300f },
+            new Culcus { sta = new Vector2(962f, 588f), inaltime = 300f, spate = true, pat = new Vector2(960f, 545f), lungime = 330f },   // the bag's front under the ring's back stones
         };
 
         static readonly Culcus[] k_Padure =
@@ -97,15 +100,16 @@ namespace FangsHonor.Sat
         class Om
         {
             public Image sta, somn, somnApoi, umbra;
+            public bool sac;      // on his sleeping bag: the shadow stays under it while he sleeps
             public float tinta;   // 0 sitting, 1 about to sleep, 2 asleep
         }
         readonly List<Om> m_Oameni = new List<Om>();
         float m_Somn;   // where the group is between sitting (0), about to sleep (1) and asleep (2)
-        RectTransform m_Panou, m_Fete, m_Carduri;
-        TextMeshProUGUI m_Foc, m_Cina, m_Straja, m_Starea, m_Intrebare, m_Rezumat, m_Maine;
+        RectTransform m_Panou, m_Zona, m_Bara;
+        TextMeshProUGUI m_Foc, m_Cina, m_Straja, m_Starea, m_Rezumat, m_Maine;
         List<Grupul.Membru> m_Membri;
-        int m_Ales;
-        readonly Dictionary<Grupul.Membru, Image> m_Insigne = new Dictionary<Grupul.Membru, Image>();
+        readonly Dictionary<Grupul.Membru, TextMeshProUGUI> m_CeFace = new Dictionary<Grupul.Membru, TextMeshProUGUI>();
+        readonly Dictionary<Grupul.Membru, List<(Treaba t, Image card)>> m_CarduriLui = new Dictionary<Grupul.Membru, List<(Treaba, Image)>>();
         RectTransform m_Dormiti;
         TextMeshProUGUI m_DormitiText;
         readonly Dictionary<Grupul.Membru, Treaba> m_Treburi = new Dictionary<Grupul.Membru, Treaba>();
@@ -193,50 +197,37 @@ namespace FangsHonor.Sat
             titlu.richText = true;
             Ui.Pune(titlu.rectTransform, Vector2.up, Vector2.up, new Vector2(latime - 60f, 40f), new Vector2(30f, -20f));
 
-            // the faces, each with what he does tonight in a small badge; a click: his turn to choose
-            m_Fete = Ui.Nou("Fetele", m_Panou);
-            Ui.Pune(m_Fete, Vector2.up, Vector2.up, new Vector2(74f * m_Membri.Count, 70f), new Vector2(30f, -62f));
-            for (int i = 0; i < m_Membri.Count; i++)
-            {
-                var m = m_Membri[i];
-                int ii = i;
-                var med = Medalion.Creeaza(m_Fete, m_Tema, m_Forme, 58f, false, true);
-                var mrt = (RectTransform)med.transform;
-                Ui.Pune(mrt, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(58f, 58f), new Vector2(i * 74f + 29f, -29f));
-                med.ArataMembru(m);
-                m_Medalioane[m] = med;
-                m_Stinse[m] = med.gameObject.AddComponent<CanvasGroup>();
-                var lm = LaMouse.Buton(med.gameObject, 1.06f);
-                lm.intra += () => m_Ui.Fisa(m.fisa.nume, $"În seara asta: {TreburiTabara.Toate[m_Treburi[m]].nume.ToLowerInvariant()}.\n<i>Un clic: alegeți ce face.</i>");
-                lm.iese += () => m_Ui.Fisa(null, null);
-                lm.clic += () => { if (!m_Dormit) Alege(ii); };
-                var ins = Ui.Imagine("Insigna", m_Fete, null);
-                ins.preserveAspect = true;
-                ins.raycastTarget = false;
-                Ui.Pune(ins.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(30f, 30f), new Vector2(i * 74f + 52f, -52f));
-                m_Insigne[m] = ins;
-            }
-            m_Intrebare = Ui.Text("Intrebarea", m_Panou, "", 19f, Crem, TextAlignmentOptions.MidlineLeft, m_Tema.font);
-            m_Intrebare.richText = true;
-            Ui.Pune(m_Intrebare.rectTransform, Vector2.up, Vector2.up, new Vector2(720f, 26f), new Vector2(30f, -136f));
-            m_Carduri = Ui.Nou("Treburile", m_Panou);
-            Ui.Pune(m_Carduri, Vector2.up, Vector2.up, new Vector2(5f * 140f, 116f), new Vector2(30f, -166f));
+            // one row for each of the group (asked by the author): his face and what he does on the left, his five
+            // choices beside; more than three rows scroll, with a slider
+            int vizibile = Mathf.Min(RanduriVizibile, m_Membri.Count);
+            m_Zona = Ui.Nou("Randurile", m_Panou);
+            Ui.Pune(m_Zona, Vector2.up, Vector2.up, new Vector2(LatimeRand, RandH * vizibile), new Vector2(24f, -62f));
+            m_Zona.gameObject.AddComponent<RectMask2D>();
+            var fundalZona = m_Zona.gameObject.AddComponent<Image>();   // takes the wheel and the drag over the rows
+            fundalZona.color = Color.clear;
+            var continut = Ui.Nou("Continut", m_Zona);
+            continut.anchorMin = new Vector2(0f, 1f);
+            continut.anchorMax = new Vector2(1f, 1f);
+            continut.pivot = new Vector2(0.5f, 1f);
+            continut.sizeDelta = new Vector2(0f, RandH * m_Membri.Count);
+            continut.anchoredPosition = Vector2.zero;
+            for (int i = 0; i < m_Membri.Count; i++) Rand_(continut, m_Membri[i], i);
+            if (m_Membri.Count > RanduriVizibile) Glisor(continut);
 
             // the fire, the supper, the watch, how the group is (above the button)
-            const float x = 770f;
-            m_Foc = Rand("Foc", m_Tema.iconFoc, x, -70f, 620f);
-            m_Cina = Rand("Cina", m_Tema.iconRatii, x, -114f, 620f);
-            m_Straja = Rand("Straja", Iconita("Straja"), x, -158f, 620f);
-            m_Starea = Rand("Starea", m_Tema.iconPansament, x, -202f, 620f);
+            const float x = 880f;
+            m_Foc = Rand("Foc", m_Tema.iconFoc, x, -70f, 520f);
+            m_Cina = Rand("Cina", m_Tema.iconRatii, x, -114f, 520f);
+            m_Straja = Rand("Straja", Iconita("Straja"), x, -158f, 520f);
+            m_Starea = Rand("Starea", m_Tema.iconPansament, x, -202f, 520f);
             m_Rezumat = Ui.Text("Rezumat", m_Panou, "", 18f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
             m_Rezumat.richText = true;
             m_Rezumat.gameObject.SetActive(false);
             m_Maine = Ui.Text("Maine", m_Panou, "", 18f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
             m_Maine.richText = true;
             m_Maine.gameObject.SetActive(false);
-            m_Dormiti = Buton("Dormiți", m_Tema.iconCort, () => { if (!m_Dormit) Dormiti(); else Gata = true; }, out m_DormitiText);
+            m_Dormiti = Buton("Dormiți", m_Tema.iconCort, () => { if (!m_Dormit) Dormiti(); else if (m_Lupi != null) LuptaCuLupii(); else Gata = true; }, out m_DormitiText);
             Ui.Pune(m_Dormiti, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(310f, 54f), new Vector2(-46f, 26f));   // its pointed end inside the frame
-            Alege(0);
             Actualizeaza();
             StartCoroutine(Intra());
         }
@@ -244,68 +235,112 @@ namespace FangsHonor.Sat
         // a camp icon by its name (ink on parchment, like the fight's; Assets/Art/Interfata/Tabara), or the tent
         Sprite Iconita(string nume) => nume != null && Calatoria.IconiteTabara.TryGetValue(nume, out var s) && s != null ? s : m_Tema.iconCort;
 
-        // his turn to choose: his five choices as cards; a click puts it and goes on to the next one
-        void Alege(int i)
+        const float InaltimePanou = 330f, RandH = 82f, LatimeRand = 820f;
+        const int RanduriVizibile = 3;
+
+        // one of the group's row: his face, his name and what he does, then his five choices as cards
+        void Rand_(RectTransform continut, Grupul.Membru m, int i)
         {
-            if (m_Membri.Count == 0) return;
-            m_Ales = Mathf.Clamp(i, 0, m_Membri.Count - 1);
-            var m = m_Membri[m_Ales];
-            for (int k = m_Carduri.childCount - 1; k >= 0; k--) Destroy(m_Carduri.GetChild(k).gameObject);
-            m_Ui.Fisa(null, null);
-            m_Intrebare.text = $"<color=#{ColorUtility.ToHtmlStringRGB(Auriu)}>{TreburiTabara.Scurt(m.fisa.nume)}</color> · ce face în seara asta?";
+            var r = Ui.Nou(m.fisa.nume, continut);
+            Ui.Pune(r, Vector2.up, Vector2.up, new Vector2(LatimeRand, RandH), new Vector2(0f, -i * RandH));
+            if (i % 2 == 1)
+            {
+                var dunga = Ui.Imagine("Dunga", r, null, new Color(1f, 0.9f, 0.7f, 0.035f));
+                dunga.raycastTarget = false;
+                Ui.Umple(dunga.rectTransform);
+            }
+            var med = Medalion.Creeaza(r, m_Tema, m_Forme, 62f, false, true);
+            Ui.Pune((RectTransform)med.transform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(62f, 62f), new Vector2(38f, 0f));
+            med.ArataMembru(m);
+            m_Medalioane[m] = med;
+            var n = Ui.Umbra(Ui.Text("Nume", r, TreburiTabara.Scurt(m.fisa.nume), 19f, Auriu, TextAlignmentOptions.BottomLeft, m_Tema.FontTitlu));
+            n.textWrappingMode = TextWrappingModes.NoWrap;
+            n.raycastTarget = false;
+            Ui.Pune(n.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0f), new Vector2(160f, 28f), new Vector2(78f, 2f));
+            var ce = Ui.Text("Ce face", r, "", 15f, Stins, TextAlignmentOptions.TopLeft, m_Tema.font);
+            ce.raycastTarget = false;
+            ce.enableAutoSizing = true;
+            ce.fontSizeMin = 11f;
+            ce.fontSizeMax = 15f;
+            Ui.Pune(ce.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 1f), new Vector2(160f, 30f), new Vector2(78f, -2f));
+            m_CeFace[m] = ce;
+
             var loc = TreburiTabara.Locul(m_Teren);
+            var lista = new List<(Treaba, Image)>();
             var optiuni = TreburiTabara.Pentru(m);
             for (int k = 0; k < optiuni.Count; k++)
             {
                 var t = optiuni[k];
                 var info = TreburiTabara.Toate[t];
-                var c = Ui.Imagine(info.nume, m_Carduri, m_Tema.sectiune);
+                var c = Ui.Imagine(info.nume, r, m_Tema.sectiune);
                 c.type = Image.Type.Sliced;
                 c.pixelsPerUnitMultiplier = 3f;
-                Ui.Pune(c.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(132f, 112f), new Vector2(k * 140f + 66f, -56f));
+                Ui.Pune(c.rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(106f, 74f), new Vector2(298f + k * 112f, 0f));
                 var ic = Ui.Imagine("Iconita", c.rectTransform, Iconita(info.icon));
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
-                Ui.Pune(ic.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(62f, 62f), new Vector2(0f, -8f));
-                var n = Ui.Text("Nume", c.rectTransform, info.nume, 15f, info.abilitate ? Auriu : Crem, TextAlignmentOptions.Center, info.abilitate ? m_Tema.FontTitlu : m_Tema.font);
-                n.raycastTarget = false;
-                n.lineSpacing = -12f;
-                n.enableAutoSizing = true;   // two lines of capitals fit inside the card
-                n.fontSizeMin = 11f;
-                n.fontSizeMax = 15f;
-                Ui.Pune(n.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(124f, 38f), new Vector2(0f, 4f));
+                Ui.Pune(ic.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(42f, 42f), new Vector2(0f, -4f));
+                var nt = Ui.Text("Nume", c.rectTransform, info.nume, 12f, info.abilitate ? Auriu : Crem, TextAlignmentOptions.Center, info.abilitate ? m_Tema.FontTitlu : m_Tema.font);
+                nt.raycastTarget = false;
+                nt.lineSpacing = -14f;
+                nt.enableAutoSizing = true;
+                nt.fontSizeMin = 9f;
+                nt.fontSizeMax = 12f;
+                Ui.Pune(nt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(100f, 26f), new Vector2(0f, 2f));
                 var o = c.gameObject.AddComponent<Outline>();
                 o.effectColor = new Color(1f, 0.82f, 0.4f, 0.95f);
-                o.effectDistance = new Vector2(2.5f, -2.5f);
-                bool e = m_Treburi[m] == t;
-                o.enabled = e;
-                c.color = e ? new Color(1.25f, 1.15f, 0.85f) : new Color(0.62f, 0.62f, 0.68f);
+                o.effectDistance = new Vector2(2f, -2f);
                 string cum = info.cum;
                 if (t == Treaba.Lemne) cum += $"\n<i>Pricepere {Stele(TreburiTabara.PricepereLemne(m))}. Aici: {loc.cum}.</i>";
-                if (info.paza > 0)
-                {
-                    var alt = new Dictionary<Grupul.Membru, Treaba>(m_Treburi) { [m] = t };
-                    cum += $"\n<i>Șansa unui atac, cu el de strajă: {Procent(alt)}.</i>";
-                }
                 if (info.abilitate) cum = $"<color=#{ColorUtility.ToHtmlStringRGB(Auriu)}>Abilitate de tabără.</color> " + cum;
                 var lm = LaMouse.Buton(c.gameObject, 1.05f);
-                lm.intra += () => m_Ui.Fisa(info.nume, cum);
+                lm.intra += () =>
+                {
+                    string x = cum;
+                    if (info.paza > 0)
+                    {
+                        var alt = new Dictionary<Grupul.Membru, Treaba>(m_Treburi) { [m] = t };
+                        x += $"\n<i>Șansa unui atac, cu el de strajă: {Procent(alt)}.</i>";
+                    }
+                    m_Ui.Fisa($"{TreburiTabara.Scurt(m.fisa.nume)}: {info.nume}", x);
+                };
                 lm.iese += () => m_Ui.Fisa(null, null);
                 lm.clic += () =>
                 {
                     if (m_Dormit) return;
                     m_Treburi[m] = t;
                     Actualizeaza();
-                    // on to the next one; the last stays, his choice shown
-                    Alege(m_Ales + 1 < m_Membri.Count ? m_Ales + 1 : m_Ales);
                 };
+                lista.Add((t, c));
             }
-            // the one choosing now in full light, the others a little dimmed
-            for (int k = 0; k < m_Membri.Count; k++) m_Stinse[m_Membri[k]].alpha = k == m_Ales ? 1f : 0.5f;
+            m_CarduriLui[m] = lista;
         }
 
-        const float InaltimePanou = 330f;
-        readonly Dictionary<Grupul.Membru, CanvasGroup> m_Stinse = new Dictionary<Grupul.Membru, CanvasGroup>();
+        // the slider beside the rows, when there are more than three (the wheel scrolls them too)
+        void Glisor(RectTransform continut)
+        {
+            var sr = m_Zona.gameObject.AddComponent<ScrollRect>();
+            sr.content = continut;
+            sr.horizontal = false;
+            sr.vertical = true;
+            sr.movementType = ScrollRect.MovementType.Clamped;
+            sr.scrollSensitivity = 24f;
+            sr.inertia = false;
+            var bara = Ui.Imagine("Glisor", m_Panou, null, new Color(0f, 0f, 0f, 0.45f));
+            m_Bara = bara.rectTransform;
+            Ui.Pune(m_Bara, Vector2.up, Vector2.up, new Vector2(10f, RandH * RanduriVizibile), new Vector2(24f + LatimeRand + 8f, -62f));
+            var zona = Ui.Nou("Zona", m_Bara);
+            Ui.Umple(zona);
+            var maner = Ui.Imagine("Maner", zona, null, new Color(1f, 0.82f, 0.45f, 0.85f));
+            Ui.Umple(maner.rectTransform);
+            var sb = bara.gameObject.AddComponent<Scrollbar>();
+            sb.handleRect = maner.rectTransform;
+            sb.targetGraphic = maner;
+            sb.direction = Scrollbar.Direction.BottomToTop;
+            sr.verticalScrollbar = sb;
+            sr.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
+            sr.verticalNormalizedPosition = 1f;
+        }
 
         string Procent(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) =>
             $"{Mathf.RoundToInt(100f * TreburiTabara.SansaAtac(m_Teren, Foc(treburi), m_Ploua, TreburiTabara.Paza(treburi.Values)))}%";
@@ -332,55 +367,101 @@ namespace FangsHonor.Sat
         void Grupul_(RectTransform scena, bool padure)
         {
             var locuri = padure ? k_Padure : k_LocDeschis;
-            var asezati = new List<(float y, Om om)>();
-            int k = 0;
-            foreach (var m in Grupul.Membri)
+            // who sits where: first those who like a place (behind the fire, facing us), then the rest in order
+            var cine = Grupul.Membri.Where(m => m.fisa != null)
+                .Select(m => (m, om: Calatoria.OameniTabara.FirstOrDefault(o => o.nume == m.fisa.nume)))
+                .Where(x => x.om != null && (x.om.sta != null || x.om.sac != null)).ToList();
+            var libere = Enumerable.Range(0, locuri.Length).ToList();
+            var unde = new Dictionary<Grupul.Membru, int>();
+            foreach (var (m, om) in cine.Where(x => x.om.loc == "spate"))
             {
-                if (m.fisa == null || k >= locuri.Length) continue;
-                var om = Calatoria.OameniTabara.FirstOrDefault(o => o.nume == m.fisa.nume);
-                if (om == null || om.sta == null) continue;
-                var c = locuri[k++];
-                var o = new Om();
-                var sta = m_Ploua && om.staPloaie != null ? om.staPloaie : om.sta;
+                int i = libere.FirstOrDefault(j => locuri[j].spate);
+                if (libere.Contains(i) && locuri[i].spate) { unde[m] = i; libere.Remove(i); }
+            }
+            foreach (var (m, om) in cine.Where(x => !unde.ContainsKey(x.m)))
+            {
+                if (libere.Count == 0) break;
+                int i = libere.Any(j => !locuri[j].spate) ? libere.First(j => !locuri[j].spate) : libere[0];
+                unde[m] = i;
+                libere.Remove(i);
+            }
+
+            var asezati = new List<(float y, Om om)>();
+            foreach (var (m, om) in cine)
+            {
+                if (!unde.TryGetValue(m, out int k)) continue;
+                var c = locuri[k];
+                bool sac = om.sac != null;
+                var o = new Om { sac = sac };
+                var sta = sac ? om.sac : m_Ploua && om.staPloaie != null ? om.staPloaie : om.sta;
                 float w = c.inaltime * sta.rect.width / sta.rect.height;
                 o.umbra = Ui.Imagine("Umbra", scena, m_Forme.pata, new Color(0f, 0f, 0f, 0.5f));
                 o.umbra.raycastTarget = false;
-                Pune(o.umbra.rectTransform, c.sta.x, c.sta.y - 4f, w * 0.95f, c.inaltime * 0.2f);
+                Pune(o.umbra.rectTransform, c.sta.x, c.sta.y - (sac ? c.inaltime * 0.12f : 4f), w * 0.95f, c.inaltime * (sac ? 0.3f : 0.2f));
+                if (sac) o.umbra.color = new Color(0f, 0f, 0f, 0.7f);   // the bag lies on the ground: a darker shadow under it
                 o.sta = Ui.Imagine(m.fisa.nume + " stă", scena, sta);
                 o.sta.raycastTarget = false;
                 PuneJos(o.sta.rectTransform, c.sta.x, c.sta.y, w, c.inaltime);
                 if (c.spreStanga) o.sta.rectTransform.localScale = new Vector3(-1f, 1f, 1f);
-                // asleep on the bedroll (in the rain under an oilcloth); the fifth and the sixth sleep in the tent
-                var adoarme = m_Ploua ? (om.doarmePloaie != null ? om.doarmePloaie : om.doarme) : (om.adoarme != null ? om.adoarme : om.doarme);
-                var doarme = m_Ploua && om.doarmePloaie != null ? om.doarmePloaie : om.doarme;
-                if (c.lungime > 0f && doarme != null)
+                if (sac && om.sacDoarme != null)
                 {
-                    Image Culcat(string nume, Sprite s)
+                    // asleep in his sleeping bag, where he sat: the same frame, so he seems to get into it
+                    o.somn = Ui.Imagine(m.fisa.nume + " doarme", scena, om.sacDoarme);
+                    o.somn.raycastTarget = false;
+                    PuneJos(o.somn.rectTransform, c.sta.x, c.sta.y, w, c.inaltime);
+                    o.somn.rectTransform.localScale = o.sta.rectTransform.localScale;
+                    o.somn.color = Color.clear;
+                }
+                else if (!sac)
+                {
+                    // the older pictures: asleep on their own mat, where they sat (in the rain under an oilcloth)
+                    var adoarme = m_Ploua ? (om.doarmePloaie != null ? om.doarmePloaie : om.doarme) : (om.adoarme != null ? om.adoarme : om.doarme);
+                    var doarme = m_Ploua && om.doarmePloaie != null ? om.doarmePloaie : om.doarme;
+                    if (c.lungime > 0f && doarme != null)
                     {
-                        var im = Ui.Imagine(nume, scena, s);
-                        im.raycastTarget = false;
-                        // the picture's mat on the painted bedroll: its bottom edge on the bedroll's (Ember lies above Kaia's)
-                        float lw = c.lungime * 1.12f, lh = lw * s.rect.height / s.rect.width;
-                        PuneJos(im.rectTransform, c.pat.x, c.pat.y + c.lungime * 0.14f, lw, lh);
-                        im.rectTransform.localScale = new Vector3(c.capulDreapta ? -1f : 1f, 1f, 1f);
-                        im.rectTransform.localEulerAngles = new Vector3(0f, 0f, c.unghi);
-                        im.color = Color.clear;
-                        return im;
+                        Image Culcat(string nume, Sprite s)
+                        {
+                            var im = Ui.Imagine(nume, scena, s);
+                            im.raycastTarget = false;
+                            // the picture's mat on the ground: its bottom edge there (Ember lies above Kaia's)
+                            float lw = c.lungime * 1.12f, lh = lw * s.rect.height / s.rect.width;
+                            PuneJos(im.rectTransform, c.pat.x, c.pat.y + c.lungime * 0.14f, lw, lh);
+                            im.rectTransform.localScale = new Vector3(c.capulDreapta ? -1f : 1f, 1f, 1f);
+                            im.rectTransform.localEulerAngles = new Vector3(0f, 0f, c.unghi);
+                            im.color = Color.clear;
+                            return im;
+                        }
+                        o.somn = Culcat(m.fisa.nume + " adoarme", adoarme);
+                        o.somnApoi = Culcat(m.fisa.nume + " doarme", doarme);
                     }
-                    o.somn = Culcat(m.fisa.nume + " adoarme", adoarme);
-                    o.somnApoi = Culcat(m.fisa.nume + " doarme", doarme);
                 }
                 asezati.Add((c.sta.y, o));
                 m_Oameni.Add(o);
             }
-            // those further back drawn first
-            foreach (var (_, o) in asezati.OrderBy(a => a.y))
+            // those further back drawn first; the flames over those behind the fire, under those before it
+            bool flacari = false;
+            foreach (var (y, o) in asezati.OrderBy(a => a.y))
             {
+                if (!flacari && y > 600f) { Flacari(scena, padure); flacari = true; }
                 if (o.somn != null) o.somn.transform.SetAsLastSibling();
                 if (o.somnApoi != null) o.somnApoi.transform.SetAsLastSibling();
                 o.umbra.transform.SetAsLastSibling();
                 o.sta.transform.SetAsLastSibling();
+                if (o.somn != null && o.somnApoi == null) o.somn.transform.SetAsLastSibling();   // the sleeping bag over the one who sat on it
             }
+            if (!flacari) Flacari(scena, padure);
+        }
+
+        Image m_Flacari;
+
+        // the open field's flames alone, over those sitting behind the fire
+        void Flacari(RectTransform scena, bool padure)
+        {
+            if (padure || Calatoria.TaberaCampFlacara == null || (m_Ploua && Calatoria.TaberaCampPloaie != null)) return;
+            var r = Calatoria.TaberaCampFlacaraLoc;
+            m_Flacari = Ui.Imagine("Flacarile", scena, Calatoria.TaberaCampFlacara);
+            m_Flacari.raycastTarget = false;
+            Pune(m_Flacari.rectTransform, r.x + r.width / 2f, r.y + r.height / 2f, r.width, r.height);
         }
 
         // the dark away from the fire: clear in the middle, darkest at the edge
@@ -543,9 +624,14 @@ namespace FangsHonor.Sat
             string R(string s) => $"<color=#{ColorUtility.ToHtmlStringRGB(Rosu)}>{s}</color>";
             foreach (var m in m_Membri)
             {
-                var ins = m_Insigne[m];
-                ins.sprite = Iconita(TreburiTabara.Toate[m_Treburi[m]].icon);
-                ins.enabled = ins.sprite != null;
+                // his choice lit, with a gold edge; the others dimmed
+                foreach (var (t, card) in m_CarduriLui[m])
+                {
+                    bool e = m_Treburi[m] == t;
+                    card.GetComponent<Outline>().enabled = e;
+                    card.color = e ? new Color(1.25f, 1.15f, 0.85f) : new Color(0.62f, 0.62f, 0.68f);
+                }
+                m_CeFace[m].text = TreburiTabara.Toate[m_Treburi[m]].nume.ToLowerInvariant();
             }
             bool foc = FocAcum;
             m_Foc.text = foc
@@ -582,6 +668,7 @@ namespace FangsHonor.Sat
             c.a = Mathf.MoveTowards(c.a, 1f - tinta, Time.deltaTime / 0.8f);
             m_Stins.color = c;
             float foc = 1f - c.a, baza = m_Ploua ? 0.6f : 1f;
+            if (m_Flacari != null) m_Flacari.color = new Color(1f, 1f, 1f, foc);
             // the fire's light on the ground round it: breathing slowly, only a little (asked by the author)
             float z1 = Mathf.PerlinNoise(Time.time * 0.6f, 0.3f), z2 = Mathf.PerlinNoise(Time.time * 1.3f, 2.1f);
             m_Lumina.color = new Color(1f, 0.6f, 0.26f, foc * baza * (0.13f + 0.03f * z1));
@@ -597,8 +684,13 @@ namespace FangsHonor.Sat
             foreach (var o in m_Oameni)
             {
                 o.sta.color = new Color(nuanta.r, nuanta.g, nuanta.b, 1f - Mathf.Clamp01(m_Somn));
-                o.umbra.color = new Color(0f, 0f, 0f, 0.5f * (1f - Mathf.Clamp01(m_Somn)));
+                o.umbra.color = new Color(0f, 0f, 0f, o.sac ? 0.7f : 0.5f * (1f - Mathf.Clamp01(m_Somn)));
                 if (o.somn == null) continue;
+                if (o.somnApoi == null)
+                {
+                    o.somn.color = new Color(nuanta.r, nuanta.g, nuanta.b, Mathf.Clamp01(m_Somn));
+                    continue;
+                }
                 o.somn.color = new Color(nuanta.r, nuanta.g, nuanta.b, m_Somn >= 2f ? 0f : Mathf.Clamp01(m_Somn));
                 o.somnApoi.color = new Color(nuanta.r, nuanta.g, nuanta.b, Mathf.Clamp01(m_Somn - 1f));
             }
@@ -662,8 +754,9 @@ namespace FangsHonor.Sat
             JurnalulDrumului.Scrie(string.Join("; ", jurnal) + ".");
 
             // the panel shows how the night went, and on the right what it leaves for tomorrow
-            foreach (var go in new Component[] { m_Fete, m_Carduri, m_Intrebare, m_Foc, m_Cina, m_Straja, m_Starea })
+            foreach (var go in new Component[] { m_Zona, m_Foc, m_Cina, m_Straja, m_Starea })
                 go.gameObject.SetActive(false);
+            if (m_Bara != null) m_Bara.gameObject.SetActive(false);
             foreach (var nume in new[] { "Foc", "Cina", "Straja", "Starea" })
             {
                 var ic = m_Panou.Find(nume);
@@ -680,6 +773,22 @@ namespace FangsHonor.Sat
             Ui.Pune(m_Maine.rectTransform, Vector2.up, Vector2.up, new Vector2(460f, hm), new Vector2(960f, -62f));
             m_Panou.sizeDelta = new Vector2(m_Panou.sizeDelta.x, Mathf.Max(InaltimePanou, 62f + Mathf.Max(h, hm + 70f) + 40f));
             m_DormitiText.text = "La drum, în zori";
+            if (n.atac)
+            {
+                // the wolves: a fight, in the fight's scene of this land; back here at dawn
+                m_Lupi = n;
+                m_DormitiText.text = "Luptați cu lupii!";
+            }
+        }
+
+        TreburiTabara.Noapte m_Lupi;
+
+        void LuptaCuLupii()
+        {
+            if (m_Lupi == null) return;
+            var n = m_Lupi;
+            m_Lupi = null;
+            if (!Calatoria.LuptaDeNoapte(n.lupi, n.surprinsi, gameObject.scene.name)) Gata = true;   // no fight scene: the night just passes
         }
 
         IEnumerator Intra()

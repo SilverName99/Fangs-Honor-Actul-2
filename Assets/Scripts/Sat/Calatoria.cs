@@ -36,6 +36,11 @@ namespace FangsHonor.Sat
 
         /// <summary>The camp when it rains (asked by the author: ready for the rain, the fire weaker), and the rain's sound.</summary>
         public static Sprite TaberaPadurePloaie, TaberaCampPloaie;
+
+        /// <summary>The open field's flames alone, drawn over those sitting behind the fire (and where they are, in the
+        /// 1920×1080 picture).</summary>
+        public static Sprite TaberaCampFlacara;
+        public static Rect TaberaCampFlacaraLoc = new Rect(805f, 405f, 300f, 250f);
         public static AudioClip TaberaPloaie;
 
         /// <summary>Each of the group at the camp (asked by the author): sitting at the fire, in the rain, about to
@@ -255,6 +260,12 @@ namespace FangsHonor.Sat
         {
             public string nume;   // as in the group (Vale, Fratele Elian, Kaia și Ember, ...)
             public Sprite sta, staPloaie, adoarme, doarme, doarmePloaie;
+            /// <summary>On his sleeping bag (asked by the author): sitting on it looking at the fire, then asleep in
+            /// it, the two pictures framed alike, so that he seems to get into it. When there, they take the place of
+            /// the pictures above.</summary>
+            public Sprite sac, sacDoarme;
+            /// <summary>Where he likes to sit: "spate" = behind the fire, facing us; empty = anywhere.</summary>
+            public string loc;
         }
 
         [Serializable]
@@ -407,6 +418,22 @@ namespace FangsHonor.Sat
         /// A fight on the road: the group (as it is, with its wounds) against the enemies named ("Lup cenușiu*3"), in the
         /// fight's scene of the land it walks through; afterwards back to <paramref name="revenire"/>, the walk going on.
         /// </summary>
+        /// <summary>The fight is the night's: wolves on the camp (asked by the author). Afterwards it is dawn.</summary>
+        static bool s_Noaptea;
+
+        /// <summary>Wolves on the camp at night: <paramref name="surprinsi"/> when nobody kept watch (they take more
+        /// damage the first rounds; PROVISIONAL). Back to <paramref name="revenire"/> at dawn.</summary>
+        public static bool LuptaDeNoapte(int lupi, bool surprinsi, string revenire)
+        {
+            s_Noaptea = true;
+            s_Surprinsi = surprinsi;
+            if (Lupta($"Lup cenușiu*{Mathf.Max(1, lupi)}", revenire)) return true;
+            s_Noaptea = s_Surprinsi = false;
+            return false;
+        }
+
+        static bool s_Surprinsi;
+
         public static bool Lupta(string cine, string revenire)
         {
             var lista = ListaLuptatori.Incarca();
@@ -432,10 +459,13 @@ namespace FangsHonor.Sat
             };
             // what last night's camp left on them: ready, courage, sharpened blades, tiredness, wounds carried
             bool fiare = inamici.Any(i => i.nume.StartsWith("Lup") || i.nume.StartsWith("Mistreț"));
+            bool noaptea = s_Noaptea, surprinsi = s_Surprinsi;
             AsezareLupta.Pregatit = (f, l) =>
             {
                 var m = Grupul.Membri.FirstOrDefault(x => x.fisa == f);
-                if (m != null) TreburiTabara.LaLupta(m, l, fiare);
+                if (m == null) return;
+                if (noaptea) TreburiTabara.LaLuptaDeNoapte(m, l, surprinsi);   // tonight's watch, not last night's
+                else TreburiTabara.LaLupta(m, l, fiare);
             };
             LuptaPeRunde.LaSfarsit = DupaLupta;
             s_Revenire = revenire;
@@ -461,11 +491,30 @@ namespace FangsHonor.Sat
                 if (l.Are(Efect.Otrava)) m.noptiOtrava = Mathf.Max(m.noptiOtrava, TreburiTabara.NoptiRanaUrata);
                 m.ArataRanile();
             }
-            Rezultat = victorie ? "Ați învins. Drumul e liber." : "Ați scăpat cu greu, răniți, și ați pierdut trei ore.";
-            JurnalulDrumului.Scrie(victorie ? "Lupta: ați învins." : "Lupta: ați fost învinși și ați scăpat cu greu.");
+            bool noaptea = s_Noaptea;
+            s_Noaptea = s_Surprinsi = false;
+            if (noaptea)
+            {
+                // the wolves of the night: whatever happens, the night is over after
+                int furate = victorie ? 0 : Mathf.Min(TreburiTabara.AtacRatii, Grupul.Ratii);
+                Grupul.Ratii -= furate;
+                Rezultat = victorie ? "Ați alungat lupii. Restul nopții trece liniștit, iar acum se luminează de ziuă."
+                                    : $"Lupii v-au risipit tabăra; ați scăpat cu greu{(furate > 0 ? $" și v-au furat {furate} rații" : "")}. Se luminează de ziuă.";
+                JurnalulDrumului.Scrie(victorie ? "Noaptea, lupii au atacat tabăra; i-ați alungat." : "Noaptea, lupii au atacat tabăra și v-au risipit.");
+            }
+            else
+            {
+                Rezultat = victorie ? "Ați învins. Drumul e liber." : "Ați scăpat cu greu, răniți, și ați pierdut trei ore.";
+                JurnalulDrumului.Scrie(victorie ? "Lupta: ați învins." : "Lupta: ați fost învinși și ați scăpat cu greu.");
+            }
             if (s_Revenire == ScenaHartii) SatNavigare.Cerut = "sector";
             Incarca(s_Revenire);
-            if (!victorie && MomentulZilei.OraCeruta.HasValue)
+            if (noaptea && MomentulZilei.OraCeruta.HasValue)
+            {
+                MomentulZilei.OraCeruta = Zori(MomentulZilei.OraCeruta.Value - 3f);   // dawn (after midnight too)
+                Reprogrameaza(MomentulZilei.OraCeruta.Value);
+            }
+            else if (!victorie && MomentulZilei.OraCeruta.HasValue)
             {
                 MomentulZilei.OraCeruta += 3f;
                 Reprogrameaza(MomentulZilei.OraCeruta.Value);

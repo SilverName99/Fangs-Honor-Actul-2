@@ -79,7 +79,7 @@ namespace FangsHonor.Sat
         public Sprite taberaPadure;
         public Sprite taberaPadureStinsa, taberaCamp, taberaCampStinsa;
         public AudioClip taberaSunet;
-        public Sprite taberaPadurePloaie, taberaCampPloaie;
+        public Sprite taberaPadurePloaie, taberaCampPloaie, taberaCampFlacara;
         public AudioClip taberaPloaie;
         public List<Calatoria.OmLaTabara> taberaOameni = new List<Calatoria.OmLaTabara>();
         public List<Sprite> taberaIconite = new List<Sprite>();
@@ -417,6 +417,7 @@ namespace FangsHonor.Sat
             Calatoria.TaberaSunet = taberaSunet;
             Calatoria.TaberaPadurePloaie = taberaPadurePloaie;
             Calatoria.TaberaCampPloaie = taberaCampPloaie;
+            Calatoria.TaberaCampFlacara = taberaCampFlacara;
             Calatoria.TaberaPloaie = taberaPloaie;
             Calatoria.OameniTabara.Clear();
             Calatoria.OameniTabara.AddRange(taberaOameni);

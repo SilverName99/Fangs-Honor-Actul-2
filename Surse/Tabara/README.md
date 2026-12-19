@@ -151,3 +151,30 @@ Decis de autor (`jocul_nou.md`, „Ce face fiecare în tabără”): în fiecare
 - **Stilul**: cerneală pe pergament, ca cele de luptă, cu trei dintre ele ca referință.
 - **Generarea**: Nano Banana 3, 1K, 7,5 credite din cele 15.
 - **Unde sunt**: sursele în `Surse/Tabara/iconite/`; în joc, `python Tools/img/iconite_tabara.py` le pune în `Assets/Art/Interfata/Tabara/`.
+
+## Tabăra doar cu focul și sacii de dormit (19 decembrie 2026, probă)
+
+Cerut de autor: fundalurile taberei doar cu focul în mijloc, iar personajele pe sacul lor de dormit. Unii stau cu fața spre foc, alții cu spatele. După „Dormiți” dorm în sac, în același loc. Ca probă s-au făcut doar tabăra pe câmpie și Finn; restul vine după ce le vede autorul.
+
+**Tabăra pe câmpie** (`v2/camp_foc.png`): editarea celei vechi (Nano Banana 3, 2K), fără cort, culcușuri și bagaje.
+
+`python Tools/img/tabara_foc.py Surse/Tabara/v2/camp_foc.png` face din ea:
+- `Camp.png`;
+- `CampStinsa.png`, cu focul stins (mai rece și mai întunecată, fără o generare nouă);
+- `CampFlacara.png`, flăcările și pietrele luminate, desenate peste cei care stau în spatele focului.
+
+Cele vechi sunt în `generate/Camp_cu_culcusuri.png` și `CampStinsa_cu_culcusuri.png`.
+
+**Finn pe sac**:
+- `oameni/finn_sac.png` stă pe sac cu fața spre noi și se uită în jos, la foc;
+- `oameni/finn_sac_doarme.png` e o editare a ei, cu el dormind în același sac.
+- `tabara_oameni.py` le taie la fel, deci se suprapun exact.
+- În `sector.txt`, `sector_tabara_om=Finn|...|spate` îl pune în spatele focului.
+
+**Locurile pe câmpie** (`k_LocDeschis`): șase în jurul focului. Unul e în spatele focului, cu flăcările peste el; ceilalți sunt la stânga, la dreapta și în spate.
+- Cine are imagini cu sac doarme în locul unde stă.
+- Cei cu imaginile vechi dorm pe salteaua lor, tot acolo.
+
+**Ce a rămas vechi**: pădurea și tabăra pe ploaie, care au încă culcușuri pictate.
+
+**Credite**: 2,25 (fundalul, Finn stând, Finn dormind).

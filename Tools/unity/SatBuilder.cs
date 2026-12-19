@@ -786,6 +786,7 @@ public static class SatBuilder
                 hs.taberaPloaie = f.Length > 5 ? Sunet(f[5]) : null;
                 hs.taberaPadurePloaie = f.Length > 6 && f[6].Length > 0 ? Img(f[6]) : null;
                 hs.taberaCampPloaie = f.Length > 7 && f[7].Length > 0 ? Img(f[7]) : null;
+                hs.taberaCampFlacara = f.Length > 8 && f[8].Length > 0 ? Img(f[8]) : null;   // the flames over those behind the fire
                 // each of the group at the camp: <prefix>_sta.png, _sta_ploaie, _adoarme, _doarme, _doarme_ploaie
                 hs.taberaOameni.Clear();
                 foreach (var line in All(spec, "sector_tabara_om"))
@@ -796,7 +797,7 @@ public static class SatBuilder
                         string png = o[1] + "_" + stare + ".png";
                         return File.Exists(png) ? Img(png) : null;
                     }
-                    hs.taberaOameni.Add(new Calatoria.OmLaTabara { nume = o[0], sta = Om("sta"), staPloaie = Om("sta_ploaie"), adoarme = Om("adoarme"), doarme = Om("doarme"), doarmePloaie = Om("doarme_ploaie") });
+                    hs.taberaOameni.Add(new Calatoria.OmLaTabara { nume = o[0], sta = Om("sta"), staPloaie = Om("sta_ploaie"), adoarme = Om("adoarme"), doarme = Om("doarme"), doarmePloaie = Om("doarme_ploaie"), sac = Om("sac"), sacDoarme = Om("sac_doarme"), loc = o.Length > 2 ? o[2] : null });
                 }
                 // the camp's icons: every picture in the folder, by its name (Lemne, Straja, VorbaBuna, ...)
                 hs.taberaIconite.Clear();
