@@ -38,13 +38,13 @@ Propus de Claude:
 - **După fiecare act, îl scriem ca o carte**, ca la sfârșit să avem o carte întreagă, cu actele una după alta.
 - **Drumul ține cam 30 de zile.** Convoiul orcilor, mare și greoi, ajunge în **60 de zile** și abia atunci începe asediul, deci grupul ajunge înaintea lui.
 - **Începutul:** la 3 zile după finalul Actului 1, Vale face 26 de ani și are visul. **Actul 2 începe cu acest vis**: un filmuleț în care dragonul îi spune să meargă la Altaris și să-i avertizeze de armata orcilor care e pe drum (de hotărât cât de lung și cum se face).
-- **Apoi:** Vale merge întâi la **Elian** și îi spune visul; Elian: nu e timp de pierdut, în **două zile** plecăm. În cele două zile, Vale trece pe la fiecare personaj important și vorbește cu el. Între timp **Finn se alătură** grupului.
-- **Kaia** îi spune că îi așteaptă într-un **sătuc la 10 zile de mers de Baum**, unde cresc cai și animale de călărie pe care merg doi. Ea ajunge mai repede, călare pe Ember, și vorbește deja cu **boierul satului** despre drumul lor spre Altaris. **În locul** ideii de mai jos, în care Bram le dădea un cal și Kaia animalul.
-- Primele 10 zile, grupul merge pe jos, cu peripețiile drumului, până la sătuc.
+- **Apoi** (decis de autor, 19 decembrie 2026): Vale se trezește după vis și după ce a vorbit cu Osaryon, apoi trece prin sat și vorbește cu personajele. **Elian** îi spune de **trezire** și de ce trebuie să ajungă la **Cercul Luminii**, în capitală. Elian **nu mai spune o zi de plecare**: grupul pleacă atunci când hotărăște jucătorul (vezi „Tutorialul”, mai jos). Între timp **Finn se alătură** grupului.
+- **Kaia** (decis de autor, 19 decembrie 2026): a cercetat împrejurimile cu Ember, îi dă lui Vale **harta Sectorului 7** și îi spune de garnizoana de la pod și de sătucul cu cai, apoi **pleacă la Străjeri**. **Nu mai așteaptă la sătuc** și nu mai poate fi găsită în Actul 2; se vor reîntâlni cu siguranță, mai târziu. **În locul** ideilor de dinainte (Kaia care îi aștepta la sătuc și vorbea cu boierul; Bram care le dădea un cal).
+- Până la sătuc, grupul merge pe jos, pe unul dintre cele două drumuri din tutorial: prin garnizoana de la pod (~3 zile și jumătate) sau pe ocoliș (~10 zile).
 - **Finn** are în Actul 2 **haine noi, din piele de mistreț**, cusute de Miriam după eliberarea satului.
 - **Socoteala zilelor** (decis de autor): drumul Baum–Altaris ține 30 de zile **călare**. Convoiul orcilor face cam 75 de zile; de la misiunea „Convoiul” au trecut vreo 10, iar până la plecare mai trec vreo 5, deci convoiul mai are cam 60 de zile (poate le-o spune Kaia înainte să plece înainte). Grupul: 10 zile pe jos până la sătuc, apoi cam 25–26 călare. Ajunge cu vreo trei săptămâni înaintea orcilor.
 - **Visul** (decis de autor): un filmuleț de vreo 2 minute, generat pe bucăți (o bucată nouă la fiecare mutare a camerei). Întâi se hotărăște **cum arată Osaryon**, ca să fie la fel peste tot. **Ales de autor** (15 decembrie 2026, din mai multe foi de variante): uriaș, cât un deal; silueta netedă, fără țepi; gâtul lung și elegant, cu solzi mari ca niște pene pe gât și piept; două coarne netede, date pe spate, ca de os vechi, palid; botul rotunjit, calm; solzi bronz-închis cu luciri aurii, ca ochiul și spatele din Actul 1; aripi mari, întregi, fără găuri; fără fum în jurul lui (ceața e doar la poartă). Nu e un dragon mort-viu sau schelet: e moartea firească, bătrână și solemnă. **Propus de Claude**: ochiul lui trebuie să fie ochiul de dragon din Actul 1 (al doilea vis și finalul), iar poarta morții e cea din al cincilea vis (arcul de piatră neagră cu craniul, ceața argintie).
-- **Pleacă cu Vale doar Elian și Finn** (decis de autor). Roderick și Bram rămân în sat. Kaia, după sătuc, cel mai probabil se întoarce la Străjeri, să-i ajute (de hotărât). **Idee a autorului**: din sătuc li se alătură cineva, poate **o fată arcașă** (de hotărât). Sora sau fiica unui mesager care n-a mai venit de pe drumul mare, deci are și ea un motiv să ajungă la Altaris (propus de Claude, acceptat de autor).
+- **Cine pleacă cu Vale** (decis de autor, 19 decembrie 2026): **jucătorul hotărăște pe cine ia**. Elian și Finn merg sigur. **Propus de Claude**: Roderick și Bram pot merge doar până la sătuc (sau până la pod), apoi se întorc să apere Baumul; Kaia nu se poate lua, a plecat la Străjeri. **Idee a autorului**: din sătuc li se alătură cineva, poate **o fată arcașă** (de hotărât). Sora sau fiica unui mesager care n-a mai venit de pe drumul mare, deci are și ea un motiv să ajungă la Altaris (propus de Claude, acceptat de autor).
 - **Sătucul** (propus de Claude, acceptat de autor): e **o stație de cai a regelui**, de unde pleacă de generații mesagerii spre Altaris. Boierul a trimis deja vești despre orci, dar niciun mesager nu s-a mai întors: iscoadele orcilor pândesc drumul mare. De aceea Altaris nu știe nimic. **De ce n-au cucerit orcii sătucul** (decis de autor, după propunerea lui Claude): orcii sunt în Aldenor de ani buni (în Actul 1, războiul ține de 10 ani), iar sătucul le plătește **bir în animale**, ca Baum în monede, deci îl lasă în pace fiindcă le e de folos. Caii sunt prea firavi pentru orci, dar animalele pe care merg doi îi duc; sătucul mai are doar câteva, iar cel dat lui Vale **era promis orcilor**: e un sacrificiu. Boierul trimite pe ascuns mesageri spre Altaris, dar nu mai aude nimic de la ei; de aici povestea arcașei și misiunea grupului.
 - **Animalul pe care merg doi** (pe lângă un cal; decis de autor): seamănă puțin cu un zimbru, dar e un animal care nu există în lumea reală. Se generează întâi el, apoi Osaryon. **Cum arată** (ales de autor, 15 decembrie 2026): trup greu și musculos de zimbru, cu cocoașă, o coamă crem, ca de leu, pe ceafă și pe umeri (mai scurtă decât în prima variantă, ca să încapă șaua), blană ruginie, fără coarne, fața blândă, ochi aurii, coadă cu smoc, copite despicate. **Numele speciei: zimbrac** (ales de autor, dintre propunerile lui Claude). **Șaua**: o singură șa lungă, pentru doi, cu două locuri și un mic despărțitor între ele, scări pentru fiecare, căpăstru care înconjoară botul și un singur frâu pe fiecare parte, până la locul din față; desagi și o pătură făcută sul în spate. E și în Codexul Aldariei (cap. 7, „Animalele oamenilor”). Cel primit de Vale poate avea și un nume al lui (de hotărât).
 
@@ -282,7 +282,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
 
 Decis de autor:
 - Un clic pe un loc de interes arată **cât durează drumul** (X zile, Y ore) și alte indicații, de exemplu **câte rații** îi trebuie grupului, după câți membri are, ca să ajungă fără probleme. Rațiile sunt ceva ca proviziile din DD.
-- **Rațiile se fac din mâncare și băutură** (X mâncare + X băuturi). Cum anume, de hotărât.
+- **Rațiile se fac din mâncare și băutură** (X mâncare + X băuturi). **Se fac din inventar** (decis de autor, 19 decembrie 2026): selectezi obiectele și faci rația. Rețeta exactă e de hotărât; **propus de Claude**, provizoriu: 1 mâncare (pâine, carne friptă, tocană) + 1 băutură (apă, lapte, bere) = 1 rație.
 - **O rație pe personaj pe zi** (decis de autor: cel mai ușor de înțeles).
 - Pornit la drum, pe hartă apare **drumul punctat**, cu **o iconiță la fiecare oprire de noapte**, iar indicatorul începe să meargă pe el.
 - Cât merge, sus, în interfață, stă **un ceas frumos cu ziua, luna și anul**, plus **o ilustrație cu ziua și noaptea** care trec lin una în alta. Calendarul (lunile, anul) e de hotărât.
@@ -463,11 +463,26 @@ Decis de autor:
     - Torțele (cerute de autor): lumina lor e mai slabă și mai scurtă (tăria 3,5 în loc de 6, raza 4,5 în loc de 7), și mai slabă pe ceață și pe ploaie. Torța înfiptă în pământ, în luptă, are la bază puțin pământ, abia vizibil (autorul a vrut grămăjoara mult mai mică); imaginea e generată cu Seedream (două variante, 3 credite: 248 → 245).
     - Totul e din lumini, culori și particule, în afară de bălți: fără imagini noi pentru cer sau ploaie.
 
+## Tutorialul: pregătirea în Baum și drumul până la sătuc (decis de autor, 19 decembrie 2026)
+
+- **Începutul**: Vale se trezește după vis și după ce a vorbit cu Osaryon, apoi trece prin sat și vorbește cu personajele. Kaia îi dă harta Sectorului 7 și pleacă la Străjeri; Elian îi spune de trezire și de Cercul Luminii.
+- **Fără zi fixă de plecare**: jucătorul pleacă atunci când e gata. Fiecare zi petrecută în Baum e o zi luată din ceasul convoiului (~60 de zile la început).
+- **Scopul pregătirii**: să strângă **rații destule pentru drum** (pentru ocoliș, ~10 zile, una de fiecare pe zi).
+  - **De unde** (propus de Claude): munca (câmpul, vacile, moara), vânătoarea, cumpărate de la Agnes și de la negustor, pâinea Miriamei, darurile sătenilor, magazia orcilor de la poartă.
+  - Rațiile se fac din inventar, din mâncare și băutură (rețeta, de hotărât).
+- **Sistemul de dialoguri** trebuie făcut acum (decis de autor): ca în Actul 1, chenarul, portretele, alegerile și meniul de discuție („Ce mai faci?”, misiunile, „La revedere”), cu personajele așezate după `program_personaje.md`. Replicile sunt ciorne de Claude.
+- **Grupul**: jucătorul alege pe cine ia (vezi mai sus).
+- **Două drumuri până la sătuc** (decis de autor):
+  - **Prin pod**: două zile și două nopți până la pod, **lupta cu garnizoana** (grea), apoi încă o zi, o noapte și o jumătate de zi până la sătuc.
+  - **Ocolișul**: ~10 zile, cu **mai multe lupte** pe drum, tabere și evenimente.
+  - Amândouă învață jucătorul lupta, tabăra și evenimentele.
+- **De hotărât**: rețeta rației; câți orci are garnizoana și cât e taxa; ce se întâmplă dacă lupta de la pod e pierdută; dacă se poate și plăti taxa.
+
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 
 - **Sătucul se poate juca** (`Surse/Satuc/README.md`): drumul de la Baum ține 10 zile, cu nopți în tabără și evenimente. Ajunși acolo, un clic pe sătuc deschide harta lui.
 - **Cinci locuri**: hanul de la drumul mare, casa mesagerilor, grajdurile regelui, țarcul zimbracilor și curtea boierului, ziua și noaptea.
-- **Oamenii**: hangița, arcașa, grăjdarul, crescătoarea de zimbraci și boierul, plus Kaia și Ember.
+- **Oamenii**: hangița, arcașa, grăjdarul, crescătoarea de zimbraci și boierul, plus Kaia și Ember. **De schimbat** (decis de autor, 19 decembrie 2026): Kaia și Ember nu mai sunt la sătuc; pasul misiunii cu Kaia și boierul se scoate.
 - **Discuții** (un clic pe cineva): cu opțiuni care dau sau iau rații și monede, pornesc misiuni și lasă semne în poveste.
 - **Patru misiuni** în carte: scrisoarea boierului, mesagerul care nu s-a întors, zimbracul promis, caii neliniștiți. Misiunea principală are acum și pasul cu Kaia și boierul.
 - **Darul boierului**: calul și zimbracul deschid șeile din rucsac.
@@ -769,7 +784,7 @@ Ce s-a cântărit înainte (propus de Claude):
 
 - Numele sectoarelor și câte sunt; care sunt mai importante.
 - Calendarul: lunile, anul, anotimpurile.
-- Rațiile: din ce se fac și de unde.
+- Rațiile: rețeta exactă (se fac din inventar, decis de autor).
 - Animalele de călărie specifice Aldariei; căruța.
 - Cine e în grup și câți pot merge deodată.
 - Așezarea în luptă.
