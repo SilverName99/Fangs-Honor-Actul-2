@@ -35,3 +35,7 @@ pasari=20|180|6|19.5|10
 lilieci=1700|160|18.5|5
 nori=0.22|12
 ceata=0.4|5|10|700|1080
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=bram|Bram|bram
+vorbeste=bram_dupa_amiaza|Bram|bram

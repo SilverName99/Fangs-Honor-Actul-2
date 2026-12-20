@@ -18,6 +18,9 @@ namespace FangsHonor.Sat
     {
         public TemaInterfata tema;
 
+        /// <summary>The sign that Kaia has given the sector's map (until then the map's icon is shut).</summary>
+        public const string SemnHartaSectorului = "harta_sector7";
+
         [Tooltip("Obiectele de luptă ale grupului (inventarul le arată).")]
         public FangsHonor.Lupta.ObiecteGrup obiecte;
 
@@ -136,7 +139,18 @@ namespace FangsHonor.Sat
             var hm = LaMouse.Buton(hf.gameObject, 1.06f);
             hm.intra = () => { hf.color = new Color(1.25f, 1.2f, 1.05f); if (m_Mesaj <= 0f) Fisa(m_HartaTitlu, m_HartaFisa); };
             hm.iese = () => { hf.color = Color.white; if (m_Mesaj <= 0f) Fisa(null, null); };
-            hm.clic = () => { Fisa(null, null); if (m_HartaSpre != null) mergi?.Invoke(m_HartaSpre); };
+            hm.clic = () =>
+            {
+                Fisa(null, null);
+                if (m_HartaSpre == null) return;
+                // the sector's map is Kaia's (decided by the author): until she gives it, there is none
+                if (m_HartaSpre == "sector" && !Povestea.Are(SemnHartaSectorului))
+                {
+                    Mesaj("Harta sectorului", "Încă n-aveți harta împrejurimilor. Kaia le-a cercetat cu Ember zilele astea: căutați-o la locul de campare din pădure.");
+                    return;
+                }
+                mergi?.Invoke(m_HartaSpre);
+            };
             m_Harta.gameObject.SetActive(false);
 
             // the square buttons, icons only, at the top right (as in Act 1): the items, the book, the menu, the full
@@ -300,6 +314,9 @@ namespace FangsHonor.Sat
             }
             if (m_Harta != null) m_Harta.gameObject.SetActive(cuHarta);
             m_Inapoi.gameObject.SetActive(!cuHarta && !string.IsNullOrEmpty(v.parinte));
+            // without Kaia's map, its icon is dim
+            if (cuHarta && m_HartaGrup != null) m_HartaGrup.alpha = spre == "sector" && !Povestea.Are(SemnHartaSectorului) ? 0.45f : 1f;
+            if (cuHarta && spre == "sector" && !Povestea.Are(SemnHartaSectorului)) m_HartaFisa = "Încă n-aveți harta împrejurimilor: o are Kaia.";
         }
 
         /// <summary>A name at the top without a view (the road seen up close), and whether "Înapoi" shows.</summary>

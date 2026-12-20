@@ -11,3 +11,7 @@ abur=1300|468|7|11
 abur=1300|468|18|23
 frunze=80|160|180|220|1.5
 licurici=180|700|320|240|2
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=miriam_gateste|Miriam|miriam
+vorbeste=miriam_cina|Miriam|miriam

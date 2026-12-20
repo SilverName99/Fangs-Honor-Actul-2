@@ -1,12 +1,9 @@
-# Curtea boierului (sătucul cu cai; PROVIZORIU, propus de Claude): conacul. Boierul; Kaia și Ember, care au ajuns
-# înainte (decis de autor), îi așteaptă aici.
+# Curtea boierului (sătucul cu cai; PROVIZORIU, propus de Claude): conacul, cu boierul. Kaia și Ember nu mai sunt aici
+# (decis de autor, 19 decembrie 2026): au plecat la Străjeri din Baum.
 fundal=Surse/Satuc/zone/conac.png|Surse/Satuc/zone/conac_noapte.png
 
 personaj=boier|Surse/Satuc/oameni/boier.png|0.56|0.9|0.4|8|20
 vorbeste=boier|Boierul|boier
-personaj=kaia_satuc|Surse/Satuc/oameni/kaia.png|0.25|0.93|0.43|7|22
-vorbeste=kaia_satuc|Kaia|kaia
-personaj=ember_satuc|Surse/Baum/padure/tigru_padure_campsite.png|0.13|0.93|0.24|7|22
 cer=260
 
 # ---- Viața (Claude) ----

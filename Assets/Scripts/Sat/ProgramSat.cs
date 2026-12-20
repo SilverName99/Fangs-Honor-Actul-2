@@ -16,6 +16,8 @@ namespace FangsHonor.Sat
             public string loc;
             public float de, pana;
             public string text;
+            [Tooltip("Cât ține în poveste (semn=, fara=); gol = mereu.")]
+            public string cere;
         }
 
         public List<Intrare> intrari = new List<Intrare>();
@@ -27,7 +29,7 @@ namespace FangsHonor.Sat
         public IEnumerable<string> Acum(string loc, float ora)
         {
             foreach (var i in intrari)
-                if (i.loc == loc && TimpSat.Intre(ora, i.de, i.pana))
+                if (i.loc == loc && TimpSat.Intre(ora, i.de, i.pana) && Povestea.Indeplinite(i.cere))
                     yield return i.text;
         }
 
@@ -35,7 +37,7 @@ namespace FangsHonor.Sat
         public bool Este(string loc, string text, float ora)
         {
             foreach (var i in intrari)
-                if (i.loc == loc && i.text == text && TimpSat.Intre(ora, i.de, i.pana))
+                if (i.loc == loc && i.text == text && TimpSat.Intre(ora, i.de, i.pana) && Povestea.Indeplinite(i.cere))
                     return true;
             return false;
         }

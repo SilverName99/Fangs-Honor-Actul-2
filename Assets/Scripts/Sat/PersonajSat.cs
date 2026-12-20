@@ -10,6 +10,9 @@ namespace FangsHonor.Sat
     /// </summary>
     public class PersonajSat : MonoBehaviour
     {
+        [Tooltip("Cât ține în poveste (semn=, fara=); gol = mereu (Kaia și focul ei, până pleacă).")]
+        public string cere;
+
         public float de, pana;
         [Tooltip("Noaptea, culoarea cu care se înmulțește (lângă foc, mai caldă).")]
         public Color noaptea = new Color(0.62f, 0.56f, 0.56f);
@@ -24,7 +27,7 @@ namespace FangsHonor.Sat
 
         void Update()
         {
-            float tinta = TimpSat.Intre(TimpSat.Ora, de, pana) ? 1f : 0f;
+            float tinta = Aici ? 1f : 0f;
             m_A = m_A < 0f ? tinta : Mathf.MoveTowards(m_A, tinta, Time.deltaTime / 0.8f);
             var c = Color.Lerp(Color.white, noaptea, TimpSat.Noapte);
             c.a = m_A;
@@ -36,6 +39,6 @@ namespace FangsHonor.Sat
         }
 
         /// <summary>She is there now.</summary>
-        public bool Aici => TimpSat.Intre(TimpSat.Ora, de, pana);
+        public bool Aici => TimpSat.Intre(TimpSat.Ora, de, pana) && Povestea.Indeplinite(cere);
     }
 }

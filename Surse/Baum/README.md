@@ -321,3 +321,34 @@ Seara nu se mai aprind geamurile caselor, nici pe hartă (casa lui Vale, fierăr
 - Sătenii care se plimbă pe harta satului sunt cu 25% mai mari (`trecatori_aproape` și `trecatori_departe` în `harta.aranjare.txt`: 55 și 27,5 px).
 - Zona porumbeilor de pe harta satului e scoasă.
 - Găinile de pe hartă sunt la jumătate (23 px).
+
+## Începutul Actului 2 și pregătirea de drum (decis de autor, 19 decembrie 2026)
+
+**Începutul**: jocul pornește în camera lui Vale, dimineața (`inceput=` în `sat.txt`), cu gândurile lui după visul cu Osaryon. Apoi Vale trece prin sat și vorbește cu oamenii, în dialogurile ca în Actul 1 (`Surse/Dialog/README.md`, replicile în `dialoguri.txt`).
+- **Fratele Elian**, la biserică, îi spune de trezire și de Cercul Luminii, din capitală. Nu spune o zi de plecare.
+- **Kaia**, la locul de campare, a cercetat împrejurimile cu Ember. Îi dă lui Vale harta Sectorului 7 și îi spune de garnizoana de la pod și de sătucul cu cai. Apoi pleacă la Străjeri: ea, Ember și focul lor dispar din tabără, iar fișa locului spune că e gol.
+- **Harta sectorului** e închisă până o dă Kaia: iconița ei e stinsă, iar un clic spune unde e Kaia.
+
+**Pregătirea**: nu e o zi fixă de plecare. Fiecare zi stată în Baum se scade din ceasul convoiului (~60 de zile la început). Rațiile se fac din merinde, în inventar (`Assets/Scripts/Sat/Ratia.cs`).
+
+De unde vin merindele (toate PROVIZORII):
+- **munca**:
+  - la Issem, pe câmp (4 ore: 2 pâini) și la vaci (2 ore: 2 lapte), o dată pe zi fiecare;
+  - la moară, un clic pe ușă (3 ore: o pâine și un lapte), o dată pe zi;
+- **vânătoarea**: în adâncul pădurii, un clic pe urme (5 ore: 3 bucăți de carne friptă), o dată pe zi;
+- **cumpărate**:
+  - de la Agnes: tocană 3 monede, bere 2;
+  - de la negustor: pâine 2, carne 3, apă 1;
+- **pâinea Miriamei**: dimineața, în bucătărie, 2 pâini și o ploscă de apă, o dată pe zi;
+- **darurile sătenilor**: Marta, 2 tocane; Hagen, 2 beri;
+- **magazia orcilor de la poartă**: o dată, pâine, carne, apă și o bere.
+
+**Somnul**: un clic pe patul lui Vale, seara (după 18), duce la dimineața următoare, la 7. Toți se trezesc odihniți, iar convoiul are o zi mai puțin.
+
+**Grupul**: Elian și Finn merg sigur. Roderick și Bram vin doar dacă le ceri („Vino cu noi până la sătuc”) și se întorc la Baum de la sătuc. Kaia nu se poate lua.
+
+Locurile noi pe care se dă clic (contururi trase de Claude):
+- patul (`camera_vale.txt`);
+- ușa morii (`moara.txt`);
+- magazia de sub prelată, la poartă (`poarta.txt`);
+- urmele de pe potecă (`padure_interior.txt`).

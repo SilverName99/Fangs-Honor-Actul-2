@@ -11,6 +11,9 @@ namespace FangsHonor.Sat
     [RequireComponent(typeof(SpriteRenderer))]
     public class LuminaSat : MonoBehaviour
     {
+        [Tooltip("Cât ține în poveste (semn=, fara=); gol = mereu (Kaia și focul ei, până pleacă).")]
+        public string cere;
+
         public float de = 18f, pana = 23f;
         [Range(0f, 2f)] public float tarie = 0.8f;
         [Tooltip("Cât pâlpâie (0 = deloc).")]
@@ -35,7 +38,7 @@ namespace FangsHonor.Sat
         float Tinta()
         {
             float ora = TimpSat.Ora;
-            bool aprinsa = TimpSat.Intre(Mathf.Repeat(ora - m_Abatere, 24f), de, pana);
+            bool aprinsa = TimpSat.Intre(Mathf.Repeat(ora - m_Abatere, 24f), de, pana) && Povestea.Indeplinite(cere);
             if (!aprinsa) return 0f;
             float seara = Mathf.Max(TimpSat.Foc, TimpSat.Noapte);
             return dupaFoc ? seara : Mathf.Lerp(ziua, 1f, seara);

@@ -278,9 +278,14 @@ namespace FangsHonor.Sat
             Sprite Item(string n, Sprite altfel) => Resources.Load<Sprite>("Echipament/" + n) ?? altfel;
             var lucruri = new List<(Sprite icon, int cate, string nume, string text)>
             {
-                (Item("Ratii", m_Tema.iconRatii), Grupul.Ratii, "Rații", $"Mâncare și băutură: una pe personaj pe zi. Ajung {Grupul.ZileRatii} {(Grupul.ZileRatii == 1 ? "zi" : "zile")}."),
+                (Item("Ratii", m_Tema.iconRatii), Grupul.Ratii, "Rații", $"Mâncare și băutură: una pe personaj pe zi. Ajung {Grupul.ZileRatii} {(Grupul.ZileRatii == 1 ? "zi" : "zile")}.\n<i>Se fac din merinde: {Ratia.TextReteta}.</i>"),
                 (Item("Lemne", m_Tema.iconLemne), Grupul.Lemne, "Lemne", "Brațe de lemne uscate: unul arde o noapte la tabără."),
             };
+            // the food and the drink the rations are made of (a click picks it for the next ration)
+            int primulMerinde = lucruri.Count;
+            var merinde = Ratia.Lucruri.Where(x => Ratia.Cate(x.id) > 0).ToList();
+            foreach (var x in merinde)
+                lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>{char.ToUpper(x.Fel[0]) + x.Fel.Substring(1)} pentru rații. Un clic: o alegeți pentru rație.</i>"));
             if (m_Obiecte != null)
                 foreach (var o in m_Obiecte.obiecte)
                     if (o != null && o.cate > 0) lucruri.Add((o.iconita, o.cate, o.nume, o.descriere + "\n<i>Se folosește în luptă.</i>"));
@@ -304,8 +309,11 @@ namespace FangsHonor.Sat
                 {
                     var l = j < lucruri.Count ? lucruri[j] : default;
                     bool are = j < lucruri.Count;
+                    int k = j - primulMerinde;
                     j++;
-                    Caseta(m_Continut, pos, m, are ? l.icon : null, !are, are ? l.nume : null, are ? l.text : null, are ? l.cate : 0);
+                    var cas = Caseta(m_Continut, pos, m, are ? l.icon : null, !are, are ? l.nume : null, are ? l.text : null, are ? l.cate : 0);
+                    // a thing of food or drink: picked for the ration with a click, in a gold glow
+                    if (are && k >= 0 && k < merinde.Count) Alegere(cas, merinde[k].id);
                 }
                 else
                 {
@@ -330,8 +338,68 @@ namespace FangsHonor.Sat
                          new Vector2(x0 + 32f, pos.y + 31f), new Vector2(560f, 26f), TextAlignmentOptions.TopLeft);
                 }
             }
-            Text(m_Continut, $"<i>Pe jos, rucsacul are {k_PeJos} locuri; șaua zimbracului și a calului dau încă {k_Sa + k_Cal}.</i>", 15f, Stins,
-                 new Vector2(x0, -660f), new Vector2(560f, 40f), TextAlignmentOptions.TopLeft);
+            // making the rations (decided by the author: from the inventory; the recipe, PROVISIONAL, is in Ratia.cs)
+            m_Alese.RemoveAll(a => Ratia.Cate(a) <= 0);
+            var alese = string.Join(" + ", m_Alese.Select(a => Ratia.Al(a)?.nume));
+            Text(m_Continut, $"<b>Rația</b> = {Ratia.TextReteta}. " + (m_Alese.Count > 0 ? $"Ales: {alese}." : "Alegeți-le în rucsac."), 16f, Crem,
+                 new Vector2(x0, -634f), new Vector2(380f, 44f), TextAlignmentOptions.TopLeft);
+            bool poate = Ratia.SePoateFace(m_Alese);
+            ButonMic("Fă rația", new Vector2(x0 + 390f, -626f), 150f, poate, () =>
+            {
+                if (Ratia.Fa(m_Alese)) Arata(true);
+            });
+            bool oricare = Ratia.Lucruri.Any(x => x.fel == "mancare" && Ratia.Cate(x.id) > 0) && Ratia.Lucruri.Any(x => x.fel == "bautura" && Ratia.Cate(x.id) > 0);
+            ButonMic("Toate", new Vector2(x0 + 548f, -626f), 110f, oricare, () =>
+            {
+                int n = Ratia.FaToate();
+                m_Alese.Clear();
+                Arata(true);
+                if (n > 0) m_Ui.Mesaj("Rații", $"Ați făcut {n} {(n == 1 ? "rație" : "rații")}.");
+            });
+        }
+
+        readonly List<string> m_Alese = new List<string>();
+
+        // a thing of food or drink: a click picks it for the ration (one of each kind the recipe asks), again unpicks it
+        void Alegere(Image cas, string id)
+        {
+            var aur = Ui.Imagine("Ales", cas.rectTransform, m_Tema.inelAur != null ? m_Tema.inelAur : m_Forme.inel, new Color(1f, 0.85f, 0.4f, 0.9f));
+            aur.raycastTarget = false;
+            aur.type = Image.Type.Simple;
+            Ui.Umple(aur.rectTransform, -6f, -6f);
+            aur.gameObject.SetActive(m_Alese.Contains(id));
+            var lm = cas.GetComponent<LaMouse>();
+            if (lm == null) return;
+            lm.clic = () =>
+            {
+                if (m_Alese.Contains(id)) m_Alese.Remove(id);
+                else
+                {
+                    // one of each kind: picking another of the same kind takes the place of the first
+                    string fel = Ratia.Al(id)?.fel;
+                    int cate = Ratia.Reteta.Where(r => r.fel == fel).Select(r => r.cate).FirstOrDefault();
+                    var deAcelasi = m_Alese.Where(a => Ratia.Al(a)?.fel == fel).ToList();
+                    if (cate > 0 && deAcelasi.Count >= cate) m_Alese.Remove(deAcelasi[0]);
+                    m_Alese.Add(id);
+                }
+                Arata(true);
+            };
+        }
+
+        // a small button on the blue band, greyed when it can't be used
+        void ButonMic(string text, Vector2 pos, float latime, bool activ, System.Action clic)
+        {
+            var b = Ui.Imagine("Buton " + text, m_Continut, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa, activ ? Color.white : new Color(0.55f, 0.52f, 0.5f));
+            b.type = Image.Type.Sliced;
+            b.pixelsPerUnitMultiplier = 2.2f;
+            Ui.Pune(b.rectTransform, Vector2.up, Vector2.up, new Vector2(latime, 46f), pos);
+            var t = Ui.Umbra(Ui.Text("Text", b.rectTransform, text, 19f, activ ? Auriu : Stins, TextAlignmentOptions.Center, m_Tema.FontTitlu));
+            Ui.Umple(t.rectTransform, 12f, 2f);
+            if (!activ) return;
+            var lm = LaMouse.Buton(b.gameObject, 1.04f);
+            lm.clic = clic;
+            lm.intra = () => b.color = new Color(1.2f, 1.15f, 1.05f);
+            lm.iese = () => b.color = Color.white;
         }
     }
 }

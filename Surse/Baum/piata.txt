@@ -25,3 +25,6 @@ ceata=0.45|5|10.5|850|1080
 nori=0.22|12
 # porumbei care ciugulesc prin piață ziua (generați)
 gaini=650|840|900|140|6|porumbel|30
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=miriam|Miriam|miriam

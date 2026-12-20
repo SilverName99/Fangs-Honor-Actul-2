@@ -17,3 +17,6 @@ lumina=105|405|70|0|24|0.3|0|1
 lumina=565|130|60|0|24|0.3|0|1
 lumina=760|410|60|0|24|0.3|0|1
 praf=250|420|160|360|12|7|17|3
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=bram|Bram|bram

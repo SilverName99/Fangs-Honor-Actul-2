@@ -1,3 +1,4 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
+contur_pat|160.06|460.04|2.0000

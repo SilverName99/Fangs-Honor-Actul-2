@@ -18,3 +18,8 @@ lumina=1240|560|70|5|23|0.3|0|1
 lumina=70|610|80|5|23|0.28|0|1
 lumina=1860|610|80|5|23|0.28|0|1
 praf=960|560|260|500|0|6|18|6
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=elian_dimineata|Fratele Elian|elian
+vorbeste=elian|Fratele Elian|elian
+vorbeste=roderick|Roderick|roderick

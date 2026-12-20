@@ -8,9 +8,9 @@
 # noaptea, din ea (Surse/Sector7/README.md). Orientarea, ca pe harta mare: nordul sus; Baum la capătul de răsărit al
 # drumului mare, sub Munții Străjii, lângă trecătoarea spre Stepele Roșii; drumul mare pleacă spre apus.
 #
-# Locurile: Baum, castelul de pe stâncă (jocul_nou.md; mutat de autor mai departe de Baum, deasupra vadului; tabăra
-# militară din fața satului a scos-o, 18 decembrie 2026), sătucul cu cai (la 10 zile pe jos, unde se
-# termină tutorialul), locurile din Actul 1 (copacul mare, tabăra Kaiei, drumul de pe harta soldatului până la locul
+# Locurile: Baum, castelul de pe stâncă (jocul_nou.md; mutat de autor mai departe de Baum, deasupra vadului; fără
+# tabără militară în Sectorul 7, decis de autor), podul de piatră cu garnizoana orcilor (decis de autor, 19 decembrie
+# 2026), sătucul cu cai (unde se termină tutorialul: ~3 zile și jumătate prin pod, ~10 pe ocoliș), locurile din Actul 1 (copacul mare, tabăra Kaiei, drumul de pe harta soldatului până la locul
 # crăpăturii, Straja Hotarelor și Turnul tăcut) și trecătoarea. Textele și numele noi (Fortul Străjii, Trecătoarea)
 # sunt PROVIZORII, propuse de Claude.
 #
@@ -34,6 +34,7 @@ fundal=Surse/Sector7/sector_zi.png|Surse/Sector7/sector_noapte.png
 loc=baum|Baum|harta
 loc=castel|Castelul de pe stâncă|-
 loc=satuc|Sătucul cu cai|satuc
+loc=pod|Podul de piatră|-
 loc=copac|Copacul mare|-
 loc=tabara_kaiei|Tabăra Kaiei|-
 loc=pod_ars|Podul ars|-
@@ -46,6 +47,7 @@ loc=trecatoare|Trecătoarea|-
 
 contur=baum|0.8902,0.7111 0.8799,0.7657 0.8461,0.8151 0.7942,0.8517 0.7320,0.8700 0.6690,0.8673 0.6147,0.8438 0.5774,0.8033 0.5629,0.7518 0.5733,0.6973 0.6070,0.6479 0.6589,0.6113 0.7211,0.5929 0.7842,0.5957 0.8384,0.6191 0.8757,0.6597
 contur=castel|0.3812,0.4000 0.3784,0.4312 0.3703,0.4576 0.3581,0.4753 0.3438,0.4815 0.3294,0.4753 0.3172,0.4576 0.3091,0.4312 0.3063,0.4000 0.3091,0.3688 0.3172,0.3424 0.3294,0.3247 0.3438,0.3185 0.3581,0.3247 0.3703,0.3424 0.3784,0.3688
+contur=pod|0.3490,0.6593 0.3459,0.6777 0.3371,0.6933 0.3239,0.7037 0.3083,0.7074 0.2928,0.7037 0.2796,0.6933 0.2708,0.6777 0.2677,0.6593 0.2708,0.6408 0.2796,0.6252 0.2928,0.6148 0.3083,0.6111 0.3239,0.6148 0.3371,0.6252 0.3459,0.6408
 contur=satuc|0.2109,0.5926 0.2030,0.6298 0.1804,0.6613 0.1466,0.6824 0.1068,0.6898 0.0669,0.6824 0.0331,0.6613 0.0105,0.6298 0.0026,0.5926 0.0105,0.5554 0.0331,0.5238 0.0669,0.5028 0.1068,0.4954 0.1466,0.5028 0.1804,0.5238 0.2030,0.5554
 contur=copac|0.7646,0.4676 0.7618,0.4896 0.7539,0.5082 0.7421,0.5206 0.7281,0.5250 0.7142,0.5206 0.7023,0.5082 0.6944,0.4896 0.6917,0.4676 0.6944,0.4456 0.7023,0.4270 0.7142,0.4146 0.7281,0.4102 0.7421,0.4146 0.7539,0.4270 0.7618,0.4456
 contur=tabara_kaiei|0.6344,0.5417 0.6321,0.5565 0.6255,0.5692 0.6157,0.5776 0.6042,0.5806 0.5926,0.5776 0.5828,0.5692 0.5763,0.5565 0.5740,0.5417 0.5763,0.5268 0.5828,0.5142 0.5926,0.5057 0.6042,0.5028 0.6157,0.5057 0.6255,0.5142 0.6321,0.5268
@@ -63,14 +65,15 @@ sector_start=baum
 
 sector_loc=baum|1360|760|baum|Satul vostru, la capătul de răsărit al drumului mare, sub Munții Străjii. Liber de trei zile; poarta zidului ridicat de orci stă deschisă.|1395,955
 sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, la vreo două zile de Baum.|640,512
-sector_loc=satuc|205|655|satuc_drum|Stația de cai a regelui: grajduri și pășuni pentru cai și zimbraci. Aici vă așteaptă Kaia. Cam 10 zile pe jos de Baum; aici se termină Sectorul 7.|205,770
+sector_loc=satuc|205|655|satuc_drum|Stația de cai a regelui: grajduri și pășuni pentru cai și zimbraci. Pe drumul mare, peste podul de piatră, cam trei zile și jumătate de Baum; pe ocoliș, cam zece. Aici se termină Sectorul 7.|205,770
+sector_loc=pod|612|672|pod_piatra|Podul de piatră de pe drumul mare, la apus de Baum. Orcii au pus aici o garnizoană: țin podul și cer taxă de la oricine trece.|600,775
 sector_loc=copac|1398|522|copac|Dincolo de gardul putred al Marginii. Pe câmpul de sub el au căzut cei 23, printre ei Edwin.|1398,585|mic
 sector_loc=tabara_kaiei|1162|594|tabara_kaiei|Locul de campare din pădurea de lângă Baum, unde vâna Kaia cu Ember.|1140,640|mic
 sector_loc=pod_ars|1150|374|pod_ars|Podul ars de orci, pe drumul de pe harta soldatului. A rămas o singură bârnă: Vale și Roderick au trecut pe ea legați cu frânghia.|1150,432|mic
 sector_loc=poarta_piatra|805|228|poarta_piatra|O casă surpată lângă o poartă de piatră, la marginea dealurilor. Vale o văzuse întâi în vis.|780,292|mic
 sector_loc=piatra|990|230|piatra|Piatra înaltă cu semnele de pe hârtiile soldatului, lângă patru urme de gheare în stâncă.|1030,292|mic
 sector_loc=crapatura|1205|152|crapatura|Capătul hărții soldatului, unde era X-ul. Crăpătura s-a închis: a rămas o dungă lungă de pământ, ca o rană veche, cu iarba albă de brumă.|1205,214
-sector_loc=fort|1640|472|fort_poarta|Turnurile de piatră ale Străjii Hotarelor, cu ochii pe stepă. Aici a stat Roderick douăzeci de ierni.|1640,540
+sector_loc=fort|1640|472|fort_poarta|Fosta garnizoană a lui Roderick: turnurile de piatră ale Străjii Hotarelor, cu ochii pe stepă. Aici a stat el douăzeci de ierni.|1640,540
 sector_loc=turn_tacut|1722|292|turn_tacut|Garnizoana vecină a Străjii, găsită moartă fără nicio rană, cu un an înainte de război. Au ars-o; nimeni n-a aflat ce s-a întâmplat.|1722,356|mic
 sector_loc=trecatoare|1795|522|trecatoare|Drumul peste Munții Străjii, spre Stepele Roșii. Pe aici au venit orcii.|1800,586|mic
 
@@ -84,25 +87,24 @@ sector_nod=castel_poarta|672|470
 sector_nod=pod_piatra|600|705
 sector_nod=satuc_drum|250|700
 sector_nod=vad|725|550
-sector_nod=ferma|720|878
-sector_nod=pod_lemn|470|848
 
 # în sat: de la piață la poarta de apus, la gardul putred al Marginii (nord) și spre trecătoare (răsărit)
 sector_drum=baum|poarta_baum|1360,760 1300,790 1260,810 1225,826|lanuri|0.3
 sector_drum=baum|gard_putred|1360,760 1322,752 1306,722 1310,684 1318,654 1325,632|lanuri|0.4
 sector_drum=baum|rascruce_trecatoare|1360,760 1420,740 1470,700 1505,662|lanuri|0.5
-# drumul mare, spre apus: peste podul de piatră, până la sătucul cu cai (10 zile)
+# drumul mare, spre apus, până la sătucul cu cai, peste podul de piatră (decis de autor, 19 decembrie 2026): două zile
+# și două nopți până la pod, apoi încă o zi, o noapte și o jumătate de zi până la sătuc. Podul îl ține garnizoana
+# orcilor (sector_bariera, mai jos): drumul nu trece de el până nu e învinsă.
 sector_drum=poarta_baum|rascruce_vad|1225,826 1200,828 1160,812 1120,795 1085,775 1060,752 1045,728 1020,708 985,698 935,700 900,692|lanuri|8
-sector_drum=rascruce_vad|pod_piatra|900,692 850,692 800,695 750,700 700,704 645,705 600,705|campie|10
-sector_drum=pod_piatra|satuc_drum|600,705 540,704 480,702 420,702 350,701 290,700 250,700|campie|102
-# pe ocolite (convoiul orcilor e înaintea grupului pe drumul mare): prin nord, peste vad, și prin sud, prin lanuri
-sector_drum=rascruce_vad|vad|900,692 880,640 840,590 790,562 725,550|padure|14
+sector_drum=rascruce_vad|pod_piatra|900,692 850,692 800,695 750,700 700,704 645,705 600,705|campie|16.4
+sector_drum=pod_piatra|satuc_drum|600,705 540,704 480,702 420,702 350,701 290,700 250,700|campie|16
+# ocolișul (decis de autor: ~10 zile, pe la podul ars, poarta de piatră și castelul de pe stâncă): drumul de pe harta
+# soldatului până la poarta de piatră, apoi spre apus, prin dealuri, la castel, la vad și pe malul de nord până la
+# sătuc. Vadul și podul de lemn din sud nu mai sunt drumuri (cele două drumuri ale tutorialului, decis de autor).
+sector_drum=poarta_piatra|castel_poarta|805,228 795,272 778,318 752,362 722,402 695,440 672,470|padure|30
 # castelul de pe stâncă, în pădurea de deasupra vadului (mutat mai departe de Baum, cerut de autor)
 sector_drum=vad|castel_poarta|725,550 708,522 692,494 672,470|padure|3
-sector_drum=vad|satuc_drum|725,550 660,530 610,515 560,490 510,482 450,488 405,502 355,528 300,556 265,590 255,640 250,700|padure|112
-sector_drum=poarta_baum|ferma|1225,826 1195,848 1140,866 1080,878 1010,888 940,896 870,900 800,890 720,878|lanuri|16
-sector_drum=ferma|pod_lemn|720,878 640,872 560,862 470,848|lanuri|12
-sector_drum=pod_lemn|satuc_drum|470,848 400,836 330,820 270,795 235,760 250,700|campie|100
+sector_drum=vad|satuc_drum|725,550 660,530 610,515 560,490 510,482 450,488 405,502 355,528 300,556 265,590 255,640 250,700|padure|59
 # drumul de pe harta soldatului (Actul 1, „Drumul trezirii”: trei zile): gardul putred, copacul mare, pădurea, podul
 # ars, pădurea de lângă pod și dealurile, casa surpată și poarta de piatră, piatra cu semne, urcușul printre stânci
 sector_drum=gard_putred|copac|1325,632 1340,600 1365,565 1390,535 1398,522|campie|0.5
@@ -117,6 +119,18 @@ sector_drum=rascruce_trecatoare|rascruce_fort|1505,662 1550,635 1600,605 1640,58
 sector_drum=rascruce_fort|fort_poarta|1640,585 1610,560 1600,530 1612,505 1622,490|podis|5
 sector_drum=fort_poarta|turn_tacut|1622,490 1595,440 1575,395 1560,350 1600,320 1650,300 1700,288 1722,292|podis|4
 sector_drum=rascruce_fort|trecatoare|1640,585 1690,572 1740,555 1795,522|podis|6
+
+# garnizoana orcilor de la podul de piatră (decis de autor, 19 decembrie 2026): drumul nu trece de pod până nu e
+# învinsă; la pod se alege: atacați, plătiți taxa sau plecați pe ocoliș. Câți orci sunt, taxa și ce se întâmplă la o
+# înfrângere sunt PROVIZORII (TODO, de hotărât de autor).
+# sector_bariera=<nodul>|<locul>|<semnul care îl deschide>|<cine apără>|<terenul luptei>|<taxa în monede, TODO>|<ocolișul spre>|<titlul>|<textul>
+sector_bariera=pod_piatra|pod|pod_liber|Orc*2,Zdrobitorul*1,Aruncătorul*1|campie|30|satuc|Garnizoana de la pod|Pe malul dinspre voi, o palisadă de bușteni ascuțiți, cu steagurile roșii ale orcilor. O barieră de pari închide podul. Patru orci stau la foc, cu armele la îndemână: doi războinici, un zdrobitor și un aruncător. TODO: câți sunt și cât e taxa, de hotărât.
+
+# tutorialul (decis de autor: amândouă drumurile învață lupta, tabăra și evenimentele): pe drumul prin pod și pe
+# ocoliș, în ziua aceea a drumului vine sigur evenimentul acela (după primele trei ore de mers ale zilei). PROVIZORIU.
+# sector_ghid=<pod | ocolis>|<ziua>:<evenimentul>,...
+sector_ghid=pod|1:calator,2:mistret
+sector_ghid=ocolis|2:lupi,4:calator,6:caruta,8:mistret
 
 # drumul văzut de aproape (un clic pe indicator, cât merge grupul): deocamdată scenele de test ale drumurilor
 sector_teren=padure|Test_PadureDrum

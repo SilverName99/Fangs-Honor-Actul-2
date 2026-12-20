@@ -336,3 +336,9 @@ Din imaginile generate în `Surse/Tabara/generate`, fiecare tabără cu focul st
 ## Piesele celei de-a doua treceri prin interfață: `Tools/img/interfata_v2.py`
 
 Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul de carte (și, din el, butonul întreg al semnului), chenarul pătrățelelor, fundalul portretelor, rama vieții, iconițele echipamentului și ale rucsacului (două foi de 2×4). Pregătește și A-pose-urile din `Surse/Echipament`. Totul ajunge în `Assets/Art/Interfata` și `Assets/Resources/Echipament`. Detaliile: `Surse/Interfata/README.md`.
+
+`portrete_dialog.py` pune portretele dialogurilor (`Surse/Dialog/portrete.txt`: ale Actului 1, câte unul pe emoție) în `Assets/Art/Dialog/Portrete` și chenarul dialogului din Actul 1 în `Assets/Art/Interfata/Dialog` (`Surse/Dialog/README.md`).
+
+`merinde.py` pune iconițele merindelor din care se fac rațiile (pâinea, carnea, tocana, apa, laptele, berea; obiectele Actului 1) în `Assets/Resources/Merinde`. Rețeta rației e în `Assets/Scripts/Sat/Ratia.cs`.
+
+`bucata_pune.py <bucata> <harta> <harta nouă> x0,y0,x1,y1 [margine]` lipește la loc, cu marginile pierdute, o bucată de hartă repictată (podul cu garnizoana, pe harta Sectorului 7).

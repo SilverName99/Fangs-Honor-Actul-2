@@ -55,9 +55,14 @@ view=grajduri|Grajdurile regelui|satuc|Surse/Satuc/grajduri.txt|Assets/Art/Satuc
 view=tarc|Țarcul zimbracilor|satuc|Surse/Satuc/tarc.txt|Assets/Art/Satuc/Tarc|0
 view=conac|Curtea boierului|satuc|Surse/Satuc/conac.txt|Assets/Art/Satuc/Conac|0
 # discuțiile cu oamenii și misiunile lor (PovesteaSat; PROVIZORII, propuse de Claude)
-discutii=Surse/Baum/discutii.txt
 discutii=Surse/Satuc/discutii.txt
 misiuni=Surse/Satuc/misiuni.txt
+# dialogurile din Baum, ca în Actul 1 (decis de autor, 19 decembrie 2026): replicile, portretele și chenarul, și cum
+# începe actul: Vale se trezește în camera lui, după vis (inceput=<vederea>|<ramura>)
+dialoguri=Surse/Baum/dialoguri.txt
+dialog_portrete=Assets/Art/Dialog/Portrete
+dialog_chenar=Assets/Art/Interfata/Dialog
+inceput=camera_vale|trezirea
 
 # Sunetele, ca în Actul 1 (data/sunete.json; cerut de autor, 18 decembrie 2026). Fișierele sunt cele pe care le
 # folosește jocul Actului 1 acum, luate de pe site-ul lui (assets/sunete/ambianta, efecte, muzica), doar pe PC, în

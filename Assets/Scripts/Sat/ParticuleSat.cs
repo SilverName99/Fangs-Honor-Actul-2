@@ -10,6 +10,9 @@ namespace FangsHonor.Sat
     [RequireComponent(typeof(ParticleSystem))]
     public class ParticuleSat : MonoBehaviour
     {
+        [Tooltip("Cât ține în poveste (semn=, fara=); gol = mereu (Kaia și focul ei, până pleacă).")]
+        public string cere;
+
         public enum Fel { Praf, Frunze, IntreOre }
 
         public Fel fel;
@@ -28,7 +31,7 @@ namespace FangsHonor.Sat
 
         void Update()
         {
-            bool ore = TimpSat.Intre(TimpSat.Ora, de, pana);
+            bool ore = TimpSat.Intre(TimpSat.Ora, de, pana) && Povestea.Indeplinite(cere);
             float tinta;
             switch (fel)
             {

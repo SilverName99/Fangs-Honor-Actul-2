@@ -459,19 +459,20 @@ namespace FangsHonor.Sat
                 principala = true,
                 text = "În vis, Osaryon, dragonul primordial al morții, i-a arătat lui Vale armata orcilor care merge spre Altaris. Capitala trebuie avertizată înainte să ajungă convoiul.",
             };
+            // the tutorial (decided by the author, 19 December 2026): Elian, Kaia's map, the rations, who comes, then
+            // one of the two ways to the hamlet: through the garrison's bridge or the detour
             bool ajuns = Povestea.Are("ajuns_satuc"), animale = Povestea.Are("animale");
-            drum.pasi.Add(("Plecați din Baum, cu Elian și Finn.", plecat, !plecat));
-            drum.pasi.Add(("Ajungeți la sătucul cu cai, unde vă așteaptă Kaia (cam 10 zile pe jos).", ajuns, plecat && !ajuns));
-            drum.pasi.Add(("Vorbiți cu Kaia și cu boierul, în curtea conacului: calul și zimbracul.", animale, ajuns && !animale));
+            bool elian = Povestea.Are("vorbit_elian"), harta = Povestea.Are(InterfataSat.SemnHartaSectorului);
+            int trebuie = Grupul.Membri.Count * 4;   // through the bridge: 3 nights and a supper on the way (about)
+            bool ratii = Grupul.Ratii >= trebuie || plecat;
+            drum.pasi.Add(("Vorbiți cu Fratele Elian despre vis (la biserică).", elian || plecat, !elian && !plecat));
+            drum.pasi.Add(("Luați harta Sectorului 7 de la Kaia (la locul de campare din pădure).", harta || plecat, elian && !harta && !plecat));
+            drum.pasi.Add(($"Strângeți rații pentru drum: una de om pe zi (aveți {Grupul.Ratii}; prin pod trebuie vreo {trebuie}, pe ocoliș vreo {Grupul.Membri.Count * 10}). Fiecare zi stată în Baum e o zi luată din ceasul convoiului.", ratii, harta && !ratii && !plecat));
+            drum.pasi.Add(("Alegeți cine vine: Elian și Finn merg sigur; Roderick și Bram pot veni până la sătuc.", plecat, harta && ratii && !plecat));
+            drum.pasi.Add(("Ajungeți la sătucul cu cai: prin pod, peste garnizoana orcilor (cam 3 zile și jumătate), sau pe ocoliș (cam 10).", ajuns, plecat && !ajuns));
+            drum.pasi.Add(("Vorbiți cu boierul, în curtea conacului: calul și zimbracul.", animale, ajuns && !animale));
             drum.pasi.Add(($"Ajungeți la Altaris înaintea convoiului (mai are cam {Grupul.ZileConvoi(ziua)} de zile).", false, animale));
-            var ramas = new Misiune
-            {
-                titlu = "Rămas-bun",
-                text = "Elian a zis că nu e timp de pierdut: în două zile pleacă. Până atunci, Vale trece pe la fiecare om drag din Baum și vorbește cu el.",
-                gata = plecat,
-            };
-            ramas.pasi.Add(("Vorbiți cu oamenii din sat (se leagă de dialogurile satului).", plecat, !plecat));
-            var lista = new List<Misiune> { drum, ramas };
+            var lista = new List<Misiune> { drum };
             // the missions of the talks (PovesteaSat), once started
             if (PovesteaSat.Instanta != null)
                 foreach (var md in PovesteaSat.Instanta.misiuni)

@@ -28,9 +28,10 @@ p=biserica|23:00|05:00|Fratele Elian doarme pe o bancă
 p=campuri|06:00|13:00|Fermierul Issem lucrează la câmp
 p=campuri|08:00|13:00|Finn muncește cu ziua la fermier
 p=poarta|00:00|24:00|Poarta e liberă
-p=padure|05:00|10:00|Kaia și Ember sunt în tabără
-p=padure|10:00|14:00|Kaia și Ember sunt la vânătoare
-p=padure|14:00|05:00|Kaia și Ember sunt în tabără
+p=padure|05:00|10:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
+p=padure|10:00|14:00|Kaia și Ember sunt la vânătoare|fara=kaia_plecata
+p=padure|14:00|05:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
+p=padure|00:00|24:00|Locul de campare e gol: Kaia a plecat la Străjeri|semn=kaia_plecata
 #
 # pe Marginea satului
 p=casa_finn|06:00|08:00|Finn face focul, are grijă de mama lui

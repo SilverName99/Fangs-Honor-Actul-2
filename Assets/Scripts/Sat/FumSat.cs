@@ -10,6 +10,9 @@ namespace FangsHonor.Sat
     [RequireComponent(typeof(ParticleSystem))]
     public class FumSat : MonoBehaviour
     {
+        [Tooltip("Cât ține în poveste (semn=, fara=); gol = mereu (Kaia și focul ei, până pleacă).")]
+        public string cere;
+
         public Color culoare = new Color(0.82f, 0.8f, 0.78f, 0.55f);
         [Tooltip("Lumină proprie (scântei): nu ia culoarea luminii.")]
         public bool aprins;
@@ -26,7 +29,7 @@ namespace FangsHonor.Sat
 
         void Update()
         {
-            bool arde = TimpSat.Intre(TimpSat.Ora, de, pana);
+            bool arde = TimpSat.Intre(TimpSat.Ora, de, pana) && Povestea.Indeplinite(cere);
             float tinta = arde ? 1f : 0f;
             m_Pornit = m_Pornit < 0f ? tinta : Mathf.MoveTowards(m_Pornit, tinta, Time.deltaTime / 3f);
             var em = m_P.emission;

@@ -80,3 +80,14 @@ Cerut de autor: oamenii și imaginile sătucului, în stilul Actului 1.
 - 8 pe patru zone (hanul a ieșit chiar din probă);
 - 10 pe cele cinci nopți;
 - 7,5 pe cei șase oameni.
+
+## Fără Kaia (decis de autor, 19 decembrie 2026)
+
+Kaia și Ember nu mai sunt la sătuc. Kaia îi dă lui Vale harta Sectorului 7 în Baum, apoi pleacă la Străjeri și nu mai e de găsit în Actul 2.
+
+Ce s-a scos:
+- Kaia și Ember din curtea conacului (`conac.txt`);
+- discuțiile Kaiei (`discutii.txt`);
+- pasul misiunii principale cu Kaia și boierul. Pasul a rămas doar cu boierul.
+
+Discuțiile sătucului apar acum în dialogul ca în Actul 1 (`Surse/Dialog/README.md`).

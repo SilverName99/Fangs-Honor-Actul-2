@@ -299,6 +299,22 @@ namespace FangsHonor.Sat
                     return p;
                 }
             }
+            // the tutorial's events (both ways teach the events and the fight): on their day of the way, after the
+            // first three hours of walking that day
+            if (Plan != null && Plan.ghid.Count > 0 && ziua != s_ZiuaUltimului)
+            {
+                int aZilei = ziua - (Mathf.FloorToInt(Plan.pornire / 24f) + 1) + 1;
+                float azi = Mers - MersLaInceputulZilei(ziua);
+                foreach (var (zi, id) in Plan.ghid)
+                {
+                    if (zi != aZilei || azi < 3f || Plan.oreMers - Mers < 1f) continue;
+                    var g = Evenimente.Find(e => e.id == id);
+                    if (g == null) continue;
+                    s_ZiuaUltimului = ziua;
+                    s_Ultimul = g.id;
+                    return g;
+                }
+            }
             if (ziua == s_Liber) return null;
             if (Plan == null || ore <= 0f || ziua == s_ZiuaUltimului || Mers < 1.5f || Plan.oreMers - Mers < 1f) return null;
             if (Random.value > Sansa * ore) return null;
@@ -310,6 +326,14 @@ namespace FangsHonor.Sat
             var ales = posibile[Random.Range(0, posibile.Count)];
             s_Ultimul = ales.id;
             return ales;
+        }
+
+        // how many hours of the way were walked when day <paramref name="ziua"/> began (its night's stops mark the days)
+        static float MersLaInceputulZilei(int ziua)
+        {
+            if (Plan == null) return 0f;
+            int aZilei = ziua - (Mathf.FloorToInt(Plan.pornire / 24f) + 1);   // nights already slept on the way
+            return aZilei <= 0 || Plan.popasuri.Count == 0 ? 0f : Plan.popasuri[Mathf.Min(aZilei, Plan.popasuri.Count) - 1];
         }
 
         static Dictionary<string, string> Chei(string text)
@@ -409,6 +433,34 @@ namespace FangsHonor.Sat
                     case "primiti":
                         linii.Add(($"Primiți {kv.Value}", true));
                         break;
+                    // the food and the drink the rations are made of: obiect=paine:+2,apa:+1 (Sat/Ratia.cs)
+                    case "obiect":
+                        foreach (var o2 in kv.Value.Split(','))
+                        {
+                            var p = o2.Split(':');
+                            var l = Ratia.Al(p[0].Trim());
+                            if (l == null || p.Length < 2) continue;
+                            int n = Mathf.RoundToInt(Numar(p[1].Trim()));
+                            int inainte = Ratia.Cate(l.id);
+                            Ratia.Adauga(l.id, n);
+                            int d = Ratia.Cate(l.id) - inainte;
+                            if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{Mathf.Abs(d)} × {l.nume}", d > 0));
+                        }
+                        break;
+                    // who comes with the group: grup=+Roderick@satuc (as far as the hamlet), grup=-Roderick
+                    case "grup":
+                        foreach (var g in kv.Value.Split(','))
+                        {
+                            var s = g.Trim();
+                            if (s.Length < 2) continue;
+                            var bucati = s.Substring(1).Split('@');
+                            string nume = bucati[0].Trim(), panaLa = bucati.Length > 1 ? bucati[1].Trim() : null;
+                            if (s[0] == '+' && Grupul.Adauga(nume, panaLa))
+                                linii.Add(($"{nume} vine cu voi{(panaLa == "satuc" ? " până la sătuc" : "")}", true));
+                            else if (s[0] == '-' && Grupul.Scoate(nume))
+                                linii.Add(($"{nume} rămâne în sat", false));
+                        }
+                        break;
                 }
             }
             return linii;
@@ -434,7 +486,11 @@ namespace FangsHonor.Sat
 
         static bool s_Surprinsi;
 
-        public static bool Lupta(string cine, string revenire)
+        /// <summary>The sign set by a victory, and what is said after it, either way (the garrison at the bridge).</summary>
+        static string s_SemnVictorie, s_TextVictorie, s_TextInfrangere;
+
+        public static bool Lupta(string cine, string revenire, string teren = null, string semnVictorie = null,
+                                 string textVictorie = null, string textInfrangere = null)
         {
             var lista = ListaLuptatori.Incarca();
             if (lista == null) return false;
@@ -449,8 +505,12 @@ namespace FangsHonor.Sat
             }
             var aliati = Grupul.Membri.Where(m => m.Viu && m.fisa != null).Select(m => m.fisa).ToList();
             if (inamici.Count == 0 || aliati.Count == 0) return false;
-            string scena = Teren != null && Lupte.TryGetValue(Teren, out var s) ? s : Lupte.Values.FirstOrDefault();
+            string unde = teren ?? Teren;
+            string scena = unde != null && Lupte.TryGetValue(unde, out var s) ? s : Lupte.Values.FirstOrDefault();
             if (scena == null) return false;
+            s_SemnVictorie = semnVictorie;
+            s_TextVictorie = textVictorie;
+            s_TextInfrangere = textInfrangere;
             AsezareLupta.Cerut = (aliati, inamici);
             AsezareLupta.Stare = f =>
             {
@@ -504,9 +564,11 @@ namespace FangsHonor.Sat
             }
             else
             {
-                Rezultat = victorie ? "Ați învins. Drumul e liber." : "Ați scăpat cu greu, răniți, și ați pierdut trei ore.";
+                Rezultat = victorie ? s_TextVictorie ?? "Ați învins. Drumul e liber." : s_TextInfrangere ?? "Ați scăpat cu greu, răniți, și ați pierdut trei ore.";
                 JurnalulDrumului.Scrie(victorie ? "Lupta: ați învins." : "Lupta: ați fost învinși și ați scăpat cu greu.");
+                if (victorie && !string.IsNullOrEmpty(s_SemnVictorie)) Povestea.Pune(s_SemnVictorie);
             }
+            s_SemnVictorie = s_TextVictorie = s_TextInfrangere = null;
             if (s_Revenire == ScenaHartii) SatNavigare.Cerut = "sector";
             Incarca(s_Revenire);
             if (noaptea && MomentulZilei.OraCeruta.HasValue)

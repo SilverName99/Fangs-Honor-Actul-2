@@ -5,3 +5,4 @@ lan_dreapta|1590.00|760.00|1.0000
 lan_dreapta_noapte|1590.00|760.00|1.0000
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
+contur_moara_lucru|809.98|639.97|2.0000

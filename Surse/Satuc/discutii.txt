@@ -1,7 +1,8 @@
 # Discuțiile din sătucul cu cai (jocul_nou.md, „Actul 2: drumul spre Altaris”). TOATE sunt PROVIZORII, propuse de
 # Claude, de hotărât de autor: cine sunt oamenii, ce spun, misiunile și ce primește grupul. Ce a hotărât autorul: stația
 # de cai a regelui, mesagerii care nu s-au mai întors, birul în animale către orci, zimbracul dat lui Vale era promis
-# orcilor, Kaia așteaptă aici, boierul le dă un cal și un zimbrac, arcașa (idee a autorului, încă de hotărât).
+# orcilor, boierul le dă un cal și un zimbrac, arcașa (idee a autorului, încă de hotărât). Kaia nu mai e aici (decis de
+# autor, 19 decembrie 2026): le-a dat lui Vale harta sectorului în Baum și a plecat la Străjeri.
 # Numele sătucului, al boierului și al arcașei sunt încă de hotărât: în joc apar „Boierul” și „Arcașa”.
 # Citite de Tools/unity/SatBuilder.cs (discutii= în Surse/Baum/sat.txt); un clic pe cineva cu vorbeste= în zona lui
 # deschide prima discuție a lui care ține acum.
@@ -10,17 +11,6 @@
 # optiune=<id discuție>|<butonul>|<cine trebuie să fie în grup>|<ce cere: ratii=, monede=, semn=, fara=, ora=>|<efecte>|<ce urmează>|<discuția următoare>
 #   efectele, despărțite prin „;”: ratii=+6, monede=-12, viata=+5, ore=8, semn=a,b, misiune=<id>, primiti=<ce>
 #   o opțiune fără „ce urmează” și cu o discuție următoare trece direct la ea; fără discuție următoare, se închide
-
-# ---- Kaia (și Ember), în curtea conacului ----
-discutie=kaia|kaia|fara=vorbit_kaia|Kaia|Kaia vă iese în întâmpinare, cu Ember pe urmele ei. „Ați ajuns. Eu sunt aici de două zile. Boierul știe de ce venim și ne așteaptă.”
-optiune=kaia|Ce a zis boierul?||||„Că ne dă un cal din grajdurile regelui și un zimbrac, cu o șa pentru doi. Dar zimbracul are o poveste: să v-o spună el.”|kaia_2
-optiune=kaia|Cum a fost drumul tău?||||„Pustiu. Pe drumul mare nu trece nimeni dinspre apus. Ember a adulmecat de două ori urme proaspete, de cizme grele.”|kaia_2
-discutie=kaia_2|kaia|fara=vorbit_kaia|Kaia|Kaia își sprijină glaiva de umăr. „Vorbiți cu boierul, e aici, în curte. Eu mai am de hotărât ceva până plecați.”
-optiune=kaia_2|Ce ai de hotărât?|||semn=vorbit_kaia|„Dacă vin cu voi sau mă întorc la Străjeri. Ei au nevoie de fiecare om la hotar.” Se uită spre răsărit. „Vă spun până plecați.”|
-optiune=kaia_2|Bine. Mergem la boier.|||semn=vorbit_kaia||
-discutie=kaia_dupa|kaia|semn=vorbit_kaia|Kaia|„Ember s-a împrietenit cu zimbracii. Sau ei cu el, nu-mi dau seama.” Ember cască, plictisit.
-optiune=kaia_dupa|Cât mai avem până la Altaris?||||„Călare, cam douăzeci și cinci de zile. Convoiul orcilor e mai încet decât noi, dar nu se oprește niciodată.”|
-optiune=kaia_dupa|Plecați||||
 
 # ---- Boierul, în curtea conacului ----
 discutie=boier|boier|fara=animale|Boierul|Boierul vă privește lung, cu mâinile la spate. „Voi sunteți cei din Baum. De trei ori am trimis mesageri spre Altaris, cu vestea despre orci. Niciunul nu s-a întors: drumul mare e pândit.” Tace o clipă. „Vă dau un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi. Să ajungeți acolo unde ai mei n-au ajuns.”

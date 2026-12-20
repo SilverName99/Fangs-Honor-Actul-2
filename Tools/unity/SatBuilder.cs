@@ -64,7 +64,151 @@ public static class SatBuilder
     }
 
     static List<string> All(Dictionary<string, List<string>> d, string k) => d.TryGetValue(k, out var l) ? l : new List<string>();
+
+    /// <summary>A picture for the interface (the dialogue's frame, the portraits): one sprite, centred, with the border it
+    /// is sliced by (left, bottom, right, top, in its pixels).</summary>
+    static Sprite SpriteUi(string png, Vector4 margine)
+    {
+        var imp = (TextureImporter)AssetImporter.GetAtPath(png) ?? throw new Exception("no image " + png);
+        imp.textureType = TextureImporterType.Sprite;
+        imp.spriteImportMode = SpriteImportMode.Single;
+        var s = new TextureImporterSettings();
+        imp.ReadTextureSettings(s);
+        s.spriteAlignment = (int)SpriteAlignment.Center;
+        s.spritePixelsPerUnit = 100f;
+        s.spriteMeshType = SpriteMeshType.FullRect;
+        s.spriteBorder = margine;
+        s.mipmapEnabled = true;
+        s.filterMode = FilterMode.Trilinear;
+        s.wrapMode = TextureWrapMode.Clamp;
+        s.alphaIsTransparency = true;
+        imp.SetTextureSettings(s);
+        imp.GetSourceTextureWidthAndHeight(out int w, out int h);
+        imp.maxTextureSize = Mathf.Max(w, h) > 2048 ? 4096 : 2048;
+        imp.textureCompression = TextureImporterCompression.CompressedHQ;
+        imp.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Sprite>(png) ?? throw new Exception("no sprite " + png);
+    }
+
+    /// <summary>
+    /// The dialogues as in Act 1 (Surse/Baum/dialoguri.txt; the format is at its top): the people (om=), how a talk
+    /// with each starts (start=), the answers to "Ce mai faci?" (vorba=), their menus (meniu=), and the branches: after
+    /// "=== id", the lines ("cine emoție: text", "vale (gând): text"), the effects ("! ..."), the choices
+    /// ("> text | cere | efecte -> ramura") and what follows ("-> ramura", "-> sfarsit").
+    /// </summary>
+    static void Dialoguri(string path, PovesteaSat p)
+    {
+        PovesteaSat.Ramura r = null;
+        string asteapta = null;   // effects written before the branch's first line
+        int nr = 0;
+        foreach (var raw in File.ReadAllLines(path, Encoding.UTF8))
+        {
+            nr++;
+            var line = raw.Trim();
+            if (line.Length == 0 || line.StartsWith("#")) continue;
+            string Unde() => $"{path}:{nr}";
+            if (line.StartsWith("==="))
+            {
+                var cap = line.Substring(3).Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (cap.Length == 0) throw new Exception("a branch without a name at " + Unde());
+                if (p.RamuraCu(cap[0]) != null) throw new Exception($"branch {cap[0]} twice, at {Unde()}");
+                r = new PovesteaSat.Ramura { id = cap[0], sfarsit = cap.Contains("sfarsit") };
+                p.ramuri.Add(r);
+                asteapta = null;
+                continue;
+            }
+            int eq = line.IndexOf('=');
+            string cheie = eq > 0 ? line.Substring(0, eq).Trim() : "";
+            if (cheie is "om" or "start" or "vorba" or "meniu" || r == null)
+            {
+                if (eq <= 0 || !(cheie is "om" or "start" or "vorba" or "meniu")) throw new Exception("not understood: " + Unde());
+                var f = F(line.Substring(eq + 1));
+                string C(int i) => i < f.Length ? f[i] : "";
+                switch (cheie)
+                {
+                    case "om": p.oameni.Add(new PovesteaSat.Om { id = C(0), nume = C(1), intrebare = C(2), portret = C(3), iesire = C(4) }); break;
+                    case "start": p.starturi.Add(new PovesteaSat.Start { cine = C(0), cere = C(1), ramuri = C(2).Split(',').Select(x => x.Trim()).Where(x => x != "").ToList() }); break;
+                    case "vorba": p.vorbe.Add(new PovesteaSat.Vorba { cine = C(0), cere = C(1), ramura = C(2) }); break;
+                    case "meniu": p.meniuri.Add(new PovesteaSat.Meniu { cine = C(0), text = C(1), cere = C(2), efecte = C(3), ramura = C(4), semn = C(5) }); break;
+                    default: throw new Exception("not understood: " + Unde());
+                }
+                continue;
+            }
+            if (line.StartsWith("->"))
+            {
+                var spre = line.Substring(2).Trim();
+                if (spre == "sfarsit") r.sfarsit = true;
+                else if (spre != "meniu") r.apoi = spre;
+                continue;
+            }
+            if (line.StartsWith(">"))
+            {
+                var corp = line.Substring(1);
+                string spre = "";
+                int sag = corp.LastIndexOf("->", StringComparison.Ordinal);
+                if (sag >= 0)
+                {
+                    spre = corp.Substring(sag + 2).Trim();
+                    corp = corp.Substring(0, sag);
+                }
+                var f = corp.Split('|').Select(x => x.Trim()).ToArray();
+                var a = new PovesteaSat.Alegere { text = f[0], cere = f.Length > 1 ? f[1] : "", efecte = f.Length > 2 ? f[2] : "" };
+                if (spre is "închide" or "inchide" or "sfarsit") a.inchide = true;
+                else if (spre != "meniu") a.spre = spre;
+                r.alegeri.Add(a);
+                continue;
+            }
+            if (line.StartsWith("!"))
+            {
+                var ef = line.Substring(1).Trim();
+                if (r.replici.Count > 0)
+                {
+                    var ult = r.replici[r.replici.Count - 1];
+                    ult.efecte = string.IsNullOrEmpty(ult.efecte) ? ef : ult.efecte + ";" + ef;
+                }
+                else asteapta = string.IsNullOrEmpty(asteapta) ? ef : asteapta + ";" + ef;
+                continue;
+            }
+            int dp = line.IndexOf(':');
+            if (dp <= 0) throw new Exception("not understood (a line needs „cine: text”): " + Unde());
+            var cine = line.Substring(0, dp).Trim();
+            bool gand = cine.Contains("(gând)") || cine.Contains("(gand)");
+            cine = cine.Replace("(gând)", "").Replace("(gand)", "").Trim();
+            var cuv = cine.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var rep = new PovesteaSat.Replica
+            {
+                cine = cuv.Length > 0 && cuv[0] != "-" ? cuv[0] : "",
+                emotie = cuv.Length > 1 ? cuv[1] : "",
+                text = line.Substring(dp + 1).Trim(),
+                gand = gand,
+                efecte = asteapta ?? "",
+            };
+            asteapta = null;
+            r.replici.Add(rep);
+        }
+        // every branch named somewhere must be there
+        foreach (var x in p.ramuri)
+        {
+            if (!string.IsNullOrEmpty(x.apoi) && p.RamuraCu(x.apoi) == null) throw new Exception($"branch {x.id} goes on to {x.apoi}, which is not there");
+            foreach (var a in x.alegeri)
+                if (!string.IsNullOrEmpty(a.spre) && p.RamuraCu(a.spre) == null) throw new Exception($"branch {x.id}: a choice leads to {a.spre}, which is not there");
+        }
+        foreach (var s in p.starturi)
+            foreach (var id in s.ramuri)
+                if (p.RamuraCu(id) == null) throw new Exception($"start of {s.cine}: no branch {id}");
+        foreach (var v in p.vorbe) if (p.RamuraCu(v.ramura) == null) throw new Exception($"vorba of {v.cine}: no branch {v.ramura}");
+        foreach (var m in p.meniuri) if (!string.IsNullOrEmpty(m.ramura) && p.RamuraCu(m.ramura) == null) throw new Exception($"menu of {m.cine}: no branch {m.ramura}");
+    }
     static string[] F(string line) => line.Split('|').Select(x => x.Trim()).ToArray();
+
+    /// <summary>A line's story condition: its field starting with "?" ("?fara=kaia_plecata"), and the fields without it.</summary>
+    static string Cond(ref string[] f)
+    {
+        var c = f.FirstOrDefault(x => x.StartsWith("?"));
+        if (c == null) return "";
+        f = f.Where(x => !x.StartsWith("?")).ToArray();
+        return c.Substring(1).Trim();
+    }
     static float P(string s) => float.Parse(s, CI);
     static Color Hex(string s) => ColorUtility.TryParseHtmlString(s.Trim(), out var c) ? c : throw new Exception("not a colour: " + s);
 
@@ -260,7 +404,7 @@ public static class SatBuilder
             foreach (var line in Read(pv[0]).TryGetValue("p", out var pl) ? pl : new List<string>())
             {
                 var f = F(line);
-                prog.intrari.Add(new ProgramSat.Intrare { loc = f[0], de = Ora(f[1]), pana = Ora(f[2]), text = f[3] });
+                prog.intrari.Add(new ProgramSat.Intrare { loc = f[0], de = Ora(f[1]), pana = Ora(f[2]), text = f[3], cere = f.Length > 4 ? f[4] : "" });
             }
 
         if (spec.TryGetValue("weather", out var wv)) Vreme(wv[0], mz, nav, log);
@@ -286,6 +430,29 @@ public static class SatBuilder
                 });
             }
         }
+        // the dialogues as in Act 1 (decided by the author, 19 December 2026): dialoguri=<file>, the portraits and the
+        // frame (dialog_portrete=, dialog_chenar=), and how the act begins (inceput=<view>|<branch>)
+        foreach (var fis in All(spec, "dialoguri")) Dialoguri(fis, poveste);
+        if (spec.TryGetValue("dialog_portrete", out var dpv))
+            foreach (var png in Directory.GetFiles(dpv[0], "*.png").Select(x => x.Replace('\\', '/')).OrderBy(x => x))
+            {
+                var nume = Path.GetFileNameWithoutExtension(png);
+                int sub = nume.LastIndexOf('_');
+                if (sub <= 0) continue;
+                poveste.portrete.Add(new PovesteaSat.Portret { cine = nume.Substring(0, sub), emotie = nume.Substring(sub + 1), imagine = SpriteUi(png, Vector4.zero) });
+            }
+        if (spec.TryGetValue("dialog_chenar", out var dcv))
+        {
+            string d = dcv[0];
+            poveste.dialogChenar = SpriteUi(d + "/ui_dialog.png", new Vector4(40, 40, 40, 40));
+            poveste.dialogNume = SpriteUi(d + "/ui_nume.png", new Vector4(16, 16, 16, 16));
+            poveste.dialogAlegere = SpriteUi(d + "/ui_alegere.png", new Vector4(16, 16, 16, 16));
+            poveste.dialogAlegereSub = SpriteUi(d + "/ui_alegere_hover.png", Vector4.zero);
+            poveste.dialogOrnament = SpriteUi(d + "/ui_dialog_ornament.png", Vector4.zero);
+            poveste.dialogSageata = SpriteUi(d + "/ui_dialog_sageata.png", Vector4.zero);
+        }
+        if (spec.TryGetValue("inceput", out var incv)) poveste.laInceput = incv[0];
+        log.Append($"{poveste.oameni.Count} people to talk with, {poveste.ramuri.Count} dialogue branches, {poveste.portrete.Count} portraits; ");
         foreach (var fis in All(spec, "misiuni"))
         {
             var povFis = Read(fis);
@@ -684,6 +851,7 @@ public static class SatBuilder
         foreach (var line in All(spec, "personaj"))
         {
             var f = F(line);
+            string cere = Cond(ref f);
             var picioare = new GameObject("Personaj " + f[0]);
             picioare.transform.SetParent(spate, false);
             picioare.transform.position = Lume(P(f[2]), P(f[3]));
@@ -692,6 +860,7 @@ public static class SatBuilder
             var ps = picioare.AddComponent<PersonajSat>();
             ps.de = P(f[5]);
             ps.pana = P(f[6]);
+            ps.cere = cere;
             // someone to talk to (vorbeste=<id>|<name>): a click on them opens their talk (PovesteaSat)
             var vb = All(spec, "vorbeste").Select(F).FirstOrDefault(x => x[0] == f[0]);
             if (vb != null)
@@ -763,6 +932,30 @@ public static class SatBuilder
                 var f = F(line);
                 hs.lupte.Add(new HartaSectorului.DrumDeAproape { teren = f[0], scena = f[1] });
             }
+            // the orcs' garrison at the bridge: no way goes through it until it is beaten (sector_bariera=)
+            foreach (var line in All(spec, "sector_bariera"))
+            {
+                var f = F(line);
+                hs.bariere.Add(new HartaSectorului.Bariera
+                {
+                    nod = f[0], loc = f[1], liber = f[2], lupta = f[3], teren = f[4],
+                    taxa = f[5].Trim() != "" ? Mathf.RoundToInt(P(f[5])) : 0, ocolis = f[6], titlu = f[7], text = f[8],
+                });
+            }
+            // the tutorial's events, on the way through the bridge and on the detour (sector_ghid=)
+            foreach (var line in All(spec, "sector_ghid"))
+            {
+                var f = F(line);
+                var g = new HartaSectorului.Ghid { fel = f[0] };
+                foreach (var z in f[1].Split(',', StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var zz = z.Split(':');
+                    g.zile.Add(int.Parse(zz[0].Trim()));
+                    g.evenimente.Add(zz[1].Trim());
+                }
+                hs.ghid.Add(g);
+            }
+            if (hs.bariere.Count > 0) log.Append($"{hs.bariere.Count} garrison(s) on the ways; ");
             // the night's camp: the pictures (forest, open land; the fire burning and out) and its sound
             if (spec.TryGetValue("sector_tabara", out var tb))
             {
@@ -987,6 +1180,7 @@ public static class SatBuilder
         foreach (var line in All(spec, "fum"))
         {
             var f = F(line);
+            string cere = Cond(ref f);
             bool fierarie = f[2] == "fierarie";
             var ps = Particule(viata, "Fum " + f[2], Px(f[0], f[1]), Particule("Fum", $"{Efecte}/fum.png", false), 28000);
             var main = ps.main;
@@ -1023,6 +1217,7 @@ public static class SatBuilder
             noise.strength = 0.06f;
             noise.frequency = 0.5f;
             var fs = ps.gameObject.AddComponent<FumSat>();
+            fs.cere = cere;
             fs.de = P(f[3]);
             fs.pana = P(f[4]);
             fs.culoare = fierarie ? new Color(0.56f, 0.54f, 0.53f, 0.6f) : new Color(0.88f, 0.86f, 0.83f, 0.42f);
@@ -1063,6 +1258,7 @@ public static class SatBuilder
         foreach (var line in All(spec, "lumina"))
         {
             var f = F(line);
+            string cere = Cond(ref f);
             var go = new GameObject("Lumina");
             go.transform.SetParent(viata, false);
             go.transform.position = Px(f[0], f[1]);
@@ -1074,6 +1270,7 @@ public static class SatBuilder
             s.color = new Color(1f, 0.62f, 0.28f, 0f);
             s.sortingOrder = 30500;
             var l = go.AddComponent<LuminaSat>();
+            l.cere = cere;
             l.de = P(f[3]);
             l.pana = P(f[4]);
             l.tarie = P(f[5]);
@@ -1088,6 +1285,7 @@ public static class SatBuilder
         foreach (var line in All(spec, "foc"))
         {
             var f = F(line);
+            string cere = Cond(ref f);
             var c = Px(f[0], f[1]);
             float px = P(f[2]);
             var ps = Particule(viata, "Foc", c, AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 14);   // behind the people (20)
@@ -1120,6 +1318,7 @@ public static class SatBuilder
             noise.strength = 0.12f;
             noise.frequency = 3f;
             var fs = ps.gameObject.AddComponent<FumSat>();
+            fs.cere = cere;
             fs.aprins = true;
             fs.noaptea = 1f;
             fs.culoare = Color.white;
@@ -1137,6 +1336,7 @@ public static class SatBuilder
             s.color = new Color(1f, 0.55f, 0.22f, 0f);
             s.sortingOrder = 30500;
             var l = go.AddComponent<LuminaSat>();
+            l.cere = cere;
             l.de = fs.de;
             l.pana = fs.pana;
             l.tarie = 0.42f;

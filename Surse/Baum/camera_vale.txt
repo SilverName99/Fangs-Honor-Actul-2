@@ -6,3 +6,8 @@ praf=1120|640|560|380|-32|8|17|7
 # felinarul (lumina=...|<culoare>) și luna care intră pe geam noaptea
 lumina=621|158|105|18|1|0.75|0|0|#ffa04a
 lumina=1388|290|300|21|5|0.35|0|0|#7a9cff
+
+# ce se poate face aici (un clic: Surse/Baum/dialoguri.txt; pregătirea de drum, decisă de autor)
+loc=pat|Patul|-
+contur=pat|0.1042,0.6111 0.2604,0.5370 0.4375,0.4630 0.6042,0.4907 0.6146,0.6296 0.5208,0.7407 0.3542,0.8148 0.3333,0.9259 0.3021,0.9444 0.1146,0.7778
+vorbeste=pat|Patul|pat

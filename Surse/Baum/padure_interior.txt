@@ -15,3 +15,8 @@ frunze=1200|80|300|160|2
 frunze=100|100|300|200|1.5
 licurici=900|700|900|200|3
 ceata=0.6|5|11|300|900
+
+# ce se poate face aici (un clic: Surse/Baum/dialoguri.txt; pregătirea de drum, decisă de autor)
+loc=vanatoare|Urmele de pe potecă|-
+contur=vanatoare|0.4479,0.5185 0.5729,0.5185 0.6562,0.5741 0.6354,0.7222 0.5729,0.8704 0.4271,0.9074 0.3958,0.7963 0.4167,0.6481
+vorbeste=vanatoare|Urmele de pe potecă|vanatoare

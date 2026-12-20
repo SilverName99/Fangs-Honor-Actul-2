@@ -72,6 +72,43 @@ namespace FangsHonor.Sat
         [Tooltip("Ce se poate întâmpla pe drum (Surse/Drum/evenimente.txt).")]
         public List<Calatoria.Eveniment> evenimente = new List<Calatoria.Eveniment>();
 
+        /// <summary>
+        /// A node no way goes through until a sign opens it (decided by the author, 19 December 2026: the orcs'
+        /// garrison at the stone bridge, on the main road west of Baum, with a toll on the bridge). Its place can be
+        /// gone to: there one chooses to attack, to pay (TODO) or to take the detour. The number of orcs, the toll and
+        /// a defeat are PROVISIONAL (TODO, de hotărât).
+        /// </summary>
+        [Serializable]
+        public class Bariera
+        {
+            public string nod, loc;
+            [Tooltip("Semnul care o deschide (garnizoana învinsă).")]
+            public string liber;
+            [Tooltip("Cine apără (Orc*2,Zdrobitorul*1), în scena de luptă a terenului.")]
+            public string lupta, teren;
+            [Tooltip("Taxa pe pod, în monede (TODO; 0 = nu se poate plăti).")]
+            public int taxa;
+            [Tooltip("Locul la care duce ocolișul.")]
+            public string ocolis;
+            public string titlu, text;
+
+            public bool Deschisa => !string.IsNullOrEmpty(liber) && Povestea.Are(liber);
+        }
+
+        public List<Bariera> bariere = new List<Bariera>();
+
+        /// <summary>The tutorial's events (decided by the author: both ways teach the fight, the camp and the events):
+        /// on a way through a barrier ("pod") or around it ("ocolis"), on those days of the way, those events come for sure.</summary>
+        [Serializable]
+        public class Ghid
+        {
+            public string fel;
+            public List<int> zile = new List<int>();
+            public List<string> evenimente = new List<string>();
+        }
+
+        public List<Ghid> ghid = new List<Ghid>();
+
         [Tooltip("Cât de des, pe oră de mers (cel mult o dată pe zi).")]
         public float sansa = 0.06f;
 
@@ -123,6 +160,10 @@ namespace FangsHonor.Sat
             public List<float> ore;               // the hours of walking up to each point (the ways keep their own hours)
             public float acum, pornire, sosire;   // hours since the first day's midnight
             public readonly List<float> popasuri = new List<float>();   // after how many hours of walking each night's stop comes
+            /// <summary>"pod" = to a barrier's place; "ocolis" = around a closed barrier; null = neither.</summary>
+            public string fel;
+            /// <summary>The tutorial's events of this way: on which day of it (1 = the first), which event.</summary>
+            public readonly List<(int zi, string eveniment)> ghid = new List<(int, string)>();
             public int Nopti => popasuri.Count;
             public int Ratii => Nopti * Grupul.Membri.Count;
 
@@ -187,7 +228,7 @@ namespace FangsHonor.Sat
         Image m_Calare;
         readonly List<Image> m_Puncte = new List<Image>();
         readonly List<RectTransform> m_Popasuri = new List<RectTransform>();
-        RectTransform m_Card;
+        RectTransform m_Card, m_BtnOcolis;
         CanvasGroup m_CardGrup;
         ReplicileGrupului m_Replici;
         Vector2 m_Grup;   // where the marker stands now, px
@@ -226,7 +267,7 @@ namespace FangsHonor.Sat
 
         /// <summary>The quickest way between two nodes, as the points along it (null = none), with each point's land and
         /// the hours per pixel of the piece ending at it.</summary>
-        List<Vector2> Cale(string de, string spre, List<string> terenuri, List<float> rate)
+        List<Vector2> Cale(string de, string spre, List<string> terenuri, List<float> rate, Bariera deschisa = null)
         {
             var dist = new Dictionary<string, float> { [de] = 0f };
             var prin = new Dictionary<string, (string nod, Drum drum)>();
@@ -238,6 +279,7 @@ namespace FangsHonor.Sat
                 deschise.Remove(n);
                 if (n == spre) break;
                 if (!vazute.Add(n)) continue;
+                if (n != de && Inchis(n, deschisa)) continue;   // the garrison's bridge: one goes there, not through
                 foreach (var d in drumuri)
                 {
                     string alt = d.de == n ? d.spre : d.spre == n ? d.de : null;
@@ -273,6 +315,38 @@ namespace FangsHonor.Sat
             terenuri.AddRange(ter);
             rate?.AddRange(rt);
             return puncte;
+        }
+
+        /// <summary>A node held by a barrier not yet open.</summary>
+        bool Inchis(string nod, Bariera deschisa = null) => bariere.Any(b => b.nod == nod && b != deschisa && !b.Deschisa);
+
+        /// <summary>The closed barrier whose place this is (null = none).</summary>
+        Bariera BarieraLa(Loc l) => l == null ? null : bariere.Find(b => b.loc == l.id && !b.Deschisa);
+
+        /// <summary>Whether the quickest way, were every barrier open, would go through a closed one (the way shown is then
+        /// the detour).</summary>
+        Bariera OcolesteBariera(Loc spre)
+        {
+            var aici = Aici;
+            if (aici == null || spre == null) return null;
+            foreach (var b in bariere)
+            {
+                if (b.Deschisa || b.loc == spre.id) continue;
+                var rf = new List<float>();
+                var re = new List<float>();
+                var fara = Cale(aici.nod, spre.nod, new List<string>(), rf);
+                var cuEa = Cale(aici.nod, spre.nod, new List<string>(), re, b);
+                if (cuEa != null && (fara == null || OreCale(cuEa, re) + 0.5f < OreCale(fara, rf))) return b;
+            }
+            return null;
+        }
+
+        // the hours of a way, from its points and each piece's hours per pixel
+        static float OreCale(List<Vector2> c, List<float> rate)
+        {
+            float s = 0f;
+            for (int i = 1; i < c.Count && i < rate.Count; i++) s += Vector2.Distance(c[i - 1], c[i]) * rate[i];
+            return s;
         }
 
         float Dimineata(float t) => Mathf.Floor(t / 24f) * 24f + plecare;
@@ -328,6 +402,10 @@ namespace FangsHonor.Sat
                 }
             }
             p.sosire = t;
+            p.fel = BarieraLa(spre) != null ? "pod" : OcolesteBariera(spre) != null ? "ocolis" : null;
+            var g = p.fel != null ? ghid.Find(x => x.fel == p.fel) : null;
+            if (g != null)
+                for (int i = 0; i < g.zile.Count && i < g.evenimente.Count; i++) p.ghid.Add((g.zile[i], g.evenimente[i]));
             return p;
         }
 
@@ -426,6 +504,16 @@ namespace FangsHonor.Sat
             Calatoria.ScenaHartii = gameObject.scene.name;
             // back from the road seen up close: the walk goes on
             if (Calatoria.Activa && !Merge) StartCoroutine(Mergi());
+            else if (Calatoria.Rezultat != null) StartCoroutine(SpuneRezultatul());   // back from the bridge's fight
+        }
+
+        IEnumerator SpuneRezultatul()
+        {
+            yield return null;
+            while (!Construieste()) yield return null;
+            if (Calatoria.Rezultat == null) yield break;
+            SatNavigare.Instanta.interfata?.Mesaj("După luptă", Calatoria.Rezultat);
+            Calatoria.Rezultat = null;
         }
 
         void OnDisable()
@@ -592,6 +680,13 @@ namespace FangsHonor.Sat
             }
             m_BtnPorneste = Buton(m_Card, "Pornește", m_Tema.iconPeJos, out m_BtnPornesteText, () => Porneste());
             m_BtnInchide = Buton(m_Card, "Închide", null, out _, () => InchideCardul());
+            // at the garrison's bridge: the other choice, the detour (decided by the author)
+            m_BtnOcolis = Buton(m_Card, "Pe ocoliș", m_Tema.iconPeJos, out _, () =>
+            {
+                var b = m_CardLoc != null ? BarieraLa(m_CardLoc) : null;
+                var spre = b != null ? Gaseste(b.ocolis) : null;
+                if (spre != null) ArataCardul(spre);
+            });
             m_Card.gameObject.SetActive(false);
         }
 
@@ -643,6 +738,12 @@ namespace FangsHonor.Sat
             var l = Gaseste(t.loc);
             if (l == null) return;
             var ui = SatNavigare.Instanta.interfata;
+            if (l == Aici && BarieraLa(l) != null)
+            {
+                InchideCardul();
+                StartCoroutine(LaBariera(BarieraLa(l)));
+                return;
+            }
             if (l == Aici)
             {
                 InchideCardul();
@@ -664,7 +765,11 @@ namespace FangsHonor.Sat
             var mt = m_CardTitlu.GetPreferredValues(l.nume, latime - 2 * px, 100f);
             Ui.Pune(m_CardTitlu.rectTransform, Vector2.up, Vector2.up, new Vector2(latime - 2 * px, mt.y + 4f), new Vector2(px, -y));
             y += mt.y + 6f;
-            m_CardText.text = l.descriere ?? "";
+            var bariera = BarieraLa(l);
+            var ocolita = bariera == null ? OcolesteBariera(l) : null;
+            m_CardText.text = (l.descriere ?? "")
+                + (bariera != null ? $"\n<color=#{Culoare(Rosu)}>{bariera.text}</color>" : "")
+                + (ocolita != null ? $"\n<color=#{Culoare(Rosu)}>Drumul mare e închis la {Gaseste(ocolita.loc)?.nume ?? "pod"}: drumul arătat e ocolișul. Ca să treceți pe drumul mare, mergeți la pod.</color>" : "");
             var md = m_CardText.GetPreferredValues(m_CardText.text, latime - 2 * px, 300f);
             Ui.Pune(m_CardText.rectTransform, Vector2.up, Vector2.up, new Vector2(latime - 2 * px, md.y + 4f), new Vector2(px, -y));
             y += md.y + 14f;
@@ -699,7 +804,16 @@ namespace FangsHonor.Sat
             }
             y += 10f;
             m_BtnPorneste.gameObject.SetActive(p != null);
-            Ui.Pune(m_BtnPorneste, Vector2.up, Vector2.up, new Vector2(240f, 54f), new Vector2(px - 12f, -y));
+            m_BtnPornesteText.text = bariera != null ? "Atacați garnizoana" : "Pornește";
+            m_BtnOcolis.gameObject.SetActive(bariera != null && Gaseste(bariera.ocolis) != null);
+            if (bariera != null)
+            {
+                // two ways at the bridge: attack the garrison, or the detour
+                Ui.Pune(m_BtnPorneste, Vector2.up, Vector2.up, new Vector2(latime - 2 * px + 24f, 54f), new Vector2(px - 12f, -y));
+                y += 54f + 8f;
+                Ui.Pune(m_BtnOcolis, Vector2.up, Vector2.up, new Vector2(230f, 54f), new Vector2(px - 12f, -y));
+            }
+            else Ui.Pune(m_BtnPorneste, Vector2.up, Vector2.up, new Vector2(240f, 54f), new Vector2(px - 12f, -y));
             Ui.Pune(m_BtnInchide, Vector2.up, new Vector2(1f, 1f), new Vector2(190f, 54f), new Vector2(latime - px + 12f, -y));
             if (p == null) Ui.Pune(m_BtnInchide, Vector2.up, Vector2.up, new Vector2(190f, 54f), new Vector2(px - 12f, -y));
             y += 54f + 24f;
@@ -950,7 +1064,66 @@ namespace FangsHonor.Sat
             Merge = false;
             ArataCalea(null, false);
             Povestea.Pune("ajuns_" + p.spre.id);   // the story knows where the group has been (the missions)
-            SatNavigare.Instanta.interfata?.Mesaj(p.spre.nume, string.IsNullOrEmpty(p.spre.vedere) ? "Ați ajuns." : "Ați ajuns. Un clic pe loc: intrați.");
+            var plecati = Grupul.LaSosire(p.spre.id);   // who came only this far goes home (Roderick and Bram, at the hamlet)
+            var bar = BarieraLa(p.spre);
+            if (bar != null)
+            {
+                yield return LaBariera(bar);
+                yield break;
+            }
+            string sosire = string.IsNullOrEmpty(p.spre.vedere) ? "Ați ajuns." : "Ați ajuns. Un clic pe loc: intrați.";
+            if (plecati.Count > 0)
+            {
+                string cine = plecati.Count == 1 ? plecati[0] : string.Join(", ", plecati.Take(plecati.Count - 1)) + " și " + plecati[plecati.Count - 1];
+                sosire += $"\n{cine} {(plecati.Count == 1 ? "se întoarce" : "se întorc")} acum la Baum, să-l apere dacă vin orcii de la pod.";
+                JurnalulDrumului.Scrie($"{cine} {(plecati.Count == 1 ? "s-a întors" : "s-au întors")} la Baum.");
+            }
+            SatNavigare.Instanta.interfata?.Mesaj(p.spre.nume, sosire);
+        }
+
+        /// <summary>At the garrison's bridge (decided by the author): attack, pay the toll (TODO), or the detour.</summary>
+        IEnumerator LaBariera(Bariera b)
+        {
+            var e = new Calatoria.Eveniment { id = "bariera_" + b.nod, titlu = b.titlu, text = b.text };
+            e.optiuni.Add(new Calatoria.Optiune { text = "Atacați garnizoana", efecte = "lupta=" + b.lupta, urmare = "Scoateți armele. Orcii sar de lângă foc." });
+            if (b.taxa > 0)
+                e.optiuni.Add(new Calatoria.Optiune
+                {
+                    text = $"Plătiți taxa ({Cate(b.taxa, "monedă", "monede")}; TODO, provizoriu)", cere = $"monede={b.taxa}",
+                    efecte = $"monede=-{b.taxa};semn={b.liber}",
+                    urmare = "Orcul cel mare numără monedele de două ori, mormăie și ridică bariera. Treceți pe sub privirile lor.",
+                });
+            e.optiuni.Add(new Calatoria.Optiune { text = "Plecați pe ocoliș", efecte = "spre=" + b.ocolis });
+            e.optiuni.Add(new Calatoria.Optiune { text = "Mai așteptați" });
+            var pan = PanouEveniment.Arata(m_Fise, m_Tema, e);
+            while (!pan.Gata) yield return null;
+            var ales = pan.Aleasa;
+            string lupta = pan.Lupta;
+            Destroy(pan.gameObject);
+            if (lupta != null)
+            {
+                var fundal = GetComponentInChildren<ZiNoapte>();
+                if (fundal != null)
+                {
+                    Calatoria.HartaZi = fundal.zi != null ? fundal.zi.sprite : null;
+                    Calatoria.HartaNoapte = fundal.noapte != null ? fundal.noapte.sprite : null;
+                }
+                Calatoria.ScenaHartii = gameObject.scene.name;
+                Calatoria.Lupta(lupta, gameObject.scene.name, b.teren, b.liber,
+                    "Garnizoana e învinsă: podul e liber, iar drumul mare spre sătuc e deschis.",
+                    "Orcii v-au respins de la pod. Ați scăpat răniți, pe malul vostru (TODO: ce se întâmplă la o înfrângere, de hotărât).");
+                yield break;
+            }
+            if (b.Deschisa)
+            {
+                SatNavigare.Instanta.interfata?.Mesaj(Gaseste(b.loc)?.nume ?? "Podul", "Podul e liber: drumul mare spre sătuc e deschis.");
+                yield break;
+            }
+            if (ales != null && !string.IsNullOrEmpty(ales.efecte) && ales.efecte.StartsWith("spre="))
+            {
+                var spre = Gaseste(ales.efecte.Substring(5));
+                if (spre != null) ArataCardul(spre);
+            }
         }
 
         /// <summary>A click on the marker while the group walks: the road seen up close (decided by the author).</summary>

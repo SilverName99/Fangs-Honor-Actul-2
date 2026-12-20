@@ -112,6 +112,6 @@ Colectorul și cei doi paznici erau la poartă în Actul 1. În Actul 2 satul e 
 ## De hotărât pentru Actul 2
 
 - Cine stă acum la poartă (de exemplu câțiva săteni de pază).
-- Ce face Kaia în cele două zile, înainte să plece spre sătuc.
+- ~~Ce face Kaia în cele două zile, înainte să plece spre sătuc.~~ Hotărât de autor (19 decembrie 2026): stă în tabăra ei după programul de mai sus până vorbește Vale cu ea; atunci îi dă harta Sectorului 7 și pleacă la Străjeri, iar tabăra rămâne goală.
 - Unde doarme Roderick, acum că nu mai bea.
 - Ce se schimbă în program în cele două zile de rămas-bun (de exemplu cine îl așteaptă pe Vale și unde).

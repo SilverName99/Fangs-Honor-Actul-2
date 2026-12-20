@@ -1,0 +1,81 @@
+# Portretele din dialoguri, ca în Actul 1 (decis de autor, 19 decembrie 2026: „portretele, Vale în stânga, celălalt în
+# dreapta, cu emoții”): câte unul pentru fiecare emoție. Sunt portretele Actului 1, din folderul „Fangs&Honor Visual
+# Novel/Actul 1/Personaje” (unde nu scrie altfel). Tools/img/portrete_dialog.py le pune în Assets/Art/Dialog/Portrete,
+# ca <cine>_<emoție>.png; o emoție care lipsește arată portretul „normal”.
+# Emoțiile, ca în Actul 1: normal, zambet, trist, speriat, suparat, rade, ranit, plange, inrosit.
+# Finn: în Actul 2 poartă hainele noi, de piele (decis de autor); portretele lui din Actul 1 au hainele vechi, deci
+# deocamdată are un singur portret, cel nou, din interfață, pentru toate emoțiile (TODO: portretele lui cu emoții, în
+# hainele de piele, de generat).
+#
+# portret=<cine>|<emoția>|<imaginea>
+
+portret=vale|normal|Vale Lightfinder/Vale Lightfinder normal.png
+portret=vale|zambet|Vale Lightfinder/Vale zambeste.png
+portret=vale|trist|Vale Lightfinder/Vale Lightfinder trist.png
+portret=vale|speriat|Vale Lightfinder/Vale Lightfinder speriat.png
+portret=vale|suparat|Vale Lightfinder/Vale Lightfinder suparat.png
+portret=vale|ranit|Vale Lightfinder/Vale Lightfinder ranit.png
+
+portret=elian|normal|Fratele Elian/Fratele Elian normal.png
+portret=elian|zambet|Fratele Elian/Elian zambeste.png
+portret=elian|trist|Fratele Elian/Elian trist.png
+portret=elian|speriat|Fratele Elian/Fratele Elian speriat.png
+portret=elian|suparat|Fratele Elian/Fratele Elian furios.png
+
+portret=finn|normal|Assets/Art/Interfata/Fete/Finn_Portret.png
+
+portret=kaia|normal|Kaia & Ember/Kaia normala.png
+portret=kaia|zambet|Kaia & Ember/Kaia zambeste.png
+portret=kaia|trist|Kaia & Ember/Kaia trist.png
+portret=kaia|suparat|Kaia & Ember/Kaia suparata.png
+portret=kaia|speriat|Kaia & Ember/Kaia speriata.png
+portret=kaia|ranit|Kaia & Ember/Kaia ranita.png
+
+portret=roderick|normal|Roderick Lightfinder/Roderick Lightfinder normal.png
+portret=roderick|zambet|Roderick Lightfinder/Roderick zambeste.png
+portret=roderick|trist|Roderick Lightfinder/Roderick trist.png
+portret=roderick|speriat|Roderick Lightfinder/Roderick Lightfinder speriat.png
+portret=roderick|suparat|Roderick Lightfinder/Roderick Lightfinder suparat.png
+portret=roderick|plange|Roderick Lightfinder/Roderick plange.png
+
+portret=bram|normal|Bram Emberforge/Bram Emberforge normal.png
+portret=bram|trist|Bram Emberforge/Bram trist.png
+portret=bram|suparat|Bram Emberforge/Bram Emberforge suparat.png
+portret=bram|speriat|Bram Emberforge/Bram Emberforge speriat.png
+portret=bram|inrosit|Bram Emberforge/Bram inrosit.png
+portret=bram|ranit|Bram Emberforge/Bram Emberforge ranit.png
+
+portret=miriam|normal|Miriam Lightfinder/Miriam Lightfinder normal.png
+portret=miriam|zambet|Miriam Lightfinder/Miriam zambeste.png
+portret=miriam|trist|Miriam Lightfinder/Miriam trist.png
+portret=miriam|plange|Miriam Lightfinder/Miriam plange.png
+portret=miriam|speriat|Miriam Lightfinder/Miriam Lightfinder speriata.png
+portret=miriam|suparat|Miriam Lightfinder/Miriam Lightfinder suparata.png
+
+portret=agnes|normal|Agnes/Agnes normala.png
+portret=agnes|zambet|Agnes/Agnes zambeste.png
+portret=agnes|inrosit|Agnes/Agnes inrosit.png
+portret=agnes|speriat|Agnes/Agnes speriata.png
+portret=agnes|suparat|Agnes/Agnes suparata.png
+
+portret=morwen|normal|Batrana Morwen/ierbareasa_normal.png
+portret=morwen|speriat|Batrana Morwen/ierbareasa_speriat.png
+portret=morwen|suparat|Batrana Morwen/ierbareasa_suparat.png
+portret=morwen|ranit|Batrana Morwen/ierbareasa_ranit.png
+
+portret=lina|normal|Lina/sora_finn_normal.png
+portret=lina|zambet|Lina/Lina zambeste.png
+portret=lina|plange|Lina/Lina plange.png
+portret=lina|speriat|Lina/sora_finn_speriat.png
+portret=lina|suparat|Lina/sora_finn_suparat.png
+
+portret=marta|normal|Marta/mama_finn_normal.png
+portret=marta|speriat|Marta/mama_finn_speriat.png
+portret=marta|suparat|Marta/mama_finn_suparat.png
+portret=marta|ranit|Marta/mama_finn_ranit.png
+
+portret=negustor|normal|Negustorul/Negustor normal.png
+
+portret=jarek|normal|Jarek/contrabandist_normal.png
+portret=jarek|speriat|Jarek/contrabandist_speriat.png
+portret=jarek|suparat|Jarek/contrabandist_suparat.png

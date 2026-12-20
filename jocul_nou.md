@@ -493,6 +493,20 @@ Decis de autor:
   - **Ocolișul**: ~10 zile, cu **mai multe lupte** pe drum, tabere și evenimente.
   - Amândouă învață jucătorul lupta, tabăra și evenimentele.
 - **De hotărât**: rețeta rației; câți orci are garnizoana și cât e taxa; ce se întâmplă dacă lupta de la pod e pierdută; dacă se poate și plăti taxa.
+- **Făcut** (20 decembrie 2026; replicile sunt CIORNE de Claude, cifrele PROVIZORII):
+  - **Dialogurile, ca în Actul 1** (`Surse/Dialog/README.md`):
+    - chenarul, plăcuța numelui și alegerile din Actul 1, iar portretele cu emoții din Actul 1 (Finn, deocamdată cu un singur portret în haine de piele: TODO);
+    - meniul cu „Ce mai faci?”, misiunile (! / ?) și „La revedere.”;
+    - un clic pe oricine din sat, unde îl pune programul.
+  - **Începutul**:
+    - Vale se trezește în camera lui, cu gândurile de după vis;
+    - Elian îi spune de trezire și de Cercul Luminii;
+    - Kaia îi dă harta Sectorului 7, care până atunci e închisă, apoi pleacă la Străjeri și dispare din tabără.
+  - **Pregătirea** (`Surse/Baum/README.md`): munca la câmp, la vaci și la moară, vânătoarea, Agnes și negustorul, pâinea Miriamei, darurile Martei și ale lui Hagen, magazia orcilor de la poartă și somnul în patul lui Vale. Ceasul convoiului scade cu fiecare zi.
+  - **Rațiile din inventar**: se aleg în rucsac o mâncare și o băutură, apoi „Fă rația” sau „Toate”. Rețeta e într-un singur loc, `Assets/Scripts/Sat/Ratia.cs`, sus. Grupul pornește cu 0 rații, 2 pâini și 2 ploști de apă.
+  - **Grupul**: Roderick și Bram vin, dacă le ceri, până la sătuc, apoi se întorc.
+  - **Cele două drumuri** (`Surse/Sector7/README.md`): garnizoana pe hartă (palisada, steagurile, bariera), alegerea la pod, lupta (TODO: câți orci, taxa de 30 de monede, înfrângerea), ocolișul de ~10 zile și evenimentele sigure ale tutorialului pe fiecare drum.
+  - **Fără Kaia la sătuc** și fără pasul ei din misiunea principală. Misiunea principală din carte urmează acum tutorialul.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

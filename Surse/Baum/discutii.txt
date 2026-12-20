@@ -1,7 +1,0 @@
-# Discuțiile din Baum (formatul: Surse/Satuc/discutii.txt). PROVIZORII, propuse de Claude: deocamdată doar negustorul
-# din piață, de la care se cumpără rații pentru drum (10 zile pe jos până la sătucul cu cai: o rație pe om pe zi).
-
-discutie=negustor|negustor||Negustorul|Negustorul își freacă palmele. „Plecați departe? Am pâine, brânză și carne uscată, cât să țină pe drum.”
-optiune=negustor|Cumpărați 6 rații (12 monede)||monede=12|monede=-12;ratii=+6|Vă umple traistele.|negustor
-optiune=negustor|Cumpărați 12 rații (22 de monede)||monede=22|monede=-22;ratii=+12|Vă umple traistele până sus. „Pentru o săptămână bună de mers.”|negustor
-optiune=negustor|Plecați||||

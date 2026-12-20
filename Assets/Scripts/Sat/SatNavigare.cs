@@ -47,14 +47,31 @@ namespace FangsHonor.Sat
             if (cam == null) cam = Camera.main;
             Benzi();
             foreach (var v in vederi) v.gameObject.SetActive(false);
-            Arata(Gaseste(Cerut ?? start));
+            // the act's beginning (decided by the author): Vale wakes up after the dream, in his room, and thinks it over
+            string prima = Cerut ?? start, ramuraInceput = null;
+            var poveste = GetComponent<PovesteaSat>();
+            if (Cerut == null && poveste != null && !string.IsNullOrEmpty(poveste.laInceput) && !Povestea.Are("inceput"))
+            {
+                var f = poveste.laInceput.Split('|');
+                if (Gaseste(f[0]) != null) prima = f[0];
+                ramuraInceput = f.Length > 1 ? f[1] : null;
+                Povestea.Pune("inceput");
+            }
+            Arata(Gaseste(prima));
             Cerut = null;
+            if (ramuraInceput != null) StartCoroutine(Incepe(ramuraInceput));
             Incadreaza(Vector2.zero, 1f);
             if (interfata != null)
             {
                 interfata.inapoi = Inapoi;
                 interfata.mergi = SpreHarta;
             }
+        }
+
+        System.Collections.IEnumerator Incepe(string ramura)
+        {
+            yield return new WaitForSeconds(0.9f);
+            PovesteaSat.DeschideRamura(ramura);
         }
 
         /// <summary>The map's icon (asked by the author: instead of "Înapoi"): up to the map above, or down to the sector.</summary>

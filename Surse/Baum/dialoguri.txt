@@ -1,0 +1,401 @@
+# Dialogurile din Baum, ca în Actul 1 (decis de autor, 19 decembrie 2026): chenarul jos, portretele (Vale în stânga,
+# celălalt în dreapta, cu emoții), numele vorbitorului și alegerile; meniul de discuție: „Ce mai faci?”, misiunile
+# (! nouă, ? în lucru, ? gata) și „La revedere.” Un clic pe cineva din sat pornește discuția; personajele stau unde
+# spune program_personaje.md (Surse/Baum/program.txt și zonele, cu vorbeste=).
+#
+# TOATE REPLICILE SUNT CIORNE (scrise de Claude), de schimbat de autor. Cifrele (prețuri, ore de muncă, ce se primește)
+# sunt PROVIZORII. Citite de Tools/unity/SatBuilder.cs (dialoguri= în Surse/Baum/sat.txt).
+#
+# Formatul:
+#   om=<id>|<numele>|<întrebarea pentru „Ce mai faci?” (gol = „Ce mai faci?”)>|<portretul: gol = al lui, - = fără>|<ultima alegere (gol = „La revedere.”)>
+#   start=<om>|<când>|<ramura>[,<ramura>...]      prima care ține; mai multe ramuri = una la întâmplare
+#   vorba=<om>|<când>|<ramura>                      un răspuns la „Ce mai faci?” (întâi cele neauzite)
+#   meniu=<om>|<textul>|<când>|<efecte>|<ramura>|<semnul misiunii: nou, lucru, gata>
+#   === <ramura> [sfarsit]                          o ramură; „sfarsit” = se încheie fără meniu
+#   <cine> [emoție]: <text>                          o replică (cine: vale, elian, kaia..., „-” = povestitorul)
+#   vale (gând): <text>                              un gând, scris înclinat
+#   ! <efecte>                                       ce se întâmplă la replica de dinainte
+#   > <text> | <când> | <efecte> -> <ramura>         o alegere (-> meniu = înapoi la meniu, -> închide = gata)
+#   -> <ramura>                                      ce urmează (-> sfarsit = se încheie)
+# Emoțiile: normal, zambet, trist, speriat, suparat, rade, ranit, plange, inrosit.
+# Când: semn=a,b; fara=c; azi=x (pus azi); fara_azi=x (încă nu azi); ora=7-11; grup=Roderick; fara_grup=Roderick;
+#   monede=3, ratii=2 (destule; altfel alegerea apare stinsă).
+# Efecte: semn=, monede=, ratii=, viata=, ore=, misiune=, primiti=<ce>, obiect=paine:+2,apa:+1 (merindele rațiilor),
+#   grup=+Roderick@satuc / grup=-Roderick, somn (doarme până dimineața, la 7), vedere=<vederea> (după discuție).
+
+# ======================================================================== cine e cine
+om=elian|Fratele Elian|Ce mai faceți, părinte?|
+om=kaia|Kaia||
+om=miriam|Mama|Ce mai faci, mamă?|
+om=finn|Finn||
+om=roderick|Roderick|Ce mai faci, unchiule?|
+om=bram|Bram||
+om=agnes|Agnes||
+om=negustor|Negustorul||
+om=issem|Fermierul Issem||-
+om=lina|Lina||
+om=marta|Marta||
+om=morwen|Bătrâna Morwen|Ce mai faceți, bunico?|
+om=hagen|Bătrânul Hagen||-
+# locurile unde se poate face ceva (pregătirea de drum)
+om=pat|Patul||-|Lasă.
+om=moara_lucru|Moara||-|Plecați.
+om=magazia|Magazia orcilor||-|Plecați.
+om=vanatoare|Urmele de pe potecă||-|Plecați.
+
+# ======================================================================== trezirea (începutul actului)
+# Vale se trezește în camera lui, după visul cu Osaryon (decis de autor). Visul însuși vine mai târziu (un filmuleț).
+=== trezirea
+vale (gând) trist: Iar visul. Ochiul acela auriu, cât o poartă, și glasul care nu venea de nicăieri.
+vale (gând): Osaryon. Așa a zis că-l cheamă. Mi-a spus de convoiul orcilor și de Altaris.
+vale (gând): Am douăzeci și șase de ani de azi. Fratele Elian ar ști ce înseamnă toate astea: trebuie să vorbesc cu el.
+vale (gând): Și cu Kaia, cât mai e în pădure. Ea știe drumurile mai bine decât oricine.
+! semn=trezit
+-> sfarsit
+
+# ======================================================================== Fratele Elian
+start=elian|fara=vorbit_elian|elian_trezire
+start=elian||elian_salut1,elian_salut2
+
+=== elian_trezire
+elian: Vale. Ai fața cuiva care n-a dormit. Sau care a dormit prea adânc.
+vale trist: Am visat un dragon, părinte. Uriaș, cât un deal. Mi-a spus că îl cheamă Osaryon.
+elian speriat: Ți-a spus numele lui?
+elian: Atunci nu e un vis oarecare. E trezirea. Am căutat-o ani de zile, din sat în sat, și era aici, la tine.
+> Ce e trezirea? -> elian_ce
+> Mi-a spus să merg la Altaris. -> elian_altaris
+
+=== elian_ce
+elian: Unii oameni se nasc legați de dragoni. Legătura doarme în ei, ani de zile, până se trezește. Atunci dragonul le vorbește.
+elian: N-am auzit de nimeni care să fi vorbit cu un dragon înainte să se lege de el. Tu ești primul.
+-> elian_altaris
+
+=== elian_altaris
+vale: Osaryon mi-a spus să merg la Altaris și să-i avertizez de convoiul orcilor.
+elian: Atunci acolo mergem. La Altaris e Cercul Luminii: ei știu ce e trezirea și ce trebuie să faci cu ea. Te duc eu la ei.
+elian zambet: Iar Finn vine și el. Zice că un oraș mare are multe lacăte.
+vale: Când plecăm?
+elian: Când ești gata. Strânge merinde pentru drum: câte o rație de om pe zi. Dar nu zăbovi, Vale. Convoiul nu se oprește să ne aștepte.
+! semn=vorbit_elian
+
+=== elian_salut1
+elian: Pacea fie cu tine, Vale.
+
+=== elian_salut2
+elian zambet: Ai mâncat ceva azi? Un drum lung începe cu o burtă plină.
+
+vorba=elian||elian_vorba1
+vorba=elian||elian_vorba2
+vorba=elian|semn=vorbit_elian|elian_vorba3
+
+=== elian_vorba1
+elian: M-am rugat azi-dimineață pentru drumul nostru. Și pentru cei care rămân.
+
+=== elian_vorba2
+elian trist: Satul încă doarme greu noaptea. Trei zile de libertate nu șterg zece ani de frică.
+
+=== elian_vorba3
+elian: Cercul Luminii o să te întrebe multe. Să le spui ce ai văzut, întocmai cum ai văzut.
+
+meniu=elian|Spune-mi despre Cercul Luminii.|semn=vorbit_elian||elian_cerc|
+meniu=elian|Vreau să-ți spun ceva despre visul meu.|fara=vorbit_elian||elian_trezire|nou
+
+=== elian_cerc
+elian: Sunt preoții care păzesc lumina, în capitală. Au cele mai vechi cărți despre dragoni și despre cei treziți.
+elian: Altaris e departe: cam o lună călare. Pe jos, și mai mult. De aceea ne trebuie cai, de la sătucul de la apus.
+
+# ======================================================================== Kaia (și Ember)
+# Kaia îi dă lui Vale harta Sectorului 7, îi spune de garnizoana de la pod și de sătucul cu cai, apoi pleacă la Străjeri
+# (decis de autor): după discuție nu mai e de găsit în Actul 2.
+start=kaia||kaia_harta
+
+=== kaia_harta
+kaia zambet: Te-ai trezit, deci. Ember a simțit ceva azi-noapte: a mârâit la cer până dimineață.
+vale: Plec la Altaris, Kaia. Trebuie să-i avertizez de convoi.
+kaia: Știu. Fratele Elian mi-a spus. De asta am cercetat împrejurimile cu Ember, zilele astea.
+kaia: Uite: harta Sectorului 7. Am însemnat pe ea tot ce am văzut.
+! semn=harta_sector7;primiti=harta Sectorului 7
+kaia suparat: Pe drumul mare, spre apus, la podul de piatră, orcii au pus o garnizoană. Țin podul și cer taxă de la oricine trece.
+kaia: Dincolo de pod e un sătuc cu cai: stația de cai a regelui. Acolo găsiți cai, ca să ajungeți la Altaris înaintea convoiului.
+> Cât timp avem până ajunge convoiul? -> kaia_convoi
+> Și dacă nu trecem pe la pod? -> kaia_ocolis
+> Vino cu noi, Kaia. -> kaia_strajeri
+
+=== kaia_convoi
+kaia: Cam șaizeci de zile, cât merge de încet. Pe jos până la sătuc, apoi călare, ajungeți cu vreo trei săptămâni înaintea lui. Dacă nu zăboviți.
+> Și dacă nu trecem pe la pod? -> kaia_ocolis
+> Vino cu noi, Kaia. -> kaia_strajeri
+
+=== kaia_ocolis
+kaia: Atunci ocoliți: pe drumul de pe harta soldatului, peste podul ars, pe la poarta de piatră și pe lângă castelul de pe stâncă.
+kaia: Vreo zece zile până la sătuc, în loc de trei și jumătate. Mai lung, dar fără orcii de la pod. Doar fiare, pe acolo.
+> Cât timp avem până ajunge convoiul? -> kaia_convoi
+> Vino cu noi, Kaia. -> kaia_strajeri
+
+=== kaia_strajeri sfarsit
+kaia trist: Nu pot. Șoimul a adus o scrisoare de la Străjeri: pădurile tăcute, animalele moarte fără nicio rană, care nu putrezesc. Au nevoie de mine la hotar.
+kaia zambet: Ne mai vedem, Vale. Sunt sigură de asta. Și ai grijă de Finn: e mai curajos decât e bine pentru el.
+-: Kaia își ia glaiva și fluieră scurt. Ember se ridică de lângă foc, iar amândoi pornesc spre răsărit, printre copaci.
+! semn=kaia_plecata
+
+# ======================================================================== Miriam (mama)
+start=miriam|fara=vorbit_miriam|miriam_prima
+start=miriam||miriam_salut1,miriam_salut2
+
+=== miriam_prima
+miriam: Te-ai trezit. Ai strigat prin somn azi-noapte, știi? Am stat lângă ușa ta până te-ai liniștit.
+vale trist: Am visat ceva, mamă. Trebuie să plec la Altaris.
+miriam trist: Știam că o să vină ziua asta. Tatăl tău avea aceeași privire când pleca.
+miriam: Măcar să nu pleci cu mâna goală. Treci pe la mine dimineața, în bucătărie: îți dau pâine pentru drum.
+! semn=vorbit_miriam
+
+=== miriam_salut1
+miriam zambet: Tu erai? Credeam că e vântul la ușă.
+
+=== miriam_salut2
+miriam: Ai mâncat? Nu-mi spune că da, că te cunosc.
+
+vorba=miriam||miriam_vorba1
+vorba=miriam||miriam_vorba2
+
+=== miriam_vorba1
+miriam zambet: Roderick a trecut ieri pe aici. Nu mai miroase a băutură. A băut ceai cu mine, închipuie-ți.
+
+=== miriam_vorba2
+miriam: Acoperișul nu mai picură. Bram s-a urcat el însuși să-l repare, cu ciocanul în dinți.
+
+meniu=miriam|Pâine pentru drum|semn=vorbit_miriam;fara_azi=paine_miriam;ora=6-11||miriam_paine|
+
+=== miriam_paine
+miriam zambet: Uite, două pâini, încă calde. Și o ploscă cu apă. Să mi-o aduci înapoi, plosca.
+! obiect=paine:+2,apa:+1;semn=paine_miriam
+
+# ======================================================================== Finn
+# Elian și Finn merg sigur cu Vale (decis de autor).
+start=finn|fara=vorbit_finn|finn_vine
+start=finn||finn_salut
+
+=== finn_vine
+finn: Am auzit. Elian zice că te-a lovit un dragon în cap, în somn.
+vale: Cam așa ceva. Plec la Altaris.
+finn zambet: Plecăm. Mama e bine acum, iar Roderick a zis că are grijă de ele. Și Miriam mi-a cusut haine noi, din piele de mistreț: nu le stric prin sat.
+! semn=vorbit_finn
+
+=== finn_salut
+finn: Vale. Gata de drum?
+
+vorba=finn||finn_vorba1
+vorba=finn||finn_vorba2
+
+=== finn_vorba1
+finn: Pe ocoliș sunt fiare, pe drumul mare sunt orci. Eu zic să alegi fiarele: măcar ele nu cer taxă.
+
+=== finn_vorba2
+finn: Lina vrea să vină cu noi. I-am promis o pană de pajură de la Altaris.
+
+# ======================================================================== Roderick
+# Roderick și Bram pot veni doar până la sătuc, apoi se întorc să apere Baumul (decis de autor, provizoriu).
+start=roderick||roderick_salut
+
+=== roderick_salut
+roderick: Nepoate.
+
+vorba=roderick||roderick_vorba1
+vorba=roderick||roderick_vorba2
+
+=== roderick_vorba1
+roderick: Fortul Străjii... Douăzeci de ierni am stat acolo, cu ochii pe stepă. Acum stă gol.
+
+=== roderick_vorba2
+roderick: Nu mai beau. Ceaiul Miriamei e mai amar decât orice rachiu, dar mă ține treaz.
+
+meniu=roderick|Vino cu noi până la sătuc.|fara_grup=Roderick||roderick_vine|
+meniu=roderick|Rămâi în sat, unchiule.|grup=Roderick||roderick_ramane|
+
+=== roderick_vine
+roderick: Până la sătuc, da. Acolo vă luați caii, iar eu mă întorc. Dacă orcii de la pod vin peste sat, cineva trebuie să-l apere.
+! grup=+Roderick@satuc
+
+=== roderick_ramane
+roderick: Cum zici. Aveți grijă pe drum.
+! grup=-Roderick
+
+# ======================================================================== Bram
+start=bram||bram_salut
+
+=== bram_salut
+bram: Vale! Ai venit după vreo lamă nouă?
+
+vorba=bram||bram_vorba1
+vorba=bram||bram_vorba2
+
+=== bram_vorba1
+bram: Bat cuie de trei zile. Satul ăsta s-a apucat să repare tot ce au stricat orcii.
+
+=== bram_vorba2
+bram inrosit: Nicovala n-a mai cântat așa de când eram tânăr. Nici eu, de fapt.
+
+meniu=bram|Vino cu noi până la sătuc.|fara_grup=Bram||bram_vine|
+meniu=bram|Rămâi în sat.|grup=Bram||bram_ramane|
+
+=== bram_vine
+bram: Până la sătuc vin. Vă ascut armele pe drum, iar acolo mă întorc la nicovală. Satul are nevoie de fierar.
+! grup=+Bram@satuc
+
+=== bram_ramane
+bram: Bine. Treceți pe la mine, dacă vă trebuie ceva ascuțit.
+! grup=-Bram
+
+# ======================================================================== Agnes (taverna)
+start=agnes||agnes_salut
+
+=== agnes_salut
+agnes zambet: Vale! Ce-ți pun?
+
+vorba=agnes||agnes_vorba1
+
+=== agnes_vorba1
+agnes zambet: De când au plecat orcii, oamenii râd iar în tavernă. Uitasem cum sună.
+
+meniu=agnes|Cumpără o tocană (3 monede)|monede=3|monede=-3;obiect=tocana:+1|agnes_tocana|
+meniu=agnes|Cumpără o bere (2 monede)|monede=2|monede=-2;obiect=bere:+1|agnes_bere|
+
+=== agnes_tocana
+agnes: Cu orz și ceapă, cum o făcea mama.
+
+=== agnes_bere
+agnes zambet: Să n-o bei pe toată în prima seară.
+
+# ======================================================================== negustorul (piața)
+start=negustor||negustor_salut
+
+=== negustor_salut
+negustor: Plecați departe? Am pâine, carne friptă și apă, cât să țină pe drum.
+
+vorba=negustor||negustor_vorba1
+
+=== negustor_vorba1
+negustor: Drumul mare e închis la pod. Marfa vine greu acum, pe ocolite.
+
+meniu=negustor|Cumpără o pâine (2 monede)|monede=2|monede=-2;obiect=paine:+1|negustor_luat|
+meniu=negustor|Cumpără carne friptă (3 monede)|monede=3|monede=-3;obiect=carne:+1|negustor_luat|
+meniu=negustor|Cumpără o ploscă de apă (1 monedă)|monede=1|monede=-1;obiect=apa:+1|negustor_luat|
+
+=== negustor_luat
+negustor: Bună alegere.
+
+# ======================================================================== Fermierul Issem (câmpurile): munca
+start=issem||issem_salut
+
+=== issem_salut
+issem: Bună ziua, Vale. Pământul nu așteaptă pe nimeni.
+
+vorba=issem||issem_vorba1
+
+=== issem_vorba1
+issem: Anul ăsta am arat pentru noi, nu pentru orci. Altfel se ține plugul.
+
+meniu=issem|Ajută-l la câmp (4 ore)|fara_azi=lucru_camp||issem_camp|
+meniu=issem|Mulge vacile (2 ore)|fara_azi=lucru_vaci||issem_vaci|
+
+=== issem_camp
+-: Patru ore la plug și la snopi. Te dor spatele și palmele.
+! ore=4
+issem: Ia-le, ai muncit pentru ele.
+! obiect=paine:+2;semn=lucru_camp
+
+=== issem_vaci
+-: Două ore la grajd, cu fruntea lipită de flancul cald al vacii.
+! ore=2
+issem: Laptele e al tău. Ai mână bună.
+! obiect=lapte:+2;semn=lucru_vaci
+
+# ======================================================================== Lina, Marta, Morwen, Hagen
+start=lina||lina_salut
+
+=== lina_salut
+lina zambet: Vale! Finn zice că pleacă cu tine departe, departe.
+
+vorba=lina||lina_vorba1
+
+=== lina_vorba1
+lina: Când vă întoarceți, să-mi aduceți o poveste. Una adevărată.
+
+start=marta|fara=dar_marta|marta_dar
+start=marta||marta_salut
+
+=== marta_dar
+marta: Vale. Ai grijă de băiatul meu.
+marta: Am făcut o oală de tocană pentru drum. Nu-i mult, dar vă ține de cald o seară.
+! obiect=tocana:+2;semn=dar_marta
+
+=== marta_salut
+marta: Să vă ferească Dumnezeu pe drum.
+
+start=morwen||morwen_salut
+
+=== morwen_salut
+morwen: Vii după ierburi, băiete? Pe drum, mușețelul e mai bun decât aurul.
+
+vorba=morwen||morwen_vorba1
+
+=== morwen_vorba1
+morwen speriat: Pădurile tăcute... Am mai auzit de ele, demult. Nu-mi plac poveștile care se întorc.
+
+start=hagen|fara=dar_hagen|hagen_dar
+start=hagen||hagen_salut
+
+=== hagen_dar
+hagen: Pleci, deci. Ia sticlele astea de bere. Oricum nu mai câștig la „Masa regelui” de când Roderick nu mai bea.
+! obiect=bere:+2;semn=dar_hagen
+
+=== hagen_salut
+hagen: O partidă de „Masa regelui”? Nu? Atunci drum bun.
+
+# ======================================================================== locurile: somnul, moara, magazia, vânătoarea
+start=pat||pat_gand
+
+=== pat_gand
+vale (gând): Patul meu. Fiecare noapte petrecută aici e o zi luată din ceasul convoiului.
+
+meniu=pat|Dormi până dimineața|ora=18-6||pat_somn|
+
+=== pat_somn sfarsit
+-: Adormi greu, cu gândul la drum. Te trezești cu soarele în ochi.
+! somn
+
+start=moara_lucru||moara_usa
+
+=== moara_usa
+-: Ușa morii e deschisă. Înăuntru, morarul cară saci de făină, singur.
+
+meniu=moara_lucru|Ajută-l la saci (3 ore)|fara_azi=lucru_moara;ora=6-18||moara_saci|
+
+=== moara_saci
+-: Trei ore cu sacii în spinare. Morarul îți dă o pâine din făina proaspătă și o cană de lapte.
+! ore=3;obiect=paine:+1,lapte:+1;semn=lucru_moara
+
+start=magazia|fara=magazia_golita|magazia
+start=magazia||magazia_goala
+
+=== magazia
+-: Sub prelata ruptă de lângă poartă a rămas tributul strâns de orci: saci, butoaie și un cufăr. Sătenii au luat ce era al lor, iar restul l-au lăsat pentru drumul vostru.
+> Luați merindele | | obiect=paine:+3,carne:+3,apa:+3,bere:+1;semn=magazia_golita -> magazia_luat
+> Le lăsați acolo -> închide
+
+=== magazia_luat sfarsit
+-: Umpleți traistele: pâine tare, carne afumată, ploști cu apă.
+
+=== magazia_goala sfarsit
+-: Magazia e goală. A rămas doar mirosul de orc.
+
+start=vanatoare||vanatoare_urme
+
+=== vanatoare_urme
+-: Urme proaspete de căprior, în noroiul potecii.
+
+meniu=vanatoare|Vânați (5 ore)|fara_azi=vanatoare;ora=5-16||vanatoare_vanat|
+
+=== vanatoare_vanat
+-: Cinci ore de pândă printre ferigi. Spre seară prindeți un căprior și îl frigeți pe loc.
+! ore=5;obiect=carne:+3;semn=vanatoare

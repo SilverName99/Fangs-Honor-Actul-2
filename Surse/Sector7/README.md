@@ -212,3 +212,41 @@ Drumul spre gardul putred trecea peste taverna nouă. Acum ocolește taverna pri
 **Conturul Baumului** (`contur=baum`) e cel vechi. Prinde tot satul, în afară de marginea de sud, de la casa lui Finn. Rămâne ca autorul să-l retragă, dacă vrea.
 
 Credite pentru Baumul aranjat de autor: 8 (cele 8 aprobate), deci 4 pe primele două variante, 2 pe zi și 2 pe noapte.
+
+## Garnizoana de la pod și cele două drumuri până la sătuc (decis de autor, 19 decembrie 2026)
+
+Pe drumul mare, la podul de piatră de la apus de Baum, stă o garnizoană de orci care păzește podul și a pus o taxă pe el.
+
+**Pe hartă** (Nano Banana 3, 2K, 2,25 credite din cele 30): bucata din jurul podului e repictată ziua (două variante, aleasă A) și noaptea. Are:
+- o palisadă cu corturi și un foc;
+- steagurile roșii ale orcilor;
+- bariera de pari care închide podul;
+- noaptea, lumina focului.
+
+Bucata, la 440,600–800,802 pe imaginea de 1920×1080, e lipită cu `Tools/img/bucata_pune.py` și dă `generate/v9_zi.png` și `v9_noapte.png`, copiate ca `sector_zi.png` și `sector_noapte.png`.
+
+**Podul de piatră** e un loc nou pe hartă (`sector_loc=pod`). Garnizoana (`sector_bariera=`) ține nodul `pod_piatra`: niciun drum nu trece de el până nu e învinsă.
+- **Un clic pe pod** dă de ales: „Atacați garnizoana” (mergeți la pod) sau „Pe ocoliș” (cardul sătucului, cu drumul pe ocoliș).
+- **La pod** se alege: atacați, plătiți taxa (30 de monede; stinsă dacă nu ajung), plecați pe ocoliș sau mai așteptați.
+- **Lupta** e pe câmpie, cu doi orci, un zdrobitor și un aruncător.
+- **Victoria sau taxa** pun semnul `pod_liber`, iar drumul mare e deschis.
+- **TODO, de hotărât de autor**: câți orci sunt, cât e taxa și ce se întâmplă la o înfrângere. Deocamdată grupul scapă rănit, pe malul lui, și poate încerca din nou.
+
+**Cardul sătucului**, cât e podul închis, spune cu roșu că drumul mare e închis și că drumul arătat e ocolișul.
+
+**Drumurile** (orele după poveste, decise de autor):
+- **prin pod**: Baum–pod, ~25 de ore de mers, deci două zile și două nopți (se ajunge în a treia dimineață); pod–sătuc, ~17,5 ore, deci încă o zi, o noapte și o jumătate de zi;
+- **ocolișul**: ~120 de ore, deci ~10 zile, pe la podul ars și poarta de piatră, apoi un drum nou spre castelul de pe stâncă (30 de ore, prin dealuri), vad și sătuc;
+- **scoase**, ca să fie doar cele două drumuri ale tutorialului: drumul de la răscruce peste vad și drumul din sud, pe la ferma de lângă podul de lemn.
+
+**Tutorialul pe drum** (`sector_ghid=`, provizoriu): pe fiecare drum vin sigur câteva evenimente, după primele trei ore de mers ale zilei:
+- **prin pod**: călătorul în ziua 1, mistrețul în ziua 2, apoi lupta grea de la pod;
+- **pe ocoliș**: lupii (luptă) în ziua 2, călătorul în ziua 4, căruța în ziua 6, mistrețul în ziua 8.
+
+Restul, ca până acum: evenimentele la întâmplare, taberele în fiecare noapte și lupii de noapte.
+
+**Roderick și Bram**, dacă vin, pleacă înapoi la Baum când grupul ajunge la sătuc.
+
+**Fortul Străjii** rămâne, cu textul „fosta garnizoană a lui Roderick”. Tabăra militară nu mai e nicăieri: nici pe hartă, nici în locuri.
+
+Calendarul rămâne „Luni, 15 Brumărel · 1112”.

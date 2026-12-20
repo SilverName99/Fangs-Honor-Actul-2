@@ -14,3 +14,7 @@ lumina=230|130|100|0|24|0.3|0|1
 lumina=1580|300|70|5|23|0.3|0|1
 lumina=210|600|60|5|23|0.3|0|1
 praf=330|420|200|260|-20|7|17|4
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=morwen|Bătrâna Morwen|morwen
+vorbeste=lina|Lina|lina

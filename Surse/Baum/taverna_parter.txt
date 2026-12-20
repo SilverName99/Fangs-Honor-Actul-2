@@ -34,3 +34,10 @@ lumina=1618|573|46|0|24|0.3|0|1
 lumina=456|774|60|0|24|0.35|0|1
 foc=1880|640|110|0|24
 praf=400|560|260|520|18|8|17|5
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=agnes_dimineata|Agnes|agnes
+vorbeste=agnes|Agnes|agnes
+vorbeste=roderick|Roderick|roderick
+vorbeste=roderick_seara|Roderick|roderick
+vorbeste=bram|Bram|bram

@@ -15,3 +15,10 @@ personaj=lina_seara|Surse/Baum/casa_finn/sora_finn_casa_finn_interior.png|0.8377
 foc=160|575|110|6|23
 lumina=160|520|300|6|23|0.3|0|1
 praf=1580|300|240|300|-25|8|16|4
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=marta|Marta|marta
+vorbeste=finn_dimineata|Finn|finn
+vorbeste=finn|Finn|finn
+vorbeste=lina|Lina|lina
+vorbeste=lina_seara|Lina|lina

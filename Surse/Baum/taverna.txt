@@ -31,3 +31,7 @@ lilieci=1820|260|18.5|5
 licurici=900|960|1500|120|3
 ceata=0.45|5|10.5|900|1080
 nori=0.22|12
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=hagen|Bătrânul Hagen|hagen
+vorbeste=agnes_afara|Agnes|agnes

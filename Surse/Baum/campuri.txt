@@ -22,3 +22,6 @@ licurici=1300|800|700|160|3
 licurici=500|700|600|100|2
 nori=0.3|12
 ceata=0.6|5|10.5|300|900
+
+# cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=issem|Fermierul Issem|issem

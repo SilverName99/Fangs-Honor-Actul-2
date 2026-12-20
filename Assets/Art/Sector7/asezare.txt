@@ -3,6 +3,7 @@ fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
 contur_baum|1040.77|600.33|2.0000
 contur_castel|548.10|303.98|2.0000
+contur_pod|473.98|619.99|2.0000
 contur_satuc|-35.01|495.03|2.0000
 contur_copac|1288.06|403.02|2.0000
 contur_tabara_kaiei|1062.08|503.02|2.0000

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace FangsHonor.Lupta
@@ -6,10 +7,11 @@ namespace FangsHonor.Lupta
     /// <summary>
     /// The group outside the fight (interfata_actul2.md: now the whole group counts, not only Vale): who is in it, with
     /// their health, armour and states as they are now, the rations (one a day for each, decided by the author), the
-    /// coins, and how many days the orcs' convoy still has to Altaris (proposed by Claude). The group is the one who
-    /// leaves Baum: Vale, Elian and Finn (decided by the author: only Elian and Finn go with Vale). PROVISIONAL: rested,
-    /// with 18 rations and 42 coins, the convoy about 60 days away on day 1 (jocul_nou.md, „Socoteala zilelor”), until
-    /// the story says what they carry. Back to its start at each Play.
+    /// coins, and how many days the orcs' convoy still has to Altaris (proposed by Claude). Elian and Finn go with Vale
+    /// for sure; the player chooses who else (decided by the author, 19 December 2026): Roderick and Bram may come only
+    /// as far as the hamlet, then go back to guard Baum (PROVISIONAL); Kaia has left for the Wardens. The rations are
+    /// made in Baum from the inventory (Sat/Ratia.cs), so the group starts with none. PROVISIONAL: rested, 42 coins, the
+    /// convoy about 60 days away on day 1 (jocul_nou.md, „Socoteala zilelor”). Back to its start at each Play.
     /// </summary>
     public static class Grupul
     {
@@ -49,7 +51,44 @@ namespace FangsHonor.Lupta
         /// <summary>In order, as they stand in the group (the one who leads first).</summary>
         static readonly string[] k_Cine = { "Vale", "Fratele Elian", "Finn" };
 
+        /// <summary>The most in a group (decided by the author).</summary>
+        public const int Maxim = 6;
+
         static List<Membru> s_Membri;
+
+        /// <summary>Who came only as far as a place, and goes back from it (Roderick and Bram: to the hamlet).</summary>
+        static readonly Dictionary<string, string> s_PanaLa = new Dictionary<string, string>();
+
+        public static bool InGrup(string nume) => Membri.Any(m => m.fisa != null && m.fisa.nume == nume);
+
+        /// <summary>Takes someone into the group (by his fighter's name), as far as <paramref name="panaLa"/> (a place's
+        /// id; null = all the way). False = he isn't one who can join, or the group is full.</summary>
+        public static bool Adauga(string nume, string panaLa = null)
+        {
+            if (InGrup(nume) || Membri.Count >= Maxim) return false;
+            var f = ListaLuptatori.Incarca()?.aliati.Find(x => x != null && x.nume == nume);
+            if (f == null) return false;
+            s_Membri.Add(new Membru { fisa = f, viata = f.viata, armura = f.armura });
+            if (!string.IsNullOrEmpty(panaLa)) s_PanaLa[nume] = panaLa;
+            return true;
+        }
+
+        public static bool Scoate(string nume)
+        {
+            s_PanaLa.Remove(nume);
+            return Membri is List<Membru> l && l.RemoveAll(m => m.fisa != null && m.fisa.nume == nume) > 0;
+        }
+
+        /// <summary>The group has got to a place: who came only this far leaves it (their names).</summary>
+        public static List<string> LaSosire(string loc)
+        {
+            var pleaca = s_PanaLa.Where(kv => kv.Value == loc).Select(kv => kv.Key).ToList();
+            foreach (var n in pleaca) Scoate(n);
+            return pleaca;
+        }
+
+        /// <summary>Where someone goes back from (null = he goes all the way).</summary>
+        public static string PanaUnde(string nume) => s_PanaLa.TryGetValue(nume, out var l) ? l : null;
 
         /// <summary>How much each one trusts Vale, 0..5 (PROVISIONAL, proposed by Claude, until Act 1's trust is carried
         /// over); the camp raises it (Vale's Vorba bună, Roderick's story).</summary>
@@ -60,7 +99,7 @@ namespace FangsHonor.Lupta
 
         public static void CresteIncrederea(string nume, int cat) => Incredere[nume] = Mathf.Clamp(IncredereaLui(nume) + cat, 0, IncredereMax);
 
-        public static int Ratii = 18;
+        public static int Ratii = 0;
         public static int Monede = 42;
 
         /// <summary>The firewood carried, in armfuls: one burns each night at the camp (PROVISIONAL: 2 at the start).</summary>
@@ -71,8 +110,9 @@ namespace FangsHonor.Lupta
         static void DeLaInceput()
         {
             s_Membri = null;
+            s_PanaLa.Clear();
             Incredere.Clear();
-            Ratii = 18;
+            Ratii = 0;
             Monede = 42;
             Lemne = 2;
         }
