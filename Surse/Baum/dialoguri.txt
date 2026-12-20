@@ -38,7 +38,6 @@ om=marta|Marta||
 om=morwen|Bătrâna Morwen|Ce mai faceți, bunico?|
 om=hagen|Bătrânul Hagen||-
 # locurile unde se poate face ceva (pregătirea de drum)
-om=pat|Patul||-|Lasă.
 om=moara_lucru|Moara||-|Plecați.
 om=magazia|Magazia orcilor||-|Plecați.
 om=vanatoare|Urmele de pe potecă||-|Plecați.
@@ -353,17 +352,6 @@ hagen: Pleci, deci. Ia sticlele astea de bere. Oricum nu mai câștig la „Masa
 hagen: O partidă de „Masa regelui”? Nu? Atunci drum bun.
 
 # ======================================================================== locurile: somnul, moara, magazia, vânătoarea
-start=pat||pat_gand
-
-=== pat_gand
-vale (gând): Patul meu. Fiecare noapte petrecută aici e o zi luată din ceasul convoiului.
-
-meniu=pat|Dormi până dimineața|ora=18-6||pat_somn|
-
-=== pat_somn sfarsit
--: Adormi greu, cu gândul la drum. Te trezești cu soarele în ochi.
-! somn
-
 start=moara_lucru||moara_usa
 
 === moara_usa

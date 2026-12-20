@@ -1,0 +1,38 @@
+"""Act 1's interface pieces the author asked for in Act 2 (20 December 2026: the buttons, the dialogue, the small panel,
+the chest and the backpack, the book, "as in Act 1"; the author allowed Act 1's interface to be used as it is):
+copied as they are into Assets/Resources/Actul1, where the interface loads them by name.
+
+    python Tools/img/interfata_actul1.py
+"""
+import os
+import shutil
+
+ACT1 = os.path.join(os.path.expanduser('~'), 'Desktop', 'Fangs&Honor Visual Novel', 'Actul 1')
+OUT = 'Assets/Resources/Actul1'
+PIESE = [
+    # the buttons of the screen (square, at the top right) and the plate ("Înapoi", the date)
+    'Interfata/pe harta/ui_hud_buton.png', 'Interfata/pe harta/ui_hud_buton_hover.png',
+    'Interfata/pe harta/ui_hud_placuta.png', 'Interfata/pe harta/ui_hud_ceas.png',
+    'Interfata/pe harta/ui_icon_inventar.png', 'Interfata/pe harta/ui_icon_personaje.png',
+    'Interfata/pe harta/ui_icon_meniu.png', 'Interfata/pe harta/ui_icon_ecran.png', 'Interfata/pe harta/ui_icon_inapoi.png',
+    # the dialogue's eye
+    'Interfata/Dialog/ui_icon_ochi.png',
+    # the small panel (Dormi, "N-ai loc") and its parchment buttons
+    'Evenimente/Shopping/ui_panou.png', 'Interfata/Meniu/ui_meniu_buton.png', 'Interfata/Meniu/ui_meniu_buton_hover.png',
+    # the chest and the backpack
+    'Interfata/Inventar/ui_inventar_fundal.png', 'Interfata/Inventar/ui_inventar_foaie.png',
+    'Interfata/Inventar/ui_inventar_semn.png', 'Interfata/Inventar/ui_slot.png', 'Interfata/Inventar/ui_slot_hover.png',
+    # the book
+    'Interfata/Cartea/Cartea.png',
+]
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for p in PIESE:
+        shutil.copyfile(os.path.join(ACT1, p), os.path.join(OUT, os.path.basename(p)))
+    print(len(PIESE), 'pieces copied into', OUT)
+
+
+if __name__ == '__main__':
+    main()

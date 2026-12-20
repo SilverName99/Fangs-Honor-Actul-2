@@ -31,6 +31,8 @@ namespace FangsHonor.Sat
         static Color Gri => new Color(0.73f, 0.73f, 0.73f);
 
         static DialogSat s_Activ;
+        static Forme s_FormeCache;
+        static Forme s_Forme => s_FormeCache ??= new Forme();
 
         public static bool Deschis => s_Activ != null;
 
@@ -53,6 +55,8 @@ namespace FangsHonor.Sat
         readonly List<(string text, bool bine)> m_Primite = new List<(string, bool)>();
         string m_DupaVedere;
         float m_Pulsa;
+        Image m_Umbra, m_Ochi, m_OchiHalo;
+        bool m_Ascuns;
 
         // ---------------------------------------------------------------- starting and closing
 
@@ -112,8 +116,21 @@ namespace FangsHonor.Sat
             return d;
         }
 
+        // the eye: the frame, the portraits and the dark backdrop away, so the scene shows; back with any click
+        void Ascunde(bool da)
+        {
+            m_Ascuns = da;
+            m_Caseta.gameObject.SetActive(!da);
+            m_Stanga.gameObject.SetActive(!da);
+            m_Dreapta.gameObject.SetActive(!da);
+            m_Umbra.color = new Color(0f, 0f, 0f, da ? 0.001f : FonturiActul1.Voal(0.45f));
+            m_Ochi.color = da ? Color.white : new Color(1f, 1f, 1f, 0.7f);
+            m_OchiHalo.color = new Color(1f, 0.78f, 0.31f, da ? 0.8f : 0f);
+        }
+
         void Inchide()
         {
+            m_Ui.AscundeHud(false);
             if (s_Activ == this) s_Activ = null;
             PovesteaSat.PuneDeschisa(false);
             StopAllCoroutines();
@@ -124,6 +141,7 @@ namespace FangsHonor.Sat
 
         void OnDestroy()
         {
+            if (m_Ui != null) m_Ui.AscundeHud(false);
             if (s_Activ == this)
             {
                 s_Activ = null;
@@ -136,9 +154,10 @@ namespace FangsHonor.Sat
         void Construieste()
         {
             // the scene behind darkens a little, so the eye stays on the talk
-            var umbra = Ui.Imagine("Umbra", m_Root, null, new Color(0f, 0f, 0f, 0.45f));
+            var umbra = Ui.Imagine("Umbra", m_Root, null, new Color(0f, 0f, 0f, FonturiActul1.Voal(0.45f)));
             Ui.Umple(umbra.rectTransform, -20f, -20f);
-            LaMouse.Pe(umbra.gameObject).clic = () => m_Continua = true;
+            m_Umbra = umbra;
+            LaMouse.Pe(umbra.gameObject).clic = () => { if (m_Ascuns) Ascunde(false); else m_Continua = true; };
 
             m_Stanga = Ui.Imagine("Stanga", m_Root, null);
             m_Stanga.preserveAspect = true;
@@ -152,8 +171,10 @@ namespace FangsHonor.Sat
             // the frame: dark inside, Act 1's gold frame over it
             m_Caseta = Ui.Nou("Caseta", m_Root);
             Ui.Pune(m_Caseta, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(k_Latime, 430f * k), new Vector2(0f, 30f));
-            var fund = Ui.Imagine("Fund", m_Caseta, null, new Color(18f / 255f, 12f / 255f, 7f / 255f, 0.86f));
-            Ui.Umple(fund.rectTransform, 14f, 14f);
+            // Act 1: the dark inside reaches 6 px from the frame's outer edge, with round corners (.caseta::before)
+            var fund = Ui.Imagine("Fund", m_Caseta, s_Forme.rotunjit, new Color(18f / 255f, 12f / 255f, 7f / 255f, FonturiActul1.Voal(0.72f)));
+            fund.type = Image.Type.Sliced;
+            Ui.Umple(fund.rectTransform, 6f, 6f);
             LaMouse.Pe(fund.gameObject).clic = () => m_Continua = true;
             var rama = Ui.Imagine("Rama", m_Caseta, m_P.dialogChenar != null ? m_P.dialogChenar : m_Tema.fereastra);
             rama.type = Image.Type.Sliced;
@@ -170,16 +191,19 @@ namespace FangsHonor.Sat
             // the speaker's name on its plate, over the frame's top edge
             var placa = Ui.Imagine("Nume", m_Caseta, m_P.dialogNume != null ? m_P.dialogNume : (m_Tema.banda != null ? m_Tema.banda : m_Tema.placa));
             placa.raycastTarget = false;
+            placa.type = Image.Type.Sliced;
+            placa.pixelsPerUnitMultiplier = 1f / k;
             m_NumePlaca = placa.rectTransform;
-            Ui.Pune(m_NumePlaca, new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(739f * k * 0.82f, 112f * k * 0.82f), new Vector2(44f, 0f));
-            m_Nume = Ui.Umbra(Ui.Text("Text", m_NumePlaca, "", 27f, Crem, TextAlignmentOptions.Center, m_Tema.FontTitlu));
+            Ui.Pune(m_NumePlaca, new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(739f * k, 112f * k), new Vector2(36f, 0f));
+            m_Nume = Ui.Text("Text", m_NumePlaca, "", 28f, Crem, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(m_Tema.font));
             m_Nume.textWrappingMode = TextWrappingModes.NoWrap;
-            Ui.Umple(m_Nume.rectTransform, 30f, 2f);
+            Ui.Umple(m_Nume.rectTransform, 20f, 0f);
 
-            m_Text = Ui.Umbra(Ui.Text("Replica", m_Caseta, "", k_TextMarime, Crem, TextAlignmentOptions.TopLeft, m_Tema.font), 0.6f);
+            // the line: Georgia 32, line height 1.4, cream (Act 1's .caseta: padding 44 50 26)
+            m_Text = Ui.Text("Replica", m_Caseta, "", k_TextMarime, Crem, TextAlignmentOptions.TopLeft, FonturiActul1.Georgia(m_Tema.font));
             m_Text.richText = true;
-            m_Text.lineSpacing = -4f;
-            Ui.Pune(m_Text.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(k_Latime - 110f, 100f), new Vector2(55f, -48f));
+            m_Text.lineSpacing = 16f;
+            Ui.Pune(m_Text.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(k_Latime - 100f, 100f), new Vector2(50f, -44f));
 
             // the choices, under the line; more than three scroll
             m_Vizor = Ui.Nou("Alegeri", m_Caseta);
@@ -199,8 +223,27 @@ namespace FangsHonor.Sat
             m_Sageata = Ui.Imagine("Sageata", m_Caseta, m_P.dialogSageata);
             m_Sageata.preserveAspect = true;
             m_Sageata.raycastTarget = false;
-            Ui.Pune(m_Sageata.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(416f * k * 0.5f, 160f * k * 0.5f), new Vector2(-30f, 18f));
+            Ui.Pune(m_Sageata.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(416f * k * 0.5f, 160f * k * 0.5f), new Vector2(-26f, 14f));
             if (m_P.dialogSageata == null) m_Sageata.enabled = false;
+
+            // the eye, at the bottom left (Act 1: 84 × 84, half seen; brighter and glowing under the mouse): it hides
+            // the frame and the portraits so the scene shows; another click anywhere brings them back
+            var ochi = Ui.Imagine("Ochi", m_Root, FonturiActul1.Piesa("ui_icon_ochi"), new Color(1f, 1f, 1f, 0.7f));
+            ochi.preserveAspect = true;
+            Ui.Pune(ochi.rectTransform, Vector2.zero, Vector2.zero, new Vector2(84f, 84f), new Vector2(30f, 30f));
+            var halo = Ui.Imagine("Halou", ochi.rectTransform, s_Forme.halo, new Color(1f, 0.78f, 0.31f, 0f));
+            halo.raycastTarget = false;
+            Ui.Umple(halo.rectTransform, -22f, -22f);
+            halo.transform.SetAsFirstSibling();
+            var lmo = LaMouse.Pe(ochi.gameObject);
+            lmo.intra = () => { ochi.color = Color.white; halo.color = new Color(1f, 0.78f, 0.31f, 0.8f); };
+            lmo.iese = () => { if (!m_Ascuns) { ochi.color = new Color(1f, 1f, 1f, 0.7f); halo.color = new Color(1f, 0.78f, 0.31f, 0f); } };
+            lmo.clic = () => Ascunde(!m_Ascuns);
+            m_Ochi = ochi;
+            m_OchiHalo = halo;
+
+            // the screen's buttons, the way back and the clock hide while one talks (Act 1)
+            m_Ui.AscundeHud(true);
 
             // what was received, rising over the frame (on the village's canvas: it outlives the talk)
             m_Castiguri = Ui.Nou("Primite", m_Ui.Panza);
@@ -251,8 +294,10 @@ namespace FangsHonor.Sat
             bool cuNume = r != null && !string.IsNullOrEmpty(r.cine);
             m_NumePlaca.gameObject.SetActive(cuNume);
             m_Nume.text = cuNume ? NumeAl(r.cine) : "";
-            m_Text.text = r == null ? "" : r.gand ? $"<i>{r.text}</i>" : r.text;
-            m_Text.fontStyle = FontStyles.Normal;
+            m_Text.text = r == null ? "" : r.text;
+            bool gand = r != null && r.gand;
+            m_Text.font = gand ? FonturiActul1.GeorgiaItalic(m_Tema.font) : FonturiActul1.Georgia(m_Tema.font);
+            m_Text.color = gand ? new Color(216f / 255f, 204f / 255f, 178f / 255f) : Crem;
 
             // the choices
             foreach (Transform c in m_Lista) Destroy(c.gameObject);
@@ -281,7 +326,7 @@ namespace FangsHonor.Sat
         {
             string deCeNu = Calatoria.DeCeNu(new Calatoria.Optiune { cere = a.cere });
             bool poate = deCeNu == null;
-            var b = Ui.Imagine("Alegere " + (i + 1), m_Lista, m_P.dialogAlegere != null ? m_P.dialogAlegere : m_Tema.placa, poate ? Color.white : new Color(0.6f, 0.58f, 0.55f));
+            var b = Ui.Imagine("Alegere " + (i + 1), m_Lista, m_P.dialogAlegere != null ? m_P.dialogAlegere : m_Tema.placa, poate ? Color.white : new Color(0.6f, 0.58f, 0.55f, 0.8f));
             b.type = Image.Type.Sliced;
             b.pixelsPerUnitMultiplier = 1f / k;
             var rt = b.rectTransform;
@@ -289,7 +334,7 @@ namespace FangsHonor.Sat
             rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0f, 1f);
             rt.sizeDelta = new Vector2(2126f * k, h);
-            rt.anchoredPosition = new Vector2(12f, y);
+            rt.anchoredPosition = new Vector2(10f, y);
             // the hover: Act 1's glowing choice, its own size, over the choice and under its words
             Image sub = null;
             if (m_P.dialogAlegereSub != null)
@@ -299,19 +344,20 @@ namespace FangsHonor.Sat
                 Ui.Pune(sub.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(2165f * k, 129f * k), Vector2.zero);
                 sub.gameObject.SetActive(false);
             }
-            string semn = a.semn == "nou" ? $" <color=#{ColorUtility.ToHtmlStringRGB(Auriu)}><b>!</b></color>"
-                        : a.semn == "gata" ? $" <color=#{ColorUtility.ToHtmlStringRGB(Auriu)}><b>?</b></color>"
-                        : a.semn == "lucru" ? $" <color=#{ColorUtility.ToHtmlStringRGB(Gri)}><b>?</b></color>" : "";
+            string semn = a.semn == "nou" ? $"  <color=#FFCF4A><size=115%><b>!</b></size></color>"
+                        : a.semn == "gata" ? $"  <color=#FFCF4A><size=115%><b>?</b></size></color>"
+                        : a.semn == "lucru" ? $"  <color=#B9B9B9><size=115%><b>?</b></size></color>" : "";
             string text = $"{i + 1}. {a.text}{semn}" + (poate ? "" : $" <size=80%><i>({deCeNu})</i></size>");
-            var t = Ui.Umbra(Ui.Text("Text", rt, text, k_AlegereMarime, poate ? Crem : new Color(0.7f, 0.66f, 0.6f), TextAlignmentOptions.MidlineLeft, m_Tema.font), 0.6f);
+            var t = Ui.Text("Text", rt, text, 28f, poate ? Crem : new Color(0.7f, 0.66f, 0.6f), TextAlignmentOptions.MidlineLeft, FonturiActul1.Georgia(m_Tema.font));
             t.richText = true;
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.overflowMode = TextOverflowModes.Ellipsis;
-            Ui.Umple(t.rectTransform, 26f, 0f);
+            Ui.Umple(t.rectTransform, 24f, 0f);
             if (!poate) return;
             var lm = LaMouse.Pe(b.gameObject);
-            lm.intra = () => { if (sub != null) sub.gameObject.SetActive(true); else b.color = new Color(1.2f, 1.15f, 1.05f); };
-            lm.iese = () => { if (sub != null) sub.gameObject.SetActive(false); else b.color = Color.white; };
+            // Act 1: under the mouse the plain picture goes and the glowing one comes, no fading
+            lm.intra = () => { if (sub != null) { sub.gameObject.SetActive(true); b.color = new Color(1f, 1f, 1f, 0f); } else b.color = new Color(1.2f, 1.15f, 1.05f); };
+            lm.iese = () => { if (sub != null) sub.gameObject.SetActive(false); b.color = Color.white; };
             lm.clic = () => m_Ales = i;
         }
 
@@ -332,7 +378,7 @@ namespace FangsHonor.Sat
             if (m_Sageata != null && m_Sageata.gameObject.activeSelf)
             {
                 m_Pulsa += Time.unscaledDeltaTime;
-                m_Sageata.color = new Color(1f, 1f, 1f, 0.55f + 0.45f * (0.5f + 0.5f * Mathf.Sin(m_Pulsa * 5.2f)));
+                m_Sageata.color = new Color(1f, 1f, 1f, 0.725f + 0.275f * Mathf.Cos(m_Pulsa * Mathf.PI * 2f / 1.2f));
             }
         }
 

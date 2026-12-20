@@ -89,6 +89,20 @@ namespace FangsHonor.Sat
             return s_Purtat.TryGetValue(Cheie(m), out var d) && d.TryGetValue(loc, out var p) ? p : null;
         }
 
+        /// <summary>Takes a piece out of the backpack (into the chest, thrown away); false = it isn't there.</summary>
+        public static bool DinRucsac(Piesa p)
+        {
+            var r = Rucsac;   // makes it, if not yet
+            return p != null && s_Rucsac.Remove(p);
+        }
+
+        /// <summary>Puts a piece in the backpack (out of the chest).</summary>
+        public static void InRucsac(Piesa p)
+        {
+            var r = Rucsac;
+            if (p != null && !s_Rucsac.Contains(p)) s_Rucsac.Add(p);
+        }
+
         public static IReadOnlyList<Piesa> Rucsac
         {
             get

@@ -223,7 +223,8 @@ namespace FangsHonor.Sat
                 m_Sector.Clic(t);
                 return;
             }
-            // someone to talk to (PovesteaSat)
+            // a place's action (the bed, the chest), else someone to talk to (PovesteaSat)
+            if (!string.IsNullOrEmpty(t.discutie) && t.discutie.StartsWith("@") && interfata != null && interfata.Actiune(t.discutie)) return;
             if (!string.IsNullOrEmpty(t.discutie) && string.IsNullOrEmpty(t.vedere))
             {
                 if (!PovesteaSat.Deschide(t.discutie)) interfata?.Mesaj(t.nume, "Acum nu are nimic de spus.");

@@ -349,3 +349,33 @@ Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar refer
   - pe un drum de multe zile desenat scurt, nopțile apropiate se adună într-un singur cort, cu numărul lor;
   - iconița hărții se ascunde cât e deschisă tabăra de noapte.
 
+
+## A patra trecere: ca în Actul 1 (20 decembrie 2026, cerută de autor)
+
+Piesele Actului 1 sunt în `Assets/Resources/Actul1` (`Tools/img/interfata_actul1.py`), iar mărimile sunt cele din Actul 1, pe scena de 1920×1080. Fonturile și piesele le dă `Assets/Scripts/Interfata/FonturiActul1.cs`:
+- **Georgia**, fontul Actului 1, e a Microsoft, deci nu intră în repo. Jocul o ia din Windows cât rulează; unde nu e, rămâne fontul temei.
+- **Caveat și Dancing Script** (OFL) sunt în `Assets/Fonts`.
+- **Semnele ✓ și ▸** vin din Segoe UI Symbol, tot din Windows, pentru că scrisul de mână nu le are.
+
+Ce s-a schimbat:
+- **Dialogul** (`DialogSat.cs`):
+  - fundalul casetei are colțuri rotunjite și ajunge la 6 px de marginea ramei (`Forme.rotunjit`);
+  - textul e Georgia 32, iar gândurile, Georgia italic;
+  - numele e pe placa Actului 1, iar ochiul stă jos în stânga;
+  - alegerile își schimbă imaginea sub mouse;
+  - săgeata pulsează;
+  - cât se vorbește, se ascunde toată interfața (`InterfataSat.AscundeHud`).
+- **Butoanele pătrate și „Înapoi”** sunt ale casei din Actul 1: 102×102, iar sub mouse e imaginea luminată, la 116.
+- **Panoul mic** (`PanouMic.cs`) e tabla cu banda albastră și butoanele de pergament, câte două pe rând. Îl folosesc „Dormi” (patul: `vorbeste=pat|Patul|@dormi`) și „N-ai loc pentru…”.
+- **Cufărul și rucsacul** (`CufarulSat.cs`, `Rucsacul.cs`):
+  - ecranul e al Actului 1;
+  - un clic pe un obiect îl arată în căsuța de jos, cu ce se poate face cu el;
+  - obiectele se trag între foi;
+  - ce nu încape așteaptă în capul rucsacului, cu „Ia-l” și „Lasă-l”;
+  - ce primește grupul dintr-un dialog sau eveniment intră cât încape (`Rucsacul.Primeste`).
+- **Cartea, la misiuni** (`CarteaJocului.cs`) e pagina Actului 1. Cartea e puțin mai mică și mai sus, iar „Închide” e dedesubt, pe pergament.
+- **Strălucirea locurilor** are un material al ei (`Assets/Shaders/Stralucire.shader`, `Assets/Art/Baum/Efecte/Stralucire.mat`).
+
+**De ce ieșeau mai tari decât în Actul 1.** Browserul amestecă culorile în sRGB, iar proiectul, în spațiu liniar. Așa, aceeași transparență iese altfel:
+- **Lumina** iese mai tare. Strălucirea de 0,3 se vedea aproape ca una de 0,5, de aceea părea groasă. Shaderul ridică transparența la puterea 1,4 (`_Gama`); așa iese aproape ca în Actul 1 pe fundalurile din Baum.
+- **Umbra** iese mai slabă. Voalul negru de 0,45 de sub dialog lăsa scena la 77% din lumină, nu la 55%. `FonturiActul1.Voal` dă transparența care întunecă la fel ca în Actul 1: 1 − (1 − a)^2,2. Peste negru, potrivirea e exactă.

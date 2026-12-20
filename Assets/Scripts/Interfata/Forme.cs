@@ -25,6 +25,29 @@ namespace FangsHonor.Interfata
         /// <summary>A soft dark blot, darkest in the middle (the shadow under feet, in the frames of the interface).</summary>
         public readonly Sprite pata = Pata();
 
+        /// <summary>A rectangle with round corners (16 px), sliced: it stretches to any size and keeps its corners (the
+        /// dark inside of Act 1's dialogue frame: border-radius 16px).</summary>
+        public readonly Sprite rotunjit = Rotunjit(16);
+
+        static Sprite Rotunjit(int r)
+        {
+            int n = r * 2 + 4;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "Rotunjit", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    // distance outside the rounded corner's arc (only the corners are round)
+                    float cx = Mathf.Clamp(x + 0.5f, r, n - r), cy = Mathf.Clamp(y + 0.5f, r, n - r);
+                    float d = Mathf.Sqrt((x + 0.5f - cx) * (x + 0.5f - cx) + (y + 0.5f - cy) * (y + 0.5f - cy));
+                    float a = Mathf.Clamp01(r + 0.5f - d);
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false);
+            return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(r + 1, r + 1, r + 1, r + 1));
+        }
+
         static Sprite Pata()
         {
             const int n = 128;

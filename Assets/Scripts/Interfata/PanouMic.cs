@@ -1,0 +1,117 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace FangsHonor.Interfata
+{
+    /// <summary>
+    /// Act 1's small panel (asked by the author, 20 December 2026: "Dormi", "N-ai loc pentru…" as in Act 1): the board
+    /// with the blue band (ui_panou, 860 × 669 on the 1920 × 1080 stage) over a darkened screen, its title on the band
+    /// (Georgia 700 34, #f3dfae), a text (28, #2a1a0e) and the parchment buttons, two to a row (ui_meniu_buton, 300 × 120,
+    /// Georgia 700 24; their glowing picture under the mouse). A click beside it closes it, unless it must be answered.
+    /// </summary>
+    public class PanouMic : MonoBehaviour
+    {
+        public static PanouMic Deschis { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Uita() => Deschis = null;
+
+        /// <summary>Shows a panel on <paramref name="panza"/>: its title (null = none), its text (null = none) and its
+        /// buttons; each button closes it, then does what it says. <paramref name="fix"/>: a click beside it doesn't close it.</summary>
+        public static PanouMic Arata(RectTransform panza, TMP_FontAsset altfel, string titlu, string text, bool fix, params (string text, Action clic)[] butoane)
+        {
+            if (Deschis != null) Destroy(Deschis.gameObject);
+            var root = Ui.Nou("Panoul mic", panza);
+            Ui.Umple(root);
+            root.SetAsLastSibling();
+            var p = root.gameObject.AddComponent<PanouMic>();
+            Deschis = p;
+            var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, FonturiActul1.Voal(0.6f)));
+            Ui.Umple(umbra.rectTransform, -20f, -20f);
+            if (!fix) LaMouse.Pe(umbra.gameObject).clic = () => p.Inchide();
+            else LaMouse.Pe(umbra.gameObject);   // takes the click, closes nothing
+
+            var tabla = Ui.Imagine("Tabla", root, FonturiActul1.Piesa("ui_panou"));
+            var rt = tabla.rectTransform;
+            Ui.Pune(rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(860f, 669.2f), Vector2.zero);
+            LaMouse.Pe(tabla.gameObject);   // a click on the board itself closes nothing
+
+            if (!string.IsNullOrEmpty(titlu))
+            {
+                var t = Ui.Text("Titlu", rt, titlu, 34f, new Color(243f / 255f, 223f / 255f, 174f / 255f), TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(altfel));
+                t.textWrappingMode = TextWrappingModes.NoWrap;
+                Ui.Umbra(t, 1f);
+                Ui.Pune(t.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(560f, 60f), new Vector2(0f, -70.3f));
+            }
+
+            // the inside of the board: padding 167 at the top, 103 at the sides, 80 at the bottom; the rows in the middle
+            float latime = 860f - 2f * 103.2f, inaltime = 669.2f - 167.3f - 80.3f;
+            var corp = Ui.Nou("Corp", rt);
+            Ui.Pune(corp, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(latime, inaltime), new Vector2(0f, -167.3f));
+            float hText = 0f;
+            TextMeshProUGUI tx = null;
+            if (!string.IsNullOrEmpty(text))
+            {
+                tx = Ui.Text("Text", corp, text, 28f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel));
+                tx.lineSpacing = 12f;
+                hText = tx.GetPreferredValues(text, latime, 400f).y + 4f;
+            }
+            int randuri = (butoane.Length + 1) / 2;
+            float hButoane = randuri * 120.4f + Mathf.Max(0, randuri - 1) * 14f;
+            float total = hText + (hText > 0f && butoane.Length > 0 ? 14f : 0f) + hButoane;
+            float y = -(inaltime - total) / 2f;
+            if (tx != null)
+            {
+                Ui.Pune(tx.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(latime, hText), new Vector2(0f, y));
+                y -= hText + 14f;
+            }
+            for (int i = 0; i < butoane.Length; i++)
+            {
+                var (bt, clic) = butoane[i];
+                int rand = i / 2;
+                bool singur = i == butoane.Length - 1 && butoane.Length % 2 == 1;
+                float x = singur ? 0f : (i % 2 == 0 ? -(150f + 7f) : 150f + 7f);
+                var b = Buton(corp, bt, new Vector2(300f, 120.4f), 24f, altfel);
+                Ui.Pune(b, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(300f, 120.4f), new Vector2(x, y - rand * (120.4f + 14f)));
+                LaMouse.Pe(b.gameObject).clic += () =>
+                {
+                    p.Inchide();
+                    clic?.Invoke();
+                };
+            }
+            return p;
+        }
+
+        /// <summary>Act 1's parchment button (ui_meniu_buton, its glowing picture under the mouse), with its word in Georgia
+        /// bold, dark brown; the click is the caller's.</summary>
+        public static RectTransform Buton(Transform parinte, string text, Vector2 marime, float font, TMP_FontAsset altfel)
+        {
+            var normal = FonturiActul1.Piesa("ui_meniu_buton");
+            var sub = FonturiActul1.Piesa("ui_meniu_buton_hover");
+            var im = Ui.Imagine("Buton " + text, parinte, normal);
+            var rt = im.rectTransform;
+            rt.sizeDelta = marime;
+            var t = Ui.Text("Text", rt, text, font, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(altfel));
+            t.lineSpacing = -10f;
+            Ui.Umple(t.rectTransform, Mathf.Min(36f, marime.x * 0.12f), 4f);
+            var lm = LaMouse.Pe(im.gameObject);
+            lm.intra += () => { if (sub != null) im.sprite = sub; else im.color = new Color(1.15f, 1.1f, 1f); };
+            lm.iese += () => { im.sprite = normal; im.color = Color.white; };
+            return rt;
+        }
+
+        public void Inchide()
+        {
+            if (Deschis == this) Deschis = null;
+            Destroy(gameObject);
+        }
+
+        void OnDestroy()
+        {
+            if (Deschis == this) Deschis = null;
+        }
+    }
+}

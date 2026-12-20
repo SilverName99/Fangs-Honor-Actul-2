@@ -321,6 +321,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `SatBuilder.cs`
   - `Build`: satul Baum dintr-o specificație (`Surse/Baum/sat.txt`): o scenă cu vederile satului (harta, zonele, locurile), ca în Actul 1. Conține piesele de zi și de noapte, zonele de clic cu strălucirea lor, fișa de sub mouse, navigarea (camera coboară spre locul ales), ambianța și viața fiecărei vederi (fum, ferestre, păsări, lilieci, licurici, nori, ceață, săteni, moara) și vremea (ploaia și ceața, tasta V).
   - Scena se face alături de cea deschisă și se închide după salvare. Vezi `Surse/Baum/README.md`.
+- `FonturiBuilder.cs`
+  - `Build`: fonturile TextMeshPro dinamice ale scrisului de mână din cartea Actului 1, Caveat și Dancing Script (`Assets/Fonts/`, licență OFL), în `Assets/Resources/Fonturi/`. Georgia nu e aici: e a Microsoft, deci nu intră în repo; jocul o ia din Windows cât rulează (`FonturiActul1.cs`).
 - `FontBuilder.cs`
   - `Static`: un font TextMeshPro cu un set fix de caractere (ASCII, Latin-1, diacriticele românești și semnele din texte), care nu se mai schimbă singur pe disc când rulează jocul.
   - `Create`: un font TextMeshPro static nou, dintr-un fișier de font (de exemplu Cinzel și Alegreya, în `Assets/Fonts/`), cu același set de caractere.
@@ -338,6 +340,14 @@ Din imaginile generate în `Surse/Tabara/generate`, fiecare tabără cu focul st
 Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul de carte (și, din el, butonul întreg al semnului), chenarul pătrățelelor, fundalul portretelor, rama vieții, iconițele echipamentului și ale rucsacului (două foi de 2×4). Pregătește și A-pose-urile din `Surse/Echipament`. Totul ajunge în `Assets/Art/Interfata` și `Assets/Resources/Echipament`. Detaliile: `Surse/Interfata/README.md`.
 
 `portrete_dialog.py` pune portretele dialogurilor (`Surse/Dialog/portrete.txt`: ale Actului 1, câte unul pe emoție) în `Assets/Art/Dialog/Portrete` și chenarul dialogului din Actul 1 în `Assets/Art/Interfata/Dialog` (`Surse/Dialog/README.md`).
+
+`interfata_actul1.py` copiază piesele interfeței Actului 1 folosite acum și în Actul 2 în `Assets/Resources/Actul1`, cu numele lor de acolo:
+- butoanele pătrate ale casei (și imaginea lor sub mouse), iconițele lor, plăcuța lui „Înapoi”, ochiul dialogului;
+- panoul mic (`ui_panou`) și butoanele lui;
+- ecranul inventarului și al cufărului (fundalul, foaia, semnul, căsuțele);
+- cartea.
+
+Le citește `Assets/Scripts/Interfata/FonturiActul1.cs`. Autorul a dat voie (20 decembrie 2026).
 
 `merinde.py` pune iconițele merindelor din care se fac rațiile (pâinea, carnea, tocana, apa, laptele, berea; obiectele Actului 1) în `Assets/Resources/Merinde`. Rețeta rației e în `Assets/Scripts/Sat/Ratia.cs`.
 

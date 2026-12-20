@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using FangsHonor.Interfata;
 using TMPro;
@@ -65,6 +66,7 @@ namespace FangsHonor.Sat
 
         void Awake()
         {
+            Rucsacul.Obiecte = obiecte;   // the fight items count in the backpack's places
             var go = new GameObject("Interfata satului", typeof(RectTransform));
             go.transform.SetParent(transform, false);
             var c = go.AddComponent<Canvas>();
@@ -91,7 +93,7 @@ namespace FangsHonor.Sat
                                  mb => DeschideCartea(0, mb));
             // the dial with the hour and the date and the weather, left of the buttons; the convoy's days under the buttons
             if (tema.ceasRama != null)
-                SemneleZilei.Creeaza(m_Canvas, tema, 356f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); });
+                m_Semne = SemneleZilei.Creeaza(m_Canvas, tema, 488f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); });   // left of Act 1's buttons
 
             // the place's name, at the top middle, on the long navy band with the gold diamond over it (as in Act 1)
             var pl = Ui.Imagine("Locul", m_Canvas, tema.banda != null ? tema.banda : tema.placa);
@@ -113,7 +115,7 @@ namespace FangsHonor.Sat
             m_Nume.textWrappingMode = TextWrappingModes.NoWrap;
 
             // "Înapoi", at the bottom right, on every level (as in Act 1)
-            m_Inapoi = ButonPlaca("Inapoi", "Înapoi", tema.iconInapoi, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(270f, 58f),
+            m_Inapoi = ButonPlaca("Inapoi", "Înapoi", tema.iconInapoi, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(300f, 76f),
                                   new Vector2(-24f, 22f), () => inapoi?.Invoke());
 
             // on the maps, in its place, the map one level up (asked by the author): from the village the zone's map, from
@@ -157,15 +159,16 @@ namespace FangsHonor.Sat
             // screen; the name shows under the mouse. Their windows come later.
             var butoane = new (string nume, Sprite icon, string titlu, string text, System.Action clic)[]
             {
-                ("Inventar", tema.iconRucsac, "Inventarul (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => DeschideInventarul()),
-                ("Cartea", tema.grupul, "Cartea (C)", "Grupul, abilitățile, misiunile și jurnalul drumului.", () => DeschideCartea()),
-                ("Meniu", tema.iconMeniu, "Meniul", "Continuă, salvează, încarcă, opțiunile.", () => Mesaj("Meniul", "În curând.")),
-                ("Ecran", tema.iconEcranComplet, "Ecran complet (F)", "", () => FangsHonor.Test.PanouTest.EcranComplet()),
+                // Act 1's icons on Act 1's buttons (asked by the author)
+                ("Inventar", FonturiActul1.Piesa("ui_icon_inventar") ?? tema.iconRucsac, "Inventarul (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => DeschideInventarul()),
+                ("Cartea", FonturiActul1.Piesa("ui_icon_personaje") ?? tema.grupul, "Cartea (C)", "Grupul, abilitățile, misiunile și jurnalul drumului.", () => DeschideCartea()),
+                ("Meniu", FonturiActul1.Piesa("ui_icon_meniu") ?? tema.iconMeniu, "Meniul", "Continuă, salvează, încarcă, opțiunile.", () => Mesaj("Meniul", "În curând.")),
+                ("Ecran", FonturiActul1.Piesa("ui_icon_ecran") ?? tema.iconEcranComplet, "Ecran complet (F)", "", () => FangsHonor.Test.PanouTest.EcranComplet()),
             };
             for (int i = 0; i < butoane.Length; i++)
             {
                 var b = butoane[i];
-                ButonPatrat(b.nume, b.icon, b.titlu, b.text, new Vector2(-24f - (butoane.Length - 1 - i) * 78f, -18f), b.clic);
+                ButonPatrat(b.nume, b.icon, b.titlu, b.text, new Vector2(-24f - (butoane.Length - 1 - i) * 114f, -22f), b.clic);
             }
 
             // the card under the mouse
@@ -232,44 +235,96 @@ namespace FangsHonor.Sat
         // a square button at the top right, like the fight's (the dark slate frame, the icon in it), its card under the mouse
         void ButonPatrat(string nume, Sprite icon, string titlu, string text, Vector2 poz, System.Action clic)
         {
-            var im = Ui.Imagine(nume, m_Canvas, tema.sectiune);
-            im.type = Image.Type.Sliced;
-            im.pixelsPerUnitMultiplier = 3f;
-            Ui.Pune(im.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(68f, 66f), poz);
+            var normal = FonturiActul1.Piesa("ui_hud_buton");
+            var sub = FonturiActul1.Piesa("ui_hud_buton_hover");
+            var im = Ui.Imagine(nume, m_Canvas, normal != null ? normal : tema.sectiune);
+            if (normal == null)
+            {
+                im.type = Image.Type.Sliced;
+                im.pixelsPerUnitMultiplier = 3f;
+            }
+            Ui.Pune(im.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(102f, 102f), poz);
+            m_Patrate.Add(im.rectTransform);
+            // Act 1's glowing button, 7 px out on every side, shown instead of the plain one under the mouse
+            Image peste = null;
+            if (sub != null)
+            {
+                peste = Ui.Imagine("Sub mouse", im.rectTransform, sub);
+                peste.raycastTarget = false;
+                Ui.Pune(peste.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(116f, 116f), Vector2.zero);
+                peste.gameObject.SetActive(false);
+            }
             if (icon != null)
             {
                 var ic = Ui.Imagine("Iconita", im.rectTransform, icon);
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
-                Ui.Umple(ic.rectTransform, 12f, 12f);
+                Ui.Pune(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(67f, 67f), new Vector2(-1.5f, 1f));
             }
-            var lm = LaMouse.Buton(im.gameObject, 1.07f);
-            lm.intra += () => { im.color = new Color(1.25f, 1.2f, 1.05f); if (m_Mesaj <= 0f) Fisa(titlu, text); };
-            lm.iese += () => { im.color = Color.white; if (m_Mesaj <= 0f) Fisa(null, null); };
+            var lm = LaMouse.Pe(im.gameObject);
+            lm.intra += () => { if (peste != null) { peste.gameObject.SetActive(true); im.color = new Color(1f, 1f, 1f, 0f); } else im.color = new Color(1.25f, 1.2f, 1.05f); if (m_Mesaj <= 0f) Fisa(titlu, text); };
+            lm.iese += () => { if (peste != null) peste.gameObject.SetActive(false); im.color = Color.white; if (m_Mesaj <= 0f) Fisa(null, null); };
             lm.clic += () => clic?.Invoke();
         }
 
-        // a button on the blue band (Înapoi): its icon on the left, its name beside it
+        readonly List<RectTransform> m_Patrate = new List<RectTransform>();
+        SemneleZilei m_Semne;
+
+        /// <summary>While one talks (Act 1): the screen's buttons, the way back, the clock and the group are hidden.</summary>
+        public void AscundeHud(bool da)
+        {
+            void Pune(Component c)
+            {
+                if (c == null) return;
+                var g = c.GetComponent<CanvasGroup>();
+                if (g == null) g = c.gameObject.AddComponent<CanvasGroup>();   // (not ??: Unity's missing component isn't a real null)
+                g.alpha = da ? 0f : 1f;
+                g.blocksRaycasts = !da;
+            }
+            foreach (var p in m_Patrate) Pune(p);
+            Pune(m_Placa);   // the view's name too: Act 1 hides its whole interface while one talks
+            Pune(m_Inapoi);
+            Pune(m_Semne);
+            Pune(m_Bara);
+            // the map's icon keeps its own dimness (no map from Kaia yet)
+            if (m_HartaGrup != null)
+            {
+                m_HartaGrup.alpha = da ? 0f : (m_HartaSpre == "sector" && !Povestea.Are(SemnHartaSectorului) ? 0.45f : 1f);
+                m_HartaGrup.blocksRaycasts = !da;
+            }
+        }
+
+        // "Înapoi", as Act 1's (asked by the author): its plaque stretched whole, the arrow (44 × 44) and the word in
+        // Georgia 600 30 cream, together in the middle; under the mouse a little brighter
         RectTransform ButonPlaca(string nume, string text, Sprite icon, Vector2 ancora, Vector2 pivot, Vector2 marime, Vector2 poz, System.Action clic)
         {
-            var im = Ui.Imagine(nume, m_Canvas, tema.banda != null ? tema.banda : tema.placa);
-            im.type = Image.Type.Sliced;
-            im.pixelsPerUnitMultiplier = tema.banda != null ? 1.5f : 1.4f;
+            var placa = FonturiActul1.Piesa("ui_hud_placuta");
+            var im = Ui.Imagine(nume, m_Canvas, placa != null ? placa : (tema.banda != null ? tema.banda : tema.placa));
+            if (placa == null)
+            {
+                im.type = Image.Type.Sliced;
+                im.pixelsPerUnitMultiplier = tema.banda != null ? 1.5f : 1.4f;
+            }
             var rt = im.rectTransform;
             Ui.Pune(rt, ancora, pivot, marime, poz);
-            if (icon != null)
+            var font = FonturiActul1.GeorgiaBold(tema.FontTitlu);
+            var t = Ui.Text("Text", rt, text, 30f, FonturiActul1.Crem, TextAlignmentOptions.MidlineLeft, font);
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            float lt = t.GetPreferredValues(text, 400f, 60f).x;
+            var ico = FonturiActul1.Piesa("ui_icon_inapoi") ?? icon;
+            float lat = (ico != null ? 44f + 14f : 0f) + lt;
+            float x0 = (marime.x - 34f + 22f) / 2f - lat / 2f;   // the padding 0 34 0 22, the whole in the middle
+            if (ico != null)
             {
-                var ic = Ui.Imagine("Iconita", rt, icon);
+                var ic = Ui.Imagine("Iconita", rt, ico);
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
-                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(30f, 26f), new Vector2(72f, 0f));
+                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(44f, 44f), new Vector2(x0, 0f));
+                x0 += 44f + 14f;
             }
-            var t = Ui.Umbra(Ui.Text("Text", rt, text, 25f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu));
-            Ui.Umple(t.rectTransform, icon != null ? 96f : 10f, 4f);
-            t.rectTransform.offsetMax = new Vector2(-52f, t.rectTransform.offsetMax.y);   // clear of the pointed end
-            t.textWrappingMode = TextWrappingModes.NoWrap;
-            var lm = LaMouse.Buton(rt.gameObject, 1.04f);
-            lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
+            Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(lt + 4f, 50f), new Vector2(x0, 0f));
+            var lm = LaMouse.Pe(rt.gameObject);
+            lm.intra += () => im.color = new Color(1.12f, 1.08f, 1f);
             lm.iese += () => im.color = Color.white;
             lm.clic += () => clic?.Invoke();
             return rt;
@@ -343,7 +398,8 @@ namespace FangsHonor.Sat
             var randuri = ProgramSat.Al != null ? ProgramSat.Al.Acum(string.IsNullOrEmpty(t.loc) ? t.name : t.loc, TimpSat.Ora).ToList() : new System.Collections.Generic.List<string>();
             string blocat = t.blocat?.Invoke();
             if (!string.IsNullOrEmpty(t.discutie) && string.IsNullOrEmpty(t.vedere))
-                randuri.Add(PovesteaSat.AreCeSpune(t.discutie) ? "<i>Un clic: vorbiți.</i>" : $"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Acum nu are nimic de spus.</i></color>");
+                if (t.discutie.StartsWith("@")) randuri.Add("<i>Un clic.</i>");
+                else randuri.Add(PovesteaSat.AreCeSpune(t.discutie) ? "<i>Un clic: vorbiți.</i>" : $"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Acum nu are nimic de spus.</i></color>");
             else if (blocat != null) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>{blocat}</i></color>");
             else if (string.IsNullOrEmpty(t.vedere)) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Încă nu se poate intra.</i></color>");
             Fisa(t.nume, string.Join("\n", randuri));
@@ -391,7 +447,73 @@ namespace FangsHonor.Sat
         EchipamentulGrupului m_Echipament;
 
         /// <summary>The book, the inventory or the gear's window is open (the walk waits).</summary>
-        public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis || PovesteaSat.Deschisa;
+        public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis || PovesteaSat.Deschisa
+                                                || PanouMic.Deschis != null || CufarulSat.Deschis != null;
+
+        // ---------------------------------------------------------------- the bed, the chest, the backpack too full (Act 1)
+
+        /// <summary>A place's action instead of a talk ("@dormi": the bed; "@cufar": the chest).</summary>
+        public bool Actiune(string id)
+        {
+            switch (id)
+            {
+                case "@dormi": Dormi(); return true;
+                case "@cufar": CufarulSat.Arata(this, true); return true;
+            }
+            return false;
+        }
+
+        /// <summary>Act 1's "Dormi" panel: two hours, six, until the night (by day) or until the morning (from 18:00), close.</summary>
+        public void Dormi()
+        {
+            var mz = TimpSat.Momentul;
+            if (mz == null) return;
+            float ora = Mathf.Repeat(mz.OraTotala, 24f);
+            bool ziua = ora >= 5f && ora < 18f;
+            float pana = ziua ? 23f : 7f;
+            float ore = Mathf.Repeat(pana - ora, 24f);
+            if (ore < 0.01f) ore = 24f;
+            PanouMic.Arata(m_Canvas, tema.font, "Dormi", null, false,
+                ("Dormi 2 ore", () => Somn(2f)),
+                ("Dormi 6 ore", () => Somn(6f)),
+                (ziua ? "Dormi până noaptea" : "Dormi până dimineața", () => Somn(ore)),
+                ("Închide", null));
+        }
+
+        // the hours pass (each day spent in Baum is one off the convoy's clock); sleep heals: a little an hour, all by morning
+        void Somn(float ore)
+        {
+            var mz = TimpSat.Momentul;
+            if (mz == null) return;
+            bool dimineata = Mathf.Abs(Mathf.Repeat(mz.OraTotala + ore, 24f) - 7f) < 0.01f;
+            mz.AvanseazaOra(ore, Mathf.Clamp(ore * 0.25f, 1f, 3f));
+            foreach (var m in FangsHonor.Lupta.Grupul.Membri)
+            {
+                m.viata = dimineata ? m.ViataMax : Mathf.Min(m.ViataMax, m.viata + Mathf.RoundToInt(ore * 2f));
+                if (ore >= 6f) m.obosit = false;
+            }
+            Mesaj("Dormi", $"Ați dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. Convoiul orcilor mai are cam {FangsHonor.Lupta.Grupul.ZileConvoi(mz.Ziua + (Mathf.Repeat(mz.OraTotala, 24f) + ore >= 24f ? 1 : 0))} de zile.");
+        }
+
+        float m_DeLuatPeste = -1f;
+
+        // what didn't fit in the backpack: once nothing else is open, Act 1's panel asks what to do with it
+        void VeziDeLuat()
+        {
+            if (Rucsacul.DeLuat.Count == 0 || FereastraDeschisa || FangsHonor.Lupta.LuptaPeRunde.LaSfarsit != null && Object.FindAnyObjectByType<FangsHonor.Lupta.LuptaPeRunde>() != null)
+            {
+                m_DeLuatPeste = -1f;
+                return;
+            }
+            if (m_DeLuatPeste < 0f) m_DeLuatPeste = Time.unscaledTime + 0.3f;
+            if (Time.unscaledTime < m_DeLuatPeste) return;
+            m_DeLuatPeste = -1f;
+            bool unul = Rucsacul.DeLuat.Count == 1;
+            bool camera = SatNavigare.Instanta != null && SatNavigare.Instanta.Curenta != null && SatNavigare.Instanta.Curenta.id == "camera_vale";
+            PanouMic.Arata(m_Canvas, tema.font, null, $"N-ai loc pentru: {Rucsacul.TextDeLuat()}.", true,
+                ("Aruncă ceva", () => CufarulSat.Arata(this, camera)),
+                (unul ? "Lasă-l" : "Lasă-le", () => Rucsacul.DeLuat.Clear()));
+        }
 
         /// <summary>Opens one's gear, in its own window (asked by the author). Opened from the book or the inventory,
         /// its "Înapoi" goes back there (asked by the author); otherwise it is "Închide".</summary>
@@ -414,6 +536,7 @@ namespace FangsHonor.Sat
         {
             if (tema == null) return;
             if (obiecte != null) s_Obiecte = obiecte;
+            Rucsacul.Obiecte = obiecte != null ? obiecte : s_Obiecte;
             if (m_Inventar == null) m_Inventar = InventarulGrupului.Creeaza(this, m_Canvas, tema, obiecte != null ? obiecte : s_Obiecte);
             bool avea = FereastraDeschisa;
             InchideCelelalte(m_Inventar);
@@ -473,6 +596,7 @@ namespace FangsHonor.Sat
 
         void Update()
         {
+            VeziDeLuat();
             var k = UnityEngine.InputSystem.Keyboard.current;
             if (k == null) return;
             if (k.iKey.wasPressedThisFrame)

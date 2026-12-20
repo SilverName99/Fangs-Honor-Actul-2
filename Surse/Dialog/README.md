@@ -29,7 +29,7 @@ Portretele sunt cele din `Actul 1/Personaje`, pentru că autorul a cerut „port
 
 `python Tools/img/portrete_dialog.py` le taie și le pune în `Assets/Art/Dialog/Portrete`, ca `<cine>_<emoție>.png`. Tot el copiază chenarul.
 
-- **Finn**: în Actul 2 poartă hainele de piele, dar portretele lui din Actul 1 au hainele vechi. Deocamdată are un singur portret, cel nou din interfață (`Fete/Finn_Portret.png`), pentru toate emoțiile. **TODO**: portretele lui cu emoții, în hainele de piele, de generat.
+- **Finn**: în Actul 2 poartă hainele de piele, iar portretele lui din Actul 1 au hainele vechi. Are deci portrete noi (cerute de autor, 20 decembrie 2026), în `Surse/Dialog/finn/`: `normal`, `zambet`, `trist`, `speriat`, `suparat`. Sunt generate cu nano_banana_3 (2k, fundal transparent), din A-pose-ul și fața lui. S-au făcut două variante de `normal` (`normal_a`, `normal_b`; s-a ales `a`), apoi emoțiile, ca editări ale lui `a`. Au costat 4,5 credite.
 - **Fără portret** sunt Issem, Hagen și locurile. În dreapta nu stă nimeni, ca la sătenii fără portret din Actul 1.
 
 ## Replicile

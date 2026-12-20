@@ -61,7 +61,7 @@ namespace FangsHonor.Interfata
             var cv = Ui.Imagine("Convoiul", root, tema.banda != null ? tema.banda : tema.placa);
             cv.type = UnityEngine.UI.Image.Type.Sliced;
             cv.pixelsPerUnitMultiplier = 3.4f;
-            Ui.Pune(cv.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(212f, 50f), new Vector2(-22f, -96f));
+            Ui.Pune(cv.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(212f, 50f), new Vector2(-22f, -136f));   // under Act 1's bigger buttons
             if (tema.iconConvoi != null)
             {
                 var ic = Ui.Imagine("Iconita", cv.rectTransform, tema.iconConvoi);

@@ -300,6 +300,21 @@ public static class SatBuilder
 
     static Material Neluminat => AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
 
+    const string StralucirePath = "Assets/Art/Baum/Efecte/Stralucire.mat";
+
+    // the glow of what can be clicked: unlit, its alpha brought near Act 1's look (Assets/Shaders/Stralucire.shader)
+    static Material Stralucire()
+    {
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(StralucirePath);
+        if (mat != null) return mat;
+        var sh = Shader.Find("FangsHonor/Stralucire") ?? throw new Exception("no shader FangsHonor/Stralucire (Assets/Shaders/Stralucire.shader)");
+        mat = new Material(sh) { name = "Stralucire" };
+        mat.SetFloat("_Gama", 1.4f);
+        Directory.CreateDirectory(Path.GetDirectoryName(StralucirePath));
+        AssetDatabase.CreateAsset(mat, StralucirePath);
+        return mat;
+    }
+
     public static string Build(string specPath)
     {
         var spec = Read(specPath);
@@ -758,7 +773,7 @@ public static class SatBuilder
                 j++;
                 zp.variante.Add(new ZiNoapte.Varianta { imagine = Pune(dosar, az, $"{pid}_v{j}", piesa.transform, ordine + 1 + j, false), de = P(vf[2]), pana = P(vf[3]) });
             }
-            var gl = Pune(dosar, az, pid + "_contur", piesa.transform, ordine - 1, false, Neluminat);
+            var gl = Pune(dosar, az, pid + "_contur", piesa.transform, ordine - 1, false, Stralucire());
             gl.color = new Color(1f, 1f, 1f, 0f);
             gl.enabled = false;
             t.straluciri.Add(gl);
@@ -781,7 +796,7 @@ public static class SatBuilder
         {
             var f = F(line);
             var t = locuri.TryGetValue(f[0], out var tt) ? tt : throw new Exception($"outline: no place {f[0]}");
-            var gl = Pune(dosar, az, "contur_" + f[0], t.transform, 30000, false, Neluminat);
+            var gl = Pune(dosar, az, "contur_" + f[0], t.transform, 30000, false, Stralucire());
             gl.color = new Color(1f, 1f, 1f, 0f);
             var pts = f[1].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => Lume(P(q[0]), P(q[1]))).ToArray();
             var pc = gl.gameObject.AddComponent<PolygonCollider2D>();

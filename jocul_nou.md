@@ -235,6 +235,17 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - rațiile și monedele potrivite textului, cadranul la jumătate, titlurile cu litere mai mici;
     - efecte la mouse;
     - sătenii estompați jos pe harta satului.
+  - **A patra trecere: ca în Actul 1** (cerută de autor, 20 decembrie 2026; `Surse/Interfata/README.md`). Piesele sunt ale Actului 1 (autorul a dat voie), copiate de `Tools/img/interfata_actul1.py`:
+    - dialogul: fundalul casetei, cu colțuri rotunjite, ajunge până la ramă; scrisul e Georgia (ca în Actul 1, luat din Windows); ochiul ascunde caseta; alegerile își schimbă imaginea sub mouse; cât se vorbește, se ascunde toată interfața;
+    - butoanele pătrate și „Înapoi”, ca la casa din Actul 1;
+    - strălucirea locurilor pe care se poate da clic (uși, pat, bucătărie) e mai slabă și mai fină, ca în Actul 1;
+    - patul deschide panoul „Dormi”: 2 ore, 6 ore, până noaptea (ziua) sau până dimineața (de la 18:00);
+    - cufărul din camera lui Vale deschide ecranul cufărului, cu rucsacul alături; obiectele se trag dintr-o parte în alta;
+    - când nu e loc în rucsac: „N-ai loc pentru…”, cu „Aruncă ceva” și „Lasă-le”, iar în rucsac un rând cu „Ia-l” și „Lasă-l”;
+    - cartea, la misiuni, ca în Actul 1: „În lucru” și „Terminate”, pașii făcuți tăiați, pasul de acum cu sfatul lui sub el, cei de după încă ascunși; scrisul de mână e Caveat și Dancing Script (descărcate cu acordul autorului).
+    - Portretele lui Finn, noi: cinci emoții, în pielea din Actul 2 (4,5 credite).
+    - Conturul patului și al cufărului le trage autorul (`_teste/editor/camera_vale.html`).
+    - **Provizoriu** (propus de Claude): câte 10 lucruri de un fel pe un loc din rucsac, cufărul cu 40 de locuri, somnul care vindecă puțin pe oră și tot până dimineața.
   - Credite: 46,5 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
 ## Harta: Aldenor > sector > locuri de interes

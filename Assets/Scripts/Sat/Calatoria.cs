@@ -383,7 +383,9 @@ namespace FangsHonor.Sat
                     {
                         int n = Mathf.RoundToInt(Numar(kv.Value));
                         int inainte = Grupul.Ratii;
-                        Grupul.Ratii = Mathf.Max(0, Grupul.Ratii + n);
+                        // what is given goes in the backpack as far as it fits (the rest waits: "N-ai loc pentru…")
+                        if (n > 0) Rucsacul.Primeste("ratii", n);
+                        else Grupul.Ratii = Mathf.Max(0, Grupul.Ratii + n);
                         int d = Grupul.Ratii - inainte;
                         if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{HartaSectorului.Cate(Mathf.Abs(d), "rație", "rații")}", d > 0));
                         break;
@@ -442,7 +444,8 @@ namespace FangsHonor.Sat
                             if (l == null || p.Length < 2) continue;
                             int n = Mathf.RoundToInt(Numar(p[1].Trim()));
                             int inainte = Ratia.Cate(l.id);
-                            Ratia.Adauga(l.id, n);
+                            if (n > 0) Rucsacul.Primeste(l.id, n);   // as far as it fits; the rest waits
+                            else Ratia.Adauga(l.id, n);
                             int d = Ratia.Cate(l.id) - inainte;
                             if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{Mathf.Abs(d)} × {l.nume}", d > 0));
                         }
