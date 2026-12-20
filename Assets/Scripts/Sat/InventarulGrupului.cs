@@ -289,9 +289,12 @@ namespace FangsHonor.Sat
             if (m_Obiecte != null)
                 foreach (var o in m_Obiecte.obiecte)
                     if (o != null && o.cate > 0) lucruri.Add((o.iconita, o.cate, o.nume, o.descriere + "\n<i>Se folosește în luptă.</i>"));
-            // the gear nobody wears (put on in the book, on the page of each one's gear)
-            foreach (var p in Echipamentul.Rucsac)
-                lucruri.Add((p.Sprite, 1, p.nume, (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + $"\n<i>Se poartă la: {Echipamentul.NumeLoc[(int)p.loc].ToLowerInvariant()}; se pune din „Echipamentul” fiecăruia.</i>"));
+            // the gear nobody wears takes no place in the backpack (decided by the author, 20 December 2026): it is put
+            // on from each one's "Echipamentul", where it shows; here, only a line saying so
+            int piese = Echipamentul.Rucsac.Count;
+            if (piese > 0)
+                Text(m_Continut, $"<i>Echipamentul nepurtat ({(piese == 1 ? "o piesă" : $"{piese} piese")}) nu ocupă loc în rucsac: se pune din „Echipamentul” fiecăruia.</i>", 15f, Stins,
+                     new Vector2(x0, -80f), new Vector2(660f, 24f), TextAlignmentOptions.TopLeft);
             lucruri.RemoveAll(l => l.cate <= 0);
 
             const float m = 100f, pas = 110f;

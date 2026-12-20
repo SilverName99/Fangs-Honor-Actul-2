@@ -10,7 +10,8 @@ namespace FangsHonor.Sat
     /// fit in the backpack waits, "N-ai loc pentru…"), and the chest in Vale's room. A thing of each kind (the rations,
     /// the wood, the food and the drink, the fight items) takes one place for every ten of it; a piece of gear, one place.
     /// The backpack has 12 places on foot, and 6 more from each saddle; the chest, 40 (as in Act 1). PROVISIONAL (proposed
-    /// by Claude): ten in a place and the places of the backpack.
+    /// by Claude): ten in a place and the places of the backpack. The gear nobody wears takes no place (decided by the
+    /// author, 20 December 2026: the start's kit alone was 13 things in 12 places).
     /// </summary>
     public static class Rucsacul
     {
@@ -25,9 +26,9 @@ namespace FangsHonor.Sat
             public string id, nume, text;
             public Sprite icon;
             public int cate;
-            public Echipamentul.Piesa piesa;   // a piece of gear (one a place)
-            public bool Stivuit => piesa == null;
-            public int Locuri => piesa != null ? 1 : Mathf.CeilToInt(cate / (float)PeLoc);
+            public Echipamentul.Piesa piesa;   // a piece of gear: shown in a square of its own, but it takes no place
+            public int Locuri => piesa != null ? 0 : Mathf.CeilToInt(cate / (float)PeLoc);
+            public int Casute => piesa != null ? 1 : Locuri;
         }
 
         static readonly Dictionary<string, int> s_Cufar = new Dictionary<string, int>();
@@ -116,10 +117,15 @@ namespace FangsHonor.Sat
             if (s_Obiecte != null)
                 foreach (var o in s_Obiecte.obiecte)
                     if (o != null) Adauga("obiect:" + o.nume);
-            foreach (var p in Echipamentul.Rucsac)
-                l.Add(new Lucru { id = "piesa:" + p.id, nume = p.nume, icon = p.Sprite, cate = 1, piesa = p, text = (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere });
+            foreach (var p in Echipamentul.Rucsac) l.Add(DinPiesa(p));
             return l;
         }
+
+        static Lucru DinPiesa(Echipamentul.Piesa p) => new Lucru
+        {
+            id = "piesa:" + p.id, nume = p.nume, icon = p.Sprite, cate = 1, piesa = p,
+            text = (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + " Echipamentul nu ocupă loc în rucsac.",
+        };
 
         public static int Folosite => InRucsac().Sum(x => x.Locuri);
 
@@ -183,8 +189,7 @@ namespace FangsHonor.Sat
             var l = new List<Lucru>();
             foreach (var kv in s_Cufar)
                 if (kv.Value > 0) l.Add(new Lucru { id = kv.Key, nume = Nume(kv.Key), icon = Icon(kv.Key), cate = kv.Value, text = Text(kv.Key) });
-            foreach (var p in s_CufarPiese)
-                l.Add(new Lucru { id = "piesa:" + p.id, nume = p.nume, icon = p.Sprite, cate = 1, piesa = p, text = (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere });
+            foreach (var p in s_CufarPiese) l.Add(DinPiesa(p));
             return l;
         }
 
@@ -195,7 +200,6 @@ namespace FangsHonor.Sat
         {
             if (l.piesa != null)
             {
-                if (FolositeCufar >= LocuriCufar) return false;
                 if (!Echipamentul.DinRucsac(l.piesa)) return false;
                 s_CufarPiese.Add(l.piesa);
                 return true;
@@ -214,7 +218,6 @@ namespace FangsHonor.Sat
         {
             if (l.piesa != null)
             {
-                if (Folosite >= Locuri) return false;
                 s_CufarPiese.Remove(l.piesa);
                 Echipamentul.InRucsac(l.piesa);
                 return true;

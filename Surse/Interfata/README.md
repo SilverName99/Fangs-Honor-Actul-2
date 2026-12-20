@@ -372,7 +372,9 @@ Ce s-a schimbat:
   - un clic pe un obiect îl arată în căsuța de jos, cu ce se poate face cu el;
   - obiectele se trag între foi;
   - ce nu încape așteaptă în capul rucsacului, cu „Ia-l” și „Lasă-l”;
-  - ce primește grupul dintr-un dialog sau eveniment intră cât încape (`Rucsacul.Primeste`).
+  - ce primește grupul dintr-un dialog sau eveniment intră cât încape (`Rucsacul.Primeste`);
+  - căsuța obiectului ales e cea din Actul 1 (`.detalii-inv`): fundal abia mai deschis, chenar subțire rotunjit, iconița în stânga, numele în Georgia îngroșată, descrierea, apoi butoanele de pergament, cât cuvântul lor. Rândul a ce n-a încăput are chenarul punctat (`Forme.chenar`, `Forme.chenarPunctat`);
+  - echipamentul nepurtat nu ocupă loc (decis de autor): are căsuța lui în ecranul cufărului, dar nu intră în socoteală, iar fereastra inventarului îl lasă pe seama „Echipamentului” fiecăruia.
 - **Cartea, la misiuni** (`CarteaJocului.cs`) e pagina Actului 1. Cartea e puțin mai mică și mai sus, iar „Închide” e dedesubt, pe pergament.
 - **Strălucirea locurilor** are un material al ei (`Assets/Shaders/Stralucire.shader`, `Assets/Art/Baum/Efecte/Stralucire.mat`).
 

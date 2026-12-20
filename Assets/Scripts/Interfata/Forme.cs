@@ -29,6 +29,53 @@ namespace FangsHonor.Interfata
         /// dark inside of Act 1's dialogue frame: border-radius 16px).</summary>
         public readonly Sprite rotunjit = Rotunjit(16);
 
+        /// <summary>A rounded outline, drawn at twice Act 1's size (radius 12, line 2: the box of the thing picked in the
+        /// inventory, border: 2px solid), sliced.</summary>
+        public readonly Sprite chenar = Chenar(24, 4, 0, 0);
+
+        /// <summary>The same, dashed (radius 10, line 2, a dash of 6 every 12: the row of what didn't fit, border: 2px
+        /// dashed), for Image.Type.Tiled: the straight edges repeat their dash, the corners stay whole.</summary>
+        public readonly Sprite chenarPunctat = Chenar(20, 4, 24, 12);
+
+        static Sprite Chenar(int r, int t, int perioada, int linie)
+        {
+            int b = r + 1;   // the corner's slice
+            int mij = perioada > 0 ? perioada : 2;
+            int n = 2 * b + mij;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "Chenar", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float fx = x + 0.5f, fy = y + 0.5f;
+                    bool colt = (fx < r || fx > n - r) && (fy < r || fy > n - r);
+                    // the distance to the outer edge (below 0 inside): to the arc in a corner, to the nearest side elsewhere
+                    float sdf;
+                    if (colt)
+                    {
+                        float cx = Mathf.Clamp(fx, r, n - r), cy = Mathf.Clamp(fy, r, n - r);
+                        sdf = Mathf.Sqrt((fx - cx) * (fx - cx) + (fy - cy) * (fy - cy)) - r;
+                    }
+                    else sdf = -Mathf.Min(Mathf.Min(fx, n - fx), Mathf.Min(fy, n - fy));
+                    float a = Mathf.Clamp01(Mathf.Clamp01(0.5f - sdf) - Mathf.Clamp01(0.5f - (sdf + t)));
+                    // the dashes, on the middle strip of each side (the part that repeats); the corners whole
+                    if (perioada > 0 && a > 0f)
+                    {
+                        bool sus = fx >= b && fx <= n - b, lat = fy >= b && fy <= n - b;
+                        if (sus || lat)
+                        {
+                            float poz = (sus ? fx : fy) - b - (perioada - linie) / 2f;   // the dash in the strip's middle
+                            float d = Mathf.Min(poz, linie - poz);
+                            a *= Mathf.Clamp01(d + 0.5f);
+                        }
+                    }
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false);
+            return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(b, b, b, b));
+        }
+
         static Sprite Rotunjit(int r)
         {
             int n = r * 2 + 4;

@@ -245,6 +245,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - cartea, la misiuni, ca în Actul 1: „În lucru” și „Terminate”, pașii făcuți tăiați, pasul de acum cu sfatul lui sub el, cei de după încă ascunși; scrisul de mână e Caveat și Dancing Script (descărcate cu acordul autorului).
     - Portretele lui Finn, noi: cinci emoții, în pielea din Actul 2 (4,5 credite).
     - Conturul patului și al cufărului le trage autorul (`_teste/editor/camera_vale.html`).
+    - **Echipamentul nepurtat nu ocupă loc în rucsac** (decis de autor, 20 decembrie 2026): doar trusa de început avea 13 lucruri pe 12 locuri. În ecranul cufărului piesele au totuși căsuța lor; în fereastra inventarului, un rând spune că se pun din „Echipamentul” fiecăruia.
     - **Provizoriu** (propus de Claude): câte 10 lucruri de un fel pe un loc din rucsac, cufărul cu 40 de locuri, somnul care vindecă puțin pe oră și tot până dimineața.
   - Credite: 46,5 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
