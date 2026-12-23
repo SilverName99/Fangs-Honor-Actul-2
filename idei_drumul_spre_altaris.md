@@ -1,6 +1,6 @@
 # Drumul spre Altaris: trei idei pentru Actul 2
 
-*Propuse de Claude, 23 decembrie 2026. Nimic de aici nu e hotărât: alegi una, le amesteci sau le arunci.*
+*Propuse de Claude, 23 decembrie 2026. **Înlocuite de povestea autorului**, din `jocul_nou.md` („Povestea autorului pentru drum”). Rămân doar ca inspirație: nu construi după ele.*
 
 Toate trei vă duc de la sătuc până în fața regelui. Am păstrat ce ai hotărât:
 - Vale nu trece prin poartă și nu se leagă de Osaryon;
