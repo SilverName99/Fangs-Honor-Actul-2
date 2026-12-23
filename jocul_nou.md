@@ -56,11 +56,11 @@ Propus de Claude:
   - **Apoi jucătorul bănuiește singur** (propus de Claude, ales de autor): culege semne din discuție (nu mănâncă, miros a pucioasă și fier, zimbracul se ferește de ei) și hotărăște dacă spune incantația.
   - **La rege**: oameni trimiși de boierul din sătuc îi spun că totul e în regulă și că n-are de ce să se îngrijoreze. **Unul dintre ei e fratele arcașei** (propus de Claude, ales de autor): ea îl recunoaște chiar înainte de incantație, iar **el se transformă ca ceilalți**.
   - **Nimeni nu-l bănuiește pe Vale de necromanție**: Elian, când ajunge, le spune regelui și **Cercului Luminii** că Vale a avut o trezire puternică.
+  - **Elian tace despre Osaryon în fața curții** (propus de Claude, ales de autor): toți speră că e focul, ca la regele Aldric. Adevărul îl spune **doar regelui, între patru ochi**.
   - **Legătura dintre Vale și Osaryon e deja făcută**, deși Vale n-a trecut prin poartă: **jucătorul nu știe**, poate doar să bănuiască. Vale crede că e normal să vorbească cu el în vise, fiindcă nu i-a spus nimeni altfel. Deocamdată vorbesc doar în vise și doar când vrea Osaryon; după legământul întreg îl va putea și chema.
   - **Asociația secretă a oamenilor** (de informații), știută de foarte puțini. O conduce **fratele asasinei**. După ce regele află de armată și de puterea lui Vale, i-o prezintă, iar Vale o recunoaște pe asasină după ochi (din seara cu orcul, Actul 1). E a doua organizație secretă din Aldaria; cea a elfilor (Karzor) nu se pomenește în Actele 1 și 2.
   - **Propus de Claude**, de hotărât:
     - asasina era în Baum în misiune: a adus vestea că satul e ocupat, dar mesagerii morți au spus contrariul, iar regele i-a crezut pe ei;
-    - când Elian spune „trezire puternică”, toți speră că e focul, ca la Aldric; ce spun despre dragonul morții.
 - **Orcii și huranii** (decis de autor, 23 decembrie 2026): până la război nimeni nu știa că există orci, iar triburile din Stepele Roșii sunt ale **huranilor**, de care oamenii știu. Narco a corupt un trib mare, promițându-i că va putea folosi magia dacă stăpânește Inima Luminii. Prologul Actului 1 e schimbat; pe larg, în `docs/lore.md`, în repo-ul Actului 1.
 
 ## Satul Baum în Actul 2 (decis de autor, 17 decembrie 2026)
