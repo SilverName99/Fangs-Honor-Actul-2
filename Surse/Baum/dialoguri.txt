@@ -91,7 +91,7 @@ vorba=elian|semn=vorbit_elian|elian_vorba3
 elian: M-am rugat azi-dimineață pentru drumul nostru. Și pentru cei care rămân.
 
 === elian_vorba2
-elian trist: Satul încă doarme greu noaptea. Trei zile de libertate nu șterg zece ani de frică.
+elian trist: Satul încă doarme greu noaptea. Trei zile de libertate nu șterg o jumătate de an de frică.
 
 === elian_vorba3
 elian: Cercul Luminii o să te întrebe multe. Să le spui ce ai văzut, întocmai cum ai văzut.

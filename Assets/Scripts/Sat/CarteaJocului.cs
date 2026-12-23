@@ -215,7 +215,7 @@ namespace FangsHonor.Sat
         static readonly Dictionary<string, string> k_PeDrum = new Dictionary<string, string>
         {
             ["Vale"] = "La 26 de ani, Vale a avut trezirea: în vis, Osaryon, dragonul primordial al morții, i-a spus să meargă la Altaris și să-i avertizeze de armata orcilor care vine spre ei.",
-            ["Fratele Elian"] = "Când Vale i-a spus visul, a zis că nu e timp de pierdut: în două zile pleacă. Merge cu el până la Altaris.",
+            ["Fratele Elian"] = "Când Vale i-a spus visul, a zis că nu e timp de pierdut. Merge cu el până la Altaris.",
             ["Finn"] = "S-a alăturat grupului înainte de plecare. Poartă haine noi, din piele de mistreț, cusute de Miriam după eliberarea satului.",
         };
 
