@@ -47,6 +47,7 @@ Propus de Claude:
 - **Cine pleacă cu Vale** (decis de autor, 19 decembrie 2026): **jucătorul hotărăște pe cine ia**. Elian și Finn merg sigur. **Propus de Claude**: Roderick și Bram pot merge doar până la sătuc (sau până la pod), apoi se întorc să apere Baumul; Kaia nu se poate lua, a plecat la Străjeri. **Idee a autorului**: din sătuc li se alătură cineva, poate **o fată arcașă** (de hotărât). Sora sau fiica unui mesager care n-a mai venit de pe drumul mare, deci are și ea un motiv să ajungă la Altaris (propus de Claude, acceptat de autor).
 - **Sătucul** (propus de Claude, acceptat de autor): e **o stație de cai a regelui**, de unde pleacă de generații mesagerii spre Altaris. Boierul a trimis deja vești despre orci, dar niciun mesager nu s-a mai întors: iscoadele orcilor pândesc drumul mare. De aceea Altaris nu știe nimic. **De ce n-au cucerit orcii sătucul** (decis de autor, după propunerea lui Claude): orcii sunt în Aldenor de ani buni (în Actul 1, războiul ține de 10 ani), iar sătucul le plătește **bir în animale**, ca Baum în monede, deci îl lasă în pace fiindcă le e de folos. Caii sunt prea firavi pentru orci, dar animalele pe care merg doi îi duc; sătucul mai are doar câteva, iar cel dat lui Vale **era promis orcilor**: e un sacrificiu. Boierul trimite pe ascuns mesageri spre Altaris, dar nu mai aude nimic de la ei; de aici povestea arcașei și misiunea grupului.
 - **Animalul pe care merg doi** (pe lângă un cal; decis de autor): seamănă puțin cu un zimbru, dar e un animal care nu există în lumea reală. Se generează întâi el, apoi Osaryon. **Cum arată** (ales de autor, 15 decembrie 2026): trup greu și musculos de zimbru, cu cocoașă, o coamă crem, ca de leu, pe ceafă și pe umeri (mai scurtă decât în prima variantă, ca să încapă șaua), blană ruginie, fără coarne, fața blândă, ochi aurii, coadă cu smoc, copite despicate. **Numele speciei: zimbrac** (ales de autor, dintre propunerile lui Claude). **Șaua**: o singură șa lungă, pentru doi, cu două locuri și un mic despărțitor între ele, scări pentru fiecare, căpăstru care înconjoară botul și un singur frâu pe fiecare parte, până la locul din față; desagi și o pătură făcută sul în spate. E și în Codexul Aldariei (cap. 7, „Animalele oamenilor”). Cel primit de Vale poate avea și un nume al lui (de hotărât).
+- **Povestea drumului, de la sătuc până la rege** (cerută de autor, propusă de Claude, 23 decembrie 2026; de hotărât): trei idei, în `idei_drumul_spre_altaris.md`: „Morții nu mint”, „Fiul focului” și „Steagul cusut”. Claude ar alege prima pentru Actul 2 și a treia pentru Actul 3. Nimic din ele nu e ales încă.
 
 ## Satul Baum în Actul 2 (decis de autor, 17 decembrie 2026)
 
@@ -323,6 +324,9 @@ Decis de autor:
   - lumina focului fină, doar în jurul lui;
   - la tabără doar sunetul nopții. Al ploii lipsește încă.
   - **Pe drum**: replicile apar în baloane de benzi desenate deasupra celui care vorbește.
+- **Imaginile noi ale taberei** (decis de autor, decembrie 2026): le generează autorul de mână, cu prompturile lui Claude.
+  - **Fundalul** are doar focul și oala pe trepied, fără saci de dormit, cort sau bagaje (cerut de autor). Pădurea e făcută; urmează câmpia și podișul, apoi focul stins și ploaia (propus de Claude).
+  - **Fiecare personaj vine cu sacul lui de dormit sau cu cortul lui** (cerut de autor): cum stă lângă foc, cu semi-spatele spre cameră, și cum doarme, amândouă și pe ploaie. Primul e Vale, cu 4 imagini.
 
 ### Ce face fiecare în tabără (decis de autor, 19 decembrie 2026)
 
