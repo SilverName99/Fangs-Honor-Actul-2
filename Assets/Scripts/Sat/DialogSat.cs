@@ -419,15 +419,25 @@ namespace FangsHonor.Sat
         void Efecte(string efecte)
         {
             if (string.IsNullOrEmpty(efecte)) return;
+            bool pat = false;
             foreach (var bucata in efecte.Split(';'))
             {
                 var b = bucata.Trim();
                 if (b.StartsWith("vedere=")) m_DupaVedere = b.Substring(7).Trim();
                 if (b == "somn") Dormi();
+                if (b == "pat") pat = true;
             }
             var linii = Calatoria.Aplica(new Calatoria.Optiune { efecte = efecte }, out float ore, out _);
             m_Primite.AddRange(linii);
-            if (ore > 0f && TimpSat.Momentul != null) TimpSat.Momentul.AvanseazaOra(ore, 0.6f);
+            var mz = TimpSat.Momentul;
+            if (pat && mz != null)
+            {
+                // a bed at an inn for the hours paid: a whole night's sleep, as at home
+                int trezire = 1 + Mathf.FloorToInt((mz.OraTotalaTinta + ore + 0.01f) / 24f);
+                foreach (var m in Grupul.Membri) m.DormitInSat(trezire);
+                m_Primite.Add(("Viața și armura, refăcute", true));
+            }
+            if (ore > 0f && mz != null) mz.AvanseazaOra(ore, 0.6f);
         }
 
         // asleep in his bed until the morning, at 7 (each day spent in Baum is a day off the convoy's clock); the

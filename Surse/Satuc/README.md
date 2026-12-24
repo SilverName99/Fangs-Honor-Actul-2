@@ -20,7 +20,7 @@ Rații pentru drum se cumpără de la **negustorul din piața Baumului** (`Surse
 
 | Loc | Zona | Cine e acolo | Ce se face |
 |---|---|---|---|
-| Hanul de la drumul mare | `han.txt` | hangița, 6–23 | rații (6 pentru 12 monede), un pat pentru o noapte (8 monede: +5 viață, trec 8 ore), vești |
+| Hanul de la drumul mare | `han.txt` | hangița, 6–23 | rații (6 pentru 12 monede), un pat pentru o noapte (8 monede, trec 8 ore: reface viața, armura și rănile purtate, ca patul de acasă), vești |
 | Casa mesagerilor | `posta.txt` | arcașa, 7–19 | tabla mesagerilor (se poate citi), misiunea arcașei |
 | Grajdurile regelui | `grajduri.txt` | grăjdarul, 5–21 | misiunea cailor; noaptea (21–5), la gardul țarcului, se pândesc urmele |
 | Țarcul zimbracilor | `tarc.txt` | crescătoarea, 6–19 | misiunea zimbracului |

@@ -187,6 +187,7 @@ namespace FangsHonor.Sat
                         continue;
                     }
                     m_Mica.gameObject.SetActive(false);
+                    m_Replici.Taci();
                     var tab = TaberaNoptii.Arata(m_Ui, 0);
                     while (!tab.Gata) yield return null;
                     if (mz != null)

@@ -596,7 +596,7 @@ Decis de autor:
   - la „Pornește” cu rații prea puține, jocul întreabă o dată;
   - la apus, cu cel mult două ore până la țintă: tabără sau marș pe întuneric, cu ora sosirii; după marș, toți sunt obosiți a doua zi;
   - călătorul și mistrețul tutorialului vin la prima ocazie și o singură dată;
-  - somnul până dimineața într-un sat reface și armura, și rănile purtate; odihna la foc dă înapoi 1 armură;
+  - somnul până dimineața într-un sat (și patul plătit de la hanul sătucului) reface și armura, și rănile purtate; odihna la foc dă înapoi 1 armură;
   - la podul cu garnizoană se poate face tabără („(Facem tabără aici.)”, în locul așteptării).
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)

@@ -21,7 +21,7 @@
 # Când: semn=a,b; fara=c; azi=x (pus azi); fara_azi=x (încă nu azi); ora=7-11; grup=Roderick; fara_grup=Roderick;
 #   monede=3, ratii=2 (destule; altfel alegerea apare stinsă).
 # Efecte: semn=, monede=, ratii=, viata=, ore=, misiune=, primiti=<ce>, obiect=paine:+2,apa:+1 (merindele rațiilor),
-#   grup=+Roderick@satuc / grup=-Roderick, somn (doarme până dimineața, la 7), vedere=<vederea> (după discuție).
+#   grup=+Roderick@satuc / grup=-Roderick, somn (doarme până dimineața, la 7), pat (cu ore=8: o noapte plătită la han), vedere=<vederea> (după discuție).
 
 # ======================================================================== cine e cine
 om=elian|Fratele Elian|Ce mai faci, frate Elian?|

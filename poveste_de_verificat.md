@@ -79,4 +79,5 @@ Niciun om, loc sau misiune nouă; doar rânduri noi povestite. Foamea pe trei no
 - **Foamea**: „Vale, Elian și Finn se culcă flămânzi”, „sunt prea slăbiți de foame: oblojirea nu mai ajută” · rezumatul nopții, iar pe scurt în Jurnal · `Assets/Scripts/Sat/TreburiTabara.cs`.
 - **Tabăra la pod**: grupul poate dormi lângă garnizoană, pe malul dinspre Baum, iar orcii nu-l atacă („Am făcut tabăra lângă pod, la foc.”) · panoul garnizoanei și Jurnalul · `HartaSectorului.cs`, `TaberaNoptii.cs` · alte variante: tabăra mai departe, ferită de ochii orcilor, sau o noapte cu mai mulți lupi ori o patrulă.
 - **Într-un sat, grupul e hrănit** peste noapte: foamea trece după somnul până dimineața · nu scrie nicăieri · `Assets/Scripts/Lupta/Grupul.cs` · altă variantă: foamea trece doar cu rații.
+- **Patul de la han** (sătucul cu cai): „Dormim în paturi adevărate. La trezire, rănile nu mai dor.” · după „Vrem să dormim aici.” · `Surse/Satuc/discutii.txt` · înainte era „rănile dor mai puțin”.
 - **Fără drum înainte** (la pod), iscoada: „Finn a dat ocol locului și n-a văzut nimic nou.”, iar Kaia: „n-a găsit urme de fiare prin preajmă.” · rezumatul nopții · `TreburiTabara.cs`.

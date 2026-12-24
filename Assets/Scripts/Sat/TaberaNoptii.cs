@@ -636,7 +636,7 @@ namespace FangsHonor.Sat
             string p = $"șansa unui atac: {Mathf.RoundToInt(sansa * 100f)}%";
             m_Straja.text = straja.Count > 0 ? $"De strajă: {string.Join(", ", straja)} {S($"({p})")}" : $"Nimeni de strajă {S($"({p})")}";
             int v = m_Membri.Sum(m => m.viata), vm = m_Membri.Sum(m => m.ViataMax);
-            var semne = new List<string>();
+            var semne = new List<(string nume, string ce)>();
             foreach (var m in m_Membri)
             {
                 var ce = new List<string>();
@@ -644,9 +644,11 @@ namespace FangsHonor.Sat
                 if (m.obosit) ce.Add("oboseală");
                 if (m.noptiSangerare > 0) ce.Add("sângerare");
                 if (m.noptiOtrava > 0) ce.Add("otravă");
-                if (ce.Count > 0) semne.Add($"{TreburiTabara.Scurt(m.fisa.nume)}: {string.Join(", ", ce)}");
+                if (ce.Count > 0) semne.Add((TreburiTabara.Scurt(m.fisa.nume), string.Join(", ", ce)));
             }
-            m_Starea.text = $"Viața grupului: {v}/{vm}{(semne.Count > 0 ? " " + S("· " + string.Join(" · ", semne)) : "")}";
+            // those with the same troubles together, so the line stays clear of the button
+            var pe = semne.GroupBy(x => x.ce).Select(g => $"{(g.Count() == m_Membri.Count && g.Count() > 1 ? "toți" : string.Join(", ", g.Select(x => x.nume)))}: {g.Key}");
+            m_Starea.text = $"Viața grupului: {v}/{vm}{(semne.Count > 0 ? " " + S("· " + string.Join(" · ", pe)) : "")}";
         }
 
         void Update()

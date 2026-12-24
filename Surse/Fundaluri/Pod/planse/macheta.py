@@ -3,7 +3,7 @@
 # Scrie planșele din folderul ăsta. Lumina e liniară, ca în proiect, iar scena de luptă nu are efecte de ecran. Culorile
 # luminilor intră neschimbate (tărie × culoare); culorile straturilor, trecute în liniar. Așa iese la fel ca în joc.
 # Potrivit pe capturi din joc: _teste/revizie/cap_dupa/01_pod_t_08_lupta.png (ziua) și 03_sfarsit_09_noapte.png (noaptea, cu torțe).
-import math, os
+import importlib.util, math, os, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -249,6 +249,22 @@ def orc_la_zid(S, talpi=(1118, 336), inalt=114):
     x0, y0 = talpi[0] - d.shape[1] // 2, talpi[1] - d.shape[0]; t = d.copy(); t[..., :3] *= S.mom['Amiaza']['tarie'] * S.mom['Amiaza']['lumina']
     a[y0:y0 + t.shape[0], x0:x0 + t.shape[1]] = peste(a[y0:y0 + t.shape[0], x0:x0 + t.shape[1]], t); return poza(a).crop((900, 60, 1700, 460)).resize((1600, 800), Image.LANCZOS)
 
+def steagul_de_aproape():
+    """steagul de lângă pod, pe un ecran de 2560×1440 (acolo stratul nu mai e micșorat): cu dunga deschisă din prima tăiere și fără ea"""
+    global H, K; sys.dont_write_bytecode = True                                              # fără __pycache__ lângă pod.py
+    sp = importlib.util.spec_from_file_location('pod', os.path.join(AICI, '..', 'pod.py')); p = importlib.util.module_from_spec(sp); sp.loader.exec_module(p)
+    a = p.strat(p.inchis(p.fasie('pod_1_inchis.png'), p.fasie('pod_2_rupt.png')), np.asarray(Image.open(p.CAMPIE).convert('RGBA'), np.float32) / 255, curat=False)
+    a = np.round(np.clip(a, 0, 1) * 255).astype(np.float32) / 255; _img['inainte'] = np.concatenate([lin(a[..., :3]) * a[..., 3:4], a[..., 3:4]], -1)
+    H, K = 1440, 1440 / 22; _des.clear(); randuri = []
+    try:
+        S = (Scena(SPEC, {'Mijloc': 'inainte'}, 2560), scena_pod(latime=2560))
+        for t, m in (('Ziua', 'Amiaza'), ('Seara', 'Seara')):
+            e = [poza(compune(s, m, 'Senin', dep=RAND_ALIAT)) for s in S]
+            randuri.append([(t + ' · ' + c, i.crop((1560, 70, 2510, 470))) for c, i in zip(('înainte', 'acum'), e)])
+            randuri.append([('De cinci ori mai mare', i.crop((2030, 108, 2220, 218)).resize((950, 550), Image.NEAREST)) for i in e])
+    finally: H, K = 1080, 1080 / 22; _des.clear(); del _img['inainte']
+    return foaie(randuri, 1914)
+
 if __name__ == '__main__':
     def scrie(img, nume): img.save(os.path.join(AICI, nume), optimize=True); print(nume, img.size)
     A, B, C = scena_pod(), scena_pod(True), Scena(CAMPIE); D = RAND_ALIAT; sus = lambda a: poza(a).crop((0, 0, W, PANOU))
@@ -262,3 +278,4 @@ if __name__ == '__main__':
     F = scena_pod(latime=2520)                                                                # pătratul fețelor trece puțin de marginea ecranului
     scrie(fete(F, [('Vale', True), ('Elian', True), ('Finn', True), ('Bram', True), ('Kaia', True), ('Orc', False), ('Zdrobitor', False)]), '8_in_spatele_fetelor.png')
     scrie(foaie([[('Un orc pus la zid, la mărimea lui de acolo: zidul are cam un orc și jumătate, stâlpii porții aproape doi', orc_la_zid(A))]], 1600), '9_marimea_palisadei.png')
+    scrie(steagul_de_aproape(), '10_steagul_de_aproape.png')

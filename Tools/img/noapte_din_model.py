@@ -13,6 +13,9 @@ sunt note; o cheie se poate repeta. Punctele sunt în pixelii piesei; „+” le
 - clona=<poligon>|dx,dy[|pană]     acoperă locul cu ce e la distanța dx,dy, în poza modelului;
 - muta=<poligon>|x,y|K[|pană]      copiază ce e în poligon, mărit de K ori (K negativ: întors în oglindă), cu mijlocul de
                                jos la x,y;
+- umbra=, ca-lumina=, acopera=   umbra zilei scoasă de pe un zid, un acoperiș sau pământ, cu marginea ei cu tot; o
+                               suprafață adusă la lumina alteia; o pată acoperită cu ce e alături. Cum se scriu:
+                               umbra_zilei.py. Se fac după clona și muta, în ordinea din rețetă;
 - neteda=<poligon>[@pană[,rest]]   lumină la fel peste tot, fără umbra aruncată (vezi noapte_ca_baum.py);
 - ton-ca=<A> ~ <B>             A ia nuanța lui B (un loc rămas albastru după ce s-a ridicat umbra de pe el);
 - nuanta=<poligon>|cald,verde[|pană]   mută nuanța locului (0.2,0 = mai cald; 0,0.05 = mai verde), după ce a ajuns noapte;
@@ -43,6 +46,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import masoara_baum as mb  # noqa: E402
 import noapte_ca_baum as nb  # noqa: E402
 import noapte_culori as nc  # noqa: E402
+import umbra_zilei as uz  # noqa: E402
 
 GRI = np.float32([0.299, 0.587, 0.114])
 MULTE = ('clona', 'muta', 'neteda', 'ton-ca', 'nuanta', 'piatra', 'din-zi', 'animal', 'ridica', 'potoleste', 'apa')
@@ -61,7 +65,7 @@ def piatra(rgb, m, k_max):
 
 
 def reteta(cale):
-    r = {k: [] for k in MULTE}
+    r = {k: [] for k in MULTE + ('umbre',)}
     with open(cale, encoding='utf-8') as f:
         for linie in f:
             linie = linie.strip()
@@ -70,6 +74,8 @@ def reteta(cale):
             cheie, _, val = (t.strip() for t in linie.partition('='))
             if cheie in MULTE:
                 r[cheie].append(val)
+            elif cheie in uz.CHEI:
+                r['umbre'].append((cheie, val))
             else:
                 r[cheie] = val
     return r
@@ -205,7 +211,8 @@ def main():
         rgb = clona(rgb, t, w, h)
     for t in r['muta']:
         rgb = muta(rgb, model, t, w, h)
-    regiuni = []
+    rgb = uz.aplica(rgb, r['umbre'], w, h, v, max(k, 0.55), print, zi[..., :3])
+    regiuni = [nb.masca_poligoane(val.split('|')[0].split('~')[0], w, h) & v for _, val in r['umbre']]
     for t in r['neteda']:
         pana, rest = 0.0, 0.0
         if '@' in t:

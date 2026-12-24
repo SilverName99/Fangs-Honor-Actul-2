@@ -1418,6 +1418,7 @@ namespace FangsHonor.Sat
                         continue;
                     }
                     // dusk: the night's camp (the fire, the supper, the wounds, the stories), then the night passes
+                    m_Replici.Taci();
                     var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, 1);
                     while (!tab.Gata) yield return null;
                     if (mz != null)

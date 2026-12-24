@@ -91,6 +91,13 @@ namespace FangsHonor.Sat
             if (m_BalonGrup != null) m_BalonGrup.alpha = 0f;
         }
 
+        /// <summary>The line on the screen goes at once (the night's camp opens over it: it covered a row of the camp).</summary>
+        public void Taci()
+        {
+            StopAllCoroutines();
+            m_Grup.alpha = m_BalonGrup.alpha = 0f;
+        }
+
         /// <summary>Counts the walking time; now and then someone speaks.</summary>
         public void Merge(float secunde)
         {

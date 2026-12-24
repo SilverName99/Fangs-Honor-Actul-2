@@ -10,7 +10,7 @@ E același loc ca în ilustrația garnizoanei (`Surse/Revizie25dec/evenimente/`)
 2. `6_cele_doua_valuri.png`: bariera întreagă, apoi ruptă.
 3. `4_noapte_torte.png`: noaptea, cu torțele aprinse.
 
-Restul: `2_zi.png`, `3_seara.png`, `5_ploaie_usoara.png`, `7_langa_campie.png` (lângă câmpia de acum), `8_in_spatele_fetelor.png` (ce se vede în spatele fețelor), `9_marimea_palisadei.png`.
+Restul: `2_zi.png`, `3_seara.png`, `5_ploaie_usoara.png`, `7_langa_campie.png` (lângă câmpia de acum), `8_in_spatele_fetelor.png` (ce se vede în spatele fețelor), `9_marimea_palisadei.png`, `10_steagul_de_aproape.png` (marginea steagului, înainte și acum).
 
 | Fișier | Ce e |
 |---|---|
@@ -38,6 +38,8 @@ Două editări cu Nano Banana 3 (2K, 4:1), 0,75 credite fiecare: **1,5 credite**
 3. **A doua editare** (`generate/pod_2_rupt.png`): bariera ruptă, interiorul palisadei văzut prin poartă, copacii mici întregi, râul care iese pe jos. Referințe: prima editare și podul eliberat.
 
 **Ce s-a păstrat din fiecare** (`pod.py`): din prima, palisada, poarta, cortul, bariera întreagă, podul și râul; din a doua, bariera ruptă, interiorul palisadei, copacii și marginea din dreapta. Cele două stau exact una peste alta. A doua scosese și cortul, fără să i-l cer: e pus la loc din prima. Fiecare lucru e dus apoi puțin spre culoarea câmpiei, după cât de departe e, iar podul și spuma râului sunt înmuiate, ca să nu tragă ochiul. În afara locurilor pictate, stratul e câmpia de acum, neatinsă.
+
+**Marginea steagurilor**, refăcută fără credite. La prima tăiere, pe conturul celor două steaguri rămăsese o dungă deschisă, lată de un pixel, din cerul gol al picturii. Acum `pod.py` le taie din pictura neatinsă, la mărimea ei: fiecare pixel de pe margine e despărțit în pânză (sau lemn) și cer, iar cerul se scoate. Prin rupturile de sus ale pânzei se vede acum câmpul din spate, nu o pată deschisă. Pixeli prea deschiși pe contur: la steagul de lângă pod, 316 înainte și niciunul acum; la cel de pe palisadă, 48 și niciunul. S-au schimbat doar marginile steagurilor și ale lemnului de lângă ele (câțiva pari și capătul grinzii de la poartă); restul stratului e același, pixel cu pixel.
 
 **Cât trage ochiul.** Măsurat pe ecran, ziua, după cât de tari sunt liniile (mai mult = sare mai tare în ochi): palisada 4,2, iarba câmpiei 4,5, podul cu râul 5,3, orcii 9,2.
 
@@ -139,7 +141,7 @@ python Surse/Fundaluri/Pod/planse/macheta.py
 
    Apoi satul se reface ca de obicei (`SatBuilder.Build`).
 
-   Cum ajunge un loc la scena lui: `Assets/Scripts/Sat/Calatoria.cs`, rândul 60 (dicționarul `Lupte`) și rândul 551 din `Lupta(...)` (`Lupte.TryGetValue(unde, out var s)`). Dicționarul se umple în `HartaSectorului.OnEnable` (rândul 578) din cheile `sector_lupta=`, deci în `Calatoria.cs` nu e nimic de schimbat.
+   Cum ajunge un loc la scena lui: în `Assets/Scripts/Sat/Calatoria.cs`, `Lupta(...)` caută locul în dicționarul `Lupte` (`Lupte.TryGetValue(unde, out var s)`), iar `HartaSectorului.OnEnable` îl umple din cheile `sector_lupta=`. Deci în `Calatoria.cs` nu e nimic de schimbat.
 
 5. **Panoul F2**, `Assets/Scripts/Test/PanouTest.cs`, rândul 41, în `k_Locuri`: `("Test_LuptaPod", "Pod")`.
 

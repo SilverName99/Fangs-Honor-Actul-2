@@ -80,7 +80,7 @@ optiune=tabla_dupa|Pleacă||||
 # ---- Hangița, la hanul de la drumul mare ----
 discutie=hangita|hangita||Hangița|Hangița ne iese în prag cu o pâine caldă. „Mâncare pentru drum? Un pat? Sau vești?”
 optiune=hangita|Vrem 6 rații pentru drum. (12 monede)||monede=12|monede=-12;ratii=+6|Ne umple traistele cu pâine, brânză și carne uscată.|hangita
-optiune=hangita|Vrem să dormim aici. (8 ore, 8 monede)||monede=8|monede=-8;viata=+5;ore=8|Dormim în paturi adevărate. La trezire, rănile dor mai puțin.|
+optiune=hangita|Vrem să dormim aici. (8 ore, 8 monede)||monede=8|monede=-8;pat;ore=8|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
 optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„Acum o lună. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Se uită afară, la brumă. „Mesagerii nu întârzie niciodată.”|hangita
 optiune=hangita|Ce se aude pe drumul mare?||||„Că nu mai vine nimeni dinspre apus. Negustorii ocolesc pe la nord, prin păduri. Iar noaptea câinii latră spre pădure, apoi tac.”|hangita
 optiune=hangita|La revedere.||||

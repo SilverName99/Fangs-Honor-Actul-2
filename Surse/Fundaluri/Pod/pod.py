@@ -6,10 +6,11 @@
 #
 # Fâșia e pictată peste coloanele 1584..4656 și rândurile 560..1328 ale câmpiei, pe un cer de o singură culoare. Aici:
 # 1. din cele două pictări se ia fiecare loc de unde a ieșit mai bine (sunt suprapuse la 0,00 px);
-# 2. cerul se scoate (diferența față de culoarea lui, netezită);
+# 2. cerul se scoate (diferența față de culoarea lui, netezită); la steaguri, din pictarea la mărimea ei, fiecare pixel de pe
+#    contur e despărțit în pânză (sau lemn) și cer: altfel le rămânea pe margine o dungă deschisă, din cerul fâșiei;
 # 3. fiecare lucru se duce spre culoarea câmpiei de la adâncimea lui (ceața depărtării): palisada mai mult, malul de aproape puțin;
 # 4. în afara locurilor pictate rămâne câmpia, pixel cu pixel.
-import os
+import functools, os
 import numpy as np, cv2
 from PIL import Image
 
@@ -38,9 +39,9 @@ def masca(pts, moale=0.0):
     m = m.astype(np.float32) / 255
     return cv2.GaussianBlur(m, (0, 0), moale) if moale else m
 
-def fasie(nume):
-    a = np.asarray(Image.open(os.path.join(AICI, 'generate', nume)).convert('RGB'), np.float32) / 255
-    return cv2.resize(a, (C1 - C0, R1 - R0), interpolation=cv2.INTER_AREA)
+@functools.lru_cache(None)
+def pictat(nume): return np.asarray(Image.open(os.path.join(AICI, 'generate', nume)).convert('RGB'), np.float32) / 255
+def fasie(nume): return cv2.resize(pictat(nume), (C1 - C0, R1 - R0), interpolation=cv2.INTER_AREA)
 
 def pune(jos, sus, m): return jos + (sus - jos) * m[..., None]
 
@@ -85,6 +86,50 @@ def decupaj(e):
     _, et, st, _ = cv2.connectedComponentsWithStats((a > .15).astype(np.uint8))
     praf = st[:, 4] < 40; praf[0] = False; a[praf[et]] = 0
     return a, np.clip((e - (1 - a[..., None]) * cer) / np.maximum(a[..., None], 0.12), 0, 1)
+
+# (pe strat) steagurile și parii de lângă ele, până la capătul grinzii de la poartă, deasupra orizontului
+STEAGURI = [[(3474, 650), (3608, 650), (3608, 816), (3480, 816), (3480, 745), (3474, 735)],
+            [(3950, 640), (4140, 640), (4140, 807), (4090, 807), (4088, 816), (3974, 816), (3972, 807), (3918, 807), (3918, 796), (3934, 794), (3935, 786), (3950, 786)]]
+
+def desparte(p, raza=7):
+    """fiecare pixel de pe contur, despărțit în ce e plin și cerul din spate. Culoarea lui plină e a vecinului care, amestecat
+    cu cerul, îi seamănă cel mai bine. Se deschid și rupturile pânzei. Întoarce opacitatea și culoarea proprie."""
+    G = np.float32([.299, .587, .114]); L = p @ G; cald = p[..., 0] - p[..., 2]; h, w = L.shape              # cerul e cenușiu; pânza și lemnul, calde
+    med = np.dstack([cv2.medianBlur((p[..., i] * 255).astype(np.uint8), 11) for i in range(3)]).astype(np.float32) / 255
+    panza = med[..., 0] - med[..., 1] > 1.6 * (med[..., 1] - med[..., 2] + .02)
+    cer = (cald < .07) & (L > .55); gauri = panza & (cald < .26) & (cald < .42 * p[..., 0]) & (L > med @ G + .08)
+    ales = cv2.dilate((cer | gauri | ((cald < .17) & (L > .44))).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))) > 0
+    def medie(sg):
+        n = cv2.GaussianBlur(cer.astype(np.float32), (0, 0), sg)[..., None]; return cv2.GaussianBlur(p * cer[..., None], (0, 0), sg) / np.maximum(n, 1e-4), n
+    b, n = medie(2.5); t = np.clip(n / .02, 0, 1); b = b * t + medie(20)[0] * (1 - t); d = p - b              # cerul de lângă fiecare pixel
+    def vecini():
+        for dy in range(-raza, raza + 1):
+            for dx in range(-raza, raza + 1):
+                if dx * dx + dy * dy > raza * raza: continue
+                M = np.float32([[1, 0, dx], [0, 1, dy]]); F, plin = (cv2.warpAffine(x, M, (w, h), flags=cv2.INTER_NEAREST) for x in (p, (~ales).astype(np.float32)))
+                f = F - b; a = np.clip((d * f).sum(-1) / np.maximum((f * f).sum(-1), 1e-4), 0, 1)
+                yield F, plin, a, ((d - a[..., None] * f) ** 2).sum(-1) + 2e-5 * (dx * dx + dy * dy)
+    bun = np.full((h, w), 9, np.float32)
+    for _, plin, _, r in vecini(): bun = np.where(plin > 0, np.minimum(bun, r), bun)
+    s, sa, sf = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32), np.zeros_like(p)
+    for F, plin, a, r in vecini(): g = plin * np.exp(-np.maximum(r - bun, 0) / .0018); s += g; sa += g * a; sf += F * g[..., None]
+    a = np.where(cer, 0, sa / np.maximum(s, 1e-6)); F = sf / np.maximum(s, 1e-6)[..., None]
+    curat = np.clip((p - (1 - a[..., None]) * b) / np.maximum(a[..., None], .05), F - .08, F + .08); t = np.clip((a - .35) / .4, 0, 1)[..., None]
+    a = np.where(ales, a, 1).astype(np.float32); c = np.where(ales[..., None], F * (1 - t) + curat * t, p).astype(np.float32)
+    gol = a < .02; o = c * a[..., None]                                 # culoarea trece și dincolo de contur: estomparea din ceata() nu mai aduce cerul înapoi
+    for sg in (1, 2.5, 6):
+        n = cv2.GaussianBlur(a, (0, 0), sg)[..., None]; e = gol & (n[..., 0] > 1e-3); c = np.where(e[..., None], cv2.GaussianBlur(o, (0, 0), sg) / np.maximum(n, 1e-4), c); gol &= ~e
+    return a, c
+
+def steaguri(a, c):
+    """steagurile, tăiate din nou din pictările neatinse (de 4/3 ori mai mari decât stratul), apoi aduse la mărimea lui"""
+    e = pictat('pod_1_inchis.png'); e = pune(e, pictat('pod_2_rupt.png'), cv2.resize(masca(POARTA, 1.6), e.shape[1::-1]))
+    for q in STEAGURI:
+        q = [(x - C0, y - R0) for x, y in q]; xs, ys = zip(*q); x0, y0, x1, y1 = (v // 3 * 3 for v in (min(xs) - 12, min(ys) - 12, max(xs) + 14, max(ys) + 14))
+        mic = lambda v: cv2.resize(v, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA); op, cul = desparte(e[y0 * 4 // 3:y1 * 4 // 3, x0 * 4 // 3:x1 * 4 // 3])
+        al = mic(op); cul = np.where(al[..., None] > .02, mic(cul * op[..., None]) / np.maximum(al[..., None], .02), mic(cul))
+        s = (slice(y0, y1), slice(x0, x1)); m = masca(q, .7)[s]; nou, vechi = (al * m)[..., None], (a[s] * (1 - m))[..., None]; an = nou + vechi
+        c[s] = np.where(an > 1e-3, (cul * nou + c[s] * vechi) / np.maximum(an, 1e-3), pune(c[s], cul, m)); a[s] = an[..., 0]
 
 def coroane(e, a, c, jos):
     """copacii: frunzele se deosebesc de fundal după cât sunt mai închise și mai calde, iar golurile dintre ele se umplu
@@ -133,10 +178,12 @@ def ceata(e, campie, palisada=0.42, pod=0.36, mal=0.18, dincolo=0.36, copaci=0.3
 
 LOC = E((972, -5), (972, 345), (1060, 382), (1240, 415), (1290, 470), (1300, 600), (2052, 600), (2052, -5))
 
-def strat(e, baza):
+def strat(e, baza, curat=True):
+    """stratul întreg; curat=False: steagurile tăiate ca prima dată, cu dunga lor deschisă (pentru planșa „înainte și acum”)"""
     tot = baza.copy(); f = tot[R0:R1, C0:C1]
     campie = f[..., :3] * f[..., 3:4] + CHEIE * (1 - f[..., 3:4])
     a, c = decupaj(e)
+    if curat: steaguri(a, c)
     y = 558.2 - (INALT - np.arange(R0, R1)) * K; jos = trepte(y, 184, 191)[:, None].astype(np.float32)   # sub orizont stratul e plin
     q = a * (1 - jos); c = (c * q[..., None] + e * jos[..., None]) / np.maximum(q + jos, 1e-3)[..., None]; a = np.maximum(a, q + jos)
     coroane(e, a, c, jos)
