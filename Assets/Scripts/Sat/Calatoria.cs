@@ -459,6 +459,35 @@ namespace FangsHonor.Sat
             return null;
         }
 
+        /// <summary>What an option costs, in few words, for the right end of its button: "−1 oră", "−2 rații", "luptă:
+        /// 3 lupi cenușii". What it brings is not told (one finds it out), except for a purchase: there it is the
+        /// bargain itself.</summary>
+        public static List<string> Costuri(Optiune o)
+        {
+            var c = new List<string>();
+            var chei = Chei(o.efecte);
+            bool plata = false;
+            foreach (var kv in chei)
+            {
+                if (kv.Key == "lupta")
+                {
+                    // (a whole garrison is counted in the panel's own words)
+                    c.Add(kv.Value.Contains(",") ? "luptă" : "luptă: " + UrmariLupta.CuCine(kv.Value));
+                    continue;
+                }
+                if (kv.Key != "ratii" && kv.Key != "monede" && kv.Key != "ore" && kv.Key != "viata") continue;
+                float n = Numar(kv.Value);
+                int m = Mathf.RoundToInt(Mathf.Abs(n));
+                if (kv.Key == "ore" && n > 0f) c.Add(Mathf.Abs(n - 0.5f) < 0.01f ? "−½ oră" : "−" + HartaSectorului.Cate(Mathf.Max(1, m), "oră", "ore"));
+                else if (n >= 0f) continue;
+                else if (kv.Key == "ratii") c.Add("−" + HartaSectorului.Cate(m, "rație", "rații"));
+                else if (kv.Key == "monede") { c.Add("−" + HartaSectorului.Cate(m, "monedă", "monede")); plata = true; }
+                else c.Add($"−{m} viață fiecare");
+            }
+            if (plata && chei.TryGetValue("ratii", out var r) && Numar(r) > 0f) c.Add("+" + HartaSectorului.Cate(Mathf.RoundToInt(Numar(r)), "rație", "rații"));
+            return c;
+        }
+
         /// <summary>Does what the option says: the rations, the coins, the wounds; the hours lost and the fight are left to
         /// the caller. Gives each change as a line, good or bad.</summary>
         public static List<(string text, bool bine)> Aplica(Optiune o, out float ore, out string lupta)

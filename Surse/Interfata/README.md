@@ -462,3 +462,11 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **`InterfataLupta.Prognoza.cs`** desenează pergamentul de lângă țintă, etichetele mici de lângă ceilalți loviți, lovitura inamicului din panou, cifrele de la capătul barelor și vârful de aur de deasupra celui la rând. Pergamentul e bucata din mijloc a imaginii `tema.explicatie`, cu margine maro. Imagini noi nu sunt.
 - **Ordinea stărilor** e lista `k_Ordine` din `Socoteala`; o stare nouă se trece și acolo. Pe bară încap trei (`k_Stari`), apoi „+N”, care le explică pe restul sub mouse.
 - **Culorile textelor** de pe cardurile închise se înlocuiesc pe pergament cu unele mai închise (`PePergament`).
+
+## Semnele și pasul de acum (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **`Assets/Scripts/Sat/SemneMisiuni.cs`** desenează „!” și „?”. Semnul se socotește din pasul principal (`CarteaJocului.PasulDeAcum`), din `meniuri.semn` și din efectele `misiune=` și `semn=` ale discuțiilor. O misiune nouă în `discutii.txt` își primește semnul singură.
+- **Pe hărți**, semnul stă pe intrarea vederii în care e omul la ora aceea (`PersonajSat.AiciLa`). Pe harta sectorului și pe a Aldenorului nu sunt semne. Marginile de la începutul fișierului (`k_SusMin`, `k_StangaMin`, `k_DreaptaMin`) îl țin departe de plăcuțe.
+- **`Assets/Scripts/Sat/NotaPasului.cs`** e pergamentul de sub monede: foaia din inventarul Actului 1 și scrisul cărții (Caveat). Textul vine din `CarteaJocului`; acolo se schimbă.
+- **Plăcuțele** (`BaraGrupului`): lemnele lângă monede; „(+N de făcut)” vine din `Ratia.CateSePot`; cifra e roșie doar pe drum. Un clic deschide rucsacul.
+- **Panoul evenimentului** (`PanouEveniment`): imaginea e `Assets/Resources/Evenimente/<id>.png`. Fără ea, panoul arată ca înainte. Costurile le scrie `Calatoria.Costuri` din efectele opțiunii, deci nu se mai scriu în text.

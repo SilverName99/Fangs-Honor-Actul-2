@@ -445,16 +445,27 @@ namespace FangsHonor.Sat
         {
             public string text, sfat;   // the hint is Vale's, in the book's voice
             public string ajutor;       // the game's own word to the player ("Fă rațiile în Inventar (I)"), under it
+            public string unde, cine;   // on the pinned note: where to, in a few words, at this hour; whom it leads to (the signs)
             public bool gata, acum;
-            public Pas(string text, bool gata, bool acum, string sfat = null, string ajutor = null) { this.text = text; this.gata = gata; this.acum = acum; this.sfat = sfat; this.ajutor = ajutor; }
+            public Pas(string text, bool gata, bool acum, string sfat = null, string ajutor = null, string unde = null, string cine = null)
+            {
+                this.text = text;
+                this.gata = gata;
+                this.acum = acum;
+                this.sfat = sfat;
+                this.ajutor = ajutor;
+                this.unde = unde;
+                this.cine = cine;
+            }
         }
 
         int m_Misiunea;
 
         // PROVISIONAL (proposed by Claude): the missions of the demo, from what the author decided (jocul_nou.md),
         // until the story has its own
-        List<Misiune> Misiunile()
+        static List<Misiune> Misiunile()
         {
+            float ora = TimpSat.Ora;
             bool plecat = Calatoria.Activa || (HartaSectorului.LoculGrupului != null && HartaSectorului.LoculGrupului != "baum");
             int ziua = TimpSat.Momentul != null ? TimpSat.Momentul.Ziua : 1;
             var drum = new Misiune
@@ -469,17 +480,24 @@ namespace FangsHonor.Sat
             bool elian = Povestea.Are("vorbit_elian"), harta = Povestea.Are(InterfataSat.SemnHartaSectorului);
             int trebuie = Grupul.Membri.Count * 4;   // through the bridge: 3 nights and a supper on the way (about)
             bool ratii = Grupul.Ratii >= trebuie || plecat;
-            drum.pasi.Add(new Pas("Vorbesc cu Fratele Elian despre vis.", elian || plecat, !elian && !plecat, "E în biserică până la 14, apoi pe scările ei, până la 23."));
-            drum.pasi.Add(new Pas("Iau harta Sectorului 7 de la Kaia.", harta || plecat, elian && !harta && !plecat, "E la locul de campare din pădure: dimineața, de la 5 la 10, apoi de la 14 la 23. La amiază e la vânătoare."));
+            drum.pasi.Add(new Pas("Vorbesc cu Fratele Elian despre vis.", elian || plecat, !elian && !plecat, "E în biserică până la 14, apoi pe scările ei, până la 23.",
+                                  unde: TimpSat.Intre(ora, 5f, 23f) ? "E la biserică." : "Doarme la biserică, până la 5.", cine: "elian"));
+            drum.pasi.Add(new Pas("Iau harta Sectorului 7 de la Kaia.", harta || plecat, elian && !harta && !plecat, "E la locul de campare din pădure: dimineața, de la 5 la 10, apoi de la 14 la 23. La amiază e la vânătoare.",
+                                  unde: TimpSat.Intre(ora, 10f, 14f) ? "E la vânătoare, până la 14." : TimpSat.Intre(ora, 5f, 23f) ? "E la locul de campare din pădure." : "Doarme la locul de campare, până la 5.", cine: "kaia"));
             drum.pasi.Add(new Pas($"Strâng rații pentru drum ({Mathf.Min(Grupul.Ratii, trebuie)}/{trebuie}).", ratii, harta && !ratii && !plecat,
                                   $"O rație de om pe zi: vreo {trebuie} prin pod, vreo {Grupul.Membri.Count * 10} pe ocoliș. Merinde găsesc la mama, la Agnes, la negustor, la câmp, la moară, la vânătoare și în magazia de la poartă. Fiecare zi contează.",
-                                  "Fă rațiile în Inventar (I)."));
-            drum.pasi.Add(new Pas("Hotărăsc cine vine cu noi.", plecat, harta && ratii && !plecat, "Elian și Finn merg sigur; Roderick și Bram pot veni până la sătuc."));
+                                  "Fă rațiile în Inventar (I).",
+                                  unde: Ratia.CateSePot > 0 ? "Se fac în Inventar (I)." : "Mai trebuie merinde din sat."));
+            drum.pasi.Add(new Pas("Hotărăsc cine vine cu noi.", plecat, harta && ratii && !plecat, "Elian și Finn merg sigur; Roderick și Bram pot veni până la sătuc.",
+                                  unde: "Apoi plecăm, de pe harta Sectorului 7."));
             drum.pasi.Add(new Pas("Ajungem la sătucul cu cai.", ajuns, plecat && !ajuns, Povestea.Are("pod_liber")
                                   ? "Podul e liber: pe drumul mare sunt cam 3 zile și jumătate."
-                                  : "Prin pod, peste garnizoana orcilor (cam 3 zile și jumătate), sau pe ocoliș (cam 10 zile)."));
-            drum.pasi.Add(new Pas("Vorbim cu boierul despre cal și zimbrac.", animale, ajuns && !animale, "E în Curtea boierului, între 8 și 20."));
-            drum.pasi.Add(new Pas("Ajungem la Altaris înaintea convoiului.", false, animale, $"Convoiul mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")}."));
+                                  : "Prin pod, peste garnizoana orcilor (cam 3 zile și jumătate), sau pe ocoliș (cam 10 zile).",
+                                  unde: Povestea.Are("pod_liber") ? "Podul e liber: pe drumul mare." : "Prin pod sau pe ocoliș."));
+            drum.pasi.Add(new Pas("Vorbim cu boierul despre cal și zimbrac.", animale, ajuns && !animale, "E în Curtea boierului, între 8 și 20.",
+                                  unde: TimpSat.Intre(ora, 8f, 20f) ? "E în Curtea boierului." : "Ne primește de la 8 la 20, în Curtea boierului.", cine: "boier"));
+            drum.pasi.Add(new Pas("Ajungem la Altaris înaintea convoiului.", false, animale, $"Convoiul mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")}.",
+                                  unde: $"Convoiul mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")}."));
             var lista = new List<Misiune> { drum };
             // the missions of the talks (PovesteaSat), once started
             if (PovesteaSat.Instanta != null)
@@ -498,6 +516,23 @@ namespace FangsHonor.Sat
                     lista.Add(m);
                 }
             return lista;
+        }
+
+        static (string text, string unde, string cine) s_Pasul;
+        static int s_PasulCadru = -1;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaPasul() => s_PasulCadru = -1;
+
+        /// <summary>The main mission's step of now, as the book has it: its words, where to in a few words, and whom it
+        /// leads to (null: nobody). The pinned note under the coins and the signs over people read it from here, so
+        /// they never tell another step than the book.</summary>
+        public static (string text, string unde, string cine) PasulDeAcum()
+        {
+            if (s_PasulCadru == Time.frameCount) return s_Pasul;
+            s_PasulCadru = Time.frameCount;
+            var p = Misiunile()[0].pasi.FirstOrDefault(x => x.acum);
+            return s_Pasul = p != null ? (p.text, p.unde, p.cine) : (null, null, null);
         }
 
         // Act 1's missions page (asked by the author, 20 December 2026: "Așa vreau și aici"): on the left "Misiuni" and

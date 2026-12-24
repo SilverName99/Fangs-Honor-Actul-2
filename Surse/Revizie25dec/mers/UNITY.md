@@ -68,7 +68,7 @@ Face `Assets/Scenes/Test_GrupMers.unity`: cei cinci pe drumul prin pădure. În 
 - la oprire și la pornire, desenul nou apare lin peste cel vechi, iar capul nu sare;
 - mărimile sunt ca în `planse/cinci_in_mers.jpg` și `planse/cinci_pe_loc.jpg`.
 
-Scena e doar de probă: nu intră în lista jocului construit.
+Scena e doar de probă, dar unealta o trece singură în Build Settings, ca pe Test_ElianMers și Test_FinnMers; dacă nu trebuie în jocul construit, se scoate din File > Build Profiles > Scene List.
 
 ## 4. Codul
 
@@ -123,6 +123,7 @@ Codul (4) și scenele (5) merg împreună: cu scenele noi și codul vechi, ar me
 
 ```bash
 T=_teste/revizie/unelte/unity
+$U --file $T/deschide.cs --entry DeschideScena.Baum   # după 3 și 5 a rămas deschisă o scenă de drum
 $U --file $T/murdar.cs --entry Murdar.S                      # trebuie: edit Assets/Scenes/Baum.unity clean
 unity command editor.playmode start --project-path .
 $U --file $T/PodTest.cs --entry PodTest.Incepe               # harta Kaiei, harta sectorului

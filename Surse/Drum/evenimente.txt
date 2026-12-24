@@ -25,7 +25,7 @@ optiune=mistret|(Îl ocolim.)|||ore=1|Ocolim prin tufișuri, pe departe. Pierdem
 optiune=mistret|(Elian îl liniștește.)|Fratele Elian|||Elian vorbește încet, cu mâinile deschise. Mistrețul mai pufnește o dată și intră în desiș.|Elian a liniștit un mistreț care ne tăia calea.
 
 eveniment=calator|*|Un călător|Un bătrân cu un măgar încărcat ne iese în cale. Vinde merinde și știe vești de pe drum.
-optiune=calator|(Cumpărăm merinde, 5 monede.)||monede=5|monede=-5;ratii=+3|Pâinea e tare, dar ajunge pentru o zi.|Am cumpărat merinde de la un bătrân cu un măgar.
+optiune=calator|(Cumpărăm merinde.)||monede=5|monede=-5;ratii=+3|Pâinea e tare, dar ajunge pentru o zi.|Am cumpărat merinde de la un bătrân cu un măgar.
 optiune=calator|(Ascultăm veștile.)|||ore=0.5|„Pe drumul mare, spre apus, nu mai trece nimeni de o vreme”, zice bătrânul. „Se aude că pândesc orcii.”|Un bătrân cu un măgar ne-a spus că pe drumul mare pândesc orcii.
 optiune=calator|(Mergem mai departe.)||||Bătrânul ne urează drum bun și pleacă în treaba lui.|Am întâlnit un bătrân cu un măgar și ne-am văzut de drum.
 

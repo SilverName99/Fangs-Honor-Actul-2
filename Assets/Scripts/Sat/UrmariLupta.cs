@@ -56,6 +56,22 @@ namespace FangsHonor.Sat
             return parti.Count == 1 ? parti[0] : string.Join(", ", parti.Take(parti.Count - 1)) + " și " + parti[parti.Count - 1];
         }
 
+        /// <summary>The same from the text of a road event ("Lup cenușiu*3,Orc*1"): "3 lupi cenușii și un orc".</summary>
+        public static string CuCine(string lupta)
+        {
+            var parti = new List<string>();
+            foreach (var b in (lupta ?? "").Split(','))
+            {
+                var f = b.Split('*');
+                string nume = f[0].Trim();
+                if (nume == "") continue;
+                int n = f.Length > 1 && int.TryParse(f[1].Trim(), out var x) ? x : 1;
+                k_Dusmani.TryGetValue(nume, out var d);
+                parti.Add(d == null ? (n == 1 ? nume : $"{nume} ×{n}") : n == 1 ? d.unu : HartaSectorului.Cate(n, d.unu, d.multi));
+            }
+            return parti.Count <= 1 ? string.Concat(parti) : string.Join(", ", parti.Take(parti.Count - 1)) + " și " + parti[parti.Count - 1];
+        }
+
         /// <summary>What the beaten ones leave: rations and coins.</summary>
         public static (int ratii, int monede) Prada(IEnumerable<FisaLuptator> inamici)
         {

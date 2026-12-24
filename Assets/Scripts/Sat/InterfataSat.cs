@@ -34,6 +34,7 @@ namespace FangsHonor.Sat
 
         RectTransform m_Canvas, m_Fisa, m_Placa, m_Inapoi;
         BaraGrupului m_Bara;
+        NotaPasului m_Nota;
         // on the big map (Aldenor's) a place's card stays at the left, under the coins (asked by the author)
         bool m_HartaMare, m_FisaLoc;
         TextMeshProUGUI m_FisaTitlu, m_FisaText, m_Nume;
@@ -91,7 +92,11 @@ namespace FangsHonor.Sat
             // hour moved between the place's name and the four buttons (asked by him):
             // the group at the top left, its faces with health and armour, the rations and the coins under them
             m_Bara = BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f, FisaSub,
-                                 mb => DeschideCartea(0, mb));
+                                 mb => DeschideCartea(0, mb), () => DeschideInventarul());
+            // the step of now, pinned under the coins (part of the group's bar: it hides with it while one talks), and
+            // Act 1's signs over whoever has something for the player
+            m_Nota = NotaPasului.Creeaza((RectTransform)m_Bara.transform, m_Bara.SubPlacute, () => DeschideCartea(2), FisaSub);
+            SemneMisiuni.Creeaza(this, m_Canvas);
             // the dial with the hour and the date and the weather, left of the buttons; the convoy's days under the buttons
             if (tema.ceasRama != null)
                 m_Semne = SemneleZilei.Creeaza(m_Canvas, tema, 488f, FisaSub);   // left of Act 1's buttons
@@ -292,6 +297,9 @@ namespace FangsHonor.Sat
         }
 
         bool m_HudAscuns;
+
+        /// <summary>The interface is hidden: someone talks.</summary>
+        public bool HudAscuns => m_HudAscuns;
 
         /// <summary>How bright the map's icon is: dim while it leads to the sector's map and Kaia hasn't given hers.</summary>
         float AlfaHarta => m_HartaSpre == "sector" && !Povestea.Are(SemnHartaSectorului) ? 0.45f : 1f;
@@ -694,8 +702,8 @@ namespace FangsHonor.Sat
             }
             if (m_FisaGrup.alpha <= 0f) return;
             var r = m_Canvas.rect;
-            // on the big map, a sector's card at the left, under the coins (asked by the author)
-            var monede = m_Bara != null ? m_Bara.PlacaMonede : null;
+            // on the big map, a sector's card at the left, under the coins (asked by the author) and the pinned note
+            var monede = m_Nota != null ? m_Nota.Rt : m_Bara != null ? m_Bara.PlacaMonede : null;
             if (m_HartaMare && m_FisaLoc && monede != null)
             {
                 var c = new Vector3[4];

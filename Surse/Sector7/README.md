@@ -313,3 +313,9 @@ Alegerea de la apus e decisă de autor (23 decembrie 2026); forma, textele și c
 - **„Se lasă seara”** (`HartaSectorului.SeLasaSeara`, panoul `PanouMic.DouaCai`): la 19:00, cu cel mult 2 ore până la țintă (`TreburiTabara.MarsOre`), alegi tabăra sau marșul. Marșul (`Calatoria.MergiNoaptea`) n-are popas și nici evenimente, iar a doua zi toți sunt obosiți. Ora de pe buton e ora la care se ajunge. La fel pe drumul văzut de aproape.
 - **„Rațiile nu ajung”**: la „Pornește”, o întrebare, cu cardul rămas dedesubt.
 - **Evenimentele tutorialului** (`Calatoria.DinGhid`): fiecare la prima ocazie din ziua lui sau de după, după trei ore de mers în ziua aceea, înaintea oricărui alt eveniment. Cele întâlnite rămân ca semne, `eveniment:<id>`, și nu mai vin pe drumul care le învață, nici din întâmplare. Iscoada lui Finn le vede din ajun.
+
+## Numele cu cerneală și cardul cu imagine (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **Numele locurilor** se scriu direct pe hartă (`HartaSectorului.MaterialCerneala`), cu o pată moale de lumină dedesubt (`Lumina`). Trec de la zi la noapte după lumina hărții. Banda bleumarin apare doar sub mouse și la locul ales.
+- **Imaginea cardului** e `Assets/Resources/Locuri/<id>.png`. Fără ea, cardul arată ca înainte. Sursele: `Surse/Revizie25dec/locuri`.
+- **Locurile goale** sunt cele din `HartaSectorului.Gol`: cardul spune „Încă nu e nimic de făcut aici.”, iar „Pornește” întreabă o dată. Când un loc primește ceva de făcut, se scoate de acolo.

@@ -4,8 +4,9 @@
 
   runda2.png          all the strips, those of the first round and the new ones, in one grid, with their titles
   runda2_in_panou.png three of them in the event panel, over a real capture of the game, one screen pixel for one pixel:
-                      the window, the ornament, the parchment options and the letters are the game's own, laid as
-                      PanouEveniment.cs lays them; the strip (580 x 272) sits on top, inside the window
+                      the window, the ornament, the parchment options, the small faces and the letters are the game's
+                      own, laid as PanouEveniment.cs lays them; the strip (580 x 272) on top, where this sheet proposes it
+                      (see panou)
 
 The bands and the words are drawn by ../butoane/machete.py, which has proved its drawing against real captures.
 Needs numpy, Pillow, OpenCV and Windows' Georgia.
@@ -27,6 +28,8 @@ import machete as mc  # noqa: E402
 FONTURI = os.path.join(ROOT, 'Assets', 'Fonts')
 CINZEL = os.path.join(FONTURI, 'Cinzel', 'Cinzel.ttf')
 ALEGREYA = os.path.join(FONTURI, 'Alegreya', 'Alegreya.ttf')
+GEORGIA_I = 'C:/Windows/Fonts/georgiai.ttf'
+INTERFATA = os.path.join(ROOT, 'Assets', 'Art', 'Interfata')
 CAPTURI = os.path.join(ROOT, '_teste', 'revizie', 'cap_dupa')
 OUT = os.path.join(AICI, 'planse')
 AURIU, CREM = (255, 214, 128), (242, 230, 204)
@@ -41,18 +44,21 @@ GRUPE = [
                              ('loc_muchie', 'Muchia dealului'), ('loc_castel', 'Castelul de pe stâncă')]),
 ]
 
+# the options: the words, the price at the right end, the one who does it (the texts are those of c2 and c3, in _teste/revizie/runda2)
 PANOURI = [
     ('intorsi', 'Cei care se întorc',
      'Pe marginea drumului stau doi bătrâni, lângă o targă de crengi încărcată cu boccele. El își ține genunchiul cu amândouă mâinile. „Ne întoarcem acasă”, zice ea. '
      '„Am auzit că la Baum nu mai sunt orci. Dar mai avem o bucată bună, iar el nu mai poate trage.”',
-     ['(Le ducem noi targa până acasă, 2 ore.)', '(Le lăsăm merinde, 2 rații.)', '(Elian îi leagă bătrânului genunchiul, o oră.)', '(Bram le drege targa, o jumătate de oră.)']),
+     [('(Le ducem noi targa până acasă.)', '−2 ore', None), ('(Le lăsăm merinde.)', '−2 rații', None), ('(Elian îi leagă bătrânului genunchiul.)', '−1 oră', 'Elian'),
+      ('(Bram le drege targa.)', '−o jumătate de oră', 'Bram')]),
     ('vanatori', 'Fum printre copaci',
      'Miroase a fum și a carne friptă. La o aruncătură de băț de potecă, doi orci stau la un foc mic: vânători, cu doi iepuri atârnați de o cracă. Încă nu ne-au văzut.',
-     ['(Îi atacăm.)', '(Îi ocolim pe departe, 3 ore.)', '(Finn le ia merindele pe la spate; pierde 3 viață.)', '(Roderick ne trece pe sub vânt, o oră.)']),
+     [('(Îi atacăm.)', 'luptă', None), ('(Îi ocolim pe departe.)', '−3 ore', None), ('(Finn le ia merindele pe la spate.)', '−3 viață', 'Finn'),
+      ('(Roderick ne trece pe sub vânt.)', '−1 oră', 'Roderick')]),
     ('loc_stana', 'Stâna de sub poartă',
      'Sub Poarta de piatră e o stână: un țarc de nuiele plin de oi și o colibă cu ușa proptită pe dinafară. Data trecută, țarcul era gol. Doi câini mari ne latră de la gard. '
      'Pe prag stă o doniță cu lapte, acoperită cu un ștergar.',
-     ['(Luăm lapte de pe prag și lăsăm plata, 2 monede.)', '(Rămânem la noapte sub stână, restul zilei.)', '(Mergem mai departe.)']),
+     [('(Luăm lapte de pe prag și lăsăm plata.)', '−2 monede', None), ('(Rămânem la noapte sub stână.)', 'restul zilei', None), ('(Mergem mai departe.)', '', None)]),
 ]
 
 
@@ -123,22 +129,48 @@ def scrie_italic(panza, text, x, baza, marime, culoare, inclinat=0.35):
     panza.pune(np.dstack([m * c[0], m * c[1], m * c[2], m]), x - 12, baza - 26)
 
 
+def fata(panza, cine, cx, cy, d=34):
+    """a companion's small face, as Medalion.cs makes it: cut round, on a clear sky, in the bronze frame that stands 8% out"""
+    n = d * mc.K
+    f, disc = Image.open(os.path.join(INTERFATA, 'Fete', cine + '.png')).convert('RGBA').resize((n, n), Image.LANCZOS), Image.new('L', (n, n), 0)
+    ImageDraw.Draw(disc).ellipse((0, 0, n - 1, n - 1), fill=255)
+    rotund = Image.open(os.path.join(INTERFATA, 'Cer', 'Senin.png')).convert('RGB').resize((n, n), Image.LANCZOS)
+    rotund.paste(f, (0, 0), f)
+    rotund.putalpha(disc)
+    imagine(panza, rotund, cx - d / 2, cy - d / 2, d, d)
+    imagine(panza, Image.open(os.path.join(mc.PANOU, 'Medalion.png')), cx - d * 0.58, cy - d * 0.58, d * 1.16, d * 1.16)
+
+
+def optiune(panza, x, y, w, text, pret, cine, fete, sub=False, h=52):
+    """an option: its words from the left, the one who does it before them, the price at the right end"""
+    mc.banda(panza, 'BandaAlegere', x, y, w, h, mc.MULT, sub=sub)
+    stanga, dreapta = 88 if fete else 54, 50
+    if cine:
+        fata(panza, cine, x + 62, y + h / 2 - 1)
+    if pret:
+        lat = mc.latime_text([(pret, 1.0)], 16.5, GEORGIA_I) + 2
+        mc.scrie(panza, pret, x + w - dreapta - lat, y + h / 2 - 1, 16.5, (115, 20, 8), font=GEORGIA_I, stanga=True)
+        dreapta += lat + 14
+    mc.scrie(panza, text, x + stanga, y + h / 2, 21, mc.CERNEALA, loc=w - stanga - dreapta, minim=15, stanga=True)
+
+
 def panou(panza, x, nume, titlu, text, optiuni, mijloc=540, sub=None):
-    """the event's panel, 640 wide, as PanouEveniment.cs makes it, y counted from its top; its middle is the screen's (40
-    lower than the panel without a picture has it), so that the tallest one, 776, stays clear of the clock"""
-    w, ims, img = 640, 30, 272                       # the strip: 30 from the window's top and sides, 580 x 272
+    """the event's panel, 640 wide, as PanouEveniment.cs makes it, y counted from its top. Three things are proposed here, against
+    the code of 24 December: the strip stands 30 from the window's edges (there 20: it runs over the window's cut corners), its
+    gold line is square, as the strip is (there rounded: the strip's corners stick out of it), and the panel's middle is the
+    screen's (there 40 higher: the tallest one, 780, lies over the corner of the clock)"""
+    w, ims, img = 640, 30, 272
     linii = randuri(text, 21, w - 80)
     h_text = len(linii) * 21 * 1.361 + 6
-    sus = ims + img + 10
+    sus = ims + img + 14
     h = sus + 44 + 30 + h_text + 18 + 58 * len(optiuni) + 20
     y0 = mijloc - h / 2
     vechi = panza.l[312:692, x:x + 640]                 # the capture's own panel, put out: the window lets a hair of it through
     vechi[:, 14:-14] = mc.lin(np.float64([14, 20, 26]) / 255)
     fereastra(panza, x, y0, w, h)
     banda = Image.open(os.path.join(AICI, nume + '.png')).convert('RGB')
-    fir = Image.new('RGB', (8, 8), (112, 88, 46))
-    imagine(panza, fir, x + 29, y0 + ims - 1, 582, img + 2)       # a thin line of old gold round the picture
-    imagine(panza, banda, x + 30, y0 + ims, 580, img)
+    imagine(panza, Image.new('RGB', (8, 8), (199, 153, 77)), x + ims - 2, y0 + ims - 2, w - 2 * ims + 4, img + 4)
+    imagine(panza, banda, x + ims, y0 + ims, w - 2 * ims, img)
     y = y0 + sus
     mc.scrie(panza, titlu, x + w / 2, y + 19, 27, AURIU, font=CINZEL, umbra=True)
     y += 44
@@ -149,8 +181,8 @@ def panou(panza, x, nume, titlu, text, optiuni, mijloc=540, sub=None):
     for i, l in enumerate(linii):
         scrie_italic(panza, l, x + 40, y + 21 * 1.016 + i * 21 * 1.361, 21, CREM)
     y += h_text + 18
-    for i, o in enumerate(optiuni):
-        mc.alegere(panza, x + 30, y + 58 * i, w - 60, o, sub=sub == i)
+    for i, (cuvinte, pret, cine) in enumerate(optiuni):
+        optiune(panza, x + 30, y + 58 * i, w - 60, cuvinte, pret, cine, any(o[2] for o in optiuni), sub=sub == i)
     return y0, h
 
 

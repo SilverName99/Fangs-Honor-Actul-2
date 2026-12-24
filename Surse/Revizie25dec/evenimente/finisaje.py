@@ -114,6 +114,15 @@ def petic(b, a, puncte, dx, dy, moale=2.0, fir=0.0, tine=None, oglinda=None):
     return b
 
 
+def piramida(x, y, m, n=5):
+    """the picture y laid over x along the mask m (HxWx1): the big shapes meet over a wide seam, the small ones over a narrow one"""
+    if n == 0:
+        return x * (1 - m) + y * m
+    sus = lambda p: cv2.resize(p, (x.shape[1], x.shape[0]), interpolation=cv2.INTER_LINEAR)
+    jx, jy, jm = cv2.pyrDown(x), cv2.pyrDown(y), cv2.pyrDown(m)[:, :, None]
+    return sus(piramida(jx, jy, jm, n - 1)) + (x - sus(jx)) * (1 - m) + (y - sus(jy)) * m
+
+
 def pensula(a, r, sectoare=8, q=6.0):
     """a painter's smoothing: round each point look eight soft sectors; the calmest ones give the colour (generalized Kuwahara)"""
     c = max(2, int(r))
@@ -543,11 +552,35 @@ def _smocuri(b, linie, x0, x1, cate, samanta):
     return b
 
 
+def _cer(a):
+    """the painting came out with the left half of its sky mirrored from the right one: over it, the sky of loc_stana_1.png (the
+    same clouds, lit from the same side), a little larger, with its far hill bent down under this horizon"""
+    c = _f(Image.open(os.path.join(AICI, 'generate', 'loc_stana_1.png')))
+    for dx, dy, p in ((-26, 6, [(1680, 16), (1700, 14), (1698, 32), (1684, 38), (1678, 28)]), (30, 12, [(1722, 18), (1760, 18), (1762, 32), (1742, 34), (1722, 30)]),
+                      (34, 4, [(1726, 38), (1740, 38), (1742, 68), (1730, 70), (1724, 54)]), (52, 20, [(1748, -8), (1786, -8), (1784, 10), (1764, 16), (1750, 10)])):
+        c = petic(c, c.copy(), p, dx, dy, 3.0, 9.0)                                                       # four small dark scratches of that sky
+    a = petic(a.copy(), a, [(620, 424), (640, 420), (662, 425), (662, 441), (618, 441)], -64, 1, 4.0)     # a tiny white spot, seen twice
+    H, w = 512, a.shape[1]
+    yy, xx = np.mgrid[0:H, 0:w].astype(np.float32)
+    t = np.clip((xx - 240) / 600, 0, 1)
+    q = cv2.remap(c, 1574 + xx / 1.42, yy / 1.42 - 126 * t * t * (3 - 2 * t), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    z, inalt, lat = a[:H], 470, 860                                                                       # the light of each row stays that of the place
+    rand = lambda p: cv2.GaussianBlur(p[:inalt, :lat].mean(1, keepdims=True), (1, 0), sigmaX=1, sigmaY=40, borderType=cv2.BORDER_REPLICATE)
+    tot = lambda r: np.concatenate([r, np.repeat(r[-1:], H - inalt, 0)])
+    rz, rq = rand(z), rand(q)
+    q = tot(rz) + (q - tot(rq)) * ((z[:inalt, :lat] - rz).std((0, 1)) / (q[:inalt, :lat] - rq).std((0, 1)))
+    n = nori(H, w, 3, 0.34, 3, 1.6) - 0.5
+    m = np.clip((np.interp(yy, [0, 60, 120, 230, 300, 430], [880, 850, 812, 806, 830, 800]) + 70 * n - xx) / 130 + 0.5, 0, 1)
+    m = m * np.clip((np.interp(xx, [0, 150, 205, 275, 330], [430, 428, 396, 396, 424]) + 16 * n - yy) / 30 + 0.5, 0, 1)
+    a[:H] = piramida(z, q.astype(np.float32), m[:, :, None].astype(np.float32))
+    return a
+
+
 def loc_muchie(im):
-    """the foot of the crag is laid again from the castle's own picture (locuri/mari/castel.png), with its one path; mist rises
-    behind the edge of the hill, so that the crag stands far off in the valley: it stops on the edge's real outline, with its
-    stones and tufts of grass in front"""
-    a = _f(im)
+    """the left half of the sky is not the right one mirrored any more; the foot of the crag is laid again from the castle's own
+    picture (locuri/mari/castel.png), with its one path; mist rises behind the edge of the hill, so that the crag stands far
+    off in the valley: it stops on the edge's real outline, with its stones and tufts of grass in front"""
+    a = _cer(_f(im))
     h, w = a.shape[:2]
     k, X, Y = 0.425, (lambda x: 1451 + (x - 930) * 0.425), (lambda y: 531 + (y - 60) * 0.425)            # from castel.png to this picture
     cas = np.asarray(Image.open(os.path.join(AICI, '..', 'locuri', 'mari', 'castel.png')).convert('RGB'))
@@ -610,58 +643,23 @@ def _frunze(b, cutie):
     return b
 
 
-# the two edges of the left path and of the right one, and how wide the middle path is, by height (pixels of ceata_deasa_2.png)
-POTECI_Y = [700, 750, 800, 850, 900, 950, 1000, 1060, 1120]
-STANGA = ([338, 340, 347, 355, 392, 407, 430, 480, 540], [432, 435, 442, 490, 525, 565, 600, 642, 684])
-DREAPTA = ([2064, 2062, 2057, 2015, 1975, 1940, 1910, 1874, 1838], [2160, 2158, 2152, 2144, 2108, 2092, 2070, 2020, 1960])
-MIJLOC, LATIME = 1372, [90, 96, 108, 126, 148, 168, 196, 236, 280]
-
-
-def _trei_poteci(a):
-    """the three paths look the same: the middle one gets the banks of the other two (at the left those of the right path, at the
-    right those of the left path), bent to run straight on; the trodden ground of the left path is laid on the other two from
-    nearer or farther, so that no leaf lies in the same place twice"""
-    h, w = a.shape[:2]
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    y = np.arange(h, dtype=np.float32)
-    lin = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
-    pe = lambda q, ys=y: np.interp(ys, POTECI_Y, q)[:, None]
-    ia = lambda mx, my: cv2.remap(a, mx.astype(np.float32), np.broadcast_to(my[:, None], mx.shape).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-    lat = pe(LATIME)
-    val = (5 * np.sin(y / 23.0) + 4 * np.sin(y / 9.5 + 1))[:, None]
-    ml, mr = MIJLOC - lat / 2, MIJLOC + lat / 2
-    y2 = y + 27 * np.sin(np.pi * np.clip((y - 748) / 312, 0, 1))
-    t = lin((xx - MIJLOC) / (0.40 * lat) + 0.5)[:, :, None]
-    q = ia(pe(DREAPTA[0]) + (xx - ml) + val * 0.5, y) * (1 - t) + ia(pe(STANGA[1], y2) + (xx - mr) - val, y2) * t
-    d = np.maximum(ml - xx, xx - mr)                           # how far into the ferns
-    m = (lin(1 - (d - 40) / 56) * lin((yy - 716) / (60 + 76 * lin((d + 12) / 50))) * lin((1060 - yy) / 90))[:, :, None]
-    b = a * (1 - m) + q * m
-    drept = [np.array([MIJLOC + s * v / 2 for v in LATIME]) for s in (-1, 1)]
-    for (st, dr), muta, jos, oglinda in ((drept, -30, 1070, False), (DREAPTA, 34, 1110, True)):
-        tl, tr, y2 = pe(st), pe(dr), y + muta
-        r = (xx - tl) / (tr - tl)
-        q = ia(pe(STANGA[0], y2) + (1 - r if oglinda else r) * (pe(STANGA[1], y2) - pe(STANGA[0], y2)), y2)
-        q = cv2.GaussianBlur(b, (0, 0), 13) + (q - cv2.GaussianBlur(q, (0, 0), 13))                      # the light and the fog stay those of the place
-        m = (lin((np.minimum(xx - tl, tr - xx) - 2) / 24) * lin((yy - 726) / 50) * lin((jos - yy) / 70))[:, :, None]
-        b = b * (1 - m) + q * m
-    return b
-
-
 def ceata_deasa(im):
-    """the fog and the three alike paths are painted (ceata_deasa_2.png, made from ceata_deasa_1.png); by code only: the foot of
-    the tree at the right, where the fog was cut straight, painted again from the dry picture under one even fog; the edges
-    of the leaves; the three paths. The numbers are pixels of the 2720x1530 picture"""
-    a, o = _f(im), _f(Image.open(os.path.join(AICI, 'generate', 'ceata_deasa_1.png')))
+    """the fog and the three alike paths are painted: ceata_deasa_2.png, made from ceata_deasa_1.png, and the band with the middle
+    path, the right mound and the right path from ceata_deasa_3.png, where they were painted once more. By code only: the foot
+    of the tree at the right, where the fog was cut straight, painted again from the dry picture under one even fog; the edges
+    of the leaves; a fern from the beech's picture over a smudge in the left mound; other ground before the right mound, where
+    the left one's lay mirrored. The numbers are pixels of the 2720x1530 picture"""
+    a, o, trei, fag = [_f(p) for p in [im] + [Image.open(os.path.join(AICI, 'generate', f + '.png')) for f in ('ceata_deasa_1', 'ceata_deasa_3', 'fag_cazut_1')]]
     h, w = a.shape[:2]
-    o1 = np.dstack([o, np.ones((h, w), np.float32)])
+    unu = lambda p: np.dstack([p, np.ones(p.shape[:2], np.float32)])
+    ne = lambda p, raza: cv2.GaussianBlur(p, (0, 0), raza)
 
-    def ca_in_ceata(cutii):
-        """how the dry painting turns into the foggy one in those boxes: a matrix, by least squares"""
-        ne = lambda p: cv2.GaussianBlur(p, (0, 0), 0.8)
-        u, v = [np.concatenate([p[y0:y1, x0:x1].reshape(-1, p.shape[2]) for x0, y0, x1, y1 in cutii]) for p in (ne(o1), ne(a))]
-        return o1 @ np.linalg.lstsq(u, v, rcond=None)[0].astype(np.float32)
-    trunchi = ca_in_ceata([(2230, 850, 2300, 960), (2150, 960, 2230, 1040)])
-    ferigi = ca_in_ceata([(2390, 930, 2500, 1080), (2330, 1040, 2420, 1110)])
+    def ca_in_ceata(p, *cutii):
+        """the dry painting p as it would look in the fog; how the colours change is measured in those boxes, by least squares"""
+        u, v = [np.concatenate([q[y0:y1, x0:x1].reshape(-1, q.shape[2]) for x0, y0, x1, y1 in cutii]) for q in (ne(unu(o), 0.8), ne(a, 0.8))]
+        return unu(p) @ np.linalg.lstsq(u, v, rcond=None)[0].astype(np.float32)
+    trunchi = ca_in_ceata(o, (2230, 850, 2300, 960), (2150, 960, 2230, 1040))
+    ferigi = ca_in_ceata(o, (2390, 930, 2500, 1080), (2330, 1040, 2420, 1110))
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     g = np.clip(((xx - 2373) * 192 + (yy - 904) * 180) / np.hypot(192, 180) / 120 + 0.46, 0, 1)[:, :, None]   # from the trunk to the ferns, slowly
     g = g * g * (3 - 2 * g)
@@ -669,7 +667,26 @@ def ceata_deasa(im):
                     (2296, 960), (2320, 900)], 11)
     a = a * (1 - m) + (trunchi * (1 - g) + ferigi * g) * m
     a = _frunze(_frunze(a, (0, 0, 640, 620)), (1760, 0, 2720, 520))
-    return _im(_trei_poteci(a))
+    # the band painted the third time
+    m = zona(h, w, [(1300, 738), (1420, 728), (1500, 738), (1524, 784), (1602, 798), (1688, 824), (1772, 836), (1868, 820), (1936, 784), (1980, 748), (2030, 728), (2084, 728),
+                    (2170, 734), (2200, 750), (2202, 794), (2190, 850), (2164, 890), (2126, 924), (2102, 976), (2066, 1016), (2020, 1056), (1954, 1088), (1846, 1112),
+                    (1700, 1108), (1590, 1094), (1490, 1086), (1360, 1086), (1266, 1072), (1176, 1044), (1118, 1010), (1108, 964), (1134, 910), (1176, 852), (1232, 796)], 9)
+    a = a * (1 - m) + trei * m
+    # the fern at the foot of the fallen beech: its root (660, 1000) comes to (1000, 985), 0.85 of its size
+    la = lambda x, y: (1000 + (x - 660) * 0.85, 985 + (y - 1000) * 0.85)
+    q = cv2.warpAffine(ne(fag, 0.35), np.float32([[0.85, 0, la(0, 0)[0]], [0, 0.85, la(0, 0)[1]]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    m = zona(h, w, [la(x, y) for x, y in (
+        (546, 866), (566, 868), (606, 896), (632, 934), (652, 930), (690, 890), (724, 878), (762, 886), (766, 900), (744, 930), (770, 938), (806, 934), (846, 952), (838, 966),
+        (812, 976), (812, 1000), (826, 1030), (838, 1052), (820, 1064), (760, 1066), (700, 1072), (640, 1070), (600, 1056), (596, 1020), (614, 990), (612, 968), (594, 944),
+        (568, 912), (548, 884))], 3)
+    z = slice(760, 1160), slice(780, 1260)
+    a[z] = piramida(a[z], ca_in_ceata(q, (620, 800, 900, 940))[z], m[z], 3)
+    # the ground before the right mound: its leaves and furrows from a place of the dry picture that is not seen, the light stays
+    q = ca_in_ceata(o, (1000, 1180, 1500, 1330))
+    q = cv2.warpAffine(q - ne(q, 14), np.float32([[1, 0, 436], [0, 1, 180]]), (w, h), borderMode=cv2.BORDER_REFLECT)
+    m = zona(h, w, [(1520, 1092), (1560, 1090), (1620, 1094), (1700, 1100), (1780, 1094), (1850, 1080), (1900, 1062), (1926, 1062), (1912, 1096), (1850, 1140), (1770, 1180),
+                    (1670, 1208), (1580, 1208), (1520, 1176), (1496, 1130)], 7)
+    return _im(a * (1 - m) + (ne(a, 14) + q * 1.18) * m)
 
 
 def intorsi(im):
@@ -701,32 +718,34 @@ def intorsi(im):
 
 
 def apus(im):
-    """the road of the overturned cart, at sunset, without the cart (only the part kept by the box in pregateste.py): behind
-    the wheel, the trees and the wheat of the same painting; the numbers are pixels of caruta_1.png"""
+    """the road of the overturned cart, at sunset, without the cart (only the part kept by the box in pregateste.py): where it
+    lay come other places of the same painting, that this cut does not show: the trees, the wheat, the thistles and the
+    grass from its far left, made smaller, and the tuft that grows by the sacks. The numbers are pixels of caruta_1.png"""
     a = _f(im)
     h, w = a.shape[:2]
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    ia = lambda mx, my: cv2.remap(a, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-    Z = lambda p, moale: forma(h, w, [(px / w, py / h) for px, py in p], moale / h)[:, :, None]
-    # the trees and the mist: those on the wheel's right, brought 330 px to the left
-    m = Z([(1440, 338), (1500, 330), (1560, 322), (1629, 322), (1674, 372), (1726, 440), (1749, 500), (1749, 540), (1440, 540)], 9)
-    b = a * (1 - m) + ia(x + 330, y + 14) * m
-    # the wheat: mirrored at the wheel's right edge and drawn taller and taller, as it comes nearer
-    sx = 2 * 1782 - x
-    sus = np.interp(sx, [1782, 1900, 2000, 2100, 2200], [494, 512, 532, 562, 592])
-    vrut = np.interp(x, [1380, 1500, 1782], [452, 470, 494])
-    sy = np.where(y < vrut, sus - (vrut - y), np.where(y > 716, y, sus + (y - vrut) * (716 - sus) / (716 - vrut)))
-    m = Z([(1440, 462), (1500, 462), (1600, 474), (1700, 482), (1776, 486), (1782, 600), (1780, 700), (1740, 745), (1600, 760), (1590, 830), (1440, 830)], 7)
-    b = b * (1 - m) + ia(sx, sy) * m
-    # and the mirrored thistles covered with grass from farther along the bank, so that nothing is seen twice
-    m = Z([(1560, 610), (1640, 596), (1735, 606), (1748, 660), (1700, 700), (1590, 700), (1552, 660)], 14)
-    b = b * (1 - m) + ia(x + 460, y + 4) * m
-    # over the mirror's own axis, wheat that is not mirrored; then a clump of thistles and a tuft of grass, still seen twice
-    for dx, dy, moale, p in ((215, 34, 12, [(1690, 470), (1760, 474), (1870, 500), (1888, 560), (1850, 620), (1878, 690), (1800, 716), (1742, 700), (1712, 640), (1728, 580), (1684, 530)]),
-                             (330, 8, 11, [(1712, 606), (1760, 598), (1800, 610), (1812, 640), (1802, 690), (1760, 706), (1720, 702), (1702, 660)]),
-                             (352, 0, 10, [(1636, 704), (1690, 694), (1726, 704), (1722, 742), (1690, 760), (1648, 752), (1626, 726)])):
-        m = Z(p, moale)
-        b = b * (1 - m) + ia(x + dx, y + dy) * m
+    fin = cv2.GaussianBlur(a, (0, 0), 0.5)
+    ia = lambda mx, my: cv2.remap(fin, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+    def pune(b, q, puncte, moale, jur, contrast):
+        """q laid in the polygon, in the light of the ground beside it (jur = a box of the picture with that light)"""
+        m = zona(h, w, puncte, moale)
+        q = (q - q[m[:, :, 0] > 0.5].mean(0)) * contrast + a[jur[1]:jur[3], jur[0]:jur[2]].mean((0, 1))
+        return piramida(b, q, m)
+    # the trees in the mist
+    b = pune(a, ia(560 + (x - 1490) / 0.62, 430 + (y - 480) / 0.62), [(1420, 344), (1484, 344), (1500, 334), (1530, 324), (1560, 322), (1629, 322), (1674, 366), (1726, 436),
+                                                                      (1752, 500), (1752, 560), (1420, 560)], 8, (1700, 400, 1900, 480), 0.80)
+    # the tuft of grass, between the wheat's foot and the painting's own thistles
+    b = pune(b, ia(640 + (x - 1768) / 0.72, 850 + (y - 680) / 0.72), [(1712, 640), (1744, 630), (1770, 634), (1800, 642), (1816, 660), (1820, 700), (1806, 724), (1776, 740),
+                                                                      (1740, 750), (1712, 748), (1700, 740), (1704, 690)], 6, (1800, 680, 1900, 750), 0.95)
+    # the wheat, from the edge of the field down to the grass: that field's edge on this one's
+    xs = 97 + (x - 1500) / 0.70
+    ys = np.interp(xs, [0, 200, 400, 500, 600, 700, 800, 900, 960], [424, 424, 426, 430, 436, 442, 448, 455, 462])
+    ys = ys + (y - np.interp(x, [1380, 1500, 1782, 1900], [452, 470, 494, 512])) / 0.70
+    b = pune(b, ia(xs, ys), [(1420, 440), (1500, 426), (1530, 416), (1580, 414), (1650, 420), (1704, 436), (1752, 462), (1766, 500), (1784, 560), (1784, 600), (1766, 626),
+                             (1740, 632), (1728, 650), (1728, 690), (1718, 712), (1690, 730), (1668, 752), (1656, 780), (1650, 840), (1420, 840)], 6, (1800, 520, 1900, 700), 0.95)
+    for dx, dy, p in ((26, -6, [(1934, 536), (1946, 536), (1946, 545), (1934, 545)]), (16, -5, [(1965, 535), (1981, 534), (1981, 543), (1965, 545)])):
+        b = petic(b, b.copy(), p, dx, dy, 1.2)                                                            # small black dots in the wheat, like eyes
     return _im(ton(b, 1.10, 1.0, 0.96))
 
 

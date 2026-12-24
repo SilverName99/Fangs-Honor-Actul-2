@@ -81,3 +81,10 @@ Niciun om, loc sau misiune nouă; doar rânduri noi povestite. Foamea pe trei no
 - **Într-un sat, grupul e hrănit** peste noapte: foamea trece după somnul până dimineața · nu scrie nicăieri · `Assets/Scripts/Lupta/Grupul.cs` · altă variantă: foamea trece doar cu rații.
 - **Patul de la han** (sătucul cu cai): „Dormim în paturi adevărate. La trezire, rănile nu mai dor.” · după „Vrem să dormim aici.” · `Surse/Satuc/discutii.txt` · înainte era „rănile dor mai puțin”.
 - **Fără drum înainte** (la pod), iscoada: „Finn a dat ocol locului și n-a văzut nimic nou.”, iar Kaia: „n-a găsit urme de fiare prin preajmă.” · rezumatul nopții · `TreburiTabara.cs`.
+
+### Semnele și harta sectorului (pasul 08 al turei de noapte, 25 decembrie 2026)
+
+Niciun nume, nicio misiune și niciun fapt nou; doar texte de interfață.
+
+- **Loc gol**: „Încă nu e nimic de făcut aici.” · cardul locului de pe harta sectorului · `Assets/Scripts/Sat/HartaSectorului.cs`.
+- **Un drum degeaba?**: „La Turnul tăcut încă nu e nimic de făcut, iar drumul ia 1 zi și 2 ore. Plecăm totuși?”, cu „(Plecăm.)” și „(Rămânem.)” · panoul de la „Pornește” · același fișier.

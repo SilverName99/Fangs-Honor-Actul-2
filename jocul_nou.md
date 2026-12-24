@@ -604,6 +604,12 @@ Decis de autor:
   - la capătul fiecărei bare stau viața și armura în cifre; sub o treime (PROVIZORIU), viața e roșie;
   - stările rele se văd primele, iar „+N” ține locul celor care nu încap;
   - un vârf de aur stă deasupra celui la rând, iar inelele de sub aliații ajutați sunt verzi-aurii.
+- **Semnele, pasul de acum și harta sectorului** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md` și `Surse/Sector7/README.md`):
+  - deasupra celui care are ceva pentru tine stă un semn, ca în Actul 1: „!” la pasul principal și la misiunile de dat, „?” la cele începute; pe hărți, semnul stă pe clădire sau pe potecă, la ora la care omul e acolo;
+  - pasul de acum e prins sub monede, cu scrisul din carte; un clic deschide cartea la Misiuni;
+  - lemnele stau lângă monede, iar la rații scrie și câte se mai pot face; cifra e roșie doar pe drum;
+  - pe harta sectorului, numele sunt scrise cu cerneală; cardul unui loc are imagine, iar la un loc gol scrie „Încă nu e nimic de făcut aici.” și „Pornește” întreabă o dată;
+  - evenimentele de pe drum au imagine, costul fiecărei opțiuni și fața celui care o face.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

@@ -62,6 +62,7 @@ Cerut de autor (23 decembrie 2026): Roderick merge și el, pe drumul văzut de a
 - `roderick_mers.rig.json`: 21 de oase, 9 bucăți: capul, cele două brațe, sabia, poala hainei (în față și în spate, fiecare pe osul ei), cele două picioare și trunchiul.
   - **Vârful cizmei are osul lui** (`degete_picior_fata`, `degete_picior_spate`), spre deosebire de ceilalți trei: cizma se rulează pe pământ când împinge, în loc să se ridice toată pe vârf.
   - **Ce e ascuns** e pictat în `roderick_mers_ascuns_*.png`, cu `ascunse.py`: coapsele continuă sub haină până la șold, cu pânza lor (cea din spate, copiată din cea din față, mai închisă), iar haina, sub brațul apropiat și sub poala din față.
+  - **Sabia, sub haină și sub curea, e exact cât lama:** partea ascunsă merge între marginile ei, cu aceeași linie luminoasă, și se oprește acolo (`feather`). La fel, mâneca din spate se oprește pe marginea ei. Verificat pe magenta, în tot mersul: `roderick_mers_mijloc.jpg`, iar înainte și acum, `roderick_mers_sabia_inainte_acum.jpg`. Pe gri, o bucată pictată prea lat nu se vede. Editorul de contururi păstrează `feather`, dar nu-l arată: dacă muți conturul sabiei sau al mânecii, mută-l și pe el, în fișier.
 - `roderick_odihna.rig.json`: 17 oase, 8 bucăți: poala hainei e una singură, iar sabia stă pe șold. Haina de sub brațul apropiat: `roderick_odihna_ascuns.png`.
 
 **Animațiile** (alese de Claude):

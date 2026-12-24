@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using FangsHonor.Interfata;
+using FangsHonor.Lupta;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,6 +47,7 @@ namespace FangsHonor.Sat
         TemaInterfata m_Tema;
         RectTransform m_Panou;
         TextMeshProUGUI m_Text;
+        Forme m_Forme;
         readonly List<GameObject> m_Butoane = new List<GameObject>();
         Calatoria.Eveniment m_E;
 
@@ -86,23 +88,82 @@ namespace FangsHonor.Sat
 
         void Construieste()
         {
-            float y = Titlu(28f);
+            float y = Titlu(Imaginea());
+            var optiuni = m_E.optiuni.FindAll(Calatoria.Vizibila);
+            bool fete = optiuni.Exists(o => Al(o.cine) != null);
             m_Text = Ui.Text("Text", m_Panou, m_E.text, 21f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
             m_Text.fontStyle = FontStyles.Italic;
             float h = m_Text.GetPreferredValues(m_E.text, k_Latime - 80f, 400f).y + 6f;
             Ui.Pune(m_Text.rectTransform, Vector2.up, Vector2.up, new Vector2(k_Latime - 80f, h), new Vector2(40f, -y));
             y += h + 18f;
-            foreach (var o in m_E.optiuni)
+            foreach (var o in optiuni)
             {
-                if (!Calatoria.Vizibila(o)) continue;
                 string deCe = Calatoria.DeCeNu(o);
                 var optiune = o;
-                var b = Buton(deCe == null ? o.text : $"{o.text} <size=75%>· {deCe}</size>", y, deCe == null, () => Alege(optiune));
+                var b = Optiune(o.text, deCe ?? string.Join(" · ", Calatoria.Costuri(o)), Al(o.cine), fete, y, deCe == null, () => Alege(optiune));
                 y += 58f;
                 m_Butoane.Add(b);
             }
             y += 20f;
             Ui.Pune(m_Panou, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(k_Latime, y), new Vector2(0f, 40f));
+        }
+
+        // the event's painting (Resources/Evenimente), at the top, in a thin gold frame; returns where the title begins.
+        // Without one, the panel is as it always was
+        float Imaginea()
+        {
+            m_Forme = new Forme();
+            var s = Resources.Load<Sprite>("Evenimente/" + m_E.id);
+            if (s == null) return 28f;
+            const float margine = 20f;
+            float w = k_Latime - 2f * margine, h = Mathf.Round(w * s.rect.height / s.rect.width);
+            var im = Ui.Imagine("Imagine", m_Panou, s);
+            im.raycastTarget = false;
+            Ui.Pune(im.rectTransform, Vector2.up, Vector2.up, new Vector2(w, h), new Vector2(margine, -margine));
+            var ch = Ui.Imagine("Chenar", im.rectTransform, m_Forme.chenar, new Color(0.78f, 0.6f, 0.3f));
+            ch.type = Image.Type.Sliced;
+            ch.pixelsPerUnitMultiplier = 2f;
+            ch.raycastTarget = false;
+            Ui.Umple(ch.rectTransform, -2f, -2f);
+            return margine + h + 14f;
+        }
+
+        // the one of the group whose doing an option is (null: anyone's)
+        static Grupul.Membru Al(string cine)
+        {
+            if (string.IsNullOrEmpty(cine)) return null;
+            foreach (var m in Grupul.Membri)
+                if (m.fisa != null && m.fisa.nume == cine) return m;
+            return null;
+        }
+
+        // an option: its words from the left, what it costs (or why it can't be chosen) in small letters at the right
+        // end, and at the left the face of the one who does it (a review's question, agreed by the author: "whose merit it is")
+        GameObject Optiune(string text, string cost, Grupul.Membru cine, bool fete, float y, bool poate, System.Action clic)
+        {
+            var b = Benzi.Buton(Benzi.Fel.Alegere, m_Panou, m_Tema, text, clic, poate: poate, literaMin: 15f, margine: 50f, crestere: 1.03f, nume: "Optiune");
+            Ui.Pune(b.rt, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_Latime - 60f, 52f), new Vector2(0f, -y));
+            float stanga = fete ? 88f : 54f, dreapta = 50f;
+            if (cine != null)
+            {
+                var m = Medalion.Creeaza(b.rt, m_Tema, m_Forme, 34f, false, false);
+                m.Cer(m_Tema.Cer(0, false));
+                m.ArataMembru(cine);
+                foreach (var g in m.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;   // the click is the button's
+                Ui.Pune((RectTransform)m.transform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(34f, 34f), new Vector2(62f, 1f));
+            }
+            if (!string.IsNullOrEmpty(cost))
+            {
+                var c = Ui.Text("Cost", b.rt, cost, 16.5f, new Color(0.34f, 0.04f, 0.015f), TextAlignmentOptions.MidlineRight, FonturiActul1.GeorgiaBold(m_Tema.font));
+                c.textWrappingMode = TextWrappingModes.NoWrap;
+                float w = c.GetPreferredValues(cost, 1000f, 40f).x + 2f;
+                Ui.Pune(c.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(w, 40f), new Vector2(-dreapta, 1f));
+                dreapta += w + 14f;
+            }
+            b.text.alignment = TextAlignmentOptions.MidlineLeft;
+            b.text.rectTransform.offsetMin = new Vector2(stanga, b.text.rectTransform.offsetMin.y);
+            b.text.rectTransform.offsetMax = new Vector2(-dreapta, b.text.rectTransform.offsetMax.y);
+            return b.gameObject;
         }
 
         // a button the whole panel's width: an option on the parchment scroll (a choice among several), what follows

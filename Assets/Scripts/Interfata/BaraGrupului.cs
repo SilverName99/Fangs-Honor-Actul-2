@@ -27,9 +27,10 @@ namespace FangsHonor.Interfata
         readonly List<Grupul.Membru> m_Membri = new List<Grupul.Membru>();
         // the glows round the faces of those who have just come, and how many seconds each has left
         readonly List<(UnityEngine.UI.Image stralucire, float ramas)> m_Noi = new List<(UnityEngine.UI.Image, float)>();
-        TextMeshProUGUI m_Ratii, m_Monede;
+        TextMeshProUGUI m_Ratii, m_Monede, m_Lemne;
         Action<string, string> m_Fisa;
         Action<Grupul.Membru> m_Clic;
+        Action m_Inventar;
         float m_Pana;
 
         /// <summary>How long a newcomer's face glows, in seconds (counted only while the row is in sight: someone who
@@ -53,7 +54,7 @@ namespace FangsHonor.Interfata
         /// <paramref name="clic"/> is a click on a face.
         /// </summary>
         public static BaraGrupului Creeaza(RectTransform parinte, TemaInterfata tema, Vector2 poz, float d,
-                                           Action<string, string> fisa, Action<Grupul.Membru> clic)
+                                           Action<string, string> fisa, Action<Grupul.Membru> clic, Action inventar = null)
         {
             var root = Ui.Nou("Grupul", parinte);
             Ui.Pune(root, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(700f, 200f), poz);
@@ -61,6 +62,7 @@ namespace FangsHonor.Interfata
             b.m_Tema = tema;
             b.m_Fisa = fisa;
             b.m_Clic = clic;
+            b.m_Inventar = inventar;
             b.m_Forme = new Forme();
             b.m_D = d;
             b.m_LocFete = Ui.Nou("Fetele", root);
@@ -71,12 +73,38 @@ namespace FangsHonor.Interfata
             float pas = Pas(d);
             float y = -pas - d * 0.42f;
             b.m_Ratii = Placa(root, tema, tema.iconRatii, new Vector2(0f, y), new Vector2(262f, 50f), "Rații",
-                              "O rație de om pe zi, din mâncare și băutură. Aici vezi câte sunt și pentru câte zile ajung.", b);
+                              () => "O rație de om pe zi. Aici vezi câte sunt și pentru câte zile ajung."
+                                    + (Sat.Ratia.CateSePot > 0 ? $"\nDin merindele din rucsac mai poți face {Sat.HartaSectorului.Cate(Sat.Ratia.CateSePot, "rație", "rații")}." : "")
+                                    + b.LaClic, b, true);
             // the coins under the rations (asked by the author)
             b.m_Monede = Placa(root, tema, tema.iconMonede, new Vector2(0f, y - 56f), new Vector2(150f, 50f), "Monede",
-                               "Cu ele cumperi și plătești în sate, în sătuc și la Altaris.", b);
+                               () => "Cu ele cumperi și plătești în sate, în sătuc și la Altaris.", b, false);
+            // the wood beside the coins (its place follows their plate's width): a night without a fire is a bad one
+            b.m_Lemne = Placa(root, tema, tema.iconLemne, new Vector2(156f, y - 56f), new Vector2(130f, 50f), "Lemne",
+                              () => (Grupul.Lemne == 0 ? "N-ai niciun braț de lemne." : $"{(Grupul.Lemne == 1 ? "Un braț" : Sat.HartaSectorului.Cate(Grupul.Lemne, "braț", "brațe"))} de lemne.")
+                                    + " Un braț ține focul o noapte, în tabără." + b.LaClic, b, true);
+            b.m_SubPlacute = y - 56f - 50f - 18f;
             b.Actualizeaza();
             return b;
+        }
+
+        float m_SubPlacute;
+
+        /// <summary>Where what stands under the plates begins (from the bar's top left corner).</summary>
+        public Vector2 SubPlacute => new Vector2(0f, m_SubPlacute);
+
+        // what a click on a plate does, on its card
+        string LaClic => m_Inventar != null ? "\n<i>Un clic: Inventarul.</i>" : "";
+
+        /// <summary>The provisions matter now: the group is on the road, or stopped at a place of the sector where there is
+        /// nothing to buy. In Baum and in the hamlet the counters stay calm.</summary>
+        static bool PeDrum
+        {
+            get
+            {
+                string loc = Sat.HartaSectorului.LoculGrupului;
+                return Sat.Calatoria.Activa || (loc != null && loc != "baum" && loc != "satuc");
+            }
         }
 
         // where the text starts on a plate (after the icon) and the room the pointed end at the right takes
@@ -90,7 +118,7 @@ namespace FangsHonor.Interfata
             rt.sizeDelta = new Vector2(Mathf.Max(130f, w), rt.sizeDelta.y);
         }
 
-        static TextMeshProUGUI Placa(RectTransform root, TemaInterfata tema, Sprite icon, Vector2 poz, Vector2 marime, string titlu, string text, BaraGrupului b)
+        static TextMeshProUGUI Placa(RectTransform root, TemaInterfata tema, Sprite icon, Vector2 poz, Vector2 marime, string titlu, Func<string> text, BaraGrupului b, bool spreInventar)
         {
             var im = Ui.Imagine("Placa", root, tema.banda != null ? tema.banda : tema.placa);
             im.type = UnityEngine.UI.Image.Type.Sliced;
@@ -111,8 +139,9 @@ namespace FangsHonor.Interfata
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.richText = true;
             var lm = LaMouse.Pe(im.gameObject);
-            lm.intra = () => b.m_Fisa?.Invoke(titlu, text);
+            lm.intra = () => b.m_Fisa?.Invoke(titlu, text());
             lm.iese = () => b.m_Fisa?.Invoke(null, null);
+            if (spreInventar) lm.clic = () => b.m_Inventar?.Invoke();
             return t;
         }
 
@@ -224,21 +253,26 @@ namespace FangsHonor.Interfata
                 m_Pana = 0.5f;
                 Actualizeaza();
             }
-            // few rations: the count breathes in red
-            int zile = Grupul.ZileRatii;
-            if (m_Ratii != null && zile <= 2)
-                m_Ratii.color = Color.Lerp(Rosu, Auriu, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3f));
+            // few rations on the road: the count breathes in red (not in a village, before it matters); no wood for the
+            // night there: red
+            if (m_Ratii != null)
+                m_Ratii.color = PeDrum && Grupul.ZileRatii <= 2 ? Color.Lerp(Rosu, Auriu, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3f)) : Auriu;
+            if (m_Lemne != null) m_Lemne.color = PeDrum && Grupul.Lemne < 1 ? Rosu : Auriu;
         }
 
         void Actualizeaza()
         {
             for (int i = 0; i < m_Fete.Length && i < m_Membri.Count; i++) m_Fete[i].ArataMembru(m_Membri[i]);
             int zile = Grupul.ZileRatii;
-            m_Ratii.text = $"{Grupul.Ratii} <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>{Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații")} · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}</color></size>";
-            if (zile > 2) m_Ratii.color = Auriu;
+            m_Ratii.text = $"{Grupul.Ratii} <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>{Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații")} · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}{(Sat.Ratia.CateSePot > 0 ? $" (+{Sat.Ratia.CateSePot} de făcut)" : "")}</color></size>";
             m_Monede.text = $"{Grupul.Monede}";
+            m_Lemne.text = $"{Grupul.Lemne}";
             Potriveste(m_Ratii);
             Potriveste(m_Monede);
+            Potriveste(m_Lemne);
+            // the wood, right after the coins
+            var pm = (RectTransform)m_Monede.transform.parent;
+            ((RectTransform)m_Lemne.transform.parent).anchoredPosition = pm.anchoredPosition + new Vector2(pm.sizeDelta.x + 6f, 0f);
         }
     }
 }

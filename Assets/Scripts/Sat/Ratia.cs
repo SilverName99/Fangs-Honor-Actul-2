@@ -69,6 +69,9 @@ namespace FangsHonor.Sat
             s_Are[id] = Mathf.Max(0, Cate(id) + cate);
         }
 
+        /// <summary>How many rations can be made now of what the backpack holds.</summary>
+        public static int CateSePot => Reteta.Min(r => Lucruri.Where(l => l.fel == r.fel).Sum(l => Cate(l.id)) / Mathf.Max(1, r.cate));
+
         /// <summary>How the recipe reads ("1 mâncare + 1 băutură").</summary>
         public static string TextReteta => string.Join(" + ", Reteta.Select(r => $"{r.cate} {(r.fel == "mancare" ? "mâncare" : r.fel == "bautura" ? (r.cate == 1 ? "băutură" : "băuturi") : r.fel)}"));
 
