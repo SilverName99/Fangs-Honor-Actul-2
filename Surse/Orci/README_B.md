@@ -1,6 +1,6 @@
 # Orcii noi (B): Scutașul și Vânătorul
 
-Stegarul nu e făcut: vezi la sfârșit.
+Stegarul a fost făcut mai târziu: `README_C.md`.
 
 ## Sursele (`generate/`, neatinse)
 
@@ -46,7 +46,3 @@ Foile cer: două celule late sus (cele două fapte), trei jos (lovit, ferit, că
 
 - Scutașul ține mâna pe marginea de sus a scutului: scutul și mâna merg împreună, ca o singură piesă. Gamba dinspre scut e acoperită în parte de el.
 - Vânătorul: sulița trece peste fustă și peste sfoara iepurilor. Ce e sub ea trebuie umplut la tăiere, dacă brațele o mișcă mult.
-
-## Stegarul
-
-Din partea de 14 credite au rămas 3,5. Desenul în picioare (2) și foaia cu poze (3,25) cer 5,25, fără nicio reluare. În plus, limita nopții a fost atinsă (871 − 675,75 = 195,25, peste pragul de 186). Tot ce-i trebuie: 5,25 credite, 8,5 cu o reluare a foii.

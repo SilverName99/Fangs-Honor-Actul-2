@@ -91,7 +91,7 @@ namespace FangsHonor.Sat
             float y = Titlu(Imaginea());
             var optiuni = m_E.optiuni.FindAll(Calatoria.Vizibila);
             bool fete = optiuni.Exists(o => Al(o.cine) != null);
-            m_Text = Ui.Text("Text", m_Panou, m_E.text, 21f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
+            m_Text = Ui.Text("Text", m_Panou, Ui.Legat(m_E.text), 21f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
             m_Text.fontStyle = FontStyles.Italic;
             float h = m_Text.GetPreferredValues(m_E.text, k_Latime - 80f, 400f).y + 6f;
             Ui.Pune(m_Text.rectTransform, Vector2.up, Vector2.up, new Vector2(k_Latime - 80f, h), new Vector2(40f, -y));
@@ -205,7 +205,7 @@ namespace FangsHonor.Sat
                 foreach (var (l, bine) in linii)
                     text += $"<color=#{ColorUtility.ToHtmlStringRGB(bine ? Verde : Rosu)}>{l}</color>   ";
             }
-            m_Text.text = text;
+            m_Text.text = Ui.Legat(text);
             m_Text.richText = true;
             float y = m_Text.rectTransform.anchoredPosition.y * -1f;
             float h = m_Text.GetPreferredValues(text, k_Latime - 80f, 400f).y + 6f;

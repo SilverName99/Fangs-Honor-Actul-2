@@ -660,6 +660,11 @@ Decis de autor:
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.
   - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri; nota de sub monede se citește mai bine.
+- **Ce a rămas după runda întâi** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; replicile noi sunt în `poveste_de_verificat.md`):
+  - Roderick și Bram răspund când îi chemi; Frida trimite la boier până primești animalele; calul, zimbracul și scrisoarea intră în jurnal.
+  - Prada se vede o singură dată, pe pagina luptei. După noaptea de la pod, panoul garnizoanei se deschide singur.
+  - Butoanele luptei sunt pe pielea roșcată a Actului 1 și spun, sub mouse, ce fac și cât costă.
+  - Patru sau cinci răspunsuri se văd întregi; niciun cuvânt nu rămâne singur pe ultimul rând; subtitlul din meniu are contur maro, tot auriu.
 - **Imagini pregătite, încă nu în joc** (24 decembrie 2026, în tura de noapte; **propuse de Claude**, de văzut de autor): tabăra nouă (`Surse/Tabara/v3/`), harta cu podul liber (`Surse/Sector7/pod/`) și locul luptei de la pod (`Surse/Fundaluri/Pod/`), imaginile întâmplărilor noi (`Surse/Revizie25dec/evenimente/`), Roderick și Bram mergând pe drum (`Surse/Revizie25dec/mers/`), sătucul refăcut ca Baumul (`Surse/Satuc/nou/`, încă în lucru).
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)

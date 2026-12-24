@@ -18,6 +18,7 @@ vorbeste=banca|Banca hanului|banca
 # Berta mătură în fața pragului, la stânga ușii, ca ușa să rămână liberă pentru clic (planul: 6–11 afară; de la 11 e la
 # tejghea, în sală)
 personaj=hangita|Surse/Satuc/nou/oameni/hangita_matura.png|0.198|0.878|0.235|6|11
+umbra_om=hangita|0.2010|0.8703|0.0797|0.42
 vorbeste=hangita|Berta|hangita
 cer=360
 

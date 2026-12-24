@@ -1,0 +1,8 @@
+# Boierul Dobromir, încadrarea portretului, din proba lui mare (Surse/Satuc/act1/boier_seedream.png), în haina albastră.
+# O cheamă toate emoțiile lui.
+ca=../oameni/boier_model.txt
+taie=350,40,1260,1262
+inaltime=960
+# sclipirile albe de sub ochiul stâng și de pe obraz, care arătau ca niște lacrimi
+vindeca=207,214 230,218 230,252 207,252|0.045|5
+vindeca=206,252 232,256 234,300 214,300|0.09|4

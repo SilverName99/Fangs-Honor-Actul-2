@@ -6,9 +6,21 @@ fundal=Surse/Satuc/nou/zone/tarc.png|Surse/Satuc/nou/zone/tarc_noapte_devreme.pn
 varianta_fundal=Surse/Satuc/nou/zone/tarc_noapte.png|21|5|noapte
 varianta_fundal=Surse/Satuc/nou/zone/tarc_sub_noapte.png|21|5|zi
 
-# Frida, în țarc, în spatele gardului, cu găleata
-personaj=crescatoare|Surse/Satuc/oameni/crescatoare.png|0.39|0.722|0.225|6|19
+# Frida, în țarc, în spatele gardului, cu găleata (etapa 4). Când intră pachetul c5, 19 devine 21
+personaj=crescatoare|Surse/Satuc/nou/oameni/crescatoare_gard.png|0.39|0.722|0.225|6|19
+umbra_om=crescatoare|0.3914|0.7168|0.0605|0.42
 vorbeste=crescatoare|Frida|crescatoare
+# zimbracul din dar, desenul autorului: ziua, slobod prin țarc, până e făgăduit; apoi înșeuat, la poartă, la orice oră.
+# Două nume (zimbrac_legat, damb), ca în pachetul c5: pe card scrie „Dâmb” abia după ce primește nume. Rândurile
+# vorbeste= se scot de sub # odată cu textele lui c5
+personaj=zimbrac_tanar|Surse/Satuc/nou/oameni/zimbrac_tanar.png|0.752|0.612|0.168|5|21|?fara=dar_promis,zimbrac
+umbra_om=zimbrac_tanar|0.7470|0.5965|0.1120|0.62
+personaj=zimbrac_legat|Surse/Satuc/nou/oameni/zimbrac_inseuat.png|0.703|0.722|0.236|0|24|?semn=dar_promis;fara=zimbrac
+umbra_om=zimbrac_legat|0.7021|0.7060|0.1450|0.55
+#vorbeste=zimbrac_legat|Zimbracul cel tânăr|zimbrac_legat
+personaj=damb|Surse/Satuc/nou/oameni/zimbrac_inseuat.png|0.703|0.722|0.236|0|24|?semn=zimbrac
+umbra_om=damb|0.7021|0.7060|0.1450|0.55
+#vorbeste=damb|Dâmb|damb
 cer=280
 
 # șopronul cu șaua pentru doi: doar când va avea un text (rândurile sunt gata)

@@ -61,6 +61,7 @@ namespace FangsHonor.Interfata
             float hButoane = randuri * 120.4f + Mathf.Max(0, randuri - 1) * 14f;
             if (!string.IsNullOrEmpty(text))
             {
+                text = Ui.Legat(text);
                 tx = Ui.Text("Text", corp, text, 28f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel));
                 tx.lineSpacing = 12f;
                 hText = tx.GetPreferredValues(text, latime, 400f).y + 4f;
@@ -137,6 +138,7 @@ namespace FangsHonor.Interfata
         public static PanouMic DouaCai(RectTransform panza, TMP_FontAsset altfel, string titlu, string text,
                                        (string pret, string buton, Action clic) unu, (string pret, string buton, Action clic) doi)
         {
+            text = Ui.Legat(text);
             var p = Arata(panza, altfel, titlu, null, true);
             var corp = (RectTransform)p.transform.Find("Tabla/Corp");
             float latime = corp.sizeDelta.x, inaltime = corp.sizeDelta.y;
@@ -209,7 +211,7 @@ namespace FangsHonor.Interfata
             var im = Ui.Imagine("Buton " + text, parinte, normal);
             var rt = im.rectTransform;
             rt.sizeDelta = marime;
-            var t = Ui.Text("Text", rt, text, font, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(altfel));
+            var t = Ui.Text("Text", rt, Ui.Legat(text), font, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(altfel));
             t.lineSpacing = -10f;
             Ui.Umple(t.rectTransform, Mathf.Min(36f, marime.x * 0.12f), 4f);
             var lm = LaMouse.Pe(im.gameObject);

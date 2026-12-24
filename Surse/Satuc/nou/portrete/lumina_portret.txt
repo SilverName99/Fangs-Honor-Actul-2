@@ -1,0 +1,4 @@
+# Lumina portretelor Baumului, aceeași pentru toți: caldă, din stânga, cu marginea aprinsă și umbra adâncă în dreapta.
+lumina=-0.9,-0.35,0.65|255,214,164|0.44|126,112,120|0.22
+contur=-1.0,-0.35|255,186,110|6|0.65
+jos=0.40|0.84|255,240,224

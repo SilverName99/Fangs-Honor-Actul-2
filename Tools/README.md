@@ -253,6 +253,17 @@ Exemple: `Surse/Satuc/nou/zone/posta_noapte.txt` și `grajduri_noapte.txt`.
 
 `toamna.py intrare.png iesire.png --reteta <rețeta.txt> [--noapte zi.png --cat 0.5]` trece copacii din zare în toamnă, coroană cu coroană: `arbori=` e conturul lor, `coroana=` dă fiecăreia nuanța frunzei luminate și a celei din umbră (sau o lasă verde), iar `ruginiu=` pune pete pe un deal împădurit. Schimbă numai copacul de sub ceață; cerul și câmpul rămân. Noaptea citește locurile din imaginea de zi și face schimbarea pe jumătate. De obicei se cheamă din rețetele lui `termina_zona.py` și `noapte_zona.py`. Exemplu: `Surse/Satuc/nou/zone/tarc_zi.txt`.
 
+`om_la_loc.py desen.png om.png --reteta <rețeta.txt> [--verifica v.jpg] [--cifre]` aduce un om desenat la locul unde stă, fără nicio generare: fața și hainele rămân cele din desen. Rețeta se face rând cu rând:
+- haina: `alege=` găsește o stofă după conturul și nuanța ei, `vopseste=` îi schimbă culoarea și îi lasă cutele și petele; `romb=` coase semnul regatului;
+- trupul: `brat=` îndoaie un braț, `scoate_randuri=` așază un om la masă, `sterge=` și `adauga=` scot sau aduc un lucru;
+- locul: `lumina=` (de unde vine și ce culoare are), `contur=` (marginea aprinsă), `jos=` (picioarele, mai stinse, lângă pământ);
+- un animal dintr-o imagine cu fundal: `decupeaza=` îl scoate, `punte=` îi întregește picioarele pe care le acoperea un gard;
+- un portret: `taie=` îl încadrează, `curata=` și `tusa=` îl fac bun la mărire, iar emoțiile sunt câteva rânduri `trage=`, `mareste=` și `linie=` peste același portret.
+
+`ca=<altă rețetă>` cheamă întâi rândurile ei: hainele unui om sau lumina unui portret se scriu o dată. `--cifre` spune numerele față de oamenii Baumului. Exemple: `Surse/Satuc/nou/oameni/` și `Surse/Satuc/nou/portrete/`.
+
+`previzualizare_loc.py <loc.txt> iesire.png --ora 18:50 [--semne dar_promis] [--detaliu x0,y0,x1,y1]` arată un loc cum îl arată jocul la o oră și cu anumite semne ale poveștii puse: fundalul orei, oamenii de atunci cu umbra lor, noaptea venită treptat, ce stă în fața lor. Merge și pe locurile Baumului (`--fara-umbre`, fiindcă acolo n-au). Cu `--umbre` scrie rândurile `umbra_om=` ale unui loc nou (`Surse/Satuc/nou/integrare.md`, 2.2).
+
 `stele_din_baum.py noapte.png iesire.png --reteta <rețeta.txt>` pune pe cerul unei nopți noi stelele mărunte ale unei nopți din Actul 1, luate de acolo una câte una (`cer=`, `din=`, `cate=`). E pentru fâșiile înguste de cer, unde `noapte_ca_baum.py` pune puține și cu halou. Exemplu: `Surse/Satuc/nou/harta/harta_goala_noapte_stele.txt`.
 
 `piesa_luminata.py piesa_noapte.png iesire.png --zi piesa.png --lumini <lumini.txt>` e `noapte_luminata.py` pentru o piesă de pe hartă: aprinde geamurile și felinarele ei, iar în rest o lasă pixel cu pixel. Exemplu: `Surse/Satuc/nou/harta/piesa_han_lumini.txt`.

@@ -1,0 +1,10 @@
+# Bătrânul Odo, lumina și tușa portretului; o cheamă toate emoțiile lui, după încadrare.
+ascute=0.7|1.5
+ca=lumina_portret.txt
+nuanta=1.02,1.0,0.95
+saturatie=1.0
+expunere=0.95
+tusa=0.09
+# firul cel mai mărunt, pierdut la mărire
+ascute=0.8|0.55
+margine=1.4

@@ -1,0 +1,12 @@
+# Tessa lângă ținte, cu arcul coborât, cum stă când ne vede (zona posta): zi mohorâtă, lumină moale de sus, fără soare.
+# Ține locul imaginii în care trage (arcasa_trage, M28), care se poate face doar generând: lotul e în generate/lot_oameni/.
+# Se face cu:  python Tools/img/om_la_loc.py Surse/Satuc/oameni/arcasa.png arcasa_tinte.png --reteta arcasa_tinte.txt
+inaltime=1000
+lumina=-0.45,-0.75,0.6|238,238,240|0.36|146,150,164|0.3
+contur=-0.7,-0.7|226,230,238|6|0.3
+jos=0.38|0.70|255,248,238
+nuanta=1.01,1.0,0.97
+saturatie=1.24
+expunere=1.04
+margine=1.5
+ascute=0.2

@@ -68,7 +68,8 @@ namespace FangsHonor.Sat
         /// <summary>The next event, at once (tests: F2, a check).</summary>
         public static string Fortat;
 
-        /// <summary>News to show once back from a fight, on Act 1's small panel (null = none).</summary>
+        /// <summary>What there still is to tell once back from a fight, on Act 1's small panel (null = nothing): only what the
+        /// fight's own page has not said (the bridge won, a blow learned), never the loot or the hours a second time.</summary>
         public static string Rezultat;
 
         static int s_ZiuaUltimului;
@@ -570,6 +571,10 @@ namespace FangsHonor.Sat
                         }
                         break;
                     }
+                    // a line of the road's journal: jurnal=<text> (no ";" in it: it parts the effects)
+                    case "jurnal":
+                        JurnalulDrumului.Scrie(kv.Value);
+                        break;
                     case "primiti":
                         linii.Add(($"Primești {kv.Value}", true));
                         break;
@@ -765,6 +770,9 @@ namespace FangsHonor.Sat
             LuptaPeRunde.PretulFugii = (noaptea
                 ? $"Fiecare pierde {UrmariLupta.FugaViata} viață{(Grupul.Ratii > 0 ? $", iar în tabără rămâne {HartaSectorului.Cate(UrmariLupta.FugaRatiiNoaptea, "rație", "rații")}" : "")}."
                 : $"Pierzi {HartaSectorului.Cate(UrmariLupta.FugaOre, "oră", "ore")}, iar fiecare om pierde {UrmariLupta.FugaViata} viață.") + " Rănile de acum rămân.";
+            LuptaPeRunde.PretulFugiiScurt = (noaptea
+                ? $"−{UrmariLupta.FugaViata} viață fiecăruia" + (Grupul.Ratii > 0 ? $", −{HartaSectorului.Cate(UrmariLupta.FugaRatiiNoaptea, "rație", "rații")}" : "")
+                : $"−{HartaSectorului.Cate(UrmariLupta.FugaOre, "oră", "ore")}, −{UrmariLupta.FugaViata} viață fiecăruia");
             LuptaPeRunde.FaraFuga = noaptea && surprinsi ? "Lupii ne-au prins dormind. În prima rundă nu avem pe unde fugi." : null;
             s_Revenire = revenire;
             Incarca(scena);
@@ -826,12 +834,13 @@ namespace FangsHonor.Sat
                 if (noaptea)
                 {
                     ora = s_ZoriNoptii;
-                    Rezultat = "Am alungat lupii. Restul nopții a trecut liniștit, iar acum se luminează de ziuă." + prada;
+                    r.text += "\nRestul nopții a trecut liniștit, iar acum se luminează de ziuă.";
                     JurnalulDrumului.Scrie($"Noaptea, {s_CuCine} ne-au atacat tabăra. I-am alungat.{prada}");
                 }
                 else
                 {
-                    Rezultat = (s_TextVictorie ?? $"Am învins {s_CuCine}. Drumul e liber.") + prada;
+                    if (s_TextVictorie != null) Rezultat = s_TextVictorie;   // a scene of its own, told on the map
+                    else r.text += " Drumul e liber.";
                     JurnalulDrumului.Scrie(s_Pod != null ? $"{TextePod.JurnalVictorie} Din palisadă am strâns {luat.Vorbe}." : $"Am învins {s_CuCine}.{prada}");
                     if (!string.IsNullOrEmpty(s_SemnVictorie)) Povestea.Pune(s_SemnVictorie);
                     if (s_Pod != null) Povestea.Pune(TextePod.SemnSteag);
@@ -842,7 +851,6 @@ namespace FangsHonor.Sat
                 ora = acum + UrmariLupta.FugaOre;
                 r.pierderi.Add($"−{HartaSectorului.Cate(UrmariLupta.FugaOre, "oră", "ore")}");
                 r.text = $"{TextePod.Retragere} {tinut}";
-                Rezultat = TextePod.DupaRetragere;
                 JurnalulDrumului.Scrie(TextePod.JurnalRetragere);
             }
             else if (fuga)
@@ -855,7 +863,6 @@ namespace FangsHonor.Sat
                     Grupul.Ratii -= lasate;
                     if (lasate > 0) r.pierderi.Add($"−{HartaSectorului.Cate(lasate, "rație", "rații")}");
                     r.text = $"Am fugit prin întuneric și ne-am strâns abia în zori. {tinut}";
-                    Rezultat = "Am fugit de lupi prin întuneric și ne-am strâns abia în zori. Se luminează de ziuă.";
                     JurnalulDrumului.Scrie($"Noaptea, {s_CuCine} ne-au atacat tabăra. Am fugit și ne-am strâns abia în zori.");
                 }
                 else
@@ -863,8 +870,7 @@ namespace FangsHonor.Sat
                     ora = acum + UrmariLupta.FugaOre;
                     string ore = HartaSectorului.Cate(UrmariLupta.FugaOre, "oră", "ore");
                     r.pierderi.Insert(0, $"−{ore}{(Activa ? " de drum" : "")}");
-                    r.text = $"Am scăpat din luptă, dar am pierdut timp. {tinut}";
-                    Rezultat = $"Am fugit din luptă și am pierdut {ore}{(Activa ? "" : ". Suntem tot pe malul nostru")}.";
+                    r.text = $"Am scăpat din luptă, dar am pierdut timp.{(Activa ? "" : " Suntem tot pe malul nostru.")} {tinut}";
                     JurnalulDrumului.Scrie($"Am fugit din lupta cu {s_CuCine} și am pierdut {ore}.");
                 }
             }
@@ -895,20 +901,17 @@ namespace FangsHonor.Sat
                     Plan.popasuri.Insert(Popas, inapoi);
                     Popas++;
                 }
-                r.text = $"Am căzut cu toții, dar am scăpat cu viață. {unde}";
-                Rezultat = (s_TextInfrangere ?? (s_Pod != null ? TextePod.Infrangere(Povestea.Are(TextePod.SemnBariera))
-                    : noaptea ? "Lupii ne-au risipit tabăra și ne-am trezit abia în zori."
-                    : $"{(s_CuCine.StartsWith("un ") && !s_CuCine.Contains(" și ") ? "Ne-a" : "Ne-au")} învins {s_CuCine}. " + unde)) + " " + UrmariLupta.RaniLegate + pierderi;
+                r.text = (s_TextInfrangere ?? (s_Pod != null ? TextePod.Infrangere(Povestea.Are(TextePod.SemnBariera)) : $"Am căzut cu toții, dar am scăpat cu viață. {unde}")) + "\n" + UrmariLupta.RaniLegate;
                 JurnalulDrumului.Scrie((s_Pod != null ? TextePod.JurnalInfrangere
                     : noaptea ? $"Noaptea, {s_CuCine} ne-au atacat tabăra și ne-au risipit." : $"Ne-am luptat cu {s_CuCine} și am fost învinși.") + pierderi);
             }
             // the tea made for the morning after the wolves
-            if (noaptea && r.fel != SfarsitLupta.Infrangere && TreburiTabara.CeaiulDeDimineata()) Rezultat += " Elian ne-a dat ceaiul de mușețel.";
+            if (noaptea && r.fel != SfarsitLupta.Infrangere && TreburiTabara.CeaiulDeDimineata()) r.text += " Elian ne-a dat ceaiul de mușețel.";
             // he left Baum without Roderick's lesson: the first fight won teaches him the blow
             string invatat = victorie ? LectiaLuiRoderick.DupaVictorie() : null;
             if (invatat != null)
             {
-                Rezultat += "\n\n" + invatat;
+                Rezultat = Rezultat != null ? Rezultat + "\n\n" + invatat : invatat;
                 r.text += $"\n<i>{LectiaLuiRoderick.Invatat}</i>";
             }
 

@@ -1,0 +1,13 @@
+# Boierul Dobromir, trist (frazele despre mesageri, pe care nu le termină): sprâncenele se ridică la mijloc, pleoapele cad.
+ca=boier_baza.txt
+trage=230,196 250,196 250,216 232,216|1,-8|8
+trage=264,192 290,188 290,210 266,212|-1,-9|8
+trage=204,198 222,196 222,218 204,218|0,5|7
+trage=316,184 340,192 340,214 318,206|0,6|9
+trage=218,212 246,212 246,222 218,222|0,3|4
+trage=288,204 324,206 324,217 288,216|0,3|4
+trage=236,298 254,298 254,316 236,316|0,4|7
+trage=276,296 298,296 298,316 276,316|0,4|7
+linie=236,186 252,180 274,184|2|0.76
+linie=290,226 306,234 324,230|2|0.84
+ca=boier_lumina.txt

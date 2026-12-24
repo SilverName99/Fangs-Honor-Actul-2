@@ -1,5 +1,7 @@
 """Puts the four beasts (Lupul de ceață, Scorburarul, Sălămâzdra, Pietrosul) into the game's files: pictures, faces, PSB files, and the
-rows of _teste/revizie/date/fiare.md (parts 2 and 6), exactly as they are written there.
+rows of _teste/revizie/date/fiare.md (parts 2 and 6), exactly as they are written there. Also what they leave (part 7): the four
+goods' pictures, their rows in the backpack, the loot and the journal's words, and who buys them. These wait for nothing: until a
+beast is met, nobody has them.
 
     python fiare_aplica.py <project root>            a trial: says what it would do, writes nothing
     python fiare_aplica.py <project root> --scrie    does it
@@ -95,6 +97,47 @@ optiune=pietros|(Roderick știe cum se trece.)|Roderick||ore=0.5|„Vede prost, 
 SCORBURAR_AZI = '''eveniment=scorburar|padure|Un buștean în potecă|În mijlocul potecii zace un buștean gros, plin de mușchi. De departe pare căzut de mult. De aproape, scoarța lui se ridică și coboară. „Un scorburar”, șoptește Fratele Elian. „Vânătorii jurau că există.”'''
 
 F_LOV, F_LUP, F_EV, F_SEC = 'Surse/lovituri.txt', 'Surse/luptatori.txt', 'Surse/Drum/evenimente.txt', 'Surse/Sector7/sector.txt'
+# ---------------------------------------------------------------- what they leave (part 7)
+MARFA = ('BlanaCeata', 'Scoarta', 'Venin', 'Placa')
+# (the file, the start of the row they go after, our rows, up to which text a row is the same row)
+PRADA = (
+    ('Assets/Scripts/Sat/Prada.cs', '            ["Mistreț"] = new Ce(', '''            ["Lup de ceață"] = new Ce(0, ("blana_ceata", 1)),   // 7 each; the last one often runs with his: 9-10 coins' worth a fight
+            ["Scorburarul"] = new Ce(0, ("scoarta", 1)),         // 9
+            ["Sălămâzdra"] = new Ce(0, ("venin", 1)),            // 9
+            ["Pietrosul"] = new Ce(0, ("placa", 3)),             // 9''', ' ='),
+    ('Assets/Scripts/Sat/Prada.cs', '            ["piele"] = (', '''            ["blana_ceata"] = ("o blană de lup de ceață", "blănuri de lup de ceață"),
+            ["scoarta"] = ("o bucată de scoarță", "bucăți de scoarță"),
+            ["venin"] = ("o glandă cu venin", "glande cu venin"),
+            ["placa"] = ("o placă de piatră", "plăci de piatră"),''', ' ='),
+    ('Assets/Scripts/Sat/Ratia.cs', '            new Lucru("piele",', '''            new Lucru("blana_ceata", "Blană de lup de ceață", "marfa", "BlanaCeata", "O blană lungă și subțire, de culoarea ceții."),
+            new Lucru("scoarta", "Scoarță de scorburar", "marfa", "Scoarta", "O bucată de blană tare ca scoarța. Apa nu trece prin ea."),
+            new Lucru("venin", "Glandă cu venin", "marfa", "Venin", "Din gâtul unei sălămâzdre, legată strâns la gură."),
+            new Lucru("placa", "Placă de pietros", "marfa", "Placa", "O placă roșie de piatră, crescută în pielea unui pietros."),''', ','),
+    ('Assets/Scripts/Sat/UrmariLupta.cs', '            ["Mistreț"] = new Dusman', '''            ["Lup de ceață"] = new Dusman { unu = "un lup de ceață", multi = "lupi de ceață" },
+            ["Scorburarul"] = new Dusman { unu = "un scorburar", multi = "scorburari" },
+            ["Sălămâzdra"] = new Dusman { unu = "o sălămâzdră", multi = "sălămâzdre" },
+            ["Pietrosul"] = new Dusman { unu = "un pietros", multi = "pietroși" },''', ' ='),
+    ('Surse/Satuc/discutii.txt', 'optiune=hangita|Avem piele de mistreț', '''optiune=hangita|Avem blană de lup de ceață de vânzare. (7 monede bucata)||are=blana_ceata|vinde=blana_ceata:7|Berta suflă în păr și se uită cum se așază la loc. „Din asta iese un guler cum n-are nimeni în Rast.”|hangita
+optiune=hangita|Avem scoarță de scorburar de vânzare. (9 monede bucata)||are=scoarta|vinde=scoarta:9|Berta varsă o cană de apă pe ea. Pe dos, uscat. „O bat în cuie la ușa pivniței. Nouă monede.”|hangita
+optiune=hangita|Avem o glandă cu venin de vânzare. (9 monede bucata)||are=venin|vinde=venin:9|Berta o ia cu cleștele de la vatră și o pune într-un borcan. „Pentru șobolanii din pivniță. Un strop ajunge toată iarna.”|hangita
+optiune=hangita|Avem plăci de pietros de vânzare. (3 monede bucata)||are=placa|vinde=placa:3|„Piatră? Din piele?” Berta le pune pe vatră și le cântărește din ochi. „Țin căldura toată noaptea. Le iau pe toate.”|hangita''', ' ('),
+    ('Surse/Baum/dialoguri_prada.txt', 'meniu=negustor|Am piele de mistreț', '''meniu=negustor|Am blană de lup de ceață de vânzare. (7 monede bucata)|are=blana_ceata|vinde=blana_ceata:7|negustor_blana_ceata|
+meniu=negustor|Am scoarță de scorburar de vânzare. (9 monede bucata)|are=scoarta|vinde=scoarta:9|negustor_scoarta|
+meniu=negustor|Am o glandă cu venin de vânzare. (9 monede bucata)|are=venin|vinde=venin:9|negustor_venin|
+meniu=negustor|Am plăci de pietros de vânzare. (3 monede bucata)|are=placa|vinde=placa:3|negustor_placa|''', ' ('))
+F_NEGUSTOR = 'Surse/Baum/dialoguri_prada.txt'
+VORBE_NEGUSTOR = '''=== negustor_blana_ceata
+negustor: Lup de ceață? Am vândut o viață povești despre el, blană niciodată. Șapte monede.
+
+=== negustor_scoarta
+negustor: Asta nu-i lemn. E caldă pe dos. Nouă monede și nu te întreb cum ai luat-o.
+
+=== negustor_venin
+negustor: Pune-o jos, Lightfinder. Încet. Nouă monede.
+
+=== negustor_placa
+negustor: Piatră roșie, din stepă. La noi nu se găsește. Trei monede bucata.'''
+
 ANCORA_LUPTATORI = '# Lista din care alege panoul de test (F2)'
 # the detour's sure events: (C2 in, C3 in) -> ours; any other line than the known ones is somebody's change, and it stops here
 GHID = {(False, False): 'sector_ghid=ocolis|2:lupi,4:calator,5:scorburar,6:caruta,8:mistret',
@@ -195,6 +238,34 @@ class Treaba:
         self.erau += era
         print(f'  {f}: {puse} rânduri de pus, {era} erau deja')
 
+    def dupa(self, f, ancora, vrem, pana):
+        """Puts each row of `vrem` that is not in `f` after the row that starts with `ancora`, in their order."""
+        linii = self.t(f).split('\n')
+        loc = [i for i, l in enumerate(linii) if l.startswith(ancora)]
+        if len(loc) != 1:
+            self.lipsa.append(f'{f}: găsit de {len(loc)} ori: {ancora.strip()}')
+            return
+        i, puse, era = loc[0], 0, 0
+        for r in vrem:
+            k = r[:r.index(pana) + len(pana)]
+            ale = [j for j, l in enumerate(linii) if l.startswith(k)]
+            if len(ale) > 1:
+                self.lipsa.append(f'{f}: de {len(ale)} ori: {k.strip()}')
+                return
+            if ale:
+                era += 1
+                i = max(i, ale[0])
+                if linii[ale[0]] != r:
+                    self.note.append(f'{f}: rândul „{k.strip()}” e altfel decât în pagină; l-am lăsat cum e')
+            else:
+                i += 1
+                linii.insert(i, r)
+                puse += 1
+        self.text[f] = '\n'.join(linii)
+        self.facute += puse
+        self.erau += era
+        print(f'  {f}: {puse} rânduri de marfă de pus, {era} erau deja')
+
     def un_rand(self, f, inceput):
         r = [l for l in self.t(f).split('\n') if l.startswith(inceput)]
         if len(r) != 1:
@@ -210,7 +281,7 @@ def main():
     root = sys.argv[1].rstrip('/\\')
     scrie, peste = '--scrie' in sys.argv, '--peste' in sys.argv
     T = Treaba(root)
-    for f in (F_LOV, F_LUP, F_EV, F_SEC, 'Assets/Scripts/Lupta/Abilitate.cs'):
+    for f in (F_LOV, F_LUP, F_EV, F_SEC, 'Assets/Scripts/Lupta/Abilitate.cs', *(x[0] for x in PRADA)):
         if not T.are(f):
             print('  !! lipsește', f)
             return 1
@@ -232,6 +303,7 @@ def main():
     for n in NUME:
         copii += [(f'poze/{n}_{x}.png', f'Assets/Art/Lovituri/{n}_{x}.png') for x in (*POZE[n], 'Lovit', 'Ferit', 'Cazut', 'Stat')]
         copii += [(f'poze/{n}_Fata.png', f'Assets/Art/Interfata/Fete/{n}.png'), (f'unity/{n}.psb', f'Assets/Art/Personaje/{n}/{n}.psb')]
+    copii += [(f'marfa/{n}.png', f'Assets/Resources/Merinde/{n}.png') for n in MARFA]
     noi, la_fel = [], 0
     for a, b in copii:
         sa, sb = os.path.join(AICI, a), f'{root}/{b}'
@@ -246,7 +318,7 @@ def main():
             print(f'  se înlocuiește: {b}')
         else:
             T.note.append(f'{b} e alt fișier decât cel din Surse/Fiare; l-am lăsat (--peste îl înlocuiește)')
-    print(f'  imagini, fețe și PSB: {len(noi)} de copiat, {la_fel} erau deja')
+    print(f'  imagini, fețe, marfă și PSB: {len(noi)} de copiat, {la_fel} erau deja')
 
     # 2. the strikes' sheets and the fighters
     T.randuri(F_LOV, LOVITURI.split('\n'), None)
@@ -270,6 +342,17 @@ def main():
         else:
             T.erau += 1
             print('  era deja: lista inamicilor din F2')
+
+    # what they leave, and who buys it
+    for f, ancora, rand, pana in PRADA:
+        T.dupa(f, ancora, rand.split('\n'), pana)
+    for b in VORBE_NEGUSTOR.split('\n\n'):
+        if b.split('\n')[0] in T.t(F_NEGUSTOR).split('\n'):
+            T.erau += 1
+        else:
+            T.text[F_NEGUSTOR] = T.t(F_NEGUSTOR).rstrip('\n') + '\n\n' + b + '\n'
+            T.facute += 1
+            print(f'  {F_NEGUSTOR}: + {b.split(chr(10))[0]}')
 
     # 3. the road
     ev = {}
@@ -331,8 +414,6 @@ def main():
         os.makedirs(os.path.dirname(b), exist_ok=True)
         shutil.copyfile(a, b)
     for f, t in T.text.items():
-        if f.endswith('.cs'):
-            continue
         c = f'{root}/{f}'
         nou = t.replace('\n', '\r\n') if T.crlf[f] else t
         if open(c, encoding='utf-8', newline='').read() == nou:

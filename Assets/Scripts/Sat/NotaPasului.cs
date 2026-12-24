@@ -13,7 +13,7 @@ namespace FangsHonor.Sat
     /// </summary>
     public class NotaPasului : MonoBehaviour
     {
-        const float k_Latime = 290f, k_X = 26f;
+        const float k_Latime = 290f, k_X = 26f, k_Indent = 25f;
 
         static Sprite s_Foaie;
 
@@ -56,13 +56,6 @@ namespace FangsHonor.Sat
             return s_Foaie = Sprite.Create(p.texture, p.rect, new Vector2(0.5f, 0.5f), p.pixelsPerUnit, 0, SpriteMeshType.FullRect, new Vector4(62f, 62f, 62f, 62f));
         }
 
-        // the last two words stay together: no word alone on the last line
-        static string Legat(string s)
-        {
-            int i = string.IsNullOrEmpty(s) ? -1 : s.LastIndexOf(' ');
-            return i < 0 ? s ?? "" : s.Substring(0, i) + "\u00A0" + s.Substring(i + 1);
-        }
-
         void Scrie()
         {
             var p = Misiunile.Prinsa?.Acum;
@@ -71,12 +64,13 @@ namespace FangsHonor.Sat
             if (scris == m_Scris) return;
             if (m_Scris != null && !m_Scris.StartsWith(p.text + "|")) m_Nou = 1.2f;   // another step: the note stirs a little
             m_Scris = scris;
-            m_Text.text = "▸ " + Legat(p.text);
-            m_Unde.text = Legat(p.unde);
+            // the second row of the step, and the grey one under it, start under its words, not under the arrow
+            m_Text.text = $"▸<indent={k_Indent}px>" + Ui.Legat(p.text) + "</indent>";
+            m_Unde.text = Ui.Legat(p.unde);
             const float lat = k_Latime - 2f * k_X;
-            float h = m_Text.GetPreferredValues(m_Text.text, lat, 400f).y, u = string.IsNullOrEmpty(p.unde) ? 0f : m_Unde.GetPreferredValues(m_Unde.text, lat, 400f).y;
+            float h = m_Text.GetPreferredValues(m_Text.text, lat, 400f).y, u = string.IsNullOrEmpty(p.unde) ? 0f : m_Unde.GetPreferredValues(m_Unde.text, lat - k_Indent, 400f).y;
             Ui.Pune(m_Text.rectTransform, Vector2.up, Vector2.up, new Vector2(lat, h + 2f), new Vector2(k_X, -15f));
-            Ui.Pune(m_Unde.rectTransform, Vector2.up, Vector2.up, new Vector2(lat, u + 2f), new Vector2(k_X, -15f - h));
+            Ui.Pune(m_Unde.rectTransform, Vector2.up, Vector2.up, new Vector2(lat - k_Indent, u + 2f), new Vector2(k_X + k_Indent, -15f - h));
             m_Rt.sizeDelta = new Vector2(k_Latime, 15f + h + u + 16f);
         }
 

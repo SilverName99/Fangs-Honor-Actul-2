@@ -1,0 +1,8 @@
+# Boierul Dobromir, lumina și tușa portretului; o cheamă toate emoțiile lui, după încadrare.
+ca=lumina_portret.txt
+nuanta=1.02,1.0,0.96
+saturatie=1.02
+expunere=1.18
+ascute=0.45
+tusa=0.06
+margine=1.3

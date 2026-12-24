@@ -66,6 +66,27 @@ namespace FangsHonor.Interfata
             return t;
         }
 
+        /// <summary>The same text with the last two words of each paragraph kept together, so that no word is left alone on
+        /// its last row (a paragraph of only two words is left as it is). A word with a hyphen
+        /// ("să-l", "într-o") is not cut at it either.</summary>
+        public static string Legat(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return s ?? "";
+            var randuri = s.Split('\n');
+            for (int r = 0; r < randuri.Length; r++)
+            {
+                int i = randuri[r].TrimEnd().LastIndexOf(' ');
+                // (not a space inside a tag, nor two long words that would leave a hole before them)
+                if (i <= 0 || randuri[r].IndexOf(' ') == i || randuri[r].IndexOf('>', i) > 0 && randuri[r].LastIndexOf('<') < i) continue;
+                randuri[r] = randuri[r].Substring(0, i) + "\u00A0" + randuri[r].Substring(i + 1);
+                // a short word before the last one ("e deschis.") takes the word before it along too
+                int j = i > 0 ? randuri[r].LastIndexOf(' ', i - 1) : -1;
+                if (j > 0 && i - j <= 3 && randuri[r].IndexOf(' ') != j && randuri[r].IndexOf('>', j) < 0)
+                    randuri[r] = randuri[r].Substring(0, j) + "\u00A0" + randuri[r].Substring(j + 1);
+            }
+            return System.Text.RegularExpressions.Regex.Replace(string.Join("\n", randuri), @"(?<![<\w/])\p{L}+(?:-\p{L}+)+", "<nobr>$0</nobr>");
+        }
+
         /// <summary>Stretches <paramref name="rt"/> over its parent, inset by the given margins.</summary>
         public static void Umple(RectTransform rt, float x = 0f, float y = 0f)
         {

@@ -8,9 +8,13 @@ loc=tabla|Tabla mesagerilor|-
 contur=tabla|0.4422,0.6213 0.5073,0.6065 0.5078,0.6222 0.5047,0.6241 0.5047,0.7259 0.5089,0.7269 0.5089,0.7380 0.5042,0.7417 0.5042,0.8074 0.4938,0.8102 0.4938,0.7444 0.4589,0.7574 0.4589,0.8222 0.4479,0.8241 0.4474,0.7593 0.4427,0.7583 0.4427,0.7444 0.4448,0.7426 0.4448,0.6361 0.4422,0.6352
 vorbeste=tabla|Tabla mesagerilor|tabla
 
-# Tessa trage spre țintele din stânga
-personaj=arcasa|Surse/Satuc/oameni/arcasa.png|0.36|0.918|0.25|7|19
+# Tessa, cu arcul, spre țintele din stânga (etapa 4); de la 19 la 22 e lângă vatră, în sala hanului
+personaj=arcasa|Surse/Satuc/nou/oameni/arcasa_tinte.png|0.36|0.918|0.25|7|19
+umbra_om=arcasa|0.3589|0.9107|0.0604|0.42
 vorbeste=arcasa|Tessa|arcasa
+# calul ei, înșeuat, la bară
+personaj=cal_arcasa|Surse/Satuc/nou/oameni/cal_arcasa.png|0.905|0.912|0.268|7|19
+umbra_om=cal_arcasa|0.9000|0.8990|0.1300|0.42
 cer=330
 
 # ---- Viața ----

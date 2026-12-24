@@ -127,18 +127,25 @@ namespace FangsHonor.Interfata
             act.raycastTarget = false;
             Ui.Pune(act.rectTransform, sus, mij, new Vector2(463.5f, 27f), new Vector2(0f, -406f));
 
-            // the subtitle is written, so the author can change it: Dancing Script 56, gold with a dark edge
-            var t = Ui.Text("Subtitlu", foaie, subtitlu, 57f, new Color(0xec / 255f, 0xc9 / 255f, 0x6a / 255f), TextAlignmentOptions.Center, FonturiActul1.Dancing);
+            // the subtitle is written, so the author can change it: Dancing Script 56, Act 1's gold with its dark brown edge
+            // (#4f3409) and, behind it, the soft brown shadow. A nearly black edge round the gold looked greenish
+            Subtitlul(foaie, "Umbra subtitlului", new Color(60f / 255f, 35f / 255f, 8f / 255f, 0.75f), 0f, 1f, 1f);
+            Subtitlul(foaie, "Subtitlu", new Color(0x4f / 255f, 0x2f / 255f, 0x09 / 255f), -0.3f, 0.55f, 0.15f);
+        }
+
+        void Subtitlul(RectTransform foaie, string nume, Color contur, float jos, float gros, float moale)
+        {
+            var t = Ui.Text(nume, foaie, subtitlu, 57f, new Color(0xec / 255f, 0xc9 / 255f, 0x6a / 255f), TextAlignmentOptions.Center, FonturiActul1.Dancing);
             t.textWrappingMode = TextWrappingModes.NoWrap;
-            Ui.Pune(t.rectTransform, sus, mij, new Vector2(700f, 90f), new Vector2(0f, -454f));
+            Ui.Pune(t.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(700f, 90f), new Vector2(0f, -454f));
             var m = t.fontMaterial;   // its own copy: the book's titles keep theirs
             m.EnableKeyword("UNDERLAY_ON");
-            m.SetColor("_UnderlayColor", new Color(0.16f, 0.095f, 0.02f, 1f));
+            m.SetColor("_UnderlayColor", contur);
             m.SetFloat("_UnderlayOffsetX", 0f);
-            m.SetFloat("_UnderlayOffsetY", -0.2f);
+            m.SetFloat("_UnderlayOffsetY", jos);
             m.SetFloat("_FaceDilate", 0.04f);   // Act 1's weight is 600, between the font's own and the bold
-            m.SetFloat("_UnderlayDilate", 0.8f);
-            m.SetFloat("_UnderlaySoftness", 0.3f);
+            m.SetFloat("_UnderlayDilate", gros);
+            m.SetFloat("_UnderlaySoftness", moale);
             t.UpdateMeshPadding();
         }
 

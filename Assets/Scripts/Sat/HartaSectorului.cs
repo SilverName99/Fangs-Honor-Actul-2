@@ -642,7 +642,31 @@ namespace FangsHonor.Sat
             Calatoria.ScenaHartii = gameObject.scene.name;
             // back from the road seen up close: the walk goes on
             if (Calatoria.Activa && !Merge) StartCoroutine(Mergi());
+            else if (s_NoapteaLa != null) StartCoroutine(DimineataLaPod());            // back from the night's wolves at the bridge
             else if (Calatoria.Rezultat != null) StartCoroutine(SpuneRezultatul());   // back from the bridge's fight
+        }
+
+        // the barrier the group camped at tonight (its node): the wolves' fight is another scene, and the camp's own end
+        // is lost with this one; whoever comes back at dawn finds the garrison's panel open all the same
+        static string s_NoapteaLa;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaNoaptea() => s_NoapteaLa = null;
+
+        IEnumerator DimineataLaPod()
+        {
+            yield return SpuneRezultatul();   // (the scene's time takes the hour handed over first, too)
+            yield return DupaNoapte();
+        }
+
+        // dawn at the bridge: whatever waits to be read or picked first (the news, "N-ai loc pentru…"), then the garrison
+        IEnumerator DupaNoapte()
+        {
+            var b = bariere.Find(x => x.nod == s_NoapteaLa);
+            s_NoapteaLa = null;
+            yield return new WaitForSeconds(0.4f);
+            while (InterfataSat.FereastraDeschisa || PanouMic.Deschis != null) yield return null;
+            if (b != null && !b.Deschisa && !Calatoria.Activa && BarieraLa(Aici) == b) yield return LaBariera(b);
         }
 
         IEnumerator SpuneRezultatul()
@@ -1724,13 +1748,14 @@ namespace FangsHonor.Sat
                 mz.AvanseazaOra(popas - ora, 1.6f);
                 while (mz.OraSeMisca) yield return null;
             }
+            s_NoapteaLa = b.nod;
             var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, 1, b.teren);
             while (!tab.Gata) yield return null;
             mz.AvanseazaOra(Calatoria.ZoriDupa(mz.OraTotala) - mz.OraTotala, secundeNoapte);
             while (mz.OraSeMisca) yield return null;
             yield return tab.Iesi();
             Merge = false;
-            SatNavigare.Instanta.interfata?.Mesaj(Gaseste(b.loc)?.nume ?? b.titlu, "Se luminează de ziuă. Un clic pe pod: garnizoana.");
+            yield return DupaNoapte();
         }
 
         /// <summary>A click on the marker while the group walks: the road seen up close (decided by the author).</summary>

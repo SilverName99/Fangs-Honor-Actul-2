@@ -3,8 +3,9 @@
 # Citit fără erori de Tools/img/sat_imagini.py, într-un folder de lucru. Formatul: Surse/Baum/taverna.txt.
 fundal=Surse/Satuc/nou/zone/conac.png|Surse/Satuc/nou/zone/conac_noapte.png
 
-# Dobromir, pe alee, în fața treptelor
-personaj=boier|Surse/Satuc/oameni/boier.png|0.475|0.842|0.17|8|20
+# Dobromir, pe alee, în fața treptelor (etapa 4). Când intră pachetul c5 (darul boierului), 20 devine 21
+personaj=boier|Surse/Satuc/nou/oameni/boier_trepte.png|0.475|0.842|0.172|8|20
+umbra_om=boier|0.4740|0.8370|0.0560|0.42
 vorbeste=boier|Boierul Dobromir|boier
 cer=430
 

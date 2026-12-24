@@ -1,0 +1,3 @@
+# Portretul de bază.
+ca=grajdar_baza.txt
+ca=grajdar_lumina.txt

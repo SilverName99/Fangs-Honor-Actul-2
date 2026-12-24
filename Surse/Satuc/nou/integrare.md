@@ -1,6 +1,6 @@
 # Sătucul refăcut: ce trebuie schimbat ca imaginile noi să intre în joc
 
-Scris de etapa 1 (proba pe han), 24 decembrie 2026; adus la zi după judecată (runda 2), de etapa 2, cu amândouă rundele ei (harta și piesele: partea 5), și de etapa 3, cu amândouă rundele ei (locurile de aproape și sala hanului: partea 6). Etapele de artă nu ating jocul: nu rulează Unity, nu schimbă nimic în `Assets/`, nu schimbă uneltele care există și nici sursele vii ale sătucului (`Surse/Satuc/*.txt`). Aici se strânge, pentru pasul care pune sătucul în joc, tot ce are de schimbat. Fiecare etapă adaugă la sfârșit partea ei.
+Scris de etapa 1 (proba pe han), 24 decembrie 2026; adus la zi după judecată (runda 2), de etapa 2, cu amândouă rundele ei (harta și piesele: partea 5), de etapa 3, cu amândouă rundele ei (locurile de aproape și sala hanului: partea 6), și de etapa 4 (oamenii și portretele: partea 7). Etapele de artă nu ating jocul: nu rulează Unity, nu schimbă nimic în `Assets/`, nu schimbă uneltele care există și nici sursele vii ale sătucului (`Surse/Satuc/*.txt`). Aici se strânge, pentru pasul care pune sătucul în joc, tot ce are de schimbat. Fiecare etapă adaugă la sfârșit partea ei.
 
 Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe imagini și se potrivesc din ochi în editor.
 
@@ -29,6 +29,8 @@ Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe
 | `zi_sub_noapte.py` | face ziua care se vede pe sub noapte de la 21 la 5: ziua noastră, cu animalele deja la locurile lor de noapte | grajdurile, țarcul |
 | `desen_din_zi.py` | spune dacă o imagine e moale (`--proba`) și limpezește o noapte moale cu desenul mărunt al zilei ei | proba, la fiecare imagine nouă; nopțile casei mesagerilor și ale grajdurilor |
 | `toamna.py` | trece copacii verzi în toamnă, pâlc cu pâlc, sub ceață; noaptea, pe jumătate | țarcul, ziua și noaptea |
+| `om_la_loc.py` | aduce un om desenat la locul lui, după o rețetă: haine schimbate, un braț mutat, lumina locului; întregește un animal scos dintr-o imagine; face și emoțiile portretelor | oamenii, animalele, portretele (partea 7) |
+| `previzualizare_loc.py` | arată un loc cum îl arată jocul la o oră și cu anumite semne ale poveștii: fundalul, oamenii, umbrele, noaptea, ce stă în fața lor | așezarea oamenilor; `planse/*_cu_oameni.png` |
 
 Câte un paragraf pentru fiecare e în `Tools/README.md`, la „Satul (Baum)”.
 
@@ -44,11 +46,21 @@ Planul cerea ca autorul să mute piesele în editorul satului. Editorul le lipe�
   2. în `sat_editor.html`, piesele se desenează ca personajele și primesc aceleași gesturi (tras cu mouse-ul, Shift + rotița pentru mărime, săgețile câte un pixel); la „Salvează” se scrie câte un rând `piesa_loc=<id>|<x>|<y>|<scara>` în `<vedere>.aranjare.txt`;
   3. `sat_imagini.py:cu_aranjare` (rândurile 46–73) și `SatBuilder.cs:CuAranjare` (rândurile 661–693) pun `piesa_loc` peste câmpurile 3–5 ale rândului `piesa=` cu același id, exact cum pun `personaj_loc` peste `personaj=`.
 
-### 2.2 Umbra de sub oameni (`Tools/unity/SatBuilder.cs`): obligatorie
+### 2.2 Umbra de sub oameni (`Tools/unity/SatBuilder.cs`, `Assets/Scripts/Sat/PersonajSat.cs`): obligatorie
 
-**Niciun om al sătucului nu intră în joc fără umbră sub tălpi** (cerut la judecată).
+**Niciun om al sătucului nu intră în joc fără umbră sub tălpi** (cerut la judecată). Oamenii puși cu `personaj=` n-au azi umbră; au doar trecătorii (`TrecatoriSat.cs`, `umbra`).
 
-Oamenii puși cu `personaj=` n-au umbră (rândurile 866–889); au doar trecătorii (`tr.umbra`, rândul 1787). În imaginile noi, hangița stă pe pământul din fața hanului, lângă umbre lungi, și pare lipită. De adăugat, în bucla `personaj` (după `Pune(dosar, az, f[0], …)`, rândul 873): un copil cu imaginea `umbra` din `Assets/Art/Baum/Efecte` (aceeași ca la trecători), sub tălpi, lat cam cât 60% din lățimea omului, turtit, cu opacitatea 0,35 ziua, desenat sub om (ordinea 19). PROVIZORIU: mărimea și opacitatea se potrivesc din ochi.
+Fiecare om din fișierele `*_nou.txt` are acum rândul lui (adus la zi de etapa 4):
+
+```
+umbra_om=<id>|<x>|<y>|<lat>|<opacitate>
+```
+
+`x`, `y` = mijlocul umbrei, `lat` = lățimea ei, toate ca fracții din ecran; `lat` 0 = fără umbră (șaua pusă peste un cal din imagine, omul din spatele tejghelei). Rândurile sunt ignorate de codul de azi, deci nu strică nimic până se scrie partea aceasta. `previzualizare_loc.py` desenează umbrele după ele; cu `--umbre` le socotește singur pentru un om nou. PROVIZORIU: potrivite din ochi.
+
+De scris:
+1. **`SatBuilder.cs`**, în bucla `personaj`, după `AddComponent<PersonajSat>()`: dacă omul are rând `umbra_om` cu `lat` peste 0, un copil al lui `picioare` cu `Efect("umbra", new Vector2(0.5f, 0.5f))`, la `Lume(x, y)`, cu ordinea 19 (sub oameni, care au 20). Lățimea în unități = `lat * 2 * LatimeJumatate`; înălțimea = 0,20 din lățime (se scalează după `bounds`, ca în `TrecatoriSat.cs`).
+2. **`PersonajSat.cs`**: umbra nu merge cu ceilalți. `Update` pune aceeași culoare pe toate imaginile din el, deci ar face-o plină. Trebuie scoasă din `m_S` și ținută aparte: negru, cu opacitatea `opacitate × m_A × (1 − 0,35 × TimpSat.Noapte)`.
 
 ### 2.3 Nimic de schimbat pentru piese, nopți și varianta luminată
 
@@ -59,7 +71,7 @@ Verificat în cod, pe 24 decembrie:
 
 ### 2.4 Portretele (`Surse/Dialog/portrete.txt`, `Tools/img/portrete_dialog.py`)
 
-Un rând nou, ca la Finn (calea poate începe cu `Surse/`): `portret=hangita|normal|Surse/Satuc/portrete/hangita_normal.png`. `portrete_dialog.py` îl aduce singur la cel mult 1000 px. Discuțiile sătucului sunt încă în formatul vechi, cu o singură replică și fără emoție, deci se va vedea doar „normal” (`_teste/revizie/date/satuc_plan.md`, 0.1).
+Rânduri noi, ca la Finn (calea poate începe cu `Surse/`); toate paisprezece sunt la 7.5. `portrete_dialog.py` le aduce singur la cel mult 1000 px. Discuțiile sătucului de azi sunt încă în formatul vechi, cu o singură replică și fără emoție, deci se va vedea doar „normal” (`_teste/revizie/date/satuc_plan.md`, 0.1); celelalte emoții le folosesc scenele rundei a doua (de pildă darul boierului, pachetul c5).
 
 ## 3. Ce are de schimbat în sursele sătucului: hanul
 
@@ -295,7 +307,7 @@ Rețetele (`.txt`) de lângă ele rămân în `nou/`.
 - În joc, noaptea vine treptat peste zi între 18:30 și 22 și pleacă între 4:30 și 7:30. De aceea grajdurile și țarcul au două nopți: dacă animalele s-ar muta odată cu lumina, cele de zi s-ar vedea prin cele de noapte, ca niște umbre.
 - **Cele două rânduri `varianta_fundal=…|21|5|…` se pun amândouă.** Cel cu `noapte` schimbă noaptea. Cel cu `zi` schimbă ziua, care se mai vede pe sub noapte până la 22 și de la 4:30: imaginea lui (`…_sub_noapte.png`) e ziua noastră, cu animalele deja la locurile de noapte. Așa, la 21 se mută doar animalele (`planse/32_seara_la_21.jpg`).
 - Pe rândul cu `zi` nu se pune imaginea de noapte: la 21, lumina ar cădea într-o secundă de la 0,23 la 0,14, iar cerul de la 0,43 la 0,20.
-- 21 și 5 sunt orele discuției „Gardul cailor” (`ora=21-5`) și ale lui Odo: cât e el la grajduri, caii sunt liniștiți. Dacă se schimbă acolo, se schimbă și aici.
+- 21 și 5 sunt orele discuției „Gardul cailor” (`ora=21-5`). Dacă se schimbă acolo, se schimbă și aici. Odo pleacă la masă la 19 (partea 7), dar caii se neliniștesc abia la 21.
 - La fiecare loc, noaptea stă exact peste zi (în mijlociu sub un sfert de pixel). Dacă se schimbă ziua, noaptea se face din nou, cu comanda din capul rețetei ei; „devreme” și „sub_noapte” se fac după ea.
 
 ### 6.3 Specificațiile
@@ -305,18 +317,16 @@ Fiecare fișier `Surse/Satuc/nou/<loc>_nou.txt` ia locul lui `Surse/Satuc/<loc>.
 | Fișierul | Ce aduce nou | Unde stau oamenii |
 |---|---|---|
 | `han_nou.txt` | varianta luminată, ușa sălii (6.4), banca, firma care se leagănă | Berta, 6–11, la stânga ușii, ca ușa să rămână liberă |
-| `posta_nou.txt` | tabla, flamura în vânt, focul din vatră (17–22), fumul (6–22) | Tessa, 7–19, în curte, între ținte și tablă |
-| `grajduri_nou.txt` | gardul cu urme (contur pe forma lui), steagul în vânt, cele două felinare (18–23), lilieci | Odo, 5–21, în spatele gardului |
-| `tarc_nou.txt` | licurici și lilieci, ceața de dimineață; rândurile șopronului cu șaua, gata, dar oprite cu `#` | Frida, 6–19, în spatele gardului |
+| `posta_nou.txt` | tabla, flamura în vânt, focul din vatră (17–22), fumul (6–22) | Tessa, 7–19, în curte, între ținte și tablă; calul ei, la bară |
+| `grajduri_nou.txt` | gardul cu urme (contur pe forma lui), steagul în vânt, cele două felinare (18–23), lilieci | Odo, 5–19, lângă murgul de la jgheab (până la 21, cât își așteaptă calul) |
+| `tarc_nou.txt` | licurici și lilieci, ceața de dimineață; rândurile șopronului cu șaua, gata, dar oprite cu `#` | Frida, 6–19, în spatele gardului; zimbracul din dar |
 | `conac_nou.txt` | steagul în vânt, cele două fumuri, lilieci | Dobromir, 8–20, pe alee, lângă trepte; ușa rămâne liberă |
-| `han_sala_nou.txt` | **vedere nouă**: `Surse/Satuc/han_sala.txt` | Berta, 11–23, la tejghea |
+| `han_sala_nou.txt` | **vedere nouă**: `Surse/Satuc/han_sala.txt` | Berta, 11–23, la tejghea; Odo, 19–21, la masă; Tessa, 19–22, lângă vatră |
 
 - **Se pierd din cele vechi**, fiindcă erau pe imaginile vechi: locurile fumurilor și ale luminilor, `contur=tabla`, `contur=gard_cai`, `contur=banca` și locurile oamenilor. La grajduri și la țarc nu mai iese niciun fum; la țarc și la conac nu mai arde nicio lumină.
 - **Prim-planul** (`primplan=`) e gardul, stâlp cu stâlp și scândură cu scândură, poarta, zidul scund, tejgheaua și masa: oamenii stau în spatele lor.
 - **Felinarele grajdurilor** ard în imaginea de zi și sunt stinse în cea de noapte: noaptea le aprinde jocul, de la 18 la 23. **Vatra de la casa mesagerilor** are ziua doar jar, noaptea e rece; focul îl face tot jocul.
-- **Bara de legat caii** de la casa mesagerilor e goală: calul înșeuat al Tessei e o poză separată, de la etapa oamenilor.
-- Oamenii de acum (`Surse/Satuc/oameni/`) sunt puși la mărimea și la locul potrivite pe imaginile noi (`planse/31_oamenii_la_locuri.jpg`). Când vin pozele lor de lucru, se schimbă doar fișierul; mărimea se potrivește din nou. La han, Berta are deja poza ei nouă (`oameni/hangita_matura.png`), iar la tejghea stă, până vine cea potrivită, `oameni/hangita_model.png`: amândouă se copiază în `Surse/Satuc/oameni/`.
-- În `han_sala_nou.txt` sunt gata, oprite cu `#`, și locurile pentru Tessa pe bancă (19–22) și Odo la masă (19–21), fiindcă n-au încă pozele așezate. Când intră, orele lor de la posta și de la grajduri trebuie să nu se suprapună: Odo stă acolo până la 21.
+- **Oamenii și animalele din aceste rânduri sunt cei ai etapei 4**: pozele, orele și condițiile lor sunt în partea 7. `planse/31_oamenii_la_locuri.jpg` îi arată pe cei vechi; cei de acum sunt în `planse/*_cu_oameni.png`.
 
 ### 6.4 Ușa sălii hanului
 
@@ -343,7 +353,7 @@ p=han_sala|23:00|06:00|Hanul e închis
 
 - **Sala hanului, de la 23 la 6**, cu rândul care e deja în `han_nou.txt`. Ține cât ține rândul „Hanul e închis” din `program.txt`, deci cele două intră odată:
   `blocat=han_sala|han_sala|Hanul e închis|Ușa e zăvorâtă pe dinăuntru și nu mai arde nicio lumină. Berta deschide la 6.`
-- **La celelalte patru locuri nu e nimic de încuiat**: ușile lor se văd, dar nu duc nicăieri. Noaptea pleacă oamenii: Tessa și Frida la 19, Dobromir la 20, Odo la 21.
+- **La celelalte patru locuri nu e nimic de încuiat**: ușile lor se văd, dar nu duc nicăieri. Seara pleacă oamenii: Tessa, Frida și Odo la 19, Dobromir la 20.
 - Banca, tabla și gardul cailor se pot apăsa la orice oră.
 
 ### 6.6 Texte de potrivit (pentru echipa de poveste)
@@ -368,3 +378,116 @@ p=han_sala|23:00|06:00|Hanul e închis
 Când o noapte o înlocuiește pe alta, una se stinge în timp ce cealaltă se aprinde. La mijlocul secundei sunt amândouă pe jumătate străvezii și **ziua se vede prin ele**: la han, la 23, cerul sare de la 0,19 la 0,37 și înapoi. Așa face acum și taverna din Baum, la 2, când se închide. Se va vedea și la grajduri și la țarc, la 21 și la 5.
 
 Îndreptarea, în `LateUpdate`: imaginea de deasupra păstrează `n × ponderea ei`, iar cea de dedesubt primește `n × ponderea ei / (1 − n × ponderea celei de deasupra)`. Noaptea obișnuită e dedesubt, iar varianta, deasupra. Socotit pe imagini, cu asta cerul nu mai sare deloc.
+
+## 7. Oamenii și portretele (etapa 4)
+
+Scris pe 25 decembrie 2026. Tot ce urmează e propus de Claude. **Fiecare nume (Dobromir, Berta, Bătrânul Odo, Frida, Tessa, Dâmb, Zăbavă) e o propunere a echipei de poveste**, nu o hotărâre a autorului.
+
+Nu s-a generat nicio imagine: sunt desenele de acum ale oamenilor, aduse la treabă, în lumina locului și la culorile Baumului din unealtă (`Tools/img/om_la_loc.py`, câte o rețetă `.txt` lângă fiecare). Cele șase specificații au fost citite fără erori de `sat_imagini.py`, într-un folder de lucru; în Unity nu s-a încercat nimic.
+
+### 7.1 Imaginile de copiat
+
+| Din `Surse/Satuc/nou/` | În | Nr. din plan |
+|---|---|---|
+| `oameni/hangita_matura.png` | `Surse/Satuc/oameni/`, cu același nume | M27 |
+| `oameni/arcasa_tinte.png` | la fel | ține locul lui M28 (Tessa trăgând cu arcul), care se poate doar genera: `generate/lot_oameni/lot.txt` |
+| `oameni/grajdar_tesala.png`, `crescatoare_gard.png`, `boier_trepte.png` | la fel | M29, M30, M31 |
+| `oameni/hangita_tejghea.png` | la fel | M32 |
+| `oameni/grajdar_masa.png`, `arcasa_vatra.png` | la fel | în locul lui M33 și M34 |
+| `oameni/cal_arcasa.png` | la fel | în plus: calul Tessei, la bară |
+| `oameni/murg_sa.png` | la fel | în locul lui M36: șaua și pătura, puse peste murgul din imagine |
+| `oameni/zimbrac_tanar.png`, `zimbrac_inseuat.png` | la fel | desenele autorului, copii neatinse |
+| `portrete/*.png` (14) | `Surse/Satuc/portrete/`, cu același nume | M37–M50 |
+
+- **M35 și M51 (al șaselea om) nu există**: anexa de poveste n-are un al șaselea om în sătuc.
+- **Desenele vechi din `Surse/Satuc/oameni/` și `Surse/Satuc/act1/` nu se șterg**: rețetele pornesc de la ele. Rămân în `nou/` rețetele, `hangita_model.png` și `HANGITA.md`.
+
+### 7.2 Cine, unde, când
+
+Rândurile întregi (`personaj=`, `umbra_om=`, `vorbeste=`) sunt în fișierele `*_nou.txt`. În căi, `Surse/Satuc/nou/` devine `Surse/Satuc/`. Umbrele au nevoie de codul de la 2.2.
+
+| Cine | Unde | Orele | Imaginea |
+|---|---|---|---|
+| Berta | afară, la stânga ușii | 6–11 | `hangita_matura.png` |
+| | la tejghea, în sală | 11–23 | `hangita_tejghea.png` |
+| Tessa | în curtea mesagerilor, lângă ținte | 7–19 | `arcasa_tinte.png` |
+| | în sală, pe pătura ei, lângă vatră | 19–22 | `arcasa_vatra.png` |
+| calul ei | la bară | 7–19 | `cal_arcasa.png` |
+| Bătrânul Odo | la grajduri, lângă murgul de la jgheab | 5–19 | `grajdar_tesala.png` |
+| | la masa cea lungă, în sală | 19–21 | `grajdar_masa.png` |
+| Frida | în țarc, în spatele gardului | 6–19 | `crescatoare_gard.png` |
+| Dobromir | pe alee, în fața treptelor | 8–20 | `boier_trepte.png` |
+
+Orele sunt cele din plan. În anexa de poveste, programul e altul (`anexa_poveste.md`): dacă rămâne al ei, se schimbă doar cifrele din `personaj=` și din `program.txt`.
+
+### 7.3 `Surse/Baum/program.txt`
+
+Se schimbă rândul lui Odo și se adaugă seara din sală (pe lângă rândurile `han_sala` de la 6.4):
+
+```
+p=grajduri|05:00|19:00|Bătrânul Odo e la grajduri.
+p=grajduri|19:00|21:00|Bătrânul Odo e la grajduri.|semn=dar_promis;fara=cal
+p=han|19:00|21:00|Bătrânul Odo mănâncă în sală.|fara=dar_promis
+p=han|19:00|21:00|Bătrânul Odo mănâncă în sală.|semn=dar_promis,cal
+p=han|19:00|22:00|Tessa e în sală, lângă vatră.
+p=han_sala|19:00|21:00|Bătrânul Odo mănâncă la masa cea lungă|fara=dar_promis
+p=han_sala|19:00|21:00|Bătrânul Odo mănâncă la masa cea lungă|semn=dar_promis,cal
+p=han_sala|19:00|22:00|Tessa își drege săgețile lângă vatră
+```
+
+Aici condiția e al cincilea câmp, **fără `?`**; în `personaj=` începe cu `?`. Rândurile merg și azi, când `dar_promis` nu există încă: țin doar cele cu `fara=dar_promis`.
+
+### 7.4 Darul boierului: zimbracul și calul (pachetul c5)
+
+Rândurile sunt scrise să meargă și azi (boierul pune deodată `animale`, `cal`, `zimbrac`), și cu c5 (întâi `dar_promis`, apoi `zimbrac` de la Frida și `cal` de la Odo):
+
+| Când | În țarc | La grajduri, 5–21 |
+|---|---|---|
+| înainte de dar | zimbracul tânăr, slobod, 5–21 | murgul din imagine, fără șa |
+| făgăduit (doar cu c5) | înșeuat, la poartă, la orice oră (`zimbrac_legat`) | șaua pe murg (`murg_sa`); Odo rămâne până la 21 |
+| primit | același, cu numele lui (`damb`), până pleacă grupul | iar fără șa |
+
+Când intră c5:
+1. se scot de sub `#` cele două rânduri `vorbeste=` din `tarc_nou.txt` (`zimbrac_legat`, `damb`);
+2. **orele cerute de c5 (2.8)**: în `conac_nou.txt`, 20 devine 21; în `tarc_nou.txt`, la Frida, 19 devine 21; la fel în `program.txt`;
+3. locul zimbracului înșeuat din c5 (`0.40|0.98|0.50`) era pentru zona veche: rămâne cel din `tarc_nou.txt`. Stă **în spatele porții**, fiindcă gardul se desenează peste oricine din țarc.
+
+De știut: după dar, murgul pictat rămâne la jgheab, deși grupul a plecat cu unul. Merge dacă în grajduri sunt doi murgi; altfel se cere o zi a grajdurilor fără el (`curata_piesa.py`).
+
+### 7.5 `Surse/Dialog/portrete.txt`
+
+```
+# Oamenii sătucului (25 decembrie 2026): din desenele lor, cu Tools/img/om_la_loc.py; rețetele, în Surse/Satuc/nou/portrete
+portret=arcasa|normal|Surse/Satuc/portrete/arcasa_normal.png
+portret=arcasa|zambet|Surse/Satuc/portrete/arcasa_zambet.png
+portret=arcasa|trist|Surse/Satuc/portrete/arcasa_trist.png
+portret=arcasa|speriat|Surse/Satuc/portrete/arcasa_speriat.png
+portret=arcasa|suparat|Surse/Satuc/portrete/arcasa_suparat.png
+portret=boier|normal|Surse/Satuc/portrete/boier_normal.png
+portret=boier|trist|Surse/Satuc/portrete/boier_trist.png
+portret=boier|suparat|Surse/Satuc/portrete/boier_suparat.png
+portret=hangita|normal|Surse/Satuc/portrete/hangita_normal.png
+portret=hangita|trist|Surse/Satuc/portrete/hangita_trist.png
+portret=grajdar|normal|Surse/Satuc/portrete/grajdar_normal.png
+portret=grajdar|trist|Surse/Satuc/portrete/grajdar_trist.png
+portret=crescatoare|normal|Surse/Satuc/portrete/crescatoare_normal.png
+portret=crescatoare|trist|Surse/Satuc/portrete/crescatoare_trist.png
+```
+
+Apoi `python Tools/img/portrete_dialog.py`. Id-urile sunt cele ale discuțiilor și ale scenelor c5 (`om=boier`, `om=crescatoare`, `om=grajdar`). O emoție care lipsește arată „normal”. Toți privesc spre stânga sau spre noi, unde e Vale în dialog.
+
+### 7.6 Texte de potrivit (pentru echipa de poveste)
+
+- `anexa_poveste.md:825`: haina lui Dobromir nu mai e verde, cu brâu roșu, ci **albastră, cu găitane de fir auriu, brâu ocru și rombul regatului pe piept** (răspunsul recomandat din revizia de stil: e omul regelui).
+- `anexa_poveste.md:851`: basmaua Fridei nu mai e roșcată, ci **albastru-cenușie, spălăcită**, ca șorțul (cerut de autor: să nu aducă a Miriam și a Agnes).
+- Replica Tessei din `discutii.txt` („Când ne vede, coboară arcul.”) se potrivește cu poza de acum. Odo „perie un cal murg”: la fel.
+- **Berta, Odo și Tessa, în sală**, spun aceleași discuții ca afară. Câte o primă replică de seară ar fi mai bună (la Berta s-a cerut deja, 6.6).
+
+### 7.7 De privit în Unity, după ce intră
+
+1. **Umbra de sub tălpi**, ziua și noaptea, la fiecare; la cei din spatele gardului se vede printre scânduri.
+2. **Șaua de pe murg** (`murg_sa`): stă la pixel peste calul din imagine. Dacă ziua grajdurilor se mută sau se redimensionează, se face din nou, cu rețeta ei.
+3. **La 19**: Odo și Tessa dispar de afară și apar în sală; niciodată în amândouă.
+4. **Sala, la 20**: tăblia mesei trece peste mijlocul lui Odo, tejgheaua peste Berta. Desenul lui Odo e făcut din două bucăți, cu mijlocul gol exact sub tăblie, deci nu se mută și nu se mărește: s-ar vedea tăietura. Berta e desenată întreagă.
+5. **Calul Tessei**: bara trece peste picioarele lui.
+6. **Portretele**, lângă Vale: aceeași mărime ca oamenii din Baum.

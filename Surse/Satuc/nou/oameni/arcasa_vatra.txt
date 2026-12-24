@@ -1,0 +1,8 @@
+# Tessa seara, în sala hanului: șade pe pătura ei lângă vatră și își îndreaptă săgețile. E desenul ei de la tabără
+# (Surse/Tabara/v3/arcasa/sta.png), întors ca în oglindă, ca focul să-i vină din stânga, de unde e vatra.
+# Ține locul imaginii din plan (M34, pe bancă), care se poate face doar generând.
+# Se face cu:  python Tools/img/om_la_loc.py Surse/Tabara/v3/arcasa/sta.png arcasa_vatra.png --reteta arcasa_vatra.txt
+oglinda=1
+nuanta=1.08,0.96,0.78
+saturatie=1.10
+expunere=0.90

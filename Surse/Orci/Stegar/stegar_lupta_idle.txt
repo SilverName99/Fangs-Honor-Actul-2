@@ -1,0 +1,42 @@
+# Stegarul stă în luptă, cu steagul înfipt lângă el și toporul în jos: bătrân și greu, respiră adânc și rar. Trupul coboară
+# puțin, capul urmează, brațul cu toporul atârnă și întârzie. Bățul, stinghia și pumnul de pe el stau nemișcate (steagul e
+# „plantat” ca o talpă), iar brațul se îndoaie din cot după trup. Pânza steagului se leagănă din trei oase, de sus în jos.
+# Oasele fără niciun pixel: coapsa_* și gamba_* țin tălpile pe loc (coapsa se strânge puțin când coboară trupul), reazem_*
+# țin steagul (legat de bazin, nu de piept: altfel bățul ar crește cu respirația), mana_f ține încheietura la steag.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Orci/Stegar/stegar_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Stegar/Stegar.psb
+clip=Assets/Art/Personaje/Stegar/Stegar_Stat.anim
+seconds=2.9
+keys=58
+facing=left
+ppu=190
+
+# corpul: coboară 5 px și se lasă 2 px spre stânga
+root=bazin
+bob=5,0
+sway=2,0
+breathe=trunchi,0.009,0.007,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+plant=reazem_1,reazem_2,steag
+plant=brat_f,antebrat_f,mana_f
+
+# trunchiul, capul și barba împletită
+wobble=trunchi,-0.3,0.15
+wobble=cap,0.9,0.28
+wobble=barba,2.2,0.42
+
+# brațul cu toporul atârnă greu și întârzie după corp
+wobble=brat_s,0.4,0.20
+wobble=antebrat_s,-0.6,0.30
+wobble=mana_s,1.1,0.42
+
+# pânza de la brâu
+wobble=panza,0.7,0.35
+
+# pânza steagului: vântul ușor, tot mai târziu spre poale; a doua legănare, mai deasă, e doar o tresărire
+wobble=flamura_1,0.9,0.10
+wobble=flamura_2,1.5,0.27
+wobble=flamura_3,2.4,0.44
+wobble2=flamura_2,0.4,0.30
+wobble2=flamura_3,0.9,0.55

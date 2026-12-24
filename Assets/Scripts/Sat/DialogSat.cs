@@ -26,6 +26,7 @@ namespace FangsHonor.Sat
         const float k_Latime = 1640f;
         const float k = k_Latime / 2306f;
         const float k_TextMarime = 32f, k_AlegereMarime = 27f;
+        const int k_Intregi = 5;   // how many answers are shown whole
 
         static Color Crem => new Color(0.953f, 0.902f, 0.784f);
         static Color Auriu => new Color(1f, 0.81f, 0.29f);
@@ -210,7 +211,7 @@ namespace FangsHonor.Sat
             m_Text.lineSpacing = 16f;
             Ui.Pune(m_Text.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(k_Latime - 100f, 100f), new Vector2(50f, -44f));
 
-            // the choices, under the line; more than three scroll
+            // the choices, under the line; more than five scroll
             m_Vizor = Ui.Nou("Alegeri", m_Caseta);
             m_Vizor.gameObject.AddComponent<RectMask2D>();
             m_Scroll = m_Vizor.gameObject.AddComponent<ScrollRect>();
@@ -303,7 +304,7 @@ namespace FangsHonor.Sat
             bool cuNume = !faraNume && r != null && !string.IsNullOrEmpty(r.cine);
             m_NumePlaca.gameObject.SetActive(cuNume);
             m_Nume.text = cuNume ? NumeAl(r.cine) : "";
-            m_Text.text = r == null ? "" : r.text;
+            m_Text.text = r == null ? "" : Ui.Legat(r.text);
             bool gand = r != null && r.gand;
             m_Text.font = gand ? FonturiActul1.GeorgiaItalic(m_Tema.font) : FonturiActul1.Georgia(m_Tema.font);
             m_Text.color = gand ? new Color(216f / 255f, 204f / 255f, 178f / 255f) : Crem;
@@ -312,19 +313,27 @@ namespace FangsHonor.Sat
             foreach (Transform c in m_Lista) Destroy(c.gameObject);
             m_Alegeri = alegeri ?? new List<PovesteaSat.Alegere>();
             m_Ales = -1;
-            float hAlegere = 97f * k, pas = hAlegere + 10f;
-            for (int i = 0; i < m_Alegeri.Count; i++) Buton(i, m_Alegeri[i], -i * pas, hAlegere);
-            m_Lista.sizeDelta = new Vector2(0f, Mathf.Max(0f, m_Alegeri.Count * pas - 10f));
-            m_Lista.anchoredPosition = Vector2.zero;
-
-            // the frame's height: the line, then the choices (three in sight, a piece of the fourth)
             float latText = k_Latime - 110f;
             float hText = string.IsNullOrEmpty(m_Text.text) ? 0f : m_Text.GetPreferredValues(m_Text.text, latText, 1000f).y + 6f;
+            // many answers, or a long line over them: the answers stand a little lower and closer, so the frame does not
+            // climb over the faces
+            float hAlegere = 97f * k, gol = 10f;
+            if (48f + hText + 16f + Mathf.Min(m_Alegeri.Count, k_Intregi) * (hAlegere + gol) > 440f)
+            {
+                hAlegere = 57f;
+                gol = 5f;
+            }
+            float pas = hAlegere + gol;
+            for (int i = 0; i < m_Alegeri.Count; i++) Buton(i, m_Alegeri[i], -i * pas, hAlegere);
+            m_Lista.sizeDelta = new Vector2(0f, Mathf.Max(0f, m_Alegeri.Count * pas - gol));
+            m_Lista.anchoredPosition = Vector2.zero;
+
+            // the frame's height: the line, then the choices (up to five in sight; from the sixth on, a piece of it, and the wheel)
             Ui.Pune(m_Text.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(latText, hText), new Vector2(55f, -48f));
-            float hLista = m_Alegeri.Count == 0 ? 0f : m_Alegeri.Count > 3 ? 3 * pas + hAlegere * 0.4f : m_Alegeri.Count * pas - 10f;
+            float hLista = m_Alegeri.Count == 0 ? 0f : m_Alegeri.Count > k_Intregi ? k_Intregi * pas + hAlegere * 0.4f : m_Alegeri.Count * pas - gol;
             float y = 48f + hText + (m_Alegeri.Count > 0 ? 16f : 0f);
             Ui.Pune(m_Vizor, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(k_Latime - 80f, hLista), new Vector2(40f, -y));
-            m_Scroll.vertical = m_Alegeri.Count > 3;
+            m_Scroll.vertical = m_Alegeri.Count > k_Intregi;
             float h = Mathf.Max(430f * k, y + hLista + 34f);
             m_Caseta.sizeDelta = new Vector2(k_Latime, h);
             m_Castiguri.anchoredPosition = new Vector2(0f, 30f + h + 60f);
@@ -350,7 +359,7 @@ namespace FangsHonor.Sat
             {
                 sub = Ui.Imagine("Sub", rt, m_P.dialogAlegereSub);
                 sub.raycastTarget = false;
-                Ui.Pune(sub.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(2165f * k, 129f * k), Vector2.zero);
+                Ui.Pune(sub.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(2165f * k, h * 129f / 97f), Vector2.zero);
                 sub.gameObject.SetActive(false);
             }
             string semn = a.semn == "nou" ? $"  <color=#FFCF4A><size=115%><b>!</b></size></color>"

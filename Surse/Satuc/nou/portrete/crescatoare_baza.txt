@@ -1,0 +1,9 @@
+# Frida, încadrarea portretului, din desenul ei (Surse/Satuc/oameni/crescatoare.png), cu basmaua și șorțul schimbate. O
+# cheamă toate emoțiile ei.
+ca=../oameni/crescatoare_model.txt
+# cadrul se oprește deasupra brațului cu cârja: mâna ar fi rămas tăiată drept, în mijlocul ecranului
+sterge=170,380 186,380 190,428 217,428 217.6,452 170,452|0.5
+taie=186,0,662,446
+# țesătura fină a desenului mic pleacă, altfel se vede pe piele la mărire
+curata=2.6
+inaltime=743

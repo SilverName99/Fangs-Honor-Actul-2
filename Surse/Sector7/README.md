@@ -310,7 +310,8 @@ Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, pro
 - **Blana și pielea sunt marfă**: nu intră în rații, se vând cu 3 monede bucata, toate deodată, negustorului din piața Baumului (`Surse/Baum/dialoguri_prada.txt`) și Bertei, la hanul din Rast (`Surse/Satuc/discutii.txt`).
 - **Înapoi la ultima tabără** se numără ca o noapte a drumului, deci zilele tutorialului rămân potrivite.
 - **Lupii de noapte**: lupta se dă la ora 23 (`UrmariLupta.OraLupilor`), iar zorii se socotesc din seara taberei, oricât ar ține lupta.
-- **Vestea „După luptă”** stă pe panoul mic și pe drumul văzut de aproape, nu doar pe hartă.
+- **Vestea „După luptă”** stă pe panoul mic și pe drumul văzut de aproape, nu doar pe hartă. Vine doar când are ceva ce pagina luptei n-a spus (`Calatoria.Rezultat`): scena de după pod sau Tăietura largă învățată (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude).
+- **Dimineața de după tabăra la pod**: panoul garnizoanei se deschide singur, o dată (`HartaSectorului.DupaNoapte`), și după lupta cu lupii (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude).
 - **Jurnalul**: la evenimente, câmpul al șaptelea din `optiune=` (`Surse/Drum/evenimente.txt`) e rândul din jurnal, la trecut; rândul unei lupte îl scrie sfârșitul ei.
 
 ## Așezarea la începutul luptei (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)

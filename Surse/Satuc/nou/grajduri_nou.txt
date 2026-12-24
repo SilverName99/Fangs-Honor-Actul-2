@@ -2,7 +2,7 @@
 # La integrare, rândurile trec în Surse/Satuc/grajduri.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, partea 6).
 # Citit fără erori de Tools/img/sat_imagini.py, într-un folder de lucru. Formatul: Surse/Baum/taverna.txt.
 fundal=Surse/Satuc/nou/zone/grajduri.png|Surse/Satuc/nou/zone/grajduri_noapte_devreme.png
-# de la 21 (când pleacă Odo) la 5: caii strânși în stânga, câinele în picioare, urme proaspete. Ziua se mai vede pe sub
+# de la 21 la 5: caii strânși în stânga, câinele în picioare, urme proaspete. Ziua se mai vede pe sub
 # noapte până la 22 și de la 4:30; de aceea și ea se schimbă la aceleași ore (rândul cu „zi”) cu una în care animalele stau
 # deja ca noaptea. Altfel caii de la jgheab s-ar vedea prin cei de la gard
 varianta_fundal=Surse/Satuc/nou/zone/grajduri_noapte.png|21|5|noapte
@@ -13,9 +13,17 @@ loc=gard_cai|Gardul cailor|-
 contur=gard_cai|0.3026,0.6963 0.3224,0.6963 0.3224,0.7454 0.3990,0.7769 0.3995,0.7370 0.4224,0.7370 0.4224,0.7806 0.5333,0.7500 0.5339,0.7046 0.5542,0.7046 0.5542,0.7454 0.6443,0.7194 0.6443,0.6741 0.6651,0.6741 0.6651,0.8444 0.6443,0.8444 0.6443,0.8102 0.5542,0.8407 0.5542,0.9000 0.5615,0.9185 0.5563,0.9426 0.5260,0.9593 0.5031,0.9519 0.5010,0.9259 0.5260,0.9111 0.5339,0.9000 0.5339,0.8491 0.4224,0.8880 0.4224,0.9537 0.3995,0.9537 0.3995,0.8843 0.3224,0.8361 0.3224,0.8889 0.3026,0.8889
 vorbeste=gard_cai|Gardul cailor|gard_cai
 
-# Bătrânul Odo, în jumătatea goală a curții, în spatele gardului
-personaj=grajdar|Surse/Satuc/oameni/grajdar.png|0.622|0.787|0.225|5|21
+# Bătrânul Odo țesală murgul din imagine (etapa 4); de la 19 la 21 e la masă, în sala hanului
+personaj=grajdar|Surse/Satuc/nou/oameni/grajdar_tesala.png|0.236|0.764|0.2|5|19
+umbra_om=grajdar|0.2310|0.7590|0.0560|0.42
 vorbeste=grajdar|Bătrânul Odo|grajdar
+# cât își așteaptă calul (pachetul c5: făgăduit, dar nedat încă), Odo rămâne aici până la 21
+personaj=grajdar_seara|Surse/Satuc/nou/oameni/grajdar_tesala.png|0.236|0.764|0.2|19|21|?semn=dar_promis;fara=cal
+umbra_om=grajdar_seara|0.2310|0.7590|0.0560|0.42
+vorbeste=grajdar_seara|Bătrânul Odo|grajdar
+# șaua și pătura murgului din dar: stau exact peste calul din imagine, deci fără umbră; locul și mărimea nu se schimbă
+personaj=murg_sa|Surse/Satuc/nou/oameni/murg_sa.png|0.303125|0.679630|0.099074|5|21|?semn=dar_promis;fara=cal
+umbra_om=murg_sa|0|0|0|0
 cer=325
 
 # ---- Viața ----

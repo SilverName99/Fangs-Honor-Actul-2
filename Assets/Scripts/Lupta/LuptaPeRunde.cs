@@ -70,6 +70,7 @@ namespace FangsHonor.Lupta
             ui.laAsteapta = Asteapta;
             ui.laSchimba = Schimba;
             ui.laFugi = Fuge;
+            ui.ceFaceFuga = CeFaceFuga;
             ui.laObiect = FolosesteObiect;
             ui.poateFolosi = (l, a) => ReguliLupta.PoateFolosi(l, a, asezare);
             m_Schimb = ScriptableObject.CreateInstance<Abilitate>();
@@ -889,6 +890,18 @@ namespace FangsHonor.Lupta
         /// round (null = it can). Set by Sat.Calatoria.</summary>
         public static string PretulFugii, FaraFuga;
 
+        /// <summary>That price in few words, for the line under the mouse ("−2 ore, −2 viață fiecăruia").</summary>
+        public static string PretulFugiiScurt;
+
+        // what "Fugi" would do now, for that line
+        string CeFaceFuga()
+        {
+            if (Runda <= 1 && !string.IsNullOrEmpty(FaraFuga)) return "Fugi: nu poți în prima rundă.";
+            if (m_Ragaz) return $"Fugi: te retragi cu prada, −{Sat.HartaSectorului.Cate(Sat.UrmariLupta.FugaOre, "oră", "ore")}.";
+            if (LaFuga != null) return "Fugi: pleci de la lecție.";
+            return !PeDrum || string.IsNullOrEmpty(PretulFugiiScurt) ? "Fugi: lupta se încheie, fără pierderi." : $"Fugi: {PretulFugiiScurt}.";
+        }
+
         // ---- a fight led by somebody (Roderick's lesson at the dummies: Sat.LectiaLuiRoderick); all null in any other fight
 
         /// <summary>Before the first turn, with everybody on the screen.</summary>
@@ -940,7 +953,7 @@ namespace FangsHonor.Lupta
         public static void UitaDrumul()
         {
             LaSfarsit = null;
-            PretulFugii = FaraFuga = null;
+            PretulFugii = PretulFugiiScurt = FaraFuga = null;
             LaInceput = null;
             DupaAbilitate = null;
             LaFuga = null;

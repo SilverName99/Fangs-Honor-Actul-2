@@ -1,0 +1,19 @@
+# Bătrânul Odo la masa cea lungă din sala hanului, seara: șade în spatele mesei, cu vatra în dreapta lui, ceva mai în
+# spate, și lumânarea în față. Tăblia îi acoperă mijlocul, așa că din desenul lui în picioare pleacă doar coapsele;
+# picioarele și scaunul sunt sub masă, în umbră. Ține locul imaginii din plan (M33, văzut din spate), care se poate face
+# doar generând.
+# Se face cu:  python Tools/img/om_la_loc.py Surse/Satuc/oameni/grajdar.png grajdar_masa.png --reteta grajdar_masa.txt
+# fără perie și fără căpăstrul care atârnă sub masă
+sterge=535,560 760,560 760,860 540,860 530,620|1
+scoate_randuri=763,1070
+# lumina: vatra dintr-o parte și din spate, foarte caldă; din față, doar atât cât dă lumânarea
+lumina=0.92,-0.15,0.5|255,186,112|0.60|112,88,82|0.12
+contur=1.0,-0.2|255,176,96|9|0.7
+# sub tăblia mesei e umbră
+loc_luminat=0,700 752,700 752,1040 0,1040|0.45|40
+nuanta=1.10,0.92,0.76
+saturatie=0.96
+expunere=0.82
+ascute=0.2
+# scaunul de sub el: unul dintre scaunele sălii, în umbra mesei
+adauga=Surse/Satuc/nou/zone/han_sala.png|661,930 746,917 803,955 803,968 800,1010 770,1010 767,980 698,984 696,1010 668,1010 664,985 661,968|372,884|2.3,2.4|0|0.5

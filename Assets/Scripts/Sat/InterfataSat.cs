@@ -349,13 +349,32 @@ namespace FangsHonor.Sat
             return rt;
         }
 
+        // the name on its band, as wide as it asks; a long one is set smaller, on a band that ends closer to it, so its right
+        // end stays clear of the weather's sign beside it
+        void NumelePlacii(string nume)
+        {
+            m_Nume.fontSize = 25.5f;
+            m_Nume.text = nume;
+            float w = m_Nume.GetPreferredValues(nume, 1000f, 60f).x, capete = 160f;   // the band's pointed ends
+            if (w > 250f)
+            {
+                m_Nume.fontSize = 22f;
+                w = m_Nume.GetPreferredValues(nume, 1000f, 60f).x;
+                if (w > 290f)   // "Hanul de la drumul mare": the band ends before the weather's sign
+                {
+                    m_Nume.fontSize = 20f;
+                    w = m_Nume.GetPreferredValues(nume, 1000f, 60f).x;
+                }
+                capete = 130f;
+            }
+            m_Placa.sizeDelta = new Vector2(Mathf.Max(240f, w + capete), m_Placa.sizeDelta.y);
+        }
+
         /// <summary>Shows a view's name, and "Înapoi" if it has somewhere to go back to.</summary>
         public void Vedere(VedereSat v)
         {
             if (m_Nume == null) return;
-            m_Nume.text = v.nume;
-            float w = Mathf.Max(240f, m_Nume.GetPreferredValues(v.nume, 1000f, 60f).x + 160f);   // the band's pointed ends
-            m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
+            NumelePlacii(v.nume);
             m_Placa.gameObject.SetActive(v.id != "aldenor");   // the big map has its name painted on it
             m_HartaMare = v.id == "aldenor";
             // the maps: the map one level up (or, on Aldenor's, the sector's) instead of "Înapoi"
@@ -397,9 +416,7 @@ namespace FangsHonor.Sat
         public void Titlu(string nume, bool cuInapoi)
         {
             if (m_Nume == null) return;
-            m_Nume.text = nume;
-            float w = Mathf.Max(240f, m_Nume.GetPreferredValues(nume, 1000f, 60f).x + 160f);
-            m_Placa.sizeDelta = new Vector2(w, m_Placa.sizeDelta.y);
+            NumelePlacii(nume);
             m_Inapoi.gameObject.SetActive(cuInapoi);
             m_Placa.gameObject.SetActive(true);
             m_HartaMare = false;

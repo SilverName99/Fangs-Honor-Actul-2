@@ -12,15 +12,15 @@
 # optiune=<id discuție>|<butonul>|<cine trebuie să fie în grup>|<ce cere: ratii=, monede=, semn=, fara=, ora=, are=<lucru din rucsac>>|<efecte>|<ce urmează>|<discuția următoare>
 #   efectele, despărțite prin „;”: ratii=+6, monede=-12, viata=+5, ore=8, semn=a,b, misiune=<id>, primiti=<ce>, somn (doarme
 #   până dimineața, la 7), asteapta=21 (trece timpul până la ora aceea, fără somn), vinde=blana:3 (toate blănurile, cu 3
-#   monede bucata)
+#   monede bucata), jurnal=<un rând în jurnalul drumului> (fără „;” în el)
 #   o opțiune fără „ce urmează” și cu o discuție următoare trece direct la ea; fără discuție următoare, se închide
 
 # ---- Boierul, în curtea conacului ----
 discutie=boier|boier|fara=animale|Boierul Dobromir|Boierul ne privește lung, cu mâinile la spate. „Veniți din Baum, așadar. Eu sunt Dobromir și răspund de poșta regelui. De trei ori am trimis mesageri spre Altaris, cu vestea despre orci. Niciunul nu s-a întors: drumul mare e pândit.” Tace o clipă. „Vă dau un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi. Să ajungeți acolo unde ai mei n-au ajuns.”
-optiune=boier|(Îi mulțumim și primim animalele.)|||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui|„Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
-optiune=boier|(Fratele Elian îl binecuvântează.)|Fratele Elian||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui|Elian îi pune mâna pe umăr și rostește o rugăciune scurtă. Boierul își scoate căciula, încurcat. „Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
+optiune=boier|(Îi mulțumim și primim animalele.)|||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui;jurnal=Boierul Dobromir ne-a dat un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi.|„Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
+optiune=boier|(Fratele Elian îl binecuvântează.)|Fratele Elian||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui;jurnal=Boierul Dobromir ne-a dat un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi.|Elian îi pune mâna pe umăr și rostește o rugăciune scurtă. Boierul își scoate căciula, încurcat. „Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
 discutie=boier_scrisoare|boier|semn=animale;fara=scrisoare|Boierul Dobromir|Boierul scoate din haină o scrisoare grea, pecetluită cu ceară verde. „Și asta. Pentru sfatul regelui, dacă ajungeți. Scrie în ea cât le dăm orcilor ca să ne lase în pace și ce au văzut mesagerii mei pe drum.”
-optiune=boier_scrisoare|(Iau scrisoarea.)|||semn=scrisoare;misiune=scrisoarea|O strecor sub haină, lângă inimă.|
+optiune=boier_scrisoare|(Iau scrisoarea.)|||semn=scrisoare;misiune=scrisoarea;jurnal=Tot boierul ne-a dat o scrisoare pecetluită, pentru sfatul regelui.|O strecor sub haină, lângă inimă.|
 discutie=boier_dupa|boier|semn=animale|Boierul Dobromir|„Drum bun. Și dacă dați pe drum de vreun mesager de-al meu...” Nu termină.
 optiune=boier_dupa|Zimbracul era promis orcilor?||semn=misiune:zimbracul;fara=stiu_birul|semn=stiu_birul|Boierul oftează. „Era al orcilor. Le dăm doi pe an, ca să ne lase grajdurile în pace. Când vin după el, le spun că a murit de boală. Uneori merge. Alteori iau doi.”|
 optiune=boier_dupa|Ce bir le dați orcilor?||fara=stiu_birul|semn=stiu_birul|„Ca Baumul în monede, noi în animale. Caii sunt prea firavi pentru orci; zimbracii îi duc. Ne lasă în pace cât le suntem de folos.”|
@@ -47,6 +47,9 @@ discutie=gard_cai_zi|gard_cai||Gardul cailor|Caii pasc liniștiți. Pe lângă g
 optiune=gard_cai_zi|Pleacă||||
 
 # ---- Crescătoarea, la țarcul zimbracilor ----
+# (până nu ne dă boierul zimbracul, Frida n-are de unde să știe că plecăm cu el)
+discutie=crescatoare_inainte|crescatoare|fara=animale|Frida|Frida, crescătoarea de zimbraci, toarnă grăunțe în jgheab și ne măsoară din ochi, peste gard. „Dacă ați venit după vreunul, nu la mine se cere. Vorbiți cu boierul Dobromir, la conac.”
+optiune=crescatoare_inainte|La revedere.||||
 discutie=crescatoare|crescatoare|fara=misiune:zimbracul|Frida|Frida, crescătoarea de zimbraci, ne privește peste gard, cu găleata de grăunțe în brațe. „Voi sunteți cei care pleacă cu zimbracul cel tânăr?” Ochii i se umplu de lacrimi. „Era promis orcilor. La primăvară vin după el.”
 optiune=crescatoare|Ce se întâmplă când vin?|||misiune=zimbracul|„Dacă lipsește unul, iau doi. Sau mai rău.” Strânge găleata la piept. „Boierul știe. Întrebați-l pe el.”|
 optiune=crescatoare|Cum e să călărești un zimbrac?||||„Ca pe un deal care respiră. Stați amândoi în aceeași șa, unul în spatele celuilalt, și nu-l trageți de coamă: nu-i place.”|crescatoare

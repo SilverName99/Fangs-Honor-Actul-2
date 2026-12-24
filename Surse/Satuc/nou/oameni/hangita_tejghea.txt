@@ -1,0 +1,10 @@
+# Berta la tejghea, cu pâinea și ulciorul (han_sala): lumină de vatră din stânga, chihlimbarie, sala e semiîntunecată.
+# Se face cu:  python Tools/img/om_la_loc.py Surse/Satuc/nou/oameni/hangita_model.png hangita_tejghea.png --reteta hangita_tejghea.txt
+inaltime=1000
+lumina=-0.9,-0.1,0.5|255,196,120|0.50|122,104,108|0.3
+contur=-1.0,-0.1|255,186,104|8|0.5
+nuanta=1.04,0.98,0.87
+saturatie=0.98
+expunere=0.84
+margine=1.6
+ascute=0.2

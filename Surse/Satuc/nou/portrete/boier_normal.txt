@@ -1,0 +1,3 @@
+# Portretul de bază.
+ca=boier_baza.txt
+ca=boier_lumina.txt

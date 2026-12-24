@@ -1,0 +1,12 @@
+# Frida, lumina și tușa portretului; o cheamă toate emoțiile ei, după încadrare.
+# emoțiile sunt scrise la mărimea dinainte (743 px); de aici, mărimea portretului
+inaltime=900
+ascute=0.45|1.0
+ca=lumina_portret.txt
+nuanta=1.02,1.0,0.95
+saturatie=0.98
+expunere=0.93
+# desenul ei e cel mai mărit dintre toate: tușa mai scurtă și mai tare, apoi firul cel mai mărunt, ascuțit
+tusa=0.15|3
+ascute=1.6|0.5
+margine=1.4

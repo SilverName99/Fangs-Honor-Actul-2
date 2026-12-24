@@ -111,11 +111,10 @@ namespace FangsHonor.Sat
             adormiti = adormiti,
         };
 
-        // ---------------------------------------------------------------- how it ended: the page, then the news on the map
+        // ---------------------------------------------------------------- how it ended: on the page (the victory: its scene, on the map)
 
         public const string Victorie = "Cel mare cade pe o parte, încet, ca un mal surpat. Podul e al nostru, iar drumul mare spre sătuc e deschis.\n\nFinn dezleagă steagul de pe palisadă și îl împăturește în patru. „Pentru rege. Să nu zică nimeni că ne-am lăudat.” În palisadă găsim merindele lor și monede de-ale noastre, roase de atâtea mâini.";
-        public const string Retragere = "Ne tragem înapoi de la pod, cu ce am luat. Bariera rămâne ruptă în urma noastră.";
-        public const string DupaRetragere = "Ne-am tras înapoi pe malul nostru, cu ce am luat de la cei de la barieră. Zdrobitorul a rămas în palisadă, cu poarta proptită.";
+        public const string Retragere = "Ne tragem înapoi pe malul nostru, cu ce am luat. Bariera rămâne ruptă în urma noastră. Zdrobitorul stă în palisadă, cu poarta proptită.";
 
         /// <summary>A defeat, by how far they got.</summary>
         public static string Infrangere(bool rupta) => rupta

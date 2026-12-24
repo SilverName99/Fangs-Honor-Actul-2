@@ -197,3 +197,14 @@ Toate sunt propuse de Claude, din `_teste/revizie/runda2/c1_pod_si_lectie.md` ș
 - **„Lecția unchiului”**, o misiune mică, și toate vorbele ei („bătătura unde o are un cosaș”, „Nu tare. Larg.”, „acum țăranul ajunge la doi”) · meniul unchiului, cartea și lecția · `Surse/Baum/dialoguri_lectie.txt`, `misiuni_baum.txt:210`, `Assets/Scripts/Sat/LectiaLuiRoderick.cs` · lecția e în joc și probată (pasul 2_03) · la gard, Vale spune că unchiul „a mai înfipt unul”, dar imaginea locului de antrenament arată tot un singur manechin · altă variantă: fără misiune, doar rândul din meniu.
 - **„Manechin de paie”**, numele țintei din lecție · alte variante: „Manechin”, „Omul de paie”.
 - **Cine pleacă fără lecție învață Tăietura largă după prima luptă câștigată**; cu unchiul în grup, i-o arată el · vestea de după luptă · altă variantă: n-o mai învață.
+
+### Ce a rămas după runda întâi (pasul 2_04, 25 decembrie 2026)
+
+Toate sunt propuse de Claude.
+
+- **Unchiul, când îl chemi**: „Bine, băiete. Îmi iau sabia și plecăm când zici tu.” · meniul lui, după „Vino, unchiule.” · `Surse/Baum/dialoguri.txt` · altă variantă: „Bine. Pentru mama ta, nu pentru tine.”
+- **Domnul Bram, când îl chemi**: „Atunci îmi strâng sculele. Pietrele de ascuțit vin cu mine, nicovala rămâne acasă.” · meniul lui, după „Veniți cu noi, domnule Bram.” · `Surse/Baum/dialoguri.txt` · la tabără, Bram are însă o „nicovală de drum”, mai mică · altă variantă: „Bine. Dar focul din forjă îl sting eu.”
+- **Frida, înainte de boier**: „Dacă ați venit după vreunul, nu la mine se cere. Vorbiți cu boierul Dobromir, la conac.” · țarcul din Rast · `Surse/Satuc/discutii.txt` · altă variantă: țarcul e gol până vorbești cu boierul.
+- **Jurnalul**: „Boierul Dobromir ne-a dat un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi.” și „Tot boierul ne-a dat o scrisoare pecetluită, pentru sfatul regelui.” · `Surse/Satuc/discutii.txt`.
+- **Retragerea de la pod**: „Ne tragem înapoi pe malul nostru, cu ce am luat. Bariera rămâne ruptă în urma noastră. Zdrobitorul stă în palisadă, cu poarta proptită.” · pagina luptei · `Assets/Scripts/Sat/TextePod.cs`.
+- **După lupii de noapte**: „Restul nopții a trecut liniștit, iar acum se luminează de ziuă.” · pagina de victorie · `Assets/Scripts/Sat/Calatoria.cs`.

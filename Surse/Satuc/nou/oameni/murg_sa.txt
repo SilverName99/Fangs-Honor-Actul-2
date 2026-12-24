@@ -1,0 +1,17 @@
+# Harnașamentul murgului de la jgheab (zona grajduri), pentru dimineața darului: pătura albastră a stației, cu tiv auriu,
+# chinga și șaua. Se pune ca un „personaj” peste calul pictat în imaginea zilei, exact la mărimea ecranului; pătura și
+# chinga sunt chiar pielea calului, vopsită, deci au umbrele trupului lui. Șaua e cea de pe capra din curtea mesagerilor.
+# Se face cu:  python Tools/img/om_la_loc.py Surse/Satuc/nou/zone/grajduri.png murg_sa.png --reteta murg_sa.txt
+taie=540,625,630,740
+# tivul, apoi pătura
+alege=11,21 20,22 35,23.5 50,22.5 67,17 72,35 73,71 57,74 35,75 15,73 10,47|*|0.6
+vopseste=172,122,58|1|0.8
+alege=14,20 20,20 35,21 50,20 64,15 69,35 70,68 57,71 35,72 18,70 13,47|*|0.6
+vopseste=43,50,72|1|1.0
+# chinga
+alege=35,72 41,72 40,105 34.5,105|*|0.5
+vopseste=50,32,20|1|0.9
+pastreaza=11,21 20,22 35,23.5 50,22.5 67,17 72,35 73,71 57,74 41,75 40,103 34.5,103 35,75 15,73 10,47|0.5
+# șaua, cu lumina caldă a curții
+adauga=Surse/Satuc/nou/zone/posta.png|1465,884 1468,878 1477,875 1486,879 1498,892 1512,897 1526,896 1540,890 1551,884 1559,886 1561,893 1560,900 1548,901 1540,912 1534,923 1528,930 1526,944 1519,962 1508,966 1494,960 1484,950 1483,928 1476,920 1468,906|40,33|0.60|-2|1.45,1.15,0.86|peste
+ascute=0.25

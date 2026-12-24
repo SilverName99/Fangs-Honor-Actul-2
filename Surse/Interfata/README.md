@@ -440,7 +440,9 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 
 ## Locurile din luptă (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
-- **Rândul de pergament** dintre abilități și plăcuțe (`InterfataLupta.Indemnul`): „Din față nu merge niciuna: treci la mijloc.”, „Nicio țintă la îndemână.” sau, la mutare, „Alege un aliat de alături sau un loc gol. Îți ia tura.” Când cere o mutare, „Schimbă locul” strălucește.
+- **Rândul de pergament** dintre abilități și plăcuțe (`InterfataLupta.Indemnul`): „Din față nu merge niciuna: treci la mijloc.”, „Nicio țintă la îndemână.” sau, la mutare, „Alege un aliat de alături sau un loc gol. Îți ia tura.” Când cere o mutare, „Schimbă locul” strălucește. Cu mouse-ul pe unul din cele trei butoane, rândul spune ce face și cât costă.
+- **Butoanele „Așteaptă”, „Schimbă locul”, „Fugi”** sunt `Benzi.Buton(Fel.Fapta)`, pe un rând (`InterfataLupta.ButonActiune`; făcut, 25 decembrie 2026, în tura de noapte; propus de Claude). Plăcile albastre `ButonAsteapta/Schimba/Fugi.png` au rămas în proiect, nefolosite.
+- **`Ui.Legat(text)`** ține ultimele două cuvinte ale unui paragraf împreună și nu rupe „să-l” la cratimă. Îl folosesc panourile, întâmplările, pagina luptei, discuțiile și nota de sub monede. Un ajutor de probă care caută un text în joc găsește deci un spațiu nedespărțitor (U+00A0) înaintea ultimului cuvânt.
 - **Inelele**: la mutare sunt aurii, și sub vecini, și pe locurile goale; la o lovitură rămân roșii.
 - **Fișa unei abilități** are un punct alb pe pătratul în care stă omul, iar dacă nu merge, spune de unde merge („Doar de la mijloc sau din spate”).
 - **Numerele inamicilor** stau pe un disc la capătul barei și pe fața din rândul turelor. Numele articulat, pentru fraze, e la `articulat=` în `Surse/luptatori.txt`.

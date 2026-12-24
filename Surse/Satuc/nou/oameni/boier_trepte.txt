@@ -1,0 +1,10 @@
+# Dobromir pe aleea din fața treptelor (zona conac): seară blândă, cu soarele jos, din stânga.
+# Se face cu:  python Tools/img/om_la_loc.py Surse/Satuc/act1/boier_seedream.png boier_trepte.png --reteta boier_trepte.txt
+ca=boier_model.txt
+inaltime=1000
+lumina=-0.85,-0.45,0.6|255,214,156|0.46|152,144,160|0.3
+contur=-0.9,-0.4|255,206,140|7|0.5
+jos=0.30|0.80|255,244,228
+expunere=1.26
+saturatie=1.15
+ascute=0.25

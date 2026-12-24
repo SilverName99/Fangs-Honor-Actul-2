@@ -8,6 +8,7 @@ P = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.
 sp = importlib.util.spec_from_file_location('macheta', P + 'Surse/Fundaluri/Pod/planse/macheta.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
 O = 'Surse/Orci/'
 m.DES.update(Orc2=(O + 'Orc2/orc2_idle.png', 188), Orc3=(O + 'Orc3/orc3_idle.png', 188), Scutas=(O + 'Scutas/scutas_idle.png', 206), Vanator=(O + 'Vanator/vanator_idle.png', 195),
+             Stegar=(O + 'Stegar/stegar_idle.png', 190),
              Tobosar=('Surse/Tobosar/tobosar_idle.png', 188), Roderick=('Surse/Roderick/roderick_idle.png', 226))
 
 def luptatori(S, img, aliati, inamici, lumina, hw=19.5556, cx=2.9):
@@ -34,13 +35,15 @@ T_NUME, T_FAPTA, T_TEXT, T_MIC, T_TITLU = (lit('Cinzel/Cinzel.ttf', 30, 700), li
 
 ORC = (('Toporul', 'pe cel care l-a rănit ultimul'), ('Răcnetul', 'o dată pe luptă, când a pierdut jumătate din viață; două runde lovește cu 50% mai tare'))
 RANDURI = [
-    [(('Orc', 'Orc2', 'Orc3'), 'Orcul', 'același orc, trei înfățișări: două noi', ORC),
-     (('Zdrobitor',), 'Zdrobitorul', '', (('Ciocanul', 'pe unul'), ('Zdrobirea', 'ține ciocanul sus o rundă, apoi îl lovește pe primul de pe fiecare linie, de 1,5 ori mai tare')))],
-    [(('Aruncator',), 'Aruncătorul', '', (('Toporul aruncat', 'în cel ochit, oriunde'), ('Toporul zimțat', 'mai slab, dar rana sângerează; pentru cine n-are armură'))),
-     (('Tobosar',), 'Toboșarul', '', (('Toba', 'alt orc lovește cu 35% mai tare'), ('Bățul de tobă', 'o lovitură slabă, când n-are pe cine îndemna'))),
-     (('Scutas',), 'Scutașul', 'nou', (('Izbitura cu scutul', 'daune mici, dar amețește pe cineva din față'), ('Pavăza', 'primește loviturile în locul unui orc rănit'))),
-     (('Vanator',), 'Vânătorul', 'nou', (('Sulița', 'prin doi de pe aceeași linie'), ('La pândă', 'cine îl lovește de aproape primește o suliță înapoi')))]]
-LAT = [[1390, 530], [440, 440, 460, 580]]
+    [(('Orc', 'Orc2', 'Orc3'), 'Orcul', 'același orc, trei înfățișări: două noi', ORC)],
+    [(('Zdrobitor',), 'Zdrobitorul', '', (('Ciocanul', 'pe unul'), ('Zdrobirea', 'ține ciocanul sus o rundă, apoi îl lovește pe primul de pe fiecare linie, de 1,5 ori mai tare'))),
+     (('Aruncator',), 'Aruncătorul', '', (('Toporul aruncat', 'în cel ochit, oriunde'), ('Toporul zimțat', 'mai slab, dar rana sângerează; pentru cine n-are armură'))),
+     (('Tobosar',), 'Toboșarul', '', (('Toba', 'alt orc lovește cu 35% mai tare'), ('Bățul de tobă', 'o lovitură slabă, când n-are pe cine îndemna')))],
+    [(('Scutas',), 'Scutașul', 'nou', (('Izbitura cu scutul', 'daune mici, dar amețește pe cineva din față'), ('Pavăza', 'primește loviturile în locul unui orc rănit'))),
+     (('Vanator',), 'Vânătorul', 'nou', (('Sulița', 'prin doi de pe aceeași linie'), ('La pândă', 'cine îl lovește de aproape primește o suliță înapoi'))),
+     (('Stegar',), 'Stegarul', 'nou', (('Toporul stegarului', 'pe unul'), ('Steagul sus', 'o dată, după ce cade un orc: toți lovesc cu 25% mai tare, cât stă el în picioare')))]]
+LAT = [[1920], [640, 640, 640], [580, 720, 620]]
+SUS = [490, 506, 664]                                                     # cât loc au pe înalt: Stegarul are și steagul
 U = 54                                                                    # pixeli pe unitate: aceeași scară pentru toți
 
 def pe_randuri(d, bucati, lat):
@@ -63,10 +66,10 @@ def figura(n):
     a = Image.open(P + m.DES[n][0]).convert('RGBA'); a = a.crop(a.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox()); s = U / m.DES[n][1]
     return a.resize((round(a.width * s), round(a.height * s)), Image.LANCZOS)
 
-def rand(celule, lat):
-    H_FIG, H = 490, 800; im = Image.new('RGB', (W, H), FOND); d = ImageDraw.Draw(im); x = 0; jos = 0
+def rand(celule, lat, H_FIG):
+    H = H_FIG + 310; im = Image.new('RGB', (W, H), FOND); d = ImageDraw.Draw(im); x = 0; jos = 0
     g = np.zeros((H, W), np.float32); yy, xx = np.mgrid[0:H, 0:W]
-    for L in lat: g += np.exp(-(((xx - x - L / 2) / (L * .42)) ** 2 + ((yy - 300) / 230) ** 2)); x += L
+    for L in lat: g += np.exp(-(((xx - x - L / 2) / (L * .42)) ** 2 + ((yy - H_FIG + 190) / 230) ** 2)); x += L
     im = Image.fromarray(np.clip(np.float32(FOND) + np.clip(g, 0, 1)[..., None] * np.float32([62, 50, 38]), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); x = 0
     for (cine, nume, langa, fapte), L in zip(celule, lat):
         fg = [figura(n) for n in cine]; tot = sum(f.width for f in fg); gol = (L - tot) / (len(fg) + 1); X = x + gol
@@ -89,10 +92,10 @@ def rand(celule, lat):
 if __name__ == '__main__':
     A = m.scena_pod()
     lupta = m.poza(m.compune(A, 'Amiaza', 'Senin', aliati=[('Vale', 0), ('Roderick', 1), ('Finn', 2), ('Elian', 5)],
-                             inamici=[('Scutas', 0), ('Orc2', 1), ('Vanator', 2), ('Aruncator', 3), ('Tobosar', 5)], dep=m.RAND_ALIAT)).crop((0, 0, W, m.PANOU))
+                             inamici=[('Stegar', 0), ('Zdrobitor', 1), ('Orc3', 2), ('Tobosar', 5)], dep=m.RAND_ALIAT)).crop((0, 0, W, m.PANOU))
     cap = Image.new('RGB', (W, 84), FOND); d = ImageDraw.Draw(cap); d.text((40, 18), 'Orcii', font=T_TITLU, fill=AUR); d.text((190, 32), 'Craniile Sângerii. Fiecare are câte două abilități. Încă nu sunt în joc.', font=T_MIC, fill=CREM)
-    leg = Image.new('RGB', (W, 62), FOND); ImageDraw.Draw(leg).text((40, 18), 'Lupta de la pod, cu mai multe feluri de orci deodată, la mărimea din joc (machetă; în joc nu vin toți deodată)', font=T_MIC, fill=CREM)
-    buc = [cap] + [rand(c, l) for c, l in zip(RANDURI, LAT)] + [leg, lupta]
+    leg = Image.new('RGB', (W, 62), FOND); ImageDraw.Draw(leg).text((40, 18), 'Palisada de la pod, așa cum va fi mai târziu: Stegarul și Toboșarul vin abia după ce joci podul (machetă, la mărimea din joc)', font=T_MIC, fill=CREM)
+    buc = [cap] + [rand(c, l, h) for c, l, h in zip(RANDURI, LAT, SUS)] + [leg, lupta]
     f = Image.new('RGB', (W, sum(b.height for b in buc)), FOND); y = 0
     for b in buc: f.paste(b, (0, y)); y += b.height
     f.save(P + O + 'planse/orcii_toti.jpg', quality=92); print('planse/orcii_toti.jpg', f.size)

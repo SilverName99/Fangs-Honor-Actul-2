@@ -101,3 +101,7 @@ Discuțiile sătucului apar acum în dialogul ca în Actul 1 (`Surse/Dialog/READ
 - mesagerii au plecat „după seceriș”, fiindcă numai dusul până la Altaris ține cam o lună;
 - efectul `somn` doarme până dimineața, iar `asteapta=<ora>` trece timpul până la ora aceea, fără să vindece (`DialogSat.cs`);
 - banca (`loc=banca` în `han.txt`) are conturul tras pe imaginea de acum a hanului. La hanul nou, din `nou/`, conturul se trage din nou.
+
+**Frida și jurnalul** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude):
+- până la semnul `animale`, Frida trimite la boier (`crescatoare_inainte`);
+- calul, zimbracul și scrisoarea intră în jurnal, cu efectul `jurnal=`.

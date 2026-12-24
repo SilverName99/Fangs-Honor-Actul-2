@@ -1,0 +1,35 @@
+# Lotul pregătit, NEGENERAT (25 decembrie 2026): singura poză de lucru care nu se poate face din unealtă.
+# De ce n-a pornit: sarcina etapei oprește generările când s-au dus 190 de credite din 871; la 0:55 se duseseră 221
+# (sold 650), ale tuturor echipelor. Până pornește, în joc stă arcasa_tinte.png (Tessa cu arcul coborât, lângă ținte).
+
+nume=arcasa_trage (M28 din plan): Tessa trage cu arcul spre țintele din stânga, din profil
+model=Seedream 5.5 | 1K | 3:4 | fundal transparent | 1 credit; cel mult o refacere
+referinte, în ordine:
+  1 trage_1_poza.png     poza și tușa: Vale trăgând cu arcul, din Actul 1, întors în oglindă (țintele sunt în stânga)
+  2 trage_2_arcasa.png   cine e: fața, părul și hainele ei
+  3 trage_3_fata.png     fața ei, de patru ori mai mare
+  4 trage_4_lumina.png   doar lumina: curtea casei mesagerilor, zi mohorâtă
+prompt:
+  Full-body painted game character on a fully transparent background, in exactly the painting style of image 1: warm
+  hand-painted fantasy illustration, visible brushwork, soft dark outlines, worn cloth and leather, the same amount of
+  detail. POSE: that of image 1, an archer at full draw seen in profile, facing LEFT, feet apart, the bow arm stretched
+  to the left, the string hand drawn back to the cheek; exactly one arrow on the string, pointing left; the bowstring
+  runs from tip to tip through the fingers. PERSON: the young woman of images 2 and 3 and nobody else: her own face,
+  copper-red hair in one thick braid with loose strands, freckles, serious look; dark blue quilted tunic with short
+  sleeves laced at the shoulders with brown leather, a small golden horse head on the left breast, oat-coloured linen
+  sleeves to the elbow, laced brown leather bracers, crossed straps and belts, brown trousers, high turned-down boots,
+  a quiver with pale feathers on her back, the leather satchel at her hip, her long plain bow. LIGHT: that of image 4:
+  overcast October day, soft cool light from above, no sun, no coloured rim light. She fills the height of the picture.
+  Do not draw: the man of image 1, his clothes or his bow, any ground, cast shadow, target, background, frame or text.
+după generare:
+  python Tools/img/margine_curata.py ... ; python Tools/img/curata_desen.py ... --margin 6      (ca la hangiță)
+  python Tools/img/om_la_loc.py desen.png Surse/Satuc/nou/oameni/arcasa_trage.png --reteta arcasa_trage.txt --cifre
+      (rețeta: rândurile de lumină din oameni/arcasa_tinte.txt)
+  în posta_nou.txt, la personaj=arcasa, doar calea; locul, mărimea și umbra rămân
+se păstrează doar dacă: fața e a ei (lângă oameni/arcasa.png), nu a lui Vale; coarda, săgeata și mâinile sunt întregi;
+  cifrele sunt în intervalele lui „om”; la mărimea din joc (270 px) e la fel de clară ca oamenii Baumului.
+
+# Celelalte trei poze din plan nu mai trebuie generate, dacă ce s-a făcut din unealtă rămâne:
+#   M33 Odo la masă, din spate            -> oameni/grajdar_masa.png (cu fața la noi, în spatele mesei)
+#   M34 Tessa pe bancă, cu arcul          -> oameni/arcasa_vatra.png (jos, lângă vatră, cu săgețile)
+#   M36 murgul înșeuat, imagine separată  -> oameni/murg_sa.png (șaua, pusă peste murgul din imagine)

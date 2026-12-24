@@ -8,12 +8,13 @@
 acum: ce le lipsea celor patru orci de acum: ferit, în picioare, căzut, poza faptei a doua. Rândurile cu abilitățile lor sunt
       ale pasului L4. Dacă sunt deja puse, le completează doar poza (unde e „-”), înălțimea ei (unde e „1”) și ciocanul
       ridicat de pe câmp (după ORCI_1.patch). Dacă nu sunt, spune și le lasă. Se poate rula din nou după L4.
-noi:  Orc2, Orc3, Scutașul, Vânătorul: fețele, PSB-urile, pozele, fișele. Cere rândurile lui L4: fără regulile care aleg, un
-      orc ar răcni la întâmplare. Stegarul nu e desenat, deci nu e aici.
+noi:  Orc2, Orc3, Scutașul, Vânătorul, Stegarul: fețele, PSB-urile, pozele, fișele. Cere rândurile lui L4: fără regulile
+      care aleg, un orc ar răcni la întâmplare. Stegarul intră doar în fișe și în lista F2: la pod vine, cu Toboșarul, abia
+      la pasul T din planul luptei.
 
 Fiecare loc de schimbat trebuie găsit exact o dată; altfel nu se scrie nimic. Ce e deja pus se spune și rămâne.
 După el: comenzile din Editor, în _teste/revizie/runda2/ramuri/LIPIRE_ORCI.md. Rândurile abilităților vin din
-_teste/revizie/date/orci_abilitati.md (II.1), înălțimile pozelor din README_A.md și README_B.md.
+_teste/revizie/date/orci_abilitati.md (II.1), înălțimile pozelor din README_A.md, README_B.md și README_C.md.
 """
 import hashlib
 import os
@@ -39,8 +40,9 @@ POZE_NOI = [(POZE + n + '.png', L + n + '.png') for n in (
     'Orc2_Atac Orc2_Racnet Orc2_Lovit Orc2_Ferit Orc2_Stat Orc2_Cazut '
     'Orc3_Atac Orc3_Racnet Orc3_Lovit Orc3_Ferit Orc3_Stat Orc3_Cazut '
     'Scutas_Izbitura Scutas_Pavaza Scutas_Lovit Scutas_Ferit Scutas_Stat Scutas_Cazut '
-    'Vanator_Sulita Vanator_Panda Vanator_Lovit Vanator_Ferit Vanator_Stat Vanator_Cazut').split()]
-for _n in ('Orc2', 'Orc3', 'Scutas', 'Vanator'):
+    'Vanator_Sulita Vanator_Panda Vanator_Lovit Vanator_Ferit Vanator_Stat Vanator_Cazut '
+    'Stegar_Atac Stegar_SteagulSus Stegar_Lovit Stegar_Ferit Stegar_Stat Stegar_Cazut').split()]
+for _n in ('Orc2', 'Orc3', 'Scutas', 'Vanator', 'Stegar'):
     POZE_NOI += [(f'{POZE}{_n}_Fata.png', f'{F}{_n}.png'), (f'{UNITY}{_n}.psb', f'{PERS}{_n}/{_n}.psb')]
 # pozele din joc care se schimbă cu cele îndreptate: cum erau (provizorii, din 13 decembrie 2026)
 VECHI = {L + 'Orc_Atac.png': '8254decf81a67892497cc484211d2fae0e865634', L + 'Orc_Lovit.png': 'ced272d055a213f7362beba0074ad2c535326fb0'}
@@ -56,12 +58,13 @@ LOV_ACUM = [  # (rândul de acum, rândul întregit)
                               ('Aruncator', '0.45', '1.01', '0.92', '0.78'), ('Tobosar', '0.45', '1.00', '0.91', '0.65'))]
 NOTA_ACUM = ('# Orcii, întregiți (Claude, 24 decembrie 2026; Surse/Orci/README.md): ferit, în picioare și căzut. „Căzut” e îngenuncheat, ca\n'
              '# în desenele autorului; pe câmp, inamicii căzuți dispar ca înainte.')
-NOTA_NOI = ('# Celelalte două înfățișări ale orcului (Orc2, Orc3) și orcii noi, Scutașul și Vânătorul (Claude, 24 decembrie 2026;\n'
-            '# Surse/Orci/README.md). Poza fiecărei fapte își are înălțimea la abilitate, în luptatori.txt; aici e a celui lovit.')
+NOTA_NOI = ('# Celelalte două înfățișări ale orcului (Orc2, Orc3) și orcii noi, Scutașul, Vânătorul și Stegarul (Claude, 24 decembrie\n'
+            '# 2026; Surse/Orci/README.md). Poza fiecărei fapte își are înălțimea la abilitate, în luptatori.txt; aici e a celui lovit.')
 LOV_NOI = [fisa('Orc2', 'Orc2_Atac', 'Orc2_Lovit', '0.5', '1.00', '0.91', '0.72'),
            fisa('Orc3', 'Orc3_Atac', 'Orc3_Lovit', '0.5', '1.00', '0.92', '0.72'),
            fisa('Scutas', 'Scutas_Izbitura', 'Scutas_Lovit', '0.5', '0.872', '0.894', '0.765'),
-           fisa('Vanator', 'Vanator_Sulita', 'Vanator_Lovit', '0.62', '0.969', '1.033', '0.766')]
+           fisa('Vanator', 'Vanator_Sulita', 'Vanator_Lovit', '0.62', '0.969', '1.033', '0.766'),
+           fisa('Stegar', 'Stegar_Atac', 'Stegar_Lovit', '0.5', '0.763', '0.686', '0.553')]      # față de el cu steag cu tot
 
 # ---------------------------------------------------------------- Surse/luptatori.txt
 # poza și înălțimea ei față de el în picioare, pentru faptele a doua ale celor patru (rândurile le scrie L4)
@@ -70,7 +73,10 @@ POZA_L4 = {'Zdrobitor_Zdrobirea': 'Zdrobitor_CiocanulSus', 'Tobosar_Lovitura': '
 CAMP = f'camp={L}Zdrobitor_CiocanulSus_camp.png,1.131'      # cuvântul e în ORCI_1.patch
 
 INALTIMI = {'Orc2_Racnet': '0.94', 'Orc3_Racnet': '0.96', 'Scutas_Izbitura': '0.695', 'Scutas_Pavaza': '0.648',
-            'Vanator_Sulita': '0.68', 'Vanator_Panda': '0.691'}
+            'Vanator_Sulita': '0.68', 'Vanator_Panda': '0.691', 'Stegar_Lovitura': '0.745',
+            # potrivit după cap ar fi 1.215 (README_C.md), dar atunci stinghia steagului ar ieși pe sus din ecran: 1.05 e cel mai
+            # mare număr la care steagul se vede întreg (în lovitură, imaginea e de 1,52 ori mai mare decât pe câmp)
+            'Stegar_SteagulSus': '1.05'}
 ABILITATI = '''abilitate=Assets/Date/Abilitati/Orc2_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc2_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Orc2_Racnet.asset|Răcnetul|Assets/Art/Interfata/Abilitati/Strigat.png|Assets/Art/Lovituri/Orc2_Racnet.png|111/111|111/111|sine|0|0|0|0|Atac|2|50|1|Răcnește în loc să lovească: două runde, lovește cu 50% mai tare. O singură dată pe luptă, când a pierdut jumătate din viață.||1|0|1|0|vizual=Strigat
 abilitate=Assets/Date/Abilitati/Orc3_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc3_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
@@ -78,7 +84,9 @@ abilitate=Assets/Date/Abilitati/Orc3_Racnet.asset|Răcnetul|Assets/Art/Interfata
 abilitate=Assets/Date/Abilitati/Scutas_Izbitura.asset|Izbitura cu scutul|Assets/Art/Interfata/Iconite/LovituraScut.png|Assets/Art/Lovituri/Scutas_Izbitura.png|111/111|100/100|inamic|0|0.5|-10|0|Ametire|1|0|1|Izbește cu scutul pe cineva din față: daune mici, dar dacă nimerește, cel lovit își pierde tura următoare.||1|0|1|0
 abilitate=Assets/Date/Abilitati/Scutas_Pavaza.asset|Pavăza|Assets/Art/Interfata/Iconite/Garda.png|Assets/Art/Lovituri/Scutas_Pavaza.png|111/111|111/111|langa|0|0|0|0|Aparat|1|3|1|Se pune cu scutul în fața unui orc rănit de lângă el sau din spatele lui: până la tura lui următoare, primește el loviturile, cu 3 armură în plus.||1|0|1|0
 abilitate=Assets/Date/Abilitati/Vanator_Sulita.asset|Sulița|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Vanator_Sulita.png|111/111|110/110|inamic strapunge|0|1|0|0|Niciunul|0|0|1|Împinge sulița lungă prin doi deodată: primul de pe o linie și cel din spatele lui.||1|0|1|0
-abilitate=Assets/Date/Abilitati/Vanator_Panda.asset|La pândă|Assets/Art/Interfata/Iconite/Contraatac.png|Assets/Art/Lovituri/Vanator_Panda.png|111/111|111/111|sine|0|0|0|0|Riposta|1|0|1|Înfige sulița în pământ și așteaptă: până la tura lui următoare, cine îl lovește de aproape primește înapoi o lovitură de suliță.||1|0|1|0'''.split('\n')
+abilitate=Assets/Date/Abilitati/Vanator_Panda.asset|La pândă|Assets/Art/Interfata/Iconite/Contraatac.png|Assets/Art/Lovituri/Vanator_Panda.png|111/111|111/111|sine|0|0|0|0|Riposta|1|0|1|Înfige sulița în pământ și așteaptă: până la tura lui următoare, cine îl lovește de aproape primește înapoi o lovitură de suliță.||1|0|1|0
+abilitate=Assets/Date/Abilitati/Stegar_Lovitura.asset|Toporul stegarului|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Stegar_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Stegar_SteagulSus.asset|Steagul sus|Assets/Art/Interfata/Iconite/Strigat.png|Assets/Art/Lovituri/Stegar_SteagulSus.png|111/111|111/111|aliat|1|0|0|0|Atac|99|25|1|Ridică steagul roșu după ce a căzut alt orc, în afară de Toboșar: cât stă el în picioare, toți orcii lovesc cu 25% mai tare.||1|0|1|0|vizual=Strigat'''.split('\n')
 FISE = '''luptator=Assets/Date/Luptatori/Orc2.asset|Orc|Assets/Art/Interfata/Fete/Orc2.png|Assets/Art/Interfata/Fete/Orc2.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|30|3|4|80|5|5|9|5|Assets/Art/Lovituri/Orc2.asset|Un orc cu toporul.|Assets/Art/Personaje/Orc2/Orc2.prefab
 abilitati=Assets/Date/Luptatori/Orc2.asset|Assets/Date/Abilitati/Orc2_Lovitura.asset,Assets/Date/Abilitati/Orc2_Racnet.asset
 stiute=Assets/Date/Luptatori/Orc2.asset|Assets/Date/Abilitati/Orc2_Lovitura.asset,Assets/Date/Abilitati/Orc2_Racnet.asset
@@ -94,11 +102,15 @@ active=Assets/Date/Luptatori/Scutas.asset|Assets/Date/Abilitati/Scutas_Izbitura.
 luptator=Assets/Date/Luptatori/Vanator.asset|Vânătorul|Assets/Art/Interfata/Fete/Vanator.png|Assets/Art/Interfata/Fete/Vanator.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|26|2|5|80|10|4|8|5|Assets/Art/Lovituri/Vanator.asset|Un vânător orc, cu sulița lungă: ajunge la doi deodată.|Assets/Art/Personaje/Vanator/Vanator.prefab
 abilitati=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset
 stiute=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset
-active=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset'''.split('\n')
+active=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset
+luptator=Assets/Date/Luptatori/Stegar.asset|Stegarul|Assets/Art/Interfata/Fete/Stegar.png|Assets/Art/Interfata/Fete/Stegar.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|40|5|5|85|8|6|11|8|Assets/Art/Lovituri/Stegar.asset|Cel care duce steagul Craniilor Sângerii.|Assets/Art/Personaje/Stegar/Stegar.prefab
+abilitati=Assets/Date/Luptatori/Stegar.asset|Assets/Date/Abilitati/Stegar_Lovitura.asset,Assets/Date/Abilitati/Stegar_SteagulSus.asset
+stiute=Assets/Date/Luptatori/Stegar.asset|Assets/Date/Abilitati/Stegar_Lovitura.asset,Assets/Date/Abilitati/Stegar_SteagulSus.asset
+active=Assets/Date/Luptatori/Stegar.asset|Assets/Date/Abilitati/Stegar_Lovitura.asset,Assets/Date/Abilitati/Stegar_SteagulSus.asset'''.split('\n')
 ARTICULAT = [f'articulat={FI}Orc2.asset|Orcul', f'articulat={FI}Orc3.asset|Orcul']
 NOTA_AB = ('# Celelalte două înfățișări ale orcului și orcii noi (propuși de Claude; cifrele, PROVIZORII, din simulator: Surse/Orci/README.md).\n'
            '# Sulița rămâne prima în abilitati=: cu ea răspunde Vânătorul când stă la pândă.')
-DUPA = {'Orc': ['Orc2', 'Orc3'], 'Zdrobitor': ['Scutas', 'Vanator']}      # locul lor în lista F2
+DUPA = {'Orc': ['Orc2', 'Orc3'], 'Zdrobitor': ['Scutas', 'Vanator', 'Stegar']}      # locul lor în lista F2
 
 se_schimba, erau, lipsa, spus = [], [], [], []
 
@@ -107,6 +119,8 @@ def cu_inaltime(rand):
     f = rand.split('|')
     n = f[0].split('/')[-1][:-len('.asset')]
     if n in INALTIMI:
+        if len(f) == 19:      # rândul se oprește la urma armei: fără câmpul 20 s-ar lua înălțimea celui lovit
+            f.append('1')
         assert f[19] == '1', rand
         f[19] = INALTIMI[n]
     return '|'.join(f)
@@ -246,7 +260,7 @@ def main():
         t = pune_randuri(t, LUPTATORI, f'active={FI}Tobosar.asset|', FISE)
         t = pune_randuri(t, LUPTATORI, f'articulat={FI}Orc.asset|', ARTICULAT)
         texte[LUPTATORI] = lista_inamici(t)
-        spus.append('Stegarul lipsește: nu e desenat (5,25 credite, cu acordul autorului)')
+        spus.append('Stegarul e în fișe și în lista F2, dar nu în vreo luptă: la pod vine cu Toboșarul, la pasul T')
 
     copii = []
     for de, la in POZE_ACUM if part == 'acum' else POZE_NOI:

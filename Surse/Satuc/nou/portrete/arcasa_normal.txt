@@ -1,0 +1,3 @@
+# Portretul de bază.
+ca=arcasa_baza.txt
+ca=arcasa_lumina.txt

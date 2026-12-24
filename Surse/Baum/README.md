@@ -374,3 +374,8 @@ Gândurile și povestirea din Baum sunt la „eu”, cumpărăturile și munca s
 - **`dialoguri_misiuni.txt`**: discuțiile celor două. Se citește înaintea lui `dialoguri.txt`, deci discuțiile lui au întâietate.
 - **Condiții și efecte noi în dialoguri**: `zile=<semn>:2` (au trecut două zile), `merinde=2,1` (două mâncări și o băutură din rucsac), `incredere=<nume>:+1`, `obiect=Pansament:+2`.
 - **Chipul orcului** (`orc_*.png`) e din Actul 1. Perdeaua și patul din fund nu se văd în imaginea colibei; apar doar în poveste.
+
+## Chemarea unchiului și a lui Bram (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- După „Vino, unchiule.” și „Veniți cu noi, domnule Bram.” răspund întâi ei (ramurile `roderick_da` și `bram_da`), apoi revine meniul.
+- **`jurnal=<text>`** e un efect nou, în dialoguri și în discuții: scrie un rând în jurnalul drumului. Textul nu poate avea „;”.

@@ -39,6 +39,9 @@ namespace FangsHonor.Interfata
         /// <summary>An empty place chosen for "Schimbă locul".</summary>
         public Action<int> laLoc;
         public Action laAsteapta, laSchimba, laFugi, laGrup;
+
+        /// <summary>What "Fugi" does now and what it costs, in few words (the line under the mouse).</summary>
+        public Func<string> ceFaceFuga;
         public Action<int> laObiect;
 
         /// <summary>Whether the one at turn can use an ability now (from his place, with a target in reach). Set by the fight.</summary>
@@ -128,6 +131,7 @@ namespace FangsHonor.Interfata
         bool m_PesteGrup;
         UnityEngine.UI.Image m_GlowSchimba;
         bool m_CereMutare;
+        Func<string> m_CeFace;   // what the button under the mouse does (null = none of the three)
         readonly List<InLupta> m_Loviti = new List<InLupta>();   // all the chosen ability would strike, aimed at the one under the mouse
         bool m_Clipire;   // the ones a foe aims at flicker (the outline is theirs meanwhile)
         readonly Dictionary<InLupta, SpriteRenderer> m_Inele = new Dictionary<InLupta, SpriteRenderer>();
@@ -385,11 +389,11 @@ namespace FangsHonor.Interfata
             }
             // behind the button, the glow that asks for a move when nothing can be used from his place
             m_GlowSchimba = Ui.Imagine("Stralucire schimba", ab, m_Forme.halo, new Color(1f, 0.8f, 0.35f, 0f));
-            Ui.Pune(m_GlowSchimba.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(200f, 104f), new Vector2(229f, 55f));
+            Ui.Pune(m_GlowSchimba.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(240f, 104f), new Vector2(243f, 54f));
             m_GlowSchimba.raycastTarget = false;
-            ButonActiune(ab, 0, "Așteaptă", tema.actiuneAsteapta, tema.butonAsteapta, () => laAsteapta?.Invoke());   // in place of Defend (decided by the author)
-            ButonActiune(ab, 1, "Schimbă locul", tema.actiuneSchimba, tema.butonSchimba, () => laSchimba?.Invoke());
-            ButonActiune(ab, 2, "Fugi", tema.actiuneFugi, tema.butonFugi, () => laFugi?.Invoke());
+            ButonActiune(ab, 18f, 130f, "Așteaptă", tema.actiuneAsteapta, () => "Așteaptă: sari peste tura asta.", () => laAsteapta?.Invoke());   // in place of Defend (decided by the author)
+            ButonActiune(ab, 154f, 178f, "Schimbă locul", tema.actiuneSchimba, () => "Schimbă locul: treci alături. Îți ia tura.", () => laSchimba?.Invoke());
+            ButonActiune(ab, 338f, 102f, "Fugi", tema.actiuneFugi, () => ceFaceFuga?.Invoke() ?? "Fugi din luptă.", () => laFugi?.Invoke());
             ConstruiesteIndemnul(ab);
             m_Info = Ui.Text("Info", m_Panou, "", 24f, Crem, TextAlignmentOptions.Center, tema.font);
             Ui.Pune(m_Info.rectTransform, Vector2.zero, Vector2.zero, new Vector2(440f, 220f), new Vector2(802f, 30f));
@@ -461,7 +465,7 @@ namespace FangsHonor.Interfata
         }
 
         /// <summary>The line between the abilities and the buttons, on a strip of Act 1's parchment: what the one at turn has
-        /// to do when none of his abilities can be used, or how to choose the place to move to.</summary>
+        /// to do when none of his abilities can be used, how to choose the place to move to, or what the button under the mouse does.</summary>
         void ConstruiesteIndemnul(RectTransform parinte)
         {
             m_Indemn = Hartie("Indemn", parinte, new Rect(0.12f, 0.45f, 0.76f, 0.07f));
@@ -643,42 +647,18 @@ namespace FangsHonor.Interfata
             return (plin, t);
         }
 
-        /// <summary>One of the three buttons under the abilities: the author's whole button (blue plaque, gold frame with
-        /// diamonds at its ends, the gold icon on it) with its name on the blue beside the icon; without it, the plaque with
-        /// a separate icon.</summary>
-        void ButonActiune(RectTransform parinte, int i, string text, Sprite ico, Sprite intreg, Action apasat)
+        /// <summary>One of the three buttons under the abilities: the leather strap of what does something (Benzi.Fel.Fapta),
+        /// its icon and its name on one row; together they span the abilities' boxes above (18 to 440). Under the mouse, the
+        /// line above them says what it does and what it costs (<paramref name="ce"/>).</summary>
+        void ButonActiune(RectTransform parinte, float x, float latime, string text, Sprite ico, Func<string> ce, Action apasat)
         {
-            UnityEngine.UI.Image b;
-            TextMeshProUGUI t;
-            if (intreg != null)
-            {
-                b = Ui.Imagine(text, parinte, intreg);
-                b.preserveAspect = true;
-                // in line with the abilities' boxes above (18 to 440), clear of the section's frame all round (asked by the author)
-                float w = 135f, h = w * intreg.rect.height / intreg.rect.width;
-                Ui.Pune(b.rectTransform, Vector2.zero, Vector2.zero, new Vector2(w, h), new Vector2(18f + i * 143.5f, 32f));
-                t = Ui.Text("Text", b.rectTransform, text, 14f, Crem, TextAlignmentOptions.Midline, tema.FontTitlu);
-                t.rectTransform.anchorMin = new Vector2(0.31f, 0.12f);   // the blue right of the icon, inside the diamonds
-                t.rectTransform.anchorMax = new Vector2(0.9f, 0.88f);
-                t.rectTransform.offsetMin = t.rectTransform.offsetMax = Vector2.zero;
-            }
-            else
-            {
-                b = Ui.Imagine(text, parinte, tema.butonActiune);
-                b.type = UnityEngine.UI.Image.Type.Sliced;
-                b.pixelsPerUnitMultiplier = 2.2f;
-                Ui.Pune(b.rectTransform, Vector2.zero, Vector2.zero, new Vector2(138f, 56f), new Vector2(14f + i * 146f, 24f));
-                var im = Ui.Imagine("Iconita", b.rectTransform, ico);
-                Ui.Pune(im.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(28f, 28f), new Vector2(14f, 0f));
-                im.preserveAspect = true;
-                im.raycastTarget = false;
-                t = Ui.Text("Text", b.rectTransform, text, 15f, Crem, TextAlignmentOptions.Midline, tema.FontTitlu);
-                Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(92f, 48f), new Vector2(42f, 0f));
-            }
-            var m = LaMouse.Pe(b.gameObject);
-            m.intra = () => b.color = new Color(1f, 0.92f, 0.72f);
-            m.iese = () => b.color = Color.white;
-            m.clic = () => { if (m_AlJucatorului && !m_Intunecat) apasat(); };
+            var b = Benzi.Buton(Benzi.Fel.Fapta, parinte, tema, text, () => { if (m_AlJucatorului && !m_Intunecat) apasat(); },
+                                ico, litera: 14.5f, literaMin: 12f, multiplicator: Benzi.MultiplicatorMic * 1.2f, margine: 20f, nume: text);
+            Ui.Pune(b.rt, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(latime, 44f), new Vector2(x + latime * 0.5f, 54f));
+            if (b.iconita != null) Ui.Pune(b.iconita.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(21f, 21f), new Vector2(20f, 0f));
+            b.text.rectTransform.offsetMin = new Vector2(ico != null ? 42f : 20f, b.text.rectTransform.offsetMin.y);
+            b.mouse.intra += () => { m_CeFace = ce; Actualizeaza(); };
+            b.mouse.iese += () => { if (m_CeFace == ce) { m_CeFace = null; Actualizeaza(); } };
         }
 
         void ConstruiesteFerestrele()
@@ -1027,6 +1007,7 @@ namespace FangsHonor.Interfata
             m_Abilitati.blocksRaycasts = abil;
             m_Info.text = areCr && !m_AlJucatorului && !m_Intunecat && m_Atacul == null ? m_Face : "";
             var (indemn, muta) = abil ? Indemnul(cr) : (null, false);
+            if (abil && m_CeFace != null) indemn = m_CeFace();   // the button under the mouse has the line; what stood there comes back after
             m_Indemn.gameObject.SetActive(indemn != null);
             if (indemn != null) m_IndemnText.text = indemn;
             m_CereMutare = muta;

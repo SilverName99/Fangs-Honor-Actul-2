@@ -4,11 +4,21 @@
 # E luminată de vatră și de lumânări: noaptea rămâne cum e pictată, ca sala tavernei.
 fundal=Surse/Satuc/nou/zone/han_sala.png
 
-# Berta la tejghea (planul: 11–23). Pozele oamenilor vin la etapa lor; locurile și mărimile sunt măsurate pe imagine.
-personaj=hangita_tejghea|Surse/Satuc/nou/oameni/hangita_model.png|0.865|0.752|0.3|11|23
+# Berta, la tejghea (etapa 4; planul: 11–23)
+personaj=hangita_tejghea|Surse/Satuc/nou/oameni/hangita_tejghea.png|0.862|0.776|0.335|11|23
+umbra_om=hangita_tejghea|0|0|0|0
 vorbeste=hangita_tejghea|Berta|hangita
-#personaj=arcasa_banca|Surse/Satuc/oameni/arcasa_banca.png|0.646|0.685|0.165|19|22
-#personaj=grajdar_masa|Surse/Satuc/oameni/grajdar_masa.png|0.382|1.0|0.41|19|21
+# Odo, la masa mesagerilor, între 19 și 21. Două rânduri: cât își așteaptă calul (pachetul c5), e la grajduri, nu aici
+personaj=grajdar_masa|Surse/Satuc/nou/oameni/grajdar_masa.png|0.378|0.815|0.281|19|21|?fara=dar_promis
+umbra_om=grajdar_masa|0.3854|0.8083|0.0757|0.42
+vorbeste=grajdar_masa|Bătrânul Odo|grajdar
+personaj=grajdar_masa_dupa|Surse/Satuc/nou/oameni/grajdar_masa.png|0.378|0.815|0.281|19|21|?semn=dar_promis,cal
+umbra_om=grajdar_masa_dupa|0.3854|0.8083|0.0757|0.42
+vorbeste=grajdar_masa_dupa|Bătrânul Odo|grajdar
+# Tessa își drege săgețile, jos, lângă vatră, între 19 și 22
+personaj=arcasa_vatra|Surse/Satuc/nou/oameni/arcasa_vatra.png|0.625|0.80|0.18|19|22
+umbra_om=arcasa_vatra|0.6245|0.7946|0.1974|0.42
+vorbeste=arcasa_vatra|Tessa|arcasa
 
 # ---- Viața ----
 # felinarele și lumânările pâlpâie zi și noapte, focul din vatră

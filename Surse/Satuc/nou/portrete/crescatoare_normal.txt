@@ -1,0 +1,3 @@
+# Portretul de bază.
+ca=crescatoare_baza.txt
+ca=crescatoare_lumina.txt

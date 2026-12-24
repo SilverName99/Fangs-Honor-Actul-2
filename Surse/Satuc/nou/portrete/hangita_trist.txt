@@ -1,0 +1,14 @@
+# Berta, tristă (cana lui Wendel, laptele vărsat dimineața): din portretul ei de bază, hangita_normal.png.
+# python Tools/img/om_la_loc.py hangita_normal.png hangita_trist.png --reteta hangita_trist.txt
+trage=378,294 412,294 414,332 380,332|2,-15|14
+trage=448,292 492,288 494,334 450,336|-2,-17|14
+trage=320,300 352,298 352,336 320,336|0,8|12
+trage=572,292 618,304 618,338 574,330|0,10|14
+trage=342,340 426,340 426,362 342,362|0,7|8
+trage=500,324 582,328 582,350 500,346|0,7|8
+trage=390,528 430,528 430,574 390,574|3,12|13
+trage=518,514 568,514 568,564 518,564|-6,20|14
+trage=430,564 492,564 492,594 430,594|0,-5|10
+linie=418,270 460,258 506,268|3.5|0.82
+linie=399,566 392,584 394,606|3.5|0.86
+linie=556,562 566,582 562,606|3.5|0.86

@@ -1,0 +1,9 @@
+# Bătrânul Odo, încadrarea portretului, din desenul lui (Surse/Satuc/oameni/grajdar.png), întors ca în oglindă, ca să
+# privească spre Vale (stânga), ca oamenii Baumului. O cheamă toate emoțiile lui.
+# cureaua din spatele cotului, care mărită ar părea o scândură neagră
+sterge=206.5,469.5 213.2,466 214.8,480 214.8,541 213,540 211.3,534 208.6,528.5 205.6,523.5 202.6,518.5 199.6,512.5 199.2,507.5 201,503 202.6,498 203,490 205.5,484 207.2,478|0.5
+taie=88,0,602,552
+oglinda=1
+# țesătura fină a desenului mic pleacă, altfel se vede pe piele la mărire
+curata=2.6
+inaltime=900
