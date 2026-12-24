@@ -105,31 +105,14 @@ namespace FangsHonor.Sat
             Ui.Pune(m_Panou, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(k_Latime, y), new Vector2(0f, 40f));
         }
 
-        // a button on the blue band, the whole panel's width
-        GameObject Buton(string text, float y, bool poate, System.Action clic)
+        // a button the whole panel's width: an option on the parchment scroll (a choice among several), what follows
+        // it ("Mai departe", "La luptă") on the leather strap (Benzi). A long option shrinks to fit its band (the text
+        // was checked on every band); one that cannot be chosen is dimmed and takes no click
+        GameObject Buton(string text, float y, bool poate, System.Action clic, Benzi.Fel fel = Benzi.Fel.Alegere)
         {
-            var im = Ui.Imagine("Optiune", m_Panou, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
-            im.type = Image.Type.Sliced;
-            im.pixelsPerUnitMultiplier = m_Tema.banda != null ? 2.2f : 1.4f;
-            Ui.Pune(im.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_Latime - 60f, 52f), new Vector2(0f, -y));
-            var t = Ui.Umbra(Ui.Text("Text", im.rectTransform, text, 21f, poate ? Auriu : Stins, TextAlignmentOptions.Center, m_Tema.FontTitlu));
-            t.richText = true;
-            t.textWrappingMode = TextWrappingModes.NoWrap;
-            // a long option shrinks to fit its band (the text was checked on every band)
-            t.enableAutoSizing = true;
-            t.fontSizeMin = 15f;
-            t.fontSizeMax = 21f;
-            Ui.Umple(t.rectTransform, 50f, 2f);
-            if (!poate)
-            {
-                im.color = new Color(0.6f, 0.6f, 0.6f, 0.8f);
-                return im.gameObject;
-            }
-            var lm = LaMouse.Buton(im.gameObject, 1.03f);
-            lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
-            lm.iese += () => im.color = Color.white;
-            lm.clic += () => clic?.Invoke();
-            return im.gameObject;
+            var b = Benzi.Buton(fel, m_Panou, m_Tema, text, clic, poate: poate, literaMin: 15f, margine: 50f, crestere: 1.03f, nume: "Optiune");
+            Ui.Pune(b.rt, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_Latime - 60f, 52f), new Vector2(0f, -y));
+            return b.gameObject;
         }
 
         void Alege(Calatoria.Optiune o)
@@ -161,7 +144,7 @@ namespace FangsHonor.Sat
             float h = m_Text.GetPreferredValues(text, k_Latime - 80f, 400f).y + 6f;
             m_Text.rectTransform.sizeDelta = new Vector2(k_Latime - 80f, h);
             y += h + 18f;
-            Buton(lupta != null ? "La luptă" : "Mai departe", y, true, () => Gata = true);
+            Buton(lupta != null ? "La luptă" : "Mai departe", y, true, () => Gata = true, Benzi.Fel.Fapta);
             y += 58f + 20f;
             m_Panou.sizeDelta = new Vector2(k_Latime, y);
         }

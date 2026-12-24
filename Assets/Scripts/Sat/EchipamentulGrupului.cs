@@ -80,16 +80,10 @@ namespace FangsHonor.Sat
             Ui.Umple(t.rectTransform, 70f, 6f);
             m_Continut = Ui.Nou("Continut", m_Panou);
             Ui.Umple(m_Continut);
-            var inchide = Ui.Imagine("Inchide", m_Panou, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
-            inchide.type = Image.Type.Sliced;
-            inchide.pixelsPerUnitMultiplier = 2.2f;
-            Ui.Pune(inchide.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(200f, 52f), new Vector2(-30f, 24f));
-            m_ButonText = Ui.Umbra(Ui.Text("Text", inchide.rectTransform, "Închide", 20f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
-            Ui.Umple(m_ButonText.rectTransform, 40f, 2f);
-            var lm = LaMouse.Buton(inchide.gameObject, 1.04f);
-            lm.clic = Iesi;
-            lm.intra = () => inchide.color = new Color(1.2f, 1.15f, 1.05f);
-            lm.iese = () => inchide.color = Color.white;
+            // "Închide" (or "Înapoi", to the window it was opened from), on Act 1's wooden plaque (Benzi)
+            var inchide = Benzi.Buton(Benzi.Fel.Inchide, m_Panou, m_Tema, "Închide", Iesi, litera: 20f, margine: 40f, nume: "Inchide");
+            Ui.Pune(inchide.rt, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(200f, 52f), new Vector2(-30f, 24f));
+            m_ButonText = inchide.text;
         }
 
         /// <summary>Opens the window on one of the group (or the last one), with where "Înapoi" goes (null:

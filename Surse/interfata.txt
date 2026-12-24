@@ -38,6 +38,13 @@ border=Assets/Art/Interfata/Panou/Nume.png|70,30,70,30
 border=Assets/Art/Interfata/Panou/Eticheta.png|60,40,60,40
 border=Assets/Art/Interfata/Panou/BaraRama.png|40,20,40,20
 border=Assets/Art/Interfata/Panou/Banda.png|140,0,140,0
+# benzile butoanelor, pe roluri (24 decembrie 2026, cerute de autor; Tools/img/benzi.py): pergamentul alegerilor, pielea
+# butoanelor care fac ceva și strălucirea de sub mouse a fiecărei benzi (cu 24 px mai mare de jur împrejur decât banda ei)
+border=Assets/Art/Interfata/Panou/BandaAlegere.png|140,0,140,0
+border=Assets/Art/Interfata/Panou/BandaFapta.png|140,0,140,0
+border=Assets/Art/Interfata/Panou/BandaSub.png|164,0,164,0
+border=Assets/Art/Interfata/Panou/BandaAlegereSub.png|164,0,164,0
+border=Assets/Art/Interfata/Panou/BandaFaptaSub.png|164,0,164,0
 border=Assets/Art/Interfata/Panou/SemnCarte.png|130,0,130,0
 border=Assets/Art/Interfata/Panou/SemnButon.png|130,30,130,30
 border=Assets/Art/Interfata/Panou/Celula.png|40,40,40,40
@@ -117,6 +124,15 @@ cristal=Assets/Art/Interfata/Iconite/Cristal.png
 # plăcile Actului 2, afară din luptă (generate, Tools/img/iconite_actul2.py): ora și data, numele locului și „Înapoi”
 placaOra=Assets/Art/Interfata/Panou/PlacaOra.png
 banda=Assets/Art/Interfata/Panou/Banda.png
+# benzile pe roluri (24 decembrie 2026, cerute de autor, alese de Claude; Assets/Scripts/Interfata/Benzi.cs,
+# Surse/Revizie25dec/butoane/README.md): banda albastră rămâne pentru nume, etichete și titluri; sulul de pergament e
+# pentru o alegere din mai multe (opțiunile unui eveniment), cureaua de piele cu capete de bronz pentru butoanele care
+# fac ceva; „Sub” e strălucirea de sub mouse a fiecăreia. „Închide” stă pe plăcuța de lemn a Actului 1 (Resources/Actul1).
+bandaAlegere=Assets/Art/Interfata/Panou/BandaAlegere.png
+bandaFapta=Assets/Art/Interfata/Panou/BandaFapta.png
+bandaSub=Assets/Art/Interfata/Panou/BandaSub.png
+bandaAlegereSub=Assets/Art/Interfata/Panou/BandaAlegereSub.png
+bandaFaptaSub=Assets/Art/Interfata/Panou/BandaFaptaSub.png
 # cerute de autor după prima trecere (Tools/img/interfata_v2.py): semnul de carte, chenarul pătrățelelor, fundalul
 # portretelor și rama vieții, cu gaura și canalul ei măsurate (din jumătatea imaginii)
 semnCarte=Assets/Art/Interfata/Panou/SemnCarte.png

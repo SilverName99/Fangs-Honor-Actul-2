@@ -76,16 +76,9 @@ namespace FangsHonor.Sat
             m_Continut = Ui.Nou("Continut", m_Panou);
             Ui.Umple(m_Continut);
 
-            var inchide = Ui.Imagine("Inchide", m_Panou, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
-            inchide.type = Image.Type.Sliced;
-            inchide.pixelsPerUnitMultiplier = 2.2f;
-            Ui.Pune(inchide.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(200f, 54f), new Vector2(-30f, 26f));
-            var it = Ui.Umbra(Ui.Text("Text", inchide.rectTransform, "Închide", 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
-            Ui.Umple(it.rectTransform, 40f, 2f);
-            var lm = LaMouse.Buton(inchide.gameObject, 1.04f);
-            lm.clic = () => Arata(false);
-            lm.intra = () => inchide.color = new Color(1.2f, 1.15f, 1.05f);
-            lm.iese = () => inchide.color = Color.white;
+            // "Închide", on Act 1's wooden plaque, as "Înapoi" (Benzi)
+            var inchide = Benzi.Buton(Benzi.Fel.Inchide, m_Panou, m_Tema, "Închide", () => Arata(false), margine: 40f, nume: "Inchide");
+            Ui.Pune(inchide.rt, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(200f, 54f), new Vector2(-30f, 26f));
         }
 
         public void Arata(bool da)
@@ -238,21 +231,13 @@ namespace FangsHonor.Sat
                     lma.clic = () => m_Ui.DeschideCartea(1, mb);
                 }
 
-                // his gear, in its own window ("Înapoi" comes back here)
-                var eb = Ui.Imagine("Echipamentul", m_Continut, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
-                eb.type = Image.Type.Sliced;
-                eb.pixelsPerUnitMultiplier = 3.6f;   // small pointed ends: the letters stay clear of them
-                Ui.Pune(eb.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(206f, 46f), new Vector2(632f, y - 92f));
-                var et = Ui.Umbra(Ui.Text("Text", eb.rectTransform, "Echipamentul", 15.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
-                Ui.Umple(et.rectTransform, 44f, 2f);
-                et.textWrappingMode = TextWrappingModes.NoWrap;
-                et.enableAutoSizing = true;
-                et.fontSizeMin = 12f;
-                et.fontSizeMax = 15.5f;
-                var lme = LaMouse.Buton(eb.gameObject, 1.05f);
-                lme.intra = () => { eb.color = new Color(1.2f, 1.15f, 1.05f); m_Ui.Fisa($"Echipamentul lui {f.nume.Replace("Fratele ", "")}", $"Ce poartă: capul, haina, arma, pantalonii, mâna a doua.{(Echipamentul.AreSetul(m) ? $"\n<color=#{Hex(Verde)}>{Echipamentul.SetVanator}, întreg.</color>" : "")}"); };
-                lme.iese = () => { eb.color = Color.white; m_Ui.Fisa(null, null); };
-                lme.clic = () => m_Ui.DeschideEchipamentul(mb);
+                // his gear, in its own window ("Înapoi" comes back here): a small leather button, with short caps so the
+                // letters stay clear of them (Benzi)
+                var eb = Benzi.Buton(Benzi.Fel.Fapta, m_Continut, m_Tema, "Echipamentul", () => m_Ui.DeschideEchipamentul(mb), litera: 15.5f, literaMin: 12f,
+                                     multiplicator: Benzi.MultiplicatorMic, crestere: 1.05f, nume: "Echipamentul");
+                Ui.Pune(eb.rt, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(206f, 46f), new Vector2(632f, y - 92f));
+                eb.mouse.intra += () => m_Ui.Fisa($"Echipamentul lui {f.nume.Replace("Fratele ", "")}", $"Ce poartă: capul, haina, arma, pantalonii, mâna a doua.{(Echipamentul.AreSetul(m) ? $"\n<color=#{Hex(Verde)}>{Echipamentul.SetVanator}, întreg.</color>" : "")}");
+                eb.mouse.iese += () => m_Ui.Fisa(null, null);
             }
             // the line between the two halves
             var linie = Ui.Imagine("Linie", m_Continut, null, new Color(1f, 0.84f, 0.5f, 0.35f));
@@ -389,20 +374,12 @@ namespace FangsHonor.Sat
             };
         }
 
-        // a small button on the blue band, greyed when it can't be used
+        // a small button that does something ("Fă rația", "Toate"): on the leather strap, with short caps; dimmed when
+        // it can't be used (Benzi)
         void ButonMic(string text, Vector2 pos, float latime, bool activ, System.Action clic)
         {
-            var b = Ui.Imagine("Buton " + text, m_Continut, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa, activ ? Color.white : new Color(0.55f, 0.52f, 0.5f));
-            b.type = Image.Type.Sliced;
-            b.pixelsPerUnitMultiplier = 2.2f;
-            Ui.Pune(b.rectTransform, Vector2.up, Vector2.up, new Vector2(latime, 46f), pos);
-            var t = Ui.Umbra(Ui.Text("Text", b.rectTransform, text, 19f, activ ? Auriu : Stins, TextAlignmentOptions.Center, m_Tema.FontTitlu));
-            Ui.Umple(t.rectTransform, 12f, 2f);
-            if (!activ) return;
-            var lm = LaMouse.Buton(b.gameObject, 1.04f);
-            lm.clic = clic;
-            lm.intra = () => b.color = new Color(1.2f, 1.15f, 1.05f);
-            lm.iese = () => b.color = Color.white;
+            var b = Benzi.Buton(Benzi.Fel.Fapta, m_Continut, m_Tema, text, clic, poate: activ, litera: 19f, multiplicator: Benzi.MultiplicatorMic, margine: 12f);
+            Ui.Pune(b.rt, Vector2.up, Vector2.up, new Vector2(latime, 46f), pos);
         }
     }
 }

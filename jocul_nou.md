@@ -262,6 +262,13 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - Conturul patului și al cufărului le trage autorul (`_teste/editor/camera_vale.html`).
     - **Echipamentul nepurtat nu ocupă loc în rucsac** (decis de autor, 20 decembrie 2026): doar trusa de început avea 13 lucruri pe 12 locuri. În ecranul cufărului piesele au totuși căsuța lor; în fereastra inventarului, un rând spune că se pun din „Echipamentul” fiecăruia.
     - **Provizoriu** (propus de Claude): câte 10 lucruri de un fel pe un loc din rucsac, cufărul cu 40 de locuri, somnul care vindecă puțin pe oră și tot până dimineața.
+  - **Butoanele pe roluri** (făcut, 24 decembrie 2026; cerut de autor, alese de Claude; `Surse/Interfata/README.md`). Autorul: banda albastră îi place, dar era pe prea multe butoane. Acum sunt patru feluri de benzi, toate din materialele interfeței Actului 1:
+    - banda albastră rămâne pentru nume, etichete și titluri, care nu sunt butoane;
+    - opțiunile unui eveniment sunt pe un sul de pergament;
+    - butoanele care fac ceva („Pornește”, „Pe ocoliș”, „Dormiți”, „La luptă”, „Mai departe”, „Fă rația”, „Toate”, „Echipamentul”) sunt pe o curea de piele vișinie cu capete de bronz;
+    - „Închide” e pe plăcuța de lemn a Actului 1, cea de la „Înapoi”.
+    - Sub mouse, pergamentul și pielea au o strălucire caldă pe margine. Un buton nou se face cu `Benzi.Buton` (`Assets/Scripts/Interfata/Benzi.cs`).
+    - Autorul încă nu le-a văzut în joc. Credite: 4,5, din cele 200 ale turei de noapte.
   - Credite: 46,5 din cele 100 (autorul a mărit limita de la 50 la 100, cât lucrez singur).
 
 ## Harta: Aldenor > sector > locuri de interes

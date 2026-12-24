@@ -23,7 +23,9 @@ namespace FangsHonor.Interfata
         static TMP_FontAsset Sistem(string familie, string stil, TMP_FontAsset altfel)
         {
             string cheie = familie + "/" + stil;
-            if (!s_Sistem.TryGetValue(cheie, out var f))
+            // made while playing, so gone when Play stops, while the dictionary outlives it: one that is gone is made
+            // again (the second Play lost Georgia everywhere); one the system hasn't (a real null) is not asked for twice
+            if (!s_Sistem.TryGetValue(cheie, out var f) || (f is not null && f == null))
             {
                 try { f = TMP_FontAsset.CreateFontAsset(familie, stil, 90); }
                 catch { f = null; }

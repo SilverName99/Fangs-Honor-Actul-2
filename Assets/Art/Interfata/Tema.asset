@@ -70,6 +70,11 @@ MonoBehaviour:
   cristal: {fileID: 21300000, guid: c655e1cfe8634ff47899dd4770a631c1, type: 3}
   placaOra: {fileID: 21300000, guid: 3313f288801bb044189746a2acf0865e, type: 3}
   banda: {fileID: 21300000, guid: d1400fc2ddbe2a84cadfbfd68a46049a, type: 3}
+  bandaAlegere: {fileID: 21300000, guid: e2ad32b77b08e5e448495fbb6268261a, type: 3}
+  bandaFapta: {fileID: 21300000, guid: 54a4770df542cdd4fbb9b35bedbe067c, type: 3}
+  bandaSub: {fileID: 21300000, guid: e0fb8c053e475a94cb2c4c264abb7c97, type: 3}
+  bandaAlegereSub: {fileID: 21300000, guid: cae8fad01e4c93a47982f0edb22d6734, type: 3}
+  bandaFaptaSub: {fileID: 21300000, guid: 7b95df54c2a03e0478d330d289be8ee0, type: 3}
   semnCarte: {fileID: 21300000, guid: 7e8a09ccee2203b4584b38d429d17cc5, type: 3}
   semnButon: {fileID: 21300000, guid: f124a6563474d014ca8300fe3ee28d35, type: 3}
   celula: {fileID: 21300000, guid: bcc81afc1b70d124884f286b85889607, type: 3}

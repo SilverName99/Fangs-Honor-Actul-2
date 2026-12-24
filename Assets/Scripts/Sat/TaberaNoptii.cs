@@ -227,7 +227,7 @@ namespace FangsHonor.Sat
             m_Maine.richText = true;
             m_Maine.gameObject.SetActive(false);
             m_Dormiti = Buton("Dormiți", m_Tema.iconCort, () => { if (!m_Dormit) Dormiti(); else if (m_Lupi != null) LuptaCuLupii(); else Gata = true; }, out m_DormitiText);
-            Ui.Pune(m_Dormiti, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(310f, 54f), new Vector2(-46f, 26f));   // its pointed end inside the frame
+            Ui.Pune(m_Dormiti, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(310f, 54f), new Vector2(-46f, 26f));   // its end inside the frame
             Actualizeaza();
             StartCoroutine(Intra());
         }
@@ -581,28 +581,12 @@ namespace FangsHonor.Sat
             if (Grupul.Lemne < 2 && liberi.Count > 0) Pune(liberi.OrderByDescending(TreburiTabara.PricepereLemne).First(), Treaba.Lemne);
         }
 
+        // the camp's button does something ("Dormiți", then "La drum, în zori"): on the leather strap (Benzi)
         RectTransform Buton(string text, Sprite icon, System.Action clic, out TextMeshProUGUI t)
         {
-            var im = Ui.Imagine("Buton", m_Panou, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
-            im.type = Image.Type.Sliced;
-            im.pixelsPerUnitMultiplier = m_Tema.banda != null ? 2.2f : 1.4f;
-            if (icon != null)
-            {
-                var ic = Ui.Imagine("Iconita", im.rectTransform, icon);
-                ic.preserveAspect = true;
-                ic.raycastTarget = false;
-                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(26f, 24f), new Vector2(50f, 0f));
-            }
-            t = Ui.Umbra(Ui.Text("Text", im.rectTransform, text, 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
-            t.textWrappingMode = TextWrappingModes.NoWrap;
-            Ui.Umple(t.rectTransform, 2f, 2f);
-            t.rectTransform.offsetMin = new Vector2(icon != null ? 80f : 44f, t.rectTransform.offsetMin.y);
-            t.rectTransform.offsetMax = new Vector2(-44f, t.rectTransform.offsetMax.y);
-            var lm = LaMouse.Buton(im.gameObject, 1.04f);
-            lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
-            lm.iese += () => im.color = Color.white;
-            lm.clic += () => clic?.Invoke();
-            return im.rectTransform;
+            var b = Benzi.Buton(Benzi.Fel.Fapta, m_Panou, m_Tema, text, clic, icon: icon, nume: "Buton");
+            t = b.text;
+            return b.rt;
         }
 
         // the wood there will be tonight: what is carried, and what those gathering are likely to bring

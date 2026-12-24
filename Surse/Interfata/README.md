@@ -400,3 +400,23 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie). Forma și cifre
   - La 5–6 fețe, pasul dintre ele scade de la 124 la 110 px.
   - Fișa și clicul unei fețe țin omul, nu locul lui în listă.
 - **Veștile**: panoul mic al Actului 1, cu „Mai departe”, pentru ce contează (sfârșitul unei lupte, sosirea după un drum lung, cine pleacă). Mesajele de un rând rămân în fișa de la mouse și stau după lungime. Fâșia de pergament de jos, din anexa satului, nu e făcută.
+
+## Butoanele pe roluri: patru feluri de benzi (24 decembrie 2026, cerut de autor; alese de Claude)
+
+Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe butoane. Acum fiecare fel de bandă are rostul lui, toate din materialele interfeței Actului 1. Piesele, probele și rețeta sunt în `Surse/Revizie25dec/butoane/README.md`. Codul e în `Assets/Scripts/Interfata/Benzi.cs`: un buton nou se face cu `Benzi.Buton`.
+
+| Pentru ce | Piesa | Unde e acum |
+|---|---|---|
+| nume, etichete, titluri (nu butoane) | banda albastră (`banda`), neschimbată | numele locului și al hărții, numele locurilor de pe harta sectorului, zilele convoiului, rațiile și monedele, „Inventarul”, „Echipamentul” |
+| o alegere din mai multe | sulul de pergament (`bandaAlegere`), cu cuvintele în Georgia groasă, în cerneala Actului 1 | opțiunile unui eveniment |
+| un buton care face ceva | cureaua de piele vișinie cu capete de bronz (`bandaFapta`), cu cuvintele în Georgia groasă, crem, cu umbră | pe harta sectorului: „Pornește”, „Mergeți la pod”, „Pe ocoliș” și butoanele celor două drumuri; în tabără: „Dormiți”, apoi „La drum, în zori”; după un eveniment: „La luptă”, „Mai departe”; în inventar: „Fă rația”, „Toate”, „Echipamentul” |
+| „Închide” | plăcuța de lemn a Actului 1 (`ui_hud_placuta`), cea de la „Înapoi” | cardul unui loc, inventarul, fereastra echipamentului |
+
+- **Sub mouse**, butoanele de pergament și de piele au o strălucire caldă pe margine (`bandaAlegereSub`, `bandaFaptaSub`; banda albastră are și ea una, `bandaSub`, nefolosită încă). Până acum codul punea o culoare peste 1, pe care o imagine de interfață n-o poate arăta, deci nu se vedea nimic. Plăcuța de lemn doar crește puțin, ca până acum: nu are o imagine pentru mouse.
+- **O opțiune care nu se poate alege**: hârtia se face cenușie, iar cuvintele și motivul din paranteză rămân în cerneală întreagă, ca să se citească. Un buton de piele stins e mai închis, cu cuvintele mai șterse.
+- **Butoanele mici ale inventarului** (46 înălțime) au capetele de bronz mai scurte (multiplicatorul 3,2), ca literele să rămână cât erau.
+- **În `Surse/interfata.txt`**: marginile (`border=`) și cheile temei pentru cele cinci piese noi. `Tools/unity/InterfataBuilder.cs` le pune în `Tema.asset`.
+- Dacă o piesă lipsește din temă, butonul cade pe banda albastră, cu scrisul auriu de până acum.
+- Autorul încă nu le-a văzut în joc. Credite: 4,5 (`_teste/revizie/implementare/credite_butoane.md`).
+
+**Benzile sunt puse în temă, iar Georgia nu se mai pierde** (24 decembrie 2026, la proba pasului 02): `InterfataBuilder` a rulat cu `Surse/interfata.txt`. Fonturile luate din sistem (`FonturiActul1.Sistem`) se fac în Play și mor la oprirea lui; acum, la Play-ul următor, se fac din nou. Până acum, al doilea Play fără recompilare arăta peste tot fontul de rezervă.

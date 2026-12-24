@@ -787,7 +787,7 @@ namespace FangsHonor.Sat
                 m_CardRanduri.Add((ic, tx));
             }
             m_BtnPorneste = Buton(m_Card, "Pornește", m_Tema.iconPeJos, out m_BtnPornesteText, () => Porneste());
-            m_BtnInchide = Buton(m_Card, "Închide", null, out _, () => InchideCardul());
+            m_BtnInchide = Buton(m_Card, "Închide", null, out _, () => InchideCardul(), Benzi.Fel.Inchide);
             // on the card of the garrison's bridge: the place beyond it, with its two ways (decided by the author)
             m_BtnOcolis = Buton(m_Card, "Pe ocoliș", m_Tema.iconPeJos, out _, () =>
             {
@@ -827,7 +827,7 @@ namespace FangsHonor.Sat
                 r.butonText.enableAutoSizing = true;
                 r.butonText.fontSizeMax = 18f;
                 r.butonText.fontSizeMin = 14f;
-                // its words clear of the band's pointed ends, which reach further in on a button this low
+                // its words clear of the band's ends (the bronze caps of the leather), with room to spare on a button this low
                 r.butonText.rectTransform.offsetMin = new Vector2(56f, r.butonText.rectTransform.offsetMin.y);
                 r.butonText.rectTransform.offsetMax = new Vector2(-56f, r.butonText.rectTransform.offsetMax.y);
                 // the row under the mouse lights its way on the map
@@ -843,30 +843,13 @@ namespace FangsHonor.Sat
             m_Card.gameObject.SetActive(false);
         }
 
-        // a button on the blue band, as "Înapoi"
-        RectTransform Buton(Transform parinte, string text, Sprite icon, out TextMeshProUGUI t, Action clic)
+        // a button of the card: one that sets the group going on the leather strap, "Închide" on Act 1's wooden
+        // plaque, as "Înapoi" (Benzi)
+        RectTransform Buton(Transform parinte, string text, Sprite icon, out TextMeshProUGUI t, Action clic, Benzi.Fel fel = Benzi.Fel.Fapta)
         {
-            var im = Ui.Imagine("Buton " + text, parinte, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
-            im.type = Image.Type.Sliced;
-            im.pixelsPerUnitMultiplier = m_Tema.banda != null ? 2.2f : 1.4f;
-            var rt = im.rectTransform;
-            if (icon != null)
-            {
-                var ic = Ui.Imagine("Iconita", rt, icon);
-                ic.preserveAspect = true;
-                ic.raycastTarget = false;
-                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(26f, 24f), new Vector2(50f, 0f));
-            }
-            t = Ui.Umbra(Ui.Text("Text", rt, text, 21f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
-            t.textWrappingMode = TextWrappingModes.NoWrap;
-            Ui.Umple(t.rectTransform, 2f, 2f);
-            t.rectTransform.offsetMin = new Vector2(icon != null ? 80f : 44f, t.rectTransform.offsetMin.y);
-            t.rectTransform.offsetMax = new Vector2(-44f, t.rectTransform.offsetMax.y);
-            var lm = LaMouse.Buton(rt.gameObject, 1.04f);
-            lm.intra += () => im.color = new Color(1.2f, 1.15f, 1.05f);
-            lm.iese += () => im.color = Color.white;
-            lm.clic += () => clic?.Invoke();
-            return rt;
+            var b = Benzi.Buton(fel, parinte, m_Tema, text, clic, icon: icon);
+            t = b.text;
+            return b.rt;
         }
 
         void Rand(int i, Sprite icon, string text, ref float y, float latime)
@@ -1110,7 +1093,7 @@ namespace FangsHonor.Sat
         // smaller, never broken), and its button at the right
         void PuneDrum(int i, string nume, Plan p, string peUnde, string buton, Action clic, float x, float y, float latime, float inaltime)
         {
-            // (the columns leave the button 276 wide: "Mergeți la pod" and "Înapoi la Baum" clear of the band's pointed ends)
+            // (the columns leave the button 276 wide: "Mergeți la pod" and "Înapoi la Baum" clear of the band's ends)
             const float pad = 14f, spatiu = 12f, lNume = 226f, lTimp = 220f, lNopti = 132f;
             var r = m_Drumuri[i];
             r.plan = p;
