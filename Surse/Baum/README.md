@@ -365,4 +365,5 @@ Gândurile și povestirea din Baum sunt la „eu”, cumpărăturile și munca s
 - **`lumina=`**: mărimea poate fi și `<lățime>x<înălțime>` (luna din geamul lui Vale).
 - **`ceata=`**: pata e acum albă (`ceata.png`), deci tăria e cam jumătate față de înainte: 0.2–0.33.
 - **Oamenii dintr-o cameră fără imagine de noapte** rămân la fel de luminați ca ea.
+- **Issem** stă puțin mai jos decât în Actul 1 (0.755 în loc de 0.6416): pergamentul cu pasul de acum îi acoperea fața. Gardul din fața lui are un poligon `primplan=` în plus (Claude).
 - După o schimbare la `primplan=` sau `decupaj_ascuns=`, rulează `sat_imagini.py`, apoi construiește satul din nou.
