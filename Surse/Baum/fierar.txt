@@ -22,19 +22,19 @@ cer=330
 # fumul forjei (mai închis, cu scântei), cât lucrează Bram (afară și seara înăuntru); focul din forja de afară, cât e
 # Bram afară; scânteile ciocanului
 fum=1245|40|fierarie|6|22
-foc=1110|655|130|6|18
+foc=1110|732|130|6|18
 scantei=1360|775|6|12
 scantei=1360|775|14|18
 # felinarele de lângă ușă și de sub șopron, seara, cât lucrează Bram înăuntru (după ce se culcă, „la fierărie nu mai
 # arde nicio lumină”, ca în Actul 1); fără lumină la geam (cerut de autor: doar la tavernă)
-lumina=318|598|90|18|22|0.7|1|0
-lumina=1330|612|80|18|22|0.6|1|0
+lumina=325|608|90|18|22|0.7|1|0
+lumina=1331|615|80|18|22|0.6|1|0
 # frunzele copacului din stânga
 frunze=110|170|220|260|2.5
 pasari=20|180|6|19.5|10
 lilieci=1700|160|18.5|5
 nori=0.22|12
-ceata=0.4|5|10|700|1080
+ceata=0.22|5|10|700|1080
 
 # cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
 vorbeste=bram|Bram|bram

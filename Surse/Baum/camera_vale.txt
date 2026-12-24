@@ -4,8 +4,11 @@ fundal=Surse/Baum/casa/camera_vale.png|Surse/Baum/casa/camera_vale_noapte.png
 # praf=<x>|<y>|<lățime>|<înălțime>|<unghi>|<de la ora>|<până la ora>|<câte pe secundă>: firele de praf din raza soarelui
 praf=1120|640|560|380|-32|8|17|7
 # felinarul (lumina=...|<culoare>) și luna care intră pe geam noaptea
-lumina=621|158|105|18|1|0.75|0|0|#ffa04a
-lumina=1388|290|300|21|5|0.35|0|0|#7a9cff
+# (felinarul: flăcăruia din sticlă, sticla și lumina din jur; pictat, el e stins)
+lumina=641|192|22x34|18|1|1|0|0|#ffe0a0
+lumina=641|188|60x72|18|1|0.9|0|0|#ffa04a
+lumina=641|188|300|18|1|0.35|0|0|#ff9440
+lumina=1414|350|170x340|21|5|0.25|0|0|#7a9cff
 
 # patul (un clic: panoul „Dormi” al Actului 1) și cufărul (un clic: cufărul și rucsacul, ca în Actul 1); cerute de autor
 # (20 decembrie 2026). Contururile le trage autorul: python Tools/img/sat_editor.py Surse/Baum/camera_vale.txt _teste/editor/camera_vale.html --contururi

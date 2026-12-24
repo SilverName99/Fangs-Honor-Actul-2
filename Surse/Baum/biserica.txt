@@ -23,7 +23,7 @@ pasari=20|260|6|19.5|10
 lilieci=820|200|19|5
 licurici=200|880|600|120|2
 nori=0.22|12
-ceata=0.45|5|10.5|700|1080
+ceata=0.25|5|10.5|700|1080
 
 # cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
 vorbeste=elian|Fratele Elian|elian

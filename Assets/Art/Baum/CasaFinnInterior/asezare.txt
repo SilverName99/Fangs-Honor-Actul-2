@@ -1,6 +1,8 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
+primplan|1163.00|821.00|1.0000
+primplan_noapte|1163.00|821.00|1.0000
 marta|719.73|269.68|1.5856
 finn_dimineata|185.31|382.86|1.3443
 finn|185.31|382.86|1.3443

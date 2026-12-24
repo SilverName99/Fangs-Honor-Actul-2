@@ -9,6 +9,7 @@ Shader "FangsHonor/Stralucire"
     {
         _MainTex ("Sprite", 2D) = "white" {}
         _Gama ("Gama (alpha)", Float) = 1.4
+        _Ingust ("Cat se subtiaza linia in repaus (1 = deloc)", Float) = 2
     }
     SubShader
     {
@@ -32,6 +33,7 @@ Shader "FangsHonor/Stralucire"
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
                 float _Gama;
+                float _Ingust;
             CBUFFER_END
 
             struct Attributes
@@ -62,7 +64,10 @@ Shader "FangsHonor/Stralucire"
             half4 frag(Varyings i) : SV_Target
             {
                 half4 t = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
-                half a = pow(saturate(t.a * i.color.a), _Gama);
+                // at rest (faint) only the middle of the soft line is left, about half its width; lit under the mouse,
+                // the whole of it, as before
+                half linie = pow(saturate(t.a), lerp(_Ingust, 1.0, smoothstep(0.25, 0.5, i.color.a)));
+                half a = pow(saturate(linie * i.color.a), _Gama);
                 return half4(t.rgb * i.color.rgb, a);
             }
             ENDHLSL

@@ -97,6 +97,7 @@ namespace FangsHonor.Sat
             // Act 1's signs over whoever has something for the player
             m_Nota = NotaPasului.Creeaza((RectTransform)m_Bara.transform, m_Bara.SubPlacute, () => DeschideCartea(2), FisaSub);
             SemneMisiuni.Creeaza(this, m_Canvas);
+            EticheteLocuri.Creeaza(this, m_Canvas);   // under the signs: the names of the ways without a building
             // the dial with the hour and the date and the weather, left of the buttons; the convoy's days under the buttons
             if (tema.ceasRama != null)
                 m_Semne = SemneleZilei.Creeaza(m_Canvas, tema, 488f, FisaSub);   // left of Act 1's buttons

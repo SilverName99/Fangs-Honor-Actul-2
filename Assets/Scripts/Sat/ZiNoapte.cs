@@ -30,13 +30,20 @@ namespace FangsHonor.Sat
         [Tooltip("Peste imaginea de zi, între ore, și ziua și noaptea (sala tavernei la prânz, după-amiază, plină).")]
         public List<Varianta> peste = new List<Varianta>();
 
+        [Tooltip("Între ce ore nu se vede deloc (grâul care se mișcă, cât imaginea de dimineață are secerători în lan); egale = mereu se vede.")]
+        public Vector2 ascuns;
+
         [Tooltip("Cât ține trecerea de la o variantă la alta, în secunde.")]
         public float trecere = 1f;
 
         float[] m_Pondere, m_Peste;
+        float m_Ascuns;
+
+        float Ascuns => ascuns.x != ascuns.y && TimpSat.Intre(TimpSat.Ora, ascuns.x, ascuns.y) ? 1f : 0f;
 
         void Awake()
         {
+            m_Ascuns = Ascuns;
             m_Pondere = new float[variante.Count + 1];
             Pune(Alege(), 1f);
             m_Peste = new float[peste.Count];
@@ -76,8 +83,11 @@ namespace FangsHonor.Sat
             Pune(Alege(), Time.deltaTime / Mathf.Max(0.01f, trecere));
             PunePeste(Time.deltaTime / Mathf.Max(0.01f, trecere));
             float n = TimpSat.Noapte;
+            m_Ascuns = Mathf.MoveTowards(m_Ascuns, Ascuns, Time.deltaTime / Mathf.Max(0.01f, trecere));
+            float vad = 1f - m_Ascuns;
             if (stingeZiua) Alfa(zi, 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.4f, 1f, n)));
-            Alfa(noapte, n * m_Pondere[0]);
+            else if (ascuns.x != ascuns.y) Alfa(zi, vad);
+            Alfa(noapte, n * m_Pondere[0] * vad);
             for (int i = 0; i < variante.Count; i++)
                 Alfa(variante[i].imagine, n * m_Pondere[i + 1]);
         }

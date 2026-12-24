@@ -2,6 +2,9 @@
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
 fundal_vz1|0.00|0.00|1.0000
+primplan|0.00|586.00|1.0000
+primplan_noapte|0.00|586.00|1.0000
+primplan_vz1|0.00|586.00|1.0000
 elian_dimineata|752.53|432.76|2.0000
 elian|-51.07|461.81|1.0476
 roderick|782.88|543.35|2.0000

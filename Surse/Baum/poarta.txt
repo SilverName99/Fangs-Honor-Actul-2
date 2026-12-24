@@ -20,7 +20,7 @@ lumina=1256|470|150|0|24|0.5|0|0.35
 pasari=30|300|6|19.5|10
 lilieci=1440|140|19|5
 nori=0.25|10
-ceata=0.5|5|11|620|1080
+ceata=0.28|5|11|620|1080
 
 # ce se poate face aici (un clic: Surse/Baum/dialoguri.txt; pregătirea de drum, decisă de autor)
 loc=magazia|Magazia orcilor|-

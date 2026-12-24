@@ -32,8 +32,16 @@ namespace FangsHonor.Sat
         [Tooltip("Cât de tare strălucește sub mouse (0..1).")]
         public float aprinsa = 1f;
 
-        [Tooltip("Cât de tare strălucește în repaus, ziua și noaptea (doar dacă e vizibilă).")]
-        public Vector2 repaus = new Vector2(0.3f, 0.2f);
+        [Tooltip("Cât de tare strălucește în repaus, ziua și noaptea (doar dacă e vizibilă). Pe ploaie și ceață, ca noaptea.")]
+        public Vector2 repaus = new Vector2(0.24f, 0.1f);
+
+        [Tooltip("Numele scris pe plăcuța de lemn de lângă drum (Spre pădure); gol = fără. Cu ea, conturul se aprinde doar sub mouse.")]
+        public string eticheta;
+        [Tooltip("Mijlocul plăcuței, în pixeli pe imaginea de 1920×1080.")]
+        public Vector2 etichetaLa;
+
+        /// <summary>How wide the plate came out (EticheteLocuri), in the picture's pixels; 0 = not made yet.</summary>
+        public float EtichetaLatime { get; set; }
 
         [System.Serializable]
         public class Blocaj
@@ -80,7 +88,9 @@ namespace FangsHonor.Sat
 
         void Update()
         {
-            float tinta = Sub ? aprinsa : vizibila ? Mathf.Lerp(repaus.x, repaus.y, TimpSat.Noapte) : 0f;
+            // fainter as the picture gets darker: over a dark picture the same pale line would be its brightest thing
+            float tinta = Sub ? aprinsa : vizibila && string.IsNullOrEmpty(eticheta)
+                ? Mathf.Lerp(repaus.x, repaus.y, Mathf.Max(TimpSat.Noapte, TimpSat.Acoperit)) : 0f;
             float a = m_A < 0f ? tinta : Mathf.MoveTowards(m_A, tinta, Time.deltaTime / 0.25f);
             if (Mathf.Abs(a - m_A) < 0.001f) return;
             m_A = a;

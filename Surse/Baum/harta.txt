@@ -63,6 +63,11 @@ varianta=taverna|Surse/Baum/harta/piesa_taverna_noapte_luminata.png|23|2
 contur=padure|0.189,0.1971 0.1877,0.1893 0.1881,0.182 0.1899,0.1757 0.1891,0.1693 0.1869,0.1618 0.183,0.1564 0.1787,0.1509 0.1733,0.1445 0.1727,0.1399 0.1724,0.1293 0.1742,0.1214 0.1746,0.1133 0.1725,0.1028 0.1795,0.1054 0.1826,0.1049 0.1872,0.1035 0.1902,0.1032 0.1926,0.1052 0.1969,0.1059 0.201,0.1014 0.2017,0.1116 0.2028,0.1157 0.1995,0.1205 0.1984,0.127 0.1996,0.1359 0.1973,0.1391 0.196,0.1464 0.1972,0.1508 0.2027,0.1535 0.206,0.1571 0.2091,0.1656 0.2105,0.17 0.211,0.1784 0.209,0.1841 0.2065,0.187 0.206,0.1924 0.2079,0.197 0.2033,0.2003 0.2005,0.1997
 contur=marginea|0,0.8926 0.0003,0.9993 0.2083,0.9999 0.2092,0.9655 0.2011,0.9468 0.1944,0.9298 0.179,0.9141 0.1662,0.904 0.1667,0.8826 0.1835,0.8556 0.1995,0.8459 0.219,0.8315 0.234,0.8275 0.2242,0.8148 0.2031,0.8109 0.1874,0.8056 0.1719,0.8186 0.1576,0.8427 0.1457,0.8417 0.1221,0.8514 0.0891,0.8769 0.0647,0.887 0.0409,0.8889
 
+# numele drumurilor fără clădire, pe plăcuța de lemn a Actului 1, mereu la vedere: eticheta=<locul>|<numele>|<x>|<y>
+# (mijlocul plăcuței, în pixeli); conturul lor se aprinde doar sub mouse (propus de Claude, 25 decembrie 2026)
+eticheta=padure|Spre pădure|525|168
+eticheta=marginea|Spre marginea satului|205|1000
+
 # Poarta liberă (Claude, 17 decembrie 2026): piesa Actului 1 editată cu Seedream 5.5 (fără steagurile cu craniu, fără
 # oase și craniul de bou, cu porțile deschise), apoi pusă exact peste cea veche cu Tools/img/aliniaza.py.
 
@@ -97,4 +102,4 @@ moara=Surse/Baum/harta/moara_aripi.txt|moara
 # umbrele norilor, ziua (fără ele pe ploaie și ceață). Sătenii și căruța au fost scoși (cerut de autor, 18 decembrie 2026).
 nori=0.3|12
 # ceața de dimineață, joasă peste câmpuri și pajiști, care se ridică până la 10
-ceata=0.55|5|10.5|540|1000
+ceata=0.3|5|10.5|540|1000

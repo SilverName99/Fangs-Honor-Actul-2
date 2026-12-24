@@ -5,6 +5,7 @@ foile generate (Surse/Baum/harta/sateni_gen.png, caruta_gen.png; Seedream 5.5, c
 - stralucire.png: o lumină rotundă, caldă, pentru ferestre, vetre și licurici (se adaugă peste ce e dedesubt);
 - umbra.png: umbra ovală de sub un sătean;
 - nor.png: umbra unui nor, moale și neregulată, care alunecă peste sat ziua;
+- ceata.png: o pată albă de ceață joasă, dimineața (cea neagră a norilor, colorată, rămânea o umbră);
 - pasare_0..2.png: o pasăre în zbor, de departe (trei poziții ale aripilor), neagră;
 - liliac_0..1.png: un liliac (două poziții ale aripilor), negru;
 - satean_1..8.png, caruta.png: tăiați, cu o margine mică, micșorați la cel mult 160 px înălțime;
@@ -84,6 +85,18 @@ def nor():
     a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 18)
     img = np.dstack([np.zeros((h, w, 3), np.uint8), (np.clip(a / max(1e-6, a.max()), 0, 1) * 255).astype(np.uint8)])
     salveaza(Image.fromarray(img, 'RGBA'), 'nor.png')
+
+
+def ceata():
+    """Ceața joasă: albă, cu fuioare, stinsă de tot înainte de marginea imaginii (altfel i se vede dreptunghiul)."""
+    w, h = 512, 288
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.hypot((x - w / 2) / (w / 2), (y - h / 2) / (h / 2))
+    t = np.clip(1 - r, 0, 1)
+    z = zgomot(w, h, (24, 48, 96, 160))
+    a = t * t * (3 - 2 * t) * (0.45 + 0.55 * z)
+    a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 6) * np.clip(t * 6, 0, 1)
+    salveaza(alb_cu_alfa(a / a.max()), 'ceata.png')
 
 
 def pasare(nume, ridicare):
@@ -205,6 +218,7 @@ def main():
     sateni()
     frunza()
     gaini()
+    ceata()   # la sfârșit: zgomotul ei nu schimbă imaginile de dinainte
 
 
 if __name__ == '__main__':

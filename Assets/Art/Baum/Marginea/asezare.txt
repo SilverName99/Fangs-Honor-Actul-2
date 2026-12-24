@@ -1,6 +1,8 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
+primplan|363.00|273.00|1.0000
+primplan_noapte|363.00|273.00|1.0000
 casa_finn|-44.70|524.66|0.9876
 casa_finn_contur|-44.70|524.66|0.9876
 casa_finn_noapte|-37.56|526.29|0.9953

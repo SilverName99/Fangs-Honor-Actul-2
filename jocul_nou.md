@@ -616,6 +616,12 @@ Decis de autor:
   - „Aruncă”, „În cufăr” și „Ia în rucsac” lucrează pe căsuța aleasă;
   - armura pieselor purtate intră în lupta de pe drum; piesele și cifrele lor rămân **provizorii**;
   - **de hotărât** (de autor): un singur ecran în locul celor două și care înfățișare rămâne; cea bleumarin se poate pune la loc din F2.
+- **Baum, îndreptat la vedere** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Baum/README.md`):
+  - Ceața de dimineață e albicioasă, nu o umbră. Noaptea, contururile locurilor sunt fine și se aprind doar sub mouse.
+  - Focurile și luminile stau pe vetrele și felinarele desenate.
+  - Oamenii stau în spatele meselor, băncilor și stâlpilor din față, ca în Actul 1. În camerele fără imagine de noapte nu se mai întunecă.
+  - Drumurile fără clădire au nume pe plăcuțe de lemn: „Spre pădure”, „Spre marginea satului”, „Spre sat”.
+  - Issem și Hagen au portretele din Actul 1, iar dimineața Finn e la câmp, după programul lui.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

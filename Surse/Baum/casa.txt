@@ -30,7 +30,7 @@ pasari=20|200|6|19.5|12
 lilieci=1650|170|18.5|5
 licurici=900|690|1500|120|4
 licurici=700|930|1300|140|3
-ceata=0.45|5|10.5|860|1080
+ceata=0.25|5|10.5|860|1080
 nori=0.22|12
 # găinile stau departe de sârma cu rufe (cerut de autor): curtea din fața ușilor
 gaini=800|675|720|56|5

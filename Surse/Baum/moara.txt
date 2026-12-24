@@ -21,7 +21,7 @@ lilieci=1700|200|18.5|5
 licurici=400|820|600|100|3
 licurici=1500|840|600|100|2
 nori=0.3|12
-ceata=0.55|5|10.5|700|1080
+ceata=0.3|5|10.5|700|1080
 
 # ce se poate face aici (un clic: Surse/Baum/dialoguri.txt; pregătirea de drum, decisă de autor)
 loc=moara_lucru|Moara|-

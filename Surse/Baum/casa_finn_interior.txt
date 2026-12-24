@@ -12,8 +12,8 @@ personaj=lina_seara|Surse/Baum/casa_finn/sora_finn_casa_finn_interior.png|0.8377
 
 # ---- Viața (Claude) ----
 # focul din vatră, cât sunt treji; praful din raza ferestrei
-foc=160|575|110|6|23
-lumina=160|520|300|6|23|0.3|0|1
+foc=130|705|110|6|23
+lumina=130|660|300|6|23|0.3|0|1
 praf=1580|300|240|300|-25|8|16|4
 
 # cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
@@ -22,3 +22,7 @@ vorbeste=finn_dimineata|Finn|finn
 vorbeste=finn|Finn|finn
 vorbeste=lina|Lina|lina
 vorbeste=lina_seara|Lina|lina
+
+# prim-planul: bucățile din fundal desenate din nou peste oameni, ca ei să stea în spatele lor (poligoanele „primPlan”
+# trase de autor în Actul 1, data/aranjare/casa_finn.interior.json)
+primplan=0.6754,0.7629 0.6625,0.7846 0.6526,0.8082 0.646,0.8267 0.6363,0.8379 0.6307,0.8528 0.618,0.8925 0.6129,0.9137 0.6072,0.9342 0.6081,0.9478 0.6133,0.9631 0.6176,0.9767 0.6194,0.994 0.6244,0.9976 0.6379,1 0.6517,1 0.6864,0.9992

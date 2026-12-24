@@ -21,10 +21,14 @@ frunze=300|110|320|200|2
 frunze=1250|120|260|200|1.5
 frunze=1720|110|260|200|2
 licurici=900|900|1600|150|3
-ceata=0.45|5|10.5|850|1080
+ceata=0.25|5|10.5|850|1080
 nori=0.22|12
 # porumbei care ciugulesc prin piață ziua (generați)
 gaini=650|840|900|140|6|porumbel|30
 
 # cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
 vorbeste=miriam|Miriam|miriam
+
+# prim-planul: bucățile din fundal desenate din nou peste oameni, ca ei să stea în spatele lor (poligoanele „primPlan”
+# trase de autor în Actul 1, data/aranjare/piata.json)
+primplan=0.7525,0.6591 0.7713,0.6535 0.7972,0.6485 0.8264,0.652 0.8239,0.6815 0.8014,0.6804 0.7615,0.6965

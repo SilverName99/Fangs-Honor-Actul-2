@@ -356,3 +356,13 @@ Locurile noi pe care se dă clic (contururi trase de Claude):
 ## Textele, după regula Actului 1 (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
 Gândurile și povestirea din Baum sunt la „eu”, cumpărăturile și munca sunt replici sau fapte ale lui Vale, iar la un loc se iese cu „Pleacă”. Vale îi spune lui Elian „frate Elian” și „tu”, lui Bram și Agnesei „dumneavoastră”. Cuvintele: `glosar_actul2.md`.
+
+## Ceața, prim-planul, numele drumurilor (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **`primplan=<x,y x,y ...>`** (0..1, câte un poligon pe rând): bucăți din fundal desenate din nou peste oameni. Poligoanele sunt cele trase de autor în Actul 1 (`data/aranjare/*.json`, „primPlan”). Le au: sala tavernei, taverna, piața, biserica, câmpurile, casa lui Finn, coliba, Magazinul, marginea și locul de campare. Pădurea și poarta nu, fiindcă acolo nu stă nimeni.
+- **`eticheta=<loc>|<nume>|<x>|<y>`**: numele unui drum pe plăcuța de lemn, mereu la vedere (mijlocul ei, în pixeli). Se poate da clic și pe ea. Conturul locului se aprinde doar sub mouse, iar semnul „!” stă în dreapta ei.
+- **`decupaj_ascuns=<id>|<de la>|<până la>`**: decupajul lipsește între orele acelea, iar fundalul lor rămâne întreg (dimineața, secerătorii din lan).
+- **`lumina=`**: mărimea poate fi și `<lățime>x<înălțime>` (luna din geamul lui Vale).
+- **`ceata=`**: pata e acum albă (`ceata.png`), deci tăria e cam jumătate față de înainte: 0.2–0.33.
+- **Oamenii dintr-o cameră fără imagine de noapte** rămân la fel de luminați ca ea.
+- După o schimbare la `primplan=` sau `decupaj_ascuns=`, rulează `sat_imagini.py`, apoi construiește satul din nou.

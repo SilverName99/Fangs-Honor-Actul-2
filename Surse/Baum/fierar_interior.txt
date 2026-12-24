@@ -11,12 +11,16 @@ personaj=bram|Surse/Baum/fierar/fierar_fierar_interior.png|0.5341|0.6191|0.277|1
 
 # ---- Viața (Claude) ----
 # forja arde toată ziua; felinarele pâlpâie; praful din lumina ferestrei de lângă scară
-foc=1655|470|120|0|24
-lumina=1660|440|260|0|24|0.35|0|1
-lumina=105|405|70|0|24|0.3|0|1
-lumina=565|130|60|0|24|0.3|0|1
-lumina=760|410|60|0|24|0.3|0|1
+foc=1565|516|80|0|24
+lumina=1560|460|300x200|0|24|0.35|0|1
+lumina=105|415|70|0|24|0.3|0|1
+lumina=562|135|60|0|24|0.3|0|1
+lumina=759|422|60|0|24|0.3|0|1
 praf=250|420|160|360|12|7|17|3
 
 # cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
 vorbeste=bram|Bram|bram
+
+# prim-planul: bucățile din fundal desenate din nou peste oameni, ca ei să stea în spatele lor (poligoanele „primPlan”
+# trase de autor în Actul 1, data/aranjare/fierar.interior.json)
+primplan=0.4747,0.6061 0.4814,0.5994 0.4921,0.5992 0.4952,0.5893 0.5019,0.5898 0.5022,0.6003 0.5095,0.6015 0.515,0.6069 0.5207,0.6034 0.5249,0.6071 0.549,0.6076 0.5532,0.6009 0.6007,0.6036 0.6028,0.6079 0.6137,0.6079 0.6146,0.5974 0.6537,0.5955 0.6574,0.6009 0.6621,0.7017 0.4655,0.7013

@@ -82,3 +82,12 @@ portret=negustor|normal|Negustorul/Negustor normal.png
 portret=jarek|normal|Jarek/contrabandist_normal.png
 portret=jarek|speriat|Jarek/contrabandist_speriat.png
 portret=jarek|suparat|Jarek/contrabandist_suparat.png
+
+# Issem și Hagen: busturile lor din Actul 1, din alte foldere decât „Personaje” (tura de noapte, 25 decembrie 2026)
+portret=issem|normal|../Harta Satul/Camp/Fermier normal.png
+portret=issem|suparat|../Harta Satul/Camp/Fermier suparat.png
+portret=issem|speriat|../Harta Satul/Camp/Fermier speriat.png
+portret=issem|ranit|../Harta Satul/Camp/Fermier ranit.png
+
+portret=hagen|normal|../Evenimente/Hnefatafl/batran_normal.png
+portret=hagen|zambet|../Evenimente/Hnefatafl/batran_zambet.png

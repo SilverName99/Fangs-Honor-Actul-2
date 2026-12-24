@@ -88,3 +88,13 @@ Niciun nume, nicio misiune și niciun fapt nou; doar texte de interfață.
 
 - **Loc gol**: „Încă nu e nimic de făcut aici.” · cardul locului de pe harta sectorului · `Assets/Scripts/Sat/HartaSectorului.cs`.
 - **Un drum degeaba?**: „La Turnul tăcut încă nu e nimic de făcut, iar drumul ia 1 zi și 2 ore. Plecăm totuși?”, cu „(Plecăm.)” și „(Rămânem.)” · panoul de la „Pornește” · același fișier.
+
+### Baum: numele drumurilor și Finn la câmp (pasul 10 al turei de noapte, 25 decembrie 2026)
+
+Niciun nume de om sau de loc nou, nicio misiune nouă.
+
+- **„Spre pădure”, „Spre marginea satului”** · plăcuțe pe harta satului · `Surse/Baum/harta.txt` · din numele locurilor, care erau deja în joc · alte variante: „Pădurea”, „Marginea satului”.
+- **„Spre sat”** · plăcuță la marginea satului · `Surse/Baum/marginea.txt` · propus de Claude · altă variantă: „Spre Baum”.
+- **Finn muncește dimineața la câmp**, între 8 și 13, și îi poți vorbi acolo · Câmpurile · `Surse/Baum/campuri.txt` · ora vine din programul personajelor („Finn muncește cu ziua la fermier”), locul din Actul 1. Discuția e cea pe care o avea deja, fără cuvinte despre câmp · altă variantă: o replică a lui despre muncă.
+- **Doi secerători fără nume** se văd în lan dimineața · Câmpurile · sunt în desenul folosit deja; înainte jocul îi ștergea pe jumătate.
+- **Chipurile lui Issem și Hagen** din discuții sunt busturile lor din Actul 1 · `Surse/Dialog/portrete.txt`.

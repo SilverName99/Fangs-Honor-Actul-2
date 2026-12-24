@@ -32,11 +32,11 @@ om=roderick|Roderick|Ce mai faci, unchiule?|
 om=bram|Bram|Ce mai faceți, domnule Bram?|
 om=agnes|Agnes|Ce mai faceți, doamna Agnes?|
 om=negustor|Negustorul|Ce mai faceți?|
-om=issem|Fermierul Issem|Ce mai faceți?|-
+om=issem|Fermierul Issem|Ce mai faceți?|
 om=lina|Lina||
 om=marta|Marta||
 om=morwen|Bătrâna Morwen|Ce mai faci, bunico?|
-om=hagen|Bătrânul Hagen||-
+om=hagen|Bătrânul Hagen||
 # locurile unde se poate face ceva (pregătirea de drum)
 om=moara_lucru|Moara||-|Pleacă
 om=magazia|Magazia orcilor||-|Pleacă

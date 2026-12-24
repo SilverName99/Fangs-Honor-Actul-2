@@ -20,6 +20,10 @@ Surse/Baum/harta.txt), ca în Actul 1:
   (rgba(40,60,135,0.65), înmulțită);
 - alte imagini de fundal între ore („varianta_fundal=<imagine>|<de la>|<până la>|<zi sau noapte>”): peste imaginea de zi
   (sala tavernei la prânz, plină seara) sau în locul celei de noapte (taverna luminată cât e deschisă);
+- prim-planul („primplan=<x,y x,y ...>”, câte un poligon pe rând, 0..1; în Actul 1 „primPlan”): bucățile acelea din
+  fiecare fundal, ca să fie desenate din nou peste personaje (femeia de la masa din față, stâlpul cerdacului);
+- cât un decupaj lipsește („decupaj_ascuns=<id>|<de la>|<până la>”), varianta de fundal a acelorași ore rămâne
+  întreagă (dimineața, secerătorii din lan);
 - cerul („cer=<până la y>”), din imaginea de zi: pixelii albaștri și norii albi de sus, legați de marginea de sus, ca
   mască: păsările zboară doar pe cer, deci prin spatele casei și al copacilor.
 
@@ -278,6 +282,7 @@ def main():
         fundaluri.append(nt)
     sufixe = ['', '_noapte']
     nume_fundal = ['fundal', 'fundal_noapte'][:len(fundaluri)]
+    ore_fundal = [None] * len(fundaluri)
     nz = nn = 0
     for linie in spec.get('varianta_fundal', []):
         f = linie.split('|')
@@ -286,6 +291,7 @@ def main():
             img = redimensioneaza(img, W, H)
         img[..., 3] = 1.0
         fundaluri.append(img)
+        ore_fundal.append((float(f[1]), float(f[2])))
         if f[3] == 'noapte':
             nn += 1
             nume_fundal.append(f'fundal_vn{nn}')
@@ -307,7 +313,10 @@ def main():
         x0, y0, x1, y1 = max(0, xs.min() - 10), max(0, ys.min() - 10), min(W, xs.max() + 11), min(H, ys.max() + 11)
         moale = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8)
         umplut = cv2.dilate(m.astype(np.uint8), np.ones((7, 7), np.uint8))
+        ascuns = [tuple(float(v) for v in f[1:3]) for f in (l.split('|') for l in spec.get('decupaj_ascuns', [])) if f[0] == did]
         for i, img in enumerate(fundaluri):
+            if ore_fundal[i] is not None and ore_fundal[i] in ascuns:
+                continue                                       # bucata nu e pusă peste ea: rămâne întreagă
             if i < 2:
                 bucata = img.copy()
                 bucata[..., 3] = moale
@@ -352,6 +361,22 @@ def main():
     for i, img in enumerate(fundaluri):
         img = benzi_pe(img, 0, 1.0, benzi, tranzitie, margine=True)
         scrie(nume_fundal[i], img, 0, 0, 1.0)
+        fundaluri[i] = img
+
+    poligoane = [poligon(l) for l in spec.get('primplan', [])]
+    if poligoane:
+        k = 4                                                  # marginile netede, ca clip-path-ul din Actul 1
+        masca = Image.new('L', (W * k, H * k), 0)
+        d = ImageDraw.Draw(masca)
+        for p in poligoane:
+            d.polygon([(x * W * k, y * H * k) for x, y in p], fill=255)
+        masca = np.asarray(masca.resize((W, H), Image.BOX), np.float32) / 255.0
+        ys, xs = np.nonzero(masca)
+        x0, y0, x1, y1 = max(0, xs.min() - 2), max(0, ys.min() - 2), min(W, xs.max() + 3), min(H, ys.max() + 3)
+        for i, img in enumerate(fundaluri):
+            bucata = img[y0:y1, x0:x1].copy()
+            bucata[..., 3] = masca[y0:y1, x0:x1]
+            scrie(nume_fundal[i].replace('fundal', 'primplan'), bucata, x0, y0, 1.0)
 
     variante = {}
     for v in spec.get('varianta', []):

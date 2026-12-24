@@ -187,6 +187,12 @@ namespace FangsHonor.Sat
                     // it in its middle
                     bool contur = !string.IsNullOrEmpty(t.vedere) && t.GetComponentInChildren<PolygonCollider2D>() != null && t.vizibila;
                     float wy = contur ? b.center.y : b.max.y;
+                    if (!string.IsNullOrEmpty(t.eticheta))
+                    {
+                        // a way with its name on a plate: the sign stands at the plate's right
+                        Pune(k++, new Vector2(t.etichetaLa.x + t.EtichetaLatime * 0.5f + 28f, t.etichetaLa.y + k_Marime * 0.5f), s);
+                        continue;
+                    }
                     var px = new Vector2((b.center.x + 9.6f) * 100f, (5.4f - wy) * 100f);
                     if (contur) px.y += k_Marime * 0.5f;
                     // clear of the interface: the name at the top, the group's plates and the pinned note, the clock
@@ -228,6 +234,19 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- shown, hidden, floating
 
+        /// <summary>Lays a 1920×1080 layer of the canvas (anchored in its middle, its pivot at the top left) over the
+        /// picture, so that its places are the picture's pixels: the camera shows the whole picture.</summary>
+        public static void PesteImagine(RectTransform rt, RectTransform panza, Camera cam)
+        {
+            var a = cam.WorldToScreenPoint(new Vector3(-9.6f, 5.4f, 0f));
+            var b = cam.WorldToScreenPoint(new Vector3(9.6f, -5.4f, 0f));
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(panza, a, null, out var la);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(panza, b, null, out var lb);
+            float k = (lb.x - la.x) / 1920f;
+            rt.anchoredPosition = la;
+            rt.localScale = new Vector3(k, k, 1f);
+        }
+
         void LateUpdate()
         {
             var nav = SatNavigare.Instanta;
@@ -247,15 +266,7 @@ namespace FangsHonor.Sat
                 m_Pana = k_Pas;
                 Actualizeaza(v);
             }
-            // the picture's pixels on the canvas: the camera shows the whole picture
-            var a = nav.cam.WorldToScreenPoint(new Vector3(-9.6f, 5.4f, 0f));
-            var b = nav.cam.WorldToScreenPoint(new Vector3(9.6f, -5.4f, 0f));
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Panza, a, null, out var la);
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Panza, b, null, out var lb);
-            float k = (lb.x - la.x) / 1920f;
-            var rt = (RectTransform)transform;
-            rt.anchoredPosition = la;
-            rt.localScale = new Vector3(k, k, 1f);
+            PesteImagine((RectTransform)transform, m_Panza, nav.cam);
             // they float a little (Act 1: 10 px, 1.8 s)
             float sus = 5f - 5f * Mathf.Cos(Time.unscaledTime * 2f * Mathf.PI / 1.8f);
             foreach (var s in m_Semne)

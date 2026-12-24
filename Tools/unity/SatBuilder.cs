@@ -805,6 +805,14 @@ public static class SatBuilder
             t.vizibila = true;
             t.aprinsa = 0.6f;
         }
+        // the ways with their name on a plate, always in sight
+        foreach (var line in All(spec, "eticheta"))
+        {
+            var f = F(line);
+            var t = locuri.TryGetValue(f[0], out var tt) ? tt : throw new Exception($"eticheta: no place {f[0]}");
+            t.eticheta = f[1];
+            t.etichetaLa = new Vector2(P(f[2]), P(f[3]));
+        }
         // how much the outlined places glow at rest, by day and by night (repaus=<day>|<night>; Aldenor's map: little)
         if (spec.TryGetValue("repaus", out var rp))
         {
@@ -860,6 +868,27 @@ public static class SatBuilder
                 zd.noapte = Pune(dosar, az, did + "_noapte", tinta, 13, false, mat);
                 if (mat != null) zd.noapte.gameObject.AddComponent<CuLuminaSat>();
             }
+            var asc = All(spec, "decupaj_ascuns").Select(F).FirstOrDefault(x => x[0] == did);
+            if (asc != null) zd.ascuns = new Vector2(P(asc[1]), P(asc[2]));
+        }
+
+        // the foreground: pieces of each background over the people (over a map's pieces), changing with it
+        if (az.ContainsKey("primplan"))
+        {
+            var go = new GameObject("Prim-plan");
+            go.transform.SetParent(spate, false);
+            int o = All(spec, "piesa").Count > 0 ? 20050 : 40;
+            var zp = go.AddComponent<ZiNoapte>();
+            zp.zi = Pune(dosar, az, "primplan", go.transform, o, false, matFundal);
+            if (az.ContainsKey("primplan_noapte")) zp.noapte = Pune(dosar, az, "primplan_noapte", go.transform, o + 5, false, matFundal);
+            int pz = 0, pn = 0;
+            foreach (var line in All(spec, "varianta_fundal"))
+            {
+                var f = F(line);
+                bool nopt = f[3] == "noapte";
+                string pp = nopt ? $"primplan_vn{++pn}" : $"primplan_vz{++pz}";
+                (nopt ? zp.variante : zp.peste).Add(new ZiNoapte.Varianta { imagine = Pune(dosar, az, pp, go.transform, nopt ? o + 5 + pn : o + pz, false, matFundal), de = P(f[1]), pana = P(f[2]) });
+            }
         }
 
         // the people of the place, by the hours of their day
@@ -876,6 +905,8 @@ public static class SatBuilder
             ps.de = P(f[5]);
             ps.pana = P(f[6]);
             ps.cere = cere;
+            // a room with no night picture stays as lit as it is painted (the taproom, the shop): so do its people
+            if (zn.noapte == null && vn == 0) ps.noaptea = Color.white;
             // someone to talk to (vorbeste=<id>|<name>): a click on them opens their talk (PovesteaSat)
             var vb = All(spec, "vorbeste").Select(F).FirstOrDefault(x => x[0] == f[0]);
             if (vb != null)
@@ -1064,7 +1095,8 @@ public static class SatBuilder
     //   moara=<sails file (Tools/img/moara.py)>|<piece>              the mill's sails, turning (in a zone, piece „-”:
     //                                                               Tools/img/moara_zona.py)
     //   fereastra=<x>|<y>|<w>|<h>|<from>|<to>|<strength>             a window lit from inside, the shape of its panes
-    //   lumina=<x>|<y>|<size px>|<from>|<to>|<strength>|<hearths 1/0>|<by day>|<#colour>   a round warm light (a lantern)
+    //   lumina=<x>|<y>|<size px>|<from>|<to>|<strength>|<hearths 1/0>|<by day>|<#colour>   a round warm light (a lantern);
+    //                                                               the size may be <width>x<height> (the moon in a window)
     //   foc=<x>|<y>|<size px>|<from>|<to>                           a fire in the hearth: flames and their light
     //   abur=<x>|<y>|<from>|<to>                                    steam from a pot
     //   praf=<x>|<y>|<w>|<h>|<angle>|<from>|<to>|<per second>       dust shining in a sunbeam (only while the sun is in)
@@ -1078,6 +1110,12 @@ public static class SatBuilder
     //   varianta_fundal=<picture>|<from>|<to>|<zi or noapte>          another background between two hours: over the day
     //                                                               one, or in place of the night one
     //   fara_lumina=1                                                not lit by the moment (a cellar)
+    //   primplan=<x,y x,y ...>  (0..1)                               a piece of the background drawn again over the people
+    //                                                               (Act 1's „primPlan”: they stand behind the table)
+    //   decupaj_ascuns=<cut-out id>|<from>|<to>                      the cut-out is not there between two hours (its
+    //                                                               background variant of the same hours is kept whole)
+    //   eticheta=<place>|<name>|<x>|<y>                              a wooden plate with a way's name, always in sight
+    //                                                               (its middle, in pixels); its outline glows only under the mouse
     //   leagana=<cut-out id>|<hinge x>|<hinge y>|<degrees>|<period>  a cut-out swinging on its hinge (the tavern's sign)
     //   vant=<cut-out id>|<how far>|<waves>|<speed>                  how a cut-out moves in the wind (the awnings)
     //   fantana=<x>|<y>|<speed x px/s>                                water running from a spout
@@ -1290,8 +1328,8 @@ public static class SatBuilder
             var go = new GameObject("Lumina");
             go.transform.SetParent(viata, false);
             go.transform.position = Px(f[0], f[1]);
-            float px = P(f[2]);
-            go.transform.localScale = Vector3.one * px / 128f;
+            var mar = f[2].Split('x').Select(P).ToArray();
+            go.transform.localScale = new Vector3(mar[0], mar[mar.Length - 1], 128f) / 128f;
             var s = go.AddComponent<SpriteRenderer>();
             s.sprite = glow;
             s.sharedMaterial = lumMat;
@@ -1745,7 +1783,7 @@ public static class SatBuilder
             var nr = new GameObject("Ceata").AddComponent<NoriSat>();
             nr.transform.SetParent(viata, false);
             nr.fel = NoriSat.Fel.Ceata;
-            nr.nor = Efect("nor", new Vector2(0.5f, 0.5f));
+            nr.nor = Efect("ceata", new Vector2(0.5f, 0.5f));
             nr.tarie = P(f[0]);
             nr.de = P(f[1]);
             nr.pana = P(f[2]);

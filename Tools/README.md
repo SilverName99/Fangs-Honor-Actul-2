@@ -125,6 +125,7 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 - strălucirea pieselor la mouse și a contururilor fără piesă;
 - piesele de noapte puse exact peste cele de zi;
 - geamurile luminate, cu forma lor, din harta de noapte.
+- taie prim-planul (`primplan=`), adică bucățile de fundal care stau peste oameni, și lasă întregi variantele de fundal din orele `decupaj_ascuns=` (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude).
 
 Mai poate face:
 - o bucată decupată după contururi, cu fundalul de sub ea refăcut (rufele care se mișcă în vânt);
@@ -139,6 +140,7 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 - o pasăre în zbor (3 poziții), un liliac (2);
 - sătenii, căruța și găinile, tăiați din foile generate;
 - frunza.
+- `ceata.png`: pata albă a ceții de dimineață (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude).
 
 `moara.py` desparte aripile morii de turn și face crucea întreagă a aripilor, văzută din față, din aripa cea mai curată. Scrie și transformarea planului, ca aripile să se învârtă în perspectiva desenului.
 

@@ -18,7 +18,7 @@ frunze=100|120|240|240|2
 lilieci=1700|150|18.5|5
 licurici=900|900|900|120|2
 nori=0.25|12
-ceata=0.5|5|10.5|600|1080
+ceata=0.28|5|10.5|600|1080
 
 # cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
 vorbeste=lina|Lina|lina
