@@ -232,8 +232,8 @@ namespace FangsHonor.Sat
         // what each one goes on the road for (from what the author decided, jocul_nou.md)
         static readonly Dictionary<string, string> k_PeDrum = new Dictionary<string, string>
         {
-            ["Vale"] = "La 26 de ani am avut trezirea: în vis, Osaryon, dragonul primordial al morții, mi-a spus să merg la Altaris și să-i avertizez de convoiul orcilor care vine spre ei.",
-            ["Fratele Elian"] = "Când i-am spus visul, a zis că nu e timp de pierdut. Merge cu mine până la Altaris.",
+            ["Vale"] = "La 26 de ani am avut trezirea: în vis, Osaryon, dragonul primordial al morții, mi-a spus să merg la Altaris și să le dau de veste despre convoiul orcilor care vine spre ei.",
+            ["Fratele Elian"] = "Când i-am spus că am visat un dragon, a zis că nu e timp de pierdut. Merge cu mine până la Altaris.",
             ["Finn"] = "Ni s-a alăturat înainte de plecare. Poartă haine noi, din piele de mistreț, cusute de mama după eliberarea satului.",
         };
 
@@ -727,7 +727,7 @@ namespace FangsHonor.Sat
                     string zi = $"Ziua {ziua} · {d.ziSaptamana}, {d.zi} {d.luna}";
                     linii.Add((null, zi, Inalt(zi, true)));
                 }
-                int min = Mathf.RoundToInt(e.ora * 60f);
+                int min = Mathf.FloorToInt(e.ora * 60f + 0.05f);   // as the clock shows it
                 linii.Add(($"{min / 60 % 24:00}:{min % 60:00}", e.text, Inalt(e.text, false)));
             }
             Destroy(proba.viz.gameObject);

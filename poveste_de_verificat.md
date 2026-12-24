@@ -31,7 +31,7 @@ Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md`. Titlurile
 
 - **Capitolul întâi, „Douăzeci și șase de ierni”**: visul, Fratele Elian, harta Kaiei · rândurile 25–47.
 - **Capitolul al doilea, „Merinde și rămas-bun”**: cine vine, apoi rațiile, apoi plecarea · rândurile 49–76 · în anexă rațiile erau înainte; le-am pus după, ca numărul să fie pentru cei care chiar pleacă.
-- **Capitolul al treilea, „Până la stația de cai”**: podul (doar dacă l-ai luat cu lupta) și Rastul · rândurile 78–89.
+- **Capitolul al treilea, „Până la poșta regelui”** (era „Până la stația de cai”; schimbat la turul de probă, ca să aibă un singur nume): podul (doar dacă l-ai luat cu lupta) și Rastul · rândurile 78–89.
 - **Capitolul al patrulea, „Caii regelui”**: boierul, apoi drumul spre Altaris. „Ultimii trei nu s-au mai întors.” · rândurile 91–102.
 - **Lipsește capitolul al cincilea din anexă**, „Vatra mesagerilor”: locul lui nu există încă în joc.
 - Altă variantă pentru toate: o singură misiune, „Drumul spre Altaris”, cum era.
@@ -83,7 +83,16 @@ Autorul: „nimeni nu știe că cineva se poate naște legat de dragon. Ăsta es
 - **Ce e trezirea**: „E clipa în care se trezește darul dragonilor. Li se întâmplă foarte puținor oameni, tocmai la vârsta ta. Abia apoi se pot lega de un dragon.” (era „Unii oameni se nasc legați de dragoni. Legătura doarme în ei…”) · după `lore.md`: darul se trezește la 26 de ani, la foarte puțini, iar legământul vine după.
 - **Cât de puternică e**: „Iar ție ți-a spus până și numele lui. De o trezire atât de puternică n-am auzit niciodată.” (era „N-am auzit de nimeni care să fi vorbit cu un dragon înainte să se lege de el. Tu ești primul.”, care atrăgea atenția tocmai asupra secretului și se bătea cu hotărârea că Vale crede firesc să vorbească cu dragonul în vis) · altă variantă: replica veche, dacă autorul vrea ca lumea să se mire.
 
-**Lămurit de autor, tot pe 24 decembrie, seara:** Vale încă nu știe că e legat; i se pare normal să poată vorbi cu Osaryon în vis, dar ține asta ascuns și nu spune nimănui. De aici, în textele care urmează: Fratele Elian știe doar numele dragonului și că el l-a trimis pe Vale la Altaris; Finn, doar că a visat un dragon; că au stat de vorbă, Vale ține pentru el.
+**Lămurit de autor, tot pe 24 decembrie, seara:** Vale încă nu știe că e legat; i se pare normal să poată vorbi cu Osaryon în vis, dar ține asta ascuns și nu spune nimănui, „nici Elian”. Discuția cu Elian e rescrisă după hotărârea asta: el și Finn află doar că Vale a visat un dragon; cum îl cheamă, că i-a vorbit și că el l-a trimis la Altaris știu doar Vale și cartea lui. Replicile noi (propuse de Claude) sunt în joc, din turul de probă al rundei 1; rândul „Cât de puternică e” de mai sus a ieșit. `Surse/Baum/dialoguri.txt`, `elian_trezire`, `elian_ce`, `elian_altaris`; `Surse/Baum/misiuni_baum.txt`; `Assets/Scripts/Sat/CarteaJocului.cs`:
+
+- **Pe drum**, de față cu toți, Vale spune „Toamna, toate drumurile miros a frunze ude.” (era „Am visat iar ochiul acela. Auriu, ca focul.”) · `Assets/Scripts/Sat/ReplicileGrupului.cs`.
+
+- **Vale tace, Elian nu întreabă**: „Atât?” / „Atât.” / „Bine. Ce nu poți spune, nu spune.”, ca la al cincilea vis din Actul 1. În gând: „Restul nu i-l spun. Nici cum îl cheamă pe dragon, nici că am stat de vorbă cu el. În vis, o fi așa la toți.”
+- **Elian e sigur fiindcă a simțit-o**: „Am simțit-o azi-noapte, prin zidurile bisericii. N-am simțit niciodată una atât de puternică.”
+- **La Altaris îl trimite Elian**, la Cercul Luminii, iar Vale adaugă convoiul orcilor, pe care îl știe din Actul 1.
+- **Finn află de la Vale**, nu de la Elian: „Vale! Arăți de parcă te-a lovit un dragon în cap, în somn.” / „Cam așa ceva. Azi-noapte am visat unul.”
+- **Mama** nu mai aude că visul îl trimite: „Un vis, mamă. A trecut. Dar trebuie să plec la Altaris: convoiul orcilor merge într-acolo, iar ei nu știu nimic.”
+- **De hotărât, pentru mai târziu**: la curte, unde în povestea ta Elian tace despre Osaryon, el nu mai știe numele de la Vale. Propus: înțelege singur, pe drum, când vorbele șoptite de Vale îi dau în vileag pe morți; tace la curte, iar regelui îi spune ce crede: că nu e focul, ci moartea.
 
 ### Textele după regula Actului 1 (pasul 02b_texte al turei de noapte, 25 decembrie 2026)
 
@@ -145,7 +154,7 @@ Niciun nume de om sau de loc nou, nicio misiune nouă.
 ### Textele sigur greșite (pasul 11 al turei de noapte, 25 decembrie 2026)
 
 - **Mesagerii au plecat „după seceriș”**, nu „acum o lună” sau acum „treizeci și una de zile” · Tessa, Berta, tabla, misiunea · `Surse/Satuc/discutii.txt:62, 76, 86`, `misiuni.txt:12` · din anexă, 4.3: numai dusul până la Altaris ține cam o lună, deci după o lună nimeni nu s-ar mira că n-a venit · altă variantă: „acum două luni”.
-- **Boierul se prezintă și răspunde de stația regelui**: „Veniți din Baum, așadar. Eu sunt Dobromir și răspund de stația regelui.” · `Surse/Satuc/discutii.txt:18` · înainte zicea „Voi sunteți cei din Baum.”, fără să aibă de unde ști.
+- **Boierul se prezintă și răspunde de poșta regelui**: „Veniți din Baum, așadar. Eu sunt Dobromir și răspund de poșta regelui.” · `Surse/Satuc/discutii.txt:18` · înainte zicea „Voi sunteți cei din Baum.”, fără să aibă de unde ști.
 - **Finn, înainte să vorbești cu Elian**: „Douăzeci și șase de ani! Te-ai făcut bătrân, Vale.” / „Am avut și un vis. Întâi vorbesc cu fratele Elian, apoi îți spun și ție.” · `Surse/Baum/dialoguri.txt:179` · scris de Claude; înainte Finn știa de vis și de plecare de la Elian, deși Elian nu aflase.
 - **Bram, înainte să se știe că pleci**: „Vale! Hai mai aproape, că nu te aud de ciocan.” · `Surse/Baum/dialoguri.txt:234` · scris de Claude.
 - **Moara e încuiată noaptea** (18–6): „Morarul doarme; vine iar dimineața, la 6.” · `Surse/Baum/dialoguri.txt:370`.

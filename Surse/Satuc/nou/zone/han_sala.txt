@@ -8,8 +8,8 @@ copiaza=333.5,468 341,468 341,485 333.5,485|15.2,17.6|1|-90|0.5
 # șunca tăiată, mai puțin roșie
 brun=1460,320 1575,320 1575,490 1460,490|3|0.9|0.95
 
-# lumina focului, mai aurie decât roșcată, ca în sala tavernei (0,26 / 45 / 112)
+# lumina focului, mai aurie decât roșcată; cifrele sălii tavernei: luminozitate 0,26, culoare 45, claritate 112
 brun=0,0,1920,1080|6|1.0
 lumina=1.08
-saturatie=1.06
+saturatie=1.03
 claritate=108

@@ -37,6 +37,7 @@ namespace FangsHonor.Sat
             n.m_Text.fontStyle = FontStyles.Bold;
             n.m_Text.lineSpacing = -18f;
             n.m_Unde = Ui.Text("Unde", n.m_Rt, "", 24f, new Color(58f / 255f, 28f / 255f, 10f / 255f), TextAlignmentOptions.TopLeft, FonturiActul1.Caveat);
+            n.m_Unde.fontStyle = FontStyles.Bold;   // the thin strokes were lost on the bright sheet
             n.m_Unde.lineSpacing = -18f;
             var lm = LaMouse.Buton(im.gameObject, 1.03f);
             lm.intra += () => fisa?.Invoke(Misiunile.Prinsa?.misiune.titlu ?? "Misiuni", "<i>Un clic: cartea, la Misiuni.</i>");

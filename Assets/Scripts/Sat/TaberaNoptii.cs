@@ -259,13 +259,13 @@ namespace FangsHonor.Sat
             var n = Ui.Umbra(Ui.Text("Nume", r, TreburiTabara.Scurt(m.fisa.nume), 19f, Auriu, TextAlignmentOptions.BottomLeft, m_Tema.FontTitlu));
             n.textWrappingMode = TextWrappingModes.NoWrap;
             n.raycastTarget = false;
-            Ui.Pune(n.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0f), new Vector2(160f, 28f), new Vector2(78f, 2f));
+            Ui.Pune(n.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0f), new Vector2(152f, 28f), new Vector2(86f, 2f));
             var ce = Ui.Text("Ce face", r, "", 15f, Stins, TextAlignmentOptions.TopLeft, m_Tema.font);
             ce.raycastTarget = false;
             ce.enableAutoSizing = true;
             ce.fontSizeMin = 11f;
             ce.fontSizeMax = 15f;
-            Ui.Pune(ce.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 1f), new Vector2(160f, 30f), new Vector2(78f, -2f));
+            Ui.Pune(ce.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 1f), new Vector2(152f, 30f), new Vector2(86f, -2f));
             m_CeFace[m] = ce;
 
             var loc = TreburiTabara.Locul(m_Teren);

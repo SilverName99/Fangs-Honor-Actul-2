@@ -58,23 +58,29 @@ start=elian||elian_salut1,elian_salut2
 
 === elian_trezire
 elian: Vale. Ai fața cuiva care n-a dormit. Sau care a dormit prea adânc.
-vale trist: Am visat un dragon, frate Elian. Uriaș, cât un deal. Mi-a spus că îl cheamă Osaryon.
-elian speriat: Ți-a spus numele lui?
-elian: Atunci nu e un vis oarecare. E trezirea. Pentru ea m-a trimis Cercul aici, acum câțiva ani. Și era aici, la tine.
-> Ce e trezirea? -> elian_ce
-> Mi-a spus să merg la Altaris. -> elian_altaris
+vale trist: Am visat un dragon, frate Elian. Uriaș, cât un deal. Până acum îi vedeam doar ochiul. De data asta l-am văzut întreg.
+elian speriat: Întreg...
+vale (gând): Restul nu i-l spun. Nici cum îl cheamă pe dragon, nici că am stat de vorbă cu el. În vis, o fi așa la toți.
+elian: Atât?
+vale: Atât.
+elian: Bine. Ce nu poți spune, nu spune.
+elian: Dar nu e un vis oarecare, Vale. E trezirea. Pentru ea m-a trimis Cercul aici, acum câțiva ani. Și era la tine.
+> Trezirea? Ești sigur? -> elian_ce
+> Și acum ce fac? -> elian_altaris
 
 === elian_ce
+elian: Sunt sigur. Am simțit-o azi-noapte, prin zidurile bisericii. N-am simțit niciodată una atât de puternică.
 elian: E clipa în care se trezește darul dragonilor. Li se întâmplă foarte puținor oameni, tocmai la vârsta ta. Abia apoi se pot lega de un dragon.
-elian: Iar ție ți-a spus până și numele lui. De o trezire atât de puternică n-am auzit niciodată.
 -> elian_altaris
 
 === elian_altaris
-vale: Osaryon mi-a spus să merg la Altaris și să-i avertizez de convoiul orcilor.
-elian: Atunci acolo mergem. La Altaris e Cercul Luminii: ei știu ce e trezirea și ce trebuie să faci cu ea. Te duc eu la ei.
-elian zambet: Iar Finn vine și el. Zice că un oraș mare are multe lacăte.
+elian: Acum mergem la Altaris. Acolo e Cercul Luminii: ei știu ce urmează după o trezire. Te duc eu la ei.
+vale (gând): Tot acolo mă trimite și dragonul.
+vale: Într-acolo merge și convoiul orcilor, frate Elian. Cineva trebuie să le dea de veste celor din oraș.
+elian: Atunci ducem și vestea asta.
+elian zambet: Lui Finn spune-i tu. Nu-l ține nimeni acasă: un oraș mare are multe lacăte.
 vale: Când plecăm?
-elian: Când ești gata. Strânge merinde pentru drum: câte o rație de om pe zi. Dar nu zăbovi, Vale. Convoiul nu se oprește să ne aștepte.
+elian: Când ești gata. Strânge merinde pentru drum: câte o rație pe zi de fiecare om. Dar nu zăbovi, Vale. Convoiul nu se oprește să ne aștepte.
 ! semn=vorbit_elian
 
 === elian_salut1
@@ -94,14 +100,14 @@ elian: M-am rugat azi-dimineață pentru drumul nostru. Și pentru cei care răm
 elian trist: Satul încă doarme greu noaptea. Câteva zile de libertate nu șterg o jumătate de an de frică.
 
 === elian_vorba3
-elian: Cercul Luminii o să te întrebe multe. Să le spui ce ai văzut, întocmai cum ai văzut.
+elian: Cercul Luminii o să te întrebe multe. Spune-le ce poți. Ce nu poți spune, nu spune nici lor.
 
 meniu=elian|Spune-mi despre Cercul Luminii.|semn=vorbit_elian||elian_cerc|
 meniu=elian|Vreau să-ți spun ceva despre visul meu.|fara=vorbit_elian||elian_trezire|nou
 
 === elian_cerc
 elian: Sunt magii luminii, în capitală, lângă Inima Luminii. Au cele mai vechi cărți despre dragoni și despre cei treziți.
-elian: Altaris e departe: cam o lună călare. Pe jos, și mai mult. De aceea ne trebuie cai, de la sătucul de la apus.
+elian: Altaris e departe: cam o lună călare. Pe jos, și mai mult. De aceea ne trebuie cai, din sătucul de la apus.
 
 # ======================================================================== Kaia (și Ember)
 # Kaia îi dă lui Vale harta Sectorului 7, îi spune de garnizoana de la pod și de sătucul cu cai, apoi pleacă la Străjeri
@@ -116,8 +122,8 @@ vale: Am visat ceva, Kaia. Îi spun întâi Fratelui Elian, apoi mă întorc la 
 kaia: Du-te. Suntem prin pădure, eu și Ember.
 
 === kaia_harta
-kaia zambet: Te-ai trezit, deci. Ember a simțit ceva azi-noapte: a mârâit la cer până dimineață.
-vale: Plec la Altaris, Kaia. Trebuie să-i avertizez de convoi.
+kaia zambet: Ai venit, deci. Ember a simțit ceva azi-noapte: a mârâit la cer până dimineață.
+vale: Plec la Altaris, Kaia. Cineva trebuie să le spună de convoi.
 kaia: La Altaris... Am cercetat împrejurimile cu Ember, zilele astea. O să-ți prindă bine.
 kaia: Uite: harta Sectorului 7. Am însemnat pe ea tot ce am văzut.
 ! semn=harta_sector7;primiti=harta Sectorului 7
@@ -150,7 +156,7 @@ start=miriam||miriam_salut1,miriam_salut2
 
 === miriam_prima
 miriam: Te-ai trezit. Ai strigat prin somn azi-noapte, știi? Am stat lângă ușa ta până te-ai liniștit.
-vale trist: Am visat ceva, mamă. Trebuie să plec la Altaris.
+vale trist: Un vis, mamă. A trecut. Dar trebuie să plec la Altaris: convoiul orcilor merge într-acolo, iar ei nu știu nimic.
 miriam trist: Știam că o să vină ziua asta. Tatăl tău avea aceeași privire când pleca.
 miriam: Măcar să nu pleci cu mâna goală. Treci pe la mine dimineața, în bucătărie: îți dau pâine pentru drum.
 ! semn=vorbit_miriam
@@ -178,19 +184,19 @@ miriam zambet: Uite, două pâini, calde încă. Și o ploscă de apă. Să mi-o
 
 # ======================================================================== Finn
 # Elian și Finn merg sigur cu Vale (decis de autor).
-# de vis și de plecare știe de la Elian: până atunci, doar o vorbă
+# de vis și de plecare află de la Vale, după ce acesta a vorbit cu Elian: până atunci, doar o vorbă
 start=finn|fara=vorbit_finn,vorbit_elian|finn_inainte
 start=finn|fara=vorbit_finn|finn_vine
 start=finn||finn_salut
 
 === finn_inainte sfarsit
 finn zambet: Douăzeci și șase de ani! Te-ai făcut bătrân, Vale.
-vale: Am avut și un vis. Întâi vorbesc cu fratele Elian, apoi îți spun și ție.
+vale: Am și visat ceva. Întâi vorbesc cu Fratele Elian, apoi îți spun și ție.
 finn: Bine. Știi unde mă găsești.
 
 === finn_vine
-finn: Am auzit. Elian zice că te-a lovit un dragon în cap, în somn.
-vale: Cam așa ceva. Plec la Altaris.
+finn: Vale! Arăți de parcă te-a lovit un dragon în cap, în somn.
+vale: Cam așa ceva. Azi-noapte am visat unul. Plec la Altaris.
 finn zambet: Plecăm. Mama e bine acum, iar Roderick a zis că are grijă de ea și de Lina. Și Miriam mi-a cusut haine noi, din piele de mistreț: nu le stric prin sat.
 ! semn=vorbit_finn
 

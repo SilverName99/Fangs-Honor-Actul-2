@@ -10,7 +10,7 @@
 # Formatul (un text e ales după stare: primul care ține; gol la <când> = oricând):
 #   misiune=<id>|<titlul>|<despre ce e>|<1 = principală>|<capitolul, sau omul și locul>
 #   pas=<misiune>|<ce e de făcut>|<semnele care îl bifează, toate>|<id>|<doar când: altfel pasul nu există>
-#     semnele @plecat (pe drum spre Rast sau mai departe), @merge (chiar acum pe drum spre Rast) și @ratii (rații cât cere drumul mare) sunt stări ale jocului
+#     semnele @plecat (pe drum spre Rast sau mai departe), @merge (chiar acum pe drum spre Rast sau spre pod) și @ratii (rații cât cere drumul mare) sunt stări ale jocului
 #   acum= / facut= / sfat= / ajutor= / unde= / cine=<misiune>/<pas>|<când>|<textul>
 #     acum: pasul, cât e de făcut; facut: după; sfat: sub el, în carte; ajutor: vorba jocului; unde: pe pergamentul de sub
 #     monede; cine: omul la care duce acum (semnul de peste el)
@@ -22,13 +22,13 @@
 # începe când se încheie cel dinainte.
 
 # ======================================================================== Drumul
-misiune=drum1|Douăzeci și șase de ierni|Azi-noapte am visat un dragon. Osaryon, așa a zis că-l cheamă. M-a trimis la Altaris, să le spun de convoiul orcilor până nu ajunge la ei.|1|capitolul întâi
+misiune=drum1|Douăzeci și șase de ierni|Azi-noapte am visat un dragon. Osaryon, așa a zis că-l cheamă. M-a trimis la Altaris, să le spun de convoiul orcilor până nu ajunge la ei. Asta scriu doar aici.|1|capitolul întâi
 
 pas=drum1|Mă trezesc din vis.|trezit|vis|semn=trezit
 facut=drum1/vis||Am visat dragonul. Mi-a spus cum îl cheamă.
 
 pas=drum1|Îi spun Fratelui Elian.|vorbit_elian|elian
-facut=drum1/elian||I-am spus Fratelui Elian. E trezirea, zice. Vine cu mine la capitală.
+facut=drum1/elian||I-am spus Fratelui Elian că am visat un dragon. Atât. E trezirea, zice. Vine cu mine la capitală.
 sfat=drum1/elian||Dimineața e în biserică. După-amiaza citește pe scări.
 unde=drum1/elian|ora=5-14|E în biserică.
 unde=drum1/elian|ora=14-23|Citește pe scările bisericii.
@@ -38,9 +38,9 @@ cine=drum1/elian||elian
 pas=drum1|O caut pe Kaia, la focul ei din pădure.|harta_sector7|kaia
 facut=drum1/kaia||Kaia mi-a dat harta ei. Sătucul cu cai e la apus, dincolo de podul de piatră.
 sfat=drum1/kaia||Dimineața e la foc, până la zece. La amiază vânează. După-amiaza e iar la foc.
-unde=drum1/kaia|ora=5-10|E la focul ei din pădure.
+unde=drum1/kaia|ora=5-10|E acolo până la 10.
 unde=drum1/kaia|ora=10-14|E la vânătoare, până la 14.
-unde=drum1/kaia|ora=14-23|E la focul ei din pădure.
+unde=drum1/kaia|ora=14-23|E acolo până la 23.
 unde=drum1/kaia||Doarme la focul ei, până la 5.
 cine=drum1/kaia||kaia
 incheiere=drum1|semn=kaia_plecata|Am harta. Kaia a plecat la Străjeri.
@@ -75,7 +75,7 @@ unde=drum2/plecare|fara_stare=@ratii|Avem {ratii} din {trebuie} rații.
 unde=drum2/plecare||De pe harta Sectorului 7.
 incheiere=drum2||Am plecat spre Rast.
 
-misiune=drum3|Până la stația de cai|Kaia zice că la Rast e stația de cai a regelui. De acolo mergem călare.|1|capitolul al treilea
+misiune=drum3|Până la poșta regelui|Kaia zice că la Rast e poșta regelui, cu grajduri și cai. De acolo mergem călare.|1|capitolul al treilea
 
 pas=drum3|Trecem podul.|pod_liber|pod|semn=pod_liber
 facut=drum3/pod||Am bătut garnizoana de la podul de piatră. Drumul mare e liber.
@@ -89,7 +89,7 @@ unde=drum3/rast|semn=pod_liber|Podul e liber: pe drumul mare.
 unde=drum3/rast||Pe la pod sau pe ocoliș.
 incheiere=drum3||Am ajuns la caii regelui.
 
-misiune=drum4|Caii regelui|De la Rast plecau mesagerii regelui spre Altaris. Ultimii trei nu s-au mai întors. Boierul Dobromir răspunde de stație.|1|capitolul al patrulea
+misiune=drum4|Caii regelui|De la Rast plecau mesagerii regelui spre Altaris. Ultimii trei nu s-au mai întors. Boierul Dobromir răspunde de poștă.|1|capitolul al patrulea
 
 pas=drum4|Vorbim cu boierul despre cai.|animale|boier
 facut=drum4/boier||Boierul ne-a dat un cal și un zimbrac.

@@ -217,6 +217,22 @@ Rețeta stă lângă imagine (`Surse/Satuc/nou/zone/han_noapte.txt` e exemplul �
 
 La fiecare umbră scrie de câte ori era mai luminoasă partea dinspre soare și cât a mai rămas; ținta e cel mult 1,35, ca pe acoperișul tavernei din Baum. Exemple: `Surse/Satuc/nou/zone/han_noapte_umbre.txt` și `Surse/Satuc/nou/harta/piesa_conac_noapte.txt`.
 
+`termina_zona.py generata.png zona.png --reteta <rețeta.txt> [--verifica v.jpg]` face, din imaginea unui loc văzut de aproape, așa cum vine de la model, imaginea din joc (1920×1080). Fără nicio generare, loc cu loc, după rețetă:
+- acoperă sau copiază (`clona=`, `copiaza=`, și în oglindă), umple, luminează, stinge, schimbă culoarea unui loc; `brun=` întoarce spre brun roșul pe care Baumul nu-l are;
+- pune ce lipsește: un căpăstru atârnat în cui (`capastru=`), o urmă de cizmă în noroi, veche sau proaspătă (`urma=`);
+- scoate prim-planul din focalizare (`estompeaza=`), ca în Baum;
+- la sfârșit, pentru toată imaginea, `adancime=` face umbrele mai adânci, iar `claritate=`, `saturatie=` și `lumina=` o aduc la cifrele Baumului, pe care le și scrie.
+
+Exemplu: `Surse/Satuc/nou/zone/grajduri_zi.txt`.
+
+`noapte_zona.py model.png noapte.png --zi zona.png --reteta <rețeta.txt> [--verifica v.jpg]` e `noapte_din_model.py` pentru un loc văzut de aproape: noaptea vine de la model, peste ziua noastră, iar unealta o pune exact peste zi și îi dă lumina și culorile perechii din Baum. Cerul rămâne cum e. În rețetă:
+- `umbre-zi=` ridică toate umbrele soarelui dintr-un loc deodată, citind din zi unde e umbră; `umbra=`, `ca-lumina=` și `acopera=` sunt ale lui `umbra_zilei.py`;
+- `din-zi=` ia un loc din ziua noastră, cu culorile nopții, când modelul a pus ceva de la el (un horn străin); `cer-nou=` și `stele-doar=` repară cerul; `din-imagine=` ia un loc dintr-o altă generare;
+- `curba-loc=` lasă blana unui animal brună și noaptea, ca vacile Baumului; `genunchi=fin` păstrează firele unei coame în lumină;
+- `animal=`, cu `din-zi=` și `restul=`, face **a doua noapte** a aceluiași loc, fără credite: animalele stau ca ziua, iar restul e pixel cu pixel cealaltă noapte.
+
+Exemple: `Surse/Satuc/nou/zone/conac_noapte.txt` și `grajduri_noapte_devreme.txt`. Umbrele rămase se văd doar cu `--verifica` (noaptea luminată de două ori).
+
 `stele_din_baum.py noapte.png iesire.png --reteta <rețeta.txt>` pune pe cerul unei nopți noi stelele mărunte ale unei nopți din Actul 1, luate de acolo una câte una (`cer=`, `din=`, `cate=`). E pentru fâșiile înguste de cer, unde `noapte_ca_baum.py` pune puține și cu halou. Exemplu: `Surse/Satuc/nou/harta/harta_goala_noapte_stele.txt`.
 
 `piesa_luminata.py piesa_noapte.png iesire.png --zi piesa.png --lumini <lumini.txt>` e `noapte_luminata.py` pentru o piesă de pe hartă: aprinde geamurile și felinarele ei, iar în rest o lasă pixel cu pixel. Exemplu: `Surse/Satuc/nou/harta/piesa_han_lumini.txt`.

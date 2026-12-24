@@ -23,7 +23,8 @@ Devine `docs/glosar` al jocului după ce îl vede autorul. Numele marcate „pro
 Secretul (decis de autor): legătura dintre Vale și Osaryon e deja făcută, dar niciun text pe care îl vede jucătorul
 nu o spune și nu o lasă de înțeles. Nimeni nu știe că un om se poate naște legat de un dragon, încă nici Vale: lui i
 se pare normal să poată vorbi cu Osaryon în vis, dar ține asta ascuns și nu spune nimănui (autorul, 24 decembrie).
-Doar Fratele Elian știe numele dragonului și că el l-a trimis pe Vale la Altaris. Nimeni nu vorbește despre naștere.
+Nici Fratele Elian nu știe cum îl cheamă pe dragon, că i-a vorbit lui Vale sau că el l-a trimis la Altaris: Vale
+spune, cel mult, că a visat un dragon. Nimeni nu vorbește despre naștere.
 
 ## Lumea
 

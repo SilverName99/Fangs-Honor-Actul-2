@@ -1,6 +1,6 @@
 # Sătucul refăcut: ce trebuie schimbat ca imaginile noi să intre în joc
 
-Scris de etapa 1 (proba pe han), 24 decembrie 2026; adus la zi după judecată (runda 2) și de etapa 2, cu amândouă rundele ei (harta și piesele: partea 5). Etapele de artă nu ating jocul: nu rulează Unity, nu schimbă nimic în `Assets/`, nu schimbă uneltele care există și nici sursele vii ale sătucului (`Surse/Satuc/*.txt`). Aici se strânge, pentru pasul care pune sătucul în joc, tot ce are de schimbat. Fiecare etapă adaugă la sfârșit partea ei.
+Scris de etapa 1 (proba pe han), 24 decembrie 2026; adus la zi după judecată (runda 2), de etapa 2, cu amândouă rundele ei (harta și piesele: partea 5), și de etapa 3 (locurile de aproape și sala hanului: partea 6). Etapele de artă nu ating jocul: nu rulează Unity, nu schimbă nimic în `Assets/`, nu schimbă uneltele care există și nici sursele vii ale sătucului (`Surse/Satuc/*.txt`). Aici se strânge, pentru pasul care pune sătucul în joc, tot ce are de schimbat. Fiecare etapă adaugă la sfârșit partea ei.
 
 Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe imagini și se potrivesc din ochi în editor.
 
@@ -24,6 +24,8 @@ Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe
 | `pajiste_din_baum.py` | face o pajiște din iarba, pietricelele și pietrele hărților Baumului | harta goală |
 | `stele_din_baum.py` | pune pe un cer de noapte stelele mărunte ale Baumului | noaptea hărții goale |
 | `piesa_luminata.py` | aprinde geamurile și felinarele unei piese de pe hartă | hanul deschis, pe hartă |
+| `termina_zona.py` | face, din imaginea unui loc venită de la model, imaginea din joc: repară loc cu loc, scoate prim-planul din focalizare, o aduce la cifrele Baumului | zilele locurilor de aproape, sala hanului |
+| `noapte_zona.py` | pune noaptea făcută de model exact peste zi, îi ridică umbrele soarelui și îi dă lumina și culorile perechii din Baum; face și a doua noapte a unui loc, cu animalele ca ziua | nopțile locurilor de aproape |
 
 Câte un paragraf pentru fiecare e în `Tools/README.md`, la „Satul (Baum)”.
 
@@ -75,6 +77,8 @@ Imaginile finale au deja numele din plan. Se copiază **doar** `.png`-urile din 
 
 ### 3.1 `Surse/Satuc/han.txt` (zona)
 
+> **Întregi și la zi, rândurile hanului sunt în `han_nou.txt`** (partea 6): cu ușa sălii, cu banca și cu Berta afară doar între 6 și 11. Ce urmează aici e hanul singur, fără sală, cum a fost propus la etapa 1.
+
 Rândurile noi, pentru `zone/han.png` (1920×1080). Punctele sunt citite de pe imagine.
 
 ```
@@ -101,7 +105,7 @@ ceata=0.4|5|10|700|1080
 ```
 
 - Se scot cele două `lumina=` vechi (610|636 și 1210|596): erau pe imaginea veche.
-- Ușa, pentru sala hanului (M26, etapa interioarelor): `loc=sala|Sala hanului|han_sala` și `contur=sala|0.2266,0.6389 0.2656,0.6389 0.2656,0.7870 0.2266,0.7870` (ușa are 75×160 px; conturul se trage apoi pe forma ei, cu streașina). Noaptea, `blocat=` cu gândul lui Vale, ca la tavernă.
+- Ușa spre sala hanului: conturul tras pe forma ei, locul și ce e încuiat noaptea sunt la 6.3 și 6.4.
 - Dacă se schimbă ziua hanului, noaptea și hanul deschis se fac din nou cu comenzile din `README.md` („Ce s-a făcut din unealtă”); amândouă trebuie să stea exact peste zi. Atunci se sare pasul cu `--peste`, care păstrează noaptea de acum peste tot în afara frontonului din dreapta: noaptea nouă e `t2.png`, întreagă.
 - La 23, când hanul se stinge, nu se mișcă nimic pe ecran: în afara luminilor, `han_noapte_luminat.png` și `han_noapte.png` sunt la fel pixel cu pixel.
 
@@ -252,3 +256,103 @@ optiune=fantana|Pleacă||||
 Dacă o piesă trebuie mutată: `python Tools/img/sat_piese.py Surse/Satuc/satuc.txt --pagina _teste/editor/satuc_piese.html`. Pagina scrie doar rândurile `piesa=`. Linia `temelie=`, geamurile, luminile și fumul piesei mutate sunt în pixelii hărții și se mută de mână cu aceeași distanță.
 
 **De la pasul 11_texte (25 decembrie 2026)**: `han.txt` are acum `loc=banca`, `contur=banca` și `vorbeste=banca` (acolo se așteaptă fără bani). Conturul e tras pe hanul vechi; la hanul nou se trage din nou, pe banca de acolo, apoi se rulează `sat_imagini.py` pentru han.
+
+## 6. Locurile de aproape și sala hanului (etapa 3)
+
+Cinci locuri, fiecare ziua și noaptea, și o sală. Tot ce urmează e propus de Claude. Specificațiile au fost citite fără erori de `sat_imagini.py`, într-un folder de lucru; în Unity nu s-a încercat nimic. Punctele sunt citite de pe imagini.
+
+### 6.1 Imaginile de copiat
+
+Întâi, zonele vechi (`Surse/Satuc/zone/*.png`) trec în `Surse/Satuc/vechi2/zone/`; nu se șterg. Apoi:
+
+| Din `Surse/Satuc/nou/zone/` | În `Surse/Satuc/zone/` | Nr. din plan |
+|---|---|---|
+| `han.png`, `han_noapte.png`, `han_noapte_luminat.png` | cu același nume | M15–M17 |
+| `posta.png`, `posta_noapte.png` | la fel | M18, M19 |
+| `grajduri.png`, `grajduri_noapte.png`, `grajduri_noapte_devreme.png` | la fel | M20, M21; a treia e în plus |
+| `tarc.png`, `tarc_noapte.png`, `tarc_noapte_devreme.png` | la fel | M22, M23; a treia e în plus |
+| `conac.png`, `conac_noapte.png` | la fel | M24, M25 |
+| `han_sala.png` | la fel (vedere nouă) | M26 |
+
+Rețetele (`.txt`) de lângă ele rămân în `nou/`.
+
+### 6.2 Orele fiecărei imagini
+
+| Locul | Ziua | Noaptea | Între 21 și 5 |
+|---|---|---|---|
+| Hanul | `han.png` | `han_noapte.png`; **de la 18 la 23**, `han_noapte_luminat.png` | |
+| Casa mesagerilor | `posta.png` | `posta_noapte.png` | |
+| Grajdurile | `grajduri.png` | `grajduri_noapte_devreme.png` (caii la jgheab, câinele culcat) | `grajduri_noapte.png` (caii strânși la gard, câinele în picioare, urme proaspete) |
+| Țarcul | `tarc.png` | `tarc_noapte_devreme.png` (zimbracii în picioare) | `tarc_noapte.png` (dorm toți patru) |
+| Conacul | `conac.png` | `conac_noapte.png` | |
+| Sala hanului | `han_sala.png` | aceeași: obloanele sunt închise, lumina e a focului | |
+
+- În joc, noaptea vine treptat peste zi între 18:30 și 22 și pleacă între 4:30 și 7:30. De aceea grajdurile și țarcul au două nopți: dacă animalele s-ar muta odată cu lumina, cele de zi s-ar vedea prin cele de noapte, ca niște umbre.
+- **Cele două rânduri `varianta_fundal=…|21|5|…` ale aceleiași imagini se pun amândouă.** Cel cu `noapte` schimbă noaptea; cel cu `zi` acoperă ziua de dedesubt, care se mai vede prin noapte până la 22 și de la 4:30.
+- 21 și 5 sunt orele discuției „Gardul cailor” (`ora=21-5`) și ale lui Odo: cât e el la grajduri, caii sunt liniștiți. Dacă se schimbă acolo, se schimbă și aici.
+- La fiecare loc, noaptea stă exact peste zi (cel mult 0,26 px). Dacă se schimbă ziua, noaptea se face din nou, cu comanda din capul rețetei ei; „devreme” se face după cealaltă.
+
+### 6.3 Specificațiile
+
+Fiecare fișier `Surse/Satuc/nou/<loc>_nou.txt` ia locul lui `Surse/Satuc/<loc>.txt`, **întreg**: din cel vechi rămân doar notele. În căi, `Surse/Satuc/nou/` devine `Surse/Satuc/`. Id-urile locurilor, ale oamenilor și ale discuțiilor sunt cele de acum, deci misiunile și textele merg mai departe. Conturul băncii e deja tras pe hanul nou.
+
+| Fișierul | Ce aduce nou | Unde stau oamenii |
+|---|---|---|
+| `han_nou.txt` | varianta luminată, ușa sălii (6.4), banca, firma care se leagănă | Berta, 6–11, la stânga ușii, ca ușa să rămână liberă |
+| `posta_nou.txt` | tabla, flamura în vânt, focul din vatră (17–22), fumul (6–22) | Tessa, 7–19, în curte, între ținte și tablă |
+| `grajduri_nou.txt` | gardul cu urme (contur pe forma lui), steagul în vânt, cele două felinare (18–23), lilieci | Odo, 5–21, în spatele gardului |
+| `tarc_nou.txt` | licurici și lilieci, ceața de dimineață; rândurile șopronului cu șaua, gata, dar oprite cu `#` | Frida, 6–19, în spatele gardului |
+| `conac_nou.txt` | steagul în vânt, cele două fumuri, lilieci | Dobromir, 8–20, pe alee, lângă trepte; ușa rămâne liberă |
+| `han_sala_nou.txt` | **vedere nouă**: `Surse/Satuc/han_sala.txt` | Berta, 11–23, la tejghea |
+
+- **Se pierd din cele vechi**, fiindcă erau pe imaginile vechi: locurile fumurilor și ale luminilor, `contur=tabla`, `contur=gard_cai`, `contur=banca` și locurile oamenilor. La grajduri și la țarc nu mai iese niciun fum; la țarc și la conac nu mai arde nicio lumină.
+- **Prim-planul** (`primplan=`) e gardul, stâlp cu stâlp și scândură cu scândură, poarta, zidul scund, tejgheaua și masa: oamenii stau în spatele lor.
+- **Felinarele grajdurilor** ard în imaginea de zi și sunt stinse în cea de noapte: noaptea le aprinde jocul, de la 18 la 23. **Vatra de la casa mesagerilor** are ziua doar jar, noaptea e rece; focul îl face tot jocul.
+- **Banca de legat caii** de la casa mesagerilor e goală: calul înșeuat al Tessei e o poză separată, de la etapa oamenilor.
+- Oamenii de acum (`Surse/Satuc/oameni/`) sunt puși la mărimea și la locul potrivite pe imaginile noi (`planse/31_oamenii_la_locuri.jpg`). Când vin pozele lor de lucru, se schimbă doar fișierul; mărimea se potrivește din nou. La han, Berta are deja poza ei nouă (`oameni/hangita_matura.png`), iar la tejghea stă, până vine cea potrivită, `oameni/hangita_model.png`: amândouă se copiază în `Surse/Satuc/oameni/`.
+- În `han_sala_nou.txt` sunt gata, oprite cu `#`, și locurile pentru Tessa pe bancă (19–22) și Odo la masă (19–21), fiindcă n-au încă pozele așezate. Când intră, orele lor de la posta și de la grajduri trebuie să nu se suprapună: Odo stă acolo până la 21.
+
+### 6.4 Ușa sălii hanului
+
+E ușa din stânga, sub streașina mică. Conturul, în părți din imagine, e tras pe ușă, pe prag și pe cele două trepte:
+
+```
+loc=han_sala|Sala hanului|han_sala
+contur=han_sala|0.2260,0.6259 0.2651,0.6315 0.2651,0.7898 0.2578,0.7944 0.2510,0.8074 0.2505,0.8296 0.2240,0.8241 0.1880,0.8222 0.1880,0.8056 0.2026,0.7981 0.2026,0.7861 0.2260,0.7852
+```
+
+Rânduri noi în celelalte fișiere:
+
+```
+# Surse/Baum/sat.txt, sub view=conac și, la sunete, sub sound=han
+view=han_sala|Sala hanului|han|Surse/Satuc/han_sala.txt|Assets/Art/Satuc/HanSala|1
+sound=han_sala|Assets/Audio/Baum/ambianta/casa.mp3|Assets/Audio/Baum/ambianta/casa.mp3|1|1|0|0||
+
+# Surse/Baum/program.txt, sub p=han
+p=han_sala|11:00|23:00|Berta e la tejghea
+p=han_sala|23:00|06:00|Hanul e închis
+```
+
+### 6.5 Ce e încuiat noaptea
+
+- **Sala hanului, de la 23 la 6**, cu rândul care e deja în `han_nou.txt`. Ține cât ține rândul „Hanul e închis” din `program.txt`, deci cele două intră odată:
+  `blocat=han_sala|han_sala|Hanul e închis|Ușa e zăvorâtă pe dinăuntru și nu mai arde nicio lumină. Berta deschide la 6.`
+- **La celelalte patru locuri nu e nimic de încuiat**: ușile lor se văd, dar nu duc nicăieri. Noaptea pleacă oamenii: Tessa și Frida la 19, Dobromir la 20, Odo la 21.
+- Banca, tabla și gardul cailor se pot apăsa la orice oră.
+
+### 6.6 Texte de potrivit (pentru echipa de poveste)
+
+- **Berta la tejghea** (`hangita_tejghea`) spune acum discuția `hangita`, aceeași ca afară, care începe cu „ne iese în prag cu o pâine caldă”. Pentru sală trebuie altă primă replică.
+- **„Caii pasc liniștiți”** (Gardul cailor, ziua): în imagine mănâncă la jgheab.
+- **Șopronul țarcului**: căpestre atârnate și o singură șa lungă, pentru doi, pe o capră. Când i se scrie un text, se scoate `#` din fața celor trei rânduri `sopron` din `tarc_nou.txt`.
+- **În sală**, la masa mesagerilor sunt puse trei locuri: trei castroane, trei căni, trei linguri. Pe tablă, ultimele trei nume n-au nimic scris lângă ele. Se poate spune ceva la clic; acum masa nu e loc de apăsat.
+
+### 6.7 De privit în Unity, după ce intră
+
+1. **Seara, de la 18:30 la 22, și dimineața, de la 4:30 la 7:30**, la grajduri și la țarc: niciun animal să nu se vadă dublu, iar la 21 și la 5 schimbarea să fie scurtă (o secundă).
+2. **Oamenii în spatele gardului**: Odo și Frida să se vadă printre scânduri, nu peste ele.
+3. **Ușa hanului**: se aprinde pe forma ei; Berta, afară până la 11, nu stă peste ea. La 23, cu grupul în sală, să se întâmple ca la taverna din Baum.
+4. **Tejgheaua**: Berta să stea în spatele ei, cu ulciorul, pâinea și lumânarea în față.
+5. **Focul și luminile**: vatra mesagerilor, felinarele grajdurilor, focul și lumânările din sală, peste cele pictate.
+6. **Steagurile și firma**, în vânt: fără margine dublă la capătul de jos.
+7. **Umbra de sub tălpi** (2.2), la toți oamenii.

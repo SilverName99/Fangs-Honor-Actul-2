@@ -141,7 +141,7 @@ namespace FangsHonor.Sat
                 im.preserveAspect = true;
                 im.raycastTarget = false;
                 Ui.Pune(im.rectTransform, Vector2.up, Vector2.up, new Vector2(48f, 48f), new Vector2(x, -y));
-                m_Dulap.Scrie(f, nume[k], 16.5f, are ? Dulapul.Verde : Dulapul.MaroText, TextAlignmentOptions.MidlineLeft, x + 53f, y, lat / 3f - 54f, 48f, are);
+                m_Dulap.Scrie(f, nume[k], are ? 15f : 16.5f, are ? Dulapul.Verde : Dulapul.MaroText, TextAlignmentOptions.MidlineLeft, x + 53f, y, lat / 3f - 54f, 48f, are);
             }
         }
 

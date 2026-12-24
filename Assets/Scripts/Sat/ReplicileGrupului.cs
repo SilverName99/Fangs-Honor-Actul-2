@@ -27,7 +27,7 @@ namespace FangsHonor.Sat
             ("Fratele Elian", "Altaris trebuie să afle de convoi înaintea primei zăpezi."),
             ("Fratele Elian", "Pas cu pas, frate. Drumul e lung."),
             ("Vale", "Să nu ne oprim până la apus."),
-            ("Vale", "Am visat iar ochiul acela. Auriu, ca focul."),
+            ("Vale", "Toamna, toate drumurile miros a frunze ude."),
             ("Vale", "Kaia o fi ajuns la hotar. Să nu întârziem nici noi."),
             ("Bram", "Dacă se rupe o cataramă, o repar diseară, la foc."),
             ("Kaia și Ember", "Ember a simțit ceva în pădure. Țineți-vă aproape."),

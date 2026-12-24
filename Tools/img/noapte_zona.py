@@ -24,6 +24,9 @@ Rețeta: câte o opțiune pe rând, „cheie=valoare”; # = notă; o cheie se p
                              de zi în restul imaginii: pentru ce a adăugat modelul de la el (un horn străin). Tonul se
                              potrivește cu ce e în jur, separat la lucrurile calde (paie, lemn) și la cele reci
                              (dealuri, piatră);
+- animal=<poligon ziua>|<poligon noaptea>[|pană]    animalul din ziua noastră, pe locul lui de zi, cu lumina și culorile pe
+                             care modelul le-a dat noaptea aceluiași animal, oriunde stă în imaginea lui: pentru o noapte în
+                             care nu s-a mișcat încă (locul de sub el se ia cu din-zi=);
 - din-imagine=<fișier>|<poligon>|r,g,b|r,g,b|y1,y2[|pană[|prag]]    locul vine dintr-o altă generare a aceleiași imagini
                              (aceeași așezare), cu canalele înmulțite cu primele trei numere sus (la y1) și cu celelalte
                              jos (la y2); numai ce e mai albastru decât prag (-0.15) acolo: depărtările din spatele unor
@@ -41,14 +44,20 @@ Rețeta: câte o opțiune pe rând, „cheie=valoare”; # = notă; o cheie se p
 - tonuri=0.6, contrast=1     cât se apropie împărțirea luminii și contrastul mărunt de ale perechii (0–1);
 - curba=u1:u2 u1:u2 …        unde ajunge fiecare treaptă de cald–rece (logaritmul lui roșu/albastru; 0 = gri, 0.5 = brun,
                              -0.7 = albastru-gri), în locul celei citite din pereche;
+- curba-loc=<poligon>|u1:u2 u1:u2 …[|pană]    altă curbă într-un loc: blana unui animal, care își ține brunul noaptea, ca
+                             vacile din Baum; iarba din poligon rămâne la curba ei;
 - verde=1                    cât se apropie verdele de al perechii (0–1);
+- genunchi=fin               luminile prea tari coboară cu desenul lor cu tot (firele unei coame, fibra unui stâlp); fără
+                             el, ce trece mult peste luminile Baumului ajunge la o singură treaptă, ca o pată;
 - nuanta=<poligon>|cald,verde[|pană], piatra=<poligon>|K[|pană], ridica=<poligon>|K[|pană], potoleste=<poligon>|V,
   sterge-culoare=<poligon>|K[|pană]   (K = cât din culoare rămâne), sclipiri=V, fara-sclipiri=<poligon>;
 - vopseste=<poligon>|cald,verde[|cat[|pană]]    toată culoarea din poligon adusă la una singură (lumina rămâne cum e): aurul
                              de pe un steag, pe care modelul l-a făcut pe jumătate verde;
 - estompeaza=<poligon>|raza[|lumină], urma=…     ca la termina_zona.py: prim-planul scos din focalizare ca ziua, urmele
                              de cizme din noroi;
-- stele-doar=<poligon>       stelele rămân numai în poligon (nu pe dealuri, nu sub copaci).
+- stele-doar=<poligon>       stelele rămân numai în poligon (nu pe dealuri, nu sub copaci);
+- restul=<noapte.png>|<poligon>[|pană]    afară din poligon, imaginea e altă noapte gata făcută a aceluiași loc: două nopți
+                             care se schimbă între ele la o oră diferă doar unde s-a mișcat ceva.
 """
 import argparse
 import os
@@ -69,7 +78,7 @@ import umbra_zilei as uz  # noqa: E402
 
 GRI = np.float32([0.299, 0.587, 0.114])
 W, H = 1920, 1080
-MULTE = ('cer-nou', 'din-zi', 'din-imagine', 'clona', 'muta', 'umbre-zi', 'neteda', 'ton-ca', 'nuanta', 'piatra', 'ridica', 'potoleste', 'sterge-culoare', 'vopseste',
+MULTE = ('cer-nou', 'din-zi', 'animal', 'din-imagine', 'clona', 'muta', 'umbre-zi', 'neteda', 'ton-ca', 'curba-loc', 'nuanta', 'piatra', 'ridica', 'potoleste', 'sterge-culoare', 'vopseste',
          'fara-sclipiri', 'estompeaza', 'urma')
 
 
@@ -191,8 +200,53 @@ def din_zi(rgb, zi, nou, m, afara, pana):
         ales = (afara & (g > 0.9)).astype(np.float32)
         muta += intins(dif, ales, ((18, 6), (45, 12), (110, 30), (300, 90))) * g[..., None]
     loc = np.clip(nou * np.exp(np.clip(cv2.GaussianBlur(muta, (0, 0), 2.0), -0.9, 0.9)), 0, 1)
+    culori = []                                                     # a colour read from too few points: single stray dots
+    for ax in nm.axe(loc.astype(np.float32)):
+        med = cv2.medianBlur(ax.astype(np.float32), 5)
+        culori.append(np.where(np.abs(ax - med) > 0.25, med, ax))
+    loc = nm.din_axe(*culori, loc @ GRI)
     p = cv2.GaussianBlur(m.astype(np.float32), (0, 0), pana)[..., None]
     return (rgb * (1 - p) + loc * p).astype(np.float32)
+
+
+def dupa_lumina(val, lum, m):
+    """The middle value at each level of light, over the points of the mask."""
+    v, l = val[m], lum[m]
+    trepte = np.quantile(l, np.linspace(0, 1, 13))
+    la = 0.5 * (trepte[1:] + trepte[:-1]) + np.arange(12) * 1e-5
+    y = np.float32([np.median(v[(l >= x) & (l <= z)]) for x, z in zip(trepte[:-1], trepte[1:])])
+    return la, np.convolve(np.pad(y, 1, 'edge'), [0.25, 0.5, 0.25], 'valid')
+
+
+def animal(rgb, zi, model, text):
+    """An animal of our day kept where it stands by day, with the light the model gave the same animal at night: the same
+    share of dark and light (quantiles, on a bounded slope), at each level of light the night's tint (a pale mane is
+    greyer than the coat), and less than half of what sets a spot apart by day from the others of its light."""
+    b = [t.strip() for t in text.split('|')]
+    mz, mn = nb.masca_poligoane(b[0], W, H), nb.masca_poligoane(b[1], W, H)
+    lz, ln = np.log(np.maximum(zi @ GRI, 4 / 255.0)), np.log(np.maximum(model @ GRI, 4 / 255.0))
+    q = np.linspace(0.03, 0.97, 24)
+    a, c = np.quantile(lz[mz], q), np.quantile(ln[mn], q)
+    a = np.maximum.accumulate(a + np.arange(24) * 1e-4)
+    s = np.clip(np.diff(c) / np.maximum(np.diff(a), 1e-3), 0.35, 1.3) * np.diff(a)
+    c2 = np.r_[0, np.cumsum(s)]
+    c2 += np.median(c) - np.median(c2)
+    llum = np.where(lz < a[0], c2[0] + 0.7 * (lz - a[0]), np.where(lz > a[-1], c2[-1] + 0.4 * (lz - a[-1]), np.interp(lz, a, c2)))
+    ax_z, ax_n = nm.axe(cv2.GaussianBlur(zi, (0, 0), 1.0)), nm.axe(cv2.GaussianBlur(model, (0, 0), 1.0))
+    culori = []
+    for vz, vn in zip(ax_z, ax_n):
+        rest = vz - np.interp(lz, *dupa_lumina(vz, lz, mz))
+        culori.append(np.clip(np.interp(llum, *dupa_lumina(vn, ln, mn)) + 0.4 * rest, *np.quantile(vn[mn], (0.04, 0.96))))
+    # the day's picture has a light edge around things: at night the ground beside the animal is as light as a little farther
+    mare = cv2.dilate(mz.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    afara = (~mare).astype(np.float32)
+    lum = rgb @ GRI
+    jur = cv2.GaussianBlur(lum * afara, (0, 0), 5) / np.maximum(cv2.GaussianBlur(afara, (0, 0), 5), 1e-3)
+    inel = cv2.GaussianBlur((mare & (jur > 0)).astype(np.float32), (0, 0), 1.0)
+    k = np.where(lum > 1.15 * jur, 1.15 * jur / np.maximum(lum, 1e-4), 1.0)
+    rgb = rgb * (1 + (k - 1) * inel)[..., None]
+    p = moale(b[0], float(b[2]) if len(b) > 2 else 0.8)[..., None]
+    return np.clip(rgb * (1 - p) + nm.din_axe(*culori, np.exp(llum)) * p, 0, 1).astype(np.float32), mz
 
 
 def din_imagine(rgb, text):
@@ -276,6 +330,19 @@ def curba(x, puncte):
     a = np.float32([[float(v) for v in p.split(':')] for p in puncte.split()])
     y = np.interp(x, a[:, 0], a[:, 1])
     return np.where(x < a[0, 0], x + a[0, 1] - a[0, 0], np.where(x > a[-1, 0], a[-1, 1] + 0.6 * (x - a[-1, 0]), y))
+
+
+def genunchi_fin(rgb, unde, de_la, varf):
+    """nb.genunchi with the drawing kept: the bend is read on the softened picture (its edges held), so a mane or the light
+    side of a post comes down whole, with its hairs and its grain, and does not end in one flat step."""
+    mx = rgb.max(-1)
+    x = np.log(mx + 0.01).astype(np.float32)
+    larg = cv2.bilateralFilter(x, -1, 0.5, 6)
+    baza = np.maximum(np.exp(larg) - 0.01, 1e-4)
+    f = np.where(baza > de_la, (de_la + (varf - de_la) * np.tanh((baza - de_la) / (varf - de_la))) / baza, 1.0)
+    t = np.clip((baza - de_la) / (varf - de_la), 0, 1)
+    f = np.where(unde, f * np.exp(-0.35 * t * (x - larg)), 1.0)     # the drawing itself a little calmer up there
+    return nb.genunchi(rgb * f[..., None], unde, varf, varf + 0.12)
 
 
 def ca_perechea(x, lum, m, xp, lp, mp, cat):
@@ -372,6 +439,10 @@ def main():
         rgb = nm.din_axe(uu + (np.median(u[mb_]) - cv2.GaussianBlur(u, (0, 0), 8)) * p,
                          gg + (np.median(g[mb_]) - cv2.GaussianBlur(g, (0, 0), 8)) * p, lum)
 
+    for t in r['animal']:                                           # after the shadows: they lie on the ground, not on it
+        rgb, m = animal(rgb, zi, model, t)
+        regiuni.append(m)
+
     # ---- the land towards the pair's night; the sky is already right
     cer = cerul(rgb, r.get('cer'), float(r.get('prag-cer', -0.62)))
     if 'stele-doar' in r:
@@ -391,10 +462,16 @@ def main():
     portocaliu = np.clip((0.62 - gs / np.maximum(us, 0.05)) / 0.28, 0, 1) * np.clip((us - 0.15) / 0.25, 0, 1)
     gs2 = gs * (1 + (np.clip(un / np.maximum(us, 0.05), 0.12, 1) - 1) * portocaliu)
     gn = ca_perechea(gs2, lum, m, gp, plum, mp, float(r.get('verde', 1.0)))
+    for t in r['curba-loc']:
+        b = t.split('|')
+        p = moale(b[0], float(b[2]) if len(b) > 2 else 1.5) * np.clip((0.08 - gs) / 0.1, 0, 1)      # not the grass round it
+        un = un * (1 - p) + curba(us, b[1]) * p
+        gn = gn * (1 - p) + (0.25 * gs + 0.04) * p
     rgb = nm.din_axe(un + 0.6 * (u - us), gn + 0.6 * (g - gs), lum)
     rgb = nb.ca_tonurile(rgb, pamant > 0.5, v, pl[vp], float(r.get('tonuri', 0.6)))
     rgb, marire = nb.cu_contrastul(rgb, pamant > 0.5, v, pl, vp, float(r.get('contrast', 1.0)), 1.0)
-    rgb = nb.genunchi(rgb, pamant > 0.5, min(float(np.quantile(pl[vp], 0.995)), 0.46), 0.60)
+    de_la = min(float(np.quantile(pl[vp], 0.995)), 0.46)
+    rgb = (genunchi_fin if r.get('genunchi') == 'fin' else nb.genunchi)(rgb, pamant > 0.5, de_la, 0.60)
     rgb = cerul_lui * cer[..., None] + rgb * pamant[..., None]
     for t in r['nuanta']:
         rgb = nc.nuanta_mutata(rgb, t, W, H, 1.0)
@@ -435,6 +512,11 @@ def main():
         fara |= sters
         rgb = nc.sclipiri(rgb, tot, float(r['sclipiri']), 1.0, fara | (cer > 0.3))
     rgb = np.clip(rgb, 0, 1)
+    if 'restul' in r:
+        b = [t.strip() for t in r['restul'].split('|')]
+        p = moale(b[1], float(b[2]) if len(b) > 2 else 4.0)[..., None]
+        p[p < 0.004] = 0
+        rgb = nb.incarca(b[0])[..., :3] * (1 - p) + rgb * p
     Image.fromarray((rgb * 255 + 0.5).astype(np.uint8)).save(a.iesire, optimize=True)
     if a.verifica:
         z = (np.clip(rgb * 2.0, 0, 1) * 255).astype(np.uint8)

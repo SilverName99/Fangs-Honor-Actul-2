@@ -15,7 +15,7 @@ MonoBehaviour:
   misiuni:
   - id: drum1
     titlu: "Dou\u0103zeci \u0219i \u0219ase de ierni"
-    text: "Azi-noapte am visat un dragon. Osaryon, a\u0219a a zis c\u0103-l cheam\u0103. M-a trimis la Altaris, s\u0103 le spun de convoiul orcilor p\xE2n\u0103 nu ajunge la ei."
+    text: "Azi-noapte am visat un dragon. Osaryon, a\u0219a a zis c\u0103-l cheam\u0103. M-a trimis la Altaris, s\u0103 le spun de convoiul orcilor p\xE2n\u0103 nu ajunge la ei. Asta scriu doar aici."
     dela: "capitolul \xEEnt\xE2i"
     principala: 1
     despre: []
@@ -46,7 +46,7 @@ MonoBehaviour:
       acum: []
       facut:
       - cere: 
-        text: "I-am spus Fratelui Elian. E trezirea, zice. Vine cu mine la capital\u0103."
+        text: "I-am spus Fratelui Elian c\u0103 am visat un dragon. At\xE2t. E trezirea, zice. Vine cu mine la capital\u0103."
       sfat:
       - cere: 
         text: "Diminea\u021Ba e \xEEn biseric\u0103. Dup\u0103-amiaza cite\u0219te pe sc\u0103ri."
@@ -75,11 +75,11 @@ MonoBehaviour:
       ajutor: []
       unde:
       - cere: ora=5-10
-        text: "E la focul ei din p\u0103dure."
+        text: "E acolo p\xE2n\u0103 la 10."
       - cere: ora=10-14
         text: "E la v\xE2n\u0103toare, p\xE2n\u0103 la 14."
       - cere: ora=14-23
-        text: "E la focul ei din p\u0103dure."
+        text: "E acolo p\xE2n\u0103 la 23."
       - cere: 
         text: "Doarme la focul ei, p\xE2n\u0103 la 5."
       cine:
@@ -168,8 +168,8 @@ MonoBehaviour:
         text: De pe harta Sectorului 7.
       cine: []
   - id: drum3
-    titlu: "P\xE2n\u0103 la sta\u021Bia de cai"
-    text: "Kaia zice c\u0103 la Rast e sta\u021Bia de cai a regelui. De acolo mergem c\u0103lare."
+    titlu: "P\xE2n\u0103 la po\u0219ta regelui"
+    text: "Kaia zice c\u0103 la Rast e po\u0219ta regelui, cu grajduri \u0219i cai. De acolo mergem c\u0103lare."
     dela: capitolul al treilea
     principala: 1
     despre: []
@@ -215,7 +215,7 @@ MonoBehaviour:
       cine: []
   - id: drum4
     titlu: Caii regelui
-    text: "De la Rast plecau mesagerii regelui spre Altaris. Ultimii trei nu s-au mai \xEEntors. Boierul Dobromir r\u0103spunde de sta\u021Bie."
+    text: "De la Rast plecau mesagerii regelui spre Altaris. Ultimii trei nu s-au mai \xEEntors. Boierul Dobromir r\u0103spunde de po\u0219t\u0103."
     dela: capitolul al patrulea
     principala: 1
     despre: []

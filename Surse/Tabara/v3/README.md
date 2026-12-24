@@ -1,8 +1,33 @@
 # Tabăra v3: fiecare pe salteaua lui, în jurul focului (24 decembrie 2026)
 
-Cerut de autor pe 24 decembrie: câte 4 imagini pentru fiecare, ca ale lui Vale, fiecare cu locul și poziția lui la foc. **Deocamdată doar Fratele Elian**; ceilalți, după ce dă autorul verde.
+Cerut de autor pe 24 decembrie: câte 4 imagini pentru fiecare, ca ale lui Vale, fiecare cu locul și poziția lui la foc. Întâi Elian; apoi, după „Da, toți patru”, Finn, Roderick, Bram și arcașa. **Toate sunt gata**; în joc intră cu pasul TAB (`_teste/revizie/runda2/ramuri/LIPIRE_TAB.md`).
 
-## Ce e gata
+**Kaia și Ember** au doar imaginile vechi: Kaia pleacă la Străjeri și nu merge acum cu grupul.
+
+## Tabăra nouă, de privit
+
+În `planse/`, la mărimea din joc, desenate din chiar cifrele jocului:
+- `tabara_noua_1_stau.png`: în pădure, toți șase;
+- `tabara_noua_2_dorm.png`: aceiași, adormiți pe loc;
+- `tabara_noua_3_ploaie.png`: pe ploaie;
+- `tabara_noua_4_camp.png`: pe câmp;
+- `tabara_noua_5_trei.png`: doar Vale, Elian și Finn.
+
+`locuri.png` și planșele `*_tabara*.png` ale fiecăruia sunt propuneri mai vechi, cu alte locuri.
+
+## Fiecare, pe scurt
+
+Fiecare are patru imagini, `sta`, `sta ploaie`, `doarme`, `doarme ploaie`, în folderul lui; toate au 1774×887, cu fundal transparent și aceeași margine a saltelei.
+
+- **Vale**: în stânga focului, din profil, pe jumătate întins. Imaginile sunt ale autorului.
+- **Fratele Elian**: după foc, în dreapta, cu ceaiul în mâini. Mai jos, pe larg.
+- **Finn**: după foc, în stânga; cioplește o lingură. Doarme pe burtă, cu cuțitașul sub pernă. [`finn/RETETA.md`](finn/RETETA.md)
+- **Roderick**: în dreapta focului, din profil; își șterge sabia. Doarme rezemat de raniță. [`roderick/RETETA.md`](roderick/RETETA.md)
+- **Bram**: în față, în dreapta, cu spatele la noi; repară o platoșă. Doarme pe spate, cu toporul alături. [`bram/RETETA.md`](bram/RETETA.md)
+- **Arcașa (Tessa)**: în față, în stânga, pe jumătate din spate; se uită de-a lungul unei săgeți. Doarme pe o parte, cu fața la noi. Nu e încă în grup. [`arcasa/RETETA.md`](arcasa/RETETA.md)
+- **Fundalurile**: pădurea și câmpul, cu focul aprins, stins și pe ploaie, doar cu focul și oala. [`fundal/RETETA.md`](fundal/RETETA.md)
+
+## Fratele Elian: ce e gata
 
 | Fișier | Ce e |
 |---|---|
@@ -11,7 +36,7 @@ Cerut de autor pe 24 decembrie: câte 4 imagini pentru fiecare, ca ale lui Vale,
 | `elian/doarme.png` | doarme pe spate, cu mâinile împreunate, ca în Actul 1 |
 | `elian/doarme ploaie.png` | la fel, sub manta |
 
-Toate au 1774×887, cu fundal transparent. Salteaua are aceleași margini și aceeași linie de jos ca a lui Vale. „sta ploaie” cade peste „sta”, iar „doarme ploaie” peste „doarme”, cu abateri de cel mult 2 pixeli (la mărimea din joc, sub un pixel). Nu sunt puse în joc.
+Toate au 1774×887, cu fundal transparent. Salteaua are aceleași margini și aceeași linie de jos ca a lui Vale. „sta ploaie” cade peste „sta”, iar „doarme ploaie” peste „doarme”, cu abateri de cel mult 2 pixeli (la mărimea din joc, sub un pixel).
 
 **De știut:** la „doarme”, pătura îi ajunge până la brâu, sub mâini, nu până la piept, cum fusese gândită. Așa se văd stola și haina lui, ca în Actul 1. Dacă autorul o vrea mai sus, se refac „doarme” și „doarme ploaie” (4 credite).
 
@@ -19,7 +44,7 @@ Toate au 1774×887, cu fundal transparent. Salteaua are aceleași margini și ac
 - `elian_4.png`: cele patru, așezate ca în `vale_ale_autorului.png`;
 - `tabara_sta.png`, `tabara_doarme.png`: Vale și Elian la focul din `padure.png`;
 - `tabara_ploaie.png`: la fel, pe ploaie (pădurea întunecată și picăturile sunt din cod, doar ca idee);
-- `locuri.png`: propunerea pentru toate cele șase locuri;
+- `locuri.png`: prima propunere pentru cele șase locuri (cele de acum sunt mai jos);
 - `elian_fata.png`: fața lui, lângă portretele din Actul 1.
 
 ## Locul și poziția lui Elian
@@ -64,26 +89,41 @@ Referințele s-au pus pe un fond neutru (70, 74, 85). Cele ale lui Vale s-au în
 
 „sta” e puțin mai luminoasă fiindcă haina lui e deschisă la culoare; marginea saltelei și mantaua cerată, măsurate separat, sunt aproape ca la Vale. Partea dinspre foc e mai caldă decât la Vale, iar pielea lui e mai arămie: la fel e diferența dintre ei și în portretele din Actul 1. La „doarme”, saturația e mai mică fiindcă pătura lui e gri-albastră, nu roșie.
 
-## Locurile celorlalți (propus de Claude, de hotărât de autor)
+## Locurile la foc (propuse de Claude, PROVIZORII)
 
-În `planse/locuri.png`. Toate stau deasupra panoului taberei, iar nicio față nu e acoperită. Bram, fiind în față, ascunde capătul din stânga al saltelei lui Elian.
+Sunt în `Surse/Sector7/sector.txt`, rândurile `sector_tabara_loc=` (după pasul TAB), și sunt singurele care contează: și jocul, și planșele le citesc de acolo. În pixeli, pe imaginea de 1920×1080: mijlocul saltelei, rândul marginii ei din față și lățimea imaginii, în ordinea în care se desenează.
 
-1. **Vale**: în stânga focului, din profil (al autorului).
-2. **Fratele Elian**: după foc, în dreapta, cu fața la noi.
-3. **Finn**: după foc, în stânga, cu fața la noi; genunchii la piept, cuțitul în mână.
-4. **Roderick**: în dreapta focului, din profil; sabia pe genunchi.
-5. **Bram**: în față, în dreapta, cu spatele la noi; toporul lângă el.
-6. **Arcașa**: în față, în stânga, pe jumătate din spate; arcul lângă ea.
+| | pădure | câmp |
+|---|---|---|
+| Finn | 676, 492, 322 | 628, 506, 340 |
+| Fratele Elian | 1308, 524, 354 | 1276, 538, 369 |
+| *focul* | 1020, 578 | 960, 592 |
+| Roderick | 1614, 584, 431 | 1576, 598, 442 |
+| Vale | 560, 600, 451 | 506, 612, 459 |
+| Arcașa (Tessa) | 706, 706, 558 | 674, 712, 552 |
+| Bram | 1330, 706, 558 | 1280, 712, 552 |
 
-Scara din planșe: inelul de pietre are cam un metru, salteaua 1,9 m; cine stă mai departe iese mai mic. În planșe, mijlocul saltelei și marginea ei din față sunt la (pixeli, 1920×1080): Vale 571, 612; Elian 1310, 532; Finn 742, 512; Roderick 1482, 612; Bram 1324, 686; arcașa 726, 686.
+- **Scara**: inelul de pietre are cam un metru, salteaua 1,9 m; cine stă mai departe iese mai mic. Finn e cu 3% mai mare, iar cei doi din față cu 5% mai mici decât ar cere socoteala, ca să nu-i acopere pe ceilalți.
+- **Cât se acoperă**: cel mult 20% din cineva (capătul gol al saltelei lui Elian, după Bram). Fețele, focul și oala rămân libere. Toți stau deasupra panoului, care începe la rândul 724.
+- **Kaia și Ember**, cu imaginile vechi, ar sta pe locul arcașei; nu merg amândouă deodată.
 
-Pentru fiecare dintre ceilalți patru ar fi cam **8 credite** (patru imagini a câte 2), plus eventualele reluări.
+`unelte/tabara_noua.py`: `planse` face planșele, `masoara` spune cât se acoperă fiecare, `joc <folder>` scrie imaginile pentru joc (1024×512, plus umbra de sub saltea și fundalurile).
 
 ## Creditele
 
-**9,5** din cele 14 date: 8 pe cele patru păstrate și 1,5 pe cele două de comparat. Registrul: `_teste/revizie/implementare/credite_elian_hangita.md`.
+| | credite |
+|---|---|
+| Fratele Elian (8 pe cele păstrate, 1,5 pe cele de comparat) | 9,5 |
+| Finn | 8 |
+| Roderick | 8 |
+| Bram (cu o reluare) | 10 |
+| Arcașa | 8 |
+| Fundalurile | 2,25 |
+| **Total** | **45,75** |
 
-## Prompturile, întregi
+Așezarea la foc, umbrele și planșele sunt din cod, fără credite. Registrele: `_teste/revizie/implementare/credite_elian_hangita.md` și `credite_tabara_*.md`.
+
+## Prompturile lui Elian, întregi
 
 ### sta (`elian_sta_gpt_1.png`; același text și la `elian_sta_nano_1.png`, fără „2:1”)
 
