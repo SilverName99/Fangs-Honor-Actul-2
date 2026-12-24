@@ -318,4 +318,4 @@ Alegerea de la apus e decisă de autor (23 decembrie 2026); forma, textele și c
 
 - **Numele locurilor** se scriu direct pe hartă (`HartaSectorului.MaterialCerneala`), cu o pată moale de lumină dedesubt (`Lumina`). Trec de la zi la noapte după lumina hărții. Banda bleumarin apare doar sub mouse și la locul ales.
 - **Imaginea cardului** e `Assets/Resources/Locuri/<id>.png`. Fără ea, cardul arată ca înainte. Sursele: `Surse/Revizie25dec/locuri`.
-- **Locurile goale** sunt cele din `HartaSectorului.Gol`: cardul spune „Încă nu e nimic de făcut aici.”, iar „Pornește” întreabă o dată. Când un loc primește ceva de făcut, se scoate de acolo.
+- **Locurile goale** (`HartaSectorului.Gol`) sunt cele fără vedere a lor și fără barieră: cardul spune „Încă nu e nimic de făcut aici.”, iar „Pornește” întreabă o dată. Când un loc primește o vedere, mesajul dispare singur.
