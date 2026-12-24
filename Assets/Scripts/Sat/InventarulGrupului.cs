@@ -261,19 +261,18 @@ namespace FangsHonor.Sat
             // what is in it: the rations and the wood, then the fight items
             // in the style of Act 1's items (asked by the author)
             Sprite Item(string n, Sprite altfel) => Resources.Load<Sprite>("Echipament/" + n) ?? altfel;
-            var lucruri = new List<(Sprite icon, int cate, string nume, string text)>
+            var lucruri = new List<(Sprite icon, int cate, string nume, string text, string merinde)>
             {
-                (Item("Ratii", m_Tema.iconRatii), Grupul.Ratii, "Rații", $"Mâncare și băutură: una de om pe zi. {(Grupul.ZileRatii == 0 ? "Nu ajung nici pentru o zi." : $"Ajung pentru {HartaSectorului.Cate(Grupul.ZileRatii, "zi", "zile")}.")}\n<i>Se fac din merinde: {Ratia.TextReteta}.</i>"),
-                (Item("Lemne", m_Tema.iconLemne), Grupul.Lemne, "Lemne", "Brațe de lemne uscate: unul arde o noapte la tabără."),
+                (Item("Ratii", m_Tema.iconRatii), Grupul.Ratii, "Rații", $"Mâncare și băutură: una de om pe zi. {(Grupul.ZileRatii == 0 ? "Nu ajung nici pentru o zi." : $"Ajung pentru {HartaSectorului.Cate(Grupul.ZileRatii, "zi", "zile")}.")}\n<i>Se fac din merinde: {Ratia.TextReteta}.</i>", null),
+                (Item("Lemne", m_Tema.iconLemne), Grupul.Lemne, "Lemne", "Brațe de lemne uscate: unul arde o noapte la tabără.", null),
             };
-            // the food and the drink the rations are made of (a click picks it for the next ration)
-            int primulMerinde = lucruri.Count;
-            var merinde = Ratia.Lucruri.Where(x => Ratia.Cate(x.id) > 0).ToList();
-            foreach (var x in merinde)
-                lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>{char.ToUpper(x.Fel[0]) + x.Fel.Substring(1)} pentru rații. Un clic: o alegi pentru rație.</i>"));
+            // the food and the drink the rations are made of (a click picks it for the next ration): each box knows what is
+            // in it, whatever else is missing before it (with no rations, the boxes used to be off by one)
+            foreach (var x in Ratia.Lucruri)
+                lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>{char.ToUpper(x.Fel[0]) + x.Fel.Substring(1)} pentru rații. Un clic: o alegi pentru rație.</i>", x.id));
             if (m_Obiecte != null)
                 foreach (var o in m_Obiecte.obiecte)
-                    if (o != null && o.cate > 0) lucruri.Add((o.iconita, o.cate, o.nume, o.descriere + "\n<i>Se folosește în luptă.</i>"));
+                    if (o != null) lucruri.Add((o.iconita, Grupul.CateObiecte(o), o.nume, o.descriere + "\n<i>Se folosește în luptă.</i>", null));
             // the gear nobody wears takes no place in the backpack (decided by the author, 20 December 2026): it is put
             // on from each one's "Echipamentul", where it shows; here, only a line saying so
             int piese = Echipamentul.Rucsac.Count;
@@ -297,11 +296,10 @@ namespace FangsHonor.Sat
                 {
                     var l = j < lucruri.Count ? lucruri[j] : default;
                     bool are = j < lucruri.Count;
-                    int k = j - primulMerinde;
                     j++;
                     var cas = Caseta(m_Continut, pos, m, are ? l.icon : null, !are, are ? l.nume : null, are ? l.text : null, are ? l.cate : 0);
                     // a thing of food or drink: picked for the ration with a click, in a gold glow
-                    if (are && k >= 0 && k < merinde.Count) Alegere(cas, merinde[k].id);
+                    if (are && l.merinde != null) Alegere(cas, l.merinde);
                 }
                 else
                 {

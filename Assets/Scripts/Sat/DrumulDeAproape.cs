@@ -158,7 +158,7 @@ namespace FangsHonor.Sat
             if (mz != null) Calatoria.Reprogrameaza(mz.OraTotala);
             if (Calatoria.Rezultat != null)
             {
-                m_Ui.Mesaj("După luptă", Calatoria.Rezultat);
+                m_Ui.Veste("După luptă", Calatoria.Rezultat);   // it stays until it is read, and the walk waits for it (as on the map)
                 Calatoria.Rezultat = null;
             }
             Opriti(false);

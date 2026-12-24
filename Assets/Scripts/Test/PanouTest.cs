@@ -307,6 +307,7 @@ namespace FangsHonor.Test
 
         void PornesteLupta()
         {
+            LuptaPeRunde.UitaDrumul();   // a try-out: nothing of a fight on the road follows from it
             if (m_Lista != null && m_Grup.Count > 0 && TotiInamicii() > 0)
             {
                 var inamici = new List<FisaLuptator>();

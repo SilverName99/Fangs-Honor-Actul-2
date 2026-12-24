@@ -45,6 +45,12 @@ namespace FangsHonor.Lupta
         /// <summary>Whether he was struck this round (for the counterattack).</summary>
         [System.NonSerialized] public bool lovitRundaAsta;
 
+        /// <summary>He fell in this fight, even if he was raised after (for the page at its end).</summary>
+        [System.NonSerialized] public bool aCazut;
+
+        /// <summary>His bleeding was stopped with a bandage: he doesn't carry it out of the fight.</summary>
+        [System.NonSerialized] public bool pansat;
+
         public bool Viu => viata > 0;
 
         /// <summary>Fallen: no health left, but still lying on the field (the group's fallen stay till the fight ends, so

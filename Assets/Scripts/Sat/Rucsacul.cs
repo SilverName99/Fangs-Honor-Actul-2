@@ -86,7 +86,7 @@ namespace FangsHonor.Sat
         {
             if (id == "ratii") return Grupul.Ratii;
             if (id == "lemne") return Grupul.Lemne;
-            if (id.StartsWith("obiect:")) return Obiect(id)?.cate ?? 0;
+            if (id.StartsWith("obiect:")) return Grupul.CateObiecte(Obiect(id));
             return Ratia.Cate(id);
         }
 
@@ -95,7 +95,7 @@ namespace FangsHonor.Sat
             n = Mathf.Max(0, n);
             if (id == "ratii") Grupul.Ratii = n;
             else if (id == "lemne") Grupul.Lemne = n;
-            else if (id.StartsWith("obiect:")) { var o = Obiect(id); if (o != null) o.cate = n; }
+            else if (id.StartsWith("obiect:")) Grupul.PuneObiecte(Obiect(id), n);
             else Ratia.Adauga(id, n - Ratia.Cate(id));
         }
 

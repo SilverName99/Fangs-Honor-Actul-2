@@ -153,7 +153,7 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
   - Vin cam o dată la două zile de mers, cel mult una pe zi, pe hartă sau pe drumul de aproape. Mersul așteaptă.
   - Unele opțiuni apar doar cu cineva în grup (Finn, Elian). Altele cer rații sau monede: fără ele, se văd stinse, cu motivul.
   - Ce urmează arată și ce s-a câștigat sau pierdut: rații, monede, viață, timp. Timpul pierdut mută și opririle de noapte.
-  - **„Luptați”** pornește lupta în scena de luptă a locului (`sector_lupta=`): cei trei, cu rănile lor, contra lupilor sau a mistrețului. După luptă, „Mai departe” îi duce înapoi unde erau, iar rănile rămân. Învinși, scapă cu greu și pierd trei ore.
+  - **„Luptați”** pornește lupta în scena de luptă a locului (`sector_lupta=`): cei trei, cu rănile lor, contra lupilor sau a mistrețului. După luptă, „Mai departe” îi duce înapoi unde erau, iar rănile rămân. Ce se întâmplă după fugă, înfrângere sau victorie: „După luptă”, mai jos (25 decembrie 2026).
 
 ## Baum, aranjat de autor (19 decembrie 2026)
 
@@ -283,3 +283,19 @@ Restul, ca până acum: evenimentele la întâmplare, taberele în fiecare noapt
 **Fortul Străjii** rămâne, cu textul „fosta garnizoană a lui Roderick”. Tabăra militară nu mai e nicăieri: nici pe hartă, nici în locuri.
 
 Calendarul rămâne „Luni, 15 Brumărel · 1112”.
+
+## După luptă: fuga, înfrângerea, prada (făcut, 25 decembrie 2026, în tura de noapte)
+
+Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, propuse de Claude, toate în `Assets/Scripts/Sat/UrmariLupta.cs`.
+
+| Cum se termină | Ce se întâmplă |
+|---|---|
+| Victorie | prada: mistrețul 3 rații; orcul 1 rație și 4 monede, zdrobitorul 2 și 6, aruncătorul 2 și 4 (garnizoana: 6 rații, 18 monede); lupii nimic |
+| Fugă | 2 ore și 2 viață de fiecare om; de lupii de noapte, o rație în locul orelor |
+| Înfrângere | 2 rații și cel mult 10 monede; zorii zilei următoare, la ultimul loc de tabără (fără tabără încă: de unde a pornit drumul; la pod: pe malul dinspre Baum); fiecare cu 1 viață |
+
+- **Prada care nu încape** în rucsac așteaptă, cu panoul „N-ai loc pentru...”.
+- **Înapoi la ultima tabără** se numără ca o noapte a drumului, deci zilele tutorialului rămân potrivite.
+- **Lupii de noapte**: lupta se dă la ora 23 (`UrmariLupta.OraLupilor`), iar zorii se socotesc din seara taberei, oricât ar ține lupta.
+- **Vestea „După luptă”** stă pe panoul mic și pe drumul văzut de aproape, nu doar pe hartă.
+- **Jurnalul**: la evenimente, câmpul al șaptelea din `optiune=` (`Surse/Drum/evenimente.txt`) e rândul din jurnal, la trecut; rândul unei lupte îl scrie sfârșitul ei.

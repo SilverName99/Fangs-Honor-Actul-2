@@ -46,6 +46,10 @@ namespace FangsHonor.Lupta
         bool m_Gata;
         readonly List<InLupta> m_Ordine = new List<InLupta>();
 
+        // for the page at the end: how each of ours came into the fight, and the items used
+        readonly Dictionary<InLupta, (int viata, int armura)> m_Inainte = new Dictionary<InLupta, (int, int)>();
+        readonly Dictionary<int, int> m_Folosite = new Dictionary<int, int>();
+
         void Awake()
         {
             if (asezare == null) asezare = GetComponent<AsezareLupta>();
@@ -69,6 +73,7 @@ namespace FangsHonor.Lupta
             m_Timp = FindAnyObjectByType<MomentulZilei>();
             yield return null;   // the fighters are put on the field in AsezareLupta.Start
             yield return null;   // and the interface is built
+            foreach (var l in asezare.aliatiPusi) m_Inainte[l] = (l.viata, l.armura);
             foreach (var l in Toti())   // the shield, the blinded sign and the fallen image on the field
                 if (l.GetComponent<SemnePeCamp>() == null) l.gameObject.AddComponent<SemnePeCamp>();
             while (!m_Gata)
@@ -136,8 +141,10 @@ namespace FangsHonor.Lupta
                 if (s.efect == Efect.Aparat || s.efect == Efect.ScutLumina || s.efect == Efect.CriticSigur) continue;
                 if (s.efect == Efect.Sangerare)
                 {
+                    // stopped by his armour: what the armour lost, in its colour (it used to say "−0")
                     int p = l.IaDauna(s.tarie);
-                    ui.Numar(l, $"−{p}", new Color(0.9f, 0.15f, 0.1f));
+                    if (p > 0) ui.Numar(l, $"−{p}", new Color(0.9f, 0.15f, 0.1f));
+                    else ui.Numar(l, $"−{s.tarie} armură", CuloareArmura, 26f);
                 }
                 if (s.efect == Efect.Otrava)   // poison: straight from his health, through the armour
                 {
@@ -262,17 +269,25 @@ namespace FangsHonor.Lupta
 
         void Fuge()
         {
-            if (m_Curent == null || m_DeFacut != null) return;
-            m_DeFacut = Fuga;
+            // it asks first, on Act 1's small panel, and says the price
+            if (m_Curent == null || !m_Curent.aliat || m_DeFacut != null || m_Gata) return;
+            if (Runda <= 1 && !string.IsNullOrEmpty(FaraFuga))
+            {
+                ui.Intreaba("Nu poți fugi încă", FaraFuga, ("Rămâi", null));
+                return;
+            }
+            string pret = PeDrum ? PretulFugii : "E o luptă de probă: fuga nu costă nimic.";
+            ui.Intreaba("Fugi din luptă?", pret,
+                ("Fugi", () => { if (m_DeFacut == null && !m_Gata) m_DeFacut = Fuga; }), ("Rămâi", null));
         }
 
         IEnumerator Fuga()
         {
-            m_Gata = true;
-            ui.CelLaRand(null, false);
-            ui.Mesaj("Am fugit", "Am scăpat din luptă, de data asta.", "Încă o luptă", Reia);
+            Termina(SfarsitLupta.Fuga);
             yield break;
         }
+
+        const int k_RundeVigoare = 3;
 
         void FolosesteObiect(int i)
         {
@@ -281,20 +296,39 @@ namespace FangsHonor.Lupta
             var c = ui.Selectat;
             if (c == null || !c.aliat || !c.Viu) c = m_Curent;
             var o = ui.obiecte.obiecte[i];
+            // one that would do nothing for him is not used up, and says why
+            int da = Mathf.Min(o.tarie, c.viataMax - c.viata);   // the health it really gives back
+            bool sange = c.Are(Efect.Sangerare);
+            string nu = o.efect switch
+            {
+                EfectObiect.Vindecare => da <= 0 ? "Are viața plină" : null,
+                EfectObiect.Pansament => da <= 0 && !sange ? "N-are nicio rană" : null,
+                EfectObiect.Vigoare => c.stari.Exists(s => s.efect == Efect.Incurajare && s.runde >= k_RundeVigoare && s.tarie >= o.tarie) ? "Are deja curaj" : null,
+                _ => null,
+            };
+            if (nu != null)
+            {
+                ui.Numar(c, nu, new Color(0.9f, 0.85f, 0.75f), 26f);
+                return;
+            }
             ui.cateObiecte[i]--;
+            m_Folosite[i] = (m_Folosite.TryGetValue(i, out int cate) ? cate : 0) + 1;
+            if (PeDrum) Grupul.PuneObiecte(o, ui.cateObiecte[i]);   // gone from the backpack too (not in a try-out from F2)
             switch (o.efect)
             {
                 case EfectObiect.Vindecare:
-                    c.Vindeca(o.tarie);
-                    ui.Numar(c, $"+{o.tarie}", new Color(0.45f, 0.9f, 0.4f));
+                    c.Vindeca(da);
+                    ui.Numar(c, $"+{da}", new Color(0.45f, 0.9f, 0.4f));
                     break;
                 case EfectObiect.Pansament:
+                    if (sange) c.pansat = true;
                     c.stari.RemoveAll(s => s.efect == Efect.Sangerare);
-                    c.Vindeca(o.tarie);
-                    ui.Numar(c, $"+{o.tarie}", new Color(0.45f, 0.9f, 0.4f));
+                    c.Vindeca(da);
+                    if (da > 0) ui.Numar(c, $"+{da}", new Color(0.45f, 0.9f, 0.4f));
+                    else ui.Numar(c, "Nu mai sângerează", new Color(0.45f, 0.9f, 0.4f), 26f);
                     break;
                 case EfectObiect.Vigoare:
-                    c.PuneStare(Efect.Incurajare, 3, o.tarie);
+                    c.PuneStare(Efect.Incurajare, k_RundeVigoare, o.tarie);
                     ui.Numar(c, "Curaj", new Color(1f, 0.85f, 0.4f), 30f);
                     break;
             }
@@ -522,7 +556,8 @@ namespace FangsHonor.Lupta
             }
             if (a.Vindeca)
             {
-                r.vindecat = UnityEngine.Random.Range(a.vindecareMin, a.vindecareMax + 1);
+                // what it really gives back (not over his whole health): the number shown is this one
+                r.vindecat = Mathf.Min(UnityEngine.Random.Range(a.vindecareMin, a.vindecareMax + 1), t.viataMax - Mathf.Max(0, t.viata));
                 r.ridicat = !t.Viu;
             }
             if (a.RefaceArmura) r.armura = t.ArmuraDeRefacut(UnityEngine.Random.Range(a.armuraMin, a.armuraMax + 1));
@@ -536,6 +571,7 @@ namespace FangsHonor.Lupta
             foreach (var o in asezare.aliatiPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);   // no guard any more
             foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
             l.stari.Clear();
+            l.aCazut = true;
             if (l.aliat && l.Semne != null)
             {
                 // the group's fallen stay on the field, lying, till the fight ends (decided by the author)
@@ -625,27 +661,85 @@ namespace FangsHonor.Lupta
             if (m_Gata) return;
             bool aliati = asezare.aliatiPusi.Exists(l => l.Viu), inamici = asezare.inamiciPusi.Exists(l => l.Viu);
             if (aliati && inamici) return;
-            m_Gata = true;
-            ui.CelLaRand(null, false);
-            // a fight on the road: on with the walk afterwards
-            if (LaSfarsit != null)
-            {
-                var sfarsit = LaSfarsit;
-                var ai = asezare.aliatiPusi;
-                if (aliati) ui.Mesaj("Victorie!", $"I-am învins în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Mai departe", () => sfarsit(true, ai));
-                else ui.Mesaj("Înfrângere", "Am căzut cu toții, dar scăpăm cu viață, cu greu.", "Mai departe", () => sfarsit(false, ai));
-                return;
-            }
-            if (aliati) ui.Mesaj("Victorie!", $"I-am învins în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Încă o luptă", Reia);
-            else ui.Mesaj("Înfrângere", "Am căzut cu toții. Inamicii au rămas stăpâni pe drum.", "Încearcă din nou", Reia);
+            Termina(aliati ? SfarsitLupta.Victorie : SfarsitLupta.Infrangere);
         }
 
-        /// <summary>A fight on the road (Sat.Calatoria): what follows it, won or lost, with the allies as they are at the end.</summary>
-        public static System.Action<bool, List<InLupta>> LaSfarsit;
+        // the end, whichever way: the page says how it went and what each one lost; on the road, what follows from it is
+        // added by Sat.Calatoria (LaSfarsit); a try-out from F2 only starts again
+        void Termina(SfarsitLupta fel)
+        {
+            if (m_Gata) return;
+            m_Gata = true;
+            ui.CelLaRand(null, false);
+            var r = new RaportLupta { fel = fel, runde = Runda, minute = Mathf.RoundToInt((Runda - 1) * minutePeRunda), peDrum = PeDrum };
+            foreach (var l in asezare.aliatiPusi)
+            {
+                var (viata, armura) = m_Inainte.TryGetValue(l, out var a) ? a : (l.viataMax, l.armuraMax);
+                r.oameni.Add(new RaportLupta.Om
+                {
+                    fisa = l.fisa, viataInainte = viata, viata = Mathf.Max(1, l.viata), viataMax = l.viataMax,
+                    armuraInainte = armura, armura = Mathf.Max(0, l.armura), armuraMax = l.armuraMax,
+                    cazut = l.aCazut || !l.Viu, ridicat = l.aCazut && l.Viu,
+                    sangereaza = l.Viu && l.Are(Efect.Sangerare), otravit = l.Viu && l.Are(Efect.Otrava),
+                });
+            }
+            foreach (var kv in m_Folosite)
+                r.folosite.Add($"{ui.obiecte.obiecte[kv.Key].nume} ×{kv.Value} ({(ui.cateObiecte[kv.Key] > 0 ? $"mai ai {ui.cateObiecte[kv.Key]}" : "nu mai ai")})");
+            r.titlu = fel == SfarsitLupta.Victorie ? "Victorie!" : fel == SfarsitLupta.Infrangere ? "Înfrângere" : "Am fugit";
+            if (LaSfarsit != null) LaSfarsit(r, asezare.aliatiPusi);
+            else
+            {
+                r.text = fel == SfarsitLupta.Victorie ? "I-am învins. " + CatATinut(r)
+                       : fel == SfarsitLupta.Infrangere ? "Am căzut cu toții. Inamicii au rămas stăpâni pe drum. " + CatATinut(r)
+                       : "Am scăpat din luptă, de data asta. " + CatATinut(r);
+                r.buton = fel == SfarsitLupta.Infrangere ? "Încearcă din nou" : "Încă o luptă";
+                r.apoi = Reia;
+            }
+            ui.Sfarsitul(r);
+        }
 
+        /// <summary>"Lupta a ținut 3 runde, cam 20 de minute."</summary>
+        public static string CatATinut(RaportLupta r)
+        {
+            string De(int n, string unu, string multe) => n == 1 ? unu : n % 100 == 0 || n % 100 >= 20 ? $"{n} de {multe}" : $"{n} {multe}";
+            int h = r.minute / 60, m = r.minute % 60;
+            string timp = r.minute <= 0 ? "câteva minute"
+                        : h == 0 ? De(m, "un minut", "minute")
+                        : De(h, "o oră", "ore") + (m > 0 ? " și " + De(m, "un minut", "minute") : "");
+            return $"Lupta a ținut {De(r.runde, "o rundă", "runde")}: {timp}.";
+        }
+
+        /// <summary>A fight on the road (Sat.Calatoria): what follows it, with the allies as they are at the end. It writes
+        /// in the report the price, the loot and what the page's button does.</summary>
+        public static System.Action<RaportLupta, List<InLupta>> LaSfarsit;
+
+        /// <summary>A fight on the road, with consequences (else a try-out: F2, a fight's scene opened by itself).</summary>
+        public static bool PeDrum => LaSfarsit != null;
+
+        /// <summary>What it costs to flee from this fight (the question says it), and why it can't be done in the first
+        /// round (null = it can). Set by Sat.Calatoria.</summary>
+        public static string PretulFugii, FaraFuga;
+
+        /// <summary>The next fight is no longer the road's (it ended, or a try-out starts from F2).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void UitaSfarsitul() => LaSfarsit = null;
+        public static void UitaDrumul()
+        {
+            LaSfarsit = null;
+            PretulFugii = FaraFuga = null;
+            AsezareLupta.Cerut = null;
+            AsezareLupta.Stare = null;
+            AsezareLupta.Pregatit = null;
+        }
 
-        static void Reia() => SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        // the same fight again (a try-out), at the hour and in the weather it stopped at
+        void Reia()
+        {
+            if (m_Timp != null)
+            {
+                MomentulZilei.OraCeruta = m_Timp.OraTotalaTinta;
+                MomentulZilei.CerutaVreme = m_Timp.VremeaCurenta;
+            }
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
     }
 }

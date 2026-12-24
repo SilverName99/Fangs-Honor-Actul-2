@@ -113,12 +113,25 @@ namespace FangsHonor.Lupta
         public static int Lemne = 2;
         public const int ZileConvoiLaStart = 60;
 
+        /// <summary>The fight items the group carries, by name, once their number has changed in this game; before that,
+        /// as many as the items' file gives at the start. The file itself (ObiecteGrup) only says what an item is: it is
+        /// never written while playing.</summary>
+        static readonly Dictionary<string, int> s_Obiecte = new Dictionary<string, int>();
+
+        public static int CateObiecte(ObiecteGrup.Obiect o) => o == null ? 0 : s_Obiecte.TryGetValue(o.nume, out var n) ? n : o.cate;
+
+        public static void PuneObiecte(ObiecteGrup.Obiect o, int cate)
+        {
+            if (o != null) s_Obiecte[o.nume] = Mathf.Max(0, cate);
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void DeLaInceput()
         {
             s_Membri = null;
             s_PanaLa.Clear();
             Incredere.Clear();
+            s_Obiecte.Clear();
             Ratii = 0;
             Monede = 42;
             Lemne = 2;

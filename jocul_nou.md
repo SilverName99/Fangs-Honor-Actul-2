@@ -220,7 +220,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - la apus, tabăra (deocamdată doar noaptea și rațiile);
     - evenimentele vin cu opțiuni, iar „Luptați” pornește lupta și apoi duce înapoi pe drum.
     - **Grupul** e acum Vale, Elian și Finn (decis de autor: doar ei pleacă din Baum).
-    - **Provizoriu** (propus de Claude): cele patru evenimente (lupii, mistrețul, călătorul, căruța), cât de des vin, ce dau, și înfrângerea, după care grupul scapă cu trei ore pierdute.
+    - **Provizoriu** (propus de Claude): cele patru evenimente (lupii, mistrețul, călătorul, căruța), cât de des vin, ce dau, și înfrângerea (din 25 decembrie 2026: retragere cu pierderi, vezi „Sfârșitul luptei”, mai jos).
   - **Tabăra de noapte, făcută** (`Surse/Tabara/README.md`): la fiecare oprire, tabăra pictată (în pădure sau în câmp, cu focul aprins sau stins).
     - Fiecare din grup alege ce face noaptea: odihnă, lemne, vânat, oblojit.
     - Focul cere lemne, iar cina, o rație de fiecare.
@@ -567,6 +567,16 @@ Decis de autor:
   - **Un singur nume pentru fiecare lucru**: `glosar_actul2.md`, în rădăcina proiectului. De exemplu: convoiul orcilor, rucsac și Inventar, rație și merinde, poșta regelui, aliat și inamic.
   - **Alegerile** sunt replici ale lui Vale sau fapte între paranteze: „(Luptăm.)”, „O tocană, doamna Agnes. (3 monede)”.
   - **Stările din luptă** au nume noi: Sângerare, Otravă, Amețeală, Orbire, Gardă, Pavăză, Ripostă, Avânt, Zid, Groază, Semnul vânătoarei, Curaj, Umbră, Surprindere (în locul lui „Însemnat de dragon”).
+
+- **Sfârșitul luptei, fuga, înfrângerea și prada** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele și toate cifrele sunt **propuse de Claude**, PROVIZORII, într-un singur loc: `Assets/Scripts/Sat/UrmariLupta.cs`; pe larg în `Surse/Interfata/README.md` și `Surse/Sector7/README.md`):
+  - **„Fugi” întreabă întâi** și spune prețul: 2 ore și 2 viață de fiecare om. Rănile rămân, ziua e aceeași, iar grupul e iar pe drum (la pod, pe malul lui). Din lupta cu lupii de noapte se pierde o rație în locul orelor, iar cine e prins dormind nu poate fugi din prima rundă.
+  - **Înfrângerea** e o retragere cu pierderi: 2 rații și cel mult 10 monede. Grupul se trezește în zori la ultimul loc de tabără; dacă încă n-a făcut tabără, acolo de unde a pornit; la pod, pe malul lui.
+  - **Prada**: mistrețul lasă 3 rații, garnizoana 6 rații și 18 monede. Lupii nu lasă deocamdată nimic (blănurile așteaptă pe cineva care să le cumpere).
+  - **Pagina de sfârșit**, pe panoul mic al Actului 1, mărit: ce a pierdut fiecare, cine a căzut, prada sau pierderile, obiectele folosite, cât a ținut lupta. Apoi vestea stă pe hartă sau pe drum până la „Mai departe”.
+  - **Obiectele de luptă se consumă**: ce s-a folosit lipsește și din rucsac, și din lupta următoare. Unul care n-ar face nimic nu se consumă și spune de ce.
+  - **Lupta cu lupii de noapte** se dă la ora 23, cu torțele aprinse; după ea e dimineața zilei următoare. Ceaiul de mușețel se bea după luptă.
+  - **Jurnalul** spune cu cine a fost lupta și cum s-a terminat, iar evenimentele de pe drum au rândurile lor, la trecut.
+  - **„Încă o luptă”** a rămas doar la luptele de probă din F2.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

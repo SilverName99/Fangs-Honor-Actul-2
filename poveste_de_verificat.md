@@ -57,3 +57,14 @@ Cele mai multe texte s-au schimbat doar ca voce („voi” a devenit „eu”, �
 - **Baumul e „liber de curând”** (era „de trei zile”), ca rândul să fie adevărat și după mai multe zile · `Surse/Sector7/sector.txt:67`.
 - **Căruța răsturnată** are „o traistă cu merinde” (era „doi saci de grâu”) · `Surse/Drum/evenimente.txt:32–33` · grâul nu se putea mânca pe drum.
 - **„Surprindere”** în loc de „Însemnat de dragon”, pentru grupul prins dormind de lupi · în luptă · `Assets/Scripts/Interfata/InterfataLupta.cs` · numele vechi pomenea de dragon fără rost și se apropia de secret. Iconița e încă ochiul de dragon.
+
+### După luptă (pasul 03 al turei de noapte, 25 decembrie 2026)
+
+Niciun om, loc sau misiune nouă; doar ce se întâmplă după o luptă și cum se povestește. Direcțiile (retragere cu pierderi, prada, prețul fugii) sunt ale autorului, din 23 decembrie; cifrele sunt PROVIZORII, în `Assets/Scripts/Sat/UrmariLupta.cs`.
+
+- **Garnizoana avea merinde și bani**: 6 rații și 18 monede, luate după victorie · pagina de sfârșit, vestea de pe hartă, jurnalul · din `_teste/revizie/final/T.json` („merindele orcilor, 15–20 de monede”) · alte variante: și steagul garnizoanei, ca trofeu, sau o piesă de armură (n-au intrat).
+- **Mistrețul lasă carne de 3 rații** · la fel · altă variantă: „carne friptă” ca merinde, din care se face rația.
+- **Înfrângerea de la pod**: „Orcii ne-au respins de la pod. Ne-am trezit în zori, răniți, pe malul nostru.” (înlocuiește rândul de la pasul 01) · vestea „După luptă” · `Assets/Scripts/Sat/HartaSectorului.cs` · altă variantă: orcii alungă grupul până la răscruce, patru ore înapoi.
+- **Cine cade în luptă scapă cu viață**: „Am căzut cu toții, dar am scăpat cu viață. Ne-am trezit în zori, la ultimul loc de tabără.” · pagina „Înfrângere” · `Assets/Scripts/Sat/Calatoria.cs` · jocul nu spune cum au ajuns înapoi la tabără.
+- **Lupii de noapte, la fugă**: „Am fugit prin întuneric și ne-am strâns abia în zori.” · `Assets/Scripts/Sat/Calatoria.cs`.
+- **Jurnalul evenimentelor**, unsprezece rânduri la trecut („Finn a momit departe o haită de lupi.”) · cartea, Jurnal · `Surse/Drum/evenimente.txt` · scrise de echipa de texte (`_teste/revizie/runda2/texte/drum.json`, la note); la căruță am adăugat și merindele, fiindcă Finn le găsește și pe ele.

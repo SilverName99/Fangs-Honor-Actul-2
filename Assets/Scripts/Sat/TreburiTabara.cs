@@ -32,7 +32,6 @@ namespace FangsHonor.Sat
         public const int DormMaiBine = 1;                        // more for each one resting, while Vale keeps the last watch
         public const int Oblojire = 6, OblojireCuFoc = 2;        // Elian's Oblojirea, to each
         public const int Flamand = 3;                            // health lost going to sleep hungry
-        public const int AtacRatii = 2;                          // rations lost when the wolves win the night's fight
         public const int LupiPadure = 3, LupiDeschis = 2;        // how many wolves come at night
         public const int SurprinsiDauna = 20, SurprinsiRunde = 2;   // caught asleep: more damage taken, the first rounds
         public const int RanaUrataPeNoapte = 2, NoptiRanaUrata = 2;   // bleeding or poison carried out of a fight
@@ -125,7 +124,30 @@ namespace FangsHonor.Sat
         public static bool Fortat;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => Pregatiti = PregatitiFiare = Curaj = Ascutit = false;
+        static void Uita() => Pregatiti = PregatitiFiare = Curaj = Ascutit = s_CeaiDimineata = false;
+
+        // Elian's tea is for the morning: when the wolves come, it is drunk after the fight
+        static bool s_CeaiDimineata;
+
+        /// <summary>The morning after the wolves: the tea made for it, if any (true), takes away the poison, the bleeding and
+        /// the tiredness, those of the night's fight too.</summary>
+        public static bool CeaiulDeDimineata()
+        {
+            if (!s_CeaiDimineata) return false;
+            s_CeaiDimineata = false;
+            BeauCeaiul(Grupul.Membri);
+            return true;
+        }
+
+        static void BeauCeaiul(IEnumerable<Grupul.Membru> membri)
+        {
+            foreach (var m in membri)
+            {
+                m.obosit = false;
+                m.noptiSangerare = m.noptiOtrava = 0;
+                m.ArataRanile();
+            }
+        }
 
         /// <summary>A new night's camp: what the last one left for the day is spent.</summary>
         public static void ZiuaTrecuta() => Uita();
@@ -339,19 +361,20 @@ namespace FangsHonor.Sat
             if (odihna > 0) n.linii.Add($"Somnul îi pune pe picioare pe cei care s-au odihnit{(ultimul ? ", sub straja lui Vale" : "")}. {Verde($"+{odihna} viață")}");
 
             // the morning: the chamomile tea
-            if (Are(Treaba.Musetel))
+            bool ceaiDupa = Are(Treaba.Musetel) && n.atac;
+            if (ceaiDupa)
             {
-                foreach (var m in membri)
-                {
-                    m.obosit = false;
-                    m.noptiSangerare = m.noptiOtrava = 0;
-                    m.ArataRanile();
-                }
+                s_CeaiDimineata = true;
+                n.linii.Add("Elian a pregătit mușețelul: ceaiul îl bem dimineața.");
+            }
+            else if (Are(Treaba.Musetel))
+            {
+                BeauCeaiul(membri);
                 n.linii.Add($"Dimineața, Elian a fiert ceai de mușețel pentru toți. {Verde("(fără otravă, sângerare sau oboseală)")}");
             }
-            var obositi = membri.Where(m => m.obosit).Select(N).ToList();
+            var obositi = membri.Where(m => m.obosit && !ceaiDupa).Select(N).ToList();
             if (obositi.Count > 0) n.maine.Add($"{string.Join(", ", obositi)} {(obositi.Count > 1 ? "sunt obosiți" : "e obosit")} după strajă: {(obositi.Count > 1 ? "țintesc" : "țintește")} mai prost mâine (−{ObositPrecizie} precizie).");
-            var raniti = membri.Where(m => m.noptiSangerare > 0 || m.noptiOtrava > 0).Select(N).ToList();
+            var raniti = membri.Where(m => !ceaiDupa && (m.noptiSangerare > 0 || m.noptiOtrava > 0)).Select(N).ToList();
             if (raniti.Count > 0) n.maine.Add($"{string.Join(", ", raniti)}: rana încă sângerează sau e otrăvită.");
             n.linii.RemoveAll(string.IsNullOrEmpty);
             return n;

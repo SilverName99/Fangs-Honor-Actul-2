@@ -1041,7 +1041,7 @@ public static class SatBuilder
                 {
                     var f = F(line);
                     var evm = hs.evenimente.Find(x => x.id == f[0]) ?? throw new Exception("option for no event " + f[0]);
-                    evm.optiuni.Add(new Calatoria.Optiune { text = f[1], cine = f[2], cere = f[3], efecte = f[4], urmare = f.Length > 5 ? f[5] : "" });
+                    evm.optiuni.Add(new Calatoria.Optiune { text = f[1], cine = f[2], cere = f[3], efecte = f[4], urmare = f.Length > 5 ? f[5] : "", jurnal = f.Length > 6 ? f[6] : "" });
                 }
                 log.Append($"{hs.evenimente.Count} road events; ");
             }

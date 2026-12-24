@@ -12,7 +12,7 @@ Cerută de autor pe 24 decembrie 2026: hangița de până acum semăna cu Agnes,
 |---|---|
 | `oameni/hangita_model.png` | **modelul**: în picioare, cu scândura, pâinea și ulciorul (532×1200) |
 | `oameni/hangita_matura.png` | mătură pragul, cu ochii la mătură (763×1201) |
-| `portrete/hangita_normal.png` | portretul „normal” din dialog (1293×1745) |
+| `portrete/hangita_normal.png` | portretul „normal” din dialog (1293×1745); brațul din dreapta, reparat în runda a doua: `planse/hangita_portret_brat.png` |
 | `generate/hangita_noua_model_mare.png`, `hangita_noua_matura_mare.png` | aceleași două poze, mari (2125 și 2149 px înălțime): pe acestea le dai ca referință |
 | `generate/hangita_noua_B1…B8_*.png` | cele opt generări, neatinse |
 
@@ -51,10 +51,11 @@ the innkeeper of a poor roadside inn, about forty-five: very tall and rawboned, 
 ## Cum faci o imagine nouă cu ea
 
 1. **Altă poză**: Nano Banana 3, 2K, fundal transparent, 0,75 credite. Imagini: `generate/hangita_noua_model_mare.png` (pe fundal gri simplu) și `generate/hangita_noua_B4_fata_nanobanana3.png`. Promptul de la B5, cu altă poză. A ieșit din prima.
-2. **Alt portret (tristă, speriată, supărată)**: pornește de la `portrete/hangita_normal.png` și cere să se schimbe doar expresia, ca la Finn.
+2. **Alt portret (tristă, speriată, supărată)**: pornește de la `portrete/hangita_normal.png` și cere să se schimbe doar expresia, ca la Finn. Nu porni de la B8: originalul are încă dunga portocalie pe mânecă.
 3. **Nu da ca bază portretul altui om din Actul 1.** Fața lui trece în a ei (așa a ieșit portretul vechi cu fața lui Agnes). Pentru lumină și pensulă, dă-l ca a doua imagine, de preferat un bărbat.
 4. **Pensula**: Seedream 5.5 pictează cel mai aproape de Actul 1. Nano Banana 3, de la zero, desenează cu contur negru; la editare păstrează pictura.
-5. La sfârșit: `margine_curata.py`, `curata_desen.py`, apoi `masoara_baum.py --tip om`.
+5. **Nu muta soarele din unealtă pe jumătate.** Dacă stingi o dungă de lumină, stinge-o toată: ce rămâne din ea e pictat de model ca un lucru adevărat (așa a apărut dunga de pe mânecă). Uită-te apoi la brațul din partea stinsă, la mărimea din joc și de aproape.
+6. La sfârșit: `margine_curata.py`, `curata_desen.py`, apoi `masoara_baum.py --tip om`.
 
 ## Cifrele
 
@@ -64,7 +65,7 @@ Oamenii Baumului: luminozitate 0,38–0,57 · culoare 40–71 · foarte saturaț
 |---|---|---|---|---|
 | Modelul | 0,41 | 46 | 35% | 1,5% |
 | Mătură pragul | 0,40 | 47 | 32% | 2,5% |
-| Portretul | 0,42 | 47 | 34% | 1,8% |
+| Portretul | 0,42 | 46 | 34% | 1,8% |
 | Baum: Miriam la vatră | 0,40 | 49 | 25% | 2,2% |
 | Baum: portretul Martei | 0,43 | 47 | 21% | 2,3% |
 
@@ -88,12 +89,13 @@ Nu se folosesc și nu se dau ca referință pentru ea.
 | `proba/hangita_normal_c1.png` | fața lui Agnes, cu părul cărunt |
 | `proba/hangita_normal_c2.png` | aceeași femeie ca în joc |
 | `generate/hangita_noua_B2_…`, `B3_…` | femeia e cea bună, pictura nu: contur negru (B2), tușe plate (B3) |
+| `proba/hangita_normal_cu_dunga.png` | portretul ei din prima rundă: o dungă portocalie pe mânecă și trei pete pe manșetă și pe antebraț |
 
 Cele vechi erau la `oameni/hangita_matura_c1.png`, `_c2.png` și `portrete/hangita_normal_c1.png`, `_c2.png`. Acum sunt toate patru în `proba/`, neschimbate.
 
 ## Cum s-a făcut
 
-**7 credite din 9**, din cele 75 ale sătucului. Registrul: `_teste/revizie/implementare/credite_elian_hangita.md`.
+**7 credite din 9**, din cele 75 ale sătucului. Runda a doua (repararea brațului din portret) a fost făcută din unealtă: 0 credite. Registrul: `_teste/revizie/implementare/credite_elian_hangita.md`.
 
 Pe scurt: prima candidată avea pictura Actului 1, dar era o femeie prea blândă. A doua era femeia bună, desenată cu contur negru. Am păstrat pictura uneia și omul celeilalte.
 
@@ -119,6 +121,12 @@ Toate cu fundal transparent.
 - **Modelul**: jumătatea de sus din B4, cea de jos din B1. Cheile sunt ale candidatei B3, tăiate și agățate în fața șorțului.
 - **Pielea** modelului și a pozei cu mătura: de la roz spre bronzul Actului 1.
 - **Portretul**, între B7 și B8: soarele mutat în stânga, dunga luminoasă din dreapta stinsă, tușele estompate, ca modelul să le picteze din nou. După B8, rochia adusă la ocrul din figuri.
+- **Portretul, brațul din dreapta (runda a doua)**: pe mânecă rămăsese o dungă portocalie care nu ținea de nimic, iar pe manșetă și pe antebraț trei pete la fel. Veneau din „dunga luminoasă din dreapta stinsă” de mai sus: fusese stinsă doar la margine. Reparate fără generare nouă:
+  - pânza: mâneca e desfășurată după conturul ei, țesătura bună de alături e continuată până la margine din bucăți potrivite fir la fir, apoi e pusă la loc pe braț;
+  - culoarea: ocrul de alături, puțin mai închis spre margine; pe contur, o lumină caldă de vreo doi pixeli;
+  - cusătura umărului merge mai departe, până la margine; nodul ei e cel vechi;
+  - manșeta și antebrațul: umplute din culoarea și din firul de alături.
+  - S-au schimbat 2,4% din pixelii portretului, toți în dreapta (x 1086–1280, y 905–1728). Fața, părul, restul hainelor și decupajul sunt neatinse, pixel cu pixel.
 - **Marginile**: `margine_curata.py` și `curata_desen.py`. Fără halou pe negru, alb, verde și albastru de noapte; nicio umbră pictată.
 
 ### Prompturile, întregi

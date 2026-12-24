@@ -428,3 +428,12 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Motivul unei alegeri stinse** stă după „·”: „(Cumpărăm merinde, 5 monede.) · n-ai destule monede”.
 - **Fișa unui loc cu discuție** (moara, tabla mesagerilor, gardul cailor) spune „Un clic.”, a unui om „Un clic: stai de vorbă.” Locurile se recunosc după alegerea „Pleacă” (`PovesteaSat.ELoc`).
 - **Pagina misiunilor**: un pas poate avea, sub sfatul lui Vale, și un rând al jocului (`Pas.ajutor`).
+
+## Sfârșitul luptei și „Fugi” (făcut, 25 decembrie 2026, în tura de noapte; forma e propusă de Claude)
+
+- **Pagina de sfârșit**: `Assets/Scripts/Interfata/PaginaLuptei.cs`, pe `ui_panou` al Actului 1, de 1,38 ori cât panoul mic. Încap șase oameni. Pe bara fiecăruia, roșul stins e viața pierdută în luptă. Merge și cu Enter sau Spațiu.
+- **Ce scrie pe ea** vine din `Assets/Scripts/Lupta/RaportLupta.cs`. Lupta pune oamenii, rundele și obiectele folosite (`LuptaPeRunde.Termina`); pe drum, `Calatoria.DupaLupta` adaugă prețul, prada și unde merge butonul.
+- **Panoul de jos**, la sfârșit, rămâne doar ardezia cu decorurile de la capete, fără portretul gol și fără iconițe fără cifre.
+- **„Fugi”** deschide `PanouMic` (`InterfataLupta.Intreaba`); Esc sau un clic alături înseamnă „Rămâi”. Cât e deschis, tastele luptei tac.
+- **Raftul de obiecte** arată ce are grupul (`Grupul.CateObiecte`). `ObiecteGrup.asset` spune doar ce e fiecare obiect și câte sunt la început; nu se mai scrie în el în joc. La o luptă de probă din F2, raftul e plin și nu ia din rucsac.
+- **Numerele de deasupra oamenilor** sunt cele adevărate: câtă viață s-a dat de fapt, iar o sângerare oprită de armură scrie „−2 armură”.

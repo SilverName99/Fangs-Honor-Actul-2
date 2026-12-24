@@ -772,7 +772,9 @@ namespace FangsHonor.Sat
             if (m_Lupi == null) return;
             var n = m_Lupi;
             m_Lupi = null;
-            if (!Calatoria.LuptaDeNoapte(n.lupi, n.surprinsi, gameObject.scene.name)) Gata = true;   // no fight scene: the night just passes
+            if (Calatoria.LuptaDeNoapte(n.lupi, n.surprinsi, gameObject.scene.name)) return;
+            TreburiTabara.CeaiulDeDimineata();   // no fight scene: the night just passes
+            Gata = true;
         }
 
         IEnumerator Intra()

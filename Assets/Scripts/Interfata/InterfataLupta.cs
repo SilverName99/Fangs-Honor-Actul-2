@@ -89,10 +89,7 @@ namespace FangsHonor.Interfata
         const float k_ExL = 300f;
         Medalion m_CarteLFata;
         MiniGrila m_ExGrila;
-        RectTransform m_Banner;
         PanoulGrupului m_Grupul;
-        TextMeshProUGUI m_BannerTitlu, m_BannerText, m_BannerBuon;
-        Action m_BannerApasat;
 
         class Bara
         {
@@ -123,7 +120,8 @@ namespace FangsHonor.Interfata
         {
             if (asezare == null) asezare = FindAnyObjectByType<AsezareLupta>();
             m_Timp = FindAnyObjectByType<MomentulZilei>();
-            if (obiecte != null) foreach (var o in obiecte.obiecte) cateObiecte.Add(o.cate);
+            // on the road, what the group has left; in a try-out (F2), as many as at the start
+            if (obiecte != null) foreach (var o in obiecte.obiecte) cateObiecte.Add(LuptaPeRunde.PeDrum ? Grupul.CateObiecte(o) : o.cate);
             Construieste();
             m_Gata = true;
             if (m_CamUi != null)
@@ -252,7 +250,6 @@ namespace FangsHonor.Interfata
 
             ConstruiestePanoul();
             ConstruiesteFerestrele();
-            ConstruiesteBanner();
             m_Grupul = PanoulGrupului.Creeaza(m_Canvas, tema, m_Forme, asezare, Actualizeaza, CerPe);
         }
 
@@ -395,7 +392,7 @@ namespace FangsHonor.Interfata
                 m_CateText.Add(t);
                 m_Buline.Add(bul);
                 var m = LaMouse.Pe(slot.gameObject);
-                m.intra = () => ArataCarte(o.nume, o.descriere + $"\n<i>Rămase: {cateObiecte[k]}.</i>", slot.rectTransform, 10f);
+                m.intra = () => ArataCarte(o.nume, o.descriere + (Selectat != null && Selectat.aliat ? $"\n<i>Pentru {Selectat.Nume}. Un clic pe alt aliat îl alege pe el.</i>" : "") + $"\n<i>Rămase: {cateObiecte[k]}.</i>", slot.rectTransform, 10f);
                 m.iese = AscundeCarte;
                 m.clic = () => { if (m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0) laObiect?.Invoke(k); };
             }
@@ -653,30 +650,6 @@ namespace FangsHonor.Interfata
             return rt;
         }
 
-        void ConstruiesteBanner()
-        {
-            var b = Ui.Imagine("Banner", m_Canvas, tema.fereastra);
-            b.type = UnityEngine.UI.Image.Type.Sliced;
-            b.pixelsPerUnitMultiplier = 1.2f;
-            m_Banner = b.rectTransform;
-            Ui.Pune(m_Banner, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(640f, 270f), new Vector2(0f, 120f));
-            m_BannerTitlu = Ui.Text("Titlu", m_Banner, "", 46f, Auriu, TextAlignmentOptions.Center, tema.FontTitlu);
-            Ui.Pune(m_BannerTitlu.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(560f, 64f), new Vector2(0f, -30f));
-            m_BannerText = Ui.Text("Text", m_Banner, "", 21f, Crem, TextAlignmentOptions.Center, tema.font);
-            Ui.Pune(m_BannerText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(540f, 70f), new Vector2(0f, -98f));
-            var but = Ui.Imagine("Buton", m_Banner, tema.butonActiune);
-            but.type = UnityEngine.UI.Image.Type.Sliced;
-            but.pixelsPerUnitMultiplier = 2f;
-            Ui.Pune(but.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(260f, 58f), new Vector2(0f, 30f));
-            m_BannerBuon = Ui.Text("Text", but.rectTransform, "", 19f, Crem, TextAlignmentOptions.Center, tema.FontTitlu);
-            Ui.Umple(m_BannerBuon.rectTransform, 10f, 4f);
-            var m = LaMouse.Pe(but.gameObject);
-            m.intra = () => but.color = new Color(1f, 0.92f, 0.72f);
-            m.iese = () => but.color = Color.white;
-            m.clic = () => m_BannerApasat?.Invoke();
-            m_Banner.gameObject.SetActive(false);
-        }
-
         static void SetRaycast(GameObject go, bool da)
         {
             foreach (var g in go.GetComponentsInChildren<UnityEngine.UI.Graphic>(true)) g.raycastTarget = da;
@@ -815,17 +788,33 @@ namespace FangsHonor.Interfata
             Actualizeaza();
         }
 
-        /// <summary>A message in the middle (the fight's end), with a button; null hides it.</summary>
-        public void Mesaj(string titlu, string text = "", string buton = "", Action apasat = null)
+        bool m_Sfarsit;
+
+        /// <summary>The fight is over: its page, on Act 1's board, over the darkened fight. The bottom panel stays only as a
+        /// slate (it used to show an empty portrait and icons without numbers).</summary>
+        public void Sfarsitul(RaportLupta r)
         {
             if (!m_Gata) return;
-            m_Banner.gameObject.SetActive(titlu != null);
-            if (titlu == null) return;
-            m_Banner.SetAsLastSibling();
-            m_BannerTitlu.text = titlu;
-            m_BannerText.text = text;
-            m_BannerBuon.text = buton;
-            m_BannerApasat = apasat;
+            if (GrupulDeschis) m_Grupul.Arata(false);
+            if (PanouMic.Deschis != null) PanouMic.Deschis.Inchide();
+            if (m_Ascuns) Ascunde(false);
+            AscundeCarte();
+            AscundeExplicatia();
+            MouseLa(null);
+            m_Sfarsit = true;
+            m_Panou.gameObject.SetActive(false);
+            PaginaLuptei.Arata(m_Canvas, tema, m_Forme, r);
+        }
+
+        /// <summary>A question on Act 1's small panel, over the fight (it waits meanwhile); a click beside it or Esc closes
+        /// it, choosing nothing.</summary>
+        public void Intreaba(string titlu, string text, params (string text, Action clic)[] butoane)
+        {
+            if (!m_Gata) return;
+            AscundeCarte();
+            AscundeExplicatia();
+            MouseLa(null);
+            PanouMic.Arata(m_Canvas, tema.font, titlu, text, false, butoane);
         }
 
         /// <summary>A number or a word rising over a fighter and fading (damage from bleeding, health given back, "Amețit").</summary>
@@ -1199,6 +1188,7 @@ namespace FangsHonor.Interfata
                         m_JosRT.anchoredPosition = new Vector2(0f, -m_CamSus * m_Canvas.rect.height / (2f * m_CamUi.orthographicSize));
                 }
             }
+            if (m_Sfarsit || PanouMic.Deschis != null) return;   // the page of the end, or a question: the keys and the mouse are theirs
             var tast = Keyboard.current;
             if (tast != null && tast.hKey.wasPressedThisFrame && !m_Intunecat) Ascunde(!m_Ascuns);
             if (m_Ascuns) return;

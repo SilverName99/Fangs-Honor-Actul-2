@@ -26,6 +26,7 @@ namespace FangsHonor.Lupta
         {
             public string nume;
             public Sprite iconita;
+            [Tooltip("Câte are grupul la începutul jocului; câte are acum: Grupul.CateObiecte.")]
             public int cate = 1;
             public EfectObiect efect;
             public int tarie;

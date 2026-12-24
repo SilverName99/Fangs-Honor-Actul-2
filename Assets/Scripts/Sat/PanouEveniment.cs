@@ -120,8 +120,13 @@ namespace FangsHonor.Sat
             foreach (var b in m_Butoane) Destroy(b);
             m_Butoane.Clear();
             var linii = Calatoria.Aplica(o, out float ore, out string lupta);
-            // (a choice that nothing follows, like waiting at the bridge, leaves no line in the journal)
-            if (m_Jurnal && !string.IsNullOrEmpty(o.urmare)) JurnalulDrumului.Scrie($"{m_E.titlu}. {o.urmare}");
+            // its own line in the journal (Surse/Drum/evenimente.txt), told in the past; a fight writes its line at its end
+            // (with whom, and how it went), and a choice that nothing follows, like waiting at the bridge, leaves none
+            if (m_Jurnal && lupta == null)
+            {
+                string rand = !string.IsNullOrEmpty(o.jurnal) ? o.jurnal : !string.IsNullOrEmpty(o.urmare) ? $"{m_E.titlu}. {o.urmare}" : null;
+                if (rand != null) JurnalulDrumului.Scrie(rand);
+            }
             Ore = ore;
             Lupta = lupta;
             Aleasa = o;
