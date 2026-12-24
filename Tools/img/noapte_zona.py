@@ -64,6 +64,8 @@ Rețeta: câte o opțiune pe rând, „cheie=valoare”; # = notă; o cheie se p
                              de pe un steag, pe care modelul l-a făcut pe jumătate verde;
 - desen=, desen-fara=, desen-din=, desen-cat=     desenul mărunt al zilei, dat unei nopți pe care modelul a făcut-o moale;
                              se scriu ca la desen_din_zi.py, unde e și proba de claritate;
+- toamna=<rețeta zilei>[|cat]    copacii din zare pe care toamna.py i-a făcut ruginii ziua (rândurile arbori și coroana din
+                             rețeta aceea) pierd și noaptea din verde și din albastru, pe jumătate (0.5);
 - estompeaza=<poligon>|raza[|lumină], urma=…     ca la termina_zona.py: prim-planul scos din focalizare ca ziua, urmele
                              de cizme din noroi;
 - stele-doar=<poligon>       stelele rămân numai în poligon (nu pe dealuri, nu sub copaci);
@@ -86,6 +88,7 @@ import noapte_ca_baum as nb  # noqa: E402
 import noapte_culori as nc  # noqa: E402
 import noapte_din_model as nm  # noqa: E402
 import termina_zona as tz  # noqa: E402
+import toamna  # noqa: E402
 import umbra_zilei as uz  # noqa: E402
 
 GRI = np.float32([0.299, 0.587, 0.114])
@@ -557,6 +560,9 @@ def main():
     for t in r['fara-umbra']:
         rgb, m = fara_umbra(rgb, t)
         regiuni.append(m)
+    if 'toamna' in r:
+        b = [t.strip() for t in r['toamna'].split('|')]
+        rgb = toamna.noaptea(rgb.astype(np.float32), zi, toamna.lista(b[0]), float(b[1]) if len(b) > 1 else 0.5)
     if 'desen' in r:
         rgb = dz.din_reteta(rgb.astype(np.float32), zi, r, cer)
     sters = np.zeros((H, W), bool)

@@ -228,7 +228,7 @@ Bucata, la 440,600–800,802 pe imaginea de 1920×1080, e lipită cu `Tools/img/
 **Podul de piatră** e un loc nou pe hartă (`sector_loc=pod`), cu garnizoana lui (`sector_bariera=`).
 - **Lupta** se dă pe locul ei, `Test_LuptaPod` (`Surse/Fundaluri/Pod/README.md`): palisada, bariera și podul, în spatele orcilor.
 - **Victoria** pune semnul `pod_liber`, iar drumul mare e deschis.
-- **De hotărât de autor**: câți orci sunt și ce se întâmplă la o înfrângere. Deocamdată grupul scapă rănit, pe malul lui, trei ore mai târziu, și poate încerca din nou. Notele acestea stau doar aici și în comentarii, nu în textele jocului.
+- **Câți orci sunt** e PROVIZORIU, propus de Claude; vezi „Podul în două valuri”, mai jos.
 
 ### Podul, îndreptat (făcut, 25 decembrie 2026, în tura de noapte)
 
@@ -246,6 +246,16 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
 - **Podul liber**: descrierea lui se schimbă (`sector_loc_dupa=pod|pod_liber|…`), iar cardul are „Pornește”. Se schimbă și harta, ziua și noaptea (`fundal_dupa=`, `Surse/Sector7/pod/LIBER.md`): palisada goală, fără steaguri și fără foc, cu bariera ruptă și drumul deschis.
 - **De dincolo de pod** (cine a venit pe ocoliș, cu garnizoana încă acolo): cardurile locurilor de dincoace arată doar ocolișul, cu un rând roșu care spune de ce. La pod se ajunge, și se luptă, doar pe malul dinspre Baum.
 - **Textele** care pomeneau taxa sunt schimbate: descrierea podului, replica Kaiei („Țin podul și nu mai lasă pe nimeni să treacă.”) și răspunsul lui Finn la „Ce mai faci?” („măcar ele n-au topoare”). Sunt trecute în `poveste_de_verificat.md`.
+
+### Podul în două valuri (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude, cifrele PROVIZORII)
+
+- **Bariera**: doi orci și Aruncătorul, în spate. **Palisada**: Zdrobitorul și doi orci. Fiecare om peste trei (Roderick, Bram) aduce câte un orc în plus în fiecare val (ultimul câmp din `sector_bariera=`).
+- **Răgazul** dintre ele: o rundă fără inamici, în care merg abilitățile pe aliați și obiectele. Cu „Fugi” te retragi: 2 ore, fără viață pierdută, și păstrezi prada barierei.
+- **Prada** (`Prada.cs`): 9 monede și o poțiune de viață la barieră; 9 monede și merindele la palisadă.
+- **Ce cade rămâne căzut**: după retragere sau înfrângere, semnul `pod_bariera` lasă doar palisada de luptat. Panoul, cardul și terenul arată bariera ruptă.
+- **Noaptea** (20:00–5:30): cei din palisadă își pierd prima tură, iar ai noștri au 10 precizie mai puțin. Dacă bariera căzuse dinainte, palisada e trează.
+- **Semne**: `pod_bariera`, `pod_liber`, `trofeu_steag` (steagul luat de Finn), `steag_aratat` (văzut de Berta).
+- **Textele** sunt în `Assets/Scripts/Sat/TextePod.cs`; valurile le citește `Inamicii.cs`. Textele nu numără orcii.
 
 ### Sosirea, într-un singur loc (făcut, 25 decembrie 2026, în tura de noapte)
 
@@ -290,9 +300,9 @@ Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, pro
 
 | Cum se termină | Ce se întâmplă |
 |---|---|
-| Victorie | prada: lupul, o blană; mistrețul, 3 bucăți de carne friptă și o piele; orcul 3 monede, zdrobitorul 6, aruncătorul 3; garnizoana de la pod, 18 monede și magazia ei (6 carne friptă, 4 apă, 2 bere), oricâți ar fi ținut podul |
+| Victorie | prada: lupul, o blană; mistrețul, 3 bucăți de carne friptă și o piele; orcul 3 monede, zdrobitorul 6, aruncătorul 3; garnizoana de la pod, 9 monede și o poțiune de viață la barieră, apoi 9 monede și magazia ei (6 carne friptă, 4 apă, 2 bere), oricâți ar fi ținut podul |
 | Fugă | 2 ore și 2 viață de fiecare om; de lupii de noapte, o rație în locul orelor |
-| Înfrângere | 2 rații și cel mult 10 monede; zorii zilei următoare, la ultimul loc de tabără (fără tabără încă: de unde a pornit drumul; la pod: pe malul dinspre Baum); fiecare cu 1 viață |
+| Înfrângere | 2 rații și cel mult 10 monede; zorii zilei următoare, la ultimul loc de tabără (fără tabără încă: de unde a pornit drumul; la pod: pe malul dinspre Baum); fiecare cu cel puțin jumătate din viață și din armură |
 
 - **Prada care nu încape** în rucsac așteaptă, cu panoul „N-ai loc pentru...”.
 - **Blana și pielea sunt marfă**: nu intră în rații, se vând cu 3 monede bucata, toate deodată, negustorului din piața Baumului (`Surse/Baum/dialoguri_prada.txt`) și Bertei, la hanul din Rast (`Surse/Satuc/discutii.txt`).

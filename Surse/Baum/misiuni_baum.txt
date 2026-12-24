@@ -156,9 +156,9 @@ cine=usa_batranei/capat|semn=orc_spus;fara_azi=orc_spus|morwen
 incheiere=usa_batranei|semn=orc_vindecat|A plecat pe picioarele lui.
 incheiere=usa_batranei|semn=orc_spus|Unchiul zice că am făcut ce trebuia.
 incheiere=usa_batranei||N-am întrebat încotro.
-ramas=usa_batranei|semn=usa_gata,orc_vindecat,orc_pod_spus|Mi-au rămas două pansamente. Și o vorbă: la pod sunt patru, iar cel care aruncă stă în spate.
+ramas=usa_batranei|semn=usa_gata,orc_vindecat,orc_pod_spus|Mi-au rămas două pansamente. Și o vorbă: la pod, nu toți stau la foc, iar cel care aruncă stă în spate.
 ramas=usa_batranei|semn=usa_gata,orc_vindecat|Mi-au rămas două pansamente muiate în mușețel. Și „să nu mai vii cu fier”.
-ramas=usa_batranei|semn=orc_pod_spus|Am aflat: la podul de piatră stau patru, iar cel care aruncă stă în spate.
+ramas=usa_batranei|semn=orc_pod_spus|Am aflat: la podul de piatră, nu toți orcii stau la foc, iar cel care aruncă stă în spate.
 ales=usa_batranei|semn=usa_gata,orc_vindecat|. . . . . . . . . . . .
 
 # ---- „O farfurie mai puțin” (anexa, 2.5)

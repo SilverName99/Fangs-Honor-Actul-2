@@ -13,11 +13,19 @@ namespace FangsHonor.Sat
     public static class UrmariLupta
     {
         /// <summary>To flee: the hours lost and the health each one loses, the same as "(Fugim.)" at the wolves
-        /// (Surse/Drum/evenimente.txt); from the wolves of the night, a ration left behind instead of the hours.</summary>
+        /// (Surse/Drum/evenimente.txt); from the wolves of the night, a ration left behind instead of the hours. To go back
+        /// between two waves (the garrison's bridge) costs only the hours.</summary>
         public const int FugaOre = 2, FugaViata = 2, FugaRatiiNoaptea = 1;
 
         /// <summary>A defeat: the rations lost, and at most so many coins.</summary>
         public const int InfrangereRatii = 2, InfrangereMonede = 10;
+
+        /// <summary>After a defeat they wake with no less than half of their health and of their armour (the combat plan,
+        /// 7.3): at 1 of 26 the next fight, whichever it was, was lost before it began.</summary>
+        public static int DupaInfrangere(int ramas, int intreg) => Mathf.Max(ramas, intreg / 2);
+
+        /// <summary>That, in the news after a defeat.</summary>
+        public const string RaniLegate = "Rănile sunt legate, dar nu vindecate.";
 
         /// <summary>The hour of the night at which the wolves come (the night's light is whole from 22 to 4:30).</summary>
         public const float OraLupilor = 23f;
@@ -37,36 +45,25 @@ namespace FangsHonor.Sat
             ["Toboșarul"] = new Dusman { unu = "un toboșar", multi = "toboșari" },
         };
 
-        static Dusman Al(FisaLuptator f) => f != null && k_Dusmani.TryGetValue(f.nume, out var d) ? d : null;
-
         /// <summary>Whom the fight was with, as the journal says it: "3 lupi cenușii", "2 orci, un zdrobitor și un
         /// aruncător" (it goes after "am învins" and after "cu").</summary>
         public static string CuCine(IEnumerable<FisaLuptator> inamici)
         {
-            var parti = inamici.Where(f => f != null).GroupBy(f => f).Select(g =>
-            {
-                var d = Al(g.Key);
-                int n = g.Count();
-                if (d == null) return n == 1 ? g.Key.nume : $"{g.Key.nume} ×{n}";
-                return n == 1 ? d.unu : HartaSectorului.Cate(n, d.unu, d.multi);
-            }).ToList();
-            if (parti.Count == 0) return "inamicii";
-            return parti.Count == 1 ? parti[0] : string.Join(", ", parti.Take(parti.Count - 1)) + " și " + parti[parti.Count - 1];
+            string cine = Insira(inamici.Where(f => f != null).Select(f => f.nume));
+            return cine == "" ? "inamicii" : cine;
         }
 
         /// <summary>The same from the text of a road event ("Lup cenușiu*3,Orc*1"): "3 lupi cenușii și un orc".</summary>
-        public static string CuCine(string lupta)
+        public static string CuCine(string lupta) => Insira(Inamicii.Citeste(lupta).SelectMany(val => val).Select(x => x.nume));
+
+        static string Insira(IEnumerable<string> nume)
         {
-            var parti = new List<string>();
-            foreach (var b in (lupta ?? "").Split(','))
+            var parti = nume.GroupBy(x => x).Select(g =>
             {
-                var f = b.Split('*');
-                string nume = f[0].Trim();
-                if (nume == "") continue;
-                int n = f.Length > 1 && int.TryParse(f[1].Trim(), out var x) ? x : 1;
-                k_Dusmani.TryGetValue(nume, out var d);
-                parti.Add(d == null ? (n == 1 ? nume : $"{nume} ×{n}") : n == 1 ? d.unu : HartaSectorului.Cate(n, d.unu, d.multi));
-            }
+                int n = g.Count();
+                if (!k_Dusmani.TryGetValue(g.Key, out var d)) return n == 1 ? g.Key : $"{g.Key} ×{n}";
+                return n == 1 ? d.unu : HartaSectorului.Cate(n, d.unu, d.multi);
+            }).ToList();
             return parti.Count <= 1 ? string.Concat(parti) : string.Join(", ", parti.Take(parti.Count - 1)) + " și " + parti[parti.Count - 1];
         }
     }

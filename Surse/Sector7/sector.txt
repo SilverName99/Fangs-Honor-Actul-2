@@ -22,7 +22,9 @@
 # sector_loc=<id>|<x>|<y>|<nodul drumului unde se ajunge în el>|<ce scrie despre el>|<unde stă numele: x,y>|<mic>
 #            (x, y) = unde stă indicatorul cu Vale, deasupra locului; fără loc pentru nume, sub indicator;
 #            „mic” = un loc mai mic: numele lui, mai mic și mai stins, se aprinde sub mouse
-# sector_loc_dupa=<id>|<semnul poveștii>|<ce scrie despre el după ce semnul e pus> (podul, după ce cade garnizoana)
+# sector_loc_dupa=<id>|<semnul poveștii>|<ce scrie despre el după ce semnul e pus>|<imaginea de pe cardul lui>
+#            (podul, după ce cade bariera, apoi garnizoana; ultimul semn pus câștigă; fără text, rămâne cel dinainte;
+#            fără imagine, cea cu numele semnului din Resources/Locuri, dacă este)
 # sector_drum=<nod>|<nod>|<x,y x,y ...>|<locul prin care trece>|<ore de mers>
 #            un drum între două noduri, cu punctele lui (de la primul la al doilea); locul (padure, campie, lanuri,
 #            podis) alege drumul văzut de aproape; orele, după poveste, nu după cât e de lung pe hartă (harta nu e la
@@ -71,7 +73,9 @@ sector_loc=baum|1360|760|baum|Satul nostru, la capătul de răsărit al drumului
 sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, pe ocolișul spre sătuc.|640,512
 sector_loc=satuc|205|655|satuc_drum|Sătucul cu cai, poșta regelui: grajduri și pășuni pentru cai și zimbraci. Pe drumul mare, peste podul de piatră, e la vreo trei zile și jumătate de Baum; pe ocoliș, la vreo zece. Aici se termină Sectorul 7.|205,770
 sector_loc=pod|612|672|pod_piatra|Podul de piatră de pe drumul mare, la apus de Baum. Orcii au pus aici o garnizoană: țin podul și nu mai lasă pe nimeni să treacă.|600,775
-# după ce cade garnizoana (propus de Claude): harta se schimbă și ea (fundal_dupa=, mai sus)
+# după ce cade bariera, cu garnizoana încă în palisadă: doar imaginea (focul stins, bariera ruptă); rândul roșu al cardului
+# e în Assets/Scripts/Sat/TextePod.cs. După ce cade garnizoana, harta se schimbă și ea (fundal_dupa=, mai sus). Propus de Claude
+sector_loc_dupa=pod|pod_bariera||pod_liber
 sector_loc_dupa=pod|pod_liber|Podul de piatră de pe drumul mare, la apus de Baum. Palisada orcilor a rămas goală, iar steagurile sunt jos: garnizoana e învinsă și drumul mare spre sătuc e liber.
 sector_loc=copac|1398|522|copac|Dincolo de gardul putred al Marginii. Pe câmpul de sub el au căzut cei 23, printre ei și tata.|1398,585|mic
 sector_loc=tabara_kaiei|1162|594|tabara_kaiei|Locul de campare din pădurea de lângă Baum, unde vâna Kaia cu Ember.|1140,640|mic
@@ -129,12 +133,19 @@ sector_drum=rascruce_fort|trecatoare|1640,585 1690,572 1740,555 1795,522|podis|6
 # garnizoana orcilor de la podul de piatră (decis de autor, 19 decembrie 2026): ține bucata de drum de dincolo de pod
 # (pod_piatra–satuc_drum), pe care nu trece nimeni, din nicio parte, până nu e învinsă. La podul ținut de ea se ajunge
 # doar dinspre Baum și se pleacă doar înapoi; acolo se alege: atacați, plecați pe ocoliș (întâi înapoi la Baum, de unde
-# pornește) sau mai așteptați. Fără taxă (ales de autor, 23 decembrie 2026: „fără taxă, doar luptă sau ocoliș”). Câți
+# pornește) sau faceți tabără. Fără taxă (ales de autor, 23 decembrie 2026: „fără taxă, doar luptă sau ocoliș”). Câți
 # orci sunt și ce se întâmplă la o înfrângere sunt PROVIZORII (de hotărât de autor; notele stau aici, nu în textul jocului).
+# Lupta e în două valuri, cu un răgaz între ele (propus de Claude, PROVIZORIU): cei de la barieră, apoi cei din palisadă.
+# Cei de la barieră, odată căzuți, rămân căzuți (semnul pod_bariera): cine se retrage sau e învins după aceea se mai luptă
+# doar cu cei din palisadă. Fiecare om al nostru peste trei (Roderick, Bram) aduce un orc în plus în fiecare val.
+# <cine apără>: valurile, despărțite de „+”; în fiecare, inamicii, cu virgulă, fiecare cu locul lui (@0 și @1 = în față, jos
+# și sus; @2 și @3 = la mijloc; @4 și @5 = în spate). <veteranii>: ce aduce al patrulea om; după „;”, al cincilea; pe valuri.
+# <textul>: cel al panoului, ziua, cât stă bariera, și rândul roșu de pe cardul podului; celelalte texte ale podului sunt în
+# Assets/Scripts/Sat/TextePod.cs, iar prada în Prada.cs. Textele nu numără orcii: câți sunt atârnă de câți oameni vin.
 # Cine a venit pe ocoliș și e dincolo de pod, cu garnizoana încă acolo, vede pe cardurile locurilor de dincoace doar
 # ocolișul, cu un rând care spune de ce (propus de Claude): la pod se ajunge, și se luptă, doar pe malul dinspre Baum.
-# sector_bariera=<nodul>|<locul>|<semnul care îl deschide>|<cine apără>|<terenul luptei>|<nodul de dincolo: capătul bucății de drum închise>|<locul de dincolo, la care duc cele două drumuri>|<titlul>|<textul>
-sector_bariera=pod_piatra|pod|pod_liber|Orc*2,Zdrobitorul*1,Aruncătorul*1|pod|satuc_drum|satuc|Garnizoana de la pod|Pe malul dinspre Baum, o palisadă de bușteni ascuțiți, cu steagurile roșii ale orcilor. O barieră de pari închide podul. Patru orci stau la foc, cu armele la îndemână: doi războinici, un zdrobitor și un aruncător.
+# sector_bariera=<nodul>|<locul>|<semnul care îl deschide>|<cine apără>|<terenul luptei>|<nodul de dincolo: capătul bucății de drum închise>|<locul de dincolo, la care duc cele două drumuri>|<titlul>|<textul>|<veteranii>
+sector_bariera=pod_piatra|pod|pod_liber|Orc@0,Orc@1,Aruncătorul@5+Zdrobitorul@0,Orc@1,Orc@2|pod|satuc_drum|satuc|Garnizoana de la pod|Pe malul dinspre Baum, o palisadă de bușteni ascuțiți, cu steagurile roșii ale orcilor. O barieră de pari închide podul. La foc stau câțiva războinici, un aruncător și un zdrobitor cât ușa. Câți mai sunt în palisadă nu se vede.|Orc@2+Orc@3;Orc@3+Orc@4
 
 # tutorialul (decis de autor: amândouă drumurile învață lupta, tabăra și evenimentele): pe drumul prin pod și pe
 # ocoliș, în ziua aceea a drumului vine sigur evenimentul acela (după primele trei ore de mers ale zilei). PROVIZORIU.

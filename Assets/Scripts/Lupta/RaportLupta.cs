@@ -4,8 +4,9 @@ using UnityEngine;
 
 namespace FangsHonor.Lupta
 {
-    /// <summary>The three ways a fight ends.</summary>
-    public enum SfarsitLupta { Victorie, Infrangere, Fuga }
+    /// <summary>The ways a fight ends; Retragere = they went back between two waves of foes, with what they had taken: no
+    /// defeat, and not the price of a flight.</summary>
+    public enum SfarsitLupta { Victorie, Infrangere, Fuga, Retragere }
 
     /// <summary>
     /// How a fight ended, for the page at its end (Interfata/PaginaLuptei): what each one lost, how long it took, the

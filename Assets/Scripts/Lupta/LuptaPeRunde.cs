@@ -17,7 +17,8 @@ namespace FangsHonor.Lupta
     /// the turn, and can't be stunned again till the end of his next). Fallen enemies fade away; the group's fallen stay on the field, lying, till the fight ends (decided by
     /// the author), so Vindecarea can raise them; when one falls, only those behind him on his line step forward, one
     /// place each, and his body goes behind them. Each round moves the day's
-    /// hour on by 10 minutes, so the light changes slowly. The fight ends when one side has no one left.
+    /// hour on by 10 minutes, so the light changes slowly. The fight ends when one side has no one left; with foes that come
+    /// in waves (<see cref="Valuri"/>), when the last wave has none.
     /// </summary>
     public class LuptaPeRunde : MonoBehaviour
     {
@@ -44,6 +45,8 @@ namespace FangsHonor.Lupta
         Abilitate m_Aleasa, m_Schimb;
         Func<IEnumerator> m_DeFacut;
         bool m_Gata;
+        int m_CateValuri;   // how many waves there are in all (0 or 1: the foes are all there from the start)
+        bool m_IntreValuri, m_Ragaz;   // those on the field are down and others are still to come; the round with nobody but ours
         readonly List<InLupta> m_Ordine = new List<InLupta>();
 
         // what is on the one at turn and counts down after his turn, not before it (what is put on him during the turn is not
@@ -83,8 +86,11 @@ namespace FangsHonor.Lupta
             foreach (var l in asezare.aliatiPusi) m_Inainte[l] = (l.viata, l.armura);
             foreach (var l in Toti())   // the shield, the blinded sign and the fallen image on the field
                 if (l.GetComponent<SemnePeCamp>() == null) l.gameObject.AddComponent<SemnePeCamp>();
+            if (Valuri != null) m_CateValuri = 1 + Valuri.urmeaza.Count;
+            ArataValul();
             while (!m_Gata)
             {
+                if (m_IntreValuri) yield return IncepeRagazul();
                 Runda++;
                 ui.Runda = Runda;
                 if (Runda > 1 && m_Timp != null) m_Timp.AvanseazaOra(minutePeRunda / 60f, secundeCeas);
@@ -99,7 +105,7 @@ namespace FangsHonor.Lupta
                 }
                 foreach (var l in new List<InLupta>(m_Ordine))
                 {
-                    if (m_Gata) break;
+                    if (m_Gata || m_IntreValuri) break;
                     if (!l.Viu) continue;
                     m_Curent = l;
                     ArataRandul();
@@ -110,6 +116,7 @@ namespace FangsHonor.Lupta
                     l.aJucat = true;
                     VerificaSfarsitul();
                 }
+                if (m_Ragaz && !m_Gata) yield return VineValul();
             }
         }
 
@@ -139,6 +146,57 @@ namespace FangsHonor.Lupta
                 (l.aJucat ? auJucat : urmeaza).Add(l);
             }
             ui.Rand(m_Curent, urmeaza, auJucat);
+        }
+
+        // ---------------------------------------------------------------- between two waves
+
+        /// <summary>Beside the round: which wave is on the field, or the respite.</summary>
+        void ArataValul() => ui.Val = m_CateValuri < 2 ? null : m_Ragaz ? "Răgaz" : $"Valul {m_CateValuri - Valuri.urmeaza.Count} din {m_CateValuri}";
+
+        /// <summary>Those on the field are down and others are still to come: what follows from it is said and done (the loot,
+        /// for the respite too), then one round with nobody but ours, as any other round: the wounds stay, what is on each
+        /// one counts down, one item a turn.</summary>
+        IEnumerator IncepeRagazul()
+        {
+            m_IntreValuri = false;
+            m_Ragaz = true;
+            ArataValul();
+            foreach (var l in asezare.inamiciPusi)   // their places are free for those who come
+            {
+                l.loc = -1;
+                l.gameObject.SetActive(false);
+            }
+            NimeniLaRand();
+            yield return Spune(Valuri.laCazut());
+            if (PeDrum && ui.obiecte != null)   // what they left may be on the shelf now
+                for (int i = 0; i < ui.cateObiecte.Count; i++) ui.cateObiecte[i] = Grupul.CateObiecte(ui.obiecte.obiecte[i]);
+            ui.Actualizeaza();
+            yield return Spune(Valuri.ragaz(asezare.aliatiPusi));
+        }
+
+        /// <summary>The respite is over: the next ones are on the field as soon as their words are on the screen, and the
+        /// rounds go on.</summary>
+        IEnumerator VineValul()
+        {
+            m_Ragaz = false;
+            var val = Valuri.urmeaza[0];
+            Valuri.urmeaza.RemoveAt(0);
+            ArataValul();
+            foreach (var l in asezare.AdaugaVal(val))
+            {
+                if (l.GetComponent<SemnePeCamp>() == null) l.gameObject.AddComponent<SemnePeCamp>();
+                if (Valuri.adormiti) l.PuneStare(Efect.Ametire, 1, 0);   // they lose their first turn, and only that one (Dezmeticire)
+            }
+            NimeniLaRand();
+            yield return Spune(Valuri.vine);
+        }
+
+        /// <summary>While a word is read nobody can act; the panel and the round's row show one of ours who still stands.</summary>
+        void NimeniLaRand()
+        {
+            if (m_Curent == null || !m_Curent.aliat || !m_Curent.Viu) m_Curent = asezare.aliatiPusi.Find(l => l.Viu);
+            ArataRandul();
+            ui.CelLaRand(m_Curent, false);
         }
 
         // ---------------------------------------------------------------- a turn
@@ -298,20 +356,21 @@ namespace FangsHonor.Lupta
 
         void Fuge()
         {
-            // it asks first, on Act 1's small panel, and says the price
+            // it asks first, on Act 1's small panel, and says the price (between two waves: another one)
             if (m_Curent == null || !m_Curent.aliat || m_DeFacut != null || m_Gata) return;
             if (Runda <= 1 && !string.IsNullOrEmpty(FaraFuga))
             {
                 ui.Intreaba("Nu poți fugi încă", FaraFuga, ("Rămâi", null));
                 return;
             }
-            var (titlu, text, da, nu) = IntrebareFuga ?? ("Fugi din luptă?", PeDrum ? PretulFugii : "E o luptă de probă: fuga nu costă nimic.", "Fugi", "Rămâi");
+            var (titlu, text, da, nu) = m_Ragaz ? Valuri.retragere
+                : IntrebareFuga ?? ("Fugi din luptă?", PeDrum ? PretulFugii : "E o luptă de probă: fuga nu costă nimic.", "Fugi", "Rămâi");
             ui.Intreaba(titlu, text, (da, () => { if (m_DeFacut == null && !m_Gata) m_DeFacut = Fuga; }), (nu, null));
         }
 
         IEnumerator Fuga()
         {
-            if (LaFuga == null) Termina(SfarsitLupta.Fuga);
+            if (LaFuga == null) Termina(m_Ragaz ? SfarsitLupta.Retragere : SfarsitLupta.Fuga);
             else
             {
                 Opreste();
@@ -763,6 +822,12 @@ namespace FangsHonor.Lupta
             if (m_Gata) return;
             bool aliati = asezare.aliatiPusi.Exists(l => l.Viu), inamici = asezare.inamiciPusi.Exists(l => l.Viu);
             if (aliati && inamici) return;
+            if (aliati && m_Ragaz) return;   // between two waves there is nobody to fall
+            if (aliati && Valuri != null && Valuri.urmeaza.Count > 0)
+            {
+                m_IntreValuri = true;
+                return;
+            }
             Termina(aliati ? SfarsitLupta.Victorie : SfarsitLupta.Infrangere);
         }
 
@@ -787,7 +852,8 @@ namespace FangsHonor.Lupta
             }
             foreach (var kv in m_Folosite)
                 r.folosite.Add($"{ui.obiecte.obiecte[kv.Key].nume} ×{kv.Value} ({(ui.cateObiecte[kv.Key] > 0 ? $"mai ai {ui.cateObiecte[kv.Key]}" : "nu mai ai")})");
-            r.titlu = fel == SfarsitLupta.Victorie ? "Victorie!" : fel == SfarsitLupta.Infrangere ? "Înfrângere" : "Am fugit";
+            r.titlu = fel == SfarsitLupta.Victorie ? "Victorie!" : fel == SfarsitLupta.Infrangere ? "Înfrângere"
+                    : fel == SfarsitLupta.Retragere ? "Ne-am retras" : "Am fugit";
             if (LaSfarsit != null) LaSfarsit(r, asezare.aliatiPusi);
             else
             {
@@ -839,6 +905,35 @@ namespace FangsHonor.Lupta
         /// <summary>No items in this fight.</summary>
         public static bool FaraObiecte;
 
+        // ---- foes who come in waves (the garrison's bridge: Sat.Calatoria.Lupta, its words in Sat.TextePod)
+
+        /// <summary>The waves after those on the field, and what is said and done between two of them: when nobody stands on
+        /// the foes' side and others are still to come, the fight does not end. Ours have one round of respite, in which they
+        /// may also go back with what they have taken (<see cref="SfarsitLupta.Retragere"/>); then the next wave comes.</summary>
+        public class InValuri
+        {
+            /// <summary>Those still to come, wave by wave: their sheets, and the place each one stands at.</summary>
+            public readonly List<List<(FisaLuptator fisa, int loc)>> urmeaza = new List<List<(FisaLuptator, int)>>();
+
+            /// <summary>Those on the field are down: what follows from it is done here; what to say.</summary>
+            public Func<(string titlu, string text, string buton)> laCazut;
+
+            /// <summary>The respite begins (with all of ours, the fallen ones too).</summary>
+            public Func<List<InLupta>, (string titlu, string text, string buton)> ragaz;
+
+            /// <summary>The next ones are here.</summary>
+            public (string titlu, string text, string buton) vine;
+
+            /// <summary>What "Fugi" asks in the respite.</summary>
+            public (string titlu, string text, string da, string nu) retragere;
+
+            /// <summary>Those who come were asleep: they lose their first turn.</summary>
+            public bool adormiti;
+        }
+
+        /// <summary>The next fight's waves; null = all the foes are there from the start.</summary>
+        public static InValuri Valuri;
+
         /// <summary>The next fight is no longer the road's (it ended, or a try-out starts from F2).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void UitaDrumul()
@@ -850,8 +945,10 @@ namespace FangsHonor.Lupta
             LaFuga = null;
             IntrebareFuga = null;
             FaraObiecte = false;
+            Valuri = null;
             AsezareLupta.Cerut = null;
             AsezareLupta.CerutLocuri = null;   // a try-out (F2) keeps the order chosen there
+            AsezareLupta.CerutLocuriInamici = null;
             AsezareLupta.Stare = null;
             AsezareLupta.Pregatit = null;
         }

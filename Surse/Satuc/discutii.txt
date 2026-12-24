@@ -82,6 +82,7 @@ optiune=tabla_dupa|Pleacă||||
 
 # ---- Hangița, la hanul de la drumul mare ----
 discutie=hangita|hangita||Berta|Berta, hangița, ne iese în prag cu o pâine caldă. „Mâncare pentru drum? Un pat? Sau vești?”
+optiune=hangita|(Îi arătăm steagul de la pod.)||semn=trofeu_steag;fara=steag_aratat|semn=steag_aratat;obiect=tocana:+3|Berta se uită la cârpa roșie, apoi la ușă. „Strângeți-l. Aici vin și de-ai lor, după bir.” Pe urmă pune pe masă o oală de tocană. „Asta e din partea casei. Pentru pod.”|hangita
 # prada drumului (Assets/Scripts/Sat/Prada.cs): rândurile apar doar cât e ceva de vândut
 optiune=hangita|Avem blană de lup de vânzare. (3 monede bucata)||are=blana|vinde=blana:3|Berta întoarce blana pe dos și o miroase. „Bună de căptușit o manta. Dacă mai prindeți, aici să veniți.”|hangita
 optiune=hangita|Avem piele de mistreț de vânzare. (3 monede bucata)||are=piele|vinde=piele:3|„Din asta ies două perechi de opinci. Trei monede bucata, nu mai mult.”|hangita

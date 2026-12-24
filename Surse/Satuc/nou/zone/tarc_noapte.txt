@@ -33,4 +33,6 @@ fara-umbra=1794,570 1916,570 1916,648 1772,648 1772,624 1791,621 1798,612 1798,6
 genunchi=fin
 # scaieții din colț, mai stinși: prim-plan
 ridica=1640,880 1700,840 1760,770 1830,770 1920,840 1920,1080 1500,1080 1600,990|0.78|14
+# copacii din zare sunt ruginii ziua: noaptea pierd și ei din albastru, pe jumătate, ca frunzele să nu-și schimbe culoarea seara
+toamna=Surse/Satuc/nou/zone/tarc_zi.txt|0.5
 sclipiri=150

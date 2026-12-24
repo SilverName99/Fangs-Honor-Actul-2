@@ -799,6 +799,9 @@ namespace FangsHonor.Interfata
         /// <summary>The round shown by the clock.</summary>
         public int Runda { set { if (m_Ceas != null) m_Ceas.Runda = value; } }
 
+        /// <summary>The foes' wave, beside the round ("Valul 1 din 2", "Răgaz"); null = they come all at once.</summary>
+        public string Val { set { if (m_Ceas != null) m_Ceas.Val = value; } }
+
         /// <summary>The round's row: who acts now, who comes after him, and who has acted already.</summary>
         public void Rand(InLupta curent, IList<InLupta> urmeaza, IList<InLupta> auJucat)
         {

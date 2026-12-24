@@ -20,7 +20,8 @@ sunt pe ecran (1920×1080), oricât de mare ar fi imaginea; un poligon e „x,y 
                                        cât de adâncă (0.4 = veche, 1 = proaspătă), cât e turtit pământul acolo (0.45),
                                        pe câți pixeli i s-au tocit marginile (0);
 - saturatie=K, lumina=K, contrast=K, claritate=C   pentru toată imaginea, la sfârșit (ca la curata_piesa.py);
-- adancime=K                           pentru toată imaginea: umbrele mai adânci (0 = deloc; 0.35 = ca la fierărie).
+- adancime=K                           pentru toată imaginea: umbrele mai adânci (0 = deloc; 0.35 = ca la fierărie);
+- arbori=, coroana=, ruginiu=          copacii din zare trec în toamnă (toamna.py), la urma urmei, pe imaginea gata.
 
 --verifica scrie imaginea înainte și după, cu locurile atinse. La sfârșit spune cifrele față de Baum.
 """
@@ -36,6 +37,7 @@ sys.dont_write_bytecode = True                      # no __pycache__ beside the 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curata_piesa as cp  # noqa: E402
 import masoara_baum as mb  # noqa: E402
+import toamna as ta  # noqa: E402
 
 GRI = np.float32([0.299, 0.587, 0.114])
 
@@ -275,6 +277,8 @@ def main():
             if not rand or rand.startswith('#') or '=' not in rand:
                 continue
             cheie, val = (t.strip() for t in rand.split('=', 1))
+            if cheie in ta.CHEI:                                      # the trees on the horizon, last of all
+                continue
             if cheie in opt:
                 opt[cheie] = float(val)
                 continue
@@ -292,6 +296,9 @@ def main():
     if opt['claritate'] > 0:
         rgb, f = cp.la_claritate(rgb, unu, 1.0, opt['claritate'], 'zona', 1.0)
         print(f'contrastul mărunt ridicat: ×{f:.2f}')
+    toamna = ta.lista(a.reteta)
+    if toamna['arbori'] or toamna['ruginiu']:
+        rgb = ta.aplica(np.clip(rgb, 0, 1).astype(np.float32), toamna)
     Image.fromarray((np.clip(rgb, 0, 1) * 255 + 0.5).astype(np.uint8)).save(a.iesire, optimize=True)
     if a.verifica:
         v = cv2.resize(inainte, (mb.W, mb.H), interpolation=cv2.INTER_AREA)

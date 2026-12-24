@@ -530,7 +530,7 @@ Decis de autor:
   - **Prin pod**: două zile și două nopți până la pod, **lupta cu garnizoana** (grea), apoi încă o zi, o noapte și o jumătate de zi până la sătuc.
   - **Ocolișul**: ~10 zile, cu **mai multe lupte** pe drum, tabere și evenimente.
   - Amândouă învață jucătorul lupta, tabăra și evenimentele.
-- **De hotărât**: rețeta rației; câți orci are garnizoana. Ce se întâmplă dacă lupta e pierdută nu mai e de hotărât: retragere cu pierderi (ales de autor, 23 decembrie 2026; cifrele, mai jos, la „Sfârșitul luptei”, sunt PROVIZORII). Taxa nu mai e de hotărât: fără taxă, doar luptă sau ocoliș (ales de autor, 23 decembrie 2026).
+- **De hotărât**: rețeta rației; câți orci are garnizoana (în joc, de probă: șase, în două valuri; vezi „Podul în două valuri”). Ce se întâmplă dacă lupta e pierdută nu mai e de hotărât: retragere cu pierderi (ales de autor, 23 decembrie 2026; cifrele, mai jos, la „Sfârșitul luptei”, sunt PROVIZORII). Taxa nu mai e de hotărât: fără taxă, doar luptă sau ocoliș (ales de autor, 23 decembrie 2026).
 - **Făcut** (20 decembrie 2026; replicile sunt CIORNE de Claude, cifrele PROVIZORII):
   - **Dialogurile, ca în Actul 1** (`Surse/Dialog/README.md`):
     - chenarul, plăcuța numelui și alegerile din Actul 1, iar portretele cu emoții din Actul 1 (Finn, deocamdată cu un singur portret în haine de piele: TODO);
@@ -571,12 +571,19 @@ Decis de autor:
 - **Sfârșitul luptei, fuga, înfrângerea și prada** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele și toate cifrele sunt **propuse de Claude**, PROVIZORII, într-un singur loc: `Assets/Scripts/Sat/UrmariLupta.cs`; pe larg în `Surse/Interfata/README.md` și `Surse/Sector7/README.md`):
   - **„Fugi” întreabă întâi** și spune prețul: 2 ore și 2 viață de fiecare om. Rănile rămân, ziua e aceeași, iar grupul e iar pe drum (la pod, pe malul lui). Din lupta cu lupii de noapte se pierde o rație în locul orelor, iar cine e prins dormind nu poate fugi din prima rundă.
   - **Înfrângerea** e o retragere cu pierderi: 2 rații și cel mult 10 monede. Grupul se trezește în zori la ultimul loc de tabără; dacă încă n-a făcut tabără, acolo de unde a pornit; la pod, pe malul lui.
-  - **Prada**: mistrețul lasă 3 rații, garnizoana 6 rații și 18 monede. Lupii nu lasă deocamdată nimic (blănurile așteaptă pe cineva care să le cumpere).
+  - **Prada** (refăcută la pasul podului; propus de Claude, PROVIZORIU): lupul lasă o blană, mistrețul 3 bucăți de carne friptă și o piele, garnizoana 18 monede, o poțiune de viață și merindele ei. Blănurile și pieile se vând cu 3 monede bucata, negustorului din Baum sau Bertei, la hanul din Rast.
+  - **După o înfrângere**, fiecare se trezește cu cel puțin jumătate din viață și din armură, nu cu 1 viață (propus de Claude, PROVIZORIU).
   - **Pagina de sfârșit**, pe panoul mic al Actului 1, mărit: ce a pierdut fiecare, cine a căzut, prada sau pierderile, obiectele folosite, cât a ținut lupta. Apoi vestea stă pe hartă sau pe drum până la „Mai departe”.
   - **Obiectele de luptă se consumă**: ce s-a folosit lipsește și din rucsac, și din lupta următoare. Unul care n-ar face nimic nu se consumă și spune de ce.
   - **Lupta cu lupii de noapte** se dă la ora 23, cu torțele aprinse; după ea e dimineața zilei următoare. Ceaiul de mușețel se bea după luptă.
   - **Jurnalul** spune cu cine a fost lupta și cum s-a terminat, iar evenimentele de pe drum au rândurile lor, la trecut.
   - **„Încă o luptă”** a rămas doar la luptele de probă din F2.
+- **Podul în două valuri** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**, cifrele PROVIZORII; pe larg în `Surse/Sector7/README.md`):
+  - Întâi bariera (doi orci și Aruncătorul), apoi un răgaz de o rundă, apoi palisada (Zdrobitorul și doi orci). Roderick și Bram aduc fiecare câte un orc în plus în fiecare val.
+  - În răgaz te vindeci, folosești obiecte sau te retragi cu prada. Bariera căzută rămâne căzută și după o înfrângere.
+  - Noaptea, cei din palisadă își pierd prima tură, iar grupul țintește mai prost.
+  - Lupta are fundalul ei, iar după victorie harta arată podul liber, ziua și noaptea.
+  - **Tăietura largă** lovește acum cu ×0,8 din daune, în loc de ×0,6.
 - **Fiecare pornește de pe un loc din care poate lupta** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**, până la ecranul de așezare decis de autor; pe larg în `Surse/Interfata/README.md` și `Surse/Sector7/README.md`):
   - **Așezarea pe drum**: jocul alege locurile în care fiecare are cele mai multe abilități la îndemână. În trei: Vale în față, Finn și Elian la mijloc. În cinci: Vale și Bram în față, Finn și Roderick la mijloc, Elian în spate.
   - **Când cade cineva**, înaintează doar cei din spatele lui, de pe linia lui (înlocuiește regula de la „Căzuții”). Loviturile inamicilor se numără de la primul rând în care mai stă cineva, deci un grup retras tot poate fi ajuns.
@@ -690,6 +697,12 @@ Decis de autor:
     - Deocamdată, fără ture: se pornește din panoul F2 („Vale lovește”, „Lupul atacă”) sau cu Space și L, cât e panoul deschis. Sângele, „Crit!”, numerele și sunetul nu sunt încă.
 - **Animații doar pentru mers** (pe drum) **și pentru așteptarea din luptă** (idle) (decis de autor).
 - **Așezarea în luptă** (decis de autor): cel mult **6 contra 6** (la DD sunt 4 contra 4; 9 ar lungi prea mult luptele). Fiecare tabără are **2 linii, una sus și una jos, cu câte 3 locuri: în față, la mijloc și în spate** (nu cele 3 linii cu față și spate din Actul 1). **Unele abilități se pot folosi doar din anumite locuri** (decis de autor); care anume, de hotărât la fiecare abilitate.
+- **Orcii din Actul 2** (cerut de autor, 24 decembrie 2026): fiecare are **cel puțin două abilități**; orcul obișnuit are mai multe înfățișări; apar și feluri noi (propuse de Claude: **Scutașul**, **Vânătorul**, **Stegarul**). **Orcul colector e mort** și nu mai apare în Actul 2. Cifrele și regulile, propuse de Claude: `_teste/revizie/date/orci_abilitati.md`.
+- **Fiarele Aldariei** (alese de autor din opt idei, 24 decembrie 2026): animale care nu există în lumea reală și cu care grupul se luptă pe drum:
+  - **Lupul de ceață**: vine doar pe ceață și e greu de nimerit;
+  - **Scorburarul**: cât un urs, cu blana ca scoarța de copac; pare un buștean până te apropii;
+  - **Sălămâzdra**: cât un vițel, iese din pâraie când plouă și scuipă venin;
+  - **Pietrosul**: o fiară de stepă cu plăci de piatră în piele; întâi îi spargi armura.
 - **Inamicii au doar statul în luptă**, fără mers (decis de autor): apar direct în luptă.
   - **Făcut: lupul** (12 decembrie 2026; autorul n-a văzut încă): din poza de luptă din Actul 1 (`Personaje/Lup/Lup idle.png`), pe 21 de oase, cu uneltele din `Tools/`. Respiră, corpul coboară și urcă cu labele pe loc, capul mârâie, coada se leagănă și urechile se mișcă puțin. E un lup mare, cu spatele puțin peste jumătatea înălțimii lui Vale (cu 12% mai mare decât prima dată, cerut de autor). Fiecare lup din haită pornește bucla din alt punct. Contururile și oasele le-a pus autorul în editorul de contururi, pentru că primele, ale lui Claude, tăiau două labe când se mișcau. Rețeta: `Surse/Lup/README.md`.
 - **Panoul de test (F2)**, ca în Actul 1 (cerut de autor): pornește o luptă de test, cu câți contra câți, momentul zilei și altele, ca testarea să fie ușoară.

@@ -81,7 +81,7 @@ orc_bolnav ranit: Apă.
 
 === orc_apa
 vale (gând): Bea cu amândouă mâinile. Cana bătrânei pare un degetar între ele.
-orc_bolnav: Pentru apă: la podul de piatră sunt patru. Cel care aruncă stă în spate.
+orc_bolnav: Pentru apă: la podul de piatră, nu toți stau la foc. Cel care aruncă stă în spate.
 ! semn=orc_pod_spus
 -> orc_nume
 

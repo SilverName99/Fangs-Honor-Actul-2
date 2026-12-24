@@ -43,7 +43,7 @@ Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md`. Titlurile
 - **Orcul de la poartă, cel cu zarurile din Actul 1, trăiește**: e ascuns la Bătrâna Morwen, cu o săgeată în coapsă și cu umărul ars de lumina lui Elian · alte variante: alt orc, necunoscut; misiunea scoasă.
 - **Trei sfârșituri**: Elian îl vindecă, iar a doua zi orcul lasă un iepure la ușă (două pansamente, încrederea lui Elian +1); îi spui unchiului, iar orcul e **spânzurat la poartă** (încrederea lui Elian −1, o tocană de la Agnes); îl lași, iar a treia zi patul e gol.
 - **„La noi, un nume se câștigă. Tu l-ai câștigat la poartă.”** Numele nu se spune încă; în carte rămâne un rând punctat.
-- **Ce spune orcul despre pod**: „la podul de piatră sunt patru. Cel care aruncă stă în spate.” · în anexă era vorba de o tobă, dar în lupta de la pod nu e nicio tobă.
+- **Ce spune orcul despre pod**: „la podul de piatră, nu toți stau la foc. Cel care aruncă stă în spate.” (schimbat la pasul podului; era „sunt patru”) · în anexă era vorba de o tobă, dar în lupta de la pod nu e nicio tobă.
 - **Reîntâlnirea cu orcul pe drum**, din anexă, nu e făcută.
 
 **„O farfurie mai puțin”** · începe la mama, seara, după 18 · `Surse/Baum/dialoguri_misiuni.txt:203–277`, `misiuni_baum.txt:161–203` · anexa, 2.5:
@@ -174,3 +174,25 @@ Niciun nume, nicio misiune și niciun fapt nou; doar texte de interfață și tr
 - **Sfâșierea**: „Îl sfâșie pe cel din față; dacă trece de armură, rana sângerează.” · cartea grupului · `Surse/luptatori.txt` · înainte: „rana sângerează două runde”.
 - **Saltul lui Ember**: „Ember sare asupra unui inamic din față sau de la mijloc și îl sfâșie: daune și, dacă trece de armură, sângerare. […]” · la fel · restul, neschimbat.
 - **Cuțitul otrăvit**: „[…] daune mici, dar otrava trece prin armură și îi ia viață la începutul turelor lui, întâi 3, apoi 2, apoi 1. Otrăvit din nou, cifrele se adună. De oriunde.” · la fel · înainte: „la începutul fiecărei ture a lui, trei runde”.
+
+### Podul în două valuri, prada și steagul (pasul 2_02, 25 decembrie 2026)
+
+Toate sunt propuse de Claude, din `_teste/revizie/runda2/c1_pod_si_lectie.md` și `_teste/revizie/date/anexa_lupta.md`. Rândurile mai vechi despre textul garnizoanei și despre înfrângerea de la pod sunt înlocuite de cele de aici. Textele podului sunt în `Assets/Scripts/Sat/TextePod.cs`, dacă nu scrie altfel.
+
+- **„Bariera” și „Palisada”**, cele două valuri · titlurile din luptă · alte variante: „valul întâi” și „valul al doilea”.
+- **„Răgaz”** · titlul dintre valuri și plăcuța de sus · altă variantă: „Pauză”.
+- **Garnizoana are șase orci, plus câte unul de val pentru Roderick și pentru Bram** · lupta; textele nu-i numără · `Surse/Sector7/sector.txt` · alte variante: patru, ca înainte; cinci, oricâți suntem.
+- **Când vede armele, Zdrobitorul se trage în poarta palisadei** și iese după ce cad ceilalți · panoul podului și lupta · altă variantă: sar toți deodată.
+- **Noaptea, Zdrobitorul doarme în palisadă**, „un sforăit gros” · panoul de noapte · altă variantă: garnizoana e mereu trează.
+- **Vorbele orcilor**: „Ia uite cine-a venit! Pui de om, cu fier în mână.” · „Hei! Cine-i acolo?! Sus! Sus, toți!” · „Pe ăștia i-ați prins la masă. Pe mine, nu.” · „Hrr. V-ați întors.” · la atac și la ieșirea din palisadă · altă variantă: un orc care îl recunoaște pe Vale (cere hotărârea ta).
+- **Unchiul, la pod**: „Podul ăla l-am trecut o dată, la dus. Mâncam un măr. Acum îi cer voie unui orc.” · înaintea luptei, ziua, dacă e în grup · spune că a trecut podul o singură dată, când a plecat la Strajă · altă variantă: fără rând.
+- **Vorbele din răgaz**: Elian, „Am lumină pentru unul singur, până se deschide poarta.” · unchiul, „Ăsta a fost gardul. Acum iese câinele.” · domnul Bram, „La cel mare nu te uiți la mâini, băiete. Te uiți la umeri.” · Finn, „Cel mare face cât doi, și nu e singur. Mai putem pleca, zic și eu.” · Vale, dacă a rămas singur, „Aud râul, apoi bârna porții, trasă încet.” · vorbește unul singur.
+- **Ce am doborât rămâne doborât**: bariera căzută nu se mai ridică · panoul, cardul („Bariera e ruptă. În palisadă au rămas zdrobitorul și ai lui.”) și vestea de după înfrângere · altă variantă: garnizoana se reface.
+- **Finn ia steagul garnizoanei**: „Pentru rege. Să nu zică nimeni că ne-am lăudat.” · vestea de după victorie și jurnalul · alte variante: îl ia Vale; îl ard pe loc.
+- **În palisadă sunt merindele lor și „monede de-ale noastre, roase de atâtea mâini”** · aceeași veste · nu spune de unde le au.
+- **Berta și steagul**: „Strângeți-l. Aici vin și de-ai lor, după bir.”, apoi o oală de tocană „din partea casei. Pentru pod.” · hanul din Rast, o dată · `Surse/Satuc/discutii.txt` · spune că orcii trec pe la han după bir · altă variantă: nu reacționează nimeni.
+- **Lupii lasă blăni, mistrețul carne și piele, orcii monede** · pagina de victorie · `Assets/Scripts/Sat/Prada.cs`.
+- **Negustorul din Baum și Berta cumpără blăni și piei, cu 3 monede** · „Mai mult nu dau nici pe a mea.”, „Bună de căptușit o manta.”, „Din asta ies două perechi de opinci.” · `Surse/Baum/dialoguri_prada.txt`, `Surse/Satuc/discutii.txt`.
+- **„Lecția unchiului”**, o misiune mică, și toate vorbele ei („bătătura unde o are un cosaș”, „Nu tare. Larg.”, „acum țăranul ajunge la doi”) · meniul unchiului, cartea și lecția · `Surse/Baum/dialoguri_lectie.txt`, `misiuni_baum.txt:210`, `Assets/Scripts/Sat/LectiaLuiRoderick.cs` · lecția e în joc, dar neprobată încă (pasul 2_03) · altă variantă: fără misiune, doar rândul din meniu.
+- **„Manechin de paie”**, numele țintei din lecție · alte variante: „Manechin”, „Omul de paie”.
+- **Cine pleacă fără lecție învață Tăietura largă după prima luptă câștigată**; cu unchiul în grup, i-o arată el · vestea de după luptă · altă variantă: n-o mai învață.

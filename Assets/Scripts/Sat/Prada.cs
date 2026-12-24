@@ -40,8 +40,11 @@ namespace FangsHonor.Sat
             ["Toboșarul"] = new Ce(2),                             // in no fight yet
         };
 
-        /// <summary>The garrison of the stone bridge: its coins and its stores (six rations' worth of food and drink).</summary>
-        public static readonly Ce Garnizoana = new Ce(18, ("carne", 6), ("apa", 4), ("bere", 2));
+        /// <summary>The garrison of the stone bridge: what is taken from those at the barrier, as soon as they are down (the
+        /// potion serves in the respite), and from those in the palisade, with their stores (six rations' worth of food and
+        /// drink). A sum for each of the two waves, however many orcs are in it (the combat plan, 5.5).</summary>
+        public static readonly Ce Bariera = new Ce(9, ("obiect:Poțiune de viață", 1)),
+                                  Palisada = new Ce(9, ("carne", 6), ("apa", 4), ("bere", 2));
 
         // ================================================================
 
@@ -54,6 +57,7 @@ namespace FangsHonor.Sat
             ["carne"] = ("o bucată de carne", "bucăți de carne"),
             ["apa"] = ("o ploscă de apă", "ploști de apă"),
             ["bere"] = ("o sticlă de bere", "sticle de bere"),
+            ["obiect:Poțiune de viață"] = ("o poțiune de viață", "poțiuni de viață"),
         };
 
         /// <summary>What was taken, after it was given.</summary>

@@ -7,7 +7,7 @@ lipsește. Ce e în afara focalizării ziua rămâne așa; ce e deja clar nu se 
 
     python Tools/img/desen_din_zi.py --proba <imagine>[@x0,y0,x1,y1] ...      proba de claritate, fără să schimbe nimic
     python Tools/img/desen_din_zi.py noapte.png iesire.png --zi zi.png [--cat 1] [--propriu 0.5] [--mijloc 0.2] [--varfuri 0.7]
-                                     [--fara "<poligon>|K"] [--din "<poligon>|dx,dy"] [--pe "<poligon>|K"] [--cer "<poligon>"]
+                                     [--fara "<poligon>|K"] [--din "<poligon>|x0,y0,x1,y1"] [--pe "<poligon>|K"] [--cer "<poligon>"]
 
 Proba, la 1920×1080, pe clădire (cutia de după @; fără ea, mijlocul imaginii):
 - contrast fin = ce e mai mic de un pixel; contrast mijlociu = între unu și trei pixeli; amândouă în procente din lumina
@@ -22,9 +22,11 @@ Din rețeta lui noapte_zona.py se cheamă cu aceleași lucruri, după toate înd
       mijloc = cu cât scade contrastul de 1–3 pixeli (0.2 = cu 20%): modelul îl face prea tare când nu are desen fin;
       varfuri = cât se oprește desenul de la ce e deja deschis (0.7): vârfurile paielor nu se albesc;
       panta = de câte ori poate fi cel mult desenul nopții mai tare decât al zilei (3.2);
-- desen-fara=<poligon>|K[|pană]      unde ziua nu are același lucru (un animal mutat, jarul din vatră): acolo noaptea își
-      ascute desenul ei de K ori (0 = rămâne cum e; 0.6 la animale, ca să nu iasă o dungă albă pe spinare; 1.2 la pământ);
-- desen-din=<poligon>|dx,dy[|K[|pană]]      desenul zilei luat de la dx,dy: pământul de sub un animal care ziua stătea acolo;
+- desen-fara=<poligon>|K[|pană[|lărgire]]      unde ziua nu are același lucru (un animal mutat, jarul din vatră): acolo
+      noaptea își ascute desenul ei de K ori (0 = rămâne cum e; 0.6 la animale, ca să nu iasă o dungă albă pe spinare;
+      1.2 la zid și lemn); lărgire = cu câți pixeli crește poligonul, ca să prindă și conturul zilei;
+- desen-din=<poligon>|x0,y0,x1,y1[|K[|pană]]      pământul de sub un animal care ziua stătea acolo: grăuntele lui vine
+      dintr-un petic curat al zilei (colțurile lui), întins peste poligon; se face după desen-fara;
 - desen-cat=<poligon>|K[|pană]       altă măsură într-un loc (0.75 pe un acoperiș de paie, care are desen mai mult decât piatra).
 """
 import argparse
@@ -98,6 +100,17 @@ def desenul_lipsa(ln, lz, panta_max, fereastra=9.0):
     return lipsa * treapta(cor.max(0), 0.25, 0.6), panta, moale
 
 
+def intins(a, petic):
+    """A clean patch of `a` laid over the whole frame: mirrored at its edges, each row of patches moved sideways, so that
+    nothing repeats in a line."""
+    x0, y0, x1, y1 = petic
+    w, h = x1 - x0, y1 - y0
+    yy, xx = np.mgrid[0:H, 0:W]
+    rand = (yy - y0) // h
+    pas = lambda v, n: np.where(v % (2 * n) < n, v % (2 * n), 2 * n - 1 - v % (2 * n))      # there and back
+    return a[y0 + pas(yy - y0, h), x0 + pas(xx - x0 + rand * int(0.37 * w), w)]
+
+
 def pune(no, zi, cat=1.0, propriu=0.0, mijloc=0.0, varfuri=0.7, panta=3.2, fara=(), din=(), cate=(), cer=None):
     """The night with the day's fine drawing. `cer` = how much each point is sky (0..1): it stays as it is."""
     lum = np.maximum(no @ GRI, 0).astype(np.float32)
@@ -112,17 +125,19 @@ def pune(no, zi, cat=1.0, propriu=0.0, mijloc=0.0, varfuri=0.7, panta=3.2, fara=
         b = [v.strip() for v in t.split('|')]
         m = g(nb.masca_poligoane(b[0], W, H).astype(np.float32), float(b[2]) if len(b) > 2 else 4.0)
         add = add * (1 + (float(b[1]) - 1) * m)
-    for t in din:
-        b = [v.strip() for v in t.split('|')]
-        dx, dy = (int(v) for v in b[1].split(','))
-        k = float(b[2]) if len(b) > 2 else float(np.median(pante[pamant]))
-        m = g(nb.masca_poligoane(b[0], W, H).astype(np.float32), float(b[3]) if len(b) > 3 else 3.0)
-        adus = cv2.warpAffine(np.clip(lz - g(lz, 0.8), -0.45, 0.45), np.float32([[1, 0, -dx], [0, 1, -dy]]), (W, H))
-        add = add * (1 - m) + (k * adus + max(propriu, 0.5) * ascutit) * m
     for t in fara:
         b = [v.strip() for v in t.split('|')]
-        m = g(nb.masca_poligoane(b[0], W, H).astype(np.float32), float(b[2]) if len(b) > 2 else 1.5)
+        m = nb.masca_poligoane(b[0], W, H).astype(np.uint8)
+        if len(b) > 3:
+            m = cv2.dilate(m, nb.disc(int(b[3])))
+        m = g(m.astype(np.float32), float(b[2]) if len(b) > 2 else 1.5)
         add = add * (1 - m) + float(b[1]) * ascutit * m
+    for t in din:
+        b = [v.strip() for v in t.split('|')]
+        k = float(b[2]) if len(b) > 2 else float(np.median(pante[pamant]))
+        m = g(nb.masca_poligoane(b[0], W, H).astype(np.float32), float(b[3]) if len(b) > 3 else 2.0)
+        adus = intins(np.clip(lz - g(lz, 0.8), -0.45, 0.45), [int(v) for v in b[1].split(',')])
+        add = add * (1 - m) + (k * adus + max(propriu, 0.5) * ascutit) * m
     if mijloc:
         add = add - mijloc * np.clip(g(ln, 1) - g(ln, 3), -0.6, 0.6)
     # what is already light takes less of the light side of the drawing: a straw tip does not turn white

@@ -114,6 +114,9 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Un clic: | în fișele de sub mouse („Un clic: în carte.”) | Clic pe... |
 | Apasă, Trage | în frazele de ajutor ale cufărului și ale echipamentului | - |
 | monede | banii grupului, pe butoane și în fișe | galbeni, arginți |
+| Prada | ce lasă inamicii învinși | loot, recompensă |
+| marfă | lucru care se vinde și nu intră în rații | - |
+| Blană de lup, Piele de mistreț | prada din fiare, de vânzare | blăniță, piele de porc |
 | încredere | cât se încred tovarășii în Vale | - |
 | braț de lemne | cât arde focul o noapte | „1 lemne” |
 | strajă | cine veghează noaptea, la tabără | pază |
@@ -129,6 +132,11 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Corp la corp, De la distanță, Pe sine, Pe aliați | felul unei abilități | Pe el, Pe ai noștri |
 | pe morții vii | „de două ori mai tare pe morții vii” | în morții vii, contra morților vii |
 | căzut; a ridica un căzut | cel rămas fără viață în luptă | mort |
+| val; „Valul 1 din 2” | un rând de inamici, într-o luptă cu mai multe | etapă, fază |
+| Răgaz | runda fără inamici dintre două valuri | Pauză |
+| Bariera, Palisada | cele două valuri de la pod | - |
+| te retragi; „Ne-am retras” | plecarea din răgaz, cu prada | Am fugit (pentru răgaz) |
+| Manechin de paie | cel de la locul de antrenament | Omul de paie |
 | Nu se poate folosi de aici | abilitatea nu merge din locul acela | Nu de unde stă acum |
 
 ### Stările (substantive, aceleași pe abilitate și pe luptător)

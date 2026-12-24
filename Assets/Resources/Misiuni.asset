@@ -269,11 +269,11 @@ MonoBehaviour:
       text: "Linei i-a sc\u0103pat c\u0103 B\u0103tr\xE2na Morwen are un bolnav care sfor\u0103ie ca un urs. Dup\u0103 perdea era orcul de la poart\u0103, cu o s\u0103geat\u0103 \xEEn coaps\u0103 \u0219i cu um\u0103rul ars de lumin\u0103. B\u0103tr\xE2na zice c\u0103 ea deschide cui bate."
     ramas:
     - cere: semn=usa_gata,orc_vindecat,orc_pod_spus
-      text: "Mi-au r\u0103mas dou\u0103 pansamente. \u0218i o vorb\u0103: la pod sunt patru, iar cel care arunc\u0103 st\u0103 \xEEn spate."
+      text: "Mi-au r\u0103mas dou\u0103 pansamente. \u0218i o vorb\u0103: la pod, nu to\u021Bi stau la foc, iar cel care arunc\u0103 st\u0103 \xEEn spate."
     - cere: semn=usa_gata,orc_vindecat
       text: "Mi-au r\u0103mas dou\u0103 pansamente muiate \xEEn mu\u0219e\u021Bel. \u0218i \u201Es\u0103 nu mai vii cu fier\u201D."
     - cere: semn=orc_pod_spus
-      text: "Am aflat: la podul de piatr\u0103 stau patru, iar cel care arunc\u0103 st\u0103 \xEEn spate."
+      text: "Am aflat: la podul de piatr\u0103, nu to\u021Bi orcii stau la foc, iar cel care arunc\u0103 st\u0103 \xEEn spate."
     ales:
     - cere: semn=usa_gata,orc_vindecat
       text: . . . . . . . . . . . .

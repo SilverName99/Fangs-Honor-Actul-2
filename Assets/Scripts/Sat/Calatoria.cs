@@ -91,6 +91,7 @@ namespace FangsHonor.Sat
             s_Noaptea = s_Surprinsi = Mars = false;
             s_SemnVictorie = s_TextVictorie = s_TextInfrangere = s_CuCine = null;
             s_Prada = null;
+            s_Pod = null;
         }
 
         public static bool Activa => Plan != null;
@@ -333,6 +334,8 @@ namespace FangsHonor.Sat
         public class Eveniment
         {
             public string id, unde, titlu, text;
+            [UnityEngine.Tooltip("Imaginea din panou (Resources/Evenimente), când nu e cea cu id-ul lui (gol = a lui).")]
+            public string imagine;
             public List<Optiune> optiuni = new List<Optiune>();
         }
 
@@ -485,7 +488,7 @@ namespace FangsHonor.Sat
             {
                 if (kv.Key == "lupta")
                 {
-                    // (a whole garrison is counted in the panel's own words)
+                    // (a whole garrison is told in the panel's own words)
                     c.Add(kv.Value.Contains(",") ? "luptă" : "luptă: " + UrmariLupta.CuCine(kv.Value));
                     continue;
                 }
@@ -699,21 +702,28 @@ namespace FangsHonor.Sat
         static string s_CuCine;
         static Prada.Ce s_Prada;
 
+        /// <summary>A fight at the garrison's bridge (HartaSectorului.LaBariera): how it was begun.</summary>
+        public class LaPod
+        {
+            /// <summary>By night: those in the palisade sleep, and ours, who have not slept, aim worse.</summary>
+            public bool noaptea;
+            /// <summary>The barrier had fallen in an earlier fight: only those in the palisade are left, and they are awake.</summary>
+            public bool rupta;
+        }
+
+        static LaPod s_Pod;
+
         public static bool Lupta(string cine, string revenire, string teren = null, string semnVictorie = null,
                                  string textVictorie = null, string textInfrangere = null, string cuCine = null,
-                                 Prada.Ce prada = null)
+                                 Prada.Ce prada = null, LaPod pod = null)
         {
             var lista = ListaLuptatori.Incarca();
             if (lista == null) return false;
-            var inamici = new List<FisaLuptator>();
-            foreach (var bucata in cine.Split(','))
-            {
-                var f = bucata.Split('*');
-                var fisa = lista.inamici.Find(x => x != null && x.nume == f[0].Trim());
-                if (fisa == null) continue;
-                int n = f.Length > 1 ? int.Parse(f[1].Trim(), CultureInfo.InvariantCulture) : 1;
-                for (int i = 0; i < n; i++) inamici.Add(fisa);
-            }
+            var valuri = Inamicii.Citeste(cine)
+                .Select(val => val.Select(x => (fisa: lista.inamici.Find(f => f != null && f.nume == x.nume), x.loc)).Where(x => x.fisa != null).ToList())
+                .Where(val => val.Count > 0).ToList();
+            if (valuri.Count > 1 && pod == null) Debug.LogError($"Foes in waves are written only for the garrison's bridge (TextePod): the others of \"{cine}\" stay home.");
+            var inamici = valuri.SelectMany(val => val).Select(x => x.fisa).ToList();
             var aliati = Grupul.Membri.Where(m => m.Viu && m.fisa != null).Select(m => m.fisa).ToList();
             if (inamici.Count == 0 || aliati.Count == 0) return false;
             string unde = teren ?? Teren;
@@ -724,10 +734,17 @@ namespace FangsHonor.Sat
             s_TextInfrangere = textInfrangere;
             s_CuCine = cuCine ?? UrmariLupta.CuCine(inamici);
             s_Prada = prada ?? Prada.DeLa(inamici);
+            s_Pod = pod;
             LuptaPeRunde.UitaDrumul();        // nothing left of another one (a lesson left through F2)
             LectiaLuiRoderick.TineMinte();    // what he has learned, before the places are chosen
-            AsezareLupta.Cerut = (aliati, inamici);
+            AsezareLupta.Cerut = (aliati, valuri[0].Select(x => x.fisa).ToList());
             AsezareLupta.CerutLocuri = ReguliLupta.LocuriDupaAbilitati(aliati);   // each from a place he can fight from
+            AsezareLupta.CerutLocuriInamici = valuri[0].Select(x => x.loc).ToArray();
+            if (valuri.Count > 1 && pod != null)
+            {
+                LuptaPeRunde.Valuri = TextePod.Valuri(pod.noaptea, BarieraCade);
+                LuptaPeRunde.Valuri.urmeaza.AddRange(valuri.Skip(1));
+            }
             AsezareLupta.Stare = f =>
             {
                 var m = Grupul.Membri.FirstOrDefault(x => x.fisa == f);
@@ -742,6 +759,7 @@ namespace FangsHonor.Sat
                 if (m == null) return;
                 if (noaptea) TreburiTabara.LaLuptaDeNoapte(m, l, surprinsi);   // tonight's watch, not last night's
                 else TreburiTabara.LaLupta(m, l, fiare);
+                if (pod != null && pod.noaptea && !m.obosit) l.precizieTabara -= TreburiTabara.ObositPrecizie;   // a night attack: nobody has slept (the tired ones aim worse already)
             };
             LuptaPeRunde.LaSfarsit = DupaLupta;
             LuptaPeRunde.PretulFugii = (noaptea
@@ -753,15 +771,26 @@ namespace FangsHonor.Sat
             return true;
         }
 
+        // at the bridge, those at the barrier are down: what fell stays fallen, however the fight goes on, and what they had
+        // is taken at once (the potion serves in the respite). The loot's line, for what is said then
+        static string BarieraCade()
+        {
+            Povestea.Pune(TextePod.SemnBariera);
+            var luat = Prada.Da(Prada.Bariera);
+            JurnalulDrumului.Scrie($"{TextePod.JurnalBariera} Am luat {luat.Vorbe}.");
+            return $"Prada: {string.Join(" · ", luat.lucruri.Select(x => x.text))}" + (luat.incape ? "" : "\nNu încape tot în rucsac: hotărăști după luptă ce lași.");
+        }
+
         /// <summary>
         /// The fight on the road is over: what follows from it is done now, while its page is on the screen (so the page
         /// says what really happened), and the page's button goes back to the walk. Won: the loot. Fled: hours and health
-        /// lost, the walk goes on from the same place. Beaten: a retreat with losses (chosen by the author): at dawn the
-        /// group wakes at the last place it camped at (at the bridge, on its own bank). Numbers: UrmariLupta.
+        /// lost, the walk goes on from the same place. Gone back between two waves (at the bridge): only the hours. Beaten: a
+        /// retreat with losses (chosen by the author): at dawn the group wakes at the last place it camped at (at the bridge,
+        /// on its own bank), at half of its health. Numbers: UrmariLupta.
         /// </summary>
         static void DupaLupta(RaportLupta r, List<InLupta> aliati)
         {
-            bool noaptea = s_Noaptea, victorie = r.fel == SfarsitLupta.Victorie, fuga = r.fel == SfarsitLupta.Fuga;
+            bool noaptea = s_Noaptea, victorie = r.fel == SfarsitLupta.Victorie, fuga = r.fel == SfarsitLupta.Fuga, invinsi = r.fel == SfarsitLupta.Infrangere;
             s_Noaptea = s_Surprinsi = false;
             var mz = TimpSat.Momentul;
             float acum = mz != null ? mz.OraTotalaTinta : 12f;
@@ -772,6 +801,11 @@ namespace FangsHonor.Sat
                 if (m == null) continue;
                 m.viata = Mathf.Max(1, l.viata - (fuga ? UrmariLupta.FugaViata : 0));
                 m.armura = Mathf.Max(0, l.armura);
+                if (invinsi)
+                {
+                    m.viata = UrmariLupta.DupaInfrangere(m.viata, m.ViataMax);
+                    m.armura = UrmariLupta.DupaInfrangere(m.armura, m.ArmuraMax);
+                }
                 if (l.pansat) m.noptiSangerare = 0;
                 // bleeding or poison got in this fight and still on him when it ends: he carries it for a couple of nights
                 // (the one he came with only goes on passing: a fight does not start its nights again)
@@ -798,9 +832,18 @@ namespace FangsHonor.Sat
                 else
                 {
                     Rezultat = (s_TextVictorie ?? $"Am învins {s_CuCine}. Drumul e liber.") + prada;
-                    JurnalulDrumului.Scrie($"Am învins {s_CuCine}.{(s_SemnVictorie != null ? " Drumul mare e liber." : "")}{prada}");
+                    JurnalulDrumului.Scrie(s_Pod != null ? $"{TextePod.JurnalVictorie} Din palisadă am strâns {luat.Vorbe}." : $"Am învins {s_CuCine}.{prada}");
                     if (!string.IsNullOrEmpty(s_SemnVictorie)) Povestea.Pune(s_SemnVictorie);
+                    if (s_Pod != null) Povestea.Pune(TextePod.SemnSteag);
                 }
+            }
+            else if (r.fel == SfarsitLupta.Retragere)
+            {
+                ora = acum + UrmariLupta.FugaOre;
+                r.pierderi.Add($"−{HartaSectorului.Cate(UrmariLupta.FugaOre, "oră", "ore")}");
+                r.text = $"{TextePod.Retragere} {tinut}";
+                Rezultat = TextePod.DupaRetragere;
+                JurnalulDrumului.Scrie(TextePod.JurnalRetragere);
             }
             else if (fuga)
             {
@@ -853,8 +896,11 @@ namespace FangsHonor.Sat
                     Popas++;
                 }
                 r.text = $"Am căzut cu toții, dar am scăpat cu viață. {unde}";
-                Rezultat = (s_TextInfrangere ?? (noaptea ? "Lupii ne-au risipit tabăra și ne-am trezit abia în zori." : $"{(s_CuCine.StartsWith("un ") && !s_CuCine.Contains(" și ") ? "Ne-a" : "Ne-au")} învins {s_CuCine}. " + unde)) + pierderi;
-                JurnalulDrumului.Scrie((noaptea ? $"Noaptea, {s_CuCine} ne-au atacat tabăra și ne-au risipit." : $"Ne-am luptat cu {s_CuCine} și am fost învinși.") + pierderi);
+                Rezultat = (s_TextInfrangere ?? (s_Pod != null ? TextePod.Infrangere(Povestea.Are(TextePod.SemnBariera))
+                    : noaptea ? "Lupii ne-au risipit tabăra și ne-am trezit abia în zori."
+                    : $"{(s_CuCine.StartsWith("un ") && !s_CuCine.Contains(" și ") ? "Ne-a" : "Ne-au")} învins {s_CuCine}. " + unde)) + " " + UrmariLupta.RaniLegate + pierderi;
+                JurnalulDrumului.Scrie((s_Pod != null ? TextePod.JurnalInfrangere
+                    : noaptea ? $"Noaptea, {s_CuCine} ne-au atacat tabăra și ne-au risipit." : $"Ne-am luptat cu {s_CuCine} și am fost învinși.") + pierderi);
             }
             // the tea made for the morning after the wolves
             if (noaptea && r.fel != SfarsitLupta.Infrangere && TreburiTabara.CeaiulDeDimineata()) Rezultat += " Elian ne-a dat ceaiul de mușețel.";
@@ -885,6 +931,7 @@ namespace FangsHonor.Sat
             LuptaPeRunde.UitaDrumul();
             s_SemnVictorie = s_TextVictorie = s_TextInfrangere = s_CuCine = null;
             s_Prada = null;
+            s_Pod = null;
             string spre = s_Revenire;
             if (spre == ScenaHartii) SatNavigare.Cerut = "sector";
             else if (ScenaDrumului != null) spre = ScenaDrumului;   // seen up close, further back the land may be another

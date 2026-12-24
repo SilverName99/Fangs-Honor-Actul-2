@@ -25,11 +25,13 @@ namespace FangsHonor.Sat
     /// </summary>
     public class HartaSectorului : MonoBehaviour
     {
-        /// <summary>What is written about a place once a sign of the story is set (the bridge, after the garrison falls).</summary>
+        /// <summary>What is written about a place once a sign of the story is set (the bridge, after the garrison falls),
+        /// and its painting then (Resources/Locuri). Empty: the text stays; the painting is the one with the sign's name,
+        /// if there is one.</summary>
         [Serializable]
         public class Dupa
         {
-            public string semn, descriere;
+            public string semn, descriere, imagine;
         }
 
         [Serializable]
@@ -86,7 +88,9 @@ namespace FangsHonor.Sat
         /// 2026: the orcs' garrison at the stone bridge, on the main road west of Baum). The piece is the one between
         /// its node and the node beyond it; its place, on the near side, can be gone to: there one chooses to attack,
         /// to turn back for the detour, or to wait. There is no toll (chosen by the author, 23 December 2026: "fără
-        /// taxă, doar luptă sau ocoliș"). The number of orcs and what a defeat costs are PROVISIONAL.
+        /// taxă, doar luptă sau ocoliș"). The orcs come in two waves, more of them when more of ours come; those of the
+        /// first, once down, stay down (<see cref="Inamicii"/>, <see cref="TextePod"/>). How many, and what a defeat costs,
+        /// are PROVISIONAL.
         /// </summary>
         [Serializable]
         public class Bariera
@@ -96,8 +100,10 @@ namespace FangsHonor.Sat
             public string dincolo;
             [Tooltip("Semnul care o deschide (garnizoana învinsă).")]
             public string liber;
-            [Tooltip("Cine apără (Orc*2,Zdrobitorul*1), în scena de luptă a terenului.")]
+            [Tooltip("Cine apără (Orc@0,Orc@1+Zdrobitorul@0: valurile, după „+”, fiecare cu locul lui), în scena de luptă a terenului.")]
             public string lupta, teren;
+            [Tooltip("Ce aduce în plus fiecare om al nostru peste trei, pe valuri (Orc@2+Orc@3;Orc@3+Orc@4: al patrulea; al cincilea).")]
+            public string veterani;
             [Tooltip("Locul de dincolo la care duc cele două drumuri: prin ea și pe ocoliș.")]
             public string ocolis;
             public string titlu, text;
@@ -405,16 +411,17 @@ namespace FangsHonor.Sat
 
         const string k_Gol = "Încă nu e nimic de făcut aici.";
 
-        /// <summary>A place's painting (Resources/Locuri), by what has happened there; null = it has none.</summary>
+        /// <summary>A place's painting (Resources/Locuri), by the last thing that has happened there; null = it has none.</summary>
         static Sprite Imaginea(Loc l)
         {
+            Sprite s = null;
             foreach (var d in l.dupa ?? new List<Dupa>())
                 if (!string.IsNullOrEmpty(d.semn) && Povestea.Are(d.semn))
                 {
-                    var s = Resources.Load<Sprite>("Locuri/" + d.semn);
-                    if (s != null) return s;
+                    var noua = Resources.Load<Sprite>("Locuri/" + (string.IsNullOrEmpty(d.imagine) ? d.semn : d.imagine));
+                    if (noua != null) s = noua;
                 }
-            return Resources.Load<Sprite>("Locuri/" + l.id);
+            return s != null ? s : Resources.Load<Sprite>("Locuri/" + l.id);
         }
 
         /// <summary>What is written about a place now: after a sign of the story, its later text.</summary>
@@ -423,7 +430,7 @@ namespace FangsHonor.Sat
             string s = l.descriere ?? "";
             if (l.dupa != null)
                 foreach (var d in l.dupa)
-                    if (!string.IsNullOrEmpty(d.semn) && Povestea.Are(d.semn)) s = d.descriere ?? "";
+                    if (!string.IsNullOrEmpty(d.semn) && !string.IsNullOrEmpty(d.descriere) && Povestea.Are(d.semn)) s = d.descriere;
             return s;
         }
 
@@ -1058,7 +1065,7 @@ namespace FangsHonor.Sat
             m_CardText.text = Descriere(l)
                 + (bariera == null ? ""
                    : dincolo ? $"\n<color=#{Culoare(Rosu)}>De pe partea aceasta nu se poate trece: la pod se ajunge doar pe ocoliș, pe malul celălalt.</color>"
-                   : $"\n<color=#{Culoare(Rosu)}>{bariera.text}</color>")
+                   : $"\n<color=#{Culoare(Rosu)}>{(Povestea.Are(TextePod.SemnBariera) ? TextePod.CardRupta : bariera.text)}</color>")
                 + (ocolita != null ? $"\n<color=#{Culoare(Rosu)}>Drumul mare e închis la {Gaseste(ocolita.loc)?.nume ?? "pod"}: îl ține garnizoana orcilor. Drumul arătat e ocolișul.</color>" : "")
                 + (Gol(l) ? $"\n<color=#{Culoare(Auriu)}>{k_Gol}</color>" : "")
                 + (nota != null ? $"\n<color=#{Culoare(Auriu)}>{nota}</color>" : "");
@@ -1648,12 +1655,26 @@ namespace FangsHonor.Sat
 
         /// <summary>At the garrison's bridge (decided by the author): attack, turn back for the detour, or camp here for a
         /// night (the wounds tended, then another try). No toll (chosen by the author, 23 December 2026). The panel stays
-        /// until one of them is chosen; a click on the bridge opens it again.</summary>
+        /// until one of them is chosen; a click on the bridge opens it again. What it says, and whom one fights, go by what is
+        /// there now: the barrier standing or fallen, the day or the night, how many of ours have come.</summary>
         IEnumerator LaBariera(Bariera b)
         {
             if (PanouEveniment.Deschis) yield break;
-            var e = new Calatoria.Eveniment { id = "bariera_" + b.nod, titlu = b.titlu, text = b.text };
-            e.optiuni.Add(new Calatoria.Optiune { text = "(Atacăm garnizoana.)", efecte = "lupta=" + b.lupta, urmare = "Scoatem armele. Orcii sar de lângă foc." });
+            var ai = Grupul.Membri.Where(m => m.Viu).ToList();
+            string aparatorii = Inamicii.CuVeterani(b.lupta, b.veterani, ai.Count);
+            bool rupta = Povestea.Are(TextePod.SemnBariera) && Inamicii.FaraPrimulVal(aparatorii) != "";
+            if (rupta) aparatorii = Inamicii.FaraPrimulVal(aparatorii);
+            bool noaptea = Momentul != null && TextePod.Noapte(Momentul.OraTotala);
+            var e = new Calatoria.Eveniment
+            {
+                id = "bariera_" + b.nod, titlu = b.titlu, imagine = rupta ? TextePod.ImagineRupta : null,
+                text = TextePod.Panoul(b.text, rupta, noaptea, TreburiTabara.Nume(ai.Where(m => m.viata * 2 <= m.ViataMax)), TreburiTabara.Nume(ai.Where(m => m.obosit))),
+            };
+            e.optiuni.Add(new Calatoria.Optiune
+            {
+                text = TextePod.Ataca(rupta, noaptea), efecte = "lupta=" + aparatorii,
+                urmare = TextePod.Urmarea(rupta, noaptea, Grupul.InGrup("Roderick")),
+            });
             e.optiuni.Add(new Calatoria.Optiune { text = "(Plecăm pe ocoliș.)", efecte = k_Ocolis });
             e.optiuni.Add(new Calatoria.Optiune { text = "(Facem tabără aici.)", efecte = k_TabaraLaPod });
             var pan = PanouEveniment.Arata(m_Fise, m_Tema, e);
@@ -1671,9 +1692,8 @@ namespace FangsHonor.Sat
                 }
                 Calatoria.ScenaHartii = gameObject.scene.name;
                 // what a defeat costs, and the loot: UrmariLupta (PROVISIONAL); beaten, the group wakes on its own bank at dawn
-                Calatoria.Lupta(lupta, gameObject.scene.name, b.teren, b.liber,
-                    "Garnizoana e învinsă: podul e liber, iar drumul mare spre sătuc e deschis.",
-                    "Orcii ne-au respins de la pod. Ne-am trezit în zori, răniți, pe malul nostru.", "garnizoana de la pod", Prada.Garnizoana);
+                Calatoria.Lupta(lupta, gameObject.scene.name, b.teren, b.liber, TextePod.Victorie, null, "garnizoana de la pod", Prada.Palisada,
+                    new Calatoria.LaPod { noaptea = noaptea, rupta = rupta });
                 yield break;
             }
             if (ales != null && ales.efecte == k_TabaraLaPod)

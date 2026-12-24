@@ -113,7 +113,7 @@ namespace FangsHonor.Sat
         float Imaginea()
         {
             m_Forme = new Forme();
-            var s = Resources.Load<Sprite>("Evenimente/" + m_E.id);
+            var s = Resources.Load<Sprite>("Evenimente/" + (string.IsNullOrEmpty(m_E.imagine) ? m_E.id : m_E.imagine));
             if (s == null) return 28f;
             const float margine = 20f;
             float w = k_Latime - 2f * margine, h = Mathf.Round(w * s.rect.height / s.rect.width);

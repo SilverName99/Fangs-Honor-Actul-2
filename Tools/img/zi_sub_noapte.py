@@ -15,10 +15,13 @@ lumina de atunci: între 20:59 și 21:00 trebuie să se schimbe doar animalele.
 
 Rețeta: câte o opțiune pe rând, „cheie=valoare”; # = notă; o cheie se poate repeta. Punctele sunt în pixeli la
 1920×1080; „+” leagă poligoane, „;” scoate din ele.
-- animal=<poligonul din noapte>|<poligonul din zi>[|pană]    același animal, unde stă noaptea și unde stă ziua;
+- animal=<poligonul din noapte>|<poligonul din zi>[|pană[|a:b c:d …]]    același animal, unde stă noaptea și unde stă ziua;
+                             cu treptele a:b, ce are noaptea lumina a (0–255) are ziua lumina b (altfel se citesc din zi);
 - loc=<poligon>              ce se mai reface din zi: umbrele animalelor pe pământ (locul de sub animale intră singur);
 - pamant=<poligon>           unde e pământul: el se ia numai după pământ, iar pereții și ușile numai după ele; nescris =
                              totul e la fel (iarbă);
+- umbra=<poligon>            umbra unei clădiri pe pământ, ziua: ce e în ea se reface numai după pământul umbrit, iar restul
+                             numai după cel luminat (altfel locul unui animal rămâne o pată de soare în umbră);
 - neatins=<poligon>          gardul din fața animalelor: rămâne cel din zi;
 - raza=60                    de cât de departe se citesc culorile, în pixeli.
 """
@@ -37,7 +40,7 @@ import noapte_din_model as nm  # noqa: E402
 import noapte_zona as nz  # noqa: E402
 
 GRI, W, H = nz.GRI, nz.W, nz.H
-MULTE = ('animal', 'loc', 'neatins')
+MULTE = ('animal', 'loc', 'neatins', 'umbra')
 
 
 def reteta(cale):
@@ -123,6 +126,9 @@ def main():
     if 'pamant' in r:
         clase = [masca([r['pamant']])]
         clase.append(~clase[0])
+        if r['umbra']:
+            umbra = masca(r['umbra'])
+            clase = [clase[0] & ~umbra, clase[0] & umbra, clase[1]]
     rgb = zi.copy()
     p = cv2.GaussianBlur(refac.astype(np.float32), (0, 0), 3.0) * ~gard
     for c in clase:

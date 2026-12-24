@@ -118,6 +118,30 @@ namespace FangsHonor.Interfata
             }
         }
 
+        TextMeshProUGUI m_Val;
+
+        /// <summary>Which wave of the foes it is ("Valul 1 din 2"), or the respite between two of them, on a plaque beside the
+        /// round's, made as that one; null or empty hides it.</summary>
+        public string Val
+        {
+            set
+            {
+                if (m_Placuta == null || (m_Val == null && string.IsNullOrEmpty(value))) return;
+                if (m_Val == null)
+                {
+                    var langa = (RectTransform)m_Placuta.transform;
+                    var p = Instantiate(m_Placuta, langa.parent);
+                    p.name = "Val";
+                    var pr = (RectTransform)p.transform;
+                    pr.sizeDelta = new Vector2(langa.sizeDelta.x * 1.42f, langa.sizeDelta.y);
+                    pr.anchoredPosition = langa.anchoredPosition + new Vector2(langa.sizeDelta.x * 1.04f, 0f);
+                    m_Val = p.GetComponentInChildren<TextMeshProUGUI>(true);
+                }
+                m_Val.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(value));
+                m_Val.text = value;
+            }
+        }
+
         void Update() => Actualizeaza();
 
         void Actualizeaza()
