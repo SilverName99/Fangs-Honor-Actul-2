@@ -16,7 +16,7 @@ Făcute de atelierul de imagini al turei, pentru pașii din `_teste/revizie/impl
 
 Lista tuturor imaginilor, cu mărimea și creditele fiecăreia: `_teste/revizie/implementare/imagini.json`. Registrul creditelor: `_teste/revizie/implementare/credite.md`.
 
-**Nimic de aici nu e pus în `Assets/`**: fiecare pas își ia imaginea de care are nevoie. Niciun fișier al Actului 1 n-a fost atins.
+**Ce e în joc** e copiat de pașii turei în `Assets/`: masa meniului cu cartea și iconița „Ieșire”, cele două iconițe de bronz, imaginile locurilor (fără `vad`), cele cinci imagini de întâmplări ale primei runde, figurile lui Roderick și Bram, Finn la câmp, benzile butoanelor. Restul (întâmplările noi, `mers/`, variantele) stă doar aici. Niciun fișier al Actului 1 n-a fost atins.
 
 ## Scripturile
 
