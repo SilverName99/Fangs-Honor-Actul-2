@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using FangsHonor.Lumina;
 using FangsHonor.Lupta;
 using TMPro;
@@ -224,13 +225,16 @@ namespace FangsHonor.Test
         /// fight on now, his armour grows or shrinks at once by the difference.</summary>
         void NivelArmura(string persoana, int nivel)
         {
+            var grup = Grupul.Membri.FirstOrDefault(m => m.fisa != null && m.fisa.Persoana == persoana);
+            int inainte = grup != null ? grup.ArmuraMax : 0;
+            var inLupta = FindObjectsByType<InLupta>().Where(l => l.fisa != null && l.fisa.Persoana == persoana).Select(l => (l, l.fisa.ArmuraCuNivel)).ToList();
             FisaLuptator.NiveluriArmura[persoana] = nivel;
-            foreach (var l in FindObjectsByType<InLupta>())
+            grup?.SchimbaArmura(grup.ArmuraMax - inainte);
+            foreach (var (l, vechi) in inLupta)
             {
-                if (l.fisa == null || l.fisa.Persoana != persoana) continue;
-                int nou = l.fisa.ArmuraCuNivel;
-                l.armura = Mathf.Clamp(l.armura + nou - l.armuraMax, 0, nou);
-                l.armuraMax = nou;
+                int cat = l.fisa.ArmuraCuNivel - vechi;   // the difference only: what his pieces add stays
+                l.armuraMax += cat;
+                l.armura = Mathf.Clamp(l.armura + cat, 0, l.armuraMax);
             }
             var ui = FindAnyObjectByType<FangsHonor.Interfata.InterfataLupta>();
             if (ui != null) ui.Actualizeaza();
@@ -529,6 +533,24 @@ namespace FangsHonor.Test
             var lovituri = Rand(c, 40f, 6f, Color.clear);
             Buton(lovituri, "Aliatul lovește", () => Loveste(true), 194f, 40f).fontSize = 18f;
             Buton(lovituri, "Inamicul atacă", () => Loveste(false), 194f, 40f).fontSize = 18f;
+
+            // the inventory and the gear on Act 1's cabinet, or in the navy windows from before: for the author to compare
+            Text(c, "Inventarul și echipamentul (de la următoarea deschidere)", 22f, k_Text, TextAlignmentOptions.Left, false);
+            var infatisare = Rand(c, 40f, 6f, Color.clear);
+            var feluri = new[] { ("Dulapul Actului 1", true), ("Cele bleumarin", false) };
+            var imagini = new List<(UnityEngine.UI.Image, bool)>();
+            foreach (var (nume, dulap) in feluri)
+            {
+                var b = Buton(infatisare, nume, () =>
+                {
+                    FangsHonor.Sat.Dulapul.Pornit = dulap;
+                    foreach (var (im, d) in imagini) im.color = d == dulap ? k_Ales : k_Buton;
+                }, 194f, 40f);
+                b.fontSize = 18f;
+                var fund = b.transform.parent.GetComponent<UnityEngine.UI.Image>();
+                fund.color = FangsHonor.Sat.Dulapul.Pornit == dulap ? k_Ales : k_Buton;
+                imagini.Add((fund, dulap));
+            }
 
             ButonPorneste(c);
 

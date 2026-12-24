@@ -24,6 +24,10 @@ PIESE = [
     # the chest and the backpack
     'Interfata/Inventar/ui_inventar_fundal.png', 'Interfata/Inventar/ui_inventar_foaie.png',
     'Interfata/Inventar/ui_inventar_semn.png', 'Interfata/Inventar/ui_slot.png', 'Interfata/Inventar/ui_slot_hover.png',
+    # the gear's places (parchment) and Act 1's drawings in the empty ones
+    'Interfata/Inventar/ui_slot_echipament.png', 'Interfata/Inventar/ui_slot_echipament_hover.png',
+    'Interfata/Inventar/ui_slot_cap.png', 'Interfata/Inventar/ui_slot_haina.png', 'Interfata/Inventar/ui_slot_pantaloni.png',
+    'Interfata/Inventar/ui_slot_arma_primara.png', 'Interfata/Inventar/ui_slot_arma_secundara.png',
     # the book
     'Interfata/Cartea/Cartea.png',
     # the start menu (the sheet, the closed book) and the menu in the game (the hanging board, its icons)

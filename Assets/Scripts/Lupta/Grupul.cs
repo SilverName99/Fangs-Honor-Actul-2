@@ -18,7 +18,32 @@ namespace FangsHonor.Lupta
         public class Membru
         {
             public FisaLuptator fisa;
-            public int viata, armura;
+            public int viata;
+
+            // the armour as it is now; how much was broken off beyond it, when a piece was taken off with it broken
+            // (put back on, it doesn't come back whole)
+            int m_Armura, m_ArmuraLipsa;
+
+            public int armura
+            {
+                get => m_Armura;
+                set
+                {
+                    if (value != m_Armura) m_ArmuraLipsa = 0;
+                    m_Armura = value;
+                }
+            }
+
+            /// <summary>His most armour has changed by <paramref name="cat"/> (a piece put on or taken off, the armour
+            /// improved): what he has now changes by as much, and what was broken stays broken.</summary>
+            public void SchimbaArmura(int cat)
+            {
+                if (cat == 0) return;
+                int a = (m_Armura > 0 ? m_Armura : -m_ArmuraLipsa) + cat;
+                m_Armura = Mathf.Clamp(a, 0, Mathf.Max(0, ArmuraMax));
+                m_ArmuraLipsa = Mathf.Max(0, -a);
+            }
+
             public readonly List<Efect> stari = new List<Efect>();
 
             /// <summary>Tired (a night on watch): worse aim in the next day's fights, until he rests.</summary>
@@ -60,7 +85,10 @@ namespace FangsHonor.Lupta
             }
 
             public int ViataMax => fisa != null ? fisa.viata : 1;
-            public int ArmuraMax => fisa != null ? fisa.armura : 0;
+
+            /// <summary>The most armour he can have: his own, with its level, and what the pieces he wears add. The same
+            /// number in the windows and in the fight.</summary>
+            public int ArmuraMax => fisa != null ? fisa.ArmuraCuNivel + (ArmuraDinEchipament?.Invoke(this) ?? 0) : 0;
             public bool Viu => viata > 0;
 
             /// <summary>Health and armour as parts of the ring, as in the fight (InLupta.Parti).</summary>
@@ -70,6 +98,9 @@ namespace FangsHonor.Lupta
                 return tot <= 0f ? (0f, 0f) : (viata / tot, armura / tot);
             }
         }
+
+        /// <summary>The armour someone's pieces add (set by Sat/Echipamentul; this side knows nothing of the gear).</summary>
+        public static System.Func<Membru, int> ArmuraDinEchipament;
 
         /// <summary>In order, as they stand in the group (the one who leads first).</summary>
         static readonly string[] k_Cine = { "Vale", "Fratele Elian", "Finn" };
@@ -91,9 +122,16 @@ namespace FangsHonor.Lupta
             if (InGrup(nume) || Membri.Count >= Maxim) return false;
             var f = ListaLuptatori.Incarca()?.aliati.Find(x => x != null && x.nume == nume);
             if (f == null) return false;
-            s_Membri.Add(new Membru { fisa = f, viata = f.viata, armura = f.armura });
+            s_Membri.Add(Nou(f));
             if (!string.IsNullOrEmpty(panaLa)) s_PanaLa[nume] = panaLa;
             return true;
+        }
+
+        static Membru Nou(FisaLuptator f)
+        {
+            var m = new Membru { fisa = f, viata = f.viata };
+            m.armura = m.ArmuraMax;
+            return m;
         }
 
         /// <summary>Someone leaves the group, whichever way (he stays in the village, he came only this far): told just
@@ -171,7 +209,7 @@ namespace FangsHonor.Lupta
                 foreach (var nume in k_Cine)
                 {
                     var f = lista.aliati.Find(x => x != null && x.nume == nume);
-                    if (f != null) s_Membri.Add(new Membru { fisa = f, viata = f.viata, armura = f.armura });
+                    if (f != null) s_Membri.Add(Nou(f));
                 }
                 return s_Membri;
             }

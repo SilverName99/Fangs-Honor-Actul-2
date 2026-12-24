@@ -9,8 +9,8 @@ namespace FangsHonor.Sat
     /// Each one's gear (interfata_actul2.md: the weapon, the set of head, coat and trousers, with which the character
     /// looks different, and the armour), and the pieces in the group's backpack, moved by drag and drop in the book
     /// (asked by the author, as Vale's gear in Act 1). PROVISIONAL (proposed by Claude): the pieces, their armour and the
-    /// hunter's set, until the story and the shops bring theirs; the armour they give is shown, not yet added in the
-    /// fight. Kept while the game runs (no saves yet). The icons are in Assets/Resources/Echipament.
+    /// hunter's set, until the story and the shops bring theirs. The armour they give goes into the fight with him
+    /// (Grupul.Membru.ArmuraMax: one number, the same in every window and in the fight). Kept while the game runs (no saves yet). The icons are in Assets/Resources/Echipament.
     /// </summary>
     public static class Echipamentul
     {
@@ -49,6 +49,7 @@ namespace FangsHonor.Sat
             s_Lasate.Clear();
             Grupul.LaPlecare -= Lasa;
             Grupul.LaPlecare += Lasa;
+            Grupul.ArmuraDinEchipament = Armura;
         }
 
         // Someone leaves the group (Roderick or Bram, home from the hamlet or left in the village): the pieces the
@@ -154,6 +155,7 @@ namespace FangsHonor.Sat
         {
             Incepe();
             if (p == null || p.fixa || p.loc != loc) return false;
+            var inainte = Maxime();
             var cheie = Cheie(m);
             if (!s_Purtat.TryGetValue(cheie, out var d)) s_Purtat[cheie] = d = new Dictionary<Loc, Piesa>();
             // off from wherever it was: the backpack or someone (him or another)
@@ -162,7 +164,17 @@ namespace FangsHonor.Sat
                 foreach (var k in alt.Where(kv => kv.Value == p).Select(kv => kv.Key).ToList()) alt.Remove(k);
             if (d.TryGetValue(loc, out var vechi) && vechi != null) s_Rucsac.Add(vechi);
             d[loc] = p;
+            Schimbate(inainte);
             return true;
+        }
+
+        // The most armour each one can have, before something is put on or taken off; after it, his armour goes up or
+        // down by the difference (what was broken off it stays broken).
+        static List<(Grupul.Membru m, int armura)> Maxime() => Grupul.Membri.Select(x => (x, x.ArmuraMax)).ToList();
+
+        static void Schimbate(List<(Grupul.Membru m, int armura)> inainte)
+        {
+            foreach (var (x, a) in inainte) x.SchimbaArmura(x.ArmuraMax - a);
         }
 
         /// <summary>Takes a piece off a member, into the backpack.</summary>
@@ -170,8 +182,10 @@ namespace FangsHonor.Sat
         {
             Incepe();
             if (!s_Purtat.TryGetValue(Cheie(m), out var d) || !d.TryGetValue(loc, out var p) || p == null || p.fixa) return false;
+            var inainte = Maxime();
             d.Remove(loc);
             s_Rucsac.Add(p);
+            Schimbate(inainte);
             return true;
         }
 

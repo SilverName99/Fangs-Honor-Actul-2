@@ -212,6 +212,14 @@ namespace FangsHonor.Sat
             StartCoroutine(Prinde(fereastra, arata));
         }
 
+        /// <summary>Shows a window that makes itself anew each time (the chest) over the blurred screen, as the others: what
+        /// it draws is drawn by <paramref name="arata"/>, once the screen under it is copied.</summary>
+        public void PesteEstompat(Transform fereastra, System.Action arata)
+        {
+            if (m_Prinde) arata();
+            else Arata(fereastra, arata, m_Fundal != null && m_Fundal.gameObject.activeSelf);
+        }
+
         IEnumerator Prinde(Transform fereastra, System.Action arata)
         {
             m_Prinde = true;
@@ -222,7 +230,7 @@ namespace FangsHonor.Sat
             m_Fundal.uvRect = FundalEstompat.Intors ? new Rect(0f, 1f, 1f, -1f) : new Rect(0f, 0f, 1f, 1f);
             m_Fundal.gameObject.SetActive(tex != null);
             arata();
-            SubFereastra(fereastra);
+            if (fereastra != null) SubFereastra(fereastra);   // (closed meanwhile: the blurred screen goes too)
         }
 
         void SubFereastra(Transform fereastra)

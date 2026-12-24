@@ -320,7 +320,7 @@ Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar refer
   - **Cele cinci locuri** (capul, haina, arma, pantalonii, mâna a doua) sunt în jurul lui, legate printr-o linie aurie de unde stau pe el.
   - **În dreapta, rucsacul grupului**: o piesă se trage pe locul ei, și locurile potrivite se aprind; ce era acolo trece în rucsac. O piesă trasă înapoi intră în rucsac, iar pe un loc greșit apare un mesaj. Un clic face același lucru.
   - **Sub rucsac, setul de vânător**: căciula, mantia și pantalonii de piele, bifate când le poartă. Toate trei dau +1 armură.
-  - **PROVIZORIU** (propus de Claude): piesele, armura lor și setul. Armura din echipament se vede, dar încă nu intră în luptă, iar înfățișarea cu tot setul vine când se desenează.
+  - **PROVIZORIU** (propus de Claude): piesele, armura lor și setul. Armura din echipament intră și în luptă (din 25 decembrie 2026), iar înfățișarea cu tot setul vine când se desenează.
 - `python Tools/img/interfata_v2.py` taie și pregătește toate piesele noi.
 - **Credite**: 20 (1080,25 → 1060,25). Interfața are acum 46,5 din cele 100.
 
@@ -374,7 +374,7 @@ Ce s-a schimbat:
   - ce nu încape așteaptă în capul rucsacului, cu „Ia-l” și „Lasă-l”;
   - ce primește grupul dintr-un dialog sau eveniment intră cât încape (`Rucsacul.Primeste`);
   - căsuța obiectului ales e cea din Actul 1 (`.detalii-inv`): fundal abia mai deschis, chenar subțire rotunjit, iconița în stânga, numele în Georgia îngroșată, descrierea, apoi butoanele de pergament, cât cuvântul lor. Rândul a ce n-a încăput are chenarul punctat (`Forme.chenar`, `Forme.chenarPunctat`);
-  - echipamentul nepurtat nu ocupă loc (decis de autor): are căsuța lui în ecranul cufărului, dar nu intră în socoteală, iar fereastra inventarului îl lasă pe seama „Echipamentului” fiecăruia.
+  - echipamentul nepurtat nu ocupă loc (decis de autor): stă pe un rând al lui, sub locuri, și la cufăr, și în inventar (din 25 decembrie 2026).
 - **Cartea, la misiuni** (`CarteaJocului.cs`) e pagina Actului 1. Cartea e puțin mai mică și mai sus, iar „Închide” e dedesubt, pe pergament.
 - **Strălucirea locurilor** are un material al ei (`Assets/Shaders/Stralucire.shader`, `Assets/Art/Baum/Efecte/Stralucire.mat`).
 
@@ -470,3 +470,13 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **`Assets/Scripts/Sat/NotaPasului.cs`** e pergamentul de sub monede: foaia din inventarul Actului 1 și scrisul cărții (Caveat). Textul vine din `CarteaJocului`; acolo se schimbă.
 - **Plăcuțele** (`BaraGrupului`): lemnele lângă monede; „(+N de făcut)” vine din `Ratia.CateSePot`; cifra e roșie doar pe drum. Un clic deschide rucsacul.
 - **Panoul evenimentului** (`PanouEveniment`): imaginea e `Assets/Resources/Evenimente/<id>.png`. Fără ea, panoul arată ca înainte. Costurile le scrie `Calatoria.Costuri` din efectele opțiunii, deci nu se mai scriu în text.
+
+## Inventarul și Echipamentul, pe dulapul Actului 1 (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **`Assets/Scripts/Sat/Dulapul.cs`** desenează dulapul, titlurile, foile, butoanele mici, cardul de sub mouse și mesajul scurt de jos. Pe el stau cufărul, inventarul și echipamentul. O fereastră nouă în același stil pornește de aici.
+- **`FoileRucsacului.cs`** desenează foaia rucsacului și pe a cufărului. E aceeași foaie la cufăr și în inventar: „ocupate / locuri”, monedele, căsuțele, echipamentul nepurtat, caseta de jos cu rațiile sau cu lucrul ales.
+- **Înfățișarea**: `InventarulGrupului.Dulap.cs` și `EchipamentulGrupului.Dulap.cs`. Cea bleumarin a rămas în `InventarulGrupului.cs` și `EchipamentulGrupului.cs`. Se schimbă din F2, tabul „Luptă”, „Inventarul și echipamentul”, sau din `Dulapul.Pornit`.
+- **Lucrul ales e o căsuță**, nu tot felul: `Rucsacul.Arunca`, `InCufar` și `DinCufar` mută cât scrie în `Lucru.cate` și întorc câte au mers.
+- **Rația** se face cu ce ai ales; ce lipsește completează jocul, din ce ai mai mult (`Ratia.Propune`). Dacă nu încape, așteaptă la „N-ai loc pentru…”.
+- **Armura e un singur număr**: `Grupul.Membru.ArmuraMax` (a lui, cu nivelul, plus piesele purtate). Îl folosesc ferestrele, cartea și lupta de pe drum. O piesă scoasă și pusă la loc nu repară armura (`SchimbaArmura`).
+- **Imaginile**: cele șapte `ui_slot_*` ale Actului 1, aduse de `Tools/img/interfata_actul1.py`; Roderick și Bram, din `Surse/Revizie25dec/echipament`. Cine nu are A-pose e arătat cu desenul lui din luptă, fără liniile spre locuri.

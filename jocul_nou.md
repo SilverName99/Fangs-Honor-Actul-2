@@ -260,7 +260,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - cartea, la misiuni, ca în Actul 1: „În lucru” și „Terminate”, pașii făcuți tăiați, pasul de acum cu sfatul lui sub el, cei de după încă ascunși; scrisul de mână e Caveat și Dancing Script (descărcate cu acordul autorului).
     - Portretele lui Finn, noi: cinci emoții, în pielea din Actul 2 (4,5 credite).
     - Conturul patului și al cufărului le trage autorul (`_teste/editor/camera_vale.html`).
-    - **Echipamentul nepurtat nu ocupă loc în rucsac** (decis de autor, 20 decembrie 2026): doar trusa de început avea 13 lucruri pe 12 locuri. În ecranul cufărului piesele au totuși căsuța lor; în fereastra inventarului, un rând spune că se pun din „Echipamentul” fiecăruia.
+    - **Echipamentul nepurtat nu ocupă loc în rucsac** (decis de autor, 20 decembrie 2026): doar trusa de început avea 13 lucruri pe 12 locuri. În ecranul cufărului piesele au totuși căsuța lor; în fereastra inventarului stau pe un rând al lor, sub locuri (din 25 decembrie 2026).
     - **Provizoriu** (propus de Claude): câte 10 lucruri de un fel pe un loc din rucsac, cufărul cu 40 de locuri, somnul care vindecă puțin pe oră și tot până dimineața.
   - **Butoanele pe roluri** (făcut, 24 decembrie 2026; cerut de autor, alese de Claude; `Surse/Interfata/README.md`). Autorul: banda albastră îi place, dar era pe prea multe butoane. Acum sunt patru feluri de benzi, toate din materialele interfeței Actului 1:
     - banda albastră rămâne pentru nume, etichete și titluri, care nu sunt butoane;
@@ -610,6 +610,12 @@ Decis de autor:
   - lemnele stau lângă monede, iar la rații scrie și câte se mai pot face; cifra e roșie doar pe drum;
   - pe harta sectorului, numele sunt scrise cu cerneală; cardul unui loc are imagine, iar la un loc gol scrie „Încă nu e nimic de făcut aici.” și „Pornește” întreabă o dată;
   - evenimentele de pe drum au imagine, costul fiecărei opțiuni și fața celui care o face.
+- **Inventarul și Echipamentul, pe dulapul Actului 1** (făcut, 25 decembrie 2026, în tura de noapte; înfățișarea e **propusă de Claude**; pe larg în `Surse/Interfata/README.md`):
+  - aceleași două ferestre, cu grupul în stânga și rucsacul în dreapta (cerut de autor, 18 decembrie), desenate pe dulapul cufărului; încap șase oameni;
+  - rucsacul scrie „ocupate / locuri”, cu aceeași socoteală ca la cufăr, și câte rații cere drumul;
+  - „Aruncă”, „În cufăr” și „Ia în rucsac” lucrează pe căsuța aleasă;
+  - armura pieselor purtate intră în lupta de pe drum; piesele și cifrele lor rămân **provizorii**;
+  - **de hotărât** (de autor): un singur ecran în locul celor două și care înfățișare rămâne; cea bleumarin se poate pune la loc din F2.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

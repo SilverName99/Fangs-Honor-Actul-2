@@ -90,7 +90,7 @@ namespace FangsHonor.Sat
         {
             if (!SePoateFace(alese)) return false;
             foreach (var a in alese) s_Are[a] = Cate(a) - 1;
-            Grupul.Ratii++;
+            Rucsacul.Primeste("ratii", 1);   // by the rule of the places: with no room for it, it waits ("N-ai loc pentru…")
             return true;
         }
 
@@ -98,18 +98,38 @@ namespace FangsHonor.Sat
         public static int FaToate()
         {
             int n = 0;
-            while (true)
+            while (Fa(Propune(null))) n++;
+            return n;
+        }
+
+        /// <summary>One ration's things: those picked, and what is missing of each kind from what there is most of.</summary>
+        public static List<string> Propune(IList<string> alese) => Propune(alese, Cate);
+
+        static List<string> Propune(IList<string> alese, System.Func<string, int> are)
+        {
+            var r = new List<string>();
+            foreach (var (fel, cate) in Reteta)
             {
-                var alese = new List<string>();
-                foreach (var (fel, cate) in Reteta)
-                    for (int i = 0; i < cate; i++)
-                    {
-                        var l = Lucruri.Where(x => x.fel == fel).OrderByDescending(x => Cate(x.id) - alese.Count(a => a == x.id)).FirstOrDefault();
-                        if (l != null) alese.Add(l.id);
-                    }
-                if (!Fa(alese)) return n;
-                n++;
+                if (alese != null) r.AddRange(alese.Where(a => Al(a)?.fel == fel).Take(cate));
+                while (r.Count(a => Al(a)?.fel == fel) < cate)
+                {
+                    var l = Lucruri.Where(x => x.fel == fel && are(x.id) > r.Count(a => a == x.id)).OrderByDescending(x => are(x.id) - r.Count(a => a == x.id)).FirstOrDefault();
+                    if (l == null) break;
+                    r.Add(l.id);
+                }
             }
+            return r;
+        }
+
+        /// <summary>What "Toate" would use, kind by kind, and how many rations would come out of it.</summary>
+        public static Dictionary<string, int> CeIntra(out int rationi)
+        {
+            var folosit = new Dictionary<string, int>();
+            int Raman(string id) => Cate(id) - (folosit.TryGetValue(id, out var f) ? f : 0);
+            rationi = CateSePot;
+            for (int i = 0; i < rationi; i++)
+                foreach (var a in Propune(null, Raman)) folosit[a] = (folosit.TryGetValue(a, out var f) ? f : 0) + 1;
+            return Lucruri.Where(l => folosit.ContainsKey(l.id)).ToDictionary(l => l.id, l => folosit[l.id]);
         }
     }
 }

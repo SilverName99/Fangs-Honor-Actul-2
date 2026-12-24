@@ -4,12 +4,12 @@ Cerut de autor pe 22 decembrie 2026: „Vreau să recreezi satul, dar în stilul
 
 Aici se strânge tot ce se face pentru sătucul nou. **Nimic de aici nu e încă în joc**: sursele vii ale sătucului (`Surse/Satuc/*.txt` și imaginile de lângă ele) sunt neatinse. Ce are de schimbat pasul care pune sătucul în joc e în `integrare.md`.
 
-**Unde s-a ajuns (24 decembrie):** hanul cap-coadă și hangița (etapa 1); harta goală cu toate cele șase piese ale ei, ziua și noaptea (etapa 2). Urmează celelalte patru zone, sala hanului, oamenii și portretele („Ce urmează”, la sfârșit). De văzut întâi: `planse/harta_zi.png` și `planse/harta_noapte.png`, sătucul întreg deasupra Baumului.
+**Unde s-a ajuns (24 decembrie):** hanul cap-coadă și hangița (etapa 1); harta goală cu toate cele șase piese ale ei, ziua și noaptea, îndreptate după judecată (etapa 2). Urmează celelalte patru zone, sala hanului, oamenii și portretele („Ce urmează”, la sfârșit). De văzut întâi: `planse/harta_zi.png` și `planse/harta_noapte.png`, sătucul întreg deasupra Baumului.
 
 - `satuc_nou.txt` așezarea hărții: locurile, piesele, fumul, luminile de seară · `satuc_nou.aranjare.txt` drumurile oamenilor și găinile
 - `harta/` harta goală și piesele · `zone/` zonele · `oameni/` oamenii la treabă · `portrete/` portretele de dialog. **Aici stau doar imaginile finale**, cu numele din plan; lângă ele, rețetele lor (`.txt`)
 - `proba/` ce nu s-a ales: **nu se copiază în joc**
-- `generate/` imaginile cum au venit de la model, neatinse · `planse/` planșele de comparație cu Baumul
+- `generate/` imaginile cum au venit de la model, neatinse, și câteva imagini de lucru din care pornesc uneltele (`*_intrare`, `*_proiect`, `han_noapte_baza.png`) · `planse/` planșele de comparație cu Baumul
 - Creditele: `_teste/revizie/implementare/credite_satuc.md`
 
 Tot ce e mai jos e „propus de Claude”. Numele oamenilor și ale sătucului rămân nehotărâte.
@@ -57,13 +57,13 @@ Fiecare imagine stă lângă perechea ei din Baum, cu cifrele dedesubt: verzi î
 | `02_piesa_han_noapte.jpg` | piesa, noaptea, cum era la sfârșitul etapei 1; cea de acum e în `17` |
 | `04_zona_han_zi.jpg`, `05_zona_han_detaliu.jpg` | zona de zi: taverna, hanul de acum, cele trei căi; la mărimea din joc |
 | `06_zona_han_noapte.jpg` | hanul noaptea și deschis, lângă taverna noaptea și deschisă (refăcută în etapa 2, cu nopțile de acum) |
-| `11_noapte_inainte_acum.jpg` | noaptea, punct cu punct: runda 1, runda 2, taverna; luminată de două ori, ca să se vadă greșelile. Ce s-a mai îndreptat de atunci e în `21` |
+| `11_noapte_inainte_acum.jpg` | noaptea, punct cu punct: runda 1, runda 2, taverna; luminată de două ori, ca să se vadă greșelile. Ce s-a mai îndreptat de atunci e în `21` și `23` |
 | `12_han_deschis_detaliu.jpg` | hanul deschis: unde cade lumina; runda 1, runda 2, taverna |
 | `07_hangita_figuri.jpg`, `08_hangita_in_scena.jpg` | hangița: Agnes, hangița de acum, cele două poze; în zonă |
 | `09_portret_hangita.jpg`, `10_portret_in_dialog.jpg` | portretul: Agnes, hangița din sătuc, cel ales, cel respins; în dialog, ziua și seara |
 | `plan_proba0_*.jpg` | planșele simulării din plan (partea 3.1), copiate din folderul de lucru, care se șterge singur |
 
-Planșele etapei 2 (`13`–`22`, `harta_zi.png`, `harta_noapte.png`) sunt la partea ei, mai jos.
+Planșele etapei 2 (`13`–`23`, `harta_zi.png`, `harta_noapte.png`) sunt la partea ei, mai jos.
 
 ### Cifrele
 
@@ -142,7 +142,7 @@ Cifrele de mai sus erau aproape la fel și în runda 1, cu toate greșelile ei. 
 | `harta/piesa_han_noapte.png` | noaptea ei, aceeași formă | din unealtă, în doi pași: `harta/piesa_han_noapte.txt`, apoi `piesa_han_noapte_culori.txt` (etapa 2) | cifrele piesei de noapte a tavernei; geamuri și felinare stinse |
 | `harta/piesa_han_noapte_luminata.png` | hanul deschis, pe hartă (17:30–23) | din unealtă, cu `harta/piesa_han_lumini.txt` (etapa 2) | doar parterul e aprins, ca în zona lui și ca la taverna luminată din Baum |
 | `zone/han.png` | zona de zi (1920×1080) | generarea 3, cadrată și ascuțită din unealtă | arată ca zonele Baumului; clădirea pe 84% din înălțime |
-| `zone/han_noapte.png` | noaptea, exact peste zi | din unealtă, în doi pași: `zone/han_noapte.txt`, apoi `han_noapte_culori.txt` (etapa 2) | cifrele și felul nopții tavernei; iarba verzuie, fără umbre și fără soare rămas |
+| `zone/han_noapte.png` | noaptea, exact peste zi | din unealtă: umbra streșinii scoasă de pe frontonul din dreapta (`zone/han_noapte_umbre.txt`), noaptea (`han_noapte.txt`), culorile (`han_noapte_culori.txt`), apoi doar frontonul pus peste noaptea deja bună (`han_noapte_doar.txt`); etapa 2 | cifrele și felul nopții tavernei; iarba verzuie, fără umbre și fără soare rămas |
 | `zone/han_noapte_luminat.png` | hanul deschis (18–23) | din unealtă, cu `zone/han_lumini.txt` | lumina cade ca la taverna deschisă; în afara ei, pixel cu pixel noaptea |
 | `oameni/hangita_matura.png` | hangița **nouă** mătură pragul (763×1201) | `oameni/HANGITA.md` | cea veche, de la proba pe han, e în `proba/hangita_matura_c1.png` |
 | `portrete/hangita_normal.png` | portretul „normal” al hangiței **noi** (1293×1745) | `oameni/HANGITA.md` | cel vechi e în `proba/hangita_normal_c2.png` |
@@ -215,7 +215,7 @@ De ce a fost respinsă: modelul a luat din taverna luminată și parterul ei (u�
 
 ### Ce s-a făcut din unealtă (fără credite)
 
-Comenzile, din rădăcina proiectului (`G` = `Surse/Satuc/nou/generate`, `N` = `Surse/Satuc/nou`; `t.png`, `textura.png` și `v.jpg` sunt fișiere de lucru, care nu se păstrează):
+Comenzile, din rădăcina proiectului (`G` = `Surse/Satuc/nou/generate`, `N` = `Surse/Satuc/nou`; `zi.png`, `t.png`, `t2.png`, `textura.png` și `v.jpg` sunt fișiere de lucru, care nu se păstrează):
 
 ```
 # hanul tăiat din harta de acum (calea 0; și referință pentru generările 1 și 2)
@@ -229,9 +229,11 @@ python Tools/img/noapte_ca_baum.py N/harta/piesa_han.png t.png --reteta N/harta/
 
 # zona: cadrată pe clădire, roșul împins spre brun, ascuțită până la claritatea tavernei
 python Tools/img/potoleste_zona.py G/c1_zona_han_seedream55_gen1.png N/zone/han.png --decupaj 98,92,1787,1042 --fara-rosu --ascute 0.7 --jos -
-# noaptea ei (pasul al doilea e din etapa 2), apoi hanul deschis
-python Tools/img/noapte_ca_baum.py N/zone/han.png t.png --reteta N/zone/han_noapte.txt --textura textura.png --verifica v.jpg
-python Tools/img/noapte_culori.py N/zone/han.png t.png N/zone/han_noapte.png --reteta N/zone/han_noapte_culori.txt
+# noaptea ei (umbrele și culorile sunt din etapa 2), apoi hanul deschis
+python Tools/img/umbra_zilei.py N/zone/han.png zi.png --reteta N/zone/han_noapte_umbre.txt
+python Tools/img/noapte_ca_baum.py zi.png t.png --reteta N/zone/han_noapte.txt --textura textura.png --verifica v.jpg
+python Tools/img/noapte_culori.py zi.png t.png t2.png --reteta N/zone/han_noapte_culori.txt
+python Tools/img/umbra_zilei.py t2.png N/zone/han_noapte.png --peste G/han_noapte_baza.png --reteta N/zone/han_noapte_doar.txt
 python Tools/img/noapte_luminata.py N/zone/han_noapte.png N/zone/han_noapte_luminat.png --zi N/zone/han.png --textura textura.png --lumini N/zone/han_lumini.txt
 
 # hangița VECHE și portretul ei: doar în proba/ (cea nouă se face după oameni/HANGITA.md)
@@ -255,6 +257,7 @@ Nopțile căii 2 din `proba/` sunt făcute cu prima formă a uneltei și au gre�
 - **Cerul plumburiu** (casa mesagerilor) nu e găsit bine singur: unealta avertizează, iar cerul se trage de mână, cu `cer=`. Probat pe casa lui Finn: iese bine. Un cer de apus nu merge.
 - **Spice și frunze galbene la soare** sunt luate uneori drept geamuri aprinse: unealta avertizează; `nu-geam=0,0,1920,1080`, apoi geamurile adevărate cu `geam=`.
 - Animalele care noaptea trebuie culcate nu se pot face din unealtă: la țarc, noaptea cere o editare.
+- **Umbrele zilei rămân și noaptea, chiar când toate cifrele ies bine.** Pe fiecare zid, acoperiș și petic de pământ pe care soarele îl împarte în două se măsoară lumina de o parte și de alta a umbrei: cel mult 1,35, cât rămâne pe acoperișul tavernei din Baum. Ce trece de atât se ridică cu `umbra_zilei.py`. La sfârșit se caută, mărit, dungile subțiri rămase pe marginea fostei umbre.
 
 ### Ce nu e bine încă (de văzut la judecată)
 
@@ -282,7 +285,7 @@ Nopțile căii 2 din `proba/` sunt făcute cu prima formă a uneltei și au gre�
 - **Nopțile și hanul deschis**: din unealtă, nu generate.
 - Haina boierului, înfățișarea arcașei, steagurile și semnul birului nu apar la han: rămân pentru etapele lor.
 
-## Etapa 2: harta și piesele (24 decembrie 2026)
+## Etapa 2: harta și piesele (24 decembrie 2026, două runde)
 
 ### Pe scurt
 
@@ -291,7 +294,8 @@ Nopțile căii 2 din `proba/` sunt făcute cu prima formă a uneltei și au gre�
 - Toate imaginile sunt în intervalele Baumului (mai jos, „Cifrele etapei 2”); hanul deschis, care n-are interval, e comparat cu taverna luminată. În plus, fiecare a fost privită la mărimea din joc și de cinci ori mărită, iar nopțile și luminate de două ori.
 - Drumurile și curțile sunt libere, iar sub butoanele și plăcuțele jocului nu e nicio clădire (`planse/20_asezarea.jpg`).
 - Ce a cerut judecata etapei 1 la noaptea hanului e îndreptat, fără credite.
-- Cheltuit: **10,25 credite din 20**. Tot restul e din unealtă.
+- **Ce a cerut judecata acestei etape e îndreptat în runda 2**, tot fără credite: pajiștile hărții, noaptea a patru piese și frontonul hanului („Runda 2”, mai jos; `planse/23_dupa_critica.jpg`).
+- Cheltuit: **10,25 credite din 20**, toate în runda 1. Tot restul e din unealtă.
 
 ### Ce a cerut judecata etapei 1 și ce s-a făcut
 
@@ -310,20 +314,46 @@ Măsurat pe noaptea zonei hanului, la 1920×1080 (lumina, din 255). Se vede în 
 
 Sfaturile ei pentru etapele următoare sunt ținute și aici: imaginea Actului 1 ca bază (Seedream 5.5), noaptea exact peste zi, privită lângă nopțile Actului 1. Cel despre prim-plan e scris la „Ce urmează”.
 
+### Runda 2: ce a cerut judecata etapei 2 și ce s-a făcut
+
+Se vede, punct cu punct, în `planse/23_dupa_critica.jpg`: runda 1, acum, Baumul. Totul e din unealtă, cu 0 credite. Piesele de zi, țarcul, hanul de pe hartă și zona lui de zi fuseseră acceptate: sunt neatinse.
+
+| Ce a cerut | Ce s-a făcut | Runda 1 | Acum | Baum |
+|---|---|---|---|---|
+| **Harta goală**: pajiștile erau „din cocoloașe și așchii măslinii în relief, ca o pătură mototolită”; de pus în ele pietre cenușii și pietricele deschise | iarba e cusută din locurile liniștite ale hărții Baumului și ale Marginii; firele, pietricelele și pietrele sunt tăiate de acolo una câte una, cu culoarea lor. Pietricelele stau în grămezi, lângă pietre, garduri și drum, ca în Baum. Drumurile, curțile și ogoarele n-au fost atinse | | | |
+| pixeli deschiși, în cele trei pajiști (cel puțin 0,8%) | | 0,14 · 0,01 · 0,28% | 0,87 · 1,01 · 1,03% | 1,1–1,6% |
+| pixeli cenușii (cel puțin 0,8%) | | 0,06 · 0,02 · 0,01% | 0,89 · 1,08 · 0,96% | 0,8–1,2% |
+| tufa tăiată drept de casa mesagerilor | scoasă, cu iarba de sub ea continuată | – | – | – |
+| colțurile de jos: tufele Marginii, pixel cu pixel | sunt tot tufele Marginii, dar trecute dintr-un colț în celălalt, întoarse în oglindă și mărite | – | – | – |
+| **Harta goală, noaptea**: mai multe stele mărunte (la 10.000 de pixeli de cer) | noaptea e refăcută din ziua nouă; stelele sunt luate una câte una din cerul hărții Baumului | 11 | 79 | 118; Marginea 22 |
+| **Conacul, noaptea**: umbre pe zidul aripii și pe parter | ridicate, și cele din curte | 3,98 și 2,23 | 1,28 și 1,10 | cel mult 1,35 |
+| lângă cele două lucarne | ridicate | 3,05 și 3,69 | 0,97 și 1,21 | cel mult 1,35 |
+| steagul de la poartă, pe dos: pânză deschisă, romb închis (lumina, din 255) | luat din piesa de zi și stins: pânză închisă, romb și chenar aurii | 64 și 25 | 32 și 55 | – |
+| **Casa mesagerilor, noaptea**: zidul de lângă ușă și cel de sub șopron | ridicate; dungile brune din curte și umbra gardului din fața porții au plecat | 2,72 și 2,25 | 1,21 și 0,99 | cel mult 1,35 |
+| **Grajdurile, noaptea**: acoperișul, în două locuri, și șopronul din stânga | ridicate | 2,09 · 2,16 · 2,25 | 0,94 · 1,21 · 1,34 | cel mult 1,35 |
+| pământul de la gard și paiele, ca de brumă (lumina, din 255) | stinse; au plecat și fâșia brună din față, și pata din colțul drept | 65 și 66 | 44 și 49 | 42–53 |
+| **Fântâna, noaptea**: umbra puțului și a jgheabului | ridicate | 2,34 și 2,48 | 1,16 și 1,08 | cel mult 1,35 |
+| pământul alb-albăstrui, ca de zăpadă (lumina, din 255) | stins | 76 | 53 | 42–53 |
+| **Zona hanului, noaptea și deschis**: umbra streșinii pe frontonul din dreapta, în cinci locuri | ridicată; a plecat și dunga neagră de lângă țigle. Restul imaginii e cel dinainte | 2,69–3,93 | 1,05–1,32 | cel mult 1,35 |
+
+Cifrele umbrelor: lumina aceluiași lucru (zid, acoperiș, pământ) din partea care ziua e la soare, împărțită la cea din umbră. La 1, umbra nu se mai vede deloc. Pe acoperișul tavernei din Baum rămâne, noaptea, între 1,07 și 1,34.
+
+Pentru asta s-au scris trei unelte noi: `pajiste_din_baum.py`, `stele_din_baum.py` și `umbra_zilei.py`.
+
 ### Imaginile finale ale etapei 2
 
 Toate sunt în `harta/`. Lângă fiecare stă rețeta ei (`.txt`), care spune, loc cu loc, ce s-a îndreptat.
 
 | Fișier | De unde | Ce s-a îndreptat din unealtă | De ce a rămas |
 |---|---|---|---|
-| `harta_goala.png` (1920×1080) | generarea H9 | scoase: arțarul, gardurile rupte și bolovanul luate de model din Marginea, un gard care tăia drumul dinspre miazănoapte, o piatră cu „gât” ca de os. Puse: tufe, pietre și smocuri din harta Baumului pe marginile curților; intrarea în curtea hanului; iarbă pe drumul dinspre apus. Culori: pământul cu un pas spre ocru, bălțile în tonul celor din Baum, așchiile verzui stinse | pământ plin, cu bulgări, smocuri și făgașe, ca al Baumului; toate cifrele în intervale |
-| `harta_goala_noapte.png` | din unealtă, în doi pași | cerul tras de mână, dealurile siluete închise, iarba verzuie, gardurile fără soare, bălțile, râul și pietrele deschise la culoare stinse | lumina și culorile nopții Baumului; exact peste zi |
+| `harta_goala.png` (1920×1080) | generarea H9 | scoase: arțarul, gardurile rupte și bolovanul luate de model din Marginea, un gard care tăia drumul dinspre miazănoapte, o piatră cu „gât” ca de os. Puse: tufe, pietre și smocuri din harta Baumului pe marginile curților; intrarea în curtea hanului; iarbă pe drumul dinspre apus. Culori: pământul cu un pas spre ocru, bălțile în tonul celor din Baum, așchiile verzui stinse. **Runda 2**: pajiștile, din iarba Baumului, cu pietrele și pietricelele ei (`harta_goala_pajiste.txt`) | drumuri și curți cu bulgări și făgașe, iarbă liniștită cu pietre, ca în Baum; toate cifrele în intervale |
+| `harta_goala_noapte.png` | din unealtă, în trei pași | cerul tras de mână, cu stelele mărunte ale Baumului, dealurile siluete închise, iarba verzuie, gardurile fără soare, bălțile, râul și pietrele deschise la culoare stinse | lumina și culorile nopții Baumului; exact peste zi |
 | `piesa_conac.png` (929×551) | H5 | un fir de fum și un horn mic, rămase din harta veche | tușa tavernei pe un conac sobru |
 | `piesa_posta.png` (647×475) | H3 | o fantă în pământ, un fir strâmb din curte | tușa casei lui Finn pe altă casă |
 | `piesa_grajduri.png` (1003×583) | H4 | un leaț căzut peste gard; trei capete de cal scoase din boxe (au rămas două) | tușa fierăriei; grajd aproape gol, cum cere povestea |
 | `piesa_fantana.png` (533×335) | H7 | doar contrastul și culoarea | tușa pieței; nimic din tarabele ei |
 | `piesa_tarc.png` (1336×540) | H6 | urechile din spate, ieșite ca niște vârfuri de corn; al cincilea zimbrac; trei umbre fără nimic deasupra; iarba, care era ca o peluză, cu tușa pajiștii fermei din Baum | zimbracii autorului, fără coarne; pășune pe jumătate goală |
-| `piesa_conac_noapte.png`, `piesa_posta_noapte.png`, `piesa_grajduri_noapte.png`, `piesa_fantana_noapte.png`, `piesa_tarc_noapte.png` | H10, o singură foaie pentru toate cinci | umbrele de zi de pe pământ, steagurile pierdute, o vacă bălțată pusă în locul unui zimbrac, piatra prea albastră; lumina și răceala, ale perechii din Baum; cei doi cai din curte, puși la loc din piesa de zi și stinși ca vacile Baumului | verdele, brunul și cremul se simt sub răceala nopții; exact peste zi; zimbracii dorm culcați, caii stau în picioare |
+| `piesa_conac_noapte.png`, `piesa_posta_noapte.png`, `piesa_grajduri_noapte.png`, `piesa_fantana_noapte.png`, `piesa_tarc_noapte.png` | H10, o singură foaie pentru toate cinci | umbrele de zi de pe pământ, de pe ziduri și de pe acoperișuri, steagurile pierdute, o vacă bălțată pusă în locul unui zimbrac, piatra prea albastră; lumina și răceala, ale perechii din Baum; cei doi cai din curte, puși la loc din piesa de zi și stinși ca vacile Baumului | verdele, brunul și cremul se simt sub răceala nopții; exact peste zi; zimbracii dorm culcați, caii stau în picioare |
 
 Hanul (`piesa_han.png`) e cel din etapa 1. Noaptea lui și varianta luminată sunt noi: vezi tabelul etapei 1.
 
@@ -336,9 +366,9 @@ Hanul (`piesa_han.png`) e cel din etapa 1. Noaptea lui și varianta luminată su
 | Baum: harta goală | 0,38 | 46 | 295 | 0,20 | 0,02 |
 | Baum: Marginea | 0,37 | 52 | 307 | 0,41 | 0,03 |
 | Sătucul, harta de până acum | 0,34 | 44 | **364** | 0,18 | **0,30** |
-| **Harta goală nouă** | 0,39 | 41 | 246 | 0,03 | 0,12 |
+| **Harta goală nouă** | 0,39 | 41 | 235 | 0,03 | 0,07 |
 | Baum, cu piesele puse | 0,37 | 49 | 400 | 0,16 | 0,00 |
-| **Sătucul, cu piesele puse** | 0,38 | 41 | 328 | 0,02 | 0,00 |
+| **Sătucul, cu piesele puse** | 0,38 | 41 | 337 | 0,02 | 0,00 |
 
 **Piesele, ziua** (Baum: luminozitate 0,33–0,50 · culoare 37–54 · foarte saturați 11–42% · claritate 306–967). Lângă fiecare, perechea ei din Baum, în aceeași ordine a cifrelor.
 
@@ -355,18 +385,19 @@ Hanul (`piesa_han.png`) e cel din etapa 1. Noaptea lui și varianta luminată su
 
 | | Luminozitate | Roșu / albastru | Verde sau brun | Perechea din Baum |
 |---|---|---|---|---|
-| Harta goală | 0,11 | 0,59 | 1,7% | harta Baumului: 0,11 · 0,56 · 0,6% |
-| Conacul | 0,15 | 0,71 | 5,7% | taverna: 0,15 · 0,71 · 2,7% |
-| Casa mesagerilor | 0,17 | 0,70 | 10,1% | casa lui Finn: 0,17 · 0,70 · 10,6% |
-| Grajdurile | 0,17 | 0,67 | 7,3% | fierăria: 0,20 · 0,58 · 5,7% |
-| Fântâna | 0,17 | 0,68 | 7,4% | piața: 0,17 · 0,69 · 8,7% |
+| Harta goală | 0,11 | 0,59 | 1,4% | harta Baumului: 0,11 · 0,56 · 0,6% |
+| Conacul | 0,15 | 0,70 | 5,7% | taverna: 0,15 · 0,71 · 2,7% |
+| Casa mesagerilor | 0,17 | 0,70 | 10,2% | casa lui Finn: 0,17 · 0,70 · 10,6% |
+| Grajdurile | 0,15 | 0,65 | 4,2% | fierăria: 0,20 · 0,58 · 5,7% |
+| Fântâna | 0,17 | 0,68 | 3,4% | piața: 0,17 · 0,69 · 8,7% |
 | Țarcul | 0,14 | 0,60 | 31,9% | ferma: 0,17 · 0,38 · 17,1% |
 | Hanul | 0,16 | 0,70 | 1,5% | taverna: 0,15 · 0,71 · 2,7% |
-| **Toată harta, cu piesele, noaptea** | 0,12 | 0,59 | | Baum: 0,13 · 0,58 |
+| **Toată harta, cu piesele, noaptea** | 0,12 | 0,60 | | Baum: 0,13 · 0,58 |
 | **Toată harta, seara, cu hanul deschis** | 0,12 | 0,60 | | |
 
 - „Verde sau brun” e partea din imagine care noaptea păstrează verdele ierbii și brunul lemnului. Fără pasul al doilea ieșea aproape 0%: totul gri-albastru.
 - Hanul deschis de pe hartă are 1,2% pixeli luminați cald; taverna luminată a Baumului, 1,3%.
+- Cifrele acestea nu prind umbrele de zi rămase: în runda 1 ieșeau la fel de bune. De aceea umbrele se măsoară separat, de o parte și de alta („Runda 2”).
 
 ### Cum s-a ajuns la harta goală
 
@@ -376,13 +407,13 @@ Hanul (`piesa_han.png`) e cel din etapa 1. Noaptea lui și varianta luminată su
 | B (H2) | schița ca bază, hărțile Baumului ca model de tușă | **0,46** | **35** | **184** | 0,01 |
 | C (H8) | B, repictată după hărțile Baumului | 0,42 | 41 | 240 | **0,56** |
 | D (H9) | C, cu tușa Baumului cusută din unealtă, apoi terminată de model | 0,39 | 41 | 244 | 0,09 |
-| **Aleasă** | D, îndreptată din unealtă | 0,39 | 41 | 246 | 0,12 |
+| **Aleasă** | D, îndreptată din unealtă; în runda 2, și pajiștile | 0,39 | 41 | 235 | 0,07 |
 
 - **A și B** au ținut bine așezarea din schiță, dar pământul era o peluză: neted, curat, ca o jucărie.
 - **C** e mai aspră, dar prim-planul de jos a ieșit clar, nu estompat.
 - Peste C, `Tools/img/tusa_din_baum.py` a cusut pământul hărților Baumului (smocuri, bulgări, pietricele). A ieșit `generate/harta_goala_D_intrare.png`. E făcută cu prima formă a uneltei, deci se păstrează ca imagine, nu ca rețetă.
 - **D** a primit de la model ienuperi, bolovani, copaci rupți și prim-planul estompat. E prima cu toate cifrele în intervale.
-- Harta și-a folosit încercarea și amândouă refacerile. **De acum se îndreaptă doar din unealtă.**
+- Harta și-a folosit încercarea și amândouă refacerile. **De acum se îndreaptă doar din unealtă**, cum s-a și făcut în runda 2.
 - Planul propunea GPT Image 2.6 pentru hartă. S-a lucrat cu Seedream 5.5 și Nano Banana 3, după sfatul judecății: GPT Image iese mai luminos și mai „desenat”.
 
 ### Așezarea
@@ -409,6 +440,7 @@ E în `satuc_nou.txt` (locuri, piese, linii de temelie, lumini, fum) și în `sa
 | `20_asezarea.jpg` | unde ating piesele pământul, unde iese fumul, unde stau butoanele jocului |
 | `21_zona_han_noapte_reparata.jpg` | noaptea zonei hanului: la sfârșitul etapei 1, acum, taverna |
 | `22_viata.jpg` | harta cu sătenii și găinile Baumului pe drumurile propuse |
+| `23_dupa_critica.jpg` | ce a cerut judecata în runda 2, punct cu punct: runda 1, acum, Baumul |
 
 ### Rețetele etapei 2
 
@@ -504,13 +536,16 @@ Image 1 is a sheet with five map pieces of a 2D game by day, on a flat dark back
 
 ### Comenzile etapei 2
 
-Din rădăcina proiectului (`G`, `N` ca la etapa 1; `t.png`, `t2.png`, `textura.png` sunt fișiere de lucru). Rulate din nou la sfârșit, dau exact imaginile finale, pixel cu pixel.
+Din rădăcina proiectului (`G`, `N` ca la etapa 1; `t.png` și `t2.png` sunt fișiere de lucru). Rulate din nou la sfârșit, dau exact imaginile finale, pixel cu pixel.
 
 ```
-# harta goală, ziua; apoi noaptea ei, în doi pași
-python Tools/img/curata_piesa.py G/harta_goala_D_nanobanana3_gen1.png N/harta/harta_goala.png --reteta N/harta/harta_goala.txt
+# harta goală, ziua: locurile îndreptate, apoi pajiștile (cam un minut)
+python Tools/img/curata_piesa.py G/harta_goala_D_nanobanana3_gen1.png t.png --reteta N/harta/harta_goala.txt
+python Tools/img/pajiste_din_baum.py t.png N/harta/harta_goala.png --reteta N/harta/harta_goala_pajiste.txt
+# noaptea ei, în trei pași: noaptea, culorile, stelele
 python Tools/img/noapte_ca_baum.py N/harta/harta_goala.png t.png --reteta N/harta/harta_goala_noapte.txt
-python Tools/img/noapte_culori.py N/harta/harta_goala.png t.png N/harta/harta_goala_noapte.png --reteta N/harta/harta_goala_noapte_culori.txt
+python Tools/img/noapte_culori.py N/harta/harta_goala.png t.png t2.png --reteta N/harta/harta_goala_noapte_culori.txt
+python Tools/img/stele_din_baum.py t2.png N/harta/harta_goala_noapte.png --reteta N/harta/harta_goala_noapte_stele.txt
 
 # piesele, ziua (x = conac, posta, grajduri, fantana)
 python Tools/img/margine_curata.py G/piesa_x_seedream55_gen1.png t.png --strange 2
@@ -535,18 +570,21 @@ python Tools/img/sat_piese.py N/satuc_nou.txt --imagine t.png [--noapte]
 python Tools/img/sat_imagini.py N/satuc_nou.txt <folder de lucru>
 ```
 
-Uneltele noi (`curata_piesa.py`, `tusa_din_baum.py`, `noapte_culori.py`, `noapte_din_model.py`, `piesa_luminata.py`) sunt descrise în `Tools/README.md`.
+Uneltele noi (`curata_piesa.py`, `tusa_din_baum.py`, `pajiste_din_baum.py`, `noapte_culori.py`, `noapte_din_model.py`, `umbra_zilei.py`, `stele_din_baum.py`, `piesa_luminata.py`) sunt descrise în `Tools/README.md`.
 
 ### Ce trebuie știut mai departe
 
 - **O foaie cu mai multe piese, o singură editare.** Nopțile celor cinci piese au costat 0,75 credite împreună, iar modelul a ținut fiecare piesă la locul ei (sub o treime de pixel). Merge și pentru animalele care trebuie culcate, unde unealta nu ajunge. Cele care stau în picioare se iau din piesa de zi (`animal=` în rețetă), fără credite.
-- **Ce iese prost din noaptea modelului e mereu la fel**: umbrele de zi rămân pe pământ, steagurile dispar, animalele se schimbă în altele. `noapte_din_model.py` le repară după rețetă.
+- **Ce iese prost din noaptea modelului e mereu la fel**: umbrele de zi rămân pe pământ, pe ziduri și pe acoperișuri, steagurile dispar, animalele se schimbă în altele. `noapte_din_model.py` le repară după rețetă; umbrele, cu rândurile `umbra=` și `ca-lumina=` (ale lui `umbra_zilei.py`).
 - **Pământul prea curat** se repară cu `tusa_din_baum.py`: ia smocurile și bulgării din Baum, nu culorile.
+- **Iarba întinsă** se face cu `pajiste_din_baum.py`: iarba din locurile liniștite ale Baumului, la mai multe mărimi, altfel același smoc se vede repetat, ca într-o țesătură. Pietrele și pietricelele se iau cu culoarea lor. Risipite uniform, pietricelele par confetti, chiar dacă numărul lor e bun: stau în grămezi, lângă pietre.
 - **Capcana cifrelor, din nou**: o piatră cu „gât” ca de os, un gard peste drum și niște așchii verzi treceau de toate intervalele. S-au văzut abia la 5×.
 
 ### Ce nu e perfect
 
-- **Harta goală e la capătul de jos** al intervalelor: claritate 246 (Baum 295), culoare 41 (Baum 46). Mai sus nu se poate din unealtă fără să se asprească.
+- **Harta goală e la capătul de jos** al intervalelor: claritate 235 (Baum 295), culoare 41 (Baum 46). Mai sus nu se poate din unealtă fără să se asprească.
+- **Pietricelele sunt puțin mai rare decât în Baum** (0,9–1,0% pixeli deschiși față de 1,1–1,6%), ca pajiștile să rămână liniștite.
+- **Două fâșii au rămas cu iarba modelului**: cea din stânga, dintre garduri (x 0–460, y 600–700), și cea de sub drumul mare (y 800–900), unde jocul începe să estompeze harta. Judecata nu le-a cerut.
 - **Zarea e foarte moale** (0,03 față de 0,20 la Baum): aici e câmpie care se pierde în ceață, acolo pădure aproape.
 - **Țarcul, noaptea**, e mai verde decât ferma Baumului, care bate în turcoaz.
 - **Doi zimbraci culcați au același desen**, unul întors în oglindă și mai mare.
@@ -569,6 +607,10 @@ Uneltele noi (`curata_piesa.py`, `tusa_din_baum.py`, `noapte_culori.py`, `noapte
 - **Harta goală**: Seedream 5.5 și Nano Banana 3, nu GPT Image; cu tufe, pietre și smocuri luate din harta Baumului.
 - **Nopțile celor cinci piese**: o singură editare, adusă din unealtă la nopțile Baumului. Noaptea hărții și hanul deschis: doar din unealtă.
 - **Drumurile oamenilor și găinile**: trase de mine. Puțini oameni, niciunul spre apus.
+- **Pajiștile** (runda 2): iarba Baumului și a Marginii, cusută din unealtă, nu o hartă generată din nou. Aceeași iarbă umple și fâșiile dintre curți, ca să nu se vadă unde începe.
+- **Tufa de la casa mesagerilor**: scoasă, nu mutată. **Tufele din prim-plan**: schimbate între ele, în oglindă, mai mari.
+- **Steagul conacului, noaptea**: pânză închisă, cu romb și chenar aurii, mai stinse decât ziua.
+- **Stelele**: 79 la 10.000 de pixeli de cer, între Marginea (22) și harta Baumului (118).
 
 ## Ce urmează
 

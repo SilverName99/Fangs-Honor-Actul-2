@@ -17,7 +17,7 @@ namespace FangsHonor.Sat
     /// the gold frames of the abilities, the count in a small badge. Opened from the backpack's button or the key I;
     /// closed with "Închide", Esc, I or a click beside it. While it is open, the walk waits.
     /// </summary>
-    public class InventarulGrupului : MonoBehaviour
+    public partial class InventarulGrupului : MonoBehaviour
     {
         static Color Auriu => new Color(1f, 0.84f, 0.5f);
         static Color Crem => new Color(0.95f, 0.9f, 0.8f);
@@ -85,8 +85,21 @@ namespace FangsHonor.Sat
         {
             gameObject.SetActive(da);
             Deschis = da;
-            if (!da) return;
+            if (!da)
+            {
+                m_Dulap?.Fisa(null, null);
+                m_Dulap?.FaraToast();
+                return;
+            }
             transform.SetAsLastSibling();
+            // on Act 1's cabinet; or, with it off (F2), in the navy window it had before
+            m_Panou.gameObject.SetActive(!Dulapul.Pornit);
+            if (Dulapul.Pornit)
+            {
+                ArataPeDulap(true);
+                return;
+            }
+            if (m_Dulap != null) m_Dulap.scena.gameObject.SetActive(false);
             foreach (Transform c in m_Continut) Destroy(c.gameObject);
             Echipament();
             Rucsac();
@@ -200,7 +213,7 @@ namespace FangsHonor.Sat
                 int ech = Echipamentul.Armura(m);
                 Text(m_Continut, "Armură", 16f, Stins, new Vector2(x0, y - 36f), new Vector2(80f, 24f), TextAlignmentOptions.TopLeft);
                 Bara(new Vector2(x0 + 78f, y - 40f), lung, m.ArmuraMax > 0 ? m.armura / (float)m.ArmuraMax : 0f, Otel,
-                     $"{m.armura}{(ech > 0 ? $" <color=#{Hex(Verde)}>+{ech}</color>" : "")}");
+                     $"{m.armura}{(m.ArmuraMax > 0 ? $" / {m.ArmuraMax}" : "")}");
                 // the armour's level, as three diamonds, after it
                 int nivel = Mathf.Clamp(f.NivelArmura, 1, FisaLuptator.NivelMaxim);
                 for (int k = 0; k < FisaLuptator.NivelMaxim; k++)

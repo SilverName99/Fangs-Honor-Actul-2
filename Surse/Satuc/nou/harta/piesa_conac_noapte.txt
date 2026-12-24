@@ -2,7 +2,7 @@
 foaie=60,850
 pereche=Surse/Baum/harta/piesa_taverna.png|Surse/Baum/harta/piesa_taverna_noapte.png
 # steagul de la poartă, pierdut de model, din piesa de zi: pânza închisă, ca ziua, rombul și chenarul aurii
-din-zi=419,447 451,447 451,504 434,517 419,504|10,17,32|0.62
+din-zi=421,452 447.5,453 447.5,497 434,513.5 421,497|10,17,32|0.62
 # acoperișul aripii, umbra casei de pe el
 umbra=104,211 215,195 237,223 268,295 158,317|143,190 151,216 165,240 180,268 196,296 206,320 290,320 290,190|1
 # acoperișul casei, umbrele celor două lucarne

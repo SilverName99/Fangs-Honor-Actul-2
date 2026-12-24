@@ -141,7 +141,7 @@ De probat, fiecare de la un Play nou:
 2. **Patru** (doar Bram): el stă pe al patrulea loc, fără gol înaintea lui.
 3. **Cinci**: ca în `planse/grup_pe_drum.jpg`; la un eveniment se opresc toți, apoi pornesc toți.
 4. **Noaptea**: în scena de probă, tasta 4 (în joc, alegerea de seară de a merge mai departe prin întuneric): torțele lui Vale și Finn; cum se vede Bram.
-5. **Sosirea la sătuc** (`SosireTest.Sari` cu `[0.4]`): cei doi pleacă din grup, iar la drumul următor merg iar trei.
+5. **Sosirea la sătuc**: în locul celor două rânduri cu `Grup`, cei doi vin ca din discuție: `$U --file $T/SosireTest.cs --entry SosireTest.DaSiCap --args '["grup=+Roderick@satuc,+Bram@satuc", "vin_amandoi", 200]'` (`Grup` îi ia fără „până la sătuc”, deci n-ar mai pleca). Apoi, pe drum, `SosireTest.Sari` cu `[0.4]`: la sosire cei doi pleacă din grup, iar la drumul următor merg iar trei.
 
 ## 8. De știut
 

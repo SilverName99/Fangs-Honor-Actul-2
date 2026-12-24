@@ -20,5 +20,6 @@ template = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rig_ed
 page = (template.replace("/*SPEC*/null", json.dumps(spec))
                 .replace('"/*IMAGE*/"', json.dumps(data))
                 .replace('"/*NAME*/"', json.dumps(os.path.basename(spec_path))))
+os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
 open(out_path, "w", encoding="utf-8").write(page)
 print(f"wrote {out_path} ({len(page) // 1024} KB): {len(spec['pieces'])} pieces, {len(spec['bones'])} bones")

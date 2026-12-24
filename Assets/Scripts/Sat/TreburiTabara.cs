@@ -347,7 +347,7 @@ namespace FangsHonor.Sat
             }
             if (Are(Treaba.Nicovala))
             {
-                foreach (var m in membri) m.armura = m.ArmuraMax;
+                foreach (var m in membri) m.armura = Mathf.Max(m.armura, m.ArmuraMax);
                 n.linii.Add($"Bram a bătut armurile pe nicovala de drum: sunt din nou întregi. {Verde("(armura refăcută)")}");
             }
             if (Are(Treaba.Ascutirea))

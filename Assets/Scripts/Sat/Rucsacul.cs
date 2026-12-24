@@ -76,7 +76,7 @@ namespace FangsHonor.Sat
             if (id == "lemne") return "Brațe de lemne uscate: unul arde o noapte la tabără.";
             if (id.StartsWith("obiect:")) return Obiect(id)?.descriere;
             var l = Ratia.Al(id);
-            return l != null ? $"{l.text} ({l.Fel} pentru rații)" : "";
+            return l != null ? l.text : "";
         }
 
         static ObiecteGrup.Obiect Obiect(string id) => s_Obiecte?.obiecte.FirstOrDefault(o => o != null && "obiect:" + o.nume == id);
@@ -124,7 +124,7 @@ namespace FangsHonor.Sat
         static Lucru DinPiesa(Echipamentul.Piesa p) => new Lucru
         {
             id = "piesa:" + p.id, nume = p.nume, icon = p.Sprite, cate = 1, piesa = p,
-            text = (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + " Echipamentul nu ocupă loc în rucsac.",
+            text = (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere,
         };
 
         public static int Folosite => InRucsac().Sum(x => x.Locuri);
@@ -175,11 +175,11 @@ namespace FangsHonor.Sat
         /// <summary>"Lemn ×2, Pâine ×1" of what waits.</summary>
         public static string TextDeLuat() => string.Join(", ", DeLuat.Select(x => $"{Nume(x.id)} ×{x.cate}"));
 
-        /// <summary>Throws a kind away (all of it, or a piece of gear).</summary>
+        /// <summary>Throws away as many of a kind as <paramref name="l"/> says (a square's worth), or a piece of gear.</summary>
         public static void Arunca(Lucru l)
         {
             if (l.piesa != null) Echipamentul.DinRucsac(l.piesa);
-            else PuneCate(l.id, 0);
+            else PuneCate(l.id, Cate(l.id) - l.cate);
         }
 
         // ---------------------------------------------------------------- the chest in Vale's room
@@ -195,38 +195,40 @@ namespace FangsHonor.Sat
 
         public static int FolositeCufar => InCufar().Sum(x => x.Locuri);
 
-        /// <summary>From the backpack into the chest (all of the kind that fits there); false = no room in the chest.</summary>
-        public static bool InCufar(Lucru l)
+        /// <summary>From the backpack into the chest, as many as <paramref name="l"/> says and fit there; how many went
+        /// (0 = no room in the chest).</summary>
+        public static int InCufar(Lucru l)
         {
             if (l.piesa != null)
             {
-                if (!Echipamentul.DinRucsac(l.piesa)) return false;
+                if (!Echipamentul.DinRucsac(l.piesa)) return 0;
                 s_CufarPiese.Add(l.piesa);
-                return true;
+                return 1;
             }
             int are = s_Cufar.TryGetValue(l.id, out var c) ? c : 0;
             int rest = are % PeLoc == 0 ? 0 : PeLoc - are % PeLoc;
             int incape = Mathf.Min(l.cate, rest + Mathf.Max(0, LocuriCufar - FolositeCufar) * PeLoc);
-            if (incape <= 0) return false;
+            if (incape <= 0) return 0;
             s_Cufar[l.id] = are + incape;
             PuneCate(l.id, Cate(l.id) - incape);
-            return true;
+            return incape;
         }
 
-        /// <summary>From the chest into the backpack (what fits); false = no room in the backpack.</summary>
-        public static bool DinCufar(Lucru l)
+        /// <summary>From the chest into the backpack, as many as <paramref name="l"/> says and fit; how many went (0 = no
+        /// room in the backpack). The rest of the kind stays in the chest.</summary>
+        public static int DinCufar(Lucru l)
         {
             if (l.piesa != null)
             {
                 s_CufarPiese.Remove(l.piesa);
                 Echipamentul.InRucsac(l.piesa);
-                return true;
+                return 1;
             }
             int intra = Incape(l.id, l.cate);
-            if (intra <= 0) return false;
-            s_Cufar[l.id] = l.cate - intra;
+            if (intra <= 0) return 0;
+            s_Cufar[l.id] = Mathf.Max(0, (s_Cufar.TryGetValue(l.id, out var c) ? c : 0) - intra);
             PuneCate(l.id, Cate(l.id) + intra);
-            return true;
+            return intra;
         }
     }
 }

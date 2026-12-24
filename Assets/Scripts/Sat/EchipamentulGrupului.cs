@@ -19,7 +19,7 @@ namespace FangsHonor.Sat
     /// the hunter's set. Opened from "Echipamentul lui" in the book or from the inventory: then "Înapoi" goes back there
     /// (asked by the author); otherwise "Închide". Esc and a click beside it do the same. While it is open, the walk waits.
     /// </summary>
-    public class EchipamentulGrupului : MonoBehaviour
+    public partial class EchipamentulGrupului : MonoBehaviour
     {
         static Color Auriu => new Color(1f, 0.84f, 0.5f);
         static Color Crem => new Color(0.95f, 0.9f, 0.8f);
@@ -92,24 +92,42 @@ namespace FangsHonor.Sat
         {
             gameObject.SetActive(da);
             Deschis = da;
+            RenuntaTras();
             if (!da)
             {
+                m_Dulap?.Fisa(null, null);
+                m_Dulap?.FaraToast();
                 m_Ui.Fisa(null, null);
                 return;
             }
             Inapoi = inapoi;
             m_ButonText.text = inapoi != null ? "‹ Înapoi" : "Închide";
+            // on Act 1's cabinet; or, with it off (F2), in the navy window it had before
+            m_PeDulap = Dulapul.Pornit;
+            m_Panou.gameObject.SetActive(!m_PeDulap);
+            if (m_PeDulap && m_Dulap == null) m_Dulap = new Dulapul(m_Ui, (RectTransform)transform);
+            if (m_Dulap != null) m_Dulap.scena.gameObject.SetActive(m_PeDulap);
             transform.SetAsLastSibling();
             if (pe != null) m_Ales = pe;
             if (m_Ales == null || !Grupul.Membri.Contains(m_Ales)) m_Ales = Grupul.Membri.FirstOrDefault(x => x.fisa != null);
             Reface();
         }
 
-        void OnDisable() => Deschis = false;
+        void OnDisable()
+        {
+            Deschis = false;
+            RenuntaTras();
+        }
 
-        /// <summary>"Înapoi" (to the window it was opened from) or "Închide".</summary>
+        /// <summary>"Înapoi" (to the window it was opened from) or "Închide"; while a piece is dragged, only lets it go.</summary>
         public void Iesi()
         {
+            if (m_Tras != null)
+            {
+                RenuntaTras();
+                Reface();
+                return;
+            }
             var inapoi = Inapoi;
             Inapoi = null;
             if (inapoi != null) inapoi();   // the window opened closes this one, over the same blurred screen
@@ -118,6 +136,11 @@ namespace FangsHonor.Sat
 
         void Reface()
         {
+            if (m_PeDulap)
+            {
+                RefacePeDulap();
+                return;
+            }
             foreach (Transform c in m_Continut) Destroy(c.gameObject);
             m_Locuri.Clear();
             Stanga();
@@ -157,9 +180,16 @@ namespace FangsHonor.Sat
 
         // how tall each one is, from the tallest (asked by the author: Elian the tallest, Vale a very little shorter,
         // Finn almost as Vale)
-        static float Statura(string nume) => nume switch { "Fratele Elian" => 1f, "Vale" => 0.975f, "Finn" => 0.965f, _ => 0.95f };
+        static float Statura(string nume) => nume switch { "Fratele Elian" => 1f, "Vale" => 0.975f, "Finn" => 0.965f, "Roderick" => 0.985f, "Bram" => 0.9f, _ => 0.95f };
 
-        static string Apoza(string nume) => nume switch { "Vale" => "ApozaVale", "Fratele Elian" => "ApozaElian", "Finn" => "ApozaFinn", _ => null };
+        static string Apoza(string nume) => nume switch { "Vale" => "ApozaVale", "Fratele Elian" => "ApozaElian", "Finn" => "ApozaFinn", "Roderick" => "ApozaRoderick", "Bram" => "ApozaBram", _ => null };
+
+        static Sprite Apoza(FisaLuptator f)
+        {
+            string nume = Apoza(f.nume);
+            var s = nume != null ? Resources.Load<Sprite>("Echipament/" + nume) : null;
+            return s != null ? s : f.imagini != null && f.imagini.stat?.sprite != null ? f.imagini.stat.sprite : f.portret;
+        }
 
         readonly List<(Image img, Echipamentul.Loc loc)> m_Locuri = new List<(Image, Echipamentul.Loc)>();
 
@@ -185,15 +215,45 @@ namespace FangsHonor.Sat
             // he stands in the middle, on the velvet, in the thin gold frame; all three at one measure, so each is as
             // tall as he is beside the others
             const float x0 = 206f, y0 = -122f, w = 340f, h = 580f;
+            var corp = Corpul(membri, f, x0, y0, w, h);
+
+            // the five places, joined to where they sit on him by a thin gold line
+            foreach (Echipamentul.Loc loc in Enum.GetValues(typeof(Echipamentul.Loc)))
+            {
+                var poz = k_Locuri[loc];
+                const float s = 86f;
+                Linie(new Vector2(poz.x + (poz.x < x0 ? s : 0f), poz.y - s / 2f), PeCorp(corp, loc));
+                var c = Caseta(poz, s, Echipamentul.Purtat(m, loc), loc);
+                m_Locuri.Add((c, loc));
+                Text(Echipamentul.NumeLoc[(int)loc], 15f, Stins, new Vector2(poz.x - 20f, poz.y - s - 2f), new Vector2(s + 40f, 22f), TextAlignmentOptions.Center);
+            }
+
+            // his armour
+            int ech = Echipamentul.Armura(m);
+            Text($"<b>Armura</b> {f.ArmuraCuNivel}{(ech > 0 ? $" <color=#{Hex(Verde)}>+{ech} din echipament</color>" : "")} · <i>{f.numeArmura}</i>",
+                 17f, Crem, new Vector2(64f, -716f), new Vector2(660f, 56f), TextAlignmentOptions.TopLeft);
+
+            var linie = Ui.Imagine("Despartitor", m_Continut, null, new Color(1f, 0.84f, 0.5f, 0.35f));
+            linie.raycastTarget = false;
+            Ui.Pune(linie.rectTransform, Vector2.up, Vector2.up, new Vector2(2f, 660f), new Vector2(752f, -60f));
+        }
+
+        // where a place is on him
+        static Vector2 PeCorp(Rect corp, Echipamentul.Loc loc) => new Vector2(corp.x + k_PeCorp[loc].x * corp.width, corp.y - k_PeCorp[loc].y * corp.height);
+
+        /// <summary>He, on the velvet, in the thin gold frame at (x0, y0), y upwards; where he stands in it. All of the
+        /// group at one measure. Who has no A-pose is shown by his drawing from the fight.</summary>
+        Rect Corpul(List<Grupul.Membru> membri, FisaLuptator f, float x0, float y0, float w, float h)
+        {
             var scena = Rama(new Vector2(x0, y0), new Vector2(w, h));
-            var sp = Resources.Load<Sprite>("Echipament/" + Apoza(f.nume));
+            var sp = Apoza(f);
             Rect corp = new Rect(x0 + 20f, y0 - 20f, w - 40f, h - 40f);
             if (sp != null)
             {
                 float hMax = h - 14f - 46f;
                 foreach (var alt in membri)
                 {
-                    var sa = Resources.Load<Sprite>("Echipament/" + Apoza(alt.fisa.nume));
+                    var sa = Apoza(alt.fisa);
                     if (sa != null) hMax = Mathf.Min(hMax, (w - 30f) / (sa.rect.width / sa.rect.height) / Statura(alt.fisa.nume));
                 }
                 float ph = hMax * Statura(f.nume), pw = ph * sp.rect.width / sp.rect.height;
@@ -209,28 +269,7 @@ namespace FangsHonor.Sat
                 Ui.Pune(p.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(pw, ph), new Vector2(0f, 22f));
                 corp = new Rect(x0 + 7f + (w - 14f - pw) / 2f, y0 - 7f - (h - 14f - 22f - ph), pw, ph);
             }
-
-            // the five places, joined to where they sit on him by a thin gold line
-            foreach (Echipamentul.Loc loc in Enum.GetValues(typeof(Echipamentul.Loc)))
-            {
-                var poz = k_Locuri[loc];
-                const float s = 86f;
-                var tinta = new Vector2(corp.x + k_PeCorp[loc].x * corp.width, corp.y - k_PeCorp[loc].y * corp.height);
-                var din = new Vector2(poz.x + (poz.x < x0 ? s : 0f), poz.y - s / 2f);
-                Linie(din, tinta);
-                var c = Caseta(poz, s, Echipamentul.Purtat(m, loc), loc);
-                m_Locuri.Add((c, loc));
-                Text(Echipamentul.NumeLoc[(int)loc], 15f, Stins, new Vector2(poz.x - 20f, poz.y - s - 2f), new Vector2(s + 40f, 22f), TextAlignmentOptions.Center);
-            }
-
-            // his armour
-            int ech = Echipamentul.Armura(m);
-            Text($"<b>Armura</b> {f.ArmuraCuNivel}{(ech > 0 ? $" <color=#{Hex(Verde)}>+{ech} din echipament</color>" : "")} · <i>{f.numeArmura}</i>",
-                 17f, Crem, new Vector2(64f, -716f), new Vector2(660f, 56f), TextAlignmentOptions.TopLeft);
-
-            var linie = Ui.Imagine("Despartitor", m_Continut, null, new Color(1f, 0.84f, 0.5f, 0.35f));
-            linie.raycastTarget = false;
-            Ui.Pune(linie.rectTransform, Vector2.up, Vector2.up, new Vector2(2f, 660f), new Vector2(752f, -60f));
+            return corp;
         }
 
         // ---------------------------------------------------------------- the backpack and the set
@@ -277,7 +316,7 @@ namespace FangsHonor.Sat
         /// <summary>The velvet backdrop, the picture cut to the frame's opening, the thin gold frame on top.</summary>
         RectTransform Rama(Vector2 pos, Vector2 marime)
         {
-            var c = Ui.Nou("Rama", m_Continut);
+            var c = Ui.Nou("Rama", m_PeDulap ? m_Dulap.scena : m_Continut);
             Ui.Pune(c, Vector2.up, Vector2.up, marime, pos);
             var interior = Ui.Nou("Interior", c);
             Ui.Umple(interior, 7f, 7f);
@@ -300,11 +339,12 @@ namespace FangsHonor.Sat
         void Linie(Vector2 a, Vector2 b)
         {
             var d = b - a;
-            var l = Ui.Imagine("Linie", m_Continut, null, new Color(1f, 0.8f, 0.4f, 0.7f));
+            var pe = m_PeDulap ? m_Dulap.scena : m_Continut;
+            var l = Ui.Imagine("Linie", pe, null, new Color(1f, 0.8f, 0.4f, 0.7f));
             l.raycastTarget = false;
             Ui.Pune(l.rectTransform, Vector2.up, new Vector2(0f, 0.5f), new Vector2(d.magnitude, 1.6f), a);
             l.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
-            var cap = Ui.Imagine("Capat", m_Continut, m_Forme.disc, new Color(1f, 0.82f, 0.42f, 0.95f));
+            var cap = Ui.Imagine("Capat", pe, m_Forme.disc, new Color(1f, 0.82f, 0.42f, 0.95f));
             cap.raycastTarget = false;
             Ui.Pune(cap.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(7f, 7f), b);
         }
@@ -334,29 +374,41 @@ namespace FangsHonor.Sat
             {
                 if (m_Tras != null) return;
                 c.color = p == null ? new Color(0.65f, 0.6f, 0.55f) : new Color(1.2f, 1.15f, 1.05f);
-                if (p != null)
-                    m_Ui.Fisa(p.nume, (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + (p.set != null ? $"\n<i>Din „{p.set}”.</i>" : "") +
-                                     (p.fixa ? "\n<i>Nu se schimbă aici.</i>" : loc.HasValue ? "\n<i>Trage-o în rucsac, sau un clic, ca s-o scoți.</i>" : $"\n<i>Locul ei: {Echipamentul.NumeLoc[(int)p.loc].ToLowerInvariant()}. Trage-o acolo, sau un clic.</i>"));
-                else if (loc.HasValue) m_Ui.Fisa(Echipamentul.NumeLoc[(int)loc.Value], "Gol. Trage aici o piesă din rucsac.");
+                var (titlu, text) = TextCaseta(p, loc);
+                if (titlu != null) m_Ui.Fisa(titlu, text);
             };
             lm.iese = () => { c.color = p == null ? Gol : Color.white; m_Ui.Fisa(null, null); };
             // a click: on him, it goes to the backpack; in the backpack, onto him
-            lm.clic = () =>
-            {
-                if (p == null || p.fixa || m_Tras != null) return;
-                bool ok = loc.HasValue ? Echipamentul.Scoate(m_Ales, loc.Value) : Echipamentul.Pune(m_Ales, p, p.loc);
-                m_Ui.Fisa(null, null);
-                if (ok) Reface();
-            };
-            if (p != null && !p.fixa)
-            {
-                var t = c.gameObject.AddComponent<TragePiesa>();
-                t.fereastra = this;
-                t.piesa = p;
-                t.din = loc;
-                t.sprite = sp;
-            }
+            lm.clic = () => ClicCaseta(p, loc);
+            FaDeTras(c, p, loc, sp);
             return c;
+        }
+
+        // the card of a box: the piece in it, or what the empty place is for
+        static (string titlu, string text) TextCaseta(Echipamentul.Piesa p, Echipamentul.Loc? loc)
+        {
+            if (p != null)
+                return (p.nume, (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + (p.set != null ? $"\n<i>Din „{p.set}”.</i>" : "") +
+                                (p.fixa ? "\n<i>Nu se schimbă aici.</i>" : loc.HasValue ? "\n<i>Trage-o în rucsac, sau un clic, ca s-o scoți.</i>" : $"\n<i>Locul ei: {Echipamentul.NumeLoc[(int)p.loc].ToLowerInvariant()}. Trage-o acolo, sau un clic.</i>"));
+            return loc.HasValue ? (Echipamentul.NumeLoc[(int)loc.Value], "Gol. Trage aici o piesă din rucsac.") : (null, null);
+        }
+
+        void ClicCaseta(Echipamentul.Piesa p, Echipamentul.Loc? loc)
+        {
+            if (p == null || p.fixa || m_Tras != null) return;
+            bool ok = loc.HasValue ? Echipamentul.Scoate(m_Ales, loc.Value) : Echipamentul.Pune(m_Ales, p, p.loc);
+            m_Ui.Fisa(null, null);
+            if (ok) Reface();
+        }
+
+        void FaDeTras(Image c, Echipamentul.Piesa p, Echipamentul.Loc? loc, Sprite sp)
+        {
+            if (p == null || p.fixa) return;
+            var t = c.gameObject.AddComponent<TragePiesa>();
+            t.fereastra = this;
+            t.piesa = p;
+            t.din = loc;
+            t.sprite = sp;
         }
 
         // ---------------------------------------------------------------- drag and drop
@@ -364,17 +416,28 @@ namespace FangsHonor.Sat
         Image m_Fantoma;
         TragePiesa m_Tras;
 
+        // the dragged piece goes back where it was, and nothing of it stays on the screen
+        void RenuntaTras()
+        {
+            if (m_Fantoma != null) Destroy(m_Fantoma.gameObject);
+            m_Fantoma = null;
+            m_Tras = null;
+        }
+
         internal void IncepeTras(TragePiesa t, PointerEventData e)
         {
+            RenuntaTras();
             m_Tras = t;
             m_Ui.Fisa(null, null);
+            m_Dulap?.Fisa(null, null);
             m_Fantoma = Ui.Imagine("Fantoma", transform, t.sprite, new Color(1f, 1f, 1f, 0.9f));
             m_Fantoma.preserveAspect = true;
             m_Fantoma.raycastTarget = false;
             m_Fantoma.rectTransform.sizeDelta = new Vector2(84f, 84f);
             m_Fantoma.transform.SetAsLastSibling();
             // the places it fits glow gold, the others dim
-            foreach (var (img, loc) in m_Locuri)
+            if (m_PeDulap) LumineazaLocurile(t.piesa.loc);
+            else foreach (var (img, loc) in m_Locuri)
                 img.color = loc == t.piesa.loc ? new Color(1.45f, 1.25f, 0.7f) : new Color(0.45f, 0.42f, 0.4f);
             Trage(e);
         }
@@ -389,8 +452,7 @@ namespace FangsHonor.Sat
         internal void LasaTras(PointerEventData e)
         {
             var t = m_Tras;
-            m_Tras = null;
-            if (m_Fantoma != null) Destroy(m_Fantoma.gameObject);
+            RenuntaTras();
             if (t == null) return;
             var go = e.pointerCurrentRaycast.gameObject;
             var tinta = go != null ? go.GetComponentInParent<TintaPiesa>() : null;
@@ -405,7 +467,9 @@ namespace FangsHonor.Sat
                 else if (t.din.HasValue) Echipamentul.Scoate(m_Ales, t.din.Value);
             }
             Reface();
-            if (mesaj.Length > 0 && m_Mesaj != null) m_Mesaj.text = mesaj;
+            if (mesaj.Length == 0) return;
+            if (m_PeDulap) m_Dulap.Toast(mesaj);
+            else if (m_Mesaj != null) m_Mesaj.text = mesaj;
         }
     }
 

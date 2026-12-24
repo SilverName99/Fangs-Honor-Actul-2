@@ -27,8 +27,9 @@ namespace FangsHonor.Lupta
         /// <see cref="ReguliLupta.LocuriDupaAbilitati"/>); null = as the places fill.</summary>
         public static int[] CerutLocuri;
 
-        /// <summary>How an ally comes into the fight (a fight on the road: with the group's wounds); null = whole.</summary>
-        public static System.Func<FisaLuptator, (int viata, int armura)?> Stare;
+        /// <summary>How an ally comes into the fight (a fight on the road: with the group's wounds, and with the armour of
+        /// the pieces he wears); null = whole.</summary>
+        public static System.Func<FisaLuptator, (int viata, int armura, int armuraMax)?> Stare;
 
         /// <summary>For each of the group, once placed: what the night's camp left on them (Calatoria.Lupta).</summary>
         public static System.Action<FisaLuptator, InLupta> Pregatit;
@@ -198,6 +199,7 @@ namespace FangsHonor.Lupta
             if (st.HasValue)
             {
                 l.viata = Mathf.Clamp(st.Value.viata, 1, l.viataMax);
+                l.armuraMax = Mathf.Max(0, st.Value.armuraMax);
                 l.armura = Mathf.Clamp(st.Value.armura, 0, l.armuraMax);
             }
             if (esteAliat && fisa != null) Pregatit?.Invoke(fisa, l);

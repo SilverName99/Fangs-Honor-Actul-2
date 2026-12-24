@@ -156,7 +156,16 @@ namespace FangsHonor.Sat
         public static string LoculGrupului;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => LoculGrupului = null;
+        static void Uita()
+        {
+            LoculGrupului = null;
+            DrumulPrivit = null;
+        }
+
+        /// <summary>The way last looked at on the map (a place's card): its name and its nights in the camp; with two ways
+        /// (the closed bridge), through the bridge and round it. The inventory says how many rations it asks for. Null =
+        /// none, or the group has set out.</summary>
+        public static (string nume, int nopti, int noptiOcolis)? DrumulPrivit;
 
         /// <summary>True while the group walks on the map (the map takes no clicks then).</summary>
         public bool Merge { get; private set; }
@@ -1029,6 +1038,7 @@ namespace FangsHonor.Sat
             // card, which says why
             var ocolita = bariera == null && m_Arata != null ? OcolesteBariera(l) : null;
             var prin = ocolita != null && !DeDincolo(ocolita) ? Planifica(l, ocolita) : null;
+            if (m_Arata != null) DrumulPrivit = (l.nume, (prin ?? m_Arata).Nopti, prin != null ? m_Arata.Nopti : 0);
             if (prin != null)
             {
                 DouaDrumuri(l, ocolita, prin);

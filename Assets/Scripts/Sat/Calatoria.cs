@@ -114,6 +114,7 @@ namespace FangsHonor.Sat
         public static void Porneste(HartaSectorului.Plan p)
         {
             Plan = p;
+            HartaSectorului.DrumulPrivit = null;   // no longer a way to get ready for: the one walked now
             Mers = 0f;
             Popas = 0;
             s_Prevazut = null;
@@ -667,7 +668,7 @@ namespace FangsHonor.Sat
             AsezareLupta.Stare = f =>
             {
                 var m = Grupul.Membri.FirstOrDefault(x => x.fisa == f);
-                return m != null ? (m.viata, m.armura) : ((int, int)?)null;
+                return m != null ? (m.viata, m.armura, m.ArmuraMax) : ((int, int, int)?)null;
             };
             // what last night's camp left on them: ready, courage, sharpened blades, tiredness, wounds carried
             bool fiare = inamici.Any(i => i.nume.StartsWith("Lup") || i.nume.StartsWith("Mistreț"));

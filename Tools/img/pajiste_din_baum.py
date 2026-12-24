@@ -28,8 +28,10 @@ scoate din ele. „Scara” cu minus = în oglindă (la Baum lumina bate din dre
 - pietricele=<imagine>|<1 sau -1>|<poligoane>    pietricele deschise, găsite și tăiate singure din iarba de acolo;
 - fire=<poligoane>|n|s0,s1                n fire, smocuri și crenguțe la 10.000 de pixeli, fiecare la alt loc decât în Baum
                                           (cusute cu fondul cu tot, aceleași semne s-ar repeta în rânduri);
-- presara=<poligoane>|n|s0,s1             n pietricele la 10.000 de pixeli, risipite și în pâlcuri; mărimea crește de la
-                                          s0 (sus) la s1 (jos);
+- presara=<poligoane>|n|s0,s1[|a,b,c]     n pietricele la 10.000 de pixeli, risipite și în pâlcuri; mărimea crește de la
+                                          s0 (sus) la s1 (jos). a = cât din pâlcuri sunt o singură pietricică (0.45), b = câte
+                                          are cel mult un pâlc (7), c = cât din pâlcuri se strâng lângă pietrele puse cu
+                                          pune= (0): în Baum pietricelele stau lângă pietre, iar iarba dintre ele e goală;
 - palc=<x,y x,y …>|n|lat|s                n pietricele adunate de-a lungul liniei (un singur punct = o grămadă), cel mult cam
                                           „lat” pixeli într-o parte și în alta, cu mărimea s: pe lângă gard, drum, curte;
 - piatra=<nume>|<imagine>|<poligoane>     o piatră sau un grup, cu conturul dat de mână;
@@ -360,8 +362,10 @@ def aseaza(out, larg, b, x, y, scara, lumina=1.0):
     out[ay0:ay1, ax0:ax1] = np.clip(fund * (1 - al) + cul * al, 0, 1)
 
 
-def presara(rng, unde, n):
-    """Where the pebbles go: loose clusters, longer than high, and some alone; never two in one place."""
+def presara(rng, unde, n, singure=0.45, cate_cel_mult=7, langa=0.0, pietre=()):
+    """Where the pebbles go: loose clusters, longer than high, and some alone; never two in one place. „langa” is how
+    many of the clusters gather by one of the stones."""
+    aici = [(x, y) for x, y in pietre if 0 <= int(y) < unde.shape[0] and 0 <= int(x) < unde.shape[1] and unde[int(y), int(x)]]
     ys, xs = np.nonzero(unde)
     total = int(round(n * len(xs) / 1e4))
     puse, ocupat = [], np.zeros(unde.shape, np.uint8)
@@ -370,10 +374,16 @@ def presara(rng, unde, n):
         incercari += 1
         i = rng.integers(len(xs))
         cx, cy = float(xs[i]), float(ys[i])
-        cate = 1 if rng.random() < 0.45 else int(rng.integers(3, 8))
+        cate = 1 if rng.random() < singure else int(rng.integers(3, cate_cel_mult + 1))
+        if cate > 1 and aici and rng.random() < langa:
+            # by the stone that has the fewest around it, of five: no stone gets them all
+            alese = [aici[int(q)] for q in rng.integers(len(aici), size=5)]
+            cx, cy = min(alese, key=lambda p: sum(abs(x - p[0]) < 48 and abs(y - p[1]) < 26 for x, y in puse))
+            cx, cy = cx + rng.normal(0, 19), cy + rng.normal(2, 6)
+        lat = 13 * max(cate / 7, 1) ** 0.5
         for k in range(cate):
-            x = cx if k == 0 else cx + rng.normal(0, 13)
-            y = cy if k == 0 else cy + rng.normal(0, 4.5)
+            x = cx if k == 0 else cx + rng.normal(0, lat)
+            y = cy if k == 0 else cy + rng.normal(0, lat * 0.35)
             a, b = int(round(y)), int(round(x))
             if not (0 <= a < unde.shape[0] and 0 <= b < unde.shape[1]) or not unde[a, b] or ocupat[a, b]:
                 continue
@@ -526,11 +536,13 @@ def main():
             aseaza(out, larg, smocuri[b], xs[i] + float(rng.uniform(0, 1)), ys[i] + float(rng.uniform(0, 1)),
                    (s0 + (s1 - s0) * t) * float(rng.uniform(0.85, 1.15)))
     pline = np.array([b['arie'] for b in mici], np.float64) ** 0.5 if mici else None
-    for pol, n, sc in toate('presara'):
+    locuri = [tuple(float(v) for v in p[1].split(',')) for p in toate('pune')]
+    for pol, n, sc, *cum in toate('presara'):
         s0, s1 = (float(v) for v in sc.split(','))
+        sing, mult, langa = (float(v) for v in (cum[0] if cum else '0.45,7,0').split(','))
         m = poligoane(pol) & (cv2.erode(M, np.ones((7, 7), np.uint8)) > 0.75)
         ys = np.nonzero(m)[0]
-        for x, y in presara(rng, m, float(n)):
+        for x, y in presara(rng, m, float(n), sing, int(mult), langa, locuri):
             t = (y - ys.min()) / max(np.ptp(ys), 1)
             b = mici[int(rng.choice(len(mici), p=pline / pline.sum()))]
             aseaza(out, larg, b, x, y, (s0 + (s1 - s0) * t) * float(rng.uniform(0.85, 1.15)))
