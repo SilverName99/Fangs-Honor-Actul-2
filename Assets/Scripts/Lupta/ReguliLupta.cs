@@ -17,10 +17,24 @@ namespace FangsHonor.Lupta
             }
             bool peAliatiLui = a.peAliati;
             var tabara = (cine.aliat == peAliatiLui) ? s.aliatiPusi : s.inamiciPusi;
+            int inFata = peAliatiLui ? 0 : PrimaColoana(tabara);
             foreach (var l in tabara)
-                if ((l.Viu || a.ridica && peAliatiLui && l.Cazut) && l.loc >= 0 && l.loc < a.peLocuri.Length && (a.peLocuri[l.loc] && (!a.langa || Langa(cine.loc, l.loc)) || a.siPeSine && l == cine))
+                if ((l.Viu || a.ridica && peAliatiLui && l.Cazut) && l.loc >= 0 && l.loc < a.peLocuri.Length && (a.peLocuri[l.loc - inFata * 2] && (!a.langa || Langa(cine.loc, l.loc)) || a.siPeSine && l == cine))
                     r.Add(l);
             return r;
+        }
+
+        /// <summary>
+        /// The foremost column of a side with someone standing in it. With nobody standing in front, those further back count
+        /// as the front for the other side's blows (proposed by Claude): the group no longer steps forward by itself, and a
+        /// whole group drawn back would otherwise be out of the reach of nearly every foe. 0 when all are down.
+        /// </summary>
+        public static int PrimaColoana(List<InLupta> tabara)
+        {
+            int col = int.MaxValue;
+            foreach (var l in tabara)
+                if (l.Viu && l.loc >= 0) col = System.Math.Min(col, AsezareLupta.Loc(l.loc).coloana);
+            return col == int.MaxValue ? 0 : col;
         }
 
         /// <summary>
@@ -142,6 +156,89 @@ namespace FangsHonor.Lupta
         {
             if (cine == null || a == null || cine.loc < 0 || cine.loc >= a.dinLocuri.Length || !a.dinLocuri[cine.loc]) return false;
             return Tinte(cine, a, s).Count > 0;
+        }
+
+        /// <summary>The nearest column from which one has something to use, by his abilities' places (of two as near, the one
+        /// with more); -1 when he has something from where he stands, or from nowhere.</summary>
+        public static int ColoanaMaiBuna(InLupta c)
+        {
+            if (c == null || c.loc < 0 || Cate(c.active, c.loc) > 0) return -1;
+            int acum = AsezareLupta.Loc(c.loc).coloana, bun = -1, scor = 0;
+            for (int col = 0; col < 3; col++)
+            {
+                int n = System.Math.Max(Cate(c.active, col * 2), Cate(c.active, col * 2 + 1));
+                if (n == 0) continue;
+                int s = 100 - 10 * System.Math.Abs(col - acum) + n;
+                if (s > scor) { scor = s; bun = col; }
+            }
+            return bun;
+        }
+
+        static int Cate(List<Abilitate> active, int loc)
+        {
+            int n = 0;
+            foreach (var a in active) if (a != null && a.dinLocuri[loc]) n++;
+            return n;
+        }
+
+        /// <summary>
+        /// Where each of the group starts from, after the abilities of each (proposed by Claude, until the screen for
+        /// arranging them, decided by the author): of all the ways to stand, the one with nobody left without anything to do,
+        /// then with the most abilities at hand; of those as good, the one where nobody would be left without any by stepping
+        /// into the place in front of him when the one there falls (Elian not behind Vale), then the ones nearer to the front,
+        /// then the group's order. At most 720 ways, tried all.
+        /// </summary>
+        public static int[] LocuriDupaAbilitati(IList<FisaLuptator> grup)
+        {
+            int n = System.Math.Min(grup.Count, AsezareLupta.Locuri);
+            var active = new List<Abilitate>[n];
+            for (int i = 0; i < n; i++) active[i] = grup[i] != null ? grup[i].ActiveLaInceput() : new List<Abilitate>();
+            var acum = new int[n];
+            var bun = new int[n];
+            for (int i = 0; i < n; i++) bun[i] = i;
+            int scorBun = int.MinValue;
+            var ocupat = new bool[AsezareLupta.Locuri];
+
+            void Incearca(int i)
+            {
+                if (i == n)
+                {
+                    int s = Scor();
+                    if (s > scorBun) { scorBun = s; System.Array.Copy(acum, bun, n); }
+                    return;
+                }
+                for (int loc = 0; loc < AsezareLupta.Locuri; loc++)
+                {
+                    if (ocupat[loc]) continue;
+                    ocupat[loc] = true;
+                    acum[i] = loc;
+                    Incearca(i + 1);
+                    ocupat[loc] = false;
+                }
+            }
+
+            int Scor()
+            {
+                int s = 0;
+                for (int i = 0; i < n; i++)
+                {
+                    int loc = acum[i], cate = 0;
+                    foreach (var a in active[i])
+                    {
+                        if (a == null || !a.dinLocuri[loc]) continue;
+                        bool areCui = !a.langa || a.siPeSine;   // one for a comrade next to him needs one there (Garda)
+                        for (int j = 0; j < n && !areCui; j++) areCui = j != i && a.peLocuri[acum[j]] && Langa(loc, acum[j]);
+                        if (areCui) cate++;
+                    }
+                    s += cate == 0 ? -100000 : cate * 1000;
+                    if (loc >= 2 && ocupat[loc - 2] && Cate(active[i], loc - 2) == 0) s -= 50;
+                    s -= AsezareLupta.Loc(loc).coloana;
+                }
+                return s;
+            }
+
+            Incearca(0);
+            return bun;
         }
     }
 }

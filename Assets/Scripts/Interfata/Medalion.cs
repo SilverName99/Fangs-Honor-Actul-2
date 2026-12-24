@@ -189,6 +189,7 @@ namespace FangsHonor.Interfata
             bool are = l != null && l.fisa != null;
             m_Fata.enabled = are;
             if (are) m_Fata.sprite = l.fisa.fata;
+            PuneNumarul(are ? l.numar : 0);
             m_Rama.color = are && !l.aliat ? new Color(1f, 0.62f, 0.55f) : Color.white;   // enemies' frames redder
             var (viata, armura) = are ? l.Parti() : (0f, 0f);
             m_Viata.fillAmount = viata;
@@ -210,6 +211,26 @@ namespace FangsHonor.Interfata
                     }
                 for (; i < m_Stari.Length; i++) m_Stari[i].enabled = false;
             }
+        }
+
+        UnityEngine.UI.Image m_Disc;
+        TMPro.TextMeshProUGUI m_Numar;
+
+        /// <summary>Which one of its kind, on a small disc at the face's corner (0: none).</summary>
+        void PuneNumarul(int n)
+        {
+            if (m_Disc == null)
+            {
+                if (n <= 0) return;
+                m_Disc = Ui.Imagine("Disc", transform, InterfataLupta.Bulina);
+                m_Disc.raycastTarget = false;
+                Ui.Pune(m_Disc.rectTransform, new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(30f, 30f), new Vector2(-4f, 4f));
+                m_Numar = Ui.Text("Nr", m_Disc.rectTransform, "", 20f, new Color(0.95f, 0.9f, 0.8f), TMPro.TextAlignmentOptions.Center, m_Tema.font);
+                Ui.Umple(m_Numar.rectTransform);
+                m_Numar.fontStyle = TMPro.FontStyles.Bold;
+            }
+            m_Disc.gameObject.SetActive(n > 0);
+            if (n > 0) m_Numar.text = n.ToString();
         }
 
         /// <summary>One of the group outside the fight (the group's panel, Grupul): face, health, armour, states.</summary>
@@ -254,6 +275,7 @@ namespace FangsHonor.Interfata
             Efect.Otrava => m_Tema.stareOtrava,
             Efect.Umbra => m_Tema.stareUmbra,
             Efect.CriticSigur => m_Tema.stareCriticSigur,
+            Efect.PrinsInSomn => m_Tema.starePrinsInSomn != null ? m_Tema.starePrinsInSomn : m_Tema.stareAmetit,
             Efect.Incurajare => m_Tema.stareIncurajat,
             Efect.Riposta => m_Tema.stareRiposta,
             Efect.Atac => m_Tema.stareAtac,

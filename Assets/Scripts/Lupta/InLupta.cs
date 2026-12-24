@@ -61,7 +61,16 @@ namespace FangsHonor.Lupta
 
         /// <summary>What shows on the field round him: his shield of light, the blinded sign, him fallen (added by the fight).</summary>
         public SemnePeCamp Semne => m_Semne != null ? m_Semne : m_Semne = GetComponent<SemnePeCamp>();
-        public string Nume => fisa != null ? fisa.nume : name;
+
+        /// <summary>His number among the foes of the same kind ("Lup cenușiu 2"); 0 = the only one of his kind.</summary>
+        [System.NonSerialized] public int numar;
+
+        public string Nume => (fisa != null ? fisa.nume : name) + CuNumar;
+
+        /// <summary>His name inside a sentence, with its article ("Mistrețul", "Lupul cenușiu 2").</summary>
+        public string NumeInFraza => fisa != null && !string.IsNullOrEmpty(fisa.numeInFraza) ? fisa.numeInFraza + CuNumar : Nume;
+
+        string CuNumar => numar > 0 ? " " + numar : "";
 
         /// <summary>Takes his numbers and active abilities from his sheet.</summary>
         public void Pregateste(FisaLuptator f)
@@ -70,9 +79,7 @@ namespace FangsHonor.Lupta
             if (f == null) return;
             viataMax = viata = f.viata;
             armuraMax = armura = f.ArmuraCuNivel;   // with its level (improved armour)
-            active = new List<Abilitate>(f.active);
-            foreach (var a in f.abilitati)   // unlocked for a try (F2): into a free slot
-                if (FisaLuptator.Deblocate.Contains(a) && !active.Contains(a) && active.Count < 4) active.Add(a);
+            active = f.ActiveLaInceput();
             if (imagini == null) imagini = f.imagini;
         }
 
@@ -103,7 +110,7 @@ namespace FangsHonor.Lupta
         public int AtacInPlus => Suma(Efect.Atac) - Suma(Efect.Ingrozit) + atacTabara;   // and less when Ember's roar shook him
 
         /// <summary>How much more damage he takes, in percent (the dragon's mark).</summary>
-        public int DaunaInPlus => Suma(Efect.Marcat) + Suma(Efect.Vanat);   // and the hunter's sign
+        public int DaunaInPlus => Suma(Efect.Marcat) + Suma(Efect.Vanat) + Suma(Efect.PrinsInSomn);   // and the hunter's sign, and caught asleep
 
         /// <summary>Takes damage: the guard goes first, then the armour, then health. Returns the health lost.</summary>
         public int IaDauna(int dauna)

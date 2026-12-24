@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Lup
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: "Lup cenu\u0219iu"
+  numeInFraza: "Lupul cenu\u0219iu"
   descriere: "Atac\u0103 \xEEn hait\u0103: \xEEi mu\u0219c\u0103 pe cei din fa\u021B\u0103 \u0219i uneori \xEEi sf\xE2\u0219ie, l\u0103s\xE2nd r\u0103ni care s\xE2ngereaz\u0103."
   fata: {fileID: 21300000, guid: c0ec80ee3520bb44ba995ea8760bf574, type: 3}
   portret: {fileID: 21300000, guid: c0ec80ee3520bb44ba995ea8760bf574, type: 3}

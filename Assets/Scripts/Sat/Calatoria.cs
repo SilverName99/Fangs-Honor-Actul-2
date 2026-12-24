@@ -556,6 +556,7 @@ namespace FangsHonor.Sat
             s_CuCine = cuCine ?? UrmariLupta.CuCine(inamici);
             s_Inamici = inamici;
             AsezareLupta.Cerut = (aliati, inamici);
+            AsezareLupta.CerutLocuri = ReguliLupta.LocuriDupaAbilitati(aliati);   // each from a place he can fight from
             AsezareLupta.Stare = f =>
             {
                 var m = Grupul.Membri.FirstOrDefault(x => x.fisa == f);

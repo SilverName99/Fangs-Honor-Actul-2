@@ -1,0 +1,11 @@
+# Noaptea curții boierului, pentru Tools/img/noapte_din_model.py --reteta; puncte în pixelii piesei (929×551).
+foaie=60,850
+pereche=Surse/Baum/harta/piesa_taverna.png|Surse/Baum/harta/piesa_taverna_noapte.png
+# steagul de la poartă, pierdut de model, din piesa de zi
+din-zi=419,447 451,447 451,504 434,517 419,504|20,34,64|0.32
+# acoperișul aripii din stânga, fără umbra casei
+neteda=104,211 215,195 240,222 272,295 158,317
+# curtea, fără umbrele plopilor și fără cea a fântânii; fântâna și trunchiurile rămân cum sunt
+neteda=560,442 500,436 442,428 448,404 478,384 520,384 566,372 604,366 618,360 690,346 734,360 748,362 790,378 806,378 832,366 850,364 846,376 826,386 800,396 780,402 744,414 700,428 640,438 600,442 ; 616,360 630,326 684,338 698,362 684,368 684,388 688,424 676,432 640,434 622,424 622,396 628,384 628,364 @3,0.25
+culoare=1.1
+sclipiri=140

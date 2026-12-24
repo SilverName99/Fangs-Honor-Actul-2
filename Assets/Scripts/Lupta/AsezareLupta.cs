@@ -23,6 +23,10 @@ namespace FangsHonor.Lupta
         /// place, in the order the places fill (1-6 each).</summary>
         public static (List<FisaLuptator> aliati, List<FisaLuptator> inamici)? Cerut;
 
+        /// <summary>The places the allies asked for start from, in their order (a fight on the road:
+        /// <see cref="ReguliLupta.LocuriDupaAbilitati"/>); null = as the places fill.</summary>
+        public static int[] CerutLocuri;
+
         /// <summary>How an ally comes into the fight (a fight on the road: with the group's wounds); null = whole.</summary>
         public static System.Func<FisaLuptator, (int viata, int armura)?> Stare;
 
@@ -34,6 +38,7 @@ namespace FangsHonor.Lupta
         {
             Stare = null;
             Pregatit = null;
+            CerutLocuri = null;
         }
 
         public const int Locuri = 6;
@@ -56,7 +61,7 @@ namespace FangsHonor.Lupta
         [Tooltip("Fișa inamicului.")]
         public FisaLuptator fisaInamic;
 
-        /// <summary>The fighters put on the field, in the order of their places.</summary>
+        /// <summary>The fighters put on the field, in the order they were asked for (the place of each: <see cref="InLupta.loc"/>).</summary>
         public readonly List<InLupta> aliatiPusi = new List<InLupta>(), inamiciPusi = new List<InLupta>();
 
         [Range(1, Locuri)] public int aliati = 4;
@@ -167,9 +172,16 @@ namespace FangsHonor.Lupta
                 var f = cerute != null && cerute[i] != null ? cerute[i] : fisa;
                 var p = cerute != null && f != null && f.prefab != null ? f.prefab : prefab;
                 var im = cerute != null && f != null && f.imagini != null ? f.imagini : imagini;
+                int loc = esteAliat && cerute != null && CerutLocuri != null && CerutLocuri.Length == n ? CerutLocuri[i] : i;
                 string nume = (f != null ? f.nume : esteAliat ? "Aliat" : "Inamic") + " " + (i + 1);
-                Adauga(esteAliat ? aliatiPusi : inamiciPusi, Pune(p, Locul(esteAliat, i), i, tabara, nume), esteAliat, i, im, f);
+                Adauga(esteAliat ? aliatiPusi : inamiciPusi, Pune(p, Locul(esteAliat, loc), loc, tabara, nume), esteAliat, loc, im, f);
             }
+            if (!esteAliat)   // the foes of one kind get numbers, to tell them apart ("Lup cenușiu 2")
+                foreach (var fel in inamiciPusi.Where(l => l.fisa != null).GroupBy(l => l.fisa).Where(g => g.Count() > 1))
+                {
+                    int k = 0;
+                    foreach (var l in fel) l.numar = ++k;
+                }
         }
 
         static void Adauga(List<InLupta> lista, GameObject go, bool esteAliat, int loc, ImaginiLovitura imagini, FisaLuptator fisa)

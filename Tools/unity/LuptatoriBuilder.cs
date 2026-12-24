@@ -29,6 +29,7 @@
 //            [|<prefab on the field or ->[|<person, when one character has several sheets>[|mortviu (undead)]]]
 //   abilitati=<fighter asset>|<ability asset>,<ability asset>,...   all, in the book's order (also: stiute=, active=)
 //   armura=<fighter asset>|<the armour's name>|<armour more for each level above 1>   (the group's armour, levels 1-3)
+//   articulat=<fighter asset>|<his name with its article, as it goes into a sentence: "Mistrețul">   (missing: the name)
 //   lista=<asset under Resources>   the list the test panel (F2) picks from, with:
 //   aliati=<fighter asset>,...   inamici=<fighter asset>,...   (in the panel's order; a sheet without a prefab stays out)
 //   obiecte=<asset>
@@ -190,6 +191,8 @@ public static class LuptatoriBuilder
             if (s.active.Count > 4) throw new Exception(s.nume + ": more than 4 active abilities");
             var arm = lines.FirstOrDefault(x => x.StartsWith("armura=") && F(x)[0] == f[0]);   // the armour's levels
             s.numeArmura = arm != null ? F(arm)[1] : "";
+            var art = lines.FirstOrDefault(x => x.StartsWith("articulat=") && F(x)[0] == f[0]);   // his name inside a sentence
+            s.numeInFraza = art != null ? F(art)[1] : "";
             s.armuraPeNivel = arm != null ? int.Parse(F(arm)[2], CI) : 0;
             EditorUtility.SetDirty(s);
             log.Append($"{s.nume}: {s.abilitati.Count} abilities, {s.stiute.Count} known, {s.active.Count} active; ");

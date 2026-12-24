@@ -15,6 +15,7 @@ namespace FangsHonor.Interfata
         TextMeshProUGUI m_EtichetaEi;
         string m_PeCine;
         UnityEngine.UI.Image m_Toti;
+        readonly UnityEngine.UI.Image[] m_Aici = new UnityEngine.UI.Image[AsezareLupta.Locuri];   // the dot where he stands now
 
         static Color Gol => new Color(0.35f, 0.28f, 0.2f, 0.55f);
 
@@ -36,6 +37,10 @@ namespace FangsHonor.Interfata
                     float y = -rand * pas;
                     // ours: back on the left, front on the right (next to theirs); theirs: front on the left
                     g.m_Noi[loc] = Celula(root, new Vector2((2 - col) * pas, y), celula);
+                    var aici = g.m_Aici[loc] = Ui.Imagine("Aici", g.m_Noi[loc].rectTransform, InterfataLupta.Punct);
+                    Ui.Umple(aici.rectTransform, celula * 0.2f, celula * 0.2f);
+                    aici.raycastTarget = false;
+                    aici.enabled = false;
                     g.m_Ei[loc] = Celula(root, new Vector2(pas * 3f + gap + col * pas, y), celula);
                 }
             var dinT = Ui.Text("De unde", root, deUnde, celula * 0.78f, text, TextAlignmentOptions.Center, font);
@@ -65,8 +70,10 @@ namespace FangsHonor.Interfata
             return im;
         }
 
-        public void Arata(Abilitate a)
+        /// <summary>An ability's places; <paramref name="aici"/>: where its user stands now, shown with a white dot (-1: not shown).</summary>
+        public void Arata(Abilitate a, int aici = -1)
         {
+            for (int i = 0; i < AsezareLupta.Locuri; i++) m_Aici[i].enabled = i == aici;
             var aur = new Color(0.95f, 0.72f, 0.2f, 1f);
             var tinta = a.peAliati || a.peSine ? new Color(0.35f, 0.75f, 0.35f, 1f) : new Color(0.85f, 0.2f, 0.12f, 1f);
             for (int i = 0; i < AsezareLupta.Locuri; i++)

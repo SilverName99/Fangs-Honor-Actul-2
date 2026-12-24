@@ -187,6 +187,8 @@ stareSangerare=Assets/Art/Interfata/Stari/Sangerare.png
 stareAmetit=Assets/Art/Interfata/Stari/Ametit.png
 stareGarda=Assets/Art/Interfata/Iconite/Aparare.png
 stareMarcat=Assets/Art/Interfata/Iconite/OchiulDragonului.png
+# prins în somn (tura de noapte, 25 decembrie 2026): ochi închis sub lună, în relief de bronz (Surse/Revizie25dec/iconite)
+starePrinsInSomn=Assets/Art/Interfata/Stari/PrinsInSomn.png
 stareIncurajat=Assets/Art/Interfata/Iconite/Strigat.png
 stareRiposta=Assets/Art/Interfata/Abilitati/Roderick_Riposta.png
 stareAtac=Assets/Art/Interfata/Abilitati/Roderick_Strigat.png

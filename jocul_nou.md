@@ -566,7 +566,7 @@ Decis de autor:
   - **Cine vorbește**: povestea o spune Vale, „eu” cât e singur în Baum și „noi” de când pleacă grupul; interfața îi spune jucătorului „tu”; „voi” rămâne doar în replicile oamenilor.
   - **Un singur nume pentru fiecare lucru**: `glosar_actul2.md`, în rădăcina proiectului. De exemplu: convoiul orcilor, rucsac și Inventar, rație și merinde, poșta regelui, aliat și inamic.
   - **Alegerile** sunt replici ale lui Vale sau fapte între paranteze: „(Luptăm.)”, „O tocană, doamna Agnes. (3 monede)”.
-  - **Stările din luptă** au nume noi: Sângerare, Otravă, Amețeală, Orbire, Gardă, Pavăză, Ripostă, Avânt, Zid, Groază, Semnul vânătoarei, Curaj, Umbră, Surprindere (în locul lui „Însemnat de dragon”).
+  - **Stările din luptă** au nume noi: Sângerare, Otravă, Amețeală, Orbire, Gardă, Pavăză, Ripostă, Avânt, Zid, Groază, Semnul vânătoarei, Curaj, Umbră, Prins în somn (în locul lui „Însemnat de dragon”).
 
 - **Sfârșitul luptei, fuga, înfrângerea și prada** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele și toate cifrele sunt **propuse de Claude**, PROVIZORII, într-un singur loc: `Assets/Scripts/Sat/UrmariLupta.cs`; pe larg în `Surse/Interfata/README.md` și `Surse/Sector7/README.md`):
   - **„Fugi” întreabă întâi** și spune prețul: 2 ore și 2 viață de fiecare om. Rănile rămân, ziua e aceeași, iar grupul e iar pe drum (la pod, pe malul lui). Din lupta cu lupii de noapte se pierde o rație în locul orelor, iar cine e prins dormind nu poate fugi din prima rundă.
@@ -577,6 +577,14 @@ Decis de autor:
   - **Lupta cu lupii de noapte** se dă la ora 23, cu torțele aprinse; după ea e dimineața zilei următoare. Ceaiul de mușețel se bea după luptă.
   - **Jurnalul** spune cu cine a fost lupta și cum s-a terminat, iar evenimentele de pe drum au rândurile lor, la trecut.
   - **„Încă o luptă”** a rămas doar la luptele de probă din F2.
+- **Fiecare pornește de pe un loc din care poate lupta** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**, până la ecranul de așezare decis de autor; pe larg în `Surse/Interfata/README.md` și `Surse/Sector7/README.md`):
+  - **Așezarea pe drum**: jocul alege locurile în care fiecare are cele mai multe abilități la îndemână. În trei: Vale în față, Finn și Elian la mijloc. În cinci: Vale și Bram în față, Finn și Roderick la mijloc, Elian în spate.
+  - **Când cade cineva**, înaintează doar cei din spatele lui, de pe linia lui (înlocuiește regula de la „Căzuții”). Loviturile inamicilor se numără de la primul rând în care mai stă cineva, deci un grup retras tot poate fi ajuns.
+  - **„Schimbă locul”** merge și pe diagonală, și într-un loc gol de alături; ia tura, ca înainte.
+  - **Cine n-are nicio abilitate de pe locul lui** vede un rând care îi spune unde să se mute, iar „Schimbă locul” strălucește.
+  - **Efectele care schimbă lovitura** (Avânt, Curaj, Groază) țin atâtea ture ale celui care le are câte scrie pe ele: „2 runde” înseamnă două lovituri.
+  - **„Prins în somn”** e starea celor găsiți dormind de lupi (+25% daune primite, 2 runde), cu iconița ei.
+  - **Textele mici**: „Mistrețul atacă”, „Lupul cenușiu 2 e amețit: pierde tura”; inamicii de același fel au numere.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

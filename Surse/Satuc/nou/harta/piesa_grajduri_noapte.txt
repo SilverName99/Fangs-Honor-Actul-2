@@ -1,0 +1,19 @@
+# Noaptea grajdurilor, pentru Tools/img/noapte_din_model.py --reteta; puncte în pixelii piesei (1003×583).
+foaie=1560,60
+pereche=Surse/Baum/harta/piesa_fierar.png|Surse/Baum/harta/piesa_fierar_noapte.png
+rb=0.64
+culoare=1.1
+# steagul din podul cu fân, pierdut de model, din piesa de zi
+din-zi=349,182 381,174 384,250 370,270 354,254|22,38,72|0.32
+# curtea, fără umbra grajdului; jgheabul și butoiul rămân cum sunt
+neteda=262,392 305,366 360,350 405,328 445,306 480,306 520,308 560,306 600,318 650,335 690,345 722,356 763,370 763,384 780,388 806,381 806,386 754,405 752,396 735,396 734,410 706,419 694,420 690,428 656,438 590,455 525,480 450,462 370,437 300,414 ; 518,380 590,374 598,408 530,430 @4,0.35
+# pământul curții și marginea lui: gri-brun, nu albastru de brumă
+nuanta=240,398 305,366 445,306 560,306 722,356 806,384 745,405 525,484 370,440|0.18,0.0|4
+nuanta=0,325 40,322 60,384 160,430 300,478 440,520 524,556 600,520 700,476 820,424 900,392 968,352 1003,330 1003,400 880,470 700,550 520,583 380,583 200,470 0,400|0.36,0.0|3
+# marginea de pământ din afara gardului, bătută de soare ziua: potolită
+ridica=0,325 40,322 60,384 160,430 300,478 440,520 524,556 600,520 700,476 820,424 900,392 968,352 1003,330 1003,400 880,470 700,550 520,583 380,583 200,470 0,400|0.68|4
+# fânul de sub cele două șoproane, prins ziua de soare
+ridica=828,314 850,306 868,322 866,350 832,344|0.55|2
+nuanta=828,314 850,306 868,322 866,350 832,344|-0.30,0.0|2
+ridica=96,352 150,344 198,372 196,392 158,398 156,412 100,404|0.72|3
+sclipiri=150

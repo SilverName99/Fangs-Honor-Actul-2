@@ -1,0 +1,24 @@
+# Lumina hanului deschis pe hartă (18-23), pentru Tools/img/piesa_luminata.py; puncte în pixelii piesei (1681×1228).
+# Doar parterul, ca în zone/han_noapte_luminat.png: etajul rămâne stins.
+# cele două felinare și zidul din jurul lor, pictate aprinse în piesa de zi
+zi=398,745 470,760 600,790 600,985 555,960 500,915 395,905|466,845|95,85|0.95
+# pragul, stiva de lemne și pământul din față
+cade=262,905 395,905 395,975 330,985 240,945|400,915|95,50|0.55|felinar
+cade=378,925 500,912 556,1000 510,1040 378,985|460,935|80,50|0.60|felinar
+cade=230,950 380,985 510,1040 640,1040 660,1090 420,1080 180,1000|430,1010|140,42|0.45|felinar
+# geamul mic din stânga ușii
+geam=238,744,260,802|0.95
+# geamurile de sub cerdac: cel din stânga, cel din fund (stins ziua, cu sticla unui geam de la etaj) și cel din dreapta
+geam=686,800,708,843|1.0
+geam=923,776,953,832|0.75|236,536,271,604
+geam=1055,818,1082,876|0.95|1265,592,1293,664
+# lumina lor: banca, stâlpii, masa, zidul din fund și pământul de sub cerdac
+cade=676,868 775,858 800,905 800,935 690,980 676,940|715,880|70,50|0.55
+cade=646,800 674,800 674,1030 646,1030|676,850|22,90|0.55
+cade=676,790 830,770 830,880 690,880|700,825|70,55|0.45
+cade=865,760 1085,790 1085,905 900,890 865,880|940,815|60,55|0.40
+cade=865,760 1085,790 1085,905 900,890 865,880|1066,850|55,55|0.45
+cade=888,905 945,884 1083,925 1036,950|1040,915|95,24|1.05
+cade=868,948 890,938 1006,978 978,990|975,968|85,18|0.70
+cade=1083,800 1112,800 1112,1030 1083,1030|1083,870|18,80|0.55
+cade=676,985 860,965 1083,1000 1130,1130 620,1130|880,990|170,34|0.42

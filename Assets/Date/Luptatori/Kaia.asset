@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Kaia
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: Kaia
+  numeInFraza: 
   descriere: "Kaia, din Str\u0103jerii S\u0103lb\u0103ticiei, pe jos, cu glaive-ul."
   fata: {fileID: 21300000, guid: ec6fa5db12c42a54588614cd98b20391, type: 3}
   portret: {fileID: 21300000, guid: a39f15d6b124a5c40b13e51e13124ad9, type: 3}

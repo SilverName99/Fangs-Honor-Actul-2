@@ -299,3 +299,9 @@ Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, pro
 - **Lupii de noapte**: lupta se dă la ora 23 (`UrmariLupta.OraLupilor`), iar zorii se socotesc din seara taberei, oricât ar ține lupta.
 - **Vestea „După luptă”** stă pe panoul mic și pe drumul văzut de aproape, nu doar pe hartă.
 - **Jurnalul**: la evenimente, câmpul al șaptelea din `optiune=` (`Surse/Drum/evenimente.txt`) e rândul din jurnal, la trecut; rândul unei lupte îl scrie sfârșitul ei.
+
+## Așezarea la începutul luptei (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- `Calatoria` cere locurile de la `ReguliLupta.LocuriDupaAbilitati`: împărțirea cu cele mai multe abilități la îndemână. Ține până la ecranul de așezare. Luptele de probă din F2 păstrează ordinea aleasă acolo.
+- Cine e prins dormind de lupi are starea „Prins în somn” (`Efect.PrinsInSomn`), pusă în `TreburiTabara`.
+- **Cine cade**: înaintează doar cei din spatele lui, de pe linia lui (`LuptaPeRunde.InainteazaCeiDinSpate`). Loviturile inamicilor se numără de la primul rând ocupat (`ReguliLupta.PrimaColoana`).

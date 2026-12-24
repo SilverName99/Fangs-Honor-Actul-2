@@ -36,6 +36,8 @@ namespace FangsHonor.Interfata
         // what the player picks (LuptaPeRunde listens)
         public Action<Abilitate> laAbilitate;
         public Action<InLupta> laTinta;
+        /// <summary>An empty place chosen for "Schimbă locul".</summary>
+        public Action<int> laLoc;
         public Action laAsteapta, laSchimba, laFugi, laGrup;
         public Action<int> laObiect;
 
@@ -94,7 +96,8 @@ namespace FangsHonor.Interfata
         class Bara
         {
             public RectTransform root;
-            public UnityEngine.UI.Image viata, armura, capat;
+            public UnityEngine.UI.Image viata, armura, capat, disc;
+            public TextMeshProUGUI numar;
             public UnityEngine.UI.Image[] stari, rame;
             public Stare[] ce;   // what each square shows, for its explanation under the mouse
             public Vector3 sus, jos;   // over the head and under the feet, from where he stands (taken once)
@@ -109,6 +112,16 @@ namespace FangsHonor.Interfata
         bool m_AlJucatorului, m_Intunecat, m_MouseDinUi;
         Abilitate m_Aleasa;
         readonly List<InLupta> m_Tinte = new List<InLupta>();
+        // the empty places one can step into (Schimbă locul), each with a ring on the ground, and the one under the mouse
+        readonly List<int> m_Goale = new List<int>();
+        readonly Dictionary<int, SpriteRenderer> m_IneleGoale = new Dictionary<int, SpriteRenderer>();
+        int m_LocSubMouse = -1;
+        bool m_Muta;   // the player is choosing where to move
+        string m_Face = "";   // what the one at turn does, when it is not the player's to say
+        RectTransform m_Indemn;   // the line between the abilities and the buttons
+        TextMeshProUGUI m_IndemnText;
+        UnityEngine.UI.Image m_GlowSchimba;
+        bool m_CereMutare;
         readonly List<InLupta> m_Loviti = new List<InLupta>();   // all the chosen ability would strike, aimed at the one under the mouse
         bool m_Clipire;   // the ones a foe aims at flicker (the outline is theirs meanwhile)
         readonly Dictionary<InLupta, SpriteRenderer> m_Inele = new Dictionary<InLupta, SpriteRenderer>();
@@ -356,9 +369,14 @@ namespace FangsHonor.Interfata
                 m.iese = AscundeExplicatia;
                 m.clic = () => ApasaAbilitatea(k);
             }
+            // behind the button, the glow that asks for a move when nothing can be used from his place
+            m_GlowSchimba = Ui.Imagine("Stralucire schimba", ab, m_Forme.halo, new Color(1f, 0.8f, 0.35f, 0f));
+            Ui.Pune(m_GlowSchimba.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(200f, 104f), new Vector2(229f, 55f));
+            m_GlowSchimba.raycastTarget = false;
             ButonActiune(ab, 0, "Așteaptă", tema.actiuneAsteapta, tema.butonAsteapta, () => laAsteapta?.Invoke());   // in place of Defend (decided by the author)
             ButonActiune(ab, 1, "Schimbă locul", tema.actiuneSchimba, tema.butonSchimba, () => laSchimba?.Invoke());
             ButonActiune(ab, 2, "Fugi", tema.actiuneFugi, tema.butonFugi, () => laFugi?.Invoke());
+            ConstruiesteIndemnul(ab);
             m_Info = Ui.Text("Info", m_Panou, "", 24f, Crem, TextAlignmentOptions.Center, tema.font);
             Ui.Pune(m_Info.rectTransform, Vector2.zero, Vector2.zero, new Vector2(440f, 220f), new Vector2(802f, 30f));
             m_Info.fontStyle = FontStyles.Italic;
@@ -416,6 +434,44 @@ namespace FangsHonor.Interfata
             m_PanouUmbra = Ui.Imagine("Umbra", jos, null, new Color(0f, 0f, 0f, 0.78f));   // linear blending: about half as bright
             Ui.Umple(m_PanouUmbra.rectTransform, 10f, 10f);
             m_PanouUmbra.enabled = false;
+        }
+
+        /// <summary>The line between the abilities and the buttons, on a strip of Act 1's parchment: what the one at turn has
+        /// to do when none of his abilities can be used, or how to choose the place to move to.</summary>
+        void ConstruiesteIndemnul(RectTransform parinte)
+        {
+            var margine = Ui.Imagine("Indemn", parinte, null, new Color(0.62f, 0.43f, 0.16f));
+            margine.raycastTarget = false;
+            m_Indemn = margine.rectTransform;
+            Ui.Pune(m_Indemn, Vector2.zero, new Vector2(0.5f, 0f), new Vector2(424f, 29f), new Vector2(229f, 81f));
+            var hartie = Ui.Nou("Hartie", m_Indemn).gameObject.AddComponent<UnityEngine.UI.RawImage>();
+            Ui.Umple(hartie.rectTransform, 1.5f, 1.5f);
+            hartie.raycastTarget = false;
+            if (tema.explicatie != null)   // only the parchment inside its frame
+            {
+                hartie.texture = tema.explicatie.texture;
+                hartie.uvRect = new Rect(0.12f, 0.45f, 0.76f, 0.07f);
+            }
+            else hartie.color = FonturiActul1.Crem;
+            m_IndemnText = Ui.Text("Text", m_Indemn, "", 16.5f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font));
+            Ui.Umple(m_IndemnText.rectTransform, 8f, 1f);
+            m_IndemnText.textWrappingMode = TextWrappingModes.NoWrap;
+            m_IndemnText.enableAutoSizing = true;
+            m_IndemnText.fontSizeMin = 12f;
+            m_IndemnText.fontSizeMax = 16.5f;
+            m_Indemn.gameObject.SetActive(false);
+        }
+
+        /// <summary>That line, and whether it asks for a move ("Schimbă locul" glows then).</summary>
+        (string text, bool muta) Indemnul(InLupta c)
+        {
+            if (m_Muta) return ("Alege un aliat de alături sau un loc gol. Îți ia tura.", false);
+            if (c.active.Exists(a => a != null && (poateFolosi == null || poateFolosi(c, a)))) return (null, false);
+            int col = ReguliLupta.ColoanaMaiBuna(c);
+            if (col < 0) return ("Nicio țintă la îndemână.", false);
+            string de = AsezareLupta.Loc(c.loc).coloana switch { 0 => "Din față", 1 => "De la mijloc", _ => "Din spate" };
+            string spre = col switch { 0 => "în față", 1 => "la mijloc", _ => "în spate" };
+            return ($"{de} nu merge niciuna: treci {spre}.", true);
         }
 
         /// <summary>
@@ -476,7 +532,7 @@ namespace FangsHonor.Interfata
         });
 
         /// <summary>The small round badge of an item's count: dark, with a thin gold rim.</summary>
-        static Sprite Bulina => s_Bulina != null ? s_Bulina : s_Bulina = Desen("Bulina", 64, (x, y) =>
+        internal static Sprite Bulina => s_Bulina != null ? s_Bulina : s_Bulina = Desen("Bulina", 64, (x, y) =>
         {
             float r = Mathf.Sqrt(x * x + y * y);
             float a = Mathf.Clamp01((1f - r) * 32f);
@@ -485,6 +541,15 @@ namespace FangsHonor.Interfata
             float rama = Mathf.Clamp01((r - 0.78f) * 30f);
             var c = Color.Lerp(fond, aur, rama);
             return new Color(c.r, c.g, c.b, a);
+        });
+
+        static Sprite s_Punct;
+
+        /// <summary>A white dot with a dark rim: where one stands, on the ability's small grid.</summary>
+        internal static Sprite Punct => s_Punct != null ? s_Punct : s_Punct = Desen("Punct", 32, (x, y) =>
+        {
+            float r = Mathf.Sqrt(x * x + y * y), alb = Mathf.Clamp01((0.68f - r) * 14f);
+            return new Color(alb, alb, alb, Mathf.Clamp01((1f - r) * 14f));
         });
 
         /// <summary>A small sprite drawn in code from a colour for each point (x and y from -1 to 1).</summary>
@@ -763,18 +828,34 @@ namespace FangsHonor.Interfata
             m_Selectat = null;   // the panel shows the one at turn again
             m_AlJucatorului = alJucatorului;
             m_Aleasa = null;
+            m_Face = "";
             m_Tinte.Clear();
+            m_Goale.Clear();
+            m_Muta = false;
             if (!m_Gata) return;
             AscundeExplicatia();
             Actualizeaza();
         }
 
-        /// <summary>The ability chosen and the fighters it can reach (null: none chosen).</summary>
-        public void Tinte(Abilitate a, IList<InLupta> tinte)
+        /// <summary>What the one at turn does, in a short sentence, when it is not the player's to choose ("Mistrețul
+        /// atacă", "Lupul cenușiu 2 e amețit: pierde tura").</summary>
+        public void CeFace(string text)
+        {
+            m_Face = text ?? "";
+            if (m_Gata) Actualizeaza();
+        }
+
+        /// <summary>The ability chosen and the fighters it can reach (null: none chosen); for "Schimbă locul", also the empty
+        /// places he can step into.</summary>
+        public void Tinte(Abilitate a, IList<InLupta> tinte, IList<int> goale = null)
         {
             m_Aleasa = a;
             m_Tinte.Clear();
             if (tinte != null) m_Tinte.AddRange(tinte);
+            m_Muta = goale != null;
+            m_Goale.Clear();
+            if (goale != null) m_Goale.AddRange(goale);
+            m_LocSubMouse = -1;
             PuneConturul();
             Actualizeaza();
         }
@@ -885,7 +966,11 @@ namespace FangsHonor.Interfata
             bool abil = areCr && m_AlJucatorului && !m_Intunecat;
             m_Abilitati.alpha = abil ? 1f : 0f;
             m_Abilitati.blocksRaycasts = abil;
-            m_Info.text = areCr && !m_AlJucatorului && !m_Intunecat ? $"{cr.Nume} se pregătește să atace..." : "";
+            m_Info.text = areCr && !m_AlJucatorului && !m_Intunecat ? m_Face : "";
+            var (indemn, muta) = abil ? Indemnul(cr) : (null, false);
+            m_Indemn.gameObject.SetActive(indemn != null);
+            if (indemn != null) m_IndemnText.text = indemn;
+            m_CereMutare = muta;
             for (int i = 0; i < 4; i++)
             {
                 var a = areCr && i < cr.active.Count ? cr.active[i] : null;
@@ -937,6 +1022,15 @@ namespace FangsHonor.Interfata
             var rama = Ui.Imagine("Rama", b.root, tema.barutaRama);
             Ui.Umple(rama.rectTransform);
             rama.raycastTarget = false;
+            if (l.numar > 0)   // which one of its kind, at the bar's end
+            {
+                b.disc = Ui.Imagine("Disc", b.root, Bulina);
+                b.disc.raycastTarget = false;
+                Ui.Pune(b.disc.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(26f, 26f), new Vector2(-1f, 0f));
+                b.numar = Ui.Text("Nr", b.disc.rectTransform, l.numar.ToString(), 15f, Crem, TextAlignmentOptions.Center, tema.font);
+                Ui.Umple(b.numar.rectTransform);
+                b.numar.fontStyle = FontStyles.Bold;
+            }
             b.stari = new UnityEngine.UI.Image[3];
             b.rame = new UnityEngine.UI.Image[3];
             b.ce = new Stare[3];
@@ -1045,6 +1139,7 @@ namespace FangsHonor.Interfata
             Efect.Otrava => tema.stareOtrava,
             Efect.Umbra => tema.stareUmbra,
             Efect.CriticSigur => tema.stareCriticSigur,
+            Efect.PrinsInSomn => tema.starePrinsInSomn != null ? tema.starePrinsInSomn : tema.stareAmetit,
             _ => null,
         };
 
@@ -1072,15 +1167,65 @@ namespace FangsHonor.Interfata
                 bool curent = l == m_Curent;
                 sr.enabled = (l.Viu || tinta && l.Cazut) && !m_Intunecat && !m_Ascuns && (curent || tinta);
                 if (!sr.enabled) continue;
-                sr.sprite = curent ? tema.inel : tema.inelTinta;
+                sr.sprite = curent || m_Muta ? tema.inel : tema.inelTinta;   // a swap is not a blow: gold
                 bool tare = curent || l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata || Strapuns(l) || m_Loviti.Contains(l);
-                sr.color = new Color(1f, 1f, 1f, tare ? 1f : 0.45f);
+                sr.color = new Color(1f, 1f, 1f, tare ? 1f : m_Muta ? 0.7f : 0.45f);
                 var b = l.Margini();
                 float w = Mathf.Min(b.size.x * 0.95f, 3.4f);
                 float k = w / sr.sprite.bounds.size.x;
                 sr.transform.position = new Vector3(b.center.x, b.min.y + 0.05f, l.transform.position.z);
                 sr.transform.localScale = new Vector3(k / l.transform.lossyScale.x, k / l.transform.lossyScale.y, 1f);
             }
+            ActualizeazaIneleGoale();
+        }
+
+        const float k_InelGol = 3.4f;   // how wide the ring of an empty place is, in units (as one of ours)
+
+        /// <summary>The rings of the empty places he can step into, on the ground, under all the fighters.</summary>
+        void ActualizeazaIneleGoale()
+        {
+            for (int loc = 0; loc < AsezareLupta.Locuri; loc++)
+            {
+                bool vede = m_Goale.Contains(loc) && !m_Intunecat && !m_Ascuns && m_Curent != null;
+                if (!m_IneleGoale.TryGetValue(loc, out var sr) || sr == null)
+                {
+                    if (!vede) continue;
+                    sr = new GameObject("Inel loc gol " + loc).AddComponent<SpriteRenderer>();
+                    m_IneleGoale[loc] = sr;
+                }
+                sr.enabled = vede;
+                if (!vede) continue;
+                var sg = m_Curent.GetComponent<UnityEngine.Rendering.SortingGroup>();
+                if (sg != null) sr.sortingLayerID = sg.sortingLayerID;
+                sr.sortingOrder = -1;
+                sr.sprite = tema.inel;
+                sr.color = new Color(1f, 1f, 1f, loc == m_LocSubMouse ? 1f : 0.7f);
+                sr.transform.localScale = Vector3.one * (k_InelGol / sr.sprite.bounds.size.x);
+                PuneInelulGol(loc, sr);
+            }
+        }
+
+        void PuneInelulGol(int loc, SpriteRenderer sr)
+        {
+            var p = asezare.Locul(true, loc);
+            sr.transform.position = Vazut(new Vector3(p.x, p.y + 0.05f, m_Curent != null ? m_Curent.transform.position.z : 0f));   // follows the camera's turn
+        }
+
+        /// <summary>The empty place under a point of the screen (-1: none): where one would stand there, from his ring up to
+        /// his head; the low line, in front, first.</summary>
+        int LocGolLa(Vector2 ecran)
+        {
+            var cam = Camera.main;
+            if (cam == null || m_Goale.Count == 0) return -1;
+            Vector2 p = FangsHonor.Camere.OrbitaCamerei.Inapoi(cam.ScreenToWorldPoint(ecran));
+            int best = -1;
+            foreach (int loc in m_Goale)
+            {
+                var c = asezare.Locul(true, loc);
+                if (Mathf.Abs(p.x - c.x) > k_InelGol * 0.5f || p.y < c.y - 0.35f || p.y > c.y + 7.2f) continue;
+                if (best < 0 || AsezareLupta.OrdineaLocului(loc) > AsezareLupta.OrdineaLocului(best)) best = loc;
+            }
+            return best;
         }
 
         /// <summary>
@@ -1194,6 +1339,8 @@ namespace FangsHonor.Interfata
             if (m_Ascuns) return;
             if (tast != null && tast.gKey.wasPressedThisFrame) DeschideGrupul(!GrupulDeschis);
             if (GrupulDeschis && tast != null && tast.escapeKey.wasPressedThisFrame) { DeschideGrupul(false); return; }
+            foreach (var kv in m_IneleGoale) if (kv.Value != null && kv.Value.enabled) PuneInelulGol(kv.Key, kv.Value);
+            m_GlowSchimba.color = new Color(1f, 0.8f, 0.35f, m_CereMutare ? 0.6f + 0.3f * Mathf.Sin(Time.unscaledTime * 4f) : 0f);
             for (int i = 0; i < 4; i++)   // the chosen ability's frame glows, breathing
                 m_GlowAbil[i].color = new Color(1f, 0.8f, 0.35f, m_Curent != null && i < m_Curent.active.Count && m_Curent.active[i] == m_Aleasa
                                                                    ? 0.55f + 0.35f * Mathf.Sin(Time.unscaledTime * 4f) : 0f);
@@ -1203,6 +1350,11 @@ namespace FangsHonor.Interfata
             if (!pesteUi)
             {
                 var l = LuptatorLa(mouse.position.ReadValue());
+                // an empty place to step into, when no one he could swap with is under the mouse
+                int loc = l != null && m_Tinte.Contains(l) ? -1 : LocGolLa(mouse.position.ReadValue());
+                if (loc >= 0) l = null;
+                if (loc != m_LocSubMouse) { m_LocSubMouse = loc; ActualizeazaIneleGoale(); }
+                if (loc >= 0 && mouse.leftButton.wasPressedThisFrame) { laLoc?.Invoke(loc); return; }
                 if (l != m_SubMouse && !m_Clipire) MouseLa(l);   // not while a foe's targets show
                 if (mouse.leftButton.wasPressedThisFrame && l != null) Clic(l);
             }
@@ -1308,6 +1460,7 @@ namespace FangsHonor.Interfata
                 Efect.Garda => (Titlu(k_Otel), $"+{s.tarie} armură {runde}"),
                 Efect.Aparat => (Titlu(k_Otel), s.dinPartea != null ? $"Loviturile le primește {s.dinPartea.Nume} <color={k_Gri}>· până la tura lui</color>" : "Loviturile le primește un aliat"),
                 Efect.Marcat => (Titlu(k_Rosu), $"+{s.tarie}% daune primite {runde}"),
+                Efect.PrinsInSomn => (Titlu(k_Rosu), $"+{s.tarie}% daune primite {runde}"),
                 Efect.Incurajare => (Titlu(k_Galben), $"+{s.tarie} precizie, +{s.tarie}% critic {runde}"),
                 Efect.Riposta => (Titlu(k_Galben), $"Răspunde loviturilor de aproape {runde}"),
                 Efect.Atac => (Titlu(k_Galben), $"+{s.tarie}% daune {runde}"),
@@ -1327,7 +1480,8 @@ namespace FangsHonor.Interfata
             Efect.Ametire => "Amețeală",
             Efect.Garda => "Gardă",
             Efect.Aparat => "Pavăză",
-            Efect.Marcat => "Surprindere",
+            Efect.Marcat => "Însemnare",   // no ability uses it now
+            Efect.PrinsInSomn => "Prins în somn",
             Efect.Incurajare => "Curaj",
             Efect.Riposta => "Ripostă",
             Efect.Atac => "Avânt",
@@ -1433,7 +1587,7 @@ namespace FangsHonor.Interfata
             if (c == null || i >= c.active.Count) return;
             var a = c.active[i];
             bool poate = poateFolosi == null || poateFolosi(c, a);
-            m_ExGrila.Arata(a);
+            m_ExGrila.Arata(a, c.loc);
             var gr = (RectTransform)m_ExGrila.transform;
             float y = -22f - gr.sizeDelta.y + 4f;
             m_ExTitlu.text = a.nume;
@@ -1491,8 +1645,26 @@ namespace FangsHonor.Interfata
             if (a.inainte > 0) r.Add($"<color={k_Gri}>Apoi face un pas în față</color>");
             if (a.laFata) r.Add($"<color={k_Gri}>Apoi sare pe primul loc</color>");
             if (a.inapoi > 0) r.Add($"<color={k_Gri}>Apoi se retrage o coloană</color>");
-            if (!poate) r.Add($"<color={k_Rosu}>Nu se poate folosi de aici</color>");
+            if (!poate) r.Add($"<color={k_Rosu}>{DeCeNu(a, c)}</color>");
             return string.Join("\n", r);
+        }
+
+        /// <summary>Why an ability can't be used now: he stands in the wrong place (and which are the right ones), or nobody
+        /// is within its reach.</summary>
+        static string DeCeNu(Abilitate a, InLupta c)
+        {
+            if (c != null && c.loc >= 0 && c.loc < a.dinLocuri.Length && a.dinLocuri[c.loc]) return "Nicio țintă la îndemână";
+            bool Col(int col) => a.dinLocuri[col * 2] || a.dinLocuri[col * 2 + 1];
+            return (Col(0), Col(1), Col(2)) switch
+            {
+                (true, false, false) => "Doar din față",
+                (true, true, false) => "Doar din față sau de la mijloc",
+                (false, true, true) => "Doar de la mijloc sau din spate",
+                (false, true, false) => "Doar de la mijloc",
+                (false, false, true) => "Doar din spate",
+                (true, false, true) => "Doar din față sau din spate",
+                _ => "Doar de pe cealaltă linie",
+            };
         }
 
         /// <summary>What an ability leaves, in one short coloured line (none: null).</summary>
@@ -1536,7 +1708,7 @@ namespace FangsHonor.Interfata
             if (a.ricoseuri > 0)
                 s += $"\nRicoșează în încă {a.ricoseuri} {(a.ricoseuri == 1 ? "inamic" : "inamici")}, cel mai apropiat de fiecare dată; daunele scad cu {Mathf.RoundToInt(a.scadeRicoseu * 100f)}% la fiecare ricoșeu.";
             if (a.contraMortiVii > 1f) s += $"\nDe {(a.contraMortiVii == 2f ? "două ori" : a.contraMortiVii.ToString("0.#") + " ori")} mai tare pe morții vii.";
-            if (!poate) s += "\n<color=#e07050><i>Nu se poate folosi de aici.</i></color>";
+            if (!poate) s += $"\n<color=#e07050><i>{DeCeNu(a, c)}.</i></color>";
             return s;
         }
 

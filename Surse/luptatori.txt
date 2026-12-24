@@ -190,6 +190,12 @@ armura=Assets/Date/Luptatori/Kaia.asset|haina de Străjer|2
 armura=Assets/Date/Luptatori/KaiaEmber.asset|haina de Străjer|2
 armura=Assets/Date/Luptatori/Finn.asset|hainele din piele de mistreț|1
 
+# Numele articulat, cum intră într-o frază a luptei: „Mistrețul atacă”, „Lupul cenușiu 2 e amețit: pierde tura”. Cine n-are
+# rândul lui (oamenii, Zdrobitorul, Aruncătorul, Toboșarul) intră cu numele din fișă.
+articulat=Assets/Date/Luptatori/Lup.asset|Lupul cenușiu
+articulat=Assets/Date/Luptatori/Mistret.asset|Mistrețul
+articulat=Assets/Date/Luptatori/Orc.asset|Orcul
+
 # Lista din care alege panoul de test (F2): cine poate intra în grup și felurile de inamici, în ordinea din panou (la
 # inamici, primele feluri stau în față). O fișă fără prefab încă nu e gata și nu apare în panou.
 lista=Assets/Resources/ListaLuptatori.asset

@@ -1,0 +1,11 @@
+# Noaptea hanului ca piesă de hartă, pasul 2 din 2 (Tools/img/noapte_culori.py --reteta): culorile nopții tavernei
+# peste noaptea din pasul 1 (piesa_han_noapte.txt); puncte în pixelii piesei (1681×1228).
+pereche=Surse/Baum/harta/piesa_taverna.png|Surse/Baum/harta/piesa_taverna_noapte.png
+cat=1
+verde=1.3
+rece=0.05
+# pământul din jurul hanului: brun-cenușiu, ca al tavernei (roșu/albastru 0,83)
+nuanta=0,890 130,900 160,940 260,950 380,985 500,1040 600,1005 700,1000 860,980 980,1020 1080,1030 1200,1030 1330,1010 1480,960 1600,870 1681,890 1681,1010 1400,1110 1000,1228 800,1228 500,1130 200,1040 0,960|0.15,0|12
+# smocurile de iarbă de la stâlpi și de lângă ziduri
+nuanta=632,1000 700,990 700,1050 632,1080 + 1085,1010 1230,1005 1230,1080 1085,1085 + 900,1105 1010,1105 1010,1170 900,1170 + 1320,960 1420,960 1420,1040 1320,1040 + 1500,870 1620,860 1620,980 1500,980 + 20,830 100,820 110,900 20,900|0.10,0.10|10
+sclipiri=140

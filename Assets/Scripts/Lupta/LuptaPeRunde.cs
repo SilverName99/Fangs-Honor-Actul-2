@@ -15,8 +15,8 @@ namespace FangsHonor.Lupta
     /// decided by the author: armour instead); the enemies attack by themselves. What an
     /// ability left on someone counts down at the start of each of his turns (bleeding strikes then; a stunned one loses
     /// the turn). Fallen enemies fade away; the group's fallen stay on the field, lying, till the fight ends (decided by
-    /// the author), so Vindecarea can raise them; on each line those standing step forward past the fallen and the dead,
-    /// whose bodies go to the back of the line. Each round moves the day's
+    /// the author), so Vindecarea can raise them; when one falls, only those behind him on his line step forward, one
+    /// place each, and his body goes behind them. Each round moves the day's
     /// hour on by 10 minutes, so the light changes slowly. The fight ends when one side has no one left.
     /// </summary>
     public class LuptaPeRunde : MonoBehaviour
@@ -46,6 +46,11 @@ namespace FangsHonor.Lupta
         bool m_Gata;
         readonly List<InLupta> m_Ordine = new List<InLupta>();
 
+        // what is on the one at turn that changes his own blows: it counts down after his turn, not before it, so "2 rounds"
+        // are two of his blows (what is put on him during the turn is not here, so it does not count this one)
+        readonly List<Stare> m_DupaTura = new List<Stare>();
+        static bool SchimbaLovitura(Efect e) => e == Efect.Atac || e == Efect.Incurajare || e == Efect.Ingrozit;
+
         // for the page at the end: how each of ours came into the fight, and the items used
         readonly Dictionary<InLupta, (int viata, int armura)> m_Inainte = new Dictionary<InLupta, (int, int)>();
         readonly Dictionary<int, int> m_Folosite = new Dictionary<int, int>();
@@ -57,6 +62,7 @@ namespace FangsHonor.Lupta
             if (lovitura == null) lovitura = GetComponent<Lovitura>();
             ui.laAbilitate = AlegeAbilitatea;
             ui.laTinta = AlegeTinta;
+            ui.laLoc = AlegeLocul;
             ui.laAsteapta = Asteapta;
             ui.laSchimba = Schimba;
             ui.laFugi = Fuge;
@@ -90,6 +96,9 @@ namespace FangsHonor.Lupta
                     m_Curent = l;
                     ArataRandul();
                     yield return Tura(l);
+                    foreach (var s in m_DupaTura) s.runde--;
+                    m_DupaTura.Clear();
+                    l.stari.RemoveAll(s => s.runde <= 0);
                     l.aJucat = true;
                     VerificaSfarsitul();
                 }
@@ -135,8 +144,10 @@ namespace FangsHonor.Lupta
             foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
             // what is on him counts down; bleeding strikes, stun takes the turn
             bool ametit = false, orbit = false;
+            m_DupaTura.Clear();
             foreach (var s in new List<Stare>(l.stari))
             {
+                if (SchimbaLovitura(s.efect)) { m_DupaTura.Add(s); continue; }
                 // the guard ends with his guard's turn; the shield when it stops a blow; the sure critical with his next knife
                 if (s.efect == Efect.Aparat || s.efect == Efect.ScutLumina || s.efect == Efect.CriticSigur) continue;
                 if (s.efect == Efect.Sangerare)
@@ -165,7 +176,8 @@ namespace FangsHonor.Lupta
             if (ametit)
             {
                 ui.Numar(l, orbit ? "Orbire" : "Amețeală", new Color(1f, 0.85f, 0.4f), 30f);
-                yield return new WaitForSeconds(1f);
+                ui.CeFace($"{l.NumeInFraza} e {(orbit ? "orbit" : "amețit")}: pierde tura");
+                yield return new WaitForSeconds(1.4f);
                 yield break;
             }
             if (l.aliat) yield return TuraJucatorului(l);
@@ -188,9 +200,10 @@ namespace FangsHonor.Lupta
 
         IEnumerator TuraInamicului(InLupta l)
         {
+            var bune = l.active.FindAll(a => ReguliLupta.PoateFolosi(l, a, asezare));
+            ui.CeFace($"{l.NumeInFraza} {(bune.Count > 0 ? "atacă" : "așteaptă")}");
             yield return new WaitForSeconds(pauzaInamic);
             while (ui.GrupulDeschis) yield return null;   // nobody attacks while the group's book is open
-            var bune = l.active.FindAll(a => ReguliLupta.PoateFolosi(l, a, asezare));
             if (bune.Count == 0)
             {
                 ui.Numar(l, "Așteaptă", new Color(0.9f, 0.85f, 0.75f), 28f);
@@ -248,17 +261,22 @@ namespace FangsHonor.Lupta
         {
             var c = m_Curent;
             if (c == null || m_DeFacut != null) return;
-            var vecini = new List<InLupta>();
-            var (linie, col) = AsezareLupta.Loc(c.loc);
-            foreach (var l in asezare.aliatiPusi)
-            {
-                if (l == c || !l.Viu) continue;
-                var (li, co) = AsezareLupta.Loc(l.loc);
-                if ((li == linie && Mathf.Abs(co - col) == 1) || (co == col && li != linie)) vecini.Add(l);
-            }
-            m_Aleasa = vecini.Count > 0 ? m_Schimb : null;
-            ui.Tinte(m_Aleasa, m_Aleasa != null ? vecini : null);
-            if (vecini.Count == 0) ui.Numar(c, "N-are cu cine", new Color(0.9f, 0.85f, 0.75f), 26f);
+            // the places next to his, on the diagonal too, as Vale's Garda; one with a comrade in it (standing or fallen) is
+            // swapped, an empty one is stepped into. There is always one.
+            var vecini = asezare.aliatiPusi.FindAll(l => l != c && (l.Viu || l.Cazut) && ReguliLupta.Langa(c.loc, l.loc));
+            var goale = new List<int>();
+            for (int loc = 0; loc < AsezareLupta.Locuri; loc++)
+                if (ReguliLupta.Langa(c.loc, loc) && !asezare.aliatiPusi.Exists(l => l.loc == loc)) goale.Add(loc);
+            m_Aleasa = m_Schimb;
+            ui.Tinte(m_Schimb, vecini, goale);
+        }
+
+        /// <summary>A step into an empty place next to him; it takes his turn, as a swap does.</summary>
+        void AlegeLocul(int loc)
+        {
+            var c = m_Curent;
+            if (c == null || !c.aliat || m_Aleasa != m_Schimb || m_DeFacut != null) return;
+            m_DeFacut = () => Muta(new[] { (c, loc) });
         }
 
         IEnumerator SchimbaLocul(InLupta a, InLupta b)
@@ -329,6 +347,7 @@ namespace FangsHonor.Lupta
                     break;
                 case EfectObiect.Vigoare:
                     c.PuneStare(Efect.Incurajare, k_RundeVigoare, o.tarie);
+                    if (c == m_Curent) m_DupaTura.Add(c.stari[c.stari.Count - 1]);   // drunk before his blow: this turn counts
                     ui.Numar(c, "Curaj", new Color(1f, 0.85f, 0.4f), 30f);
                     break;
             }
@@ -577,7 +596,7 @@ namespace FangsHonor.Lupta
                 // the group's fallen stay on the field, lying, till the fight ends (decided by the author)
                 yield return l.Semne.Cade();
                 ui.Actualizeaza();
-                yield return InainteazaLocurile(true);
+                yield return InainteazaCeiDinSpate(l);
                 ui.Actualizeaza();
                 yield break;
             }
@@ -591,15 +610,44 @@ namespace FangsHonor.Lupta
             }
             l.gameObject.SetActive(false);
             ui.Actualizeaza();
-            yield return InainteazaLocurile(l.aliat);
+            yield return StrangeInamicii();
             ui.Actualizeaza();
         }
 
-        /// <summary>On each line of a side, those standing step forward into the empty places and past the fallen, whose
-        /// bodies go to the back of the line (proposed by Claude: so the fallen stay on the field without blocking it).</summary>
-        IEnumerator InainteazaLocurile(bool aliati)
+        /// <summary>
+        /// One of the group fell: only those standing behind him on his line step forward, one place each, and the bodies
+        /// they step over go behind them (proposed by Claude: the others keep their places, so Elian is not pushed to the
+        /// front, where he can use nothing, when someone else falls).
+        /// </summary>
+        IEnumerator InainteazaCeiDinSpate(InLupta cazut)
         {
-            var tabara = aliati ? asezare.aliatiPusi : asezare.inamiciPusi;
+            var (linie, col0) = AsezareLupta.Loc(cazut.loc);
+            var mutari = new List<(InLupta, int)>();
+            var luate = new HashSet<int>();
+            var trupuri = new List<InLupta>();
+            foreach (var l in asezare.aliatiPusi)
+            {
+                var (li, co) = AsezareLupta.Loc(l.loc);
+                if (li != linie || co < col0) continue;
+                if (!l.Viu) { trupuri.Add(l); continue; }
+                luate.Add(l.loc - 2);
+                mutari.Add((l, l.loc - 2));
+            }
+            trupuri.Sort((a, b) => a.loc.CompareTo(b.loc));
+            foreach (var t in trupuri) if (!luate.Contains(t.loc)) luate.Add(t.loc);
+            foreach (var t in trupuri)
+            {
+                if (!mutari.Exists(m => m.Item2 == t.loc)) continue;
+                for (int loc = col0 * 2 + linie; loc < AsezareLupta.Locuri; loc += 2)
+                    if (luate.Add(loc)) { mutari.Add((t, loc)); break; }
+            }
+            if (mutari.Count > 0) yield return Muta(mutari);
+        }
+
+        /// <summary>On each line of the foes, those standing step forward into the places of the dead.</summary>
+        IEnumerator StrangeInamicii()
+        {
+            var tabara = asezare.inamiciPusi;
             var mutari = new List<(InLupta, int)>();
             for (int linie = 0; linie < 2; linie++)
             {
@@ -727,6 +775,7 @@ namespace FangsHonor.Lupta
             LaSfarsit = null;
             PretulFugii = FaraFuga = null;
             AsezareLupta.Cerut = null;
+            AsezareLupta.CerutLocuri = null;   // a try-out (F2) keeps the order chosen there
             AsezareLupta.Stare = null;
             AsezareLupta.Pregatit = null;
         }

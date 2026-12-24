@@ -13,6 +13,9 @@ namespace FangsHonor.Lupta
     {
         public string nume;
 
+        [Tooltip("Numele articulat, cum intră într-o frază („Mistrețul atacă”). Gol = numele.")]
+        public string numeInFraza;
+
         [Tooltip("Ce face (se vede la mouse peste un inamic).")]
         [TextArea] public string descriere;
 
@@ -64,6 +67,16 @@ namespace FangsHonor.Lupta
 
         /// <summary>Whether he knows it (or it is unlocked for a try).</summary>
         public bool Stie(Abilitate a) => a != null && (stiute.Contains(a) || Deblocate.Contains(a));
+
+        /// <summary>His active abilities as he enters a fight: the sheet's, and those unlocked for a try (F2) in the free
+        /// slots.</summary>
+        public List<Abilitate> ActiveLaInceput()
+        {
+            var r = new List<Abilitate>(active);
+            foreach (var a in abilitati)
+                if (Deblocate.Contains(a) && !r.Contains(a) && r.Count < 4) r.Add(a);
+            return r;
+        }
 
         /// <summary>The highest level of one's armour (decided by the author: improved up to level 3).</summary>
         public const int NivelMaxim = 3;

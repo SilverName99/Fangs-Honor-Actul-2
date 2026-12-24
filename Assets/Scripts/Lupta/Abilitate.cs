@@ -65,6 +65,11 @@ namespace FangsHonor.Lupta
         /// his that strikes, hit or miss.
         /// </summary>
         CriticSigur,
+        /// <summary>
+        /// Caught asleep by the wolves (a night's camp with nobody on watch, Sat.TreburiTabara): takes
+        /// <see cref="Abilitate.efectTarie"/>% more damage while it lasts.
+        /// </summary>
+        PrinsInSomn,
     }
 
     /// <summary>The moving light an ability shows, in the strike and on the field (Elian's powers, Roderick's cry).</summary>

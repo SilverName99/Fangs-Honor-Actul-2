@@ -166,7 +166,7 @@ namespace FangsHonor.Sat
         /// caught asleep when nobody did; his wounds carried.</summary>
         public static void LaLuptaDeNoapte(Grupul.Membru m, InLupta l, bool surprinsi)
         {
-            if (surprinsi) l.PuneStare(Efect.Marcat, SurprinsiRunde, SurprinsiDauna);
+            if (surprinsi) l.PuneStare(Efect.PrinsInSomn, SurprinsiRunde, SurprinsiDauna);
             else l.PuneStare(Efect.Incurajare, PregatitiRunde, PregatitiPrecizie);
             if (m.noptiSangerare > 0) l.PuneStare(Efect.Sangerare, 3, RanaUrataPeNoapte);
             if (m.noptiOtrava > 0) l.PuneStare(Efect.Otrava, 3, RanaUrataPeNoapte);

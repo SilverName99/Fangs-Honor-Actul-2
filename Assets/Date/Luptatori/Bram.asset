@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Bram
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: Bram
+  numeInFraza: 
   descriere: Bram Emberforge, fierarul, cu toporul.
   fata: {fileID: 21300000, guid: 39edc179b091c3441b9a8976d24e8afe, type: 3}
   portret: {fileID: 21300000, guid: 118bce3030d9e404daea7f16b8d522d1, type: 3}

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Vale
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: Vale
+  numeInFraza: 
   descriere: "Vale Lightfinder, cu sabia \u0219i scutul de lemn."
   fata: {fileID: 21300000, guid: 491dd55f47ddfb648b47d75e603d0376, type: 3}
   portret: {fileID: 21300000, guid: fc8ecfa5281a75344a02008d003bee18, type: 3}

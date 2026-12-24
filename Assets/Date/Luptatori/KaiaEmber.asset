@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: KaiaEmber
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: "Kaia \u0219i Ember"
+  numeInFraza: 
   descriere: "Kaia c\u0103lare pe Ember."
   fata: {fileID: 21300000, guid: ec6fa5db12c42a54588614cd98b20391, type: 3}
   portret: {fileID: 21300000, guid: a39f15d6b124a5c40b13e51e13124ad9, type: 3}

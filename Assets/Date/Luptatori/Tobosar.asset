@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Tobosar
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: "Tobo\u0219arul"
+  numeInFraza: 
   descriere: "Un orc gras, cu toba de r\u0103zboi."
   fata: {fileID: 21300000, guid: 316b41b228cd18a45bcd32b432a3277b, type: 3}
   portret: {fileID: 21300000, guid: 316b41b228cd18a45bcd32b432a3277b, type: 3}

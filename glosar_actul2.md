@@ -147,7 +147,7 @@ Vale (autorul, 24 decembrie). Nimeni nu vorbește despre naștere și nu se mir�
 | Curaj | precizie și critic în plus | Îmbărbătat |
 | Umbră | eschivă în plus | În umbră |
 | Pândă | următorul cuțit e critic sigur | - |
-| Surprindere | prins în somn, fără strajă: daune primite în plus | Însemnat de dragon |
+| Prins în somn | prins în somn, fără strajă: daune primite în plus | Însemnat de dragon |
 
 ## Scrierea
 

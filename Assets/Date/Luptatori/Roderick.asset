@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Roderick
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: Roderick
+  numeInFraza: 
   descriere: Roderick Lightfinder, cu sabia, fost soldat.
   fata: {fileID: 21300000, guid: 491c34784eda3bc44b4448d7b8dd24a4, type: 3}
   portret: {fileID: 21300000, guid: 642e840650f43d1488e2447bb7e896c4, type: 3}

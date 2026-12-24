@@ -1,0 +1,9 @@
+# Noaptea fântânii de la răscruce, pentru Tools/img/noapte_din_model.py --reteta; puncte în pixelii piesei (533×335).
+foaie=1990,960
+pereche=Surse/Baum/harta/piesa_piata.png|Surse/Baum/harta/piesa_piata_noapte.png
+# umbra lungă a stâlpului, acoperită cu pământul luminat de deasupra ei; apoi pământul, la fel de luminat peste tot
+clona=240,198 330,197 396,199 400,214 330,217 250,217|0,-18|2.5
+neteda=236,182 330,176 396,182 408,192 402,200 402,212 412,218 404,234 330,240 262,232 250,212 236,202 @5,0.3
+neteda=16,200 78,196 84,224 140,252 200,270 200,286 140,296 90,284 44,258 @6,0.35
+apa=100,176 240,236 210,240 104,184|28,38,58
+sclipiri=140

@@ -1,0 +1,17 @@
+# Noaptea țarcului, pentru Tools/img/noapte_din_model.py --reteta; puncte în pixelii piesei (1336×540).
+foaie=60,90
+pereche=Surse/Baum/harta/piesa_ferma.png|Surse/Baum/harta/piesa_ferma_noapte.png
+rb=0.60
+lumina=0.14
+culoare=0.8
+# modelul pusese o vacă bălțată în locul unui zimbru: întâi iarbă de alături, apoi zimbrul din dreapta, întors și mai mare
+clona=312,336 320,300 345,280 400,278 445,294 474,310 490,335 484,360 440,362 330,350|168,6|5
+muta=962,212 972,184 998,162 1030,160 1062,170 1090,188 1096,212 1072,221 1040,221 1008,219 980,218|400,356|-1.2|2
+# iarba: puțin mai rece, ca să nu iasă mai verde decât pajiștea Baumului
+nuanta=0,0 1336,0 1336,540 0,540|0.0,-0.06|2
+apa=560,100 790,100 790,182 560,182|26,40,64
+# tufele de pe margine, care luceau: mai stinse
+ridica=900,0 968,0 968,68 900,68 + 98,164 164,164 164,212 98,212 + 180,378 254,378 254,452 180,452 + 496,470 560,470 560,524 496,524 + 1006,410 1092,410 1092,474 1006,474 + 1232,210 1284,210 1284,258 1232,258|0.68|5
+# marginea din afara gardului se stinge spre pământul hărții
+ridica=0,250 46,250 60,330 130,390 260,440 400,478 520,496 650,500 780,500 920,486 1040,452 1140,420 1230,370 1290,290 1336,250 1336,540 0,540|0.80|6
+sclipiri=140

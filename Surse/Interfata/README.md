@@ -437,3 +437,11 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **„Fugi”** deschide `PanouMic` (`InterfataLupta.Intreaba`); Esc sau un clic alături înseamnă „Rămâi”. Cât e deschis, tastele luptei tac.
 - **Raftul de obiecte** arată ce are grupul (`Grupul.CateObiecte`). `ObiecteGrup.asset` spune doar ce e fiecare obiect și câte sunt la început; nu se mai scrie în el în joc. La o luptă de probă din F2, raftul e plin și nu ia din rucsac.
 - **Numerele de deasupra oamenilor** sunt cele adevărate: câtă viață s-a dat de fapt, iar o sângerare oprită de armură scrie „−2 armură”.
+
+## Locurile din luptă (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **Rândul de pergament** dintre abilități și plăcuțe (`InterfataLupta.Indemnul`): „Din față nu merge niciuna: treci la mijloc.”, „Nicio țintă la îndemână.” sau, la mutare, „Alege un aliat de alături sau un loc gol. Îți ia tura.” Când cere o mutare, „Schimbă locul” strălucește.
+- **Inelele**: la mutare sunt aurii, și sub vecini, și pe locurile goale; la o lovitură rămân roșii.
+- **Fișa unei abilități** are un punct alb pe pătratul în care stă omul, iar dacă nu merge, spune de unde merge („Doar de la mijloc sau din spate”).
+- **Numerele inamicilor** stau pe un disc la capătul barei și pe fața din rândul turelor. Numele articulat, pentru fraze, e la `articulat=` în `Surse/luptatori.txt`.
+- **Iconița „Prins în somn”**: `Assets/Art/Interfata/Stari/PrinsInSomn.png`, din `Surse/Revizie25dec/iconite/PrinsInSomn_bronz.png` (cea de bronz: pe pergament nu se deslușea la mărimea din luptă).

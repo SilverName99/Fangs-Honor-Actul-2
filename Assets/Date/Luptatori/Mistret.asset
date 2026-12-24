@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Mistret
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: "Mistre\u021B"
+  numeInFraza: "Mistre\u021Bul"
   descriere: "Un mistre\u021B s\u0103lbatic: se n\u0103puste\u0219te cu col\u021Bii asupra celor din fa\u021B\u0103."
   fata: {fileID: 21300000, guid: 6e7c2da4ebd7c1448b18fd3b6aabeeb0, type: 3}
   portret: {fileID: 21300000, guid: 6e7c2da4ebd7c1448b18fd3b6aabeeb0, type: 3}
