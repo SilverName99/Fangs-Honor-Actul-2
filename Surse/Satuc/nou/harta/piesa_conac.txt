@@ -1,0 +1,9 @@
+# Curtea boierului: curățarea piesei venite de la model (Tools/img/curata_piesa.py --reteta). Puncte în pixelii imaginii
+# din generate/piesa_conac_seedream55_gen1.png (1872×1248).
+# firul de fum și hornul mic de la zid (rămase din harta veche): zidul și iarba de alături
+clona=1508,1000 1512,960 1540,908 1562,886 1600,868 1652,848 1664,872 1640,950 1606,1000 1560,1022 | 100,-39 | 3
+clona=1538,884 1546,806 1586,776 1634,772 1668,790 1668,836 1640,848 1590,866 | -110,-32 | 4
+scara=0.255
+saturatie=1.04
+contrast=0.14
+claritate=430

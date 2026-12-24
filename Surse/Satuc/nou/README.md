@@ -21,7 +21,7 @@ Tot ce e mai jos e „propus de Claude”. Numele oamenilor și ale sătucului r
 - **Nopțile și hanul deschis se fac din unealtă**, fără credite. În runda 1 aveau greșeli pe care cifrele nu le prindeau; unealta a fost reparată și nopțile refăcute.
 - Cheltuit: **10 credite din 10**, toate în runda 1. Runda 2 a costat 0.
 
-> **Hangița se schimbă.** Pe 24 decembrie, pe la 14, autorul a cerut o hangiță nouă (după registrul atelierului care o face: `_teste/revizie/implementare/credite_elian_hangita.md`). E alt om: înaltă, osoasă, cu cozi, cu rochie galben-muștar și un inel de chei. `oameni/hangita_matura.png` și `portrete/hangita_normal.png` de mai jos o arată pe **cea veche**: rămân doar ca probă a rețetei și nu intră în joc dacă hangița nouă e gata.
+> **Hangița e alta.** Pe 24 decembrie autorul a respins-o pe cea veche (semăna cu Agnes). Cea nouă e gata: înaltă, osoasă, cu două cozi blonde, rochie ocru, vestă îmblănită și un inel de chei. Modelul e `oameni/hangita_model.png`, iar rețeta și cuvintele pentru imagini noi sunt în `oameni/HANGITA.md`. `oameni/hangita_matura.png` și `portrete/hangita_normal.png` sunt deja ale ei; cele vechi au rămas doar în `proba/`.
 
 ### Runda 2: ce a cerut judecata și ce s-a făcut
 
@@ -136,8 +136,8 @@ Cifrele de mai sus erau la fel și în runda 1, cu toate greșelile ei. Ce nu pr
 | `zone/han.png` | zona de zi (1920×1080) | generarea 3, cadrată și ascuțită din unealtă | arată ca zonele Baumului; clădirea pe 84% din înălțime |
 | `zone/han_noapte.png` | noaptea, exact peste zi | din unealtă, cu `zone/han_noapte.txt` | cifrele și felul nopții tavernei; fără umbre de soare |
 | `zone/han_noapte_luminat.png` | hanul deschis (18–23) | din unealtă, cu `zone/han_lumini.txt` | lumina cade ca la taverna deschisă; în afara ei, pixel cu pixel noaptea |
-| `oameni/hangita_matura.png` | hangița **veche** mătură pragul (866×1132) | generarea 5, curățată | poză de lucru, din trei sferturi, cu ochii la mătură; aceeași femeie |
-| `portrete/hangita_normal.png` | portretul „normal” al hangiței **vechi** (868×1161) | generarea 8, curățată | fața hangiței; cadrul și lumina portretelor Actului 1 |
+| `oameni/hangita_matura.png` | hangița **nouă** mătură pragul (763×1201) | `oameni/HANGITA.md` | cea veche, de la proba pe han, e în `proba/hangita_matura_c1.png` |
+| `portrete/hangita_normal.png` | portretul „normal” al hangiței **noi** (1293×1745) | `oameni/HANGITA.md` | cel vechi e în `proba/hangita_normal_c2.png` |
 
 În `proba/`: `piesa_han_c0*`, `han_c0_strans*` (calea 0), `piesa_han_c2*`, `han_c2*`, `hangita_matura_c2` (calea 2) și `hangita_normal_c1` (portretul respins).
 
@@ -224,11 +224,11 @@ python Tools/img/potoleste_zona.py G/c1_zona_han_seedream55_gen1.png N/zone/han.
 python Tools/img/noapte_ca_baum.py N/zone/han.png N/zone/han_noapte.png --reteta N/zone/han_noapte.txt --textura textura.png --verifica v.jpg
 python Tools/img/noapte_luminata.py N/zone/han_noapte.png N/zone/han_noapte_luminat.png --zi N/zone/han.png --textura textura.png --lumini N/zone/han_lumini.txt
 
-# hangița și portretul
+# hangița VECHE și portretul ei: doar în proba/ (cea nouă se face după oameni/HANGITA.md)
 python Tools/img/margine_curata.py G/c1_hangita_matura_seedream55_gen1.png t.png
-python Tools/img/curata_desen.py t.png N/oameni/hangita_matura.png --margin 6
+python Tools/img/curata_desen.py t.png N/proba/hangita_matura_c1.png --margin 6
 python Tools/img/margine_curata.py G/c2_portret_hangita_gptimage26_gen1.png t.png
-python Tools/img/curata_desen.py t.png N/portrete/hangita_normal.png --margin 0
+python Tools/img/curata_desen.py t.png N/proba/hangita_normal_c2.png --margin 0
 
 # căile neluate (în proba/)
 python Tools/img/potoleste_zona.py G/c2_zona_han_gptimage26_gen1.png N/proba/han_c2.png --auto --jos -

@@ -1,0 +1,11 @@
+# Casa mesagerilor: curățarea piesei venite de la model (Tools/img/curata_piesa.py --reteta). Puncte în pixelii imaginii
+# din generate/piesa_posta_seedream55_gen1.png (1760×1328).
+# o fantă prin care se vedea fundalul, lângă cureaua de pe bara de legat caii
+clona-tot=1564,1074 1584,1074 1583,1136 1562,1136 | 30,4 | 2
+# un fir strâmb, rămas în curte
+clona=1200,914 1236,914 1220,1032 1200,1032 | 40,-6 | 3
+scara=0.22
+lumina=1.0
+saturatie=1.04
+contrast=0.12
+claritate=430

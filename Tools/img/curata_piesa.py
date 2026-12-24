@@ -1,19 +1,30 @@
-"""Curăță din unealtă o piesă de hartă (sau altă imagine cu fundal străveziu) venită de la un model: acoperă ce a pictat
-modelul în plus (un fir de fum, un corn, un cap de cal), șterge firimituri, umple un gol din peticul de pământ, apoi
-aduce contrastul mărunt la cel al pieselor Baumului din Actul 1. Fără nicio generare.
+"""Curăță din unealtă o piesă de hartă (sau o hartă goală) venită de la un model: acoperă ce a pictat modelul în plus
+(un fir de fum, un corn, un cap de cal), șterge firimituri, umple un gol din peticul de pământ, apoi aduce contrastul
+mărunt la cel al pieselor Baumului din Actul 1. Fără nicio generare.
 
     python Tools/img/curata_piesa.py intrare.png iesire.png --reteta piesa_conac.txt [--verifica v.jpg]
 
 Rețeta e un fișier text de lângă imagine, cu câte o faptă pe rând, făcute în ordinea din fișier (# = notă). Punctele
 sunt în pixelii imaginii de intrare; un poligon e „x,y x,y x,y”, iar „x0,y0,x1,y1” e o cutie:
+- puncte=W,H                           punctele sunt date pe imaginea micșorată la W×H (de ex. 1920,1080, la o hartă);
 - taie=x0,y0,x1,y1                     păstrează doar fereastra asta (punctele de după sunt tot în pixelii de intrare);
-- clona=<poligon>|dx,dy[|pană]         acoperă locul cu ce se află la depărtarea dx,dy (aceeași iarbă, același zid);
-                                       lumina e potrivită cu ce e în jur; forma piesei nu se schimbă;
+- clona=<poligon>|dx,dy[|pană[|brut]]  acoperă locul cu ce se află la depărtarea dx,dy (aceeași iarbă, același zid);
+                                       lumina e potrivită cu ce e în jur („brut” = fără, la un petic mic lângă altă
+                                       materie); forma piesei nu se schimbă;
 - clona-tot=<poligon>|dx,dy[|pană]     la fel, dar aduce și forma (umple un gol din pământ);
+- petic=<imagine>|<poligon>[|pană]     acoperă locul cu același loc din altă imagine (o variantă a aceleiași hărți);
+                                       lumina largă rămâne a imaginii curățate;
+- planteaza=<imagine>|<poligon>|x,y|scară   pune aici ceva mărunt din altă imagine (o tufă, un pietroi, un smoc), în lumina
+                                       pământului de aici; poligonul e în pixelii acelei imagini; x,y = unde vine
+                                       mijlocul marginii lui de jos; scară = K sau K pe lat,K pe înalt
+                                       (pe lat cu minus = întors în oglindă);
+- roteste=<poligon>|grade[|pană]       întoarce nuanța frunzelor calde (portocaliu) cu atâtea grade spre galben;
+- potoleste=<poligon>|cât[|pană]       stinge așchiile și frunzele prea deschise față de ce e în jurul lor (0–1);
 - sterge=<poligon>[|pană]              devine străveziu;
 - umple=<poligon>|r,g,b[|pană]         o culoare (interiorul întunecat al unei boxe), cu un grăunte slab;
 - nuanta=<poligon>|r,g,b|cât[|pană]    trage culoarea locului spre r,g,b (0–255), păstrând lumina;
 - saturatie=K, lumina=K                pentru toată piesa (1 = neschimbat);
+- tip=harta                            imaginea e o hartă goală (implicit: o piesă); se măsoară ca hartă;
 - scara=S                              înălțimea piesei din ecran, ca în „piesa=” (după ea se măsoară claritatea);
 - inaltime=N                           înălțimea păstrată, în pixeli (implicit: dublul celei de pe ecran, cât ține jocul);
 - claritate=C                          contrastul mărunt e ridicat până când claritatea măsurată la mărimea de pe ecran
@@ -38,14 +49,14 @@ Image.MAX_IMAGE_PIXELS = None
 GRI = np.float32([0.299, 0.587, 0.114])
 
 
-def masca(text, w, h, pana, ox=0, oy=0):
+def masca(text, w, h, pana, ox=0, oy=0, kp=(1.0, 1.0)):
     """A polygon (or a box) as a soft mask."""
     pts = [[float(v) for v in p.split(',')] for p in text.split()]
     if len(pts) == 1 and len(pts[0]) == 4:
         x0, y0, x1, y1 = pts[0]
         pts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
     m = np.zeros((h, w), np.uint8)
-    cv2.fillPoly(m, [np.array([[x - ox, y - oy] for x, y in pts]).round().astype(np.int32)], 255)
+    cv2.fillPoly(m, [np.array([[x * kp[0] - ox, y * kp[1] - oy] for x, y in pts]).round().astype(np.int32)], 255)
     m = m.astype(np.float32) / 255
     return cv2.GaussianBlur(m, (0, 0), pana) if pana > 0 else m
 
@@ -57,13 +68,13 @@ def mutat(a, dx, dy):
     return cv2.warpAffine(a, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
-def clona(rgb, alfa, m, dx, dy, tot, pana):
+def clona(rgb, alfa, m, dx, dy, tot, pana, brut=False):
     s, sa = mutat(rgb, dx, dy), mutat(alfa, dx, dy)
     if not tot:
         # the light of the place, read in a ring round it, not on it; and the same ring round the source
         inel = np.clip(cv2.GaussianBlur((m > 0.02).astype(np.float32), (0, 0), 3 * pana + 4) * 2, 0, 1) * (m < 0.02)
         p, ps = inel * (alfa > 0.9), inel * (sa > 0.9)
-        if p.sum() > 40 and ps.sum() > 40:
+        if not brut and p.sum() > 40 and ps.sum() > 40:
             ton = np.array([np.average(np.log(np.maximum(rgb[..., c], 0.01)), weights=p) -
                             np.average(np.log(np.maximum(s[..., c], 0.01)), weights=ps) for c in range(3)])
             s = np.clip(s * np.exp(np.clip(ton, -0.35, 0.35))[None, None].astype(np.float32), 0, 1)
@@ -75,6 +86,64 @@ def clona(rgb, alfa, m, dx, dy, tot, pana):
     out = np.where(a2[..., None] > 1e-3, (s * ka[..., None] + rgb * (alfa * (1 - ka))[..., None]) /
                    np.maximum(a2, 1e-3)[..., None], rgb)
     return out, a2
+
+
+def petic(rgb, alfa, alta, m, pana):
+    """The same place out of another picture; the broad light stays that of the picture being cleaned."""
+    a, b = np.log(np.maximum(rgb, 0.01)), np.log(np.maximum(alta, 0.01))
+    p = (cv2.GaussianBlur(m, (0, 0), pana + 1) < 0.02).astype(np.float32) * (alfa > 0.9)
+    s = rgb.shape[0] / 36.0
+    d = cv2.GaussianBlur((a - b) * p[..., None], (0, 0), s) / np.maximum(cv2.GaussianBlur(p, (0, 0), s), 1e-4)[..., None]
+    k = m[..., None]
+    return rgb * (1 - k) + np.clip(np.exp(b + np.clip(d, -0.3, 0.3)), 0, 1) * k
+
+
+def planteaza(rgb, sursa, poligon, x, y, sx, sy, kp):
+    """A small thing out of another picture (a bush, a stone), laid on the ground here, in the light of this ground."""
+    h, w = rgb.shape[:2]
+    pts = np.float32([[float(v) for v in p.split(',')] for p in poligon.split()])
+    fx, fy = sx * kp[0], sy * kp[1]
+    # the middle of its bottom edge comes at x,y
+    x0, y1 = (pts[:, 0].min() + pts[:, 0].max()) / 2, pts[:, 1].max()
+    M = np.float32([[fx, 0, x * kp[0] - x0 * fx], [0, fy, y * kp[1] - y1 * fy]])
+    s = cv2.warpAffine(sursa, M, (w, h), flags=cv2.INTER_CUBIC if abs(fx) >= 1 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    m = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(m, [(pts @ M[:, :2].T + M[:, 2]).round().astype(np.int32)], 255)
+    m = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 1.3 * kp[0])
+    # the light of the ground round it, there and here
+    inel = np.clip(cv2.GaussianBlur((m > 0.02).astype(np.float32), (0, 0), 7 * kp[0]) * 2, 0, 1) * (m < 0.02)
+    if inel.sum() > 40:
+        ton = [np.average(np.log(np.maximum(rgb[..., c], 0.02)), weights=inel) -
+               np.average(np.log(np.maximum(s[..., c], 0.02)), weights=inel) for c in range(3)]
+        ton = np.float32(ton)                                    # mostly the light, a little of the colour
+        ton = float(ton @ GRI) + 0.25 * (ton - float(ton @ GRI))
+        s = np.clip(s * np.exp(np.clip(ton, -0.35, 0.35)), 0, 1)
+        # its own ground stays behind: what looks like the ring round it lets this ground through
+        fond = np.float32([np.average(s[..., c], weights=inel) for c in range(3)])
+        d = cv2.GaussianBlur(np.linalg.norm(s - fond, axis=-1), (0, 0), 0.8 * kp[0])
+        d = cv2.dilate(np.clip((d - 0.06) / 0.09, 0, 1), np.ones((3, 3), np.uint8))
+        m = m * cv2.GaussianBlur(d, (0, 0), 0.8 * kp[0])
+    return rgb * (1 - m[..., None]) + s * m[..., None], m
+
+
+def roteste(rgb, m, grade):
+    """Turns the hue of the warm, strongly coloured leaves."""
+    hsv = cv2.cvtColor(np.clip(rgb, 0, 1).astype(np.float32), cv2.COLOR_RGB2HSV)
+    h, s = hsv[..., 0], hsv[..., 1]
+    cald = np.clip((h - 4) / 6, 0, 1) * np.clip((36 - h) / 8, 0, 1) * np.clip((s - 0.4) / 0.2, 0, 1)
+    hsv[..., 0] = h + grade * cald * m
+    return cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB)
+
+
+def potoleste(rgb, m, cat, k):
+    """The bright flecks, lighter than the ground round them, brought down towards it."""
+    lum = np.clip(rgb @ GRI, 0, 1).astype(np.float32)
+    n = int(4 * k) * 2 + 1
+    med = cv2.GaussianBlur(cv2.medianBlur((lum * 255 + 0.5).astype(np.uint8), n).astype(np.float32) / 255, (0, 0), k)
+    d = lum - med
+    nou = med + d * (1 - cat * np.clip((d - 0.02) / 0.06, 0, 1))
+    f = np.where(d > 0, nou / np.maximum(lum, 1e-3), 1.0)
+    return rgb * (1 + (f - 1) * m)[..., None]
 
 
 def sangereaza(rgb, alfa, raza=6):
@@ -96,6 +165,19 @@ def contrastul(rgb, alfa, k, fin, larg):
     return np.clip(rgb * np.exp(d)[..., None], 0, 1)
 
 
+def la_claritate(rgb, alfa, k, tinta, tip, scara):
+    """The fine contrast raised until the clarity, measured at the size on screen, reaches the figure asked for."""
+    def cifra(f):
+        return mb.masoara(np.dstack([contrastul(rgb, alfa, k, f, 0.0), alfa]).astype(np.float32), tip, scara)['claritate']
+    if cifra(0.0) >= tinta:
+        return rgb, 0.0
+    jos, sus = 0.0, 4.0
+    for _ in range(11):
+        mij = (jos + sus) / 2
+        jos, sus = (mij, sus) if cifra(mij) < tinta else (jos, mij)
+    return contrastul(rgb, alfa, k, sus, 0.0), sus
+
+
 def pe_gri(rgb, alfa):
     return rgb * alfa[..., None] + 0.41 * (1 - alfa[..., None])
 
@@ -115,6 +197,7 @@ def main():
     atins = np.zeros((h, w), np.float32)
     inainte = pe_gri(rgb, alfa)
     opt = {'saturatie': 1.0, 'lumina': 1.0, 'scara': 0.27, 'inaltime': 0.0, 'claritate': 0.0, 'contrast': 0.0}
+    tip, kp = 'piesa', (1.0, 1.0)
     rng = np.random.default_rng(7)
     with open(a.reteta, encoding='utf-8') as f:
         randuri = [r.strip() for r in f if r.strip() and not r.strip().startswith('#') and '=' in r]
@@ -123,7 +206,24 @@ def main():
         if cheie in opt:
             opt[cheie] = float(val)
             continue
+        if cheie == 'tip':
+            tip = val
+            continue
+        if cheie == 'puncte':
+            pw, ph = (float(v) for v in val.split(','))
+            kp = (w / pw, h / ph)
+            continue
         p = [t.strip() for t in val.split('|')]
+        if cheie == 'planteaza':
+            alta = np.asarray(Image.open(p[0]).convert('RGB'), np.float32) / 255
+            x, y = (float(v) for v in p[2].split(','))
+            sc = [float(v) for v in p[3].split(',')]
+            rgb, m = planteaza(rgb, alta, p[1], x, y, sc[0], sc[-1], kp)
+            atins = np.maximum(atins, m)
+            continue
+        if cheie == 'petic':
+            alta = np.asarray(Image.open(p[0]).convert('RGB').resize((w, h), Image.LANCZOS), np.float32) / 255
+            p = p[1:]
         if cheie == 'taie':
             x0, y0, x1, y1 = (int(float(v)) for v in p[0].split(','))
             rgb, alfa, atins = rgb[y0 - oy:y1 - oy, x0 - ox:x1 - ox], alfa[y0 - oy:y1 - oy, x0 - ox:x1 - ox], \
@@ -132,16 +232,22 @@ def main():
             ox, oy = x0, y0
             h, w = alfa.shape
             continue
-        pana = {'clona': 2, 'clona-tot': 2, 'sterge': 1, 'umple': 3, 'nuanta': 3}.get(cheie)
+        pana = {'clona': 2, 'clona-tot': 2, 'petic': 6, 'roteste': 6, 'potoleste': 8, 'sterge': 1, 'umple': 3, 'nuanta': 3}.get(cheie)
         if pana is None:
             raise SystemExit(f'rând necunoscut în rețetă: {rand}')
-        pana = {'clona': p[2:], 'clona-tot': p[2:], 'sterge': p[1:], 'umple': p[2:], 'nuanta': p[3:]}[cheie] or [pana]
+        pana = {'petic': p[1:], 'sterge': p[1:], 'nuanta': p[3:]}.get(cheie, p[2:]) or [pana]
         pana = float(pana[0])
-        m = masca(p[0], w, h, pana, ox, oy)
+        m = masca(p[0], w, h, pana, ox, oy, kp)
         atins = np.maximum(atins, m)
         if cheie in ('clona', 'clona-tot'):
-            dx, dy = (float(v) for v in p[1].split(','))
-            rgb, alfa = clona(rgb, alfa, m, dx, dy, cheie == 'clona-tot', pana)
+            dx, dy = (float(v) * k for v, k in zip(p[1].split(','), kp))
+            rgb, alfa = clona(rgb, alfa, m, dx, dy, cheie == 'clona-tot', pana, p[-1] == 'brut')
+        elif cheie == 'petic':
+            rgb = petic(rgb, alfa, alta, m, pana)
+        elif cheie == 'roteste':
+            rgb = roteste(rgb, m, float(p[1]))
+        elif cheie == 'potoleste':
+            rgb = potoleste(rgb, m, float(p[1]), kp[0])
         elif cheie == 'sterge':
             alfa = alfa * (1 - m)
         elif cheie == 'umple':
@@ -161,6 +267,8 @@ def main():
     y0, y1, x0, x1 = max(0, ys.min() - 6), min(h, ys.max() + 7), max(0, xs.min() - 6), min(w, xs.max() + 7)
     rgb, alfa, atins, inainte = rgb[y0:y1, x0:x1], alfa[y0:y1, x0:x1], atins[y0:y1, x0:x1], inainte[y0:y1, x0:x1]
     # to the height that is kept
+    if tip == 'harta':
+        opt['scara'], opt['inaltime'] = 1.0, opt['inaltime'] or mb.H
     n = int(opt['inaltime']) or round(2 * opt['scara'] * mb.H)
     if alfa.shape[0] > n:
         img = mb.la_marime(np.dstack([np.clip(rgb, 0, 1), alfa]).astype(np.float32), round(alfa.shape[1] * n / alfa.shape[0]), n)
@@ -171,18 +279,12 @@ def main():
     if opt['contrast'] > 0:
         rgb = contrastul(rgb, alfa, k, 0.0, opt['contrast'])
     if opt['claritate'] > 0:
-        def cifra(f):
-            return mb.masoara(np.dstack([contrastul(rgb, alfa, k, f, 0.0), alfa]), 'piesa', opt['scara'])['claritate']
-        jos, sus = 0.0, 4.0
-        if cifra(0.0) < opt['claritate']:
-            for _ in range(11):
-                mij = (jos + sus) / 2
-                jos, sus = (mij, sus) if cifra(mij) < opt['claritate'] else (jos, mij)
-            rgb = contrastul(rgb, alfa, k, sus, 0.0)
-            print(f'contrastul mărunt ridicat: ×{sus:.2f}')
+        rgb, f = la_claritate(rgb, alfa, k, opt['claritate'], tip, opt['scara'])
+        print(f'contrastul mărunt ridicat: ×{f:.2f}')
     out = np.dstack([np.clip(rgb, 0, 1), np.clip(alfa, 0, 1)])
     out[..., 3][out[..., 3] < 0.04] = 0
-    Image.fromarray((out * 255 + 0.5).astype(np.uint8), 'RGBA').save(a.iesire, optimize=True)
+    im = Image.fromarray((out * 255 + 0.5).astype(np.uint8), 'RGBA')
+    (im if tip == 'piesa' else im.convert('RGB')).save(a.iesire, optimize=True)
     print(f'{a.iesire}: {out.shape[1]}x{out.shape[0]} ({out.shape[0] / (opt["scara"] * mb.H):.2f} pixeli de imagine pe pixel de ecran)')
     if a.verifica:
         g2 = pe_gri(out[..., :3], out[..., 3])
@@ -191,7 +293,7 @@ def main():
                                 np.ones((3, 3), np.uint8)) > 0
         sus[cont] = (0, 1, 1)
         Image.fromarray((np.clip(np.vstack([sus, g2]), 0, 1) * 255).astype(np.uint8)).save(a.verifica, quality=92)
-    mb.arata(a.iesire, mb.masoara(a.iesire, 'piesa', opt['scara']), 'piesa')
+    mb.arata(a.iesire, mb.masoara(a.iesire, tip, opt['scara']), tip)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,17 @@
+# Țarcul zimbracilor: curățarea piesei venite de la model (Tools/img/curata_piesa.py --reteta), pasul 1 din 2. Puncte în
+# pixelii imaginii din generate/piesa_tarc_seedream55_gen1.png (2048×1152). Pasul 2: piesa_tarc_tusa.txt.
+# urechile din spate, ieșite ca niște vârfuri de corn: iarba de alături (zimbracii autorului n-au coarne)
+clona=1182,630 1198,632 1205,640 1203,650 1198,660 1190,656 | -44,-10 | 1 | brut
+clona=714,638 716,625 724,616 733,622 731,636 723,645 717,644 | 40,-8 | 1 | brut
+clona=1081,257 1094,260 1093,272 1083,272 | -30,-6 | 1 | brut
+clona=1481,423 1492,426 1495,434 1490,442 1483,440 | -34,-10 | 1 | brut
+# un zimbrac mai puțin (patru, pe o pășune pe jumătate goală)
+clona=1186,372 1232,330 1244,300 1282,288 1346,296 1392,318 1404,366 1392,404 1330,420 1196,414 | 12,130 | 6
+# trei umbre fără nimic deasupra lor
+clona=778,700 890,700 892,738 776,738 | 130,16 | 5
+clona=618,752 736,752 738,790 616,790 | 182,-2 | 5
+clona=1614,634 1744,634 1746,676 1612,676 | -172,-50 | 5
+# pământul pe jumătate străveziu din fața porții
+sterge=1238,952 1268,935 1301,931 1339,921 1371,916 1414,926 1424,944 1362,960 1304,970 1240,976 | 1
+scara=0.25
+saturatie=0.94

@@ -1,0 +1,18 @@
+# Grajdurile regelui: curățarea piesei venite de la model (Tools/img/curata_piesa.py --reteta). Puncte în pixelii imaginii
+# din generate/piesa_grajduri_seedream55_gen1.png (1872×1248).
+# leațul căzut peste gardul din față: gardul de alături, apoi pământul
+clona=848,985 960,1030 960,1104 900,1100 848,1060 | -146,-47 | 2
+clona=750,1114 768,1088 850,1054 852,1084 792,1110 | 235,0 | 3
+# firimituri roșcate, în afara peticului
+sterge=600,1035 700,1048 712,1096 600,1100 | 1
+# trei boxe goale din șase (doi cai se uită afară, doi sunt în curte): „cele mai multe goale” ar fi încă una
+umple=522,640 548,624 574,622 593,648 594,672 523,693 | 16,11,8 | 2
+clona=568,674 592,667 590,688 570,692 | -22,8 | 2
+umple=834,536 862,522 882,532 898,550 898,556 834,576 | 16,11,8 | 2
+clona=864,566 888,558 887,578 868,581 | -20,6 | 2
+umple=1355,640 1374,620 1398,620 1421,628 1421,677 1355,657 | 16,11,8 | 2
+clona=1364,660 1388,667 1386,688 1366,682 | 20,6 | 2
+scara=0.27
+saturatie=1.06
+contrast=0.12
+claritate=430

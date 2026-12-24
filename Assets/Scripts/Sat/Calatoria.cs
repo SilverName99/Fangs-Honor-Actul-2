@@ -682,7 +682,7 @@ namespace FangsHonor.Sat
                 {
                     // back to the last night's camp (none yet: where the way began), and the night goes by there: a stop of
                     // the way too, so the days of the walk stay counted right
-                    bool tabara = Popas > 0;
+                    bool tabara = Popas > 0 && Plan.popasuri[Popas - 1] > 0.001f;   // (a stop at 0 is an earlier defeat's, no camp)
                     float inapoi = tabara ? Plan.popasuri[Popas - 1] : 0f;
                     unde = tabara ? "Ne-am trezit în zori, la ultimul loc de tabără." : "Ne-am trezit în zori, acolo de unde am pornit.";
                     if (Mers - inapoi > 0.5f) r.pierderi.Add($"înapoi cu {HartaSectorului.Cate(Mathf.RoundToInt(Mers - inapoi), "oră", "ore")} de drum");
@@ -691,7 +691,7 @@ namespace FangsHonor.Sat
                     Popas++;
                 }
                 r.text = $"Am căzut cu toții, dar am scăpat cu viață. {unde}";
-                Rezultat = (s_TextInfrangere ?? (noaptea ? "Lupii ne-au risipit tabăra. " : $"{(s_CuCine.StartsWith("un ") && !s_CuCine.Contains(" și ") ? "Ne-a" : "Ne-au")} învins {s_CuCine}. ") + unde) + pierderi;
+                Rezultat = (s_TextInfrangere ?? (noaptea ? "Lupii ne-au risipit tabăra și ne-am trezit abia în zori." : $"{(s_CuCine.StartsWith("un ") && !s_CuCine.Contains(" și ") ? "Ne-a" : "Ne-au")} învins {s_CuCine}. " + unde)) + pierderi;
                 JurnalulDrumului.Scrie((noaptea ? $"Noaptea, {s_CuCine} ne-au atacat tabăra și ne-au risipit." : $"Ne-am luptat cu {s_CuCine} și am fost învinși.") + pierderi);
             }
             // the tea made for the morning after the wolves

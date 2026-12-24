@@ -1,0 +1,47 @@
+# Harta goală a sătucului, ziua: îndreptarea hărții venite de la model (Tools/img/curata_piesa.py --reteta), adusă la
+# 1920×1080. Intrarea: generate/harta_goala_D_nanobanana3_gen1.png. Punctele sunt date pe imaginea de 1920×1080.
+tip=harta
+puncte=1920,1080
+# ce a luat modelul din Marginea Baumului și n-are ce căuta aici: arțarul mare și gardurile rupte din stânga, bolovanul
+# din mijloc; la loc, pajiștea hărții de dinainte (aceeași așezare). Copacul mic din marginea stângă rămâne.
+petic=Surse/Satuc/nou/generate/harta_goala_D_intrare.png|0,236 130,232 300,262 420,300 600,318 660,360 655,450 600,585 440,592 250,600 112,600 100,560 92,520 90,480 76,456 40,446 0,452|7
+petic=Surse/Satuc/nou/generate/harta_goala_D_intrare.png|850,490 1024,484 1034,566 846,574|6
+# gardul subțire de pe marginea curții din dreapta
+clona=1570,530 1640,540 1676,540 1672,556 1570,554|-2,17|2
+clona=1706,526 1740,516 1758,498 1770,500 1766,526 1712,548|8,17|2
+# copacul din marginea stângă (stă sub țarc) și cel din spatele conacului (i-ar ieși din horn)
+clona=0,440 112,440 118,632 0,632|132,6|5
+clona=1008,138 1090,138 1090,220 1008,220|-94,5|4
+# pajiștea de departe și curtea de sus: așchii deschise, prea mari pentru cât de departe sunt
+potoleste=0,214 300,204 620,222 800,226 1010,206 1290,206 1300,320 1000,340 800,350 640,340 0,345|0.4
+potoleste=876,392 990,392 990,442 876,442|0.6|5
+# tufe, pietre și smocuri din harta Baumului, cusute pe marginile curților și ale drumurilor
+planteaza=Surse/Baum/harta/harta.png|1266,548 1280,536 1292,516 1304,518 1318,540 1328,556 1322,574 1306,592 1286,594 1268,576|752,455|0.83
+planteaza=Surse/Baum/harta/harta.png|1503,552 1514,544 1526,534 1546,540 1556,556 1564,560 1556,578 1550,592 1520,594 1508,580 1503,566|1262,352|0.70
+planteaza=Surse/Baum/harta/harta.png|184,500 186,470 205,455 232,450 255,468 268,500 262,522 230,527 196,522|176,320|0.72
+planteaza=Surse/Baum/harta/harta.png|1566,640 1574,622 1592,616 1612,620 1624,636 1618,648 1594,650 1574,648|505,322|0.62
+planteaza=Surse/Baum/harta/harta.png|1106,628 1120,616 1138,610 1160,610 1180,612 1206,614 1206,624 1176,626 1160,632 1140,636 1118,636|1228,450|0.78
+planteaza=Surse/Baum/harta/harta.png|392,762 404,750 424,746 430,756 420,768 400,770|975,487|0.71
+planteaza=Surse/Baum/harta/harta.png|592,730 600,714 618,712 636,720 640,734 622,740 600,738|1105,664|0.92
+planteaza=Surse/Baum/harta/harta.png|294,486 305,468 326,462 350,476 366,500 362,524 334,530 304,526 292,508|1398,512|0.98
+planteaza=Surse/Baum/harta/harta.png|504,590 512,572 528,560 542,546 556,556 572,564 590,584 596,606 582,628 556,630 520,616 506,606|1222,512|0.86
+planteaza=Surse/Baum/harta/harta.png|700,656 706,630 720,612 738,614 748,640 748,664 740,688 742,696 730,700 718,694 716,676 704,670|446,672|0.97
+planteaza=Surse/Baum/harta/harta.png|1802,730 1812,712 1830,704 1850,712 1858,730 1846,740 1822,738 1806,736|300,660|0.92
+planteaza=Surse/Baum/harta/harta.png|984,782 992,766 1008,754 1026,762 1034,778 1028,796 1004,800 988,796|256,672|0.87
+planteaza=Surse/Baum/harta/harta.png|1096,748 1108,734 1122,718 1142,720 1158,734 1164,756 1158,778 1140,792 1112,792 1098,772|918,902|1.11
+planteaza=Surse/Baum/harta/harta.png|1566,640 1574,622 1592,616 1610,620 1616,634 1612,646 1594,650 1574,648|1292,846|1.23
+planteaza=Surse/Baum/harta/harta.png|478,766 492,752 506,748 530,742 552,730 566,722 582,726 586,740 570,748 552,752 532,762 514,772 490,774|1592,938|1.17
+# drumul dinspre apus nu mai e umblat de vreo două săptămâni: iarbă pe mijlocul lui, la marginea ecranului
+planteaza=Surse/Baum/harta/harta.png|400,480 440,462 480,470 520,486 560,494 600,508 620,524 590,532 540,524 500,512 450,504 410,498|104,842|-0.80,0.27
+planteaza=Surse/Baum/harta/harta.png|400,480 440,462 480,470 520,486 560,494 600,508 620,524 590,532 540,524 500,512 450,504 410,498|292,831|-0.52,0.20
+planteaza=Surse/Satuc/nou/generate/harta_goala_D_nanobanana3_gen1.png|1836,1236 1848,1226 1866,1226 1888,1230 1886,1244 1876,1262 1852,1262 1842,1250|46,842|0.62
+planteaza=Surse/Satuc/nou/generate/harta_goala_D_nanobanana3_gen1.png|1836,1236 1848,1226 1866,1226 1888,1230 1886,1244 1876,1262 1852,1262 1842,1250|172,833|0.52
+planteaza=Surse/Satuc/nou/generate/harta_goala_D_nanobanana3_gen1.png|1836,1236 1848,1226 1866,1226 1888,1230 1886,1244 1876,1262 1852,1262 1842,1250|330,824|0.55
+# frunzele roșcate, spre galbenul copacilor din Baum
+roteste=634,172 774,172 774,300 634,300|6|4
+roteste=308,166 364,166 364,224 308,224|6|4
+roteste=1402,206 1476,206 1476,280 1402,280|6|4
+roteste=1752,276 1900,276 1900,400 1752,400|6|4
+roteste=0,985 1920,985 1920,1080 0,1080|7|12
+saturatie=1.05
+claritate=246

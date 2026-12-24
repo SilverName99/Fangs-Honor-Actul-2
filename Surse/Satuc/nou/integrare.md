@@ -60,7 +60,7 @@ Imaginile finale au deja numele din plan. Se copiază **doar** `.png`-urile din 
 | `oameni/hangita_matura.png` | `oameni/`, cu același nume | M27 |
 | `portrete/hangita_normal.png` | `portrete/` (sau `Surse/Dialog/satuc/`) | unul din M37–M51 |
 
-- **Hangița: întâi verifică dacă e gata cea nouă.** Autorul a cerut-o pe 24 decembrie, pe la 14 (`_teste/revizie/implementare/credite_elian_hangita.md`); rețeta ei e la `oameni/HANGITA.md`. `hangita_matura.png` și `hangita_normal.png` de aici o arată pe cea veche. Dacă cea nouă e gata, pozele și portretele ei le înlocuiesc; dacă nu, hangița rămâne în joc cum e acum, nu se pune cea din tabel.
+- **Hangița nouă e gata** (24 decembrie): `hangita_matura.png` și `hangita_normal.png` de aici sunt ale ei, la fel și `oameni/hangita_model.png` (cu pâinea și ulciorul), care ia locul pozei din joc până intră hanul nou; în hanul de acum, scara ei e 0,43, nu 0,40, fiindcă e mai înaltă. Detaliile sunt în `oameni/HANGITA.md`.
 - **Nu se copiază nimic din `proba/`** (căile neluate, portretul respins), din `generate/` sau din `planse/`.
 - Rețetele nopților (`zone/han_noapte.txt`, `zone/han_lumini.txt`, `harta/piesa_han_noapte.txt`) rămân în `nou/`: nu sunt specificații de vederi.
 - `zone/han.png` și `han_noapte.png` există deja în `Surse/Satuc/zone/`, cu imaginile vechi: acelea trec întâi în `Surse/Satuc/vechi2/` (planul, pasul 12), nu se șterg.
@@ -74,8 +74,8 @@ fundal=Surse/Satuc/zone/han.png|Surse/Satuc/zone/han_noapte.png
 # hanul luminat cât e deschis (ca taverna: Surse/Baum/taverna.txt)
 varianta_fundal=Surse/Satuc/zone/han_noapte_luminat.png|18|23|noapte
 
-# hangița mătură în fața pragului (planul: 6–11 afară; restul zilei în sală, când va exista); cu imaginea hangiței noi
-personaj=hangita|Surse/Satuc/oameni/hangita_matura.png|0.262|0.872|0.225|6|23
+# hangița mătură în fața pragului (planul: 6–11 afară; restul zilei în sală, când va exista)
+personaj=hangita|Surse/Satuc/oameni/hangita_matura.png|0.262|0.872|0.235|6|23
 vorbeste=hangita|Hangița|hangita
 cer=360
 

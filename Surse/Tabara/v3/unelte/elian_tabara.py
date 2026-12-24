@@ -112,7 +112,7 @@ def main():
         if nume == "sta":
             a = capul(a)
         a = potoleste(asaza(curata(a)))
-        a[a[..., 3] == 0] = 0
+        a[a[..., 3] < 10] = 0                    # asezarea lasa pe margini pixeli aproape stravezii, albi
         Image.fromarray(a, "RGBA").save(os.path.join(OUT, nume + ".png"), optimize=True)
         ys, xs = np.where(a[..., 3] > 127)
         print(f"{nume:14s} {W}x{H}  desenul: x {xs.min()}..{xs.max()}  y {ys.min()}..{ys.max()}")

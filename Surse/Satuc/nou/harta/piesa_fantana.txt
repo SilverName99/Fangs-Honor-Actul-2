@@ -1,0 +1,6 @@
+# Fântâna din răspântie: curățarea piesei venite de la model (Tools/img/curata_piesa.py --reteta). Puncte în pixelii
+# imaginii din generate/piesa_fantana_seedream55_gen1.png (1760×1328).
+scara=0.155
+saturatie=1.1
+contrast=0.12
+claritate=420
