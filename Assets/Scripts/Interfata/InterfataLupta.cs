@@ -1497,6 +1497,7 @@ namespace FangsHonor.Interfata
 
         void MouseLa(InLupta l)
         {
+            if (!gameObject.scene.isLoaded) return;   // the scene going away takes the mouse off a face: the fighters may be gone already
             m_MouseDinUi = l != null && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             m_SubMouse = l;
             PuneConturul();
