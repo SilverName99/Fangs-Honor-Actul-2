@@ -71,6 +71,7 @@ namespace FangsHonor.Interfata
                     tx.fontSize -= 1f;
                     hText = tx.GetPreferredValues(text, latime, 400f).y + 4f;
                 }
+                p.m_Litera = tx.fontSize;
             }
             float total = hText + (hText > 0f && butoane.Length > 0 ? 14f : 0f) + hButoane;
             float y = -(inaltime - total) / 2f;
@@ -98,10 +99,20 @@ namespace FangsHonor.Interfata
 
         /// <summary>News to be read (how a fight ended, who leaves the group): the panel with its title, its text and one
         /// button, which closes it and then does <paramref name="apoi"/>. It stays until that button is pressed (a
-        /// click beside it does nothing); Enter and Space press it too, as they go on in a dialogue.</summary>
+        /// click beside it does nothing); Enter and Space press it too, as they go on in a dialogue. One of several
+        /// paragraphs whose letters would get too small on it (the bridge won, and a blow learned there) is read on two: the
+        /// last paragraph on the second.</summary>
         public static PanouMic Veste(RectTransform panza, TMP_FontAsset altfel, string titlu, string text, string buton = "Mai departe", Action apoi = null)
         {
             var p = Arata(panza, altfel, titlu, text, true, (buton, apoi));
+            int ultimul = p.m_Litera < k_LiteraVestii ? text.LastIndexOf("\n\n", StringComparison.Ordinal) : -1;
+            if (ultimul > 0)
+            {
+                string rest = text.Substring(ultimul + 2), butonul = buton;
+                Action dupa = apoi;
+                apoi = () => Veste(panza, altfel, titlu, rest, butonul, dupa);
+                p = Arata(panza, altfel, titlu, text.Substring(0, ultimul), true, ("Mai departe", apoi));
+            }
             p.m_LaTasta = () =>
             {
                 p.Inchide();
@@ -160,6 +171,8 @@ namespace FangsHonor.Interfata
             return p;
         }
 
+        const float k_LiteraVestii = 24f;   // the smallest letters of news that could be read on two boards
+        float m_Litera = 28f;               // the size its text ended at
         Action m_LaTasta;   // a panel of news: what Enter and Space do (its one button)
         int m_Cadru;
         bool m_Fix, m_Inchide;

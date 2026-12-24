@@ -1,0 +1,64 @@
+# Orcii: Craniile Sângerii
+
+**De văzut întâi:** `planse/orcii_toti.jpg`, toți orcii, cu câte două abilități fiecare, și o luptă la pod (machetă, nu captură din joc).
+
+Cerut de autor în 24 decembrie 2026: orcii obișnuiți să arate diferit, fiecare să aibă cel puțin două abilități, să mai fie câteva feluri de orci, iar celor de acum să nu le lipsească nicio imagine. Orcul colector e mort: niciunul nu e el și nu-i seamănă.
+
+## Ce este
+
+| Orc | Folder | Ce are nou |
+|---|---|---|
+| Orcul (cel de acum) | `Surse/Orc` | răcnetul, ferit, căzut, în picioare; atacul și lovitul, aduse la culoarea lui |
+| Orcul, cu blană de lup | `Orc2/` | tot, și oase |
+| Orcul, cu coif și zale | `Orc3/` | tot, și oase |
+| Zdrobitorul | `Surse/Zdrobitor` | ciocanul ridicat (și pe câmp), ferit, căzut, în picioare |
+| Aruncătorul | `Surse/Aruncator` | toporul zimțat, ferit, căzut, în picioare |
+| Toboșarul | `Surse/Tobosar` | bățul de tobă, ferit, căzut, în picioare |
+| **Scutașul** (nou) | `Scutas/` | tot, și oase |
+| **Vânătorul** (nou) | `Vanator/` | tot, și oase |
+| **Stegarul** | – | **nu e desenat**: cere 5,25 credite (8,5 cu o reluare) |
+
+**Încă nimic nu e în joc.** Intră cu `orci_aplica.py` și cu pașii din `_teste/revizie/runda2/ramuri/LIPIRE_ORCI.md`.
+
+## Ce e în folder
+
+- `poze/`: imaginile gata. `generate/`: cele neatinse. Rețetele și înălțimile: `README_A.md` (orcii de acum, Orc2, Orc3) și `README_B.md` (Scutașul, Vânătorul).
+- `Orc2/`, `Orc3/`, `Scutas/`, `Vanator/`: desenul curat, oasele (`*_lupta.rig.json`), mișcarea (`*_lupta_idle.txt`) și Animator-ul (`*_stari.txt`).
+- `unity/`: PSB-urile și `.rig.txt`, gata de copiat.
+- `orci_aplica.py`: pune pozele și rândurile la locul lor. Fără `--scrie` doar spune ce ar face.
+- `unelte_a/`, `unelte_b/`, `unelte_c/`: scripturile. `unelte_c/plansa_toti.py` reface planșa cea mare.
+- `planse/oase_*.jpg`: contururile, câte opt cadre din mișcarea fiecăruia și încheieturile mărite.
+
+Imaginile și PSB-urile stau doar pe PC; în git intră textele.
+
+## Cum se mișcă fiecare
+
+| Orc | PPU | O respirație | Cum stă |
+|---|---|---|---|
+| Orc2 | 188 | 1,98 s | ca orcul de acum (1,8 s), puțin mai rar |
+| Orc3 | 188 | 2,16 s | mai greu, cu fierul pe el: coboară mai puțin |
+| Scutașul | 206 | 2,6 s | abia se mișcă; scutul și mâna de pe el stau nemișcate, trupul respiră în spatele lor |
+| Vânătorul | 195 | 1,36 s | pe arcuri; se leagănă pânza roșie, panglica suliței și iepurii |
+
+- **Scutul, sulița și topoarele nu se îndoaie.** Sulița merge cu brațele, ca o singură bucată.
+- **Scutul e „plantat”** ca o talpă (`plant=brat_sus_s,antebrat_s,scut`): de aceea rămâne pe loc. Cele două oase ale brațului nu duc niciun pixel.
+- **`poala`**: fâșia de pânză din spatele coapselor e o bucată separată, desenată sub picioare. Fără ea, când se îndoaie genunchiul, se vedea fundalul între coapsă și pânză.
+
+## Cum se refac
+
+Din rădăcina proiectului, în Git Bash (Python cu Pillow, numpy și opencv-python); la fel pentru `Orc3`, `Scutas`, `Vanator`:
+
+```bash
+N=Orc2; n=orc2; B=_teste/orci/$N
+python Tools/rig/rig_cut.py  Surse/Orci/$N/${n}_lupta.rig.json $B
+python Tools/rig/rig_mesh.py $B Surse/Orci/unity/$N.rig.txt
+python Tools/rig/rig_psb.py  $B Surse/Orci/unity/$N.psb
+python Tools/rig/rig_anim.py foaie Surse/Orci/$N/${n}_lupta_idle.txt $B _teste/orci/$N.jpg --rig Surse/Orci/unity/$N.rig.txt
+python Surse/Orci/unelte_c/plansa_toti.py
+```
+
+Comenzile din Editor: `LIPIRE_ORCI.md`, partea 2.
+
+## Ce e propus, nu hotărât
+
+Numele (Scutașul, Vânătorul), cifrele, abilitățile și locurile unde apar sunt **propuse de Claude**; cifrele vin din simulator (`_teste/revizie/date/orci_abilitati.md`).

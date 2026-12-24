@@ -14,7 +14,8 @@
   "ordinea": "Elementele unei foi sunt în ordinea desenării: primul e cel mai în spate. Dreptunghiurile sunt de la colțul din stânga sus, la 1920x1080 (Canvas Scaler: Scale With Screen Size, 1920x1080).",
   "culoare": "Image.color; „op” e alfa. Piesele albe (siluetele, pata, lumina_margine, umbra_margine, voalul, săgeata, despărțitorul) se colorează din cod. O culoare cenușie pe o poză = mai stinsă.",
   "siluete": "O siluetă iese cu margine_din_latime x lățimea lucrului în fiecare parte, deci se întinde odată cu el. Umbra lucrului: neagră .7, cu 3 px mai jos. Conturul celui ales: [255,206,120] .42; al celui peste care tragi: [255,196,92] .9; dacă nu-l poate purta: [214,62,36] .9; marfa aleasă pe scândură: [255,190,84] .8.",
-  "butoane": "Un singur buton aprins pe ecran: fapta. Cel care nu se poate apăsa: opacitate .5 și scris [128,108,82].",
+  "oamenii": "Piesele odihna_ sunt deja luminate în fișier (x1,12): în rând au culoarea [196,196,196], iar cel peste care tragi un lucru rămâne alb. Piesele apoza_ se pun fără culoare. Sub fiecare, pata neagră .62: lată cât 1,44 din desen și 40 înaltă la ceilalți (mijlocul y = 612), 1,2 și 48 la cel ales (y = 640).",
+  "butoane": "Un singur buton aprins pe ecran: fapta. buton_inchis de la 160 px în sus, buton_inchis_mic între 60 și 160, buton_patrat la minus și plus. Cel care nu se poate apăsa: opacitate .5 și scris [128,108,82].",
   "fundal": "Poza ecranului fără interfață, încețoșată (cât o estompare de 8 px la 1920x1080), cu Image.color [178,161,138]; peste ea, voal.png negru.",
   "randul": {
    "zona_celui_ales": 700,

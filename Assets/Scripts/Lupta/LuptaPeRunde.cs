@@ -255,10 +255,10 @@ namespace FangsHonor.Lupta
             while (m_DeFacut == null && !m_Gata) yield return null;
             if (m_Gata) yield break;
             var f = m_DeFacut;
-            m_DeFacut = null;
             m_Aleasa = null;
             ui.Tinte(null, null);
             yield return f();
+            m_DeFacut = null;   // only now: till it is done nothing else can be picked (after a blow in Roderick's lesson the panel is already lit)
         }
 
         IEnumerator TuraInamicului(InLupta l)

@@ -550,7 +550,7 @@ Decis de autor:
   - **Fără taxă și fără „TODO”** în panoul garnizoanei, pe cardul podului și după înfrângere. Cât e panoul deschis, Esc, clicul dreapta și iconița hărții nu mai schimbă vederea; un clic pe pod îl deschide din nou.
   - **Cele două drumuri, pe aceeași foaie**: cardul sătucului are două rânduri, „Prin pod” și „Pe ocoliș”, fiecare cu durata, sosirea, zilele convoiului, nopțile, rațiile și butonul lui. Pe cardul podului, butonul e „Mergi la pod”, cu un rând despre ce mai rămâne până la sătuc.
   - **Veștile** (cum s-a sfârșit lupta de la pod, cine pleacă din grup la sosire) vin pe panoul mic al Actului 1 și rămân până la „Mai departe”. Mesajele scurte stau după lungimea lor (1,8–9 secunde, PROVIZORIU).
-  - **Podul liber** are altă descriere pe card. Harta din joc arată încă palisada; bucata repictată e gata (`Surse/Sector7/pod/`) și intră într-o rundă următoare.
+  - **Podul liber** are altă descriere pe card, iar harta îl arată liber, ziua și noaptea (`Surse/Sector7/pod/`).
   - **Propus de Claude, de văzut de autor**: cine a venit pe ocoliș și e dincolo de pod nu poate ataca garnizoana din spate. De acolo, cardurile arată doar ocolișul, iar la pod se ajunge doar pe malul dinspre Baum.
   - **Satul a fost refăcut din surse**: replica lui Elian cu „o jumătate de an de frică” și textele fără taxă sunt acum și în joc.
 - **Tastele, Esc și sosirea** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md` și `Surse/Interfata/README.md`):
@@ -578,12 +578,17 @@ Decis de autor:
   - **Lupta cu lupii de noapte** se dă la ora 23, cu torțele aprinse; după ea e dimineața zilei următoare. Ceaiul de mușețel se bea după luptă.
   - **Jurnalul** spune cu cine a fost lupta și cum s-a terminat, iar evenimentele de pe drum au rândurile lor, la trecut.
   - **„Încă o luptă”** a rămas doar la luptele de probă din F2.
-- **Podul în două valuri** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**, cifrele PROVIZORII; pe larg în `Surse/Sector7/README.md`):
+- **Podul în două valuri** (făcut, 25 decembrie 2026, în tura de noapte; ideea, cu răgazul la mijloc, e acceptată de autor pe 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`):
   - Întâi bariera (doi orci și Aruncătorul), apoi un răgaz de o rundă, apoi palisada (Zdrobitorul și doi orci). Roderick și Bram aduc fiecare câte un orc în plus în fiecare val.
   - În răgaz te vindeci, folosești obiecte sau te retragi cu prada. Bariera căzută rămâne căzută și după o înfrângere.
   - Noaptea, cei din palisadă își pierd prima tură, iar grupul țintește mai prost.
   - Lupta are fundalul ei, iar după victorie harta arată podul liber, ziua și noaptea.
   - **Tăietura largă** lovește acum cu ×0,8 din daune, în loc de ×0,6.
+- **Lecția unchiului, la manechine** (făcut, 25 decembrie 2026, în tura de noapte; ideea unei abilități învățate printr-o luptă scurtă, cu un țel anume, e acceptată de autor pe 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Manechin/README.md`):
+  - După ce a vorbit cu Fratele Elian, Vale îl poate întreba pe unchiul, între 10 și 15. Durează patru ore, la locul de antrenament din Marginea satului, unde e înfipt și al doilea manechin.
+  - Trei pași: Împunsătura, Lovitura cu scutul, apoi Tăietura largă, prin amândoi deodată. Manechinele nu lovesc, nu sângerează și nu cad; în lecție nu se folosesc obiecte.
+  - Cine greșește lovitura aude de ce și mai încearcă. Cine pleacă înainte de sfârșit nu învață nimic, dar nici nu pierde cele patru ore; poate cere lecția altă dată.
+  - Cine n-a făcut lecția învață Tăietura largă singur, după prima luptă câștigată pe drum.
 - **Fiecare pornește de pe un loc din care poate lupta** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**, până la ecranul de așezare decis de autor; pe larg în `Surse/Interfata/README.md` și `Surse/Sector7/README.md`):
   - **Așezarea pe drum**: jocul alege locurile în care fiecare are cele mai multe abilități la îndemână. În trei: Vale în față, Finn și Elian la mijloc. În cinci: Vale și Bram în față, Finn și Roderick la mijloc, Elian în spate.
   - **Când cade cineva**, înaintează doar cei din spatele lui, de pe linia lui (înlocuiește regula de la „Căzuții”). Loviturile inamicilor se numără de la primul rând în care mai stă cineva, deci un grup retras tot poate fi ajuns.
@@ -808,7 +813,7 @@ Decis de autor:
     - **Imaginile din lovitură** (decis de autor): fiecare abilitate are imaginea ei, plus „lovit” și **„ferit”** (când lovitura îl ratează). Le generează autorul în ChatGPT, cu prompturile date de Claude. **Personajul întreg**, de la cap la picioare, nu tăiat (decis de autor, în locul variantei tăiate), fără o proporție impusă a imaginii, ca generatorul să nu înghesuie sabia sau scutul; în joc se potrivește la loc. Fiecare abilitate are și **o iconiță** (decis de autor). **Stilul iconițelor** (ales de autor din 5 variante): desen în cerneală, ca o gravură în lemn, pe o bucată pătrată de pergament vechi, cu marginile rupte, fără ramă trasată și fără crenguțe sau alte ornamente în colțuri.
     - **Făcut** (13 decembrie 2026, cu imaginile autorului din ChatGPT: cele 4 lovituri, „Ferit” și cele 4 iconițe):
       - Vale are acum doar cele 4 abilități, cu locurile și efectele de mai sus. Celelalte provizorii sunt scoase, cu tot cu „Ochiul dragonului”, care ține de poveste.
-      - **Tăietura largă** e încuiată (lacăt în cartea grupului) până la tutorial. În F2, tabul „Luptători”, o bifă o deblochează doar de încercat; fișa nu se schimbă.
+      - **Tăietura largă** e încuiată (lacăt în cartea grupului) până o învață Vale: la lecția unchiului sau, fără ea, după prima luptă câștigată pe drum. În F2, tabul „Luptători”, o bifă o deblochează doar de încercat; fișa nu se schimbă.
       - **Garda** (**propus de Claude**, cum): ținta e un aliat de lângă el, deasupra, dedesubt, alături pe aceeași linie sau pe diagonală (diagonala, cerută de autor pe 17 decembrie 2026). Aliatul primește starea „Apărat de Vale”, iar până la tura următoare a lui Vale, loviturile îndreptate spre el ajung la Vale, care are 6 armură în plus. Starea se stinge la tura lui Vale sau dacă Vale cade. În lovitură, aliatul apărat stă în spatele lui Vale, în desenul lui de pe câmp.
       - **Loviturile**: fiecare abilitate are imaginea ei. „Ferit” apare când o lovitură îl ratează pe Vale.
       - **Mărimea**: imaginile întregi își au mărimea lor față de Vale pe câmp, potrivită după cap (**propus de Claude**). Împunsătura, o fandare joasă, iese 0,82; celelalte 1,06–1,11.

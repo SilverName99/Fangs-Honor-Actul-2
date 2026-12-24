@@ -1,0 +1,174 @@
+diff --git a/Assets/Scripts/Lupta/LuptaPeRunde.cs b/Assets/Scripts/Lupta/LuptaPeRunde.cs
+index 3a32c37..1aa4a03 100644
+--- a/Assets/Scripts/Lupta/LuptaPeRunde.cs
++++ b/Assets/Scripts/Lupta/LuptaPeRunde.cs
+@@ -701,7 +701,7 @@ namespace FangsHonor.Lupta
+             IEnumerator Unul(InLupta l)
+             {
+                 // the group's fallen stay on the field, lying, till the fight ends (decided by the author)
+-                yield return l.aliat && l.Semne != null ? l.Semne.Cade() : SeStinge(l);
++                yield return l.aliat && l.Semne != null ? l.Semne.Cade() : ZaceSiSeStinge(l);
+                 inca--;
+             }
+             foreach (var l in cazuti) StartCoroutine(Unul(l));
+@@ -712,6 +712,26 @@ namespace FangsHonor.Lupta
+             ui.Actualizeaza();
+         }
+ 
++        /// <summary>A foe with a fallen image (field 11 of his row in Surse/lovituri.txt) goes down into it, lies there a moment, then
++        /// fades and leaves the field; one without it fades from his feet, as before.</summary>
++        IEnumerator ZaceSiSeStinge(InLupta l)
++        {
++            if (l.Semne != null && l.imagini != null && l.imagini.cazut != null && l.imagini.cazut.sprite != null)
++            {
++                yield return l.Semne.Cade();
++                yield return new WaitForSeconds(0.9f);
++                for (float t = 0f; t < 0.7f; t += Time.deltaTime)
++                {
++                    l.Semne.Vizibil = 1f - t / 0.7f;
++                    yield return null;
++                }
++                l.Semne.Vizibil = 0f;
++                l.gameObject.SetActive(false);
++                yield break;
++            }
++            yield return SeStinge(l);
++        }
++
+         /// <summary>A fallen foe fades away and leaves the field.</summary>
+         IEnumerator SeStinge(InLupta l)
+         {
+diff --git a/Assets/Scripts/Lupta/SemnePeCamp.InLoc.cs b/Assets/Scripts/Lupta/SemnePeCamp.InLoc.cs
+new file mode 100644
+index 0000000..52ff54e
+--- /dev/null
++++ b/Assets/Scripts/Lupta/SemnePeCamp.InLoc.cs
+@@ -0,0 +1,82 @@
++using UnityEngine;
++
++namespace FangsHonor.Lupta
++{
++    /// <summary>
++    /// A picture that takes the place of his standing figure for a while: the Zdrobitor with his hammer raised, the Pietros on his
++    /// hind legs, the Scorburar curled up into a stump. It fades in over him, breathes slowly like the fallen image, wears his tint
++    /// (poison) and gives him back when it is taken off. While a strike shows him big, it waits.
++    /// </summary>
++    public partial class SemnePeCamp
++    {
++        const float k_TrecereInLoc = 0.35f;
++        SpriteRenderer m_InLoc;
++        float m_LocParte = 1f, m_LocMuta, m_LocU;   // m_LocU: 0 his figure .. 1 the picture
++        bool m_LocVrut;
++
++        /// <summary>Whether a picture stands for him now, or is coming.</summary>
++        public bool AreInLoc => m_LocVrut;
++
++        /// <summary>Puts a picture in his place. parte: its height against him standing (field 20 of the ability, as in the strike).
++        /// muta: how far its middle is from his, in his own widths, to the right (his feet stay where they are).</summary>
++        public void PuneInLoc(Sprite s, float parte, float muta = 0f)
++        {
++            if (s == null || EsteCazut) return;
++            if (m_InLoc == null)
++            {
++                var mat = m_Corp.Count > 0 && m_Corp[0] != null ? m_Corp[0].sharedMaterial : null;   // lit like his drawing
++                m_InLoc = PeEl("InLoc", s, mat, 0);   // him, not a sign: it is what there is of him to click
++            }
++            m_InLoc.sprite = s;
++            m_LocParte = parte > 0f ? parte : 1f;
++            m_LocMuta = muta;
++            m_LocVrut = true;
++        }
++
++        /// <summary>Takes it off: his figure comes back, faded in, or at once (he falls).</summary>
++        public void ScoateDinLoc(bool acum = false)
++        {
++            m_LocVrut = false;
++            if (!acum || m_InLoc == null || m_LocU <= 0f) return;
++            m_LocU = 0f;
++            m_InLoc.enabled = false;
++            foreach (var r in m_Corp) if (r != null) r.enabled = true;
++            SetCorp(1f);
++        }
++
++        void InLocul(float t, Bounds b)
++        {
++            if (m_InLoc == null) return;
++            if (!m_LocVrut && m_LocU <= 0f)
++            {
++                if (m_InLoc.enabled) m_InLoc.enabled = false;
++                return;
++            }
++            // hidden by the strike, which shows him big: it goes on when he is on the field again
++            bool corp = false;
++            foreach (var r in m_Corp) if (r != null && r.enabled) corp = true;
++            if (m_LocU >= 1f ? !m_InLoc.enabled : !corp) return;
++
++            float inainte = m_LocU;
++            m_LocU = Mathf.MoveTowards(m_LocU, m_LocVrut ? 1f : 0f, Time.deltaTime / k_TrecereInLoc);
++            if (inainte >= 1f && m_LocU < 1f) foreach (var r in m_Corp) if (r != null) r.enabled = true;
++            if (m_LocU != inainte)
++            {
++                // the picture over him, whole, before he goes: never both half gone
++                SetCorp(1f - Mathf.SmoothStep(0f, 1f, (m_LocU - 0.5f) * 2f));
++                if (m_LocU >= 1f) foreach (var r in m_Corp) if (r != null) r.enabled = false;
++            }
++            m_InLoc.enabled = m_LocU > 0f;
++            var sb = m_InLoc.sprite.bounds;
++            float hc = b.size.y * m_LocParte, k = hc / sb.size.y;
++            float resp = Mathf.Sin(t * Mathf.PI * 2f / 3.4f);
++            float ky = k * (1f + 0.008f * resp), kx = k * (1f - 0.002f * resp);
++            float x = b.center.x + m_LocMuta * b.size.x;
++            m_InLoc.transform.position = new Vector3(x - sb.center.x * kx, b.min.y + sb.size.y * ky * 0.5f - sb.center.y * ky, 0f);
++            m_InLoc.transform.localScale = new Vector3(kx, ky, 1f);
++            var c = m_Nuanta;
++            c.a *= Mathf.SmoothStep(0f, 1f, m_LocU * 2f);
++            m_InLoc.color = c;
++        }
++    }
++}
+diff --git a/Assets/Scripts/Lupta/SemnePeCamp.cs b/Assets/Scripts/Lupta/SemnePeCamp.cs
+index a9e94ce..d0a6ded 100644
+--- a/Assets/Scripts/Lupta/SemnePeCamp.cs
++++ b/Assets/Scripts/Lupta/SemnePeCamp.cs
+@@ -13,7 +13,7 @@ namespace FangsHonor.Lupta
+     /// breathes slowly, in code, without bones (proposed by Claude). Raised by Vindecarea, a ray of light falls on him
+     /// and he stands again. Also the burnt marks the rays leave on the ground (<see cref="Arsura"/>).
+     /// </summary>
+-    public class SemnePeCamp : MonoBehaviour
++    public partial class SemnePeCamp : MonoBehaviour
+     {
+         InLupta m_L;
+         SpriteRenderer m_Scut, m_ScutHalou, m_Orbit, m_OrbitHalou, m_ImgCazut, m_Raza, m_Zid, m_Vanat, m_VanatMargine, m_VanatHalou;
+@@ -139,6 +139,7 @@ namespace FangsHonor.Lupta
+         bool Vazut()
+         {
+             if (m_Cazut >= 1f) return m_ImgCazut != null && m_ImgCazut.enabled;
++            if (m_InLoc != null && m_InLoc.enabled) return true;
+             foreach (var r in m_Corp) if (r != null && r.enabled) return true;
+             return false;
+         }
+@@ -197,6 +198,7 @@ namespace FangsHonor.Lupta
+             float t = Time.time + m_Faza;
+             float fata = m_L.aliat ? 1f : -1f;   // the side facing the foes
+             Nuanta(t, b, ef, vazut);
++            InLocul(t, b);
+ 
+             // the shield of light, in front of him, breathing a little and flickering; if it has a term, in its last round thinner and
+             // see-through (it always flickers, so that could not say it)
+@@ -337,7 +339,7 @@ namespace FangsHonor.Lupta
+                 float ky = k * (1f + 0.014f * resp), kx = k * (1f - 0.003f * resp);
+                 float jos = b.min.y - hc * 0.02f;
+                 float x = b.center.x;
+-                bool intors = !m_L.aliat;   // the images lie with the head behind him: a foe's is mirrored
++                bool intors = false;   // every fallen image is drawn on the side he fights from (a foe's faces left): never mirrored
+                 m_ImgCazut.transform.position = new Vector3(x - sb.center.x * kx * (intors ? -1f : 1f), jos + sb.size.y * ky * 0.5f - sb.center.y * ky, 0f);
+                 m_ImgCazut.transform.localScale = new Vector3(intors ? -kx : kx, ky, 1f);
+                 m_ImgCazut.color = new Color(1f, 1f, 1f, Mathf.Clamp01(m_Cazut) * Vizibil);
+@@ -355,6 +357,7 @@ namespace FangsHonor.Lupta
+         {
+             if (EsteCazut) yield break;
+             Masoara();
++            ScoateDinLoc(true);
+             EsteCazut = true;
+             var im = m_L != null && m_L.imagini != null ? m_L.imagini.cazut : null;
+             if (im == null || im.sprite == null)

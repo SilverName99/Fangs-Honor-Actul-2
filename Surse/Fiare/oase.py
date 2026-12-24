@@ -143,7 +143,9 @@ def schite(nume, spec, dosar, bucati, rig, animatie):
     def lat(q):
         return np.stack([np.linalg.norm(q[..., t[:, a], :] - q[..., t[:, b], :], axis=-1) for a, b in ((0, 1), (1, 2), (2, 0))], -1)
     intins = (lat(toate) / lat(v[None, :, :2]) - 1)
-    peste = np.abs(intins).max((0, 2))
+    c = v[t][:, :, :2].mean(1)
+    plin = cv2.blur(np.array(img)[..., 3], (17, 17))[np.clip((R.H - c[:, 1]).astype(int), 0, H - 1), np.clip(c[:, 0].astype(int), 0, W - 1)] > 60
+    peste = np.abs(intins).max((0, 2)) * plin   # only where there is something painted
     print(f"  cel mai mult se mișcă un punct: {mers.max():.1f} px; cel mai întins triunghi: {peste.max() * 100:.1f}%; întoarse pe dos: "
           + str(int(((lambda q: (q[:, t[:, 1], 0] - q[:, t[:, 0], 0]) * (q[:, t[:, 2], 1] - q[:, t[:, 0], 1]) - (q[:, t[:, 1], 1] - q[:, t[:, 0], 1]) * (q[:, t[:, 2], 0] - q[:, t[:, 0], 0]))(toate) >= 0).any(0).sum())))
     labe = [n for n in spec['bones'] if n.startswith('laba')]
@@ -151,7 +153,6 @@ def schite(nume, spec, dosar, bucati, rig, animatie):
         b = np.array(spec['bones'][n]['tail'], float)
         jos = np.argsort(np.hypot(v[:, 0] - b[0], v[:, 1] - (R.H - b[1])))[:4]
         print(f"  {n}: talpa se mișcă {np.abs(toate[:, jos] - v[None, jos, :2]).max():.2f} px")
-    c = v[t][:, :, :2].mean(1)
     for i in np.argsort(-peste)[:3]:
         print(f"  întins la ({c[i, 0]:.0f}, {R.H - c[i, 1]:.0f}): {peste[i] * 100:.1f}%")
 

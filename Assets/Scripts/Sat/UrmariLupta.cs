@@ -22,7 +22,7 @@ namespace FangsHonor.Sat
 
         /// <summary>After a defeat they wake with no less than half of their health and of their armour (the combat plan,
         /// 7.3): at 1 of 26 the next fight, whichever it was, was lost before it began.</summary>
-        public static int DupaInfrangere(int ramas, int intreg) => Mathf.Max(ramas, intreg / 2);
+        public static int DupaInfrangere(int ramas, int intreg) => Mathf.Max(ramas, (intreg + 1) / 2);
 
         /// <summary>That, in the news after a defeat.</summary>
         public const string RaniLegate = "Rănile sunt legate, dar nu vindecate.";

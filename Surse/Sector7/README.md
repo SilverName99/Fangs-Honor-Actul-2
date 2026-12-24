@@ -236,7 +236,7 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
 
 - **Ce ține garnizoana**: bucata de drum de dincolo de pod, `pod_piatra`–`satuc_drum` (câmpul 6 din `sector_bariera=`). Pe ea nu trece nimeni, din nicio parte, până nu cade garnizoana. Înainte era închis doar nodul podului, iar de la pod se pleca drept la sătuc, fără luptă.
 - **De la pod** se pleacă doar înapoi. „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, cu rândul „Ocolișul spre Sătucul cu cai pornește de aici.”; ocolișul de la pod ar fi ținut 12 zile fără oprire.
-- **Panoul garnizoanei**: „(Atacăm garnizoana.)”, „(Plecăm pe ocoliș.)”, „(Facem tabără aici.)” (până la pasul taberei, „(Mai așteptăm.)”). Fără taxă.
+- **Panoul garnizoanei**: „(Atacăm garnizoana.)”, „(Plecăm pe ocoliș.)”, „(Facem tabără aici.)”. Fără taxă. Noaptea și după ce cade bariera, textul, imaginea și prima alegere sunt altele.
   - Cât e deschis, Esc, clicul dreapta și iconița hărții nu schimbă vederea.
   - După noaptea de tabără (grupul așteaptă seara acolo), un clic pe pod îl deschide din nou; sub mouse scrie „Ești aici. Un clic: garnizoana.”
 - **Cardul podului**: butonul e „Mergi la pod”. Un rând spune ce mai rămâne după pod: „Apoi, până la Sătucul cu cai: încă o noapte în tabără, 3 rații. La pod alegi: lupți sau pleci pe ocoliș.”
@@ -256,6 +256,7 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
 - **Noaptea** (20:00–5:30): cei din palisadă își pierd prima tură, iar ai noștri au 10 precizie mai puțin. Dacă bariera căzuse dinainte, palisada e trează.
 - **Semne**: `pod_bariera`, `pod_liber`, `trofeu_steag` (steagul luat de Finn), `steag_aratat` (văzut de Berta).
 - **Textele** sunt în `Assets/Scripts/Sat/TextePod.cs`; valurile le citește `Inamicii.cs`. Textele nu numără orcii.
+- **Pentru probe, fără Unity**: `python _teste/revizie/unelte/simulator/cod/proba.py . podul` joacă podul cu codul jocului, de la panou până la vestea de după luptă.
 
 ### Sosirea, într-un singur loc (făcut, 25 decembrie 2026, în tura de noapte)
 
@@ -301,6 +302,7 @@ Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, pro
 | Cum se termină | Ce se întâmplă |
 |---|---|
 | Victorie | prada: lupul, o blană; mistrețul, 3 bucăți de carne friptă și o piele; orcul 3 monede, zdrobitorul 6, aruncătorul 3; garnizoana de la pod, 9 monede și o poțiune de viață la barieră, apoi 9 monede și magazia ei (6 carne friptă, 4 apă, 2 bere), oricâți ar fi ținut podul |
+| Retragere (la pod, în răgaz) | 2 ore; prada luată rămâne, iar cei căzuți rămân căzuți |
 | Fugă | 2 ore și 2 viață de fiecare om; de lupii de noapte, o rație în locul orelor |
 | Înfrângere | 2 rații și cel mult 10 monede; zorii zilei următoare, la ultimul loc de tabără (fără tabără încă: de unde a pornit drumul; la pod: pe malul dinspre Baum); fiecare cu cel puțin jumătate din viață și din armură |
 
