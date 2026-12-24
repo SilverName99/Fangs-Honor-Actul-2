@@ -598,6 +598,12 @@ Decis de autor:
   - călătorul și mistrețul tutorialului vin la prima ocazie și o singură dată;
   - somnul până dimineața într-un sat (și patul plătit de la hanul sătucului) reface și armura, și rănile purtate; odihna la foc dă înapoi 1 armură;
   - la podul cu garnizoană se poate face tabără („(Facem tabără aici.)”, în locul așteptării).
+- **Ținta și tura inamicului** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`):
+  - cu o abilitate aleasă și mouse-ul pe o țintă, un pergament spune șansa de a nimeri, dauna, criticul și cu cât rămâne ținta; la cele pe ai noștri, cât vindecă. Cifrele vin din aceeași funcție care dă zarul, cu vremea scăzută;
+  - la tura unui inamic, panoul de jos arată lovitura, ținta și șansa, înainte să lovească;
+  - la capătul fiecărei bare stau viața și armura în cifre; sub o treime (PROVIZORIU), viața e roșie;
+  - stările rele se văd primele, iar „+N” ține locul celor care nu încap;
+  - un vârf de aur stă deasupra celui la rând, iar inelele de sub aliații ajutați sunt verzi-aurii.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

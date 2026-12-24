@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(AICI))
 from compune import compune  # noqa: E402
 
 LUM = np.array([0.299, 0.587, 0.114], np.float32)
+EL = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
 
 
 # ---------------------------------------------------------------------------------------------------------------- tools
@@ -62,6 +63,55 @@ def forma(h, w, puncte, moale):
     m = np.zeros((h, w), np.uint8)
     cv2.fillPoly(m, [np.array([(int(x * w), int(y * h)) for x, y in puncte], np.int32)], 255)
     return cv2.GaussianBlur(m, (0, 0), max(0.4, moale * h)).astype(np.float32) / 255
+
+
+def _acelasi(d, g):
+    """what is known (g = 1) flows smoothly into what is not (g = 0): the picture halved again and again, then filled back"""
+    if min(g.shape) <= 2:
+        return np.broadcast_to((d * g[:, :, None]).sum((0, 1)) / max(float(g.sum()), 1e-6), d.shape).astype(np.float32)
+    dj, gj = cv2.pyrDown(d * g[:, :, None]), cv2.pyrDown(g)
+    jos = _acelasi((dj / np.maximum(gj, 1e-4)[:, :, None]).astype(np.float32), np.clip(gj * 2, 0, 1))
+    sus = cv2.resize(jos, (g.shape[1], g.shape[0]), interpolation=cv2.INTER_LINEAR)
+    return d * g[:, :, None] + sus * (1 - g[:, :, None])
+
+
+def _din(a, p, raza):
+    """the colour round each point, taken only from the pixels that count (p = 1)"""
+    s, g = cv2.GaussianBlur(a * p[:, :, None], (0, 0), raza), cv2.GaussianBlur(p, (0, 0), raza)
+    return _acelasi((s / np.maximum(g, 1e-4)[:, :, None]).astype(np.float32), np.clip(g * 12, 0, 1))
+
+
+def zona(h, w, puncte, moale):
+    """soft mask 0..1 (one channel) of a polygon given in pixels, to parts of a pixel; the softness is in pixels too"""
+    m = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(m, [np.int32(np.round(np.float32(puncte) * 8))], 255, cv2.LINE_AA, 3)
+    return cv2.GaussianBlur(m, (0, 0), max(0.4, moale)).astype(np.float32)[:, :, None] / 255
+
+
+def petic(b, a, puncte, dx, dy, moale=2.0, fir=0.0, tine=None, oglinda=None):
+    """covers a place of the picture b (a polygon, in its own pixels) with the piece of a that lies (dx, dy) away from it.
+    fir > 0 = only the grain finer than that is taken from there (weave, crust, stone), the light and the shade flow in from
+    round the place; tine = a map 0..1 that holds the piece back; oglinda = the axis x, if the piece is taken mirrored"""
+    h, w = b.shape[:2]
+    p = np.array(puncte, np.float32)
+    r = int(4 * moale + 3 * fir) + 14
+    x0, y0 = np.maximum(p.min(0).astype(int) - r, 0)
+    x1, y1 = np.minimum(p.max(0).astype(int) + r, (w, h))
+    m = zona(y1 - y0, x1 - x0, p - (x0, y0), moale)
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    q = cv2.remap(a, (xx if oglinda is None else 2 * oglinda - xx) + dx, yy + dy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    z = b[y0:y1, x0:x1]
+    if fir > 0:
+        afara = (m[:, :, 0] < 0.02).astype(np.float32)
+        g = cv2.GaussianBlur(afara, (0, 0), fir)
+        jur = _acelasi((cv2.GaussianBlur(z * afara[:, :, None], (0, 0), fir) / np.maximum(g, 1e-3)[:, :, None]).astype(np.float32),
+                       np.clip(g * 1.6 - 0.6, 0, 1))
+        baza = cv2.GaussianBlur(q, (0, 0), fir)
+        q = jur + (q - baza) * np.clip((jur @ LUM + 6) / (baza @ LUM + 6), 0.4, 1.8)[:, :, None]
+    if tine is not None:
+        m = m * (1 - tine[y0:y1, x0:x1, None])
+    b[y0:y1, x0:x1] = z * (1 - m) + q * m
+    return b
 
 
 def pensula(a, r, sectoare=8, q=6.0):
@@ -204,9 +254,66 @@ def capcane(im):
     return _im(a)
 
 
+def _cana(a, linie, latime=9.0):
+    """a bramble cane of the painting lifted off the dark behind it: its colours, what is cane (0..1) and where it lies"""
+    p = np.array(linie, np.float32)
+    x0, y0 = np.floor(p.min(0) - 22).astype(int)
+    x1, y1 = np.ceil(p.max(0) + 22).astype(int)
+    q, m = a[y0:y1, x0:x1], np.zeros((y1 - y0, x1 - x0), np.uint8)
+    cv2.polylines(m, [np.int32(np.round((p - (x0, y0)) * 8))], False, 255, int(2 * latime), cv2.LINE_AA, 3)
+    m = cv2.GaussianBlur(m, (0, 0), 1.5).astype(np.float32) / 255
+    l = q @ LUM + 0.35 * (q[:, :, 0] - q[:, :, 2])
+    fund = cv2.GaussianBlur(cv2.erode(cv2.GaussianBlur(l, (0, 0), 0.8), EL(15)), (0, 0), 5)
+    c = p[-1] - p[0]
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    t = np.clip(((xx - p[0][0]) * c[0] + (yy - p[0][1]) * c[1]) / (c @ c), 0, 1)       # 0 at the root, which is lost in the leaves
+    return (q * np.clip(0.45 + 1.8 * t, 0, 1)[:, :, None], np.clip((l - fund - 16) / 44, 0, 1) * m * np.clip(t * 7, 0, 1),
+            p[[0, -1]] - (x0, y0))
+
+
+def _pune_cana(b, cana, de, la, lumina, oglinda=False):
+    """the cane laid down so that its root comes to `de` and its tip to `la`"""
+    q, af, f = cana
+    k = -1.0 if oglinda else 1.0
+    r = complex(la[0] - de[0], la[1] - de[1]) / complex(f[1][0] - f[0][0], (f[1][1] - f[0][1]) * k)
+    R = np.float32([[r.real, -r.imag * k], [r.imag, r.real * k]])
+    colt = np.float32([[0, 0], [q.shape[1], 0], [0, q.shape[0]], [q.shape[1], q.shape[0]]]) - f[0]
+    c = colt @ R.T + np.float32(de)
+    x0, y0 = np.floor(c.min(0)).astype(int)
+    x1, y1 = np.ceil(c.max(0)).astype(int)
+    M = np.hstack([R, (np.float32(de) - (x0, y0) - R @ f[0])[:, None]]).astype(np.float32)
+    v = cv2.warpAffine(np.dstack([q * af[:, :, None], af]), M, (x1 - x0, y1 - y0), flags=cv2.INTER_AREA if abs(r) < 1 else cv2.INTER_CUBIC)
+    al, z = np.clip(v[:, :, 3:], 0, 1), b[y0:y1, x0:x1]
+    umbra = cv2.GaussianBlur(np.roll(al[:, :, 0], 4, 0), (0, 0), 2.4)[:, :, None] * 0.34
+    b[y0:y1, x0:x1] = z * (1 - umbra) * (1 - al) + np.clip(v[:, :, :3] * lumina, 0, 255)
+    return b
+
+
 def fag_cazut(im):
-    """Act 1's forest is very dark: the shadows are opened a little, so that the picture reads in the small panel"""
-    return _im(ton(_f(im), 0.82, 1.03))
+    """the beech's own boughs, driven into the ground, in place of the stakes of the first picture (fag_cazut_2.png: the first one
+    edited under the trunk; only what changed is taken from it). By code: the tips that lay flat on the path go into torn
+    earth, as the others do; the bough at the left no longer turns into the bramble beside it; canes of that bramble grow at
+    the right end too. Act 1's forest is very dark: the shadows are opened a little, so that the picture reads in the small
+    panel. The numbers are pixels of the 2720x1530 picture"""
+    a = _f(compune(im.convert('RGB'), Image.open(os.path.join(AICI, 'generate', 'fag_cazut_2.png')), prag=6, creste=18, minim=800)[0])
+    b = a.copy()
+    for dx, dy, p in ((146, 2, [(1050, 1037), (1058, 1034), (1070, 1033), (1080, 1035), (1092, 1035), (1100, 1040), (1098, 1048), (1084, 1052), (1064, 1052), (1052, 1047)]),
+                      (172, 12, [(1064, 1008), (1078, 1003), (1093, 1001), (1096, 1008), (1088, 1016), (1076, 1022), (1064, 1020)]),
+                      (-150, -2, [(1352, 1045), (1366, 1041), (1380, 1036), (1393, 1036), (1396, 1044), (1388, 1053), (1372, 1059), (1356, 1057)]),
+                      (62, 30, [(1670, 1068), (1680, 1063), (1692, 1066), (1706, 1068), (1718, 1072), (1714, 1080), (1696, 1084), (1676, 1082)]),
+                      (206, 4, [(988, 1033), (1000, 1030), (1010, 1033), (1012, 1041), (1000, 1045), (988, 1042)]),
+                      (-66, 42, [(878, 913), (896, 914), (912, 920), (913, 929), (906, 935), (892, 931), (880, 928)])):
+        b = petic(b, a, p, dx, dy, 1.8)
+    c1 = _cana(a, [(690, 899.5), (720, 901), (740, 909), (760, 921), (775, 937), (786, 954)])            # two canes of the bramble at the left
+    c2 = _cana(a, [(803, 940), (820, 931), (840, 925.5), (860, 921.5), (884, 922)])
+    b = _pune_cana(b, c2, (866, 922.5), (946, 951), 1.0)                                                  # the second one goes on over the bough
+    for c, de, la, og, lum in ((c2, (2172, 1002), (2296, 938), False, 0.92), (c2, (2254, 1030), (2126, 966), True, 0.84),
+                               (c1, (2204, 924), (2330, 1000), False, 0.86), (c2, (2356, 1040), (2386, 912), False, 0.76),
+                               (c1, (2096, 1046), (2196, 1092), False, 0.70), (c2, (2064, 1104), (2184, 1046), False, 0.82),
+                               (c1, (2300, 958), (2420, 1040), False, 0.72), (c2, (2300, 1080), (2190, 1040), True, 0.74),
+                               (c2, (2226, 960), (2090, 926), True, 0.70)):
+        b = _pune_cana(b, c, de, la, lum, og)
+    return _im(ton(b, 0.82, 1.03))
 
 
 def vanatori(im):
@@ -214,7 +321,11 @@ def vanatori(im):
 
 
 def apa_rea(im):
-    return _im(ton(_f(im), 0.81, 1.02))
+    """grass over the pale stub on the doe's forehead, that looked like a cut horn"""
+    a = _f(im)
+    a = petic(a, a.copy(), [(658, 1026), (668, 1024), (681, 1028), (684.5, 1030.5), (680, 1035), (676, 1040), (672, 1046), (668.5, 1052.5), (665, 1059.5),
+                            (661, 1066.5), (657, 1073), (654, 1077), (649, 1073), (648, 1060), (649, 1047), (654, 1040), (656, 1032)], -52, -38, 0.9)
+    return _im(ton(a, 0.81, 1.02))
 
 
 def foc_miriste(im):
@@ -301,8 +412,35 @@ def talpi(im):
 
 
 def merinde_ude(im):
-    """a fine, thick rain over it; the loaf on top is darker, as it is soaked"""
+    """a fine, thick rain over it; the loaf on top is darker, as it is soaked. Before the rain, the pale spots that shone like foil
+    on the sack and on the loaves take the weave and the crust from beside them: (dx, dy) of the good piece, then the place"""
     a = _f(im)
+    for dx, dy, p in (
+        (30, -18, [(1070, 560), (1083, 550), (1094, 556), (1106, 570), (1116, 586), (1122, 602), (1118, 611), (1106, 604), (1092, 588), (1078, 572)]),
+        (-66, -12, [(1476, 490), (1490, 485), (1506, 485), (1520, 479), (1528, 481), (1520, 496), (1508, 508), (1498, 516), (1488, 511), (1476, 508)]),
+        (2, -47, [(1418, 532), (1428, 520), (1436, 507), (1450, 504), (1464, 511), (1474, 514), (1470, 524), (1456, 538), (1444, 546), (1442, 555), (1432, 561), (1424, 551), (1417, 544)]),
+        (6, 27, [(1716, 588), (1722, 581), (1740, 583), (1756, 579), (1770, 569), (1784, 565), (1790, 572), (1780, 582), (1764, 593), (1750, 603), (1736, 607), (1722, 601)]),
+        (-14, 0, [(993, 908), (1008, 905), (1009, 914), (996, 919)]),
+        (-4, 52, [(957, 858), (966, 847), (978, 840), (990, 839), (1004, 837), (1014, 833), (1021, 837), (1031, 848), (1035, 858), (1030, 867), (1018, 875), (1008, 883), (996, 889), (984, 887), (974, 879), (961, 868)]),
+        (58, 46, [(1197, 1048), (1208, 1035), (1214, 1021), (1218, 1009), (1232, 1005), (1250, 1007), (1258, 1010), (1263, 1015), (1272, 1010), (1277, 1020), (1273, 1032), (1279, 1046), (1266, 1055), (1250, 1061), (1234, 1067), (1220, 1067), (1207, 1063)]),
+        (4, 13, [(1275, 1020), (1300, 1020), (1302, 1030), (1275, 1031)]),
+        (-46, 6, [(1158, 1010), (1166, 997), (1180, 999), (1192, 1010), (1197, 1022), (1191, 1037), (1178, 1047), (1164, 1047), (1157, 1030)]),
+        (44, 6, [(1595, 1016), (1612, 1011), (1620, 1023), (1625, 1050), (1631, 1072), (1633, 1093), (1620, 1091), (1608, 1079), (1597, 1072), (1595, 1050)]),
+        (-36, 14, [(1558, 1036), (1568, 1029), (1577, 1036), (1581, 1052), (1581, 1073), (1568, 1073), (1559, 1060)]),
+        (36, -2, [(1533, 1013), (1546, 1008), (1557, 1020), (1559, 1040), (1552, 1055), (1541, 1048), (1535, 1030)]),
+        (2, -36, [(1754, 925), (1768, 921), (1782, 929), (1800, 925), (1812, 929), (1823, 945), (1831, 952), (1827, 961), (1814, 965), (1800, 962), (1790, 958), (1776, 949), (1762, 939)]),
+        (-22, 0, [(1776, 944), (1790, 946), (1799, 958), (1801, 975), (1793, 977), (1783, 963)]),
+        (-14, 2, [(1757, 964), (1765, 963), (1773, 974), (1774, 987), (1768, 996), (1763, 985)]),
+        (24, -3, [(1693, 966), (1700, 963), (1714, 965), (1717, 978), (1713, 993), (1704, 998), (1692, 995), (1680, 992), (1684, 982), (1692, 976)]),
+        (-34, 34, [(1481, 942), (1485, 935), (1494, 930), (1503, 929), (1509, 936), (1507, 945), (1498, 950), (1488, 953), (1481, 950)]),
+        (-20, 6, [(1474, 922), (1478, 912), (1486, 912), (1491, 918), (1487, 926), (1477, 929)]),
+        (20, -4, [(1251, 830), (1257, 822), (1262, 813), (1269, 813), (1268, 826), (1268, 842), (1271, 856), (1277, 872), (1272, 877), (1263, 864), (1257, 848), (1252, 838)]),
+        (-22, 0, [(1307, 846), (1320, 841), (1323, 860), (1319, 877), (1307, 872)]),
+        (-4, -26, [(1538, 862), (1543, 852), (1550, 848), (1559, 852), (1560, 862), (1554, 870), (1544, 871), (1538, 867)]),
+        (-20, -26, [(1571, 862), (1582, 845), (1588, 834), (1597, 837), (1594, 850), (1585, 862), (1576, 868)]),
+        (24, 2, [(1263, 976), (1269, 967), (1271, 957), (1281, 961), (1282, 974), (1275, 985), (1265, 987)]),
+    ):
+        a = petic(a, a.copy(), p, dx, dy, 1.6, 7.0)
     h, w = a.shape[:2]
     m = forma(h, w, [(0.450, 0.47), (0.470, 0.43), (0.520, 0.41), (0.565, 0.43), (0.592, 0.48), (0.590, 0.54), (0.555, 0.58), (0.500, 0.58), (0.458, 0.54)], 0.010)[:, :, None]
     ud = ton(a, 1.30, 0.94, 0.80, (0.97, 1.0, 1.03))
@@ -326,115 +464,212 @@ def rupere_nori(im):
     return _im(ploaie(a, 1.15, 0.80, 0.26, 0.08, 11, 9, (0.60, 1.0), 0.85))
 
 
+def _donita(a):
+    """the pail cut out along its edge, moved 162 px to the left and 42 px up; the numbers are pixels of loc_stana_1.png"""
+    h, w = a.shape[:2]
+    contur = [(1970, 1147), (1971.5, 1143), (1976, 1140.5), (1984, 1138), (1996, 1136.8), (2010, 1135.8), (2024, 1135.4), (2038, 1136.2), (2050, 1138), (2060, 1140.5),
+              (2067, 1143.5), (2071, 1146.5), (2073, 1151), (2075, 1157), (2079, 1165), (2085, 1175), (2081, 1176.5), (2083, 1183), (2081, 1187), (2078, 1188), (2080, 1192),
+              (2075, 1190), (2073.5, 1193), (2072, 1205), (2071, 1220), (2070, 1235), (2068.2, 1245.4), (2063.6, 1252), (2053.8, 1258), (2042, 1262), (2030, 1263.4),
+              (2016, 1262.9), (2003, 1261), (1991.2, 1257.5), (1982.4, 1252.2), (1978.4, 1246.6), (1976.5, 1238), (1975, 1222), (1973, 1200), (1972, 1188), (1969, 1189),
+              (1966, 1199), (1964, 1190), (1961, 1182), (1957.5, 1177), (1960, 1171), (1964, 1163), (1968, 1155)]
+    # the pail without the blades of grass that cross its foot
+    c = petic(a.copy(), a, [(2039, 1236), (2044, 1235), (2050, 1243), (2054, 1250), (2050, 1252), (2046, 1250), (2042, 1243)], -13, -1, 1.0)
+    umbrit = a * np.interp(np.arange(w), [1984, 2022], [0.50, 0.86]).astype(np.float32)[None, :, None]
+    c = petic(c, umbrit, [(2025, 1254), (2046, 1252), (2050, 1248), (2063, 1245), (2066, 1256), (2050, 1268), (2025, 1270)], 0, 0, 1.0, oglinda=2023)
+    # its old place: the door post goes on down, a log from three rows higher, stones and grass from the left of the door, the slab
+    b = petic(a.copy(), a, [(1954, 1134), (1979.5, 1134), (1979.5, 1206), (1970, 1208), (1954, 1206)], 0, -58, 1.2)
+    b = petic(b, a, [(1978.5, 1131), (2072, 1131), (2077, 1142), (2083, 1162), (2088, 1180), (2090, 1190), (1978.5, 1190)], 0, -191, 1.2)
+    b = petic(b, a, [(1966, 1190), (2082, 1189), (2080, 1204), (2076, 1216), (2076, 1252), (1980, 1252), (1968, 1240)], -325, -42, 2.0)
+    b = petic(b, a, [(1972, 1249), (2012, 1252), (2078, 1248), (2084, 1256), (2064, 1263), (2040, 1268), (2010, 1267.5), (1988, 1263), (1974, 1254)], -165, -37, 1.6)
+    fire = np.clip((cv2.GaussianBlur(a, (0, 0), 0.8) @ LUM - 62) / 24, 0, 1)                             # the pale blades over its old shadow stay
+    b = petic(b, a, [(2068, 1228), (2092, 1230), (2114, 1236), (2122, 1250), (2116, 1264), (2094, 1262), (2078, 1254), (2070, 1246)], -424, -44, 3.0, 0.0, fire)
+    # the new shadow on the slab, darkest where the pail touches it
+    for p, moale, cul in (([(1840, 1222), (1872, 1227), (1900, 1224), (1945, 1219), (1984, 1214), (1998, 1206), (1992, 1196), (1962, 1191), (1925, 1190), (1900, 1194), (1880, 1204)], 2.6, (0.44, 0.47, 0.52)),
+                          ([(1812, 1212), (1822, 1221), (1848, 1226), (1870, 1227), (1894, 1222), (1910, 1212), (1900, 1204), (1820, 1204)], 1.6, (0.65, 0.65, 0.65))):
+        b = b * (1 - zona(h, w, p, moale) * (1 - np.array(cul, np.float32)))
+    return petic(b, c, [(x - 162, y - 42) for x, y in contur], 162, 42, 0.7)
+
+
 def loc_stana(im):
     """the two dogs bark (loc_stana_2.png: the part round them, twice as large, edited once more; only the dogs are taken from
-    it); the light of the gate's own picture: a little lower and earthier"""
+    it); the pail with its cloth stands on the slab before the door, as the text says, and its old place is covered with logs,
+    stones and grass; the light of the gate's own picture: a little lower and earthier"""
     c = (170, 765, 1530, 1530)
-    k = im.width / 2720
-    c = tuple(int(round(v * k)) for v in c)
     caini = Image.open(os.path.join(AICI, 'generate', 'loc_stana_2.png')).convert('RGB')
     im = im.convert('RGB')
-    im.paste(compune(im.crop(c), caini, prag=16, creste=9, pana=3, minim=1500, doar=[tuple(int(v * k) for v in (330, 230, 990, 610))])[0], c[:2])
-    return _im(ton(_f(im), 1.12, 1.0, 0.92, (1.0, 0.98, 0.94)))
+    im.paste(compune(im.crop(c), caini, prag=16, creste=9, pana=3, minim=1500, doar=[(330, 230, 990, 610)])[0], c[:2])
+    return _im(ton(_donita(_f(im)), 1.12, 1.0, 0.92, (1.0, 0.98, 0.94)))
+
+
+# the outline of the hill's edge in loc_muchie_1.png, traced by hand, with its stones (pixels)
+CREASTA = [(520, 1262), (560, 1242), (575, 1242), (579, 1215), (581, 1193), (590, 1186), (598, 1181), (606, 1176), (618, 1172), (628, 1164), (640, 1158), (652, 1154), (668, 1154), (680, 1151), (686, 1141), (700, 1140), (715, 1134),
+ (735, 1126), (745, 1118), (760, 1108), (775, 1100), (790, 1095), (800, 1086), (812, 1076), (825, 1068), (840, 1060), (860, 1046), (880, 1034), (892, 1031), (905, 1026), (920, 1021), (930, 1012), (945, 1005), (958, 1000), (968, 992), (975, 988), (985, 992),
+ (995, 996), (1015, 995), (1030, 991), (1037, 990), (1045, 993), (1056, 985), (1064, 990), (1075, 991), (1090, 985), (1098, 981), (1105, 984), (1115, 979), (1128, 973), (1132, 980), (1140, 980), (1150, 976), (1160, 976), (1165, 980), (1180, 979),
+ (1195, 977), (1210, 976), (1222, 973), (1232, 971), (1240, 974), (1265, 974), (1280, 974), (1290, 971), (1305, 973), (1320, 975), (1340, 977), (1360, 976), (1380, 975), (1400, 977), (1420, 976), (1432, 973), (1440, 977), (1460, 975), (1470, 968),
+ (1480, 964), (1490, 960), (1500, 959), (1510, 965), (1515, 962), (1525, 956), (1540, 959), (1555, 960), (1570, 959), (1585, 958), (1600, 957), (1630, 957), (1645, 953), (1660, 950), (1672, 949), (1680, 953), (1700, 956), (1708, 950), (1716, 948),
+ (1724, 952), (1735, 949), (1745, 948), (1755, 952), (1765, 949), (1795, 948), (1805, 944), (1820, 943), (1832, 941), (1842, 940), (1850, 941), (1856, 944), (1865, 941), (1880, 940), (1890, 941), (1898, 944), (1904, 935), (1915, 935), (1925, 938),
+ (1940, 939), (1955, 937), (1970, 937), (1982, 938), (1992, 933), (2002, 929), (2008, 930), (2018, 934), (2030, 936), (2045, 934), (2060, 931), (2075, 932), (2090, 930), (2100, 925), (2112, 920), (2122, 917), (2135, 922), (2142, 925), (2152, 920),
+ (2162, 915), (2174, 912), (2184, 917), (2192, 919), (2205, 917), (2220, 916), (2228, 914), (2238, 908), (2247, 905), (2258, 906), (2266, 910), (2280, 910), (2285, 906), (2296, 903), (2308, 901), (2320, 902), (2326, 893), (2334, 893), (2342, 900),
+ (2355, 901), (2370, 898), (2385, 897), (2398, 892), (2412, 890), (2425, 892), (2440, 892), (2455, 893), (2468, 892), (2478, 890), (2486, 887), (2496, 885), (2502, 885), (2510, 880), (2520, 874), (2526, 870), (2531, 868), (2537, 863), (2545, 861),
+ (2556, 865), (2566, 862), (2580, 860), (2600, 856), (2620, 855), (2640, 852), (2655, 850), (2670, 848), (2685, 843), (2700, 842), (2715, 839), (2720, 838)]
+
+
+def _smocuri(b, linie, x0, x1, cate, samanta):
+    """tufts of dry grass along an edge, thin and dark against the mist behind it"""
+    h, w = b.shape[:2]
+    rng, k = np.random.default_rng(samanta), 6
+    lx, ly = [p[0] for p in linie], [p[1] for p in linie]
+    for _ in range(cate):
+        cx, lat, inalt = rng.uniform(x0, x1), rng.uniform(4, 15), rng.uniform(8, 22) * rng.choice([0.6, 1.0, 1.0, 1.2])
+        X, Y, L, H = int(cx) - 48, int(np.interp(cx, lx, ly)) - 46, 96, 60
+        strat, acop = np.zeros((H, L, 3), np.float32), np.zeros((H, L), np.float32)
+        fire = rng.integers(6, 15)
+        if X < 0 or X + L > w:
+            continue
+        for _ in range(fire):
+            bx = cx + rng.normal(0, lat)
+            by = float(np.interp(bx, lx, ly)) + rng.uniform(1.0, 4.5)
+            plec, l, t = rng.normal(0.10, 0.42), inalt * rng.uniform(0.45, 1.15), np.linspace(0, 1, 10)
+            px, py = bx - X + plec * l * t ** 1.8, by - Y - l * (t - 0.20 * abs(plec) * t ** 2)
+            c, gros = np.zeros((H * k, L * k), np.uint8), rng.uniform(0.75, 1.35)
+            for i in range(9):
+                cv2.line(c, (int(px[i] * k), int(py[i] * k)), (int(px[i + 1] * k), int(py[i + 1] * k)), 255, max(1, int(round(gros * (1 - 0.72 * t[i]) * k))), cv2.LINE_AA)
+            m = cv2.resize(c, (L, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255 * rng.uniform(0.62, 0.95)
+            f, sus = rng.uniform(0, 1) ** 1.8, np.clip((by - Y - np.arange(H)) / max(l, 1), 0, 1)[:, None, None]      # darker at the root
+            cul = (np.float32([52, 42, 33]) * (1 - f) + np.float32([118, 96, 70]) * f) * (0.72 + 0.45 * sus)
+            strat, acop = strat * (1 - m[:, :, None]) + cul * m[:, :, None], 1 - (1 - acop) * (1 - m)
+        z = b[Y:Y + H, X:X + L]
+        b[Y:Y + H, X:X + L] = z * (1 - acop[:, :, None]) + strat
+    return b
 
 
 def loc_muchie(im):
-    """mist rises behind the edge of the hill, so that the crag with the castle stands far off in the valley"""
+    """the foot of the crag is laid again from the castle's own picture (locuri/mari/castel.png), with its one path; mist rises
+    behind the edge of the hill, so that the crag stands far off in the valley: it stops on the edge's real outline, with its
+    stones and tufts of grass in front"""
     a = _f(im)
     h, w = a.shape[:2]
+    k, X, Y = 0.425, (lambda x: 1451 + (x - 930) * 0.425), (lambda y: 531 + (y - 60) * 0.425)            # from castel.png to this picture
+    cas = np.asarray(Image.open(os.path.join(AICI, '..', 'locuri', 'mari', 'castel.png')).convert('RGB'))
+    cas = cv2.warpAffine(cas, np.float32([[k, 0, X(0)], [0, k, Y(0)]]), (w, h), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    m = zona(h, w, [(X(x), Y(y)) for x, y in ((700, 470), (860, 400), (1000, 372), (1240, 372), (1480, 430), (1640, 440), (1830, 520), (1900, 700), (1860, 800), (1500, 800),
+                                              (1000, 800), (640, 770), (520, 700), (520, 560))], 14)
+    z = m[:, :, 0] > 0.5
+    a = a * (1 - m) + ((cas - cas[z].mean(0)) * (a[z].std(0) / cas[z].std(0)) + a[z].mean(0)) * m
+    # what was left of the painting's own two paths, and the bank of a stream at the crag's right: under the shrubs of the slope
+    V, o = (lambda p: [(1150 + x / 1.7, 480 + y / 1.7) for x, y in p]), a.copy()
+    a = petic(a, o, V([(505, 612), (560, 606), (622, 618), (612, 650), (585, 690), (548, 735), (505, 762), (470, 748), (468, 716), (505, 690), (520, 660)]), 62, 14, 4.0)
+    a = petic(a, o, V([(1035, 640), (1075, 612), (1118, 630), (1122, 690), (1165, 715), (1222, 738), (1222, 768), (1150, 792), (1128, 762), (1090, 735), (1050, 700)]), -92, -4, 4.0)
+    a = petic(a, o, V([(935, 606), (1000, 600), (1085, 608), (1095, 640), (1060, 690), (1010, 668), (960, 640)]), -160, 4, 4.0)
+    a = petic(a, a.copy(), V([(1075, 575), (1130, 566), (1200, 570), (1222, 600), (1210, 642), (1130, 650), (1080, 625)]), 66, 6, 5.0)
+    a = petic(a, a.copy(), [(1380.5, 697), (1382, 688), (1387, 680), (1390, 672), (1393.5, 664), (1396, 657.5), (1399, 657.5), (1401, 665), (1404, 673), (1407.5, 680),
+                            (1407, 685), (1401.5, 688), (1400, 693), (1396, 698), (1388, 701)], -40, 4, 1.6, 7.0)                 # one of two twin firs, into the haze
+    # the mist: thickest behind the edge, up to its outline
     u, v = _uv(h, w)
-    lin = np.interp(u[0], [0.0, 0.175, 0.21, 0.25, 0.30, 0.335, 0.37, 0.42, 0.50, 0.58, 0.66, 0.72, 0.80, 0.87, 0.94, 1.0],
-                    [1.0, 1.00, 0.80, 0.745, 0.71, 0.665, 0.645, 0.637, 0.632, 0.628, 0.616, 0.606, 0.592, 0.580, 0.568, 0.553]).astype(np.float32)[None, :]
-    vale = np.clip((lin - v) / 0.006, 0, 1)
-    n = rasucit(nori(h, w, 5, 0.20, 6, 2.2), 9, 0.10)
-    c = np.exp(-np.clip(lin - v, 0, 1) / (0.055 + 0.055 * n)) * (0.78 + 0.45 * n)
+    muchie = np.interp(np.arange(w), [0, 476] + [p[0] for p in CREASTA], [h, h] + [p[1] for p in CREASTA]).astype(np.float32)
+    lin = cv2.GaussianBlur(muchie[None, :], (0, 0), 34, borderType=cv2.BORDER_REPLICATE) / h
+    vale = np.where(np.arange(w)[None, :] < 540, np.clip((lin - v) / 0.006, 0, 1),
+                    1 - zona(h, w, [(520, 1530)] + CREASTA + [(2760, 838), (2760, 1530)], 0.9)[:, :, 0]).astype(np.float32)
+    n, n2 = rasucit(nori(h, w, 5, 0.20, 6, 2.2), 9, 0.10), rasucit(nori(h, w, 15, 0.075, 5, 3.6), 19, 0.07)
+    c = np.exp(-np.clip(lin - v, 0, 1) / (0.055 + 0.055 * n)) * (0.74 + 0.40 * n)
     c *= np.interp(u, [0.0, 0.28, 0.36, 0.55, 0.78, 1.0], [0.0, 0.25, 0.95, 1.0, 0.85, 0.55])
-    c = (np.clip(c, 0, 0.95) * vale)[:, :, None]
+    jos = np.clip((v - 0.556 + 0.060 * (n2 - 0.5)) / 0.075, 0, 1) ** 1.2 * np.exp(-((u - 0.605) / 0.125) ** 4) * (0.58 + 0.42 * n)
+    c = 1 - (1 - np.clip(c, 0, 0.90)) * (1 - 0.72 * np.clip(jos, 0, 1))
+    c = (np.clip(c * (0.90 + 0.16 * n2), 0, 0.94) * vale)[:, :, None]
     deal = np.exp(-(((u - 0.575) / 0.12) ** 2 + ((v - 0.50) / 0.17) ** 2)) * vale
     val = np.clip(0.26 * deal + 0.06 * vale, 0, 1)[:, :, None]
     a = a * (1 - val) + np.array([150, 141, 140], np.float32) * val
-    a = a * (1 - c) + np.array([158, 149, 147], np.float32) * c
-    return _im(ton(a, 1.10))
+    a = a * (1 - c) + np.array([158, 149, 147], np.float32) * (0.955 + 0.09 * n2)[:, :, None] * c
+    return _im(ton(_smocuri(a, CREASTA, 1010, 2660, 70, 8), 1.10))
+
+
+def _frunze(b, cutie):
+    """the edges of the leaves against the fog laid again, without the dark line round them and the pale one beside it: two clean
+    layers, the leaf's own colour and what lies behind it (fog, trunks in the fog), meet on the leaf's real edge"""
+    x0, y0, x1, y1 = cutie
+    z = b[y0:y1, x0:x1].copy()
+    l, rb = z @ LUM, z[:, :, 0] - z[:, :, 2]
+    spate = ((cv2.GaussianBlur(l, (0, 0), 1.2) > 98) & (cv2.GaussianBlur(rb, (0, 0), 1.2) < 8)).astype(np.uint8)
+    spate = cv2.morphologyEx(spate, cv2.MORPH_OPEN, EL(5))
+    S0 = _din(z, spate.astype(np.float32), 6.0)
+    planta = np.clip((np.maximum(S0 @ LUM - l, rb - (S0[:, :, 0] - S0[:, :, 2])) - 14) / 18, 0, 1)       # what stands in front
+    S1 = _din(z, (spate * (cv2.dilate((planta > 0.3).astype(np.uint8), EL(9)) == 0)).astype(np.float32), 3.0)
+    m = np.zeros_like(l)                                       # the dark line: closed up, it takes the colour of a leaf, not of the fog
+    for d in (5, 7, 9):
+        li, lr = cv2.morphologyEx(l, cv2.MORPH_CLOSE, EL(d)), cv2.morphologyEx(rb, cv2.MORPH_CLOSE, EL(d))
+        m = np.maximum(m, np.clip((li - l - 8) / 14, 0, 1) * np.clip((lr - 14) / 12, 0, 1) * (li < S0 @ LUM - 12))
+    m *= cv2.dilate(spate, EL(11))
+    frunza = ((planta > 0.6) & (rb > 20) & (l > 56) & (m < 0.25)).astype(np.uint8)
+    m = np.clip(cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8) * 1.5, 0, 1)[:, :, None]
+    miez = z * (1 - m) + _din(z, frunza.astype(np.float32), 1.6) * m
+    A = cv2.GaussianBlur(planta.astype(np.float32), (0, 0), 0.75)[:, :, None]
+    pl = (planta > 0.5).astype(np.uint8)
+    banda = cv2.dilate(cv2.dilate(pl, EL(3)) - cv2.erode(pl, EL(3)), EL(13)) * cv2.dilate(cv2.morphologyEx(frunza, cv2.MORPH_OPEN, EL(3)), EL(19))
+    banda = cv2.GaussianBlur(banda.astype(np.float32), (0, 0), 1.8)[:, :, None]
+    b[y0:y1, x0:x1] = z * (1 - banda) + (S1 * (1 - A) + miez * A) * banda
+    return b
+
+
+# the two edges of the left path and of the right one, and how wide the middle path is, by height (pixels of ceata_deasa_2.png)
+POTECI_Y = [700, 750, 800, 850, 900, 950, 1000, 1060, 1120]
+STANGA = ([338, 340, 347, 355, 392, 407, 430, 480, 540], [432, 435, 442, 490, 525, 565, 600, 642, 684])
+DREAPTA = ([2064, 2062, 2057, 2015, 1975, 1940, 1910, 1874, 1838], [2160, 2158, 2152, 2144, 2108, 2092, 2070, 2020, 1960])
+MIJLOC, LATIME = 1372, [90, 96, 108, 126, 148, 168, 196, 236, 280]
+
+
+def _trei_poteci(a):
+    """the three paths look the same: the middle one gets the banks of the other two (at the left those of the right path, at the
+    right those of the left path), bent to run straight on; the trodden ground of the left path is laid on the other two from
+    nearer or farther, so that no leaf lies in the same place twice"""
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    y = np.arange(h, dtype=np.float32)
+    lin = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    pe = lambda q, ys=y: np.interp(ys, POTECI_Y, q)[:, None]
+    ia = lambda mx, my: cv2.remap(a, mx.astype(np.float32), np.broadcast_to(my[:, None], mx.shape).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    lat = pe(LATIME)
+    val = (5 * np.sin(y / 23.0) + 4 * np.sin(y / 9.5 + 1))[:, None]
+    ml, mr = MIJLOC - lat / 2, MIJLOC + lat / 2
+    y2 = y + 27 * np.sin(np.pi * np.clip((y - 748) / 312, 0, 1))
+    t = lin((xx - MIJLOC) / (0.40 * lat) + 0.5)[:, :, None]
+    q = ia(pe(DREAPTA[0]) + (xx - ml) + val * 0.5, y) * (1 - t) + ia(pe(STANGA[1], y2) + (xx - mr) - val, y2) * t
+    d = np.maximum(ml - xx, xx - mr)                           # how far into the ferns
+    m = (lin(1 - (d - 40) / 56) * lin((yy - 716) / (60 + 76 * lin((d + 12) / 50))) * lin((1060 - yy) / 90))[:, :, None]
+    b = a * (1 - m) + q * m
+    drept = [np.array([MIJLOC + s * v / 2 for v in LATIME]) for s in (-1, 1)]
+    for (st, dr), muta, jos, oglinda in ((drept, -30, 1070, False), (DREAPTA, 34, 1110, True)):
+        tl, tr, y2 = pe(st), pe(dr), y + muta
+        r = (xx - tl) / (tr - tl)
+        q = ia(pe(STANGA[0], y2) + (1 - r if oglinda else r) * (pe(STANGA[1], y2) - pe(STANGA[0], y2)), y2)
+        q = cv2.GaussianBlur(b, (0, 0), 13) + (q - cv2.GaussianBlur(q, (0, 0), 13))                      # the light and the fog stay those of the place
+        m = (lin((np.minimum(xx - tl, tr - xx) - 2) / 24) * lin((yy - 726) / 50) * lin((jos - yy) / 70))[:, :, None]
+        b = b * (1 - m) + q * m
+    return b
 
 
 def ceata_deasa(im):
-    """the thick fog: a map of how far each thing stands, traced by hand (the numbers are pixels of the 1600x900 view), from
-    the far trees to the near trunks; the three paths end alike, each swallowed after a few steps"""
-    o = _f(im)
-    h, w = o.shape[:2]
-    s = w / 1600
+    """the fog and the three alike paths are painted (ceata_deasa_2.png, made from ceata_deasa_1.png); by code only: the foot of
+    the tree at the right, where the fog was cut straight, painted again from the dry picture under one even fog; the edges
+    of the leaves; the three paths. The numbers are pixels of the 2720x1530 picture"""
+    a, o = _f(im), _f(Image.open(os.path.join(AICI, 'generate', 'ceata_deasa_1.png')))
+    h, w = a.shape[:2]
+    o1 = np.dstack([o, np.ones((h, w), np.float32)])
+
+    def ca_in_ceata(cutii):
+        """how the dry painting turns into the foggy one in those boxes: a matrix, by least squares"""
+        ne = lambda p: cv2.GaussianBlur(p, (0, 0), 0.8)
+        u, v = [np.concatenate([p[y0:y1, x0:x1].reshape(-1, p.shape[2]) for x0, y0, x1, y1 in cutii]) for p in (ne(o1), ne(a))]
+        return o1 @ np.linalg.lstsq(u, v, rcond=None)[0].astype(np.float32)
+    trunchi = ca_in_ceata([(2230, 850, 2300, 960), (2150, 960, 2230, 1040)])
+    ferigi = ca_in_ceata([(2390, 930, 2500, 1080), (2330, 1040, 2420, 1110)])
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    x, y = xx / s, yy / s
-    Z = lambda p, moale=1.6: forma(h, w, [(px / 1600, py / 900) for px, py in p], moale / 900)
-    pe_y = lambda ys, fs: np.interp(y, ys, fs).astype(np.float32)
-    # no sun in the fog: the warm patches of light on the ground and on the leaves come down to what is round them
-    l = o @ LUM
-    a = o * np.clip((cv2.GaussianBlur(l, (0, 0), 90 * s) + 14) / (cv2.GaussianBlur(l, (0, 0), 9 * s) + 14), 0.42, 1.0)[:, :, None] ** 0.8
-    a = vreme(np.minimum(a, 60 + 0.62 * a), 0.98, 0.45)
-    # the two leafy trees and the dry branches are warmer than the misty forest behind them: they are picked by that
-    g = cv2.GaussianBlur(o, (0, 0), 0.55 * s)
-    cald = (g[:, :, 0] - g[:, :, 2]) / np.maximum(g.max(2), 8)
-
-    def lemn(jos, latime, zona):
-        """what is warmer than `jos` in a zone, without the crumbs that hang on nothing"""
-        m = np.clip((cald - jos) / latime, 0, 1) * zona
-        _, et, st, _ = cv2.connectedComponentsWithStats((m > 0.25).astype(np.uint8), connectivity=8)
-        mare = (st[:, cv2.CC_STAT_AREA] > 170 * s * s).astype(np.uint8)
-        mare[0] = 0
-        return m * cv2.GaussianBlur(cv2.dilate(mare[et], np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 0.6 * s)
-    # the ground: farther as it nears the horizon; everything that stands above it is far, if nothing below says otherwise
-    F = np.where(y > 429, 1 - np.exp(-78 / np.maximum(y - 428, 1)), 0.97).astype(np.float32)
-
-    def pune(m, f):
-        nonlocal F
-        F = F * (1 - m) + f * m
-    for p, f in (([(905, 0), (945, 0), (948, 400), (905, 400)], 0.95), ([(676, 100), (704, 100), (704, 398), (676, 398)], 0.94),
-                 ([(1435, 0), (1466, 0), (1478, 350), (1440, 350)], 0.93), ([(957, 0), (990, 0), (1000, 250), (1012, 415), (965, 415), (957, 200)], 0.90),
-                 ([(605, 60), (625, 60), (622, 400), (575, 400), (592, 200)], 0.89), ([(1367, 0), (1400, 0), (1420, 350), (1372, 350)], 0.90),
-                 ([(1085, 0), (1118, 0), (1130, 200), (1143, 350), (1165, 430), (1120, 420), (1100, 300), (1090, 150)], 0.83)):
-        pune(Z(p, 3.5) * np.clip((400 - y) / 60, 0, 1), f)
-    # bushes behind the near trees: the higher, the farther
-    pune(Z([(1150, 330), (1320, 330), (1320, 520), (1130, 500)], 18), pe_y([330, 420, 500], [0.95, 0.80, 0.58]))
-    pune(Z([(1370, 330), (1600, 310), (1600, 560), (1390, 530)], 14), pe_y([310, 420, 520], [0.94, 0.76, 0.46]))
-    pune(Z([(120, 250), (380, 250), (380, 520), (335, 500), (250, 455), (200, 425), (110, 440)], 18), pe_y([250, 360, 440, 500], [0.96, 0.88, 0.70, 0.52]))
-    pune(Z([(1503, 0), (1560, 0), (1565, 250), (1580, 390), (1485, 405), (1503, 330)]), pe_y([200, 400], [0.76, 0.82]))
-    pune(Z([(1033, 0), (1086, 0), (1095, 200), (1105, 330), (1130, 400), (1150, 460), (1060, 492), (985, 484), (1010, 455), (1035, 380), (1043, 300), (1037, 150)], 2),
-         pe_y([300, 480], [0.66, 0.72]))
-    # where each path goes under the fog
-    n = rasucit(nori(h, w, 23, 0.16, 5, 3.4), 31, 0.08)
-    for cx, cy, rx, ry in ((812, 440, 190, 52), (214, 424, 110, 58), (1176, 486, 104, 46)):
-        g = np.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)) * (0.72 + 0.56 * n)
-        F = 1 - (1 - F) * (1 - np.clip(1.15 * g, 0, 0.93))
-    # the mossy mound that parts the middle path from the right one
-    pune(Z([(925, 508), (985, 486), (1062, 492), (1108, 512), (1092, 526), (1020, 546), (955, 536)], 6), pe_y([486, 546], [0.60, 0.40]))
-    # the right path, a pale trail as the left one
-    pune(Z([(1010, 556), (1059, 538), (1100, 529), (1150, 520), (1150, 545), (1118, 565), (1076, 588), (1030, 612), (1000, 600)], 5),
-         np.interp(x, [1005, 1060, 1110, 1145], [0.36, 0.52, 0.74, 0.90]).astype(np.float32))
-    # the bank with the red ferns, right; the mossy foot and the ferns under the two trunks, left
-    pune(Z([(1190, 455), (1310, 430), (1315, 540), (1230, 580), (1100, 628), (1010, 625), (1070, 590), (1140, 552), (1170, 510)], 10), pe_y([430, 500, 600], [0.70, 0.46, 0.25]))
-    pune(Z([(430, 390), (520, 390), (600, 500), (560, 540), (430, 520)], 6), 0.50)
-    pune(Z([(462, 0), (531, 0), (531, 120), (526, 250), (528, 370), (547, 400), (562, 430), (602, 460), (640, 500), (690, 546), (620, 546), (590, 520),
-            (540, 480), (500, 440), (440, 440), (437, 300), (450, 180), (458, 80)]), pe_y([0, 540], [0.55, 0.47]))
-    pune(lemn(0.05, 0.10, Z([(528, 14), (566, 32), (616, 50), (668, 62), (668, 86), (606, 80), (556, 62), (528, 46)], 3)), pe_y([20, 80], [0.58, 0.80]))
-    pune(Z([(374, 0), (422, 0), (424, 100), (429, 250), (436, 400), (448, 500), (372, 500), (378, 400), (376, 250), (374, 100)]), 0.38)
-    pune(lemn(0.05, 0.12, Z([(384, 122), (340, 100), (300, 86), (246, 86), (240, 72), (178, 56), (178, 36), (206, 28), (300, 44), (350, 64), (384, 84)], 3)),
-         np.interp(x, [180, 380], [0.60, 0.40]).astype(np.float32))
-    pune(Z([(330, 540), (360, 480), (420, 462), (500, 470), (560, 520), (600, 560), (590, 600), (480, 612), (380, 590), (320, 570)], 9), pe_y([460, 540, 610], [0.50, 0.33, 0.24]))
-    # the left edge: sapling, bushes, ferns
-    pune(Z([(-40, 296), (90, 306), (140, 352), (190, 440), (225, 510), (250, 560), (330, 610), (380, 690), (-40, 720)], 14), pe_y([290, 340, 450, 560, 700], [0.86, 0.70, 0.48, 0.27, 0.15]))
-    pune(Z([(66, 285), (88, 285), (93, 360), (93, 450), (86, 540), (74, 540), (66, 450)], 1.0), 0.28)
-    # the ferns in front, right
-    pune(Z([(1338, 650), (1362, 590), (1395, 545), (1480, 528), (1600, 540), (1600, 900), (1300, 900), (1250, 760), (1295, 690)], 9), pe_y([530, 640, 760], [0.36, 0.23, 0.15]))
-    # the tree on the right, with its roots; then the leaves and the branches of both
-    pune(Z([(1299, 0), (1324, 0), (1322, 110), (1321, 170), (1326, 210), (1335, 250), (1345, 290), (1354, 330), (1368, 370), (1386, 430), (1406, 480), (1440, 508), (1480, 520),
-            (1440, 536), (1396, 532), (1376, 560), (1340, 600), (1290, 645), (1200, 642), (1110, 627), (1180, 600), (1230, 570), (1297, 531), (1315, 500), (1320, 475), (1316, 430),
-            (1315, 390), (1310, 350), (1301, 310), (1293, 270), (1287, 220), (1285, 180), (1284, 130), (1299, 104)], 0.9), 0.19)
-    prag = pe_y([200, 280], [0.10, 0.26])
-    pune(np.clip((372 - y) / 90, 0, 1) * lemn(prag, 0.15, Z([(0, -20), (196, -20), (205, 50), (232, 66), (300, 92), (372, 100), (380, 135), (352, 150), (340, 165), (345, 215), (372, 232), (368, 252), (300, 262), (262, 270), (240, 300), (238, 380), (0, 400)], 4)), 0.29)
-    pune(lemn(0.34, 0.18, Z([(1030, -20), (1620, -20), (1620, 110), (1480, 130), (1510, 170), (1450, 235), (1330, 260), (1240, 275), (1150, 260), (1210, 170), (1240, 110), (1100, 105), (1040, 85)], 10)), 0.22)
-    # low, torn wisps over the path
-    F = np.clip(F + 0.34 * np.clip(n - 0.50, 0, 1) * np.clip((y - 430) / 60, 0, 1) * np.clip((800 - y) / 220, 0, 1), 0, 0.975)
-    return _im(ton(ceata(a, F, (157, 162, 162), 27, 0.10), 1.02))
+    g = np.clip(((xx - 2373) * 192 + (yy - 904) * 180) / np.hypot(192, 180) / 120 + 0.46, 0, 1)[:, :, None]   # from the trunk to the ferns, slowly
+    g = g * g * (3 - 2 * g)
+    m = zona(h, w, [(2352, 850), (2420, 868), (2440, 905), (2392, 950), (2372, 985), (2330, 1010), (2320, 1060), (2262, 1110), (2200, 1118), (2196, 1080), (2246, 1010),
+                    (2296, 960), (2320, 900)], 11)
+    a = a * (1 - m) + (trunchi * (1 - g) + ferigi * g) * m
+    a = _frunze(_frunze(a, (0, 0, 640, 620)), (1760, 0, 2720, 520))
+    return _im(_trei_poteci(a))
 
 
 def intorsi(im):
@@ -474,7 +709,7 @@ def apus(im):
     ia = lambda mx, my: cv2.remap(a, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     Z = lambda p, moale: forma(h, w, [(px / w, py / h) for px, py in p], moale / h)[:, :, None]
     # the trees and the mist: those on the wheel's right, brought 330 px to the left
-    m = Z([(1440, 338), (1500, 330), (1560, 322), (1615, 322), (1660, 372), (1712, 440), (1735, 500), (1735, 540), (1440, 540)], 9)
+    m = Z([(1440, 338), (1500, 330), (1560, 322), (1629, 322), (1674, 372), (1726, 440), (1749, 500), (1749, 540), (1440, 540)], 9)
     b = a * (1 - m) + ia(x + 330, y + 14) * m
     # the wheat: mirrored at the wheel's right edge and drawn taller and taller, as it comes nearer
     sx = 2 * 1782 - x
@@ -486,6 +721,12 @@ def apus(im):
     # and the mirrored thistles covered with grass from farther along the bank, so that nothing is seen twice
     m = Z([(1560, 610), (1640, 596), (1735, 606), (1748, 660), (1700, 700), (1590, 700), (1552, 660)], 14)
     b = b * (1 - m) + ia(x + 460, y + 4) * m
+    # over the mirror's own axis, wheat that is not mirrored; then a clump of thistles and a tuft of grass, still seen twice
+    for dx, dy, moale, p in ((215, 34, 12, [(1690, 470), (1760, 474), (1870, 500), (1888, 560), (1850, 620), (1878, 690), (1800, 716), (1742, 700), (1712, 640), (1728, 580), (1684, 530)]),
+                             (330, 8, 11, [(1712, 606), (1760, 598), (1800, 610), (1812, 640), (1802, 690), (1760, 706), (1720, 702), (1702, 660)]),
+                             (352, 0, 10, [(1636, 704), (1690, 694), (1726, 704), (1722, 742), (1690, 760), (1648, 752), (1626, 726)])):
+        m = Z(p, moale)
+        b = b * (1 - m) + ia(x + dx, y + dy) * m
     return _im(ton(b, 1.10, 1.0, 0.96))
 
 

@@ -24,7 +24,7 @@ namespace FangsHonor.Interfata
     /// gold ring under the one at turn and red rings under the targets. Built in code from <see cref="TemaInterfata"/>;
     /// <see cref="LuptaPeRunde"/> drives it through the methods and callbacks below.
     /// </summary>
-    public class InterfataLupta : MonoBehaviour
+    public partial class InterfataLupta : MonoBehaviour
     {
         public TemaInterfata tema;
         public ObiecteGrup obiecte;
@@ -96,8 +96,9 @@ namespace FangsHonor.Interfata
         class Bara
         {
             public RectTransform root;
-            public UnityEngine.UI.Image viata, armura, capat, disc;
-            public TextMeshProUGUI numar;
+            public UnityEngine.UI.Image viata, armura, capat, disc, rama, scut;
+            public TextMeshProUGUI numar, cifra, cifraArmura, plus;   // his health and armour in numbers, and "+N" for the statuses with no room
+            public int viataScrisa = -1, armuraScrisa = -1, restul;
             public UnityEngine.UI.Image[] stari, rame;
             public Stare[] ce;   // what each square shows, for its explanation under the mouse
             public Vector3 sus, jos;   // over the head and under the feet, from where he stands (taken once)
@@ -263,6 +264,7 @@ namespace FangsHonor.Interfata
 
             ConstruiestePanoul();
             ConstruiesteFerestrele();
+            ConstruiestePrognoza();
             m_Grupul = PanoulGrupului.Creeaza(m_Canvas, tema, m_Forme, asezare, Actualizeaza, CerPe);
         }
 
@@ -440,19 +442,8 @@ namespace FangsHonor.Interfata
         /// to do when none of his abilities can be used, or how to choose the place to move to.</summary>
         void ConstruiesteIndemnul(RectTransform parinte)
         {
-            var margine = Ui.Imagine("Indemn", parinte, null, new Color(0.62f, 0.43f, 0.16f));
-            margine.raycastTarget = false;
-            m_Indemn = margine.rectTransform;
+            m_Indemn = Hartie("Indemn", parinte, new Rect(0.12f, 0.45f, 0.76f, 0.07f));
             Ui.Pune(m_Indemn, Vector2.zero, new Vector2(0.5f, 0f), new Vector2(424f, 29f), new Vector2(229f, 81f));
-            var hartie = Ui.Nou("Hartie", m_Indemn).gameObject.AddComponent<UnityEngine.UI.RawImage>();
-            Ui.Umple(hartie.rectTransform, 1.5f, 1.5f);
-            hartie.raycastTarget = false;
-            if (tema.explicatie != null)   // only the parchment inside its frame
-            {
-                hartie.texture = tema.explicatie.texture;
-                hartie.uvRect = new Rect(0.12f, 0.45f, 0.76f, 0.07f);
-            }
-            else hartie.color = FonturiActul1.Crem;
             m_IndemnText = Ui.Text("Text", m_Indemn, "", 16.5f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font));
             Ui.Umple(m_IndemnText.rectTransform, 8f, 1f);
             m_IndemnText.textWrappingMode = TextWrappingModes.NoWrap;
@@ -829,6 +820,7 @@ namespace FangsHonor.Interfata
             m_AlJucatorului = alJucatorului;
             m_Aleasa = null;
             m_Face = "";
+            m_Atacul = null;
             m_Tinte.Clear();
             m_Goale.Clear();
             m_Muta = false;
@@ -865,7 +857,7 @@ namespace FangsHonor.Interfata
         {
             m_Intunecat = da;
             if (!m_Gata) return;
-            if (da) { AscundeExplicatia(); AscundeCarte(); MouseLa(null); }
+            if (da) { m_Atacul = null; AscundeExplicatia(); AscundeCarte(); MouseLa(null); }
             Actualizeaza();
         }
 
@@ -956,9 +948,8 @@ namespace FangsHonor.Interfata
             UmpleBara(m_ArmuraBara, armMax > 0 ? (float)c.Armura / armMax : 0f);
             m_ViataText.text = are ? $"{c.viata}/{c.viataMax}" : "";
             m_ArmuraText.text = are ? $"{c.Armura}/{armMax}" : "";
-            int vreme = m_Timp != null ? m_Timp.VremeaCurenta : 0;
-            m_Cifre[0].text = are ? $"Viteză <b>{c.Viteza - EfectVreme.Viteza(vreme)}</b>" : "";
-            m_Cifre[1].text = are ? $"Precizie <b>{c.Precizie - EfectVreme.Precizie(vreme)}</b>" : "";
+            m_Cifre[0].text = are ? $"Viteză <b>{c.VitezaAcum}</b>" : "";
+            m_Cifre[1].text = are ? $"Precizie <b>{c.PrecizieAcum}</b>" : "";
             m_Cifre[2].text = are ? $"Daune <b>{c.DauneMin}–{c.DauneMax}</b>" : "";
             m_Cifre[3].text = are ? $"Eschivă <b>{c.Eschiva}</b>" : "";
             m_Cifre[4].text = are ? $"Critic <b>{c.Critic}%</b>" : "";
@@ -966,7 +957,7 @@ namespace FangsHonor.Interfata
             bool abil = areCr && m_AlJucatorului && !m_Intunecat;
             m_Abilitati.alpha = abil ? 1f : 0f;
             m_Abilitati.blocksRaycasts = abil;
-            m_Info.text = areCr && !m_AlJucatorului && !m_Intunecat ? m_Face : "";
+            m_Info.text = areCr && !m_AlJucatorului && !m_Intunecat && m_Atacul == null ? m_Face : "";
             var (indemn, muta) = abil ? Indemnul(cr) : (null, false);
             m_Indemn.gameObject.SetActive(indemn != null);
             if (indemn != null) m_IndemnText.text = indemn;
@@ -988,6 +979,7 @@ namespace FangsHonor.Interfata
             }
             ActualizeazaInele();
             ActualizeazaBare();
+            ActualizeazaPrognoza();
         }
 
         // ---------------------------------------------------------------- the health bars over the fighters
@@ -1019,9 +1011,10 @@ namespace FangsHonor.Interfata
             }
             b.capat = Ui.Imagine("Capat", interior, null, new Color(0.05f, 0.02f, 0.02f, 0.85f));   // the dark line where the red ends
             b.capat.raycastTarget = false;
-            var rama = Ui.Imagine("Rama", b.root, tema.barutaRama);
-            Ui.Umple(rama.rectTransform);
-            rama.raycastTarget = false;
+            b.rama = Ui.Imagine("Rama", b.root, tema.barutaRama);
+            Ui.Umple(b.rama.rectTransform);
+            b.rama.raycastTarget = false;
+            CifreleBarei(b);
             if (l.numar > 0)   // which one of its kind, at the bar's end
             {
                 b.disc = Ui.Imagine("Disc", b.root, Bulina);
@@ -1031,10 +1024,11 @@ namespace FangsHonor.Interfata
                 Ui.Umple(b.numar.rectTransform);
                 b.numar.fontStyle = FontStyles.Bold;
             }
-            b.stari = new UnityEngine.UI.Image[3];
-            b.rame = new UnityEngine.UI.Image[3];
-            b.ce = new Stare[3];
-            for (int i = 0; i < 3; i++)
+            // as many as have room, and one square more for "+N", when there are others
+            b.stari = new UnityEngine.UI.Image[k_Stari + 1];
+            b.rame = new UnityEngine.UI.Image[k_Stari + 1];
+            b.ce = new Stare[k_Stari + 1];
+            for (int i = 0; i <= k_Stari; i++)
             {
                 var r = Ui.Imagine("Stare", b.root, tema.sectiune);
                 r.type = UnityEngine.UI.Image.Type.Sliced;
@@ -1053,6 +1047,12 @@ namespace FangsHonor.Interfata
                 ic.raycastTarget = false;
                 b.rame[i] = r;
                 b.stari[i] = ic;
+                if (i < k_Stari) continue;
+                ic.enabled = false;
+                b.plus = Ui.Text("Plus", r.rectTransform, "", 16f, Crem, TextAlignmentOptions.Center, tema.font);
+                Ui.Umple(b.plus.rectTransform);
+                b.plus.fontStyle = FontStyles.Bold;
+                b.plus.textWrappingMode = TextWrappingModes.NoWrap;
             }
             return b;
         }
@@ -1080,18 +1080,25 @@ namespace FangsHonor.Interfata
                     cr.sizeDelta = new Vector2(1.5f, 0f);
                     cr.anchoredPosition = Vector2.zero;
                 }
+                ScrieCifrele(b, l);
                 int i = 0;
-                foreach (var s in l.stari)
+                b.restul = 0;
+                b.ce[k_Stari] = null;
+                Socoteala.InOrdine(l.stari, m_StariInOrdine);   // what harms him first
+                foreach (var s in m_StariInOrdine)
                 {
-                    if (i >= 3) break;
                     var sp = IconitaStare(s.efect);
                     if (sp == null) continue;
+                    if (i >= k_Stari) { b.restul++; b.ce[k_Stari] ??= s; continue; }
                     b.stari[i].sprite = sp;
                     b.ce[i] = s;
                     b.rame[i].gameObject.SetActive(true);
                     i++;
                 }
-                for (; i < 3; i++) { b.rame[i].gameObject.SetActive(false); b.ce[i] = null; }
+                for (; i < k_Stari; i++) { b.rame[i].gameObject.SetActive(false); b.ce[i] = null; }
+                b.rame[k_Stari].gameObject.SetActive(b.restul > 0);
+                if (b.restul > 0) b.plus.text = "+" + b.restul;
+                else b.ce[k_Stari] = null;
                 if (m_StareBara == b && (b.ce[m_StareIdx] == null || !b.root.gameObject.activeInHierarchy)) AscundeStare();   // it went (ran out, or he fell)
                 // above the head on the high line, under the feet on the low one; measured once from where he stands,
                 // so the bar does not shake as his sword and breath move his box
@@ -1119,6 +1126,8 @@ namespace FangsHonor.Interfata
         /// <summary>The bar's width (165, 10% more than the first 150, asked by the author) and the status squares' side
         /// (30, ~35% more than the first 22).</summary>
         const float k_BaraL = 165f, k_StareL = 30f;
+        const int k_Stari = 3;   // how many statuses show over a bar
+        readonly List<Stare> m_StariInOrdine = new List<Stare>();
         static readonly Vector2 k_BaraDeschisMin = new Vector2(0.0268f, 0.2406f), k_BaraDeschisMax = new Vector2(0.9717f, 0.7594f);
 
         Sprite IconitaStare(Efect e) => e switch
@@ -1145,7 +1154,10 @@ namespace FangsHonor.Interfata
 
         void LateUpdate()
         {
-            if (m_Gata && !m_Intunecat) ActualizeazaBare();   // the fighters breathe and move: the bars follow them
+            if (!m_Gata || m_Intunecat) return;
+            ActualizeazaBare();   // the fighters breathe and move: the bars follow them
+            PuneSemnulRandului();
+            PunePrognoza();
         }
 
         // ---------------------------------------------------------------- the rings on the ground
@@ -1165,11 +1177,15 @@ namespace FangsHonor.Interfata
                 }
                 bool tinta = m_Tinte.Contains(l) || Strapuns(l);
                 bool curent = l == m_Curent;
+                // ours, to be healed, shielded or cheered on by one of ours: a greenish gold ring, as their places in the
+                // ability's grid; red only for a blow
+                bool ajutor = tinta && !m_Muta && l.aliat && m_Curent != null && m_Curent.aliat;
                 sr.enabled = (l.Viu || tinta && l.Cazut) && !m_Intunecat && !m_Ascuns && (curent || tinta);
                 if (!sr.enabled) continue;
-                sr.sprite = curent || m_Muta ? tema.inel : tema.inelTinta;   // a swap is not a blow: gold
-                bool tare = curent || l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata || Strapuns(l) || m_Loviti.Contains(l);
-                sr.color = new Color(1f, 1f, 1f, tare ? 1f : m_Muta ? 0.7f : 0.45f);
+                sr.sprite = curent || ajutor || m_Muta ? tema.inel : tema.inelTinta;   // a swap is not a blow: gold
+                bool tare = curent || m_Clipire || l == m_SubMouse || m_Aleasa != null && m_Aleasa.toateDeodata || Strapuns(l) || m_Loviti.Contains(l);
+                var nuanta = ajutor ? k_InelAjutor : Color.white;
+                sr.color = new Color(nuanta.r, nuanta.g, nuanta.b, tare ? 1f : 0.75f);
                 var b = l.Margini();
                 float w = Mathf.Min(b.size.x * 0.95f, 3.4f);
                 float k = w / sr.sprite.bounds.size.x;
@@ -1250,16 +1266,18 @@ namespace FangsHonor.Interfata
 
         /// <summary>
         /// Before a foe's blow: the ones he aims at show as if the mouse were on them, so it is seen whom he goes for (asked
-        /// by the author, 17 December 2026, in place of the flicker): their outline, steady, and the card of the first over
-        /// his head; then it goes as the blow comes.
+        /// by the author, 17 December 2026, in place of the flicker): their outline, steady, and beside each the blow with
+        /// its chance (in place of the card of the first, proposed by Claude: it covered the round's row); then it goes as
+        /// the blow comes.
         /// </summary>
         public System.Collections.IEnumerator Clipeste(IList<InLupta> tinte)
         {
             if (m_Contur == null || tinte == null || tinte.Count == 0) yield break;
             var lista = new List<InLupta>(tinte);
-            MouseLa(lista[0]);   // his card, as under the mouse
+            MouseLa(null);
             m_Clipire = true;
             m_Contur.Arata(lista);
+            Actualizeaza();
             yield return new WaitForSeconds(0.85f);
             m_Clipire = false;
             MouseLa(null);
@@ -1413,7 +1431,8 @@ namespace FangsHonor.Interfata
                         : s.efect == Efect.CriticSigur ? $"\n<i>{NumeStare(s.efect)}: la următorul cuțit</i>"
                         : $"\n<i>{NumeStare(s.efect)}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>";
                 if (l.Cazut) stari += "\n<i>Căzut: îl poate ridica Vindecarea</i>";
-                m_CarteLText.text = (l.aliat ? $"Viteză {l.Viteza} · Precizie {l.Precizie} · Critic {l.Critic}%" : l.fisa?.descriere) + stari;
+                m_CarteLText.text = (l.aliat ? $"Viteză {l.VitezaAcum} · Precizie {l.PrecizieAcum} · Critic {l.Critic}%"
+                                             : l.fisa?.descriere + $"\nViteză {l.VitezaAcum} · Eschivă {l.Eschiva}") + stari;
                 float ht = m_CarteLText.GetPreferredValues(m_CarteLText.text, 262f, 0f).y;
                 m_CarteLText.rectTransform.sizeDelta = new Vector2(262f, ht);
                 m_CarteL.sizeDelta = new Vector2(400f, Mathf.Max(132f, 72f + ht + 28f));
@@ -1430,7 +1449,7 @@ namespace FangsHonor.Interfata
         {
             var s = b.ce[k];
             if (s == null || m_Intunecat || m_Ascuns) return;
-            var (titlu, text) = ExplicaStare(s);
+            var (titlu, text) = k < k_Stari ? ExplicaStare(s) : RestulStarilor(b);
             ArataCarte(titlu, text, b.rame[k].rectTransform, 8f, 300f);
             m_StareBara = b;
             m_StareIdx = k;
@@ -1623,7 +1642,7 @@ namespace FangsHonor.Interfata
         public static string RanduriAbilitate(Abilitate a, InLupta c, bool poate)
         {
             var r = new List<string>();
-            if (a.PeInamici && c != null) r.Add(a.sigur ? "Nu ratează" : $"Precizie {c.Precizie + a.precizie}" + (a.precizie != 0 ? $" <color={k_Gri}>({a.precizie:+0;−0})</color>" : ""));
+            if (a.PeInamici && c != null) r.Add(a.sigur ? "Nu ratează" : $"Precizie {c.PrecizieAcum + a.precizie}" + DeUndePrecizia(a));
             if (a.Loveste && c != null)
             {
                 float k = a.daune * (1f + c.AtacInPlus / 100f);
@@ -1700,10 +1719,10 @@ namespace FangsHonor.Interfata
             {
                 float k = a.daune * (1f + c.AtacInPlus / 100f);   // with the attack he has in plus (Strigătul Străjii)
                 int min = Mathf.Max(1, Mathf.RoundToInt(c.DauneMin * k)), max = Mathf.Max(1, Mathf.RoundToInt(c.DauneMax * k));
-                s += $"\n<b>Daune {min}–{max}</b> · Precizie {c.Precizie + a.precizie} · Critic {c.Critic + a.critic}%";
+                s += $"\n<b>Daune {min}–{max}</b> · Precizie {c.PrecizieAcum + a.precizie} · Critic {c.Critic + a.critic}%";
             }
             else if (a.PeInamici && c != null)   // a power on the foes without damage (Lumina orbitoare): it can miss
-                s += $"\n<b>Precizie {c.Precizie + a.precizie}</b>";
+                s += $"\n<b>Precizie {c.PrecizieAcum + a.precizie}</b>";
             if (a.Vindeca) s += $"\n<b>Vindecă {a.vindecareMin}–{a.vindecareMax}</b>" + (a.ridica ? " · ridică un căzut" : "");
             if (a.ricoseuri > 0)
                 s += $"\nRicoșează în încă {a.ricoseuri} {(a.ricoseuri == 1 ? "inamic" : "inamici")}, cel mai apropiat de fiecare dată; daunele scad cu {Mathf.RoundToInt(a.scadeRicoseu * 100f)}% la fiecare ricoșeu.";

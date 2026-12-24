@@ -98,6 +98,10 @@ namespace FangsHonor.Lupta
         public int precizieTabara, atacTabara;
 
         public int Precizie => (fisa != null ? fisa.precizie : 80) + Suma(Efect.Incurajare) - Suma(Efect.Ingrozit) + precizieTabara;
+        /// <summary>His precision and speed with the weather's loss taken off: the ones he fights with and the ones shown,
+        /// the same everywhere.</summary>
+        public int PrecizieAcum => Precizie - EfectVreme.Precizie(EfectVreme.Acum);
+        public int VitezaAcum => Viteza - EfectVreme.Viteza(EfectVreme.Acum);
         public int Eschiva => (fisa != null ? fisa.eschiva : 5) + Suma(Efect.Umbra);   // in the shadows: hard to hit (Pas în umbră)
         public int Critic => (fisa != null ? fisa.critic : 5) + Suma(Efect.Incurajare);
         public int DauneMin => fisa != null ? fisa.dauneMin : 3;

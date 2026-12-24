@@ -26,7 +26,8 @@ poligoane, „;” scoate din ele.
       desenul lui rămâne. cat = cât din drum (1 = de tot).
 - acopera=<poligon>|dx,dy[|pana]     locul primește ce e la distanța dx,dy (pământ curat, din curtea deja la fel de
       luminată): pentru petele care nu se mai îndreaptă.
-- doar=<poligon>[|pana]     (numai ca unealtă singură) în afara lui, imaginea rămâne pixel cu pixel cea dată.
+- doar=<poligon>[|pana]     (numai ca unealtă singură) în afara lui, imaginea rămâne pixel cu pixel cea dată; cu
+      --peste veche.png, cea veche: așa, dintr-o noapte refăcută se ia doar locul îndreptat, iar restul nu se atinge.
 
 La fiecare umbră scrie de câte ori era mai luminoasă partea dinspre soare și cât a mai rămas (Baumul: sub 1,35).
 """
@@ -274,6 +275,7 @@ def main():
     ap.add_argument('imagine')
     ap.add_argument('iesire')
     ap.add_argument('--reteta', required=True)
+    ap.add_argument('--peste', help='imaginea veche, păstrată în afara lui doar=')
     ap.add_argument('--verifica')
     a = ap.parse_args()
     linii, doar = [], None
@@ -292,9 +294,9 @@ def main():
     im = nb.incarca(a.imagine)
     h, w = im.shape[:2]
     nb.CADRU[:] = [float(w), float(h)]
-    veche = im[..., :3]
+    veche = im[..., :3] if not a.peste else nb.incarca(a.peste)[..., :3]
     unde = im[..., 3] > 0.9
-    rgb = aplica(veche.copy(), linii, w, h, unde, max(h / 1080.0, 0.5), print)
+    rgb = aplica(im[..., :3].copy(), linii, w, h, unde, max(h / 1080.0, 0.5), print)
     if doar:
         buc = doar.split('|')
         p = cv2.GaussianBlur(nb.masca_poligoane(buc[0], w, h).astype(np.float32), (0, 0),

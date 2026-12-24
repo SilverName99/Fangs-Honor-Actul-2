@@ -23,13 +23,21 @@ sunt note; o cheie se poate repeta. Punctele sunt în pixelii piesei; „+” le
                                se strânge spre gri (zidurile fierăriei din Baum: 0.47, iar vârful 0.58);
 - din-zi=<poligon>|r,g,b[|K]   locul din poligon vine din piesa de zi, stins (un steag pe care modelul l-a pierdut):
                                pânza ia noaptea culoarea r,g,b, iar lemnul și aurul rămân cu lumina ×K (0.33);
+- pamant=<poligon>|r,g,b[|contrast[|pană[|felurime[|lat]]]]   pământul vine din piesa de zi, cu desenul lui, când modelul l-a
+                               umplut de pete albe: media lui devine r,g,b, desenul mărunt ×contrast (de la zi la
+                               noapte, la Baum: ×1,1–1,9), iarba rămâne verde. felurime = cât rămâne din felurimea
+                               culorilor zilei (0.9; 0.2 unde ziua erau dungi galbene de soare); lat = scris doar unde
+                               umbrele zilei erau dungi înguste, cu margini: se șterge ce e mai lat de atâția pixeli;
+- zi-umbra=, zi-ca-lumina=, zi-acopera=, zi-neteda=   umbrele scoase întâi din ziua de unde vine pământul (se scriu ca
+                               umbra=, ca-lumina=, acopera=, neteda=; se fac în ordinea din rețetă);
 - animal=<poligon>[|K]         un animal care stă în picioare și noaptea, din piesa de zi: poligonul e conturul lui. Se
                                stinge cum se sting vacile din ferma Baumului (brunul rămâne brun, albul se face
                                gri-albastru, lumina ×K, 0.30) și primește o umbră mică pe pământ, sub copite;
 - lumina=, rb=                 luminozitatea și roșu/albastru; nescrise, sunt ale perechii;
 - culoare=K                    cât din felurimea culorilor are, față de pereche (1 = cât ea);
 - tonuri=, contrast=           cât se apropie împărțirea luminii și contrastul mărunt de ale perechii (0–1);
-- ridica=<poligon>|K[|pană], potoleste=<poligon>|V, apa=<poligon>|r,g,b, sclipiri=V   ca la noapte_culori.py.
+- ridica=<poligon>|K[|pană], potoleste=<poligon>|V, apa=<poligon>|r,g,b, sclipiri=V   ca la noapte_culori.py;
+- fara-sclipiri=<poligon>      unde nu se pun sclipiri (muchiile unui gard, pământul).
 
 La sfârșit scrie cifrele și cât e verde sau brun, lângă pereche.
 """
@@ -49,7 +57,8 @@ import noapte_culori as nc  # noqa: E402
 import umbra_zilei as uz  # noqa: E402
 
 GRI = np.float32([0.299, 0.587, 0.114])
-MULTE = ('clona', 'muta', 'neteda', 'ton-ca', 'nuanta', 'piatra', 'din-zi', 'animal', 'ridica', 'potoleste', 'apa')
+MULTE = ('clona', 'muta', 'neteda', 'ton-ca', 'nuanta', 'piatra', 'din-zi', 'pamant', 'animal', 'ridica', 'potoleste', 'apa',
+         'fara-sclipiri')
 
 
 def piatra(rgb, m, k_max):
@@ -65,7 +74,7 @@ def piatra(rgb, m, k_max):
 
 
 def reteta(cale):
-    r = {k: [] for k in MULTE + ('umbre',)}
+    r = {k: [] for k in MULTE + ('umbre', 'zi')}
     with open(cale, encoding='utf-8') as f:
         for linie in f:
             linie = linie.strip()
@@ -76,6 +85,8 @@ def reteta(cale):
                 r[cheie].append(val)
             elif cheie in uz.CHEI:
                 r['umbre'].append((cheie, val))
+            elif cheie[:3] == 'zi-' and cheie[3:] in uz.CHEI + ('neteda',):
+                r['zi'].append((cheie[3:], val))
             else:
                 r[cheie] = val
     return r
@@ -157,6 +168,56 @@ def animal(rgb, zi, text, w, h):
     return np.clip(rgb * (1 - umbra[..., None]) * (1 - p) + corp * p, 0, 1)
 
 
+def netezita(rgb, t, w, h, k, v):
+    """One neteda= line: <polygon>[@feather[,rest]]; returns the picture and the region."""
+    pana, rest = 0.0, 0.0
+    if '@' in t:
+        t, coada = t.rsplit('@', 1)
+        coada = [float(x) for x in coada.split(',')]
+        pana, rest = coada[0], (coada[1] if len(coada) > 1 else 0.0)
+    m = nb.masca_poligoane(t, w, h) & v
+    return nb.neteda(rgb, m, k, fete=0.0, contrast=0.35, pana=pana, rest=rest, unde=v, spune=print), m
+
+
+def pamant(rgb, zi, text, w, h, v, k):
+    """Bare ground as the day painted it, under Baum's night: its mean becomes the given colour, little is left of the
+    wide light, the fine drawing is a little stronger; what is greener or yellower than the rest stays so."""
+    bucati = text.split('|')
+    m = nb.masca_poligoane(bucati[0], w, h) & v
+    ton = np.float32([float(x) for x in bucati[1].split(',')]) / 255
+    contrast = float(bucati[2]) if len(bucati) > 2 else 1.3
+    pana = float(bucati[3]) if len(bucati) > 3 else 0.8
+    felurime = float(bucati[4]) if len(bucati) > 4 else 0.9
+    lat = float(bucati[5]) if len(bucati) > 5 else 0.0
+    lt = float(ton @ GRI)
+    l = np.log(np.maximum(zi @ GRI, 2 / 255.0)).astype(np.float32)
+    p = m.astype(np.float32)
+    if lat:                                                         # stripes of shade: their edges must go with them
+        _, eti = cv2.distanceTransformWithLabels((~m).astype(np.uint8), cv2.DIST_L2, 3, labelType=cv2.DIST_LABEL_PIXEL)
+        iy, ix = np.nonzero(m)
+        harta = np.zeros(eti.max() + 1, np.int64)
+        harta[eti[iy, ix]] = np.arange(len(iy))
+        q8 = np.clip((l[iy, ix][harta[eti]] / 5.6 + 1) * 255 + 0.5, 0, 255).astype(np.uint8)    # the ground alone counts
+        larg = cv2.GaussianBlur((cv2.medianBlur(q8, 2 * int(lat) + 1).astype(np.float32) / 255 - 1) * 5.6, (0, 0), 0.8)
+    else:
+        larg = cv2.GaussianBlur(l * p, (0, 0), 22 * k) / np.maximum(cv2.GaussianBlur(p, (0, 0), 22 * k), 1e-3)
+    # open ground is lighter than the one by a wall, a trough, a fence: all the wide light a yard of Baum's has at night
+    liber = 1 - np.exp(-cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5) / (34 * k))
+    x = (0.3 if lat else 0.45) * (larg - float(larg[m].mean())) + contrast * (l - larg) + 0.35 * (liber - 1)
+    x = x - float(np.median(x[m]))
+    x = np.where(x > 0.45, 0.45 + 0.45 * np.tanh((x - 0.45) / 0.45), np.maximum(x, -1.8))      # no white specks
+    u, g = axe(cv2.GaussianBlur(zi, (0, 0), 0.6))
+    u0, g0 = axe(ton[None, None])
+    # the lit grains are bluer than the gaps between them, as there
+    un = float(u0[0, 0]) + np.clip(felurime * (u - float(np.median(u[m]))), -0.35, 0.35) - 0.16 * np.clip(x, -1, 0.8)
+    dg = g - float(np.median(g[m]))                             # grass is well over the green of the ground beside it
+    gn = float(g0[0, 0]) + np.clip(felurime * dg + (1.1 - felurime) * np.maximum(dg - 0.07, 0), -0.06, 0.22)
+    nou = din_axe(un, gn, np.exp(x))
+    nou = nou * (lt / max(float((nou @ GRI)[m].mean()), 1e-6))
+    q = cv2.GaussianBlur(p, (0, 0), pana)[..., None]
+    return np.clip(rgb * (1 - q) + nou * q, 0, 1)
+
+
 def cuantile(x, w, q):
     i = np.argsort(x)
     c = np.cumsum(w[i])
@@ -214,14 +275,8 @@ def main():
     rgb = uz.aplica(rgb, r['umbre'], w, h, v, max(k, 0.55), print, zi[..., :3])
     regiuni = [nb.masca_poligoane(val.split('|')[0].split('~')[0], w, h) & v for _, val in r['umbre']]
     for t in r['neteda']:
-        pana, rest = 0.0, 0.0
-        if '@' in t:
-            t, coada = t.rsplit('@', 1)
-            coada = [float(x) for x in coada.split(',')]
-            pana, rest = coada[0], (coada[1] if len(coada) > 1 else 0.0)
-        m = nb.masca_poligoane(t, w, h) & v
+        rgb, m = netezita(rgb, t, w, h, max(k, 0.55), v)
         regiuni.append(m)
-        rgb = nb.neteda(rgb, m, max(k, 0.55), fete=0.0, contrast=0.35, pana=pana, rest=rest, unde=v, spune=print)
     for t in r['ton-ca']:
         ta, tb = t.split('~')
         ma, mb_ = nb.masca_poligoane(ta, w, h) & v, nb.masca_poligoane(tb, w, h) & v
@@ -264,6 +319,13 @@ def main():
         rgb = rgb * (1 - p) + nou * p
     rgb = nb.la_cifre(rgb, v, lumina, rb)
     rgb = nb.fara_rosu_in_negru(rgb, v)
+    if r['pamant']:
+        curat = zi[..., :3]                                     # the day, its shadows lifted off the ground
+        for cheie, val in r['zi']:
+            curat = netezita(curat, val, w, h, max(k, 0.55), v)[0] if cheie == 'neteda' else \
+                uz.aplica(curat, [(cheie, val)], w, h, v, max(k, 0.55), print)
+        for t in r['pamant']:
+            rgb = pamant(rgb, curat, t, w, h, alfa > 0.02, max(k, 0.55))     # with its half-clear rim
     for t in r['piatra']:
         bucati = t.split('|')
         rgb = piatra(rgb, cv2.GaussianBlur(nb.masca_poligoane(bucati[0], w, h).astype(np.float32), (0, 0),
@@ -288,7 +350,8 @@ def main():
     for t in r['animal']:
         rgb = animal(rgb, zi[..., :3], t, w, h)
     if 'sclipiri' in r:
-        rgb = nc.sclipiri(rgb, v, float(r['sclipiri']), 1.0)
+        fara = nb.masca_poligoane(' + '.join(r['fara-sclipiri']), w, h) if r['fara-sclipiri'] else None
+        rgb = nc.sclipiri(rgb, v, float(r['sclipiri']), 1.0, fara)
     rgb = np.clip(rgb, 0, 1)
     Image.fromarray((np.dstack([rgb, alfa]) * 255 + 0.5).astype(np.uint8), 'RGBA').save(a.iesire, optimize=True)
     if a.verifica:

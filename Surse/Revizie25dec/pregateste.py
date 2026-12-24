@@ -72,8 +72,9 @@ EVENIMENTE = {
     'caruta': ('caruta_1.png', 180),
     'bariera_pod_piatra': ('pod_garnizoana_1.png', 125),
     'pod_liber': ('../../locuri/generate/pod_liber_1.png', 125),
-    # the second round: the ten new events (Nano Banana 3 on Act 1's own pictures)
-    'capcane': ('capcane_1.png', 240),
+    # the second round: the ten new events (Nano Banana 3 on Act 1's own pictures); the trap's
+    # picture is cut above its lowest strip, which came out as a mirror of what is above it
+    'capcane': ('capcane_1.png', (200, 300, 2520, 1388), (126, 0, 2594, 1388)),
     'fag_cazut': ('fag_cazut_1.png', 170),
     'apa_rea': ('apa_rea_1.png', 230),
     'vanatori': ('vanatori_1.png', 100),
@@ -81,7 +82,7 @@ EVENIMENTE = {
     'intorsi': ('intorsi_1.png', 180),
     'talpi': ('talpi_1.png', 190),
     'merinde_ude': ('merinde_ude_1.png', 200),
-    'ceata_deasa': ('ceata_deasa_1.png', 200),
+    'ceata_deasa': ('ceata_deasa_2.png', 200),
     'rupere_nori': ('rupere_nori_1.png', 255),
     # the choice at sunset: the cart's road without the cart (the box holds only the part cleared by the finish)
     'apus': ('caruta_1.png', (1500, 178, 2688, 735), (1500, 110, 2688, 778)),

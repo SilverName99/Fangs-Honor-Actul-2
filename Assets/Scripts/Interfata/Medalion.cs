@@ -200,7 +200,9 @@ namespace FangsHonor.Interfata
             {
                 int i = 0;
                 if (are && l.Viu)
-                    foreach (var s in l.stari)
+                {
+                    Socoteala.InOrdine(l.stari, m_InOrdine);   // what harms him first
+                    foreach (var s in m_InOrdine)
                     {
                         if (i >= m_Stari.Length) break;
                         var sp = Iconita(s.efect);
@@ -209,10 +211,12 @@ namespace FangsHonor.Interfata
                         m_Stari[i].enabled = true;
                         i++;
                     }
+                }
                 for (; i < m_Stari.Length; i++) m_Stari[i].enabled = false;
             }
         }
 
+        readonly System.Collections.Generic.List<Stare> m_InOrdine = new System.Collections.Generic.List<Stare>();
         UnityEngine.UI.Image m_Disc;
         TMPro.TextMeshProUGUI m_Numar;
 

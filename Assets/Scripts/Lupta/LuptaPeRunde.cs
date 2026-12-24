@@ -111,14 +111,12 @@ namespace FangsHonor.Lupta
             foreach (var l in asezare.inamiciPusi) yield return l;
         }
 
-        int Vreme => m_Timp != null ? m_Timp.VremeaCurenta : 0;
-
         void OrdineaRundei()
         {
             m_Ordine.Clear();
             var cu = new List<(InLupta l, int v)>();
             foreach (var l in Toti())
-                if (l.Viu) cu.Add((l, l.Viteza - EfectVreme.Viteza(Vreme) + UnityEngine.Random.Range(0, zarViteza + 1)));
+                if (l.Viu) cu.Add((l, l.VitezaAcum + UnityEngine.Random.Range(0, zarViteza + 1)));
             cu.Sort((a, b) => b.v != a.v ? b.v.CompareTo(a.v) : (a.l.aliat == b.l.aliat ? 0 : a.l.aliat ? -1 : 1));
             foreach (var x in cu) m_Ordine.Add(x.l);
         }
@@ -201,19 +199,26 @@ namespace FangsHonor.Lupta
         IEnumerator TuraInamicului(InLupta l)
         {
             var bune = l.active.FindAll(a => ReguliLupta.PoateFolosi(l, a, asezare));
-            ui.CeFace($"{l.NumeInFraza} {(bune.Count > 0 ? "atacă" : "așteaptă")}");
+            // he chooses before his pause, not after it, so there is time to read what comes: which blow, at whom, how likely
+            Abilitate a = null;
+            List<InLupta> alese = null;
+            if (bune.Count > 0)
+            {
+                // the bite most of the time, the tearing now and then
+                a = bune.Count > 1 && UnityEngine.Random.value < 0.35f ? bune[1] : bune[0];
+                var tinte = ReguliLupta.Tinte(l, a, asezare);
+                alese = ReguliLupta.Loviti(l, a, tinte[UnityEngine.Random.Range(0, tinte.Count)], asezare);
+            }
+            ui.CeFace(a != null ? $"{l.NumeInFraza} atacă" : $"{l.NumeInFraza} nu ajunge la nimeni: așteaptă");
+            if (a != null) ui.Atacul(l, a, alese);
             yield return new WaitForSeconds(pauzaInamic);
             while (ui.GrupulDeschis) yield return null;   // nobody attacks while the group's book is open
-            if (bune.Count == 0)
+            if (a == null)
             {
                 ui.Numar(l, "Așteaptă", new Color(0.9f, 0.85f, 0.75f), 28f);
                 yield return new WaitForSeconds(0.8f);
                 yield break;
             }
-            // the bite most of the time, the tearing now and then
-            var a = bune.Count > 1 && UnityEngine.Random.value < 0.35f ? bune[1] : bune[0];
-            var tinte = ReguliLupta.Tinte(l, a, asezare);
-            var alese = ReguliLupta.Loviti(l, a, tinte[UnityEngine.Random.Range(0, tinte.Count)], asezare);
             ui.Tinte(a, alese);
             yield return ui.Clipeste(alese);   // the ones he goes for flicker first (asked by the author)
             ui.Tinte(null, null);
@@ -382,20 +387,10 @@ namespace FangsHonor.Lupta
         IEnumerator Executa(InLupta cine, Abilitate a, List<InLupta> tinte, bool raspuns = false)
         {
             var tintit = new Dictionary<InLupta, InLupta>();   // the one who took a blow meant for another: whom it was meant for
-            if (a.Loveste)   // a blow meant for a guarded fighter goes to his guard (Vale's Garda), or to the wall before him (Bram's Zidul)
-            {
-                var alt = new List<InLupta>();
-                foreach (var t in tinte)
-                {
-                    var p = ReguliLupta.CinePrimeste(t, asezare);
-                    if (!alt.Contains(p)) alt.Add(p);
-                    if (p != t && !tintit.ContainsKey(p)) tintit[p] = t;
-                }
-                tinte = alt;
-            }
+            // a blow meant for a guarded fighter goes to his guard (Vale's Garda), or to the wall before him (Bram's Zidul)
+            tinte = Socoteala.Primitori(a, tinte, asezare, tintit);
             var rez = new List<Rezultat>();
-            for (int i = 0; i < tinte.Count; i++)   // a bouncing glaive does less at each bounce
-                rez.Add(Arunca(cine, a, tinte[i], a.ricoseuri > 0 ? Mathf.Max(0.2f, 1f - i * a.scadeRicoseu) : 1f));
+            for (int i = 0; i < tinte.Count; i++) rez.Add(Arunca(cine, a, tinte[i], Socoteala.Parte(a, i)));
             if (a.Loveste && !raspuns) cine.stari.RemoveAll(s => s.efect == Efect.CriticSigur);   // the sure critical is spent, hit or miss
 
             // Riposta: one struck from close by while he has it, and still standing after the blow, gives his basic blow
@@ -550,33 +545,26 @@ namespace FangsHonor.Lupta
         }
 
         /// <summary>What an ability of <paramref name="cine"/> does to <paramref name="t"/>: whether it misses or is stopped
-        /// by a shield of light, how much damage and whether critical, how much health it gives back.</summary>
+        /// by a shield of light, how much damage and whether critical, how much health it gives back. The sums are
+        /// <see cref="Socoteala"/>'s, the ones shown before the click.</summary>
         Rezultat Arunca(InLupta cine, Abilitate a, InLupta t, float parte = 1f)
         {
             var r = new Rezultat { tinta = t };
             if (a.PeInamici)   // a blow, or a power on the foes (Lumina orbitoare): it can miss (a roar, a sign: not)
             {
-                // the hunter's sign on him: everyone strikes him more surely
-                int sansa = Mathf.Clamp(cine.Precizie + a.precizie - EfectVreme.Precizie(Vreme) - t.Eschiva + t.Suma(Efect.Vanat), 5, 95);
-                r.ratat = !a.sigur && UnityEngine.Random.Range(0, 100) >= sansa;
+                r.ratat = UnityEngine.Random.Range(0, 100) >= Socoteala.Sansa(cine, a, t);
                 r.oprit = !r.ratat && t.Are(Efect.ScutLumina);   // his shield of light stops it whole
                 if (!r.ratat && !r.oprit && a.Loveste)
                 {
-                    float d = UnityEngine.Random.Range(cine.DauneMin, cine.DauneMax + 1) * a.daune * parte;
-                    // out of the shadows (Pas în umbră), his next knife is surely critical
-                    r.critic = cine.Are(Efect.CriticSigur) || UnityEngine.Random.Range(0, 100) < cine.Critic + a.critic;
-                    if (r.critic) d *= 1.5f;
-                    if (cine.lovitRundaAsta) d *= a.dacaLovit;
-                    d *= 1f + cine.AtacInPlus / 100f;   // Strigătul Străjii
-                    d *= 1f + t.DaunaInPlus / 100f;
-                    if (t.fisa != null && t.fisa.mortViu) d *= a.contraMortiVii;   // Razele arzătoare burn the undead harder
-                    r.dauna = Mathf.Max(1, Mathf.RoundToInt(d));
+                    int zar = UnityEngine.Random.Range(cine.DauneMin, cine.DauneMax + 1);
+                    r.critic = UnityEngine.Random.Range(0, 100) < Socoteala.Critic(cine, a);
+                    r.dauna = Socoteala.Dauna(cine, a, t, zar, r.critic, parte);
                 }
             }
             if (a.Vindeca)
             {
                 // what it really gives back (not over his whole health): the number shown is this one
-                r.vindecat = Mathf.Min(UnityEngine.Random.Range(a.vindecareMin, a.vindecareMax + 1), t.viataMax - Mathf.Max(0, t.viata));
+                r.vindecat = Socoteala.Vindecare(t, UnityEngine.Random.Range(a.vindecareMin, a.vindecareMax + 1));
                 r.ridicat = !t.Viu;
             }
             if (a.RefaceArmura) r.armura = t.ArmuraDeRefacut(UnityEngine.Random.Range(a.armuraMin, a.armuraMax + 1));

@@ -454,3 +454,11 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **O stare nouă ținută într-un câmp static** are nevoie de o metodă cu `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` care o pune la început. „Joc nou” le cheamă pe toate; fără ea, starea ar rămâne din jocul dinainte.
 - **Iconițele „Meniu” și „Ecran complet”** erau tăiate în bucăți la import, deci se vedea o liniuță din trei și o săgeată din patru. Acum sunt imagini întregi.
 - **Piesele** le aduce `Tools/img/interfata_actul1.py`: ale Actului 1, plus cele făcute pentru Actul 2 în `Surse/Revizie25dec/meniu` (masa, titlurile, două iconițe).
+
+## Ținta și tura inamicului (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **`Assets/Scripts/Lupta/Socoteala.cs`** ține socoteala luptei: șansa, criticul, dauna, vindecarea și cine primește lovitura. O folosesc și zarul (`LuptaPeRunde`), și cifrele de pe ecran. O regulă nouă de daună sau de precizie se scrie doar acolo.
+- **Vremea** se scade în `InLupta.PrecizieAcum` și `VitezaAcum`. Pe ecran se arată acestea, nu `Precizie` și `Viteza`.
+- **`InterfataLupta.Prognoza.cs`** desenează pergamentul de lângă țintă, etichetele mici de lângă ceilalți loviți, lovitura inamicului din panou, cifrele de la capătul barelor și vârful de aur de deasupra celui la rând. Pergamentul e bucata din mijloc a imaginii `tema.explicatie`, cu margine maro. Imagini noi nu sunt.
+- **Ordinea stărilor** e lista `k_Ordine` din `Socoteala`; o stare nouă se trece și acolo. Pe bară încap trei (`k_Stari`), apoi „+N”, care le explică pe restul sub mouse.
+- **Culorile textelor** de pe cardurile închise se înlocuiesc pe pergament cu unele mai închise (`PePergament`).

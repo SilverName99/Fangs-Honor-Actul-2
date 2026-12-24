@@ -498,6 +498,7 @@ namespace FangsHonor.Lupta
                         m_TextRip.transform.position = new Vector3(lr.centru.x, lr.sus + lr.inaltime * 0.06f, 0f);
                         m_TextRip.transform.localScale = Vector3.one * lr.inaltime / 7f;
                         m_TextRip.alpha = efecte;
+                        InEcran(m_TextRip, k_LatimeNume);
                         Urma(m_UrmaRip, rip.cu, lr, -sens, d2, efecte, Mathf.Abs(lAt.centru.x - lr.centru.x));
                         continue;
                     }
@@ -556,7 +557,11 @@ namespace FangsHonor.Lupta
                     // the damage rising over his head, and "Crit!" over it
                     var n = m_Numere[i];
                     n.gameObject.SetActive(dupaT > 0f && n.text.Length > 0 && efecte1 > 0f);
-                    if (dupaT > 0f) Numar(n, lt, dupaT, efecte1, Coborare(lt));
+                    if (dupaT > 0f)
+                    {
+                        Numar(n, lt, dupaT, efecte1, Coborare(lt));
+                        if (!loveste) InEcran(n, k_LatimeNume);   // a word ("Semnul vânătoarei"), not a number
+                    }
                     var cr = m_Crit[i];
                     cr.enabled = atins && r.critic && dupaT > 0f && cr.sprite != null;
                     if (cr.enabled)
@@ -593,6 +598,7 @@ namespace FangsHonor.Lupta
                     numeAbil.transform.position = new Vector3(lAt.centru.x, Mathf.Min(lAt.sus + lAt.inaltime * 0.08f, SusEcran - lAt.inaltime * 0.06f), 0f);
                     numeAbil.transform.localScale = Vector3.one * lAt.inaltime / 7f;
                     numeAbil.alpha = efecte;
+                    InEcran(numeAbil, k_LatimeNume);
                 }
                 if (tCrit >= 0f && t > tCrit)
                 {
@@ -709,7 +715,25 @@ namespace FangsHonor.Lupta
         /// <summary>The armour given back (Mâna de fierar), or that it was whole already.</summary>
         static string TextArmura(int n) => n > 0 ? $"+{n} armură" : "Armura e întreagă";
 
-        /// <summary>A number rising over a figure's head, popping as it comes.</summary>
+        /// <summary>How wide a word over a figure may be, of the screen's width (about 700 of 1920).</summary>
+        const float k_LatimeNume = 0.365f;
+
+        /// <summary>A word over a figure kept whole on the screen: made smaller when it is too wide, and drawn inwards when
+        /// it would pass the edge ("Strigătul Străjii", over Roderick at the left, lost its first letter).</summary>
+        void InEcran(TextMeshPro t, float maxParte)
+        {
+            if (!t.gameObject.activeInHierarchy || t.text.Length == 0) return;
+            float st = LaEcran(0.02f), dr = LaEcran(0.98f);
+            float lat = t.preferredWidth * t.transform.localScale.x, max = (dr - st) / 0.96f * maxParte;
+            if (lat > max)
+            {
+                t.transform.localScale *= max / lat;
+                lat = max;
+            }
+            var p = t.transform.position;
+            t.transform.position = new Vector3(Mathf.Clamp(p.x, st + lat * 0.5f, dr - lat * 0.5f), p.y, p.z);
+        }
+
         /// <summary>The top of the screen, in the world (with the camera unshaken).</summary>
         float SusEcran => m_Cam.transform.position.y + m_Cam.orthographicSize;
 
@@ -717,6 +741,7 @@ namespace FangsHonor.Lupta
         /// bigger now, and a tall one would push them over its top).</summary>
         float Coborare(Loc l) => Mathf.Max(0f, l.sus + l.inaltime * 0.44f - (SusEcran - 0.15f));
 
+        /// <summary>A number rising over a figure's head, popping as it comes.</summary>
         static void Numar(TextMeshPro n, Loc l, float dupa, float efecte, float coborare = 0f)
         {
             float pop = 1f + 0.5f * Mathf.Exp(-dupa * 12f);
