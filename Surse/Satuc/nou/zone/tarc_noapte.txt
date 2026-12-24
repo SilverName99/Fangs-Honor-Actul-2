@@ -1,0 +1,21 @@
+# Țarcul zimbracilor de aproape, noaptea: toate cele patru animale dorm.
+# Se face, din folderul proiectului, cu:
+#   python Tools/img/noapte_zona.py Surse/Satuc/nou/generate/zona_tarc_noapte_nanobanana3_gen1.png Surse/Satuc/nou/zone/tarc_noapte.png --zi Surse/Satuc/nou/zone/tarc.png --reteta Surse/Satuc/nou/zone/tarc_noapte.txt
+# Punctele sunt pe ecran (1920×1080).
+
+pereche=Surse/Baum/campuri/campuri_zona.png|Surse/Baum/campuri/campuri_zona_noapte.png
+cer=0,0 1920,0 1920,190 1750,192 1560,212 1400,240 1230,250 1000,262 820,262 620,262 220,262 0,256|10
+# umbra șopronului și a fiarei din față pe iarbă, peste gard
+umbre-zi=619,585 930,585 1000,560 1330,585 1505,600 1508,640 1505,678 1216,678 1172,680 1172,711 853,704 853,660 826,660 826,705 560,698 524,696 614,660 + 515,717 826,725 826,771 515,763 + 853,724 1172,732 1172,779 853,771 + 515,783 826,789 826,830 515,815 + 853,793 1172,801 1172,835 853,830 ; 905,500 1000,455 1120,470 1200,480 1225,600 1256,648 1190,674 1040,676 1000,664 915,666|0.88|1.2|4
+# umbra fiarei din dreapta și a porții
+umbre-zi=1500,575 1800,580 1915,580 1915,680 1860,685 1860,655 1846,655 1846,690 1556,708 1556,642 1508,640 ; 1500,570 1545,500 1570,465 1700,455 1780,500 1792,610 1760,628 1680,632 1560,610 1500,597|0.8|3|4
+umbre-zi=1216,829 1505,829 1506,842 1552,842 1620,850 1700,880 1640,905 1500,905 1240,890 1212,855|0.8|4|4
+
+# lumina și culorile pământului, la treptele fermei din Baum noaptea
+lumina=0.183
+curba=-1.6:-1.6 -0.9:-0.95 0:-0.5 0.33:-0.35 0.53:-0.24 0.78:-0.06 1.27:0.33 1.8:0.6
+# umbra dintre fiara culcată și poartă
+ridica=1200,634 1250,630 1335,638 1345,668 1290,681 1215,681|1.34|7
+# scaieții din colț, mai stinși: prim-plan
+ridica=1640,880 1700,840 1760,770 1830,770 1920,840 1920,1080 1500,1080 1600,990|0.78|14
+sclipiri=150

@@ -21,8 +21,9 @@ Devine `docs/glosar` al jocului după ce îl vede autorul. Numele marcate „pro
 | Regulile de luptă și ale taberei | fără persoană; „aliații”, „inamicii”, „grupul”, „toți” | „toți aliații lovesc cu 25% mai tare” · „nu prinde grupul pe nepregătite” |
 
 Secretul (decis de autor): legătura dintre Vale și Osaryon e deja făcută, dar niciun text pe care îl vede jucătorul
-nu o spune și nu o lasă de înțeles. Nimeni nu știe că un om se poate naște legat de un dragon; secretul îl știe doar
-Vale (autorul, 24 decembrie). Nimeni nu vorbește despre naștere și nu se miră că Vale vorbește cu dragonul în vis.
+nu o spune și nu o lasă de înțeles. Nimeni nu știe că un om se poate naște legat de un dragon, încă nici Vale: lui i
+se pare normal să poată vorbi cu Osaryon în vis, dar ține asta ascuns și nu spune nimănui (autorul, 24 decembrie).
+Doar Fratele Elian știe numele dragonului și că el l-a trimis pe Vale la Altaris. Nimeni nu vorbește despre naștere.
 
 ## Lumea
 

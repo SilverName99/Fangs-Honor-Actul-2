@@ -111,7 +111,7 @@ start=kaia|fara=vorbit_elian|kaia_inainte
 start=kaia||kaia_harta
 
 === kaia_inainte sfarsit
-kaia zambet: Vale! Ai față de om care n-a dormit.
+kaia zambet: Vale! Ce-i cu fața asta?
 vale: Am visat ceva, Kaia. Îi spun întâi Fratelui Elian, apoi mă întorc la tine.
 kaia: Du-te. Suntem prin pădure, eu și Ember.
 

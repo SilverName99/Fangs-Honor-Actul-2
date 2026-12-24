@@ -10,7 +10,7 @@
 # Formatul (un text e ales după stare: primul care ține; gol la <când> = oricând):
 #   misiune=<id>|<titlul>|<despre ce e>|<1 = principală>|<capitolul, sau omul și locul>
 #   pas=<misiune>|<ce e de făcut>|<semnele care îl bifează, toate>|<id>|<doar când: altfel pasul nu există>
-#     semnele @plecat (pe drum spre Rast sau mai departe) și @ratii (rații cât cere drumul mare) sunt stări ale jocului
+#     semnele @plecat (pe drum spre Rast sau mai departe), @merge (chiar acum pe drum spre Rast) și @ratii (rații cât cere drumul mare) sunt stări ale jocului
 #   acum= / facut= / sfat= / ajutor= / unde= / cine=<misiune>/<pas>|<când>|<textul>
 #     acum: pasul, cât e de făcut; facut: după; sfat: sub el, în carte; ajutor: vorba jocului; unde: pe pergamentul de sub
 #     monede; cine: omul la care duce acum (semnul de peste el)
@@ -43,7 +43,7 @@ unde=drum1/kaia|ora=10-14|E la vânătoare, până la 14.
 unde=drum1/kaia|ora=14-23|E la focul ei din pădure.
 unde=drum1/kaia||Doarme la focul ei, până la 5.
 cine=drum1/kaia||kaia
-incheiere=drum1|semn=kaia_plecata|Am harta. Kaia a plecat după ai ei.
+incheiere=drum1|semn=kaia_plecata|Am harta. Kaia a plecat la Străjeri.
 incheiere=drum1||Am harta.
 
 misiune=drum2|Merinde și rămas-bun|Fără cai nu ajungem la Altaris înaintea convoiului. Caii sunt la Rast, iar până acolo sunt două drumuri: podul, unde stau orcii, și ocolișul, lung de zece zile.|1|capitolul al doilea
@@ -84,6 +84,7 @@ pas=drum3|Ajungem la Rast, sătucul cu cai.|ajuns_satuc|rast
 facut=drum3/rast||Am ajuns la Rast.
 sfat=drum3/rast|semn=pod_liber|Podul e liber. Pe drumul mare sunt cam trei zile și jumătate din Baum.
 sfat=drum3/rast||Pe la pod, peste orcii care îl țin, sunt cam trei zile și jumătate. Pe ocoliș, cam zece.
+unde=drum3/rast|stare=@merge|Suntem pe drum.
 unde=drum3/rast|semn=pod_liber|Podul e liber: pe drumul mare.
 unde=drum3/rast||Pe la pod sau pe ocoliș.
 incheiere=drum3||Am ajuns la caii regelui.
@@ -104,6 +105,7 @@ unde=drum4/altaris||Convoiul mai are cam {convoi}.
 # ======================================================================== Pe lângă drum
 # ---- „Cine bate la ușa bătrânei” (anexa, 2.3 și 7a); discuțiile: Surse/Baum/dialoguri_misiuni.txt
 misiune=usa_batranei|Cine bate la ușa bătrânei|Linei i-a scăpat că Bătrâna Morwen are un bolnav care sforăie ca un urs. Și că n-are voie să spună.|0|Bătrâna Morwen, la colibă
+despre=usa_batranei|semn=usa_gata|Linei i-a scăpat că Bătrâna Morwen are un bolnav. Era orcul de la poartă, cu o săgeată în coapsă și cu umărul ars de lumină.
 despre=usa_batranei|semn=perdea_trasa|Linei i-a scăpat că Bătrâna Morwen are un bolnav care sforăie ca un urs. După perdea era orcul de la poartă, cu o săgeată în coapsă și cu umărul ars de lumină. Bătrâna zice că ea deschide cui bate.
 
 pas=usa_batranei|O întreb pe Bătrâna Morwen cine e bolnavul.|perdea_trasa|perdea
@@ -118,6 +120,7 @@ facut=usa_batranei/apa||I-am dat apă. Zice că la ei am de-acum un nume. Mi-l s
 
 pas=usa_batranei|Hotărăsc ce fac cu orcul.|orc_hotarat|hotarare
 acum=usa_batranei/hotarare|semn=elian_chemat|Îl aduc pe Fratele Elian la colibă.
+facut=usa_batranei/hotarare|semn=orc_spus;azi=orc_spus|I-am spus unchiului. M-a trimis acasă.
 facut=usa_batranei/hotarare|semn=orc_spus|I-am spus unchiului. Până seara, orcul era spânzurat la poartă.
 facut=usa_batranei/hotarare|semn=orc_lasat|L-am lăsat unde era. Am zis că nu e treaba mea.
 facut=usa_batranei/hotarare||L-am adus pe Fratele Elian.
@@ -131,7 +134,7 @@ cine=usa_batranei/hotarare|semn=elian_chemat;ora=5-21|elian
 cine=usa_batranei/hotarare|fara=elian_chemat|morwen,roderick
 
 pas=usa_batranei|Intru cu Fratele Elian la bolnav.|orc_vindecat|lumina|semn=elian_vine
-facut=usa_batranei/lumina||Fratele Elian a stins arsura fără o vorbă. Îi tremurau mâinile.
+facut=usa_batranei/lumina||Fratele Elian a stins arsura. Îi tremurau mâinile.
 unde=usa_batranei/lumina||La coliba Bătrânei Morwen.
 sfat=usa_batranei/lumina||Bătrâna Morwen ne așteaptă la colibă.
 cine=usa_batranei/lumina||morwen
@@ -142,7 +145,7 @@ acum=usa_batranei/capat|semn=orc_lasat;zile=orc_lasat:1|Trec mâine pe la Bătr�
 acum=usa_batranei/capat|semn=orc_lasat|Trec peste două zile pe la Bătrâna Morwen.
 acum=usa_batranei/capat|semn=orc_vindecat;fara_azi=orc_vindecat|Trec pe la Bătrâna Morwen.
 acum=usa_batranei/capat|semn=orc_spus;fara_azi=orc_spus|Trec pe la Bătrâna Morwen.
-facut=usa_batranei/capat|semn=orc_vindecat|A doua zi dimineața, patul era gol. La ușa bătrânei, un iepure.
+facut=usa_batranei/capat|semn=orc_vindecat|A doua zi, patul era gol. La ușă, un iepure.
 facut=usa_batranei/capat|semn=orc_spus|Bătrâna Morwen nu mi-a mai dat bună ziua.
 facut=usa_batranei/capat||A treia zi, patul era gol. Bătrâna n-a vrut să-mi spună mai mult.
 unde=usa_batranei/capat|ora=5-23|E la colibă toată ziua.
@@ -153,8 +156,8 @@ cine=usa_batranei/capat|semn=orc_spus;fara_azi=orc_spus|morwen
 incheiere=usa_batranei|semn=orc_vindecat|A plecat pe picioarele lui.
 incheiere=usa_batranei|semn=orc_spus|Unchiul zice că am făcut ce trebuia.
 incheiere=usa_batranei||N-am întrebat încotro.
-ramas=usa_batranei|semn=orc_vindecat,orc_pod_spus|Am aflat: la podul de piatră stau patru, iar cel care aruncă stă în spate. Mi-a rămas: două pansamente muiate în mușețel. Și „să nu mai vii cu fier”.
-ramas=usa_batranei|semn=orc_vindecat|Mi-a rămas: două pansamente muiate în mușețel. Și „să nu mai vii cu fier”.
+ramas=usa_batranei|semn=usa_gata,orc_vindecat,orc_pod_spus|Mi-au rămas două pansamente. Și o vorbă: la pod sunt patru, iar cel care aruncă stă în spate.
+ramas=usa_batranei|semn=usa_gata,orc_vindecat|Mi-au rămas două pansamente muiate în mușețel. Și „să nu mai vii cu fier”.
 ramas=usa_batranei|semn=orc_pod_spus|Am aflat: la podul de piatră stau patru, iar cel care aruncă stă în spate.
 ales=usa_batranei|semn=usa_gata,orc_vindecat|. . . . . . . . . . . .
 
@@ -200,4 +203,4 @@ unde=farfuria/cina|ora=18-21|Acum, în bucătărie.
 unde=farfuria/cina||Seara, între 18 și 21, în bucătărie.
 cine=farfuria/cina|ora=18-21|miriam
 incheiere=farfuria||Am ridicat farfuriile împreună.
-ramas=farfuria||Mi-a rămas: două pâini și un ulcior de lapte, pentru drum. Lui Finn: „Tu ai grijă să mănânce.” Fratelui Elian: „Să mi-l aduci întreg.”
+ramas=farfuria|semn=cina|Mi-au rămas două pâini și un ulcior de lapte, pentru drum. Lui Finn: „Tu ai grijă să mănânce.” Fratelui Elian: „Să mi-l aduci întreg.”

@@ -1,0 +1,25 @@
+# Sala hanului (vedere nouă), pe imaginile noi (etapa 3, 24 decembrie 2026; PROVIZORIU, propus de Claude).
+# La integrare, rândurile trec în Surse/Satuc/han_sala.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, partea 6).
+# Citit fără erori de Tools/img/sat_imagini.py, într-un folder de lucru. Formatul: Surse/Baum/taverna.txt.
+# E luminată de vatră și de lumânări: noaptea rămâne cum e pictată, ca sala tavernei.
+fundal=Surse/Satuc/nou/zone/han_sala.png
+
+# Berta la tejghea (planul: 11–23). Pozele oamenilor vin la etapa lor; locurile și mărimile sunt măsurate pe imagine.
+personaj=hangita_tejghea|Surse/Satuc/nou/oameni/hangita_model.png|0.865|0.752|0.3|11|23
+vorbeste=hangita_tejghea|Berta|hangita
+#personaj=arcasa_banca|Surse/Satuc/oameni/arcasa_banca.png|0.646|0.685|0.165|19|22
+#personaj=grajdar_masa|Surse/Satuc/oameni/grajdar_masa.png|0.382|1.0|0.41|19|21
+
+# ---- Viața ----
+# felinarele și lumânările pâlpâie zi și noapte, focul din vatră
+lumina=358|360|60|0|24|0.28|0|1
+lumina=951|372|60|0|24|0.25|0|1
+lumina=1356|396|60|0|24|0.25|0|1
+lumina=624|716|40|0|24|0.3|0|1
+lumina=1727|598|46|0|24|0.3|0|1
+foc=943|688|100|0|24
+
+# ce stă în fața oamenilor: tejgheaua cu ce e pe ea, scaunul din colț, masa mesagerilor
+primplan=0.6917,0.5528 0.7292,0.5491 0.7505,0.5528 0.7479,0.5370 0.7484,0.5222 0.7552,0.5176 0.7557,0.5120 0.7760,0.5120 0.7760,0.5241 0.7776,0.5407 0.7760,0.5574 0.7833,0.5611 0.7854,0.5537 0.7917,0.5481 0.8052,0.5463 0.8208,0.5528 0.8281,0.5676 0.8854,0.5852 0.8911,0.5870 0.8911,0.5574 0.8969,0.5519 0.8969,0.5389 0.8990,0.5324 0.9016,0.5389 0.9016,0.5519 0.9073,0.5574 0.9073,0.5870 0.9141,0.5944 1.0000,0.6111 1.0000,0.6389 0.9854,0.6389 0.9854,0.8500 0.9583,0.8444 0.9167,0.8333 0.9062,0.8148 0.7104,0.7111 0.7000,0.7074 0.7000,0.5704 0.6917,0.5648
+primplan=0.7094,0.7870 0.7208,0.7759 0.7417,0.7796 0.7448,0.8111 0.7708,0.8111 0.8021,0.8130 0.8125,0.7944 0.8333,0.7907 0.8854,0.8037 0.9323,0.8185 0.9490,0.8370 1.0000,0.8500 1.0000,1.0000 0.7167,1.0000
+primplan=0.0000,0.7111 0.0130,0.7111 0.0130,0.6926 0.0417,0.6861 0.0688,0.6907 0.0698,0.7000 0.0865,0.7000 0.0875,0.6630 0.1156,0.6648 0.1167,0.6889 0.1906,0.6889 0.1917,0.6833 0.2422,0.6815 0.2432,0.6963 0.2594,0.6963 0.2599,0.6537 0.2875,0.6537 0.2885,0.6833 0.3135,0.6833 0.3187,0.6593 0.3250,0.6481 0.3312,0.6593 0.3365,0.6833 0.3552,0.6759 0.4031,0.6741 0.4146,0.6852 0.4151,0.6463 0.4396,0.6463 0.4406,0.6685 0.4604,0.6648 0.4813,0.7056 0.4802,0.7333 0.4604,0.7389 0.4604,0.9463 0.4385,0.9444 0.4344,0.7389 0.0521,0.7648 0.0521,0.9259 0.0219,0.9278 0.0208,0.7648 0.0000,0.7648

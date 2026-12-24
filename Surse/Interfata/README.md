@@ -486,6 +486,6 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Misiunile** stau în `Surse/Baum/misiuni_baum.txt` și `Surse/Satuc/misiuni.txt`. `SatBuilder` le scrie în `Assets/Resources/Misiuni.asset`, iar `ListaMisiuni.cs` (`Misiunile`) spune ce e început, bifat și de făcut, la fel în sat și pe drumul de aproape. După o schimbare în text, construiește din nou satul.
 - **Un pas bifat rămâne bifat** (semnul `pas:<misiune>/<pas>`). La „Drumul”, un pas făcut îi bifează și pe cei de dinainte. O misiune încheiată își păstrează cuvintele (semnul `scris:...`), chiar dacă grupul se schimbă după aceea.
 - **Pagina Misiuni**: „În lucru” are „Drumul”, cu rombul de aur, și „Pe lângă drum”. În dreapta, deasupra titlului, scrie ce fel de misiune e. O pagină lungă se scrie puțin mai mic, ca să încapă; abia apoi se derulează.
-- **Sub monede** e prinsă misiunea pornită ultima. Din carte, „Prinde pasul ăsta sub monede” alege alta. Când se încheie, revine „Drumul”.
+- **Sub monede** e prinsă misiunea pornită ultima. Din carte, „Prinde pasul ăsta sub monede” alege alta. Când se încheie, revine „Drumul”. Cartea se deschide mereu la misiunea prinsă.
 - **Grupul, Abilitățile și Jurnalul** au același scris: Dancing Script la titluri, Caveat la rest.
 - **De știut pentru salvare**: misiunea prinsă (`Misiunile.Prinde`) nu e un semn; la salvare trebuie scrisă separat.

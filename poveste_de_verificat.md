@@ -35,7 +35,7 @@ Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md`. Titlurile
 - **Capitolul al patrulea, „Caii regelui”**: boierul, apoi drumul spre Altaris. „Ultimii trei nu s-au mai întors.” · rândurile 91–102.
 - **Lipsește capitolul al cincilea din anexă**, „Vatra mesagerilor”: locul lui nu există încă în joc.
 - Altă variantă pentru toate: o singură misiune, „Drumul spre Altaris”, cum era.
-- **Kaia dă harta doar după ce ai vorbit cu Elian**: „Vale! Ai față de om care n-a dormit.” / „Am visat ceva, Kaia. Îi spun întâi Fratelui Elian, apoi mă întorc la tine.” · `Surse/Baum/dialoguri.txt:113–116` · scris de Claude · altă variantă: ordine liberă, ca înainte.
+- **Kaia dă harta doar după ce ai vorbit cu Elian**: „Vale! Ce-i cu fața asta?” / „Am visat ceva, Kaia. Îi spun întâi Fratelui Elian, apoi mă întorc la tine.” · `Surse/Baum/dialoguri.txt:113–116` · scris de Claude · altă variantă: ordine liberă, ca înainte.
 - **Roderick și Bram pot fi lăsați acasă**: „Mai bine rămâi cu mama.”, „Mai bine rămâneți la nicovală.” · `Surse/Baum/dialoguri.txt:229–270` · scris de Claude.
 
 **„Cine bate la ușa bătrânei”** · începe la Lina, după-amiaza, în coliba Bătrânei Morwen · `Surse/Baum/dialoguri_misiuni.txt:13–201`, `misiuni_baum.txt:105–159` · anexa, 2.3 și 7a:
@@ -50,7 +50,7 @@ Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md`. Titlurile
 
 - Mama îi vrea o dată la masă pe Elian, pe Finn și pe unchiul. Aduci două mâncări și o băutură, apoi stați la masă, între 18 și 21. Primești două pâini și un lapte.
 - **Mama și unchiul**: ea mută solnița și nu spune nimic, iar tu hotărăști la masă dacă el vine până la Rast sau rămâne cu ea. „Până la cai, Roderick. Nu mai departe.”
-- **Tatăl lui Vale**: „Te aștept în copac, băiete.” / „Așa i-a spus tata lui, când a plecat la paisprezece ani.” · rândurile 268–269 · din anexă, după Actul 1.
+- **Tatăl lui Vale**: „Te aștept în copac, băiete.” / „Cu vorba asta l-a petrecut tata pe el, la paisprezece ani.” · rândurile 268–269 · din anexă, după Actul 1.
 - Din anexă n-a intrat pătura pentru drum: n-are încă rost în joc.
 
 ## Alte lucruri de poveste (replici care spun fapte noi, locuri, obiecte)
@@ -82,6 +82,8 @@ Autorul: „nimeni nu știe că cineva se poate naște legat de dragon. Ăsta es
 
 - **Ce e trezirea**: „E clipa în care se trezește darul dragonilor. Li se întâmplă foarte puținor oameni, tocmai la vârsta ta. Abia apoi se pot lega de un dragon.” (era „Unii oameni se nasc legați de dragoni. Legătura doarme în ei…”) · după `lore.md`: darul se trezește la 26 de ani, la foarte puțini, iar legământul vine după.
 - **Cât de puternică e**: „Iar ție ți-a spus până și numele lui. De o trezire atât de puternică n-am auzit niciodată.” (era „N-am auzit de nimeni care să fi vorbit cu un dragon înainte să se lege de el. Tu ești primul.”, care atrăgea atenția tocmai asupra secretului și se bătea cu hotărârea că Vale crede firesc să vorbească cu dragonul în vis) · altă variantă: replica veche, dacă autorul vrea ca lumea să se mire.
+
+**Lămurit de autor, tot pe 24 decembrie, seara:** Vale încă nu știe că e legat; i se pare normal să poată vorbi cu Osaryon în vis, dar ține asta ascuns și nu spune nimănui. De aici, în textele care urmează: Fratele Elian știe doar numele dragonului și că el l-a trimis pe Vale la Altaris; Finn, doar că a visat un dragon; că au stat de vorbă, Vale ține pentru el.
 
 ### Textele după regula Actului 1 (pasul 02b_texte al turei de noapte, 25 decembrie 2026)
 

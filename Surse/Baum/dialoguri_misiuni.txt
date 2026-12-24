@@ -266,7 +266,7 @@ vale (gând): Mama dă din cap și pune solnița la loc.
 
 === cina_ramane
 roderick: Bine. Te aștept în copac, băiete.
-vale (gând): Așa i-a spus tata lui, când a plecat la paisprezece ani.
+vale (gând): Cu vorba asta l-a petrecut tata pe el, la paisprezece ani.
 vale (gând): Mama pune solnița la loc.
 -> cina_gata
 

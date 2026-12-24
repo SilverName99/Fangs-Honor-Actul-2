@@ -1,0 +1,33 @@
+# Hanul de la drumul mare, pe imaginile noi (etapa 3, 24 decembrie 2026; PROVIZORIU, propus de Claude).
+# La integrare, rândurile trec în Surse/Satuc/han.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, partea 6).
+# Citit fără erori de Tools/img/sat_imagini.py, într-un folder de lucru. Formatul: Surse/Baum/taverna.txt.
+fundal=Surse/Satuc/nou/zone/han.png|Surse/Satuc/nou/zone/han_noapte.png
+# cât e deschis (ca taverna din Baum): geamurile și felinarele aprinse
+varianta_fundal=Surse/Satuc/nou/zone/han_noapte_luminat.png|18|23|noapte
+
+# ușa sălii: încuiată cât doarme Berta (rândul „Hanul e închis” din Surse/Baum/program.txt)
+loc=han_sala|Sala hanului|han_sala
+contur=han_sala|0.2260,0.6259 0.2651,0.6315 0.2651,0.7898 0.2578,0.7944 0.2510,0.8074 0.2505,0.8296 0.2240,0.8241 0.1880,0.8222 0.1880,0.8056 0.2026,0.7981 0.2026,0.7861 0.2260,0.7852
+blocat=han_sala|han_sala|Hanul e închis|Ușa e zăvorâtă pe dinăuntru și nu mai arde nicio lumină. Berta deschide la 6.
+
+# banca de sub cerdac: aici se așteaptă seara sau dimineața, fără bani (și noaptea, când hanul e închis)
+loc=banca|Banca hanului|-
+contur=banca|0.4318,0.7352 0.4896,0.7241 0.4932,0.7537 0.5089,0.7630 0.5078,0.7778 0.5057,0.8185 0.4995,0.8185 0.4974,0.7870 0.4604,0.7944 0.4589,0.8315 0.4521,0.8315 0.4500,0.8019 0.4422,0.8250 0.4359,0.8250 0.4385,0.7870 0.4344,0.7796
+vorbeste=banca|Banca hanului|banca
+
+# Berta mătură în fața pragului, la stânga ușii, ca ușa să rămână liberă pentru clic (planul: 6–11 afară; de la 11 e la
+# tejghea, în sală)
+personaj=hangita|Surse/Satuc/nou/oameni/hangita_matura.png|0.198|0.878|0.235|6|11
+vorbeste=hangita|Berta|hangita
+cer=360
+
+# ---- Viața ----
+decupaj=firma|150,470 212,470 232,497 232,600 182,652 128,600 128,497
+leagana=firma|180|468|2.2|3.6
+fum=1455|18|vatra|5|24
+lumina=550|712|50|18|23|0.6|0|0
+lumina=626|716|50|18|23|0.6|0|0
+frunze=20|330|160|260|2
+pasari=20|200|6|19.5|8
+nori=0.25|12
+ceata=0.4|5|10|700|1080

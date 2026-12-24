@@ -121,6 +121,8 @@ namespace FangsHonor.Sat
                 case "@plecat":
                     return Calatoria.Activa && Calatoria.Plan.spre != null && (Calatoria.Plan.spre.id == "satuc" || Calatoria.Plan.spre.id == "pod")
                         || Povestea.Are("ajuns_satuc") || Povestea.Are("ajuns_pod") || Povestea.Are("pod_liber");
+                // walking to the hamlet right now
+                case "@merge": return Calatoria.Activa && Calatoria.Plan.spre != null && Calatoria.Plan.spre.id == "satuc";
                 case "@ratii": return Grupul.Ratii >= Trebuie;
                 default: return Povestea.Are(s);
             }

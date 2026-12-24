@@ -2,7 +2,7 @@
 #
 #   python -I -X utf8 Surse/Tabara/v3/unelte/planse_roderick.py
 #
-# Foloseste functiile si locurile din planse_elian.py.
+# Foloseste functiile si locurile din planse_elian.py; doar locul lui Roderick e dat aici.
 import os
 import sys
 from PIL import Image, ImageDraw
@@ -12,6 +12,7 @@ import planse_elian as P                                        # noqa: E402
 
 EL = os.path.join(P.V3, "roderick")
 ACT1 = P.AUTOR + "/Actul 1/Personaje/Roderick Lightfinder"
+LOC = (1580, 596)            # mai in dreapta decat in planse_elian.py (1482, 612): sabia nu mai ajunge la roba lui Elian
 
 
 def patru():
@@ -53,8 +54,8 @@ def fata():
 
 
 def tabara(nume, fisier):
-    bg = P.perechea(P.padurea(), nume)                          # Elian, apoi Vale; Roderick e pe acelasi rand cu Vale
-    P.pune(bg, P.rgba(f"{EL}/{nume}.png"), P.LOC["roderick"]).save(f"{P.OUT}/{fisier}.png")
+    bg = P.perechea(P.padurea(), nume)                          # Elian, apoi Vale; Roderick e in fata lui Elian
+    P.pune(bg, P.rgba(f"{EL}/{nume}.png"), LOC).save(f"{P.OUT}/{fisier}.png")
 
 
 def main():

@@ -1,0 +1,23 @@
+# Casa mesagerilor de aproape, noaptea.
+# Se face, din folderul proiectului, cu:
+#   python Tools/img/noapte_zona.py Surse/Satuc/nou/generate/zona_posta_noapte_nanobanana3_gen1.png Surse/Satuc/nou/zone/posta_noapte.png --zi Surse/Satuc/nou/zone/posta.png --reteta Surse/Satuc/nou/zone/posta_noapte.txt
+# Punctele sunt pe ecran (1920×1080).
+
+pereche=Surse/Baum/casa_finn/casa_finn_zona.png|Surse/Baum/casa_finn/casa_finn_zona_noapte.png
+margine=4
+
+# cerul modelului rămâne; hornul străin pe care l-a pus în dreapta (copiat din casa din Baum) e scos: cer nou, iar
+# dealurile și capătul acoperișului vin din ziua noastră
+cer=0,0 1920,0 1920,262 1470,262 1330,252 490,240 0,185|14
+cer-nou=1222,0 1394,0 1394,256 1318,262 1286,262 1250,215 1226,185 1226,118 1222,104|172,0|3
+din-zi=1190,152 1204,138 1246,146 1262,166 1272,182 1290,204 1303,210 1303,224 1320,243 1345,243 1360,245 1404,250 1404,340 1384,332 1340,302 1296,268 1262,252 1232,216 1205,184|1.0
+
+# culorile pământului, la treptele casei lui Finn noaptea
+rb=0.80
+curba=-1.6:-1.6 -0.9:-0.95 -0.45:-0.46 -0.1:-0.36 0.2:-0.22 0.42:-0.05 0.6:0.12 0.9:0.42 1.3:0.85 2:1.3
+# pata de lumină de sub șopron; ținta din stânga, prea albă
+ridica=1445,838 1600,838 1600,885 1445,885|0.8|10
+potoleste=86,712 212,712 212,862 86,862|96
+# rombul de pe steag: aur peste tot (colțul din umbră ieșise verde)
+vopseste=142,357 161,383 141,403 122,376|0.42,0.08|0.85|0.5
+sclipiri=118

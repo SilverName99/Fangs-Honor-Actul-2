@@ -23,7 +23,7 @@ MonoBehaviour:
     ales: []
     incheiere:
     - cere: semn=kaia_plecata
-      text: "Am harta. Kaia a plecat dup\u0103 ai ei."
+      text: "Am harta. Kaia a plecat la Str\u0103jeri."
     - cere: 
       text: Am harta.
     pasi:
@@ -206,6 +206,8 @@ MonoBehaviour:
         text: "Pe la pod, peste orcii care \xEEl \u021Bin, sunt cam trei zile \u0219i jum\u0103tate. Pe ocoli\u0219, cam zece."
       ajutor: []
       unde:
+      - cere: stare=@merge
+        text: Suntem pe drum.
       - cere: semn=pod_liber
         text: 'Podul e liber: pe drumul mare.'
       - cere: 
@@ -261,13 +263,15 @@ MonoBehaviour:
     dela: "B\u0103tr\xE2na Morwen, la colib\u0103"
     principala: 0
     despre:
+    - cere: semn=usa_gata
+      text: "Linei i-a sc\u0103pat c\u0103 B\u0103tr\xE2na Morwen are un bolnav. Era orcul de la poart\u0103, cu o s\u0103geat\u0103 \xEEn coaps\u0103 \u0219i cu um\u0103rul ars de lumin\u0103."
     - cere: semn=perdea_trasa
       text: "Linei i-a sc\u0103pat c\u0103 B\u0103tr\xE2na Morwen are un bolnav care sfor\u0103ie ca un urs. Dup\u0103 perdea era orcul de la poart\u0103, cu o s\u0103geat\u0103 \xEEn coaps\u0103 \u0219i cu um\u0103rul ars de lumin\u0103. B\u0103tr\xE2na zice c\u0103 ea deschide cui bate."
     ramas:
-    - cere: semn=orc_vindecat,orc_pod_spus
-      text: "Am aflat: la podul de piatr\u0103 stau patru, iar cel care arunc\u0103 st\u0103 \xEEn spate. Mi-a r\u0103mas: dou\u0103 pansamente muiate \xEEn mu\u0219e\u021Bel. \u0218i \u201Es\u0103 nu mai vii cu fier\u201D."
-    - cere: semn=orc_vindecat
-      text: "Mi-a r\u0103mas: dou\u0103 pansamente muiate \xEEn mu\u0219e\u021Bel. \u0218i \u201Es\u0103 nu mai vii cu fier\u201D."
+    - cere: semn=usa_gata,orc_vindecat,orc_pod_spus
+      text: "Mi-au r\u0103mas dou\u0103 pansamente. \u0218i o vorb\u0103: la pod sunt patru, iar cel care arunc\u0103 st\u0103 \xEEn spate."
+    - cere: semn=usa_gata,orc_vindecat
+      text: "Mi-au r\u0103mas dou\u0103 pansamente muiate \xEEn mu\u0219e\u021Bel. \u0218i \u201Es\u0103 nu mai vii cu fier\u201D."
     - cere: semn=orc_pod_spus
       text: "Am aflat: la podul de piatr\u0103 stau patru, iar cel care arunc\u0103 st\u0103 \xEEn spate."
     ales:
@@ -321,6 +325,8 @@ MonoBehaviour:
       - cere: semn=elian_chemat
         text: "\xCEl aduc pe Fratele Elian la colib\u0103."
       facut:
+      - cere: semn=orc_spus;azi=orc_spus
+        text: "I-am spus unchiului. M-a trimis acas\u0103."
       - cere: semn=orc_spus
         text: "I-am spus unchiului. P\xE2n\u0103 seara, orcul era sp\xE2nzurat la poart\u0103."
       - cere: semn=orc_lasat
@@ -354,7 +360,7 @@ MonoBehaviour:
       acum: []
       facut:
       - cere: 
-        text: "Fratele Elian a stins arsura f\u0103r\u0103 o vorb\u0103. \xCEi tremurau m\xE2inile."
+        text: "Fratele Elian a stins arsura. \xCEi tremurau m\xE2inile."
       sfat:
       - cere: 
         text: "B\u0103tr\xE2na Morwen ne a\u0219teapt\u0103 la colib\u0103."
@@ -382,7 +388,7 @@ MonoBehaviour:
         text: "Trec pe la B\u0103tr\xE2na Morwen."
       facut:
       - cere: semn=orc_vindecat
-        text: "A doua zi diminea\u021Ba, patul era gol. La u\u0219a b\u0103tr\xE2nei, un iepure."
+        text: "A doua zi, patul era gol. La u\u0219\u0103, un iepure."
       - cere: semn=orc_spus
         text: "B\u0103tr\xE2na Morwen nu mi-a mai dat bun\u0103 ziua."
       - cere: 
@@ -408,8 +414,8 @@ MonoBehaviour:
     principala: 0
     despre: []
     ramas:
-    - cere: 
-      text: "Mi-a r\u0103mas: dou\u0103 p\xE2ini \u0219i un ulcior de lapte, pentru drum. Lui Finn: \u201ETu ai grij\u0103 s\u0103 m\u0103n\xE2nce.\u201D Fratelui Elian: \u201ES\u0103 mi-l aduci \xEEntreg.\u201D"
+    - cere: semn=cina
+      text: "Mi-au r\u0103mas dou\u0103 p\xE2ini \u0219i un ulcior de lapte, pentru drum. Lui Finn: \u201ETu ai grij\u0103 s\u0103 m\u0103n\xE2nce.\u201D Fratelui Elian: \u201ES\u0103 mi-l aduci \xEEntreg.\u201D"
     ales: []
     incheiere:
     - cere: 

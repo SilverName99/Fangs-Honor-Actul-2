@@ -1,0 +1,23 @@
+# Curtea boierului, pe imaginile noi (etapa 3, 24 decembrie 2026; PROVIZORIU, propus de Claude).
+# La integrare, rândurile trec în Surse/Satuc/conac.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, partea 6).
+# Citit fără erori de Tools/img/sat_imagini.py, într-un folder de lucru. Formatul: Surse/Baum/taverna.txt.
+fundal=Surse/Satuc/nou/zone/conac.png|Surse/Satuc/nou/zone/conac_noapte.png
+
+# Dobromir, pe alee, în fața treptelor
+personaj=boier|Surse/Satuc/oameni/boier.png|0.475|0.842|0.17|8|20
+vorbeste=boier|Boierul Dobromir|boier
+cer=430
+
+# ---- Viața ----
+decupaj=steag_conac|262,789 322,789 320,920 290,957 262,925
+vant=steag_conac|0.004|4|1.3
+fum=522|46|vatra|5|23
+fum=1139|150|vatra|6|22
+frunze=1610|330|440|260|2.5
+pasari=20|200|6|19.5|8
+lilieci=1500|200|18.5|5
+nori=0.25|12
+ceata=0.4|5|10|700|1080
+
+# ce stă în fața oamenilor: zidul curții
+primplan=0.1797,0.8463 0.1979,0.8315 0.2188,0.8315 0.2500,0.8389 0.2812,0.8463 0.3125,0.8426 0.3385,0.8481 0.3646,0.8463 0.4115,0.8500 0.4583,0.8556 0.5208,0.8574 0.5521,0.8611 0.5833,0.8630 0.6458,0.8667 0.7240,0.8648 0.7812,0.8574 0.8438,0.8500 0.8854,0.8463 0.9062,0.8407 1.0000,0.8444 1.0000,1.0000 0.0000,1.0000 0.0000,0.8333 0.0208,0.8352 0.0281,0.8444 0.0677,0.8537 0.0833,0.8667 0.1250,0.8796 0.1365,0.8889 0.1797,0.8889

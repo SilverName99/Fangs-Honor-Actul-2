@@ -44,6 +44,8 @@ Rețeta: câte o opțiune pe rând, „cheie=valoare”; # = notă; o cheie se p
 - verde=1                    cât se apropie verdele de al perechii (0–1);
 - nuanta=<poligon>|cald,verde[|pană], piatra=<poligon>|K[|pană], ridica=<poligon>|K[|pană], potoleste=<poligon>|V,
   sterge-culoare=<poligon>|K[|pană]   (K = cât din culoare rămâne), sclipiri=V, fara-sclipiri=<poligon>;
+- vopseste=<poligon>|cald,verde[|cat[|pană]]    toată culoarea din poligon adusă la una singură (lumina rămâne cum e): aurul
+                             de pe un steag, pe care modelul l-a făcut pe jumătate verde;
 - estompeaza=<poligon>|raza[|lumină], urma=…     ca la termina_zona.py: prim-planul scos din focalizare ca ziua, urmele
                              de cizme din noroi;
 - stele-doar=<poligon>       stelele rămân numai în poligon (nu pe dealuri, nu sub copaci).
@@ -67,7 +69,7 @@ import umbra_zilei as uz  # noqa: E402
 
 GRI = np.float32([0.299, 0.587, 0.114])
 W, H = 1920, 1080
-MULTE = ('cer-nou', 'din-zi', 'din-imagine', 'clona', 'muta', 'umbre-zi', 'neteda', 'ton-ca', 'nuanta', 'piatra', 'ridica', 'potoleste', 'sterge-culoare',
+MULTE = ('cer-nou', 'din-zi', 'din-imagine', 'clona', 'muta', 'umbre-zi', 'neteda', 'ton-ca', 'nuanta', 'piatra', 'ridica', 'potoleste', 'sterge-culoare', 'vopseste',
          'fara-sclipiri', 'estompeaza', 'urma')
 
 
@@ -407,6 +409,12 @@ def main():
         u, g = nm.axe(rgb)
         gri = nm.din_axe(np.full_like(u, -0.45), np.zeros_like(g), np.maximum(rgb @ GRI, 1e-4))     # the night's own grey
         rgb = rgb * (1 - m) + gri * m
+    for t in r['vopseste']:
+        b = t.split('|')
+        m = moale(b[0], float(b[3]) if len(b) > 3 else 0.8)[..., None] * (float(b[2]) if len(b) > 2 else 1.0)
+        uc, vc = (float(v) for v in b[1].split(','))
+        lum = np.maximum(rgb @ GRI, 1e-4)
+        rgb = rgb * (1 - m) + nm.din_axe(np.full_like(lum, uc), np.full_like(lum, vc), lum) * m
     for t in r['ridica']:
         rgb = nc.ridica(rgb, t, W, H, 1.0)
     for t in r['potoleste']:

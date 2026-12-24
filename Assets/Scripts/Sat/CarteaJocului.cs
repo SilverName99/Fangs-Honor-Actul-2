@@ -115,6 +115,7 @@ namespace FangsHonor.Sat
             if (pe != null) m_Ales = pe;
             if (m_Ales == null || !Grupul.Membri.Contains(m_Ales)) m_Ales = Grupul.Membri.FirstOrDefault(x => x.fisa != null);
             m_PaginaJurnal = -1;
+            m_Misiunea = null;   // it opens at the mission pinned under the coins
             Fila(fila >= 0 ? fila : m_Fila);
         }
 
