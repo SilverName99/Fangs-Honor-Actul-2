@@ -24,7 +24,8 @@ Secretul (decis de autor): legătura dintre Vale și Osaryon e deja făcută, da
 nu o spune și nu o lasă de înțeles. Nimeni nu știe că un om se poate naște legat de un dragon, încă nici Vale: lui i
 se pare normal să poată vorbi cu Osaryon în vis, dar ține asta ascuns și nu spune nimănui (autorul, 24 decembrie).
 Nici Fratele Elian nu știe cum îl cheamă pe dragon, că i-a vorbit lui Vale sau că el l-a trimis la Altaris: Vale
-spune, cel mult, că a visat un dragon. Nimeni nu vorbește despre naștere.
+spune, cel mult, că a visat un dragon. Elian, regele și Cercul Luminii știu că se poate lega de un dragon, dar nu-și pot da
+seama de care: toți o să creadă că e primordialul focului (autorul, 24 decembrie). Nimeni nu vorbește despre naștere.
 
 ## Lumea
 

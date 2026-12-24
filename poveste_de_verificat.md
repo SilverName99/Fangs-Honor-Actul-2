@@ -92,7 +92,7 @@ Autorul: „nimeni nu știe că cineva se poate naște legat de dragon. Ăsta es
 - **La Altaris îl trimite Elian**, la Cercul Luminii, iar Vale adaugă convoiul orcilor, pe care îl știe din Actul 1.
 - **Finn află de la Vale**, nu de la Elian: „Vale! Arăți de parcă te-a lovit un dragon în cap, în somn.” / „Cam așa ceva. Azi-noapte am visat unul.”
 - **Mama** nu mai aude că visul îl trimite: „Un vis, mamă. A trecut. Dar trebuie să plec la Altaris: convoiul orcilor merge într-acolo, iar ei nu știu nimic.”
-- **De hotărât, pentru mai târziu**: la curte, unde în povestea ta Elian tace despre Osaryon, el nu mai știe numele de la Vale. Propus: înțelege singur, pe drum, când vorbele șoptite de Vale îi dau în vileag pe morți; tace la curte, iar regelui îi spune ce crede: că nu e focul, ci moartea.
+- **Hotărât de tine, pentru mai târziu** (24 decembrie, 22:14): Elian le spune regelui și Cercului că Vale a avut trezirea și că se poate lega de un dragon. Ce dragon anume nu-și poate da seama nimeni, pentru prima dată; toți o să creadă că e cel al focului. Actul 2 se termină la rege, cu asociația de informații și cu ochii pe care Vale îi regăsește.
 
 ### Textele după regula Actului 1 (pasul 02b_texte al turei de noapte, 25 decembrie 2026)
 
