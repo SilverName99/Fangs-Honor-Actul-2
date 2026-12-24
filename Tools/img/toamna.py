@@ -5,7 +5,7 @@ Desenul frunzelor, lumina dintr-o parte și ceața de la poale rămân cum erau;
 
 Ce face: din conturul copacilor (tras de mână, la câțiva pixeli) scoate marginea adevărată a frunzelor; citește cât din
 fiecare loc e copac și cât e ceață, și schimbă numai copacul de sub ceață; în fiecare coroană, frunza luminată merge spre o
-nuanță și cea din umbră spre alta. La noapte (--noapte), locurile, coroanele și lumina se citesc din imaginea de zi, iar
+nuanță și cea din umbră spre alta. La poale, unde frunzele se pierd în ceață, culoarea se stinge. La noapte (--noapte), locurile, coroanele și lumina se citesc din imaginea de zi, iar
 frunzele luminate pierd o parte din albastru, ca toamna din nopțile fermei Baumului: așa nu-și schimbă culoarea seara.
 
 Rândurile din rețetă (aceleași în rețeta lui termina_zona.py; celelalte rânduri se sar). Punctele sunt la 1920×1080:
@@ -94,8 +94,20 @@ def zgomot(marime, samanta, lat=1.0):
     return z / z.std()
 
 
+def poalele(zi, a, t):
+    """Where the foot of a tree goes under the mist (0-1): more mist than on the leaves above it in the same column, and no
+    drawing of leaves left. What is light there is mist, not a lit leaf; a tree that stands all in haze has no such place."""
+    n = 61
+    sus = cv2.dilate((a * t).astype(np.float32), np.ones((n, 7), np.uint8), anchor=(3, n - 1), borderValue=0)
+    fata = np.clip(t / np.maximum(g(sus, 3), 1e-3), 0, 1)
+    ly = np.log(np.maximum(zi @ GRI, 0.02))
+    desen = np.sqrt(np.maximum(g((ly - g(ly, 4.5)) ** 2, 4.5), 0))
+    return (1 - treapta(desen, 0.07, 0.16)) * (1 - treapta(fata, 0.75, 1.0))
+
+
 def citeste(zi, r):
-    """From the day: where the trees are, how much of them shows through the mist, how lit each leaf is, whose crown."""
+    """From the day: where the trees are, how much of them shows through the mist, how lit each leaf is, whose crown, and
+    where their feet are lost in the mist."""
     m = np.zeros((H, W), bool)
     for t in r['arbori']:
         m |= nb.masca_poligoane(t, W, H)
@@ -123,7 +135,9 @@ def citeste(zi, r):
     med = g(np.log(y) * a * t, 26) / greu
     dev = np.sqrt(np.maximum(g((np.log(y) - med) ** 2 * a * t, 26) / greu, 1e-3))
     lumina = treapta((np.log(y) - med) / dev, -1.0, 1.1) * treapta(t, 0.35, 0.85)     # mist is light too, but no leaf
-    return a, t * treapta(t, 0.2, 0.7), par, fara, lumina             # where there is almost only mist, only mist stays
+    t = t * treapta(t, 0.2, 0.7)                                      # where there is almost only mist, only mist stays
+    jos = poalele(zi, a, t)
+    return a, t, par, fara, lumina * (1 - jos), 1 - 0.45 * jos
 
 
 def aplica(rgb, r, cat=1.0):
@@ -132,10 +146,10 @@ def aplica(rgb, r, cat=1.0):
         rgb = dealul(rgb, r['ruginiu'], cat, rgb)
     if not r['arbori']:
         return rgb
-    a, t, (h1, h2, s1, s2, spor, k), fara, lumina = citeste(rgb, r)
+    a, t, (h1, h2, s1, s2, spor, k), fara, lumina, stins = citeste(rgb, r)
     z = 0.6 * zgomot(5, 3) + 0.6 * zgomot(12, 4)                      # no two branches the same
     v = fara.max(-1)
-    nou = hsv(h2 + (h1 - h2) * lumina + 3.0 * z, (s2 + (s1 - s2) * lumina) * (1 + 0.07 * z) * (0.45 + 0.55 * treapta(t, 0.3, 0.9)),
+    nou = hsv(h2 + (h1 - h2) * lumina + 3.0 * z, (s2 + (s1 - s2) * lumina) * (1 + 0.07 * z) * stins * (0.45 + 0.55 * treapta(t, 0.3, 0.9)),
               v * (1.04 + (spor - 1.04) * lumina))
     return np.clip(rgb + (nou - fara) * (a * t * k * cat)[..., None], 0, 1).astype(np.float32)
 
@@ -144,9 +158,9 @@ def noaptea(rgb, zi, r, cat=0.5):
     """The night: the places are read from the day; a lit leaf loses part of its blue, at its own light."""
     if r['ruginiu']:
         rgb = dealul(rgb, r['ruginiu'], 0.5 * cat, zi)
-    a, t, (h1, h2, s1, s2, _, k), _, lumina = citeste(zi, r)
+    a, t, (h1, h2, s1, s2, _, k), _, lumina, stins = citeste(zi, r)
     y = rgb @ GRI
-    cald = hsv(h2 + (h1 - h2) * lumina, 0.6 * (s2 + (s1 - s2) * lumina), np.ones_like(y))
+    cald = hsv(h2 + (h1 - h2) * lumina, 0.6 * (s2 + (s1 - s2) * lumina) * stins, np.ones_like(y))
     cald *= (y / np.maximum(cald @ GRI, 1e-3))[..., None]
     m = (a * t * k * cat * (0.35 + 0.65 * lumina))[..., None]
     return np.clip(rgb * (1 - m) + cald * m, 0, 1).astype(np.float32)
@@ -185,7 +199,7 @@ def main():
     nou = noaptea(rgb, f(a.noapte), r, 0.5 if a.cat is None else a.cat) if a.noapte else aplica(rgb, r, 1.0 if a.cat is None else a.cat)
     Image.fromarray((nou * 255 + 0.5).astype(np.uint8)).save(a.iesire, optimize=True)
     if a.verifica:
-        al, t, _, _, lum = citeste(f(a.noapte) if a.noapte else rgb, r)
+        al, t, _, _, lum, _ = citeste(f(a.noapte) if a.noapte else rgb, r)
         v = np.vstack([np.dstack([al, al * t, al * lum])[150:420], nou[150:420]])
         Image.fromarray((np.clip(v, 0, 1) * 255).astype(np.uint8)).save(a.verifica, quality=92)
 

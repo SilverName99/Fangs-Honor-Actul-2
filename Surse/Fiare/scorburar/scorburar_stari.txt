@@ -1,0 +1,6 @@
+# Stările Scorburarului (Scorburar.controller): doar statul în luptă. Faza (0..1) spune de unde pornește bucla, ca două la fel să nu respire deodată.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Fiare/scorburar/scorburar_stari.txt"]'
+controller=Assets/Art/Personaje/Scorburar/Scorburar.controller
+param=Faza,float
+cycle_offset=Faza
+state=Stat,Assets/Art/Personaje/Scorburar/Scorburar_Stat.anim

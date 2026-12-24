@@ -1,0 +1,27 @@
+# Scutașul stă în luptă, cu scutul înfipt lângă el și buzduganul în jos: abia se mișcă, ca un zid. Coboară puțin din
+# genunchi, respiră adânc și rar, capul urmează; scutul, cu mâna de pe marginea lui, și tălpile rămân pe loc. Privește spre
+# stânga. Scutul stă pe loc fiindcă e „plantat” ca o talpă: oasele brat_sus_s și antebrat_s nu duc niciun pixel.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Orci/Scutas/scutas_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Scutas/Scutas.psb
+clip=Assets/Art/Personaje/Scutas/Scutas_Stat.anim
+seconds=2.6
+keys=52
+facing=left
+ppu=206
+
+# corpul: coboară 5 px
+root=bazin
+bob=5,0
+breathe=trunchi,0.008,0.007,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+plant=brat_sus_s,antebrat_s,scut
+
+# trunchiul și capul
+wobble=trunchi,-0.25,0.15
+wobble=cap,0.9,0.28
+
+# brațul cu buzduganul atârnă greu și întârzie puțin după corp
+wobble=brat_sus_f,0.5,0.20
+wobble=antebrat_f,-0.7,0.30
+wobble=mana_f,1.2,0.42

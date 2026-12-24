@@ -1,6 +1,6 @@
 import sys,os; sys.path.insert(0,os.path.dirname(__file__))
 from fin import *
-import m1
+import m1,petice
 # name: sheet, box (fractions x0,y0,x1,y1), beast, denoise
 L={"Salamazdra_Scuipat":("B_salamazdra_foaie_2",(0,0,1,.465),"s",2),"Salamazdra_Coada":("B_salamazdra_foaie_2",(0,.465,1,1),"s",2),
 "Salamazdra_Lovit":("B_salamazdra_foaie_1",(0,.49,.5,1),"s",3),"Salamazdra_Ferit":("B_feriti_foaie_2",(0,0,1,.42),"s",2),
@@ -14,10 +14,7 @@ for n,(f,b,k,h) in L.items():
     if len(sys.argv)>1 and n not in sys.argv[1:]: continue
     im=C.setdefault(f,Image.open(F+"generate/"+f+".png").convert("RGBA")); W,H=im.size
     a=clean(im.crop((int(b[0]*W),int(b[1]*H),int(b[2]*W),int(b[3]*H))),specks=25); a=soft(weave(a) if k=="p" else a,h)
-    if n=="Pietros_Ridicat":  # the white grain between the forelegs goes
-        x0,y0,x1,y1=[int(v) for v in (2525-.58*3840,385,2620-.58*3840,505)]; r=a[y0:y1,x0:x1,:3].astype(np.uint8)
-        Y=cv2.cvtColor(r,cv2.COLOR_RGB2GRAY); bg=cv2.medianBlur(Y,21); m=cv2.dilate(((Y.astype(int)-bg)>14).astype(np.uint8),np.ones((3,3)))
-        a[y0:y1,x0:x1,:3]=cv2.inpaint(r,m,4,cv2.INPAINT_TELEA)
+    if n=="Pietros_Ridicat": a=petice.grains(a,int(b[0]*W))  # the white grain between the forelegs goes
     if n=="Pietros_Lovit":  # the white of the eye becomes a dark animal's eye, a thin pale rim left
         ox,oy=571,1081-int(.465*H); r=a[oy-26:oy+26,ox-34:ox+34,:3]; yy,xx=np.mgrid[-26:26,-34:34]; Y=r@np.float32([.299,.587,.114]); w=cv2.GaussianBlur(((Y>105)&((xx/27.)**2+(yy/17.)**2<1)).astype(np.float32),(0,0),1.2)[...,None]*.9
         hi=((xx+4)**2+(yy+5)**2<7)[...,None]
@@ -25,4 +22,7 @@ for n,(f,b,k,h) in L.items():
     g=1.0 if k=="s" else 1.15; T={"s":.222,"p":.272}[k]; T*=1.08 if n=="Salamazdra_Cazut" else 1
     for _ in range(3):
         q=tone(a,k,g); med=np.median((q[...,:3]@np.float32([.299,.587,.114]))[q[...,3]>250])/255; g=float(np.clip(g*np.log(T)/np.log(med),.85,1.4))
-    a=tone(a,k,g); print("gamma %.2f"%g); save(a,F+f"poze/{n}.png"); m1.st(F+f"poze/{n}.png")
+    a=tone(a,k,g); print("gamma %.2f"%g); save(a,F+f"poze/{n}.png")
+    if n=="Pietros_Cazut":  # the corded rims of the sockets; needs Pietros_Lovit finished
+        o=lambda q:np.array(Image.open(F+f"poze/{q}.png")).astype(np.float32); Image.fromarray(petice.rims(o(n),o("Pietros_Lovit")).round().astype(np.uint8)).save(F+f"poze/{n}.png")
+    m1.st(F+f"poze/{n}.png")

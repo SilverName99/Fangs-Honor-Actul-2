@@ -1,6 +1,6 @@
 # Sătucul refăcut: ce trebuie schimbat ca imaginile noi să intre în joc
 
-Scris de etapa 1 (proba pe han), 24 decembrie 2026; adus la zi după judecată (runda 2), de etapa 2, cu amândouă rundele ei (harta și piesele: partea 5), și de etapa 3 (locurile de aproape și sala hanului: partea 6). Etapele de artă nu ating jocul: nu rulează Unity, nu schimbă nimic în `Assets/`, nu schimbă uneltele care există și nici sursele vii ale sătucului (`Surse/Satuc/*.txt`). Aici se strânge, pentru pasul care pune sătucul în joc, tot ce are de schimbat. Fiecare etapă adaugă la sfârșit partea ei.
+Scris de etapa 1 (proba pe han), 24 decembrie 2026; adus la zi după judecată (runda 2), de etapa 2, cu amândouă rundele ei (harta și piesele: partea 5), și de etapa 3, cu amândouă rundele ei (locurile de aproape și sala hanului: partea 6). Etapele de artă nu ating jocul: nu rulează Unity, nu schimbă nimic în `Assets/`, nu schimbă uneltele care există și nici sursele vii ale sătucului (`Surse/Satuc/*.txt`). Aici se strânge, pentru pasul care pune sătucul în joc, tot ce are de schimbat. Fiecare etapă adaugă la sfârșit partea ei.
 
 Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe imagini și se potrivesc din ochi în editor.
 
@@ -27,6 +27,8 @@ Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe
 | `termina_zona.py` | face, din imaginea unui loc venită de la model, imaginea din joc: repară loc cu loc, scoate prim-planul din focalizare, o aduce la cifrele Baumului | zilele locurilor de aproape, sala hanului |
 | `noapte_zona.py` | pune noaptea făcută de model exact peste zi, îi ridică umbrele soarelui și îi dă lumina și culorile perechii din Baum; face și a doua noapte a unui loc, cu animalele ca ziua | nopțile locurilor de aproape |
 | `zi_sub_noapte.py` | face ziua care se vede pe sub noapte de la 21 la 5: ziua noastră, cu animalele deja la locurile lor de noapte | grajdurile, țarcul |
+| `desen_din_zi.py` | spune dacă o imagine e moale (`--proba`) și limpezește o noapte moale cu desenul mărunt al zilei ei | proba, la fiecare imagine nouă; nopțile casei mesagerilor și ale grajdurilor |
+| `toamna.py` | trece copacii verzi în toamnă, pâlc cu pâlc, sub ceață; noaptea, pe jumătate | țarcul, ziua și noaptea |
 
 Câte un paragraf pentru fiecare e în `Tools/README.md`, la „Satul (Baum)”.
 
@@ -277,6 +279,8 @@ Cinci locuri, fiecare ziua și noaptea, și o sală. Tot ce urmează e propus de
 
 Rețetele (`.txt`) de lângă ele rămân în `nou/`.
 
+**După judecată (runda 2) s-au schimbat opt imagini**: `posta_noapte.png`, cele patru ale țarcului și cele ale grajdurilor, fără `grajduri.png`. Numele, mărimea, orele și specificațiile sunt aceleași. Dacă vreuna fusese deja copiată, se copiază din nou.
+
 ### 6.2 Orele fiecărei imagini
 
 | Locul | Ziua | Noaptea | Între 21 și 5 |
@@ -292,7 +296,7 @@ Rețetele (`.txt`) de lângă ele rămân în `nou/`.
 - **Cele două rânduri `varianta_fundal=…|21|5|…` se pun amândouă.** Cel cu `noapte` schimbă noaptea. Cel cu `zi` schimbă ziua, care se mai vede pe sub noapte până la 22 și de la 4:30: imaginea lui (`…_sub_noapte.png`) e ziua noastră, cu animalele deja la locurile de noapte. Așa, la 21 se mută doar animalele (`planse/32_seara_la_21.jpg`).
 - Pe rândul cu `zi` nu se pune imaginea de noapte: la 21, lumina ar cădea într-o secundă de la 0,23 la 0,14, iar cerul de la 0,43 la 0,20.
 - 21 și 5 sunt orele discuției „Gardul cailor” (`ora=21-5`) și ale lui Odo: cât e el la grajduri, caii sunt liniștiți. Dacă se schimbă acolo, se schimbă și aici.
-- La fiecare loc, noaptea stă exact peste zi (cel mult 0,26 px). Dacă se schimbă ziua, noaptea se face din nou, cu comanda din capul rețetei ei; „devreme” și „sub_noapte” se fac după ea.
+- La fiecare loc, noaptea stă exact peste zi (în mijlociu sub un sfert de pixel). Dacă se schimbă ziua, noaptea se face din nou, cu comanda din capul rețetei ei; „devreme” și „sub_noapte” se fac după ea.
 
 ### 6.3 Specificațiile
 

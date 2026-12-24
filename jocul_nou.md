@@ -627,6 +627,7 @@ Decis de autor:
   - lemnele stau lângă monede, iar la rații scrie și câte se mai pot face; cifra e roșie doar pe drum;
   - pe harta sectorului, numele sunt scrise cu cerneală; cardul unui loc are imagine, iar la un loc gol scrie „Încă nu e nimic de făcut aici.” și „Pornește” întreabă o dată;
   - evenimentele de pe drum au imagine, costul fiecărei opțiuni și fața celui care o face.
+- **Chipul inventarului și al magazinului** (ales de autor din patru idei desenate, 24 decembrie 2026): **„Grupul în picioare”**. Sus, tot grupul în picioare, în fața locului unde e, cu cel ales un pas în față, în lumină, și cu locurile lui în jur; jos, o singură tavă de piele cu lucrul ales, rucsacul, ce nu e purtat, monedele și rațiile. Un lucru se trage direct pe omul care să-l poarte. La negustor, marfa stă pe scândură, mare, iar el în locul grupului. Desenele alese: `Surse/Interfata/inventar_idei/D/ecran.png` și `magazin.png`. Ia locul dulapului de mai jos.
 - **Inventarul și Echipamentul, pe dulapul Actului 1** (făcut, 25 decembrie 2026, în tura de noapte; înfățișarea e **propusă de Claude**; pe larg în `Surse/Interfata/README.md`):
   - aceleași două ferestre, cu grupul în stânga și rucsacul în dreapta (cerut de autor, 18 decembrie), desenate pe dulapul cufărului; încap șase oameni;
   - rucsacul scrie „ocupate / locuri”, cu aceeași socoteală ca la cufăr, și câte rații cere drumul;

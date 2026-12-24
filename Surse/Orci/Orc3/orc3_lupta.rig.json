@@ -1,0 +1,38 @@
+{
+ "image": "orc3_idle.png",
+ "bones": {
+  "bazin": {"parent": null, "head": [480, 880], "tail": [480, 830]},
+  "trunchi": {"parent": "bazin", "head": [480, 870], "tail": [440, 320]},
+  "cap": {"parent": "trunchi", "head": [440, 320], "tail": [420, 80]},
+  "coapsa_s": {"parent": "bazin", "head": [330, 900], "tail": [170, 1150]},
+  "gamba_s": {"parent": "coapsa_s", "head": [170, 1150], "tail": [130, 1450]},
+  "laba_s": {"parent": "gamba_s", "head": [130, 1450], "tail": [70, 1570]},
+  "coapsa_f": {"parent": "bazin", "head": [620, 900], "tail": [840, 1150]},
+  "gamba_f": {"parent": "coapsa_f", "head": [840, 1150], "tail": [820, 1440]},
+  "laba_f": {"parent": "gamba_f", "head": [820, 1440], "tail": [980, 1520]}
+ },
+ "labels": {
+  "bazin.head": "bazin", "trunchi.tail": "gât", "cap.tail": "creștet",
+  "coapsa_s.head": "șold stâng", "gamba_s.head": "genunchi stâng", "laba_s.head": "gleznă stângă",
+  "coapsa_f.head": "șold drept", "gamba_f.head": "genunchi drept", "laba_f.head": "gleznă dreaptă"
+ },
+ "pieces": [
+  {"name": "cap", "chain": ["trunchi", "cap"], "radii": [50], "polygons": [[[300, 145], [312, 108], [340, 75], [388, 48], [430, 52], [480, 84], [506, 125], [518, 144], [540, 140], [536, 162], [528, 200], [562, 220], [556, 248], [535, 254], [510, 240], [505, 252], [505, 282], [490, 306], [468, 320], [450, 326], [430, 340], [395, 351], [360, 342], [343, 322], [327, 317], [312, 292], [307, 255], [311, 192], [300, 172]]]},
+  {"name": "picior_s", "chain": ["bazin", "coapsa_s", "gamba_s", "laba_s"], "radii": [70, 40, 34], "polygons": [[[140, 950], [250, 925], [345, 955], [400, 1040], [355, 1150], [262, 1255], [222, 1450], [212, 1605], [-5, 1605], [-5, 1450], [60, 1250], [80, 1100], [110, 1000]]]},
+  {"name": "picior_f", "chain": ["bazin", "coapsa_f", "gamba_f", "laba_f"], "radii": [70, 40, 34], "polygons": [[[665, 965], [760, 930], [840, 975], [885, 1100], [895, 1200], [880, 1300], [912, 1405], [1030, 1475], [1030, 1605], [705, 1605], [715, 1450], [700, 1300], [680, 1200], [668, 1100]]]},
+  {"name": "trunchi", "chain": ["bazin", "trunchi"], "radii": [80], "rest": true}
+ ],
+ "leftovers": [
+  {"to": "cap", "polygon": [[470, 60], [530, 90], [530, 145], [480, 145]]},
+  {"to": "cap", "polygon": [[290, 100], [330, 100], [330, 200], [290, 200]]}
+ ],
+ "fills": [
+  {"grow": "trunchi", "under": "cap", "polygon": [[300, 190], [600, 190], [600, 370], [300, 370]]},
+  {"grow": "picior_s", "under": "trunchi", "polygon": [[240, 850], [430, 850], [430, 1040], [390, 1075], [330, 1060], [200, 960]]},
+  {"grow": "picior_f", "under": "trunchi", "polygon": [[590, 860], [770, 860], [805, 925], [760, 990], [700, 1105], [650, 1090], [590, 1060]]}
+ ],
+ "draw_order": ["picior_s", "picior_f", "trunchi", "cap"],
+ "mesh_cell": 22,
+ "alpha_clean": [10, 245],
+ "underlap": 4
+}

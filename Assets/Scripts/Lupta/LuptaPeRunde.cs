@@ -167,10 +167,11 @@ namespace FangsHonor.Lupta
                 l.gameObject.SetActive(false);
             }
             NimeniLaRand();
-            yield return Spune(Valuri.laCazut());
-            if (PeDrum && ui.obiecte != null)   // what they left may be on the shelf now
+            var cazut = Valuri.laCazut();
+            if (PeDrum && ui.obiecte != null)   // what they left is on the shelf as soon as it is told
                 for (int i = 0; i < ui.cateObiecte.Count; i++) ui.cateObiecte[i] = Grupul.CateObiecte(ui.obiecte.obiecte[i]);
             ui.Actualizeaza();
+            yield return Spune(cazut);
             yield return Spune(Valuri.ragaz(asezare.aliatiPusi));
         }
 

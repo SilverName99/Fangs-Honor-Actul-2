@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Ideea D, „Grupul în picioare”: desenează ecran.png, magazin.png, sase.png, plus pas_in_fata.png și tras.png.
-Rulare: python deseneaza.py [ecran magazin sase pas_in_fata tras]
+"""Ideea D, „Grupul în picioare”: desenează ecran.png, magazin.png, sase.png, pas_in_fata.png, tras.png (alese de autor, nu se
+mai scriu niciodată: se redesenează și se compară) și foile de același fel făcute după aceea (vezi ECRANE, la sfârșit).
+Rulare: python deseneaza.py [ecran magazin sase pas_in_fata tras cufar asteapta asteapta_intrebare poveste poveste_goala magazin_mult gol nepotrivit]
 Toate măsurile sunt în pixeli de 1920x1080; se desenează de două ori mai mare (S = 2) și se micșorează la sfârșit."""
 import os, sys
 import numpy as np, cv2
@@ -16,8 +17,9 @@ S, W, H = 2, 1920, 1080
 # --- culori
 CREM, CREM2 = (240, 224, 192), (205, 184, 148)
 AUR, AUR2 = (233, 190, 104), (150, 110, 56)
-VERDE = (176, 206, 128)
+VERDE, ROSU = (176, 206, 128), (232, 128, 98)
 CERNEALA = (48, 28, 14)
+STINS = (128, 108, 82)      # scrisul unui buton care nu se poate apăsa
 
 def s(v): return int(round(v * S))
 
@@ -198,7 +200,7 @@ def lucru(p, x, y, d, cale, n=None, ales=False, plin=None, op=1, desen=.78):
         px = 24 if d > 90 else 20
         p.d.text(((x + d - 7) * S, (y + d - 10) * S), str(n), font=font('gb', px), fill=(255, 246, 222), anchor='rs', stroke_width=s(2.2), stroke_fill=(26, 13, 5))
 
-def buton(p, x, y, w, h, t, px=22, tare=False):
+def buton(p, x, y, w, h, t, px=22, tare=False, stins=False):
     """tare = fapta, singurul buton aprins (pergament); celelalte: piele închisă, cu contur"""
     if tare:
         a = np.asarray(img('Resources/Actul1/ui_meniu_principal_panou.png').crop((120, 160, 760, 420)).resize((s(w), s(h)), Image.LANCZOS).convert('RGB')).astype(np.float32) * np.array([1, .93, .8])
@@ -211,8 +213,8 @@ def buton(p, x, y, w, h, t, px=22, tare=False):
     if tare:
         d.rounded_rectangle([s(4), s(4), b.width - 1 - s(4), b.height - 1 - s(4)], s(5), outline=(154, 108, 52), width=s(1))
         p.umbra(b, x, y, raza=9, dy=0, op=.55, cul=(255, 186, 80), gros=1)
-    p.umbra(b, x, y, raza=4, dy=3, op=.7); p.pune(b, x, y)
-    p.text(x + w / 2, y + h / 2 - 1, t, font('gb', px), CERNEALA if tare else CREM, 'mm', umbra=not tare)
+    p.umbra(b, x, y, raza=4, dy=3, op=.7 * (.5 if stins else 1)); p.pune(b, x, y, op=.5 if stins else 1)
+    p.text(x + w / 2, y + h / 2 - 1, t, font('gb', px), CERNEALA if tare else STINS if stins else CREM, 'mm', umbra=not tare)
 
 def monede(p, x, y, n, px=26, d=34):
     p.pune(la('Art/Interfata/Iconite/Monede.png', w=d), x, y, 0, .5)
@@ -271,19 +273,19 @@ def banda(p, cx, nume, plus, ingust, gol=0):
     bara(p, x, y - 5, lb, 11); x += lb + 9; x += p.text(x, y - 1, str(viata), f) + g
     armura(p, x, y, arm, b, f, 25)
 
-def scena(p, grup, ales, plus=None, ce=None, tinta=None):
+def scena(p, grup, ales, plus=None, ce=None, tinta=None, rau=False):
     """plus = cu cât crește armura cu lucrul ales; ce = locul lui; tinta = peste cine e tras"""
     n = len(grup); ingust = n > 4; h = 432 if ingust else 524; ia = grup.index(ales)
     poze = {g: fat(g, h, i > ia) for i, g in enumerate(grup) if g != ales}
     lat = {g: ZONA if g == ales else max(poze[g].width / S, 200 if ingust else 300) for g in grup}
     pana = 1748 if ia == n - 1 else 1880 if ingust else 1790      # în colț e steagul
-    gol = (pana - DE - sum(lat.values())) / (n - 1); x = DE; cx = {}
+    gol = (pana - DE - sum(lat.values())) / max(1, n - 1); x = DE if n > 1 else (W - ZONA) / 2; cx = {}
     for g in grup: cx[g] = x + lat[g] / 2; x += lat[g] + gol
     c = cx[ales]
     lumina(p, c, 330, 500, 440, (255, 172, 84), .46)              # lumina celui ales
     for g, i in poze.items():
         lumina(p, cx[g], 612, i.width / S * .72, 20, (0, 0, 0), .62)
-        if g == tinta: p.umbra(i, cx[g], 614, .5, 1, raza=8, dy=0, op=.9, cul=(255, 196, 92), gros=2)
+        if g == tinta: p.umbra(i, cx[g], 614, .5, 1, raza=8, dy=0, op=.9, cul=(214, 62, 36) if rau else (255, 196, 92), gros=2)
         p.pune(ton(i, 1.12 if g == tinta else .86, .92), cx[g], 614, .5, 1)
         banda(p, cx[g], g, plus, ingust, gol)
     poza, _, viata, arm, k, pe, ab = OAMENI[ales]
@@ -329,9 +331,9 @@ def steag_desen():
         im = Image.fromarray(np.dstack([curat, a[..., 3]]), 'RGBA'); im.alpha_composite(o, ((w - o.width) // 2, 432 - o.height)); im.save(c)
     return Image.open(c)
 
-def steag(p):
+def steag(p, t1='Obiecte de', t2='poveste'):
     f = steag_desen().resize((s(162), s(222)), Image.LANCZOS); p.umbra(f, 1825, -14, .5, 0, raza=8, dy=5, op=.7); p.pune(ton(f, .92, .9), 1825, -14, .5, 0)
-    p.text(1825, 77, 'Obiecte de', font('gb', 20), CREM, 'mm'); p.text(1825, 102, 'poveste', font('gb', 20), CREM, 'mm')
+    p.text(1825, 77, t1, font('gb', 20), CREM, 'mm'); p.text(1825, 102, t2, font('gb', 20), CREM, 'mm')
 
 # --- tava
 YC, YS, JOS = 770, 808, 1036          # mijlocul titlurilor; de unde încep locurile; unde se termină
@@ -351,13 +353,14 @@ DOISPRE = [(EC + 'Lemne.png', 2), (IT + 'Paine.png', 6), (MR + 'Carne.png', 2), 
 SASE = [[(EC + 'Ratii.png', 10), (EC + 'Ratii.png', 8), (EC + 'Lemne.png', 10), (EC + 'Lemne.png', 2), (IT + 'Paine.png', 10), (IT + 'Paine.png', 5), (MR + 'Carne.png', 10), (MR + 'Carne.png', 1), (MR + 'Tocana.png', 2), (MR + 'Apa.png', 10), (MR + 'Apa.png', 10), (MR + 'Apa.png', 5)],
         [(MR + 'Lapte.png', 1), (MR + 'Bere.png', 4), (IT + 'PotiuneViata.png', 2), (IT + 'Pansament.png', 3), (IT + 'LeacOtrava.png', 1), (MR + 'BlanaLup.png', 2)], []]
 
-def rucsac(p, sase, ales_nep=3, luat=False):
+def rucsac(p, sase, ales_nep=3, luat=False, lucruri=None, nep=None, ales_ruc=None, scris=None):
+    DOI, NEP = DOISPRE if lucruri is None else lucruri, NEPURTATE if nep is None else nep
     if not sase:
         d, g = 110, 8
-        titlu(p, XM, 'Rucsac', '8 / 12')
+        titlu(p, XM, 'Rucsac', scris or f'{len(DOI)} / 12')
         for i in range(12):
-            it = DOISPRE[i] if i < len(DOISPRE) else (None, 0)
-            lucru(p, XM + i % 6 * (d + g), YS + i // 6 * (d + g), d, *it)
+            it = DOI[i] if i < len(DOI) else (None, 0)
+            lucru(p, XM + i % 6 * (d + g), YS + i // 6 * (d + g), d, *it, ales=i == ales_ruc)
         x = XM + 6 * d + 5 * g                                     # două șei închise: încă șase locuri fiecare
         for ic in ('Cal', 'Zimbrac'):
             x -= p.lat('+6 locuri', font('g', 21)); p.text(x, YC, '+6 locuri', font('g', 21), CREM2); x -= 40
@@ -378,7 +381,7 @@ def rucsac(p, sase, ales_nep=3, luat=False):
     titlu(p, XN, 'Nepurtate', 'nu țin loc', font('gi', 21))
     col, d, g = (3, 110, 8) if not sase else (4, 79, 5)
     for i in range(col * (2 if not sase else 3)):
-        c = NEPURTATE[i] if i < len(NEPURTATE) else None
+        c = NEP[i] if i < len(NEP) else None
         lucru(p, XN + i % col * (d + g), YS - 6 * sase + i // col * (d + g), d, c, ales=i == ales_nep and not luat, desen=.8, op=.3 if luat and i == ales_nep else 1)
 
 def dreapta(p, gata, zi, ies, inchide):
@@ -386,20 +389,24 @@ def dreapta(p, gata, zi, ies, inchide):
     r = la(EC + 'Ratii.png', w=82); p.umbra(r, XD, 839, 0, .5, raza=4, op=.6); p.pune(r, XD, 839, 0, .5)
     p.text(XD + 94, 825, f'{gata} rații' if gata < 20 and gata != 1 else f'{gata} de rații', font('gb', 25), CREM)
     p.text(XD + 94, 855, f'se mănâncă {zi} pe zi', font('g', 20), CREM2)
-    p.text(XD, 899, f'Din merinde mai ies {ies}.', font('g', 21), CREM2)
-    buton(p, XD, 922, 128, 44, 'Fă rația', 21); buton(p, XD + 136, 922, 128, 44, f'Toate ({ies})', 21)
+    p.text(XD, 899, f'Din merinde mai ies {ies}.' if ies else 'N-ai merinde pentru rații.', font('g', 21), CREM2)
+    buton(p, XD, 922, 128, 44, 'Fă rația', 21, stins=not ies); buton(p, XD + 136, 922, 128, 44, f'Toate ({ies})' if ies else 'Toate', 21, stins=not ies)
     buton(p, XD, JOS - 48, L, 48, inchide, 24)
 
-def ales_jos(p, cale, nume, descriere, urmare, fapta=None, cate=None):
+def ales_jos(p, cale, nume, descriere, urmare, fapta=None, cate=None, stins=False, rau=False, a_doua=None, arunca=False):
+    """a_doua = al doilea buton, închis, lângă faptă; arunca = lucrul e din rucsac și se poate arunca"""
     titlu(p, XS, nume)
     lumina(p, XS + 78, 900, 120, 130, (255, 190, 100), .30)
-    i = la(cale, cutie=(152, 206 if not cate else 160)); y = 922 if not cate else 886
+    jos = cate or a_doua; i = la(cale, cutie=(152, 206 if not jos else 160)); y = 922 if not jos else 886
     p.umbra(i, XS + 78, y, .5, .5, raza=8, dy=6, op=.8); p.pune(i, XS + 78, y, .5, .5)
     x = XS + 178; y = p.randuri(x, 822, descriere, font('gi', 21), 232, 27, CREM2)
-    p.randuri(x, y + 12, urmare, font('gb', 21), 236, 27, CREM)
+    p.randuri(x, y + 12, urmare, font('gb', 21), 236, 27, ROSU if rau else CREM)
+    if arunca: buton(p, 364, 752, 90, 36, 'Aruncă', 19)
     if cate:
         buton(p, XS, JOS - 48, 46, 48, '−', 28); p.text(XS + 75, JOS - 25, str(cate), font('gb', 30), CREM, 'mm'); buton(p, XS + 104, JOS - 48, 46, 48, '+', 28)
-    if fapta: buton(p, 202 if cate else x, JOS - 48, 252 if cate else 232, 48, fapta, 21 if cate else 24, tare=True)
+    if a_doua: buton(p, XS, JOS - 48, 202, 48, fapta, 23, tare=True); buton(p, XS + 212, JOS - 48, 202, 48, a_doua, 23)
+    elif stins: buton(p, x, JOS - 48, 232, 48, fapta, 24, stins=True)
+    elif fapta: buton(p, 202 if cate else x, JOS - 48, 252 if cate else 232, 48, fapta, 21 if cate else 24, tare=True)
 
 def inventar(fisier, grup, ales='Vale', sase=False, tras=None):
     p = Panza(FUND()); cx = scena(p, grup, ales, 2, 'cap', tras); steag(p); tava(p)
@@ -441,9 +448,166 @@ def FUND():
         _fund = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     return _fund
 
-def gata(p, nume): p.im.convert('RGB').resize((W, H), Image.LANCZOS).save(f'{AICI}/{nume}.png'); print(nume)
+ALESE = ('ecran', 'magazin', 'sase', 'pas_in_fata', 'tras')       # imaginile alese de autor: nu se scriu peste ele
+def gata(p, nume):
+    im = p.im.convert('RGB').resize((W, H), Image.LANCZOS); c = f'{AICI}/{nume}.png'
+    if nume in ALESE and os.path.exists(c):
+        d = np.abs(np.asarray(im).astype(int) - np.asarray(Image.open(c).convert('RGB')).astype(int))
+        print(nume, 'e cea aleasă, nu o scriu; diferența cea mai mare:', d.max())
+    else: im.save(c); print(nume)
+
+# --- foile de același fel, făcute după alegere
+CUFAR, HARTA7 = AICI + '/cufar_generat.png', 'Art/Interfata/Iconite/HartaZonei.png'
+SCRISOARE, TROFEU = AICI + '/surse/scrisoare.png', AICI + '/surse/steag_garnizoana.png'
+
+def marfa(p, x, jos, cale, h, ales=False, stins=False):
+    """un lucru mare pe scândură (jos = unde stă); cel mult h înalt"""
+    o = la(cale, h=h) if not isinstance(h, tuple) else la(cale, cutie=h)
+    lumina(p, x, jos - 4, o.width / S * .56, 16, (0, 0, 0), .9)
+    if ales: p.umbra(o, x, jos, .5, 1, raza=9, dy=0, op=.8, cul=(255, 190, 84), gros=2)
+    p.pune(ton(o, 1 if ales else .9), x, jos, .5, 1)
+
+# cufărul din camera lui Vale: 40 de locuri, 10 pe rând; ce nu e purtat, 3 pe rând, nu ține loc
+CX, CY, CK = 161, 4, .78                       # colțul imaginii de 2048x1024 și scara ei
+CD, CG, CL, CN, CS = 82, 6, 361, 1307, 256     # locul, golul, stânga locurilor, stânga nepurtatelor, sus
+IN_CUFAR = [(EC + 'Lemne.png', 10), (EC + 'Lemne.png', 6), (IT + 'Paine.png', 4), (MR + 'Bere.png', 3), (MR + 'Lapte.png', 2), (MR + 'BlanaLup.png', 4), (MR + 'Piele.png', 1),
+            (IT + 'Pansament.png', 3), (IT + 'PotiuneViata.png', 1), (IT + 'PotiuneVigoare.png', 2), (IT + 'LeacOtrava.png', 2)]
+def cufar():
+    p = Panza(FUND()); lumina(p, W / 2, 380, 1000, 520, (255, 168, 78), .40)
+    c = la(CUFAR, w=2048 * CK * img(CUFAR).width / 2048)
+    x0, y0 = W / 2 - c.width / S / 2, CY + 8 * CK
+    p.umbra(c, x0, y0, raza=18, dy=6, op=.8); p.pune(ton(c, .92, .84), x0, y0)
+    f1, f2 = font('cinzel', 42, 700), font('gb', 28); t1, t2 = 'Cufărul', f'{len(IN_CUFAR)} / 40 de locuri'
+    x = W / 2 - (p.lat(t1, f1) + 22 + p.lat(t2, f2)) / 2
+    p.text(x, 112, t1, f1, AUR); p.text(x + p.lat(t1, f1) + 22, 114, t2, f2, CREM)
+    p.text(CL, 229, 'Ce lași aici rămâne acasă, în Baum.', font('gi', 22), CREM2)
+    l = p.text(CN, 228, 'Nepurtate', font('cinzel', 22, 700), AUR); p.text(CN + l + 10, 229, 'nu țin loc', font('gi', 19), CREM)
+    for i in range(40): lucru(p, CL + i % 10 * (CD + CG), CS + i // 10 * (CD + CG), CD, *(IN_CUFAR[i] if i < len(IN_CUFAR) else (None, 0)), desen=.84)
+    nep = [EC + 'Coif.png', EC + 'PantaloniPiele.png']
+    for i in range(12): lucru(p, CN + i % 3 * (CD + CG), CS + i // 3 * (CD + CG), CD, nep[i] if i < len(nep) else None, desen=.8)
+    tava(p, False)
+    ales_jos(p, EC + 'Ratii.png', 'Rații', 'Mâncare și băutură: una de om pe zi.', 'Grupul rămâne fără rații.', 'În cufăr', 2, arunca=True)
+    despart(p, 471); rucsac(p, False, None, nep=[EC + 'Caciula.png', EC + 'Mantie.png', EC + 'Gambeson.png'], ales_ruc=7); despart(p, 1599); dreapta(p, 2, 4, 4, 'Închide')
+    gata(p, 'cufar')
+
+# ce s-a găsit și n-are încă loc: aceeași scândură ca la negustor
+def vale_la_scandura(p):
+    lumina(p, 300, 360, 520, 460, (255, 168, 78), .46)
+    m = la('Art/Dialog/Portrete/vale_normal.png', h=600); y = YB + 8
+    p.umbra(m, -14, y, 0, 1, raza=16, dy=0, op=.38, cul=(255, 206, 120), gros=2); p.pune(m, -14, y, 0, 1)
+
+GASITE = [(MR + 'Carne.png', 'Carne friptă', 6, 'au loc', 236), (MR + 'Bere.png', 'Bere', 2, 'au loc', 236), (MR + 'BlanaLup.png', 'Blană de lup', 3, 'n-au loc', 190), (EC + 'Coif.png', 'Coif de fier', 1, 'nu ține loc', 236)]
+def gasite(p, lista, ales, x0=770, pas=306):
+    for i, (c, n, k, loc_, h) in enumerate(lista):
+        x = x0 + i * pas; marfa(p, x, YB + 10, c, (246, h), i == ales)
+        p.text(x, 384, n, font('cinzel', 29, 700), AUR if i == ales else CREM, 'mm')
+        t = (f'×{k} · ' if k > 1 else '') + loc_
+        p.text(x, 422, t, font('gb', 23), ROSU if loc_ == 'n-au loc' else VERDE if loc_ == 'au loc' else CREM2, 'mm')
+
+UNSPREZECE = DOISPRE + [(MR + 'Lapte.png', 1), (IT + 'PotiuneVigoare.png', 1), (MR + 'Piele.png', 1)]
+def asteapta():
+    p = Panza(FUND()); vale_la_scandura(p)
+    p.text(650, 118, 'De luat', font('cinzel', 46, 700), AUR)
+    p.text(652, 170, 'Ce rămâne aici nu se mai poate lua.', font('gi', 24), CREM); p.text(652, 208, 'Din rucsac poți trage pe scândură ce vrei să lași.', font('gi', 24), CREM)
+    buton(p, 650, 248, 236, 48, 'Ia tot ce încape', 23)
+    tava(p, False); gasite(p, GASITE, 0)
+    ales_jos(p, MR + 'Carne.png', 'Carne friptă', 'Carne friptă, învelită în pânză.', 'Ai 2; mai încap 8 pe același loc.', 'Ia-le', a_doua='Lasă-le')
+    despart(p, 471); rucsac(p, False, None, lucruri=UNSPREZECE, nep=NEPURTATE[:3]); despart(p, 1599); dreapta(p, 2, 4, 5, 'Închide')
+    gata(p, 'asteapta')
+
+def asteapta_intrebare():
+    """la închidere, dacă a rămas ceva: o singură întrebare, în stânga tăvii; restul se stinge"""
+    p = Panza(FUND()); vale_la_scandura(p)
+    p.text(650, 118, 'De luat', font('cinzel', 46, 700), AUR)
+    p.text(652, 170, 'Ce rămâne aici nu se mai poate lua.', font('gi', 24), CREM); p.text(652, 208, 'Din rucsac poți trage pe scândură ce vrei să lași.', font('gi', 24), CREM)
+    buton(p, 650, 248, 236, 48, 'Ia tot ce încape', 23, stins=True)
+    tava(p, False); gasite(p, GASITE[2:3], None)
+    despart(p, 471); rucsac(p, False, None, lucruri=[(c, 8 if c.endswith('Carne.png') else n) for c, n in UNSPREZECE] + [(MR + 'Bere.png', 2)], nep=NEPURTATE[:4]); despart(p, 1599); dreapta(p, 2, 4, 7, 'Închide')
+    p.pune(Image.new('RGBA', (s(W), s(YB)), (0, 0, 0, 255)), 0, 0, op=.5); p.pune(Image.new('RGBA', (s(W - 472), s(H - YB)), (0, 0, 0, 255)), 472, YB, op=.5); p.pune(Image.new('RGBA', (s(472), s(YT - YB + 3)), (0, 0, 0, 255)), 0, YB, op=.5)
+    ales_jos(p, MR + 'BlanaLup.png', 'Rămân aici', 'Blană de lup ×3.', 'Nu se mai pot lua.', 'Lasă aici', a_doua='Înapoi')
+    gata(p, 'asteapta_intrebare')
+
+# foaia din spatele steagului
+POVESTE = [(HARTA7, 'Harta Sectorului 7', 'De la Kaia: a însemnat pe ea ce a văzut.', (500, 372)), (SCRISOARE, 'Scrisoarea boierului', 'Pecetluită cu ceară verde. Pentru sfatul regelui, la Altaris.', (330, 260)), (TROFEU, 'Steagul garnizoanei', 'Luat de la podul de piatră.', (430, 260))]
+def poveste(goala=False):
+    p = Panza(FUND())
+    p.text(W / 2, 62, 'Obiecte de poveste', font('cinzel', 46, 700), AUR, 'mm')
+    if goala:
+        lumina(p, W / 2, 430, 760, 330, (255, 172, 84), .34)
+        p.text(W / 2, 380, 'Încă nimic.', font('gi', 30), CREM, 'mm')
+        for i, t in enumerate(['Cheile, scrisorile și celelalte lucruri importante', 'apar aici și nu se pot pierde.']): p.text(W / 2, 428 + i * 36, t, font('gi', 26), CREM2, 'mm')
+    else:
+        p.text(W / 2, 112, 'Nu țin loc în rucsac și nu se pot pierde.', font('gi', 24), CREM, 'mm')
+    steag(p, 'Înapoi', 'la grup'); tava(p, goala)
+    if not goala:
+        for i, (c, n, t, cutie) in enumerate(POVESTE):
+            x = 390 + i * 570; lumina(p, x, 520, 330, 260, (255, 172, 84), .40 if i == 0 else .22)
+            marfa(p, x, YB + 10, c, cutie, i == 0)
+            p.text(x, 210, n, font('cinzel', 30, 700), AUR if i == 0 else CREM, 'mm')
+            r, y = '', 252
+            for cv in t.split(' ') + [None]:
+                if cv is None or p.lat((r + ' ' + cv).strip(), font('gi', 23)) > 430: p.text(x, y, r, font('gi', 23), CREM, 'mm'); y += 30; r = cv
+                else: r = (r + ' ' + cv).strip()
+        ales_jos(p, HARTA7, 'Harta Sectorului 7', 'De la Kaia: a însemnat pe ea ce a văzut.', 'Nu ține loc în rucsac.', 'Deschide harta')
+    else: nimic_ales(p, 'Aici se adună ce ține de poveste.', 'Înapoi la grup: steagul din colț.')
+    despart(p, 471); rucsac(p, False, None); despart(p, 1599); dreapta(p, 2, 4, 4, 'Închide')
+    gata(p, 'poveste_goala' if goala else 'poveste')
+
+def nimic_ales(p, unu, doi):
+    """stânga tăvii când nu e ales nimic: rucsacul, stins, și ce se poate face; niciun buton"""
+    titlu(p, XS, 'Nimic ales')
+    lumina(p, XS + 78, 900, 120, 130, (255, 190, 100), .16)
+    i = la('Art/Interfata/Iconite/Rucsac.png', cutie=(140, 150)); p.umbra(i, XS + 78, 900, .5, .5, raza=8, dy=6, op=.6); p.pune(ton(i, .62, .8), XS + 78, 900, .5, .5)
+    x = XS + 178; y = p.randuri(x, 822, unu, font('gi', 21), 232, 27, CREM2); p.randuri(x, y + 12, doi, font('gb', 21), 236, 27, CREM)
+
+def gol():
+    p = Panza(FUND()); scena(p, ['Vale', 'Fratele Elian', 'Finn'], 'Vale'); steag(p); tava(p)
+    nimic_ales(p, 'Rucsacul e gol.', 'Apasă pe un lucru sau trage-l pe omul care să-l poarte.')
+    despart(p, 471); rucsac(p, False, None, lucruri=[], nep=NEPURTATE[:3]); despart(p, 1599); dreapta(p, 0, 3, 0, 'Închide')
+    gata(p, 'gol')
+
+def nepotrivit():
+    p = Panza(FUND()); cx = scena(p, PATRU, 'Vale', None, None, 'Fratele Elian', rau=True); steag(p); tava(p)
+    ales_jos(p, IT + 'Sabie.png', 'Sabie', 'O sabie dreaptă, de oțel.', 'Fratele Elian nu o poate purta: arma lui rămâne a lui.', 'Pune-o', stins=True, rau=True)
+    despart(p, 471); rucsac(p, False, 4, luat=True); despart(p, 1599); dreapta(p, 2, 4, 4, 'Închide')
+    x = cx['Fratele Elian'] + 26
+    i = la(IT + 'Sabie.png', h=112); p.umbra(i, x, 250, .5, .5, raza=9, dy=8, op=.75); p.pune(ton(i, .75, .6), x, 250, .5, .5)
+    p.pune(semn_nu(), x + 44, 206, .5, .5); p.pune(la('Surse/Interfata/cursor.png', w=58), x + 14, 270)
+    gata(p, 'nepotrivit')
+
+def semn_nu(d=40):
+    """semnul „nu se poate”: rotund, din piele închisă, cu o linie roșie"""
+    n = s(d) * 4; im = Image.new('RGBA', (n, n)); q = ImageDraw.Draw(im); g = n // 11
+    q.ellipse([2, 2, n - 3, n - 3], fill=(28, 14, 8, 255)); q.ellipse([g // 2, g // 2, n - g // 2, n - g // 2], outline=(206, 74, 46), width=g)
+    a = n * .27; q.line([(a, a), (n - a, n - a)], fill=(206, 74, 46), width=g)
+    return im.resize((s(d), s(d)), Image.LANCZOS)
+
+MULTA = [(IT + 'Paine.png', 'Pâine', 2), (MR + 'Carne.png', 'Carne friptă', 3), (MR + 'Tocana.png', 'Tocană', 3), (MR + 'Apa.png', 'Apă', 1), (MR + 'Lapte.png', 'Lapte', 1), (MR + 'Bere.png', 'Bere', 2), (EC + 'Lemne.png', 'Lemne', 2)]
+RX, RY, RH = 700, 398, 22      # raftul de sus: stânga, sus, grosimea; se termină în marginea ecranului
+def raftul(p):
+    pl = img('Lupta/ui_lupta_bara_sus.png').crop((500, 24, 500 + 1220, 58)).resize((s(W - RX), s(RH)), Image.LANCZOS)
+    p.umbra(pl, RX, RY, raza=10, dy=10, op=.8); p.pune(ton(pl, .95, .85), RX, RY)
+    p.d.rectangle([s(RX), s(RY), s(W), s(RY) + 1], fill=(190, 140, 78)); p.d.rectangle([s(RX), s(RY + RH) - 3, s(W), s(RY + RH)], fill=(24, 13, 6)); p.d.rectangle([s(RX), s(RY), s(RX) + 3, s(RY + RH)], fill=(110, 74, 40))
+
+def magazin_mult():
+    """de la cinci lucruri în sus: două rânduri, patru pe rând; peste opt, rândurile se derulează"""
+    p = Panza(FUND()); lumina(p, 372, 330, 520, 460, (255, 168, 78), .46)
+    m = la('Art/Dialog/Portrete/negustor_normal.png', h=664); p.umbra(m, 356, YB + 8, .5, 1, raza=16, dy=0, op=.38, cul=(255, 206, 120), gros=2); p.pune(m, 356, YB + 8, .5, 1)
+    p.text(700, 58, 'Negustorul', font('cinzel', 46, 700), AUR); p.text(702, 106, 'Prețul e pentru o bucată. Ca să vinzi, alegi un lucru din rucsac.', font('gi', 24), CREM)
+    raftul(p); tava(p, False)
+    for i, (c, n, pr) in enumerate(MULTA):
+        x = 850 + i % 4 * 300; sus = i < 4; y = 166 if sus else 464
+        marfa(p, x, RY + 8 if sus else YB + 10, c, (210, 172 if sus else 190), i == 0)
+        p.text(x, y, n, font('cinzel', 27, 700), AUR if i == 0 else CREM, 'mm')
+        t = f'{pr} monede' if pr > 1 else '1 monedă'; f = font('gb', 22); tot = 38 + p.lat(t, f); monede(p, x - tot / 2, y + 34, t, 22, 28)
+    ales_jos(p, IT + 'Paine.png', 'Pâine', 'O pâine rotundă, cu coaja tare.', 'Ai 6; mai încap 4 pe același loc.', 'Cumpără · 6 monede', 3)
+    despart(p, 471); rucsac(p, False, None); despart(p, 1599); dreapta(p, 2, 4, 4, 'Înapoi')
+    gata(p, 'magazin_mult')
 
 PATRU = ['Vale', 'Fratele Elian', 'Finn', 'Roderick']
 ECRANE = {'ecran': lambda: inventar('ecran', PATRU), 'magazin': magazin, 'sase': lambda: inventar('sase', PATRU + ['Bram', 'Kaia'], sase=True),
-          'pas_in_fata': lambda: inventar('pas_in_fata', PATRU, 'Finn'), 'tras': lambda: inventar('tras', PATRU, tras='Roderick')}
-for n in sys.argv[1:] or ECRANE: ECRANE[n]()
+          'pas_in_fata': lambda: inventar('pas_in_fata', PATRU, 'Finn'), 'tras': lambda: inventar('tras', PATRU, tras='Roderick'),
+          'cufar': cufar, 'asteapta': asteapta, 'asteapta_intrebare': asteapta_intrebare, 'poveste': poveste, 'poveste_goala': lambda: poveste(True),
+          'magazin_mult': magazin_mult, 'gol': gol, 'nepotrivit': nepotrivit}
+if __name__ == '__main__':
+    for n in sys.argv[1:] or ECRANE: ECRANE[n]()

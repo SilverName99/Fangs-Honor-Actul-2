@@ -305,10 +305,14 @@ start=negustor||negustor_salut
 === negustor_salut
 negustor: Plecați departe? Am pâine, carne friptă și apă, cât să țină pe drum.
 
-vorba=negustor||negustor_vorba1
+vorba=negustor|fara=pod_liber|negustor_vorba1
+vorba=negustor|semn=pod_liber|negustor_vorba2
 
 === negustor_vorba1
 negustor: Drumul mare e închis la pod. Marfa vine greu acum, pe ocolite.
+
+=== negustor_vorba2
+negustor: Se trece iar peste podul de piatră. De-acum îmi vine și mie marfa pe drumul mare.
 
 meniu=negustor|O pâine, vă rog. (2 monede)|monede=2|monede=-2;obiect=paine:+1|negustor_luat|
 meniu=negustor|Carne friptă, vă rog. (3 monede)|monede=3|monede=-3;obiect=carne:+1|negustor_luat|

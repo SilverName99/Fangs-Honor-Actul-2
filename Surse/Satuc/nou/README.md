@@ -613,16 +613,31 @@ Uneltele noi (`curata_piesa.py`, `tusa_din_baum.py`, `pajiste_din_baum.py`, `noa
 - **Steagul conacului, noaptea**: pânză închisă, cu romb și chenar aurii, mai stinse decât ziua.
 - **Stelele**: 79 la 10.000 de pixeli de cer, între Marginea (22) și harta Baumului (118).
 
-## Etapa 3: locurile de aproape și sala hanului (24 decembrie 2026)
+## Etapa 3: locurile de aproape și sala hanului (24 decembrie 2026, două runde)
 
 ### Pe scurt
 
 - **Cele cinci locuri sunt gata, ziua și noaptea**: hanul (din etapa 1), casa mesagerilor, grajdurile, țarcul zimbracilor, conacul. **Sala hanului** e gata și ea.
 - De văzut întâi: `planse/30_toate_locurile.jpg` (toate, lângă ale Baumului), apoi planșa fiecărui loc (`24`–`29`) și `31_oamenii_la_locuri.jpg`.
-- Toate sunt în intervalele Baumului. Noaptea stă exact peste zi (cel mult 0,26 px) și nu mai are umbre de soare (cel mult 1,33; limita judecății, 1,35).
+- Toate sunt în intervalele Baumului. Noaptea stă exact peste zi (în mijlociu sub un sfert de pixel) și nu mai are umbre de soare (cel mult 1,33; limita judecății, 1,35).
 - **Grajdurile și țarcul au două nopți.** Până la 21 și de la 5, animalele stau ca ziua. De la 21 la 5, caii sunt strânși la gard, cum scrie discuția de la „Gardul cailor”, iar zimbracii dorm. La 21 se mută doar animalele: lumina și cerul rămân la fel (`planse/32_seara_la_21.jpg`). A doua noapte e doar din unealtă, fără credite.
 - Specificațiile noi (`han_nou.txt`, `posta_nou.txt`, `grajduri_nou.txt`, `tarc_nou.txt`, `conac_nou.txt`, `han_sala_nou.txt`) au ușa sălii, contururile, oamenii la locurile lor, focul, luminile și ce stă în fața oamenilor. Ce face cu ele pasul de integrare e în `integrare.md`, partea 6.
-- Cheltuit: **17,25 credite din 21**.
+- **Runda 2, după judecată**: nopțile casei mesagerilor și ale grajdurilor sunt acum clare ca ale Baumului, calul sur și-a recăpătat petele, iar copacii din zarea țarcului sunt de Brumărel. Înainte și acum, lângă Baum: `planse/33_dupa_judecata.jpg`.
+- Cheltuit: **17,25 credite din 21**, toate în runda 1. Runda 2 a costat 0.
+
+### Runda 2: ce a cerut judecata etapei 3 și ce s-a făcut
+
+Restul imaginilor au fost acceptate și sunt neatinse: hanul (toate trei), `posta.png`, `grajduri.png`, conacul, sala hanului.
+
+| Ce a cerut | Ce s-a făcut |
+|---|---|
+| **Casa mesagerilor, noaptea**: neclară, contrastul fin la jumătate față de casa lui Finn | firul de pai, grăuntele pietrei și al lemnului vin din ziua noastră, care stă exact sub ea, la tăria pe care o are noaptea fiecare loc. Contrast fin 15,8% → 27,3% (la Finn 34,2%), claritate 20 → 100 (80). Nu e ascuțită, deci n-are margini albe. Cerul și interiorul vetrei sunt neatinse |
+| **Ținta din stânga**, bătută de soare noaptea: de 2,1 ori mai luminoasă decât cealaltă, și mai caldă | stinsă și răcită: de 1,25 ori (pragul judecății, 1,35), cu aceeași culoare |
+| **Grajdurile, amândouă nopțile**: neclare | la fel, din ziua noastră: contrast fin 21% → 32% (la fierărie 32,5%), claritate 27 și 25 → 99 și 95 (97). Unde stau ziua caii și câinele, grăuntele pământului vine dintr-un petic de curte de alături |
+| **Calul sur** de la iesle: fără pete, ca un decupaj palid | are iar treptele lui de lumină din zi: petele blănii, lumina de pe spinare, coamă și crupă. Umbre, mijloc, vârf: 17 · 56 · 73 → 14 · 46 · 84 (vaca Baumului, noaptea: 19 · 53 · 114). Și surul de după 21 le-a primit, ca să fie același cal |
+| **Țarcul, ziua**: copaci verzi de vară, deși jocul scrie 15 Brumărel | pâlcurile sunt acum ocru, ruginii sau brune (nuanța 56–80° → 31–38°), în afară de două, rămase verde-închis. Pe dealul din dreapta sunt câteva pete ruginii. Ceața, cerul și iarba sunt neatinse |
+| **Țarcul, noaptea**: aceeași toamnă, pe jumătate | așa e în amândouă nopțile; ziua de sub noapte e făcută din ziua nouă. Afară din copaci, nopțile au rămas la fel (cea de după 21, pixel cu pixel) |
+| sfat: **o probă de claritate** la orice imagine nouă | `Tools/img/desen_din_zi.py --proba`; cifrele ei sunt în tabelul nopților, mai jos |
 
 ### Ce ceruseră etapele dinainte și cum s-a ținut
 
@@ -643,15 +658,15 @@ Toate sunt în `zone/`, la 1920×1080. Hanul (`han.png`, `han_noapte.png`, `han_
 |---|---|---|---|
 | `posta.png` | Z7 | piciorul stâlpului cu steag intră în spatele zidului; flacăra din vatră a rămas jar; niște pete ca de zăpadă au devenit iarbă udă; inelele țintelor, din roșu, cărămizii; roata din colț, scoasă din focalizare; culoarea, urcată cât la casa lui Finn | zi plumburie, ca la Finn; altă casă, cu vatră afară, tablă, ținte și flamură |
 | `grajduri.png` | Z8 | un ciot de gard rătăcit, pietricele albe și un smoc de paie, scoase; trei căpestre puse lângă boxele goale; murgul și lemnul prea roșu, întoarse spre brun; umbrele, mai adânci; urme vechi de cizme la colțul gardului | văzute de la înălțimea omului, ca fierăria; aproape goale, cum cere povestea |
-| `tarc.png` | Z10 | zimbracul de la iaz a primit coama din desenul autorului; cerul și ceața, mai stinse; umbrele, mai adânci | zimbracii autorului, fără coarne; șaua lungă, pentru doi, în șopron |
+| `tarc.png` | Z10 | zimbracul de la iaz a primit coama din desenul autorului; cerul și ceața, mai stinse; umbrele, mai adânci; copacii din zare, trecuți în toamnă (runda 2) | zimbracii autorului, fără coarne; șaua lungă, pentru doi, în șopron |
 | `conac.png` | Z9 | doar umbre mai adânci și puțină claritate | seară blândă, ca la biserică; mare, dar sobru |
 | `han_sala.png` | Z11 | potcoava ruptă, întregită; șunca, mai puțin roșie; lumina, mai aurie și ceva mai tare | tușa sălii tavernei; o masă strânsă, trei locuri puse, obloane închise |
-| `posta_noapte.png` | Z12 | scos hornul străin: cerul, dealurile și capătul acoperișului vin din ziua noastră; ținta din stânga, stinsă; trei fire de paie albastre de pe acoperiș | umedă și închisă, ca noaptea casei lui Finn |
-| `grajduri_noapte.png` | Z17, cu steagul din Z13 | umbrele soarelui de pe acoperiș, din curte și de sub poartă; o dungă de soare uitată; felinarul, stins; murgul, de un singur brun; urmele proaspete de cizme, desenate; colțurile, scoase din focalizare | caii strânși la gard, câinele în picioare, cum scrie povestea |
-| `tarc_noapte.png` | Z14 | umbrele șopronului, ale porții și ale animalelor; blana își ține brunul, ca vacile Baumului; ciulinii, mai stinși | dorm toți patru, fiecare pe locul lui de zi |
+| `posta_noapte.png` | Z12 | scos hornul străin: cerul, dealurile și capătul acoperișului vin din ziua noastră; trei fire de paie albastre de pe acoperiș; ținta din stânga, stinsă ca și cealaltă, și desenul mărunt, luat din ziua noastră (runda 2) | umedă și închisă, ca noaptea casei lui Finn |
+| `grajduri_noapte.png` | Z17, cu steagul din Z13 | umbrele soarelui de pe acoperiș, din curte și de sub poartă; o dungă de soare uitată; felinarul, stins; murgul, de un singur brun; urmele proaspete de cizme, desenate; colțurile, scoase din focalizare; desenul mărunt și petele surului, din ziua noastră (runda 2) | caii strânși la gard, câinele în picioare, cum scrie povestea |
+| `tarc_noapte.png` | Z14 | umbrele șopronului, ale porții și ale animalelor; blana își ține brunul, ca vacile Baumului; ciulinii, mai stinși; toamna copacilor, pe jumătate (runda 2) | dorm toți patru, fiecare pe locul lui de zi |
 | `conac_noapte.png` | Z16, cu depărtările din Z15 | umbrele lucarnelor, ale streșinii, ale pridvorului și ale plopilor; tencuiala, la o singură lumină; dungile de soare de pe trunchiuri | toate geamurile stinse; plopii și fântâna se citesc |
-| `grajduri_noapte_devreme.png`, `tarc_noapte_devreme.png` | din unealtă | animalele sunt cele de zi, cu lumina și culorile pe care modelul le-a dat noaptea acelorași animale; în rest, chiar imaginea de noapte de mai sus | cât e Odo la grajduri, nimeni nu s-a mișcat încă |
-| `grajduri_sub_noapte.png`, `tarc_sub_noapte.png` | din unealtă | ziua noastră, cu animalele deja la locurile de noapte, în culorile lor de zi; se văd doar pe sub noapte, de la 21 la 22 și de la 4:30 la 5 | fără ele, la 21 caii s-ar vedea dublu sau cerul s-ar stinge într-o clipă |
+| `grajduri_noapte_devreme.png`, `tarc_noapte_devreme.png` | din unealtă | animalele sunt cele de zi, cu lumina și culorile pe care modelul le-a dat noaptea acelorași animale (surul își ține petele); în rest, chiar imaginea de noapte de mai sus | cât e Odo la grajduri, nimeni nu s-a mișcat încă |
+| `grajduri_sub_noapte.png`, `tarc_sub_noapte.png` | din unealtă | ziua noastră, cu animalele deja la locurile de noapte, în culorile lor de zi; umbra aripii din dreapta e trasă și peste locul din care au plecat caii; se văd doar pe sub noapte, de la 21 la 22 și de la 4:30 la 5 | fără ele, la 21 caii s-ar vedea dublu sau cerul s-ar stinge într-o clipă |
 
 ### Cifrele etapei 3
 
@@ -665,20 +680,21 @@ Toate sunt în `zone/`, la 1920×1080. Hanul (`han.png`, `han_noapte.png`, `han_
 | Țarcul | 0,43 | 41 | 16% | 172 | 0,46 | 1,1% | ferma: 0,42 · 58 · 38% · 86 · 0,39 · 0 |
 | Conacul | 0,45 | 44 | 13% | 251 | 0,14 | 0,4% | casa lui Vale: 0,38 · 47 · 14% · 358 · 0,07 · 0; biserica: 0,45 · 44 · 12% · 209 · 0,67 · 0 |
 | Sala hanului | 0,26 | 45 | 30% | 108 | 0,57 | 0,2% | sala tavernei: 0,26 · 45 · 28% · 112 · 0,17 · 0,6% |
-| Grajdurile, sub noapte | 0,44 | 54 | 16% | 219 | 0,31 | 0,3% | ca ziua lor: se schimbă doar 4,9% din imagine |
+| Grajdurile, sub noapte | 0,44 | 54 | 16% | 225 | 0,30 | 0,3% | ca ziua lor: se schimbă doar 4,9% din imagine |
 | Țarcul, sub noapte | 0,43 | 41 | 15% | 158 | 0,50 | 0,6% | ca ziua lui: se schimbă 7% din imagine |
 
-**Noaptea** (Baum: luminozitate 0,10–0,21 · roșu/albastru 0,45–0,65 · lumini calde cel mult 0,05%)
+**Noaptea** (Baum: luminozitate 0,10–0,21 · roșu/albastru 0,45–0,65 · lumini calde cel mult 0,05% · fin/mijlociu 0,95–1,30)
 
-| | Lum. | Roșu / albastru | Verde sau brun | Umbrele soarelui, cel mult | Perechea din Baum |
-|---|---|---|---|---|---|
-| Hanul | 0,13 | 0,62 | 5,4% | 1,32 | taverna: 0,13 · 0,61 · 7,3% |
-| Hanul deschis (lumini calde 0,39%) | 0,14 | 0,72 | – | – | taverna luminată: 0,13 · 0,62 (0,48%) |
-| Casa mesagerilor | 0,13 | 0,58 | 6,8% | n-are: zi plumburie | casa lui Finn: 0,13 · 0,53 · 11,5% |
-| Grajdurile (până la 21 / după) | 0,14 / 0,14 | 0,52 / 0,52 | 2,4% / 2,6% | 1,31 | fierăria: 0,16 · 0,56 · 6,3% |
-| Țarcul (până la 21 / după) | 0,20 / 0,21 | 0,58 / 0,57 | 22% / 22% | 1,32 | ferma: 0,21 · 0,63 · 28% |
-| Conacul | 0,15 | 0,49 | 3,4% | 1,33 | casa lui Vale: 0,13 · 0,56 · 6,5% |
+| | Lum. | Roșu / albastru | Verde sau brun | Fin / mijlociu | Claritate | Umbrele soarelui, cel mult | Perechea din Baum, în aceeași ordine |
+|---|---|---|---|---|---|---|---|
+| Hanul | 0,13 | 0,62 | 5,4% | 1,16 | 62 | 1,32 | taverna: 0,13 · 0,61 · 7,3% · 1,02 · 55 |
+| Hanul deschis (lumini calde 0,39%) | 0,14 | 0,72 | – | 1,11 | 69 | – | taverna luminată: 0,13 · 0,62 (0,48%) |
+| Casa mesagerilor | 0,14 | 0,59 | 6,6% | 1,08 | 100 | n-are: zi plumburie | casa lui Finn: 0,13 · 0,53 · 11,5% · 1,30 · 80 |
+| Grajdurile (până la 21 / după) | 0,14 / 0,14 | 0,52 / 0,52 | 2,4% / 2,5% | 1,04 / 1,02 | 99 / 95 | 1,31 | fierăria: 0,16 · 0,56 · 6,3% · 1,08 · 97 |
+| Țarcul (până la 21 / după) | 0,20 / 0,21 | 0,58 / 0,58 | 22% / 22% | 1,06 / 1,05 | 89 / 91 | 1,32 | ferma: 0,21 · 0,63 · 28% · 1,19 · 262 |
+| Conacul | 0,15 | 0,49 | 3,4% | 1,05 | 39 | 1,33 | casa lui Vale: 0,13 · 0,56 · 6,5% · 1,01 · 79 (biserica, claritate: 36) |
 
+- **Fin / mijlociu**: cât desen are imaginea sub un pixel, față de cel dintre unu și trei pixeli, pe clădire (la țarc, pe pajiște). Sub 0,9 e moale, chiar dacă trece la toate celelalte cifre. În runda 1, casa mesagerilor avea 0,67, iar grajdurile, 0,72 și 0,70.
 - „Verde sau brun” e partea din imagine care își ține culoarea noaptea. În nopțile Actului 1, între 1,7% și 28,9%.
 - **Umbrele soarelui**: lumina aceluiași lucru din partea care ziua e la soare, împărțită la cea din umbră. Pe acoperișul tavernei din Baum rămâne, noaptea, între 1,07 și 1,34.
 - Cum veneau nopțile de la model: prea calde (roșu/albastru 0,84–0,94) și cu umbrele de zi pe ele. De aceea trec toate prin `noapte_zona.py`.
@@ -696,8 +712,9 @@ Toate sunt în `zone/`, la 1920×1080. Hanul (`han.png`, `han_noapte.png`, `han_
 | `29_sala_hanului.jpg` | sala, lângă sala tavernei |
 | `31_oamenii_la_locuri.jpg` | oamenii de acum la locurile propuse, cu gardul în fața lor, și contururile de apăsat |
 | `32_seara_la_21.jpg` | grajdurile și țarcul la 20:59, 21:00, 21:30 și 22:00 |
+| `33_dupa_judecata.jpg` | **runda 2**: fiecare cerere, înainte, acum și lângă Baum |
 
-Pe planșa fiecărui loc: cifrele, un detaliu la mărimea din joc și noaptea luminată de două ori.
+Pe planșa fiecărui loc: cifrele, un detaliu la mărimea din joc și noaptea luminată de două ori. În runda 2 s-au refăcut `25`, `26`, `27`, `30`, `31` și `32`.
 
 ### Rețetele etapei 3
 
@@ -915,14 +932,19 @@ python Tools/img/termina_zona.py G/zona_sala_nanobanana3_gen2.png N/zone/han_sal
 python Tools/img/noapte_zona.py G/zona_x_noapte_nanobanana3_gen1.png N/zone/x_noapte.png --zi N/zone/x.png --reteta N/zone/x_noapte.txt
 # apoi, după ele, nopțile de până la 21 (x = grajduri, din gen2; tarc, din gen1)
 python Tools/img/noapte_zona.py G/zona_x_noapte_nanobanana3_gen1.png N/zone/x_noapte_devreme.png --zi N/zone/x.png --reteta N/zone/x_noapte_devreme.txt
-# și zilele care se văd pe sub noapte, de la 21 la 5 (x = grajduri, tarc)
+# și, la sfârșit, zilele care se văd pe sub noapte, de la 21 la 5 (x = grajduri, tarc)
 python Tools/img/zi_sub_noapte.py N/zone/x.png N/zone/x_noapte.png N/zone/x_sub_noapte.png --reteta N/zone/x_sub_noapte.txt
+
+# proba de claritate: imaginea @ clădirea, lângă perechea ei; iese cu 1 dacă vreuna e moale
+python Tools/img/desen_din_zi.py --proba N/zone/posta_noapte.png@400,100,1560,900 Surse/Baum/casa_finn/casa_finn_zona_noapte.png@420,100,1560,900
 
 # proba: specificația citită de unealta jocului, într-un folder de lucru
 python Tools/img/sat_imagini.py N/x_nou.txt <folder de lucru>
 ```
 
-Uneltele noi, `termina_zona.py`, `noapte_zona.py` și `zi_sub_noapte.py`, sunt descrise în `Tools/README.md`.
+- Ordinea contează: ziua, noaptea, noaptea de până la 21, ziua de sub noapte. Fiecare o citește pe cea dinaintea ei.
+- **Runda 2 stă tot în rețete**: toamna copacilor (`arbori=`, `coroana=`, `ruginiu=`) în `zone/tarc_zi.txt`, iar noaptea o citește de acolo (`toamna=`); desenul mărunt (`desen=` și rândurile de lângă el) și treptele surului (`trepte=`) în rețetele nopților; umbra aripii (`umbra=`) în `zone/grajduri_sub_noapte.txt`.
+- Uneltele noi, `termina_zona.py`, `noapte_zona.py`, `zi_sub_noapte.py`, `desen_din_zi.py` și `toamna.py`, sunt descrise în `Tools/README.md`.
 
 ### Ce trebuie știut mai departe (etapa 3)
 
@@ -931,10 +953,13 @@ Uneltele noi, `termina_zona.py`, `noapte_zona.py` și `zi_sub_noapte.py`, sunt d
 - **Noaptea de la model e bună ca desen, nu ca lumină.** Ține animalele culcate și lucrurile la locul lor, dar lasă umbrele soarelui. A doua cerere, doar pentru umbre, a mers la conac și aproape deloc la grajduri; restul, din unealtă.
 - **Umbrele rămase se caută pe petice mici, luminate de două ori, la 1:1.** Media pe un petic mare le ascunde.
 - **Noaptea vine treptat peste zi.** La 21 ziua se mai vede bine pe sub ea, deci un animal care se mută atunci trebuie mutat în amândouă: și în noapte, și în ziua de dedesubt. De aceea a doua noapte (`animal=` și `restul=` în `noapte_zona.py`) și ziua de sub noapte (`zi_sub_noapte.py`).
+- **Modelul întoarce uneori imagini moi**, care trec la toate celelalte cifre: așa au scăpat, în runda 1, casa mesagerilor și grajdurile. Orice imagine nouă trece prin proba de claritate și se privește la 1:1 și mărită de două ori, lângă perechea ei.
+- **O noapte moale se limpezește din ziua ei, nu din ascuțire.** Ziua stă exact peste ea și are deja firul de pai și grăuntele pietrei; ascuțirea ar scoate margini albe.
+- **În sătuc e Brumărel (octombrie)**: frunze ocru și ruginii, câte un pâlc verde-închis; noaptea, aceeași toamnă, pe jumătate.
 
 ### Ce nu e perfect (etapa 3)
 
-- **Surul e cel mai deschis lucru în noaptea grajdurilor** (lumina 66–79, pământul 25–30). E un cal alb-cenușiu; mai jos de atât, ar fi părut murdar.
+- **Surul e tot cel mai deschis lucru în noaptea grajdurilor** (lumina din mijlocul lui 46–54, pământul 24–31), dar are acum pete și umbre, ca vaca bălțată a Baumului (53). Mai jos de atât, ar părea murdar.
 - **Grajdurile și conacul, noaptea, au mai puțin verde și brun** decât perechile lor (2,5% și 3,4%, față de 6,3% și 6,5%), dar cât alte nopți ale Actului 1.
 - **Țarcul, noaptea, e la capătul de sus** al intervalului de lumină (0,21), ca ferma. Conacul, ziua, la fel (0,45), ca biserica.
 - **Grajdurile, ziua, și-au folosit amândouă refacerile**: de aici se îndreaptă doar din unealtă.
@@ -957,6 +982,14 @@ Uneltele noi, `termina_zona.py`, `noapte_zona.py` și `zi_sub_noapte.py`, sunt d
 - **Oamenii la locurile lor**: Berta mătură în stânga ușii, ca ușa să rămână liberă; Odo și Frida stau în spatele gardului; Dobromir, pe alee, lângă trepte. Mărimile sunt măsurate pe ușile și gardurile din imagini.
 - **Nicio lună**: noaptea e la fel de întunecată ca la taverna din Baum.
 
+În runda 2:
+
+- **Nopțile moi s-au limpezit cu desenul zilei**, nu ascuțindu-le și nu cu o generare nouă: nu apar margini albe, iar noaptea acceptată rămâne aceeași ca lumină și culoare. Pe paie, ceva mai puțin, ca acoperișul să nu fie țepos.
+- **Vatra casei mesagerilor** n-a primit desenul zilei: ziua are jar, noaptea e rece.
+- **Ținta din stânga** a rămas puțin mai deschisă decât cealaltă (de 1,25 ori), fiindcă e mai aproape.
+- **Surul de după 21** a fost schimbat și el, deși nu se ceruse: altfel, la 21, ar fi părut alt cal.
+- **Toamna țarcului**: două pâlcuri rămân verde-închis, iar pâlcul din mijloc, pe jumătate în ceață, e trecut doar pe jumătate, ca să nu fie singurul verde. Copacii din stânga erau deja de toamnă.
+
 ## Ce urmează
 
 | Etapa | Ce | Credite, cam |
@@ -968,3 +1001,9 @@ Uneltele noi, `termina_zona.py`, `noapte_zona.py` și `zi_sub_noapte.py`, sunt d
 Până acum s-au dus **44,5 de credite din 75** (10 proba pe han, 7 hangița nouă, 10,25 harta și piesele, 17,25 locurile de aproape). Sătucul ar ajunge la 64–71, cu puțin loc pentru refaceri.
 
 **Ce poze lipsesc în scene** (locurile și mărimile sunt gata, în specificațiile `*_nou.txt`): Berta la tejghea, cea adevărată (`hangita_tejghea.png`); Tessa pe bancă, seara, în sală (`arcasa_banca.png`); Odo la masă (`grajdar_masa.png`); calul înșeuat al Tessei, la bara goală de la casa mesagerilor.
+
+**De ținut minte la oameni, de la judecata etapei 3:**
+
+- peste tot e octombrie;
+- fiecare om se pictează în lumina locului lui nou, cu umbră sub picioare, după desenele din `Surse/Satuc/oameni/`; hangița, după `oameni/hangita_model.png`;
+- fiecare imagine nouă trece prin proba de claritate.

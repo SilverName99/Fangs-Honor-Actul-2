@@ -1,0 +1,28 @@
+# Pietrosul abia se mișcă: trupul coboară 3 px, coastele se umflă rar, iar capul greu se leagănă încet de la gât. Din când în când
+# îi tresare o ureche și își plimbă coada. Labele rămân pe loc. Privește spre stânga, cum e desenat.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Fiare/pietros/pietros_idle.txt"]'
+psb=Assets/Art/Personaje/Pietros/Pietros.psb
+clip=Assets/Art/Personaje/Pietros/Pietros_Stat.anim
+seconds=5.2
+keys=52
+facing=left
+ppu=234.6
+
+root=spate
+bob=3,0
+wobble=spate,0.12,0,one
+breathe=coaste,0.014,0.010,0.50
+plant=umar_a,antebrat_a,laba_a
+plant=umar_b,antebrat_b,laba_b
+plant=coapsa_c,gamba_c,laba_c
+plant=coapsa_d,gamba_d,laba_d
+
+# capul: se leagănă din gât, greu și rar
+wobble=gat,-0.7,0.08
+wobble=cap,1.6,0.22
+wobble=ureche_a,3.5,0.60
+wobble2=ureche_a,2.0,0.15
+wobble=ureche_b,-3.0,0.40
+
+wobble=coada1,2.0,0.20
+wobble=coada2,5.0,0.36

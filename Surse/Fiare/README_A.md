@@ -24,7 +24,7 @@ Față de `_Stat` = 1. Potrivite după cap (ochi, bot, ureche) măsurat pe imagi
 | a doua faptă | Scorburar_Bustean 0.81 | LupCeata_Ceata 0.96 |
 | Lovit | 1.11 | 1.21 |
 | Ferit | 0.60 | 1.13 |
-| Cazut | 0.71 | 0.65 |
+| Cazut | 0.83 | 0.65 |
 
 ## Curățarea
 
@@ -33,6 +33,13 @@ Față de `_Stat` = 1. Potrivite după cap (ochi, bot, ureche) măsurat pe imagi
 - Lupul de ceață: ceața e transparență adevărată. Era prea albă la desenul în picioare; a fost făcută cenușie și mai subțire spre capete. Irișii, decolorați spre alb. La „Căzut” marginile sunt tari, fără ceață.
 - La importul lupului de ceață nu se rulează `curata_desen.py` sau `crop_alpha.py --threshold 30`: ar tăia ceața.
 - Pentru oase: ceața de pe spate, burtă și coadă merge cu bucata de care ține.
+
+## Runda a doua (după critic, numai din cod, fără credite)
+
+- Lupul de ceață, toate imaginile: contrast ca la lupul cenușiu (nas, gură și gheare aproape negre, blana luminată mai deschisă), jumătatea dreaptă a statului mai întunecată, irișii aproape albi. Ceața a rămas cum era.
+- Labele, picioarele, botul și urechile lui au acum marginea de circa 2-3 px, în loc de 5-7. Ceața de pe spate, burtă, coadă și glezne și picioarele din spate la „Mușcătura” sunt neatinse.
+- `Scorburar_Cazut` e refăcut din două desene: capul, burta și labele din `Scorburar_poze_gen.png` (celula 5: culcat pe o parte, gura căscată, labele moi), iar scoarța ruptă de pe spate din `Scorburar_poze_gen2.png`. Pe jos sunt bucăți de scoarță din aceleași desene. Înălțimea lui s-a schimbat: 0.83.
+- Codul: `unelte_A/lup2.py`, `scorb2.py`, `scorb3.py`, `scrie.py`. Pornesc de la imaginile rundei întâi (cele pe care le dă `final.py`), deci nu se rulează de două ori peste cele gata.
 
 ## Rețetele
 
@@ -84,7 +91,7 @@ The whole animal inside the picture with empty space on all sides, nothing cut o
 
 ### Scorburar_poze_gen.png (3840x2160)
 
-Referințe: 1. Scorburar_Idle_gen1; 2. schița pozelor; 3. planșa de stil. Respins: scoarța ieșise solzi, bușteanul semăna cu un arici.
+Referințe: 1. Scorburar_Idle_gen1; 2. schița pozelor; 3. planșa de stil. Respins: scoarța ieșise solzi, bușteanul semăna cu un arici. În runda a doua, corpul din celula 5 a fost folosit la „Căzut”.
 
 ```
 Image 1 is the animal: the SCORBURAR, a living forest beast as big as a bear, built like a wolverine crossed with a badger, whose coat on the back, shoulders, brow and outer upper legs has grown into grey-brown oak BARK plates with moss, a few small mushrooms and wet autumn leaves; dark brown coarse fur everywhere else, pale cream muzzle and cheek stripe, black wet nose, small amber eyes, round ears, short bushy tail, dull root-like claws. Image 3 shows other animals by the same painter.
@@ -122,7 +129,7 @@ Each picture stays wholly inside its own cell with a wide empty margin, nothing 
 
 ### Scorburar_poze_gen2.png (3840x2160)
 
-Referințe: doar Scorburar_Idle_gen1. Păstrate: Laba, Ferit, Căzut.
+Referințe: doar Scorburar_Idle_gen1. Păstrate: Laba, Ferit și scoarța din Căzut.
 
 ```
 Image 1 is a finished painting of one animal, the SCORBURAR. Paint SIX more pictures of this SAME ONE animal on one sheet, in an even grid of 3 columns and 2 rows, one pose in each cell, by the same painter: if a picture is put beside image 1 nobody may doubt it is the same animal on the same day.

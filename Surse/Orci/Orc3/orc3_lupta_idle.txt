@@ -1,0 +1,20 @@
+# A treia înfățișare a orcului (coif și zale), în luptă, cu toporul ținut drept cu amândouă mâinile: ca la primul, dar mai
+# greu, cu fierul pe el: coboară mai puțin și mai încet. Tălpile goale rămân pe loc. Privește spre stânga.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Orci/Orc3/orc3_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Orc3/Orc3.psb
+clip=Assets/Art/Personaje/Orc3/Orc3_Stat.anim
+seconds=2.16
+keys=43
+facing=left
+ppu=188
+
+# corpul: coboară 8 px, fără să-și mute greutatea
+root=bazin
+bob=8,0
+breathe=trunchi,0.009,0.007,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+
+# trunchiul (cu toporul) și capul
+wobble=trunchi,-0.45,0.15
+wobble=cap,1.0,0.26

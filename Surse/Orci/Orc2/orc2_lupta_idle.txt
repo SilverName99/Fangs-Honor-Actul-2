@@ -1,0 +1,20 @@
+# A doua înfățișare a orcului (blana de lup), în luptă, cu toporul ținut drept cu amândouă mâinile: ca la primul, dar mai
+# încet cu o zecime, ca doi orci alăturați să nu respire la fel. Tălpile goale rămân pe loc. Privește spre stânga.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Orci/Orc2/orc2_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Orc2/Orc2.psb
+clip=Assets/Art/Personaje/Orc2/Orc2_Stat.anim
+seconds=1.98
+keys=40
+facing=left
+ppu=188
+
+# corpul: coboară 9 px, fără să-și mute greutatea
+root=bazin
+bob=9,0
+breathe=trunchi,0.010,0.009,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+
+# trunchiul (cu toporul) și capul
+wobble=trunchi,-0.6,0.15
+wobble=cap,1.2,0.30

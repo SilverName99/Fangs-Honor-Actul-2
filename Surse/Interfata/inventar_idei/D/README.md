@@ -39,15 +39,31 @@ Desenul se reface cu `deseneaza.py` (toate sau pe nume: `deseneaza.py ecran sase
 - Nepurtatele: 6, respectiv 12 locuri la vedere; peste atât, se derulează cu rotița.
 - Fraza și butonul din stânga sunt mereu despre omul ales sau despre cel de sub lucrul tras.
 
-## Celelalte foi, în același cadru (nedesenate)
+## Celelalte foi, în același cadru (desenate după alegere, 24 decembrie, noaptea)
 
-- **Cufărul de acasă:** tava rămâne; sus, în locul oamenilor, lucrurile din cufăr în locuri de 110 px, cu titlul „Cufărul”.
-- **Ce așteaptă un loc:** lucrurile găsite stau pe scândură, ca marfa Negustorului, cu „Ia-l” sau „Lasă-l”.
-- **Magazin cu multă marfă:** până la patru lucruri mari pe tejghea; de la cinci, mai mici, pe două rânduri.
-- **Poveste:** steagul din colț deschide foaia obiectelor de poveste.
+Autorul a ales `ecran.png` și `magazin.png`. `deseneaza.py` nu mai scrie peste cele cinci imagini alese: le redesenează și spune diferența (0).
+
+- `cufar.png`: cufărul din camera lui Vale, deschis, cu 40 de locuri de 82 px (10 pe rând) și cu nepurtatele lui la dreapta; tava rămâne. „Aruncă” stă în colțul părții din stânga, doar la un lucru din rucsac.
+- `asteapta.png`: „De luat”. Lucrurile găsite stau pe scândură, cu Vale în locul negustorului; sub nume scrie câte sunt și dacă au loc. „Ia tot ce încape” (sau „Ia tot”, când încape tot); pentru cel ales, „Ia-l” și „Lasă-l” (la mai multe, „Ia-le” și „Lasă-le”).
+- `asteapta_intrebare.png`: la închidere, dacă a rămas ceva, întreabă partea din stânga a tăvii, nu o fereastră nouă; restul se stinge.
+- `poveste.png`, `poveste_goala.png`: foaia din spatele steagului; steagul scrie atunci „Înapoi la grup”.
+- `magazin_mult.png`: de la cinci mărfuri în sus, un raft deasupra scândurii, câte patru pe rând. Prețurile de la tocană, lapte, bere și lemne sunt doar de probă.
+- `gol.png`: trei oameni, rucsacul gol, nimic ales: „Nimic ales” și ce se poate face; niciun buton aprins, iar cele de rații sunt stinse.
+- `nepotrivit.png`: un lucru tras peste cine nu-l poate purta: contur roșu, semnul „nu se poate”, fraza în roșu și „Pune-o” stins.
+
+## Piesele, pentru cine construiește
+
+- `piese/`: tot ce se pune în `Assets/Resources/Inventar/`, fără text, la mărimea de pe ecran sau la dublul ei. `piese/din_joc/` are poze care sunt deja în joc, tăiate la ce se vede din ele (`in_joc` spune de unde sunt, `decupaj` cât din ele); `fundal_proba` e doar pentru dovadă.
+- `piese/piese.json`: piesele (mărime, borduri, margine, pivot, culoare), regulile, rândul de oameni de la unu la șase cu fiecare ales (`rand`) și, pentru fiecare foaie, fiecare lucru de pe ea în ordinea desenării, cu dreptunghiul, litera și culoarea lui.
+- `piese.py` le face din `deseneaza.py`; `refa.py <folder>` redesenează foile doar din `piese/` și le compară. La cele trei alese diferența medie e 0,5 din 255; peste 20 trec cel mult 0,007% din pixeli (marginea romburilor).
+- Pictat cu Higgsfield: doar cufărul, `cufar_generat.png` (gpt_image_2_6, 2 credite). Harta, scrisoarea și steagul garnizoanei sunt cele de la I1 (`surse/`).
 
 ## De știut
 
 - Kaia nu are A-pose în Actul 2; aici e imaginea ei din Sătuc, și când e aleasă. În folderul Actului 1 există una („Kaia A pose fata”), de adus doar dacă spune autorul.
 - Bram ales are vreo 550 px înălțime, ca să nu intre în locuri.
 - Oamenii rămân desenați în hainele lor: piesa pusă se vede în locul ei, nu pe corp (ca acum în joc).
+
+- Scrisoarea are doar 166 px lățime în original, iar aici e arătată la 324: e puțin moale. O imagine mai mare ar face-o clară.
+- În joc arma nu se schimbă de la unul la altul (`Echipamentul.cs`), deci sabia din „Nepurtate” e doar a schiței; `nepotrivit.png` arată cum se spune un refuz, oricare ar fi el.
+- Un grup de unul singur stă la mijloc (`rand`, „1”).

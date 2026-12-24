@@ -1,0 +1,6 @@
+# Stările Vânătorului (Vanator.controller): deocamdată doar statul în luptă. Faza (0..1) spune de unde pornește bucla.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Orci/Vanator/vanator_stari.txt"]'
+controller=Assets/Art/Personaje/Vanator/Vanator.controller
+param=Faza,float
+cycle_offset=Faza
+state=Stat,Assets/Art/Personaje/Vanator/Vanator_Stat.anim

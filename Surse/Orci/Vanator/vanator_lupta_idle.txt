@@ -1,0 +1,28 @@
+# Vânătorul stă în luptă, cu sulița ținută de-a curmezișul cu amândouă mâinile: ușor, pe arcuri, gata de împuns. Corpul
+# coboară din genunchi și își mută greutatea în față, cizmele rămân pe loc. Sulița nu se îndoaie: merge odată cu brațele și
+# cu trunchiul. Pânza roșie, panglica suliței și iepurii de la brâu se leagănă cu o clipă mai târziu. Privește spre stânga.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Orci/Vanator/vanator_lupta_idle.txt"]'
+psb=Assets/Art/Personaje/Vanator/Vanator.psb
+clip=Assets/Art/Personaje/Vanator/Vanator_Stat.anim
+seconds=1.36
+keys=34
+facing=left
+ppu=195
+
+# corpul: coboară 9 px și se duce 6 px în față
+root=bazin
+bob=9,0
+sway=6,0
+breathe=trunchi,0.010,0.005,0.5
+plant=coapsa_s,gamba_s,laba_s
+plant=coapsa_f,gamba_f,laba_f
+
+# trunchiul (cu sulița) și capul
+wobble=trunchi,-0.7,0.15
+wobble=cap,1.3,0.28
+
+# ce atârnă pe el
+wobble=panza,1.3,0.35
+wobble=iepuri,1.4,0.32
+wobble=panglica_1,2.5,0.35
+wobble=panglica_2,4.5,0.52

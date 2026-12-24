@@ -30,6 +30,11 @@ Făcute pe 24 decembrie 2026, după ideile alese de autor. Imaginile stau doar p
 
 Din `unelte_B/`: `idle.py`, `poze.py`, `fata.py`, `planse.py` (toate folosesc `fin.py`; scriu în `poze/` și `planse/`). Taie bucata din foaie, curăță alfa și marginea, scoate textura de pânză, apoi potrivește tonul: galbenul Sălămâzdrei stins spre ocru, Pietrosul mai închis și mai puțin portocaliu, dreapta puțin mai întunecată. Măsurate lângă mistreț (luminozitate 0,25, contrast 0,14, saturație 0,56): Sălămâzdra 0,25 / 0,14 / 0,43, Pietrosul 0,29 / 0,14 / 0,54.
 
+Runda a doua, doar din cod (`petice.py`, chemat din `poze.py`; fără generări):
+
+- `Pietros_Ridicat`: grăunțele albe de pe laba din față dinspre fundal sunt acoperite cu blană luată de pe brațul celălalt, cu margine topită și fără chenar. Restul imaginii e neschimbat.
+- `Pietros_Cazut`: tivul împletit din jurul celor două goluri e acum o cută ruptă de piele, întreruptă de bucățele de gresie luate de pe marginea spartă din `Pietros_Lovit` (care trebuie făcut înainte). Mărimea și conturul imaginilor sunt aceleași, deci și numerele de înălțime.
+
 ## Rețetele
 
 Toate: GPT Image 2.6, calitate high, fundal transparent.
