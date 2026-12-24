@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace FangsHonor.Interfata
@@ -53,14 +54,21 @@ namespace FangsHonor.Interfata
             Ui.Pune(corp, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(latime, inaltime), new Vector2(0f, -167.3f));
             float hText = 0f;
             TextMeshProUGUI tx = null;
+            int randuri = (butoane.Length + 1) / 2;
+            float hButoane = randuri * 120.4f + Mathf.Max(0, randuri - 1) * 14f;
             if (!string.IsNullOrEmpty(text))
             {
                 tx = Ui.Text("Text", corp, text, 28f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel));
                 tx.lineSpacing = 12f;
                 hText = tx.GetPreferredValues(text, latime, 400f).y + 4f;
+                // a text too long for the board (a long piece of news) is set smaller, down to 20, so it stays on it
+                float loc = inaltime - hButoane - (butoane.Length > 0 ? 14f : 0f);
+                while (hText > loc && tx.fontSize > 20f)
+                {
+                    tx.fontSize -= 1f;
+                    hText = tx.GetPreferredValues(text, latime, 400f).y + 4f;
+                }
             }
-            int randuri = (butoane.Length + 1) / 2;
-            float hButoane = randuri * 120.4f + Mathf.Max(0, randuri - 1) * 14f;
             float total = hText + (hText > 0f && butoane.Length > 0 ? 14f : 0f) + hButoane;
             float y = -(inaltime - total) / 2f;
             if (tx != null)
@@ -83,6 +91,37 @@ namespace FangsHonor.Interfata
                 };
             }
             return p;
+        }
+
+        /// <summary>News to be read (how a fight ended, who leaves the group): the panel with its title, its text and one
+        /// button, which closes it and then does <paramref name="apoi"/>. It stays until that button is pressed (a
+        /// click beside it does nothing); Enter and Space press it too, as they go on in a dialogue.</summary>
+        public static PanouMic Veste(RectTransform panza, TMP_FontAsset altfel, string titlu, string text, string buton = "Mai departe", Action apoi = null)
+        {
+            var p = Arata(panza, altfel, titlu, text, true, (buton, apoi));
+            p.m_LaTasta = () =>
+            {
+                p.Inchide();
+                apoi?.Invoke();
+            };
+            p.m_Cadru = Time.frameCount;
+            return p;
+        }
+
+        Action m_LaTasta;   // a panel of news: what Enter and Space do (its one button)
+        int m_Cadru;
+
+        void Update()
+        {
+            if (m_LaTasta == null || Time.frameCount == m_Cadru) return;   // not the key that opened it
+            var k = Keyboard.current;
+            if (k == null) return;
+            if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)
+            {
+                var f = m_LaTasta;
+                m_LaTasta = null;
+                f();
+            }
         }
 
         /// <summary>Act 1's parchment button (ui_meniu_buton, its glowing picture under the mouse), with its word in Georgia

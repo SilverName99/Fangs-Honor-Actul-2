@@ -77,7 +77,7 @@ namespace FangsHonor.Sat
         /// <summary>The map's icon (asked by the author: instead of "Înapoi"): up to the map above, or down to the sector.</summary>
         public void SpreHarta(string id)
         {
-            if (Trece || Curenta == null) return;
+            if (Trece || Curenta == null || PanouEveniment.Deschis) return;   // an event waits for its choice: the view stays
             if (m_Sector != null && m_Sector.Merge)
             {
                 interfata?.Mesaj("Grupul e pe drum", "Harta mare se deschide când se opresc.");
@@ -158,7 +158,9 @@ namespace FangsHonor.Sat
                 if ((kb != null && kb.escapeKey.wasPressedThisFrame) || mouse.rightButton.wasPressedThisFrame) interfata?.InchideFereastra();
                 return;
             }
-            if (m_Sector != null && m_Sector.Merge)
+            // walking on the sector's map, or an event's panel waiting for its choice (the garrison at the bridge): the
+            // view stays as it is, and Esc or the right button don't leave it
+            if ((m_Sector != null && m_Sector.Merge) || PanouEveniment.Deschis)
             {
                 Sub(null);
                 return;
@@ -187,10 +189,10 @@ namespace FangsHonor.Sat
             if (m_Sector != null)
             {
                 m_Sector.Sub(t);
-                if (interfata != null && !interfata.AreMesaj) interfata.Fisa(t != null ? t.nume : null, m_Sector.FisaScurta(t));
+                if (interfata != null && interfata.LiberaPentru(t == null)) interfata.Fisa(t != null ? t.nume : null, m_Sector.FisaScurta(t));
                 return;
             }
-            if (interfata != null && !interfata.AreMesaj) interfata.Fisa(t);
+            if (interfata != null && interfata.LiberaPentru(t == null)) interfata.Fisa(t);
         }
 
         /// <summary>What can be clicked at a point: of all the pieces there, the one drawn in front.</summary>
@@ -250,6 +252,7 @@ namespace FangsHonor.Sat
         {
             if (Trece || Curenta == null || string.IsNullOrEmpty(Curenta.parinte)) return;
             if (m_Sector != null && m_Sector.Merge) return;   // walking on the sector's map: it stays
+            if (PanouEveniment.Deschis) return;               // an event waits for its choice: the view stays
             var v = Gaseste(Curenta.parinte);
             if (v != null) StartCoroutine(Treci(v, null, false));
         }

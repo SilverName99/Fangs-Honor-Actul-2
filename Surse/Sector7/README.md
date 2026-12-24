@@ -215,7 +215,7 @@ Credite pentru Baumul aranjat de autor: 8 (cele 8 aprobate), deci 4 pe primele d
 
 ## Garnizoana de la pod și cele două drumuri până la sătuc (decis de autor, 19 decembrie 2026)
 
-Pe drumul mare, la podul de piatră de la apus de Baum, stă o garnizoană de orci care păzește podul și a pus o taxă pe el.
+Pe drumul mare, la podul de piatră de la apus de Baum, stă o garnizoană de orci care ține podul și nu mai lasă pe nimeni să treacă. Taxa de la început a ieșit din joc (ales de autor, 23 decembrie 2026: „fără taxă, doar luptă sau ocoliș”); cum merge podul acum e mai jos, la „Podul, îndreptat”.
 
 **Pe hartă** (Nano Banana 3, 2K, 2,25 credite din cele 30): bucata din jurul podului e repictată ziua (două variante, aleasă A) și noaptea. Are:
 - o palisadă cu corturi și un foc;
@@ -225,14 +225,27 @@ Pe drumul mare, la podul de piatră de la apus de Baum, stă o garnizoană de or
 
 Bucata, la 440,600–800,802 pe imaginea de 1920×1080, e lipită cu `Tools/img/bucata_pune.py` și dă `generate/v9_zi.png` și `v9_noapte.png`, copiate ca `sector_zi.png` și `sector_noapte.png`.
 
-**Podul de piatră** e un loc nou pe hartă (`sector_loc=pod`). Garnizoana (`sector_bariera=`) ține nodul `pod_piatra`: niciun drum nu trece de el până nu e învinsă.
-- **Un clic pe pod** dă de ales: „Atacați garnizoana” (mergeți la pod) sau „Pe ocoliș” (cardul sătucului, cu drumul pe ocoliș).
-- **La pod** se alege: atacați, plătiți taxa (30 de monede; stinsă dacă nu ajung), plecați pe ocoliș sau mai așteptați.
+**Podul de piatră** e un loc nou pe hartă (`sector_loc=pod`), cu garnizoana lui (`sector_bariera=`).
 - **Lupta** e pe câmpie, cu doi orci, un zdrobitor și un aruncător.
-- **Victoria sau taxa** pun semnul `pod_liber`, iar drumul mare e deschis.
-- **TODO, de hotărât de autor**: câți orci sunt, cât e taxa și ce se întâmplă la o înfrângere. Deocamdată grupul scapă rănit, pe malul lui, și poate încerca din nou.
+- **Victoria** pune semnul `pod_liber`, iar drumul mare e deschis.
+- **De hotărât de autor**: câți orci sunt și ce se întâmplă la o înfrângere. Deocamdată grupul scapă rănit, pe malul lui, trei ore mai târziu, și poate încerca din nou. Notele acestea stau doar aici și în comentarii, nu în textele jocului.
 
-**Cardul sătucului**, cât e podul închis, spune cu roșu că drumul mare e închis și că drumul arătat e ocolișul.
+### Podul, îndreptat (făcut, 25 decembrie 2026, în tura de noapte)
+
+Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocolește, fără taxă, fără „TODO”, cele două drumuri față în față). Forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII.
+
+- **Ce ține garnizoana**: bucata de drum de dincolo de pod, `pod_piatra`–`satuc_drum` (câmpul 6 din `sector_bariera=`). Pe ea nu trece nimeni, din nicio parte, până nu cade garnizoana. Înainte era închis doar nodul podului, iar de la pod se pleca drept la sătuc, fără luptă.
+- **De la pod** se pleacă doar înapoi. „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, cu rândul „Ocolișul spre Sătucul cu cai pornește de aici.”; ocolișul de la pod ar fi ținut 12 zile fără oprire.
+- **Panoul garnizoanei**: „Atacați garnizoana”, „Plecați pe ocoliș”, „Mai așteptați”. Fără taxă.
+  - Cât e deschis, Esc, clicul dreapta și iconița hărții nu schimbă vederea.
+  - După „Mai așteptați”, un clic pe pod îl deschide din nou; sub mouse scrie „Sunteți aici. Un clic: garnizoana.”
+- **Cardul podului**: butonul e „Mergeți la pod”. Un rând spune ce mai rămâne după pod: „Apoi, până la Sătucul cu cai: încă o noapte în tabără, 3 rații. La pod alegeți: luptați sau vă întoarceți.”
+- **Foaia sătucului**, cât e podul închis: două rânduri cu aceleași coloane, „Prin pod” și „Pe ocoliș”. Fiecare are pe unde trece, durata, sosirea, zilele convoiului la sosire, nopțile, rațiile (cu „lipsesc N”) și butonul lui. Pe hartă se văd amândouă drumurile, iar cel de sub mouse e mai aprins. După ce podul e liber, sătucul are cardul obișnuit.
+- **După luptă** și la sosirea la sătuc cu oameni care pleacă: vestea vine pe panoul mic al Actului 1 (`PanouMic.Veste`, prin `InterfataSat.Veste`) și rămâne până la „Mai departe” (sau Enter, Spațiu).
+- **Mesajele scurte** stau după lungime, între 1,8 și 9 secunde. După primele 1,8 secunde, fișa locului de sub mouse le poate lua locul.
+- **Podul liber**: descrierea lui se schimbă (`sector_loc_dupa=pod|pod_liber|…`), iar cardul are „Pornește”. Imaginea hărții arată încă palisada și steagurile: bucata trebuie repictată (vezi mai sus, „Pe hartă”).
+- **De dincolo de pod** (cine a venit pe ocoliș, cu garnizoana încă acolo): cardurile locurilor de dincoace arată doar ocolișul, cu un rând roșu care spune de ce. La pod se ajunge, și se luptă, doar pe malul dinspre Baum.
+- **Textele** care pomeneau taxa sunt schimbate: descrierea podului, replica Kaiei („Țin podul și nu mai lasă pe nimeni să treacă.”) și răspunsul lui Finn la „Ce mai faci?” („măcar ele n-au topoare”). Sunt trecute în `poveste_de_verificat.md`.
 
 **Drumurile** (orele după poveste, decise de autor):
 - **prin pod**: Baum–pod, ~25 de ore de mers, deci două zile și două nopți (se ajunge în a treia dimineață); pod–sătuc, ~17,5 ore, deci încă o zi, o noapte și o jumătate de zi;

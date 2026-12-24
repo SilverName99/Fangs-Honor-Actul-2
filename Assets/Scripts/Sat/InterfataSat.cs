@@ -39,6 +39,7 @@ namespace FangsHonor.Sat
         TextMeshProUGUI m_FisaTitlu, m_FisaText, m_Nume;
         CanvasGroup m_FisaGrup;
         float m_Mesaj;   // how long the message card stays
+        float m_MesajTine;   // of that, how long it keeps the card from what comes under the mouse (its first moments)
         float m_Ascunde;   // the card hides after this, unless the mouse comes over something else first
 
         /// <summary>Clicked "Înapoi".</summary>
@@ -89,11 +90,11 @@ namespace FangsHonor.Sat
             // Layout A (chosen by the author, 18 December 2026, interfata_actul2.md), with the dial, the weather and the
             // hour moved between the place's name and the four buttons (asked by him):
             // the group at the top left, its faces with health and armour, the rations and the coins under them
-            m_Bara = BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); },
+            m_Bara = BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f, FisaSub,
                                  mb => DeschideCartea(0, mb));
             // the dial with the hour and the date and the weather, left of the buttons; the convoy's days under the buttons
             if (tema.ceasRama != null)
-                m_Semne = SemneleZilei.Creeaza(m_Canvas, tema, 488f, (t, x) => { if (m_Mesaj <= 0f) Fisa(t, x); });   // left of Act 1's buttons
+                m_Semne = SemneleZilei.Creeaza(m_Canvas, tema, 488f, FisaSub);   // left of Act 1's buttons
 
             // the place's name, at the top middle, on the long navy band with the gold diamond over it (as in Act 1)
             var pl = Ui.Imagine("Locul", m_Canvas, tema.banda != null ? tema.banda : tema.placa);
@@ -139,8 +140,8 @@ namespace FangsHonor.Sat
             Ui.Umple(m_HartaText.rectTransform, 30f, 1f);
             m_HartaText.textWrappingMode = TextWrappingModes.NoWrap;
             var hm = LaMouse.Buton(hf.gameObject, 1.06f);
-            hm.intra = () => { hf.color = new Color(1.25f, 1.2f, 1.05f); if (m_Mesaj <= 0f) Fisa(m_HartaTitlu, m_HartaFisa); };
-            hm.iese = () => { hf.color = Color.white; if (m_Mesaj <= 0f) Fisa(null, null); };
+            hm.intra = () => { hf.color = new Color(1.25f, 1.2f, 1.05f); FisaSub(m_HartaTitlu, m_HartaFisa); };
+            hm.iese = () => { hf.color = Color.white; FisaSub(null, null); };
             hm.clic = () =>
             {
                 Fisa(null, null);
@@ -262,8 +263,8 @@ namespace FangsHonor.Sat
                 Ui.Pune(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(67f, 67f), new Vector2(-1.5f, 1f));
             }
             var lm = LaMouse.Pe(im.gameObject);
-            lm.intra += () => { if (peste != null) { peste.gameObject.SetActive(true); im.color = new Color(1f, 1f, 1f, 0f); } else im.color = new Color(1.25f, 1.2f, 1.05f); if (m_Mesaj <= 0f) Fisa(titlu, text); };
-            lm.iese += () => { if (peste != null) peste.gameObject.SetActive(false); im.color = Color.white; if (m_Mesaj <= 0f) Fisa(null, null); };
+            lm.intra += () => { if (peste != null) { peste.gameObject.SetActive(true); im.color = new Color(1f, 1f, 1f, 0f); } else im.color = new Color(1.25f, 1.2f, 1.05f); FisaSub(titlu, text); };
+            lm.iese += () => { if (peste != null) peste.gameObject.SetActive(false); im.color = Color.white; FisaSub(null, null); };
             lm.clic += () => clic?.Invoke();
         }
 
@@ -417,6 +418,7 @@ namespace FangsHonor.Sat
                 return;
             }
             m_Ascunde = 0f;
+            m_Mesaj = m_MesajTine = 0f;   // a message it takes the place of no longer hides the card when its time is up
             m_FisaTitlu.text = titlu;
             m_FisaText.text = text ?? "";
             const float px = 24f, py = 18f, latime = 300f;
@@ -431,15 +433,51 @@ namespace FangsHonor.Sat
             m_Fisa.SetAsLastSibling();   // over the book and the inventory too (asked by the author)
         }
 
-        /// <summary>A short message in the card at the mouse, for a moment (it can't be entered, it comes later).</summary>
+        /// <summary>A short message in the card at the mouse (it can't be entered, it comes later), for as long as it takes
+        /// to read it: longer for a longer one. For its first moments (1.8 s, as long as every message stayed until
+        /// now) nothing takes the card from it; after that it stays, but what comes under the mouse may have the card.
+        /// What changes the group's state is not said here but in <see cref="Veste"/>, which stays until it is read.</summary>
         public void Mesaj(string titlu, string text)
         {
             Fisa(titlu, text);
             m_FisaLoc = true;   // about a place (on the big map: at the left, as its card)
-            m_Mesaj = 1.8f;
+            m_Mesaj = CatSta(titlu, text);
+            m_MesajTine = Mathf.Min(m_Mesaj, k_MesajTine);
+        }
+
+        const float k_MesajTine = 1.8f;
+
+        /// <summary>Whether the card may be given to what is under the mouse now (<paramref name="gol"/>: nothing is):
+        /// not in a message's first moments, and the mouse leaving something doesn't take a message away.</summary>
+        public bool LiberaPentru(bool gol) => gol ? m_Mesaj <= 0f : m_MesajTine <= 0f;
+
+        // the card of what is under the mouse (null = the mouse left it), unless a message has it
+        void FisaSub(string titlu, string text)
+        {
+            if (LiberaPentru(titlu == null)) Fisa(titlu, text);
+        }
+
+        /// <summary>How many seconds a message stays: a moment to notice it and about 17 letters a second to read it,
+        /// between 1.8 s (as until now) and 9 s. PROVISIONAL (proposed by Claude).</summary>
+        static float CatSta(string titlu, string text)
+        {
+            int litere = (titlu ?? "").Length + System.Text.RegularExpressions.Regex.Replace(text ?? "", "<[^>]+>", "").Length;
+            return Mathf.Clamp(1.2f + 0.06f * litere, k_MesajTine, 9f);
         }
 
         public bool AreMesaj => m_Mesaj > 0f;
+
+        /// <summary>News that stays until it is read (how a fight ended, who leaves the group, what was lost): Act 1's
+        /// small panel with its title on the band, the text and one button, "Mai departe" (Enter and Space press it
+        /// too). The walk and the village wait for it, as for any open window. <paramref name="apoi"/>: what follows
+        /// once it is read.</summary>
+        public PanouMic Veste(string titlu, string text, System.Action apoi = null)
+        {
+            if (m_Canvas == null) return null;
+            m_Mesaj = m_MesajTine = 0f;
+            if (m_FisaGrup != null) m_FisaGrup.alpha = 0f;   // the card at the mouse goes: the news is in the middle
+            return PanouMic.Veste(m_Canvas, tema != null ? tema.font : null, titlu, text, "Mai departe", apoi);
+        }
 
         CarteaJocului m_Cartea;
         InventarulGrupului m_Inventar;
@@ -624,7 +662,8 @@ namespace FangsHonor.Sat
             if (m_Fisa == null) return;
             if (m_Mesaj > 0f)
             {
-                m_Mesaj -= Time.deltaTime;
+                m_Mesaj -= Time.unscaledDeltaTime;   // the time to read it, however fast the game's hours pass
+                m_MesajTine -= Time.unscaledDeltaTime;
                 if (m_Mesaj <= 0f) m_FisaGrup.alpha = 0f;
             }
             if (m_Ascunde > 0f)

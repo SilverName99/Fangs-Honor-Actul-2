@@ -28,6 +28,19 @@ namespace FangsHonor.Sat
         /// <summary>The option chosen (a talk may go on with another).</summary>
         public Calatoria.Optiune Aleasa { get; private set; }
 
+        /// <summary>An event's panel is on the screen, waiting for its choice: the view under it stays as it is (Esc, the
+        /// right button and the map's icon do nothing until it is answered).</summary>
+        public static bool Deschis => s_Deschise > 0;
+
+        static int s_Deschise;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Uita() => s_Deschise = 0;
+
+        void OnEnable() => s_Deschise++;
+
+        void OnDisable() => s_Deschise = Mathf.Max(0, s_Deschise - 1);
+
         bool m_Jurnal = true;
 
         TemaInterfata m_Tema;

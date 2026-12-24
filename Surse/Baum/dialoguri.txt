@@ -114,7 +114,7 @@ vale: Plec la Altaris, Kaia. Trebuie să-i avertizez de convoi.
 kaia: Știu. Fratele Elian mi-a spus. De asta am cercetat împrejurimile cu Ember, zilele astea.
 kaia: Uite: harta Sectorului 7. Am însemnat pe ea tot ce am văzut.
 ! semn=harta_sector7;primiti=harta Sectorului 7
-kaia suparat: Pe drumul mare, spre apus, la podul de piatră, orcii au pus o garnizoană. Țin podul și cer taxă de la oricine trece.
+kaia suparat: Pe drumul mare, spre apus, la podul de piatră, orcii au pus o garnizoană. Țin podul și nu mai lasă pe nimeni să treacă.
 kaia: Dincolo de pod e un sătuc cu cai: stația de cai a regelui. Acolo găsiți cai, ca să ajungeți la Altaris înaintea convoiului.
 > Cât timp avem până ajunge convoiul? -> kaia_convoi
 > Și dacă nu trecem pe la pod? -> kaia_ocolis
@@ -187,7 +187,7 @@ vorba=finn||finn_vorba1
 vorba=finn||finn_vorba2
 
 === finn_vorba1
-finn: Pe ocoliș sunt fiare, pe drumul mare sunt orci. Eu zic să alegi fiarele: măcar ele nu cer taxă.
+finn: Pe ocoliș sunt fiare, pe drumul mare sunt orci. Eu zic să alegi fiarele: măcar ele n-au topoare.
 
 === finn_vorba2
 finn: Lina vrea să vină cu noi. I-am promis o pană de pajură de la Altaris.

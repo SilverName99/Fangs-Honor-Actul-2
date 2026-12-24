@@ -947,14 +947,27 @@ public static class SatBuilder
                 var f = F(line);
                 hs.lupte.Add(new HartaSectorului.DrumDeAproape { teren = f[0], scena = f[1] });
             }
-            // the orcs' garrison at the bridge: no way goes through it until it is beaten (sector_bariera=)
+            // what is written about a place once a sign of the story is set (sector_loc_dupa=): the bridge, once free
+            foreach (var line in All(spec, "sector_loc_dupa"))
+            {
+                var f = F(line);
+                var loc = hs.locuri.Find(x => x.id == f[0]) ?? throw new Exception("sector_loc_dupa: no place " + f[0]);
+                loc.dupa.Add(new HartaSectorului.Dupa { semn = f[1], descriere = f[2] });
+            }
+            // the orcs' garrison at the bridge: no way crosses the piece of road it holds, from either side, until it
+            // is beaten (sector_bariera=); the piece must be a road of the map, or the bridge would stand open
             foreach (var line in All(spec, "sector_bariera"))
             {
                 var f = F(line);
+                if (f.Length < 9) throw new Exception("sector_bariera needs 9 fields: " + line);
+                if (!hs.drumuri.Any(d => (d.de == f[0] && d.spre == f[5]) || (d.de == f[5] && d.spre == f[0])))
+                    throw new Exception($"sector_bariera: no road between {f[0]} and {f[5]} (the piece of road the garrison holds)");
+                if (hs.locuri.All(x => x.id != f[1])) throw new Exception("sector_bariera: no place " + f[1]);
+                if (hs.locuri.All(x => x.id != f[6])) throw new Exception("sector_bariera: no place " + f[6]);
                 hs.bariere.Add(new HartaSectorului.Bariera
                 {
                     nod = f[0], loc = f[1], liber = f[2], lupta = f[3], teren = f[4],
-                    taxa = f[5].Trim() != "" ? Mathf.RoundToInt(P(f[5])) : 0, ocolis = f[6], titlu = f[7], text = f[8],
+                    dincolo = f[5], ocolis = f[6], titlu = f[7], text = f[8],
                 });
             }
             // the tutorial's events, on the way through the bridge and on the detour (sector_ghid=)

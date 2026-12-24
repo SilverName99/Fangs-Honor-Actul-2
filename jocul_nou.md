@@ -286,6 +286,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
   - **Calendarul** de pe hartă („Luni, 15 Brumărel · 1112”) rămâne așa deocamdată (decis de autor); provizoriu.
   - **Distanțele și garnizoana de la pod** (decis de autor, 19 decembrie 2026): crăpătura e la 3 zile, ca în Actul 1; pe drumul mare, sătucul ar fi doar la vreo 3 zile și jumătate. Dar la podul de piatră de pe drumul mare, la apus de Baum, stă **o garnizoană de orci** care păzește podul și a pus **o taxă pe pod**. Grupul trebuie să **ocolească**, iar ocolișul trece prin celelalte locuri de interes, de unde cele ~10 zile până la sătuc.
     - **Propus de Claude**: ocolișul trece pe la **podul ars**, cel cu o singură bârnă din „Drumul trezirii” (Vale știe drumul de pe harta soldatului), apoi spre apus, pe lângă poarta de piatră și castelul de pe stâncă, până la sătuc. Garnizoana e mică, ține doar podul și taxa, și așteaptă convoiul cel mare; de aceea **rămân Roderick și Bram în sat**, să-l apere dacă vin orcii de la pod. Pe hartă: palisada, steagurile orcilor și o barieră pe pod; drumul drept apare închis, iar la clic pe sătuc jocul propune ocolișul.
+    - **Fără taxă** (ales de autor, 23 decembrie 2026: „fără taxă, doar luptă sau ocoliș”): garnizoana ține podul și nu mai lasă pe nimeni să treacă. Textele care pomeneau taxa sunt schimbate, iar la clic pe sătuc jocul arată amândouă drumurile (făcut, 25 decembrie 2026, în tura de noapte; vezi „Tutorialul”, mai jos).
 - **Harta Aldenorului, pictată din nou** (cerută de autor: „foarte importantă”; `Surse/Aldenor/README.md`): aceeași hartă, de la aceeași depărtare, cu aceleași nume, dar mult mai clară. Altaris e ca în Codex (orașul rotund, cu trei inele de ziduri și râul de jur împrejur), iar sectorul lui Baum e ca pe harta lui, repictat pe bucăți și lipit înapoi.
   - **Apoi, din bucăți** (cerut de autor, ca încercare): fiecare sector repictat separat și lipit la loc, capitala separat, fiecare cu ceva nou. Totul e **PROPUS** de Claude:
     - scheletul uriaș de la Solmar;
@@ -522,7 +523,7 @@ Decis de autor:
   - **Prin pod**: două zile și două nopți până la pod, **lupta cu garnizoana** (grea), apoi încă o zi, o noapte și o jumătate de zi până la sătuc.
   - **Ocolișul**: ~10 zile, cu **mai multe lupte** pe drum, tabere și evenimente.
   - Amândouă învață jucătorul lupta, tabăra și evenimentele.
-- **De hotărât**: rețeta rației; câți orci are garnizoana și cât e taxa; ce se întâmplă dacă lupta de la pod e pierdută; dacă se poate și plăti taxa.
+- **De hotărât**: rețeta rației; câți orci are garnizoana; ce se întâmplă dacă lupta de la pod e pierdută. Taxa nu mai e de hotărât: fără taxă, doar luptă sau ocoliș (ales de autor, 23 decembrie 2026).
 - **Făcut** (20 decembrie 2026; replicile sunt CIORNE de Claude, cifrele PROVIZORII):
   - **Dialogurile, ca în Actul 1** (`Surse/Dialog/README.md`):
     - chenarul, plăcuța numelui și alegerile din Actul 1, iar portretele cu emoții din Actul 1 (Finn, deocamdată cu un singur portret în haine de piele: TODO);
@@ -537,6 +538,14 @@ Decis de autor:
   - **Grupul**: Roderick și Bram vin, dacă le ceri, până la sătuc, apoi se întorc.
   - **Cele două drumuri** (`Surse/Sector7/README.md`): garnizoana pe hartă (palisada, steagurile, bariera), alegerea la pod, lupta (TODO: câți orci, taxa de 30 de monede, înfrângerea), ocolișul de ~10 zile și evenimentele sigure ale tutorialului pe fiecare drum.
   - **Fără Kaia la sătuc** și fără pasul ei din misiunea principală. Misiunea principală din carte urmează acum tutorialul.
+- **Podul, îndreptat** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`):
+  - **Podul nu se mai ocolește**: garnizoana ține bucata de drum de dincolo de pod, din amândouă părțile. De la pod se pleacă doar înapoi, iar „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, de unde pornește ocolișul.
+  - **Fără taxă și fără „TODO”** în panoul garnizoanei, pe cardul podului și după înfrângere. Cât e panoul deschis, Esc, clicul dreapta și iconița hărții nu mai schimbă vederea; un clic pe pod îl deschide din nou.
+  - **Cele două drumuri, pe aceeași foaie**: cardul sătucului are două rânduri, „Prin pod” și „Pe ocoliș”, fiecare cu durata, sosirea, zilele convoiului, nopțile, rațiile și butonul lui. Pe cardul podului, butonul e „Mergeți la pod”, cu un rând despre ce mai rămâne până la sătuc.
+  - **Veștile** (cum s-a sfârșit lupta de la pod, cine pleacă din grup la sosire) vin pe panoul mic al Actului 1 și rămân până la „Mai departe”. Mesajele scurte stau după lungimea lor (1,8–9 secunde, PROVIZORIU).
+  - **Podul liber** are altă descriere pe card. Imaginea hărții arată încă palisada: bucata rămâne de repictat.
+  - **Propus de Claude, de văzut de autor**: cine a venit pe ocoliș și e dincolo de pod nu poate ataca garnizoana din spate. De acolo, cardurile arată doar ocolișul, iar la pod se ajunge doar pe malul dinspre Baum.
+  - **Satul a fost refăcut din surse**: replica lui Elian cu „o jumătate de an de frică” și textele fără taxă sunt acum și în joc.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 
