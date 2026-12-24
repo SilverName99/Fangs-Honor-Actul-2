@@ -506,7 +506,7 @@ namespace FangsHonor.Sat
         public void Dormi()
         {
             var mz = TimpSat.Momentul;
-            if (mz == null) return;
+            if (mz == null || mz.OraSeMisca) return;   // the hours still passing: the bed waits for them
             float ora = Mathf.Repeat(mz.OraTotala, 24f);
             bool ziua = ora >= 5f && ora < 18f;
             float pana = ziua ? 23f : 7f;
@@ -515,23 +515,29 @@ namespace FangsHonor.Sat
             PanouMic.Arata(m_Canvas, tema.font, "Dormi", null, false,
                 ("Dormi 2 ore", () => Somn(2f)),
                 ("Dormi 6 ore", () => Somn(6f)),
-                (ziua ? "Dormi până noaptea" : "Dormi până dimineața", () => Somn(ore)),
+                (ziua ? "Dormi până noaptea" : "Dormi până dimineața", () => Somn(ore, !ziua)),
                 ("Închide", null));
         }
 
-        // the hours pass (each day spent in Baum is one off the convoy's clock); sleep heals: a little an hour, all by morning
-        void Somn(float ore)
+        // the hours pass (each day spent in Baum is one off the convoy's clock); sleep heals: a little an hour, and a whole
+        // night, "Dormi până dimineața", everything (the armour and the wounds carried too)
+        void Somn(float ore, bool panaDimineata = false)
         {
             var mz = TimpSat.Momentul;
-            if (mz == null) return;
-            bool dimineata = Mathf.Abs(Mathf.Repeat(mz.OraTotala + ore, 24f) - 7f) < 0.01f;
-            mz.AvanseazaOra(ore, Mathf.Clamp(ore * 0.25f, 1f, 3f));
+            if (mz == null || mz.OraSeMisca) return;
+            int trezire = 1 + Mathf.FloorToInt((mz.OraTotala + ore + 0.01f) / 24f);
             foreach (var m in FangsHonor.Lupta.Grupul.Membri)
             {
-                m.viata = dimineata ? m.ViataMax : Mathf.Min(m.ViataMax, m.viata + Mathf.RoundToInt(ore * 2f));
-                if (ore >= 6f) m.obosit = false;
+                if (panaDimineata)
+                {
+                    m.DormitInSat(trezire);
+                    continue;
+                }
+                m.viata = Mathf.Min(m.ViataMax, m.viata + Mathf.RoundToInt(ore * 2f));
+                if (ore >= 6f) m.Odihnit(trezire);
             }
-            Mesaj("Dormi", $"Ai dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. Convoiul orcilor mai are cam {HartaSectorului.Cate(FangsHonor.Lupta.Grupul.ZileConvoi(mz.Ziua + (Mathf.Repeat(mz.OraTotala, 24f) + ore >= 24f ? 1 : 0)), "zi", "zile")}.");
+            Mesaj("Dormi", $"Ai dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. Convoiul orcilor mai are cam {HartaSectorului.Cate(FangsHonor.Lupta.Grupul.ZileConvoi(trezire), "zi", "zile")}.");
+            mz.AvanseazaOra(ore, Mathf.Clamp(ore * 0.25f, 1f, 3f));
         }
 
         float m_DeLuatPeste = -1f;

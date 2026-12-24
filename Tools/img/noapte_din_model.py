@@ -20,6 +20,9 @@ sunt note; o cheie se poate repeta. Punctele sunt în pixelii piesei; „+” le
                                se strânge spre gri (zidurile fierăriei din Baum: 0.47, iar vârful 0.58);
 - din-zi=<poligon>|r,g,b[|K]   locul din poligon vine din piesa de zi, stins (un steag pe care modelul l-a pierdut):
                                pânza ia noaptea culoarea r,g,b, iar lemnul și aurul rămân cu lumina ×K (0.33);
+- animal=<poligon>[|K]         un animal care stă în picioare și noaptea, din piesa de zi: poligonul e conturul lui. Se
+                               stinge cum se sting vacile din ferma Baumului (brunul rămâne brun, albul se face
+                               gri-albastru, lumina ×K, 0.30) și primește o umbră mică pe pământ, sub copite;
 - lumina=, rb=                 luminozitatea și roșu/albastru; nescrise, sunt ale perechii;
 - culoare=K                    cât din felurimea culorilor are, față de pereche (1 = cât ea);
 - tonuri=, contrast=           cât se apropie împărțirea luminii și contrastul mărunt de ale perechii (0–1);
@@ -42,7 +45,7 @@ import noapte_ca_baum as nb  # noqa: E402
 import noapte_culori as nc  # noqa: E402
 
 GRI = np.float32([0.299, 0.587, 0.114])
-MULTE = ('clona', 'muta', 'neteda', 'ton-ca', 'nuanta', 'piatra', 'din-zi', 'ridica', 'potoleste', 'apa')
+MULTE = ('clona', 'muta', 'neteda', 'ton-ca', 'nuanta', 'piatra', 'din-zi', 'animal', 'ridica', 'potoleste', 'apa')
 
 
 def piatra(rgb, m, k_max):
@@ -131,6 +134,21 @@ def din_axe(u, v, lum):
     """The colour with these axes and this light."""
     out = np.dstack([np.exp(0.5 * u), np.exp(v), np.exp(-0.5 * u)])
     return (out / (out @ GRI)[..., None] * lum[..., None]).astype(np.float32)
+
+
+def animal(rgb, zi, text, w, h):
+    """An animal on its feet at night: the day's drawing, dimmed as the cows of Baum's farm are from day to night."""
+    bucati = text.split('|')
+    k = float(bucati[1]) if len(bucati) > 1 else 0.30
+    m = nb.masca_poligoane(bucati[0], w, h).astype(np.float32)
+    ys = np.nonzero(m > 0.5)[0]
+    jos, inalt = float(ys.max()), float(ys.max() - ys.min())
+    turtit = cv2.warpAffine(m, np.float32([[1, 0, 0], [0, 0.16, jos - 0.16 * jos - 0.03 * inalt]]), (w, h))
+    umbra = cv2.GaussianBlur(turtit, (0, 0), 0.035 * inalt) * 0.5       # its body laid flat on the ground, very soft
+    u = np.clip(1.08 * axe(zi)[0] - 1.15, -0.68, 0.45)                  # the law measured on the cows: brown stays
+    corp = din_axe(u, -0.06 * u, np.maximum(zi @ GRI, 1e-4) * k)      # brown, white turns blue-grey
+    p = cv2.GaussianBlur(m, (0, 0), 0.7)[..., None]
+    return np.clip(rgb * (1 - umbra[..., None]) * (1 - p) + corp * p, 0, 1)
 
 
 def cuantile(x, w, q):
@@ -260,6 +278,8 @@ def main():
             l = veche @ GRI
             rel = np.clip(l / max(1e-4, float(np.median(l[e]))), 0.3, 1.8)
             rgb = rgb * (1 - g[..., None]) + rel[..., None] * ton * g[..., None]
+    for t in r['animal']:
+        rgb = animal(rgb, zi[..., :3], t, w, h)
     if 'sclipiri' in r:
         rgb = nc.sclipiri(rgb, v, float(r['sclipiri']), 1.0)
     rgb = np.clip(rgb, 0, 1)

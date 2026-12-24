@@ -255,7 +255,7 @@
    ],
    "planes": null,
    "top": 1037,
-   "left": 547,
+   "left": 546,
    "bottom": 1560,
    "right": 888
   },
@@ -276,7 +276,7 @@
    "top": 1037,
    "left": 192,
    "bottom": 1592,
-   "right": 478
+   "right": 491
   },
   {
    "name": "sort",
@@ -301,7 +301,7 @@
    ],
    "top": 669,
    "left": 174,
-   "bottom": 1213,
+   "bottom": 1207,
    "right": 849
   },
   {

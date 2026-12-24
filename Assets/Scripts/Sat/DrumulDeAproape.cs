@@ -178,6 +178,14 @@ namespace FangsHonor.Sat
                     Opriti(true);
                     Ocupat(true);
                     yield return new WaitForSeconds(0.8f);
+                    // little left to go: the camp, or on through the dark (the same question as on the map)
+                    yield return HartaSectorului.SeLasaSeara(m_Ui);
+                    if (!Calatoria.LaTabara)
+                    {
+                        Ocupat(false);
+                        Opriti(false);
+                        continue;
+                    }
                     m_Mica.gameObject.SetActive(false);
                     var tab = TaberaNoptii.Arata(m_Ui, 0);
                     while (!tab.Gata) yield return null;

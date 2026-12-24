@@ -50,6 +50,48 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Bra
 
 **Contururile și oasele** le-a trasat Claude, iar autorul le-a mutat apoi în editor (13 decembrie 2026): a pus din nou scheletul și contururile capului, basmalei, cârpei și picioarelor. Toporul, mâinile și antebrațul de sus le-a adăugat Claude după aceea, iar autorul le-a tras apoi strâns în editor: mâinile, pumnul de sus, coada, capătul și inelul, plus osul toporului și încheietura de sus. Ca sforile cârpei și vârful ei să nu se estompeze, miezul cârpei (`feather.core`) le cuprinde și pe ele. Mâneca e completată și sub partea de sus a pumnului, până unde e mânecă în spate, nu aer. Sub tivul șorțului și sub cizme, desenul avea un abur alb aproape transparent, care în joc se vedea ca o pată alb-gri (văzut de autor); `haze_clean` îl scoate la tăiere. Coapsa din spate e completată sub șorț doar până la vreo 50 px de marginea lui din stânga (lângă tiv urmează colțul șorțului), fiindcă la îndoirea genunchiului coapsa se mută până la ~30 px și ieșea pe lângă șorț (văzut de autor). Editorul: `python Tools/rig/rig_editor.py Surse/Bram/bram_lupta.rig.json _teste/bram/editor_contururi.html`.
 
+## Pe drum
+
+Cerut de autor (23 decembrie 2026): Bram merge și el, pe drumul văzut de aproape, când e în grup. Făcut în tura de noapte (24 → 25 decembrie 2026), fără Unity; importul, codul și scenele: `Surse/Revizie25dec/mers/UNITY.md`. Cum arată: `Surse/Revizie25dec/mers/planse/` (`bram_mers.gif`, `cinci_in_mers.jpg`, `grup_pe_drum.jpg`).
+
+**Desenele** (cum s-au generat: `Surse/Revizie25dec/mers/README.md`), curățate de `curata_desene.py`, de acolo, pe aceeași pânză, fără marginea albăstruie și fără ceața din jur:
+- `bram_mers.png` (1060×1600): mersul, în poza de contact, din lateral, spre dreapta, fără topor.
+- `bram_odihna.png` (1041×1600): statul pe loc, din trei sferturi. Nitul de pe cureaua din dreapta era o gaură prin care se vedea fundalul: e copiat de pe cealaltă curea.
+
+**Specificațiile** (oasele și contururile, trasate de Claude):
+- `bram_mers.rig.json`: 24 de oase, 13 bucăți: capul, capetele basmalei, cele două brațe, șorțul (în față și colțul din spate), cârpa din inel, uneltele, sforile, capătul curelei, cele două picioare și trunchiul.
+  - **Uneltele din buzunar** (ciocanul și cleștele) stau pe osul șorțului, deci merg cu el și nu se mișcă în buzunar.
+  - **Vârful bocancului are osul lui**, ca la Roderick: se îndoaie 50° când împinge.
+  - **Ce e ascuns:** șorțul de sub cârpă și unelte e refăcut din petice de piele (`bram_mers_fara_carpa.png`, cu `umple_textura.py` și `bram_mers_umplere.json`); coapsele, colțul șorțului și cămașa de sub brațul apropiat sunt pictate în `bram_mers_ascuns_*.png`, cu `ascunse.py`.
+- `bram_odihna.rig.json`: 17 oase, 7 bucăți; șorțul e una singură, cu tot ce e pe el. Cămașa de sub brațul apropiat: `bram_odihna_ascuns.png`.
+
+**Animațiile** (alese de Claude):
+- `bram_mers_walk.txt`: merge scund, lat și apăsat, cu pas mai scurt (440 px, 1,71 unități; Finn 1,90) și mai des (1,3 pași pe secundă; bucla, 1,51 s). Trunchiul se leagănă o dată la doi pași, capul rămâne drept, iar șorțul merge cu coapsele (până la 7°). Corpul urcă și coboară 16 px, genunchiul stă îndoit 27–34° cât ține corpul, iar talpa de pe pământ se abate cel mult 1,3 px de la locul ei.
+- `bram_odihna_idle.txt`: statul pe loc (3 s), cu respirație rară. Corpul coboară 1,2 px (genunchii, ~4°, ca la Finn), brațele și șorțul abia se clatină.
+- `bram_drum_stari.txt`: Animator-ul de drum, cu Odihna și Mers, ca la Finn. Și în luptă, pe drum, stă în Odihna.
+
+**Mărimea:** PPU 258 la amândouă: fața iese cât a celorlalți, iar Bram are 6,15 unități, adică 0,95 din Roderick, ca în luptă (6,7 față de 7,1).
+
+**Ce iese în Unity:** `Assets/Art/Personaje/Bram/`: `Bram_Mers.psb`, `Bram_Odihna.psb`, clipurile lor și `Bram_Drum.prefab`, cu `Bram_Drum.controller`. `Bram.prefab` din luptă rămâne neatins.
+
+**Refacerea** (Git Bash, din rădăcina proiectului), apoi pașii 1 și 2 din `UNITY.md`:
+
+```bash
+M=Surse/Revizie25dec/mers
+python $M/curata_desene.py                      # doar dacă se schimbă desenele; le face și pe ale lui Roderick
+python Tools/img/umple_textura.py Surse/Bram/bram_mers.rig.json carpa,unelte Surse/Bram/bram_mers_fara_carpa.png --regions Surse/Bram/bram_mers_umplere.json --near 0.004 --light 30 --search 220,260 --patch 13
+for n in mers odihna; do
+  python $M/ascunse.py bram_$n
+  python Tools/rig/rig_cut.py Surse/Bram/bram_$n.rig.json $M/unity/bucati/bram_$n
+  python Tools/rig/rig_mesh.py $M/unity/bucati/bram_$n $M/unity/bram_$n.rig.txt
+done
+python Tools/rig/rig_psb.py $M/unity/bucati/bram_mers $M/unity/Bram_Mers.psb
+python Tools/rig/rig_psb.py $M/unity/bucati/bram_odihna $M/unity/Bram_Odihna.psb
+python $M/planse.py bram grup                   # planșele și GIF-urile, fără Unity
+```
+
+Contururile se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Bram/bram_<mers|odihna>.rig.json _teste/bram_<mers|odihna>/editor_contururi.html`.
+
 ## În luptă
 
 - Fișa și cele 4 abilități (Lovitura de topor, Despicătura, Zidul, Mâna de fierar, alese de autor): `Surse/luptatori.txt`. Mâna de fierar ajunge la orice aliat, oriunde ar sta (cerut de autor, 14 decembrie 2026). Cifrele sunt **de hotărât** (propuse de Claude): Lovitura de topor, daune 1,25; Despicătura, 1,3 la amândoi inamicii din față; Zidul, două runde, 4 armură în plus; Mâna de fierar, 3–5 armură refăcută, până la cea întreagă.

@@ -168,11 +168,22 @@ namespace FangsHonor.Interfata
             return false;
         }
 
+        // what the small icons under a face say, in words
+        static string Stari(Grupul.Membru mb)
+        {
+            var s = new List<string>();
+            if (mb.noptiFlamand > 0) s.Add(mb.noptiFlamand == 1 ? "Flămând: s-a culcat nemâncat" : $"Flămând de {mb.noptiFlamand} nopți");
+            if (mb.noptiSangerare > 0) s.Add("Sângerează");
+            if (mb.noptiOtrava > 0) s.Add("Otrăvit");
+            if (mb.obosit) s.Add("Obosit: țintește mai prost");
+            return s.Count == 0 ? "" : $"\n<color=#{ColorUtility.ToHtmlStringRGB(Rosu)}>{string.Join("\n", s)}</color>";
+        }
+
         void Arata(Grupul.Membru mb)
         {
             if (mb == null || mb.fisa == null) return;
             string text = $"Viață {mb.viata}/{mb.ViataMax}" + (mb.ArmuraMax > 0 ? $" · Armură {mb.armura}/{mb.ArmuraMax}" : "") +
-                          "\n<i>Un clic: în carte.</i>";
+                          Stari(mb) + "\n<i>Un clic: în carte.</i>";
             m_Fisa?.Invoke(mb.fisa.nume, text);
         }
 

@@ -450,7 +450,7 @@ namespace FangsHonor.Sat
                 p.ore.Add(p.ore[i - 1] + Vector2.Distance(p.puncte[i - 1], p.puncte[i]) * r);
             }
             p.oreMers = p.ore[p.ore.Count - 1];
-            float t = Momentul != null ? Momentul.OraTotala : 9f;
+            float t = Momentul != null ? Momentul.OraTotalaTinta : 9f;   // (hours still passing, a sleep: from their end)
             p.acum = t;
             // at night they set out at dawn
             float ora = Mathf.Repeat(t, 24f);
@@ -523,7 +523,16 @@ namespace FangsHonor.Sat
             return h == 0 ? Cate(zile, "zi", "zile") : $"{Cate(zile, "zi", "zile")} și {Cate(h, "oră", "ore")}";
         }
 
-        static string Ora(float t)
+        /// <summary>A short way in words, to five minutes: "40 de minute", "o oră", "o oră și 20 de minute".</summary>
+        public static string DurataScurta(float ore)
+        {
+            int min = Mathf.Max(5, Mathf.RoundToInt(ore * 60f / 5f) * 5), h = min / 60;
+            min %= 60;
+            string o = h == 1 ? "o oră" : Cate(h, "oră", "ore");
+            return h == 0 ? Cate(min, "minut", "minute") : min == 0 ? o : $"{o} și {Cate(min, "minut", "minute")}";
+        }
+
+        public static string Ora(float t)
         {
             float o = Mathf.Repeat(t, 24f);
             int m = Mathf.RoundToInt(o * 60f / 15f) * 15;
@@ -1307,8 +1316,51 @@ namespace FangsHonor.Sat
             if (Merge || l == null) return;
             var p = Planifica(l);   // anew: the hour may have moved since the card opened
             if (p == null) return;
+            var ui = SatNavigare.Instanta.interfata;
+            if (p.Ratii > Grupul.Ratii && ui != null)
+            {
+                // too few rations for the nights ahead: asked once, before the first step (the card stays under it)
+                int oameni = Grupul.Membri.Count, nopti = Grupul.Ratii / Mathf.Max(1, oameni);
+                string cat = Grupul.Ratii == 0 ? "N-avem nicio rație" : $"Avem {Cate(Grupul.Ratii, "rație", "rații")}";
+                string ajung = nopti > 0 ? $" Ale noastre ajung pentru {(nopti == 1 ? "o noapte" : Cate(nopti, "noapte", "nopți"))}." : "";
+                PanouMic.Arata(ui.Panza, m_Tema.font, "Rațiile nu ajung",
+                    $"{cat}, iar până la {l.nume} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {Cate(oameni, "om", "oameni")}.{ajung} Cine se culcă flămând pierde viață și nu se odihnește. Plecăm așa?",
+                    true, ("(Plecăm.)", () => PleacaDeLaCard(l)), ("(Mai strângem.)", null));
+                return;
+            }
+            PleacaDeLaCard(l);
+        }
+
+        void PleacaDeLaCard(Loc l)
+        {
+            var p = Merge || !isActiveAndEnabled ? null : Planifica(l);
+            if (p == null) return;
             m_Card.gameObject.SetActive(false);
             StartCoroutine(Pleaca(p));
+        }
+
+        /// <summary>
+        /// Dusk, with the end of the way near (at most TreburiTabara.MarsOre; decided by the author, 23 December 2026: the
+        /// player chooses): the camp here, or the march after dark, each with its hour of arrival and its price. Chosen
+        /// the march, there is no camp any more on this way; otherwise the camp comes as always. With the end further
+        /// off, nothing is asked. The same on the map and on the road seen up close.
+        /// </summary>
+        public static IEnumerator SeLasaSeara(InterfataSat ui)
+        {
+            var mz = Momentul;
+            float acum = mz != null ? mz.OraTotalaTinta : 0f, rest = mz != null ? Calatoria.OrePanaLaTinta(acum) : 0f;
+            if (rest <= 0f || ui == null || ui.Panza == null) yield break;
+            string nume = Calatoria.Plan.spre.nume, durata = DurataScurta(rest);
+            int oameni = Grupul.Membri.Count, satui = TreburiTabara.Satui(oameni, Grupul.Ratii, false);
+            const string rosu = "#8E1B10";
+            string cina = satui == oameni ? $"cina: −{Cate(oameni, "rație", "rații")} (avem {Grupul.Ratii})"
+                : $"<color={rosu}>{(Grupul.Ratii == 0 ? "n-avem nicio rație" : $"avem {Grupul.Ratii} din {Cate(oameni, "rație", "rații")}")}</color>";
+            bool ales = false, mars = false;
+            PanouMic.DouaCai(ui.Panza, ui.tema.font, "Se lasă seara", $"E ora {Ora(acum)}. Până la {nume} mai avem {durata} de mers.",
+                ($"{cina}\nnoaptea în tabără\najungem mâine, pe la {Ora(Calatoria.Zori(acum) + rest)}{(satui < oameni ? $"\n<color={rosu}>{(oameni - satui == 1 ? "unul se culcă flămând" : satui == 0 ? "toți ne culcăm flămânzi" : $"{oameni - satui} se culcă flămânzi")}</color>" : "")}", "(Facem tabără aici.)", () => ales = true),
+                ($"mergem pe întuneric\najungem azi, pe la {Ora(acum + rest)}\n<color={rosu}>mâine suntem toți obosiți\n(−{TreburiTabara.ObositPrecizie} precizie)</color>", $"(Mergem până la {nume}.)", () => ales = mars = true));
+            while (!ales) yield return null;
+            if (mars) Calatoria.MergiNoaptea(acum);
         }
 
         /// <summary>Sets out towards a place at once (tests).</summary>
@@ -1327,6 +1379,7 @@ namespace FangsHonor.Sat
             ArataCalea(p, true);
             SatNavigare.Instanta.ambianta?.Pasi(false);
             var mz = Momentul;
+            while (mz != null && mz.OraSeMisca) yield return null;   // the hours of a sleep still passing
             // at night, they wait at the place for the dawn
             if (mz != null && p.pornire > mz.OraTotala + 0.01f)
             {
@@ -1357,6 +1410,13 @@ namespace FangsHonor.Sat
                 }
                 if (Calatoria.LaTabara)
                 {
+                    // little left to go: the camp, or on through the dark
+                    yield return SeLasaSeara(SatNavigare.Instanta.interfata);
+                    if (!Calatoria.LaTabara)
+                    {
+                        ArataCalea(p, true);
+                        continue;
+                    }
                     // dusk: the night's camp (the fire, the supper, the wounds, the stories), then the night passes
                     var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, 1);
                     while (!tab.Gata) yield return null;
@@ -1442,18 +1502,18 @@ namespace FangsHonor.Sat
             if (bar != null) yield return LaBariera(bar);
         }
 
-        const string k_Ocolis = "ocolis";
+        const string k_Ocolis = "ocolis", k_TabaraLaPod = "tabara";
 
-        /// <summary>At the garrison's bridge (decided by the author): attack, turn back for the detour, or wait. No toll
-        /// (chosen by the author, 23 December 2026). The panel stays until one of them is chosen; "(Mai așteptăm.)" closes
-        /// it, and a click on the bridge opens it again.</summary>
+        /// <summary>At the garrison's bridge (decided by the author): attack, turn back for the detour, or camp here for a
+        /// night (the wounds tended, then another try). No toll (chosen by the author, 23 December 2026). The panel stays
+        /// until one of them is chosen; a click on the bridge opens it again.</summary>
         IEnumerator LaBariera(Bariera b)
         {
             if (PanouEveniment.Deschis) yield break;
             var e = new Calatoria.Eveniment { id = "bariera_" + b.nod, titlu = b.titlu, text = b.text };
             e.optiuni.Add(new Calatoria.Optiune { text = "(Atacăm garnizoana.)", efecte = "lupta=" + b.lupta, urmare = "Scoatem armele. Orcii sar de lângă foc." });
             e.optiuni.Add(new Calatoria.Optiune { text = "(Plecăm pe ocoliș.)", efecte = k_Ocolis });
-            e.optiuni.Add(new Calatoria.Optiune { text = "(Mai așteptăm.)" });
+            e.optiuni.Add(new Calatoria.Optiune { text = "(Facem tabără aici.)", efecte = k_TabaraLaPod });
             var pan = PanouEveniment.Arata(m_Fise, m_Tema, e);
             while (!pan.Gata) yield return null;
             var ales = pan.Aleasa;
@@ -1474,6 +1534,11 @@ namespace FangsHonor.Sat
                     "Orcii ne-au respins de la pod. Ne-am trezit în zori, răniți, pe malul nostru.", "garnizoana de la pod");
                 yield break;
             }
+            if (ales != null && ales.efecte == k_TabaraLaPod)
+            {
+                yield return TabaraLaPod(b);
+                yield break;
+            }
             if (ales != null && ales.efecte == k_Ocolis)
             {
                 // the detour starts further back: the card of the way back there (Baum), else the place beyond with its ways
@@ -1482,6 +1547,28 @@ namespace FangsHonor.Sat
                 if (inapoi != null) ArataCardul(inapoi, tinta != null ? NotaIntoarcerii(tinta) : null);
                 else if (tinta != null) ArataCardul(tinta);
             }
+        }
+
+        // a night at the bridge, on the near bank: they wait for the evening, then the camp as on the way (the supper, the
+        // chores, perhaps the wolves), and at dawn the garrison is still there
+        IEnumerator TabaraLaPod(Bariera b)
+        {
+            var mz = Momentul;
+            if (mz == null) yield break;
+            Merge = true;   // the map takes no clicks
+            float ora = Mathf.Repeat(mz.OraTotala, 24f);
+            if (ora >= plecare && ora < popas)
+            {
+                mz.AvanseazaOra(popas - ora, 1.6f);
+                while (mz.OraSeMisca) yield return null;
+            }
+            var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, 1, b.teren);
+            while (!tab.Gata) yield return null;
+            mz.AvanseazaOra(Calatoria.ZoriDupa(mz.OraTotala) - mz.OraTotala, secundeNoapte);
+            while (mz.OraSeMisca) yield return null;
+            yield return tab.Iesi();
+            Merge = false;
+            SatNavigare.Instanta.interfata?.Mesaj(Gaseste(b.loc)?.nume ?? b.titlu, "Se luminează de ziuă. Un clic pe pod: garnizoana.");
         }
 
         /// <summary>A click on the marker while the group walks: the road seen up close (decided by the author).</summary>

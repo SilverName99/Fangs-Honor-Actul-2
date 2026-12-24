@@ -111,6 +111,45 @@ namespace FangsHonor.Interfata
             return p;
         }
 
+        /// <summary>Two ways to go on, face to face, with what each costs written over its button (dusk on the road: the
+        /// camp, or the march). It stays until one is chosen.</summary>
+        public static PanouMic DouaCai(RectTransform panza, TMP_FontAsset altfel, string titlu, string text,
+                                       (string pret, string buton, Action clic) unu, (string pret, string buton, Action clic) doi)
+        {
+            var p = Arata(panza, altfel, titlu, null, true);
+            var corp = (RectTransform)p.transform.Find("Tabla/Corp");
+            float latime = corp.sizeDelta.x, inaltime = corp.sizeDelta.y;
+            var tx = Ui.Text("Text", corp, text, 27f, FonturiActul1.Maro, TextAlignmentOptions.Top, FonturiActul1.Georgia(altfel));
+            float h = tx.GetPreferredValues(text, latime, 400f).y + 4f;
+            Ui.Pune(tx.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(latime, h), new Vector2(0f, -4f));
+            const float butonH = 120.4f, col = 314f;
+            float sus = h + 22f, mijloc = inaltime - sus - butonH - 10f;
+            // a thin line of ink between the two
+            var linie = Ui.Imagine("Linie", corp, null, new Color(FonturiActul1.Maro.r, FonturiActul1.Maro.g, FonturiActul1.Maro.b, 0.35f));
+            linie.raycastTarget = false;
+            Ui.Pune(linie.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(2f, mijloc - 8f), new Vector2(0f, -sus));
+            for (int i = 0; i < 2; i++)
+            {
+                var (pret, buton, clic) = i == 0 ? unu : doi;
+                float x = i == 0 ? -(col / 2f + 6f) : col / 2f + 6f;
+                var pr = Ui.Text("Pret", corp, pret, 21f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel));
+                pr.richText = true;
+                pr.lineSpacing = 8f;
+                pr.enableAutoSizing = true;
+                pr.fontSizeMin = 16f;
+                pr.fontSizeMax = 21f;
+                Ui.Pune(pr.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(col - 14f, mijloc - 8f), new Vector2(x, -sus));
+                var b = Buton(corp, buton, new Vector2(300f, butonH), 23f, altfel);
+                Ui.Pune(b, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(300f, butonH), new Vector2(x, 0f));
+                LaMouse.Pe(b.gameObject).clic += () =>
+                {
+                    p.Inchide();
+                    clic?.Invoke();
+                };
+            }
+            return p;
+        }
+
         Action m_LaTasta;   // a panel of news: what Enter and Space do (its one button)
         int m_Cadru;
         bool m_Fix, m_Inchide;

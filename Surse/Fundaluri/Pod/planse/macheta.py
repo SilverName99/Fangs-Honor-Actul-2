@@ -261,4 +261,4 @@ if __name__ == '__main__':
     scrie(foaie([[(t + ' · câmpia de acum', sus(compune(C, m, v, dep=D))), (t + ' · podul', sus(compune(A, m, v, dep=D)))] for t, m, v in (('Ziua', 'Amiaza', 'Senin'), ('Seara', 'Seara', 'Senin'), ('Noaptea', 'Noapte', 'Senin'), ('Ploaie ușoară', 'Amiaza', 'Ploaie usoara'))], W), '7_langa_campie.png')
     F = scena_pod(latime=2520)                                                                # pătratul fețelor trece puțin de marginea ecranului
     scrie(fete(F, [('Vale', True), ('Elian', True), ('Finn', True), ('Bram', True), ('Kaia', True), ('Orc', False), ('Zdrobitor', False)]), '8_in_spatele_fetelor.png')
-    scrie(foaie([[('Un orc pus la zid, la mărimea lui de acolo: zidul are peste un orc și jumătate, stâlpii porții aproape doi', orc_la_zid(A))]], 1600), '9_marimea_palisadei.png')
+    scrie(foaie([[('Un orc pus la zid, la mărimea lui de acolo: zidul are cam un orc și jumătate, stâlpii porții aproape doi', orc_la_zid(A))]], 1600), '9_marimea_palisadei.png')

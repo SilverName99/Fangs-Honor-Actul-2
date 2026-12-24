@@ -6,7 +6,7 @@ Aici se strânge tot ce se face pentru sătucul nou. **Nimic de aici nu e încă
 
 **Unde s-a ajuns (24 decembrie):** hanul cap-coadă și hangița (etapa 1); harta goală cu toate cele șase piese ale ei, ziua și noaptea (etapa 2). Urmează celelalte patru zone, sala hanului, oamenii și portretele („Ce urmează”, la sfârșit). De văzut întâi: `planse/harta_zi.png` și `planse/harta_noapte.png`, sătucul întreg deasupra Baumului.
 
-- `satuc_nou.txt` așezarea hărții: locurile, piesele, fumul, luminile de seară
+- `satuc_nou.txt` așezarea hărții: locurile, piesele, fumul, luminile de seară · `satuc_nou.aranjare.txt` drumurile oamenilor și găinile
 - `harta/` harta goală și piesele · `zone/` zonele · `oameni/` oamenii la treabă · `portrete/` portretele de dialog. **Aici stau doar imaginile finale**, cu numele din plan; lângă ele, rețetele lor (`.txt`)
 - `proba/` ce nu s-a ales: **nu se copiază în joc**
 - `generate/` imaginile cum au venit de la model, neatinse · `planse/` planșele de comparație cu Baumul
@@ -63,7 +63,7 @@ Fiecare imagine stă lângă perechea ei din Baum, cu cifrele dedesubt: verzi î
 | `09_portret_hangita.jpg`, `10_portret_in_dialog.jpg` | portretul: Agnes, hangița din sătuc, cel ales, cel respins; în dialog, ziua și seara |
 | `plan_proba0_*.jpg` | planșele simulării din plan (partea 3.1), copiate din folderul de lucru, care se șterge singur |
 
-Planșele etapei 2 (`13`–`21`, `harta_zi.png`, `harta_noapte.png`) sunt la partea ei, mai jos.
+Planșele etapei 2 (`13`–`22`, `harta_zi.png`, `harta_noapte.png`) sunt la partea ei, mai jos.
 
 ### Cifrele
 
@@ -281,3 +281,309 @@ Nopțile căii 2 din `proba/` sunt făcute cu prima formă a uneltei și au gre�
 - **Piesa pe hartă**: 0,32 din ecran (planul: 0,30–0,34).
 - **Nopțile și hanul deschis**: din unealtă, nu generate.
 - Haina boierului, înfățișarea arcașei, steagurile și semnul birului nu apar la han: rămân pentru etapele lor.
+
+## Etapa 2: harta și piesele (24 decembrie 2026)
+
+### Pe scurt
+
+- **Harta sătucului e gata, ziua și noaptea**: harta goală a câmpiei, cu șase piese puse peste ea, ca la Baum: hanul (din etapa 1), casa mesagerilor, grajdurile, țarcul zimbracilor, conacul și fântâna de la răscruce, cu jgheabul și stâlpul birului.
+- De văzut, în ordinea asta: `planse/harta_zi.png`, `planse/harta_noapte.png`, `planse/22_viata.jpg` (cu oameni pe drumuri), `planse/19_detalii.jpg` (tușa, lângă a Baumului).
+- Toate imaginile sunt în intervalele Baumului (mai jos, „Cifrele etapei 2”); hanul deschis, care n-are interval, e comparat cu taverna luminată. În plus, fiecare a fost privită la mărimea din joc și de cinci ori mărită, iar nopțile și luminate de două ori.
+- Drumurile și curțile sunt libere, iar sub butoanele și plăcuțele jocului nu e nicio clădire (`planse/20_asezarea.jpg`).
+- Ce a cerut judecata etapei 1 la noaptea hanului e îndreptat, fără credite.
+- Cheltuit: **10,25 credite din 20**. Tot restul e din unealtă.
+
+### Ce a cerut judecata etapei 1 și ce s-a făcut
+
+Măsurat pe noaptea zonei hanului, la 1920×1080 (lumina, din 255). Se vede în `planse/21_zona_han_noapte_reparata.jpg` și `planse/06_zona_han_noapte.jpg`.
+
+| Ce a cerut | Ce s-a făcut | Înainte | Acum | Taverna |
+|---|---|---|---|---|
+| iarba nopții era gri-albastră, „ca sub brumă” | adusă la verdele stins al ierbii de la tavernă (verde față de albastru, în prim-plan) | 0,88 | 1,11 | 1,16 |
+| la fel, tufa din dreapta jos | | 0,86 | 1,08 | 1,10 |
+| cât din imagine e verde sau brun | | 0% | 5,4% | 7,3% |
+| soare rămas pe balustradă | stins până la partea ei din umbră (16) | 42 | 18 | – |
+| soare rămas pe grinda de sub cerdac | stins | 24 | 18 | 18 |
+| soare rămas pe o scândură a șopronului | stins (zidul de lângă ea: 12) | 34 | 16 | – |
+| luciri prea slabe | muchiile de șindrilă și piatră, ridicate (cele mai luminoase 0,1% din toată imaginea) | 79 | 125 | 121 |
+| două margini tari ale luminii de sub cerdac | o singură pată de lumină, care se stinge treptat | – | – | – |
+
+Sfaturile ei pentru etapele următoare sunt ținute și aici: imaginea Actului 1 ca bază (Seedream 5.5), noaptea exact peste zi, privită lângă nopțile Actului 1. Cel despre prim-plan e scris la „Ce urmează”.
+
+### Imaginile finale ale etapei 2
+
+Toate sunt în `harta/`. Lângă fiecare stă rețeta ei (`.txt`), care spune, loc cu loc, ce s-a îndreptat.
+
+| Fișier | De unde | Ce s-a îndreptat din unealtă | De ce a rămas |
+|---|---|---|---|
+| `harta_goala.png` (1920×1080) | generarea H9 | scoase: arțarul, gardurile rupte și bolovanul luate de model din Marginea, un gard care tăia drumul dinspre miazănoapte, o piatră cu „gât” ca de os. Puse: tufe, pietre și smocuri din harta Baumului pe marginile curților; intrarea în curtea hanului; iarbă pe drumul dinspre apus. Culori: pământul cu un pas spre ocru, bălțile în tonul celor din Baum, așchiile verzui stinse | pământ plin, cu bulgări, smocuri și făgașe, ca al Baumului; toate cifrele în intervale |
+| `harta_goala_noapte.png` | din unealtă, în doi pași | cerul tras de mână, dealurile siluete închise, iarba verzuie, gardurile fără soare, bălțile, râul și pietrele deschise la culoare stinse | lumina și culorile nopții Baumului; exact peste zi |
+| `piesa_conac.png` (929×551) | H5 | un fir de fum și un horn mic, rămase din harta veche | tușa tavernei pe un conac sobru |
+| `piesa_posta.png` (647×475) | H3 | o fantă în pământ, un fir strâmb din curte | tușa casei lui Finn pe altă casă |
+| `piesa_grajduri.png` (1003×583) | H4 | un leaț căzut peste gard; trei capete de cal scoase din boxe (au rămas două) | tușa fierăriei; grajd aproape gol, cum cere povestea |
+| `piesa_fantana.png` (533×335) | H7 | doar contrastul și culoarea | tușa pieței; nimic din tarabele ei |
+| `piesa_tarc.png` (1336×540) | H6 | urechile din spate, ieșite ca niște vârfuri de corn; al cincilea zimbrac; trei umbre fără nimic deasupra; iarba, care era ca o peluză, cu tușa pajiștii fermei din Baum | zimbracii autorului, fără coarne; pășune pe jumătate goală |
+| `piesa_conac_noapte.png`, `piesa_posta_noapte.png`, `piesa_grajduri_noapte.png`, `piesa_fantana_noapte.png`, `piesa_tarc_noapte.png` | H10, o singură foaie pentru toate cinci | umbrele de zi de pe pământ, steagurile pierdute, o vacă bălțată pusă în locul unui zimbrac, piatra prea albastră; lumina și răceala, ale perechii din Baum; cei doi cai din curte, puși la loc din piesa de zi și stinși ca vacile Baumului | verdele, brunul și cremul se simt sub răceala nopții; exact peste zi; zimbracii dorm culcați, caii stau în picioare |
+
+Hanul (`piesa_han.png`) e cel din etapa 1. Noaptea lui și varianta luminată sunt noi: vezi tabelul etapei 1.
+
+### Cifrele etapei 2
+
+**Harta, ziua** (Baum: luminozitate 0,32–0,43 · culoare 40–56 · claritate la mijloc 220–358 · sus/mijloc cel mult 0,45 · jos/mijloc cel mult 0,15). Îngroșat = în afara intervalului.
+
+| | Luminozitate | Culoare | Claritate | Sus / mijloc | Jos / mijloc |
+|---|---|---|---|---|---|
+| Baum: harta goală | 0,38 | 46 | 295 | 0,20 | 0,02 |
+| Baum: Marginea | 0,37 | 52 | 307 | 0,41 | 0,03 |
+| Sătucul, harta de până acum | 0,34 | 44 | **364** | 0,18 | **0,30** |
+| **Harta goală nouă** | 0,39 | 41 | 246 | 0,03 | 0,12 |
+| Baum, cu piesele puse | 0,37 | 49 | 400 | 0,16 | 0,00 |
+| **Sătucul, cu piesele puse** | 0,38 | 41 | 328 | 0,02 | 0,00 |
+
+**Piesele, ziua** (Baum: luminozitate 0,33–0,50 · culoare 37–54 · foarte saturați 11–42% · claritate 306–967). Lângă fiecare, perechea ei din Baum, în aceeași ordine a cifrelor.
+
+| | Luminozitate | Culoare | Foarte saturați | Claritate | Perechea din Baum |
+|---|---|---|---|---|---|
+| Conacul (0,255 din ecran) | 0,40 | 46 | 18% | 431 | taverna: 0,36 · 46 · 23% · 466 |
+| Casa mesagerilor (0,22) | 0,42 | 51 | 28% | 430 | casa lui Finn: 0,45 · 53 · 42% · 650 |
+| Grajdurile (0,27) | 0,39 | 46 | 17% | 431 | fierăria: 0,33 · 37 · 11% · 475 |
+| Fântâna (0,155) | 0,45 | 46 | 16% | 421 | piața: 0,46 · 51 · 34% · 638 |
+| Țarcul (0,25) | 0,42 | 38 | 32% | 331 | ferma: 0,41 · 45 · 57% · 331 |
+| Hanul (0,32) | 0,36 | 43 | 13% | 316 | taverna: 0,36 · 46 · 23% · 466 |
+
+**Nopțile** (harta: luminozitate 0,08–0,14 · roșu/albastru 0,45–0,68; piesele: 0,13–0,24 · 0,38–0,97; nicio lumină caldă)
+
+| | Luminozitate | Roșu / albastru | Verde sau brun | Perechea din Baum |
+|---|---|---|---|---|
+| Harta goală | 0,11 | 0,59 | 1,7% | harta Baumului: 0,11 · 0,56 · 0,6% |
+| Conacul | 0,15 | 0,71 | 5,7% | taverna: 0,15 · 0,71 · 2,7% |
+| Casa mesagerilor | 0,17 | 0,70 | 10,1% | casa lui Finn: 0,17 · 0,70 · 10,6% |
+| Grajdurile | 0,17 | 0,67 | 7,3% | fierăria: 0,20 · 0,58 · 5,7% |
+| Fântâna | 0,17 | 0,68 | 7,4% | piața: 0,17 · 0,69 · 8,7% |
+| Țarcul | 0,14 | 0,60 | 31,9% | ferma: 0,17 · 0,38 · 17,1% |
+| Hanul | 0,16 | 0,70 | 1,5% | taverna: 0,15 · 0,71 · 2,7% |
+| **Toată harta, cu piesele, noaptea** | 0,12 | 0,59 | | Baum: 0,13 · 0,58 |
+| **Toată harta, seara, cu hanul deschis** | 0,12 | 0,60 | | |
+
+- „Verde sau brun” e partea din imagine care noaptea păstrează verdele ierbii și brunul lemnului. Fără pasul al doilea ieșea aproape 0%: totul gri-albastru.
+- Hanul deschis de pe hartă are 1,2% pixeli luminați cald; taverna luminată a Baumului, 1,3%.
+
+### Cum s-a ajuns la harta goală
+
+| | Cum | Luminozitate | Culoare | Claritate | Jos / mijloc |
+|---|---|---|---|---|---|
+| A (H1) | harta Baumului ca bază, cu o schiță a așezării | **0,44** | **33** | **140** | 0,01 |
+| B (H2) | schița ca bază, hărțile Baumului ca model de tușă | **0,46** | **35** | **184** | 0,01 |
+| C (H8) | B, repictată după hărțile Baumului | 0,42 | 41 | 240 | **0,56** |
+| D (H9) | C, cu tușa Baumului cusută din unealtă, apoi terminată de model | 0,39 | 41 | 244 | 0,09 |
+| **Aleasă** | D, îndreptată din unealtă | 0,39 | 41 | 246 | 0,12 |
+
+- **A și B** au ținut bine așezarea din schiță, dar pământul era o peluză: neted, curat, ca o jucărie.
+- **C** e mai aspră, dar prim-planul de jos a ieșit clar, nu estompat.
+- Peste C, `Tools/img/tusa_din_baum.py` a cusut pământul hărților Baumului (smocuri, bulgări, pietricele). A ieșit `generate/harta_goala_D_intrare.png`. E făcută cu prima formă a uneltei, deci se păstrează ca imagine, nu ca rețetă.
+- **D** a primit de la model ienuperi, bolovani, copaci rupți și prim-planul estompat. E prima cu toate cifrele în intervale.
+- Harta și-a folosit încercarea și amândouă refacerile. **De acum se îndreaptă doar din unealtă.**
+- Planul propunea GPT Image 2.6 pentru hartă. S-a lucrat cu Seedream 5.5 și Nano Banana 3, după sfatul judecății: GPT Image iese mai luminos și mai „desenat”.
+
+### Așezarea
+
+E în `satuc_nou.txt` (locuri, piese, linii de temelie, lumini, fum) și în `satuc_nou.aranjare.txt` (drumurile oamenilor, găinile). Unealta jocului, `sat_imagini.py`, le citește fără nicio eroare.
+
+- **Unde stau**: țarcul în stânga sus, conacul sus la mijloc, grajdurile la mijloc, hanul jos în dreapta, cam ca pe harta de până acum. Casa mesagerilor a trecut în dreapta, la drumul mare, în locul celor două case care nu se puteau apăsa. Fântâna e la răscruce, în mijloc, unde se vede stâlpul birului.
+- **Drumul mare** trece dintr-o margine în alta. Spre apus are iarbă pe mijloc: pe acolo nu mai vine nimeni. Capătul lui e un loc de apăsat, fără piesă („Drumul mare, spre apus”).
+- **Fiecare curte se leagă de un drum**; hanul are intrarea din drumul de miazăzi.
+- **Cine trece prin față, cine prin spate**: liniile `temelie=` urmează gardul, zidul sau pragul fiecărei piese.
+- **Seara**, între 17:30 și 23, se aprinde doar parterul hanului, ca la tavernă. Fumul iese din hornurile mari ale conacului, hanului și casei mesagerilor.
+- **Oamenii**: cinci deodată pe trei drumuri (în Baum, doisprezece), la mărimea ușilor de aici (33 px jos, 26,5 px sus). Jos, unde harta e estompată, jocul îi estompează singur și pe ei. Găinile, trei, la jgheab.
+
+### Planșele etapei 2
+
+| Planșa | Ce arată |
+|---|---|
+| `harta_zi.png`, `harta_noapte.png` | **harta întreagă, cu piesele ei, deasupra hărții Baumului**, la mărimea din joc |
+| `13_harta_goala_zi.jpg`, `14_harta_goala_noapte.jpg` | harta goală, lângă harta Baumului, Marginea și harta sătucului de până acum |
+| `15_piese_zi.jpg`, `16_piese_noapte.jpg` | cele cinci piese noi, fiecare lângă perechea ei din Baum |
+| `17_han_noapte_si_luminat.jpg` | piesa hanului, noaptea (înainte și acum) și deschis, lângă taverna |
+| `18_seara.jpg` | harta seara, cu hanul deschis; hanul de aproape |
+| `19_detalii.jpg` | bucăți mărite, ale noastre și ale Baumului, alăturate: aceeași tușă |
+| `20_asezarea.jpg` | unde ating piesele pământul, unde iese fumul, unde stau butoanele jocului |
+| `21_zona_han_noapte_reparata.jpg` | noaptea zonei hanului: la sfârșitul etapei 1, acum, taverna |
+| `22_viata.jpg` | harta cu sătenii și găinile Baumului pe drumurile propuse |
+
+### Rețetele etapei 2
+
+Imaginile date modelului (pe lângă codurile de la etapa 1; `S/` = `Surse/`):
+- **hărțile Baumului**: R1 `S/Baum/harta/harta.png` · R2 `S/Baum/marginea/marginea_harta.png`
+- **piesele Baumului** (bazele de stil): `S/Baum/harta/piesa_taverna.png`, `piesa_fierar.png`, `piesa_ferma.png` (la 1800 px lățime), `piesa_biserica.png` (mărită de 2,2 ori), `piesa_piata.png` și `S/Baum/marginea/piesa_casa_finn.png` (de 2,4 ori), ca modelul să le vadă tușa
+- **proiectele** (cum arată clădirea, nu cum e pictată): `proba/piesa_posta_c0.png`, `piesa_grajduri_c0.png`, `piesa_conac_c0.png`, tăiate din harta de acum (`S/Satuc/harta/harta.png`) cu `taie_piesa.py`; `generate/piesa_tarc_proiect.png` (țarcul de acum, fără animale, cu șopronul de șei); `generate/piesa_fantana_proiect.png` (fântâna conacului și jgheabul de acum)
+- **zimbracul**, desenele autorului, pe gri: `VN/Actul 2/Personaje/Zimbrac/Majestic Reddish-Brown Ox Beast.png` și `Rust-Red Lion Beast with Saddle Gear.png`
+- **schița așezării**: `generate/harta_goala_schita.png`
+
+**Generarea H1: harta goală, varianta A (neluată).** Seedream 5.5, 2K, 16:9 (2720×1536). Imagini: R1, schița, R2. 1,5 credite. `generate/harta_goala_A_seedream55_gen1.png`. Așezarea e bună; pământul, prea neted.
+
+```
+Edit image 1, the empty ground map of a medieval village for a 2D game, seen from a high oblique camera. Keep exactly the look of image 1: the same camera height and angle, the same warm low late-afternoon sunlight from the left with long soft shadows, the same 3D-rendered miniature style (like a photographed diorama), the same muted earthy colours (brown-ochre dirt, olive-brown autumn grass, dark green bushes, a few yellow-orange trees), the same fine detail (tufts of dry grass, small stones, fallen leaves, wheel ruts), the same depth of field: sharp in the middle, soft and hazy towards the top, strongly blurred along the bottom edge. Change the land itself into a different place: the open, flat plain around a royal horse station. Follow the layout of image 2 (image 2 is only a rough coloured plan: use it for where things lie, never for its drawing style): a very wide, beaten highway with deep wheel ruts and long puddles crosses the whole picture from the left edge to the right edge, as in the plan; five empty oval yards of bare packed dirt, exactly where the plan shows them, with only a few small stones at their rims, nothing stands on them; at the left a large open meadow of short grass, empty; narrow cart tracks join the yards to the highway, and one winds away between the fields towards the horizon; long fences of wooden posts and two crooked rails (like the fences of image 3) divide the pastures and run off into the distance; a few straw haystacks, a few single yellow-orange autumn trees, low bushes and stones where the plan shows them; at the top, far away and in haze: flat farmland with pale golden stubble fields, a slow shining river, a thin low strip of autumn woodland, low hills on the horizon and a narrow strip of pale sky. Nothing of the old land of image 1 may be recognised: no wall of dark fir trees, no cliff, no rings of rocks, no wooded valley. No buildings, no huts, no stone walls, no wells, no bridges, no carts, no people, no animals, no smoke, no text.
+```
+
+**Generarea H2: harta goală, varianta B (baza lui C).** Seedream 5.5, 2K, 16:9 (2720×1536). Imagini: schița, R1, R2. 1,5 credite. `generate/harta_goala_B_seedream55_gen1.png`. La fel: așezare bună, peluză în loc de pământ.
+
+```
+Image 1 is a rough coloured plan of an empty ground map for a 2D game: the open, flat plain around a royal horse station, seen from a high oblique camera. Turn this plan into a finished picture, keeping its layout exactly (the same roads, yards, fences, trees, haystacks and fields in the same places and sizes), but rendered in exactly the look of images 2 and 3, two existing empty maps of the same game: the same 3D-rendered miniature style (like a photographed diorama), the same warm low late-afternoon sunlight from the left with long soft shadows, the same muted earthy colours (brown-ochre dirt, olive-brown autumn grass, dark green bushes, yellow-orange trees), the same wealth of fine detail everywhere on the ground (tufts of dry grass, small stones, fallen leaves, clods of earth, wheel ruts), the same depth of field: sharp in the middle, soft and hazy towards the top, strongly blurred along the bottom edge. What the plan shows: a very wide, beaten highway with deep wheel ruts and long puddles crossing the whole picture from the left edge to the right edge; five empty oval yards of bare packed dirt, like the dirt yards of images 2 and 3, with grass and a few small stones creeping in at their ragged rims, nothing standing on them; at the left a large open meadow of short grass; narrow cart tracks that join the yards to the highway, one of them winding away between the fields; long fences of wooden posts and two crooked rails, like those of image 3; straw haystacks; single yellow-orange autumn trees; low bushes and stones; at the top, far away and in haze, flat farmland with pale golden stubble fields, a slow shining river, a thin low strip of autumn woodland, low hills on the horizon and a narrow strip of pale sky; at the bottom edge dark bushes and dry grass, very close and out of focus. Take only the look from images 2 and 3, never their land: no wall of dark fir trees, no cliff, no palisade, no hill, no wooded valley. No buildings, no huts, no stone walls, no wells, no bridges, no carts, no people, no animals, no smoke, no text.
+```
+
+**Generarea H3: piesa casei mesagerilor.** Seedream 5.5, 1,5K, 4:3, fundal transparent (1760×1328). Imagini: casa lui Finn, `proba/piesa_posta_c0.png`. 1 credit. `generate/piesa_posta_seedream55_gen1.png`. **Aleasă.**
+
+```
+Edit image 1, a map piece for a 2D game: a small thatched cottage on its ragged patch of ground, on a transparent background, seen from a high three-quarter angle. Keep exactly the look of image 1: the 3D-rendered miniature style with chunky, toy-like forms, thick wooden beams, big rounded stones, thick shaggy straw thatch, no outlines; the same camera angle; the same warm late-afternoon sunlight; the same ragged-edged patch of packed dirt with a few stones and dry grass tufts under the building. Replace the cottage with a different building, the house of the king's messengers shown in image 2 (use image 2 only for the design of the house and of its yard, not for its drawing style): a long, low house with walls of big grey fieldstones (not whitewashed); a steep roof of thick golden-brown straw thatch with a row of crossed poles along the ridge; a massive square chimney of grey fieldstones built against the left gable wall, with an open stone hearth at its foot; on the front a plank door and one small dark window; on the wall beside the door a wooden notice board with rows of small wooden name tags; at the right end an open lean-to on thick posts with a plank roof, with barrels and hay under it; in front of the left gable two round straw archery targets on wooden stands, beside a low wall of grey fieldstones; by that wall a tall flagpole with a long blue pennant that bears one plain golden diamond (a rhombus) and nothing else; in front of the house a yard of packed dirt with a saddle on a wooden trestle and a hitching rail; a short fence of wooden posts and two crooked rails with a gate along the front edge of the yard. No chimney on the right, no torn awning, no firewood shelter on the left, no lit windows, no smoke, no people, no animals, no text. Transparent background; the whole piece inside the frame with some empty margin all around.
+```
+
+**Generarea H4: piesa grajdurilor.** Seedream 5.5, 1,5K, 3:2, fundal transparent (1872×1248). Imagini: fierăria, `proba/piesa_grajduri_c0.png`. 1 credit. `generate/piesa_grajduri_seedream55_gen1.png`. **Aleasă.**
+
+```
+Edit image 1, a map piece for a 2D game: a village smithy on its ragged patch of packed dirt, on a transparent background, seen from a high three-quarter angle. Keep exactly the look of image 1: the 3D-rendered miniature style with chunky, toy-like forms, thick wooden posts and beams, big rounded stones, large thick wooden shingles, no outlines; the same camera angle; the same warm late-afternoon sunlight; the same ragged-edged patch of packed dirt with a few stones and dry grass tufts. Replace the smithy with a different building, the king's horse stables shown in image 2 (use image 2 only for the design, not for its drawing style): one long, low stable building bent into an L, two wings of equal height that meet at a right angle at the back and embrace a courtyard open towards the viewer; lower walls of big grey fieldstones, upper walls and gables of thick dark planks; one continuous steep roof of large thick brown wooden shingles with a little moss, with a small hay-loft gable on the left wing; facing the yard, a row of wide stall openings with plank half-doors, most of the stalls dark and empty, a horse looking out over the half-door of two of them; at each outer end an open lean-to on thick posts with a plank roof, hay and a barrel under it; the courtyard is packed dirt strewn with straw, with a wooden feeding trough and two horses standing in it, one bay and one dapple grey; along the open front of the courtyard a fence of thick wooden posts and two crooked rails, with a gate; from the hay-loft gable hangs one long blue banner with a single plain golden diamond (a rhombus) and nothing else on it. No forge, no anvil, no chimney, no fire, no hanging iron sign, no lit lanterns, no smoke, no people, no text. Transparent background; the whole piece inside the frame with some empty margin all around.
+```
+
+**Generarea H5: piesa conacului.** Seedream 5.5, 1,5K, 3:2, fundal transparent (1872×1248). Imagini: taverna, `proba/piesa_conac_c0.png`, biserica (doar zidul și steagul). 1 credit. `generate/piesa_conac_seedream55_gen1.png`. **Aleasă.**
+
+```
+Edit image 1, a map piece for a 2D game: a medieval tavern on its ragged patch of packed dirt, on a transparent background, seen from a high three-quarter angle. Keep exactly the look of image 1: the 3D-rendered miniature style with chunky, toy-like forms, thick wooden beams, big rounded stones, large thick brown wooden shingles, stained plaster, no outlines; the same camera angle; the same warm late-afternoon sunlight; the same ragged-edged patch of ground. Replace the tavern with a different building, the manor of the lord who keeps the king's horse station, shown in image 2 (use image 2 only for the design, not for its drawing style): a tall two-storey manor, ground floor of big grey fieldstones, upper floor half-timbered with stained cream plaster and thick dark beams; one single long steep roof of large thick brown wooden shingles with two small dormers; a massive square chimney of grey stone climbing the whole left gable wall, and a second, smaller stone chimney at the right end of the ridge; against the left gable a lower side wing of grey stone with its own shingle roof and an arched door; in the middle of the front a small plain porch, a shingle roof on two posts over a plank door with three stone steps; small dark leaded windows, none of them lit. Around the manor a low, thick wall of big grey fieldstones (as solid as the stone terrace wall of image 3) that encloses an oval court of packed dirt and short grass; in the wall, front left, a stone gateway with its own small shingle roof and a plank gate standing open; beside the gateway hangs one blue banner with a single plain golden diamond (a rhombus), like the banner of image 3; in the court a round stone well with a small shingle roof and a stack of firewood; behind the wall on the right a row of four slim golden-yellow poplars. A sober, sturdy house: no carved wood, no flower pots, no flowers, no gallery, no outside staircase, no awnings, no hanging sign, no barrels, no tables, no lanterns, no lit windows, no gravestones, no bell tower. No smoke, no people, no animals, no text. Transparent background; the whole piece inside the frame with some empty margin all around.
+```
+
+**Generarea H6: piesa țarcului.** Seedream 5.5, 1,5K, 16:9, fundal transparent (2048×1152). Imagini: ferma, `generate/piesa_tarc_proiect.png`, cei doi zimbraci ai autorului (fără șa și cu șaua lungă). 1 credit. `generate/piesa_tarc_seedream55_gen1.png`. **Aleasă.**
+
+```
+Edit image 1, a map piece for a 2D game: a fenced cow pasture with a small shelter, on a transparent background, seen from a high three-quarter angle. Keep exactly the look of image 1: the 3D-rendered miniature style with chunky, toy-like forms, no outlines; the same camera angle; the same warm late-afternoon sunlight; the same short autumn grass with tufts, small stones and low bushes; the same fence of thick wooden posts and two crooked rails all around it; the same ragged edge of the ground. Change it into the pasture of the king's riding beasts, laid out as in image 2 (use image 2 only for the design, not for its drawing style): a rounder pasture, about twice as wide as it is deep in the picture, with a small dark pond with reeds near its middle and a plank gate in the front fence. In place of the thatched shelter, at the left end, stands an open saddle shed like the one in image 2: thick posts, a low plank roof sloping to one side, a plank back wall hung with bridles and ropes; inside it, on a wooden trestle, one very long leather saddle for two riders, like the saddle worn by the beast of image 4; a water trough in front of the shed. Replace the cows with four of the beasts of image 3, small in the wide pasture and far from one another, so that the pasture looks half empty: two of them grazing, one standing by the pond, one lying down. The beast, exactly as in image 3: a massive ox-like animal with a short reddish-brown coat, a thick cream-coloured mane like a lion's on its neck, hump and chest, a broad blunt pale muzzle, small ears, tufts of cream hair above the cloven hooves and a thin tail with a cream tuft. The beasts have NO HORNS at all; they are neither bison nor cows. They carry no saddle. No cows, no horns, no hens, no hay heap, no smoke, no people, no text. Transparent background; the whole piece inside the frame with some empty margin all around.
+```
+
+**Generarea H7: piesa fântânii.** Seedream 5.5, 1,5K, 4:3, fundal transparent (1760×1328). Imagini: piața, `generate/piesa_fantana_proiect.png`. 1 credit. `generate/piesa_fantana_seedream55_gen1.png`. **Aleasă.**
+
+```
+Edit image 1, a map piece for a 2D game: a small market square on its ragged patch of packed dirt, on a transparent background, seen from a high three-quarter angle. Keep exactly the look of image 1: the 3D-rendered miniature style with chunky, toy-like forms, big rounded stones, thick wood, no outlines; the same camera angle; the same warm late-afternoon sunlight; the same round, ragged-edged patch of packed dirt with pebbles. Take everything off the square: the market stalls with their cloth roofs, the goods, the people, the pillory and the stone basin. In their place put the watering place of a crossroads, three things set well apart (use image 2 only for the design of the well and of the trough, not for its drawing style): in the middle, a round well of big grey fieldstones with a small roof of thick wooden shingles on two posts, a winch and a wooden bucket; in front of it, one very long, low drinking trough for horses, built of thick planks, full of dark water, with wet earth and hoof prints around it; to the right, standing alone, one thick, weathered wooden post, as tall as the well, with a heavy iron ring, strips of faded dark red cloth tied round its upper part and a notched wooden tally stick hanging from a cord. A few tufts of dry grass and some stones at the rim of the patch; the rest of the square is bare trampled dirt. No stalls, no goods, no barrels, no pillory, no smoke, no people, no animals, no text. Transparent background; the whole piece inside the frame with some empty margin all around.
+```
+
+**Generarea H8: harta goală, varianta C (baza lui D).** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: harta B, R1, R2. 0,75 credite. `generate/harta_goala_C_nanobanana3_gen1.png`. Pământ mai aspru, dar jos prea clară.
+
+```
+Image 1 is the empty ground map of an open plain, for a 2D game. Its layout is right, but its ground is far too clean, smooth and toy-like. Images 2 and 3 are two existing maps of the same game, painted by the same artist. Repaint image 1 so that it looks as if that artist had painted it on the same day, with exactly the brushwork, the crowded detail, the contrast and the exposure of image 2, while keeping the layout and the camera of image 1 (the same roads, dirt yards, fences, trees, haystacks and fields in the same places and sizes).
+
+What must come from image 2:
+- rough, crowded ground, broken everywhere by clods, pebbles, pale stones that catch the light, fallen leaves, twigs, weeds, tall tufts of dry orange grass and dark, prickly little bushes; no smooth lawn anywhere;
+- roads of churned mud with many crossing wheel ruts and small irregular puddles;
+- yards of trodden dirt strewn with debris, with broken, irregular rims where grass, weeds and scattered grey stones creep in;
+- strong contrast between dark gaps and bright sunlit edges, a darker and moodier exposure, muted brown-ochre and olive colours;
+- trees with ragged, leafy, irregular crowns and dark twisted branches.
+
+Corrections to image 1: remove the ring of fence around the small yard in the middle, that yard is open; the large pale-green oval at the left becomes the same rough autumn grass as everywhere else, with no edge; the distant fields lose their straight, tile-like edges and become irregular strips of stubble between hedges and rows of small trees, seen through cool blue-grey haze, not golden light; the sky is a thin strip of cool grey-blue haze, no glow on the left.
+
+Do not bring in the land of images 2 and 3: no wall of fir trees, no cliff, no palisade, no hill. No buildings, no people, no animals, no text.
+```
+
+**Generarea H9: harta goală, varianta D (cea aleasă).** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: `generate/harta_goala_D_intrare.png` (harta C, cu tușa Baumului cusută din unealtă), R1, R2. 0,75 credite. `generate/harta_goala_D_nanobanana3_gen1.png`. **Aleasă**, apoi îndreptată cu `harta/harta_goala.txt`.
+
+```
+Image 1 is an unfinished ground map of a 2D game: an open plain with dirt roads and empty dirt yards. Finish it in exactly the painting style of images 2 and 3, two existing maps of the same game by the same artist.
+
+Keep the whole of image 1 as it is: the same camera, the same roads, the same five empty dirt yards, the same fences, haystacks, fields, river and sky in the same places, the same rough, crowded ground texture, the same dark, warm exposure and the same strong contrast. Do not smooth, clean or brighten the ground.
+
+Change only these things:
+1. Replace the few round, clipped bushes with dark, ragged, prickly juniper bushes like those of image 2, of different sizes, and add some more of them in twos and threes: at the rims of the yards, along the fences and beside the roads, never inside a yard and never on a road.
+2. Add groups of grey stones and small boulders half sunk in the grass, like those of image 2, scattered irregularly at the rims of the yards and beside the roads (loose groups with gaps, not closed rings).
+3. Give the orange trees broad, ragged, irregular crowns on dark twisted branches, like the trees of image 3; keep them where they are and as tall as they are.
+4. Add more tall tufts of dry orange grass in the meadows.
+5. Remove the low broken fence on the front rim of the yard at the right, and the bush that stands inside the upper middle yard.
+6. Along the bottom edge, paint the bushes very close to the camera and strongly out of focus, dark and blurred, like the bottom edge of image 2.
+
+No wall of fir trees, no cliff, no palisade, no buildings, no people, no animals, no text.
+```
+
+**Generarea H10: nopțile celor cinci piese, pe o singură foaie.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini, toate pe același fond întunecat: `generate/piese_noapte_intrare.png` (piesele noastre, ziua), `piese_noapte_baum_zi.png` și `piese_noapte_baum_noapte.png` (cinci piese ale Baumului, ziua și noaptea). 0,75 credite. `generate/piese_noapte_nanobanana3_gen1.png`. **Aleasă ca bază**: modelul a pus o vacă bălțată în locul unui zimbrac, a pierdut steagurile și a lăsat umbrele zilei; toate sunt reparate din unealtă.
+
+```
+Image 1 is a sheet with five map pieces of a 2D game by day, on a flat dark background. Images 2 and 3 show how the same artist turned five other pieces of the game from day (image 2) into night (image 3), in the same places. Turn image 1 into its night version in exactly the same way. Keep every piece of image 1 exactly where it is, with exactly the same outline, size, camera angle, shapes and details: every building, roof, wall, stone, post, rail, tree, bush, tuft and path stays in the same place; nothing is added. Only the light changes, as from image 2 to image 3: no sun, no warm light, no long cast shadows on the ground; a deep, cold, dark blue night with faint light from the sky on the top edges of stones, shingles, straw and rails, and almost black gaps between them; the natural colours stay faintly visible (brown wood, grey stone, dull green grass, pale cream plaster, dull brown-gold straw and leaves, dark blue flags with their golden diamond). All windows are dark and unlit; no lamp, no torch, no fire, no smoke, no moon, no stars, no fog. The flat background stays exactly as in image 1. Two changes of content, because the animals sleep: - top left, the pasture: all four beasts lie down asleep on the same spots where they are now, with their legs folded under them, like the cows of image 3. They keep their reddish-brown coat and their thick cream mane, dimmed by the night, and they have NO HORNS. The grass of the pasture is a dark, dull green, less blue than in image 3. - top right, the stables: the two horses standing in the yard are gone and the yard is empty except for its wooden trough and its straw; the two horse heads that look out of the stalls stay. No people, no text.
+```
+
+### Comenzile etapei 2
+
+Din rădăcina proiectului (`G`, `N` ca la etapa 1; `t.png`, `t2.png`, `textura.png` sunt fișiere de lucru). Rulate din nou la sfârșit, dau exact imaginile finale, pixel cu pixel.
+
+```
+# harta goală, ziua; apoi noaptea ei, în doi pași
+python Tools/img/curata_piesa.py G/harta_goala_D_nanobanana3_gen1.png N/harta/harta_goala.png --reteta N/harta/harta_goala.txt
+python Tools/img/noapte_ca_baum.py N/harta/harta_goala.png t.png --reteta N/harta/harta_goala_noapte.txt
+python Tools/img/noapte_culori.py N/harta/harta_goala.png t.png N/harta/harta_goala_noapte.png --reteta N/harta/harta_goala_noapte_culori.txt
+
+# piesele, ziua (x = conac, posta, grajduri, fantana)
+python Tools/img/margine_curata.py G/piesa_x_seedream55_gen1.png t.png --strange 2
+python Tools/img/curata_piesa.py t.png N/harta/piesa_x.png --reteta N/harta/piesa_x.txt
+# țarcul are un pas în plus: iarba din ferma Baumului
+python Tools/img/margine_curata.py G/piesa_tarc_seedream55_gen1.png t.png --strange 2
+python Tools/img/curata_piesa.py t.png t2.png --reteta N/harta/piesa_tarc.txt
+python Tools/img/tusa_din_baum.py t2.png N/harta/piesa_tarc.png --reteta N/harta/piesa_tarc_tusa.txt
+
+# nopțile celor cinci piese, din foaia de la H10 (x = conac, posta, grajduri, fantana, tarc)
+python Tools/img/noapte_din_model.py G/piese_noapte_nanobanana3_gen1.png N/harta/piesa_x_noapte.png --reteta N/harta/piesa_x_noapte.txt --forma N/harta/piesa_x.png
+
+# hanul pe hartă: noaptea, în doi pași, apoi deschis
+python Tools/img/noapte_ca_baum.py N/harta/piesa_han.png t.png --reteta N/harta/piesa_han_noapte.txt
+python Tools/img/noapte_culori.py N/harta/piesa_han.png t.png N/harta/piesa_han_noapte.png --reteta N/harta/piesa_han_noapte_culori.txt
+python Tools/img/piesa_luminata.py N/harta/piesa_han_noapte.png N/harta/piesa_han_noapte_luminata.png --zi N/harta/piesa_han.png --lumini N/harta/piesa_han_lumini.txt
+
+# zona hanului, noaptea și deschisă: comenzile de la etapa 1
+
+# proba: harta compusă, fără Unity; și citită de unealta jocului, într-un folder de lucru
+python Tools/img/sat_piese.py N/satuc_nou.txt --imagine t.png [--noapte]
+python Tools/img/sat_imagini.py N/satuc_nou.txt <folder de lucru>
+```
+
+Uneltele noi (`curata_piesa.py`, `tusa_din_baum.py`, `noapte_culori.py`, `noapte_din_model.py`, `piesa_luminata.py`) sunt descrise în `Tools/README.md`.
+
+### Ce trebuie știut mai departe
+
+- **O foaie cu mai multe piese, o singură editare.** Nopțile celor cinci piese au costat 0,75 credite împreună, iar modelul a ținut fiecare piesă la locul ei (sub o treime de pixel). Merge și pentru animalele care trebuie culcate, unde unealta nu ajunge. Cele care stau în picioare se iau din piesa de zi (`animal=` în rețetă), fără credite.
+- **Ce iese prost din noaptea modelului e mereu la fel**: umbrele de zi rămân pe pământ, steagurile dispar, animalele se schimbă în altele. `noapte_din_model.py` le repară după rețetă.
+- **Pământul prea curat** se repară cu `tusa_din_baum.py`: ia smocurile și bulgării din Baum, nu culorile.
+- **Capcana cifrelor, din nou**: o piatră cu „gât” ca de os, un gard peste drum și niște așchii verzi treceau de toate intervalele. S-au văzut abia la 5×.
+
+### Ce nu e perfect
+
+- **Harta goală e la capătul de jos** al intervalelor: claritate 246 (Baum 295), culoare 41 (Baum 46). Mai sus nu se poate din unealtă fără să se asprească.
+- **Zarea e foarte moale** (0,03 față de 0,20 la Baum): aici e câmpie care se pierde în ceață, acolo pădure aproape.
+- **Țarcul, noaptea**, e mai verde decât ferma Baumului, care bate în turcoaz.
+- **Doi zimbraci culcați au același desen**, unul întors în oglindă și mai mare.
+- **Talpa hanului** intră puțin în prima bandă de estompare de jos, ca moara în Baum, deci pragul lui e ceva mai moale.
+- **Fântâna nu răspunde la clic** până nu i se scrie o discuție (`integrare.md`, partea 5).
+- **Nimic nu e încercat în Unity**: nici drumurile oamenilor, nici curtea găinilor, nici luminile de seară. Sunt văzute doar pe imagini compuse.
+
+### Alegerile făcute în locul autorului (etapa 2)
+
+- **Steagurile**: albastre, cu un romb auriu simplu, la grajduri, la casa mesagerilor și la poarta conacului. Calul rămâne doar pe firma hanului.
+- **Conacul**: sobru, fără sculpturi și fără flori; poarta de piatră și steagul sunt singurul semn de avere.
+- **Semnul birului**: un stâlp gros, singur, cu belciug, fâșii de pânză roșu-închis și răbojul atârnat, la fântâna din răscruce.
+- **Noaptea, geamurile sunt stinse**; doar parterul hanului e aprins, între 17:30 și 23.
+- **Țarcul** e pe jumătate gol: patru zimbraci, fără coarne; șaua lungă, de doi, stă în șopron. Noaptea dorm culcați, ca vacile Baumului.
+- **Grajdurile** sunt aproape goale: două capete în boxe și doi cai în curte. Noaptea, cei doi stau tot în picioare: în joc, grăjdarul spune că nu se mai liniștesc deloc. (Editarea H10 ceruse curtea goală; i-am pus la loc din unealtă.)
+- **Tabla cu nume** a mesagerilor e din lemn, lângă ușa lor.
+- **Drumul mare** trece dintr-o margine în alta, cu iarbă spre apus; „Drumul mare, spre apus” e un loc fără clădire.
+- **Nicio casă care nu se poate apăsa**, niciun fum pictat (fumul îl face jocul).
+- **Hanul e cel mai mare**, jos în dreapta, cu intrarea din drumul de miazăzi.
+- **Harta goală**: Seedream 5.5 și Nano Banana 3, nu GPT Image; cu tufe, pietre și smocuri luate din harta Baumului.
+- **Nopțile celor cinci piese**: o singură editare, adusă din unealtă la nopțile Baumului. Noaptea hărții și hanul deschis: doar din unealtă.
+- **Drumurile oamenilor și găinile**: trase de mine. Puțini oameni, niciunul spre apus.
+
+## Ce urmează
+
+| Etapa | Ce | Credite, cam |
+|---|---|---|
+| celelalte patru zone (nopțile din unealtă; la țarc, o editare pentru animalele culcate) | câte 1; țarcul 0,75 în plus | 4,75 |
+| sala hanului | sala tavernei ca bază | 1 |
+| opt poze de oameni și murgul | câte 1 | 9 |
+| paisprezece portrete, omul nostru ca bază | câte 0,75 (Nano Banana 3); 1,25 (GPT Image 2.6), dacă fața nu iese | 10,5–17,5 |
+| | **în total, cam** | **25–32** |
+
+Până acum s-au dus **27,25 de credite din 75** (10 proba pe han, 7 hangița nouă, 10,25 etapa asta). Sătucul ar ajunge la 52–60, cu loc pentru refaceri.
+
+**Alt prim-plan la fiecare zonă** (cerut la judecată: gardul și bolovanii din imaginea de bază să nu se repete). De cerut în prompt, estompat, în colțurile de jos: la casa mesagerilor, o roată de car și iarbă înaltă; la grajduri, un balot de paie și colțul unui jgheab; la țarc, un stâlp cu funie înfășurată și ciulini; la conac, un zid scund de piatră și o tufă.
+
+**Zona grajdurilor, noaptea**: caii stau în picioare, strânși la gard, în partea stângă. Așa scrie discuția de la „Gardul cailor” (`Surse/Satuc/discutii.txt`), iar pe hartă sunt tot în picioare.
+
+**Pentru zone, clădirea se ia din piesele de aici** (`harta/piesa_posta.png`, `piesa_grajduri.png`, `piesa_tarc.png`, `piesa_conac.png`), ca harta și zona să arate aceeași casă.

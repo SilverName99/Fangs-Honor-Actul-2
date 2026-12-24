@@ -157,6 +157,8 @@ namespace FangsHonor.Interfata
         public Sprite stareIncurajat;
         [Tooltip("Prins în somn de lupi, fără strajă: primește daune în plus în primele runde.")]
         public Sprite starePrinsInSomn;
+        [Tooltip("Flămând: s-a culcat fără rație (pe fețele grupului, în afara luptei).")]
+        public Sprite stareFlamand;
         [Tooltip("Riposta lui Roderick: răspunde cu lovitura lui celui care îl lovește de aproape.")]
         public Sprite stareRiposta;
         [Tooltip("Atac în plus (Strigătul Străjii).")]

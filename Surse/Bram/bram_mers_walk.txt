@@ -22,14 +22,14 @@ back=-87
 ground=same
 ground_back=14
 # corpul e greu: urcă și coboară 16 px la fiecare pas, iar genunchii rămân puțin îndoiți (27–34° cât e talpa pe pământ);
-# talpa se ridică mai puțin decât la ceilalți
+# talpa se ridică puțin, cât să nu intre vârful bocancului în pământ
 path=hug
 bob=16
 step=smooth
 straight=0.985
 soft=16
 rise=43
-lift=36
+lift=46
 lift_peak=0.25
 lift_fall=2
 
@@ -56,12 +56,12 @@ wobble2=carpa_veche,4,-0.11
 wobble2=sfori_sort,4,0.0
 wobble2=basma_coada,4,0.05
 
-# vârful bocancului se îndoaie 45° când împinge și stă drept în rest (o constantă plus trei unde, ca la Roderick:
-# 0,176·A; 0,320·A; 0,277·A; 0,188·A). Bocancul din spate e desenat gata îndoit, deci la el se scad cele 45°
-tilt=degete_picior_fata,7.92
-wobble=degete_picior_fata,14.38,0.2756
-wobble2=degete_picior_fata,12.47,0.3993
-wobble3=degete_picior_fata,8.44,0.1243
+# vârful bocancului se îndoaie 50° când împinge și stă drept în rest (o constantă plus trei unde, ca la Roderick:
+# 0,176·A; 0,320·A; 0,277·A; 0,188·A). Bocancul din spate e desenat gata îndoit, cu 45°, deci la el se scad cele 45°
+tilt=degete_picior_fata,8.8
+wobble=degete_picior_fata,15.99,0.2756
+wobble2=degete_picior_fata,13.85,0.3993
+wobble3=degete_picior_fata,9.39,0.1243
 tilt=degete_picior_spate,-37.08
 wobble=degete_picior_spate,14.38,0.7756
 wobble2=degete_picior_spate,12.47,0.3993

@@ -50,6 +50,46 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Rod
 
 **Contururile și oasele** le-a trasat Claude, apoi autorul le-a mutat în editor (13 decembrie 2026). A pus din nou tot scheletul (trunchiul, șoldurile și genunchii mai sus, umerii, coatele, încheieturile) și a tras strâns capul, mâna cu sabia, sabia, brațele și picioarele. Editorul: `python Tools/rig/rig_editor.py Surse/Roderick/roderick_lupta.rig.json _teste/roderick/editor_contururi.html`; „Salvează” descarcă fișierul, care se pune în locul celui de aici.
 
+## Pe drum
+
+Cerut de autor (23 decembrie 2026): Roderick merge și el, pe drumul văzut de aproape, când e în grup. Făcut în tura de noapte (24 → 25 decembrie 2026), fără Unity; importul, codul și scenele: `Surse/Revizie25dec/mers/UNITY.md`. Cum arată: `Surse/Revizie25dec/mers/planse/` (`roderick_mers.gif`, `cinci_in_mers.jpg`, `grup_pe_drum.jpg`).
+
+**Desenele** (cum s-au generat: `Surse/Revizie25dec/mers/README.md`), curățate de `curata_desene.py`, de acolo, pe aceeași pânză:
+- `roderick_mers.png` (866×1600): mersul, în poza de contact, din lateral, spre dreapta. Fără marginea albăstruie, fără pata de pe limba curelei și fără dâra de sub călcâi.
+- `roderick_odihna.png` (588×1600): statul pe loc, din trei sferturi. În plus, fără a doua lamă, pe care generarea o desenase în stânga (sabia lui e una singură, la șold), și cu vârful lamei, rupt lângă degete, tras din nou (alese de Claude).
+
+**Specificațiile** (oasele și contururile, trasate de Claude):
+- `roderick_mers.rig.json`: 21 de oase, 9 bucăți: capul, cele două brațe, sabia, poala hainei (în față și în spate, fiecare pe osul ei), cele două picioare și trunchiul.
+  - **Vârful cizmei are osul lui** (`degete_picior_fata`, `degete_picior_spate`), spre deosebire de ceilalți trei: cizma se rulează pe pământ când împinge, în loc să se ridice toată pe vârf.
+  - **Ce e ascuns** e pictat în `roderick_mers_ascuns_*.png`, cu `ascunse.py`: coapsele continuă sub haină până la șold, cu pânza lor (cea din spate, copiată din cea din față, mai închisă), iar haina, sub brațul apropiat și sub poala din față.
+- `roderick_odihna.rig.json`: 17 oase, 8 bucăți: poala hainei e una singură, iar sabia stă pe șold. Haina de sub brațul apropiat: `roderick_odihna_ascuns.png`.
+
+**Animațiile** (alese de Claude):
+- `roderick_mers_walk.txt`: merge ca un soldat bătrân al Străjii, drept și măsurat, cu pas lung (500 px, 2,03 unități; Finn 1,90, Elian 2,27) și rar (1,1 pași pe secundă; bucla, 1,80 s). Capul stă, sabia abia se clatină (0,6°), poala din față merge cu coapsa de sub ea. Corpul urcă și coboară 14 px, genunchiul stă îndoit 17–28° cât ține corpul, iar talpa de pe pământ se abate cel mult 2,6 px de la locul ei (Finn: 3,5).
+- `roderick_odihna_idle.txt`: statul pe loc (2,8 s). Corpul coboară doar 0,7 px, ca genunchii să nu se îndoaie mai mult decât ai lui Finn (~4°); pieptul respiră, brațele și poala vin puțin după.
+- `roderick_drum_stari.txt`: Animator-ul de drum, cu Odihna și Mers, ca la Finn. Și în luptă, pe drum, stă în Odihna.
+
+**Mărimea:** PPU 246 la amândouă, ca la Finn: fața iese cât a lui, iar Roderick are 6,44 unități.
+
+**Ce iese în Unity:** `Assets/Art/Personaje/Roderick/`: `Roderick_Mers.psb`, `Roderick_Odihna.psb`, clipurile lor și `Roderick_Drum.prefab`, cu `Roderick_Drum.controller`. `Roderick.prefab` din luptă rămâne neatins.
+
+**Refacerea** (Git Bash, din rădăcina proiectului), apoi pașii 1 și 2 din `UNITY.md`:
+
+```bash
+M=Surse/Revizie25dec/mers
+python $M/curata_desene.py                      # doar dacă se schimbă desenele; le face și pe ale lui Bram
+for n in mers odihna; do
+  python $M/ascunse.py roderick_$n
+  python Tools/rig/rig_cut.py Surse/Roderick/roderick_$n.rig.json $M/unity/bucati/roderick_$n
+  python Tools/rig/rig_mesh.py $M/unity/bucati/roderick_$n $M/unity/roderick_$n.rig.txt
+done
+python Tools/rig/rig_psb.py $M/unity/bucati/roderick_mers $M/unity/Roderick_Mers.psb
+python Tools/rig/rig_psb.py $M/unity/bucati/roderick_odihna $M/unity/Roderick_Odihna.psb
+python $M/planse.py roderick grup               # planșele și GIF-urile, fără Unity
+```
+
+Contururile se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Roderick/roderick_<mers|odihna>.rig.json _teste/roderick_<mers|odihna>/editor_contururi.html`.
+
 ## În luptă
 
 - Fișa și cele 4 abilități (Lovitura, Străpungerea, Riposta, Strigătul Străjii, alese de autor): `Surse/luptatori.txt`. Cifrele sunt **de hotărât**.

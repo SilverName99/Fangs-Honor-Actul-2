@@ -6,9 +6,16 @@ The weather imitates what the game already shows (Surse/Fundaluri/Padure/padure_
 painted rain (Intoarcerea/drum_intoarcere_ploaie.png): thin, pale, slightly slanted streaks that show on the dark things and
 vanish on the bright sky. Everything is repeatable (fixed seeds). Positions are parts of the width and of the height.
 """
+import os
+import sys
+
 import cv2
 import numpy as np
 from PIL import Image
+
+AICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(AICI))
+from compune import compune  # noqa: E402
 
 LUM = np.array([0.299, 0.587, 0.114], np.float32)
 
@@ -320,7 +327,14 @@ def rupere_nori(im):
 
 
 def loc_stana(im):
-    """the light of the gate's own picture: a little lower and earthier"""
+    """the two dogs bark (loc_stana_2.png: the part round them, twice as large, edited once more; only the dogs are taken from
+    it); the light of the gate's own picture: a little lower and earthier"""
+    c = (170, 765, 1530, 1530)
+    k = im.width / 2720
+    c = tuple(int(round(v * k)) for v in c)
+    caini = Image.open(os.path.join(AICI, 'generate', 'loc_stana_2.png')).convert('RGB')
+    im = im.convert('RGB')
+    im.paste(compune(im.crop(c), caini, prag=16, creste=9, pana=3, minim=1500, doar=[tuple(int(v * k) for v in (330, 230, 990, 610))])[0], c[:2])
     return _im(ton(_f(im), 1.12, 1.0, 0.92, (1.0, 0.98, 0.94)))
 
 
@@ -424,7 +438,31 @@ def ceata_deasa(im):
 
 
 def intorsi(im):
-    return _im(ton(_f(im), 1.18, 1.0, 0.92, (1.0, 0.985, 0.955)))
+    """a little darker; the grass goes from green to late autumn; the hills behind stand in the same grey, soft mist as in the
+    first round's pictures (the two old people, the tree and the near bushes stay out of it)"""
+    a = _f(im)
+    h, w = a.shape[:2]
+    s = w / 1600
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    x, y = xx / s, yy / s
+    Z = lambda p, moale=1.6: forma(h, w, [(px / 1600, py / 900) for px, py in p], moale / 900)
+    ei = np.maximum.reduce([
+        Z([(500, 360), (516, 322), (529, 308), (530, 291), (546, 268), (570, 250), (598, 243), (625, 251), (638, 268), (646, 298), (644, 345), (650, 360)]),
+        Z([(690, 362), (702, 330), (726, 292), (718, 252), (712, 212), (722, 186), (750, 172), (784, 174), (808, 194), (822, 224), (840, 242), (882, 268), (908, 312), (918, 362)]),
+        Z([(-20, -20), (262, -20), (200, 42), (152, 110), (104, 180), (74, 240), (52, 300), (40, 362), (-20, 362)])])
+    oameni = Z([(350, 640), (400, 400), (500, 300), (560, 235), (640, 240), (690, 330), (706, 180), (760, 165), (830, 200), (920, 320), (970, 700), (930, 840), (560, 860), (480, 700)], 3)
+    frunza = np.clip((a[:, :, 0] - a[:, :, 2] - 70) / 40, 0, 1) * Z([(380, 60), (560, 60), (560, 134), (380, 140)], 3)
+    a = ton(a, 1.18, 1.0, 0.92, (1.0, 0.985, 0.955))
+    l = a @ LUM
+    verde = (np.clip((a[:, :, 1] - a[:, :, 0] + 14) / 28, 0, 1) * (1 - oameni) * 0.72)[:, :, None]
+    a = a * (1 - verde) + l[:, :, None] * np.array([1.12, 0.98, 0.70], np.float32) * verde
+    pomi = cv2.GaussianBlur(np.clip((118 - l) / 36, 0, 1) * np.clip((a[:, :, 0] - a[:, :, 2] - 34) / 26, 0, 1), (0, 0), 1.6 * s) * np.clip((y - 196) / 30, 0, 1)
+    v = np.interp(y, [88, 122, 185, 235, 285, 335], [0, 0.34, 0.44, 0.52, 0.30, 0]) * np.interp(x, [0, 260, 470, 570], [0.25, 0.34, 0.60, 1.0])
+    v = v * (0.5 + rasucit(nori(h, w, 41, 0.20, 6, 2.6), 43, 0.12)) * (1 - ei) * (1 - frunza) * (1 - 0.62 * pomi)
+    v = np.clip(v, 0, 0.78).astype(np.float32)[:, :, None]
+    a = a * (1 - v) + np.array([150, 141, 148], np.float32) * v
+    cer = (0.55 * np.clip((168 - y) / 50, 0, 1) * np.clip((l - 150) / 40, 0, 1) * (1 - ei))[:, :, None]
+    return _im(a * (1 - cer) + (a @ LUM)[:, :, None] * np.array([0.965, 0.93, 0.975], np.float32) * cer)
 
 
 def apus(im):

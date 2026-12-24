@@ -68,3 +68,15 @@ Niciun om, loc sau misiune nouă; doar ce se întâmplă după o luptă și cum 
 - **Cine cade în luptă scapă cu viață**: „Am căzut cu toții, dar am scăpat cu viață. Ne-am trezit în zori, la ultimul loc de tabără.” · pagina „Înfrângere” · `Assets/Scripts/Sat/Calatoria.cs` · jocul nu spune cum au ajuns înapoi la tabără.
 - **Lupii de noapte, la fugă**: „Am fugit prin întuneric și ne-am strâns abia în zori.” · `Assets/Scripts/Sat/Calatoria.cs`.
 - **Jurnalul evenimentelor**, unsprezece rânduri la trecut („Finn a momit departe o haită de lupi.”) · cartea, Jurnal · `Surse/Drum/evenimente.txt` · scrise de echipa de texte (`_teste/revizie/runda2/texte/drum.json`, la note); la căruță am adăugat și merindele, fiindcă Finn le găsește și pe ele.
+
+### Tabăra și drumul (pasul 06 al turei de noapte, 25 decembrie 2026)
+
+Niciun om, loc sau misiune nouă; doar rânduri noi povestite. Foamea pe trei nopți și alegerea de la apus sunt ale autorului, din 23 decembrie; cuvintele sunt propuse de Claude.
+
+- **Marșul de seară**: „Nu ne-am mai oprit la asfințit: am mers pe întuneric, spre Sătucul cu cai.” · cartea, Jurnal · `Assets/Scripts/Sat/Calatoria.cs` · altă variantă: rândul scos.
+- **Se lasă seara**: „E ora 19:00. Până la Sătucul cu cai mai avem o oră de mers.”, cu „(Facem tabără aici.)” și „(Mergem până la Sătucul cu cai.)” · panoul de la apus · `Assets/Scripts/Sat/HartaSectorului.cs`.
+- **Rațiile nu ajung**: „N-avem nicio rație, iar până la Podul de piatră ne trebuie 6... Plecăm așa?” · panoul de la „Pornește” · același fișier.
+- **Foamea**: „Vale, Elian și Finn se culcă flămânzi”, „sunt prea slăbiți de foame: oblojirea nu mai ajută” · rezumatul nopții, iar pe scurt în Jurnal · `Assets/Scripts/Sat/TreburiTabara.cs`.
+- **Tabăra la pod**: grupul poate dormi lângă garnizoană, pe malul dinspre Baum, iar orcii nu-l atacă („Am făcut tabăra lângă pod, la foc.”) · panoul garnizoanei și Jurnalul · `HartaSectorului.cs`, `TaberaNoptii.cs` · alte variante: tabăra mai departe, ferită de ochii orcilor, sau o noapte cu mai mulți lupi ori o patrulă.
+- **Într-un sat, grupul e hrănit** peste noapte: foamea trece după somnul până dimineața · nu scrie nicăieri · `Assets/Scripts/Lupta/Grupul.cs` · altă variantă: foamea trece doar cu rații.
+- **Fără drum înainte** (la pod), iscoada: „Finn a dat ocol locului și n-a văzut nimic nou.”, iar Kaia: „n-a găsit urme de fiare prin preajmă.” · rezumatul nopții · `TreburiTabara.cs`.

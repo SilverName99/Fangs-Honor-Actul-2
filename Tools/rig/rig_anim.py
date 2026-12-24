@@ -15,11 +15,16 @@ Usage: python rig_anim.py <command> ... (run it from the project's root, like th
   gif   <spec.txt> <pieces_dir> <out.gif> [--cadre 24] [--scara 0.3] [--fundal 808080] [--sol]
         the loop at its real speed; with --sol, marks on the ground going back at the walking speed (a planted foot
         must stay with its mark)
+  incheieturi <spec.txt> <pieces_dir> <out.png|jpg> [--os coapsa_fata,gamba_fata,...] [--raza 130] [--peste 3]
+        [--scara 1] [--pe-rand 8]
+        the joints enlarged at their extremes: for each bone that turns by more than --peste degrees over the loop, the
+        two poses where it is turned the most each way from the drawing, around the joint it turns in
   drum  <scene spec of FundalBuilder> <out.png|jpg|gif> --om <spec.txt>|<pieces_dir>|<rig.txt>|<x>|<y>[|<phase>][|<scale>]
-        [--om ...] [--cadre 1] [--fps 15] [--moment 1] [--timp 0] [--decupaj x0,y0,x1,y1] [--latime 1920]
+        [--om ...] [--cadre 1] [--fps 15] [--moment 1] [--timp 0] [--camera size,y] [--decupaj x0,y0,x1,y1] [--latime 1920]
         walkers on the road's picture as the game's camera sees it (1080 px high, before --latime): x, y = where each
-        stands, in units (y up the road); the further back (larger y), the more behind. Several frames: the ground and
-        the far layers go by at the walkers' speed. The day's light and the layers' colours are the moment's.
+        stands, in units from the middle of the screen (y up the road); the further back (larger y), the more behind.
+        Several frames: the ground and the far layers go by at the walkers' speed. The day's light and the layers'
+        colours are the moment's; no torchlight. --camera: another camera_size and camera_y (e.g. 7.2,4.6: closer).
 
 The spec's rig= line gives the .rig.txt (a standing loop has none: --rig). "+" angles turn a limb forward.
 """
@@ -703,6 +708,29 @@ def frames(args, count):
     return clip, out
 
 
+def joints(args):
+    """Each joint where its bone is turned the most each way from the drawing (against the bone it hangs from)."""
+    _, rig, clip = make(args.spec, args.rig)
+    dr = Drawing(rig, args.pieces, args.scara)
+    out, r, n = [], args.raza, 96
+    for name in args.os.split(",") if args.os else clip.rot:
+        turned = [delta(rig.rest[name][1], clip.pose(rig, clip.T * k / n).ang[name]) for k in range(n)]
+        lo, hi = int(np.argmin(turned)), int(np.argmax(turned))
+        if turned[hi] - turned[lo] < args.peste:
+            continue
+        for k in (lo, hi):
+            pose = clip.pose(rig, clip.T * k / n)
+            x, y = pose.position(name)
+            box = [int(round(v)) for v in (x - r, rig.H - y - r, x + r, rig.H - y + r)]
+            im = to_image(over_colour(dr.draw(pose, box), colour(args.fundal)))
+            d = ImageDraw.Draw(im)
+            d.text((6, 4), f"{name}  {turned[k]:+.0f}°  la {k / n:.2f}", fill=(255, 255, 255), font=font(15), stroke_width=2,
+                   stroke_fill=(40, 40, 40))
+            d.rectangle([0, 0, im.width - 1, im.height - 1], outline=(96, 96, 96))
+            out.append(im)
+    return clip, out
+
+
 # ---------------------------------------------------------------- the road's picture
 
 def lin(c):
@@ -718,7 +746,7 @@ def srgb(c):
 class Road:
     """A FundalBuilder scene as its camera sees it: 1080 px high, the layers coloured by a moment of the day."""
 
-    def __init__(self, path, moment=1):
+    def __init__(self, path, moment=1, camera=None):
         s = {}
         for raw in open(path, encoding="utf-8-sig"):
             line = raw.strip()
@@ -728,7 +756,7 @@ class Road:
             if "=" in line:
                 k, val = line.split("=", 1)
                 s.setdefault(k.strip(), []).append(val.strip())
-        self.size, self.cam_y = float(s["camera_size"][0]), float(s["camera_y"][0])
+        self.size, self.cam_y = camera or (float(s["camera_size"][0]), float(s["camera_y"][0]))
         self.k, self.W, self.H = 1080 / (2 * self.size), 1920, 1080
         m = [x.split("|") for x in read_moments(s["moments"][0])] if "moments" in s else None
         self.light = np.ones(3, np.float32)
@@ -769,7 +797,7 @@ def read_moments(path):
 
 
 def road_frames(args):
-    road = Road(args.scena, args.moment)
+    road = Road(args.scena, args.moment, [float(x) for x in args.camera.split(",")] if args.camera else None)
     men = []
     for o in args.om:
         f = [x.strip() for x in o.split("|")]
@@ -870,6 +898,17 @@ def main():
         p.add_argument("--oase", action="store_true")
         p.add_argument("--sol", action="store_true")
         p.add_argument("--etichete", action="store_true")
+    p = sub.add_parser("incheieturi")
+    p.add_argument("spec")
+    p.add_argument("pieces")
+    p.add_argument("out")
+    p.add_argument("--rig")
+    p.add_argument("--os")
+    p.add_argument("--raza", type=int, default=130)
+    p.add_argument("--peste", type=float, default=3)
+    p.add_argument("--scara", type=float, default=1)
+    p.add_argument("--pe-rand", type=int, default=8)
+    p.add_argument("--fundal", default="808080")
     p = sub.add_parser("drum")
     p.add_argument("scena")
     p.add_argument("out")
@@ -878,6 +917,7 @@ def main():
     p.add_argument("--fps", type=float, default=15)
     p.add_argument("--moment", type=int, default=1)
     p.add_argument("--timp", type=float, default=0)
+    p.add_argument("--camera")
     p.add_argument("--decupaj")
     p.add_argument("--latime", type=int, default=0)
     a = ap.parse_args()
@@ -894,6 +934,13 @@ def main():
         else:
             sheet(ims, 1, a.out)
         print("saved", a.out, len(ims), "frames", ims[0].size)
+        return
+    if a.cmd == "incheieturi":
+        clip, ims = joints(a)
+        if not ims:
+            sys.exit("no bone turns that much")
+        sheet(ims, a.pe_rand, a.out)
+        print("saved", a.out, len(ims), "poses", ims[0].size)
         return
     clip, ims = frames(a, a.cadre)
     if a.cmd == "gif":
@@ -925,7 +972,7 @@ def save_gif(ims, out, step):
     strip = Image.new("RGB", (ims[0].width * min(4, len(ims)), ims[0].height))
     for i in range(min(4, len(ims))):
         strip.paste(ims[i * len(ims) // min(4, len(ims))].convert("RGB"), (i * ims[0].width, 0))
-    pal = strip.quantize(256, method=Image.Quantize.MEDIANCUT)
+    pal = strip.quantize(256, method=Image.Quantize.MEDIANCUT, kmeans=4)
     q = [im.convert("RGB").quantize(palette=pal, dither=Image.Dither.FLOYDSTEINBERG) for im in ims]
     # a GIF counts in hundredths of a second: the rounding is spread, so the loop keeps its length
     ends = [round((i + 1) * step * 100) for i in range(len(ims))]

@@ -41,8 +41,8 @@ namespace FangsHonor.Sat
             s_Ziua.Remove(semn.Trim());
         }
 
-        /// <summary>The game's day now (1 = the first).</summary>
-        public static int Azi => TimpSat.Momentul != null ? TimpSat.Momentul.Ziua : 1;
+        /// <summary>The game's day now (1 = the first); while the hours of a sleep pass, the day they end on.</summary>
+        public static int Azi => TimpSat.Momentul != null ? TimpSat.Momentul.ZiuaTinta : 1;
 
         /// <summary>The sign was set today.</summary>
         public static bool AreAzi(string semn) => Are(semn) && s_Ziua.TryGetValue(semn.Trim(), out var z) && z == Azi;

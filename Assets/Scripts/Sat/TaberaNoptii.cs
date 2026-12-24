@@ -115,6 +115,9 @@ namespace FangsHonor.Sat
         readonly Dictionary<Grupul.Membru, Treaba> m_Treburi = new Dictionary<Grupul.Membru, Treaba>();
         string m_Teren;
         bool m_Dormit;
+        // after "Dormi" its button goes for a while, and comes back with what follows: the same spot used to take the
+        // second of two quick clicks, and the morning came before the night could be read (PROVISIONAL: seconds)
+        const float k_PauzaButon = 2.2f;
 
         /// <summary>The camp over <paramref name="panza"/>, under the rest of the interface (at <paramref name="loc"/> among its children).</summary>
         public static TaberaNoptii Arata(InterfataSat ui, int loc, string teren = null)
@@ -569,12 +572,12 @@ namespace FangsHonor.Sat
             if (elian != null)
             {
                 if (m_Membri.Any(m => m.viata < m.ViataMax * 3 / 4)) Pune(elian, Treaba.Oblojirea);
-                else if (m_Membri.Any(m => m.obosit || m.noptiSangerare > 0 || m.noptiOtrava > 0)) Pune(elian, Treaba.Musetel);
+                else if (m_Membri.Any(m => (m.obosit && m.noptiFlamand < TreburiTabara.FlamandObosit) || m.noptiSangerare > 0 || m.noptiOtrava > 0)) Pune(elian, Treaba.Musetel);
             }
             if (Grupul.Ratii < m_Membri.Count * 2)
             {
                 if (Cu("Kaia și Ember") != null) Pune(Cu("Kaia și Ember"), Treaba.Vanatoarea);
-                else if (Cu("Finn") != null) Pune(Cu("Finn"), Treaba.LaCeaun);
+                else if (Cu("Finn") != null && Grupul.Ratii > 0) Pune(Cu("Finn"), Treaba.LaCeaun);
             }
             if (Cu("Bram") != null && m_Membri.Any(m => m.armura < m.ArmuraMax)) Pune(Cu("Bram"), Treaba.Nicovala);
             if (Cu("Roderick") != null) Pune(Cu("Roderick"), Treaba.StrajaVeteranului);
@@ -623,9 +626,11 @@ namespace FangsHonor.Sat
                 : $"{R("Fără lemne, fără foc")} {S("(odihnă slabă, fiarele vin mai ușor)")}";
             bool ceaun = m_Treburi.ContainsValue(Treaba.LaCeaun);
             int trebuie = TreburiTabara.RatiiNecesare(m_Membri.Count, ceaun);
-            m_Cina.text = Grupul.Ratii >= trebuie
+            var flamanzi = TreburiTabara.Flamanzi(m_Membri, ceaun);
+            m_Cina.text = flamanzi.Count == 0
                 ? $"Cina: −{HartaSectorului.Cate(trebuie, "rație", "rații")} {S($"(după cină: {Grupul.Ratii - trebuie}{(ceaun ? "; Finn gătește la ceaun" : "")})")}"
-                : R($"Nu ajung rațiile: {(trebuie - Grupul.Ratii == 1 ? "unul se culcă flămând" : $"{trebuie - Grupul.Ratii} se culcă flămânzi")}");
+                : R(Grupul.Ratii <= 0 ? "N-ai nicio rație: toți se culcă flămânzi"
+                    : $"Rații: {Grupul.Ratii} din {trebuie}. {(flamanzi.Count == 1 ? "Se culcă flămând" : "Se culcă flămânzi")}: {TreburiTabara.Nume(flamanzi)}");
             var straja = m_Treburi.Where(kv => TreburiTabara.Toate[kv.Value].paza > 0).Select(kv => TreburiTabara.Scurt(kv.Key.fisa.nume)).ToList();
             float sansa = TreburiTabara.SansaAtac(m_Teren, foc, m_Ploua, TreburiTabara.Paza(m_Treburi.Values));
             string p = $"șansa unui atac: {Mathf.RoundToInt(sansa * 100f)}%";
@@ -635,6 +640,7 @@ namespace FangsHonor.Sat
             foreach (var m in m_Membri)
             {
                 var ce = new List<string>();
+                if (m.noptiFlamand > 0) ce.Add("foame");
                 if (m.obosit) ce.Add("oboseală");
                 if (m.noptiSangerare > 0) ce.Add("sângerare");
                 if (m.noptiOtrava > 0) ce.Add("otravă");
@@ -714,7 +720,7 @@ namespace FangsHonor.Sat
             m_Ui.Fisa(null, null);
             StartCoroutine(Adorm());
             var mz = TimpSat.Momentul;
-            var n = TreburiTabara.Treci(m_Treburi, m_Teren, m_Ploua, (mz != null ? mz.Ziua : 1) + 1);
+            var n = TreburiTabara.Treci(m_Treburi, m_Teren, m_Ploua, mz != null ? 1 + Mathf.FloorToInt(Calatoria.ZoriDupa(mz.OraTotala) / 24f) : 2);
             m_ArdeAzi = n.arde;
             foreach (var kv in m_Medalioane) kv.Value.ArataMembru(kv.Key);
 
@@ -732,7 +738,7 @@ namespace FangsHonor.Sat
             }
 
             // the journal: where they camped, the fire, what happened
-            string unde = m_Teren == "padure" ? "în pădure" : m_Teren == "podis" ? "pe podiș" : "în câmp";
+            string unde = !Calatoria.Activa ? "lângă pod" : m_Teren == "padure" ? "în pădure" : m_Teren == "podis" ? "pe podiș" : "în câmp";
             var jurnal = new List<string> { $"Am făcut tabăra {unde}" + (m_ArdeAzi ? ", la foc" : ", fără foc") };
             jurnal.AddRange(n.jurnal);
             JurnalulDrumului.Scrie(string.Join("; ", jurnal) + ".");
@@ -756,13 +762,22 @@ namespace FangsHonor.Sat
             float hm = m_Maine.GetPreferredValues(m_Maine.text, 460f, 2000f).y + 8f;
             Ui.Pune(m_Maine.rectTransform, Vector2.up, Vector2.up, new Vector2(460f, hm), new Vector2(960f, -62f));
             m_Panou.sizeDelta = new Vector2(m_Panou.sizeDelta.x, Mathf.Max(InaltimePanou, 62f + Mathf.Max(h, hm + 70f) + 40f));
-            m_DormitiText.text = "La drum, în zori";
+            m_DormitiText.text = Calatoria.Activa ? "La drum, în zori" : "Se face ziuă";   // (at the garrison's bridge: no road yet)
             if (n.atac)
             {
                 // the wolves: a fight, in the fight's scene of this land; back here at dawn
                 m_Lupi = n;
                 m_DormitiText.text = "La luptă";
             }
+            m_Dormiti.gameObject.SetActive(false);
+            StartCoroutine(ButonulInapoi());
+        }
+
+        IEnumerator ButonulInapoi()
+        {
+            yield return new WaitForSecondsRealtime(k_PauzaButon);
+            m_Dormiti.localScale = Vector3.one;
+            m_Dormiti.gameObject.SetActive(true);
         }
 
         TreburiTabara.Noapte m_Lupi;
@@ -772,7 +787,7 @@ namespace FangsHonor.Sat
             if (m_Lupi == null) return;
             var n = m_Lupi;
             m_Lupi = null;
-            if (Calatoria.LuptaDeNoapte(n.lupi, n.surprinsi, gameObject.scene.name)) return;
+            if (Calatoria.LuptaDeNoapte(n.lupi, n.surprinsi, gameObject.scene.name, m_Teren)) return;
             TreburiTabara.CeaiulDeDimineata();   // no fight scene: the night just passes
             Gata = true;
         }

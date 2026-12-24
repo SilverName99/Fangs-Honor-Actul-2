@@ -436,15 +436,11 @@ namespace FangsHonor.Sat
         {
             var mz = TimpSat.Momentul;
             if (mz == null) return;
-            float ora = Mathf.Repeat(mz.OraTotala, 24f);
+            float ora = Mathf.Repeat(mz.OraTotalaTinta, 24f);
+            int ziua = mz.ZiuaTinta + (ora < 7f ? 0 : 1);
             float pana = ora < 7f ? 7f - ora : 31f - ora;
             mz.AvanseazaOra(pana, 2.5f);
-            foreach (var m in Grupul.Membri)
-            {
-                m.viata = m.ViataMax;
-                m.obosit = false;
-            }
-            int ziua = mz.Ziua + (ora < 7f ? 0 : 1);
+            foreach (var m in Grupul.Membri) m.DormitInSat(ziua);
             m_Primite.Add(($"Convoiul orcilor mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")} până la Altaris", false));
         }
 

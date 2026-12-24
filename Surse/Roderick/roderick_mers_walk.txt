@@ -9,7 +9,7 @@ clip=Assets/Art/Personaje/Roderick/Roderick_Mers.anim
 ppu=246
 facing=right
 # pasul: din desen, cu talpa din spate desprinsă cu 30 px mai aproape de corp: 500 px (2,03 unități). Bucla e cât să
-# meargă cu grupul (2,254 unități/s) fără să-i alunece talpa: 1,1 pași pe secundă, cei mai rari din grup (Finn: 1,2)
+# meargă cu grupul (2,254 unități/s) fără să-i alunece talpa: 1,1 pași pe secundă (Elian 1, Finn și Vale 1,2)
 seconds=1.8034
 keys=48
 root=bazin

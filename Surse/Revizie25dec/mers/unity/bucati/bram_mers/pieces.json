@@ -216,8 +216,8 @@
   "degete_picior_fata": {
    "parent": "laba_fata",
    "head": [
-    862,
-    1482
+    864,
+    1500
    ],
    "tail": [
     954,
@@ -421,8 +421,8 @@
     null,
     {
      "at": [
-      862,
-      1484
+      864,
+      1502
      ],
      "axis": [
       0.94,
@@ -471,7 +471,7 @@
    "top": 697,
    "left": 392,
    "bottom": 1192,
-   "right": 786
+   "right": 776
   },
   {
    "name": "curea",

@@ -318,6 +318,10 @@ namespace FangsHonor.Lumina
         /// road, a night) are not cut short by leaving the scene while they pass.</summary>
         public float OraTotalaTinta => m_OraT < 1f ? m_OraSpre : m_Ora;
 
+        /// <summary>The day of <see cref="OraTotalaTinta"/>: what is written down or counted while the hours of a sleep
+        /// pass belongs to it, not to an hour on the way there.</summary>
+        public int ZiuaTinta => 1 + Mathf.FloorToInt(OraTotalaTinta / 24f);
+
         /// <summary>The day and the hour at once, as hours since the first day's midnight (a walk on the sector's map).</summary>
         public void PuneOraTotala(float ore)
         {

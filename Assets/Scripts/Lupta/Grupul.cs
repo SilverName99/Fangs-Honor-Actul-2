@@ -24,6 +24,29 @@ namespace FangsHonor.Lupta
             /// <summary>Tired (a night on watch): worse aim in the next day's fights, until he rests.</summary>
             public bool obosit;
 
+            /// <summary>The last day on which the tiredness stays whatever he does (a march after dark: the whole of the
+            /// next day; sleeping on arrival doesn't take it away). 0 = none.</summary>
+            public int obositPanaInZiua;
+
+            /// <summary>How many nights in a row he has gone to sleep hungry (0 = he has eaten). What each night costs:
+            /// Sat/TreburiTabara.</summary>
+            public int noptiFlamand;
+
+            /// <summary>He has rested and wakes on day <paramref name="ziua"/>: the tiredness goes, but for that of last
+            /// evening's march.</summary>
+            public void Odihnit(int ziua) => obosit = obositPanaInZiua >= ziua;
+
+            /// <summary>A whole night in a bed, in a village, waking on day <paramref name="ziua"/>: the health, the
+            /// armour and the wounds carried are as new (the author agreed, 23 December 2026), and he has eaten.</summary>
+            public void DormitInSat(int ziua)
+            {
+                viata = ViataMax;
+                armura = Mathf.Max(armura, ArmuraMax);
+                noptiSangerare = noptiOtrava = noptiFlamand = 0;
+                Odihnit(ziua);
+                ArataRanile();
+            }
+
             /// <summary>Bleeding or poison carried out of a fight: for how many more nights (0 = none). Each night it
             /// takes a little health, until it passes or Elian's chamomile tea takes it away.</summary>
             public int noptiSangerare, noptiOtrava;

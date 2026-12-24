@@ -591,6 +591,13 @@ Decis de autor:
   - **Butonul „Meniu” din joc** deschide tabla agățată a Actului 1: „Continuă”, „Opțiuni”, „Meniul principal”, „Ieșire”. Satul și drumul stau cât e deschisă. Ultimele două întreabă întâi: jocul nu se salvează, deci drumul de până atunci se pierde.
   - **Opțiunile**: sunetul, în 10 trepte, și ecranul complet, ținute minte între porniri.
   - **Rămân de făcut**: salvările (cu „Continuă” la pornire) și meniul în timpul luptei.
+- **Foamea, apusul și odihna** (făcut, 25 decembrie 2026, în tura de noapte; foamea pe trei nopți și alegerea de la apus sunt **decise de autor**, 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Tabara/README.md` și `Surse/Sector7/README.md`):
+  - fără rație: prima noapte −3 viață și nicio odihnă, a doua și oboseala, din a treia oblojirea nu mai ajută; cei flămânzi aseară mănâncă primii, iar starea se vede pe fețele de sus;
+  - la „Pornește” cu rații prea puține, jocul întreabă o dată;
+  - la apus, cu cel mult două ore până la țintă: tabără sau marș pe întuneric, cu ora sosirii; după marș, toți sunt obosiți a doua zi;
+  - călătorul și mistrețul tutorialului vin la prima ocazie și o singură dată;
+  - somnul până dimineața într-un sat reface și armura, și rănile purtate; odihna la foc dă înapoi 1 armură;
+  - la podul cu garnizoană se poate face tabără („(Facem tabără aici.)”, în locul așteptării).
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

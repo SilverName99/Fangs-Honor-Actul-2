@@ -236,9 +236,9 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
 
 - **Ce ține garnizoana**: bucata de drum de dincolo de pod, `pod_piatra`–`satuc_drum` (câmpul 6 din `sector_bariera=`). Pe ea nu trece nimeni, din nicio parte, până nu cade garnizoana. Înainte era închis doar nodul podului, iar de la pod se pleca drept la sătuc, fără luptă.
 - **De la pod** se pleacă doar înapoi. „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, cu rândul „Ocolișul spre Sătucul cu cai pornește de aici.”; ocolișul de la pod ar fi ținut 12 zile fără oprire.
-- **Panoul garnizoanei**: „(Atacăm garnizoana.)”, „(Plecăm pe ocoliș.)”, „(Mai așteptăm.)”. Fără taxă.
+- **Panoul garnizoanei**: „(Atacăm garnizoana.)”, „(Plecăm pe ocoliș.)”, „(Facem tabără aici.)” (până la pasul taberei, „(Mai așteptăm.)”). Fără taxă.
   - Cât e deschis, Esc, clicul dreapta și iconița hărții nu schimbă vederea.
-  - După „(Mai așteptăm.)”, un clic pe pod îl deschide din nou; sub mouse scrie „Ești aici. Un clic: garnizoana.”
+  - După noaptea de tabără (grupul așteaptă seara acolo), un clic pe pod îl deschide din nou; sub mouse scrie „Ești aici. Un clic: garnizoana.”
 - **Cardul podului**: butonul e „Mergi la pod”. Un rând spune ce mai rămâne după pod: „Apoi, până la Sătucul cu cai: încă o noapte în tabără, 3 rații. La pod alegi: lupți sau pleci pe ocoliș.”
 - **Foaia sătucului**, cât e podul închis: două rânduri cu aceleași coloane, „Prin pod” și „Pe ocoliș”. Fiecare are pe unde trece, durata, sosirea, zilele convoiului la sosire, nopțile, rațiile (cu „lipsesc N”) și butonul lui. Pe hartă se văd amândouă drumurile, iar cel de sub mouse e mai aprins. După ce podul e liber, sătucul are cardul obișnuit.
 - **După luptă** și la sosirea la sătuc cu oameni care pleacă: vestea vine pe panoul mic al Actului 1 (`PanouMic.Veste`, prin `InterfataSat.Veste`) și rămâne până la „Mai departe” (sau Enter, Spațiu).
@@ -305,3 +305,11 @@ Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, pro
 - `Calatoria` cere locurile de la `ReguliLupta.LocuriDupaAbilitati`: împărțirea cu cele mai multe abilități la îndemână. Ține până la ecranul de așezare. Luptele de probă din F2 păstrează ordinea aleasă acolo.
 - Cine e prins dormind de lupi are starea „Prins în somn” (`Efect.PrinsInSomn`), pusă în `TreburiTabara`.
 - **Cine cade**: înaintează doar cei din spatele lui, de pe linia lui (`LuptaPeRunde.InainteazaCeiDinSpate`). Loviturile inamicilor se numără de la primul rând ocupat (`ReguliLupta.PrimaColoana`).
+
+## Apusul, rațiile și evenimentele tutorialului (făcut, 25 decembrie 2026, în tura de noapte)
+
+Alegerea de la apus e decisă de autor (23 decembrie 2026); forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII.
+
+- **„Se lasă seara”** (`HartaSectorului.SeLasaSeara`, panoul `PanouMic.DouaCai`): la 19:00, cu cel mult 2 ore până la țintă (`TreburiTabara.MarsOre`), alegi tabăra sau marșul. Marșul (`Calatoria.MergiNoaptea`) n-are popas și nici evenimente, iar a doua zi toți sunt obosiți. Ora de pe buton e ora la care se ajunge. La fel pe drumul văzut de aproape.
+- **„Rațiile nu ajung”**: la „Pornește”, o întrebare, cu cardul rămas dedesubt.
+- **Evenimentele tutorialului** (`Calatoria.DinGhid`): fiecare la prima ocazie din ziua lui sau de după, după trei ore de mers în ziua aceea, înaintea oricărui alt eveniment. Cele întâlnite rămân ca semne, `eveniment:<id>`, și nu mai vin pe drumul care le învață, nici din întâmplare. Iscoada lui Finn le vede din ajun.

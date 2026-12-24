@@ -72,7 +72,7 @@ EVENIMENTE = {
     'caruta': ('caruta_1.png', 180),
     'bariera_pod_piatra': ('pod_garnizoana_1.png', 125),
     'pod_liber': ('../../locuri/generate/pod_liber_1.png', 125),
-    # the second round: the ten new events and the morning weather (Nano Banana 3 on Act 1's own pictures)
+    # the second round: the ten new events (Nano Banana 3 on Act 1's own pictures)
     'capcane': ('capcane_1.png', 240),
     'fag_cazut': ('fag_cazut_1.png', 170),
     'apa_rea': ('apa_rea_1.png', 230),

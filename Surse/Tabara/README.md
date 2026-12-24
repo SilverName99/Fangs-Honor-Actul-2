@@ -65,7 +65,7 @@ La apus, pe hartă sau pe drumul de aproape, peste ce se vedea, apare tabăra: i
   - odihna: 4 viață la foc, 1 fără;
   - cei care muncesc: 1 viață la foc;
   - oblojitul: 2 + 2 pe stea, plus 2 la foc;
-  - flămânzii pierd 3 viață;
+  - flămânzii pierd 3 viață (din 25 decembrie 2026, foamea crește pe trei nopți: vezi „Foamea și odihna”, la sfârșit);
   - vânatul reușit dă 1 + stelele în rații.
 - **Poveștile**: cinci schimburi scurte de vorbe.
 
@@ -178,3 +178,14 @@ Cele vechi sunt în `generate/Camp_cu_culcusuri.png` și `CampStinsa_cu_culcusur
 **Ce a rămas vechi**: pădurea și tabăra pe ploaie, care au încă culcușuri pictate.
 
 **Credite**: 2,25 (fundalul, Finn stând, Finn dormind).
+
+## Foamea și odihna (făcut, 25 decembrie 2026, în tura de noapte)
+
+Foamea pe trei nopți e aleasă de autor (23 decembrie 2026); restul e **propus de Claude**, cu cifre PROVIZORII, în `Assets/Scripts/Sat/TreburiTabara.cs`.
+
+- **Fără rație**: prima noapte −3 viață (nu coboară sub 1) și nicio odihnă; a doua și oboseala, pe care ceaiul nu o ia; din a treia, oblojirea nu-l mai ajută. Cine mănâncă o dată o ia de la capăt (`Grupul.Membru.noptiFlamand`).
+- **Cine mănâncă întâi**: cei flămânzi de aseară, apoi în ordinea grupului (`TreburiTabara.Flamanzi`). Ceaunul lui Finn lungește doar ce este: din nimic nu iese cină.
+- **Odihna la foc** dă înapoi și 1 armură. **Somnul până dimineața într-un sat** reface viața, armura, rănile purtate și foamea (`Membru.DormitInSat`).
+- **„Dormi”** dispare 2,2 secunde după apăsare, ca al doilea clic să nu pornească dimineața.
+- **Tabăra la podul cu garnizoană** merge fără drum început: aceeași cină, aceleași treburi, aceiași lupi.
+- **Iconița** „Flămând”: `Assets/Art/Interfata/Stari/Flamand.png`, din `Surse/Revizie25dec/iconite/Flamand_bronz.png`.

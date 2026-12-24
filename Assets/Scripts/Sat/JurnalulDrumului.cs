@@ -28,7 +28,7 @@ namespace FangsHonor.Sat
         public static void Scrie(string text)
         {
             var mz = TimpSat.Momentul;
-            s_Intrari.Add(new Intrare { ziua = mz != null ? mz.Ziua : 1, ora = mz != null ? mz.Ora : 12f, text = text });
+            s_Intrari.Add(new Intrare { ziua = mz != null ? mz.ZiuaTinta : 1, ora = mz != null ? Mathf.Repeat(mz.OraTotalaTinta, 24f) : 12f, text = text });
         }
     }
 }

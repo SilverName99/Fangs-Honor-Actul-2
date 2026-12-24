@@ -198,6 +198,22 @@ Rețeta stă lângă imagine (`Surse/Satuc/nou/zone/han_noapte.txt` e exemplul �
 
 `noapte_luminata.py noapte.png iesire.png --zi zi.png --textura <ziua fără soare> --lumini <lumini.txt>` aprinde un loc cât e deschis (hanul, 18–23), ca taverna luminată a Actului 1. În fișierul de lumini, câte un rând: `geam=` (un geam aprins), `cade=` (lumina care cade pe o masă, o treaptă, un stâlp), `fara=` (ce rămâne neluminat, în față), `din=` (lumina luată dintr-o altă imagine care stă exact peste cadru). Restul imaginii rămâne pixel cu pixel noaptea. Textura o scrie `noapte_ca_baum.py --textura`. Exemplu: `Surse/Satuc/nou/zone/han_lumini.txt`.
 
+`noapte_culori.py zi.png noapte.png iesire.png --reteta <rețeta.txt>` e pasul al doilea al nopții, după `noapte_ca_baum.py`. Fără el, totul iese gri-albastru, „ca sub brumă”. Citește dintr-o pereche zi–noapte a Baumului ce nuanță ia noaptea fiecare culoare de zi și o pune pixel cu pixel: iarba verzuie, lemnul și frunzele brune. Tot în rețetă se sting petele de soare rămase (`ridica=`, `potoleste=`), se face apa (`apa=`) și se ridică lucirile (`sclipiri=`). La sfârșit spune cât din imagine e verde sau brun, lângă aceeași cifră a perechii. Exemple: `Surse/Satuc/nou/zone/han_noapte_culori.txt` și `Surse/Satuc/nou/harta/harta_goala_noapte_culori.txt`.
+
+`noapte_din_model.py model.png noapte.png --reteta <rețeta.txt> --forma <ziua.png>` e cealaltă cale: noaptea vine de la un model, fiindcă sunt mai multe piese pe o singură foaie sau fiindcă animalele trebuie culcate. Taie piesa din foaie, o pune exact peste zi și îi dă lumina, contrastul și culorile perechii din Baum. În rețetă se șterg umbrele de zi (`neteda=`), se acoperă sau se mută ce a greșit modelul (`clona=`, `muta=`), se pun la loc steagurile pierdute (`din-zi=`) și animalele care stau în picioare și noaptea (`animal=`). Exemplu: `Surse/Satuc/nou/harta/piesa_grajduri_noapte.txt`.
+
+`piesa_luminata.py piesa_noapte.png iesire.png --zi piesa.png --lumini <lumini.txt>` e `noapte_luminata.py` pentru o piesă de pe hartă: aprinde geamurile și felinarele ei, iar în rest o lasă pixel cu pixel. Exemplu: `Surse/Satuc/nou/harta/piesa_han_lumini.txt`.
+
+`curata_piesa.py intrare.png iesire.png --reteta <rețeta.txt> [--verifica v.jpg]` îndreaptă o imagine de zi (o piesă sau o hartă goală), loc cu loc, în ordinea din rețetă:
+- acoperă ce a pictat modelul în plus cu ce e alături (`clona=`) sau îl șterge (`sterge=`);
+- aduce ceva dintr-o altă imagine: același loc dintr-o variantă a hărții (`petic=`) ori o tufă, un pietroi, un smoc (`planteaza=`);
+- schimbă culoarea unui loc (`nuanta=`, `roteste=`), stinge așchiile prea deschise sau verzui (`potoleste=`, `verzui=`) și trage luciul bălților spre al celor din Baum (`balta=`);
+- la sfârșit, ridică contrastul mărunt până la o claritate cerută (`claritate=`) și spune cifrele față de Baum.
+
+Exemple: `Surse/Satuc/nou/harta/harta_goala.txt` și `piesa_tarc.txt`, de lângă ea.
+
+`tusa_din_baum.py intrare.png iesire.png --reteta <rețeta.txt> [--verifica v.jpg]` e pentru pământul prea neted, care iese ca o peluză. Ia din hărțile Baumului doar detaliul mărunt (smocuri, bulgări, pietricele) și îl coase peste imaginea nouă, iarbă peste iarbă și pământ peste pământ. Culorile și lumina rămân ale imaginii, iar copacii, gardurile și animalele nu sunt atinse. Exemplu: `Surse/Satuc/nou/harta/piesa_tarc_tusa.txt`.
+
 `margine_curata.py intrare.png iesire.png [--strange 1]` scoate dunga albicioasă pe care modelul o lasă uneori pe conturul unei imagini cu fundal străveziu: doar pixelii de margine mai deschiși și mai spălăciți decât interiorul de lângă ei își iau culoarea de la el. Firele de păr rămân neatinse. După ea vine `curata_desen.py`.
 
 `sat_piese.py <harta.txt> --pagina <pagină.html>` face pagina în care piesele unei hărți se mută și se măresc peste harta goală (editorul satului le arată lipite în fundal); „Salvează” dă rândurile `piesa=`. Cu `--imagine <fișier>` (și `--noapte`) scrie harta compusă ca în joc, cu estomparea de jos: o probă, fără Unity.

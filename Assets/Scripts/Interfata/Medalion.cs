@@ -249,16 +249,20 @@ namespace FangsHonor.Interfata
             if (m_CuStari)
             {
                 int i = 0;
+                void Pune(Sprite sp)
+                {
+                    if (sp == null || i >= m_Stari.Length) return;
+                    m_Stari[i].sprite = sp;
+                    m_Stari[i].enabled = true;
+                    i++;
+                }
                 if (are && mb.Viu)
-                    foreach (var e in mb.stari)
-                    {
-                        if (i >= m_Stari.Length) break;
-                        var sp = Iconita(e);
-                        if (sp == null) continue;
-                        m_Stari[i].sprite = sp;
-                        m_Stari[i].enabled = true;
-                        i++;
-                    }
+                {
+                    // hungry first, then the wounds carried, then tired (the least, when there is no room)
+                    if (mb.noptiFlamand > 0) Pune(m_Tema.stareFlamand != null ? m_Tema.stareFlamand : m_Tema.iconRatii);
+                    foreach (var e in mb.stari) Pune(Iconita(e));
+                    if (mb.obosit) Pune(m_Tema.iconObosit);
+                }
                 for (; i < m_Stari.Length; i++) m_Stari[i].enabled = false;
             }
         }

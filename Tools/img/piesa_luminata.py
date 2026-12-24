@@ -1,4 +1,4 @@
-"""Aprinde geamurile și felinarele unei piese de hartă, noaptea: varianta „deschis” (hanul între 18 și 23), ca
+"""Aprinde geamurile și felinarele unei piese de hartă, noaptea: varianta „deschis” (hanul, 17:30–23), ca
 piesa_taverna_noapte_luminata.png a Actului 1. E noapte_luminata.py pentru piese cu fundal străveziu: în afara luminilor,
 imaginea rămâne pixel cu pixel noaptea piesei, deci cele două stau exact una peste alta.
 
