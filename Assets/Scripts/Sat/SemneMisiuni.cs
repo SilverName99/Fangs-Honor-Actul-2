@@ -75,7 +75,12 @@ namespace FangsHonor.Sat
             void Mai(Semn x) { if (x > s) s = x; }
 
             // the main mission's step of now: the same one the book and the pinned note show
-            if (CarteaJocului.PasulDeAcum().cine == cine) Mai(Semn.Nou);
+            if (Misiunile.Principala?.Acum?.cine == cine) Mai(Semn.Nou);
+
+            // a side mission's step of now, with him at this hour; or one he would begin (the talk that would open)
+            if (Misiunile.DuceLa(cine)) Mai(Semn.Merge);
+            var st = p.starturi.FirstOrDefault(x => x.cine == cine && Povestea.Indeplinite(x.cere));
+            if (st != null && st.ramuri.Any(r => IncepeMisiune(p.RamuraCu(r)))) Mai(Semn.Nou);
 
             // the choices of someone's menu that carry a sign of their own (Surse/Baum/dialoguri.txt)
             foreach (var m in p.meniuri)
@@ -94,7 +99,7 @@ namespace FangsHonor.Sat
 
             // whoever a mission in progress ends with waits for news
             if (s == Semn.Nimic)
-                foreach (var m in p.misiuni)
+                foreach (var m in Misiunile.Toate)
                 {
                     if (!Povestea.Are("misiune:" + m.id) || m.pasi.Count == 0) continue;
                     var ultimul = m.pasi[m.pasi.Count - 1];
@@ -103,6 +108,17 @@ namespace FangsHonor.Sat
                     if (p.discutii.Any(x => x.cine == cine && x.optiuni.Any(o => Efecte(o, "semn").Any(cer.Contains)))) Mai(Semn.Asteapta);
                 }
             return s;
+        }
+
+        // a branch with misiune= of one not begun yet, on a line or on a choice
+        static bool IncepeMisiune(PovesteaSat.Ramura r)
+        {
+            if (r == null) return false;
+            foreach (var ef in r.replici.Select(x => x.efecte).Concat(r.alegeri.Select(x => x.efecte)))
+                if (!string.IsNullOrEmpty(ef))
+                    foreach (var b in ef.Split(';'))
+                        if (b.Trim().StartsWith("misiune=") && !Povestea.Are("misiune:" + b.Trim().Substring(8).Trim())) return true;
+            return false;
         }
 
         static List<string> Lista(string s) =>
@@ -120,7 +136,7 @@ namespace FangsHonor.Sat
         }
 
         // a sign still missing from a step of a mission in progress
-        static bool PasNefacut(string semn) => !Povestea.Are(semn) && PovesteaSat.Instanta.misiuni.Any(m =>
+        static bool PasNefacut(string semn) => !Povestea.Are(semn) && Misiunile.Toate.Any(m =>
             Povestea.Are("misiune:" + m.id) && m.pasi.Any(p => Lista(p.semne).Contains(semn)));
 
         // ---------------------------------------------------------------- where it stands

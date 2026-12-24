@@ -47,6 +47,9 @@ namespace FangsHonor.Sat
         /// <summary>The sign was set today.</summary>
         public static bool AreAzi(string semn) => Are(semn) && s_Ziua.TryGetValue(semn.Trim(), out var z) && z == Azi;
 
+        /// <summary>The day a sign was last set on (0 = it isn't set).</summary>
+        public static int ZiuaLui(string semn) => Are(semn) && s_Ziua.TryGetValue(semn.Trim(), out var z) ? z : 0;
+
         public static IEnumerable<string> Semne => s_Semne;
 
         /// <summary>Whether what a talk or an option asks holds: "semn=a,b" (all set), "fara=c" (none set), "ora=21-5"
@@ -65,6 +68,8 @@ namespace FangsHonor.Sat
                 // once a day: set today / not yet today
                 if (k == "azi" && !v.All(AreAzi)) return false;
                 if (k == "fara_azi" && v.Any(AreAzi)) return false;
+                // some days ago: zile=x:2 (set at least two days before today)
+                if (k == "zile" && !v.All(x => x.Split(':') is var z && z.Length == 2 && Are(z[0]) && int.TryParse(z[1], out int n) && Azi - ZiuaLui(z[0]) >= n)) return false;
                 // who is in the group
                 if (k == "grup" && !v.All(Grupul.InGrup)) return false;
                 if (k == "fara_grup" && v.Any(Grupul.InGrup)) return false;
@@ -88,7 +93,7 @@ namespace FangsHonor.Sat
     /// The talks with the people of a place and its missions (PROVISIONAL, proposed by Claude: the hamlet with horses):
     /// a click on someone who has something to say opens a talk, in the panel of the road's events, with its options;
     /// an option may lead to another talk, set signs, start a mission, cost or bring rations and coins. Read by
-    /// Tools/unity/SatBuilder.cs from the files named in Surse/Baum/sat.txt (discutii=, misiuni=).
+    /// Tools/unity/SatBuilder.cs from the files named in Surse/Baum/sat.txt (discutii=); the missions are ListaMisiuni.
     /// </summary>
     public class PovesteaSat : MonoBehaviour
     {
@@ -105,24 +110,7 @@ namespace FangsHonor.Sat
             public List<Calatoria.Optiune> optiuni = new List<Calatoria.Optiune>();
         }
 
-        [Serializable]
-        public class Pas
-        {
-            public string text;
-            [Tooltip("Semnele care îl bifează (toate).")]
-            public string semne;
-        }
-
-        [Serializable]
-        public class Misiune
-        {
-            public string id, titlu, text;
-            public bool principala;
-            public List<Pas> pasi = new List<Pas>();
-        }
-
         public List<Discutie> discutii = new List<Discutie>();
-        public List<Misiune> misiuni = new List<Misiune>();
 
         // ---------------------------------------------------------------- the dialogues, as in Act 1
 
@@ -253,8 +241,6 @@ namespace FangsHonor.Sat
 
         static Discutie Gaseste(string cine) =>
             Instanta == null ? null : Instanta.discutii.FirstOrDefault(d => d.cine == cine && Povestea.Indeplinite(d.cere));
-
-        public static Misiune MisiuneaCu(string id) => Instanta == null ? null : Instanta.misiuni.FirstOrDefault(m => m.id == id);
 
         /// <summary>Opens the talk with someone (false = nothing to say now): the dialogue as in Act 1 (DialogSat).</summary>
         public static bool Deschide(string cine)

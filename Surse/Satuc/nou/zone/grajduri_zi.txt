@@ -1,0 +1,39 @@
+# Grajdurile de aproape, ziua: ce s-a îndreptat din unealtă la imaginea generată (generate/zona_grajduri_nanobanana3_gen3.png).
+# Se face cu:  python Tools/img/termina_zona.py <generata> grajduri.png --reteta grajduri_zi.txt
+# Punctele sunt pe ecran (1920×1080).
+
+# un ciot de gard rătăcit în curte, în spatele gardului din stânga: rămâne pământul cu paie
+copiaza=339.5,755 383,763.5 413,770 413,818 376,808.5 339.5,799.5|-108,-29|1|0|0.7
+clona=280,711 306,711 306,722 294,720.5 281,717|-23,-4|0.6
+
+# căpestrele de lângă boxele goale (povestea: cele mai multe boxe sunt goale)
+capastru=423,545|1.0|112,72,42
+capastru=1561,557|0.95|136,106,80
+capastru=1343,549|0.95|134,104,78
+
+# murgul și lemnul cel mai roșu, întoarse spre brun (Baumul n-are roșu)
+brun=474,622 712,622 712,836 474,836|7|0.80|0.88
+brun=0,0,1920,1080|4|0.95|1.0
+
+# steagul ceva mai închis, ca pe hartă
+lumineaza=646,339 704,333 710,500 684,543 652,508|0.86|1
+
+# pietricele albe și un smoc de fire lungi, căzute în drum
+potoleste=1100,960 1320,960 1320,1060 1100,1060|0.85
+clona=1472,934 1520,926 1575,926 1655,957 1655,986 1560,984 1472,986|-178,8|5
+
+# jgheabul din colțul din dreapta: afară din focalizare
+estompeaza=1643,961 1832,908 1842,905 1866,913 1930,932 1930,1090 1650,1090|3.4|0.9
+
+# umbrele mai adânci și culoarea mai caldă, spre fierăria Baumului
+adancime=0.35
+saturatie=1.07
+claritate=235
+
+# urme vechi de cizme în noroiul de la colțul gardului (noaptea, în aceleași locuri, sunt proaspete)
+urma=1353,1057|157|78|d|0.62|0.46|2.4
+urma=1269,1064|169|78|s|0.62|0.46|2.4
+urma=1200,1036|162|78|d|0.62|0.46|2.4
+urma=1119,1042|162|78|s|0.62|0.46|2.4
+urma=992,1012|124|76|s|0.62|0.46|2.4
+urma=1040,1003|112|76|d|0.62|0.46|2.4

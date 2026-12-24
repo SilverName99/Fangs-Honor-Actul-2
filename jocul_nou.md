@@ -628,6 +628,12 @@ Decis de autor:
   - la han se doarme până dimineața; pe banca lui se poate aștepta fără bani;
   - moara e încuiată noaptea, iar ușa închisă a tavernei spune când se deschide;
   - **de hotărât** (de autor): numele și regula „tu / voi / eu”.
+- **Misiunile și cartea** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md` și `Surse/Baum/README.md`, iar povestea, cu variante, în `poveste_de_verificat.md`):
+  - misiunea principală, „Drumul”, e pe capitole; un pas bifat rămâne bifat, și când grupul se întoarce în Baum;
+  - întâi hotărăști cine vine, apoi strângi rații pentru câți sunteți;
+  - în carte, „Drumul” are rombul de aur, iar celelalte stau la „Pe lângă drum”; toate filele au același scris de mână;
+  - două misiuni noi în Baum: „Cine bate la ușa bătrânei” (trei sfârșituri) și „O farfurie mai puțin”;
+  - **de hotărât** (de autor): titlurile și pașii, orcul de la poartă care trăiește, sfârșiturile, cina.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

@@ -1,0 +1,655 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e579d6c1cc4fef746bc8e427192b638f, type: 3}
+  m_Name: Misiuni
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Sat.ListaMisiuni
+  misiuni:
+  - id: drum1
+    titlu: "Dou\u0103zeci \u0219i \u0219ase de ierni"
+    text: "Azi-noapte am visat un dragon. Osaryon, a\u0219a a zis c\u0103-l cheam\u0103. M-a trimis la Altaris, s\u0103 le spun de convoiul orcilor p\xE2n\u0103 nu ajunge la ei."
+    dela: "capitolul \xEEnt\xE2i"
+    principala: 1
+    despre: []
+    ramas: []
+    ales: []
+    incheiere:
+    - cere: semn=kaia_plecata
+      text: "Am harta. Kaia a plecat dup\u0103 ai ei."
+    - cere: 
+      text: Am harta.
+    pasi:
+    - id: vis
+      text: "M\u0103 trezesc din vis."
+      semne: trezit
+      doar: semn=trezit
+      acum: []
+      facut:
+      - cere: 
+        text: "Am visat dragonul. Mi-a spus cum \xEEl cheam\u0103."
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+    - id: elian
+      text: "\xCEi spun Fratelui Elian."
+      semne: vorbit_elian
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: "I-am spus Fratelui Elian. E trezirea, zice. Vine cu mine la capital\u0103."
+      sfat:
+      - cere: 
+        text: "Diminea\u021Ba e \xEEn biseric\u0103. Dup\u0103-amiaza cite\u0219te pe sc\u0103ri."
+      ajutor: []
+      unde:
+      - cere: ora=5-14
+        text: "E \xEEn biseric\u0103."
+      - cere: ora=14-23
+        text: "Cite\u0219te pe sc\u0103rile bisericii."
+      - cere: 
+        text: "Doarme la biseric\u0103, p\xE2n\u0103 la 5."
+      cine:
+      - cere: 
+        text: elian
+    - id: kaia
+      text: "O caut pe Kaia, la focul ei din p\u0103dure."
+      semne: harta_sector7
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: "Kaia mi-a dat harta ei. S\u0103tucul cu cai e la apus, dincolo de podul de piatr\u0103."
+      sfat:
+      - cere: 
+        text: "Diminea\u021Ba e la foc, p\xE2n\u0103 la zece. La amiaz\u0103 v\xE2neaz\u0103. Dup\u0103-amiaza e iar la foc."
+      ajutor: []
+      unde:
+      - cere: ora=5-10
+        text: "E la focul ei din p\u0103dure."
+      - cere: ora=10-14
+        text: "E la v\xE2n\u0103toare, p\xE2n\u0103 la 14."
+      - cere: ora=14-23
+        text: "E la focul ei din p\u0103dure."
+      - cere: 
+        text: "Doarme la focul ei, p\xE2n\u0103 la 5."
+      cine:
+      - cere: 
+        text: kaia
+  - id: drum2
+    titlu: "Merinde \u0219i r\u0103mas-bun"
+    text: "F\u0103r\u0103 cai nu ajungem la Altaris \xEEnaintea convoiului. Caii sunt la Rast, iar p\xE2n\u0103 acolo sunt dou\u0103 drumuri: podul, unde stau orcii, \u0219i ocoli\u0219ul, lung de zece zile."
+    dela: capitolul al doilea
+    principala: 1
+    despre: []
+    ramas: []
+    ales: []
+    incheiere:
+    - cere: 
+      text: Am plecat spre Rast.
+    pasi:
+    - id: cine
+      text: "Hot\u0103r\u0103sc cine mai vine cu noi."
+      semne: cine_vine
+      doar: 
+      acum: []
+      facut:
+      - cere: grup=Roderick,Bram
+        text: "Unchiul \u0219i domnul Bram vin cu noi p\xE2n\u0103 la Rast."
+      - cere: grup=Roderick
+        text: "Unchiul vine cu noi p\xE2n\u0103 la Rast."
+      - cere: grup=Bram
+        text: "Domnul Bram vine cu noi p\xE2n\u0103 la Rast."
+      - cere: 
+        text: "Fratele Elian \u0219i Finn merg cu mine. Restul au de p\u0103zit satul."
+      sfat:
+      - cere: 
+        text: "Fratele Elian \u0219i Finn vin sigur. Unchiul e la biseric\u0103 \xEEntre 10 \u0219i 14, apoi la tavern\u0103. Domnul Bram e la fier\u0103rie. Dac\u0103 vin \u0219i ei, ne trebuie mai multe merinde."
+      ajutor: []
+      unde:
+      - cere: ora=10-14
+        text: "Unchiul e la biseric\u0103, domnul Bram la fier\u0103rie."
+      - cere: ora=14-24
+        text: "Unchiul e la tavern\u0103."
+      - cere: 
+        text: "\xCEi \xEEntreb pe unchiul \u0219i pe domnul Bram."
+      cine:
+      - cere: 
+        text: roderick
+    - id: ratii
+      text: "Str\xE2ng ra\u021Bii"
+      semne: '@ratii'
+      doar: 
+      acum:
+      - cere: 
+        text: "Str\xE2ng ra\u021Bii: una de om pe zi ({ratii} din {trebuie})."
+      facut:
+      - cere: 
+        text: "Am str\xE2ns ra\u021Bii pentru drum."
+      sfat:
+      - cere: 
+        text: "Pe la pod ne trebuie cam {trebuie}. Pe ocoli\u0219, cam {ocolis}. Mama coace diminea\u021Ba, p\xE2n\u0103 la unsprezece. Sub prelata de la poart\u0103 a r\u0103mas ce au str\xE2ns orcii."
+      ajutor:
+      - cere: 
+        text: "Ra\u021Biile se fac \xEEn Inventar (I)."
+      unde:
+      - cere: 
+        text: "Se fac \xEEn Inventar (I)."
+      cine: []
+    - id: plecare
+      text: "Plec\u0103m spre Rast."
+      semne: '@plecat'
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: Am plecat din Baum.
+      sfat:
+      - cere: fara_stare=@ratii
+        text: "Pentru c\xE2\u021Bi suntem acum, pe la pod ne trebuie cam {trebuie} ra\u021Bii, iar pe ocoli\u0219, cam {ocolis}. Avem {ratii}."
+      - cere: 
+        text: "Pe la pod sunt cam trei zile \u0219i jum\u0103tate. Pe ocoli\u0219, cam zece."
+      ajutor:
+      - cere: 
+        text: "Se pleac\u0103 de pe harta Sectorului 7: alege Rastul."
+      unde:
+      - cere: fara_stare=@ratii
+        text: "Avem {ratii} din {trebuie} ra\u021Bii."
+      - cere: 
+        text: De pe harta Sectorului 7.
+      cine: []
+  - id: drum3
+    titlu: "P\xE2n\u0103 la sta\u021Bia de cai"
+    text: "Kaia zice c\u0103 la Rast e sta\u021Bia de cai a regelui. De acolo mergem c\u0103lare."
+    dela: capitolul al treilea
+    principala: 1
+    despre: []
+    ramas: []
+    ales: []
+    incheiere:
+    - cere: 
+      text: Am ajuns la caii regelui.
+    pasi:
+    - id: pod
+      text: Trecem podul.
+      semne: pod_liber
+      doar: semn=pod_liber
+      acum: []
+      facut:
+      - cere: 
+        text: "Am b\u0103tut garnizoana de la podul de piatr\u0103. Drumul mare e liber."
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+    - id: rast
+      text: "Ajungem la Rast, s\u0103tucul cu cai."
+      semne: ajuns_satuc
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: Am ajuns la Rast.
+      sfat:
+      - cere: semn=pod_liber
+        text: "Podul e liber. Pe drumul mare sunt cam trei zile \u0219i jum\u0103tate din Baum."
+      - cere: 
+        text: "Pe la pod, peste orcii care \xEEl \u021Bin, sunt cam trei zile \u0219i jum\u0103tate. Pe ocoli\u0219, cam zece."
+      ajutor: []
+      unde:
+      - cere: semn=pod_liber
+        text: 'Podul e liber: pe drumul mare.'
+      - cere: 
+        text: "Pe la pod sau pe ocoli\u0219."
+      cine: []
+  - id: drum4
+    titlu: Caii regelui
+    text: "De la Rast plecau mesagerii regelui spre Altaris. Ultimii trei nu s-au mai \xEEntors. Boierul Dobromir r\u0103spunde de sta\u021Bie."
+    dela: capitolul al patrulea
+    principala: 1
+    despre: []
+    ramas: []
+    ales: []
+    incheiere: []
+    pasi:
+    - id: boier
+      text: Vorbim cu boierul despre cai.
+      semne: animale
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: "Boierul ne-a dat un cal \u0219i un zimbrac."
+      sfat:
+      - cere: 
+        text: "E \xEEn curtea lui, \xEEntre 8 \u0219i 20."
+      ajutor: []
+      unde:
+      - cere: ora=8-20
+        text: "E \xEEn curtea lui."
+      - cere: 
+        text: "Ne prime\u0219te de la 8 la 20."
+      cine:
+      - cere: 
+        text: boier
+    - id: altaris
+      text: "Ajungem la Altaris \xEEnaintea convoiului."
+      semne: ajuns_altaris
+      doar: 
+      acum: []
+      facut: []
+      sfat:
+      - cere: 
+        text: Convoiul mai are cam {convoi}.
+      ajutor: []
+      unde:
+      - cere: 
+        text: Convoiul mai are cam {convoi}.
+      cine: []
+  - id: usa_batranei
+    titlu: "Cine bate la u\u0219a b\u0103tr\xE2nei"
+    text: "Linei i-a sc\u0103pat c\u0103 B\u0103tr\xE2na Morwen are un bolnav care sfor\u0103ie ca un urs. \u0218i c\u0103 n-are voie s\u0103 spun\u0103."
+    dela: "B\u0103tr\xE2na Morwen, la colib\u0103"
+    principala: 0
+    despre:
+    - cere: semn=perdea_trasa
+      text: "Linei i-a sc\u0103pat c\u0103 B\u0103tr\xE2na Morwen are un bolnav care sfor\u0103ie ca un urs. Dup\u0103 perdea era orcul de la poart\u0103, cu o s\u0103geat\u0103 \xEEn coaps\u0103 \u0219i cu um\u0103rul ars de lumin\u0103. B\u0103tr\xE2na zice c\u0103 ea deschide cui bate."
+    ramas:
+    - cere: semn=orc_vindecat,orc_pod_spus
+      text: "Am aflat: la podul de piatr\u0103 stau patru, iar cel care arunc\u0103 st\u0103 \xEEn spate. Mi-a r\u0103mas: dou\u0103 pansamente muiate \xEEn mu\u0219e\u021Bel. \u0218i \u201Es\u0103 nu mai vii cu fier\u201D."
+    - cere: semn=orc_vindecat
+      text: "Mi-a r\u0103mas: dou\u0103 pansamente muiate \xEEn mu\u0219e\u021Bel. \u0218i \u201Es\u0103 nu mai vii cu fier\u201D."
+    - cere: semn=orc_pod_spus
+      text: "Am aflat: la podul de piatr\u0103 stau patru, iar cel care arunc\u0103 st\u0103 \xEEn spate."
+    ales:
+    - cere: semn=usa_gata,orc_vindecat
+      text: . . . . . . . . . . . .
+    incheiere:
+    - cere: semn=orc_vindecat
+      text: A plecat pe picioarele lui.
+    - cere: semn=orc_spus
+      text: "Unchiul zice c\u0103 am f\u0103cut ce trebuia."
+    - cere: 
+      text: "N-am \xEEntrebat \xEEncotro."
+    pasi:
+    - id: perdea
+      text: "O \xEEntreb pe B\u0103tr\xE2na Morwen cine e bolnavul."
+      semne: perdea_trasa
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: "Am l\u0103sat sabia la prag \u0219i am tras perdeaua."
+      sfat:
+      - cere: 
+        text: "Dup\u0103-amiaza, \xEEntre 14 \u0219i 18, e la colib\u0103 cu Lina."
+      ajutor: []
+      unde:
+      - cere: ora=14-18
+        text: "E la colib\u0103, cu Lina."
+      - cere: 
+        text: "La colib\u0103, \xEEntre 14 \u0219i 18."
+      cine:
+      - cere: ora=14-18
+        text: morwen
+    - id: apa
+      text: "\xCEi dau ap\u0103."
+      semne: orc_pod_spus
+      doar: semn=orc_pod_spus
+      acum: []
+      facut:
+      - cere: 
+        text: "I-am dat ap\u0103. Zice c\u0103 la ei am de-acum un nume. Mi-l spune c\xE2nd st\u0103 \xEEn picioare."
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+    - id: hotarare
+      text: "Hot\u0103r\u0103sc ce fac cu orcul."
+      semne: orc_hotarat
+      doar: 
+      acum:
+      - cere: semn=elian_chemat
+        text: "\xCEl aduc pe Fratele Elian la colib\u0103."
+      facut:
+      - cere: semn=orc_spus
+        text: "I-am spus unchiului. P\xE2n\u0103 seara, orcul era sp\xE2nzurat la poart\u0103."
+      - cere: semn=orc_lasat
+        text: "L-am l\u0103sat unde era. Am zis c\u0103 nu e treaba mea."
+      - cere: 
+        text: L-am adus pe Fratele Elian.
+      sfat:
+      - cere: semn=elian_chemat
+        text: "Diminea\u021Ba e \xEEn biseric\u0103. Dup\u0103-amiaza cite\u0219te pe sc\u0103ri."
+      - cere: 
+        text: "Arsura e de la lumina Fratelui Elian: doar el o poate stinge. Iar unchiul ar vrea s\u0103 \u0219tie ce zace la trei sute de pa\u0219i de tavern\u0103."
+      ajutor: []
+      unde:
+      - cere: semn=elian_chemat;ora=5-14
+        text: "E \xEEn biseric\u0103."
+      - cere: semn=elian_chemat;ora=14-21
+        text: "Cite\u0219te pe sc\u0103rile bisericii."
+      - cere: semn=elian_chemat
+        text: "M\xE2ine, la biseric\u0103."
+      - cere: 
+        text: "\xCEi spun B\u0103tr\xE2nei Morwen sau unchiului."
+      cine:
+      - cere: semn=elian_chemat;ora=5-21
+        text: elian
+      - cere: fara=elian_chemat
+        text: morwen,roderick
+    - id: lumina
+      text: Intru cu Fratele Elian la bolnav.
+      semne: orc_vindecat
+      doar: semn=elian_vine
+      acum: []
+      facut:
+      - cere: 
+        text: "Fratele Elian a stins arsura f\u0103r\u0103 o vorb\u0103. \xCEi tremurau m\xE2inile."
+      sfat:
+      - cere: 
+        text: "B\u0103tr\xE2na Morwen ne a\u0219teapt\u0103 la colib\u0103."
+      ajutor: []
+      unde:
+      - cere: 
+        text: "La coliba B\u0103tr\xE2nei Morwen."
+      cine:
+      - cere: 
+        text: morwen
+    - id: capat
+      text: "Trec m\xE2ine pe la B\u0103tr\xE2na Morwen."
+      semne: usa_gata
+      doar: 
+      acum:
+      - cere: semn=orc_lasat;zile=orc_lasat:2
+        text: "Trec pe la B\u0103tr\xE2na Morwen."
+      - cere: semn=orc_lasat;zile=orc_lasat:1
+        text: "Trec m\xE2ine pe la B\u0103tr\xE2na Morwen."
+      - cere: semn=orc_lasat
+        text: "Trec peste dou\u0103 zile pe la B\u0103tr\xE2na Morwen."
+      - cere: semn=orc_vindecat;fara_azi=orc_vindecat
+        text: "Trec pe la B\u0103tr\xE2na Morwen."
+      - cere: semn=orc_spus;fara_azi=orc_spus
+        text: "Trec pe la B\u0103tr\xE2na Morwen."
+      facut:
+      - cere: semn=orc_vindecat
+        text: "A doua zi diminea\u021Ba, patul era gol. La u\u0219a b\u0103tr\xE2nei, un iepure."
+      - cere: semn=orc_spus
+        text: "B\u0103tr\xE2na Morwen nu mi-a mai dat bun\u0103 ziua."
+      - cere: 
+        text: "A treia zi, patul era gol. B\u0103tr\xE2na n-a vrut s\u0103-mi spun\u0103 mai mult."
+      sfat: []
+      ajutor: []
+      unde:
+      - cere: ora=5-23
+        text: "E la colib\u0103 toat\u0103 ziua."
+      - cere: 
+        text: "Doarme, p\xE2n\u0103 la 5."
+      cine:
+      - cere: semn=orc_lasat;zile=orc_lasat:2
+        text: morwen
+      - cere: semn=orc_vindecat;fara_azi=orc_vindecat
+        text: morwen
+      - cere: semn=orc_spus;fara_azi=orc_spus
+        text: morwen
+  - id: farfuria
+    titlu: "O farfurie mai pu\u021Bin"
+    text: "Mama a scos patru farfurii \u0219i a dus una \xEEnapoi. Vrea s\u0103-i vad\u0103 o dat\u0103 la masa ei pe cei cu care plec. S\u0103 \u0219tie cui m\u0103 d\u0103."
+    dela: "Mama, acas\u0103, \xEEn buc\u0103t\u0103rie"
+    principala: 0
+    despre: []
+    ramas:
+    - cere: 
+      text: "Mi-a r\u0103mas: dou\u0103 p\xE2ini \u0219i un ulcior de lapte, pentru drum. Lui Finn: \u201ETu ai grij\u0103 s\u0103 m\u0103n\xE2nce.\u201D Fratelui Elian: \u201ES\u0103 mi-l aduci \xEEntreg.\u201D"
+    ales: []
+    incheiere:
+    - cere: 
+      text: "Am ridicat farfuriile \xEEmpreun\u0103."
+    pasi:
+    - id: elian
+      text: "\xCEl chem pe Fratele Elian."
+      semne: masa_elian
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: "Fratele Elian vine. Zice c\u0103 nu predic\u0103 la mas\u0103."
+      sfat:
+      - cere: 
+        text: "Diminea\u021Ba e \xEEn biseric\u0103. Dup\u0103-amiaza cite\u0219te pe sc\u0103ri."
+      ajutor: []
+      unde:
+      - cere: ora=5-14
+        text: "E \xEEn biseric\u0103."
+      - cere: ora=14-23
+        text: "E pe sc\u0103rile bisericii."
+      - cere: 
+        text: "Doarme la biseric\u0103, p\xE2n\u0103 la 5."
+      cine:
+      - cere: 
+        text: elian
+    - id: finn
+      text: "\xCEl chem pe Finn."
+      semne: masa_finn
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: "Finn vine. Dac\u0103 \xEEl l\u0103sam, venea de acum."
+      sfat:
+      - cere: 
+        text: "Diminea\u021Ba e la c\xE2mp, la Fermierul Issem. Dup\u0103 13 e acas\u0103."
+      ajutor: []
+      unde:
+      - cere: ora=8-13
+        text: "E la c\xE2mp, la Fermierul Issem."
+      - cere: ora=13-23
+        text: "E acas\u0103, la Margine."
+      - cere: 
+        text: "Diminea\u021Ba, acas\u0103 sau la c\xE2mp."
+      cine:
+      - cere: 
+        text: finn
+    - id: unchiul
+      text: "\xCEl chem pe unchiul."
+      semne: masa_unchi
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: "Unchiul vine, cu c\u0103ma\u0219a curat\u0103."
+      sfat:
+      - cere: 
+        text: "\xCEntre 10 \u0219i 14 e \xEEn biseric\u0103, apoi la tavern\u0103."
+      ajutor: []
+      unde:
+      - cere: ora=10-14
+        text: "E \xEEn biseric\u0103."
+      - cere: ora=14-24
+        text: "E la tavern\u0103."
+      - cere: 
+        text: "De la 10, \xEEn biseric\u0103."
+      cine:
+      - cere: 
+        text: roderick
+    - id: oala
+      text: "Aduc ceva de pus \xEEn oal\u0103."
+      semne: masa_merinde
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: "Am adus ceva de pus \xEEn oal\u0103."
+      sfat:
+      - cere: 
+        text: "Dou\u0103 m\xE2nc\u0103ri \u0219i o b\u0103utur\u0103, din rucsac. Mama e \xEEn buc\u0103t\u0103rie diminea\u021Ba, p\xE2n\u0103 la 11, \u0219i seara, dup\u0103 18."
+      ajutor: []
+      unde:
+      - cere: 
+        text: "Dou\u0103 m\xE2nc\u0103ri \u0219i o b\u0103utur\u0103, la mama."
+      cine:
+      - cere: ora=7-11
+        text: miriam
+      - cere: ora=18-23
+        text: miriam
+    - id: cina
+      text: "St\u0103m la mas\u0103."
+      semne: cina
+      doar: 
+      acum: []
+      facut:
+      - cere: semn=cina_unchi_vine
+        text: "Am stat o dat\u0103 to\u021Bi la mas\u0103. Unchiul vine cu noi p\xE2n\u0103 la Rast, iar mama r\u0103m\xE2ne singur\u0103 p\xE2n\u0103 se \xEEntoarce."
+      - cere: 
+        text: "Am stat o dat\u0103 to\u021Bi la mas\u0103. Unchiul r\u0103m\xE2ne cu mama."
+      sfat:
+      - cere: 
+        text: "Seara, \xEEntre 18 \u0219i 21, \xEEn buc\u0103t\u0103rie."
+      ajutor: []
+      unde:
+      - cere: ora=18-21
+        text: "Acum, \xEEn buc\u0103t\u0103rie."
+      - cere: 
+        text: "Seara, \xEEntre 18 \u0219i 21, \xEEn buc\u0103t\u0103rie."
+      cine:
+      - cere: ora=18-21
+        text: miriam
+  - id: scrisoarea
+    titlu: Scrisoarea boierului
+    text: "Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluit\u0103 pentru sfatul regelui. Scrie \xEEn ea c\xE2t le d\u0103 s\u0103tucul orcilor ca s\u0103 fie l\u0103sat \xEEn pace \u0219i ce au v\u0103zut mesagerii lui pe drum."
+    dela: Boierul Dobromir, la Rast
+    principala: 0
+    despre: []
+    ramas: []
+    ales: []
+    incheiere: []
+    pasi:
+    - id: 1
+      text: Primim scrisoarea boierului.
+      semne: scrisoare
+      doar: 
+      acum: []
+      facut: []
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+    - id: 2
+      text: O ducem la Altaris, la sfatul regelui.
+      semne: ajuns_altaris
+      doar: 
+      acum: []
+      facut: []
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+  - id: mesagerul
+    titlu: "Mesagerul care nu s-a \xEEntors"
+    text: "Colm, fratele Tessei, a plecat spre Altaris dup\u0103 seceri\u0219, cu vestea despre orci, \u0219i nu s-a mai \xEEntors. Ea vrea s\u0103 afle ce s-a \xEEnt\xE2mplat cu el."
+    dela: Tessa, la casa mesagerilor
+    principala: 0
+    despre: []
+    ramas: []
+    ales: []
+    incheiere: []
+    pasi:
+    - id: 1
+      text: "O \xEEntreb\u0103m pe Berta, la han, c\xE2nd a plecat ultimul mesager."
+      semne: stiu_plecarea
+      doar: 
+      acum: []
+      facut: []
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+    - id: 2
+      text: Citim tabla mesagerilor, de pe peretele casei lor.
+      semne: tabla
+      doar: 
+      acum: []
+      facut: []
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+    - id: 3
+      text: "\xCEi spunem Tessei ce am aflat."
+      semne: mesagerul_gata
+      doar: 
+      acum: []
+      facut: []
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+  - id: zimbracul
+    titlu: Zimbracul promis
+    text: "Zimbracul pe care ni-l d\u0103 boierul era promis orcilor, ca bir. Frida, cresc\u0103toarea, se teme de ce vor face orcii c\xE2nd vin dup\u0103 el."
+    dela: "Frida, la \u021Barcul zimbracilor"
+    principala: 0
+    despre: []
+    ramas: []
+    ales: []
+    incheiere: []
+    pasi:
+    - id: 1
+      text: Vorbim cu boierul despre bir.
+      semne: stiu_birul
+      doar: 
+      acum: []
+      facut: []
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+    - id: 2
+      text: "\xCEi spunem Fridei ce am hot\u0103r\xE2t."
+      semne: zimbracul_gata
+      doar: 
+      acum: []
+      facut: []
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+  - id: caii
+    titlu: "Caii nelini\u0219ti\u021Bi"
+    text: "De c\xE2teva nop\u021Bi, caii regelui nu se mai lini\u0219tesc. B\u0103tr\xE2nul Odo, gr\u0103jdarul, crede c\u0103 ceva d\u0103 t\xE2rcoale grajdurilor."
+    dela: "B\u0103tr\xE2nul Odo, la grajdurile regelui"
+    principala: 0
+    despre: []
+    ramas: []
+    ales: []
+    incheiere: []
+    pasi:
+    - id: 1
+      text: "Mergem noaptea la gardul cailor, la Grajdurile regelui (\xEEntre 21 \u0219i 5)."
+      semne: urme_vazute
+      doar: 
+      acum: []
+      facut: []
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []
+    - id: 2
+      text: "\xCEi spunem B\u0103tr\xE2nului Odo ce am g\u0103sit."
+      semne: caii_gata
+      doar: 
+      acum: []
+      facut: []
+      sfat: []
+      ajutor: []
+      unde: []
+      cine: []

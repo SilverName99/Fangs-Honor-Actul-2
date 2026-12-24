@@ -27,11 +27,13 @@ Rații pentru drum se cumpără de la **negustorul din piața Baumului** (`Surse
 
 ## Misiunile (`misiuni.txt`) și discuțiile (`discutii.txt`)
 
-- **Drumul spre Altaris** (principala, în `CarteaJocului.cs`) are un pas cu boierul. Se bifează când boierul dă animalele (semnul `animale`).
+- **Drumul** (principala) stă de acum în `Surse/Baum/misiuni_baum.txt`, nu în cod (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude). Pasul cu boierul e în capitolul „Caii regelui”. Se bifează când boierul dă animalele (semnul `animale`).
 - **Scrisoarea boierului**: scrisoarea pentru sfatul regelui (ce le dă sătucul orcilor, ce au văzut mesagerii); se duce la Altaris.
 - **Mesagerul care nu s-a întors** (arcașa): pașii sunt hangița (când a plecat), tabla mesagerilor („Pândesc la al doilea vad”) și răspunsul dat arcașei. Arcașa poate fi chemată cu grupul (`arcasa_vine`) sau lăsată acolo (`arcasa_ramane`). Deocamdată e doar un semn: ea nu intră în grup, pentru că e încă de hotărât de autor.
 - **Zimbracul promis** (crescătoarea): boierul spune cum e cu birul, iar crescătoarei i se promite că Altarisul va afla și de ei, sau i se dau 15 monede.
 - **Caii neliniștiți** (grăjdarul): noaptea, la gardul țarcului, o iscoadă a orcilor (o săgeată cu pene negre). Grăjdarul dă 4 rații și 10 monede.
+
+Al cincilea câmp al unui rând `misiune=` spune de la cine și de unde e; cartea îl scrie deasupra titlului.
 
 Când grupul primește calul și zimbracul, șeile lor se deschid în rucsac: încă 12 locuri.
 

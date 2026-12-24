@@ -56,9 +56,12 @@ view=tarc|Țarcul zimbracilor|satuc|Surse/Satuc/tarc.txt|Assets/Art/Satuc/Tarc|0
 view=conac|Curtea boierului|satuc|Surse/Satuc/conac.txt|Assets/Art/Satuc/Conac|0
 # discuțiile cu oamenii și misiunile lor (PovesteaSat; PROVIZORII, propuse de Claude)
 discutii=Surse/Satuc/discutii.txt
+misiuni=Surse/Baum/misiuni_baum.txt
 misiuni=Surse/Satuc/misiuni.txt
 # dialogurile din Baum, ca în Actul 1 (decis de autor, 19 decembrie 2026): replicile, portretele și chenarul, și cum
 # începe actul: Vale se trezește în camera lui, după vis (inceput=<vederea>|<ramura>)
+# (întâi discuțiile misiunilor: rândurile lor start= trec înaintea celor obișnuite)
+dialoguri=Surse/Baum/dialoguri_misiuni.txt
 dialoguri=Surse/Baum/dialoguri.txt
 dialog_portrete=Assets/Art/Dialog/Portrete
 dialog_chenar=Assets/Art/Interfata/Dialog

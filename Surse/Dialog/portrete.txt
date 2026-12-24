@@ -91,3 +91,10 @@ portret=issem|ranit|../Harta Satul/Camp/Fermier ranit.png
 
 portret=hagen|normal|../Evenimente/Hnefatafl/batran_normal.png
 portret=hagen|zambet|../Evenimente/Hnefatafl/batran_zambet.png
+
+# Orcul de la poartă, după perdeaua Bătrânei Morwen (misiunea „Cine bate la ușa bătrânei”): „Orc normal” din Actul 1
+portret=orc|normal|Orc normal/Orc normal normal.png
+portret=orc|rade|Orc normal/Orc normal rade.png
+portret=orc|speriat|Orc normal/Orc normal speriat.png
+portret=orc|suparat|Orc normal/Orc normal suparat.png
+portret=orc|ranit|Orc normal/Orc normal lovit portret.png

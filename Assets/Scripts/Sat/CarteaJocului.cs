@@ -140,19 +140,36 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- helpers
 
+        // the book is written by hand on every page, as on Act 1's missions page (asked in the review, 25 December 2026):
+        // Dancing Script for the titles, Caveat for the rest (its letters are small: 26 px reads as 18 of a printed one)
         TextMeshProUGUI Text(string s, float marime, Vector2 pos, Vector2 size, TextAlignmentOptions al, bool titlu = false)
         {
-            var t = Ui.Text("Text", m_Pagina, s, marime, Maro, al, titlu ? m_Tema.FontTitlu : m_Tema.font);
+            var t = Scris(m_Pagina, s, marime, Cerneala, al, titlu);
             Ui.Pune(t.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), size, pos);
+            return t;
+        }
+
+        TextMeshProUGUI Scris(Transform parinte, string s, float marime, Color cul, TextAlignmentOptions al, bool titlu = false)
+        {
+            var font = titlu ? FonturiActul1.Dancing : FonturiActul1.Caveat;
+            var t = Ui.Text("Text", parinte, s, marime, cul, al, font != null ? font : titlu ? m_Tema.FontTitlu : m_Tema.font);
             t.richText = true;
             if (titlu) t.fontStyle = FontStyles.Bold;
             return t;
         }
 
+        // the titles of the two pages, where the missions page has its own
         void Titluri(string stanga, string dreapta)
         {
-            Text(stanga, 29f, new Vector2(170f, -88f), new Vector2(540f, 40f), TextAlignmentOptions.Center, true);
-            Text(dreapta, 29f, new Vector2(790f, -88f), new Vector2(560f, 40f), TextAlignmentOptions.Center, true);
+            foreach (var (s, x, w) in new[] { (stanga, 176f * k_K, 520f * k_K), (dreapta, 850f * k_K, 560f * k_K) })
+            {
+                if (string.IsNullOrEmpty(s)) continue;
+                var t = Text(s, 64f, new Vector2(x, -96f), new Vector2(w, 80f), TextAlignmentOptions.TopLeft, true);
+                t.textWrappingMode = TextWrappingModes.NoWrap;
+                t.enableAutoSizing = true;
+                t.fontSizeMax = 64f;
+                t.fontSizeMin = 44f;
+            }
         }
 
         void Fete(float y, Action<Grupul.Membru> ales)
@@ -160,7 +177,7 @@ namespace FangsHonor.Sat
             var membri = Grupul.Membri.Where(x => x.fisa != null).ToList();
             // the rings apart, not touching (asked by the author)
             float pas = Medalion.Latime(58f, true) + 16f;
-            float start = 440f - (membri.Count - 1) * pas / 2f;
+            float start = 409f - (membri.Count - 1) * pas / 2f;
             for (int i = 0; i < membri.Count; i++)
             {
                 var mb = membri[i];
@@ -223,12 +240,12 @@ namespace FangsHonor.Sat
 
         void Grup()
         {
-            Titluri("Grup", m_Ales != null ? m_Ales.fisa.nume : "");
-            Fete(-172f, mb => { m_Ales = mb; Fila(0); });
+            Titluri("Grupul", m_Ales != null ? m_Ales.fisa.nume : "");
+            Fete(-232f, mb => { m_Ales = mb; Fila(0); });
             var f = m_Ales?.fisa;
             if (f == null) return;
             // his portrait in the frame, and his numbers beside it
-            var loc = Rama(new Vector2(180f, -228f), new Vector2(250f, 340f));
+            var loc = Rama(new Vector2(172f, -290f), new Vector2(236f, 320f));
             var portret = Ui.Imagine("Portret", loc, f.portret != null ? f.portret : f.fata);
             portret.raycastTarget = false;
             var fit = portret.gameObject.AddComponent<AspectRatioFitter>();   // fills the frame, cut at the edges
@@ -238,26 +255,51 @@ namespace FangsHonor.Sat
             string cifre =
                 $"<b>Viață</b> {m.viata}/{m.ViataMax}\n<b>Armură</b> {m.armura}{(m.ArmuraMax > 0 ? $"/{m.ArmuraMax}" : "")}{(f.armuraPeNivel > 0 ? $" <size=80%>(nivelul {f.NivelArmura})</size>" : "")}\n" +
                 $"<b>Viteză</b> {f.viteza}\n<b>Precizie</b> {f.precizie}\n<b>Eschivă</b> {f.eschiva}\n<b>Daune</b> {f.dauneMin}–{f.dauneMax}\n<b>Critic</b> {f.critic}%";
-            Text(cifre, 19f, new Vector2(450f, -242f), new Vector2(260f, 300f), TextAlignmentOptions.TopLeft);
-            Ornament(440f, -590f);
-            var abil = Text($"<u>Abilități</u> ›", 19f, new Vector2(170f, -650f), new Vector2(540f, 30f), TextAlignmentOptions.Center);
-            abil.raycastTarget = true;
-            LaMouse.Pe(abil.gameObject).clic = () => Fila(1);
-            // his gear, in its own window (asked by the author: a button under "Abilitățile lui")
-            var ech = Text($"<u>Echipament</u> ›", 19f, new Vector2(170f, -690f), new Vector2(540f, 30f), TextAlignmentOptions.Center);
-            ech.raycastTarget = true;
+            Linie(Text(cifre, 32f, new Vector2(434f, -294f), new Vector2(226f, 320f), TextAlignmentOptions.TopLeft), 1.35f);
+            Ornament(409f, -626f);
+            // his abilities and his gear, the latter in its own window (asked by the author)
             var mb = m_Ales;
-            LaMouse.Pe(ech.gameObject).clic = () => m_Echipament?.Invoke(mb);   // it closes the book itself, and comes back to it
+            Legatura("Abilități ›", new Vector2(165f, -684f), 488f, () => Fila(1));
+            Legatura("Echipament ›", new Vector2(165f, -734f), 488f, () => m_Echipament?.Invoke(mb));   // it closes the book itself, and comes back to it
 
             // the right page: who he is, why he goes, how much he trusts Vale
-            string s = $"<i>{f.descriere}</i>";
-            if (k_PeDrum.TryGetValue(f.nume, out var pd)) s += $"\n\n{pd}";
+            var dr = Coloana("Omul", 850f * k_K, 214f * k_K, 560f * k_K, 672f * k_K);
+            Rand(dr, f.descriere, FonturiActul1.Caveat, 38f, CernealaMaro, 1.35f, jos: 24f);
+            if (k_PeDrum.TryGetValue(f.nume, out var pd)) Rand(dr, pd, FonturiActul1.Caveat, 38f, Cerneala, 1.35f, jos: 24f);
             if (f.nume != "Vale")
             {
                 int inc = Grupul.IncredereaLui(f.nume);   // the camp raises it (Vorba bună, Povestea de la foc)
-                s += $"\n\n<b>Încredere</b>  <size=120%>{new string('●', inc)}<color=#{Hex(MaroStins)}>{new string('○', 5 - inc)}</color></size>";
+                float y = dr.y;
+                Rand(dr, "Încredere", FonturiActul1.Dancing, 44f, Cerneala, 1.2f, gros: true);
+                for (int i = 0; i < Grupul.IncredereMax; i++)
+                {
+                    var d = Romb(dr.cont, 26f, new Vector2(196f + i * 34f, -y - 27f));
+                    if (d != null && i >= inc) d.color = new Color(0.25f, 0.18f, 0.12f, 0.28f);
+                }
             }
-            Text(s, 20f, new Vector2(810f, -150f), new Vector2(520f, 600f), TextAlignmentOptions.TopLeft);
+            dr.Gata();
+        }
+
+        // the gold rhomb of the interface, as a small mark on the page
+        Image Romb(Transform parinte, float marime, Vector2 pos)
+        {
+            if (m_Tema.diamant == null) return null;
+            var d = Ui.Imagine("Romb", parinte, m_Tema.diamant);
+            d.preserveAspect = true;
+            d.raycastTarget = false;
+            Ui.Pune(d.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(marime, marime), pos);
+            return d;
+        }
+
+        // words one can click, underlined, darker brown under the mouse
+        void Legatura(string text, Vector2 pos, float lat, Action clic, float marime = 34f)
+        {
+            var t = Text($"<u>{text}</u>", marime, pos, new Vector2(lat, marime * 1.35f), TextAlignmentOptions.Center);
+            t.raycastTarget = true;
+            var lm = LaMouse.Pe(t.gameObject);
+            lm.clic = clic;
+            lm.intra = () => t.color = Rosu;
+            lm.iese = () => t.color = Cerneala;
         }
 
         // ---------------------------------------------------------------- the abilities
@@ -268,17 +310,16 @@ namespace FangsHonor.Sat
 
         void Abilitati()
         {
-            Titluri("Abilități", "Toate abilitățile");
-            Fete(-172f, mb => { m_Ales = mb; Fila(1); });
+            Titluri(m_Ales != null ? m_Ales.fisa.nume : "Abilități", "Toate abilitățile");
+            Fete(-232f, mb => { m_Ales = mb; Fila(1); });
             var f = m_Ales?.fisa;
             if (f == null) return;
-            Text(f.nume, 27f, new Vector2(170f, -210f), new Vector2(540f, 38f), TextAlignmentOptions.Center, true);
-            Text("<i>Cele active (se aleg înainte de luptă)</i>", 18f, new Vector2(170f, -250f), new Vector2(540f, 28f), TextAlignmentOptions.Center);
+            Text("Cele active se aleg înainte de luptă.", 27f, new Vector2(165f, -274f), new Vector2(488f, 36f), TextAlignmentOptions.Center).color = CernealaMaro;
             for (int i = 0; i < 4; i++)
             {
                 var a = i < f.active.Count ? f.active[i] : null;
                 var b = Ui.Imagine("Activa", m_Pagina, m_Tema.buton);
-                Ui.Pune(b.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(92f, 92f), new Vector2(232f + i * 106f, -282f));
+                Ui.Pune(b.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(92f, 92f), new Vector2(204f + i * 106f, -312f));
                 b.color = a != null ? Color.white : new Color(1f, 1f, 1f, 0.45f);
                 if (a == null) continue;
                 var ic = Ui.Imagine("Iconita", b.rectTransform, a.iconita);
@@ -288,9 +329,8 @@ namespace FangsHonor.Sat
                 var ab = a;
                 LaMouse.Pe(b.gameObject).intra = () => Detalii(ab);
             }
-            Ornament(440f, -386f);
             // the ability under the mouse, explained, with its picture and its grids
-            var ilustr = Rama(new Vector2(176f, -446f), new Vector2(208f, 300f));
+            var ilustr = Rama(new Vector2(165f, -420f), new Vector2(200f, 300f));
             // he stands on the ground, as in the fight (asked by the author: not a sticker on the velvet): the picture
             // sits low in the frame, his feet on a pool of warm light, with a short dark shadow under them
             m_DetLumina = Ui.Imagine("Lumina", ilustr, m_Forme.pata, new Color(1f, 0.84f, 0.58f, 0.3f));
@@ -300,19 +340,27 @@ namespace FangsHonor.Sat
             m_DetImagine = Ui.Imagine("Imagine", ilustr, null);
             m_DetImagine.preserveAspect = true;
             m_DetImagine.raycastTarget = false;
-            m_DetTitlu = Text("", 22f, new Vector2(400f, -446f), new Vector2(320f, 32f), TextAlignmentOptions.TopLeft, true);
-            m_DetText = Text("", 16.5f, new Vector2(400f, -482f), new Vector2(316f, 170f), TextAlignmentOptions.TopLeft);
-            m_DetGrila = MiniGrila.Creeaza(m_Pagina, 15f, m_Tema.font, Maro);
-            Ui.Pune((RectTransform)m_DetGrila.transform, new Vector2(0f, 1f), new Vector2(0f, 1f), ((RectTransform)m_DetGrila.transform).sizeDelta, new Vector2(412f, -662f));
+            m_DetTitlu = Text("", 34f, new Vector2(382f, -408f), new Vector2(284f, 44f), TextAlignmentOptions.TopLeft, true);
+            m_DetTitlu.textWrappingMode = TextWrappingModes.NoWrap;
+            m_DetTitlu.enableAutoSizing = true;
+            m_DetTitlu.fontSizeMax = 34f;
+            m_DetTitlu.fontSizeMin = 24f;
+            m_DetText = Text("", 26f, new Vector2(382f, -456f), new Vector2(284f, 266f), TextAlignmentOptions.TopLeft);
+            Linie(m_DetText, 1.12f);
+            m_DetText.enableAutoSizing = true;
+            m_DetText.fontSizeMax = 26f;
+            m_DetText.fontSizeMin = 21f;
+            m_DetGrila = MiniGrila.Creeaza(m_Pagina, 18f, FonturiActul1.Caveat != null ? FonturiActul1.Caveat : m_Tema.font, Cerneala, scris: 25f);
+            Ui.Pune((RectTransform)m_DetGrila.transform, new Vector2(0f, 1f), new Vector2(0f, 1f), ((RectTransform)m_DetGrila.transform).sizeDelta, new Vector2(300f, -742f));
 
             // the right page: all of them, the ones not learned dimmed, with a lock
-            Text("<i>Cele cu lacăt se învață pe drum.</i>", 16f, new Vector2(800f, -128f), new Vector2(540f, 26f), TextAlignmentOptions.Center);
+            Text("Cele cu lacăt se învață pe drum.", 27f, new Vector2(850f * k_K, -180f), new Vector2(530f, 34f), TextAlignmentOptions.TopLeft).color = CernealaMaro;
             for (int i = 0; i < Mathf.Min(8, f.abilitati.Count); i++)
             {
                 var a = f.abilitati[i];
                 int col = i % 2, rand = i / 2;
                 var c = Ui.Imagine("Carta", m_Pagina, null, new Color(0.55f, 0.4f, 0.22f, 0.12f));
-                Ui.Pune(c.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(262f, 156f), new Vector2(806f + col * 276f, -166f - rand * 168f));
+                Ui.Pune(c.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(262f, 142f), new Vector2(794f + col * 272f, -222f - rand * 152f));
                 bool stie = f.Stie(a), activa = f.active.Contains(a);
                 var b = Ui.Imagine("Buton", c.rectTransform, activa ? m_Tema.butonHover : m_Tema.buton);
                 Ui.Pune(b.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(78f, 78f), new Vector2(8f, -10f));
@@ -330,15 +378,15 @@ namespace FangsHonor.Sat
                     l.preserveAspect = true;
                     l.raycastTarget = false;
                 }
-                var n = Ui.Text("Nume", c.rectTransform, a.nume, 17f, stie ? Maro : MaroStins, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu);
-                Ui.Pune(n.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(166f, 50f), new Vector2(94f, -10f));
-                n.fontStyle = FontStyles.Bold;
-                var st = Ui.Text("Stare", c.rectTransform, activa ? "<b>Activă</b>" : stie ? "Știută" : "Neînvățată", 14f, activa ? new Color(0.55f, 0.32f, 0.05f) : MaroStins, TextAlignmentOptions.TopLeft, m_Tema.font);
-                st.richText = true;
-                Ui.Pune(st.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(166f, 30f), new Vector2(94f, -64f));
-                var g = MiniGrila.Creeaza(c.rectTransform, 10f, m_Tema.font, MaroStins);
+                var n = Scris(c.rectTransform, a.nume, 27f, stie ? Cerneala : CernealaStinsa, TextAlignmentOptions.TopLeft, true);
+                Linie(n, 0.95f);
+                Ui.Pune(n.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(166f, 56f), new Vector2(94f, -6f));
+                var st = Scris(c.rectTransform, activa ? "<b>Activă</b>" : stie ? "Știută" : "Neînvățată", 24f, activa ? new Color(0.5f, 0.28f, 0.04f) : CernealaStinsa, TextAlignmentOptions.TopLeft);
+                Ui.Pune(st.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(166f, 32f), new Vector2(94f, -61f));
+                var g = MiniGrila.Creeaza(c.rectTransform, 14f, m_Tema.font, MaroStins, "", "");
                 Ui.Pune((RectTransform)g.transform, new Vector2(0f, 1f), new Vector2(0f, 1f), ((RectTransform)g.transform).sizeDelta, new Vector2(98f, -98f));
                 g.Arata(a);
+                g.FaraNume();   // the words are under the big ones, on the left
                 var ab = a;
                 var lm = LaMouse.Pe(c.gameObject);
                 lm.intra = () => { Detalii(ab); c.color = new Color(0.55f, 0.4f, 0.22f, 0.28f); };
@@ -434,106 +482,7 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- the missions
 
-        class Misiune
-        {
-            public string titlu, text, dela, recompensa;
-            public bool principala, gata;
-            public List<Pas> pasi = new List<Pas>();
-        }
-
-        class Pas
-        {
-            public string text, sfat;   // the hint is Vale's, in the book's voice
-            public string ajutor;       // the game's own word to the player ("Fă rațiile în Inventar (I)"), under it
-            public string unde, cine;   // on the pinned note: where to, in a few words, at this hour; whom it leads to (the signs)
-            public bool gata, acum;
-            public Pas(string text, bool gata, bool acum, string sfat = null, string ajutor = null, string unde = null, string cine = null)
-            {
-                this.text = text;
-                this.gata = gata;
-                this.acum = acum;
-                this.sfat = sfat;
-                this.ajutor = ajutor;
-                this.unde = unde;
-                this.cine = cine;
-            }
-        }
-
-        int m_Misiunea;
-
-        // PROVISIONAL (proposed by Claude): the missions of the demo, from what the author decided (jocul_nou.md),
-        // until the story has its own
-        static List<Misiune> Misiunile()
-        {
-            float ora = TimpSat.Ora;
-            bool plecat = Calatoria.Activa || (HartaSectorului.LoculGrupului != null && HartaSectorului.LoculGrupului != "baum");
-            int ziua = TimpSat.Momentul != null ? TimpSat.Momentul.Ziua : 1;
-            var drum = new Misiune
-            {
-                titlu = "Drumul spre Altaris",
-                principala = true,
-                text = "În vis, Osaryon, dragonul primordial al morții, mi-a arătat convoiul orcilor care merge spre Altaris. Capitala trebuie avertizată înainte să ajungă el acolo.",
-            };
-            // the tutorial (decided by the author, 19 December 2026): Elian, Kaia's map, the rations, who comes, then
-            // one of the two ways to the hamlet: through the garrison's bridge or the detour
-            bool ajuns = Povestea.Are("ajuns_satuc"), animale = Povestea.Are("animale");
-            bool elian = Povestea.Are("vorbit_elian"), harta = Povestea.Are(InterfataSat.SemnHartaSectorului);
-            int trebuie = Grupul.Membri.Count * 4;   // through the bridge: 3 nights and a supper on the way (about)
-            bool ratii = Grupul.Ratii >= trebuie || plecat;
-            drum.pasi.Add(new Pas("Vorbesc cu Fratele Elian despre vis.", elian || plecat, !elian && !plecat, "E în biserică până la 14, apoi pe scările ei, până la 23.",
-                                  unde: TimpSat.Intre(ora, 5f, 23f) ? "E la biserică." : "Doarme la biserică, până la 5.", cine: "elian"));
-            drum.pasi.Add(new Pas("Iau harta Sectorului 7 de la Kaia.", harta || plecat, elian && !harta && !plecat, "E la locul de campare din pădure: dimineața, de la 5 la 10, apoi de la 14 la 23. La amiază e la vânătoare.",
-                                  unde: TimpSat.Intre(ora, 10f, 14f) ? "E la vânătoare, până la 14." : TimpSat.Intre(ora, 5f, 23f) ? "E la locul de campare din pădure." : "Doarme la locul de campare, până la 5.", cine: "kaia"));
-            drum.pasi.Add(new Pas($"Strâng rații pentru drum ({Mathf.Min(Grupul.Ratii, trebuie)}/{trebuie}).", ratii, harta && !ratii && !plecat,
-                                  $"O rație de om pe zi: vreo {trebuie} prin pod, vreo {Grupul.Membri.Count * 10} pe ocoliș. Merinde găsesc la mama, la Agnes, la negustor, la câmp, la moară, la vânătoare și în magazia de la poartă. Fiecare zi contează.",
-                                  "Fă rațiile în Inventar (I).",
-                                  unde: Ratia.CateSePot > 0 ? "Se fac în Inventar (I)." : "Mai trebuie merinde din sat."));
-            drum.pasi.Add(new Pas("Hotărăsc cine vine cu noi.", plecat, harta && ratii && !plecat, "Elian și Finn merg sigur; Roderick și Bram pot veni până la sătuc.",
-                                  unde: "Apoi plecăm, de pe harta Sectorului 7."));
-            drum.pasi.Add(new Pas("Ajungem la Rast, sătucul cu cai.", ajuns, plecat && !ajuns, Povestea.Are("pod_liber")
-                                  ? "Podul e liber: pe drumul mare sunt cam 3 zile și jumătate."
-                                  : "Prin pod, peste garnizoana orcilor (cam 3 zile și jumătate), sau pe ocoliș (cam 10 zile).",
-                                  unde: Povestea.Are("pod_liber") ? "Podul e liber: pe drumul mare." : "Prin pod sau pe ocoliș."));
-            drum.pasi.Add(new Pas("Vorbim cu boierul despre cal și zimbrac.", animale, ajuns && !animale, "E în Curtea boierului, între 8 și 20.",
-                                  unde: TimpSat.Intre(ora, 8f, 20f) ? "E în Curtea boierului." : "Ne primește de la 8 la 20, în Curtea boierului.", cine: "boier"));
-            drum.pasi.Add(new Pas("Ajungem la Altaris înaintea convoiului.", false, animale, $"Convoiul mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")}.",
-                                  unde: $"Convoiul mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")}."));
-            var lista = new List<Misiune> { drum };
-            // the missions of the talks (PovesteaSat), once started
-            if (PovesteaSat.Instanta != null)
-                foreach (var md in PovesteaSat.Instanta.misiuni)
-                {
-                    if (!Povestea.Are("misiune:" + md.id)) continue;
-                    var m = new Misiune { titlu = md.titlu, text = md.text, principala = md.principala };
-                    bool primul = true;
-                    foreach (var p in md.pasi)
-                    {
-                        bool g = Povestea.Toate(p.semne);
-                        m.pasi.Add(new Pas(p.text, g, !g && primul));
-                        if (!g) primul = false;
-                    }
-                    m.gata = m.pasi.Count > 0 && m.pasi.All(p => p.gata);
-                    lista.Add(m);
-                }
-            return lista;
-        }
-
-        static (string text, string unde, string cine) s_Pasul;
-        static int s_PasulCadru = -1;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void UitaPasul() => s_PasulCadru = -1;
-
-        /// <summary>The main mission's step of now, as the book has it: its words, where to in a few words, and whom it
-        /// leads to (null: nobody). The pinned note under the coins and the signs over people read it from here, so
-        /// they never tell another step than the book.</summary>
-        public static (string text, string unde, string cine) PasulDeAcum()
-        {
-            if (s_PasulCadru == Time.frameCount) return s_Pasul;
-            s_PasulCadru = Time.frameCount;
-            var p = Misiunile()[0].pasi.FirstOrDefault(x => x.acum);
-            return s_Pasul = p != null ? (p.text, p.unde, p.cine) : (null, null, null);
-        }
+        string m_Misiunea;   // the one open on the right page, by its id (null: the one pinned under the coins)
 
         // Act 1's missions page (asked by the author, 20 December 2026: "Așa vreau și aici"): on the left "Misiuni" and
         // the list, "În lucru" then "Terminate", in the book's handwriting (Dancing Script for the titles, Caveat for the
@@ -547,55 +496,114 @@ namespace FangsHonor.Sat
 
         void Misiuni()
         {
-            var lista = Misiunile();
-            m_Misiunea = Mathf.Clamp(m_Misiunea, 0, lista.Count - 1);
+            var lista = Misiunile.Incepute();
+            if (lista.Count == 0) return;
+            var ms = lista.FirstOrDefault(m => m.misiune.id == m_Misiunea) ?? Misiunile.Prinsa ?? lista[0];
 
             // the left page: x 176–696, y 124–906 of Act 1's book
             var st = Coloana("Lista", 176f * k_K, 124f * k_K, 520f * k_K, 782f * k_K);
             Rand(st, "Misiuni", FonturiActul1.Dancing, 76f, Cerneala, 1.1f, jos: 28f, gros: true);
-            void Sectiune(string titlu, IEnumerable<Misiune> ms, bool terminate)
+            void Titlu(string titlu)
             {
-                var l = ms.ToList();
-                if (l.Count == 0) return;
-                var t = Rand(st, titlu, FonturiActul1.Dancing, 44f, new Color(58f / 255f, 42f / 255f, 26f / 255f), 1.15f, sus: 18f, jos: 0f, gros: true);
+                Rand(st, titlu, FonturiActul1.Dancing, 44f, new Color(58f / 255f, 42f / 255f, 26f / 255f), 1.15f, sus: 18f, jos: 0f, gros: true);
                 var linie = Ui.Imagine("Linie", st.cont, null, new Color(60f / 255f, 40f / 255f, 20f / 255f, 0.35f));
                 linie.raycastTarget = false;
                 Ui.Pune(linie.rectTransform, Vector2.up, Vector2.up, new Vector2(st.lat, 2f), new Vector2(0f, -st.y));
                 st.y += 2f + 8f * k_K;
+            }
+            // the main road apart from what lies beside it (asked by the author: told apart at a glance): its chapter has
+            // the gold rhomb and bigger letters
+            void Grupa(string titlu, List<Misiunile.Stare> l, bool terminate)
+            {
+                if (l.Count == 0) return;
+                if (titlu != null) Rand(st, titlu, FonturiActul1.Dancing, 32f, CernealaMaro, 1.15f, sus: 6f, jos: 2f);
                 foreach (var m in l)
                 {
-                    int k = lista.IndexOf(m);
-                    string text = terminate ? $"<s>{m.titlu}</s>" : m.titlu;
-                    var r = RandMisiune(st, text, k == m_Misiunea, terminate ? CernealaStinsa : Cerneala);
-                    LaMouse.Pe(r.gameObject).clic = () => { m_Misiunea = k; Fila(2); };
+                    string id = m.misiune.id, text = terminate ? $"<s>{m.misiune.titlu}</s>" : m.misiune.titlu;
+                    bool drumul = m.misiune.principala;
+                    var r = RandMisiune(st, text, m == ms, terminate ? CernealaStinsa : drumul ? Cerneala : CernealaMaro, drumul && !terminate);
+                    LaMouse.Pe(r.gameObject).clic = () => { m_Misiunea = id; Fila(2); };
                 }
             }
-            Sectiune("În lucru", lista.Where(m => !m.gata), false);
-            Sectiune("Terminate", lista.Where(m => m.gata), true);
+            Titlu("În lucru");
+            Grupa("Drumul", lista.Where(m => !m.gata && m.misiune.principala).ToList(), false);
+            Grupa("Pe lângă drum", lista.Where(m => !m.gata && !m.misiune.principala).ToList(), false);
+            if (lista.Any(m => m.gata))
+            {
+                Titlu("Terminate");
+                Grupa(null, lista.Where(m => m.gata).ToList(), true);
+            }
             st.Gata();
 
             // the right page: x 850–1410, y 124–886 of Act 1's book
-            var ms = lista[m_Misiunea];
-            var dr = Coloana("Misiunea", 850f * k_K, 124f * k_K, 560f * k_K, 762f * k_K);
-            Rand(dr, ms.titlu, FonturiActul1.Dancing, 76f, Cerneala, 1.1f, jos: 28f, gros: true);
-            if (!string.IsNullOrEmpty(ms.dela)) Rand(dr, $"De la: {ms.dela}", FonturiActul1.Caveat, 34f, CernealaMaro, 1.2f, sus: -16f, jos: 18f);
-            Rand(dr, ms.text, FonturiActul1.Caveat, 40f, Cerneala, 1.35f);
-            dr.y += 26f * k_K;
-            foreach (var p in ms.pasi)
+            // all of it on the page: long pages in slightly smaller letters, before they have to scroll
+            foreach (float m in new[] { 1f, 0.92f, 0.84f })
             {
-                if (p.gata) Rand(dr, $"<s>✓ {p.text}</s>", FonturiActul1.Caveat, 38f, CernealaStinsa, 1.35f);
-                else if (p.acum)
+                var dr = Coloana("Misiunea", 850f * k_K, 124f * k_K, 560f * k_K, 762f * k_K);
+                PaginaMisiunii(dr, ms, lista, m);
+                if (dr.y <= dr.viz.rect.height || m < 0.85f)
                 {
-                    Rand(dr, $"▸ {p.text}", FonturiActul1.Caveat, 38f, Cerneala, 1.35f, gros: true);
-                    if (!string.IsNullOrEmpty(p.sfat)) Rand(dr, p.sfat, FonturiActul1.Caveat, 32f, CernealaMaro, 1.3f, sus: 2f, stanga: 34f);
-                    if (!string.IsNullOrEmpty(p.ajutor)) Rand(dr, p.ajutor, FonturiActul1.Caveat, 32f, CernealaStinsa, 1.3f, sus: 8f, stanga: 34f);
+                    dr.Gata();
                     break;
                 }
-                else break;   // the steps after the one of now don't show yet
+                DestroyImmediate(dr.viz.gameObject);
             }
-            if (ms.gata) Rand(dr, "Gata!", FonturiActul1.Dancing, 48f, new Color(47f / 255f, 90f / 255f, 34f / 255f), 1.1f, sus: 26f, gros: true);
-            if (!string.IsNullOrEmpty(ms.recompensa)) Rand(dr, $"Recompensă: {ms.recompensa}", FonturiActul1.Caveat, 34f, CernealaMaro, 1.2f, sus: 14f);
-            dr.Gata();
+        }
+
+        // a title on one line, in letters as big as that allows (book px)
+        float MarimeTitlu(string s, float lat)
+        {
+            var t = Scris(m_Pagina, s, 68f * k_K, Cerneala, TextAlignmentOptions.TopLeft, true);
+            float w = t.GetPreferredValues(s, 10000f, 1000f).x;
+            DestroyImmediate(t.gameObject);
+            return Mathf.Clamp(68f * (lat - 4f) / Mathf.Max(1f, w), 46f, 68f);
+        }
+
+        void PaginaMisiunii(Col dr, Misiunile.Stare ms, List<Misiunile.Stare> lista, float m)
+        {
+            var mi = ms.misiune;
+            // what kind it is, over the title: the main road with its rhomb and the chapter, or who and where
+            if (mi.principala)
+            {
+                Romb(dr.cont, 26f, new Vector2(14f, -20f));
+                Rand(dr, $"Drumul spre Altaris · {mi.dela}", FonturiActul1.Caveat, 34f, CernealaMaro, 1.2f, stanga: 34f, jos: 4f);
+            }
+            else Rand(dr, $"Pe lângă drum{(string.IsNullOrEmpty(mi.dela) ? "" : $" · {mi.dela}")}", FonturiActul1.Caveat, 34f, CernealaMaro, 1.2f, jos: 4f);
+            Rand(dr, mi.titlu, FonturiActul1.Dancing, MarimeTitlu(mi.titlu, dr.lat), Cerneala, 1.1f, jos: 16f, gros: true);
+            Rand(dr, ms.text, FonturiActul1.Caveat, 37f * m, Cerneala, 1.25f);
+            dr.y += 22f * k_K;
+            foreach (var p in ms.pasi)
+            {
+                if (p.gata) Rand(dr, $"<s>✓ {p.text}</s>", FonturiActul1.Caveat, 36f * m, CernealaStinsa, 1.3f);
+                else if (p.acum)
+                {
+                    Rand(dr, $"▸ {p.text}", FonturiActul1.Caveat, 37f * m, Cerneala, 1.25f, gros: true);
+                    if (!string.IsNullOrEmpty(p.sfat)) Rand(dr, p.sfat, FonturiActul1.Caveat, 32f * Mathf.Max(m, 0.9f), CernealaMaro, 1.3f, sus: 2f, stanga: 34f);
+                    if (!string.IsNullOrEmpty(p.ajutor)) Rand(dr, p.ajutor, FonturiActul1.Caveat, 32f * Mathf.Max(m, 0.9f), CernealaStinsa, 1.3f, sus: 8f, stanga: 34f);
+                }   // (the steps after the one of now don't show yet)
+            }
+            if (ms.gata)
+            {
+                var verde = new Color(47f / 255f, 90f / 255f, 34f / 255f);
+                Rand(dr, "Gata!", FonturiActul1.Dancing, 48f, verde, 1.1f, sus: 18f, gros: true);
+                if (!string.IsNullOrEmpty(ms.incheiere)) Rand(dr, ms.incheiere, FonturiActul1.Caveat, 36f * m, verde, 1.25f);
+            }
+            if (!string.IsNullOrEmpty(ms.ramas)) Rand(dr, ms.ramas, FonturiActul1.Caveat, 34f * m, CernealaMaro, 1.25f, sus: 14f);
+            if (!string.IsNullOrEmpty(ms.ales)) Rand(dr, $"<b>Ce s-a ales:</b> {ms.ales}", FonturiActul1.Caveat, 34f * m, CernealaMaro, 1.25f, sus: 10f);
+            // which one is pinned under the coins, and pinning this one
+            if (!ms.gata && lista.Count(x => !x.gata) > 1)
+            {
+                bool prinsa = Misiunile.Prinsa == ms;
+                var t = Rand(dr, prinsa ? "Pasul ăsta e prins sub monede." : "<u>Prinde pasul ăsta sub monede ›</u>", FonturiActul1.Caveat, 32f * Mathf.Max(m, 0.9f), CernealaStinsa, 1.3f, sus: 26f);
+                if (!prinsa)
+                {
+                    t.raycastTarget = true;
+                    var lm = LaMouse.Pe(t.gameObject);
+                    lm.clic = () => { Misiunile.Prinde(mi.id); m_Misiunea = mi.id; Fila(2); };
+                    lm.intra = () => t.color = Rosu;
+                    lm.iese = () => t.color = CernealaStinsa;
+                }
+            }
         }
 
         // a column of a page, written from the top down; it scrolls when it doesn't fit (as in Act 1)
@@ -633,10 +641,13 @@ namespace FangsHonor.Sat
             return new Col { viz = viz, cont = cont, lat = w };
         }
 
+        static readonly System.Text.RegularExpressions.Regex s_CuCratima = new System.Text.RegularExpressions.Regex(@"\p{L}+(-\p{L}+)+[.,!?”:]*");
+
         // one paragraph in Act 1's sizes (book px, × k_K) and line height (in ems)
         TextMeshProUGUI Rand(Col c, string s, TMP_FontAsset f, float marime, Color cul, float linie, float sus = 0f, float jos = 0f, float stanga = 0f, bool gros = false)
         {
             marime *= k_K;
+            s = s_CuCratima.Replace(s, "<nobr>$0</nobr>");   // "mi-a" stays on one line
             c.y += sus * k_K;
             float x = stanga * k_K, w = c.lat - x;
             var t = Ui.Text("Rand", c.cont, s, marime, cul, TextAlignmentOptions.TopLeft, f != null ? f : m_Tema.font);
@@ -651,19 +662,21 @@ namespace FangsHonor.Sat
         }
 
         // a row of the list: Caveat 40/1.3, 2 × 12 px of room, rounded; lighter under the mouse, darker when picked
-        RectTransform RandMisiune(Col c, string s, bool ales, Color cul)
+        RectTransform RandMisiune(Col c, string s, bool ales, Color cul, bool romb = false)
         {
-            float pv = 2f * k_K, po = 12f * k_K;
+            float pv = 2f * k_K, po = 12f * k_K, st = romb ? po + 34f : po;   // the rhomb before the main road's
             var fond = Ui.Imagine("Misiune", c.cont, m_Forme.rotunjit, new Color(120f / 255f, 80f / 255f, 30f / 255f, ales ? FonturiActul1.Voal(0.22f) : 0f));
             fond.type = Image.Type.Sliced;
             fond.pixelsPerUnitMultiplier = 16f / 6f;   // a 6 px rounding
-            var t = Ui.Text("Text", fond.rectTransform, s, 40f * k_K, cul, TextAlignmentOptions.TopLeft, FonturiActul1.Caveat != null ? FonturiActul1.Caveat : m_Tema.font);
+            var t = Ui.Text("Text", fond.rectTransform, s, (romb ? 44f : 38f) * k_K, cul, TextAlignmentOptions.TopLeft, FonturiActul1.Caveat != null ? FonturiActul1.Caveat : m_Tema.font);
             t.richText = true;
             t.raycastTarget = false;
+            if (romb) t.fontStyle = FontStyles.Bold;
             Linie(t, 1.3f);
-            float h = t.GetPreferredValues(s, c.lat - 2f * po, 10000f).y;
+            float h = t.GetPreferredValues(s, c.lat - st - po, 10000f).y;
             Ui.Pune(fond.rectTransform, Vector2.up, Vector2.up, new Vector2(c.lat, h + 2f * pv), new Vector2(0f, -c.y));
-            Ui.Umple(t.rectTransform, po, pv);
+            Ui.Pune(t.rectTransform, Vector2.up, Vector2.up, new Vector2(c.lat - st - po, h), new Vector2(st, -pv));
+            if (romb) Romb(fond.rectTransform, 28f, new Vector2(po + 13f, -pv - 27f));
             var lm = LaMouse.Pe(fond.gameObject);
             lm.intra = () => { if (!ales) fond.color = new Color(120f / 255f, 80f / 255f, 30f / 255f, FonturiActul1.Voal(0.12f)); };
             lm.iese = () => { if (!ales) fond.color = new Color(120f / 255f, 80f / 255f, 30f / 255f, 0f); };
@@ -684,15 +697,25 @@ namespace FangsHonor.Sat
         void Jurnal()
         {
             Titluri("Jurnalul drumului", "");
+            const float sus1 = 214f * k_K, sus2 = 124f * k_K, jos = 846f * k_K;   // the left page begins under the title
+            float x1 = 176f * k_K, w1 = 520f * k_K, x2 = 850f * k_K, w2 = 560f * k_K;
             var intrari = JurnalulDrumului.Intrari;
             if (intrari.Count == 0)
             {
-                Text("<i>Încă n-am scris nimic. Jurnalul se umple pe drum: plecările și sosirile, nopțile în tabără, ce ni se întâmplă.</i>", 20f,
-                     new Vector2(190f, -160f), new Vector2(500f, 200f), TextAlignmentOptions.TopLeft);
+                var gol = Coloana("Jurnal", x1, sus1, w1, jos - sus1);
+                Rand(gol, "Încă n-am scris nimic. Jurnalul se umple pe drum: plecările și sosirile, nopțile în tabără, ce ni se întâmplă.", FonturiActul1.Caveat, 38f, CernealaMaro, 1.35f);
                 return;
             }
-            // the lines, day by day, laid on the pages two by two
-            var linii = new List<string>();
+            // the lines, day by day: the day in Dancing Script, the hours in the margin; laid on the pages two by two, a
+            // day's name never alone at the foot of a page
+            var linii = new List<(string ora, string text, float inalt)>();
+            var proba = Coloana("Proba", 0f, 0f, w1, 100f);
+            float Inalt(string s, bool zi)
+            {
+                float y0 = proba.y;
+                RandJurnal(proba, zi ? null : "00:00", s);
+                return proba.y - y0;
+            }
             int ziua = -1;
             foreach (var e in intrari)
             {
@@ -700,42 +723,53 @@ namespace FangsHonor.Sat
                 {
                     ziua = e.ziua;
                     var d = Calendar.Data(ziua);
-                    if (linii.Count > 0) linii.Add("");
-                    linii.Add($"<b>Ziua {ziua} · {d.ziSaptamana}, {d.zi} {d.luna}</b>");
+                    string zi = $"Ziua {ziua} · {d.ziSaptamana}, {d.zi} {d.luna}";
+                    linii.Add((null, zi, Inalt(zi, true)));
                 }
                 int min = Mathf.RoundToInt(e.ora * 60f);
-                linii.Add($"<color=#{Hex(MaroStins)}>{min / 60 % 24:00}:{min % 60:00}</color>  {e.text}");
+                linii.Add(($"{min / 60 % 24:00}:{min % 60:00}", e.text, Inalt(e.text, false)));
             }
-            var pagini = new List<string>();
-            var proba = Ui.Text("Proba", m_Pagina, "", 18f, Maro, TextAlignmentOptions.TopLeft, m_Tema.font);
-            proba.richText = true;
-            string pagina = "";
-            foreach (var l in linii)
+            Destroy(proba.viz.gameObject);
+            var pagini = new List<List<(string ora, string text, float inalt)>> { new List<(string ora, string text, float inalt)>() };
+            float plin = 0f;
+            for (int i = 0; i < linii.Count; i++)
             {
-                string cu = pagina.Length == 0 ? l : pagina + "\n" + l;
-                if (proba.GetPreferredValues(cu, 520f, 2000f).y > 640f && pagina.Length > 0)
+                float loc = jos - (pagini.Count % 2 == 1 ? sus1 : sus2);
+                float cere = linii[i].inalt + (linii[i].ora == null && i + 1 < linii.Count ? linii[i + 1].inalt : 0f);
+                if (plin + cere > loc && pagini[pagini.Count - 1].Count > 0)
                 {
-                    pagini.Add(pagina);
-                    pagina = l;
+                    pagini.Add(new List<(string ora, string text, float inalt)>());
+                    plin = 0f;
                 }
-                else pagina = cu;
+                pagini[pagini.Count - 1].Add(linii[i]);
+                plin += linii[i].inalt;
             }
-            if (pagina.Length > 0) pagini.Add(pagina);
-            Destroy(proba.gameObject);
             int perechi = (pagini.Count + 1) / 2;
             if (m_PaginaJurnal < 0 || m_PaginaJurnal >= perechi) m_PaginaJurnal = perechi - 1;   // the newest
-            int i0 = m_PaginaJurnal * 2;
-            Text(pagini[i0], 18f, new Vector2(185f, -150f), new Vector2(520f, 660f), TextAlignmentOptions.TopLeft);
-            if (i0 + 1 < pagini.Count) Text(pagini[i0 + 1], 18f, new Vector2(805f, -150f), new Vector2(520f, 660f), TextAlignmentOptions.TopLeft);
-            if (m_PaginaJurnal > 0) Sageata("‹ Înapoi", new Vector2(190f, -800f), () => { m_PaginaJurnal--; Fila(3); });
-            if (m_PaginaJurnal < perechi - 1) Sageata("Înainte ›", new Vector2(1000f, -800f), () => { m_PaginaJurnal++; Fila(3); });
+            for (int k = 0; k < 2; k++)
+            {
+                int i = m_PaginaJurnal * 2 + k;
+                if (i >= pagini.Count) break;
+                float y = k == 0 ? sus1 : sus2;
+                var col = Coloana("Jurnal", k == 0 ? x1 : x2, y, k == 0 ? w1 : w2, jos - y + 8f);
+                foreach (var l in pagini[i]) RandJurnal(col, l.ora, l.text);
+            }
+            if (m_PaginaJurnal > 0) Legatura("‹ Înapoi", new Vector2(165f, -798f), 160f, () => { m_PaginaJurnal--; Fila(3); }, 30f);
+            if (m_PaginaJurnal < perechi - 1) Legatura("Înainte ›", new Vector2(1160f, -798f), 160f, () => { m_PaginaJurnal++; Fila(3); }, 30f);
         }
 
-        void Sageata(string text, Vector2 pos, Action clic)
+        // a line of the journal: the name of a day (no hour), or what happened, with its hour in the margin
+        void RandJurnal(Col c, string ora, string text)
         {
-            var t = Text($"<u>{text}</u>", 19f, pos, new Vector2(200f, 30f), TextAlignmentOptions.Center);
-            t.raycastTarget = true;
-            LaMouse.Pe(t.gameObject).clic = clic;
+            if (ora == null)
+            {
+                Rand(c, text, FonturiActul1.Dancing, 42f, Cerneala, 1.2f, sus: c.y > 0f ? 16f : 0f, jos: 4f, gros: true);
+                return;
+            }
+            float y = c.y;
+            Rand(c, ora, FonturiActul1.Caveat, 30f, CernealaStinsa, 1.5f);
+            c.y = y;
+            Rand(c, text, FonturiActul1.Caveat, 36f, Cerneala, 1.25f, stanga: 78f, jos: 4f);
         }
     }
 }

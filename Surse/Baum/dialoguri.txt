@@ -106,7 +106,14 @@ elian: Altaris e departe: cam o lună călare. Pe jos, și mai mult. De aceea ne
 # ======================================================================== Kaia (și Ember)
 # Kaia îi dă lui Vale harta Sectorului 7, îi spune de garnizoana de la pod și de sătucul cu cai, apoi pleacă la Străjeri
 # (decis de autor): după discuție nu mai e de găsit în Actul 2.
+# harta vine abia după discuția cu Fratele Elian (pasul 12 al turei de noapte: pașii din carte rămân în ordine)
+start=kaia|fara=vorbit_elian|kaia_inainte
 start=kaia||kaia_harta
+
+=== kaia_inainte sfarsit
+kaia zambet: Vale! Ai față de om care n-a dormit.
+vale: Am visat ceva, Kaia. Îi spun întâi Fratelui Elian, apoi mă întorc la tine.
+kaia: Du-te. Suntem prin pădure, eu și Ember.
 
 === kaia_harta
 kaia zambet: Te-ai trezit, deci. Ember a simțit ceva azi-noapte: a mârâit la cer până dimineață.
@@ -221,7 +228,11 @@ meniu=roderick|Rămâi în sat, unchiule.|grup=Roderick||roderick_ramane|
 
 === roderick_vine
 roderick: Până la sătuc, da. Acolo vă luați caii, iar eu mă întorc. Dacă orcii de la pod vin peste sat, cineva trebuie să-l apere.
-! grup=+Roderick@satuc
+> Vino, unchiule. | | grup=+Roderick@satuc;semn=cine_vine -> meniu
+> Mai bine rămâi cu mama. | | semn=cine_vine -> roderick_acasa
+
+=== roderick_acasa
+roderick: Cum zici, băiete. Cineva trebuie să și rămână.
 
 === roderick_ramane
 roderick: Cum zici. Aveți grijă pe drum.
@@ -251,7 +262,11 @@ meniu=bram|Rămâneți în sat, domnule Bram.|grup=Bram||bram_ramane|
 
 === bram_vine
 bram: Până la sătuc vin. Vă ascut armele pe drum, iar de acolo mă întorc la nicovală. Satul are nevoie de fierar.
-! grup=+Bram@satuc
+> Veniți cu noi, domnule Bram. | | grup=+Bram@satuc;semn=cine_vine -> meniu
+> Mai bine rămâneți la nicovală. | | semn=cine_vine -> bram_acasa
+
+=== bram_acasa
+bram: Atunci rămân. Dar armele tot vi le ascut.
 
 === bram_ramane
 bram: Bine. Am eu grijă de sat.

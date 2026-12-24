@@ -12,7 +12,7 @@ Cum se citește un rând: **ce e** (numele, misiunea sau faptul de poveste) · *
 
 Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md` (părțile 0 și 5). Se văd pe plăcuța discuției, pe fișele de sub mouse și în carte.
 
-- **Rast**, numele sătucului („popas”) · harta sectorului, titlul hărții lui, replica Kaiei, cartea · `Surse/Sector7/sector.txt:37`, `Surse/Baum/sat.txt:51`, `Surse/Baum/dialoguri.txt:118`, `Assets/Scripts/Sat/CarteaJocului.cs:493`, `InterfataSat.cs:370`, `Surse/Satuc/misiuni.txt:8` · alte variante: Trift, Stal, Koppel, Zaum. De știut: există o comună Rast, în Dolj.
+- **Rast**, numele sătucului („popas”) · harta sectorului, titlul hărții lui, replica Kaiei, cartea · `Surse/Sector7/sector.txt:37`, `Surse/Baum/sat.txt:51`, `Surse/Baum/dialoguri.txt:118`, `Surse/Baum/misiuni_baum.txt:83`, `InterfataSat.cs:370`, `Surse/Satuc/misiuni.txt:8` · alte variante: Trift, Stal, Koppel, Zaum. De știut: există o comună Rast, în Dolj.
 - **Boierul Dobromir** · curtea boierului · `Surse/Satuc/discutii.txt:18–23`, `conac.txt:6`, `misiuni.txt:8`, `Surse/Baum/program.txt` · alte variante: Radomir, Borek, Godwin.
 - **Berta**, hangița · hanul · `Surse/Satuc/discutii.txt:83`, `han.txt:6`, `misiuni.txt:13`, `program.txt:85` · alte variante: Tilda, Odila.
 - **Bătrânul Odo**, grăjdarul · grajdurile · `Surse/Satuc/discutii.txt:29–36`, `grajduri.txt:10`, `misiuni.txt:21` · alte variante: Jorn, Rolf, Ansel.
@@ -23,7 +23,35 @@ Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md` (părțile
 
 ## Misiuni
 
-(nimic încă)
+### Drumul și două misiuni pe lângă drum (pasul 12 al turei de noapte, 25 decembrie 2026)
+
+Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md`. Titlurile și pașii se văd în carte, la Misiuni; pasul de acum, și sub monede. Rămân de hotărât.
+
+**„Drumul”, misiunea principală, pe capitole** · `Surse/Baum/misiuni_baum.txt:25–102`:
+
+- **Capitolul întâi, „Douăzeci și șase de ierni”**: visul, Fratele Elian, harta Kaiei · rândurile 25–47.
+- **Capitolul al doilea, „Merinde și rămas-bun”**: cine vine, apoi rațiile, apoi plecarea · rândurile 49–76 · în anexă rațiile erau înainte; le-am pus după, ca numărul să fie pentru cei care chiar pleacă.
+- **Capitolul al treilea, „Până la stația de cai”**: podul (doar dacă l-ai luat cu lupta) și Rastul · rândurile 78–89.
+- **Capitolul al patrulea, „Caii regelui”**: boierul, apoi drumul spre Altaris. „Ultimii trei nu s-au mai întors.” · rândurile 91–102.
+- **Lipsește capitolul al cincilea din anexă**, „Vatra mesagerilor”: locul lui nu există încă în joc.
+- Altă variantă pentru toate: o singură misiune, „Drumul spre Altaris”, cum era.
+- **Kaia dă harta doar după ce ai vorbit cu Elian**: „Vale! Ai față de om care n-a dormit.” / „Am visat ceva, Kaia. Îi spun întâi Fratelui Elian, apoi mă întorc la tine.” · `Surse/Baum/dialoguri.txt:113–116` · scris de Claude · altă variantă: ordine liberă, ca înainte.
+- **Roderick și Bram pot fi lăsați acasă**: „Mai bine rămâi cu mama.”, „Mai bine rămâneți la nicovală.” · `Surse/Baum/dialoguri.txt:229–270` · scris de Claude.
+
+**„Cine bate la ușa bătrânei”** · începe la Lina, după-amiaza, în coliba Bătrânei Morwen · `Surse/Baum/dialoguri_misiuni.txt:13–201`, `misiuni_baum.txt:105–159` · anexa, 2.3 și 7a:
+
+- **Orcul de la poartă, cel cu zarurile din Actul 1, trăiește**: e ascuns la Bătrâna Morwen, cu o săgeată în coapsă și cu umărul ars de lumina lui Elian · alte variante: alt orc, necunoscut; misiunea scoasă.
+- **Trei sfârșituri**: Elian îl vindecă, iar a doua zi orcul lasă un iepure la ușă (două pansamente, încrederea lui Elian +1); îi spui unchiului, iar orcul e **spânzurat la poartă** (încrederea lui Elian −1, o tocană de la Agnes); îl lași, iar a treia zi patul e gol.
+- **„La noi, un nume se câștigă. Tu l-ai câștigat la poartă.”** Numele nu se spune încă; în carte rămâne un rând punctat.
+- **Ce spune orcul despre pod**: „la podul de piatră sunt patru. Cel care aruncă stă în spate.” · în anexă era vorba de o tobă, dar în lupta de la pod nu e nicio tobă.
+- **Reîntâlnirea cu orcul pe drum**, din anexă, nu e făcută.
+
+**„O farfurie mai puțin”** · începe la mama, seara, după 18 · `Surse/Baum/dialoguri_misiuni.txt:203–277`, `misiuni_baum.txt:161–203` · anexa, 2.5:
+
+- Mama îi vrea o dată la masă pe Elian, pe Finn și pe unchiul. Aduci două mâncări și o băutură, apoi stați la masă, între 18 și 21. Primești două pâini și un lapte.
+- **Mama și unchiul**: ea mută solnița și nu spune nimic, iar tu hotărăști la masă dacă el vine până la Rast sau rămâne cu ea. „Până la cai, Roderick. Nu mai departe.”
+- **Tatăl lui Vale**: „Te aștept în copac, băiete.” / „Așa i-a spus tata lui, când a plecat la paisprezece ani.” · rândurile 268–269 · din anexă, după Actul 1.
+- Din anexă n-a intrat pătura pentru drum: n-are încă rost în joc.
 
 ## Alte lucruri de poveste (replici care spun fapte noi, locuri, obiecte)
 

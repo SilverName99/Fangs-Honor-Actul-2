@@ -1,0 +1,7 @@
+# Conacul de aproape, spre seară: ce s-a îndreptat din unealtă la imaginea generată (generate/zona_conac_nanobanana3_gen2.png).
+# Se face cu:  python Tools/img/termina_zona.py <generata> conac.png --reteta conac_zi.txt
+# Punctele sunt pe ecran (1920×1080).
+
+# puțin mai adânc în umbre și mai aspru, ca locul bisericii și casa lui Vale
+adancime=0.25
+claritate=250

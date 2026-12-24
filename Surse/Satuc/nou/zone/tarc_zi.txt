@@ -1,0 +1,16 @@
+# Țarcul zimbracilor de aproape, dimineața: ce s-a îndreptat din unealtă la imaginea generată (generate/zona_tarc_nanobanana3_gen2.png).
+# Se face cu:  python Tools/img/termina_zona.py <generata> tarc.png --reteta tarc_zi.txt
+# Punctele sunt pe ecran (1920×1080).
+
+# zimbracul de la iaz n-avea coama crem (desenul autorului o are): capul și coama vin de la cel culcat
+copiaza=1214,470 1219,462 1226,449 1236,441 1250,435 1270,434 1290,438 1306,446 1324,457 1322,461 1300,457 1286,454 1276,457 1269,467 1263,481 1259,493 1250,499 1240,495 1231,491 1226,487 1216,485|-509,-24|1|0|0.9
+
+# cerul: dimineața era prea albă față de Baum; mai stins și ceva mai colorat, ceața la fel
+lumineaza=-60,-60 1980,-60 1980,300 -60,300|0.78|46
+coloreaza=-60,-60 1980,-60 1980,300 -60,300|1.55|46
+lumineaza=-60,300 1980,300 1980,392 -60,392|0.86|22
+
+# umbrele mai adânci, ca la ferma Baumului
+adancime=0.30
+lumina=0.96
+saturatie=1.08

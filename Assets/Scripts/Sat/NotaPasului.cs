@@ -7,9 +7,9 @@ using UnityEngine.UI;
 namespace FangsHonor.Sat
 {
     /// <summary>
-    /// The main mission's step of now, on a scrap of parchment pinned under the coins, in the book's handwriting
+    /// The step of now (the main mission's, or a side one's, picked in the book or just begun), on a scrap of parchment pinned under the coins, in the book's handwriting
     /// ("▸ Vorbesc cu Fratele Elian despre vis." and, smaller, where he is at this hour). A click opens the book at the
-    /// missions. The words are the book's own (<see cref="CarteaJocului.PasulDeAcum"/>).
+    /// missions. The words are the book's own (<see cref="Misiunile.Prinsa"/>).
     /// </summary>
     public class NotaPasului : MonoBehaviour
     {
@@ -39,7 +39,7 @@ namespace FangsHonor.Sat
             n.m_Unde = Ui.Text("Unde", n.m_Rt, "", 24f, new Color(58f / 255f, 28f / 255f, 10f / 255f), TextAlignmentOptions.TopLeft, FonturiActul1.Caveat);
             n.m_Unde.lineSpacing = -18f;
             var lm = LaMouse.Buton(im.gameObject, 1.03f);
-            lm.intra += () => fisa?.Invoke("Drumul spre Altaris", "<i>Un clic: cartea, la Misiuni.</i>");
+            lm.intra += () => fisa?.Invoke(Misiunile.Prinsa?.misiune.titlu ?? "Misiuni", "<i>Un clic: cartea, la Misiuni.</i>");
             lm.iese += () => fisa?.Invoke(null, null);
             lm.clic += () => clic?.Invoke();
             n.Scrie();
@@ -64,7 +64,8 @@ namespace FangsHonor.Sat
 
         void Scrie()
         {
-            var p = CarteaJocului.PasulDeAcum();
+            var p = Misiunile.Prinsa?.Acum;
+            if (p == null) return;
             string scris = p.text + "|" + p.unde;
             if (scris == m_Scris) return;
             if (m_Scris != null && !m_Scris.StartsWith(p.text + "|")) m_Nou = 1.2f;   // another step: the note stirs a little

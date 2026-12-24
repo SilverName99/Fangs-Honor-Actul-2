@@ -1,0 +1,277 @@
+# Discuțiile misiunilor de pe lângă drum, în Baum (misiunile și pașii lor: Surse/Baum/misiuni_baum.txt). CIORNE, propuse de
+# Claude după anexa echipei de poveste (_teste/revizie/date/anexa_poveste.md, 2.3, 2.5 și 7a), de schimbat de autor;
+# lista de verificat e în poveste_de_verificat.md. Același format ca în dialoguri.txt.
+#
+# Fișierul se citește ÎNAINTEA lui dialoguri.txt (Surse/Baum/sat.txt): din start= jocul ia primul rând care ține, iar cele
+# de aici au toate o condiție. De aceea ramurile de aici nu trimit la cele de dincolo.
+# În plus față de dialoguri.txt: când merinde=2,1 (două mâncări și o băutură în rucsac; altfel alegerea apare stinsă) și
+# zile=<semn>:2 (semnul e pus de cel puțin două zile); efectele merinde=2,1 (se dau), obiect=Pansament:+2 (un obiect de
+# luptă, după numele lui) și incredere=<numele>:+1.
+
+om=orc_bolnav|Orcul||orc|
+
+# ======================================================================== „Cine bate la ușa bătrânei”
+# Coliba ierbăresei, înăuntru, între 14 și 18: atunci e acolo și Lina. Orcul n-are desen în colibă: e o voce de după perdea.
+start=lina|ora=14-18;fara=bolnav_auzit,orc_spus|lina_bolnav
+start=lina|semn=orc_spus;fara=lina_orc|lina_dupa
+
+=== lina_bolnav sfarsit
+lina zambet: Vale! Vorbește încet. Bătrâna Morwen are un bolnav!
+vale: Cine-i bolnav?
+lina: Nu știu! Sforăie ca un urs. Bătrâna a tras perdeaua și a zis să nu mă uit.
+lina speriat: Și să nu spun. Și am spus! Pe bune, n-am vrut!
+vale (gând): Lângă vatră stă un lighean plin de cârpe. Sunt prea multe pentru o tuse.
+! semn=bolnav_auzit;misiune=usa_batranei
+> N-am auzit nimic, Lina. -> lina_usurata
+> (Mă uit spre perdea.) -> închide
+
+=== lina_usurata sfarsit
+lina zambet: Nici eu n-am zis nimic!
+
+=== lina_dupa sfarsit
+lina: Mama nu mă mai lasă la Bătrâna Morwen.
+lina: Și ea nici n-a întrebat de ce.
+! semn=lina_orc
+
+start=morwen|semn=orc_vindecat;fara_azi=orc_vindecat;fara=usa_gata|morwen_iepure
+start=morwen|semn=orc_spus;fara_azi=orc_spus;fara=usa_gata|morwen_dupa
+start=morwen|semn=orc_spus|morwen_tace
+start=morwen|semn=orc_lasat;zile=orc_lasat:2;fara=usa_gata|morwen_gol
+start=morwen|semn=elian_vine;fara=orc_vindecat|morwen_lumina
+start=morwen|semn=bolnav_auzit;fara=morwen_intrebata;ora=14-18|morwen_perdea
+start=morwen|semn=morwen_intrebata;fara=perdea_trasa;ora=14-18|morwen_iar
+
+=== morwen_perdea sfarsit
+vale (gând): Coliba miroase a mușețel și a altceva, mai greu. Perdeaua din fund e trasă. În spatele ei, cineva răsuflă rar, ca foalele.
+morwen suparat: Fata aia are gura mai iute decât picioarele.
+vale: Cine e acolo, bunico?
+morwen: Unul care a bătut la ușă. Bătrâna deschide cui bate. Așa a făcut o viață întreagă.
+! semn=morwen_intrebata
+> Vreau să-l văd. -> morwen_sabia
+> Atunci nu mai întreb. -> morwen_nu_intreb
+
+=== morwen_iar sfarsit
+morwen: Tot aici, flăcăule? Perdeaua e tot trasă.
+> Vreau să-l văd. -> morwen_sabia
+> Nu mai întreb, bunico. -> morwen_nu_intreb
+
+=== morwen_nu_intreb sfarsit
+morwen: Bine faci, flăcăule. Dar ușa mea rămâne unde e.
+
+=== morwen_sabia sfarsit
+morwen: Atunci lași fierul la prag. La un bolnav nu se intră cu sabia.
+> (Las sabia lângă ușă.) -> orc_perdea
+> Sabia rămâne la mine, bunico. -> morwen_fier
+
+=== morwen_fier sfarsit
+morwen: Atunci rămâi și tu la prag. Vino când ai mâinile goale.
+
+=== orc_perdea sfarsit
+vale (gând): Trag perdeaua. Pe patul bătrânei, cu picioarele atârnând peste margine, zace un orc.
+vale speriat (gând): Îl știu. E cel de la poartă, cel cu zarurile.
+vale (gând): Are o săgeată ruptă în coapsă, iar umărul stâng e ars. Nu de foc: pielea e albă pe margini, ca varul.
+orc_bolnav ranit: Hrr. Ăla din Groapă.
+orc_bolnav rade: Am zis că data viitoare pun pe tine. Am pus. Uite ce-am câștigat.
+vale: Cum ai ajuns aici?
+orc_bolnav: Pe coate. Până la gardul putred. De acolo, baba și un coș cu o roată.
+morwen: Roabă îi zice. Și era să-mi rup șalele.
+orc_bolnav ranit: Apă.
+> (Îi dau cana.) -> orc_apa
+> Întâi vorbești. -> orc_intai
+
+=== orc_apa
+vale (gând): Bea cu amândouă mâinile. Cana bătrânei pare un degetar între ele.
+orc_bolnav: Pentru apă: la podul de piatră sunt patru. Cel care aruncă stă în spate.
+! semn=orc_pod_spus
+-> orc_nume
+
+=== orc_intai
+orc_bolnav rade: Vorbesc. Cu gura uscată, vorbesc prost.
+morwen suparat: În casa mea, cine cere apă primește apă.
+vale (gând): Îi dă ea cana. Pe mine nu mă mai vede.
+-> orc_nume
+
+=== orc_nume
+orc_bolnav: La noi, un nume se câștigă. Tu l-ai câștigat la poartă.
+vale: Ce nume?
+orc_bolnav: Ți-l spun când stau în picioare. Un nume nu se dă de jos.
+-> morwen_cere
+
+=== morwen_cere sfarsit
+morwen: Săgeata o scot eu. Dar arsura nu-i de foc, copile. Ierburile mele n-o cunosc.
+morwen: E de la lumina preotului. El a făcut-o, el s-o stingă.
+vale (gând): Fratele Elian e la biserică. Unchiul e la tavernă, la trei sute de pași de aici.
+vale trist (gând): Iar Lina stă printre ierburi și mă întreabă din ochi dacă a făcut rău.
+! semn=perdea_trasa
+> Îl aduc pe Fratele Elian. -> morwen_elian
+> Mă mai gândesc, bunico. -> morwen_gandeste
+> Nu e treaba mea. -> morwen_lasat
+
+=== morwen_elian sfarsit
+morwen: Adu-l. Dar să vină cu mâinile, nu cu predica.
+! semn=elian_chemat
+
+=== morwen_gandeste sfarsit
+morwen: Gândește-te. Dar el nu are vreme de gândit cât tine.
+
+=== morwen_lasat sfarsit
+morwen: Nici a mea nu era. A bătut la ușă.
+! semn=orc_lasat,orc_hotarat
+
+meniu=morwen|Îl aduc pe Fratele Elian.|semn=perdea_trasa;fara=elian_chemat,orc_hotarat||morwen_elian|lucru
+meniu=morwen|Orcul nu e treaba mea, bunico.|semn=perdea_trasa;fara=elian_chemat,orc_hotarat||morwen_lasat|
+
+# ---- sfârșitul întâi: Fratele Elian
+meniu=elian|La Bătrâna Morwen e cineva care are nevoie de tine.|semn=elian_chemat;fara=orc_hotarat;ora=5-21||elian_orc|lucru
+
+=== elian_orc sfarsit
+elian: Cine, Vale?
+vale: Un orc. Cel care păzea poarta. Are umărul ars de lumina ta.
+elian trist: În dimineața aceea n-am numărat pe cine am ars.
+vale (gând): Se uită la mâinile lui. Apoi închide cartea.
+elian: Și el a bătut la o ușă. Mergem.
+! semn=elian_vine,orc_hotarat;vedere=coliba_interior
+
+=== morwen_lumina sfarsit
+morwen: Săgeata am scos-o. Restul e al tău, preotule.
+vale (gând): Fratele Elian se așază pe marginea patului. Orcul îi vede mâinile și se trage spre perete.
+orc_bolnav speriat: Alea ard.
+elian: Știu. De data asta, nu.
+vale (gând): Lumina vine încet, ca dintr-un felinar acoperit. Marginile albe ale arsurii se înroșesc, apoi se liniștesc. Fratele Elian nu spune o vorbă. Îi tremură mâinile.
+orc_bolnav: Hrr. Întâi arzi, apoi stingi. Ciudat neam.
+elian trist: Mă întorc singur, Vale. Vreau să merg puțin pe jos.
+! semn=orc_vindecat;ore=1;incredere=Fratele Elian:+1
+morwen: Acum lasă-l să doarmă. Vino mâine, flăcăule.
+
+=== morwen_iepure sfarsit
+vale (gând): Perdeaua e dată la o parte. Patul din fund e gol, iar pătura, împăturită strâmb.
+morwen: A plecat înainte de zori. Eu aud și șoarecii, și pe el nu l-am auzit.
+morwen: În prag era ăsta.
+vale (gând): Un iepure, încă moale. Cineva l-a așezat drept, cu capul spre ușă.
+vale: Și acum, bunico?
+morwen: Acum fac tocană. Iar tu iei fâșiile astea pentru drum, le-am ținut în mușețel. Și să nu mai vii la mine cu fier.
+! semn=usa_gata;obiect=Pansament:+2
+
+# ---- sfârșitul al doilea: unchiul
+meniu=roderick|E un orc în coliba bătrânei Morwen, unchiule.|semn=perdea_trasa;fara=elian_chemat,orc_hotarat||roderick_orc|lucru
+
+=== roderick_orc sfarsit
+roderick suparat: În patul ei?
+vale: E rănit. Nu poate să meargă.
+roderick: La vară poate. Și atunci câți aduce cu el?
+vale trist (gând): Se uită în cană, apoi o împinge deoparte. E plină cu ceai.
+> Fă ce trebuie, unchiule. -> roderick_orc_da
+> Lasă, unchiule. Mă ocup eu. -> roderick_orc_nu
+
+=== roderick_orc_da sfarsit
+roderick: Du-te acasă, băiete. Asta n-ai de ce s-o vezi.
+! semn=orc_spus,orc_hotarat;incredere=Fratele Elian:-1
+
+=== roderick_orc_nu sfarsit
+roderick: Până mâine, băiete. Pe urmă mă ocup eu.
+
+start=agnes|semn=orc_spus;fara_azi=orc_spus;fara=agnes_orc|agnes_dupa
+
+=== agnes_dupa sfarsit
+agnes: Am auzit ce-ai făcut. Ia o tocană. E din partea casei.
+vale trist (gând): E caldă. O iau cu amândouă mâinile și nu știu ce să-i spun.
+! semn=agnes_orc;obiect=tocana:+1
+
+start=roderick|semn=orc_spus;fara_azi=orc_spus;fara=roderick_dupa|roderick_dupa1
+
+=== roderick_dupa1
+roderick: Ai făcut ce trebuia, băiete.
+vale trist (gând): La poartă, funia e încă legată.
+! semn=roderick_dupa
+
+=== morwen_tace sfarsit
+vale trist (gând): Bătrâna îmi întoarce spatele. Patul din fund e gol.
+
+=== morwen_dupa sfarsit
+vale (gând): Perdeaua din fund nu mai e. A luat-o la spălat.
+vale: Bună ziua, bunico.
+morwen suparat: Ușa mea se deschide cui bate. Dar nu vorbesc cu oricine intră.
+! semn=usa_gata
+
+# ---- sfârșitul al treilea: „nu e treaba mea”
+=== morwen_gol sfarsit
+vale (gând): Perdeaua e dată la o parte. Patul din fund e gol.
+vale: S-a dus?
+morwen: S-a dus. Pe picioarele lui sau nu, ai zis că nu e treaba ta.
+! semn=usa_gata
+
+# ======================================================================== „O farfurie mai puțin”
+start=miriam|semn=vorbit_elian,harta_sector7,vorbit_miriam;fara=misiune:farfuria,ajuns_satuc,pod_liber;ora=18-23|miriam_farfurie
+
+=== miriam_farfurie
+vale (gând): Mama scoate patru farfurii, se uită la ele și duce una înapoi.
+vale: Mamă, a patra pentru cine era?
+miriam trist: Pentru nimeni. Mâna ține minte mai mult decât mine.
+miriam: Vreau să-i văd o dată la masa mea pe cei cu care pleci. Să știu cui te dau.
+> Îi chem, mamă. | | misiune=farfuria -> miriam_chem
+> Nu știu dacă mai avem timp. -> miriam_timp
+
+=== miriam_chem
+miriam zambet: Pe Fratele Elian, pe Finn și pe unchiul tău. Și adu ceva de pus în oală: două mâncări și ceva de băut.
+
+=== miriam_timp
+miriam: Masa se pune în fiecare seară. Să știi.
+
+meniu=miriam|Am adus ceva pentru oală, mamă. (două mâncări și o băutură)|semn=misiune:farfuria;fara=masa_merinde;merinde=2,1|merinde=2,1;semn=masa_merinde|miriam_oala|lucru
+meniu=miriam|(Mă așez la masă.)|semn=masa_elian,masa_finn,masa_unchi,masa_merinde;fara=cina;ora=18-21||cina|gata
+
+=== miriam_oala
+miriam: Pune-le acolo. De restul am eu grijă.
+
+meniu=elian|Mama te cheamă la masă, frate Elian.|semn=misiune:farfuria;fara=masa_elian||elian_masa|lucru
+=== elian_masa
+elian: Pe mine?
+elian zambet: Spune-i că vin. Și că nu predic la masă.
+! semn=masa_elian
+
+meniu=finn|Mama te cheamă la masă, Finn.|semn=misiune:farfuria;fara=masa_finn||finn_masa|lucru
+=== finn_masa
+finn zambet: La Miriam? Sunt acolo înainte să pună ea oala pe foc.
+vale: Seara, Finn. Seara.
+! semn=masa_finn
+
+meniu=roderick|Mama te vrea la masă, unchiule.|semn=misiune:farfuria;fara=masa_unchi||roderick_masa|lucru
+=== roderick_masa
+roderick: Mă vrea la masă sau vrea să mă întrebe ceva?
+vale: Și una, și alta, cred.
+roderick zambet: Atunci îmi pun cămașa curată.
+! semn=masa_unchi
+
+=== cina sfarsit
+vale (gând): Sunt cinci farfurii pe masă. Astă-seară mama n-a dus niciuna înapoi.
+finn zambet: Dacă mor pe drum, să știți că am murit sătul.
+miriam: N-ai voie să mori. Tu ai grijă să mănânce.
+finn: Nicio seară fără cină. Promit.
+miriam: Iar tu, părinte, să mi-l aduci întreg. Și la cap.
+elian: Întreg, Miriam. Și niciun om lăsat la nevoie, pe drum.
+roderick: Un drum ținut de orci e un drum pe care vin orci. Eu aș merge pe la pod.
+finn: Fiarele nu țin poduri. Eu aș ocoli.
+miriam: Mergeți pe care vă întoarceți mai repede.
+vale (gând): Apoi se uită la unchiul. Nu spune nimic. Mută solnița dintr-o parte în alta.
+> Vino cu noi până la Rast, unchiule. | fara_grup=Roderick | grup=+Roderick@satuc;semn=cine_vine,cina_unchi_vine -> cina_vine
+> Unchiul vine cu noi până la Rast, mamă. | grup=Roderick | semn=cine_vine,cina_unchi_vine -> cina_vine
+> Rămâi cu ea, unchiule. | fara_grup=Roderick | semn=cine_vine -> cina_ramane
+> Rămâi cu ea, unchiule. | grup=Roderick | grup=-Roderick;semn=cine_vine -> cina_ramane
+
+=== cina_vine
+miriam trist: Până la cai, Roderick. Nu mai departe.
+roderick: Până la cai. Pe urmă mă întorc și-ți repar gardul.
+vale (gând): Mama dă din cap și pune solnița la loc.
+-> cina_gata
+
+=== cina_ramane
+roderick: Bine. Te aștept în copac, băiete.
+vale (gând): Așa i-a spus tata lui, când a plecat la paisprezece ani.
+vale (gând): Mama pune solnița la loc.
+-> cina_gata
+
+=== cina_gata sfarsit
+miriam zambet: Luați și pâinile astea, și laptele. Să nu se usuce degeaba.
+! semn=cina;obiect=paine:+2,lapte:+1
+vale (gând): Strângem farfuriile împreună, până târziu.
+! asteapta=21.5

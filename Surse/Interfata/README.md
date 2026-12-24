@@ -465,9 +465,9 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 
 ## Semnele și pasul de acum (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
-- **`Assets/Scripts/Sat/SemneMisiuni.cs`** desenează „!” și „?”. Semnul se socotește din pasul principal (`CarteaJocului.PasulDeAcum`), din `meniuri.semn` și din efectele `misiune=` și `semn=` ale discuțiilor. O misiune nouă în `discutii.txt` își primește semnul singură.
+- **`Assets/Scripts/Sat/SemneMisiuni.cs`** desenează „!” și „?”. Semnul se socotește din pasul principal (`Misiunile`, în `ListaMisiuni.cs`), din `meniuri.semn` și din efectele `misiune=` și `semn=` ale discuțiilor. O misiune nouă în `discutii.txt` își primește semnul singură.
 - **Pe hărți**, semnul stă pe intrarea vederii în care e omul la ora aceea (`PersonajSat.AiciLa`). Pe harta sectorului și pe a Aldenorului nu sunt semne. Marginile de la începutul fișierului (`k_SusMin`, `k_StangaMin`, `k_DreaptaMin`) îl țin departe de plăcuțe.
-- **`Assets/Scripts/Sat/NotaPasului.cs`** e pergamentul de sub monede: foaia din inventarul Actului 1 și scrisul cărții (Caveat). Textul vine din `CarteaJocului`; acolo se schimbă.
+- **`Assets/Scripts/Sat/NotaPasului.cs`** e pergamentul de sub monede: foaia din inventarul Actului 1 și scrisul cărții (Caveat). Textul vine din `Surse/Baum/misiuni_baum.txt`; acolo se schimbă.
 - **Plăcuțele** (`BaraGrupului`): lemnele lângă monede; „(+N de făcut)” vine din `Ratia.CateSePot`; cifra e roșie doar pe drum. Un clic deschide rucsacul.
 - **Panoul evenimentului** (`PanouEveniment`): imaginea e `Assets/Resources/Evenimente/<id>.png`. Fără ea, panoul arată ca înainte. Costurile le scrie `Calatoria.Costuri` din efectele opțiunii, deci nu se mai scriu în text.
 
@@ -480,3 +480,12 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Rația** se face cu ce ai ales; ce lipsește completează jocul, din ce ai mai mult (`Ratia.Propune`). Dacă nu încape, așteaptă la „N-ai loc pentru…”.
 - **Armura e un singur număr**: `Grupul.Membru.ArmuraMax` (a lui, cu nivelul, plus piesele purtate). Îl folosesc ferestrele, cartea și lupta de pe drum. O piesă scoasă și pusă la loc nu repară armura (`SchimbaArmura`).
 - **Imaginile**: cele șapte `ui_slot_*` ale Actului 1, aduse de `Tools/img/interfata_actul1.py`; Roderick și Bram, din `Surse/Revizie25dec/echipament`. Cine nu are A-pose e arătat cu desenul lui din luptă, fără liniile spre locuri.
+
+## Misiunile din date și filele scrise de mână (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **Misiunile** stau în `Surse/Baum/misiuni_baum.txt` și `Surse/Satuc/misiuni.txt`. `SatBuilder` le scrie în `Assets/Resources/Misiuni.asset`, iar `ListaMisiuni.cs` (`Misiunile`) spune ce e început, bifat și de făcut, la fel în sat și pe drumul de aproape. După o schimbare în text, construiește din nou satul.
+- **Un pas bifat rămâne bifat** (semnul `pas:<misiune>/<pas>`). La „Drumul”, un pas făcut îi bifează și pe cei de dinainte. O misiune încheiată își păstrează cuvintele (semnul `scris:...`), chiar dacă grupul se schimbă după aceea.
+- **Pagina Misiuni**: „În lucru” are „Drumul”, cu rombul de aur, și „Pe lângă drum”. În dreapta, deasupra titlului, scrie ce fel de misiune e. O pagină lungă se scrie puțin mai mic, ca să încapă; abia apoi se derulează.
+- **Sub monede** e prinsă misiunea pornită ultima. Din carte, „Prinde pasul ăsta sub monede” alege alta. Când se încheie, revine „Drumul”.
+- **Grupul, Abilitățile și Jurnalul** au același scris: Dancing Script la titluri, Caveat la rest.
+- **De știut pentru salvare**: misiunea prinsă (`Misiunile.Prinde`) nu e un semn; la salvare trebuie scrisă separat.

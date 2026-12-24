@@ -199,6 +199,72 @@ public static class SatBuilder
         foreach (var v in p.vorbe) if (p.RamuraCu(v.ramura) == null) throw new Exception($"vorba of {v.cine}: no branch {v.ramura}");
         foreach (var m in p.meniuri) if (!string.IsNullOrEmpty(m.ramura) && p.RamuraCu(m.ramura) == null) throw new Exception($"menu of {m.cine}: no branch {m.ramura}");
     }
+
+    /// <summary>The missions (Surse/Baum/misiuni_baum.txt has the format at its top), kept in Assets/Resources/Misiuni.asset,
+    /// where every scene finds them.</summary>
+    static List<ListaMisiuni.Misiune> Misiuni(List<string> fisiere)
+    {
+        const string cale = "Assets/Resources/Misiuni.asset";
+        var l = new List<ListaMisiuni.Misiune>();
+        foreach (var fis in fisiere)
+        {
+            int nr = 0;
+            foreach (var raw in File.ReadAllLines(fis, Encoding.UTF8))
+            {
+                nr++;
+                var line = raw.Trim();
+                if (line.Length == 0 || line.StartsWith("#")) continue;
+                int eq = line.IndexOf('=');
+                if (eq <= 0) throw new Exception($"not understood: {fis}:{nr}");
+                string cheie = line.Substring(0, eq).Trim();
+                var f = F(line.Substring(eq + 1));
+                string C(int i) => i < f.Length ? f[i] : "";
+                if (cheie == "misiune")
+                {
+                    if (l.Any(x => x.id == C(0))) throw new Exception($"mission {C(0)} twice, at {fis}:{nr}");
+                    l.Add(new ListaMisiuni.Misiune { id = C(0), titlu = C(1), text = C(2), principala = C(3) == "1", dela = C(4) });
+                    continue;
+                }
+                var cui = C(0).Split('/');
+                var m = l.Find(x => x.id == cui[0]) ?? throw new Exception($"no mission {cui[0]}, at {fis}:{nr}");
+                if (cheie == "pas")
+                {
+                    string id = C(3) != "" ? C(3) : (m.pasi.Count + 1).ToString();
+                    if (m.pasi.Any(x => x.id == id)) throw new Exception($"step {m.id}/{id} twice, at {fis}:{nr}");
+                    m.pasi.Add(new ListaMisiuni.Pas { text = C(1), semne = C(2), id = id, doar = C(4) });
+                    continue;
+                }
+                var v = new ListaMisiuni.Varianta { cere = C(1), text = C(2) };
+                if (v.text == "") throw new Exception($"a text is missing at {fis}:{nr}");
+                if (cui.Length == 1)
+                {
+                    (cheie switch
+                    {
+                        "despre" => m.despre, "ramas" => m.ramas, "ales" => m.ales, "incheiere" => m.incheiere,
+                        _ => throw new Exception($"not understood: {fis}:{nr}"),
+                    }).Add(v);
+                    continue;
+                }
+                var p = m.pasi.Find(x => x.id == cui[1]) ?? throw new Exception($"no step {C(0)}, at {fis}:{nr}");
+                (cheie switch
+                {
+                    "acum" => p.acum, "facut" => p.facut, "sfat" => p.sfat, "ajutor" => p.ajutor, "unde" => p.unde, "cine" => p.cine,
+                    _ => throw new Exception($"not understood: {fis}:{nr}"),
+                }).Add(v);
+            }
+        }
+        var a = AssetDatabase.LoadAssetAtPath<ListaMisiuni>(cale);
+        if (a == null)
+        {
+            a = ScriptableObject.CreateInstance<ListaMisiuni>();
+            AssetDatabase.CreateAsset(a, cale);
+        }
+        a.misiuni = l;
+        EditorUtility.SetDirty(a);
+        AssetDatabase.SaveAssetIfDirty(a);
+        return l;
+    }
+
     static string[] F(string line) => line.Split('|').Select(x => x.Trim()).ToArray();
 
     /// <summary>A line's story condition: its field starting with "?" ("?fara=kaia_plecata"), and the fields without it.</summary>
@@ -468,26 +534,12 @@ public static class SatBuilder
         }
         if (spec.TryGetValue("inceput", out var incv)) poveste.laInceput = incv[0];
         log.Append($"{poveste.oameni.Count} people to talk with, {poveste.ramuri.Count} dialogue branches, {poveste.portrete.Count} portraits; ");
-        foreach (var fis in All(spec, "misiuni"))
-        {
-            var povFis = Read(fis);
-            foreach (var povL in All(povFis, "misiune"))
-            {
-                var povF = F(povL);
-                poveste.misiuni.Add(new PovesteaSat.Misiune { id = povF[0], titlu = povF[1], text = povF[2], principala = povF.Length > 3 && povF[3] == "1" });
-            }
-            foreach (var povL in All(povFis, "pas"))
-            {
-                var povF = F(povL);
-                var povM = poveste.misiuni.Find(x => x.id == povF[0]) ?? throw new Exception("step for no mission " + povF[0]);
-                povM.pasi.Add(new PovesteaSat.Pas { text = povF[1], semne = povF[2] });
-            }
-        }
+        var misiuni = Misiuni(All(spec, "misiuni"));
         foreach (var povD2 in poveste.discutii)
             foreach (var povO in povD2.optiuni)
                 if (!string.IsNullOrEmpty(povO.apoi) && poveste.discutii.All(x => x.id != povO.apoi))
                     throw new Exception($"talk {povD2.id}: option „{povO.text}” goes on with no talk {povO.apoi}");
-        if (poveste.discutii.Count > 0) log.Append($"{poveste.discutii.Count} talks, {poveste.misiuni.Count} missions; ");
+        if (poveste.discutii.Count > 0) log.Append($"{poveste.discutii.Count} talks, {misiuni.Count} missions; ");
 
         var sunete = All(spec, "sound").Select(F).ToDictionary(f => f[0]);
         foreach (var line in All(spec, "view"))

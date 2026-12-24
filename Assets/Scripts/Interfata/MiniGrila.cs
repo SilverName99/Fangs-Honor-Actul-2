@@ -23,9 +23,10 @@ namespace FangsHonor.Interfata
         public static Sprite Chenar;
 
         /// <summary>The two grids side by side, with their labels under them (by default "de unde" and "pe cine").</summary>
-        public static MiniGrila Creeaza(Transform parinte, float celula, TMP_FontAsset font, Color text, string deUnde = "de unde", string peCine = "pe cine")
+        public static MiniGrila Creeaza(Transform parinte, float celula, TMP_FontAsset font, Color text, string deUnde = "de unde", string peCine = "pe cine", float scris = 0f)
         {
             float pas = celula * 1.18f, gap = celula * 1.2f;
+            if (scris <= 0f) scris = celula * 0.78f;   // the labels' letters
             var root = Ui.Nou("MiniGrila", parinte);
             root.sizeDelta = new Vector2(pas * 6f + gap, pas * 2f + celula * 0.9f);
             var g = root.gameObject.AddComponent<MiniGrila>();
@@ -43,15 +44,21 @@ namespace FangsHonor.Interfata
                     aici.enabled = false;
                     g.m_Ei[loc] = Celula(root, new Vector2(pas * 3f + gap + col * pas, y), celula);
                 }
-            var dinT = Ui.Text("De unde", root, deUnde, celula * 0.78f, text, TextAlignmentOptions.Center, font);
-            Ui.Pune(dinT.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(pas * 5f, celula), new Vector2(pas * 1.5f, -pas * 2f));
+            var dinT = Ui.Text("De unde", root, deUnde, scris, text, TextAlignmentOptions.Center, font);
+            Ui.Pune(dinT.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(pas * 5f, Mathf.Max(celula, scris * 1.3f)), new Vector2(pas * 1.5f, -pas * 2f));
             dinT.textWrappingMode = TextWrappingModes.NoWrap;
-            g.m_EtichetaEi = Ui.Text("Pe cine", root, peCine, celula * 0.78f, text, TextAlignmentOptions.Center, font);
-            Ui.Pune(g.m_EtichetaEi.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(pas * 5f, celula), new Vector2(pas * 4.5f + gap, -pas * 2f));
+            g.m_EtichetaEi = Ui.Text("Pe cine", root, peCine, scris, text, TextAlignmentOptions.Center, font);
+            Ui.Pune(g.m_EtichetaEi.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(pas * 5f, Mathf.Max(celula, scris * 1.3f)), new Vector2(pas * 4.5f + gap, -pas * 2f));
             g.m_EtichetaEi.textWrappingMode = TextWrappingModes.NoWrap;
             g.m_Toti = Ui.Imagine("Toti", root, null, new Color(0.75f, 0.15f, 0.1f, 0.9f));
             Ui.Pune(g.m_Toti.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(pas * 3f - (pas - celula), celula * 0.12f), new Vector2(pas * 3f + gap, -pas * 2f + celula * 0.05f));
             return g;
+        }
+
+        /// <summary>Only the squares, without the words under them.</summary>
+        public void FaraNume()
+        {
+            foreach (var t in GetComponentsInChildren<TextMeshProUGUI>()) t.gameObject.SetActive(false);
         }
 
         static UnityEngine.UI.Image Celula(RectTransform root, Vector2 pos, float celula)

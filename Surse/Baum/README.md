@@ -367,3 +367,10 @@ Gândurile și povestirea din Baum sunt la „eu”, cumpărăturile și munca s
 - **Oamenii dintr-o cameră fără imagine de noapte** rămân la fel de luminați ca ea.
 - **Issem** stă puțin mai jos decât în Actul 1 (0.755 în loc de 0.6416): pergamentul cu pasul de acum îi acoperea fața. Gardul din fața lui are un poligon `primplan=` în plus (Claude).
 - După o schimbare la `primplan=` sau `decupaj_ascuns=`, rulează `sat_imagini.py`, apoi construiește satul din nou.
+
+## Misiunile din Baum (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude, de hotărât de autor)
+
+- **`misiuni_baum.txt`**: „Drumul”, pe capitole, și două misiuni pe lângă drum, „Cine bate la ușa bătrânei” și „O farfurie mai puțin”. Formatul e scris sus, în fișier.
+- **`dialoguri_misiuni.txt`**: discuțiile celor două. Se citește înaintea lui `dialoguri.txt`, deci discuțiile lui au întâietate.
+- **Condiții și efecte noi în dialoguri**: `zile=<semn>:2` (au trecut două zile), `merinde=2,1` (două mâncări și o băutură din rucsac), `incredere=<nume>:+1`, `obiect=Pansament:+2`.
+- **Chipul orcului** (`orc_*.png`) e din Actul 1. Perdeaua și patul din fund nu se văd în imaginea colibei; apar doar în poveste.

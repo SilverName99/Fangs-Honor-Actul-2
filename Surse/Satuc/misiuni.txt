@@ -1,23 +1,24 @@
 # Misiunile din sătucul cu cai, date de oameni prin discuții (Surse/Satuc/discutii.txt). PROVIZORII, propuse de Claude,
 # de hotărât de autor. Apar în carte („Misiunile”) când o discuție le pornește (efectul misiune=<id>), iar un pas e
-# bifat când toate semnele lui sunt puse. Misiunea principală („Drumul spre Altaris”) e în CarteaJocului.cs.
+# bifat când toate semnele lui sunt puse. Firul principal și misiunile din Baum: Surse/Baum/misiuni_baum.txt,
+# unde e scris și formatul întreg.
 #
-# misiune=<id>|<titlul>|<despre ce e>|<1 = principală>
+# misiune=<id>|<titlul>|<despre ce e>|<1 = principală>|<cine o dă și unde>
 # pas=<id misiune>|<ce e de făcut>|<semnele care îl bifează, despărțite prin virgulă>
 
-misiune=scrisoarea|Scrisoarea boierului|Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluită pentru sfatul regelui. Scrie în ea cât le dă sătucul orcilor ca să fie lăsat în pace și ce au văzut mesagerii lui pe drum.|0
+misiune=scrisoarea|Scrisoarea boierului|Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluită pentru sfatul regelui. Scrie în ea cât le dă sătucul orcilor ca să fie lăsat în pace și ce au văzut mesagerii lui pe drum.|0|Boierul Dobromir, la Rast
 pas=scrisoarea|Primim scrisoarea boierului.|scrisoare
 pas=scrisoarea|O ducem la Altaris, la sfatul regelui.|ajuns_altaris
 
-misiune=mesagerul|Mesagerul care nu s-a întors|Colm, fratele Tessei, a plecat spre Altaris după seceriș, cu vestea despre orci, și nu s-a mai întors. Ea vrea să afle ce s-a întâmplat cu el.|0
+misiune=mesagerul|Mesagerul care nu s-a întors|Colm, fratele Tessei, a plecat spre Altaris după seceriș, cu vestea despre orci, și nu s-a mai întors. Ea vrea să afle ce s-a întâmplat cu el.|0|Tessa, la casa mesagerilor
 pas=mesagerul|O întrebăm pe Berta, la han, când a plecat ultimul mesager.|stiu_plecarea
 pas=mesagerul|Citim tabla mesagerilor, de pe peretele casei lor.|tabla
 pas=mesagerul|Îi spunem Tessei ce am aflat.|mesagerul_gata
 
-misiune=zimbracul|Zimbracul promis|Zimbracul pe care ni-l dă boierul era promis orcilor, ca bir. Frida, crescătoarea, se teme de ce vor face orcii când vin după el.|0
+misiune=zimbracul|Zimbracul promis|Zimbracul pe care ni-l dă boierul era promis orcilor, ca bir. Frida, crescătoarea, se teme de ce vor face orcii când vin după el.|0|Frida, la țarcul zimbracilor
 pas=zimbracul|Vorbim cu boierul despre bir.|stiu_birul
 pas=zimbracul|Îi spunem Fridei ce am hotărât.|zimbracul_gata
 
-misiune=caii|Caii neliniștiți|De câteva nopți, caii regelui nu se mai liniștesc. Bătrânul Odo, grăjdarul, crede că ceva dă târcoale grajdurilor.|0
+misiune=caii|Caii neliniștiți|De câteva nopți, caii regelui nu se mai liniștesc. Bătrânul Odo, grăjdarul, crede că ceva dă târcoale grajdurilor.|0|Bătrânul Odo, la grajdurile regelui
 pas=caii|Mergem noaptea la gardul cailor, la Grajdurile regelui (între 21 și 5).|urme_vazute
 pas=caii|Îi spunem Bătrânului Odo ce am găsit.|caii_gata

@@ -69,6 +69,20 @@ namespace FangsHonor.Sat
             s_Are[id] = Mathf.Max(0, Cate(id) + cate);
         }
 
+        /// <summary>How many things of a kind (mancare, bautura) the backpack holds.</summary>
+        public static int CateFel(string fel) => Lucruri.Where(l => l.fel == fel).Sum(l => Cate(l.id));
+
+        /// <summary>Gives away <paramref name="cate"/> things of a kind, each time of what there is most of.</summary>
+        public static void Da(string fel, int cate)
+        {
+            for (int i = 0; i < cate; i++)
+            {
+                var l = Lucruri.Where(x => x.fel == fel && Cate(x.id) > 0).OrderByDescending(x => Cate(x.id)).FirstOrDefault();
+                if (l == null) return;
+                s_Are[l.id] = Cate(l.id) - 1;
+            }
+        }
+
         /// <summary>How many rations can be made now of what the backpack holds.</summary>
         public static int CateSePot => Reteta.Min(r => Lucruri.Where(l => l.fel == r.fel).Sum(l => Cate(l.id)) / Mathf.Max(1, r.cate));
 

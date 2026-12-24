@@ -4,7 +4,7 @@ fundal=Surse/Baum/coliba/coliba_interior.png
 noapte_din_zi=1
 
 personaj=morwen|Surse/Baum/coliba/ierbareasa_coliba_interior.png|0.7275|1.0031|0.635|5|23
-personaj=lina|Surse/Baum/coliba/sora_finn_coliba_interior.png|0.5032|0.5328|0.1786|14|18
+personaj=lina|Surse/Baum/coliba/sora_finn_coliba_interior.png|0.5032|0.5328|0.1786|14|18|?fara=orc_spus
 
 # ---- Viața (Claude) ----
 # focul din vatră și aburul din ceaun; felinarul și lumânările; praful din raza ferestrei

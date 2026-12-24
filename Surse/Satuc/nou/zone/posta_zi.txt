@@ -1,0 +1,35 @@
+# Casa mesagerilor de aproape, ziua: ce s-a îndreptat din unealtă la imaginea generată (generate/zona_posta_nanobanana3_gen2.png).
+# Se face cu:  python Tools/img/termina_zona.py <generata> posta.png --reteta posta_zi.txt
+# Punctele sunt pe ecran (1920×1080).
+
+# stâlpul steagului: capătul de jos stătea tăiat drept peste zid; acum intră în spatele pietrei
+copiaza=83,746 91.5,746 91.5,769 83,769|-8,0|-1,1|0|0.6
+copiaza=83,746 91.5,746 91.5,769 83,769|-16,0|1|0|0.6
+copiaza=83,746 91.5,746 91.5,769 83,769|-23,0|-1,1|0|0.6
+# două dungi palide, rămase de o parte și de alta a stâlpului
+clona=57.5,702 62.2,702 62.9,741 57.5,741|-6,0|0.5
+clona=80,702 85,702 85,741 81.3,741|6,0|0.5
+
+# vatra: doar jar, fără flacără (focul de seară îl pune jocul)
+copiaza=521,731 540,731 540,760 521,760|26,30|1|0|2.2
+lumineaza=548,784 570,784 570,806 552,806|0.55|2.5
+lumineaza=560,764 569,764 569,800 562,800|0.6|2
+
+# petele palide de pe pășunile din spate semănau a zăpadă: devin iarbă udă
+stinge=1500,436 1560,424 1700,410 1920,410 1920,474 1700,480 1500,482|0.92
+stinge=1650,484 1745,484 1745,502 1650,502|0.9
+stinge=74,416 125,413.5 162,420 199,437 227,448 260,451 281,448 303,454 332,452 332,464 270,460 200,454 150,448 74,442|0.92|1
+
+# țintele: inelele roșii trase spre cărămiziu (paleta Baumului n-are roșu)
+brun=88,690 340,690 340,862 88,862|11|0.82|0.94
+
+# roata din colțul din stânga: afară din focalizare, mai stinsă
+estompeaza=0,890 50,867 100,851 140,847 180,846 222,851 282,873 322,898 352,925 382,956 402,983 420,1010 432,1033 439,1056 443,1090 0,1090|4.6|0.86
+
+# vatra: ce mai pâlpâia pe buturugă se stinge spre jar
+lumineaza=549,780 562,780 562,799 549,799|0.6|2
+nuanta=546,780 566,780 566,816 546,816|205,96,38|0.5|2
+
+# culoarea și contrastul mărunt, cât la casa lui Finn (35 / 260)
+saturatie=1.2
+claritate=255

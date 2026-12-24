@@ -442,6 +442,13 @@ namespace FangsHonor.Sat
 
         static float Numar(string s) => float.Parse(s.Replace("+", ""), CultureInfo.InvariantCulture);
 
+        // "2,1": two foods and a drink
+        static (int mancare, int bautura) Merinde(string s)
+        {
+            var p = s.Split(',');
+            return (Mathf.RoundToInt(Numar(p[0])), p.Length > 1 ? Mathf.RoundToInt(Numar(p[1])) : 0);
+        }
+
         static bool EInGrup(string cine) => Grupul.Membri.Any(m => m.fisa != null && m.fisa.nume == cine);
 
         /// <summary>The option shows: whoever it needs is in the group.</summary>
@@ -452,6 +459,11 @@ namespace FangsHonor.Sat
         {
             foreach (var kv in Chei(o.cere))
             {
+                if (kv.Key == "merinde")
+                {
+                    var c = Merinde(kv.Value);
+                    if (Ratia.CateFel("mancare") < c.mancare || Ratia.CateFel("bautura") < c.bautura) return "n-ai destule merinde";
+                }
                 if (kv.Key != "ratii" && kv.Key != "monede") continue;   // the story's signs and hours: PovesteaSat
                 int n = Mathf.RoundToInt(Numar(kv.Value));
                 if (kv.Key == "ratii" && Grupul.Ratii < n) return "n-ai destule rații";
@@ -548,8 +560,9 @@ namespace FangsHonor.Sat
                         if (!Povestea.Are("misiune:" + id))
                         {
                             Povestea.Pune("misiune:" + id);
-                            var m = PovesteaSat.MisiuneaCu(id);
-                            linii.Add(($"Misiune nouă: {(m != null ? m.titlu : id)}", true));
+                            var m = Misiunile.Cu(id);
+                            linii.Add(($"În carte: {(m != null ? m.titlu : id)}", true));
+                            Misiunile.Prinde(id);
                         }
                         break;
                     }
@@ -562,7 +575,17 @@ namespace FangsHonor.Sat
                         {
                             var p = o2.Split(':');
                             var l = Ratia.Al(p[0].Trim());
-                            if (l == null || p.Length < 2) continue;
+                            if (p.Length < 2) continue;
+                            if (l == null)
+                            {
+                                // a fight item, by its name (obiect=Pansament:+2)
+                                string lupt = "obiect:" + p[0].Trim();
+                                int cate = Mathf.RoundToInt(Numar(p[1].Trim()));
+                                if (cate <= 0 || Rucsacul.Obiecte == null || !Rucsacul.Obiecte.obiecte.Any(x => x != null && x.nume == p[0].Trim())) continue;
+                                int intra = Rucsacul.Primeste(lupt, cate);
+                                if (intra > 0) linii.Add(($"+{intra} {p[0].Trim()}", true));
+                                continue;
+                            }
                             int n = Mathf.RoundToInt(Numar(p[1].Trim()));
                             int inainte = Ratia.Cate(l.id);
                             if (n > 0) Rucsacul.Primeste(l.id, n);   // as far as it fits; the rest waits
@@ -571,6 +594,27 @@ namespace FangsHonor.Sat
                             if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{Mathf.Abs(d)} {l.nume}", d > 0));
                         }
                         break;
+                    // how much one of the group trusts Vale: incredere=Fratele Elian:+1
+                    case "incredere":
+                    {
+                        int dp = kv.Value.LastIndexOf(':');
+                        if (dp <= 0) break;
+                        string cineva = kv.Value.Substring(0, dp).Trim();
+                        int cu = Mathf.RoundToInt(Numar(kv.Value.Substring(dp + 1).Trim())), avea = Grupul.IncredereaLui(cineva);
+                        Grupul.CresteIncrederea(cineva, cu);
+                        int d = Grupul.IncredereaLui(cineva) - avea;
+                        if (d != 0) linii.Add(($"{cineva} are {(d > 0 ? "mai multă" : "mai puțină")} încredere în tine", d > 0));
+                        break;
+                    }
+                    // food and drink given for a meal, whichever there is most of: merinde=2,1
+                    case "merinde":
+                    {
+                        var c = Merinde(kv.Value);
+                        Ratia.Da("mancare", c.mancare);
+                        Ratia.Da("bautura", c.bautura);
+                        linii.Add(($"−{HartaSectorului.Cate(c.mancare, "mâncare", "mâncări")}, −{HartaSectorului.Cate(c.bautura, "băutură", "băuturi")}", false));
+                        break;
+                    }
                     // who comes with the group: grup=+Roderick@satuc (as far as the hamlet), grup=-Roderick
                     case "grup":
                         foreach (var g in kv.Value.Split(','))

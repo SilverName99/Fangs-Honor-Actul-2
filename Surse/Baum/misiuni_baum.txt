@@ -1,0 +1,203 @@
+# Misiunile care încep în Baum: firul principal („Drumul”), pe capitole, și poveștile de pe lângă drum. PROVIZORII, propuse
+# de Claude, de hotărât de autor: capitolele, pașii și cele două povești vin din recomandarea echipei de poveste
+# (_teste/revizie/date/anexa_poveste.md, părțile 1.3–1.9, 2.3, 2.5 și 8.3); lista de verificat e în poveste_de_verificat.md.
+# Citite de Tools/unity/SatBuilder.cs (misiuni= în Surse/Baum/sat.txt) în Assets/Resources/Misiuni.asset, de unde le ia orice
+# scenă: cartea, pergamentul de sub monede și semnele de peste oameni (Assets/Scripts/Sat/ListaMisiuni.cs).
+#
+# Cum se scriu: cartea e a lui Vale („eu” singur, „noi” cu grupul), pasul de acum la prezent, ce s-a făcut la trecut;
+# fără cuvinte de joc. Nicio vorbă despre taina lui Vale.
+#
+# Formatul (un text e ales după stare: primul care ține; gol la <când> = oricând):
+#   misiune=<id>|<titlul>|<despre ce e>|<1 = principală>|<capitolul, sau omul și locul>
+#   pas=<misiune>|<ce e de făcut>|<semnele care îl bifează, toate>|<id>|<doar când: altfel pasul nu există>
+#     semnele @plecat (pe drum spre Rast sau mai departe) și @ratii (rații cât cere drumul mare) sunt stări ale jocului
+#   acum= / facut= / sfat= / ajutor= / unde= / cine=<misiune>/<pas>|<când>|<textul>
+#     acum: pasul, cât e de făcut; facut: după; sfat: sub el, în carte; ajutor: vorba jocului; unde: pe pergamentul de sub
+#     monede; cine: omul la care duce acum (semnul de peste el)
+#   despre= / ramas= / ales= / incheiere=<misiune>|<când>|<textul>
+# Când: ca la dialoguri (semn=, fara=, azi=, fara_azi=, ora=, grup=, fara_grup=), plus zile=<semn>:<câte zile au trecut>,
+#   stare=@ratii și fara_stare=@ratii.
+# Locuri de umplut: {ratii}, {trebuie} (pe drumul mare), {ocolis}, {convoi}.
+# Un pas se bifează o singură dată și rămâne bifat; la „Drumul”, un pas făcut îi bifează și pe cei de dinainte. Un capitol
+# începe când se încheie cel dinainte.
+
+# ======================================================================== Drumul
+misiune=drum1|Douăzeci și șase de ierni|Azi-noapte am visat un dragon. Osaryon, așa a zis că-l cheamă. M-a trimis la Altaris, să le spun de convoiul orcilor până nu ajunge la ei.|1|capitolul întâi
+
+pas=drum1|Mă trezesc din vis.|trezit|vis|semn=trezit
+facut=drum1/vis||Am visat dragonul. Mi-a spus cum îl cheamă.
+
+pas=drum1|Îi spun Fratelui Elian.|vorbit_elian|elian
+facut=drum1/elian||I-am spus Fratelui Elian. E trezirea, zice. Vine cu mine la capitală.
+sfat=drum1/elian||Dimineața e în biserică. După-amiaza citește pe scări.
+unde=drum1/elian|ora=5-14|E în biserică.
+unde=drum1/elian|ora=14-23|Citește pe scările bisericii.
+unde=drum1/elian||Doarme la biserică, până la 5.
+cine=drum1/elian||elian
+
+pas=drum1|O caut pe Kaia, la focul ei din pădure.|harta_sector7|kaia
+facut=drum1/kaia||Kaia mi-a dat harta ei. Sătucul cu cai e la apus, dincolo de podul de piatră.
+sfat=drum1/kaia||Dimineața e la foc, până la zece. La amiază vânează. După-amiaza e iar la foc.
+unde=drum1/kaia|ora=5-10|E la focul ei din pădure.
+unde=drum1/kaia|ora=10-14|E la vânătoare, până la 14.
+unde=drum1/kaia|ora=14-23|E la focul ei din pădure.
+unde=drum1/kaia||Doarme la focul ei, până la 5.
+cine=drum1/kaia||kaia
+incheiere=drum1|semn=kaia_plecata|Am harta. Kaia a plecat după ai ei.
+incheiere=drum1||Am harta.
+
+misiune=drum2|Merinde și rămas-bun|Fără cai nu ajungem la Altaris înaintea convoiului. Caii sunt la Rast, iar până acolo sunt două drumuri: podul, unde stau orcii, și ocolișul, lung de zece zile.|1|capitolul al doilea
+
+pas=drum2|Hotărăsc cine mai vine cu noi.|cine_vine|cine
+facut=drum2/cine|grup=Roderick,Bram|Unchiul și domnul Bram vin cu noi până la Rast.
+facut=drum2/cine|grup=Roderick|Unchiul vine cu noi până la Rast.
+facut=drum2/cine|grup=Bram|Domnul Bram vine cu noi până la Rast.
+facut=drum2/cine||Fratele Elian și Finn merg cu mine. Restul au de păzit satul.
+sfat=drum2/cine||Fratele Elian și Finn vin sigur. Unchiul e la biserică între 10 și 14, apoi la tavernă. Domnul Bram e la fierărie. Dacă vin și ei, ne trebuie mai multe merinde.
+unde=drum2/cine|ora=10-14|Unchiul e la biserică, domnul Bram la fierărie.
+unde=drum2/cine|ora=14-24|Unchiul e la tavernă.
+unde=drum2/cine||Îi întreb pe unchiul și pe domnul Bram.
+cine=drum2/cine||roderick
+
+pas=drum2|Strâng rații|@ratii|ratii
+acum=drum2/ratii||Strâng rații: una de om pe zi ({ratii} din {trebuie}).
+facut=drum2/ratii||Am strâns rații pentru drum.
+sfat=drum2/ratii||Pe la pod ne trebuie cam {trebuie}. Pe ocoliș, cam {ocolis}. Mama coace dimineața, până la unsprezece. Sub prelata de la poartă a rămas ce au strâns orcii.
+ajutor=drum2/ratii||Rațiile se fac în Inventar (I).
+unde=drum2/ratii||Se fac în Inventar (I).
+
+pas=drum2|Plecăm spre Rast.|@plecat|plecare
+facut=drum2/plecare||Am plecat din Baum.
+sfat=drum2/plecare|fara_stare=@ratii|Pentru câți suntem acum, pe la pod ne trebuie cam {trebuie} rații, iar pe ocoliș, cam {ocolis}. Avem {ratii}.
+sfat=drum2/plecare||Pe la pod sunt cam trei zile și jumătate. Pe ocoliș, cam zece.
+ajutor=drum2/plecare||Se pleacă de pe harta Sectorului 7: alege Rastul.
+unde=drum2/plecare|fara_stare=@ratii|Avem {ratii} din {trebuie} rații.
+unde=drum2/plecare||De pe harta Sectorului 7.
+incheiere=drum2||Am plecat spre Rast.
+
+misiune=drum3|Până la stația de cai|Kaia zice că la Rast e stația de cai a regelui. De acolo mergem călare.|1|capitolul al treilea
+
+pas=drum3|Trecem podul.|pod_liber|pod|semn=pod_liber
+facut=drum3/pod||Am bătut garnizoana de la podul de piatră. Drumul mare e liber.
+
+pas=drum3|Ajungem la Rast, sătucul cu cai.|ajuns_satuc|rast
+facut=drum3/rast||Am ajuns la Rast.
+sfat=drum3/rast|semn=pod_liber|Podul e liber. Pe drumul mare sunt cam trei zile și jumătate din Baum.
+sfat=drum3/rast||Pe la pod, peste orcii care îl țin, sunt cam trei zile și jumătate. Pe ocoliș, cam zece.
+unde=drum3/rast|semn=pod_liber|Podul e liber: pe drumul mare.
+unde=drum3/rast||Pe la pod sau pe ocoliș.
+incheiere=drum3||Am ajuns la caii regelui.
+
+misiune=drum4|Caii regelui|De la Rast plecau mesagerii regelui spre Altaris. Ultimii trei nu s-au mai întors. Boierul Dobromir răspunde de stație.|1|capitolul al patrulea
+
+pas=drum4|Vorbim cu boierul despre cai.|animale|boier
+facut=drum4/boier||Boierul ne-a dat un cal și un zimbrac.
+sfat=drum4/boier||E în curtea lui, între 8 și 20.
+unde=drum4/boier|ora=8-20|E în curtea lui.
+unde=drum4/boier||Ne primește de la 8 la 20.
+cine=drum4/boier||boier
+
+pas=drum4|Ajungem la Altaris înaintea convoiului.|ajuns_altaris|altaris
+sfat=drum4/altaris||Convoiul mai are cam {convoi}.
+unde=drum4/altaris||Convoiul mai are cam {convoi}.
+
+# ======================================================================== Pe lângă drum
+# ---- „Cine bate la ușa bătrânei” (anexa, 2.3 și 7a); discuțiile: Surse/Baum/dialoguri_misiuni.txt
+misiune=usa_batranei|Cine bate la ușa bătrânei|Linei i-a scăpat că Bătrâna Morwen are un bolnav care sforăie ca un urs. Și că n-are voie să spună.|0|Bătrâna Morwen, la colibă
+despre=usa_batranei|semn=perdea_trasa|Linei i-a scăpat că Bătrâna Morwen are un bolnav care sforăie ca un urs. După perdea era orcul de la poartă, cu o săgeată în coapsă și cu umărul ars de lumină. Bătrâna zice că ea deschide cui bate.
+
+pas=usa_batranei|O întreb pe Bătrâna Morwen cine e bolnavul.|perdea_trasa|perdea
+facut=usa_batranei/perdea||Am lăsat sabia la prag și am tras perdeaua.
+sfat=usa_batranei/perdea||După-amiaza, între 14 și 18, e la colibă cu Lina.
+unde=usa_batranei/perdea|ora=14-18|E la colibă, cu Lina.
+unde=usa_batranei/perdea||La colibă, între 14 și 18.
+cine=usa_batranei/perdea|ora=14-18|morwen
+
+pas=usa_batranei|Îi dau apă.|orc_pod_spus|apa|semn=orc_pod_spus
+facut=usa_batranei/apa||I-am dat apă. Zice că la ei am de-acum un nume. Mi-l spune când stă în picioare.
+
+pas=usa_batranei|Hotărăsc ce fac cu orcul.|orc_hotarat|hotarare
+acum=usa_batranei/hotarare|semn=elian_chemat|Îl aduc pe Fratele Elian la colibă.
+facut=usa_batranei/hotarare|semn=orc_spus|I-am spus unchiului. Până seara, orcul era spânzurat la poartă.
+facut=usa_batranei/hotarare|semn=orc_lasat|L-am lăsat unde era. Am zis că nu e treaba mea.
+facut=usa_batranei/hotarare||L-am adus pe Fratele Elian.
+sfat=usa_batranei/hotarare|semn=elian_chemat|Dimineața e în biserică. După-amiaza citește pe scări.
+sfat=usa_batranei/hotarare||Arsura e de la lumina Fratelui Elian: doar el o poate stinge. Iar unchiul ar vrea să știe ce zace la trei sute de pași de tavernă.
+unde=usa_batranei/hotarare|semn=elian_chemat;ora=5-14|E în biserică.
+unde=usa_batranei/hotarare|semn=elian_chemat;ora=14-21|Citește pe scările bisericii.
+unde=usa_batranei/hotarare|semn=elian_chemat|Mâine, la biserică.
+unde=usa_batranei/hotarare||Îi spun Bătrânei Morwen sau unchiului.
+cine=usa_batranei/hotarare|semn=elian_chemat;ora=5-21|elian
+cine=usa_batranei/hotarare|fara=elian_chemat|morwen,roderick
+
+pas=usa_batranei|Intru cu Fratele Elian la bolnav.|orc_vindecat|lumina|semn=elian_vine
+facut=usa_batranei/lumina||Fratele Elian a stins arsura fără o vorbă. Îi tremurau mâinile.
+unde=usa_batranei/lumina||La coliba Bătrânei Morwen.
+sfat=usa_batranei/lumina||Bătrâna Morwen ne așteaptă la colibă.
+cine=usa_batranei/lumina||morwen
+
+pas=usa_batranei|Trec mâine pe la Bătrâna Morwen.|usa_gata|capat
+acum=usa_batranei/capat|semn=orc_lasat;zile=orc_lasat:2|Trec pe la Bătrâna Morwen.
+acum=usa_batranei/capat|semn=orc_lasat;zile=orc_lasat:1|Trec mâine pe la Bătrâna Morwen.
+acum=usa_batranei/capat|semn=orc_lasat|Trec peste două zile pe la Bătrâna Morwen.
+acum=usa_batranei/capat|semn=orc_vindecat;fara_azi=orc_vindecat|Trec pe la Bătrâna Morwen.
+acum=usa_batranei/capat|semn=orc_spus;fara_azi=orc_spus|Trec pe la Bătrâna Morwen.
+facut=usa_batranei/capat|semn=orc_vindecat|A doua zi dimineața, patul era gol. La ușa bătrânei, un iepure.
+facut=usa_batranei/capat|semn=orc_spus|Bătrâna Morwen nu mi-a mai dat bună ziua.
+facut=usa_batranei/capat||A treia zi, patul era gol. Bătrâna n-a vrut să-mi spună mai mult.
+unde=usa_batranei/capat|ora=5-23|E la colibă toată ziua.
+unde=usa_batranei/capat||Doarme, până la 5.
+cine=usa_batranei/capat|semn=orc_lasat;zile=orc_lasat:2|morwen
+cine=usa_batranei/capat|semn=orc_vindecat;fara_azi=orc_vindecat|morwen
+cine=usa_batranei/capat|semn=orc_spus;fara_azi=orc_spus|morwen
+incheiere=usa_batranei|semn=orc_vindecat|A plecat pe picioarele lui.
+incheiere=usa_batranei|semn=orc_spus|Unchiul zice că am făcut ce trebuia.
+incheiere=usa_batranei||N-am întrebat încotro.
+ramas=usa_batranei|semn=orc_vindecat,orc_pod_spus|Am aflat: la podul de piatră stau patru, iar cel care aruncă stă în spate. Mi-a rămas: două pansamente muiate în mușețel. Și „să nu mai vii cu fier”.
+ramas=usa_batranei|semn=orc_vindecat|Mi-a rămas: două pansamente muiate în mușețel. Și „să nu mai vii cu fier”.
+ramas=usa_batranei|semn=orc_pod_spus|Am aflat: la podul de piatră stau patru, iar cel care aruncă stă în spate.
+ales=usa_batranei|semn=usa_gata,orc_vindecat|. . . . . . . . . . . .
+
+# ---- „O farfurie mai puțin” (anexa, 2.5)
+misiune=farfuria|O farfurie mai puțin|Mama a scos patru farfurii și a dus una înapoi. Vrea să-i vadă o dată la masa ei pe cei cu care plec. Să știe cui mă dă.|0|Mama, acasă, în bucătărie
+
+pas=farfuria|Îl chem pe Fratele Elian.|masa_elian|elian
+facut=farfuria/elian||Fratele Elian vine. Zice că nu predică la masă.
+sfat=farfuria/elian||Dimineața e în biserică. După-amiaza citește pe scări.
+unde=farfuria/elian|ora=5-14|E în biserică.
+unde=farfuria/elian|ora=14-23|E pe scările bisericii.
+unde=farfuria/elian||Doarme la biserică, până la 5.
+cine=farfuria/elian||elian
+
+pas=farfuria|Îl chem pe Finn.|masa_finn|finn
+facut=farfuria/finn||Finn vine. Dacă îl lăsam, venea de acum.
+sfat=farfuria/finn||Dimineața e la câmp, la Fermierul Issem. După 13 e acasă.
+unde=farfuria/finn|ora=8-13|E la câmp, la Fermierul Issem.
+unde=farfuria/finn|ora=13-23|E acasă, la Margine.
+unde=farfuria/finn||Dimineața, acasă sau la câmp.
+cine=farfuria/finn||finn
+
+pas=farfuria|Îl chem pe unchiul.|masa_unchi|unchiul
+facut=farfuria/unchiul||Unchiul vine, cu cămașa curată.
+sfat=farfuria/unchiul||Între 10 și 14 e în biserică, apoi la tavernă.
+unde=farfuria/unchiul|ora=10-14|E în biserică.
+unde=farfuria/unchiul|ora=14-24|E la tavernă.
+unde=farfuria/unchiul||De la 10, în biserică.
+cine=farfuria/unchiul||roderick
+
+pas=farfuria|Aduc ceva de pus în oală.|masa_merinde|oala
+facut=farfuria/oala||Am adus ceva de pus în oală.
+sfat=farfuria/oala||Două mâncări și o băutură, din rucsac. Mama e în bucătărie dimineața, până la 11, și seara, după 18.
+unde=farfuria/oala||Două mâncări și o băutură, la mama.
+cine=farfuria/oala|ora=7-11|miriam
+cine=farfuria/oala|ora=18-23|miriam
+
+pas=farfuria|Stăm la masă.|cina|cina
+facut=farfuria/cina|semn=cina_unchi_vine|Am stat o dată toți la masă. Unchiul vine cu noi până la Rast, iar mama rămâne singură până se întoarce.
+facut=farfuria/cina||Am stat o dată toți la masă. Unchiul rămâne cu mama.
+sfat=farfuria/cina||Seara, între 18 și 21, în bucătărie.
+unde=farfuria/cina|ora=18-21|Acum, în bucătărie.
+unde=farfuria/cina||Seara, între 18 și 21, în bucătărie.
+cine=farfuria/cina|ora=18-21|miriam
+incheiere=farfuria||Am ridicat farfuriile împreună.
+ramas=farfuria||Mi-a rămas: două pâini și un ulcior de lapte, pentru drum. Lui Finn: „Tu ai grijă să mănânce.” Fratelui Elian: „Să mi-l aduci întreg.”
