@@ -279,12 +279,13 @@ namespace FangsHonor.Lupta
                 m_Crit[i].sprite = tema != null ? tema.crit : null;
                 var n = m_Numere[i];
                 var ri = arata[i];
+                bool nuPrinde = !loveste && ri.prinderea != Prinderea.Prinde;   // it reached him, but what it leaves does not catch (Dezmeticire)
                 n.text = ri.doarArata ? "" : ri.ratat ? "Ratat" : ri.oprit ? "Oprit" : ri.vindecat > 0 ? $"+{ri.vindecat}" : a.RefaceArmura ? (ri.armura > 0 ? $"+{ri.armura}" : "Întreagă")
-                       : !loveste ? (a.toateDeodata && i > 0 ? "" : a.efect == Efect.Orbit ? "Orbire" : a.efect == Efect.Ingrozit ? "Groază" : a.efect == Efect.Vanat ? "Semnul vânătoarei" : "") : ri.dauna.ToString();   // on all at once: the word once
-                n.color = ri.ratat ? new Color(0.92f, 0.9f, 0.84f) : ri.oprit ? new Color(1f, 0.86f, 0.45f) : ri.vindecat > 0 ? new Color(0.55f, 0.95f, 0.45f)
+                       : nuPrinde ? "Nu prinde" : !loveste ? (a.toateDeodata && i > 0 ? "" : a.efect == Efect.Orbit ? "Orbire" : a.efect == Efect.Ingrozit ? "Groază" : a.efect == Efect.Vanat ? "Semnul vânătoarei" : "") : ri.dauna.ToString();   // on all at once: the word once
+                n.color = ri.ratat || nuPrinde ? new Color(0.92f, 0.9f, 0.84f) : ri.oprit ? new Color(1f, 0.86f, 0.45f) : ri.vindecat > 0 ? new Color(0.55f, 0.95f, 0.45f)
                         : a.RefaceArmura ? LuptaPeRunde.CuloareArmura
                         : !loveste ? new Color(1f, 0.96f, 0.78f) : ri.critic ? new Color(1f, 0.62f, 0.14f) : new Color(0.96f, 0.22f, 0.12f);
-                n.fontSize = ri.ratat ? 11f : ri.oprit ? 14f : ri.vindecat > 0 ? 19f : a.RefaceArmura ? (ri.armura > 0 ? 19f : 13f) : !loveste ? 13f : ri.critic ? 22f : 19f;
+                n.fontSize = ri.ratat || nuPrinde ? 11f : ri.oprit ? 14f : ri.vindecat > 0 ? 19f : a.RefaceArmura ? (ri.armura > 0 ? 19f : 13f) : !loveste ? 13f : ri.critic ? 22f : 19f;
             }
             bool cuLumina = m_Lumina.Incepe(a, atacator.aliat ? 1f : -1f, arata, peSine);
             // on himself: the health or armour given back over his own head (Zidul: the armour it adds)

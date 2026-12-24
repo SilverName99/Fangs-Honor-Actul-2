@@ -11,10 +11,10 @@ namespace FangsHonor.Lupta
     /// <summary>
     /// The fight in rounds, as in DD: in each round everyone acts once, in the order of their speed (plus a small roll,
     /// as in DD, so equals do not always go the same way). On Vale's turn the player chooses an ability and a target in
-    /// the interface (or Wait, which skips the turn, Swap places, Flee; an item is free, as in DD; there is no Defend,
-    /// decided by the author: armour instead); the enemies attack by themselves. What an
-    /// ability left on someone counts down at the start of each of his turns (bleeding strikes then; a stunned one loses
-    /// the turn). Fallen enemies fade away; the group's fallen stay on the field, lying, till the fight ends (decided by
+    /// the interface (or Wait, which skips the turn, Swap places, Flee; one item a turn is free, before the ability; there
+    /// is no Defend, decided by the author: armour instead); the enemies attack by themselves. What an
+    /// ability left on someone counts down at the start of each of his turns (a wound takes health then; a stunned one loses
+    /// the turn, and can't be stunned again till the end of his next). Fallen enemies fade away; the group's fallen stay on the field, lying, till the fight ends (decided by
     /// the author), so Vindecarea can raise them; when one falls, only those behind him on his line step forward, one
     /// place each, and his body goes behind them. Each round moves the day's
     /// hour on by 10 minutes, so the light changes slowly. The fight ends when one side has no one left.
@@ -46,10 +46,14 @@ namespace FangsHonor.Lupta
         bool m_Gata;
         readonly List<InLupta> m_Ordine = new List<InLupta>();
 
-        // what is on the one at turn that changes his own blows: it counts down after his turn, not before it, so "2 rounds"
-        // are two of his blows (what is put on him during the turn is not here, so it does not count this one)
+        // what is on the one at turn and counts down after his turn, not before it (what is put on him during the turn is not
+        // here, so it does not count this one): what changes his own blows, so "2 rounds" are two of them, and what keeps his
+        // turn after one lost
         readonly List<Stare> m_DupaTura = new List<Stare>();
-        static bool SchimbaLovitura(Efect e) => e == Efect.Atac || e == Efect.Incurajare || e == Efect.Ingrozit;
+        static bool ScadeDupaTura(Efect e) => e == Efect.Atac || e == Efect.Incurajare || e == Efect.Ingrozit || e == Efect.Dezmeticire;
+
+        // one item a turn, before the ability (accepted by the author, 23 December 2026)
+        bool m_ObiectFolosit;
 
         // for the page at the end: how each of ours came into the fight, and the items used
         readonly Dictionary<InLupta, (int viata, int armura)> m_Inainte = new Dictionary<InLupta, (int, int)>();
@@ -140,28 +144,23 @@ namespace FangsHonor.Lupta
             // his guard over a comrade ends as his own turn comes (Garda)
             foreach (var o in asezare.aliatiPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
             foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
-            // what is on him counts down; bleeding strikes, stun takes the turn
+            // what is on him counts down; a wound takes health, stun takes the turn
             bool ametit = false, orbit = false;
             m_DupaTura.Clear();
             foreach (var s in new List<Stare>(l.stari))
             {
-                if (SchimbaLovitura(s.efect)) { m_DupaTura.Add(s); continue; }
-                // the guard ends with his guard's turn; the shield when it stops a blow; the sure critical with his next knife
-                if (s.efect == Efect.Aparat || s.efect == Efect.ScutLumina || s.efect == Efect.CriticSigur) continue;
-                if (s.efect == Efect.Sangerare)
+                if (ScadeDupaTura(s.efect)) { m_DupaTura.Add(s); continue; }
+                // the guard ends with his guard's turn; the sure critical with his next knife
+                if (s.efect == Efect.Aparat || s.efect == Efect.CriticSigur) continue;
+                if (Socoteala.Rana(s.efect))
                 {
-                    // stopped by his armour: what the armour lost, in its colour (it used to say "−0")
-                    int p = l.IaDauna(s.tarie);
-                    if (p > 0) ui.Numar(l, $"−{p}", new Color(0.9f, 0.15f, 0.1f));
-                    else ui.Numar(l, $"−{s.tarie} armură", CuloareArmura, 26f);
+                    // a wound takes its number, straight from his health, and its number goes down by one
+                    if (l.Viu) ui.Numar(l, $"−{l.PierdeDinViata(s.tarie)}", s.efect == Efect.Otrava ? CuloareOtrava : CuloareSange);
+                    s.runde = --s.tarie;
+                    continue;
                 }
-                if (s.efect == Efect.Otrava)   // poison: straight from his health, through the armour
-                {
-                    int p = l.PierdeDinViata(s.tarie);
-                    ui.Numar(l, $"−{p}", CuloareOtrava);
-                }
-                if (s.efect == Efect.Ametire || s.efect == Efect.Orbit) { ametit = true; orbit |= s.efect == Efect.Orbit; }
-                s.runde--;
+                if (Socoteala.IaTura(s.efect)) { ametit = true; orbit |= s.efect == Efect.Orbit; }
+                if (s.runde < Socoteala.FaraTermen) s.runde--;
             }
             l.stari.RemoveAll(s => s.runde <= 0);
             ui.CelLaRand(l, false);
@@ -175,6 +174,7 @@ namespace FangsHonor.Lupta
             {
                 ui.Numar(l, orbit ? "Orbire" : "Amețeală", new Color(1f, 0.85f, 0.4f), 30f);
                 ui.CeFace($"{l.NumeInFraza} e {(orbit ? "orbit" : "amețit")}: pierde tura");
+                l.PuneStare(Efect.Dezmeticire, 1, 0);   // not one turn after another: till the end of his next one
                 yield return new WaitForSeconds(1.4f);
                 yield break;
             }
@@ -186,6 +186,7 @@ namespace FangsHonor.Lupta
         {
             m_Aleasa = null;
             m_DeFacut = null;
+            m_ObiectFolosit = false;
             ui.CelLaRand(l, true);
             while (m_DeFacut == null && !m_Gata) yield return null;
             if (m_Gata) yield break;
@@ -316,6 +317,11 @@ namespace FangsHonor.Lupta
         {
             // on the player's turn, on the comrade chosen on the left (clicked on; asked by the author), or the one at turn
             if (m_Curent == null || !m_Curent.aliat || ui.obiecte == null || i >= ui.cateObiecte.Count || ui.cateObiecte[i] <= 0) return;
+            if (m_ObiectFolosit)
+            {
+                ui.Numar(m_Curent, "Un singur obiect pe tură", new Color(0.9f, 0.85f, 0.75f), 26f);
+                return;
+            }
             var c = ui.Selectat;
             if (c == null || !c.aliat || !c.Viu) c = m_Curent;
             var o = ui.obiecte.obiecte[i];
@@ -334,6 +340,7 @@ namespace FangsHonor.Lupta
                 ui.Numar(c, nu, new Color(0.9f, 0.85f, 0.75f), 26f);
                 return;
             }
+            m_ObiectFolosit = true;
             ui.cateObiecte[i]--;
             m_Folosite[i] = (m_Folosite.TryGetValue(i, out int cate) ? cate : 0) + 1;
             if (PeDrum) Grupul.PuneObiecte(o, ui.cateObiecte[i]);   // gone from the backpack too (not in a try-out from F2)
@@ -351,9 +358,9 @@ namespace FangsHonor.Lupta
                     else ui.Numar(c, "Nu mai sângerează", new Color(0.45f, 0.9f, 0.4f), 26f);
                     break;
                 case EfectObiect.Vigoare:
-                    c.PuneStare(Efect.Incurajare, k_RundeVigoare, o.tarie);
-                    if (c == m_Curent) m_DupaTura.Add(c.stari[c.stari.Count - 1]);   // drunk before his blow: this turn counts
-                    ui.Numar(c, "Curaj", new Color(1f, 0.85f, 0.4f), 30f);
+                    var curaj = c.PuneStare(Efect.Incurajare, k_RundeVigoare, o.tarie);
+                    if (curaj != null && c == m_Curent && !m_DupaTura.Contains(curaj)) m_DupaTura.Add(curaj);   // drunk before his blow: this turn counts
+                    ui.Numar(c, curaj != null ? "Curaj" : "Groaza a trecut", new Color(1f, 0.85f, 0.4f), 30f);
                     break;
             }
             ui.Actualizeaza();
@@ -369,6 +376,8 @@ namespace FangsHonor.Lupta
             public int dauna;
             /// <summary>The blow was stopped by his shield of light (Scutul de lumină): no damage, nothing left on him.</summary>
             public bool oprit;
+            /// <summary>Why what the ability leaves does not catch on him (<see cref="Socoteala.SePrinde"/>).</summary>
+            public Prinderea prinderea;
             /// <summary>Health given back (Vindecarea); <see cref="ridicat"/>: he was fallen and stands up again.</summary>
             public int vindecat;
             public bool ridicat;
@@ -380,6 +389,9 @@ namespace FangsHonor.Lupta
 
         /// <summary>The colour of armour numbers: cold steel.</summary>
         public static readonly Color CuloareArmura = new Color(0.74f, 0.84f, 0.95f);
+
+        /// <summary>The colour of the health a bleeding wound takes.</summary>
+        public static readonly Color CuloareSange = new Color(0.9f, 0.15f, 0.1f);
 
         /// <summary>The colour of poison (its numbers, the poisoned one's tint): a sickly green.</summary>
         public static readonly Color CuloareOtrava = new Color(0.62f, 0.92f, 0.22f);
@@ -438,13 +450,13 @@ namespace FangsHonor.Lupta
                         t.IaDauna(r.dauna);
                         t.lovitRundaAsta = true;
                     }
-                    if (t.Viu && a.efect != Efect.Niciunul) t.PuneStare(a.efect, a.efectRunde, a.efectTarie);
+                    Lasa(cine, a, r);
                 }
                 else if (a.efect == Efect.Aparat)
                 {
                     // Garda: the comrade is guarded until the user's next turn, and the user has more armour meanwhile
-                    t.PuneStare(Efect.Aparat, 1, 0, cine);
-                    cine.PuneStare(Efect.Garda, 1, a.efectTarie);
+                    t.PuneStare(Efect.Aparat, 1, 0, cine, a);
+                    cine.PuneStare(Efect.Garda, 1, a.efectTarie, cine, a);
                     ui.Numar(cine, $"+{a.efectTarie} armură", new Color(0.8f, 0.82f, 0.86f), 26f);
                     if (lovitura == null) ui.Numar(t, a.nume, new Color(1f, 0.85f, 0.4f), 28f);
                 }
@@ -466,9 +478,9 @@ namespace FangsHonor.Lupta
                         t.RefaArmura(r.armura);
                         if (lovitura == null) ui.Numar(t, r.armura > 0 ? $"+{r.armura} armură" : "Armura e întreagă", CuloareArmura, 26f);
                     }
-                    if (a.efect == Efect.Zid) t.PuneStare(Efect.Garda, a.efectRunde, a.efectTarie);   // Zidul: armour more while it stands
-                    if (a.efect == Efect.Umbra) t.PuneStare(Efect.CriticSigur, 1, 0);   // Pas în umbră: and his next knife surely critical
-                    t.PuneStare(a.efect, a.efectRunde, a.efectTarie);
+                    if (a.efect == Efect.Zid) t.PuneStare(Efect.Garda, a.efectRunde, a.efectTarie, cine, a);   // Zidul: armour more while it stands
+                    if (a.efect == Efect.Umbra) t.PuneStare(Efect.CriticSigur, 1, 0, cine, a);   // Pas în umbră: and his next knife surely critical
+                    Lasa(cine, a, r);
                     if (lovitura == null) ui.Numar(t, a.nume, new Color(1f, 0.85f, 0.4f), 28f);
                 }
             }
@@ -484,7 +496,7 @@ namespace FangsHonor.Lupta
                     {
                         cine.IaDauna(rr.dauna);
                         cine.lovitRundaAsta = true;
-                        if (cine.Viu && rip.cu.efect != Efect.Niciunul) cine.PuneStare(rip.cu.efect, rip.cu.efectRunde, rip.cu.efectTarie);
+                        Lasa(rip.cine, rip.cu, rr);
                     }
                 }
             }
@@ -515,6 +527,15 @@ namespace FangsHonor.Lupta
 
             // a step back into the shadows after it (Pas în umbră): he withdraws one column on his line
             if (a.inapoi > 0 && cine.Viu && !raspuns) yield return Retrage(cine, a.inapoi);
+        }
+
+        /// <summary>Leaves on the one it reached what the ability leaves, if it catches (the roll settled that); his courage
+        /// and a fright only put each other out.</summary>
+        void Lasa(InLupta cine, Abilitate a, Rezultat r)
+        {
+            if (a.efect == Efect.Niciunul || r.prinderea != Prinderea.Prinde || !r.tinta.Viu) return;
+            if (r.tinta.PuneStare(a.efect, a.efectRunde, Socoteala.Tarie(a, r.critic), cine, a) == null)
+                ui.Numar(r.tinta, "Anulat", new Color(0.9f, 0.85f, 0.75f), 28f);
         }
 
         /// <summary>
@@ -560,6 +581,7 @@ namespace FangsHonor.Lupta
                     r.critic = UnityEngine.Random.Range(0, 100) < Socoteala.Critic(cine, a);
                     r.dauna = Socoteala.Dauna(cine, a, t, zar, r.critic, parte);
                 }
+                if (!r.ratat && !r.oprit) r.prinderea = Socoteala.SePrinde(t, a, t.PierdeViata(r.dauna));
             }
             if (a.Vindeca)
             {

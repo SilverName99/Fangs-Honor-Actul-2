@@ -3,15 +3,20 @@ using UnityEngine;
 
 namespace FangsHonor.Lupta
 {
-    /// <summary>Something an ability left on a fighter, for a few more rounds.</summary>
+    /// <summary>Something an ability left on a fighter, for a few more rounds (a wound: as many as its number).</summary>
     [System.Serializable]
     public class Stare
     {
         public Efect efect;
         public int runde;
         public int tarie;
-        /// <summary>For <see cref="Efect.Aparat"/>: the comrade who takes his blows.</summary>
+        /// <summary>Who left it on him (null: the camp, the road, the fight itself); for <see cref="Efect.Aparat"/>, the
+        /// comrade who takes his blows.</summary>
         public InLupta dinPartea;
+        /// <summary>The ability that left it, or null.</summary>
+        public Abilitate cu;
+        /// <summary>A wound he came into the fight with (Sat.TreburiTabara). One got here, or added to it here, is not.</summary>
+        public bool purtata;
     }
 
     /// <summary>
@@ -110,11 +115,13 @@ namespace FangsHonor.Lupta
         /// <summary>His armour now, with the guard on him.</summary>
         public int Armura => armura + Suma(Efect.Garda);
 
-        /// <summary>How much more damage he does, in percent (Strigătul Străjii).</summary>
-        public int AtacInPlus => Suma(Efect.Atac) - Suma(Efect.Ingrozit) + atacTabara;   // and less when Ember's roar shook him
+        /// <summary>How much more damage he does, in percent: all that is on him added up (Strigătul Străjii, the edge Bram
+        /// put on the weapons, less Ember's roar), but never over <see cref="Socoteala.PlafonAtac"/>, up or down.</summary>
+        public int AtacInPlus => Mathf.Clamp(Suma(Efect.Atac) - Suma(Efect.Ingrozit) + atacTabara, -Socoteala.PlafonAtac, Socoteala.PlafonAtac);
 
-        /// <summary>How much more damage he takes, in percent (the dragon's mark).</summary>
-        public int DaunaInPlus => Suma(Efect.Marcat) + Suma(Efect.Vanat) + Suma(Efect.PrinsInSomn);   // and the hunter's sign, and caught asleep
+        /// <summary>How much more damage he takes, in percent: the largest of what is on him (the hunter's sign, caught
+        /// asleep), not their sum.</summary>
+        public int DaunaInPlus => Mathf.Max(Suma(Efect.Marcat), Mathf.Max(Suma(Efect.Vanat), Suma(Efect.PrinsInSomn)));
 
         /// <summary>Takes damage: the guard goes first, then the armour, then health. Returns the health lost.</summary>
         public int IaDauna(int dauna)
@@ -136,7 +143,7 @@ namespace FangsHonor.Lupta
             return pierdut;
         }
 
-        /// <summary>Poison (Cuțitul otrăvit) takes health straight away: neither the guard nor the armour stop it. Returns
+        /// <summary>A wound (bleeding, poison) takes health straight away: neither the guard nor the armour stop it. Returns
         /// the health lost.</summary>
         public int PierdeDinViata(int cat)
         {
@@ -149,13 +156,33 @@ namespace FangsHonor.Lupta
         /// without taking it.</summary>
         public int PierdeViata(int dauna) => Mathf.Min(viata, Mathf.Max(0, dauna - Suma(Efect.Garda) - armura));
 
-        /// <summary>Puts an effect on him (a new one of the same kind takes the place of the old one).</summary>
-        public void PuneStare(Efect e, int runde, int tarie, InLupta dinPartea = null)
+        /// <summary>
+        /// Puts an effect on him. A wound adds to the one of its kind, up to <see cref="Socoteala.RanaMax"/>; a new guard
+        /// takes the place of the old one; of anything else he already has, the greater strength and the more rounds stay.
+        /// Opposites put each other out (<see cref="Socoteala.Opusa"/>). Returns what is on him now, or null when they did.
+        /// </summary>
+        public Stare PuneStare(Efect e, int runde, int tarie, InLupta dinPartea = null, Abilitate cu = null)
         {
-            if (e == Efect.Niciunul) return;
-            stari.RemoveAll(s => s.efect == e);
-            stari.Add(new Stare { efect = e, runde = runde, tarie = tarie, dinPartea = dinPartea });
+            if (e == Efect.Niciunul || stari.RemoveAll(s => s.efect == Socoteala.Opusa(e)) > 0) return null;
+            var veche = stari.Find(s => s.efect == e);
+            if (Socoteala.Rana(e)) runde = tarie = Mathf.Min(Socoteala.RanaMax, tarie + (veche != null ? veche.tarie : 0));
+            else if (veche != null && e != Efect.Aparat)
+            {
+                tarie = Mathf.Max(tarie, veche.tarie);
+                if (veche.runde > runde)   // it stays the old one: his turn may be counting it down now
+                {
+                    veche.tarie = tarie;
+                    return veche;
+                }
+            }
+            stari.Remove(veche);
+            var noua = new Stare { efect = e, runde = runde, tarie = tarie, dinPartea = dinPartea, cu = cu };
+            stari.Add(noua);
+            return noua;
         }
+
+        /// <summary>Whether he has a wound of this kind got in this fight, not just the one he came with.</summary>
+        public bool RanitAici(Efect e) => stari.Exists(s => s.efect == e && !s.purtata);
 
         /// <summary>Who takes the blows meant for him now (a guarding comrade still standing), or himself.</summary>
         public InLupta CinePrimeste()

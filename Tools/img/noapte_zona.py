@@ -51,10 +51,11 @@ Rețeta: câte o opțiune pe rând, „cheie=valoare”; # = notă; o cheie se p
                              el, ce trece mult peste luminile Baumului ajunge la o singură treaptă, ca o pată;
 - nuanta=<poligon>|cald,verde[|pană], piatra=<poligon>|K[|pană], ridica=<poligon>|K[|pană], potoleste=<poligon>|V,
   sterge-culoare=<poligon>|K[|pană]   (K = cât din culoare rămâne), sclipiri=V, fara-sclipiri=<poligon>;
-- fara-umbra=<poligon>[|cat[|mărime[|pană]]]    la sfârșit, pe iarbă sau pe pământ: ce a mai rămas dintr-o umbră de zi urcă
-                             la lumina și nuanța restului din poligon; ce e luminat nu se schimbă. cat = cât din drum
-                             (0.85), mărime = cât de mic e desenul care rămâne neatins (5), pană = marginea, numai spre
-                             înăuntru (5): poligonul poate merge chiar pe conturul unui animal;
+- fara-umbra=<poligon>[|cat[|mărime[|pană[|soare]]]]    la sfârșit, pe iarbă sau pe pământ: ce a mai rămas dintr-o umbră
+                             de zi urcă la lumina și nuanța restului din poligon; ce e luminat, și o piatră albă din umbră,
+                             nu se schimbă. cat = cât din drum (0.85), mărime = cât de mic e desenul care rămâne neatins (5),
+                             pană = marginea, numai spre înăuntru (5): poligonul poate merge chiar pe conturul unui animal;
+                             soare = cât coboară și o dungă de soare rămasă (0 = deloc);
 - vopseste=<poligon>|cald,verde[|cat[|pană]]    toată culoarea din poligon adusă la una singură (lumina rămâne cum e): aurul
                              de pe un steag, pe care modelul l-a făcut pe jumătate verde;
 - estompeaza=<poligon>|raza[|lumină], urma=…     ca la termina_zona.py: prim-planul scos din focalizare ca ziua, urmele
@@ -334,9 +335,18 @@ def fara_umbra(rgb, text):
     lum = jos @ GRI
     luminat = m & (lum >= np.quantile(lum[m], 0.5))
     tinta = np.median(jos[luminat], 0)
-    lipsa = np.clip(float(np.quantile(lum[m], 0.6)) - lum, 0, 0.9)
+    treapta = float(np.quantile(lum[m], 0.6))
+    lipsa = np.clip(treapta - lum, 0, 0.9)
     nuanta = np.clip((tinta - float(tinta @ GRI)) - (jos - lum[..., None]), -0.15, 0.15) * np.clip(lipsa / 0.2, 0, 1)[..., None]
     q = np.clip(cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5) / max(pana, 0.5), 0, 1)
+    varfuri = cv2.GaussianBlur((ln @ GRI).astype(np.float32), (0, 0), 0.8) - treapta        # a pale stone, a flower: already light enough
+    q = q * np.clip(1 - (varfuri - 0.15) / 0.45, 0, 1)
+    soare = float(b[4]) if len(b) > 4 else 0.0
+    if soare:                                                       # a strip of the day's sun left between two shades goes down
+        peste = np.clip(lum - treapta - 0.05, 0, 0.9) * soare
+        inapoi = np.clip((tinta - float(tinta @ GRI)) - (jos - lum[..., None]), -0.25, 0.25) * np.clip(peste / 0.15, 0, 1)[..., None]
+        r = np.clip(cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5) / max(pana, 0.5), 0, 1)[..., None]
+        rgb = rgb * np.exp((inapoi - peste[..., None]) * r)
     print(f'ce a rămas din umbră: cel mult ×{np.exp(float(np.quantile(lipsa[m], 0.98))):.2f}'
           f' sub restul locului, pe {100 * float((lipsa[m] > 0.2).mean()):.0f}% din el')
     return np.clip(rgb * np.exp((lipsa[..., None] + nuanta) * (cat * q)[..., None]), 0, 1).astype(np.float32), m

@@ -6,15 +6,22 @@ namespace FangsHonor.Lupta
     public enum Efect
     {
         Niciunul,
-        /// <summary>Loses <see cref="Abilitate.efectTarie"/> health at the start of each of its turns.</summary>
+        /// <summary>
+        /// A wound, one number (<see cref="Abilitate.efectTarie"/>): at the start of each of his turns it takes that much
+        /// health, past the guard and the armour, and goes down by one (3, then 2, then 1). It catches only from a blow that
+        /// took health. Wounds of a kind add up, to <see cref="Socoteala.RanaMax"/>; a critical leaves one greater by one.
+        /// The rounds (<see cref="Abilitate.efectRunde"/>) are not read.
+        /// </summary>
         Sangerare,
         /// <summary>Loses its next turn.</summary>
         Ametire,
         /// <summary>Has <see cref="Abilitate.efectTarie"/> armour more while it lasts.</summary>
         Garda,
-        /// <summary>Takes <see cref="Abilitate.efectTarie"/>% more damage while it lasts.</summary>
+        /// <summary>Takes <see cref="Abilitate.efectTarie"/>% more damage while it lasts. Nothing puts it any more; its number
+        /// stays taken (the assets keep the number, not the name).</summary>
         Marcat,
-        /// <summary>Has <see cref="Abilitate.efectTarie"/> precision and critical chance more while it lasts.</summary>
+        /// <summary>Has <see cref="Abilitate.efectTarie"/> precision and critical chance more while it lasts. It and
+        /// <see cref="Ingrozit"/> put each other out.</summary>
         Incurajare,
         /// <summary>
         /// Guarded by a comrade (Vale's Garda): until the guard's next turn, the blows meant for him go to the guard, who
@@ -31,8 +38,8 @@ namespace FangsHonor.Lupta
         /// <summary>Blinded (Elian's Lumina orbitoare): loses his next turn.</summary>
         Orbit,
         /// <summary>
-        /// Elian's Scutul de lumină: stops the next blow completely (no damage, nothing left behind) and breaks. It does not
-        /// count down: it stays until it stops a blow, or the fight ends.
+        /// Elian's Scutul de lumină: stops the next blow completely (no damage, nothing left behind) and breaks. Wounds go
+        /// past it. It stays until that blow, or the fight ends (<see cref="Socoteala.FaraTermen"/>).
         /// </summary>
         ScutLumina,
         /// <summary>
@@ -51,8 +58,8 @@ namespace FangsHonor.Lupta
         /// </summary>
         Vanat,
         /// <summary>
-        /// Finn's Cuțitul otrăvit: loses <see cref="Abilitate.efectTarie"/> health at the start of each of his turns, as
-        /// bleeding does, but straight from his health: armour does not stop poison (proposed by Claude). He shows green.
+        /// Finn's Cuțitul otrăvit: a wound as <see cref="Sangerare"/>, but it catches through the armour too, even when the
+        /// blow took no health (proposed by Claude). He shows green.
         /// </summary>
         Otrava,
         /// <summary>
@@ -70,6 +77,12 @@ namespace FangsHonor.Lupta
         /// <see cref="Abilitate.efectTarie"/>% more damage while it lasts.
         /// </summary>
         PrinsInSomn,
+        /// <summary>
+        /// Come to himself: he has just lost a turn, so till the end of his next one no stun and no blinding catches on him.
+        /// No ability puts it: the fight does, at the turn lost (<see cref="LuptaPeRunde"/>).
+        /// </summary>
+        Dezmeticire,
+        // new ones only here, at the end: the assets keep the number
     }
 
     /// <summary>The moving light an ability shows, in the strike and on the field (Elian's powers, Roderick's cry).</summary>
@@ -203,10 +216,10 @@ namespace FangsHonor.Lupta
 
         public Efect efect;
 
-        [Tooltip("Câte runde ține efectul.")]
+        [Tooltip("Câte runde ține efectul (la o rană nu se citește: ține cât numărul ei).")]
         public int efectRunde = 2;
 
-        [Tooltip("Cât de tare e efectul (viață pe tură, armură, procente; după efect).")]
+        [Tooltip("Cât de tare e efectul (numărul rănii, armură, procente; după efect).")]
         public int efectTarie;
 
         [Tooltip("De câte ori mai tare lovește dacă cel care o folosește a fost lovit în runda asta (contraatacul).")]

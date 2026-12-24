@@ -543,6 +543,18 @@ namespace FangsHonor.Interfata
             return new Color(alb, alb, alb, Mathf.Clamp01((1f - r) * 14f));
         });
 
+        static Sprite s_InelGol;
+
+        /// <summary>The icon of <see cref="Efect.Dezmeticire"/>: the ring of the stunned one, empty of its stars, in steel.</summary>
+        internal static Sprite InelGol => s_InelGol != null ? s_InelGol : s_InelGol = Desen("Inel gol", 64, (x, y) =>
+        {
+            float u = (x * 0.98f + y * 0.2f) / 0.84f, v = (y * 0.98f - x * 0.2f) / 0.46f, r = Mathf.Sqrt(u * u + v * v);
+            if (r < 0.01f) return Color.clear;
+            float gx = u / 0.84f, gy = v / 0.46f, d = Mathf.Abs(r * (r - 1f)) / Mathf.Sqrt(gx * gx + gy * gy);   // how far from the ring's middle
+            float metal = Mathf.Clamp01((0.135f - d) * 18f), l = Mathf.Lerp(0.42f, 0.86f, 0.75f - d * 3.3f + 0.25f * y);
+            return new Color(Mathf.Lerp(0.1f, l * 0.97f, metal), Mathf.Lerp(0.09f, l, metal), Mathf.Lerp(0.08f, l * 1.04f, metal), Mathf.Clamp01((0.2f - d) * 18f));
+        });
+
         /// <summary>A small sprite drawn in code from a colour for each point (x and y from -1 to 1).</summary>
         static Sprite Desen(string nume, int w, Func<float, float, Color> f)
         {
@@ -1149,6 +1161,7 @@ namespace FangsHonor.Interfata
             Efect.Umbra => tema.stareUmbra,
             Efect.CriticSigur => tema.stareCriticSigur,
             Efect.PrinsInSomn => tema.starePrinsInSomn != null ? tema.starePrinsInSomn : tema.stareAmetit,
+            Efect.Dezmeticire => InelGol,
             _ => null,
         };
 
@@ -1427,8 +1440,10 @@ namespace FangsHonor.Interfata
                 foreach (var s in l.stari)
                     stari += s.efect == Efect.Aparat && s.dinPartea != null
                         ? $"\n<i>Pavăză de la {s.dinPartea.Nume}, până la tura lui</i>"
-                        : s.efect == Efect.ScutLumina ? $"\n<i>{NumeStare(s.efect)}: până oprește o lovitură</i>"
+                        : Socoteala.Rana(s.efect) ? $"\n<i>{NumeStare(s.efect)}: {SirulRanii(s.tarie, " viață")}</i>"
+                        : s.efect == Efect.ScutLumina && s.runde >= Socoteala.FaraTermen ? $"\n<i>{NumeStare(s.efect)}: până oprește o lovitură</i>"
                         : s.efect == Efect.CriticSigur ? $"\n<i>{NumeStare(s.efect)}: la următorul cuțit</i>"
+                        : s.efect == Efect.Dezmeticire ? $"\n<i>{NumeStare(s.efect)}: până după tura lui</i>"
                         : $"\n<i>{NumeStare(s.efect)}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>";
                 if (l.Cazut) stari += "\n<i>Căzut: îl poate ridica Vindecarea</i>";
                 m_CarteLText.text = (l.aliat ? $"Viteză {l.VitezaAcum} · Precizie {l.PrecizieAcum} · Critic {l.Critic}%"
@@ -1472,8 +1487,9 @@ namespace FangsHonor.Interfata
             string Titlu(string c) => $"<color={c}>{NumeStare(s.efect)}</color>";
             return s.efect switch
             {
-                Efect.Sangerare => (Titlu(k_Rosu), $"Ia {s.tarie} daune pe tură {runde}"),
-                Efect.Otrava => (Titlu(k_Verde), $"−{s.tarie} viață pe tură, prin armură {runde}"),
+                Efect.Sangerare => ($"<color={k_Rosu}>{NumeStare(s.efect)} {s.tarie}</color>", SirulRanii(s.tarie, " viață la tura lui")),
+                Efect.Otrava => ($"<color={k_Verde}>{NumeStare(s.efect)} {s.tarie}</color>", SirulRanii(s.tarie, " viață la tura lui")),
+                Efect.Dezmeticire => (Titlu(k_Otel), $"Amețeala și Orbirea nu prind <color={k_Gri}>· până după tura lui</color>"),
                 Efect.Ametire => (Titlu(k_Galben), $"Pierde tura {runde}"),
                 Efect.Orbit => (Titlu(k_Galben), $"Pierde tura {runde}"),
                 Efect.Garda => (Titlu(k_Otel), $"+{s.tarie} armură {runde}"),
@@ -1483,7 +1499,7 @@ namespace FangsHonor.Interfata
                 Efect.Incurajare => (Titlu(k_Galben), $"+{s.tarie} precizie, +{s.tarie}% critic {runde}"),
                 Efect.Riposta => (Titlu(k_Galben), $"Răspunde loviturilor de aproape {runde}"),
                 Efect.Atac => (Titlu(k_Galben), $"+{s.tarie}% daune {runde}"),
-                Efect.ScutLumina => (Titlu(k_Galben), $"Oprește următoarea lovitură <color={k_Gri}>· până atunci</color>"),
+                Efect.ScutLumina => (Titlu(k_Galben), "Oprește următoarea lovitură " + (s.runde < Socoteala.FaraTermen ? runde : $"<color={k_Gri}>· până atunci</color>")),
                 Efect.Zid => (Titlu(k_Otel), $"Primește loviturile în locul celor din spate {runde}"),
                 Efect.Ingrozit => (Titlu(k_Rosu), $"−{s.tarie} precizie, −{s.tarie}% daune {runde}"),
                 Efect.Vanat => (Titlu(k_Rosu), $"Primește lovituri cu +{s.tarie} precizie și +{s.tarie}% daune {runde}"),
@@ -1491,6 +1507,14 @@ namespace FangsHonor.Interfata
                 Efect.CriticSigur => (Titlu(k_Galben), $"Următorul cuțit: critic sigur <color={k_Gri}>· până la el</color>"),
                 _ => (NumeStare(s.efect), runde),
             };
+        }
+
+        /// <summary>What a wound still takes, turn after turn: "−3 viață, apoi −2, −1".</summary>
+        static string SirulRanii(int cat, string ce)
+        {
+            string s = $"−{cat}{ce}";
+            for (int i = cat - 1; i > 0; i--) s += (i == cat - 1 ? ", apoi −" : ", −") + i;
+            return s;
         }
 
         static string NumeStare(Efect e) => e switch
@@ -1512,6 +1536,7 @@ namespace FangsHonor.Interfata
             Efect.Otrava => "Otravă",
             Efect.Umbra => "Umbră",
             Efect.CriticSigur => "Pândă",
+            Efect.Dezmeticire => "Dezmeticire",
             _ => "",
         };
 
@@ -1692,15 +1717,15 @@ namespace FangsHonor.Interfata
             string runde = $"{a.efectRunde} {(a.efectRunde == 1 ? "rundă" : "runde")}";
             return a.efect switch
             {
-                Efect.Sangerare => $"<color={k_Rosu}>Sângerare {a.efectTarie}</color> <color={k_Gri}>· {runde}</color>",
-                Efect.Otrava => $"<color={k_Verde}>Otravă {a.efectTarie}, prin armură</color> <color={k_Gri}>· {runde}</color>",
+                Efect.Sangerare => $"<color={k_Rosu}>Sângerare {a.efectTarie}</color> <color={k_Gri}>· dacă ia viață</color>",
+                Efect.Otrava => $"<color={k_Verde}>Otravă {a.efectTarie}, prin armură</color>",
                 Efect.Ametire => $"<color={k_Galben}>Amețeală: pierde tura</color>",
                 Efect.Orbit => $"<color={k_Galben}>Orbire: pierde tura</color>",
                 Efect.Aparat => $"<color={k_Otel}>Pavăză, +{a.efectTarie} armură pentru sine</color> <color={k_Gri}>· până la tura următoare</color>",
                 Efect.Garda => $"<color={k_Otel}>+{a.efectTarie} armură</color> <color={k_Gri}>· {runde}</color>",
                 Efect.Riposta => $"<color={k_Galben}>Ripostă</color> <color={k_Gri}>· {runde}</color>",
                 Efect.Atac => $"<color={k_Galben}>Avânt: +{a.efectTarie}% daune, la toți</color> <color={k_Gri}>· {runde}</color>",
-                Efect.ScutLumina => $"<color={k_Galben}>Oprește următoarea lovitură</color>",
+                Efect.ScutLumina => $"<color={k_Galben}>Oprește următoarea lovitură</color>" + (a.efectRunde < Socoteala.FaraTermen ? $" <color={k_Gri}>· cel mult {runde}</color>" : ""),
                 Efect.Zid => $"<color={k_Otel}>Zid, +{a.efectTarie} armură</color> <color={k_Gri}>· {runde}</color>",
                 Efect.Ingrozit => $"<color={k_Rosu}>Groază: −{a.efectTarie} precizie, −{a.efectTarie}% daune</color> <color={k_Gri}>· {runde}</color>",
                 Efect.Vanat => $"<color={k_Rosu}>Ținta primește lovituri cu +{a.efectTarie} precizie și +{a.efectTarie}% daune</color> <color={k_Gri}>· {runde}</color>",

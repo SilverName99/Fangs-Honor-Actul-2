@@ -135,10 +135,12 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 
 | Se spune | Ce face | Nu se spune |
 |---|---|---|
-| Sângerare | ia daune la începutul fiecărei ture | Sângerează |
-| Otravă | ia viață la începutul fiecărei ture, prin armură | Otrăvit |
+| Sângerare | o rană cu un singur număr („Sângerare 3”): îi ia atâta viață la începutul turei lui, apoi scade cu 1. Se prinde doar dacă lovitura a luat viață | Sângerează, „3 pe tură, 2 runde” |
+| Otravă | la fel, dar se prinde și prin armură | Otrăvit |
 | Amețeală | pierde tura | Amețit, Amețește |
 | Orbire | pierde tura | Orbit, Orbește |
+| Dezmeticire | după o tură pierdută: Amețeala și Orbirea nu prind până la sfârșitul turei lui următoare | Dezmeticit, Imun |
+| nu prinde | o stare care nu rămâne pe țintă („Dezmeticire: nu prinde”) | rezistă, imun |
 | Gardă | armură în plus | În gardă |
 | Pavăză | loviturile lui le primește altul | Apărat |
 | Ripostă | răspunde loviturilor de aproape | Gata de ripostă, Riposta |

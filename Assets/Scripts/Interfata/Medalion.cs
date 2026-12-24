@@ -290,6 +290,7 @@ namespace FangsHonor.Interfata
             Efect.Orbit => m_Tema.stareOrbit,
             Efect.ScutLumina => m_Tema.stareScutLumina,
             Efect.Zid => m_Tema.stareZid,
+            Efect.Dezmeticire => InterfataLupta.InelGol,
             _ => null,
         };
 

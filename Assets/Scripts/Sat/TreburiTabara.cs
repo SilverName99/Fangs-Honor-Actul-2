@@ -40,6 +40,7 @@ namespace FangsHonor.Sat
         public const int LupiPadure = 3, LupiDeschis = 2;        // how many wolves come at night
         public const int SurprinsiDauna = 20, SurprinsiRunde = 2;   // caught asleep: more damage taken, the first rounds
         public const int RanaUrataPeNoapte = 2, NoptiRanaUrata = 2;   // bleeding or poison carried out of a fight
+        public const int RanaUrataInLupta = 2;                   // the wound it opens the next fights with (2, then 1)
         public const float AtacPadure = 0.20f, AtacPodis = 0.15f, AtacDeschis = 0.10f;   // a night attack, with nobody on watch
         public const float AtacFaraFoc = 2f, AtacPloaie = 0.8f;  // without a fire the beasts find the camp more easily
         public const float PazaScade = 0.45f;                    // each point of watch multiplies the chance by this
@@ -163,8 +164,15 @@ namespace FangsHonor.Sat
             if (Pregatiti || (PregatitiFiare && fiare)) l.PuneStare(Efect.Incurajare, PregatitiRunde, PregatitiPrecizie);
             l.precizieTabara = (Curaj ? CurajPrecizie : 0) - (m.obosit ? ObositPrecizie : 0);
             l.atacTabara = Ascutit ? AscutitDauna : 0;
-            if (m.noptiSangerare > 0) l.PuneStare(Efect.Sangerare, 3, RanaUrataPeNoapte);
-            if (m.noptiOtrava > 0) l.PuneStare(Efect.Otrava, 3, RanaUrataPeNoapte);
+            PuneRanile(m, l);
+        }
+
+        /// <summary>The wounds he carries, at a fight's start. The fight does not start their nights again; only a wound got
+        /// in it does (Calatoria.DupaLupta).</summary>
+        static void PuneRanile(Grupul.Membru m, InLupta l)
+        {
+            if (m.noptiSangerare > 0) l.PuneStare(Efect.Sangerare, RanaUrataInLupta, RanaUrataInLupta).purtata = true;
+            if (m.noptiOtrava > 0) l.PuneStare(Efect.Otrava, RanaUrataInLupta, RanaUrataInLupta).purtata = true;
         }
 
         /// <summary>At the night's fight (the wolves on the camp), on one of the group: ready when someone kept watch,
@@ -173,8 +181,7 @@ namespace FangsHonor.Sat
         {
             if (surprinsi) l.PuneStare(Efect.PrinsInSomn, SurprinsiRunde, SurprinsiDauna);
             else l.PuneStare(Efect.Incurajare, PregatitiRunde, PregatitiPrecizie);
-            if (m.noptiSangerare > 0) l.PuneStare(Efect.Sangerare, 3, RanaUrataPeNoapte);
-            if (m.noptiOtrava > 0) l.PuneStare(Efect.Otrava, 3, RanaUrataPeNoapte);
+            PuneRanile(m, l);
         }
 
         /// <summary>The chance of an attack tonight: by the land, the fire, the rain and the watch.</summary>

@@ -20,13 +20,55 @@ namespace FangsHonor.Lupta
         public bool ridica;
     }
 
+    /// <summary>Why what an ability leaves does not catch on the one it reached.</summary>
+    public enum Prinderea
+    {
+        /// <summary>It catches.</summary>
+        Prinde,
+        /// <summary>He has just lost a turn (<see cref="Efect.Dezmeticire"/>): no stun and no blinding.</summary>
+        Dezmeticit,
+        /// <summary>Bleeding, and the blow took no health: his guard and his armour held it.</summary>
+        ArmuraATinut,
+    }
+
     /// <summary>
-    /// The fight's sums, in one place: the chance to hit, the critical, the damage, the healing. The dice
-    /// (<see cref="LuptaPeRunde"/>) and the numbers shown before the click (<see cref="Interfata.InterfataLupta"/>) both
-    /// come from here, so what is shown is what is rolled.
+    /// The fight's sums and what the states do to each other, in one place: the chance to hit, the critical, the damage,
+    /// the healing, whether a state catches. The dice (<see cref="LuptaPeRunde"/>) and what is shown before the click
+    /// (<see cref="Interfata.InterfataLupta"/>) both come from here, so what is shown is what is rolled.
     /// </summary>
     public static class Socoteala
     {
+        // PROVIZORIU (proposed by Claude): the measures of the states
+        /// <summary>The greatest number of a wound: more of the same kind adds up to here.</summary>
+        public const int RanaMax = 6;
+        /// <summary>By how much a critical blow's wound is greater.</summary>
+        public const int RanaLaCritic = 1;
+        /// <summary>How far all that is on a fighter can raise or lower his damage, in percent.</summary>
+        public const int PlafonAtac = 50;
+        /// <summary>What lasts this many rounds or more has no term, it does not count down: Scutul de lumină, 99 in the data,
+        /// stays till it stops a blow (chosen by the author).</summary>
+        public const int FaraTermen = 50;
+
+        /// <summary>Whether it is a wound: one number, that takes health at each of his turns and goes down by one.</summary>
+        public static bool Rana(Efect e) => e == Efect.Sangerare || e == Efect.Otrava;
+
+        /// <summary>Whether it takes his turn.</summary>
+        public static bool IaTura(Efect e) => e == Efect.Ametire || e == Efect.Orbit;
+
+        /// <summary>The one that puts it out and is put out by it: courage and fear. <see cref="Efect.Niciunul"/>: none.</summary>
+        public static Efect Opusa(Efect e) =>
+            e == Efect.Incurajare ? Efect.Ingrozit : e == Efect.Ingrozit ? Efect.Incurajare : Efect.Niciunul;
+
+        /// <summary>How strong what an ability leaves is; a critical blow leaves a greater wound.</summary>
+        public static int Tarie(Abilitate a, bool critic) => a.efectTarie + (critic && Rana(a.efect) ? RanaLaCritic : 0);
+
+        /// <summary>Whether what an ability leaves catches on one it reached, or why not. There is no second roll: what hits
+        /// leaves it, but for these. <paramref name="viataPierduta"/>: how much health the blow took.</summary>
+        public static Prinderea SePrinde(InLupta t, Abilitate a, int viataPierduta) =>
+            IaTura(a.efect) && t.Are(Efect.Dezmeticire) ? Prinderea.Dezmeticit
+            : a.efect == Efect.Sangerare && viataPierduta <= 0 ? Prinderea.ArmuraATinut
+            : Prinderea.Prinde;
+
         /// <summary>The chance to hit, in percent: his precision now (the weather taken off) and the ability's, less the
         /// target's dodge, more with the hunter's sign on him; never under 5 or over 95. One that never misses: 100.</summary>
         public static int Sansa(InLupta cine, Abilitate a, InLupta t) =>
@@ -42,11 +84,19 @@ namespace FangsHonor.Lupta
         {
             float d = zar * a.daune * parte;
             if (critic) d *= 1.5f;
-            if (cine.lovitRundaAsta) d *= a.dacaLovit;
             d *= 1f + cine.AtacInPlus / 100f;   // Strigătul Străjii
-            d *= 1f + t.DaunaInPlus / 100f;
-            if (t.fisa != null && t.fisa.mortViu) d *= a.contraMortiVii;   // Razele arzătoare burn the undead harder
+            d *= PeTinta(cine, a, t);
             return Mathf.Max(1, Mathf.RoundToInt(d));
+        }
+
+        /// <summary>How many times harder this blow lands on this one: of all that would raise it (what is on him, a blow
+        /// back after one taken this round, the rays on the undead) only the largest counts, they do not multiply.</summary>
+        static float PeTinta(InLupta cine, Abilitate a, InLupta t)
+        {
+            float m = 1f + t.DaunaInPlus / 100f;
+            if (cine.lovitRundaAsta) m = Mathf.Max(m, a.dacaLovit);
+            if (t.fisa != null && t.fisa.mortViu) m = Mathf.Max(m, a.contraMortiVii);   // Razele arzătoare burn the undead harder
+            return m;
         }
 
         /// <summary>The health really given back for a roll (not over his whole health).</summary>
@@ -108,10 +158,10 @@ namespace FangsHonor.Lupta
         }
 
         /// <summary>The order in which what is on a fighter shows, where there is not room for all: what harms him first
-        /// (what takes health, then what takes his turn, then the rest), then what helps him.</summary>
+        /// (what takes health, what takes his turn or keeps it, then the rest), then what helps him.</summary>
         static readonly Efect[] k_Ordine =
         {
-            Efect.Sangerare, Efect.Otrava, Efect.Ametire, Efect.Orbit, Efect.Vanat, Efect.PrinsInSomn, Efect.Marcat, Efect.Ingrozit,
+            Efect.Sangerare, Efect.Otrava, Efect.Ametire, Efect.Orbit, Efect.Dezmeticire, Efect.Vanat, Efect.PrinsInSomn, Efect.Marcat, Efect.Ingrozit,
             Efect.ScutLumina, Efect.Aparat, Efect.Zid, Efect.Garda, Efect.Riposta, Efect.Umbra, Efect.CriticSigur, Efect.Atac, Efect.Incurajare,
         };
 

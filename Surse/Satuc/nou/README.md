@@ -4,15 +4,16 @@ Cerut de autor pe 22 decembrie 2026: „Vreau să recreezi satul, dar în stilul
 
 Aici se strânge tot ce se face pentru sătucul nou. **Nimic de aici nu e încă în joc**: sursele vii ale sătucului (`Surse/Satuc/*.txt` și imaginile de lângă ele) sunt neatinse. Ce are de schimbat pasul care pune sătucul în joc e în `integrare.md`.
 
-**Unde s-a ajuns (24 decembrie):** hanul cap-coadă și hangița (etapa 1); harta goală cu toate cele șase piese ale ei, ziua și noaptea, îndreptate după judecată (etapa 2). Urmează celelalte patru zone, sala hanului, oamenii și portretele („Ce urmează”, la sfârșit). De văzut întâi: `planse/harta_zi.png` și `planse/harta_noapte.png`, sătucul întreg deasupra Baumului.
+**Unde s-a ajuns (24 decembrie):** hanul cap-coadă și hangița (etapa 1); harta cu toate cele șase piese ale ei, ziua și noaptea (etapa 2); cele cinci locuri de aproape, ziua și noaptea, și sala hanului (etapa 3). Urmează oamenii și portretele („Ce urmează”, la sfârșit). De văzut întâi: `planse/harta_zi.png` și `planse/harta_noapte.png`, sătucul întreg deasupra Baumului, și `planse/30_toate_locurile.jpg`, toate locurile lui lângă ale Baumului.
 
 - `satuc_nou.txt` așezarea hărții: locurile, piesele, fumul, luminile de seară · `satuc_nou.aranjare.txt` drumurile oamenilor și găinile
+- `han_nou.txt`, `posta_nou.txt`, `grajduri_nou.txt`, `tarc_nou.txt`, `conac_nou.txt`, `han_sala_nou.txt` locurile de aproape: orele fiecărei imagini, ce se apasă, oamenii, focul și luminile
 - `harta/` harta goală și piesele · `zone/` zonele · `oameni/` oamenii la treabă · `portrete/` portretele de dialog. **Aici stau doar imaginile finale**, cu numele din plan; lângă ele, rețetele lor (`.txt`)
 - `proba/` ce nu s-a ales: **nu se copiază în joc**
 - `generate/` imaginile cum au venit de la model, neatinse, și câteva imagini de lucru din care pornesc uneltele (`*_intrare`, `*_proiect`, `han_noapte_baza.png`) · `planse/` planșele de comparație cu Baumul
 - Creditele: `_teste/revizie/implementare/credite_satuc.md`
 
-Tot ce e mai jos e „propus de Claude”. Numele oamenilor și ale sătucului rămân nehotărâte.
+Tot ce e mai jos e „propus de Claude”. Numele (sătucul Rast; Dobromir, Berta, Odo, Frida, Tessa, Colm) sunt cele puse de echipa de poveste.
 
 ## Etapa 1: proba pe han (24 decembrie 2026, două runde)
 
@@ -63,7 +64,7 @@ Fiecare imagine stă lângă perechea ei din Baum, cu cifrele dedesubt: verzi î
 | `09_portret_hangita.jpg`, `10_portret_in_dialog.jpg` | portretul: Agnes, hangița din sătuc, cel ales, cel respins; în dialog, ziua și seara |
 | `plan_proba0_*.jpg` | planșele simulării din plan (partea 3.1), copiate din folderul de lucru, care se șterge singur |
 
-Planșele etapei 2 (`13`–`23`, `harta_zi.png`, `harta_noapte.png`) sunt la partea ei, mai jos.
+Planșele etapei 2 (`13`–`23`, `harta_zi.png`, `harta_noapte.png`) și ale etapei 3 (`24`–`31`) sunt la părțile lor, mai jos.
 
 ### Cifrele
 
@@ -612,20 +613,352 @@ Uneltele noi (`curata_piesa.py`, `tusa_din_baum.py`, `pajiste_din_baum.py`, `noa
 - **Steagul conacului, noaptea**: pânză închisă, cu romb și chenar aurii, mai stinse decât ziua.
 - **Stelele**: 79 la 10.000 de pixeli de cer, între Marginea (22) și harta Baumului (118).
 
+## Etapa 3: locurile de aproape și sala hanului (24 decembrie 2026)
+
+### Pe scurt
+
+- **Cele cinci locuri sunt gata, ziua și noaptea**: hanul (din etapa 1), casa mesagerilor, grajdurile, țarcul zimbracilor, conacul. **Sala hanului** e gata și ea.
+- De văzut întâi: `planse/30_toate_locurile.jpg` (toate, lângă ale Baumului), apoi planșa fiecărui loc (`24`–`29`) și `31_oamenii_la_locuri.jpg`.
+- Toate sunt în intervalele Baumului. Noaptea stă exact peste zi (cel mult 0,26 px) și nu mai are umbre de soare (cel mult 1,33; limita judecății, 1,35).
+- **Grajdurile și țarcul au două nopți.** Până la 21 și de la 5, animalele stau ca ziua. De la 21 la 5, caii sunt strânși la gard, cum scrie discuția de la „Gardul cailor”, iar zimbracii dorm. A doua noapte e doar din unealtă, fără credite.
+- Specificațiile noi (`han_nou.txt`, `posta_nou.txt`, `grajduri_nou.txt`, `tarc_nou.txt`, `conac_nou.txt`, `han_sala_nou.txt`) au ușa sălii, contururile, oamenii la locurile lor, focul, luminile și ce stă în fața oamenilor. Ce face cu ele pasul de integrare e în `integrare.md`, partea 6.
+- Cheltuit: **17,25 credite din 21**.
+
+### Ce ceruseră etapele dinainte și cum s-a ținut
+
+| Ce s-a cerut | Cum s-a ținut |
+|---|---|
+| alt prim-plan la fiecare loc, nu gardul și bolovanii Baumului | casa mesagerilor: o roată de car și iarbă înaltă; grajdurile: un balot de paie și colțul unui jgheab; țarcul: un stâlp cu funie și ciulini; conacul: un zid scund și o tufă; sala: un scaun cu o pătură |
+| aceeași casă pe hartă și de aproape | fiecare loc a pornit de la piesa lui de pe hartă, acceptată la etapa 2 |
+| nicio clădire a Baumului în sătuc | din imaginile Baumului s-a luat tușa, lumina și cerul. Hornul casei din Baum, copiat de model în noaptea casei mesagerilor, a fost scos |
+| umbrele soarelui, noaptea | măsurate de o parte și de alta, pe petice mici. Prima măsurătoare, pe petice mari, scăpase niște dungi de lângă zimbraci și din curtea conacului (1,5–1,9): s-au văzut abia luminate de două ori, la 1:1, și au fost șterse |
+| geamurile stinse noaptea; doar hanul deschis e aprins | așa e peste tot; hanul, de la 18 la 23 |
+| caii în picioare noaptea, la gard, în stânga | așa stau, de la 21 la 5; câinele e în picioare, cu ochii la pădure |
+
+### Imaginile finale ale etapei 3
+
+Toate sunt în `zone/`, la 1920×1080. Hanul (`han.png`, `han_noapte.png`, `han_noapte_luminat.png`) e cel din etapele 1 și 2, neatins.
+
+| Fișier | De unde | Ce s-a îndreptat din unealtă | De ce a rămas |
+|---|---|---|---|
+| `posta.png` | Z7 | piciorul stâlpului cu steag intră în spatele zidului; flacăra din vatră a rămas jar; niște pete ca de zăpadă au devenit iarbă udă; inelele țintelor, din roșu, cărămizii; roata din colț, scoasă din focalizare; culoarea, urcată cât la casa lui Finn | zi plumburie, ca la Finn; altă casă, cu vatră afară, tablă, ținte și flamură |
+| `grajduri.png` | Z8 | un ciot de gard rătăcit, pietricele albe și un smoc de paie, scoase; trei căpestre puse lângă boxele goale; murgul și lemnul prea roșu, întoarse spre brun; umbrele, mai adânci; urme vechi de cizme la colțul gardului | văzute de la înălțimea omului, ca fierăria; aproape goale, cum cere povestea |
+| `tarc.png` | Z10 | zimbracul de la iaz a primit coama din desenul autorului; cerul și ceața, mai stinse; umbrele, mai adânci | zimbracii autorului, fără coarne; șaua lungă, pentru doi, în șopron |
+| `conac.png` | Z9 | doar umbre mai adânci și puțină claritate | seară blândă, ca la biserică; mare, dar sobru |
+| `han_sala.png` | Z11 | potcoava ruptă, închisă; șunca, mai puțin roșie; lumina, mai aurie și ceva mai tare | tușa sălii tavernei; o masă strânsă, trei locuri puse, obloane închise |
+| `posta_noapte.png` | Z12 | scos hornul străin: cerul, dealurile și capătul acoperișului vin din ziua noastră; ținta din stânga, stinsă; trei fire de paie albastre de pe acoperiș | umedă și închisă, ca noaptea casei lui Finn |
+| `grajduri_noapte.png` | Z17, cu steagul din Z13 | umbrele soarelui de pe acoperiș, din curte și de sub poartă; o dungă de soare uitată; felinarul, stins; murgul, de un singur brun; urmele proaspete de cizme, desenate; colțurile, scoase din focalizare | caii strânși la gard, câinele în picioare, cum scrie povestea |
+| `tarc_noapte.png` | Z14 | umbrele șopronului, ale porții și ale animalelor; blana își ține brunul, ca vacile Baumului; ciulinii, mai stinși | dorm toți patru, fiecare pe locul lui de zi |
+| `conac_noapte.png` | Z16, cu depărtările din Z15 | umbrele lucarnelor, ale streșinii, ale pridvorului și ale plopilor; tencuiala, la o singură lumină; dungile de soare de pe trunchiuri | toate geamurile stinse; plopii și fântâna se citesc |
+| `grajduri_noapte_devreme.png`, `tarc_noapte_devreme.png` | din unealtă | animalele sunt cele de zi, cu lumina și culorile pe care modelul le-a dat noaptea acelorași animale; în rest, chiar imaginea de noapte de mai sus | fără ele, seara, caii s-ar vedea în două locuri deodată |
+
+### Cifrele etapei 3
+
+**Ziua** (Baum: luminozitate 0,20–0,46 · culoare 25–58 · foarte saturați 2–38% · claritate la mijloc 86–359 · jos/mijloc 0,05–1 · roșu cel mult 1,5%). Lângă fiecare, perechea din Baum, în aceeași ordine.
+
+| | Lum. | Cul. | Saturați | Claritate | Jos/mij. | Roșu | Perechea din Baum |
+|---|---|---|---|---|---|---|---|
+| Hanul | 0,42 | 47 | 12% | 200 | 0,68 | 0 | taverna: 0,39 · 58 · 24% · 196 · 0,62 · 0,9% |
+| Casa mesagerilor | 0,42 | 35 | 3,4% | 256 | 0,82 | 0,5% | casa lui Finn: 0,41 · 35 · 5% · 312 · 0,98 · 0 |
+| Grajdurile | 0,44 | 54 | 16% | 235 | 0,29 | 0,3% | fierăria: 0,40 · 57 · 19% · 219 · 0,72 · 1,1% |
+| Țarcul | 0,43 | 41 | 16% | 172 | 0,46 | 1,1% | ferma: 0,42 · 58 · 38% · 86 · 0,39 · 0 |
+| Conacul | 0,45 | 44 | 13% | 251 | 0,14 | 0,4% | casa lui Vale: 0,38 · 47 · 14% · 358 · 0,07 · 0; biserica: 0,45 · 44 · 12% · 209 · 0,67 · 0 |
+| Sala hanului | 0,26 | 45 | 30% | 108 | 0,57 | 0,2% | sala tavernei: 0,26 · 45 · 28% · 112 · 0,17 · 0,6% |
+
+**Noaptea** (Baum: luminozitate 0,10–0,21 · roșu/albastru 0,45–0,65 · lumini calde cel mult 0,05%)
+
+| | Lum. | Roșu / albastru | Verde sau brun | Umbrele soarelui, cel mult | Perechea din Baum |
+|---|---|---|---|---|---|
+| Hanul | 0,13 | 0,62 | 5,4% | 1,32 | taverna: 0,13 · 0,61 · 7,3% |
+| Hanul deschis (lumini calde 0,39%) | 0,14 | 0,72 | – | – | taverna luminată: 0,13 · 0,62 (0,48%) |
+| Casa mesagerilor | 0,13 | 0,58 | 6,8% | n-are: zi plumburie | casa lui Finn: 0,13 · 0,53 · 11,5% |
+| Grajdurile (până la 21 / după) | 0,14 / 0,14 | 0,52 / 0,52 | 2,4% / 2,6% | 1,31 | fierăria: 0,16 · 0,56 · 6,3% |
+| Țarcul (până la 21 / după) | 0,20 / 0,21 | 0,58 / 0,57 | 22% / 22% | 1,32 | ferma: 0,21 · 0,63 · 28% |
+| Conacul | 0,15 | 0,49 | 3,4% | 1,33 | casa lui Vale: 0,13 · 0,56 · 6,5% |
+
+- „Verde sau brun” e partea din imagine care își ține culoarea noaptea. În nopțile Actului 1, între 1,7% și 28,9%.
+- **Umbrele soarelui**: lumina aceluiași lucru din partea care ziua e la soare, împărțită la cea din umbră. Pe acoperișul tavernei din Baum rămâne, noaptea, între 1,07 și 1,34.
+- Cum veneau nopțile de la model: prea calde (roșu/albastru 0,84–0,94) și cu umbrele de zi pe ele. De aceea trec toate prin `noapte_zona.py`.
+
+### Planșele etapei 3
+
+| Planșa | Ce arată |
+|---|---|
+| `30_toate_locurile.jpg` | **toate locurile, lângă ale Baumului**, ziua și noaptea |
+| `24_zona_han.jpg` | hanul: ziua, noaptea, deschis, lângă taverna |
+| `25_zona_posta.jpg` | casa mesagerilor, lângă casa lui Finn |
+| `26_zona_grajduri.jpg` | grajdurile, cu amândouă nopțile, lângă fierărie |
+| `27_zona_tarc.jpg` | țarcul, cu amândouă nopțile, lângă fermă |
+| `28_zona_conac.jpg` | conacul, lângă casa lui Vale; cerul și tușa, lângă biserică |
+| `29_sala_hanului.jpg` | sala, lângă sala tavernei |
+| `31_oamenii_la_locuri.jpg` | oamenii de acum la locurile propuse, cu gardul în fața lor, și contururile de apăsat |
+
+Pe fiecare: cifrele, un detaliu la mărimea din joc și noaptea luminată de două ori.
+
+### Rețetele etapei 3
+
+Imaginile date modelului, pe lângă cele din etapele 1 și 2 (`S/` = `Surse/`, `G` = `generate/`):
+- **locurile Baumului** (tușa, lumina, cerul): `S/Baum/casa_finn/casa_finn_zona.png`, `fierar/fierar_zona_cu_nicovala.png`, `campuri/campuri_zona.png`, `biserica/biserica_zona.png`, `taverna/taverna_parter.png`; pentru nopți, și perechile lor de noapte: casa lui Finn, casa lui Vale (`casa/casa_zona.png`), ferma
+- **piesele noastre de pe hartă** (proiectul clădirii): `harta/piesa_posta.png`, `piesa_grajduri.png`, `piesa_conac.png`
+- **așezările din blocuri**, făcute din cod: `G/zona_conac_asezare.png`, `zona_tarc_asezare.png`, `zona_sala_asezare.png`. Spun unde e fiecare lucru și de la ce înălțime se vede, ca modelul să nu copieze vederea de sus a pieselor
+- **ciornele**: `G/zona_posta_proiect.png` (Z1 strânsă în cadru, cu steagul coborât) și `G/zona_grajduri_proiect.png` (fețele lui Z2, întinse din cod pe o clădire văzută de jos)
+
+**Generarea Z1: casa mesagerilor, prima formă (baza lui Z7).** Seedream 5.5, 2K, 16:9 (2720×1536). Imagini: casa lui Finn, `harta/piesa_posta.png`. 1,5 credite. `generate/zona_posta_seedream55_gen1.png`. Bună, dar steagul cădea sub colțul ecranului, iar casa era cam mică.
+
+```
+Edit image 1, a location picture of a 2D game: a poor thatched cottage seen from close by on a grey autumn day. Keep exactly the look of image 1: the 3D-rendered miniature style (like a photographed diorama model) with chunky, toy-like forms, thick weathered beams, big rounded stones and thick shaggy straw thatch, no outlines; the same eye-level three-quarter camera from close by, looking at the left gable and at the long front of the house; the same low, leaden sky with heavy grey clouds; the same flat, dim light of an overcast day, without sun and without hard shadows; the same churned mud with a few small puddles and fallen leaves and the same rough dry grass; the same muted grey-brown and ochre colours; the same depth of field, with a slightly soft, misty background. Change two things. First, replace the cottage with another house, the house of the king's messengers of image 2. Image 2 shows it from above and in sunshine: use it only for the design, and show the house here from the same eye-level three-quarter angle and in the same grey light as the cottage of image 1, with the chimney gable at the left and the long front running to the right. It is a long, low house with walls of big grey fieldstones, not whitewashed; a steep, thick roof of golden-brown straw thatch in good repair, with a row of crossed poles along the ridge; a massive square chimney of grey fieldstones climbs the whole left gable wall from the ground to the top of the roof, and at its foot is an open stone hearth in which a few embers glow, without flames; in the front there is one plank door and, to the right of it, one small dark window; on the front wall, to the left of the door, hangs a big wooden notice board, easy to see, with three rows of small blank wooden name strips nailed to it and a band of bare wood below them; at the right end of the house an open lean-to with a plank roof on thick posts, with barrels and hay under it. In front of the left gable runs a low wall of grey fieldstones; beside it stand two round straw archery targets with painted rings on wooden stands, and a tall wooden flagpole with a long blue pennant that stands out in the wind against the sky and bears one plain golden diamond (a rhombus) and nothing else. In the right part of the yard stand a brown leather saddle on a wooden trestle and a long, empty hitching rail. The middle of the yard, in front of the door and of the notice board, is free trampled mud. The house fills the frame: from the top of the chimney to the foot of the walls about 80 to 85% of the picture's height, with only a narrow strip of sky above it and only a strip of muddy yard in front of it (the bottom 15 to 20% of the picture). Second, replace everything behind and around the house: no village, no palisade, no other houses; instead open, flat country under the leaden sky: wide wet pastures with long pole fences, a broad rutted dirt road that runs off into the distance, a far line of bare and yellow trees and low hills in grey mist. In the two bottom corners keep dark, blurred foreground, very close to the camera and out of focus, but other things than in image 1: at the left the rim and the spokes of an old wooden cart wheel, at the right tall dry grass. No fence in the foreground, no boulders in the foreground, no torn awning, no firewood, no bench, no broken thatch, no lit windows, no lanterns, no smoke, no people, no animals, no text.
+```
+
+**Generarea Z2: grajdurile, prima formă (fețele ei au intrat în ciorna lui Z8).** Seedream 5.5, 2K, 16:9 (2720×1536). Imagini: fierăria, `harta/piesa_grajduri.png`. 1,5 credite. `generate/zona_grajduri_seedream55_gen1.png`. Bine desenate, dar văzute prea de sus.
+
+```
+Edit image 1, a location picture of a 2D game: a village smithy seen from close by on a clear autumn afternoon. Keep exactly the look of image 1: the 3D-rendered miniature style (like a photographed diorama model) with chunky, toy-like forms, thick wooden posts and beams, big rounded stones, large thick dark-brown wooden shingles, no outlines; the same eye-level camera from close by; the same warm, low, late-afternoon sunlight from the left and the same blue sky with a few white clouds; the same strong, earthy colours, brown, ochre and dark green; the same depth of field, with dark blurred foreground in the two bottom corners and a slightly soft background. Change two things. First, replace the smithy with the king's horse stables of image 2. Image 2 shows them from above: use it only for the design, and show them here from eye level and from close by, as if we stood in front of the yard fence and looked into the yard: one long, low stable building bent into an L, two wings of equal height that meet at a right angle at the back, in the middle of the picture; the left wing comes towards us along the left side of the yard, the right wing comes towards us along the right side, so that the two wings embrace the yard. Lower walls of big grey fieldstones, upper walls and gables of thick dark planks; one continuous steep roof of large thick brown wooden shingles with a little moss; a small hay-loft gable on the left wing, from which hangs one long blue banner with a single plain golden diamond (a rhombus) and nothing else on it; along both wings, facing the yard, a row of wide stalls with plank half-doors: nearly all of them are dark and empty, with a rope halter hanging beside them, and only two horses look out over their half-doors. At the outer end of each wing an open lean-to with a plank roof on thick posts, with hay and a barrel under it. Two iron lanterns with a warm light, like the lanterns of image 1, hang on the posts of the stalls, one on each wing. The yard is trampled dirt strewn with straw, with a wooden feeding trough; in its left half, near the fence, stand two horses, one bay and one dapple grey, heads down, eating quietly from the trough; the right half of the yard is empty. Beside the hay at the left a shaggy grey sheepdog lies asleep. Along the open front of the yard, across the picture, runs a fence of thick wooden posts and two crooked rails, with a closed plank gate a little to the right of the middle. The stables fill the frame: from the ridge of the roof to the foot of the front fence about 85% of the picture's height, with only a narrow strip of sky above the roof and only a strip of dirt in front of the fence (the bottom 12 to 15% of the picture). Second, replace the fir forest, the cliff and the village behind with open, flat country: wide pastures with long pole fences, stubble fields, a far line of trees and low hills in haze, one or two yellow-orange autumn trees at the sides (no red trees). In the two bottom corners keep dark, blurred foreground, very close to the camera and out of focus, but other things than in image 1: at the left a bound bale of straw, at the right the corner of an old wooden water trough. No forge, no anvil, no chimney, no fire, no hanging iron sign, no smoke, no people, no text.
+```
+
+**Generarea Z3: grajdurile, văzute mai de jos (respinsă).** Seedream 5.5, 2K, 16:9 (2720×1536). Imagini: o așezare din blocuri, fierăria, `harta/piesa_grajduri.png`. 1,5 credite. `generate/zona_grajduri_seedream55_gen2.png`. A luat iar vederea de sus a piesei. Din ea s-au păstrat felinarul, poarta și colțurile estompate, pentru ciornă.
+
+```
+Turn image 1, a rough block model of a place, into a finished location picture of a 2D game. Keep the composition of image 1 exactly: the same low camera in front of the yard fence, the same horizon, the same place, size and perspective of the two wings of the building, the yard, the fence, the gate, the two horses and the dog. Only the flat blocks become real things.
+
+Image 2 gives the look, and it must match exactly: the 3D-rendered miniature style (like a photographed diorama model), chunky, toy-like forms, thick weathered wooden posts and beams with worn edges and deep grain, big rounded stones, large thick brown wooden shingles with crisp edges, strong contrast between light and shadow, no outlines; the warm, low, late-afternoon sunlight from the left and the same blue sky with a few white clouds; the same strong, earthy colours, brown, ochre and dark green; a crisp building, a slightly soft background. Do not copy the smithy of image 2.
+
+Image 3 gives the design of the building, seen there from above: the king's horse stables, one long, low building bent into an L, two wings of equal height that meet at a right angle at the back of the yard. Lower walls of big grey fieldstones, upper walls and gables of thick dark planks; one continuous steep roof of thick brown wooden shingles with a little moss; a small hay-loft gable on the left wing, from which hangs one long blue banner with a single plain golden diamond (a rhombus) and nothing else on it; along both wings, facing the yard, a row of wide stalls with plank half-doors: nearly all of them are dark and empty, with a rope halter hanging on the wall beside them; only two horses look out over their half-doors, one on each wing (the small brown blocks). Two iron lanterns with a warm light, like those of image 2, hang between the stalls, one on each wing (the small yellow blocks). At the outer end of each wing an open lean-to with a plank roof on thick posts, with hay (the big yellow blocks) and a barrel under it.
+
+The yard is trampled dirt strewn with straw. In its left half two horses, one bay and one dapple grey, eat quietly from a wooden trough, and a shaggy grey sheepdog lies asleep beside the hay; the right half of the yard is empty. The fence across the picture has thick wooden posts and two crooked rails, with a closed plank gate at the right of the middle.
+
+Behind the stables: open, flat country, wide pastures with long pole fences, stubble fields, a far line of trees and low hills in haze, one or two yellow autumn trees at the sides. In front of the fence: a strip of rutted dirt with a few stones and tufts of grass, and in the two bottom corners dark, blurred things very close to the camera and out of focus: at the left a bound bale of straw, at the right the corner of an old wooden water trough. No smithy, no forge, no anvil, no chimney, no smoke, no hanging iron sign, no cliff, no fir forest, no red trees, no people, no text.
+```
+
+**Generarea Z4: conacul, prima formă (baza lui Z9).** Seedream 5.5, 2K, 16:9 (2720×1536). Imagini: `G/zona_conac_asezare.png`, biserica, `harta/piesa_conac.png`. 1,5 credite. `generate/zona_conac_seedream55_gen1.png`. Bun, dar mai neted decât Actul 1.
+
+```
+Turn image 1, a rough block model of a place, into a finished location picture of a 2D game. Keep the composition of image 1 exactly: the same low camera in front of the courtyard wall, the same horizon in the middle of the picture, the same place, size and perspective of the big house, its two chimneys, the low side wing, the porch, the well, the poplars, the gateway and the wall. Only the flat blocks become real things.
+
+Image 2 gives the look, and it must match exactly: the 3D-rendered miniature style (like a photographed diorama model), chunky, toy-like forms, big rounded, roughly laid stones, thick weathered beams with worn edges, thick brown wooden shingles with a little moss, crisp texture, strong but soft contrast, no outlines; the same soft, cloudy evening: the same grey-blue and lilac sky with soft clouds edged in pale gold, the same low, mild, golden evening light from the left and the same warm shadows. Do not copy the church of image 2: no bell tower, no stained-glass window, no big stairs, no gravestones, no cypresses, no fir forest.
+
+Image 3 gives the design of the building, seen there from above: the manor of a country boyar, a big but plain two-storey house, the only rich house of a poor hamlet. Ground floor of grey-brown fieldstone; upper floor half-timbered, with thick dark beams and old, stained, cream-coloured plaster, jutting out a little over the stone; one long, steep roof of wooden shingles with two small dormers; a massive fieldstone chimney that climbs the whole left gable, and a smaller chimney at the right end of the ridge; at the left a low stone side wing with its own shingle roof and a small arched plank door; in the middle of the front a small, plain wooden porch with a shingle gable, a plank door and three stone steps, clearly visible and free; small windows of dark leaded panes, all of them unlit; a stack of firewood by the wall. In the courtyard, grass and a path of trampled earth with a few flagstones, from the porch to the gateway; at the right a round stone well with a small shingle roof; behind it, in a row, four tall, slim poplars, golden with autumn.
+
+Across the front of the picture runs the low, thick courtyard wall of fieldstones with flat capstones, only waist-high, so that the porch and its steps are seen over it; at the left it has a stone gateway with a small shingle roof and an open plank gate, and on the gateway's right pillar hangs one blue banner with a single plain golden diamond (a rhombus) and nothing else on it. Behind the house: open, flat country, pastures with pole fences, a far line of trees and low hills in evening haze. In the two bottom corners dark, blurred things very close to the camera and out of focus: at the left the end of a low dry-stone wall, at the right a dark bush. No carvings, no flower pots, no gallery, no lanterns, no candles, no lit windows, no smoke, no cliff, no red trees, no sun disk, no people, no animals, no text.
+```
+
+**Generarea Z5: țarcul, prima formă (baza lui Z10).** Seedream 5.5, 2K, 16:9 (2720×1536). Imagini: `G/zona_tarc_asezare.png`, ferma, cei doi zimbraci ai autorului (fără șa și cu șaua lungă). 1,5 credite. `generate/zona_tarc_seedream55_gen1.png`. Bun, dar mai neted decât Actul 1.
+
+```
+Turn image 1, a rough block model of a place, into a finished location picture of a 2D game. Keep the composition of image 1 exactly: the same camera, a little above a man's height, in front of the pasture's fence, the same horizon, the same place and size of the open shed at the left, the pond, the four beasts, the front fence with its gate and the far fence. Only the flat blocks become real things.
+
+Image 2 gives the look, and it must match exactly: the 3D-rendered miniature style (like a photographed diorama model), chunky forms, thick weathered fence posts with cut tops and crooked rails, a plank gate, short autumn grass in rich tufts with tiny white flowers, rounded stones, dark woods and low hills in the distance, rich, painterly detail, no outlines. But another hour: early morning. Low white mist lies over the far grass, over the pond and between the far trees; the sky is pale blue-grey, with thin clouds and a soft pale-gold light low at the left; soft, cool light with a little warm gold on the edges of things, dew on the grass. No sunset, no sun disk. Do not copy the farm of image 2: no wheat, no ploughed field, no plough, no sheaves, no windmill, no thatch, no cows, no tree in the corner of the sky, no road between the fields.
+
+The four beasts are those of image 3: big, heavy draught beasts, each as massive as a large bull, with a short, smooth, reddish-brown coat, a thick, shaggy, cream-coloured mane like a lion's on the neck, the hump and the chest, a broad, blunt face with a pale muzzle, small ears at the sides of the head, cream tufts of hair above cloven hooves, and a thin tail with a cream tuft. They have NO HORNS at all, nothing like horns on their heads. They wear no saddle and no rope. They graze quietly, far apart from each other, as in image 1: the nearest, grazing, seen from the side; one farther right, grazing; one lying in the grass with its legs folded; one standing at the pond.
+
+The shed at the left is open towards us: thick wooden posts, a low, sloping plank roof, a back wall of planks with bridles, ropes and a collar hanging on it; in it, on a wooden trestle, one very long saddle of brown leather for two riders, with two seats one behind the other, exactly the saddle of image 4, big and easy to see; in front of the shed a wooden water trough. The pond is small and dark, with reeds. The grass is half empty: wide, quiet, trampled near the gate. Leave the grass just inside the gate and the grass in front of the shed empty.
+
+In front of the fence a strip of rutted dirt track with grass and stones, and in the two bottom corners dark, blurred things very close to the camera and out of focus: at the left a thick post with a coiled rope on it, at the right tall dry thistles. No people, no horns, no bison, no text.
+```
+
+**Generarea Z6: sala hanului, prima formă (baza lui Z11).** Seedream 5.5, 2K, 16:9 (2720×1536). Imagini: `G/zona_sala_asezare.png`, sala tavernei, `zone/han.png` (materialele). 1,5 credite. `generate/zona_sala_seedream55_gen1.png`. Bună; o fereastră deschisă la margine și o potcoavă ruptă.
+
+```
+Turn image 1, a rough block model of a room, into a finished location picture of a 2D game. Keep the composition of image 1 exactly: the same camera at a man's eye height, just inside the door, the same horizon, the same place, size and perspective of the hearth, the doorway with the stairs, the window, the bench, the counter, the shelves, the tables and the stools. Only the flat blocks become real things.
+
+Image 2 gives the look, and it must match exactly: the 3D-rendered miniature style (like a photographed diorama model), chunky forms, thick, dark, worn beams and planks with deep grain, the same rich amber light of hearth fire, candles and iron lanterns in a dim room, the same warm browns and deep shadows, the same small, lovingly made objects (jugs, mugs, bowls, barrels, hanging herbs), no outlines. Do not copy the room of image 2: no gallery, no railing, no big wooden staircase, no antlers, no round chandelier, no patterned carpets, no wide bar with bar stools.
+
+This is another inn, small, low and half empty, the hall of a poor inn for the king's messengers. Image 3 shows the inn from outside: the hall has the same materials, walls of big, rounded, grey-brown fieldstones with patches of old plaster and thick dark timber, a low ceiling of planks on heavy beams, a floor of wide worn planks.
+
+In the middle of the back wall a big open hearth of fieldstones with a sloping hood and a thick wooden mantel, a burning log fire and an iron cauldron hanging over it. To the left of the hearth a narrow doorway with a short, steep flight of wooden steps that goes up into the dark, to the rooms. To the right of the hearth a plain wooden bench with a back, empty, and above it a small, deep window closed by plank shutters. Along the right wall the innkeeper's counter, a long, plain table of thick planks, closed at the front with boards, with a jug, a loaf and a candle on it; behind it, free room for a person to stand, and shelves on the wall with clay jugs, wooden bowls, cheeses and loaves; hams, strings of onions and bunches of herbs hang from the beam above. In front, at the left, the messengers' long table of thick planks: on it three places are laid and waiting, three wooden bowls, three mugs, three spoons, and one burning candle; three empty stools stand before it. The other tables are pushed to the left wall, with benches turned upside down on them: nobody has come for a long time. The middle of the floor is empty. On the walls a bridle, a horseshoe, an old saddle on a peg, and a small blue pennant with a single plain golden diamond (a rhombus) and nothing else on it. Two or three iron lanterns with a warm light hang from the beams. In the bottom right corner, very close to the camera, dark and out of focus, the back of a chair with a horse blanket thrown over it. No daylight, no open window, no people, no animals, no text.
+```
+
+**Generarea Z7: casa mesagerilor, terminată.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: `G/zona_posta_proiect.png`, casa lui Finn. 0,75 credite. `generate/zona_posta_nanobanana3_gen2.png`. **Aleasă.**
+
+```
+Image 1 is a draft of a location picture of a 2D game, with a few patched, blurred places. Make the finished picture out of it. Keep its composition exactly, every part in the same place and of the same size: the stone house with the thatched roof and the chimney, the hearth with its few embers, the notice board with its six blank name strips and the bare wood below them, the door, the window, the lean-to, the low wall, the two archery targets, the flagpole with the blue pennant and its single golden diamond, the saddle on its trestle, the hitching rail, the wheel in the bottom left corner, the road, the fields, the sky.
+
+Change only the finish: paint it with exactly the texture, sharpness and contrast of image 2, which comes from the same game: the straw of the roof crisp, shaggy and bristling, with bright tips and deep shadows between the bundles; the stones rough, chipped and weathered; the wood cracked, with deep grain; the mud churned and wet, with small puddles that mirror the grey sky and a few fallen leaves; the rough dry grass with single blades; the same deep contrast; the same muted grey-brown and ochre colours, with a little more warmth in the straw and in the autumn trees. The light stays the flat, dim light of a heavy, leaden sky, without sun and without cast shadows.
+
+Repair three places. The sky and the far hills above the pennant, at the left, are blurred in the draft: paint there the same grey clouds and a misty line of low hills with bare trees. Take away the lone, crooked, Y-shaped post that stands in the middle of the yard, between the barrel and the saddle trestle, and leave mud in its place. The pale patches on the far pastures at the right look like snow: make them wet, dark grass. No other changes: no new buildings, no fence in front, no people, no animals, no smoke, no lanterns, no lit window, no text.
+```
+
+**Generarea Z8: grajdurile, terminate.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: `G/zona_grajduri_proiect.png`, fierăria. 0,75 credite. `generate/zona_grajduri_nanobanana3_gen3.png`. **Aleasă.** A doua refacere, ultima îngăduită.
+
+```
+Image 1 is a draft of a location picture of a 2D game, put together from cut pieces: some places are flat, blurred, stretched or badly joined. Make the finished picture out of it. Keep its composition exactly: the same low camera, the same perspective of the two wings that meet in the middle, every part in the same place and of the same size: the two wings with their steep shingle roofs, the stalls with plank half-doors and shutters, the small hay-loft gable with the long blue banner and its single golden diamond, the two lit lanterns, the two horses that look out of the stalls, the bay horse and the dapple grey horse that eat at the wooden trough, the sleeping dog, the open lean-tos at both ends, the fence with its closed gate, the bale of straw and the water trough in the two bottom corners, the fields, the yellow trees and the sky.
+
+Paint everything with exactly the look, texture, sharpness and contrast of image 2, which comes from the same game: the 3D-rendered miniature style with chunky forms; thick, worn wooden posts and beams with deep cracks and bright bevelled edges; rough, chipped, rounded fieldstones; thick shingles with crisp edges, some crooked, with a little moss; churned dirt with ruts, pebbles, straw and tufts of rough grass; the same warm, low, late-afternoon sunlight from the left, with the same deep contrast between light and shadow and the same strong, earthy browns, ochres and dark greens. Do not copy the smithy of image 2.
+
+Repair the joints of the draft: the ridge beams are thick, weathered beams with cut ends; the lean-tos at both ends stand firmly on the ground on thick posts, with plank roofs, hay and a barrel under them; the fence has thick, weathered, slightly uneven posts and crooked rails, with grass, stones and shadows at the feet of the posts; the yard is one even floor of trampled dirt strewn with straw, without a lighter patch around the horses, and its right half stays empty; the hooves of the horses stand on the ground; behind the dog, in the corner, a pile of hay; behind the stables open, flat country in soft focus: pastures with pole fences, stubble fields, a far line of trees and low hills in haze, under a blue sky with a few white clouds. The bale of straw at the bottom left and the water trough at the bottom right stay dark, very close to the camera and out of focus.
+
+No other changes: no new buildings, no chimney, no smoke, no anvil, no people, no other animals, no text.
+```
+
+**Generarea Z9: conacul, terminat.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: Z4, biserica. 0,75 credite. `generate/zona_conac_nanobanana3_gen2.png`. **Ales.**
+
+```
+Image 1 is a nearly finished location picture of a 2D game. Keep its composition exactly, every part in the same place and of the same size: the big two-storey house with its two dormers and two chimneys, the low side wing with the arched door, the porch with its three stone steps, the dark, unlit windows, the firewood, the well, the four golden poplars, the gateway with the open plank gate and the blue banner with its single golden diamond, the low courtyard wall in front, the fields, the hills. Keep its soft, cloudy evening sky and its light.
+
+Change only the finish: paint it with exactly the texture, sharpness and contrast of image 2, which comes from the same game: the fieldstones rough, chipped and uneven, every stone different, with lichen and a little moss in the joints; the old, cream-coloured plaster cracked, stained and patched; the beams weathered, with deep cracks and worn edges; the shingles thick, with crisp edges, some crooked, some broken, with patches of moss; rough grass with single blades, fallen yellow leaves on the path, a few small white and violet wild flowers at the foot of the walls; the poplars with single leaves; a deeper, richer contrast between the golden evening light and the cool shadows. The low wall in front is a dry wall of big, irregular fieldstones, not bricks. The end of the wall in the bottom left corner and the bush in the bottom right corner stay dark, very close to the camera and out of focus.
+
+Do not copy the church of image 2 or anything of it. No other changes: no carvings, no flower pots, no lanterns, no lit windows, no smoke, no people, no animals, no text.
+```
+
+**Generarea Z10: țarcul, terminat.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: Z5, ferma, zimbracul fără șa al autorului. 0,75 credite. `generate/zona_tarc_nanobanana3_gen2.png`. **Ales.** Zimbracul de la iaz a rămas fără coamă: pusă din unealtă.
+
+```
+Image 1 is a nearly finished location picture of a 2D game. Keep its composition exactly, every part in the same place and of the same size: the open shed at the left with its plank roof, the bridles and ropes on its back wall and the long brown saddle with two seats on its trestle; the water trough; the pond with reeds; the four beasts; the front fence with the closed plank gate; the far fence, the trees and the hills in the mist; the dirt track, the blurred post with the coiled rope in the bottom left corner and the blurred thistles in the bottom right corner. Keep its early morning: the low white mist, the pale sky and the soft light from the left.
+
+Change only the finish: paint it with exactly the texture, richness and contrast of image 2, which comes from the same game: the grass in thick, rough tufts with many single blades, dark green, olive and gold, with small white flowers and low yellowing shrubs along the fence; the posts and rails of the fence thick, round and split, with deep cracks, knots and cut tops; the planks and posts of the shed weathered and rough, the edge of its roof uneven; rounded stones with lichen; churned dirt with ruts and pebbles; darker, richer woods behind the mist; deeper contrast, deeper shadows, a little more gold where the morning light touches the edges of things. Do not copy the wheat, the windmill, the cows or the sunset of image 2.
+
+The four beasts are those of image 3, only smaller: a short reddish-brown coat, a broad, blunt face with a pale muzzle, small ears at the sides of the head, cream tufts above cloven hooves, a thin tail with a cream tuft, and on every one of them, also on the far one at the pond, the same thick, shaggy, cream-coloured mane on the neck, the hump and the chest. They have NO HORNS, nothing like horns on their heads. No other changes: no people, no new animals, no text.
+```
+
+**Generarea Z11: sala hanului, terminată.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: Z6, sala tavernei. 0,75 credite. `generate/zona_sala_nanobanana3_gen2.png`. **Aleasă.**
+
+```
+Image 1 is a nearly finished picture of a room of a 2D game. Keep its composition exactly, every part in the same place and of the same size: the low ceiling with its beams, the hearth with the fire and the cauldron, the doorway with the dark stairs, the bench, the shuttered window, the counter with the jug, the loaf and the candle, the shelves, the hanging hams, onions, garlic and herbs, the long table with its three empty bowls, three mugs, three spoons and the candle, the three stools, the tables at the left wall with the benches turned over on them, the three lanterns, the saddle, the bridle, the blue pennant with its single golden diamond, the blurred chair with the blanket in the bottom right corner.
+
+Change only the finish and the warmth: paint it with exactly the texture, sharpness and contrast of image 2, which comes from the same game: the same rich amber light of fire and candles over everything, the same deep, warm brown shadows, no cold or blue tones anywhere; old, dark, worn wood with deep cracks, knots, notched and bright, polished edges; uneven floor boards with straw and crumbs of dirt in the gaps; rough, chipped fieldstones with soot above the hearth; stained, cracked plaster; copper and clay that shine softly in the candle light; a few cobwebs in the corners.
+
+Three repairs. The window at the left edge of the picture is closed with a plank shutter, like the one to the right of the hearth: no daylight and no blue light comes in. The iron thing on the wall beside the bridle is one whole, simple horseshoe. The stairs go up into a warm, brown darkness. Do not copy the gallery, the big stairs, the antlers or the round chandelier of image 2. No other changes: no people, no animals, no text.
+```
+
+**Generarea Z12: casa mesagerilor, noaptea.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: `zone/posta.png`, casa lui Finn, ziua și noaptea. 0,75 credite. `generate/zona_posta_noapte_nanobanana3_gen1.png`. **Aleasă.** Hornul copiat din casa din Baum, scos din unealtă.
+
+```
+Image 1 is a location picture of a 2D game, by day. Make its night picture. In the game the night picture is laid exactly over the day picture, so every thing stays in exactly the same place, of the same size and shape: the stone house with the thatched roof and the crossed poles on its ridge, the chimney, the open hearth, the broom, the notice board with its six blank name strips and the bare wood below them, the plank door, the barred window, the barrel, the lean-to with its barrels and hay, the low walls, the two archery targets, the flagpole with the blue pennant and its single golden diamond, the saddle on its trestle, the hitching rail, the puddles, the leaves, the blurred wheel in the bottom left corner, the blurred dry grass in the bottom right corner, the road, the fences, the trees, the hills.
+
+Images 2 and 3 show how it is done in the same game: image 3 is the night picture of the place in image 2. Make the night of image 1 exactly as image 3 is the night of image 2: the same darkness, the same deep navy sky with small, sharp stars and without clouds, the same faint, even, bluish light of the night sky on everything; the stone dull grey-blue, the straw dull brown, the wood dark brown, the grass dark olive, the puddles mirroring the dark blue sky; the far hills and trees dark blue silhouettes. There is no sun: no bright side and no shaded side, no cast shadows, no pale patches of light on the walls or on the ground. Nothing is lit: the window is black, the hearth is cold and black, with grey ash and no embers, no lamp, no fire, no moon.
+
+Do not copy the house, the tree or the fence of images 2 and 3. No people, no animals, no smoke, no text.
+```
+
+**Generarea Z13: grajdurile, noaptea (baza lui Z17).** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: `zone/grajduri.png`, casa lui Vale, ziua și noaptea. 0,75 credite. `generate/zona_grajduri_noapte_nanobanana3_gen1.png`. Caii și câinele bine așezați; umbrele soarelui, rămase. Din ea a rămas steagul.
+
+```
+Image 1 is a location picture of a 2D game, by day. Make its night picture. In the game the night picture is laid exactly over the day picture, so every thing stays in exactly the same place, of the same size and shape: the two wings of the stables with their steep shingle roofs and the moss on them, the stalls with plank half-doors and shutters, the rope halters on the walls, the small hay-loft gable with the long blue banner and its single golden diamond, the two lanterns, the wooden trough in the yard, the lean-tos with hay and barrels at both ends, the fence with its closed gate, the tufts of grass and the stones, the blurred bale of straw in the bottom left corner, the blurred water trough in the bottom right corner, the fields, the trees and the hills.
+
+Images 2 and 3 show how it is done in the same game: image 3 is the night picture of the place in image 2. Make the night of image 1 exactly as image 3 is the night of image 2: the same darkness, the same deep navy sky with small, sharp stars and without clouds, the same faint, even, bluish light of the night sky on everything; the shingles dark slate-brown, the wood dark brown, the stone dull grey-blue, the straw dull ochre-brown, the grass dark olive, the earth dark brown; the far trees and hills dark blue silhouettes. There is no sun: no bright side and no shaded side, no cast shadows of the fence, of the posts, of the roof or of the small gable, no golden light on the ground. Nothing is lit: the two lanterns are out, with dark glass, no fire, no moon.
+
+Only the animals change, because they are uneasy at night. The two horses, the bay and the dapple grey, have left the trough: they stand on their feet close together, side by side, flank against flank, in the left part of the yard, right behind the fence, between the lean-to at the left and the trough, both turned to the left, heads high, ears pricked forward, staring out over the fence into the dark. Nobody is at the trough. No horse looks out of the stalls: the openings of the stalls are black. The grey sheepdog no longer sleeps: in the same place, by the hay in the corner, it stands on its four legs, stiff, looking to the left. In the mud just outside the fence, at the left of the gate, a short trail of a few deep, fresh boot prints.
+
+Do not copy the house, the washing or the fence of images 2 and 3. No people, no other animals, no smoke, no text.
+```
+
+**Generarea Z14: țarcul, noaptea.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: `zone/tarc.png`, ferma, ziua și noaptea. 0,75 credite. `generate/zona_tarc_noapte_nanobanana3_gen1.png`. **Aleasă.**
+
+```
+Image 1 is a location picture of a 2D game, early in the morning. Make its night picture. In the game the night picture is laid exactly over the day picture, so every thing stays in exactly the same place, of the same size and shape: the open shed at the left with its plank roof, the bridles and ropes on its back wall and the long brown saddle with two seats on its trestle, the water trough, the pond with its reeds, the front fence with the closed plank gate, the far fence, the trees, the hills, the dirt track, the grass, the stones, the small white flowers, the blurred post with the coiled rope in the bottom left corner, the blurred thistles in the bottom right corner.
+
+Images 2 and 3 show how it is done in the same game: image 3 is the night picture of the place in image 2. Make the night of image 1 as image 3 is the night of image 2: the same darkness, the same deep navy sky with small, sharp stars, the same faint, even, bluish light of the night sky on everything; the grass dark green, the wood dark grey-brown, the earth dark brown, the pond mirroring the dark blue sky; the far trees and hills dark blue silhouettes, with only a thin veil of dark blue mist at their feet. There is no sun: no bright side and no shaded side, no cast shadows of the fence, of the shed or of the beasts, no golden light. No moon in the sky, no lamp, nothing is lit.
+
+Only the animals change, as the cows of image 3 do: all four beasts sleep. Each one lies on the grass exactly where it stands or lies by day, turned the same way, with its legs folded under its body and its head laid down on the grass, eyes closed. They are the same beasts: big and heavy, a short reddish-brown coat, now dark brown, a thick, shaggy, cream-coloured mane on the neck and the hump, now dull grey-cream, a pale muzzle, small ears. They have NO HORNS, nothing like horns on their heads. They are not cows: no white patches.
+
+Do not copy the windmill, the wheat, the plough, the big tree or the cows of images 2 and 3. No people, no other animals, no text.
+```
+
+**Generarea Z15: conacul, noaptea (baza lui Z16).** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: `zone/conac.png`, casa lui Vale, ziua și noaptea. 0,75 credite. `generate/zona_conac_noapte_nanobanana3_gen1.png`. Umbrele soarelui, rămase. Din ea au rămas depărtările din spatele plopilor.
+
+```
+Image 1 is a location picture of a 2D game, towards evening. Make its night picture. In the game the night picture is laid exactly over the day picture, so every thing stays in exactly the same place, of the same size and shape: the big two-storey house with its timber frame, its shingle roof, its two dormers and its two chimneys, the low side wing with the arched door, the porch with its three stone steps, the windows with their leaded panes, the bushes, the firewood, the well, the four poplars, the gateway with the open plank gate and the blue banner with its single golden diamond, the low courtyard wall in front, the path, the flowers, the blurred end of the wall in the bottom left corner, the blurred bush in the bottom right corner, the fields, the trees and the hills.
+
+Images 2 and 3 show how it is done in the same game: image 3 is the night picture of the place in image 2. Make the night of image 1 exactly as image 3 is the night of image 2: the same darkness, the same deep navy sky with small, sharp stars and without clouds, the same faint, even, bluish light of the night sky on everything; the plaster dull grey-blue, the stone dull grey, the wood and the shingles dark brown, the poplars dark, dull ochre, the grass dark olive; the far trees and hills dark blue silhouettes. There is no sun: no bright side and no shaded side, no cast shadows of the dormers, of the porch, of the poplars or of the walls, no golden light on the plaster, on the roof or on the grass. Nothing is lit: every window is black, no lamp, no fire, no moon.
+
+Do not copy the house, the washing or the fence of images 2 and 3. No people, no animals, no smoke, no text.
+```
+
+**Generarea Z16: conacul, noaptea, fără umbre.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: `G/zona_conac_noapte_intrare.png` (Z15, adusă din unealtă la culorile nopții din Baum). 0,75 credite. `generate/zona_conac_noapte_nanobanana3_gen2.png`. **Aleasă.**
+
+```
+This is the night picture of a place in a 2D game. It was made out of a sunny picture, so the shadows that the sun cast and the patches that it lit are still in it, although there is no sun and no moon here. Take away only these cast shadows and these lit patches. The light becomes even and soft, as if it came from the whole night sky at once: the same material has the same tone everywhere.
+
+What changes:
+1. The upper floor: the pale plaster between the beams has a dark band at its top, under the eaves, with a sharp lower edge. Every plaster panel gets one even tone from top to bottom; only a narrow, very soft darkening right under the eaves may stay.
+2. The plaster panel to the left of the porch roof has a slanted shadow: gone.
+3. The stone wall of the ground floor: the big slanted shadow between the left window and the porch, and the shadow under the jutting upper floor, are gone. The whole stone wall has one even tone from its left corner to its right corner.
+4. The big roof: the dark slanted shadows to the left of both dormers are gone. The shingles there are as light as the shingles around them.
+5. The plank door under the porch: the pale strip of light on it is gone; the door is evenly dark.
+6. The courtyard: the pale, lit parts and the dark bands across the grass and across the path, cast by the porch, the well, the trees and the walls, are gone. All the grass has one even tone, all the trampled earth has one even tone.
+7. The poplars, the well, the stone pillar of the gateway and the front wall have no bright side and no dark side.
+
+Everything else stays exactly as it is: every object, every stone, beam, shingle, window pane, leaf, flower and star in the same place, of the same size and shape, equally sharp; the same darkness, the same cold, muted colours, the same deep blue starry sky. Do not make the picture lighter, bluer or more colourful. All the windows stay black. No moon, no lamp, nothing lit, no people, no animals, no text.
+```
+
+**Generarea Z17: grajdurile, noaptea, fără umbre.** Nano Banana 3, 2K, 16:9 (2720×1530), cu gândire „high”. Imagini: `G/zona_grajduri_noapte_intrare.png` (Z13, adusă la fel). 0,75 credite. `generate/zona_grajduri_noapte_nanobanana3_gen2.png`. **Aleasă.** Multe umbre rămăseseră, iar urmele de cizme lipseau: amândouă, din unealtă.
+
+```
+This is the night picture of a place in a 2D game. It was made out of a sunny picture, so the shadows that the sun cast and the patches that it lit are still in it, although there is no sun and no moon here. Take away only these cast shadows and these lit patches. The light becomes even and soft, as if it came from the whole night sky at once: the same material has the same tone everywhere.
+
+What changes:
+1. The yard: the big dark shadow on the ground in front of the stalls of the right wing, with its long slanted edge that runs from behind the trough to the gate, is gone. The whole floor of the yard, from the hay in the corner to the fence, is trampled dark earth of one even tone, with a little dull straw on it.
+2. The left roof: the dark slanted shadow to the left of the small hay-loft gable is gone, and so is the dark strip in the corner where the two roofs meet. The shingles there are as light as the shingles around them.
+3. The ground in front of the fence: the long, dark, slanted stripes cast by the posts and the rails, and the pale, sunlit straws between them, are gone. All the earth has one even, dark tone, with small, dull stones.
+4. The grass at the right edge of the picture, beside the fence: the light, sunlit patch is gone; it is as dark as the grass at the left edge.
+5. The bale of straw in the bottom left corner is evenly dark.
+6. The two iron lanterns are out: dark, dull glass and iron, without bright glints.
+7. The grey horse and the white face of the bay horse are a little darker, a dull grey.
+8. In the dark mud just outside the front fence, between the corner post and the gate, there is a short trail of five or six fresh, deep prints of heavy boots, small, one after the other, that leads to the fence.
+
+Everything else stays exactly as it is: every object, every stone, beam, shingle, the two horses with their heads up, the standing dog, the banner, the halters, the trough, the fence and the stars in the same place, of the same size and shape, equally sharp; the same darkness, the same cold, muted colours, the same deep blue starry sky. Do not make the picture lighter, bluer or more colourful. The openings of the stalls stay black and empty. No moon, no lamp, nothing lit, no people, no other animals, no text.
+```
+
+### Comenzile etapei 3
+
+Din rădăcina proiectului (`G`, `N` ca la etapa 1). Rulate din nou la sfârșit, dau exact imaginile finale, pixel cu pixel.
+
+```
+# zilele (x = posta, tarc, conac; la grajduri, generarea se termină în gen3)
+python Tools/img/termina_zona.py G/zona_x_nanobanana3_gen2.png N/zone/x.png --reteta N/zone/x_zi.txt
+python Tools/img/termina_zona.py G/zona_sala_nanobanana3_gen2.png N/zone/han_sala.png --reteta N/zone/han_sala.txt
+
+# nopțile (posta și tarc din gen1; grajduri și conac din gen2)
+python Tools/img/noapte_zona.py G/zona_x_noapte_nanobanana3_gen1.png N/zone/x_noapte.png --zi N/zone/x.png --reteta N/zone/x_noapte.txt
+# apoi, după ele, nopțile de până la 21 (x = grajduri, din gen2; tarc, din gen1)
+python Tools/img/noapte_zona.py G/zona_x_noapte_nanobanana3_gen1.png N/zone/x_noapte_devreme.png --zi N/zone/x.png --reteta N/zone/x_noapte_devreme.txt
+
+# proba: specificația citită de unealta jocului, într-un folder de lucru
+python Tools/img/sat_imagini.py N/x_nou.txt <folder de lucru>
+```
+
+Uneltele noi, `termina_zona.py` și `noapte_zona.py`, sunt descrise în `Tools/README.md`.
+
+### Ce trebuie știut mai departe (etapa 3)
+
+- **Modelul copiază vederea imaginii pe care o ia drept proiect.** Cu piesa de pe hartă ca proiect, grajdurile au ieșit văzute de sus, de două ori. Le-a scos la capăt o ciornă din cod, văzută de la înălțimea omului, pe care modelul doar a repictat-o.
+- **Două treceri dau tușa Actului 1**: Seedream 5.5 pune lucrurile la loc, dar neted; Nano Banana 3, cu imaginea Baumului alături, o repictează mai aspru.
+- **Noaptea de la model e bună ca desen, nu ca lumină.** Ține animalele culcate și lucrurile la locul lor, dar lasă umbrele soarelui. A doua cerere, doar pentru umbre, a mers la conac și aproape deloc la grajduri; restul, din unealtă.
+- **Umbrele rămase se caută pe petice mici, luminate de două ori, la 1:1.** Media pe un petic mare le ascunde.
+- **Noaptea vine treptat peste zi.** Orice animal care stă altfel noaptea decât ziua s-ar vedea dublu. De aceea a doua noapte (`animal=` și `restul=` în `noapte_zona.py`).
+
+### Ce nu e perfect (etapa 3)
+
+- **Surul e cel mai deschis lucru în noaptea grajdurilor** (lumina 66–79, pământul 25–30). E un cal alb-cenușiu; mai jos de atât, ar fi părut murdar.
+- **Grajdurile și conacul, noaptea, au mai puțin verde și brun** decât perechile lor (2,5% și 3,4%, față de 6,3% și 6,5%), dar cât alte nopți ale Actului 1.
+- **Țarcul, noaptea, e la capătul de sus** al intervalului de lumină (0,21), ca ferma. Conacul, ziua, la fel (0,45), ca biserica.
+- **Grajdurile, ziua, și-au folosit amândouă refacerile**: de aici se îndreaptă doar din unealtă.
+- **Berta la tejghea** e o poză provizorie, iar locurile Tessei pe bancă și al lui Odo la masă așteaptă pozele lor.
+- **Nimic nu e încercat în Unity.** Orele au fost doar simulate pe imagini: între 19:30 și 5:01 nu se vede niciun animal dublu.
+
+### Alegerile făcute în locul autorului (etapa 3)
+
+- **Cerurile**, după plan: casa mesagerilor, plumburiu, cu bălți; grajdurile, senin cu nori; țarcul, dimineață cu ceață; conacul, seară blândă.
+- **Steagurile**: tot albastre, cu un singur romb auriu, la casa mesagerilor, la grajduri și la poarta conacului; unul mic, și în sală.
+- **Noaptea, geamurile sunt stinse**; doar parterul hanului e aprins, de la 18 la 23.
+- **Felinarele grajdurilor** ard ziua în imagine, ca la fierărie; noaptea le aprinde jocul, de la 18 la 23. **Vatra casei mesagerilor** are ziua doar jar; focul îl face jocul, de la 17 la 22.
+- **Două nopți** la grajduri și la țarc, cu schimbul la 21 și la 5: orele lui Odo și ale discuției de la gard.
+- **Urmele de cizme**: șterse ziua, proaspete noaptea, la colțul gardului, unde le caută povestea.
+- **Boxele** sunt aproape toate goale, cu căpestrele în cui: caii au plecat la război.
+- **Tabla mesagerilor**: șase plăcuțe de lemn, în cuie, lângă ușă. Numele nu se citesc în imagine: le spune textul.
+- **Țintele** cu inele cărămizii, nu roșii: Baumul n-are roșu.
+- **Sala hanului**: aproape goală, cu scaunele răsturnate pe masa din spate și trei locuri puse la masa mesagerilor; obloanele sunt închise, deci aceeași imagine merge ziua și noaptea.
+- **Bara de legat caii** de la casa mesagerilor e goală: calul înșeuat al arcașei vine la etapa oamenilor.
+- **Oamenii la locurile lor**: Berta mătură în stânga ușii, ca ușa să rămână liberă; Odo și Frida stau în spatele gardului; Dobromir, pe alee, lângă trepte. Mărimile sunt măsurate pe ușile și gardurile din imagini.
+- **Nicio lună**: noaptea e la fel de întunecată ca la taverna din Baum.
+
 ## Ce urmează
 
 | Etapa | Ce | Credite, cam |
 |---|---|---|
-| celelalte patru zone (nopțile din unealtă; la țarc, o editare pentru animalele culcate) | câte 1; țarcul 0,75 în plus | 4,75 |
-| sala hanului | sala tavernei ca bază | 1 |
 | opt poze de oameni și murgul | câte 1 | 9 |
 | paisprezece portrete, omul nostru ca bază | câte 0,75 (Nano Banana 3); 1,25 (GPT Image 2.6), dacă fața nu iese | 10,5–17,5 |
-| | **în total, cam** | **25–32** |
+| | **în total, cam** | **19,5–26,5** |
 
-Până acum s-au dus **27,25 de credite din 75** (10 proba pe han, 7 hangița nouă, 10,25 etapa asta). Sătucul ar ajunge la 52–60, cu loc pentru refaceri.
+Până acum s-au dus **44,5 de credite din 75** (10 proba pe han, 7 hangița nouă, 10,25 harta și piesele, 17,25 locurile de aproape). Sătucul ar ajunge la 64–71, cu puțin loc pentru refaceri.
 
-**Alt prim-plan la fiecare zonă** (cerut la judecată: gardul și bolovanii din imaginea de bază să nu se repete). De cerut în prompt, estompat, în colțurile de jos: la casa mesagerilor, o roată de car și iarbă înaltă; la grajduri, un balot de paie și colțul unui jgheab; la țarc, un stâlp cu funie înfășurată și ciulini; la conac, un zid scund de piatră și o tufă.
-
-**Zona grajdurilor, noaptea**: caii stau în picioare, strânși la gard, în partea stângă. Așa scrie discuția de la „Gardul cailor” (`Surse/Satuc/discutii.txt`), iar pe hartă sunt tot în picioare.
-
-**Pentru zone, clădirea se ia din piesele de aici** (`harta/piesa_posta.png`, `piesa_grajduri.png`, `piesa_tarc.png`, `piesa_conac.png`), ca harta și zona să arate aceeași casă.
+**Ce poze lipsesc în scene** (locurile și mărimile sunt gata, în specificațiile `*_nou.txt`): Berta la tejghea, cea adevărată (`hangita_tejghea.png`); Tessa pe bancă, seara, în sală (`arcasa_banca.png`); Odo la masă (`grajdar_masa.png`); calul înșeuat al Tessei, la bara goală de la casa mesagerilor.

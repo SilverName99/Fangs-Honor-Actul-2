@@ -186,7 +186,8 @@ namespace FangsHonor.Lupta
         /// arranging them, decided by the author): of all the ways to stand, the one with nobody left without anything to do,
         /// then with the most abilities at hand; of those as good, the one where nobody would be left without any by stepping
         /// into the place in front of him when the one there falls (Elian not behind Vale), then the ones nearer to the front,
-        /// then the group's order. At most 720 ways, tried all.
+        /// then the one where whoever has nothing to do in front stands on the line whose first man holds longest (Elian on
+        /// the veteran's: pulled to the front last), then the group's order. At most 720 ways, tried all.
         /// </summary>
         public static int[] LocuriDupaAbilitati(IList<FisaLuptator> grup)
         {
@@ -196,15 +197,15 @@ namespace FangsHonor.Lupta
             var acum = new int[n];
             var bun = new int[n];
             for (int i = 0; i < n; i++) bun[i] = i;
-            int scorBun = int.MinValue;
+            var scorBun = (int.MinValue, 0);
             var ocupat = new bool[AsezareLupta.Locuri];
 
             void Incearca(int i)
             {
                 if (i == n)
                 {
-                    int s = Scor();
-                    if (s > scorBun) { scorBun = s; System.Array.Copy(acum, bun, n); }
+                    var s = Scor();
+                    if (s.CompareTo(scorBun) > 0) { scorBun = s; System.Array.Copy(acum, bun, n); }
                     return;
                 }
                 for (int loc = 0; loc < AsezareLupta.Locuri; loc++)
@@ -217,9 +218,9 @@ namespace FangsHonor.Lupta
                 }
             }
 
-            int Scor()
+            (int, int) Scor()   // the second only parts those equal at the first
             {
-                int s = 0;
+                int s = 0, adapost = 0;
                 for (int i = 0; i < n; i++)
                 {
                     int loc = acum[i], cate = 0;
@@ -233,8 +234,10 @@ namespace FangsHonor.Lupta
                     s += cate == 0 ? -100000 : cate * 1000;
                     if (loc >= 2 && ocupat[loc - 2] && Cate(active[i], loc - 2) == 0) s -= 50;
                     s -= AsezareLupta.Loc(loc).coloana;
+                    int linie = AsezareLupta.Loc(loc).linie, primul = System.Array.IndexOf(acum, linie);   // column 0 of his line
+                    if (primul >= 0 && primul != i && grup[primul] != null && Cate(active[i], linie) == 0) adapost += grup[primul].viata + grup[primul].armura;
                 }
-                return s;
+                return (s, adapost);
             }
 
             Incearca(0);

@@ -754,9 +754,10 @@ namespace FangsHonor.Sat
                 m.viata = Mathf.Max(1, l.viata - (fuga ? UrmariLupta.FugaViata : 0));
                 m.armura = Mathf.Max(0, l.armura);
                 if (l.pansat) m.noptiSangerare = 0;
-                // bleeding or poison still on him when the fight ends: he carries it for a couple of nights
-                if (l.Are(Efect.Sangerare)) m.noptiSangerare = Mathf.Max(m.noptiSangerare, TreburiTabara.NoptiRanaUrata);
-                if (l.Are(Efect.Otrava)) m.noptiOtrava = Mathf.Max(m.noptiOtrava, TreburiTabara.NoptiRanaUrata);
+                // bleeding or poison got in this fight and still on him when it ends: he carries it for a couple of nights
+                // (the one he came with only goes on passing: a fight does not start its nights again)
+                if (l.RanitAici(Efect.Sangerare)) m.noptiSangerare = Mathf.Max(m.noptiSangerare, TreburiTabara.NoptiRanaUrata);
+                if (l.RanitAici(Efect.Otrava)) m.noptiOtrava = Mathf.Max(m.noptiOtrava, TreburiTabara.NoptiRanaUrata);
                 m.ArataRanile();
             }
 

@@ -228,6 +228,7 @@ Exemplu: `Surse/Satuc/nou/zone/grajduri_zi.txt`.
 `noapte_zona.py model.png noapte.png --zi zona.png --reteta <rețeta.txt> [--verifica v.jpg]` e `noapte_din_model.py` pentru un loc văzut de aproape: noaptea vine de la model, peste ziua noastră, iar unealta o pune exact peste zi și îi dă lumina și culorile perechii din Baum. Cerul rămâne cum e. În rețetă:
 - `umbre-zi=` ridică toate umbrele soarelui dintr-un loc deodată, citind din zi unde e umbră; `umbra=`, `ca-lumina=` și `acopera=` sunt ale lui `umbra_zilei.py`;
 - `din-zi=` ia un loc din ziua noastră, cu culorile nopții, când modelul a pus ceva de la el (un horn străin); `cer-nou=` și `stele-doar=` repară cerul; `din-imagine=` ia un loc dintr-o altă generare;
+- `fara-umbra=` șterge, la sfârșit, ce a mai rămas din umbra unui animal sau a unui copac pe iarbă (și o dungă de soare uitată), fără să atingă ce e deja luminat;
 - `curba-loc=` lasă blana unui animal brună și noaptea, ca vacile Baumului; `genunchi=fin` păstrează firele unei coame în lumină;
 - `animal=`, cu `din-zi=` și `restul=`, face **a doua noapte** a aceluiași loc, fără credite: animalele stau ca ziua, iar restul e pixel cu pixel cealaltă noapte.
 
@@ -401,7 +402,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - O abilitate poate ținti `langa` (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie), ca Garda lui Vale. Efectul `Aparat` trimite la el loviturile pentru aliat, până la tura lui următoare, și îi dă armură în plus.
   - Un câmp în plus spune cât de înaltă e imaginea întreagă a abilității față de el pe câmp. La o tăietură, al cincilea număr al urmei (înălțimea gărzii) face arcul să vină de sus și să coboare la vârf.
   - O abilitate din `abilitati=` care nu e în `stiute=` e încuiată (lacăt în cartea grupului). În panoul de test (F2, „Luptători”), o bifă o deblochează doar de încercat (`FisaLuptator.Deblocate`), fără să schimbe fișele.
-  - Ținte noi: `inamic linie` (toți de pe linia țintei, Razele arzătoare) și `aliat ridica` (poate fi îndreptată și spre un tovarăș căzut, pe care îl ridică: Vindecarea). Efecte noi: `Orbit` (pierde tura următoare) și `ScutLumina` (oprește de tot următoarea lovitură și se sparge; nu scade cu rundele).
+  - Ținte noi: `inamic linie` (toți de pe linia țintei, Razele arzătoare) și `aliat ridica` (poate fi îndreptată și spre un tovarăș căzut, pe care îl ridică: Vindecarea). Efecte noi: `Orbit` (pierde tura următoare) și `ScutLumina` (oprește de tot următoarea lovitură și se sparge; neatins, se stinge după rundele lui, iar cu 99 ține până oprește una).
+  - `Sangerare` și `Otrava` sunt răni: un singur număr, tăria, care scade cu 1 la fiecare tură; rundele din fișier nu se citesc. Ce fac stările una cu alta (cum se adună, ce se anulează, cât schimbă dauna) e în `Assets/Scripts/Lupta/Socoteala.cs`, nu în date.
   - Ultimul câmp, cuvinte: `vindeca=<min>-<max>` (viață înapoi), `mortivii=<de câte ori>` (contra morților vii; fișa unui mort viu are `mortviu` după persoană), `vizual=<Vindecarea, Orbire, Scut, Raze, Strigat>` (lumina care se mișcă, `LuminaInLovitura` și `SemnePeCamp`), `palme=<x>,<y>;<x>,<y>` (de unde pleacă lumina, în imaginea din lovitură).
   - `lista=` face lista din care alege panoul de test (`ListaLuptatori`, în `Assets/Resources/`): aliații care pot intra în grup și felurile de inamici. O fișă fără prefab nu apare în panou.
 - `EfecteBuilder.cs`

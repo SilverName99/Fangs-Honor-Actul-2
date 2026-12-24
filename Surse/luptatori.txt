@@ -4,15 +4,18 @@
 #
 # Locurile, ca grila de 2×3, din față spre spate: „<linia de sus>/<linia de jos>”; de exemplu 110/110 = față și mijloc,
 # pe amândouă liniile. La „din” sunt locurile taberei lui, la „pe” ale inamicilor (sau ale taberei lui, cu ținta „aliat”).
-# Efectele: Sangerare (pierde <tărie> viață la începutul turei), Ametire (pierde tura), Garda (<tărie> armură în plus),
-# Marcat (ia <tărie>% daune în plus), Incurajare (<tărie> precizie și critic în plus), Aparat (Garda lui Vale, mai jos),
+# Efectele: Sangerare și Otrava (răni: un singur număr, <tărie>; îi ia atâta viață la începutul turei lui, prin armură, apoi
+# scade cu 1: 3, 2, 1; cele de același fel se adună, cel mult până la 6; critic: cu 1 mai mare; <runde> nu se citește, se
+# scrie la fel; sângerarea se prinde doar dacă lovitura a luat viață, otrava și prin armură), Ametire (pierde tura), Garda
+# (<tărie> armură în plus),
+# Marcat (ia <tărie>% daune în plus; n-o mai pune nimeni), Incurajare (<tărie> precizie și critic în plus), Aparat (Garda lui Vale, mai jos),
 # Riposta (cât ține, cine îl lovește de aproape primește înapoi prima lui abilitate care lovește), Atac (<tărie>% daune
 # în plus).
 # Ținta: inamic, aliat, sine sau langa (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie);
 # „inamic strapunge” lovește și pe cel din spatele țintei, pe aceeași linie, cu aceleași daune; „inamic linie” îi lovește pe
 # toți de pe linia țintei; „aliat ridica” poate fi îndreptată și spre un tovarăș căzut, pe care îl ridică.
-# Efectele noi: Orbit (pierde tura următoare, ca amețeala), ScutLumina (oprește de tot următoarea lovitură și se sparge; nu
-# scade cu rundele), Zid (Bram: cât ține, loviturile spre cei din spatele lui, de pe linia lui, le primește el, cu <tărie>
+# Efectele noi: Orbit (pierde tura următoare, ca amețeala), ScutLumina (oprește de tot următoarea lovitură și se sparge;
+# neatins, se stinge după <runde>; 99 = ține până oprește una), Zid (Bram: cât ține, loviturile spre cei din spatele lui, de pe linia lui, le primește el, cu <tărie>
 # armură în plus). Ținta „langa sine”: el sau un aliat de lângă el. Cuvintele armura=<min>-<max> (armură refăcută, până la
 # cea întreagă) și arc=<grade> (cât din cerc mătură arcul tăieturii). Urma „u ...” e ca „t ...”, dar arcul urcă de jos. Ultimul câmp, cuvinte: vindeca=<min>-<max> (viață înapoi), mortivii=<de câte ori> (contra morților vii),
 # vizual=<Vindecarea, Orbire, Scut, Raze, Strigat> (lumina care se mișcă), palme=<x>,<y>;<x>,<y> (de unde pleacă lumina).
@@ -25,7 +28,11 @@
 # Urma armei în lovitură, în direcția ei (cerut de autor): 0 = fără; „i <x vârf> <y vârf> <x gardă>” = împunsătură, o dâră
 # dreaptă pe linia lamei, înainte; „t ...” = tăietură, un arc. Vârful și garda lamei în imaginea din lovitură (0..1, de la
 # stânga și de sus). La o sabie obișnuită urma e palidă, ca de oțel, nu albastră (cerut de autor).
-# Efectele țin atâtea runde: la începutul fiecărei ture a celui care le are, scade cu una (sângerarea lovește atunci).
+# Efectele țin atâtea runde: la începutul fiecărei ture a celui care le are, scade cu una (rana ia viață atunci); cele care îi
+# schimbă lovitura (Atac, Incurajare, Ingrozit) scad după tura lui. Pus din nou, rămân tăria cea mai mare și rundele cele mai
+# multe. Curajul (Incurajare) și groaza (Ingrozit) se șterg unul pe altul. Toate împreună schimbă dauna cu cel mult 50%.
+# Cine și-a pierdut tura (amețit sau orbit) nu mai poate fi amețit sau orbit până la sfârșitul turei lui următoare
+# (Dezmeticire, pusă de luptă, nu de o abilitate). Regulile sunt în Assets/Scripts/Lupta/Socoteala.cs.
 
 # Abilitățile lui Vale cu sabie și scut (alese de autor, 13 decembrie 2026; cifrele, de hotărât): Împunsătura, Lovitura cu
 # scutul, Garda și Tăietura largă, care se învață în tutorial (până atunci încuiată; în F2 o bifă o deblochează de
@@ -41,7 +48,7 @@ abilitate=Assets/Date/Abilitati/Vale_Garda.asset|Garda|Assets/Art/Interfata/Abil
 
 # Abilitățile lupului (atacă singur).
 abilitate=Assets/Date/Abilitati/Lup_Muscatura.asset|Mușcătura|Assets/Art/Interfata/Iconite/Lovitura.png|-|110/110|110/110|inamic|0|1|0|0|Niciunul|0|0|0|Mușcă un luptător din față sau de la mijloc.||1|0
-abilitate=Assets/Date/Abilitati/Lup_Sfasiere.asset|Sfâșierea|Assets/Art/Interfata/Iconite/Impunsatura.png|-|100/100|100/100|inamic|0|0.8|0|0|Sangerare|2|2|0|Îl sfâșie pe cel din față; rana sângerează două runde.||1|0
+abilitate=Assets/Date/Abilitati/Lup_Sfasiere.asset|Sfâșierea|Assets/Art/Interfata/Iconite/Impunsatura.png|-|100/100|100/100|inamic|0|0.8|0|0|Sangerare|2|2|0|Îl sfâșie pe cel din față; dacă trece de armură, rana sângerează.||1|0
 
 # luptator=<asset>|<nume>|<fața>|<portretul>|<arma>|<setul sau ->|<numele setului>|<viața>|<armura>|<viteza>|<precizia>|
 #          <eschiva>|<daune min>|<daune max>|<critic>|<imaginile de lovitură>|<ce face>|<el pe câmp (prefab) sau ->|
@@ -65,13 +72,13 @@ abilitate=Assets/Date/Abilitati/Kaia_Lovitura.asset|Glaive-ul|Assets/Art/Interfa
 # Kaia călare pe Ember: cele 4 abilități alese de autor (14 decembrie 2026), cu imaginile lui din ChatGPT (în Surse/Kaia/).
 # Cifrele, propuse de Claude, sunt de hotărât: Glaive-ul face 0,8 din dauna ei la primul inamic, apoi ricoșează în încă
 # doi, cel mai apropiat de fiecare dată, cu 25% mai puțin la fiecare (100%, 75%, 50%); Saltul face dauna întreagă și
-# sângerare 2 pe tură, 3 ture, apoi Kaia și Ember sar pe primul loc al liniei lor (lafata=1); Răgetul îi îngrozește pe
+# Sângerare 3, apoi Kaia și Ember sar pe primul loc al liniei lor (lafata=1); Răgetul îi îngrozește pe
 # toți inamicii două runde (15 precizie și 15% daune mai puțin), Semnul îl face pe unul vânat două runde (oricine îl
 # lovește are 15 precizie și 15% daune în plus). Răgetul și Semnul nu ratează (sigur=1). Glaive-ul vine de departe, deci
 # nu primește ripostă; Saltul e de aproape. palme=: mâna din care pleacă glaive-ul, gura din care pleacă răgetul, degetul
 # care arată (în imaginea fiecăreia). Mărimile (al 20-lea câmp): după capul tigrului și al Kaiei, față de desenul de pe câmp.
 abilitate=Assets/Date/Abilitati/KaiaEmber_Glaive.asset|Glaive-ul|Assets/Art/Interfata/Abilitati/KaiaEmber_Glaive.png|Assets/Art/Lovituri/KaiaEmber_Glaive.png|011/011|111/111|inamic|0|0.8|0|0|Niciunul|0|0|0|Kaia aruncă glaive-ul: lovește un inamic, oriunde, apoi ricoșează în cel mai apropiat și în încă unul, fiecare lovit o singură dată, cu daune tot mai mici. De la mijloc sau din spate.||1|0|0.99||ricoseu=2,0.25 vizual=Glaive palme=0.70,0.17
-abilitate=Assets/Date/Abilitati/KaiaEmber_Saltul.asset|Saltul lui Ember|Assets/Art/Interfata/Abilitati/KaiaEmber_Saltul.png|Assets/Art/Lovituri/KaiaEmber_Saltul.png|111/111|110/110|inamic|0|1|0|0|Sangerare|3|2|0|Ember sare asupra unui inamic din față sau de la mijloc și îl sfâșie: daune și sângerare. După salt ajung pe primul loc al liniei lor, iar cel de acolo trece în locul lor. De oriunde.||1|0|1.0|0|lafata=1 vizual=Gheare
+abilitate=Assets/Date/Abilitati/KaiaEmber_Saltul.asset|Saltul lui Ember|Assets/Art/Interfata/Abilitati/KaiaEmber_Saltul.png|Assets/Art/Lovituri/KaiaEmber_Saltul.png|111/111|110/110|inamic|0|1|0|0|Sangerare|3|3|0|Ember sare asupra unui inamic din față sau de la mijloc și îl sfâșie: daune și, dacă trece de armură, sângerare. După salt ajung pe primul loc al liniei lor, iar cel de acolo trece în locul lor. De oriunde.||1|0|1.0|0|lafata=1 vizual=Gheare
 abilitate=Assets/Date/Abilitati/KaiaEmber_Raget.asset|Răgetul lui Ember|Assets/Art/Interfata/Abilitati/KaiaEmber_Raget.png|Assets/Art/Lovituri/KaiaEmber_Raget.png|110/110|111/111|inamic|1|0|0|0|Ingrozit|2|15|0|Ember rage: toți inamicii se sperie și lovesc mai prost și puțin mai slab, două runde. Din față sau de la mijloc.||1|0|1.15|1|sigur=1 vizual=Raget palme=0.88,0.55
 abilitate=Assets/Date/Abilitati/KaiaEmber_Semnul.asset|Semnul vânătoarei|Assets/Art/Interfata/Abilitati/KaiaEmber_Semnul.png|Assets/Art/Lovituri/KaiaEmber_Semnul.png|011/011|111/111|inamic|0|0|0|0|Vanat|2|15|0|Kaia arată spre un inamic și îl însemnează: două runde, toți aliații îl lovesc mai sigur și mai tare. Nu din față.||1|0|1.01|1|sigur=1 vizual=Semn palme=0.79,0.20
 # Finn, cu hainele din piele de mistreț: cele 4 abilități alese de autor (17 decembrie 2026), cu imaginile lui din ChatGPT
@@ -79,13 +86,13 @@ abilitate=Assets/Date/Abilitati/KaiaEmber_Semnul.asset|Semnul vânătoarei|Asset
 # Claude (de hotărât): Cuțitul aruncat, dauna întreagă și critic +10 (22% cu al lui); Cuțitele gemene, 0,7 la fiecare
 # din coloana aleasă, de la mijloc sau din spate (ca Cuțitul aruncat); Pas în umbră, de oriunde, se retrage o coloană
 # (inapoi=1), 30 eschivă în plus până la tura lui următoare (Umbra) și următorul cuțit sigur critic (Pândă); Cuțitul
-# otrăvit, de oriunde, 0,5 și otravă 2 pe tură, 3 ture, prin armură. Cuțitele vin de departe (fără ripostă). palme=: mâna
+# otrăvit, de oriunde, 0,5 și Otravă 3 (3, 2, 1), prin armură. Cuțitele vin de departe (fără ripostă). palme=: mâna
 # din care pleacă cuțitul (la gemene, două puncte în mâna din față). Mărimile (al 20-lea câmp): după cap, față de desenul
 # de pe câmp (Finn_Stat), cel nou, în hainele din piele de mistreț (17 decembrie 2026).
 abilitate=Assets/Date/Abilitati/Finn_CutitulAruncat.asset|Cuțitul aruncat|Assets/Art/Interfata/Abilitati/Finn_CutitulAruncat.png|Assets/Art/Lovituri/Finn_CutitulAruncat.png|011/011|111/111|inamic|0|1|0|10|Niciunul|0|0|0|Finn aruncă un cuțit spre un inamic, oriunde ar fi: daune obișnuite, cu șansă mare de lovitură critică. De la mijloc sau din spate.||1|0|1.15|1|vizual=Cutit palme=0.875,0.14
 abilitate=Assets/Date/Abilitati/Finn_CutiteleGemene.asset|Cuțitele gemene|Assets/Art/Interfata/Abilitati/Finn_CutiteleGemene.png|Assets/Art/Lovituri/Finn_CutiteleGemene.png|011/011|111/111|inamic coloana|0|0.7|0|0|Niciunul|0|0|0|Finn aruncă două cuțite deodată, câte unul în fiecare inamic din coloana aleasă (prima, a doua sau a treia), sus și jos, cu ceva mai puțină putere. De la mijloc sau din spate.||1|0|0.97|1|vizual=Cutit palme=0.77,0.53;0.75,0.57
 abilitate=Assets/Date/Abilitati/Finn_PasInUmbra.asset|Pas în umbră|Assets/Art/Interfata/Abilitati/Finn_PasInUmbra.png|Assets/Art/Lovituri/Finn_PasInUmbra.png|111/111|111/111|sine|0|0|0|0|Umbra|1|30|0|Finn se trage în umbră și se retrage o coloană: până la tura lui următoare e greu de nimerit, iar următorul lui cuțit e sigur o lovitură critică. De oriunde.||1|0|0.83|0|inapoi=1 vizual=Umbra
-abilitate=Assets/Date/Abilitati/Finn_CutitulOtravit.asset|Cuțitul otrăvit|Assets/Art/Interfata/Abilitati/Finn_CutitulOtravit.png|Assets/Art/Lovituri/Finn_CutitulOtravit.png|111/111|111/111|inamic|0|0.5|0|0|Otrava|3|2|0|Finn aruncă un cuțit cu vârful otrăvit spre un inamic, oriunde: daune mici, dar otrava îi ia viață la începutul fiecărei ture a lui, trei runde, și trece prin armură. De oriunde.||1|0|1.04|1|vizual=CutitOtravit palme=0.85,0.18
+abilitate=Assets/Date/Abilitati/Finn_CutitulOtravit.asset|Cuțitul otrăvit|Assets/Art/Interfata/Abilitati/Finn_CutitulOtravit.png|Assets/Art/Lovituri/Finn_CutitulOtravit.png|111/111|111/111|inamic|0|0.5|0|0|Otrava|3|3|0|Finn aruncă un cuțit cu vârful otrăvit spre un inamic, oriunde: daune mici, dar otrava trece prin armură și îi ia viață la începutul turelor lui, întâi 3, apoi 2, apoi 1. Otrăvit din nou, cifrele se adună. De oriunde.||1|0|1.04|1|vizual=CutitOtravit palme=0.85,0.18
 abilitate=Assets/Date/Abilitati/Mistret_Lovitura.asset|Colții|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Mistret_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Se năpustește cu colții asupra unuia din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Orc_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Zdrobitor_Lovitura.asset|Ciocanul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Zdrobitor_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Zdrobește cu ciocanul un luptător din față sau de la mijloc.||1|0
@@ -202,7 +209,8 @@ lista=Assets/Resources/ListaLuptatori.asset
 aliati=Assets/Date/Luptatori/Vale.asset,Assets/Date/Luptatori/Roderick.asset,Assets/Date/Luptatori/Elian.asset,Assets/Date/Luptatori/Bram.asset,Assets/Date/Luptatori/Kaia.asset,Assets/Date/Luptatori/KaiaEmber.asset,Assets/Date/Luptatori/Finn.asset
 inamici=Assets/Date/Luptatori/Lup.asset,Assets/Date/Luptatori/Mistret.asset,Assets/Date/Luptatori/Orc.asset,Assets/Date/Luptatori/Zdrobitor.asset,Assets/Date/Luptatori/Aruncator.asset,Assets/Date/Luptatori/Tobosar.asset
 
-# Obiectele de luptă ale grupului (din iteme/ ale Actului 1). Folosirea lor nu încheie tura (ca în DD).
+# Obiectele de luptă ale grupului (din iteme/ ale Actului 1). Folosirea unuia nu încheie tura, dar merge unul singur pe tură,
+# înaintea abilității (acceptat de autor, 23 decembrie 2026).
 # obiect=<nume>|<iconiță>|<câte>|<efect: Vindecare, Pansament, Vigoare>|<tărie>|<descriere>
 obiecte=Assets/Date/ObiecteGrup.asset
 obiect=Poțiune de viață|Assets/Art/Interfata/Iteme/PotiuneViata.png|2|Vindecare|12|Dă 12 viață înapoi.
