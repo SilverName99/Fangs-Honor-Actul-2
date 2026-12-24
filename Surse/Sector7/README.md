@@ -226,7 +226,7 @@ Pe drumul mare, la podul de piatră de la apus de Baum, stă o garnizoană de or
 Bucata, la 440,600–800,802 pe imaginea de 1920×1080, e lipită cu `Tools/img/bucata_pune.py` și dă `generate/v9_zi.png` și `v9_noapte.png`, copiate ca `sector_zi.png` și `sector_noapte.png`.
 
 **Podul de piatră** e un loc nou pe hartă (`sector_loc=pod`), cu garnizoana lui (`sector_bariera=`).
-- **Lupta** e pe câmpie, cu doi orci, un zdrobitor și un aruncător.
+- **Lupta** se dă pe locul ei, `Test_LuptaPod` (`Surse/Fundaluri/Pod/README.md`): palisada, bariera și podul, în spatele orcilor.
 - **Victoria** pune semnul `pod_liber`, iar drumul mare e deschis.
 - **De hotărât de autor**: câți orci sunt și ce se întâmplă la o înfrângere. Deocamdată grupul scapă rănit, pe malul lui, trei ore mai târziu, și poate încerca din nou. Notele acestea stau doar aici și în comentarii, nu în textele jocului.
 
@@ -243,7 +243,7 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
 - **Foaia sătucului**, cât e podul închis: două rânduri cu aceleași coloane, „Prin pod” și „Pe ocoliș”. Fiecare are pe unde trece, durata, sosirea, zilele convoiului la sosire, nopțile, rațiile (cu „lipsesc N”) și butonul lui. Pe hartă se văd amândouă drumurile, iar cel de sub mouse e mai aprins. După ce podul e liber, sătucul are cardul obișnuit.
 - **După luptă** și la sosirea la sătuc cu oameni care pleacă: vestea vine pe panoul mic al Actului 1 (`PanouMic.Veste`, prin `InterfataSat.Veste`) și rămâne până la „Mai departe” (sau Enter, Spațiu).
 - **Mesajele scurte** stau după lungime, între 1,8 și 9 secunde. După primele 1,8 secunde, fișa locului de sub mouse le poate lua locul.
-- **Podul liber**: descrierea lui se schimbă (`sector_loc_dupa=pod|pod_liber|…`), iar cardul are „Pornește”. Imaginea hărții arată încă palisada și steagurile: bucata trebuie repictată (vezi mai sus, „Pe hartă”).
+- **Podul liber**: descrierea lui se schimbă (`sector_loc_dupa=pod|pod_liber|…`), iar cardul are „Pornește”. Se schimbă și harta, ziua și noaptea (`fundal_dupa=`, `Surse/Sector7/pod/LIBER.md`): palisada goală, fără steaguri și fără foc, cu bariera ruptă și drumul deschis.
 - **De dincolo de pod** (cine a venit pe ocoliș, cu garnizoana încă acolo): cardurile locurilor de dincoace arată doar ocolișul, cu un rând roșu care spune de ce. La pod se ajunge, și se luptă, doar pe malul dinspre Baum.
 - **Textele** care pomeneau taxa sunt schimbate: descrierea podului, replica Kaiei („Țin podul și nu mai lasă pe nimeni să treacă.”) și răspunsul lui Finn la „Ce mai faci?” („măcar ele n-au topoare”). Sunt trecute în `poveste_de_verificat.md`.
 

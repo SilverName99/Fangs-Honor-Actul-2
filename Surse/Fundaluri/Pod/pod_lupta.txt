@@ -15,8 +15,7 @@ layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|7.8|0.85|-40|Fun
 layer=Mijloc|Assets/Art/Fundaluri/Pod/Pod_Mijloc.png|68|2.0|0.55|-30|Fundal
 layer=Drum|Assets/Art/Fundaluri/Podis/Podis_Drum.png|60|-4.47|0|-20
 layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
-# Valul al doilea: după semnul pod_bariera, stratul „Mijloc” arată aceeași imagine cu bariera ruptă. Cheia e nouă: rândurile care o
-# citesc sunt în README.md, iar până intră în FundalBuilder.cs e trecută cu vederea.
+# Valul al doilea: după semnul pod_bariera, stratul „Mijloc” arată aceeași imagine, cu bariera ruptă (StratDupaSemn).
 layer_after=Mijloc|pod_bariera|Assets/Art/Fundaluri/Pod/Pod_Mijloc_BarieraRupta.png
 
 # momentul zilei și vremea: ale câmpiei

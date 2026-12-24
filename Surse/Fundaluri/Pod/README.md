@@ -2,7 +2,7 @@
 
 Până acum, lupta de la podul de piatră se dădea pe câmpia obișnuită. Aici e locul ei: în dreapta, în spatele orcilor, stau palisada, cele două steaguri roșii cu craniu, un cort de piei, bariera de pari și podul vechi de piatră, peste un râu repede. În stânga, în spatele alor noștri, rămâne câmp deschis cu câțiva copaci. La al doilea val, aceeași imagine, cu bariera ruptă și drumul deschis.
 
-E același loc ca în ilustrația garnizoanei (`Surse/Revizie25dec/evenimente/`), întors în oglindă, fiindcă în luptă orcii stau în dreapta. Nu e încă în joc: planșele sunt machete făcute cu numerele jocului, potrivite pe două capturi adevărate, nu capturi din Unity.
+E același loc ca în ilustrația garnizoanei (`Surse/Revizie25dec/evenimente/`), întors în oglindă, fiindcă în luptă orcii stau în dreapta. Planșele sunt machete făcute înainte să intre în joc, cu numerele lui, potrivite pe două capturi adevărate; nu sunt capturi din Unity.
 
 **De văzut întâi**, în `planse/`:
 
@@ -57,95 +57,19 @@ python Surse/Fundaluri/Pod/planse/macheta.py
 - **Noaptea, palisada e doar o umbră cu vârfuri.** Torțele jocului luminează drumul și luptătorii, nu straturile din spate.
 - Steagurile nu se mișcă în vânt, ca toate fundalurile de luptă.
 
-## De pus în joc (pentru Claude, la Editor)
+## În joc
 
-1. **Imaginile**, copiate în `Assets/Art/Fundaluri/Pod/` (în git intră doar `.meta`-urile):
-   - `pod_3_mijloc.png` ca `Pod_Mijloc.png`
-   - `pod_3_mijloc_bariera_rupta.png` ca `Pod_Mijloc_BarieraRupta.png`
+Lupta cu garnizoana se dă aici: câmpul al cincilea din `sector_bariera=` (`Surse/Sector7/sector.txt`) e `pod`, iar `sector_lupta=pod|Test_LuptaPod` spune scena lui. De la același câmp îl iau și lupii care vin noaptea la tabăra de lângă pod. În panoul F2 e „Pod”, la „Locul”.
 
-2. **Bariera ruptă, la al doilea val.** Nicio cheie de acum nu schimbă imaginea unui strat după un semn. Lipsesc un fișier mic și nouă rânduri (compilate pe copii, fără erori). Codul valurilor nu se atinge: pachetul C1 pune semnul `pod_bariera` chiar când cade ultimul de la barieră, iar imaginea se schimbă atunci singură; după o retragere, lupta începe direct cu bariera ruptă.
+- **Imaginile** stau în `Assets/Art/Fundaluri/Pod/` (în git intră doar `.meta`-urile): `pod_3_mijloc.png` ca `Pod_Mijloc.png`, `pod_3_mijloc_bariera_rupta.png` ca `Pod_Mijloc_BarieraRupta.png`.
+- **Bariera ruptă** vine cu semnul `pod_bariera`, pus chiar când cade ultimul de la barieră. Rândul `layer_after=` din `pod_lupta.txt` pune pe strat `StratDupaSemn` (`Assets/Scripts/Camere/StratDupaSemn.cs`), care schimbă imaginea singur. După o retragere, lupta începe direct cu bariera ruptă.
+- **Scena** se reface din `pod_lupta.txt`:
 
-   `Assets/Scripts/Camere/StratDupaSemn.cs`, nou:
+  ```bash
+  unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Pod/pod_lupta.txt"]'
+  ```
 
-   ```csharp
-   using FangsHonor.Sat;
-   using UnityEngine;
-
-   namespace FangsHonor.Camere
-   {
-       /// <summary>
-       /// A layer of the fight's land that looks otherwise once a sign of the story is set (layer_after= in the spec): the
-       /// bridge with its barrier broken. The sign may come in the middle of the fight, between the two waves.
-       /// </summary>
-       [RequireComponent(typeof(SpriteRenderer))]
-       public class StratDupaSemn : MonoBehaviour
-       {
-           [Tooltip("Semnul poveștii după care se schimbă imaginea.")]
-           public string semn;
-           [Tooltip("Imaginea de după semn: aceeași mărime și aceeași scară ca prima.")]
-           public Sprite dupa;
-
-           SpriteRenderer m_Desen;
-           Sprite m_Inainte;
-
-           void Awake()
-           {
-               m_Desen = GetComponent<SpriteRenderer>();
-               m_Inainte = m_Desen.sprite;
-               Arata();
-           }
-
-           void Update() => Arata();
-
-           void Arata()
-           {
-               var cum = dupa != null && Povestea.Are(semn) ? dupa : m_Inainte;
-               if (m_Desen.sprite == cum) return;
-               var marime = m_Desen.size;   // the layer is tiled: it keeps its width
-               m_Desen.sprite = cum;
-               m_Desen.size = marime;
-           }
-       }
-   }
-   ```
-
-   `Tools/unity/FundalBuilder.cs`, în `Build`, chiar înainte de `if (spec.TryGetValue("group", out var groups))`:
-
-   ```csharp
-           // a layer that looks otherwise once a sign of the story is set (layer_after=): the bridge with its barrier broken
-           foreach (var line in spec.TryGetValue("layer_after", out var la) ? la : new List<string>())
-           {
-               var f = line.Split('|').Select(x => x.Trim()).ToArray();
-               var sr = layerRenderers.Find(l => l.name == f[0]) ?? throw new Exception("layer_after: no layer " + f[0]);
-               var dupa = sr.gameObject.AddComponent<StratDupaSemn>();
-               dupa.semn = f[1];
-               dupa.dupa = Layer(f[2], sr.sprite.pixelsPerUnit);
-           }
-   ```
-
-   și, în comentariul de la începutul lui, sub `layer=`: `//   layer_after=<layer>|<sign of the story>|<image>   the layer's picture once the sign is set (same size, same scale)`.
-
-   `pod_lupta.txt` are deja rândul `layer_after=Mijloc|pod_bariera|...`. Fără pasul ăsta scena merge la fel, doar că bariera rămâne întreagă: constructorul trece peste cheile pe care nu le știe.
-
-3. **Scena:**
-
-   ```bash
-   unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Pod/pod_lupta.txt"]'
-   ```
-
-   Face `Assets/Scenes/Test_LuptaPod.unity` și o trece în Build Settings. Deschide o scenă nouă în locul celei de acum, deci la urmă se redeschide `Assets/Scenes/Baum.unity`.
-
-4. **Terenul luptei**, în `Surse/Sector7/sector.txt`, **amândouă rândurile deodată** (dacă locul nu are scenă, lupta cade pe prima din listă, pădurea):
-   - sub `sector_lupta=podis|Test_LuptaPodis` (rândul 152), un rând nou: `sector_lupta=pod|Test_LuptaPod`
-   - în `sector_bariera=pod_piatra|...` (rândul 134), câmpul al cincilea: `campie` devine `pod`. La fel în rândul pregătit de pachetul C1, care are tot `campie`.
-
-   Apoi satul se reface ca de obicei (`SatBuilder.Build`).
-
-   Cum ajunge un loc la scena lui: în `Assets/Scripts/Sat/Calatoria.cs`, `Lupta(...)` caută locul în dicționarul `Lupte` (`Lupte.TryGetValue(unde, out var s)`), iar `HartaSectorului.OnEnable` îl umple din cheile `sector_lupta=`. Deci în `Calatoria.cs` nu e nimic de schimbat.
-
-5. **Panoul F2**, `Assets/Scripts/Test/PanouTest.cs`, rândul 41, în `k_Locuri`: `("Test_LuptaPod", "Pod")`.
-
-6. **De încercat:** F2, „Locul”: „Pod”, ziua, seara, noaptea și pe ploaie; fața din panou (malul celălalt în spate); apoi cu semnul `pod_bariera` pus, bariera ruptă; la urmă, lupta pornită de pe hartă, de la pod.
+  Deschide o scenă nouă în locul celei de acum, deci la urmă se redeschide `Assets/Scenes/Baum.unity`.
 
 ## Prompturile
 

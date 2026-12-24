@@ -10,6 +10,8 @@
 //         far to near; the image repeats side by side (Tools/fundal/tile_h.py). Factor: 1 = with the camera, 0 = the
 //         ground the characters walk on, below 0 = in front of them. Sorting order: below 0 behind the characters.
 //         Sorting layer (made if missing, behind Default): for far layers that torchlight must not reach.
+//   layer_after=<layer>|<sign of the story>|<image>   the layer's picture once the sign is set (same size, same scale):
+//         the bridge with its barrier broken (StratDupaSemn); the sign may come while the scene is on
 //   moments=<file>                           the times of day (MomentulZilei), from a file of lines:
 //         moment=<name>|<light colour>|<light strength>|<colour of each layer, in layer order>|<torches 0..1>|<stars 0..1>
 //         start=<1-based moment at start>   fade=<seconds of a change>      colours as #rrggbb, layer colours apart by spaces
@@ -179,6 +181,18 @@ public static class FundalBuilder
             par.factor = factor;
             par.repetare = tileW;
             log.Append($"{f[0]}: {tileW:0.0}x{h:0.0} units, y {bottom:0.00}..{bottom + h:0.00}, factor {factor}, {n} repeats; ");
+        }
+
+        // a layer that looks otherwise once a sign of the story is set (layer_after=): the bridge with its barrier broken
+        foreach (var line in spec.TryGetValue("layer_after", out var after) ? after : new List<string>())
+        {
+            var f = line.Split('|').Select(x => x.Trim()).ToArray();
+            var sr = layerRenderers.Find(l => l.name == f[0]) ?? throw new Exception("layer_after: no layer " + f[0]);
+            var dupa = sr.gameObject.AddComponent<StratDupaSemn>();
+            dupa.semn = f[1];
+            dupa.dupa = Layer(f[2], sr.sprite.pixelsPerUnit);
+            if (dupa.dupa.rect.size != sr.sprite.rect.size) throw new Exception($"layer_after: {f[2]} is not as large as the layer's picture");
+            log.Append($"{f[0]} after {f[1]}: {f[2]}; ");
         }
 
         if (spec.TryGetValue("group", out var groups))

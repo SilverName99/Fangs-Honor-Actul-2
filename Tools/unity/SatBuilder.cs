@@ -18,6 +18,8 @@
 //         the view spec is the one Tools/img/sat_imagini.py read (Surse/Baum/harta.txt): its fundal=, piesa=, varianta=,
 //         loc=, contur= make the view; and, here only:
 //         blocat=<place>|<place in the program>|<line of the program>|<what Vale says>   locked while that line holds
+//         fundal_dupa=<sign of the story>|...    the background once the sign is set (FundalDupaSemn): sat_imagini.py
+//         makes its pictures from the patches in the rest of the line (the sector's map with the bridge free)
 //         the sector's map (Surse/Sector7/sector.txt): sector_ore=, sector_zi=, sector_start=, sector_loc=, sector_nod=,
 //         sector_drum= (described there) make its HartaSectorului: the places, the ways between them, the hours of walking
 //   sound=<view>|<day>|<night or empty>|<volume>|<night volume>|<muffled 0..2>|<at night>|<layer or empty>|<layer volume>
@@ -779,6 +781,15 @@ public static class SatBuilder
                 vz++;
                 zn.peste.Add(new ZiNoapte.Varianta { imagine = Pune(dosar, az, $"fundal_vz{vz}", fundal.transform, vz, false, matFundal), de = P(f[1]), pana = P(f[2]) });
             }
+        }
+        // the background once a sign of the story is set (fundal_dupa=): the sector's map with the bridge free
+        foreach (var f in All(spec, "fundal_dupa").Select(F))
+        {
+            var fd = fundal.AddComponent<FundalDupaSemn>();
+            fd.semn = f[0];
+            fd.zi = Import($"{dosar}/fundal_{f[0]}.png", 1f, false);
+            if (zn.noapte != null) fd.noapte = Import($"{dosar}/fundal_{f[0]}_noapte.png", 1f, false);
+            log.Append($"{id}: another background after {f[0]}; ");
         }
 
         // the places you can click

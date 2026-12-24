@@ -39,7 +39,7 @@ namespace FangsHonor.Test
             Reimprospateaza();
         }
 
-        static readonly (string scena, string nume)[] k_Locuri = { ("Test_LuptaPadure", "Pădure"), ("Test_LuptaPodis", "Podiș"), ("Test_LuptaCampie", "Câmpie"), ("Test_LuptaLanuri", "Lanuri") };
+        static readonly (string scena, string nume)[] k_Locuri = { ("Test_LuptaPadure", "Pădure"), ("Test_LuptaPodis", "Podiș"), ("Test_LuptaCampie", "Câmpie"), ("Test_LuptaLanuri", "Lanuri"), ("Test_LuptaPod", "Pod") };
 
         /// <summary>The place chosen (kept from one fight to the next while in Play).</summary>
         static int s_Loc = -1;
@@ -468,13 +468,14 @@ namespace FangsHonor.Test
         {
             Text(c, "Lupta de test.", 20f, k_TextStins, TextAlignmentOptions.Left, false);
 
-            // where: the forest, the plateau, the plains or the fields (each with its own scene)
+            // where: the forest, the plateau, the plains, the fields or the bridge (each with its own scene)
             Text(c, "Locul", 22f, k_Text, TextAlignmentOptions.Left, false);
             var locuri = Rand(c, 40f, 6f, Color.clear);
+            float latime = Mathf.Min(94f, (400f - 6f * (k_Locuri.Length - 1)) / k_Locuri.Length);   // all on one row of the panel
             for (int i = 0; i < k_Locuri.Length; i++)
             {
                 int l = i;
-                var b = Buton(locuri, k_Locuri[i].nume, () => { s_Loc = l; Reimprospateaza(); }, 94f, 40f);
+                var b = Buton(locuri, k_Locuri[i].nume, () => { s_Loc = l; Reimprospateaza(); }, latime, 40f);
                 b.fontSize = 18f;
                 m_ButoaneLoc.Add(b.transform.parent.GetComponent<UnityEngine.UI.Image>());
             }

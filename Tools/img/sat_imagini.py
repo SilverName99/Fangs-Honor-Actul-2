@@ -20,6 +20,9 @@ Surse/Baum/harta.txt), ca în Actul 1:
   (rgba(40,60,135,0.65), înmulțită);
 - alte imagini de fundal între ore („varianta_fundal=<imagine>|<de la>|<până la>|<zi sau noapte>”): peste imaginea de zi
   (sala tavernei la prânz, plină seara) sau în locul celei de noapte (taverna luminată cât e deschisă);
+- fundalul după un semn al poveștii („fundal_dupa=<semn>|<petic zi>|<petic noapte>|<x>,<y>”): cel de la „fundal=”, cu câte
+  un petic pus peste el la mărimea lui mare, cu colțul din stânga sus la (x, y): fundal_<semn>.png și
+  fundal_<semn>_noapte.png (harta sectorului, cu podul liber); peticele, ca imagini întregi, nu se văd prin margini;
 - prim-planul („primplan=<x,y x,y ...>”, câte un poligon pe rând, 0..1; în Actul 1 „primPlan”): bucățile acelea din
   fiecare fundal, ca să fie desenate din nou peste personaje (femeia de la masa din față, stâlpul cerdacului);
 - cât un decupaj lipsește („decupaj_ascuns=<id>|<de la>|<până la>”), varianta de fundal a acelorași ore rămâne
@@ -298,6 +301,20 @@ def main():
         else:
             nz += 1
             nume_fundal.append(f'fundal_vz{nz}')
+    # fundalul după un semn al poveștii: petice puse peste cel de la fundal=, la mărimea lui
+    for linie in spec.get('fundal_dupa', []):
+        f = linie.split('|')
+        x, y = (int(v) for v in f[3].split(','))
+        for sufix, petic, sursa in zip(sufixe, f[1:3], spec['fundal'][0].split('|')):
+            img, p = incarca(os.path.join(radacina, sursa)), incarca(os.path.join(radacina, petic))
+            loc = img[y:y + p.shape[0], x:x + p.shape[1]]
+            loc[..., :3] += (p[..., :3] - loc[..., :3]) * p[..., 3:4]
+            if img.shape[:2] != (H, W):
+                img = redimensioneaza(img, W, H)
+            img[..., 3] = 1.0
+            fundaluri.append(img)
+            nume_fundal.append(f'fundal_{f[0]}{sufix}')
+            ore_fundal.append(None)
 
     def poligon(text):
         return [tuple(float(c) for c in q.split(',')) for q in text.split()]

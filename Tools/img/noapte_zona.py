@@ -58,6 +58,8 @@ Rețeta: câte o opțiune pe rând, „cheie=valoare”; # = notă; o cheie se p
                              soare = cât coboară și o dungă de soare rămasă (0 = deloc);
 - vopseste=<poligon>|cald,verde[|cat[|pană]]    toată culoarea din poligon adusă la una singură (lumina rămâne cum e): aurul
                              de pe un steag, pe care modelul l-a făcut pe jumătate verde;
+- desen=, desen-fara=, desen-din=, desen-cat=     desenul mărunt al zilei, dat unei nopți pe care modelul a făcut-o moale;
+                             se scriu ca la desen_din_zi.py, unde e și proba de claritate;
 - estompeaza=<poligon>|raza[|lumină], urma=…     ca la termina_zona.py: prim-planul scos din focalizare ca ziua, urmele
                              de cizme din noroi;
 - stele-doar=<poligon>       stelele rămân numai în poligon (nu pe dealuri, nu sub copaci);
@@ -74,6 +76,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True                      # no __pycache__ beside the tools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import desen_din_zi as dz  # noqa: E402
 import masoara_baum as mb  # noqa: E402
 import noapte_ca_baum as nb  # noqa: E402
 import noapte_culori as nc  # noqa: E402
@@ -84,7 +87,7 @@ import umbra_zilei as uz  # noqa: E402
 GRI = np.float32([0.299, 0.587, 0.114])
 W, H = 1920, 1080
 MULTE = ('cer-nou', 'din-zi', 'animal', 'din-imagine', 'clona', 'muta', 'umbre-zi', 'neteda', 'ton-ca', 'curba-loc', 'nuanta', 'piatra', 'ridica', 'potoleste', 'sterge-culoare', 'vopseste',
-         'fara-umbra', 'fara-sclipiri', 'estompeaza', 'urma')
+         'fara-umbra', 'fara-sclipiri', 'estompeaza', 'urma', 'desen-fara', 'desen-din', 'desen-cat')
 
 
 def reteta(cale):
@@ -535,6 +538,8 @@ def main():
     for t in r['fara-umbra']:
         rgb, m = fara_umbra(rgb, t)
         regiuni.append(m)
+    if 'desen' in r:
+        rgb = dz.din_reteta(rgb.astype(np.float32), zi, r, cer)
     sters = np.zeros((H, W), bool)
     for t in r['urma']:
         rgb, m = tz.urma(rgb, [v.strip() for v in t.split('|')], (1.0, 1.0), W, H)
