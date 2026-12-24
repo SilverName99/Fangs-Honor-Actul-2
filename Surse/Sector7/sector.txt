@@ -34,7 +34,7 @@ fundal=Surse/Sector7/sector_zi.png|Surse/Sector7/sector_noapte.png
 
 loc=baum|Baum|harta
 loc=castel|Castelul de pe stâncă|-
-loc=satuc|Sătucul cu cai|satuc
+loc=satuc|Rast|satuc
 loc=pod|Podul de piatră|-
 loc=copac|Copacul mare|-
 loc=tabara_kaiei|Tabăra Kaiei|-
@@ -66,7 +66,7 @@ sector_start=baum
 
 sector_loc=baum|1360|760|baum|Satul nostru, la capătul de răsărit al drumului mare, sub Munții Străjii. Liber de curând; poarta zidului ridicat de orci stă deschisă.|1395,955
 sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, pe ocolișul spre sătuc.|640,512
-sector_loc=satuc|205|655|satuc_drum|Poșta regelui: grajduri și pășuni pentru cai și zimbraci. Pe drumul mare, peste podul de piatră, e la vreo trei zile și jumătate de Baum; pe ocoliș, la vreo zece. Aici se termină Sectorul 7.|205,770
+sector_loc=satuc|205|655|satuc_drum|Sătucul cu cai, poșta regelui: grajduri și pășuni pentru cai și zimbraci. Pe drumul mare, peste podul de piatră, e la vreo trei zile și jumătate de Baum; pe ocoliș, la vreo zece. Aici se termină Sectorul 7.|205,770
 sector_loc=pod|612|672|pod_piatra|Podul de piatră de pe drumul mare, la apus de Baum. Orcii au pus aici o garnizoană: țin podul și nu mai lasă pe nimeni să treacă.|600,775
 # după ce cade garnizoana (propus de Claude; „steagurile sunt jos” se adaugă când bucata de hartă e repictată fără ele)
 sector_loc_dupa=pod|pod_liber|Podul de piatră de pe drumul mare, la apus de Baum. Palisada orcilor a rămas goală: garnizoana e învinsă, iar drumul mare spre sătuc e liber.

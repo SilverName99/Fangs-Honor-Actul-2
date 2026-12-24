@@ -622,6 +622,12 @@ Decis de autor:
   - Oamenii stau în spatele meselor, băncilor și stâlpilor din față, ca în Actul 1. În camerele fără imagine de noapte nu se mai întunecă.
   - Drumurile fără clădire au nume pe plăcuțe de lemn: „Spre pădure”, „Spre marginea satului”, „Spre sat”.
   - Issem și Hagen au portretele din Actul 1, iar dimineața Finn e la câmp, după programul lui.
+- **Textele sigur greșite și numele de la sătuc** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Satuc/README.md`, iar numele, cu variante, în `poveste_de_verificat.md`):
+  - sătucul se numește **Rast**; oamenii lui: Boierul Dobromir, Berta (hangița), Bătrânul Odo (grăjdarul), Frida (crescătoarea), Tessa (arcașa) și fratele ei, Colm;
+  - Roderick și Bram pot fi chemați abia după harta Kaiei; „Vino cu noi, Kaia.” nu mai taie celelalte răspunsuri; Finn și Bram nu mai știu de plecare înainte să vorbești cu Elian;
+  - la han se doarme până dimineața; pe banca lui se poate aștepta fără bani;
+  - moara e încuiată noaptea, iar ușa închisă a tavernei spune când se deschide;
+  - **de hotărât** (de autor): numele și regula „tu / voi / eu”.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 
@@ -632,7 +638,7 @@ Decis de autor:
 - **Patru misiuni** în carte: scrisoarea boierului, mesagerul care nu s-a întors, zimbracul promis, caii neliniștiți. Misiunea principală are acum și pasul cu Kaia și boierul.
 - **Darul boierului**: calul și zimbracul deschid șeile din rucsac.
 - **Rații**: negustorul din piața Baumului vinde rații pentru drum.
-- **Tot e PROVIZORIU, propus de Claude**: locurile, oamenii, ce spun, misiunile, prețurile. Numele sătucului, al boierului și al arcașei rămân de hotărât. Dacă arcașa vine cu grupul e doar un semn (`arcasa_vine`); în grup nu intră încă.
+- **Tot e PROVIZORIU, propus de Claude**: locurile, oamenii, ce spun, misiunile, prețurile. Numele sătucului și ale oamenilor sunt puse de probă din 25 decembrie 2026 și rămân de hotărât. Dacă arcașa vine cu grupul e doar un semn (`arcasa_vine`); în grup nu intră încă.
 - **Refăcut în stilul Actului 1** (cerut de autor, 19 decembrie 2026): zonele (ziua și noaptea) și oamenii, cu aceeași așezare. Harta sătucului a rămas, fiind deja în stilul hărții din Actul 1.
 
 ## Evenimentele de pe drum

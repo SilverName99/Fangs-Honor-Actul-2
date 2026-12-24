@@ -8,6 +8,19 @@ Cum se citește un rând: **ce e** (numele, misiunea sau faptul de poveste) · *
 
 - **„Drumul spre Altaris”, subtitlul Actului II** · meniul de pornire, sub „Actul II” · `Assets/Scripts/Interfata/MeniuPornire.cs:19` și câmpul `subtitlu` din `Assets/Scenes/Meniu.unity` · e numele misiunii principale, care era deja în carte (`CarteaJocului.cs`); ales ca subtitlu în planul turei de noapte · alte variante: fără subtitlu, doar „Actul II”; „Înaintea convoiului”.
 
+### Oamenii și locul de la sătuc (pasul 11 al turei de noapte, 25 decembrie 2026)
+
+Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md` (părțile 0 și 5). Se văd pe plăcuța discuției, pe fișele de sub mouse și în carte.
+
+- **Rast**, numele sătucului („popas”) · harta sectorului, titlul hărții lui, replica Kaiei, cartea · `Surse/Sector7/sector.txt:37`, `Surse/Baum/sat.txt:51`, `Surse/Baum/dialoguri.txt:118`, `Assets/Scripts/Sat/CarteaJocului.cs:493`, `InterfataSat.cs:370`, `Surse/Satuc/misiuni.txt:8` · alte variante: Trift, Stal, Koppel, Zaum. De știut: există o comună Rast, în Dolj.
+- **Boierul Dobromir** · curtea boierului · `Surse/Satuc/discutii.txt:18–23`, `conac.txt:6`, `misiuni.txt:8`, `Surse/Baum/program.txt` · alte variante: Radomir, Borek, Godwin.
+- **Berta**, hangița · hanul · `Surse/Satuc/discutii.txt:83`, `han.txt:6`, `misiuni.txt:13`, `program.txt:85` · alte variante: Tilda, Odila.
+- **Bătrânul Odo**, grăjdarul · grajdurile · `Surse/Satuc/discutii.txt:29–36`, `grajduri.txt:10`, `misiuni.txt:21` · alte variante: Jorn, Rolf, Ansel.
+- **Frida**, crescătoarea de zimbraci · țarcul · `Surse/Satuc/discutii.txt:49–58`, `tarc.txt:6`, `misiuni.txt:17` · alte variante: Tova, Ida, Brida.
+- **Tessa Swiftroad**, arcașa · casa mesagerilor · `Surse/Satuc/discutii.txt:62–72`, `posta.txt:10`, `misiuni.txt:12`, `program.txt:86`; numele de familie se citește doar la Colm, pe tablă · alte variante: Dara, Brenna, Runa, Roana.
+- **Colm Swiftroad**, fratele Tessei, ultimul mesager plecat · `Surse/Satuc/discutii.txt:62–86`, `misiuni.txt:12` · alte variante: Joss, Sten, Dain. Nicăieri nu se spune ce a pățit.
+- **Pell și Wendel**, ceilalți doi mesageri neîntorși · tabla mesagerilor · `Surse/Satuc/discutii.txt:76` · alte variante: Joss, Sten.
+
 ## Misiuni
 
 (nimic încă)
@@ -98,3 +111,14 @@ Niciun nume de om sau de loc nou, nicio misiune nouă.
 - **Finn muncește dimineața la câmp**, între 8 și 13, și îi poți vorbi acolo · Câmpurile · `Surse/Baum/campuri.txt` · ora vine din programul personajelor („Finn muncește cu ziua la fermier”), locul din Actul 1. Discuția e cea pe care o avea deja, fără cuvinte despre câmp · altă variantă: o replică a lui despre muncă.
 - **Doi secerători fără nume** se văd în lan dimineața · Câmpurile · sunt în desenul folosit deja; înainte jocul îi ștergea pe jumătate.
 - **Chipurile lui Issem și Hagen** din discuții sunt busturile lor din Actul 1 · `Surse/Dialog/portrete.txt`.
+
+### Textele sigur greșite (pasul 11 al turei de noapte, 25 decembrie 2026)
+
+- **Mesagerii au plecat „după seceriș”**, nu „acum o lună” sau acum „treizeci și una de zile” · Tessa, Berta, tabla, misiunea · `Surse/Satuc/discutii.txt:62, 76, 86`, `misiuni.txt:12` · din anexă, 4.3: numai dusul până la Altaris ține cam o lună, deci după o lună nimeni nu s-ar mira că n-a venit · altă variantă: „acum două luni”.
+- **Boierul se prezintă și răspunde de stația regelui**: „Veniți din Baum, așadar. Eu sunt Dobromir și răspund de stația regelui.” · `Surse/Satuc/discutii.txt:18` · înainte zicea „Voi sunteți cei din Baum.”, fără să aibă de unde ști.
+- **Finn, înainte să vorbești cu Elian**: „Douăzeci și șase de ani! Te-ai făcut bătrân, Vale.” / „Am avut și un vis. Întâi vorbesc cu fratele Elian, apoi îți spun și ție.” · `Surse/Baum/dialoguri.txt:179` · scris de Claude; înainte Finn știa de vis și de plecare de la Elian, deși Elian nu aflase.
+- **Bram, înainte să se știe că pleci**: „Vale! Hai mai aproape, că nu te aud de ciocan.” · `Surse/Baum/dialoguri.txt:234` · scris de Claude.
+- **Moara e încuiată noaptea** (18–6): „Morarul doarme; vine iar dimineața, la 6.” · `Surse/Baum/dialoguri.txt:370`.
+- **Pânda începe doar între 5 și 16** · `Surse/Baum/dialoguri.txt:399`.
+- **Agnes deschide taverna la 9** · la ușa închisă · `Surse/Baum/taverna.txt:9` · ora era deja în program.
+- **Banca hanului** · un loc nou, unde grupul așteaptă seara sau dimineața fără bani · `Surse/Satuc/discutii.txt:91–94`, `han.txt:10` · scris de Claude.

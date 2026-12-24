@@ -3,35 +3,37 @@
 # de cai a regelui, mesagerii care nu s-au mai întors, birul în animale către orci, zimbracul dat lui Vale era promis
 # orcilor, boierul le dă un cal și un zimbrac, arcașa (idee a autorului, încă de hotărât). Kaia nu mai e aici (decis de
 # autor, 19 decembrie 2026): le-a dat lui Vale harta sectorului în Baum și a plecat la Străjeri.
-# Numele sătucului, al boierului și al arcașei sunt încă de hotărât: în joc apar „Boierul” și „Arcașa”.
+# Numele (Rast, Boierul Dobromir, Berta, Bătrânul Odo, Frida, Tessa și fratele ei Colm; pe tablă, Pell și Wendel) sunt cele
+# recomandate de echipa de poveste, puse de probă pe 25 decembrie 2026: poveste_de_verificat.md, partea „Nume”.
 # Citite de Tools/unity/SatBuilder.cs (discutii= în Surse/Baum/sat.txt); un clic pe cineva cu vorbeste= în zona lui
 # deschide prima discuție a lui care ține acum.
 #
 # discutie=<id>|<cine>|<când: semn=a,b; fara=c; ora=21-5; gol = oricând>|<titlul>|<ce spune>
 # optiune=<id discuție>|<butonul>|<cine trebuie să fie în grup>|<ce cere: ratii=, monede=, semn=, fara=, ora=>|<efecte>|<ce urmează>|<discuția următoare>
-#   efectele, despărțite prin „;”: ratii=+6, monede=-12, viata=+5, ore=8, semn=a,b, misiune=<id>, primiti=<ce>
+#   efectele, despărțite prin „;”: ratii=+6, monede=-12, viata=+5, ore=8, semn=a,b, misiune=<id>, primiti=<ce>, somn (doarme
+#   până dimineața, la 7), asteapta=21 (trece timpul până la ora aceea, fără somn)
 #   o opțiune fără „ce urmează” și cu o discuție următoare trece direct la ea; fără discuție următoare, se închide
 
 # ---- Boierul, în curtea conacului ----
-discutie=boier|boier|fara=animale|Boierul|Boierul ne privește lung, cu mâinile la spate. „Voi sunteți cei din Baum. De trei ori am trimis mesageri spre Altaris, cu vestea despre orci. Niciunul nu s-a întors: drumul mare e pândit.” Tace o clipă. „Vă dau un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi. Să ajungeți acolo unde ai mei n-au ajuns.”
-optiune=boier|(Îi mulțumim și primim animalele.)|||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui|„Grăjdarul vă dă calul, iar zimbracul vă așteaptă la țarc.”|boier_scrisoare
-optiune=boier|(Fratele Elian îl binecuvântează.)|Fratele Elian||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui|Elian îi pune mâna pe umăr și rostește o rugăciune scurtă. Boierul își scoate căciula, încurcat. „Grăjdarul vă dă calul, iar zimbracul vă așteaptă la țarc.”|boier_scrisoare
-discutie=boier_scrisoare|boier|semn=animale;fara=scrisoare|Boierul|Boierul scoate din haină o scrisoare grea, pecetluită cu ceară verde. „Și asta. Pentru sfatul regelui, dacă ajungeți. Scrie în ea cât le dăm orcilor ca să ne lase în pace și ce au văzut mesagerii mei pe drum.”
+discutie=boier|boier|fara=animale|Boierul Dobromir|Boierul ne privește lung, cu mâinile la spate. „Veniți din Baum, așadar. Eu sunt Dobromir și răspund de stația regelui. De trei ori am trimis mesageri spre Altaris, cu vestea despre orci. Niciunul nu s-a întors: drumul mare e pândit.” Tace o clipă. „Vă dau un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi. Să ajungeți acolo unde ai mei n-au ajuns.”
+optiune=boier|(Îi mulțumim și primim animalele.)|||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui|„Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
+optiune=boier|(Fratele Elian îl binecuvântează.)|Fratele Elian||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui|Elian îi pune mâna pe umăr și rostește o rugăciune scurtă. Boierul își scoate căciula, încurcat. „Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
+discutie=boier_scrisoare|boier|semn=animale;fara=scrisoare|Boierul Dobromir|Boierul scoate din haină o scrisoare grea, pecetluită cu ceară verde. „Și asta. Pentru sfatul regelui, dacă ajungeți. Scrie în ea cât le dăm orcilor ca să ne lase în pace și ce au văzut mesagerii mei pe drum.”
 optiune=boier_scrisoare|(Iau scrisoarea.)|||semn=scrisoare;misiune=scrisoarea|O strecor sub haină, lângă inimă.|
-discutie=boier_dupa|boier|semn=animale|Boierul|„Drum bun. Și dacă dați pe drum de vreun mesager de-al meu...” Nu termină.
+discutie=boier_dupa|boier|semn=animale|Boierul Dobromir|„Drum bun. Și dacă dați pe drum de vreun mesager de-al meu...” Nu termină.
 optiune=boier_dupa|Zimbracul era promis orcilor?||semn=misiune:zimbracul;fara=stiu_birul|semn=stiu_birul|Boierul oftează. „Era al orcilor. Le dăm doi pe an, ca să ne lase grajdurile în pace. Când vin după el, le spun că a murit de boală. Uneori merge. Alteori iau doi.”|
 optiune=boier_dupa|Ce bir le dați orcilor?||fara=stiu_birul|semn=stiu_birul|„Ca Baumul în monede, noi în animale. Caii sunt prea firavi pentru orci; zimbracii îi duc. Ne lasă în pace cât le suntem de folos.”|
 optiune=boier_dupa|La revedere.||||
 
 # ---- Grăjdarul, la grajdurile regelui ----
-discutie=grajdar|grajdar|fara=misiune:caii|Grăjdarul|Bătrânul grăjdar perie un cal murg, fără grabă. „Caii regelui sunt cei mai buni de pe drumul mare. Dar de câteva nopți nu se mai liniștesc deloc.”
+discutie=grajdar|grajdar|fara=misiune:caii|Bătrânul Odo|Bătrânul Odo, grăjdarul, perie un cal murg, fără grabă. „Caii regelui sunt cei mai buni de pe drumul mare. Dar de câteva nopți nu se mai liniștesc deloc.”
 optiune=grajdar|Ce îi sperie?|||misiune=caii|„Nu știu. Ceva vine noaptea pe la gardul cailor. Câinii latră, apoi tac de tot, și asta mă sperie mai tare. Dacă aveți ochi buni, veniți după ce se întunecă.”|
 optiune=grajdar|La revedere.||||
-discutie=grajdar_caii|grajdar|semn=urme_vazute;fara=caii_gata|Grăjdarul|„Ați fost la gard? Ce-ați văzut?”
-optiune=grajdar_caii|(Îi spunem de urme și de săgeată.)|||semn=caii_gata;ratii=+4;monede=+10|Grăjdarul pălește. „Iscoade. Atunci n-au fost lupii.” Ne dă un sac cu merinde de drum și câteva monede din cutia grajdului. „Să nu stați pe drumul mare noaptea.”|
-discutie=grajdar_asteapta|grajdar|semn=misiune:caii;fara=urme_vazute|Grăjdarul|„Veniți după ce se întunecă, la gardul cailor. Și nu faceți zgomot.”
+discutie=grajdar_caii|grajdar|semn=urme_vazute;fara=caii_gata|Bătrânul Odo|„Ați fost la gard? Ce-ați văzut?”
+optiune=grajdar_caii|(Îi spunem de urme și de săgeată.)|||semn=caii_gata;ratii=+4;monede=+10|Bătrânul Odo pălește. „Iscoade. Atunci n-au fost lupii.” Ne dă un sac cu merinde de drum și câteva monede din cutia grajdului. „Să nu stați pe drumul mare noaptea.”|
+discutie=grajdar_asteapta|grajdar|semn=misiune:caii;fara=urme_vazute|Bătrânul Odo|„Veniți după ce se întunecă, la gardul cailor. Și nu faceți zgomot.”
 optiune=grajdar_asteapta|La revedere.||||
-discutie=grajdar_dupa|grajdar||Grăjdarul|Grăjdarul ridică o copită și o curăță cu grijă. „Caii s-au mai liniștit. Dar eu nu.”
+discutie=grajdar_dupa|grajdar||Bătrânul Odo|Bătrânul Odo ridică o copită și o curăță cu grijă. „Caii s-au mai liniștit. Dar eu nu.”
 optiune=grajdar_dupa|Cum e calul nostru?||semn=animale||„E un murg răbdător. Nu se sperie de foc și nu fuge de lupi. Aveți grijă de copitele lui.”|
 optiune=grajdar_dupa|La revedere.||||
 
@@ -44,43 +46,49 @@ discutie=gard_cai_zi|gard_cai||Gardul cailor|Caii pasc liniștiți. Pe lângă g
 optiune=gard_cai_zi|Pleacă||||
 
 # ---- Crescătoarea, la țarcul zimbracilor ----
-discutie=crescatoare|crescatoare|fara=misiune:zimbracul|Crescătoarea de zimbraci|Femeia ne privește peste gard, cu găleata de grăunțe în brațe. „Voi sunteți cei care pleacă cu zimbracul cel tânăr?” Ochii i se umplu de lacrimi. „Era promis orcilor. La primăvară vin după el.”
+discutie=crescatoare|crescatoare|fara=misiune:zimbracul|Frida|Frida, crescătoarea de zimbraci, ne privește peste gard, cu găleata de grăunțe în brațe. „Voi sunteți cei care pleacă cu zimbracul cel tânăr?” Ochii i se umplu de lacrimi. „Era promis orcilor. La primăvară vin după el.”
 optiune=crescatoare|Ce se întâmplă când vin?|||misiune=zimbracul|„Dacă lipsește unul, iau doi. Sau mai rău.” Strânge găleata la piept. „Boierul știe. Întrebați-l pe el.”|
 optiune=crescatoare|Cum e să călărești un zimbrac?||||„Ca pe un deal care respiră. Stați amândoi în aceeași șa, unul în spatele celuilalt, și nu-l trageți de coamă: nu-i place.”|crescatoare
 optiune=crescatoare|La revedere.||||
-discutie=crescatoare_bir|crescatoare|semn=stiu_birul;fara=zimbracul_gata|Crescătoarea de zimbraci|„Ați vorbit cu boierul?”
+discutie=crescatoare_bir|crescatoare|semn=stiu_birul;fara=zimbracul_gata|Frida|„Ați vorbit cu boierul?”
 optiune=crescatoare_bir|Altarisul o să afle și de voi. Promit.|||semn=zimbracul_gata|„Să afle, atunci. Și să trimită oameni, nu scrisori.”|
 optiune=crescatoare_bir|(Îi dăm 15 monede, pentru necazul lor.)||monede=15|monede=-15;semn=zimbracul_gata|Nu vrea să le ia. Apoi le ia. „Pentru fân, la iarnă.”|
-discutie=crescatoare_asteapta|crescatoare|semn=misiune:zimbracul;fara=stiu_birul|Crescătoarea de zimbraci|„Întrebați-l pe boier. El știe cât ne costă.”
+discutie=crescatoare_asteapta|crescatoare|semn=misiune:zimbracul;fara=stiu_birul|Frida|„Întrebați-l pe boier. El știe cât ne costă.”
 optiune=crescatoare_asteapta|La revedere.||||
-discutie=crescatoare_dupa|crescatoare||Crescătoarea de zimbraci|„Aveți grijă de el. Mănâncă orice, dar iubește merele. Și noaptea vrea să stea lângă foc, ca un câine mare.”
+discutie=crescatoare_dupa|crescatoare||Frida|„Aveți grijă de el. Mănâncă orice, dar iubește merele. Și noaptea vrea să stea lângă foc, ca un câine mare.”
 optiune=crescatoare_dupa|La revedere.||||
 
 # ---- Arcașa, la casa mesagerilor ----
-discutie=arcasa|arcasa|fara=misiune:mesagerul|Arcașa|O fată trage cu arcul în țintele de paie; săgețile se strâng toate în mijloc. Când ne vede, coboară arcul. „Mergeți spre Altaris? Fratele meu a plecat într-acolo acum o lună, cu vestea despre orci. N-a mai venit.”
-optiune=arcasa|Ce s-a întâmplat cu el?|||misiune=mesagerul|„Asta vreau să aflu. Hangița știe când a plecat, iar pe tabla mesagerilor e scris tot drumul lui.”|
+discutie=arcasa|arcasa|fara=misiune:mesagerul|Tessa|Tessa trage cu arcul în țintele de paie; săgețile se strâng toate în mijloc. Când ne vede, coboară arcul. „Mergeți spre Altaris? Fratele meu, Colm, a plecat într-acolo după seceriș, cu vestea despre orci. N-a mai venit.”
+optiune=arcasa|Ce s-a întâmplat cu el?|||misiune=mesagerul|„Asta vreau să aflu. Berta, hangița, știe când a plecat, iar pe tabla mesagerilor e scris tot drumul lui.”|
 optiune=arcasa|La revedere.||||
-discutie=arcasa_afla|arcasa|semn=stiu_plecarea,tabla;fara=mesagerul_gata|Arcașa|„Ați aflat ceva?”
-optiune=arcasa_afla|(Îi spunem ce am aflat și o chemăm cu noi.)|||semn=mesagerul_gata,arcasa_vine|Ascultă fără să clipească. Când terminăm, își strânge coarda arcului. „Atunci vin cu voi. Am calul meu și arcul. Dacă fratele meu e pe drumul ăla, îl găsesc.”|
+discutie=arcasa_afla|arcasa|semn=stiu_plecarea,tabla;fara=mesagerul_gata|Tessa|„Ați aflat ceva?”
+optiune=arcasa_afla|(Îi spunem ce am aflat și o chemăm cu noi.)|||semn=mesagerul_gata,arcasa_vine|Ascultă fără să clipească. Când terminăm, își strânge coarda arcului. „Atunci vin cu voi. Am calul meu și arcul. Dacă Colm e pe drumul ăla, îl găsesc.”|
 optiune=arcasa_afla|(Îi spunem ce am aflat, dar o lăsăm aici.)|||semn=mesagerul_gata,arcasa_ramane|„Al doilea vad...” Se uită spre apus. „Mulțumesc. Măcar știu unde să caut, când o să pot.”|
-discutie=arcasa_caut|arcasa|semn=misiune:mesagerul;fara=mesagerul_gata|Arcașa|„Hangița și tabla de la casa mesagerilor. Tabla n-o mai pot citi fără să-mi tremure mâinile.”
+discutie=arcasa_caut|arcasa|semn=misiune:mesagerul;fara=mesagerul_gata|Tessa|„Berta, la han, și tabla de la casa mesagerilor. Tabla n-o mai pot citi fără să-mi tremure mâinile.”
 optiune=arcasa_caut|La revedere.||||
-discutie=arcasa_dupa|arcasa|semn=arcasa_vine|Arcașa|„Mă pregătesc. Plecăm când ziceți voi.”
+discutie=arcasa_dupa|arcasa|semn=arcasa_vine|Tessa|„Mă pregătesc. Plecăm când ziceți voi.”
 optiune=arcasa_dupa|La revedere.||||
-discutie=arcasa_ramas|arcasa|semn=arcasa_ramane|Arcașa|Trage mai departe în ținte, fără să se oprească. Toate săgețile, în mijloc.
+discutie=arcasa_ramas|arcasa|semn=arcasa_ramane|Tessa|Trage mai departe în ținte, fără să se oprească. Toate săgețile, în mijloc.
 optiune=arcasa_ramas|La revedere.||||
 
 # ---- Tabla mesagerilor, pe peretele casei ----
-discutie=tabla|tabla|fara=tabla|Tabla mesagerilor|Pe tablă sunt bătute în cuie numele mesagerilor și zilele plecării. Lângă ultimele trei nume nu scrie nimic: nici „întors”, nici „căzut”. Ultimul a plecat acum treizeci și una de zile, spre Altaris, „cu vestea cea mare”.
+discutie=tabla|tabla|fara=tabla|Tabla mesagerilor|Pe tablă sunt bătute în cuie numele mesagerilor și zilele plecării. Lângă ultimele trei, Pell, Wendel și Colm Swiftroad, nu scrie nimic: nici „întors”, nici „căzut”. Colm a plecat ultimul, după seceriș, spre Altaris, „cu vestea cea mare”.
 optiune=tabla|(Citim mai departe.)|||semn=tabla|Mai jos, cineva a zgâriat cu vârful cuțitului, strâmb: „Pândesc la al doilea vad.”|
 optiune=tabla|Pleacă||||
 discutie=tabla_dupa|tabla||Tabla mesagerilor|Numele, zilele, cuiele ruginite. Și zgârietura de jos: „Pândesc la al doilea vad.”
 optiune=tabla_dupa|Pleacă||||
 
 # ---- Hangița, la hanul de la drumul mare ----
-discutie=hangita|hangita||Hangița|Hangița ne iese în prag cu o pâine caldă. „Mâncare pentru drum? Un pat? Sau vești?”
+discutie=hangita|hangita||Berta|Berta, hangița, ne iese în prag cu o pâine caldă. „Mâncare pentru drum? Un pat? Sau vești?”
 optiune=hangita|Vrem 6 rații pentru drum. (12 monede)||monede=12|monede=-12;ratii=+6|Ne umple traistele cu pâine, brânză și carne uscată.|hangita
-optiune=hangita|Vrem să dormim aici. (8 ore, 8 monede)||monede=8|monede=-8;pat;ore=8|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
-optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„Acum o lună. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Se uită afară, la brumă. „Mesagerii nu întârzie niciodată.”|hangita
+optiune=hangita|Vrem să dormim aici, până dimineața. (8 monede)||monede=8;ora=7-6|monede=-8;somn|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
+optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„Colm? După seceriș. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Se uită afară, la brumă. „Mesagerii nu întârzie niciodată.”|hangita
 optiune=hangita|Ce se aude pe drumul mare?||||„Că nu mai vine nimeni dinspre apus. Negustorii ocolesc pe la nord, prin păduri. Iar noaptea câinii latră spre pădure, apoi tac.”|hangita
 optiune=hangita|La revedere.||||
+
+# ---- Banca hanului: se așteaptă, fără bani (și noaptea, când hanul e închis) ----
+discutie=banca|banca||Banca hanului|O bancă lustruită de mulți călători, cu fața spre drum.
+optiune=banca|(Așteptăm până seara, la 21.)||ora=7-21|asteapta=21|Drumul rămâne gol până se lasă întunericul.|
+optiune=banca|(Așteptăm până dimineața, la 7.)||ora=18-7|asteapta=7|Stăm înveliți în pelerine, pe rând cu ochii deschiși, până se luminează.|
+optiune=banca|Pleacă||||

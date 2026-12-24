@@ -250,3 +250,5 @@ optiune=fantana|Pleacă||||
 6. **Fumul** celor trei hornuri și ceața de dimineață.
 
 Dacă o piesă trebuie mutată: `python Tools/img/sat_piese.py Surse/Satuc/satuc.txt --pagina _teste/editor/satuc_piese.html`. Pagina scrie doar rândurile `piesa=`. Linia `temelie=`, geamurile, luminile și fumul piesei mutate sunt în pixelii hărții și se mută de mână cu aceeași distanță.
+
+**De la pasul 11_texte (25 decembrie 2026)**: `han.txt` are acum `loc=banca`, `contur=banca` și `vorbeste=banca` (acolo se așteaptă fără bani). Conturul e tras pe hanul vechi; la hanul nou se trage din nou, pe banca de acolo, apoi se rulează `sat_imagini.py` pentru han.

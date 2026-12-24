@@ -3,7 +3,7 @@
 fundal=Surse/Satuc/zone/conac.png|Surse/Satuc/zone/conac_noapte.png
 
 personaj=boier|Surse/Satuc/oameni/boier.png|0.56|0.9|0.4|8|20
-vorbeste=boier|Boierul|boier
+vorbeste=boier|Boierul Dobromir|boier
 cer=260
 
 # ---- Viața (Claude) ----

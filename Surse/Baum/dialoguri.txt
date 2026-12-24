@@ -115,21 +115,21 @@ kaia: La Altaris... Am cercetat împrejurimile cu Ember, zilele astea. O să-ți
 kaia: Uite: harta Sectorului 7. Am însemnat pe ea tot ce am văzut.
 ! semn=harta_sector7;primiti=harta Sectorului 7
 kaia suparat: Pe drumul mare, spre apus, la podul de piatră, orcii au pus o garnizoană. Țin podul și nu mai lasă pe nimeni să treacă.
-kaia: Dincolo de pod e un sătuc cu cai: poșta regelui, de unde pleacă mesagerii. De acolo luați cai, ca să ajungeți la Altaris înaintea convoiului.
+kaia: Dincolo de pod e Rast, un sătuc cu cai: poșta regelui, de unde pleacă mesagerii. De acolo luați cai, ca să ajungeți la Altaris înaintea convoiului.
+# „Vino cu noi” încheie discuția și Kaia pleacă: apare abia după ce a spus de convoi și de ocoliș
 > Cât timp avem până ajunge convoiul? -> kaia_convoi
 > Și dacă nu trecem pe la pod? -> kaia_ocolis
-> Vino cu noi, Kaia. -> kaia_strajeri
 
 === kaia_convoi
 kaia: Cam șaizeci de zile, cât merge de încet. Pe jos până la sătuc, apoi călare, ajungeți cu vreo trei săptămâni înaintea lui. Dacă nu zăboviți.
-> Și dacă nu trecem pe la pod? -> kaia_ocolis
-> Vino cu noi, Kaia. -> kaia_strajeri
+> Și dacă nu trecem pe la pod? | fara=auzit:kaia/kaia_ocolis | -> kaia_ocolis
+> Vino cu noi, Kaia. | semn=auzit:kaia/kaia_ocolis | -> kaia_strajeri
 
 === kaia_ocolis
 kaia: Atunci ocoliți: pe drumul de pe harta soldatului, peste podul ars, pe la poarta de piatră și pe lângă castelul de pe stâncă.
 kaia: Vreo zece zile până la sătuc, în loc de trei și jumătate. Mai lung, dar fără orcii de la pod. Doar fiare, pe acolo.
-> Cât timp avem până ajunge convoiul? -> kaia_convoi
-> Vino cu noi, Kaia. -> kaia_strajeri
+> Cât timp avem până ajunge convoiul? | fara=auzit:kaia/kaia_convoi | -> kaia_convoi
+> Vino cu noi, Kaia. | semn=auzit:kaia/kaia_convoi | -> kaia_strajeri
 
 === kaia_strajeri sfarsit
 kaia trist: Nu pot. Șoimul a adus o scrisoare de la Străjeri: pădurile tăcute, animalele moarte fără nicio rană, care nu putrezesc. Au nevoie de mine la hotar.
@@ -171,8 +171,15 @@ miriam zambet: Uite, două pâini, calde încă. Și o ploscă de apă. Să mi-o
 
 # ======================================================================== Finn
 # Elian și Finn merg sigur cu Vale (decis de autor).
+# de vis și de plecare știe de la Elian: până atunci, doar o vorbă
+start=finn|fara=vorbit_finn,vorbit_elian|finn_inainte
 start=finn|fara=vorbit_finn|finn_vine
 start=finn||finn_salut
+
+=== finn_inainte sfarsit
+finn zambet: Douăzeci și șase de ani! Te-ai făcut bătrân, Vale.
+vale: Am avut și un vis. Întâi vorbesc cu fratele Elian, apoi îți spun și ție.
+finn: Bine. Știi unde mă găsești.
 
 === finn_vine
 finn: Am auzit. Elian zice că te-a lovit un dragon în cap, în somn.
@@ -183,8 +190,8 @@ finn zambet: Plecăm. Mama e bine acum, iar Roderick a zis că are grijă de ea 
 === finn_salut
 finn: Vale. Gata de drum?
 
-vorba=finn||finn_vorba1
-vorba=finn||finn_vorba2
+vorba=finn|semn=harta_sector7|finn_vorba1
+vorba=finn|semn=vorbit_finn|finn_vorba2
 
 === finn_vorba1
 finn: Pe ocoliș sunt fiare, pe drumul mare sunt orci. Eu zic să alegi fiarele: măcar ele n-au topoare.
@@ -193,7 +200,8 @@ finn: Pe ocoliș sunt fiare, pe drumul mare sunt orci. Eu zic să alegi fiarele:
 finn: Lina vrea să vină cu noi. I-am promis o pană de pajură de la Altaris.
 
 # ======================================================================== Roderick
-# Roderick și Bram pot veni doar până la sătuc, apoi se întorc să apere Baumul (decis de autor, provizoriu).
+# Roderick și Bram pot veni doar până la sătuc, apoi se întorc să apere Baumul (decis de autor, provizoriu). Pot fi
+# chemați abia după harta Kaiei: de la ea află Vale de sătuc.
 start=roderick||roderick_salut
 
 === roderick_salut
@@ -208,7 +216,7 @@ roderick: Fortul Străjii... Douăzeci de ierni am stat acolo, cu ochii pe step�
 === roderick_vorba2
 roderick: Nu mai beau. Ceaiul Miriamei e mai amar decât orice rachiu, dar mă ține treaz.
 
-meniu=roderick|Vino cu noi până la sătuc.|fara_grup=Roderick||roderick_vine|
+meniu=roderick|Vino cu noi până la sătuc.|semn=harta_sector7;fara_grup=Roderick||roderick_vine|
 meniu=roderick|Rămâi în sat, unchiule.|grup=Roderick||roderick_ramane|
 
 === roderick_vine
@@ -220,7 +228,11 @@ roderick: Cum zici. Aveți grijă pe drum.
 ! grup=-Roderick
 
 # ======================================================================== Bram
-start=bram||bram_salut
+start=bram|semn=vorbit_elian|bram_salut
+start=bram||bram_inainte
+
+=== bram_inainte
+bram: Vale! Hai mai aproape, că nu te aud de ciocan.
 
 === bram_salut
 bram: Vale! Am auzit că pleci.
@@ -234,7 +246,7 @@ bram: Bat cuie de când au plecat orcii. Tot satul s-a apucat să repare ce au s
 === bram_vorba2
 bram inrosit: Nicovala n-a mai cântat așa de când eram tânăr. Nici eu, de fapt.
 
-meniu=bram|Veniți cu noi până la sătuc, domnule Bram.|fara_grup=Bram||bram_vine|
+meniu=bram|Veniți cu noi până la sătuc, domnule Bram.|semn=harta_sector7;fara_grup=Bram||bram_vine|
 meniu=bram|Rămâneți în sat, domnule Bram.|grup=Bram||bram_ramane|
 
 === bram_vine
@@ -352,7 +364,11 @@ hagen: Pleci, deci. Ia sticlele astea de bere. Oricum nu mai câștig la „Masa
 hagen: O partidă de „Masa regelui”, Lightfinder? Nu? Atunci drum bun.
 
 # ======================================================================== locurile: somnul, moara, magazia, vânătoarea
-start=moara_lucru||moara_usa
+start=moara_lucru|ora=6-18|moara_usa
+start=moara_lucru||moara_noaptea
+
+=== moara_noaptea sfarsit
+-: Ușa morii e încuiată. Morarul doarme; vine iar dimineața, la 6.
 
 === moara_usa
 -: Ușa morii e deschisă. Înăuntru, morarul cară saci de făină, singur.
@@ -377,7 +393,11 @@ start=magazia||magazia_goala
 === magazia_goala sfarsit
 -: Magazia e goală. A rămas doar mirosul de orc.
 
-start=vanatoare||vanatoare_urme
+start=vanatoare|ora=5-16|vanatoare_urme
+start=vanatoare||vanatoare_tarziu
+
+=== vanatoare_tarziu sfarsit
+-: Urme de căprior, în noroiul potecii. Acum nu e vreme de pândă: mă întorc după ce se crapă de ziuă.
 
 === vanatoare_urme
 -: Urme proaspete de căprior, în noroiul potecii.

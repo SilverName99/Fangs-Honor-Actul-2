@@ -48,7 +48,7 @@ view=coliba|Coliba ierbăresei|marginea|Surse/Baum/coliba.txt|Assets/Art/Baum/Co
 view=coliba_interior|Coliba ierbăresei|coliba|Surse/Baum/coliba_interior.txt|Assets/Art/Baum/ColibaInterior|1
 view=antrenament|Locul de antrenament|marginea|Surse/Baum/antrenament.txt|Assets/Art/Baum/Antrenament|0
 # sătucul cu cai, la marginea de apus a sectorului (Surse/Satuc/README.md; PROVIZORIU, propus de Claude)
-view=satuc|Sătucul cu cai|sector|Surse/Satuc/satuc.txt|Assets/Art/Satuc/Harta|0
+view=satuc|Rast|sector|Surse/Satuc/satuc.txt|Assets/Art/Satuc/Harta|0
 view=han|Hanul de la drumul mare|satuc|Surse/Satuc/han.txt|Assets/Art/Satuc/Han|0
 view=posta|Casa mesagerilor|satuc|Surse/Satuc/posta.txt|Assets/Art/Satuc/Posta|0
 view=grajduri|Grajdurile regelui|satuc|Surse/Satuc/grajduri.txt|Assets/Art/Satuc/Grajduri|0

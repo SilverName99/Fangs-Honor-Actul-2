@@ -7,7 +7,7 @@ contur=tabla|0.5104,0.5093 0.5781,0.5093 0.5781,0.6111 0.5104,0.6111
 vorbeste=tabla|Tabla mesagerilor|tabla
 
 personaj=arcasa|Surse/Satuc/oameni/arcasa.png|0.72|0.93|0.4|7|19
-vorbeste=arcasa|Arcașa|arcasa
+vorbeste=arcasa|Tessa|arcasa
 cer=330
 
 # ---- Viața (Claude) ----

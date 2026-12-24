@@ -1,18 +1,17 @@
-# Sătucul cu cai (Actul 2)
+# Rast, sătucul cu cai (Actul 2)
 
 Cerut de autor pe 18 decembrie 2026: sătucul cu cai și zimbraci, ca model de sat, cu 3–5 locuri de interes, oameni de întâlnit și câteva misiuni, ca drumul Baum → sătuc să se poată testa de-a binelea. Ce e hotărât despre el e în `jocul_nou.md` („Actul 2: drumul spre Altaris”):
 - stația de cai a regelui, cu mesagerii care nu s-au mai întors;
 - birul în animale către orci;
 - zimbracul promis orcilor;
-- Kaia, care îi așteaptă aici;
 - boierul, care le dă un cal și un zimbrac;
 - arcașa, idee a autorului, încă de hotărât.
 
-**Tot ce e mai jos e PROVIZORIU, propus de Claude, de hotărât de autor:** locurile, oamenii, ce spun, misiunile și ce primește grupul. Numele sătucului, al boierului și al arcașei sunt încă de hotărât: în joc apar „Sătucul cu cai”, „Boierul” și „Arcașa”.
+**Tot ce e mai jos e PROVIZORIU, propus de Claude, de hotărât de autor:** locurile, oamenii, ce spun, misiunile și ce primește grupul. Numele (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude) sunt puse de probă: sătucul e **Rast**, iar oamenii sunt Boierul Dobromir, Berta, Bătrânul Odo, Frida și Tessa, cu fratele ei, Colm. Variantele sunt în `poveste_de_verificat.md`.
 
 ## Cum se ajunge
 
-Pe harta Sectorului 7, „Sătucul cu cai” e la marginea de apus: 121 de ore de mers, 10 nopți în tabără, 30 de rații pentru trei. Când grupul ajunge (semnul `ajuns_satuc`), un clic pe sătuc deschide harta lui. Iconița cu harta zonei duce înapoi pe harta sectorului.
+Pe harta Sectorului 7, „Rast” e la marginea de apus: 121 de ore de mers, 10 nopți în tabără, 30 de rații pentru trei. Când grupul ajunge (semnul `ajuns_satuc`), un clic pe sătuc deschide harta lui. Iconița cu harta zonei duce înapoi pe harta sectorului.
 
 Rații pentru drum se cumpără de la **negustorul din piața Baumului** (`Surse/Baum/discutii.txt`): 6 rații pentru 12 monede, 12 pentru 22. Cu cele 18 de la început și 12 cumpărate, grupul ajunge exact cu ultimele rații.
 
@@ -20,15 +19,15 @@ Rații pentru drum se cumpără de la **negustorul din piața Baumului** (`Surse
 
 | Loc | Zona | Cine e acolo | Ce se face |
 |---|---|---|---|
-| Hanul de la drumul mare | `han.txt` | hangița, 6–23 | rații (6 pentru 12 monede), un pat pentru o noapte (8 monede, trec 8 ore: reface viața, armura și rănile purtate, ca patul de acasă), vești |
-| Casa mesagerilor | `posta.txt` | arcașa, 7–19 | tabla mesagerilor (se poate citi), misiunea arcașei |
-| Grajdurile regelui | `grajduri.txt` | grăjdarul, 5–21 | misiunea cailor; noaptea (21–5), la gardul țarcului, se pândesc urmele |
-| Țarcul zimbracilor | `tarc.txt` | crescătoarea, 6–19 | misiunea zimbracului |
-| Curtea boierului | `conac.txt` | boierul (8–20), Kaia și Ember (7–22) | calul, zimbracul și scrisoarea |
+| Hanul de la drumul mare | `han.txt` | Berta, hangița, 6–23 | rații (6 pentru 12 monede), un pat până dimineața, la 7 (8 monede: reface viața, armura și rănile purtate, ca patul de acasă), vești; pe bancă se așteaptă fără bani, până la 21 sau până la 7 |
+| Casa mesagerilor | `posta.txt` | Tessa, arcașa, 7–19 | tabla mesagerilor (se poate citi), misiunea arcașei |
+| Grajdurile regelui | `grajduri.txt` | Bătrânul Odo, grăjdarul, 5–21 | misiunea cailor; noaptea (21–5), la gardul țarcului, se pândesc urmele |
+| Țarcul zimbracilor | `tarc.txt` | Frida, crescătoarea, 6–19 | misiunea zimbracului |
+| Curtea boierului | `conac.txt` | Boierul Dobromir, 8–20 | calul, zimbracul și scrisoarea |
 
 ## Misiunile (`misiuni.txt`) și discuțiile (`discutii.txt`)
 
-- **Drumul spre Altaris** (principala, în `CarteaJocului.cs`) are acum un pas nou: „Vorbiți cu Kaia și cu boierul”. Se bifează când boierul dă animalele (semnul `animale`).
+- **Drumul spre Altaris** (principala, în `CarteaJocului.cs`) are un pas cu boierul. Se bifează când boierul dă animalele (semnul `animale`).
 - **Scrisoarea boierului**: scrisoarea pentru sfatul regelui (ce le dă sătucul orcilor, ce au văzut mesagerii); se duce la Altaris.
 - **Mesagerul care nu s-a întors** (arcașa): pașii sunt hangița (când a plecat), tabla mesagerilor („Pândesc la al doilea vad”) și răspunsul dat arcașei. Arcașa poate fi chemată cu grupul (`arcasa_vine`) sau lăsată acolo (`arcasa_ramane`). Deocamdată e doar un semn: ea nu intră în grup, pentru că e încă de hotărât de autor.
 - **Zimbracul promis** (crescătoarea): boierul spune cum e cu birul, iar crescătoarei i se promite că Altarisul va afla și de ei, sau i se dau 15 monede.
@@ -93,3 +92,8 @@ Ce s-a scos:
 Discuțiile sătucului apar acum în dialogul ca în Actul 1 (`Surse/Dialog/README.md`).
 
 **Textele, după regula Actului 1** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude): povestirea e a lui Vale („noi”), iar vorbele omului stau între „ ”. Un text care începe cu povestire nu mai are plăcuța cu numele omului deasupra; unul care începe cu „ o are. Cuvintele: `glosar_actul2.md`.
+
+**Textele și banca hanului** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude):
+- mesagerii au plecat „după seceriș”, fiindcă numai dusul până la Altaris ține cam o lună;
+- efectul `somn` doarme până dimineața, iar `asteapta=<ora>` trece timpul până la ora aceea, fără să vindece (`DialogSat.cs`);
+- banca (`loc=banca` în `han.txt`) are conturul tras pe imaginea de acum a hanului. La hanul nou, din `nou/`, conturul se trage din nou.

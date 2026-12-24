@@ -3,7 +3,7 @@
 fundal=Surse/Satuc/zone/tarc.png|Surse/Satuc/zone/tarc_noapte.png
 
 personaj=crescatoare|Surse/Satuc/oameni/crescatoare.png|0.15|0.97|0.44|6|19
-vorbeste=crescatoare|Crescătoarea de zimbraci|crescatoare
+vorbeste=crescatoare|Frida|crescatoare
 cer=280
 
 # ---- Viața (Claude) ----

@@ -425,6 +425,7 @@ namespace FangsHonor.Sat
                 var b = bucata.Trim();
                 if (b.StartsWith("vedere=")) m_DupaVedere = b.Substring(7).Trim();
                 if (b == "somn") Dormi();
+                if (b.StartsWith("asteapta=")) Asteapta(b.Substring(9));
                 if (b == "pat") pat = true;
             }
             var linii = Calatoria.Aplica(new Calatoria.Optiune { efecte = efecte }, out float ore, out _);
@@ -451,7 +452,21 @@ namespace FangsHonor.Sat
             float pana = ora < 7f ? 7f - ora : 31f - ora;
             mz.AvanseazaOra(pana, 2.5f);
             foreach (var m in Grupul.Membri) m.DormitInSat(ziua);
+            m_Primite.Add(("Viața și armura, refăcute", true));
             m_Primite.Add(($"Convoiul orcilor mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")} până la Altaris", false));
+        }
+
+        // waiting on a bench until an hour (asteapta=21): the time passes and nothing heals, for whoever has no coins for
+        // the inn's bed or comes after it has closed
+        void Asteapta(string panaLa)
+        {
+            var mz = TimpSat.Momentul;
+            if (mz == null || !float.TryParse(panaLa, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float ora)) return;
+            float ore = Mathf.Repeat(ora - mz.OraTotalaTinta, 24f);
+            if (ore < 0.01f) return;
+            mz.AvanseazaOra(ore, 2.5f);
+            int h = Mathf.RoundToInt(ore);
+            m_Primite.Add((h < 1 ? "trece mai puțin de o oră" : h == 1 ? "trece o oră" : $"trec {HartaSectorului.Cate(h, "oră", "ore")}", false));
         }
 
         void SpunePrimite()

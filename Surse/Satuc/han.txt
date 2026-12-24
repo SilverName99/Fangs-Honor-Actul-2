@@ -3,7 +3,13 @@
 fundal=Surse/Satuc/zone/han.png|Surse/Satuc/zone/han_noapte.png
 
 personaj=hangita|Surse/Satuc/oameni/hangita.png|0.27|0.93|0.4|6|23
-vorbeste=hangita|Hangița|hangita
+vorbeste=hangita|Berta|hangita
+
+# banca de sub cerdac: aici se așteaptă seara sau dimineața, fără bani (și noaptea, când hanul e închis). La hanul nou
+# (Surse/Satuc/nou/) conturul se trage din nou, pe banca de acolo.
+loc=banca|Banca hanului|-
+contur=banca|0.5115,0.6400 0.5420,0.6365 0.5465,0.6680 0.5595,0.6760 0.5575,0.7130 0.5250,0.7175 0.5115,0.7080
+vorbeste=banca|Banca hanului|banca
 cer=330
 
 # ---- Viața (Claude) ----

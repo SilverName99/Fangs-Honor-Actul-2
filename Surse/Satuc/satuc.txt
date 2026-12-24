@@ -1,8 +1,8 @@
-# Sătucul cu cai (Actul 2; jocul_nou.md, „Actul 2: drumul spre Altaris”): stația de cai a regelui de pe drumul mare,
+# Rast, sătucul cu cai (Actul 2; jocul_nou.md, „Actul 2: drumul spre Altaris”): stația de cai a regelui de pe drumul mare,
 # la vreo 10 zile de mers de Baum, la marginea de apus a Sectorului 7. Harta e generată nouă, în stilul hărții Baumului
 # (Surse/Satuc/README.md). Locurile: hanul, casa mesagerilor, grajdurile regelui, țarcul zimbracilor, curtea boierului.
 # Locurile, oamenii, discuțiile și misiunile sunt PROVIZORII (propuse de Claude, de hotărât de autor).
-# Se ajunge de pe harta sectorului (Sectorul 7, „Sătucul cu cai”); iconița cu harta zonei duce înapoi acolo.
+# Se ajunge de pe harta sectorului (Sectorul 7, „Rast”); iconița cu harta zonei duce înapoi acolo.
 
 fundal=Surse/Satuc/harta/harta.png|Surse/Satuc/harta/harta_noapte.png
 # cât strălucesc contururile fără mouse, ziua și noaptea (puțin, ca harta să rămână curată)

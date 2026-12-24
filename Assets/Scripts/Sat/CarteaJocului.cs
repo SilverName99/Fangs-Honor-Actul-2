@@ -490,7 +490,7 @@ namespace FangsHonor.Sat
                                   unde: Ratia.CateSePot > 0 ? "Se fac în Inventar (I)." : "Mai trebuie merinde din sat."));
             drum.pasi.Add(new Pas("Hotărăsc cine vine cu noi.", plecat, harta && ratii && !plecat, "Elian și Finn merg sigur; Roderick și Bram pot veni până la sătuc.",
                                   unde: "Apoi plecăm, de pe harta Sectorului 7."));
-            drum.pasi.Add(new Pas("Ajungem la sătucul cu cai.", ajuns, plecat && !ajuns, Povestea.Are("pod_liber")
+            drum.pasi.Add(new Pas("Ajungem la Rast, sătucul cu cai.", ajuns, plecat && !ajuns, Povestea.Are("pod_liber")
                                   ? "Podul e liber: pe drumul mare sunt cam 3 zile și jumătate."
                                   : "Prin pod, peste garnizoana orcilor (cam 3 zile și jumătate), sau pe ocoliș (cam 10 zile).",
                                   unde: Povestea.Are("pod_liber") ? "Podul e liber: pe drumul mare." : "Prin pod sau pe ocoliș."));

@@ -367,7 +367,7 @@ namespace FangsHonor.Sat
                 ic = tema.iconHartaZonei;
                 nume = "Sectorul 7";
                 titlu = "Harta sectorului";
-                fisa = "Sectorul 7, al Baumului: drumurile și locurile din jur, până la sătucul cu cai.";
+                fisa = "Sectorul 7, al Baumului: drumurile și locurile din jur, până la Rast, sătucul cu cai.";
             }
             else if (v.parinte == "aldenor")
             {
