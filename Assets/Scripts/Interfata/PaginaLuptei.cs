@@ -72,7 +72,7 @@ namespace FangsHonor.Interfata
             // measured first, so the page sits in the middle of the parchment however many are in the group
             float rand = m_R.oameni.Count > 4 ? 46f : 54f;
             var tx = Ui.Text("Text", m_Corp, Ui.Legat(m_R.text), 23f, Maro, TextAlignmentOptions.Top, m_F);
-            float hText = tx.GetPreferredValues(m_R.text, k_Lat - 40f, 400f).y + 4f;
+            float hText = tx.GetPreferredValues(tx.text, k_Lat - 40f, 400f).y + 4f;
             bool prada = m_R.prada.Count > 0, pierderi = m_R.pierderi.Count > 0, folosite = m_R.folosite.Count > 0;
             const float antet = 32f;
             float nota = prada && !string.IsNullOrEmpty(m_R.notaPrada) ? 24f : 0f;
