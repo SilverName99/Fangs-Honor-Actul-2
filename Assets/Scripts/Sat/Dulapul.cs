@@ -161,7 +161,7 @@ namespace FangsHonor.Sat
 
         /// <summary>Act 1's small parchment button (.buton-mic-meniu), as wide as its word. One that can't be used is
         /// faded and has no click (<paramref name="clic"/> null).</summary>
-        public RectTransform ButonMic(Transform p, string text, System.Action clic, float font = 17f, float padX = 22f * k, float padY = 12f * k)
+        public RectTransform ButonMic(Transform p, string text, System.Action clic, float font = 17f, float padX = 26f * k, float padY = 12f * k)
         {
             var b = PanouMic.Buton(p, text, new Vector2(100f, 40f), font, ui.tema.font);
             var t = b.GetComponentInChildren<TextMeshProUGUI>();

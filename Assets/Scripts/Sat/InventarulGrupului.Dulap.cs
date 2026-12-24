@@ -105,7 +105,7 @@ namespace FangsHonor.Sat
                 lma.iese = () => m_Dulap.Fisa(null, null);
                 lma.clic = () => m_Ui.DeschideCartea(1, m);
             }
-            var eb = m_Dulap.ButonMic(f, "Echipament", () => m_Ui.DeschideEchipamentul(m), 17f, 13f, 8f);
+            var eb = m_Dulap.ButonMic(f, "Echipament", () => m_Ui.DeschideEchipamentul(m), 17f, 17f, 8f);
             eb.name = "Echipamentul";
             Ui.Pune(eb, Vector2.up, new Vector2(1f, 0.5f), eb.sizeDelta, new Vector2(x + w, -y3 - ab / 2f));
             var lme = LaMouse.Pe(eb.gameObject);

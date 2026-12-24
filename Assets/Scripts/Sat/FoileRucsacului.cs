@@ -62,11 +62,16 @@ namespace FangsHonor.Sat
             // the lists stay where they were scrolled
             for (int i = 0; i < 2; i++)
                 if (m_Derulare[i] != null) m_Unde[i] = m_Derulare[i].content.anchoredPosition.y;
-            if (m_Ales != null && !(m_AlesDinCufar ? Rucsacul.InCufar() : Rucsacul.InRucsac()).Any(x => x.id == m_Ales.id && m_AlesLoc < x.Casute)) m_Ales = null;
+            // the one picked, as it is now (a ration made meanwhile leaves fewer in its square, or none)
+            if (m_Ales != null && m_Ales.piesa == null) m_Ales.cate = Mathf.Min(Rucsacul.PeLoc, CateAcum(m_Ales.id, m_AlesDinCufar) - m_AlesLoc * Rucsacul.PeLoc);
+            if (m_Ales != null && (m_Ales.cate <= 0 || !Lucrurile(m_AlesDinCufar).Any(x => x.id == m_Ales.id))) m_Ales = null;
             m_Ratie.RemoveAll(a => Ratia.Cate(a) <= 0);
             m_FoaieRucsac = Foaie(1358f, false);
             if (m_CuCufar) m_FoaieCufar = Foaie(562f, true);
         }
+
+        static List<Rucsacul.Lucru> Lucrurile(bool dinCufar) => dinCufar ? Rucsacul.InCufar() : Rucsacul.InRucsac();
+        static int CateAcum(string id, bool dinCufar) => Lucrurile(dinCufar).Where(x => x.id == id).Sum(x => x.cate);
 
         // ---------------------------------------------------------------- a sheet
 
@@ -368,7 +373,7 @@ namespace FangsHonor.Sat
             string drum = TextDrum();
             if (drum != null) y += m_D.Paragraf(box, drum, k_Text, MaroText, false, 1.2f, w, x, y);
             var intra = Ratia.CeIntra(out int ies);
-            y += m_D.Paragraf(box, ies > 0 ? $"Din merinde ies {ies}: {string.Join(" + ", intra.Select(kv => $"{kv.Value} {Ratia.Al(kv.Key).nume}"))}." : DeCeNu(), k_Text, MaroText, false, 1.2f, w, x, y);
+            y += m_D.Paragraf(box, ies > 0 ? $"Din merinde {(ies == 1 ? "iese o rație" : $"ies {ies}")}: {string.Join(" + ", intra.Select(kv => $"{kv.Value} {Ratia.Al(kv.Key).nume}"))}." : DeCeNu(), k_Text, MaroText, false, 1.2f, w, x, y);
             Butoane(box, butoane, ies);
             return y;
         }
@@ -406,7 +411,7 @@ namespace FangsHonor.Sat
         static string TextDrum()
         {
             int oameni = Grupul.Membri.Count;
-            string Cat(int cere, string macar = "") => Grupul.Ratii >= cere ? "" : $" <color=#{Dulapul.Hex(Dulapul.Rosu)}>Lipsesc {macar}{cere - Grupul.Ratii}.</color>";
+            string Cat(int cere, string macar = "") => Grupul.Ratii >= cere ? "" : $" <color=#{Dulapul.Hex(Dulapul.Rosu)}>{(cere - Grupul.Ratii == 1 ? "Lipsește" : "Lipsesc")} {macar}{(cere - Grupul.Ratii == 1 ? "una" : (cere - Grupul.Ratii).ToString())}.</color>";
             if (Calatoria.Activa)
             {
                 int cere = Mathf.Max(0, Calatoria.Plan.popasuri.Count - Calatoria.Popas) * oameni;
@@ -424,7 +429,7 @@ namespace FangsHonor.Sat
         void Arunca(Rucsacul.Lucru l)
         {
             int raman = l.piesa != null ? 0 : Rucsacul.Cate(l.id) - l.cate;
-            PanouMic.Arata(m_D.ui.Panza, m_D.ui.tema.font, null, $"Arunci {Scris(l)}?{(raman > 0 ? $" Îți rămân {raman}." : "")} Nu se mai poate recupera.", true,
+            PanouMic.Arata(m_D.ui.Panza, m_D.ui.tema.font, null, $"Arunci {Scris(l)}?{(raman > 0 ? $" Îți {(raman == 1 ? "rămâne" : "rămân")} {raman}." : "")} Nu se mai poate recupera.", true,
                 ("Aruncă", () =>
                 {
                     Rucsacul.Arunca(l);

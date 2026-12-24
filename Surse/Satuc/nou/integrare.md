@@ -1,6 +1,6 @@
 # Sătucul refăcut: ce trebuie schimbat ca imaginile noi să intre în joc
 
-Scris de etapa 1 (proba pe han), 24 decembrie 2026; adus la zi după judecată (runda 2) și de etapa 2 (harta și piesele: partea 5). Etapele de artă nu ating jocul: nu rulează Unity, nu schimbă nimic în `Assets/`, nu schimbă uneltele care există și nici sursele vii ale sătucului (`Surse/Satuc/*.txt`). Aici se strânge, pentru pasul care pune sătucul în joc, tot ce are de schimbat. Fiecare etapă adaugă la sfârșit partea ei.
+Scris de etapa 1 (proba pe han), 24 decembrie 2026; adus la zi după judecată (runda 2) și de etapa 2, cu amândouă rundele ei (harta și piesele: partea 5). Etapele de artă nu ating jocul: nu rulează Unity, nu schimbă nimic în `Assets/`, nu schimbă uneltele care există și nici sursele vii ale sătucului (`Surse/Satuc/*.txt`). Aici se strânge, pentru pasul care pune sătucul în joc, tot ce are de schimbat. Fiecare etapă adaugă la sfârșit partea ei.
 
 Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe imagini și se potrivesc din ochi în editor.
 
@@ -20,6 +20,9 @@ Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe
 | `tusa_din_baum.py` | coase peste pământul prea neted smocurile și bulgării unei imagini a Baumului | harta goală, iarba țarcului |
 | `noapte_culori.py` | pasul al doilea al nopții: aduce înapoi verdele ierbii și brunul lemnului, stinge soarele rămas, ridică lucirile | nopțile făcute cu `noapte_ca_baum.py` |
 | `noapte_din_model.py` | aduce la nopțile Baumului o noapte făcută de model (una sau o foaie cu mai multe piese) | nopțile celor cinci piese |
+| `umbra_zilei.py` | ridică umbra lăsată ziua de o streașină, un horn, un copac, ca să nu rămână în noapte; poate și să pună doar un loc dintr-o imagine peste alta | zona hanului, noaptea; la piese, prin rețeta lui `noapte_din_model.py` |
+| `pajiste_din_baum.py` | face o pajiște din iarba, pietricelele și pietrele hărților Baumului | harta goală |
+| `stele_din_baum.py` | pune pe un cer de noapte stelele mărunte ale Baumului | noaptea hărții goale |
 | `piesa_luminata.py` | aprinde geamurile și felinarele unei piese de pe hartă | hanul deschis, pe hartă |
 
 Câte un paragraf pentru fiecare e în `Tools/README.md`, la „Satul (Baum)”.
@@ -99,7 +102,7 @@ ceata=0.4|5|10|700|1080
 
 - Se scot cele două `lumina=` vechi (610|636 și 1210|596): erau pe imaginea veche.
 - Ușa, pentru sala hanului (M26, etapa interioarelor): `loc=sala|Sala hanului|han_sala` și `contur=sala|0.2266,0.6389 0.2656,0.6389 0.2656,0.7870 0.2266,0.7870` (ușa are 75×160 px; conturul se trage apoi pe forma ei, cu streașina). Noaptea, `blocat=` cu gândul lui Vale, ca la tavernă.
-- Dacă se schimbă ziua hanului, noaptea și hanul deschis se fac din nou cu comenzile din `README.md` („Ce s-a făcut din unealtă”); amândouă trebuie să stea exact peste zi.
+- Dacă se schimbă ziua hanului, noaptea și hanul deschis se fac din nou cu comenzile din `README.md` („Ce s-a făcut din unealtă”); amândouă trebuie să stea exact peste zi. Atunci se sare pasul cu `--peste`, care păstrează noaptea de acum peste tot în afara frontonului din dreapta: noaptea nouă e `t2.png`, întreagă.
 - La 23, când hanul se stinge, nu se mișcă nimic pe ecran: în afara luminilor, `han_noapte_luminat.png` și `han_noapte.png` sunt la fel pixel cu pixel.
 
 ### 3.2 `Surse/Satuc/satuc.txt` (harta)
@@ -115,9 +118,9 @@ Rândul 84 (`p=han|06:00|23:00|Hangița e la han: rații, un pat, vești.`) răm
 Prompturile întregi sunt în `README.md`, lângă fiecare imagine. Pe scurt:
 
 1. **Piesa.** Clădirea se taie din harta de acum (`taie_piesa.py`, cu un contur tras pe forma ei). Seedream 5.5, 1,5K, 4:3, fundal transparent, două imagini: piesa Actului 1 cea mai apropiată (baza: tușa, camera, lumina, peticul de pământ) și clădirea tăiată (doar proiectul). Promptul spune ce se păstrează din bază și descrie clădirea nouă, parte cu parte. Apoi `margine_curata.py --strange 1`, `curata_desen.py --margin 8`, `masoara_baum.py --tip piesa --scara <scara>`.
-2. **Noaptea piesei**, pe una din două căi. Pentru o singură piesă, din unealtă, în doi pași: `noapte_ca_baum.py piesa.png t.png --reteta <rețeta>`, cu piesa Baumului cea mai apropiată ca pereche (felinarele și geamurile lipite de ele se trag de mână, cu `geam=`), apoi `noapte_culori.py piesa.png t.png piesa_noapte.png --reteta <rețeta>`. Pentru mai multe piese deodată, sau când animalele trebuie culcate: toate pe o foaie, o singură editare a modelului (0,75), apoi `noapte_din_model.py` pentru fiecare (`README.md`, generarea H10).
+2. **Noaptea piesei**, pe una din două căi. Pentru o singură piesă, din unealtă, în doi pași: `noapte_ca_baum.py piesa.png t.png --reteta <rețeta>`, cu piesa Baumului cea mai apropiată ca pereche (felinarele și geamurile lipite de ele se trag de mână, cu `geam=`), apoi `noapte_culori.py piesa.png t.png piesa_noapte.png --reteta <rețeta>`. Pentru mai multe piese deodată, sau când animalele trebuie culcate: toate pe o foaie, o singură editare a modelului (0,75), apoi `noapte_din_model.py` pentru fiecare (`README.md`, generarea H10). Umbrele zilei nu pleacă singure pe niciuna din căi: se ridică din rețetă (`umbra=`, `ca-lumina=` la `noapte_din_model.py`; `neteda=` la `noapte_ca_baum.py`), apoi se măsoară lumina fiecărui zid, acoperiș și petic de pământ de o parte și de alta a fostei umbre: **cel mult 1,35**, ca pe acoperișul tavernei din Baum.
 3. **Zona.** Seedream 5.5, 1,5K, 16:9, două imagini: zona Actului 1 cea mai apropiată (baza) și piesa nouă (proiectul clădirii). Promptul cere: aceeași cameră, lumină și tușă; clădirea înlocuită; fundalul schimbat (câmpie, nu pădurea Baumului); cerul locului; **alt prim-plan estompat decât al bazei** (câte unul pentru fiecare zonă, în `README.md`, „Ce urmează”). Apoi `potoleste_zona.py --pe-cladire <cutia clădirii> --fara-rosu --ascute 0.7 --jos -` și `masoara_baum.py --tip zona`.
-4. **Noaptea zonei**, în doi pași: `noapte_ca_baum.py zi.png t.png --reteta <rețeta>`, după modelul `zone/han_noapte.txt`, apoi `noapte_culori.py zi.png t.png noapte.png --reteta <rețeta>`, după modelul `zone/han_noapte_culori.txt`. Fără al doilea pas, iarba iese gri-albastră. Fără credite, exact peste zi. Se privește la 1:1, luminată de două ori, lângă perechea din Baum.
+4. **Noaptea zonei**, în doi pași: `noapte_ca_baum.py zi.png t.png --reteta <rețeta>`, după modelul `zone/han_noapte.txt`, apoi `noapte_culori.py zi.png t.png noapte.png --reteta <rețeta>`, după modelul `zone/han_noapte_culori.txt`. Fără al doilea pas, iarba iese gri-albastră. Fără credite, exact peste zi. Dacă o streașină lasă ziua o umbră mare pe un zid cu grinzi, ea se scoate întâi din zi: `umbra_zilei.py zi.png zi_fara_umbra.png --reteta <rețeta>`, după modelul `zone/han_noapte_umbre.txt`, iar noaptea se face din ce iese. Se măsoară ca la piese (cel mult 1,35) și se privește la 1:1, luminată de două ori, lângă perechea din Baum.
 5. **Omul la treabă.** Seedream 5.5, 1K, 3:4, fundal transparent, trei imagini: poza de lucru din Actul 1 (baza de stil), omul de acum (fața și hainele), zona nouă (doar lumina). Apoi `margine_curata.py`, `curata_desen.py --margin 6`, `masoara_baum.py --tip om`. Fața se compară cu omul din `Surse/Satuc/oameni/`.
 6. **Portretul.** **Baza e omul nostru**: bustul tăiat din `Surse/Satuc/oameni/<om>.png`. Portretul Actului 1 se dă doar pentru cadru și lumină, iar promptul descrie fața omului nostru (vârsta, obrajii, bărbia). Nano Banana 3, 2K (0,75); dacă fața iese a celui din Actul 1, GPT Image 2.6, 1K, high (1,25), cum s-a făcut hangița. Apoi `margine_curata.py`, `curata_desen.py --margin 0`. Înainte să rămână, se pune între omul nostru și personajul din Actul 1: trebuie să fie primul, nu al doilea.
 
@@ -146,6 +149,7 @@ Harta se face acum ca harta Baumului: un fundal gol și șase piese puse peste e
 | `piesa_conac.png`, `piesa_conac_noapte.png` | la fel | M11, M12 |
 | `piesa_fantana.png`, `piesa_fantana_noapte.png` | la fel | M13, M14 |
 
+- În runda 2 s-au schimbat opt imagini, cu aceleași nume, aceleași mărimi și aceleași locuri: `harta_goala.png`, `harta_goala_noapte.png`, `piesa_conac_noapte.png`, `piesa_posta_noapte.png`, `piesa_grajduri_noapte.png`, `piesa_fantana_noapte.png` și, la zonă, `zone/han_noapte.png` și `zone/han_noapte_luminat.png`. Dacă vreuna a fost copiată mai devreme, se copiază din nou. La 5.2 nu se schimbă nimic.
 - Imaginile vechi (`harta.png`, `harta_noapte.png`, `harta_gen.png`, `harta_noapte_gen.png`) trec în `Surse/Satuc/vechi2/harta/`; nu se șterg.
 - `Surse/Satuc/nou/satuc_nou.aranjare.txt` se copiază ca `Surse/Satuc/satuc.aranjare.txt`: drumurile oamenilor și locul găinilor. E citit singur, fiindcă stă lângă `satuc.txt`.
 
