@@ -42,9 +42,13 @@ def limba_curelei(im, sus, jos, sus_x, jos_x, umbra):
 
 
 def sterge(im, poligon, sub=256):
-    m = np.zeros(im.shape[:2], np.uint8)
-    cv2.fillPoly(m, [np.array(poligon, np.int32)], 1)
-    im[(m > 0) & (im[..., 3] < sub), 3] = 0
+    """Scoate ce e în poligon (doar pixelii mai străvezii decât `sub`), cu marginea netedă."""
+    h, w = im.shape[:2]
+    m = np.zeros((h * 4, w * 4), np.uint8)
+    cv2.fillPoly(m, [np.array(poligon, np.int32) * 4], 255)
+    m = cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    a = im[..., 3].astype(np.float32)
+    im[..., 3] = np.where(a < sub, a * (1 - m), a).astype(np.uint8)
 
 
 def lucreaza(nume, om):
@@ -53,7 +57,7 @@ def lucreaza(nume, om):
     im = np.array(Image.open(dst).convert("RGBA"))
     if nume == "roderick_mers":
         limba_curelei(im, 668, 701, (427.5, 470.5), (423.5, 471.5), 0.72)
-        sterge(im, [(652, 1600), (654, 1592), (668, 1590), (690, 1581), (712, 1572), (728, 1562), (770, 1560), (770, 1600)], 150)
+        sterge(im, [(650, 1600), (652, 1591), (668, 1587), (690, 1579), (712, 1572), (728, 1562), (770, 1560), (770, 1600)], 150)
     if nume == "roderick_odihna":
         limba_curelei(im, 669, 704, (290.5, 337.5), (284.5, 336.5), 0.72)
         sterge(im, [(0, 1230), (0, 1180), (108, 1000), (121, 996), (132, 1003), (152, 1014), (157, 1020), (120, 1090), (40, 1230)])

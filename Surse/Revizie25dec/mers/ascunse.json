@@ -1,0 +1,30 @@
+{
+ "roderick_mers": {
+  "dosar": "Surse/Roderick",
+  "zone": [
+   {"fel": "coapsa", "bucata": "picior_fata", "os": "coapsa_fata", "in": "roderick_mers_ascuns_fata.png",
+    "de_la": -30, "pana_la": 372, "jos": 240, "oglinda": 222, "pana_unde": 352,
+    "masurat_spate": [186, 372], "masurat_fata": [222, 372], "umbra": [40, 190, 0.8],
+    "spate": [[334, 780], [328, 830], [328, 880], [336, 930], [350, 980], [367, 1013]],
+    "fata": [[541, 780], [546, 850], [553, 905], [562, 950], [574, 1003]]},
+   {"fel": "coapsa", "bucata": "picior_spate", "os": "coapsa_spate", "in": "roderick_mers_ascuns_spate.png", "din": "picior_fata",
+    "de_la": -30, "pana_la": 330, "jos": 296, "culoare_pana_la": 300,
+    "masurat_spate": [285, 330], "masurat_fata": [268, 330],
+    "spate": [[338, 780], [336, 830], [324, 880], [304, 940], [280, 1000], [262, 1040]],
+    "fata": [[541, 780], [533, 850], [510, 910], [484, 960], [458, 1005], [432, 1055], [413, 1092]]},
+   {"fel": "culoare", "bucata": "poala_spate", "in": "roderick_mers_ascuns_haina.png", "sus": [48, 35, 29], "jos": [38, 31, 29], "de_la_y": 850, "pana_la_y": 1030,
+    "poligon": [[284, 793], [345, 793], [345, 1004], [318, 1018], [293, 1031], [284, 1031]]},
+   {"fel": "copie", "bucata": "trunchi", "in": "roderick_mers_ascuns_fata.png", "umbra": 0.78, "din_loc": [16, -84],
+    "poligon": [[306, 420], [306, 536], [297, 547], [288, 524], [271, 490], [253, 450], [241, 420]]},
+   {"fel": "copie", "bucata": "trunchi", "in": "roderick_mers_ascuns_fata.png", "umbra": 0.78,
+    "poligon": [[218, 334], [240, 312], [300, 318], [372, 380], [388, 400], [388, 520], [305, 534], [305, 421], [241, 421], [237, 410], [225, 370]]}
+  ]
+ },
+ "roderick_odihna": {
+  "dosar": "Surse/Roderick",
+  "zone": [
+   {"fel": "copie", "bucata": "trunchi", "in": "roderick_odihna_ascuns.png", "umbra": 0.8,
+    "poligon": [[94, 346], [110, 322], [160, 322], [232, 388], [232, 440], [226, 480], [200, 520], [190, 530], [166, 500], [140, 455], [114, 405]]}
+  ]
+ }
+}

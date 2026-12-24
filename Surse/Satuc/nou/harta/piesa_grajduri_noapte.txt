@@ -1,7 +1,8 @@
 # Noaptea grajdurilor, pentru Tools/img/noapte_din_model.py --reteta; puncte în pixelii piesei (1003×583).
 foaie=1560,60
 pereche=Surse/Baum/harta/piesa_fierar.png|Surse/Baum/harta/piesa_fierar_noapte.png
-rb=0.64
+rb=0.67
+lumina=0.175
 culoare=1.1
 # steagul din podul cu fân, pierdut de model, din piesa de zi
 din-zi=349,182 381,174 384,250 370,270 354,254|22,38,72|0.32
@@ -16,4 +17,11 @@ ridica=0,325 40,322 60,384 160,430 300,478 440,520 524,556 600,520 700,476 820,4
 ridica=828,314 850,306 868,322 866,350 832,344|0.55|2
 nuanta=828,314 850,306 868,322 866,350 832,344|-0.30,0.0|2
 ridica=96,352 150,344 198,372 196,392 158,398 156,412 100,404|0.72|3
+# acoperișul: mai puțin albastru, ca să stea lângă celelalte
+nuanta=30,290 90,215 150,145 590,0 645,80 880,150 935,215 975,265 880,308 800,275 520,185 400,225 350,165 345,250 240,282 220,290 155,332|0.14,0.0|2
+# zidurile de piatră dintre uși: gri-albastre, ca ale fierăriei din Baum, nu indigo (steagul rămâne albastru)
+piatra=100,300 150,300 222,317 243,283 350,257 352,268 370,276 388,268 390,240 410,227 483,203 510,193 563,210 717,247 797,282 830,300 905,290 905,350 820,377 790,387 717,357 560,303 493,303 357,350 222,377 150,380 100,360|0.46|2
+# cele două ziduri din stânga, cele mai luminate: puțin stinse
+ridica=248,294 272,286 272,370 248,372|0.82|1.5
+ridica=325,320 352,312 352,352 325,362|0.84|1.5
 sclipiri=150

@@ -19,7 +19,11 @@ noaptea fiecare culoare de zi și o pune peste noaptea noastră, pixel cu pixel,
 - --ridica "<poligon>|K[|pana]"   înmulțește lumina din poligon cu K (0.8 = mai închis);
 - --nuanta "<poligon>|cald,verde[|pana]"   mută nuanța locului, fără să-i schimbe lumina (0.15,0 = pământ mai brun;
                   0,0.05 = mai verde);
-- --sclipiri V    cele mai luminoase 0,1% muchii (lemn, piatră, șindrilă) urcă până la V (în Baum: 130–200).
+- --iarba "<poligon>|g/b,r/b[|h0,h1[|pana]]"   iarba din poligon (ce are ziua nuanța peste h0 grade, lin până la h1;
+                  27,31: pământul și gardurile sunt sub 27) ajunge la raporturile verde/albastru și roșu/albastru date;
+                  firele mai verzi ziua rămân mai verzi, lumina nu se schimbă (iarba tavernei: 0.95,0.80);
+- --sclipiri "V[|<poligon>]"    cele mai luminoase 0,1% muchii (lemn, piatră, șindrilă) urcă până la V (în Baum:
+                  130–200); în poligon (o balustradă, iarba din față) nu se adaugă luciri.
 
 Rețeta (--reteta) are câte o opțiune pe rând, fără „--”: „pereche=<zi>|<noapte>”, „cat=0.9”, „apa=…”; rândurile cu #
 sunt note. Punctele sunt în pixeli la 1920×1080 pentru o hartă sau o zonă și în pixelii ei pentru o piesă cu fundal
@@ -144,8 +148,38 @@ def nuanta_mutata(out, text, w, h, k):
     return nou / np.maximum(nou @ GRI, 1e-4)[..., None] * (out @ GRI)[..., None]
 
 
-def sclipiri(out, plin, varf, k):
-    """The few cold glints Baum's nights have: the sharpest light rims rise until the brightest 0.1% reach `varf`."""
+def iarba(out, z, text, w, h, k):
+    """The grass of a polygon, told from the dirt by its day hue, brought to a tint (green/blue, red/blue): the median of
+    the place reaches it, and the blades keep a part of their day differences. The light stays."""
+    bucati = text.split('|')
+    gb, rb = (float(v) for v in bucati[1].split(','))
+    h0, h1 = (float(v) for v in bucati[2].split(',')) if len(bucati) > 2 else (27.0, 31.0)
+    m = nb.masca_poligoane(bucati[0], w, h).astype(np.float32)
+    m = cv2.GaussianBlur(m, (0, 0), (float(bucati[3]) if len(bucati) > 3 else 6.0) * k)
+    zb = cv2.GaussianBlur(z, (0, 0), 1.4 * k)
+    hsv = cv2.cvtColor(zb, cv2.COLOR_RGB2HSV)
+    g = np.clip((hsv[..., 0] - h0) / max(h1 - h0, 0.1), 0, 1) * np.clip((130 - hsv[..., 0]) / 20, 0, 1)
+    g = g * np.clip((hsv[..., 1] - 0.12) / 0.10, 0, 1)
+    m = m * cv2.GaussianBlur(g.astype(np.float32), (0, 0), 1.2 * k)
+    lum = np.maximum(out @ GRI, 1e-4)
+    e = (m > 0.6) & (lum > 8 / 255)
+    if e.sum() < 30:
+        print('iarba: poligon fără iarbă:', bucati[0][:40])
+        return out
+    a, zz = np.maximum(out, 1e-4), np.maximum(zb, 1e-3)
+    u, v = np.log(a[..., 0] / a[..., 2]), np.log(a[..., 1] / a[..., 2])
+    du = np.clip(np.log(zz[..., 0] / zz[..., 1]), -0.4, 0.8)                    # by day: redder or greener blades
+    du = du - float(np.median(du[e]))
+    u2 = u + m * (np.log(rb) - float(np.median(u[e])) + 0.25 * du)
+    v2 = v + m * (np.log(gb) - float(np.median(v[e])) - 0.15 * du)
+    r, g_, b = np.exp(u2), np.exp(v2), 1.0
+    s = lum / (GRI[0] * r + GRI[1] * g_ + GRI[2] * b)
+    return np.dstack([r * s, g_ * s, s]).astype(np.float32)
+
+
+def sclipiri(out, plin, varf, k, fara=None):
+    """The few cold glints Baum's nights have: the sharpest light rims rise until the brightest 0.1% reach `varf`; none
+    is added where `fara` is set."""
     lum = np.maximum(out @ GRI, 1e-4)
     acum = float(np.quantile(lum[plin], 0.999)) * 255
     if acum >= varf:
@@ -153,6 +187,8 @@ def sclipiri(out, plin, varf, k):
     fin = lum - cv2.GaussianBlur(lum, (0, 0), 3 * k)
     prag = float(np.quantile(fin[plin], 0.985))
     t = np.clip((fin - prag) / max(1e-4, float(np.quantile(fin[plin], 0.9995)) - prag), 0, 1) * plin
+    if fara is not None:
+        t = t * (1 - cv2.GaussianBlur(fara.astype(np.float32), (0, 0), 3 * k))
     lo, hi = 1.0, 6.0
     for _ in range(18):
         mij = (lo + hi) / 2
@@ -193,7 +229,8 @@ def main():
     ap.add_argument('--apa', action='append', default=[], metavar='POLIGON|R,G,B')
     ap.add_argument('--ridica', action='append', default=[], metavar='POLIGON|K')
     ap.add_argument('--nuanta', action='append', default=[], metavar='POLIGON|CALD,VERDE')
-    ap.add_argument('--sclipiri', type=float)
+    ap.add_argument('--iarba', action='append', default=[], metavar='POLIGON|GB,RB')
+    ap.add_argument('--sclipiri', metavar='V[|POLIGON]')
     arg = sys.argv[1:]
     if '--reteta' in arg:
         i = arg.index('--reteta')
@@ -251,6 +288,8 @@ def main():
         out = out * (v0 / max(float(out[plin].max(-1).mean()), 1e-6))
     for t in a.nuanta:
         out = nuanta_mutata(out, t, w, h, k)
+    for t in a.iarba:
+        out = iarba(out, z, t, w, h, k)
     for t in a.ridica:
         out = ridica(out, t, w, h, k)
     for t in a.potoleste:
@@ -258,7 +297,8 @@ def main():
     for t in a.apa:
         out = apa(out, z, n, t, w, h, k)
     if a.sclipiri:
-        out = sclipiri(out, plin, a.sclipiri, k)
+        v, _, unde = a.sclipiri.partition('|')
+        out = sclipiri(out, plin, float(v), k, nb.masca_poligoane(unde, w, h) if unde.strip() else None)
     out = np.clip(out, 0, 1)
     if piesa:
         Image.fromarray((np.dstack([out, alfa]) * 255 + 0.5).astype(np.uint8), 'RGBA').save(a.iesire, optimize=True)

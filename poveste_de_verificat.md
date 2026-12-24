@@ -56,7 +56,7 @@ Cele mai multe texte s-au schimbat doar ca voce („voi” a devenit „eu”, �
 - **Kaia nu mai așteaptă la sătuc**: la foc, Vale spune „Mă întreb ce a găsit Kaia în pădurile tăcute.”, iar Elian „O să aflăm când o revedem. Era sigură că ne mai vedem.”; pe drum, Vale: „Kaia o fi ajuns la hotar. Să nu întârziem nici noi.” · `Assets/Scripts/Sat/TaberaNoptii.cs:41`, `Assets/Scripts/Sat/ReplicileGrupului.cs:31` · urmează hotărârea autorului că ea pleacă la Străjeri · altă variantă: replicile scoase.
 - **Baumul e „liber de curând”** (era „de trei zile”), ca rândul să fie adevărat și după mai multe zile · `Surse/Sector7/sector.txt:67`.
 - **Căruța răsturnată** are „o traistă cu merinde” (era „doi saci de grâu”) · `Surse/Drum/evenimente.txt:32–33` · grâul nu se putea mânca pe drum.
-- **„Surprindere”** în loc de „Însemnat de dragon”, pentru grupul prins dormind de lupi · în luptă · `Assets/Scripts/Interfata/InterfataLupta.cs` · numele vechi pomenea de dragon fără rost și se apropia de secret. Iconița e încă ochiul de dragon.
+- **„Prins în somn”** în loc de „Însemnat de dragon” (la pasul textelor a fost, pe scurt, „Surprindere”), pentru grupul prins dormind de lupi · în luptă · `Assets/Scripts/Interfata/InterfataLupta.cs` · numele vechi pomenea de dragon fără rost și se apropia de secret. De la pasul 04 are iconița ei, un ochi închis sub lună.
 
 ### După luptă (pasul 03 al turei de noapte, 25 decembrie 2026)
 

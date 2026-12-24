@@ -106,3 +106,6 @@ Thumbs.db
 /Surse/**/*.[Pp][Ss][Bb]
 /Surse/**/*.[Pp][Ss][Dd]
 /Surse/**/*.[Ww][Ee][Bb][Pp]
+
+# Python: fisierele compilate, facute singure la rulare.
+__pycache__/

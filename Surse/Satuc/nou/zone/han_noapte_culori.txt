@@ -1,0 +1,21 @@
+# Noaptea hanului (zona), pasul al doilea: Tools/img/noapte_culori.py --reteta, peste noaptea făcută cu han_noapte.txt.
+# Atinge doar ce a cerut judecata primei etape: iarba, soarele rămas pe lemn, lucirile reci. Pixeli la 1920×1080.
+pereche=Surse/Baum/taverna/taverna_zona.png|Surse/Baum/taverna/taverna_zona_noaptea.png
+cat=0
+# iarba, de la „sub brumă” la verdele stins al ierbii de la tavernă: prim-planul, tufa din dreapta jos, smocurile de la
+# ziduri și stâlpi, smocul din curte, câmpul din stânga, pajiștea din dreapta
+iarba=0,855 60,868 250,925 420,930 540,918 640,965 720,1010 790,1080 0,1080|1.09,0.92
+iarba=1700,1080 1740,1000 1850,930 1920,900 1920,1080|1.09,0.92
+iarba=130,790 400,800 400,900 130,880 + 455,870 505,870 505,912 455,912 + 680,870 900,870 900,960 680,960 + 985,855 1050,855 1050,890 985,890 + 1270,870 1440,870 1440,960 1270,960 + 1560,760 1920,760 1920,930 1560,930|1.09,0.92|27,30|4
+iarba=1095,950 1215,950 1215,1008 1095,1008|1.09,0.92|25,28|3
+iarba=0,335 205,335 205,400 262,410 262,700 275,700 275,810 0,810|1.03,0.87
+iarba=1700,335 1920,335 1920,660 1712,645 1712,440 1772,430 1740,340|1.03,0.87
+# soarele rămas: balustrada și grinda de sub ea până la x≈910, luminițele de pe grindă, două scânduri din șopron
+ridica=830,520 917,518 905,537 830,540|0.42|1.2
+ridica=816,608 896,601 880,628 816,633|0.45|2
+ridica=829,540 900,540 900,600 829,604|0.62|1.5
+ridica=745,592 800,596 800,605 745,602|0.5|1
+ridica=1581,788 1597,784 1597,862 1584,886 1581,880|0.38|1
+ridica=1690,742 1702,740 1702,806 1690,806|0.5|1
+# lucirile reci de pe muchii (șindrilă, piatră), nu pe balustradă și pe stâlpii cerdacului
+sclipiri=125|720,500 1400,500 1400,650 720,650 + 792,400 836,400 836,922 792,922 + 1292,400 1332,400 1332,922 1292,922 + 1146,400 1174,400 1174,620 1146,620 + 998,400 1036,400 1036,872 998,872 + 1044,808 1300,808 1300,924 1044,924

@@ -1,0 +1,52 @@
+{
+ "image": "roderick_mers.png",
+ "sources": {"ascuns_fata": "roderick_mers_ascuns_fata.png", "ascuns_spate": "roderick_mers_ascuns_spate.png", "ascuns_haina": "roderick_mers_ascuns_haina.png"},
+ "alpha_clean": [12, 249],
+ "haze_clean": [60, 185],
+ "bones": {
+  "bazin": {"parent": null, "head": [442, 812], "tail": [440, 650]},
+  "trunchi": {"parent": "bazin", "head": [440, 650], "tail": [434, 470]},
+  "piept": {"parent": "trunchi", "head": [434, 470], "tail": [444, 292]},
+  "cap": {"parent": "piept", "head": [444, 292], "tail": [462, 14]},
+  "brat_sus_fata": {"parent": "piept", "head": [300, 365], "tail": [160, 570]},
+  "antebrat_fata": {"parent": "brat_sus_fata", "head": [160, 570], "tail": [83, 800]},
+  "mana_fata": {"parent": "antebrat_fata", "head": [83, 800], "tail": [62, 935]},
+  "brat_sus_spate": {"parent": "piept", "head": [575, 355], "tail": [612, 600]},
+  "antebrat_spate": {"parent": "brat_sus_spate", "head": [612, 600], "tail": [757, 755]},
+  "mana_spate": {"parent": "antebrat_spate", "head": [757, 755], "tail": [800, 862]},
+  "sabie_sold": {"parent": "bazin", "head": [560, 692], "tail": [8, 1115]},
+  "poala_fata": {"parent": "bazin", "head": [440, 700], "tail": [452, 985]},
+  "poala_spate": {"parent": "bazin", "head": [300, 700], "tail": [228, 1045]},
+  "coapsa_fata": {"parent": "bazin", "head": [442, 812], "tail": [527, 1140]},
+  "gamba_fata": {"parent": "coapsa_fata", "head": [527, 1140], "tail": [655, 1468]},
+  "laba_fata": {"parent": "gamba_fata", "head": [655, 1468], "tail": [850, 1458]},
+  "degete_picior_fata": {"parent": "laba_fata", "head": [766, 1500], "tail": [850, 1456]},
+  "coapsa_spate": {"parent": "bazin", "head": [442, 812], "tail": [296, 1118]},
+  "gamba_spate": {"parent": "coapsa_spate", "head": [296, 1118], "tail": [125, 1415]},
+  "laba_spate": {"parent": "gamba_spate", "head": [125, 1415], "tail": [243, 1555]},
+  "degete_picior_spate": {"parent": "laba_spate", "head": [152, 1533], "tail": [243, 1546]}
+ },
+ "points": {"calcai_fata": [648, 1590], "talpa_fata": [775, 1536], "varf_fata": [856, 1462], "calcai_spate": [27, 1474], "talpa_spate": [132, 1556], "varf_spate": [243, 1558]},
+ "labels": {"bazin.head": "șold", "trunchi.head": "brâu", "piept.head": "piept", "cap.head": "gât", "cap.tail": "creștet", "brat_sus_fata.head": "umăr (față)", "brat_sus_fata.tail": "cot (față)", "antebrat_fata.tail": "încheietură (față)", "mana_fata.tail": "degete (față)", "brat_sus_spate.head": "umăr (spate)", "brat_sus_spate.tail": "cot (spate)", "antebrat_spate.tail": "încheietură (spate)", "mana_spate.tail": "degete (spate)", "sabie_sold.head": "sabia, la brâu", "sabie_sold.tail": "vârful sabiei", "poala_fata.head": "poala din față", "poala_spate.head": "poala din spate", "coapsa_fata.tail": "genunchi (față)", "gamba_fata.tail": "gleznă (față)", "laba_fata.tail": "vârf (față)", "degete_picior_fata.head": "degetele piciorului (față)", "degete_picior_spate.head": "degetele piciorului (spate)", "coapsa_spate.tail": "genunchi (spate)", "gamba_spate.tail": "gleznă (spate)", "laba_spate.tail": "vârf (spate)", "calcai_fata": "călcâi", "talpa_fata": "talpă", "varf_fata": "vârf", "calcai_spate": "călcâi", "talpa_spate": "talpă", "varf_spate": "vârf"},
+ "pieces": [
+  {"name": "cap", "chain": ["piept", "cap"], "radii": [30], "polygons": [[[335, -5], [610, -5], [610, 215], [570, 240], [545, 244], [522, 243], [508, 240], [501, 238], [495, 248], [489, 259], [482, 271], [484, 285], [486, 300], [487, 319], [483, 319], [478, 309], [474, 291], [471, 273], [462, 264], [441, 247], [415, 228], [398, 217], [390, 212], [385, 206], [380, 198], [374, 192], [362, 186], [345, 165], [335, 120]]]},
+  {"name": "brat_fata", "chain": ["piept", "brat_sus_fata", "antebrat_fata", "mana_fata"], "radii": [44, 34, 20], "polygons": [[[212, 352], [219, 345], [227, 335], [235, 326], [246, 319], [258, 316], [272, 317], [287, 323], [302, 331], [317, 341], [331, 353], [343, 364], [354, 375], [362, 384], [365, 395], [367, 410], [367, 430], [364, 447], [357, 464], [348, 479], [337, 493], [325, 502], [315, 505], [306, 503], [300, 500], [299, 508], [298, 517], [295, 528], [290, 537], [284, 560], [262, 600], [225, 660], [190, 740], [165, 800], [130, 880], [125, 945], [-5, 945], [-5, 700], [60, 560], [120, 450], [170, 380]]]},
+  {"name": "sabie", "bone": "sabie_sold", "polygons": [[[554, 683], [561, 690], [570, 676], [582, 660], [592, 648], [600, 637], [604, 628], [603, 621], [612, 615], [622, 613], [631, 615], [636, 628], [637, 640], [629, 646], [617, 649], [613, 654], [600, 682], [584, 706], [592, 722], [603, 739], [611, 743], [615, 749], [611, 758], [603, 764], [595, 762], [593, 752], [587, 742], [577, 732], [569, 740], [561, 751], [559, 745], [557, 725], [555, 700]], [[248, 835], [244, 858], [238, 885], [231, 915], [222, 945], [205, 975], [-5, 1135], [-5, 1085], [100, 1000], [150, 948], [200, 892]]]},
+  {"name": "brat_spate", "chain": ["piept", "brat_sus_spate", "antebrat_spate", "mana_spate"], "radii": [30, 34, 20], "polygons": [[[584, 366], [584, 385], [583, 405], [582, 425], [580, 443], [574, 442], [571, 460], [569, 480], [566, 505], [563, 530], [564, 545], [565, 565], [564, 585], [562, 600], [566, 608], [569, 620], [569, 640], [566, 646], [575, 662], [600, 690], [640, 760], [720, 800], [760, 900], [866, 900], [866, 700], [700, 560], [640, 440], [610, 380]]]},
+  {"name": "poala_fata", "chain": ["bazin", "poala_fata"], "radii": [70], "planes": [{"at": [440, 830], "axis": [0, 1]}], "polygons": [[[270, 702], [255, 745], [246, 780], [244, 798], [250, 798], [258, 794], [270, 792], [283, 793], [283, 830], [282, 880], [282, 930], [284, 955], [287, 985], [290, 1010], [292, 1034], [300, 1035], [345, 1023], [400, 1008], [440, 997], [470, 987], [505, 981], [535, 983], [560, 991], [571, 1001], [572, 1021], [579, 1022], [594, 1011], [594, 998], [586, 975], [566, 925], [556, 893], [566, 896], [582, 900], [580, 850], [571, 800], [564, 760], [561, 748], [559, 725], [556, 702]]]},
+  {"name": "poala_spate", "chain": ["bazin", "poala_spate"], "radii": [70], "planes": [{"at": [300, 830], "axis": [0, 1]}], "polygons": [[[244, 798], [250, 798], [258, 794], [270, 792], [345, 793], [345, 1006], [293, 1034], [281, 1036], [263, 1043], [184, 1066], [176, 1056], [196, 1000], [214, 945], [229, 915], [238, 885], [242, 860]]], "hidden_from": {"source": "ascuns_haina", "under": ["poala_fata"]}},
+  {"name": "picior_fata", "chain": ["bazin", "coapsa_fata", "gamba_fata", "laba_fata", "degete_picior_fata"], "radii": [45, 34, 24, 24], "planes": [null, null, null, {"at": [766, 1500], "axis": [0.94, -0.34]}], "polygons": [[[322, 800], [552, 800], [566, 900], [578, 985], [640, 1000], [700, 1100], [720, 1300], [770, 1400], [870, 1400], [870, 1500], [760, 1605], [600, 1605], [560, 1420], [440, 1290], [430, 1180], [425, 1120], [412, 1090], [400, 1064], [385, 1040], [368, 1012], [345, 985], [325, 900]]], "hidden_from": {"source": "ascuns_fata", "under": ["poala_fata", "poala_spate"]}},
+  {"name": "picior_spate", "chain": ["bazin", "coapsa_spate", "gamba_spate", "laba_spate", "degete_picior_spate"], "radii": [45, 34, 24, 24], "planes": [null, null, null, {"at": [152, 1533], "axis": [0.64, 0.77]}], "polygons": [[[330, 800], [548, 800], [545, 860], [420, 1090], [425, 1130], [380, 1230], [300, 1310], [230, 1400], [200, 1440], [260, 1530], [260, 1605], [-5, 1605], [-5, 1400], [130, 1250], [140, 1120], [200, 1090], [240, 1060], [262, 1035], [270, 1000], [300, 900]]], "hidden_from": {"source": "ascuns_spate", "under": ["poala_fata", "poala_spate", "picior_fata"]}},
+  {"name": "trunchi", "chain": ["bazin", "trunchi", "piept"], "radii": [50, 60], "rest": true, "hidden_from": {"source": "ascuns_fata", "under": ["brat_fata"], "polygon": [[210, 300], [400, 300], [400, 560], [210, 560]]}}
+ ],
+ "fills": [
+  {"grow": "trunchi", "under": "cap", "center": [440, 272], "radius": 62},
+  {"grow": "brat_spate", "under": "sabie", "polygon": [[585, 600], [645, 600], [645, 690], [585, 690]]},
+  {"grow": "brat_spate", "under": ["trunchi", "poala_fata", "sabie"], "polygon": [[535, 335], [590, 345], [600, 640], [560, 660], [535, 600]]},
+  {"grow": "sabie", "under": ["poala_spate", "poala_fata", "trunchi"], "polygon": [[225, 845], [300, 790], [300, 880], [225, 960]], "copy_from": {"piece": "sabie", "offset": [-46, 46], "feather": 3}},
+  {"grow": "sabie", "under": ["poala_fata", "trunchi"], "polygon": [[535, 670], [565, 670], [565, 755], [535, 755]]}
+ ],
+ "draw_order": ["brat_spate", "sabie", "picior_spate", "picior_fata", "trunchi", "poala_spate", "poala_fata", "cap", "brat_fata"],
+ "mesh_cell": 16,
+ "underlap": 3
+}

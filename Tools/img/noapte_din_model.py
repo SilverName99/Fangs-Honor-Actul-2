@@ -16,6 +16,8 @@ sunt note; o cheie se poate repeta. Punctele sunt în pixelii piesei; „+” le
 - neteda=<poligon>[@pană[,rest]]   lumină la fel peste tot, fără umbra aruncată (vezi noapte_ca_baum.py);
 - ton-ca=<A> ~ <B>             A ia nuanța lui B (un loc rămas albastru după ce s-a ridicat umbra de pe el);
 - nuanta=<poligon>|cald,verde[|pană]   mută nuanța locului (0.2,0 = mai cald; 0,0.05 = mai verde), după ce a ajuns noapte;
+- piatra=<poligon>|K[|pană]    piatra ieșită prea albastră: cât de albastră poate fi, ca (albastru−roșu)/albastru; peste K
+                               se strânge spre gri (zidurile fierăriei din Baum: 0.47, iar vârful 0.58);
 - din-zi=<poligon>|r,g,b[|K]   locul din poligon vine din piesa de zi, stins (un steag pe care modelul l-a pierdut):
                                pânza ia noaptea culoarea r,g,b, iar lemnul și aurul rămân cu lumina ×K (0.33);
 - lumina=, rb=                 luminozitatea și roșu/albastru; nescrise, sunt ale perechii;
@@ -40,7 +42,19 @@ import noapte_ca_baum as nb  # noqa: E402
 import noapte_culori as nc  # noqa: E402
 
 GRI = np.float32([0.299, 0.587, 0.114])
-MULTE = ('clona', 'muta', 'neteda', 'ton-ca', 'nuanta', 'din-zi', 'ridica', 'potoleste', 'apa')
+MULTE = ('clona', 'muta', 'neteda', 'ton-ca', 'nuanta', 'piatra', 'din-zi', 'ridica', 'potoleste', 'apa')
+
+
+def piatra(rgb, m, k_max):
+    """Stone that came out indigo: how blue it is, (blue - red) / blue, is squeezed under a ceiling; the light stays."""
+    lum = np.maximum(rgb @ GRI, 1e-4)
+    r, b = rgb[..., 0], np.maximum(rgb[..., 2], 1e-4)
+    s = (b - r) / b
+    jos, loc = 0.75 * k_max, 0.35 * k_max                # untouched under `jos`; the rest bends towards jos + loc
+    t = np.where(s > jos, jos + loc * np.tanh((s - jos) / loc), s)
+    f = np.where(s > jos, t * lum / np.maximum((b - r) - t * (b - lum), 1e-4), 1.0)
+    f = 1 + (np.clip(f, 0, 1) - 1) * m
+    return np.clip(lum[..., None] + (rgb - lum[..., None]) * f[..., None], 0, 1)
 
 
 def reteta(cale):
@@ -225,6 +239,10 @@ def main():
         rgb = rgb * (1 - p) + nou * p
     rgb = nb.la_cifre(rgb, v, lumina, rb)
     rgb = nb.fara_rosu_in_negru(rgb, v)
+    for t in r['piatra']:
+        bucati = t.split('|')
+        rgb = piatra(rgb, cv2.GaussianBlur(nb.masca_poligoane(bucati[0], w, h).astype(np.float32), (0, 0),
+                                           float(bucati[2]) if len(bucati) > 2 else 1.5), float(bucati[1]))
     veche = rgb.copy()
     for t in r['ridica']:
         rgb = nc.ridica(rgb, t, w, h, 1.0)
