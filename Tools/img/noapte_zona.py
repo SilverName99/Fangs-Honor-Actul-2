@@ -51,6 +51,10 @@ Rețeta: câte o opțiune pe rând, „cheie=valoare”; # = notă; o cheie se p
                              el, ce trece mult peste luminile Baumului ajunge la o singură treaptă, ca o pată;
 - nuanta=<poligon>|cald,verde[|pană], piatra=<poligon>|K[|pană], ridica=<poligon>|K[|pană], potoleste=<poligon>|V,
   sterge-culoare=<poligon>|K[|pană]   (K = cât din culoare rămâne), sclipiri=V, fara-sclipiri=<poligon>;
+- fara-umbra=<poligon>[|cat[|mărime[|pană]]]    la sfârșit, pe iarbă sau pe pământ: ce a mai rămas dintr-o umbră de zi urcă
+                             la lumina și nuanța restului din poligon; ce e luminat nu se schimbă. cat = cât din drum
+                             (0.85), mărime = cât de mic e desenul care rămâne neatins (5), pană = marginea, numai spre
+                             înăuntru (5): poligonul poate merge chiar pe conturul unui animal;
 - vopseste=<poligon>|cald,verde[|cat[|pană]]    toată culoarea din poligon adusă la una singură (lumina rămâne cum e): aurul
                              de pe un steag, pe care modelul l-a făcut pe jumătate verde;
 - estompeaza=<poligon>|raza[|lumină], urma=…     ca la termina_zona.py: prim-planul scos din focalizare ca ziua, urmele
@@ -79,7 +83,7 @@ import umbra_zilei as uz  # noqa: E402
 GRI = np.float32([0.299, 0.587, 0.114])
 W, H = 1920, 1080
 MULTE = ('cer-nou', 'din-zi', 'animal', 'din-imagine', 'clona', 'muta', 'umbre-zi', 'neteda', 'ton-ca', 'curba-loc', 'nuanta', 'piatra', 'ridica', 'potoleste', 'sterge-culoare', 'vopseste',
-         'fara-sclipiri', 'estompeaza', 'urma')
+         'fara-umbra', 'fara-sclipiri', 'estompeaza', 'urma')
 
 
 def reteta(cale):
@@ -316,6 +320,28 @@ def umbre_zi(rgb, zi, text):
     return np.clip(out, 0, 1).astype(np.float32), m
 
 
+def fara_umbra(rgb, text):
+    """What a day shadow left on the grass of a finished night: the broad light (and tint) of the darker patches rises to
+    that of the rest of the polygon. The blades keep their drawing, the lit part stays, nothing spills past the outline."""
+    b = [t.strip() for t in text.split('|')]
+    m = nb.masca_poligoane(b[0], W, H)
+    cat = float(b[1]) if len(b) > 1 else 0.85
+    marime = float(b[2]) if len(b) > 2 else 5.0
+    pana = float(b[3]) if len(b) > 3 else 5.0
+    p = m.astype(np.float32)
+    ln = np.log(np.maximum(rgb, 2 / 255.0)).astype(np.float32)
+    jos = cv2.GaussianBlur(ln * p[..., None], (0, 0), marime) / np.maximum(cv2.GaussianBlur(p, (0, 0), marime), 1e-3)[..., None]
+    lum = jos @ GRI
+    luminat = m & (lum >= np.quantile(lum[m], 0.5))
+    tinta = np.median(jos[luminat], 0)
+    lipsa = np.clip(float(np.quantile(lum[m], 0.6)) - lum, 0, 0.9)
+    nuanta = np.clip((tinta - float(tinta @ GRI)) - (jos - lum[..., None]), -0.15, 0.15) * np.clip(lipsa / 0.2, 0, 1)[..., None]
+    q = np.clip(cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5) / max(pana, 0.5), 0, 1)
+    print(f'ce a rămas din umbră: cel mult ×{np.exp(float(np.quantile(lipsa[m], 0.98))):.2f}'
+          f' sub restul locului, pe {100 * float((lipsa[m] > 0.2).mean()):.0f}% din el')
+    return np.clip(rgb * np.exp((lipsa[..., None] + nuanta) * (cat * q)[..., None]), 0, 1).astype(np.float32), m
+
+
 def fara_stele(rgb, unde):
     """The stars painted where they cannot be (over a hill, among branches) go: small bright points on a dark place."""
     lum = rgb @ GRI
@@ -496,6 +522,9 @@ def main():
         rgb = nc.ridica(rgb, t, W, H, 1.0)
     for t in r['potoleste']:
         rgb = nc.potoleste(rgb, t, W, H)
+    for t in r['fara-umbra']:
+        rgb, m = fara_umbra(rgb, t)
+        regiuni.append(m)
     sters = np.zeros((H, W), bool)
     for t in r['urma']:
         rgb, m = tz.urma(rgb, [v.strip() for v in t.split('|')], (1.0, 1.0), W, H)

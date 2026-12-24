@@ -1,7 +1,7 @@
 # Rast, sătucul cu cai (Actul 2)
 
 Cerut de autor pe 18 decembrie 2026: sătucul cu cai și zimbraci, ca model de sat, cu 3–5 locuri de interes, oameni de întâlnit și câteva misiuni, ca drumul Baum → sătuc să se poată testa de-a binelea. Ce e hotărât despre el e în `jocul_nou.md` („Actul 2: drumul spre Altaris”):
-- stația de cai a regelui, cu mesagerii care nu s-au mai întors;
+- stația de cai a regelui (în textele jocului, „poșta regelui”), cu mesagerii care nu s-au mai întors;
 - birul în animale către orci;
 - zimbracul promis orcilor;
 - boierul, care le dă un cal și un zimbrac;
@@ -9,11 +9,13 @@ Cerut de autor pe 18 decembrie 2026: sătucul cu cai și zimbraci, ca model de s
 
 **Tot ce e mai jos e PROVIZORIU, propus de Claude, de hotărât de autor:** locurile, oamenii, ce spun, misiunile și ce primește grupul. Numele (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude) sunt puse de probă: sătucul e **Rast**, iar oamenii sunt Boierul Dobromir, Berta, Bătrânul Odo, Frida și Tessa, cu fratele ei, Colm. Variantele sunt în `poveste_de_verificat.md`.
 
+**Sătucul refăcut „ca Baumul”** (imagini noi, 24 decembrie 2026; propus de Claude) se pregătește în `nou/` și **nu e încă în joc**: jocul folosește imaginile descrise aici. Cum intră: `nou/integrare.md`.
+
 ## Cum se ajunge
 
-Pe harta Sectorului 7, „Rast” e la marginea de apus: 121 de ore de mers, 10 nopți în tabără, 30 de rații pentru trei. Când grupul ajunge (semnul `ajuns_satuc`), un clic pe sătuc deschide harta lui. Iconița cu harta zonei duce înapoi pe harta sectorului.
+Pe harta Sectorului 7, „Rast” e la marginea de apus: pe ocoliș, 121 de ore de mers, 10 nopți în tabără, 30 de rații pentru trei. Prin podul de piatră, dacă grupul învinge garnizoana, drumul e mult mai scurt (`Surse/Sector7/README.md`). Când grupul ajunge (semnul `ajuns_satuc`), un clic pe sătuc deschide harta lui. Iconița cu harta zonei duce înapoi pe harta sectorului.
 
-Rații pentru drum se cumpără de la **negustorul din piața Baumului** (`Surse/Baum/discutii.txt`): 6 rații pentru 12 monede, 12 pentru 22. Cu cele 18 de la început și 12 cumpărate, grupul ajunge exact cu ultimele rații.
+Grupul pornește cu 0 rații. În Baum se strâng mâncare și băutură (de cumpărat de la **negustorul din piață**, din muncă, vânătoare și daruri; `Surse/Baum/dialoguri.txt`), iar rațiile se fac din ele, în inventar.
 
 ## Locurile (harta: `satuc.txt`)
 

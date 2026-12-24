@@ -346,7 +346,7 @@ Decis de autor:
   - lumina focului fină, doar în jurul lui;
   - la tabără doar sunetul nopții. Al ploii lipsește încă.
   - **Pe drum**: replicile apar în baloane de benzi desenate deasupra celui care vorbește.
-- **Imaginile noi ale taberei** (decis de autor, decembrie 2026): le generează autorul de mână, cu prompturile lui Claude. Din 24 decembrie 2026 (cerut de autor) le face Claude pentru ceilalți, după cele patru ale lui Vale: întâi doar **Fratele Elian**, iar restul după ce dă autorul verde. Fiecare are **locul lui și poziția lui** la foc: unii cu spatele la cameră, alții în spatele focului, cu fața la noi și la foc.
+- **Imaginile noi ale taberei** (decis de autor, decembrie 2026): le generează autorul de mână, cu prompturile lui Claude. Din 24 decembrie 2026 (cerut de autor) le face Claude pentru ceilalți, după cele patru ale lui Vale: întâi **Fratele Elian**, apoi, cu verdele autorului din aceeași seară, Finn, Roderick, Bram și arcașa. Toate sunt gata (`Surse/Tabara/v3/`), dar **nu sunt încă în joc**. Fiecare are **locul lui și poziția lui** la foc: unii cu spatele la cameră, alții în spatele focului, cu fața la noi și la foc.
   - **Fundalul** are doar focul și oala pe trepied, fără saci de dormit, cort sau bagaje (cerut de autor). Pădurea e făcută; urmează câmpia și podișul, apoi focul stins și ploaia (propus de Claude).
   - **Fiecare personaj vine cu sacul lui de dormit sau cu cortul lui** (cerut de autor): cum stă lângă foc, cu semi-spatele spre cameră, și cum doarme, amândouă și pe ploaie. Primul e Vale, cu 4 imagini.
 
@@ -530,7 +530,7 @@ Decis de autor:
   - **Prin pod**: două zile și două nopți până la pod, **lupta cu garnizoana** (grea), apoi încă o zi, o noapte și o jumătate de zi până la sătuc.
   - **Ocolișul**: ~10 zile, cu **mai multe lupte** pe drum, tabere și evenimente.
   - Amândouă învață jucătorul lupta, tabăra și evenimentele.
-- **De hotărât**: rețeta rației; câți orci are garnizoana; ce se întâmplă dacă lupta de la pod e pierdută. Taxa nu mai e de hotărât: fără taxă, doar luptă sau ocoliș (ales de autor, 23 decembrie 2026).
+- **De hotărât**: rețeta rației; câți orci are garnizoana. Ce se întâmplă dacă lupta e pierdută nu mai e de hotărât: retragere cu pierderi (ales de autor, 23 decembrie 2026; cifrele, mai jos, la „Sfârșitul luptei”, sunt PROVIZORII). Taxa nu mai e de hotărât: fără taxă, doar luptă sau ocoliș (ales de autor, 23 decembrie 2026).
 - **Făcut** (20 decembrie 2026; replicile sunt CIORNE de Claude, cifrele PROVIZORII):
   - **Dialogurile, ca în Actul 1** (`Surse/Dialog/README.md`):
     - chenarul, plăcuța numelui și alegerile din Actul 1, iar portretele cu emoții din Actul 1 (Finn, deocamdată cu un singur portret în haine de piele: TODO);
@@ -543,14 +543,14 @@ Decis de autor:
   - **Pregătirea** (`Surse/Baum/README.md`): munca la câmp, la vaci și la moară, vânătoarea, Agnes și negustorul, pâinea Miriamei, darurile Martei și ale lui Hagen, magazia orcilor de la poartă și somnul în patul lui Vale. Ceasul convoiului scade cu fiecare zi.
   - **Rațiile din inventar**: se aleg în rucsac o mâncare și o băutură, apoi „Fă rația” sau „Toate”. Rețeta e într-un singur loc, `Assets/Scripts/Sat/Ratia.cs`, sus. Grupul pornește cu 0 rații, 2 pâini și 2 ploști de apă.
   - **Grupul**: Roderick și Bram vin, dacă le ceri, până la sătuc, apoi se întorc.
-  - **Cele două drumuri** (`Surse/Sector7/README.md`): garnizoana pe hartă (palisada, steagurile, bariera), alegerea la pod, lupta (TODO: câți orci, taxa de 30 de monede, înfrângerea), ocolișul de ~10 zile și evenimentele sigure ale tutorialului pe fiecare drum.
+  - **Cele două drumuri** (`Surse/Sector7/README.md`): garnizoana pe hartă (palisada, steagurile, bariera), alegerea la pod, lupta (câți orci, de hotărât; taxa a ieșit, iar înfrângerea e mai jos, la „Sfârșitul luptei”), ocolișul de ~10 zile și evenimentele sigure ale tutorialului pe fiecare drum.
   - **Fără Kaia la sătuc** și fără pasul ei din misiunea principală. Misiunea principală din carte urmează acum tutorialul.
 - **Podul, îndreptat** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`):
   - **Podul nu se mai ocolește**: garnizoana ține bucata de drum de dincolo de pod, din amândouă părțile. De la pod se pleacă doar înapoi, iar „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, de unde pornește ocolișul.
   - **Fără taxă și fără „TODO”** în panoul garnizoanei, pe cardul podului și după înfrângere. Cât e panoul deschis, Esc, clicul dreapta și iconița hărții nu mai schimbă vederea; un clic pe pod îl deschide din nou.
   - **Cele două drumuri, pe aceeași foaie**: cardul sătucului are două rânduri, „Prin pod” și „Pe ocoliș”, fiecare cu durata, sosirea, zilele convoiului, nopțile, rațiile și butonul lui. Pe cardul podului, butonul e „Mergi la pod”, cu un rând despre ce mai rămâne până la sătuc.
   - **Veștile** (cum s-a sfârșit lupta de la pod, cine pleacă din grup la sosire) vin pe panoul mic al Actului 1 și rămân până la „Mai departe”. Mesajele scurte stau după lungimea lor (1,8–9 secunde, PROVIZORIU).
-  - **Podul liber** are altă descriere pe card. Imaginea hărții arată încă palisada: bucata rămâne de repictat.
+  - **Podul liber** are altă descriere pe card. Harta din joc arată încă palisada; bucata repictată e gata (`Surse/Sector7/pod/`) și intră într-o rundă următoare.
   - **Propus de Claude, de văzut de autor**: cine a venit pe ocoliș și e dincolo de pod nu poate ataca garnizoana din spate. De acolo, cardurile arată doar ocolișul, iar la pod se ajunge doar pe malul dinspre Baum.
   - **Satul a fost refăcut din surse**: replica lui Elian cu „o jumătate de an de frică” și textele fără taxă sunt acum și în joc.
 - **Tastele, Esc și sosirea** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md` și `Surse/Interfata/README.md`):
@@ -637,6 +637,7 @@ Decis de autor:
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.
   - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri; nota de sub monede se citește mai bine.
+- **Imagini pregătite, încă nu în joc** (24 decembrie 2026, în tura de noapte; **propuse de Claude**, de văzut de autor): tabăra nouă (`Surse/Tabara/v3/`), harta cu podul liber (`Surse/Sector7/pod/`) și locul luptei de la pod (`Surse/Fundaluri/Pod/`), imaginile întâmplărilor noi (`Surse/Revizie25dec/evenimente/`), Roderick și Bram mergând pe drum (`Surse/Revizie25dec/mers/`), sătucul refăcut ca Baumul (`Surse/Satuc/nou/`, încă în lucru).
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

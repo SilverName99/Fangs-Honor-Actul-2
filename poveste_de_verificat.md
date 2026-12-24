@@ -12,13 +12,13 @@ Cum se citește un rând: **ce e** (numele, misiunea sau faptul de poveste) · *
 
 Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md` (părțile 0 și 5). Se văd pe plăcuța discuției, pe fișele de sub mouse și în carte.
 
-- **Rast**, numele sătucului („popas”) · harta sectorului, titlul hărții lui, replica Kaiei, cartea · `Surse/Sector7/sector.txt:37`, `Surse/Baum/sat.txt:51`, `Surse/Baum/dialoguri.txt:118`, `Surse/Baum/misiuni_baum.txt:83`, `InterfataSat.cs:370`, `Surse/Satuc/misiuni.txt:8` · alte variante: Trift, Stal, Koppel, Zaum. De știut: există o comună Rast, în Dolj.
-- **Boierul Dobromir** · curtea boierului · `Surse/Satuc/discutii.txt:18–23`, `conac.txt:6`, `misiuni.txt:8`, `Surse/Baum/program.txt` · alte variante: Radomir, Borek, Godwin.
-- **Berta**, hangița · hanul · `Surse/Satuc/discutii.txt:83`, `han.txt:6`, `misiuni.txt:13`, `program.txt:85` · alte variante: Tilda, Odila.
-- **Bătrânul Odo**, grăjdarul · grajdurile · `Surse/Satuc/discutii.txt:29–36`, `grajduri.txt:10`, `misiuni.txt:21` · alte variante: Jorn, Rolf, Ansel.
-- **Frida**, crescătoarea de zimbraci · țarcul · `Surse/Satuc/discutii.txt:49–58`, `tarc.txt:6`, `misiuni.txt:17` · alte variante: Tova, Ida, Brida.
-- **Tessa Swiftroad**, arcașa · casa mesagerilor · `Surse/Satuc/discutii.txt:62–72`, `posta.txt:10`, `misiuni.txt:12`, `program.txt:86`; numele de familie se citește doar la Colm, pe tablă · alte variante: Dara, Brenna, Runa, Roana.
-- **Colm Swiftroad**, fratele Tessei, ultimul mesager plecat · `Surse/Satuc/discutii.txt:62–86`, `misiuni.txt:12` · alte variante: Joss, Sten, Dain. Nicăieri nu se spune ce a pățit.
+- **Rast**, numele sătucului („popas”) · harta sectorului, titlul hărții lui, replica Kaiei, cartea · `Surse/Sector7/sector.txt:37`, `Surse/Baum/sat.txt:51`, `Surse/Baum/dialoguri.txt:131`, `Surse/Baum/misiuni_baum.txt:83`, `InterfataSat.cs:370`, `Surse/Satuc/misiuni.txt:9` · alte variante: Trift, Stal, Koppel, Zaum. De știut: există o comună Rast, în Dolj.
+- **Boierul Dobromir** · curtea boierului · `Surse/Satuc/discutii.txt:18–23`, `conac.txt:6`, `misiuni.txt:9`, `Surse/Baum/program.txt` · alte variante: Radomir, Borek, Godwin.
+- **Berta**, hangița · hanul · `Surse/Satuc/discutii.txt:83`, `han.txt:6`, `misiuni.txt:14`, `program.txt:85` · alte variante: Tilda, Odila.
+- **Bătrânul Odo**, grăjdarul · grajdurile · `Surse/Satuc/discutii.txt:29–36`, `grajduri.txt:10`, `misiuni.txt:22` · alte variante: Jorn, Rolf, Ansel.
+- **Frida**, crescătoarea de zimbraci · țarcul · `Surse/Satuc/discutii.txt:49–58`, `tarc.txt:6`, `misiuni.txt:18` · alte variante: Tova, Ida, Brida.
+- **Tessa Swiftroad**, arcașa · casa mesagerilor · `Surse/Satuc/discutii.txt:62–72`, `posta.txt:10`, `misiuni.txt:13`, `program.txt:86`; numele de familie se citește doar la Colm, pe tablă · alte variante: Dara, Brenna, Runa, Roana.
+- **Colm Swiftroad**, fratele Tessei, ultimul mesager plecat · `Surse/Satuc/discutii.txt:62–86`, `misiuni.txt:13` · alte variante: Joss, Sten, Dain. Nicăieri nu se spune ce a pățit.
 - **Pell și Wendel**, ceilalți doi mesageri neîntorși · tabla mesagerilor · `Surse/Satuc/discutii.txt:76` · alte variante: Joss, Sten.
 
 ## Misiuni
@@ -35,8 +35,8 @@ Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md`. Titlurile
 - **Capitolul al patrulea, „Caii regelui”**: boierul, apoi drumul spre Altaris. „Ultimii trei nu s-au mai întors.” · rândurile 91–102.
 - **Lipsește capitolul al cincilea din anexă**, „Vatra mesagerilor”: locul lui nu există încă în joc.
 - Altă variantă pentru toate: o singură misiune, „Drumul spre Altaris”, cum era.
-- **Kaia dă harta doar după ce ai vorbit cu Elian**: „Vale! Ce-i cu fața asta?” / „Am visat ceva, Kaia. Îi spun întâi Fratelui Elian, apoi mă întorc la tine.” · `Surse/Baum/dialoguri.txt:113–116` · scris de Claude · altă variantă: ordine liberă, ca înainte.
-- **Roderick și Bram pot fi lăsați acasă**: „Mai bine rămâi cu mama.”, „Mai bine rămâneți la nicovală.” · `Surse/Baum/dialoguri.txt:229–270` · scris de Claude.
+- **Kaia dă harta doar după ce ai vorbit cu Elian**: „Vale! Ce-i cu fața asta?” / „Am visat ceva, Kaia. Îi spun întâi Fratelui Elian, apoi mă întorc la tine.” · `Surse/Baum/dialoguri.txt:119–122` · scris de Claude · altă variantă: ordine liberă, ca înainte.
+- **Roderick și Bram pot fi lăsați acasă**: „Mai bine rămâi cu mama.”, „Mai bine rămâneți la nicovală.” · `Surse/Baum/dialoguri.txt:237–272` · scris de Claude.
 
 **„Cine bate la ușa bătrânei”** · începe la Lina, după-amiaza, în coliba Bătrânei Morwen · `Surse/Baum/dialoguri_misiuni.txt:13–201`, `misiuni_baum.txt:105–159` · anexa, 2.3 și 7a:
 
@@ -59,22 +59,22 @@ Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md`. Titlurile
 
 Autorul a ales pe 23 decembrie „fără taxă, doar luptă sau ocoliș”. Textele care pomeneau taxa au trebuit rescrise; acestea sunt rândurile noi. Niciunul nu aduce un om, un loc sau o misiune nouă.
 
-- **Orcii nu mai cer taxă: nu lasă pe nimeni să treacă** · replica Kaiei, când dă harta: „Țin podul și nu mai lasă pe nimeni să treacă.” (era „…și cer taxă de la oricine trece.”) · `Surse/Baum/dialoguri.txt:117` · vine din propunerea „Taxa de la pod: se poate plăti?” (`_teste/revizie/final/T.json`), unde fraza e dată ca exemplu · altă variantă: „Țin podul închis.”
+- **Orcii nu mai cer taxă: nu lasă pe nimeni să treacă** · replica Kaiei, când dă harta: „Țin podul și nu mai lasă pe nimeni să treacă.” (era „…și cer taxă de la oricine trece.”) · `Surse/Baum/dialoguri.txt:130` · vine din propunerea „Taxa de la pod: se poate plăti?” (`_teste/revizie/final/T.json`), unde fraza e dată ca exemplu · altă variantă: „Țin podul închis.”
 - **Aceeași frază, în descrierea podului** de pe cardul lui · `Surse/Sector7/sector.txt:70` · aceeași sursă.
-- **Un răspuns al lui Finn la „Ce mai faci?”**: „Pe ocoliș sunt fiare, pe drumul mare sunt orci. Eu zic să alegi fiarele: măcar ele n-au topoare.” (era „…măcar ele nu cer taxă.”) · în discuția cu Finn, în Baum · `Surse/Baum/dialoguri.txt:190` · scrisă de Claude; orcii din joc luptă cu topoare (`Surse/luptatori.txt:90–92`) · alte variante: replica scoasă cu totul; „…măcar ele nu stau la pândă.”
+- **Un răspuns al lui Finn la „Ce mai faci?”**: „Pe ocoliș sunt fiare, pe drumul mare sunt orci. Eu zic să alegi fiarele: măcar ele n-au topoare.” (era „…măcar ele nu cer taxă.”) · în discuția cu Finn, în Baum · `Surse/Baum/dialoguri.txt:210` · scrisă de Claude; orcii din joc luptă cu topoare (`Surse/luptatori.txt:90–92`) · alte variante: replica scoasă cu totul; „…măcar ele nu stau la pândă.”
 - **Podul, după ce cade garnizoana**: „Palisada orcilor a rămas goală: garnizoana e învinsă, iar drumul mare spre sătuc e liber.” · cardul podului, cu semnul `pod_liber` · `Surse/Sector7/sector.txt:72` · vine din propunerea „După ce podul e liber, harta și textele arată tot garnizoana” (`final/P.json`: „Palisada e goală, steagurile sunt jos”) · „steagurile sunt jos” a rămas pe dinafară, fiindcă imaginea hărții arată încă steagurile.
 - **Textul garnizoanei, fără nota de lucru**: se termină la „…doi războinici, un zdrobitor și un aruncător.” · panoul de la pod și cardul podului · `Surse/Sector7/sector.txt:134` · câți orci sunt rămâne de hotărât de autor.
-- **După înfrângerea de la pod**: „Orcii ne-au respins de la pod. Am scăpat răniți, pe malul nostru.” (fără nota de lucru) · panoul „După luptă” · `Assets/Scripts/Sat/HartaSectorului.cs:1457` · ce se pierde la înfrângere rămâne de hotărât.
-- **Garnizoana nu poate fi atacată din spate** (o regulă, nu o replică) · cine a venit pe ocoliș și se uită din sătuc la cardul podului citește: „De pe partea aceasta nu se poate trece: la pod se ajunge doar pe ocoliș, pe malul celălalt.”; pe cardul Baumului: „Drumul mare e închis la Podul de piatră: îl ține garnizoana orcilor. Drumul arătat e ocolișul.” · `Assets/Scripts/Sat/HartaSectorului.cs:944–946` · propus de Claude, ca varianta cea mai prudentă (nu inventează o luptă nouă) · alte variante: garnizoana se poate ataca și dinspre sătuc; garnizoana pleacă singură după un timp.
+- **După înfrângerea de la pod**: „Orcii ne-au respins de la pod. Am scăpat răniți, pe malul nostru.” (fără nota de lucru) · panoul „După luptă” · `Assets/Scripts/Sat/HartaSectorului.cs:1676` · ce se pierde la înfrângere rămâne de hotărât.
+- **Garnizoana nu poate fi atacată din spate** (o regulă, nu o replică) · cine a venit pe ocoliș și se uită din sătuc la cardul podului citește: „De pe partea aceasta nu se poate trece: la pod se ajunge doar pe ocoliș, pe malul celălalt.”; pe cardul Baumului: „Drumul mare e închis la Podul de piatră: îl ține garnizoana orcilor. Drumul arătat e ocolișul.” · `Assets/Scripts/Sat/HartaSectorului.cs:1060–1062` · propus de Claude, ca varianta cea mai prudentă (nu inventează o luptă nouă) · alte variante: garnizoana se poate ataca și dinspre sătuc; garnizoana pleacă singură după un timp.
 
-Un rând vechi, **neschimbat**, de privit: la sosirea la sătuc, „Roderick se întoarce acum la Baum, să-l apere dacă vin orcii de la pod.” apare și când garnizoana de la pod tocmai a fost învinsă (`Assets/Scripts/Sat/HartaSectorului.cs:1420`).
+Un rând vechi, **îndreptat între timp** (vezi mai jos, „Sosirea la sătuc”): la sosirea la sătuc, „Roderick se întoarce acum la Baum, să-l apere dacă vin orcii de la pod.” apare și când garnizoana de la pod tocmai a fost învinsă (`Assets/Scripts/Sat/HartaSectorului.cs:1627`).
 
 ### Sosirea la sătuc (pasul 02 al turei de noapte, 25 decembrie 2026)
 
 Două rânduri noi în vestea de la sosire. Niciunul nu aduce un om, un loc sau o misiune nouă. Rândul vechi de mai sus e acum îndreptat.
 
-- **De ce se întorc Roderick și Bram, după ce garnizoana a căzut**: „Roderick se întoarce acum la Baum, să apere satul.” Cât e garnizoana la pod rămâne rândul vechi, „…să-l apere dacă vin orcii de la pod.” · panoul „Sătucul cu cai”, la sosire · `Assets/Scripts/Sat/HartaSectorului.cs:1435` · scris de Claude; că se întorc să apere Baumul era deja în joc (`Assets/Scripts/Lupta/Grupul.cs:11–12`, PROVIZORIU) · alte variante: fără motiv („se întoarce acum la Baum.”); „…să aibă grijă de sat.”
-- **Cine pleacă din grup lasă în rucsac ce i-a dat jucătorul să poarte**: la sosire, „Ne lasă în rucsac ce i-am dat să poarte: Coif de fier, Gambeson.”; la „Rămâi în sat”, „Lasă în rucsac: Coif de fier”. În jurnal: „Roderick s-a întors la Baum. Ne-a lăsat: Coif de fier.” · panoul de la sosire, rândurile care urcă din dialog, jurnalul din carte · `Assets/Scripts/Sat/HartaSectorului.cs:1438–1440`, `Assets/Scripts/Sat/Calatoria.cs:475–477` · din propunerea „Echipamentul pus pe Roderick sau pe Bram pleacă cu ei” (`_teste/revizie/final/P.json`), acceptată de autor pe 23 decembrie · altă variantă: piesele rămân la el și se regăsesc dacă mai intră în grup.
+- **De ce se întorc Roderick și Bram, după ce garnizoana a căzut**: „Roderick se întoarce acum la Baum, să apere satul.” Cât e garnizoana la pod rămâne rândul vechi, „…să-l apere dacă vin orcii de la pod.” · panoul „Sătucul cu cai”, la sosire · `Assets/Scripts/Sat/HartaSectorului.cs:1627` · scris de Claude; că se întorc să apere Baumul era deja în joc (`Assets/Scripts/Lupta/Grupul.cs:11–12`, PROVIZORIU) · alte variante: fără motiv („se întoarce acum la Baum.”); „…să aibă grijă de sat.”
+- **Cine pleacă din grup lasă în rucsac ce i-a dat jucătorul să poarte**: la sosire, „Ne lasă în rucsac ce i-am dat să poarte: Coif de fier, Gambeson.”; la „Rămâi în sat”, „Lasă în rucsac: Coif de fier”. În jurnal: „Roderick s-a întors la Baum. Ne-a lăsat: Coif de fier.” · panoul de la sosire, rândurile care urcă din dialog, jurnalul din carte · `Assets/Scripts/Sat/HartaSectorului.cs:1630–1632`, `Assets/Scripts/Sat/Calatoria.cs:638` · din propunerea „Echipamentul pus pe Roderick sau pe Bram pleacă cu ei” (`_teste/revizie/final/P.json`), acceptată de autor pe 23 decembrie · altă variantă: piesele rămân la el și se regăsesc dacă mai intră în grup.
 
 ### Elian despre trezire (24 decembrie 2026, după ce a scris autorul)
 
@@ -98,13 +98,13 @@ Autorul: „nimeni nu știe că cineva se poate naște legat de dragon. Ăsta es
 
 Cele mai multe texte s-au schimbat doar ca voce („voi” a devenit „eu”, „noi” sau „tu”). Mai jos sunt doar rândurile care spun acum **alt fapt** decât înainte. Toate vin din lista echipei de texte (`_teste/revizie/runda2/texte/TOATE.json`, cu motivul fiecăruia).
 
-- **De ce e Elian în Baum**: „E trezirea. Pentru ea m-a trimis Cercul aici, acum câțiva ani. Și era aici, la tine.” (era „Am căutat-o ani de zile, din sat în sat, și era aici, la tine.”) · discuția despre vis · `Surse/Baum/dialoguri.txt:63` · după Actul 1 · altă variantă: rândul vechi.
-- **Cercul Luminii**: „Sunt magii luminii, în capitală, lângă Inima Luminii.” (era „preoții care păzesc lumina”) · la Elian · `Surse/Baum/dialoguri.txt:103` · după Actul 1.
-- **Kaia nu mai știe de plecare de la Elian**: „La Altaris... Am cercetat împrejurimile cu Ember, zilele astea. O să-ți prindă bine.” (era „Știu. Fratele Elian mi-a spus.”) · `Surse/Baum/dialoguri.txt:114` · visul a fost abia azi-noapte.
-- **Sătucul e „poșta regelui”** (era „stația de cai a regelui”) · la Kaia și pe cardul sătucului · `Surse/Baum/dialoguri.txt:118`, `Surse/Sector7/sector.txt:69` · nume provizoriu · altă variantă: numele vechi.
-- **Roderick are grijă de mama lui Finn și de Lina** (era „de ele”) · la Finn · `Surse/Baum/dialoguri.txt:180`.
-- **Bram știe că Vale pleacă**: „Vale! Am auzit că pleci.” (era „Ai venit după vreo lamă nouă?”), iar dacă rămâne: „Bine. Am eu grijă de sat.” · `Surse/Baum/dialoguri.txt:226, 245`.
-- **Magazia de la poartă**: „a rămas ce au strâns orcii: saci, butoaie și un cufăr” (era „tributul strâns de orci”) · `Surse/Baum/dialoguri.txt:370` · taxa din Baum era în monede, deci cuvântul „taxă” nu se potrivea cu sacii.
+- **De ce e Elian în Baum**: „E trezirea. Pentru ea m-a trimis Cercul aici, acum câțiva ani. Și era la tine.” (era „Am căutat-o ani de zile, din sat în sat, și era aici, la tine.”) · discuția despre vis · `Surse/Baum/dialoguri.txt:67` · după Actul 1 · altă variantă: rândul vechi.
+- **Cercul Luminii**: „Sunt magii luminii, în capitală, lângă Inima Luminii.” (era „preoții care păzesc lumina”) · la Elian · `Surse/Baum/dialoguri.txt:109` · după Actul 1.
+- **Kaia nu mai știe de plecare de la Elian**: „La Altaris... Am cercetat împrejurimile cu Ember, zilele astea. O să-ți prindă bine.” (era „Știu. Fratele Elian mi-a spus.”) · `Surse/Baum/dialoguri.txt:127` · visul a fost abia azi-noapte.
+- **Sătucul e „poșta regelui”** (era „stația de cai a regelui”) · la Kaia și pe cardul sătucului · `Surse/Baum/dialoguri.txt:131`, `Surse/Sector7/sector.txt:69` · nume provizoriu · altă variantă: numele vechi.
+- **Roderick are grijă de mama lui Finn și de Lina** (era „de ele”) · la Finn · `Surse/Baum/dialoguri.txt:200`.
+- **Bram știe că Vale pleacă**: „Vale! Am auzit că pleci.” (era „Ai venit după vreo lamă nouă?”), iar dacă rămâne: „Bine. Am eu grijă de sat.” · `Surse/Baum/dialoguri.txt:255, 278`.
+- **Magazia de la poartă**: „a rămas ce au strâns orcii: saci, butoaie și un cufăr” (era „tributul strâns de orci”) · `Surse/Baum/dialoguri.txt:407` · taxa din Baum era în monede, deci cuvântul „taxă” nu se potrivea cu sacii.
 - **Kaia nu mai așteaptă la sătuc**: la foc, Vale spune „Mă întreb ce a găsit Kaia în pădurile tăcute.”, iar Elian „O să aflăm când o revedem. Era sigură că ne mai vedem.”; pe drum, Vale: „Kaia o fi ajuns la hotar. Să nu întârziem nici noi.” · `Assets/Scripts/Sat/TaberaNoptii.cs:41`, `Assets/Scripts/Sat/ReplicileGrupului.cs:31` · urmează hotărârea autorului că ea pleacă la Străjeri · altă variantă: replicile scoase.
 - **Baumul e „liber de curând”** (era „de trei zile”), ca rândul să fie adevărat și după mai multe zile · `Surse/Sector7/sector.txt:67`.
 - **Căruța răsturnată** are „o traistă cu merinde” (era „doi saci de grâu”) · `Surse/Drum/evenimente.txt:32–33` · grâul nu se putea mânca pe drum.
@@ -153,11 +153,11 @@ Niciun nume de om sau de loc nou, nicio misiune nouă.
 
 ### Textele sigur greșite (pasul 11 al turei de noapte, 25 decembrie 2026)
 
-- **Mesagerii au plecat „după seceriș”**, nu „acum o lună” sau acum „treizeci și una de zile” · Tessa, Berta, tabla, misiunea · `Surse/Satuc/discutii.txt:62, 76, 86`, `misiuni.txt:12` · din anexă, 4.3: numai dusul până la Altaris ține cam o lună, deci după o lună nimeni nu s-ar mira că n-a venit · altă variantă: „acum două luni”.
+- **Mesagerii au plecat „după seceriș”**, nu „acum o lună” sau acum „treizeci și una de zile” · Tessa, Berta, tabla, misiunea · `Surse/Satuc/discutii.txt:62, 76, 86`, `misiuni.txt:13` · din anexă, 4.3: numai dusul până la Altaris ține cam o lună, deci după o lună nimeni nu s-ar mira că n-a venit · altă variantă: „acum două luni”.
 - **Boierul se prezintă și răspunde de poșta regelui**: „Veniți din Baum, așadar. Eu sunt Dobromir și răspund de poșta regelui.” · `Surse/Satuc/discutii.txt:18` · înainte zicea „Voi sunteți cei din Baum.”, fără să aibă de unde ști.
-- **Finn, înainte să vorbești cu Elian**: „Douăzeci și șase de ani! Te-ai făcut bătrân, Vale.” / „Am avut și un vis. Întâi vorbesc cu fratele Elian, apoi îți spun și ție.” · `Surse/Baum/dialoguri.txt:179` · scris de Claude; înainte Finn știa de vis și de plecare de la Elian, deși Elian nu aflase.
-- **Bram, înainte să se știe că pleci**: „Vale! Hai mai aproape, că nu te aud de ciocan.” · `Surse/Baum/dialoguri.txt:234` · scris de Claude.
-- **Moara e încuiată noaptea** (18–6): „Morarul doarme; vine iar dimineața, la 6.” · `Surse/Baum/dialoguri.txt:370`.
-- **Pânda începe doar între 5 și 16** · `Surse/Baum/dialoguri.txt:399`.
+- **Finn, înainte să vorbești cu Elian**: „Douăzeci și șase de ani! Te-ai făcut bătrân, Vale.” / „Am avut și un vis. Întâi vorbesc cu fratele Elian, apoi îți spun și ție.” · `Surse/Baum/dialoguri.txt:193` · scris de Claude; înainte Finn știa de vis și de plecare de la Elian, deși Elian nu aflase.
+- **Bram, înainte să se știe că pleci**: „Vale! Hai mai aproape, că nu te aud de ciocan.” · `Surse/Baum/dialoguri.txt:252` · scris de Claude.
+- **Moara e încuiată noaptea** (18–6): „Morarul doarme; vine iar dimineața, la 6.” · `Surse/Baum/dialoguri.txt:392`.
+- **Pânda începe doar între 5 și 16** · `Surse/Baum/dialoguri.txt:417`.
 - **Agnes deschide taverna la 9** · la ușa închisă · `Surse/Baum/taverna.txt:9` · ora era deja în program.
 - **Banca hanului** · un loc nou, unde grupul așteaptă seara sau dimineața fără bani · `Surse/Satuc/discutii.txt:91–94`, `han.txt:10` · scris de Claude.

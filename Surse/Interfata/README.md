@@ -220,8 +220,8 @@ Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Personaje/`: `Weather
   - numele locului sus la mijloc, pe bandă, cu rombul deasupra;
   - butoanele pătrate dreapta-sus, doar cu iconițe (Inventar, Cartea, Meniu, Ecran complet), cu numele lor la mouse;
   - „Înapoi” jos în dreapta.
-  - Ferestrele inventarului, ale cărții și ale meniului vin mai târziu; deocamdată, „În curând”. Tastele I și C fac același lucru.
-  - Esc încă duce înapoi, până există meniul.
+  - Ferestrele inventarului, ale cărții și ale meniului veneau mai târziu; între timp au venit toate (meniul din joc, în tura de noapte, decembrie 2026). Tastele I și C fac același lucru.
+  - Esc duce înapoi; nu deschide meniul.
   - Cadranul cu ora stă deocamdată sus în stânga, ca în schițele B și C.
 - **Credite**: 8,5 (iconițele, 3 foi: 4; plăcile, 3 variante: 4,5), 1106,75 → 1098,25.
 
