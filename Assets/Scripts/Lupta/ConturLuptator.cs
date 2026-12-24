@@ -104,7 +104,7 @@ namespace FangsHonor.Lupta
                 int stratSortare = 0;
                 foreach (var r in l.GetComponentsInChildren<SpriteRenderer>(true))
                 {
-                    if (r.gameObject.name.StartsWith("Inel")) continue;   // not the rings on the ground
+                    if (!InLupta.AlLui(r)) continue;   // not the rings on the ground, nor the signs of what is on him
                     m_Mutate.Add((r.gameObject, r.gameObject.layer));
                     r.gameObject.layer = Strat;
                     stratSortare = r.sortingLayerID;

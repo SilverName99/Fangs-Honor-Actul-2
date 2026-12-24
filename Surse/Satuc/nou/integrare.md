@@ -26,6 +26,7 @@ Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe
 | `piesa_luminata.py` | aprinde geamurile și felinarele unei piese de pe hartă | hanul deschis, pe hartă |
 | `termina_zona.py` | face, din imaginea unui loc venită de la model, imaginea din joc: repară loc cu loc, scoate prim-planul din focalizare, o aduce la cifrele Baumului | zilele locurilor de aproape, sala hanului |
 | `noapte_zona.py` | pune noaptea făcută de model exact peste zi, îi ridică umbrele soarelui și îi dă lumina și culorile perechii din Baum; face și a doua noapte a unui loc, cu animalele ca ziua | nopțile locurilor de aproape |
+| `zi_sub_noapte.py` | face ziua care se vede pe sub noapte de la 21 la 5: ziua noastră, cu animalele deja la locurile lor de noapte | grajdurile, țarcul |
 
 Câte un paragraf pentru fiecare e în `Tools/README.md`, la „Satul (Baum)”.
 
@@ -269,8 +270,8 @@ Cinci locuri, fiecare ziua și noaptea, și o sală. Tot ce urmează e propus de
 |---|---|---|
 | `han.png`, `han_noapte.png`, `han_noapte_luminat.png` | cu același nume | M15–M17 |
 | `posta.png`, `posta_noapte.png` | la fel | M18, M19 |
-| `grajduri.png`, `grajduri_noapte.png`, `grajduri_noapte_devreme.png` | la fel | M20, M21; a treia e în plus |
-| `tarc.png`, `tarc_noapte.png`, `tarc_noapte_devreme.png` | la fel | M22, M23; a treia e în plus |
+| `grajduri.png`, `grajduri_noapte.png`, `grajduri_noapte_devreme.png`, `grajduri_sub_noapte.png` | la fel | M20, M21; ultimele două sunt în plus |
+| `tarc.png`, `tarc_noapte.png`, `tarc_noapte_devreme.png`, `tarc_sub_noapte.png` | la fel | M22, M23; ultimele două sunt în plus |
 | `conac.png`, `conac_noapte.png` | la fel | M24, M25 |
 | `han_sala.png` | la fel (vedere nouă) | M26 |
 
@@ -288,9 +289,10 @@ Rețetele (`.txt`) de lângă ele rămân în `nou/`.
 | Sala hanului | `han_sala.png` | aceeași: obloanele sunt închise, lumina e a focului | |
 
 - În joc, noaptea vine treptat peste zi între 18:30 și 22 și pleacă între 4:30 și 7:30. De aceea grajdurile și țarcul au două nopți: dacă animalele s-ar muta odată cu lumina, cele de zi s-ar vedea prin cele de noapte, ca niște umbre.
-- **Cele două rânduri `varianta_fundal=…|21|5|…` ale aceleiași imagini se pun amândouă.** Cel cu `noapte` schimbă noaptea; cel cu `zi` acoperă ziua de dedesubt, care se mai vede prin noapte până la 22 și de la 4:30.
+- **Cele două rânduri `varianta_fundal=…|21|5|…` se pun amândouă.** Cel cu `noapte` schimbă noaptea. Cel cu `zi` schimbă ziua, care se mai vede pe sub noapte până la 22 și de la 4:30: imaginea lui (`…_sub_noapte.png`) e ziua noastră, cu animalele deja la locurile de noapte. Așa, la 21 se mută doar animalele (`planse/32_seara_la_21.jpg`).
+- Pe rândul cu `zi` nu se pune imaginea de noapte: la 21, lumina ar cădea într-o secundă de la 0,23 la 0,14, iar cerul de la 0,43 la 0,20.
 - 21 și 5 sunt orele discuției „Gardul cailor” (`ora=21-5`) și ale lui Odo: cât e el la grajduri, caii sunt liniștiți. Dacă se schimbă acolo, se schimbă și aici.
-- La fiecare loc, noaptea stă exact peste zi (cel mult 0,26 px). Dacă se schimbă ziua, noaptea se face din nou, cu comanda din capul rețetei ei; „devreme” se face după cealaltă.
+- La fiecare loc, noaptea stă exact peste zi (cel mult 0,26 px). Dacă se schimbă ziua, noaptea se face din nou, cu comanda din capul rețetei ei; „devreme” și „sub_noapte” se fac după ea.
 
 ### 6.3 Specificațiile
 
@@ -308,7 +310,7 @@ Fiecare fișier `Surse/Satuc/nou/<loc>_nou.txt` ia locul lui `Surse/Satuc/<loc>.
 - **Se pierd din cele vechi**, fiindcă erau pe imaginile vechi: locurile fumurilor și ale luminilor, `contur=tabla`, `contur=gard_cai`, `contur=banca` și locurile oamenilor. La grajduri și la țarc nu mai iese niciun fum; la țarc și la conac nu mai arde nicio lumină.
 - **Prim-planul** (`primplan=`) e gardul, stâlp cu stâlp și scândură cu scândură, poarta, zidul scund, tejgheaua și masa: oamenii stau în spatele lor.
 - **Felinarele grajdurilor** ard în imaginea de zi și sunt stinse în cea de noapte: noaptea le aprinde jocul, de la 18 la 23. **Vatra de la casa mesagerilor** are ziua doar jar, noaptea e rece; focul îl face tot jocul.
-- **Banca de legat caii** de la casa mesagerilor e goală: calul înșeuat al Tessei e o poză separată, de la etapa oamenilor.
+- **Bara de legat caii** de la casa mesagerilor e goală: calul înșeuat al Tessei e o poză separată, de la etapa oamenilor.
 - Oamenii de acum (`Surse/Satuc/oameni/`) sunt puși la mărimea și la locul potrivite pe imaginile noi (`planse/31_oamenii_la_locuri.jpg`). Când vin pozele lor de lucru, se schimbă doar fișierul; mărimea se potrivește din nou. La han, Berta are deja poza ei nouă (`oameni/hangita_matura.png`), iar la tejghea stă, până vine cea potrivită, `oameni/hangita_model.png`: amândouă se copiază în `Surse/Satuc/oameni/`.
 - În `han_sala_nou.txt` sunt gata, oprite cu `#`, și locurile pentru Tessa pe bancă (19–22) și Odo la masă (19–21), fiindcă n-au încă pozele așezate. Când intră, orele lor de la posta și de la grajduri trebuie să nu se suprapună: Odo stă acolo până la 21.
 
@@ -349,10 +351,16 @@ p=han_sala|23:00|06:00|Hanul e închis
 
 ### 6.7 De privit în Unity, după ce intră
 
-1. **Seara, de la 18:30 la 22, și dimineața, de la 4:30 la 7:30**, la grajduri și la țarc: niciun animal să nu se vadă dublu, iar la 21 și la 5 schimbarea să fie scurtă (o secundă).
+1. **Seara, de la 18:30 la 22, și dimineața, de la 4:30 la 7:30**, la grajduri și la țarc: niciun animal să nu se vadă dublu, iar la 21 și la 5 să se mute doar animalele (o secundă), fără ca lumina sau cerul să sară.
 2. **Oamenii în spatele gardului**: Odo și Frida să se vadă printre scânduri, nu peste ele.
 3. **Ușa hanului**: se aprinde pe forma ei; Berta, afară până la 11, nu stă peste ea. La 23, cu grupul în sală, să se întâmple ca la taverna din Baum.
 4. **Tejgheaua**: Berta să stea în spatele ei, cu ulciorul, pâinea și lumânarea în față.
 5. **Focul și luminile**: vatra mesagerilor, felinarele grajdurilor, focul și lumânările din sală, peste cele pictate.
 6. **Steagurile și firma**, în vânt: fără margine dublă la capătul de jos.
 7. **Umbra de sub tălpi** (2.2), la toți oamenii.
+
+### 6.8 O îndreptare în codul jocului (`Assets/Scripts/Sat/ZiNoapte.cs`)
+
+Când o noapte o înlocuiește pe alta, una se stinge în timp ce cealaltă se aprinde. La mijlocul secundei sunt amândouă pe jumătate străvezii și **ziua se vede prin ele**: la han, la 23, cerul sare de la 0,19 la 0,37 și înapoi. Așa face acum și taverna din Baum, la 2, când se închide. Se va vedea și la grajduri și la țarc, la 21 și la 5.
+
+Îndreptarea, în `LateUpdate`: imaginea de deasupra păstrează `n × ponderea ei`, iar cea de dedesubt primește `n × ponderea ei / (1 − n × ponderea celei de deasupra)`. Noaptea obișnuită e dedesubt, iar varianta, deasupra. Socotit pe imagini, cu asta cerul nu mai sare deloc.

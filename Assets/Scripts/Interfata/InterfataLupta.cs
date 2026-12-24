@@ -47,6 +47,9 @@ namespace FangsHonor.Interfata
         /// <summary>The counts of the group's items left.</summary>
         public readonly List<int> cateObiecte = new List<int>();
 
+        /// <summary>The one at turn has used an item: one a turn, so the shelf dims till the next turn of ours. Set by the fight.</summary>
+        public bool ObiectFolosit { get; set; }
+
         const float k_PanouL = 1920f, k_PanouH = 280f;
         const float k_DFata = 60f;   // the faces are built this wide and scaled
 
@@ -119,8 +122,10 @@ namespace FangsHonor.Interfata
         int m_LocSubMouse = -1;
         bool m_Muta;   // the player is choosing where to move
         string m_Face = "";   // what the one at turn does, when it is not the player's to say
-        RectTransform m_Indemn;   // the line between the abilities and the buttons
-        TextMeshProUGUI m_IndemnText;
+        RectTransform m_Indemn, m_SemnObiecte;   // the line between the abilities and the buttons; the items' rule, over their shelf
+        TextMeshProUGUI m_IndemnText, m_SemnObiecteText;
+        UnityEngine.UI.Image m_GrupIco;   // the group's book, under the round's row
+        bool m_PesteGrup;
         UnityEngine.UI.Image m_GlowSchimba;
         bool m_CereMutare;
         readonly List<InLupta> m_Loviti = new List<InLupta>();   // all the chosen ability would strike, aimed at the one under the mouse
@@ -257,9 +262,16 @@ namespace FangsHonor.Interfata
             var carte = Ui.Imagine("Grupul", sus, tema.grupul);
             carte.preserveAspect = true;
             Ui.Pune(carte.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(72f, 44f), new Vector2(26f, -112f));
+            m_GrupIco = carte;
             var gm = LaMouse.Pe(carte.gameObject);
-            gm.intra = () => { carte.color = new Color(1f, 0.92f, 0.75f); ArataCarte("Grup (G)", "Abilitățile fiecăruia: alege cele 4 active.", carte.rectTransform, 0f); };
-            gm.iese = () => { carte.color = Color.white; AscundeCarte(); };
+            gm.intra = () =>
+            {
+                m_PesteGrup = true;
+                ColoreazaCartea();
+                ArataCarte("Grup (G)", !LuptaPeRunde.PeDrum ? "Abilitățile fiecăruia: alege cele 4 active."
+                    : "Abilitățile fiecăruia, explicate." + (PoateCartea ? "" : " Se deschide la tura ta."), carte.rectTransform, 0f);
+            };
+            gm.iese = () => { m_PesteGrup = false; AscundeCarte(); ColoreazaCartea(); };
             gm.clic = () => DeschideGrupul(!m_Grupul.Deschis);
 
             ConstruiestePanoul();
@@ -416,6 +428,16 @@ namespace FangsHonor.Interfata
                 m.iese = AscundeCarte;
                 m.clic = () => { if (m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0) laObiect?.Invoke(k); };
             }
+            // their rule, on a strip of parchment on the panel's rim over the shelf (accepted by the author: one item a turn,
+            // before the ability; after one is used the shelf dims till the next turn of ours)
+            m_SemnObiecte = Hartie("Un obiect pe tura", m_Panou, new Rect(0.12f, 0.45f, 0.76f, 0.07f));
+            Ui.Pune(m_SemnObiecte, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(338f, 26f), new Vector2(1525f, 267f));
+            m_SemnObiecteText = Ui.Text("Text", m_SemnObiecte, "", 15f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font));
+            Ui.Umple(m_SemnObiecteText.rectTransform, 8f, 1f);
+            m_SemnObiecteText.textWrappingMode = TextWrappingModes.NoWrap;
+            m_SemnObiecteText.enableAutoSizing = true;
+            m_SemnObiecteText.fontSizeMin = 12f;
+            m_SemnObiecteText.fontSizeMax = 15f;
 
             // at the two ends, big, without frames, in the middle of their squares and touching their edges (asked by the
             // author): the Sol Library on the left, the dragon's eye on the right, its pupil glowing a little
@@ -791,6 +813,7 @@ namespace FangsHonor.Interfata
                     var mm = LaMouse.Pe(nou.transform.Find("Fond").gameObject);
                     mm.intra = () => { if (nou.luptator != null) MouseLa(nou.luptator); };
                     mm.iese = () => MouseLa(null);
+                    mm.clic = () => { if (nou.luptator != null) Clic(nou.luptator); };   // as a click on him
                     m_MedRand.Add(nou);
                 }
                 var m = m_MedRand[n++];
@@ -902,29 +925,44 @@ namespace FangsHonor.Interfata
             PanouMic.Arata(m_Canvas, tema.font, titlu, text, false, butoane);
         }
 
-        /// <summary>A number or a word rising over a fighter and fading (damage from bleeding, health given back, "Amețit").</summary>
+        const float k_NumarT = 1.3f, k_NumarPas = 0.3f, k_NumarJos = 42f;   // how long one shows; how long after it the next comes, and how far under it
+        readonly Dictionary<InLupta, (float de, int rand)> m_Numere = new Dictionary<InLupta, (float, int)>();   // the last one over each: when it starts, how many stand over it
+
+        /// <summary>A number or a word rising over a fighter and fading (damage from bleeding, health given back, "Amețit").
+        /// Several at once (a wound, a poison and a lost turn, as his turn begins) come one after another, each under the one
+        /// before, so all are read.</summary>
         public void Numar(InLupta l, string text, Color culoare, float marime = 36f)
         {
-            if (m_Gata && l != null) StartCoroutine(NumarCo(l, text, culoare, marime));
+            if (!m_Gata || l == null) return;
+            float de = Time.time;
+            int rand = 0;
+            if (m_Numere.TryGetValue(l, out var u) && de < u.de + k_NumarT)
+            {
+                de = Mathf.Max(de, u.de + k_NumarPas);
+                rand = (u.rand + 1) % 4;
+            }
+            m_Numere[l] = (de, rand);
+            StartCoroutine(NumarCo(l, text, culoare, marime, de - Time.time, rand));
         }
 
-        System.Collections.IEnumerator NumarCo(InLupta l, string text, Color culoare, float marime)
+        System.Collections.IEnumerator NumarCo(InLupta l, string text, Color culoare, float marime, float dupa, int rand)
         {
             var cam = Camera.main;
             if (cam == null) yield break;
+            var b = l.Margini();   // where he is now: he may be gone when its turn comes
+            if (dupa > 0f) yield return new WaitForSeconds(dupa);
             var t = Ui.Text("Numar", m_Canvas, text, marime, culoare, TextAlignmentOptions.Center, tema.FontTitlu);
             t.fontStyle = FontStyles.Bold;
             t.outlineWidth = 0.22f;
             t.outlineColor = new Color32(20, 8, 4, 255);
             t.textWrappingMode = TextWrappingModes.NoWrap;
             var rt = t.rectTransform;
-            var b = l.Margini();
-            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f, 0f))));
+            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f, 0f)))) - new Vector2(0f, rand * k_NumarJos);
             Ui.Pune(rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, 60f), local);
-            for (float s = 0f; s < 1.3f; s += Time.deltaTime)
+            for (float s = 0f; s < k_NumarT; s += Time.deltaTime)
             {
-                rt.anchoredPosition = local + new Vector2(0f, 70f * Mathf.Sqrt(s / 1.3f));
-                t.alpha = Mathf.Clamp01((1.3f - s) / 0.45f);
+                rt.anchoredPosition = local + new Vector2(0f, 70f * Mathf.Sqrt(s / k_NumarT));
+                t.alpha = Mathf.Clamp01((k_NumarT - s) / 0.45f);
                 rt.localScale = Vector3.one * (1f + 0.25f * Mathf.Exp(-s * 10f));
                 yield return null;
             }
@@ -943,6 +981,7 @@ namespace FangsHonor.Interfata
             m_ButonAscunde.gameObject.SetActive(!m_Intunecat);
             m_ButonAscunde.color = m_PesteOchi ? new Color(1f, 0.92f, 0.75f, 1f)
                                  : new Color(1f, 1f, 1f, m_Ascuns ? 0.45f : 1f);   // faint while the rest is hidden
+            ColoreazaCartea();
             foreach (var m in m_MedRand) if (m.gameObject.activeSelf) m.Actualizeaza();
 
             // the one at turn, or the comrade clicked on (asked by the author: his health and numbers on the left, and the
@@ -983,11 +1022,15 @@ namespace FangsHonor.Interfata
                 m_IcoAbil[i].color = poate ? Color.white : new Color(0.35f, 0.33f, 0.32f, 1f);
                 m_ButAbil[i].color = a != null && a == m_Aleasa ? new Color(1f, 0.95f, 0.75f) : poate ? Color.white : new Color(0.6f, 0.55f, 0.5f);
             }
+            m_SemnObiecte.gameObject.SetActive(abil);
+            if (abil) m_SemnObiecteText.text = ObiectFolosit ? "Un obiect pe tură: folosit" : "Obiecte: unul pe tură, înaintea abilității";
+            bool raft = abil && !ObiectFolosit;   // an item can be used now
             for (int i = 0; i < m_CateText.Count; i++)
             {
+                bool mai = cateObiecte[i] > 0;
                 m_CateText[i].text = cateObiecte[i].ToString();
-                m_IcoObiecte[i].color = cateObiecte[i] > 0 ? Color.white : new Color(1f, 1f, 1f, 0.25f);
-                m_Buline[i].color = cateObiecte[i] > 0 ? Color.white : new Color(1f, 1f, 1f, 0.45f);   // none left: dimmed
+                m_IcoObiecte[i].color = new Color(1f, 1f, 1f, !mai ? 0.25f : raft ? 1f : 0.45f);
+                m_Buline[i].color = new Color(1f, 1f, 1f, mai && raft ? 1f : 0.45f);   // none left, or not now: dimmed
             }
             ActualizeazaInele();
             ActualizeazaBare();
@@ -1050,6 +1093,7 @@ namespace FangsHonor.Interfata
                 var m = LaMouse.Pe(r.gameObject);
                 m.intra = () => ArataStare(b, k);
                 m.iese = AscundeStare;
+                m.clic = () => Clic(l);   // the bar is his too
                 // over the bar (asked by the author: under it, those of the low line went under the bottom panel)
                 // 35% bigger than at first (asked by the author, 17 December 2026)
                 Ui.Pune(r.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 0f), new Vector2(k_StareL, k_StareL), new Vector2(i * (k_StareL + 4f), 5f));
@@ -1309,10 +1353,18 @@ namespace FangsHonor.Interfata
 
         // ---------------------------------------------------------------- the group's book
 
+        /// <summary>Whether the book can be opened now: not during a strike, nor in the moment before it (a foe's targets
+        /// show); on the road only on our turn, in a try-out (F2) on theirs too (the foe waits for it).</summary>
+        bool PoateCartea => !m_Intunecat && !m_Ascuns && !m_Clipire && (m_AlJucatorului || !LuptaPeRunde.PeDrum);
+
+        /// <summary>The book's picture: warm under the mouse, dark while it cannot be opened.</summary>
+        void ColoreazaCartea() =>
+            m_GrupIco.color = !PoateCartea ? new Color(0.55f, 0.52f, 0.48f) : m_PesteGrup ? new Color(1f, 0.92f, 0.75f) : Color.white;
+
         /// <summary>Opens or closes the group's panel (on the one at turn, if he is ours).</summary>
         public void DeschideGrupul(bool da)
         {
-            if (m_Grupul == null || m_Intunecat || m_Ascuns && da) return;
+            if (m_Grupul == null || da && !PoateCartea) return;
             AscundeCarte();
             AscundeExplicatia();
             m_Grupul.Arata(da, m_Curent);
@@ -1396,11 +1448,16 @@ namespace FangsHonor.Interfata
                 laAbilitate?.Invoke(null);   // let go of the chosen ability
         }
 
-        /// <summary>The fighter under a point of the screen (the front ones first).</summary>
+        /// <summary>
+        /// The fighter under a point of the screen. His health bar and its numbers are his too: the sure way to a small one
+        /// behind a big one. Of several bodies there: first those the chosen ability can reach, then those with a piece of
+        /// them under the point (a box also holds the empty corners round him), then the one in front.
+        /// </summary>
         InLupta LuptatorLa(Vector2 ecran)
         {
             var cam = Camera.main;
             if (cam == null) return null;
+            foreach (var kv in m_BareLuptatori) if (PeBara(kv.Value, ecran)) return kv.Key;
             Vector2 p = FangsHonor.Camere.OrbitaCamerei.Inapoi(cam.ScreenToWorldPoint(ecran));   // the point of the fight seen there
             InLupta best = null;
             int bestOrdine = int.MinValue;
@@ -1411,10 +1468,31 @@ namespace FangsHonor.Interfata
                 // a little narrower than the box (the box takes in the sword and tail)
                 if (p.x < b.min.x + b.size.x * 0.12f || p.x > b.max.x - b.size.x * 0.12f || p.y < b.min.y || p.y > b.max.y - b.size.y * 0.05f) continue;
                 var sg = l.GetComponent<UnityEngine.Rendering.SortingGroup>();
-                int o = sg != null ? sg.sortingOrder : 0;
+                int o = (sg != null ? sg.sortingOrder : 0) + (PeTrup(l, p) ? 100 : 0) + (m_Tinte.Contains(l) ? 1000 : 0);
                 if (o > bestOrdine) { best = l; bestOrdine = o; }
             }
             return best;
+        }
+
+        /// <summary>Whether a point of the screen is on his health bar: from the disc with his number to the numbers after it.</summary>
+        bool PeBara(Bara b, Vector2 ecran)
+        {
+            if (!b.root.gameObject.activeInHierarchy || !RectTransformUtility.ScreenPointToLocalPointInRectangle(b.root, ecran, m_CamUi, out var p)) return false;
+            var r = b.root.rect;
+            float cifre = 8f + b.cifra.rectTransform.sizeDelta.x + (b.scut.enabled ? 42f : 0f);   // as far as they go (ScrieCifrele)
+            return p.x > r.xMin - (b.disc != null ? 27f : 3f) && p.x < r.xMax + cifre && p.y > r.yMin - 6f && p.y < r.yMax + 6f;
+        }
+
+        /// <summary>Whether one of his pieces (head, arm, sword) is under a point of the fight.</summary>
+        static bool PeTrup(InLupta l, Vector2 p)
+        {
+            foreach (var r in l.GetComponentsInChildren<SpriteRenderer>())
+            {
+                if (!r.enabled || r.sprite == null || !InLupta.AlLui(r)) continue;
+                var b = r.bounds;
+                if (p.x >= b.min.x && p.x <= b.max.x && p.y >= b.min.y && p.y <= b.max.y) return true;
+            }
+            return false;
         }
 
         void MouseLa(InLupta l)

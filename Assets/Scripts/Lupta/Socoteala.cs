@@ -14,6 +14,10 @@ namespace FangsHonor.Lupta
         public bool oprit;
         /// <summary>The damage, from-to, without a critical (with it, when the critical is sure), and the critical's chance.</summary>
         public int daunaMin, daunaMax, critic;
+        /// <summary>Whether what the ability leaves catches on him, if it reaches him, or why not; <see cref="poateNu"/>: it
+        /// may not, for a small roll (bleeding, where the armour can hold the blow).</summary>
+        public Prinderea prinderea;
+        public bool poateNu;
         /// <summary>The health really given back, from-to, and the armour.</summary>
         public int vindecaMin, vindecaMax, armuraMin, armuraMax;
         /// <summary>He is fallen and it raises him.</summary>
@@ -140,6 +144,9 @@ namespace FangsHonor.Lupta
                         p.daunaMin = Dauna(cine, a, t, cine.DauneMin, p.critic >= 100, Parte(a, i));
                         p.daunaMax = Dauna(cine, a, t, cine.DauneMax, p.critic >= 100, Parte(a, i));
                     }
+                    // at the greatest roll (with a critical, if it can be one), and at the least
+                    p.prinderea = SePrinde(t, a, a.Loveste ? t.PierdeViata(Dauna(cine, a, t, cine.DauneMax, p.critic > 0, Parte(a, i))) : 0);
+                    p.poateNu = p.prinderea == Prinderea.Prinde && SePrinde(t, a, t.PierdeViata(p.daunaMin)) != Prinderea.Prinde;
                 }
                 if (a.Vindeca)
                 {

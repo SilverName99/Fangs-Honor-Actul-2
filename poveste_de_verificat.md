@@ -161,3 +161,16 @@ Niciun nume de om sau de loc nou, nicio misiune nouă.
 - **Pânda începe doar între 5 și 16** · `Surse/Baum/dialoguri.txt:417`.
 - **Agnes deschide taverna la 9** · la ușa închisă · `Surse/Baum/taverna.txt:9` · ora era deja în program.
 - **Banca hanului** · un loc nou, unde grupul așteaptă seara sau dimineața fără bani · `Surse/Satuc/discutii.txt:91–94`, `han.txt:10` · scris de Claude.
+
+### Cuvintele stărilor din luptă (pasul L1, 25 decembrie 2026)
+
+Niciun nume, nicio misiune și niciun fapt nou; doar texte de interfață și trei descrieri de abilități, propuse de Claude.
+
+- **Dezmeticire**: „Amețeala și Orbirea nu prind · până după tura lui”, iar înainte de clic „Dezmeticire: nu prinde” · lupta, la mouse · `Assets/Scripts/Interfata/InterfataLupta.cs`, `InterfataLupta.Prognoza.cs` · starea e acceptată pe 23 decembrie · altă variantă: „Revenire”.
+- **Obiectele**: „Obiecte: unul pe tură, înaintea abilității”, „Un obiect pe tură: folosit”, „Un singur obiect pe tură” · deasupra raftului și deasupra luptătorului · `InterfataLupta.cs`, `Assets/Scripts/Lupta/LuptaPeRunde.cs`.
+- **Rănile**: „−3 viață la tura lui, apoi −2, −1”, „dacă ia viață”, „Armura ține: fără sângerare”, „Armura poate ține: fără sângerare”, „ajunge la 6” · lupta, la mouse · aceleași fișiere.
+- **Deasupra luptătorilor**: „Nu prinde”, „Anulat” (Curajul și Groaza se șterg unul pe altul), „Groaza a trecut” (poțiunea de vigoare, băută de cineva speriat) · `Lovitura.cs`, `LuptaPeRunde.cs`.
+- **Cartea grupului, pe drum**: „Abilitățile fiecăruia, explicate. Se deschide la tura ta.”, „În luptă doar le citești. Cele cu lacăt se învață pe drum.”, „În luptă, abilitățile active nu se schimbă.” · `InterfataLupta.cs`, `PanoulGrupului.cs`.
+- **Sfâșierea**: „Îl sfâșie pe cel din față; dacă trece de armură, rana sângerează.” · cartea grupului · `Surse/luptatori.txt` · înainte: „rana sângerează două runde”.
+- **Saltul lui Ember**: „Ember sare asupra unui inamic din față sau de la mijloc și îl sfâșie: daune și, dacă trece de armură, sângerare. […]” · la fel · restul, neschimbat.
+- **Cuțitul otrăvit**: „[…] daune mici, dar otrava trece prin armură și îi ia viață la începutul turelor lui, întâi 3, apoi 2, apoi 1. Otrăvit din nou, cifrele se adună. De oriunde.” · la fel · înainte: „la începutul fiecărei ture a lui, trei runde”.

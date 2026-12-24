@@ -217,14 +217,23 @@ namespace FangsHonor.Lupta
             return (viata / tot, Armura / tot);
         }
 
-        /// <summary>The box around what is drawn of him now (without the rings on the ground).</summary>
+        /// <summary>Whether a picture under him is a picture of him: his body, or him fallen. The rings on the ground (named
+        /// "Inel") and the signs of what is on him (<see cref="SemnePeCamp"/>, named "Semn") are not: his box and his outline
+        /// leave them out, or a blinded one would be drawn bigger in the strike.</summary>
+        public static bool AlLui(Renderer r)
+        {
+            string n = r.gameObject.name;
+            return !n.StartsWith("Inel", System.StringComparison.Ordinal) && !n.StartsWith("Semn", System.StringComparison.Ordinal);
+        }
+
+        /// <summary>The box around him as he is drawn now.</summary>
         public Bounds Margini()
         {
             var b = new Bounds(transform.position, Vector3.zero);
             bool first = true;
             foreach (var r in GetComponentsInChildren<SpriteRenderer>())
             {
-                if (!r.enabled || r.sprite == null || r.gameObject.name.StartsWith("Inel")) continue;
+                if (!r.enabled || r.sprite == null || !AlLui(r)) continue;
                 if (first) { b = r.bounds; first = false; }
                 else b.Encapsulate(r.bounds);
             }

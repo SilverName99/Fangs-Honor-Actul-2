@@ -180,6 +180,20 @@ namespace FangsHonor.Interfata
             a.Vindeca ? (p.vindecaMax > 0 ? $"+{Interval(p.vindecaMin, p.vindecaMax)} viață" : "viață plină")
             : a.RefaceArmura ? (p.armuraMax > 0 ? $"+{Interval(p.armuraMin, p.armuraMax)} armură" : "armură întreagă") : null;
 
+        /// <summary>What the ability would leave on this one, or why it would not catch (null: nothing to say).</summary>
+        static string EfectulPe(Prognoza p, Abilitate a)
+        {
+            if (p.oprit || a.Loveste && p.tinta.viata <= p.tinta.PierdeViata(p.daunaMin)) return null;   // the shield stops it, or he falls anyway
+            if (p.prinderea == Prinderea.Dezmeticit) return $"{NumeStare(Efect.Dezmeticire)}: nu prinde";
+            if (p.prinderea == Prinderea.ArmuraATinut) return "Armura ține: fără sângerare";
+            if (!a.PeInamici || !Socoteala.Rana(a.efect)) return EfectScurt(a);
+            int are = p.tinta.Suma(a.efect);
+            string s = $"<color={(a.efect == Efect.Otrava ? k_Verde : k_Rosu)}>{NumeStare(a.efect)} {a.efectTarie}</color>";
+            if (a.efect == Efect.Otrava) s += ", prin armură";
+            if (are > 0) s += $" · ajunge la {Mathf.Min(Socoteala.RanaMax, are + a.efectTarie)}";   // they add up
+            return p.poateNu ? s + "\nArmura poate ține: fără sângerare" : s;
+        }
+
         /// <summary>A small strip's words: the chance and the damage.</summary>
         static string Scurt(Prognoza p, Abilitate a)
         {
@@ -277,8 +291,8 @@ namespace FangsHonor.Interfata
                 }
                 if (a.peSine) jos.Add("Un clic pe el, ca să pornească.");
             }
-            var e = EfectScurt(a);
-            if (e != null && !p.oprit) jos.Add(PePergament(e));
+            var e = EfectulPe(p, a);
+            if (e != null) jos.Add(PePergament(e));
             bool cuMare = m_ProgMare.text.Length > 0;
             m_ProgDreapta.text = string.Join("\n", dr);
             m_ProgJos.text = string.Join("\n", jos);
@@ -362,8 +376,8 @@ namespace FangsHonor.Interfata
                     if (arm != null) nota.Add(arm + (p.critic > 0 && p.critic < 100 && arm.EndsWith("toată") ? ", fără critic" : ""));
                 }
             }
-            var e = EfectScurt(a);
-            if (e != null) nota.Add(PePergament(e));
+            var e = at.ce.Count == 1 ? EfectulPe(at.ce[0], a) : EfectScurt(a);
+            if (e != null) nota.Add(PePergament(e).Replace("\n", " · "));
             m_AtacNota.text = string.Join(nota.Count > 2 ? " · " : "\n", nota);
         }
 

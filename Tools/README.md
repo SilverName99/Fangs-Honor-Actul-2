@@ -234,6 +234,12 @@ Exemplu: `Surse/Satuc/nou/zone/grajduri_zi.txt`.
 
 Exemple: `Surse/Satuc/nou/zone/conac_noapte.txt` și `grajduri_noapte_devreme.txt`. Umbrele rămase se văd doar cu `--verifica` (noaptea luminată de două ori).
 
+`zi_sub_noapte.py zi.png noapte.png iesire.png --reteta <rețeta.txt> [--devreme noapte_devreme.png --verifica v.jpg]` face ziua care se vede pe sub noapte cât timp noaptea nu e deplină: ziua noastră, cu animalele deja la locurile lor de noapte. Fără ea, la ora la care se mută animalele, ele s-ar vedea duble sau cerul s-ar stinge într-o clipă. Intră în specificație ca `varianta_fundal=<imagine>|21|5|zi`. În rețetă:
+- `animal=` leagă animalul din noapte de același animal din zi, de la care ia lumina și culorile;
+- `loc=` șterge umbra lui de zi; `pamant=` spune unde e pământul; `neatins=` ține gardul din față cum e ziua.
+
+Cu `--devreme` și `--verifica` arată locul la 20:59, 21:00, 21:30 și 22:00. Exemplu: `Surse/Satuc/nou/zone/grajduri_sub_noapte.txt`.
+
 `stele_din_baum.py noapte.png iesire.png --reteta <rețeta.txt>` pune pe cerul unei nopți noi stelele mărunte ale unei nopți din Actul 1, luate de acolo una câte una (`cer=`, `din=`, `cate=`). E pentru fâșiile înguste de cer, unde `noapte_ca_baum.py` pune puține și cu halou. Exemplu: `Surse/Satuc/nou/harta/harta_goala_noapte_stele.txt`.
 
 `piesa_luminata.py piesa_noapte.png iesire.png --zi piesa.png --lumini <lumini.txt>` e `noapte_luminata.py` pentru o piesă de pe hartă: aprinde geamurile și felinarele ei, iar în rest o lasă pixel cu pixel. Exemplu: `Surse/Satuc/nou/harta/piesa_han_lumini.txt`.

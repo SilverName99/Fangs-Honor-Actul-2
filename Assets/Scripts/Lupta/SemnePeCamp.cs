@@ -7,8 +7,8 @@ namespace FangsHonor.Lupta
 {
     /// <summary>
     /// What shows round a fighter on the field, besides him (added by <see cref="LuptaPeRunde"/>): his shield of light,
-    /// in front of him and flickering, while he has <see cref="Efect.ScutLumina"/>; the small "blinded" sign over his
-    /// head while he has <see cref="Efect.Orbit"/>; and him fallen. A fallen comrade stays on the field till the fight
+    /// in front of him and flickering, while he has <see cref="Efect.ScutLumina"/> (thin and faint in its last round, if it has a term); the
+    /// small "blinded" sign over his head while he has <see cref="Efect.Orbit"/>; and him fallen. A fallen comrade stays on the field till the fight
     /// ends (decided by the author): his drawing on the bones fades into his "fallen" image, lying where he stood, which
     /// breathes slowly, in code, without bones (proposed by Claude). Raised by Vindecarea, a ray of light falls on him
     /// and he stands again. Also the burnt marks the rays leave on the ground (<see cref="Arsura"/>).
@@ -25,6 +25,7 @@ namespace FangsHonor.Lupta
         bool m_Masurat;
         float m_Cazut;                // 0 standing .. 1 lying
         float m_Faza;
+        float m_ScutSlab;             // 0 the shield whole .. 1 in its last round
 
         /// <summary>True while he lies fallen (or is falling).</summary>
         public bool EsteCazut { get; private set; }
@@ -37,7 +38,7 @@ namespace FangsHonor.Lupta
             m_L = GetComponent<InLupta>();
             m_Faza = Random.value * 10f;
             foreach (var r in GetComponentsInChildren<SpriteRenderer>(true))
-                if (!r.gameObject.name.StartsWith("Inel")) m_Corp.Add(r);
+                if (InLupta.AlLui(r)) m_Corp.Add(r);
             m_Culori.Clear();   // his own colours, before any tint (poison, shadow)
             foreach (var r in m_Corp) m_Culori.Add(r != null ? r.color : Color.white);
             Masoara();
@@ -142,7 +143,10 @@ namespace FangsHonor.Lupta
             return false;
         }
 
-        SpriteRenderer Nou(string nume, Sprite s, Material m, int ordine)
+        /// <summary>A sign of what is on him: by its name it does not count as a picture of him (<see cref="InLupta.AlLui"/>).</summary>
+        SpriteRenderer Nou(string nume, Sprite s, Material m, int ordine) => PeEl("Semn: " + nume, s, m, ordine);
+
+        SpriteRenderer PeEl(string nume, Sprite s, Material m, int ordine)
         {
             var go = new GameObject(nume);
             go.transform.SetParent(transform, false);
@@ -194,8 +198,11 @@ namespace FangsHonor.Lupta
             float fata = m_L.aliat ? 1f : -1f;   // the side facing the foes
             Nuanta(t, b, ef, vazut);
 
-            // the shield of light, in front of him, breathing a little and flickering
-            bool scut = vazut && m_L.Viu && m_L.Are(Efect.ScutLumina) && ef.scut != null;
+            // the shield of light, in front of him, breathing a little and flickering; if it has a term, in its last round thinner and
+            // see-through (it always flickers, so that could not say it)
+            var alScutului = m_L.stari.Find(s => s.efect == Efect.ScutLumina);
+            bool scut = vazut && m_L.Viu && alScutului != null && ef.scut != null;
+            m_ScutSlab = alScutului == null ? 0f : Mathf.MoveTowards(m_ScutSlab, alScutului.runde <= 1 ? 1f : 0f, Time.deltaTime * 1.5f);
             if (scut && m_Scut == null)
             {
                 m_ScutHalou = Nou("Scutul de lumina: halou", EfecteLumina.Halou, ef.lumina, 60);
@@ -210,13 +217,14 @@ namespace FangsHonor.Lupta
                     m_Scut.flipX = fata < 0f;   // the author's shield has its bright rim to the right: towards the foes
                     var p = new Vector3(b.center.x + fata * b.size.x * 0.36f, b.min.y + h * 0.5f, 0f);
                     m_Scut.transform.position = p;
-                    m_Scut.transform.localScale = new Vector3(k, k, 1f);
+                    m_Scut.transform.localScale = new Vector3(k * (1f - 0.4f * m_ScutSlab), k, 1f);
                     float a = 0.32f + 0.05f * Mathf.Sin(t * 3.3f) + 0.03f * Mathf.Sin(t * 11.7f) + 0.03f * Mathf.PerlinNoise(t * 4f, 0.3f);
-                    m_Scut.color = LuminaInLovitura.k_ScutCuloare * new Color(1f, 1f, 1f, a);
+                    float cat = 1f - 0.5f * m_ScutSlab;
+                    m_Scut.color = LuminaInLovitura.k_ScutCuloare * new Color(1f, 1f, 1f, a * cat);
                     float kh = h * 0.9f / EfecteLumina.Halou.bounds.size.y;
                     m_ScutHalou.transform.position = p;
                     m_ScutHalou.transform.localScale = new Vector3(kh * 0.8f, kh, 1f);
-                    m_ScutHalou.color = new Color(1f, 0.7f, 0.35f, 0.12f + 0.03f * Mathf.Sin(t * 3.3f));
+                    m_ScutHalou.color = new Color(1f, 0.7f, 0.35f, (0.12f + 0.03f * Mathf.Sin(t * 3.3f)) * cat);
                 }
             }
 
@@ -359,7 +367,7 @@ namespace FangsHonor.Lupta
             if (m_ImgCazut == null)
             {
                 var mat = m_Corp.Count > 0 && m_Corp[0] != null ? m_Corp[0].sharedMaterial : null;   // lit like his drawing
-                m_ImgCazut = Nou("Cazut", im.sprite, mat, 0);
+                m_ImgCazut = PeEl("Cazut", im.sprite, mat, 0);   // him, not a sign: lying, it is all there is of him to click
             }
             m_Cazut = 0f;
             m_ImgCazut.enabled = true;

@@ -2,10 +2,11 @@
 # La integrare, rândurile trec în Surse/Satuc/grajduri.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, partea 6).
 # Citit fără erori de Tools/img/sat_imagini.py, într-un folder de lucru. Formatul: Surse/Baum/taverna.txt.
 fundal=Surse/Satuc/nou/zone/grajduri.png|Surse/Satuc/nou/zone/grajduri_noapte_devreme.png
-# de la 21 (când pleacă Odo) la 5: caii strânși în stânga, câinele în picioare, urme proaspete. Rândul cu „zi” acoperă și
-# ziua de dedesubt, care se mai vede prin noapte până la 22 și de la 4:30: altfel caii de la jgheab ar rămâne ca niște umbre
+# de la 21 (când pleacă Odo) la 5: caii strânși în stânga, câinele în picioare, urme proaspete. Ziua se mai vede pe sub
+# noapte până la 22 și de la 4:30; de aceea și ea se schimbă la aceleași ore (rândul cu „zi”) cu una în care animalele stau
+# deja ca noaptea. Altfel caii de la jgheab s-ar vedea prin cei de la gard
 varianta_fundal=Surse/Satuc/nou/zone/grajduri_noapte.png|21|5|noapte
-varianta_fundal=Surse/Satuc/nou/zone/grajduri_noapte.png|21|5|zi
+varianta_fundal=Surse/Satuc/nou/zone/grajduri_sub_noapte.png|21|5|zi
 
 # gardul din față, cu urmele de cizme de la colț (ziua vechi, noaptea proaspete)
 loc=gard_cai|Gardul cailor|-
