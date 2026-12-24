@@ -2,9 +2,9 @@
 
     python Surse/Revizie25dec/mers/planse.py [roderick] [bram] [grup]        (din rădăcina proiectului; fără nume: tot)
 
-Fiecare om: contururile peste desen, 8 cadre de mers pe gri și pe drumul prin pădure, 16 cadre la rând, statul pe loc și
-un GIF cu bucla la viteza ei. Pe magenta, fiindcă pe gri nu se vede o bucată pictată prea lat sub alta: încheieturile
-mărite la capetele mișcării și mijlocul (brâul, poalele, sabia) în 16 cadre. Grupul: cei cinci unul lângă altul (mers și
+Fiecare om: contururile peste desen, 8 cadre de mers pe gri și pe drumul prin pădure, 16 cadre la rând și un GIF cu bucla
+la viteza ei. Pe magenta, fiindcă pe gri nu se vede o bucată pictată prea lat sub alta: încheieturile mărite la capetele
+mișcării, mijlocul (brâul, poalele, sabia) în 16 cadre și statul pe loc în 8. Grupul: cei cinci unul lângă altul (mers și
 stat) și așezați ca pe drum, la mărimea din joc. Bucățile vin din unity/bucati/ (Roderick, Bram) și din _teste/ (Vale,
 Elian, Finn), animațiile din fișierele *_walk.txt și *_idle.txt ale fiecăruia.
 """
@@ -69,7 +69,7 @@ def unul(om):
     rand = [a for i in range(8) for a in om_pe_drum(om, True, 3.1 * i - 10.8, 0.4, i / 8)]
     ruleaza("rig_anim", "drum", DRUM, f"{P}/{n}_mers_pe_drum.jpg", "--moment", 2, "--camera", "7.2,4.6", "--decupaj", "0,300,1920,960", *rand)
     spec, bucati, rig, _ = fisiere(om, False)
-    ruleaza("rig_anim", "foaie", spec, bucati, f"{P}/{n}_odihna_cadre.jpg", "--rig", rig, "--cadre", 4, "--pe-rand", 4, "--scara", 0.5, "--etichete")
+    ruleaza("rig_anim", "foaie", spec, bucati, f"{P}/{n}_odihna_cadre.jpg", "--rig", rig, "--cadre", 8, "--pe-rand", 4, "--scara", 0.5, "--fundal", MAGENTA, "--etichete")
 
 
 def grup():

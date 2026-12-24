@@ -1,0 +1,5 @@
+# Noaptea hărții goale, pasul 3 din 3 (Tools/img/stele_din_baum.py): stelele mărunte de pe harta Baumului, pe fâșia noastră
+# subțire de cer; punctele sunt la 1920×1080, cerul e cel din harta_goala_noapte.txt.
+cer=0,0 1920,0 1920,34 1760,26 1600,25 1440,33 1290,40 1150,36 1000,30 820,30 700,36 610,44 480,38 330,28 210,24 90,27 0,33
+din=Surse/Baum/harta/harta_noapte.png|1420,0,1900,60
+cate=130

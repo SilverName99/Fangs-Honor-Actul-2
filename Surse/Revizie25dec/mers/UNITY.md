@@ -13,6 +13,8 @@ cp Surse/Revizie25dec/mers/unity/Roderick_{Mers,Odihna}.psb Assets/Art/Personaje
 cp Surse/Revizie25dec/mers/unity/Bram_{Mers,Odihna}.psb Assets/Art/Personaje/Bram/
 ```
 
+Trei din patru (fără `Bram_Mers.psb`) și `.rig.txt`-urile lor au fost refăcute în seara de 24 decembrie: dacă au fost copiate mai devreme, se copiază din nou și se reia pasul 2.
+
 PSB-urile rămân doar pe PC; în git intră `.meta`-urile lor. `Roderick.psb`, `Bram.psb` și prefaburile lor de luptă nu se ating.
 
 ## 2. Oasele, animațiile și prefaburile de drum

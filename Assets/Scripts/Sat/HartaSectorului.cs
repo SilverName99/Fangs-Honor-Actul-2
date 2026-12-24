@@ -390,7 +390,6 @@ namespace FangsHonor.Sat
             return LocuriPeCale(aici.nod, tinta.nod).Find(l => !string.IsNullOrEmpty(l.vedere));
         }
 
-        /// <summary>What is written about a place now: after a sign of the story, its later text.</summary>
         /// <summary>A place where there is nothing to do yet (no view of its own, no barrier): said plainly, before one
         /// walks days for it.</summary>
         bool Gol(Loc l) => l != null && string.IsNullOrEmpty(l.vedere) && !bariere.Exists(b => b.loc == l.id);
@@ -409,6 +408,7 @@ namespace FangsHonor.Sat
             return Resources.Load<Sprite>("Locuri/" + l.id);
         }
 
+        /// <summary>What is written about a place now: after a sign of the story, its later text.</summary>
         string Descriere(Loc l)
         {
             string s = l.descriere ?? "";

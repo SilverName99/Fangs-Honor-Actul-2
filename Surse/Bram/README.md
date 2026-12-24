@@ -63,7 +63,7 @@ Cerut de autor (23 decembrie 2026): Bram merge și el, pe drumul văzut de aproa
   - **Uneltele din buzunar** (ciocanul și cleștele) stau pe osul șorțului, deci merg cu el și nu se mișcă în buzunar.
   - **Vârful bocancului are osul lui**, ca la Roderick: se îndoaie 50° când împinge.
   - **Ce e ascuns:** șorțul de sub cârpă și unelte e refăcut din petice de piele (`bram_mers_fara_carpa.png`, cu `umple_textura.py` și `bram_mers_umplere.json`); coapsele, colțul șorțului și cămașa de sub brațul apropiat sunt pictate în `bram_mers_ascuns_*.png`, cu `ascunse.py`.
-- `bram_odihna.rig.json`: 17 oase, 7 bucăți; șorțul e una singură, cu tot ce e pe el. Cămașa de sub brațul apropiat: `bram_odihna_ascuns.png`.
+- `bram_odihna.rig.json`: 17 oase, 7 bucăți; șorțul e una singură, cu tot ce e pe el. Cămașa de sub brațul apropiat: `bram_odihna_ascuns.png`. Ea și antebrațul din spate se opresc, sub ce le acoperă, pe marginea lor (`feather`). Verificat pe magenta: `bram_odihna_cadre.jpg`. Editorul de contururi păstrează `feather`, dar nu-l arată: dacă muți conturul de lângă el, mută-l și pe el, în fișier.
 
 **Animațiile** (alese de Claude):
 - `bram_mers_walk.txt`: merge scund, lat și apăsat, cu pas mai scurt (440 px, 1,71 unități; Finn 1,90) și mai des (1,3 pași pe secundă; bucla, 1,51 s). Trunchiul se leagănă o dată la doi pași, capul rămâne drept, iar șorțul merge cu coapsele (până la 7°). Corpul urcă și coboară 16 px, genunchiul stă îndoit 27–34° cât ține corpul, iar talpa de pe pământ se abate cel mult 1,3 px de la locul ei.

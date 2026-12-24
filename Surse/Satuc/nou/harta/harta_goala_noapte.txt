@@ -1,12 +1,13 @@
-# Noaptea hărții goale, pasul 1 din 2 (Tools/img/noapte_ca_baum.py --reteta); pixeli la 1920×1080. Pasul 2, culorile
-# (iarba verzuie, pământul albastru-violet, băltoacele stinse): harta_goala_noapte_culori.txt.
+# Noaptea hărții goale, pasul 1 din 3 (Tools/img/noapte_ca_baum.py --reteta); pixeli la 1920×1080. Pasul 2, culorile
+# (iarba verzuie, pământul albastru-violet, băltoacele stinse): harta_goala_noapte_culori.txt; pasul 3, stelele:
+# harta_goala_noapte_stele.txt.
 pereche=Surse/Baum/harta/harta.png|Surse/Baum/harta/harta_noapte.png
 # cerul, o fâșie subțire: tras de mână până la linia dealurilor
 cer=0,0 1920,0 1920,34 1760,26 1600,25 1440,33 1290,40 1150,36 1000,30 820,30 700,36 610,44 480,38 330,28 210,24 90,27 0,33
 # dealurile din zare: siluete închise pe cer
 departe=0,20 1920,20 1920,112 0,112
 cat-departe=0.7
-nu-geam=1280,1000,1340,1056
+nu-geam=640,1000,750,1060 + 1560,1000,1700,1080
 contrast=0.35
-# fâșia de cer e îngustă: stele cât să aibă desimea celor de pe harta Baumului
-stele=3500
+# fără stele aici: vin la pasul 3, mărunte, din cerul Baumului
+stele=0

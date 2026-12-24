@@ -712,6 +712,14 @@ namespace FangsHonor.Sat
                 m_Fisa.anchoredPosition = new Vector2(jos.x, jos.y - 14f);
                 return;
             }
+            // over the pinned note: at its right, so that the note stays whole to read
+            if (m_Nota != null && m_Mesaj <= 0f && !FereastraDeschisa && RectTransformUtility.RectangleContainsScreenPoint(m_Nota.Rt, Mouse, null))
+            {
+                var c = new Vector3[4];
+                m_Nota.Rt.GetWorldCorners(c);
+                m_Fisa.anchoredPosition = (Vector2)m_Canvas.InverseTransformPoint(c[2]) - r.min + new Vector2(10f, 0f);
+                return;
+            }
             // next to the mouse, kept on the screen
             RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, Mouse, null, out var p);
             p -= r.min;
