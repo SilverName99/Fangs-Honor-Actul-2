@@ -16,7 +16,7 @@ namespace FangsHonor.Interfata
     {
         class Atac { public InLupta cine; public Abilitate cu; public List<Prognoza> ce; }
 
-        static readonly Color k_InelAjutor = new Color(0.62f, 1f, 0.45f);   // over the gold ring: greenish gold
+        static readonly Color k_InelAjutor = new Color(0.8f, 1f, 0.5f);   // over the gold ring: greenish gold
         static readonly Color k_Putina = new Color(1f, 0.3f, 0.22f);
         const float k_ProgL = 296f, k_AtacL = 440f, k_AtacH = 212f;
 
