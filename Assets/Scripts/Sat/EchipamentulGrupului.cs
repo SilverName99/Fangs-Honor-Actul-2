@@ -225,8 +225,7 @@ namespace FangsHonor.Sat
 
             // his armour
             int ech = Echipamentul.Armura(m);
-            Text($"<b>Armura</b> {f.ArmuraCuNivel}{(ech > 0 ? $" <color=#{Hex(Verde)}>+{ech} din echipament</color>" : "")} · <i>{f.numeArmura}</i>\n" +
-                 $"",
+            Text($"<b>Armura</b> {f.ArmuraCuNivel}{(ech > 0 ? $" <color=#{Hex(Verde)}>+{ech} din echipament</color>" : "")} · <i>{f.numeArmura}</i>",
                  17f, Crem, new Vector2(64f, -716f), new Vector2(660f, 56f), TextAlignmentOptions.TopLeft);
 
             var linie = Ui.Imagine("Despartitor", m_Continut, null, new Color(1f, 0.84f, 0.5f, 0.35f));
@@ -270,8 +269,6 @@ namespace FangsHonor.Sat
             Text(tot ? $"<color=#{Hex(Verde)}><b>Setul întreg: +{Echipamentul.BonusSet} armură.</b></color>"
                      : $"Cu toate trei: +{Echipamentul.BonusSet} armură.",
                  17f, Crem, new Vector2(x0, -606f), new Vector2(600f, 48f), TextAlignmentOptions.TopLeft);
-            Text($"", 15f, Stins,
-                 new Vector2(x0, -656f), new Vector2(600f, 26f), TextAlignmentOptions.TopLeft);
             m_Mesaj = Text("", 16f, Rosu, new Vector2(x0, -690f), new Vector2(380f, 44f), TextAlignmentOptions.TopLeft);
         }
 

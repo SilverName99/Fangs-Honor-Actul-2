@@ -255,7 +255,7 @@ namespace FangsHonor.Interfata
             m_DetImagine.sprite = img;
             m_DetImagine.enabled = img != null;
             bool stie = m_Ales != null && m_Ales.fisa.Stie(a);
-            m_DetTitlu.text = a.nume + (a.deHotarat ? "" : "");
+            m_DetTitlu.text = a.nume;
             var s = InterfataLupta.TextAbilitate(a, m_Ales, true);
             if (a.efect == Efect.Aparat) s += "\nȚine până la tura următoare.";
             else if (a.efect == Efect.ScutLumina) s += "\nȚine până oprește o lovitură.";

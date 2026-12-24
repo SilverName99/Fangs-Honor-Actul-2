@@ -46,7 +46,7 @@ Autorul: „nimeni nu știe că cineva se poate naște legat de dragon. Ăsta es
 
 Cele mai multe texte s-au schimbat doar ca voce („voi” a devenit „eu”, „noi” sau „tu”). Mai jos sunt doar rândurile care spun acum **alt fapt** decât înainte. Toate vin din lista echipei de texte (`_teste/revizie/runda2/texte/TOATE.json`, cu motivul fiecăruia).
 
-- **De ce e Elian în Baum**: „E trezirea. Pentru ea m-a trimis Cercul aici, acum câțiva ani. Și era la tine, tot timpul.” (era „Am căutat-o ani de zile, din sat în sat, și era aici, la tine.”) · discuția despre vis · `Surse/Baum/dialoguri.txt:63` · după Actul 1 · altă variantă: rândul vechi.
+- **De ce e Elian în Baum**: „E trezirea. Pentru ea m-a trimis Cercul aici, acum câțiva ani. Și era aici, la tine.” (era „Am căutat-o ani de zile, din sat în sat, și era aici, la tine.”) · discuția despre vis · `Surse/Baum/dialoguri.txt:63` · după Actul 1 · altă variantă: rândul vechi.
 - **Cercul Luminii**: „Sunt magii luminii, în capitală, lângă Inima Luminii.” (era „preoții care păzesc lumina”) · la Elian · `Surse/Baum/dialoguri.txt:103` · după Actul 1.
 - **Kaia nu mai știe de plecare de la Elian**: „La Altaris... Am cercetat împrejurimile cu Ember, zilele astea. O să-ți prindă bine.” (era „Știu. Fratele Elian mi-a spus.”) · `Surse/Baum/dialoguri.txt:114` · visul a fost abia azi-noapte.
 - **Sătucul e „poșta regelui”** (era „stația de cai a regelui”) · la Kaia și pe cardul sătucului · `Surse/Baum/dialoguri.txt:118`, `Surse/Sector7/sector.txt:69` · nume provizoriu · altă variantă: numele vechi.

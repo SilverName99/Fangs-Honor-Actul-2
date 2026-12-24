@@ -13,8 +13,8 @@ Ziua are soare, noaptea Baumului nu: întâi se scoate soarele din imaginea de z
   închiși sau tăiat de crengi, se trage de mână: --cer "<poligon>", jos chiar pe linia dealurilor, iar peste crengi și
   acoperiș cum vine (ele se scot singure). Un cer de apus nu merge;
 - geamurile și felinarele aprinse ziua le găsește singură; --geam adaugă unul (o cutie sau un poligon, tras strâns pe
-  sticlă), --nu-geam x0,y0,x1,y1 scoate ce a găsit greșit (spice, frunze galbene la soare). Se sting: mai închise decât zidul, reci, cu zăbrelele abia
-  văzute; dispare și lumina lor de pe zidul din jur;
+  sticlă), --nu-geam x0,y0,x1,y1 scoate ce a găsit greșit (spice, frunze galbene la soare). Se sting: mai închise
+  decât zidul, reci, cu zăbrelele abia văzute; dispare și lumina lor de pe zidul din jur;
 - --neteda "<poligon>[@pană[,rest]]", pentru fiecare loc dintr-un singur material pe care soarele îl împarte în două (un
   acoperiș cu un versant la soare, o curte cu umbra casei pe ea, un horn, un colț de zid): lumina e adusă la fel peste
   tot, iar umbrele aruncate dispar. „pană” e lățimea pe care se pierde marginea deschisă (o curte care merge mai
@@ -40,12 +40,12 @@ noaptea se poate face oricând din nou la fel.
 Un poligon e „x,y x,y x,y”; „+” adaugă altul, „;” scoate din el. Punctele sunt în pixeli la 1920×1080 pentru o zonă și
 în pixelii ei pentru o imagine cu fundal străveziu (o piesă, un om), care își păstrează forma întocmai. Perechea
 trebuie să fie aceeași imagine, zi și noapte; piesele Actului 1, care nu au același cadru ziua și noaptea, sunt
-suprapuse întâi cu aliniaza.py, de la sine. --verifica scrie ziua cu tot ce a găsit: cerul (mov), geamurile (albastru-deschis), locurile netezite
-(verde), zarea (galben), liniile (portocaliu). --textura scrie ziua fără soare, pe care cade lumina în
-noapte_luminata.py.
+suprapuse întâi cu aliniaza.py, de la sine. --verifica scrie ziua cu tot ce a găsit: cerul (mov), geamurile
+(albastru-deschis), locurile netezite (verde), zarea (galben), liniile (portocaliu). --textura scrie ziua fără soare,
+pe care cade lumina în noapte_luminata.py.
 
 Cifrele de la sfârșit (Tools/img/masoara_baum.py) nu prind petele, muchiile arse și umbrele rămase: privește fiecare
-noapte și luminată de două ori, la 1:1, lângă perechea ei. Exemplul întreg, cu poligoane: Surse/Satuc/nou/README.md.
+noapte și luminată de două ori, la 1:1, lângă perechea ei. Exemplul întreg: Surse/Satuc/nou/zone/han_noapte.txt.
 """
 import argparse
 import os

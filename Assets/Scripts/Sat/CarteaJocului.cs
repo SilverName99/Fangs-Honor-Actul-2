@@ -362,7 +362,7 @@ namespace FangsHonor.Sat
             m_DetImagine.sprite = img;
             m_DetImagine.enabled = img != null;
             PuneUmbra(img);
-            m_DetTitlu.text = a.nume + (a.deHotarat ? $"" : "");
+            m_DetTitlu.text = a.nume;
             var s = InterfataLupta.TextAbilitate(a, null, true);
             if (!f.Stie(a)) s += $"\n<color=#{Hex(Rosu)}><i>Neînvățată. {a.seInvata}</i></color>";
             m_DetText.text = s;

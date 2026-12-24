@@ -21,6 +21,8 @@ Tot ce e mai jos e „propus de Claude”. Numele oamenilor și ale sătucului r
 - **Nopțile și hanul deschis se fac din unealtă**, fără credite. În runda 1 aveau greșeli pe care cifrele nu le prindeau; unealta a fost reparată și nopțile refăcute.
 - Cheltuit: **10 credite din 10**, toate în runda 1. Runda 2 a costat 0.
 
+> **Hangița se schimbă.** Pe 24 decembrie, pe la 14, autorul a cerut o hangiță nouă (după registrul atelierului care o face: `_teste/revizie/implementare/credite_elian_hangita.md`). E alt om: înaltă, osoasă, cu cozi, cu rochie galben-muștar și un inel de chei. `oameni/hangita_matura.png` și `portrete/hangita_normal.png` de mai jos o arată pe **cea veche**: rămân doar ca probă a rețetei și nu intră în joc dacă hangița nouă e gata.
+
 ### Runda 2: ce a cerut judecata și ce s-a făcut
 
 | Ce a cerut | Ce s-a făcut |
@@ -100,7 +102,7 @@ Cifrele de mai sus erau la fel și în runda 1, cu toate greșelile ei. Ce nu pr
 | | Runda 1 | Acum | Taverna |
 |---|---|---|---|
 | Cele mai luminoase 0,1% din pixelii clădirii | 214 | 106 | 168 |
-| Stele pe dealuri și pe copacii din zare | 7 | 0 | – |
+| Pixeli de stea căzuți pe dealuri și pe copacii din zare | 7 | 0 | – |
 | Un geam stins, față de tencuiala de lângă el | 17 și 38 | 6 și 43 | 8 și 32 |
 | Acoperișul, de o parte și de alta a umbrei | 37 și 12 | 30 și 32 | – |
 | Curtea, în umbra casei și în fața ei | 17 și 42 | 27 și 33 | – |
@@ -134,8 +136,8 @@ Cifrele de mai sus erau la fel și în runda 1, cu toate greșelile ei. Ce nu pr
 | `zone/han.png` | zona de zi (1920×1080) | generarea 3, cadrată și ascuțită din unealtă | arată ca zonele Baumului; clădirea pe 84% din înălțime |
 | `zone/han_noapte.png` | noaptea, exact peste zi | din unealtă, cu `zone/han_noapte.txt` | cifrele și felul nopții tavernei; fără umbre de soare |
 | `zone/han_noapte_luminat.png` | hanul deschis (18–23) | din unealtă, cu `zone/han_lumini.txt` | lumina cade ca la taverna deschisă; în afara ei, pixel cu pixel noaptea |
-| `oameni/hangita_matura.png` | hangița mătură pragul (866×1132) | generarea 5, curățată | poză de lucru, din trei sferturi, cu ochii la mătură; aceeași femeie |
-| `portrete/hangita_normal.png` | portretul „normal” (868×1161) | generarea 8, curățată | fața hangiței; cadrul și lumina portretelor Actului 1 |
+| `oameni/hangita_matura.png` | hangița **veche** mătură pragul (866×1132) | generarea 5, curățată | poză de lucru, din trei sferturi, cu ochii la mătură; aceeași femeie |
+| `portrete/hangita_normal.png` | portretul „normal” al hangiței **vechi** (868×1161) | generarea 8, curățată | fața hangiței; cadrul și lumina portretelor Actului 1 |
 
 În `proba/`: `piesa_han_c0*`, `han_c0_strans*` (calea 0), `piesa_han_c2*`, `han_c2*`, `hangita_matura_c2` (calea 2) și `hangita_normal_c1` (portretul respins).
 
@@ -234,7 +236,7 @@ python Tools/img/potoleste_zona.py Surse/Satuc/zone/han.png N/proba/han_c0_stran
 python Tools/img/potoleste_zona.py Surse/Satuc/zone/han_noapte.png N/proba/han_c0_strans_noapte.png --decupaj 228,90,1692,913 --sigma 0.45 --noapte
 ```
 
-Nopțile din `proba/` sunt făcute cu prima formă a uneltei și au greșelile ei.
+Nopțile căii 2 din `proba/` sunt făcute cu prima formă a uneltei și au greșelile ei: nu le lua de model.
 
 ### Ce trebuie știut la următoarele nopți
 
@@ -264,7 +266,7 @@ Nopțile din `proba/` sunt făcute cu prima formă a uneltei și au greșelile e
 - **Cerul hanului**: albastru cu nori albi (răspunsul recomandat pentru han).
 - **Firma**: calul rămâne pe firma hanului, cu halba; steagurile cu rombul auriu țin de grajduri și de casa mesagerilor, nu de han.
 - **Calul înșeuat de la jgheab** nu mai e la han (răspunsul recomandat: e al arcașei și stă la casa mesagerilor).
-- **Hangița**: fața și hainele de acum, neschimbate, cu rochia cărămizie; s-a schimbat doar ce face și unde se uită.
+- **Hangița** din probă: fața și hainele de acum, neschimbate, cu rochia cărămizie; s-a schimbat doar ce face și unde se uită. Între timp autorul a cerut alta (vezi sus).
 - **Mărimea ei în scenă**: 0,225 din ecran, în fața pragului (în Baum, afară: 0,19–0,35).
 - **Piesa pe hartă**: 0,32 din ecran (planul: 0,30–0,34).
 - **Nopțile și hanul deschis**: din unealtă, nu generate.
@@ -282,6 +284,6 @@ Nopțile din `proba/` sunt făcute cu prima formă a uneltei și au greșelile e
 | paisprezece portrete, omul nostru ca bază | câte 0,75 (Nano Banana 3); 1,25 (GPT Image 2.6), dacă fața nu iese | 10,5–17,5 |
 | | **în total, cam** | **31–40** |
 
-Cu cele 10 ale probei, sătucul ar ajunge la 41–50 de credite din 75. Rămâne loc pentru refaceri.
+Cu cele 10 ale probei și cu partea hangiței noi (cel mult 9, din aceleași 75), sătucul ar ajunge la 50–59 de credite din 75. Rămâne loc pentru refaceri.
 
 **Alt prim-plan la fiecare zonă** (cerut la judecată: gardul și bolovanii din imaginea de bază să nu se repete). De cerut în prompt, estompat, în colțurile de jos: la casa mesagerilor, o roată de car și iarbă înaltă; la grajduri, un balot de paie și colțul unui jgheab; la țarc, un stâlp cu funie înfășurată și ciulini; la conac, un zid scund de piatră și o tufă.

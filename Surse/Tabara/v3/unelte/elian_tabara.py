@@ -6,8 +6,9 @@
 #   1. la "sta": capul la 90% (o intindere lina, care se stinge in gluga), ca sa stea bine langa Vale;
 #   2. la toate: valul aproape invizibil din jurul decupajului (alfa sub 14) dispare, ce e aproape opac devine opac;
 #   3. la toate: aceeasi asezare pe 1774x887, cu marginile si linia de jos ale saltelei lui Vale,
-#      deci "sta ploaie" cade peste "sta", iar "doarme ploaie" peste "doarme".
-# Culoarea si lumina raman cum au iesit din model.
+#      deci "sta ploaie" cade peste "sta", iar "doarme ploaie" peste "doarme";
+#   4. la toate: se potolesc putin doar extremele de culoare, ca sa stea langa Vale: portocaliul cel mai tare de la
+#      foc (si pe piele) si albastrul cel mai tare al noptii. Aurul stolei si luminozitatea raman ca in model.
 import os
 import cv2
 import numpy as np
@@ -84,13 +85,33 @@ def asaza(a):
     return demult(cv2.resize(mare, (W, H), interpolation=cv2.INTER_AREA))
 
 
+def lin(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def potoleste(a, cald=0.68, rece=0.70, prag=24.0):
+    lab = cv2.cvtColor(a[..., :3].astype(np.float32) / 255.0, cv2.COLOR_RGB2LAB)
+    l, x, y = lab[..., 0], lab[..., 1], lab[..., 2]             # y: galben (+) sau albastru (-)
+    ton = np.degrees(np.arctan2(y, np.maximum(x, 1e-3)))
+    aur = lin(ton, 62, 69) * lin(y, 30, 42)
+    k = cald + (1 - cald) * aur * 0.85
+    y2 = np.where(y > prag, prag + (y - prag) * k, y)
+    kc = np.where(y > prag, y2 / np.maximum(y, 1e-3), 1.0)
+    kr = 1 - (1 - rece) * lin(-y, 5, 14) * lin(l, 26, 40)       # doar marginea luminata a noptii, nu panza bleumarin
+    lab2 = np.dstack([l, x * np.where(y > prag, 0.5 + 0.5 * kc, kr), np.where(y > prag, y2, y * kr)])
+    o = a.copy()
+    o[..., :3] = np.clip(cv2.cvtColor(lab2.astype(np.float32), cv2.COLOR_LAB2RGB) * 255, 0, 255).round().astype(np.uint8)
+    return o
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for nume, fisier in IMAGINI.items():
         a = np.array(Image.open(os.path.join(GEN, fisier)).convert("RGBA"))
         if nume == "sta":
             a = capul(a)
-        a = asaza(curata(a))
+        a = potoleste(asaza(curata(a)))
         a[a[..., 3] == 0] = 0
         Image.fromarray(a, "RGBA").save(os.path.join(OUT, nume + ".png"), optimize=True)
         ys, xs = np.where(a[..., 3] > 127)

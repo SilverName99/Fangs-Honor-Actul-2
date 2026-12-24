@@ -60,7 +60,7 @@ start=elian||elian_salut1,elian_salut2
 elian: Vale. Ai fața cuiva care n-a dormit. Sau care a dormit prea adânc.
 vale trist: Am visat un dragon, frate Elian. Uriaș, cât un deal. Mi-a spus că îl cheamă Osaryon.
 elian speriat: Ți-a spus numele lui?
-elian: Atunci nu e un vis oarecare. E trezirea. Pentru ea m-a trimis Cercul aici, acum câțiva ani. Și era la tine, tot timpul.
+elian: Atunci nu e un vis oarecare. E trezirea. Pentru ea m-a trimis Cercul aici, acum câțiva ani. Și era aici, la tine.
 > Ce e trezirea? -> elian_ce
 > Mi-a spus să merg la Altaris. -> elian_altaris
 
