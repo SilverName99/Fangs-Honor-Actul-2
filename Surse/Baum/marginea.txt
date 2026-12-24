@@ -4,7 +4,7 @@
 # Locul de antrenament, ascuns în Actul 1 până la „Antrenamentul”, e aici cu manechinul care a rămas după el.
 fundal=Surse/Baum/marginea/marginea_harta.png|Surse/Baum/marginea/marginea_harta_noapte.png
 
-loc=spre_harta|Satul|harta
+loc=spre_harta|Satul Baum|harta
 loc=casa_finn|Casa lui Finn|casa_finn
 loc=coliba|Coliba ierbăresei|coliba
 loc=contrabandist|Contrabandistul|contrabandist

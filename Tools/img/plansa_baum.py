@@ -46,6 +46,9 @@ def ca_imagine(sursa, fundal):
         im = Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8))
     else:
         im = sursa if isinstance(sursa, Image.Image) else Image.open(sursa)
+    if im.mode == 'RGB' and 'transparency' in im.info:  # a palette picture made RGB: its black is not a hole
+        im = im.copy()
+        del im.info['transparency']
     im = im.convert('RGBA')
     bg = Image.new('RGBA', im.size, tuple(fundal) + (255,))
     bg.alpha_composite(im)

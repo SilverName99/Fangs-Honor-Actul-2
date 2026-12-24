@@ -4,28 +4,42 @@ Cerut de autor pe 22 decembrie 2026: „Vreau să recreezi satul, dar în stilul
 
 Aici se strânge tot ce se face pentru sătucul nou. **Nimic de aici nu e încă în joc**: sursele vii ale sătucului (`Surse/Satuc/*.txt` și imaginile de lângă ele) sunt neatinse. Ce are de schimbat pasul care pune sătucul în joc e în `integrare.md`.
 
-- `harta/` piesele hărții · `zone/` zonele · `oameni/` oamenii la treabă · `portrete/` portretele de dialog
+- `harta/` piesele hărții · `zone/` zonele · `oameni/` oamenii la treabă · `portrete/` portretele de dialog. **Aici stau doar imaginile finale**, cu numele din plan; lângă nopți, rețetele lor (`.txt`)
+- `proba/` ce nu s-a ales: **nu se copiază în joc**
 - `generate/` imaginile cum au venit de la model, neatinse · `planse/` planșele de comparație cu Baumul
 - Creditele: `_teste/revizie/implementare/credite_satuc.md`
 
 Tot ce e mai jos e „propus de Claude”. Numele oamenilor și ale sătucului rămân nehotărâte.
 
-## Etapa 1: proba pe han (24 decembrie 2026)
+## Etapa 1: proba pe han (24 decembrie 2026, două runde)
 
 ### Pe scurt
 
 - Hanul a fost făcut cap-coadă pe două căi: piesa de hartă, zona de zi și de noapte, hangița la treabă, un portret.
-- **Calea 1 arată ca Baumul; calea 2 nu.** Calea 1 pornește de la o imagine a Actului 1 ca bază și o editează (Seedream 5.5; la portret, Nano Banana 3). Calea 2 generează cu referințe (GPT Image 2.6): ține bine proiectul clădirii, dar iese mai luminoasă, mai colorată și mai „desenată”. Din unealtă se aduce în cifre, nu și în fel.
-- **Recomand calea 1 pentru tot restul**, cu nopțile făcute din unealtă, fără credite.
-- Cheltuit: **10 credite din 10**. Rămân ca imagini ale jocului cele patru ale căii 1 (3,75 credite). O generare a fost respinsă (0,75).
-- Pe calea 1, o piesă costă 1 credit, o zonă 1, un om 1, un portret 0,75, iar nopțile nimic. Restul variantei medii ar costa cam 31 de credite, nu 46, cât dădea lista din plan.
+- **Calea 1 arată ca Baumul; calea 2 nu.** Calea 1 pornește de la o imagine a Actului 1 ca bază și o editează (Seedream 5.5). Calea 2 generează cu referințe (GPT Image 2.6): ține bine proiectul clădirii, dar iese mai luminoasă, mai colorată și mai „desenată”.
+- **Mai departe se merge pe calea 1** pentru piese, zone și oameni; judecata a zis la fel. La portrete se schimbă rețeta: omul din `Surse/Satuc/oameni/` ca bază, portretul Actului 1 doar pentru cadru și lumină.
+- **Nopțile și hanul deschis se fac din unealtă**, fără credite. În runda 1 aveau greșeli pe care cifrele nu le prindeau; unealta a fost reparată și nopțile refăcute.
+- Cheltuit: **10 credite din 10**, toate în runda 1. Runda 2 a costat 0.
+
+### Runda 2: ce a cerut judecata și ce s-a făcut
+
+| Ce a cerut | Ce s-a făcut |
+|---|---|
+| **Piesa, noaptea**: felinarele de lângă ușă aveau miezul alb | stinse; cel mai luminos punct al piesei a scăzut de la 192 la 132 (din 255). Piesa a fost refăcută cu unealta reparată, ca să fie la fel cu a celorlalte clădiri; i-a dispărut și umbra soarelui de pe curte. Forma e aceeași ca ziua |
+| **Zona, noaptea**: cerul mușca din dealuri, cu stele pe deal | cerul se oprește pe linia dealurilor și a copacilor, cu margine moale; dealurile și copacii sunt siluete închise, în tonul câmpului; nicio stea pe ele |
+| lucirile albe de pe balustradă, stâlpi și streașină (cel mult 160) | cele mai luminoase 0,1% din pixelii clădirii: 214 în runda 1, 106 acum, 168 la tavernă |
+| umbrele soarelui, pe acoperiș și în curte | acoperișul are aceeași lumină de o parte și de alta (37 și 12 în runda 1, 30 și 32 acum); în curte nu se mai vede marginea umbrei |
+| geamurile mai deschise decât zidul, felinarele verzui | geamurile sunt mult mai închise decât zidul, cu zăbrelele abia văzute, ca la tavernă; fără verde |
+| **Hanul deschis** (18–23): lumina părea lipită | refăcut peste noaptea nouă: lumină mai galbenă, pe ușă, pe trepte, pe lemne, pe pământul din fața pragului; sub cerdac, pe bancă, pe masă și pe stâlpi. Etajul e stins |
+| **Portretul**: fața lui Agnes cu părul cărunt | înlocuit cu portretul căii 2, care păstrează fața hangiței |
+| **Căile 0 și 2**: să nu ajungă în joc | mutate în `proba/` |
 
 ### Cele trei căi
 
 | | Cum | Model |
 |---|---|---|
-| **Calea 0** | fără credite: clădirea tăiată din harta de acum; zona de acum strânsă pe clădire și potolită; noaptea stinsă și răcită | unelte |
-| **Calea 1** | imaginea Actului 1 ca bază de editare (piesa și zona tavernei, „Agnes șterge masa”, portretul lui Agnes), cu hanul și hangița de acum ca proiect | Seedream 5.5; portretul, Nano Banana 3 |
+| **Calea 0** | fără credite: clădirea tăiată din harta de acum; zona de acum strânsă pe clădire și potolită | unelte |
+| **Calea 1** | imaginea Actului 1 ca bază de editare (piesa și zona tavernei, „Agnes șterge masa”), cu hanul și hangița de acum ca proiect | Seedream 5.5 |
 | **Calea 2** | generare cu referințe: hanul și hangița de acum, cu imaginile Actului 1 ca model de stil | GPT Image 2.6 |
 
 ### Planșele (`planse/`)
@@ -34,15 +48,14 @@ Fiecare imagine stă lângă perechea ei din Baum, cu cifrele dedesubt: verzi î
 
 | Planșa | Ce arată |
 |---|---|
-| `01_piesa_han.jpg` | piesa: taverna Baumului și cele trei căi, singure și puse pe harta goală a Baumului, între tavernă și fierărie |
-| `02_piesa_han_noapte.jpg` | la fel, noaptea |
-| `03_piesa_han_detaliu.jpg` | piesele, de două ori cât se văd pe ecran |
-| `04_zona_han_zi.jpg` | zona de zi: taverna, hanul de acum, cele trei căi; și cum au ieșit din model |
-| `05_zona_han_detaliu.jpg` | zona la mărimea din joc (1:1): acoperiș, parter, colțul estompat |
-| `06_zona_han_noapte.jpg` | nopțile: taverna și fierăria, cele trei căi, varianta luminată, generarea respinsă |
-| `07_hangita_figuri.jpg` | Agnes, hangița de acum și cele două poze noi |
-| `08_hangita_in_scena.jpg` | hangița pusă în zonă, lângă taverna cu Agnes și Hagen și lângă sătucul de acum |
-| `09_portret_hangita.jpg`, `10_portret_in_dialog.jpg` | portretul, lângă al lui Agnes; cum s-ar vedea în dialog |
+| `01_piesa_han.jpg`, `03_piesa_han_detaliu.jpg` | piesa, ziua: taverna Baumului și cele trei căi; tușa, de două ori cât pe ecran |
+| `02_piesa_han_noapte.jpg` | piesa, noaptea: Baum, runda 1, acum; pe hartă; felinarele de aproape |
+| `04_zona_han_zi.jpg`, `05_zona_han_detaliu.jpg` | zona de zi: taverna, hanul de acum, cele trei căi; la mărimea din joc |
+| `06_zona_han_noapte.jpg` | hanul noaptea și deschis, lângă taverna noaptea și deschisă |
+| `11_noapte_inainte_acum.jpg` | **noaptea, punct cu punct**: runda 1, acum, taverna; luminată de două ori, ca să se vadă greșelile |
+| `12_han_deschis_detaliu.jpg` | **hanul deschis**: unde cade lumina; runda 1, acum, taverna |
+| `07_hangita_figuri.jpg`, `08_hangita_in_scena.jpg` | hangița: Agnes, hangița de acum, cele două poze; în zonă |
+| `09_portret_hangita.jpg`, `10_portret_in_dialog.jpg` | portretul: Agnes, hangița din sătuc, cel ales, cel respins; în dialog, ziua și seara |
 | `plan_proba0_*.jpg` | planșele simulării din plan (partea 3.1), copiate din folderul de lucru, care se șterge singur |
 
 ### Cifrele
@@ -57,7 +70,7 @@ Măsurate cu `Tools/img/masoara_baum.py`, pe imaginile aduse la 1920×1080 (pies
 | Sătucul acum: hanul | 0,46 | 64 | 30% | 605 | 1,19 |
 | Calea 0 | 0,44 | 55 | 24% | 183 | 0,20 |
 | **Calea 1**, din model | 0,46 | 50 | 12% | 102 | 0,38 |
-| **Calea 1**, livrată | 0,42 | 47 | 12% | 200 | 0,68 |
+| **Calea 1**, aleasă | 0,42 | 47 | 12% | 200 | 0,68 |
 | Calea 2, din model | **0,51** | **65** | 26% | 222 | 0,65 |
 | Calea 2, potolită | 0,45 | 56 | 21% | 177 | 0,65 |
 
@@ -67,7 +80,7 @@ Măsurate cu `Tools/img/masoara_baum.py`, pe imaginile aduse la 1920×1080 (pies
 |---|---|---|---|---|
 | Baum: taverna (0,27 din ecran) | 0,36 | 46 | 23% | 466 |
 | Calea 0 (0,32) | **0,31** | **33** | **5%** | 391 |
-| **Calea 1** (0,32) | 0,36 | 43 | 13% | 316 |
+| **Calea 1**, aleasă (0,32) | 0,36 | 43 | 13% | 316 |
 | Calea 2 (0,32) | 0,42 | 45 | 22% | 418 |
 
 **Nopțile** (Baum: luminozitate 0,10–0,21 · roșu față de albastru sub 0,65 · nicio lumină caldă)
@@ -76,13 +89,21 @@ Măsurate cu `Tools/img/masoara_baum.py`, pe imaginile aduse la 1920×1080 (pies
 |---|---|---|---|
 | Baum: taverna, noaptea | 0,13 | 0,61 | 0% |
 | Sătucul acum: hanul, noaptea | 0,20 | **0,69** | **1,08%** |
-| Calea 0 (răcită din unealtă) | 0,15 | 0,56 | 0% |
-| **Calea 1** (din unealtă) | 0,13 | 0,61 | 0% |
-| Calea 2 (din unealtă) | 0,13 | 0,61 | 0% |
-| Baum: taverna luminată | 0,13 | 0,62 | 0,48% |
-| **Calea 1**, luminată (din unealtă) | 0,14 | 0,68 | 0,57% |
+| **Hanul nou, noaptea** | 0,13 | 0,61 | 0% |
+| Baum: taverna deschisă | 0,13 | 0,62 | 0,48% |
+| **Hanul nou, deschis** | 0,14 | 0,70 | 0,39% |
 | Baum: piesa tavernei, noaptea | 0,15 | 0,71 | 0% |
-| **Calea 1**: piesa, noaptea (din unealtă) | 0,15 | 0,71 | 0% |
+| **Piesa nouă, noaptea** | 0,15 | 0,71 | 0% |
+
+Cifrele de mai sus erau la fel și în runda 1, cu toate greșelile ei. Ce nu prind ele, măsurat pe imaginea la 1920×1080 (din 255):
+
+| | Runda 1 | Acum | Taverna |
+|---|---|---|---|
+| Cele mai luminoase 0,1% din pixelii clădirii | 214 | 106 | 168 |
+| Stele pe dealuri și pe copacii din zare | 7 | 0 | – |
+| Un geam stins, față de tencuiala de lângă el | 17 și 38 | 6 și 43 | 8 și 32 |
+| Acoperișul, de o parte și de alta a umbrei | 37 și 12 | 30 și 32 | – |
+| Curtea, în umbra casei și în fața ei | 17 și 42 | 27 și 33 | – |
 
 **Hangița** (oamenii Baumului: luminozitate 0,38–0,57 · culoare 40–71 · foarte saturați 16–54% · contur străveziu sub 5%)
 
@@ -90,34 +111,33 @@ Măsurate cu `Tools/img/masoara_baum.py`, pe imaginile aduse la 1920×1080 (pies
 |---|---|---|---|---|
 | Baum: Agnes șterge masa | 0,52 | 44 | 24% | 2,9% |
 | Hangița de acum | 0,52 | 41 | 25% | 2,5% |
-| **Calea 1** | 0,44 | 41 | 28% | 3,3% |
+| **Calea 1**, aleasă | 0,44 | 41 | 28% | 3,3% |
 | Calea 2 | 0,53 | 41 | 28% | 4,4% |
 | Baum: portretul lui Agnes | 0,56 | 49 | 24% | 3,5% |
-| **Calea 1**: portretul | 0,55 | 48 | 34% | 3,7% |
-| Calea 2: portretul | 0,56 | 45 | 34% | 3,7% |
+| **Portretul ales** (calea 2) | 0,56 | 45 | 34% | 3,7% |
+| Portretul respins (calea 1) | 0,55 | 48 | 34% | 3,7% |
 
 ### De ce calea 1
 
 - **Zona.** Calea 1 e același fel de imagine ca taverna: machetă fotografiată, lumină joasă din stânga, prim-plan întunecat și estompat în colțuri, fundal moale. Clădirea e cea a piesei (hanul în L, cerdacul, firma cu cal și halbă în stânga, ușa cu streașină și două felinare, șopronul în dreapta, hornul în dreapta). În spate e câmpie cu pășuni împrejmuite și drumul mare, nu pădurea Baumului. Calea 2 are aceleași lucruri, dar lemnul portocaliu, șindrila foarte groasă și tencuiala pistruiată o fac să pară din alt joc (`planse/05_zona_han_detaliu.jpg`).
 - **Piesa.** Pe harta goală a Baumului, piesa căii 1 pare din același set cu taverna și fierăria. A căii 2 e în cifre, dar mai tare la culoare și la contur. A căii 0 e cenușie, cu șindrilă măruntă: iese din intervale la trei cifre din patru.
-- **Hangița și portretul.** Amândouă căile sunt bune și păstrează fața și hainele. La calea 2 pânza e mai aspră, iar pielea mai roșie. Diferența e mică: aici calea 1 câștigă mai ales la preț (1 și 0,75 față de 1–1,25).
-- **Calea 0** intră în cifre, dar rămâne cu ce spunea planul: cer de apus, copaci roșii, niciun prim-plan estompat, calul fără stăpân. E plasa de siguranță, nu ținta.
+- **Hangița la treabă.** Amândouă căile păstrează fața și hainele; la calea 2 pânza e mai aspră.
+- **Portretul e excepția.** Cu portretul lui Agnes ca bază, modelul a păstrat și fața ei. Aici calea 2, care a pornit de la hangiță, a ieșit mai bine.
+- **Calea 0** intră în cifre, dar rămâne cu cerul de apus, copacii roșii, fumul pictat, ghiveciul cu flori și calul tăiat de margine. **Nu e plasă de siguranță** pentru celelalte zone decât dacă se scot toate acestea.
 
-### Imaginile păstrate
-
-Sufixul spune calea. `_c1` sunt cele care rămân; `_c2` și `_c0` sunt doar de comparat.
+### Imaginile finale
 
 | Fișier | Ce e | De unde | De ce a rămas |
 |---|---|---|---|
-| `harta/piesa_han_c1.png` | piesa hanului (1681×1228; 346 px la 0,32 din ecran) | generarea 1, curățată | tușa și lumina piesei tavernei; în intervale; geamuri aprinse ziua, ca la tavernă |
-| `harta/piesa_han_c1_noapte.png` | noaptea ei, aceeași formă | din unealtă | cifrele piesei de noapte a tavernei; geamuri stinse |
-| `zone/han_c1.png` | zona de zi (1920×1080) | generarea 3, cadrată și ascuțită din unealtă | arată ca zonele Baumului; clădirea pe 84% din înălțime |
-| `zone/han_c1_noapte.png` | noaptea, exact peste zi | din unealtă | cifrele nopții tavernei; aceleași obiecte; fără umbrele mari ale soarelui |
-| `zone/han_c1_noapte_luminat.png` | hanul cu geamurile de jos și felinarele aprinse (18–23) | din unealtă | stă exact peste noapte; geamurile sunt chiar ale hanului |
-| `oameni/hangita_matura_c1.png` | hangița mătură pragul (866×1132) | generarea 5, curățată | poză de lucru, din trei sferturi, cu ochii la mătură; aceeași femeie |
-| `portrete/hangita_normal_c1.png` | portretul „normal” (1718×2317) | generarea 7, curățată | cadrul și lumina portretelor Actului 1 |
-| `harta/piesa_han_c2*.png`, `zone/han_c2*.png`, `oameni/hangita_matura_c2.png`, `portrete/hangita_normal_c2.png` | calea 2 | generările 2, 4, 6, 8 | doar de comparat |
-| `harta/piesa_han_c0*.png`, `zone/han_c0_strans*.png` | calea 0 | din unealtă, din imaginile de acum | doar de comparat; plasa de siguranță |
+| `harta/piesa_han.png` | piesa hanului (1681×1228; 346 px la 0,32 din ecran) | generarea 1, curățată | tușa și lumina piesei tavernei; în intervale; geamuri aprinse ziua, ca la tavernă |
+| `harta/piesa_han_noapte.png` | noaptea ei, aceeași formă | din unealtă, cu `harta/piesa_han_noapte.txt` | cifrele piesei de noapte a tavernei; geamuri și felinare stinse |
+| `zone/han.png` | zona de zi (1920×1080) | generarea 3, cadrată și ascuțită din unealtă | arată ca zonele Baumului; clădirea pe 84% din înălțime |
+| `zone/han_noapte.png` | noaptea, exact peste zi | din unealtă, cu `zone/han_noapte.txt` | cifrele și felul nopții tavernei; fără umbre de soare |
+| `zone/han_noapte_luminat.png` | hanul deschis (18–23) | din unealtă, cu `zone/han_lumini.txt` | lumina cade ca la taverna deschisă; în afara ei, pixel cu pixel noaptea |
+| `oameni/hangita_matura.png` | hangița mătură pragul (866×1132) | generarea 5, curățată | poză de lucru, din trei sferturi, cu ochii la mătură; aceeași femeie |
+| `portrete/hangita_normal.png` | portretul „normal” (868×1161) | generarea 8, curățată | fața hangiței; cadrul și lumina portretelor Actului 1 |
+
+În `proba/`: `piesa_han_c0*`, `han_c0_strans*` (calea 0), `piesa_han_c2*`, `han_c2*`, `hangita_matura_c2` (calea 2) și `hangita_normal_c1` (portretul respins).
 
 ### Rețetele
 
@@ -125,7 +145,7 @@ Referințele (codurile sunt cele din plan, partea 3.0; `VN/` = folderul „Fangs
 - R5 `VN/Actul 1/Harta Satul/Taverna/Taverna - piese pe harta.png` · R7 `…/Fierarul/Fierar - piese pe harta.png`
 - R14 `VN/Actul 1/Harta Satul/Taverna/Taverna - imagine de zona.png` · R16 `…/Fierarul/Fierar - imagine de zona fara nicovala.png`
 - R28 `Surse/Satuc/oameni/hangita.png` · R29 `VN/Actul 1/Personaje/Agnes/Agnes cleans.png` · R37 `VN/Actul 1/Personaje/Agnes/Agnes normala.png`
-- „hanul de pe hartă” = `harta/piesa_han_c0.png`, tăiat din `Surse/Satuc/harta/harta.png` (R4) cu `taie_piesa.py`
+- „hanul de pe hartă” = `proba/piesa_han_c0.png`, tăiat din `Surse/Satuc/harta/harta.png` (R4) cu `taie_piesa.py`
 
 **Generarea 1: piesa, calea 1.** Seedream 5.5, 1,5K, 4:3, fundal transparent (1760×1328). Imagini: R5, hanul de pe hartă. 1 credit.
 
@@ -163,79 +183,83 @@ Edit image 1, a character sprite of a 2D game: a tavern hostess at work, full fi
 A character sprite for a 2D game, full figure on a transparent background: the innkeeper of image 1, the same person (the same face, the same grey hair in a loose bun, the same plump build of about fifty, the same brick-red wool dress with rolled-up sleeves, the same cream linen apron stained with flour, the same worn leather boots), now sweeping a doorstep with a besom broom (a bundle of twigs tied to a long wooden stick). She stands in three-quarter profile facing right, leaning slightly forward, both hands on the broomstick, the twigs touching the ground by her feet on the right, her eyes on her work, calm face, mouth closed. She does not look at the viewer. No tray, no bread, no jug. Rendered in exactly the style of image 2, an existing character sprite of the same game: realistic painted-3D look, natural proportions, earthy stained cloth, soft warm light, matte, not glossy, not saturated, no outlines. Warm low sunlight from the left, as in the scene of image 3 (image 3 is only for the light, do not draw the building). The whole figure and the whole broom inside the frame with a small empty margin; no ground, no cast shadow, no text; transparent background.
 ```
 
-**Generarea 7: portretul, calea 1.** Nano Banana 3, 2K, 3:4, fundal transparent (1752×2336). Imagini: R37, R28. 0,75 credite.
+**Generarea 7: portretul, calea 1 (respins la judecată: e fața lui Agnes).** Nano Banana 3, 2K, 3:4, fundal transparent (1752×2336). Imagini: R37, R28. 0,75 credite.
 
 ```
 Edit image 1, a dialogue portrait of a 2D game: a woman's bust from the waist up on a transparent background, turned three-quarters towards the left of the picture. Keep its framing, the size of the figure in the frame, its lighting and its rendering style (realistic painted-3D look, soft warm light from the left, natural skin, earthy cloth). Replace the woman with the innkeeper of image 2, the same person: the same face with rosy cheeks, the same grey hair in a loose bun with stray strands, a plump woman of about fifty, the same brick-red wool dress with rolled-up sleeves and the same cream linen apron with its straps over the shoulders. Neutral, kind, attentive expression, mouth closed, looking towards the left of the picture at the person she is talking to, not at the viewer. No tray, no bread, no jug; her arms hang down and leave the frame. The bust is cut by the bottom edge of the frame at the waist, like image 1. Transparent background, no text.
 ```
 
-**Generarea 8: portretul, calea 2.** GPT Image 2.6, 1K, high, 3:4, fundal transparent (880×1168). Imagini: R28, R37. 1,25 credite.
+**Generarea 8: portretul, calea 2 (cel ales).** GPT Image 2.6, 1K, high, 3:4, fundal transparent (880×1168). Imagini: R28, R37. 1,25 credite.
 
 ```
 A dialogue portrait for a 2D game, on a transparent background: the bust, from the waist up, of the innkeeper of image 1, the same person: the same face with rosy cheeks, the same grey hair in a loose bun with stray strands, a plump woman of about fifty, the same brick-red wool dress with rolled-up sleeves and the same cream linen apron with its straps over the shoulders. Framing, size of the figure in the frame, lighting and rendering style exactly as in image 2, an existing dialogue portrait of the same game: turned three-quarters towards the left of the picture, realistic painted-3D look, soft warm light from the left, natural skin, earthy cloth, matte, not glossy, not saturated, no outlines. Neutral, kind, attentive expression, mouth closed, looking towards the left of the picture at the person she is talking to, not at the viewer. No tray, no bread, no jug; her arms hang down and leave the frame. The bust is cut by the bottom edge of the frame at the waist, as in image 2. Transparent background, no text.
 ```
 
-**Generarea 9, respinsă: hanul luminat.** Nano Banana 3, 2K, 16:9 (2720×1530). Imagini: `zone/han_c1_noapte.png`, taverna luminată (`VN/Actul 1/Harta Satul/Taverna/Taverna - imagine de zona noaptea cu oameni.png`), `zone/han_c1.png`. 0,75 credite. E în `generate/c1_zona_han_noapte_luminat_nanobanana3_gen1.png`.
+**Generarea 9, respinsă ca imagine: hanul luminat.** Nano Banana 3, 2K, 16:9 (2720×1530). Imagini: noaptea din runda 1 (înlocuită între timp), taverna luminată (`VN/Actul 1/Harta Satul/Taverna/Taverna - imagine de zona noaptea cu oameni.png`), `zone/han.png`. 0,75 credite. E în `generate/c1_zona_han_noapte_luminat_nanobanana3_gen1.png`.
 
 ```
 Edit image 1, a night picture of a roadside inn for a 2D game. Keep everything exactly as it is: the same framing, the same building and objects in the same places, the same dark blue moonless night, the same sky with stars. Change only the light: the inn is open in the evening, so light its windows and lanterns from inside. The ground-floor lattice windows and the two iron lanterns by the door glow warm amber, and the small dormer windows glow faintly; warm light spills softly onto the stone wall around them, the door, the porch posts, the bench and the table under the gallery, the doorstep, the firewood and the packed dirt just in front of the door. The upper-floor windows stay dark. Everything farther from the windows stays in the cold dark blue of the night. Image 2 shows how a lit building looks at night in this game (the same strength and colour of light, the same soft spill): match it. Image 3 is the same inn by day, only to show which windows and lanterns exist. No people, no smoke, no moon, no text.
 ```
 
-De ce a fost respinsă: ca noapte arată bine, dar modelul a luat din taverna luminată și parterul ei (ușa la mijloc, două geamuri cu obloane, masa) și l-a pus sub cerdacul hanului; a schimbat și cadrul. Nu mai e hanul de zi, deci nu poate sta peste el.
+De ce a fost respinsă: modelul a luat din taverna luminată și parterul ei (ușa la mijloc, două geamuri cu obloane, masa) și l-a pus sub cerdacul hanului; tot de la tavernă a venit și prim-planul. În rest, clădirea a rămas la locul ei: măsurat în runda 2, stă peste cadrul nostru la mai puțin de jumătate de pixel. De aceea lumina felinarelor de pe zidul din stânga, unde nu e nimic de la tavernă, a putut fi folosită (`zone/han_lumini.txt`, rândul `din=`).
 
 ### Ce s-a făcut din unealtă (fără credite)
 
-Comenzile, din rădăcina proiectului (`G` = `Surse/Satuc/nou/generate`, `N` = `Surse/Satuc/nou`, `B` = `Surse/Baum`):
+Comenzile, din rădăcina proiectului (`G` = `Surse/Satuc/nou/generate`, `N` = `Surse/Satuc/nou`; `t.png`, `textura.png` și `v.jpg` sunt fișiere de lucru, care nu se păstrează):
 
 ```
 # hanul tăiat din harta de acum (calea 0; și referință pentru generările 1 și 2)
-python Tools/img/taie_piesa.py --harta Surse/Satuc/harta/harta.png --noapte Surse/Satuc/harta/harta_noapte.png --loc han --pana 5 --zdrente 4 --inaltime 1200 --contur "0.6928,0.6331 0.7075,0.6184 0.7093,0.5791 0.7433,0.4811 0.8738,0.4811 0.8913,0.5415 0.8931,0.5301 0.9146,0.5301 0.9170,0.5579 0.9290,0.5579 0.9565,0.6314 0.9455,0.6788 0.9593,0.7164 0.9768,0.7017 0.9882,0.7115 0.9882,0.7409 0.9602,0.7802 0.9216,0.8047 0.8738,0.8063 0.7856,0.8047 0.7507,0.7834 0.7332,0.7769 0.7102,0.7655 0.7047,0.7213 0.6928,0.7034" N/harta/piesa_han_c0
+python Tools/img/taie_piesa.py --harta Surse/Satuc/harta/harta.png --noapte Surse/Satuc/harta/harta_noapte.png --loc han --pana 5 --zdrente 4 --inaltime 1200 --contur "0.6928,0.6331 0.7075,0.6184 0.7093,0.5791 0.7433,0.4811 0.8738,0.4811 0.8913,0.5415 0.8931,0.5301 0.9146,0.5301 0.9170,0.5579 0.9290,0.5579 0.9565,0.6314 0.9455,0.6788 0.9593,0.7164 0.9768,0.7017 0.9882,0.7115 0.9882,0.7409 0.9602,0.7802 0.9216,0.8047 0.8738,0.8063 0.7856,0.8047 0.7507,0.7834 0.7332,0.7769 0.7102,0.7655 0.7047,0.7213 0.6928,0.7034" N/proba/piesa_han_c0
 
-# piesa căii 1: marginea curățată, tăiată la ce se vede; apoi noaptea
+# piesa: marginea curățată, tăiată la ce se vede; apoi noaptea
 python Tools/img/margine_curata.py G/c1_piesa_han_seedream55_gen1.png t.png --strange 1
-python Tools/img/curata_desen.py t.png N/harta/piesa_han_c1.png --margin 8
-python Tools/img/aliniaza.py B/harta/piesa_taverna.png B/harta/piesa_taverna_noapte.png taverna_noapte_aliniata.png
-python Tools/img/noapte_ca_baum.py N/harta/piesa_han_c1.png N/harta/piesa_han_c1_noapte.png --pereche B/harta/piesa_taverna.png taverna_noapte_aliniata.png
+python Tools/img/curata_desen.py t.png N/harta/piesa_han.png --margin 8
+python Tools/img/noapte_ca_baum.py N/harta/piesa_han.png N/harta/piesa_han_noapte.png --reteta N/harta/piesa_han_noapte.txt --verifica v.jpg
 
-# zona căii 1: cadrată pe clădire, roșul împins spre brun, ascuțită până la claritatea tavernei
-python Tools/img/potoleste_zona.py G/c1_zona_han_seedream55_gen1.png N/zone/han_c1.png --decupaj 98,92,1787,1042 --fara-rosu --ascute 0.7 --jos -
-# noaptea ei și varianta luminată
-python Tools/img/noapte_ca_baum.py N/zone/han_c1.png N/zone/han_c1_noapte.png --pereche B/taverna/taverna_zona.png B/taverna/taverna_zona_noaptea.png
-python Tools/img/noapte_ca_baum.py N/zone/han_c1.png N/zone/han_c1_noapte_luminat.png --pereche B/taverna/taverna_zona.png B/taverna/taverna_zona_noaptea.png --luminat 328,662,378,748 --luminat 525,668,658,768 --luminat 836,676,878,756 --luminat 1108,688,1158,765 --luminat 1252,702,1302,788 --revarsare 1.6
-
-# zona căii 2: potolită până în intervale (întunecată la 0,45, saturație ×0,96)
-python Tools/img/potoleste_zona.py G/c2_zona_han_gptimage26_gen1.png N/zone/han_c2.png --auto --jos -
-
-# calea 0: zona de acum, strânsă pe clădire și potolită; noaptea ei
-python Tools/img/potoleste_zona.py Surse/Satuc/zone/han.png N/zone/han_c0_strans.png --pe-cladire 330,115,1590,790 --auto --tinta-claritate 220
-python Tools/img/potoleste_zona.py Surse/Satuc/zone/han_noapte.png N/zone/han_c0_strans_noapte.png --decupaj 228,90,1692,913 --sigma 0.45 --noapte
+# zona: cadrată pe clădire, roșul împins spre brun, ascuțită până la claritatea tavernei
+python Tools/img/potoleste_zona.py G/c1_zona_han_seedream55_gen1.png N/zone/han.png --decupaj 98,92,1787,1042 --fara-rosu --ascute 0.7 --jos -
+# noaptea ei, apoi hanul deschis
+python Tools/img/noapte_ca_baum.py N/zone/han.png N/zone/han_noapte.png --reteta N/zone/han_noapte.txt --textura textura.png --verifica v.jpg
+python Tools/img/noapte_luminata.py N/zone/han_noapte.png N/zone/han_noapte_luminat.png --zi N/zone/han.png --textura textura.png --lumini N/zone/han_lumini.txt
 
 # hangița și portretul
 python Tools/img/margine_curata.py G/c1_hangita_matura_seedream55_gen1.png t.png
-python Tools/img/curata_desen.py t.png N/oameni/hangita_matura_c1.png --margin 6
-python Tools/img/margine_curata.py G/c1_portret_hangita_nanobanana3_gen1.png t.png
-python Tools/img/curata_desen.py t.png N/portrete/hangita_normal_c1.png --margin 0
+python Tools/img/curata_desen.py t.png N/oameni/hangita_matura.png --margin 6
+python Tools/img/margine_curata.py G/c2_portret_hangita_gptimage26_gen1.png t.png
+python Tools/img/curata_desen.py t.png N/portrete/hangita_normal.png --margin 0
+
+# căile neluate (în proba/)
+python Tools/img/potoleste_zona.py G/c2_zona_han_gptimage26_gen1.png N/proba/han_c2.png --auto --jos -
+python Tools/img/potoleste_zona.py Surse/Satuc/zone/han.png N/proba/han_c0_strans.png --pe-cladire 330,115,1590,790 --auto --tinta-claritate 220
+python Tools/img/potoleste_zona.py Surse/Satuc/zone/han_noapte.png N/proba/han_c0_strans_noapte.png --decupaj 228,90,1692,913 --sigma 0.45 --noapte
 ```
 
-Piesele și oamenii căii 2 au trecut prin aceleași două unelte.
+Nopțile din `proba/` sunt făcute cu prima formă a uneltei și au greșelile ei.
+
+### Ce trebuie știut la următoarele nopți
+
+- **Cifrele nu ajung.** Fiecare noapte se privește la 1:1 și luminată de două ori, lângă perechea ei din Baum.
+- Rețeta hanului (`zone/han_noapte.txt`) e modelul: un `neteda=` pentru fiecare acoperiș, curte, horn sau colț pe care soarele îl împarte în două; un `departe=` de fiecare parte a casei; `geam=` pentru felinare. O zonă nouă cere cam 10–15 poligoane.
+- **Cerul plumburiu** (casa mesagerilor) nu e găsit bine singur: unealta avertizează, iar cerul se trage de mână, cu `cer=`. Probat pe casa lui Finn: iese bine. Un cer de apus nu merge.
+- **Spice și frunze galbene la soare** sunt luate uneori drept geamuri aprinse: unealta avertizează; `nu-geam=0,0,1920,1080`, apoi geamurile adevărate cu `geam=`.
+- Animalele care noaptea trebuie culcate nu se pot face din unealtă: la țarc, noaptea cere o editare.
 
 ### Ce nu e bine încă (de văzut la judecată)
 
-- **Zona căii 1 a ieșit din model mai moale decât taverna** (claritate 102 față de 196) și cu hanul pe 74% din înălțime. Am strâns cadrul (84%) și am ascuțit-o din unealtă până la 200. La 1:1 nu se văd urme de ascuțire, dar rămâne o imagine mărită cu 7%.
-- **Colțul din stânga jos** (stâlpul de gard estompat și bolovanii) e aproape cel al tavernei: a rămas din imaginea de bază. E prim-plan estompat, nu o clădire, dar cine pune cele două imagini alături îl recunoaște.
-- **Tencuiala hanului e mai curată** decât a tavernei (mai puține pete), iar piatra parterului mai cenușie.
-- **Piesa căii 1 e mai moale** decât piesa tavernei (claritate 316 față de 466) și mai puțin colorată (13% foarte saturați față de 23%). E în intervale, la capătul de jos.
-- **Noaptea din unealtă e recolorată, nu luminată din nou**: fața dinspre soare a hanului rămâne puțin mai deschisă, iar cerul păstrează norii zilei. Taverna Baumului are cer senin, cu Calea Lactee.
-- **Hanul luminat din unealtă** are geamurile și felinarele aprinse și puțină lumină pe zid; taverna luminată a Baumului revarsă mai multă lumină pe prispă și pe mese.
-- **Portretul are poza lui Agnes** (același cadru, aceeași întoarcere a capului), fiindcă portretul ei a fost baza. Fața, părul și hainele sunt ale hangiței.
-- **Hangița n-are umbră sub tălpi** în joc (nimeni pus cu `personaj=` nu are): în `planse/08_hangita_in_scena.jpg` se vede fără umbră, cum ar fi acum. Umbra e trecută în `integrare.md`.
-- **Seedream a fost folosit la 1,5K, nu la 2K** cum spunea planul: dă 2048×1152, destul pentru joc, cu 1 credit în loc de 1,5.
+- **Zona de zi a ieșit din model mai moale decât taverna** (claritate 102 față de 196) și cu hanul pe 74% din înălțime. Am strâns cadrul (84%) și am ascuțit-o din unealtă până la 200. Rămâne o imagine mărită cu 7%.
+- **Colțul din stânga jos** (stâlpul de gard estompat și bolovanii) e aproape cel al tavernei. La han rămâne; la zonele următoare se cere alt prim-plan (vezi mai jos).
+- **Noaptea e ziua recolorată.** Cerul păstrează norii zilei, în timp ce al tavernei e senin, cu Calea Lactee. Contrastul mărunt al acoperișului e puțin sub al tavernei (0,54 față de 0,68).
+- **Pământul piesei, noaptea, e albăstrui**; al piesei tavernei e puțin brun. Așa era și în runda 1.
+- **Piesa e mai moale și mai puțin colorată** decât piesa tavernei (claritate 316 față de 466; 13% foarte saturați față de 23%). E în intervale, la capătul de jos.
+- **Portretul are 1161 px înălțime**, destul pentru joc (cel mult 1000), dar mai puțin decât dă Nano Banana 3.
+- **Hangița n-are umbră sub tălpi** în joc (nimeni pus cu `personaj=` nu are). Judecata cere umbra înainte să intre vreun om în joc: `integrare.md`, 2.2.
 
 ### Alegerile făcute în locul autorului
 
-- **Calea**: imaginea Actului 1 ca bază, editată (calea 1), în locul generării cu referințe.
+- **Calea**: imaginea Actului 1 ca bază, editată (calea 1), pentru piese, zone și oameni; la portrete, omul nostru ca bază.
 - **Zona hanului**: nouă, nu cea de acum strânsă și potolită.
-- **Geamurile, noaptea**: stinse; doar hanul are o variantă luminată, cât e deschis (18–23). E răspunsul recomandat.
+- **Geamurile, noaptea**: stinse; doar hanul are o variantă deschisă (18–23), cu etajul stins. E răspunsul recomandat.
+- **Geamul din fundul cerdacului**, aproape stins ziua, e luminat seara, mai slab decât celelalte.
 - **Ziua, geamurile și felinarele hanului sunt aprinse**, ca la taverna Baumului.
 - **Cerul hanului**: albastru cu nori albi (răspunsul recomandat pentru han).
 - **Firma**: calul rămâne pe firma hanului, cu halba; steagurile cu rombul auriu țin de grajduri și de casa mesagerilor, nu de han.
@@ -243,19 +267,21 @@ Piesele și oamenii căii 2 au trecut prin aceleași două unelte.
 - **Hangița**: fața și hainele de acum, neschimbate, cu rochia cărămizie; s-a schimbat doar ce face și unde se uită.
 - **Mărimea ei în scenă**: 0,225 din ecran, în fața pragului (în Baum, afară: 0,19–0,35).
 - **Piesa pe hartă**: 0,32 din ecran (planul: 0,30–0,34).
-- **Nopțile**: din unealtă, nu generate.
+- **Nopțile și hanul deschis**: din unealtă, nu generate.
 - Haina boierului, înfățișarea arcașei, steagurile și semnul birului nu apar la han: rămân pentru etapele lor.
 
-### Ce urmează, pe calea 1
+### Ce urmează
 
 | Etapa | Ce | Credite, cam |
 |---|---|---|
 | harta goală, zi (noaptea din unealtă) | harta goală a Baumului ca bază, alt teren | 1–2 |
 | celelalte cinci piese (nopțile din unealtă) | câte 1 | 5 |
-| celelalte patru zone (nopțile din unealtă) | câte 1 | 4 |
+| celelalte patru zone (nopțile din unealtă; la țarc, o editare pentru animalele culcate) | câte 1; țarcul 0,75 în plus | 4,75 |
 | sala hanului | sala tavernei ca bază | 1 |
 | opt poze de oameni și murgul | câte 1 | 9 |
-| paisprezece portrete | câte 0,75 | 10,5 |
-| | **în total, cam** | **31** |
+| paisprezece portrete, omul nostru ca bază | câte 0,75 (Nano Banana 3); 1,25 (GPT Image 2.6), dacă fața nu iese | 10,5–17,5 |
+| | **în total, cam** | **31–40** |
 
-Cu cele 10 ale probei, sătucul ar ajunge la vreo 41 de credite din 75. Rămâne loc pentru refaceri.
+Cu cele 10 ale probei, sătucul ar ajunge la 41–50 de credite din 75. Rămâne loc pentru refaceri.
+
+**Alt prim-plan la fiecare zonă** (cerut la judecată: gardul și bolovanii din imaginea de bază să nu se repete). De cerut în prompt, estompat, în colțurile de jos: la casa mesagerilor, o roată de car și iarbă înaltă; la grajduri, un balot de paie și colțul unui jgheab; la țarc, un stâlp cu funie înfășurată și ciulini; la conac, un zid scund de piatră și o tufă.

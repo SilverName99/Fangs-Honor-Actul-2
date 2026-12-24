@@ -236,10 +236,10 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
 
 - **Ce ține garnizoana**: bucata de drum de dincolo de pod, `pod_piatra`–`satuc_drum` (câmpul 6 din `sector_bariera=`). Pe ea nu trece nimeni, din nicio parte, până nu cade garnizoana. Înainte era închis doar nodul podului, iar de la pod se pleca drept la sătuc, fără luptă.
 - **De la pod** se pleacă doar înapoi. „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, cu rândul „Ocolișul spre Sătucul cu cai pornește de aici.”; ocolișul de la pod ar fi ținut 12 zile fără oprire.
-- **Panoul garnizoanei**: „Atacați garnizoana”, „Plecați pe ocoliș”, „Mai așteptați”. Fără taxă.
+- **Panoul garnizoanei**: „(Atacăm garnizoana.)”, „(Plecăm pe ocoliș.)”, „(Mai așteptăm.)”. Fără taxă.
   - Cât e deschis, Esc, clicul dreapta și iconița hărții nu schimbă vederea.
-  - După „Mai așteptați”, un clic pe pod îl deschide din nou; sub mouse scrie „Sunteți aici. Un clic: garnizoana.”
-- **Cardul podului**: butonul e „Mergeți la pod”. Un rând spune ce mai rămâne după pod: „Apoi, până la Sătucul cu cai: încă o noapte în tabără, 3 rații. La pod alegeți: luptați sau vă întoarceți.”
+  - După „(Mai așteptăm.)”, un clic pe pod îl deschide din nou; sub mouse scrie „Ești aici. Un clic: garnizoana.”
+- **Cardul podului**: butonul e „Mergi la pod”. Un rând spune ce mai rămâne după pod: „Apoi, până la Sătucul cu cai: încă o noapte în tabără, 3 rații. La pod alegi: lupți sau pleci pe ocoliș.”
 - **Foaia sătucului**, cât e podul închis: două rânduri cu aceleași coloane, „Prin pod” și „Pe ocoliș”. Fiecare are pe unde trece, durata, sosirea, zilele convoiului la sosire, nopțile, rațiile (cu „lipsesc N”) și butonul lui. Pe hartă se văd amândouă drumurile, iar cel de sub mouse e mai aprins. După ce podul e liber, sătucul are cardul obișnuit.
 - **După luptă** și la sosirea la sătuc cu oameni care pleacă: vestea vine pe panoul mic al Actului 1 (`PanouMic.Veste`, prin `InterfataSat.Veste`) și rămâne până la „Mai departe” (sau Enter, Spațiu).
 - **Mesajele scurte** stau după lungime, între 1,8 și 9 secunde. După primele 1,8 secunde, fișa locului de sub mouse le poate lua locul.
@@ -251,14 +251,14 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
 
 Direcțiile sunt ale autorului (răspunsurile din 23 decembrie). Forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII.
 
-- **Un singur loc**: `HartaSectorului.Sosire`. Drumul văzut de aproape nu mai încheie el drumul: când grupul ajunge, se oprește o clipă, apoi jocul trece singur pe hartă, iar harta face tot ce ține de sosire. Înainte, de aproape apărea doar „Ați ajuns.”
+- **Un singur loc**: `HartaSectorului.Sosire`. Drumul văzut de aproape nu mai încheie el drumul: când grupul ajunge, se oprește o clipă, apoi jocul trece singur pe hartă, iar harta face tot ce ține de sosire. Înainte, de aproape apărea doar „Am ajuns.”
 - **Ce face sosirea**:
   - pune semnul `ajuns_<loc>` (pasul din carte se bifează);
   - îi trimite acasă pe cei veniți doar până acolo (Roderick și Bram, la sătuc);
   - întoarce în rucsac piesele puse de jucător pe ei;
   - la podul închis, deschide panoul garnizoanei;
   - spune vestea.
-- **Vestea**: după un drum cu cel puțin o noapte în tabără, sau când pleacă cineva, vine pe panoul mic al Actului 1 și rămâne până la „Mai departe”. Spune „Ați ajuns după 20 de ore de drum.”, cine se întoarce la Baum și ce lasă în rucsac. După un drum scurt (o oră până la Copacul mare) rămâne fișa de la mouse, ca înainte.
+- **Vestea**: după un drum cu cel puțin o noapte în tabără, sau când pleacă cineva, vine pe panoul mic al Actului 1 și rămâne până la „Mai departe”. Spune „Am ajuns după 20 de ore de drum.”, cine se întoarce la Baum și ce lasă în rucsac. După un drum scurt (o oră până la Copacul mare) rămâne fișa de la mouse, ca înainte.
 - **De ce se întorc Roderick și Bram**: cât e garnizoana la pod, „să-l apere dacă vin orcii de la pod”; după ce podul e liber, „să apere satul”. E trecut în `poveste_de_verificat.md`.
 - **Piesele puse pe Roderick sau pe Bram** se întorc în rucsac când pleacă din grup: la sosire și la „Rămâi în sat” (`Grupul.LaPlecare`, `Echipamentul.CeALasat`). Jurnalul o scrie. Ce era al omului de la început rămâne la el.
 - **Pe drumul văzut de aproape**:

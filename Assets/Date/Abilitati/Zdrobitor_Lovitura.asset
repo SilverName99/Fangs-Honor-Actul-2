@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Zdrobitor_Lovitura
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: Ciocanul
-  descriere: "Zdrobe\u0219te cu ciocanul pe unul din fa\u021B\u0103 sau de la mijloc."
+  descriere: "Zdrobe\u0219te cu ciocanul un lupt\u0103tor din fa\u021B\u0103 sau de la mijloc."
   iconita: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: ef47630e54c2fa84eb7403621c112113, type: 3}

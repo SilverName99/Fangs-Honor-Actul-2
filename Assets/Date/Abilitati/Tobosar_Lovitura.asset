@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tobosar_Lovitura
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "B\u0103\u021Bul de tob\u0103"
-  descriere: "Love\u0219te cu b\u0103\u021Bul tobei pe unul din fa\u021B\u0103 sau de la mijloc."
+  descriere: "Love\u0219te cu b\u0103\u021Bul tobei un lupt\u0103tor din fa\u021B\u0103 sau de la mijloc."
   iconita: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 376fcd954b13dc94b919369536e7daf0, type: 3}

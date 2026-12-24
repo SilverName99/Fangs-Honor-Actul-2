@@ -218,7 +218,7 @@ namespace FangsHonor.Sat
         {
             if (Plan == null) return;
             HartaSectorului.LoculGrupului = Plan.spre.id;
-            JurnalulDrumului.Scrie($"Ați ajuns la {Plan.spre.nume}.");
+            JurnalulDrumului.Scrie($"Am ajuns la {Plan.spre.nume}.");
             Plan = null;
         }
 
@@ -364,8 +364,8 @@ namespace FangsHonor.Sat
             {
                 if (kv.Key != "ratii" && kv.Key != "monede") continue;   // the story's signs and hours: PovesteaSat
                 int n = Mathf.RoundToInt(Numar(kv.Value));
-                if (kv.Key == "ratii" && Grupul.Ratii < n) return "nu aveți destule rații";
-                if (kv.Key == "monede" && Grupul.Monede < n) return "nu aveți destule monede";
+                if (kv.Key == "ratii" && Grupul.Ratii < n) return "n-ai destule rații";
+                if (kv.Key == "monede" && Grupul.Monede < n) return "n-ai destule monede";
             }
             return null;
         }
@@ -413,8 +413,8 @@ namespace FangsHonor.Sat
                         ore = Numar(kv.Value);
                         int min = Mathf.RoundToInt(ore * 60f);
                         // on the road, time lost; in a village (a talk), time that passes
-                        string cat = min >= 60 && min % 60 == 0 ? HartaSectorului.Cate(min / 60, "oră", "ore") : $"{min} de minute";
-                        linii.Add((Activa ? (min >= 60 && min % 60 == 0 ? $"−{cat} de drum" : $"−{cat}") : $"trec {cat}", false));
+                        string cat = min >= 60 && min % 60 == 0 ? HartaSectorului.Cate(min / 60, "oră", "ore") : HartaSectorului.Cate(min, "minut", "minute");
+                        linii.Add((Activa ? (min >= 60 && min % 60 == 0 ? $"−{cat} de drum" : $"−{cat}") : (min == 60 ? "trece o oră" : $"trec {cat}"), false));
                         break;
                     case "lupta":
                         lupta = kv.Value;
@@ -435,7 +435,7 @@ namespace FangsHonor.Sat
                         break;
                     }
                     case "primiti":
-                        linii.Add(($"Primiți {kv.Value}", true));
+                        linii.Add(($"Primești {kv.Value}", true));
                         break;
                     // the food and the drink the rations are made of: obiect=paine:+2,apa:+1 (Sat/Ratia.cs)
                     case "obiect":
@@ -449,7 +449,7 @@ namespace FangsHonor.Sat
                             if (n > 0) Rucsacul.Primeste(l.id, n);   // as far as it fits; the rest waits
                             else Ratia.Adauga(l.id, n);
                             int d = Ratia.Cate(l.id) - inainte;
-                            if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{Mathf.Abs(d)} × {l.nume}", d > 0));
+                            if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{Mathf.Abs(d)} {l.nume}", d > 0));
                         }
                         break;
                     // who comes with the group: grup=+Roderick@satuc (as far as the hamlet), grup=-Roderick
@@ -463,7 +463,7 @@ namespace FangsHonor.Sat
                             // who comes and who stays is news: it goes in the journal too, to be found again
                             if (s[0] == '+' && Grupul.Adauga(nume, panaLa))
                             {
-                                string vine = $"{nume} vine cu voi{(panaLa == "satuc" ? " până la sătuc" : "")}";
+                                string vine = $"{nume} vine cu noi{(panaLa == "satuc" ? " până la sătuc" : "")}";
                                 linii.Add((vine, true));
                                 JurnalulDrumului.Scrie(vine + ".");
                             }
@@ -472,7 +472,7 @@ namespace FangsHonor.Sat
                                 linii.Add(($"{nume} rămâne în sat", false));
                                 // what the player gave him to wear is back in the backpack (Echipamentul): said, not silent
                                 var lasate = Echipamentul.CeALasat(nume);
-                                string ceLasa = lasate.Count > 0 ? $"Vă lasă: {string.Join(", ", lasate.Select(x => x.nume))}" : null;
+                                string ceLasa = lasate.Count > 0 ? $"Lasă în rucsac: {string.Join(", ", lasate.Select(x => x.nume))}" : null;
                                 if (ceLasa != null) linii.Add((ceLasa, true));
                                 JurnalulDrumului.Scrie($"{nume} rămâne în sat." + (ceLasa != null ? $" {ceLasa}." : ""));
                             }
@@ -575,14 +575,14 @@ namespace FangsHonor.Sat
                 // the wolves of the night: whatever happens, the night is over after
                 int furate = victorie ? 0 : Mathf.Min(TreburiTabara.AtacRatii, Grupul.Ratii);
                 Grupul.Ratii -= furate;
-                Rezultat = victorie ? "Ați alungat lupii. Restul nopții trece liniștit, iar acum se luminează de ziuă."
-                                    : $"Lupii v-au risipit tabăra; ați scăpat cu greu{(furate > 0 ? $" și v-au furat {furate} rații" : "")}. Se luminează de ziuă.";
-                JurnalulDrumului.Scrie(victorie ? "Noaptea, lupii au atacat tabăra; i-ați alungat." : "Noaptea, lupii au atacat tabăra și v-au risipit.");
+                Rezultat = victorie ? "Am alungat lupii. Restul nopții trece liniștit, iar acum se luminează de ziuă."
+                                    : $"Lupii ne-au risipit tabăra{(furate > 0 ? $" și ne-au furat {HartaSectorului.Cate(furate, "rație", "rații")}" : "")}; am scăpat cu greu. Se luminează de ziuă.";
+                JurnalulDrumului.Scrie(victorie ? "Noaptea, lupii au atacat tabăra; i-am alungat." : "Noaptea, lupii au atacat tabăra și ne-au risipit.");
             }
             else
             {
-                Rezultat = victorie ? s_TextVictorie ?? "Ați învins. Drumul e liber." : s_TextInfrangere ?? "Ați scăpat cu greu, răniți, și ați pierdut trei ore.";
-                JurnalulDrumului.Scrie(victorie ? "Lupta: ați învins." : "Lupta: ați fost învinși și ați scăpat cu greu.");
+                Rezultat = victorie ? s_TextVictorie ?? "Am învins. Drumul e liber." : s_TextInfrangere ?? "Am scăpat cu greu, răniți, și am pierdut trei ore.";
+                JurnalulDrumului.Scrie(victorie ? "Ne-am luptat și am învins." : "Ne-am luptat, am fost învinși și am scăpat cu greu.");
                 if (victorie && !string.IsNullOrEmpty(s_SemnVictorie)) Povestea.Pune(s_SemnVictorie);
             }
             s_SemnVictorie = s_TextVictorie = s_TextInfrangere = null;

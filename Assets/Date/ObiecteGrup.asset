@@ -18,7 +18,7 @@ MonoBehaviour:
     cate: 2
     efect: 0
     tarie: 12
-    descriere: "Celui la r\xE2nd: 12 via\u021B\u0103 \xEEnapoi."
+    descriere: "D\u0103 12 via\u021B\u0103 \xEEnapoi."
   - nume: Pansament
     iconita: {fileID: 21300000, guid: dda821703ad7ad1459c3f8eeb5ca92f1, type: 3}
     cate: 3
@@ -30,10 +30,10 @@ MonoBehaviour:
     cate: 1
     efect: 2
     tarie: 10
-    descriere: "10 precizie \u0219i 10% critic \xEEn plus, trei runde."
+    descriere: "+10 precizie \u0219i +10% critic, trei runde."
   - nume: "P\xE2ine"
     iconita: {fileID: 21300000, guid: 3ed705af6727b934495421f701e7b1ba, type: 3}
     cate: 2
     efect: 0
     tarie: 5
-    descriere: "5 via\u021B\u0103 \xEEnapoi."
+    descriere: "D\u0103 5 via\u021B\u0103 \xEEnapoi."

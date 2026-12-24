@@ -156,9 +156,9 @@ namespace FangsHonor.Sat
             var butoane = new (string nume, Sprite icon, string titlu, string text, System.Action clic)[]
             {
                 // Act 1's icons on Act 1's buttons (asked by the author)
-                ("Inventar", FonturiActul1.Piesa("ui_icon_inventar") ?? tema.iconRucsac, "Inventarul (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => DeschideInventarul()),
+                ("Inventar", FonturiActul1.Piesa("ui_icon_inventar") ?? tema.iconRucsac, "Inventar (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => DeschideInventarul()),
                 ("Cartea", FonturiActul1.Piesa("ui_icon_personaje") ?? tema.grupul, "Cartea (C)", "Grupul, abilitățile, misiunile și jurnalul drumului.", () => DeschideCartea()),
-                ("Meniu", FonturiActul1.Piesa("ui_icon_meniu") ?? tema.iconMeniu, "Meniul", "Continuă, salvează, încarcă, opțiunile.", () => Mesaj("Meniul", "În curând.")),
+                ("Meniu", FonturiActul1.Piesa("ui_icon_meniu") ?? tema.iconMeniu, "Meniu", "Continuă, salvează, încarcă, schimbă opțiunile.", () => Mesaj("Meniu", "În curând.")),
                 ("Ecran", FonturiActul1.Piesa("ui_icon_ecran") ?? tema.iconEcranComplet, "Ecran complet (F)", "", () => FangsHonor.Test.PanouTest.EcranComplet()),
             };
             for (int i = 0; i < butoane.Length; i++)
@@ -373,7 +373,7 @@ namespace FangsHonor.Sat
             m_Inapoi.gameObject.SetActive(!cuHarta && !string.IsNullOrEmpty(v.parinte));
             // without Kaia's map, its icon is dim
             if (cuHarta && m_HartaGrup != null) m_HartaGrup.alpha = m_HudAscuns ? 0f : AlfaHarta;
-            if (cuHarta && spre == "sector" && !Povestea.Are(SemnHartaSectorului)) m_HartaFisa = "Încă n-aveți harta împrejurimilor: o are Kaia.";
+            if (cuHarta && spre == "sector" && !Povestea.Are(SemnHartaSectorului)) m_HartaFisa = "N-ai încă harta împrejurimilor: o are Kaia.";
         }
 
         /// <summary>A name at the top without a view (the road seen up close), and whether "Înapoi" shows.</summary>
@@ -401,9 +401,9 @@ namespace FangsHonor.Sat
             string blocat = t.blocat?.Invoke();
             if (!string.IsNullOrEmpty(t.discutie) && string.IsNullOrEmpty(t.vedere))
                 if (t.discutie.StartsWith("@")) randuri.Add("<i>Un clic.</i>");
-                else randuri.Add(PovesteaSat.AreCeSpune(t.discutie) ? "<i>Un clic: vorbiți.</i>" : $"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Acum nu are nimic de spus.</i></color>");
+                else randuri.Add(PovesteaSat.AreCeSpune(t.discutie) ? (PovesteaSat.ELoc(t.discutie) ? "<i>Un clic.</i>" : "<i>Un clic: stai de vorbă.</i>") : $"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Acum nu are nimic de spus.</i></color>");
             else if (blocat != null) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>{blocat}</i></color>");
-            else if (string.IsNullOrEmpty(t.vedere)) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Încă nu se poate intra.</i></color>");
+            else if (string.IsNullOrEmpty(t.vedere)) randuri.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>Până acolo e cale lungă.</i></color>");
             Fisa(t.nume, string.Join("\n", randuri));
             m_FisaLoc = true;
         }
@@ -531,7 +531,7 @@ namespace FangsHonor.Sat
                 m.viata = dimineata ? m.ViataMax : Mathf.Min(m.ViataMax, m.viata + Mathf.RoundToInt(ore * 2f));
                 if (ore >= 6f) m.obosit = false;
             }
-            Mesaj("Dormi", $"Ați dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. Convoiul orcilor mai are cam {FangsHonor.Lupta.Grupul.ZileConvoi(mz.Ziua + (Mathf.Repeat(mz.OraTotala, 24f) + ore >= 24f ? 1 : 0))} de zile.");
+            Mesaj("Dormi", $"Ai dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. Convoiul orcilor mai are cam {HartaSectorului.Cate(FangsHonor.Lupta.Grupul.ZileConvoi(mz.Ziua + (Mathf.Repeat(mz.OraTotala, 24f) + ore >= 24f ? 1 : 0)), "zi", "zile")}.");
         }
 
         float m_DeLuatPeste = -1f;
@@ -547,7 +547,7 @@ namespace FangsHonor.Sat
             if (m_DeLuatPeste < 0f) m_DeLuatPeste = Time.unscaledTime + 0.3f;
             if (Time.unscaledTime < m_DeLuatPeste) return;
             m_DeLuatPeste = -1f;
-            bool unul = Rucsacul.DeLuat.Count == 1;
+            bool unul = Rucsacul.DeLuat.Sum(x => x.cate) == 1;
             bool camera = SatNavigare.Instanta != null && SatNavigare.Instanta.Curenta != null && SatNavigare.Instanta.Curenta.id == "camera_vale";
             PanouMic.Arata(m_Canvas, tema.font, null, $"N-ai loc pentru: {Rucsacul.TextDeLuat()}.", true,
                 ("Aruncă ceva", () => CufarulSat.Arata(this, camera)),

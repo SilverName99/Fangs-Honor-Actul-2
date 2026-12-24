@@ -26,7 +26,7 @@ namespace FangsHonor.Sat
         static Color Rosu => new Color(0.55f, 0.15f, 0.08f);
         static string Hex(Color c) => ColorUtility.ToHtmlStringRGB(c);
 
-        static readonly string[] k_Semne = { "Grupul", "Abilitățile", "Misiunile", "Jurnalul" };
+        static readonly string[] k_Semne = { "Grup", "Abilități", "Misiuni", "Jurnal" };
         const float k_SemnX = 236f, k_SemnPas = 250f, k_SemnL = 216f, k_SemnH = 58f;
 
         /// <summary>The book is open somewhere (the walk waits, Esc closes it).</summary>
@@ -214,16 +214,16 @@ namespace FangsHonor.Sat
         // what each one goes on the road for (from what the author decided, jocul_nou.md)
         static readonly Dictionary<string, string> k_PeDrum = new Dictionary<string, string>
         {
-            ["Vale"] = "La 26 de ani, Vale a avut trezirea: în vis, Osaryon, dragonul primordial al morții, i-a spus să meargă la Altaris și să-i avertizeze de armata orcilor care vine spre ei.",
-            ["Fratele Elian"] = "Când Vale i-a spus visul, a zis că nu e timp de pierdut. Merge cu el până la Altaris.",
-            ["Finn"] = "S-a alăturat grupului înainte de plecare. Poartă haine noi, din piele de mistreț, cusute de Miriam după eliberarea satului.",
+            ["Vale"] = "La 26 de ani am avut trezirea: în vis, Osaryon, dragonul primordial al morții, mi-a spus să merg la Altaris și să-i avertizez de convoiul orcilor care vine spre ei.",
+            ["Fratele Elian"] = "Când i-am spus visul, a zis că nu e timp de pierdut. Merge cu mine până la Altaris.",
+            ["Finn"] = "Ni s-a alăturat înainte de plecare. Poartă haine noi, din piele de mistreț, cusute de mama după eliberarea satului.",
         };
 
         // ---------------------------------------------------------------- the group
 
         void Grup()
         {
-            Titluri("Grupul", m_Ales != null ? m_Ales.fisa.nume : "");
+            Titluri("Grup", m_Ales != null ? m_Ales.fisa.nume : "");
             Fete(-172f, mb => { m_Ales = mb; Fila(0); });
             var f = m_Ales?.fisa;
             if (f == null) return;
@@ -240,11 +240,11 @@ namespace FangsHonor.Sat
                 $"<b>Viteză</b> {f.viteza}\n<b>Precizie</b> {f.precizie}\n<b>Eschivă</b> {f.eschiva}\n<b>Daune</b> {f.dauneMin}–{f.dauneMax}\n<b>Critic</b> {f.critic}%";
             Text(cifre, 19f, new Vector2(450f, -242f), new Vector2(260f, 300f), TextAlignmentOptions.TopLeft);
             Ornament(440f, -590f);
-            var abil = Text($"<u>Abilitățile lui</u> ›", 19f, new Vector2(170f, -650f), new Vector2(540f, 30f), TextAlignmentOptions.Center);
+            var abil = Text($"<u>Abilități</u> ›", 19f, new Vector2(170f, -650f), new Vector2(540f, 30f), TextAlignmentOptions.Center);
             abil.raycastTarget = true;
             LaMouse.Pe(abil.gameObject).clic = () => Fila(1);
             // his gear, in its own window (asked by the author: a button under "Abilitățile lui")
-            var ech = Text($"<u>Echipamentul lui</u> ›", 19f, new Vector2(170f, -690f), new Vector2(540f, 30f), TextAlignmentOptions.Center);
+            var ech = Text($"<u>Echipament</u> ›", 19f, new Vector2(170f, -690f), new Vector2(540f, 30f), TextAlignmentOptions.Center);
             ech.raycastTarget = true;
             var mb = m_Ales;
             LaMouse.Pe(ech.gameObject).clic = () => m_Echipament?.Invoke(mb);   // it closes the book itself, and comes back to it
@@ -255,7 +255,7 @@ namespace FangsHonor.Sat
             if (f.nume != "Vale")
             {
                 int inc = Grupul.IncredereaLui(f.nume);   // the camp raises it (Vorba bună, Povestea de la foc)
-                s += $"\n\n<b>Încrederea în Vale</b>  <size=120%>{new string('●', inc)}<color=#{Hex(MaroStins)}>{new string('○', 5 - inc)}</color></size>\n<size=85%><color=#{Hex(MaroStins)}><i>(provizorie, până vine încrederea din Actul 1)</i></color></size>";
+                s += $"\n\n<b>Încredere</b>  <size=120%>{new string('●', inc)}<color=#{Hex(MaroStins)}>{new string('○', 5 - inc)}</color></size>";
             }
             Text(s, 20f, new Vector2(810f, -150f), new Vector2(520f, 600f), TextAlignmentOptions.TopLeft);
         }
@@ -268,7 +268,7 @@ namespace FangsHonor.Sat
 
         void Abilitati()
         {
-            Titluri("Abilitățile", "Toate abilitățile");
+            Titluri("Abilități", "Toate abilitățile");
             Fete(-172f, mb => { m_Ales = mb; Fila(1); });
             var f = m_Ales?.fisa;
             if (f == null) return;
@@ -362,7 +362,7 @@ namespace FangsHonor.Sat
             m_DetImagine.sprite = img;
             m_DetImagine.enabled = img != null;
             PuneUmbra(img);
-            m_DetTitlu.text = a.nume + (a.deHotarat ? $"  <size=60%><color=#{Hex(MaroStins)}>(provizorie)</color></size>" : "");
+            m_DetTitlu.text = a.nume + (a.deHotarat ? $"" : "");
             var s = InterfataLupta.TextAbilitate(a, null, true);
             if (!f.Stie(a)) s += $"\n<color=#{Hex(Rosu)}><i>Neînvățată. {a.seInvata}</i></color>";
             m_DetText.text = s;
@@ -443,9 +443,10 @@ namespace FangsHonor.Sat
 
         class Pas
         {
-            public string text, sfat;
+            public string text, sfat;   // the hint is Vale's, in the book's voice
+            public string ajutor;       // the game's own word to the player ("Fă rațiile în Inventar (I)"), under it
             public bool gata, acum;
-            public Pas(string text, bool gata, bool acum, string sfat = null) { this.text = text; this.gata = gata; this.acum = acum; this.sfat = sfat; }
+            public Pas(string text, bool gata, bool acum, string sfat = null, string ajutor = null) { this.text = text; this.gata = gata; this.acum = acum; this.sfat = sfat; this.ajutor = ajutor; }
         }
 
         int m_Misiunea;
@@ -460,7 +461,7 @@ namespace FangsHonor.Sat
             {
                 titlu = "Drumul spre Altaris",
                 principala = true,
-                text = "În vis, Osaryon, dragonul primordial al morții, i-a arătat lui Vale armata orcilor care merge spre Altaris. Capitala trebuie avertizată înainte să ajungă convoiul.",
+                text = "În vis, Osaryon, dragonul primordial al morții, mi-a arătat convoiul orcilor care merge spre Altaris. Capitala trebuie avertizată înainte să ajungă el acolo.",
             };
             // the tutorial (decided by the author, 19 December 2026): Elian, Kaia's map, the rations, who comes, then
             // one of the two ways to the hamlet: through the garrison's bridge or the detour
@@ -468,14 +469,17 @@ namespace FangsHonor.Sat
             bool elian = Povestea.Are("vorbit_elian"), harta = Povestea.Are(InterfataSat.SemnHartaSectorului);
             int trebuie = Grupul.Membri.Count * 4;   // through the bridge: 3 nights and a supper on the way (about)
             bool ratii = Grupul.Ratii >= trebuie || plecat;
-            drum.pasi.Add(new Pas("Vorbiți cu Fratele Elian despre vis.", elian || plecat, !elian && !plecat, "E la biserică."));
-            drum.pasi.Add(new Pas("Luați harta Sectorului 7 de la Kaia.", harta || plecat, elian && !harta && !plecat, "E la locul de campare din pădure."));
-            drum.pasi.Add(new Pas($"Strângeți rații pentru drum ({Mathf.Min(Grupul.Ratii, trebuie)}/{trebuie}).", ratii, harta && !ratii && !plecat,
-                                  $"Una de om pe zi. Prin pod trebuie vreo {trebuie}, pe ocoliș vreo {Grupul.Membri.Count * 10}. Fiecare zi stată în Baum e o zi luată din ceasul convoiului."));
-            drum.pasi.Add(new Pas("Alegeți cine vine.", plecat, harta && ratii && !plecat, "Elian și Finn merg sigur; Roderick și Bram pot veni până la sătuc."));
-            drum.pasi.Add(new Pas("Ajungeți la sătucul cu cai.", ajuns, plecat && !ajuns, "Prin pod, peste garnizoana orcilor (cam 3 zile și jumătate), sau pe ocoliș (cam 10)."));
-            drum.pasi.Add(new Pas("Vorbiți cu boierul despre cal și zimbrac.", animale, ajuns && !animale, "E în curtea conacului."));
-            drum.pasi.Add(new Pas("Ajungeți la Altaris înaintea convoiului.", false, animale, $"Convoiul mai are cam {Grupul.ZileConvoi(ziua)} de zile."));
+            drum.pasi.Add(new Pas("Vorbesc cu Fratele Elian despre vis.", elian || plecat, !elian && !plecat, "E în biserică până la 14, apoi pe scările ei, până la 23."));
+            drum.pasi.Add(new Pas("Iau harta Sectorului 7 de la Kaia.", harta || plecat, elian && !harta && !plecat, "E la locul de campare din pădure: dimineața, de la 5 la 10, apoi de la 14 la 23. La amiază e la vânătoare."));
+            drum.pasi.Add(new Pas($"Strâng rații pentru drum ({Mathf.Min(Grupul.Ratii, trebuie)}/{trebuie}).", ratii, harta && !ratii && !plecat,
+                                  $"O rație de om pe zi: vreo {trebuie} prin pod, vreo {Grupul.Membri.Count * 10} pe ocoliș. Merinde găsesc la mama, la Agnes, la negustor, la câmp, la moară, la vânătoare și în magazia de la poartă. Fiecare zi contează.",
+                                  "Fă rațiile în Inventar (I)."));
+            drum.pasi.Add(new Pas("Hotărăsc cine vine cu noi.", plecat, harta && ratii && !plecat, "Elian și Finn merg sigur; Roderick și Bram pot veni până la sătuc."));
+            drum.pasi.Add(new Pas("Ajungem la sătucul cu cai.", ajuns, plecat && !ajuns, Povestea.Are("pod_liber")
+                                  ? "Podul e liber: pe drumul mare sunt cam 3 zile și jumătate."
+                                  : "Prin pod, peste garnizoana orcilor (cam 3 zile și jumătate), sau pe ocoliș (cam 10 zile)."));
+            drum.pasi.Add(new Pas("Vorbim cu boierul despre cal și zimbrac.", animale, ajuns && !animale, "E în Curtea boierului, între 8 și 20."));
+            drum.pasi.Add(new Pas("Ajungem la Altaris înaintea convoiului.", false, animale, $"Convoiul mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")}."));
             var lista = new List<Misiune> { drum };
             // the missions of the talks (PovesteaSat), once started
             if (PovesteaSat.Instanta != null)
@@ -549,6 +553,7 @@ namespace FangsHonor.Sat
                 {
                     Rand(dr, $"▸ {p.text}", FonturiActul1.Caveat, 38f, Cerneala, 1.35f, gros: true);
                     if (!string.IsNullOrEmpty(p.sfat)) Rand(dr, p.sfat, FonturiActul1.Caveat, 32f, CernealaMaro, 1.3f, sus: 2f, stanga: 34f);
+                    if (!string.IsNullOrEmpty(p.ajutor)) Rand(dr, p.ajutor, FonturiActul1.Caveat, 32f, CernealaStinsa, 1.3f, sus: 8f, stanga: 34f);
                     break;
                 }
                 else break;   // the steps after the one of now don't show yet
@@ -647,7 +652,7 @@ namespace FangsHonor.Sat
             var intrari = JurnalulDrumului.Intrari;
             if (intrari.Count == 0)
             {
-                Text("<i>Încă nimic. Jurnalul se scrie singur, pe drum: plecările și sosirile, nopțile în tabără, ce s-a întâmplat.</i>", 20f,
+                Text("<i>Încă n-am scris nimic. Jurnalul se umple pe drum: plecările și sosirile, nopțile în tabără, ce ni se întâmplă.</i>", 20f,
                      new Vector2(190f, -160f), new Vector2(500f, 200f), TextAlignmentOptions.TopLeft);
                 return;
             }
@@ -664,7 +669,7 @@ namespace FangsHonor.Sat
                     linii.Add($"<b>Ziua {ziua} · {d.ziSaptamana}, {d.zi} {d.luna}</b>");
                 }
                 int min = Mathf.RoundToInt(e.ora * 60f);
-                linii.Add($"<color=#{Hex(MaroStins)}>{min / 60 % 24}:{min % 60:00}</color>  {e.text}");
+                linii.Add($"<color=#{Hex(MaroStins)}>{min / 60 % 24:00}:{min % 60:00}</color>  {e.text}");
             }
             var pagini = new List<string>();
             var proba = Ui.Text("Proba", m_Pagina, "", 18f, Maro, TextAlignmentOptions.TopLeft, m_Tema.font);
@@ -687,8 +692,8 @@ namespace FangsHonor.Sat
             int i0 = m_PaginaJurnal * 2;
             Text(pagini[i0], 18f, new Vector2(185f, -150f), new Vector2(520f, 660f), TextAlignmentOptions.TopLeft);
             if (i0 + 1 < pagini.Count) Text(pagini[i0 + 1], 18f, new Vector2(805f, -150f), new Vector2(520f, 660f), TextAlignmentOptions.TopLeft);
-            if (m_PaginaJurnal > 0) Sageata("‹  înapoi", new Vector2(190f, -800f), () => { m_PaginaJurnal--; Fila(3); });
-            if (m_PaginaJurnal < perechi - 1) Sageata("înainte  ›", new Vector2(1000f, -800f), () => { m_PaginaJurnal++; Fila(3); });
+            if (m_PaginaJurnal > 0) Sageata("‹ Înapoi", new Vector2(190f, -800f), () => { m_PaginaJurnal--; Fila(3); });
+            if (m_PaginaJurnal < perechi - 1) Sageata("Înainte ›", new Vector2(1000f, -800f), () => { m_PaginaJurnal++; Fila(3); });
         }
 
         void Sageata(string text, Vector2 pos, Action clic)

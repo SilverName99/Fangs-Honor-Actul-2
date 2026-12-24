@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Elian_RazeleArzatoare
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "Razele arz\u0103toare"
-  descriere: "Raze de lumin\u0103 cad din cer pe to\u021Bi inamicii de pe o linie, sus sau jos: daune mici, de dou\u0103 ori mai mari \xEEn mor\u021Bii vii."
+  descriere: "Raze de lumin\u0103 cad din cer pe to\u021Bi inamicii de pe o linie, sus sau jos: daune mici, de dou\u0103 ori mai mari pe mor\u021Bii vii."
   iconita: {fileID: 21300000, guid: 6ceb7b62bdf27b74ab19f641f0b0eae0, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: f62a1ede2fffc284caee76a5283aba20, type: 3}

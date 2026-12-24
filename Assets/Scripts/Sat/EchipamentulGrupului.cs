@@ -76,7 +76,7 @@ namespace FangsHonor.Sat
             b.raycastTarget = false;
             Ui.Pune(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(390f, 62f), Vector2.zero);
             // the letters 15% smaller, the band as it was (asked by the author)
-            var t = Ui.Umbra(Ui.Text("Titlu", b.rectTransform, "Echipamentul", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
+            var t = Ui.Umbra(Ui.Text("Titlu", b.rectTransform, "Echipament", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
             Ui.Umple(t.rectTransform, 70f, 6f);
             m_Continut = Ui.Nou("Continut", m_Panou);
             Ui.Umple(m_Continut);
@@ -98,7 +98,7 @@ namespace FangsHonor.Sat
                 return;
             }
             Inapoi = inapoi;
-            m_ButonText.text = inapoi != null ? "‹  Înapoi" : "Închide";
+            m_ButonText.text = inapoi != null ? "‹ Înapoi" : "Închide";
             transform.SetAsLastSibling();
             if (pe != null) m_Ales = pe;
             if (m_Ales == null || !Grupul.Membri.Contains(m_Ales)) m_Ales = Grupul.Membri.FirstOrDefault(x => x.fisa != null);
@@ -225,8 +225,8 @@ namespace FangsHonor.Sat
 
             // his armour
             int ech = Echipamentul.Armura(m);
-            Text($"<b>Armura</b> {f.ArmuraCuNivel}{(ech > 0 ? $" <color=#{Hex(Verde)}>+ {ech} din echipament</color>" : "")}  ·  <i>{f.numeArmura}</i>\n" +
-                 $"<size=80%><color=#{Hex(Stins)}><i>Ce adaugă echipamentul se vede aici; în luptă intră curând (provizoriu).</i></color></size>",
+            Text($"<b>Armura</b> {f.ArmuraCuNivel}{(ech > 0 ? $" <color=#{Hex(Verde)}>+{ech} din echipament</color>" : "")} · <i>{f.numeArmura}</i>\n" +
+                 $"",
                  17f, Crem, new Vector2(64f, -716f), new Vector2(660f, 56f), TextAlignmentOptions.TopLeft);
 
             var linie = Ui.Imagine("Despartitor", m_Continut, null, new Color(1f, 0.84f, 0.5f, 0.35f));
@@ -254,7 +254,7 @@ namespace FangsHonor.Sat
                 Caseta(new Vector2(x0 + (i % 4) * 120f, -126f - (i / 4) * 116f), 100f, i < piese.Count ? piese[i] : null, null);
 
             // the hunter's set: its three pieces, those he wears ticked, and what the whole set gives
-            var nume = new[] { "Căciula de blană", "Mantia de lână", "Pantalonii de piele" };
+            var nume = new[] { "Căciulă de blană", "Mantie de lână", "Pantaloni de piele" };
             var ic = new[] { "Caciula", "Mantie", "PantaloniPiele" };
             Text(Echipamentul.SetVanator, 21f, Auriu, new Vector2(x0, -496f), new Vector2(560f, 30f), TextAlignmentOptions.TopLeft, true);
             for (int k = 0; k < 3; k++)
@@ -267,10 +267,10 @@ namespace FangsHonor.Sat
                 Text($"{(are ? $"<color=#{Hex(Verde)}>✓</color> " : "")}{nume[k]}", 16f, are ? Crem : Stins, new Vector2(x0 + 62f + k * 196f, -548f), new Vector2(130f, 44f), TextAlignmentOptions.TopLeft);
             }
             bool tot = Echipamentul.AreSetul(m);
-            Text(tot ? $"<color=#{Hex(Verde)}><b>Setul întreg: +{Echipamentul.BonusSet} armură.</b></color> Cu tot setul, personajul arată altfel (desenul vine)."
-                     : $"Cu toate trei: +{Echipamentul.BonusSet} armură, iar personajul arată altfel.",
+            Text(tot ? $"<color=#{Hex(Verde)}><b>Setul întreg: +{Echipamentul.BonusSet} armură.</b></color>"
+                     : $"Cu toate trei: +{Echipamentul.BonusSet} armură.",
                  17f, Crem, new Vector2(x0, -606f), new Vector2(600f, 48f), TextAlignmentOptions.TopLeft);
-            Text($"<size=85%><i>Piesele și setul sunt provizorii, până le aduce povestea și negustorii.</i></size>", 15f, Stins,
+            Text($"", 15f, Stins,
                  new Vector2(x0, -656f), new Vector2(600f, 26f), TextAlignmentOptions.TopLeft);
             m_Mesaj = Text("", 16f, Rosu, new Vector2(x0, -690f), new Vector2(380f, 44f), TextAlignmentOptions.TopLeft);
         }
@@ -338,8 +338,8 @@ namespace FangsHonor.Sat
                 if (m_Tras != null) return;
                 c.color = p == null ? new Color(0.65f, 0.6f, 0.55f) : new Color(1.2f, 1.15f, 1.05f);
                 if (p != null)
-                    m_Ui.Fisa(p.nume, (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + (p.set != null ? $"\n<i>Din {p.set}.</i>" : "") +
-                                     (p.fixa ? "\n<i>E a lui; nu se schimbă aici.</i>" : loc.HasValue ? "\n<i>Trage-o în rucsac, sau un clic, ca s-o scoți.</i>" : $"\n<i>Se poartă la: {Echipamentul.NumeLoc[(int)p.loc].ToLowerInvariant()}. Trage-o acolo, sau un clic.</i>"));
+                    m_Ui.Fisa(p.nume, (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere + (p.set != null ? $"\n<i>Din „{p.set}”.</i>" : "") +
+                                     (p.fixa ? "\n<i>Nu se schimbă aici.</i>" : loc.HasValue ? "\n<i>Trage-o în rucsac, sau un clic, ca s-o scoți.</i>" : $"\n<i>Locul ei: {Echipamentul.NumeLoc[(int)p.loc].ToLowerInvariant()}. Trage-o acolo, sau un clic.</i>"));
                 else if (loc.HasValue) m_Ui.Fisa(Echipamentul.NumeLoc[(int)loc.Value], "Gol. Trage aici o piesă din rucsac.");
             };
             lm.iese = () => { c.color = p == null ? Gol : Color.white; m_Ui.Fisa(null, null); };
@@ -402,7 +402,7 @@ namespace FangsHonor.Sat
             {
                 if (tinta.loc.HasValue)
                 {
-                    if (tinta.loc.Value != t.piesa.loc) mesaj = $"„{t.piesa.nume}” nu se poartă acolo, ci la: {Echipamentul.NumeLoc[(int)t.piesa.loc].ToLowerInvariant()}.";
+                    if (tinta.loc.Value != t.piesa.loc) mesaj = $"„{t.piesa.nume}” nu se poartă acolo. Locul potrivit: {Echipamentul.NumeLoc[(int)t.piesa.loc].ToLowerInvariant()}.";
                     else Echipamentul.Pune(m_Ales, t.piesa, tinta.loc.Value);
                 }
                 else if (t.din.HasValue) Echipamentul.Scoate(m_Ales, t.din.Value);

@@ -2,9 +2,9 @@
 # țarcului, se poate pândi ce sperie caii (misiunea „Caii neliniștiți”, Surse/Satuc/misiuni.txt).
 fundal=Surse/Satuc/zone/grajduri.png|Surse/Satuc/zone/grajduri_noapte.png
 
-loc=gard_cai|Gardul țarcului|-
+loc=gard_cai|Gardul cailor|-
 contur=gard_cai|0.0000,0.4630 0.2083,0.4815 0.2135,0.6852 0.0000,0.6852
-vorbeste=gard_cai|Gardul țarcului|gard_cai
+vorbeste=gard_cai|Gardul cailor|gard_cai
 
 personaj=grajdar|Surse/Satuc/oameni/grajdar.png|0.27|0.94|0.42|5|21
 vorbeste=grajdar|Grăjdarul|grajdar

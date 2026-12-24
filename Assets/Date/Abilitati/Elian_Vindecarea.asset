@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Elian_Vindecarea
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: Vindecarea
-  descriere: "Lumina din palmele lui \xEEnchide r\u0103nile unui tovar\u0103\u0219, oriunde ar fi, sau ridic\u0103 unul c\u0103zut."
+  descriere: "Lumina din palmele lui \xEEnchide r\u0103nile unui aliat, oriunde ar fi, sau ridic\u0103 unul c\u0103zut."
   iconita: {fileID: 21300000, guid: 9bd17d5b6bff0104d9b0848668ffcdc4, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 73384191f4d19bc41900479cc4e89b48, type: 3}

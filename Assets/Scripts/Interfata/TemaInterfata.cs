@@ -108,7 +108,7 @@ namespace FangsHonor.Interfata
         public Sprite banda;
         [Tooltip("Sulul de pergament: opțiunile unui eveniment, o alegere din mai multe (cerut de autor, 24 decembrie 2026; 9-slice pe lățime).")]
         public Sprite bandaAlegere;
-        [Tooltip("Cureaua de piele vișinie cu capete de bronz: butoanele care fac ceva („Pornește”, „Dormiți”, „Fă rația”; 9-slice pe lățime).")]
+        [Tooltip("Cureaua de piele vișinie cu capete de bronz: butoanele care fac ceva („Pornește”, „Dormi”, „Fă rația”; 9-slice pe lățime).")]
         public Sprite bandaFapta;
         [Tooltip("Strălucirea de sub mouse a benzii albastre, a pergamentului și a pielii: fiecare cu 24 px mai mare de jur împrejur decât banda ei (9-slice pe lățime).")]
         public Sprite bandaSub, bandaAlegereSub, bandaFaptaSub;

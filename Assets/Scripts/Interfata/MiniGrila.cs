@@ -74,7 +74,7 @@ namespace FangsHonor.Interfata
                 m_Noi[i].color = a.dinLocuri[i] ? aur : Gol;
                 m_Ei[i].color = !a.peSine && a.peLocuri[i] ? tinta : Gol;
             }
-            m_EtichetaEi.text = a.peSine ? "pe sine" : a.peAliati ? "pe ai noștri" : m_PeCine;
+            m_EtichetaEi.text = a.peSine ? "pe sine" : a.peAliati ? "pe aliați" : m_PeCine;
             m_Toti.enabled = a.toateDeodata || a.peLinie;
             m_Toti.color = tinta;
         }

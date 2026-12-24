@@ -16,9 +16,9 @@ namespace FangsHonor.Lupta
 
         public static string Text(int vreme) => vreme switch
         {
-            1 => "Nu se vede departe: toți au 10 precizie mai puțin.",
-            2 => "Ploaia bate în ochi: toți au 5 precizie mai puțin.",
-            3 => "Toarnă: toți au 15 precizie și 1 viteză mai puțin.",
+            1 => "Nu se vede departe: −10 precizie la toți.",
+            2 => "Ploaia bate în ochi: −5 precizie la toți.",
+            3 => "Toarnă: −15 precizie și −1 viteză la toți.",
             _ => "Vreme bună: nicio schimbare în luptă.",
         };
     }

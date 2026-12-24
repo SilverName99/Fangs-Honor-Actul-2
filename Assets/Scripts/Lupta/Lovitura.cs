@@ -280,7 +280,7 @@ namespace FangsHonor.Lupta
                 var n = m_Numere[i];
                 var ri = arata[i];
                 n.text = ri.doarArata ? "" : ri.ratat ? "Ratat" : ri.oprit ? "Oprit" : ri.vindecat > 0 ? $"+{ri.vindecat}" : a.RefaceArmura ? (ri.armura > 0 ? $"+{ri.armura}" : "Întreagă")
-                       : !loveste ? (a.toateDeodata && i > 0 ? "" : a.efect == Efect.Orbit ? "Orbit" : a.efect == Efect.Ingrozit ? "Îngrozit" : a.efect == Efect.Vanat ? "Vânat" : "") : ri.dauna.ToString();   // on all at once: the word once
+                       : !loveste ? (a.toateDeodata && i > 0 ? "" : a.efect == Efect.Orbit ? "Orbire" : a.efect == Efect.Ingrozit ? "Groază" : a.efect == Efect.Vanat ? "Semnul vânătoarei" : "") : ri.dauna.ToString();   // on all at once: the word once
                 n.color = ri.ratat ? new Color(0.92f, 0.9f, 0.84f) : ri.oprit ? new Color(1f, 0.86f, 0.45f) : ri.vindecat > 0 ? new Color(0.55f, 0.95f, 0.45f)
                         : a.RefaceArmura ? LuptaPeRunde.CuloareArmura
                         : !loveste ? new Color(1f, 0.96f, 0.78f) : ri.critic ? new Color(1f, 0.62f, 0.14f) : new Color(0.96f, 0.22f, 0.12f);
@@ -333,7 +333,7 @@ namespace FangsHonor.Lupta
                 m_NumarAt.text = rr.ratat ? "Ratat" : rr.oprit ? "Oprit" : rr.dauna.ToString();
                 m_NumarAt.color = rr.ratat ? new Color(0.92f, 0.9f, 0.84f) : rr.oprit ? new Color(1f, 0.86f, 0.45f) : rr.critic ? new Color(1f, 0.62f, 0.14f) : new Color(0.96f, 0.22f, 0.12f);
                 m_NumarAt.fontSize = rr.ratat ? 11f : rr.oprit ? 14f : rr.critic ? 22f : 19f;
-                m_TextRip.text = "Riposta";
+                m_TextRip.text = "Ripostă";
                 m_TextRip.color = new Color(1f, 0.86f, 0.45f);
                 m_TextRip.fontSize = 14f;
                 m_UrmaRip.sprite = rip.cu.urma == TipUrma.Niciuna ? null : SpriteUrma(rip.cu);

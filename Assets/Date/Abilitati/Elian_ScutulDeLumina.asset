@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Elian_ScutulDeLumina
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "Scutul de lumin\u0103"
-  descriere: "Ridic\u0103 un scut de lumin\u0103 \xEEn fa\u021Ba unui tovar\u0103\u0219: opre\u0219te de tot urm\u0103toarea lovitur\u0103, apoi se sparge."
+  descriere: "Ridic\u0103 un scut de lumin\u0103 \xEEn fa\u021Ba unui aliat: opre\u0219te de tot urm\u0103toarea lovitur\u0103, apoi se sparge."
   iconita: {fileID: 21300000, guid: a24326ea9990d4440bdf9d8dbcbb2291, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 5d6e58e2a605f354cbb6b86d7a3d66e9, type: 3}

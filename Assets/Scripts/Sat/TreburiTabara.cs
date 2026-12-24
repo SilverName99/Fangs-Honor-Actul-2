@@ -58,19 +58,19 @@ namespace FangsHonor.Sat
         public static readonly Dictionary<Treaba, Info> Toate = new Dictionary<Treaba, Info>
         {
             [Treaba.Lemne] = new Info { nume = "Adună lemne", icon = "Lemne", cum = "Adună lemne pentru foc înainte de întuneric. Fără foc, odihna e mai slabă, iar fiarele găsesc tabăra mai ușor." },
-            [Treaba.Straja] = new Info { nume = "Stă de strajă", icon = "Straja", paza = 1, vegheaza = true, cum = "Veghează o parte din noapte: scade șansa unui atac. A doua zi e obosit." },
+            [Treaba.Straja] = new Info { nume = "Stă de strajă", icon = "Straja", paza = 1, vegheaza = true, cum = "Veghează o parte din noapte: scade șansa unui atac. De oboseală, a doua zi țintește mai prost." },
             [Treaba.Odihna] = new Info { nume = "Se odihnește", icon = "Odihna", odihneste = true, cum = $"Își reface puterile, iar o rană mică se vindecă puțin: +{OdihnaCuFoc} viață la foc, +{OdihnaFaraFoc} fără foc." },
 
             [Treaba.VorbaBuna] = new Info { nume = "Vorba bună", icon = "VorbaBuna", abilitate = true, cum = "Vale stă de vorbă cu fiecare la foc: crește încrederea în grup (+1 la fiecare)." },
-            [Treaba.UltimulDeStraja] = new Info { nume = "Ultimul de strajă", icon = "UltimulDeStraja", abilitate = true, paza = 2, vegheaza = true, cum = $"Vale veghează toată noaptea: tabăra e greu de surprins, iar ceilalți dorm mai bine (+{DormMaiBine} viață la odihnă). El nu se odihnește și a doua zi e obosit." },
+            [Treaba.UltimulDeStraja] = new Info { nume = "Ultimul de strajă", icon = "UltimulDeStraja", abilitate = true, paza = 2, vegheaza = true, cum = $"Vale veghează toată noaptea: tabăra e greu de surprins, iar ceilalți dorm mai bine (+{DormMaiBine} viață la odihnă). El nu se odihnește. De oboseală, a doua zi țintește mai prost." },
             [Treaba.Oblojirea] = new Info { nume = "Oblojirea", icon = "Oblojirea", abilitate = true, cum = $"Elian oblojește rănile tuturor: +{Oblojire} viață fiecăruia (+{OblojireCuFoc} la foc), mult mai mult decât odihna." },
             [Treaba.Musetel] = new Info { nume = "Ceaiul de mușețel", icon = "Musetel", abilitate = true, cum = "Un ceai pentru toți, dimineața: scoate otrava și sângerarea și alungă oboseala." },
             [Treaba.LaCeaun] = new Info { nume = "La ceaun", icon = "LaCeaun", abilitate = true, cum = "Finn gătește din puțin: în seara asta grupul folosește mai puține rații (una mai puțin la fiecare trei)." },
-            [Treaba.Iscoada] = new Info { nume = "Iscoada", icon = "Iscoada", abilitate = true, cum = "Finn cercetează împrejurimile: poate găsi monede sau ierburi de leac, ori vede ce vă așteaptă mâine. Lupta de a doua zi nu vă mai prinde pe nepregătite." },
+            [Treaba.Iscoada] = new Info { nume = "Iscoada", icon = "Iscoada", abilitate = true, cum = "Finn cercetează împrejurimile: poate găsi monede sau ierburi de leac, ori vede ce e mâine pe drum. Lupta de a doua zi nu mai prinde grupul pe nepregătite." },
             [Treaba.Vanatoarea] = new Info { nume = "Vânătoarea cu Ember", icon = "Vanatoarea", abilitate = true, cum = "Kaia și Ember vânează și aduc carne: rații (3–5 în pădure, 2–4 pe podiș, 1–3 în loc deschis)." },
-            [Treaba.Urmele] = new Info { nume = "Citește urmele", icon = "Urmele", abilitate = true, cum = "Kaia citește urmele din jur: arată ce fiare sunt pe drumul de mâine. Dacă le întâlniți, nu vă prind pe nepregătite." },
+            [Treaba.Urmele] = new Info { nume = "Citește urmele", icon = "Urmele", abilitate = true, cum = "Kaia citește urmele din jur: arată ce fiare sunt pe drumul de mâine. Dacă ies în cale, nu prind grupul pe nepregătite." },
             [Treaba.Povestea] = new Info { nume = "Povestea de la foc", icon = "Povestea", abilitate = true, cum = "Roderick spune o poveste din anii Străjii: crește încrederea celui mai neîncrezător și dă curaj tuturor a doua zi." },
-            [Treaba.StrajaVeteranului] = new Info { nume = "Straja veteranului", icon = "StrajaVeteranului", abilitate = true, paza = 2, vegheaza = true, cum = "Cea mai bună strajă: scade șansa unui atac cât două străji obișnuite. A doua zi e obosit." },
+            [Treaba.StrajaVeteranului] = new Info { nume = "Straja veteranului", icon = "StrajaVeteranului", abilitate = true, paza = 2, vegheaza = true, cum = "Cea mai bună strajă: scade șansa unui atac cât două străji obișnuite. De oboseală, a doua zi țintește mai prost." },
             [Treaba.Nicovala] = new Info { nume = "Nicovala de drum", icon = "Nicovala", abilitate = true, cum = "Bram îndreaptă și cârpește armurile: armura tuturor e din nou întreagă." },
             [Treaba.Ascutirea] = new Info { nume = "Ascuțirea", icon = "Ascutirea", abilitate = true, cum = $"Bram ascute armele tuturor: a doua zi lovesc mai tare (+{AscutitDauna}% daune)." },
         };
@@ -105,9 +105,9 @@ namespace FangsHonor.Sat
         /// <summary>What the land gives: wood (a forest the most), the beasts' chance to come at night.</summary>
         public static (float lemne, float atac, string cum) Locul(string teren) => teren switch
         {
-            "padure" => (1f, AtacPadure, "pădure: lemne din belșug"),
-            "podis" => (0.6f, AtacPodis, "podiș: câțiva copaci"),
-            _ => (0.35f, AtacDeschis, "loc deschis: puține lemne"),
+            "padure" => (1f, AtacPadure, "în pădure: lemne din belșug"),
+            "podis" => (0.6f, AtacPodis, "pe podiș: câțiva copaci"),
+            _ => (0.35f, AtacDeschis, "în loc deschis: puține lemne"),
         };
 
         /// <summary>The name to say (Elian without "Fratele").</summary>
@@ -191,7 +191,7 @@ namespace FangsHonor.Sat
             {
                 int brate = Mathf.Max(teren == "padure" ? 1 : 0, Mathf.RoundToInt(PricepereLemne(kv.Key) * loc.lemne * Random.Range(0.8f, 1.4f)));
                 Grupul.Lemne += brate;
-                n.linii.Add(brate > 0 ? $"{N(kv.Key)} a adunat {HartaSectorului.Cate(brate, "braț", "brațe")} de lemne. {Verde($"+{brate} lemne")}" : $"{N(kv.Key)} n-a găsit lemne uscate pe aici.");
+                n.linii.Add(brate > 0 ? $"{N(kv.Key)} a adunat lemne pentru foc. {Verde($"+{HartaSectorului.Cate(brate, "braț", "brațe")} de lemne")}" : $"{N(kv.Key)} n-a găsit lemne uscate pe aici.");
             }
             // the hunt with Ember
             if (Are(Treaba.Vanatoarea))
@@ -217,25 +217,26 @@ namespace FangsHonor.Sat
                 {
                     var cel = membri.Where(m => m.Viu).OrderBy(m => (float)m.viata / m.ViataMax).First();
                     int inainte = cel.viata;
+                    bool leac = cel.noptiOtrava > 0 || cel.noptiSangerare > 0;   // (used up on him even with his life full)
                     cel.viata = Mathf.Min(cel.ViataMax, cel.viata + 3);
                     if (cel.noptiOtrava > 0) cel.noptiOtrava = 0;
                     else if (cel.noptiSangerare > 0) cel.noptiSangerare = 0;
                     cel.ArataRanile();
-                    n.linii.Add($"Finn a găsit ierburi de leac și i le-a pus pe rană lui {N(cel)}. {Verde($"+{cel.viata - inainte} viață")}");
+                    n.linii.Add($"Finn a găsit ierburi de leac{(cel.viata == inainte && !leac ? " și le-a pus bine" : cel.fisa.nume == "Finn" ? " și și-a oblojit rana cu ele" : $" și i le-a pus pe rană lui {N(cel)}")}.{(cel.viata > inainte ? " " + Verde($"+{cel.viata - inainte} viață") : "")}");
                 }
                 else
                 {
                     var e = Calatoria.Prevede(ziuaMaine);
-                    n.linii.Add(e != null ? $"Finn a urcat pe un deal și a văzut ce vă așteaptă mâine: {e.titlu.ToLowerInvariant()}." : "Finn a urcat pe un deal: drumul de mâine pare liber.");
+                    n.linii.Add(e != null ? $"Finn a urcat pe un deal și a văzut ce e mâine pe drum: {e.titlu.ToLowerInvariant()}." : "Finn a urcat pe un deal: drumul de mâine pare liber.");
                 }
-                n.maine.Add("Lupta de mâine nu vă prinde pe nepregătite (iscoada lui Finn).");
+                n.maine.Add("Lupta de mâine nu prinde grupul pe nepregătite (iscoada lui Finn).");
             }
             if (Are(Treaba.Urmele))
             {
                 PregatitiFiare = true;
                 var e = Calatoria.Prevede(ziuaMaine);
-                n.linii.Add(Calatoria.CuFiare(e) ? $"Kaia a găsit urme proaspete: {e.titlu.ToLowerInvariant()} vă așteaptă pe drumul de mâine." : "Kaia n-a găsit urme de fiare pe drumul de mâine.");
-                n.maine.Add("Fiarele nu vă prind pe nepregătite (urmele citite de Kaia).");
+                n.linii.Add(Calatoria.CuFiare(e) ? $"Kaia a găsit urme proaspete pe drumul de mâine: {e.titlu.ToLowerInvariant()}." : "Kaia n-a găsit urme de fiare pe drumul de mâine.");
+                n.maine.Add("Fiarele nu prind grupul pe nepregătite (urmele citite de Kaia).");
             }
 
             // the fire
@@ -243,7 +244,7 @@ namespace FangsHonor.Sat
             if (n.arde)
             {
                 Grupul.Lemne--;
-                n.linii.Add($"Focul arde toată noaptea. {Rosu("−1 lemne")}");
+                n.linii.Add($"Focul arde toată noaptea. {Rosu("−1 braț de lemne")}");
             }
             else n.linii.Add(Rosu("Fără foc: o noapte rece, iar fiarele găsesc tabăra mai ușor."));
 
@@ -251,9 +252,9 @@ namespace FangsHonor.Sat
             int trebuie = RatiiNecesare(membri.Count, Are(Treaba.LaCeaun));
             int mancat = Calatoria.Tabara(trebuie);
             int flamanzi = trebuie - mancat;
-            if (Are(Treaba.LaCeaun)) n.linii.Add($"Finn a gătit la ceaun din puțin: {HartaSectorului.Cate(trebuie, "rație", "rații")} pentru {membri.Count}. {Rosu($"−{mancat} rații")}");
-            else n.linii.Add(flamanzi == 0 ? $"Cina în jurul focului. {Rosu($"−{HartaSectorului.Cate(mancat, "rație", "rații")}")}" : "");
-            if (flamanzi > 0) n.linii.Add(Rosu($"Nu ajung rațiile: {flamanzi} se culcă flămânzi (−{Flamand} viață)."));
+            if (Are(Treaba.LaCeaun)) n.linii.Add($"Finn a gătit la ceaun din puțin: {HartaSectorului.Cate(trebuie, "rație", "rații")} pentru {membri.Count} oameni. {Rosu($"−{HartaSectorului.Cate(mancat, "rație", "rații")}")}");
+            else n.linii.Add(flamanzi == 0 ? $"{(n.arde ? "Cina în jurul focului" : "Cina pe întuneric, fără foc")}. {Rosu($"−{HartaSectorului.Cate(mancat, "rație", "rații")}")}" : "");
+            if (flamanzi > 0) n.linii.Add(Rosu($"Nu ajung rațiile: {(flamanzi == 1 ? "unul se culcă flămând" : $"{flamanzi} se culcă flămânzi")} (−{Flamand} viață)."));
             var flamand = membri.Skip(membri.Count - flamanzi).ToList();
 
             // the abilities at the fire
@@ -271,26 +272,26 @@ namespace FangsHonor.Sat
             if (Are(Treaba.VorbaBuna))
             {
                 foreach (var m in membri.Where(m => m.fisa.nume != "Vale")) Grupul.CresteIncrederea(m.fisa.nume, 1);
-                n.linii.Add($"Vale a stat de vorbă cu fiecare la foc. {Verde("încrederea crește")}");
+                n.linii.Add($"Vale a stat de vorbă cu fiecare la foc. {Verde("(încrederea crește)")}");
             }
             if (Are(Treaba.Povestea))
             {
                 var cel = membri.Where(m => m.fisa.nume != "Vale").OrderBy(m => Grupul.IncredereaLui(m.fisa.nume)).FirstOrDefault();
                 if (cel != null) Grupul.CresteIncrederea(cel.fisa.nume, 1);
                 Curaj = true;
-                n.linii.Add($"Roderick a povestit despre iernile de la Strajă{(cel != null ? $"; {N(cel)} a ascultat cu ochii mari" : "")}. {Verde("curaj pentru mâine")}");
-                n.maine.Add($"Curaj: țintiți mai bine în luptele de mâine (+{CurajPrecizie} precizie).");
+                n.linii.Add($"Roderick a povestit despre iernile de la Strajă{(cel != null ? $"; {N(cel)} a ascultat cu ochii mari" : "")}. {Verde("(curaj pentru mâine)")}");
+                n.maine.Add($"Curaj: toți țintesc mai bine în luptele de mâine (+{CurajPrecizie} precizie).");
             }
             if (Are(Treaba.Nicovala))
             {
                 foreach (var m in membri) m.armura = m.ArmuraMax;
-                n.linii.Add($"Bram a bătut armurile pe nicovala de drum: sunt din nou întregi. {Verde("armura refăcută")}");
+                n.linii.Add($"Bram a bătut armurile pe nicovala de drum: sunt din nou întregi. {Verde("(armura refăcută)")}");
             }
             if (Are(Treaba.Ascutirea))
             {
                 Ascutit = true;
                 n.linii.Add("Bram a ascuțit toate armele până după miezul nopții.");
-                n.maine.Add($"Armele ascuțite: loviți mai tare mâine (+{AscutitDauna}% daune).");
+                n.maine.Add($"Armele ascuțite: toți lovesc mai tare mâine (+{AscutitDauna}% daune).");
             }
 
             // the night: the beasts, perhaps
@@ -346,10 +347,10 @@ namespace FangsHonor.Sat
                     m.noptiSangerare = m.noptiOtrava = 0;
                     m.ArataRanile();
                 }
-                n.linii.Add($"Dimineața, Elian a fiert ceai de mușețel pentru toți. {Verde("fără otravă, sângerare și oboseală")}");
+                n.linii.Add($"Dimineața, Elian a fiert ceai de mușețel pentru toți. {Verde("(fără otravă, sângerare sau oboseală)")}");
             }
             var obositi = membri.Where(m => m.obosit).Select(N).ToList();
-            if (obositi.Count > 0) n.maine.Add($"{string.Join(", ", obositi)} {(obositi.Count > 1 ? "sunt obosiți" : "e obosit")} după strajă: țintesc mai prost mâine (−{ObositPrecizie} precizie).");
+            if (obositi.Count > 0) n.maine.Add($"{string.Join(", ", obositi)} {(obositi.Count > 1 ? "sunt obosiți" : "e obosit")} după strajă: {(obositi.Count > 1 ? "țintesc" : "țintește")} mai prost mâine (−{ObositPrecizie} precizie).");
             var raniti = membri.Where(m => m.noptiSangerare > 0 || m.noptiOtrava > 0).Select(N).ToList();
             if (raniti.Count > 0) n.maine.Add($"{string.Join(", ", raniti)}: rana încă sângerează sau e otrăvită.");
             n.linii.RemoveAll(string.IsNullOrEmpty);

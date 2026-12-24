@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Finn_CutitulOtravit
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "Cu\u021Bitul otr\u0103vit"
-  descriere: "Finn arunc\u0103 un cu\u021Bit cu v\xE2rful otr\u0103vit spre un inamic, oriunde: daune mici, dar otrava \xEEi ia via\u021B\u0103 la \xEEnceputul fiec\u0103rei ture, trei ture, \u0219i trece prin armur\u0103. De oriunde."
+  descriere: "Finn arunc\u0103 un cu\u021Bit cu v\xE2rful otr\u0103vit spre un inamic, oriunde: daune mici, dar otrava \xEEi ia via\u021B\u0103 la \xEEnceputul fiec\u0103rei ture a lui, trei runde, \u0219i trece prin armur\u0103. De oriunde."
   iconita: {fileID: 21300000, guid: 38d837d00ce688d43b420f721817199e, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 514b3f9a8943adf4284a637dd35f661e, type: 3}

@@ -5,19 +5,19 @@
 # misiune=<id>|<titlul>|<despre ce e>|<1 = principală>
 # pas=<id misiune>|<ce e de făcut>|<semnele care îl bifează, despărțite prin virgulă>
 
-misiune=scrisoarea|Scrisoarea boierului|Boierul sătucului v-a dat o scrisoare pecetluită pentru sfatul regelui: cât le dă sătucul orcilor ca să fie lăsat în pace și ce au văzut mesagerii lui pe drum.|0
-pas=scrisoarea|Primiți scrisoarea boierului.|scrisoare
-pas=scrisoarea|Duceți-o la Altaris, la sfatul regelui.|ajuns_altaris
+misiune=scrisoarea|Scrisoarea boierului|Boierul sătucului ne-a dat o scrisoare pecetluită pentru sfatul regelui. Scrie în ea cât le dă sătucul orcilor ca să fie lăsat în pace și ce au văzut mesagerii lui pe drum.|0
+pas=scrisoarea|Primim scrisoarea boierului.|scrisoare
+pas=scrisoarea|O ducem la Altaris, la sfatul regelui.|ajuns_altaris
 
 misiune=mesagerul|Mesagerul care nu s-a întors|Fratele arcașei a plecat spre Altaris acum o lună, cu vestea despre orci, și nu s-a mai întors. Ea vrea să afle ce s-a întâmplat cu el.|0
-pas=mesagerul|Întrebați-o pe hangiță când a plecat ultimul mesager.|stiu_plecarea
-pas=mesagerul|Citiți tabla mesagerilor, pe peretele casei mesagerilor.|tabla
-pas=mesagerul|Spuneți-i arcașei ce ați aflat.|mesagerul_gata
+pas=mesagerul|O întrebăm pe hangiță când a plecat ultimul mesager.|stiu_plecarea
+pas=mesagerul|Citim tabla mesagerilor, de pe peretele casei lor.|tabla
+pas=mesagerul|Îi spunem arcașei ce am aflat.|mesagerul_gata
 
-misiune=zimbracul|Zimbracul promis|Zimbracul pe care vi-l dă boierul era promis orcilor, ca bir. Crescătoarea se teme de ce vor face orcii când vin după el.|0
-pas=zimbracul|Vorbiți cu boierul despre bir.|stiu_birul
-pas=zimbracul|Spuneți-i crescătoarei ce ați hotărât.|zimbracul_gata
+misiune=zimbracul|Zimbracul promis|Zimbracul pe care ni-l dă boierul era promis orcilor, ca bir. Crescătoarea se teme de ce vor face orcii când vin după el.|0
+pas=zimbracul|Vorbim cu boierul despre bir.|stiu_birul
+pas=zimbracul|Îi spunem crescătoarei ce am hotărât.|zimbracul_gata
 
-misiune=caii|Caii neliniștiți|De câteva nopți, caii regelui nu se mai liniștesc. Grăjdarul crede că ceva dă târcoale țarcului.|0
-pas=caii|Veniți noaptea la gardul țarcului (după ora 21).|urme_vazute
-pas=caii|Spuneți-i grăjdarului ce ați găsit.|caii_gata
+misiune=caii|Caii neliniștiți|De câteva nopți, caii regelui nu se mai liniștesc. Grăjdarul crede că ceva dă târcoale grajdurilor.|0
+pas=caii|Mergem noaptea la gardul cailor, la Grajdurile regelui (între 21 și 5).|urme_vazute
+pas=caii|Îi spunem grăjdarului ce am găsit.|caii_gata

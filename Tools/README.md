@@ -188,7 +188,15 @@ Intervalele sunt scrise în unealtă (`ETALON`), măsurate pe imaginile din `Sur
 
 `taie_piesa.py <ieșire> --spec <harta.txt> --loc <id>` (sau `--harta`, `--noapte`, `--contur`) taie o clădire dintr-o hartă pictată dintr-o bucată, după conturul locului, ziua și noaptea, cu marginea moale (`--pana`) sau zdrențuită (`--zdrente`), și scrie rândul `piesa=` care o pune exact peste locul ei. Dă și bucata de pornire pentru o piesă trecută printr-un model.
 
-`noapte_ca_baum.py zi.png noapte.png --pereche <zi Baum> <noapte Baum>` face noaptea unei imagini de zi noi, exact peste ea, cu culorile învățate dintr-o pereche zi–noapte a Baumului (zona tavernei, piesa tavernei): albastru-închis, cu geamurile stinse, cu umbrele mari ale soarelui netezite, cu tonurile nopții din pereche și cu stele pe cer. `--luminat x0,y0,x1,y1` (o cutie strânsă pe fiecare geam sau felinar) face varianta cu geamurile aprinse și cu lumina revărsată în jur, ca taverna cât e deschisă. Merge și pe o piesă cu fundal străveziu. E o noapte recolorată, nu luminată din nou.
+`noapte_ca_baum.py zi.png noapte.png --reteta <rețeta.txt>` (sau `--pereche <zi Baum> <noapte Baum>`) face noaptea unei imagini de zi noi, exact peste ea, cu culorile, tonurile și contrastul învățate dintr-o pereche zi–noapte a Baumului (zona tavernei, piesa tavernei). Întâi scoate soarele din zi, apoi recolorează:
+- `neteda=<poligon>` aduce la aceeași lumină un acoperiș, o curte, un horn pe care soarele le împarte în două; `egal=<A> ~ <B>` aduce un perete însorit la lumina altuia; `petic=` și `linie=` șterg umbrele subțiri;
+- geamurile și felinarele aprinse ziua le găsește și le stinge singură; `geam=` și `nu-geam=` corectează;
+- cerul merge până la linia dealurilor, iar `departe=<poligon>` face din dealuri și copaci siluete închise; un cer plumburiu se trage de mână, cu `cer=<poligon>`;
+- `--verifica <imagine>` arată pe zi tot ce a găsit. Merge și pe o piesă cu fundal străveziu.
+
+Rețeta stă lângă imagine (`Surse/Satuc/nou/zone/han_noapte.txt` e exemplul întreg). Cifrele nu prind petele și muchiile arse: fiecare noapte se privește și luminată de două ori, la 1:1.
+
+`noapte_luminata.py noapte.png iesire.png --zi zi.png --textura <ziua fără soare> --lumini <lumini.txt>` aprinde un loc cât e deschis (hanul, 18–23), ca taverna luminată a Actului 1. În fișierul de lumini, câte un rând: `geam=` (un geam aprins), `cade=` (lumina care cade pe o masă, o treaptă, un stâlp), `fara=` (ce rămâne neluminat, în față), `din=` (lumina luată dintr-o altă imagine care stă exact peste cadru). Restul imaginii rămâne pixel cu pixel noaptea. Textura o scrie `noapte_ca_baum.py --textura`. Exemplu: `Surse/Satuc/nou/zone/han_lumini.txt`.
 
 `margine_curata.py intrare.png iesire.png [--strange 1]` scoate dunga albicioasă pe care modelul o lasă uneori pe conturul unei imagini cu fundal străveziu: doar pixelii de margine mai deschiși și mai spălăciți decât interiorul de lângă ei își iau culoarea de la el. Firele de păr rămân neatinse. După ea vine `curata_desen.py`.
 

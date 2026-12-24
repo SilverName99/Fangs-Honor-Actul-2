@@ -134,7 +134,7 @@ namespace FangsHonor.Sat
             public string id, nume, intrebare;
             [Tooltip("Al cui portret (gol = al lui); „-” = fără portret.")]
             public string portret;
-            [Tooltip("Ultima alegere din meniu (gol = „La revedere.”; la locuri, „Plecați.”).")]
+            [Tooltip("Ultima alegere din meniu (gol = „La revedere.”; la locuri, „Pleacă”).")]
             public string iesire;
         }
 
@@ -245,6 +245,11 @@ namespace FangsHonor.Sat
 
         /// <summary>Someone has something to say now (a dialogue, or a talk whose conditions hold).</summary>
         public static bool AreCeSpune(string cine) => Instanta != null && (Instanta.OmCu(cine) != null && Instanta.starturi.Any(s => s.cine == cine && Povestea.Indeplinite(s.cere)) || Gaseste(cine) != null);
+
+        /// <summary>A place with a talk (the notice board, the horses' fence, the mill), not somebody: one leaves it with
+        /// "Pleacă", a person with "La revedere." (the glossary).</summary>
+        public static bool ELoc(string cine) => Instanta != null &&
+            (Instanta.OmCu(cine)?.iesire == "Pleacă" || Gaseste(cine) is Discutie d && d.optiuni.Any(o => o.text == "Pleacă"));
 
         static Discutie Gaseste(string cine) =>
             Instanta == null ? null : Instanta.discutii.FirstOrDefault(d => d.cine == cine && Povestea.Indeplinite(d.cere));

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Zdrobitor
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: Zdrobitorul
-  descriere: "Un orc uria\u0219, cu ciocanul: \xEEncet, dar love\u0219te greu."
+  descriere: "Un orc uria\u0219, cu ciocanul: se mi\u0219c\u0103 \xEEncet, dar love\u0219te greu."
   fata: {fileID: 21300000, guid: 46ed6de88dc51f546ba892045d66f810, type: 3}
   portret: {fileID: 21300000, guid: 46ed6de88dc51f546ba892045d66f810, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
   m_Name: Kaia_Lovitura
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
-  nume: Glaiva
-  descriere: "Arunc\u0103 glaiva spre un inamic, oriunde ar fi; glaiva se \xEEntoarce la ea."
+  nume: Glaive-ul
+  descriere: "Arunc\u0103 glaive-ul spre un inamic, oriunde ar fi, iar arma se \xEEntoarce la ea."
   iconita: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: 48f1bb6676ccdad49aa67833d5cdcaf3, type: 3}

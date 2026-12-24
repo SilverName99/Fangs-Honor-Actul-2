@@ -70,7 +70,7 @@ namespace FangsHonor.Interfata
             Ui.Pune(m_Carte, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(k_L, k_H), new Vector2(0f, 20f));
 
             // left page: the faces, name and numbers, the active abilities, the explanation
-            var titlu = Text("Titlu", "Grupul", 34f, new Vector2(170f, -86f), new Vector2(540f, 44f), TextAlignmentOptions.Center);
+            var titlu = Text("Titlu", "Grup", 34f, new Vector2(170f, -86f), new Vector2(540f, 44f), TextAlignmentOptions.Center);
             titlu.font = m_Tema.FontTitlu;
             titlu.fontStyle = FontStyles.Bold;
             m_Fete = Ui.Nou("Fete", m_Carte);
@@ -119,10 +119,10 @@ namespace FangsHonor.Interfata
             Ui.Pune((RectTransform)m_DetGrila.transform, new Vector2(0f, 1f), new Vector2(0f, 1f), ((RectTransform)m_DetGrila.transform).sizeDelta, new Vector2(412f, -726f));
 
             // right page: all his abilities
-            var t2 = Text("Titlu2", "Abilitățile", 34f, new Vector2(790f, -86f), new Vector2(560f, 44f), TextAlignmentOptions.Center);
+            var t2 = Text("Titlu2", "Abilități", 34f, new Vector2(790f, -86f), new Vector2(560f, 44f), TextAlignmentOptions.Center);
             t2.font = m_Tema.FontTitlu;
             t2.fontStyle = FontStyles.Bold;
-            Text("Ajutor", "Clic pe una știută: activă sau nu. Cele cu lacăt se învață pe drum.", 16f, new Vector2(800f, -128f), new Vector2(540f, 26f), TextAlignmentOptions.Center).fontStyle = FontStyles.Italic;
+            Text("Ajutor", "Un clic pe una știută: activă sau nu. Cele cu lacăt se învață pe drum.", 16f, new Vector2(800f, -128f), new Vector2(540f, 26f), TextAlignmentOptions.Center).fontStyle = FontStyles.Italic;
             for (int i = 0; i < 8; i++)
             {
                 var c = new Carta();
@@ -213,7 +213,7 @@ namespace FangsHonor.Interfata
             var f = l != null ? l.fisa : null;
             m_Nume.text = f != null ? (grup.Count > 1 ? $"{f.nume} <size=70%>({grup.IndexOf(l) + 1})</size>" : f.nume) : "";
             m_Cifre.text = f != null
-                ? $"Viață {l.viata}/{l.viataMax}  ·  Armură {l.Armura}{(f.armuraPeNivel > 0 ? $" <size=80%>(nivelul {f.NivelArmura})</size>" : "")}  ·  Viteză {l.Viteza}\nPrecizie {l.Precizie}  ·  Eschivă {l.Eschiva}  ·  Critic {l.Critic}%  ·  Daune {l.DauneMin}–{l.DauneMax}"
+                ? $"Viață {l.viata}/{l.viataMax} · Armură {l.Armura}{(f.armuraPeNivel > 0 ? $" <size=80%>(nivelul {f.NivelArmura})</size>" : "")} · Viteză {l.Viteza}\nPrecizie {l.Precizie} · Eschivă {l.Eschiva} · Critic {l.Critic}% · Daune {l.DauneMin}–{l.DauneMax}"
                 : "";
             for (int i = 0; i < 4; i++)
             {
@@ -255,9 +255,9 @@ namespace FangsHonor.Interfata
             m_DetImagine.sprite = img;
             m_DetImagine.enabled = img != null;
             bool stie = m_Ales != null && m_Ales.fisa.Stie(a);
-            m_DetTitlu.text = a.nume + (a.deHotarat ? "  <size=60%><color=#7a5a3a>(provizorie)</color></size>" : "");
+            m_DetTitlu.text = a.nume + (a.deHotarat ? "" : "");
             var s = InterfataLupta.TextAbilitate(a, m_Ales, true);
-            if (a.efect == Efect.Aparat) s += "\nȚine până la tura lui următoare.";
+            if (a.efect == Efect.Aparat) s += "\nȚine până la tura următoare.";
             else if (a.efect == Efect.ScutLumina) s += "\nȚine până oprește o lovitură.";
             else if (a.efect != Efect.Niciunul && a.efectRunde > 0) s += $"\nȚine {a.efectRunde} {(a.efectRunde == 1 ? "rundă" : "runde")}.";
             if (!stie) s += $"\n<color=#8a2a1a><i>Neînvățată. {a.seInvata}</i></color>";
@@ -279,7 +279,7 @@ namespace FangsHonor.Interfata
             }
             else
             {
-                if (l.active.Count >= 4) { m_Mesaj.text = "Are deja 4 active: scoate una întâi (clic pe ea)."; return; }
+                if (l.active.Count >= 4) { m_Mesaj.text = "Are deja 4 active: scoate întâi una (un clic pe ea)."; return; }
                 l.active.Add(a);
                 l.active.Sort((x, y) => l.fisa.abilitati.IndexOf(x).CompareTo(l.fisa.abilitati.IndexOf(y)));
                 m_Mesaj.text = "";

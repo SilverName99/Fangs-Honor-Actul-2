@@ -20,8 +20,8 @@ p=fierar|06:00|12:00|Bram lucrează afară
 p=fierar|14:00|18:00|Bram lucrează afară
 p=fierar|18:00|22:00|Bram lucrează înăuntru
 p=fierar|22:00|06:00|Bram doarme
-p=biserica|05:00|08:00|Fratele Elian tămâie
-p=biserica|08:00|14:00|Fratele Elian stă pe bancă, privește altarul
+p=biserica|05:00|08:00|Fratele Elian aprinde tămâia
+p=biserica|08:00|14:00|Fratele Elian stă pe bancă și privește altarul
 p=biserica|10:00|14:00|Roderick se roagă pentru fratele lui
 p=biserica|14:00|23:00|Fratele Elian citește pe scări
 p=biserica|23:00|05:00|Fratele Elian doarme pe o bancă
@@ -31,10 +31,10 @@ p=poarta|00:00|24:00|Poarta e liberă
 p=padure|05:00|10:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
 p=padure|10:00|14:00|Kaia și Ember sunt la vânătoare|fara=kaia_plecata
 p=padure|14:00|05:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
-p=padure|00:00|24:00|Locul de campare e gol: Kaia a plecat la Străjeri|semn=kaia_plecata
+p=padure|00:00|24:00|E gol: Kaia a plecat la Străjeri|semn=kaia_plecata
 #
 # pe Marginea satului
-p=casa_finn|06:00|08:00|Finn face focul, are grijă de mama lui
+p=casa_finn|06:00|08:00|Finn face focul și are grijă de mama lui
 p=casa_finn|13:00|23:00|Finn e acasă
 p=casa_finn|06:00|23:00|Marta e acasă
 p=casa_finn|10:00|14:00|Lina se joacă în fața casei
@@ -42,7 +42,7 @@ p=casa_finn|23:00|06:00|Familia lui Finn doarme
 p=coliba|05:00|23:00|Bătrâna Morwen e printre ierburi
 p=coliba|14:00|18:00|Lina o ajută la plante
 p=coliba|23:00|05:00|Bătrâna Morwen doarme
-p=contrabandist|18:00|03:00|Poate e Jarek
+p=contrabandist|18:00|03:00|Jarek, poate
 #
 # pe uși
 p=bucatarie|07:00|11:00|Miriam face micul dejun
@@ -58,7 +58,7 @@ p=fierar_interior|18:00|22:00|Bram lucrează înăuntru
 p=fierar_interior|22:00|06:00|Bram doarme
 p=fierar_interior|12:00|14:00|Bram e la tavernă
 p=fierar_camera|22:00|06:00|Bram doarme
-p=biserica_interior|05:00|08:00|Fratele Elian tămâie
+p=biserica_interior|05:00|08:00|Fratele Elian aprinde tămâia
 p=biserica_interior|08:00|14:00|Fratele Elian stă pe bancă
 p=biserica_interior|10:00|14:00|Roderick se roagă
 p=biserica_interior|23:00|05:00|Fratele Elian doarme pe o bancă
@@ -66,19 +66,20 @@ p=casa_finn_interior|06:00|23:00|Marta e acasă
 p=casa_finn_interior|23:00|06:00|Familia lui Finn doarme
 p=coliba_interior|05:00|23:00|Bătrâna Morwen e printre ierburi
 p=coliba_interior|23:00|05:00|Bătrâna Morwen doarme
-p=contrabandist_interior|18:00|03:00|Poate e Jarek
-p=padure_campsite|05:00|10:00|Kaia și Ember, dimineața
-p=padure_campsite|10:00|14:00|Kaia și Ember sunt la vânătoare
-p=padure_campsite|14:00|05:00|Kaia și Ember
+p=contrabandist_interior|18:00|03:00|Jarek, poate
+p=padure_campsite|05:00|10:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
+p=padure_campsite|10:00|14:00|Kaia și Ember sunt la vânătoare|fara=kaia_plecata
+p=padure_campsite|14:00|05:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
+p=padure_campsite|00:00|24:00|E gol: Kaia a plecat la Străjeri|semn=kaia_plecata
 #
 # pe harta Aldenorului: fișa sectorului
-p=sector7|00:00|23:59|Al lui Baum, la capătul de răsărit al drumului mare, sub Munții Străjii.
+p=sector7|00:00|23:59|Baum și împrejurimile lui, la capătul de răsărit al drumului mare, sub Munții Străjii.
 p=sector1|00:00|23:59|Portul cu far de la vărsarea râului, cu scheletul uriaș al unei fiare de mare pe plajă.
-p=sector2|00:00|23:59|Hotarul cu pădurea elfilor de pădure, ținut de copacii de argint și de pietrele albe.
+p=sector2|00:00|23:59|Hotarul cu Sylvareth, pădurea elfilor, ținut de copacii de argint și de pietrele albe.
 p=sector3|00:00|23:59|Mina din munții de la izvoarele râului, cu cristale care lucesc în stâncă.
-p=sector4|00:00|23:59|Orașul dragonilor oamenilor și cetatea Ordinului Flăcării.
+p=sector4|00:00|23:59|Orașul călăreților de dragoni și cetatea Ordinului Flăcării.
 p=sector5|00:00|23:59|Lanuri, podgorii și sătuce pe drumul mare, cu o cetate lângă statuia regelui Aldric și cu turmele de zimbraci.
-p=sector6|00:00|23:59|Valea de sub Caldrath: lanuri și păduri, o cetate mică și două sătuce, pe drumul care urcă spre orașul dragonilor.
+p=sector6|00:00|23:59|Valea de sub Caldrath: lanuri și păduri, o cetate mică și două sătuce, pe drumul care urcă spre orașul călăreților de dragoni.
 p=altaris|00:00|23:59|Capitala, pe insula dintre brațele râului, cu cele trei ziduri. Spre ea merge convoiul orcilor.
 # sătucul cu cai (PROVIZORIU, propus de Claude): cine e în fiecare loc
 p=han|06:00|23:00|Hangița e la han: rații, un pat, vești.
@@ -86,4 +87,3 @@ p=posta|07:00|19:00|Arcașa trage cu arcul în ținte.
 p=grajduri|05:00|21:00|Grăjdarul e la grajduri.
 p=tarc|06:00|19:00|Crescătoarea e la țarcul zimbracilor.
 p=conac|08:00|20:00|Boierul e în curte.
-p=conac|07:00|22:00|Kaia și Ember vă așteaptă în curte.

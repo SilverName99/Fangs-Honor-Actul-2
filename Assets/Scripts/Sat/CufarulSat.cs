@@ -125,7 +125,7 @@ namespace FangsHonor.Sat
 
             // the titles above the sheets: Georgia 700, small capitals, gold, with a shadow
             if (m_CuCufar) TitluMare("Cufărul", 567f, 92f);
-            TitluMare("Inventar", 1352f, 93f);
+            TitluMare("Rucsacul", 1352f, 93f);
 
             m_FoaieRucsac = Foaie("Rucsac", 1358f, 875f, false);
             if (m_CuCufar) m_FoaieCufar = Foaie("Cufar", 562f, 875f, true);
@@ -297,7 +297,7 @@ namespace FangsHonor.Sat
                 y += 10f * k;
                 // what can be done with it, in a row at the bottom
                 var butoane = new List<(string, System.Action)>();
-                if (cufar) butoane.Add(("Ia în inventar", () => { if (!Rucsacul.DinCufar(l)) Toast("Nu e loc în rucsac."); m_Ales = null; Refa(); }));
+                if (cufar) butoane.Add(("Ia în rucsac", () => { if (!Rucsacul.DinCufar(l)) Toast("Nu e loc în rucsac."); m_Ales = null; Refa(); }));
                 else
                 {
                     if (m_CuCufar) butoane.Add(("În cufăr", () => { if (!Rucsacul.InCufar(l)) Toast("Cufărul e plin."); m_Ales = null; Refa(); }));
@@ -361,12 +361,12 @@ namespace FangsHonor.Sat
         // "Ia-l" and "Lasă-l" (Act 1's sheet buttons: 20 × 42 of room, Georgia 700 31)
         float DeLuat(RectTransform f, string id, int cate, float pad, float y, float lat)
         {
-            string text = $"N-ai loc pentru: {Rucsacul.Nume(id)} ×{cate}. Aruncă sau mută ceva, apoi ia-l.";
+            string text = $"N-ai loc pentru: {Rucsacul.Nume(id)} ×{cate}. Aruncă sau mută ceva, apoi {(cate == 1 ? "ia-l" : "ia-le")}.";
             float px = 18f * k, py = 14f * k;
             var chenar = Cutie(f, "De luat", Forme().chenarPunctat, true, new Color(138f / 255f, 106f / 255f, 62f / 255f), 10f);
             float yy = py + Paragraf(chenar, text, 26f * k, Maro, false, 1.25f, lat - 2f * px, px, py) + 14f * k;
             bool incape = Rucsacul.Incape(id, cate) > 0;
-            var ia = ButonMic(chenar, "Ia-l", 31f * k, 42f * k, 20f * k);
+            var ia = ButonMic(chenar, cate == 1 ? "Ia-l" : "Ia-le", 31f * k, 42f * k, 20f * k);
             Ui.Pune(ia, Vector2.up, Vector2.up, ia.sizeDelta, new Vector2(px, -yy));
             if (incape) LaMouse.Pe(ia.gameObject).clic += () =>
             {
@@ -380,7 +380,7 @@ namespace FangsHonor.Sat
                 foreach (var g in ia.GetComponentsInChildren<Graphic>()) g.color = new Color(g.color.r, g.color.g, g.color.b, 0.45f);
                 LaMouse.Pe(ia.gameObject).clic += () => Toast("Tot nu e loc.");
             }
-            var lasa = ButonMic(chenar, "Lasă-l", 31f * k, 42f * k, 20f * k);
+            var lasa = ButonMic(chenar, cate == 1 ? "Lasă-l" : "Lasă-le", 31f * k, 42f * k, 20f * k);
             Ui.Pune(lasa, Vector2.up, Vector2.up, lasa.sizeDelta, new Vector2(px + ia.sizeDelta.x + 14f * k, -yy));
             LaMouse.Pe(lasa.gameObject).clic += () => { Rucsacul.LasaDeLuat(id); Refa(); };
             float h = yy + Mathf.Max(ia.sizeDelta.y, lasa.sizeDelta.y) + py;

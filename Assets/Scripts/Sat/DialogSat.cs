@@ -276,7 +276,11 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- one line, and the choices under it
 
-        void Arata(PovesteaSat.Replica r, List<PovesteaSat.Alegere> alegeri)
+        // the hamlet's talks mix the telling (Vale's: "Boierul ne privește lung...") with what the man says, between
+        // „ ”; when the text starts with the telling, his name plate hides, or it would seem that he tells it
+        static bool Povestire(string text) => !string.IsNullOrEmpty(text) && !text.TrimStart().StartsWith("„");
+
+        void Arata(PovesteaSat.Replica r, List<PovesteaSat.Alegere> alegeri, bool faraNume = false)
         {
             bool vale = r != null && r.cine == "vale";
             if (r != null)
@@ -293,7 +297,7 @@ namespace FangsHonor.Sat
             Portret(m_Dreapta, m_DreaptaRt, dreapta != null && dreapta != "vale" ? m_P.PortretAl(dreapta, m_InDreapta != null ? m_EmotieDreapta : "normal") : null,
                      false, vale || r == null || string.IsNullOrEmpty(r.cine));
 
-            bool cuNume = r != null && !string.IsNullOrEmpty(r.cine);
+            bool cuNume = !faraNume && r != null && !string.IsNullOrEmpty(r.cine);
             m_NumePlaca.gameObject.SetActive(cuNume);
             m_Nume.text = cuNume ? NumeAl(r.cine) : "";
             m_Text.text = r == null ? "" : r.text;
@@ -349,7 +353,7 @@ namespace FangsHonor.Sat
             string semn = a.semn == "nou" ? $"  <color=#FFCF4A><size=115%><b>!</b></size></color>"
                         : a.semn == "gata" ? $"  <color=#FFCF4A><size=115%><b>?</b></size></color>"
                         : a.semn == "lucru" ? $"  <color=#B9B9B9><size=115%><b>?</b></size></color>" : "";
-            string text = $"{i + 1}. {a.text}{semn}" + (poate ? "" : $" <size=80%><i>({deCeNu})</i></size>");
+            string text = $"{i + 1}. {a.text}{semn}" + (poate ? "" : $" <size=80%><i>· {deCeNu}</i></size>");
             var t = Ui.Text("Text", rt, text, 28f, poate ? Crem : new Color(0.7f, 0.66f, 0.6f), TextAlignmentOptions.MidlineLeft, FonturiActul1.Georgia(m_Tema.font));
             t.richText = true;
             t.textWrappingMode = TextWrappingModes.NoWrap;
@@ -441,7 +445,7 @@ namespace FangsHonor.Sat
                 m.obosit = false;
             }
             int ziua = mz.Ziua + (ora < 7f ? 0 : 1);
-            m_Primite.Add(($"Convoiul orcilor mai are cam {Grupul.ZileConvoi(ziua)} de zile până la Altaris", false));
+            m_Primite.Add(($"Convoiul orcilor mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")} până la Altaris", false));
         }
 
         void SpunePrimite()
@@ -579,18 +583,18 @@ namespace FangsHonor.Sat
                 var alegeri = optiuni.Select(o => new PovesteaSat.Alegere { text = o.text, cere = o.cere }).ToList();
                 if (alegeri.Count == 0)
                 {
-                    Arata(r, null);
+                    Arata(r, null, Povestire(d.text));
                     yield return AsteaptaContinua();
                     break;
                 }
-                Arata(r, alegeri);
+                Arata(r, alegeri, Povestire(d.text));
                 yield return AsteaptaAlegerea();
                 var o2 = optiuni[m_Ales];
                 Efecte(o2.efecte);
                 SpunePrimite();
                 if (!string.IsNullOrEmpty(o2.urmare))
                 {
-                    Arata(new PovesteaSat.Replica { cine = d.cine, text = o2.urmare }, null);
+                    Arata(new PovesteaSat.Replica { cine = d.cine, text = o2.urmare }, null, Povestire(o2.urmare));
                     yield return AsteaptaContinua();
                 }
                 d = string.IsNullOrEmpty(o2.apoi) ? null : m_P.discutii.FirstOrDefault(x => x.id == o2.apoi.Trim());

@@ -97,7 +97,7 @@ namespace FangsHonor.Sat
                 if (!Calatoria.Vizibila(o)) continue;
                 string deCe = Calatoria.DeCeNu(o);
                 var optiune = o;
-                var b = Buton(deCe == null ? o.text : $"{o.text} <size=75%>({deCe})</size>", y, deCe == null, () => Alege(optiune));
+                var b = Buton(deCe == null ? o.text : $"{o.text} <size=75%>· {deCe}</size>", y, deCe == null, () => Alege(optiune));
                 y += 58f;
                 m_Butoane.Add(b);
             }
@@ -120,7 +120,8 @@ namespace FangsHonor.Sat
             foreach (var b in m_Butoane) Destroy(b);
             m_Butoane.Clear();
             var linii = Calatoria.Aplica(o, out float ore, out string lupta);
-            if (m_Jurnal) JurnalulDrumului.Scrie($"{m_E.titlu}. {o.text}: {o.urmare}");
+            // (a choice that nothing follows, like waiting at the bridge, leaves no line in the journal)
+            if (m_Jurnal && !string.IsNullOrEmpty(o.urmare)) JurnalulDrumului.Scrie($"{m_E.titlu}. {o.urmare}");
             Ore = ore;
             Lupta = lupta;
             Aleasa = o;

@@ -1,0 +1,7 @@
+# Noaptea hanului ca piesă de hartă, pentru Tools/img/noapte_ca_baum.py --reteta; puncte în pixelii piesei (1681×1228).
+pereche=Surse/Baum/harta/piesa_taverna.png|Surse/Baum/harta/piesa_taverna_noapte.png
+# sticla celor două felinare și geamul dintre ele, trase de mână
+nu-geam=405,780 540,780 540,900 405,900
+geam=417,823 429,828 442,823 440,847 430,850 420,848
+geam=484,841 495,846 508,841 507,864 496,869 487,866
+geam=467,811 492,820 489,830 481,840 485,846 486,868 494,872 494,877 469,869

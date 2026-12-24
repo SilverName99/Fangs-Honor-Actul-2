@@ -71,7 +71,7 @@ namespace FangsHonor.Sat
             b.raycastTarget = false;
             Ui.Pune(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(350f, 62f), new Vector2(0f, 0f));
             // the letters 15% smaller, the band as it was (asked by the author)
-            var t = Ui.Umbra(Ui.Text("Titlu", b.rectTransform, "Inventarul", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
+            var t = Ui.Umbra(Ui.Text("Titlu", b.rectTransform, "Inventar", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
             Ui.Umple(t.rectTransform, 70f, 6f);
             m_Continut = Ui.Nou("Continut", m_Panou);
             Ui.Umple(m_Continut);
@@ -189,7 +189,7 @@ namespace FangsHonor.Sat
                 var mb = m;
                 var mt = med.transform;
                 var lmf = LaMouse.Pe(med.transform.Find("Fond").gameObject);
-                lmf.intra = () => { mt.localScale = Vector3.one * 1.07f; m_Ui.Fisa(f.nume, "Un clic îl deschide în carte."); };
+                lmf.intra = () => { mt.localScale = Vector3.one * 1.07f; m_Ui.Fisa(f.nume, "Un clic: în carte."); };
                 lmf.iese = () => { mt.localScale = Vector3.one; m_Ui.Fisa(null, null); };
                 lmf.clic = () => m_Ui.DeschideCartea(0, mb);
 
@@ -209,7 +209,7 @@ namespace FangsHonor.Sat
                     d.preserveAspect = true;
                     Ui.Pune(d.rectTransform, Vector2.up, Vector2.up, new Vector2(22f, 22f), new Vector2(x0 + 78f + lung + 70f + k * 24f, y - 36f));
                     var lmd = LaMouse.Pe(d.gameObject);
-                    lmd.intra = () => m_Ui.Fisa($"Armura: {f.numeArmura}", $"{f.ArmuraCuNivel} armură{(ech > 0 ? $", și +{ech} din echipament" : "")}.\nNivelul ei: {nivel} din {FisaLuptator.NivelMaxim}. Se îmbunătățește la fierar.");
+                    lmd.intra = () => m_Ui.Fisa($"Armura: {f.numeArmura}", $"{f.ArmuraCuNivel} armură{(ech > 0 ? $" și +{ech} din echipament" : "")}.\nNivelul ei: {nivel} din {FisaLuptator.NivelMaxim}.");
                     lmd.iese = () => m_Ui.Fisa(null, null);
                 }
 
@@ -226,17 +226,17 @@ namespace FangsHonor.Sat
                     ic.preserveAspect = true;
                     ic.raycastTarget = false;
                     var lma = LaMouse.Buton(b.gameObject, 1.1f);
-                    lma.intra = () => m_Ui.Fisa(ab.nume, InterfataLupta.TextAbilitate(ab, null, true) + "\n<i>Un clic: abilitățile lui, în carte.</i>");
+                    lma.intra = () => m_Ui.Fisa(ab.nume, InterfataLupta.TextAbilitate(ab, null, true) + "\n<i>Un clic: abilitățile, în carte.</i>");
                     lma.iese = () => m_Ui.Fisa(null, null);
                     lma.clic = () => m_Ui.DeschideCartea(1, mb);
                 }
 
                 // his gear, in its own window ("Înapoi" comes back here): a small leather button, with short caps so the
                 // letters stay clear of them (Benzi)
-                var eb = Benzi.Buton(Benzi.Fel.Fapta, m_Continut, m_Tema, "Echipamentul", () => m_Ui.DeschideEchipamentul(mb), litera: 15.5f, literaMin: 12f,
+                var eb = Benzi.Buton(Benzi.Fel.Fapta, m_Continut, m_Tema, "Echipament", () => m_Ui.DeschideEchipamentul(mb), litera: 15.5f, literaMin: 12f,
                                      multiplicator: Benzi.MultiplicatorMic, crestere: 1.05f, nume: "Echipamentul");
                 Ui.Pune(eb.rt, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(206f, 46f), new Vector2(632f, y - 92f));
-                eb.mouse.intra += () => m_Ui.Fisa($"Echipamentul lui {f.nume.Replace("Fratele ", "")}", $"Ce poartă: capul, haina, arma, pantalonii, mâna a doua.{(Echipamentul.AreSetul(m) ? $"\n<color=#{Hex(Verde)}>{Echipamentul.SetVanator}, întreg.</color>" : "")}");
+                eb.mouse.intra += () => m_Ui.Fisa($"Echipament: {f.nume.Replace("Fratele ", "")}", $"Ce poartă și cu ce luptă.{(Echipamentul.AreSetul(m) ? $"\n<color=#{Hex(Verde)}>{Echipamentul.SetVanator}, întreg.</color>" : "")}");
                 eb.mouse.iese += () => m_Ui.Fisa(null, null);
             }
             // the line between the two halves
@@ -256,21 +256,21 @@ namespace FangsHonor.Sat
             mon.preserveAspect = true;
             mon.raycastTarget = false;
             Ui.Pune(mon.rectTransform, Vector2.up, Vector2.up, new Vector2(34f, 34f), new Vector2(x0 + 520f, -44f));
-            Text(m_Continut, $"{Grupul.Monede} <size=75%>monede</size>", 22f, Auriu, new Vector2(x0 + 560f, -46f), new Vector2(160f, 36f), TextAlignmentOptions.TopLeft);
+            Text(m_Continut, $"{Grupul.Monede} <size=75%>{HartaSectorului.Unitatea(Grupul.Monede, "monedă", "monede")}</size>", 22f, Auriu, new Vector2(x0 + 560f, -46f), new Vector2(160f, 36f), TextAlignmentOptions.TopLeft);
 
             // what is in it: the rations and the wood, then the fight items
             // in the style of Act 1's items (asked by the author)
             Sprite Item(string n, Sprite altfel) => Resources.Load<Sprite>("Echipament/" + n) ?? altfel;
             var lucruri = new List<(Sprite icon, int cate, string nume, string text)>
             {
-                (Item("Ratii", m_Tema.iconRatii), Grupul.Ratii, "Rații", $"Mâncare și băutură: una pe personaj pe zi. Ajung {Grupul.ZileRatii} {(Grupul.ZileRatii == 1 ? "zi" : "zile")}.\n<i>Se fac din merinde: {Ratia.TextReteta}.</i>"),
+                (Item("Ratii", m_Tema.iconRatii), Grupul.Ratii, "Rații", $"Mâncare și băutură: una de om pe zi. {(Grupul.ZileRatii == 0 ? "Nu ajung nici pentru o zi." : $"Ajung pentru {HartaSectorului.Cate(Grupul.ZileRatii, "zi", "zile")}.")}\n<i>Se fac din merinde: {Ratia.TextReteta}.</i>"),
                 (Item("Lemne", m_Tema.iconLemne), Grupul.Lemne, "Lemne", "Brațe de lemne uscate: unul arde o noapte la tabără."),
             };
             // the food and the drink the rations are made of (a click picks it for the next ration)
             int primulMerinde = lucruri.Count;
             var merinde = Ratia.Lucruri.Where(x => Ratia.Cate(x.id) > 0).ToList();
             foreach (var x in merinde)
-                lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>{char.ToUpper(x.Fel[0]) + x.Fel.Substring(1)} pentru rații. Un clic: o alegeți pentru rație.</i>"));
+                lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>{char.ToUpper(x.Fel[0]) + x.Fel.Substring(1)} pentru rații. Un clic: o alegi pentru rație.</i>"));
             if (m_Obiecte != null)
                 foreach (var o in m_Obiecte.obiecte)
                     if (o != null && o.cate > 0) lucruri.Add((o.iconita, o.cate, o.nume, o.descriere + "\n<i>Se folosește în luptă.</i>"));
@@ -278,7 +278,7 @@ namespace FangsHonor.Sat
             // on from each one's "Echipamentul", where it shows; here, only a line saying so
             int piese = Echipamentul.Rucsac.Count;
             if (piese > 0)
-                Text(m_Continut, $"<i>Echipamentul nepurtat ({(piese == 1 ? "o piesă" : $"{piese} piese")}) nu ocupă loc în rucsac: se pune din „Echipamentul” fiecăruia.</i>", 15f, Stins,
+                Text(m_Continut, $"<i>Echipamentul nepurtat ({(piese == 1 ? "o piesă" : $"{piese} piese")}) nu ocupă loc în rucsac: se pune din „Echipament”.</i>", 15f, Stins,
                      new Vector2(x0, -80f), new Vector2(660f, 24f), TextAlignmentOptions.TopLeft);
             lucruri.RemoveAll(l => l.cate <= 0);
 
@@ -329,7 +329,7 @@ namespace FangsHonor.Sat
             // making the rations (decided by the author: from the inventory; the recipe, PROVISIONAL, is in Ratia.cs)
             m_Alese.RemoveAll(a => Ratia.Cate(a) <= 0);
             var alese = string.Join(" + ", m_Alese.Select(a => Ratia.Al(a)?.nume));
-            Text(m_Continut, $"<b>Rația</b> = {Ratia.TextReteta}. " + (m_Alese.Count > 0 ? $"Ales: {alese}." : "Alegeți-le în rucsac."), 16f, Crem,
+            Text(m_Continut, $"<b>Rația</b> = {Ratia.TextReteta}. " + (m_Alese.Count > 0 ? $"Ai ales: {alese}." : "Alege-le în rucsac."), 16f, Crem,
                  new Vector2(x0, -634f), new Vector2(380f, 44f), TextAlignmentOptions.TopLeft);
             bool poate = Ratia.SePoateFace(m_Alese);
             ButonMic("Fă rația", new Vector2(x0 + 390f, -626f), 150f, poate, () =>
@@ -342,7 +342,7 @@ namespace FangsHonor.Sat
                 int n = Ratia.FaToate();
                 m_Alese.Clear();
                 Arata(true);
-                if (n > 0) m_Ui.Mesaj("Rații", $"Ați făcut {n} {(n == 1 ? "rație" : "rații")}.");
+                if (n > 0) m_Ui.Mesaj("Rații", $"Ai făcut {HartaSectorului.Cate(n, "rație", "rații")}.");
             });
         }
 

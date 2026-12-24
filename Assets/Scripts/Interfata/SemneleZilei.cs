@@ -75,7 +75,7 @@ namespace FangsHonor.Interfata
             s.m_Convoi.richText = true;
             var cm = LaMouse.Pe(cv.gameObject);
             cm.intra = () => s.m_Fisa?.Invoke("Convoiul orcilor",
-                "Cam câte zile mai are armata orcilor până la Altaris. Grupul trebuie să ajungă înaintea ei.\n<i>Socoteala e provizorie.</i>");
+                "Cam câte zile mai are convoiul orcilor până la Altaris. Trebuie să ajungi înaintea lui.");
             cm.iese = () => s.m_Fisa?.Invoke(null, null);
             s.Actualizeaza();
             return s;
@@ -97,7 +97,7 @@ namespace FangsHonor.Interfata
             {
                 m_ZiAratata = zi;
                 int z = Grupul.ZileConvoi(zi);
-                m_Convoi.text = $"~ {z} <size=72%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>{(z == 1 ? "zi" : "de zile")}</color></size>";
+                m_Convoi.text = $"~ {z} <size=72%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>{Sat.HartaSectorului.Unitatea(z, "zi", "zile")}</color></size>";
             }
         }
     }

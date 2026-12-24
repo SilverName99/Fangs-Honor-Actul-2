@@ -137,12 +137,12 @@ namespace FangsHonor.Lupta
                 if (s.efect == Efect.Sangerare)
                 {
                     int p = l.IaDauna(s.tarie);
-                    ui.Numar(l, $"-{p}", new Color(0.9f, 0.15f, 0.1f));
+                    ui.Numar(l, $"−{p}", new Color(0.9f, 0.15f, 0.1f));
                 }
                 if (s.efect == Efect.Otrava)   // poison: straight from his health, through the armour
                 {
                     int p = l.PierdeDinViata(s.tarie);
-                    ui.Numar(l, $"-{p}", CuloareOtrava);
+                    ui.Numar(l, $"−{p}", CuloareOtrava);
                 }
                 if (s.efect == Efect.Ametire || s.efect == Efect.Orbit) { ametit = true; orbit |= s.efect == Efect.Orbit; }
                 s.runde--;
@@ -157,7 +157,7 @@ namespace FangsHonor.Lupta
             }
             if (ametit)
             {
-                ui.Numar(l, orbit ? "Orbit" : "Amețit", new Color(1f, 0.85f, 0.4f), 30f);
+                ui.Numar(l, orbit ? "Orbire" : "Amețeală", new Color(1f, 0.85f, 0.4f), 30f);
                 yield return new WaitForSeconds(1f);
                 yield break;
             }
@@ -270,7 +270,7 @@ namespace FangsHonor.Lupta
         {
             m_Gata = true;
             ui.CelLaRand(null, false);
-            ui.Mesaj("Ați fugit", "Grupul a scăpat din luptă, de data asta.", "Încă o luptă", Reia);
+            ui.Mesaj("Am fugit", "Am scăpat din luptă, de data asta.", "Încă o luptă", Reia);
             yield break;
         }
 
@@ -295,7 +295,7 @@ namespace FangsHonor.Lupta
                     break;
                 case EfectObiect.Vigoare:
                     c.PuneStare(Efect.Incurajare, 3, o.tarie);
-                    ui.Numar(c, "Îmbărbătat", new Color(1f, 0.85f, 0.4f), 30f);
+                    ui.Numar(c, "Curaj", new Color(1f, 0.85f, 0.4f), 30f);
                     break;
             }
             ui.Actualizeaza();
@@ -428,7 +428,7 @@ namespace FangsHonor.Lupta
             if (rip != null)
             {
                 var rr = rip.rez;
-                if (lovitura == null) ui.Numar(rip.cine, "Riposta", new Color(1f, 0.85f, 0.4f), 30f);
+                if (lovitura == null) ui.Numar(rip.cine, "Ripostă", new Color(1f, 0.85f, 0.4f), 30f);
                 if (!rr.ratat)
                 {
                     if (rr.oprit) cine.stari.RemoveAll(s => s.efect == Efect.ScutLumina);
@@ -632,12 +632,12 @@ namespace FangsHonor.Lupta
             {
                 var sfarsit = LaSfarsit;
                 var ai = asezare.aliatiPusi;
-                if (aliati) ui.Mesaj("Victorie", $"Inamicii au fost învinși în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Mai departe", () => sfarsit(true, ai));
-                else ui.Mesaj("Înfrângere", "Grupul a căzut, dar scapă cu viață, cu greu.", "Mai departe", () => sfarsit(false, ai));
+                if (aliati) ui.Mesaj("Victorie!", $"I-am învins în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Mai departe", () => sfarsit(true, ai));
+                else ui.Mesaj("Înfrângere", "Am căzut cu toții, dar scăpăm cu viață, cu greu.", "Mai departe", () => sfarsit(false, ai));
                 return;
             }
-            if (aliati) ui.Mesaj("Victorie", $"Inamicii au fost învinși în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Încă o luptă", Reia);
-            else ui.Mesaj("Înfrângere", "Grupul a căzut. Inamicii au rămas stăpâni pe drum.", "Încearcă din nou", Reia);
+            if (aliati) ui.Mesaj("Victorie!", $"I-am învins în {Runda} {(Runda == 1 ? "rundă" : "runde")}.", "Încă o luptă", Reia);
+            else ui.Mesaj("Înfrângere", "Am căzut cu toții. Inamicii au rămas stăpâni pe drum.", "Încearcă din nou", Reia);
         }
 
         /// <summary>A fight on the road (Sat.Calatoria): what follows it, won or lost, with the allies as they are at the end.</summary>

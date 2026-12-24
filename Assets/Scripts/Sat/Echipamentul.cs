@@ -88,17 +88,17 @@ namespace FangsHonor.Sat
             {
                 ["Vale"] = new Dictionary<Loc, Piesa>
                 {
-                    [Loc.Mana] = P("scut", "Scutul de lemn", Loc.Mana, "Scut", 1, "Scutul lui rotund, cu bordura și umbo de fier."),
-                    [Loc.Haina] = P("vesta", "Vesta de piele", Loc.Haina, "Vesta", 0, "Vesta lui de piele, peste cămașă: armura lui de acum."),
+                    [Loc.Mana] = P("scut", "Scut de lemn", Loc.Mana, "Scut", 1, "Scutul rotund al lui Vale, cu bordură și umbo de fier."),
+                    [Loc.Haina] = P("vesta", "Vestă de piele", Loc.Haina, "Vesta", 0, "Vesta lui Vale, purtată peste cămașă: armura lui de acum."),
                     [Loc.Pantaloni] = P("pantaloni_panza", "Pantaloni de pânză", Loc.Pantaloni, "PantaloniPanza", 0, "Pantaloni de pânză groasă, de drum."),
                 },
                 ["Fratele Elian"] = new Dictionary<Loc, Piesa>
                 {
-                    [Loc.Haina] = P("roba", "Roba Cercului Luminii", Loc.Haina, "Roba", 0, "Roba de călugăr, cu pieptarul albastru și rombul de aur al Cercului."),
+                    [Loc.Haina] = P("roba", "Robă a Cercului Luminii", Loc.Haina, "Roba", 0, "Roba de preot, cu pieptarul albastru și rombul de aur al Cercului."),
                 },
                 ["Finn"] = new Dictionary<Loc, Piesa>
                 {
-                    [Loc.Haina] = P("tunica", "Tunica din piele de mistreț", Loc.Haina, "Tunica", 0, "Cusută de Miriam după eliberarea satului, cu cureaua cu trei cuțite de aruncat."),
+                    [Loc.Haina] = P("tunica", "Tunică din piele de mistreț", Loc.Haina, "Tunica", 0, "Cusută de Miriam după eliberarea satului; la curea, trei cuțite de aruncat."),
                     [Loc.Pantaloni] = P("pantaloni_peticiti", "Pantaloni peticiți", Loc.Pantaloni, "PantaloniPeticiti", 0, "Din aceeași piele de mistreț, peticiți."),
                 },
             };
@@ -122,7 +122,7 @@ namespace FangsHonor.Sat
         {
             Incepe();
             if (loc == Loc.Arma && m?.fisa != null)
-                return new Piesa { id = "arma_" + m.fisa.nume, nume = "Arma lui", loc = Loc.Arma, fixa = true, descriere = $"Daune {m.fisa.dauneMin}–{m.fisa.dauneMax} · precizie {m.fisa.precizie} · critic {m.fisa.critic}%" };
+                return new Piesa { id = "arma_" + m.fisa.nume, nume = "Arma", loc = Loc.Arma, fixa = true, descriere = $"Daune {m.fisa.dauneMin}–{m.fisa.dauneMax} · Precizie {m.fisa.precizie} · Critic {m.fisa.critic}%" };
             return s_Purtat.TryGetValue(Cheie(m), out var d) && d.TryGetValue(loc, out var p) ? p : null;
         }
 

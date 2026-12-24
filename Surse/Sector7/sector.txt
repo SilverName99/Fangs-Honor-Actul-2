@@ -64,19 +64,19 @@ sector_ore=1.5
 sector_zi=7|19
 sector_start=baum
 
-sector_loc=baum|1360|760|baum|Satul vostru, la capătul de răsărit al drumului mare, sub Munții Străjii. Liber de trei zile; poarta zidului ridicat de orci stă deschisă.|1395,955
-sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, la vreo două zile de Baum.|640,512
-sector_loc=satuc|205|655|satuc_drum|Stația de cai a regelui: grajduri și pășuni pentru cai și zimbraci. Pe drumul mare, peste podul de piatră, cam trei zile și jumătate de Baum; pe ocoliș, cam zece. Aici se termină Sectorul 7.|205,770
+sector_loc=baum|1360|760|baum|Satul nostru, la capătul de răsărit al drumului mare, sub Munții Străjii. Liber de curând; poarta zidului ridicat de orci stă deschisă.|1395,955
+sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, pe ocolișul spre sătuc.|640,512
+sector_loc=satuc|205|655|satuc_drum|Poșta regelui: grajduri și pășuni pentru cai și zimbraci. Pe drumul mare, peste podul de piatră, e la vreo trei zile și jumătate de Baum; pe ocoliș, la vreo zece. Aici se termină Sectorul 7.|205,770
 sector_loc=pod|612|672|pod_piatra|Podul de piatră de pe drumul mare, la apus de Baum. Orcii au pus aici o garnizoană: țin podul și nu mai lasă pe nimeni să treacă.|600,775
 # după ce cade garnizoana (propus de Claude; „steagurile sunt jos” se adaugă când bucata de hartă e repictată fără ele)
 sector_loc_dupa=pod|pod_liber|Podul de piatră de pe drumul mare, la apus de Baum. Palisada orcilor a rămas goală: garnizoana e învinsă, iar drumul mare spre sătuc e liber.
-sector_loc=copac|1398|522|copac|Dincolo de gardul putred al Marginii. Pe câmpul de sub el au căzut cei 23, printre ei Edwin.|1398,585|mic
+sector_loc=copac|1398|522|copac|Dincolo de gardul putred al Marginii. Pe câmpul de sub el au căzut cei 23, printre ei și tata.|1398,585|mic
 sector_loc=tabara_kaiei|1162|594|tabara_kaiei|Locul de campare din pădurea de lângă Baum, unde vâna Kaia cu Ember.|1140,640|mic
-sector_loc=pod_ars|1150|374|pod_ars|Podul ars de orci, pe drumul de pe harta soldatului. A rămas o singură bârnă: Vale și Roderick au trecut pe ea legați cu frânghia.|1150,432|mic
-sector_loc=poarta_piatra|805|228|poarta_piatra|O casă surpată lângă o poartă de piatră, la marginea dealurilor. Vale o văzuse întâi în vis.|780,292|mic
+sector_loc=pod_ars|1150|374|pod_ars|Podul ars de orci, pe drumul de pe harta soldatului. A rămas o singură bârnă: am trecut pe ea cu unchiul Roderick, legați cu frânghia.|1150,432|mic
+sector_loc=poarta_piatra|805|228|poarta_piatra|O casă surpată lângă o poartă de piatră, la marginea dealurilor. O văzusem întâi în vis.|780,292|mic
 sector_loc=piatra|990|230|piatra|Piatra înaltă cu semnele de pe hârtiile soldatului, lângă patru urme de gheare în stâncă.|1030,292|mic
 sector_loc=crapatura|1205|152|crapatura|Capătul hărții soldatului, unde era X-ul. Crăpătura s-a închis: a rămas o dungă lungă de pământ, ca o rană veche, cu iarba albă de brumă.|1205,214
-sector_loc=fort|1640|472|fort_poarta|Fosta garnizoană a lui Roderick: turnurile de piatră ale Străjii Hotarelor, cu ochii pe stepă. Aici a stat el douăzeci de ierni.|1640,540
+sector_loc=fort|1640|472|fort_poarta|Fosta garnizoană a unchiului Roderick: turnurile de piatră ale Străjii Hotarelor, cu ochii pe stepă. Aici a stat douăzeci de ierni.|1640,540
 sector_loc=turn_tacut|1722|292|turn_tacut|Garnizoana vecină a Străjii, găsită moartă fără nicio rană, cu un an înainte de război. Au ars-o; nimeni n-a aflat ce s-a întâmplat.|1722,356|mic
 sector_loc=trecatoare|1795|522|trecatoare|Drumul peste Munții Străjii, spre Stepele Roșii. Pe aici au venit orcii.|1800,586|mic
 
@@ -131,7 +131,7 @@ sector_drum=rascruce_fort|trecatoare|1640,585 1690,572 1740,555 1795,522|podis|6
 # Cine a venit pe ocoliș și e dincolo de pod, cu garnizoana încă acolo, vede pe cardurile locurilor de dincoace doar
 # ocolișul, cu un rând care spune de ce (propus de Claude): la pod se ajunge, și se luptă, doar pe malul dinspre Baum.
 # sector_bariera=<nodul>|<locul>|<semnul care îl deschide>|<cine apără>|<terenul luptei>|<nodul de dincolo: capătul bucății de drum închise>|<locul de dincolo, la care duc cele două drumuri>|<titlul>|<textul>
-sector_bariera=pod_piatra|pod|pod_liber|Orc*2,Zdrobitorul*1,Aruncătorul*1|campie|satuc_drum|satuc|Garnizoana de la pod|Pe malul dinspre voi, o palisadă de bușteni ascuțiți, cu steagurile roșii ale orcilor. O barieră de pari închide podul. Patru orci stau la foc, cu armele la îndemână: doi războinici, un zdrobitor și un aruncător.
+sector_bariera=pod_piatra|pod|pod_liber|Orc*2,Zdrobitorul*1,Aruncătorul*1|campie|satuc_drum|satuc|Garnizoana de la pod|Pe malul dinspre Baum, o palisadă de bușteni ascuțiți, cu steagurile roșii ale orcilor. O barieră de pari închide podul. Patru orci stau la foc, cu armele la îndemână: doi războinici, un zdrobitor și un aruncător.
 
 # tutorialul (decis de autor: amândouă drumurile învață lupta, tabăra și evenimentele): pe drumul prin pod și pe
 # ocoliș, în ziua aceea a drumului vine sigur evenimentul acela (după primele trei ore de mers ale zilei). PROVIZORIU.

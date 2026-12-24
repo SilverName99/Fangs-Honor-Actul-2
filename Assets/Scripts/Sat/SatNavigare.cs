@@ -80,7 +80,7 @@ namespace FangsHonor.Sat
             if (Trece || Curenta == null || PanouEveniment.Deschis) return;   // an event waits for its choice: the view stays
             if (m_Sector != null && m_Sector.Merge)
             {
-                interfata?.Mesaj("Grupul e pe drum", "Harta mare se deschide când se opresc.");
+                interfata?.Mesaj("Ești pe drum", "Harta mare se deschide când te oprești.");
                 return;
             }
             if (Curenta.parinte == id) Inapoi();
@@ -243,7 +243,7 @@ namespace FangsHonor.Sat
             var v = string.IsNullOrEmpty(t.vedere) ? null : Gaseste(t.vedere);
             if (v == null)
             {
-                interfata?.Mesaj(t.nume, "Încă nu se poate intra.");
+                interfata?.Mesaj(t.nume, "Până acolo e cale lungă.");
                 return;
             }
             Schimba(v, t, true);
@@ -277,7 +277,7 @@ namespace FangsHonor.Sat
         {
             if (spre.id == "sector" && !Povestea.Are(InterfataSat.SemnHartaSectorului))
             {
-                interfata?.Mesaj("Harta sectorului", "Încă n-aveți harta împrejurimilor. Kaia le-a cercetat cu Ember zilele astea: căutați-o la locul de campare din pădure.");
+                interfata?.Mesaj("Harta sectorului", "N-ai încă harta împrejurimilor. Kaia le-a cercetat cu Ember zilele astea: caut-o la locul de campare din pădure.");
                 return;
             }
             StartCoroutine(Treci(spre, prin, intra));

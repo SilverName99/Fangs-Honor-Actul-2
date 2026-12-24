@@ -12,23 +12,23 @@
 
 sansa=0.06
 
-eveniment=lupi|padure,podis|O haită de lupi|Din desiș ies lupi cenușii, slabi de foame. Vă înconjoară încet, cu botul jos.
-optiune=lupi|Luptați|||lupta=Lup cenușiu*3|Lupii se reped. Scoateți armele.
-optiune=lupi|Aruncați-le din rații||ratii=2|ratii=-2|Lupii se aruncă pe carne și vă lasă să treceți.
-optiune=lupi|Fugiți|||ore=2;viata=-2|Fugiți printre copaci până pierdeți lupii din urmă. Pierdeți două ore, iar crengile vă zgârie.
-optiune=lupi|Finn îi momește departe|Finn||ore=1|Finn fluieră, trage lupii după el printre copaci și se întoarce gâfâind, după o oră.
+eveniment=lupi|padure,podis|O haită de lupi|Din desiș ies lupi cenușii, slabi de foame. Ne înconjoară încet, cu botul jos.
+optiune=lupi|(Luptăm.)|||lupta=Lup cenușiu*3|Lupii se reped. Scoatem armele.
+optiune=lupi|(Le aruncăm din rații.)||ratii=2|ratii=-2|Lupii se aruncă pe carne și ne lasă să trecem.
+optiune=lupi|(Fugim.)|||ore=2;viata=-2|Fugim printre copaci până scăpăm de lupi. Pierdem două ore, iar crengile ne zgârie.
+optiune=lupi|(Finn îi momește departe.)|Finn||ore=1|Finn fluieră, trage lupii după el printre copaci și se întoarce gâfâind, după o oră.
 
-eveniment=mistret|padure,lanuri|Un mistreț în drum|Un mistreț mare scurmă în mijlocul drumului. Se uită la voi și nu se dă la o parte.
-optiune=mistret|Luptați|||lupta=Mistreț*1|Mistrețul pufnește și se repede.
-optiune=mistret|Ocoliți-l|||ore=1|Ocoliți prin tufișuri, pe departe. Pierdeți o oră.
-optiune=mistret|Elian îl liniștește|Fratele Elian|||Elian vorbește încet, cu mâinile deschise. Mistrețul mai pufnește o dată și intră în desiș.
+eveniment=mistret|padure,lanuri|Un mistreț în drum|Un mistreț mare scurmă în mijlocul drumului. Se uită la noi și nu se dă la o parte.
+optiune=mistret|(Luptăm.)|||lupta=Mistreț*1|Mistrețul pufnește și se repede.
+optiune=mistret|(Îl ocolim.)|||ore=1|Ocolim prin tufișuri, pe departe. Pierdem o oră.
+optiune=mistret|(Elian îl liniștește.)|Fratele Elian|||Elian vorbește încet, cu mâinile deschise. Mistrețul mai pufnește o dată și intră în desiș.
 
-eveniment=calator|*|Un călător|Un bătrân cu un măgar încărcat vă iese în cale. Vinde pâine și știe vești de pe drum.
-optiune=calator|Cumpărați pâine (5 monede)||monede=5|monede=-5;ratii=+3|Pâinea e tare, dar ajunge pentru o zi.
-optiune=calator|Ascultați veștile|||ore=0.5|„Pe drumul mare, spre apus, nu mai trece nimeni de o vreme”, zice bătrânul. „Se aude că pândesc orcii.”
-optiune=calator|Mergeți mai departe||||Bătrânul vă urează drum bun și pleacă spre Baum.
+eveniment=calator|*|Un călător|Un bătrân cu un măgar încărcat ne iese în cale. Vinde merinde și știe vești de pe drum.
+optiune=calator|(Cumpărăm merinde, 5 monede.)||monede=5|monede=-5;ratii=+3|Pâinea e tare, dar ajunge pentru o zi.
+optiune=calator|(Ascultăm veștile.)|||ore=0.5|„Pe drumul mare, spre apus, nu mai trece nimeni de o vreme”, zice bătrânul. „Se aude că pândesc orcii.”
+optiune=calator|(Mergem mai departe.)||||Bătrânul ne urează drum bun și pleacă în treaba lui.
 
 eveniment=caruta|lanuri,campie|O căruță răsturnată|O căruță cu o roată ruptă zace în șanț. Caii nu mai sunt, iar în jur nu e nimeni.
-optiune=caruta|Căutați prin ea|||ore=0.5;ratii=+2;monede=+4|Găsiți doi saci de grâu și câteva monede uitate sub capră.
-optiune=caruta|Finn caută ascunzișuri|Finn||ore=0.5;ratii=+2;monede=+12|Finn bate în scânduri până una sună a gol. Sub ea, o pungă cu monede.
-optiune=caruta|Lăsați-o||||Vă vedeți de drum.
+optiune=caruta|(Căutăm prin ea.)|||ore=0.5;ratii=+2;monede=+4|Găsim o traistă cu merinde și câteva monede uitate sub capră.
+optiune=caruta|(Finn caută ascunzișuri.)|Finn||ore=0.5;ratii=+2;monede=+12|Finn bate în scânduri până una sună a gol. Sub ea, o traistă cu merinde și o pungă cu monede.
+optiune=caruta|(O lăsăm acolo.)||||Ne vedem de drum.

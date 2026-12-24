@@ -235,7 +235,7 @@ namespace FangsHonor.Sat
             {
                 // there: they stop, and back to the map with the walk still under way. The map ends it
                 // (HartaSectorului.Sosire, the one place that knows what an arrival does: the book's step, who goes
-                // home, the garrison's panel at the bridge, the news that stays). Ended here, it was only "Ați ajuns."
+                // home, the garrison's panel at the bridge, the news that stays). Ended here, it was only "Am ajuns."
                 Opriti(true);
                 yield return new WaitForSeconds(1.2f);
                 while (InterfataSat.FereastraDeschisa) yield return null;

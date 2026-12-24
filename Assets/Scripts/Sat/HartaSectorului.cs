@@ -502,9 +502,16 @@ namespace FangsHonor.Sat
         /// <summary>A number with its noun, in Romanian: 1 oră, 3 ore, 20 de ore.</summary>
         public static string Cate(int n, string unu, string multe)
         {
-            if (n == 1) return "1 " + unu;
+            return $"{n} {Unitatea(n, unu, multe)}";
+        }
+
+        /// <summary>Only the word that goes with a number, for where the number is written apart, in another size:
+        /// "zi", "zile", "de zile" (from 20 on, and at the round hundreds).</summary>
+        public static string Unitatea(int n, string unu, string multe)
+        {
+            if (n == 1) return unu;
             int r = n % 100;
-            return n > 0 && (r == 0 || r >= 20) ? $"{n} de {multe}" : $"{n} {multe}";
+            return n > 0 && (r == 0 || r >= 20) ? "de " + multe : multe;
         }
 
         public static string Durata(float ore)
@@ -520,7 +527,7 @@ namespace FangsHonor.Sat
         {
             float o = Mathf.Repeat(t, 24f);
             int m = Mathf.RoundToInt(o * 60f / 15f) * 15;
-            return $"{(m / 60) % 24}:{m % 60:00}";
+            return $"{(m / 60) % 24:00}:{m % 60:00}";
         }
 
         static string Ziua(float t, float acum)
@@ -542,8 +549,8 @@ namespace FangsHonor.Sat
             if (l == null) return null;
             if (l == Aici)
             {
-                if (BarieraLa(l) != null) return "Sunteți aici. Un clic: garnizoana.";
-                return string.IsNullOrEmpty(l.vedere) ? "Sunteți aici." : "Sunteți aici. Un clic: intrați.";
+                if (BarieraLa(l) != null) return "Ești aici. Un clic: garnizoana.";
+                return string.IsNullOrEmpty(l.vedere) ? "Ești aici." : "Ești aici. Un clic: intri.";
             }
             var p = Planifica(l);
             if (p == null) return $"<color=#{Culoare(Stins)}><i>Nu e drum până acolo.</i></color>";
@@ -689,7 +696,7 @@ namespace FangsHonor.Sat
             var lm = LaMouse.Buton(m.gameObject, 1.08f);
             lm.intra += () => ui.Fisa("Grupul", Merge
                 ? (Calatoria.ScenaDrumului != null ? "Pe drum, pe jos. Un clic: drumul văzut de aproape." : "Pe drum, pe jos.")
-                : $"Aici: {Aici?.nume}. Merg pe jos.");
+                : $"Aici: {Aici?.nume}. Pe jos.");
             lm.iese += () => ui.Fisa(null, null);
             lm.clic += DeAproape;
 
@@ -885,8 +892,8 @@ namespace FangsHonor.Sat
             if (l == Aici)
             {
                 InchideCardul();
-                if (bariere.Exists(b => b.loc == l.id && b.Deschisa)) ui.Mesaj(l.nume, "Sunteți aici. Podul e liber: drumul mare e deschis.");
-                else if (string.IsNullOrEmpty(l.vedere)) ui.Mesaj(l.nume, "Sunteți aici. Încă nu se poate intra.");
+                if (bariere.Exists(b => b.loc == l.id && b.Deschisa)) ui.Mesaj(l.nume, "Ești aici. Podul e liber: drumul mare e deschis.");
+                else if (string.IsNullOrEmpty(l.vedere)) ui.Mesaj(l.nume, "Ești aici.");
                 else SatNavigare.Instanta.Mergi(l.vedere);
                 return;
             }
@@ -942,21 +949,21 @@ namespace FangsHonor.Sat
             {
                 int membri = Grupul.Membri.Count;
                 // on the road from setting out (at night they wait for the dawn), and how much of it walking
-                string pornire = p.pornire > p.acum + 0.01f ? $"Porniți {Ziua(p.pornire, p.acum)} în zori, la {Ora(p.pornire)}. " : "";
+                string pornire = p.pornire > p.acum + 0.01f ? $"Pornești {Ziua(p.pornire, p.acum)} în zori, la {Ora(p.pornire)}. " : "";
                 string mers = p.Nopti > 0 ? $" ({Cate(Mathf.RoundToInt(p.oreMers), "oră", "ore")} de mers)" : "";
                 Rand(0, m_Tema.iconPeJos, $"{pornire}<b>{Durata(p.sosire - p.pornire)}</b> de drum, pe jos{mers}", ref y, latime);
-                Rand(1, m_Tema.iconHarta, $"Ajungeți {Ziua(p.sosire, p.acum)} pe la {Ora(p.sosire)}", ref y, latime);
+                Rand(1, m_Tema.iconHarta, $"Ajungi {Ziua(p.sosire, p.acum)}, pe la {Ora(p.sosire)}", ref y, latime);
                 if (p.Nopti == 0)
                 {
-                    Rand(2, m_Tema.iconCort, "Ajungeți înainte de noapte.", ref y, latime);
-                    Rand(3, m_Tema.iconRatii, $"Nu trebuie rații pe drum (aveți {Grupul.Ratii}).", ref y, latime);
+                    Rand(2, m_Tema.iconCort, "Ajungi înainte de noapte.", ref y, latime);
+                    Rand(3, m_Tema.iconRatii, $"Nu-ți trebuie rații pe drum (ai {Grupul.Ratii}).", ref y, latime);
                 }
                 else
                 {
                     Rand(2, m_Tema.iconCort, $"{Cate(p.Nopti, "noapte", "nopți")} în tabără, pe drum", ref y, latime);
                     bool ajung = Grupul.Ratii >= p.Ratii;
-                    string r = $"{Cate(p.Ratii, "rație", "rații")} ({Cate(p.Nopti, "noapte", "nopți")} × {membri}); aveți {Grupul.Ratii}";
-                    if (!ajung) r = $"<color=#{Culoare(Rosu)}>{r}: nu ajung!</color>";
+                    string r = $"{Cate(p.Ratii, "rație", "rații")} ({Cate(p.Nopti, "noapte", "nopți")} × {membri}); ai {Grupul.Ratii}";
+                    if (!ajung) r = $"<color=#{Culoare(Rosu)}>{r}: mai trebuie {p.Ratii - Grupul.Ratii}</color>";
                     Rand(3, m_Tema.iconRatii, r, ref y, latime);
                 }
                 // the card of the garrison's bridge counts the way up to the bridge: what is left beyond it, and that
@@ -965,7 +972,7 @@ namespace FangsHonor.Sat
             }
             y += 10f;
             m_BtnPorneste.gameObject.SetActive(p != null);
-            m_BtnPornesteText.text = bariera != null ? "Mergeți la pod" : "Pornește";
+            m_BtnPornesteText.text = bariera != null ? "Mergi la pod" : "Pornește";
             // (from the hamlet's side the place beyond is where the group already is: no two ways to show)
             m_BtnOcolis.gameObject.SetActive(bariera != null && !dincolo && Gaseste(bariera.ocolis) != null);
             if (bariera != null)
@@ -991,14 +998,14 @@ namespace FangsHonor.Sat
         // bridge one still chooses; seen from beyond it (the hamlet's side), only the choice
         string Dincolo(Bariera b, Plan panaLaPod, bool deDincolo)
         {
-            string ales = "La pod alegeți: luptați sau vă întoarceți.";
+            string ales = "La pod alegi: lupți sau pleci pe ocoliș.";
             var tinta = Gaseste(b.ocolis);
             var intreg = !deDincolo && tinta != null ? Planifica(tinta, b) : null;
             if (intreg == null) return $"<size=88%><color=#{Culoare(Stins)}><i>{ales}</i></color></size>";
             int nopti = Mathf.Max(0, intreg.Nopti - panaLaPod.Nopti);
             string apoi = nopti > 0
                 ? $"Apoi, până la {tinta.nume}: încă {(nopti == 1 ? "o noapte" : Cate(nopti, "noapte", "nopți"))} în tabără, {Cate(nopti * Grupul.Membri.Count, "rație", "rații")}."
-                : $"Apoi, până la {tinta.nume}, ajungeți înainte de noapte.";
+                : $"Apoi, până la {tinta.nume}, ajungi înainte de noapte.";
             return $"<size=88%><color=#{Culoare(Stins)}><i>{apoi} {ales}</i></color></size>";
         }
 
@@ -1044,7 +1051,7 @@ namespace FangsHonor.Sat
             float yr = 20f;
             string primejdie = $"<color=#{Culoare(Rosu)}><i>{(laPod ? "peste garnizoana orcilor" : "garnizoana orcilor ține podul")}</i></color>";
             PuneDrum(0, "Prin pod", prin, "pe drumul mare\n" + primejdie,
-                     laPod ? "La garnizoană" : "Mergeți la pod",
+                     laPod ? "La garnizoană" : "Mergi la pod",
                      laPod ? (Action)(() => { InchideCardul(); StartCoroutine(LaBariera(b)); }) : () => PornesteLa(pod),
                      x0, yr, lr, rand);
             yr += rand + 6f;
@@ -1057,8 +1064,8 @@ namespace FangsHonor.Sat
             // (the way through the bridge is shown as it would be with the bridge open: that it has to be fought for
             // is said in words, so that nobody reads its hours as a way past the garrison)
             m_CardNota.text = laPod
-                ? $"Prin pod treceți doar dacă învingeți garnizoana. Altfel, de aici se pleacă doar înapoi{(inapoi != null ? ", spre " + inapoi.nume : "")}."
-                : "Prin pod treceți doar dacă învingeți garnizoana. La pod mai puteți alege: luptați sau vă întoarceți.";
+                ? $"Prin pod treci doar dacă învingi garnizoana. Altfel, de aici se pleacă doar înapoi{(inapoi != null ? ", spre " + inapoi.nume : "")}."
+                : "Prin pod treci doar dacă învingi garnizoana. La pod alegi: lupți sau pleci pe ocoliș.";
             var mn = m_CardNota.GetPreferredValues(m_CardNota.text, lr - 28f, 100f);
             Ui.Pune(m_CardNota.rectTransform, Vector2.up, Vector2.up, new Vector2(lr - 28f, mn.y + 4f), new Vector2(x0 + 14f, -yr));
             yr += mn.y + 4f + 14f;
@@ -1117,7 +1124,7 @@ namespace FangsHonor.Sat
             {
                 int lipsa = p.Ratii - Grupul.Ratii;
                 ratii = $"<size=122%><b>{Cate(p.Nopti, "noapte", "nopți")}</b></size>\n{Cate(p.Ratii, "rație", "rații")}\n"
-                      + (lipsa > 0 ? $"<color=#{Culoare(Rosu)}>aveți {Grupul.Ratii}: lipsesc {lipsa}</color>" : $"<color=#{Culoare(Verde)}>aveți {Grupul.Ratii}</color>");
+                      + (lipsa > 0 ? $"<color=#{Culoare(Rosu)}>ai {Grupul.Ratii}: mai trebuie {lipsa}</color>" : $"<color=#{Culoare(Verde)}>ai {Grupul.Ratii}</color>");
             }
             r.nopti.text = ratii;
             float xn = xt + lTimp + spatiu;
@@ -1326,7 +1333,7 @@ namespace FangsHonor.Sat
                 mz.AvanseazaOra(p.pornire - mz.OraTotala, 1.6f);
                 while (mz.OraSeMisca) yield return null;
             }
-            JurnalulDrumului.Scrie($"Ați pornit din {Aici?.nume} spre {p.spre.nume}.");
+            JurnalulDrumului.Scrie($"Am pornit de la {Aici?.nume} spre {p.spre.nume}.");
             Calatoria.Porneste(p);
             yield return Mergi();
         }
@@ -1390,7 +1397,7 @@ namespace FangsHonor.Sat
         /// <summary>
         /// The group gets there. The one place where a walk ends, whether it was watched on the map or on the road
         /// seen up close (which comes back to the map for it, the walk still under way: seen from there, the arrival
-        /// used to be only "Ați ajuns.", the book's step stayed unticked and Roderick and Bram stayed in the group).
+        /// used to be only "Am ajuns.", the book's step stayed unticked and Roderick and Bram stayed in the group).
         /// The story knows where the group has been (the missions); who came only this far goes home, and what the
         /// player gave him to wear is back in the backpack; the faces at the top follow the group by themselves
         /// (BaraGrupului); a closed barrier opens its panel; and the news stays on the screen until it is read: Act 1's
@@ -1409,7 +1416,7 @@ namespace FangsHonor.Sat
             Povestea.Pune("ajuns_" + p.spre.id);
             var plecati = Grupul.LaSosire(p.spre.id);   // Roderick and Bram, at the hamlet
             var bar = BarieraLa(p.spre);
-            var randuri = new List<string> { cuNopti ? $"Ați ajuns după {Durata(ore)} de drum." : "Ați ajuns." };
+            var randuri = new List<string> { cuNopti ? $"Am ajuns după {Durata(ore)} de drum." : "Am ajuns." };
             if (plecati.Count > 0)
             {
                 bool unul = plecati.Count == 1;
@@ -1418,11 +1425,11 @@ namespace FangsHonor.Sat
                 string deCe = bariere.Exists(b => !b.Deschisa) ? "să-l apere dacă vin orcii de la pod" : "să apere satul";
                 randuri.Add($"{cine} {(unul ? "se întoarce" : "se întorc")} acum la Baum, {deCe}.");
                 var lasate = plecati.SelectMany(cineva => Echipamentul.CeALasat(cineva)).Select(x => x.nume).ToList();
-                if (lasate.Count > 0) randuri.Add($"Vă lasă în rucsac ce {(unul ? "i-ați" : "le-ați")} dat să poarte: {string.Join(", ", lasate)}.");
+                if (lasate.Count > 0) randuri.Add($"Ne lasă în rucsac ce {(unul ? "i-am" : "le-am")} dat să poarte: {string.Join(", ", lasate)}.");
                 JurnalulDrumului.Scrie($"{cine} {(unul ? "s-a întors" : "s-au întors")} la Baum."
-                                       + (lasate.Count > 0 ? $" {(unul ? "V-a lăsat" : "V-au lăsat")}: {string.Join(", ", lasate)}." : ""));
+                                       + (lasate.Count > 0 ? $" {(unul ? "Ne-a lăsat" : "Ne-au lăsat")}: {string.Join(", ", lasate)}." : ""));
             }
-            if (bar == null && !string.IsNullOrEmpty(p.spre.vedere)) randuri.Add("Un clic pe loc: intrați.");
+            if (bar == null && !string.IsNullOrEmpty(p.spre.vedere)) randuri.Add("Un clic pe loc: intri.");
             var ui = SatNavigare.Instanta.interfata;
             if (plecati.Count > 0 || (bar == null && cuNopti))
             {
@@ -1438,15 +1445,15 @@ namespace FangsHonor.Sat
         const string k_Ocolis = "ocolis";
 
         /// <summary>At the garrison's bridge (decided by the author): attack, turn back for the detour, or wait. No toll
-        /// (chosen by the author, 23 December 2026). The panel stays until one of them is chosen; "Mai așteptați" closes
+        /// (chosen by the author, 23 December 2026). The panel stays until one of them is chosen; "(Mai așteptăm.)" closes
         /// it, and a click on the bridge opens it again.</summary>
         IEnumerator LaBariera(Bariera b)
         {
             if (PanouEveniment.Deschis) yield break;
             var e = new Calatoria.Eveniment { id = "bariera_" + b.nod, titlu = b.titlu, text = b.text };
-            e.optiuni.Add(new Calatoria.Optiune { text = "Atacați garnizoana", efecte = "lupta=" + b.lupta, urmare = "Scoateți armele. Orcii sar de lângă foc." });
-            e.optiuni.Add(new Calatoria.Optiune { text = "Plecați pe ocoliș", efecte = k_Ocolis });
-            e.optiuni.Add(new Calatoria.Optiune { text = "Mai așteptați" });
+            e.optiuni.Add(new Calatoria.Optiune { text = "(Atacăm garnizoana.)", efecte = "lupta=" + b.lupta, urmare = "Scoatem armele. Orcii sar de lângă foc." });
+            e.optiuni.Add(new Calatoria.Optiune { text = "(Plecăm pe ocoliș.)", efecte = k_Ocolis });
+            e.optiuni.Add(new Calatoria.Optiune { text = "(Mai așteptăm.)" });
             var pan = PanouEveniment.Arata(m_Fise, m_Tema, e);
             while (!pan.Gata) yield return null;
             var ales = pan.Aleasa;
@@ -1464,7 +1471,7 @@ namespace FangsHonor.Sat
                 // what a defeat costs is PROVISIONAL (the group gets away wounded, on its bank, three hours later)
                 Calatoria.Lupta(lupta, gameObject.scene.name, b.teren, b.liber,
                     "Garnizoana e învinsă: podul e liber, iar drumul mare spre sătuc e deschis.",
-                    "Orcii v-au respins de la pod. Ați scăpat răniți, pe malul vostru.");
+                    "Orcii ne-au respins de la pod. Am scăpat răniți, pe malul nostru.");
                 yield break;
             }
             if (ales != null && ales.efecte == k_Ocolis)

@@ -420,3 +420,11 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - Autorul încă nu le-a văzut în joc. Credite: 4,5 (`_teste/revizie/implementare/credite_butoane.md`).
 
 **Benzile sunt puse în temă, iar Georgia nu se mai pierde** (24 decembrie 2026, la proba pasului 02): `InterfataBuilder` a rulat cu `Surse/interfata.txt`. Fonturile luate din sistem (`FonturiActul1.Sistem`) se fac în Play și mor la oprirea lui; acum, la Play-ul următor, se fac din nou. Până acum, al doilea Play fără recompilare arăta peste tot fontul de rezervă.
+
+## Textele, după regula Actului 1 (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **Regula și cuvintele**: `glosar_actul2.md`, în rădăcina proiectului. Interfața spune „tu”, povestea „eu” sau „noi”, niciodată „voi”.
+- **Numerele**: `HartaSectorului.Cate(n, "zi", "zile")` scrie „1 zi”, „15 zile”, „60 de zile”; `HartaSectorului.Unitatea` dă doar cuvântul, când cifra e scrisă altfel (alt corp de literă).
+- **Motivul unei alegeri stinse** stă după „·”: „(Cumpărăm merinde, 5 monede.) · n-ai destule monede”.
+- **Fișa unui loc cu discuție** (moara, tabla mesagerilor, gardul cailor) spune „Un clic.”, a unui om „Un clic: stai de vorbă.” Locurile se recunosc după alegerea „Pleacă” (`PovesteaSat.ELoc`).
+- **Pagina misiunilor**: un pas poate avea, sub sfatul lui Vale, și un rând al jocului (`Pas.ajutor`).

@@ -91,3 +91,5 @@ Ce s-a scos:
 - pasul misiunii principale cu Kaia și boierul. Pasul a rămas doar cu boierul.
 
 Discuțiile sătucului apar acum în dialogul ca în Actul 1 (`Surse/Dialog/README.md`).
+
+**Textele, după regula Actului 1** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude): povestirea e a lui Vale („noi”), iar vorbele omului stau între „ ”. Un text care începe cu povestire nu mai are plăcuța cu numele omului deasupra; unul care începe cu „ o are. Cuvintele: `glosar_actul2.md`.

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: KaiaEmber_Raget
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
   nume: "R\u0103getul lui Ember"
-  descriere: "Ember r\u0103cne\u0219te: to\u021Bi inamicii se sperie \u0219i lovesc mai prost \u0219i pu\u021Bin mai slab, dou\u0103 runde. Din fa\u021B\u0103 sau de la mijloc."
+  descriere: "Ember rage: to\u021Bi inamicii se sperie \u0219i lovesc mai prost \u0219i pu\u021Bin mai slab, dou\u0103 runde. Din fa\u021B\u0103 sau de la mijloc."
   iconita: {fileID: 21300000, guid: f2ffda3a1c4652a409561535fb38a93c, type: 3}
   imagine:
     sprite: {fileID: 21300000, guid: aa492dba25162284b9de238450504e16, type: 3}

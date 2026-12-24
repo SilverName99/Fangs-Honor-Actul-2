@@ -72,7 +72,7 @@ namespace FangsHonor.Sat
 
         static string Text(string id)
         {
-            if (id == "ratii") return $"Mâncare și băutură: una pe personaj pe zi. Se fac din merinde: {Ratia.TextReteta}.";
+            if (id == "ratii") return $"Mâncare și băutură: una de om pe zi. Se fac din merinde: {Ratia.TextReteta}.";
             if (id == "lemne") return "Brațe de lemne uscate: unul arde o noapte la tabără.";
             if (id.StartsWith("obiect:")) return Obiect(id)?.descriere;
             var l = Ratia.Al(id);

@@ -70,11 +70,11 @@ namespace FangsHonor.Interfata
             // the provisions, under the faces (where they stand with the usual step, however many the faces)
             float pas = Pas(d);
             float y = -pas - d * 0.42f;
-            b.m_Ratii = Placa(root, tema, tema.iconRatii, new Vector2(0f, y), new Vector2(262f, 50f), "Rațiile",
-                              "O rație pe personaj pe zi, din mâncare și băutură (decis de autor). Arată câte sunt și pentru câte zile ajung.", b);
+            b.m_Ratii = Placa(root, tema, tema.iconRatii, new Vector2(0f, y), new Vector2(262f, 50f), "Rații",
+                              "O rație de om pe zi, din mâncare și băutură. Aici vezi câte sunt și pentru câte zile ajung.", b);
             // the coins under the rations (asked by the author)
-            b.m_Monede = Placa(root, tema, tema.iconMonede, new Vector2(0f, y - 56f), new Vector2(150f, 50f), "Monedele",
-                               "În sate, în sătuc și la Altaris tot se cumpără și se plătește.", b);
+            b.m_Monede = Placa(root, tema, tema.iconMonede, new Vector2(0f, y - 56f), new Vector2(150f, 50f), "Monede",
+                               "Cu ele cumperi și plătești în sate, în sătuc și la Altaris.", b);
             b.Actualizeaza();
             return b;
         }
@@ -171,8 +171,8 @@ namespace FangsHonor.Interfata
         void Arata(Grupul.Membru mb)
         {
             if (mb == null || mb.fisa == null) return;
-            string text = $"Viață {mb.viata}/{mb.ViataMax}" + (mb.ArmuraMax > 0 ? $" · armură {mb.armura}/{mb.ArmuraMax}" : "") +
-                          "\n<i>Un clic îl deschide în carte.</i>";
+            string text = $"Viață {mb.viata}/{mb.ViataMax}" + (mb.ArmuraMax > 0 ? $" · Armură {mb.armura}/{mb.ArmuraMax}" : "") +
+                          "\n<i>Un clic: în carte.</i>";
             m_Fisa?.Invoke(mb.fisa.nume, text);
         }
 
@@ -223,7 +223,7 @@ namespace FangsHonor.Interfata
         {
             for (int i = 0; i < m_Fete.Length && i < m_Membri.Count; i++) m_Fete[i].ArataMembru(m_Membri[i]);
             int zile = Grupul.ZileRatii;
-            m_Ratii.text = $"{Grupul.Ratii} <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>rații · {zile} {(zile == 1 ? "zi" : "zile")}</color></size>";
+            m_Ratii.text = $"{Grupul.Ratii} <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>{Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații")} · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}</color></size>";
             if (zile > 2) m_Ratii.color = Auriu;
             m_Monede.text = $"{Grupul.Monede}";
             Potriveste(m_Ratii);

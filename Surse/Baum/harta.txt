@@ -22,7 +22,7 @@ estompare=0.8|3
 estompare=0.9|5
 tranzitie=0.08
 
-loc=casa|Casa|casa
+loc=casa|Casa lui Vale|casa
 loc=fierar|Fierăria|fierar
 loc=taverna|Taverna|taverna
 loc=piata|Piața|piata

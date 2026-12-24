@@ -57,7 +57,7 @@ Propus de Claude:
   - **La rege**: oameni trimiși de boierul din sătuc îi spun că totul e în regulă și că n-are de ce să se îngrijoreze. **Unul dintre ei e fratele arcașei** (propus de Claude, ales de autor): ea îl recunoaște chiar înainte de incantație, iar **el se transformă ca ceilalți**.
   - **Nimeni nu-l bănuiește pe Vale de necromanție**: Elian, când ajunge, le spune regelui și **Cercului Luminii** că Vale a avut o trezire puternică.
   - **Elian tace despre Osaryon în fața curții** (propus de Claude, ales de autor): toți speră că e focul, ca la regele Aldric. Adevărul îl spune **doar regelui, între patru ochi**.
-  - **Legătura dintre Vale și Osaryon e deja făcută**, deși Vale n-a trecut prin poartă: **jucătorul nu știe**, poate doar să bănuiască. Vale crede că e normal să vorbească cu el în vise, fiindcă nu i-a spus nimeni altfel. Deocamdată vorbesc doar în vise și doar când vrea Osaryon; după legământul întreg îl va putea și chema.
+  - **Legătura dintre Vale și Osaryon e deja făcută**, deși Vale n-a trecut prin poartă: **jucătorul nu știe**, poate doar să bănuiască. **Nimeni nu știe că un om se poate naște legat de un dragon: e un secret pe care îl știe doar Vale** (decis de autor, 24 decembrie 2026), deci niciun personaj nu vorbește despre asta. Vale crede că e normal să vorbească cu el în vise, fiindcă nu i-a spus nimeni altfel. Deocamdată vorbesc doar în vise și doar când vrea Osaryon; după legământul întreg îl va putea și chema.
   - **Asociația secretă a oamenilor** (de informații), știută de foarte puțini. O conduce **fratele asasinei**. După ce regele află de armată și de puterea lui Vale, i-o prezintă, iar Vale o recunoaște pe asasină după ochi (din seara cu orcul, Actul 1). E a doua organizație secretă din Aldaria; cea a elfilor (Karzor) nu se pomenește în Actele 1 și 2.
   - **Propus de Claude**, de hotărât:
     - asasina era în Baum în misiune: a adus vestea că satul e ocupat, dar mesagerii morți au spus contrariul, iar regele i-a crezut pe ei;
@@ -346,7 +346,7 @@ Decis de autor:
   - lumina focului fină, doar în jurul lui;
   - la tabără doar sunetul nopții. Al ploii lipsește încă.
   - **Pe drum**: replicile apar în baloane de benzi desenate deasupra celui care vorbește.
-- **Imaginile noi ale taberei** (decis de autor, decembrie 2026): le generează autorul de mână, cu prompturile lui Claude.
+- **Imaginile noi ale taberei** (decis de autor, decembrie 2026): le generează autorul de mână, cu prompturile lui Claude. Din 24 decembrie 2026 (cerut de autor) le face Claude pentru ceilalți, după cele patru ale lui Vale: întâi doar **Fratele Elian**, iar restul după ce dă autorul verde. Fiecare are **locul lui și poziția lui** la foc: unii cu spatele la cameră, alții în spatele focului, cu fața la noi și la foc.
   - **Fundalul** are doar focul și oala pe trepied, fără saci de dormit, cort sau bagaje (cerut de autor). Pădurea e făcută; urmează câmpia și podișul, apoi focul stins și ploaia (propus de Claude).
   - **Fiecare personaj vine cu sacul lui de dormit sau cu cortul lui** (cerut de autor): cum stă lângă foc, cu semi-spatele spre cameră, și cum doarme, amândouă și pe ploaie. Primul e Vale, cu 4 imagini.
 
@@ -548,7 +548,7 @@ Decis de autor:
 - **Podul, îndreptat** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`):
   - **Podul nu se mai ocolește**: garnizoana ține bucata de drum de dincolo de pod, din amândouă părțile. De la pod se pleacă doar înapoi, iar „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, de unde pornește ocolișul.
   - **Fără taxă și fără „TODO”** în panoul garnizoanei, pe cardul podului și după înfrângere. Cât e panoul deschis, Esc, clicul dreapta și iconița hărții nu mai schimbă vederea; un clic pe pod îl deschide din nou.
-  - **Cele două drumuri, pe aceeași foaie**: cardul sătucului are două rânduri, „Prin pod” și „Pe ocoliș”, fiecare cu durata, sosirea, zilele convoiului, nopțile, rațiile și butonul lui. Pe cardul podului, butonul e „Mergeți la pod”, cu un rând despre ce mai rămâne până la sătuc.
+  - **Cele două drumuri, pe aceeași foaie**: cardul sătucului are două rânduri, „Prin pod” și „Pe ocoliș”, fiecare cu durata, sosirea, zilele convoiului, nopțile, rațiile și butonul lui. Pe cardul podului, butonul e „Mergi la pod”, cu un rând despre ce mai rămâne până la sătuc.
   - **Veștile** (cum s-a sfârșit lupta de la pod, cine pleacă din grup la sosire) vin pe panoul mic al Actului 1 și rămân până la „Mai departe”. Mesajele scurte stau după lungimea lor (1,8–9 secunde, PROVIZORIU).
   - **Podul liber** are altă descriere pe card. Imaginea hărții arată încă palisada: bucata rămâne de repictat.
   - **Propus de Claude, de văzut de autor**: cine a venit pe ocoliș și e dincolo de pod nu poate ataca garnizoana din spate. De acolo, cardurile arată doar ocolișul, iar la pod se ajunge doar pe malul dinspre Baum.
@@ -561,6 +561,12 @@ Decis de autor:
   - **Vestea sosirii** stă pe panoul mic până la „Mai departe”, după un drum cu cel puțin o noapte în tabără sau când pleacă cineva din grup. După un drum scurt rămâne fișa de la mouse (**propus de Claude**).
   - **Fețele de sus** urmează grupul pe loc; fața celui venit strălucește o clipă, iar la 5–6 fețe pasul dintre ele se strânge.
   - **Pe drumul văzut de aproape**, Esc, clicul dreapta și „Înapoi” nu mai sar peste un eveniment sau peste tabără; cât țin ele, „Înapoi” e ascuns.
+
+- **Textele, pe o singură voce** (făcut, 25 decembrie 2026, în tura de noapte; regula Actului 1 și cuvintele sunt **propuse de Claude**, după ce autorul a lăsat alegerile pe mâna lui):
+  - **Cine vorbește**: povestea o spune Vale, „eu” cât e singur în Baum și „noi” de când pleacă grupul; interfața îi spune jucătorului „tu”; „voi” rămâne doar în replicile oamenilor.
+  - **Un singur nume pentru fiecare lucru**: `glosar_actul2.md`, în rădăcina proiectului. De exemplu: convoiul orcilor, rucsac și Inventar, rație și merinde, poșta regelui, aliat și inamic.
+  - **Alegerile** sunt replici ale lui Vale sau fapte între paranteze: „(Luptăm.)”, „O tocană, doamna Agnes. (3 monede)”.
+  - **Stările din luptă** au nume noi: Sângerare, Otravă, Amețeală, Orbire, Gardă, Pavăză, Ripostă, Avânt, Zid, Groază, Semnul vânătoarei, Curaj, Umbră, Surprindere (în locul lui „Însemnat de dragon”).
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

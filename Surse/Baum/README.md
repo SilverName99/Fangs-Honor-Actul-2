@@ -352,3 +352,7 @@ Locurile noi pe care se dă clic (contururi trase de Claude):
 - ușa morii (`moara.txt`);
 - magazia de sub prelată, la poartă (`poarta.txt`);
 - urmele de pe potecă (`padure_interior.txt`).
+
+## Textele, după regula Actului 1 (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+Gândurile și povestirea din Baum sunt la „eu”, cumpărăturile și munca sunt replici sau fapte ale lui Vale, iar la un loc se iese cu „Pleacă”. Vale îi spune lui Elian „frate Elian” și „tu”, lui Bram și Agnesei „dumneavoastră”. Cuvintele: `glosar_actul2.md`.

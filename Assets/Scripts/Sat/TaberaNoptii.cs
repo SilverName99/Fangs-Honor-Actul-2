@@ -34,11 +34,11 @@ namespace FangsHonor.Sat
         // a little talk at the fire, only among those in the group (PROVISIONAL, proposed by Claude)
         static readonly (string cine, string text)[][] k_Povesti =
         {
-            new[] { ("Finn", "Dacă tot nu dormim, cine știe o poveste?"), ("Fratele Elian", "Una veche: despre lumina care a ținut piept primei ierni."), ("Vale", "Spune-o, frate. Noaptea e lungă.") },
+            new[] { ("Finn", "Dacă tot nu dormim, cine știe o poveste?"), ("Fratele Elian", "Una veche: despre lumina care a ținut piept primei ierni."), ("Vale", "Spune-o, frate Elian. Noaptea e lungă.") },
             new[] { ("Vale", "Mama spunea că focul ține lupii departe."), ("Finn", "Și pe hoți. În afară de mine.") },
             new[] { ("Fratele Elian", "Mâine, la prima rază, ne rugăm, apoi plecăm."), ("Finn", "Voi vă rugați. Eu mai dorm puțin.") },
             new[] { ("Finn", "Mama m-a pus să-i jur că mănânc la timp."), ("Vale", "Și ții jurământul?"), ("Finn", "La cină, da. La prânz mai uit.") },
-            new[] { ("Vale", "Kaia o fi ajuns de mult la sătuc."), ("Fratele Elian", "Ne așteaptă. Și noi nu ne grăbim degeaba.") },
+            new[] { ("Vale", "Mă întreb ce a găsit Kaia în pădurile tăcute."), ("Fratele Elian", "O să aflăm când o revedem. Era sigură că ne mai vedem.") },
         };
 
         static Color Auriu => new Color(1f, 0.84f, 0.5f);
@@ -226,7 +226,7 @@ namespace FangsHonor.Sat
             m_Maine = Ui.Text("Maine", m_Panou, "", 18f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
             m_Maine.richText = true;
             m_Maine.gameObject.SetActive(false);
-            m_Dormiti = Buton("Dormiți", m_Tema.iconCort, () => { if (!m_Dormit) Dormiti(); else if (m_Lupi != null) LuptaCuLupii(); else Gata = true; }, out m_DormitiText);
+            m_Dormiti = Buton("Dormi", m_Tema.iconCort, () => { if (!m_Dormit) Dormiti(); else if (m_Lupi != null) LuptaCuLupii(); else Gata = true; }, out m_DormitiText);
             Ui.Pune(m_Dormiti, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(310f, 54f), new Vector2(-46f, 26f));   // its end inside the frame
             Actualizeaza();
             StartCoroutine(Intra());
@@ -291,7 +291,7 @@ namespace FangsHonor.Sat
                 o.effectColor = new Color(1f, 0.82f, 0.4f, 0.95f);
                 o.effectDistance = new Vector2(2f, -2f);
                 string cum = info.cum;
-                if (t == Treaba.Lemne) cum += $"\n<i>Pricepere {Stele(TreburiTabara.PricepereLemne(m))}. Aici: {loc.cum}.</i>";
+                if (t == Treaba.Lemne) cum += $"\n<i>Pricepere {Stele(TreburiTabara.PricepereLemne(m))}. Aici, {loc.cum}.</i>";
                 if (info.abilitate) cum = $"<color=#{ColorUtility.ToHtmlStringRGB(Auriu)}>Abilitate de tabără.</color> " + cum;
                 var lm = LaMouse.Buton(c.gameObject, 1.05f);
                 lm.intra += () =>
@@ -300,7 +300,7 @@ namespace FangsHonor.Sat
                     if (info.paza > 0)
                     {
                         var alt = new Dictionary<Grupul.Membru, Treaba>(m_Treburi) { [m] = t };
-                        x += $"\n<i>Șansa unui atac, cu el de strajă: {Procent(alt)}.</i>";
+                        x += $"\n<i>Șansa unui atac, cu {TreburiTabara.Scurt(m.fisa.nume)} de strajă: {Procent(alt)}.</i>";
                     }
                     m_Ui.Fisa($"{TreburiTabara.Scurt(m.fisa.nume)}: {info.nume}", x);
                 };
@@ -620,12 +620,12 @@ namespace FangsHonor.Sat
             bool foc = FocAcum;
             m_Foc.text = foc
                 ? $"Focul arde {S($"(lemne: {Grupul.Lemne}{(LemneAsteptate(m_Treburi) > Grupul.Lemne + 0.01f ? " + ce se adună" : "")})")}"
-                : $"{R("Fără lemne, fără foc")} {S("(odihnă slabă, fiarele vă găsesc mai ușor)")}";
+                : $"{R("Fără lemne, fără foc")} {S("(odihnă slabă, fiarele vin mai ușor)")}";
             bool ceaun = m_Treburi.ContainsValue(Treaba.LaCeaun);
             int trebuie = TreburiTabara.RatiiNecesare(m_Membri.Count, ceaun);
             m_Cina.text = Grupul.Ratii >= trebuie
-                ? $"Cina: −{HartaSectorului.Cate(trebuie, "rație", "rații")} {S($"(rămân {Grupul.Ratii - trebuie}{(ceaun ? "; Finn gătește la ceaun" : "")})")}"
-                : R($"Nu ajung rațiile: {trebuie - Grupul.Ratii} se culcă flămânzi");
+                ? $"Cina: −{HartaSectorului.Cate(trebuie, "rație", "rații")} {S($"(după cină: {Grupul.Ratii - trebuie}{(ceaun ? "; Finn gătește la ceaun" : "")})")}"
+                : R($"Nu ajung rațiile: {(trebuie - Grupul.Ratii == 1 ? "unul se culcă flămând" : $"{trebuie - Grupul.Ratii} se culcă flămânzi")}");
             var straja = m_Treburi.Where(kv => TreburiTabara.Toate[kv.Value].paza > 0).Select(kv => TreburiTabara.Scurt(kv.Key.fisa.nume)).ToList();
             float sansa = TreburiTabara.SansaAtac(m_Teren, foc, m_Ploua, TreburiTabara.Paza(m_Treburi.Values));
             string p = $"șansa unui atac: {Mathf.RoundToInt(sansa * 100f)}%";
@@ -635,10 +635,10 @@ namespace FangsHonor.Sat
             foreach (var m in m_Membri)
             {
                 var ce = new List<string>();
-                if (m.obosit) ce.Add("obosit");
-                if (m.noptiSangerare > 0) ce.Add("sângerează");
-                if (m.noptiOtrava > 0) ce.Add("otrăvit");
-                if (ce.Count > 0) semne.Add($"{TreburiTabara.Scurt(m.fisa.nume)} {string.Join(", ", ce)}");
+                if (m.obosit) ce.Add("oboseală");
+                if (m.noptiSangerare > 0) ce.Add("sângerare");
+                if (m.noptiOtrava > 0) ce.Add("otravă");
+                if (ce.Count > 0) semne.Add($"{TreburiTabara.Scurt(m.fisa.nume)}: {string.Join(", ", ce)}");
             }
             m_Starea.text = $"Viața grupului: {v}/{vm}{(semne.Count > 0 ? " " + S("· " + string.Join(" · ", semne)) : "")}";
         }
@@ -697,7 +697,7 @@ namespace FangsHonor.Sat
 
         bool m_Adormit, m_Strans;
 
-        // a moment after "Dormiți": they fall asleep
+        // a moment after "Dormi": they fall asleep
         IEnumerator Adorm()
         {
             yield return new WaitForSeconds(m_Ploua ? 0.5f : 2.6f);
@@ -732,8 +732,8 @@ namespace FangsHonor.Sat
             }
 
             // the journal: where they camped, the fire, what happened
-            string unde = m_Teren == "padure" ? "în pădure" : "în câmp";
-            var jurnal = new List<string> { $"Tabără {unde}" + (m_ArdeAzi ? ", la foc" : ", fără foc") };
+            string unde = m_Teren == "padure" ? "în pădure" : m_Teren == "podis" ? "pe podiș" : "în câmp";
+            var jurnal = new List<string> { $"Am făcut tabăra {unde}" + (m_ArdeAzi ? ", la foc" : ", fără foc") };
             jurnal.AddRange(n.jurnal);
             JurnalulDrumului.Scrie(string.Join("; ", jurnal) + ".");
 
@@ -761,7 +761,7 @@ namespace FangsHonor.Sat
             {
                 // the wolves: a fight, in the fight's scene of this land; back here at dawn
                 m_Lupi = n;
-                m_DormitiText.text = "Luptați cu lupii!";
+                m_DormitiText.text = "La luptă";
             }
         }
 

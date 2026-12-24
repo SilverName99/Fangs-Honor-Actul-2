@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Elian
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: Fratele Elian
-  descriere: "Fratele Elian, c\u0103lug\u0103r al Cercului Luminii."
+  descriere: Fratele Elian, preotul din Baum, mag al Cercului Luminii.
   fata: {fileID: 21300000, guid: ead0730a17d195a4ea14b2017a766ac3, type: 3}
   portret: {fileID: 21300000, guid: cad60f5627dddef44b9cbc398728af01, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
