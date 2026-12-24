@@ -316,9 +316,10 @@ namespace FangsHonor.Sat
             var f = m_Ales?.fisa;
             if (f == null) return;
             Text("Cele active se aleg înainte de luptă.", 27f, new Vector2(165f, -274f), new Vector2(488f, 36f), TextAlignmentOptions.Center).color = CernealaMaro;
+            var active = f.ActiveLaInceput();   // with what he has learned since
             for (int i = 0; i < 4; i++)
             {
-                var a = i < f.active.Count ? f.active[i] : null;
+                var a = i < active.Count ? active[i] : null;
                 var b = Ui.Imagine("Activa", m_Pagina, m_Tema.buton);
                 Ui.Pune(b.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(92f, 92f), new Vector2(204f + i * 106f, -312f));
                 b.color = a != null ? Color.white : new Color(1f, 1f, 1f, 0.45f);
@@ -355,14 +356,14 @@ namespace FangsHonor.Sat
             Ui.Pune((RectTransform)m_DetGrila.transform, new Vector2(0f, 1f), new Vector2(0f, 1f), ((RectTransform)m_DetGrila.transform).sizeDelta, new Vector2(300f, -742f));
 
             // the right page: all of them, the ones not learned dimmed, with a lock
-            Text("Cele cu lacăt se învață pe drum.", 27f, new Vector2(850f * k_K, -180f), new Vector2(530f, 34f), TextAlignmentOptions.TopLeft).color = CernealaMaro;
+            Text("Cele cu lacăt sunt încă de învățat.", 27f, new Vector2(850f * k_K, -180f), new Vector2(530f, 34f), TextAlignmentOptions.TopLeft).color = CernealaMaro;
             for (int i = 0; i < Mathf.Min(8, f.abilitati.Count); i++)
             {
                 var a = f.abilitati[i];
                 int col = i % 2, rand = i / 2;
                 var c = Ui.Imagine("Carta", m_Pagina, null, new Color(0.55f, 0.4f, 0.22f, 0.12f));
                 Ui.Pune(c.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(262f, 142f), new Vector2(794f + col * 272f, -222f - rand * 152f));
-                bool stie = f.Stie(a), activa = f.active.Contains(a);
+                bool stie = f.Stie(a), activa = active.Contains(a);
                 var b = Ui.Imagine("Buton", c.rectTransform, activa ? m_Tema.butonHover : m_Tema.buton);
                 Ui.Pune(b.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(78f, 78f), new Vector2(8f, -10f));
                 b.raycastTarget = false;
@@ -393,7 +394,7 @@ namespace FangsHonor.Sat
                 lm.intra = () => { Detalii(ab); c.color = new Color(0.55f, 0.4f, 0.22f, 0.28f); };
                 lm.iese = () => c.color = new Color(0.55f, 0.4f, 0.22f, 0.12f);
             }
-            Detalii(f.active.Count > 0 ? f.active[0] : f.abilitati.FirstOrDefault());
+            Detalii(active.Count > 0 ? active[0] : f.abilitati.FirstOrDefault());
         }
 
         void Detalii(Abilitate a)

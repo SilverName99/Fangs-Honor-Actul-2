@@ -111,6 +111,16 @@ namespace FangsHonor.Interfata
             return p;
         }
 
+        /// <summary>The board on the left half of the screen, over a lighter veil: what it speaks of, on the right, stays
+        /// in sight (Roderick's words at the dummies).</summary>
+        public void LaStanga()
+        {
+            var tabla = (RectTransform)transform.Find("Tabla");
+            float loc = ((RectTransform)transform).rect.width * 0.5f - tabla.sizeDelta.x * 0.5f - 24f;   // on a narrow window, only as far as its edge
+            tabla.anchoredPosition = new Vector2(-Mathf.Clamp(loc, 0f, 500f), 0f);
+            transform.Find("Umbra").GetComponent<Image>().color = new Color(0f, 0f, 0f, FonturiActul1.Voal(0.25f));
+        }
+
         /// <summary>Two ways to go on, face to face, with what each costs written over its button (dusk on the road: the
         /// camp, or the march). It stays until one is chosen.</summary>
         public static PanouMic DouaCai(RectTransform panza, TMP_FontAsset altfel, string titlu, string text,

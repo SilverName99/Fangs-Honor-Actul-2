@@ -6,7 +6,7 @@ citește cu cât e noaptea mai moale decât ziua ei și de câte ori e desenul e
 lipsește. Ce e în afara focalizării ziua rămâne așa; ce e deja clar nu se schimbă.
 
     python Tools/img/desen_din_zi.py --proba <imagine>[@x0,y0,x1,y1] ...      proba de claritate, fără să schimbe nimic
-    python Tools/img/desen_din_zi.py noapte.png iesire.png --zi zi.png [--cat 1] [--mijloc 0.3] [--varfuri 0.65]
+    python Tools/img/desen_din_zi.py noapte.png iesire.png --zi zi.png [--cat 1] [--propriu 0.5] [--mijloc 0.2] [--varfuri 0.7]
                                      [--fara "<poligon>|K"] [--din "<poligon>|dx,dy"] [--pe "<poligon>|K"] [--cer "<poligon>"]
 
 Proba, la 1920×1080, pe clădire (cutia de după @; fără ea, mijlocul imaginii):
@@ -16,10 +16,11 @@ Proba, la 1920×1080, pe clădire (cutia de după @; fără ea, mijlocul imagini
 - claritate = varianța Laplacianului ×10⁴ pe treimea din mijloc: 55–98 în nopțile clădirilor Baumului.
 
 Din rețeta lui noapte_zona.py se cheamă cu aceleași lucruri, după toate îndreptările de lumină și înaintea sclipirilor:
-- desen=<cat>[|<mijloc>[|<varfuri>[|<panta>]]]
+- desen=<cat>[|<propriu>[|<mijloc>[|<varfuri>[|<panta>]]]]
       cat = cât din desenul lipsă se dă (1 = tot, ca ziua);
-      mijloc = cu cât scade contrastul de 1–3 pixeli (0.3 = cu 30%): modelul îl face prea tare când nu are desen fin;
-      varfuri = cât se oprește desenul de la ce e deja deschis (0.65): vârfurile paielor nu se albesc;
+      propriu = cât își ascute noaptea și desenul ei (0.5; Baumul are desenul ceva mai gros de un pixel, ziua mai fin);
+      mijloc = cu cât scade contrastul de 1–3 pixeli (0.2 = cu 20%): modelul îl face prea tare când nu are desen fin;
+      varfuri = cât se oprește desenul de la ce e deja deschis (0.7): vârfurile paielor nu se albesc;
       panta = de câte ori poate fi cel mult desenul nopții mai tare decât al zilei (3.2);
 - desen-fara=<poligon>|K[|pană]      unde ziua nu are același lucru (un animal mutat, jarul din vatră): acolo noaptea își
       ascute desenul ei de K ori (0 = rămâne cum e; 0.6 la animale, ca să nu iasă o dungă albă pe spinare; 1.2 la pământ);
@@ -97,7 +98,7 @@ def desenul_lipsa(ln, lz, panta_max, fereastra=9.0):
     return lipsa * treapta(cor.max(0), 0.25, 0.6), panta, moale
 
 
-def pune(no, zi, cat=1.0, mijloc=0.0, varfuri=0.65, panta=3.2, fara=(), din=(), cer=None, cate=()):
+def pune(no, zi, cat=1.0, propriu=0.0, mijloc=0.0, varfuri=0.7, panta=3.2, fara=(), din=(), cate=(), cer=None):
     """The night with the day's fine drawing. `cer` = how much each point is sky (0..1): it stays as it is."""
     lum = np.maximum(no @ GRI, 0).astype(np.float32)
     ln, lz = np.log(lum + 0.012).astype(np.float32), np.log(np.maximum(zi @ GRI, 0) + 0.03).astype(np.float32)
@@ -105,23 +106,23 @@ def pune(no, zi, cat=1.0, mijloc=0.0, varfuri=0.65, panta=3.2, fara=(), din=(), 
     pamant = np.ones((H, W), bool) if cer is None else cer < 0.2
     print(f'desenul zilei: noaptea era mai moale cu {np.median(moale[pamant]):.1f} px, desenul ei de '
           f'{np.median(pante[pamant]):.1f} ori mai tare')
-    add = add * cat
+    ascutit = np.clip(ln - g(ln, 1), -0.5, 0.5)                       # the night's own drawing
+    add = add * cat + ascutit * propriu
     for t in cate:
         b = [v.strip() for v in t.split('|')]
         m = g(nb.masca_poligoane(b[0], W, H).astype(np.float32), float(b[2]) if len(b) > 2 else 4.0)
         add = add * (1 + (float(b[1]) - 1) * m)
-    propriu = np.clip(ln - g(ln, 1), -0.5, 0.5)
     for t in din:
         b = [v.strip() for v in t.split('|')]
         dx, dy = (int(v) for v in b[1].split(','))
         k = float(b[2]) if len(b) > 2 else float(np.median(pante[pamant]))
         m = g(nb.masca_poligoane(b[0], W, H).astype(np.float32), float(b[3]) if len(b) > 3 else 3.0)
         adus = cv2.warpAffine(np.clip(lz - g(lz, 0.8), -0.45, 0.45), np.float32([[1, 0, -dx], [0, 1, -dy]]), (W, H))
-        add = add * (1 - m) + (k * adus + 0.5 * propriu) * m
+        add = add * (1 - m) + (k * adus + max(propriu, 0.5) * ascutit) * m
     for t in fara:
         b = [v.strip() for v in t.split('|')]
         m = g(nb.masca_poligoane(b[0], W, H).astype(np.float32), float(b[2]) if len(b) > 2 else 1.5)
-        add = add * (1 - m) + float(b[1]) * propriu * m
+        add = add * (1 - m) + float(b[1]) * ascutit * m
     if mijloc:
         add = add - mijloc * np.clip(g(ln, 1) - g(ln, 3), -0.6, 0.6)
     # what is already light takes less of the light side of the drawing: a straw tip does not turn white
@@ -133,9 +134,10 @@ def pune(no, zi, cat=1.0, mijloc=0.0, varfuri=0.65, panta=3.2, fara=(), din=(), 
 
 def din_reteta(no, zi, r, cer=None):
     """The keys desen=, desen-fara=, desen-din=, desen-cat= of a recipe (noapte_zona.py)."""
-    b = [float(v) for v in r['desen'].split('|')] + [None] * 4
-    cat, mijloc, varfuri, panta = (v if v is not None else d for v, d in zip(b, (1.0, 0.0, 0.65, 3.2)))
-    return pune(no, zi, cat, mijloc, varfuri, panta, r.get('desen-fara', ()), r.get('desen-din', ()), cer, r.get('desen-cat', ()))
+    b = [float(v) for v in r['desen'].split('|')] + [None] * 5
+    cat, propriu, mijloc, varfuri, panta = (v if v is not None else d for v, d in zip(b, (1.0, 0.0, 0.0, 0.7, 3.2)))
+    return pune(no, zi, cat, propriu, mijloc, varfuri, panta, r.get('desen-fara', ()), r.get('desen-din', ()),
+                r.get('desen-cat', ()), cer)
 
 
 def deschide(cale):
@@ -150,8 +152,9 @@ def main():
     ap.add_argument('--zi')
     ap.add_argument('--proba', nargs='+', metavar='IMAGINE')
     ap.add_argument('--cat', type=float, default=1.0)
+    ap.add_argument('--propriu', type=float, default=0.0)
     ap.add_argument('--mijloc', type=float, default=0.0)
-    ap.add_argument('--varfuri', type=float, default=0.65)
+    ap.add_argument('--varfuri', type=float, default=0.7)
     ap.add_argument('--fara', action='append', default=[])
     ap.add_argument('--din', action='append', default=[])
     ap.add_argument('--pe', action='append', default=[], help='altă măsură într-un loc: „<poligon>|K”')
@@ -170,7 +173,7 @@ def main():
     no, zi = deschide(a.noapte), deschide(a.zi)
     cer = nb.masca_poligoane(a.cer, W, H).astype(np.float32) if a.cer else None
     spune('înainte', cifre(no))
-    rgb = pune(no, zi, a.cat, a.mijloc, a.varfuri, 3.2, a.fara, a.din, cer, a.pe)
+    rgb = pune(no, zi, a.cat, a.propriu, a.mijloc, a.varfuri, 3.2, a.fara, a.din, a.pe, cer)
     spune('acum', cifre(rgb))
     Image.fromarray((rgb * 255 + 0.5).astype(np.uint8)).save(a.iesire, optimize=True)
 

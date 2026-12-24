@@ -1,0 +1,49 @@
+# Lecția unchiului la manechine. CIORNE, propuse de Claude (pachetul podului, runda a doua), de schimbat de autor; cifrele
+# (patru ore, orele între care se poate începe) sunt PROVIZORII. Același format ca în dialoguri.txt. Efectul lectie= o
+# pornește când se închide discuția: se joacă (Assets/Scripts/Sat/LectiaLuiRoderick.cs), nu se povestește.
+#
+# Unchiul o propune din ce vede la Vale, după ce Vale a vorbit cu Fratele Elian (de atunci se știe că pleacă). Se începe
+# între 10 și 15, de unde e el atunci (biserica, apoi taverna: program.txt), ca cele patru ore să se termine pe lumină.
+# Refuzul lasă oferta în meniu. Semnul taietura_larga = Vale știe lovitura (de la manechine sau, fără lecție, după prima
+# luptă câștigată pe drum); lectie_facuta = a învățat-o aici.
+
+meniu=roderick|Unchiule, de ce te uiți așa la mâinile mele?|semn=vorbit_elian;fara=taietura_larga,misiune:lectia;ora=10-15|misiune=lectia|roderick_lectie|nou
+meniu=roderick|Unchiule, de ce te uiți așa la mâinile mele?|semn=vorbit_elian;fara=taietura_larga,misiune:lectia;ora=15-10|misiune=lectia|roderick_lectie_tarziu|nou
+meniu=roderick|Despre manechin, unchiule...|semn=misiune:lectia;fara=taietura_larga;ora=10-15||roderick_lectie_iar|lucru
+meniu=roderick|Despre manechin, unchiule...|semn=misiune:lectia;fara=taietura_larga;ora=15-10||roderick_lectie_tarziu2|lucru
+
+=== roderick_lectie
+roderick: Ai bătătura unde o are un cosaș. Nu unde o are un soldat.
+roderick: Am auzit că pleci. Pe drum n-o să-ți vină câte unul, băiete. Vin doi, umăr la umăr. Hai la manechin: îți arăt cum ajungi la amândoi.
+> Arată-mi, unchiule. (4 ore) -> roderick_lectie_da
+> Nu azi, unchiule. -> roderick_lectie_nu
+
+=== roderick_lectie_iar
+roderick: Te-ai hotărât? Manechinul e tot acolo. Lumina, nu.
+> Arată-mi, unchiule. (4 ore) -> roderick_lectie_da
+> Nu azi, unchiule. -> roderick_lectie_nu
+
+=== roderick_lectie_da sfarsit
+roderick: Ia-ți sabia. Și scutul îl ții pe braț, nu în spate, că nu ești melc.
+vale (gând): Până la Margine nu scoate o vorbă. Abia la gard îmi arată cu bărbia: lângă manechinul nostru a mai înfipt unul.
+! lectie=taietura_larga
+
+=== roderick_lectie_nu
+roderick: Cum vrei. Drumul nu te întreabă dacă ai învățat.
+
+=== roderick_lectie_tarziu
+roderick: Ai bătătura unde o are un cosaș. Nu unde o are un soldat.
+roderick: Am auzit că pleci, așa că hai la manechin. Dar îmi trebuie patru ore de lumină, și azi nu mai sunt. Mâine, de la zece, mă găsești la biserică.
+
+=== roderick_lectie_tarziu2
+roderick: Patru ore de lumină, băiete. Azi nu mai sunt. Mâine, de la zece, la biserică.
+
+# la locul de antrenament, îndată după lecție (o deschide jocul: SatNavigare.RamuraCeruta)
+=== lectie_dupa sfarsit
+roderick: Pe drum n-o să-ți stea nimeni locului ca ăștia doi. Dar mâna ține minte, băiete. Mai bine decât capul.
+vale (gând): Brațul îmi tremură până la umăr. Unchiul se uită la cer, apoi la mine, și pleacă fără o vorbă. La el, asta e laudă.
+! primiti=o abilitate nouă: Tăietura largă
+
+# cine pleacă din lecție înainte de sfârșit („Fugi”): nu învață nimic, iar oferta rămâne în meniu
+=== lectie_plecat sfarsit
+roderick: Pleci? Bine. Manechinele nu țin supărare. Eu, puțin.

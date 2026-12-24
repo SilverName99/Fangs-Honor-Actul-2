@@ -593,7 +593,7 @@ namespace FangsHonor.Test
                 m_ButoaneGrup.Add((f, t));
             }
 
-            // abilities not learned yet, to try them out (asked by the author: Vale's Tăietura largă, learned in the tutorial)
+            // abilities not learned yet, to try them out (asked by the author: Vale's Tăietura largă, learned at Roderick's lesson)
             var incuiate = new List<(FisaLuptator, Abilitate)>();
             foreach (var f in gata)
                 foreach (var a in f.abilitati)

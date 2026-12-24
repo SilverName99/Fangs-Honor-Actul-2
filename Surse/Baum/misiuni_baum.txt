@@ -204,3 +204,19 @@ unde=farfuria/cina||Seara, între 18 și 21, în bucătărie.
 cine=farfuria/cina|ora=18-21|miriam
 incheiere=farfuria||Am ridicat farfuriile împreună.
 ramas=farfuria|semn=cina|Mi-au rămas două pâini și un ulcior de lapte, pentru drum. Lui Finn: „Tu ai grijă să mănânce.” Fratelui Elian: „Să mi-l aduci întreg.”
+
+# ---- „Lecția unchiului” (pachetul podului, runda a doua); discuția: Surse/Baum/dialoguri_lectie.txt, lecția jucată:
+# Assets/Scripts/Sat/LectiaLuiRoderick.cs. Cine pleacă fără ea învață lovitura după prima luptă câștigată pe drum
+misiune=lectia|Lecția unchiului|Unchiul zice că am bătătura unui cosaș, nu a unui soldat. Vrea să-mi arate, la manechinul de la Margine, cum ajung la doi dintr-o lovitură.|0|Unchiul Roderick, la biserică sau la tavernă
+
+pas=lectia|Merg cu unchiul la manechin.|taietura_larga|manechin
+facut=lectia/manechin|semn=lectie_facuta|Patru ore la manechin. Acum ajung la doi dintr-o lovitură.
+facut=lectia/manechin||Am învățat-o pe drum, într-o luptă adevărată.
+sfat=lectia/manechin||De la zece e la biserică, după-amiaza la tavernă. Ne trebuie patru ore de lumină, deci pornim cel târziu pe la trei.
+unde=lectia/manechin|ora=10-14|E în biserică.
+unde=lectia/manechin|ora=14-15|E la tavernă.
+unde=lectia/manechin||De la 10, în biserică.
+cine=lectia/manechin|ora=10-15|roderick
+incheiere=lectia|semn=lectie_facuta|Unchiul a plecat fără o vorbă. La el, asta e laudă.
+incheiere=lectia||Ce nu mi-a arătat unchiul, mi-a arătat drumul.
+ramas=lectia|semn=taietura_larga|Mi-a rămas tăietura largă: ajung la amândoi cei din fața mea.

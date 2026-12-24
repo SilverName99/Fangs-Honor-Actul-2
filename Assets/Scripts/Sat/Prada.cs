@@ -1,0 +1,112 @@
+using System.Collections.Generic;
+using System.Linq;
+using FangsHonor.Lupta;
+
+namespace FangsHonor.Sat
+{
+    /// <summary>
+    /// What a beaten enemy leaves behind (accepted by the author, 23 December 2026: "prada: blăni, carne, monede,
+    /// trofeu"). ALL THE NUMBERS ARE HERE, IN ONE PLACE, AND ARE PROVISIONAL (proposed by Claude, de hotărât): what each
+    /// kind of enemy leaves, and the places with a loot of their own (the garrison of the bridge), which is the same
+    /// however many held them. Given by the road's fights (<see cref="Calatoria"/>): the things go in the backpack as far
+    /// as they fit, the rest waits ("N-ai loc pentru…"). What the furs and the hides are sold for is in the talks
+    /// (vinde=blana:3: Surse/Baum/dialoguri_prada.txt, Surse/Satuc/discutii.txt).
+    /// </summary>
+    public static class Prada
+    {
+        /// <summary>A loot: coins and things, by the backpack's ids ("blana", "carne", "obiect:Pansament").</summary>
+        public class Ce
+        {
+            public int monede;
+            public readonly List<(string id, int cate)> lucruri;
+
+            public Ce(int monede, params (string id, int cate)[] lucruri)
+            {
+                this.monede = monede;
+                this.lucruri = lucruri.ToList();
+            }
+        }
+
+        // ================================================================ THE NUMBERS (PROVISIONAL, de hotărât)
+
+        /// <summary>By the fighter's name, what each one leaves. Whoever is not here leaves nothing.</summary>
+        static readonly Dictionary<string, Ce> k_Tabel = new Dictionary<string, Ce>
+        {
+            ["Lup cenușiu"] = new Ce(0, ("blana", 1)),             // a pelt each, to be sold
+            ["Mistreț"] = new Ce(0, ("carne", 3), ("piele", 1)),   // three meals and the hide
+            ["Orc"] = new Ce(3),
+            ["Aruncătorul"] = new Ce(3),
+            ["Zdrobitorul"] = new Ce(6),
+            ["Toboșarul"] = new Ce(2),                             // in no fight yet
+        };
+
+        /// <summary>The garrison of the stone bridge: its coins and its stores (six rations' worth of food and drink).</summary>
+        public static readonly Ce Garnizoana = new Ce(18, ("carne", 6), ("apa", 4), ("bere", 2));
+
+        // ================================================================
+
+        // how a thing is told in a sentence, in the journal and in the news; on the fight's page and in the backpack it has
+        // its own name
+        static readonly Dictionary<string, (string unu, string multe)> k_Vorbe = new Dictionary<string, (string, string)>
+        {
+            ["blana"] = ("o blană de lup", "blănuri de lup"),
+            ["piele"] = ("o piele de mistreț", "piei de mistreț"),
+            ["carne"] = ("o bucată de carne", "bucăți de carne"),
+            ["apa"] = ("o ploscă de apă", "ploști de apă"),
+            ["bere"] = ("o sticlă de bere", "sticle de bere"),
+        };
+
+        /// <summary>What was taken, after it was given.</summary>
+        public class Luat
+        {
+            /// <summary>Each thing with its picture, for the page at the fight's end: "+9 monede", "+3 Blană de lup".</summary>
+            public readonly List<RaportLupta.Lucru> lucruri = new List<RaportLupta.Lucru>();
+            /// <summary>All of it went in the backpack; what didn't fit waits.</summary>
+            public bool incape = true;
+            internal readonly List<string> vorbe = new List<string>();
+
+            /// <summary>In a sentence ("3 bucăți de carne și o piele de mistreț"); empty = nothing.</summary>
+            public string Vorbe => vorbe.Count < 2 ? string.Concat(vorbe)
+                : string.Join(", ", vorbe.Take(vorbe.Count - 1)) + " și " + vorbe[vorbe.Count - 1];
+        }
+
+        /// <summary>What the beaten ones leave, each by his kind.</summary>
+        public static Ce DeLa(IEnumerable<FisaLuptator> invinsi)
+        {
+            var tot = new Ce(0);
+            foreach (var f in invinsi)
+            {
+                if (f == null || !k_Tabel.TryGetValue(f.nume, out var c)) continue;
+                tot.monede += c.monede;
+                foreach (var (id, cate) in c.lucruri)
+                {
+                    int i = tot.lucruri.FindIndex(x => x.id == id);
+                    if (i < 0) tot.lucruri.Add((id, cate));
+                    else tot.lucruri[i] = (id, tot.lucruri[i].cate + cate);
+                }
+            }
+            return tot;
+        }
+
+        /// <summary>Gives the group a loot: the coins in the purse, the things in the backpack.</summary>
+        public static Luat Da(Ce ce)
+        {
+            var luat = new Luat();
+            if (ce.monede > 0)
+            {
+                Grupul.Monede += ce.monede;
+                string monede = HartaSectorului.Cate(ce.monede, "monedă", "monede");
+                luat.lucruri.Add(new RaportLupta.Lucru { monede = true, text = "+" + monede });
+                luat.vorbe.Add(ce.monede == 1 ? "o monedă" : monede);
+            }
+            foreach (var (id, cate) in ce.lucruri)
+            {
+                if (cate <= 0) continue;
+                if (Rucsacul.Primeste(id, cate) < cate) luat.incape = false;
+                luat.lucruri.Add(new RaportLupta.Lucru { icon = Rucsacul.Icon(id), text = $"+{cate} {Rucsacul.Nume(id)}" });
+                luat.vorbe.Add(!k_Vorbe.TryGetValue(id, out var v) ? $"{cate} {Rucsacul.Nume(id)}" : cate == 1 ? v.unu : HartaSectorului.Cate(cate, v.unu, v.multe));
+            }
+            return luat;
+        }
+    }
+}

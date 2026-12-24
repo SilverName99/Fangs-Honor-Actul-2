@@ -24,9 +24,13 @@ Rețeta: câte o opțiune pe rând, „cheie=valoare”; # = notă; o cheie se p
                              de zi în restul imaginii: pentru ce a adăugat modelul de la el (un horn străin). Tonul se
                              potrivește cu ce e în jur, separat la lucrurile calde (paie, lemn) și la cele reci
                              (dealuri, piatră);
-- animal=<poligon ziua>|<poligon noaptea>[|pană]    animalul din ziua noastră, pe locul lui de zi, cu lumina și culorile pe
-                             care modelul le-a dat noaptea aceluiași animal, oriunde stă în imaginea lui: pentru o noapte în
-                             care nu s-a mișcat încă (locul de sub el se ia cu din-zi=);
+- animal=<poligon ziua>|<poligon noaptea>[|pană[|a:b c:d …]]    animalul din ziua noastră, pe locul lui de zi, cu lumina
+                             și culorile pe care modelul le-a dat noaptea aceluiași animal, oriunde stă în imaginea lui:
+                             pentru o noapte în care nu s-a mișcat încă (locul de sub el se ia cu din-zi=). Cu treptele a:b
+                             lumina nu mai vine din model: ce are ziua lumina a (0–255) are noaptea lumina b, deci petele
+                             blănii și luminile de pe spinare rămân cele de zi;
+- trepte=<poligon>|a:b c:d …[|pană]    lumina unui loc, schimbată pe trepte (0–255, din lumina a în lumina b), cu desenul
+                             și nuanța lui: un animal pe care modelul l-a făcut prea alb și prea neted;
 - din-imagine=<fișier>|<poligon>|r,g,b|r,g,b|y1,y2[|pană[|prag]]    locul vine dintr-o altă generare a aceleiași imagini
                              (aceeași așezare), cu canalele înmulțite cu primele trei numere sus (la y1) și cu celelalte
                              jos (la y2); numai ce e mai albastru decât prag (-0.15) acolo: depărtările din spatele unor
@@ -86,7 +90,7 @@ import umbra_zilei as uz  # noqa: E402
 
 GRI = np.float32([0.299, 0.587, 0.114])
 W, H = 1920, 1080
-MULTE = ('cer-nou', 'din-zi', 'animal', 'din-imagine', 'clona', 'muta', 'umbre-zi', 'neteda', 'ton-ca', 'curba-loc', 'nuanta', 'piatra', 'ridica', 'potoleste', 'sterge-culoare', 'vopseste',
+MULTE = ('cer-nou', 'din-zi', 'animal', 'din-imagine', 'clona', 'muta', 'umbre-zi', 'neteda', 'ton-ca', 'curba-loc', 'nuanta', 'piatra', 'ridica', 'potoleste', 'trepte', 'sterge-culoare', 'vopseste',
          'fara-umbra', 'fara-sclipiri', 'estompeaza', 'urma', 'desen-fara', 'desen-din', 'desen-cat')
 
 
@@ -226,6 +230,14 @@ def dupa_lumina(val, lum, m):
     return la, np.convolve(np.pad(y, 1, 'edge'), [0.25, 0.5, 0.25], 'valid')
 
 
+def pe_trepte(lum, text):
+    """The light `lum` (0..1) taken through the steps "a:b c:d ..." (0-255), as logarithms; outside them, by the last
+    step's own share."""
+    a, b = np.log(np.float32([[float(v) for v in t.split(':')] for t in text.split()]).T / 255)
+    l = np.log(np.maximum(lum, 2 / 255.0))
+    return np.where(l < a[0], b[0] + (l - a[0]), np.where(l > a[-1], b[-1] + 0.5 * (l - a[-1]), np.interp(l, a, b)))
+
+
 def animal(rgb, zi, model, text):
     """An animal of our day kept where it stands by day, with the light the model gave the same animal at night: the same
     share of dark and light (quantiles, on a bounded slope), at each level of light the night's tint (a pale mane is
@@ -240,6 +252,8 @@ def animal(rgb, zi, model, text):
     c2 = np.r_[0, np.cumsum(s)]
     c2 += np.median(c) - np.median(c2)
     llum = np.where(lz < a[0], c2[0] + 0.7 * (lz - a[0]), np.where(lz > a[-1], c2[-1] + 0.4 * (lz - a[-1]), np.interp(lz, a, c2)))
+    if len(b) > 3:
+        llum = pe_trepte(zi @ GRI, b[3])
     ax_z, ax_n = nm.axe(cv2.GaussianBlur(zi, (0, 0), 1.0)), nm.axe(cv2.GaussianBlur(model, (0, 0), 1.0))
     culori = []
     for vz, vn in zip(ax_z, ax_n):
@@ -535,6 +549,11 @@ def main():
         rgb = nc.ridica(rgb, t, W, H, 1.0)
     for t in r['potoleste']:
         rgb = nc.potoleste(rgb, t, W, H)
+    for t in r['trepte']:
+        b = t.split('|')
+        m = moale(b[0], float(b[2]) if len(b) > 2 else 0.8)
+        lum = np.maximum(rgb @ GRI, 2 / 255.0)
+        rgb = rgb * np.exp((pe_trepte(lum, b[1]) - np.log(lum)) * m)[..., None]
     for t in r['fara-umbra']:
         rgb, m = fara_umbra(rgb, t)
         regiuni.append(m)

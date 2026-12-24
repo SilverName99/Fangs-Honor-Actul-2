@@ -399,6 +399,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - Lupta le ia prin `battle=` (două câmpuri în plus), iar componenta `Lovitura` le arată.
   - Opțional, o fișă mai are imaginea „ferit”, arătată când o lovitură îl ratează, și pe cea „în picioare” (desenul lui de pe câmp), arătată când un tovarăș îl apără. Fiecare imagine își are mărimea ei față de el pe câmp.
   - Și imaginea „căzut”: lui rămâne pe câmp de la căderea lui până la sfârșitul luptei (sau până îl ridică Vindecarea) și respiră ușor din cod (`SemnePeCamp`). Mărimea ei e înălțimea față de el în picioare; un al treilea câmp, `1`, o marchează provizorie (de hotărât).
+- `ManechinBuilder.cs`
+  - `Build` (fără argumente): importă imaginile manechinului de paie din lecția lui Roderick și îi face prefab-ul, un singur desen, fără oase (`Surse/Manechin/README.md`). Se rulează înaintea lui `LovituraBuilder` și `LuptatoriBuilder`.
 - `LuptatoriBuilder.cs`
   - `Build`: din `Surse/luptatori.txt`, abilitățile (`Abilitate`, în `Assets/Date/Abilitati/`: de unde se folosesc și pe cine lovesc, pe grila de 2×3, daunele, efectul, imaginea din lovitură), fișele luptătorilor (`FisaLuptator`: cifrele, fața, portretul, arma, setul, abilitățile știute și cele 4 active) și obiectele de luptă ale grupului (`ObiecteGrup`).
   - Lupta le ia prin `battle=` (încă patru câmpuri: fișele, tema interfeței și obiectele), iar `InterfataLupta` face interfața de luptă.
@@ -407,7 +409,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `armura=<fișa>|<numele armurii>|<armură pe nivel>`: armura grupului are nivelurile 1–3, alese deocamdată din panoul de test (F2).
   - O abilitate poate ținti `langa` (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie), ca Garda lui Vale. Efectul `Aparat` trimite la el loviturile pentru aliat, până la tura lui următoare, și îi dă armură în plus.
   - Un câmp în plus spune cât de înaltă e imaginea întreagă a abilității față de el pe câmp. La o tăietură, al cincilea număr al urmei (înălțimea gărzii) face arcul să vină de sus și să coboare la vârf.
-  - O abilitate din `abilitati=` care nu e în `stiute=` e încuiată (lacăt în cartea grupului). În panoul de test (F2, „Luptători”), o bifă o deblochează doar de încercat (`FisaLuptator.Deblocate`), fără să schimbe fișele.
+  - O abilitate din `abilitati=` care nu e în `stiute=` e încuiată (lacăt în cartea grupului). Cea învățată în joc (Tăietura largă a lui Vale: `LectiaLuiRoderick.cs`) sau deblocată de încercat, cu o bifă, în panoul de test (F2, „Luptători”), e ținută în `FisaLuptator.Deblocate`, fără să schimbe fișele.
   - Ținte noi: `inamic linie` (toți de pe linia țintei, Razele arzătoare) și `aliat ridica` (poate fi îndreptată și spre un tovarăș căzut, pe care îl ridică: Vindecarea). Efecte noi: `Orbit` (pierde tura următoare) și `ScutLumina` (oprește de tot următoarea lovitură și se sparge; neatins, se stinge după rundele lui, iar cu 99 ține până oprește una).
   - `Sangerare` și `Otrava` sunt răni: un singur număr, tăria, care scade cu 1 la fiecare tură; rundele din fișier nu se citesc. Ce fac stările una cu alta (cum se adună, ce se anulează, cât schimbă dauna) e în `Assets/Scripts/Lupta/Socoteala.cs`, nu în date.
   - Ultimul câmp, cuvinte: `vindeca=<min>-<max>` (viață înapoi), `mortivii=<de câte ori>` (contra morților vii; fișa unui mort viu are `mortviu` după persoană), `vizual=<Vindecarea, Orbire, Scut, Raze, Strigat>` (lumina care se mișcă, `LuminaInLovitura` și `SemnePeCamp`), `palme=<x>,<y>;<x>,<y>` (de unde pleacă lumina, în imaginea din lovitură).
@@ -452,6 +454,8 @@ Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul d
 
 Le citește `Assets/Scripts/Interfata/FonturiActul1.cs`. Autorul a dat voie (20 decembrie 2026).
 
-`merinde.py` pune iconițele merindelor din care se fac rațiile (pâinea, carnea, tocana, apa, laptele, berea; obiectele Actului 1) în `Assets/Resources/Merinde`. Rețeta rației e în `Assets/Scripts/Sat/Ratia.cs`.
+`taie_manechin.py [folder]` taie manechinul de paie al lecției din imaginea locului de antrenament din Actul 1 și îi scrie cele patru imagini (pe câmp, în picioare, lovit, fața) unde le ia jocul sau, cu un folder, toate acolo (`Surse/Manechin/README.md`).
+
+`merinde.py` pune iconițele merindelor din care se fac rațiile (pâinea, carnea, tocana, apa, laptele, berea) și ale prăzii de vândut (blana de lup, pielea de mistreț), toate obiecte din Actul 1, în `Assets/Resources/Merinde`. Rețeta rației e în `Assets/Scripts/Sat/Ratia.cs`, iar ce lasă fiecare inamic, în `Assets/Scripts/Sat/Prada.cs`.
 
 `bucata_pune.py <bucata> <harta> <harta nouă> x0,y0,x1,y1 [margine]` lipește la loc, cu marginile pierdute, o bucată de hartă repictată (podul cu garnizoana, pe harta Sectorului 7).

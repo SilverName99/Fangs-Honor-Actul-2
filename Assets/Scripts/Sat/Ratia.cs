@@ -18,7 +18,8 @@ namespace FangsHonor.Sat
         /// <summary>One ration: how many things of each kind (mâncare, băutură).</summary>
         public static readonly (string fel, int cate)[] Reteta = { ("mancare", 1), ("bautura", 1) };
 
-        /// <summary>The things rations are made of: id, name, kind, the picture's name in Resources/Merinde, what it is.</summary>
+        /// <summary>The things rations are made of, and the goods carried beside them: id, name, kind, the picture's name in
+        /// Resources/Merinde, what it is.</summary>
         public static readonly Lucru[] Lucruri =
         {
             new Lucru("paine", "Pâine", "mancare", "Paine", "O pâine rotundă, cu coaja tare. Ține bine la drum."),
@@ -27,6 +28,9 @@ namespace FangsHonor.Sat
             new Lucru("apa", "Apă", "bautura", "Apa", "O ploscă plină cu apă de izvor."),
             new Lucru("lapte", "Lapte", "bautura", "Lapte", "O cană de lapte proaspăt, cu capac."),
             new Lucru("bere", "Bere", "bautura", "Bere", "O sticlă de bere de la tavernă."),
+            // what the beasts leave (Sat/Prada.cs): goods, carried to be sold; never part of a ration
+            new Lucru("blana", "Blană de lup", "marfa", "BlanaLup", "O blană de lup cenușiu, cu părul des."),
+            new Lucru("piele", "Piele de mistreț", "marfa", "Piele", "O piele groasă de mistreț, împăturită pentru drum."),
         };
 
         /// <summary>What the group has at the start (PROVISIONAL: a little, to make the first rations with).</summary>
@@ -46,7 +50,9 @@ namespace FangsHonor.Sat
                 this.text = text;
             }
 
-            public string Fel => fel == "mancare" ? "mâncare" : fel == "bautura" ? "băutură" : fel;
+            public string Fel => fel == "mancare" ? "mâncare" : fel == "bautura" ? "băutură" : fel == "marfa" ? "marfă" : fel;
+            /// <summary>Goods (a pelt, a hide): sold, never eaten.</summary>
+            public bool Marfa => fel == "marfa";
             public Sprite Imagine => Resources.Load<Sprite>("Merinde/" + imagine);
         }
 
@@ -95,7 +101,7 @@ namespace FangsHonor.Sat
             if (alese == null || alese.Count == 0) return false;
             foreach (var (fel, cate) in Reteta)
                 if (alese.Count(a => Al(a)?.fel == fel) != cate) return false;
-            if (alese.Any(a => Al(a) == null)) return false;
+            if (alese.Any(a => !Reteta.Any(r => r.fel == Al(a)?.fel))) return false;   // nothing the recipe doesn't ask for
             return alese.GroupBy(a => a).All(g => Cate(g.Key) >= g.Count());
         }
 

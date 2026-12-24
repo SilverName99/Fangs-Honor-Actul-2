@@ -42,7 +42,7 @@ MonoBehaviour:
   contraMortiVii: 1
   vizual: 0
   palme: []
-  daune: 0.6
+  daune: 0.8
   precizie: 0
   critic: 0
   efect: 0
@@ -60,5 +60,5 @@ MonoBehaviour:
   ricoseuri: 0
   scadeRicoseu: 0
   sigur: 0
-  seInvata: "Se \xEEnva\u021B\u0103 pe drum."
+  seInvata: "Se \xEEnva\u021B\u0103 de la Roderick, la manechinul de la Margine."
   deHotarat: 0

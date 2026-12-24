@@ -90,9 +90,10 @@ namespace FangsHonor.Sat
 
             float y3 = ya + pas + spatiu;
             m_Dulap.Scrie(f, "Active", 17f, Dulapul.MaroText, TextAlignmentOptions.MidlineLeft, x0, y3, 66f, ab);
+            var active = fisa.ActiveLaInceput();   // with what he has learned since
             for (int k = 0; k < 4; k++)
             {
-                var a = k < fisa.active.Count ? fisa.active[k] : null;
+                var a = k < active.Count ? active[k] : null;
                 var b = Ui.Imagine("Activa", f, m_Tema.buton, a != null ? Color.white : new Color(1f, 1f, 1f, 0.4f));
                 Ui.Pune(b.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(ab, ab), new Vector2(x0 + 66f + ab / 2f + k * (ab + 5f), -y3 - ab / 2f));
                 if (a == null) { b.raycastTarget = false; continue; }

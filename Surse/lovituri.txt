@@ -44,3 +44,8 @@ lovituri=Assets/Art/Lovituri/Tobosar.asset|Assets/Art/Lovituri/Tobosar_Atac.png|
 # Finn, cu hainele din piele de mistreț (autorul, ChatGPT, 17 decembrie 2026; Surse/Finn/): lovit, ferit și căzut, în locul
 # celor provizorii. Lovit și ferit, potrivite după cap cu desenul lui de pe câmp, cel nou, în hainele din piele de mistreț
 # (1,13); căzut 0,29 (lungimea imaginii cam cât el în picioare). Lovitura obișnuită e Cuțitul aruncat.
+
+# Manechinul de paie (lecția lui Roderick): un singur desen, tăiat din imaginea locului de antrenament din Actul 1
+# (Surse/Manechin/README.md); „lovit” e același desen, aplecat pe spate cu 8 grade. Nu lovește: la „el lovind”, la „ferit” și
+# la „în picioare” stă drept.
+lovituri=Assets/Art/Lovituri/Manechin.asset|Assets/Art/Lovituri/Manechin_Stat.png|Assets/Art/Lovituri/Manechin_Lovit.png|0.95|0.45|1.02|Assets/Art/Lovituri/Manechin_Stat.png|1.00|Assets/Art/Lovituri/Manechin_Stat.png|1

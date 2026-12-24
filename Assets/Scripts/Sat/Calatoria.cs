@@ -90,6 +90,7 @@ namespace FangsHonor.Sat
             s_Ultimul = s_Revenire = null;
             s_Noaptea = s_Surprinsi = Mars = false;
             s_SemnVictorie = s_TextVictorie = s_TextInfrangere = s_CuCine = null;
+            s_Prada = null;
         }
 
         public static bool Activa => Plan != null;
@@ -594,6 +595,21 @@ namespace FangsHonor.Sat
                             if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{Mathf.Abs(d)} {l.nume}", d > 0));
                         }
                         break;
+                    // everything the backpack holds of a kind, sold at so much each: vinde=blana:3 (the option asks for
+                    // it with are=blana)
+                    case "vinde":
+                    {
+                        var p = kv.Value.Split(':');
+                        var l = Ratia.Al(p[0].Trim());
+                        int cate = l != null ? Ratia.Cate(l.id) : 0;
+                        if (p.Length < 2 || cate <= 0) break;
+                        int bani = cate * Mathf.RoundToInt(Numar(p[1].Trim()));
+                        Ratia.Adauga(l.id, -cate);
+                        Grupul.Monede += bani;
+                        linii.Add(($"−{cate} {l.nume}", false));
+                        linii.Add(($"+{HartaSectorului.Cate(bani, "monedă", "monede")}", true));
+                        break;
+                    }
                     // how much one of the group trusts Vale: incredere=Fratele Elian:+1
                     case "incredere":
                     {
@@ -679,12 +695,13 @@ namespace FangsHonor.Sat
         static string s_SemnVictorie, s_TextVictorie, s_TextInfrangere;
 
         /// <summary>Whom the fight is with, for the journal and the page ("3 lupi cenușii", "garnizoana de la pod"), and
-        /// who they are, for the loot.</summary>
+        /// what it gives when won.</summary>
         static string s_CuCine;
-        static List<FisaLuptator> s_Inamici = new List<FisaLuptator>();
+        static Prada.Ce s_Prada;
 
         public static bool Lupta(string cine, string revenire, string teren = null, string semnVictorie = null,
-                                 string textVictorie = null, string textInfrangere = null, string cuCine = null)
+                                 string textVictorie = null, string textInfrangere = null, string cuCine = null,
+                                 Prada.Ce prada = null)
         {
             var lista = ListaLuptatori.Incarca();
             if (lista == null) return false;
@@ -706,7 +723,9 @@ namespace FangsHonor.Sat
             s_TextVictorie = textVictorie;
             s_TextInfrangere = textInfrangere;
             s_CuCine = cuCine ?? UrmariLupta.CuCine(inamici);
-            s_Inamici = inamici;
+            s_Prada = prada ?? Prada.DeLa(inamici);
+            LuptaPeRunde.UitaDrumul();        // nothing left of another one (a lesson left through F2)
+            LectiaLuiRoderick.TineMinte();    // what he has learned, before the places are chosen
             AsezareLupta.Cerut = (aliati, inamici);
             AsezareLupta.CerutLocuri = ReguliLupta.LocuriDupaAbilitati(aliati);   // each from a place he can fight from
             AsezareLupta.Stare = f =>
@@ -765,28 +784,16 @@ namespace FangsHonor.Sat
             string tinut = LuptaPeRunde.CatATinut(r);
             if (victorie)
             {
-                var (ratii, monede) = UrmariLupta.Prada(s_Inamici);
                 r.text = $"Am învins {s_CuCine}. {tinut}";
-                var luat = new List<string>();
-                if (ratii > 0)
-                {
-                    int intra = Rucsacul.Primeste("ratii", ratii);   // as far as they fit; the rest waits ("N-ai loc pentru…")
-                    r.prada.Add(new RaportLupta.Lucru { icon = Rucsacul.Icon("ratii"), text = "+" + HartaSectorului.Cate(ratii, "rație", "rații") });
-                    r.notaPrada = intra < ratii ? $"în rucsac încap doar {intra}" : "rațiile intră în rucsac";
-                    luat.Add(HartaSectorului.Cate(ratii, "rație", "rații"));
-                }
-                if (monede > 0)
-                {
-                    Grupul.Monede += monede;
-                    r.prada.Add(new RaportLupta.Lucru { monede = true, text = "+" + HartaSectorului.Cate(monede, "monedă", "monede") });
-                    luat.Add(HartaSectorului.Cate(monede, "monedă", "monede"));
-                }
-                string prada = luat.Count > 0 ? $" Am luat {string.Join(" și ", luat)}." : "";
+                var luat = Prada.Da(s_Prada);   // as far as it fits; the rest waits ("N-ai loc pentru…")
+                r.prada.AddRange(luat.lucruri);
+                if (!luat.incape) r.notaPrada = "Nu încape tot în rucsac. Hotărăști îndată ce lași.";
+                string prada = luat.lucruri.Count > 0 ? $" Am luat {luat.Vorbe}." : "";
                 if (noaptea)
                 {
                     ora = s_ZoriNoptii;
-                    Rezultat = "Am alungat lupii. Restul nopții a trecut liniștit, iar acum se luminează de ziuă.";
-                    JurnalulDrumului.Scrie($"Noaptea, {s_CuCine} ne-au atacat tabăra. I-am alungat.");
+                    Rezultat = "Am alungat lupii. Restul nopții a trecut liniștit, iar acum se luminează de ziuă." + prada;
+                    JurnalulDrumului.Scrie($"Noaptea, {s_CuCine} ne-au atacat tabăra. I-am alungat.{prada}");
                 }
                 else
                 {
@@ -851,6 +858,13 @@ namespace FangsHonor.Sat
             }
             // the tea made for the morning after the wolves
             if (noaptea && r.fel != SfarsitLupta.Infrangere && TreburiTabara.CeaiulDeDimineata()) Rezultat += " Elian ne-a dat ceaiul de mușețel.";
+            // he left Baum without Roderick's lesson: the first fight won teaches him the blow
+            string invatat = victorie ? LectiaLuiRoderick.DupaVictorie() : null;
+            if (invatat != null)
+            {
+                Rezultat += "\n\n" + invatat;
+                r.text += $"\n<i>{LectiaLuiRoderick.Invatat}</i>";
+            }
 
             foreach (var o in r.oameni)
             {
@@ -870,6 +884,7 @@ namespace FangsHonor.Sat
         {
             LuptaPeRunde.UitaDrumul();
             s_SemnVictorie = s_TextVictorie = s_TextInfrangere = s_CuCine = null;
+            s_Prada = null;
             string spre = s_Revenire;
             if (spre == ScenaHartii) SatNavigare.Cerut = "sector";
             else if (ScenaDrumului != null) spre = ScenaDrumului;   // seen up close, further back the land may be another

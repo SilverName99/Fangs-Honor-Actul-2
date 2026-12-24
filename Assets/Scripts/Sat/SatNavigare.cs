@@ -24,11 +24,12 @@ namespace FangsHonor.Sat
         public float jumatate = 5.4f;
 
 
-        /// <summary>The view asked at start (tests).</summary>
-        public static string Cerut;
+        /// <summary>The view asked at start (tests; back from the road, from a fight), and a branch of the talks that opens in
+        /// it (Roderick's words after the lesson).</summary>
+        public static string Cerut, RamuraCeruta;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void UitaCererea() => Cerut = null;
+        static void UitaCererea() => Cerut = RamuraCeruta = null;
 
         [Tooltip("Vremea (ploaia, ceața): se vede doar în vederile de afară.")]
         public GameObject vreme;
@@ -58,7 +59,8 @@ namespace FangsHonor.Sat
                 Povestea.Pune("inceput");
             }
             Arata(Gaseste(prima));
-            Cerut = null;
+            ramuraInceput ??= RamuraCeruta;
+            Cerut = RamuraCeruta = null;
             if (ramuraInceput != null) StartCoroutine(Incepe(ramuraInceput));
             Incadreaza(Vector2.zero, 1f);
             if (interfata != null)

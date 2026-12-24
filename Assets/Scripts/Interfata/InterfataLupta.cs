@@ -925,6 +925,20 @@ namespace FangsHonor.Interfata
             PanouMic.Arata(m_Canvas, tema.font, titlu, text, false, butoane);
         }
 
+        /// <summary>A word to the player while the fight waits (a teacher's), on Act 1's small panel; its one button (or
+        /// Enter, or Space) closes it and does <paramref name="apoi"/>. <paramref name="laStanga"/>: the board stands on our
+        /// side, over a lighter veil, so the foes it speaks of stay in sight.</summary>
+        public void Mesaj(string titlu, string text, string buton, Action apoi, bool laStanga = false)
+        {
+            if (!m_Gata) { apoi?.Invoke(); return; }
+            if (GrupulDeschis) m_Grupul.Arata(false);
+            AscundeCarte();
+            AscundeExplicatia();
+            MouseLa(null);
+            var p = PanouMic.Veste(m_Canvas, tema.font, titlu, text, buton, apoi);
+            if (laStanga) p.LaStanga();
+        }
+
         const float k_NumarT = 1.3f, k_NumarPas = 0.3f, k_NumarJos = 42f;   // how long one shows; how long after it the next comes, and how far under it
         readonly Dictionary<InLupta, (float de, int rand)> m_Numere = new Dictionary<InLupta, (float, int)>();   // the last one over each: when it starts, how many stand over it
 
@@ -1023,8 +1037,9 @@ namespace FangsHonor.Interfata
                 m_ButAbil[i].color = a != null && a == m_Aleasa ? new Color(1f, 0.95f, 0.75f) : poate ? Color.white : new Color(0.6f, 0.55f, 0.5f);
             }
             m_SemnObiecte.gameObject.SetActive(abil);
-            if (abil) m_SemnObiecteText.text = ObiectFolosit ? "Un obiect pe tură: folosit" : "Obiecte: unul pe tură, înaintea abilității";
-            bool raft = abil && !ObiectFolosit;   // an item can be used now
+            if (abil) m_SemnObiecteText.text = LuptaPeRunde.FaraObiecte ? "La lecție, fără obiecte"
+                                             : ObiectFolosit ? "Un obiect pe tură: folosit" : "Obiecte: unul pe tură, înaintea abilității";
+            bool raft = abil && !ObiectFolosit && !LuptaPeRunde.FaraObiecte;   // an item can be used now
             for (int i = 0; i < m_CateText.Count; i++)
             {
                 bool mai = cateObiecte[i] > 0;

@@ -53,7 +53,8 @@ namespace FangsHonor.Sat
         public static IEnumerable<string> Semne => s_Semne;
 
         /// <summary>Whether what a talk or an option asks holds: "semn=a,b" (all set), "fara=c" (none set), "ora=21-5"
-        /// (between those hours); the other keys (rations, coins) are not this one's business.</summary>
+        /// (between those hours), "are=blana" (in the backpack); the other keys (rations, coins) are not this one's
+        /// business.</summary>
         public static bool Indeplinite(string cere)
         {
             if (string.IsNullOrEmpty(cere)) return true;
@@ -73,6 +74,8 @@ namespace FangsHonor.Sat
                 // who is in the group
                 if (k == "grup" && !v.All(Grupul.InGrup)) return false;
                 if (k == "fara_grup" && v.Any(Grupul.InGrup)) return false;
+                // what the backpack holds, at least one of each: are=blana (without it, the option isn't shown)
+                if (k == "are" && !v.All(x => Rucsacul.Cate(x) > 0)) return false;
                 if (k == "ora")
                 {
                     var o = bucata.Substring(eq + 1).Split('-');

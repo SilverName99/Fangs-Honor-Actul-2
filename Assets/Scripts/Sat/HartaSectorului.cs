@@ -1673,7 +1673,7 @@ namespace FangsHonor.Sat
                 // what a defeat costs, and the loot: UrmariLupta (PROVISIONAL); beaten, the group wakes on its own bank at dawn
                 Calatoria.Lupta(lupta, gameObject.scene.name, b.teren, b.liber,
                     "Garnizoana e învinsă: podul e liber, iar drumul mare spre sătuc e deschis.",
-                    "Orcii ne-au respins de la pod. Ne-am trezit în zori, răniți, pe malul nostru.", "garnizoana de la pod");
+                    "Orcii ne-au respins de la pod. Ne-am trezit în zori, răniți, pe malul nostru.", "garnizoana de la pod", Prada.Garnizoana);
                 yield break;
             }
             if (ales != null && ales.efecte == k_TabaraLaPod)

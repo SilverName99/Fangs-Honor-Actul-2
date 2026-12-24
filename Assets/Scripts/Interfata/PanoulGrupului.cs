@@ -125,7 +125,7 @@ namespace FangsHonor.Interfata
             var t2 = Text("Titlu2", "Abilități", 34f, new Vector2(790f, -86f), new Vector2(560f, 44f), TextAlignmentOptions.Center);
             t2.font = m_Tema.FontTitlu;
             t2.fontStyle = FontStyles.Bold;
-            Text("Ajutor", (DoarDeCitit ? "În luptă doar le citești." : "Un clic pe una știută: activă sau nu.") + " Cele cu lacăt se învață pe drum.", 16f, new Vector2(800f, -128f), new Vector2(540f, 26f), TextAlignmentOptions.Center).fontStyle = FontStyles.Italic;
+            Text("Ajutor", (DoarDeCitit ? "În luptă doar le citești." : "Un clic pe una știută: activă sau nu.") + " Cele cu lacăt sunt încă de învățat.", 16f, new Vector2(800f, -128f), new Vector2(540f, 26f), TextAlignmentOptions.Center).fontStyle = FontStyles.Italic;
             for (int i = 0; i < 8; i++)
             {
                 var c = new Carta();

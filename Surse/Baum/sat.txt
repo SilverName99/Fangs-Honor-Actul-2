@@ -60,8 +60,11 @@ misiuni=Surse/Baum/misiuni_baum.txt
 misiuni=Surse/Satuc/misiuni.txt
 # dialogurile din Baum, ca în Actul 1 (decis de autor, 19 decembrie 2026): replicile, portretele și chenarul, și cum
 # începe actul: Vale se trezește în camera lui, după vis (inceput=<vederea>|<ramura>)
-# (întâi discuțiile misiunilor: rândurile lor start= trec înaintea celor obișnuite)
+# (întâi discuțiile misiunilor: rândurile lor start= trec înaintea celor obișnuite; apoi lecția unchiului și vânzarea
+# prăzii, deasupra cumpărăturilor)
 dialoguri=Surse/Baum/dialoguri_misiuni.txt
+dialoguri=Surse/Baum/dialoguri_lectie.txt
+dialoguri=Surse/Baum/dialoguri_prada.txt
 dialoguri=Surse/Baum/dialoguri.txt
 dialog_portrete=Assets/Art/Dialog/Portrete
 dialog_chenar=Assets/Art/Interfata/Dialog

@@ -75,8 +75,9 @@ namespace FangsHonor.Interfata
             float hText = tx.GetPreferredValues(m_R.text, k_Lat - 40f, 400f).y + 4f;
             bool prada = m_R.prada.Count > 0, pierderi = m_R.pierderi.Count > 0, folosite = m_R.folosite.Count > 0;
             const float antet = 32f;
+            float nota = prada && !string.IsNullOrEmpty(m_R.notaPrada) ? 24f : 0f;
             float total = hText + 8f + antet + rand * m_R.oameni.Count
-                        + (prada ? 8f + antet + 50f : 0f) + (pierderi ? 8f + antet + 30f : 0f) + (folosite ? 8f + antet + 28f : 0f) + 10f + k_Buton;
+                        + (prada ? 8f + antet + 50f + nota : 0f) + (pierderi ? 8f + antet + 30f : 0f) + (folosite ? 8f + antet + 28f : 0f) + 10f + k_Buton;
             float y = Mathf.Max(0f, (inaltime - total) * 0.5f);
             Ui.Pune(tx.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_Lat - 40f, hText), new Vector2(0f, -y));
             y += hText + 8f;
@@ -93,6 +94,8 @@ namespace FangsHonor.Interfata
                 Antet("Prada", ref y, antet);
                 Prada(y, 50f);
                 y += 50f;
+                if (nota > 0f) Linie(m_R.notaPrada, y, nota, MaroStins, m_FI);
+                y += nota;
             }
             if (pierderi)
             {
@@ -188,25 +191,36 @@ namespace FangsHonor.Interfata
             return s.Count == 0 ? ("neatins", false) : (string.Join(", ", s), o.cazut || o.sangereaza || o.otravit);
         }
 
+        // the loot on one line: each thing with its picture; more of them than fit (a garrison's stores), all a little smaller
         void Prada(float y, float h)
         {
-            float x = 4f;
+            const float gol = 34f;
+            var texte = new List<(TextMeshProUGUI t, float lat)>();
+            float total = -gol;
             foreach (var l in m_R.prada)
             {
-                var icon = l.monede ? m_Tema.iconMonede : l.icon;
+                var t = Scris(l.text, 22f, Maro, m_FB, 0f, y, 400f, h, TextAlignmentOptions.MidlineLeft);
+                float lat = t.GetPreferredValues(l.text).x + 2f;
+                texte.Add((t, lat));
+                total += h + 10f + lat + gol;
+            }
+            float f = Mathf.Min(1f, (k_Lat - 8f) / total), x = 4f;
+            for (int i = 0; i < texte.Count; i++)
+            {
+                var icon = m_R.prada[i].monede ? m_Tema.iconMonede : m_R.prada[i].icon;
                 if (icon != null)
                 {
                     var ic = Ui.Imagine("Prada", m_Corp, icon);
                     ic.preserveAspect = true;
                     ic.raycastTarget = false;
-                    Ui.Pune(ic.rectTransform, Vector2.up, Vector2.up, new Vector2(h, h), new Vector2(x, -y));
-                    x += h + 10f;
+                    Ui.Pune(ic.rectTransform, Vector2.up, new Vector2(0f, 0.5f), new Vector2(h * f, h * f), new Vector2(x, -y - h * 0.5f));
+                    x += (h + 10f) * f;
                 }
-                var t = Scris(l.text, 22f, Maro, m_FB, x, y, 170f, h, TextAlignmentOptions.MidlineLeft);
-                x += Mathf.Min(170f, t.GetPreferredValues(l.text).x) + 34f;
+                var (t, lat) = texte[i];
+                t.fontSizeMax = 22f * f;   // its size against the others', not only what its own box asks
+                Ui.Pune(t.rectTransform, Vector2.up, Vector2.up, new Vector2(lat * f + 1f, h), new Vector2(x, -y));
+                x += (lat + gol) * f;
             }
-            if (!string.IsNullOrEmpty(m_R.notaPrada))
-                Scris(m_R.notaPrada, 18f, MaroStins, m_FI, x, y, k_Lat - 4f - x, h, TextAlignmentOptions.MidlineLeft);
         }
 
         void Update()

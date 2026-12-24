@@ -90,6 +90,13 @@ namespace FangsHonor.Lupta
                 if (Runda > 1 && m_Timp != null) m_Timp.AvanseazaOra(minutePeRunda / 60f, secundeCeas);
                 foreach (var l in Toti()) { l.aJucat = false; l.lovitRundaAsta = false; }
                 OrdineaRundei();
+                if (Runda == 1 && LaInceput != null && m_Ordine.Count > 0)   // somebody leads this fight (a lesson): his words, with everybody already on the screen
+                {
+                    m_Curent = m_Ordine[0];
+                    ArataRandul();
+                    ui.CelLaRand(m_Curent, false);
+                    yield return LaInceput(this);
+                }
                 foreach (var l in new List<InLupta>(m_Ordine))
                 {
                     if (m_Gata) break;
@@ -117,7 +124,7 @@ namespace FangsHonor.Lupta
             m_Ordine.Clear();
             var cu = new List<(InLupta l, int v)>();
             foreach (var l in Toti())
-                if (l.Viu) cu.Add((l, l.VitezaAcum + UnityEngine.Random.Range(0, zarViteza + 1)));
+                if (l.Viu && !l.DePaie) cu.Add((l, l.VitezaAcum + UnityEngine.Random.Range(0, zarViteza + 1)));
             cu.Sort((a, b) => b.v != a.v ? b.v.CompareTo(a.v) : (a.l.aliat == b.l.aliat ? 0 : a.l.aliat ? -1 : 1));
             foreach (var x in cu) m_Ordine.Add(x.l);
         }
@@ -298,15 +305,31 @@ namespace FangsHonor.Lupta
                 ui.Intreaba("Nu poți fugi încă", FaraFuga, ("Rămâi", null));
                 return;
             }
-            string pret = PeDrum ? PretulFugii : "E o luptă de probă: fuga nu costă nimic.";
-            ui.Intreaba("Fugi din luptă?", pret,
-                ("Fugi", () => { if (m_DeFacut == null && !m_Gata) m_DeFacut = Fuga; }), ("Rămâi", null));
+            var (titlu, text, da, nu) = IntrebareFuga ?? ("Fugi din luptă?", PeDrum ? PretulFugii : "E o luptă de probă: fuga nu costă nimic.", "Fugi", "Rămâi");
+            ui.Intreaba(titlu, text, (da, () => { if (m_DeFacut == null && !m_Gata) m_DeFacut = Fuga; }), (nu, null));
         }
 
         IEnumerator Fuga()
         {
-            Termina(SfarsitLupta.Fuga);
+            if (LaFuga == null) Termina(SfarsitLupta.Fuga);
+            else
+            {
+                Opreste();
+                LaFuga();
+            }
             yield break;
+        }
+
+        /// <summary>Stops the fight where it is, with no page at its end (a lesson that is over).</summary>
+        public void Opreste() => m_Gata = true;
+
+        /// <summary>A word on the small panel, on our side of the screen, so the foes' side stays in sight; the fight waits
+        /// till it is read.</summary>
+        public IEnumerator Spune((string titlu, string text, string buton) c)
+        {
+            bool citit = false;
+            ui.Mesaj(c.titlu, c.text, c.buton, () => citit = true, true);
+            while (!citit) yield return null;
         }
 
         const int k_RundeVigoare = 3;
@@ -314,7 +337,7 @@ namespace FangsHonor.Lupta
         void FolosesteObiect(int i)
         {
             // on the player's turn, on the comrade chosen on the left (clicked on; asked by the author), or the one at turn
-            if (m_Curent == null || !m_Curent.aliat || ui.obiecte == null || i >= ui.cateObiecte.Count || ui.cateObiecte[i] <= 0) return;
+            if (FaraObiecte || m_Curent == null || !m_Curent.aliat || ui.obiecte == null || i >= ui.cateObiecte.Count || ui.cateObiecte[i] <= 0) return;
             if (ui.ObiectFolosit)
             {
                 ui.Numar(m_Curent, "Un singur obiect pe tură", new Color(0.9f, 0.85f, 0.75f), 26f);
@@ -527,6 +550,8 @@ namespace FangsHonor.Lupta
 
             // a step back into the shadows after it (Pas în umbră): he withdraws one column on his line
             if (a.inapoi > 0 && cine.Viu && !raspuns) yield return Retrage(cine, a.inapoi);
+
+            if (DupaAbilitate != null && cine.aliat && !raspuns) yield return DupaAbilitate(this, cine, a, rez);
         }
 
         /// <summary>Leaves on the one it reached what the ability leaves, if it catches (the roll settled that); his courage
@@ -797,12 +822,34 @@ namespace FangsHonor.Lupta
         /// round (null = it can). Set by Sat.Calatoria.</summary>
         public static string PretulFugii, FaraFuga;
 
+        // ---- a fight led by somebody (Roderick's lesson at the dummies: Sat.LectiaLuiRoderick); all null in any other fight
+
+        /// <summary>Before the first turn, with everybody on the screen.</summary>
+        public static Func<LuptaPeRunde, IEnumerator> LaInceput;
+
+        /// <summary>After each ability of ours, with what it did to each one; the next turn waits for it.</summary>
+        public static Func<LuptaPeRunde, InLupta, Abilitate, List<Rezultat>, IEnumerator> DupaAbilitate;
+
+        /// <summary>Fleeing does this, and the fight has no page at its end.</summary>
+        public static Action LaFuga;
+
+        /// <summary>The question "Fugi" asks, in place of the usual one: its title, its text, its two buttons.</summary>
+        public static (string titlu, string text, string da, string nu)? IntrebareFuga;
+
+        /// <summary>No items in this fight.</summary>
+        public static bool FaraObiecte;
+
         /// <summary>The next fight is no longer the road's (it ended, or a try-out starts from F2).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void UitaDrumul()
         {
             LaSfarsit = null;
             PretulFugii = FaraFuga = null;
+            LaInceput = null;
+            DupaAbilitate = null;
+            LaFuga = null;
+            IntrebareFuga = null;
+            FaraObiecte = false;
             AsezareLupta.Cerut = null;
             AsezareLupta.CerutLocuri = null;   // a try-out (F2) keeps the order chosen there
             AsezareLupta.Stare = null;

@@ -228,9 +228,10 @@ namespace FangsHonor.Sat
 
                 // his active abilities (chosen before a fight), small; a click opens them in the book
                 Text(m_Continut, "Active", 16f, Stins, new Vector2(x0, y - 84f), new Vector2(80f, 24f), TextAlignmentOptions.TopLeft);
+                var active = f.ActiveLaInceput();   // with what he has learned since
                 for (int k = 0; k < 4; k++)
                 {
-                    var ab = k < f.active.Count ? f.active[k] : null;
+                    var ab = k < active.Count ? active[k] : null;
                     var b = Ui.Imagine("Activa", m_Continut, m_Tema.buton, ab != null ? Color.white : new Color(1f, 1f, 1f, 0.35f));
                     Ui.Pune(b.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(52f, 52f), new Vector2(x0 + 78f + 26f + k * 58f, y - 92f));
                     if (ab == null) { b.raycastTarget = false; continue; }
@@ -280,9 +281,11 @@ namespace FangsHonor.Sat
                 (Item("Lemne", m_Tema.iconLemne), Grupul.Lemne, "Lemne", "Brațe de lemne uscate: unul arde o noapte la tabără.", null),
             };
             // the food and the drink the rations are made of (a click picks it for the next ration): each box knows what is
-            // in it, whatever else is missing before it (with no rations, the boxes used to be off by one)
+            // in it, whatever else is missing before it (with no rations, the boxes used to be off by one); the goods are
+            // only shown, they are no part of a ration
             foreach (var x in Ratia.Lucruri)
-                lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>{char.ToUpper(x.Fel[0]) + x.Fel.Substring(1)} pentru rații. Un clic: o alegi pentru rație.</i>", x.id));
+                if (x.Marfa) lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>Marfă: se vinde la negustor sau la han.</i>", null));
+                else lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>{char.ToUpper(x.Fel[0]) + x.Fel.Substring(1)} pentru rații. Un clic: o alegi pentru rație.</i>", x.id));
             if (m_Obiecte != null)
                 foreach (var o in m_Obiecte.obiecte)
                     if (o != null) lucruri.Add((o.iconita, Grupul.CateObiecte(o), o.nume, o.descriere + "\n<i>Se folosește în luptă.</i>", null));

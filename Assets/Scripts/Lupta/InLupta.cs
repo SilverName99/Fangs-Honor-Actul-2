@@ -58,6 +58,10 @@ namespace FangsHonor.Lupta
 
         public bool Viu => viata > 0;
 
+        /// <summary>A foe with no abilities on his sheet (the straw dummies of Roderick's lesson): he has no turn and does
+        /// not bleed.</summary>
+        public bool DePaie => !aliat && fisa != null && fisa.abilitati.Count == 0;
+
         /// <summary>Fallen: no health left, but still lying on the field (the group's fallen stay till the fight ends, so
         /// Vindecarea can raise them; decided by the author).</summary>
         public bool Cazut => viata <= 0 && gameObject.activeInHierarchy;

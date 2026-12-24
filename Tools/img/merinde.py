@@ -1,5 +1,6 @@
-"""The food and the drink the rations are made of (Assets/Scripts/Sat/Ratia.cs), with Act 1's item pictures (the author
-allowed Act 1's interface to be used as it is): trimmed and made 256 px, into Assets/Resources/Merinde.
+"""The food and the drink the rations are made of and the goods the beasts leave (Assets/Scripts/Sat/Ratia.cs), with Act 1's
+item pictures (the author allowed Act 1's interface to be used as it is): trimmed and made 256 px, into
+Assets/Resources/Merinde.
 
     python Tools/img/merinde.py
 """
@@ -16,6 +17,8 @@ LUCRURI = {
     'Apa': 'apa.png',
     'Lapte': 'quest items/lapte.png',
     'Bere': 'bere.png',
+    'BlanaLup': 'blana_lup.png',
+    'Piele': 'piele.png',
 }
 
 

@@ -24,11 +24,13 @@ namespace FangsHonor.Sat
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita() => s_Intrari.Clear();
 
-        /// <summary>Writes a line, at the day and the hour of now.</summary>
-        public static void Scrie(string text)
+        /// <summary>Writes a line, at the day and the hour of now, or at <paramref name="oraTotala"/> (hours since the first
+        /// day's midnight), when what it tells ends later than the clock shows (Roderick's lesson).</summary>
+        public static void Scrie(string text, float? oraTotala = null)
         {
             var mz = TimpSat.Momentul;
-            s_Intrari.Add(new Intrare { ziua = mz != null ? mz.ZiuaTinta : 1, ora = mz != null ? Mathf.Repeat(mz.OraTotalaTinta, 24f) : 12f, text = text });
+            float ora = oraTotala ?? (mz != null ? mz.OraTotalaTinta : 12f);
+            s_Intrari.Add(new Intrare { ziua = 1 + Mathf.FloorToInt(ora / 24f), ora = Mathf.Repeat(ora, 24f), text = text });
         }
     }
 }

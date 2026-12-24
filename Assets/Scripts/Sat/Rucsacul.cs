@@ -8,7 +8,8 @@ namespace FangsHonor.Sat
     /// <summary>
     /// What the group carries, place by place (asked by the author, 20 December 2026: as in Act 1, a thing that doesn't
     /// fit in the backpack waits, "N-ai loc pentru…"), and the chest in Vale's room. A thing of each kind (the rations,
-    /// the wood, the food and the drink, the fight items) takes one place for every ten of it; a piece of gear, one place.
+    /// the wood, the food and the drink, the goods, the fight items) takes one place for every ten of it; a piece of gear,
+    /// one place.
     /// The backpack has 12 places on foot, and 6 more from each saddle; the chest, 40 (as in Act 1). PROVISIONAL (proposed
     /// by Claude): ten in a place and the places of the backpack. The gear nobody wears takes no place (decided by the
     /// author, 20 December 2026: the start's kit alone was 13 things in 12 places).
@@ -76,7 +77,7 @@ namespace FangsHonor.Sat
             if (id == "lemne") return "Brațe de lemne uscate: unul arde o noapte la tabără.";
             if (id.StartsWith("obiect:")) return Obiect(id)?.descriere;
             var l = Ratia.Al(id);
-            return l != null ? l.text : "";
+            return l == null ? "" : l.Marfa ? l.text + " Se vinde la negustor sau la han." : l.text;
         }
 
         static ObiecteGrup.Obiect Obiect(string id) => s_Obiecte?.obiecte.FirstOrDefault(o => o != null && "obiect:" + o.nume == id);
@@ -101,8 +102,8 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- the backpack
 
-        /// <summary>The kinds the group carries, in order: the rations, the wood, the food and the drink, the fight items,
-        /// the gear nobody wears.</summary>
+        /// <summary>The kinds the group carries, in order: the rations, the wood, the food and the drink, the goods, the
+        /// fight items, the gear nobody wears.</summary>
         public static List<Lucru> InRucsac()
         {
             var l = new List<Lucru>();

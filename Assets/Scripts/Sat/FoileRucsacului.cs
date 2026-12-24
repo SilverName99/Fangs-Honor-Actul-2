@@ -232,7 +232,7 @@ namespace FangsHonor.Sat
             }
         }
 
-        static bool EMerinde(Rucsacul.Lucru l) => l != null && l.piesa == null && Ratia.Al(l.id) != null;
+        static bool EMerinde(Rucsacul.Lucru l) => l != null && l.piesa == null && Ratia.Al(l.id) is { Marfa: false };
 
         // where a thing is used, in a word or two
         static string Folos(Rucsacul.Lucru l)
@@ -240,7 +240,7 @@ namespace FangsHonor.Sat
             if (l.piesa != null) return Echipamentul.NumeLoc[(int)l.piesa.loc].ToLowerInvariant() + (l.piesa.armura > 0 ? $" · +{l.piesa.armura} armură" : "");
             if (l.id == "ratii" || l.id == "lemne") return "tabără";
             if (l.id.StartsWith("obiect:")) return "luptă";
-            return Ratia.Al(l.id) is { } x ? $"merinde · {x.Fel}" : "";
+            return Ratia.Al(l.id) is { } x ? (x.Marfa ? "marfă · de vânzare" : $"merinde · {x.Fel}") : "";
         }
 
         void Celula(RectTransform p, Vector2 pos, float m, Rucsacul.Lucru l, int loc, bool cufar)

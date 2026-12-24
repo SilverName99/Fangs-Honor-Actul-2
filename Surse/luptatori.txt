@@ -35,15 +35,17 @@
 # (Dezmeticire, pusă de luptă, nu de o abilitate). Regulile sunt în Assets/Scripts/Lupta/Socoteala.cs.
 
 # Abilitățile lui Vale cu sabie și scut (alese de autor, 13 decembrie 2026; cifrele, de hotărât): Împunsătura, Lovitura cu
-# scutul, Garda și Tăietura largă, care se învață în tutorial (până atunci încuiată; în F2 o bifă o deblochează de
-# încercat). Imaginile din lovitură și iconițele (pergament cu desen în cerneală) le-a făcut autorul în ChatGPT.
+# scutul, Garda și Tăietura largă, care se învață de la Roderick, la manechine, sau, fără lecție, după prima luptă câștigată
+# pe drum (Assets/Scripts/Sat/LectiaLuiRoderick.cs; până atunci încuiată; în F2 o bifă o deblochează de încercat). Tăietura
+# largă face 0,8 din dauna lui la fiecare (era 0,6; PROVIZORIU, propus de Claude în planul de luptă).
+# Imaginile din lovitură și iconițele (pergament cu desen în cerneală) le-a făcut autorul în ChatGPT.
 # Ultimul câmp: cât de înaltă e imaginea întreagă față de el pe câmp (potrivită după cap, cu imaginea veche a
 # împunsăturii ca reper). Garda: ținta „langa” = un aliat de lângă el; efectul Aparat (până la tura lui următoare,
 # loviturile pentru aliat ajung la Vale, iar Vale are <tărie> armură în plus). La tăietură, al cincilea număr al urmei
 # e înălțimea gărzii: arcul pornește de sus, deasupra ei, și coboară în față, la vârf (cerut de autor).
 abilitate=Assets/Date/Abilitati/Vale_Impunsatura.asset|Împunsătura|Assets/Art/Interfata/Abilitati/Impunsatura.png|Assets/Art/Lovituri/Vale_Impunsatura.png|110/110|110/110|inamic|0|1|0|0|Niciunul|0|0|0|Împinge sabia înainte, într-un inamic din față sau de la mijloc.||1|i 0.996 0.166 0.650|0.82
 abilitate=Assets/Date/Abilitati/Vale_LovituraScut.asset|Lovitura cu scutul|Assets/Art/Interfata/Abilitati/LovituraScut.png|Assets/Art/Lovituri/Vale_LovituraScut.png|100/100|100/100|inamic|0|0.5|10|0|Ametire|1|0|0|Izbește cu scutul inamicul din față: daune mici, dar dacă nimerește, îl amețește, iar inamicul își pierde tura următoare.||1|0|1.06
-abilitate=Assets/Date/Abilitati/Vale_TaieturaLarga.asset|Tăietura largă|Assets/Art/Interfata/Abilitati/TaieturaLarga.png|Assets/Art/Lovituri/Vale_TaieturaLarga.png|100/100|100/100|inamic|1|0.6|0|0|Niciunul|0|0|0|O tăietură largă, de sus, care îi atinge pe amândoi inamicii din față, sus și jos, cu mai puțină putere.|Se învață pe drum.|1|t 0.992 0.608 0.541 0.439|1.11
+abilitate=Assets/Date/Abilitati/Vale_TaieturaLarga.asset|Tăietura largă|Assets/Art/Interfata/Abilitati/TaieturaLarga.png|Assets/Art/Lovituri/Vale_TaieturaLarga.png|100/100|100/100|inamic|1|0.8|0|0|Niciunul|0|0|0|O tăietură largă, de sus, care îi atinge pe amândoi inamicii din față, sus și jos, cu mai puțină putere.|Se învață de la Roderick, la manechinul de la Margine.|1|t 0.992 0.608 0.541 0.439|1.11
 abilitate=Assets/Date/Abilitati/Vale_Garda.asset|Garda|Assets/Art/Interfata/Abilitati/Garda.png|Assets/Art/Lovituri/Vale_Garda.png|110/110|111/111|langa|0|0|0|0|Aparat|1|6|0|Se pune cu scutul în fața unui aliat de lângă el: până la tura lui următoare, Vale primește loviturile în locul aliatului, cu 6 armură în plus.||1|0|1.06
 
 # Abilitățile lupului (atacă singur).
@@ -183,6 +185,11 @@ abilitati=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovi
 stiute=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
 active=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
 
+# Manechinul de paie (lecția lui Roderick; Surse/Manechin/README.md): nu are abilități, deci nu are tură și nu sângerează.
+# Cifrele, PROVIZORII, propuse de Claude: viața cât să nu cadă dintr-o lovitură (în lecție se reface după fiecare), eschiva
+# sub zero, ca lecția să nu se piardă în ratări (85 precizie + 15 = peste pragul de 95%).
+luptator=Assets/Date/Luptatori/Manechin.asset|Manechin de paie|Assets/Art/Interfata/Fete/Manechin.png|Assets/Art/Interfata/Fete/Manechin.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|40|0|0|0|-15|0|0|0|Assets/Art/Lovituri/Manechin.asset|Un par, paie și un sac în loc de cap. Nu dă înapoi și nu se plânge.|Assets/Art/Personaje/Manechin/Manechin.prefab
+
 # Armura grupului (decis de autor, 13 decembrie 2026: fără „Apărare”; armura crește cu haine noi găsite sau prin
 # îmbunătățirea armurii de acum, până la nivelul 3, fără imagini noi). Viața și armura de pornire sunt în „luptator=”, mai
 # sus (armura poate fi 0: Elian în robă, Finn în haine de drum). Aici: ce armură poartă și câtă armură în plus dă fiecare
@@ -202,12 +209,13 @@ armura=Assets/Date/Luptatori/Finn.asset|hainele din piele de mistreț|1
 articulat=Assets/Date/Luptatori/Lup.asset|Lupul cenușiu
 articulat=Assets/Date/Luptatori/Mistret.asset|Mistrețul
 articulat=Assets/Date/Luptatori/Orc.asset|Orcul
+articulat=Assets/Date/Luptatori/Manechin.asset|Manechinul de paie
 
 # Lista din care alege panoul de test (F2): cine poate intra în grup și felurile de inamici, în ordinea din panou (la
 # inamici, primele feluri stau în față). O fișă fără prefab încă nu e gata și nu apare în panou.
 lista=Assets/Resources/ListaLuptatori.asset
 aliati=Assets/Date/Luptatori/Vale.asset,Assets/Date/Luptatori/Roderick.asset,Assets/Date/Luptatori/Elian.asset,Assets/Date/Luptatori/Bram.asset,Assets/Date/Luptatori/Kaia.asset,Assets/Date/Luptatori/KaiaEmber.asset,Assets/Date/Luptatori/Finn.asset
-inamici=Assets/Date/Luptatori/Lup.asset,Assets/Date/Luptatori/Mistret.asset,Assets/Date/Luptatori/Orc.asset,Assets/Date/Luptatori/Zdrobitor.asset,Assets/Date/Luptatori/Aruncator.asset,Assets/Date/Luptatori/Tobosar.asset
+inamici=Assets/Date/Luptatori/Lup.asset,Assets/Date/Luptatori/Mistret.asset,Assets/Date/Luptatori/Orc.asset,Assets/Date/Luptatori/Zdrobitor.asset,Assets/Date/Luptatori/Aruncator.asset,Assets/Date/Luptatori/Tobosar.asset,Assets/Date/Luptatori/Manechin.asset
 
 # Obiectele de luptă ale grupului (din iteme/ ale Actului 1). Folosirea unuia nu încheie tura, dar merge unul singur pe tură,
 # înaintea abilității (acceptat de autor, 23 decembrie 2026).

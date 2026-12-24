@@ -529,6 +529,46 @@ MonoBehaviour:
       cine:
       - cere: ora=18-21
         text: miriam
+  - id: lectia
+    titlu: "Lec\u021Bia unchiului"
+    text: "Unchiul zice c\u0103 am b\u0103t\u0103tura unui cosa\u0219, nu a unui soldat. Vrea s\u0103-mi arate, la manechinul de la Margine, cum ajung la doi dintr-o lovitur\u0103."
+    dela: "Unchiul Roderick, la biseric\u0103 sau la tavern\u0103"
+    principala: 0
+    despre: []
+    ramas:
+    - cere: semn=taietura_larga
+      text: "Mi-a r\u0103mas t\u0103ietura larg\u0103: ajung la am\xE2ndoi cei din fa\u021Ba mea."
+    ales: []
+    incheiere:
+    - cere: semn=lectie_facuta
+      text: "Unchiul a plecat f\u0103r\u0103 o vorb\u0103. La el, asta e laud\u0103."
+    - cere: 
+      text: "Ce nu mi-a ar\u0103tat unchiul, mi-a ar\u0103tat drumul."
+    pasi:
+    - id: manechin
+      text: Merg cu unchiul la manechin.
+      semne: taietura_larga
+      doar: 
+      acum: []
+      facut:
+      - cere: semn=lectie_facuta
+        text: "Patru ore la manechin. Acum ajung la doi dintr-o lovitur\u0103."
+      - cere: 
+        text: "Am \xEEnv\u0103\u021Bat-o pe drum, \xEEntr-o lupt\u0103 adev\u0103rat\u0103."
+      sfat:
+      - cere: 
+        text: "De la zece e la biseric\u0103, dup\u0103-amiaza la tavern\u0103. Ne trebuie patru ore de lumin\u0103, deci pornim cel t\xE2rziu pe la trei."
+      ajutor: []
+      unde:
+      - cere: ora=10-14
+        text: "E \xEEn biseric\u0103."
+      - cere: ora=14-15
+        text: "E la tavern\u0103."
+      - cere: 
+        text: "De la 10, \xEEn biseric\u0103."
+      cine:
+      - cere: ora=10-15
+        text: roderick
   - id: scrisoarea
     titlu: Scrisoarea boierului
     text: "Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluit\u0103 pentru sfatul regelui. Scrie \xEEn ea c\xE2t le d\u0103 s\u0103tucul orcilor ca s\u0103 fie l\u0103sat \xEEn pace \u0219i ce au v\u0103zut mesagerii lui pe drum."

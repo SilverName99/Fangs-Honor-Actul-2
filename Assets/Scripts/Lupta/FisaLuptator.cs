@@ -61,15 +61,16 @@ namespace FangsHonor.Lupta
         [Tooltip("Cele active la început (cel mult 4).")]
         public List<Abilitate> active = new List<Abilitate>();
 
-        /// <summary>Abilities unlocked for trying them out (the test panel, F2), without changing the sheets on disk: such
-        /// as Vale's Tăietura largă, which he learns in the tutorial.</summary>
+        /// <summary>Abilities learned since the game began, without changing the sheets on disk: Vale's Tăietura largă, from
+        /// Roderick's lesson or on the road (Sat.LectiaLuiRoderick puts it back from the story's sign); or unlocked for a
+        /// try in the test panel (F2).</summary>
         public static readonly HashSet<Abilitate> Deblocate = new HashSet<Abilitate>();
 
-        /// <summary>Whether he knows it (or it is unlocked for a try).</summary>
+        /// <summary>Whether he knows it (from the start, learned since, or unlocked for a try).</summary>
         public bool Stie(Abilitate a) => a != null && (stiute.Contains(a) || Deblocate.Contains(a));
 
-        /// <summary>His active abilities as he enters a fight: the sheet's, and those unlocked for a try (F2) in the free
-        /// slots.</summary>
+        /// <summary>His active abilities as he enters a fight: the sheet's, and those learned since (or unlocked for a try)
+        /// in the free slots.</summary>
         public List<Abilitate> ActiveLaInceput()
         {
             var r = new List<Abilitate>(active);
@@ -87,7 +88,7 @@ namespace FangsHonor.Lupta
         /// </summary>
         public static readonly Dictionary<string, int> NiveluriArmura = new Dictionary<string, int>();
 
-        // both are the test panel's (F2) for now: a new game, or a new Play, starts without them
+        // a new game, or a new Play, starts without them
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void DeLaInceput()
         {

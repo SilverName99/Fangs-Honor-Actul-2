@@ -56,6 +56,7 @@ namespace FangsHonor.Sat
         List<PovesteaSat.Alegere> m_Alegeri = new List<PovesteaSat.Alegere>();
         readonly List<(string text, bool bine)> m_Primite = new List<(string, bool)>();
         string m_DupaVedere;
+        bool m_DupaLectie;   // the talk ends at the dummies (the effect lectie=)
         float m_Pulsa;
         Image m_Umbra, m_Ochi, m_OchiHalo;
         bool m_Ascuns;
@@ -137,8 +138,10 @@ namespace FangsHonor.Sat
             PovesteaSat.PuneDeschisa(false);
             StopAllCoroutines();
             string vedere = m_DupaVedere;
+            bool lectie = m_DupaLectie;
             Destroy(gameObject);
             if (!string.IsNullOrEmpty(vedere) && SatNavigare.Instanta != null) SatNavigare.Instanta.Mergi(vedere);
+            if (lectie) LectiaLuiRoderick.Incepe();
         }
 
         void OnDestroy()
@@ -424,6 +427,7 @@ namespace FangsHonor.Sat
             {
                 var b = bucata.Trim();
                 if (b.StartsWith("vedere=")) m_DupaVedere = b.Substring(7).Trim();
+                if (b.StartsWith("lectie=")) m_DupaLectie = true;
                 if (b == "somn") Dormi();
                 if (b.StartsWith("asteapta=")) Asteapta(b.Substring(9));
                 if (b == "pat") pat = true;

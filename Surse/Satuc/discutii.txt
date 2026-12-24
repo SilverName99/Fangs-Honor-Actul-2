@@ -9,9 +9,10 @@
 # deschide prima discuție a lui care ține acum.
 #
 # discutie=<id>|<cine>|<când: semn=a,b; fara=c; ora=21-5; gol = oricând>|<titlul>|<ce spune>
-# optiune=<id discuție>|<butonul>|<cine trebuie să fie în grup>|<ce cere: ratii=, monede=, semn=, fara=, ora=>|<efecte>|<ce urmează>|<discuția următoare>
+# optiune=<id discuție>|<butonul>|<cine trebuie să fie în grup>|<ce cere: ratii=, monede=, semn=, fara=, ora=, are=<lucru din rucsac>>|<efecte>|<ce urmează>|<discuția următoare>
 #   efectele, despărțite prin „;”: ratii=+6, monede=-12, viata=+5, ore=8, semn=a,b, misiune=<id>, primiti=<ce>, somn (doarme
-#   până dimineața, la 7), asteapta=21 (trece timpul până la ora aceea, fără somn)
+#   până dimineața, la 7), asteapta=21 (trece timpul până la ora aceea, fără somn), vinde=blana:3 (toate blănurile, cu 3
+#   monede bucata)
 #   o opțiune fără „ce urmează” și cu o discuție următoare trece direct la ea; fără discuție următoare, se închide
 
 # ---- Boierul, în curtea conacului ----
@@ -81,6 +82,9 @@ optiune=tabla_dupa|Pleacă||||
 
 # ---- Hangița, la hanul de la drumul mare ----
 discutie=hangita|hangita||Berta|Berta, hangița, ne iese în prag cu o pâine caldă. „Mâncare pentru drum? Un pat? Sau vești?”
+# prada drumului (Assets/Scripts/Sat/Prada.cs): rândurile apar doar cât e ceva de vândut
+optiune=hangita|Avem blană de lup de vânzare. (3 monede bucata)||are=blana|vinde=blana:3|Berta întoarce blana pe dos și o miroase. „Bună de căptușit o manta. Dacă mai prindeți, aici să veniți.”|hangita
+optiune=hangita|Avem piele de mistreț de vânzare. (3 monede bucata)||are=piele|vinde=piele:3|„Din asta ies două perechi de opinci. Trei monede bucata, nu mai mult.”|hangita
 optiune=hangita|Vrem 6 rații pentru drum. (12 monede)||monede=12|monede=-12;ratii=+6|Ne umple traistele cu pâine, brânză și carne uscată.|hangita
 optiune=hangita|Vrem să dormim aici, până dimineața. (8 monede)||monede=8;ora=7-6|monede=-8;somn|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
 optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„Colm? După seceriș. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Se uită afară, la brumă. „Mesagerii nu întârzie niciodată.”|hangita

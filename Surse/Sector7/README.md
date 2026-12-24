@@ -286,15 +286,16 @@ Calendarul rămâne „Luni, 15 Brumărel · 1112”.
 
 ## După luptă: fuga, înfrângerea, prada (făcut, 25 decembrie 2026, în tura de noapte)
 
-Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, propuse de Claude, toate în `Assets/Scripts/Sat/UrmariLupta.cs`.
+Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, propuse de Claude: fuga și înfrângerea în `Assets/Scripts/Sat/UrmariLupta.cs`, prada în `Assets/Scripts/Sat/Prada.cs`.
 
 | Cum se termină | Ce se întâmplă |
 |---|---|
-| Victorie | prada: mistrețul 3 rații; orcul 1 rație și 4 monede, zdrobitorul 2 și 6, aruncătorul 2 și 4 (garnizoana: 6 rații, 18 monede); lupii nimic |
+| Victorie | prada: lupul, o blană; mistrețul, 3 bucăți de carne friptă și o piele; orcul 3 monede, zdrobitorul 6, aruncătorul 3; garnizoana de la pod, 18 monede și magazia ei (6 carne friptă, 4 apă, 2 bere), oricâți ar fi ținut podul |
 | Fugă | 2 ore și 2 viață de fiecare om; de lupii de noapte, o rație în locul orelor |
 | Înfrângere | 2 rații și cel mult 10 monede; zorii zilei următoare, la ultimul loc de tabără (fără tabără încă: de unde a pornit drumul; la pod: pe malul dinspre Baum); fiecare cu 1 viață |
 
 - **Prada care nu încape** în rucsac așteaptă, cu panoul „N-ai loc pentru...”.
+- **Blana și pielea sunt marfă**: nu intră în rații, se vând cu 3 monede bucata, toate deodată, negustorului din piața Baumului (`Surse/Baum/dialoguri_prada.txt`) și Bertei, la hanul din Rast (`Surse/Satuc/discutii.txt`).
 - **Înapoi la ultima tabără** se numără ca o noapte a drumului, deci zilele tutorialului rămân potrivite.
 - **Lupii de noapte**: lupta se dă la ora 23 (`UrmariLupta.OraLupilor`), iar zorii se socotesc din seara taberei, oricât ar ține lupta.
 - **Vestea „După luptă”** stă pe panoul mic și pe drumul văzut de aproape, nu doar pe hartă.

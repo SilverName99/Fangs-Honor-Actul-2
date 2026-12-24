@@ -516,9 +516,9 @@ namespace FangsHonor.Lupta
                                     new Color(nuanta.r * rosu.r, nuanta.g * rosu.g, nuanta.b * rosu.b, vizibil));
                     m_LocTinte.Add(lt);
 
-                    // blood bursting from the upper body, towards the striker's side (not from burns or light)
+                    // blood bursting from the upper body, towards the striker's side (not from burns or light, nor from straw)
                     var sa = m_Sange[i];
-                    sa.enabled = atins && a.vizual != EfectVizual.Raze && dupaT > 0f && sa.sprite != null;
+                    sa.enabled = atins && a.vizual != EfectVizual.Raze && dupaT > 0f && sa.sprite != null && !r.tinta.DePaie;
                     var ss = m_SangeSpate[i];
                     var sm = m_SangeMic[i];
                     var se = m_SangeEcran[i];
