@@ -85,7 +85,8 @@ namespace FangsHonor.Sat
             m_Ui.tema = m_Tema;
             ui.SetActive(true);
             var p = Calatoria.Plan;
-            m_Ui.Titlu(p != null ? $"Spre {p.spre.nume}" : "Pe drum", true);
+            m_Titlu = p != null ? $"Spre {p.spre.nume}" : "Pe drum";
+            m_Ui.Titlu(m_Titlu, true);
             m_Ui.inapoi = Inapoi;
             var forme = new Forme();
             m_Replici = ReplicileGrupului.Creeaza(m_Ui.Panza, m_Tema, forme, new Vector2(36f, 30f));
@@ -122,10 +123,25 @@ namespace FangsHonor.Sat
             apoi();
         }
 
+        // Back to the map ("Înapoi", the small map, Esc, the right button), the walk going on there. Not while an event
+        // or the camp has the screen: leaving then skipped the event with nothing chosen (the wolves and the tutorial's
+        // sure events too) or, after "Dormiți", camped a second time on the map the same evening.
         void Inapoi()
         {
-            if (m_Pleaca) return;
+            if (m_Pleaca || m_Ocupat) return;
             StartCoroutine(Pleaca(Calatoria.InapoiPeHarta));
+        }
+
+        string m_Titlu;
+        bool m_Ocupat;
+
+        // an event's panel or the night's camp takes the screen, until what it does is done (the hours it cost have
+        // passed, the dawn has come): the road can't be left meanwhile, and "Înapoi" hides (it stood over the corner
+        // of the camp's panel and the end of its "Dormiți" button)
+        void Ocupat(bool da)
+        {
+            m_Ocupat = da;
+            m_Ui.Titlu(m_Titlu, !da);
         }
 
         void Opriti(bool opriti)
@@ -158,8 +174,9 @@ namespace FangsHonor.Sat
                 if (Calatoria.LaTabara)
                 {
                     // dusk: they stop and camp (the fire, the supper, the wounds, the stories); the night passes, and at
-                    // dawn they walk again
+                    // dawn they walk again. Until then the road is not left (the night, once slept, is counted only here)
                     Opriti(true);
+                    Ocupat(true);
                     yield return new WaitForSeconds(0.8f);
                     m_Mica.gameObject.SetActive(false);
                     var tab = TaberaNoptii.Arata(m_Ui, 0);
@@ -171,17 +188,20 @@ namespace FangsHonor.Sat
                     }
                     yield return tab.Iesi();
                     m_Mica.gameObject.SetActive(true);
+                    Ocupat(false);
                     Opriti(false);
                     continue;
                 }
                 float d = Calatoria.Mergi(Time.deltaTime / Mathf.Max(0.05f, secundePeOra));
                 if (mz != null) mz.PuneOraTotala(mz.OraTotala + d);
                 m_Replici.Merge(Time.deltaTime);
-                // something happens on the road: the group stops and the walk waits for it
+                // something happens on the road: the group stops and the walk waits for it; until its choice is made and
+                // the hours it cost have passed, the road is not left
                 var ev = mz != null ? Calatoria.Poate(d, mz.Ziua) : null;
                 if (ev != null)
                 {
                     Opriti(true);
+                    Ocupat(true);
                     var pan = PanouEveniment.Arata(m_Ui.Panza, m_Tema, ev);
                     while (!pan.Gata) yield return null;
                     Destroy(pan.gameObject);
@@ -197,6 +217,7 @@ namespace FangsHonor.Sat
                         while (mz.OraSeMisca) yield return null;
                         Calatoria.Reprogrameaza(mz.OraTotala);
                     }
+                    Ocupat(false);
                     Opriti(false);
                 }
                 // another land: the road changes with it
@@ -212,12 +233,12 @@ namespace FangsHonor.Sat
             }
             if (Calatoria.Activa && Calatoria.Ajuns && !m_Pleaca)
             {
-                // there: they stop, and back to the map
+                // there: they stop, and back to the map with the walk still under way. The map ends it
+                // (HartaSectorului.Sosire, the one place that knows what an arrival does: the book's step, who goes
+                // home, the garrison's panel at the bridge, the news that stays). Ended here, it was only "Ați ajuns."
                 Opriti(true);
-                var spre = Calatoria.Plan.spre;
-                Calatoria.Termina();
-                m_Ui.Mesaj(spre.nume, "Ați ajuns.");
-                yield return new WaitForSeconds(2f);
+                yield return new WaitForSeconds(1.2f);
+                while (InterfataSat.FereastraDeschisa) yield return null;
                 StartCoroutine(Pleaca(Calatoria.InapoiPeHarta));
             }
         }
@@ -252,8 +273,14 @@ namespace FangsHonor.Sat
             var mouse = UnityEngine.InputSystem.Mouse.current;
             if ((k != null && k.escapeKey.wasPressedThisFrame) || (mouse != null && mouse.rightButton.wasPressedThisFrame))
             {
-                if (m_Ui.InchideFereastra()) return;
-                Inapoi();
+                // something open over the road (the book, the inventory, the backpack's sheet, "N-ai loc pentru…"):
+                // Esc and the right button close at most that, and never leave the road with it (as in the village)
+                if (InterfataSat.FereastraDeschisa)
+                {
+                    m_Ui.InchideFereastra();
+                    return;
+                }
+                Inapoi();   // (not while an event or the camp has the screen)
             }
         }
 

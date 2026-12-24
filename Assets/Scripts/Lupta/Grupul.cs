@@ -73,10 +73,17 @@ namespace FangsHonor.Lupta
             return true;
         }
 
+        /// <summary>Someone leaves the group, whichever way (he stays in the village, he came only this far): told just
+        /// before he is off the list. The gear the player gave him to wear goes back to the backpack then
+        /// (Sat/Echipamentul listens; this side knows nothing of the gear).</summary>
+        public static event System.Action<Membru> LaPlecare;
+
         public static bool Scoate(string nume)
         {
             s_PanaLa.Remove(nume);
-            return Membri is List<Membru> l && l.RemoveAll(m => m.fisa != null && m.fisa.nume == nume) > 0;
+            if (!(Membri is List<Membru> l)) return false;
+            foreach (var m in l.FindAll(x => x.fisa != null && x.fisa.nume == nume)) LaPlecare?.Invoke(m);
+            return l.RemoveAll(m => m.fisa != null && m.fisa.nume == nume) > 0;
         }
 
         /// <summary>The group has got to a place: who came only this far leaves it (their names).</summary>

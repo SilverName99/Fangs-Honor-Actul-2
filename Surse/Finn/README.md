@@ -88,7 +88,7 @@ Comenzile de mai sus dau cutia; cu fața din Actul 1, aceeași cutie se aplică 
 **Ce iese în Unity:** `Assets/Art/Personaje/Finn/`:
 - `Finn_Mers.psb`, `Finn_Mers.anim`, `Finn_Odihna.psb`, `Finn_Odihna.anim`;
 - `Finn_Drum.prefab`, Finn pentru drum, cu desenele `Odihna` și `Mers`, și `Finn_Drum.controller`, cu `Finn_Odihneste.anim` și `Finn_Merge.anim`. `Finn.prefab` din luptă rămâne neatins;
-- scena de probă `Assets/Scenes/Test_FinnMers.unity` (`finn_mers_test.txt`): drumul prin pădure, cu Vale, Elian și Finn. Space îi oprește sau îi pornește. Tot ei trei merg și în celelalte teste de mers (cele patru drumuri, cele opt treceri și proba lui Elian).
+- scena de probă `Assets/Scenes/Test_FinnMers.unity` (`finn_mers_test.txt`): drumul prin pădure, cu Vale, Elian și Finn. Space, cu panoul F2 deschis, îi oprește sau îi pornește. Tot ei trei merg și în celelalte teste de mers (cele patru drumuri, cele opt treceri și proba lui Elian).
 
 **Refacerea** (Git Bash, din rădăcina proiectului, cu Editorul deschis):
 

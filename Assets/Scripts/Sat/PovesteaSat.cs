@@ -271,7 +271,8 @@ namespace FangsHonor.Sat
         /// <summary>A dialogue is open or closes (DialogSat).</summary>
         internal static void PuneDeschisa(bool da) => Deschisa = da;
 
-        /// <summary>Closes the open talk (Esc).</summary>
+        /// <summary>Closes the open talk at once, wherever it has got to (the view changes; tests). Not the player's
+        /// Esc any more: a talk is not cut short (DialogSat hears Esc itself, as "La revedere." in someone's menu).</summary>
         public static void Inchide()
         {
             if (Instanta == null || !Deschisa) return;

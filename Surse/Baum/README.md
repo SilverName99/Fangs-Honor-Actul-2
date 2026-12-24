@@ -1,7 +1,7 @@
 # Satul Baum (Actul 2)
 
 Scena `Assets/Scenes/Baum.unity`: satul ca în Actul 1, cu vederile lui (harta, zonele, locurile), vii în cele 4 momente
-ale zilei (tastele 1–4). Totul se face din fișierele text de aici; imaginile (png) stau doar pe PC.
+ale zilei (din panoul F2; tastele 1–4 merg doar cât e el deschis). Totul se face din fișierele text de aici; imaginile (png) stau doar pe PC.
 
 ## Sursele
 
@@ -98,7 +98,7 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   vede toată, cu benzi întunecate pe margini când ecranul are altă formă.
 - **Păsările** dau din aripi de vreo cinci ori mai rar (erau „puțin comice”) și planează mai mult.
 - **Umbrele norilor** se văd acum: pete mai pline și mai tari, peste toate piesele (și peste moară).
-- **Vremea** (tasta V): senin, ceață, ploaie ușoară, ploaie torențială (`vreme.txt`), ca pe drumuri: lumina mai
+- **Vremea** (din panoul F2; tasta V merge doar cât e el deschis): senin, ceață, ploaie ușoară, ploaie torențială (`vreme.txt`), ca pe drumuri: lumina mai
   cenușie, ceață care plutește peste sat, ploaie oblică și stropi pe pământ când toarnă. Se vede afară (harta,
   curtea), nu în camere și nici sub șopronul bucătăriei. Pe ploaie și ceață nu zboară păsările, nu se văd norii și nici
   razele de soare din camere, licuricii dispar, iar găinile intră. Sunetul ploii așteaptă sunetele noi.

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
 namespace FangsHonor.Lumina
@@ -15,8 +14,9 @@ namespace FangsHonor.Lumina
     /// torches and hides the stars. Both change smoothly. The light follows an hour of the day (<see cref="Ora"/>, shown by
     /// the day/night clock): each moment is whole at its hour and the light passes from one to the next in between, so
     /// a fight's rounds, each moving the hour on a little, take it slowly towards evening. Choosing a moment moves the
-    /// hour forward to it. Keys: 1-4 the moment, V the next weather, S the stars on or off. A scene loaded with
-    /// <see cref="Cerut"/> / <see cref="CerutaVreme"/> set (by the test panel) starts with them.
+    /// hour forward to it. It hears no keys: the moment, the hour and the weather are changed from the test panel (F2),
+    /// whose test keys (1-4 the moment, V the next weather, S the stars) work only while it is open. A scene loaded
+    /// with <see cref="Cerut"/> / <see cref="CerutaVreme"/> set (by the test panel) starts with them.
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
     public partial class MomentulZilei : MonoBehaviour
@@ -95,8 +95,8 @@ namespace FangsHonor.Lumina
         [Tooltip("Cât ține trecerea de la un moment (sau o vreme) la alta, în secunde.")]
         public float durata = 2f;
 
-        [Tooltip("Dacă tastele 1-4, V și S lucrează.")]
-        public bool taste = true;
+        // (No keys here any more: 1–4, V and S were test keys heard in every scene, so "1" at a dialogue's answer also
+        // moved the clock to the next morning. They are the test panel's now, heard only while it is open: PanouTest.)
 
         [Header("Ora")]
         [Tooltip("Ora din zi la care e deplin fiecare moment, în ordinea din „Momente” (dimineață, amiază, seară, noapte). Între ele, lumina trece treptat de la unul la altul.")]
@@ -313,6 +313,11 @@ namespace FangsHonor.Lumina
         /// <summary>The hours since the first day's midnight: the day and the hour together (the sector's map walks on it).</summary>
         public float OraTotala => m_Ora;
 
+        /// <summary>The hour the clock is moving to, or the hour now when it stands (hours since the first day's
+        /// midnight): what a change of scene hands over, so that hours being spent (the time lost at an event on the
+        /// road, a night) are not cut short by leaving the scene while they pass.</summary>
+        public float OraTotalaTinta => m_OraT < 1f ? m_OraSpre : m_Ora;
+
         /// <summary>The day and the hour at once, as hours since the first day's midnight (a walk on the sector's map).</summary>
         public void PuneOraTotala(float ore)
         {
@@ -406,23 +411,15 @@ namespace FangsHonor.Lumina
             Compune();
         }
 
+        /// <summary>Shows or hides the stars (the test panel).</summary>
+        public void ComutaStelele()
+        {
+            cuStele = !cuStele;
+            Compune();
+        }
+
         void Update()
         {
-            var k = Keyboard.current;
-            if (taste && k != null)
-            {
-                Key[] cifre = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6 };
-                for (int i = 0; i < Mathf.Min(cifre.Length, momente.Count); i++)
-                    if (k[cifre[i]].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame)
-                        Schimba(i);
-                if (k.vKey.wasPressedThisFrame && vremi.Count > 0)
-                    SchimbaVremea((VremeaCurenta + 1) % vremi.Count);
-                if (k.sKey.wasPressedThisFrame)
-                {
-                    cuStele = !cuStele;
-                    Compune();
-                }
-            }
             bool schimbat = false;
             if (m_OraT < 1f)
             {

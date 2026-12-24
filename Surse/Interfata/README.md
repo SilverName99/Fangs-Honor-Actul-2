@@ -381,3 +381,22 @@ Ce s-a schimbat:
 **De ce ieșeau mai tari decât în Actul 1.** Browserul amestecă culorile în sRGB, iar proiectul, în spațiu liniar. Așa, aceeași transparență iese altfel:
 - **Lumina** iese mai tare. Strălucirea de 0,3 se vedea aproape ca una de 0,5, de aceea părea groasă. Shaderul ridică transparența la puterea 1,4 (`_Gama`); așa iese aproape ca în Actul 1 pe fundalurile din Baum.
 - **Umbra** iese mai slabă. Voalul negru de 0,45 de sub dialog lăsa scena la 77% din lumină, nu la 55%. `FonturiActul1.Voal` dă transparența care întunecă la fel ca în Actul 1: 1 − (1 − a)^2,2. Peste negru, potrivirea e exactă.
+
+## Tastele, Esc și fețele grupului (făcut, 25 decembrie 2026, în tura de noapte)
+
+Direcțiile sunt ale autorului (răspunsurile din 23 decembrie). Forma și cifrele sunt **propuse de Claude**, PROVIZORII.
+
+- **Tastele de probă** sunt ale panoului F2 (`PanouTest.TasteDeProba`) și merg doar cât e el deschis:
+  - 1–4 momentul zilei, V vremea, S stelele;
+  - Space și L: lovitura de probă din luptă sau, în scenele de probă, mersul și garda personajelor;
+  - într-un dialog nu merg nici atunci.
+  - `MomentulZilei` și `TestMers` nu mai ascultă nicio tastă. Oricând merg F2, F3 (sunetele) și F (ecran complet).
+- **Harta sectorului** cere harta Kaiei într-un singur loc, `SatNavigare.Schimba`. Pe acolo trec iconița, Esc, clicul dreapta și clicul pe „Sectorul 7” de pe harta Aldenorului, cu același mesaj. Iconița rămâne stinsă (0,45) până o dă Kaia.
+- **Dialogul**: Esc ține loc de „La revedere.” doar în meniul omului. În rest, Esc și clicul dreapta nu fac nimic, iar discuțiile fără meniu se duc până la capăt.
+- **I și C** nu se deschid peste dialog, cufăr sau panourile mici. La un eveniment de pe drum și în tabără merg: din inventar se fac rații.
+- **Esc** închide panoul „Dormi” și cufărul; clicul dreapta închide și el cufărul. Panourile care cer un răspuns („N-ai loc pentru…”, veștile) rămân.
+- **Fețele grupului** (`BaraGrupului`) se refac pe loc când intră sau pleacă cineva.
+  - Fața celui venit are o strălucire aurie care se stinge în 1,5 secunde. Secundele se numără doar cât se vede rândul: cine intră în grup într-un dialog strălucește când se închide dialogul.
+  - La 5–6 fețe, pasul dintre ele scade de la 124 la 110 px.
+  - Fișa și clicul unei fețe țin omul, nu locul lui în listă.
+- **Veștile**: panoul mic al Actului 1, cu „Mai departe”, pentru ce contează (sfârșitul unei lupte, sosirea după un drum lung, cine pleacă). Mesajele de un rând rămân în fișa de la mouse și stau după lungime. Fâșia de pergament de jos, din anexa satului, nu e făcută.

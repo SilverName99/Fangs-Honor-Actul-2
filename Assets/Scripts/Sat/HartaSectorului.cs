@@ -1401,28 +1401,55 @@ namespace FangsHonor.Sat
                 }
                 yield return null;
             }
+            yield return Sosire(p);
+        }
+
+        /// <summary>
+        /// The group gets there. The one place where a walk ends, whether it was watched on the map or on the road
+        /// seen up close (which comes back to the map for it, the walk still under way: seen from there, the arrival
+        /// used to be only "Ați ajuns.", the book's step stayed unticked and Roderick and Bram stayed in the group).
+        /// The story knows where the group has been (the missions); who came only this far goes home, and what the
+        /// player gave him to wear is back in the backpack; the faces at the top follow the group by themselves
+        /// (BaraGrupului); a closed barrier opens its panel; and the news stays on the screen until it is read: Act 1's
+        /// small panel, after a way with a night in the camp or when someone leaves the group. A short walk with
+        /// nothing to tell (an hour to the big tree) keeps the card at the mouse (PROVISIONAL, proposed by Claude).
+        /// </summary>
+        IEnumerator Sosire(Plan p)
+        {
+            while (InterfataSat.FereastraDeschisa) yield return null;   // (a fight's result still unread: one piece of news at a time)
+            float ore = (Momentul != null ? Momentul.OraTotala : p.sosire) - p.pornire;   // on the road, the nights and what was lost with them
+            bool cuNopti = p.Nopti > 0;   // (the stops slept at: those still to come are counted anew at each step, and none is left)
             Calatoria.Termina();
             PuneIndicatorul(p.spre.poz);
             Merge = false;
             ArataCalea(null, false);
-            Povestea.Pune("ajuns_" + p.spre.id);   // the story knows where the group has been (the missions)
-            var plecati = Grupul.LaSosire(p.spre.id);   // who came only this far goes home (Roderick and Bram, at the hamlet)
+            Povestea.Pune("ajuns_" + p.spre.id);
+            var plecati = Grupul.LaSosire(p.spre.id);   // Roderick and Bram, at the hamlet
             var bar = BarieraLa(p.spre);
-            if (bar != null)
-            {
-                yield return LaBariera(bar);
-                yield break;
-            }
-            string sosire = string.IsNullOrEmpty(p.spre.vedere) ? "Ați ajuns." : "Ați ajuns. Un clic pe loc: intrați.";
+            var randuri = new List<string> { cuNopti ? $"Ați ajuns după {Durata(ore)} de drum." : "Ați ajuns." };
             if (plecati.Count > 0)
             {
-                string cine = plecati.Count == 1 ? plecati[0] : string.Join(", ", plecati.Take(plecati.Count - 1)) + " și " + plecati[plecati.Count - 1];
-                sosire += $"\n{cine} {(plecati.Count == 1 ? "se întoarce" : "se întorc")} acum la Baum, să-l apere dacă vin orcii de la pod.";
-                JurnalulDrumului.Scrie($"{cine} {(plecati.Count == 1 ? "s-a întors" : "s-au întors")} la Baum.");
-                // who leaves the group: news that stays until it is read
-                SatNavigare.Instanta.interfata?.Veste(p.spre.nume, sosire);
+                bool unul = plecati.Count == 1;
+                string cine = unul ? plecati[0] : string.Join(", ", plecati.Take(plecati.Count - 1)) + " și " + plecati[plecati.Count - 1];
+                // (once the garrison has fallen, no orcs are left to come from the bridge)
+                string deCe = bariere.Exists(b => !b.Deschisa) ? "să-l apere dacă vin orcii de la pod" : "să apere satul";
+                randuri.Add($"{cine} {(unul ? "se întoarce" : "se întorc")} acum la Baum, {deCe}.");
+                var lasate = plecati.SelectMany(cineva => Echipamentul.CeALasat(cineva)).Select(x => x.nume).ToList();
+                if (lasate.Count > 0) randuri.Add($"Vă lasă în rucsac ce {(unul ? "i-ați" : "le-ați")} dat să poarte: {string.Join(", ", lasate)}.");
+                JurnalulDrumului.Scrie($"{cine} {(unul ? "s-a întors" : "s-au întors")} la Baum."
+                                       + (lasate.Count > 0 ? $" {(unul ? "V-a lăsat" : "V-au lăsat")}: {string.Join(", ", lasate)}." : ""));
             }
-            else SatNavigare.Instanta.interfata?.Mesaj(p.spre.nume, sosire);
+            if (bar == null && !string.IsNullOrEmpty(p.spre.vedere)) randuri.Add("Un clic pe loc: intrați.");
+            var ui = SatNavigare.Instanta.interfata;
+            if (plecati.Count > 0 || (bar == null && cuNopti))
+            {
+                ui?.Veste(p.spre.nume, string.Join("\n", randuri));
+                if (bar != null)
+                    while (PanouMic.Deschis != null) yield return null;
+            }
+            else if (bar == null) ui?.Mesaj(p.spre.nume, string.Join(" ", randuri));
+            // at a closed barrier its own panel is the news (the garrison)
+            if (bar != null) yield return LaBariera(bar);
         }
 
         const string k_Ocolis = "ocolis";
@@ -1470,7 +1497,8 @@ namespace FangsHonor.Sat
         /// <summary>A click on the marker while the group walks: the road seen up close (decided by the author).</summary>
         public void DeAproape()
         {
-            if (!Calatoria.Activa || Calatoria.LaTabara) return;
+            // (not with an event's panel open: the scene would change under it and the event be lost unanswered)
+            if (!Calatoria.Activa || Calatoria.LaTabara || PanouEveniment.Deschis) return;
             var scena = Calatoria.ScenaDrumului;
             if (scena == null) return;
             var fundal = GetComponentInChildren<ZiNoapte>();

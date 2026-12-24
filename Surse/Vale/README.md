@@ -116,7 +116,7 @@ $U --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Controller --args "[\"$
 - `Assets/Art/Personaje/Vale/Vale_Odihna.psb` și `Vale_Odihna.anim`;
 - în `Vale.prefab`, al treilea copil, `Odihna`, plus componenta `Desene`, care arată desenul stării și face trecerea dintre desene;
 - `Vale.controller` cu „Odihna” (prima), „Mers” și „Stat”, pe parametrii `Viteza` și `Lupta`, plus clipul `Vale_Odihneste.anim`;
-- în scena `Test_ValeMers`: Space = pornește sau se oprește; L = începe lupta (încă o dată: o termină).
+- în scena `Test_ValeMers`, cu panoul F2 deschis: Space = pornește sau se oprește; L = începe lupta (încă o dată: o termină).
 
 **Refacerea** (după celelalte două):
 

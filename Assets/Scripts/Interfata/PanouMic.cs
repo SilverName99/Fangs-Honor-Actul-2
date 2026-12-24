@@ -11,7 +11,8 @@ namespace FangsHonor.Interfata
     /// Act 1's small panel (asked by the author, 20 December 2026: "Dormi", "N-ai loc pentru…" as in Act 1): the board
     /// with the blue band (ui_panou, 860 × 669 on the 1920 × 1080 stage) over a darkened screen, its title on the band
     /// (Georgia 700 34, #f3dfae), a text (28, #2a1a0e) and the parchment buttons, two to a row (ui_meniu_buton, 300 × 120,
-    /// Georgia 700 24; their glowing picture under the mouse). A click beside it closes it, unless it must be answered.
+    /// Georgia 700 24; their glowing picture under the mouse). A click beside it, or Esc, closes it, unless it must be
+    /// answered.
     /// </summary>
     public class PanouMic : MonoBehaviour
     {
@@ -30,6 +31,8 @@ namespace FangsHonor.Interfata
             root.SetAsLastSibling();
             var p = root.gameObject.AddComponent<PanouMic>();
             Deschis = p;
+            p.m_Fix = fix;
+            p.m_Cadru = Time.frameCount;
             var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, FonturiActul1.Voal(0.6f)));
             Ui.Umple(umbra.rectTransform, -20f, -20f);
             if (!fix) LaMouse.Pe(umbra.gameObject).clic = () => p.Inchide();
@@ -110,18 +113,29 @@ namespace FangsHonor.Interfata
 
         Action m_LaTasta;   // a panel of news: what Enter and Space do (its one button)
         int m_Cadru;
+        bool m_Fix, m_Inchide;
 
         void Update()
         {
-            if (m_LaTasta == null || Time.frameCount == m_Cadru) return;   // not the key that opened it
+            if (Time.frameCount == m_Cadru) return;   // not the key that opened it
             var k = Keyboard.current;
             if (k == null) return;
+            // Esc closes a panel that a click beside it closes too ("Dormi"); one that waits for its answer stays
+            if (!m_Fix && k.escapeKey.wasPressedThisFrame) m_Inchide = true;
+            if (m_LaTasta == null) return;
             if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)
             {
                 var f = m_LaTasta;
                 m_LaTasta = null;
                 f();
             }
+        }
+
+        // closed by Esc at the frame's end: whoever else hears the same Esc in this frame (the village, the road seen
+        // up close) still finds the panel open and stays in its view, whichever of them is updated first
+        void LateUpdate()
+        {
+            if (m_Inchide) Inchide();
         }
 
         /// <summary>Act 1's parchment button (ui_meniu_buton, its glowing picture under the mouse), with its word in Georgia

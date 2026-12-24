@@ -148,6 +148,8 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `iconite_actul2.py` taie iconițele interfeței Actului 2 (afară din luptă) din foile generate după iconițele luptei (`Surse/Interfata/Actul2/iconite_gen_*.png`) în `Assets/Art/Interfata/Iconite/`, și plăcile noi (cartușul orei, banda numelui) în `Assets/Art/Interfata/Panou/`.
 
+`benzi.py [folder]` face benzile butoanelor (24 decembrie 2026: banda albastră era pe prea multe butoane) în `Assets/Art/Interfata/Panou/`, din imaginile generate păstrate în `Surse/Revizie25dec/butoane/generate/`: `BandaAlegere.png` (sulul de pergament, pentru opțiunile unui eveniment), `BandaFapta.png` (cureaua de piele cu capete de bronz, pentru butoanele care fac ceva) și strălucirea de sub mouse a celor trei benzi (`BandaSub.png`, `BandaAlegereSub.png`, `BandaFaptaSub.png`: doar strălucirea, cu 24 px în jurul benzii). Capetele rămân cum sunt pictate. Mijlocul, pe care jocul îl întinde (9-slice, bordura 140, ca la `Banda.png`), e refăcut din secțiunea benzii, din petele ei moi și din grăuntele ei, ca întinderea să nu se vadă. Tot aici e `felie()`, banda desenată cum o desenează Unity; cu ea, `Surse/Revizie25dec/butoane/machete.py` face probele din `_teste/revizie/butoane/`. Rețeta și măsurile sunt în `Surse/Revizie25dec/butoane/README.md`.
+
 `trecatori.py [--proba x.gif]` taie sătenii care se plimbă din foile generate (`Surse/Baum/harta/trecatori_gen_*.png`) și le găsește mersul pentru shaderul `FangsHonor/Mers`: unde se despart picioarele, cât vine fiecare talpă spre mijloc, șoldul și banda picioarelor (`Assets/Art/Baum/Efecte/trecatori.txt`). Cu `--proba`, un GIF cu toți mergând pe loc.
 
 `aliniaza.py original.png editata.png iesire.png` pune o imagine editată de un model (care i-a schimbat proporțiile sau a mutat-o puțin) exact peste originalul ei. Folosește colțurile asemănătoare (ORB) și ignoră părțile schimbate (RANSAC).
@@ -167,6 +169,32 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 `sector7_compune.py` scoate tabăra militară de pe harta Sectorului 7 (a Baumului) și mută castelul de pe stâncă, ziua și noaptea, din editarea modelului. Restul hărții rămâne neatins (detaliile în capul fișierului).
 
 `stinge.py intrare.png iesire.png x0,y0,x1,y1 ...` stinge luminile calde (foc, felinar, geam aprins) din zonele date ale unei imagini de noapte (în părți din imagine). Pixelii mai calzi primesc tonul rece al nopții, la aceeași luminozitate, cu marginea zonei moale. Așa a rămas stins Turnul tăcut pe harta Sectorului 6, unde modelul aprinsese un foc.
+
+**Sătucul refăcut „ca Baumul”** (24 decembrie 2026; planul e în `_teste/revizie/date/satuc_plan.md`, ce s-a făcut în `Surse/Satuc/nou/README.md`). Uneltele de mai jos nu ating nimic din joc și nu schimbă nicio imagine sursă.
+
+`masoara_baum.py <imagine> ... --tip zona|noapte|noapte_luminata|harta|harta_noapte|piesa|piesa_noapte|om [--scara 0.30]` măsoară o imagine nouă față de Baumul din Actul 1 și spune, cifră cu cifră, dacă e în intervalele lui:
+- ziua: luminozitate, culoare, pixeli foarte saturați, claritate la mijloc, cât de moale e banda de jos, cât roșu are;
+- noaptea: luminozitate, roșu față de albastru, lumini calde;
+- la o piesă, pe pixelii ei, la mărimea de pe ecran (`--scara`, ca în `piesa=`); la un om, și cât din contur e străveziu (halou).
+
+Intervalele sunt scrise în unealtă (`ETALON`), măsurate pe imaginile din `Surse/Baum`; `--etalon` le măsoară din nou. Iese cu 1 dacă vreo cifră e în afară, ca un pas de lucru să se poată opri singur.
+
+`potoleste_zona.py intrare.png iesire.png [--pe-cladire x0,y0,x1,y1 | --decupaj x0,y0,x1,y1] [--auto] ...` aduce o zonă lângă zonele Baumului, fără nicio generare:
+- strânge cadrul pe clădire (`--pe-cladire`: clădirea umple 82% din înălțime, ca în Baum) și scrie fereastra, ca noaptea să fie tăiată la fel;
+- `--auto` caută cea mai mică potolire (estompare măruntă, saturație, lumină) cu care imaginea intră în intervale; `--sigma`, `--saturatie`, `--luminozitate` le dau de mână;
+- `--fara-rosu` împinge roșul spre brun; `--ascute K` ridică puțin detaliul unei imagini mai moi decât perechea ei;
+- `--jos` estompează josul, ca prim-planul Baumului (`--jos -` îl lasă cum e);
+- `--noapte` stinge luminile calde ale unei imagini de noapte și o răcește până la cifrele fierăriei.
+
+`taie_piesa.py <ieșire> --spec <harta.txt> --loc <id>` (sau `--harta`, `--noapte`, `--contur`) taie o clădire dintr-o hartă pictată dintr-o bucată, după conturul locului, ziua și noaptea, cu marginea moale (`--pana`) sau zdrențuită (`--zdrente`), și scrie rândul `piesa=` care o pune exact peste locul ei. Dă și bucata de pornire pentru o piesă trecută printr-un model.
+
+`noapte_ca_baum.py zi.png noapte.png --pereche <zi Baum> <noapte Baum>` face noaptea unei imagini de zi noi, exact peste ea, cu culorile învățate dintr-o pereche zi–noapte a Baumului (zona tavernei, piesa tavernei): albastru-închis, cu geamurile stinse, cu umbrele mari ale soarelui netezite, cu tonurile nopții din pereche și cu stele pe cer. `--luminat x0,y0,x1,y1` (o cutie strânsă pe fiecare geam sau felinar) face varianta cu geamurile aprinse și cu lumina revărsată în jur, ca taverna cât e deschisă. Merge și pe o piesă cu fundal străveziu. E o noapte recolorată, nu luminată din nou.
+
+`margine_curata.py intrare.png iesire.png [--strange 1]` scoate dunga albicioasă pe care modelul o lasă uneori pe conturul unei imagini cu fundal străveziu: doar pixelii de margine mai deschiși și mai spălăciți decât interiorul de lângă ei își iau culoarea de la el. Firele de păr rămân neatinse. După ea vine `curata_desen.py`.
+
+`sat_piese.py <harta.txt> --pagina <pagină.html>` face pagina în care piesele unei hărți se mută și se măresc peste harta goală (editorul satului le arată lipite în fundal); „Salvează” dă rândurile `piesa=`. Cu `--imagine <fișier>` (și `--noapte`) scrie harta compusă ca în joc, cu estomparea de jos: o probă, fără Unity.
+
+`plansa_baum.py iesire.jpg "<eticheta>=<imagine>@<tip>" ...` face o planșă de comparație: fiecare imagine cu cifrele ei dedesubt, verzi dacă sunt în intervalul Baumului și roșii dacă nu. `#x0,y0,x1,y1` după imagine arată doar o bucată (un detaliu 1:1).
 
 ## fundal/: straturi de fundal care se repetă (Python)
 
@@ -280,7 +308,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `FundalBuilder.cs`
   - `Build`: o scenă văzută din lateral, dintr-un fișier text: camera, straturile de fundal (fiecare cu `Paralaxa`, repetat fără capăt) și, opțional, un grup de personaje care merg împreună spre dreapta, cu camera după ei. Formatul e la începutul fișierului.
     - Grupul (`group=`) poate avea mai multe personaje: cu mai multe prefaburi, despărțite prin virgulă, membrii le iau pe rând (de exemplu Vale, Elian, Finn).
-    - Momentul zilei (`moments=`, dintr-un fișier cu `moment=` pe linie): culoarea și tăria luminii generale 2D, culoarea fiecărui strat, cât de aprinse sunt torțele și cât se văd stelele. În scenă, componenta `MomentulZilei` (`Assets/Scripts/Lumina/`) le schimbă lin, cu tastele 1–4; S arată sau ascunde stelele.
+    - Momentul zilei (`moments=`, dintr-un fișier cu `moment=` pe linie): culoarea și tăria luminii generale 2D, culoarea fiecărui strat, cât de aprinse sunt torțele și cât se văd stelele. În scenă, componenta `MomentulZilei` (`Assets/Scripts/Lumina/`) le schimbă lin. Se aleg din panoul F2; tastele 1–4 și S (stelele) merg doar cât e panoul deschis.
     - Vremea (`weather=`, dintr-un fișier cu `vreme=` pe linie): peste momentul zilei, lumina mai cenușie și mai slabă, pânze de ceață în fața straturilor și ceață care plutește, ploaie, stropi pe drum, bălți cu cercuri (`balti=`) și fire de apă pe ecran. Firele deformează ce e în spate, cu shaderul `Assets/Shaders/PicaturaEcran.shader`; pentru asta, unealta pornește în rendererul 2D textura cu ce s-a desenat până la stratul Default (Camera Sorting Layer Texture) și face stratul de desenare „Ecran”, în față.
     - Torțele (`torches=`, `torch_hand=`, `ground_torch=`): `Assets/Art/Efecte/Torta.prefab`, cu bățul pictat (`Assets/Art/Efecte/Torta.png`), flacăra din particule, un halou și o lumină 2D care pâlpâie. O torță ținută în mână trece de la o mână la alta odată cu desenul; când desenul n-are mâna liberă (statul în luptă), se ascunde. Un personaj cu mâinile lui (`TortaInMana`, pus de `PumnBuilder`) o ține în pumn: cât arde, mâna deschisă din desen se ascunde (osul ei se strânge la nimic), pumnul strâns pe mâner se desenează peste băț, iar torța se întoarce întocmai cu mâna; ziua, mâna rămâne deschisă.
     - Un al șaptelea câmp la `layer=` pune stratul pe alt strat de desenare (de exemplu „Fundal”, făcut dacă lipsește), unde nu ajunge lumina torțelor.
@@ -319,7 +347,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `SuneteBuilder.cs`
   - `Build`: din `Surse/sunete.txt`, felurile de sunet și variantele lor (`BancaSunete`, `Assets/Resources/Sunete.asset`), pentru panoul sunetelor (F3). Importă sunetele pentru efecte scurte (decomprimate la încărcare, Vorbis). Vezi `Surse/Sunete/README.md`.
 - `SatBuilder.cs`
-  - `Build`: satul Baum dintr-o specificație (`Surse/Baum/sat.txt`): o scenă cu vederile satului (harta, zonele, locurile), ca în Actul 1. Conține piesele de zi și de noapte, zonele de clic cu strălucirea lor, fișa de sub mouse, navigarea (camera coboară spre locul ales), ambianța și viața fiecărei vederi (fum, ferestre, păsări, lilieci, licurici, nori, ceață, săteni, moara) și vremea (ploaia și ceața, tasta V).
+  - `Build`: satul Baum dintr-o specificație (`Surse/Baum/sat.txt`): o scenă cu vederile satului (harta, zonele, locurile), ca în Actul 1. Conține piesele de zi și de noapte, zonele de clic cu strălucirea lor, fișa de sub mouse, navigarea (camera coboară spre locul ales), ambianța și viața fiecărei vederi (fum, ferestre, păsări, lilieci, licurici, nori, ceață, săteni, moara) și vremea (ploaia și ceața, din panoul F2; tasta V merge doar cât e panoul deschis).
   - Scena se face alături de cea deschisă și se închide după salvare. Vezi `Surse/Baum/README.md`.
 - `FonturiBuilder.cs`
   - `Build`: fonturile TextMeshPro dinamice ale scrisului de mână din cartea Actului 1, Caveat și Dancing Script (`Assets/Fonts/`, licență OFL), în `Assets/Resources/Fonturi/`. Georgia nu e aici: e a Microsoft, deci nu intră în repo; jocul o ia din Windows cât rulează (`FonturiActul1.cs`).

@@ -146,12 +146,7 @@ namespace FangsHonor.Sat
             {
                 Fisa(null, null);
                 if (m_HartaSpre == null) return;
-                // the sector's map is Kaia's (decided by the author): until she gives it, there is none
-                if (m_HartaSpre == "sector" && !Povestea.Are(SemnHartaSectorului))
-                {
-                    Mesaj("Harta sectorului", "Încă n-aveți harta împrejurimilor. Kaia le-a cercetat cu Ember zilele astea: căutați-o la locul de campare din pădure.");
-                    return;
-                }
+                // (the sector's map is Kaia's: until she gives it, SatNavigare says so, as on every other way there)
                 mergi?.Invoke(m_HartaSpre);
             };
             m_Harta.gameObject.SetActive(false);
@@ -288,12 +283,18 @@ namespace FangsHonor.Sat
             Pune(m_Semne);
             Pune(m_Bara);
             // the map's icon keeps its own dimness (no map from Kaia yet)
+            m_HudAscuns = da;
             if (m_HartaGrup != null)
             {
-                m_HartaGrup.alpha = da ? 0f : (m_HartaSpre == "sector" && !Povestea.Are(SemnHartaSectorului) ? 0.45f : 1f);
+                m_HartaGrup.alpha = da ? 0f : AlfaHarta;
                 m_HartaGrup.blocksRaycasts = !da;
             }
         }
+
+        bool m_HudAscuns;
+
+        /// <summary>How bright the map's icon is: dim while it leads to the sector's map and Kaia hasn't given hers.</summary>
+        float AlfaHarta => m_HartaSpre == "sector" && !Povestea.Are(SemnHartaSectorului) ? 0.45f : 1f;
 
         // "Înapoi", as Act 1's (asked by the author): its plaque stretched whole, the arrow (44 × 44) and the word in
         // Georgia 600 30 cream, together in the middle; under the mouse a little brighter
@@ -371,7 +372,7 @@ namespace FangsHonor.Sat
             if (m_Harta != null) m_Harta.gameObject.SetActive(cuHarta);
             m_Inapoi.gameObject.SetActive(!cuHarta && !string.IsNullOrEmpty(v.parinte));
             // without Kaia's map, its icon is dim
-            if (cuHarta && m_HartaGrup != null) m_HartaGrup.alpha = spre == "sector" && !Povestea.Are(SemnHartaSectorului) ? 0.45f : 1f;
+            if (cuHarta && m_HartaGrup != null) m_HartaGrup.alpha = m_HudAscuns ? 0f : AlfaHarta;
             if (cuHarta && spre == "sector" && !Povestea.Are(SemnHartaSectorului)) m_HartaFisa = "Încă n-aveți harta împrejurimilor: o are Kaia.";
         }
 
@@ -590,14 +591,14 @@ namespace FangsHonor.Sat
             if (m_Echipament != null && m_Echipament != pastreaza && m_Echipament.Activ) m_Echipament.Arata(false);
         }
 
-        /// <summary>Closes the open window (the gear's goes back where it was opened from), if one is open.</summary>
+        /// <summary>Esc or the right button with something open: closes the book, the inventory or the gear's window
+        /// (which goes back where it was opened from). A talk is not cut short (as in Act 1: closed halfway it kept what
+        /// its lines had done and lost what was to come; in someone's menu Esc is "La revedere.", heard by the
+        /// dialogue itself), and the chest and the small panels hear their own keys. True = something is open (closed
+        /// now or not): the caller stays in its view.</summary>
         public bool InchideFereastra()
         {
-            if (PovesteaSat.Deschisa)
-            {
-                PovesteaSat.Inchide();
-                return true;
-            }
+            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null) return true;
             if (InchideCartea()) return true;
             if (m_Echipament != null && m_Echipament.Activ)
             {
@@ -637,6 +638,10 @@ namespace FangsHonor.Sat
             VeziDeLuat();
             var k = UnityEngine.InputSystem.Keyboard.current;
             if (k == null) return;
+            // I and C: not over a talk, the chest or a small panel (as in Act 1). Opened over a talk, the window took
+            // the screen while the talk under it went on hearing the keys; over the chest or a panel, the blurred
+            // screen stayed after it. At an event on the road and in the camp they stay: rations are made there.
+            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null) return;
             if (k.iKey.wasPressedThisFrame)
             {
                 if (InventarulGrupului.Deschis) InchideFereastra();
@@ -652,12 +657,13 @@ namespace FangsHonor.Sat
         void LateUpdate()
         {
             if (m_Fundal != null && m_Fundal.gameObject.activeSelf && !m_Prinde && !FereastraDeschisa) m_Fundal.gameObject.SetActive(false);
-            // the map's icon hides under the night's camp
+            // the map's icon hides under the night's camp and while one talks; shown, it keeps its dimness (written
+            // here every frame, so this is where it must be right: it used to come back whole, as if Kaia's map were there)
             if (m_Harta != null && m_HartaSpre != null)
             {
-                bool tabara = TaberaNoptii.Deschisa;
-                m_HartaGrup.alpha = tabara ? 0f : 1f;
-                m_HartaGrup.blocksRaycasts = !tabara;
+                bool ascunsa = TaberaNoptii.Deschisa || m_HudAscuns;
+                m_HartaGrup.alpha = ascunsa ? 0f : AlfaHarta;
+                m_HartaGrup.blocksRaycasts = !ascunsa;
             }
             if (m_Fisa == null) return;
             if (m_Mesaj > 0f)

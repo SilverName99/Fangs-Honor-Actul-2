@@ -247,6 +247,26 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
 - **De dincolo de pod** (cine a venit pe ocoliș, cu garnizoana încă acolo): cardurile locurilor de dincoace arată doar ocolișul, cu un rând roșu care spune de ce. La pod se ajunge, și se luptă, doar pe malul dinspre Baum.
 - **Textele** care pomeneau taxa sunt schimbate: descrierea podului, replica Kaiei („Țin podul și nu mai lasă pe nimeni să treacă.”) și răspunsul lui Finn la „Ce mai faci?” („măcar ele n-au topoare”). Sunt trecute în `poveste_de_verificat.md`.
 
+### Sosirea, într-un singur loc (făcut, 25 decembrie 2026, în tura de noapte)
+
+Direcțiile sunt ale autorului (răspunsurile din 23 decembrie). Forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII.
+
+- **Un singur loc**: `HartaSectorului.Sosire`. Drumul văzut de aproape nu mai încheie el drumul: când grupul ajunge, se oprește o clipă, apoi jocul trece singur pe hartă, iar harta face tot ce ține de sosire. Înainte, de aproape apărea doar „Ați ajuns.”
+- **Ce face sosirea**:
+  - pune semnul `ajuns_<loc>` (pasul din carte se bifează);
+  - îi trimite acasă pe cei veniți doar până acolo (Roderick și Bram, la sătuc);
+  - întoarce în rucsac piesele puse de jucător pe ei;
+  - la podul închis, deschide panoul garnizoanei;
+  - spune vestea.
+- **Vestea**: după un drum cu cel puțin o noapte în tabără, sau când pleacă cineva, vine pe panoul mic al Actului 1 și rămâne până la „Mai departe”. Spune „Ați ajuns după 20 de ore de drum.”, cine se întoarce la Baum și ce lasă în rucsac. După un drum scurt (o oră până la Copacul mare) rămâne fișa de la mouse, ca înainte.
+- **De ce se întorc Roderick și Bram**: cât e garnizoana la pod, „să-l apere dacă vin orcii de la pod”; după ce podul e liber, „să apere satul”. E trecut în `poveste_de_verificat.md`.
+- **Piesele puse pe Roderick sau pe Bram** se întorc în rucsac când pleacă din grup: la sosire și la „Rămâi în sat” (`Grupul.LaPlecare`, `Echipamentul.CeALasat`). Jurnalul o scrie. Ce era al omului de la început rămâne la el.
+- **Pe drumul văzut de aproape**:
+  - cât e deschis un eveniment sau tabăra, și cât trec orele pierdute sau noaptea, Esc, clicul dreapta, „Înapoi” și harta mică nu mai duc pe hartă, iar „Înapoi” e ascuns;
+  - cu ceva deschis deasupra (cartea, inventarul, foaia rucsacului, „N-ai loc pentru…”), Esc și clicul dreapta închid cel mult acel lucru.
+- **Replica de drum** se stinge odată cu harta: nu mai rămâne aprinsă după ce intri în sat.
+- **Pentru probe**: `_teste/revizie/unelte/unity/SosireTest.cs` (starea într-un rând, fețele de sus, un salt aproape de capătul drumului).
+
 **Drumurile** (orele după poveste, decise de autor):
 - **prin pod**: Baum–pod, ~25 de ore de mers, deci două zile și două nopți (se ajunge în a treia dimineață); pod–sătuc, ~17,5 ore, deci încă o zi, o noapte și o jumătate de zi;
 - **ocolișul**: ~120 de ore, deci ~10 zile, pe la podul ars și poarta de piatră, apoi un drum nou spre castelul de pe stâncă (30 de ore, prin dealuri), vad și sătuc;

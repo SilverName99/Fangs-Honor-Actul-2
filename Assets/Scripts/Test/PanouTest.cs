@@ -18,8 +18,9 @@ namespace FangsHonor.Test
     /// once: the road or the fight). The fighters tab picks who fights: the group (1-6 of the allies who are ready, each
     /// once; the order picked is the order of the places, from the front) and how many enemies of each kind (1-6 in all),
     /// from <see cref="ListaLuptatori"/>. In the fight, it shows a strike (the front ally strikes the front enemy, or the
-    /// other way round); Space and L do the same. F switches full screen (in the Editor: the Game view fills the Editor
-    /// window).
+    /// other way round). The test keys (1–4, V, S, Space, L) are heard only while the panel is open
+    /// (<see cref="TasteDeProba"/>); F2 itself and F are heard always. F switches full screen (in the Editor: the Game
+    /// view fills the Editor window).
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
     public partial class PanouTest : MonoBehaviour
@@ -115,10 +116,43 @@ namespace FangsHonor.Test
             }
             if (k.fKey.wasPressedThisFrame)
                 EcranComplet();
-            if (k.spaceKey.wasPressedThisFrame)
-                Loveste(true);
-            if (k.lKey.wasPressedThisFrame)
-                Loveste(false);
+            if (m_Canvas.activeSelf)
+                TasteDeProba(k);
+        }
+
+        /// <summary>
+        /// The test keys, heard only while this panel is open (the author, 23 December 2026: he knew only of F2 and F3;
+        /// until then they worked in every scene, so "1" at a dialogue's answer also moved the clock to the next
+        /// morning, a day off the convoy's count, and Space in a fight played a false strike over the real one): 1–4
+        /// the moment of the day, V the next weather, S the stars; Space and L the test strike in a fight, or, in a
+        /// test scene, the characters' walk and fighting stance. In a talk 1–9 are the answers and Space goes on, so
+        /// none of them is heard there; on a walk of the game the characters are the road's, not the keys'.
+        /// </summary>
+        void TasteDeProba(Keyboard k)
+        {
+            if (FangsHonor.Sat.PovesteaSat.Deschisa) return;
+            var mz = FindAnyObjectByType<MomentulZilei>();
+            if (mz != null)
+            {
+                for (int i = 0; i < Mathf.Min(6, mz.momente.Count); i++)
+                    if (k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame) Moment(i);
+                if (k.vKey.wasPressedThisFrame && mz.vremi.Count > 0) Vreme((mz.VremeaCurenta + 1) % mz.vremi.Count);
+                if (k.sKey.wasPressedThisFrame) mz.ComutaStelele();
+            }
+            bool space = k.spaceKey.wasPressedThisFrame, l = k.lKey.wasPressedThisFrame;
+            if (!space && !l) return;
+            if (space) Loveste(true);
+            if (l) Loveste(false);
+            if (FangsHonor.Sat.Calatoria.Activa) return;
+            foreach (var t in FindObjectsByType<TestMers>())
+            {
+                if (space)
+                {
+                    if (t.Merge) t.Opreste();
+                    else t.MergiIar();
+                }
+                if (l) t.Lupta(!t.InLupta);
+            }
         }
 
         /// <summary>In the fight: the front ally strikes the front enemy (or the other way round), as in DD.</summary>
@@ -512,7 +546,7 @@ namespace FangsHonor.Test
 
             ButonPorneste(c);
 
-            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nF2: panoul · F: ecran complet · 1–4: momentul zilei · V: vremea · Ora: înainte și înapoi\nÎn luptă: Space: primul aliat lovește · L: primul inamic atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);
+            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nOricând: F2 panoul · F3 sunetele · F ecran complet\nDoar cu panoul acesta deschis: 1–4 momentul zilei · V vremea · S stelele · în luptă, Space: primul aliat lovește, L: primul inamic atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);
         }
 
         void ButonPorneste(RectTransform c)

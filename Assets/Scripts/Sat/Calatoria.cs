@@ -222,13 +222,15 @@ namespace FangsHonor.Sat
             Plan = null;
         }
 
-        /// <summary>Goes to another scene, keeping the hour and the weather.</summary>
+        /// <summary>Goes to another scene, keeping the hour and the weather. The hour handed over is the one the clock
+        /// is moving to: leaving while hours pass (a click on the marker while the time lost at an event goes by)
+        /// doesn't give them back.</summary>
         public static void Incarca(string scena)
         {
             var mz = TimpSat.Momentul;
             if (mz != null)
             {
-                MomentulZilei.OraCeruta = mz.OraTotala;
+                MomentulZilei.OraCeruta = mz.OraTotalaTinta;
                 MomentulZilei.CerutaVreme = mz.VremeaCurenta;
             }
             SceneManager.LoadScene(scena);
@@ -458,10 +460,22 @@ namespace FangsHonor.Sat
                             if (s.Length < 2) continue;
                             var bucati = s.Substring(1).Split('@');
                             string nume = bucati[0].Trim(), panaLa = bucati.Length > 1 ? bucati[1].Trim() : null;
+                            // who comes and who stays is news: it goes in the journal too, to be found again
                             if (s[0] == '+' && Grupul.Adauga(nume, panaLa))
-                                linii.Add(($"{nume} vine cu voi{(panaLa == "satuc" ? " până la sătuc" : "")}", true));
+                            {
+                                string vine = $"{nume} vine cu voi{(panaLa == "satuc" ? " până la sătuc" : "")}";
+                                linii.Add((vine, true));
+                                JurnalulDrumului.Scrie(vine + ".");
+                            }
                             else if (s[0] == '-' && Grupul.Scoate(nume))
+                            {
                                 linii.Add(($"{nume} rămâne în sat", false));
+                                // what the player gave him to wear is back in the backpack (Echipamentul): said, not silent
+                                var lasate = Echipamentul.CeALasat(nume);
+                                string ceLasa = lasate.Count > 0 ? $"Vă lasă: {string.Join(", ", lasate.Select(x => x.nume))}" : null;
+                                if (ceLasa != null) linii.Add((ceLasa, true));
+                                JurnalulDrumului.Scrie($"{nume} rămâne în sat." + (ceLasa != null ? $" {ceLasa}." : ""));
+                            }
                         }
                         break;
                 }

@@ -25,6 +25,8 @@ namespace FangsHonor.Sat
             public int armura;
             /// <summary>His own, from the start (his weapon): it doesn't leave him.</summary>
             public bool fixa;
+            /// <summary>Whose it was from the start (null = the group's, from the backpack): leaving the group, he keeps it.</summary>
+            public string aLui;
             public Sprite Sprite => string.IsNullOrEmpty(iconita) ? null : Resources.Load<Sprite>("Echipament/" + iconita);
         }
 
@@ -36,11 +38,44 @@ namespace FangsHonor.Sat
         static Dictionary<string, Dictionary<Loc, Piesa>> s_Purtat;
         static List<Piesa> s_Rucsac;
 
+        // what each one who has just left the group gave back (for the news of his leaving)
+        static readonly Dictionary<string, List<Piesa>> s_Lasate = new Dictionary<string, List<Piesa>>();
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
         {
             s_Purtat = null;
             s_Rucsac = null;
+            s_Lasate.Clear();
+            Grupul.LaPlecare -= Lasa;
+            Grupul.LaPlecare += Lasa;
+        }
+
+        // Someone leaves the group (Roderick or Bram, home from the hamlet or left in the village): the pieces the
+        // player put on him go back to the backpack, where gear takes no place; they used to leave with him, kept
+        // under his name and seen nowhere. What was his own from the start stays his.
+        static void Lasa(Grupul.Membru m)
+        {
+            Incepe();
+            string cheie = Cheie(m);
+            if (!s_Purtat.TryGetValue(cheie, out var d)) return;
+            var inapoi = d.Where(kv => kv.Value != null && !kv.Value.fixa && kv.Value.aLui != cheie).ToList();
+            if (inapoi.Count == 0) return;
+            foreach (var kv in inapoi)
+            {
+                d.Remove(kv.Key);
+                s_Rucsac.Add(kv.Value);
+            }
+            s_Lasate[cheie] = inapoi.Select(kv => kv.Value).ToList();
+        }
+
+        /// <summary>What someone who has just left the group gave back to the backpack, for the news of his leaving
+        /// (told once: asked again, nothing).</summary>
+        public static List<Piesa> CeALasat(string nume)
+        {
+            if (!s_Lasate.TryGetValue(nume, out var l)) return new List<Piesa>();
+            s_Lasate.Remove(nume);
+            return l;
         }
 
         static Piesa P(string id, string nume, Loc loc, string iconita, int armura, string descriere, string set = null) =>
@@ -67,6 +102,8 @@ namespace FangsHonor.Sat
                     [Loc.Pantaloni] = P("pantaloni_peticiti", "Pantaloni peticiți", Loc.Pantaloni, "PantaloniPeticiti", 0, "Din aceeași piele de mistreț, peticiți."),
                 },
             };
+            foreach (var kv in s_Purtat)
+                foreach (var p in kv.Value.Values) p.aLui = kv.Key;   // each one's own from the start
             s_Rucsac = new List<Piesa>
             {
                 P("caciula", "Căciulă de blană", Loc.Cap, "Caciula", 1, "Ține de cald pe drum.", SetVanator),

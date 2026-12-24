@@ -150,7 +150,8 @@ namespace FangsHonor.Sat
             if (!Trece) Incadreaza(cam.transform.position, cam.orthographicSize / Plin);
             var mouse = Mouse.current;
             if (Trece || mouse == null) return;
-            // the book or the inventory open: Esc or the right button close it, the village waits
+            // the book or the inventory open: Esc or the right button close it, the village waits (a talk is not
+            // closed by them, nor a panel that waits for its answer: InterfataSat.InchideFereastra)
             if (InterfataSat.FereastraDeschisa)
             {
                 Sub(null);
@@ -245,7 +246,7 @@ namespace FangsHonor.Sat
                 interfata?.Mesaj(t.nume, "Încă nu se poate intra.");
                 return;
             }
-            StartCoroutine(Treci(v, t, true));
+            Schimba(v, t, true);
         }
 
         public void Inapoi()
@@ -254,7 +255,7 @@ namespace FangsHonor.Sat
             if (m_Sector != null && m_Sector.Merge) return;   // walking on the sector's map: it stays
             if (PanouEveniment.Deschis) return;               // an event waits for its choice: the view stays
             var v = Gaseste(Curenta.parinte);
-            if (v != null) StartCoroutine(Treci(v, null, false));
+            if (v != null) Schimba(v, null, false);
         }
 
         /// <summary>Goes into a view as if its door on the current one were clicked (tests).</summary>
@@ -265,7 +266,21 @@ namespace FangsHonor.Sat
             TintaSat usa = null;
             foreach (var t in Curenta.GetComponentsInChildren<TintaSat>())
                 if (t.vedere == id) usa = t;
-            StartCoroutine(Treci(v, usa, v.parinte == Curenta.id));
+            Schimba(v, usa, v.parinte == Curenta.id);
+        }
+
+        // Every way the player has from one view to another passes here: a door clicked, "Înapoi", Esc and the right
+        // button, the map's icon, the sector on Aldenor's map. The sector's map is Kaia's (decided by the author):
+        // until she gives it there is none, whichever way one tries to open it. (Not here: the view shown at once at
+        // the start or by a test, and the way back from a road or a fight, which had the map to set out.)
+        void Schimba(VedereSat spre, TintaSat prin, bool intra)
+        {
+            if (spre.id == "sector" && !Povestea.Are(InterfataSat.SemnHartaSectorului))
+            {
+                interfata?.Mesaj("Harta sectorului", "Încă n-aveți harta împrejurimilor. Kaia le-a cercetat cu Ember zilele astea: căutați-o la locul de campare din pădure.");
+                return;
+            }
+            StartCoroutine(Treci(spre, prin, intra));
         }
 
         // At once, with the sound of the steps or the door (asked by the author, 18 December 2026: the camera going

@@ -67,10 +67,25 @@ namespace FangsHonor.Sat
             if (Deschis == this) Deschis = null;
         }
 
+        bool m_Inchide;
+
+        // Esc or the right button close it (not under a small panel that waits for its answer, nor while something is
+        // dragged)
         void Update()
         {
+            if (PanouMic.Deschis != null) return;
             var kb = UnityEngine.InputSystem.Keyboard.current;
-            if (kb != null && kb.escapeKey.wasPressedThisFrame && PanouMic.Deschis == null) Inchide();
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            if ((kb != null && kb.escapeKey.wasPressedThisFrame) || (mouse != null && mouse.rightButton.wasPressedThisFrame && m_Fantoma == null))
+                m_Inchide = true;
+        }
+
+        // closed at the frame's end: whoever else hears the same key in this frame (the village, the road seen up
+        // close) still finds the screen open and stays in its view, whichever of them is updated first; closed at
+        // once, the road took the same Esc for "back to the map"
+        void LateUpdate()
+        {
+            if (m_Inchide) Inchide();
         }
 
         // ---------------------------------------------------------------- the screen

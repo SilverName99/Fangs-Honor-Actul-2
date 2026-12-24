@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using FangsHonor.Lumina;
 using FangsHonor.Lupta;
 using TMPro;
@@ -12,15 +13,32 @@ namespace FangsHonor.Interfata
     /// under them the provisions: the rations (one a day for each; how many days they last, lit red when few) and the
     /// coins. A face under the mouse shows who it is and how they are; a click opens them in the book (later). From
     /// <see cref="Grupul"/>. Built in code, so any interface can have it: the village's, the road's, the camp's.
+    /// The faces follow the group: when someone comes or leaves they are made anew at once, a gold glow fading round
+    /// the newcomer's (the author agreed, 23 December 2026: Roderick joined and the row still showed three faces).
     /// </summary>
     public class BaraGrupului : MonoBehaviour
     {
         TemaInterfata m_Tema;
-        Medalion[] m_Fete;
+        Forme m_Forme;
+        RectTransform m_LocFete;
+        float m_D;
+        Medalion[] m_Fete = new Medalion[0];
+        // whose faces those are, in order: once the group is no longer this, they are made anew
+        readonly List<Grupul.Membru> m_Membri = new List<Grupul.Membru>();
+        // the glows round the faces of those who have just come, and how many seconds each has left
+        readonly List<(UnityEngine.UI.Image stralucire, float ramas)> m_Noi = new List<(UnityEngine.UI.Image, float)>();
         TextMeshProUGUI m_Ratii, m_Monede;
         Action<string, string> m_Fisa;
         Action<Grupul.Membru> m_Clic;
         float m_Pana;
+
+        /// <summary>How long a newcomer's face glows, in seconds (counted only while the row is in sight: someone who
+        /// joins in a talk is seen glowing when the talk closes). PROVIZORIU.</summary>
+        const float k_Stralucire = 1.5f;
+
+        // from one face to the next: room between the rings (asked by the author); with five or six faces the step
+        // tightens, so the sixth ends before the band of the place's name. PROVIZORIU (110 px at a face 70 across).
+        static float Pas(float d, int cati = 0) => Medalion.Latime(d, true) + (cati >= 5 ? d * 0.05f : 18f);
 
         /// <summary>The coins' plate, the lowest of the bar (the big map's card goes under it).</summary>
         public RectTransform PlacaMonede => m_Monede != null ? (RectTransform)m_Monede.transform.parent : null;
@@ -43,25 +61,14 @@ namespace FangsHonor.Interfata
             b.m_Tema = tema;
             b.m_Fisa = fisa;
             b.m_Clic = clic;
-            var forme = new Forme();
-            var membri = Grupul.Membri;
-            b.m_Fete = new Medalion[membri.Count];
-            float pas = Medalion.Latime(d, true) + 18f;   // room between the rings (asked by the author)
-            for (int i = 0; i < membri.Count; i++)
-            {
-                var m = Medalion.Creeaza(root, tema, forme, d, true);
-                var rt = (RectTransform)m.transform;
-                Ui.Pune(rt, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(d, d), new Vector2(pas * 0.5f + i * pas, -pas * 0.5f));
-                m.Cer(tema.Cer(0, false));
-                int k = i;
-                var lm = LaMouse.Pe(rt.Find("Fond").gameObject);
-                lm.intra = () => { b.Arata(k); rt.localScale = Vector3.one * 1.06f; };
-                lm.iese = () => { b.m_Fisa?.Invoke(null, null); rt.localScale = Vector3.one; };
-                lm.clic = () => b.m_Clic?.Invoke(Grupul.Membri[k]);
-                b.m_Fete[i] = m;
-            }
+            b.m_Forme = new Forme();
+            b.m_D = d;
+            b.m_LocFete = Ui.Nou("Fetele", root);
+            Ui.Umple(b.m_LocFete);
+            b.FaFetele(false);
 
-            // the provisions, under the faces
+            // the provisions, under the faces (where they stand with the usual step, however many the faces)
+            float pas = Pas(d);
             float y = -pas - d * 0.42f;
             b.m_Ratii = Placa(root, tema, tema.iconRatii, new Vector2(0f, y), new Vector2(262f, 50f), "Rațiile",
                               "O rație pe personaj pe zi, din mâncare și băutură (decis de autor). Arată câte sunt și pentru câte zile ajung.", b);
@@ -109,10 +116,61 @@ namespace FangsHonor.Interfata
             return t;
         }
 
-        void Arata(int k)
+        // The faces of the group as it is now, in its order. The card and the click of a face keep the one it shows,
+        // not his place in the list (after two had left, the mouse over a face asked for someone no longer there).
+        // With "stralucesc", the faces of those who weren't in the row before glow for a moment.
+        void FaFetele(bool stralucesc)
         {
-            var mb = Grupul.Membri[k];
-            if (mb.fisa == null) return;
+            var inainte = new HashSet<Grupul.Membru>(m_Membri);
+            foreach (var f in m_Fete)
+                if (f != null) Destroy(f.gameObject);   // (a face under the mouse takes its card with it: LaMouse.OnDisable)
+            foreach (var (stralucire, _) in m_Noi)
+                if (stralucire != null) Destroy(stralucire.gameObject);
+            m_Noi.Clear();
+            m_Membri.Clear();
+            m_Membri.AddRange(Grupul.Membri);
+            m_Fete = new Medalion[m_Membri.Count];
+            float pas = Pas(m_D, m_Membri.Count), sus = Pas(m_D) * 0.5f;
+            for (int i = 0; i < m_Membri.Count; i++)
+            {
+                var mb = m_Membri[i];
+                var m = Medalion.Creeaza(m_LocFete, m_Tema, m_Forme, m_D, true);
+                var rt = (RectTransform)m.transform;
+                Ui.Pune(rt, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(m_D, m_D), new Vector2(pas * 0.5f + i * pas, -sus));
+                m.Cer(m_Tema.Cer(0, false));
+                m.ArataMembru(mb);
+                var lm = LaMouse.Pe(rt.Find("Fond").gameObject);
+                lm.intra = () => { Arata(mb); rt.localScale = Vector3.one * 1.06f; };
+                lm.iese = () => { m_Fisa?.Invoke(null, null); rt.localScale = Vector3.one; };
+                lm.clic = () => m_Clic?.Invoke(mb);
+                m_Fete[i] = m;
+                if (stralucesc && !inainte.Contains(mb))
+                {
+                    // a soft gold ring, brightest just outside his health ring, behind all the faces
+                    var s = Ui.Imagine("Stralucire", m_LocFete, m_Forme.halo, Aur);
+                    s.raycastTarget = false;
+                    s.transform.SetAsFirstSibling();
+                    Ui.Pune(s.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), Vector2.one * (m_D * 2.22f), rt.anchoredPosition);
+                    m_Noi.Add((s, k_Stralucire));
+                }
+            }
+        }
+
+        static Color Aur => new Color(1f, 0.82f, 0.4f, 0.95f);
+
+        // someone came or left: the group is no longer the one whose faces are in the row
+        bool Schimbat()
+        {
+            var membri = Grupul.Membri;
+            if (membri.Count != m_Membri.Count) return true;
+            for (int i = 0; i < membri.Count; i++)
+                if (membri[i] != m_Membri[i]) return true;
+            return false;
+        }
+
+        void Arata(Grupul.Membru mb)
+        {
+            if (mb == null || mb.fisa == null) return;
             string text = $"Viață {mb.viata}/{mb.ViataMax}" + (mb.ArmuraMax > 0 ? $" · armură {mb.armura}/{mb.ArmuraMax}" : "") +
                           "\n<i>Un clic îl deschide în carte.</i>";
             m_Fisa?.Invoke(mb.fisa.nume, text);
@@ -120,6 +178,35 @@ namespace FangsHonor.Interfata
 
         void Update()
         {
+            if (Schimbat())
+            {
+                FaFetele(true);
+                Actualizeaza();
+            }
+            if (m_Noi.Count > 0)
+            {
+                // the glow of a newcomer's face lasts a moment of the time the row is in sight (hidden while one talks)
+                var g = GetComponent<CanvasGroup>();
+                if (g == null || g.alpha > 0.01f)
+                    for (int i = m_Noi.Count - 1; i >= 0; i--)
+                    {
+                        var (stralucire, ramas) = m_Noi[i];
+                        ramas -= Time.unscaledDeltaTime;
+                        if (ramas > 0f && stralucire != null)
+                        {
+                            // bright at first, then fading as it spreads a little
+                            float t = ramas / k_Stralucire;
+                            stralucire.color = new Color(Aur.r, Aur.g, Aur.b, Aur.a * Mathf.SmoothStep(0f, 1f, t));
+                            stralucire.rectTransform.localScale = Vector3.one * (1f + 0.12f * (1f - t));
+                            m_Noi[i] = (stralucire, ramas);
+                        }
+                        else
+                        {
+                            if (stralucire != null) Destroy(stralucire.gameObject);
+                            m_Noi.RemoveAt(i);
+                        }
+                    }
+            }
             m_Pana -= Time.unscaledDeltaTime;
             if (m_Pana <= 0f)
             {
@@ -134,8 +221,7 @@ namespace FangsHonor.Interfata
 
         void Actualizeaza()
         {
-            var membri = Grupul.Membri;
-            for (int i = 0; i < m_Fete.Length && i < membri.Count; i++) m_Fete[i].ArataMembru(membri[i]);
+            for (int i = 0; i < m_Fete.Length && i < m_Membri.Count; i++) m_Fete[i].ArataMembru(m_Membri[i]);
             int zile = Grupul.ZileRatii;
             m_Ratii.text = $"{Grupul.Ratii} <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>rații · {zile} {(zile == 1 ? "zi" : "zile")}</color></size>";
             if (zile > 2) m_Ratii.color = Auriu;

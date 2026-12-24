@@ -90,7 +90,7 @@ python Tools/img/umple_textura.py Surse/Elian/elian_mers.rig.json tabard_jos,snu
 - `Assets/Art/Personaje/Elian/Elian_Mers.psb` și `Elian_Mers.anim`;
 - `Elian_Drum.prefab`, Elian pentru drum, cu desenele `Mers` și `Stat` (statul din luptă, `Elian.prefab`, cu lumina în palme, micșorat la 0,9, ca fața să fie cât în mers) și, de la statul pe loc (mai jos), `Odihna`. `Elian.prefab` din luptă rămâne neatins;
 - `Elian_Drum.controller`, cu clipurile `Elian_Merge.anim` și `Elian_Drum_Stat.anim`;
-- scena de probă `Assets/Scenes/Test_ElianMers.unity` (`elian_mers_test.txt`): drumul prin pădure, cu Vale, Elian și Finn (până la 16 decembrie 2026, Vale, Elian și Vale). Space îi oprește sau îi pornește.
+- scena de probă `Assets/Scenes/Test_ElianMers.unity` (`elian_mers_test.txt`): drumul prin pădure, cu Vale, Elian și Finn (până la 16 decembrie 2026, Vale, Elian și Vale). Space, cu panoul F2 deschis, îi oprește sau îi pornește.
 
 **Refacerea** (Git Bash, din rădăcina proiectului, cu Editorul deschis):
 
@@ -131,7 +131,7 @@ python Tools/img/crop_alpha.py Surse/Elian/elian_odihna_gen_1.png Surse/Elian/el
 
 **Mărimea:** PPU 233, ca fața (de la ochi la bărbie, 88 px pe desen) să fie cât în mers (0,378 unități). În picioare are ~6,8 unități (în mers, cu picioarele depărtate, 6,4).
 
-**Ce iese în Unity:** `Elian_Odihna.psb` și `Elian_Odihna.anim`; în `Elian_Drum.prefab`, al treilea desen, `Odihna`, cu clipul `Elian_Odihneste.anim`. În `Test_ElianMers`, Space îl oprește: stă cu mâinile în mâneci.
+**Ce iese în Unity:** `Elian_Odihna.psb` și `Elian_Odihna.anim`; în `Elian_Drum.prefab`, al treilea desen, `Odihna`, cu clipul `Elian_Odihneste.anim`. În `Test_ElianMers`, Space (cu panoul F2 deschis) îl oprește: stă cu mâinile în mâneci.
 
 **Refacerea** (după mers):
 

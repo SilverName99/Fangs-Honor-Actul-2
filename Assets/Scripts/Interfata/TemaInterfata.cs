@@ -104,8 +104,14 @@ namespace FangsHonor.Interfata
         [Header("Plăcile Actului 2 (afară din luptă)")]
         [Tooltip("Cartușul albastru cu romburi aurii, sub cadranul zi/noapte: ora și data (în locul plăcii cu nituri, care nu i-a plăcut autorului).")]
         public Sprite placaOra;
-        [Tooltip("Banda albastră lungă, cu vârfuri și romburi: numele locului și „Înapoi” (9-slice pe lățime).")]
+        [Tooltip("Banda albastră lungă, cu vârfuri și romburi: nume, etichete și titluri, nu butoane (9-slice pe lățime).")]
         public Sprite banda;
+        [Tooltip("Sulul de pergament: opțiunile unui eveniment, o alegere din mai multe (cerut de autor, 24 decembrie 2026; 9-slice pe lățime).")]
+        public Sprite bandaAlegere;
+        [Tooltip("Cureaua de piele vișinie cu capete de bronz: butoanele care fac ceva („Pornește”, „Dormiți”, „Fă rația”; 9-slice pe lățime).")]
+        public Sprite bandaFapta;
+        [Tooltip("Strălucirea de sub mouse a benzii albastre, a pergamentului și a pielii: fiecare cu 24 px mai mare de jur împrejur decât banda ei (9-slice pe lățime).")]
+        public Sprite bandaSub, bandaAlegereSub, bandaFaptaSub;
         [Tooltip("Semnul de carte din catifea albastră cu chenar auriu (în locul plăcuței cu nituri, care nu i-a plăcut autorului; 9-slice pe lățime).")]
         public Sprite semnCarte;
         [Tooltip("Semnul de carte întreg, închis și jos (cerut de autor: butoane, nu jumătăți de butoane).")]

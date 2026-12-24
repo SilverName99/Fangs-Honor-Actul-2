@@ -82,6 +82,15 @@ namespace FangsHonor.Sat
             return r;
         }
 
+        // Hidden with its view (the sector's map left for the village a moment after getting there): the routine that
+        // fades a line out stops with it, so the line and the bubble go out here. Left lit, the line was still on the
+        // map days later, when the group came back to it.
+        void OnDisable()
+        {
+            if (m_Grup != null) m_Grup.alpha = 0f;
+            if (m_BalonGrup != null) m_BalonGrup.alpha = 0f;
+        }
+
         /// <summary>Counts the walking time; now and then someone speaks.</summary>
         public void Merge(float secunde)
         {

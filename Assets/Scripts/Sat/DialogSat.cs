@@ -15,7 +15,8 @@ namespace FangsHonor.Sat
     /// other on the right, with their feelings; the gold frame at the bottom with the speaker's name on its plate and the
     /// choices under the line; the one who doesn't speak is darkened. A talk with someone of the village starts as
     /// <see cref="PovesteaSat.Start"/> says and ends in his menu: "Ce mai faci?", the missions with their sign (! new,
-    /// ? grey in progress, ? gold ready) and "La revedere." A click, Space or Enter goes on; 1–9 choose. The lines are
+    /// ? grey in progress, ? gold ready) and "La revedere." A click, Space or Enter goes on; 1–9 choose; Esc is "La
+    /// revedere." in his menu and nothing anywhere else (a talk can't be closed halfway, as in Act 1). The lines are
     /// Claude's drafts (Surse/Baum/dialoguri.txt), to be changed by the author. The old talks (the hamlet's) show here
     /// too, as one line with its choices.
     /// </summary>
@@ -50,6 +51,7 @@ namespace FangsHonor.Sat
         string m_InDreapta, m_EmotieDreapta = "normal";
         string m_EmotieVale = "normal";
         bool m_Continua;
+        bool m_InMeniu;   // someone's menu is on the screen ("Ce mai faci?", his missions, "La revedere.")
         int m_Ales = -1;
         List<PovesteaSat.Alegere> m_Alegeri = new List<PovesteaSat.Alegere>();
         readonly List<(string text, bool bine)> m_Primite = new List<(string, bool)>();
@@ -374,6 +376,14 @@ namespace FangsHonor.Sat
                     {
                         if (Calatoria.DeCeNu(new Calatoria.Optiune { cere = m_Alegeri[i].cere }) == null) m_Ales = i;
                     }
+                // Esc: in someone's menu it is "La revedere." (at the merchant that choice is under the scroll). Anywhere
+                // else in a talk it does nothing, and neither does the right button: a talk is not cut short (as in
+                // Act 1), its lines do things one by one (hours of work, then the bread; the map at the fourth line)
+                if (m_InMeniu && kb.escapeKey.wasPressedThisFrame)
+                {
+                    int iesire = m_Alegeri.FindIndex(a => a.inchide);
+                    if (iesire >= 0) m_Ales = iesire;
+                }
             }
             if (m_Sageata != null && m_Sageata.gameObject.activeSelf)
             {
@@ -518,7 +528,9 @@ namespace FangsHonor.Sat
                     alegeri = Meniu();
                 }
                 Arata(ultima, alegeri);
+                m_InMeniu = meniu;   // there Esc is the way out
                 yield return AsteaptaAlegerea();
+                m_InMeniu = false;
                 var ales = alegeri[m_Ales];
                 Efecte(ales.efecte);
                 if (ales.inchide)

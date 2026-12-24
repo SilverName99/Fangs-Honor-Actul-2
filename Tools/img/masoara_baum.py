@@ -24,12 +24,13 @@ Cifrele (aceleași ca în revizia de stil):
 - saturați     = pixeli cu saturația peste 0,6 și lumina peste 0,3, în procente;
 - claritate    = varianța Laplacianului ×10⁴ (detaliul mărunt), pe treimea din mijloc;
 - jos/mijloc   = claritatea ultimelor 15% rânduri față de cea din mijloc (prim-planul estompat);
+- roșu         = pixeli colorați cu nuanța sub 16° (roșu, nu brun-portocaliu), în procente: paleta Baumului n-are roșu;
 - roșu/albastru = media roșului pe media albastrului (noaptea Baumului e albastră: sub 0,65);
 - lumini calde = pixeli luminoși și calzi (geam aprins, felinar, foc), în procente.
 
-Intervalele de mai jos (ETALON) sunt măsurate pe imaginile Baumului din proiect (Surse/Baum, toate ale Actului 1):
-cele 15 zone, nopțile lor, cele două hărți și cele 14 piese. „--etalon” le măsoară din nou și le arată; dacă Baumul
-primește imagini noi, cifrele se copiază de acolo în ETALON. Unealta nu schimbă nicio imagine.
+Intervalele de mai jos (ETALON) sunt măsurate pe imaginile Baumului din proiect (Surse/Baum, ale Actului 1): cele 15
+zone, nopțile lor, cele două hărți, cele 14 piese și cei 9 oameni din zone. „--etalon” le măsoară din nou și le
+arată; dacă Baumul primește imagini noi, cifrele se copiază de acolo în ETALON. Unealta nu schimbă nicio imagine.
 
 Iese cu 1 dacă vreo imagine are o cifră în afara intervalului (ca un pas de lucru să se poată opri singur). Cu
 --json <fișier> scrie și cifrele, pentru planșe (Tools/img/plansa_baum.py).
