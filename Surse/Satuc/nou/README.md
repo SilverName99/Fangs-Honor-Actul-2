@@ -4,7 +4,10 @@ Cerut de autor pe 22 decembrie 2026: „Vreau să recreezi satul, dar în stilul
 
 Aici se strânge tot ce se face pentru sătucul nou. **Nimic de aici nu e încă în joc**: sursele vii ale sătucului (`Surse/Satuc/*.txt` și imaginile de lângă ele) sunt neatinse. Ce are de schimbat pasul care pune sătucul în joc e în `integrare.md`.
 
-- `harta/` piesele hărții · `zone/` zonele · `oameni/` oamenii la treabă · `portrete/` portretele de dialog. **Aici stau doar imaginile finale**, cu numele din plan; lângă nopți, rețetele lor (`.txt`)
+**Unde s-a ajuns (24 decembrie):** hanul cap-coadă și hangița (etapa 1); harta goală cu toate cele șase piese ale ei, ziua și noaptea (etapa 2). Urmează celelalte patru zone, sala hanului, oamenii și portretele („Ce urmează”, la sfârșit). De văzut întâi: `planse/harta_zi.png` și `planse/harta_noapte.png`, sătucul întreg deasupra Baumului.
+
+- `satuc_nou.txt` așezarea hărții: locurile, piesele, fumul, luminile de seară
+- `harta/` harta goală și piesele · `zone/` zonele · `oameni/` oamenii la treabă · `portrete/` portretele de dialog. **Aici stau doar imaginile finale**, cu numele din plan; lângă ele, rețetele lor (`.txt`)
 - `proba/` ce nu s-a ales: **nu se copiază în joc**
 - `generate/` imaginile cum au venit de la model, neatinse · `planse/` planșele de comparație cu Baumul
 - Creditele: `_teste/revizie/implementare/credite_satuc.md`
@@ -51,14 +54,16 @@ Fiecare imagine stă lângă perechea ei din Baum, cu cifrele dedesubt: verzi î
 | Planșa | Ce arată |
 |---|---|
 | `01_piesa_han.jpg`, `03_piesa_han_detaliu.jpg` | piesa, ziua: taverna Baumului și cele trei căi; tușa, de două ori cât pe ecran |
-| `02_piesa_han_noapte.jpg` | piesa, noaptea: Baum, runda 1, acum; pe hartă; felinarele de aproape |
+| `02_piesa_han_noapte.jpg` | piesa, noaptea, cum era la sfârșitul etapei 1; cea de acum e în `17` |
 | `04_zona_han_zi.jpg`, `05_zona_han_detaliu.jpg` | zona de zi: taverna, hanul de acum, cele trei căi; la mărimea din joc |
-| `06_zona_han_noapte.jpg` | hanul noaptea și deschis, lângă taverna noaptea și deschisă |
-| `11_noapte_inainte_acum.jpg` | **noaptea, punct cu punct**: runda 1, acum, taverna; luminată de două ori, ca să se vadă greșelile |
-| `12_han_deschis_detaliu.jpg` | **hanul deschis**: unde cade lumina; runda 1, acum, taverna |
+| `06_zona_han_noapte.jpg` | hanul noaptea și deschis, lângă taverna noaptea și deschisă (refăcută în etapa 2, cu nopțile de acum) |
+| `11_noapte_inainte_acum.jpg` | noaptea, punct cu punct: runda 1, runda 2, taverna; luminată de două ori, ca să se vadă greșelile. Ce s-a mai îndreptat de atunci e în `21` |
+| `12_han_deschis_detaliu.jpg` | hanul deschis: unde cade lumina; runda 1, runda 2, taverna |
 | `07_hangita_figuri.jpg`, `08_hangita_in_scena.jpg` | hangița: Agnes, hangița de acum, cele două poze; în zonă |
 | `09_portret_hangita.jpg`, `10_portret_in_dialog.jpg` | portretul: Agnes, hangița din sătuc, cel ales, cel respins; în dialog, ziua și seara |
 | `plan_proba0_*.jpg` | planșele simulării din plan (partea 3.1), copiate din folderul de lucru, care se șterge singur |
+
+Planșele etapei 2 (`13`–`21`, `harta_zi.png`, `harta_noapte.png`) sunt la partea ei, mai jos.
 
 ### Cifrele
 
@@ -91,15 +96,17 @@ Măsurate cu `Tools/img/masoara_baum.py`, pe imaginile aduse la 1920×1080 (pies
 |---|---|---|---|
 | Baum: taverna, noaptea | 0,13 | 0,61 | 0% |
 | Sătucul acum: hanul, noaptea | 0,20 | **0,69** | **1,08%** |
-| **Hanul nou, noaptea** | 0,13 | 0,61 | 0% |
+| **Hanul nou, noaptea** | 0,13 | 0,62 | 0% |
 | Baum: taverna deschisă | 0,13 | 0,62 | 0,48% |
-| **Hanul nou, deschis** | 0,14 | 0,70 | 0,39% |
+| **Hanul nou, deschis** | 0,14 | 0,72 | 0,39% |
 | Baum: piesa tavernei, noaptea | 0,15 | 0,71 | 0% |
-| **Piesa nouă, noaptea** | 0,15 | 0,71 | 0% |
+| **Piesa nouă, noaptea** | 0,16 | 0,70 | 0% |
 
-Cifrele de mai sus erau la fel și în runda 1, cu toate greșelile ei. Ce nu prind ele, măsurat pe imaginea la 1920×1080 (din 255):
+(Cifrele nopților noi sunt cele de după îndreptarea din etapa 2.)
 
-| | Runda 1 | Acum | Taverna |
+Cifrele de mai sus erau aproape la fel și în runda 1, cu toate greșelile ei. Ce nu prind ele, măsurat în runda 2 pe imaginea la 1920×1080 (din 255):
+
+| | Runda 1 | Runda 2 | Taverna |
 |---|---|---|---|
 | Cele mai luminoase 0,1% din pixelii clădirii | 214 | 106 | 168 |
 | Pixeli de stea căzuți pe dealuri și pe copacii din zare | 7 | 0 | – |
@@ -132,9 +139,10 @@ Cifrele de mai sus erau la fel și în runda 1, cu toate greșelile ei. Ce nu pr
 | Fișier | Ce e | De unde | De ce a rămas |
 |---|---|---|---|
 | `harta/piesa_han.png` | piesa hanului (1681×1228; 346 px la 0,32 din ecran) | generarea 1, curățată | tușa și lumina piesei tavernei; în intervale; geamuri aprinse ziua, ca la tavernă |
-| `harta/piesa_han_noapte.png` | noaptea ei, aceeași formă | din unealtă, cu `harta/piesa_han_noapte.txt` | cifrele piesei de noapte a tavernei; geamuri și felinare stinse |
+| `harta/piesa_han_noapte.png` | noaptea ei, aceeași formă | din unealtă, în doi pași: `harta/piesa_han_noapte.txt`, apoi `piesa_han_noapte_culori.txt` (etapa 2) | cifrele piesei de noapte a tavernei; geamuri și felinare stinse |
+| `harta/piesa_han_noapte_luminata.png` | hanul deschis, pe hartă (17:30–23) | din unealtă, cu `harta/piesa_han_lumini.txt` (etapa 2) | doar parterul e aprins, ca în zona lui și ca la taverna luminată din Baum |
 | `zone/han.png` | zona de zi (1920×1080) | generarea 3, cadrată și ascuțită din unealtă | arată ca zonele Baumului; clădirea pe 84% din înălțime |
-| `zone/han_noapte.png` | noaptea, exact peste zi | din unealtă, cu `zone/han_noapte.txt` | cifrele și felul nopții tavernei; fără umbre de soare |
+| `zone/han_noapte.png` | noaptea, exact peste zi | din unealtă, în doi pași: `zone/han_noapte.txt`, apoi `han_noapte_culori.txt` (etapa 2) | cifrele și felul nopții tavernei; iarba verzuie, fără umbre și fără soare rămas |
 | `zone/han_noapte_luminat.png` | hanul deschis (18–23) | din unealtă, cu `zone/han_lumini.txt` | lumina cade ca la taverna deschisă; în afara ei, pixel cu pixel noaptea |
 | `oameni/hangita_matura.png` | hangița **nouă** mătură pragul (763×1201) | `oameni/HANGITA.md` | cea veche, de la proba pe han, e în `proba/hangita_matura_c1.png` |
 | `portrete/hangita_normal.png` | portretul „normal” al hangiței **noi** (1293×1745) | `oameni/HANGITA.md` | cel vechi e în `proba/hangita_normal_c2.png` |
@@ -216,12 +224,14 @@ python Tools/img/taie_piesa.py --harta Surse/Satuc/harta/harta.png --noapte Surs
 # piesa: marginea curățată, tăiată la ce se vede; apoi noaptea
 python Tools/img/margine_curata.py G/c1_piesa_han_seedream55_gen1.png t.png --strange 1
 python Tools/img/curata_desen.py t.png N/harta/piesa_han.png --margin 8
-python Tools/img/noapte_ca_baum.py N/harta/piesa_han.png N/harta/piesa_han_noapte.png --reteta N/harta/piesa_han_noapte.txt --verifica v.jpg
+# (în etapa 2, noaptea a primit un al doilea pas: comenzile sunt acolo)
+python Tools/img/noapte_ca_baum.py N/harta/piesa_han.png t.png --reteta N/harta/piesa_han_noapte.txt --verifica v.jpg
 
 # zona: cadrată pe clădire, roșul împins spre brun, ascuțită până la claritatea tavernei
 python Tools/img/potoleste_zona.py G/c1_zona_han_seedream55_gen1.png N/zone/han.png --decupaj 98,92,1787,1042 --fara-rosu --ascute 0.7 --jos -
-# noaptea ei, apoi hanul deschis
-python Tools/img/noapte_ca_baum.py N/zone/han.png N/zone/han_noapte.png --reteta N/zone/han_noapte.txt --textura textura.png --verifica v.jpg
+# noaptea ei (pasul al doilea e din etapa 2), apoi hanul deschis
+python Tools/img/noapte_ca_baum.py N/zone/han.png t.png --reteta N/zone/han_noapte.txt --textura textura.png --verifica v.jpg
+python Tools/img/noapte_culori.py N/zone/han.png t.png N/zone/han_noapte.png --reteta N/zone/han_noapte_culori.txt
 python Tools/img/noapte_luminata.py N/zone/han_noapte.png N/zone/han_noapte_luminat.png --zi N/zone/han.png --textura textura.png --lumini N/zone/han_lumini.txt
 
 # hangița VECHE și portretul ei: doar în proba/ (cea nouă se face după oameni/HANGITA.md)
@@ -251,7 +261,7 @@ Nopțile căii 2 din `proba/` sunt făcute cu prima formă a uneltei și au gre�
 - **Zona de zi a ieșit din model mai moale decât taverna** (claritate 102 față de 196) și cu hanul pe 74% din înălțime. Am strâns cadrul (84%) și am ascuțit-o din unealtă până la 200. Rămâne o imagine mărită cu 7%.
 - **Colțul din stânga jos** (stâlpul de gard estompat și bolovanii) e aproape cel al tavernei. La han rămâne; la zonele următoare se cere alt prim-plan (vezi mai jos).
 - **Noaptea e ziua recolorată.** Cerul păstrează norii zilei, în timp ce al tavernei e senin, cu Calea Lactee. Contrastul mărunt al acoperișului e puțin sub al tavernei (0,54 față de 0,68).
-- **Pământul piesei, noaptea, e albăstrui**; al piesei tavernei e puțin brun. Așa era și în runda 1.
+- ~~Pământul piesei, noaptea, e albăstrui~~: îndreptat în etapa 2, ca și iarba prea albastră a zonei, soarele rămas pe balustradă și lucirile prea slabe.
 - **Piesa e mai moale și mai puțin colorată** decât piesa tavernei (claritate 316 față de 466; 13% foarte saturați față de 23%). E în intervale, la capătul de jos.
 - **Portretul are 1161 px înălțime**, destul pentru joc (cel mult 1000), dar mai puțin decât dă Nano Banana 3.
 - **Hangița n-are umbră sub tălpi** în joc (nimeni pus cu `personaj=` nu are). Judecata cere umbra înainte să intre vreun om în joc: `integrare.md`, 2.2.
@@ -267,23 +277,7 @@ Nopțile căii 2 din `proba/` sunt făcute cu prima formă a uneltei și au gre�
 - **Firma**: calul rămâne pe firma hanului, cu halba; steagurile cu rombul auriu țin de grajduri și de casa mesagerilor, nu de han.
 - **Calul înșeuat de la jgheab** nu mai e la han (răspunsul recomandat: e al arcașei și stă la casa mesagerilor).
 - **Hangița** din probă: fața și hainele de acum, neschimbate, cu rochia cărămizie; s-a schimbat doar ce face și unde se uită. Între timp autorul a cerut alta (vezi sus).
-- **Mărimea ei în scenă**: 0,225 din ecran, în fața pragului (în Baum, afară: 0,19–0,35).
+- **Mărimea ei în scenă**: 0,235 din ecran pentru hangița cea nouă, mai înaltă (cea veche: 0,225), în fața pragului (în Baum, afară: 0,19–0,35).
 - **Piesa pe hartă**: 0,32 din ecran (planul: 0,30–0,34).
 - **Nopțile și hanul deschis**: din unealtă, nu generate.
 - Haina boierului, înfățișarea arcașei, steagurile și semnul birului nu apar la han: rămân pentru etapele lor.
-
-### Ce urmează
-
-| Etapa | Ce | Credite, cam |
-|---|---|---|
-| harta goală, zi (noaptea din unealtă) | harta goală a Baumului ca bază, alt teren | 1–2 |
-| celelalte cinci piese (nopțile din unealtă) | câte 1 | 5 |
-| celelalte patru zone (nopțile din unealtă; la țarc, o editare pentru animalele culcate) | câte 1; țarcul 0,75 în plus | 4,75 |
-| sala hanului | sala tavernei ca bază | 1 |
-| opt poze de oameni și murgul | câte 1 | 9 |
-| paisprezece portrete, omul nostru ca bază | câte 0,75 (Nano Banana 3); 1,25 (GPT Image 2.6), dacă fața nu iese | 10,5–17,5 |
-| | **în total, cam** | **31–40** |
-
-Cu cele 10 ale probei și cu partea hangiței noi (cel mult 9, din aceleași 75), sătucul ar ajunge la 50–59 de credite din 75. Rămâne loc pentru refaceri.
-
-**Alt prim-plan la fiecare zonă** (cerut la judecată: gardul și bolovanii din imaginea de bază să nu se repete). De cerut în prompt, estompat, în colțurile de jos: la casa mesagerilor, o roată de car și iarbă înaltă; la grajduri, un balot de paie și colțul unui jgheab; la țarc, un stâlp cu funie înfășurată și ciulini; la conac, un zid scund de piatră și o tufă.

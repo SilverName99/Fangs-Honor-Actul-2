@@ -124,7 +124,7 @@ namespace FangsHonor.Sat
         public static bool Fortat;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => Pregatiti = PregatitiFiare = Curaj = Ascutit = s_CeaiDimineata = false;
+        static void Uita() => Pregatiti = PregatitiFiare = Curaj = Ascutit = s_CeaiDimineata = Fortat = false;
 
         // Elian's tea is for the morning: when the wolves come, it is drunk after the fight
         static bool s_CeaiDimineata;

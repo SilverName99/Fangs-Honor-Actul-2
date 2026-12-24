@@ -1,0 +1,70 @@
+# Bram merge (desenul de mers din tura de noapte, 24 decembrie 2026). Desenul e poza de contact, ca la ceilalți: piciorul
+# din față pune călcâiul, cel din spate împinge. Merge scund și lat: pas mai scurt și mai des, apăsat, cu corpul care se
+# leagănă; șorțul merge cu coapsele, iar uneltele din buzunar stau. Construit cu:
+#   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.WalkContact --args '["Surse/Bram/bram_mers_walk.txt"]'
+# Văzut fără Unity: python Tools/rig/rig_anim.py foaie Surse/Bram/bram_mers_walk.txt Surse/Revizie25dec/mers/unity/bucati/bram_mers foaie.jpg --sol
+psb=Assets/Art/Personaje/Bram/Bram_Mers.psb
+rig=Surse/Revizie25dec/mers/unity/bram_mers.rig.txt
+clip=Assets/Art/Personaje/Bram/Bram_Mers.anim
+ppu=258
+facing=right
+# pasul: talpa din spate se desprinde cu 87 px mai aproape de corp decât în desen: 440 px (1,71 unități; Finn 1,90,
+# Roderick 2,03). Bucla e cât să meargă cu grupul (2,254 unități/s) fără să-i alunece talpa: 1,3 pași pe secundă
+seconds=1.5134
+keys=48
+root=bazin
+
+# tălpile: călcâi, talpă, vârf (punctele cu nume din bram_mers.rig.json); întâi piciorul din față, apoi cel din spate.
+# La cel din față, al treilea punct e tot talpa: vârful bocancului se îndoaie (degete_picior, mai jos)
+leg=coapsa_fata,gamba_fata,laba_fata,@calcai_fata @talpa_fata @talpa_fata
+leg=coapsa_spate,gamba_spate,laba_spate,@calcai_spate @talpa_spate @varf_spate
+back=-87
+ground=same
+ground_back=14
+# corpul e greu: urcă și coboară 16 px la fiecare pas, iar genunchii rămân puțin îndoiți (27–34° cât e talpa pe pământ);
+# talpa se ridică mai puțin decât la ceilalți
+path=hug
+bob=16
+step=smooth
+straight=0.985
+soft=16
+rise=43
+lift=36
+lift_peak=0.25
+lift_fall=2
+
+# brațele își schimbă locurile la fiecare pas (cel apropiat, desenat deasupra, e în spate; cel îndepărtat, în față)
+swing=brat_sus_fata,brat_sus_spate
+swing=antebrat_fata,antebrat_spate,0
+swing=mana_fata,mana_spate,0.02
+
+# legănatul: o dată pe doi pași, plus puțin la fiecare pas; capul îl ține drept
+wobble=trunchi,1.4,0.1
+wobble2=trunchi,0.8,0.1
+wobble=cap,-1.0,0.15
+wobble2=cap,-0.8,0.15
+
+# șorțul: fața merge cu coapsa care e în față (0–7°), cu buzunarul și uneltele cu tot (uneltele n-au osul lor, deci stau
+# în buzunar); colțul din spate, capătul curelei, cârpa, sforile și basmaua se leagănă puțin, fiecare pe osul ei
+tilt=sort_fata,3.5
+wobble2=sort_fata,3.5,-0.155
+tilt=sort_coada,2
+wobble2=sort_coada,-3,-0.09
+wobble2=curea_coada,3,-0.05
+tilt=carpa_veche,3
+wobble2=carpa_veche,4,-0.11
+wobble2=sfori_sort,4,0.0
+wobble2=basma_coada,4,0.05
+
+# vârful bocancului se îndoaie 45° când împinge și stă drept în rest (o constantă plus trei unde, ca la Roderick:
+# 0,176·A; 0,320·A; 0,277·A; 0,188·A). Bocancul din spate e desenat gata îndoit, deci la el se scad cele 45°
+tilt=degete_picior_fata,7.92
+wobble=degete_picior_fata,14.38,0.2756
+wobble2=degete_picior_fata,12.47,0.3993
+wobble3=degete_picior_fata,8.44,0.1243
+tilt=degete_picior_spate,-37.08
+wobble=degete_picior_spate,14.38,0.7756
+wobble2=degete_picior_spate,12.47,0.3993
+wobble3=degete_picior_spate,8.44,0.2910
+
+speed_out=Surse/Revizie25dec/mers/unity/bram_viteza.txt

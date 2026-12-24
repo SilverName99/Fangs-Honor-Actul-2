@@ -1,20 +1,32 @@
+# Roderick stă pe loc, fără luptă (Odihna): drept, cu brațele pe lângă corp, sabia la șold. Pieptul respiră, capul și
+# brațele se mișcă foarte puțin, tălpile rămân pe loc. Privește spre dreapta. Construit cu:
+#   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Roderick/roderick_odihna_idle.txt"]'
 psb=Assets/Art/Personaje/Roderick/Roderick_Odihna.psb
 clip=Assets/Art/Personaje/Roderick/Roderick_Odihna.anim
 seconds=2.8
 keys=36
 facing=right
 ppu=246
+
+# corpul coboară doar 0,7 px: picioarele sunt desenate drepte, deci la 1,5 px genunchii i se îndoiau 6–7° la fiecare
+# respirație; acum ~4°, cât la Finn (cerut de autor la Finn, 16 decembrie 2026: să se flexeze mai puțin)
 root=bazin
-bob=1.5,0.5
+bob=0.7,0.5
 breathe=trunchi,0.010,0.006,0.5
 plant=coapsa_spate,gamba_spate,laba_spate
 plant=coapsa_fata,gamba_fata,laba_fata
+
+# trunchiul și capul
 wobble=trunchi,-0.4,0.15
 wobble=cap,0.6,0.25
+
+# brațele urmează, din umăr până în mână, fiecare încheietură puțin după cea de deasupra
 wobble=brat_sus_aproape,1.0,0.10
 wobble=antebrat_aproape,0.8,0.18
 wobble=mana_aproape,1.0,0.25
 wobble=brat_sus_departe,-0.9,0.12
 wobble=antebrat_departe,-0.7,0.20
 wobble=mana_departe,-0.9,0.27
+
+# poala hainei
 wobble=poala,0.4,0.25

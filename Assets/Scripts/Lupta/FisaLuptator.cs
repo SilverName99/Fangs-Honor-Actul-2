@@ -87,6 +87,14 @@ namespace FangsHonor.Lupta
         /// </summary>
         public static readonly Dictionary<string, int> NiveluriArmura = new Dictionary<string, int>();
 
+        // both are the test panel's (F2) for now: a new game, or a new Play, starts without them
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void DeLaInceput()
+        {
+            Deblocate.Clear();
+            NiveluriArmura.Clear();
+        }
+
         /// <summary>The level his armour is improved to, 1..<see cref="NivelMaxim"/>.</summary>
         public int NivelArmura
         {

@@ -357,6 +357,8 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
 - `SatBuilder.cs`
   - `Build`: satul Baum dintr-o specificație (`Surse/Baum/sat.txt`): o scenă cu vederile satului (harta, zonele, locurile), ca în Actul 1. Conține piesele de zi și de noapte, zonele de clic cu strălucirea lor, fișa de sub mouse, navigarea (camera coboară spre locul ales), ambianța și viața fiecărei vederi (fum, ferestre, păsări, lilieci, licurici, nori, ceață, săteni, moara) și vremea (ploaia și ceața, din panoul F2; tasta V merge doar cât e panoul deschis).
   - Scena se face alături de cea deschisă și se închide după salvare. Vezi `Surse/Baum/README.md`.
+- `MeniuBuilder.cs`
+  - `Build`: scena meniului de pornire (`Assets/Scenes/Meniu.unity`), importul pieselor lui și lista de build: „Meniu” prima, „Baum” a doua, apoi drumurile și luptele; `SampleScene` e scoasă. Se rulează cu altă scenă deschisă, nu în Play.
 - `FonturiBuilder.cs`
   - `Build`: fonturile TextMeshPro dinamice ale scrisului de mână din cartea Actului 1, Caveat și Dancing Script (`Assets/Fonts/`, licență OFL), în `Assets/Resources/Fonturi/`. Georgia nu e aici: e a Microsoft, deci nu intră în repo; jocul o ia din Windows cât rulează (`FonturiActul1.cs`).
 - `FontBuilder.cs`
@@ -381,7 +383,7 @@ Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul d
 - butoanele pătrate ale casei (și imaginea lor sub mouse), iconițele lor, plăcuța lui „Înapoi”, ochiul dialogului;
 - panoul mic (`ui_panou`) și butoanele lui;
 - ecranul inventarului și al cufărului (fundalul, foaia, semnul, căsuțele);
-- cartea.
+- cartea; meniul de pornire și cel din joc (și piesele lor făcute pentru Actul 2, din `Surse/Revizie25dec/meniu`).
 
 Le citește `Assets/Scripts/Interfata/FonturiActul1.cs`. Autorul a dat voie (20 decembrie 2026).
 

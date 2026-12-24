@@ -1,0 +1,186 @@
+{
+ "_": "Zonele pentru umple_textura.py, la desenul de mers al lui Bram: sub cârpă și sub unelte se pune pielea șorțului, luată doar din șorț. Nu se ia nimic din cureaua de la brâu, din pantaloni, din capătul curelei; unde cleștele iese peste marginea șorțului, în spate e aer, deci nu se umple.",
+ "regions": [
+  {
+   "name": "aer",
+   "fill": false,
+   "source": false,
+   "polygon": [
+    [
+     752,
+     700
+    ],
+    [
+     830,
+     700
+    ],
+    [
+     830,
+     900
+    ],
+    [
+     776,
+     898
+    ],
+    [
+     772,
+     860
+    ],
+    [
+     762,
+     800
+    ],
+    [
+     750,
+     760
+    ]
+   ]
+  },
+  {
+   "name": "brau",
+   "source": false,
+   "polygon": [
+    [
+     300,
+     600
+    ],
+    [
+     760,
+     600
+    ],
+    [
+     760,
+     742
+    ],
+    [
+     746,
+     750
+    ],
+    [
+     697,
+     768
+    ],
+    [
+     641,
+     762
+    ],
+    [
+     593,
+     752
+    ],
+    [
+     552,
+     743
+    ],
+    [
+     497,
+     744
+    ],
+    [
+     470,
+     734
+    ],
+    [
+     446,
+     724
+    ],
+    [
+     300,
+     690
+    ]
+   ]
+  },
+  {
+   "name": "pantaloni",
+   "source": false,
+   "polygon": [
+    [
+     300,
+     690
+    ],
+    [
+     446,
+     724
+    ],
+    [
+     424,
+     752
+    ],
+    [
+     410,
+     790
+    ],
+    [
+     403,
+     830
+    ],
+    [
+     402,
+     908
+    ],
+    [
+     405,
+     1165
+    ],
+    [
+     409,
+     1172
+    ],
+    [
+     500,
+     1170
+    ],
+    [
+     579,
+     1155
+    ],
+    [
+     697,
+     1132
+    ],
+    [
+     741,
+     1191
+    ],
+    [
+     741,
+     1400
+    ],
+    [
+     100,
+     1400
+    ],
+    [
+     100,
+     700
+    ]
+   ]
+  },
+  {
+   "name": "buzunar",
+   "source": false,
+   "polygon": [
+    [
+     650,
+     878
+    ],
+    [
+     776,
+     893
+    ],
+    [
+     757,
+     1060
+    ],
+    [
+     720,
+     1050
+    ],
+    [
+     690,
+     1030
+    ]
+   ]
+  }
+ ]
+}

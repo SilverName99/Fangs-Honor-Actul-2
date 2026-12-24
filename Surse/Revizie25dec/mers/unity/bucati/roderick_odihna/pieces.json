@@ -1,0 +1,371 @@
+{
+ "canvas": [
+  588,
+  1600
+ ],
+ "bones": {
+  "bazin": {
+   "parent": null,
+   "head": [
+    318,
+    830
+   ],
+   "tail": [
+    322,
+    660
+   ]
+  },
+  "trunchi": {
+   "parent": "bazin",
+   "head": [
+    322,
+    660
+   ],
+   "tail": [
+    318,
+    470
+   ]
+  },
+  "piept": {
+   "parent": "trunchi",
+   "head": [
+    318,
+    470
+   ],
+   "tail": [
+    312,
+    290
+   ]
+  },
+  "cap": {
+   "parent": "piept",
+   "head": [
+    312,
+    290
+   ],
+   "tail": [
+    320,
+    12
+   ]
+  },
+  "brat_sus_aproape": {
+   "parent": "piept",
+   "head": [
+    148,
+    372
+   ],
+   "tail": [
+    104,
+    598
+   ]
+  },
+  "antebrat_aproape": {
+   "parent": "brat_sus_aproape",
+   "head": [
+    104,
+    598
+   ],
+   "tail": [
+    125,
+    806
+   ]
+  },
+  "mana_aproape": {
+   "parent": "antebrat_aproape",
+   "head": [
+    125,
+    806
+   ],
+   "tail": [
+    166,
+    946
+   ]
+  },
+  "brat_sus_departe": {
+   "parent": "piept",
+   "head": [
+    468,
+    362
+   ],
+   "tail": [
+    486,
+    592
+   ]
+  },
+  "antebrat_departe": {
+   "parent": "brat_sus_departe",
+   "head": [
+    486,
+    592
+   ],
+   "tail": [
+    535,
+    786
+   ]
+  },
+  "mana_departe": {
+   "parent": "antebrat_departe",
+   "head": [
+    535,
+    786
+   ],
+   "tail": [
+    544,
+    906
+   ]
+  },
+  "poala": {
+   "parent": "bazin",
+   "head": [
+    318,
+    700
+   ],
+   "tail": [
+    318,
+    1040
+   ]
+  },
+  "coapsa_fata": {
+   "parent": "bazin",
+   "head": [
+    236,
+    835
+   ],
+   "tail": [
+    205,
+    1150
+   ]
+  },
+  "gamba_fata": {
+   "parent": "coapsa_fata",
+   "head": [
+    205,
+    1150
+   ],
+   "tail": [
+    176,
+    1470
+   ]
+  },
+  "laba_fata": {
+   "parent": "gamba_fata",
+   "head": [
+    176,
+    1470
+   ],
+   "tail": [
+    192,
+    1580
+   ]
+  },
+  "coapsa_spate": {
+   "parent": "bazin",
+   "head": [
+    392,
+    835
+   ],
+   "tail": [
+    396,
+    1135
+   ]
+  },
+  "gamba_spate": {
+   "parent": "coapsa_spate",
+   "head": [
+    396,
+    1135
+   ],
+   "tail": [
+    384,
+    1440
+   ]
+  },
+  "laba_spate": {
+   "parent": "gamba_spate",
+   "head": [
+    384,
+    1440
+   ],
+   "tail": [
+    545,
+    1520
+   ]
+  }
+ },
+ "blends": [],
+ "points": {
+  "calcai_fata": [
+   130,
+   1545
+  ],
+  "talpa_fata": [
+   190,
+   1588
+  ],
+  "varf_fata": [
+   240,
+   1575
+  ],
+  "calcai_spate": [
+   336,
+   1515
+  ],
+  "talpa_spate": [
+   470,
+   1540
+  ],
+  "varf_spate": [
+   558,
+   1524
+  ]
+ },
+ "mesh_cell": 16,
+ "pieces": [
+  {
+   "name": "brat_departe",
+   "chain": [
+    "piept",
+    "brat_sus_departe",
+    "antebrat_departe",
+    "mana_departe"
+   ],
+   "radii": [
+    30,
+    30,
+    18
+   ],
+   "planes": null,
+   "top": 317,
+   "left": 437,
+   "bottom": 915,
+   "right": 579
+  },
+  {
+   "name": "picior_spate",
+   "chain": [
+    "bazin",
+    "coapsa_spate",
+    "gamba_spate",
+    "laba_spate"
+   ],
+   "radii": [
+    45,
+    36,
+    24
+   ],
+   "planes": null,
+   "top": 937,
+   "left": 315,
+   "bottom": 1543,
+   "right": 561
+  },
+  {
+   "name": "picior_fata",
+   "chain": [
+    "bazin",
+    "coapsa_fata",
+    "gamba_fata",
+    "laba_fata"
+   ],
+   "radii": [
+    45,
+    36,
+    24
+   ],
+   "planes": null,
+   "top": 957,
+   "left": 112,
+   "bottom": 1592,
+   "right": 340
+  },
+  {
+   "name": "trunchi",
+   "chain": [
+    "bazin",
+    "trunchi",
+    "piept"
+   ],
+   "radii": [
+    50,
+    60
+   ],
+   "planes": null,
+   "top": 183,
+   "left": 91,
+   "bottom": 705,
+   "right": 476
+  },
+  {
+   "name": "poala",
+   "chain": [
+    "bazin",
+    "poala"
+   ],
+   "radii": [
+    70
+   ],
+   "planes": [
+    {
+     "at": [
+      318,
+      840
+     ],
+     "axis": [
+      0,
+      1
+     ]
+    }
+   ],
+   "top": 702,
+   "left": 115,
+   "bottom": 1093,
+   "right": 521
+  },
+  {
+   "name": "sabie",
+   "chain": [
+    "bazin"
+   ],
+   "radii": [],
+   "planes": null,
+   "top": 440,
+   "left": 396,
+   "bottom": 597,
+   "right": 477
+  },
+  {
+   "name": "cap",
+   "chain": [
+    "piept",
+    "cap"
+   ],
+   "radii": [
+    30
+   ],
+   "planes": null,
+   "top": 8,
+   "left": 212,
+   "bottom": 314,
+   "right": 422
+  },
+  {
+   "name": "brat_aproape",
+   "chain": [
+    "piept",
+    "brat_sus_aproape",
+    "antebrat_aproape",
+    "mana_aproape"
+   ],
+   "radii": [
+    30,
+    30,
+    18
+   ],
+   "planes": null,
+   "top": 324,
+   "left": 42,
+   "bottom": 953,
+   "right": 229
+  }
+ ]
+}

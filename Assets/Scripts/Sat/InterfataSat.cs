@@ -152,14 +152,14 @@ namespace FangsHonor.Sat
             m_Harta.gameObject.SetActive(false);
 
             // the square buttons, icons only, at the top right (as in Act 1): the items, the book, the menu, the full
-            // screen; the name shows under the mouse. Their windows come later.
+            // screen; the name shows under the mouse.
             var butoane = new (string nume, Sprite icon, string titlu, string text, System.Action clic)[]
             {
                 // Act 1's icons on Act 1's buttons (asked by the author)
                 ("Inventar", FonturiActul1.Piesa("ui_icon_inventar") ?? tema.iconRucsac, "Inventar (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => DeschideInventarul()),
                 ("Cartea", FonturiActul1.Piesa("ui_icon_personaje") ?? tema.grupul, "Cartea (C)", "Grupul, abilitățile, misiunile și jurnalul drumului.", () => DeschideCartea()),
-                ("Meniu", FonturiActul1.Piesa("ui_icon_meniu") ?? tema.iconMeniu, "Meniu", "Continuă, salvează, încarcă, schimbă opțiunile.", () => Mesaj("Meniu", "În curând.")),
-                ("Ecran", FonturiActul1.Piesa("ui_icon_ecran") ?? tema.iconEcranComplet, "Ecran complet (F)", "", () => FangsHonor.Test.PanouTest.EcranComplet()),
+                ("Meniu", FonturiActul1.Piesa("ui_icon_meniu") ?? tema.iconMeniu, "Meniu", "Opțiunile, meniul principal, ieșirea din joc.", () => DeschideMeniul()),
+                ("Ecran", FonturiActul1.Piesa("ui_icon_ecran") ?? tema.iconEcranComplet, "Ecran complet (F)", "", () => Joc.ComutaEcranComplet()),
             };
             for (int i = 0; i < butoane.Length; i++)
             {
@@ -487,7 +487,7 @@ namespace FangsHonor.Sat
 
         /// <summary>The book, the inventory or the gear's window is open (the walk waits).</summary>
         public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis || PovesteaSat.Deschisa
-                                                || PanouMic.Deschis != null || CufarulSat.Deschis != null;
+                                                || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null;
 
         // ---------------------------------------------------------------- the bed, the chest, the backpack too full (Act 1)
 
@@ -598,7 +598,7 @@ namespace FangsHonor.Sat
         /// now or not): the caller stays in its view.</summary>
         public bool InchideFereastra()
         {
-            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null) return true;
+            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null) return true;
             if (InchideCartea()) return true;
             if (m_Echipament != null && m_Echipament.Activ)
             {
@@ -622,6 +622,15 @@ namespace FangsHonor.Sat
             Arata(m_Cartea.transform, () => m_Cartea.Arata(true, fila, pe), avea);
         }
 
+        /// <summary>Opens the game's menu (the button "Meniu"), over the blurred screen; the village and the walk wait for it.</summary>
+        public void DeschideMeniul()
+        {
+            if (tema == null || m_Prinde || FereastraDeschisa) return;
+            Fisa(null, null);
+            var m = MeniulJocului.Creeaza(m_Canvas, tema.FontTitlu);
+            Arata(m.transform, () => m.gameObject.SetActive(true), false);
+        }
+
         /// <summary>Closes the book, if it is open.</summary>
         public bool InchideCartea()
         {
@@ -641,7 +650,7 @@ namespace FangsHonor.Sat
             // I and C: not over a talk, the chest or a small panel (as in Act 1). Opened over a talk, the window took
             // the screen while the talk under it went on hearing the keys; over the chest or a panel, the blurred
             // screen stayed after it. At an event on the road and in the camp they stay: rations are made there.
-            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null) return;
+            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null) return;
             if (k.iKey.wasPressedThisFrame)
             {
                 if (InventarulGrupului.Deschis) InchideFereastra();

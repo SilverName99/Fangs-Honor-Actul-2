@@ -1,6 +1,6 @@
 # Harta nouă a sătucului cu cai, făcută ca harta Baumului: harta goală și șase piese puse peste ea (etapa 2,
 # 24 decembrie 2026). Pentru Tools/img/sat_piese.py (proba, pagina de mutat piesele) și Tools/img/sat_imagini.py.
-# La integrare, rândurile trec în Surse/Satuc/satuc.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, 5).
+# La integrare, rândurile trec în Surse/Satuc/satuc.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, partea 5).
 # Formatul e în capul lui Surse/Baum/harta.txt.
 
 fundal=Surse/Satuc/nou/harta/harta_goala.png|Surse/Satuc/nou/harta/harta_goala_noapte.png
@@ -8,6 +8,8 @@ estompare=0.7|1.5
 estompare=0.8|3
 estompare=0.9|5
 tranzitie=0.08
+# cât lucește conturul fără piesă (drumul spre apus) când nu e mouse-ul pe el, ziua și noaptea
+repaus=0.12|0.08
 
 loc=han|Hanul de la drumul mare|han
 loc=posta|Casa mesagerilor|posta

@@ -585,6 +585,12 @@ Decis de autor:
   - **Efectele care schimbă lovitura** (Avânt, Curaj, Groază) țin atâtea ture ale celui care le are câte scrie pe ele: „2 runde” înseamnă două lovituri.
   - **„Prins în somn”** e starea celor găsiți dormind de lupi (+25% daune primite, 2 runde), cu iconița ei.
   - **Textele mici**: „Mistrețul atacă”, „Lupul cenușiu 2 e amețit: pierde tura”; inamicii de același fel au numere.
+- **Meniul de pornire și meniul din joc** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`):
+  - **Jocul pornește în scena „Meniu”**, făcută ca meniul Actului 1: masa, cartea închisă, pergamentul cu „Fangs&Honor”, „Actul II” și „Drumul spre Altaris” (subtitlul e de verificat), cu „Joc nou”, „Opțiuni”, „Ieșire” și muzica de meniu a Actului 1.
+  - **„Joc nou”** pune toată starea la început și duce la trezirea lui Vale.
+  - **Butonul „Meniu” din joc** deschide tabla agățată a Actului 1: „Continuă”, „Opțiuni”, „Meniul principal”, „Ieșire”. Satul și drumul stau cât e deschisă. Ultimele două întreabă întâi: jocul nu se salvează, deci drumul de până atunci se pierde.
+  - **Opțiunile**: sunetul, în 10 trepte, și ecranul complet, ținute minte între porniri.
+  - **Rămân de făcut**: salvările (cu „Continuă” la pornire) și meniul în timpul luptei.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 

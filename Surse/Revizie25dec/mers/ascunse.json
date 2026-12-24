@@ -26,5 +26,31 @@
    {"fel": "copie", "bucata": "trunchi", "in": "roderick_odihna_ascuns.png", "umbra": 0.8,
     "poligon": [[94, 346], [110, 322], [160, 322], [232, 388], [232, 440], [226, 480], [200, 520], [190, 530], [166, 500], [140, 455], [114, 405]]}
   ]
+ },
+ "bram_mers": {
+  "dosar": "Surse/Bram",
+  "zone": [
+   {"fel": "coapsa", "bucata": "picior_fata", "os": "coapsa_fata", "in": "bram_mers_ascuns_fata.png",
+    "de_la": -40, "pana_la": 470, "jos": 372, "oglinda": 347, "pana_unde": 452,
+    "masurat_spate": [84, 182, 238, 470], "masurat_fata": [346, 470], "umbra": [120, 296, 0.62],
+    "spate": [[300, 850], [326, 975], [377, 1080], [407, 1133], [420, 1149], [436, 1160], [451, 1171]],
+    "fata": [[690, 850], [706, 920], [722, 1010], [735, 1100], [741, 1187]]},
+   {"fel": "coapsa", "bucata": "picior_spate", "os": "coapsa_spate", "in": "bram_mers_ascuns_spate.png",
+    "de_la": -40, "pana_la": 470, "jos": 330, "oglinda": 306, "pana_unde": 450,
+    "masurat_spate": [268, 470], "masurat_fata": [303, 470], "umbra": [60, 260, 0.8],
+    "spate": [[392, 800], [356, 890], [322, 985], [299, 1062]],
+    "fata": [[668, 850], [628, 930], [580, 1020], [528, 1120], [476, 1213]]},
+   {"fel": "copie", "bucata": "sort_spate", "in": "bram_mers_ascuns_sort.png", "umbra": 0.8, "din_loc": [116, 40],
+    "poligon": [[292, 790], [345, 790], [345, 1000], [326, 985], [303, 920], [292, 880]]},
+   {"fel": "copie", "bucata": "trunchi", "in": "bram_mers_ascuns_fata.png", "umbra": 0.8,
+    "poligon": [[300, 296], [345, 290], [374, 316], [405, 366], [420, 430], [417, 470], [388, 514], [360, 548], [331, 566], [320, 582], [307, 612], [297, 560], [286, 480], [283, 400], [289, 340]]}
+  ]
+ },
+ "bram_odihna": {
+  "dosar": "Surse/Bram",
+  "zone": [
+   {"fel": "copie", "bucata": "trunchi", "in": "bram_odihna_ascuns.png", "umbra": 0.8,
+    "poligon": [[198, 296], [225, 304], [256, 326], [281, 375], [302, 425], [304, 468], [288, 525], [267, 560], [246, 583], [214, 540], [196, 480], [186, 410], [182, 350], [186, 306]]}
+  ]
  }
 }

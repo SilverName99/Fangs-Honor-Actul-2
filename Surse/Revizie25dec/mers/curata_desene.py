@@ -8,6 +8,7 @@ Surse/Bram/bram_mers.png și bram_odihna.png, pe aceeași pânză (coordonatele 
 - la Roderick: pata neclară de pe limba curelei (amândouă desenele) și dâra ștearsă de sub călcâi (mersul);
 - la Roderick, statul pe loc: a doua lamă, cea din stânga jos. Sabia lui e una singură, la șoldul din dreapta
   desenului, cu mânerul la brâu și vârful lângă mână, ca în A-pose; modelul mai desenase una, ieșind de sub haină;
+- la Roderick, statul pe loc: vârful lamei, punctat și rupt lângă degete, tras din nou;
 - la Bram, statul pe loc: nitul de pe cureaua din dreapta era o gaură prin care se vedea fundalul.
 """
 import os
@@ -51,6 +52,36 @@ def sterge(im, poligon, sub=256):
     im[..., 3] = np.where(a < sub, a * (1 - m), a).astype(np.uint8)
 
 
+def varful_lamei(im):
+    """Roderick, statul pe loc: capătul lamei era punctat și rupt lângă degete; se trage din nou, din rândurile curate
+    de deasupra, subțiindu-se până la vârf."""
+    sursa = im[804:821].astype(np.float32)
+    n = len(sursa)
+    for y in range(821, 895):
+        haina = 490.5 + max(0, y - 830) * 0.16
+        for x in range(int(np.ceil(haina)), 517 if y > 865 else int(501.5 + (y - 824) * 0.21)):   # mai jos ajung degetele lângă lamă
+            r, _, b, al = (int(v) for v in im[y, x])
+            piele = r - b > 45 and r > 80 and x > 503 + (y - 866) * 0.2 and y > 865
+            if not piele:
+                im[y, x, 3] = 0
+        a = np.interp(y, [821, 850, 893], [489.0, 495.7, 507.6])
+        c = np.interp(y, [821, 850, 880, 893], [497.4, 503.6, 507.9, 508.4])
+        k = (y - 821) % (2 * n - 2)
+        k = n - 1 - k if k < n else k - n + 1
+        a0, c0 = 484.6 + (k + 4 - 0) * 0.235 - 0.6, 484.6 + (k + 4) * 0.235 + 8.0      # marginile lamei pe rândul-sursă
+        for x in range(int(a) - 1, int(c) + 2):
+            acop = np.clip(min(x + 0.5 - a, c - x + 0.5), 0, 1)
+            if acop <= 0:
+                continue
+            sx = np.clip(a0 + (x - a) / max(c - a, 1.0) * (c0 - a0), 480, 500)
+            i, f = int(sx), sx - int(sx)
+            cul = sursa[k, i, :3] * (1 - f) + sursa[k, i + 1, :3] * f
+            vechi = im[y, x].astype(np.float32)
+            al = acop + vechi[3] / 255 * (1 - acop)
+            im[y, x, :3] = np.clip((cul * acop + vechi[:3] * vechi[3] / 255 * (1 - acop)) / al, 0, 255)
+            im[y, x, 3] = int(round(al * 255))
+
+
 def lucreaza(nume, om):
     src, dst = os.path.join(AICI, nume + ".png"), os.path.join(RAD, "Surse", om, nume + ".png")
     subprocess.run([sys.executable, "-X", "utf8", os.path.join(RAD, "Tools", "img", "margine_curata.py"), src, dst], check=True)
@@ -60,6 +91,7 @@ def lucreaza(nume, om):
         sterge(im, [(650, 1600), (652, 1591), (668, 1587), (690, 1579), (712, 1572), (728, 1562), (770, 1560), (770, 1600)], 150)
     if nume == "roderick_odihna":
         limba_curelei(im, 669, 704, (290.5, 337.5), (284.5, 336.5), 0.72)
+        varful_lamei(im)
         sterge(im, [(0, 1230), (0, 1180), (108, 1000), (121, 996), (132, 1003), (152, 1014), (157, 1020), (120, 1090), (40, 1230)])
     if nume == "bram_odihna":
         nit = im[937:953, 216:232].copy()                 # nitul de pe cealaltă curea

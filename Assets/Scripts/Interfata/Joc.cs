@@ -1,0 +1,177 @@
+using System;
+using System.Collections;
+using System.Reflection;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace FangsHonor.Interfata
+{
+    /// <summary>
+    /// The game as a whole, outside any scene: a new game (all the state as at the start), the way to the start menu and
+    /// out of the game, and the player's options (the sound, the full screen), kept from one start to the next. The
+    /// start menu is <see cref="MeniuPornire"/> (the scene Meniu, first in the build), the menu in the game
+    /// <see cref="MeniulJocului"/>. There are no saves yet: leaving a game loses it, so both ask first.
+    /// </summary>
+    public static class Joc
+    {
+        public const string ScenaMeniului = "Meniu", ScenaInceputului = "Baum";
+
+        // ---------------------------------------------------------------- a new game
+
+        /// <summary>
+        /// The state of the game as at its first start: whatever the game keeps in statics is put back by the very
+        /// methods that do it at each start (RuntimeInitializeOnLoadMethod, SubsystemRegistration), all of them. So a
+        /// system added later, which must have such a method anyway (Play starts without reloading the scripts), is
+        /// forgotten at a new game too, with nothing to add here.
+        /// </summary>
+        public static int DeLaInceput()
+        {
+            int cate = 0;
+            foreach (var t in typeof(Joc).Assembly.GetTypes())
+            {
+                if (t.Namespace == null || !t.Namespace.StartsWith("FangsHonor")) continue;
+                foreach (var m in t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                {
+                    var a = m.GetCustomAttribute<RuntimeInitializeOnLoadMethodAttribute>();
+                    if (a == null || a.loadType != RuntimeInitializeLoadType.SubsystemRegistration || m.GetParameters().Length > 0) continue;
+                    m.Invoke(null, null);
+                    cate++;
+                }
+            }
+            Time.timeScale = 1f;
+            return cate;
+        }
+
+        /// <summary>"Joc nou": everything as at the start, then Vale waking up in his room.</summary>
+        public static void JocNou()
+        {
+            DeLaInceput();
+            SceneManager.LoadScene(ScenaInceputului);
+        }
+
+        /// <summary>To the start menu; the game under way is lost.</summary>
+        public static void LaMeniu()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(ScenaMeniului);
+        }
+
+        public static void Iesire()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        /// <summary>The screen goes black (nothing can be clicked meanwhile), then <paramref name="apoi"/>.</summary>
+        public static void PrinNegru(RectTransform panza, Action apoi, float durata = 0.5f)
+        {
+            var im = Ui.Imagine("Negru", panza, null, Color.clear);
+            Ui.Umple(im.rectTransform, -20f, -20f);
+            im.rectTransform.SetAsLastSibling();
+            im.gameObject.AddComponent<Negru>().Porneste(im, apoi, durata);
+        }
+
+        class Negru : MonoBehaviour
+        {
+            public void Porneste(Image im, Action apoi, float durata) => StartCoroutine(Stinge(im, apoi, durata));
+
+            static IEnumerator Stinge(Image im, Action apoi, float durata)
+            {
+                for (float a = 0f; a < 1f; a += Time.unscaledDeltaTime / Mathf.Max(0.05f, durata))
+                {
+                    im.color = new Color(0f, 0f, 0f, a);
+                    yield return null;
+                }
+                im.color = Color.black;
+                yield return null;   // the black is on the screen while the next scene loads
+                apoi?.Invoke();
+            }
+        }
+
+        // ---------------------------------------------------------------- the options
+
+        const string k_Sunet = "optiuni.sunet", k_Ecran = "optiuni.ecran_complet";
+
+        /// <summary>The sound's steps: 0 = silence, the last = as loud as the game was made.</summary>
+        public const int TrepteSunet = 10;
+
+        /// <summary>How loud the whole game is, 0..<see cref="TrepteSunet"/>; heard at once and kept.</summary>
+        public static int Sunet
+        {
+            get => Mathf.Clamp(PlayerPrefs.GetInt(k_Sunet, TrepteSunet), 0, TrepteSunet);
+            set
+            {
+                PlayerPrefs.SetInt(k_Sunet, Mathf.Clamp(value, 0, TrepteSunet));
+                PlayerPrefs.Save();
+                AudioListener.volume = Sunet / (float)TrepteSunet;
+            }
+        }
+
+        /// <summary>Whether the game fills the screen now. In the Editor: the Game view fills the Editor's window.</summary>
+        public static bool EcranComplet
+        {
+            get
+            {
+#if UNITY_EDITOR
+                var w = FereastraJocului();
+                return w != null && w.maximized;
+#else
+                return Screen.fullScreen;
+#endif
+            }
+        }
+
+        /// <summary>The full screen on or off (F, the button at the top right, the options), and kept.</summary>
+        public static void ComutaEcranComplet() => PuneEcranComplet(!EcranComplet);
+
+        static void PuneEcranComplet(bool da)
+        {
+            PlayerPrefs.SetInt(k_Ecran, da ? 1 : 0);
+            PlayerPrefs.Save();
+#if UNITY_EDITOR
+            var w = FereastraJocului();
+            if (w != null) w.maximized = da;
+#else
+            // the whole screen at its own size; else a 16:9 window that leaves room for the taskbar and its own title
+            int sw = Display.main.systemWidth, sh = Display.main.systemHeight;
+            if (da) Screen.SetResolution(sw, sh, FullScreenMode.FullScreenWindow);
+            else
+            {
+                int w = Mathf.RoundToInt(Mathf.Min(sw, sh * 16f / 9f) * 0.8f);
+                Screen.SetResolution(w, Mathf.RoundToInt(w * 9f / 16f), FullScreenMode.Windowed);
+            }
+#endif
+        }
+
+#if UNITY_EDITOR
+        static UnityEditor.EditorWindow FereastraJocului()
+        {
+            var tip = Type.GetType("UnityEditor.GameView,UnityEditor");
+            var toate = tip != null ? Resources.FindObjectsOfTypeAll(tip) : null;
+            return toate != null && toate.Length > 0 ? toate[0] as UnityEditor.EditorWindow : null;
+        }
+#endif
+
+        // at each start, what the player chose (in the Editor after its own "Play Maximized", which would hide the choice)
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void PuneOptiunile()
+        {
+            AudioListener.volume = Sunet / (float)TrepteSunet;
+#if UNITY_EDITOR
+            if (PlayerPrefs.HasKey(k_Ecran))
+                UnityEditor.EditorApplication.delayCall += () =>
+                {
+                    bool da = PlayerPrefs.GetInt(k_Ecran) != 0;
+                    if (Application.isPlaying && EcranComplet != da) PuneEcranComplet(da);
+                };
+#else
+            if (PlayerPrefs.HasKey(k_Ecran) && (PlayerPrefs.GetInt(k_Ecran) != 0) != Screen.fullScreen)
+                PuneEcranComplet(PlayerPrefs.GetInt(k_Ecran) != 0);
+#endif
+        }
+    }
+}

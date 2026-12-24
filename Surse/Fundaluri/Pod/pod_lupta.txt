@@ -1,0 +1,34 @@
+# Lupta de la podul de piatră, cu garnizoana (locul „pod”): câmpia de acum, dar în dreapta, în spatele orcilor, stau palisada,
+# bariera și podul. Se construiește cu Editorul deschis, după ce imaginile sunt copiate în Assets/Art/Fundaluri/Pod/:
+#   unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Pod/pod_lupta.txt"]'
+scene=Assets/Scenes/Test_LuptaPod.unity
+# camera, exact ca la câmpie (campie_lupta.txt spune de ce): 1080 px = 22 de unități, cu loc jos pentru panoul luptei
+camera_size=11
+camera_y=2.37
+camera_x=2.9
+# cât acoperă jos interfața, în pixeli la 1080 (sub ea poate lipsi desenul)
+ui_bottom=280
+# straturile: doar mijlocul e nou; cerul, departele, drumul și prim-planul sunt ale câmpiei. Mijlocul nou are aceeași mărime,
+# aceeași scară și același orizont ca Campie_Mijloc.png, deci și numerele lui sunt aceleași.
+layer=Cer|Assets/Art/Fundaluri/Podis/Podis_Cer.png|49|-5.4|0.97|-50|Fundal
+layer=Departe|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|7.8|0.85|-40|Fundal
+layer=Mijloc|Assets/Art/Fundaluri/Pod/Pod_Mijloc.png|68|2.0|0.55|-30|Fundal
+layer=Drum|Assets/Art/Fundaluri/Podis/Podis_Drum.png|60|-4.47|0|-20
+layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
+# Valul al doilea: aceeași scenă, cu Pod_Mijloc_BarieraRupta.png pusă în locul imaginii din stratul „Mijloc” (README.md)
+
+# momentul zilei și vremea: ale câmpiei
+moments=Surse/Fundaluri/Campie/campie_momente.txt
+stars=1
+weather=Surse/Fundaluri/Campie/campie_vreme.txt
+# torțele, noaptea: cele două din spatele aliaților, ca în celelalte locuri, și două ale garnizoanei, la capetele palisadei:
+# lângă primul par din stânga și lângă barieră. Luminează drumul și luptătorii; palisada rămâne o umbră cu vârfuri.
+ground_torch=-14.8,1.7
+ground_torch=-0.6,1.7
+ground_torch=3.9,1.7
+ground_torch=16.6,1.7
+# zona din spatele fețelor (ZonaPortret): malul celălalt, la dreapta orcilor, unde nu stă nimeni: nori calzi, un șir de copaci în
+# ceață, copacul portocaliu și parapetul podului; când e rândul orcilor, camera se rotește și intră în pătrat și steagul lor roșu
+portrait_zone=20.1|11|8
+# battle: cum se citește linia, în campie_lupta.txt. Locurile sunt ale câmpiei; fără panou și fără drum, 4 aliați contra 4 orci
+battle=Assets/Art/Personaje/Vale/Vale.prefab|Assets/Art/Personaje/Orc/Orc.prefab|-2.6|4.6|4.9|5.9|-1.7|1.1|4|4|Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Orc.asset|Assets/Date/Luptatori/Vale.asset|Assets/Date/Luptatori/Orc.asset|Assets/Art/Interfata/Tema.asset|Assets/Date/ObiecteGrup.asset

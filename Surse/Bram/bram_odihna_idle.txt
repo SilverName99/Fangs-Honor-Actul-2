@@ -1,0 +1,31 @@
+# Bram stă pe loc, fără luptă (Odihna): lat, cu brațele groase puțin depărtate de corp. Respiră rar și adânc, capul și
+# brațele se mișcă puțin, tălpile rămân pe loc, iar șorțul abia se clatină. Privește spre dreapta. Construit cu:
+#   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.Idle --args '["Surse/Bram/bram_odihna_idle.txt"]'
+psb=Assets/Art/Personaje/Bram/Bram_Odihna.psb
+clip=Assets/Art/Personaje/Bram/Bram_Odihna.anim
+seconds=3.0
+keys=36
+facing=right
+ppu=258
+
+# corpul coboară 1,2 px: genunchii se îndoaie ~4°, cât la Finn (cerut de autor la Finn: să se flexeze mai puțin)
+root=bazin
+bob=1.2,0.5
+breathe=trunchi,0.012,0.007,0.5
+plant=coapsa_spate,gamba_spate,laba_spate
+plant=coapsa_fata,gamba_fata,laba_fata
+
+# trunchiul și capul
+wobble=trunchi,-0.4,0.15
+wobble=cap,0.6,0.25
+
+# brațele urmează, din umăr până în mână, fiecare încheietură puțin după cea de deasupra
+wobble=brat_sus_aproape,1.0,0.10
+wobble=antebrat_aproape,0.7,0.18
+wobble=mana_aproape,1.0,0.25
+wobble=brat_sus_departe,-0.9,0.12
+wobble=antebrat_departe,-0.6,0.20
+wobble=mana_departe,-0.9,0.27
+
+# șorțul, cu tot ce e pe el
+wobble=sort_fata,0.4,0.25

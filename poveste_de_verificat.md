@@ -6,7 +6,7 @@ Cum se citește un rând: **ce e** (numele, misiunea sau faptul de poveste) · *
 
 ## Nume
 
-(nimic încă)
+- **„Drumul spre Altaris”, subtitlul Actului II** · meniul de pornire, sub „Actul II” · `Assets/Scripts/Interfata/MeniuPornire.cs:19` și câmpul `subtitlu` din `Assets/Scenes/Meniu.unity` · e numele misiunii principale, care era deja în carte (`CarteaJocului.cs`); ales ca subtitlu în planul turei de noapte · alte variante: fără subtitlu, doar „Actul II”; „Înaintea convoiului”.
 
 ## Misiuni
 

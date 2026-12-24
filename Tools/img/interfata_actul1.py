@@ -3,6 +3,8 @@ the chest and the backpack, the book, "as in Act 1"; the author allowed Act 1's 
 copied as they are into Assets/Resources/Actul1, where the interface loads them by name.
 
     python Tools/img/interfata_actul1.py
+
+How the menu's pieces are imported: Tools/unity/MeniuBuilder.cs.
 """
 import os
 import shutil
@@ -24,6 +26,18 @@ PIESE = [
     'Interfata/Inventar/ui_inventar_semn.png', 'Interfata/Inventar/ui_slot.png', 'Interfata/Inventar/ui_slot_hover.png',
     # the book
     'Interfata/Cartea/Cartea.png',
+    # the start menu (the sheet, the closed book) and the menu in the game (the hanging board, its icons)
+    'Interfata/Meniu/ui_meniu_principal_panou.png', 'Interfata/Prologul/ui_prolog_coperta.png',
+    'Interfata/Meniu/ui_meniu_panou.png', 'Interfata/Meniu/ui_icon_continua.png', 'Interfata/Meniu/ui_icon_optiuni.png',
+]
+
+# Act 2's own pieces of the menu, made in Act 1's manner (Surse/Revizie25dec/meniu/README.md): what they are called there
+# and here. The table is Act 1's prologue table with the sector's map and a sheathed sword added.
+MENIU = 'Surse/Revizie25dec/meniu'
+PIESE_MENIU = [
+    ('masa_actul2_cu_cartea.png', 'ui_meniu_masa.png'),
+    ('titlu_joc.png', 'ui_meniu_titlu_joc.png'), ('titlu_act.png', 'ui_meniu_titlu_act.png'),
+    ('icon_iesire.png', 'ui_icon_iesire.png'), ('icon_meniul_principal.png', 'ui_icon_meniul_principal.png'),
 ]
 
 
@@ -31,7 +45,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for p in PIESE:
         shutil.copyfile(os.path.join(ACT1, p), os.path.join(OUT, os.path.basename(p)))
-    print(len(PIESE), 'pieces copied into', OUT)
+    for de, spre in PIESE_MENIU:
+        shutil.copyfile(os.path.join(MENIU, de), os.path.join(OUT, spre))
+    print(len(PIESE) + len(PIESE_MENIU), 'pieces copied into', OUT)
 
 
 if __name__ == '__main__':

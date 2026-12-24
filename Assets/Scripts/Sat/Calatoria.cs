@@ -85,7 +85,7 @@ namespace FangsHonor.Sat
             Drumuri.Clear();
             Lupte.Clear();
             Evenimente.Clear();
-            Rezultat = null;
+            Rezultat = Fortat = null;
             s_ZiuaUltimului = -1;
             s_Ultimul = s_Revenire = null;
             s_Noaptea = s_Surprinsi = false;

@@ -1,0 +1,15 @@
+# Stările lui Roderick pe drum (Roderick_Drum.controller), ca la Vale, Elian și Finn: Odihna (stă pe loc, fără luptă) și Mers.
+# Statul din luptă (Roderick.prefab) rămâne separat. Fiecare trecere ține 0,15 s: desenul nou apare peste cel vechi
+# (componenta Desene din Roderick_Drum.prefab).
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Roderick/roderick_drum_stari.txt"]'
+controller=Assets/Art/Personaje/Roderick/Roderick_Drum.controller
+param=Viteza,float
+param=Lupta,bool
+# de unde pornesc buclele (0..1): într-un grup, fiecare cu alta, ca să nu pășească și să nu respire toți deodată
+param=Faza,float
+cycle_offset=Faza
+state=Odihna,Assets/Art/Personaje/Roderick/Roderick_Odihneste.anim
+state=Mers,Assets/Art/Personaje/Roderick/Roderick_Merge.anim
+fade=0.15
+go=Odihna>Mers: Viteza>0.1
+go=Mers>Odihna: Viteza<0.1

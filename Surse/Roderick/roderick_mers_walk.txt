@@ -1,16 +1,28 @@
+# Roderick merge (desenul de mers din tura de noapte, 24 decembrie 2026). Desenul e poza de contact, ca la Vale, Elian
+# și Finn: piciorul din față pune călcâiul, cel din spate împinge. Merge ca un soldat bătrân al Străjii: drept, măsurat,
+# cu pasul lung și capul nemișcat; sabia de la șold abia se clatină. Construit cu:
+#   unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.WalkContact --args '["Surse/Roderick/roderick_mers_walk.txt"]'
+# Văzut fără Unity: python Tools/rig/rig_anim.py foaie Surse/Roderick/roderick_mers_walk.txt Surse/Revizie25dec/mers/unity/bucati/roderick_mers foaie.jpg --sol
 psb=Assets/Art/Personaje/Roderick/Roderick_Mers.psb
 rig=Surse/Revizie25dec/mers/unity/roderick_mers.rig.txt
 clip=Assets/Art/Personaje/Roderick/Roderick_Mers.anim
 ppu=246
 facing=right
+# pasul: din desen, cu talpa din spate desprinsă cu 30 px mai aproape de corp: 500 px (2,03 unități). Bucla e cât să
+# meargă cu grupul (2,254 unități/s) fără să-i alunece talpa: 1,1 pași pe secundă, cei mai rari din grup (Finn: 1,2)
 seconds=1.8034
 keys=48
 root=bazin
+
+# tălpile: călcâi, talpă, vârf (punctele cu nume din roderick_mers.rig.json); întâi piciorul din față, apoi cel din spate.
+# La cel din față, al treilea punct e tot talpa: vârful cizmei nu mai intră în pământ când împinge, fiindcă se îndoaie
+# (degete_picior, mai jos)
 leg=coapsa_fata,gamba_fata,laba_fata,@calcai_fata @talpa_fata @talpa_fata
 leg=coapsa_spate,gamba_spate,laba_spate,@calcai_spate @talpa_spate @varf_spate
 back=-30
 ground=same
 ground_back=14
+# ca la Finn: corpul urcă și coboară cât îl lasă piciorul de sprijin (cel mult 14 px), iar genunchiul se îndreaptă lin
 path=hug
 bob=14
 step=smooth
@@ -20,16 +32,27 @@ rise=43
 lift=45
 lift_peak=0.25
 lift_fall=2
+
+# brațele își schimbă locurile la fiecare pas (cel apropiat, desenat deasupra, e în spate; cel îndepărtat, în față)
 swing=brat_sus_fata,brat_sus_spate
 swing=antebrat_fata,antebrat_spate,0
 swing=mana_fata,mana_spate,0.02
+
+# poala hainei: partea din față merge cu coapsa care e în față (0–6°), cea din spate abia se mișcă, cu dunga ei cu tot
 tilt=poala_fata,3
 wobble2=poala_fata,3,-0.155
 tilt=poala_spate,2
 wobble2=poala_spate,-2,-0.09
+# sabia, la șoldul dinspre fundal: aproape nemișcată
 wobble2=sabie_sold,0.6,0.15
+
+# trunchiul drept, capul drept: foarte puțin, la fiecare pas
 wobble2=trunchi,0.6,0.1
 wobble2=cap,-0.6,0.15
+
+# vârful cizmei se îndoaie 30° când împinge și stă drept cât e talpa pe pământ sau în aer. Constructorul n-are o linie
+# pentru asta: îndoirea e o constantă plus trei unde (tilt + wobble, wobble2, wobble3 = 0,176·A; 0,320·A; 0,277·A; 0,188·A).
+# Cizma din spate e desenată gata îndoită, deci la ea se scad cele 30°
 tilt=degete_picior_fata,5.28
 wobble=degete_picior_fata,9.59,0.2756
 wobble2=degete_picior_fata,8.31,0.3993
@@ -38,4 +61,5 @@ tilt=degete_picior_spate,-24.72
 wobble=degete_picior_spate,9.59,0.7756
 wobble2=degete_picior_spate,8.31,0.3993
 wobble3=degete_picior_spate,5.63,0.2910
-speed_out=_teste/roderick_mers/viteza.txt
+
+speed_out=Surse/Revizie25dec/mers/unity/roderick_viteza.txt

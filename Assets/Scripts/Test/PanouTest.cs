@@ -115,7 +115,7 @@ namespace FangsHonor.Test
                 m_Ora.text = minut < 0 ? "" : $"  acum {minut / 60:00}:{minut % 60:00}";
             }
             if (k.fKey.wasPressedThisFrame)
-                EcranComplet();
+                FangsHonor.Interfata.Joc.ComutaEcranComplet();
             if (m_Canvas.activeSelf)
                 TasteDeProba(k);
         }
@@ -177,21 +177,6 @@ namespace FangsHonor.Test
                 Reimprospateaza();
             }
             m_Canvas.SetActive(da);
-        }
-
-        /// <summary>Full screen on and off; in the Editor, the Game view fills the Editor window (or goes back).</summary>
-        public static void EcranComplet()
-        {
-#if UNITY_EDITOR
-            var tip = Type.GetType("UnityEditor.GameView,UnityEditor");
-            if (tip == null) return;
-            var w = UnityEditor.EditorWindow.GetWindow(tip, false, null, false);
-            if (w != null) w.maximized = !w.maximized;
-#else
-            if (Screen.fullScreen) Screen.fullScreenMode = FullScreenMode.Windowed;
-            else Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-            Screen.fullScreen = !Screen.fullScreen;
-#endif
         }
 
         // ---- what the panel does

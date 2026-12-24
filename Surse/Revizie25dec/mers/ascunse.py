@@ -64,15 +64,16 @@ def neteda(x, sigma=4.0):
     return np.convolve(np.pad(x, 12, mode="edge"), k / k.sum(), mode="valid")
 
 
-def marginea(mem, masca, pts, spre, v0, v1, vv):
-    """u-ul marginii pe rândurile vv: măsurat pe desen între v0 și v1, iar în rest pe linia dată."""
+def marginea(mem, masca, pts, spre, masurat, vv):
+    """u-ul marginii pe rândurile vv: măsurat pe desen între v0 și v1 (una sau mai multe perechi), iar în rest pe linia dată."""
+    perechi = list(zip(masurat[::2], masurat[1::2]))
     g = np.array([mem.uv(p) for p in pts])
     g = g[np.argsort(g[:, 1])]
     linie = np.interp(vv, g[:, 1], g[:, 0])
     uu = np.arange(-260, 261)
     mas = np.full(len(vv), np.nan)
     for i, v in enumerate(vv):
-        if v0 <= v <= v1:
+        if any(v0 <= v <= v1 for v0, v1 in perechi):
             x, y = mem.xy(uu, v)
             xi, yi = np.round(x).astype(int), np.round(y).astype(int)
             ok = (xi >= 0) & (yi >= 0) & (xi < masca.shape[1]) & (yi < masca.shape[0])
@@ -151,8 +152,8 @@ def lucreaza(nume, reteta):
             mem = Membru(os_["head"], os_["tail"])
             masca = pixelii(im, spec, z["bucata"]) & (im[..., 3] > 100)
             vv = np.arange(z["de_la"], z["pana_la"] + 1, dtype=float)
-            sp = marginea(mem, masca, z["spate"], -1, *z["masurat_spate"], vv)
-            fa = marginea(mem, masca, z["fata"], 1, *z["masurat_fata"], vv)
+            sp = marginea(mem, masca, z["spate"], -1, z["masurat_spate"], vv)
+            fa = marginea(mem, masca, z["fata"], 1, z["masurat_fata"], vv)
             if "din" in z:                                # pânza altei coapse, la aceeași înălțime pe os
                 sursa, vs, lung = fasii[z["din"]]
                 r = np.clip(vv * lung / mem.lung - vs[0], 0, len(vs) - 1)

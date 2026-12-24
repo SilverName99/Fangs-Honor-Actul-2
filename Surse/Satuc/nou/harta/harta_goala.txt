@@ -12,6 +12,11 @@ clona=1706,526 1740,516 1758,498 1770,500 1766,526 1712,548|8,17|2
 # copacul din marginea stângă (stă sub țarc) și cel din spatele conacului (i-ar ieși din horn)
 clona=0,440 112,440 118,632 0,632|132,6|5
 clona=1008,138 1090,138 1090,220 1008,220|-94,5|4
+# gardul de departe închidea drumul dinspre miazănoapte: fără prima lui bucată, se oprește la stâlpul de lângă drum
+clona=1317,284 1338,273 1358,266 1358,293 1352,298 1336,298 1318,295|-16,-26|2
+clona=1318,293 1336,296 1352,296 1360,297 1363,305 1341,309 1320,309|4,15|2
+# o piatră deschisă de lângă gardul din stânga jos avea un „gât” ca de os: iarba de alături
+clona=179,741 190,738 206,738 208,758 186,759 181,755|27,4|2
 # pajiștea de departe și curtea de sus: așchii deschise, prea mari pentru cât de departe sunt
 potoleste=0,214 300,204 620,222 800,226 1010,206 1290,206 1300,320 1000,340 800,350 640,340 0,345|0.4
 potoleste=876,392 990,392 990,442 876,442|0.6|5
@@ -29,8 +34,12 @@ planteaza=Surse/Baum/harta/harta.png|700,656 706,630 720,612 738,614 748,640 748
 planteaza=Surse/Baum/harta/harta.png|1802,730 1812,712 1830,704 1850,712 1858,730 1846,740 1822,738 1806,736|300,660|0.92
 planteaza=Surse/Baum/harta/harta.png|984,782 992,766 1008,754 1026,762 1034,778 1028,796 1004,800 988,796|256,672|0.87
 planteaza=Surse/Baum/harta/harta.png|1096,748 1108,734 1122,718 1142,720 1158,734 1164,756 1158,778 1140,792 1112,792 1098,772|918,902|1.11
-planteaza=Surse/Baum/harta/harta.png|1566,640 1574,622 1592,616 1610,620 1616,634 1612,646 1594,650 1574,648|1292,846|1.23
 planteaza=Surse/Baum/harta/harta.png|478,766 492,752 506,748 530,742 552,730 566,722 582,726 586,740 570,748 552,752 532,762 514,772 490,774|1592,938|1.17
+# intrarea în curtea hanului, din drumul de miazăzi: pământ bătut de căruțe peste fâșia de iarbă dintre ele
+clona=1229,822 1240,819 1249,825 1262,823 1271,829 1283,827 1296,834 1309,836 1322,842 1326,856 1313,862 1301,859 1291,866 1279,865 1271,872 1262,869 1251,853 1243,846|92,4|4|brut
+# doi pietroi pe marginea curții lui, din harta de față (cei de sub peretele din spate al hanului)
+planteaza=Surse/Satuc/nou/generate/harta_goala_D_nanobanana3_gen1.png|1934,1046 1936,1028 1948,1017 1966,1015 1982,1023 1988,1037 1984,1048 1968,1056 1950,1053|1277,820|0.92
+planteaza=Surse/Satuc/nou/generate/harta_goala_D_nanobanana3_gen1.png|1986,1056 1990,1045 2004,1040 2020,1043 2027,1054 2022,1064 2004,1068 1990,1064|1303,828|0.72
 # drumul dinspre apus nu mai e umblat de vreo două săptămâni: iarbă pe mijlocul lui, la marginea ecranului
 planteaza=Surse/Baum/harta/harta.png|400,480 440,462 480,470 520,486 560,494 600,508 620,524 590,532 540,524 500,512 450,504 410,498|104,842|-0.80,0.27
 planteaza=Surse/Baum/harta/harta.png|400,480 440,462 480,470 520,486 560,494 600,508 620,524 590,532 540,524 500,512 450,504 410,498|292,831|-0.52,0.20
@@ -49,5 +58,14 @@ roteste=0,985 0,600 470,560 640,425 800,380 1240,380 1290,200 1352,200 1400,424 
 nuanta=690,722 740,722 800,732 812,744 800,754 740,754 690,744|152,110,76|0.75|5
 nuanta=1536,924 1541,914 1552,911 1565,915 1571,927 1558,932 1540,931|128,116,102|0.5|1.5
 nuanta=1628,890 1631,880 1640,878 1649,881 1652,896 1634,897|128,116,102|0.5|1.5
+# bălțile: luciul rece, abia liliachiu, al bălților din Baum (ale noastre băteau în verde)
+balta=180,790 350,790 350,826 180,826|160,152,154|0.85
+balta=725,774 915,774 915,808 725,808|160,152,154|0.85
+balta=1185,690 1275,690 1275,722 1185,722|160,152,154|0.85
+balta=1498,596 1596,596 1596,638 1498,638|160,152,154|0.85
+balta=1745,562 1800,562 1800,582 1745,582|160,152,154|0.85
+balta=1330,940 1384,940 1384,962 1330,962|160,152,154|0.85
+# așchiile palide care băteau în verde, pe pajiști și lângă răspântie: culoarea ierbii din jur (după bălți, ca să nu le atingă)
+verzui=0,215 1290,205 1300,196 1920,250 1920,985 0,985|0.85|6
 saturatie=1.05
 claritate=246

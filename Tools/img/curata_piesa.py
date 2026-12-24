@@ -20,6 +20,10 @@ sunt în pixelii imaginii de intrare; un poligon e „x,y x,y x,y”, iar „x0,
                                        (pe lat cu minus = întors în oglindă);
 - roteste=<poligon>|grade[|pană]       întoarce nuanța frunzelor calde (portocaliu) cu atâtea grade spre galben;
 - potoleste=<poligon>|cât[|pană]       stinge așchiile și frunzele prea deschise față de ce e în jurul lor (0–1);
+- verzui=<poligon>|cât[|pană]          așchiile palide care bat în verde (în Baum nu sunt) iau culoarea pământului din
+                                       jurul lor și se sting (0–1); frunzele galbene și tufele scapă singure;
+- balta=<poligon>|r,g,b|cât[|pană]     luciul bălților (ce e deschis și aproape fără culoare) trage spre r,g,b, cu lumina
+                                       lui (bălțile Baumului: 160,152,154); noroiul din jur rămâne cum e;
 - sterge=<poligon>[|pană]              devine străveziu;
 - umple=<poligon>|r,g,b[|pană]         o culoare (interiorul întunecat al unei boxe), cu un grăunte slab;
 - nuanta=<poligon>|r,g,b|cât[|pană]    trage culoarea locului spre r,g,b (0–255), păstrând lumina;
@@ -146,6 +150,41 @@ def potoleste(rgb, m, cat, k):
     return rgb * (1 + (f - 1) * m)[..., None]
 
 
+def treapta(x, a, b):
+    return np.clip((x - a) / (b - a), 0, 1)
+
+
+def fata_de_jur(rgb, k):
+    """How light each pixel is, next to the ground round it (the median of a window of some 30 pixels)."""
+    lum = np.clip(rgb @ GRI, 0, 1).astype(np.float32)
+    med = cv2.medianBlur((lum * 255 + 0.5).astype(np.uint8), int(14 * k) * 2 + 1).astype(np.float32) / 255
+    med = np.maximum(cv2.GaussianBlur(med, (0, 0), 2 * k), 0.02)
+    hsv = cv2.cvtColor(np.clip(cv2.GaussianBlur(rgb, (0, 0), 0.5 * k), 0, 1).astype(np.float32), cv2.COLOR_RGB2HSV)
+    return lum, med, hsv[..., 0], hsv[..., 1]
+
+
+def verzui(rgb, m, cat, k):
+    """The pale flecks with a green tint take the colour of the ground round them and are dimmed."""
+    lum, med, h, s = fata_de_jur(rgb, k)
+    w = treapta(lum / med, 1.05, 1.2) * treapta(h, 38, 45) * (h < 175) * (1 - treapta(s, 0.42, 0.56)) * m
+    w = np.clip(cv2.GaussianBlur(cv2.dilate(w, np.ones((3, 3), np.uint8)), (0, 0), 0.6 * k), 0, 1) * (h < 175)
+    liber = np.clip(1 - 1.5 * w, 0, 1)                          # the ground without the flecks
+    jur = cv2.GaussianBlur(rgb * liber[..., None], (0, 0), 7 * k) / \
+        np.maximum(cv2.GaussianBlur(liber, (0, 0), 7 * k), 1e-3)[..., None]
+    nou = med + (lum - med) * (1 - 0.6 * cat)
+    tinta = np.clip(jur * (nou / np.maximum(jur @ GRI, 0.02))[..., None], 0, 1)
+    q = (cat * w)[..., None]
+    return rgb * (1 - q) + tinta * q
+
+
+def balta(rgb, m, c, cat, k):
+    """The sheen of a puddle (light, almost without colour) drawn towards c; the mud round it stays."""
+    lum, med, _, s = fata_de_jur(rgb, k)
+    w = treapta(lum / med, 1.08, 1.25) * (1 - treapta(s, 0.22, 0.36)) * m
+    q = (cat * w)[..., None]
+    return rgb * (1 - q) + np.clip(lum[..., None] * (c / max(float(c @ GRI), 1e-3))[None, None], 0, 1) * q
+
+
 def sangereaza(rgb, alfa, raza=6):
     """The colours of the full pixels spread under the transparent ones, so that filters do not darken the edge."""
     plin = (alfa > 0.9).astype(np.float32)
@@ -232,10 +271,11 @@ def main():
             ox, oy = x0, y0
             h, w = alfa.shape
             continue
-        pana = {'clona': 2, 'clona-tot': 2, 'petic': 6, 'roteste': 6, 'potoleste': 8, 'sterge': 1, 'umple': 3, 'nuanta': 3}.get(cheie)
+        pana = {'clona': 2, 'clona-tot': 2, 'petic': 6, 'roteste': 6, 'potoleste': 8, 'sterge': 1, 'umple': 3, 'nuanta': 3, 'verzui': 8,
+                'balta': 2}.get(cheie)
         if pana is None:
             raise SystemExit(f'rând necunoscut în rețetă: {rand}')
-        pana = {'petic': p[1:], 'sterge': p[1:], 'nuanta': p[3:]}.get(cheie, p[2:]) or [pana]
+        pana = {'petic': p[1:], 'sterge': p[1:], 'nuanta': p[3:], 'balta': p[3:]}.get(cheie, p[2:]) or [pana]
         pana = float(pana[0])
         m = masca(p[0], w, h, pana, ox, oy, kp)
         atins = np.maximum(atins, m)
@@ -248,6 +288,10 @@ def main():
             rgb = roteste(rgb, m, float(p[1]))
         elif cheie == 'potoleste':
             rgb = potoleste(rgb, m, float(p[1]), kp[0])
+        elif cheie == 'verzui':
+            rgb = verzui(rgb, m, float(p[1]), kp[0])
+        elif cheie == 'balta':
+            rgb = balta(rgb, m, np.float32([float(v) for v in p[1].split(',')]) / 255, float(p[2]), kp[0])
         elif cheie == 'sterge':
             alfa = alfa * (1 - m)
         elif cheie == 'umple':

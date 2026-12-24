@@ -61,8 +61,10 @@ LOCURI = {
 }
 
 # the road events: evenimente/<id>.png (1280x600, for Assets/Resources/Evenimente) and evenimente/<id>_16x9.png
-# (1920x1080, for a framed 16:9 illustration). Each entry: the file in evenimente/generate, and the top of the
-# 1280x600 strip cut from it (the strip takes the whole width; None = centred).
+# (1920x1080, for a framed 16:9 illustration). Each entry: the file in evenimente/generate, the top of the 1280x600
+# strip cut from it (the strip takes the whole width; None = centred) or the box of the strip, and, if the 16:9 is not
+# the whole picture, its box. A picture with a finish of its own in evenimente/finisaje.py (rain, fog, smoke, small
+# retouches) gets it before it is cut.
 EVENIMENTE = {
     'lupi': ('lupi_1.png', 120),
     'mistret': ('mistret_1.png', 140),
@@ -70,6 +72,27 @@ EVENIMENTE = {
     'caruta': ('caruta_1.png', 180),
     'bariera_pod_piatra': ('pod_garnizoana_1.png', 125),
     'pod_liber': ('../../locuri/generate/pod_liber_1.png', 125),
+    # the second round: the ten new events and the morning weather (Nano Banana 3 on Act 1's own pictures)
+    'capcane': ('capcane_1.png', 240),
+    'fag_cazut': ('fag_cazut_1.png', 170),
+    'apa_rea': ('apa_rea_1.png', 230),
+    'vanatori': ('vanatori_1.png', 100),
+    'foc_miriste': ('foc_miriste_1.png', 120),
+    'intorsi': ('intorsi_1.png', 180),
+    'talpi': ('talpi_1.png', 190),
+    'merinde_ude': ('merinde_ude_1.png', 200),
+    'ceata_deasa': ('ceata_deasa_1.png', 200),
+    'rupere_nori': ('rupere_nori_1.png', 255),
+    # the choice at sunset: the cart's road without the cart (the box holds only the part cleared by the finish)
+    'apus': ('caruta_1.png', (1500, 178, 2688, 735), (1500, 110, 2688, 778)),
+    # and the places with a panel of their own; the last four are cut from the places' big pictures (nothing generated)
+    'loc_stana': ('loc_stana_1.png', 80),
+    'loc_muchie': ('loc_muchie_1.png', 200),
+    'loc_pod_ars': ('../../locuri/mari/pod_ars.png', 60),
+    'loc_poarta_piatra': ('../../locuri/mari/poarta_piatra.png', 0),
+    'loc_castel': ('../../locuri/mari/castel.png', 0),
+    # the tree without the torn banner on its left: "Steagul satului" took it away in Act 1
+    'loc_copac': ('../../locuri/mari/copac.png', (330, 150, 1920, 895), (330, 150, 1920, 1044)),
 }
 
 # the figures of the equipment window, prepared like ApozaVale.png (Tools/img/interfata_v2.py): cut to what is seen,
@@ -141,13 +164,21 @@ def locuri():
 
 def evenimente():
     out = os.path.join(AICI, 'evenimente')
-    for nume, (sursa, sus) in EVENIMENTE.items():
+    sys.path.insert(0, out)
+    from finisaje import FINISAJE
+    for nume, (sursa, sus, *intreg) in EVENIMENTE.items():
         im = deschide(sursa, 'evenimente').convert('RGB')
-        im.crop(cutie_16_9(im, None, 16 / 9)).resize((1920, 1080), Image.LANCZOS).save(os.path.join(out, nume + '_16x9.png'))
-        h = round(im.width * 600 / 1280)
-        y = (im.height - h) // 2 if sus is None else min(sus, im.height - h)
-        im.crop((0, y, im.width, y + h)).resize((1280, 600), Image.LANCZOS).save(os.path.join(out, nume + '.png'))
-        print('evenimente/%s.png' % nume, '<-', sursa, (0, y, im.width, y + h))
+        if nume in FINISAJE:
+            im = FINISAJE[nume](im)
+        im.crop(cutie_16_9(im, intreg[0] if intreg else None, 16 / 9)).resize((1920, 1080), Image.LANCZOS).save(os.path.join(out, nume + '_16x9.png'))
+        if isinstance(sus, tuple):
+            c = sus
+        else:
+            h = round(im.width * 600 / 1280)
+            y = (im.height - h) // 2 if sus is None else min(sus, im.height - h)
+            c = (0, y, im.width, y + h)
+        im.crop(c).resize((1280, 600), Image.LANCZOS).save(os.path.join(out, nume + '.png'))
+        print('evenimente/%s.png' % nume, '<-', sursa, c, '+ finisaj' if nume in FINISAJE else '')
 
 
 # the new icons: (file in iconite/generate, name in iconite/, kind). "pergament" = ink on parchment, prepared like the

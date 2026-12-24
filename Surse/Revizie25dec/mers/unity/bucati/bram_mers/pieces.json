@@ -1,0 +1,603 @@
+{
+ "canvas": [
+  1060,
+  1600
+ ],
+ "bones": {
+  "bazin": {
+   "parent": null,
+   "head": [
+    531,
+    895
+   ],
+   "tail": [
+    545,
+    650
+   ]
+  },
+  "trunchi": {
+   "parent": "bazin",
+   "head": [
+    545,
+    650
+   ],
+   "tail": [
+    585,
+    480
+   ]
+  },
+  "piept": {
+   "parent": "trunchi",
+   "head": [
+    585,
+    480
+   ],
+   "tail": [
+    590,
+    300
+   ]
+  },
+  "cap": {
+   "parent": "piept",
+   "head": [
+    590,
+    300
+   ],
+   "tail": [
+    566,
+    8
+   ]
+  },
+  "basma_coada": {
+   "parent": "cap",
+   "head": [
+    456,
+    128
+   ],
+   "tail": [
+    392,
+    180
+   ]
+  },
+  "brat_sus_fata": {
+   "parent": "piept",
+   "head": [
+    330,
+    365
+   ],
+   "tail": [
+    215,
+    580
+   ]
+  },
+  "antebrat_fata": {
+   "parent": "brat_sus_fata",
+   "head": [
+    215,
+    580
+   ],
+   "tail": [
+    100,
+    768
+   ]
+  },
+  "mana_fata": {
+   "parent": "antebrat_fata",
+   "head": [
+    100,
+    768
+   ],
+   "tail": [
+    95,
+    945
+   ]
+  },
+  "brat_sus_spate": {
+   "parent": "piept",
+   "head": [
+    752,
+    385
+   ],
+   "tail": [
+    812,
+    600
+   ]
+  },
+  "antebrat_spate": {
+   "parent": "brat_sus_spate",
+   "head": [
+    812,
+    600
+   ],
+   "tail": [
+    930,
+    735
+   ]
+  },
+  "mana_spate": {
+   "parent": "antebrat_spate",
+   "head": [
+    930,
+    735
+   ],
+   "tail": [
+    1040,
+    860
+   ]
+  },
+  "sort_fata": {
+   "parent": "bazin",
+   "head": [
+    600,
+    745
+   ],
+   "tail": [
+    610,
+    1150
+   ]
+  },
+  "sort_coada": {
+   "parent": "bazin",
+   "head": [
+    330,
+    740
+   ],
+   "tail": [
+    225,
+    1040
+   ]
+  },
+  "curea_coada": {
+   "parent": "bazin",
+   "head": [
+    412,
+    712
+   ],
+   "tail": [
+    345,
+    945
+   ]
+  },
+  "carpa_veche": {
+   "parent": "bazin",
+   "head": [
+    524,
+    742
+   ],
+   "tail": [
+    540,
+    1090
+   ]
+  },
+  "sfori_sort": {
+   "parent": "bazin",
+   "head": [
+    326,
+    682
+   ],
+   "tail": [
+    240,
+    900
+   ]
+  },
+  "coapsa_fata": {
+   "parent": "bazin",
+   "head": [
+    531,
+    895
+   ],
+   "tail": [
+    635,
+    1200
+   ]
+  },
+  "gamba_fata": {
+   "parent": "coapsa_fata",
+   "head": [
+    635,
+    1200
+   ],
+   "tail": [
+    722,
+    1470
+   ]
+  },
+  "laba_fata": {
+   "parent": "gamba_fata",
+   "head": [
+    722,
+    1470
+   ],
+   "tail": [
+    958,
+    1436
+   ]
+  },
+  "degete_picior_fata": {
+   "parent": "laba_fata",
+   "head": [
+    862,
+    1482
+   ],
+   "tail": [
+    954,
+    1436
+   ]
+  },
+  "coapsa_spate": {
+   "parent": "bazin",
+   "head": [
+    531,
+    895
+   ],
+   "tail": [
+    362,
+    1172
+   ]
+  },
+  "gamba_spate": {
+   "parent": "coapsa_spate",
+   "head": [
+    362,
+    1172
+   ],
+   "tail": [
+    195,
+    1400
+   ]
+  },
+  "laba_spate": {
+   "parent": "gamba_spate",
+   "head": [
+    195,
+    1400
+   ],
+   "tail": [
+    328,
+    1538
+   ]
+  },
+  "degete_picior_spate": {
+   "parent": "laba_spate",
+   "head": [
+    214,
+    1510
+   ],
+   "tail": [
+    326,
+    1524
+   ]
+  }
+ },
+ "blends": [],
+ "points": {
+  "calcai_fata": [
+   704,
+   1591
+  ],
+  "talpa_fata": [
+   868,
+   1528
+  ],
+  "varf_fata": [
+   962,
+   1446
+  ],
+  "calcai_spate": [
+   70,
+   1398
+  ],
+  "talpa_spate": [
+   186,
+   1540
+  ],
+  "varf_spate": [
+   326,
+   1548
+  ]
+ },
+ "mesh_cell": 16,
+ "pieces": [
+  {
+   "name": "brat_spate",
+   "chain": [
+    "piept",
+    "brat_sus_spate",
+    "antebrat_spate",
+    "mana_spate"
+   ],
+   "radii": [
+    34,
+    24,
+    20
+   ],
+   "planes": [
+    null,
+    {
+     "at": [
+      826,
+      615
+     ],
+     "axis": [
+      0.66,
+      0.753
+     ]
+    },
+    null
+   ],
+   "top": 322,
+   "left": 687,
+   "bottom": 873,
+   "right": 1052
+  },
+  {
+   "name": "picior_spate",
+   "chain": [
+    "bazin",
+    "coapsa_spate",
+    "gamba_spate",
+    "laba_spate",
+    "degete_picior_spate"
+   ],
+   "radii": [
+    60,
+    34,
+    24,
+    26
+   ],
+   "planes": [
+    null,
+    null,
+    null,
+    {
+     "at": [
+      214,
+      1512
+     ],
+     "axis": [
+      0.66,
+      0.75
+     ]
+    }
+   ],
+   "top": 797,
+   "left": 68,
+   "bottom": 1555,
+   "right": 635
+  },
+  {
+   "name": "sort_spate",
+   "chain": [
+    "bazin",
+    "sort_coada"
+   ],
+   "radii": [
+    70
+   ],
+   "planes": [
+    {
+     "at": [
+      280,
+      860
+     ],
+     "axis": [
+      0,
+      1
+     ]
+    }
+   ],
+   "top": 787,
+   "left": 171,
+   "bottom": 1066,
+   "right": 349
+  },
+  {
+   "name": "picior_fata",
+   "chain": [
+    "bazin",
+    "coapsa_fata",
+    "gamba_fata",
+    "laba_fata",
+    "degete_picior_fata"
+   ],
+   "radii": [
+    100,
+    36,
+    26,
+    26
+   ],
+   "planes": [
+    {
+     "at": [
+      531,
+      900
+     ],
+     "axis": [
+      0,
+      1
+     ]
+    },
+    null,
+    null,
+    {
+     "at": [
+      862,
+      1484
+     ],
+     "axis": [
+      0.94,
+      -0.34
+     ]
+    }
+   ],
+   "top": 680,
+   "left": 285,
+   "bottom": 1593,
+   "right": 965
+  },
+  {
+   "name": "sfori",
+   "chain": [
+    "sfori_sort"
+   ],
+   "radii": [],
+   "planes": null,
+   "top": 652,
+   "left": 212,
+   "bottom": 914,
+   "right": 338
+  },
+  {
+   "name": "sort",
+   "chain": [
+    "bazin",
+    "sort_fata"
+   ],
+   "radii": [
+    65
+   ],
+   "planes": [
+    {
+     "at": [
+      600,
+      818
+     ],
+     "axis": [
+      0,
+      1
+     ]
+    }
+   ],
+   "top": 697,
+   "left": 392,
+   "bottom": 1192,
+   "right": 786
+  },
+  {
+   "name": "curea",
+   "chain": [
+    "curea_coada"
+   ],
+   "radii": [],
+   "planes": null,
+   "top": 677,
+   "left": 328,
+   "bottom": 957,
+   "right": 459
+  },
+  {
+   "name": "trunchi",
+   "chain": [
+    "bazin",
+    "trunchi",
+    "piept"
+   ],
+   "radii": [
+    50,
+    70
+   ],
+   "planes": null,
+   "top": 185,
+   "left": 270,
+   "bottom": 768,
+   "right": 769
+  },
+  {
+   "name": "unelte",
+   "chain": [
+    "sort_fata"
+   ],
+   "radii": [],
+   "planes": null,
+   "top": 738,
+   "left": 604,
+   "bottom": 894,
+   "right": 786
+  },
+  {
+   "name": "carpa",
+   "chain": [
+    "bazin",
+    "carpa_veche"
+   ],
+   "radii": [
+    18
+   ],
+   "planes": [
+    {
+     "at": [
+      524,
+      756
+     ],
+     "axis": [
+      0,
+      1
+     ]
+    }
+   ],
+   "top": 745,
+   "left": 428,
+   "bottom": 1121,
+   "right": 613
+  },
+  {
+   "name": "cap",
+   "chain": [
+    "piept",
+    "cap"
+   ],
+   "radii": [
+    34
+   ],
+   "planes": null,
+   "top": 7,
+   "left": 433,
+   "bottom": 433,
+   "right": 708
+  },
+  {
+   "name": "basma",
+   "chain": [
+    "basma_coada"
+   ],
+   "radii": [],
+   "planes": null,
+   "top": 119,
+   "left": 381,
+   "bottom": 214,
+   "right": 453
+  },
+  {
+   "name": "brat_fata",
+   "chain": [
+    "piept",
+    "brat_sus_fata",
+    "antebrat_fata",
+    "mana_fata"
+   ],
+   "radii": [
+    52,
+    24,
+    20
+   ],
+   "planes": [
+    null,
+    {
+     "at": [
+      204,
+      599
+     ],
+     "axis": [
+      -0.5,
+      0.866
+     ]
+    },
+    null
+   ],
+   "top": 289,
+   "left": 8,
+   "bottom": 947,
+   "right": 418
+  }
+ ]
+}

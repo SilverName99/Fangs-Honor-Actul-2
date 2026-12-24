@@ -1,0 +1,14 @@
+# Viața de pe harta sătucului: drumurile oamenilor și locul găinilor. Trase de Claude, în locul autorului, pe harta nouă
+# (etapa 2, 24 decembrie 2026); se pot trage din nou în editorul satului (Tools/img/sat_editor.py). Formatul e cel din
+# Surse/Baum/harta.aranjare.txt. La integrare, fișierul devine Surse/Satuc/satuc.aranjare.txt.
+# Puțini oameni, cinci deodată (în Baum, doisprezece), și niciunul spre apus: de acolo nu mai vine nimeni.
+# curte=<gaina|porumbel>|<câte>|<înălțimea, în px>|<x,y> ...   (pixeli pe imaginea de 1920×1080): la jgheabul din răspântie
+curte=gaina|3|13|1172,653 1200,666 1230,677 1256,664 1276,648 1286,660 1272,680 1246,692 1204,688 1172,674
+# drum=<nume>|<câți merg deodată>|<x,y> ...
+drum=drumul mare|2|1940,556 1860,564 1780,573 1690,587 1600,604 1510,628 1430,650 1350,682 1270,710 1180,735 1080,744 1000,738 940,712
+drum=conac - han|2|962,462 1015,482 1068,503 1108,533 1132,562 1145,610 1150,655 1160,692 1168,728 1166,762 1186,796 1214,828 1246,846 1290,848 1336,850 1384,846
+drum=mesageri - conac|1|1552,529 1515,547 1470,576 1430,607 1388,648 1340,676 1280,688 1228,700 1180,690 1156,660 1145,610 1132,562 1108,533 1068,503 1015,482 962,462
+# trecatori_aproape / trecatori_departe=<x>|<y-ul tălpilor>|<înălțimea>: pe măsura ușilor de aici (30–38 px), mai mici
+# decât pe harta Baumului, unde ușa tavernei are 40 px
+trecatori_aproape=960|1000|33
+trecatori_departe=960|390|26.5

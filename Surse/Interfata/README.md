@@ -445,3 +445,12 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Fișa unei abilități** are un punct alb pe pătratul în care stă omul, iar dacă nu merge, spune de unde merge („Doar de la mijloc sau din spate”).
 - **Numerele inamicilor** stau pe un disc la capătul barei și pe fața din rândul turelor. Numele articulat, pentru fraze, e la `articulat=` în `Surse/luptatori.txt`.
 - **Iconița „Prins în somn”**: `Assets/Art/Interfata/Stari/PrinsInSomn.png`, din `Surse/Revizie25dec/iconite/PrinsInSomn_bronz.png` (cea de bronz: pe pergament nu se deslușea la mărimea din luptă).
+
+## Meniul de pornire și meniul din joc (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **Scena „Meniu”** (`Assets/Scenes/Meniu.unity`) o face `Tools/unity/MeniuBuilder.cs`; ce se vede în ea face `Assets/Scripts/Interfata/MeniuPornire.cs`, după măsurile din `stil.css` al Actului 1. Primele două rânduri ale titlului sunt imagini; subtitlul e text, câmpul `subtitlu` al obiectului „Meniul”.
+- **Meniul din joc** e `MeniulJocului.cs`, pe tabla agățată a Actului 1 (`ui_meniu_panou`), cu măsurile din `data/aranjare/ui.json`. Opțiunile stau pe aceeași tablă; meniul de pornire le deschide singure. Esc sau clic dreapta: din opțiuni înapoi în meniu, din meniu înapoi în joc.
+- **`Joc.cs`** ține jocul întreg: „Joc nou”, drumul spre meniu, ieșirea și opțiunile (`PlayerPrefs`: `optiuni.sunet`, 0–10, și `optiuni.ecran_complet`). Tasta F și butonul „Ecran complet” trec tot pe aici.
+- **O stare nouă ținută într-un câmp static** are nevoie de o metodă cu `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` care o pune la început. „Joc nou” le cheamă pe toate; fără ea, starea ar rămâne din jocul dinainte.
+- **Iconițele „Meniu” și „Ecran complet”** erau tăiate în bucăți la import, deci se vedea o liniuță din trei și o săgeată din patru. Acum sunt imagini întregi.
+- **Piesele** le aduce `Tools/img/interfata_actul1.py`: ale Actului 1, plus cele făcute pentru Actul 2 în `Surse/Revizie25dec/meniu` (masa, titlurile, două iconițe).
