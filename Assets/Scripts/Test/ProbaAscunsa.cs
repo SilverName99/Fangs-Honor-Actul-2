@@ -531,7 +531,7 @@ namespace FangsHonor.Test
         int m_CatePoze;
 
         /// <summary>What the check without a window can't see: the size of the picture in full screen and in a window, the start menu
-        /// and its buttons, the windows with the blurred place behind them, the journey left through the menu and taken up again
+        /// and its buttons, the windows with the blurred place behind them, the village's own screens, the journey left through the menu and taken up again
         /// with "Continuă", F2 and a fight started from it, the glow round a fighter under the mouse, F3 and whether it hears the
         /// window, the line of an error. Keys and clicks go through the Input System, as the player's. Every screen is kept as a
         /// picture, numbered, to be looked at.</summary>
@@ -588,6 +588,7 @@ namespace FangsHonor.Test
                 sat.interfata.InchideFereastra();
                 yield return Cadre(30);
             }
+            yield return EcranulSatului(sat);
 
             // the journey left through the menu (it is saved then), and taken up again
             sat.interfata.DeschideMeniul();
@@ -664,6 +665,53 @@ namespace FangsHonor.Test
             yield return Captura("eroare_F4");
 
             yield return EcranulDrumului();
+        }
+
+        // The village's own screens, by the mouse and the keys: someone under the mouse in the tavern's hall (the outlines, his card),
+        // the whole village while Tab is held, the bed's board, and the day's page the morning after; back on the map at the end
+        IEnumerator EcranulSatului(SatNavigare sat)
+        {
+            var mz = TimpSat.Momentul;
+            mz.SeteazaOra(19f);
+            sat.Arata("taverna_parter");
+            yield return Cadre(60);
+            var agnes = sat.Curenta.GetComponentsInChildren<TintaSat>().FirstOrDefault(t => t.discutie == "agnes" && t.GetComponent<PersonajSat>().Aici);
+            if (agnes != null) yield return Muta(sat.cam.WorldToScreenPoint(agnes.Margini.center));
+            yield return Cadre(40);
+            yield return Captura("sala_tavernei");
+            Judeca("someone in the village under the mouse", agnes == null ? "Agnes is not in the hall at 19:00" : !Scris("stai de vorbă") ? "no card for her" : agnes.straluciri.Count == 0 ? "she has no outline" : null);
+            yield return Fps("the tavern's hall");
+
+            sat.Arata("harta");
+            mz.SeteazaOra(13f);
+            yield return Muta(new Vector2(4f, Screen.height - 4f));
+            yield return Cadre(40);
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.Tab));
+            yield return Cadre(40);
+            yield return Captura("tab_tot_satul");
+            var tot = FindAnyObjectByType<PrivireAnsamblu>();
+            bool deschisa = tot != null && tot.Deschisa;
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+            yield return Cadre(10);
+            Judeca("the whole village, Tab held", !deschisa ? "it did not open" : tot.Deschisa ? "it did not close with the key" : null);
+
+            mz.SeteazaOra(21.5f);
+            sat.Arata("camera_vale");
+            yield return Cadre(60);
+            sat.interfata.Actiune("@dormi");
+            yield return Cadre(40);
+            yield return Captura("dormi");
+            Judeca("the bed", PanouMic.Deschis != null && Scris("până mâine, la 07:00") ? null : "its board did not open, or does not say until when");
+            yield return Clic("Dormi până dimineața");
+            float pana = Time.realtimeSinceStartup + 12f;
+            while (!Scris("Ziua de azi", true) && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Cadre(40);
+            yield return Captura("ziua_de_azi");
+            Judeca("the day's page, by itself in the morning", !Scris("Ziua de azi", true) ? "it did not open" : !Scris("Azi în Baum") ? "nothing of what there is to do in it" : null);
+            yield return Apasa(Key.Escape);
+            yield return Cadre(20);
+            sat.Arata("harta");
+            yield return Cadre(20);
         }
 
         // The road's interface, by the mouse and the keys, in a journey of its own: the sheet of the hamlet with its two ways, the

@@ -204,7 +204,7 @@ finn: Bine. Știi unde mă găsești.
 === finn_vine
 finn: Vale! Arăți de parcă te-a lovit un dragon în cap, în somn.
 vale: Cam așa ceva. Azi-noapte am visat unul. Plec la Altaris.
-finn zambet: Plecăm. Mama e bine acum, iar Roderick a zis că are grijă de ea și de Lina. Și Miriam mi-a cusut haine noi, din piele de mistreț: nu le stric prin sat.
+finn zambet: Plecăm. Mama e bine acum, iar Roderick a zis că are grijă de ea și de Lina. Și Miriam mi-a cusut haine noi, din piele de mistreț: păcat să le port doar prin sat.
 ! semn=vorbit_finn
 
 === finn_salut

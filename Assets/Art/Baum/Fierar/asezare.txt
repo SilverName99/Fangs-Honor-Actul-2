@@ -8,3 +8,5 @@ bram|1239.71|579.64|2.0000
 bram_dupa_amiaza|1239.71|579.64|2.0000
 contur_fierar_interior|328.26|499.35|2.0000
 fereastra_1|568.00|286.00|2.0000
+bram_contur|1193.71|533.64|1.0000
+bram_dupa_amiaza_contur|1193.71|533.64|1.0000

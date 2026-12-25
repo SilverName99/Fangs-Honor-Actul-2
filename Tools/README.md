@@ -92,6 +92,8 @@ Scrie cu cât a crescut înălțimea (mărimea abilității, `parte`, crește la
 
 `split_alpha.py in.png prefix --join 10` desparte o imagine cu mai multe lucruri pe fundal transparent (de exemplu bălțile) în câte o imagine pentru fiecare. Stropii mai apropiați de un lucru decât `--join` pixeli rămân cu el.
 
+`de_pe_gri.py in.png out.png [--cutie x0,y0,x1,y1] [--mare 700] [--par cutie]` scoate un desen de pe gri plin (128), cu marginea curată. Nano Banana 3 editează cel mai fidel, dar nu dă fundal transparent: imaginea pleacă pe gri și se întoarce pe gri. Fiecare pixel de margine e despărțit în cât e desen și cât e gri, iar culoarea lui o ia de la cel mai apropiat din interior, deci nu rămâne nicio dungă deschisă pe un fundal închis. `--cutie` ia o singură bucată dintr-o foaie cu mai multe, `--mare` aduce latura lungă la atâția pixeli, `--par` spune unde e păr (acolo orice gol dintre șuvițe e fundal), iar `--fara-gri`, că lucrul n-are gri al lui, deci orice gri e o gaură. E și modul, pentru `obiecte_poveste.py`, `pumn_torta.py` și `Surse/Baum/casa_finn/finn_vatra.py`.
+
 `clean_haze.py in.png out.png` șterge aburul alb, aproape transparent, pe care GPT Image îl lasă uneori pe un fundal „transparent” (pixelii aproape transparenți și aproape albi).
 
 `pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>"` pune imaginile interfeței de luptă în `Assets/Art/Interfata`: piese din interfața Actului 1, fețe tăiate din portrete și imaginile generate (`Surse/Interfata/generate`), curățate de abur și tăiate la ce se vede. Taie și golul ramei ceasului într-o mască și scrie unde cad orizontul și raza discului. Ce, de unde și de ce: `Surse/Interfata/README.md`. Cu `fete` după folder, taie doar fețele (lista `FETE`), iar restul rămâne cum e. Cu `iconite`, pune doar iconițele de abilități făcute de autor (`iconita_*`, și cele ținute lângă personaj, în `Surse/<Nume>/`, de exemplu `roderick_iconita_lovitura.png`).
@@ -128,6 +130,7 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 - piesele de noapte puse exact peste cele de zi;
 - geamurile luminate, cu forma lor, din harta de noapte.
 - taie prim-planul (`primplan=`), adică bucățile de fundal care stau peste oameni, și lasă întregi variantele de fundal din orele `decupaj_ascuns=` (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude).
+- conturul oamenilor cu care se poate vorbi (`<om>_contur`, cu `contur_oameni.py`): o margine moale pe silueta lor, care se vede puțin și fără mouse. Singur, fără să refacă restul imaginilor: `python Tools/img/contur_oameni.py Surse/Baum/sat.txt [vederi]`, apoi reconstrucția satului (făcut, 25 decembrie 2026; propus de Claude).
 
 Mai poate face:
 - o bucată decupată după contururi, cu fundalul de sub ea refăcut (rufele care se mișcă în vânt);

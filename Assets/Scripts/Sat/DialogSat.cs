@@ -20,7 +20,7 @@ namespace FangsHonor.Sat
     /// Claude's drafts (Surse/Baum/dialoguri.txt), to be changed by the author. The old talks (the hamlet's) show here
     /// too, as one line with its choices.
     /// </summary>
-    public class DialogSat : MonoBehaviour
+    public partial class DialogSat : MonoBehaviour
     {
         // the pieces of Act 1's dialogue keep their proportions: the frame is 1640 px wide on the 1920 × 1080 scene
         const float k_Latime = 1640f;
@@ -165,7 +165,9 @@ namespace FangsHonor.Sat
             var umbra = Ui.Imagine("Umbra", m_Root, null, new Color(0f, 0f, 0f, FonturiActul1.Voal(0.45f)));
             Ui.Umple(umbra.rectTransform, -20f, -20f);
             m_Umbra = umbra;
-            LaMouse.Pe(umbra.gameObject).clic = () => { if (m_Ascuns) Ascunde(false); else m_Continua = true; };
+            var lmu = LaMouse.Pe(umbra.gameObject);
+            lmu.clic = () => { if (m_Ascuns) Ascunde(false); else m_Continua = true; };
+            lmu.poate = () => m_Ascuns || m_Alegeri.Count == 0;   // (with the choices under it, a line doesn't go on by a click)
 
             m_Stanga = Ui.Imagine("Stanga", m_Root, null);
             m_Stanga.preserveAspect = true;
@@ -183,7 +185,9 @@ namespace FangsHonor.Sat
             var fund = Ui.Imagine("Fund", m_Caseta, s_Forme.rotunjit, new Color(18f / 255f, 12f / 255f, 7f / 255f, FonturiActul1.Voal(0.72f)));
             fund.type = Image.Type.Sliced;
             Ui.Umple(fund.rectTransform, 6f, 6f);
-            LaMouse.Pe(fund.gameObject).clic = () => m_Continua = true;
+            var lmf = LaMouse.Pe(fund.gameObject);
+            lmf.clic = () => m_Continua = true;
+            lmf.poate = () => m_Alegeri.Count == 0;
             var rama = Ui.Imagine("Rama", m_Caseta, m_P.dialogChenar != null ? m_P.dialogChenar : m_Tema.fereastra);
             rama.type = Image.Type.Sliced;
             rama.pixelsPerUnitMultiplier = 1f / k;
@@ -213,19 +217,19 @@ namespace FangsHonor.Sat
             m_Text.lineSpacing = 16f;
             Ui.Pune(m_Text.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(k_Latime - 100f, 100f), new Vector2(50f, -44f));
 
-            // the choices, under the line; more than five scroll
+            // the choices, under the line; more than five scroll (DialogSat.Lista.cs)
             m_Vizor = Ui.Nou("Alegeri", m_Caseta);
             m_Vizor.gameObject.AddComponent<RectMask2D>();
             m_Scroll = m_Vizor.gameObject.AddComponent<ScrollRect>();
             m_Scroll.horizontal = false;
             m_Scroll.movementType = ScrollRect.MovementType.Clamped;
-            m_Scroll.scrollSensitivity = 30f;
             m_Lista = Ui.Nou("Lista", m_Vizor);
             m_Lista.anchorMin = new Vector2(0f, 1f);
             m_Lista.anchorMax = new Vector2(1f, 1f);
             m_Lista.pivot = new Vector2(0.5f, 1f);
             m_Scroll.content = m_Lista;
             m_Scroll.viewport = m_Vizor;
+            FaLista();
 
             // "go on": Act 1's arrow, at half size, beating in the corner
             m_Sageata = Ui.Imagine("Sageata", m_Caseta, m_P.dialogSageata);
@@ -312,7 +316,6 @@ namespace FangsHonor.Sat
             m_Text.color = gand ? new Color(216f / 255f, 204f / 255f, 178f / 255f) : Crem;
 
             // the choices
-            foreach (Transform c in m_Lista) Destroy(c.gameObject);
             m_Alegeri = alegeri ?? new List<PovesteaSat.Alegere>();
             m_Ales = -1;
             float latText = k_Latime - 110f;
@@ -325,28 +328,23 @@ namespace FangsHonor.Sat
                 hAlegere = 57f;
                 gol = 5f;
             }
-            float pas = hAlegere + gol;
-            for (int i = 0; i < m_Alegeri.Count; i++) Buton(i, m_Alegeri[i], -i * pas, hAlegere);
-            m_Lista.sizeDelta = new Vector2(0f, Mathf.Max(0f, m_Alegeri.Count * pas - gol));
-            m_Lista.anchoredPosition = Vector2.zero;
 
-            // the frame's height: the line, then the choices (up to five in sight; from the sixth on, a piece of it, and the wheel)
+            // the frame's height: the line, then the choices
             Ui.Pune(m_Text.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(latText, hText), new Vector2(55f, -48f));
-            float hLista = m_Alegeri.Count == 0 ? 0f : m_Alegeri.Count > k_Intregi ? k_Intregi * pas + hAlegere * 0.4f : m_Alegeri.Count * pas - gol;
             float y = 48f + hText + (m_Alegeri.Count > 0 ? 16f : 0f);
-            Ui.Pune(m_Vizor, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(k_Latime - 80f, hLista), new Vector2(40f, -y));
-            m_Scroll.vertical = m_Alegeri.Count > k_Intregi;
+            float hLista = Aseaza(y, hAlegere, gol);
+            Costurile();
             float h = Mathf.Max(430f * k, y + hLista + 34f);
             m_Caseta.sizeDelta = new Vector2(k_Latime, h);
             m_Castiguri.anchoredPosition = new Vector2(0f, 30f + h + 60f);
             m_Sageata.gameObject.SetActive(m_Alegeri.Count == 0 && m_P.dialogSageata != null);
         }
 
-        void Buton(int i, PovesteaSat.Alegere a, float y, float h)
+        RectTransform Buton(int i, PovesteaSat.Alegere a, RectTransform unde, Vector2 loc, float h)
         {
             string deCeNu = Calatoria.DeCeNu(new Calatoria.Optiune { cere = a.cere });
             bool poate = deCeNu == null;
-            var b = Ui.Imagine("Alegere " + (i + 1), m_Lista, m_P.dialogAlegere != null ? m_P.dialogAlegere : m_Tema.placa, poate ? Color.white : new Color(0.6f, 0.58f, 0.55f, 0.8f));
+            var b = Ui.Imagine("Alegere " + (i + 1), unde, m_P.dialogAlegere != null ? m_P.dialogAlegere : m_Tema.placa, poate ? Color.white : new Color(0.6f, 0.58f, 0.55f, 0.8f));
             b.type = Image.Type.Sliced;
             b.pixelsPerUnitMultiplier = 1f / k;
             var rt = b.rectTransform;
@@ -354,7 +352,7 @@ namespace FangsHonor.Sat
             rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0f, 1f);
             rt.sizeDelta = new Vector2(2126f * k, h);
-            rt.anchoredPosition = new Vector2(10f, y);
+            rt.anchoredPosition = loc;
             // the hover: Act 1's glowing choice, its own size, over the choice and under its words
             Image sub = null;
             if (m_P.dialogAlegereSub != null)
@@ -368,17 +366,19 @@ namespace FangsHonor.Sat
                         : a.semn == "gata" ? $"  <color=#FFCF4A><size=115%><b>?</b></size></color>"
                         : a.semn == "lucru" ? $"  <color=#B9B9B9><size=115%><b>?</b></size></color>" : "";
             string text = $"{i + 1}. {a.text}{semn}" + (poate ? "" : $" <size=80%><i>· {deCeNu}</i></size>");
-            var t = Ui.Text("Text", rt, text, 28f, poate ? Crem : new Color(0.7f, 0.66f, 0.6f), TextAlignmentOptions.MidlineLeft, FonturiActul1.Georgia(m_Tema.font));
+            var t = Ui.Text("Text", rt, text, 28f, !poate ? new Color(0.7f, 0.66f, 0.6f) : m_Auzite.Contains(a) ? CremStins : Crem, TextAlignmentOptions.MidlineLeft, FonturiActul1.Georgia(m_Tema.font));
             t.richText = true;
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.overflowMode = TextOverflowModes.Ellipsis;
             Ui.Umple(t.rectTransform, 24f, 0f);
-            if (!poate) return;
+            if (!poate) return rt;
+            t.rectTransform.offsetMax = new Vector2(-24f - Nota(rt, a), 0f);
             var lm = LaMouse.Pe(b.gameObject);
             // Act 1: under the mouse the plain picture goes and the glowing one comes, no fading
             lm.intra = () => { if (sub != null) { sub.gameObject.SetActive(true); b.color = new Color(1f, 1f, 1f, 0f); } else b.color = new Color(1.2f, 1.15f, 1.05f); };
             lm.iese = () => { if (sub != null) sub.gameObject.SetActive(false); b.color = Color.white; };
             lm.clic = () => m_Ales = i;
+            return rt;
         }
 
         // ---------------------------------------------------------------- the keys
@@ -395,7 +395,7 @@ namespace FangsHonor.Sat
                     {
                         if (Calatoria.DeCeNu(new Calatoria.Optiune { cere = m_Alegeri[i].cere }) == null) m_Ales = i;
                     }
-                // Esc: in someone's menu it is "La revedere." (at the merchant that choice is under the scroll). Anywhere
+                // Esc: in someone's menu it is "La revedere." (its key is written on that choice). Anywhere
                 // else in a talk it does nothing, and neither does the right button: a talk is not cut short (as in
                 // Act 1), its lines do things one by one (hours of work, then the bread; the map at the fourth line)
                 if (m_InMeniu && kb.escapeKey.wasPressedThisFrame)
@@ -465,10 +465,11 @@ namespace FangsHonor.Sat
         {
             var mz = TimpSat.Momentul;
             if (mz == null) return;
-            float ora = Mathf.Repeat(mz.OraTotalaTinta, 24f);
-            int ziua = mz.ZiuaTinta + (ora < 7f ? 0 : 1);
+            float acum = CineEUnde.LaMinut(mz.OraTotalaTinta), ora = Mathf.Repeat(acum, 24f);
+            int ziua = 1 + Mathf.FloorToInt(acum / 24f) + (ora < 7f ? 0 : 1);
             float pana = ora < 7f ? 7f - ora : 31f - ora;
             mz.AvanseazaOra(pana, 2.5f);
+            m_Ui.ZiuaDupaSomn();
             foreach (var m in Grupul.Membri) m.DormitInSat(ziua);
             Salvare.Cere("slept");   // written when the talk is over
             m_Primite.Add(("Viața și armura, refăcute", true));
@@ -591,8 +592,8 @@ namespace FangsHonor.Sat
                     }
                     alegeri = Meniu();
                 }
-                Arata(ultima, alegeri);
                 m_InMeniu = meniu;   // there Esc is the way out
+                Arata(ultima, alegeri);
                 yield return AsteaptaAlegerea();
                 m_InMeniu = false;
                 var ales = alegeri[m_Ales];
@@ -624,6 +625,7 @@ namespace FangsHonor.Sat
         List<PovesteaSat.Alegere> Meniu()
         {
             var lista = new List<PovesteaSat.Alegere>();
+            m_Auzite.Clear();
             var vorbe = m_P.vorbe.Where(v => v.cine == m_Om && Povestea.Indeplinite(v.cere)).ToList();
             if (vorbe.Count > 0)
             {
@@ -632,10 +634,14 @@ namespace FangsHonor.Sat
                 var v = din[Random.Range(0, din.Count)];
                 var om = m_P.OmCu(m_Om);
                 lista.Add(new PovesteaSat.Alegere { text = om != null && !string.IsNullOrEmpty(om.intrebare) ? om.intrebare : "Ce mai faci?", spre = v.ramura });
+                if (noi.Count == 0) m_Auzite.Add(lista[0]);
             }
             foreach (var m in m_P.meniuri)
                 if (m.cine == m_Om && Povestea.Indeplinite(m.cere))
+                {
                     lista.Add(new PovesteaSat.Alegere { text = m.text, cere = m.cere, efecte = m.efecte, spre = m.ramura, semn = m.semn });
+                    DacaAuzita(lista[lista.Count - 1]);
+                }
             var cu = m_P.OmCu(m_Om);
             lista.Add(new PovesteaSat.Alegere { text = cu != null && !string.IsNullOrEmpty(cu.iesire) ? cu.iesire : "La revedere.", inchide = true });
             return lista;
@@ -649,16 +655,19 @@ namespace FangsHonor.Sat
             {
                 var r = new PovesteaSat.Replica { cine = d.cine, emotie = d.emotie, text = d.text };
                 var optiuni = d.optiuni.Where(Calatoria.Vizibila).ToList();
-                var alegeri = optiuni.Select(o => new PovesteaSat.Alegere { text = o.text, cere = o.cere }).ToList();
+                var alegeri = Alegeri(d, optiuni);
                 if (alegeri.Count == 0)
                 {
                     Arata(r, null, Povestire(d.text));
                     yield return AsteaptaContinua();
                     break;
                 }
+                m_InMeniu = true;   // Esc is his "La revedere." too, when he has one
                 Arata(r, alegeri, Povestire(d.text));
                 yield return AsteaptaAlegerea();
+                m_InMeniu = false;
                 var o2 = optiuni[m_Ales];
+                if (Intrebare(o2)) Povestea.Pune(SemnAuzit(d, o2));
                 Efecte(o2.efecte);
                 string urmare = o2.urmare, chip = o2.emotie;
                 if (m_Magazin != null)

@@ -6,3 +6,4 @@ fundal_noapte|0.00|0.00|1.0000
 lina|1515.20|639.68|2.0000
 contur_casa_finn_interior|908.29|464.36|2.0000
 fereastra_1|1206.00|506.00|2.0000
+lina_contur|1469.20|593.68|1.0000

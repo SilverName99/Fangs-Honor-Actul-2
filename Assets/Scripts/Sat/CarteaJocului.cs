@@ -92,6 +92,7 @@ namespace FangsHonor.Sat
                 t.textWrappingMode = TextWrappingModes.NoWrap;
                 var lm = LaMouse.Buton(s.gameObject, 1.05f);
                 lm.clic = () => Fila(k);
+                lm.poate = () => m_Fila != k;   // (the open page's own mark does nothing)
                 lm.intra = () => { if (m_Fila != k) s.color = new Color(1f, 0.94f, 0.82f); };
                 lm.iese = () => s.color = m_Fila == k ? Color.white : new Color(0.68f, 0.64f, 0.62f);
                 m_SemneImg.Add(s);
@@ -188,6 +189,7 @@ namespace FangsHonor.Sat
                 Ui.Pune((RectTransform)med.transform, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(58f, 58f), new Vector2(start + i * pas, y));
                 var lm = LaMouse.Pe(med.transform.Find("Fond").gameObject);
                 lm.clic = () => ales(mb);
+                lm.poate = () => mb != m_Ales;
                 var mt = med.transform;
                 lm.intra = () => mt.localScale = Vector3.one * 1.07f;
                 lm.iese = () => mt.localScale = Vector3.one;
@@ -524,7 +526,7 @@ namespace FangsHonor.Sat
                     string id = m.misiune.id, text = terminate ? $"<s>{m.misiune.titlu}</s>" : m.misiune.titlu;
                     bool drumul = m.misiune.principala;
                     var r = RandMisiune(st, text, m == ms, terminate ? CernealaStinsa : drumul ? Cerneala : CernealaMaro, drumul && !terminate);
-                    LaMouse.Pe(r.gameObject).clic = () => { m_Misiunea = id; Fila(2); };
+                    if (m != ms) LaMouse.Pe(r.gameObject).clic = () => { m_Misiunea = id; Fila(2); };
                 }
             }
             Titlu("În lucru");

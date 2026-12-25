@@ -12,7 +12,7 @@ namespace FangsHonor.Interfata
     /// follows the hour of <see cref="MomentulZilei"/>. Next to it, small, the round (in a fight). Made in code
     /// (<see cref="Creeaza"/>), so it can sit in any interface: the fight's or the road's (<see cref="CeasPeEcran"/>).
     /// </summary>
-    public class CeasZiNoapte : MonoBehaviour
+    public partial class CeasZiNoapte : MonoBehaviour
     {
         [Tooltip("Momentul zilei, de unde ia ora (gol = cel din scenă).")]
         public MomentulZilei timp;
@@ -29,8 +29,7 @@ namespace FangsHonor.Interfata
         /// down (asked by the author), its arch hanging from the top edge of the screen; then the sun stands at the bottom
         /// of the window at noon and passes from the left to the right through the day.
         /// </summary>
-        public static CeasZiNoapte Creeaza(Transform parinte, TemaInterfata tema, float latime, bool cuRunda, bool atarnat = false, bool cuOra = false,
-                                           float latimeOra = 0f)
+        public static CeasZiNoapte Creeaza(Transform parinte, TemaInterfata tema, float latime, bool cuRunda, bool atarnat = false, bool cuOra = false)
         {
             var rama = tema.ceasRama;
             float inaltime = latime * rama.rect.height / rama.rect.width;
@@ -77,32 +76,7 @@ namespace FangsHonor.Interfata
                 Ui.Umple(ceas.m_Runda.rectTransform, 8f, 2f);
                 ceas.m_Placuta = p.gameObject;
             }
-            if (cuOra && !atarnat)
-            {
-                // the exact hour, on a small plaque hanging under the clock's straight edge: the hour in gold, and under
-                // it, small, the date (Calendar: the day of the week, the day, the month, the year; provisional)
-                // (the navy cartouche with the gold diamonds, whole; without it the old plate, sliced)
-                var placa = tema.placaOra != null ? tema.placaOra : tema.placa != null ? tema.placa : tema.placuta;
-                var p = Ui.Imagine("Ora", root, placa);
-                if (tema.placaOra == null)
-                {
-                    p.type = UnityEngine.UI.Image.Type.Sliced;
-                    p.pixelsPerUnitMultiplier = 1.6f;
-                }
-                p.raycastTarget = false;
-                var pr = p.rectTransform;
-                pr.anchorMin = pr.anchorMax = new Vector2(0.5f, 0f);
-                pr.pivot = new Vector2(0.5f, 1f);
-                // the plaque as wide as asked (the dial can be small and the hour still readable), else as the dial
-                float pw = latimeOra > 0f ? latimeOra : latime * 0.96f, k = latimeOra > 0f ? 1.07f : 1f;
-                pr.sizeDelta = new Vector2(pw, pw * (tema.placaOra != null ? placa.rect.height / placa.rect.width : 0.375f));
-                pr.anchoredPosition = new Vector2(0f, inaltime * 0.06f);
-                ceas.m_Ora = Ui.Umbra(Ui.Text("Ora", pr, "", pw * 0.1354f, new Color(0.95f, 0.8f, 0.48f), TextAlignmentOptions.Center, tema.FontTitlu));
-                Ui.Pune(ceas.m_Ora.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(pw * 0.625f, pw * 0.1667f), new Vector2(0f, -pw * 0.0469f));
-                ceas.m_Moment = Ui.Text("Data", pr, "", pw * 0.0667f * k, new Color(0.93f, 0.87f, 0.74f), TextAlignmentOptions.Center, tema.font);
-                Ui.Pune(ceas.m_Moment.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(pw * 0.8125f * k, pw * 0.09375f * k), new Vector2(0f, pw * 0.0729f));
-                ceas.m_Moment.textWrappingMode = TextWrappingModes.NoWrap;
-            }
+            if (cuOra && !atarnat) ceas.FaOra(root, tema, inaltime);   // the hour and the date, on their plate (CeasZiNoapte.Ora.cs)
             ceas.Actualizeaza();
             return ceas;
         }
@@ -153,20 +127,7 @@ namespace FangsHonor.Interfata
             // on the screen the sun comes in at the left at 6, stands at the bottom at 12 and leaves at the right at 18
             float u = (timp.Ora - 12f) * 15f;
             m_Disc.localRotation = Quaternion.Euler(0f, 0f, m_Atarnat ? u : -u);
-            if (m_Ora != null)
-            {
-                // the nearest minute: on the road seen up close, dusk stops the walk a few seconds before 19:00 (and the last
-                // seconds before midnight are already the next day's, in the date too)
-                int cheie = timp.Ziua * 1440 + Mathf.FloorToInt(timp.Ora * 60f + 0.5f);
-                if (cheie != m_MinutAratat)
-                {
-                    m_MinutAratat = cheie;
-                    int minut = cheie % 1440;
-                    m_Ora.text = $"{minut / 60:00}:{minut % 60:00}";
-                    var d = Calendar.Data(cheie / 1440);
-                    m_Moment.text = $"{d.ziSaptamana}, {d.zi} {d.luna} · {d.an}";
-                }
-            }
+            ScrieOra();
         }
 
         /// <summary>The part of the day at a minute of the day, as Act 1 names them (src/timp.js: 5–10, 10–18, 18–23, 23–5).</summary>

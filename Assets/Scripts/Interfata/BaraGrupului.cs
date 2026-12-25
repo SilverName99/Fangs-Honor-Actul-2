@@ -47,8 +47,6 @@ namespace FangsHonor.Interfata
         /// <summary>The rations' plate (an event's option shows on it how many it takes).</summary>
         public RectTransform PlacaRatii => m_Ratii != null ? (RectTransform)m_Ratii.transform.parent : null;
 
-        static Color Auriu => new Color(1f, 0.84f, 0.5f);
-        static Color Crem => new Color(0.93f, 0.88f, 0.76f);
         static Color Rosu => new Color(1f, 0.45f, 0.36f);
 
         /// <summary>
@@ -123,9 +121,7 @@ namespace FangsHonor.Interfata
 
         static TextMeshProUGUI Placa(RectTransform root, TemaInterfata tema, Sprite icon, Vector2 poz, Vector2 marime, string titlu, Func<string> text, BaraGrupului b)
         {
-            var im = Ui.Imagine("Placa", root, tema.banda != null ? tema.banda : tema.placa);
-            im.type = UnityEngine.UI.Image.Type.Sliced;
-            im.pixelsPerUnitMultiplier = 3.4f;   // small pointed ends: the plate is short
+            var im = Pergament.Placuta("Placa", root, marime.y);   // Act 1's parchment: what is read stands on it
             Ui.Pune(im.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), marime, poz);
             if (icon != null)
             {
@@ -135,7 +131,7 @@ namespace FangsHonor.Interfata
                 // a little smaller, clear of the band's pointed end (asked by the author)
                 Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(31f, 29f), new Vector2(39f, 0f));
             }
-            var t = Ui.Umbra(Ui.Text("Text", im.rectTransform, "", 22f, Auriu, TextAlignmentOptions.Left, tema.FontTitlu));
+            var t = Ui.Cerneala(Ui.Text("Text", im.rectTransform, "", 22f, Pergament.Maro, TextAlignmentOptions.Left, FonturiActul1.GeorgiaBold(tema.font)), 0.06f);
             Ui.Umple(t.rectTransform, 0f, 4f);
             t.rectTransform.offsetMin = new Vector2(k_TextDe, t.rectTransform.offsetMin.y);
             t.rectTransform.offsetMax = new Vector2(-k_Capat, t.rectTransform.offsetMax.y);
@@ -259,15 +255,15 @@ namespace FangsHonor.Interfata
             // few rations on the road: the count breathes in red (not in a village, before it matters); no wood for the
             // night there: red
             if (m_Ratii != null)
-                m_Ratii.color = PeDrum && Grupul.ZileRatii <= 2 ? Color.Lerp(Rosu, Auriu, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3f)) : Auriu;
-            if (m_Lemne != null) m_Lemne.color = PeDrum && Grupul.Lemne < 1 ? Rosu : Auriu;
+                m_Ratii.color = PeDrum && Grupul.ZileRatii <= 2 ? Color.Lerp(Pergament.Rosu, Pergament.Maro, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3f)) : Pergament.Maro;
+            if (m_Lemne != null) m_Lemne.color = PeDrum && Grupul.Lemne < 1 ? Pergament.Rosu : Pergament.Maro;
         }
 
         void Actualizeaza()
         {
             for (int i = 0; i < m_Fete.Length && i < m_Membri.Count; i++) m_Fete[i].ArataMembru(m_Membri[i]);
             int zile = Grupul.ZileRatii;
-            m_Ratii.text = $"{Grupul.Ratii} <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>{Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații")} · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}{(Sat.Ratia.CateSePot > 0 ? $" (+{Sat.Ratia.CateSePot} de făcut)" : "")}</color></size>";
+            m_Ratii.text = $"{Grupul.Ratii} <size=74%><color=#{Pergament.Hex(Pergament.MaroStins)}>{Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații")} · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}{(Sat.Ratia.CateSePot > 0 ? $" (+{Sat.Ratia.CateSePot} de făcut)" : "")}</color></size>";
             m_Monede.text = $"{Grupul.Monede}";
             m_Lemne.text = $"{Grupul.Lemne}";
             Potriveste(m_Ratii);

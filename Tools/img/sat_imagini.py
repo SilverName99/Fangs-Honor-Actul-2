@@ -15,7 +15,8 @@ Surse/Baum/harta.txt), ca în Actul 1:
   fundalul de sub ea refăcut (cv2.inpaint), ca să nu se vadă dublă când se mișcă;
 - stratul din față („paralaxa=”, de ex. gardul și drumul): tot ce e sub o linie, ca imagine aparte, cu fundalul de
   sub marginea lui refăcut, ca să se poată mișca puțin față de restul;
-- personajele („personaj=”), puse ca piesele, fără noapte și fără strălucire;
+- personajele („personaj=”), puse ca piesele, fără noapte; cu cine se poate vorbi („vorbeste=”) are și strălucirea lui
+  (contur_oameni.py);
 - noaptea făcută din zi („noapte_din_zi=1”), pentru locurile fără imagine de noapte: ca tenta de noapte a Actului 1
   (rgba(40,60,135,0.65), înmulțită);
 - alte imagini de fundal între ore („varianta_fundal=<imagine>|<de la>|<până la>|<zi sau noapte>”): peste imaginea de zi
@@ -427,6 +428,9 @@ def main():
             if sufix == '':
                 scrie(pid + '_contur', stralucire(img[..., 3], scara), stanga, sus, scara)
 
+    # cu cine se poate vorbi are contur pe forma lui (contur_oameni.py)
+    from contur_oameni import contur_om, vorbitori
+    vorbesc = vorbitori(spec)
     for linie in spec.get('personaj', []):
         f = linie.split('|')
         pid, x, y, sc = f[0], float(f[2]), float(f[3]), float(f[4])
@@ -437,6 +441,8 @@ def main():
         w, h = max(1, round(tw * scara)), max(1, round(th * scara))
         img = redimensioneaza(src, w, h) if (w, h) != (src.shape[1], src.shape[0]) else src
         scrie(pid, img, x * W - tw / 2, y * H - th, scara)
+        if pid in vorbesc:
+            scrie(pid + '_contur', *contur_om(img, x * W - tw / 2, y * H - th, scara))
 
     for linie in spec.get('contur', []):
         lid, puncte = linie.split('|')

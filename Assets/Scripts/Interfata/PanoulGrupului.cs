@@ -95,6 +95,7 @@ namespace FangsHonor.Interfata
                 var m = LaMouse.Pe(m_Active[i].gameObject);
                 m.intra = () => { if (m_Ales != null && k < m_Ales.active.Count) Detalii(m_Ales.active[k]); };
                 m.clic = () => { if (m_Ales != null && k < m_Ales.active.Count) Comuta(m_Ales.active[k]); };
+                m.poate = () => !DoarDeCitit && m_Ales != null && k < m_Ales.active.Count;
             }
             m_Mesaj = Text("Mesaj", "", 17f, new Vector2(170f, -438f), new Vector2(540f, 26f), TextAlignmentOptions.Center);
             m_Mesaj.color = new Color(0.55f, 0.15f, 0.08f);
@@ -156,6 +157,7 @@ namespace FangsHonor.Interfata
                 m.intra = () => { if (cc.abilitate != null) { Detalii(cc.abilitate); cc.fond.color = new Color(0.55f, 0.4f, 0.22f, 0.28f); } };
                 m.iese = () => cc.fond.color = new Color(0.55f, 0.4f, 0.22f, 0.12f);
                 m.clic = () => { if (cc.abilitate != null) Comuta(cc.abilitate); };
+                m.poate = () => !DoarDeCitit && cc.abilitate != null && m_Ales != null && m_Ales.fisa.Stie(cc.abilitate);
                 m_Carti.Add(c);
             }
 

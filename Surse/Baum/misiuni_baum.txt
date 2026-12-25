@@ -49,6 +49,8 @@ incheiere=drum1||Am harta.
 misiune=drum2|Merinde și rămas-bun|Fără cai nu ajungem la Altaris înaintea convoiului. Caii sunt la Rast, iar până acolo sunt două drumuri: podul, unde stau orcii, și ocolișul, lung de zece zile.|1|capitolul al doilea
 
 pas=drum2|Hotărăsc cine mai vine cu noi.|cine_vine|cine
+# (la prânz Bram mănâncă la tavernă: rândul ăsta stă înaintea celui de la 10 la 14, ca să țină el)
+unde=drum2/cine|ora=12-14|Unchiul e la biserică, domnul Bram la tavernă.
 facut=drum2/cine|grup=Roderick,Bram|Unchiul și domnul Bram vin cu noi până la Rast.
 facut=drum2/cine|grup=Roderick|Unchiul vine cu noi până la Rast.
 facut=drum2/cine|grup=Bram|Domnul Bram vine cu noi până la Rast.

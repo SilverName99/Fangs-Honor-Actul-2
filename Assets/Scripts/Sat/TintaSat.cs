@@ -32,7 +32,7 @@ namespace FangsHonor.Sat
         [Tooltip("Cât de tare strălucește sub mouse (0..1).")]
         public float aprinsa = 1f;
 
-        [Tooltip("Cât de tare strălucește în repaus, ziua și noaptea (doar dacă e vizibilă). Pe ploaie și ceață, ca noaptea.")]
+        [Tooltip("Cât de tare strălucește în repaus, ziua și noaptea (doar dacă e vizibilă). Pe ploaie și ceață, ca noaptea; un om, în ceață, mai tare.")]
         public Vector2 repaus = new Vector2(0.24f, 0.1f);
 
         [Tooltip("Numele scris pe plăcuța de lemn de lângă drum (Spre pădure); gol = fără. Cu ea, conturul se aprinde doar sub mouse.")]
@@ -58,6 +58,9 @@ namespace FangsHonor.Sat
 
         void Awake()
         {
+            m_Om = GetComponent<PersonajSat>();
+            var v = GetComponentInParent<VedereSat>(true);
+            m_Vreme = v == null || v.cuVreme;
             if (blocat == null && blocaje.Count > 0)
                 blocat = () =>
                 {
@@ -71,7 +74,33 @@ namespace FangsHonor.Sat
         /// <summary>The mouse is over it.</summary>
         public bool Sub { get; set; }
 
-        float m_A = -1f;
+        float m_A = -1f, m_P = 1f;
+        PersonajSat m_Om;            // who it is, when it is somebody
+        bool m_Vreme = true;         // the weather is seen where it is (not in a room)
+        bool m_Raspunde = true;
+        float m_Intreb;
+
+        // whoever has nothing to say now is not outlined at rest: only what answers is
+        bool Raspunde()
+        {
+            if (string.IsNullOrEmpty(discutie) || discutie.StartsWith("@")) return true;
+            if (Time.unscaledTime >= m_Intreb)
+            {
+                m_Intreb = Time.unscaledTime + 0.5f;
+                m_Raspunde = PovesteaSat.AreCeSpune(discutie);
+            }
+            return m_Raspunde;
+        }
+
+        // How bright it is at rest: fainter as the picture gets darker (over a dark picture the same pale line would be its
+        // brightest thing). The fog makes the picture paler, not darker, and stands before the people: their line is drawn
+        // stronger in it, to be seen as in fair weather.
+        float InRepaus()
+        {
+            if (m_Om == null) return Mathf.Lerp(repaus.x, repaus.y, Mathf.Max(TimpSat.Noapte, m_Vreme ? TimpSat.Acoperit : 0f));
+            float ploaie = m_Vreme ? Mathf.Clamp01(TimpSat.Ploaie * 1.6f) : 0f, ceata = m_Vreme ? TimpSat.Ceata : 0f;
+            return Mathf.Lerp(repaus.x, repaus.y, Mathf.Max(TimpSat.Noapte, ploaie)) * (1f + 0.5f * ceata);
+        }
 
         /// <summary>Where the camera goes when it comes in: the middle of its pieces, and their size.</summary>
         public Bounds Margini
@@ -88,12 +117,14 @@ namespace FangsHonor.Sat
 
         void Update()
         {
-            // fainter as the picture gets darker: over a dark picture the same pale line would be its brightest thing
-            float tinta = Sub ? aprinsa : vizibila && string.IsNullOrEmpty(eticheta)
-                ? Mathf.Lerp(repaus.x, repaus.y, Mathf.Max(TimpSat.Noapte, TimpSat.Acoperit)) : 0f;
+            // (not while one talks: then nothing in the picture is pressed)
+            float tinta = Sub ? aprinsa : vizibila && string.IsNullOrEmpty(eticheta) && !PovesteaSat.Deschisa && Raspunde() ? InRepaus() : 0f;
             float a = m_A < 0f ? tinta : Mathf.MoveTowards(m_A, tinta, Time.deltaTime / 0.25f);
-            if (Mathf.Abs(a - m_A) < 0.001f) return;
+            float p = m_Om != null ? m_Om.Prezent : 1f;   // someone's outline comes and goes with him
+            if (Mathf.Abs(a - m_A) < 0.001f && Mathf.Abs(p - m_P) < 0.001f) return;
             m_A = a;
+            m_P = p;
+            a *= p * p;
             foreach (var s in straluciri)
             {
                 if (s == null) continue;

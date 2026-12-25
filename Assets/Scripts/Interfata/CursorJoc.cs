@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 namespace FangsHonor.Interfata
 {
     /// <summary>
-    /// The game's mouse cursor (the author's leather glove, 14 December 2026): the pointing hand, and while a mouse button is
-    /// held down, the same hand with its fingertip lit. Made at start, kept through every scene. The pictures are in
+    /// The game's mouse cursor (the author's leather glove, 14 December 2026): the pointing hand, and over anything that can
+    /// be pressed, or while a mouse button is held down, the same hand with its fingertip lit. Made at start, kept through every scene. The pictures are in
     /// Resources/Cursor (imported as cursors by Tools/unity/InterfataBuilder.cs, line "cursor=" in Surse/interfata.txt).
     /// </summary>
     public class CursorJoc : MonoBehaviour
@@ -15,6 +15,14 @@ namespace FangsHonor.Interfata
 
         Texture2D m_Normal, m_Clic;
         bool m_Apasat;
+        [Uitat("a frame of this Play")] static int s_Peste = -10;   // the last frame in which the mouse was over something that can be pressed
+
+        /// <summary>The mouse is over something that can be pressed (said again in every frame it is).</summary>
+        public static void Aprinde() => s_Peste = Time.frameCount;
+
+        // the frames are counted anew in every Play
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Uita() => s_Peste = -10;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Porneste()
@@ -35,8 +43,9 @@ namespace FangsHonor.Interfata
         void Update()
         {
             var m = Mouse.current;
-            bool apasat = m != null && (m.leftButton.isPressed || m.rightButton.isPressed);
-            if (apasat != m_Apasat) Pune(apasat);
+            // (a frame's grace: whoever says it may come after this one in the frame)
+            bool aprins = Time.frameCount - s_Peste <= 1 || m != null && (m.leftButton.isPressed || m.rightButton.isPressed);
+            if (aprins != m_Apasat) Pune(aprins);
         }
 
         void Pune(bool apasat)

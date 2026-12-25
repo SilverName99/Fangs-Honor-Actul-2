@@ -8,3 +8,8 @@ finn_dimineata|185.31|382.86|1.3443
 finn|185.31|382.86|1.3443
 lina|1307.50|467.64|1.1898
 lina_seara|1307.50|467.64|1.1898
+marta_contur|673.73|223.68|1.0000
+finn_dimineata_contur|139.31|336.86|1.0000
+finn_contur|139.31|336.86|1.0000
+lina_contur|1261.50|421.64|1.0000
+lina_seara_contur|1261.50|421.64|1.0000

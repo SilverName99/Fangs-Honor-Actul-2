@@ -5,3 +5,7 @@ hangita_tejghea|1575.28|476.28|2.0000
 grajdar_masa|646.68|595.73|2.0000
 grajdar_masa_dupa|646.68|595.73|2.0000
 arcasa_vatra|1000.28|669.60|2.0000
+hangita_tejghea_contur|1529.28|430.28|1.0000
+grajdar_masa_contur|600.68|549.73|1.0000
+grajdar_masa_dupa_contur|600.68|549.73|1.0000
+arcasa_vatra_contur|954.28|623.60|1.0000

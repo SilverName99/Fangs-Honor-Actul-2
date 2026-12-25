@@ -7,3 +7,4 @@ fundal_noapte|0.00|0.00|1.0000
 primplan|0.00|896.00|1.0000
 primplan_noapte|0.00|896.00|1.0000
 boier|877.94|723.60|2.0000
+boier_contur|831.94|677.60|1.0000

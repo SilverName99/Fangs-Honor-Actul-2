@@ -256,6 +256,7 @@ A doua hartă, ca în Actul 1: `marginea.txt`, cu harta, piesele și contururile
 - **Casa lui Finn**, după vindecarea Martei:
   - afară, Lina se joacă 10–14;
   - înăuntru, Marta stă pe scaun lângă vatră 6–23, Finn face focul 6–8 și e acasă de la 13, iar Lina e acasă 6–10 și 18–23;
+  - Finn e în hainele de piele din Actul 2, în poza lui din Actul 1 (făcut, 25 decembrie 2026: `casa_finn/README.md`);
   - vatra arde și praful plutește în raza ferestrei;
   - noaptea casa e încuiată, cu gândul din Actul 1.
 - **Coliba ierbăresei**:

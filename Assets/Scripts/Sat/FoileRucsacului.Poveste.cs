@@ -79,6 +79,7 @@ namespace FangsHonor.Sat
                     m_AlesPoveste = care;
                     m_Refa();
                 };
+                lm.poate = () => !ales;
             }
         }
 

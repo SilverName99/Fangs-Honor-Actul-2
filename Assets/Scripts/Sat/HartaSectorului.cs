@@ -782,6 +782,7 @@ namespace FangsHonor.Sat
                 : $"Aici: {Aici?.nume}. Pe jos.");
             lm.iese += () => ui.Fisa(null, null);
             lm.clic += DeAproape;
+            lm.poate = () => Calatoria.Activa && !Calatoria.LaTabara && Calatoria.ScenaDrumului != null;   // (the fingertip: only while they walk)
 
             // the cards and the group's lines: over the rest of the interface
             m_Fise = Ui.Nou("Fisele sectorului", m_Panza);

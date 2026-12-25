@@ -280,6 +280,7 @@ namespace FangsHonor.Interfata
             };
             gm.iese = () => { m_PesteGrup = false; AscundeCarte(); ColoreazaCartea(); };
             gm.clic = () => DeschideGrupul(!m_Grupul.Deschis);
+            gm.poate = () => PoateCartea;
 
             ConstruiestePanoul();
             ConstruiesteFerestrele();
@@ -389,6 +390,7 @@ namespace FangsHonor.Interfata
                 m.intra = () => ArataExplicatia(k);
                 m.iese = AscundeExplicatia;
                 m.clic = () => ApasaAbilitatea(k);
+                m.poate = () => m_Curent != null && k < m_Curent.active.Count && (poateFolosi == null || poateFolosi(m_Curent, m_Curent.active[k]));
             }
             // behind the button, the glow that asks for a move when nothing can be used from his place
             m_GlowSchimba = Ui.Imagine("Stralucire schimba", ab, m_Forme.halo, new Color(1f, 0.8f, 0.35f, 0f));
@@ -434,6 +436,7 @@ namespace FangsHonor.Interfata
                 m.intra = () => ArataCarte(o.nume, o.descriere + (Selectat != null && Selectat.aliat ? $"\n<i>Pentru {Selectat.Nume}. Un clic pe alt aliat îl alege pe el.</i>" : "") + $"\n<i>Rămase: {cateObiecte[k]}.</i>", slot.rectTransform, 10f);
                 m.iese = AscundeCarte;
                 m.clic = () => { if (m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0) laObiect?.Invoke(k); };
+                m.poate = () => m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0 && !ObiectFolosit && !LuptaPeRunde.FaraObiecte;   // (lit on the shelf)
             }
             // their rule, on a strip of parchment on the panel's rim over the shelf (accepted by the author: one item a turn,
             // before the ability; after one is used the shelf dims till the next turn of ours)
@@ -812,6 +815,7 @@ namespace FangsHonor.Interfata
                     mm.intra = () => { if (nou.luptator != null) MouseLa(nou.luptator); };
                     mm.iese = () => MouseLa(null);
                     mm.clic = () => { if (nou.luptator != null) Clic(nou.luptator); };   // as a click on him
+                    mm.poate = () => PoateClic(nou.luptator);
                     m_MedRand.Add(nou);
                 }
                 var m = m_MedRand[n++];
@@ -1108,6 +1112,7 @@ namespace FangsHonor.Interfata
                 m.intra = () => ArataStare(b, k);
                 m.iese = AscundeStare;
                 m.clic = () => Clic(l);   // the bar is his too
+                m.poate = () => PoateClic(l);
                 // over the bar (asked by the author: under it, those of the low line went under the bottom panel)
                 // 35% bigger than at first (asked by the author, 17 December 2026)
                 Ui.Pune(r.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 0f), new Vector2(k_StareL, k_StareL), new Vector2(i * (k_StareL + 4f), 5f));
@@ -1455,6 +1460,7 @@ namespace FangsHonor.Interfata
                 if (loc >= 0 && mouse.leftButton.wasPressedThisFrame) { laLoc?.Invoke(loc); return; }
                 if (l != m_SubMouse && !m_Clipire) MouseLa(l);   // not while a foe's targets show
                 if (mouse.leftButton.wasPressedThisFrame && l != null) Clic(l);
+                if (loc >= 0 || PoateClic(l)) CursorJoc.Aprinde();
             }
             else if (m_SubMouse != null && !m_MouseDinUi && !m_Clipire)
                 MouseLa(null);
@@ -1633,6 +1639,9 @@ namespace FangsHonor.Interfata
             Efect.Dezmeticire => "Dezmeticire",
             _ => "",
         };
+
+        // whether a click on a fighter would do something: one the chosen ability reaches, or a comrade not shown at the left yet
+        bool PoateClic(InLupta l) => l != null && (m_Aleasa != null && m_Tinte.Contains(l) || l.aliat && l.Viu && l != Selectat);
 
         void Clic(InLupta l)
         {

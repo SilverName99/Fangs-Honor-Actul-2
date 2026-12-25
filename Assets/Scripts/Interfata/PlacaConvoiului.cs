@@ -33,10 +33,10 @@ namespace FangsHonor.Interfata
         readonly Image[] m_Romburi = new Image[6];
         int m_Aratate = -1;
 
-        static Color Auriu => new Color(1f, 0.84f, 0.5f);
-        static Color Galben => new Color(1f, 0.7f, 0.4f);
-        static Color Rosu => new Color(1f, 0.45f, 0.36f);
-        static Color Crem => new Color(0.93f, 0.88f, 0.76f);
+        static Color Auriu => Pergament.Maro;
+        static Color Galben => new Color(0.55f, 0.29f, 0.03f);
+        static Color Rosu => Pergament.Rosu;
+        static Color Crem => Pergament.MaroStins;
 
         /// <summary>The step (0..5) the convoy is at with so many days left.</summary>
         static int Treapta(int zile)
@@ -59,9 +59,7 @@ namespace FangsHonor.Interfata
         /// corner of <paramref name="parinte"/> (a whole-screen object).</summary>
         public static PlacaConvoiului Creeaza(RectTransform parinte, TemaInterfata tema, float dreapta, float sus)
         {
-            var im = Ui.Imagine("Convoiul", parinte, tema.banda != null ? tema.banda : tema.placa);
-            im.type = Image.Type.Sliced;
-            im.pixelsPerUnitMultiplier = 3.4f;   // as the provisions' plates on the left
+            var im = Pergament.Placuta("Convoiul", parinte, 50f);   // as the provisions' plates on the left
             var p = im.gameObject.AddComponent<PlacaConvoiului>();
             p.m_Tema = tema;
             p.m_Root = parinte;
@@ -72,9 +70,9 @@ namespace FangsHonor.Interfata
                 var ic = Ui.Imagine("Iconita", p.m_Placa, tema.iconConvoi);
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
-                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(38f, 36f), new Vector2(30f, 0f));
+                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(38f, 36f), new Vector2(36f, 0f));
             }
-            p.m_Text = Ui.Umbra(Ui.Text("Text", p.m_Placa, "", 22f, Auriu, TextAlignmentOptions.MidlineLeft, tema.FontTitlu));
+            p.m_Text = Ui.Cerneala(Ui.Text("Text", p.m_Placa, "", 22f, Auriu, TextAlignmentOptions.MidlineLeft, FonturiActul1.GeorgiaBold(tema.font)), 0.06f);
             p.m_Text.textWrappingMode = TextWrappingModes.NoWrap;
             p.m_Text.richText = true;
             for (int i = 0; i < p.m_Romburi.Length; i++)
@@ -103,13 +101,13 @@ namespace FangsHonor.Interfata
             m_Text.text = z > 0 ? $"~{z} <size=72%><color=#{crem}>{HartaSectorului.Unitatea(z, "zi", "zile")}</color></size>" : "a ajuns";
             m_Text.color = z <= 0 ? Crem : z < 30 ? Rosu : z < 40 ? Galben : Auriu;
             // as long as what is on it: the days, then the six steps
-            float w = m_Text.GetPreferredValues(m_Text.text, 1000f, 50f).x + 1f, x = 76f;
+            float w = m_Text.GetPreferredValues(m_Text.text, 1000f, 50f).x + 1f, x = 80f;
             Ui.Pune(m_Text.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(w, 44f), new Vector2(x, 1f));
             x += w + 14f;
             int treapta = Treapta(z);
             for (int i = 0; i < m_Romburi.Length; i++)
             {
-                m_Romburi[i].color = i <= treapta ? Color.white : new Color(0.6f, 0.62f, 0.78f, 0.8f);
+                m_Romburi[i].color = i <= treapta ? Color.white : new Color(0.33f, 0.25f, 0.17f, 0.55f);
                 float d = i == treapta ? 20f : 15f;
                 Ui.Pune(m_Romburi[i].rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(d, d), new Vector2(x + 8f + i * 17f, 0f));
             }

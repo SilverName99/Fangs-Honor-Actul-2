@@ -324,6 +324,7 @@ namespace FangsHonor.Sat
             lm.intra = () => m_Tava.Fisa(m.fisa.nume, text);
             lm.iese = () => m_Tava.FaraFisa();
             lm.clic = () => m_Inventar.Alege(m);
+            lm.poate = () => m != m_Inventar.Ales;
         }
 
         // ---------------------------------------------------------------- the step

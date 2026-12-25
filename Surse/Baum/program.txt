@@ -1,13 +1,16 @@
 # Cine e unde în Baum, după oră: rândurile din fișa de sub mouse și ușile încuiate. Din programul personajelor pe care
 # l-a dat autorul (18 decembrie 2026: „Programul personajelor din Baum”, luat din data/npcs.json al Actului 1), fără
 # excepțiile misiunilor. Deocamdată jocul n-are zilele săptămânii: se folosește programul zilelor de lucru (luni–vineri).
-# p=<locul>|<de la>|<până la>|<rândul>
+# p=<locul>|<de la>|<până la>|<rândul>[|<cât ține: semn=, fara=>]
+# Rândul începe cu numele omului, ca pe plăcuța lui din dialog: în fișe, ce urmează stă lângă fața lui, cu ora până la
+# care e acolo („la tejghea, până la 02:00”). Fără punct la sfârșit.
 #
 # pe hartă (zonele)
 p=casa|07:00|11:00|Miriam face micul dejun
 p=casa|11:00|14:00|Miriam coase
 p=casa|18:00|23:00|Miriam pregătește cina
 p=casa|23:00|07:00|Miriam doarme
+p=piata|05:30|20:00|Negustorul e la tarabă
 p=piata|14:00|18:00|Miriam se uită la tarabe
 p=taverna|09:00|12:00|Agnes pregătește taverna
 p=taverna|12:00|16:00|Agnes servește afară
@@ -29,18 +32,22 @@ p=campuri|06:00|13:00|Fermierul Issem lucrează la câmp
 p=campuri|08:00|13:00|Finn muncește cu ziua la fermier
 p=poarta|00:00|24:00|Poarta e liberă
 p=padure|05:00|10:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
-p=padure|10:00|14:00|Kaia și Ember sunt la vânătoare|fara=kaia_plecata
-p=padure|14:00|05:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
+p=padure|10:00|14:00|Kaia și Ember vânează|fara=kaia_plecata
+p=padure|14:00|23:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
+p=padure|23:00|05:00|Kaia și Ember dorm|fara=kaia_plecata
 p=padure|00:00|24:00|E gol: Kaia a plecat la Străjeri|semn=kaia_plecata
+p=marginea|23:00|05:00|Toată lumea doarme
 #
 # pe Marginea satului
 p=casa_finn|06:00|08:00|Finn face focul și are grijă de mama lui
 p=casa_finn|13:00|23:00|Finn e acasă
 p=casa_finn|06:00|23:00|Marta e acasă
+p=casa_finn|06:00|10:00|Lina e acasă
 p=casa_finn|10:00|14:00|Lina se joacă în fața casei
+p=casa_finn|18:00|23:00|Lina e acasă
 p=casa_finn|23:00|06:00|Familia lui Finn doarme
 p=coliba|05:00|23:00|Bătrâna Morwen e printre ierburi
-p=coliba|14:00|18:00|Lina o ajută la plante
+p=coliba|14:00|18:00|Lina o ajută la plante|fara=orc_spus
 p=coliba|23:00|05:00|Bătrâna Morwen doarme
 p=contrabandist|18:00|03:00|Jarek, poate
 #
@@ -63,13 +70,19 @@ p=biserica_interior|08:00|14:00|Fratele Elian stă pe bancă
 p=biserica_interior|10:00|14:00|Roderick se roagă
 p=biserica_interior|23:00|05:00|Fratele Elian doarme pe o bancă
 p=casa_finn_interior|06:00|23:00|Marta e acasă
+p=casa_finn_interior|06:00|08:00|Finn face focul și are grijă de mama lui
+p=casa_finn_interior|13:00|23:00|Finn e acasă
+p=casa_finn_interior|06:00|10:00|Lina e acasă
+p=casa_finn_interior|18:00|23:00|Lina e acasă
 p=casa_finn_interior|23:00|06:00|Familia lui Finn doarme
 p=coliba_interior|05:00|23:00|Bătrâna Morwen e printre ierburi
+p=coliba_interior|14:00|18:00|Lina o ajută la plante|fara=orc_spus
 p=coliba_interior|23:00|05:00|Bătrâna Morwen doarme
 p=contrabandist_interior|18:00|03:00|Jarek, poate
 p=padure_campsite|05:00|10:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
-p=padure_campsite|10:00|14:00|Kaia și Ember sunt la vânătoare|fara=kaia_plecata
-p=padure_campsite|14:00|05:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
+p=padure_campsite|10:00|14:00|Kaia și Ember vânează|fara=kaia_plecata
+p=padure_campsite|14:00|23:00|Kaia și Ember sunt în tabără|fara=kaia_plecata
+p=padure_campsite|23:00|05:00|Kaia și Ember dorm|fara=kaia_plecata
 p=padure_campsite|00:00|24:00|E gol: Kaia a plecat la Străjeri|semn=kaia_plecata
 #
 # pe harta Aldenorului: fișa sectorului
@@ -83,17 +96,71 @@ p=sector6|00:00|23:59|Valea de sub Caldrath: lanuri și păduri, o cetate mică 
 p=altaris|00:00|23:59|Capitala, pe insula dintre brațele râului, cu cele trei ziduri. Spre ea merge convoiul orcilor.
 # sătucul cu cai (PROVIZORIU, propus de Claude): cine e în fiecare loc
 p=han|23:00|06:00|Hanul e închis
-p=han|06:00|23:00|Berta e la han: rații, un pat, vești.
-p=han|19:00|21:00|Bătrânul Odo mănâncă în sală.|fara=dar_promis
-p=han|19:00|21:00|Bătrânul Odo mănâncă în sală.|semn=dar_promis,cal
-p=han|19:00|22:00|Tessa e în sală, lângă vatră.
+p=han|06:00|23:00|Berta e la han
+p=han|19:00|21:00|Bătrânul Odo mănâncă în sală|fara=dar_promis
+p=han|19:00|21:00|Bătrânul Odo mănâncă în sală|semn=dar_promis,cal
+p=han|19:00|22:00|Tessa e în sală, lângă vatră
 p=han_sala|11:00|23:00|Berta e la tejghea
 p=han_sala|19:00|21:00|Bătrânul Odo mănâncă la masa cea lungă|fara=dar_promis
 p=han_sala|19:00|21:00|Bătrânul Odo mănâncă la masa cea lungă|semn=dar_promis,cal
 p=han_sala|19:00|22:00|Tessa își drege săgețile lângă vatră
 p=han_sala|23:00|06:00|Hanul e închis
-p=posta|07:00|19:00|Tessa trage cu arcul în ținte.
-p=grajduri|05:00|19:00|Bătrânul Odo e la grajduri.
-p=grajduri|19:00|21:00|Bătrânul Odo e la grajduri.|semn=dar_promis;fara=cal
-p=tarc|06:00|19:00|Frida e la țarcul zimbracilor.
-p=conac|08:00|20:00|Boierul Dobromir e în curte.
+p=posta|07:00|19:00|Tessa trage cu arcul în ținte
+p=grajduri|05:00|19:00|Bătrânul Odo e la grajduri
+p=grajduri|19:00|21:00|Bătrânul Odo e la grajduri|semn=dar_promis;fara=cal
+p=tarc|06:00|19:00|Frida e la țarcul zimbracilor
+p=conac|08:00|20:00|Boierul Dobromir e în curte
+#
+# Cine e fiecare și unde îi e fața, pentru fețele rotunde din fișe:
+# cine=<id-ul din discuții>|<cine e>|<fața în portret>|<fața în imaginea din sat, dacă n-are portret>
+# fața = mijlocul cercului (x din lățime, y din înălțime, de sus) și raza lui (din înălțime)
+cine=miriam|mama ta|0.43,0.29,0.18
+cine=finn|prietenul tău|0.45,0.31,0.18
+cine=roderick|unchiul tău|0.46,0.21,0.17
+cine=elian|preotul din Baum|0.51,0.23,0.16
+cine=kaia|din Străjerii Sălbăticiei|0.33,0.24,0.16
+cine=bram|fierarul|0.60,0.25,0.17
+cine=agnes|hangița|0.46,0.24,0.18
+cine=negustor|vinde și cumpără|0.45,0.19,0.17
+cine=issem|dă de lucru cu ziua|0.50,0.27,0.18
+cine=lina|sora lui Finn|0.38,0.29,0.17
+cine=marta|mama lui Finn|0.41,0.27,0.17
+cine=morwen|face poțiuni și leacuri|0.41,0.26,0.17
+cine=hagen|joacă „Masa regelui”|0.45,0.29,0.18
+cine=hangita|hangița|0.42,0.22,0.185|0.415,0.095,0.075
+cine=arcasa|arcașa|0.45,0.215,0.175|0.47,0.08,0.07
+cine=grajdar|grăjdarul|0.39,0.225,0.185|0.53,0.096,0.075
+cine=crescatoare|crescătoarea de zimbraci|0.46,0.265,0.2|0.56,0.096,0.075
+cine=boier|răspunde de poșta regelui|0.39,0.23,0.18|0.46,0.095,0.08
+#
+# Ce e de făcut la un lucru care se apasă: rândul din fișa locului (cu orele lui, luate din discuții), cât e ceva de făcut,
+# și ce face clicul pe el:
+# lucru=<id-ul din discuții>|<ce e de făcut; gol = fișa locului nu spune>|<ce face clicul>
+lucru=@dormi||dormi, alegi cât
+lucru=@cufar||deschizi cufărul
+lucru=moara_lucru|de ajutat la saci|ajuți la saci
+lucru=vanatoare|urme de căprior pe potecă|te iei după urme
+lucru=magazia|magazia orcilor|te uiți sub prelată
+lucru=apa_casa|butoiul cu apă, pentru ploști|umpli ploștile
+lucru=gard_cai|de pândit lângă gardul cailor|pândești
+lucru=tabla||citești
+lucru=banca||stai jos și aștepți
+#
+# „Ziua de azi” (pagina de dimineață și de la un clic pe ceas): ce e de făcut în sat. Orele nu se scriu aici: se iau din
+# discuții (orele răspunsului, „o dată pe zi”) și din programul omului. Rândul lipsește cât nu se poate face (sau cât
+# ramura lui nu e încă în joc), iar în sătuc apare doar după ce Vale a stat de vorbă cu omul:
+# azi=<id-ul din discuții>|<ramura răspunsului, id-ul discuției sau magazin>|<ce e de făcut; gol la magazin = ce vinde>|<la un
+# lucru fără față, semnul din cerc: monede, cal sau un id din rucsac (carne, apa)>
+azi=miriam|miriam_paine_prima|pâine pentru drum
+azi=miriam|miriam_paine|pâine pentru drum
+azi=negustor|magazin|
+azi=agnes|magazin|
+azi=issem|issem_camp|la câmp
+azi=issem|issem_vaci|la vaci
+azi=moara_lucru|moara_saci|la saci|monede
+azi=vanatoare|vanatoare_vanat|vânătoare|carne
+azi=apa_casa|apa_umplut|apă pentru ploști|apa
+azi=roderick|roderick_vine|poate veni cu tine până la sătuc
+azi=bram|bram_vine|poate veni cu tine până la sătuc
+azi=hangita|magazin|
+azi=gard_cai|gard_cai|de pândit|cal

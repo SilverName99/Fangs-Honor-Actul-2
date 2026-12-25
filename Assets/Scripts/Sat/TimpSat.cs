@@ -67,8 +67,11 @@ namespace FangsHonor.Sat
         }
 
         /// <summary>Whether <paramref name="ora"/> lies between two hours, over midnight too (23 to 2).</summary>
-        public static bool Intre(float ora, float de, float pana) =>
-            de <= pana ? ora >= de && ora < pana : ora >= de || ora < pana;
+        public static bool Intre(float ora, float de, float pana)
+        {
+            ora = Mathf.Repeat(ora + 0.5f / 60f, 24f);   // to the minute the clock shows (CineEUnde.LaMinut)
+            return de <= pana ? ora >= de && ora < pana : ora >= de || ora < pana;
+        }
 
         /// <summary>The name of the part of the day, as the village talks about it.</summary>
         public static string Moment(float ora) =>

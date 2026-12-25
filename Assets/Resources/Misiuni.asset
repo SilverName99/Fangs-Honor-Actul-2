@@ -116,6 +116,8 @@ MonoBehaviour:
         text: "Fratele Elian \u0219i Finn vin sigur. Unchiul e la biseric\u0103 \xEEntre 10 \u0219i 14, apoi la tavern\u0103. Domnul Bram e la fier\u0103rie. Dac\u0103 vin \u0219i ei, ne trebuie mai multe merinde."
       ajutor: []
       unde:
+      - cere: ora=12-14
+        text: "Unchiul e la biseric\u0103, domnul Bram la tavern\u0103."
       - cere: ora=10-14
         text: "Unchiul e la biseric\u0103, domnul Bram la fier\u0103rie."
       - cere: ora=14-24

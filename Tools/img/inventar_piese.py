@@ -15,8 +15,9 @@ measured on the thirteen sheets: for each pixel, the alpha that gives in linear 
 
 New things need nothing by hand: every picture of Assets/Resources/Echipament, Assets/Resources/Merinde and
 Assets/Art/Interfata/Iteme gets its shadow (umbra_<name>) and its light (lumina_<name>), every seller's portrait its
-outline (contur_<name>). A thing without them is still shown, on a plain soft patch. The same command imports the gear's own
-pictures too (each one's weapon: Tools/img/arme_inventar.py).
+outline (contur_<name>); a new thing of the story, a row in povestea(). A thing without them is still shown, on a plain soft
+patch. The same command imports the gear's own pictures too (each one's weapon: Tools/img/arme_inventar.py), and the story's
+(Tools/img/obiecte_poveste.py).
 """
 import glob
 import json
@@ -201,6 +202,15 @@ def lucrurile():
         scrie('lumina_' + nume, *silueta(in_cutie(im, 230, 230), 9, 2, 'lumina', .5))
 
 
+def povestea():
+    """the same for the things of the story, at the size they lie on the plank (the boxes of ObiectePoveste.cs), over the
+    design's own, which were drawn after smaller pictures"""
+    for nume, cutie in (('Scrisoare', (330, 260)), ('Steag', (430, 260))):
+        im = vazut(f'Assets/Resources/Poveste/{nume}.png')
+        scrie('lumina_' + nume, *silueta(in_cutie(im, *cutie), 9, 2, 'lumina', .5))
+        scrie('umbra_' + nume, *silueta(in_cutie(im, 152, 206), 8, 0, 'umbra'))
+
+
 def oamenii():
     """who came after the design: a seller's portrait, one more in the group (the same drawing at rest and when chosen, until
     there are two); and Vale's portrait of the talks, for the road's scenes, which have none"""
@@ -243,7 +253,9 @@ def spec():
                 '# unity command script run --project-path . --file Tools/unity/InterfataBuilder.cs --entry InterfataBuilder.Build --args \'["Surse/Interfata/inventar.txt"]\'\n\n'
                 'import=Assets/Resources/Inventar|2048\n'
                 '# (și echipamentul: o piesă sau o armă nouă e importată la fel de fin ca celelalte)\n'
-                'import=Assets/Resources/Echipament|1024\n\n'
+                'import=Assets/Resources/Echipament|1024\n'
+                '# (la fel și lucrurile de poveste, care se văd mari pe scândură)\n'
+                'import=Assets/Resources/Poveste|1024\n\n'
                 '# marginile (stânga, jos, dreapta, sus, în pixelii fișierului): la piesele care se întind, partea care rămâne cum e;\n'
                 '# la siluete (contur_, lumina_, umbra_), cât ies în afara imaginii lor\n')
         for nume, b in BORDURI.items():
@@ -258,6 +270,7 @@ if __name__ == '__main__':
     rama()
     folosinta()
     lucrurile()
+    povestea()
     oamenii()
     marginile()
     spec()

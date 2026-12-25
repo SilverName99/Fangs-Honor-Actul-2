@@ -4,6 +4,8 @@
 import=Assets/Resources/Inventar|2048
 # (și echipamentul: o piesă sau o armă nouă e importată la fel de fin ca celelalte)
 import=Assets/Resources/Echipament|1024
+# (la fel și lucrurile de poveste, care se văd mari pe scândură)
+import=Assets/Resources/Poveste|1024
 
 # marginile (stânga, jos, dreapta, sus, în pixelii fișierului): la piesele care se întind, partea care rămâne cum e;
 # la siluete (contur_, lumina_, umbra_), cât ies în afara imaginii lor
@@ -95,7 +97,7 @@ border=Assets/Resources/Inventar/contur_vale_normal.png|25.02,25.02,25.02,25.02
 border=Assets/Resources/Inventar/contur_agnes_normal.png|25,25,25,25
 border=Assets/Resources/Inventar/lumina_HartaZonei.png|14.47,14.47,14.47,14.47
 border=Assets/Resources/Inventar/umbra_HartaZonei.png|24,24,24,24
-border=Assets/Resources/Inventar/lumina_Scrisoare.png|14.52,14.52,14.52,14.52
+border=Assets/Resources/Inventar/lumina_Scrisoare.png|14.5,14.5,14.5,14.5
 border=Assets/Resources/Inventar/umbra_Scrisoare.png|24,24,24,24
 border=Assets/Resources/Inventar/lumina_Steag.png|14.5,14.5,14.5,14.5
 border=Assets/Resources/Inventar/umbra_Steag.png|24,24,24,24

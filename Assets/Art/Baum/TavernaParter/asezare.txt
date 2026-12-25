@@ -13,3 +13,8 @@ roderick|1584.91|372.82|0.7925
 roderick_seara|621.45|356.40|2.0000
 bram|1275.55|489.24|2.0000
 contur_pivnita|218.05|620.10|2.0000
+agnes_dimineata_contur|781.61|337.18|1.0000
+agnes_contur|983.49|374.88|1.0000
+roderick_contur|1538.22|326.13|0.7925
+roderick_seara_contur|575.45|310.40|1.0000
+bram_contur|1229.55|443.24|1.0000

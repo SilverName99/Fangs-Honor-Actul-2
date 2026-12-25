@@ -4,3 +4,4 @@ fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
 elian|1260.06|795.10|2.0000
 contur_biserica_interior|1008.32|443.30|2.0000
+elian_contur|1214.06|749.10|1.0000

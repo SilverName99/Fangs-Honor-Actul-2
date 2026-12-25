@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 namespace FangsHonor.Sat
@@ -27,7 +28,9 @@ namespace FangsHonor.Sat
 
         void Awake()
         {
-            m_S = System.Array.FindAll(GetComponentsInChildren<SpriteRenderer>(true), s => s != umbra);
+            // (his outline is lit by TintaSat)
+            var t = GetComponent<TintaSat>();
+            m_S = GetComponentsInChildren<SpriteRenderer>(true).Where(s => s != umbra && (t == null || !t.straluciri.Contains(s))).ToArray();
         }
 
         // the view comes on the screen, perhaps at another hour than one left it: whoever is there is there at once
@@ -50,6 +53,9 @@ namespace FangsHonor.Sat
             umbra.color = new Color(0f, 0f, 0f, FangsHonor.Interfata.FonturiActul1.Voal(tarie) * m_A);
             umbra.enabled = m_A > 0.002f;
         }
+
+        /// <summary>How much of her is seen while she comes or goes (0..1).</summary>
+        public float Prezent => Mathf.Max(0f, m_A);
 
         /// <summary>She is there now.</summary>
         public bool Aici => AiciLa(TimpSat.OraLocului);

@@ -14,3 +14,5 @@ grajdar|386.16|609.12|2.0000
 grajdar_seara|386.16|609.12|2.0000
 murg_sa|545.00|627.00|1.0000
 contur_gard_cai|540.99|688.03|2.0000
+grajdar_contur|340.16|563.12|1.0000
+grajdar_seara_contur|340.16|563.12|1.0000

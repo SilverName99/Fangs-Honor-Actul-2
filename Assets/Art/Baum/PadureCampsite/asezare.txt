@@ -11,3 +11,5 @@ kaia_doarme|388.17|432.32|2.0000
 ember|1349.76|382.64|1.6456
 ember_dupa_amiaza|1357.40|360.94|1.8716
 ember_doarme|591.89|427.25|1.8716
+kaia_contur|1567.06|477.37|1.0000
+kaia_dupa_amiaza_contur|1011.62|396.04|1.0000

@@ -8,3 +8,4 @@ fundal_vn1|0.00|0.00|1.0000
 hangita|299.54|694.44|2.0000
 contur_han_sala|320.96|635.97|2.0000
 contur_banca|789.06|742.03|2.0000
+hangita_contur|253.54|648.44|1.0000

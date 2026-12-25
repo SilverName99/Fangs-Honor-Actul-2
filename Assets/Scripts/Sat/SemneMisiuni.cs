@@ -149,7 +149,7 @@ namespace FangsHonor.Sat
         }
 
         /// <summary>The weightiest sign of what a place of the current view leads to or holds.</summary>
-        Semn SemnulLui(TintaSat t, float ora)
+        public Semn SemnulLui(TintaSat t, float ora)
         {
             var nav = SatNavigare.Instanta;
             if (string.IsNullOrEmpty(t.vedere))
@@ -277,7 +277,7 @@ namespace FangsHonor.Sat
             var nav = SatNavigare.Instanta;
             var v = nav != null ? nav.Curenta : null;
             bool arata = v != null && nav.cam != null && PovesteaSat.Instanta != null && !m_Ui.HudAscuns
-                         && !PanouEveniment.Deschis && !TaberaNoptii.Deschisa && !PovesteaSat.Deschisa;
+                         && !PanouEveniment.Deschis && !TaberaNoptii.Deschisa && !PovesteaSat.Deschisa && !m_Ui.SePriveste;
             m_Grup.alpha = arata ? 1f : 0f;
             if (!arata)
             {

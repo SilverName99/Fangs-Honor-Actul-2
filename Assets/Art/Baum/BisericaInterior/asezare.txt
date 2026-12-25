@@ -9,3 +9,6 @@ elian_dimineata|752.53|432.76|2.0000
 elian|-51.07|461.81|1.0476
 roderick|782.88|543.35|2.0000
 elian_doarme|742.51|669.17|2.0000
+elian_dimineata_contur|706.53|386.76|1.0000
+elian_contur|-97.07|415.81|1.0000
+roderick_contur|736.88|497.35|1.0000

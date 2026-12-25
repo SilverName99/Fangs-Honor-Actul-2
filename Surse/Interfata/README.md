@@ -182,7 +182,7 @@ S-au făcut cu **GPT Image 2.6** (high, fundal transparent), câte o imagine din
 
 Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Mouse/` (`ui_cursor.png`, `ui_cursor_click.png`, 100×100), copiate aici ca `cursor.png` și `cursor_clic.png`: o mănușă de piele care arată, iar la clic aceeași mănușă cu vârful degetului aprins.
 - În joc: aduse la 48 px (Lanczos, **propus de Claude**: mărimea obișnuită a unui cursor pe 1080p), în `Assets/Resources/Cursor/Cursor.png` și `CursorClic.png`, importate ca cursoare (rândurile `cursor=` din `Surse/interfata.txt`, `Tools/unity/InterfataBuilder.cs`).
-- `Assets/Scripts/Interfata/CursorJoc.cs` îl pune la pornire și îl păstrează în toate scenele: cursorul obișnuit, iar cât e apăsat un buton al mouse-ului, cel de clic. Vârful degetului e punctul clicului.
+- `Assets/Scripts/Interfata/CursorJoc.cs` îl pune la pornire și îl păstrează în toate scenele: cursorul obișnuit, iar peste ce se poate apăsa și cât e apăsat un buton al mouse-ului, cel de clic. Vârful degetului e punctul clicului.
 
 ## Bara de viață și armură de deasupra luptătorilor (14 decembrie 2026, cerut de autor)
 
@@ -430,7 +430,7 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Regula și cuvintele**: `glosar_actul2.md`, în rădăcina proiectului. Interfața spune „tu”, povestea „eu” sau „noi”, niciodată „voi”.
 - **Numerele**: `HartaSectorului.Cate(n, "zi", "zile")` scrie „1 zi”, „15 zile”, „60 de zile”; `HartaSectorului.Unitatea` dă doar cuvântul, când cifra e scrisă altfel (alt corp de literă).
 - **Motivul unei alegeri stinse** stă după „·”: „(Cumpărăm merinde, 5 monede.) · n-ai destule monede”.
-- **Fișa unui loc cu discuție** (moara, tabla mesagerilor, gardul cailor) spune „Un clic.”, a unui om „Un clic: stai de vorbă.” Locurile se recunosc după alegerea „Pleacă” (`PovesteaSat.ELoc`).
+- **Fișa unui loc cu discuție** (moara, tabla mesagerilor, gardul cailor) spune ce face clicul („Un clic: ajuți la saci.”, din rândul `lucru=` al programului), a unui om „Un clic: stai de vorbă.” Locurile se recunosc după alegerea „Pleacă” (`PovesteaSat.ELoc`).
 - **Pagina misiunilor**: un pas poate avea, sub sfatul lui Vale, și un rând al jocului (`Pas.ajutor`).
 
 ## Sfârșitul luptei și „Fugi” (făcut, 25 decembrie 2026, în tura de noapte; forma e propusă de Claude)
@@ -494,13 +494,25 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Plăcuțele** (`BaraGrupului`): lemnele lângă monede; „(+N de făcut)” vine din `Ratia.CateSePot`; cifra e roșie doar pe drum. Un clic pe oricare dintre cele trei deschide inventarul.
 - **Panoul evenimentului** (`PanouEveniment`): imaginea e `Assets/Resources/Evenimente/<id>.png`. Fără ea, panoul arată ca înainte. Costurile le scrie `Calatoria.Costuri` din efectele opțiunii, deci nu se mai scriu în text.
 
+## Satul răspunde la mouse (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **Oamenii** cu care se poate vorbi (rândul `vorbeste=`) au un contur pe forma lor, slab tot timpul și aprins sub mouse, și se apasă pe formă (`TintaSat.cs`). Noaptea și pe ploaie e mai slab, fiindcă imaginea e mai întunecată; în ceață e de o dată și jumătate mai tare, fiindcă ceața stă în fața omului. În camere, vremea nu-l schimbă. Conturul e `<id>_contur.png`, făcut de `Tools/img/contur_oameni.py`; la o vedere nouă îl face singur `sat_imagini.py`.
+- **Cardul** (`InterfataSat.Fisa.cs`) stă lângă ce e sub mouse, niciodată peste. La un loc: cât faci până acolo și la ce oră ajungi, apoi ce e acolo la ora aceea, nu acum: fețele oamenilor (`FataOm.cs`), până când stau, ce vând, ce e de lucru. „Nimeni acum.” se scrie doar unde nu e nimeni nici acum; dacă omul pleacă până ajungi: „Când ajungi, nu mai e nimeni.” La un om: cine e, până când e aici, ce face clicul. O cameră goală spune unde e omul ei (`NimeniAici.cs`).
+- **Vârful mănușii** se aprinde doar unde un clic ar face ceva. O piesă a interfeței al cărei clic nu face mereu ceva (o abilitate care nu se poate folosi, fundalul unei discuții cu răspunsuri) spune singură când: `LaMouse.poate`.
+- **Cine e unde** se socotește într-un singur loc, `CineEUnde.cs`: din orele oamenilor puși în vederi și din rândurile din `Surse/Baum/program.txt`: `p=` (ce face omul acolo), `cine=` (cine e și unde îi e fața), `lucru=` (ce e de făcut la un lucru). Prețurile și orele de lucru se iau din discuții, nu se scriu a doua oară.
+- **Discuția** (`DialogSat.Lista.cs`): răspunsurile care nu încap se derulează lângă bara subțire a Actului 1; ieșirea („La revedere.”, „Pleacă”) stă sub ele, mereu la vedere. O întrebare la care omul a răspuns deja e stinsă, iar la lucru și pe bancă scrie până când ține. Plăcuța de pe rama casetei (`DialogSat.Placuta.cs`) apare când o alegere costă monede sau ore.
+- **„Dormi”** (`InterfataSat.Dormi.cs`): fiecare buton spune până când și câtă viață dă; dedesubt, ziua în care te trezești și cât mai are convoiul. Cifrele sunt cele din `InterfataSat.Somn`.
+- **Rândul de sus** e pe plăcuțele de pergament ale Actului 1 (`Pergament.cs`). Sub cadran (`CeasZiNoapte.Ora.cs`), lângă ora de acum apare cea la care duce ce e sub mouse, iar la sosire urcă „+15 minute”. Cardul ceasului se scrie din nou la fiecare minut, cât stă mouse-ul pe el (`SemneleZilei.TineFisa`): pe drum, orele trec sub el.
+- **„Ziua de azi”** (`InterfataSat.Ziua.cs`) se deschide de la un clic pe ceas sau pe zilele convoiului și singură, după somnul până dimineața. Rândurile ei sunt `azi=` din `program.txt`; orele lor se iau din discuții și din programul omului (`AziInSat.cs`). Un rând e al unui singur loc și al orelor de acolo; dacă omul poate fi întrebat apoi în altă parte, scrie și unde („până la 14:00, apoi Taverna”). Așteptatul nu vindecă și nu alungă oboseala. Zilele de drum până la Altaris (`ZileDrum`) sunt PROVIZORII.
+- **Tot satul deodată** (`PrivireAnsamblu.cs`): cât ții apăsat Tab sau după un clic pe numele locului. Plăcuțele își caută singure locul, deci o clădire sau un om nou apar fără nimic în plus. Un loc fără oameni e stins și spune cine vine și când; ce e de făcut la un lucru vine din rândul lui `lucru=`.
+
 ## Inventarul și magazinul, „Grupul în picioare” (făcut, 25 decembrie 2026, în tura de noapte; cerut de autor, înfățișarea aleasă de el: ideea D din `inventar_idei`)
 
 - **Ecranul** (`InventarulGrupului.cs`, tasta I): grupul stă în picioare în fața locului unde e, estompat; cel ales e un pas în față, în lumină, cu cele cinci locuri ale lui și cu abilitățile active (`EchipamentulGrupului.cs`; desenul, în `.Scena.cs`). Un clic pe om sau tastele 1–6 îl aleg. O piesă se trage pe omul întreg și își știe locul. Fereastra „Echipamentul” nu mai e: ce o deschidea deschide ecranul ăsta, la omul acela.
 - **Aceeași tavă, cu altceva pe scândură** (`CufarulSat.cs`): cufărul din camera lui Vale, magazinul și „De luat”.
 - **Magazinul**: alegerea dintr-o discuție cu efectul `magazin` deschide marfa omului. Lucrurile și prețurile sunt rânduri `marfa=` lângă discuția lui (`Surse/Baum/dialoguri.txt`, `Surse/Satuc/discutii.txt`). După o schimbare, construiește din nou satul; un nume greșit oprește construirea. Vânzătorul e portretul lui din discuție; cine n-are portret are marfa la mijloc. Un portret tăiat într-o parte (Agnes; Vale, la „De luat”) stă lipit de marginea ecranului, oricât de lat e. Până la patru lucruri stau mari, pe scândură; de la cinci, pe două rânduri; peste opt, rândurile se schimbă cu rotița.
 - **„De luat”**: ce nu încape (`Rucsacul.Primeste`) așteaptă în `Rucsacul.DeLuat` și se deschide singur, pe scândură, când nu mai e nimic deschis. Ce scoți din rucsac ca să faci loc stă tot acolo. La închidere se întreabă o dată, doar de ce n-ai zis deja „Lasă-l”; în camera lui Vale, ce rămâne merge în cufăr.
-- **Obiectele de poveste**: semnul de pânză le pune în locul grupului. Fiecare e un rând în `ObiectePoveste.cs`, cu semnul poveștii care spune că e la grup, deci nu se pierde și nu se salvează separat. Pozele (`Assets/Resources/Poveste`) le taie `Tools/img/obiecte_poveste.py` din imaginile proiectului.
+- **Obiectele de poveste**: semnul de pânză le pune în locul grupului. Fiecare e un rând în `ObiectePoveste.cs`, cu semnul poveștii care spune că e la grup, deci nu se pierde și nu se salvează separat. Pozele (`Assets/Resources/Poveste`) le face `Tools/img/obiecte_poveste.py`; scrisoarea și steagul sunt pictate din nou, mai mari (`poveste/README.md`).
 - **Șeile** sunt în `Seile.cs`: numele și lacătul lor, deasupra locurilor din rucsac.
 
 Piesele lor:

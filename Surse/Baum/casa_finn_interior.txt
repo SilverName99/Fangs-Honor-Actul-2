@@ -5,8 +5,10 @@ fundal=Surse/Baum/casa_finn/casa_finn_interior.png
 noapte_din_zi=1
 
 personaj=marta|Surse/Baum/casa_finn/mama_finn_casa_finn_interior.png|0.4555|0.6795|0.4298|6|23
-personaj=finn_dimineata|Surse/Baum/casa_finn/hot_casa_finn_interior.png|0.242|0.7843|0.4298|6|8
-personaj=finn|Surse/Baum/casa_finn/hot_casa_finn_interior.png|0.242|0.7843|0.4298|13|23
+# (Finn, în hainele de piele din Actul 2, în poza, la locul și la mărimea imaginii din Actul 1, hot_casa_finn_interior.png:
+# Surse/Baum/casa_finn/README.md)
+personaj=finn_dimineata|Surse/Baum/casa_finn/finn_casa_finn_interior.png|0.242|0.7843|0.4298|6|8
+personaj=finn|Surse/Baum/casa_finn/finn_casa_finn_interior.png|0.242|0.7843|0.4298|13|23
 personaj=lina|Surse/Baum/casa_finn/sora_finn_casa_finn_interior.png|0.8377|0.8042|0.3712|6|10
 personaj=lina_seara|Surse/Baum/casa_finn/sora_finn_casa_finn_interior.png|0.8377|0.8042|0.3712|18|23
 

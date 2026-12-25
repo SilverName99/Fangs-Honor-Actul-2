@@ -9,7 +9,8 @@
 //                                         (the night is how much the night pictures cover the day ones), start=, fade=
 //   theme=<TemaInterfata asset>           the interface's theme (the fight's)
 //   items=<ObiecteGrup asset>             the group's fight items (the inventory shows them)
-//   program=<file>                        who is where by the hour: <place>|<from hour>|<to hour>|<line on the card>
+//   program=<file>                        who is where by the hour: <place>|<from hour>|<to hour>|<line on the card>; and
+//                                         who each one is, and what there is to do at a thing, for the cards (cine=, lucru=)
 //   start=<view id>                       the view at start
 //   steps=<audio>   door=<audio>          the sounds of going between views (map ↔ zone; zone ↔ room)
 //   at_hour=<audio>|<hour>|<volume>       a sound once a day, outside (the cock at dawn, the church bell at noon)
@@ -381,6 +382,23 @@ public static class SatBuilder
         return sr;
     }
 
+    /// <summary>Leaves out the holes of someone's shape (between an arm and the body): a click there is still on him.</summary>
+    static void FaraGauri(PolygonCollider2D c)
+    {
+        var cai = Enumerable.Range(0, c.pathCount).Select(i => c.GetPath(i)).ToList();
+        bool In(Vector2 p, Vector2[] cale)
+        {
+            bool da = false;
+            for (int i = 0, j = cale.Length - 1; i < cale.Length; j = i++)
+                if (cale[i].y > p.y != cale[j].y > p.y && p.x < (cale[j].x - cale[i].x) * (p.y - cale[i].y) / (cale[j].y - cale[i].y) + cale[i].x) da = !da;
+            return da;
+        }
+        var bune = cai.Where(a => a.Length > 2 && !cai.Any(b => b != a && b.Length > 2 && In(a[0], b))).ToList();
+        if (bune.Count == 0 || bune.Count == cai.Count) return;
+        c.pathCount = bune.Count;
+        for (int i = 0; i < bune.Count; i++) c.SetPath(i, bune[i]);
+    }
+
     const string VantPath = "Assets/Art/Baum/Efecte/Vant.mat";
 
     /// <summary>A wind material of its own (the awnings move less and in more waves than the washing).</summary>
@@ -533,6 +551,23 @@ public static class SatBuilder
                 var f = F(line);
                 prog.intrari.Add(new ProgramSat.Intrare { loc = f[0], de = Ora(f[1]), pana = Ora(f[2]), text = f[3], cere = f.Length > 4 ? f[4] : "" });
             }
+        // who they are and where their faces are in their pictures; what there is to do at a thing and what a click does
+        if (spec.TryGetValue("program", out var pc))
+        {
+            var fp = Read(pc[0]);
+            Vector3 Cerc(string[] f, int i)
+            {
+                if (f.Length <= i || f[i] == "") return Vector3.zero;
+                var n = f[i].Split(',').Select(P).ToArray();
+                return new Vector3(n[0], n[1], n[2]);
+            }
+            foreach (var f in All(fp, "cine").Select(F))
+                prog.cine.Add(new ProgramSat.Cine { id = f[0], ce = f[1], portret = Cerc(f, 2), imagine = Cerc(f, 3) });
+            foreach (var f in All(fp, "lucru").Select(F))
+                prog.cine.Add(new ProgramSat.Cine { id = f[0], ce = f[1], fapta = f.Length > 2 ? f[2] : "" });
+            foreach (var f in All(fp, "azi").Select(F))
+                prog.azi.Add(new ProgramSat.Azi { cine = f[0], ramura = f[1], text = f.Length > 2 ? f[2] : "", semn = f.Length > 3 ? f[3] : "" });
+        }
 
         if (spec.TryGetValue("weather", out var wv)) Vreme(wv[0], mz, nav, log);
 
@@ -1012,7 +1047,8 @@ public static class SatBuilder
             var picioare = new GameObject("Personaj " + f[0]);
             picioare.transform.SetParent(spate, false);
             picioare.transform.position = Lume(P(f[2]), P(f[3]));
-            var s = Pune(dosar, az, f[0], picioare.transform, 20, false);
+            var vb = All(spec, "vorbeste").Select(F).FirstOrDefault(x => x[0] == f[0]);
+            var s = Pune(dosar, az, f[0], picioare.transform, 20, vb != null);
             s.transform.SetParent(picioare.transform, true);
             var ps = picioare.AddComponent<PersonajSat>();
             ps.de = P(f[5]);
@@ -1036,14 +1072,27 @@ public static class SatBuilder
             // a room with no night picture stays as lit as it is painted (the taproom, the shop): so do its people
             if (zn.noapte == null && vn == 0) ps.noaptea = Color.white;
             // someone to talk to (vorbeste=<id>|<name>): a click on them opens their talk (PovesteaSat)
-            var vb = All(spec, "vorbeste").Select(F).FirstOrDefault(x => x[0] == f[0]);
             if (vb != null)
             {
                 var tv = picioare.AddComponent<TintaSat>();
                 tv.nume = vb.Length > 1 ? vb[1] : f[0];
                 tv.loc = f[0];
                 tv.discutie = vb.Length > 2 && vb[2] != "" ? vb[2] : f[0];
-                s.gameObject.AddComponent<BoxCollider2D>();
+                // clicked on his own shape (not on the rectangle round him), and outlined on it, as in Act 1: a soft line at
+                // rest, so one sees who can be spoken with (Tools/img/contur_oameni.py)
+                FaraGauri(s.gameObject.AddComponent<PolygonCollider2D>());
+                if (az.ContainsKey(f[0] + "_contur"))
+                {
+                    var gl = Pune(dosar, az, f[0] + "_contur", picioare.transform, 19, false, Stralucire());
+                    gl.transform.position += Vector3.back * 0.01f;   // (over the shadow under his feet, which has the same order)
+                    gl.color = new Color(1f, 1f, 1f, 0f);
+                    gl.enabled = false;
+                    tv.straluciri.Add(gl);
+                    tv.vizibila = true;
+                    tv.aprinsa = 0.6f;
+                    tv.repaus = new Vector2(0.3f, zn.noapte == null && vn == 0 ? 0.3f : 0.2f);
+                }
+                else log.Append($"NO OUTLINE for {id}/{f[0]} (Tools/img/contur_oameni.py); ");
             }
         }
         // a place that talks (vorbeste= with a loc= id): its outline opens the talk

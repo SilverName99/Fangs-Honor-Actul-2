@@ -12,6 +12,9 @@ namespace FangsHonor.Interfata
     {
         public Action intra, iese, clic;
 
+        /// <summary>Whether a click would do something now (null: always). The cursor's fingertip lights only then.</summary>
+        public Func<bool> poate;
+
         /// <summary>How much it grows under the mouse (1 = it doesn't move).</summary>
         public float crestere = 1f;
 
@@ -50,6 +53,7 @@ namespace FangsHonor.Interfata
 
         void Update()
         {
+            if (m_Peste && clic != null && (poate == null || poate())) CursorJoc.Aprinde();
             if (crestere == 1f) return;
             if (!m_AreBaza)
             {

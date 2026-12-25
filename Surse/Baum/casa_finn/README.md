@@ -1,0 +1,18 @@
+# Finn la vatră, în hainele de piele (făcut, 25 decembrie 2026; propus de Claude)
+
+Imaginile stau doar pe PC (prin `.gitignore`); în git intră fișierul acesta și `finn_vatra.py`.
+
+Acasă, lângă foc, Finn era încă în zdrențele din Actul 1, deși în discuție, la câmp și pe drum poartă hainele de piele cusute de Miriam. Acum e la fel peste tot. Poza, locul, mărimea și lumina sunt cele din Actul 1; s-au schimbat doar hainele și părul, mai lung și ciufulit, ca în portretele lui de acum.
+
+- În joc: `finn_casa_finn_interior.png` (751×624, cât `hot_casa_finn_interior.png`, care rămâne aici), la 6–8 și de la 13.
+- **Replica lui s-a schimbat și ea**: „Și Miriam mi-a cusut haine noi, din piele de mistreț: păcat să le port doar prin sat.” Înainte spunea „nu le stric prin sat”, adică nu le poartă încă.
+- Alte imagini cu zdrențele: niciuna care să se vadă. `Assets/Art/Lovituri/Finn_Atac.png` e a unei abilități vechi, pe care n-o mai are nimeni.
+
+**Cum s-a făcut:** Nano Banana 3, 2K, 5:4, două editări cu mască, 1,5 credite (`generate/`). Imaginea din Actul 1 a mers pe gri (`finn_vatra_intrare.png`), cu tot ce e alb în mască de repictat; mâinile și bățul au rămas neatinse. Referințe: A-pose-ul din Actul 2 (`Surse/Echipament/finn_apose_actul2.png`), portretul din discuții și Finn șezând, din tabără (`Assets/Art/Tabara/Oameni/finn_sac.png`).
+
+1. Hainele și părul (`finn_vatra_nano_1.png`):
+
+   > Image 1 is a painted game character: a young man crouching and poking a fire with a stick, lit by warm firelight that comes from the left. Repaint only what is inside the mask: the very same man, in the very same pose, but dressed in the outfit of images 2, 3 and 4, which show the same man in his new clothes, instead of the rags he wears now. The outfit: a dark rust-brown tunic of patched boar leather, sewn together with thick orange-brown stitches; its hood lying down in soft folds on his shoulders and upper back; layered leather caps with stitched edges over the shoulder; a leather strap running across his chest with three small throwing knives in their loops; long leather sleeves that end in laced leather bracers reaching down to the wrists on both arms; a leather belt with a small pouch at the hip; the short split skirt of the tunic falling between his bent legs and behind him; patched leather trousers with the same orange-brown stitches over the knees; tall leather boots wound with crossed leather straps, with plain leather toes. His hair as in image 3: longer, tousled, wavy brown hair with loose strands over the forehead; short brown stubble and a small healing scratch on the cheek. No scarf, no rags, no frayed hanging strips, no torn hole at the knee, no bare forearms, no blood stains. Keep exactly as in image 1: the crouch, the place, size and tilt of the head, his look down to the left, his face, both hands, the stick, the height and place of both knees, both feet on the same spots, the size of the whole figure, the warm orange rim of firelight on the left edges and the soft shade on the right. (…) The flat plain grey background stays exactly the same flat grey: no floor, no shadow on the ground, no fire, no glow, no text.
+
+2. Două locuri (`finn_vatra_nano_2.png`): la șoldul stâng, teaca cu cuțite din A-pose în locul unei pungi, iar spatele tunicii întreg, cu tivul cusut, în locul unuia zdrențuit.
+3. `python Surse/Baum/casa_finn/finn_vatra.py`: teaca, scurtată ca în A-pose; tăiat de pe gri (`Tools/img/de_pe_gri.py`); lumina focului pe marginile dinspre vatră, la tăria celei din Actul 1. Apoi `Tools/img/sat_imagini.py Surse/Baum/casa_finn_interior.txt Assets/Art/Baum/CasaFinnInterior`.

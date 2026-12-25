@@ -687,6 +687,11 @@ Decis de autor:
   - Oamenii stau în spatele meselor, băncilor și stâlpilor din față, ca în Actul 1. În camerele fără imagine de noapte nu se mai întunecă.
   - Drumurile fără clădire au nume pe plăcuțe de lemn: „Spre pădure”, „Spre marginea satului”, „Spre sat”.
   - Issem și Hagen au portretele din Actul 1, iar dimineața Finn e la câmp, după programul lui.
+- **Satul răspunde la mouse** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**, după studiul interfeței satului; cifrele sunt PROVIZORII):
+  - cine are ceva de spus are un contur fin, pe forma lui (mai slab noaptea, puțin mai tare în ceață), și se apasă pe el; cardul spune cine e, până când e acolo și ce face clicul. Cardul unui loc arată cât faci până acolo și la ce oră ajungi, apoi cine e acolo la ora aceea, până când, ce vinde sau ce are de lucru. O cameră goală spune unde e omul ei. Vârful mănușii se aprinde doar unde un clic face ceva;
+  - în discuții, lista de răspunsuri se derulează lângă bara subțire a Actului 1, „La revedere.” rămâne mereu la vedere, ce ai mai întrebat e stins, iar plăcuța de pe ramă arată monedele și ora când o alegere le schimbă; butoanele de la „Dormi” spun până când și câtă viață;
+  - rândul de sus e pe pergament. Înainte de clic, ceasul arată și ora la care ajungi; un clic pe el sau pe zilele convoiului deschide **„Ziua de azi”**: ziua, convoiul, ce e de făcut azi în sat și așteptatul, o oră sau până seara. Pagina se deschide și singură, după o noapte de somn;
+  - cât ții apăsat Tab, sau după un clic pe numele locului, se vede tot satul deodată: numele locurilor, fețele celor de acolo, semnele „!” și „?”.
 - **Textele sigur greșite și numele de la sătuc** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Satuc/README.md`, iar numele, cu variante, în `poveste_de_verificat.md`):
   - sătucul se numește **Rast**; oamenii lui: Boierul Dobromir, Berta (hangița), Bătrânul Odo (grăjdarul), Frida (crescătoarea), Tessa (arcașa) și fratele ei, Colm;
   - Roderick și Bram pot fi chemați abia după harta Kaiei; „Vino cu noi, Kaia.” nu mai taie celelalte răspunsuri; Finn și Bram nu mai știu de plecare înainte să vorbești cu Elian;

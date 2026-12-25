@@ -86,7 +86,7 @@ namespace FangsHonor.Sat
         {
             var nav = SatNavigare.Instanta;
             var v = nav != null ? nav.Curenta : null;
-            bool arata = v != null && nav.cam != null && !m_Ui.HudAscuns && !PanouEveniment.Deschis && !TaberaNoptii.Deschisa;
+            bool arata = v != null && nav.cam != null && !m_Ui.HudAscuns && !PanouEveniment.Deschis && !TaberaNoptii.Deschisa && !m_Ui.SePriveste;
             m_Grup.alpha = arata ? 1f : 0f;
             if (!arata) return;
             if (v != m_Vedere)

@@ -107,6 +107,9 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | popas | oprirea de seară, unde se face tabăra: „Până la popas: 8 ore” | etapă |
 | La drum | plecarea din tabără, în zori | Porniți, Plecați |
 | Dormi | somnul: „Dormi 2 ore”, „Dormi”, apoi „Ai dormit 6 ore.” | Dormiți, Odihniți-vă |
+| Ziua de azi | pagina de la un clic pe ceas: ziua, convoiul, ce e de făcut azi în sat | Agenda, Programul |
+| Așteaptă aici | în „Ziua de azi”: „o oră”, „până seara”; așteptatul nu vindecă | Odihnă |
+| Privire de ansamblu | tot satul deodată, cât ții apăsat Tab: cine e în fiecare loc | Hartă (a satului) |
 | La luptă | butonul care pornește o luptă | Luptați |
 | Fugi; „Am fugit”; „(Fugim.)” | butonul din luptă; cum se povestește; alegerea de pe drum | Fugiți, Ați fugit |
 | Victorie!; Înfrângere | sfârșitul luptei | Victorie (fără semn) |

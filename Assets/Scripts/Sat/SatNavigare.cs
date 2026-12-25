@@ -200,7 +200,9 @@ namespace FangsHonor.Sat
 
             bool peUi = InterfataSat.MouseTest == null && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             Vector2 p = cam.ScreenToWorldPoint(InterfataSat.Mouse);
-            Sub(peUi ? null : CeEsteLa(p));
+            var placuta = interfata != null ? interfata.SubPlacuta : null;   // (Tab: the plates are pressed as their places)
+            Sub(peUi ? null : placuta != null ? placuta : CeEsteLa(p));
+            if (m_Sub != null) Interfata.CursorJoc.Aprinde();
 
             if (mouse.leftButton.wasPressedThisFrame && m_Sub != null && !peUi)
                 Clic(m_Sub);
@@ -208,6 +210,7 @@ namespace FangsHonor.Sat
             if ((k != null && k.escapeKey.wasPressedThisFrame) || mouse.rightButton.wasPressedThisFrame)
             {
                 if (m_Sector != null && m_Sector.InchideCardul()) return;
+                if (interfata != null && interfata.InchidePrivirea()) return;
                 Inapoi();
             }
         }
@@ -219,16 +222,18 @@ namespace FangsHonor.Sat
             if (m_Sub != null) m_Sub.Sub = false;
             m_Sub = t;
             if (t != null) t.Sub = true;
+            if (interfata != null) interfata.OreSub = m_Sector != null ? 0f : CineEUnde.Drumul(t);
             if (m_Sector != null)
             {
                 m_Sector.Sub(t);
                 if (interfata != null && interfata.LiberaPentru(t == null, lasat)) interfata.Fisa(t != null ? t.nume : null, m_Sector.FisaScurta(t));
                 return;
             }
-            if (interfata == null || !interfata.LiberaPentru(t == null, lasat)) return;
-            if (SpreAltaris(t)) interfata.Fisa(t.nume, "<i>Un clic: pornești spre Altaris.</i>");   // (no longer a long way off: whoever read that never clicked)
-            else interfata.Fisa(t);
+            if (interfata != null && interfata.LiberaPentru(t == null, lasat)) interfata.Fisa(t);
         }
+
+        /// <summary>What is under the mouse is looked at again (its card comes or goes).</summary>
+        public void SubDinNou() => Sub(null);
 
         /// <summary>What can be clicked at a point: of all the pieces there, the one drawn in front.</summary>
         public TintaSat CeEsteLa(Vector2 p)
@@ -244,6 +249,7 @@ namespace FangsHonor.Sat
                 if (ps != null && !ps.Aici) continue;
                 var sr = c.GetComponent<SpriteRenderer>();
                 int o = sr != null ? sr.sortingOrder : 0;
+                if (ps != null) o += 31000;   // someone stands in front of the door or the way behind him, whose outline is drawn over all
                 if (o > ordine)
                 {
                     ordine = o;
@@ -265,6 +271,7 @@ namespace FangsHonor.Sat
             if (!string.IsNullOrEmpty(t.discutie) && string.IsNullOrEmpty(t.vedere))
             {
                 if (!PovesteaSat.Deschide(t.discutie)) interfata?.Mesaj(t.nume, "Acum nu are nimic de spus.");
+                else if (t.GetComponent<PersonajSat>() != null) Povestea.Pune(CineEUnde.SemnVazut + t.discutie);
                 return;
             }
             string blocat = t.blocat?.Invoke();
@@ -282,11 +289,12 @@ namespace FangsHonor.Sat
                 else interfata?.Mesaj(t.nume, "Până acolo e cale lungă.");
                 return;
             }
-            Schimba(v, t, true);
+            Schimba(v, t, !CineEUnde.EInapoi(t));   // (the way back to the village takes no time, as "Înapoi")
         }
 
-        // the great road at Rast, once they have what to ride on
-        static bool SpreAltaris(TintaSat t) => t != null && t.loc == "apus" && Povestea.Are("animale");
+        /// <summary>The great road at Rast, once they have what to ride on: a click sets out (the card says so, and no longer that it
+        /// is a long way off: whoever read that never clicked).</summary>
+        public static bool SpreAltaris(TintaSat t) => t != null && t.loc == "apus" && Povestea.Are("animale");
 
         // For now the game stops here (its true end is the author's to choose): told over the painting of the group riding away
         // (Resources/Evenimente/mari), in the interface's own words. On the painting are Vale and Finn on the zimbrac and Brother
@@ -353,7 +361,10 @@ namespace FangsHonor.Sat
             if (ambianta != null) ambianta.Pasi(intra ? spre.interior : din.interior);
             // the way there takes time, as in Act 1 (going back out does not): the hour moves on quickly
             if (intra && spre.minute > 0f && TimpSat.Momentul != null)
+            {
                 TimpSat.Momentul.AvanseazaOra(spre.minute / 60f, 0.6f);
+                interfata?.Trecut(spre.minute / 60f);
+            }
             Arata(spre);
             Incadreaza(Vector2.zero, 1f);
             yield return null;
