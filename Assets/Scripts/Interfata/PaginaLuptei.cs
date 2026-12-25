@@ -10,7 +10,7 @@ namespace FangsHonor.Interfata
     /// <summary>
     /// The page at a fight's end, on Act 1's small panel made larger (ui_panou, the board of "Dormi"), over the darkened
     /// fight: how it ended and how long it took; each of the group with his face, his health now against the health he
-    /// came with, his armour and a word ("neatins", "a pierdut 8 viață", "a căzut"); the loot, or what was lost; the
+    /// came with, his armour and a word ("neatins", "−8 viață", "a căzut"); the loot, or what was lost; the
     /// items used; and one button. Enter and Space press it too. Up to six in the group.
     /// </summary>
     public class PaginaLuptei : MonoBehaviour
@@ -18,7 +18,7 @@ namespace FangsHonor.Interfata
         const float k = 1.38f;                       // against the small panel's 860 × 669.2
         const float k_L = 860f * k, k_H = 669.2f * k;
         const float k_Lat = 900f;                    // the inside's width
-        const float k_Sus = 188f, k_Jos = 106f;      // the parchment's free part: from the top, from the bottom
+        const float k_Sus = 202f, k_Jos = 106f;      // the parchment's free part: from the top (under the ribbon's ends), from the bottom
         const float k_Buton = 96f;
 
         static Color Maro => FonturiActul1.Maro;
@@ -71,23 +71,33 @@ namespace FangsHonor.Interfata
 
             // measured first, so the page sits in the middle of the parchment however many are in the group
             float rand = m_R.oameni.Count > 4 ? 46f : 54f;
-            var tx = Ui.Text("Text", m_Corp, Ui.Legat(m_R.text), 23f, Maro, TextAlignmentOptions.Top, m_F);
+            var tx = Ui.Cerneala(Ui.Text("Text", m_Corp, Ui.Legat(m_R.text), 23f, Maro, TextAlignmentOptions.Top, m_F), 0.12f);
             float hText = tx.GetPreferredValues(tx.text, k_Lat - 40f, 400f).y + 4f;
             bool prada = m_R.prada.Count > 0, pierderi = m_R.pierderi.Count > 0, folosite = m_R.folosite.Count > 0;
             const float antet = 32f;
-            float nota = prada && !string.IsNullOrEmpty(m_R.notaPrada) ? 24f : 0f;
-            float total = hText + 8f + antet + rand * m_R.oameni.Count
+            float notaGrup = string.IsNullOrEmpty(m_R.notaGrup) ? 0f : 26f, nota = prada && !string.IsNullOrEmpty(m_R.notaPrada) ? 24f : 0f;
+            float total = hText + 8f + antet + rand * m_R.oameni.Count + notaGrup
                         + (prada ? 8f + antet + 50f + nota : 0f) + (pierderi ? 8f + antet + 30f : 0f) + (folosite ? 8f + antet + 28f : 0f) + 10f + k_Buton;
+            // more to say than there is room for: the group's rows stand closer and, if that is not enough, without their heading
+            int cati = Mathf.Max(1, m_R.oameni.Count);
+            float mic = (rand - 35f) * cati;
+            bool antetGrup = total - inaltime <= mic;
+            if (!antetGrup) total -= antet;
+            float scade = Mathf.Clamp(total - inaltime, 0f, mic);
+            rand -= scade / cati;
+            total -= scade;
             float y = Mathf.Max(0f, (inaltime - total) * 0.5f);
             Ui.Pune(tx.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_Lat - 40f, hText), new Vector2(0f, -y));
             y += hText + 8f;
 
-            Antet("Grupul", ref y, antet);
+            if (antetGrup) Antet("Grupul", ref y, antet);
             foreach (var o in m_R.oameni)
             {
                 Rand(o, y, rand);
                 y += rand;
             }
+            if (notaGrup > 0f) Linie(m_R.notaGrup, y, notaGrup, MaroStins, m_FI);
+            y += notaGrup;
             if (prada)
             {
                 y += 8f;
@@ -119,7 +129,7 @@ namespace FangsHonor.Interfata
 
         TextMeshProUGUI Scris(string s, float marime, Color c, TMP_FontAsset f, float x, float y, float w, float h, TextAlignmentOptions al)
         {
-            var t = Ui.Text("Text", m_Corp, s, marime, c, al, f);
+            var t = Ui.Cerneala(Ui.Text("Text", m_Corp, s, marime, c, al, f), f == m_FB ? 0.06f : 0.16f);   // (dark on parchment, as Pergament.Scrie)
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.enableAutoSizing = true;   // one too long for its place is set smaller, on one line
             t.fontSizeMax = marime;
@@ -174,21 +184,33 @@ namespace FangsHonor.Interfata
                 Ui.Pune(sc.rectTransform, Vector2.up, new Vector2(0f, 0.5f), new Vector2(24f, 24f), new Vector2(596f, mij));
                 Scris($"{o.armura}/{o.armuraMax}", 19f, Maro, m_F, 626f, y, 54f, h, TextAlignmentOptions.MidlineLeft);
             }
-            var (cuvant, rau) = Cuvantul(o);
-            Scris(cuvant, 18f, rau ? Rosu : MaroStins, m_FI, 686f, y, k_Lat - 690f, h, TextAlignmentOptions.MidlineRight);
+            var (pierdut, stari) = Cuvantul(o);
+            const float lat = k_Lat - 690f;
+            bool amandoua = pierdut != "" && stari != "";
+            var cum = Scris(amandoua ? $"{pierdut}, {stari}" : pierdut + stari, 18f, o.cazut || stari != "" ? Rosu : MaroStins, m_FI, 686f, y, lat, h, TextAlignmentOptions.MidlineRight);
+            if (amandoua && cum.GetPreferredValues(cum.text).x > lat * 1.2f)   // too small to read on one line: one under the other
+            {
+                cum.text = $"{pierdut}\n{stari}";
+                cum.lineSpacing = -10f;   // (close together: the rows of a full page stand close too)
+            }
         }
 
-        static (string, bool) Cuvantul(RaportLupta.Om o)
+        // what he lost in it and how he comes out of it, in words (either may be empty)
+        static (string pierdut, string stari) Cuvantul(RaportLupta.Om o)
         {
-            var s = new List<string>();
+            bool doi = o.fisa != null && o.fisa.nume.Contains(" și ");
+            string a = doi ? "au" : "a";
             int viata = o.viataInainte - o.viata, armura = o.armuraInainte - o.armura;
-            if (o.cazut) s.Add(o.ridicat ? "a căzut, l-am ridicat" : "a căzut, s-a ridicat");
-            else if (viata > 0) s.Add(armura > 0 ? $"−{viata} viață, −{armura} armură" : $"a pierdut {viata} viață");
-            else if (armura > 0) s.Add($"a pierdut {armura} armură");
-            else if (viata < 0) s.Add($"+{-viata} viață");
+            string pierdut = "";
+            if (o.cazut) pierdut = o.ranaGrea ? $"{a} căzut" : o.ridicat ? $"{a} căzut, {(doi ? "i-am" : "l-am")} ridicat" : $"{a} căzut, {(doi ? "s-au" : "s-a")} ridicat";
+            else if (viata > 0) pierdut = armura > 0 ? $"−{viata} viață, −{armura} armură" : $"−{viata} viață";
+            else if (armura > 0) pierdut = $"−{armura} armură";
+            else if (viata < 0) pierdut = $"+{-viata} viață";
+            var s = new List<string>();
+            if (o.ranaGrea) s.Add("rană grea");
             if (o.sangereaza) s.Add("sângerează");
-            if (o.otravit) s.Add("e otrăvit");
-            return s.Count == 0 ? ("neatins", false) : (string.Join(", ", s), o.cazut || o.sangereaza || o.otravit);
+            if (o.otravit) s.Add(doi ? "otrăviți" : "e otrăvit");
+            return (pierdut == "" && s.Count == 0 ? (doi ? "neatinși" : "neatins") : pierdut, string.Join(", ", s));
         }
 
         // the loot on one line: each thing with its picture; more of them than fit (a garrison's stores), all a little smaller

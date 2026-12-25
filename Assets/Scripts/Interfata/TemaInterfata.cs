@@ -133,6 +133,7 @@ namespace FangsHonor.Interfata
 
         [Header("Vremea")]
         public Sprite vremeSenin;
+        public Sprite vremeSeninNoapte;
         public Sprite vremeCeata;
         public Sprite vremePloaie;
         public Sprite vremeTorentiala;
@@ -159,6 +160,9 @@ namespace FangsHonor.Interfata
         public Sprite starePrinsInSomn;
         [Tooltip("Flămând: s-a culcat fără rație (pe fețele grupului, în afara luptei).")]
         public Sprite stareFlamand;
+        [Tooltip("Rană grea: a căzut într-o luptă (pe fețele grupului, în afara luptei). Goală: pansamentul.")]
+        public Sprite stareRanaGrea;
+        public Sprite RanaGrea => stareRanaGrea != null ? stareRanaGrea : iconPansament;
         [Tooltip("Riposta lui Roderick: răspunde cu lovitura lui celui care îl lovește de aproape.")]
         public Sprite stareRiposta;
         [Tooltip("Atac în plus (Strigătul Străjii).")]
@@ -222,6 +226,6 @@ namespace FangsHonor.Interfata
         public TMP_FontAsset FontTitlu => fontTitlu != null ? fontTitlu : font;
 
         /// <summary>The weather icon for the weather index of <c>MomentulZilei</c> (senin, ceață, ploaie, torențială).</summary>
-        public Sprite Vreme(int i) => i switch { 1 => vremeCeata, 2 => vremePloaie, 3 => vremeTorentiala, _ => vremeSenin };
+        public Sprite Vreme(int i, bool noapte = false) => i switch { 1 => vremeCeata, 2 => vremePloaie, 3 => vremeTorentiala, _ => noapte && vremeSeninNoapte != null ? vremeSeninNoapte : vremeSenin };
     }
 }

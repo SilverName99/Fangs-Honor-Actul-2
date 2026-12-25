@@ -232,7 +232,7 @@ namespace FangsHonor.Sat
             Tava.Pune(t, "Tabara/varf" + coada, varf - 13f, h - 4f, 26f, 18f);
             var info = TreburiTabara.Toate[m_Treburi[e.m]];
             Tava.Desen(t, Iconita(info.icon), new Rect(w / 2f - k_Desen / 2f, 8f, k_Desen, k_Desen), ales ? Color.white : Tava.Rgb(221, 224, 232));
-            if (flamand) Semn(t, m_Tema.stareFlamand, w / 2f + 40f, 78f);
+            if (flamand || e.m.noptiRanaGrea > 0) Semn(t, flamand ? m_Tema.stareFlamand : m_Tema.RanaGrea, w / 2f + 40f, 78f);
             m_T.Rand(t, Numele(e.m), m_T.fb, 22f, ales ? Tava.Aur : Tava.Crem, w / 2f, 8f + k_Desen + 15f, 0.5f);
             m_T.Rand(t, e.vorba, m_T.f, 20f, Culoarea(e.fel), w / 2f, 8f + k_Desen + 39f, 0.5f);
             Mouse_(LaMouse.Buton(t.gameObject, ales ? 1f : 1.03f), e.m);
@@ -251,7 +251,7 @@ namespace FangsHonor.Sat
         static void Moale(RectTransform t, string piesa, float w, float h, float afara, Color c, float maiJos) =>
             Tava.Pune(t, piesa, -afara, -afara + maiJos, w + 2f * afara, h + 2f * afara, c, true).pixelsPerUnitMultiplier = 1f;
 
-        // a small sign at the corner of the drawing: the empty bowl of who goes to sleep hungry
+        // a small sign at the corner of the drawing: the empty bowl of who goes to sleep hungry, else his heavy wound
         static void Semn(RectTransform t, Sprite s, float x, float y)
         {
             if (s == null) return;

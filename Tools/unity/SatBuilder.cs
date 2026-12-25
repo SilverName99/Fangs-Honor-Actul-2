@@ -1230,7 +1230,8 @@ public static class SatBuilder
                 hs.taberaCampTrepied = f.Length > 9 && f[9].Length > 0 ? Img(f[9]) : null;   // the tripod over the flames
                 hs.taberaUmbra = f.Length > 10 && f[10].Length > 0 ? Img(f[10]) : null;      // the shadow under a bedroll
                 // each of the group at the camp: <prefix>_sta.png, _sta_ploaie, _adoarme, _doarme, _doarme_ploaie; on his own
-                // bedroll (the fourth field, another prefix): _sta, _sta_ploaie, _doarme, _doarme_ploaie
+                // bedroll (the fourth field, another prefix): _sta, _sta_ploaie, _doarme, _doarme_ploaie, and, for whoever
+                // has them, _dimineata, _dimineata_ploaie
                 hs.taberaOameni.Clear();
                 foreach (var line in All(spec, "sector_tabara_om"))
                 {
@@ -1242,8 +1243,14 @@ public static class SatBuilder
                         return File.Exists(png) ? Img(png, !nou) : null;
                     }
                     Sprite Saltea(string stare) => nou ? Img(o[3] + "_" + stare + ".png", true) : null;
+                    Sprite Zori(string stare)
+                    {
+                        string png = nou ? o[3] + "_" + stare + ".png" : "";
+                        return File.Exists(png) ? Img(png, true) : null;   // (not everybody has one)
+                    }
                     hs.taberaOameni.Add(new Calatoria.OmLaTabara { nume = o[0], sta = Om("sta"), staPloaie = Om("sta_ploaie"), adoarme = Om("adoarme"), doarme = Om("doarme"), doarmePloaie = Om("doarme_ploaie"), sac = Om("sac"), sacDoarme = Om("sac_doarme"), loc = o.Length > 2 ? o[2] : null,
-                        salteaSta = Saltea("sta"), salteaStaPloaie = Saltea("sta_ploaie"), salteaDoarme = Saltea("doarme"), salteaDoarmePloaie = Saltea("doarme_ploaie") });
+                        salteaSta = Saltea("sta"), salteaStaPloaie = Saltea("sta_ploaie"), salteaDoarme = Saltea("doarme"), salteaDoarmePloaie = Saltea("doarme_ploaie"),
+                        salteaDimineata = Zori("dimineata"), salteaDimineataPloaie = Zori("dimineata_ploaie") });
                 }
                 // the places at the fire, in the drawing order; the row "foc" parts those behind it from those before it
                 var dupaFoc = new HashSet<string>();
@@ -1261,7 +1268,8 @@ public static class SatBuilder
                 if (spec.TryGetValue("sector_tabara_iconite", out var ti) && Directory.Exists(ti[0]))
                     foreach (var png in Directory.GetFiles(ti[0], "*.png").OrderBy(x => x))
                         hs.taberaIconite.Add(Img(png.Replace('\\', '/'), true));
-                log.Append($"night camp, {hs.taberaOameni.Count} people at it, {hs.taberaIconite.Count} icons; ");
+                int zori = hs.taberaOameni.Count(x => x.salteaDimineata != null), zoriUzi = hs.taberaOameni.Count(x => x.salteaDimineataPloaie != null);
+                log.Append($"night camp, {hs.taberaOameni.Count} people at it{(zori + zoriUzi > 0 ? $" ({zori} with a picture of the morning, {zoriUzi} in the rain)" : "")}, {hs.taberaIconite.Count} icons; ");
             }
             // what happens on the road (Surse/Drum/evenimente.txt)
             if (spec.TryGetValue("evenimente", out var ev))

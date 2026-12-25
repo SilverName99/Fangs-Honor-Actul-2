@@ -23,6 +23,8 @@ namespace FangsHonor.Lupta
             public bool cazut, ridicat;
             /// <summary>He leaves the fight with a wound that still bleeds, or poisoned.</summary>
             public bool sangereaza, otravit;
+            /// <summary>He leaves it with a heavy wound: he fell in it, or in one before.</summary>
+            public bool ranaGrea;
         }
 
         public class Lucru
@@ -39,6 +41,8 @@ namespace FangsHonor.Lupta
         /// <summary>How many minutes of the day the fight took.</summary>
         public int minute;
         public readonly List<Om> oameni = new List<Om>();
+        /// <summary>A line under them: what a word said there means (the heavy wound, and how it passes).</summary>
+        public string notaGrup;
         /// <summary>How many foes there were, and those of them who ran: beaten, but what they had went with them.</summary>
         public int inamici;
         public readonly List<FisaLuptator> fugiti = new List<FisaLuptator>();

@@ -36,26 +36,29 @@ namespace FangsHonor.Sat
         const string k_Rupta = "Bariera e ruptă, iar cei care o țineau nu s-au mai ridicat. Focul de pe mal e stins. Poarta palisadei e închisă. Dinăuntru se aud glasuri: zdrobitorul nu e singur.";
         const string k_NoapteaRegula = "E noapte: cei din palisadă dorm și își pierd prima tură. Noi, nedormiți, țintim mai prost.";
         const string k_NoapteaRupta = "E noapte, dar de data asta acolo nu doarme nimeni. Noi, nedormiți, țintim mai prost.";
-        const string k_Raniti = "Cel mult jumătate din viață: ", k_Obositi = "Obosiți: ", k_Sfat = "O noapte de odihnă ar schimba lupta.";
+        const string k_Raniti = "Cel mult jumătate din viață: ", k_Obositi = "Oboseală: ", k_Sfat = "O noapte de odihnă ar schimba lupta.";
+        const string k_RaniGrele = "Răni grele: ", k_RaniAmandoua = "Răni grele și cel mult jumătate din viață: ", k_SfatOblojire = "O noapte la foc, cu Oblojirea lui Elian, ar schimba lupta.";
 
         /// <summary>The panel's text: what is seen (<paramref name="ziua"/> = by day, with the barrier standing), the night's
         /// rule, and who of ours is hurt or tired (their names, null or empty = nobody).</summary>
-        public static string Panoul(string ziua, bool rupta, bool noaptea, string raniti, string obositi)
+        public static string Panoul(string ziua, bool rupta, bool noaptea, string raniti, string obositi, string raniGrele = null)
         {
             string t = rupta ? k_Rupta : noaptea ? k_Noaptea : ziua;
             if (noaptea) t += "\n\n" + (rupta ? k_NoapteaRupta : k_NoapteaRegula);
-            if (string.IsNullOrEmpty(raniti) && string.IsNullOrEmpty(obositi)) return t;
+            bool grele = !string.IsNullOrEmpty(raniGrele), aceiasi = grele && raniGrele == raniti;   // (after a defeat: all of them, twice)
+            if (string.IsNullOrEmpty(raniti) && string.IsNullOrEmpty(obositi) && !grele) return t;
             t += "\n\n";
-            if (!string.IsNullOrEmpty(raniti)) t += $"{k_Raniti}{raniti}. ";
+            if (grele) t += $"{(aceiasi ? k_RaniAmandoua : k_RaniGrele)}{raniGrele}. ";
+            if (!string.IsNullOrEmpty(raniti) && !aceiasi) t += $"{k_Raniti}{raniti}. ";
             if (!string.IsNullOrEmpty(obositi)) t += $"{k_Obositi}{obositi}. ";
-            return t + k_Sfat;
+            return t + (grele ? k_SfatOblojire : k_Sfat);
         }
 
         /// <summary>The choice to attack.</summary>
         public static string Ataca(bool rupta, bool noaptea) => rupta ? "(Atacăm palisada.)" : noaptea ? "(Atacăm acum, pe întuneric.)" : "(Atacăm garnizoana.)";
 
         const string k_Urmare = "Scoatem armele. Cel de la barieră se ridică rânjind. „Ia uite cine-a venit! Pui de om, cu fier în mână.” Cei de la foc sar la arme. Zdrobitorul se trage în poarta palisadei și se uită.";
-        const string k_UrmareUnchiul = "Unchiul scuipă într-o parte. „Podul ăla l-am trecut o dată, la dus. Mâncam un măr. Acum îi cer voie unui orc.”";
+        const string k_UrmareUnchiul = "Unchiul scuipă într-o parte. „Podul ăsta l-am trecut o dată, când am plecat la Strajă. Mâncam un măr. Acum îi cer voie unui orc.”";
         const string k_UrmareNoaptea = "Ne apropiem pe lângă râu, pe întuneric. „Hei! Cine-i acolo?! Sus! Sus, toți!” Cei de la foc sar la arme. Din palisadă nu răspunde nimeni.";
         const string k_UrmareRupta = "Trecem peste bariera ruptă. Poarta palisadei se dă de perete înainte s-o atingem. „Hrr. V-ați întors.”";
 

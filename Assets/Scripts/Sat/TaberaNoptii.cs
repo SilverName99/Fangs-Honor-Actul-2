@@ -405,7 +405,7 @@ namespace FangsHonor.Sat
             var elian = Cu("Fratele Elian");
             if (elian != null)
             {
-                if (m_Membri.Any(m => m.viata < m.ViataMax * 3 / 4)) Pune(elian, Treaba.Oblojirea);
+                if (m_Membri.Any(m => m.viata < m.ViataMax * 3 / 4 || m.noptiRanaGrea > 0)) Pune(elian, Treaba.Oblojirea);
                 else if (m_Membri.Any(m => (m.obosit && m.noptiFlamand < TreburiTabara.FlamandObosit) || m.noptiSangerare > 0 || m.noptiOtrava > 0)) Pune(elian, Treaba.Musetel);
             }
             if (Grupul.Ratii < m_Membri.Count * 2)
@@ -414,7 +414,7 @@ namespace FangsHonor.Sat
                 else if (Cu("Finn") != null && Grupul.Ratii > 0) Pune(Cu("Finn"), Treaba.LaCeaun);
             }
             if (Cu("Bram") != null && m_Membri.Any(m => m.armura < m.ArmuraMax)) Pune(Cu("Bram"), Treaba.Nicovala);
-            if (Cu("Roderick") != null) Pune(Cu("Roderick"), Treaba.StrajaVeteranului);
+            if (Cu("Roderick") != null && TreburiTabara.DeCeNu(Cu("Roderick"), Treaba.StrajaVeteranului) == null) Pune(Cu("Roderick"), Treaba.StrajaVeteranului);
             if (Grupul.Lemne < 2 && liberi.Count > 0) Pune(liberi.OrderByDescending(TreburiTabara.PricepereLemne).First(), Treaba.Lemne);
         }
 

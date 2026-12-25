@@ -18,6 +18,7 @@ namespace FangsHonor.Sat
         {
             public int viata, odihna, armura;   // his life then; how much of it his rest gave him; the armour mended by the fire
             public bool obosit, eraObosit, ranit;
+            public bool ranaGrea, inchisa;   // his heavy wound still there; closed tonight by Elian
         }
 
         public readonly bool foc, ceaun;
@@ -63,6 +64,7 @@ namespace FangsHonor.Sat
                 var info = TreburiTabara.Toate[treburi[m]];
                 int nopti = flamanzi.Contains(m) ? m.noptiFlamand + 1 : 0, v = m.viata, cat = 0;
                 if (m.Viu && nopti < TreburiTabara.FlamandNeoblojit) v = Mathf.Min(m.ViataMax, v + oblojire);
+                bool oblojit = Are(Treaba.Oblojirea) && nopti < TreburiTabara.FlamandNeoblojit;
                 bool doarme = info.odihneste && nopti == 0;
                 if (doarme) cat = (foc ? TreburiTabara.OdihnaCuFoc : TreburiTabara.OdihnaFaraFoc) + (ultimul ? TreburiTabara.DormMaiBine : 0);
                 if (nopti > 0) cat -= TreburiTabara.Flamand;
@@ -74,6 +76,8 @@ namespace FangsHonor.Sat
                     armura = doarme && foc ? Mathf.Min(TreburiTabara.OdihnaArmura, Mathf.Max(0, m.ArmuraMax - m.armura)) : 0,
                     eraObosit = m.obosit,
                     ranit = !ceai && (m.noptiSangerare > 1 || m.noptiOtrava > 1),
+                    ranaGrea = !oblojit && m.noptiRanaGrea > 1,
+                    inchisa = oblojit && m.noptiRanaGrea > 0,
                 };
                 om.odihna = doarme ? Mathf.Max(0, om.viata - v) : 0;
                 bool deFoame = nopti >= TreburiTabara.FlamandObosit;
@@ -132,7 +136,7 @@ namespace FangsHonor.Sat
                 if (l.Count > 0) rele.Add(l.Count == 1 ? $"{TreburiTabara.Nume(l)}: {Cum(l[0], unul, mai)}" : l.Count == oameni.Count ? "toți " + mai : $"{l.Count} {mai}");
             }
             Rele(oameni.Where(x => x.Value.obosit).Select(x => x.Key), "obosit", "obosiți");
-            Rele(oameni.Where(x => x.Value.ranit).Select(x => x.Key), "rănit urât", "răniți urât");
+            Rele(oameni.Where(x => x.Value.ranit || x.Value.ranaGrea).Select(x => x.Key), "rănit urât", "răniți urât");
             return (bune, rele);
         }
     }

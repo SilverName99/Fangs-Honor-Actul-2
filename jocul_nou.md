@@ -353,6 +353,7 @@ Decis de autor:
     - Cine e de strajă rămâne treaz. La „Dormi”, noaptea se închide o clipă peste tabără (**propus de Claude**).
     - Desenul de pe buton merge cu vorbele: cortul la „Dormi”, bocancii la „La drum, în zori”, sabia la „La luptă”.
     - Kaia și Ember au încă imaginile vechi. Acum Kaia nu merge cu grupul.
+    - **Dimineața, fiecare e la ale lui** (cerut de autor, 25 decembrie 2026; făcut, 26 decembrie 2026, în tura de noapte; ce face fiecare, **propus de Claude**): Vale își strânge cureaua cizmei, Fratele Elian se roagă, cu cădelnița mică din Actul 1 în față, Finn se întinde și cască, Roderick își strânge ranița, gata înaintea tuturor, Bram își leagă basmaua, Tessa își împletește coada. Fiecare are și perechea pe ploaie, sub manta. Imaginile iau locul celor adormite în ceața zorilor. Kaia și Ember rămân ca seara. Rețeta: `Surse/Tabara/v3/DIMINEATA.md`.
     - Eticheta cu treaba fiecăruia, deasupra lui, vine cu panoul ales de autor („Pe rând, la foc”).
   - **Fiecare personaj vine cu sacul lui de dormit sau cu cortul lui** (cerut de autor): cum stă lângă foc, cu semi-spatele spre cameră, și cum doarme, amândouă și pe ploaie. Primul e Vale, cu 4 imagini.
 
@@ -397,13 +398,14 @@ Decis de autor:
   - șansa unui atac pe noapte, fără strajă: 20% în pădure, 15% pe podiș, 10% în loc deschis;
   - fără foc se dublează, pe ploaie e de 0,8 ori;
   - o strajă obișnuită o înmulțește cu 0,45, iar straja veteranului și ultimul de strajă ca două străji;
-  - cine a stat de strajă e obosit a doua zi: −10 precizie în lupte.
+  - cine a stat de strajă e obosit a doua zi: −10 precizie în lupte. Cine are o rană grea nu poate sta de strajă.
 - **Atacul**:
   - cu cineva de strajă: fiarele sunt alungate, iar somnul e întrerupt;
   - fără strajă: −3 viață fiecăruia, 2 rații furate, nicio odihnă.
   - De hotărât dacă vine o luptă adevărată.
 - **Lemne**: 1–3 brațe în pădure, după pricepere (Bram ★★★, Vale, Finn, Kaia și Roderick ★★, Elian ★). Pe podiș dau 60%, în loc deschis 35%. Focul arde un braț pe noapte.
 - **Oblojirea**: +6 viață fiecăruia, +2 la foc.
+  - Închide și rănile grele.
 - **Ceaiul de mușețel**: dimineața, scoate otrava, sângerarea și oboseala.
 - **La ceaun**: o rație mai puțin la fiecare trei din grup (3 → 2, 6 → 4).
 - **Iscoada**:
@@ -414,7 +416,7 @@ Decis de autor:
 - **Vânătoarea cu Ember**: 3–5 rații în pădure, 2–4 pe podiș, 1–3 în loc deschis.
 - **Citește urmele**: spune ce fiare vin mâine. Cu fiarele de a doua zi, +10 precizie în primele 2 runde.
 - **Vorba bună**: +1 încredere la fiecare (cel mult 5).
-- **Povestea de la foc**: +1 încredere celui mai neîncrezător, iar a doua zi +5 precizie în lupte (curajul).
+- **Povestea de la foc**: +1 încredere celui mai neîncrezător, iar a doua zi +5 precizie și +5% critic în lupte (Curaj).
 - **Nicovala de drum**: armura tuturor, întreagă.
 - **Ascuțirea**: +20% daune în luptele de a doua zi.
 - **Otrava și sângerarea** rămase la sfârșitul unei lupte țin 2 nopți: −2 viață pe noapte și reapar în lupta următoare, cu 2, apoi 1. O luptă nu le ia nopțile de la capăt: doar o rană nouă le prelungește (**propus de Claude**).
@@ -634,6 +636,12 @@ Decis de autor:
   - **Stările, în două forme**: un pătrat cu cifra lui, pentru ce ține un timp; un medalion rotund, pentru ce se consumă. Garda se vede în cifra armurii („4+6”).
   - **Cifre schimbate**: mistrețul are 30 viață, 4 armură și daune 5–9; Zdrobitorul, daune 8–13.
   - **Vin după ce joacă autorul podul**: „Descoperit”, toba și Stegarul.
+- **Ce vine de pe drum în luptă, rana grea și vremea** (făcut, 26 decembrie 2026, în tura de noapte; **propus de Claude**; textele și cifrele sunt PROVIZORII; pe larg în `Surse/Tabara/README.md`):
+  - **Ce aduce fiecare de pe drum are nume și cifră**: Oboseală, Rană grea, Curaj, Arme ascuțite. Stau pe o fâșie de pergament, pe marginea panoului, cât e rândul lui, și țin toată lupta. La mouse se vede de unde vine fiecare: „din strajă”, „de foame”, „din povestea lui Roderick”, „de mâna lui Bram”. Cifrele din panou le au deja în ele.
+  - **Rana grea**: cine cade într-o luptă rămâne cu ea, chiar dacă e ridicat pe loc: −10 precizie și nicio strajă. O închid Oblojirea lui Elian, o noapte întreagă într-un pat (acasă sau la han) ori două nopți oriunde. Se vede pe fața lui (o inimă crăpată, legată cu pânză), pe pagina de după luptă, pe panoul podului și în tabără.
+  - **Vremea atinge mai ales loviturile de la distanță.** Cât îi încurca pe toți la fel, ceața și ploaia îl ajutau pe cel care juca slab: greșeau și orcii.
+  - **Cifrele din panou se colorează**: verde când ce poartă omul le face mai mari decât pe fișa lui, roșu când le face mai mici. Cine n-are armură are scris „fără armură”.
+  - **Noaptea**: în colț e luna, iar torțele din pământ stau între oameni, nu în spatele lor.
 - **Meniul de pornire și meniul din joc** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`):
   - **Jocul pornește în scena „Meniu”**, făcută ca meniul Actului 1: masa, cartea închisă, pergamentul cu „Fangs&Honor”, „Actul II” și „Drumul spre Altaris” (subtitlul e de verificat), cu „Continuă” (când există o călătorie; dedesubt scrie locul, ziua și ora), „Joc nou”, „Opțiuni”, „Ieșire” și muzica de meniu a Actului 1.
   - **„Joc nou”** pune toată starea la început și duce la trezirea lui Vale. Dacă există o călătorie, întreabă întâi.
@@ -811,7 +819,7 @@ Decis de autor:
     - **Viața**: pe fețele din colțurile de jos, așezate ca în luptă (fața taberei spre mijlocul ecranului). Inelul are ca întreg viața și armura de la început, ca **amândouă să se vadă și cu viața plină**: roșu pentru viața rămasă, gri după el pentru armură, întunecat pentru ce s-a pierdut. Sub față, stările (sângerare, amețit, gardă, semnul dragonului, îmbărbătat).
     - **La mouse peste un luptător** (cerut de autor, „ca la varianta 1, doar la el”): deasupra lui apare fața lui cu inelul de viață; la un inamic, și o fișă cu numele, viața și ce face.
     - **Rândul rundei**: doar fețe, fără inele (viața e în colțuri), cu rama aurie la ai noștri și roșiatică la inamici.
-    - **Ceasul** stă sus la mijloc, cu runda în dreapta lui și cristalul în stânga; vremea, sus în dreapta. **Propus de Claude** ce face vremea în luptă: ceața −10 precizie pentru toți, ploaia ușoară −5, cea torențială −15 precizie și −1 viteză.
+    - **Ceasul** stă sus la mijloc, cu runda în dreapta lui și cristalul în stânga; vremea, sus în dreapta. **Propus de Claude** ce face vremea în luptă (din 26 decembrie 2026, mai ales loviturile de la distanță, ale tuturor): ceața le ia 10 precizie, ploaia ușoară 5, cea torențială 15; cea torențială mai ia 5 și celor de aproape, și 1 viteză la toți.
     - **Explicația abilității** e pe pergamentul din Actul 1, deasupra butonului: ce face, daunele, precizia și criticul pentru cel la rând, și cele două grile de 2×3 (aurii locurile de unde se folosește, roșii cele pe care le lovește, verzi cele ale aliaților; o linie sub ele când îi lovește pe toți deodată).
     - **Pe pământ**: inelul auriu din Actul 1 sub cel la rând, iar cele roșii sub țintele posibile, aprinse tare sub cea de la mouse.
     - Cifrele lui Vale și ale lupului, abilitățile lupului și obiectele grupului sunt provizorii (`Surse/luptatori.txt`). **Abilitățile lui Vale, de hotărât** (provizorii, ca să se vadă cum merge): Lovitura, Împunsătura (sângerare), Lovitura cu scutul (amețește), Tăietura largă (amândoi din față), Garda (armură unui tovarăș), plus neînvățate: Strigătul de luptă (îi îmbărbătează pe toți), Contraatacul, Ochiul dragonului (semnul lui Osaryon: daune în plus).

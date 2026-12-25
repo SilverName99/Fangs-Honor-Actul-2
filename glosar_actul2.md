@@ -150,6 +150,7 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | te retragi; „Ne-am retras” | plecarea din răgaz, cu prada | Am fugit (pentru răgaz) |
 | Manechin de paie | cel de la locul de antrenament | Omul de paie |
 | Nu se poate folosi de aici | abilitatea nu merge din locul acela | Nu de unde stă acum |
+| De pe drum | ce aduce fiecare în luptă, de pe drum și din tabără, și ține toată lupta: Oboseală, Rană grea, Curaj, Arme ascuțite | Bonus, Moral |
 | lovitură pregătită; „Lovitură amânată”, „Lovitură stricată” | una grea, care vine abia la tura următoare a inamicului (Zdrobirea, Năvala); ce pățește ea dintr-o Amețeală și dintr-o Orbire | lovitură anunțată, atac încărcat |
 | Dă în gol; Gâfâie | lovitura pregătită nu găsește pe nimeni; tura de odihnă a mistrețului, după năvală | Ratat (pentru o năvală în gol) |
 | Ranchiună | orcul se întoarce spre cine l-a rănit ultimul | Răzbunare |
@@ -183,6 +184,9 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Groază | precizie și daune mai mici | Îngrozit |
 | Semnul vânătoarei | cine îl lovește nimerește mai ușor și mai tare | Vânat |
 | Curaj | precizie și critic în plus | Îmbărbătat |
+| Oboseală | −10 precizie a doua zi, după strajă, de foame sau după un marș de noapte | Obosit, Epuizat |
+| Rană grea | −10 precizie și nicio strajă; o are cine a căzut în luptă, chiar dacă a fost ridicat. Trece cu Oblojirea, cu o noapte în pat sau în 2 nopți | Rănit greu, Rană adâncă |
+| Arme ascuțite | +20% daune a doua zi, după Ascuțirea lui Bram | Ascuțit |
 | Umbră | eschivă în plus | În umbră |
 | Pândă | următorul cuțit e critic sigur | - |
 | Prins în somn | prins în somn, fără strajă: daune primite în plus | Însemnat de dragon |

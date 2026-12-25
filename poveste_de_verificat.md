@@ -186,7 +186,7 @@ Toate sunt propuse de Claude, din `_teste/revizie/runda2/c1_pod_si_lectie.md` ș
 - **Când vede armele, Zdrobitorul se trage în poarta palisadei** și iese după ce cad ceilalți · panoul podului și lupta · altă variantă: sar toți deodată.
 - **Noaptea, Zdrobitorul doarme în palisadă**, „un sforăit gros” · panoul de noapte · altă variantă: garnizoana e mereu trează.
 - **Vorbele orcilor**: „Ia uite cine-a venit! Pui de om, cu fier în mână.” · „Hei! Cine-i acolo?! Sus! Sus, toți!” · „Pe ăștia i-ați prins la masă. Pe mine, nu.” · „Hrr. V-ați întors.” · la atac și la ieșirea din palisadă · altă variantă: un orc care îl recunoaște pe Vale (cere hotărârea ta).
-- **Unchiul, la pod**: „Podul ăla l-am trecut o dată, la dus. Mâncam un măr. Acum îi cer voie unui orc.” · înaintea luptei, ziua, dacă e în grup · spune că a trecut podul o singură dată, când a plecat la Strajă · altă variantă: fără rând.
+- **Unchiul, la pod**: „Podul ăsta l-am trecut o dată, când am plecat la Strajă. Mâncam un măr. Acum îi cer voie unui orc.” · înaintea luptei, ziua, dacă e în grup · spune că a trecut podul o singură dată, când a plecat la Strajă · altă variantă: fără rând.
 - **Vorbele din răgaz**: Elian, „Am lumină pentru unul singur, până se deschide poarta.” · unchiul, „Ăsta a fost gardul. Acum iese câinele.” · domnul Bram, „La cel mare nu te uiți la mâini, băiete. Te uiți la umeri.” · Finn, „Cel mare face cât doi, și nu e singur. Mai putem pleca, zic și eu.” · Vale, dacă a rămas singur, „Aud râul, apoi bârna porții, trasă încet.” · vorbește unul singur.
 - **Ce am doborât rămâne doborât**: bariera căzută nu se mai ridică · panoul, cardul („Bariera e ruptă. În palisadă au rămas zdrobitorul și ai lui.”) și vestea de după înfrângere · altă variantă: garnizoana se reface.
 - **Finn ia steagul garnizoanei**: „Pentru rege. Să nu zică nimeni că ne-am lăudat.” · vestea de după victorie și jurnalul · alte variante: îl ia Vale; îl ard pe loc.
@@ -358,3 +358,29 @@ Fiarele le-ai ales tu. Numele de aici, descrierile și vorbele sunt propuse de C
 - **Când o lovitură a lor e pentru doi**: „Vale o primește și pentru Finn” · panoul din mijloc · `InterfataLupta.Orci.cs` · altă variantă: „Vale o ia și pe a lui Finn”.
 - **„Pavăza cade”**, când Scutașul e amețit sau orbit · deasupra lui · `Assets/Scripts/Lupta/LuptaPeRunde.cs` · altă variantă: „Lasă scutul”.
 - **Vânătorul poartă un cap de lup și doi iepuri la brâu**: spune că orcii vânează pe ocoliș, ca să hrănească garnizoana.
+
+### Ce vine de pe drum, rana grea și vremea (pasul 4_05, 26 decembrie 2026)
+
+Niciun om, loc sau misiune nouă: doar nume de stări și texte de luptă și de tabără, propuse de Claude.
+
+- **„Oboseală”, „Rană grea”, „Curaj”, „Arme ascuțite”** · pe marginea panoului de luptă · `Assets/Scripts/Interfata/InterfataLupta.DePeDrum.cs` · alte variante pentru a doua: „Rană adâncă”, „Rănit greu”.
+- **De unde vine fiecare**: „din strajă”, „de foame”, „din marșul de noapte”, „din noaptea nedormită” (la atacul de noapte al podului), „din povestea lui Roderick”, „de mâna lui Bram”, „dintr-o luptă trecută”, „a căzut în luptă” · cardul de la mouse, în luptă · `Assets/Scripts/Sat/TreburiTabara.cs`, `Assets/Scripts/Sat/Calatoria.cs`, `Assets/Scripts/Lupta/InLupta.cs`.
+- **„a căzut, rană grea”** și **„Rană grea: −10 precizie și nu stă de strajă. Trece cu Oblojirea, cu o noapte în pat sau în 2 nopți.”** · pagina de după luptă; aproape la fel pe cardul feței de sus · `Assets/Scripts/Sat/TreburiTabara.cs`, `Assets/Scripts/Interfata/BaraGrupului.cs`.
+- **„Răni grele: Vale și Finn. … O noapte la foc, cu Oblojirea lui Elian, ar schimba lupta.”** · panoul podului · `Assets/Scripts/Sat/TextePod.cs`.
+- **„Cu o rană grea nu poate sta de strajă. Oblojirea lui Elian o închide.”** (la Kaia și Ember, „nu pot”) · tabăra, la străji · `Assets/Scripts/Sat/TreburiTabara.cs`.
+- **„Elian a oblojit rănile tuturor; rana grea s-a închis: Vale.”** și **„Vale: rana încă e grea (−10 precizie, fără strajă).”** · seara și dimineața, la tabără · tot acolo.
+- **În tabăra nouă**: „Rană grea: țintește mai prost.”, „Elian îi închide rana grea.”, „Își închide și rana lui.”, „cu rana grea, nu poate”, „închide rana grea”, „greu rănit” · fișa omului, cartonașele, „Noaptea, pe scurt”, pagina dimineții · `Assets/Scripts/Sat/` SocotealaNoptii.Vorbe.cs, TaberaNoptii.Panoul.cs, .Cartonase.cs, .Noaptea.cs.
+- **„trec toate rănile”** · butonul „Dormi până dimineața”, când cineva are o rană grea · `Assets/Scripts/Sat/InterfataSat.Dormi.cs`.
+- **Vremea**: „Nu se vede departe: −10 precizie la loviturile de la distanță.”, „Ploaia bate în ochi: −5 precizie la loviturile de la distanță.”, „Toarnă: −15 precizie la loviturile de la distanță, −5 la cele de aproape și −1 viteză la toți.” · semnul vremii, în luptă și în sat · `Assets/Scripts/Lupta/EfectVreme.cs` · înainte, „la toți”.
+
+### Dimineața la tabără (pasul 4_05, 26 decembrie 2026)
+
+Niciun cuvânt nou, doar imagini: ce face fiecare când se trezește, pe pagina „Dimineața”. Toate sunt propuse de Claude. Imaginile: `Assets/Art/Tabara/Foc/<cine>_dimineata.png`; perechile lor pe ploaie, `<cine>_dimineata_ploaie.png`.
+
+- **Vale** își strânge cureaua cizmei, încă adormit, cu părul răvășit și pătura aruncată grămadă.
+- **Fratele Elian** se roagă în genunchi, cu gluga pe cap și o **cădelniță mică de alamă** în față · după imaginea lui de dimineață din Actul 1 (`Fratele Elian dimineata.png`), unde umblă cu ea · fapt nou: o ia cu el la drum · altă variantă: se roagă fără ea.
+- **Finn** se întinde și cască, cu pătura încă peste picioare.
+- **Unchiul Roderick** e gata înaintea tuturor: ranița legată, pătura împăturită pătrat, sabia la brâu · obiceiul unui soldat bătrân.
+- **Domnul Bram** își leagă basmaua la ceafă. **Platoșa pe care o repara seara e gata**, lângă el.
+- **Tessa** își împletește coada · se vede doar dacă intră în grup.
+- **Pe ploaie**, aceleași gesturi sub mantale: Elian n-are cădelniță, Bram își trage gluga peste basma, Tessa își leagă capătul cozii.

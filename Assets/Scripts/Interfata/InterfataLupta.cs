@@ -445,12 +445,14 @@ namespace FangsHonor.Interfata
             // before the ability; after one is used the shelf dims till the next turn of ours)
             m_SemnObiecte = Hartie("Un obiect pe tura", m_Panou, new Rect(0.12f, 0.45f, 0.76f, 0.07f));
             Ui.Pune(m_SemnObiecte, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(338f, 26f), new Vector2(1525f, 267f));
-            m_SemnObiecteText = Ui.Text("Text", m_SemnObiecte, "", 15f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font));
+            m_SemnObiecteText = Ui.Cerneala(Ui.Text("Text", m_SemnObiecte, "", 15f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font)), 0.06f);
             Ui.Umple(m_SemnObiecteText.rectTransform, 8f, 1f);
             m_SemnObiecteText.textWrappingMode = TextWrappingModes.NoWrap;
             m_SemnObiecteText.enableAutoSizing = true;
             m_SemnObiecteText.fontSizeMin = 12f;
             m_SemnObiecteText.fontSizeMax = 15f;
+
+            ConstruiesteDrumul();
 
             // at the two ends, big, without frames, in the middle of their squares and touching their edges (asked by the
             // author): the Sol Library on the left, the dragon's eye on the right, its pupil glowing a little
@@ -490,7 +492,7 @@ namespace FangsHonor.Interfata
         {
             m_Indemn = Hartie("Indemn", parinte, new Rect(0.12f, 0.45f, 0.76f, 0.07f));
             Ui.Pune(m_Indemn, Vector2.zero, new Vector2(0.5f, 0f), new Vector2(424f, 29f), new Vector2(229f, 81f));
-            m_IndemnText = Ui.Text("Text", m_Indemn, "", 16.5f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font));
+            m_IndemnText = Ui.Cerneala(Ui.Text("Text", m_Indemn, "", 16.5f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font)), 0.06f);
             Ui.Umple(m_IndemnText.rectTransform, 8f, 1f);
             m_IndemnText.textWrappingMode = TextWrappingModes.NoWrap;
             m_IndemnText.enableAutoSizing = true;
@@ -648,6 +650,7 @@ namespace FangsHonor.Interfata
             Ui.Pune(ic.rectTransform, Vector2.zero, Vector2.zero, new Vector2(26f, 26f), pos);
             var t = Ui.Text("Text", m_Panou, "", 21f, Crem, TextAlignmentOptions.MidlineLeft, tema.font);
             Ui.Pune(t.rectTransform, Vector2.zero, Vector2.zero, new Vector2(90f, 28f), pos + new Vector2(36f, -1f));
+            t.textWrappingMode = TextWrappingModes.NoWrap;
             var fond = Ui.Imagine("Bara", m_Panou, null, new Color(0.05f, 0.04f, 0.04f, 1f));
             Ui.Pune(fond.rectTransform, Vector2.zero, Vector2.zero, new Vector2(lungime, 18f), pos + new Vector2(130f, 4f));
             fond.raycastTarget = false;
@@ -1020,12 +1023,15 @@ namespace FangsHonor.Interfata
             UmpleBara(m_ViataBara, viata);
             UmpleBara(m_ArmuraBara, armMax > 0 ? (float)c.Armura / armMax : 0f);
             m_ViataText.text = are ? $"{c.viata}/{c.viataMax}" : "";
-            m_ArmuraText.text = are ? $"{c.Armura}/{armMax}" : "";
-            m_Cifre[0].text = are ? $"Viteză <b>{c.VitezaAcum}</b>" : "";
-            m_Cifre[1].text = are ? $"Precizie <b>{c.PrecizieAcum}</b>" : "";
-            m_Cifre[2].text = are ? $"Daune <b>{c.DauneMin}–{c.DauneMax}</b>" : "";
-            m_Cifre[3].text = are ? $"Eschivă <b>{c.Eschiva}</b>" : "";
-            m_Cifre[4].text = are ? $"Critic <b>{c.Critic}%</b>" : "";
+            m_ArmuraText.text = !are ? "" : armMax > 0 ? $"{c.Armura}/{armMax}" : "fără armură";
+            m_ArmuraText.color = armMax > 0 ? Crem : CremStins;
+            m_ArmuraBara.transform.parent.gameObject.SetActive(armMax > 0);
+            m_Cifre[0].text = are ? $"Viteză <b>{Cifra(c.VitezaAcum, c.fisa.viteza)}</b>" : "";
+            m_Cifre[1].text = are ? $"Precizie <b>{Cifra(c.PrecizieAcum, c.fisa.precizie)}</b>" : "";
+            m_Cifre[2].text = are ? $"Daune <b>{Cifra(c.AtacInPlus, 0, DauneAcum(c))}</b>" : "";
+            m_Cifre[3].text = are ? $"Eschivă <b>{Cifra(c.Eschiva, c.fisa.eschiva)}</b>" : "";
+            m_Cifre[4].text = are ? $"Critic <b>{Cifra(c.Critic, c.fisa.critic, c.Critic + "%")}</b>" : "";
+            ActualizeazaDrumul(are && !m_Intunecat ? c : null);   // it stands half over the panel's rim, out of the shade: gone with the items' one
 
             bool abil = areCr && m_AlJucatorului && !m_Intunecat;
             m_Abilitati.alpha = abil ? 1f : 0f;
@@ -1099,7 +1105,7 @@ namespace FangsHonor.Interfata
             {
                 b.disc = Ui.Imagine("Disc", b.root, Bulina);
                 b.disc.raycastTarget = false;
-                Ui.Pune(b.disc.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(26f, 26f), new Vector2(-1f, 0f));
+                Ui.Pune(b.disc.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(26f, 26f), new Vector2(4f, 0f));
                 b.numar = Ui.Text("Nr", b.disc.rectTransform, l.numar.ToString(), 15f, Crem, TextAlignmentOptions.Center, tema.font);
                 Ui.Umple(b.numar.rectTransform);
                 b.numar.fontStyle = FontStyles.Bold;
@@ -1505,12 +1511,12 @@ namespace FangsHonor.Interfata
             if (vreme != m_VremeAratata)
             {
                 m_VremeAratata = vreme;
-                m_Vreme.sprite = tema.Vreme(vreme);
                 Actualizeaza();
             }
             if (cer != m_CerArtat)
             {
                 m_CerArtat = cer;
+                m_Vreme.sprite = tema.Vreme(vreme, Noapte);
                 PuneCerul();
             }
             // the interface hidden: the camera rises by the panel's height, so the land fills the screen down to its
@@ -1621,13 +1627,16 @@ namespace FangsHonor.Interfata
         void MouseLa(InLupta l)
         {
             if (!gameObject.scene.isLoaded) return;   // the scene going away takes the mouse off a face: the fighters may be gone already
-            m_MouseDinUi = l != null && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            bool pesteUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            m_MouseDinUi = l != null && pesteUi;
             m_SubMouse = l;
             PuneConturul();
             if (l == null)
             {
                 m_CarteL.gameObject.SetActive(false);
-                if (m_StareBara == null) AscundeCarte();   // not the card of the status square the mouse came onto
+                // not the card of what the mouse came onto straight from him (a status square, an item, the strip of the road):
+                // that one goes when the mouse leaves it
+                if (m_StareBara == null && !pesteUi) AscundeCarte();
             }
             else
             {
@@ -1649,6 +1658,7 @@ namespace FangsHonor.Interfata
                         : s.efect == Efect.Garda ? $"\n<i>{NumeStare(s.efect)} +{s.tarie}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>"
                         : s.efect == Efect.Atac ? $"\n<i>{NumeStare(s.efect)} +{s.tarie}%: {(s.runde >= Socoteala.FaraTermen ? k_CatBateToba : $"încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}")}</i>"
                         : $"\n<i>{NumeStare(s.efect)}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>";
+                foreach (var d in l.dePeDrum) stari += $"\n<i>{NumeDrum(d.fel)}: {CatDrum(d)}</i>";
                 if (l.Cazut) stari += "\n<i>Căzut: îl poate ridica Vindecarea</i>";
                 m_CarteLText.text = (l.aliat ? $"Viteză {l.VitezaAcum} · Precizie {l.PrecizieAcum} · Critic {l.Critic}%"
                                              : FisaInamicului(l)) + stari;
@@ -1884,7 +1894,7 @@ namespace FangsHonor.Interfata
         public static string RanduriAbilitate(Abilitate a, InLupta c, bool poate, AsezareLupta s = null)
         {
             var r = new List<string>();
-            if (a.PeInamici && c != null) r.Add(a.sigur ? "Nu ratează" : $"Precizie {c.PrecizieAcum + a.precizie}" + DeUndePrecizia(a));
+            if (a.PeInamici && c != null) r.Add(a.sigur ? "Nu ratează" : $"Precizie {c.PrecizieCu(a)}" + DeUndePrecizia(a));
             if (a.Loveste && c != null)
             {
                 float k = a.daune * (1f + c.AtacInPlus / 100f);
@@ -1972,10 +1982,10 @@ namespace FangsHonor.Interfata
             {
                 float k = a.daune * (1f + c.AtacInPlus / 100f);   // with the attack he has in plus (Strigătul Străjii)
                 int min = Mathf.Max(1, Mathf.RoundToInt(c.DauneMin * k)), max = Mathf.Max(1, Mathf.RoundToInt(c.DauneMax * k));
-                s += $"\n<b>Daune {min}–{max}</b> · Precizie {c.PrecizieAcum + a.precizie} · Critic {c.Critic + a.critic}%";
+                s += $"\n<b>Daune {min}–{max}</b> · Precizie {c.PrecizieCu(a)} · Critic {c.Critic + a.critic}%";
             }
             else if (a.PeInamici && c != null)   // a power on the foes without damage (Lumina orbitoare): it can miss
-                s += $"\n<b>Precizie {c.PrecizieAcum + a.precizie}</b>";
+                s += $"\n<b>Precizie {c.PrecizieCu(a)}</b>";
             if (a.Vindeca) s += $"\n<b>Vindecă {a.vindecareMin}–{a.vindecareMax}</b>" + (a.ridica ? " · ridică un căzut" : "");
             if (a.ricoseuri > 0)
                 s += $"\nRicoșează în încă {a.ricoseuri} {(a.ricoseuri == 1 ? "inamic" : "inamici")}, cel mai apropiat de fiecare dată; daunele scad cu {Mathf.RoundToInt(a.scadeRicoseu * 100f)}% la fiecare ricoșeu.";

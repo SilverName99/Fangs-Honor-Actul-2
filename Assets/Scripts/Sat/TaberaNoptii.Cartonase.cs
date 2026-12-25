@@ -52,6 +52,7 @@ namespace FangsHonor.Sat
             if (s.flamanzi.Contains(m)) return ($"Se culcă {(doi ? "flămânzi" : "flămând" + SocotealaNoptii.A(m))}: −{TreburiTabara.Flamand} viață.", true);
             if (m.noptiOtrava > 0) return ($"Otrava îi ia {TreburiTabara.RanaUrataPeNoapte} viață pe noapte.", true);
             if (m.noptiSangerare > 0) return ($"Rana îi ia {TreburiTabara.RanaUrataPeNoapte} viață pe noapte.", true);
+            if (m.noptiRanaGrea > 0) return s.oameni[m].inchisa ? (m_Treburi[m] == Treaba.Oblojirea ? "Își închide și rana lui." : $"Elian {(doi ? "le" : "îi")} închide rana grea.", false) : ($"Rană grea: {(doi ? "țintesc" : "țintește")} mai prost.", true);
             if (m.obosit) return (doi ? "Sunt obosiți: țintesc mai prost." : $"E obosit{SocotealaNoptii.A(m)}: țintește mai prost.", true);
             return m_LaRand.Count > 1 ? ("Alege pe altcineva la foc.", false) : ("", false);
         }
@@ -143,6 +144,7 @@ namespace FangsHonor.Sat
         {
             var info = TreburiTabara.Toate[t];
             bool ales = m_Treburi[m_Ales] == t;
+            string nu = TreburiTabara.DeCeNu(m_Ales, t);   // (not tonight: dimmed, and why)
             const float w = k_LatCarte, h = k_InaltCarte, desen = 106f;
             var c = Ui.Nou("Treaba " + info.nume, p);
             Ui.Pune(c, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(w, h), new Vector2(x + w / 2f, -k_YCarti - h / 2f));   // (it grows from its middle)
@@ -152,17 +154,17 @@ namespace FangsHonor.Sat
             rama.enabled = false;
             var la = new Rect((w - desen) / 2f, 12f, desen, desen);
             Tava.Contur(c, "Tabara/umbra_desen", la, Color.black, 3f);
-            Tava.Desen(c, Iconita(info.icon), la, ales ? Color.white : Tava.Rgb(210, 214, 223));
+            Tava.Desen(c, Iconita(info.icon), la, ales ? Color.white : Tava.Rgb(210, 214, 223, nu != null ? 0.35f : 1f));
 
             float y = 139f;
             foreach (var rand in Randurile(info.nume, m_T.fb, 22f, w - 10f))
             {
-                m_T.Rand(c, rand, m_T.fb, 22f, ales ? Tava.Rgb(255, 244, 214) : Tava.Crem, w / 2f, y, 0.5f);
+                m_T.Rand(c, rand, m_T.fb, 22f, ales ? Tava.Rgb(255, 244, 214) : nu != null ? Tava.CremStins : Tava.Crem, w / 2f, y, 0.5f);
                 y += 25f;
             }
             y += 3f;
             var plan = ales ? m_Treburi : new Dictionary<Grupul.Membru, Treaba>(m_Treburi) { [m_Ales] = t };
-            foreach (var (text, fel) in Socoteala(plan).PeCartonas(m_Ales))
+            foreach (var (text, fel) in nu != null ? new List<(string, int)> { ($"cu rana grea, nu {(m_Ales.fisa.nume.Contains(" și ") ? "pot" : "poate")}", -1) } : Socoteala(plan).PeCartonas(m_Ales))
                 foreach (var rand in Randurile(text, m_T.f, 20f, w - 10f))
                 {
                     m_T.Rand(c, rand, m_T.f, 20f, Culoarea(fel), w / 2f, y, 0.5f);
@@ -170,10 +172,10 @@ namespace FangsHonor.Sat
                 }
             if (aLui) Tava.Pune(c, "romb_plin", w / 2f - 10.8f, -10.8f, 21.6f, 21.6f);
 
-            var lm = LaMouse.Buton(c.gameObject, ales ? 1f : 1.02f);
-            lm.intra = () => { rama.enabled = !ales; Explica(info.nume, Lamurire(m_Ales, t)); };
+            var lm = LaMouse.Buton(c.gameObject, ales || nu != null ? 1f : 1.02f);
+            lm.intra = () => { rama.enabled = !ales && nu == null; Explica(info.nume, nu ?? Lamurire(m_Ales, t)); };
             lm.iese = () => { rama.enabled = false; FaraExplicatie(); };
-            lm.clic = () => Da(t);
+            if (nu == null) lm.clic = () => Da(t);
         }
 
         // a text broken into rows no wider than this, word by word; a word left alone on the last row takes the one before it along
@@ -308,12 +310,12 @@ namespace FangsHonor.Sat
         (Sprite, string, bool) Maine(SocotealaNoptii s)
         {
             var obositi = m_Membri.Where(m => s.oameni[m].obosit).ToList();
-            var raniti = m_Membri.Where(m => s.oameni[m].ranit).ToList();
+            var raniti = m_Membri.Where(m => s.oameni[m].ranit || s.oameni[m].ranaGrea).ToList();
             string Cum(List<Grupul.Membru> l, string unul, string mai) => l.Count > 1 ? "sunt " + mai : "e " + unul + SocotealaNoptii.A(l[0]);
             string Cine(List<Grupul.Membru> l) => l.Count == m_Membri.Count && l.Count > 1 ? "toți" : l.Count > 2 ? l.Count.ToString() : string.Join(" și ", l.Select(Numele));
             if (raniti.Count > 0)
             {
-                var semn = raniti.Any(m => m.noptiOtrava > 1) ? m_Tema.stareOtrava : m_Tema.stareSangerare;
+                var semn = !raniti.Any(m => s.oameni[m].ranit) ? m_Tema.RanaGrea : raniti.Any(m => m.noptiOtrava > 1) ? m_Tema.stareOtrava : m_Tema.stareSangerare;
                 return obositi.Count == 0 ? (semn, $"Mâine, {Cine(raniti)} {Cum(raniti, "tot rănit", "tot răniți")}", false)
                     : (semn, $"Mâine, {raniti.Count} {(raniti.Count > 1 ? "răniți" : "rănit")}, {obositi.Count} {(obositi.Count > 1 ? "obosiți" : "obosit")}", false);
             }

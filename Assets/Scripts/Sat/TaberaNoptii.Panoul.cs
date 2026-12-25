@@ -125,12 +125,15 @@ namespace FangsHonor.Sat
             Implicit();
         }
 
+        // what he can do tonight (with a heavy wound, no watch)
+        static bool Poate(Grupul.Membru m, Treaba t) => TreburiTabara.Pentru(m).Contains(t) && TreburiTabara.DeCeNu(m, t) == null;
+
         /// <summary>Last night's plan; who was not there, or cannot do that any more, rests. False: there is none.</summary>
         bool CaAseara()
         {
             if (s_Aseara.Count == 0) return false;
             foreach (var m in m_Membri)
-                m_Treburi[m] = s_Aseara.TryGetValue(m.fisa.nume, out var t) && TreburiTabara.Pentru(m).Contains(t) ? t : Treaba.Odihna;
+                m_Treburi[m] = s_Aseara.TryGetValue(m.fisa.nume, out var t) && Poate(m, t) ? t : Treaba.Odihna;
             return true;
         }
 
@@ -172,7 +175,7 @@ namespace FangsHonor.Sat
         /// <summary>He does this tonight.</summary>
         void Da(Treaba t)
         {
-            if (m_Dormit) return;
+            if (m_Dormit || !Poate(m_Ales, t)) return;
             m_Treburi[m_Ales] = t;
             m_Intrebati.Add(m_Ales);
             Seara();
@@ -232,7 +235,7 @@ namespace FangsHonor.Sat
                 int pas = k.rightArrowKey.wasPressedThisFrame ? 1 : k.leftArrowKey.wasPressedThisFrame ? -1 : 0;
                 if (pas != 0)
                 {
-                    var l = TreburiTabara.Pentru(m_Ales);
+                    var l = TreburiTabara.Pentru(m_Ales).Where(t => Poate(m_Ales, t)).ToList();
                     Da(l[(l.IndexOf(m_Treburi[m_Ales]) + pas + l.Count) % l.Count]);
                     m_TreceLa = 0f;   // (with the arrows one looks through them: he stays the one chosen)
                 }

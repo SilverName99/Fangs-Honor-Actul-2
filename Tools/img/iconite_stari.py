@@ -1,9 +1,10 @@
-"""Three small icons of the fight, drawn here in the relief of the others (bronze, embossed, with a dark brown outline; red
+"""Four small icons of the fight, drawn here in the relief of the others (bronze, embossed, with a dark brown outline; red
 enamel as on the bleeding drop). No credits spent. PROVISIONAL: until the author draws or chooses others.
 
     Pavaza.png    sheltered: a comrade takes his blows (Vale's Garda): somebody behind a tall shield
     Pregatit.png  a blow announced a round ahead (the raised hammer, the boar's charge): a red burst with a blade over a point
     Ochit.png     the one the thrower aims at (on the strip over him): a throwing axe
+    RanaGrea.png  heavily wounded, after a fall (on his face, outside the fight): a split heart, bound with linen
 
 Usage (from the project folder; it writes over them):
     python Tools/img/iconite_stari.py [Assets/Art/Interfata/Stari]
@@ -142,9 +143,32 @@ def ochit():
     return ic
 
 
+def rana_grea():
+    ic = Icoana()
+
+    def elipsa(k):
+        return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+
+    # the heart, split from its notch downwards
+    t = np.linspace(0, 2 * np.pi, 400)
+    x, y = 16 * np.sin(t) ** 3, 13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)
+    inima = poligon(gol(), np.stack([512 + x * 28.5, 470 - y * 28.5], axis=1))
+    rupt = poligon(gol(), [(430, 120), (592, 120), (640, 316), (548, 404), (628, 560), (512, 760), (520, 566), (404, 410), (492, 306)])
+    intreg = cv2.bitwise_and(inima, 255 - rupt)
+    ic.pune(intreg, AUR, contur=27)
+    ic.pune(cv2.erode(intreg, elipsa(47)), ROSU, contur=9, adanc=80.0)
+    # bound with two turns of linen
+    in_ = (np.array([250, 236, 204], np.float32), np.array([176, 140, 92], np.float32))
+    peste = cv2.dilate(inima, elipsa(17))
+    for (ya, yb, lat) in ((640, 470, 128), (520, 690, 150)):
+        fasie = poligon(gol(), [(0, ya - lat / 2), (1024, yb - lat / 2), (1024, yb + lat / 2), (0, ya + lat / 2)])
+        ic.pune(cv2.bitwise_and(fasie, peste), in_, contur=23, adanc=30.0)
+    return ic
+
+
 def main(folder):
     os.makedirs(folder, exist_ok=True)
-    for nume, f in (('Pavaza', pavaza), ('Pregatit', pregatit), ('Ochit', ochit)):
+    for nume, f in (('Pavaza', pavaza), ('Pregatit', pregatit), ('Ochit', ochit), ('RanaGrea', rana_grea)):
         f().salveaza(os.path.join(folder, nume + '.png'))
 
 

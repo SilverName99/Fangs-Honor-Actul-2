@@ -74,9 +74,11 @@ namespace FangsHonor.Sat
             return t;
         }
 
-        // what a sleep gives back to whoever of the group lacks the most; until the morning, all: the armour too
+        // what a sleep gives back to whoever of the group lacks the most; until the morning, all: the armour too, and only then
+        // does a heavy wound close
         static string CeDaSomnul(float ore, bool panaDimineata, int trezire)
         {
+            if (panaDimineata && Grupul.Membri.Any(m => m.noptiRanaGrea > 0)) return "trec toate rănile";
             int viata = Grupul.Membri.Max(m => m.ViataMax - m.viata), da = Mathf.RoundToInt(ore * k_ViataPeOra);
             bool armura = panaDimineata && Grupul.Membri.Any(m => m.armura < m.ArmuraMax);
             if (viata > 0) return (panaDimineata || da >= viata ? "toată viața" : $"+{da} viață") + (armura ? " și armura" : "");

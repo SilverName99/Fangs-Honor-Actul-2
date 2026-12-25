@@ -29,7 +29,7 @@ namespace FangsHonor.Sat
                     return om.odihna > 0 ? ($"+{om.odihna} viață", 1) : om.eraObosit && !om.obosit ? ("mâine odihnit" + A(m), 1)
                          : om.armura > 0 ? ($"+{om.armura} armură", 1) : ("doarme", 0);
                 case Treaba.VorbaBuna: return ("+1 încredere", 1);
-                case Treaba.Oblojirea: return Raniti ? ($"+{oblojire} fiecăruia", 1) : ("n-are ce obloji", 0);
+                case Treaba.Oblojirea: return Inchise > 0 ? (Inchise == 1 ? "închide rana" : "închide rănile", 1) : Raniti ? ($"+{oblojire} fiecăruia", 1) : ("n-are ce obloji", 0);
                 case Treaba.Musetel: return Ceaiul() != null ? ("ceai de leac", 1) : ("ceai cald", 0);
                 case Treaba.LaCeaun: return trebuie < TreburiTabara.RatiiNecesare(m_Treburi.Count, false) ? ("cruță rații", 1) : ("gătește", 0);
                 case Treaba.Iscoada: return ("monede, vești", 1);
@@ -73,13 +73,17 @@ namespace FangsHonor.Sat
                     }
                     break;
                 case Treaba.VorbaBuna: l.Add(("+1 încredere la fiecare", 1)); break;
-                case Treaba.Oblojirea: l.Add(Raniti ? ($"+{oblojire} viață fiecăruia", 1) : ("nimeni nu e rănit", 0)); break;
+                case Treaba.Oblojirea:
+                    if (Raniti) l.Add(($"+{oblojire} viață fiecăruia", 1));
+                    if (Inchise > 0) l.Add((Inchise == 1 ? "închide rana grea" : "închide rănile grele", 1));
+                    if (l.Count == 0) l.Add(("nimeni nu e rănit", 0));
+                    break;
                 case Treaba.Musetel: l.Add(Ceaiul() is { } trece ? (trece, 1) : ("un ceai cald pentru toți", 0)); break;
                 case Treaba.LaCeaun: l.Add(Ceaunul()); break;
                 case Treaba.Iscoada: l.Add(("monede, ierburi sau vești", 1)); break;
                 case Treaba.Vanatoarea: l.Add(($"+{Intre(vanatMin, vanatMax, "rație", "rații")}", 1)); break;
                 case Treaba.Urmele: l.Add(("fiarele de mâine, văzute din timp", 1)); break;
-                case Treaba.Povestea: l.Add(($"mâine: +{TreburiTabara.CurajPrecizie} precizie pentru toți", 1)); break;
+                case Treaba.Povestea: l.Add(($"mâine: +{TreburiTabara.CurajPrecizie} precizie, +{TreburiTabara.CurajPrecizie}% critic", 1)); break;
                 case Treaba.Nicovala: l.Add(Lovite ? ("repară armura tuturor", 1) : ("armurile sunt întregi", 0)); break;
                 case Treaba.Ascutirea: l.Add(($"mâine: +{TreburiTabara.AscutitDauna}% daune pentru toți", 1)); break;
             }
@@ -107,6 +111,7 @@ namespace FangsHonor.Sat
             Grupul.Lemne + m_Treburi.Where(x => x.Key != m && x.Value == Treaba.Lemne).Sum(x => LemneDeObicei(x.Key, m_Teren)) >= 1;
 
         bool Raniti => oameni.Keys.Any(x => x.Viu && x.viata < x.ViataMax);
+        int Inchise => oameni.Values.Count(x => x.inchisa);   // the heavy wounds Elian closes tonight
         bool Lovite => oameni.Keys.Any(x => x.armura < x.ArmuraMax);
 
         // what the chamomile tea takes away tonight: the wounds carried and the tiredness, the watch's too (null: nothing)

@@ -10,12 +10,16 @@ namespace FangsHonor.Sat
     /// <summary>
     /// The camp's people round the fire, each on his own bedroll in his own place (asked by the author, 24 December 2026):
     /// one picture sitting and one asleep, framed alike, so that at "Dormi" he falls asleep where he sat, unless he keeps
-    /// the watch: he sits on; in the rain, their pair in waxed cloaks. The places, the sizes and the drawing order are in Surse/Sector7/sector.txt
+    /// the watch: he sits on; in the rain, their pair in waxed cloaks. The morning finds each of them at something else (asked by the
+    /// author, 25 December 2026). The places, the sizes and the drawing order are in Surse/Sector7/sector.txt
     /// (sector_tabara_loc=); they and the numbers below are PROVISIONAL. Surse/Tabara/v3/unelte/tabara_noua.py draws the
     /// same camp outside Unity from the same rows and the same numbers as here: change them in both.
     /// </summary>
     public partial class TaberaNoptii
     {
+        // the morning's pictures are painted in the dawn's own light: shown nearly as they are, dry and in the rain (TON_ZORI,
+        // TON_ZORI_PLOAIE in tabara_noua.py)
+        static readonly Color k_TonZori = new Color(0.95f, 0.97f, 1f), k_TonZoriPloaie = new Color(0.93f, 0.97f, 1f);
         // a bedroll picture: 2:1, the mat's front edge a little above its bottom (874 of 887)
         const float k_Inalt = 0.5f, k_SubSaltea = 13f / 1774f;
         // the shadow under a mat, in widths of the picture: how wide, how high, where its middle is under the mat's edge
@@ -27,7 +31,8 @@ namespace FangsHonor.Sat
         {
             public Grupul.Membru m;
             public Calatoria.LocLaFoc loc;
-            public Image sta, doarme;
+            public Calatoria.OmLaTabara om;
+            public Image sta, doarme, dimineata;   // (the last one put when the dawn comes, for whoever has it)
             public bool vechi;   // one of the older pictures (framed as they are drawn, with no mat while sitting)
         }
         readonly List<LaSaltea> m_LaFoc = new List<LaSaltea>();
@@ -71,7 +76,7 @@ namespace FangsHonor.Sat
                     PuneJos(im.rectTransform, loc.x, loc.y + (nou ? w * k_SubSaltea : 0f), w, nou ? w * k_Inalt : w * s.rect.height / s.rect.width);
                     return im;
                 }
-                var om = new LaSaltea { m = m, loc = loc, vechi = !nou, sta = Om(" stă", sta) };
+                var om = new LaSaltea { m = m, loc = loc, om = o, vechi = !nou, sta = Om(" stă", sta) };
                 if (doarme != null) om.doarme = Om(" doarme", doarme);
                 m_LaFoc.Add(om);
             }
@@ -105,6 +110,31 @@ namespace FangsHonor.Sat
             Pune(m_Trepied.rectTransform, 960f, 540f, 1920f, 1080f);
         }
 
+        // the morning's pictures are in their places; they are the ones for the rain
+        bool m_AuDimineata, m_DimineataUda;
+        // how long the one before takes to go in the thick of the mist, and as long again the morning's to come, in parts of
+        // k_SecundeCulcat: softly, since the mist is thin over the heads, and somebody stretches higher than that
+        const float k_SchimbaDimineata = 0.12f;
+
+        // The dawn comes: everybody's picture of the morning, on the same mat, as high as it is painted, not seen yet. It goes
+        // with the dawn's ground: on the soaked one they are in their cloaks. Whoever has none for it keeps the evening's
+        void PuneDimineata()
+        {
+            m_AuDimineata = true;
+            m_DimineataUda = m_Zorii != null ? m_Zorii.sprite.name.Contains("_ploaie") : m_Ploua;
+            foreach (var o in m_LaFoc)
+            {
+                var s = m_DimineataUda ? o.om.salteaDimineataPloaie : o.om.salteaDimineata;
+                if (s == null) continue;
+                var sub = (o.doarme != null ? o.doarme : o.sta).transform;
+                float w = o.loc.latime;
+                o.dimineata = Ui.Imagine(o.om.nume + " dimineața", sub.parent, s, Color.clear);
+                o.dimineata.raycastTarget = false;
+                PuneJos(o.dimineata.rectTransform, o.loc.x, o.loc.y + w * k_SubSaltea, w, w * s.rect.height / s.rect.width);
+                o.dimineata.transform.SetSiblingIndex(sub.GetSiblingIndex() + 1);   // over his others, under whoever is before him
+            }
+        }
+
         // he keeps the watch tonight (any chore that watches over the camp): he stays awake, where he sits
         bool DeStraja(Grupul.Membru m) => m_Treburi.TryGetValue(m, out var t) && TreburiTabara.Toate[t].paza > 0;
 
@@ -112,6 +142,7 @@ namespace FangsHonor.Sat
         void ArataLaFoc(float foc)
         {
             if (m_LaFoc.Count == 0) return;
+            if (m_SpreZori && !m_AuDimineata) PuneDimineata();
             m_Culcat = Mathf.MoveTowards(m_Culcat, m_Culcati ? 1f : 0f, Time.deltaTime / k_SecundeCulcat);
             // the night closes over the camp and opens again, and in its darkest moment the picture asleep takes the place of
             // the one sitting: melted one into the other, each would be seen twice on his mat for half a second
@@ -126,14 +157,19 @@ namespace FangsHonor.Sat
             // (under the rain's clouds the night is grey, not blue: their own colours are seen a little more, and they sit into the
             // soaked ground. In the author's drawing they are as blue in the rain as without it: 0.36, 0.48, 0.70)
             var ton = Color.Lerp(m_Ploua ? new Color(0.40f, 0.51f, 0.63f) : new Color(0.36f, 0.48f, 0.70f), new Color(0.95f, 0.92f, 0.89f), foc);
+            var zori = Color.Lerp(ton, m_DimineataUda ? k_TonZoriPloaie : k_TonZori, m_Zori);
             ton = Color.Lerp(ton, m_Ploua ? new Color(0.88f, 0.94f, 1f) : new Color(0.72f, 0.84f, 1f), m_Zori);
             Luminile(foc);
             foreach (var o in m_LaFoc)
             {
                 var c = Ton(o, ton, foc);
                 bool doarme = culcat && o.doarme != null && !DeStraja(o.m);
-                o.sta.color = new Color(c.r, c.g, c.b, doarme ? 0f : 1f);
-                if (o.doarme != null) o.doarme.color = new Color(c.r, c.g, c.b, doarme ? 1f : 0f);
+                // where the dawn's mist is at its thickest the morning's picture takes the place of the one asleep, or of the one who
+                // watched: all of them at the same moment, never two pictures of the same one
+                float schimb = o.dimineata != null ? (k_LaIntuneric - m_Culcat) / k_SchimbaDimineata : -1f, inca = Mathf.Clamp01(-schimb);
+                o.sta.color = new Color(c.r, c.g, c.b, doarme ? 0f : inca);
+                if (o.doarme != null) o.doarme.color = new Color(c.r, c.g, c.b, doarme ? inca : 0f);
+                if (o.dimineata != null) o.dimineata.color = new Color(zori.r, zori.g, zori.b, Mathf.Clamp01(schimb));
             }
             if (m_Trepied != null) m_Trepied.color = new Color(1f, 1f, 1f, foc);
             m_Cerc.color = new Color(0.02f, 0.02f, 0.05f, 0.42f * foc * (m_Ploua ? 0.6f : 1f));

@@ -262,8 +262,10 @@ namespace FangsHonor.Interfata
                 }
                 if (are && mb.Viu)
                 {
-                    // hungry first, then the wounds carried, then tired (the least, when there is no room)
+                    // hungry first, then the wounds carried (the heavy one before the others), then tired (the least, when there is
+                    // no room)
                     if (mb.noptiFlamand > 0) Pune(m_Tema.stareFlamand != null ? m_Tema.stareFlamand : m_Tema.iconRatii);
+                    if (mb.noptiRanaGrea > 0) Pune(m_Tema.RanaGrea);
                     foreach (var e in mb.stari) Pune(Iconita(e));
                     if (mb.obosit) Pune(m_Tema.iconObosit);
                 }

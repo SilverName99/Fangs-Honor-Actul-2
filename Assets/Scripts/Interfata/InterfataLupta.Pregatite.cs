@@ -171,7 +171,7 @@ namespace FangsHonor.Interfata
                 noua.icon.preserveAspect = true;
                 noua.icon.raycastTarget = false;
                 Ui.Pune(noua.icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(26f, 26f), new Vector2(4f, 0f));
-                noua.text = Ui.Text("Text", noua.rt, "", 15f, FonturiActul1.Maro, TextAlignmentOptions.MidlineLeft, FonturiActul1.Georgia(tema.font));
+                noua.text = Ui.Cerneala(Ui.Text("Text", noua.rt, "", 15f, FonturiActul1.Maro, TextAlignmentOptions.MidlineLeft, FonturiActul1.Georgia(tema.font)));
                 noua.text.textWrappingMode = TextWrappingModes.NoWrap;
                 Ui.Umple(noua.text.rectTransform);
                 noua.text.rectTransform.offsetMin = new Vector2(33f, 0f);
@@ -323,7 +323,7 @@ namespace FangsHonor.Interfata
                 Ui.Pune(varf.rectTransform, new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(22f, 20f), new Vector2(-10f, 0f));
                 varf.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 90f);
                 m_RanchiunaNume = Hartie("Ranchiuna: numele", m_Bare, new Rect(0.12f, 0.45f, 0.5f, 0.07f));
-                var nume = Ui.Text("Text", m_RanchiunaNume, "Ranchiună", 16f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(tema.font));
+                var nume = Ui.Cerneala(Ui.Text("Text", m_RanchiunaNume, "Ranchiună", 16f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(tema.font)));
                 nume.textWrappingMode = TextWrappingModes.NoWrap;
                 Ui.Umple(nume.rectTransform);
                 m_RanchiunaNume.sizeDelta = new Vector2(nume.GetPreferredValues(nume.text).x + 24f, k_TablitaH);

@@ -483,7 +483,7 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 ## Ținta și tura inamicului (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
 - **`Assets/Scripts/Lupta/Socoteala.cs`** ține socoteala luptei: șansa, criticul, dauna, vindecarea și cine primește lovitura. O folosesc și zarul (`LuptaPeRunde`), și cifrele de pe ecran. O regulă nouă de daună sau de precizie se scrie doar acolo.
-- **Vremea** se scade în `InLupta.PrecizieAcum` și `VitezaAcum`. Pe ecran se arată acestea, nu `Precizie` și `Viteza`.
+- **Vremea** se scade în `InLupta.PrecizieAcum`, `PrecizieCu` și `VitezaAcum`. Pe ecran se arată acestea, nu `Precizie` și `Viteza`.
 - **`InterfataLupta.Prognoza.cs`** desenează pergamentul de lângă țintă, etichetele mici de lângă ceilalți loviți, lovitura inamicului din panou, cifrele de la capătul barelor și vârful de aur de deasupra celui la rând. Pergamentul e bucata din mijloc a imaginii `tema.explicatie`, cu margine maro. Imagini noi nu sunt.
 - **Ordinea stărilor** e lista `k_Ordine` din `Socoteala`; o stare nouă se trece și acolo. Pe bară încap trei (`k_Stari`), apoi „+N”, care le explică pe restul sub mouse.
 - **Culorile textelor** de pe cardurile închise se înlocuiesc pe pergament cu unele mai închise (`PePergament`).
@@ -510,6 +510,17 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **La „Schimbă locul”**, din două locuri goale unul în spatele celuilalt, clicul merge la inelul mai apropiat de mouse (`LocGolLa`). Înainte mergea mereu la cel din față, deci cine voia să iasă de pe linia aprinsă rămânea pe ea.
 - **Panoul mic din luptă** stă pe o parte (`PanouMic.InLupta`): în stânga de obicei, în dreapta când vorbește despre ai noștri. Barele de sub el se ascund (`SubPanou`).
 - **Un inamic doborât** se vede o clipă în desenul lui „căzut”, dacă are unul (`LuptaPeRunde.ZaceSiSeStinge`), apoi se stinge. Desenele „căzut” ale inamicilor sunt făcute cu fața spre stânga și nu se mai întorc în oglindă.
+
+## Ce vine de pe drum, rana grea și vremea, în luptă (făcut, 26 decembrie 2026, în tura de noapte; propus de Claude; rana grea e acceptată de autor)
+
+- **Fâșia de pergament** de pe marginea panoului (`InterfataLupta.DePeDrum.cs`): ce aduce cel arătat de pe drum și din tabără, cu nume și cifră, toată lupta. Mouse-ul pe ea spune de unde vine fiecare. Ce e pe ea se pune cu `InLupta.PuneDePeDrum`, câte unul de fiecare fel (`FelDrum`). Când sunt trei sau patru, scrie doar prima cifră a fiecăruia.
+- **Cifrele din panou** sunt cele cu care luptă acum; cele schimbate față de fișa lui sunt verzi (mai mari) sau roșii (mai mici): `Cifra`, în același fișier.
+- **Rana grea** se vede pe fața de sus, pe pagina de după luptă, pe panoul podului și în tabără. Iconița e `Stari/RanaGrea.png`, desenată din cod (`Tools/img/iconite_stari.py`); `TemaInterfata.RanaGrea` ia pansamentul dacă lipsește. Regula e în `Surse/Tabara/README.md`.
+- **Pagina de după luptă**: când vorbele cuiva nu încap pe un rând, stau pe două (ce a pierdut, apoi cu ce rămâne). Cu șase oameni, pradă și note deodată, rândurile se strâng ca butonul să rămână în ramă.
+- **Vremea** ia din loviturile de la distanță: `EfectVreme.Precizie(vreme, deDeparte)`. Precizia unei abilități se cere cu `InLupta.PrecizieCu(abilitatea)`; `PrecizieAcum` e cea de aproape.
+- **Cardul lucrului pe care sare mouse-ul de pe un om** (fâșia, un obiect, semnul vremii) rămâne: `MouseLa` nu mai închide ce tocmai s-a deschis.
+- **Semnul vremii, noaptea**: `vremeSeninNoapte`, luna din `Obosit.png` (`Tools/img/iconite_actul2.py luna`).
+- **Torțele din pământ** se așază între coloane când se întind taberele (`AsezareLupta.Intinde`).
 
 ## Semnele și pasul de acum (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 

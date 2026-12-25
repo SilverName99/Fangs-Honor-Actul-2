@@ -124,6 +124,21 @@ namespace FangsHonor.Lupta
             m_Intins = true;
             IntindeTabara(true, aliatiPusi);
             IntindeTabara(false, inamiciPusi);
+            // the torches stuck in the ground stand in the gaps between the columns: behind somebody, only the flame was seen, on his head
+            var torte = FindObjectsByType<FangsHonor.Lumina.Torta>(FindObjectsSortMode.None).Where(t => t.maini.Count == 0)
+                .OrderBy(t => Mathf.Abs(t.transform.position.x - m_Cx)).ToArray();
+            int k = 0;
+            foreach (var t in torte)
+            {
+                var p = t.transform.position;
+                if (p.x < m_Cx && k < 2)
+                {
+                    p.x = (locuriAliati[k * 2].x + locuriAliati[k * 2 + 2].x) * 0.5f;
+                    k++;
+                }
+                else if (p.x > locuriInamici[2].x) p.x = Mathf.Min(locuriInamici[4].x + 2.6f, m_Cx + m_Hw - 0.8f);
+                t.transform.position = p;
+            }
         }
 
         void IntindeTabara(bool esteAliat, List<InLupta> pusi)

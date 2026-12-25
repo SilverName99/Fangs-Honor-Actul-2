@@ -41,11 +41,12 @@ namespace FangsHonor.Sat
         public const int SurprinsiDauna = 20, SurprinsiRunde = 2;   // caught asleep: more damage taken, the first rounds
         public const int RanaUrataPeNoapte = 2, NoptiRanaUrata = 2;   // bleeding or poison carried out of a fight
         public const int RanaUrataInLupta = 2;                   // the wound it opens the next fights with (2, then 1)
+        public const int NoptiRanaGrea = 2;                      // a heavy wound, after a fall (its aim: Socoteala.RanaGreaPrecizie)
         public const float AtacPadure = 0.20f, AtacPodis = 0.15f, AtacDeschis = 0.10f;   // a night attack, with nobody on watch
         public const float AtacFaraFoc = 2f, AtacPloaie = 0.8f;  // without a fire the beasts find the camp more easily
         public const float PazaScade = 0.45f;                    // each point of watch multiplies the chance by this
         public const int PregatitiPrecizie = 10, PregatitiRunde = 2;  // not caught unprepared: aim, the first rounds
-        public const int CurajPrecizie = 5;                      // Roderick's story: aim, the whole of the next day's fights
+        public const int CurajPrecizie = 5;                      // Roderick's story: aim and critical, the whole of the next day's fights
         public const int AscutitDauna = 20;                      // Bram's Ascuțirea: damage in percent, the next day
         public const int ObositPrecizie = 10;                    // a night on watch: aim less the next day
 
@@ -90,6 +91,14 @@ namespace FangsHonor.Sat
             ["Roderick"] = new[] { Treaba.Povestea, Treaba.StrajaVeteranului },
             ["Bram"] = new[] { Treaba.Nicovala, Treaba.Ascutirea },
         };
+
+        /// <summary>Why he can't do it tonight, though it is his to do (null = he can): one with a heavy wound keeps no
+        /// watch.</summary>
+        public static string DeCeNu(Grupul.Membru m, Treaba t) =>
+            m != null && m.noptiRanaGrea > 0 && Toate[t].paza > 0 ? $"Cu o rană grea nu {(m.fisa.nume.Contains(" și ") ? "pot" : "poate")} sta de strajă. Oblojirea lui Elian o închide." : null;
+
+        /// <summary>What a heavy wound does and how it passes, said on the page at a fight's end.</summary>
+        public static string CeERanaGrea => $"Rană grea: −{Socoteala.RanaGreaPrecizie} precizie și nu stă de strajă. Trece cu Oblojirea, cu o noapte în pat sau în {NoptiRanaGrea} nopți.";
 
         /// <summary>What he can do tonight: the three chores, then his two abilities.</summary>
         public static List<Treaba> Pentru(Grupul.Membru m)
@@ -162,15 +171,28 @@ namespace FangsHonor.Sat
         public static void LaLupta(Grupul.Membru m, InLupta l, bool fiare)
         {
             if (Pregatiti || (PregatitiFiare && fiare)) l.PuneStare(Efect.Incurajare, PregatitiRunde, PregatitiPrecizie);
-            l.precizieTabara = (Curaj ? CurajPrecizie : 0) - (m.obosit ? ObositPrecizie : 0);
-            l.atacTabara = Ascutit ? AscutitDauna : 0;
+            if (m.obosit) l.PuneDePeDrum(Obosit(DeCeObosit(m)));
+            if (Curaj) l.PuneDePeDrum(new DePeDrum { fel = FelDrum.Curaj, precizie = CurajPrecizie, critic = CurajPrecizie, deUnde = "din povestea lui Roderick" });
+            if (Ascutit) l.PuneDePeDrum(new DePeDrum { fel = FelDrum.ArmeAscutite, atac = AscutitDauna, deUnde = "de mâna lui Bram" });
             PuneRanile(m, l);
         }
+
+        /// <summary>The tiredness, as it is brought into a fight.</summary>
+        public static DePeDrum Obosit(string deUnde) => new DePeDrum { fel = FelDrum.Oboseala, precizie = -ObositPrecizie, deUnde = deUnde };
+
+        /// <summary>Where his tiredness comes from: "din strajă".</summary>
+        public static string DeCeObosit(Grupul.Membru m) => m.obositDe switch
+        {
+            Grupul.Oboseala.Foame => "de foame",
+            Grupul.Oboseala.Mars => "din marșul de noapte",
+            _ => "din strajă",
+        };
 
         /// <summary>The wounds he carries, at a fight's start. The fight does not start their nights again; only a wound got
         /// in it does (Calatoria.DupaLupta).</summary>
         static void PuneRanile(Grupul.Membru m, InLupta l)
         {
+            if (m.noptiRanaGrea > 0) l.PuneDePeDrum(Socoteala.RanaGrea("dintr-o luptă trecută"));
             if (m.noptiSangerare > 0) l.PuneStare(Efect.Sangerare, RanaUrataInLupta, RanaUrataInLupta).purtata = true;
             if (m.noptiOtrava > 0) l.PuneStare(Efect.Otrava, RanaUrataInLupta, RanaUrataInLupta).purtata = true;
         }
@@ -335,13 +357,16 @@ namespace FangsHonor.Sat
             {
                 int cat = Oblojire + (n.arde ? OblojireCuFoc : 0), tot = 0;
                 var slabiti = membri.Where(m => m.Viu && m.noptiFlamand >= FlamandNeoblojit).ToList();
+                var inchise = membri.Where(m => m.noptiRanaGrea > 0 && !slabiti.Contains(m)).ToList();   // the heavy wounds it closes
                 foreach (var m in membri.Where(m => m.Viu && !slabiti.Contains(m)))
                 {
+                    m.noptiRanaGrea = 0;
                     int inainte = m.viata;
                     m.viata = Mathf.Min(m.ViataMax, m.viata + cat);
                     tot += m.viata - inainte;
                 }
-                if (tot > 0) n.linii.Add($"Elian a oblojit rănile {(slabiti.Count > 0 ? "celorlalți" : "tuturor")}. {Verde($"+{tot} viață în total")}");
+                string grele = inchise.Count == 0 ? "" : $"; {(inchise.Count == 1 ? "rana grea s-a închis" : "rănile grele s-au închis")}: {Nume(inchise)}";
+                if (tot > 0 || grele != "") n.linii.Add($"Elian a oblojit rănile {(slabiti.Count > 0 ? "celorlalți" : "tuturor")}{grele}.{(tot > 0 ? " " + Verde($"+{tot} viață în total") : "")}");
                 else if (slabiti.Count == 0) n.linii.Add("Elian și-a pregătit pansamentele, dar n-a avut ce obloji.");
                 if (slabiti.Count > 0) n.linii.Add(Rosu($"{Nume(slabiti)} {(MaiMulti(slabiti) ? "sunt prea slăbiți" : "e prea slăbit")} de foame: oblojirea nu mai ajută."));
             }
@@ -356,7 +381,7 @@ namespace FangsHonor.Sat
                 if (cel != null) Grupul.CresteIncrederea(cel.fisa.nume, 1);
                 Curaj = true;
                 n.linii.Add($"Roderick a povestit despre iernile de la Strajă{(cel != null ? $"; {N(cel)} {(MaiMulti(cel) ? "au" : "a")} ascultat cu ochii mari" : "")}. {Verde("(curaj pentru mâine)")}");
-                n.maine.Add($"Curaj: toți țintesc mai bine în luptele de mâine (+{CurajPrecizie} precizie).");
+                n.maine.Add($"Curaj: toți țintesc mai bine în luptele de mâine (+{CurajPrecizie} precizie, +{CurajPrecizie}% critic).");
             }
             if (Are(Treaba.Nicovala))
             {
@@ -414,10 +439,12 @@ namespace FangsHonor.Sat
                 if (flamand.Contains(m)) cat -= Flamand;
                 if (m.noptiSangerare > 0) { cat -= RanaUrataPeNoapte; m.noptiSangerare--; }
                 if (m.noptiOtrava > 0) { cat -= RanaUrataPeNoapte; m.noptiOtrava--; }
+                if (m.noptiRanaGrea > 0) m.noptiRanaGrea--;
                 int inainte = m.viata;
                 m.viata = Mathf.Clamp(m.viata + cat, 1, m.ViataMax);
                 if (seOdihneste) odihna += Mathf.Max(0, m.viata - inainte);
-                if (info.vegheaza || m.noptiFlamand >= FlamandObosit) m.obosit = true;
+                if (m.noptiFlamand >= FlamandObosit) m.Oboseste(Grupul.Oboseala.Foame);
+                else if (info.vegheaza) m.Oboseste(Grupul.Oboseala.Straja);
                 m.ArataRanile();
             }
             if (odihna > 0) n.linii.Add($"Somnul îi pune pe picioare pe cei care s-au odihnit{(ultimul ? ", sub straja lui Vale" : "")}. {Verde($"+{odihna} viață")}");
@@ -443,6 +470,8 @@ namespace FangsHonor.Sat
             if (flamand.Count > 0 && flamand.Count < membri.Count) n.maine.Add($"{Nume(flamand)} {(MaiMulti(flamand) ? "sunt flămânzi: la cină mănâncă primii" : "e flămând: la cină mănâncă primul")}.");
             var raniti = membri.Where(m => !ceaiDupa && (m.noptiSangerare > 0 || m.noptiOtrava > 0)).Select(N).ToList();
             if (raniti.Count > 0) n.maine.Add($"{string.Join(", ", raniti)}: rana încă sângerează sau e otrăvită.");
+            var greu = membri.Where(m => m.noptiRanaGrea > 0).Select(N).ToList();
+            if (greu.Count > 0) n.maine.Add($"{string.Join(", ", greu)}: rana încă e grea (−{Socoteala.RanaGreaPrecizie} precizie, fără strajă).");
             n.linii.RemoveAll(string.IsNullOrEmpty);
             return n;
         }

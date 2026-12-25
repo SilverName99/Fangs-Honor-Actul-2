@@ -110,7 +110,7 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 
 `iconita_otrava.py [Sangerare.png] [Otrava.png]` face iconița stării „Otrăvit” (Cuțitul otrăvit al lui Finn): picătura sângerării, cu roșul făcut verde-gălbui, otrăvit; rama aurie și conturul rămân cum sunt.
 
-`iconite_stari.py [folder]` desenează trei iconițe mici ale luptei, în relieful de bronz al celorlalte: `Pavaza.png` (cineva la adăpostul unui scut), `Pregatit.png` (lovitura pregătită cu o rundă înainte) și `Ochit.png` (toporul de pe tăblița celui ochit). Fără nume de folder, le pune în `Assets/Art/Interfata/Stari`. Provizorii, până alege autorul altele.
+`iconite_stari.py [folder]` desenează patru iconițe mici ale luptei, în relieful de bronz al celorlalte: `Pavaza.png` (cineva la adăpostul unui scut), `Pregatit.png` (lovitura pregătită cu o rundă înainte), `Ochit.png` (toporul de pe tăblița celui ochit) și `RanaGrea.png` (o inimă crăpată, legată cu pânză). Fără nume de folder, le pune în `Assets/Art/Interfata/Stari`. Provizorii, până alege autorul altele.
 
 `pete_sange.py` scoate petele de sânge generate (`Surse/Efecte/sange/pete_*.png`, pe alb) în 12 imagini cu transparență (`Assets/Art/Efecte/Sange/Pata_*.png`): opacitatea din cât lipsește verdele, culoarea scoasă înapoi din alb, fiecare pată despărțită după formă, cu stropii ei.
 
@@ -161,7 +161,7 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
   - „Desenează din nou” e un creion: ții apăsat și tragi, sau dai clic după clic. Un punct pus lângă colțul unui vecin se lipește de el.
   - Se salvează doar contururile schimbate. Ele trec peste cele din specificație; unul nou intră doar dacă locul lui are `loc=`.
 
-`iconite_actul2.py` taie iconițele interfeței Actului 2 (afară din luptă) din foile generate după iconițele luptei (`Surse/Interfata/Actul2/iconite_gen_*.png`) în `Assets/Art/Interfata/Iconite/`, și plăcile noi (cartușul orei, banda numelui) în `Assets/Art/Interfata/Panou/`.
+`iconite_actul2.py` taie iconițele interfeței Actului 2 (afară din luptă) din foile generate după iconițele luptei (`Surse/Interfata/Actul2/iconite_gen_*.png`) în `Assets/Art/Interfata/Iconite/`, și plăcile noi (cartușul orei, banda numelui) în `Assets/Art/Interfata/Panou/`. Cu `luna`, face doar semnul nopții senine din luptă, `Assets/Art/Interfata/Vreme/SeninNoapte.png`: luna din `Obosit.png`, fără cele două litere.
 
 `benzi.py [folder]` face benzile butoanelor (24 decembrie 2026: banda albastră era pe prea multe butoane) în `Assets/Art/Interfata/Panou/`, din imaginile generate păstrate în `Surse/Revizie25dec/butoane/generate/`: `BandaAlegere.png` (sulul de pergament, pentru opțiunile unui eveniment), `BandaFapta.png` (cureaua de piele cu capete de bronz, pentru butoanele care fac ceva) și strălucirea de sub mouse a celor trei benzi (`BandaSub.png`, `BandaAlegereSub.png`, `BandaFaptaSub.png`: doar strălucirea, cu 24 px în jurul benzii). Capetele rămân cum sunt pictate. Mijlocul, pe care jocul îl întinde (9-slice, bordura 140, ca la `Banda.png`), e refăcut din secțiunea benzii, din petele ei moi și din grăuntele ei, ca întinderea să nu se vadă. Tot aici e `felie()`, banda desenată cum o desenează Unity; cu ea, `Surse/Revizie25dec/butoane/machete.py` face probele din `_teste/revizie/butoane/`. Rețeta și măsurile sunt în `Surse/Revizie25dec/butoane/README.md`.
 

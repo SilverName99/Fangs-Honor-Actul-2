@@ -22,6 +22,18 @@ namespace FangsHonor.Lupta
         public bool purtata;
     }
 
+    /// <summary>What one of the group can come into a fight with from the road and the camp, in the order it is shown (the
+    /// harm first).</summary>
+    public enum FelDrum { RanaGrea, Oboseala, Curaj, ArmeAscutite }
+
+    /// <summary>One of those, for the whole fight: what it adds to his numbers, and where he has it from ("din strajă").</summary>
+    public class DePeDrum
+    {
+        public FelDrum fel;
+        public int precizie, critic, atac;   // aim, critical, damage in percent; below 0, a loss
+        public string deUnde;
+    }
+
     /// <summary>
     /// A fighter in a fight: their side, their place, their sheet and how they are now (health, armour, active
     /// abilities, what is on them). Put on by <see cref="AsezareLupta"/>.
@@ -140,17 +152,36 @@ namespace FangsHonor.Lupta
         public bool Are(Efect e) => stari.Exists(s => s.efect == e);
 
         public int Viteza => fisa != null ? fisa.viteza : 5;
-        /// <summary>From the night's camp, for this fight: aim (courage from Roderick's story, tiredness from a night
-        /// on watch) and damage in percent (Bram's Ascuțirea). Set by the road's fight (Calatoria.Lupta).</summary>
-        public int precizieTabara, atacTabara;
+
+        /// <summary>What he came with from the road and the camp, by name, as the panel says it (tired, courage from
+        /// Roderick's story, the edge Bram put on the weapons). It stays the whole fight, even if he falls and is raised.</summary>
+        [System.NonSerialized] public readonly List<DePeDrum> dePeDrum = new List<DePeDrum>();
+
+        /// <summary>What all of it adds to his aim, his critical and his damage in percent (<see cref="PuneDePeDrum"/>).</summary>
+        public int precizieTabara, criticTabara, atacTabara;
+
+        /// <summary>One thing more from the road: named, and counted. One of each kind: he is not tired twice.</summary>
+        public void PuneDePeDrum(DePeDrum d)
+        {
+            if (d == null || AreDePeDrum(d.fel)) return;
+            int i = dePeDrum.FindIndex(x => x.fel > d.fel);
+            dePeDrum.Insert(i < 0 ? dePeDrum.Count : i, d);
+            precizieTabara += d.precizie;
+            criticTabara += d.critic;
+            atacTabara += d.atac;
+        }
+
+        public bool AreDePeDrum(FelDrum fel) => dePeDrum.Exists(d => d.fel == fel);
 
         public int Precizie => (fisa != null ? fisa.precizie : 80) + Suma(Efect.Incurajare) - Suma(Efect.Ingrozit) + precizieTabara;
         /// <summary>His precision and speed with the weather's loss taken off: the ones he fights with and the ones shown,
-        /// the same everywhere.</summary>
-        public int PrecizieAcum => Precizie - EfectVreme.Precizie(EfectVreme.Acum);
+        /// the same everywhere. The precision is that of his blows from close by; with an ability, <see cref="PrecizieCu"/>.</summary>
+        public int PrecizieAcum => Precizie - EfectVreme.Precizie(EfectVreme.Acum, false);
+        /// <summary>His precision with an ability, its own added; from afar the weather takes more.</summary>
+        public int PrecizieCu(Abilitate a) => Precizie + a.precizie - EfectVreme.Precizie(EfectVreme.Acum, a.deDeparte);
         public int VitezaAcum => Viteza - EfectVreme.Viteza(EfectVreme.Acum);
         public int Eschiva => (fisa != null ? fisa.eschiva : 5) + Suma(Efect.Umbra);   // in the shadows: hard to hit (Pas în umbră)
-        public int Critic => (fisa != null ? fisa.critic : 5) + Suma(Efect.Incurajare);
+        public int Critic => (fisa != null ? fisa.critic : 5) + Suma(Efect.Incurajare) + criticTabara;
         public int DauneMin => fisa != null ? fisa.dauneMin : 3;
         public int DauneMax => fisa != null ? fisa.dauneMax : 6;
 
@@ -241,11 +272,13 @@ namespace FangsHonor.Lupta
         /// <summary>Armour beaten straight again (Mâna de fierar), up to his whole armour.</summary>
         public void RefaArmura(int cat) => armura = Mathf.Min(armuraMax, armura + Mathf.Max(0, cat));
 
-        /// <summary>Raised from the fallen with <paramref name="cat"/> health (Vindecarea), with nothing left on him.</summary>
+        /// <summary>Raised from the fallen with <paramref name="cat"/> health (Vindecarea), with nothing left on him but, on one
+        /// of ours, the heavy wound of the fall: he aims worse from now on, and carries it out of the fight.</summary>
         public void Ridica(int cat)
         {
             stari.Clear();
             viata = Mathf.Clamp(cat, 1, viataMax);
+            if (aliat) PuneDePeDrum(Socoteala.RanaGrea("a căzut în luptă"));
         }
 
         /// <summary>

@@ -1,8 +1,10 @@
 namespace FangsHonor.Lupta
 {
     /// <summary>
-    /// What the weather does in a fight (proposed by Claude, to be decided): fog and rain make everyone miss more, a
-    /// downpour also slows them. The index is the weather's in <c>MomentulZilei</c>: clear, fog, rain, downpour.
+    /// What the weather does in a fight (proposed by Claude, to be decided): fog and rain spoil the blows from afar, ours and
+    /// theirs (<see cref="Abilitate.deDeparte"/>); a downpour a little those from close by too, and it slows everyone. While
+    /// it spoiled them all alike, bad weather helped whoever played badly: the orcs missed too. The index is the weather's in
+    /// <c>MomentulZilei</c>: clear, fog, rain, downpour.
     /// </summary>
     public static class EfectVreme
     {
@@ -20,17 +22,18 @@ namespace FangsHonor.Lupta
             }
         }
 
-        /// <summary>Precision everyone loses.</summary>
-        public static int Precizie(int vreme) => vreme switch { 1 => 10, 2 => 5, 3 => 15, _ => 0 };
+        /// <summary>Precision the weather takes from a blow from afar, and what little of it from one from close by
+        /// (<paramref name="deDeparte"/> false). PROVISIONAL.</summary>
+        public static int Precizie(int vreme, bool deDeparte = true) => vreme switch { 1 => deDeparte ? 10 : 0, 2 => deDeparte ? 5 : 0, 3 => deDeparte ? 15 : 5, _ => 0 };
 
         /// <summary>Speed everyone loses.</summary>
         public static int Viteza(int vreme) => vreme == 3 ? 1 : 0;
 
         public static string Text(int vreme) => vreme switch
         {
-            1 => "Nu se vede departe: −10 precizie la toți.",
-            2 => "Ploaia bate în ochi: −5 precizie la toți.",
-            3 => "Toarnă: −15 precizie și −1 viteză la toți.",
+            1 => "Nu se vede departe: −10 precizie la loviturile de la distanță.",
+            2 => "Ploaia bate în ochi: −5 precizie la loviturile de la distanță.",
+            3 => "Toarnă: −15 precizie la loviturile de la distanță, −5 la cele de aproape și −1 viteză la toți.",
             _ => "Vreme bună: nicio schimbare în luptă.",
         };
     }

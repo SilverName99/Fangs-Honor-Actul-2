@@ -49,6 +49,15 @@ namespace FangsHonor.Lupta
             /// <summary>Tired (a night on watch): worse aim in the next day's fights, until he rests.</summary>
             public bool obosit;
 
+            /// <summary>What tired him last (said in a fight's panel; it means something only while he is tired).</summary>
+            public Oboseala obositDe;
+
+            public void Oboseste(Oboseala de)
+            {
+                obosit = true;
+                obositDe = de;
+            }
+
             /// <summary>The last day on which the tiredness stays whatever he does (a march after dark: the whole of the
             /// next day; sleeping on arrival doesn't take it away). 0 = none.</summary>
             public int obositPanaInZiua;
@@ -67,7 +76,7 @@ namespace FangsHonor.Lupta
             {
                 viata = ViataMax;
                 armura = Mathf.Max(armura, ArmuraMax);
-                noptiSangerare = noptiOtrava = noptiFlamand = 0;
+                noptiSangerare = noptiOtrava = noptiRanaGrea = noptiFlamand = 0;
                 Odihnit(ziua);
                 ArataRanile();
             }
@@ -75,6 +84,11 @@ namespace FangsHonor.Lupta
             /// <summary>Bleeding or poison carried out of a fight: for how many more nights (0 = none). Each night it
             /// takes a little health, until it passes or Elian's chamomile tea takes it away.</summary>
             public int noptiSangerare, noptiOtrava;
+
+            /// <summary>A heavy wound: he fell in a fight, raised in it or not (accepted by the author, 23 December 2026). For how
+            /// many more nights (0 = none); until then he aims worse and keeps no watch. Elian's Oblojirea closes it
+            /// sooner, or a night in a bed.</summary>
+            public int noptiRanaGrea;
 
             /// <summary>Puts the bleeding and the poison carried into <see cref="stari"/> (the face shows them).</summary>
             public void ArataRanile()
@@ -98,6 +112,9 @@ namespace FangsHonor.Lupta
                 return tot <= 0f ? (0f, 0f) : (viata / tot, armura / tot);
             }
         }
+
+        /// <summary>What tires one: a night on watch, hunger, the march after dark.</summary>
+        public enum Oboseala { Straja, Foame, Mars }
 
         /// <summary>The armour someone's pieces add (set by Sat/Echipamentul; this side knows nothing of the gear).</summary>
         public static System.Func<Membru, int> ArmuraDinEchipament;

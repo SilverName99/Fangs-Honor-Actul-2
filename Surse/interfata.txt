@@ -170,6 +170,7 @@ iconCort=Assets/Art/Interfata/Iconite/Cort.png
 iconDesagi=Assets/Art/Interfata/Iconite/Desagi.png
 # vremea (generate)
 vremeSenin=Assets/Art/Interfata/Vreme/Senin.png
+vremeSeninNoapte=Assets/Art/Interfata/Vreme/SeninNoapte.png
 vremeCeata=Assets/Art/Interfata/Vreme/Ceata.png
 vremePloaie=Assets/Art/Interfata/Vreme/Ploaie.png
 vremeTorentiala=Assets/Art/Interfata/Vreme/Torentiala.png
@@ -189,6 +190,8 @@ stareGarda=Assets/Art/Interfata/Iconite/Aparare.png
 stareMarcat=Assets/Art/Interfata/Iconite/OchiulDragonului.png
 # prins în somn (tura de noapte, 25 decembrie 2026): ochi închis sub lună, în relief de bronz (Surse/Revizie25dec/iconite)
 starePrinsInSomn=Assets/Art/Interfata/Stari/PrinsInSomn.png
+# rană grea, după o cădere în luptă (25 decembrie 2026): o inimă crăpată, legată cu pânză, desenată din cod (Tools/img/iconite_stari.py)
+stareRanaGrea=Assets/Art/Interfata/Stari/RanaGrea.png
 stareIncurajat=Assets/Art/Interfata/Iconite/Strigat.png
 stareRiposta=Assets/Art/Interfata/Abilitati/Roderick_Riposta.png
 stareAtac=Assets/Art/Interfata/Abilitati/Roderick_Strigat.png

@@ -1069,7 +1069,8 @@ namespace FangsHonor.Sat
             var e = new Calatoria.Eveniment
             {
                 id = "bariera_" + b.nod, titlu = b.titlu, imagine = rupta ? TextePod.ImagineRupta : null,
-                text = TextePod.Panoul(b.text, rupta, noaptea, TreburiTabara.Nume(ai.Where(m => m.viata * 2 <= m.ViataMax)), TreburiTabara.Nume(ai.Where(m => m.obosit))),
+                text = TextePod.Panoul(b.text, rupta, noaptea, TreburiTabara.Nume(ai.Where(m => m.viata * 2 <= m.ViataMax)), TreburiTabara.Nume(ai.Where(m => m.obosit)),
+                                       TreburiTabara.Nume(ai.Where(m => m.noptiRanaGrea > 0))),
             };
             e.optiuni.Add(new Calatoria.Optiune
             {

@@ -18,7 +18,7 @@ namespace FangsHonor.Interfata
 
         static readonly Color k_InelAjutor = new Color(0.8f, 1f, 0.5f);   // over the gold ring: greenish gold
         static readonly Color k_Putina = new Color(1f, 0.3f, 0.22f);
-        const float k_ProgL = 296f, k_AtacL = 440f, k_AtacH = 212f;
+        const float k_ProgL = 320f, k_AtacL = 440f, k_AtacH = 212f;
 
         Atac m_Atacul;   // the blow a foe is about to give
         RectTransform m_Prog, m_AtacRT, m_SemnRand;
@@ -58,27 +58,27 @@ namespace FangsHonor.Interfata
             var sters = new Color(0.36f, 0.25f, 0.15f);
             TextMeshProUGUI T(string nume, RectTransform p, float marime, Color c, TextAlignmentOptions al, TMP_FontAsset f, Vector2 cat, Vector2 poz)
             {
-                var t = Ui.Text(nume, p, "", marime, c, al, f);
+                var t = Ui.Cerneala(Ui.Text(nume, p, "", marime, c, al, f), f == bold ? 0.06f : 0.16f);
                 Ui.Pune(t.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), cat, poz);
                 return t;
             }
 
             // beside the target
             m_Prog = Hartie("Prognoza", m_Canvas, new Rect(0.12f, 0.3f, 0.76f, 0.4f));
-            m_ProgTitlu = T("Titlu", m_Prog, 15f, sters, TextAlignmentOptions.MidlineLeft, italic, new Vector2(k_ProgL - 28f, 22f), new Vector2(14f, -8f));
+            m_ProgTitlu = T("Titlu", m_Prog, 17f, sters, TextAlignmentOptions.MidlineLeft, italic, new Vector2(k_ProgL - 28f, 22f), new Vector2(14f, -8f));
             m_ProgTitlu.textWrappingMode = TextWrappingModes.NoWrap;
             m_ProgTitlu.enableAutoSizing = true;
-            m_ProgTitlu.fontSizeMin = 11f;
-            m_ProgTitlu.fontSizeMax = 15f;
+            m_ProgTitlu.fontSizeMin = 13f;
+            m_ProgTitlu.fontSizeMax = 17f;
             m_ProgMare = T("Mare", m_Prog, 38f, FonturiActul1.Maro, TextAlignmentOptions.MidlineLeft, bold, new Vector2(118f, 44f), new Vector2(14f, -31f));
             m_ProgMare.textWrappingMode = TextWrappingModes.NoWrap;
             m_ProgMare.enableAutoSizing = true;
             m_ProgMare.fontSizeMin = 20f;
             m_ProgMare.fontSizeMax = 38f;
-            m_ProgSub = T("Sub", m_Prog, 14f, sters, TextAlignmentOptions.TopLeft, georgia, new Vector2(118f, 20f), new Vector2(14f, -76f));
+            m_ProgSub = T("Sub", m_Prog, 16f, sters, TextAlignmentOptions.TopLeft, georgia, new Vector2(118f, 20f), new Vector2(14f, -76f));
             m_ProgSub.textWrappingMode = TextWrappingModes.NoWrap;
-            m_ProgDreapta = T("Dreapta", m_Prog, 15f, FonturiActul1.Maro, TextAlignmentOptions.TopLeft, georgia, new Vector2(k_ProgL - 152f, 64f), new Vector2(140f, -34f));
-            m_ProgJos = T("Jos", m_Prog, 15f, FonturiActul1.Maro, TextAlignmentOptions.TopLeft, georgia, new Vector2(k_ProgL - 28f, 20f), new Vector2(14f, -104f));
+            m_ProgDreapta = T("Dreapta", m_Prog, 16f, FonturiActul1.Maro, TextAlignmentOptions.TopLeft, georgia, new Vector2(k_ProgL - 152f, 64f), new Vector2(140f, -34f));
+            m_ProgJos = T("Jos", m_Prog, 17f, FonturiActul1.Maro, TextAlignmentOptions.TopLeft, georgia, new Vector2(k_ProgL - 28f, 20f), new Vector2(14f, -104f));
             m_Prog.gameObject.SetActive(false);
 
             // a foe's blow, in the middle of the panel
@@ -147,7 +147,7 @@ namespace FangsHonor.Interfata
         /// <summary>What changes the precision on the ability's card: the ability itself, the weather.</summary>
         static string DeUndePrecizia(Abilitate a)
         {
-            int vreme = EfectVreme.Precizie(EfectVreme.Acum);
+            int vreme = EfectVreme.Precizie(EfectVreme.Acum, a.deDeparte);
             string s = a.precizie != 0 ? $"{a.precizie:+0;−0}" : "";
             if (vreme != 0) s += (s.Length > 0 ? ", " : "") + $"vremea −{vreme}";
             return s.Length > 0 ? $" <color={k_Gri}>({s})</color>" : "";
@@ -332,7 +332,7 @@ namespace FangsHonor.Interfata
             if (i >= m_Etichete.Count)
             {
                 var rt = Hartie("Eticheta", m_Canvas, new Rect(0.12f, 0.45f, 0.5f, 0.07f));
-                var t = Ui.Text("Text", rt, "", 17f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(tema.font));
+                var t = Ui.Cerneala(Ui.Text("Text", rt, "", 17f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(tema.font)));
                 Ui.Umple(t.rectTransform, 6f, 2f);
                 t.textWrappingMode = TextWrappingModes.NoWrap;
                 m_Etichete.Add((rt, t));
@@ -503,8 +503,8 @@ namespace FangsHonor.Interfata
             if (!are) return;
             b.cifraArmura.text = (l.armura > 0 ? l.armura.ToString() : "") + (garda > 0 ? $"<color={k_Galben}>+{garda}</color>" : "");
             float wa = b.cifraArmura.GetPreferredValues(b.cifraArmura.text).x;
-            Ui.Pune(b.scut.rectTransform, dreapta, new Vector2(0f, 0.5f), new Vector2(17f, 17f), new Vector2(w + 14f, 0f));
-            Ui.Pune(b.cifraArmura.rectTransform, dreapta, new Vector2(0f, 0.5f), new Vector2(wa + 4f, 24f), new Vector2(w + 34f, 0f));
+            Ui.Pune(b.scut.rectTransform, dreapta, new Vector2(0f, 0.5f), new Vector2(17f, 17f), new Vector2(w + 9f, 0f));
+            Ui.Pune(b.cifraArmura.rectTransform, dreapta, new Vector2(0f, 0.5f), new Vector2(wa + 4f, 24f), new Vector2(w + 27f, 0f));
         }
 
         /// <summary>The statuses with no square of their own, all on one card ("+2" under the mouse).</summary>

@@ -141,9 +141,10 @@ Decis de autor (`jocul_nou.md`, „Ce face fiecare în tabără”): în fiecare
 
 **Regulile** sunt în `Assets/Scripts/Sat/TreburiTabara.cs`, cu cifrele sus. Ce rămâne de la o tabără ține până la tabăra următoare:
 - **Pregătirea** (Iscoada, Citește urmele): în luptă, „Încurajare” pe primele runde.
-- **Curajul și armele ascuțite** se adaugă la precizia și daunele din luptă (`InLupta.precizieTabara`, `atacTabara`).
-- **Oboseala** e pe fiecare (`Grupul.Membru.obosit`).
+- **Curajul, armele ascuțite și oboseala** intră în luptă cu numele lor (`InLupta.PuneDePeDrum`), toată lupta, și se văd pe fâșia de pe marginea panoului: curajul +5 precizie și +5% critic, armele ascuțite +20% daune, oboseala −10 precizie.
+- **Oboseala** e pe fiecare (`Grupul.Membru.obosit`), cu ce l-a obosit (`obositDe`: straja, foamea, marșul de noapte).
 - **Otrava și sângerarea** rămase după o luptă (`noptiOtrava`, `noptiSangerare`) se văd pe fața lui.
+- **Rana grea** (`noptiRanaGrea`) o are cine a căzut într-o luptă, ridicat sau nu: −10 precizie și nu stă de strajă, două nopți. O închid mai repede Oblojirea lui Elian și o noapte întreagă într-un pat, în sat sau la han. Cine nu poate face o treabă în seara asta e hotărât într-un singur loc, `TreburiTabara.DeCeNu`.
 - **Ce a văzut Finn sau Kaia** chiar vine a doua zi (`Calatoria.Prevede`).
 - **Încrederea** e acum în `Grupul.Incredere` și o arată cartea.
 
@@ -235,7 +236,7 @@ Imaginile (`v3/README.md`) sunt cele ale autorului pentru Vale și cele aprobate
   - **Lupii**: ceasul se oprește la ora lor. Cu cineva de strajă, toți sunt treji; fără strajă, dorm încă. De acolo, „La luptă”.
   - Frazele sunt cele din `TreburiTabara.Treci`; aici își primesc doar locul, fața și cifra de la sfârșit. Literele sunt cât încap (de la 25 până la 14), cu fețele lângă ele, iar un cuvânt nu rămâne singur pe ultimul rând.
 
-## Dimineața, fiecare la ale lui (imaginile gata, 25 decembrie 2026; în joc cu pachetul `DIMINEATA`)
+## Dimineața, fiecare la ale lui (în joc din 26 decembrie 2026)
 
 Cerut de autor pe 25 decembrie 2026: câte o imagine de dimineață pentru fiecare, ca să nu mai fie aceeași ca înainte de culcare. Ce face fiecare e **propus de Claude**. Rețeta: `v3/DIMINEATA.md`.
 

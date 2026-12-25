@@ -200,10 +200,15 @@ namespace FangsHonor.Interfata
         static string Stari(Grupul.Membru mb)
         {
             var s = new List<string>();
-            if (mb.noptiFlamand > 0) s.Add(mb.noptiFlamand == 1 ? "Flămând: s-a culcat nemâncat" : $"Flămând de {mb.noptiFlamand} nopți");
+            bool doi = mb.fisa.nume.Contains(" și ");   // Kaia și Ember
+            if (mb.noptiFlamand == 1) s.Add(doi ? "Flămânzi: s-au culcat nemâncați" : "Flămând: s-a culcat nemâncat");
+            else if (mb.noptiFlamand > 1) s.Add($"{(doi ? "Flămânzi" : "Flămând")} de {mb.noptiFlamand} nopți");
+            if (mb.noptiRanaGrea > 0)
+                s.Add($"Rană grea: −{Socoteala.RanaGreaPrecizie} precizie și nu {(doi ? "stau" : "stă")} de strajă. Trece "
+                      + (mb.noptiRanaGrea > 1 ? $"cu Oblojirea, cu o noapte în pat sau după {mb.noptiRanaGrea} nopți." : "după încă o noapte."));
             if (mb.noptiSangerare > 0) s.Add("Sângerează");
-            if (mb.noptiOtrava > 0) s.Add("Otrăvit");
-            if (mb.obosit) s.Add("Obosit: țintește mai prost");
+            if (mb.noptiOtrava > 0) s.Add(doi ? "Otrăviți" : "Otrăvit");
+            if (mb.obosit) s.Add($"{(doi ? "Obosiți" : "Obosit")}, {Sat.TreburiTabara.DeCeObosit(mb)}: −{Sat.TreburiTabara.ObositPrecizie} precizie");
             return s.Count == 0 ? "" : $"\n<color=#{ColorUtility.ToHtmlStringRGB(Rosu)}>{string.Join("\n", s)}</color>";
         }
 

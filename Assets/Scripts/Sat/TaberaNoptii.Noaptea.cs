@@ -279,7 +279,7 @@ namespace FangsHonor.Sat
         // what is bad among the things left for the day (its rows have no colour of their own), and the picture of each
         static bool Rau(string x) => x.Contains("obosi") || x.Contains("flămân") || x.Contains("rana încă");
 
-        Sprite Semnul(string x) => x.Contains("obosi") ? m_Tema.iconObosit : x.Contains("flămân") ? m_Tema.stareFlamand : x.Contains("rana încă") ? m_Tema.stareSangerare
+        Sprite Semnul(string x) => x.Contains("obosi") ? m_Tema.iconObosit : x.Contains("flămân") ? m_Tema.stareFlamand : x.Contains("rana încă e grea") ? m_Tema.RanaGrea : x.Contains("rana încă") ? m_Tema.stareSangerare
             : Iconita(x.Contains("iscoada") ? "Iscoada" : x.Contains("urmele") ? "Urmele" : x.Contains("scuțite") ? "Ascutirea" : "Povestea");
 
         void PaginaZorilor(RectTransform p, Parti n, Dictionary<Grupul.Membru, int> aseara)
@@ -408,6 +408,7 @@ namespace FangsHonor.Sat
             var l = new List<string>();
             if (m.noptiOtrava > 0) l.Add("otrăvit" + a);
             if (m.noptiSangerare > 0) l.Add("sângerează");
+            if (m.noptiRanaGrea > 0) l.Add("rană grea");
             if (m.noptiFlamand > 0) l.Add("flămând" + a);
             if (m.obosit) l.Add("obosit" + a);
             return string.Join(", ", l.Take(2));
@@ -423,7 +424,7 @@ namespace FangsHonor.Sat
             l.Add((m_Tema.iconRatii, "Rații · lemne", false, $"{Grupul.Ratii} · {Grupul.Lemne}", Grupul.Ratii < m_Membri.Count ? Rosu : Tava.Crem));   // (red: no supper for everybody)
             if (TreburiTabara.Pregatiti) l.Add((Iconita("Iscoada"), "Gata de orice luptă", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
             else if (TreburiTabara.PregatitiFiare) l.Add((Iconita("Urmele"), "Gata de fiare", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
-            if (TreburiTabara.Curaj) l.Add((Iconita("Povestea"), "Curaj", false, $"+{TreburiTabara.CurajPrecizie} precizie", Verde));
+            if (TreburiTabara.Curaj) l.Add((Iconita("Povestea"), "Curaj", false, $"+{TreburiTabara.CurajPrecizie} precizie, +{TreburiTabara.CurajPrecizie}% critic", Verde));
             if (TreburiTabara.Ascutit) l.Add((Iconita("Ascutirea"), "Arme ascuțite", false, $"+{TreburiTabara.AscutitDauna}% daune", Verde));
             // (who they are is on their cards)
             void Greu(Sprite semn, List<Grupul.Membru> cine, string unul, string mai, string cat)
@@ -433,6 +434,7 @@ namespace FangsHonor.Sat
             }
             Greu(m_Tema.iconObosit, m_Membri.Where(m => m.obosit).ToList(), "obosit", "obosiți", $"−{TreburiTabara.ObositPrecizie} precizie");
             Greu(m_Tema.stareFlamand, m_Membri.Where(m => m.noptiFlamand > 0).ToList(), "flămând", "flămânzi", "întâi la cină");
+            Greu(m_Tema.RanaGrea, m_Membri.Where(m => m.noptiRanaGrea > 0).ToList(), "greu rănit", "greu răniți", $"−{Lupta.Socoteala.RanaGreaPrecizie} precizie");
             Greu(m_Tema.stareSangerare, m_Membri.Where(m => m.noptiSangerare > 0 || m.noptiOtrava > 0).ToList(), "tot rănit", "tot răniți", "");
             float pas = Mathf.Min(k_Rand, 176f / l.Count);
             for (int i = 0; i < l.Count; i++)

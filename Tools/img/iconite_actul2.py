@@ -7,9 +7,11 @@ n-are), iar cel din a doua semăna cu un leu; e luat din a treia, făcută după
 
 Tot aici, plăcile noi (placa_gen_1.png, banda_gen_1.png): Assets/Art/Interfata/Panou/PlacaOra.png și Banda.png.
 
-    python Tools/img/iconite_actul2.py
+    python Tools/img/iconite_actul2.py            toate
+    python Tools/img/iconite_actul2.py luna       doar semnul nopții senine: luna din Obosit.png, fără cele două litere Z
 """
 import os
+import sys
 
 import numpy as np
 from PIL import Image
@@ -76,5 +78,20 @@ def main():
             print(f'{nm}: {c.width}x{c.height}')
 
 
+def luna():
+    """The moon of „Obosit”, without its two Z: the largest piece of the icon, cut to what shows."""
+    import cv2
+    im = np.asarray(Image.open(os.path.join(OUT, 'Obosit.png')).convert('RGBA')).copy()
+    _, semne, cifre, _ = cv2.connectedComponentsWithStats((im[..., 3] > 40).astype(np.uint8), connectivity=8)
+    mare = 1 + int(np.argmax(cifre[1:, cv2.CC_STAT_AREA]))
+    im[..., 3] *= cv2.dilate((semne == mare).astype(np.uint8), np.ones((5, 5), np.uint8))
+    c = Image.fromarray(im)
+    c = c.crop(c.getbbox())
+    c.save(os.path.join(os.path.dirname(OUT), 'Vreme', 'SeninNoapte.png'))
+    print(f'SeninNoapte: {c.width}x{c.height}')
+
+
 if __name__ == '__main__':
-    main()
+    if 'luna' not in sys.argv[1:]:
+        main()
+    luna()

@@ -171,7 +171,7 @@ namespace FangsHonor.Sat
             Mars = true;
             foreach (var m in Grupul.Membri)
             {
-                m.obosit = true;
+                m.Oboseste(Grupul.Oboseala.Mars);
                 m.obositPanaInZiua = 2 + Mathf.FloorToInt(acum / 24f);   // tomorrow
             }
             Reprogrameaza(acum);
@@ -409,6 +409,10 @@ namespace FangsHonor.Sat
             /// <summary>On his own bedroll (asked by the author, 24 December 2026): sitting and asleep, each with its
             /// picture for the rain, all framed alike. When there, they take the place of all the pictures above.</summary>
             public Sprite salteaSta, salteaStaPloaie, salteaDoarme, salteaDoarmePloaie;
+            /// <summary>On the same bedroll, as the morning finds them (asked by the author, 25 December 2026), and its
+            /// picture for the rain: framed as the others, but as high as the pose needs. Whoever has none is seen in the
+            /// morning as in the evening.</summary>
+            public Sprite salteaDimineata, salteaDimineataPloaie;
             /// <summary>His place at the fire, for each kind of camp.</summary>
             public List<LocLaFoc> locuri = new List<LocLaFoc>();
         }
@@ -903,7 +907,7 @@ namespace FangsHonor.Sat
                 if (m == null) return;
                 if (noaptea) TreburiTabara.LaLuptaDeNoapte(m, l, surprinsi);   // tonight's watch, not last night's
                 else TreburiTabara.LaLupta(m, l, fiare);
-                if (pod != null && pod.noaptea && !m.obosit) l.precizieTabara -= TreburiTabara.ObositPrecizie;   // a night attack: nobody has slept (the tired ones aim worse already)
+                if (pod != null && pod.noaptea) l.PuneDePeDrum(TreburiTabara.Obosit("din noaptea nedormită"));   // a night attack: nobody has slept (who is tired already is not tired twice)
             };
             LuptaPeRunde.LaSfarsit = DupaLupta;
             LuptaPeRunde.PretulFugii = (noaptea
@@ -969,6 +973,8 @@ namespace FangsHonor.Sat
                 // (the one he came with only goes on passing: a fight does not start its nights again)
                 if (l.RanitAici(Efect.Sangerare)) m.noptiSangerare = Mathf.Max(m.noptiSangerare, TreburiTabara.NoptiRanaUrata);
                 if (l.RanitAici(Efect.Otrava)) m.noptiOtrava = Mathf.Max(m.noptiOtrava, TreburiTabara.NoptiRanaUrata);
+                // he fell in it, raised or not: a heavy wound (its nights start again)
+                if (l.aCazut || !l.Viu) m.noptiRanaGrea = TreburiTabara.NoptiRanaGrea;
                 m.ArataRanile();
             }
 
@@ -1082,7 +1088,9 @@ namespace FangsHonor.Sat
                 o.armura = m.armura;
                 o.sangereaza = m.noptiSangerare > 0;
                 o.otravit = m.noptiOtrava > 0;
+                o.ranaGrea = m.noptiRanaGrea > 0;
             }
+            if (r.oameni.Exists(o => o.ranaGrea)) r.notaGrup = TreburiTabara.CeERanaGrea;
             r.buton = "Mai departe";
             r.apoi = () => InapoiDinLupta(ora);
         }

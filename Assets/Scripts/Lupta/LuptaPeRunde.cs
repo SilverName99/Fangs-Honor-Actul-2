@@ -594,9 +594,11 @@ namespace FangsHonor.Lupta
                 {
                     if (r.ridicat)
                     {
+                        bool ranit = t.AreDePeDrum(FelDrum.RanaGrea);   // (he came with it, or this is not his first fall)
                         t.Ridica(r.vindecat);   // Vindecarea raises a fallen comrade (as in Act 1)
                         if (t.Semne != null) yield return t.Semne.Ridica();
                         ui.Numar(t, $"+{r.vindecat}", new Color(0.55f, 0.95f, 0.45f));
+                        if (!ranit && t.AreDePeDrum(FelDrum.RanaGrea)) ui.Numar(t, "Rană grea", new Color(1f, 0.5f, 0.38f), 28f);
                     }
                     else if (r.vindecat > 0)
                     {

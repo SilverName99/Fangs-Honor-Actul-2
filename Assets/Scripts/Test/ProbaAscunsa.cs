@@ -778,6 +778,8 @@ namespace FangsHonor.Test
         IEnumerator TabaraDeNoapte()
         {
             (Grupul.Ratii, Grupul.Lemne) = (9, 2);
+            var vale = Grupul.Membri.FirstOrDefault(m => m.fisa != null && m.fisa.nume == "Vale");
+            if (vale != null) vale.noptiRanaGrea = TreburiTabara.NoptiRanaGrea;   // he fell on the way: no watch, till Elian closes his wound tonight
             var mz = TimpSat.Momentul;
             mz.PuneOraTotala(Mathf.Floor(mz.OraTotala / 24f) * 24f + Calatoria.Plan.seara - 0.1f);
             Calatoria.Reprogrameaza(mz.OraTotala);
@@ -790,6 +792,8 @@ namespace FangsHonor.Test
                 Judeca("the night's camp", TaberaNoptii.Deschisa ? "nobody to click at the fire" : "it did not come");
                 yield break;
             }
+            yield return Captura("tabara_rana");
+            Judeca("a heavy wound at the camp", Scris("cu rana grea") ? null : "nothing says that Vale cannot keep the watch");
             yield return ClicPe(om);
             yield return Cadre(30);
             bool ales = Scris("Ce face Finn");
@@ -820,7 +824,7 @@ namespace FangsHonor.Test
             yield return Apasa(Key.Enter);
             pana = Time.realtimeSinceStartup + 5f;
             while (TaberaNoptii.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
-            Judeca("the night at the camp", TaberaNoptii.Deschisa ? "the camp did not end" : mz.Ziua < 2 ? "the night did not pass" : null);
+            Judeca("the night at the camp", TaberaNoptii.Deschisa ? "the camp did not end" : mz.Ziua < 2 ? "the night did not pass" : vale != null && vale.noptiRanaGrea > 0 ? "Elian did not close Vale's wound" : null);
         }
 
         // these words are on the screen (or, tot: a whole text)

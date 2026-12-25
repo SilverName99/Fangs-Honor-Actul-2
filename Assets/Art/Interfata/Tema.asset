@@ -105,6 +105,7 @@ MonoBehaviour:
   iconHartaZonei: {fileID: 21300000, guid: 270b6fcf6a222524abeb65772b825f14, type: 3}
   iconHartaMare: {fileID: 21300000, guid: 285823435a6fe594d9d9c41ea320a23e, type: 3}
   vremeSenin: {fileID: 21300000, guid: 8a105127ef8a9804a88658393ed949b5, type: 3}
+  vremeSeninNoapte: {fileID: 21300000, guid: dcfc02cd994ad184e8639cb7cf886eca, type: 3}
   vremeCeata: {fileID: 21300000, guid: bacde9038994c634aba36ce36df3ff52, type: 3}
   vremePloaie: {fileID: 21300000, guid: 42ef45fdba2ecb24da2f6e7ebc1624f1, type: 3}
   vremeTorentiala: {fileID: 21300000, guid: d3bdcf3d346e90440bc8c89b8f3f16cf, type: 3}
@@ -120,6 +121,7 @@ MonoBehaviour:
   stareIncurajat: {fileID: 21300000, guid: ceb08c5f7eafd394496b768550b1a851, type: 3}
   starePrinsInSomn: {fileID: 21300000, guid: 23692694f0fdda84ead034a8dc677f19, type: 3}
   stareFlamand: {fileID: 21300000, guid: e21a0b2bf0e5e084b85c2fa30b22d5f7, type: 3}
+  stareRanaGrea: {fileID: 21300000, guid: 2f9575874ad5d574d99204da86130811, type: 3}
   stareRiposta: {fileID: 21300000, guid: 8e50bdb225925514db95b8ddfe242b96, type: 3}
   stareAtac: {fileID: 21300000, guid: 77ef5d1b95004fd41a7e91e555dfb9ef, type: 3}
   stareOrbit: {fileID: 21300000, guid: f5dee47ef640f2544b0052a03acc7544, type: 3}

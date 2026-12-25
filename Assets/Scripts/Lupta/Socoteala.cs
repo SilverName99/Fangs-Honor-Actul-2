@@ -57,6 +57,12 @@ namespace FangsHonor.Lupta
         /// <summary>What lasts this many rounds or more has no term, it does not count down: Scutul de lumină, 99 in the data,
         /// stays till it stops a blow (chosen by the author).</summary>
         public const int FaraTermen = 50;
+        /// <summary>A heavy wound: how much worse one who fell in a fight aims, from when he is raised in it until the wound is
+        /// closed (Sat.TreburiTabara: Elian's Oblojirea, a night in a bed, or two nights).</summary>
+        public const int RanaGreaPrecizie = 10;
+
+        /// <summary>That wound, as it weighs on him in a fight; <paramref name="deUnde"/>: where he has it from.</summary>
+        public static DePeDrum RanaGrea(string deUnde) => new DePeDrum { fel = FelDrum.RanaGrea, precizie = -RanaGreaPrecizie, deUnde = deUnde };
 
         /// <summary>Whether it is a wound: one number, that takes health at each of his turns and goes down by one.</summary>
         public static bool Rana(Efect e) => e == Efect.Sangerare || e == Efect.Otrava;
@@ -99,7 +105,7 @@ namespace FangsHonor.Lupta
         /// <summary>The chance to hit, in percent: his precision now (the weather taken off) and the ability's, less the
         /// target's dodge, more with the hunter's sign on him; never under 5 or over 95. One that never misses: 100.</summary>
         public static int Sansa(InLupta cine, Abilitate a, InLupta t) =>
-            a.sigur ? 100 : Mathf.Clamp(cine.PrecizieAcum + a.precizie - t.Eschiva + t.Suma(Efect.Vanat), 5, 95);
+            a.sigur ? 100 : Mathf.Clamp(cine.PrecizieCu(a) - t.Eschiva + t.Suma(Efect.Vanat), 5, 95);
 
         /// <summary>The chance of a critical, in percent; out of the shadows (Pas în umbră) it is sure.</summary>
         public static int Critic(InLupta cine, Abilitate a) =>
