@@ -4,10 +4,10 @@ with their faint haze cleared and cut to their visible part. It also makes the c
 clock frame, as a white mask the size of the frame, and prints where the disc's centre and edge fall in it.
 
 Usage (from the project folder):
-  python Tools/img/pregateste_interfata.py "<folder Fangs&Honor Visual Novel>" [fete|iconite|decor]
+  python Tools/img/pregateste_interfata.py "<folder Fangs&Honor Visual Novel>" [fete|iconite|decor|iteme]
 With "fete", only the faces (FETE) are cut again; with "iconite", only the author's ability icons (iconita_*, also those
-kept with their character in Surse/<Name>/); with "decor", only the bottom panel's engraved decorations (decor_*) and its banner; the
-other images stay as they are.
+kept with their character in Surse/<Name>/); with "decor", only the bottom panel's engraved decorations (decor_*) and its banner;
+with "iteme", only Act 1's items (Iteme/); the other images stay as they are.
 """
 import os
 import sys
@@ -189,6 +189,24 @@ def taie(im, threshold=8):
     return im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
 
 
+def fara_culori_ascunse(im, prag=8, pasi=64):
+    """Act 1's items keep bright colours under pixels that are (almost) transparent. Drawn smaller and compressed, those
+    colours come out at the edge (a yellow line along the sword's blade, in the inventory). They take the colour of the
+    nearest pixel that is seen; how transparent each is stays, so what is seen stays."""
+    a = np.array(im.convert('RGBA'))
+    stiut = a[:, :, 3] > prag
+    for _ in range(pasi):
+        if stiut.all() or not stiut.any():
+            break
+        nou = stiut.copy()
+        for muta in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            de_aici = np.roll(stiut, muta, (0, 1)) & ~nou
+            a[de_aici, :3] = np.roll(a[:, :, :3], muta, (0, 1))[de_aici]
+            nou |= de_aici
+        stiut = nou
+    return Image.fromarray(a)
+
+
 def salveaza(im, rel):
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -321,10 +339,16 @@ def main():
             if 'iconita_' in os.path.basename(src) and os.path.exists(os.path.join(GEN, src)):
                 salveaza(iconita(Image.open(os.path.join(GEN, src)).convert('RGBA')), dst)
         return
+    doar_iteme = len(sys.argv) > 2 and sys.argv[2] == 'iteme'
     if not doar_fete:
         print('Act 1 pieces:')
         for src, dst in ACT1:
-            salveaza(Image.open(os.path.join(ui, src)).convert('RGBA'), dst)
+            if doar_iteme and not dst.startswith('Iteme/'):
+                continue
+            im = Image.open(os.path.join(ui, src)).convert('RGBA')
+            salveaza(fara_culori_ascunse(im) if dst.startswith('Iteme/') else im, dst)
+    if doar_iteme:
+        return
     print('faces:')
     for src, box, dst in FETE:
         cale = os.path.join(ROOT, src) if src.startswith('Surse/') else os.path.join(pers, src)   # ours, or from Act 1

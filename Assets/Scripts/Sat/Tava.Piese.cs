@@ -444,6 +444,7 @@ namespace FangsHonor.Sat
         void Aseaza(string titlu, string fel, string text, Abilitate a)
         {
             bool la_mijloc = a != null;
+            if (!la_mijloc) text = Ui.Legat(text);   // (no word alone on its last row)
             float max = la_mijloc ? k_LatAbilitate : k_Lat, y = k_Py;
             m_Titlu.alignment = la_mijloc ? TextAlignmentOptions.Top : TextAlignmentOptions.TopLeft;
             m_Text.alignment = la_mijloc ? TextAlignmentOptions.Top : TextAlignmentOptions.TopLeft;

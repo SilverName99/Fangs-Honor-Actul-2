@@ -337,7 +337,7 @@ namespace FangsHonor.Sat
         void Arunca(Rucsacul.Lucru l)
         {
             int raman = Rucsacul.Cate(l.id) - l.cate;
-            Intreaba("Arunci?", l.icon, $"{Scris(l)}.", $"{(raman > 0 ? $"Îți {(raman == 1 ? "rămâne" : "rămân")} {raman}. " : "")}Nu se mai {(l.cate == 1 ? "poate" : "pot")} recupera.", "Aruncă", () =>
+            Intreaba("Arunci?", l.icon, $"{Scris(l)}.", $"Nu se mai {(l.cate == 1 ? "poate" : "pot")} recupera.{(raman > 0 ? $" Îți {(raman == 1 ? "rămâne" : "rămân")}\u00a0{raman}." : "")}", "Aruncă", () =>
             {
                 Rucsacul.Arunca(l);
                 m_Ales = null;

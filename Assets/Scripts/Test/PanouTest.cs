@@ -113,7 +113,7 @@ namespace FangsHonor.Test
             {
                 var mz = FindAnyObjectByType<MomentulZilei>();
                 int minut = mz != null ? Mathf.FloorToInt(mz.Ora * 60f + 0.001f) % (24 * 60) : -1;
-                m_Ora.text = minut < 0 ? "" : $"  acum {minut / 60:00}:{minut % 60:00}";
+                m_Ora.text = minut < 0 ? "Ora" : $"Ora · acum {minut / 60:00}:{minut % 60:00}";
             }
             if (k.fKey.wasPressedThisFrame)
                 FangsHonor.Interfata.Joc.ComutaEcranComplet();
@@ -499,14 +499,13 @@ namespace FangsHonor.Test
             }
 
             // the hour of the open scene, back and forth (asked by the author: to see the village at any hour)
-            Text(c, "Ora", 22f, k_Text, TextAlignmentOptions.Left, false);
+            m_Ora = Text(c, "Ora", 22f, k_Text, TextAlignmentOptions.Left, false);
             var ore = Rand(c, 40f, 6f, Color.clear);
             foreach (var (eticheta, cat) in new[] { ("−1 oră", -1f), ("−15 min", -0.25f), ("+15 min", 0.25f), ("+1 oră", 1f) })
             {
                 float h = cat;
                 Buton(ore, eticheta, () => MutaOra(h), 94f, 40f).fontSize = 18f;
             }
-            m_Ora = Text(ore, "", 20f, k_Text, TextAlignmentOptions.Left, false);
 
             Text(c, "Vremea", 22f, k_Text, TextAlignmentOptions.Left, false);
             var vremi = Rand(c, 40f, 6f, Color.clear);

@@ -12,7 +12,7 @@ Cum se citește un rând: **ce e** (numele, misiunea sau faptul de poveste) · *
 
 Toate vin din recomandarea din `_teste/revizie/date/anexa_poveste.md` (părțile 0 și 5). Se văd pe plăcuța discuției, pe fișele de sub mouse și în carte.
 
-- **Rast**, numele sătucului („popas”) · harta sectorului, titlul hărții lui, replica Kaiei, cartea · `Surse/Sector7/sector.txt:42`, `Surse/Baum/sat.txt:51`, `Surse/Baum/dialoguri.txt:138`, `Surse/Baum/misiuni_baum.txt:83`, `InterfataSat.cs:456`, `Surse/Satuc/misiuni.txt:9` · alte variante: Trift, Stal, Koppel, Zaum. De știut: există o comună Rast, în Dolj.
+- **Rast**, numele sătucului („popas”) · harta sectorului, titlul hărții lui, replica Kaiei, cartea · `Surse/Sector7/sector.txt:42`, `Surse/Baum/sat.txt:51`, `Surse/Baum/dialoguri.txt:138`, `Surse/Baum/misiuni_baum.txt:83`, `InterfataSat.cs:462`, `Surse/Satuc/misiuni.txt:9` · alte variante: Trift, Stal, Koppel, Zaum. De știut: există o comună Rast, în Dolj.
 - **Boierul Dobromir** · curtea boierului · `Surse/Satuc/discutii.txt:22–27`, `conac.txt:6`, `misiuni.txt:9`, `Surse/Baum/program.txt` · alte variante: Radomir, Borek, Godwin.
 - **Berta**, hangița · hanul · `Surse/Satuc/discutii.txt:90`, `han.txt:6`, `misiuni.txt:14`, `program.txt:85` · alte variante: Tilda, Odila.
 - **Bătrânul Odo**, grăjdarul · grajdurile · `Surse/Satuc/discutii.txt:33–40`, `grajduri.txt:10`, `misiuni.txt:22` · alte variante: Jorn, Rolf, Ansel.

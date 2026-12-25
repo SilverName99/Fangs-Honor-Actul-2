@@ -96,6 +96,8 @@ Scrie cu cât a crescut înălțimea (mărimea abilității, `parte`, crește la
 
 `pregateste_interfata.py "<folderul Fangs&Honor Visual Novel>"` pune imaginile interfeței de luptă în `Assets/Art/Interfata`: piese din interfața Actului 1, fețe tăiate din portrete și imaginile generate (`Surse/Interfata/generate`), curățate de abur și tăiate la ce se vede. Taie și golul ramei ceasului într-o mască și scrie unde cad orizontul și raza discului. Ce, de unde și de ce: `Surse/Interfata/README.md`. Cu `fete` după folder, taie doar fețele (lista `FETE`), iar restul rămâne cum e. Cu `iconite`, pune doar iconițele de abilități făcute de autor (`iconita_*`, și cele ținute lângă personaj, în `Surse/<Nume>/`, de exemplu `roderick_iconita_lovitura.png`).
 
+Cu `iteme` la sfârșit pune doar obiectele Actului 1 (`Iteme/`). Sub pixelii lor aproape transparenți erau ascunse culori aprinse, care ieșeau pe margine când imaginea se micșora (o dungă galbenă pe lama sabiei). Unealta le dă culoarea marginii; ce se vede rămâne neschimbat.
+
 Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și steagul lui.
 
 `butoane_actiuni.py foaie.png <folder>` face cele trei butoane ale acțiunilor (Așteaptă, Schimbă locul, Fugi) din foaia autorului: scoate fondul alb-gri (o umflare de la margini peste pixelii deschiși și gri; din umbra de sub ele rămâne o umbră slabă) și o desparte pe coloanele goale în `ButonAsteapta.png`, `ButonSchimba.png` și `ButonFugi.png`.
@@ -492,6 +494,6 @@ Le citește `Assets/Scripts/Interfata/FonturiActul1.cs`. Autorul a dat voie (20 
 
 `taie_manechin.py [folder]` taie manechinul de paie al lecției din imaginea locului de antrenament din Actul 1 și îi scrie cele patru imagini (pe câmp, în picioare, lovit, fața) unde le ia jocul sau, cu un folder, toate acolo (`Surse/Manechin/README.md`).
 
-`merinde.py` pune iconițele merindelor din care se fac rațiile (pâinea, carnea, tocana, apa, laptele, berea) și ale prăzii de vândut (blana de lup, pielea de mistreț), toate obiecte din Actul 1, în `Assets/Resources/Merinde`. Rețeta rației e în `Assets/Scripts/Sat/Ratia.cs`, iar ce lasă fiecare inamic, în `Assets/Scripts/Sat/Prada.cs`.
+`merinde.py` pune iconițele merindelor din care se fac rațiile (pâinea, carnea, tocana, apa, laptele, berea) și ale prăzii de vândut (blana de lup, pielea de mistreț), toate obiecte din Actul 1, în `Assets/Resources/Merinde`. Rețeta rației e în `Assets/Scripts/Sat/Ratia.cs`, iar ce lasă fiecare inamic, în `Assets/Scripts/Sat/Prada.cs`. O imagine nouă din folderul acesta (sau din `Assets/Resources/Poveste`) are nevoie de mipmap, filtru Trilinear și compresie High Quality, ca echipamentul: fără ele iese granulată în căsuțele inventarului.
 
 `bucata_pune.py <bucata> <harta> <harta nouă> x0,y0,x1,y1 [margine]` lipește la loc, cu marginile pierdute, o bucată de hartă repictată (podul cu garnizoana, pe harta Sectorului 7).

@@ -90,7 +90,7 @@ namespace FangsHonor.Sat
                 ["Vale"] = new Dictionary<Loc, Piesa>
                 {
                     [Loc.Mana] = P("scut", "Scut de lemn", Loc.Mana, "Scut", 1, "Scutul rotund al lui Vale, cu bordură și umbo de fier."),
-                    [Loc.Haina] = P("vesta", "Vestă de piele", Loc.Haina, "Vesta", 0, "Vesta lui Vale, purtată peste cămașă: armura lui de acum."),
+                    [Loc.Haina] = P("vesta", "Vestă de piele", Loc.Haina, "Vesta", 0, "Vesta lui Vale, purtată peste cămașă."),
                     [Loc.Pantaloni] = P("pantaloni_panza", "Pantaloni de pânză", Loc.Pantaloni, "PantaloniPanza", 0, "Pantaloni de pânză groasă, de drum."),
                 },
                 ["Fratele Elian"] = new Dictionary<Loc, Piesa>

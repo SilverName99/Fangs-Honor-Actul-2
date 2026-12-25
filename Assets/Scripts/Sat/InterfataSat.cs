@@ -299,6 +299,12 @@ namespace FangsHonor.Sat
 
         void SubFereastra(Transform fereastra)
         {
+            // (the card of what was under the mouse goes at once: its last moment was spent over the window just opened)
+            if (m_Ascunde > 0f)
+            {
+                m_Ascunde = 0f;
+                m_FisaGrup.alpha = 0f;
+            }
             if (m_Fundal == null || !m_Fundal.gameObject.activeSelf) return;
             // (the inventory's frame keeps the place clearer, and warm)
             bool tava = Tava.E(fereastra);
@@ -521,8 +527,9 @@ namespace FangsHonor.Sat
             }
             m_Ascunde = 0f;
             m_Mesaj = m_MesajTine = 0f;   // a message it takes the place of no longer hides the card when its time is up
+            text = Ui.Legat(text);   // (no word alone on its last row)
             m_FisaTitlu.text = titlu;
-            m_FisaText.text = text ?? "";
+            m_FisaText.text = text;
             const float px = 24f, py = 18f, latime = 300f;
             var mt = m_FisaTitlu.GetPreferredValues(titlu, latime - 2 * px, 200f);
             var mx = string.IsNullOrEmpty(text) ? Vector2.zero : m_FisaText.GetPreferredValues(text, latime - 2 * px, 400f);
@@ -549,14 +556,20 @@ namespace FangsHonor.Sat
 
         const float k_MesajTine = 1.8f;
 
+        bool m_FisaSus;   // the card is that of a button or a face, and the mouse is on it
+
         /// <summary>Whether the card may be given to what is under the mouse now (<paramref name="gol"/>: nothing is):
-        /// not in a message's first moments, and the mouse leaving something doesn't take a message away.</summary>
-        public bool LiberaPentru(bool gol) => gol ? m_Mesaj <= 0f : m_MesajTine <= 0f;
+        /// not in a message's first moments, and the mouse leaving something doesn't take a message away, nor the card of
+        /// the button it went onto (in the same frame the button is heard first, then the place left behind).</summary>
+        public bool LiberaPentru(bool gol) => gol ? m_Mesaj <= 0f && !m_FisaSus : m_MesajTine <= 0f;
 
         // the card of what is under the mouse (null = the mouse left it), unless a message has it
         void FisaSub(string titlu, string text)
         {
-            if (LiberaPentru(titlu == null)) Fisa(titlu, text);
+            m_FisaSus = false;
+            if (!LiberaPentru(titlu == null)) return;
+            Fisa(titlu, text);
+            m_FisaSus = titlu != null;
         }
 
         /// <summary>How many seconds a message stays: a moment to notice it and about 17 letters a second to read it,
