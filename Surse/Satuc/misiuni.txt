@@ -8,7 +8,7 @@
 
 misiune=scrisoarea|Scrisoarea boierului|Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluită pentru sfatul regelui. Scrie în ea cât le dă sătucul orcilor ca să fie lăsat în pace și ce au văzut mesagerii lui pe drum.|0|Boierul Dobromir, la Rast
 pas=scrisoarea|Primim scrisoarea boierului.|scrisoare
-pas=scrisoarea|O ducem la Altaris, la sfatul regelui.|ajuns_altaris
+pas=scrisoarea|Ducem scrisoarea boierului la Altaris.|ajuns_altaris
 
 misiune=mesagerul|Mesagerul care nu s-a întors|Colm, fratele Tessei, a plecat spre Altaris după seceriș, cu vestea despre orci, și nu s-a mai întors. Ea vrea să afle ce s-a întâmplat cu el.|0|Tessa, la casa mesagerilor
 pas=mesagerul|O întrebăm pe Berta, la han, când a plecat ultimul mesager.|stiu_plecarea

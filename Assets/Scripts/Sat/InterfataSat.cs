@@ -518,6 +518,7 @@ namespace FangsHonor.Sat
         public void Fisa(string titlu, string text)
         {
             if (m_Fisa == null) return;
+            if (titlu != null) titlu = Ui.Legat(titlu);   // (no word of the name alone on its last row)
             m_FisaLoc = false;
             if (titlu == null)
             {

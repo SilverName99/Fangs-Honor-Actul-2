@@ -1565,6 +1565,7 @@ public static class SatBuilder
             l.pana = fs.pana;
             l.tarie = 0.42f;
             l.palpaire = 0.45f;
+            l.deodata = true;   // with the flames
             l.dupaFoc = false;
             l.ziua = 0.35f;
             n++;

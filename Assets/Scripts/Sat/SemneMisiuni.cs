@@ -34,6 +34,7 @@ namespace FangsHonor.Sat
         const float k_SusMin = 178f;         // the picture's pixels: a sign on a tall building stays under the place's name
 
         const float k_StangaMin = 530f, k_DreaptaMin = 290f;   // the same under the pinned note, and under the clock
+        const float k_Placa = 23f;           // half the height of a way's plate ("Spre pădure")
 
         static Color Aur => new Color(1f, 207f / 255f, 74f / 255f);
         static Color Gri => new Color(201f / 255f, 201f / 255f, 201f / 255f);
@@ -218,6 +219,11 @@ namespace FangsHonor.Sat
                     px.y = Mathf.Max(px.y, px.x < 340f ? k_StangaMin : px.x > 1230f ? k_DreaptaMin : k_SusMin);
                     px.x = Mathf.Clamp(px.x, 40f, 1880f);
                     if (px.x >= 340f && px.x < 415f && px.y < 300f) px.x = 415f;   // beside the rations' plate, not on its end
+                    // under the plate of a way behind the building, not over its name (the tavern, before "Spre pădure")
+                    foreach (var p in Tinte(v))
+                        if (p.EtichetaLatime > 0f && p.isActiveAndEnabled && Mathf.Abs(px.x - p.etichetaLa.x) < p.EtichetaLatime * 0.5f + 22f
+                            && px.y - 86f < p.etichetaLa.y + k_Placa && px.y - 16f > p.etichetaLa.y - k_Placa)
+                            px.y = p.etichetaLa.y + k_Placa + 88f;
                     Pune(k++, px, s);
                 }
             for (int i = k; i < m_Semne.Count; i++) m_Semne[i].rt.gameObject.SetActive(false);

@@ -110,7 +110,7 @@ marfa=hangita|blana||3||Berta întoarce blana pe dos și o miroase. „Bună de 
 marfa=hangita|piele||3||„Din asta ies două perechi de opinci. Trei monede bucata, nu mai mult.”
 optiune=hangita|(Îi arătăm steagul de la pod.)||semn=trofeu_steag;fara=steag_aratat|semn=steag_aratat;obiect=tocana:+3|Berta se uită la cârpa roșie, apoi la ușă. „Strângeți-l. Aici vin și de-ai lor, după bir.” Pe urmă pune pe masă o oală de tocană. „Asta e din partea casei. Pentru pod.”|hangita
 optiune=hangita|Vrem să dormim aici, până dimineața. (8 monede)||monede=8;ora=7-6|monede=-8;somn|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
-optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„Colm? După seceriș. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Se uită afară, la brumă. „Mesagerii nu întârzie niciodată.”|hangita
+optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„Colm? După seceriș. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Clatină din cap. „Acum e brumă în fiecare dimineață. Mesagerii nu întârzie niciodată.”|hangita
 optiune=hangita|Ce se aude pe drumul mare?||||„Că nu mai vine nimeni dinspre apus. Negustorii ocolesc pe la nord, prin păduri. Iar noaptea câinii latră spre pădure, apoi tac.”|hangita
 optiune=hangita|La revedere.||||
 

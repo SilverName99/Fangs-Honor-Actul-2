@@ -12,6 +12,7 @@ For the agent who does it, alone at the Unity Editor. Written on 25 December 202
 - `PersonajSat.cs`, `ZiNoapte.cs`, `FumSat.cs`: when a view opens, the people, the picture and the fires of that hour are there at once (`OnEnable`); before, those of the hour one had left faded for a second more;
 - `SemneMisiuni.cs`: on a map the „!” stands on the roof, not above it, where it fell in the yard behind;
 - „Hanul e închis” on the inn's card on the map, 23–6;
+- from the step's test: people and pictures go by the hour of the arrival while the walk in passes its minutes (`TimpSat.OraLocului`), a light never burns past its last hour (`LuminaSat.cs`), a sign never covers a way's plate (`SemneMisiuni.cs`), and Berta's line about the frost fits the yard too;
 - part C, 1 (the music of the closed inn) is done otherwise, without touching its row: `sound_layer=<view>|<from>|<to>` in `Surse/Baum/sat.txt`;
 - part C, 7 (the portraits with an emotion) is done without rewriting the talks: `chip=<talk>|<face>[|<choice>]`, at the end of `Surse/Satuc/discutii.txt`. **Whoever renames or takes out a talk or a choice (C4, C5) changes its `chip=` row too**: the builder stops and names it.
 

@@ -590,7 +590,7 @@ MonoBehaviour:
       unde: []
       cine: []
     - id: 2
-      text: O ducem la Altaris, la sfatul regelui.
+      text: Ducem scrisoarea boierului la Altaris.
       semne: ajuns_altaris
       doar: 
       acum: []

@@ -40,6 +40,19 @@ namespace FangsHonor.Sat
         /// <summary>The hour, 0..24.</summary>
         public static float Ora => Momentul != null ? Momentul.Ora : 13f;
 
+        /// <summary>The hour a place shows its people and its pictures by. The way into it takes its minutes (15 at most) in
+        /// about half a second of the clock: for that long it is already the hour of the arrival, so that nobody fades away
+        /// before the eyes of whoever comes in. Longer spans (a wait, a sleep) go through their hours one by one.</summary>
+        public static float OraLocului
+        {
+            get
+            {
+                if (Momentul == null) return 13f;
+                float mai = Momentul.OraTotalaTinta - Momentul.OraTotala;
+                return mai > 0f && mai <= 0.26f ? Mathf.Repeat(Momentul.OraTotalaTinta, 24f) : Momentul.Ora;
+            }
+        }
+
         /// <summary>The light's colour times its strength: what unlit things (smoke, birds) take to match the lit ones.</summary>
         public static Color Lumina
         {

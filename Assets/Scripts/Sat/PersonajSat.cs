@@ -52,7 +52,7 @@ namespace FangsHonor.Sat
         }
 
         /// <summary>She is there now.</summary>
-        public bool Aici => AiciLa(TimpSat.Ora);
+        public bool Aici => AiciLa(TimpSat.OraLocului);
 
         /// <summary>She will be there at that hour (the signs over the doors: once one has walked there).</summary>
         public bool AiciLa(float ora) => TimpSat.Intre(ora, de, pana) && Povestea.Indeplinite(cere);

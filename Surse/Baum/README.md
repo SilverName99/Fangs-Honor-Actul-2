@@ -47,7 +47,7 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   colora Actul 1 (#ffd7bc).
 - **Viața** (Claude, cu mână liberă):
   - fum din coșul casei lui Vale, al tavernei și al fierăriei (aceasta are fum mai închis, cu scântei);
-  - ferestrele se aprind pe rând seara și se sting pe rând noaptea, cu forma geamurilor luate din imaginea de noapte;
+  - ferestrele se aprind pe rând seara și se sting pe rând noaptea, cu forma geamurilor luate din imaginea de noapte. Niciuna nu arde după ultima ei oră (25 decembrie 2026: un felinar rămânea aprins peste imaginea deja stinsă);
   - focul fierăriei se vede puțin și ziua;
   - aripile morii se învârt (`Tools/img/moara.py`);
   - stoluri de păsări ziua, lilieci la amurg, licurici noaptea;
@@ -360,7 +360,7 @@ Gândurile și povestirea din Baum sunt la „eu”, cumpărăturile și munca s
 ## Ceața, prim-planul, numele drumurilor (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
 - **`primplan=<x,y x,y ...>`** (0..1, câte un poligon pe rând): bucăți din fundal desenate din nou peste oameni. Poligoanele sunt cele trase de autor în Actul 1 (`data/aranjare/*.json`, „primPlan”). Le au: sala tavernei, taverna, piața, biserica, câmpurile, casa lui Finn, coliba, Magazinul, marginea și locul de campare. Pădurea și poarta nu, fiindcă acolo nu stă nimeni.
-- **`eticheta=<loc>|<nume>|<x>|<y>`**: numele unui drum pe plăcuța de lemn, mereu la vedere (mijlocul ei, în pixeli). Se poate da clic și pe ea. Conturul locului se aprinde doar sub mouse, iar semnul „!” stă în dreapta ei.
+- **`eticheta=<loc>|<nume>|<x>|<y>`**: numele unui drum pe plăcuța de lemn, mereu la vedere (mijlocul ei, în pixeli). Se poate da clic și pe ea. Conturul locului se aprinde doar sub mouse, iar semnul „!” stă în dreapta ei. Semnul altei clădiri nu cade pe plăcuță: coboară sub ea, pe acoperiș (taverna, sub „Spre pădure”).
 - **`decupaj_ascuns=<id>|<de la>|<până la>`**: decupajul lipsește între orele acelea, iar fundalul lor rămâne întreg (dimineața, secerătorii din lan).
 - **`lumina=`**: mărimea poate fi și `<lățime>x<înălțime>` (luna din geamul lui Vale).
 - **`ceata=`**: pata e acum albă (`ceata.png`), deci tăria e cam jumătate față de înainte: 0.2–0.33.

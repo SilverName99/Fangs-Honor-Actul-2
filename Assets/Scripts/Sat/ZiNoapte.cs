@@ -39,7 +39,7 @@ namespace FangsHonor.Sat
         float[] m_Pondere, m_Peste;
         float m_Ascuns;
 
-        float Ascuns => ascuns.x != ascuns.y && TimpSat.Intre(TimpSat.Ora, ascuns.x, ascuns.y) ? 1f : 0f;
+        float Ascuns => ascuns.x != ascuns.y && TimpSat.Intre(TimpSat.OraLocului, ascuns.x, ascuns.y) ? 1f : 0f;
 
         void Awake()
         {
@@ -59,7 +59,7 @@ namespace FangsHonor.Sat
         {
             int ales = -1;
             for (int i = 0; i < peste.Count && ales < 0; i++)
-                if (TimpSat.Intre(TimpSat.Ora, peste[i].de, peste[i].pana))
+                if (TimpSat.Intre(TimpSat.OraLocului, peste[i].de, peste[i].pana))
                     ales = i;
             for (int i = 0; i < peste.Count; i++)
             {
@@ -70,7 +70,7 @@ namespace FangsHonor.Sat
 
         int Alege()
         {
-            float ora = TimpSat.Ora;
+            float ora = TimpSat.OraLocului;
             for (int i = 0; i < variante.Count; i++)
                 if (TimpSat.Intre(ora, variante[i].de, variante[i].pana))
                     return i + 1;
