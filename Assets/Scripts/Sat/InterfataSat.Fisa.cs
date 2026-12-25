@@ -336,6 +336,7 @@ namespace FangsHonor.Sat
             var stanga = new Vector2(t.xMin - gol - s.x, my);
             var alese = om ? new[] { dreapta, stanga, sus, jos } : new[] { jos, dreapta, stanga, sus };
             var semne = m_Canvas.Find("Semnele misiunilor");   // (the "!" and "?" over heads and roofs)
+            var drumuri = SePriveste ? null : m_Canvas.Find("Numele drumurilor");   // (the wooden signs of the ways without a building)
             float bun = float.MaxValue;
             var unde = Vector2.zero;
             foreach (var a in alese)
@@ -357,6 +358,8 @@ namespace FangsHonor.Sat
                 }
                 if (semne != null)
                     foreach (Transform x in semne) if (x.gameObject.activeSelf) peste += 0.5f * Comun(fisa, PePanza((RectTransform)x));
+                if (drumuri != null)
+                    foreach (Transform x in drumuri) peste += Comun(fisa, PePanza((RectTransform)x));
                 if (peste >= bun) continue;
                 bun = peste;
                 unde = a;
