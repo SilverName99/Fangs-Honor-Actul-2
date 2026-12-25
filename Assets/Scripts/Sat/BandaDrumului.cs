@@ -115,7 +115,7 @@ namespace FangsHonor.Sat
         void Fisa(LaMouse lm, string titlu, string text)
         {
             if (lm == null) return;
-            lm.intra += () => m_Ui.Fisa(titlu, text);
+            lm.intra += () => m_Ui.Fisa(titlu, text, (RectTransform)transform);   // (over the band, not on its words)
             lm.iese += () => m_Ui.Fisa(null, null);
         }
 

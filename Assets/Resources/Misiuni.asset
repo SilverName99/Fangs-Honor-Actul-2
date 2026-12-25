@@ -40,7 +40,7 @@ MonoBehaviour:
       unde: []
       cine: []
     - id: elian
-      text: "\xCEi spun Fratelui Elian."
+      text: "\xCEi spun Fratelui Elian despre vis."
       semne: vorbit_elian
       doar: 
       acum: []
@@ -571,7 +571,7 @@ MonoBehaviour:
         text: roderick
   - id: scrisoarea
     titlu: Scrisoarea boierului
-    text: "Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluit\u0103 pentru sfatul regelui. Scrie \xEEn ea c\xE2t le d\u0103 s\u0103tucul orcilor ca s\u0103 fie l\u0103sat \xEEn pace \u0219i ce au v\u0103zut mesagerii lui pe drum."
+    text: "Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluit\u0103 pentru sfatul regelui. Scrie \xEEn ea c\xE2t le d\u0103 s\u0103tucul orcilor ca s\u0103 fie l\u0103sat \xEEn pace \u0219i c\xE2\u021Bi mesageri nu s-au mai \xEEntors."
     dela: Boierul Dobromir, la Rast
     principala: 0
     despre: []

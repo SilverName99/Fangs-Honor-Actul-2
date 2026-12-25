@@ -349,6 +349,7 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 ### Cât merg
 
 - **Banda drumului** (`BandaDrumului.cs`), jos, aceeași pe hartă și pe drumul văzut de aproape: cât mai e până la popas și până la capăt, zilele drumului, pauza (Spațiu), ×2 (tasta 2) și „Oprește”. Butonul din stânga trece de pe hartă pe drumul de aproape și înapoi.
+  - Cartonașul fiecărui buton stă deasupra benzii, nu peste cuvintele ei (`InterfataSat.Fisa(…, deasupra)`). Un loc de pe hartă lăsat de mouse în clipa în care ajunge pe bandă nu-l mai stinge: `LiberaPentru(gol, lasat)`.
 - **Pauza** ține pe loc grupul și ceasul. Cât ține, harta se poate apăsa: foaia altui loc arată drumul de aici (`HartaSectorului.Oprire.cs`). Pauza și ritmul stau în `Pasul.cs`; pauza se termină odată cu drumul, ×2 rămâne și pentru următorul.
 - **„Oprește”** (`Oprirea.cs`): tabără aici, înapoi de unde am plecat, în altă parte sau mai departe, fiecare cu prețul ei. O tabără făcută după-amiaza ia tot restul zilei.
   - Esc sau clic dreapta: grupul merge mai departe (`PanouEveniment.Arata(…, laEsc: true)`), fiindcă panoul l-a deschis chiar jucătorul. La o întâmplare trebuie ales.

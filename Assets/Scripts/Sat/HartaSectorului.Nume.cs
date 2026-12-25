@@ -214,7 +214,7 @@ namespace FangsHonor.Sat
             var ui = SatNavigare.Instanta.interfata;
             var l = fisa != null ? Gaseste(fisa) : null;
             if (l != null && !(l == m_CardLoc && m_Card.gameObject.activeSelf)) ui?.Fisa(l.nume, FisaScurta(l));
-            else ui?.Fisa(null, null);
+            else if (m_Sub == null) ui?.Fisa(null, null);   // (from a plate onto the place above it: the card is the place's now)
         }
     }
 }

@@ -567,8 +567,10 @@ namespace FangsHonor.Sat
 
         /// <summary>Whether the card may be given to what is under the mouse now (<paramref name="gol"/>: nothing is):
         /// not in a message's first moments, and the mouse leaving something doesn't take a message away, nor the card of
-        /// the button it went onto (in the same frame the button is heard first, then the place left behind).</summary>
-        public bool LiberaPentru(bool gol) => gol ? m_Mesaj <= 0f && !m_FisaSus : m_MesajTine <= 0f;
+        /// the button it went onto (in the same frame the button is heard first, then the place left behind; by the name of that
+        /// place, <paramref name="lasat"/>: the card is no longer its own when a button of the road's band has it).</summary>
+        public bool LiberaPentru(bool gol, string lasat = null) =>
+            gol ? m_Mesaj <= 0f && !m_FisaSus && (lasat == null || m_FisaTitlu.text == Ui.Legat(lasat)) : m_MesajTine <= 0f;
 
         // the card of what is under the mouse (null = the mouse left it), unless a message has it
         void FisaSub(string titlu, string text)

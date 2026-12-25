@@ -27,7 +27,7 @@ misiune=drum1|Douăzeci și șase de ierni|Azi-noapte am visat un dragon. Osaryo
 pas=drum1|Mă trezesc din vis.|trezit|vis|semn=trezit
 facut=drum1/vis||Am visat dragonul. Mi-a spus cum îl cheamă.
 
-pas=drum1|Îi spun Fratelui Elian.|vorbit_elian|elian
+pas=drum1|Îi spun Fratelui Elian despre vis.|vorbit_elian|elian
 facut=drum1/elian||I-am spus Fratelui Elian că am visat un dragon. Atât. E trezirea, zice. Vine cu mine la capitală.
 sfat=drum1/elian||Dimineața e în biserică. După-amiaza citește pe scări.
 unde=drum1/elian|ora=5-14|E în biserică.

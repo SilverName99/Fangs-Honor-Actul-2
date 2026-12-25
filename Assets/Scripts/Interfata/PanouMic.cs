@@ -242,13 +242,20 @@ namespace FangsHonor.Interfata
             var im = Ui.Imagine("Buton " + text, parinte, normal);
             var rt = im.rectTransform;
             rt.sizeDelta = marime;
-            var t = Ui.Text("Text", rt, Ui.Legat(text), font, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(altfel));
+            var t = Ui.Text("Text", rt, PeButon(text), font, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(altfel));
             t.lineSpacing = -10f;
             Ui.Umple(t.rectTransform, Mathf.Min(36f, marime.x * 0.12f), 4f);
             var lm = LaMouse.Pe(im.gameObject);
             lm.intra += () => { if (sub != null) im.sprite = sub; else im.color = new Color(1.15f, 1.1f, 1f); };
             lm.iese += () => { im.sprite = normal; im.color = Color.white; };
             return rt;
+        }
+
+        // the words of a button: the last two held together, but no short word left alone on the first row ("Ne tragem / sufletul")
+        static string PeButon(string text)
+        {
+            var c = text.Split(' ');
+            return c.Length == 3 && c[0].Length <= 3 ? $"{c[0]}\u00A0{c[1]} {c[2]}" : Ui.Legat(text);
         }
 
         public void Inchide()

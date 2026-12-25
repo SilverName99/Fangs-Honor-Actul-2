@@ -24,8 +24,14 @@ namespace FangsHonor.Sat
         public static bool Deschisa => s_Cate > 0;
         [Uitat("which window is open now")] static int s_Cate;
 
+        [Uitat("only not to hear the same talk two nights in a row")] static string s_Povestit;   // how last night's talk at the fire began
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void UitaDeschisa() => s_Cate = 0;
+        static void UitaDeschisa()
+        {
+            s_Cate = 0;
+            s_Povestit = null;
+        }
 
         void OnEnable() => s_Cate++;
         void OnDisable() => s_Cate = Mathf.Max(0, s_Cate - 1);
@@ -519,9 +525,11 @@ namespace FangsHonor.Sat
                 var nume = new HashSet<string>(m_Treburi.Keys.Select(x => x.fisa.nume));
                 // (nobody wonders where Kaia is while she sits there)
                 var bune = k_Povesti.Where(p => p.All(r => nume.Contains(r.cine)) && !(nume.Any(x => x.StartsWith("Kaia")) && p.Any(r => r.text.Contains("Kaia")))).ToList();
+                if (bune.Count > 1) bune.RemoveAll(x => x[0].text == s_Povestit);
                 if (bune.Count > 0)
                 {
                     var p = bune[Random.Range(0, bune.Count)];
+                    s_Povestit = p[0].text;
                     poveste = string.Join("\n", p.Select(r => $"{TreburiTabara.Scurt(r.cine)}|„{r.text}”"));
                 }
             }

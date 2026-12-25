@@ -235,7 +235,7 @@ namespace FangsHonor.Sat
                 return new Detalii
                 {
                     nume = Echipamentul.NumeLoc[(int)loc], icon = FonturiActul1.Piesa(EchipamentulGrupului.DesenGol(loc)), stins = true, descriere = "Loc gol.",
-                    urmare = Echipamentul.Rucsac.Any(x => x.loc == loc) ? "Ce se poartă aici e încercuit la\u00a0„Nepurtate”." : "N-ai nimic pentru locul ăsta.",
+                    urmare = Echipamentul.Rucsac.Any(x => x.loc == loc) ? "La „Nepurtate” e încercuit ce se poartă aici." : "N-ai nimic pentru locul ăsta.",
                 };
             var d = new Detalii { nume = p.nume, icon = EchipamentulGrupului.DesenPurtat(om, p) ?? FonturiActul1.Piesa(EchipamentulGrupului.DesenGol(loc)), descriere = Despre(p) };
             if (p.fixa) d.urmare = "Fiecare rămâne cu arma lui.";

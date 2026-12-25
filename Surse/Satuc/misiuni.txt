@@ -6,7 +6,7 @@
 # misiune=<id>|<titlul>|<despre ce e>|<1 = principală>|<cine o dă și unde>
 # pas=<id misiune>|<ce e de făcut>|<semnele care îl bifează, despărțite prin virgulă>
 
-misiune=scrisoarea|Scrisoarea boierului|Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluită pentru sfatul regelui. Scrie în ea cât le dă sătucul orcilor ca să fie lăsat în pace și ce au văzut mesagerii lui pe drum.|0|Boierul Dobromir, la Rast
+misiune=scrisoarea|Scrisoarea boierului|Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluită pentru sfatul regelui. Scrie în ea cât le dă sătucul orcilor ca să fie lăsat în pace și câți mesageri nu s-au mai întors.|0|Boierul Dobromir, la Rast
 pas=scrisoarea|Primim scrisoarea boierului.|scrisoare
 pas=scrisoarea|Ducem scrisoarea boierului la Altaris.|ajuns_altaris
 

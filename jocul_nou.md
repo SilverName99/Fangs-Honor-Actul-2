@@ -426,6 +426,7 @@ Decis de autor:
     - îl alegi pe un om și cu eticheta lui, cu Tab sau cu tastele 1–6, de la stânga la dreapta; o treabă dată trece pe loc pe etichetă, apoi vine la rând următorul. Nu trebuie să treci prin toți: „Dormi” e mereu acolo;
     - „Ca aseară” repetă planul de seara trecută, „Împarte singur” îl lasă pe joc;
     - cât e deschisă tabăra, bara de sus se ascunde; rămâne rucsacul;
+    - vorbele la foc nu se repetă două seri la rând (făcut, 25 decembrie 2026, la turul de probă; propus de Claude);
     - **noaptea se spune pe aceeași tavă**, pe rând: „Seara” (ce a făcut fiecare, cina, câteva vorbe la foc), „Noaptea” (ceilalți dorm, cine e de strajă veghează), „Dimineața” (tabăra în zori, cum s-a trezit fiecare, „Ziua, pe scurt”, „La drum”). Ceasul zilei se rotește pe tavă. Când vin lupii, de pe pagina nopții se merge la luptă.
 - **Atacul de noapte e o luptă adevărată**: deocamdată vin doar lupi.
   - De făcut: după „Dormiți” vine „Luptați cu lupii!”; lupta e noaptea, iar după ea grupul pornește în zori.

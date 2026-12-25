@@ -278,3 +278,12 @@ Toate sunt propuse de Claude. Niciun nume și niciun fapt nou.
 - **„Cum s-au trezit”**, **„Ziua, pe scurt”** („Gata de orice luptă”, „Gata de fiare”, „2 sunt flămânzi · întâi la cină”) · pagina „Dimineața” · `Assets/Scripts/Sat/TaberaNoptii.Noaptea.cs`, `:289`, `:420–436`.
 - **Cuvintele de pe etichete și cartonașe**: „cruță rații”, „armuri întregi”, „monede, vești”, „curaj mâine”, „ceai de leac”, „n-are ce obloji”, „+1 încredere la fiecare”, „din 2 rații mănâncă 3, nu 2” · tabăra, seara · `Assets/Scripts/Sat/SocotealaNoptii.Vorbe.cs`.
 - **„Kaia, Ember și Roderick se culcă flămânzi”**: în liste, Ember e numită ca unul din grup · tabăra și jurnalul · `Assets/Scripts/Sat/TreburiTabara.cs:219` · altă variantă: doar „Kaia”.
+
+### Turul de probă după runda a treia (25 decembrie 2026)
+
+Toate sunt propuse de Claude. Niciun nume și niciun fapt nou: patru rânduri care nu se potriveau cu ce se întâmplă în joc.
+
+- **Scrisoarea boierului**: „Scrie în ea cât le dăm orcilor ca să ne lase în pace și câți mesageri nu s-au mai întors.” · Dobromir, la Rast, și în carte, la „Scrisoarea boierului” · `Surse/Satuc/discutii.txt:28`, `Surse/Satuc/misiuni.txt:9` · înainte: „…și ce au văzut mesagerii mei pe drum”, deși tot el spune că niciunul nu s-a întors · altă variantă: „…și numele celor pe care i-am trimis.”
+- **Unchiul, după prima luptă fără lecție**: „Larg, băiete: când vin doi, o tragi prin amândoi. Ce nu ți-am arătat eu la manechin, ți-a arătat drumul.” · panoul „După luptă”, cu unchiul în grup · `Assets/Scripts/Sat/LectiaLuiRoderick.cs:65` · înainte: „Prin amândoi. […] ți-au arătat ăștia.”, dar prima luptă de pe drum e de obicei cu un singur mistreț.
+- **Vale, singur, în același loc**: „nu mai împungea, tăia larg, cât pentru doi” · același fișier, `:66` · înainte: „prin doi deodată”.
+- **Primul pas**: „Îi spun Fratelui Elian despre vis.” · pergamentul de sub monede și cartea · `Surse/Baum/misiuni_baum.txt:30` · înainte: „Îi spun Fratelui Elian.”, fără să spună ce.

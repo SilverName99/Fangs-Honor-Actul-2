@@ -215,16 +215,17 @@ namespace FangsHonor.Sat
         void Sub(TintaSat t)
         {
             if (t == m_Sub) return;
+            string lasat = m_Sub != null ? m_Sub.nume : null;
             if (m_Sub != null) m_Sub.Sub = false;
             m_Sub = t;
             if (t != null) t.Sub = true;
             if (m_Sector != null)
             {
                 m_Sector.Sub(t);
-                if (interfata != null && interfata.LiberaPentru(t == null)) interfata.Fisa(t != null ? t.nume : null, m_Sector.FisaScurta(t));
+                if (interfata != null && interfata.LiberaPentru(t == null, lasat)) interfata.Fisa(t != null ? t.nume : null, m_Sector.FisaScurta(t));
                 return;
             }
-            if (interfata != null && interfata.LiberaPentru(t == null)) interfata.Fisa(t);
+            if (interfata != null && interfata.LiberaPentru(t == null, lasat)) interfata.Fisa(t);
         }
 
         /// <summary>What can be clicked at a point: of all the pieces there, the one drawn in front.</summary>

@@ -62,8 +62,8 @@ namespace FangsHonor.Sat
 
         const string k_Jurnal = "Unchiul m-a învățat la manechin tăietura largă: de acum ajung la amândoi cei din fața mea.";
         const string k_JurnalSingur = "Am învățat din mers tăietura largă: ajung la amândoi cei din fața mea.";
-        const string k_CuUnchiul = "După luptă, unchiul îmi ia sabia din mână și mi-o pune înapoi altfel. „Larg, băiete. Prin amândoi. Ce nu ți-am arătat eu la manechin, ți-au arătat ăștia.”";
-        const string k_Singur = "Abia după luptă îmi dau seama ce făcea mâna mea la sfârșit: nu mai împungea, tăia larg, prin doi deodată. Unchiul ar zice că țin sabia tot ca un țăran.";
+        const string k_CuUnchiul = "Unchiul îmi ia sabia din mână și mi-o pune înapoi altfel. „Larg, băiete: când vin doi, o tragi prin amândoi. Ce nu ți-am arătat eu la manechin, ți-a arătat drumul.”";
+        const string k_Singur = "Abia după luptă îmi dau seama ce făcea mâna mea la sfârșit: nu mai împungea, tăia larg, cât pentru doi. Unchiul ar zice că țin sabia tot ca un țăran.";
 
         /// <summary>What the interface says when the blow is learned on the road (the page at the fight's end).</summary>
         public const string Invatat = "Ai învățat Tăietura largă.";
