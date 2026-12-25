@@ -130,7 +130,8 @@ namespace FangsHonor.Test
         /// morning, a day off the convoy's count, and Space in a fight played a false strike over the real one): 1–4
         /// the moment of the day, V the next weather, S the stars; Space and L the test strike in a fight, or, in a
         /// test scene, the characters' walk and fighting stance. In a talk 1–9 are the answers and Space goes on, so
-        /// none of them is heard there; on a walk of the game the characters are the road's, not the keys'.
+        /// none of them is heard there; on a walk of the game the characters are the road's, not the keys'. Where somebody
+        /// else asks for a choice by number (<see cref="AleAltuia"/>), the digits are only his.
         /// </summary>
         void TasteDeProba(Keyboard k)
         {
@@ -138,7 +139,8 @@ namespace FangsHonor.Test
             var mz = FindAnyObjectByType<MomentulZilei>();
             if (mz != null)
             {
-                for (int i = 0; i < Mathf.Min(6, mz.momente.Count); i++)
+                if (AleAltuia) m_Altuia = Time.frameCount;   // (and the frame after: the very digit that closed a question)
+                for (int i = 0; i < Mathf.Min(6, mz.momente.Count) && Time.frameCount > m_Altuia + 1; i++)
                     if (k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame) Moment(i);
                 if (k.vKey.wasPressedThisFrame && mz.vremi.Count > 0) Vreme((mz.VremeaCurenta + 1) % mz.vremi.Count);
                 if (k.sKey.wasPressedThisFrame) mz.ComutaStelele();
@@ -158,6 +160,12 @@ namespace FangsHonor.Test
                 if (l) t.Lupta(!t.InLupta);
             }
         }
+
+        int m_Altuia = -9;   // the last frame in which the digits were somebody else's
+
+        // the digits choose something else now: an ability in a fight, an event's option, the answer to a question, who sits by the fire
+        static bool AleAltuia => FangsHonor.Sat.PanouEveniment.Deschis || FangsHonor.Interfata.PanouMic.Deschis != null || FangsHonor.Sat.TaberaNoptii.Deschisa
+                                 || FindAnyObjectByType<FangsHonor.Interfata.InterfataLupta>() != null;
 
         /// <summary>In the fight: the front ally strikes the front enemy (or the other way round), as in DD.</summary>
         static void Loveste(bool aliatulLoveste)
@@ -552,7 +560,7 @@ namespace FangsHonor.Test
 
             ButonPorneste(c);
 
-            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nOricând: F2 panoul · F3 sunetele · F ecran complet\nDoar cu panoul acesta deschis: 1–4 momentul zilei · V vremea · S stelele · în luptă, Space: primul aliat lovește, L: primul inamic atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);
+            Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nOricând: F2 panoul · F3 sunetele · F ecran complet\nDoar cu panoul acesta deschis: 1–4 momentul zilei (nu în luptă) · V vremea · S stelele · în luptă, Space: primul aliat lovește, L: primul inamic atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);
         }
 
         void ButonPorneste(RectTransform c)

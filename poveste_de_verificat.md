@@ -292,7 +292,7 @@ Toate sunt propuse de Claude. Niciun nume și niciun fapt nou: patru rânduri ca
 
 Toate sunt propuse de Claude. Niciun nume nou.
 
-- **Unde se oprește jocul, deocamdată**: „Deocamdată, jocul se oprește aici. Călătoria rămâne salvată.”, cu un singur răspuns, „(Mai rămânem la Rast.)” · la Rast, pe „Drumul mare, spre apus”, după darurile boierului · `Assets/Scripts/Sat/SatNavigare.cs`, `AiciSeOpreste` · **sfârșitul adevărat al bucății de jucat îl hotărăști tu**: la plecarea din Rast sau după visul lucid.
+- **Unde se oprește jocul, deocamdată**: „Deocamdată, jocul se oprește aici. Călătoria rămâne salvată.”, cu un singur răspuns, „(Mai rămânem la Rast.)” · la Rast, pe „Drumul mare, spre apus”, după darurile boierului (sub mouse, drumul spune „Un clic: pornești spre Altaris.”) · `Assets/Scripts/Sat/SatNavigare.cs`, `AiciSeOpreste` · **sfârșitul adevărat al bucății de jucat îl hotărăști tu**: la plecarea din Rast sau după visul lucid.
 - **Pictura plecării**: Vale și Finn pe zimbrac, Fratele Elian pe cal, în zori, spre munți · același loc, doar când pleacă exact ei trei · `Assets/Resources/Evenimente/mari/plecarea_din_rast.png`; cum e făcută, în `Surse/Revizie25dec/evenimente/README.md`.
 - **Unchiul, despre lecție**: replica lui Vale cu cele două manechine de lângă lan e schimbată la „Lecția unchiului”, mai sus.
 - **După o retragere de la pod**: „Ne tragem înapoi de la pod, cu ce am luat.” · pagina luptei · `Assets/Scripts/Sat/TextePod.cs` · înainte: „…înapoi pe malul nostru”, deși nu trecuseră podul.

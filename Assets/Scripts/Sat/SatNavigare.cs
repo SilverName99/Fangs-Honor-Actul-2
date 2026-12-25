@@ -225,7 +225,9 @@ namespace FangsHonor.Sat
                 if (interfata != null && interfata.LiberaPentru(t == null, lasat)) interfata.Fisa(t != null ? t.nume : null, m_Sector.FisaScurta(t));
                 return;
             }
-            if (interfata != null && interfata.LiberaPentru(t == null, lasat)) interfata.Fisa(t);
+            if (interfata == null || !interfata.LiberaPentru(t == null, lasat)) return;
+            if (SpreAltaris(t)) interfata.Fisa(t.nume, "<i>Un clic: pornești spre Altaris.</i>");   // (no longer a long way off: whoever read that never clicked)
+            else interfata.Fisa(t);
         }
 
         /// <summary>What can be clicked at a point: of all the pieces there, the one drawn in front.</summary>
@@ -276,12 +278,15 @@ namespace FangsHonor.Sat
             if (v == null)
             {
                 // the great road, once the lord has given them the animals: for now the game stops here
-                if (t.loc == "apus" && Povestea.Are("animale") && interfata != null) StartCoroutine(AiciSeOpreste(t));
+                if (SpreAltaris(t) && interfata != null) StartCoroutine(AiciSeOpreste(t));
                 else interfata?.Mesaj(t.nume, "Până acolo e cale lungă.");
                 return;
             }
             Schimba(v, t, true);
         }
+
+        // the great road at Rast, once they have what to ride on
+        static bool SpreAltaris(TintaSat t) => t != null && t.loc == "apus" && Povestea.Are("animale");
 
         // For now the game stops here (its true end is the author's to choose): told over the painting of the group riding away
         // (Resources/Evenimente/mari), in the interface's own words. On the painting are Vale and Finn on the zimbrac and Brother
