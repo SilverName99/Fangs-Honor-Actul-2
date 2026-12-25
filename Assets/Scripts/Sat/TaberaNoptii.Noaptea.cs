@@ -419,8 +419,8 @@ namespace FangsHonor.Sat
             Desparte(p, 1456f);
             m_T.Rand(p, "Ziua, pe scurt", m_T.titlu, 28f, Tava.Aur, k_XNoapte, 790f);
             var l = new List<(Sprite semn, string text, bool rau, string cat, Color c)>();
-            if (Calatoria.Activa) l.Add((m_Tema.iconPeJos, "Drumul", false, $"încă {HartaSectorului.Cate(OreRamase, "oră", "ore")}", Tava.Crem));
-            l.Add((m_Tema.iconRatii, "Rații · lemne", false, $"{Grupul.Ratii}<color=#{Tava.Hex(Tava.Crem)}> · {Grupul.Lemne}</color>", Grupul.Ratii < m_Membri.Count ? Rosu : Tava.Crem));   // (the rations red: no supper for everybody)
+            if (Calatoria.Activa) l.Add((m_Tema.iconPeJos, "Drumul", false, $"încă {HartaSectorului.Durata(OreRamase)}", Tava.Crem));
+            l.Add((m_Tema.iconRatii, "Rații · lemne", false, $"{Grupul.Ratii} · {Grupul.Lemne}", Grupul.Ratii < m_Membri.Count ? Rosu : Tava.Crem));   // (red: no supper for everybody)
             if (TreburiTabara.Pregatiti) l.Add((Iconita("Iscoada"), "Gata de orice luptă", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
             else if (TreburiTabara.PregatitiFiare) l.Add((Iconita("Urmele"), "Gata de fiare", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
             if (TreburiTabara.Curaj) l.Add((Iconita("Povestea"), "Curaj", false, $"+{TreburiTabara.CurajPrecizie} precizie", Verde));
@@ -435,7 +435,13 @@ namespace FangsHonor.Sat
             Greu(m_Tema.stareFlamand, m_Membri.Where(m => m.noptiFlamand > 0).ToList(), "flămând", "flămânzi", "întâi la cină");
             Greu(m_Tema.stareSangerare, m_Membri.Where(m => m.noptiSangerare > 0 || m.noptiOtrava > 0).ToList(), "tot rănit", "tot răniți", "");
             float pas = Mathf.Min(k_Rand, 176f / l.Count);
-            for (int i = 0; i < l.Count; i++) RandScurt(Apare(p, "Rand"), k_YRand + pas * i, l[i].semn, l[i].text, l[i].rau, pas, (l[i].cat, l[i].c));
+            for (int i = 0; i < l.Count; i++)
+            {
+                // (its colour is about the rations: the wood after them keeps its own)
+                int lemne = l[i].semn == m_Tema.iconRatii ? l[i].cat.IndexOf(" · ") : -1;
+                RandScurt(Apare(p, "Rand"), k_YRand + pas * i, l[i].semn, l[i].text, l[i].rau, pas,
+                    lemne < 0 ? new[] { (l[i].cat, l[i].c) } : new[] { (l[i].cat.Substring(0, lemne), l[i].c), (l[i].cat.Substring(lemne), Tava.Crem) });
+            }
         }
     }
 }

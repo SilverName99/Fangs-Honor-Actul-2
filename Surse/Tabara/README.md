@@ -231,6 +231,6 @@ Imaginile (`v3/README.md`) sunt cele ale autorului pentru Vale și cele aprobate
 - **Noaptea, pe aceeași tavă** (`TaberaNoptii.Noaptea.cs`), câte o pagină, cu „Mai departe” acolo unde era „Dormi”. În stânga stă ceasul zilei, cu luna și soarele care se rotesc cât trec orele. O pagină nouă nu ia nici clicuri, nici taste în primele 0,6 secunde (`Pagina`): un al doilea clic grăbit pe „Dormi” închidea „Seara” înainte să se vadă.
   - **„Seara”**: ce a făcut fiecare, cina și câteva vorbe la foc. Ei stau încă în jurul lui.
   - **„Noaptea”**: ceilalți s-au culcat, cine e de strajă veghează. Ceasul merge până cu patru ore înainte de zori.
-  - **„Dimineața”**: fundalurile de zori (`camp_zori`, `padure_zori`, și pe ploaie, cu `_ploaie`), făcute din cele de noapte de `Tools/img/tabara_piese.py`; un cartonaș pentru fiecare, cu viața lui; „Ziua, pe scurt”; „La drum”.
+  - **„Dimineața”**: fundalurile de zori (`camp_zori`, `padure_zori`, și pe ploaie, cu `_ploaie`), făcute din cele de noapte de `Tools/img/tabara_piese.py`; un cartonaș pentru fiecare, cu viața lui; „Ziua, pe scurt”; „La drum”. Drumul rămas se numără ca pe banda drumului, cu nopțile („încă 1 zi și 9 ore”), nu în ore de mers.
   - **Lupii**: ceasul se oprește la ora lor. Cu cineva de strajă, toți sunt treji; fără strajă, dorm încă. De acolo, „La luptă”.
   - Frazele sunt cele din `TreburiTabara.Treci`; aici își primesc doar locul, fața și cifra de la sfârșit. Literele sunt cât încap (de la 25 până la 14), cu fețele lângă ele, iar un cuvânt nu rămâne singur pe ultimul rând.

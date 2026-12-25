@@ -244,7 +244,7 @@ namespace FangsHonor.Sat
             f();
         }
 
-        /// <summary>The hours of walking still to go on this way.</summary>
-        static int OreRamase => Calatoria.Plan == null ? 0 : Mathf.Max(1, Mathf.RoundToInt(Calatoria.Plan.oreMers - Calatoria.Mers));
+        /// <summary>The hours until the end of this way, its nights too: as the road's band counts them a moment later ("Până acolo").</summary>
+        static float OreRamase => Calatoria.Plan == null || TimpSat.Momentul == null ? 0f : Mathf.Max(0.1f, Calatoria.Plan.sosire - TimpSat.Momentul.OraTotala);
     }
 }
