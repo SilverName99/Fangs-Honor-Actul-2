@@ -3,6 +3,8 @@
 #   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py planse [sector.txt]     cele cinci planse, in planse/
 #   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py joc <folder>            imaginile pentru Assets/Art/Tabara/Foc
 #   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py masoara [sector.txt]    cat acopera fiecare din ceilalti
+#   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py zori [cine] [folder]    tabara in zori, patru planse: padure si
+#                                       camp, uscat si pe ploaie; cine: "Vale,Finn" (fara: toti sase); folder: planse/
 #
 # Locurile, marimile si ordinea vin din randurile sector_tabara_loc= din Surse/Sector7/sector.txt (alt fisier: ca argument).
 # Desenul e facut ca in joc (TaberaNoptii.cs, TaberaNoptii.Foc.cs): spatiu liniar, intunericul de departe, lumina focului,
@@ -34,6 +36,15 @@ RECE_PLOAIE = (0.40, 0.51, 0.63)                       # focul stins, sub nori: 
 CALD = (0.95, 0.92, 0.89)                              # la foc: pictati deja in lumina lui, doar putin mai jos
 CERC = (2200, 1400, 0.42)                              # lumina focului scade spre margini, si pe oameni: latime, inaltime, tarie
 PANOU_SUS = 724
+# dimineata (m_Zori = 1): focul e stins, intunericul de departe scade la o cincime, ceata s-a ridicat
+ZORI_INTUNERIC = 0.2
+SEARA_IN_ZORI = (0.72, 0.84, 1.00)                     # imaginile de seara, racite (cine n-are inca imagine de dimineata)
+SEARA_IN_ZORI_PLOAIE = (0.88, 0.94, 1.00)
+TARE_IN_ZORI = (1.02, 1.08, 1.20)                      # si materialul lor (l.tare, TaberaNoptii.Etichete.cs): mai mult albastru
+# imaginile de dimineata, pictate deja in lumina zorilor: tonul intreg, cu materialul alb (l.tare = 1, 1, 1 pentru ele)
+TON_ZORI = (0.95, 0.97, 1.00)
+TON_ZORI_PLOAIE = (0.93, 0.97, 1.00)
+DIMINEATA = {n: V3 + "/vale" if s == VALE else s for n, (_, s) in OAMENI.items()}
 
 
 def lin(c):
@@ -193,6 +204,50 @@ def tabara(loc, teren, cine, stare, ploua=False, stins=False, foc=1.0):
     return im, masti
 
 
+def _dimineata(nume, ploua):
+    """Imaginea de dimineata a unui om, la marimea din joc (1024 latime, cat e de inalta), sau None daca n-o are inca."""
+    cale = f"{DIMINEATA[nume]}/dimineata{' ploaie' if ploua else ''}.png"
+    if not os.path.exists(cale):
+        return None
+    k = (cale, os.path.getmtime(cale))
+    if k not in _mem:
+        w, h = Image.open(cale).size
+        _mem[k] = mic(cale, 1024, round(1024 * h / w))
+    return _mem[k]
+
+
+def zori(loc, teren, cine, ploua=False, ton=None):
+    """Pagina "Dimineata", dupa ce s-a ridicat ceata: cine are imagine de dimineata, cu ea; ceilalti, cu cea de seara."""
+    b = lin(np.array(Image.open(f"{RAD}/Assets/Resources/Tabara/{teren}_zori{'_ploaie' if ploua else ''}.png").convert("RGB")) / 255.0)
+    fx, fy, d = FOCUL[teren][0] * W, FOCUL[teren][1] * H, departe()
+    peste(b, uni((0.02, 0.02, 0.05), d), d * (0.30 if ploua else 0.22) * ZORI_INTUNERIC, fx - 1700, fy - 1150, 3400, 2300)
+    u, masti = umbra()[..., 3], []
+    for nume, *cifre in loc[teren]:
+        if nume not in cine or nume not in OAMENI:
+            continue
+        x, y, w = cifre
+        ul, uh = w * UMBRA_LAT, w * UMBRA_INALT
+        peste(b, uni((0, 0, 0), u), u * UMBRA_TARE, x - ul / 2, y + w * UMBRA_JOS - uh * 0.62, ul, uh)
+        s, t = _dimineata(nume, ploua), lin(ton or (TON_ZORI_PLOAIE if ploua else TON_ZORI))
+        if s is None:
+            s = _om(nume, "sta_ploaie" if ploua else "sta")
+            t = lin(SEARA_IN_ZORI_PLOAIE if ploua else SEARA_IN_ZORI) * np.float32(TARE_IN_ZORI) ** 2.2
+        h = w * s.shape[0] / s.shape[1]                # inaltimea e a imaginii; salteaua sta pe acelasi rand
+        masti.append((nume, peste(b, np.clip(lin(s[..., :3]) * t, 0, 1), s[..., 3], x - w / 2, y + w * (IH - JOS) / IW - h, w, h)))
+    return Image.fromarray(np.round(srgb(b) * 255).astype(np.uint8)), masti
+
+
+def planse_zori(cine, folder):
+    os.makedirs(folder, exist_ok=True)
+    loc = citeste(RAD + "/Surse/Sector7/sector.txt")
+    for teren in ("padure", "camp"):
+        for ploua in (False, True):
+            im = zori(loc, teren, cine, ploua)[0]
+            cale = f"{folder}/dimineata_{teren}{'_ploaie' if ploua else ''}.png"
+            (cu_ploaie(im) if ploua else im).save(cale)
+            print(cale)
+
+
 def cu_ploaie(im):
     """Picaturile din joc, ca idee (acolo cad)."""
     r = np.random.default_rng(7)
@@ -209,6 +264,9 @@ def cu_ploaie(im):
 
 def main():
     a = sys.argv[1:]
+    if a and a[0] == "zori":
+        cine = [x.strip() for x in a[1].split(",")] if len(a) > 1 and a[1] != "toti" else list(OAMENI)
+        return planse_zori(cine, a[2].rstrip("/") if len(a) > 2 else OUT)
     if not a or a[0] not in ("planse", "joc", "masoara"):
         print(__doc__ or open(__file__, encoding="utf-8").read().split("import os")[0])
         return

@@ -202,9 +202,16 @@ namespace FangsHonor.Interfata
                 tb.rt.gameObject.SetActive(are);
                 if (are && tb.rand == 0 && InFataCuiva(tb.peste))
                 {
-                    // at his feet, under his bar
-                    var picioare = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(tb.peste.transform.position + b.jos)));
-                    Ui.Pune(tb.rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), tb.rt.sizeDelta, picioare - new Vector2(0f, k_BaraL / k_BaraAspect + 3f));
+                    // at his feet, under his bar; in a window wider than 16:9 the panel leaves no room there: on his shins, over his
+                    // states and his ring (judged from where he stands, not from where he is seen: the camera's turn must not send it up
+                    // and down)
+                    var jos = tb.peste.transform.position + b.jos;
+                    var picioare = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(jos)));
+                    float sub = k_BaraL / k_BaraAspect + 3f;
+                    bool incape = EcranLaCanvas(cam.WorldToScreenPoint(jos)).y - sub - k_TablitaH > m_Canvas.rect.yMin + k_PanouH - 6f;
+                    if (incape) picioare.x = Mathf.Max(picioare.x, m_Canvas.rect.xMin + k_SteagL + 4f + tb.rt.sizeDelta.x * 0.5f);   // the last place's: clear of the panel's banner
+                    Ui.Pune(tb.rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, incape ? 1f : 0f), tb.rt.sizeDelta,
+                            picioare + new Vector2(0f, incape ? -sub : k_StareL + 8f));
                     continue;
                 }
                 if (!are) continue;

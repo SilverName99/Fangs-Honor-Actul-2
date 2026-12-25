@@ -502,9 +502,10 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **O lovitură pregătită** (Zdrobirea, Năvala) e starea `Efect.Pregatit`, pusă de regula lui, nu de o abilitate. Vine la tura lui următoare, peste cei găsiți atunci acolo (`ReguliLupta.Amenintati`). Până atunci are medalionul deasupra capului, inele roșii sub cei pe care i-ar lovi și, la mistreț, linia aprinsă pe pământ.
 - **Amețeala o amână, Orbirea o strică.** După una stricată, niciuna din ele nu mai prinde până lovește (`InLupta.stricata`).
 - **Prima din joc** se explică pe panoul mic, o singură dată (`Calatoria.PrimaPregatire`, semnul poveștii `vazut_lovitura_pregatita`). În luptele de probă din F2, nu.
-- **Unde stă medalionul**: deasupra capului lui; când chiar în spatele lui stă altul (`InFataCuiva`), jos, la capătul din dreapta al barei lui, altfel ar părea al celui din spate. La fel vârful auriu al celui la rând (la capătul din stânga al barei) și fâșia „Ochit: …” (sub bară).
+- **Unde stă medalionul**: deasupra capului lui; când chiar în spatele lui stă altul (`InFataCuiva`), jos, la capătul din dreapta al barei lui, altfel ar părea al celui din spate. La fel vârful auriu al celui la rând (la capătul din stânga al barei) și fâșia „Ochit: …” (sub bară; într-o fereastră mai lată de 16:9 panoul nu lasă loc acolo, deci stă pe gambele lui).
 - **Inelele de pe pământ nu primesc noaptea** (`Neluminat`): spun pe cine poți apăsa. Sub cei amenințați, inelul are și o lumină roșie în el; tăria ei e în `PunePregatite`.
 - **Fișa de sub mouse se rescrie singură** când cel de sub mouse se schimbă fără să fie lovit (ridică ciocanul, își pierde tura): `CarteaDinNou`, în `InterfataLupta.Pregatite.cs`.
+- **La „Schimbă locul”**, din două locuri goale unul în spatele celuilalt, clicul merge la inelul mai apropiat de mouse (`LocGolLa`). Înainte mergea mereu la cel din față, deci cine voia să iasă de pe linia aprinsă rămânea pe ea.
 - **Panoul mic din luptă** stă pe o parte (`PanouMic.InLupta`): în stânga de obicei, în dreapta când vorbește despre ai noștri. Barele de sub el se ascund (`SubPanou`).
 - **Un inamic doborât** se vede o clipă în desenul lui „căzut”, dacă are unul (`LuptaPeRunde.ZaceSiSeStinge`), apoi se stinge. Desenele „căzut” ale inamicilor sunt făcute cu fața spre stânga și nu se mai întorc în oglindă.
 

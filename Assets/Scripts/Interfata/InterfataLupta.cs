@@ -1165,6 +1165,7 @@ namespace FangsHonor.Interfata
             b.stari[i].enabled = !semn;
             if (b.semne[i] != null) b.semne[i].transform.parent.gameObject.SetActive(semn);
             (semn ? b.semne[i] : b.stari[i]).sprite = sp;
+            if (semn) b.semne[i].rectTransform.localScale = Vector3.one * (s.efect == Efect.ScutLumina ? 1.3f : 1f);   // (an ability's parchment: its worn edges out of the disc)
             int cifra = Socoteala.Cifra(s);
             if (b.cifraPusa[i] != cifra)
             {
@@ -1387,20 +1388,37 @@ namespace FangsHonor.Interfata
         }
 
         /// <summary>The empty place under a point of the screen (-1: none): where one would stand there, from his ring up to
-        /// his head; the low line, in front, first.</summary>
+        /// his head; of two behind one another, the one whose ring is nearer (he who points at the ring behind wants to leave
+        /// the line in front, which may be the lit one).</summary>
         int LocGolLa(Vector2 ecran)
         {
             var cam = Camera.main;
             if (cam == null || m_Goale.Count == 0) return -1;
             Vector2 p = FangsHonor.Camere.OrbitaCamerei.Inapoi(cam.ScreenToWorldPoint(ecran));
             int best = -1;
+            float aproape = float.MaxValue;
             foreach (int loc in m_Goale)
             {
                 var c = asezare.Locul(true, loc);
                 if (Mathf.Abs(p.x - c.x) > k_InelGol * 0.5f || p.y < c.y - 0.35f || p.y > c.y + 7.2f) continue;
-                if (best < 0 || AsezareLupta.OrdineaLocului(loc) > AsezareLupta.OrdineaLocului(best)) best = loc;
+                if (Mathf.Abs(p.y - c.y) >= aproape) continue;
+                best = loc;
+                aproape = Mathf.Abs(p.y - c.y);
             }
             return best;
+        }
+
+        /// <summary>The empty place whose ring lies under a point of the fight (-1: none), a little over its edge too.</summary>
+        int InelGolLa(Vector2 p)
+        {
+            if (m_Goale.Count == 0) return -1;
+            Vector2 raza = tema.inel.bounds.extents * (k_InelGol * 1.12f / tema.inel.bounds.size.x);
+            foreach (int loc in m_Goale)
+            {
+                var d = p - asezare.Locul(true, loc) - new Vector2(0f, 0.05f);
+                if (d.x * d.x / (raza.x * raza.x) + d.y * d.y / (raza.y * raza.y) <= 1f) return loc;
+            }
+            return -1;
         }
 
         /// <summary>
@@ -1571,6 +1589,7 @@ namespace FangsHonor.Interfata
                 var b = l.Margini();
                 // a little narrower than the box (the box takes in the sword and tail)
                 if (p.x < b.min.x + b.size.x * 0.12f || p.x > b.max.x - b.size.x * 0.12f || p.y < b.min.y || p.y > b.max.y - b.size.y * 0.05f) continue;
+                if (InelGolLa(p) >= 0 && !PeTrup(l, p)) continue;   // beside his legs, the ring of an empty place behind him
                 var sg = l.GetComponent<UnityEngine.Rendering.SortingGroup>();
                 int o = (sg != null ? sg.sortingOrder : 0) + (PeTrup(l, p) ? 100 : 0) + (m_Tinte.Contains(l) ? 1000 : 0);
                 if (o > bestOrdine) { best = l; bestOrdine = o; }
