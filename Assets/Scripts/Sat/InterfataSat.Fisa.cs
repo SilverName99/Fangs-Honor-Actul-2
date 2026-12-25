@@ -50,7 +50,11 @@ namespace FangsHonor.Sat
             text = Pergament.Legat(Cerneala(text));
             m_FisaTitlu.text = titlu;
             m_FisaText.text = text;
-            const float lat = k_FisaLat - 2f * k_FisaX;
+            const float lat = k_FisaLat - 2f * k_FisaX, litera = 24f;
+            // a title a little too long for one row is set smaller, not broken in two ("Miercuri, 17 / Brumărel 1112")
+            m_FisaTitlu.fontSize = litera;
+            float rand = m_FisaTitlu.GetPreferredValues(titlu, 2000f, 200f).x;
+            if (rand > lat && rand * 20f < lat * litera) m_FisaTitlu.fontSize = litera * (lat - 2f) / rand;
             var mt = m_FisaTitlu.GetPreferredValues(titlu, lat, 200f);
             var mx = string.IsNullOrEmpty(text) ? Vector2.zero : m_FisaText.GetPreferredValues(text, lat, 600f);
             float w = Mathf.Clamp(Mathf.Max(mt.x, mx.x) + 4f, 110f, lat);

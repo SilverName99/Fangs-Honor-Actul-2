@@ -20,6 +20,9 @@ namespace FangsHonor.Sat
         VedereSat m_Vedere;
         float m_Cand;
 
+        /// <summary>The strip, while it is seen (null: it is not).</summary>
+        public RectTransform Foaia => m_Grup.alpha > 0.5f ? m_Foaie : null;
+
         /// <summary>Under the plate named <paramref name="loc"/>.</summary>
         public static NimeniAici Creeaza(InterfataSat ui, RectTransform panza, RectTransform loc)
         {

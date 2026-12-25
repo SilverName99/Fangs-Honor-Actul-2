@@ -164,6 +164,10 @@ namespace FangsHonor.Interfata
             float h = t.GetPreferredValues(text, w, 400f).y + 2f;
             t.rectTransform.sizeDelta = new Vector2(w, h);
             m_Fisa.sizeDelta = new Vector2(lat, y + h + 26f);
+            // in a village a click on the plate opens the day's page, as one on the clock does: said here too
+            if (GetComponent<LaMouse>().clic == null) return;
+            Pergament.Scrie(m_Fisa, m_Tema, "Clic", "Un clic: ziua de azi.", 15f, Pergament.MaroStins, Pergament.Litera.Inclinata, px, y + h + 6f, w, 22f);
+            m_Fisa.sizeDelta += new Vector2(0f, 26f);
         }
 
         static string Zile(int n) => HartaSectorului.Cate(n, "zi", "zile");

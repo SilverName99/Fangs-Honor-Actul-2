@@ -170,7 +170,7 @@ namespace FangsHonor.Sat
                 ButonPatrat(b.nume, b.icon, b.titlu, b.text, new Vector2(-24f - (butoane.Length - 1 - i) * 114f, -22f), b.clic);
             }
 
-            NimeniAici.Creeaza(this, m_Canvas, m_Placa);   // an empty room says so, under its name
+            m_Gol = NimeniAici.Creeaza(this, m_Canvas, m_Placa);   // an empty room says so, under its name
             FaFisa();   // the card under the mouse (InterfataSat.Fisa.cs)
 
             // the screen behind an open window, blurred (asked by the author)

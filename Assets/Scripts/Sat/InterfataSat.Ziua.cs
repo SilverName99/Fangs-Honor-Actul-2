@@ -224,8 +224,10 @@ namespace FangsHonor.Sat
             Pergament.Linie(corp, 0f, 384f, w, 1.5f);
             Rand("Așteaptă aici", 21f, Pergament.Litera.Groasa, 396f, 30f);
             float panaSeara = ora >= 5f && ora < k_Seara - 1.01f ? k_Seara - ora : 0f;
-            AsteptareaDe(corp, 0f, 196f, "o oră", CineEUnde.PanaLa(ora, 1f), 1f);
-            if (panaSeara > 0f) AsteptareaDe(corp, w - 232f, 232f, "până seara", $"{CineEUnde.PanaLa(ora, panaSeara)} · {OreScurt(panaSeara)}", panaSeara);
+            // (as wide as their longest rows ask, between the nails of the paper: "până la 17:00 · 11:45 ore" by day; "până mâine,
+            // la 00:30" at night, when the first one is alone)
+            AsteptareaDe(corp, 0f, panaSeara > 0f ? 178f : 244f, "o oră", CineEUnde.PanaLa(ora, 1f), 1f);
+            if (panaSeara > 0f) AsteptareaDe(corp, w - 252f, 252f, "până seara", $"{CineEUnde.PanaLa(ora, panaSeara)} · {OreScurt(panaSeara)}", panaSeara);
             Rand("Așteptatul nu vindecă și nu alungă oboseala: pentru asta e patul.", 16f, Pergament.Litera.Inclinata, 524f, 46f, Pergament.MaroStins);
         }
 

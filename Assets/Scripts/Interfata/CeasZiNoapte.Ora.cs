@@ -44,7 +44,7 @@ namespace FangsHonor.Interfata
             Linia(new Vector2(19.5f, 0f), 8f, -145f);
 
             m_Moment = Pergament.Scrie(p, tema, "Data", "", 18f, Pergament.Maro, Pergament.Litera.Dreapta, 0f, 0f, 0f, 0f, TextAlignmentOptions.Center);
-            Ui.Pune(m_Moment.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(k_OraLata - 2f * k_OraCapat + 6f, 24f), new Vector2(0f, 14f));
+            Ui.Pune(m_Moment.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(k_OraLata - 2f * k_OraCapat - 2f, 24f), new Vector2(0f, 14f));   // ("Miercuri, 17 Brumărel" too, clear of the ends)
             Pergament.Incape(m_Moment, 15f, true);
         }
 
