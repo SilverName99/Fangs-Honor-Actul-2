@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using FangsHonor.Lupta;
+using UnityEngine;
 
 namespace FangsHonor.Sat
 {
@@ -34,6 +35,10 @@ namespace FangsHonor.Sat
         {
             ["Lup cenușiu"] = new Ce(0, ("blana", 1)),             // a pelt each, to be sold
             ["Mistreț"] = new Ce(0, ("carne", 3), ("piele", 1)),   // three meals and the hide
+            ["Lup de ceață"] = new Ce(0, ("blana_ceata", 1)),   // 7 each; the last one often runs with his: 9-10 coins' worth a fight
+            ["Scorburarul"] = new Ce(0, ("scoarta", 1)),         // 9
+            ["Sălămâzdra"] = new Ce(0, ("venin", 1)),            // 9
+            ["Pietrosul"] = new Ce(0, ("placa", 3)),             // 9
             ["Orc"] = new Ce(3),
             ["Aruncătorul"] = new Ce(3),
             ["Zdrobitorul"] = new Ce(6),
@@ -54,6 +59,10 @@ namespace FangsHonor.Sat
         {
             ["blana"] = ("o blană de lup", "blănuri de lup"),
             ["piele"] = ("o piele de mistreț", "piei de mistreț"),
+            ["blana_ceata"] = ("o blană de lup de ceață", "blănuri de lup de ceață"),
+            ["scoarta"] = ("o bucată de scoarță", "bucăți de scoarță"),
+            ["venin"] = ("o glandă cu venin", "glande cu venin"),
+            ["placa"] = ("o placă de piatră", "plăci de piatră"),
             ["carne"] = ("o bucată de carne", "bucăți de carne"),
             ["apa"] = ("o ploscă de apă", "ploști de apă"),
             ["bere"] = ("o sticlă de bere", "sticle de bere"),
@@ -90,6 +99,14 @@ namespace FangsHonor.Sat
                 }
             }
             return tot;
+        }
+
+        /// <summary>A loot without what those who ran took with them (a wolf, his pelt).</summary>
+        public static Ce Fara(Ce ce, IEnumerable<FisaLuptator> fugiti)
+        {
+            var luat = DeLa(fugiti);
+            return new Ce(Mathf.Max(0, ce.monede - luat.monede),
+                ce.lucruri.Select(x => (x.id, x.cate - luat.lucruri.Where(y => y.id == x.id).Sum(y => y.cate))).Where(x => x.Item2 > 0).ToArray());
         }
 
         /// <summary>Gives the group a loot: the coins in the purse, the things in the backpack.</summary>

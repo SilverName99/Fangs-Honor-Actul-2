@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de01fed048b02bc4aad74f3b180e32b1, type: 3}
+  m_Name: LupCeata
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
+  lovitura:
+    sprite: {fileID: 21300000, guid: 407397dca6d05e0419f6a8a1312526e4, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0
+    piept: {x: 0.45276916, y: 0.29953688}
+  lovit:
+    sprite: {fileID: 21300000, guid: 0ad8ed1cfb9d82849a992b457a0753d3, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0
+    piept: {x: 0.40931654, y: 0.31141877}
+  ferit:
+    sprite: {fileID: 21300000, guid: 8c27646868ab0e54a9f1690ef6118e5c, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1
+    piept: {x: 0.5956353, y: 0.2865622}
+  stat:
+    sprite: {fileID: 21300000, guid: 7614820936fd16543bfa9dd6b084da2c, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1
+    piept: {x: 0.37469727, y: 0.3206754}
+  cazut:
+    sprite: {fileID: 21300000, guid: 98bbb9abb1acbad4695f725cc16bb11d, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0.43
+    piept: {x: 0.49166596, y: 0.31609842}
+  cazutProvizoriu: 0
+  parte: 1.01
+  inaltimeMaxima: 0.7
+  latimeMaxima: 0.52

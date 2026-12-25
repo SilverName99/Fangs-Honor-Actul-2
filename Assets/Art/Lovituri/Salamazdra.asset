@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de01fed048b02bc4aad74f3b180e32b1, type: 3}
+  m_Name: Salamazdra
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
+  lovitura:
+    sprite: {fileID: 21300000, guid: 7a6afff5a1b9c4d41a5a2764b6aafafb, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0
+    piept: {x: 0.40030774, y: 0.32666463}
+  lovit:
+    sprite: {fileID: 21300000, guid: 97f48e05a5896c7409ef2ce58e3b95f9, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0
+    piept: {x: 0.23325108, y: 0.3051565}
+  ferit:
+    sprite: {fileID: 21300000, guid: eb9583107ebad32428337e5407252b49, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0.92
+    piept: {x: 0.6540277, y: 0.39088616}
+  stat:
+    sprite: {fileID: 21300000, guid: d825f40cb187294499e17d6be49b709d, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1
+    piept: {x: 0.29664025, y: 0.30945334}
+  cazut:
+    sprite: {fileID: 21300000, guid: bf9b6ad18a51d144ab4a21c50c8f34fe, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0.85
+    piept: {x: 0.4183991, y: 0.3232446}
+  cazutProvizoriu: 0
+  parte: 1.38
+  inaltimeMaxima: 0.75
+  latimeMaxima: 0.55

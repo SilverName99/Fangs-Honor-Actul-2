@@ -37,6 +37,36 @@ namespace FangsHonor.Lupta
             return col == int.MaxValue ? 0 : col;
         }
 
+        /// <summary>All of a side standing on a line (0 low, 1 high), front first.</summary>
+        public static List<InLupta> PeLinia(List<InLupta> tabara, int linie)
+        {
+            var pe = tabara.FindAll(l => l.Viu && l.loc >= 0 && AsezareLupta.Loc(l.loc).linie == linie);
+            pe.Sort((x, y) => x.loc.CompareTo(y.loc));
+            return pe;
+        }
+
+        /// <summary>The first one standing on each line of a side, wherever he stands on it, the low line's first.</summary>
+        public static List<InLupta> Primii(List<InLupta> tabara)
+        {
+            var r = new List<InLupta>();
+            for (int linie = 0; linie < 2; linie++)
+            {
+                var pe = PeLinia(tabara, linie);
+                if (pe.Count > 0) r.Add(pe[0]);
+            }
+            return r;
+        }
+
+        /// <summary>Whom the heavy blow he has ready (<see cref="InLupta.Pregatita"/>) is meant for, if it fell now: for a
+        /// charge, whoever stands on the line it was aimed at (nobody any more: none).</summary>
+        public static List<InLupta> Amenintati(InLupta l, AsezareLupta s)
+        {
+            var p = l != null ? l.Pregatita : null;
+            if (p == null || s == null) return new List<InLupta>();
+            var tabara = l.aliat ? s.inamiciPusi : s.aliatiPusi;
+            return p.linie < 0 ? Primii(tabara) : PeLinia(tabara, p.linie);
+        }
+
         /// <summary>
         /// The one standing behind <paramref name="t"/> on the same line (the nearest one alive further back), or null:
         /// the second one struck by a piercing blow (<see cref="Abilitate.strapunge"/>).
@@ -61,11 +91,10 @@ namespace FangsHonor.Lupta
         public static List<InLupta> Loviti(InLupta cine, Abilitate a, InLupta t, AsezareLupta s)
         {
             if (a.toateDeodata) return Tinte(cine, a, s);
+            if (a.primii) return Primii(t.aliat ? s.aliatiPusi : s.inamiciPusi);   // Zdrobirea
             if (a.peLinie)   // all alive on the target's line (Razele arzătoare), front first
             {
-                int linie = AsezareLupta.Loc(t.loc).linie;
-                var pe = (t.aliat ? s.aliatiPusi : s.inamiciPusi).FindAll(l => l.Viu && l.loc >= 0 && AsezareLupta.Loc(l.loc).linie == linie);
-                pe.Sort((x, y) => x.loc.CompareTo(y.loc));
+                var pe = PeLinia(t.aliat ? s.aliatiPusi : s.inamiciPusi, AsezareLupta.Loc(t.loc).linie);
                 if (!pe.Contains(t)) pe.Insert(0, t);
                 return pe;
             }

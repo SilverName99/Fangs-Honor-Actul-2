@@ -39,6 +39,10 @@ namespace FangsHonor.Sat
         {
             ["Lup cenușiu"] = new Dusman { unu = "un lup cenușiu", multi = "lupi cenușii" },
             ["Mistreț"] = new Dusman { unu = "un mistreț", multi = "mistreți" },
+            ["Lup de ceață"] = new Dusman { unu = "un lup de ceață", multi = "lupi de ceață" },
+            ["Scorburarul"] = new Dusman { unu = "un scorburar", multi = "scorburari" },
+            ["Sălămâzdra"] = new Dusman { unu = "o sălămâzdră", multi = "sălămâzdre" },
+            ["Pietrosul"] = new Dusman { unu = "un pietros", multi = "pietroși" },
             ["Orc"] = new Dusman { unu = "un orc", multi = "orci" },
             ["Zdrobitorul"] = new Dusman { unu = "un zdrobitor", multi = "zdrobitori" },
             ["Aruncătorul"] = new Dusman { unu = "un aruncător", multi = "aruncători" },

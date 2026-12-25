@@ -26,10 +26,12 @@ lovituri=Assets/Art/Lovituri/Kaia.asset|Assets/Art/Lovituri/Kaia_Atac.png|Assets
 lovituri=Assets/Art/Lovituri/KaiaEmber.asset|Assets/Art/Lovituri/KaiaEmber_Glaive.png|Assets/Art/Lovituri/KaiaEmber_Lovit.png|0.8|0.62|0.98|Assets/Art/Lovituri/KaiaEmber_Ferit.png|1.2|Assets/Art/Lovituri/KaiaEmber_Stat.png|1|Assets/Art/Lovituri/KaiaEmber_Cazut.png|0.58|0
 lovituri=Assets/Art/Lovituri/Finn.asset|Assets/Art/Lovituri/Finn_CutitulAruncat.png|Assets/Art/Lovituri/Finn_Lovit.png|0.95|0.5|1.13|Assets/Art/Lovituri/Finn_Ferit.png|1.13|Assets/Art/Lovituri/Finn_Stat.png|1|Assets/Art/Lovituri/Finn_Cazut.png|0.29|0
 lovituri=Assets/Art/Lovituri/Mistret.asset|Assets/Art/Lovituri/Mistret_Atac.png|Assets/Art/Lovituri/Mistret_Lovit.png|0.75|0.55|1.16
-lovituri=Assets/Art/Lovituri/Orc.asset|Assets/Art/Lovituri/Orc_Atac.png|Assets/Art/Lovituri/Orc_Lovit.png|0.95|0.5|1.00
-lovituri=Assets/Art/Lovituri/Zdrobitor.asset|Assets/Art/Lovituri/Zdrobitor_Atac.png|Assets/Art/Lovituri/Zdrobitor_Lovit.png|0.95|0.5|1.00
-lovituri=Assets/Art/Lovituri/Aruncator.asset|Assets/Art/Lovituri/Aruncator_Atac.png|Assets/Art/Lovituri/Aruncator_Lovit.png|0.95|0.45|1.01
-lovituri=Assets/Art/Lovituri/Tobosar.asset|Assets/Art/Lovituri/Tobosar_Atac.png|Assets/Art/Lovituri/Tobosar_Lovit.png|0.95|0.45|1.00
+# Orcii, întregiți (Claude, 24 decembrie 2026; Surse/Orci/README.md): ferit, în picioare și căzut. „Căzut” e îngenuncheat, ca
+# în desenele autorului; pe câmp, inamicii căzuți dispar ca înainte.
+lovituri=Assets/Art/Lovituri/Orc.asset|Assets/Art/Lovituri/Orc_Atac.png|Assets/Art/Lovituri/Orc_Lovit.png|0.95|0.5|1.00|Assets/Art/Lovituri/Orc_Ferit.png|0.91|Assets/Art/Lovituri/Orc_Stat.png|1|Assets/Art/Lovituri/Orc_Cazut.png|0.72|0
+lovituri=Assets/Art/Lovituri/Zdrobitor.asset|Assets/Art/Lovituri/Zdrobitor_Atac.png|Assets/Art/Lovituri/Zdrobitor_Lovit.png|0.95|0.5|1.00|Assets/Art/Lovituri/Zdrobitor_Ferit.png|0.89|Assets/Art/Lovituri/Zdrobitor_Stat.png|1|Assets/Art/Lovituri/Zdrobitor_Cazut.png|0.75|0
+lovituri=Assets/Art/Lovituri/Aruncator.asset|Assets/Art/Lovituri/Aruncator_Atac.png|Assets/Art/Lovituri/Aruncator_Lovit.png|0.95|0.45|1.01|Assets/Art/Lovituri/Aruncator_Ferit.png|0.92|Assets/Art/Lovituri/Aruncator_Stat.png|1|Assets/Art/Lovituri/Aruncator_Cazut.png|0.78|0
+lovituri=Assets/Art/Lovituri/Tobosar.asset|Assets/Art/Lovituri/Tobosar_Atac.png|Assets/Art/Lovituri/Tobosar_Lovit.png|0.95|0.45|1.00|Assets/Art/Lovituri/Tobosar_Ferit.png|0.91|Assets/Art/Lovituri/Tobosar_Stat.png|1|Assets/Art/Lovituri/Tobosar_Cazut.png|0.65|0
 
 # Imaginile noi ale lui Roderick și Elian (autorul, ChatGPT, 13 decembrie 2026; în Surse/<Nume>/, rețeta în README-urile lor):
 # lovit, ferit, iar la Elian și căzut. Mărimea fiecăreia, potrivită după cap cu desenul lui de pe câmp (Roderick_Stat,
@@ -49,3 +51,9 @@ lovituri=Assets/Art/Lovituri/Tobosar.asset|Assets/Art/Lovituri/Tobosar_Atac.png|
 # (Surse/Manechin/README.md); „lovit” e același desen, aplecat pe spate cu 8 grade. Nu lovește: la „el lovind”, la „ferit” și
 # la „în picioare” stă drept.
 lovituri=Assets/Art/Lovituri/Manechin.asset|Assets/Art/Lovituri/Manechin_Stat.png|Assets/Art/Lovituri/Manechin_Lovit.png|0.95|0.45|1.02|Assets/Art/Lovituri/Manechin_Stat.png|1.00|Assets/Art/Lovituri/Manechin_Stat.png|1
+
+# Fiarele Aldariei (24 decembrie 2026): imaginile și înălțimile, din Surse/Fiare/README_lup.md, README_A.md și README_B.md
+lovituri=Assets/Art/Lovituri/LupCeata.asset|Assets/Art/Lovituri/LupCeata_Muscatura.png|Assets/Art/Lovituri/LupCeata_Lovit.png|0.7|0.52|1.01|Assets/Art/Lovituri/LupCeata_Ferit.png|1.00|Assets/Art/Lovituri/LupCeata_Stat.png|1|Assets/Art/Lovituri/LupCeata_Cazut.png|0.43|0
+lovituri=Assets/Art/Lovituri/Scorburar.asset|Assets/Art/Lovituri/Scorburar_Laba.png|Assets/Art/Lovituri/Scorburar_Lovit.png|0.75|0.55|1.11|Assets/Art/Lovituri/Scorburar_Ferit.png|0.6|Assets/Art/Lovituri/Scorburar_Stat.png|1|Assets/Art/Lovituri/Scorburar_Cazut.png|0.83|0
+lovituri=Assets/Art/Lovituri/Salamazdra.asset|Assets/Art/Lovituri/Salamazdra_Scuipat.png|Assets/Art/Lovituri/Salamazdra_Lovit.png|0.75|0.55|1.38|Assets/Art/Lovituri/Salamazdra_Ferit.png|0.92|Assets/Art/Lovituri/Salamazdra_Stat.png|1|Assets/Art/Lovituri/Salamazdra_Cazut.png|0.85|0
+lovituri=Assets/Art/Lovituri/Pietros.asset|Assets/Art/Lovituri/Pietros_Izbitura.png|Assets/Art/Lovituri/Pietros_Lovit.png|0.75|0.55|1.06|Assets/Art/Lovituri/Pietros_Ferit.png|1|Assets/Art/Lovituri/Pietros_Stat.png|1|Assets/Art/Lovituri/Pietros_Cazut.png|0.8|0

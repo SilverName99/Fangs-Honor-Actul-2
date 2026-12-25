@@ -276,7 +276,7 @@ namespace FangsHonor.Interfata
             Efect.Sangerare => m_Tema.stareSangerare,
             Efect.Ametire => m_Tema.stareAmetit,
             Efect.Garda => m_Tema.stareGarda,
-            Efect.Aparat => m_Tema.stareGarda,
+            Efect.Aparat => m_Tema.starePavaza != null ? m_Tema.starePavaza : m_Tema.stareGarda,
             Efect.Marcat => m_Tema.stareMarcat,
             Efect.Ingrozit => m_Tema.stareIngrozit,
             Efect.Vanat => m_Tema.stareVanat,
@@ -291,6 +291,7 @@ namespace FangsHonor.Interfata
             Efect.ScutLumina => m_Tema.stareScutLumina,
             Efect.Zid => m_Tema.stareZid,
             Efect.Dezmeticire => InterfataLupta.InelGol,
+            Efect.Pregatit => m_Tema.starePregatit,
             _ => null,
         };
 

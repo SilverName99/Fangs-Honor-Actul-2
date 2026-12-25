@@ -31,6 +31,10 @@ namespace FangsHonor.Sat
             // what the beasts leave (Sat/Prada.cs): goods, carried to be sold; never part of a ration
             new Lucru("blana", "Blană de lup", "marfa", "BlanaLup", "O blană de lup cenușiu, cu părul des."),
             new Lucru("piele", "Piele de mistreț", "marfa", "Piele", "O piele groasă de mistreț, împăturită pentru drum."),
+            new Lucru("blana_ceata", "Blană de lup de ceață", "marfa", "BlanaCeata", "O blană lungă și subțire, de culoarea ceții."),
+            new Lucru("scoarta", "Scoarță de scorburar", "marfa", "Scoarta", "O bucată de blană tare ca scoarța. Apa nu trece prin ea."),
+            new Lucru("venin", "Glandă cu venin", "marfa", "Venin", "Din gâtul unei sălămâzdre, legată strâns la gură."),
+            new Lucru("placa", "Placă de pietros", "marfa", "Placa", "O placă roșie de piatră, crescută în pielea unui pietros."),
         };
 
         /// <summary>What the group has at the start (PROVISIONAL: a little, to make the first rations with).</summary>

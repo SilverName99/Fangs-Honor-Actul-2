@@ -14,6 +14,7 @@
 //       Ingrozit, Vanat, Otrava, Umbra (also gives CriticSigur)
 //       target: inamic, aliat, sine, langa (a comrade next to him); "inamic strapunge" also strikes the one behind the target,
 //       "inamic linie" all on the target's line, "inamic coloana" all in the target's column (high and low),
+//       "inamic primii" the first one standing on each line, wherever he stands (Zdrobirea),
 //       "aliat ridica" can also be aimed at a fallen comrade and raises him
 //       [|<image height>[|<from afar: 1, or 0 for close by; missing = from afar if it reaches the back places>
 //       [|<words: vindeca=<min>-<max> (health back), mortivii=<times> (against the undead), vizual=<EfectVizual>,
@@ -30,6 +31,7 @@
 //   abilitati=<fighter asset>|<ability asset>,<ability asset>,...   all, in the book's order (also: stiute=, active=)
 //   armura=<fighter asset>|<the armour's name>|<armour more for each level above 1>   (the group's armour, levels 1-3)
 //   articulat=<fighter asset>|<his name with its article, as it goes into a sentence: "Mistrețul">   (missing: the name)
+//   regula=<fighter asset>|<the rule he chooses by, in a sentence or two, for his card>   (a foe; the code: RegulaInamic.cs)
 //   lista=<asset under Resources>   the list the test panel (F2) picks from, with:
 //   aliati=<fighter asset>,...   inamici=<fighter asset>,...   (in the panel's order; a sheet without a prefab stays out)
 //   obiecte=<asset>
@@ -74,6 +76,7 @@ public static class LuptatoriBuilder
             a.strapunge = tinta.Contains("strapunge");   // and the one behind the target (Străpungerea)
             a.peLinie = tinta.Contains("linie");         // all on the target's line (Razele arzătoare)
             a.peColoana = tinta.Contains("coloana");     // all in the target's column (Cuțitele gemene)
+            a.primii = tinta.Contains("primii");         // the first one standing on each line (Zdrobirea)
             a.ridica = tinta.Contains("ridica");         // can raise a fallen comrade (Vindecarea)
             a.toateDeodata = f[7] == "1";
             a.daune = float.Parse(f[8], CI);
@@ -116,6 +119,7 @@ public static class LuptatoriBuilder
             a.contraMortiVii = 1f;
             a.vizual = EfectVizual.Niciunul;
             a.palme = new Vector2[0];
+            a.peCamp = new ImaginiLovitura.Imagine();
             if (f.Length > 21)
                 foreach (var w in f[21].Split(' ').Where(x => x.Length > 0))
                 {
@@ -145,6 +149,12 @@ public static class LuptatoriBuilder
                     else if (kv[0] == "sigur") a.sigur = kv[1] == "1";   // it does not miss (a roar, a sign)
                     else if (kv[0] == "mortivii") a.contraMortiVii = float.Parse(kv[1], CI);
                     else if (kv[0] == "vizual") a.vizual = (EfectVizual)Enum.Parse(typeof(EfectVizual), kv[1]);
+                    else if (kv[0] == "camp")   // camp=<png>,<height against him standing>: him on the field while he gets it ready (the hammer lifted)
+                    {
+                        var cc = kv[1].Split(',');
+                        a.peCamp = Strike(cc[0]);
+                        a.peCamp.parte = float.Parse(cc[1], CI);
+                    }
                     else if (kv[0] == "palme")   // palme=x,y;x,y: where the light leaves his palms in the strike image
                         a.palme = kv[1].Split(';').Select(p => p.Split(',')).Select(p => new Vector2(float.Parse(p[0], CI), float.Parse(p[1], CI))).ToArray();
                     else throw new Exception("unknown word " + w + " in " + f[0]);
@@ -193,6 +203,8 @@ public static class LuptatoriBuilder
             s.numeArmura = arm != null ? F(arm)[1] : "";
             var art = lines.FirstOrDefault(x => x.StartsWith("articulat=") && F(x)[0] == f[0]);   // his name inside a sentence
             s.numeInFraza = art != null ? F(art)[1] : "";
+            var reg = lines.FirstOrDefault(x => x.StartsWith("regula=") && F(x)[0] == f[0]);   // the rule he chooses by
+            s.regula = reg != null ? F(reg)[1] : "";
             s.armuraPeNivel = arm != null ? int.Parse(F(arm)[2], CI) : 0;
             EditorUtility.SetDirty(s);
             log.Append($"{s.nume}: {s.abilitati.Count} abilities, {s.stiute.Count} known, {s.active.Count} active; ");

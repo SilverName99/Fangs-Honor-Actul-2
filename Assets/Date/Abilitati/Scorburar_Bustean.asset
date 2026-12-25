@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f951eadd8df60c64390f43cb56fea992, type: 3}
+  m_Name: Scorburar_Bustean
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.Abilitate
+  nume: "Se face bu\u0219tean"
+  descriere: "Se str\xE2nge ghem \u0219i nu love\u0219te: scoar\u021Ba se \xEEnchide la loc, 5\u20137 armur\u0103."
+  iconita: {fileID: 21300000, guid: 8bfb55ced6f3a1f46a5006afbfd1a24f, type: 3}
+  imagine:
+    sprite: {fileID: 21300000, guid: b83eed4d4575d4a4ba3096d672c2dcf0, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0.81
+    piept: {x: 0, y: 0}
+  dinLocuri: 010101010101y
+  peLocuri: 010101010101y
+  peAliati: 0
+  peSine: 1
+  langa: 0
+  siPeSine: 0
+  toateDeodata: 0
+  strapunge: 0
+  deDeparte: 0
+  peLinie: 0
+  peColoana: 0
+  primii: 0
+  ridica: 0
+  vindecareMin: 0
+  vindecareMax: 0
+  armuraMin: 5
+  armuraMax: 7
+  contraMortiVii: 1
+  vizual: 0
+  palme: []
+  daune: 0
+  precizie: 0
+  critic: 0
+  efect: 0
+  efectRunde: 0
+  efectTarie: 0
+  dacaLovit: 1
+  urma: 0
+  varf: {x: 0.99, y: 0.36}
+  maner: 0.52
+  manerY: -1
+  arc: 170
+  inainte: 0
+  laFata: 0
+  inapoi: 0
+  ricoseuri: 0
+  scadeRicoseu: 0
+  sigur: 0
+  peCamp:
+    sprite: {fileID: 0}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0
+    piept: {x: 0, y: 0}
+  seInvata: 
+  deHotarat: 1

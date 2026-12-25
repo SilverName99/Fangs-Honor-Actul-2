@@ -13,7 +13,8 @@
 # în plus).
 # Ținta: inamic, aliat, sine sau langa (un aliat de lângă el: deasupra, dedesubt sau alături pe aceeași linie);
 # „inamic strapunge” lovește și pe cel din spatele țintei, pe aceeași linie, cu aceleași daune; „inamic linie” îi lovește pe
-# toți de pe linia țintei; „aliat ridica” poate fi îndreptată și spre un tovarăș căzut, pe care îl ridică.
+# toți de pe linia țintei; „inamic primii” îl lovește pe primul în picioare de pe fiecare linie, oriunde ar sta pe ea;
+# „aliat ridica” poate fi îndreptată și spre un tovarăș căzut, pe care îl ridică.
 # Efectele noi: Orbit (pierde tura următoare, ca amețeala), ScutLumina (oprește de tot următoarea lovitură și se sparge;
 # neatins, se stinge după <runde>; 99 = ține până oprește una), Zid (Bram: cât ține, loviturile spre cei din spatele lui, de pe linia lui, le primește el, cu <tărie>
 # armură în plus). Ținta „langa sine”: el sau un aliat de lângă el. Cuvintele armura=<min>-<max> (armură refăcută, până la
@@ -33,6 +34,9 @@
 # multe. Curajul (Incurajare) și groaza (Ingrozit) se șterg unul pe altul. Toate împreună schimbă dauna cu cel mult 50%.
 # Cine și-a pierdut tura (amețit sau orbit) nu mai poate fi amețit sau orbit până la sfârșitul turei lui următoare
 # (Dezmeticire, pusă de luptă, nu de o abilitate). Regulile sunt în Assets/Scripts/Lupta/Socoteala.cs.
+# Atac cu 99 de runde = cât bate toba: nu scade și se stinge când Toboșarul cade sau își pierde tura.
+# Pregatit (lovitura pregătită a Zdrobitorului și a mistrețului) n-o pune nicio abilitate, ci regula lui (RegulaInamic.cs):
+# vine abia la tura lui următoare; amețit, o amână; orbit, i se strică, dar nu de două ori la rând.
 
 # Abilitățile lui Vale cu sabie și scut (alese de autor, 13 decembrie 2026; cifrele, de hotărât): Împunsătura, Lovitura cu
 # scutul, Garda și Tăietura largă, care se învață de la Roderick, la manechine, sau, fără lecție, după prima luptă câștigată
@@ -48,7 +52,7 @@ abilitate=Assets/Date/Abilitati/Vale_LovituraScut.asset|Lovitura cu scutul|Asset
 abilitate=Assets/Date/Abilitati/Vale_TaieturaLarga.asset|Tăietura largă|Assets/Art/Interfata/Abilitati/TaieturaLarga.png|Assets/Art/Lovituri/Vale_TaieturaLarga.png|100/100|100/100|inamic|1|0.8|0|0|Niciunul|0|0|0|O tăietură largă, de sus, care îi atinge pe amândoi inamicii din față, sus și jos, cu mai puțină putere.|Se învață de la Roderick, la manechinul de la Margine.|1|t 0.992 0.608 0.541 0.439|1.11
 abilitate=Assets/Date/Abilitati/Vale_Garda.asset|Garda|Assets/Art/Interfata/Abilitati/Garda.png|Assets/Art/Lovituri/Vale_Garda.png|110/110|111/111|langa|0|0|0|0|Aparat|1|6|0|Se pune cu scutul în fața unui aliat de lângă el: până la tura lui următoare, Vale primește loviturile în locul aliatului, cu 6 armură în plus.||1|0|1.06
 
-# Abilitățile lupului (atacă singur).
+# Abilitățile lupului (atacă singur). Când o folosește pe fiecare și pe cine lovește: regula lui (regula=, mai jos).
 abilitate=Assets/Date/Abilitati/Lup_Muscatura.asset|Mușcătura|Assets/Art/Interfata/Iconite/Lovitura.png|-|110/110|110/110|inamic|0|1|0|0|Niciunul|0|0|0|Mușcă un luptător din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Lup_Sfasiere.asset|Sfâșierea|Assets/Art/Interfata/Iconite/Impunsatura.png|-|100/100|100/100|inamic|0|0.8|0|0|Sangerare|2|2|0|Îl sfâșie pe cel din față; dacă trece de armură, rana sângerează.||1|0
 
@@ -61,7 +65,7 @@ abilitati=Assets/Date/Luptatori/Vale.asset|Assets/Date/Abilitati/Vale_Impunsatur
 stiute=Assets/Date/Luptatori/Vale.asset|Assets/Date/Abilitati/Vale_Impunsatura.asset,Assets/Date/Abilitati/Vale_LovituraScut.asset,Assets/Date/Abilitati/Vale_Garda.asset
 active=Assets/Date/Luptatori/Vale.asset|Assets/Date/Abilitati/Vale_Impunsatura.asset,Assets/Date/Abilitati/Vale_LovituraScut.asset,Assets/Date/Abilitati/Vale_Garda.asset
 
-luptator=Assets/Date/Luptatori/Lup.asset|Lup cenușiu|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|18|0|6|80|15|3|6|5|Assets/Art/Lovituri/Lup.asset|Atacă în haită: îi mușcă pe cei din față și uneori îi sfâșie, lăsând răni care sângerează.|Assets/Art/Personaje/Lup/Lup.prefab
+luptator=Assets/Date/Luptatori/Lup.asset|Lup cenușiu|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Fete/Lup.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|18|0|6|80|15|3|6|5|Assets/Art/Lovituri/Lup.asset|Vânează în haită și lasă răni care sângerează.|Assets/Art/Personaje/Lup/Lup.prefab
 abilitati=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset,Assets/Date/Abilitati/Lup_Sfasiere.asset
 stiute=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset,Assets/Date/Abilitati/Lup_Sfasiere.asset
 active=Assets/Date/Luptatori/Lup.asset|Assets/Date/Abilitati/Lup_Muscatura.asset,Assets/Date/Abilitati/Lup_Sfasiere.asset
@@ -95,11 +99,20 @@ abilitate=Assets/Date/Abilitati/Finn_CutitulAruncat.asset|Cuțitul aruncat|Asset
 abilitate=Assets/Date/Abilitati/Finn_CutiteleGemene.asset|Cuțitele gemene|Assets/Art/Interfata/Abilitati/Finn_CutiteleGemene.png|Assets/Art/Lovituri/Finn_CutiteleGemene.png|011/011|111/111|inamic coloana|0|0.7|0|0|Niciunul|0|0|0|Finn aruncă două cuțite deodată, câte unul în fiecare inamic din coloana aleasă (prima, a doua sau a treia), sus și jos, cu ceva mai puțină putere. De la mijloc sau din spate.||1|0|0.97|1|vizual=Cutit palme=0.77,0.53;0.75,0.57
 abilitate=Assets/Date/Abilitati/Finn_PasInUmbra.asset|Pas în umbră|Assets/Art/Interfata/Abilitati/Finn_PasInUmbra.png|Assets/Art/Lovituri/Finn_PasInUmbra.png|111/111|111/111|sine|0|0|0|0|Umbra|1|30|0|Finn se trage în umbră și se retrage o coloană: până la tura lui următoare e greu de nimerit, iar următorul lui cuțit e sigur o lovitură critică. De oriunde.||1|0|0.83|0|inapoi=1 vizual=Umbra
 abilitate=Assets/Date/Abilitati/Finn_CutitulOtravit.asset|Cuțitul otrăvit|Assets/Art/Interfata/Abilitati/Finn_CutitulOtravit.png|Assets/Art/Lovituri/Finn_CutitulOtravit.png|111/111|111/111|inamic|0|0.5|0|0|Otrava|3|3|0|Finn aruncă un cuțit cu vârful otrăvit spre un inamic, oriunde: daune mici, dar otrava trece prin armură și îi ia viață la începutul turelor lui, întâi 3, apoi 2, apoi 1. Otrăvit din nou, cifrele se adună. De oriunde.||1|0|1.04|1|vizual=CutitOtravit palme=0.85,0.18
+# Mistrețul: scurmă o rundă și își arată linia, apoi Năvala, peste toți cei de pe ea (×1,5, ca Zdrobirea), apoi gâfâie.
+# Colții sunt lovitura lui obișnuită; regula lui de acum nu o folosește.
+abilitate=Assets/Date/Abilitati/Mistret_Navala.asset|Năvala|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Mistret_Atac.png|111/111|111/111|inamic linie|0|1.5|0|0|Niciunul|0|0|1|Scurmă pământul o rundă, apoi năvălește peste toți cei de pe linia lui, cu 50% mai tare.||1|0||0
 abilitate=Assets/Date/Abilitati/Mistret_Lovitura.asset|Colții|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Mistret_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Se năpustește cu colții asupra unuia din față sau de la mijloc.||1|0
+# Orcii au câte două abilități (cerut de autor, 24 decembrie 2026; propuse de Claude, cifrele PROVIZORII, din simulator).
+# Când o folosește pe fiecare: regula lui (regula=, mai jos). „-” la imaginea din lovitură: cea obișnuită a lui.
 abilitate=Assets/Date/Abilitati/Orc_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Orc_Racnet.asset|Răcnetul|Assets/Art/Interfata/Abilitati/Strigat.png|Assets/Art/Lovituri/Orc_Racnet.png|111/111|111/111|sine|0|0|0|0|Atac|2|50|1|Răcnește în loc să lovească: două runde, lovește cu 50% mai tare. O singură dată pe luptă, când a pierdut jumătate din viață.||1|0|0.93|0|vizual=Strigat
 abilitate=Assets/Date/Abilitati/Zdrobitor_Lovitura.asset|Ciocanul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Zdrobitor_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Zdrobește cu ciocanul un luptător din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Zdrobitor_Zdrobirea.asset|Zdrobirea|Assets/Art/Interfata/Abilitati/TaieturaLarga.png|Assets/Art/Lovituri/Zdrobitor_CiocanulSus.png|111/111|111/111|inamic primii|0|1.5|0|0|Niciunul|0|0|1|Ține ciocanul sus o rundă, apoi îl coboară peste primul de pe fiecare linie, cu 50% mai tare.||1|0|1.05|0|camp=Assets/Art/Lovituri/Zdrobitor_CiocanulSus_camp.png,1.131
 abilitate=Assets/Date/Abilitati/Aruncator_Lovitura.asset|Toporul aruncat|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Aruncator_Atac.png|111/111|111/111|inamic|0|1|0|0|Niciunul|0|0|1|Aruncă un topor spre oricine din grup.||1|0
-abilitate=Assets/Date/Abilitati/Tobosar_Lovitura.asset|Bățul de tobă|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Tobosar_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu bățul tobei un luptător din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Aruncator_Zimtat.asset|Toporul zimțat|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Aruncator_Zimtat.png|111/111|111/111|inamic|0|0.7|0|0|Sangerare|2|2|1|Un topor cu dinți, pentru cine n-are armură: daune mai mici, dar rana sângerează.||1|0|1.05|1
+abilitate=Assets/Date/Abilitati/Tobosar_Toba.asset|Toba|Assets/Art/Interfata/Abilitati/Strigat.png|Assets/Art/Lovituri/Tobosar_Atac.png|111/111|111/111|aliat|0|0|0|0|Atac|99|35|1|Bate toba pentru un alt orc: cât bate, orcul acela lovește cu 35% mai tare.||1|0|1|0|vizual=Strigat
+abilitate=Assets/Date/Abilitati/Tobosar_Lovitura.asset|Bățul de tobă|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Tobosar_Bat.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|O lovitură slabă cu bățul, în cineva din față sau de la mijloc, când nu mai are pe cine îndemna.||1|0|0.89
 
 # Abilitățile lui Roderick (alese de autor, 13 decembrie 2026; steagul satului l-a lăsat în sat). Cifrele, DE HOTĂRÂT
 # (propuse de Claude): Lovitura, a unui veteran, cu daune 1,1 și critic +8 (Vale: +0); Străpungerea, cu daune întregi la
@@ -164,26 +177,26 @@ luptator=Assets/Date/Luptatori/Finn.asset|Finn|Assets/Art/Interfata/Fete/Finn.pn
 abilitati=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_CutitulAruncat.asset,Assets/Date/Abilitati/Finn_CutiteleGemene.asset,Assets/Date/Abilitati/Finn_PasInUmbra.asset,Assets/Date/Abilitati/Finn_CutitulOtravit.asset
 stiute=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_CutitulAruncat.asset,Assets/Date/Abilitati/Finn_CutiteleGemene.asset,Assets/Date/Abilitati/Finn_PasInUmbra.asset,Assets/Date/Abilitati/Finn_CutitulOtravit.asset
 active=Assets/Date/Luptatori/Finn.asset|Assets/Date/Abilitati/Finn_CutitulAruncat.asset,Assets/Date/Abilitati/Finn_CutiteleGemene.asset,Assets/Date/Abilitati/Finn_PasInUmbra.asset,Assets/Date/Abilitati/Finn_CutitulOtravit.asset
-luptator=Assets/Date/Luptatori/Mistret.asset|Mistreț|Assets/Art/Interfata/Fete/Mistret.png|Assets/Art/Interfata/Fete/Mistret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|24|3|4|80|5|4|8|5|Assets/Art/Lovituri/Mistret.asset|Un mistreț sălbatic: se năpustește cu colții asupra celor din față.|Assets/Art/Personaje/Mistret/Mistret.prefab
-abilitati=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset
-stiute=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset
-active=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset
+luptator=Assets/Date/Luptatori/Mistret.asset|Mistreț|Assets/Art/Interfata/Fete/Mistret.png|Assets/Art/Interfata/Fete/Mistret.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|30|4|4|80|5|5|9|5|Assets/Art/Lovituri/Mistret.asset|Un mistreț sălbatic: aleargă drept înainte, cu colții în față.|Assets/Art/Personaje/Mistret/Mistret.prefab
+abilitati=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset,Assets/Date/Abilitati/Mistret_Navala.asset
+stiute=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset,Assets/Date/Abilitati/Mistret_Navala.asset
+active=Assets/Date/Luptatori/Mistret.asset|Assets/Date/Abilitati/Mistret_Lovitura.asset,Assets/Date/Abilitati/Mistret_Navala.asset
 luptator=Assets/Date/Luptatori/Orc.asset|Orc|Assets/Art/Interfata/Fete/Orc.png|Assets/Art/Interfata/Fete/Orc.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|30|3|4|80|5|5|9|5|Assets/Art/Lovituri/Orc.asset|Un orc cu toporul.|Assets/Art/Personaje/Orc/Orc.prefab
-abilitati=Assets/Date/Luptatori/Orc.asset|Assets/Date/Abilitati/Orc_Lovitura.asset
-stiute=Assets/Date/Luptatori/Orc.asset|Assets/Date/Abilitati/Orc_Lovitura.asset
-active=Assets/Date/Luptatori/Orc.asset|Assets/Date/Abilitati/Orc_Lovitura.asset
-luptator=Assets/Date/Luptatori/Zdrobitor.asset|Zdrobitorul|Assets/Art/Interfata/Fete/Zdrobitor.png|Assets/Art/Interfata/Fete/Zdrobitor.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|40|5|2|75|2|7|12|6|Assets/Art/Lovituri/Zdrobitor.asset|Un orc uriaș, cu ciocanul: se mișcă încet, dar lovește greu.|Assets/Art/Personaje/Zdrobitor/Zdrobitor.prefab
-abilitati=Assets/Date/Luptatori/Zdrobitor.asset|Assets/Date/Abilitati/Zdrobitor_Lovitura.asset
-stiute=Assets/Date/Luptatori/Zdrobitor.asset|Assets/Date/Abilitati/Zdrobitor_Lovitura.asset
-active=Assets/Date/Luptatori/Zdrobitor.asset|Assets/Date/Abilitati/Zdrobitor_Lovitura.asset
+abilitati=Assets/Date/Luptatori/Orc.asset|Assets/Date/Abilitati/Orc_Lovitura.asset,Assets/Date/Abilitati/Orc_Racnet.asset
+stiute=Assets/Date/Luptatori/Orc.asset|Assets/Date/Abilitati/Orc_Lovitura.asset,Assets/Date/Abilitati/Orc_Racnet.asset
+active=Assets/Date/Luptatori/Orc.asset|Assets/Date/Abilitati/Orc_Lovitura.asset,Assets/Date/Abilitati/Orc_Racnet.asset
+luptator=Assets/Date/Luptatori/Zdrobitor.asset|Zdrobitorul|Assets/Art/Interfata/Fete/Zdrobitor.png|Assets/Art/Interfata/Fete/Zdrobitor.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|40|5|2|75|2|8|13|6|Assets/Art/Lovituri/Zdrobitor.asset|Un orc uriaș, cu ciocanul: se mișcă încet, dar lovește greu.|Assets/Art/Personaje/Zdrobitor/Zdrobitor.prefab
+abilitati=Assets/Date/Luptatori/Zdrobitor.asset|Assets/Date/Abilitati/Zdrobitor_Lovitura.asset,Assets/Date/Abilitati/Zdrobitor_Zdrobirea.asset
+stiute=Assets/Date/Luptatori/Zdrobitor.asset|Assets/Date/Abilitati/Zdrobitor_Lovitura.asset,Assets/Date/Abilitati/Zdrobitor_Zdrobirea.asset
+active=Assets/Date/Luptatori/Zdrobitor.asset|Assets/Date/Abilitati/Zdrobitor_Lovitura.asset,Assets/Date/Abilitati/Zdrobitor_Zdrobirea.asset
 luptator=Assets/Date/Luptatori/Aruncator.asset|Aruncătorul|Assets/Art/Interfata/Fete/Aruncator.png|Assets/Art/Interfata/Fete/Aruncator.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|22|1|6|85|10|3|7|6|Assets/Art/Lovituri/Aruncator.asset|Un orc care aruncă topoare de departe.|Assets/Art/Personaje/Aruncator/Aruncator.prefab
-abilitati=Assets/Date/Luptatori/Aruncator.asset|Assets/Date/Abilitati/Aruncator_Lovitura.asset
-stiute=Assets/Date/Luptatori/Aruncator.asset|Assets/Date/Abilitati/Aruncator_Lovitura.asset
-active=Assets/Date/Luptatori/Aruncator.asset|Assets/Date/Abilitati/Aruncator_Lovitura.asset
-luptator=Assets/Date/Luptatori/Tobosar.asset|Toboșarul|Assets/Art/Interfata/Fete/Tobosar.png|Assets/Art/Interfata/Fete/Tobosar.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|28|2|3|75|3|2|5|3|Assets/Art/Lovituri/Tobosar.asset|Un orc gras, cu toba de război.|Assets/Art/Personaje/Tobosar/Tobosar.prefab
-abilitati=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
-stiute=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
-active=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Lovitura.asset
+abilitati=Assets/Date/Luptatori/Aruncator.asset|Assets/Date/Abilitati/Aruncator_Lovitura.asset,Assets/Date/Abilitati/Aruncator_Zimtat.asset
+stiute=Assets/Date/Luptatori/Aruncator.asset|Assets/Date/Abilitati/Aruncator_Lovitura.asset,Assets/Date/Abilitati/Aruncator_Zimtat.asset
+active=Assets/Date/Luptatori/Aruncator.asset|Assets/Date/Abilitati/Aruncator_Lovitura.asset,Assets/Date/Abilitati/Aruncator_Zimtat.asset
+luptator=Assets/Date/Luptatori/Tobosar.asset|Toboșarul|Assets/Art/Interfata/Fete/Tobosar.png|Assets/Art/Interfata/Fete/Tobosar.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|14|0|3|75|3|2|5|3|Assets/Art/Lovituri/Tobosar.asset|Un orc gras, cu toba de război.|Assets/Art/Personaje/Tobosar/Tobosar.prefab
+abilitati=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Toba.asset,Assets/Date/Abilitati/Tobosar_Lovitura.asset
+stiute=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Toba.asset,Assets/Date/Abilitati/Tobosar_Lovitura.asset
+active=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Toba.asset,Assets/Date/Abilitati/Tobosar_Lovitura.asset
 
 # Manechinul de paie (lecția lui Roderick; Surse/Manechin/README.md): nu are abilități, deci nu are tură și nu sângerează.
 # Cifrele, PROVIZORII, propuse de Claude: viața cât să nu cadă dintr-o lovitură (în lecție se reface după fiecare), eschiva
@@ -204,18 +217,52 @@ armura=Assets/Date/Luptatori/Kaia.asset|haina de Străjer|2
 armura=Assets/Date/Luptatori/KaiaEmber.asset|haina de Străjer|2
 armura=Assets/Date/Luptatori/Finn.asset|hainele din piele de mistreț|1
 
-# Numele articulat, cum intră într-o frază a luptei: „Mistrețul atacă”, „Lupul cenușiu 2 e amețit: pierde tura”. Cine n-are
+# Regula fiecărui inamic: ce alege și pe cine lovește, cum scrie pe fișa lui din luptă (propuse de Claude). Aici e doar
+# textul; ce face codul e în Assets/Scripts/Lupta/RegulaInamic.cs, după numele din fișă, și se schimbă odată cu el.
+# regula=<fișa>|<regula, o frază sau două>
+regula=Assets/Date/Luptatori/Lup.asset|Haită: simte sângele. Toți îl mușcă pe cel care sângerează; altfel, din față, îl sfâșie pe cel cu cea mai puțină viață. Ultimul rămas, rănit, fuge.
+regula=Assets/Date/Luptatori/Mistret.asset|Scurmă o rundă și își arată linia, apoi năvălește peste toți cei de pe ea. După aceea gâfâie o rundă.
+regula=Assets/Date/Luptatori/Orc.asset|Îl caută pe cel care l-a rănit ultimul. După ce pierde jumătate din viață, răcnește o dată: +50% daune, două runde.
+regula=Assets/Date/Luptatori/Zdrobitor.asset|Ridică ciocanul și îl ține sus o rundă, apoi lovește primul om de pe fiecare linie. La tura de după, lovește un singur om.
+regula=Assets/Date/Luptatori/Aruncator.asset|Ochește cu o rundă înainte, de fiecare dată pe altcineva. În cel fără armură aruncă Toporul zimțat, dar nu de două ori la rând.
+regula=Assets/Date/Luptatori/Tobosar.asset|La fiecare tură bate toba pentru alt orc: +35% daune. Când n-are pe cine îndemna, lovește cu bățul.
+
+# Numele articulat, cum intră într-o frază a luptei: „Mistrețul atacă”, „Lupul cenușiu 2 își pierde tura: Orbire”. Cine n-are
 # rândul lui (oamenii, Zdrobitorul, Aruncătorul, Toboșarul) intră cu numele din fișă.
 articulat=Assets/Date/Luptatori/Lup.asset|Lupul cenușiu
 articulat=Assets/Date/Luptatori/Mistret.asset|Mistrețul
 articulat=Assets/Date/Luptatori/Orc.asset|Orcul
 articulat=Assets/Date/Luptatori/Manechin.asset|Manechinul de paie
 
+# Fiarele Aldariei (alese de autor, 24 decembrie 2026). Cifrele, regulile și textele: propuse de Claude, PROVIZORII
+# (_teste/revizie/date/fiare.md). Cine ce alege: Assets/Scripts/Lupta/Fiarele.cs.
+abilitate=Assets/Date/Abilitati/Scorburar_Laba.asset|Laba de scoarță|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Scorburar_Laba.png|111/111|100/100|inamic|0|1|0|0|Niciunul|0|0|1|O labă grea, cu gheare ca niște rădăcini, peste unul din față.||1|0|1.16|0
+abilitate=Assets/Date/Abilitati/Scorburar_Bustean.asset|Se face buștean|Assets/Art/Interfata/Iconite/Garda.png|Assets/Art/Lovituri/Scorburar_Bustean.png|111/111|111/111|sine|0|0|0|0|Niciunul|0|0|1|Se strânge ghem și nu lovește: scoarța se închide la loc, 5–7 armură.||1|0|0.81|0|armura=5-7
+abilitate=Assets/Date/Abilitati/Salamazdra_Scuipat.asset|Scuipatul|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Salamazdra_Scuipat.png|111/111|111/111|inamic|0|0.5|0|0|Otrava|3|3|1|Scuipă venin pe oricine, oriunde ar sta: daune mici, dar otrava trece prin armură.||1|0|1.08|1
+abilitate=Assets/Date/Abilitati/Salamazdra_Coada.asset|Coada|Assets/Art/Interfata/Iconite/TaieturaLarga.png|Assets/Art/Lovituri/Salamazdra_Coada.png|111/111|100/100|inamic|1|1|0|0|Niciunul|0|0|1|Mătură cu coada pe toți cei din față, sus și jos.||1|0|1.33|0
+abilitate=Assets/Date/Abilitati/Pietros_Izbitura.asset|Izbitura|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Pietros_Izbitura.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Izbește cu fruntea de piatră pe unul din față sau de la mijloc.||1|0|0.92|0
+abilitate=Assets/Date/Abilitati/Pietros_Ridicat.asset|Bate pământul|Assets/Art/Interfata/Iconite/LovituraScut.png|Assets/Art/Lovituri/Pietros_Ridicat.png|111/111|110/110|inamic|1|1|0|0|Niciunul|0|0|1|Stă o rundă pe picioarele din spate, apoi cade cu toată greutatea: îi lovește pe toți cei din față și de la mijloc.||1|0|1.5|0
+luptator=Assets/Date/Luptatori/Scorburar.asset|Scorburarul|Assets/Art/Interfata/Fete/Scorburar.png|Assets/Art/Interfata/Fete/Scorburar.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|42|8|3|80|3|10|16|5|Assets/Art/Lovituri/Scorburar.asset|Cât un urs, cu blana ca scoarța: pare un buștean până te apropii. Lovește drept în fața lui; cu scoarța spartă, se face buștean, de cel mult două ori.|Assets/Art/Personaje/Scorburar/Scorburar.prefab
+abilitati=Assets/Date/Luptatori/Scorburar.asset|Assets/Date/Abilitati/Scorburar_Laba.asset,Assets/Date/Abilitati/Scorburar_Bustean.asset
+stiute=Assets/Date/Luptatori/Scorburar.asset|Assets/Date/Abilitati/Scorburar_Laba.asset,Assets/Date/Abilitati/Scorburar_Bustean.asset
+active=Assets/Date/Luptatori/Scorburar.asset|Assets/Date/Abilitati/Scorburar_Laba.asset,Assets/Date/Abilitati/Scorburar_Bustean.asset
+luptator=Assets/Date/Luptatori/Salamazdra.asset|Sălămâzdra|Assets/Art/Interfata/Fete/Salamazdra.png|Assets/Art/Interfata/Fete/Salamazdra.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|38|2|4|85|8|6|10|5|Assets/Art/Lovituri/Salamazdra.asset|Cât un vițel, neagră și udă, cu pete galbene; iese din șanțuri când plouă. Pe rând: scuipă pe cineva din spate, apoi dă cu coada în cei din față.|Assets/Art/Personaje/Salamazdra/Salamazdra.prefab
+abilitati=Assets/Date/Luptatori/Salamazdra.asset|Assets/Date/Abilitati/Salamazdra_Scuipat.asset,Assets/Date/Abilitati/Salamazdra_Coada.asset
+stiute=Assets/Date/Luptatori/Salamazdra.asset|Assets/Date/Abilitati/Salamazdra_Scuipat.asset,Assets/Date/Abilitati/Salamazdra_Coada.asset
+active=Assets/Date/Luptatori/Salamazdra.asset|Assets/Date/Abilitati/Salamazdra_Scuipat.asset,Assets/Date/Abilitati/Salamazdra_Coada.asset
+luptator=Assets/Date/Luptatori/Pietros.asset|Pietrosul|Assets/Art/Interfata/Fete/Pietros.png|Assets/Art/Interfata/Fete/Pietros.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|44|22|1|80|0|9|13|5|Assets/Art/Lovituri/Pietros.asset|O fiară din Stepele Roșii, cu plăci de piatră crescute în piele. Se ridică o rundă, bate pământul, apoi îl izbește pe cel care l-a lovit ultimul; fără piatră și rănit, fuge.|Assets/Art/Personaje/Pietros/Pietros.prefab
+abilitati=Assets/Date/Luptatori/Pietros.asset|Assets/Date/Abilitati/Pietros_Izbitura.asset,Assets/Date/Abilitati/Pietros_Ridicat.asset
+stiute=Assets/Date/Luptatori/Pietros.asset|Assets/Date/Abilitati/Pietros_Izbitura.asset,Assets/Date/Abilitati/Pietros_Ridicat.asset
+active=Assets/Date/Luptatori/Pietros.asset|Assets/Date/Abilitati/Pietros_Izbitura.asset,Assets/Date/Abilitati/Pietros_Ridicat.asset
+articulat=Assets/Date/Luptatori/Scorburar.asset|Scorburarul
+articulat=Assets/Date/Luptatori/Salamazdra.asset|Sălămâzdra
+articulat=Assets/Date/Luptatori/Pietros.asset|Pietrosul
+
 # Lista din care alege panoul de test (F2): cine poate intra în grup și felurile de inamici, în ordinea din panou (la
 # inamici, primele feluri stau în față). O fișă fără prefab încă nu e gata și nu apare în panou.
 lista=Assets/Resources/ListaLuptatori.asset
 aliati=Assets/Date/Luptatori/Vale.asset,Assets/Date/Luptatori/Roderick.asset,Assets/Date/Luptatori/Elian.asset,Assets/Date/Luptatori/Bram.asset,Assets/Date/Luptatori/Kaia.asset,Assets/Date/Luptatori/KaiaEmber.asset,Assets/Date/Luptatori/Finn.asset
-inamici=Assets/Date/Luptatori/Lup.asset,Assets/Date/Luptatori/Mistret.asset,Assets/Date/Luptatori/Orc.asset,Assets/Date/Luptatori/Zdrobitor.asset,Assets/Date/Luptatori/Aruncator.asset,Assets/Date/Luptatori/Tobosar.asset,Assets/Date/Luptatori/Manechin.asset
+inamici=Assets/Date/Luptatori/Lup.asset,Assets/Date/Luptatori/Mistret.asset,Assets/Date/Luptatori/Orc.asset,Assets/Date/Luptatori/Zdrobitor.asset,Assets/Date/Luptatori/Aruncator.asset,Assets/Date/Luptatori/Tobosar.asset,Assets/Date/Luptatori/Manechin.asset,Assets/Date/Luptatori/Scorburar.asset,Assets/Date/Luptatori/Salamazdra.asset,Assets/Date/Luptatori/Pietros.asset
 
 # Obiectele de luptă ale grupului (din iteme/ ale Actului 1). Folosirea unuia nu încheie tura, dar merge unul singur pe tură,
 # înaintea abilității (acceptat de autor, 23 decembrie 2026).

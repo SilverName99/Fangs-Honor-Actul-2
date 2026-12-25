@@ -41,6 +41,12 @@ namespace FangsHonor.Sat
         int Da(string id) => Randul(id)?.da ?? 0;
         List<Rucsacul.Lucru> DeVanzare() => m_Marfa.Where(m => m.pret > 0).Select(m => Rucsacul.Cu(m.id, 1)).ToList();
         string NuCumpara => $"{m_Vanzator} nu cumpără așa ceva.";
+
+        // what the rare beasts leave (Prada.cs): it is named among what he buys only while the group has it, or the row would
+        // tell of beasts nobody has met yet
+        static readonly string[] k_DeLaFiare = { "blana_ceata", "scoarta", "venin", "placa" };
+        IEnumerable<PovesteaSat.Marfa> Cumparate => m_Marfa.Where(m => m.da > 0 && (Array.IndexOf(k_DeLaFiare, m.id) < 0 || Rucsacul.Cate(m.id) > 0));
+
         static string Monede(int n) => HartaSectorului.Cate(n, "monedă", "monede");
 
         // how many of a thing can be bought now: as many as the coins pay and the backpack holds
@@ -58,14 +64,14 @@ namespace FangsHonor.Sat
             var (pas, x0) = marfa.Count == 4 ? (306f, 770f) : (350f, 900f);   // (four of them: a little closer)
             float mutat = m_Chip != null ? 0f : marfa.Count > 4 ? -340f : 960f - x0 - pas * (marfa.Count - 1) / 2f;   // (nobody at the left: all of it in the middle)
             string unu = marfa.Count == 0 ? "Acum n-are nimic de vânzare." : "Prețul e pentru o bucată.", doi = Cumpara ? "Ca să vinzi, alegi un lucru din rucsac." : null;
-            string trei = Cumpara ? $"{m_Vanzator} cumpără: {string.Join(", ", m_Marfa.Where(m => m.da > 0).Select(m => $"{Rucsacul.Nume(m.id)} ({Monede(m.da)})"))}." : null;
+            string trei = Cumpara ? $"{m_Vanzator} cumpără: {string.Join(", ", Cumparate.Select(m => $"<nobr>{Rucsacul.Nume(m.id)} ({Monede(m.da)})</nobr>"))}." : null;
             if (marfa.Count <= 4)
             {
                 float x = 740f + mutat;
                 m_T.Rand(p, m_Vanzator, m_T.titlu, 46f, Tava.Aur, x, 168f);
                 m_T.Rand(p, unu, m_T.fi, 24f, Tava.Crem, x + 2f, 218f);
                 if (doi != null) m_T.Rand(p, doi, m_T.fi, 24f, Tava.Crem, x + 2f, 256f);
-                if (trei != null) m_T.Rand(p, trei, m_T.fi, 20f, Tava.CremStins, x + 2f, 292f, 0f, 1880f - x);
+                if (trei != null) m_T.Paragraf(p, trei, m_T.fi, 20f, 26f, Tava.CremStins, x + 2f, 292f, 1878f - x);   // (on two rows, with many)
             }
             else
             {

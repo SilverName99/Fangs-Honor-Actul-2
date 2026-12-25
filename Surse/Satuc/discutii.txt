@@ -106,8 +106,16 @@ marfa=hangita|ratii|2|||Ne umple traistele cu pâine, brânză și carne uscată
 # prada drumului (Assets/Scripts/Sat/Prada.cs): o cumpără și ea; cine are blănuri vede aici că se pot vinde
 optiune=hangita|Avem blană de lup de vânzare.||are=blana|magazin||hangita
 optiune=hangita|Avem piele de mistreț de vânzare.||are=piele|magazin||hangita
+optiune=hangita|Avem blană de lup de ceață de vânzare.||are=blana_ceata|magazin||hangita
+optiune=hangita|Avem scoarță de scorburar de vânzare.||are=scoarta|magazin||hangita
+optiune=hangita|Avem o glandă cu venin de vânzare.||are=venin|magazin||hangita
+optiune=hangita|Avem plăci de pietros de vânzare.||are=placa|magazin||hangita
 marfa=hangita|blana||3||Berta întoarce blana pe dos și o miroase. „Bună de căptușit o manta. Dacă mai prindeți, aici să veniți.”
 marfa=hangita|piele||3||„Din asta ies două perechi de opinci. Trei monede bucata, nu mai mult.”
+marfa=hangita|blana_ceata||7||Berta suflă în păr și se uită cum se așază la loc. „Din asta iese un guler cum n-are nimeni în Rast.”
+marfa=hangita|scoarta||9||Berta varsă o cană de apă pe ea. Pe dos, uscat. „O bat în cuie la ușa pivniței. Nouă monede.”
+marfa=hangita|venin||9||Berta o ia cu cleștele de la vatră și o pune într-un borcan. „Pentru șobolanii din pivniță. Un strop ajunge toată iarna.”
+marfa=hangita|placa||3||„Piatră? Din piele?” Berta le pune pe vatră și le cântărește din ochi. „Țin căldura toată noaptea. Le iau pe toate.”
 optiune=hangita|(Îi arătăm steagul de la pod.)||semn=trofeu_steag;fara=steag_aratat|semn=steag_aratat;obiect=tocana:+3|Berta se uită la cârpa roșie, apoi la ușă. „Strângeți-l. Aici vin și de-ai lor, după bir.” Pe urmă pune pe masă o oală de tocană. „Asta e din partea casei. Pentru pod.”|hangita
 optiune=hangita|Vrem să dormim aici, până dimineața. (8 monede)||monede=8;ora=7-6|monede=-8;somn|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
 optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„Colm? După seceriș. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Clatină din cap. „Acum e brumă în fiecare dimineață. Mesagerii nu întârzie niciodată.”|hangita

@@ -15,6 +15,7 @@ MonoBehaviour:
   nume: Zdrobitorul
   numeInFraza: 
   descriere: "Un orc uria\u0219, cu ciocanul: se mi\u0219c\u0103 \xEEncet, dar love\u0219te greu."
+  regula: "Ridic\u0103 ciocanul \u0219i \xEEl \u021Bine sus o rund\u0103, apoi love\u0219te primul om de pe fiecare linie. La tura de dup\u0103, love\u0219te un singur om."
   fata: {fileID: 21300000, guid: 46ed6de88dc51f546ba892045d66f810, type: 3}
   portret: {fileID: 21300000, guid: 46ed6de88dc51f546ba892045d66f810, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
@@ -28,15 +29,18 @@ MonoBehaviour:
   viteza: 2
   precizie: 75
   eschiva: 2
-  dauneMin: 7
-  dauneMax: 12
+  dauneMin: 8
+  dauneMax: 13
   critic: 6
   abilitati:
   - {fileID: 11400000, guid: 01bf19a28dcdcbc448d91916a2299356, type: 2}
+  - {fileID: 11400000, guid: f172338450fe77845bc71f646696be04, type: 2}
   stiute:
   - {fileID: 11400000, guid: 01bf19a28dcdcbc448d91916a2299356, type: 2}
+  - {fileID: 11400000, guid: f172338450fe77845bc71f646696be04, type: 2}
   active:
   - {fileID: 11400000, guid: 01bf19a28dcdcbc448d91916a2299356, type: 2}
+  - {fileID: 11400000, guid: f172338450fe77845bc71f646696be04, type: 2}
   imagini: {fileID: 11400000, guid: 148ed4e2671c31f48ac2c5733cfedd43, type: 2}
   prefab: {fileID: 8869981875037576442, guid: e2403cfa3ac00c644aeab5367f60c5c8, type: 3}
   persoana: 

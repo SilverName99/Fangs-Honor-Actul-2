@@ -18,7 +18,7 @@ Cerut de autor în 24 decembrie 2026: orcii obișnuiți să arate diferit, fieca
 | **Vânătorul** (nou) | `Vanator/` | tot, și oase |
 | **Stegarul** (nou) | `Stegar/` | tot, și oase; la pod vine cu Toboșarul, abia după ce joci podul |
 
-**Încă nimic nu e în joc.** Intră cu `orci_aplica.py` și cu pașii din `_teste/revizie/runda2/ramuri/LIPIRE_ORCI.md`.
+**În joc** (25 decembrie 2026, pasul 4_03): imaginile noi ale celor patru orci de până acum (`orci_aplica.py --part acum`). **Încă nu**: Orc2, Orc3, Scutașul, Vânătorul și Stegarul. Intră cu `orci_aplica.py --part noi` și cu pașii din `_teste/revizie/runda2/ramuri/LIPIRE_ORCI.md`.
 
 ## Ce e în folder
 

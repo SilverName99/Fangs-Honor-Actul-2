@@ -15,6 +15,9 @@ namespace FangsHonor.Lupta
         public InLupta dinPartea;
         /// <summary>The ability that left it, or null.</summary>
         public Abilitate cu;
+        /// <summary>For <see cref="Efect.Pregatit"/>: the line his charge is aimed at (0 low, 1 high); -1: the first one
+        /// on each line.</summary>
+        public int linie = -1;
         /// <summary>A wound he came into the fight with (Sat.TreburiTabara). One got here, or added to it here, is not.</summary>
         public bool purtata;
     }
@@ -56,7 +59,39 @@ namespace FangsHonor.Lupta
         /// <summary>His bleeding was stopped with a bandage: he doesn't carry it out of the fight.</summary>
         [System.NonSerialized] public bool pansat;
 
-        public bool Viu => viata > 0;
+        // ---- what a foe remembers from a turn to the next, for his rule (RegulaInamic)
+
+        /// <summary>Whose blow (or answer) landed on him last: neither missed, nor stopped by his shield of light.</summary>
+        [System.NonSerialized] public InLupta ranitDe;
+
+        /// <summary>He has roared (Răcnetul): once a fight.</summary>
+        [System.NonSerialized] public bool racnit;
+
+        /// <summary>Whom the thrower aims at with his next axe (<see cref="RegulaInamic.Tintit"/>).</summary>
+        [System.NonSerialized] public InLupta ochit;
+
+        /// <summary>His last axe was the jagged one.</summary>
+        [System.NonSerialized] public bool zimtatUltima;
+
+        /// <summary>His tearing bite would go past the armour: the first of the pack that lands
+        /// (<see cref="Socoteala.PrinArmura"/>).</summary>
+        [System.NonSerialized] public bool prinArmura;
+
+        /// <summary>He ran from the fight: beaten, but what he had went with him.</summary>
+        [System.NonSerialized] public bool fugit;
+
+        /// <summary>The blow he had ready has just fallen: something lighter at his next turn (<see cref="RegulaInamic"/>).</summary>
+        [System.NonSerialized] public bool dupaPregatita;
+
+        /// <summary>The blow he had ready was spoiled: till he gives another one, nothing more takes his turn (never two in a
+        /// row).</summary>
+        [System.NonSerialized] public bool stricata;
+
+        /// <summary>The heavy blow he has ready for his next turn (<see cref="Efect.Pregatit"/>), or null.</summary>
+        public Stare Pregatita => stari.Find(s => s.efect == Efect.Pregatit);
+
+        /// <summary>In the fight, on his feet. (One who ran keeps his health: the panel shows it as he goes.)</summary>
+        public bool Viu => viata > 0 && !fugit;
 
         /// <summary>A foe with no abilities on his sheet (the straw dummies of Roderick's lesson): he has no turn and does
         /// not bleed.</summary>
@@ -237,7 +272,7 @@ namespace FangsHonor.Lupta
             bool first = true;
             foreach (var r in GetComponentsInChildren<SpriteRenderer>())
             {
-                if (!r.enabled || r.sprite == null || !AlLui(r)) continue;
+                if (!r.enabled || r.sprite == null || !AlLui(r) || r.gameObject.name == SemnePeCamp.PozaPeCamp) continue;   // with the hammer up he is as tall as before
                 if (first) { b = r.bounds; first = false; }
                 else b.Encapsulate(r.bounds);
             }

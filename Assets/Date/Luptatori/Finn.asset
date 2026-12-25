@@ -15,6 +15,7 @@ MonoBehaviour:
   nume: Finn
   numeInFraza: 
   descriere: "Finn, ho\u021Bul, cu cu\u021Bitele lui de aruncat, \xEEn hainele din piele de mistre\u021B."
+  regula: 
   fata: {fileID: 21300000, guid: 1cbb88b696b33d74fadd5b3ba26d4828, type: 3}
   portret: {fileID: 21300000, guid: c0bc5b7b2136d4245945c2b9ff5c723a, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}

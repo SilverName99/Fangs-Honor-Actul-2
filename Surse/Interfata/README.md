@@ -486,6 +486,27 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Ordinea stărilor** e lista `k_Ordine` din `Socoteala`; o stare nouă se trece și acolo. Pe bară încap trei (`k_Stari`), apoi „+N”, care le explică pe restul sub mouse.
 - **Culorile textelor** de pe cardurile închise se înlocuiesc pe pergament cu unele mai închise (`PePergament`).
 
+## Stările, în două forme (făcut, 25 decembrie 2026, în tura de noapte; cele două forme sunt acceptate de autor, restul e propus de Claude)
+
+- **Pătrat, cu cifra lui**: ce ține un timp. La o rană, cifra e câtă viață ia la tura lui; la restul, câte runde mai ține (`Socoteala.Cifra`). **Medalion rotund, fără cifră**: un semn, care se consumă când își face treaba, ca Scutul de lumină și Pânda (`Socoteala.Semn`). Le desenează `InterfataLupta.PuneStarea`.
+- **Garda n-are pătrat**: e armură, deci se vede în cifra armurii de la capătul barei, cu auriu („4+6”: 4 ale lui, 6 din gardă).
+- **Pavăza** are iconița ei, `Stari/Pavaza.png`, desenată din cod (`Tools/img/iconite_stari.py`), nu mai împarte scutul cu Garda.
+- **La o abilitate cu un pas înainte** (Străpungerea), fișa spune cine ajunge unde: „Apoi trece în față, iar Vale la mijloc”.
+
+## Inamicii: regula fiecăruia (făcut, 25 decembrie 2026, în tura de noapte; câte două abilități de fiecare orc sunt cerute de autor, regulile, textele și cifrele sunt propuse de Claude, PROVIZORII)
+
+- **Ce alege și pe cine lovește** fiecare fel e în `Assets/Scripts/Lupta/RegulaInamic.cs`, după numele din fișă, fără zar. Textul de pe fișa lui e la `regula=`, în `Surse/luptatori.txt`: când se schimbă una, se schimbă și cealaltă. Un inamic fără regulă lovește la întâmplare, ca înainte.
+- **Ce ține minte de la o tură la alta** stă pe `InLupta` (`ranitDe`, `racnit`, `ochit`, `zimtatUltima`, `prinArmura`).
+- **Ce se vede înainte de tura lui** e în `InterfataLupta.Pregatite.cs`: tăblița cu toporul de peste cel ochit și, cu mouse-ul pe un orc, linia „Ranchiună” până la cel care l-a rănit ultimul. Fișa inamicului e mai lată și spune regula, daunele și criticul lui.
+- **Ultimul lup, rănit, fuge**: lupta e câștigată, dar blana pleacă odată cu el (`Prada.Fara`).
+- **O lovitură pregătită** (Zdrobirea, Năvala) e starea `Efect.Pregatit`, pusă de regula lui, nu de o abilitate. Vine la tura lui următoare, peste cei găsiți atunci acolo (`ReguliLupta.Amenintati`). Până atunci are medalionul deasupra capului, inele roșii sub cei pe care i-ar lovi și, la mistreț, linia aprinsă pe pământ.
+- **Amețeala o amână, Orbirea o strică.** După una stricată, niciuna din ele nu mai prinde până lovește (`InLupta.stricata`).
+- **Prima din joc** se explică pe panoul mic, o singură dată (`Calatoria.PrimaPregatire`, semnul poveștii `vazut_lovitura_pregatita`). În luptele de probă din F2, nu.
+- **Unde stă medalionul**: deasupra capului lui; când chiar în spatele lui stă altul (`InFataCuiva`), jos, la capătul din dreapta al barei lui, altfel ar părea al celui din spate. La fel vârful auriu al celui la rând (la capătul din stânga al barei) și fâșia „Ochit: …” (sub bară).
+- **Inelele de pe pământ nu primesc noaptea** (`Neluminat`): spun pe cine poți apăsa. Sub cei amenințați, inelul are și o lumină roșie în el; tăria ei e în `PunePregatite`.
+- **Panoul mic din luptă** stă pe o parte (`PanouMic.InLupta`): în stânga de obicei, în dreapta când vorbește despre ai noștri. Barele de sub el se ascund (`SubPanou`).
+- **Un inamic doborât** se vede o clipă în desenul lui „căzut”, dacă are unul (`LuptaPeRunde.ZaceSiSeStinge`), apoi se stinge. Desenele „căzut” ale inamicilor sunt făcute cu fața spre stânga și nu se mai întorc în oglindă.
+
 ## Semnele și pasul de acum (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
 - **`Assets/Scripts/Sat/SemneMisiuni.cs`** desenează „!” și „?”. Semnul se socotește din pasul principal (`Misiunile`, în `ListaMisiuni.cs`), din `meniuri.semn` și din efectele `misiune=` și `semn=` ale discuțiilor. O misiune nouă în `discutii.txt` își primește semnul singură.

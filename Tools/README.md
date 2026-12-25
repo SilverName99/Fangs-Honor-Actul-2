@@ -110,6 +110,8 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 
 `iconita_otrava.py [Sangerare.png] [Otrava.png]` face iconița stării „Otrăvit” (Cuțitul otrăvit al lui Finn): picătura sângerării, cu roșul făcut verde-gălbui, otrăvit; rama aurie și conturul rămân cum sunt.
 
+`iconite_stari.py [folder]` desenează trei iconițe mici ale luptei, în relieful de bronz al celorlalte: `Pavaza.png` (cineva la adăpostul unui scut), `Pregatit.png` (lovitura pregătită cu o rundă înainte) și `Ochit.png` (toporul de pe tăblița celui ochit). Fără nume de folder, le pune în `Assets/Art/Interfata/Stari`. Provizorii, până alege autorul altele.
+
 `pete_sange.py` scoate petele de sânge generate (`Surse/Efecte/sange/pete_*.png`, pe alb) în 12 imagini cu transparență (`Assets/Art/Efecte/Sange/Pata_*.png`): opacitatea din cât lipsește verdele, culoarea scoasă înapoi din alb, fiecare pată despărțită după formă, cu stropii ei.
 
 `cazut_provizoriu.py Stat.png Cazut.png` face o imagine „căzut” **provizorie** (de hotărât, până o face autorul): desenul de pe câmp, culcat pe spate cu capul în spatele lui, puțin mai închis și mai gri. Scrie înălțimea imaginii față de el în picioare, pentru `Surse/lovituri.txt`.

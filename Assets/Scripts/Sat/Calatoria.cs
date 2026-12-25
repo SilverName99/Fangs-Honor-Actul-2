@@ -893,10 +893,20 @@ namespace FangsHonor.Sat
             LuptaPeRunde.PretulFugiiScurt = (noaptea
                 ? $"−{UrmariLupta.FugaViata} viață fiecăruia" + (Grupul.Ratii > 0 ? $", −{HartaSectorului.Cate(UrmariLupta.FugaRatiiNoaptea, "rație", "rații")}" : "")
                 : $"−{HartaSectorului.Cate(UrmariLupta.FugaOre, "oră", "ore")}, −{UrmariLupta.FugaViata} viață fiecăruia");
+            if (!Povestea.Are(k_SemnPregatire)) LuptaPeRunde.PrimaPregatire = PrimaPregatire;
             LuptaPeRunde.FaraFuga = noaptea && surprinsi ? "Lupii ne-au prins dormind. În prima rundă nu avem pe unde fugi." : null;
             s_Revenire = revenire;
             Incarca(scena);
             return true;
+        }
+
+        // the first heavy blow a foe makes ready in the game, wherever it comes: said once (the words, proposed by Claude)
+        const string k_SemnPregatire = "vazut_lovitura_pregatita";
+
+        static (string, string, string) PrimaPregatire()
+        {
+            Povestea.Pune(k_SemnPregatire);
+            return ("Lovitură pregătită", "Cade abia la tura lui, peste cei cu inel roșu. Până atunci poți pleca de acolo, te poți apăra sau îl poți opri.", "Mai departe");
         }
 
         // at the bridge, those at the barrier are down: what fell stays fallen, however the fight goes on, and what they had
@@ -947,8 +957,8 @@ namespace FangsHonor.Sat
             string tinut = LuptaPeRunde.CatATinut(r);
             if (victorie)
             {
-                r.text = $"Am învins {s_CuCine}. {tinut}";
-                var luat = Prada.Da(s_Prada);   // as far as it fits; the rest waits ("N-ai loc pentru…")
+                r.text = $"Am învins {s_CuCine}. {(r.fugiti.Count == 0 ? "" : r.inamici == 1 ? "A luat-o la fugă. " : "Ultimul a luat-o la fugă. ")}{tinut}";
+                var luat = Prada.Da(Prada.Fara(s_Prada, r.fugiti));   // as far as it fits; the rest waits ("N-ai loc pentru…")
                 r.prada.AddRange(luat.lucruri);
                 if (!luat.incape) r.notaPrada = "Nu încape tot în rucsac. Hotărăști îndată ce lași.";
                 string prada = luat.lucruri.Count > 0 ? $" Am luat {luat.Vorbe}." : "";

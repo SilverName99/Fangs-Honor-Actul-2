@@ -39,6 +39,9 @@ namespace FangsHonor.Lupta
         /// <summary>How many minutes of the day the fight took.</summary>
         public int minute;
         public readonly List<Om> oameni = new List<Om>();
+        /// <summary>How many foes there were, and those of them who ran: beaten, but what they had went with them.</summary>
+        public int inamici;
+        public readonly List<FisaLuptator> fugiti = new List<FisaLuptator>();
         public readonly List<Lucru> prada = new List<Lucru>();
         /// <summary>A line under the loot (where it comes from, what doesn't fit in the backpack).</summary>
         public string notaPrada;

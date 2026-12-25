@@ -14,7 +14,7 @@ namespace FangsHonor.Interfata
     /// </summary>
     public partial class InterfataLupta
     {
-        class Atac { public InLupta cine; public Abilitate cu; public List<Prognoza> ce; }
+        class Atac { public InLupta cine; public Abilitate cu; public List<Prognoza> ce; public bool pregatita; }
 
         static readonly Color k_InelAjutor = new Color(0.8f, 1f, 0.5f);   // over the gold ring: greenish gold
         static readonly Color k_Putina = new Color(1f, 0.3f, 0.22f);
@@ -158,6 +158,7 @@ namespace FangsHonor.Interfata
         {
             int arm = p.tinta.Armura;
             if (arm <= 0 || p.daunaMax <= 0 || p.oprit) return null;
+            if (p.prinArmura) return "trece prin armură";
             return arm >= p.daunaMax ? "armura o oprește toată" : $"armura oprește {arm}";
         }
 
@@ -165,7 +166,7 @@ namespace FangsHonor.Interfata
         static string CeRamane(Prognoza p)
         {
             var t = p.tinta;
-            int mult = t.viata - t.PierdeViata(p.daunaMin), putin = t.viata - t.PierdeViata(p.daunaMax);
+            int mult = t.viata - p.Pierde(p.daunaMin), putin = t.viata - p.Pierde(p.daunaMax);
             string fara = p.critic > 0 && p.critic < 100 ? ", fără critic" : "";
             if (mult <= 0) return "<b>cade</b>";
             if (putin <= 0) return $"<b>cade</b> sau rămâne cu cel mult {mult}{fara}";
@@ -183,9 +184,11 @@ namespace FangsHonor.Interfata
         /// <summary>What the ability would leave on this one, or why it would not catch (null: nothing to say).</summary>
         static string EfectulPe(Prognoza p, Abilitate a)
         {
-            if (p.oprit || a.Loveste && p.tinta.viata <= p.tinta.PierdeViata(p.daunaMin)) return null;   // the shield stops it, or he falls anyway
+            if (p.oprit || a.Loveste && p.tinta.viata <= p.Pierde(p.daunaMin)) return null;   // the shield stops it, or he falls anyway
             if (p.prinderea == Prinderea.Dezmeticit) return $"{NumeStare(Efect.Dezmeticire)}: nu prinde";
             if (p.prinderea == Prinderea.ArmuraATinut) return "Armura ține: fără sângerare";
+            if (Socoteala.IaTura(a.efect) && p.tinta.Pregatita != null)
+                return $"{EfectScurt(a)}\nÎi {(a.efect == Efect.Orbit ? "strică" : "amână")} lovitura pregătită";
             if (!a.PeInamici || !Socoteala.Rana(a.efect)) return EfectScurt(a);
             int are = p.tinta.Suma(a.efect);
             string s = $"<color={(a.efect == Efect.Otrava ? k_Verde : k_Rosu)}>{NumeStare(a.efect)} {a.efectTarie}</color>";
@@ -205,10 +208,12 @@ namespace FangsHonor.Interfata
 
         // ---------------------------------------------------------------- showing them
 
-        /// <summary>A foe's blow, chosen, before he gives it: shown in the middle of the panel till it lands.</summary>
-        public void Atacul(InLupta cine, Abilitate cu, List<InLupta> tinte)
+        /// <summary>A foe's blow, chosen, before he gives it: shown in the middle of the panel till it lands.
+        /// <paramref name="pregatita"/>: he only makes it ready now, it comes at his next turn.</summary>
+        public void Atacul(InLupta cine, Abilitate cu, List<InLupta> tinte, bool pregatita = false)
         {
-            m_Atacul = cine == null || cu == null || tinte == null ? null : new Atac { cine = cine, cu = cu, ce = Socoteala.Prognozele(cine, cu, tinte, asezare) };
+            m_Atacul = cine == null || cu == null || tinte == null ? null
+                     : new Atac { cine = cine, cu = cu, ce = Socoteala.Prognozele(cine, cu, tinte, asezare), pregatita = pregatita };
             if (m_Gata) Actualizeaza();
         }
 
@@ -236,7 +241,17 @@ namespace FangsHonor.Interfata
                 }
             }
             else if (vede && m_Clipire && m_Atacul != null)
-                foreach (var p in m_Atacul.ce) Eticheta(p.tinta, $"<b>{m_Atacul.cu.nume}</b>: {Scurt(p, m_Atacul.cu)}");
+                foreach (var p in m_Atacul.ce)
+                {
+                    var cifre = Scurt(p, m_Atacul.cu);   // none: he strikes nobody (a roar, a drum)
+                    Eticheta(p.tinta, $"<b>{m_Atacul.cu.nume}</b>{(cifre != null ? ": " + cifre : "")}");
+                }
+            else if (vede && m_SubMouse != null && m_SubMouse.Viu && m_SubMouse.Pregatita != null)   // the mouse on one with a heavy blow ready: what it would do now
+            {
+                var cu = m_SubMouse.Pregatita.cu;
+                foreach (var p in Socoteala.Prognozele(m_SubMouse, cu, ReguliLupta.Amenintati(m_SubMouse, asezare), asezare))
+                    Eticheta(p.tinta, $"<b>{cu.nume}</b>: {Scurt(p, cu)}");
+            }
             m_Prog.gameObject.SetActive(m_ProgLa != null);
             for (int k = m_EticheteLa.Count; k < m_Etichete.Count; k++) m_Etichete[k].rt.gameObject.SetActive(false);
             m_CarteL.gameObject.SetActive(m_SubMouse != null && m_ProgLa == null);   // the strip takes the place of his card
@@ -329,7 +344,7 @@ namespace FangsHonor.Interfata
         {
             m_AtacCine.text = m_Face;
             m_AtacNume.text = at.cu.nume;
-            int n = Mathf.Min(at.ce.Count, 4);
+            int n = at.cu.peSine ? 0 : Mathf.Min(at.ce.Count, 4);   // on himself: only his own face
             while (m_AtacFete.Count < n + 1)
             {
                 var m = Medalion.Creeaza(m_AtacRT, tema, m_Forme, k_DFata, false, false);
@@ -337,7 +352,8 @@ namespace FangsHonor.Interfata
                 m_AtacFete.Add(m);
             }
             const float pas = 78f, sag = 84f;
-            float x = -(n * pas + sag) * 0.5f;
+            float x = n > 0 ? -(n * pas + sag) * 0.5f : 0f;
+            m_Sageata.gameObject.SetActive(n > 0);
             for (int i = 0; i < m_AtacFete.Count; i++)
             {
                 var m = m_AtacFete[i];
@@ -350,6 +366,13 @@ namespace FangsHonor.Interfata
                 Ui.Pune((RectTransform)m.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(k_DFata, k_DFata), new Vector2(x, -103f));
                 if (i == 0) Ui.Pune(m_Sageata, new Vector2(0.5f, 1f), new Vector2(0f, 0.5f), new Vector2(66f, 18f), new Vector2(x + 48f, -103f));
                 x += i == 0 ? pas + sag - 6f : pas;
+            }
+            var efect = at.ce.Count == 1 ? EfectulPe(at.ce[0], at.cu) : EfectScurt(at.cu);
+            if (!at.cu.PeInamici)   // he strikes nobody (a roar, a drum): what it gives, in place of the numbers
+            {
+                m_AtacCifre.text = PePergament(efect) ?? "";
+                m_AtacNota.text = "";
+                return;
             }
             // one: his numbers; several: from the least to the most
             int sMin = 100, sMax = 0, dMin = int.MaxValue, dMax = 0;
@@ -365,6 +388,7 @@ namespace FangsHonor.Interfata
             if (a.Loveste) cifre += $" · {Interval(dMin, dMax)} daune · critic {at.ce[0].critic}%";
             m_AtacCifre.text = cifre;
             var nota = new List<string>();
+            if (at.pregatita) nota.Add("Cade abia la tura lui următoare.");
             if (at.ce.Count == 1)
             {
                 var p = at.ce[0];
@@ -376,8 +400,7 @@ namespace FangsHonor.Interfata
                     if (arm != null) nota.Add(arm + (p.critic > 0 && p.critic < 100 && arm.EndsWith("toată") ? ", fără critic" : ""));
                 }
             }
-            var e = at.ce.Count == 1 ? EfectulPe(at.ce[0], a) : EfectScurt(a);
-            if (e != null) nota.Add(PePergament(e).Replace("\n", " · "));
+            if (efect != null) nota.Add(PePergament(efect).Replace("\n", " · "));
             m_AtacNota.text = string.Join(nota.Count > 2 ? " · " : "\n", nota);
         }
 
@@ -426,13 +449,20 @@ namespace FangsHonor.Interfata
             var cam = Camera.main;
             var l = m_Curent;
             Bara b = null;
-            bool vede = cam != null && l != null && l.Viu && l.gameObject.activeInHierarchy && !m_Sfarsit && m_BareLuptatori.TryGetValue(l, out b) && b.masurat;
+            bool vede = cam != null && l != null && l.Viu && l.gameObject.activeInHierarchy && !m_Sfarsit && !SubPanou(l) && m_BareLuptatori.TryGetValue(l, out b) && b.masurat;
             m_SemnRand.gameObject.SetActive(vede);
+            bool laBara = vede && InFataCuiva(l);   // at the left end of his bar, pointing at it
+            m_SemnRand.localRotation = Quaternion.Euler(0f, 0f, laBara ? 90f : 0f);
+            if (laBara)
+            {
+                var bj = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(l.transform.position + b.jos)));
+                float disc = b.disc != null ? 26f : 0f;   // the number of one of several alike stands there
+                Ui.Pune(m_SemnRand, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), m_SemnRand.sizeDelta, bj + new Vector2(-k_BaraL * 0.5f - 22f - disc + 4f * Mathf.Sin(Time.unscaledTime * 3f), -9f));
+                return;
+            }
             if (!vede) return;
-            bool sus = AsezareLupta.Loc(l.loc).linie == 1;
             var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(l.transform.position + b.sus)));
-            float peste = sus ? k_BaraL / k_BaraAspect + (b.ce[0] != null ? k_StareL + 5f : 0f) + 12f : 6f;
-            if (l.Are(Efect.Vanat) || l.Are(Efect.Orbit)) peste = Mathf.Max(peste, 96f);   // over the sign that floats there
+            float peste = PesteCap(l, b) + InaltimeaTablitelor(l);
             Ui.Pune(m_SemnRand, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), m_SemnRand.sizeDelta, pos + new Vector2(0f, peste + 4f * Mathf.Sin(Time.unscaledTime * 3f)));
         }
 
@@ -448,15 +478,18 @@ namespace FangsHonor.Interfata
             b.scut.raycastTarget = false;
         }
 
-        /// <summary>His health at the bar's end and, if he has any, his armour beside a small shield; under a third of his
-        /// health the number is red and the bar's frame pulses.</summary>
+        /// <summary>His health at the bar's end and, if he has any, his armour beside a small shield, with the guard on him
+        /// apart, in gold ("4+6": it goes first, and it goes with its rounds); under a third of his health the number is red
+        /// and the bar's frame pulses.</summary>
         void ScrieCifrele(Bara b, InLupta l)
         {
             bool putina = l.viata * 3 < l.viataMax;
             b.rama.color = putina ? Color.Lerp(Color.white, k_Putina, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3.4f)) : Color.white;
-            if (b.viataScrisa == l.viata && b.armuraScrisa == l.Armura) return;
+            int garda = l.Suma(Efect.Garda);
+            if (b.viataScrisa == l.viata && b.armuraScrisa == l.armura && b.gardaScrisa == garda) return;
             b.viataScrisa = l.viata;
-            b.armuraScrisa = l.Armura;
+            b.armuraScrisa = l.armura;
+            b.gardaScrisa = garda;
             b.cifra.text = l.viata.ToString();
             b.cifra.color = putina ? k_Putina : Crem;
             float w = b.cifra.GetPreferredValues(b.cifra.text).x;
@@ -465,9 +498,10 @@ namespace FangsHonor.Interfata
             bool are = l.Armura > 0;
             b.scut.enabled = b.cifraArmura.enabled = are;
             if (!are) return;
-            b.cifraArmura.text = l.Armura.ToString();
+            b.cifraArmura.text = (l.armura > 0 ? l.armura.ToString() : "") + (garda > 0 ? $"<color={k_Galben}>+{garda}</color>" : "");
+            float wa = b.cifraArmura.GetPreferredValues(b.cifraArmura.text).x;
             Ui.Pune(b.scut.rectTransform, dreapta, new Vector2(0f, 0.5f), new Vector2(17f, 17f), new Vector2(w + 14f, 0f));
-            Ui.Pune(b.cifraArmura.rectTransform, dreapta, new Vector2(0f, 0.5f), new Vector2(40f, 24f), new Vector2(w + 34f, 0f));
+            Ui.Pune(b.cifraArmura.rectTransform, dreapta, new Vector2(0f, 0.5f), new Vector2(wa + 4f, 24f), new Vector2(w + 34f, 0f));
         }
 
         /// <summary>The statuses with no square of their own, all on one card ("+2" under the mouse).</summary>

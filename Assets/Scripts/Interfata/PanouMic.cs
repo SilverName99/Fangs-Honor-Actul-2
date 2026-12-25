@@ -124,6 +124,17 @@ namespace FangsHonor.Interfata
             return p;
         }
 
+        /// <summary>The board in a fight (LaStanga): a little smaller, between the round's row and the panel at the bottom, so that it
+        /// cuts neither; on our side of the field or, when it speaks of ours, on the foes'.</summary>
+        public void InLupta(bool dreapta)
+        {
+            LaStanga();
+            var tabla = (RectTransform)transform.Find("Tabla");
+            tabla.localScale = Vector3.one * 0.9f;
+            float loc = ((RectTransform)transform).rect.width * 0.5f - tabla.sizeDelta.x * 0.45f - 24f;   // on a narrow window, only as far as its edge
+            tabla.anchoredPosition = new Vector2((dreapta ? 1f : -1f) * Mathf.Clamp(loc, 0f, 500f), 62f);
+        }
+
         /// <summary>The board on the left half of the screen, over a lighter veil: what it speaks of, on the right, stays
         /// in sight (Roderick's words at the dummies).</summary>
         public void LaStanga()

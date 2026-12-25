@@ -150,6 +150,13 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | te retragi; „Ne-am retras” | plecarea din răgaz, cu prada | Am fugit (pentru răgaz) |
 | Manechin de paie | cel de la locul de antrenament | Omul de paie |
 | Nu se poate folosi de aici | abilitatea nu merge din locul acela | Nu de unde stă acum |
+| lovitură pregătită; „Lovitură amânată”, „Lovitură stricată” | una grea, care vine abia la tura următoare a inamicului (Zdrobirea, Năvala); ce pățește ea dintr-o Amețeală și dintr-o Orbire | lovitură anunțată, atac încărcat |
+| Dă în gol; Gâfâie | lovitura pregătită nu găsește pe nimeni; tura de odihnă a mistrețului, după năvală | Ratat (pentru o năvală în gol) |
+| Ranchiună | orcul se întoarce spre cine l-a rănit ultimul | Răzbunare |
+| Ochit | cel spre care aruncă Aruncătorul la tura lui | Țintit, Marcat |
+| Haită: simte sângele | toți lupii îl mușcă pe cel care sângerează | - |
+| a luat-o la fugă; „Fuge” | un inamic plecat din luptă: învins, dar își duce prada | a fugit (asta facem noi) |
+| Răcnetul, Zdrobirea, Toporul zimțat, Toba, Bățul de tobă, Năvala | abilitățile inamicilor (nume propuse de Claude) | Răgetul, Strigătul (sunt ale lui Ember și ale unchiului) |
 
 ### Stările (substantive, aceleași pe abilitate și pe luptător)
 
@@ -159,9 +166,9 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Otravă | la fel, dar se prinde și prin armură | Otrăvit |
 | Amețeală | pierde tura | Amețit, Amețește |
 | Orbire | pierde tura | Orbit, Orbește |
-| Dezmeticire | după o tură pierdută: Amețeala și Orbirea nu prind până la sfârșitul turei lui următoare | Dezmeticit, Imun |
+| Dezmeticire | după o tură pierdută: Amețeala și Orbirea nu prind până la sfârșitul turei lui următoare; după o lovitură stricată, până lovește | Dezmeticit, Imun |
 | nu prinde | o stare care nu rămâne pe țintă („Dezmeticire: nu prinde”) | rezistă, imun |
-| Gardă | armură în plus | În gardă |
+| Gardă | armură în plus; se vede în cifra armurii („4+6”) | În gardă |
 | Pavăză | loviturile lui le primește altul | Apărat |
 | Ripostă | răspunde loviturilor de aproape | Gata de ripostă, Riposta |
 | Avânt | daune în plus | Atac în plus |

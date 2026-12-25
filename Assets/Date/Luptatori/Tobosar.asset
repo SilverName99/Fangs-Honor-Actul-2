@@ -15,13 +15,14 @@ MonoBehaviour:
   nume: "Tobo\u0219arul"
   numeInFraza: 
   descriere: "Un orc gras, cu toba de r\u0103zboi."
+  regula: "La fiecare tur\u0103 bate toba pentru alt orc: +35% daune. C\xE2nd n-are pe cine \xEEndemna, love\u0219te cu b\u0103\u021Bul."
   fata: {fileID: 21300000, guid: 316b41b228cd18a45bcd32b432a3277b, type: 3}
   portret: {fileID: 21300000, guid: 316b41b228cd18a45bcd32b432a3277b, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
   set: {fileID: 0}
   numeSet: '-'
-  viata: 28
-  armura: 2
+  viata: 14
+  armura: 0
   numeArmura: 
   armuraPeNivel: 0
   mortViu: 0
@@ -32,10 +33,13 @@ MonoBehaviour:
   dauneMax: 5
   critic: 3
   abilitati:
+  - {fileID: 11400000, guid: 2c3fa974b0322984b94940e39c18d1a9, type: 2}
   - {fileID: 11400000, guid: 2de1ad1b808e52c4a8088736b2d286c6, type: 2}
   stiute:
+  - {fileID: 11400000, guid: 2c3fa974b0322984b94940e39c18d1a9, type: 2}
   - {fileID: 11400000, guid: 2de1ad1b808e52c4a8088736b2d286c6, type: 2}
   active:
+  - {fileID: 11400000, guid: 2c3fa974b0322984b94940e39c18d1a9, type: 2}
   - {fileID: 11400000, guid: 2de1ad1b808e52c4a8088736b2d286c6, type: 2}
   imagini: {fileID: 11400000, guid: 7b4fd59307f21374294171c06df0cb15, type: 2}
   prefab: {fileID: 859164474127871015, guid: 1b22881ff93cfaf429a300228bdf5ab0, type: 3}

@@ -15,6 +15,7 @@ MonoBehaviour:
   nume: Manechin de paie
   numeInFraza: Manechinul de paie
   descriere: "Un par, paie \u0219i un sac \xEEn loc de cap. Nu d\u0103 \xEEnapoi \u0219i nu se pl\xE2nge."
+  regula: 
   fata: {fileID: 21300000, guid: d57fab4c9378e014d91a8b20d7dceff9, type: 3}
   portret: {fileID: 21300000, guid: d57fab4c9378e014d91a8b20d7dceff9, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}

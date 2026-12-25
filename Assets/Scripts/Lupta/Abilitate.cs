@@ -82,6 +82,12 @@ namespace FangsHonor.Lupta
         /// No ability puts it: the fight does, at the turn lost (<see cref="LuptaPeRunde"/>).
         /// </summary>
         Dezmeticire,
+        /// <summary>
+        /// He has a heavy blow ready (<see cref="Stare.cu"/>: Zdrobitorul's raised hammer, the boar's charge), which comes at
+        /// his next turn: announced a whole round ahead, so something can be done about it. A stun puts it off, a blinding
+        /// spoils it. No ability puts it: his rule does (<see cref="RegulaInamic"/>, <see cref="LuptaPeRunde"/>).
+        /// </summary>
+        Pregatit,
         // new ones only here, at the end: the assets keep the number
     }
 
@@ -181,6 +187,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Îi atinge pe toți cei din coloana țintei, sus și jos (Cuțitele gemene: câte un cuțit fiecăruia).")]
         public bool peColoana;
 
+        [Tooltip("Îi atinge pe primii în picioare de pe fiecare linie, oriunde ar sta (Zdrobirea).")]
+        public bool primii;
+
         [Tooltip("Poate ridica un aliat căzut (Vindecarea): îl pune din nou în picioare, cu viața dată.")]
         public bool ridica;
 
@@ -257,6 +266,9 @@ namespace FangsHonor.Lupta
 
         [Tooltip("Nu ratează (un răget, un semn): ajunge la toți cei vizați.")]
         public bool sigur;
+
+        [Tooltip("Cum arată el pe câmp cât o pregătește (Zdrobirea: ciocanul ținut sus o rundă), întreg, pe tălpile lui; cât de înaltă e imaginea față de el în picioare. Goală: rămâne desenul lui.")]
+        public ImaginiLovitura.Imagine peCamp;
 
         [Tooltip("Pentru una încă neînvățată: unde sau cum se învață.")]
         [TextArea] public string seInvata;

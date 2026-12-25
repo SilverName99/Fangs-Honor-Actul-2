@@ -179,6 +179,12 @@ namespace FangsHonor.Interfata
         public Sprite stareUmbra;
         [Tooltip("Pândă (după Pas în umbră): următorul cuțit al lui Finn e sigur critic.")]
         public Sprite stareCriticSigur;
+        [Tooltip("Pavăză: un tovarăș îi primește loviturile (Garda lui Vale). Goală: scutul gărzii.")]
+        public Sprite starePavaza;
+        [Tooltip("Lovitura pregătită cu o rundă înainte (ciocanul ridicat, năvala), în medalionul de deasupra celui care o pregătește.")]
+        public Sprite starePregatit;
+        [Tooltip("Cel ochit de Aruncător: toporul de pe tăblița de lângă el (nu e o stare).")]
+        public Sprite stareOchit;
 
         [Header("Bara de viață și armură de deasupra luptătorilor (a autorului, 14 decembrie 2026)")]
         [Tooltip("Bara goală: rama de bronz cu interiorul întunecat (spatele barei).")]

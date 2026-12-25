@@ -8,9 +8,25 @@
 # ======================================================================== negustorul (piața)
 marfa=negustor|blana||3||negustor_blana
 marfa=negustor|piele||3||negustor_piele
+marfa=negustor|blana_ceata||7||negustor_blana_ceata
+marfa=negustor|scoarta||9||negustor_scoarta
+marfa=negustor|venin||9||negustor_venin
+marfa=negustor|placa||3||negustor_placa
 
 === negustor_blana
 negustor: Lup de anul ăsta, cu părul des. Trei monede blana, Lightfinder. Mai mult nu dau nici pe a mea.
 
 === negustor_piele
 negustor: Groasă, bine răzuită. Trei monede bucata. De mistreț iau câte aduci.
+
+=== negustor_blana_ceata
+negustor: Lup de ceață? Am vândut o viață povești despre el, blană niciodată. Șapte monede.
+
+=== negustor_scoarta
+negustor: Asta nu-i lemn. E caldă pe dos. Nouă monede și nu te întreb cum ai luat-o.
+
+=== negustor_venin
+negustor: Pune-o jos, Lightfinder. Încet. Nouă monede.
+
+=== negustor_placa
+negustor: Piatră roșie, din stepă. La noi nu se găsește. Trei monede bucata.

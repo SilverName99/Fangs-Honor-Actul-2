@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de01fed048b02bc4aad74f3b180e32b1, type: 3}
+  m_Name: Scorburar
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
+  lovitura:
+    sprite: {fileID: 21300000, guid: cff7754f94a4cca47bb1819bb9828c97, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0
+    piept: {x: 0.42461026, y: 0.30973333}
+  lovit:
+    sprite: {fileID: 21300000, guid: 8acf112ce5dcf0243873bfc6cafc5a73, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0
+    piept: {x: 0.39485028, y: 0.31487396}
+  ferit:
+    sprite: {fileID: 21300000, guid: b67d073129bdb9b4cb1d29d45d5f65e8, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0.6
+    piept: {x: 0.51288444, y: 0.3203102}
+  stat:
+    sprite: {fileID: 21300000, guid: cac39ec20c2500d47a662e5efbea5b8e, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 1
+    piept: {x: 0.4502244, y: 0.31653515}
+  cazut:
+    sprite: {fileID: 21300000, guid: ce85e2e1fa574e5469fd4a29e0249f3b, type: 3}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0.83
+    piept: {x: 0.47922447, y: 0.30688557}
+  cazutProvizoriu: 0
+  parte: 1.11
+  inaltimeMaxima: 0.75
+  latimeMaxima: 0.55

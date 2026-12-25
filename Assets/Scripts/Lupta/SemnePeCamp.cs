@@ -197,6 +197,7 @@ namespace FangsHonor.Lupta
             float t = Time.time + m_Faza;
             float fata = m_L.aliat ? 1f : -1f;   // the side facing the foes
             Nuanta(t, b, ef, vazut);
+            ArataPoza(t, b);
 
             // the shield of light, in front of him, breathing a little and flickering; if it has a term, in its last round thinner and
             // see-through (it always flickers, so that could not say it)
@@ -336,10 +337,9 @@ namespace FangsHonor.Lupta
                 float resp = Mathf.Sin(t * Mathf.PI * 2f / 3.8f);
                 float ky = k * (1f + 0.014f * resp), kx = k * (1f - 0.003f * resp);
                 float jos = b.min.y - hc * 0.02f;
-                float x = b.center.x;
-                bool intors = !m_L.aliat;   // the images lie with the head behind him: a foe's is mirrored
-                m_ImgCazut.transform.position = new Vector3(x - sb.center.x * kx * (intors ? -1f : 1f), jos + sb.size.y * ky * 0.5f - sb.center.y * ky, 0f);
-                m_ImgCazut.transform.localScale = new Vector3(intors ? -kx : kx, ky, 1f);
+                // (each fallen image is drawn on the side he fights from, a foe's facing left and lit from the left: none is mirrored)
+                m_ImgCazut.transform.position = new Vector3(b.center.x - sb.center.x * kx, jos + sb.size.y * ky * 0.5f - sb.center.y * ky, 0f);
+                m_ImgCazut.transform.localScale = new Vector3(kx, ky, 1f);
                 m_ImgCazut.color = new Color(1f, 1f, 1f, Mathf.Clamp01(m_Cazut) * Vizibil);
             }
         }
@@ -356,6 +356,11 @@ namespace FangsHonor.Lupta
             if (EsteCazut) yield break;
             Masoara();
             EsteCazut = true;
+            // from what is seen of him now: his own drawing or another one in its place, whole or lost in the fog
+            float corp = m_Corp.Count > 0 && m_Corp[0] != null && m_Culori[0].a > 0f ? m_Corp[0].color.a / m_Culori[0].a : 1f;
+            float poza = m_Poza != null && m_Poza.enabled ? m_Poza.color.a : 0f;
+            m_PozaCeruta = false;
+            m_PozaCat = 0f;
             var im = m_L != null && m_L.imagini != null ? m_L.imagini.cazut : null;
             if (im == null || im.sprite == null)
             {
@@ -375,11 +380,13 @@ namespace FangsHonor.Lupta
             for (float t = 0f; t < 0.7f; t += Time.deltaTime)
             {
                 float u = Mathf.SmoothStep(0f, 1f, t / 0.7f);
-                SetCorp(1f - u);
+                SetCorp((1f - u) * corp);
+                if (m_Poza != null) m_Poza.color = new Color(1f, 1f, 1f, (1f - u) * poza);
                 m_Cazut = u;
                 yield return null;
             }
             m_Cazut = 1f;
+            if (m_Poza != null) m_Poza.enabled = false;
             SetCorp(1f);
             foreach (var r in m_Corp) if (r != null) r.enabled = false;   // out of his box, so the lying image is his place
         }
@@ -448,6 +455,51 @@ namespace FangsHonor.Lupta
                 yield return null;
             }
             SetCorp(la, false);
+        }
+
+        // ---------------------------------------------------------------- another drawing of him, for a while
+
+        /// <summary>The name of that drawing: his to click and to outline, but not counted in his box (InLupta.Margini).</summary>
+        public const string PozaPeCamp = "Poza pe camp";
+
+        SpriteRenderer m_Poza;
+        ImaginiLovitura.Imagine m_PozaIm;
+        bool m_PozaCeruta;
+        float m_PozaCat;   // 0 his drawing on the bones .. 1 the other one
+
+        /// <summary>
+        /// Another whole drawing of him on the field in place of his own (Zdrobitorul with the hammer lifted, for a round:
+        /// <see cref="Abilitate.peCamp"/>), standing where he stands; null: his own again. It comes in over his pieces,
+        /// which then fade under it, so he is never see-through. They stay on, unseen: his box and his bar don't change.
+        /// </summary>
+        public void Poza(ImaginiLovitura.Imagine im)
+        {
+            m_PozaCeruta = im != null && im.sprite != null;
+            if (!m_PozaCeruta) return;
+            m_PozaIm = im;
+            if (m_Poza == null) m_Poza = PeEl(PozaPeCamp, im.sprite, m_Corp.Count > 0 && m_Corp[0] != null ? m_Corp[0].sharedMaterial : null, 1000);   // lit like his drawing, over all his pieces
+            m_Poza.sprite = im.sprite;
+            m_Poza.color = new Color(1f, 1f, 1f, 0f);
+            m_Poza.enabled = Vazut();
+        }
+
+        void ArataPoza(float t, Bounds b)
+        {
+            if (m_Poza == null || !m_L.Viu || EsteCazut) return;   // felled with it on: it fades with him (LuptaPeRunde.SeStinge)
+            float cerut = m_PozaCeruta ? 1f : 0f;
+            if (cerut == 0f && m_PozaCat == 0f) return;
+            m_PozaCat = Mathf.MoveTowards(m_PozaCat, cerut, Time.deltaTime / 0.4f);
+            var sb = m_Poza.sprite.bounds;
+            float k = b.size.y * (m_PozaIm.parte > 0f ? m_PozaIm.parte : 1f) / sb.size.y;
+            float ky = k * (1f + 0.005f * Mathf.Sin(t * Mathf.PI * 2f / 2.4f));   // holding it up, he breathes a little
+            m_Poza.transform.position = new Vector3(b.center.x - sb.center.x * k, b.min.y + sb.size.y * ky * 0.5f - sb.center.y * ky, 0f);
+            m_Poza.transform.localScale = new Vector3(k, ky, 1f);
+            var c = m_Nuanta;
+            m_Poza.color = new Color(c.r, c.g, c.b, c.a * Mathf.SmoothStep(0f, 1f, m_PozaCat * 2f));
+            float corp = 1f - Mathf.SmoothStep(0f, 1f, m_PozaCat * 2f - 1f);
+            for (int i = 0; i < m_Corp.Count && i < m_Culori.Count; i++)
+                if (m_Corp[i] != null) { var d = m_Culori[i] * c; m_Corp[i].color = new Color(d.r, d.g, d.b, d.a * corp); }
+            if (m_PozaCat == 0f) m_Poza.enabled = false;
         }
 
         // ---------------------------------------------------------------- the burnt marks

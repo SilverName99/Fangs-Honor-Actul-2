@@ -19,6 +19,9 @@ namespace FangsHonor.Lupta
         [Tooltip("Ce face (se vede la mouse peste un inamic).")]
         [TextArea] public string descriere;
 
+        [Tooltip("La un inamic: regula după care alege ce face și pe cine lovește, pe fișa lui (ce face codul: RegulaInamic.cs). Goală = la întâmplare.")]
+        [TextArea] public string regula;
+
         [Tooltip("Fața, mică (rândul rundei, grilele din colțuri).")]
         public Sprite fata;
 

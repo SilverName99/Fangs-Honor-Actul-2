@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: Pietros
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: Pietrosul
+  numeInFraza: Pietrosul
+  descriere: "O fiar\u0103 din Stepele Ro\u0219ii, cu pl\u0103ci de piatr\u0103 crescute \xEEn piele. Se ridic\u0103 o rund\u0103, bate p\u0103m\xE2ntul, apoi \xEEl izbe\u0219te pe cel care l-a lovit ultimul; f\u0103r\u0103 piatr\u0103 \u0219i r\u0103nit, fuge."
+  regula: 
+  fata: {fileID: 21300000, guid: a07ba1cf3d67bf34ea6d9a8f4b3b8835, type: 3}
+  portret: {fileID: 21300000, guid: a07ba1cf3d67bf34ea6d9a8f4b3b8835, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: '-'
+  viata: 44
+  armura: 22
+  numeArmura: 
+  armuraPeNivel: 0
+  mortViu: 0
+  viteza: 1
+  precizie: 80
+  eschiva: 0
+  dauneMin: 9
+  dauneMax: 13
+  critic: 5
+  abilitati:
+  - {fileID: 11400000, guid: e6008281d3ea00a4b83f4f83b600ff5c, type: 2}
+  - {fileID: 11400000, guid: 56dfb6ee4a25106459e944cddc4365de, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: e6008281d3ea00a4b83f4f83b600ff5c, type: 2}
+  - {fileID: 11400000, guid: 56dfb6ee4a25106459e944cddc4365de, type: 2}
+  active:
+  - {fileID: 11400000, guid: e6008281d3ea00a4b83f4f83b600ff5c, type: 2}
+  - {fileID: 11400000, guid: 56dfb6ee4a25106459e944cddc4365de, type: 2}
+  imagini: {fileID: 11400000, guid: cf7d8b60cd0d8914983d0dcaa5b64f65, type: 2}
+  prefab: {fileID: 7998579044776531345, guid: d69f0dd27f6ff0c4eb4e2537935ba566, type: 3}
+  persoana: 

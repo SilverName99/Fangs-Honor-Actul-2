@@ -2,7 +2,9 @@
 
 Alese de autor pe 24 decembrie 2026: Lupul de ceață, Scorburarul, Sălămâzdra, Pietrosul. **De văzut întâi: `planse/fiarele_toate.jpg`.**
 
-Imaginile și PSB-urile stau doar pe PC (prin `.gitignore`); în git intră textele și codul. Nimic de aici nu e încă în joc.
+Imaginile și PSB-urile stau doar pe PC (prin `.gitignore`); în git intră textele și codul.
+
+**În joc** (25 decembrie 2026, pasul 4_03): desenele, oasele și marfa lor. Scorburarul, Sălămâzdra și Pietrosul se încearcă din F2 și lovesc încă la întâmplare. **Încă nu**: regulile lor, Lupul de ceață (are doar desenul și oasele puse) și întâlnirile de pe drum. Vin cu `_teste/revizie/runda2/ramuri/LIPIRE_R2.md`.
 
 ## Ce e aici
 

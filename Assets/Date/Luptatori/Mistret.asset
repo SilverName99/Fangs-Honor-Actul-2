@@ -14,29 +14,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: "Mistre\u021B"
   numeInFraza: "Mistre\u021Bul"
-  descriere: "Un mistre\u021B s\u0103lbatic: se n\u0103puste\u0219te cu col\u021Bii asupra celor din fa\u021B\u0103."
+  descriere: "Un mistre\u021B s\u0103lbatic: alearg\u0103 drept \xEEnainte, cu col\u021Bii \xEEn fa\u021B\u0103."
+  regula: "Scurm\u0103 o rund\u0103 \u0219i \xEE\u0219i arat\u0103 linia, apoi n\u0103v\u0103le\u0219te peste to\u021Bi cei de pe ea. Dup\u0103 aceea g\xE2f\xE2ie o rund\u0103."
   fata: {fileID: 21300000, guid: 6e7c2da4ebd7c1448b18fd3b6aabeeb0, type: 3}
   portret: {fileID: 21300000, guid: 6e7c2da4ebd7c1448b18fd3b6aabeeb0, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
   set: {fileID: 0}
   numeSet: '-'
-  viata: 24
-  armura: 3
+  viata: 30
+  armura: 4
   numeArmura: 
   armuraPeNivel: 0
   mortViu: 0
   viteza: 4
   precizie: 80
   eschiva: 5
-  dauneMin: 4
-  dauneMax: 8
+  dauneMin: 5
+  dauneMax: 9
   critic: 5
   abilitati:
   - {fileID: 11400000, guid: 9bc94c3376654ad4c8d9afd71355e7d1, type: 2}
+  - {fileID: 11400000, guid: 41d53cc7a45d8014c8d82fb2c834d0c0, type: 2}
   stiute:
   - {fileID: 11400000, guid: 9bc94c3376654ad4c8d9afd71355e7d1, type: 2}
+  - {fileID: 11400000, guid: 41d53cc7a45d8014c8d82fb2c834d0c0, type: 2}
   active:
   - {fileID: 11400000, guid: 9bc94c3376654ad4c8d9afd71355e7d1, type: 2}
+  - {fileID: 11400000, guid: 41d53cc7a45d8014c8d82fb2c834d0c0, type: 2}
   imagini: {fileID: 11400000, guid: b077ebbd30566034a88d04b16026629b, type: 2}
   prefab: {fileID: 9175062294155264617, guid: afdbd0313c86fd84faf94001c94f5c41, type: 3}
   persoana: 

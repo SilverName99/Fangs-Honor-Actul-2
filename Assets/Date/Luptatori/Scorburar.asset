@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: Scorburar
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: Scorburarul
+  numeInFraza: Scorburarul
+  descriere: "C\xE2t un urs, cu blana ca scoar\u021Ba: pare un bu\u0219tean p\xE2n\u0103 te apropii. Love\u0219te drept \xEEn fa\u021Ba lui; cu scoar\u021Ba spart\u0103, se face bu\u0219tean, de cel mult dou\u0103 ori."
+  regula: 
+  fata: {fileID: 21300000, guid: 9e268c8631c05e044964f4484119c576, type: 3}
+  portret: {fileID: 21300000, guid: 9e268c8631c05e044964f4484119c576, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: '-'
+  viata: 42
+  armura: 8
+  numeArmura: 
+  armuraPeNivel: 0
+  mortViu: 0
+  viteza: 3
+  precizie: 80
+  eschiva: 3
+  dauneMin: 10
+  dauneMax: 16
+  critic: 5
+  abilitati:
+  - {fileID: 11400000, guid: ba70d14eb4bf6444c98ea7cb0cb24cdb, type: 2}
+  - {fileID: 11400000, guid: 355b63883f4b7104fb20f9f48358d2c2, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: ba70d14eb4bf6444c98ea7cb0cb24cdb, type: 2}
+  - {fileID: 11400000, guid: 355b63883f4b7104fb20f9f48358d2c2, type: 2}
+  active:
+  - {fileID: 11400000, guid: ba70d14eb4bf6444c98ea7cb0cb24cdb, type: 2}
+  - {fileID: 11400000, guid: 355b63883f4b7104fb20f9f48358d2c2, type: 2}
+  imagini: {fileID: 11400000, guid: 288647ed7f0c1f944baab9fbc5a1f1b0, type: 2}
+  prefab: {fileID: 3285554014233229179, guid: ebfd9ec6dacda48498e86baa51aff4ff, type: 3}
+  persoana: 

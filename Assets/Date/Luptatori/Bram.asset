@@ -15,6 +15,7 @@ MonoBehaviour:
   nume: Bram
   numeInFraza: 
   descriere: Bram Emberforge, fierarul, cu toporul.
+  regula: 
   fata: {fileID: 21300000, guid: 39edc179b091c3441b9a8976d24e8afe, type: 3}
   portret: {fileID: 21300000, guid: 118bce3030d9e404daea7f16b8d522d1, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}

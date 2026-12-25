@@ -314,3 +314,32 @@ Niciun nume nou. Toate textele sunt propuse de Claude.
 - **„Nu știi încă ce e de făcut aici. Stai de vorbă cu oamenii.”** · „Ziua de azi”, la prima sosire în Rast · `Assets/Scripts/Sat/InterfataSat.Ziua.cs`.
 - **„Așteptatul nu vindecă și nu alungă oboseala: pentru asta e patul.”** · „Ziua de azi” · același fișier · altă variantă: „Cât aștepți, nu te odihnești.”.
 - **„După socoteala zilelor, convoiul orcilor a ajuns la Altaris.”** · ceasul, „Ziua de azi” și „Dormi”, dacă trec toate zilele · `Assets/Scripts/Sat/InterfataSat.Ziua.cs`, `InterfataSat.Dormi.cs` · nu spune nimic despre ce s-a întâmplat acolo.
+
+### Inamicii cu reguli și loviturile anunțate (pasul 4_03, 25 decembrie 2026)
+
+Niciun om, loc sau misiune nouă; doar nume de abilități și texte de luptă, propuse de Claude. Că fiecare orc are două abilități ai cerut tu.
+
+- **Abilitățile noi**: Răcnetul (orcul), Zdrobirea (Zdrobitorul), Toporul zimțat (Aruncătorul), Toba (Toboșarul), Năvala (mistrețul) · lupta, pe fișa inamicului și pe pergament · `Surse/luptatori.txt` · alte variante: „Urletul”, „Ciocanul greu”, „Toporul cu dinți”.
+- **Regula lupilor**: „Haită: simte sângele. Toți îl mușcă pe cel care sângerează; altfel, din față, îl sfâșie pe cel cu cea mai puțină viață. Ultimul rămas, rănit, fuge.” · fișa lor · `Surse/luptatori.txt`, rândurile `regula=`.
+- **Regula mistrețului**: „Scurmă o rundă și își arată linia, apoi năvălește peste toți cei de pe ea. După aceea gâfâie o rundă.” · la fel.
+- **Regula orcului**: „Îl caută pe cel care l-a rănit ultimul. După ce pierde jumătate din viață, răcnește o dată: +50% daune, două runde.” · la fel.
+- **Regula Zdrobitorului**: „Ridică ciocanul și îl ține sus o rundă, apoi lovește primul om de pe fiecare linie. La tura de după, lovește un singur om.” · la fel.
+- **Regula Aruncătorului**: „Ochește cu o rundă înainte, de fiecare dată pe altcineva. În cel fără armură aruncă Toporul zimțat, dar nu de două ori la rând.” · la fel.
+- **„Ranchiună”**, orcul se întoarce spre cine l-a rănit · linia roșie și fișa lui · `Assets/Scripts/Interfata/InterfataLupta.Pregatite.cs` · altă variantă: „Răzbunare”.
+- **„Ochit: Toporul zimțat”**, pe cine aruncă Aruncătorul la tura lui · fâșia de lângă cel ochit · același fișier.
+- **„Lovitură pregătită”, „amânată”, „stricată”**, „Dă în gol”, „Gâfâie”, „Fuge” · deasupra inamicului · `Assets/Scripts/Lupta/LuptaPeRunde.cs`.
+- **Prima lovitură pregătită**: „Cade abia la tura lui, peste cei cu inel roșu. Până atunci poți pleca de acolo, te poți apăra sau îl poți opri.” · panoul mic, o dată în joc · `Assets/Scripts/Sat/Calatoria.cs` · altă variantă: „Își ia avânt. Lovește abia la tura lui: până atunci poți pleca de acolo, te poți apăra sau îl poți opri.”
+- **După ce fuge lupul**: „Ultimul a luat-o la fugă.” sau, dacă era singur, „A luat-o la fugă.” · vestea de după luptă · `Assets/Scripts/Sat/Calatoria.cs`.
+- **Lupul cenușiu**: „Vânează în haită și lasă răni care sângerează.” · fișa lui · `Surse/luptatori.txt` · înainte: „Atacă în haită: îi mușcă pe cei din față și uneori îi sfâșie, lăsând răni care sângerează.”
+- **Mistrețul**: „Un mistreț sălbatic: aleargă drept înainte, cu colții în față.” · la fel · înainte: „Un mistreț sălbatic: se năpustește cu colții asupra celor din față.”
+
+### Fiarele Aldariei, deocamdată doar în F2 (pasul 4_03, 25 decembrie 2026)
+
+Fiarele le-ai ales tu. Numele de aici, descrierile și vorbele sunt propuse de Claude. Pe drum nu vine încă niciuna, iar ce rămâne de la ele nu se poate găsi încă în joc.
+
+- **Numele de pe fișe**: „Scorburarul”, „Sălămâzdra”, „Pietrosul” („Lup de ceață” vine mai târziu) · panoul F2 și fișa din luptă · `Surse/luptatori.txt` · alte variante: „Bușteanul viu”, „Salamandra de șanț”, „Fiara de piatră”.
+- **Abilitățile lor**: „Laba de scoarță”, „Se face buștean”, „Scuipatul”, „Coada”, „Izbitura”, „Bate pământul” · la fel.
+- **Ce rămâne de la ele**: „Blană de lup de ceață” („O blană lungă și subțire, de culoarea ceții.”), „Scoarță de scorburar” („O bucată de blană tare ca scoarța. Apa nu trece prin ea.”), „Glandă cu venin” („Din gâtul unei sălămâzdre, legată strâns la gură.”), „Placă de pietros” („O placă roșie de piatră, crescută în pielea unui pietros.”) · rucsacul · `Assets/Scripts/Sat/Ratia.cs`.
+- **Pietrosul e din Stepele Roșii**: „O fiară din Stepele Roșii, cu plăci de piatră crescute în piele.” și, la negustor, „Piatră roșie, din stepă. La noi nu se găsește.” · fișa lui; discuția cu negustorul · `Surse/luptatori.txt`, `Surse/Baum/dialoguri_prada.txt` · altă variantă: nu se spune de unde e.
+- **Ce zice negustorul când le cumpără**: „Lup de ceață? Am vândut o viață povești despre el, blană niciodată.”, „Asta nu-i lemn. E caldă pe dos.”, „Pune-o jos, Lightfinder. Încet.” · Baum · `Surse/Baum/dialoguri_prada.txt`.
+- **Ce face Berta cu ele**: guler din blană, ușa pivniței bătută cu scoarță, venin pentru șobolani, plăci puse pe vatră, ca să țină căldura · hanul din Rast · `Surse/Satuc/discutii.txt`.

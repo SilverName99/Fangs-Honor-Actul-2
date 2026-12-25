@@ -130,6 +130,9 @@ MonoBehaviour:
   stareOtrava: {fileID: 21300000, guid: 355dba2f62f4e504c87428b67ea583e5, type: 3}
   stareUmbra: {fileID: 21300000, guid: f21be82d7ac86784fa845b2299fecf15, type: 3}
   stareCriticSigur: {fileID: 21300000, guid: f34e877844ff41c49a8096d939b9fb37, type: 3}
+  starePavaza: {fileID: 21300000, guid: cdcc97f1fdc185d45871d42d53263e6e, type: 3}
+  starePregatit: {fileID: 21300000, guid: fe7529d67c9dcc24bac8c643af4910c3, type: 3}
+  stareOchit: {fileID: 21300000, guid: cb857af4bf88f544db433f72d7477318, type: 3}
   barutaGoala: {fileID: 21300000, guid: 96209de92d6742a498441368ecafd2d9, type: 3}
   barutaRama: {fileID: 21300000, guid: 98b0c1a492b3a3e42a5b1937c2c53dfb, type: 3}
   barutaViata: {fileID: 21300000, guid: 86907b283b328704a9bedec08e3ae564, type: 3}

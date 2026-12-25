@@ -15,6 +15,7 @@ MonoBehaviour:
   nume: "Arunc\u0103torul"
   numeInFraza: 
   descriere: "Un orc care arunc\u0103 topoare de departe."
+  regula: "Oche\u0219te cu o rund\u0103 \xEEnainte, de fiecare dat\u0103 pe altcineva. \xCEn cel f\u0103r\u0103 armur\u0103 arunc\u0103 Toporul zim\u021Bat, dar nu de dou\u0103 ori la r\xE2nd."
   fata: {fileID: 21300000, guid: 25a3417d652818c4b88a920271f3d8ea, type: 3}
   portret: {fileID: 21300000, guid: 25a3417d652818c4b88a920271f3d8ea, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
@@ -33,10 +34,13 @@ MonoBehaviour:
   critic: 6
   abilitati:
   - {fileID: 11400000, guid: 6b0aebd2fe1b06c499fdc1e092f31b15, type: 2}
+  - {fileID: 11400000, guid: c2e8244e5918237418cdf3c820156992, type: 2}
   stiute:
   - {fileID: 11400000, guid: 6b0aebd2fe1b06c499fdc1e092f31b15, type: 2}
+  - {fileID: 11400000, guid: c2e8244e5918237418cdf3c820156992, type: 2}
   active:
   - {fileID: 11400000, guid: 6b0aebd2fe1b06c499fdc1e092f31b15, type: 2}
+  - {fileID: 11400000, guid: c2e8244e5918237418cdf3c820156992, type: 2}
   imagini: {fileID: 11400000, guid: c740b03dbcadabc48afa38b519e83066, type: 2}
   prefab: {fileID: 7954109588272754239, guid: eed561adb6c737f4d95d8198f706c07b, type: 3}
   persoana: 

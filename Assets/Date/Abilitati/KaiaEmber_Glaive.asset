@@ -34,6 +34,7 @@ MonoBehaviour:
   deDeparte: 1
   peLinie: 0
   peColoana: 0
+  primii: 0
   ridica: 0
   vindecareMin: 0
   vindecareMax: 0
@@ -61,5 +62,13 @@ MonoBehaviour:
   ricoseuri: 2
   scadeRicoseu: 0.25
   sigur: 0
+  peCamp:
+    sprite: {fileID: 0}
+    taiatJos: 0
+    taiatSus: 0
+    taiatStanga: 0
+    taiatDreapta: 0
+    parte: 0
+    piept: {x: 0, y: 0}
   seInvata: 
   deHotarat: 0

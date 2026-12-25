@@ -22,6 +22,11 @@ namespace FangsHonor.Lupta
         public int vindecaMin, vindecaMax, armuraMin, armuraMax;
         /// <summary>He is fallen and it raises him.</summary>
         public bool ridica;
+        /// <summary>It goes past his guard and his armour (<see cref="Socoteala.PrinArmura"/>).</summary>
+        public bool prinArmura;
+
+        /// <summary>How much health a damage of <paramref name="dauna"/> would take from him.</summary>
+        public int Pierde(int dauna) => prinArmura ? Mathf.Min(tinta.viata, dauna) : tinta.PierdeViata(dauna);
     }
 
     /// <summary>Why what an ability leaves does not catch on the one it reached.</summary>
@@ -59,6 +64,16 @@ namespace FangsHonor.Lupta
         /// <summary>Whether it takes his turn.</summary>
         public static bool IaTura(Efect e) => e == Efect.Ametire || e == Efect.Orbit;
 
+        /// <summary>Whether it is a sign, spent when it works (a shield that stops one blow, a heavy blow ready), and
+        /// not something that lasts a time. Two shapes on the field, chosen by the author: what lasts a time is a square with
+        /// its number (<see cref="Cifra"/>), a sign is a round medallion, without one.</summary>
+        public static bool Semn(Efect e) => e == Efect.ScutLumina || e == Efect.CriticSigur || e == Efect.Pregatit;
+
+        /// <summary>The number on a state's square: what a wound takes at his next turn (it lasts as many turns), else the
+        /// rounds left. 0: none (a sign, the shelter of a guard, which ends with the guard's turn, what has no term).</summary>
+        public static int Cifra(Stare s) =>
+            Rana(s.efect) ? s.tarie : Semn(s.efect) || s.efect == Efect.Aparat || s.runde >= FaraTermen ? 0 : s.runde;
+
         /// <summary>The one that puts it out and is put out by it: courage and fear. <see cref="Efect.Niciunul"/>: none.</summary>
         public static Efect Opusa(Efect e) =>
             e == Efect.Incurajare ? Efect.Ingrozit : e == Efect.Ingrozit ? Efect.Incurajare : Efect.Niciunul;
@@ -72,6 +87,14 @@ namespace FangsHonor.Lupta
             IaTura(a.efect) && t.Are(Efect.Dezmeticire) ? Prinderea.Dezmeticit
             : a.efect == Efect.Sangerare && viataPierduta <= 0 ? Prinderea.ArmuraATinut
             : Prinderea.Prinde;
+
+        /// <summary>Whether this blow goes past the guard and the armour, straight into his health: the first tearing bite of
+        /// a pack that lands in a fight (proposed by Claude: with a whole armour on, bleeding was hardly ever seen).</summary>
+        public static bool PrinArmura(InLupta cine, Abilitate a) => cine.prinArmura && a.Loveste && a.efect == Efect.Sangerare;
+
+        /// <summary>How much health a blow of <paramref name="dauna"/> of his would take from this one now.</summary>
+        public static int Pierde(InLupta cine, Abilitate a, InLupta t, int dauna) =>
+            PrinArmura(cine, a) ? Mathf.Min(t.viata, dauna) : t.PierdeViata(dauna);
 
         /// <summary>The chance to hit, in percent: his precision now (the weather taken off) and the ability's, less the
         /// target's dodge, more with the hunter's sign on him; never under 5 or over 95. One that never misses: 100.</summary>
@@ -138,6 +161,7 @@ namespace FangsHonor.Lupta
                 {
                     p.sansa = Sansa(cine, a, t);
                     p.oprit = t.Are(Efect.ScutLumina);
+                    p.prinArmura = PrinArmura(cine, a);
                     if (a.Loveste)
                     {
                         p.critic = Critic(cine, a);
@@ -145,8 +169,8 @@ namespace FangsHonor.Lupta
                         p.daunaMax = Dauna(cine, a, t, cine.DauneMax, p.critic >= 100, Parte(a, i));
                     }
                     // at the greatest roll (with a critical, if it can be one), and at the least
-                    p.prinderea = SePrinde(t, a, a.Loveste ? t.PierdeViata(Dauna(cine, a, t, cine.DauneMax, p.critic > 0, Parte(a, i))) : 0);
-                    p.poateNu = p.prinderea == Prinderea.Prinde && SePrinde(t, a, t.PierdeViata(p.daunaMin)) != Prinderea.Prinde;
+                    p.prinderea = SePrinde(t, a, a.Loveste ? p.Pierde(Dauna(cine, a, t, cine.DauneMax, p.critic > 0, Parte(a, i))) : 0);
+                    p.poateNu = p.prinderea == Prinderea.Prinde && SePrinde(t, a, p.Pierde(p.daunaMin)) != Prinderea.Prinde;
                 }
                 if (a.Vindeca)
                 {
@@ -168,7 +192,7 @@ namespace FangsHonor.Lupta
         /// (what takes health, what takes his turn or keeps it, then the rest), then what helps him.</summary>
         static readonly Efect[] k_Ordine =
         {
-            Efect.Sangerare, Efect.Otrava, Efect.Ametire, Efect.Orbit, Efect.Dezmeticire, Efect.Vanat, Efect.PrinsInSomn, Efect.Marcat, Efect.Ingrozit,
+            Efect.Pregatit, Efect.Sangerare, Efect.Otrava, Efect.Ametire, Efect.Orbit, Efect.Dezmeticire, Efect.Vanat, Efect.PrinsInSomn, Efect.Marcat, Efect.Ingrozit,
             Efect.ScutLumina, Efect.Aparat, Efect.Zid, Efect.Garda, Efect.Riposta, Efect.Umbra, Efect.CriticSigur, Efect.Atac, Efect.Incurajare,
         };
 
