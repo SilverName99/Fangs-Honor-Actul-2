@@ -51,7 +51,8 @@ namespace FangsHonor.Sat
             }
 
             // the words, as large as they fit over the buttons
-            string unu = Ui.Legat(d.descriere), doi = d.urmare ?? "";   // (no word of it alone on the last row)
+            // (no word alone on a last row; what is tied by hand already, as the design breaks it, stays as it is)
+            string unu = Ui.Legat(d.descriere), doi = d.urmare != null && d.urmare.Contains('\u00a0') ? d.urmare : Ui.Legat(d.urmare);
             float marime = 21f, loc = (d.fapta != null || rand ? sus - 6f : Tava.YJos) - 808f;
             int n1, n2;
             while (true)
@@ -148,7 +149,7 @@ namespace FangsHonor.Sat
                 else if (m_Fel == Sus.Marfa && Da(l.id) > 0) DeVandut(d, l);
                 else if (EMerinde(l)) DeRatie(d);
                 else if (m_Fel == Sus.Marfa) d.urmare = NuCumpara;
-                else if (SemnulLui(l) == Folosinta.Lupta) d.urmare = "În luptă: unul pe tură, înaintea abilității.";
+                else if (SemnulLui(l) == Folosinta.Lupta) d.urmare = "În luptă: unul pe\u00a0tură, înaintea abilității.";
                 if (d.pas == 0) d.arunca = () => Arunca(l);
             }
             return d;
@@ -232,7 +233,7 @@ namespace FangsHonor.Sat
                 return new Detalii
                 {
                     nume = Echipamentul.NumeLoc[(int)loc], icon = FonturiActul1.Piesa(EchipamentulGrupului.DesenGol(loc)), stins = true, descriere = "Loc gol.",
-                    urmare = Echipamentul.Rucsac.Any(x => x.loc == loc) ? "Ce se poartă aici e încercuit la „Nepurtate”." : "N-ai nimic pentru locul ăsta.",
+                    urmare = Echipamentul.Rucsac.Any(x => x.loc == loc) ? "Ce se poartă aici e încercuit la\u00a0„Nepurtate”." : "N-ai nimic pentru locul ăsta.",
                 };
             var d = new Detalii { nume = p.nume, icon = EchipamentulGrupului.DesenPurtat(om, p) ?? FonturiActul1.Piesa(EchipamentulGrupului.DesenGol(loc)), descriere = Despre(p) };
             if (p.fixa) d.urmare = "Fiecare rămâne cu arma lui.";
