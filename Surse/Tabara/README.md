@@ -228,7 +228,7 @@ Imaginile (`v3/README.md`) sunt cele ale autorului pentru Vale și cele aprobate
 - **Bara de sus** se ascunde cât e deschisă tabăra; rămâne doar rucsacul. Esc deschide meniul jocului.
 - **Cât apare tabăra** (0,8 secunde), tava nu ia clicuri (`Intra`): „Dormi” stă pe jumătate unde e „Oprește” pe drum, iar un clic dat chiar când se lasă seara îi culca pe toți.
 - **Piesele** (`Assets/Resources/Tabara`) le scrie `Tools/img/tabara_piese.py`, din rădăcina proiectului; marginile lor sunt în `piese.txt`, pentru `InterfataBuilder`.
-- **Noaptea, pe aceeași tavă** (`TaberaNoptii.Noaptea.cs`), câte o pagină, cu „Mai departe” acolo unde era „Dormi”. În stânga stă ceasul zilei, cu luna și soarele care se rotesc cât trec orele.
+- **Noaptea, pe aceeași tavă** (`TaberaNoptii.Noaptea.cs`), câte o pagină, cu „Mai departe” acolo unde era „Dormi”. În stânga stă ceasul zilei, cu luna și soarele care se rotesc cât trec orele. O pagină nouă nu ia nici clicuri, nici taste în primele 0,6 secunde (`Pagina`): un al doilea clic grăbit pe „Dormi” închidea „Seara” înainte să se vadă.
   - **„Seara”**: ce a făcut fiecare, cina și câteva vorbe la foc. Ei stau încă în jurul lui.
   - **„Noaptea”**: ceilalți s-au culcat, cine e de strajă veghează. Ceasul merge până cu patru ore înainte de zori.
   - **„Dimineața”**: fundalurile de zori (`camp_zori`, `padure_zori`, și pe ploaie, cu `_ploaie`), făcute din cele de noapte de `Tools/img/tabara_piese.py`; un cartonaș pentru fiecare, cu viața lui; „Ziua, pe scurt”; „La drum”.

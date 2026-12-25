@@ -15,5 +15,6 @@ moments=Surse/Fundaluri/Padure/padure_momente.txt
 stars=1
 weather=Surse/Fundaluri/Padure/padure_vreme.txt
 clock=Assets/Art/Interfata/Tema.asset
-# torța: Vale, în față pe zimbrac, cu pumnul lui (TortaInMana, pusă de PumnBuilder pe prefab)
+# torța: Vale, în față pe zimbrac, cu pumnul lui (TortaInMana, pusă de PumnBuilder pe prefab). Scena îi dă raza torțelor de pe jos, 4,5;
+# a călărețului e 10: se pune în Play, cu CalareTest.Torta (LIPIRE_CALARE.md, partea 2), altfel noaptea e mai întunecată ca în planșă
 torches=1

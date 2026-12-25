@@ -112,11 +112,13 @@ namespace FangsHonor.Sat
             m_Scrie = scrie;
             m_Departe = false;
             Rescrie();
-            m_PanouGrup.blocksRaycasts = true;
             m_LaTasta = Departe_;
             m_TastaDe = Time.unscaledTime + 0.6f;
             for (float t = 0f; !m_Departe; t += Time.deltaTime)
             {
+                // the mouse is heard when the keys are: the button stands where "Dormi" was, and a hurried second click closed a
+                // page that nobody had seen yet
+                m_PanouGrup.blocksRaycasts = Time.unscaledTime >= m_TastaDe;
                 m_PaginaGrup.alpha = Mathf.Clamp01(t / 0.3f);
                 for (int i = 0; i < m_Apar.Count; i++) m_Apar[i].alpha = Mathf.Clamp01((t - 0.12f - i * 0.16f) / 0.4f);
                 yield return null;
@@ -418,7 +420,7 @@ namespace FangsHonor.Sat
             m_T.Rand(p, "Ziua, pe scurt", m_T.titlu, 28f, Tava.Aur, k_XNoapte, 790f);
             var l = new List<(Sprite semn, string text, bool rau, string cat, Color c)>();
             if (Calatoria.Activa) l.Add((m_Tema.iconPeJos, "Drumul", false, $"încă {HartaSectorului.Cate(OreRamase, "oră", "ore")}", Tava.Crem));
-            l.Add((m_Tema.iconRatii, "Rații · lemne", false, $"{Grupul.Ratii} · {Grupul.Lemne}", Grupul.Ratii < m_Membri.Count ? Rosu : Tava.Crem));   // (red: no supper for everybody)
+            l.Add((m_Tema.iconRatii, "Rații · lemne", false, $"{Grupul.Ratii}<color=#{Tava.Hex(Tava.Crem)}> · {Grupul.Lemne}</color>", Grupul.Ratii < m_Membri.Count ? Rosu : Tava.Crem));   // (the rations red: no supper for everybody)
             if (TreburiTabara.Pregatiti) l.Add((Iconita("Iscoada"), "Gata de orice luptă", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
             else if (TreburiTabara.PregatitiFiare) l.Add((Iconita("Urmele"), "Gata de fiare", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
             if (TreburiTabara.Curaj) l.Add((Iconita("Povestea"), "Curaj", false, $"+{TreburiTabara.CurajPrecizie} precizie", Verde));

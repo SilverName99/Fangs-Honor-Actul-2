@@ -2,7 +2,7 @@
 
 De la Rast mai departe, grupul are un zimbrac și un cal. La tabără erau doar în vorbe. Aici sunt desenele lor, ca să se vadă lângă foc.
 
-**De privit:** `_teste/revizie/runda2/ramuri/schite/ANIMALE_planse.jpg`. Acolo e tabăra întreagă cu trei, patru și șase oameni, în pădure și pe câmp, cu focul aprins, fără foc și pe ploaie.
+**De privit:** `_teste/revizie/runda2/ramuri/schite/ANIMALE_planse.jpg`. Acolo e tabăra întreagă cu trei, patru și șase oameni, în pădure și pe câmp, seara, noaptea și dimineața, cu focul aprins, fără foc și pe ploaie.
 
 **Când intră în joc:** odată cu darul boierului (pachetul `C5`). Până atunci desenele așteaptă; jocul nu s-a schimbat.
 

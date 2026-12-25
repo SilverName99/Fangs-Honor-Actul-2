@@ -272,8 +272,9 @@ Toate sunt propuse de Claude.
 
 Toate sunt propuse de Claude. Niciun nume și niciun fapt nou.
 
-- **„Fiecare s-a odihnit la locul lui.”** · pagina „Seara”, când nimeni n-a avut altă treabă · `Assets/Scripts/Sat/TaberaNoptii.Noaptea.cs:241` · altă variantă: „În seara asta, toți s-au odihnit.”
-- **„Roderick a vegheat. Nicio fiară nu s-a apropiat.”**, **„Nimeni n-a vegheat, dar noaptea a fost liniștită.”** · pagina „Noaptea” · același fișier, `:200–201`.
-- **„Cum s-au trezit”**, **„Ziua, pe scurt”** („Gata de orice luptă”, „Gata de fiare”, „2 sunt flămânzi · întâi la cină”) · pagina „Dimineața” · același fișier, `:287`, `:418–434`.
+- **„Fiecare s-a odihnit la locul lui.”** · pagina „Seara”, când nimeni n-a avut altă treabă · `Assets/Scripts/Sat/TaberaNoptii.Noaptea.cs:243` · altă variantă: „În seara asta, toți s-au odihnit.”
+- **„Roderick a vegheat. Nicio fiară nu s-a apropiat.”**, **„Nimeni n-a vegheat, dar noaptea a fost liniștită.”** · pagina „Noaptea” · același fișier, `:202–203`.
+- **„2 lupi se apropie de tabără. Roderick i-a văzut la timp: toți treji, cu armele în mână!”** · pagina „Noaptea”, când vin lupii și cineva e de strajă · `Assets/Scripts/Sat/TreburiTabara.cs:388` · înainte: „toți în picioare, cu armele în mână!”, dar în imagine stau pe saltele.
+- **„Cum s-au trezit”**, **„Ziua, pe scurt”** („Gata de orice luptă”, „Gata de fiare”, „2 sunt flămânzi · întâi la cină”) · pagina „Dimineața” · `Assets/Scripts/Sat/TaberaNoptii.Noaptea.cs`, `:289`, `:420–436`.
 - **Cuvintele de pe etichete și cartonașe**: „cruță rații”, „armuri întregi”, „monede, vești”, „curaj mâine”, „ceai de leac”, „n-are ce obloji”, „+1 încredere la fiecare”, „din 2 rații mănâncă 3, nu 2” · tabăra, seara · `Assets/Scripts/Sat/SocotealaNoptii.Vorbe.cs`.
-- **„Kaia, Ember și Roderick se culcă flămânzi”**: în liste, Ember e numită ca unul din grup · tabăra și jurnalul · `Assets/Scripts/Sat/TreburiTabara.cs:217` · altă variantă: doar „Kaia”.
+- **„Kaia, Ember și Roderick se culcă flămânzi”**: în liste, Ember e numită ca unul din grup · tabăra și jurnalul · `Assets/Scripts/Sat/TreburiTabara.cs:219` · altă variantă: doar „Kaia”.

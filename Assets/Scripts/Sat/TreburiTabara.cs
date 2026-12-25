@@ -385,7 +385,7 @@ namespace FangsHonor.Sat
                 if (!surprinsi)
                 {
                     var straja = t.Where(kv => Toate[kv.Value].paza > 0).Select(kv => kv.Key).ToList();
-                    n.linii.Add(Rosu($"Noaptea, {n.lupi} lupi se apropie de tabără. {Nume(straja)} i-{(MaiMulti(straja) ? "au" : "a")} văzut la timp: toți în picioare, cu armele în mână!"));
+                    n.linii.Add(Rosu($"Noaptea, {n.lupi} lupi se apropie de tabără. {Nume(straja)} i-{(MaiMulti(straja) ? "au" : "a")} văzut la timp: toți treji, cu armele în mână!"));
                 }
                 else n.linii.Add(Rosu($"Noaptea, {n.lupi} lupi cad peste tabăra adormită! Nimeni n-a stat de strajă."));
             }
