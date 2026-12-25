@@ -239,7 +239,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - chenarele pătrățelelor;
     - titlurile mai mici;
     - iconițele în stilul obiectelor din Actul 1.
-    - **Echipamentul** e într-o fereastră a lui: personajul în A-pose, cinci locuri, drag&drop din rucsac și setul de vânător. Piesele și setul sunt **provizorii**.
+    - **Echipamentul** e într-o fereastră a lui (din 25 decembrie 2026, în inventar, în jurul omului ales): personajul în A-pose, cinci locuri, drag&drop din rucsac și setul de vânător. Piesele și setul sunt **provizorii**.
   - **A treia trecere** (cerută de autor; `Surse/Interfata/README.md`):
     - semnele cărții, butoane întregi;
     - ecranul estompat în spatele ferestrelor;
@@ -256,7 +256,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - strălucirea locurilor pe care se poate da clic (uși, pat, bucătărie) e mai slabă și mai fină, ca în Actul 1;
     - patul deschide panoul „Dormi”: 2 ore, 6 ore, până noaptea (ziua) sau până dimineața (de la 18:00);
     - cufărul din camera lui Vale deschide ecranul cufărului, cu rucsacul alături; obiectele se trag dintr-o parte în alta;
-    - când nu e loc în rucsac: „N-ai loc pentru…”, cu „Aruncă ceva” și „Lasă-le”, iar în rucsac un rând cu „Ia-l” și „Lasă-l”;
+    - când nu e loc în rucsac: „N-ai loc pentru…”, cu „Aruncă ceva” și „Lasă-le” (din 25 decembrie 2026, „De luat”, pe scândura de deasupra rucsacului);
     - cartea, la misiuni, ca în Actul 1: „În lucru” și „Terminate”, pașii făcuți tăiați, pasul de acum cu sfatul lui sub el, cei de după încă ascunși; scrisul de mână e Caveat și Dancing Script (descărcate cu acordul autorului).
     - Portretele lui Finn, noi: cinci emoții, în pielea din Actul 2 (4,5 credite).
     - Conturul patului și al cufărului le trage autorul (`_teste/editor/camera_vale.html`).
@@ -576,7 +576,7 @@ Decis de autor:
 - **Textele, pe o singură voce** (făcut, 25 decembrie 2026, în tura de noapte; regula Actului 1 și cuvintele sunt **propuse de Claude**, după ce autorul a lăsat alegerile pe mâna lui):
   - **Cine vorbește**: povestea o spune Vale, „eu” cât e singur în Baum și „noi” de când pleacă grupul; interfața îi spune jucătorului „tu”; „voi” rămâne doar în replicile oamenilor.
   - **Un singur nume pentru fiecare lucru**: `glosar_actul2.md`, în rădăcina proiectului. De exemplu: convoiul orcilor, rucsac și Inventar, rație și merinde, poșta regelui, aliat și inamic.
-  - **Alegerile** sunt replici ale lui Vale sau fapte între paranteze: „(Luptăm.)”, „O tocană, doamna Agnes. (3 monede)”.
+  - **Alegerile** sunt replici ale lui Vale sau fapte între paranteze: „(Luptăm.)”, „Ce aveți azi, doamna Agnes?”.
   - **Stările din luptă** au nume noi: Sângerare, Otravă, Amețeală, Orbire, Gardă, Pavăză, Ripostă, Avânt, Zid, Groază, Semnul vânătoarei, Curaj, Umbră, Dezmeticire, Prins în somn (în locul lui „Însemnat de dragon”).
 
 - **Sfârșitul luptei, fuga, înfrângerea și prada** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele și toate cifrele sunt **propuse de Claude**, PROVIZORII, într-un singur loc: `Assets/Scripts/Sat/UrmariLupta.cs`; pe larg în `Surse/Interfata/README.md` și `Surse/Sector7/README.md`):
@@ -643,13 +643,14 @@ Decis de autor:
   - lemnele stau lângă monede, iar la rații scrie și câte se mai pot face; cifra e roșie doar pe drum;
   - pe harta sectorului, numele sunt scrise cu cerneală; cardul unui loc are imagine, iar la un loc gol scrie „Încă nu e nimic de făcut aici.” și „Pornește” întreabă o dată;
   - evenimentele de pe drum au imagine, costul fiecărei opțiuni și fața celui care o face.
-- **Chipul inventarului și al magazinului** (ales de autor din patru idei desenate, 24 decembrie 2026): **„Grupul în picioare”**. Sus, tot grupul în picioare, în fața locului unde e, cu cel ales un pas în față, în lumină, și cu locurile lui în jur; jos, o singură tavă de piele cu lucrul ales, rucsacul, ce nu e purtat, monedele și rațiile. Un lucru se trage direct pe omul care să-l poarte. La negustor, marfa stă pe scândură, mare, iar el în locul grupului. Desenele alese: `Surse/Interfata/inventar_idei/D/ecran.png` și `magazin.png`. Ia locul dulapului de mai jos.
-- **Inventarul și Echipamentul, pe dulapul Actului 1** (făcut, 25 decembrie 2026, în tura de noapte; înfățișarea e **propusă de Claude**; pe larg în `Surse/Interfata/README.md`):
-  - aceleași două ferestre, cu grupul în stânga și rucsacul în dreapta (cerut de autor, 18 decembrie), desenate pe dulapul cufărului; încap șase oameni;
-  - rucsacul scrie „ocupate / locuri”, cu aceeași socoteală ca la cufăr, și câte rații cere drumul;
-  - „Aruncă”, „În cufăr” și „Ia în rucsac” lucrează pe căsuța aleasă;
-  - armura pieselor purtate intră în lupta de pe drum; piesele și cifrele lor rămân **provizorii**;
-  - **de hotărât** (de autor): un singur ecran în locul celor două și care înfățișare rămâne; cea bleumarin se poate pune la loc din F2.
+- **Chipul inventarului și al magazinului** (ales de autor din patru idei desenate, 24 decembrie 2026): **„Grupul în picioare”**. Sus, tot grupul în picioare, în fața locului unde e, cu cel ales un pas în față, în lumină, și cu locurile lui în jur; jos, o singură tavă de piele cu lucrul ales, rucsacul, ce nu e purtat, monedele și rațiile. Un lucru se trage direct pe omul care să-l poarte. La negustor, marfa stă pe scândură, mare, iar el în locul grupului. Desenele alese: `Surse/Interfata/inventar_idei/D/ecran.png` și `magazin.png`. **Făcut** pe 25 decembrie 2026, în tura de noapte: a luat locul dulapului.
+- **Inventarul, un singur ecran** (făcut, 25 decembrie 2026, în tura de noapte; **cerut de autor**, 24 decembrie; înfățișarea e **aleasă de autor**, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Interfata/README.md`):
+  - omul ales are în jur cele cinci locuri și abilitățile active; sub fiecare om sunt viața și armura, iar când alegi o piesă, și cât s-ar schimba la el. În tavă: „ocupate / locuri”, monedele, echipamentul nepurtat și câte rații se fac. Încap șase oameni și cele două animale;
+  - o piesă trasă pe un om îl îmbracă și îl aduce în față; stânga tăvii spune la ce e bun lucrul ales și ce se schimbă dacă apeși, iar acolo e și singurul buton aprins;
+  - **magazinul**: la negustor, la Agnes și la Berta, o alegere din discuție deschide marfa lor pe scândură, cu prețul la fiecare lucru, iar vânzătorul stă în locul grupului. Lucrurile și prețurile sunt rânduri lângă discuții;
+  - **„De luat”**: ce nu încape în rucsac așteaptă pe scândură; iei, lași sau schimbi, iar la închidere jocul întreabă o dată. În camera lui Vale, ce rămâne merge în cufăr;
+  - **obiectele de poveste** (harta Kaiei, scrisoarea boierului, steagul de la pod) se văd în locul grupului, de la semnul de pânză din colț: nu țin loc și nu se pot pierde;
+  - armura pieselor purtate intră în lupta de pe drum; piesele și cifrele lor rămân **provizorii**.
 - **Baum, îndreptat la vedere** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Baum/README.md`):
   - Ceața de dimineață e albicioasă, nu o umbră. Noaptea, contururile locurilor sunt fine și se aprind doar sub mouse.
   - Focurile și luminile stau pe vetrele și felinarele desenate.

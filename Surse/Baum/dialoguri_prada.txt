@@ -2,13 +2,12 @@
 # prețul (3 monede bucata) e PROVIZORIU. Ce lasă fiecare inamic e în Assets/Scripts/Sat/Prada.cs; la Rast cumpără și Berta,
 # la han (Surse/Satuc/discutii.txt). Același format ca în dialoguri.txt.
 #
-# Fișierul se citește ÎNAINTEA lui dialoguri.txt (Surse/Baum/sat.txt), ca vânzarea să stea deasupra cumpărăturilor.
-# În plus față de dialoguri.txt: când are=<lucru> (e măcar unul în rucsac; altfel rândul nici nu apare) și efectul
-# vinde=<lucru>:<prețul> (se vând toate deodată). Lucrurile: blana, piele (Assets/Scripts/Sat/Ratia.cs).
+# Rândurile marfa= sunt ale magazinului lui („Ce aveți de vânzare?”, în dialoguri.txt, unde e și formatul): fiecare
+# blană se vinde la magazin, câte vrei, iar vorbele de mai jos se aud la întoarcerea în discuție.
 
 # ======================================================================== negustorul (piața)
-meniu=negustor|Am blană de lup de vânzare. (3 monede bucata)|are=blana|vinde=blana:3|negustor_blana|
-meniu=negustor|Am piele de mistreț de vânzare. (3 monede bucata)|are=piele|vinde=piele:3|negustor_piele|
+marfa=negustor|blana||3||negustor_blana
+marfa=negustor|piele||3||negustor_piele
 
 === negustor_blana
 negustor: Lup de anul ăsta, cu părul des. Trei monede blana, Lightfinder. Mai mult nu dau nici pe a mea.

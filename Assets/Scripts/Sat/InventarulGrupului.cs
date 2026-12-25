@@ -3,397 +3,128 @@ using System.Collections.Generic;
 using System.Linq;
 using FangsHonor.Interfata;
 using FangsHonor.Lupta;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 namespace FangsHonor.Sat
 {
     /// <summary>
-    /// The inventory (interfata_actul2.md): the group's backpack, with more room from the zimbrac's saddle and the horse
-    /// (decided by the author: the saddle gives room in the inventory); each one's gear, not only Vale's: the weapon,
-    /// the set (head, coat, trousers; with the whole set the character looks different) and the armour's level (1–3);
-    /// the rations and the fight items (potions, bandages) in sight. In the fight interface's family: the slate window,
-    /// the gold frames of the abilities, the count in a small badge. Opened from the backpack's button or the key I;
-    /// closed with "Închide", Esc, I or a click beside it. While it is open, the walk waits.
+    /// The inventory, one screen (asked by the author, 24 December 2026) in the frame he chose the same evening
+    /// (<see cref="Tava"/>): the group standing where it is, the chosen one a step in front with his places and abilities
+    /// (<see cref="EchipamentulGrupului"/>), and before them the tray with the backpack, the gear nobody wears, the coins and
+    /// the rations (<see cref="FoileRucsacului"/>); the cloth sign in the corner puts the story's things in the group's place.
+    /// Opened from the backpack's button, the key I, the group's bar, or the book ("Echipament", on the one looked at: then
+    /// "Înapoi" goes back there). Closed with its button, Esc, I or the right button, which first lets go what is picked. The
+    /// keys 1–6 choose the one. While it is open, the walk waits.
     /// </summary>
-    public partial class InventarulGrupului : MonoBehaviour
+    public class InventarulGrupului : MonoBehaviour
     {
-        static Color Auriu => new Color(1f, 0.84f, 0.5f);
-        static Color Crem => new Color(0.95f, 0.9f, 0.8f);
-        static Color Stins => new Color(0.72f, 0.68f, 0.6f);
-
         /// <summary>The inventory is open somewhere (the walk waits, Esc closes it).</summary>
         public static bool Deschis { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita() => Deschis = false;
 
-        // the backpack's room: on foot, then what the saddles add (PROVISIONAL, proposed by Claude)
-        const int k_Coloane = 6, k_PeJos = 12, k_Sa = 6, k_Cal = 6;
-
-        TemaInterfata m_Tema;
-        ObiecteGrup m_Obiecte;
         InterfataSat m_Ui;
-        Forme m_Forme;
-        RectTransform m_Panou, m_Continut;
+        Tava m_Tava;
+        FoileRucsacului m_Foi;
+        EchipamentulGrupului m_Grupul;
 
-        public static InventarulGrupului Creeaza(InterfataSat ui, RectTransform canvas, TemaInterfata tema, ObiecteGrup obiecte)
+        /// <summary>The one chosen, a step in front (kept from one opening to the next, while he is here).</summary>
+        public Grupul.Membru Ales { get; private set; }
+
+        /// <summary>Where "Înapoi" goes (the book); null: "Închide".</summary>
+        public Action Inapoi { get; private set; }
+
+        static List<Grupul.Membru> Membri => Grupul.Membri.Where(m => m.fisa != null).ToList();
+
+        public static InventarulGrupului Creeaza(InterfataSat ui, RectTransform canvas, TemaInterfata tema)
         {
             var root = Ui.Nou("Inventarul", canvas);
             Ui.Umple(root);
             var inv = root.gameObject.AddComponent<InventarulGrupului>();
             inv.m_Ui = ui;
-            inv.m_Tema = tema;
-            inv.m_Obiecte = obiecte;
-            inv.m_Forme = new Forme();
-            var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, 0.35f));   // over the blurred screen
-            Ui.Umple(umbra.rectTransform, -10f, -10f);
-            LaMouse.Pe(umbra.gameObject).clic = () => inv.Arata(false);
-            inv.Construieste();
+            MiniGrila.Chenar = tema.celula;   // the fine gold frame round each little square (in the abilities' cards)
+            inv.m_Grupul = root.gameObject.AddComponent<EchipamentulGrupului>();
             root.gameObject.SetActive(false);
             return inv;
         }
 
         public bool Activ => gameObject.activeSelf;
 
-        void Construieste()
-        {
-            var f = Ui.Imagine("Panou", transform, m_Tema.fereastra);
-            f.type = Image.Type.Sliced;
-            f.pixelsPerUnitMultiplier = 1.1f;
-            m_Panou = f.rectTransform;
-            Ui.Pune(m_Panou, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1500f, 760f), new Vector2(0f, -44f));
-            // the name on the band, over the window's top edge
-            var b = Ui.Imagine("Banda", m_Panou, m_Tema.banda != null ? m_Tema.banda : m_Tema.placa);
-            b.type = Image.Type.Sliced;
-            b.pixelsPerUnitMultiplier = 1.5f;
-            b.raycastTarget = false;
-            Ui.Pune(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(350f, 62f), new Vector2(0f, 0f));
-            // the letters 15% smaller, the band as it was (asked by the author)
-            var t = Ui.Umbra(Ui.Text("Titlu", b.rectTransform, "Inventar", 25.5f, Auriu, TextAlignmentOptions.Center, m_Tema.FontTitlu));
-            Ui.Umple(t.rectTransform, 70f, 6f);
-            m_Continut = Ui.Nou("Continut", m_Panou);
-            Ui.Umple(m_Continut);
-
-            // "Închide", on Act 1's wooden plaque, as "Înapoi" (Benzi)
-            var inchide = Benzi.Buton(Benzi.Fel.Inchide, m_Panou, m_Tema, "Închide", () => Arata(false), margine: 40f, nume: "Inchide");
-            Ui.Pune(inchide.rt, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(200f, 54f), new Vector2(-30f, 26f));
-        }
-
-        public void Arata(bool da)
+        /// <summary>Opens the inventory on one of the group (null: the last one), with where "Înapoi" goes (null: "Închide"),
+        /// or closes it.</summary>
+        public void Arata(bool da, Grupul.Membru pe = null, Action inapoi = null)
         {
             gameObject.SetActive(da);
             Deschis = da;
             if (!da)
             {
-                m_Dulap?.Fisa(null, null);
-                m_Dulap?.FaraToast();
+                m_Tava?.FaraFisa();
+                m_Tava?.FaraToast();
                 return;
             }
+            Inapoi = inapoi;
             transform.SetAsLastSibling();
-            // on Act 1's cabinet; or, with it off (F2), in the navy window it had before
-            m_Panou.gameObject.SetActive(!Dulapul.Pornit);
-            if (Dulapul.Pornit)
+            if (m_Tava == null)
             {
-                ArataPeDulap(true);
-                return;
+                // (made once it is on: a hidden text is measured wrong)
+                m_Tava = new Tava(m_Ui, (RectTransform)transform);
+                m_Foi = new FoileRucsacului(m_Tava, FoileRucsacului.Sus.Grupul, () => Refa()) { Om = () => Ales, DeTras = m_Grupul.FaDeTras, CuPoveste = true, Iesi = Iesi };
+                m_Grupul.Leaga(this, m_Tava, m_Foi);
             }
-            if (m_Dulap != null) m_Dulap.scena.gameObject.SetActive(false);
-            foreach (Transform c in m_Continut) Destroy(c.gameObject);
-            Echipament();
-            Rucsac();
+            m_Foi.DeLaInceput();
+            m_Grupul.Goleste();
+            Refa(pe);
         }
 
         void OnDisable() => Deschis = false;
 
-        TextMeshProUGUI Text(Transform p, string s, float marime, Color c, Vector2 pos, Vector2 size, TextAlignmentOptions al, bool titlu = false)
+        /// <summary>Everything anew, as things are now; with somebody named, on him.</summary>
+        public void Refa(Grupul.Membru pe = null)
         {
-            var t = Ui.Text("Text", p, s, marime, c, al, titlu ? m_Tema.FontTitlu : m_Tema.font);
-            t.richText = true;
-            Ui.Pune(t.rectTransform, Vector2.up, Vector2.up, size, pos);
-            return t;
+            if (pe != null) Ales = pe;
+            var membri = Membri;
+            if (Ales == null || !membri.Contains(Ales)) Ales = membri.FirstOrDefault();
+            m_Tava.Goleste();
+            if (m_Foi.EPoveste) m_Grupul.Goleste();
+            else m_Grupul.Deseneaza(Ales, membri);
+            m_Foi.Iesirea = Inapoi != null ? "Înapoi" : "Închide";
+            m_Foi.Deseneaza();
         }
 
-        // a box like the abilities' and the fight items': sunk in, with a gold frame; something in it, or empty
-        Image Caseta(Transform p, Vector2 pos, float m, Sprite ce, bool gol, string titlu, string text, int cate = 0)
+        /// <summary>Chooses the one who steps forward. What is picked in the tray stays picked: so one compares what a piece
+        /// would do for each.</summary>
+        public void Alege(Grupul.Membru m)
         {
-            var fund = Ui.Imagine("Fund", p, null, new Color(0f, 0f, 0f, gol ? 0.75f : 0.4f));
-            fund.raycastTarget = false;
-            Ui.Pune(fund.rectTransform, Vector2.up, Vector2.up, new Vector2(m - 10f, m - 10f), pos + new Vector2(5f, -5f));
-            var r = Ui.Imagine("Caseta", p, m_Tema.ramaAbilitate != null ? m_Tema.ramaAbilitate : m_Tema.slot, gol ? new Color(0.5f, 0.45f, 0.4f) : Color.white);
-            Ui.Pune(r.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(m, m), pos + new Vector2(m / 2f, -m / 2f));
-            if (ce != null)
-            {
-                var ic = Ui.Imagine("Iconita", r.rectTransform, ce);
-                Ui.Umple(ic.rectTransform, m * 0.13f, m * 0.13f);
-                ic.preserveAspect = true;
-                ic.raycastTarget = false;
-            }
-            if (cate > 1)
-            {
-                var bul = Ui.Imagine("Bulina", r.rectTransform, m_Forme.disc, new Color(0.1f, 0.08f, 0.07f, 0.95f));
-                bul.raycastTarget = false;
-                Ui.Pune(bul.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(30f, 30f), new Vector2(-3f, 3f));
-                var inel = Ui.Imagine("Inel", bul.rectTransform, m_Tema.inelAur != null ? m_Tema.inelAur : m_Forme.inel, Auriu);
-                inel.raycastTarget = false;
-                Ui.Umple(inel.rectTransform, -1f, -1f);
-                var t = Ui.Text("Cate", bul.rectTransform, cate.ToString(), 15f, Crem, TextAlignmentOptions.Center, m_Tema.font);
-                t.fontStyle = FontStyles.Bold;
-                Ui.Umple(t.rectTransform);
-            }
-            if (titlu != null)
-            {
-                var lm = gol ? LaMouse.Pe(r.gameObject) : LaMouse.Buton(r.gameObject, 1.06f);
-                lm.intra = () => { r.color = gol ? new Color(0.65f, 0.6f, 0.55f) : new Color(1.2f, 1.15f, 1.05f); m_Ui.Fisa(titlu, text); };
-                lm.iese = () => { r.color = gol ? new Color(0.5f, 0.45f, 0.4f) : Color.white; m_Ui.Fisa(null, null); };
-            }
-            else r.raycastTarget = false;
-            return r;
+            if (m == null || m_Foi.SeIntreaba) return;
+            if (m_Foi.EPoveste) m_Foi.Intoarce();
+            if (m != Ales) Refa(m);
         }
 
-        // ---------------------------------------------------------------- the group
-
-        static Color Rosu => new Color(0.78f, 0.16f, 0.12f);
-        static Color Otel => new Color(0.62f, 0.66f, 0.72f);
-        static Color Verde => new Color(0.55f, 0.95f, 0.45f);
-        static string Hex(Color c) => ColorUtility.ToHtmlStringRGB(c);
-
-        // a bar in a fine gold frame: the dark channel, filled to a part, and a number beside it
-        void Bara(Vector2 pos, float lung, float parte, Color c, string text)
+        /// <summary>The button at the right, Esc, the right button: a piece being dragged is only let go, a question is answered
+        /// with "no"; the right button first lets go what is picked; then "Înapoi" (to the book) or "Închide".</summary>
+        public void Iesi()
         {
-            var fund = Ui.Imagine("Bara", m_Continut, null, new Color(0f, 0f, 0f, 0.6f));
-            fund.raycastTarget = false;
-            Ui.Pune(fund.rectTransform, Vector2.up, Vector2.up, new Vector2(lung, 14f), pos);
-            var plin = Ui.Imagine("Plin", fund.rectTransform, null, c);
-            plin.raycastTarget = false;
-            Ui.Pune(plin.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(Mathf.Clamp01(parte) * (lung - 4f), 10f), new Vector2(2f, 0f));
-            if (m_Tema.celula != null)
+            if (m_Grupul.RenuntaTras())
             {
-                var r = Ui.Imagine("Rama", fund.rectTransform, m_Tema.celula);
-                r.type = Image.Type.Sliced;
-                r.pixelsPerUnitMultiplier = 13f;
-                r.raycastTarget = false;
-                Ui.Umple(r.rectTransform, -2f, -2f);
+                Refa();
+                return;
             }
-            Text(m_Continut, text, 16f, Crem, new Vector2(pos.x + lung + 12f, pos.y + 4f), new Vector2(170f, 24f), TextAlignmentOptions.TopLeft);
+            if ((m_Foi.SeIntreaba || Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame) && m_Foi.LasaAlesul()) return;
+            var inapoi = Inapoi;
+            Inapoi = null;
+            if (inapoi != null) inapoi();   // the book, opened, closes this one, over the same blurred screen
+            else Arata(false);
         }
 
-        // the left half (asked by the author: not the weapon and the set, something else): each one with his face, his
-        // health and armour, his active abilities, and the way to his gear
-        void Echipament()
+        void Update()
         {
-            Text(m_Continut, "Grupul", 22f, Auriu, new Vector2(40f, -46f), new Vector2(640f, 36f), TextAlignmentOptions.TopLeft, true);
-            Text(m_Continut, "<i>Viața, armura și abilitățile active ale fiecăruia. Echipamentul se schimbă în fereastra lui.</i>", 16f, Stins,
-                 new Vector2(40f, -84f), new Vector2(680f, 44f), TextAlignmentOptions.TopLeft);
-            var membri = Grupul.Membri.Where(m => m.fisa != null).ToList();
-            for (int i = 0; i < membri.Count; i++)
-            {
-                var m = membri[i];
-                var f = m.fisa;
-                float y = -132f - i * 196f;
-                // the face, with its name centred under it (asked by the author)
-                const float cx = 104f;
-                var med = Medalion.Creeaza(m_Continut, m_Tema, m_Forme, 70f, false, true);
-                med.ArataMembru(m);
-                Ui.Pune((RectTransform)med.transform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(70f, 70f), new Vector2(cx, y - 52f));
-                var nume = Ui.Umbra(Text(m_Continut, f.nume, 21f, Auriu, new Vector2(cx - 80f, y - 106f), new Vector2(160f, 56f), TextAlignmentOptions.Top, true));
-                nume.lineSpacing = -12f;
-                var mb = m;
-                var mt = med.transform;
-                var lmf = LaMouse.Pe(med.transform.Find("Fond").gameObject);
-                lmf.intra = () => { mt.localScale = Vector3.one * 1.07f; m_Ui.Fisa(f.nume, "Un clic: în carte."); };
-                lmf.iese = () => { mt.localScale = Vector3.one; m_Ui.Fisa(null, null); };
-                lmf.clic = () => m_Ui.DeschideCartea(0, mb);
-
-                // health and armour, as bars
-                const float x0 = 214f, lung = 250f;
-                Text(m_Continut, "Viață", 16f, Stins, new Vector2(x0, y - 2f), new Vector2(80f, 24f), TextAlignmentOptions.TopLeft);
-                Bara(new Vector2(x0 + 78f, y - 6f), lung, m.viata / (float)Mathf.Max(1, m.ViataMax), Rosu, $"{m.viata} / {m.ViataMax}");
-                int ech = Echipamentul.Armura(m);
-                Text(m_Continut, "Armură", 16f, Stins, new Vector2(x0, y - 36f), new Vector2(80f, 24f), TextAlignmentOptions.TopLeft);
-                Bara(new Vector2(x0 + 78f, y - 40f), lung, m.ArmuraMax > 0 ? m.armura / (float)m.ArmuraMax : 0f, Otel,
-                     $"{m.armura}{(m.ArmuraMax > 0 ? $" / {m.ArmuraMax}" : "")}");
-                // the armour's level, as three diamonds, after it
-                int nivel = Mathf.Clamp(f.NivelArmura, 1, FisaLuptator.NivelMaxim);
-                for (int k = 0; k < FisaLuptator.NivelMaxim; k++)
-                {
-                    var d = Ui.Imagine("Nivel", m_Continut, m_Tema.diamant != null ? m_Tema.diamant : m_Tema.ornament, k < nivel ? Color.white : new Color(0.3f, 0.28f, 0.26f, 0.9f));
-                    d.preserveAspect = true;
-                    Ui.Pune(d.rectTransform, Vector2.up, Vector2.up, new Vector2(22f, 22f), new Vector2(x0 + 78f + lung + 70f + k * 24f, y - 36f));
-                    var lmd = LaMouse.Pe(d.gameObject);
-                    lmd.intra = () => m_Ui.Fisa($"Armura: {f.numeArmura}", $"{f.ArmuraCuNivel} armură{(ech > 0 ? $" și +{ech} din echipament" : "")}.\nNivelul ei: {nivel} din {FisaLuptator.NivelMaxim}.");
-                    lmd.iese = () => m_Ui.Fisa(null, null);
-                }
-
-                // his active abilities (chosen before a fight), small; a click opens them in the book
-                Text(m_Continut, "Active", 16f, Stins, new Vector2(x0, y - 84f), new Vector2(80f, 24f), TextAlignmentOptions.TopLeft);
-                var active = f.ActiveLaInceput();   // with what he has learned since
-                for (int k = 0; k < 4; k++)
-                {
-                    var ab = k < active.Count ? active[k] : null;
-                    var b = Ui.Imagine("Activa", m_Continut, m_Tema.buton, ab != null ? Color.white : new Color(1f, 1f, 1f, 0.35f));
-                    Ui.Pune(b.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(52f, 52f), new Vector2(x0 + 78f + 26f + k * 58f, y - 92f));
-                    if (ab == null) { b.raycastTarget = false; continue; }
-                    var ic = Ui.Imagine("Iconita", b.rectTransform, ab.iconita);
-                    Ui.Umple(ic.rectTransform, 8f, 8f);
-                    ic.preserveAspect = true;
-                    ic.raycastTarget = false;
-                    var lma = LaMouse.Buton(b.gameObject, 1.1f);
-                    lma.intra = () => m_Ui.Fisa(ab.nume, InterfataLupta.TextAbilitate(ab, null, true) + "\n<i>Un clic: abilitățile, în carte.</i>");
-                    lma.iese = () => m_Ui.Fisa(null, null);
-                    lma.clic = () => m_Ui.DeschideCartea(1, mb);
-                }
-
-                // his gear, in its own window ("Înapoi" comes back here): a small leather button, with short caps so the
-                // letters stay clear of them (Benzi)
-                var eb = Benzi.Buton(Benzi.Fel.Fapta, m_Continut, m_Tema, "Echipament", () => m_Ui.DeschideEchipamentul(mb), litera: 15.5f, literaMin: 12f,
-                                     multiplicator: Benzi.MultiplicatorMic, crestere: 1.05f, nume: "Echipamentul");
-                Ui.Pune(eb.rt, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(206f, 46f), new Vector2(632f, y - 92f));
-                eb.mouse.intra += () => m_Ui.Fisa($"Echipament: {f.nume.Replace("Fratele ", "")}", $"Ce poartă și cu ce luptă.{(Echipamentul.AreSetul(m) ? $"\n<color=#{Hex(Verde)}>{Echipamentul.SetVanator}, întreg.</color>" : "")}");
-                eb.mouse.iese += () => m_Ui.Fisa(null, null);
-            }
-            // the line between the two halves
-            var linie = Ui.Imagine("Linie", m_Continut, null, new Color(1f, 0.84f, 0.5f, 0.35f));
-            linie.raycastTarget = false;
-            Ui.Pune(linie.rectTransform, Vector2.up, Vector2.up, new Vector2(2f, 660f), new Vector2(735f, -60f));
-        }
-
-        // ---------------------------------------------------------------- the backpack
-
-        void Rucsac()
-        {
-            float x0 = 770f;
-            Text(m_Continut, "Rucsacul grupului", 22f, Auriu, new Vector2(x0, -46f), new Vector2(460f, 36f), TextAlignmentOptions.TopLeft, true);
-            // the coins, beside the title
-            var mon = Ui.Imagine("Monede", m_Continut, m_Tema.iconMonede);
-            mon.preserveAspect = true;
-            mon.raycastTarget = false;
-            Ui.Pune(mon.rectTransform, Vector2.up, Vector2.up, new Vector2(34f, 34f), new Vector2(x0 + 520f, -44f));
-            Text(m_Continut, $"{Grupul.Monede} <size=75%>{HartaSectorului.Unitatea(Grupul.Monede, "monedă", "monede")}</size>", 22f, Auriu, new Vector2(x0 + 560f, -46f), new Vector2(160f, 36f), TextAlignmentOptions.TopLeft);
-
-            // what is in it: the rations and the wood, then the fight items
-            // in the style of Act 1's items (asked by the author)
-            Sprite Item(string n, Sprite altfel) => Resources.Load<Sprite>("Echipament/" + n) ?? altfel;
-            var lucruri = new List<(Sprite icon, int cate, string nume, string text, string merinde)>
-            {
-                (Item("Ratii", m_Tema.iconRatii), Grupul.Ratii, "Rații", $"Mâncare și băutură: una de om pe zi. {(Grupul.ZileRatii == 0 ? "Nu ajung nici pentru o zi." : $"Ajung pentru {HartaSectorului.Cate(Grupul.ZileRatii, "zi", "zile")}.")}\n<i>Se fac din merinde: {Ratia.TextReteta}.</i>", null),
-                (Item("Lemne", m_Tema.iconLemne), Grupul.Lemne, "Lemne", "Brațe de lemne uscate: unul arde o noapte la tabără.", null),
-            };
-            // the food and the drink the rations are made of (a click picks it for the next ration): each box knows what is
-            // in it, whatever else is missing before it (with no rations, the boxes used to be off by one); the goods are
-            // only shown, they are no part of a ration
-            foreach (var x in Ratia.Lucruri)
-                if (x.Marfa) lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>Marfă: se vinde la negustor sau la han.</i>", null));
-                else lucruri.Add((x.Imagine, Ratia.Cate(x.id), x.nume, $"{x.text}\n<i>{char.ToUpper(x.Fel[0]) + x.Fel.Substring(1)} pentru rații. Un clic: o alegi pentru rație.</i>", x.id));
-            if (m_Obiecte != null)
-                foreach (var o in m_Obiecte.obiecte)
-                    if (o != null) lucruri.Add((o.iconita, Grupul.CateObiecte(o), o.nume, o.descriere + "\n<i>Se folosește în luptă.</i>", null));
-            // the gear nobody wears takes no place in the backpack (decided by the author, 20 December 2026): it is put
-            // on from each one's "Echipamentul", where it shows; here, only a line saying so
-            int piese = Echipamentul.Rucsac.Count;
-            if (piese > 0)
-                Text(m_Continut, $"<i>Echipamentul nepurtat ({(piese == 1 ? "o piesă" : $"{piese} piese")}) nu ocupă loc în rucsac: se pune din „Echipament”.</i>", 15f, Stins,
-                     new Vector2(x0, -80f), new Vector2(660f, 24f), TextAlignmentOptions.TopLeft);
-            lucruri.RemoveAll(l => l.cate <= 0);
-
-            const float m = 100f, pas = 110f;
-            int total = k_PeJos + k_Sa + k_Cal;
-            // the saddles open once the boyar of the hamlet gives the zimbrac and the horse (PovesteaSat)
-            bool zimbrac = Povestea.Are("zimbrac"), cal = Povestea.Are("cal");
-            int j = 0;
-            for (int i = 0; i < total; i++)
-            {
-                int col = i % k_Coloane, rand = i / k_Coloane;
-                // the rows of the saddles a little apart, under their names
-                var pos = new Vector2(x0 + col * pas, -110f - rand * pas - (rand >= 2 ? 40f : 0f) - (rand >= 3 ? 40f : 0f));
-                bool deschisa = i < k_PeJos || (i < k_PeJos + k_Sa ? zimbrac : cal);
-                if (deschisa)
-                {
-                    var l = j < lucruri.Count ? lucruri[j] : default;
-                    bool are = j < lucruri.Count;
-                    j++;
-                    var cas = Caseta(m_Continut, pos, m, are ? l.icon : null, !are, are ? l.nume : null, are ? l.text : null, are ? l.cate : 0);
-                    // a thing of food or drink: picked for the ration with a click, in a gold glow
-                    if (are && l.merinde != null) Alegere(cas, l.merinde);
-                }
-                else
-                {
-                    // the room the saddles will give: closed, with what opens it
-                    var c = Caseta(m_Continut, pos, m, null, true, i < k_PeJos + k_Sa ? "Șaua zimbracului" : "Șaua calului",
-                                   i < k_PeJos + k_Sa ? $"Încă {k_Sa} locuri, cu zimbracul de la sătucul cu cai." : $"Încă {k_Cal} locuri, cu un cal.");
-                    c.color = new Color(0.4f, 0.37f, 0.34f, 0.7f);
-                    var lacat = Ui.Imagine("Lacat", c.rectTransform, m_Tema.lacat);
-                    lacat.preserveAspect = true;
-                    lacat.raycastTarget = false;
-                    lacat.color = new Color(1f, 1f, 1f, 0.7f);
-                    Ui.Pune(lacat.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(40f, 40f), Vector2.zero);
-                }
-                if (i == k_PeJos || i == k_PeJos + k_Sa)
-                {
-                    bool sa = i == k_PeJos;
-                    var ic = Ui.Imagine("Sa", m_Continut, sa ? m_Tema.iconZimbrac : m_Tema.iconCal);
-                    ic.preserveAspect = true;
-                    ic.raycastTarget = false;
-                    Ui.Pune(ic.rectTransform, Vector2.up, Vector2.up, new Vector2(26f, 26f), new Vector2(x0, pos.y + 30f));
-                    Text(m_Continut, sa ? (zimbrac ? "Șaua zimbracului" : "Șaua zimbracului <size=80%>(după sătucul cu cai)</size>") : "Șaua calului", 16f, Stins,
-                         new Vector2(x0 + 32f, pos.y + 31f), new Vector2(560f, 26f), TextAlignmentOptions.TopLeft);
-                }
-            }
-            // making the rations (decided by the author: from the inventory; the recipe, PROVISIONAL, is in Ratia.cs)
-            m_Alese.RemoveAll(a => Ratia.Cate(a) <= 0);
-            var alese = string.Join(" + ", m_Alese.Select(a => Ratia.Al(a)?.nume));
-            Text(m_Continut, $"<b>Rația</b> = {Ratia.TextReteta}. " + (m_Alese.Count > 0 ? $"Ai ales: {alese}." : "Alege-le în rucsac."), 16f, Crem,
-                 new Vector2(x0, -634f), new Vector2(380f, 44f), TextAlignmentOptions.TopLeft);
-            bool poate = Ratia.SePoateFace(m_Alese);
-            ButonMic("Fă rația", new Vector2(x0 + 390f, -626f), 150f, poate, () =>
-            {
-                if (Ratia.Fa(m_Alese)) Arata(true);
-            });
-            bool oricare = Ratia.Lucruri.Any(x => x.fel == "mancare" && Ratia.Cate(x.id) > 0) && Ratia.Lucruri.Any(x => x.fel == "bautura" && Ratia.Cate(x.id) > 0);
-            ButonMic("Toate", new Vector2(x0 + 548f, -626f), 110f, oricare, () =>
-            {
-                int n = Ratia.FaToate();
-                m_Alese.Clear();
-                Arata(true);
-                if (n > 0) m_Ui.Mesaj("Rații", $"Ai făcut {HartaSectorului.Cate(n, "rație", "rații")}.");
-            });
-        }
-
-        readonly List<string> m_Alese = new List<string>();
-
-        // a thing of food or drink: a click picks it for the ration (one of each kind the recipe asks), again unpicks it
-        void Alegere(Image cas, string id)
-        {
-            var aur = Ui.Imagine("Ales", cas.rectTransform, m_Tema.inelAur != null ? m_Tema.inelAur : m_Forme.inel, new Color(1f, 0.85f, 0.4f, 0.9f));
-            aur.raycastTarget = false;
-            aur.type = Image.Type.Simple;
-            Ui.Umple(aur.rectTransform, -6f, -6f);
-            aur.gameObject.SetActive(m_Alese.Contains(id));
-            var lm = cas.GetComponent<LaMouse>();
-            if (lm == null) return;
-            lm.clic = () =>
-            {
-                if (m_Alese.Contains(id)) m_Alese.Remove(id);
-                else
-                {
-                    // one of each kind: picking another of the same kind takes the place of the first
-                    string fel = Ratia.Al(id)?.fel;
-                    int cate = Ratia.Reteta.Where(r => r.fel == fel).Select(r => r.cate).FirstOrDefault();
-                    var deAcelasi = m_Alese.Where(a => Ratia.Al(a)?.fel == fel).ToList();
-                    if (cate > 0 && deAcelasi.Count >= cate) m_Alese.Remove(deAcelasi[0]);
-                    m_Alese.Add(id);
-                }
-                Arata(true);
-            };
-        }
-
-        // a small button that does something ("Fă rația", "Toate"): on the leather strap, with short caps; dimmed when
-        // it can't be used (Benzi)
-        void ButonMic(string text, Vector2 pos, float latime, bool activ, System.Action clic)
-        {
-            var b = Benzi.Buton(Benzi.Fel.Fapta, m_Continut, m_Tema, text, clic, poate: activ, litera: 19f, multiplicator: Benzi.MultiplicatorMic, margine: 12f);
-            Ui.Pune(b.rt, Vector2.up, Vector2.up, new Vector2(latime, 46f), pos);
+            var k = Keyboard.current;
+            if (k == null || PanouMic.Deschis != null || m_Grupul.SeTrage) return;
+            var membri = Membri;
+            for (int i = 0; i < membri.Count && i < Grupul.Maxim; i++)
+                if (k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame) Alege(membri[i]);
         }
     }
 }

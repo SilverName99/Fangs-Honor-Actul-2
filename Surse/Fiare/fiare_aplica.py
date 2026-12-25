@@ -117,14 +117,18 @@ PRADA = (
             ["Scorburarul"] = new Dusman { unu = "un scorburar", multi = "scorburari" },
             ["Sălămâzdra"] = new Dusman { unu = "o sălămâzdră", multi = "sălămâzdre" },
             ["Pietrosul"] = new Dusman { unu = "un pietros", multi = "pietroși" },''', ' ='),
-    ('Surse/Satuc/discutii.txt', 'optiune=hangita|Avem piele de mistreț', '''optiune=hangita|Avem blană de lup de ceață de vânzare. (7 monede bucata)||are=blana_ceata|vinde=blana_ceata:7|Berta suflă în păr și se uită cum se așază la loc. „Din asta iese un guler cum n-are nimeni în Rast.”|hangita
-optiune=hangita|Avem scoarță de scorburar de vânzare. (9 monede bucata)||are=scoarta|vinde=scoarta:9|Berta varsă o cană de apă pe ea. Pe dos, uscat. „O bat în cuie la ușa pivniței. Nouă monede.”|hangita
-optiune=hangita|Avem o glandă cu venin de vânzare. (9 monede bucata)||are=venin|vinde=venin:9|Berta o ia cu cleștele de la vatră și o pune într-un borcan. „Pentru șobolanii din pivniță. Un strop ajunge toată iarna.”|hangita
-optiune=hangita|Avem plăci de pietros de vânzare. (3 monede bucata)||are=placa|vinde=placa:3|„Piatră? Din piele?” Berta le pune pe vatră și le cântărește din ochi. „Țin căldura toată noaptea. Le iau pe toate.”|hangita''', ' ('),
-    ('Surse/Baum/dialoguri_prada.txt', 'meniu=negustor|Am piele de mistreț', '''meniu=negustor|Am blană de lup de ceață de vânzare. (7 monede bucata)|are=blana_ceata|vinde=blana_ceata:7|negustor_blana_ceata|
-meniu=negustor|Am scoarță de scorburar de vânzare. (9 monede bucata)|are=scoarta|vinde=scoarta:9|negustor_scoarta|
-meniu=negustor|Am o glandă cu venin de vânzare. (9 monede bucata)|are=venin|vinde=venin:9|negustor_venin|
-meniu=negustor|Am plăci de pietros de vânzare. (3 monede bucata)|are=placa|vinde=placa:3|negustor_placa|''', ' ('))
+    ('Surse/Satuc/discutii.txt', 'optiune=hangita|Avem piele de mistreț', '''optiune=hangita|Avem blană de lup de ceață de vânzare.||are=blana_ceata|magazin||hangita
+optiune=hangita|Avem scoarță de scorburar de vânzare.||are=scoarta|magazin||hangita
+optiune=hangita|Avem o glandă cu venin de vânzare.||are=venin|magazin||hangita
+optiune=hangita|Avem plăci de pietros de vânzare.||are=placa|magazin||hangita''', '||'),
+    ('Surse/Satuc/discutii.txt', 'marfa=hangita|piele|', '''marfa=hangita|blana_ceata||7||Berta suflă în păr și se uită cum se așază la loc. „Din asta iese un guler cum n-are nimeni în Rast.”
+marfa=hangita|scoarta||9||Berta varsă o cană de apă pe ea. Pe dos, uscat. „O bat în cuie la ușa pivniței. Nouă monede.”
+marfa=hangita|venin||9||Berta o ia cu cleștele de la vatră și o pune într-un borcan. „Pentru șobolanii din pivniță. Un strop ajunge toată iarna.”
+marfa=hangita|placa||3||„Piatră? Din piele?” Berta le pune pe vatră și le cântărește din ochi. „Țin căldura toată noaptea. Le iau pe toate.”''', '||'),
+    ('Surse/Baum/dialoguri_prada.txt', 'marfa=negustor|piele|', '''marfa=negustor|blana_ceata||7||negustor_blana_ceata
+marfa=negustor|scoarta||9||negustor_scoarta
+marfa=negustor|venin||9||negustor_venin
+marfa=negustor|placa||3||negustor_placa''', '||'))
 F_NEGUSTOR = 'Surse/Baum/dialoguri_prada.txt'
 VORBE_NEGUSTOR = '''=== negustor_blana_ceata
 negustor: Lup de ceață? Am vândut o viață povești despre el, blană niciodată. Șapte monede.

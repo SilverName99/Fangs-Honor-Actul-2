@@ -535,24 +535,6 @@ namespace FangsHonor.Test
             Buton(lovituri, "Aliatul lovește", () => Loveste(true), 194f, 40f).fontSize = 18f;
             Buton(lovituri, "Inamicul atacă", () => Loveste(false), 194f, 40f).fontSize = 18f;
 
-            // the inventory and the gear on Act 1's cabinet, or in the navy windows from before: for the author to compare
-            Text(c, "Inventarul și echipamentul (de la următoarea deschidere)", 22f, k_Text, TextAlignmentOptions.Left, false);
-            var infatisare = Rand(c, 40f, 6f, Color.clear);
-            var feluri = new[] { ("Dulapul Actului 1", true), ("Cele bleumarin", false) };
-            var imagini = new List<(UnityEngine.UI.Image, bool)>();
-            foreach (var (nume, dulap) in feluri)
-            {
-                var b = Buton(infatisare, nume, () =>
-                {
-                    FangsHonor.Sat.Dulapul.Pornit = dulap;
-                    foreach (var (im, d) in imagini) im.color = d == dulap ? k_Ales : k_Buton;
-                }, 194f, 40f);
-                b.fontSize = 18f;
-                var fund = b.transform.parent.GetComponent<UnityEngine.UI.Image>();
-                fund.color = FangsHonor.Sat.Dulapul.Pornit == dulap ? k_Ales : k_Buton;
-                imagini.Add((fund, dulap));
-            }
-
             ButonPorneste(c);
 
             Text(c, "Momentul și vremea se schimbă și în scena deschisă (drum sau luptă).\nOricând: F2 panoul · F3 sunetele · F ecran complet\nDoar cu panoul acesta deschis: 1–4 momentul zilei · V vremea · S stelele · în luptă, Space: primul aliat lovește, L: primul inamic atacă", 18f, k_TextStins, TextAlignmentOptions.Left, false);

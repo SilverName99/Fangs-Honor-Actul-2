@@ -1,19 +1,88 @@
 # Sătucul cu cai, refăcut „ca Baumul”: imaginile noi
 
-Cerut de autor pe 22 decembrie 2026: „Vreau să recreezi satul, dar în stilul (neapărat stilul și design-ul satului Baum din primul act)”. Pe 24 decembrie a spus că nu trece prin propuneri: alegem noi, iar el joacă și spune ce nu-i place. S-a ales **varianta medie** din planul de producție (`_teste/revizie/date/satuc_plan.md`), cu răspunsul recomandat la fiecare întrebare a lui.
+Ai cerut, pe 22 decembrie 2026: „Vreau să recreezi satul, dar în stilul (neapărat stilul și design-ul satului Baum din primul act)”. Pe 24 decembrie ai spus că nu mai treci prin propuneri: alegem noi, iar tu joci și spui ce nu-ți place. S-a ales varianta medie din planul sătucului (`_teste/revizie/date/satuc_plan.md`), cu răspunsul recomandat la fiecare întrebare a lui.
 
-Aici se strânge tot ce se face pentru sătucul nou. **Nimic de aici nu e încă în joc**: sursele vii ale sătucului (`Surse/Satuc/*.txt` și imaginile de lângă ele) sunt neatinse. Ce are de schimbat pasul care pune sătucul în joc e în `integrare.md`.
+## Pe scurt
 
-**Unde s-a ajuns (25 decembrie):** hanul cap-coadă și hangița (etapa 1); harta cu toate cele șase piese ale ei, ziua și noaptea (etapa 2); cele cinci locuri de aproape, ziua și noaptea, și sala hanului (etapa 3); oamenii la treabă, animalele și portretele (etapa 4, două runde). Imaginile sunt gata; urmează punerea în joc („Ce urmează”, la sfârșit). De văzut întâi: `planse/harta_zi.png` și `planse/harta_noapte.png`, sătucul întreg deasupra Baumului; `planse/30_toate_locurile.jpg`, toate locurile lui lângă ale Baumului; `planse/*_cu_oameni.png` și `planse/43_in_dialog.jpg`, oamenii la locurile lor și în dialog.
+- **Imaginile sunt gata și au fost acceptate** (25 decembrie 2026) de un critic care n-a lucrat la ele: a judecat fiecare etapă lângă Baumul din Actul 1. La ultima a mai cerut două îndreptări mici. Sunt făcute, cu cifrele încercate chiar de el, dar rezultatul nu l-a mai văzut.
+- **Nimic de aici nu e încă în joc** și nimic nu e încercat în Unity. Punerea în joc e scrisă pas cu pas în `integrare.md` și are o unealtă care o face și o desface (`satuc_aplica.py`).
+- **Tu nu le-ai judecat încă.** Tot ce e aici e „propus de Claude”. Numele (sătucul Rast; Dobromir, Berta, Odo, Frida, Tessa, Colm) sunt puse de probă de echipa de poveste.
+- **S-au cheltuit 44,5 credite din 75.**
 
-- `satuc_nou.txt` așezarea hărții: locurile, piesele, fumul, luminile de seară · `satuc_nou.aranjare.txt` drumurile oamenilor și găinile
-- `han_nou.txt`, `posta_nou.txt`, `grajduri_nou.txt`, `tarc_nou.txt`, `conac_nou.txt`, `han_sala_nou.txt` locurile de aproape: orele fiecărei imagini, ce se apasă, oamenii, focul și luminile
-- `harta/` harta goală și piesele · `zone/` zonele · `oameni/` oamenii la treabă · `portrete/` portretele de dialog. **Aici stau doar imaginile finale**, cu numele din plan; lângă ele, rețetele lor (`.txt`)
-- `proba/` ce nu s-a ales: **nu se copiază în joc**
-- `generate/` imaginile cum au venit de la model, neatinse, și câteva imagini de lucru din care pornesc uneltele (`*_intrare`, `*_proiect`, `han_noapte_baza.png`) · `planse/` planșele de comparație cu Baumul
-- Creditele: `_teste/revizie/implementare/credite_satuc.md`
+## De privit întâi
 
-Tot ce e mai jos e „propus de Claude”. Numele (sătucul Rast; Dobromir, Berta, Odo, Frida, Tessa, Colm) sunt cele puse de echipa de poveste.
+Toate sunt în `planse/`.
+
+| Planșa | Ce arată |
+|---|---|
+| **`49_langa_baum.jpg`** | tot sătucul dintr-o privire: fiecare loc, ziua și noaptea, lângă perechea lui din Baum și lângă cum era |
+| **`48_cele_patru_momente.jpg`** | toate locurile, la 8, la 13, la 19 și la 23:30, cu oamenii de atunci |
+| `harta_zi.png`, `harta_noapte.png` | harta sătucului, deasupra hărții Baumului |
+| `han_cu_oameni.png`, `han_sala_cu_oameni.png`, `posta_…`, `grajduri_…`, `tarc_…`, `conac_cu_oameni.png` | fiecare loc, mare, cum îl va arăta jocul |
+| `34_oamenii_ziua.jpg`, `43_in_dialog.jpg` | oamenii la treabă; portretele lor, în dialog, lângă Vale |
+| `47_ultimele_indreptari.jpg` | cele două îndreptări de la sfârșit, înainte și acum |
+
+Peste tot, sătucul nou e o previzualizare făcută în afara jocului, cu lumina lui: lipsesc focurile, fumul, ceața, norii, trecătorii și butoanele. Planșele 38, 39, 43 și 46 o arată încă pe Tessa speriată cu ochii dinainte.
+
+## Ce s-a făcut
+
+- **Harta** e o câmpie goală, cu șase piese puse peste ea, ca la Baum: hanul, casa mesagerilor, grajdurile, țarcul, conacul și fântâna de la răscruce, care se poate apăsa și ea. Ziua și noaptea.
+- **Cele cinci locuri de aproape** sunt refăcute, ziua și noaptea. Hanul are și o noapte cu geamurile aprinse, cât e deschis. La grajduri și la țarc, animalele își schimbă locul la 21 și la 5.
+- **Sala hanului** e un loc nou. Se intră pe ușa din stânga, de la 6 la 23.
+- **Oamenii au treabă și ore.** Berta mătură în curte, apoi stă la tejghea. Tessa trage la țintă. Odo perie un cal. Frida aruncă grăunțe zimbracilor. Dobromir e în fața treptelor. Seara, Odo mănâncă în sală, iar Tessa își drege săgețile lângă vatră.
+- **Paisprezece portrete** pentru discuții: Tessa are cinci emoții, Dobromir trei, ceilalți câte două. La început, în joc se vor vedea doar cele cinci liniștite: discuțiile sătucului n-au încă emoții scrise, cum au cele din Baum.
+- **Desenele tale cu zimbraci** au rămas neatinse. Zimbracul tânăr și cel cu șa sunt copii ale lor, în lumina țarcului; cel cu șa are și o copie pentru amurg și una pentru noapte. Turma din spate e pictată odată cu țarcul.
+
+## Ce s-a ales în locul tău
+
+Lista întreagă, pe scurt, e în `_teste/revizie/implementare/ALEGERI.md`; motivele sunt la sfârșitul fiecărei etape, mai jos. Cele mai mari:
+
+- **Hanul** e cea mai mare clădire, jos în dreapta, cu un cal și o halbă pe firmă.
+- **Steagurile** sunt albastre, cu un singur romb auriu.
+- **Semnul birului** e la fântâna din răscruce: un stâlp cu belciug, fâșii de pânză roșie și un răboj crestat.
+- **Noaptea, geamurile sunt stinse.** Doar parterul hanului arde, până la 23.
+- **Țarcul e pe jumătate gol, iar grajdurile, aproape goale.** Niciun zimbrac nu are coarne.
+- **Boierul poartă albastrul regelui**; înainte era în verde. **Frida** are basmaua și șorțul albastru-cenușii, ca să nu mai aducă cu femeile din Baum.
+- **Nicio casă care nu se poate apăsa** și nicio clădire a Baumului în sătuc.
+
+## Creditele
+
+| Etapa | Credite |
+|---|---|
+| 1 · proba pe han | 10 |
+| hangița nouă | 7 |
+| 2 · harta și piesele | 10,25 |
+| 3 · locurile de aproape și sala hanului | 17,25 |
+| 4 · oamenii și portretele | 0 |
+| 5 · ultimele îndreptări | 0 |
+| **în total** | **44,5 din 75** |
+
+Soldul Higgsfield pe 25 decembrie, la 4:25: 643,5. De la 871 s-au dus 227,5, cu ale tuturor echipelor. Fiecare generare e în `_teste/revizie/implementare/credite_satuc.md`.
+
+## Ce nu e perfect
+
+- **Nimic nu e încercat în joc.** Se poate să trebuiască mutat un om sau o lumină; unde se schimbă fiecare lucru e în `integrare.md`, partea A.
+- **Criticul n-a văzut ultimele două îndreptări**: zimbracul cu șa, noaptea, și Tessa speriată.
+- **Harta** e puțin mai moale și mai puțin colorată decât a Baumului. Două fâșii de iarbă, una în stânga, între garduri, și una sub drumul mare, arată altfel decât restul.
+- **Curtea boierului**, ziua, e cel mai luminos loc din sătuc, cât cel mai luminos loc al Baumului.
+- **Calul sur** e cel mai deschis lucru în noaptea grajdurilor.
+- **Nopțile grajdurilor și ale conacului** sunt puțin mai albastre decât ale perechilor lor din Baum.
+- **Dobromir, și Tessa la vatră**, sunt puțin mai întunecați decât oamenii Baumului, din cauza hainelor albastre; la fel e Roderick.
+- **Doi dintre zimbracii care dorm** au același desen, unul întors ca în oglindă.
+- **Odo, la masă**, e văzut din față: n-are niciun desen din spate.
+- **După darul boierului**, murgul rămâne pictat la jgheab, deși grupul a plecat cu unul.
+- **Muzica hanului** se aude în curte și după ce se închide. Așa era și înainte; cum se îndreaptă e în `integrare.md`, partea C.
+
+## Ce e în folder
+
+- `integrare.md` cum se pune în joc, pas cu pas (în engleză, pentru agentul care o face) · `satuc_aplica.py` o pune și o scoate
+- `satuc_nou.txt` așezarea hărții · `satuc_nou.aranjare.txt` drumurile oamenilor și găinile · `han_nou.txt`, `han_sala_nou.txt`, `posta_nou.txt`, `grajduri_nou.txt`, `tarc_nou.txt`, `conac_nou.txt` locurile de aproape: orele fiecărei imagini, ce se apasă, oamenii, focul și luminile
+- `harta/` harta goală și piesele · `zone/` locurile de aproape · `oameni/` oamenii la treabă · `portrete/` portretele. **Aici stau doar imaginile finale**; lângă ele, rețetele lor (`.txt`)
+- `planse/` planșele de comparat cu Baumul · `proba/` ce nu s-a ales: **nu intră în joc** · `generate/` imaginile cum au venit de la model, neatinse
+
+---
+
+**De aici în jos: cum s-a făcut fiecare imagine, etapă cu etapă.** E pentru cine va trebui să refacă una. Unde scrie „autorul”, e vorba de tine. După ce sătucul intră în joc, imaginile vechi pomenite în comenzi (`Surse/Satuc/harta/harta.png`, `harta_noapte.png`, `Surse/Satuc/zone/…`) sunt în `Surse/Satuc/vechi2/`.
 
 ## Etapa 1: proba pe han (24 decembrie 2026, două runde)
 
@@ -268,7 +337,7 @@ Nopțile căii 2 din `proba/` sunt făcute cu prima formă a uneltei și au gre�
 - ~~Pământul piesei, noaptea, e albăstrui~~: îndreptat în etapa 2, ca și iarba prea albastră a zonei, soarele rămas pe balustradă și lucirile prea slabe.
 - **Piesa e mai moale și mai puțin colorată** decât piesa tavernei (claritate 316 față de 466; 13% foarte saturați față de 23%). E în intervale, la capătul de jos.
 - **Portretul are 1161 px înălțime**, destul pentru joc (cel mult 1000), dar mai puțin decât dă Nano Banana 3.
-- **Hangița n-are umbră sub tălpi** în joc (nimeni pus cu `personaj=` nu are). Judecata cere umbra înainte să intre vreun om în joc: `integrare.md`, 2.2.
+- **Hangița n-are umbră sub tălpi** în joc (nimeni pus cu `personaj=` nu are). Judecata cere umbra înainte să intre vreun om în joc: e gata, în `integrare.md`, partea B.
 
 ### Alegerile făcute în locul autorului
 
@@ -590,7 +659,7 @@ Uneltele noi (`curata_piesa.py`, `tusa_din_baum.py`, `pajiste_din_baum.py`, `noa
 - **Țarcul, noaptea**, e mai verde decât ferma Baumului, care bate în turcoaz.
 - **Doi zimbraci culcați au același desen**, unul întors în oglindă și mai mare.
 - **Talpa hanului** intră puțin în prima bandă de estompare de jos, ca moara în Baum, deci pragul lui e ceva mai moale.
-- **Fântâna nu răspunde la clic** până nu i se scrie o discuție (`integrare.md`, partea 5).
+- ~~Fântâna nu răspunde la clic~~: are acum o discuție, care intră în joc odată cu harta (`integrare.md`, partea B).
 - **Nimic nu e încercat în Unity**: nici drumurile oamenilor, nici curtea găinilor, nici luminile de seară. Sunt văzute doar pe imagini compuse.
 
 ### Alegerile făcute în locul autorului (etapa 2)
@@ -621,7 +690,7 @@ Uneltele noi (`curata_piesa.py`, `tusa_din_baum.py`, `pajiste_din_baum.py`, `noa
 - De văzut întâi: `planse/30_toate_locurile.jpg` (toate, lângă ale Baumului), apoi planșa fiecărui loc (`24`–`29`) și `31_oamenii_la_locuri.jpg`.
 - Toate sunt în intervalele Baumului. Noaptea stă exact peste zi (în mijlociu sub un sfert de pixel) și nu mai are umbre de soare (cel mult 1,33; limita judecății, 1,35).
 - **Grajdurile și țarcul au două nopți.** Până la 21 și de la 5, animalele stau ca ziua. De la 21 la 5, caii sunt strânși la gard, cum scrie discuția de la „Gardul cailor”, iar zimbracii dorm. La 21 se mută doar animalele: lumina și cerul rămân la fel (`planse/32_seara_la_21.jpg`). A doua noapte e doar din unealtă, fără credite.
-- Specificațiile noi (`han_nou.txt`, `posta_nou.txt`, `grajduri_nou.txt`, `tarc_nou.txt`, `conac_nou.txt`, `han_sala_nou.txt`) au ușa sălii, contururile, oamenii la locurile lor, focul, luminile și ce stă în fața oamenilor. Ce face cu ele pasul de integrare e în `integrare.md`, partea 6.
+- Specificațiile noi (`han_nou.txt`, `posta_nou.txt`, `grajduri_nou.txt`, `tarc_nou.txt`, `conac_nou.txt`, `han_sala_nou.txt`) au ușa sălii, contururile, oamenii la locurile lor, focul, luminile și ce stă în fața oamenilor. Ce face cu ele pasul de integrare e în `integrare.md`.
 - **Runda 2, după judecată**: nopțile casei mesagerilor și ale grajdurilor sunt acum clare ca ale Baumului, calul sur și-a recăpătat petele, iar copacii din zarea țarcului sunt de Brumărel. Înainte și acum, lângă Baum: `planse/33_dupa_judecata.jpg`.
 - Cheltuit: **17,25 credite din 21**, toate în runda 1. Runda 2 a costat 0.
 
@@ -964,7 +1033,7 @@ python Tools/img/sat_imagini.py N/x_nou.txt <folder de lucru>
 - **Țarcul, noaptea, e la capătul de sus** al intervalului de lumină (0,21), ca ferma. Conacul, ziua, la fel (0,45), ca biserica.
 - **Grajdurile, ziua, și-au folosit amândouă refacerile**: de aici se îndreaptă doar din unealtă.
 - **Berta la tejghea** era o poză provizorie, iar locurile Tessei și al lui Odo în sală își așteptau pozele: sunt făcute în etapa 4.
-- **Nimic nu e încercat în Unity.** Seara și zorii au fost doar socotiți pe imagini, după codul jocului: niciun animal dublu, iar lumina e aceeași înainte și după 21. Doar în secunda schimbării licărește ziua prin cele două nopți, cum face acum și taverna din Baum: îndreptarea e în codul jocului (`integrare.md`, 6.8).
+- **Nimic nu e încercat în Unity.** Seara și zorii au fost doar socotiți pe imagini, după codul jocului: niciun animal dublu, iar lumina e aceeași înainte și după 21. Doar în secunda schimbării licărește ziua prin cele două nopți, cum face acum și taverna din Baum: îndreptarea e gata, în `integrare.md`, partea B.
 
 ### Alegerile făcute în locul autorului (etapa 3)
 
@@ -1039,16 +1108,17 @@ Oamenii și animalele sunt în `oameni/`; portretele, în `portrete/`. Lângă f
 | `hangita_tejghea.png` | modelul ei, `oameni/hangita_model.png` | lumina vetrei, din stânga | vine cu pâinea și ulciorul |
 | `grajdar_masa.png` | desenul lui, `grajdar.png` | capul plecat, umerii mai jos, brațele îndoite pe masă, lingura; sub el, un scaun al sălii; vatra, din dreapta | mănâncă, la locul lui de la masa cea lungă |
 | `arcasa_vatra.png` | desenul ei de la tabără, `Surse/Tabara/v3/arcasa/sta.png` | întors ca în oglindă, ca focul să-i vină din față; lumina vetrei | își drege săgețile, pe pătura ei |
-| `cal_arcasa.png` | calul din imaginea de acum a hanului, `Surse/Satuc/zone/han.png` | scos din imagine; picioarele, coada și hățul, întregite unde le acoperea gardul; brun închis, cu pătura albastră a poștei | jocul îl arată deja; culoarea îl deosebește de murgul din dar |
+| `cal_arcasa.png` | calul din imaginea veche a hanului, `Surse/Satuc/zone/han.png` | scos din imagine; picioarele, coada și hățul, întregite unde le acoperea gardul; brun închis, cu pătura albastră a poștei | jocul îl arată deja; culoarea îl deosebește de murgul din dar |
 | `murg_sa.png` | murgul din `zone/grajduri.png`, șaua din `zone/posta.png` | doar pătura, chinga și șaua, puse la pixel peste calul din imagine | murgul înșeuat, fără o a doua zi a grajdurilor |
 | `zimbrac_tanar_tarc.png`, `zimbrac_inseuat_tarc.png` | desenele autorului, de alături | doar lumina țarcului: soare jos, din stânga, umbre adânci pe burtă (`zimbrac_tarc.txt`) | intră în turmă; fără coarne, cu șaua pentru doi |
 | `zimbrac_tanar.png`, `zimbrac_inseuat.png` | desenele autorului | nimic: copii identice | din ele pornesc cele două de mai sus |
+| `zimbrac_inseuat_tarc_amurg.png`, `zimbrac_inseuat_tarc_noapte.png` | copia de zi, de mai sus | doar culoarea (etapa 5) | noaptea, zimbracul cu șa nu mai strălucește lângă turmă |
 
 Portretele au toate aceeași lumină, a portretelor din Actul 1: caldă, din stânga, cu marginea aprinsă și umbra adâncă în dreapta (`portrete/lumina_portret.txt`). O emoție e portretul „normal” cu sprâncenele, pleoapele și gura mutate puțin și cu două-trei cute.
 
 | Fișiere | De unde | Ce s-a făcut |
 |---|---|---|
-| `arcasa_` normal, zambet, trist, speriat, suparat | desenul ei | fără arc, care ar fi rămas tăiat în colț; întors ca în oglindă, ca să privească spre Vale |
+| `arcasa_` normal, zambet, trist, speriat, suparat | desenul ei | fără arc, care ar fi rămas tăiat în colț; întors ca în oglindă, ca să privească spre Vale. „Speriat” e refăcut în etapa 5 |
 | `boier_` normal, trist, suparat | desenul lui mare, în haina albastră | scoase două luciri de pe obraz, care păreau lacrimi |
 | `grajdar_` normal, trist | desenul lui | întors ca în oglindă, ca să privească spre Vale |
 | `crescatoare_` normal, trist | desenul ei, cu basmaua nouă | cadrul se oprește deasupra brațului cu cârja: mâna ar fi rămas tăiată drept, în mijlocul ecranului |
@@ -1120,6 +1190,7 @@ Portretele au toate aceeași lumină, a portretelor din Actul 1: caldă, din st�
 | `41_ce_s_a_schimbat.jpg` | desenele de până acum și ce s-a schimbat la ele |
 | `42_animalele.jpg` | caii și zimbracii, la mărimea din joc |
 | `43_in_dialog.jpg` | **portretele în dialog**, lângă Vale, sub chenarul Actului 1 |
+| `47`, `48`, `49` | din etapa 5: ultimele îndreptări, cele patru momente, tot sătucul lângă Baum |
 
 Toate se refac cu `python Surse/Satuc/nou/planse/fa_planse_oameni.py [34 44 …]`, în afară de `*_cu_oameni*.png` (comanda, mai jos).
 
@@ -1154,7 +1225,7 @@ python Tools/img/previzualizare_loc.py N/grajduri_nou.txt N/planse/grajduri_cu_o
 - **Lumina locului se măsoară, nu se ghicește**: întâi se vede pe care față a stâlpilor și a lucarnelor bate soarele, apoi se luminează omul. În runda 1, Odo și Dobromir erau luminați pe dos.
 - **O poză de lucru se poate face din bucăți** (`om_din_bucati.py`), dacă omul are un desen din unghiul cerut. Tessa avea unul văzut din spate, la tabără; Odo n-are niciunul.
 - **Conturul din fața unui om (`primplan=`) se verifică la mărire de 8–12 ori**, chiar pe muchia lemnului, după ce omul e la locul lui: câțiva pixeli în plus, și picioarele dispar în aer. La mărire de 4 ori, greșelile de 1–3 pixeli scapă.
-- **Un om pare lipit fără umbră și fără lumina locului.** Umbrele au locul și lățimea lor în `*_nou.txt` (`umbra_om=`) și au nevoie de codul din `integrare.md`, 2.2.
+- **Un om pare lipit fără umbră și fără lumina locului.** Umbrele au locul și lățimea lor în `*_nou.txt` (`umbra_om=`) și au nevoie de codul din `integrare.md`, partea B.
 - **În dialog, omul stă lipit de marginea din dreapta.** Partea din dreapta a portretului poate fi tăiată drept, ca la Agnes și la Bram; cea din stânga se vede în mijlocul ecranului, deci trebuie să fie întreagă.
 - **Un desen mic, mărit, iese moale.** Dacă moliciunea se acoperă cu multă tușă și ascuțire, se vede filtrul. La Frida, cea mai mărită (de două ori), a mers cu tușă foarte puțină și doar firul cel mai mărunt ascuțit.
 - **Gardurile stau în fața oricui din loc**, chiar și a celui care ar trebui să fie dincoace. De aceea zimbracul înșeuat e în spatele porții.
@@ -1165,7 +1236,7 @@ python Tools/img/previzualizare_loc.py N/grajduri_nou.txt N/planse/grajduri_cu_o
 - **Frida aruncă grăunțe cu mâna**, nu le toarnă din găleată: în desenul ei, găleata atârnă de braț.
 - **Tessa, când trage, n-are geanta la șold**: desenul ei din spate n-o are.
 - **Trei oameni sunt cu puțin mai ascuțiți decât ai Baumului** (1,05–1,08 față de cel mult 1,02). La mărimea din joc nu se vede.
-- **După dar, murgul rămâne pictat la jgheab**, deși grupul a plecat cu unul (`integrare.md`, 7.4).
+- **După dar, murgul rămâne pictat la jgheab**, deși grupul a plecat cu unul (`integrare.md`, partea D).
 - **Nimic nu e încercat în Unity.** Previzualizările urmează codul jocului, dar focul, fumul și luminile lui nu sunt în ele.
 
 ### Alegerile făcute în locul autorului (etapa 4)
@@ -1182,9 +1253,57 @@ python Tools/img/previzualizare_loc.py N/grajduri_nou.txt N/planse/grajduri_cu_o
 - **Al șaselea om** nu există: povestea n-are unul în sătuc.
 - **Orele** sunt cele din plan, nu cele din anexa de poveste.
 
-## Ce urmează
+## Etapa 5: ultimele îndreptări și închiderea (25 decembrie 2026)
 
-1. **Punerea în joc**, după `integrare.md`: imaginile de copiat (5.1, 6.1, 7.1), umbrele de sub oameni (2.2), `program.txt` (6.4, 7.3), `portrete.txt` (7.5).
-2. **Textele**, la echipa de poveste (`integrare.md`, 5.3, 6.6 și 7.6): haina boierului, basmaua Fridei, câte o primă replică de seară în sală.
+Nu s-a generat nimic: 0 credite.
 
-Pentru imaginile sătucului nu mai e nimic de generat. Până acum s-au dus **44,5 de credite din 75** (10 proba pe han, 7 hangița nouă, 10,25 harta și piesele, 17,25 locurile de aproape, 0 oamenii și portretele).
+### Ce a cerut judecata etapei 4, a doua oară, și ce s-a făcut
+
+| Ce a cerut | Ce s-a făcut |
+|---|---|
+| **Zimbracul înșeuat** rămânea toată noaptea în culorile zilei, lângă o turmă întunecată | două copii ale lui: `zimbrac_inseuat_tarc_amurg.png` (20–21:30 și 5–6) și `zimbrac_inseuat_tarc_noapte.png` (21:30–5). S-a schimbat doar culoarea; conturul și mărimea sunt aceleași, pixel cu pixel. Diferența de culoare față de turmă, la 2 noaptea: 18,6 înainte, 1,3 acum |
+| **Tessa speriată** avea ochii redesenați, ca de păpușă | ochii ei, cei pictați; doar pleoapa de sus urcă 3 pixeli, ca la fețele speriate din Actul 1. Varianta dinainte e în `proba/` |
+
+Orele copiilor au fost socotite cu lumina jocului: cea mai mică diferență față de turmă iese schimbând la 20:08, 21:17, 5:09 și 6:06.
+
+### Ce s-a mai adăugat
+
+- `harta/harta_intreaga.png` și `harta_intreaga_card.png`: harta cu toate piesele pe ea, pentru cardul sătucului de pe harta sectorului.
+- `satuc_aplica.py`: pune sătucul în joc și îl scoate. Încercat pe o copie a proiectului, dus și întors: la întoarcere, fiecare fișier e cel de dinainte, octet cu octet.
+- `planse/fa_momente.py`: toate locurile, la orice oră, cu lumina jocului (planșa 48). `planse/fa_comparatie.py`: fiecare loc lângă Baum și lângă cum era, cu cifrele (planșa 49); după punerea în joc, din capturi adevărate.
+
+### Lumina, lângă Baum
+
+Cât de luminos e fiecare loc (0 = negru, 1 = alb), în previzualizare; în paranteză, perechea lui, din capturile jocului:
+
+| | 8:00 | 13:00 | 19:00 | 23:30 |
+|---|---|---|---|---|
+| harta (a Baumului) | 0,29 (0,26) | 0,30 (0,31) | 0,28 (0,30) | 0,10 (0,11) |
+| hanul (taverna) | 0,26 (0,22) | 0,27 (0,24) | 0,25 (0,23) | 0,09 (0,09) |
+| sala hanului (sala tavernei) | 0,18 (0,17) | 0,19 (0,18) | 0,18 (0,18) | 0,19 (0,19) |
+| casa mesagerilor (casa lui Finn) | 0,32 (0,29) | 0,34 (0,32) | 0,31 (0,30) | 0,11 (0,09) |
+| grajdurile (fierăria) | 0,28 (0,23) | 0,29 (0,23) | 0,27 (0,22) | 0,09 (0,09) |
+| țarcul (câmpurile) | 0,34 (0,26) | 0,35 (0,31) | 0,33 (0,30) | 0,16 (0,17) |
+| curtea boierului (casa lui Vale) | 0,35 (0,24) | 0,37 (0,26) | 0,34 (0,24) | 0,10 (0,09) |
+
+Locurile de afară ale Baumului sunt între 0,14 și 0,34 la 8, între 0,17 și 0,37 la 13, între 0,15 și 0,35 la 19 și între 0,06 și 0,17 noaptea.
+
+### Comenzile
+
+```
+# copiile zimbracului înșeuat (x = noapte, amurg)
+python Tools/img/om_la_loc.py N/oameni/zimbrac_inseuat_tarc.png N/oameni/zimbrac_inseuat_tarc_x.png --reteta N/oameni/zimbrac_tarc_x.txt
+
+# planșele 48 și 49, înainte de punerea în joc
+python N/planse/fa_momente.py N/planse/48_cele_patru_momente.jpg --imagini <dosar>
+python N/planse/fa_comparatie.py <dosar pentru planșe> --noi "<dosar>/{loc}_{moment}.png" --una N/planse/49_langa_baum.jpg \
+  --titlu "Sătucul refăcut, lângă Baum și lângă cum era (acum: previzualizare cu lumina jocului; celelalte: capturi din joc)"
+```
+
+### Alegerile făcute în locul autorului (etapa 5)
+
+- **Zimbracul cu șa** își schimbă culoarea în două trepte, seara și dimineața, nu dintr-odată.
+- **Cardul sătucului** de pe harta sectorului arată harta cea nouă.
+- **Cinci replici** s-au potrivit cu imaginile, iar seara, în sală, Odo și Tessa încep altfel vorba. Cuvintele sunt în `integrare.md`, partea B.
+- **În sala hanului** se aude focul și, încet, muzica pe care o auzi și din curte.
+- **Noaptea hanului se stinge fără să licărească ziua** prin ea: îndreptarea e în codul jocului și ajută și taverna din Baum.

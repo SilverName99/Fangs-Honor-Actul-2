@@ -11,6 +11,11 @@
 #   start=<om>|<când>|<ramura>[,<ramura>...]      prima care ține; mai multe ramuri = una la întâmplare
 #   vorba=<om>|<când>|<ramura>                      un răspuns la „Ce mai faci?” (întâi cele neauzite)
 #   meniu=<om>|<textul>|<când>|<efecte>|<ramura>|<semnul misiunii: nou, lucru, gata>
+#   marfa=<om>|<lucrul>|<cât cere pe unul>|<cât dă el pe unul>|<când>|<ce spune la întoarcere: o ramură sau vorbele>
+#     un rând pentru fiecare lucru pe care îl vinde sau îl cumpără. Le deschide, la magazin, o alegere cu efectul „magazin”;
+#     la închidere, înapoi în meniul lui.
+#     Lucrul: ratii, lemne, unul din Assets/Scripts/Sat/Ratia.cs (paine, carne, tocana, apa, lapte, bere, blana, piele) sau
+#     numele unui obiect de luptă (Pansament). Gol la preț = nu-l vinde; gol la „cât dă” = nu-l cumpără de la noi.
 #   === <ramura> [sfarsit]                          o ramură; „sfarsit” = se încheie fără meniu
 #   <cine> [emoție]: <text>                          o replică (cine: vale, elian, kaia..., „-” = povestitorul)
 #   vale (gând): <text>                              un gând, scris înclinat
@@ -299,8 +304,9 @@ vorba=agnes||agnes_vorba1
 === agnes_vorba1
 agnes zambet: De când au plecat orcii, oamenii râd iar în tavernă. Uitasem cum sună.
 
-meniu=agnes|O tocană, doamna Agnes. (3 monede)|monede=3|monede=-3;obiect=tocana:+1|agnes_tocana|
-meniu=agnes|O bere, doamna Agnes. (2 monede)|monede=2|monede=-2;obiect=bere:+1|agnes_bere|
+meniu=agnes|Ce aveți azi, doamna Agnes?||magazin||
+marfa=agnes|tocana|3|||agnes_tocana
+marfa=agnes|bere|2|||agnes_bere
 
 === agnes_tocana
 agnes: Cu orz și ceapă, cum o făcea mama.
@@ -323,9 +329,10 @@ negustor: Drumul mare e închis la pod. Marfa vine greu acum, pe ocolite.
 === negustor_vorba2
 negustor: Se trece iar peste podul de piatră. De-acum îmi vine și mie marfa pe drumul mare.
 
-meniu=negustor|O pâine, vă rog. (2 monede)|monede=2|monede=-2;obiect=paine:+1|negustor_luat|
-meniu=negustor|Carne friptă, vă rog. (3 monede)|monede=3|monede=-3;obiect=carne:+1|negustor_luat|
-meniu=negustor|O ploscă de apă, vă rog. (1 monedă)|monede=1|monede=-1;obiect=apa:+1|negustor_luat|
+meniu=negustor|Ce aveți de vânzare?||magazin||
+marfa=negustor|paine|2|||negustor_luat
+marfa=negustor|carne|3|||negustor_luat
+marfa=negustor|apa|1|||negustor_luat
 
 === negustor_luat
 negustor: Bună alegere.

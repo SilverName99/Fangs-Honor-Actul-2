@@ -14,6 +14,9 @@
 #   până dimineața, la 7), asteapta=21 (trece timpul până la ora aceea, fără somn), vinde=blana:3 (toate blănurile, cu 3
 #   monede bucata), jurnal=<un rând în jurnalul drumului> (fără „;” în el)
 #   o opțiune fără „ce urmează” și cu o discuție următoare trece direct la ea; fără discuție următoare, se închide
+# marfa=<cine>|<lucrul>|<cât cere pe unul>|<cât dă el pe unul>|<când>|<ce spune la întoarcere>
+#   un rând pentru fiecare lucru vândut sau cumpărat (formatul întreg, în Surse/Baum/dialoguri.txt). Le deschide o opțiune cu
+#   efectul „magazin”; la închidere, ce spune despre ultimul lucru luat, apoi discuția următoare
 
 # ---- Boierul, în curtea conacului ----
 discutie=boier|boier|fara=animale|Boierul Dobromir|Boierul ne privește lung, cu mâinile la spate. „Veniți din Baum, așadar. Eu sunt Dobromir și răspund de poșta regelui. De trei ori am trimis mesageri spre Altaris, cu vestea despre orci. Niciunul nu s-a întors: drumul mare e pândit.” Tace o clipă. „Vă dau un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi. Să ajungeți acolo unde ai mei n-au ajuns.”
@@ -85,11 +88,14 @@ optiune=tabla_dupa|Pleacă||||
 
 # ---- Hangița, la hanul de la drumul mare ----
 discutie=hangita|hangita||Berta|Berta, hangița, ne iese în prag cu o pâine caldă. „Mâncare pentru drum? Un pat? Sau vești?”
+optiune=hangita|Vrem mâncare pentru drum.|||magazin||hangita
+marfa=hangita|ratii|2|||Ne umple traistele cu pâine, brânză și carne uscată.
+# prada drumului (Assets/Scripts/Sat/Prada.cs): o cumpără și ea; cine are blănuri vede aici că se pot vinde
+optiune=hangita|Avem blană de lup de vânzare.||are=blana|magazin||hangita
+optiune=hangita|Avem piele de mistreț de vânzare.||are=piele|magazin||hangita
+marfa=hangita|blana||3||Berta întoarce blana pe dos și o miroase. „Bună de căptușit o manta. Dacă mai prindeți, aici să veniți.”
+marfa=hangita|piele||3||„Din asta ies două perechi de opinci. Trei monede bucata, nu mai mult.”
 optiune=hangita|(Îi arătăm steagul de la pod.)||semn=trofeu_steag;fara=steag_aratat|semn=steag_aratat;obiect=tocana:+3|Berta se uită la cârpa roșie, apoi la ușă. „Strângeți-l. Aici vin și de-ai lor, după bir.” Pe urmă pune pe masă o oală de tocană. „Asta e din partea casei. Pentru pod.”|hangita
-# prada drumului (Assets/Scripts/Sat/Prada.cs): rândurile apar doar cât e ceva de vândut
-optiune=hangita|Avem blană de lup de vânzare. (3 monede bucata)||are=blana|vinde=blana:3|Berta întoarce blana pe dos și o miroase. „Bună de căptușit o manta. Dacă mai prindeți, aici să veniți.”|hangita
-optiune=hangita|Avem piele de mistreț de vânzare. (3 monede bucata)||are=piele|vinde=piele:3|„Din asta ies două perechi de opinci. Trei monede bucata, nu mai mult.”|hangita
-optiune=hangita|Vrem 6 rații pentru drum. (12 monede)||monede=12|monede=-12;ratii=+6|Ne umple traistele cu pâine, brânză și carne uscată.|hangita
 optiune=hangita|Vrem să dormim aici, până dimineața. (8 monede)||monede=8;ora=7-6|monede=-8;somn|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
 optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„Colm? După seceriș. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Se uită afară, la brumă. „Mesagerii nu întârzie niciodată.”|hangita
 optiune=hangita|Ce se aude pe drumul mare?||||„Că nu mai vine nimeni dinspre apus. Negustorii ocolesc pe la nord, prin păduri. Iar noaptea câinii latră spre pădure, apoi tac.”|hangita

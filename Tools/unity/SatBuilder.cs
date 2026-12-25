@@ -121,9 +121,9 @@ public static class SatBuilder
             }
             int eq = line.IndexOf('=');
             string cheie = eq > 0 ? line.Substring(0, eq).Trim() : "";
-            if (cheie is "om" or "start" or "vorba" or "meniu" || r == null)
+            if (cheie is "om" or "start" or "vorba" or "meniu" or "marfa" || r == null)
             {
-                if (eq <= 0 || !(cheie is "om" or "start" or "vorba" or "meniu")) throw new Exception("not understood: " + Unde());
+                if (eq <= 0 || !(cheie is "om" or "start" or "vorba" or "meniu" or "marfa")) throw new Exception("not understood: " + Unde());
                 var f = F(line.Substring(eq + 1));
                 string C(int i) => i < f.Length ? f[i] : "";
                 switch (cheie)
@@ -132,6 +132,7 @@ public static class SatBuilder
                     case "start": p.starturi.Add(new PovesteaSat.Start { cine = C(0), cere = C(1), ramuri = C(2).Split(',').Select(x => x.Trim()).Where(x => x != "").ToList() }); break;
                     case "vorba": p.vorbe.Add(new PovesteaSat.Vorba { cine = C(0), cere = C(1), ramura = C(2) }); break;
                     case "meniu": p.meniuri.Add(new PovesteaSat.Meniu { cine = C(0), text = C(1), cere = C(2), efecte = C(3), ramura = C(4), semn = C(5) }); break;
+                    case "marfa": Marfa(f, p, Unde()); break;
                     default: throw new Exception("not understood: " + Unde());
                 }
                 continue;
@@ -200,6 +201,38 @@ public static class SatBuilder
                 if (p.RamuraCu(id) == null) throw new Exception($"start of {s.cine}: no branch {id}");
         foreach (var v in p.vorbe) if (p.RamuraCu(v.ramura) == null) throw new Exception($"vorba of {v.cine}: no branch {v.ramura}");
         foreach (var m in p.meniuri) if (!string.IsNullOrEmpty(m.ramura) && p.RamuraCu(m.ramura) == null) throw new Exception($"menu of {m.cine}: no branch {m.ramura}");
+    }
+
+    /// <summary>What someone sells or buys, a row for each thing (marfa=, in both files of talks; the format is at their
+    /// top): who, what (ratii, lemne, a food or a drink of Ratia, or a fight item by its name), his price, what he gives
+    /// for one, when, and what he says afterwards.</summary>
+    static void Marfa(string[] f, PovesteaSat p, string unde)
+    {
+        string C(int i) => i < f.Length ? f[i] : "";
+        int Bani(string s) => s == "" ? 0 : int.TryParse(s, NumberStyles.Integer, CI, out int n) && n > 0 ? n : throw new Exception($"„{s}” is not a price, at {unde}");
+        string id = C(1);
+        if (id == "") throw new Exception("goods without a name at " + unde);
+        if (id != "ratii" && id != "lemne" && Ratia.Al(id) == null) id = "obiect:" + id;
+        var m = new PovesteaSat.Marfa { cine = C(0), id = id, pret = Bani(C(2)), da = Bani(C(3)), cere = C(4), vorba = C(5) };
+        if (m.pret == 0 && m.da == 0) throw new Exception($"{m.cine} neither sells nor buys {C(1)}, at {unde}");
+        p.marfa.Add(m);
+    }
+
+    /// <summary>The goods and the talks hold together: each thing exists, whoever has goods has a choice that opens them
+    /// (the effect „magazin”) and the other way round, and the branch he goes on with is there.</summary>
+    static void VerificaMarfa(PovesteaSat p, FangsHonor.Lupta.ObiecteGrup obiecte)
+    {
+        bool Deschide(string efecte) => (efecte ?? "").Split(';').Any(x => x.Trim() == "magazin");
+        var cuMagazin = p.meniuri.Where(m => Deschide(m.efecte)).Select(m => m.cine)
+            .Concat(p.discutii.Where(d => d.optiuni.Any(o => Deschide(o.efecte))).Select(d => d.cine)).ToList();
+        foreach (var cine in cuMagazin)
+            if (p.marfa.All(m => m.cine != cine)) throw new Exception($"{cine} opens his goods, but has no marfa= row");
+        foreach (var m in p.marfa)
+        {
+            if (!cuMagazin.Contains(m.cine)) throw new Exception($"{m.cine} has goods, but none of his choices opens them (the effect magazin)");
+            if (m.id.StartsWith("obiect:") && (obiecte == null || !obiecte.obiecte.Any(o => o != null && "obiect:" + o.nume == m.id))) throw new Exception($"{m.cine} sells or buys something that is not there: {m.id.Substring(7)}");
+            if (m.vorba != "" && !m.vorba.Contains(' ') && p.RamuraCu(m.vorba) == null) throw new Exception($"{m.cine}, {m.id}: no branch {m.vorba}");
+        }
     }
 
     /// <summary>The missions (Surse/Baum/misiuni_baum.txt has the format at its top), kept in Assets/Resources/Misiuni.asset,
@@ -512,6 +545,7 @@ public static class SatBuilder
                     urmare = povF.Length > 5 ? povF[5] : "", apoi = povF.Length > 6 ? povF[6] : "",
                 });
             }
+            foreach (var povL in All(povFis, "marfa")) Marfa(F(povL), poveste, $"{fis}, marfa={povL}");
         }
         // the dialogues as in Act 1 (decided by the author, 19 December 2026): dialoguri=<file>, the portraits and the
         // frame (dialog_portrete=, dialog_chenar=), and how the act begins (inceput=<view>|<branch>)
@@ -541,7 +575,8 @@ public static class SatBuilder
             foreach (var povO in povD2.optiuni)
                 if (!string.IsNullOrEmpty(povO.apoi) && poveste.discutii.All(x => x.id != povO.apoi))
                     throw new Exception($"talk {povD2.id}: option „{povO.text}” goes on with no talk {povO.apoi}");
-        if (poveste.discutii.Count > 0) log.Append($"{poveste.discutii.Count} talks, {misiuni.Count} missions; ");
+        VerificaMarfa(poveste, ui.obiecte);
+        if (poveste.discutii.Count > 0) log.Append($"{poveste.discutii.Count} talks, {misiuni.Count} missions, {poveste.marfa.Count} goods; ");
 
         var sunete = All(spec, "sound").Select(F).ToDictionary(f => f[0]);
         foreach (var line in All(spec, "view"))

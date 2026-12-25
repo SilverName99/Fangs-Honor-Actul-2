@@ -61,6 +61,7 @@ namespace FangsHonor.Sat
         float m_Pulsa;
         Image m_Umbra, m_Ochi, m_OchiHalo;
         bool m_Ascuns;
+        CufarulSat m_Magazin;   // his goods, open over the talk
 
         // ---------------------------------------------------------------- starting and closing
 
@@ -383,6 +384,7 @@ namespace FangsHonor.Sat
 
         void Update()
         {
+            if (CufarulSat.Deschis != null || PanouMic.Deschis != null) return;   // his goods are open over the talk: the keys are theirs
             var kb = Keyboard.current;
             if (kb != null)
             {
@@ -438,6 +440,7 @@ namespace FangsHonor.Sat
                 if (b.StartsWith("vedere=")) m_DupaVedere = b.Substring(7).Trim();
                 if (b.StartsWith("lectie=")) m_DupaLectie = true;
                 if (b == "somn") Dormi();
+                if (b == "magazin") m_Magazin = CufarulSat.Magazinul(m_Ui, NumeAl(m_Om), m_P.PortretAl(m_Om, "normal"), m_P.MarfaLui(m_Om));
                 if (b.StartsWith("asteapta=")) Asteapta(b.Substring(9));
                 if (b == "pat") pat = true;
             }
@@ -480,6 +483,20 @@ namespace FangsHonor.Sat
             mz.AvanseazaOra(ore, 2.5f);
             int h = Mathf.RoundToInt(ore);
             m_Primite.Add((h < 1 ? "trece mai puțin de o oră" : h == 1 ? "trece o oră" : $"trec {HartaSectorului.Cate(h, "oră", "ore")}", false));
+        }
+
+        // the talk waits while his goods are open; then, what he says of the last thing bought or sold (null = nothing was)
+        IEnumerator AsteaptaMagazinul()
+        {
+            while (CufarulSat.Deschis != null) yield return null;
+            m_Continua = false;
+        }
+
+        string VorbaDupaMagazin()
+        {
+            string vorba = m_Magazin.Ultima?.vorba;   // (it is closed, but it still knows)
+            m_Magazin = null;
+            return string.IsNullOrEmpty(vorba) ? null : vorba;
         }
 
         void SpunePrimite()
@@ -571,6 +588,15 @@ namespace FangsHonor.Sat
                 m_InMeniu = false;
                 var ales = alegeri[m_Ales];
                 Efecte(ales.efecte);
+                if (m_Magazin != null)
+                {
+                    // back in his menu, with a word about what was bought (a branch, or the words themselves)
+                    yield return AsteaptaMagazinul();
+                    string vorba = VorbaDupaMagazin();
+                    r = vorba == null ? new PovesteaSat.Ramura()
+                        : m_P.RamuraCu(vorba) ?? new PovesteaSat.Ramura { replici = { new PovesteaSat.Replica { cine = m_Om, text = vorba } } };
+                    continue;
+                }
                 if (ales.inchide)
                 {
                     SpunePrimite();
@@ -625,10 +651,16 @@ namespace FangsHonor.Sat
                 yield return AsteaptaAlegerea();
                 var o2 = optiuni[m_Ales];
                 Efecte(o2.efecte);
-                SpunePrimite();
-                if (!string.IsNullOrEmpty(o2.urmare))
+                string urmare = o2.urmare;
+                if (m_Magazin != null)
                 {
-                    Arata(new PovesteaSat.Replica { cine = d.cine, text = o2.urmare }, null, Povestire(o2.urmare));
+                    yield return AsteaptaMagazinul();
+                    urmare = VorbaDupaMagazin() ?? "";
+                }
+                SpunePrimite();
+                if (!string.IsNullOrEmpty(urmare))
+                {
+                    Arata(new PovesteaSat.Replica { cine = d.cine, text = urmare }, null, Povestire(urmare));
                     yield return AsteaptaContinua();
                 }
                 d = string.IsNullOrEmpty(o2.apoi) ? null : m_P.discutii.FirstOrDefault(x => x.id == o2.apoi.Trim());

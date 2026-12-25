@@ -279,7 +279,7 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie). Forma, textele 
 - **Piesele puse pe Roderick sau pe Bram** se întorc în rucsac când pleacă din grup: la sosire și la „Rămâi în sat” (`Grupul.LaPlecare`, `Echipamentul.CeALasat`). Jurnalul o scrie. Ce era al omului de la început rămâne la el.
 - **Pe drumul văzut de aproape**:
   - cât e deschis un eveniment sau tabăra, și cât trec orele pierdute sau noaptea, Esc, clicul dreapta, „Înapoi” și harta mică nu mai duc pe hartă, iar „Înapoi” e ascuns;
-  - cu ceva deschis deasupra (cartea, inventarul, foaia rucsacului, „N-ai loc pentru…”), Esc și clicul dreapta închid cel mult acel lucru.
+  - cu ceva deschis deasupra (cartea, inventarul, „De luat”), Esc și clicul dreapta închid cel mult acel lucru.
 - **Replica de drum** se stinge odată cu harta: nu mai rămâne aprinsă după ce intri în sat.
 - **Pentru probe**: `_teste/revizie/unelte/unity/SosireTest.cs` (starea într-un rând, fețele de sus, un salt aproape de capătul drumului).
 
@@ -311,8 +311,8 @@ Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, pro
 | Fugă | 2 ore și 2 viață de fiecare om; de lupii de noapte, o rație în locul orelor |
 | Înfrângere | 2 rații și cel mult 10 monede; zorii zilei următoare, la ultimul loc de tabără (fără tabără încă: de unde a pornit drumul; la pod: pe malul dinspre Baum); fiecare cu cel puțin jumătate din viață și din armură |
 
-- **Prada care nu încape** în rucsac așteaptă, cu panoul „N-ai loc pentru...”.
-- **Blana și pielea sunt marfă**: nu intră în rații, se vând cu 3 monede bucata, toate deodată, negustorului din piața Baumului (`Surse/Baum/dialoguri_prada.txt`) și Bertei, la hanul din Rast (`Surse/Satuc/discutii.txt`).
+- **Prada care nu încape** în rucsac așteaptă pe foaia „De luat”, care se deschide singură.
+- **Blana și pielea sunt marfă**: nu intră în rații, se vând la magazin, cu 3 monede bucata, negustorului din piața Baumului (`Surse/Baum/dialoguri_prada.txt`) și Bertei, la hanul din Rast (`Surse/Satuc/discutii.txt`).
 - **Înapoi la ultima tabără** se numără ca o noapte a drumului, deci zilele tutorialului rămân potrivite.
 - **Lupii de noapte**: lupta se dă la ora 23 (`UrmariLupta.OraLupilor`), iar zorii se socotesc din seara taberei, oricât ar ține lupta.
 - **Vestea „După luptă”** stă pe panoul mic și pe drumul văzut de aproape, nu doar pe hartă. Vine doar când are ceva ce pagina luptei n-a spus (`Calatoria.Rezultat`): scena de după pod sau Tăietura largă învățată (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude).

@@ -114,11 +114,14 @@ namespace FangsHonor.Sat
             return true;
         }
 
-        /// <summary>Makes as many rations as can be made, each time of what there is most of; how many were made.</summary>
+        /// <summary>Makes as many rations as can be made, each time of what there is most of; how many were made. They are
+        /// given together, once the food made into them has left its places.</summary>
         public static int FaToate()
         {
             int n = 0;
-            while (Fa(Propune(null))) n++;
+            for (var r = Propune(null); SePoateFace(r); r = Propune(null), n++)
+                foreach (var a in r) s_Are[a] = Cate(a) - 1;
+            Rucsacul.Primeste("ratii", n);
             return n;
         }
 

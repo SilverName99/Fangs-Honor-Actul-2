@@ -93,7 +93,7 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | de om | la socoteli: „una de om pe zi” | pe personaj, personajul |
 | rucsac | locurile în care stau lucrurile: „Nu e loc în rucsac.”, „Ia în rucsac” | inventar (pentru locuri) |
 | Inventar (I) | fereastra | Inventarul |
-| Echipament | fereastra cu ce poartă fiecare; butonul și legătura spre ea | Echipamentul lui... |
+| Echipament | ce poartă fiecare, în jurul omului ales din inventar; legătura spre el | Echipamentul lui... |
 | Cartea (C): Grup, Abilități, Misiuni, Jurnal | cartea și paginile ei | Grupul, Abilitățile, Misiunile, Jurnalul |
 | Meniu | butonul și fereastra | Meniul |
 | Cufărul; „În cufăr” | cufărul din camera lui Vale | - |
@@ -109,6 +109,12 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Victorie!; Înfrângere | sfârșitul luptei | Victorie (fără semn) |
 | n-ai destule rații, n-ai destule monede | ce lipsește | nu aveți destule |
 | N-ai loc pentru...; Nu e loc în rucsac.; Cufărul e plin. | când nu mai încape | Nu e loc în inventar. |
+| De luat; are loc, n-are loc | ce n-a încăput în rucsac: titlul și ce scrie la fiecare lucru | - |
+| Ia-l, Lasă-l (Ia-o, Ia-le); Ia tot ce încape; Lasă aici | butoanele de acolo | - |
+| Pune-l, Dă-l jos (Pune-o, Pune-i) | butoanele unei piese de echipament | - |
+| Nepurtate | echipamentul pe care nu-l poartă nimeni; nu ține loc în rucsac | - |
+| Cumpără, Vinde | butoanele celui care vinde, cu suma: „Cumpără · 8 monede” | Magazin (e un loc din Baum) |
+| Obiecte de poveste | harta, scrisorile și ce nu se poate pierde, de la semnul de pânză din inventar | - |
 | Primești... | ce primești după o alegere | Primiți |
 | Ești aici.; Am ajuns. | fișa locului în care e grupul; sosirea | Sunteți aici, Ați ajuns |
 | Un clic: | în fișele de sub mouse („Un clic: în carte.”) | Clic pe... |

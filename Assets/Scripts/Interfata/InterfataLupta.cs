@@ -1747,7 +1747,7 @@ namespace FangsHonor.Interfata
         }
 
         /// <summary>What kind of ability it is, in a word or two: close by, from afar, on ours, on himself.</summary>
-        static string FelAbilitate(Abilitate a) =>
+        public static string FelAbilitate(Abilitate a) =>
             a.peSine ? "Pe sine" : a.peAliati ? "Pe aliați" : a.deDeparte ? "De la distanță" : "Corp la corp";
 
         const string k_Gri = "#a39a8c", k_Rosu = "#e2604a", k_Verde = "#a8e05a", k_Galben = "#f0cf6a", k_Otel = "#bcd6f2", k_Albastru = "#8fc4f0";

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using FangsHonor.Interfata;
 using FangsHonor.Lupta;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -11,191 +10,292 @@ using UnityEngine.UI;
 namespace FangsHonor.Sat
 {
     /// <summary>
-    /// The two sheets of things on the cabinet: the backpack's ("Rucsac"), the same at the chest and in the inventory, and
-    /// the chest's ("În cufăr"). The backpack's: how many places are taken of how many, the coins beside, what waits for a
-    /// place, the numbered places (a kind stretches over as many as it takes, ten in each), the gear nobody wears on a row
-    /// of its own (it takes no place), and the box at the bottom: the thing picked and what can be done with it, or, with
-    /// nothing picked, the rations. What is done, is done with the square picked, and it says exactly how many.
+    /// The things, in the frame of the inventory and of the shop (<see cref="Tava"/>). In the tray, always: the backpack with
+    /// its places (a kind stretches over as many as it takes, ten in each; the animals' beside, or their locks), the gear
+    /// nobody wears (it takes no place), the coins, the rations and the way out; at the left the one picked, what it is, what
+    /// changes if one presses, and its deed (FoileRucsacului.Cutia.cs). Over the plank, where it isn't the group
+    /// (<see cref="EchipamentulGrupului"/>): the chest (FoileRucsacului.Cufar.cs), what somebody sells
+    /// (FoileRucsacului.Marfa.cs), what waits for a place (FoileRucsacului.Asteapta.cs), or the story's things
+    /// (FoileRucsacului.Poveste.cs).
+    ///
+    /// One rule for the mouse, the same everywhere: the name shows under it, a click picks (again, or the right button, lets
+    /// go), a double click does what is usually done here, a drag moves.
     /// </summary>
-    public class FoileRucsacului
+    public partial class FoileRucsacului
     {
-        const float k = Dulapul.k;
-        const float k_Text = 16.5f;   // the smallest letters on the sheets
-        static Color Maro => Dulapul.Maro;
-        static Color MaroText => Dulapul.MaroText;
+        /// <summary>What stands behind the plank, or lies on it.</summary>
+        public enum Sus { Grupul, Cufar, Marfa, Asteapta }
 
-        readonly Dulapul m_D;
-        readonly bool m_CuCufar;
+        readonly Tava m_T;
+        readonly Sus m_Fel;
         readonly Action m_Refa;
 
+        /// <summary>The chosen one of the group: pieces can be put on him (null: nobody, as at the chest).</summary>
+        public Func<Grupul.Membru> Om;
+
+        /// <summary>Makes the square of a piece nobody wears one that can be dragged onto somebody.</summary>
+        public Action<Tava.Casuta, Echipamentul.Piesa, Echipamentul.Loc?, Sprite> DeTras;
+
+        /// <summary>The button at the right: its word and what it does.</summary>
+        public string Iesirea = "Închide";
+        public Action Iesi;
+
         Rucsacul.Lucru m_Ales;
-        bool m_AlesDinCufar;
+        bool m_AlesSus;                                   // picked over the plank
+        bool m_AlesSingur;                                // picked by the screen, not by a click (the first of the goods, or of what waits)
         int m_AlesLoc;                                    // which square of it (a kind over ten has more)
+        int m_Cate;                                       // how many of it are moved, bought or sold
         readonly List<string> m_Ratie = new List<string>();   // the food and the drink picked for the next ration
-        readonly ScrollRect[] m_Derulare = new ScrollRect[2];
-        readonly float[] m_Unde = new float[2];           // how far down each sheet was scrolled
-        RectTransform m_FoaieCufar, m_FoaieRucsac;
-        Image m_Fantoma;
+        readonly ScrollRect[] m_Derulare = new ScrollRect[3];   // the backpack, the gear nobody wears, that of the chest
+        readonly float[] m_Unde = new float[3];                 // how far down each was scrolled
 
-        public bool SeTrage => m_Fantoma != null;
+        /// <summary>One of his places is picked, with the piece on it or empty (then nothing else is picked).</summary>
+        public Echipamentul.Loc? LocAles { get; private set; }
 
-        /// <param name="refa">Draws the whole cabinet anew (after a move, a throw, a pick).</param>
-        public FoileRucsacului(Dulapul d, bool cuCufar, Action refa)
+        /// <summary>The piece of gear picked in the tray (null = none): the place it fits is lit on him.</summary>
+        public Echipamentul.Piesa PiesaAleasa => m_AlesSus ? null : m_Ales?.piesa;
+
+        public bool SeTrage => m_T.SeTrage;
+
+        /// <param name="refa">Draws the whole frame anew (after a move, a throw, a pick).</param>
+        public FoileRucsacului(Tava t, Sus fel, Action refa)
         {
-            m_D = d;
-            m_CuCufar = cuCufar;
+            m_T = t;
+            m_Fel = fel;
             m_Refa = refa;
         }
 
-        /// <summary>Nothing picked, the sheets at their top (the window opens anew).</summary>
+        /// <summary>Nothing picked, the lists at their top (the window opens anew).</summary>
         public void DeLaInceput()
         {
-            m_Ales = null;
-            m_Ratie.Clear();
-            m_Unde[0] = m_Unde[1] = 0f;
-            m_Derulare[0] = m_Derulare[1] = null;
+            Nimic();
+            m_Poveste = false;
+            m_Intrebare = null;
+            Array.Clear(m_Unde, 0, m_Unde.Length);
+            Array.Clear(m_Derulare, 0, m_Derulare.Length);
         }
 
-        /// <summary>Draws the backpack's sheet (and the chest's, at the chest), as things are now.</summary>
+        void Nimic()
+        {
+            m_Ales = null;
+            m_AlesSingur = false;
+            LocAles = null;
+            m_Ratie.Clear();
+        }
+
+        /// <summary>Lets go what is picked, and turns back from the story's things to the group (the right button); a question
+        /// is answered with its "no". False = there was nothing to let go.</summary>
+        public bool LasaAlesul()
+        {
+            if (m_Intrebare != null) Raspunde(null);
+            else if (m_Poveste) Intoarce();
+            else if ((m_Ales == null || m_AlesSingur) && !LocAles.HasValue && m_Ratie.Count == 0) return false;
+            else
+            {
+                Nimic();
+                m_Refa();
+            }
+            return true;
+        }
+
+        /// <summary>Draws the tray, and what is over the plank when it is not the group, as things are now.</summary>
         public void Deseneaza()
         {
+            m_Aprinsa = null;
+            m_Incercuite.Clear();
+            // what had no room goes in by itself once there is some (food made into rations, a thing thrown away, sold, put in
+            // the chest); where it lies on the plank, the player chooses
+            if (m_Fel != Sus.Asteapta) Rucsacul.IaCeIncape();
             // the lists stay where they were scrolled
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < m_Unde.Length; i++)
                 if (m_Derulare[i] != null) m_Unde[i] = m_Derulare[i].content.anchoredPosition.y;
-            // the one picked, as it is now (a ration made meanwhile leaves fewer in its square, or none)
-            if (m_Ales != null && m_Ales.piesa == null) m_Ales.cate = Mathf.Min(Rucsacul.PeLoc, CateAcum(m_Ales.id, m_AlesDinCufar) - m_AlesLoc * Rucsacul.PeLoc);
-            if (m_Ales != null && (m_Ales.cate <= 0 || !Lucrurile(m_AlesDinCufar).Any(x => x.id == m_Ales.id))) m_Ales = null;
+            // the one picked, as it is now (a ration made meanwhile leaves fewer in its square, or none); on the plank, where
+            // there are no places, a kind stands whole
+            if (m_Ales != null && m_Ales.piesa == null)
+                m_Ales.cate = Mathf.Min(m_AlesSus && m_Fel != Sus.Cufar ? int.MaxValue : Rucsacul.PeLoc, CateAcum(m_Ales.id, m_AlesSus) - m_AlesLoc * Rucsacul.PeLoc);
+            if (m_Ales != null && (m_Ales.cate <= 0 || !Lucrurile(m_AlesSus).Any(x => x.id == m_Ales.id))) m_Ales = null;
             m_Ratie.RemoveAll(a => Ratia.Cate(a) <= 0);
-            m_FoaieRucsac = Foaie(1358f, false);
-            if (m_CuCufar) m_FoaieCufar = Foaie(562f, true);
+
+            if (CuPoveste) m_T.Steagul(m_Poveste ? "Înapoi" : "Obiecte de", m_Poveste ? "la grup" : "poveste", Intoarce);
+            if (m_Poveste) Povestea();
+            else if (m_Fel == Sus.Cufar) Cufarul();
+            else if (m_Fel == Sus.Marfa) Marfa();
+            else if (m_Fel == Sus.Asteapta) Asteapta();
+            else m_T.Romb();
+            m_Foaie = Tava.Zona(m_T.fata, "Foaie Rucsac");
+            if (m_Fel == Sus.Grupul) m_Foaie.gameObject.AddComponent<TintaPiesa>();   // (a worn piece let go on any of its squares: off him)
+            Tava.Despart(m_Foaie, 471f);
+            Rucsac();
+            Nepurtate();
+            Tava.Despart(m_Foaie, 1599f);
+            Dreapta();
+            m_Arata = false;
+            if (m_Intrebare != null) Voalul();
+            m_Stanga = Tava.Zona(m_Foaie, "Descriere");
+            Stanga();
         }
 
-        static List<Rucsacul.Lucru> Lucrurile(bool dinCufar) => dinCufar ? Rucsacul.InCufar() : Rucsacul.InRucsac();
-        static int CateAcum(string id, bool dinCufar) => Lucrurile(dinCufar).Where(x => x.id == id).Sum(x => x.cate);
+        RectTransform m_Foaie, m_Stanga;   // the tray's sheet and, on it, the words at its left (drawn anew by themselves)
+        Tava.Casuta m_Aprinsa;             // the square of the one picked
+        readonly List<Tava.Casuta> m_Incercuite = new List<Tava.Casuta>();   // those ringed for its sake
+        bool m_Arata;                      // the one picked must be in sight, however its list was scrolled
 
-        // ---------------------------------------------------------------- a sheet
-
-        RectTransform Foaie(float x, bool cufar)
+        List<Rucsacul.Lucru> Lucrurile(bool sus) => (m_Fel, sus) switch
         {
-            var f = m_D.Foaie(cufar ? "Foaie Cufar" : "Foaie Rucsac", x, 875f);
-            const float pad = 100f * k, sus = 120f * k, jos = 110f * k, lat = Dulapul.LatimeFoaie - 2f * pad;
-            float y = sus;
+            (Sus.Cufar, true) => Rucsacul.InCufar(),
+            (Sus.Marfa, true) => DeVanzare(),
+            (Sus.Asteapta, true) => Rucsacul.DeLuat.Select(x => Rucsacul.Cu(x.id, x.cate)).ToList(),
+            _ => Rucsacul.InRucsac(),
+        };
 
-            // the header: the name in small capitals, the places taken beside it (red when there is none left), the
-            // coins at the right (they take no place), a line under them
-            var lucruri = cufar ? Rucsacul.InCufar() : Rucsacul.InRucsac();
-            int folosite = lucruri.Sum(l => l.Locuri), locuri = cufar ? Rucsacul.LocuriCufar : Rucsacul.Locuri;
-            var nume = m_D.Scrie(f, $"<smallcaps>{(cufar ? "În cufăr" : "Rucsac")}</smallcaps>", 46f * k, Maro, TextAlignmentOptions.BottomLeft, pad, y, lat, 34f, true);
-            float ln = nume.GetPreferredValues(nume.text, 600f, 60f).x;
-            var nr = m_D.Scrie(f, $"{folosite} / {locuri} {HartaSectorului.Unitatea(locuri, "loc", "locuri")}", 20f, folosite >= locuri ? Dulapul.Rosu : Maro, TextAlignmentOptions.BottomLeft, pad + ln + 16f, y, 200f, 32f, true);
+        int CateAcum(string id, bool sus) => Lucrurile(sus).Where(x => x.id == id).Sum(x => x.cate);
+
+        // ---------------------------------------------------------------- the backpack
+
+        // a kind over as many squares as it takes; what is only for selling comes last
+        static List<(Rucsacul.Lucru l, int loc)> Casutele(IEnumerable<Rucsacul.Lucru> lucruri)
+        {
+            var r = new List<(Rucsacul.Lucru, int)>();
+            foreach (var l in lucruri.Where(l => l.piesa == null).OrderBy(l => SemnulLui(l) == Folosinta.Marfa))
+                for (int i = 0; i < l.Casute; i++)
+                    r.Add((new Rucsacul.Lucru { id = l.id, nume = l.nume, text = l.text, icon = l.icon, cate = Mathf.Min(Rucsacul.PeLoc, l.cate - i * Rucsacul.PeLoc) }, i));
+            return r;
+        }
+
+        // the places on foot, twelve, six on a row; with an animal's, or with more things than places (what was hunted on the
+        // road), all of them smaller, on three rows: the backpack's four on a row, each animal's two under its name
+        void Rucsac()
+        {
+            const float x0 = Tava.XRucsac;
+            var p = Tava.Zona(m_Foaie, "Rucsacul");
+            var celule = Casutele(Rucsacul.InRucsac());
+            int locuri = Rucsacul.Locuri;
+            bool mici = locuri > Rucsacul.LocuriPeJos || celule.Count > locuri;
+            float l = Tava.Lat(m_T.Rand(p, "Rucsac", m_T.titlu, 29f, Tava.Aur, x0, Tava.YTitlu));
+            var nr = m_T.Rand(p, $"{celule.Count} / {locuri}", m_T.fb, 24f, celule.Count >= locuri ? Tava.Rosu : Tava.Crem, x0 + l + 14f, Tava.YTitlu);
             nr.name = "Locuri";
             nr.raycastTarget = true;
-            var lm = LaMouse.Pe(nr.gameObject);
-            lm.intra = () => m_D.Fisa("Locurile", $"{Rucsacul.PeLoc} bucăți dintr-un fel țin un loc. {(cufar ? "Echipamentul" : "Monedele și echipamentul")} nu țin loc.");
-            lm.iese = () => m_D.Fisa(null, null);
-            if (!cufar)
+            Card(nr.gameObject, "Locurile", $"{Rucsacul.PeLoc} bucăți dintr-un fel țin un loc. Monedele și echipamentul nu țin loc.");
+
+            void Una(RectTransform unde, int i, float x, float y, float d) =>
+                Casuta(unde, x, y, d, i < celule.Count ? celule[i].l : null, i < celule.Count ? celule[i].loc : 0, false, i >= locuri);
+
+            if (!mici)
             {
-                var m = m_D.Scrie(f, Grupul.Monede.ToString(), 20f, Maro, TextAlignmentOptions.BottomRight, pad, y, lat, 32f, true);
-                float lm2 = m.GetPreferredValues(m.text, 300f, 60f).x;
-                var ic = Ui.Imagine("Monede", f, m_D.ui.tema.iconMonede);
-                ic.preserveAspect = true;
-                Ui.Pune(ic.rectTransform, Vector2.up, new Vector2(1f, 1f), new Vector2(30f, 30f), new Vector2(pad + lat - lm2 - 7f, -y - 3f));
-                var lmm = LaMouse.Pe(ic.gameObject);
-                lmm.intra = () => m_D.Fisa("Monede", $"{HartaSectorului.Cate(Grupul.Monede, "monedă", "monede")} în pungă.");
-                lmm.iese = () => m_D.Fisa(null, null);
+                for (int i = 0; i < locuri; i++) Una(p, i, x0 + i % 6 * 118f, Tava.YLocuri + i / 6 * 118f, 110f);
+                // the two saddles, each with six more places, locked until the animal is here
+                float x = x0 + 700f;
+                foreach (var s in Seile.Toate.Reverse()) x = Inchisa(p, s, x, true) - 22f;
+                return;
             }
-            y += 34f + 10f * k;
-            m_D.Linie(f, pad, y, lat);
-            y += 22f * k;
-
-            // what waits for a place (Act 1's dashed row): "N-ai loc pentru…", "Ia-l", "Lasă-l"
-            if (!cufar)
-                foreach (var (id, cate) in Rucsacul.DeLuat.ToList())
-                    y += DeLuat(f, id, cate, pad, y, lat) + 22f * k;
-
-            // the box at the bottom: what is picked, or the rations; the list fills what is left above it
-            float hBox = Descriere(f, cufar, pad, jos, lat);
-            Lista(f, cufar, lucruri, locuri, pad, y, lat, Dulapul.InaltimeFoaie - jos - hBox - 12f - y);
-            return f;
+            const float d = 79f, pas = 84f, sus = Tava.YLocuri - 6f;
+            if (celule.Count > locuri)
+            {
+                int randuri = Mathf.Max(3, (celule.Count + 7) / 8);
+                var v = Vizor(p, 0, x0, sus, 8 * pas - 5f, 3 * pas - 5f, randuri * pas - 5f, pas);
+                for (int i = 0; i < celule.Count; i++) Una(v, i, i % 8 * pas, i / 8 * pas, d);
+                return;
+            }
+            int k = 0;
+            float xs = x0;
+            void Grup(int cate, int coloane)
+            {
+                for (int i = 0; i < cate; i++) Una(p, k++, xs + i % coloane * pas, sus + i / coloane * pas, d);
+                xs += coloane * pas - 5f + 21.5f;
+            }
+            Grup(Rucsacul.LocuriPeJos, 4);
+            foreach (var s in Seile.Toate)
+            {
+                if (!s.Are)
+                {
+                    Inchisa(p, s, xs, false);
+                    xs += 2f * pas + 16.5f;
+                    continue;
+                }
+                var ic = s.icon(m_T.ui.tema);
+                Tava.Desen(p, ic, Tava.Potrivit(ic, xs + 17f, Tava.YTitlu, 34f, 34f)).raycastTarget = true;
+                var t = m_T.Rand(p, s.nume, m_T.titlu, 23f, Tava.Aur, xs + 42f, Tava.YTitlu);
+                t.raycastTarget = true;
+                Card(t.gameObject, s.rand, s.text);
+                Grup(Rucsacul.LocuriSa, 2);
+            }
         }
 
-        // the numbered places, then the gear nobody wears; scrolled only when it doesn't fit, and then with a bar
-        void Lista(RectTransform f, bool cufar, List<Rucsacul.Lucru> lucruri, int locuri, float pad, float y, float lat, float inaltime)
+        // an animal not yet with the group: its head in the dark, a lock and the places it would bring; drawn up to x or from
+        // it, where it ends (begins) back
+        float Inchisa(RectTransform p, Seile.Sa s, float x, bool panaLaX)
         {
-            var vizor = Ui.Imagine("Grila", f, null, Color.clear);   // (an image, so the wheel is felt between the squares too)
-            Ui.Pune(vizor.rectTransform, Vector2.up, Vector2.up, new Vector2(lat + 4f, inaltime), new Vector2(pad, -y));
+            string text = $"+{Rucsacul.LocuriSa} locuri";
+            float lat = 40f + m_T.Lat(text, m_T.f, 21f), x0 = panaLaX ? x - lat : x;
+            var ic = s.icon(m_T.ui.tema);
+            Tava.Desen(p, ic, Tava.Potrivit(ic, x0 + 16f, Tava.YTitlu, 36f, 36f), Tava.Rgb(242, 236, 228));
+            Tava.Desen(p, m_T.ui.tema.lacat, Tava.Potrivit(m_T.ui.tema.lacat, x0 + 29f, Tava.YTitlu + 9f, 200f, 22f));
+            m_T.Rand(p, text, m_T.f, 21f, Tava.CremStins, x0 + 40f, Tava.YTitlu);
+            var z = Ui.Imagine("Sa", p, null, Color.clear);
+            Tava.La(z.rectTransform, x0 - 4f, Tava.YTitlu - 20f, lat + 8f, 42f);
+            Card(z.gameObject, s.titluInchis, s.inchis);
+            return panaLaX ? x0 : x0 + lat;
+        }
+
+        void Card(GameObject pe, string titlu, string text)
+        {
+            var lm = LaMouse.Pe(pe);
+            lm.intra = () => m_T.Fisa(titlu, text);
+            lm.iese = () => m_T.FaraFisa();
+        }
+
+        // ---------------------------------------------------------------- the gear nobody wears
+
+        void Nepurtate()
+        {
+            var p = Tava.Zona(m_Foaie, "Nepurtate");
+            TitluNepurtate(p, Tava.XNepurtate, Tava.YTitlu, 29f, 21f, 14f);
+            var piese = Rucsacul.InRucsac().Where(l => l.piesa != null).ToList();
+            bool mici = Rucsacul.Locuri > Rucsacul.LocuriPeJos || piese.Count > 6;   // (as large as the backpack's, while they fit)
+            if (mici) Piesele(p, piese, 1, Tava.XNepurtate, Tava.YLocuri - 6f, 79f, 84f, 4, 3, false);
+            else Piesele(p, piese, 1, Tava.XNepurtate, Tava.YLocuri, 110f, 118f, 3, 2, false);
+        }
+
+        void TitluNepurtate(RectTransform p, float x, float y, float marime, float mic, float gol)
+        {
+            float l = Tava.Lat(m_T.Rand(p, "Nepurtate", m_T.titlu, marime, Tava.Aur, x, y));
+            m_T.Rand(p, "nu țin loc", m_T.fi, mic, Tava.Crem, x + l + gol, y);
+        }
+
+        // so many squares in sight; more pieces than that are scrolled
+        void Piesele(RectTransform p, List<Rucsacul.Lucru> piese, int lista, float x, float y, float d, float pas, int col, int randuri, bool sus)
+        {
+            int toate = Mathf.Max(randuri, (piese.Count + col - 1) / col), care = m_Arata ? piese.FindIndex(l => EAles(l, 0, sus)) : -1;
+            if (care >= 0) m_Unde[lista] = Mathf.Clamp(m_Unde[lista], (care / col + 1 - randuri) * pas, care / col * pas);   // (just taken off somebody: in sight)
+            var v = toate > randuri ? Vizor(p, lista, x, y, col * pas - (pas - d), randuri * pas - (pas - d), toate * pas - (pas - d), pas) : null;
+            for (int i = 0; i < toate * col; i++)
+                Casuta(v ?? p, (v == null ? x : 0f) + i % col * pas, (v == null ? y : 0f) + i / col * pas, d, i < piese.Count ? piese[i] : null, 0, sus);
+        }
+
+        // where a list longer than its room is seen: the wheel moves it, a row at a notch, and the bar beside it
+        RectTransform Vizor(RectTransform p, int care, float x, float y, float w, float h, float tot, float rand)
+        {
+            const float afara = 5f;   // (a little of the light of the one picked; no more: the next row is as far)
+            var vizor = Ui.Imagine("Lista", p, null, Color.clear);   // (an image, so the wheel is felt between the squares too)
+            Tava.La(vizor.rectTransform, x - afara, y - afara, w + 2f * afara, h + 2f * afara);
             vizor.gameObject.AddComponent<RectMask2D>();
             var sr = vizor.gameObject.AddComponent<ScrollRect>();
             sr.horizontal = false;
             sr.movementType = ScrollRect.MovementType.Clamped;
             sr.inertia = false;
-            sr.scrollSensitivity = 30f;
+            sr.scrollSensitivity = rand / 6f;   // (a notch of the wheel is six of Unity's units)
             var cont = Ui.Nou("Continut", vizor.transform);
             cont.anchorMin = new Vector2(0f, 1f);
             cont.anchorMax = new Vector2(1f, 1f);
             cont.pivot = new Vector2(0.5f, 1f);
+            cont.sizeDelta = new Vector2(0f, tot + 2f * afara);
+            cont.anchoredPosition = new Vector2(0f, Mathf.Clamp(m_Unde[care], 0f, tot - h));
             sr.content = cont;
             sr.viewport = vizor.rectTransform;
-
-            var celule = new List<(Rucsacul.Lucru l, int loc)>();
-            foreach (var l in lucruri.Where(l => l.piesa == null))
-                for (int i = 0; i < l.Casute; i++)
-                    celule.Add((new Rucsacul.Lucru { id = l.id, nume = l.nume, text = l.text, icon = l.icon, cate = Mathf.Min(Rucsacul.PeLoc, l.cate - i * Rucsacul.PeLoc) }, i));
-
-            // the backpack's places on foot, then each saddle's under its name; the chest's all together
-            bool mici = cufar || locuri > Rucsacul.LocuriPeJos;
-            int col = mici ? 6 : 4;
-            float m = (mici ? 104f : 160f) * k, pas = m + (mici ? 12f : 16f) * k;
-            var randuri = new List<(string nume, int cate)>();
-            if (cufar) randuri.Add((null, locuri));
-            else
-            {
-                randuri.Add((null, Rucsacul.LocuriPeJos));
-                if (Povestea.Are("zimbrac")) randuri.Add(("Șaua zimbracului", Rucsacul.LocuriSa));
-                if (Povestea.Are("cal")) randuri.Add(("Șaua calului", Rucsacul.LocuriSa));
-            }
-            // more than there is room for (what was hunted or gathered on the road): shown too, after the last place
-            if (celule.Count > locuri) randuri[randuri.Count - 1] = (randuri[randuri.Count - 1].nume, randuri[randuri.Count - 1].cate + celule.Count - locuri);
-            float h = 0f;
-            int j = 0;
-            foreach (var (nume, cate) in randuri)
-            {
-                if (nume != null)
-                {
-                    m_D.Scrie(cont, $"<i>{nume}</i>", k_Text, MaroText, TextAlignmentOptions.BottomLeft, 0f, h - 2f, lat, 20f);
-                    h += 21f;
-                }
-                for (int i = 0; i < cate; i++, j++)
-                    Celula(cont, new Vector2(i % col * pas, -h - i / col * pas), m, j < celule.Count ? celule[j].l : null, j < celule.Count ? celule[j].loc : 0, cufar);
-                h += (cate + col - 1) / col * pas;
-            }
-
-            // the gear nobody wears, on Act 1's parchment squares: it takes no place
-            var piese = lucruri.Where(l => l.piesa != null).ToList();
-            bool sei = !cufar && locuri < Rucsacul.LocuriPeJos + 2 * Rucsacul.LocuriSa;
-            if (piese.Count > 0 || sei)
-            {
-                if (piese.Count > 0) m_D.Scrie(cont, "<i>Echipament nepurtat · nu ține loc</i>", k_Text, MaroText, TextAlignmentOptions.BottomLeft, 0f, h - 1f, lat, 20f);
-                if (sei) Sei(cont, lat, h - 1f);
-                h += 23f;
-                int cp = piese.Count > 6 ? 8 : 6;
-                float mp = cp == 6 ? 62f : 46f, pp = (lat - mp) / (cp - 1);
-                for (int i = 0; i < piese.Count; i++) Celula(cont, new Vector2(i % cp * pp, -h - i / cp * (mp + 6f)), mp, piese[i], 0, cufar);
-                h += (piese.Count + cp - 1) / cp * (mp + 6f);
-            }
-            h -= 5f;
-
-            cont.sizeDelta = new Vector2(0f, h);
-            bool deruleaza = h > inaltime + 1f;
-            sr.vertical = deruleaza;
-            int care = cufar ? 1 : 0;
             m_Derulare[care] = sr;
-            cont.anchoredPosition = new Vector2(0f, deruleaza ? Mathf.Clamp(m_Unde[care], 0f, h - inaltime) : 0f);
-            if (!deruleaza) return;
-            // the bar: a line of ink, with the part in sight thicker on it
-            var bara = Ui.Imagine("Derulare", f, null, new Color(90f / 255f, 60f / 255f, 30f / 255f, 0.3f));
-            Ui.Pune(bara.rectTransform, Vector2.up, Vector2.up, new Vector2(7f, inaltime), new Vector2(pad + lat + 9f, -y));
-            var maner = Ui.Imagine("Maner", bara.rectTransform, null, new Color(90f / 255f, 48f / 255f, 18f / 255f));
+            var bara = Ui.Imagine("Derulare", p, null, Tava.Rgb(150, 110, 60, 0.25f));
+            Tava.La(bara.rectTransform, x + w + 9f, y, 5f, h);
+            var maner = Ui.Imagine("Maner", bara.rectTransform, null, Tava.Rgb(196, 148, 80));
             Ui.Umple(maner.rectTransform);
             var sb = bara.gameObject.AddComponent<Scrollbar>();
             sb.transition = Selectable.Transition.None;
@@ -203,203 +303,60 @@ namespace FangsHonor.Sat
             sb.targetGraphic = maner;
             sb.handleRect = maner.rectTransform;
             sr.verticalScrollbar = sb;
+            var inauntru = Ui.Nou("Casute", cont);
+            Tava.La(inauntru, afara, afara, w, tot);
+            return inauntru;
         }
 
-        // the saddles still to come: the two animals with a lock, at the right of the row, and what opens them
-        void Sei(RectTransform p, float lat, float y)
+        // ---------------------------------------------------------------- the coins, the rations, the way out
+
+        void Dreapta()
         {
-            float x = lat;
-            foreach (var (semn, icon, titlu, text) in new[]
-            {
-                ("cal", m_D.ui.tema.iconCal, "Șaua calului", $"Încă {Rucsacul.LocuriSa} locuri, cu un cal."),
-                ("zimbrac", m_D.ui.tema.iconZimbrac, "Șaua zimbracului", $"Încă {Rucsacul.LocuriSa} locuri, cu zimbracul de la sătucul cu cai."),
-            })
-            {
-                if (Povestea.Are(semn)) continue;
-                x -= 50f;
-                var c = Ui.Imagine("Sa " + semn, p, null, Color.clear);
-                Ui.Pune(c.rectTransform, Vector2.up, Vector2.up, new Vector2(46f, 24f), new Vector2(x + 4f, -y));
-                foreach (var (sp, dx, s) in new[] { (icon, 0f, 24f), (m_D.ui.tema.lacat, 25f, 20f) })
-                {
-                    var ic = Ui.Imagine("Iconita", c.rectTransform, sp);
-                    ic.preserveAspect = true;
-                    ic.raycastTarget = false;
-                    Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(s, s), new Vector2(dx, 0f));
-                }
-                var lm = LaMouse.Pe(c.gameObject);
-                lm.intra = () => m_D.Fisa(titlu, text);
-                lm.iese = () => m_D.Fisa(null, null);
-            }
-        }
+            const float x = Tava.XDreapta, lat = 264f;
+            var p = Tava.Zona(m_Foaie, "Ratiile");
+            m_T.Monede(p, x, Tava.YTitlu, Monede(Grupul.Monede), 25f, 36f);
 
-        static bool EMerinde(Rucsacul.Lucru l) => l != null && l.piesa == null && Ratia.Al(l.id) is { Marfa: false };
-
-        // where a thing is used, in a word or two
-        static string Folos(Rucsacul.Lucru l)
-        {
-            if (l.piesa != null) return Echipamentul.NumeLoc[(int)l.piesa.loc].ToLowerInvariant() + (l.piesa.armura > 0 ? $" · +{l.piesa.armura} armură" : "");
-            if (l.id == "ratii" || l.id == "lemne") return "tabără";
-            if (l.id.StartsWith("obiect:")) return "luptă";
-            return Ratia.Al(l.id) is { } x ? (x.Marfa ? "marfă · de vânzare" : $"merinde · {x.Fel}") : "";
-        }
-
-        void Celula(RectTransform p, Vector2 pos, float m, Rucsacul.Lucru l, int loc, bool cufar)
-        {
-            // picked, or (in the inventory) one of the things of the next ration
-            bool ales = l != null && (m_Ales != null && m_Ales.id == l.id && m_AlesLoc == loc && m_AlesDinCufar == cufar || !cufar && loc == 0 && m_Ratie.Contains(l.id));
-            string piesa = l?.piesa != null ? "ui_slot_echipament" : "ui_slot";
-            var normal = FonturiActul1.Piesa(piesa);
-            var sub = FonturiActul1.Piesa(piesa + "_hover");
-            var c = Ui.Imagine("Loc", p, ales ? sub : normal, l == null ? new Color(1f, 1f, 1f, 0.6f) : Color.white);
-            Ui.Pune(c.rectTransform, Vector2.up, Vector2.up, new Vector2(m, m), pos);
-            if (l == null) return;
-            if (l.icon != null)
-            {
-                var ic = Ui.Imagine("Iconita", c.rectTransform, l.icon);
-                ic.preserveAspect = true;
-                ic.raycastTarget = false;
-                Ui.Umple(ic.rectTransform, m * 0.14f, m * 0.14f);
-            }
-            if (ales)
-            {
-                // the one picked is ringed, not only lit (the lit square alone is hard to tell from the others)
-                var inel = m_D.Cutie(c.rectTransform, "Ales", false, new Color(1f, 0.95f, 0.72f));
-                inel.GetComponent<Image>().pixelsPerUnitMultiplier = 1.5f;
-                Ui.Umple(inel, -2f, -2f);
-            }
-            if (l.piesa == null && l.cate > 1)
-            {
-                var t = m_D.Scrie(c.rectTransform, l.cate.ToString(), m > 70f ? 19f : 16f, Color.white, TextAlignmentOptions.BottomRight, true);
-                Ui.Umbra(t, 1f);
-                Ui.Umple(t.rectTransform, m * 0.1f, m * 0.06f);
-            }
-            var lm = LaMouse.Pe(c.gameObject);
-            lm.intra = () =>
-            {
-                if (!ales) c.sprite = sub;
-                if (!SeTrage) m_D.Fisa(l.nume + (l.cate > 1 ? $" ×{l.cate}" : ""), Folos(l));
-            };
-            lm.iese = () => { if (!ales) c.sprite = normal; m_D.Fisa(null, null); };
-            lm.clic = () => Alege(l, loc, cufar);
-            if (m_CuCufar)
-            {
-                var t = c.gameObject.AddComponent<Tras>();
-                t.foi = this;
-                t.lucru = l;
-                t.dinCufar = cufar;
-            }
-        }
-
-        // a click picks the square; again, it lets it go. Food or drink, in the inventory, is picked for the next ration
-        // too: another of its kind takes its place
-        void Alege(Rucsacul.Lucru l, int loc, bool cufar)
-        {
-            bool acelasi = m_Ales != null && m_Ales.id == l.id && m_AlesLoc == loc && m_AlesDinCufar == cufar;
-            m_Ales = acelasi ? null : l;
-            m_AlesDinCufar = cufar;
-            m_AlesLoc = loc;
-            if (acelasi) m_Ratie.Clear();
-            else if (!m_CuCufar && EMerinde(l))
-            {
-                string fel = Ratia.Al(l.id).fel;
-                m_Ratie.RemoveAll(a => Ratia.Al(a)?.fel == fel);
-                m_Ratie.Add(l.id);
-            }
-            m_Refa();
-        }
-
-        // ---------------------------------------------------------------- the box at the bottom
-
-        // Act 1's .detalii-inv: a fine border, round corners, a pale wash; the picture on the left; on its right the name,
-        // what it is and, at the bottom, what can be done (parchment buttons). Built from the bottom of the sheet; its
-        // height back.
-        float Descriere(RectTransform f, bool cufar, float pad, float jos, float lat)
-        {
-            var l = m_Ales != null && m_AlesDinCufar == cufar ? m_Ales : null;
-            const float px = 18f * k, py = 14f * k, ic = 110f * k;
-            var box = m_D.Cutie(f, "Descriere", false, new Color(90f / 255f, 60f / 255f, 30f / 255f, FonturiActul1.Voal(0.5f)));
-            float h;
-            if (l == null && cufar)
-            {
-                // nothing picked from the chest: only a line, which says that what is in it stays at home
-                h = 2f * py + m_D.Paragraf(box, "Ce lași aici rămâne acasă, în Baum. Trage lucrurile între rucsac și cufăr sau apasă pe ele.", k_Text, MaroText, false, 1.2f, lat - 2f * px, px, py);
-            }
-            else
-            {
-                m_D.Fond(box, new Color(1f, 245f / 255f, 220f / 255f, 0.35f));
-                var icon = l != null ? l.icon : Rucsacul.Icon("ratii");
-                if (icon != null)
-                {
-                    var im = Ui.Imagine("Iconita", box, icon);
-                    im.preserveAspect = true;
-                    im.raycastTarget = false;
-                    Ui.Pune(im.rectTransform, Vector2.up, Vector2.up, new Vector2(ic, ic), new Vector2(px, -py));
-                }
-                const float x = px + ic + 20f * k, y0 = py;
-                float w = lat - x - px, y = y0;
-                var butoane = new List<RectTransform>();
-                if (l == null) y = Ratii(box, w, x, y, butoane);
-                else
-                {
-                    y += m_D.Paragraf(box, $"{l.nume}{(l.cate > 1 ? $" ×{l.cate}" : "")}  <size=80%><color=#{Dulapul.Hex(MaroText)}>{Folos(l)}</color></size>", 32f * k, Maro, true, 1.15f, w, x, y) + 3f;
-                    if (!string.IsNullOrEmpty(l.text)) y += m_D.Paragraf(box, l.text, k_Text, MaroText, false, 1.2f, w, x, y);
-                    if (cufar) butoane.Add(m_D.ButonMic(box, "Ia în rucsac", () => Muta(l, true)));
-                    else
-                    {
-                        if (m_CuCufar) butoane.Add(m_D.ButonMic(box, "În cufăr", () => Muta(l, false)));
-                        else if (EMerinde(l)) y = RatiaAleasa(box, w, x, y, butoane);
-                        butoane.Add(m_D.ButonMic(box, "Aruncă", () => Arunca(l)));
-                    }
-                }
-                float hb = butoane.Count > 0 ? butoane.Max(b => b.sizeDelta.y) : 0f;
-                h = Mathf.Max(200f * k, Mathf.Max(py + ic, y + 6f + hb) + py);
-                float bx = x;
-                foreach (var b in butoane)
-                {
-                    Ui.Pune(b, Vector2.zero, Vector2.zero, b.sizeDelta, new Vector2(bx, py));
-                    bx += b.sizeDelta.x + 8f;
-                }
-            }
-            Ui.Pune(box, Vector2.zero, Vector2.zero, new Vector2(lat, h), new Vector2(pad, jos));
-            return h;
-        }
-
-        // nothing picked: the rations. How many there are and for how long, how many the road asks for, how many can be
-        // made and of what
-        float Ratii(RectTransform box, float w, float x, float y, List<RectTransform> butoane)
-        {
+            // how many there are, for how long, how many more can be made; and, under the mouse, how many the road asks for
+            var sac = Rucsacul.Icon("ratii");
+            var la = Tava.Potrivit(sac, x + 41f, 839f, 82f, 200f);
+            Tava.UmbraLui(p, sac, la, 4f, 0.77f);
+            Tava.Desen(p, sac, la);
             int oameni = Grupul.Membri.Count;
-            y += m_D.Paragraf(box, $"Rații: {Grupul.Ratii}  <size=80%><color=#{Dulapul.Hex(MaroText)}>grupul mănâncă {oameni} pe zi</color></size>", 32f * k, Maro, true, 1.15f, w, x, y) + 3f;
             string drum = TextDrum();
-            if (drum != null) y += m_D.Paragraf(box, drum, k_Text, MaroText, false, 1.2f, w, x, y);
+            bool lipsesc = drum != null && drum.Contains("<color=");   // (it says so in red)
+            m_T.Rand(p, HartaSectorului.Cate(Grupul.Ratii, "rație", "rații"), m_T.fb, 25f, lipsesc ? Tava.Rosu : Tava.Crem, x + 94f, 825f, 0f, lat - 94f);
+            m_T.Rand(p, $"se mănâncă {(oameni == 1 ? "una" : oameni.ToString())} pe zi", m_T.f, 20f, Tava.CremStins, x + 94f, 855f, 0f, lat - 92f);
             var intra = Ratia.CeIntra(out int ies);
-            y += m_D.Paragraf(box, ies > 0 ? $"Din merinde {(ies == 1 ? "iese o rație" : $"ies {ies}")}: {string.Join(" + ", intra.Select(kv => $"{kv.Value} {Ratia.Al(kv.Key).nume}"))}." : DeCeNu(), k_Text, MaroText, false, 1.2f, w, x, y);
-            Butoane(box, butoane, ies);
-            return y;
+            string din = string.Join(" + ", intra.Select(kv => $"{kv.Value} {Ratia.Al(kv.Key).nume}"));
+            m_T.Rand(p, ies == 0 ? DeCeNu() : ies == 1 ? "Din merinde mai iese una." : $"Din merinde mai ies {ies}.", m_T.f, 21f, Tava.CremStins, x, 899f, 0f, lat);
+            var z = Ui.Imagine("Ratii", p, null, Color.clear);
+            Tava.La(z.rectTransform, x, 802f, lat, 112f);
+            Card(z.gameObject, "Rații", string.Join("\n", new[] { drum, ies > 0 ? $"Din merinde {(ies == 1 ? "iese una" : $"ies {ies}")}: {din}." : null, $"O rație: {Ratia.TextReteta}." }.Where(s => s != null)));
+            m_T.Buton(p, "Fă rația", x, 922f, 128f, 44f, 21f, ies > 0 ? FaRatia : (Action)null);
+            var toate = m_T.Buton(p, ies > 0 ? $"Toate ({ies})" : "Toate", x + 136f, 922f, 128f, 44f, 21f, ies > 0 ? () => Facut(Ratia.FaToate()) : (Action)null);
+            if (ies > 0)
+            {
+                var lm = LaMouse.Pe(toate.gameObject);
+                lm.intra += () => m_T.Fisa($"Toate ({ies})", $"Intră {din}.");
+                lm.iese += () => m_T.FaraFisa();
+            }
+            m_T.Buton(p, Iesirea, x, Tava.YJos - 48f, lat, 48f, 24f, () => Iesi?.Invoke()).name = "Inchide";
         }
 
-        // a food or a drink picked: the ration it would make, the other half proposed by the game until it is picked too
-        float RatiaAleasa(RectTransform box, float w, float x, float y, List<RectTransform> butoane)
+        // (with nothing picked, or with a food or a drink, the game puts what is missing)
+        void FaRatia()
         {
-            var r = Ratia.Propune(m_Ratie);
-            bool poate = Ratia.SePoateFace(r);
-            y += m_D.Paragraf(box, poate ? $"<b>Rația: {string.Join(" + ", r.Select(a => Ratia.Al(a).nume))}.</b>" : DeCeNu(), k_Text, poate ? Maro : Dulapul.Rosu, false, 1.2f, w, x, y);
-            Ratia.CeIntra(out int ies);
-            Butoane(box, butoane, ies);
-            return y;
-        }
-
-        void Butoane(RectTransform box, List<RectTransform> butoane, int ies)
-        {
-            butoane.Add(m_D.ButonMic(box, "Fă rația", ies > 0 ? () => { if (Ratia.Fa(Ratia.Propune(m_Ratie))) Facut(1); } : null));
-            butoane.Add(m_D.ButonMic(box, ies > 0 ? $"Toate ({ies})" : "Toate", ies > 0 ? () => Facut(Ratia.FaToate()) : null));
+            if (Ratia.Fa(Ratia.Propune(m_Ratie))) Facut(1);
         }
 
         void Facut(int n)
         {
             m_Refa();
-            if (n > 0) m_D.Toast($"Ai făcut {HartaSectorului.Cate(n, "rație", "rații")}.");
+            if (n > 0) m_T.Toast($"Ai făcut {HartaSectorului.Cate(n, "rație", "rații")}. {FaraLoc}".TrimEnd());
         }
+
+        // what has no room (a ration just made, with every place taken): its own screen opens once this one closes
+        string FaraLoc => m_Fel == Sus.Asteapta || Rucsacul.DeLuat.Count == 0 ? null : $"N-ai loc pentru: {Rucsacul.TextDeLuat()}.";
 
         static string DeCeNu()
         {
@@ -411,102 +368,234 @@ namespace FangsHonor.Sat
         static string TextDrum()
         {
             int oameni = Grupul.Membri.Count;
-            string Cat(int cere, string macar = "") => Grupul.Ratii >= cere ? "" : $" <color=#{Dulapul.Hex(Dulapul.Rosu)}>{(cere - Grupul.Ratii == 1 ? "Lipsește" : "Lipsesc")} {macar}{(cere - Grupul.Ratii == 1 ? "una" : (cere - Grupul.Ratii).ToString())}.</color>";
+            string Rat(int n) => HartaSectorului.Cate(n, "rație", "rații").Replace(' ', '\u00a0');
+            string Cat(int cere, string macar = "") => Grupul.Ratii >= cere ? "" : $" <color=#{Tava.Hex(Tava.Rosu)}>{(cere - Grupul.Ratii == 1 ? "Lipsește" : "Lipsesc")} {macar}{(cere - Grupul.Ratii == 1 ? "una" : (cere - Grupul.Ratii).ToString())}.</color>";
             if (Calatoria.Activa)
             {
                 int cere = Mathf.Max(0, Calatoria.Plan.popasuri.Count - Calatoria.Popas) * oameni;
-                return cere > 0 ? $"Drumul mai cere {cere}.{Cat(cere)}" : null;
+                return cere > 0 ? $"Drumul mai cere {Rat(cere)}.{Cat(cere)}" : null;
             }
             if (HartaSectorului.DrumulPrivit is not { } d || d.nopti <= 0) return null;
             int unu = d.nopti * oameni, doi = d.noptiOcolis * oameni;
-            return doi > 0 ? $"{d.nume}: {unu} prin pod, {doi} pe ocoliș.{Cat(unu, "cel puțin ")}" : $"{d.nume}: drumul cere {unu}.{Cat(unu)}";
+            return doi > 0 ? $"{d.nume}: {Rat(unu)} prin pod, {doi} pe ocoliș.{Cat(unu, "cel puțin ")}" : $"{d.nume}: drumul cere {Rat(unu)}.{Cat(unu)}";
         }
 
-        // ---------------------------------------------------------------- what is done, with the square picked
+        // ---------------------------------------------------------------- a square
 
-        static string Scris(Rucsacul.Lucru l) => l.nume + (l.cate > 1 ? $" ×{l.cate}" : "");
+        static bool EMerinde(Rucsacul.Lucru l) => l != null && l.piesa == null && Ratia.Al(l.id) is { Marfa: false };
 
-        void Arunca(Rucsacul.Lucru l)
+        // what a thing is for
+        static Folosinta SemnulLui(Rucsacul.Lucru l) =>
+            l.piesa != null || l.id == "ratii" || l.id == "lemne" ? Folosinta.Niciuna : l.id.StartsWith("obiect:") ? Folosinta.Lupta : EMerinde(l) ? Folosinta.Merinde : Folosinta.Marfa;
+
+        // the sign on its square, only where it tells something: two kinds have the same name (the two breads), or whoever sells
+        // here buys it too
+        Folosinta CuSemn(Rucsacul.Lucru l) =>
+            m_Fel == Sus.Marfa && Da(l.id) > 0 ? Folosinta.Marfa : Rucsacul.InRucsac().Count(x => x.nume == l.nume) > 1 ? SemnulLui(l) : Folosinta.Niciuna;
+
+        static readonly string[] k_UndeSePoarta = { "cap", "haină", "pantaloni", "armă", "mâna a doua" };
+
+        // where a thing is used, in a word or two
+        static string Folos(Rucsacul.Lucru l)
         {
-            int raman = l.piesa != null ? 0 : Rucsacul.Cate(l.id) - l.cate;
-            PanouMic.Arata(m_D.ui.Panza, m_D.ui.tema.font, null, $"Arunci {Scris(l)}?{(raman > 0 ? $" Îți {(raman == 1 ? "rămâne" : "rămân")} {raman}." : "")} Nu se mai poate recupera.", true,
-                ("Aruncă", () =>
-                {
-                    Rucsacul.Arunca(l);
-                    m_Ales = null;
-                    m_Refa();
-                    m_D.Toast($"Ai aruncat {Scris(l)}.{(raman > 0 ? $" Mai ai {raman}." : "")}");
-                }), ("Păstrează", null));
+            if (l.piesa != null) return k_UndeSePoarta[(int)l.piesa.loc] + (l.piesa.armura > 0 ? $" · +{l.piesa.armura} armură" : "");
+            if (l.id == "ratii" || l.id == "lemne") return "tabără";
+            if (l.id.StartsWith("obiect:")) return "luptă";
+            return Ratia.Al(l.id) is { } x ? (x.Marfa ? "marfă · de vânzare" : $"merinde · {x.Fel}") : "";
         }
 
-        void Muta(Rucsacul.Lucru l, bool dinCufar)
+        /// <summary>The card at the mouse: a set's piece says how much of the set he wears.</summary>
+        public static string TextFisa(Rucsacul.Lucru l, Grupul.Membru om)
         {
-            int n = dinCufar ? Rucsacul.DinCufar(l) : Rucsacul.InCufar(l);
-            m_Ales = null;
-            m_Refa();
-            if (n == 0) m_D.Toast(dinCufar ? "Nu e loc în rucsac." : "Cufărul e plin.");
-            else if (n < l.cate) m_D.Toast($"{l.nume}: {(n == 1 ? "a încăput doar una" : $"au încăput doar {n}")} din {l.cate}.");
+            if (l.piesa?.set == null) return Folos(l);
+            int are = om != null ? Echipamentul.PieseSetVanator.Count(id => Echipamentul.Poarta(om, id)) : 0;
+            return $"{Folos(l)}\nDin {l.piesa.set}{(are > 0 ? $": {Prenume(om)} poartă {are} din {Echipamentul.PieseSetVanator.Length}" : "")}. Cu toate trei: +{Echipamentul.BonusSet} armură.";
         }
 
-        // ---------------------------------------------------------------- what waits for a place
-
-        // Act 1's .de-luat: a dashed border (2px dashed #8a6a3e, round 10), 14 × 18 of room, the sentence (26), then
-        // "Ia-l" and "Lasă-l" (Act 1's sheet buttons: 20 × 42 of room, Georgia 700 31)
-        float DeLuat(RectTransform f, string id, int cate, float pad, float y, float lat)
+        /// <param name="peste">It has no place of its own (more things than places).</param>
+        void Casuta(RectTransform p, float x, float y, float d, Rucsacul.Lucru l, int loc, bool sus, bool peste = false)
         {
-            string text = $"N-ai loc pentru: {Rucsacul.Nume(id)} ×{cate}. Aruncă sau mută ceva, apoi <nobr>{(cate == 1 ? "ia-l" : "ia-le")}</nobr>.";
-            const float px = 18f * k, py = 14f * k;
-            var chenar = m_D.Cutie(f, "De luat", true, new Color(138f / 255f, 106f / 255f, 62f / 255f));
-            float yy = py + m_D.Paragraf(chenar, text, 26f * k, Maro, false, 1.25f, lat - 2f * px, px, py) + 14f * k;
-            bool incape = Rucsacul.Incape(id, cate) > 0;
-            var ia = m_D.ButonMic(chenar, cate == 1 ? "Ia-l" : "Ia-le", !incape ? null : () =>
+            if (l == null)
             {
-                Rucsacul.IaDeLuat(id);
-                bool rest = Rucsacul.DeLuat.Any(x => x.id == id);
-                m_Refa();
-                if (rest) m_D.Toast("Tot nu e loc.");
-            }, 31f * k, 42f * k, 20f * k);
-            Ui.Pune(ia, Vector2.up, Vector2.up, ia.sizeDelta, new Vector2(px, -yy));
-            if (!incape) LaMouse.Pe(ia.gameObject).clic = () => m_D.Toast("Tot nu e loc.");   // Act 1's faded button says why
-            var lasa = m_D.ButonMic(chenar, cate == 1 ? "Lasă-l" : "Lasă-le", () => { Rucsacul.LasaDeLuat(id); m_Refa(); }, 31f * k, 42f * k, 20f * k);
-            Ui.Pune(lasa, Vector2.up, Vector2.up, lasa.sizeDelta, new Vector2(px + ia.sizeDelta.x + 14f * k, -yy));
-            float h = yy + Mathf.Max(ia.sizeDelta.y, lasa.sizeDelta.y) + py;
-            Ui.Pune(chenar, Vector2.up, Vector2.up, new Vector2(lat, h), new Vector2(pad, -y));
-            return h;
+                m_T.Loc(p, "Loc", x, y, d, null, 0f, false, false);
+                return;
+            }
+            bool ales = EAles(l, loc, sus);
+            // an empty place of his is picked: the pieces that fit it are ringed, the others fade
+            bool potrivita = l.piesa != null && LocGol is { } gol && l.piesa.loc == gol, stinsa = l.piesa != null && LocGol.HasValue && !potrivita;
+            var c = m_T.Loc(p, "Loc", x, y, d, l.icon, l.piesa != null ? 0.8f : d > 95f ? 0.78f : 0.84f, true, ales, stinsa ? 0.35f : 1f, l.piesa == null ? l.cate : 0);
+            if (ales) m_Aprinsa = c;
+            m_T.Semn(c, l.piesa != null ? Folosinta.Niciuna : CuSemn(l), m_Fel == Sus.Marfa && !sus ? Da(l.id) : 0);
+            // (the other half of the next ration)
+            if (potrivita || !ales && !sus && loc == 0 && m_Ratie.Contains(l.id))
+            {
+                c.Incercuieste();
+                m_Incercuite.Add(c);
+            }
+            if (peste) c.fond.color = Tava.Rgb(255, 170, 150);
+            var lm = LaMouse.Pe(c.rt.gameObject);
+            lm.intra = () =>
+            {
+                if (SeTrage) return;
+                c.Rama(true);
+                if (!ales) m_T.Fisa(Scris(l), TextFisa(l, Om?.Invoke()));   // (of the one picked, the words at the left say more)
+            };
+            lm.iese = () =>
+            {
+                c.Rama(false);
+                m_T.FaraFisa();
+            };
+            lm.clic = () => Clic(l, loc, sus);
+            if (m_Fel == Sus.Grupul)
+            {
+                if (l.piesa != null && !m_Poveste) DeTras?.Invoke(c, l.piesa, null, l.icon);
+            }
+            else if (m_Fel == Sus.Cufar || l.piesa == null) TragereIntre(c, l, loc, sus);
         }
 
-        // ---------------------------------------------------------------- dragging between the sheets (at the chest)
+        // ---------------------------------------------------------------- the clicks
+
+        // a double click is counted here, not by the object clicked: the square is drawn anew after the first one
+        const float k_Dublu = 0.35f;
+        string m_UltimulClic;
+        float m_CandClic = -1f;
+
+        bool Dublu(string pe)
+        {
+            bool da = pe == m_UltimulClic && Time.unscaledTime - m_CandClic < k_Dublu;
+            m_UltimulClic = da ? null : pe;
+            m_CandClic = Time.unscaledTime;
+            return da;
+        }
+
+        float m_CandFapta = -1f;
+
+        void Clic(Rucsacul.Lucru l, int loc, bool sus)
+        {
+            if (Dublu($"{sus}:{l.id}:{loc}"))
+            {
+                m_CandFapta = Time.unscaledTime;
+                Fapta(l, sus);
+            }
+            // (double clicks one after another, to buy more: the first click of the next one doesn't let go what is picked; nor
+            // does the click with which a thing picked up is let go in its own square)
+            else if (!EAles(l, loc, sus) || !SeTrage && Time.unscaledTime - m_CandFapta > 2f * k_Dublu) Alege(l, loc, sus);
+        }
+
+        bool EAles(Rucsacul.Lucru l, int loc, bool sus) => m_Ales != null && m_Ales.id == l.id && m_AlesLoc == loc && m_AlesSus == sus;
+
+        // a click picks the square; again, it lets it go. Food or drink, in the backpack, is picked for the next ration too:
+        // another of its kind takes its place
+        void Alege(Rucsacul.Lucru l, int loc, bool sus)
+        {
+            bool acelasi = EAles(l, loc, sus);
+            LocAles = null;
+            m_AlesSingur = false;
+            m_Ales = acelasi ? null : l;
+            m_AlesSus = sus;
+            m_AlesLoc = loc;
+            m_Cate = m_Fel == Sus.Marfa && sus ? 1 : l.cate;   // (bought from one up; moved or sold, the whole square)
+            if (l.piesa != null) m_Poveste = false;            // (somebody has to be seen wearing it)
+            if (acelasi || SeMuta || sus || !EMerinde(l) || Da(l.id) > 0) m_Ratie.Clear();   // (something else picked: no food stays ringed beside it)
+            else
+            {
+                string fel = Ratia.Al(l.id).fel;
+                m_Ratie.RemoveAll(a => Ratia.Al(a)?.fel == fel);
+                m_Ratie.Add(l.id);
+            }
+            m_Refa();
+        }
+
+        // things only go over the plank and back (the chest, what waits)
+        bool SeMuta => m_Fel is Sus.Cufar or Sus.Asteapta;
+
+        // what a double click does here (what loses something, "Aruncă", has none)
+        void Fapta(Rucsacul.Lucru l, bool sus)
+        {
+            if (SeMuta && (l.piesa == null || m_Fel == Sus.Cufar)) Muta(l, sus);
+            else if (m_Fel == Sus.Marfa && sus) Ia(l.id, 1);
+            else if (m_Fel == Sus.Marfa && Da(l.id) > 0) Vinde(l.id, 1);
+            else if (l.piesa != null && Om != null) PunePeEl(l.piesa);
+        }
+
+        /// <summary>A click on one of his places: picks it, with its piece or empty; again, lets it go. A double click on a
+        /// piece takes it off.</summary>
+        public void ClicPeLoc(Echipamentul.Loc loc)
+        {
+            bool dublu = Dublu("loc:" + loc);
+            if (SeTrage && LocAles == loc) return;   // (picked up and let go in its own place: it stays the one picked)
+            if (dublu)
+            {
+                if (Echipamentul.Purtat(Om(), loc) is { fixa: false }) DaJos(loc);
+                return;
+            }
+            bool acelasi = LocAles == loc;
+            Nimic();
+            if (!acelasi) LocAles = loc;
+            m_Refa();
+        }
+
+        /// <summary>Picks one of his places, without drawing (a piece was just let go on him).</summary>
+        public void AlegeLocul(Echipamentul.Loc loc)
+        {
+            Nimic();
+            LocAles = loc;
+        }
+
+        // his place picked, when it is empty
+        Echipamentul.Loc? LocGol => LocAles is { } l && Om?.Invoke() is { } om && Echipamentul.Purtat(om, l) == null ? l : (Echipamentul.Loc?)null;
+
+        // ---------------------------------------------------------------- dragging between the tray and what is over it
+
+        // a square let go on the other side: all of it, or as many as the number at the left says when it is the one picked
+        void Trasa(Rucsacul.Lucru l, int loc, bool deSus)
+        {
+            bool ales = EAles(l, loc, deSus);
+            if (SeMuta) Muta(ales ? Bucati(l, m_Cate) : l, deSus);
+            else if (deSus) Ia(l.id, ales ? m_Cate : 1);
+            else Vinde(l.id, ales ? m_Cate : 1);
+        }
+
+        void TragereIntre(Tava.Casuta c, Rucsacul.Lucru l, int loc, bool sus)
+        {
+            if (l.icon == null || m_Intrebare != null) return;
+            var t = c.rt.gameObject.AddComponent<Tras>();
+            t.foi = this;
+            t.lucru = l;
+            t.casuta = c;
+            t.loc = loc;
+            t.deSus = sus;
+        }
 
         class Tras : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
         {
             public FoileRucsacului foi;
             public Rucsacul.Lucru lucru;
-            public bool dinCufar;
+            public Tava.Casuta casuta;
+            public int loc;
+            public bool deSus;
 
             public void OnBeginDrag(PointerEventData e)
             {
-                foi.m_D.Fisa(null, null);
-                foi.m_Fantoma = Ui.Imagine("Fantoma", foi.m_D.root, lucru.icon, new Color(1f, 1f, 1f, 0.85f));
-                foi.m_Fantoma.preserveAspect = true;
-                foi.m_Fantoma.raycastTarget = false;
-                foi.m_Fantoma.rectTransform.sizeDelta = new Vector2(64f, 64f);
-                OnDrag(e);
+                if (e.button != PointerEventData.InputButton.Left) return;   // (the right one lets go what is picked)
+                foi.m_T.Ridica(lucru.icon);
+                casuta.Ridicata(true);
+                foi.m_T.Duce(e);
             }
 
-            public void OnDrag(PointerEventData e)
-            {
-                if (foi.m_Fantoma == null) return;
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(foi.m_D.root, e.position, e.pressEventCamera, out var p);
-                foi.m_Fantoma.rectTransform.anchoredPosition = p;
-            }
+            public void OnDrag(PointerEventData e) => foi.m_T.Duce(e);
 
             public void OnEndDrag(PointerEventData e)
             {
-                if (foi.m_Fantoma != null) Destroy(foi.m_Fantoma.gameObject);
-                foi.m_Fantoma = null;
-                var tinta = dinCufar ? foi.m_FoaieRucsac : foi.m_FoaieCufar;
-                if (tinta != null && RectTransformUtility.RectangleContainsScreenPoint(tinta, e.position, e.pressEventCamera)) foi.Muta(lucru, dinCufar);
+                if (e.button != PointerEventData.InputButton.Left) return;
+                bool seDucea = foi.m_T.SeTrage;
+                foi.m_T.LasaJos();
+                casuta.Ridicata(false);   // (refused, it is whole again; done, everything is drawn anew)
+                if (seDucea && foi.m_T.PesteTava(e) == deSus) foi.Trasa(lucru, loc, deSus);
             }
+
+            // (the window closed with it in hand)
+            void OnDisable() => foi.m_T.LasaJos();
         }
     }
 }

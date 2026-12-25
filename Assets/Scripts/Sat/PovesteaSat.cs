@@ -183,6 +183,21 @@ namespace FangsHonor.Sat
             public string cine, text, cere, efecte, ramura, semn;
         }
 
+        /// <summary>What someone sells or buys (marfa=, beside his talk): a row for each thing. The effect "magazin" of a
+        /// choice opens them on the shop's plank (CufarulSat).</summary>
+        [Serializable]
+        public class Marfa
+        {
+            public string cine;
+            [Tooltip("Ce: ratii, lemne, o merinde (paine, apa...) sau obiect:<numele unui obiect de luptă>.")]
+            public string id;
+            [Tooltip("Cât cere pe una (0 = n-o vinde); cât dă el pe una (0 = n-o cumpără).")]
+            public int pret, da;
+            public string cere;
+            [Tooltip("Ce spune la întoarcere, dacă asta a fost ultima cumpărată sau vândută: o ramură sau chiar vorbele.")]
+            public string vorba;
+        }
+
         [Serializable]
         public class Portret
         {
@@ -195,6 +210,7 @@ namespace FangsHonor.Sat
         public List<Start> starturi = new List<Start>();
         public List<Vorba> vorbe = new List<Vorba>();
         public List<Meniu> meniuri = new List<Meniu>();
+        public List<Marfa> marfa = new List<Marfa>();
         public List<Portret> portrete = new List<Portret>();
 
         [Header("Chenarul dialogului (din Actul 1)")]
@@ -206,6 +222,10 @@ namespace FangsHonor.Sat
 
         public Om OmCu(string id) => oameni.FirstOrDefault(o => o.id == id);
         public Ramura RamuraCu(string id) => ramuri.FirstOrDefault(r => r.id == id);
+
+        /// <summary>What someone sells and buys now; of two rows for the same thing, the first that holds.</summary>
+        public List<Marfa> MarfaLui(string cine) =>
+            marfa.Where(m => m.cine == cine && Povestea.Indeplinite(m.cere)).GroupBy(m => m.id).Select(g => g.First()).ToList();
 
         /// <summary>Someone's portrait for a feeling (or his usual one; null = none).</summary>
         public Sprite PortretAl(string cine, string emotie)

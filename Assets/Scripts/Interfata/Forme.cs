@@ -29,19 +29,13 @@ namespace FangsHonor.Interfata
         /// dark inside of Act 1's dialogue frame: border-radius 16px).</summary>
         public readonly Sprite rotunjit = Rotunjit(16);
 
-        /// <summary>A rounded outline, drawn at twice Act 1's size (radius 12, line 2: the box of the thing picked in the
-        /// inventory, border: 2px solid), sliced.</summary>
-        public readonly Sprite chenar = Chenar(24, 4, 0, 0);
+        /// <summary>A rounded outline, drawn at twice Act 1's size (radius 12, line 2: border: 2px solid), sliced.</summary>
+        public readonly Sprite chenar = Chenar(24, 4);
 
-        /// <summary>The same, dashed (radius 10, line 2, a dash of 6 every 12: the row of what didn't fit, border: 2px
-        /// dashed), for Image.Type.Tiled: the straight edges repeat their dash, the corners stay whole.</summary>
-        public readonly Sprite chenarPunctat = Chenar(20, 4, 24, 12);
-
-        static Sprite Chenar(int r, int t, int perioada, int linie)
+        static Sprite Chenar(int r, int t)
         {
             int b = r + 1;   // the corner's slice
-            int mij = perioada > 0 ? perioada : 2;
-            int n = 2 * b + mij;
+            int n = 2 * b + 2;
             var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "Chenar", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             var px = new Color32[n * n];
             for (int y = 0; y < n; y++)
@@ -58,17 +52,6 @@ namespace FangsHonor.Interfata
                     }
                     else sdf = -Mathf.Min(Mathf.Min(fx, n - fx), Mathf.Min(fy, n - fy));
                     float a = Mathf.Clamp01(Mathf.Clamp01(0.5f - sdf) - Mathf.Clamp01(0.5f - (sdf + t)));
-                    // the dashes, on the middle strip of each side (the part that repeats); the corners whole
-                    if (perioada > 0 && a > 0f)
-                    {
-                        bool sus = fx >= b && fx <= n - b, lat = fy >= b && fy <= n - b;
-                        if (sus || lat)
-                        {
-                            float poz = (sus ? fx : fy) - b - (perioada - linie) / 2f;   // the dash in the strip's middle
-                            float d = Mathf.Min(poz, linie - poz);
-                            a *= Mathf.Clamp01(d + 0.5f);
-                        }
-                    }
                     px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255));
                 }
             tex.SetPixels32(px);

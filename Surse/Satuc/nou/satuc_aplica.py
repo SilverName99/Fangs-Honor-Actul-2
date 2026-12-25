@@ -14,7 +14,8 @@ What it does, in this order (the same, in words, with every exact line: Surse/Sa
     3. moves the present pictures of the map and of the places to Surse/Satuc/vechi2/ and copies the new ones in their place;
     4. writes the hamlet's seven specs from Surse/Satuc/nou/*_nou.txt, with the paths of their new home, and its walkers' file;
     5. adds the rows of sat.txt, program.txt, portrete.txt and discutii.txt, and the picture of the hamlet's card;
-    6. makes the two changes in the code: the shadow under people's feet, and the night that no longer lets the day through.
+    6. makes the two changes in the code: the shadow under people's feet, and the night that no longer lets the day through;
+    7. brings the hamlet's README up to date (its table, and that the new pictures are in the game).
 
 It never deletes a picture and never runs git, Unity or the image tools. Every place in a text file must be found exactly
 once: if one is not, it says which, and nothing at all is written. What is there already is said and left alone, so it can
@@ -119,6 +120,7 @@ ARANJARE = ('satuc_nou.aranjare.txt', f'{VIU}/satuc.aranjare.txt', ' La integrar
 # ------------------------------------------------------------------------------------------------ the changes in text files
 # (the file, what it is, the text of now, the text of after); a changed talk is marked with 'texte'
 F_SAT, F_PRO, F_POR, F_DIS = 'Surse/Baum/sat.txt', 'Surse/Baum/program.txt', 'Surse/Dialog/portrete.txt', f'{VIU}/discutii.txt'
+F_CIT = f'{VIU}/README.md'
 F_CON, F_PER, F_ZIN = 'Tools/unity/SatBuilder.cs', 'Assets/Scripts/Sat/PersonajSat.cs', 'Assets/Scripts/Sat/ZiNoapte.cs'
 
 
@@ -142,7 +144,9 @@ R_RAMAS = 'discutie=arcasa_ramas|arcasa|semn=arcasa_ramane|Tessa|Trage mai depar
 
 SCHIMBARI = [
     (F_SAT, "the inn's hall, a view of its own", *dupa(R_CONAC, 'view=han_sala|Sala hanului|han|Surse/Satuc/han_sala.txt|Assets/Art/Satuc/HanSala|1\n')),
-    (F_SAT, "the hall's sound", *dupa(R_SUNET, 'sound=han_sala|Assets/Audio/Baum/ambianta/casa.mp3|Assets/Audio/Baum/ambianta/casa.mp3|1|1|0|0||\n')),
+    (F_SAT, "the hall's sound: the fire, and the music one already hears from the yard, a little louder", *dupa(
+        R_SUNET, 'sound=han_sala|Assets/Audio/Baum/ambianta/casa.mp3|Assets/Audio/Baum/ambianta/casa.mp3|1|1|0|0|'
+                 'Assets/Audio/Baum/ambianta/taverna_muzica.mp3|0.5\n')),
 
     (F_PRO, 'who is at the inn, in the yard and in the hall', *dupa(R_HAN, '''\
 p=han|19:00|21:00|Bătrânul Odo mănâncă în sală.|fara=dar_promis
@@ -201,6 +205,31 @@ optiune=arcasa_la_vatra|La revedere.||||
 discutie=arcasa_ramas_la_vatra|arcasa|semn=arcasa_ramane;ora=19-22|Tessa|Își vede mai departe de săgeți, fără să ridice ochii.
 optiune=arcasa_ramas_la_vatra|La revedere.||||
 ''' + R_RAMAS),
+]
+
+DOC = [
+    (F_CIT, 'the hamlet made like Baum is in the game',
+     '**Sătucul refăcut „ca Baumul”** (imagini noi, 24 decembrie 2026; propus de Claude) se pregătește în `nou/` și **nu e încă în joc**: '
+     'jocul folosește imaginile descrise aici. Cum intră: `nou/integrare.md`.',
+     '**Sătucul e refăcut „ca Baumul”** (cerut de autor, 22 decembrie 2026; imaginile, alese de Claude): o hartă goală cu șase piese, cinci '
+     'locuri de aproape, sala hanului, oamenii la treabă și portretele lor. Cum s-a făcut fiecare imagine: `nou/README.md`. Cum a intrat în '
+     'joc și cum se scoate: `nou/integrare.md`. Imaginile de dinainte sunt în `vechi2/`.'),
+    (F_CIT, 'the table: Berta in the yard', '| Hanul de la drumul mare | `han.txt` | Berta, hangița, 6–23 |',
+     '| Hanul de la drumul mare | `han.txt` | Berta, hangița, 6–11 (apoi în sală) |'),
+    (F_CIT, 'the table: the hall, and Tessa', '| Casa mesagerilor | `posta.txt` | Tessa, arcașa, 7–19 |',
+     '| Sala hanului | `han_sala.txt` | Berta, 11–23, la tejghea; Odo, 19–21, la masă; Tessa, 19–22, lângă vatră | ca la han; se intră pe ușa '
+     'din stânga a hanului, iar de la 23 la 6 e încuiată |\n| Casa mesagerilor | `posta.txt` | Tessa, arcașa, 7–19 (apoi în sală) |'),
+    (F_CIT, 'the table: Odo', '| Bătrânul Odo, grăjdarul, 5–21 | misiunea cailor; noaptea (21–5), la gardul țarcului, se pândesc urmele |',
+     '| Bătrânul Odo, grăjdarul, 5–19 (apoi la masă, în sală) | misiunea cailor; noaptea (21–5), la gardul cailor, se pândesc urmele |'),
+    (F_CIT, 'the table: the well and the road west', *dupa(
+        '| Curtea boierului | `conac.txt` | Boierul Dobromir, 8–20 | calul, zimbracul și scrisoarea |\n',
+        '| Fântâna de la răscruce | pe hartă | nimeni | jgheabul și stâlpul birului, la clic |\n'
+        '| Drumul mare, spre apus | pe hartă | nimeni | încă nimic: de aici se va pleca spre Altaris |\n')),
+    (F_CIT, 'which pictures the old part is about', '## Arta\n\n- **Harta**: `harta/harta.png`',
+     '## Arta\n\n**În joc sunt imaginile refăcute ca în Baum** (`nou/README.md`, cu rețetele și creditele lor). Ce urmează, până la „Fără '
+     'Kaia”, e istoria celor de dinainte, care sunt acum în `vechi2/`.\n\n- **Harta**: `harta/harta.png`'),
+    (F_CIT, "the bench's outline", 'are conturul tras pe imaginea de acum a hanului. La hanul nou, din `nou/`, conturul se trage din nou.',
+     'are conturul tras pe hanul nou.'),
 ]
 
 COD = [
@@ -440,11 +469,14 @@ def inainte(p, texte):
     print('The code')
     for x in COD:
         p.schimba(*x)
+    print("The hamlet's own README")
+    for x in DOC:
+        p.schimba(*x)
 
 
 def inapoi(p, texte):
     print('The way back: the text files')
-    for f, ce, acum, apoi in COD[::-1] + TEXTE[::-1] + SCHIMBARI[::-1]:
+    for f, ce, acum, apoi in DOC[::-1] + COD[::-1] + TEXTE[::-1] + SCHIMBARI[::-1]:
         p.schimba(f, ce, apoi, acum)
     print('The specs')
     for f in [f'{VIU}/{n}.txt' for n in SPEC] + [ARANJARE[1]]:
@@ -532,9 +564,9 @@ def scrie(p, copie):
         if not p.are(b):
             raise SystemExit(f'!! {b} did not get there')
     if not copie:
-        sala = p.c(f'{ART}/HanSala')                         # the new view's folder, empty now
-        if os.path.isdir(sala) and not os.listdir(sala):
-            os.rmdir(sala)
+        for d in (f'{ART}/HanSala', f'{VIU}/portrete', f'{VECHI}/harta', f'{VECHI}/zone', f'{VECHI}/locuri', VECHI):
+            if p.are(d) and not os.listdir(p.c(d)):          # the folders it had made, empty now
+                os.rmdir(p.c(d))
         k = 1
         while p.are(f'{COPIE}_{k}'):
             k += 1

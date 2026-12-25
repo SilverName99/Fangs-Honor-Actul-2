@@ -73,7 +73,7 @@ Pielea are nuanța oamenilor din Actul 1: 19–20° (Marta 21–22°, Bram 20°)
 
 ## De pus în joc
 
-- **La han, afară** (`integrare.md`, 3.1): `personaj=hangita|Surse/Satuc/oameni/hangita_matura.png|0.262|0.872|0.235|6|23`. Scara e 0,235, nu 0,225: e mai înaltă. În planșă are sub tălpi o umbră pusă de mână; în joc umbra mai trebuie adăugată (`integrare.md`, 2.2).
+- **La han**: locul, mărimea, orele și umbra ei sunt în `Surse/Satuc/nou/han_nou.txt` (afară, 6–11) și `han_sala_nou.txt` (la tejghea, 11–23). Se pun în joc odată cu tot sătucul (`integrare.md`).
 - **Portretul**: `portret=hangita|normal|Surse/Satuc/portrete/hangita_normal.png`.
 - **Până intră hanul nou**, `hangita_model.png` poate lua locul pozei de acum din joc (`Surse/Satuc/oameni/hangita.png`): are aceeași treabă, pâinea și ulciorul. Scara acolo: 0,43, nu 0,40 ca la cea veche: iese cu vreo 8% mai înaltă, cum e ea.
 - `README.md` și `integrare.md` ale sătucului sunt aduse la zi: comenzile celei vechi scriu acum doar în `proba/`. Planșele 07–10 o arată tot pe cea veche.

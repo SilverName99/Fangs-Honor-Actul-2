@@ -1,5 +1,5 @@
 # Grajdurile regelui, pe imaginile noi (etapa 3, 24 decembrie 2026; PROVIZORIU, propus de Claude).
-# La integrare, rândurile trec în Surse/Satuc/grajduri.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, partea 6).
+# La integrare, rândurile trec în Surse/Satuc/grajduri.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md).
 # Citit fără erori de Tools/img/sat_imagini.py, într-un folder de lucru. Formatul: Surse/Baum/taverna.txt.
 fundal=Surse/Satuc/nou/zone/grajduri.png|Surse/Satuc/nou/zone/grajduri_noapte_devreme.png
 # de la 21 la 5: caii strânși în stânga, câinele în picioare, urme proaspete. Ziua se mai vede pe sub

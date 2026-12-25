@@ -1,5 +1,5 @@
 # Sala hanului (vedere nouă), pe imaginile noi (etapa 3, 24 decembrie 2026; PROVIZORIU, propus de Claude).
-# La integrare, rândurile trec în Surse/Satuc/han_sala.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, partea 6).
+# La integrare, rândurile trec în Surse/Satuc/han_sala.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md).
 # Citit fără erori de Tools/img/sat_imagini.py, într-un folder de lucru. Formatul: Surse/Baum/taverna.txt.
 # E luminată de vatră și de lumânări: noaptea rămâne cum e pictată, ca sala tavernei.
 fundal=Surse/Satuc/nou/zone/han_sala.png

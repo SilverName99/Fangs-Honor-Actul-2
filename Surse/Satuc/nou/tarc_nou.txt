@@ -1,5 +1,5 @@
 # Țarcul zimbracilor, pe imaginile noi (etapa 3, 24 decembrie 2026; PROVIZORIU, propus de Claude).
-# La integrare, rândurile trec în Surse/Satuc/tarc.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md, partea 6).
+# La integrare, rândurile trec în Surse/Satuc/tarc.txt, cu căile fără „nou/” (Surse/Satuc/nou/integrare.md).
 # Citit fără erori de Tools/img/sat_imagini.py, într-un folder de lucru. Formatul: Surse/Baum/taverna.txt.
 fundal=Surse/Satuc/nou/zone/tarc.png|Surse/Satuc/nou/zone/tarc_noapte_devreme.png
 # de la 21 la 5 zimbracii dorm (rândul cu „zi”: ca la grajduri, și ziua care se mai vede pe sub noapte are zimbracii culcați)

@@ -191,11 +191,12 @@ namespace FangsHonor.Sat
             // the screen behind an open window, blurred (asked by the author)
             m_Fundal = Ui.Nou("Fundal estompat", m_Canvas).gameObject.AddComponent<RawImage>();
             Ui.Umple(m_Fundal.rectTransform, -10f, -10f);
-            m_Fundal.color = new Color(0.62f, 0.6f, 0.62f);
+            m_Fundal.color = k_TonFundal;
             m_Fundal.raycastTarget = false;
             m_Fundal.gameObject.SetActive(false);
         }
 
+        static readonly Color k_TonFundal = new Color(0.62f, 0.6f, 0.62f);
         RawImage m_Fundal;
         bool m_Prinde;
 
@@ -224,19 +225,85 @@ namespace FangsHonor.Sat
         IEnumerator Prinde(Transform fereastra, System.Action arata)
         {
             m_Prinde = true;
+            AscundeInterfata(true);
             yield return new WaitForEndOfFrame();
             var tex = FundalEstompat.Prinde();
+            var loc = LoculDinCopie();
+            AscundeInterfata(false);
             m_Prinde = false;
             m_Fundal.texture = tex;
-            m_Fundal.uvRect = FundalEstompat.Intors ? new Rect(0f, 1f, 1f, -1f) : new Rect(0f, 0f, 1f, 1f);
+            m_Fundal.uvRect = FundalEstompat.Intors ? new Rect(loc.x, 1f - loc.y, loc.width, -loc.height) : loc;
             m_Fundal.gameObject.SetActive(tex != null);
             arata();
             if (fereastra != null) SubFereastra(fereastra);   // (closed meanwhile: the blurred screen goes too)
         }
 
+        // what of the copy stands behind the window: all of it. The village's pictures and the sector's map are 16:9 on any
+        // screen, with dark bands beside them (SatNavigare): of those only the picture, a little inside its edges, which the
+        // blur has darkened, as large as the screen
+        static Rect LoculDinCopie()
+        {
+            float forma = Screen.width * 9f / (Screen.height * 16f), k = Mathf.Min(forma, 1f / forma);
+            if (k > 0.99f || SatNavigare.Instanta == null || TaberaNoptii.Deschisa) return new Rect(0f, 0f, 1f, 1f);
+            k *= 0.97f;
+            return new Rect((1f - k) / 2f, (1f - k) / 2f, k, k);
+        }
+
+        CanvasGroup m_Tot;   // the whole interface
+        float m_AlfaPanou = 1f;
+        Image m_VoalLoc;
+        const float k_VoalLoc = 0.53f;
+
+        // behind a window the place itself is wanted, not the interface over it: it hides for the one frame that is copied; of
+        // the night's camp, whose pictures stand on this canvas too, only the panel does. That frame is seen as well: a veil
+        // makes it as dark as the place is behind the window, so that nothing flashes between the two
+        void AscundeInterfata(bool da)
+        {
+            if (m_Tot == null)
+            {
+                m_Tot = m_Canvas.gameObject.AddComponent<CanvasGroup>();
+                m_VoalLoc = Ui.Imagine("Voalul locului", m_Canvas, null, new Color(0f, 0f, 0f, k_VoalLoc));
+                m_VoalLoc.raycastTarget = false;
+                Ui.Umple(m_VoalLoc.rectTransform);
+                m_VoalLoc.gameObject.AddComponent<CanvasGroup>().ignoreParentGroups = true;
+            }
+            m_VoalLoc.enabled = da;
+            if (da) m_VoalLoc.transform.SetAsLastSibling();
+            m_Tot.alpha = da ? 0.0001f : 1f;   // (at 0 Unity doesn't draw the canvas at all: neither the veil nor the camp)
+            foreach (Transform c in m_Canvas)
+            {
+                if (c.GetComponent<TaberaNoptii>() == null) continue;
+                c.GetComponent<CanvasGroup>().ignoreParentGroups = da;
+                var panou = c.Find("Panoul taberei");
+                if (panou == null) continue;
+                var g = panou.GetComponent<CanvasGroup>();
+                if (g == null) g = panou.gameObject.AddComponent<CanvasGroup>();
+                if (da) m_AlfaPanou = g.alpha;
+                g.alpha = da ? 0f : m_AlfaPanou;
+            }
+        }
+
+        // what is left of a tint over the copy, once the veil that is in it is counted (in linear space, as all is blended)
+        static Color PesteVoal(Color ton)
+        {
+            float C(float x) => Mathf.LinearToGammaSpace(Mathf.Min(1f, Mathf.GammaToLinearSpace(x) / (1f - k_VoalLoc)));
+            return new Color(C(ton.r), C(ton.g), C(ton.b));
+        }
+
+        // (the copy stops with the object, wherever it was)
+        void OnDisable()
+        {
+            if (m_Prinde && m_Canvas != null) AscundeInterfata(false);
+            m_Prinde = false;
+        }
+
         void SubFereastra(Transform fereastra)
         {
             if (m_Fundal == null || !m_Fundal.gameObject.activeSelf) return;
+            // (the inventory's frame keeps the place clearer, and warm)
+            bool tava = Tava.E(fereastra);
+            m_Fundal.texture = FundalEstompat.Estompat(tava ? Tava.EstompareLoc : FundalEstompat.Treceri);
+            m_Fundal.color = PesteVoal(tava ? Tava.TonulLocului : k_TonFundal);
             m_Fundal.transform.SetAsLastSibling();
             fereastra.SetAsLastSibling();
             m_Fisa.SetAsLastSibling();
@@ -515,9 +582,8 @@ namespace FangsHonor.Sat
         }
 
         CarteaJocului m_Cartea;
-        InventarulGrupului m_Inventar;
 
-        EchipamentulGrupului m_Echipament;
+        InventarulGrupului m_Inventar;
 
         /// <summary>The book, the inventory or the gear's window is open (the walk waits).</summary>
         public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis || PovesteaSat.Deschisa
@@ -576,10 +642,11 @@ namespace FangsHonor.Sat
 
         float m_DeLuatPeste = -1f;
 
-        // what didn't fit in the backpack: once nothing else is open, Act 1's panel asks what to do with it
+        // what didn't fit in the backpack: once nothing else is open (nor an event of the road, whose panel still tells what
+        // followed), it waits over the tray's plank, beside the backpack
         void VeziDeLuat()
         {
-            if (Rucsacul.DeLuat.Count == 0 || FereastraDeschisa || FangsHonor.Lupta.LuptaPeRunde.LaSfarsit != null && Object.FindAnyObjectByType<FangsHonor.Lupta.LuptaPeRunde>() != null)
+            if (Rucsacul.DeLuat.Count == 0 || FereastraDeschisa || PanouEveniment.Deschis || FangsHonor.Lupta.LuptaPeRunde.LaSfarsit != null && Object.FindAnyObjectByType<FangsHonor.Lupta.LuptaPeRunde>() != null)
             {
                 m_DeLuatPeste = -1f;
                 return;
@@ -587,40 +654,32 @@ namespace FangsHonor.Sat
             if (m_DeLuatPeste < 0f) m_DeLuatPeste = Time.unscaledTime + 0.3f;
             if (Time.unscaledTime < m_DeLuatPeste) return;
             m_DeLuatPeste = -1f;
-            bool unul = Rucsacul.DeLuat.Sum(x => x.cate) == 1;
-            bool camera = SatNavigare.Instanta != null && SatNavigare.Instanta.Curenta != null && SatNavigare.Instanta.Curenta.id == "camera_vale";
-            PanouMic.Arata(m_Canvas, tema.font, null, $"N-ai loc pentru: {Rucsacul.TextDeLuat()}.", true,
-                ("Aruncă ceva", () => CufarulSat.Arata(this, camera)),
-                (unul ? "Lasă-l" : "Lasă-le", () => Rucsacul.DeLuat.Clear()));
+            Rucsacul.IaCeIncape();   // (there may be room by now: the horse came after them)
+            if (Rucsacul.DeLuat.Count > 0) CufarulSat.Arata(this, false);
         }
 
-        /// <summary>Opens one's gear, in its own window (asked by the author). Opened from the book or the inventory,
-        /// its "Înapoi" goes back there (asked by the author); otherwise it is "Închide".</summary>
+        /// <summary>Opens one's gear: the inventory, on him (one screen since 24 December 2026, asked by the author). Opened
+        /// from the book, its "Înapoi" goes back there (asked by the author); otherwise it is "Închide".</summary>
         public void DeschideEchipamentul(FangsHonor.Lupta.Grupul.Membru pe = null)
         {
-            if (tema == null) return;
-            if (m_Echipament == null) m_Echipament = EchipamentulGrupului.Creeaza(this, m_Canvas, tema);
             System.Action inapoi = null;
             if (m_Cartea != null && m_Cartea.Deschis) inapoi = () => DeschideCartea();
-            else if (m_Inventar != null && m_Inventar.Activ) inapoi = () => DeschideInventarul();
-            else if (m_Echipament.Activ) inapoi = m_Echipament.Inapoi;   // opened again over itself: it keeps where it goes back to
-            bool avea = FereastraDeschisa;
-            InchideCelelalte(m_Echipament);
-            Fisa(null, null);
-            Arata(m_Echipament.transform, () => m_Echipament.Arata(true, pe, inapoi), avea);
+            else if (m_Inventar != null && m_Inventar.Activ) inapoi = m_Inventar.Inapoi;   // opened again over itself: it keeps where it goes back to
+            DeschideInventarul(pe, inapoi);
         }
 
-        /// <summary>Opens the inventory (interfata_actul2.md).</summary>
-        public void DeschideInventarul()
+        /// <summary>Opens the inventory (interfata_actul2.md), on one of the group (null: the last one), with where its
+        /// "Înapoi" goes (null: it has "Închide").</summary>
+        public void DeschideInventarul(FangsHonor.Lupta.Grupul.Membru pe = null, System.Action inapoi = null)
         {
             if (tema == null) return;
             if (obiecte != null) s_Obiecte = obiecte;
             Rucsacul.Obiecte = obiecte != null ? obiecte : s_Obiecte;
-            if (m_Inventar == null) m_Inventar = InventarulGrupului.Creeaza(this, m_Canvas, tema, obiecte != null ? obiecte : s_Obiecte);
+            if (m_Inventar == null) m_Inventar = InventarulGrupului.Creeaza(this, m_Canvas, tema);
             bool avea = FereastraDeschisa;
             InchideCelelalte(m_Inventar);
             Fisa(null, null);
-            Arata(m_Inventar.transform, () => m_Inventar.Arata(true), avea);
+            Arata(m_Inventar.transform, () => m_Inventar.Arata(true, pe, inapoi), avea);
         }
 
         // closes the windows other than the one about to open (its blurred screen stays)
@@ -628,11 +687,10 @@ namespace FangsHonor.Sat
         {
             if (m_Cartea != null && m_Cartea != pastreaza && m_Cartea.Deschis) m_Cartea.Arata(false);
             if (m_Inventar != null && m_Inventar != pastreaza && m_Inventar.Activ) m_Inventar.Arata(false);
-            if (m_Echipament != null && m_Echipament != pastreaza && m_Echipament.Activ) m_Echipament.Arata(false);
         }
 
-        /// <summary>Esc or the right button with something open: closes the book, the inventory or the gear's window
-        /// (which goes back where it was opened from). A talk is not cut short (as in Act 1: closed halfway it kept what
+        /// <summary>Esc or the right button with something open: closes the book or the inventory (which goes back to the
+        /// book when it was opened from there). A talk is not cut short (as in Act 1: closed halfway it kept what
         /// its lines had done and lost what was to come; in someone's menu Esc is "La revedere.", heard by the
         /// dialogue itself), and the chest and the small panels hear their own keys. True = something is open (closed
         /// now or not): the caller stays in its view.</summary>
@@ -640,14 +698,9 @@ namespace FangsHonor.Sat
         {
             if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null) return true;
             if (InchideCartea()) return true;
-            if (m_Echipament != null && m_Echipament.Activ)
-            {
-                m_Echipament.Iesi();
-                return true;
-            }
             if (m_Inventar == null || !m_Inventar.Activ) return false;
-            m_Inventar.Arata(false);
             Fisa(null, null);
+            m_Inventar.Iesi();
             return true;
         }
 
@@ -660,6 +713,14 @@ namespace FangsHonor.Sat
             InchideCelelalte(m_Cartea);
             Fisa(null, null);
             Arata(m_Cartea.transform, () => m_Cartea.Arata(true, fila, pe), avea);
+        }
+
+        /// <summary>Leaves the inventory or the book for a view ("Deschide harta", on Kaia's map in the inventory).</summary>
+        public void MergiLa(string vedere)
+        {
+            InchideCelelalte(null);
+            Fisa(null, null);
+            mergi?.Invoke(vedere);
         }
 
         /// <summary>Opens the game's menu (the button "Meniu"), over the blurred screen; the village and the walk wait for it.</summary>
@@ -703,9 +764,14 @@ namespace FangsHonor.Sat
             }
         }
 
+        // the windows that stand over the screen blurred; a talk and the small panels don't (back from the merchant's goods,
+        // the talk under them must show again)
+        static bool PesteEcran => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis
+                                  || CufarulSat.Deschis != null || MeniulJocului.Deschis != null;
+
         void LateUpdate()
         {
-            if (m_Fundal != null && m_Fundal.gameObject.activeSelf && !m_Prinde && !FereastraDeschisa) m_Fundal.gameObject.SetActive(false);
+            if (m_Fundal != null && m_Fundal.gameObject.activeSelf && !m_Prinde && !PesteEcran) m_Fundal.gameObject.SetActive(false);
             // the map's icon hides under the night's camp and while one talks; shown, it keeps its dimness (written
             // here every frame, so this is where it must be right: it used to come back whole, as if Kaia's map were there)
             if (m_Harta != null && m_HartaSpre != null)

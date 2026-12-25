@@ -481,10 +481,14 @@ Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul d
 `interfata_actul1.py` copiază piesele interfeței Actului 1 folosite acum și în Actul 2 în `Assets/Resources/Actul1`, cu numele lor de acolo:
 - butoanele pătrate ale casei (și imaginea lor sub mouse), iconițele lor, plăcuța lui „Înapoi”, ochiul dialogului;
 - panoul mic (`ui_panou`) și butoanele lui;
-- ecranul inventarului și al cufărului (fundalul, foaia, semnul, căsuțele);
+- din ecranul inventarului: foaia și desenele locurilor goale (`ui_slot_*`; fundalul, semnul și căsuțele nu mai sunt folosite);
 - cartea; meniul de pornire și cel din joc (și piesele lor făcute pentru Actul 2, din `Surse/Revizie25dec/meniu`).
 
 Le citește `Assets/Scripts/Interfata/FonturiActul1.cs`. Autorul a dat voie (20 decembrie 2026).
+
+`inventar_piese.py` face piesele inventarului și ale magazinului din desenul ales de autor (`Surse/Interfata/inventar_idei/D/piese`), în `Assets/Resources/Inventar`. Se rulează din rădăcina proiectului și scrie și `Surse/Interfata/inventar.txt` (importul și marginile, pentru `InterfataBuilder`), și `vazut.txt`, lângă piese (ce se vede din fiecare imagine). Se rulează din nou după un obiect, un vânzător sau un om nou: îi face umbra, lumina și conturul.
+
+`font_instanta.py <font variabil> <greutatea> <font.ttf>` (în `Tools/`) scoate o singură greutate dintr-un font variabil. Așa e făcut `Assets/Resources/Fonturi/CinzelBold.ttf`, literele groase ale inventarului: `python Tools/font_instanta.py Assets/Fonts/Cinzel/Cinzel.ttf 700 Assets/Resources/Fonturi/CinzelBold.ttf`.
 
 `taie_manechin.py [folder]` taie manechinul de paie al lecției din imaginea locului de antrenament din Actul 1 și îi scrie cele patru imagini (pe câmp, în picioare, lovit, fața) unde le ia jocul sau, cu un folder, toate acolo (`Surse/Manechin/README.md`).
 

@@ -110,7 +110,7 @@ namespace FangsHonor.Sat
             void Adauga(string id)
             {
                 int n = Cate(id);
-                if (n > 0) l.Add(new Lucru { id = id, nume = Nume(id), icon = Icon(id), cate = n, text = Text(id) });
+                if (n > 0) l.Add(Cu(id, n));
             }
             Adauga("ratii");
             Adauga("lemne");
@@ -122,7 +122,11 @@ namespace FangsHonor.Sat
             return l;
         }
 
-        static Lucru DinPiesa(Echipamentul.Piesa p) => new Lucru
+        /// <summary>So many of a kind, as a square shows them, wherever they are (in the backpack, at a merchant's).</summary>
+        public static Lucru Cu(string id, int cate) => new Lucru { id = id, nume = Nume(id), icon = Icon(id), cate = cate, text = Text(id) };
+
+        /// <summary>A piece of gear as a thing of the backpack (or of the chest).</summary>
+        public static Lucru DinPiesa(Echipamentul.Piesa p) => new Lucru
         {
             id = "piesa:" + p.id, nume = p.nume, icon = p.Sprite, cate = 1, piesa = p,
             text = (p.armura > 0 ? $"+{p.armura} armură. " : "") + p.descriere,
@@ -158,20 +162,45 @@ namespace FangsHonor.Sat
             else DeLuat.Add((id, cate));
         }
 
-        /// <summary>Takes what fits of a waiting thing ("Ia-l"); how many were taken.</summary>
-        public static int IaDeLuat(string id)
+        /// <summary>Takes what fits of a waiting thing, at most <paramref name="celMult"/>; how many were taken.</summary>
+        public static int IaDeLuat(string id, int celMult = int.MaxValue)
         {
             int i = DeLuat.FindIndex(x => x.id == id);
             if (i < 0) return 0;
-            int cate = DeLuat[i].cate, intra = Incape(id, cate);
+            int cate = DeLuat[i].cate, intra = Incape(id, Mathf.Min(cate, celMult));
             PuneCate(id, Cate(id) + intra);
             if (cate - intra > 0) DeLuat[i] = (id, cate - intra);
             else DeLuat.RemoveAt(i);
             return intra;
         }
 
-        /// <summary>Leaves a waiting thing behind ("Lasă-l").</summary>
-        public static void LasaDeLuat(string id) => DeLuat.RemoveAll(x => x.id == id);
+        /// <summary>Takes in whatever waits and has room by now, in the order it came.</summary>
+        public static void IaCeIncape()
+        {
+            foreach (var (id, _) in DeLuat.ToList()) IaDeLuat(id);
+        }
+
+        /// <summary>Puts out of the backpack as many of a kind as <paramref name="l"/> says, beside what waits: they can be
+        /// taken back until the screen closes. How many went.</summary>
+        public static int LasaAici(Lucru l)
+        {
+            int n = Mathf.Min(l.cate, Cate(l.id));
+            if (n <= 0) return 0;
+            PuneCate(l.id, Cate(l.id) - n);
+            AdaugaDeLuat(l.id, n);
+            return n;
+        }
+
+        /// <summary>In Vale's room nothing is left behind: what waits goes into the chest, as far as it fits there.</summary>
+        public static void DeLuatInCufar()
+        {
+            foreach (var (id, cate) in DeLuat.ToList())
+            {
+                int raman = cate - AdaugaInCufar(id, cate);
+                DeLuat.RemoveAll(x => x.id == id);
+                if (raman > 0) DeLuat.Add((id, raman));
+            }
+        }
 
         /// <summary>"Lemn ×2, Pâine ×1" of what waits.</summary>
         public static string TextDeLuat() => string.Join(", ", DeLuat.Select(x => $"{Nume(x.id)} ×{x.cate}"));
@@ -206,12 +235,19 @@ namespace FangsHonor.Sat
                 s_CufarPiese.Add(l.piesa);
                 return 1;
             }
-            int are = s_Cufar.TryGetValue(l.id, out var c) ? c : 0;
+            int incape = AdaugaInCufar(l.id, l.cate);
+            if (incape > 0) PuneCate(l.id, Cate(l.id) - incape);
+            return incape;
+        }
+
+        // as many as fit in the chest; how many went
+        static int AdaugaInCufar(string id, int cate)
+        {
+            int are = s_Cufar.TryGetValue(id, out var c) ? c : 0;
             int rest = are % PeLoc == 0 ? 0 : PeLoc - are % PeLoc;
-            int incape = Mathf.Min(l.cate, rest + Mathf.Max(0, LocuriCufar - FolositeCufar) * PeLoc);
+            int incape = Mathf.Min(cate, rest + Mathf.Max(0, LocuriCufar - FolositeCufar) * PeLoc);
             if (incape <= 0) return 0;
-            s_Cufar[l.id] = are + incape;
-            PuneCate(l.id, Cate(l.id) - incape);
+            s_Cufar[id] = are + incape;
             return incape;
         }
 

@@ -75,14 +75,14 @@ namespace FangsHonor.Interfata
             b.m_Ratii = Placa(root, tema, tema.iconRatii, new Vector2(0f, y), new Vector2(262f, 50f), "Rații",
                               () => "O rație de om pe zi. Aici vezi câte sunt și pentru câte zile ajung."
                                     + (Sat.Ratia.CateSePot > 0 ? $"\nDin merindele din rucsac mai poți face {Sat.HartaSectorului.Cate(Sat.Ratia.CateSePot, "rație", "rații")}." : "")
-                                    + b.LaClic, b, true);
+                                    + b.LaClic, b);
             // the coins under the rations (asked by the author)
             b.m_Monede = Placa(root, tema, tema.iconMonede, new Vector2(0f, y - 56f), new Vector2(150f, 50f), "Monede",
-                               () => "Cu ele cumperi și plătești în sate, în sătuc și la Altaris.", b, false);
+                               () => "Cu ele cumperi și plătești în sate, în sătuc și la Altaris." + b.LaClic, b);
             // the wood beside the coins (its place follows their plate's width): a night without a fire is a bad one
             b.m_Lemne = Placa(root, tema, tema.iconLemne, new Vector2(156f, y - 56f), new Vector2(130f, 50f), "Lemne",
                               () => (Grupul.Lemne == 0 ? "N-ai niciun braț de lemne." : $"{(Grupul.Lemne == 1 ? "Un braț" : Sat.HartaSectorului.Cate(Grupul.Lemne, "braț", "brațe"))} de lemne.")
-                                    + " Un braț ține focul o noapte, în tabără." + b.LaClic, b, true);
+                                    + " Un braț ține focul o noapte, în tabără." + b.LaClic, b);
             b.m_SubPlacute = y - 56f - 50f - 18f;
             b.Actualizeaza();
             return b;
@@ -118,7 +118,7 @@ namespace FangsHonor.Interfata
             rt.sizeDelta = new Vector2(Mathf.Max(130f, w), rt.sizeDelta.y);
         }
 
-        static TextMeshProUGUI Placa(RectTransform root, TemaInterfata tema, Sprite icon, Vector2 poz, Vector2 marime, string titlu, Func<string> text, BaraGrupului b, bool spreInventar)
+        static TextMeshProUGUI Placa(RectTransform root, TemaInterfata tema, Sprite icon, Vector2 poz, Vector2 marime, string titlu, Func<string> text, BaraGrupului b)
         {
             var im = Ui.Imagine("Placa", root, tema.banda != null ? tema.banda : tema.placa);
             im.type = UnityEngine.UI.Image.Type.Sliced;
@@ -141,7 +141,7 @@ namespace FangsHonor.Interfata
             var lm = LaMouse.Pe(im.gameObject);
             lm.intra = () => b.m_Fisa?.Invoke(titlu, text());
             lm.iese = () => b.m_Fisa?.Invoke(null, null);
-            if (spreInventar) lm.clic = () => b.m_Inventar?.Invoke();
+            lm.clic = () => b.m_Inventar?.Invoke();
             return t;
         }
 

@@ -292,6 +292,8 @@ Cartea deschisă e cea din Actul 1, ca panoul grupului din luptă. Peste ea, pat
 
 ## Inventarul (18 decembrie 2026)
 
+(Fereastra de atunci și „Echipamentul” de mai jos nu mai sunt: din 25 decembrie sunt un singur ecran, „Inventarul, un singur ecran”, la sfârșitul fișierului.)
+
 Se deschide din butonul rucsacului (dreapta sus) sau cu tasta I. Se închide cu „Închide”, cu Esc, cu I sau cu un clic lângă el. Cât e deschis, mersul așteaptă (`Assets/Scripts/Sat/InventarulGrupului.cs`).
 
 Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar referință: fereastra de ardezie, numele pe banda albastră și căsuțele aurii ale abilităților și obiectelor din luptă, cu numărul într-o bulină.
@@ -366,14 +368,14 @@ Ce s-a schimbat:
   - săgeata pulsează;
   - cât se vorbește, se ascunde toată interfața (`InterfataSat.AscundeHud`).
 - **Butoanele pătrate și „Înapoi”** sunt ale casei din Actul 1: 102×102, iar sub mouse e imaginea luminată, la 116.
-- **Panoul mic** (`PanouMic.cs`) e tabla cu banda albastră și butoanele de pergament, câte două pe rând. Îl folosesc „Dormi” (patul: `vorbeste=pat|Patul|@dormi`) și „N-ai loc pentru…”.
+- **Panoul mic** (`PanouMic.cs`) e tabla cu banda albastră și butoanele de pergament, câte două pe rând. Îl folosesc „Dormi” (patul: `vorbeste=pat|Patul|@dormi`), „Arunci...?” și întrebarea de la „De luat”.
 - **Cufărul și rucsacul** (`CufarulSat.cs`, `Rucsacul.cs`):
   - ecranul e al Actului 1;
   - un clic pe un obiect îl arată în căsuța de jos, cu ce se poate face cu el;
   - obiectele se trag între foi;
-  - ce nu încape așteaptă în capul rucsacului, cu „Ia-l” și „Lasă-l”;
+  - ce nu încape așteaptă pe foaia lui, „De luat” (mai jos, la inventar);
   - ce primește grupul dintr-un dialog sau eveniment intră cât încape (`Rucsacul.Primeste`);
-  - căsuța obiectului ales e cea din Actul 1 (`.detalii-inv`): fundal abia mai deschis, chenar subțire rotunjit, iconița în stânga, numele în Georgia îngroșată, descrierea, apoi butoanele de pergament, cât cuvântul lor. Rândul a ce n-a încăput are chenarul punctat (`Forme.chenar`, `Forme.chenarPunctat`);
+  - căsuța obiectului ales e cea din Actul 1 (`.detalii-inv`): fundal abia mai deschis, chenar subțire rotunjit, iconița în stânga, numele în Georgia îngroșată, descrierea, apoi butoanele de pergament, cât cuvântul lor;
   - echipamentul nepurtat nu ocupă loc (decis de autor): stă pe un rând al lui, sub locuri, și la cufăr, și în inventar (din 25 decembrie 2026).
 - **Cartea, la misiuni** (`CarteaJocului.cs`) e pagina Actului 1. Cartea e puțin mai mică și mai sus, iar „Închide” e dedesubt, pe pergament.
 - **Strălucirea locurilor** are un material al ei (`Assets/Shaders/Stralucire.shader`, `Assets/Art/Baum/Efecte/Stralucire.mat`).
@@ -394,7 +396,7 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie). Forma și cifre
 - **Harta sectorului** cere harta Kaiei într-un singur loc, `SatNavigare.Schimba`. Pe acolo trec iconița, Esc, clicul dreapta și clicul pe „Sectorul 7” de pe harta Aldenorului, cu același mesaj. Iconița rămâne stinsă (0,45) până o dă Kaia.
 - **Dialogul**: Esc ține loc de „La revedere.” doar în meniul omului. În rest, Esc și clicul dreapta nu fac nimic, iar discuțiile fără meniu se duc până la capăt.
 - **I și C** nu se deschid peste dialog, cufăr sau panourile mici. La un eveniment de pe drum și în tabără merg: din inventar se fac rații.
-- **Esc** închide panoul „Dormi” și cufărul; clicul dreapta închide și el cufărul. Panourile care cer un răspuns („N-ai loc pentru…”, veștile) rămân.
+- **Esc** închide panoul „Dormi” și cufărul; clicul dreapta închide și el cufărul. Panourile care cer un răspuns (întrebarea de la „De luat”, veștile) rămân.
 - **Fețele grupului** (`BaraGrupului`) se refac pe loc când intră sau pleacă cineva.
   - Fața celui venit are o strălucire aurie care se stinge în 1,5 secunde. Secundele se numără doar cât se vede rândul: cine intră în grup într-un dialog strălucește când se închide dialogul.
   - La 5–6 fețe, pasul dintre ele scade de la 124 la 110 px.
@@ -407,10 +409,10 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 
 | Pentru ce | Piesa | Unde e acum |
 |---|---|---|
-| nume, etichete, titluri (nu butoane) | banda albastră (`banda`), neschimbată | numele locului și al hărții, numele locurilor de pe harta sectorului, zilele convoiului, rațiile și monedele, „Inventarul”, „Echipamentul” |
+| nume, etichete, titluri (nu butoane) | banda albastră (`banda`), neschimbată | numele locului și al hărții, numele locurilor de pe harta sectorului, zilele convoiului, rațiile și monedele |
 | o alegere din mai multe | sulul de pergament (`bandaAlegere`), cu cuvintele în Georgia groasă, în cerneala Actului 1 | opțiunile unui eveniment |
-| un buton care face ceva | cureaua de piele vișinie cu capete de bronz (`bandaFapta`), cu cuvintele în Georgia groasă, crem, cu umbră | pe harta sectorului: „Pornește”, „Mergeți la pod”, „Pe ocoliș” și butoanele celor două drumuri; în tabără: „Dormiți”, apoi „La drum, în zori”; după un eveniment: „La luptă”, „Mai departe”; în inventar: „Fă rația”, „Toate”, „Echipamentul” |
-| „Închide” | plăcuța de lemn a Actului 1 (`ui_hud_placuta`), cea de la „Înapoi” | cardul unui loc, inventarul, fereastra echipamentului |
+| un buton care face ceva | cureaua de piele vișinie cu capete de bronz (`bandaFapta`), cu cuvintele în Georgia groasă, crem, cu umbră | pe harta sectorului: „Pornește”, „Mergeți la pod”, „Pe ocoliș” și butoanele celor două drumuri; în tabără: „Dormiți”, apoi „La drum, în zori”; după un eveniment: „La luptă”, „Mai departe” |
+| „Închide” | plăcuța de lemn a Actului 1 (`ui_hud_placuta`), cea de la „Înapoi” | cardul unui loc |
 
 - **Sub mouse**, butoanele de pergament și de piele au o strălucire caldă pe margine (`bandaAlegereSub`, `bandaFaptaSub`; banda albastră are și ea una, `bandaSub`, nefolosită încă). Până acum codul punea o culoare peste 1, pe care o imagine de interfață n-o poate arăta, deci nu se vedea nimic. Plăcuța de lemn doar crește puțin, ca până acum: nu are o imagine pentru mouse.
 - **O opțiune care nu se poate alege**: hârtia se face cenușie, iar cuvintele și motivul din paranteză rămân în cerneală întreagă, ca să se citească. Un buton de piele stins e mai închis, cu cuvintele mai șterse.
@@ -470,18 +472,31 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **`Assets/Scripts/Sat/SemneMisiuni.cs`** desenează „!” și „?”. Semnul se socotește din pasul principal (`Misiunile`, în `ListaMisiuni.cs`), din `meniuri.semn` și din efectele `misiune=` și `semn=` ale discuțiilor. O misiune nouă în `discutii.txt` își primește semnul singură.
 - **Pe hărți**, semnul stă pe intrarea vederii în care e omul la ora aceea (`PersonajSat.AiciLa`). Pe harta sectorului și pe a Aldenorului nu sunt semne. Marginile de la începutul fișierului (`k_SusMin`, `k_StangaMin`, `k_DreaptaMin`) îl țin departe de plăcuțe.
 - **`Assets/Scripts/Sat/NotaPasului.cs`** e pergamentul de sub monede: foaia din inventarul Actului 1 și scrisul cărții (Caveat). Textul vine din `Surse/Baum/misiuni_baum.txt`; acolo se schimbă.
-- **Plăcuțele** (`BaraGrupului`): lemnele lângă monede; „(+N de făcut)” vine din `Ratia.CateSePot`; cifra e roșie doar pe drum. Un clic deschide rucsacul.
+- **Plăcuțele** (`BaraGrupului`): lemnele lângă monede; „(+N de făcut)” vine din `Ratia.CateSePot`; cifra e roșie doar pe drum. Un clic pe oricare dintre cele trei deschide inventarul.
 - **Panoul evenimentului** (`PanouEveniment`): imaginea e `Assets/Resources/Evenimente/<id>.png`. Fără ea, panoul arată ca înainte. Costurile le scrie `Calatoria.Costuri` din efectele opțiunii, deci nu se mai scriu în text.
 
-## Inventarul și Echipamentul, pe dulapul Actului 1 (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+## Inventarul și magazinul, „Grupul în picioare” (făcut, 25 decembrie 2026, în tura de noapte; cerut de autor, înfățișarea aleasă de el: ideea D din `inventar_idei`)
 
-- **`Assets/Scripts/Sat/Dulapul.cs`** desenează dulapul, titlurile, foile, butoanele mici, cardul de sub mouse și mesajul scurt de jos. Pe el stau cufărul, inventarul și echipamentul. O fereastră nouă în același stil pornește de aici.
-- **`FoileRucsacului.cs`** desenează foaia rucsacului și pe a cufărului. E aceeași foaie la cufăr și în inventar: „ocupate / locuri”, monedele, căsuțele, echipamentul nepurtat, caseta de jos cu rațiile sau cu lucrul ales.
-- **Înfățișarea**: `InventarulGrupului.Dulap.cs` și `EchipamentulGrupului.Dulap.cs`. Cea bleumarin a rămas în `InventarulGrupului.cs` și `EchipamentulGrupului.cs`. Se schimbă din F2, tabul „Luptă”, „Inventarul și echipamentul”, sau din `Dulapul.Pornit`.
+- **Ecranul** (`InventarulGrupului.cs`, tasta I): grupul stă în picioare în fața locului unde e, estompat; cel ales e un pas în față, în lumină, cu cele cinci locuri ale lui și cu abilitățile active (`EchipamentulGrupului.cs`; desenul, în `.Scena.cs`). Un clic pe om sau tastele 1–6 îl aleg. O piesă se trage pe omul întreg și își știe locul. Fereastra „Echipamentul” nu mai e: ce o deschidea deschide ecranul ăsta, la omul acela.
+- **Aceeași tavă, cu altceva pe scândură** (`CufarulSat.cs`): cufărul din camera lui Vale, magazinul și „De luat”.
+- **Magazinul**: alegerea dintr-o discuție cu efectul `magazin` deschide marfa omului. Lucrurile și prețurile sunt rânduri `marfa=` lângă discuția lui (`Surse/Baum/dialoguri.txt`, `Surse/Satuc/discutii.txt`). După o schimbare, construiește din nou satul; un nume greșit oprește construirea. Vânzătorul e portretul lui din discuție; cine n-are portret are marfa la mijloc. Un portret tăiat într-o parte (Agnes; Vale, la „De luat”) stă lipit de marginea ecranului, oricât de lat e. Până la patru lucruri stau mari, pe scândură; de la cinci, pe două rânduri; peste opt, rândurile se schimbă cu rotița.
+- **„De luat”**: ce nu încape (`Rucsacul.Primeste`) așteaptă în `Rucsacul.DeLuat` și se deschide singur, pe scândură, când nu mai e nimic deschis. Ce scoți din rucsac ca să faci loc stă tot acolo. La închidere se întreabă o dată, doar de ce n-ai zis deja „Lasă-l”; în camera lui Vale, ce rămâne merge în cufăr.
+- **Obiectele de poveste**: semnul de pânză le pune în locul grupului. Fiecare e un rând în `ObiectePoveste.cs`, cu semnul poveștii care spune că e la grup, deci nu se pierde și nu se salvează separat. Pozele (`Assets/Resources/Poveste`) le taie `Tools/img/obiecte_poveste.py` din imaginile proiectului.
+- **Șeile** sunt în `Seile.cs`: numele și lacătul lor, deasupra locurilor din rucsac.
+
+Piesele lor:
+- **`Assets/Scripts/Sat/Tava.cs`** desenează rama: scândura, tava de piele, titlurile, căsuțele, butoanele, cardul de sub mouse și lucrul tras (`.Piese.cs`). Măsurile sunt cele din `inventar_idei/D/deseneaza.py`, pe o scenă de 1920 × 1080 prinsă de josul ecranului; tava și scândura merg până la margini. O fereastră nouă în același stil pornește de aici.
+- **`FoileRucsacului.cs`** pune lucrurile: în tavă, rucsacul, „Nepurtate” și rațiile; deasupra, cufărul (`.Cufar.cs`), marfa (`.Marfa.cs`), ce așteaptă (`.Asteapta.cs`) sau obiectele de poveste (`.Poveste.cs`). `.Cutia.cs` e stânga tăvii: lucrul ales, ce se schimbă, fapta lui (singurul buton aprins) și întrebările.
+- **Mouse-ul** face același lucru peste tot: clic alege, dublu clic face fapta obișnuită a locului, tras mută, clic dreapta lasă. Ce pierde ceva întreabă întâi, tot în stânga tăvii, cu restul ecranului întunecat. O piesă de echipament se aruncă doar de la cufăr.
+- **Imaginile** (`Assets/Resources/Inventar`) le face `Tools/img/inventar_piese.py` din `inventar_idei/D/piese`; tot el scrie `inventar.txt`, de aici, pentru `InterfataBuilder`. Desenul amesteca în sRGB, iar jocul amestecă în spațiu liniar, deci umbrele și luminile trec printr-o curbă, iar opacitățile din cod merg cu ea.
+- **`vazut.txt`** spune ce se vede din fiecare imagine, fără marginile goale. Imaginea e recunoscută după nume și după formă, deci mărimea la care o importă Unity nu contează.
+- **Un obiect nou, un vânzător nou, un om nou în grup**: rulezi din nou scriptul și îi face umbra, lumina și conturul. Fără el, lucrul are o umbră simplă, iar omul e arătat cu desenul lui din luptă.
+- **Fundalul** (`InterfataSat.Prinde`): în cadrul copiat interfața se ascunde, deci în spatele ferestrelor se vede doar locul. Cadrul acela se vede și el o clipă, așa că are deja un voal (`k_VoalLoc`), ca să nu clipească. Interfața se ascunde cu opacitatea 0,0001, nu 0: la 0, Unity nu mai desenează deloc pânza, deci nici voalul, nici tabăra de noapte. Pe un ecran mai lat sau mai înalt decât 16:9, din sat și din harta sectorului rămâne doar imaginea, fără benzile negre de lângă ea (`LoculDinCopie`). `FundalEstompat.Estompat(n)` dă aceeași poză estompată mai mult sau mai puțin.
+- **Dulapul și înfățișarea bleumarin** nu mai sunt.
 - **Lucrul ales e o căsuță**, nu tot felul: `Rucsacul.Arunca`, `InCufar` și `DinCufar` mută cât scrie în `Lucru.cate` și întorc câte au mers.
-- **Rația** se face cu ce ai ales; ce lipsește completează jocul, din ce ai mai mult (`Ratia.Propune`). Dacă nu încape, așteaptă la „N-ai loc pentru…”.
+- **Rația** se face cu ce ai ales; ce lipsește completează jocul, din ce ai mai mult (`Ratia.Propune`). Dacă nu încape, așteaptă la „De luat”.
 - **Armura e un singur număr**: `Grupul.Membru.ArmuraMax` (a lui, cu nivelul, plus piesele purtate). Îl folosesc ferestrele, cartea și lupta de pe drum. O piesă scoasă și pusă la loc nu repară armura (`SchimbaArmura`).
-- **Imaginile**: cele șapte `ui_slot_*` ale Actului 1, aduse de `Tools/img/interfata_actul1.py`; Roderick și Bram, din `Surse/Revizie25dec/echipament`. Cine nu are A-pose e arătat cu desenul lui din luptă, fără liniile spre locuri.
+- **Locurile goale** au desenele Actului 1 (`ui_slot_*`), aduse de `Tools/img/interfata_actul1.py`. O armă fără desen al ei (Elian, Bram, Kaia) e arătată cu desenul locului, luminat.
 
 ## Misiunile din date și filele scrise de mână (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
