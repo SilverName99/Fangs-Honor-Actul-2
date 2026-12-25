@@ -1,0 +1,738 @@
+// In the Editor and in the development builds only: a final game does not have it. (UNITY_INCLUDE_INSTRUMENTATION is what
+// Unity 6.8 has in place of DEVELOPMENT_BUILD; 6.7 does not define it in a build.)
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || UNITY_INCLUDE_INSTRUMENTATION
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Threading;
+using FangsHonor.Interfata;
+using FangsHonor.Lumina;
+using FangsHonor.Lupta;
+using FangsHonor.Sat;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Profiling;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace FangsHonor.Test
+{
+    /// <summary>
+    /// The hidden check of a built game, before it takes the place of the one the author plays: started with
+    /// <c>-batchmode -proba "file"</c> the game shows no window and makes no sound, walks by itself through the start menu, a new
+    /// game, every view of the village, its windows, a stretch of road, a fight and every scene of the build, and writes in
+    /// that file one line for each: loaded or not, the errors, the materials whose shader is missing or broken, the texts
+    /// without a font (these make it BAD) and the sprites that are null (only told: many are filled later, by code). The
+    /// last line is the verdict, also the exit code (0 good, 1 bad). It touches neither the player's options nor his
+    /// journey, and ends by itself in under three minutes, whatever happens.
+    /// <para>With no window nothing is drawn: a wrong colour, a shadow or a blur that is missing, a text out of its box, a
+    /// black screen are not seen here. For a part of that, <c>-poze "folder"</c>: after the verdict, a picture of every scene,
+    /// and of a fight at night, drawn by its camera into a file (the interface hung before it, without the blur).</para>
+    /// <para><c>-proba_stiute "file"</c>: pieces of errors that are known and harmless, one on a line; they don't count.</para>
+    /// <para>Without <c>-batchmode</c> it is the other check, <see cref="Ecranul"/>: the game with its window, as the player has it,
+    /// started on a desktop of its own that is never on the screen (joc_nou.sh --ecran).</para>
+    /// Run by _teste/revizie/unelte/joc_nou.sh.
+    /// </summary>
+    public class ProbaAscunsa : MonoBehaviour
+    {
+        const float k_Secunde = 170f;      // the longest it may last, the pictures included
+        const float k_Asteptare = 10f;     // the longest wait for a scene (loading it holds the frame, so it is there at once or never)
+
+        const BindingFlags BF = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+
+        static string Argument(string nume)
+        {
+            var a = Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(a, nume);
+            return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void Porneste()
+        {
+            if (!Joc.DeProba) return;
+            string fisier = Argument("-proba");
+            if (fisier == null) return;
+            var go = new GameObject("Proba ascunsa");
+            DontDestroyOnLoad(go);
+            go.AddComponent<ProbaAscunsa>().Incepe(fisier);
+        }
+
+        // ---------------------------------------------------------------- the file and the watchman
+
+        readonly object m_Lacat = new object();
+        readonly List<(string ce, string stiva)> m_Erori = new List<(string, string)>();   // since the last line
+        string[] m_Stiute = new string[0];
+        string m_Fisier;
+        int m_Rele, m_Iertate;
+        long m_Memorie, m_Video;
+        System.Diagnostics.Stopwatch m_Ceas;
+
+        void Incepe(string fisier)
+        {
+            m_Ceas = System.Diagnostics.Stopwatch.StartNew();
+            m_Fisier = fisier;
+            File.WriteAllText(fisier, "");
+            string stiute = Argument("-proba_stiute");
+            if (stiute != null && File.Exists(stiute))
+                m_Stiute = File.ReadAllLines(stiute).Select(l => l.Trim()).Where(l => l.Length > 0 && l[0] != '#').ToArray();
+            Application.logMessageReceivedThreaded += Aude;
+            // the watchman is a thread of its own: it ends the game even when the game no longer moves
+            new Thread(() =>
+            {
+                Thread.Sleep((int)(k_Secunde * 1000f));
+                Scrie($"VERDICT: BAD (not done after {k_Secunde:0} seconds: ended by the watchman)");
+                System.Diagnostics.Process.GetCurrentProcess().Kill();
+            }) { IsBackground = true, Name = "paznicul probei" }.Start();
+            // the saves of this walk go to the tests' own folder, once the game has saves (Assets/Scripts/Salvare)
+            typeof(Joc).Assembly.GetType("FangsHonor.Salvare")?.GetMethod("DeProba", BF)?.Invoke(null, null);
+            Scrie($"{Application.productName}, Unity {Application.unityVersion}, {(Debug.isDebugBuild ? "development" : "final")} build {Application.buildGUID}");
+            Scrie($"{SystemInfo.graphicsDeviceType} on {SystemInfo.graphicsDeviceName}, quality {QualitySettings.names[QualitySettings.GetQualityLevel()]}, picture {Screen.width}x{Screen.height}");
+        }
+
+        void Scrie(string linie)
+        {
+            lock (m_Lacat) File.AppendAllText(m_Fisier, linie + "\n");
+        }
+
+        void Aude(string text, string stiva, LogType fel)
+        {
+            if (fel == LogType.Log || fel == LogType.Warning) return;
+            lock (m_Lacat) m_Erori.Add((LiniaErorii.Pe(text, stiva), stiva));
+        }
+
+        float Ramase => k_Secunde - (float)m_Ceas.Elapsed.TotalSeconds;
+
+        // ---------------------------------------------------------------- the walk
+
+        IEnumerator Start()
+        {
+            // some of the game reads the mouse and the keys without asking whether there are any
+            if (Mouse.current == null) InputSystem.AddDevice<Mouse>();
+            if (Keyboard.current == null) InputSystem.AddDevice<Keyboard>();
+            if (!Application.isBatchMode)
+            {
+                yield return Pas("the game's screen", Ecranul(Argument("-poze") ?? Path.GetDirectoryName(Path.GetFullPath(m_Fisier))));
+                Application.Quit(Verdictul());
+                yield break;
+            }
+            InterfataSat.MouseTest = new Vector2(-9999f, -9999f);   // nothing under the mouse
+
+            yield return Pas("the start menu", Meniul());
+            yield return Pas("what the Editor gives by itself", DinEditor());
+            yield return Pas("a new game", JoculNou());
+            yield return Pas("the village", Satul());
+            yield return Pas("a stretch of road", Drumul());
+            yield return Pas("a fight", Lupta());
+            yield return Pas("the fighters", Luptatorii());
+            for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+            {
+                string nume = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i));
+                if (nume != Joc.ScenaMeniului && nume != Joc.ScenaInceputului) yield return Pas(nume, Scena(nume));
+            }
+
+            int cod = Verdictul();
+            string poze = Argument("-poze");
+            if (poze != null) yield return Pas(null, Pozele(poze));
+            Application.Quit(cod);
+        }
+
+        int Verdictul()
+        {
+            Scrie($"frames: {QualitySettings.vSyncCount} vSync, at most {Application.targetFrameRate} a second; memory: at most {m_Memorie / 1048576} MB reserved, {m_Video / 1048576} MB of pictures on the video card");
+            if (m_Iertate > 0) Scrie($"{m_Iertate} known errors were let pass (-proba_stiute)");
+            Scrie(m_Rele == 0 ? $"VERDICT: good ({m_Ceas.Elapsed.TotalSeconds:0} seconds)" : $"VERDICT: BAD ({m_Rele} lines, {m_Ceas.Elapsed.TotalSeconds:0} seconds)");
+            return m_Rele == 0 ? 0 : 1;
+        }
+
+        // A step, run so that an exception of its own ends only that step.
+        IEnumerator Pas(string nume, IEnumerator pas)
+        {
+            if (nume != null && Ramase < 8f)
+            {
+                Rau($"{nume}: NOT REACHED, no time left");
+                yield break;
+            }
+            var stiva = new Stack<IEnumerator>();
+            stiva.Push(pas);
+            while (stiva.Count > 0)
+            {
+                bool merge = false;
+                try { merge = stiva.Peek().MoveNext(); }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                    if (nume != null) Judeca(nume, "the check stopped here");
+                    yield break;
+                }
+                if (!merge) stiva.Pop();
+                else if (stiva.Peek().Current is IEnumerator altul) stiva.Push(altul);
+                else yield return stiva.Peek().Current;
+            }
+        }
+
+        static IEnumerator Cadre(int cate)
+        {
+            for (int i = 0; i < cate; i++) yield return null;
+        }
+
+        bool m_Deschisa;   // the last scene asked for did open
+
+        IEnumerator Asteapta(string scena, int cadre)
+        {
+            yield return null;
+            float pana = Time.realtimeSinceStartup + Mathf.Min(k_Asteptare, Ramase - 5f);
+            while (SceneManager.GetActiveScene().name != scena && Time.realtimeSinceStartup < pana) yield return null;
+            m_Deschisa = SceneManager.GetActiveScene().name == scena;
+            yield return Cadre(cadre);
+        }
+
+        IEnumerator Meniul()
+        {
+            yield return Asteapta(Joc.ScenaMeniului, 40);
+            Judeca("the start menu", m_Deschisa ? null : "NOT LOADED: the game opens with " + SceneManager.GetActiveScene().name);
+        }
+
+        // what is there in the Editor without anyone asking for it, and in a built game may not be
+        IEnumerator DinEditor()
+        {
+            // a sprite made in code, with no material of its own (the rings under the fighters), takes the light
+            var s = new GameObject("proba").AddComponent<SpriteRenderer>();
+            string shader = s.sharedMaterial != null && s.sharedMaterial.shader != null ? s.sharedMaterial.shader.name : "nothing";
+            DestroyImmediate(s.gameObject);
+            Judeca("a sprite made in code", shader.Contains("Sprite-Lit") ? null : $"it takes no light: {shader} (Assets/Scripts/Lumina/SpriteDinCod.cs)");
+            yield break;
+        }
+
+        int m_Clicuri;
+        Vector2 m_UndeClic;
+        string m_Litere = "";
+
+        void OnGUI()
+        {
+            var e = Event.current;
+            if (e.rawType == EventType.MouseDown)
+            {
+                m_Clicuri++;
+                m_UndeClic = e.mousePosition;
+            }
+            else if (e.rawType == EventType.KeyDown && e.character > ' ') m_Litere += e.character;
+        }
+
+        delegate bool PeFereastra(IntPtr fereastra, IntPtr nimic);
+        [DllImport("user32.dll")] static extern bool EnumThreadWindows(uint fir, PeFereastra pe, IntPtr nimic);
+        [DllImport("user32.dll")] static extern bool PostMessage(IntPtr fereastra, uint mesaj, IntPtr w, IntPtr l);
+        [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
+
+        // what Windows sends to the game's window for a click at x, y of it, and for a letter
+        static void ApasaInFereastra(int x = 5, int y = 5)
+        {
+            const uint k_Miscat = 0x0200, k_Apasat = 0x0201, k_Lasat = 0x0202;   // WM_MOUSEMOVE, WM_LBUTTONDOWN, WM_LBUTTONUP
+            var unde = (IntPtr)(y << 16 | x);
+            EnumThreadWindows(GetCurrentThreadId(), (f, _) => PostMessage(f, k_Miscat, IntPtr.Zero, unde) | PostMessage(f, k_Apasat, (IntPtr)1, unde) | PostMessage(f, k_Lasat, IntPtr.Zero, unde) | true, IntPtr.Zero);
+        }
+
+        static void ScrieInFereastra(char litera)
+        {
+            const uint k_Apasat = 0x0100, k_Lasat = 0x0101, k_Litera = 0x0102;   // WM_KEYDOWN, WM_KEYUP, WM_CHAR
+            var tasta = (IntPtr)char.ToUpperInvariant(litera);
+            EnumThreadWindows(GetCurrentThreadId(), (f, _) => PostMessage(f, k_Apasat, tasta, (IntPtr)1) | PostMessage(f, k_Litera, (IntPtr)litera, (IntPtr)1) | PostMessage(f, k_Lasat, tasta, (IntPtr)1) | true, IntPtr.Zero);
+        }
+
+        IEnumerator JoculNou()
+        {
+            Joc.JocNou();
+            yield return Asteapta(Joc.ScenaInceputului, 45);
+            Judeca("a new game", m_Deschisa ? null : "NOT LOADED");
+            if (!m_Deschisa) yield break;
+            // (the cards on black that come first once C6 is in the game wait for a click: judged above, then passed over)
+            typeof(Joc).Assembly.GetType("FangsHonor.Sat.CartoaneInceput")?.GetField("Sari", BF)?.SetValue(null, true);
+            float pana = Time.realtimeSinceStartup + 10f;
+            while (!PovesteaSat.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Cadre(60);
+            Judeca("a new game, Vale's first thoughts", PovesteaSat.Deschisa ? null : "they did not come");
+            PovesteaSat.Inchide();
+        }
+
+        IEnumerator Satul()
+        {
+            var sat = SatNavigare.Instanta;
+            if (sat == null)
+            {
+                Judeca("the village", "there is no village in " + SceneManager.GetActiveScene().name);
+                yield break;
+            }
+            foreach (var v in sat.vederi.ToList())
+            {
+                sat.Arata(v);
+                yield return Cadre(4);
+                Judeca("the village, " + v.id, null);
+            }
+            // the windows; without the blurred screen behind them, which waits for a frame to be drawn. (By name: a window
+            // that a later step calls otherwise is only told, it does not stop the check.)
+            sat.Arata(sat.start);
+            PovesteaSat.Inchide();
+            yield return null;
+            typeof(InterfataSat).GetField("m_Fundal", BF)?.SetValue(sat.interfata, null);
+            foreach (var fereastra in new[] { "DeschideInventarul", "DeschideCartea", "DeschideMeniul" })
+            {
+                // (with something else open, a window that never came would be taken for good)
+                string peste = InterfataSat.FereastraDeschisa ? "something was already open, so it was not judged" : null;
+                if (!Cheama(sat.interfata, fereastra))
+                {
+                    Scrie($"      (no {fereastra} in {nameof(InterfataSat)}: not opened)");
+                    continue;
+                }
+                for (int i = 0; i < 120 && !InterfataSat.FereastraDeschisa; i++) yield return null;
+                bool da = InterfataSat.FereastraDeschisa;
+                yield return Cadre(20);
+                Judeca("the village, " + fereastra, peste ?? (da ? null : "it did not open"));
+                sat.interfata.InchideFereastra();
+                for (int i = 0; i < 60 && InterfataSat.FereastraDeschisa; i++) yield return null;
+            }
+        }
+
+        // a method called with what its parameters are when nobody gives them
+        static bool Cheama(object pe, string metoda)
+        {
+            var m = pe?.GetType().GetMethods(BF).FirstOrDefault(x => x.Name == metoda);
+            if (m == null) return false;
+            m.Invoke(pe, m.GetParameters().Select(p => p.HasDefaultValue ? p.DefaultValue : p.ParameterType.IsValueType ? Activator.CreateInstance(p.ParameterType) : null).ToArray());
+            return true;
+        }
+
+        IEnumerator Drumul()
+        {
+            Joc.DeLaInceput();
+            foreach (var cine in new[] { "Fratele Elian", "Finn", "Roderick", "Bram" }) Grupul.Adauga(cine);   // everyone who walks, each with his own drawing
+            Povestea.Pune(InterfataSat.SemnHartaSectorului);   // Kaia has given them her map
+            SatNavigare.Cerut = "sector";                      // the village opens on it, as after a road, without Vale's waking
+            SceneManager.LoadScene(Joc.ScenaInceputului);
+            yield return Asteapta(Joc.ScenaInceputului, 15);
+            var harta = FindAnyObjectByType<HartaSectorului>();
+            string spre = harta != null ? harta.locuri.Select(l => l.id).FirstOrDefault(harta.PornesteSpre) : null;
+            if (spre == null)
+            {
+                Judeca("a stretch of road", "no place to set out for");
+                yield break;
+            }
+            float pana = Time.realtimeSinceStartup + 15f;
+            while ((!Calatoria.Activa || Calatoria.Mers <= 0f) && Time.realtimeSinceStartup < pana) yield return null;
+            string scena = Calatoria.ScenaDrumului;
+            harta.DeAproape();   // (at once: a few hours further an event stops them, and the road can't be opened over it)
+            if (scena != null) yield return Asteapta(scena, 300);   // five seconds of walking
+            Judeca($"a stretch of road, towards {spre}, {scena}", scena != null && m_Deschisa ? null : "the road did not open");
+        }
+
+        IEnumerator Lupta()
+        {
+            Joc.DeLaInceput();
+            var lista = ListaLuptatori.Incarca();
+            var ai = new List<FisaLuptator>();
+            foreach (var f in lista.aliati)
+                if (ai.Count < 3 && f != null && f.prefab != null && !ai.Exists(x => x.Persoana == f.Persoana)) ai.Add(f);
+            AsezareLupta.Cerut = (ai, lista.inamici.Where(f => f != null && f.prefab != null).Take(3).ToList());
+            SceneManager.LoadScene(PanouTest.ScenaLupta);
+            yield return Asteapta(PanouTest.ScenaLupta, 30);
+            int ture = 0;
+            float pana = Time.realtimeSinceStartup + Mathf.Clamp(Ramase - 60f, 10f, 35f);
+            Time.timeScale = 4f;
+            while (m_Deschisa && Time.realtimeSinceStartup < pana && FindAnyObjectByType<PaginaLuptei>() == null)
+            {
+                if (JoacaTura()) ture++;
+                yield return Cadre(8);
+            }
+            bool gata = FindAnyObjectByType<PaginaLuptei>() != null;
+            yield return Cadre(30);
+            Time.timeScale = 1f;
+            Judeca($"a fight, {(gata ? "to its end" : "not to its end")}, {ture} turns of ours", !m_Deschisa ? "NOT LOADED" : ture == 0 ? "nobody's turn came" : null);
+        }
+
+        static InLupta LaRand()
+        {
+            var lupta = FindAnyObjectByType<LuptaPeRunde>();
+            return lupta == null ? null : typeof(LuptaPeRunde).GetField("m_Curent", BF)?.GetValue(lupta) as InLupta;
+        }
+
+        // The one of ours at turn uses the first ability that has a foe to hit, or waits; false = it is nobody's of ours turn.
+        static bool JoacaTura()
+        {
+            var lupta = FindAnyObjectByType<LuptaPeRunde>();
+            var ui = FindAnyObjectByType<InterfataLupta>();
+            var asezare = FindAnyObjectByType<AsezareLupta>();
+            if (lupta == null || ui == null || asezare == null) return false;
+            var cine = LaRand();
+            if (cine == null || !cine.aliat || typeof(InterfataLupta).GetField("m_AlJucatorului", BF)?.GetValue(ui) is not true
+                || typeof(LuptaPeRunde).GetField("m_DeFacut", BF)?.GetValue(lupta) != null) return false;
+            foreach (var a in cine.active)
+            {
+                if (!ReguliLupta.PoateFolosi(cine, a, asezare)) continue;
+                var tinta = ReguliLupta.Tinte(cine, a, asezare).Find(x => !x.aliat);
+                if (tinta == null) continue;
+                ui.laAbilitate(a);
+                ui.laTinta(tinta);
+                return true;
+            }
+            ui.laAsteapta();
+            return true;
+        }
+
+        IEnumerator Luptatorii()
+        {
+            var lista = ListaLuptatori.Incarca();
+            foreach (var f in lista.aliati.Concat(lista.inamici))
+                if (f != null && f.prefab != null) Judeca("fighter " + f.nume, null, f.prefab.GetComponentsInChildren<Component>(true));
+            yield return null;
+        }
+
+        IEnumerator Scena(string nume)
+        {
+            Joc.DeLaInceput();
+            SceneManager.LoadScene(nume);
+            yield return Asteapta(nume, 25);
+            Judeca("scene " + nume, m_Deschisa ? null : "NOT LOADED");
+        }
+
+        // ---------------------------------------------------------------- what is wrong in what is loaded now
+
+        void Rau(string linie)
+        {
+            m_Rele++;
+            Scrie("BAD  " + linie);
+        }
+
+        readonly HashSet<string> m_Spuse = new HashSet<string>();   // what has been told once of a scene is not told for each of its views
+
+        /// <summary>One line about everything loaded now (or about <paramref name="doar"/>), with what went wrong since the last
+        /// one; <paramref name="necaz"/> = the step itself did not do what it should.</summary>
+        void Judeca(string nume, string necaz, Component[] doar = null)
+        {
+            var toate = doar ?? FindObjectsByType<Component>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var shadere = new List<string>();
+            var fonturi = new List<string>();
+            var goale = new List<string>();
+            int desenate = 0, texte = 0;
+            foreach (var c in toate)
+            {
+                if (c is Renderer r)
+                {
+                    desenate++;
+                    bool seVede = r.enabled && r.gameObject.activeInHierarchy;
+                    var m = r.sharedMaterials;
+                    for (int i = 0; i < m.Length; i++)
+                        if (m[i] != null) Shaderul(m[i], c, shadere);
+                        else if (i == 0 && seVede && r is not SpriteMask) shadere.Add(Calea(c) + " (no material)");
+                    if (seVede && r is SpriteRenderer s && s.sprite == null && s.color.a > 0f) goale.Add(Calea(c));
+                }
+                else if (c is TMP_Text t)
+                {
+                    texte++;
+                    if (t.fontSharedMaterial != null) Shaderul(t.fontSharedMaterial, c, shadere);
+                    if (t.isActiveAndEnabled && (t.font == null || t.fontSharedMaterial == null)) fonturi.Add(Calea(c));   // (one that never showed takes its font when it does)
+                }
+                else if (c is TMP_SubMeshUI sub)
+                {
+                    if (sub.sharedMaterial != null) Shaderul(sub.sharedMaterial, c, shadere);
+                }
+                else if (c is Graphic g && g.material != null) Shaderul(g.material, c, shadere);
+            }
+            string scena = SceneManager.GetActiveScene().name;
+            foreach (var l in new[] { shadere, fonturi, goale }) l.RemoveAll(x => !m_Spuse.Add($"{scena}|{x}"));
+            m_Memorie = Math.Max(m_Memorie, Profiler.GetTotalReservedMemoryLong());
+            m_Video = Math.Max(m_Video, Profiler.GetAllocatedMemoryForGraphicsDriver());
+
+            var erori = new Dictionary<string, (int cate, string stiva)>();
+            lock (m_Lacat)
+            {
+                foreach (var (ce, stiva) in m_Erori)
+                    if (Array.Exists(m_Stiute, s => ce.Contains(s))) m_Iertate++;
+                    else erori[ce] = erori.TryGetValue(ce, out var e) ? (e.cate + 1, e.stiva) : (1, stiva);
+                m_Erori.Clear();
+            }
+            string linie = $"{nume} · {desenate} drawn things, {texte} texts · errors {erori.Values.Sum(e => e.cate)} · materials {shadere.Count} · fonts {fonturi.Count} · null sprites {goale.Count} · at {m_Ceas.Elapsed.TotalSeconds:0.0} s";
+            if (necaz != null) linie += " · " + necaz;
+            if (necaz != null || erori.Count + shadere.Count + fonturi.Count > 0) Rau(linie);
+            else Scrie("ok   " + linie);
+            foreach (var e in erori.Take(12))
+            {
+                Scrie($"      error{(e.Value.cate > 1 ? $" ({e.Value.cate} times)" : "")}: {e.Key}");
+                foreach (var s in (e.Value.stiva ?? "").Split('\n').Where(s => s.Trim().Length > 0).Take(4)) Scrie("          " + s.Trim());
+            }
+            Spune("material", shadere);
+            Spune("text without a font", fonturi);
+            Spune("null sprite", goale);
+        }
+
+        void Spune(string ce, List<string> care)
+        {
+            if (care.Count > 0) Scrie($"      {ce}: {string.Join("; ", care.Take(8))}{(care.Count > 8 ? $"; and {care.Count - 8} more" : "")}");
+        }
+
+        static void Shaderul(Material m, Component pe, List<string> rele)
+        {
+            if (m.shader == null) rele.Add($"{Calea(pe)} ({m.name}: no shader)");
+            else if (m.shader.name == "Hidden/InternalErrorShader") rele.Add($"{Calea(pe)} ({m.name}: the error shader)");
+            else if (!m.shader.isSupported && SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null) rele.Add($"{Calea(pe)} ({m.name}: {m.shader.name} does not run on this card)");
+        }
+
+        static string Calea(Component c)
+        {
+            var t = c.transform;
+            return t.parent == null ? t.name : t.parent.parent == null ? $"{t.parent.name}/{t.name}" : $"{t.root.name}/../{t.parent.name}/{t.name}";
+        }
+
+        // ---------------------------------------------------------------- the real screen (with a window)
+
+        string m_Poze;
+        int m_CatePoze;
+
+        /// <summary>What the check without a window can't see: the size of the picture in full screen and in a window, the start menu
+        /// and its buttons, the windows with the blurred place behind them, F2 and a fight started from it, the glow round
+        /// a fighter under the mouse, F3 and whether it hears the window, the line of an error. Keys and clicks go through the
+        /// Input System, as the player's. Every screen is kept as a picture, numbered, to be looked at.</summary>
+        IEnumerator Ecranul(string folder)
+        {
+            m_Poze = folder;
+            Directory.CreateDirectory(folder);
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;   // (its window is never in front)
+            yield return Asteapta(Joc.ScenaMeniului, 100);
+            Marimea("full screen", true);
+            yield return Captura("meniu");
+            // (F keeps what the player chose: his choice is put back as it was)
+            const string k_Ales = "optiuni.ecran_complet";
+            int ales = PlayerPrefs.GetInt(k_Ales, -1);
+            yield return Apasa(Key.F);
+            yield return Cadre(30);
+            Marimea("F: the window", false);
+            yield return Captura("fereastra");
+            yield return Apasa(Key.F);
+            yield return Cadre(30);
+            Marimea("F: full screen again", true);
+            if (ales < 0) PlayerPrefs.DeleteKey(k_Ales); else PlayerPrefs.SetInt(k_Ales, ales);
+            PlayerPrefs.Save();
+            yield return Clic("Opțiuni");
+            yield return Cadre(30);
+            yield return Captura("optiuni");
+            Judeca("the start menu's options", FindObjectsByType<TMP_Text>(FindObjectsSortMode.None).Any(t => t.text.Contains("Sunet")) ? null : "a click on „Opțiuni” did not open them");
+            yield return Apasa(Key.Escape);
+
+            Joc.JocNou();
+            yield return Asteapta(Joc.ScenaInceputului, 90);
+            var cartoane = typeof(Joc).Assembly.GetType("FangsHonor.Sat.CartoaneInceput");   // (the cards on black, once C6 is in the game)
+            if (cartoane != null) yield return Captura("joc_nou_cartoane");
+            cartoane?.GetField("Sari", BF)?.SetValue(null, true);
+            float pana = Time.realtimeSinceStartup + 10f;
+            while (!PovesteaSat.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Cadre(90);
+            yield return Captura("joc_nou");
+            Judeca("a new game", m_Deschisa && PovesteaSat.Deschisa ? null : "Vale's first thoughts did not come");
+            PovesteaSat.Inchide();
+            var sat = SatNavigare.Instanta;
+            if (sat == null) yield break;
+            sat.Arata("harta");
+            yield return Cadre(60);
+            yield return Captura("harta");
+            yield return Fps("the village's map");
+            foreach (var (tasta, nume) in new[] { (Key.I, "inventar"), (Key.C, "cartea") })
+            {
+                yield return Apasa(tasta);
+                yield return Cadre(60);
+                yield return Captura(nume);
+                var fundal = typeof(InterfataSat).GetField("m_Fundal", BF)?.GetValue(sat.interfata) as RawImage;
+                Judeca("the key " + tasta, !InterfataSat.FereastraDeschisa ? "it opened nothing" : fundal == null || fundal.texture == null ? "no blurred place behind the window" : null);
+                sat.interfata.InchideFereastra();
+                yield return Cadre(30);
+            }
+
+            yield return Apasa(Key.F2);
+            yield return Cadre(20);
+            yield return Captura("F2");
+            yield return Clic("Pornește lupta");
+            pana = Time.realtimeSinceStartup + 10f;
+            while (LaRand() == null && Time.realtimeSinceStartup < pana) yield return null;
+            Judeca("F2, „Pornește lupta”", LaRand() != null ? null : "no fight began");
+            yield return Apasa(Key.F2);
+            for (int i = 0; i < 900 && !AlNostru(); i++) yield return null;   // (a turn of ours: whom the mouse is over then glows)
+            yield return Cadre(30);
+            yield return Captura("lupta");
+            yield return Fps("a fight");
+            var asezare = FindAnyObjectByType<AsezareLupta>();
+            var dusman = FindObjectsByType<InLupta>(FindObjectsSortMode.None).FirstOrDefault(l => !l.aliat && l.Viu);
+            if (dusman != null && Camera.main != null)
+            {
+                yield return Muta(Camera.main.WorldToScreenPoint(dusman.Margini().center));
+                yield return Cadre(30);
+                yield return Captura("sub_mouse");
+            }
+
+            yield return Apasa(Key.F3);
+            yield return Cadre(10);
+            yield return Captura("F3");
+            // the button „Închide”, at the right end of the panel's first row; the picture stands in the middle of the window,
+            // between its bands, and the mouse has to be counted from the picture's corner
+            int banda = Screen.fullScreen ? Mathf.Max(0, (Screen.mainWindowDisplayInfo.height - Screen.height) / 2) : 0;
+            float marit = Mathf.Max(1f, Screen.height / 1080f);
+            int x = Mathf.RoundToInt((Screen.width / marit + 980f) / 2f * marit - (18f + 55f) * marit), y = Mathf.RoundToInt((30f + 14f + 14f) * marit);
+            m_Clicuri = 0;
+            m_Litere = "";
+            ScrieInFereastra('g');
+            yield return Cadre(5);
+            ApasaInFereastra(x, y + banda);
+            yield return Cadre(10);
+            var soarece = Mouse.current.position.ReadValue();
+            Scrie($"      F3: a click sent to the window at ({x}, {y + banda}), under a band of {banda}: OnGUI heard {m_Clicuri}, at {m_UndeClic}, the Input System has the mouse at ({soarece.x:0}, {Screen.height - soarece.y:0}) from the top; of the letter g, „{m_Litere}”");
+            Judeca("F3 hears the window", !Sunete.PanouSunete.Deschis ? null : m_Clicuri == 0 ? "OnGUI is deaf: nothing in the panel can be clicked" : "a click on „Închide” did not close it");
+            if (Sunete.PanouSunete.Deschis) yield return Apasa(Key.F3);
+
+            const string k_Eroare = "eroare de probă, scrisă anume";
+            Debug.LogException(new Exception(k_Eroare));
+            yield return Cadre(5);
+            yield return Captura("eroare");
+            lock (m_Lacat) m_Erori.RemoveAll(e => e.ce.Contains(k_Eroare));
+            yield return Apasa(Key.F4);
+            yield return Cadre(5);
+            yield return Captura("eroare_F4");
+        }
+
+        void Marimea(string cum, bool plin)
+        {
+            var d = Screen.mainWindowDisplayInfo;
+            int w = d.width, h = Mathf.Min(d.height, Mathf.RoundToInt(d.width * 9f / 16f));
+            bool bine = Screen.fullScreen == plin && (plin ? Screen.width == w && Screen.height == h : Mathf.Abs(Screen.width / (float)Screen.height - 16f / 9f) < 0.01f);
+            Judeca($"{cum}: {Screen.width}x{Screen.height}, {Screen.fullScreenMode}, on a display of {d.width}x{d.height}{(Application.isFocused ? "" : ", not in front")}", bine ? null : $"it should be {(plin ? $"{w}x{h}, the whole screen" : "a window of 16:9")}");
+        }
+
+        IEnumerator Captura(string nume)
+        {
+            yield return new WaitForEndOfFrame();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+            string fisier = $"{++m_CatePoze:00}_{nume}.png";
+            File.WriteAllBytes(Path.Combine(m_Poze, fisier), tex.EncodeToPNG());
+            Scrie($"picture {fisier}, {tex.width}x{tex.height}: {CumArata(tex)}");
+            yield return null;
+        }
+
+        IEnumerator Fps(string unde)
+        {
+            int de = Time.frameCount;
+            float t = Time.realtimeSinceStartup;
+            while (Time.realtimeSinceStartup < t + 2f) yield return null;
+            Scrie($"      {unde}: {(Time.frameCount - de) / (Time.realtimeSinceStartup - t):0} frames a second");
+        }
+
+        static bool AlNostru()
+        {
+            var cine = LaRand();
+            var ui = FindAnyObjectByType<InterfataLupta>();
+            return cine != null && cine.aliat && ui != null && typeof(InterfataLupta).GetField("m_AlJucatorului", BF)?.GetValue(ui) is true;
+        }
+
+        static IEnumerator Apasa(Key tasta)
+        {
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(tasta));
+            yield return Cadre(3);
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+            yield return Cadre(3);
+        }
+
+        static IEnumerator Muta(Vector2 unde)
+        {
+            InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = unde });
+            yield return Cadre(3);
+        }
+
+        // a click on the button with this text, where it is on the screen
+        IEnumerator Clic(string text)
+        {
+            var t = FindObjectsByType<TMP_Text>(FindObjectsSortMode.None).FirstOrDefault(x => x.isActiveAndEnabled && x.text.Contains(text));
+            if (t == null)
+            {
+                Rau($"no button „{text}” on the screen");
+                yield break;
+            }
+            var colturi = new Vector3[4];
+            t.rectTransform.GetWorldCorners(colturi);   // (of an interface over the screen: in its pixels)
+            var unde = (Vector2)(colturi[0] + colturi[2]) * 0.5f;
+            yield return Muta(unde);
+            InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = unde }.WithButton(MouseButton.Left));
+            yield return Cadre(3);
+            yield return Muta(unde);
+        }
+
+        // ---------------------------------------------------------------- the pictures (after the verdict: nothing hangs on them)
+
+        IEnumerator Pozele(string folder)
+        {
+            Directory.CreateDirectory(folder);
+            for (int i = 0; i < SceneManager.sceneCountInBuildSettings && Ramase > 12f; i++)
+            {
+                string nume = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i));
+                Joc.DeLaInceput();
+                SceneManager.LoadScene(i);
+                yield return Asteapta(nume, 60);
+                PovesteaSat.Inchide();
+                if (SatNavigare.Instanta != null) SatNavigare.Instanta.Arata("harta");
+                yield return Cadre(2);
+                Scrie($"picture {nume}: {Poza(Path.Combine(folder, nume + ".png"))}");
+            }
+            // a fight at night, once someone's turn has come: the ring under him must be as dark as the ground
+            if (Ramase < 12f) yield break;
+            Joc.DeLaInceput();
+            MomentulZilei.Cerut = 3;
+            SceneManager.LoadScene(PanouTest.ScenaLupta);
+            yield return Asteapta(PanouTest.ScenaLupta, 30);
+            float pana = Time.realtimeSinceStartup + Mathf.Min(10f, Ramase - 6f);
+            while (LaRand() == null && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Cadre(30);
+            Scrie($"picture {PanouTest.ScenaLupta}, at night: {Poza(Path.Combine(folder, PanouTest.ScenaLupta + "_noapte.png"))}");
+        }
+
+        static string Poza(string fisier)
+        {
+            var cam = Camera.main != null ? Camera.main : FindAnyObjectByType<Camera>();
+            if (cam == null) return "no camera";
+            var rt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+            var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+            var cerere = new RenderPipeline.StandardRequest { destination = rt };
+            if (!RenderPipeline.SupportsRenderRequest(cam, cerere)) return "this camera can't be asked for a picture";
+            // the interface is drawn over the screen, by no camera: for the picture it hangs before this one
+            var panze = FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                        .Where(c => c.isRootCanvas && c.renderMode == RenderMode.ScreenSpaceOverlay).OrderBy(c => c.sortingOrder).ToList();
+            for (int i = 0; i < panze.Count; i++)
+            {
+                panze[i].renderMode = RenderMode.ScreenSpaceCamera;
+                panze[i].worldCamera = cam;
+                panze[i].planeDistance = cam.nearClipPlane + 1f;
+                panze[i].sortingOrder = 32740 + i;   // over the village's dark bands
+                foreach (var g in panze[i].GetComponentsInChildren<Graphic>()) cam.cullingMask |= 1 << g.gameObject.layer;   // (the start menu's camera sees nothing)
+            }
+            Canvas.ForceUpdateCanvases();
+            RenderPipeline.SubmitRenderRequest(cam, cerere);
+            var inainte = RenderTexture.active;
+            RenderTexture.active = rt;
+            tex.ReadPixels(new Rect(0f, 0f, rt.width, rt.height), 0, 0);
+            tex.Apply();
+            RenderTexture.active = inainte;
+            File.WriteAllBytes(fisier, tex.EncodeToPNG());
+            rt.Release();
+            return CumArata(tex);
+        }
+
+        // what can be said of a picture without looking at it
+        static string CumArata(Texture2D tex)
+        {
+            var p = tex.GetPixels32();
+            int magenta = p.Count(c => c.r > 230 && c.g < 40 && c.b > 230), luminoase = p.Count(c => c.r + c.g + c.b > 90);
+            Destroy(tex);
+            return $"{100f * magenta / p.Length:0.0}% in the error shader's colour, {100f * luminoase / p.Length:0}% not black{(luminoase < p.Length / 100 ? ": ALL BLACK, look at it" : "")}";
+        }
+    }
+}
+#endif

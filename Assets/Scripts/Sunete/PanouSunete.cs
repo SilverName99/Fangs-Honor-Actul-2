@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace FangsHonor.Sunete
 {
@@ -10,7 +11,7 @@ namespace FangsHonor.Sunete
     /// each and say which is liked, which not, and which one is chosen, with a note for each kind. What is said is kept in
     /// Surse/Sunete/alegeri.txt (in the Editor; in a build, beside the saves), one line for each variant marked, and a
     /// line for each note, so Claude reads it and puts the chosen ones in the game. Made at start, kept in every scene;
-    /// while it is open the fight does not take clicks (<see cref="Deschis"/>).
+    /// while it is open the game takes neither its letters nor its clicks (<see cref="Retine"/>).
     /// </summary>
     public class PanouSunete : MonoBehaviour
     {
@@ -44,7 +45,7 @@ namespace FangsHonor.Sunete
 #if UNITY_EDITOR
                 return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Surse", "Sunete", "alegeri.txt"));
 #else
-                return Path.Combine(Application.persistentDataPath, "alegeri_sunete.txt");
+                return Path.GetFullPath(Path.Combine(Application.persistentDataPath, "alegeri_sunete.txt"));
 #endif
             }
         }
@@ -60,13 +61,14 @@ namespace FangsHonor.Sunete
             m_Ascultator = gameObject.AddComponent<AudioListener>();
             m_Ascultator.enabled = false;
             Citeste();
+            InputSystem.onEvent += Retine;
         }
 
         void Update()
         {
             var k = Keyboard.current;
             if (k != null && k.f3Key.wasPressedThisFrame) Deschis = !Deschis;
-            if (Deschis && k != null && k.escapeKey.wasPressedThisFrame) Deschis = false;
+            if (m_Esc) Deschis = m_Esc = false;   // (seen in Retine: the screen under the panel doesn't hear it)
             // something has to hear: the scene's own listener, else ours (the fight scenes have none yet)
             bool altul = false;
             foreach (var a in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
@@ -75,13 +77,43 @@ namespace FangsHonor.Sunete
             if (m_Canta != null && !m_Sursa.isPlaying) m_Canta = null;
         }
 
+        bool m_Esc;   // pressed while the panel is open
+
+        /// <summary>While the panel is open, what is typed and clicked in it is only its own: the game gets the keyboard with
+        /// nothing but the F keys, and the mouse with no buttons. (A note with an "f" in it changed the full screen, an "i"
+        /// opened the inventory, a space or a "2" answered in the talk under the panel, a click went through to a house.)
+        /// The panel hears them from the window itself (OnGUI). Once, here: every screen of the game reads the keys by
+        /// itself. (Marking the event as handled would not do: the Input System updates the keyboard all the same.)</summary>
+        void Retine(InputEventPtr ev, InputDevice de)
+        {
+            if (!Deschis || !ev.IsA<StateEvent>() && !ev.IsA<DeltaStateEvent>()) return;
+            if (de is Keyboard k)
+            {
+                if (k.escapeKey.ReadValueFromEvent(ev) > 0f) m_Esc = true;
+                foreach (var t in k.allKeys)
+                    if (t.keyCode < Key.F1 || t.keyCode > Key.F12) t.WriteValueIntoEvent(0f, ev);
+            }
+            else if (de is Mouse m)
+            {
+                m.leftButton.WriteValueIntoEvent(0f, ev);
+                m.rightButton.WriteValueIntoEvent(0f, ev);
+                m.middleButton.WriteValueIntoEvent(0f, ev);
+                m.scroll.WriteValueIntoEvent(Vector2.zero, ev);
+            }
+        }
+
         // ---------------------------------------------------------------- what the author said
 
         void Citeste()
         {
             m_Parere.Clear(); m_Ales.Clear(); m_Nota.Clear();
-            if (!File.Exists(Fisier)) return;
-            foreach (var raw in File.ReadAllLines(Fisier))
+            string fisier = Fisier;
+#if !UNITY_EDITOR
+            // nothing said in the built game yet: what was said in the Editor until it was made (Tools/unity/ConstruiesteJocul.cs)
+            if (!File.Exists(fisier)) fisier = Path.Combine(Application.dataPath, "alegeri_sunete.txt");
+#endif
+            if (!File.Exists(fisier)) return;
+            foreach (var raw in File.ReadAllLines(fisier))
             {
                 if (raw.StartsWith("#") || raw.Trim().Length == 0) continue;
                 var f = raw.Split('|');
@@ -148,8 +180,11 @@ namespace FangsHonor.Sunete
         {
             if (!Deschis) return;
             Stiluri();
-            float w = Mathf.Min(980f, Screen.width - 40f), h = Screen.height - 60f;
-            var r = new Rect((Screen.width - w) * 0.5f, 30f, w, h);
+            // made for a screen 1080 high: on a larger one (the built game in full screen) it grows with it, or its small print is lost
+            float k = Mathf.Max(1f, Screen.height / 1080f), latime = Screen.width / k;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(k, k, 1f));
+            float w = Mathf.Min(980f, latime - 40f), h = Screen.height / k - 60f;
+            var r = new Rect((latime - w) * 0.5f, 30f, w, h);
             GUILayout.BeginArea(r, m_Fond);
             GUILayout.BeginHorizontal();
             GUILayout.Label("Sunetele (F3)", m_Titlu);
@@ -157,7 +192,7 @@ namespace FangsHonor.Sunete
             if (GUILayout.Button("Închide", m_Buton, GUILayout.Width(110f))) Deschis = false;
             GUILayout.EndHorizontal();
             GUILayout.Label("▶ ascultă. „Îmi place” / „Nu-mi place” pentru fiecare variantă, iar „Aleg” pe cea care să fie în joc. "
-                            + "Nota, dacă vrei să spui ce lipsește sau ce nu merge. Se salvează singur, în Surse/Sunete/alegeri.txt.", m_Mic);
+                            + $"Nota, dacă vrei să spui ce lipsește sau ce nu merge. Se salvează singur, în {(Application.isEditor ? "Surse/Sunete/alegeri.txt" : Fisier)}.", m_Mic);
             GUILayout.Space(8f);
             var b = BancaSunete.Toate;
             if (b == null || b.feluri.Count == 0)
@@ -220,6 +255,7 @@ namespace FangsHonor.Sunete
 
         void OnDestroy()
         {
+            InputSystem.onEvent -= Retine;
             if (m_TexFond != null) Destroy(m_TexFond);
             if (m_TexRand != null) Destroy(m_TexRand);
         }

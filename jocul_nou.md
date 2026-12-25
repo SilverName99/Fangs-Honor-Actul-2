@@ -624,6 +624,11 @@ Decis de autor:
   - **Butonul „Meniu” din joc** deschide tabla agățată a Actului 1: „Continuă”, „Opțiuni”, „Meniul principal”, „Ieșire”. Satul și drumul stau cât e deschisă. Ultimele două întreabă întâi: jocul nu se salvează, deci drumul de până atunci se pierde.
   - **Opțiunile**: sunetul, în 10 trepte, și ecranul complet, ținute minte între porniri.
   - **Rămân de făcut**: salvările (cu „Continuă” la pornire) și meniul în timpul luptei.
+- **Jocul de încercat** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Tools/README.md`, „Jocul construit”):
+  - după fiecare pas probat, un joc de Windows ia locul celui vechi în `_teste/joc`, după ce s-a jucat singur de două ori, fără să se vadă nimic pe ecran;
+  - pe tot ecranul, imaginea e cea mai mare de 16:9 care încape, cu benzi negre pe un ecran mai înalt;
+  - când altă fereastră e în față, jocul stă pe loc și tace;
+  - **de ales de autor**: numele companiei (acum „DefaultCompany”), versiunea și iconița. Numele intră în folderul unde se va păstra călătoria.
 - **Foamea, apusul și odihna** (făcut, 25 decembrie 2026, în tura de noapte; foamea pe trei nopți și alegerea de la apus sunt **decise de autor**, 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Tabara/README.md` și `Surse/Sector7/README.md`):
   - fără rație: prima noapte −3 viață și nicio odihnă, a doua și oboseala, din a treia oblojirea nu mai ajută; cei flămânzi aseară mănâncă primii, iar starea se vede pe fețele de sus;
   - la „Pornește” cu rații prea puține, jocul întreabă o dată;

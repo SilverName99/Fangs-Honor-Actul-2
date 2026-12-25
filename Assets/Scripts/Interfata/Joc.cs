@@ -136,14 +136,7 @@ namespace FangsHonor.Interfata
             var w = FereastraJocului();
             if (w != null) w.maximized = da;
 #else
-            // the whole screen at its own size; else a 16:9 window that leaves room for the taskbar and its own title
-            int sw = Display.main.systemWidth, sh = Display.main.systemHeight;
-            if (da) Screen.SetResolution(sw, sh, FullScreenMode.FullScreenWindow);
-            else
-            {
-                int w = Mathf.RoundToInt(Mathf.Min(sw, sh * 16f / 9f) * 0.8f);
-                Screen.SetResolution(w, Mathf.RoundToInt(w * 9f / 16f), FullScreenMode.Windowed);
-            }
+            EcranulJocului.Pune(da);
 #endif
         }
 
@@ -156,11 +149,15 @@ namespace FangsHonor.Interfata
         }
 #endif
 
+        /// <summary>The built game goes through a check by itself (<c>-proba</c>, Assets/Scripts/Test/ProbaAscunsa.cs): it makes no
+        /// sound, and neither reads nor changes what the player chose.</summary>
+        public static bool DeProba => !Application.isEditor && (Application.isBatchMode || Array.IndexOf(Environment.GetCommandLineArgs(), "-proba") >= 0);
+
         // at each start, what the player chose (in the Editor after its own "Play Maximized", which would hide the choice)
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void PuneOptiunile()
         {
-            AudioListener.volume = Sunet / (float)TrepteSunet;
+            AudioListener.volume = DeProba ? 0f : Sunet / (float)TrepteSunet;
 #if UNITY_EDITOR
             if (PlayerPrefs.HasKey(k_Ecran))
                 UnityEditor.EditorApplication.delayCall += () =>
@@ -169,8 +166,7 @@ namespace FangsHonor.Interfata
                     if (Application.isPlaying && EcranComplet != da) PuneEcranComplet(da);
                 };
 #else
-            if (PlayerPrefs.HasKey(k_Ecran) && (PlayerPrefs.GetInt(k_Ecran) != 0) != Screen.fullScreen)
-                PuneEcranComplet(PlayerPrefs.GetInt(k_Ecran) != 0);
+            if (!Application.isBatchMode) EcranulJocului.Pune(DeProba || PlayerPrefs.GetInt(k_Ecran, 1) != 0);   // (nothing chosen yet: full screen)
 #endif
         }
     }

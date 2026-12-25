@@ -97,6 +97,13 @@ namespace FangsHonor.Lupta
                 if (m_Cam != null) m_Cam.enabled = false;
                 return;
             }
+            // (a build has it because of its model, Resources/Modele/ConturLuptator.mat: Tools/unity/ConstruiesteJocul.cs)
+            if (shader == null) shader = Shader.Find("FangsHonor/ConturLuptator");
+            if (shader == null)   // no glow then, but the blow it announces is struck all the same
+            {
+                m_Tinte.Clear();
+                return;
+            }
             Pregateste();
             for (int k = 0; k < m_Tinte.Count; k++)
             {
@@ -150,7 +157,7 @@ namespace FangsHonor.Lupta
                 q.mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
                 q.go.AddComponent<MeshFilter>().sharedMesh = q.mesh;
                 q.r = q.go.AddComponent<MeshRenderer>();
-                q.mat = new Material(shader != null ? shader : Shader.Find("FangsHonor/ConturLuptator"));
+                q.mat = new Material(shader);
                 if (m_RT != null) q.mat.SetTexture("_MainTex", m_RT);
                 q.r.sharedMaterial = q.mat;
                 q.go.SetActive(false);
