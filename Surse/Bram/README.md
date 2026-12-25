@@ -52,7 +52,7 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Bra
 
 ## Pe drum
 
-Cerut de autor (23 decembrie 2026): Bram merge și el, pe drumul văzut de aproape, când e în grup. Făcut în tura de noapte (24 → 25 decembrie 2026), fără Unity; importul, codul și scenele: `Surse/Revizie25dec/mers/UNITY.md`. Cum arată: `Surse/Revizie25dec/mers/planse/` (`bram_mers.gif`, `cinci_in_mers.jpg`, `grup_pe_drum.jpg`).
+Cerut de autor (23 decembrie 2026): Bram merge și el, pe drumul văzut de aproape, când e în grup. Făcut în tura de noapte (24 → 25 decembrie 2026), întâi fără Unity; **în joc din 25 decembrie 2026** (importul, codul și scenele: `Surse/Revizie25dec/mers/UNITY.md`). Cum arată: `Surse/Revizie25dec/mers/planse/` (`bram_mers.gif`, `cinci_in_mers.jpg`, `grup_pe_drum.jpg`).
 
 **Desenele** (cum s-au generat: `Surse/Revizie25dec/mers/README.md`), curățate de `curata_desene.py`, de acolo, pe aceeași pânză, fără marginea albăstruie și fără ceața din jur:
 - `bram_mers.png` (1060×1600): mersul, în poza de contact, din lateral, spre dreapta, fără topor.

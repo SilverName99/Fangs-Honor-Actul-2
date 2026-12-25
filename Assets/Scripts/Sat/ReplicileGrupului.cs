@@ -169,6 +169,9 @@ namespace FangsHonor.Sat
             return s_Rotunjit = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(26f, 26f, 26f, 26f));
         }
 
+        /// <summary>How much of the tail, at its top, has no dark edge: it is hidden under the plate.</summary>
+        const float k_FaraMargine = 4f / 30f;
+
         // the bubble's tail: a small triangle pointing down, with the same edge
         static Sprite Coada()
         {
@@ -194,16 +197,32 @@ namespace FangsHonor.Sat
             return s_Coada = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), 100f);
         }
 
-        // over the head, kept on the screen; the tail stays over the head
-        void PuneBalonul(Vector2 ecran)
+        // over the head, kept on the screen; the tail stays over the head. Where the plate would lie over the head of
+        // another of the group (five walk close to one another), it rises over it and the tail grows as much
+        void PuneBalonul(Grupul.Membru mb, Vector2 ecran)
         {
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Parinte, ecran, m_CamPanza, out var p);
+            Vector2 Aici(Vector2 e)
+            {
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Parinte, e, m_CamPanza, out var l);
+                return l;
+            }
+            const float deasupra = 26f, coada = 22f;
+            var p = Aici(ecran);
             var r = m_Parinte.rect;
             var s = m_Balon.sizeDelta;
             float x = Mathf.Clamp(p.x, r.xMin + s.x / 2f + 12f, r.xMax - s.x / 2f - 12f);
-            float y = Mathf.Min(p.y + 26f, r.yMax - s.y - 12f);
+            float y = p.y + deasupra;
+            foreach (var alt in Grupul.Membri)
+            {
+                if (alt == mb || !(undeCapul(alt) is Vector2 e)) continue;
+                var cap = Aici(e);
+                if (Mathf.Abs(cap.x - x) < s.x / 2f + 30f) y = Mathf.Max(y, cap.y + 8f);
+            }
+            y = Mathf.Min(y, r.yMax - s.y - 12f);
             m_Balon.anchoredPosition = new Vector2(x, y);
-            m_Coada.anchoredPosition = new Vector2(Mathf.Clamp(p.x - x, -s.x / 2f + 30f, s.x / 2f - 30f), 3f);
+            float lung = coada + Mathf.Max(0f, y - p.y - deasupra) / (1f - k_FaraMargine);
+            m_Coada.sizeDelta = new Vector2(30f, lung);
+            m_Coada.anchoredPosition = new Vector2(Mathf.Clamp(p.x - x, -s.x / 2f + 30f, s.x / 2f - 30f), lung * k_FaraMargine);   // (that part under the plate)
         }
 
         /// <summary>Someone of the group says a given line (the events on the road).</summary>
@@ -223,8 +242,7 @@ namespace FangsHonor.Sat
                 m_Balon.sizeDelta = new Vector2(w, h);
                 m_Coada.anchorMin = m_Coada.anchorMax = new Vector2(0.5f, 0f);
                 m_Coada.pivot = new Vector2(0.5f, 1f);
-                m_Coada.sizeDelta = new Vector2(30f, 22f);
-                PuneBalonul(cap.Value);
+                PuneBalonul(mb, cap.Value);
                 m_Balon.SetAsLastSibling();
                 StopAllCoroutines();
                 m_Grup.alpha = 0f;

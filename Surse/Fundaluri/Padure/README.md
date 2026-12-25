@@ -29,7 +29,7 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 ## Ce iese în Unity
 
 - `Assets/Art/Fundaluri/Padure/Padure_Cer.png`, `_Departe`, `_Mijloc`, `_Drum`, `_PrimPlan`: straturile, făcute să se repete fără cusătură (`Tools/fundal/tile_h.py`);
-- scena `Assets/Scenes/Test_PadureDrum.unity`, făcută din `padure_drum.txt`: cele cinci straturi, fiecare cu `Paralaxa` și repetat fără capăt, plus grupul, Vale, Elian și Finn (până la 16 decembrie 2026, șase Vale), care merg împreună spre dreapta, așezați puțin la întâmplare, cu camera după ei. După 300 s se opresc în Odihnă (cerut de autor: după 20 s se opreau prea repede). În Play: Space = se opresc sau pornesc din nou, L = intră în luptă (încă o dată: ies).
+- scena `Assets/Scenes/Test_PadureDrum.unity`, făcută din `padure_drum.txt`: cele cinci straturi, fiecare cu `Paralaxa` și repetat fără capăt, plus grupul: Vale, Elian, Finn și, din 25 decembrie 2026, Roderick și Bram (până la 16 decembrie, șase Vale), care merg împreună spre dreapta, așezați puțin la întâmplare, cu camera după ei. După 300 s se opresc în Odihnă (cerut de autor: după 20 s se opreau prea repede). În Play: Space = se opresc sau pornesc din nou, L = intră în luptă (încă o dată: ies).
 
 **Repetarea prin oglindire** (cerut de autor, 15 decembrie 2026: „fă-mi și la pădure același lucru ca la câmpie și podiș”):
 - **Departele și mijlocul** sunt acum sursa întreagă, urmată de ea însăși în oglindă (`Tools/fundal/oglinda.py`): 6240 px fiecare, deci se repetă de vreo trei ori mai rar și fără îmbinări tăiate. Înainte, `tile_h.py` le tăia la 1652 și 2048 px (straturile vechi: `variante/departe_tile_h_15dec.png`, `mijloc_tile_h_15dec.png`).
@@ -44,7 +44,7 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 
 **Mărimile, la 1920×1080:**
 - Vale are ~275 px înălțime;
-- grupul (cerut de autor): așezat puțin la întâmplare, nu pe rânduri. Vale merg unul după altul la ~125 px (cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului, pe ~77 px; cei mai din spate sunt mai sus și desenați în spatele celorlalți. Așezarea e sămânța 2 din `padure_drum.txt`, aleasă dintre șase. Tot grupul are ~760 px, cu mijlocul la 38% din lățimea ecranului, iar camera îl ține acolo;
+- grupul (cerut de autor): așezat puțin la întâmplare, nu pe rânduri. Vale merg unul după altul la ~125 px (cu până la 30% mai aproape sau mai departe), fiecare la alt loc pe lățimea drumului, pe ~77 px; cei mai din spate sunt mai sus și desenați în spatele celorlalți. Așezarea e sămânța 2 din `padure_drum.txt`, aleasă dintre șase. Tot grupul are ~760 px (cu șase; cu cinci, ~550), cu mijlocul la 38% din lățimea ecranului, iar camera îl ține acolo. În joc se văd doar cei din grup, pe primele locuri (`DrumulDeAproape.Aseaza`); scena jucată direct îi arată pe toți cinci. La fel la câmpie, lanuri și podiș;
 - banda de pământ a drumului are ~170 px, iar tălpile stau pe mijlocul ei, între ~150 și ~230 px de marginea de jos;
 - prim-planul stă doar sub drum: cel mai înalt tufiș are ~130 px și nu ajunge la tălpi.
 

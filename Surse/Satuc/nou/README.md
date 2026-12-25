@@ -1016,6 +1016,13 @@ Neatinse, fiindcă au fost acceptate: Berta (amândouă pozele), Tessa la vatră
 | **Tessa speriată**: irisul, tras în oval | irisul, desenat din nou, rotund |
 | **Frida, amândouă portretele**: dungi vălurite pe piele | mai puțină tușă și o ascuțire mai fină: dungile s-au dus și se văd porii |
 
+La urmă, privite la mărire de 8–12 ori, contururile din fața oamenilor (`primplan=`) mai aveau greșeli de 1–3 pixeli, pe care judecata nu le pomenise. Sunt trase acum chiar pe marginea lucrurilor:
+
+- **la grajduri**: stâlpul din fața lui Odo are colțurile teșite, ca în imagine (deasupra lui se vedeau paie);
+- **la țarc**: poarta, în fața zimbracului înșeuat (mai rămăseseră 3 pixeli de iarbă);
+- **la mesageri**: funia de pe bară. Piciorul calului se vede de o parte și de alta a ei; înainte, copita părea că plutește;
+- **în sală**: tejgheaua, în fața Bertei, și flacăra lumânării (capătul tăvii ieșea pe după ea); marginea de jos a mesei și lingura lui Odo.
+
 Pozele din prima rundă, cu rețetele lor, sunt în `generate/poze_runda1/`; tot acolo stau decupajele „înainte” ale planșelor 44–46.
 
 ### Imaginile finale ale etapei 4
@@ -1059,7 +1066,7 @@ Portretele au toate aceeași lumină, a portretelor din Actul 1: caldă, din st�
 | Frida aruncă grăunțe | 0,45 | 54 | 34% | 4,8% | 0,96 | Issem, pe câmp: 0,45 · 46 · 42% · 4,5% |
 | Dobromir | **0,31** | 49 | 16% | 2,2% | 1,05 | Roderick, tot în albastru: **0,27** · 55 · 19% · 2,4% |
 | Berta, la tejghea | 0,39 | 54 | 50% | 1,2% | 0,91 | Agnes, la tejghea: 0,53 · 53 · 36% · 3,8% |
-| Odo mănâncă | 0,38 | 61 | 50% | 4,2% | 0,92 | Bram, la tavernă: 0,46 · 49 · **56%** · 2,3% |
+| Odo mănâncă | 0,38 | 61 | 50% | 4,0% | 0,92 | Bram, la tavernă: 0,46 · 49 · **56%** · 2,3% |
 | Tessa, la vatră | **0,35** | 51 | 35% | 2,1% | 1,07 | Roderick, seara: **0,30** · 48 · 17% · 3,3% |
 
 - Cei doi de sub interval (Dobromir și Tessa la vatră) poartă albastru închis. Roderick, cu haina de aceeași culoare, e în Baum și mai jos.
@@ -1146,7 +1153,7 @@ python Tools/img/previzualizare_loc.py N/grajduri_nou.txt N/planse/grajduri_cu_o
 
 - **Lumina locului se măsoară, nu se ghicește**: întâi se vede pe care față a stâlpilor și a lucarnelor bate soarele, apoi se luminează omul. În runda 1, Odo și Dobromir erau luminați pe dos.
 - **O poză de lucru se poate face din bucăți** (`om_din_bucati.py`), dacă omul are un desen din unghiul cerut. Tessa avea unul văzut din spate, la tabără; Odo n-are niciunul.
-- **Conturul din fața unui om (`primplan=`) se verifică la mărire de 4–6 ori**, chiar pe muchia lemnului: câțiva pixeli în plus, și picioarele dispar în aer.
+- **Conturul din fața unui om (`primplan=`) se verifică la mărire de 8–12 ori**, chiar pe muchia lemnului, după ce omul e la locul lui: câțiva pixeli în plus, și picioarele dispar în aer. La mărire de 4 ori, greșelile de 1–3 pixeli scapă.
 - **Un om pare lipit fără umbră și fără lumina locului.** Umbrele au locul și lățimea lor în `*_nou.txt` (`umbra_om=`) și au nevoie de codul din `integrare.md`, 2.2.
 - **În dialog, omul stă lipit de marginea din dreapta.** Partea din dreapta a portretului poate fi tăiată drept, ca la Agnes și la Bram; cea din stânga se vede în mijlocul ecranului, deci trebuie să fie întreagă.
 - **Un desen mic, mărit, iese moale.** Dacă moliciunea se acoperă cu multă tușă și ascuțire, se vede filtrul. La Frida, cea mai mărită (de două ori), a mers cu tușă foarte puțină și doar firul cel mai mărunt ascuțit.

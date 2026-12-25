@@ -17,7 +17,7 @@ Ai spus pe 23 decembrie: „Poți și genera pentru Bram și Roderick câte o im
 
 **Privite lângă Actul 1:** fețele sunt ale lor (Roderick: părul închis cu fire albe la tâmple și barba scurtă; Bram: barba roșcată cu vârful alb și codița împletită cu inel, basmaua), iar hainele sunt cele din A-pose, cu aceleași culori. Mâinile și cizmele n-au greșeli.
 
-**Ce s-a făcut cu ele** (24 decembrie, fără Unity și fără credite): curățate, tăiate în bucăți, puse pe oase, cu mersul și statul pe loc. Cum arată: `planse/` (întâi `cinci_in_mers.jpg`, `grup_pe_drum.jpg` și cele trei GIF-uri; pe magenta, verificarea tăieturilor: `*_incheieturi.jpg`, `*_mijloc.jpg` și `*_odihna_cadre.jpg`). Cum s-au făcut: „Pe drum”, în `Surse/Roderick/README.md` și `Surse/Bram/README.md`. **Ce rămâne**, în Editor: `UNITY.md`. Desenele de aici nu sunt la aceeași scară între ele (fiecare e adus la 1600 px); pe drum, mărimea o dă fața, iar Bram e mai scund.
+**Ce s-a făcut cu ele** (24 decembrie, fără Unity și fără credite): curățate, tăiate în bucăți, puse pe oase, cu mersul și statul pe loc. Cum arată: `planse/` (întâi `cinci_in_mers.jpg`, `grup_pe_drum.jpg` și cele trei GIF-uri; pe magenta, verificarea tăieturilor: `*_incheieturi.jpg`, `*_mijloc.jpg` și `*_odihna_cadre.jpg`). Cum s-au făcut: „Pe drum”, în `Surse/Roderick/README.md` și `Surse/Bram/README.md`. **Sunt în joc** din 25 decembrie 2026: pașii din Editor, făcuți, sunt în `UNITY.md`. Desenele de aici nu sunt la aceeași scară între ele (fiecare e adus la 1600 px); pe drum, mărimea o dă fața, iar Bram e mai scund.
 
 ## Cum s-au făcut
 

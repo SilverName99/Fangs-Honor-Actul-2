@@ -1,8 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using FangsHonor.Camere;
 using FangsHonor.Interfata;
+using FangsHonor.Lupta;
 using FangsHonor.Test;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -57,7 +60,7 @@ namespace FangsHonor.Sat
             var go = new GameObject("Drumul de aproape");
             go.SetActive(false);
             var d = go.AddComponent<DrumulDeAproape>();
-            d.m_Grup.AddRange(mers);
+            d.Aseaza(mers);
             // the road's own dial at the top middle gives way to the interface of layout A
             var ceas = FindAnyObjectByType<CeasPeEcran>();
             if (ceas != null)
@@ -67,6 +70,58 @@ namespace FangsHonor.Sat
             }
             d.m_Teren = Calatoria.Teren;
             go.SetActive(true);
+        }
+
+        // The road's scene has everyone who can walk on it (under "Grup", in FundalBuilder's order: Vale, Elian, Finn,
+        // Roderick, Bram). Those not in the group are switched off; the others take the scene's places in the group's
+        // order, so nobody leaves a gap, and the group's middle stays at the same place on the screen, however many
+        // they are. The camera starts where the scene has it, so the land's layers stay as they are.
+        void Aseaza(TestMers[] toti)
+        {
+            System.Array.Sort(toti, (a, b) => a.transform.GetSiblingIndex().CompareTo(b.transform.GetSiblingIndex()));
+            foreach (var mb in Grupul.Membri)
+            {
+                var t = System.Array.Find(toti, x => AlLui(x, mb));
+                if (t != null) m_Grup.Add(t);
+            }
+            if (m_Grup.Count == 0) m_Grup.AddRange(toti);
+            var locuri = System.Array.ConvertAll(toti, x => x.transform.position);
+            var ordine = System.Array.ConvertAll(toti, x => x.GetComponent<SortingGroup>().sortingOrder);
+            float muta = Mijloc(locuri, toti.Length) - Mijloc(locuri, m_Grup.Count);
+            foreach (var t in toti)
+                if (!m_Grup.Contains(t)) t.gameObject.SetActive(false);
+            for (int i = 0; i < m_Grup.Count; i++)
+            {
+                m_Grup[i].transform.position = locuri[i] + new Vector3(muta, 0f, 0f);
+                m_Grup[i].GetComponent<SortingGroup>().sortingOrder = ordine[i];
+            }
+            var cam = FindAnyObjectByType<CameraUrmarire>();
+            if (cam != null)
+            {
+                cam.tinta = m_Grup[0].transform;
+                cam.decalaj.x = cam.transform.position.x - m_Grup[0].transform.position.x;
+            }
+        }
+
+        // the middle of the first n places, from the one in front to the last
+        static float Mijloc(Vector3[] locuri, int n)
+        {
+            float a = locuri[0].x, b = a;
+            for (int i = 1; i < n; i++)
+            {
+                a = Mathf.Min(a, locuri[i].x);
+                b = Mathf.Max(b, locuri[i].x);
+            }
+            return (a + b) / 2f;
+        }
+
+        // is this walker (Vale 1, Elian_Drum 2, ...) that member: by his name's first word that isn't "Fratele"
+        static bool AlLui(TestMers t, Grupul.Membru mb)
+        {
+            if (t == null || mb?.fisa == null) return false;
+            foreach (var cuv in mb.fisa.nume.Split(' '))
+                if (cuv != "Fratele" && cuv.Length > 2) return t.name.StartsWith(cuv);
+            return false;
         }
 
         void Awake()
@@ -252,25 +307,25 @@ namespace FangsHonor.Sat
             }
         }
 
-        // the one of the group walking here (Vale 1, Elian_Drum 2, ...), by the name's first word that isn't "Fratele"
-        readonly Dictionary<FangsHonor.Lupta.Grupul.Membru, Renderer[]> m_Desene = new Dictionary<FangsHonor.Lupta.Grupul.Membru, Renderer[]>();
+        // the drawings of each of the group walking here: those of the walk and those of standing (both, for a line said just
+        // as they set out again), without a torch's flame and glow, which rise over the head
+        readonly Dictionary<Grupul.Membru, SpriteRenderer[]> m_Desene = new Dictionary<Grupul.Membru, SpriteRenderer[]>();
 
-        Vector2? UndeCapul(FangsHonor.Lupta.Grupul.Membru mb)
+        Vector2? UndeCapul(Grupul.Membru mb)
         {
             if (mb?.fisa == null) return null;
             if (!m_Desene.TryGetValue(mb, out var r))
             {
-                string cheie = null;
-                foreach (var cuv in mb.fisa.nume.Split(' '))
-                    if (cuv != "Fratele" && cuv.Length > 2) { cheie = cuv; break; }
-                var t = cheie == null ? null : m_Grup.Find(g => g != null && g.name.StartsWith(cheie));
-                r = t != null ? t.GetComponentsInChildren<Renderer>() : null;
+                var t = m_Grup.Find(g => AlLui(g, mb));
+                r = t != null ? t.GetComponentsInChildren<SpriteRenderer>(true) : null;
                 m_Desene[mb] = r;
             }
             var cam = Camera.main;
-            if (r == null || r.Length == 0 || cam == null) return null;
-            var b = r[0].bounds;
-            foreach (var x in r) if (x.enabled && x.gameObject.activeInHierarchy) b.Encapsulate(x.bounds);
+            if (r == null || cam == null) return null;
+            var acum = System.Array.FindAll(r, x => x.enabled && x.gameObject.activeInHierarchy);
+            if (acum.Length == 0) return null;
+            var b = acum[0].bounds;
+            foreach (var x in acum) b.Encapsulate(x.bounds);
             var p = cam.WorldToScreenPoint(new Vector3(b.center.x, b.max.y, b.center.z));
             if (p.z < 0f || p.x < 0f || p.x > Screen.width) return null;
             return new Vector2(p.x, p.y);

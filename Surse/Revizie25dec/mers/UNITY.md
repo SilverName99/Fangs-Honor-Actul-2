@@ -1,5 +1,12 @@
 # Roderick și Bram pe drum: pașii din Editor
 
+**Făcut** pe 25 decembrie 2026, în tura de noapte (pasul `2_06_mersul`): toți pașii de mai jos, în ordinea lor, cu proba din partea 7. Cifrele au ieșit ca în tabele, iar curbele, la cel mult 0,003° de cele probate fără Unity. Ce e altfel decât scrie mai jos:
+- `Test_GrupMers` a fost scoasă din lista jocului construit (unealta o pune la loc dacă scena se reface);
+- `UndeCapul` socotește doar ce e desenat acum, fără flacăra torței, deci peticul nu se mai potrivește întocmai cu codul;
+- balonul replicii urcă dacă ar acoperi capul altcuiva (`ReplicileGrupului.PuneBalonul`).
+
+Restul paginii rămâne pentru o refacere.
+
 Tot ce se putea face fără Unity e făcut: desenele curățate și tăiate, oasele, rețelele, PSB-urile, mersul, statul pe loc și stările. Mai rămân importul (1–2), scena de probă (3), codul (4), scenele drumurilor (5) și proba în joc (7).
 
 Cum trebuie să arate la sfârșit: `planse/grup_pe_drum.jpg` (la mărimea din joc) și `planse/grup_pe_drum.gif`. Cum s-au făcut: secțiunea „Pe drum” din `Surse/Roderick/README.md` și din `Surse/Bram/README.md`.
@@ -101,7 +108,7 @@ done
 
 `FundalBuilder` trebuie să spună `group: 5 x …`, `12.9 units from first to last` și `torch in Vale 1's fist; torch in Finn_Drum 3's fist`. Scenele n-au în ele nimic în afară de ce face unealta (ultima schimbare, 17 decembrie, tot din ea), deci refacerea nu pierde nimic.
 
-Codul (4) și scenele (5) merg împreună: cu scenele noi și codul vechi, ar merge toți cinci, mereu. Cele opt `Test_Trecere*`, `Test_ElianMers` și `Test_FinnMers` rămân cu trei, cum a cerut autorul pe 16 decembrie. În `Surse/Fundaluri/Padure/README.md`, rândul despre grup spune încă trei.
+Codul (4) și scenele (5) merg împreună: cu scenele noi și codul vechi, ar merge toți cinci, mereu. Cele opt `Test_Trecere*`, `Test_ElianMers` și `Test_FinnMers` rămân cu trei, cum a cerut autorul pe 16 decembrie. Dacă trecerile intră în călătorie, au nevoie și ele de cei cinci (`Surse/Fundaluri/Trecere/README.md`).
 
 ## 6. Cum merge grupul
 

@@ -420,7 +420,7 @@ Rândurile întregi (`personaj=`, `umbra_om=`, `vorbeste=`) sunt în fișierele 
 | Frida | în țarc, în spatele gardului | 6–19 | `crescatoare_gard.png` |
 | Dobromir | pe alee, în fața treptelor | 8–20 | `boier_trepte.png` |
 
-**Schimbate în runda 2**, față de prima: Tessa la ținte și conturul barei calului (`posta_nou.txt`); Frida, zimbracii și scândura de sus a porții (`tarc_nou.txt`); Odo la masă și muchia mesei (`han_sala_nou.txt`). Omul și rândul `primplan=` din fața lui merg împreună: nu se ia unul fără celălalt.
+**Schimbate în runda 2**, față de prima: Tessa la ținte și conturul barei calului (`posta_nou.txt`); Frida, zimbracii și scândura de sus a porții (`tarc_nou.txt`); stâlpul din fața lui Odo (`grajduri_nou.txt`); Odo la masă, muchiile mesei, tejgheaua și lumânarea de pe ea (`han_sala_nou.txt`). Omul și rândul `primplan=` din fața lui merg împreună: nu se ia unul fără celălalt.
 
 Orele sunt cele din plan. În anexa de poveste, programul e altul (`anexa_poveste.md`): dacă rămâne al ei, se schimbă doar cifrele din `personaj=` și din `program.txt`.
 

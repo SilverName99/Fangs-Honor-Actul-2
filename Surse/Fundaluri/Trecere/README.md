@@ -2,6 +2,8 @@
 
 Cerute de autor pe 13 decembrie 2026: în timp ce grupul merge, sus o să fie o hartă care arată unde e. Ar arăta bine cum iese grupul din pădure sau cum intră în ea, apoi și dintre podiș și câmpie. Autorul a lăsat la Claude ce generează.
 
+**Când intră în joc** (notă din 25 decembrie 2026): scenele de aici au tot trei oameni, cum a cerut autorul pe 16 decembrie, dar pe drumurile din joc merg și Roderick și Bram. Ca să nu dispară cât ține trecerea, rândul `group=` ia aceiași cinci oameni ca în `padure_drum.txt`, apoi scenele se refac.
+
 ## Cum (propus de Claude)
 
 Straturile se schimbă unul câte unul, fiecare cu viteza lui. Așa pădurea se rărește treptat, iar dealurile coboară încet în câmpie.

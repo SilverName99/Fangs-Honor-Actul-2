@@ -24,7 +24,7 @@ pus=20,0
 
 # picioarele și cizmele, sub masă
 bucata=picioare|Surse/Satuc/oameni/grajdar.png
-decupaj=150,1076 620,1076 620,1360 150,1360|1
+decupaj=150,1054 620,1054 620,1360 150,1360|1
 pus=0,-307
 
 # trupul, aplecat spre strachină: umerii mai jos și mai aproape de noi
@@ -86,4 +86,4 @@ saturatie=0.96
 expunere=0.82
 ascute=0.2
 # scaunul de sub el: unul dintre scaunele sălii, în umbra mesei
-adauga=Surse/Satuc/nou/zone/han_sala.png|661,930 746,917 803,955 803,968 800,1010 770,1010 767,980 698,984 696,1010 668,1010 664,985 661,968|432,944|2.3,2.4|0|0.5
+adauga=Surse/Satuc/nou/zone/han_sala.png|661,930 746,917 803,955 803,968 800,1010 770,1010 767,980 698,984 696,1010 668,1010 664,985 661,968|432,922|2.3,2.4|0|0.5

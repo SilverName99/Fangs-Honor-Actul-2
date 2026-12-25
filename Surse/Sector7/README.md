@@ -128,7 +128,7 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
 ## Drumul văzut de aproape și evenimentele (18 decembrie 2026)
 
 - **Grupul** e cel care pleacă din Baum: Vale, Elian și Finn (decis de autor). Până acum erau, provizoriu, cei 6 din lupte. O rație pe zi pentru fiecare: 18 rații ajung 6 zile.
-- **Un clic pe indicator, cât merge grupul**, deschide drumul văzut de aproape (decis de autor): cei trei merg din profil pe drumul locului prin care trec. Fiecare bucată de drum de pe hartă are un loc (`sector_drum=…|<loc>`):
+- **Un clic pe indicator, cât merge grupul**, deschide drumul văzut de aproape (decis de autor): cei din grup merg din profil pe drumul locului prin care trec. Fiecare bucată de drum de pe hartă are un loc (`sector_drum=…|<loc>`):
   - lanuri, de la Baum până la pod;
   - pădure, de la pod până sub stâncă;
   - podiș, pe urcușul spre castel;
@@ -136,6 +136,11 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
   - câmpie, spre apus.
 
   Deocamdată sunt scenele de test ale drumurilor (`sector_teren=`).
+  - **Cine se vede** (făcut, 25 decembrie 2026, în tura de noapte; Roderick și Bram, ceruți de autor pe 23 decembrie; așezarea, **propusă de Claude**): scena drumului îi are pe toți cei care au desen de mers (Vale, Elian, Finn, Roderick, Bram), iar `DrumulDeAproape.Aseaza` îi arată doar pe cei din grup:
+    - stau pe locurile scenei, în ordinea grupului, deci cine lipsește nu lasă un loc gol; mijlocul șirului rămâne în același loc pe ecran, iar cu trei oameni drumul arată ca înainte;
+    - cineva fără desen de mers e sărit. Cineva nou: prefabul lui de drum, la sfârșitul lui `group=` din cele patru `*_drum.txt`, cu un om în plus la număr;
+    - noaptea, torțele le țin tot Vale și Finn.
+  - **Replica** apare într-un balon deasupra capului celui care vorbește (cerut de autor). Dacă ar acoperi capul altcuiva, balonul urcă peste el, iar codița se lungește (`ReplicileGrupului.PuneBalonul`; făcut, 25 decembrie 2026, **propus de Claude**).
   - **Interfața** e cea din sat, așezarea A. Sus scrie „Spre <loc>”, iar „Înapoi” (sau Esc) duce pe hartă, unde mersul continuă.
   - **Harta mică**, sub plăcuța convoiului, arată bucata de hartă din jurul grupului, cu drumul punctat, corturile, ținta și fața lui Vale care merge (decis de autor). Un clic pe ea duce tot pe hartă.
   - **Timpul curge mai încet** decât pe hartă: o oră de mers ține 4 secunde.

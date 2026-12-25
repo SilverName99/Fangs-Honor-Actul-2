@@ -12,11 +12,11 @@ Făcute de atelierul de imagini al turei, pentru pașii din `_teste/revizie/impl
 | `evenimente/` | ilustrațiile celor patru întâmplări de pe drum și a garnizoanei de la pod (1280×600 și 16:9) | pasul 08 | `evenimente/README.md` |
 | `echipament/` | figurile lui Roderick și Bram pentru fereastra „Echipamentul”, din A-pose-urile Actului 1 | pasul 09 | `echipament/README.md` |
 | `baum/` | Finn la câmp, în hainele din Actul 2 | pasul 10 | `baum/README.md` |
-| `mers/` | Roderick și Bram mergând și stând pe loc, pentru drumul văzut de aproape | după tură (nu e în plan) | `mers/README.md` |
+| `mers/` | Roderick și Bram mergând și stând pe loc, pentru drumul văzut de aproape | în joc, pasul `2_06_mersul` | `mers/README.md` |
 
 Lista tuturor imaginilor, cu mărimea și creditele fiecăreia: `_teste/revizie/implementare/imagini.json`. Registrul creditelor: `_teste/revizie/implementare/credite.md`.
 
-**Ce e în joc** e copiat de pașii turei în `Assets/`: masa meniului cu cartea și iconița „Ieșire”, cele două iconițe de bronz, imaginile locurilor (fără `vad`), cele cinci imagini de întâmplări ale primei runde, figurile lui Roderick și Bram, Finn la câmp, benzile butoanelor. Restul (întâmplările noi, `mers/`, variantele) stă doar aici. Niciun fișier al Actului 1 n-a fost atins.
+**Ce e în joc** e copiat de pașii turei în `Assets/`: masa meniului cu cartea și iconița „Ieșire”, cele două iconițe de bronz, imaginile locurilor (fără `vad`), cele cinci imagini de întâmplări ale primei runde, figurile lui Roderick și Bram, Finn la câmp, benzile butoanelor, Roderick și Bram pe drum (`mers/`). Restul (întâmplările noi, variantele) stă doar aici. Niciun fișier al Actului 1 n-a fost atins.
 
 ## Scripturile
 
