@@ -8,12 +8,12 @@ Imaginile și PSB-urile stau doar pe PC (prin `.gitignore`); în git intră text
 
 | Ce | Unde | De unde vine |
 |---|---|---|
-| Desenele gata: în picioare, cele două fapte, lovit, ferit, căzut, fața | `poze/` | generate și curățate; rețetele și creditele în `README_A.md` (lupul, Scorburarul) și `README_B.md` (Sălămâzdra, Pietrosul) |
+| Desenele gata: în picioare, cele două fapte, lovit, ferit, căzut, fața | `poze/` | generate și curățate; rețetele și creditele în `README_lup.md` (Lupul de ceață, cel ales de autor pe 25 decembrie), `README_A.md` (Scorburarul și lupul de dinainte) și `README_B.md` (Sălămâzdra, Pietrosul) |
 | Originalele, neatinse | `generate/` | GPT Image 2.6 |
-| Oasele: desenul, `X.rig.json`, statul (`X_idle.txt`), Animator-ul (`X_stari.txt`) | `lup_ceata/`, `scorburar/`, `salamazdra/`, `pietros/` | puse de Claude, pe desenele de mai sus |
+| Oasele: desenul, `X.rig.json`, statul (`X_idle.txt`), Animator-ul (`X_stari.txt`) | `lup_ceata/`, `scorburar/`, `salamazdra/`, `pietros/` | puse de Claude, pe desenele de mai sus; ale lupului de dinainte, în `lup_ceata/vechi/` |
 | Ce ia Unity: `X.psb` și `X.rig.txt` | `unity/` | le face `oase.py` |
 | Codul de lipit: o imagine în locul celui care stă; inamicul căzut se vede | `cod/poze_pe_camp.patch` | scris de Claude, compilat, neîncercat în joc |
-| Planșele | `planse/`; oasele și mișcarea, în `planse/oase/` | `plansa.py`, `oase.py --schite` |
+| Planșele | `planse/`; oasele și mișcarea, în `planse/oase/`. Lupul de acum e în `a2_lupul_ales.jpg`; `a_fiarele.jpg`, `a_pe_camp.jpg` și `primele_patru.jpg` îl arată încă pe cel de dinainte | `plansa.py`, `oase.py --schite` |
 
 Cifrele, regulile și întâlnirile: `_teste/revizie/date/fiare.md`. Punerea în joc, pas cu pas: `_teste/revizie/runda2/ramuri/LIPIRE_FIARE.md`.
 
@@ -25,7 +25,7 @@ Ce se îndoaie și unde e pictat în `X.rig.json`, la `paint`: un os de bază, a
 
 | | Oase | O răsuflare | Cum stă | PPU |
 |---|---|---|---|---|
-| Lupul de ceață | 26 | 4,4 s | nemișcat; urechile pe rând; coada (3 oase) și ceața de pe spate, crupă și burtă (4 oase) plutesc | 266 |
+| Lupul de ceață | 32 | 6 s | nemișcat; urechile înalte se întorc pe rând; coada (4 oase) și părul de pe spate, de sub burtă și de la jaret (8 oase) plutesc ca iarba sub apă | 257 |
 | Scorburarul | 25 | 3,4 s | greu; scoarța se ridică cu răsuflarea, de la umeri spre crupă; adulmecă | 251 |
 | Sălămâzdra | 22 | 2,8 s | gușa pulsează de două ori la o răsuflare; se mișcă vârful cozii | 245,6 |
 | Pietrosul | 21 | 5,2 s | abia se mișcă; capul greu se leagănă din gât | 234,6 |
@@ -39,7 +39,7 @@ python Surse/Fiare/oase.py toate --schite Surse/Fiare/planse/oase     # sau: lup
 python Surse/Fiare/plansa.py                                          # planșa cea mare
 ```
 
-Dacă se schimbă un desen: `poze/X_Idle.png` se copiază peste `<nume>/<nume>_idle.png`, apoi cele două comenzi. La aceeași mărime, oasele rămân bune. La lupul de ceață nu se rulează `curata_desen.py` sau `crop_alpha.py --threshold 30`: îi taie ceața.
+Dacă se schimbă un desen: `poze/X_Idle.png` se copiază peste `<nume>/<nume>_idle.png`, apoi cele două comenzi. La aceeași mărime, oasele rămân bune. La lupul de ceață nu se rulează `curata_desen.py` sau `crop_alpha.py --threshold 30`: îi taie părul.
 
 ## Datele, cu o singură comandă
 

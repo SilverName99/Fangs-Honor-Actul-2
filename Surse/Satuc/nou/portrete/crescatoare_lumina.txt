@@ -6,7 +6,7 @@ ca=lumina_portret.txt
 nuanta=1.02,1.0,0.95
 saturatie=0.98
 expunere=0.93
-# desenul ei e cel mai mărit dintre toate: tușa mai scurtă și mai tare, apoi firul cel mai mărunt, ascuțit
-tusa=0.15|3
-ascute=1.6|0.5
+# desenul ei e cel mai mărit dintre toate: aproape fără tușă (altfel pielea pare trecută prin filtru), doar firul mărunt ascuțit
+tusa=0.04|3
+ascute=2.0|0.5
 margine=1.4

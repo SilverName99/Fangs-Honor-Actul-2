@@ -346,7 +346,7 @@ namespace FangsHonor.Sat
             }
             if (Are(Treaba.Povestea))
             {
-                var cel = membri.Where(m => m.fisa.nume != "Vale").OrderBy(m => Grupul.IncredereaLui(m.fisa.nume)).FirstOrDefault();
+                var cel = membri.Where(m => m.fisa.nume != "Vale" && t[m] != Treaba.Povestea).OrderBy(m => Grupul.IncredereaLui(m.fisa.nume)).FirstOrDefault();   // (not the one who tells it)
                 if (cel != null) Grupul.CresteIncrederea(cel.fisa.nume, 1);
                 Curaj = true;
                 n.linii.Add($"Roderick a povestit despre iernile de la Strajă{(cel != null ? $"; {N(cel)} a ascultat cu ochii mari" : "")}. {Verde("(curaj pentru mâine)")}");

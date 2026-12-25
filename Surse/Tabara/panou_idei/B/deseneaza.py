@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Ideea B, „Cine ce face”: desenează ecran.png, sase.png, grea.png și tras.png.
-Rulare: python -I -X utf8 deseneaza.py [ecran sase grea tras]
+Rulare: python -I -X utf8 deseneaza.py [ecran sase grea tras piese]   (piese = locurile goale, în piese/, la dublul mărimii)
 Pielea, scândura, butoanele și literele sunt ale ideii D de la rucsac (inventar_idei/D/deseneaza.py); tabăra e cea nouă
 (v3/unelte/tabara_noua.py). Toate măsurile sunt în pixeli de 1920x1080; se desenează de două ori mai mare și se micșorează."""
 import os, sys, importlib.util
@@ -21,40 +21,48 @@ STINS = (150, 126, 94)        # scânduri la care cel ales n-are ce face
 # --- locurile de la foc (rândurile sector_tabara_loc= ale pasului TAB)
 LOC = {'padure': [('Finn', 676, 492, 322), ('Fratele Elian', 1308, 524, 354), ('Vale', 560, 600, 451), ('Roderick', 1614, 584, 431), ('foc',), ('Kaia și Ember', 716, 700, 400), ('Bram', 1330, 706, 558)],
        'camp': [('Finn', 628, 506, 340), ('Fratele Elian', 1276, 538, 369), ('Vale', 506, 612, 459), ('Roderick', 1576, 598, 442), ('foc',), ('Kaia și Ember', 654, 706, 400), ('Bram', 1280, 712, 552)]}
-CAP = {'padure': {'Finn': (678, 322), 'Vale': (456, 360), 'Fratele Elian': (1342, 334), 'Roderick': (1706, 358), 'Bram': (1196, 408), 'Kaia și Ember': (790, 402)},
-       'camp': {'Finn': (630, 326), 'Vale': (400, 366), 'Fratele Elian': (1312, 342), 'Roderick': (1670, 366), 'Bram': (1146, 410), 'Kaia și Ember': (728, 408)}}
+CAP = {'padure': {'Finn': (678, 322), 'Vale': (456, 360), 'Fratele Elian': (1342, 334), 'Roderick': (1706, 358), 'Bram': (1196, 408), 'Kaia și Ember': (832, 404)},
+       'camp': {'Finn': (630, 326), 'Vale': (400, 366), 'Fratele Elian': (1312, 342), 'Roderick': (1670, 366), 'Bram': (1146, 410), 'Kaia și Ember': (770, 410)}}
 
 # --- măsurile tăvii
 YB, YT = 724, 752                       # scândura de sus; de unde începe pielea
 YR = 783                                # rândul întrebării și al butoanelor mici (mijlocul)
-YS, HS = 808, 254                       # scândurile treburilor: sus, înălțime
-XO, WO = 34, 264                        # „Odihnă”
-XS, WS, GS = 320, 188, 10               # prima scândură, lățimea, golul
+YS, HS = 818, 244                       # scândurile treburilor: sus, înălțime (16 px sub butoanele mici)
+XO, WO = 34, 220                        # „Odihnă”
+XS, WS, GS = 272, 196, 10               # prima scândură, lățimea, golul
 XD, WD = 1540, 344                      # coloana din dreapta
-POZA, MED = 96, 72                      # desenul treburii; medalia unui om
-TREBURI = ['Lemne', 'Straja', 'Cina', 'Leacuri', 'Povești', 'Mâine']      # mereu aceleași, mereu în ordinea asta
+POZA, MED = 108, 74                      # desenul treburii; medalia unui om
+POZA2, MED2 = 84, 58                    # la fel, când pe scândură sunt două desene
+TREBURI = ['Lemne', 'Straja', 'Cina', 'Leacuri', 'Povești', 'Pregătiri']      # mereu aceleași, mereu în ordinea asta
 IC = 'Art/Interfata/Tabara/'
 FATA = {'Vale': 'Vale', 'Fratele Elian': 'Elian', 'Finn': 'Finn', 'Roderick': 'Roderick', 'Bram': 'Bram', 'Kaia și Ember': 'Kaia'}
 def scurt(n): return FATA[n]
 
-def lemn(i, w, h):
-    """o scândură lată: bucăți din masa Actului 1, întunecate, ca literele să se citească"""
-    m = D.img('Resources/Actul1/ui_meniu_masa.png').convert('RGB')
-    x, y = [(500, 310), (1120, 480), (630, 420), (1190, 330), (560, 540), (1140, 540)][i % 6]
+def lemn(w, h):
+    """o scândură lată: o bucată din masa Actului 1, întunecată, cu vinele înmuiate, ca literele să se citească"""
+    m = D.img('Resources/Actul1/ui_meniu_masa.png').convert('RGB'); x, y = 1120, 480
     a = np.asarray(m.crop((x, y, x + 230, y + 230 * h // w)).resize((s(w), s(h)), Image.LANCZOS)).astype(np.float32)
-    g = a.mean(-1, keepdims=True); g = g / g.mean(); g = np.clip(g, .35, 1.9) ** .62
-    a = g * np.array([92, 58, 34])
+    g = a.mean(-1, keepdims=True); g = g / g.mean(); g = np.clip(g, .35, 1.9) ** .26
+    a = g * np.array([86, 54, 32])
     yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; r = np.hypot(xx / a.shape[1] - .5, (yy / a.shape[0] - .36) * .9)
     return a * (1.18 - .85 * r)[..., None]
 
-def scandura(i, stare):
-    """stare: 'ales' (aici e cel ales), 'da' (aici poate merge), 'nu' (aici n-are ce face)"""
-    a = lemn(i, WS, HS) * {'ales': 1.3, 'da': 1.12, 'nu': .5}[stare]
+def scandura(stare, oglinda=False, w=WS):
+    """stare: 'ales' (aici e cel ales), 'da' (aici poate merge), 'nu' (aici n-are ce face); o singură bucată de lemn, întoarsă din două în două"""
+    a = lemn(w, HS) * {'ales': 1.3, 'da': 1.12, 'nu': .42}[stare]
+    if oglinda: a = a[:, ::-1]
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA')
     m = Image.new('L', im.size); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], s(9), fill=255); im.putalpha(m)
-    d = ImageDraw.Draw(im); c = {'ales': (255, 214, 130), 'da': (214, 162, 88), 'nu': (74, 51, 30)}[stare]
+    d = ImageDraw.Draw(im); c = {'ales': (255, 214, 130), 'da': (214, 162, 88), 'nu': (62, 42, 25)}[stare]
     d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], s(9), outline=c, width=s(3 if stare == 'ales' else 1.5))
     return im
+
+def odihna(stare):
+    """locul de odihnă: piele moale, nu lemn"""
+    a = np.asarray(D.loc(200, True, stare == 'ales').resize((s(WO), s(HS)), Image.LANCZOS)).astype(np.float32); a[..., :3] *= .8 if stare == 'ales' else .66
+    l = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA'); mm = Image.new('L', l.size); ImageDraw.Draw(mm).rounded_rectangle([0, 0, l.width - 1, l.height - 1], s(9), fill=255)
+    l.putalpha(mm); ImageDraw.Draw(l).rounded_rectangle([0, 0, l.width - 1, l.height - 1], s(9), outline=(255, 214, 130) if stare == 'ales' else (214, 162, 88), width=s(3 if stare == 'ales' else 1.5))
+    return l
 
 def medalie(p, cx, cy, d, nume, k, ales=False, flamand=False, op=1.0):
     """fața rotundă cu inel de aur; viața e arcul roșu din jurul ei"""
@@ -71,21 +79,21 @@ def medalie(p, cx, cy, d, nume, k, ales=False, flamand=False, op=1.0):
     if flamand:
         i = la('Art/Interfata/Stari/Flamand.png', w=d * .5); p.umbra(i, cx + d * .4, cy + d * .32, .5, .5, raza=3, dy=1, op=1); p.pune(i, cx + d * .4, cy + d * .32, .5, .5)
 
-def poza(p, x, y, d, icon, tare=True, ales=False):
-    i = la(IC + icon + '.png', w=d); i = ton(i, *{True: (1, 1), 'mai stins': (.8, .85), False: (.5, .55)}[tare])
-    if ales: p.umbra(i, x, y, .5, 0, raza=6, dy=0, op=.9, cul=(255, 196, 92), gros=1)
+# cât de luminat e un desen: ce face sau ar face cel ales; cealaltă treabă a lui; treaba altuia; o scândură la care n-are ce face
+TON = {'tare': (1, 1), 'alta': (.74, .85), 'altul': (.6, .7), 'nu': (.36, .45)}
+def poza(p, x, y, d, icon, cum='tare', aur=False):
+    i = ton(la(IC + icon + '.png', w=d), *TON[cum])
+    if aur: p.umbra(i, x, y, .5, 0, raza=6, dy=0, op=.9, cul=(255, 196, 92), gros=1)
     p.umbra(i, x, y, .5, 0, raza=4, dy=3, op=.7); p.pune(i, x, y, .5, 0)
 
 def titlu(p, cx, y, t, cul): p.text(cx, y, t, font('cinzel', 25, 700), cul, 'mm')
 
-def scrie(p, cx, y, randuri):
-    """rândurile de sub desen: (text, litere, mărime, culoare); („nume”, viață) pentru cine e aici"""
+def scrie(p, cx, y, randuri, w):
+    """sub desen, numai pe scândurile luminate: numele treburii și un rând cu ce aduce"""
     for r in randuri:
-        if r[0] == 'om':
-            _, n, v = r; fn, fv = font('gb', 22), font('g', 20); w = p.lat(n, fn) + 8 + p.lat(v, fv); x = cx - w / 2
-            x += p.text(x, y, n, fn, CREM) + 8; p.text(x, y, v, fv, CREM2)
-        else: p.text(cx, y, r[0], font(r[1], r[2]), r[3], 'mm')
-        y += 26
+        f = font(r[1], r[2]); l = p.lat(r[0], f)
+        if l > w - 14: print('  prea lat:', r[0], round(l), 'din', w - 14)
+        p.text(cx, y, r[0], f, r[3], 'mm'); y += 28 if len(randuri) < 3 else 24
 
 def buton_joc(p, x, icon, d=84):
     b = la('Resources/Actul1/ui_hud_buton.png', w=d); p.umbra(b, x, 28, raza=5, dy=3, op=.7); p.pune(b, x, 28)
@@ -104,7 +112,13 @@ def ecran(c, iesire):
     a = np.asarray(m); k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
     cont = np.clip(cv2.GaussianBlur(cv2.dilate(a, k(9)), (0, 0), 9).astype(np.float32) * 1.0 + cv2.GaussianBlur(cv2.dilate(a, k(5)), (0, 0), 1.5) * .55 - a.astype(np.float32) * 2, 0, 255) * .8
     z = np.zeros((H * S, W * S, 4), np.uint8); z[..., :3] = (255, 200, 104); z[..., 3] = cont; p.pune(Image.fromarray(z, 'RGBA'), 0, 0)
-    x, y = CAP[c['teren']][ales]; p.text(x, y, ales, font('cinzel', 28, 700), AUR, 'mm')
+    # numele și viața fiecăruia, deasupra capului; cine rămâne flămând are castronul lângă nume
+    for q in c['grup']:
+        x, y = CAP[c['teren']][q]; f, g = font('cinzel', 28 if q == ales else 23, 700), font('g', 20); v = '%d/%d' % c['viata'][q]; zi = q if q == ales or q != 'Kaia și Ember' else 'Kaia'; fl = q in c.get('flamanzi', [])
+        w = p.lat(zi, f) + 9 + p.lat(v, g) + (34 if fl else 0); x -= w / 2
+        lumina(p, x + w / 2, y, w * .62, 30, (0, 0, 0), .42)
+        x += p.text(x, y, zi, f, AUR if q == ales else CREM) + 9; x += p.text(x, y + 1, v, g, CREM if q == ales else CREM2)
+        if fl: i = la('Art/Interfata/Stari/Flamand.png', w=28); p.umbra(i, x + 20, y, .5, .5, raza=3, dy=1, op=1); p.pune(i, x + 20, y, .5, .5)
     # sus: ziua și locul; în dreapta, butoanele obișnuite ale jocului
     lumina(p, W / 2, 40, 420, 90, (0, 0, 0), .55)
     p.text(W / 2, 38, 'Miercuri, 17 Brumărel', font('cinzel', 30, 700), AUR, 'mm'); p.text(W / 2, 74, c['locul'], font('gi', 22), CREM, 'mm')
@@ -117,46 +131,28 @@ def ecran(c, iesire):
     x += p.text(x, YR, ales, f, AUR); x += p.text(x, YR, ' în seara asta?', f, CREM)
     p.text(x + 26, YR + 1, c['ajutor'], font('gi', 21), CREM2)
     xr = XS + 6 * WS + 5 * GS
-    D.buton(p, xr - 176, YR - 18, 176, 36, 'Împarte singur', 21); D.buton(p, xr - 176 - 12 - 128, YR - 18, 128, 36, 'Ca aseară', 21)
-    # „Odihnă”: un loc moale în piele, nu o scândură; aici stau toți cei fără treabă
-    od = c['odihna']; aici = ales in od['cine'] and not c.get('tras')
-    l = D.loc(200, True, aici).resize((s(WO), s(HS)), Image.LANCZOS)
-    a = np.asarray(l).astype(np.float32); a[..., :3] *= .62 if not aici else .8
-    l = Image.new('RGBA', (s(WO), s(HS))); mm = Image.new('L', l.size); ImageDraw.Draw(mm).rounded_rectangle([0, 0, l.width - 1, l.height - 1], s(9), fill=255)
-    l = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA'); l.putalpha(mm); ImageDraw.Draw(l).rounded_rectangle([0, 0, l.width - 1, l.height - 1], s(9), outline=(255, 214, 130) if aici else (150, 110, 60), width=s(3 if aici else 1.5))
-    if aici: p.umbra(l, XO, YS, raza=9, dy=0, op=.8, cul=(255, 190, 84), gros=1)
-    p.pune(l, XO, YS); cx = XO + WO / 2
-    n = len(od['cine']); titlu(p, cx, YS + 23, 'Odihnă', AUR)
-    if n < 2:
-        poza(p, cx - (22 if n else 0), YS + 42, POZA, 'Odihna', True)
-        for q in od['cine']: medalie(p, cx + 40, YS + 108, MED, q, c['viata'][q][0] / c['viata'][q][1], q == ales and aici)
-        scrie(p, cx, YS + 162, od['randuri'])
-    else:
-        col = 2 if n in (2, 4) else 3; d = 76 if col == 2 else 70; r1 = n > col
-        for rr in range(0, n, col):
-            cei = od['cine'][rr:rr + col]; lat = [max(d, p.lat(scurt(q), font('g', 22))) for q in cei]
-            gol = min(44, (WO - 16 - sum(lat)) / len(cei)); mx = cx - (sum(lat) + gol * (len(cei) - 1)) / 2
-            for q, lq in zip(cei, lat):
-                my = YS + (82 if r1 else 92) + rr // col * 100; m = mx + lq / 2; mx += lq + gol
-                medalie(p, m, my, d, q, c['viata'][q][0] / c['viata'][q][1], q == ales and aici, q in c.get('flamanzi', []))
-                p.text(m, my + d / 2 + 15, scurt(q), font('g', 22), AUR if q == ales else CREM, 'mm')
-        if not r1: scrie(p, cx, YS + 178, od['randuri'])
-    # scândurile
-    for i, t in enumerate(TREBURI):
-        b = c['treburi'][t]; x = XS + i * (WS + GS); cx = x + WS / 2; st = b['stare']; l = scandura(i, st)
-        if st == 'ales' or b.get('peste'): p.umbra(l, x, YS, raza=9, dy=0, op=.8, cul=(255, 190, 84), gros=1)
+    D.buton(p, xr - 196, YR - 19, 196, 38, 'Împarte singur', 21); D.buton(p, xr - 196 - 12 - 146, YR - 19, 146, 38, 'Ca aseară', 21)
+    # „Odihnă” și cele șase scânduri: titlul, desenul, fețele; scrisul, numai unde poate merge cel ales
+    for i, t in enumerate(['Odihnă'] + TREBURI):
+        b = c['treburi'][t]; st = b['stare']; x, w = (XO, WO) if i == 0 else (XS + (i - 1) * (WS + GS), WS); cx = x + w / 2
+        l = odihna(st) if i == 0 else scandura(st, i % 2 == 0)
+        if st == 'ales': p.umbra(l, x, YS, raza=9, dy=0, op=.8, cul=(255, 190, 84), gros=1)
         p.umbra(l, x, YS, raza=5, dy=3, op=.7); p.pune(l, x, YS)
-        titlu(p, cx, YS + 23, t, STINS if st == 'nu' and not b.get('cine') else AUR)
-        cine = b.get('cine', [])
-        if b.get('doua'):          # Elian și Bram au amândouă treburile lor pe aceeași scândură: două desene, se apasă unul
-            for j, (ic, al) in enumerate(b['doua']): poza(p, x + 49 + j * 90, YS + 44, 84, ic, al or 'mai stins', al)
-            j = [al for _, al in b['doua']].index(True)
-            for q in cine: medalie(p, x + 49 + j * 90 + 18, YS + 120, 56, q, c['viata'][q][0] / c['viata'][q][1], q == ales)
-        else:
-            poza(p, cx - (22 if cine else 0) - (8 if len(cine) > 1 else 0), YS + 42, POZA, b['icon'], True if st != 'nu' else 'mai stins' if cine else False)
+        titlu(p, cx, YS + 26, t, STINS if st == 'nu' else AUR)
+        def om(q, mx, my, d): medalie(p, mx, my, d, q, c['viata'][q][0] / c['viata'][q][1], q == ales and not c.get('tras'), q in c.get('flamanzi', []), op=.38 if c.get('tras') and q == ales else 1)
+        poze = b['poze']
+        if len(poze) == 0:            # „Odihnă” cu trei oameni sau mai mulți: numai fețele, câte trei pe rând
+            cine = b['cine']; r = (len(cine) + 2) // 3
             for j, q in enumerate(cine):
-                medalie(p, cx + 40 + (j - (len(cine) - 1) / 2) * 42 - (0 if len(cine) < 2 else 4), YS + 108, MED if len(cine) < 2 else 64, q, c['viata'][q][0] / c['viata'][q][1], q == ales, op=.38 if c.get('tras') and q == ales else 1)
-        scrie(p, cx, YS + 162, b['randuri'])
+                k = min(3, len(cine) - j // 3 * 3); om(q, cx + (j % 3 - (k - 1) / 2) * 65, YS + (104 if r == 1 else 76 + j // 3 * 64), 58)
+        elif len(poze) == 1:
+            ic, cum, cine = poze[0]; poza(p, cx - (20 if cine else 0), YS + 46, POZA, ic, cum)
+            for j, q in enumerate(cine): om(q, cx + 40 - j * 78, YS + 122, MED if len(cine) == 1 else 62)
+        else:
+            for j, (ic, cum, cine) in enumerate(poze):
+                mx = cx + (j - .5) * (POZA2 + 10); poza(p, mx, YS + 54, POZA2, ic, cum, cum == 'tare')
+                for q in cine: om(q, mx, YS + 134, MED2)
+        scrie(p, cx, YS + (184 if len(b.get('randuri', [])) < 3 else 178), b.get('randuri', []), w)
     # noaptea, pe scurt
     lin = la(D.img('Art/Interfata/Panou/Ornament.png'), w=10)
     for yy in range(s(YR - 12), s(YS + HS)):
@@ -177,53 +173,56 @@ def ecran(c, iesire):
     p.im.convert('RGB').resize((W, H), Image.LANCZOS).save(AICI + '/' + iesire + '.png'); print(iesire)
 
 # --- ce e pe fiecare ecran
-def ab(t): return (t, 'gi', 21, AUR)          # treaba pe care ar face-o cel ales, dacă merge aici
-def tr(t): return (t, 'gi', 20, CREM2)        # treaba celui care e deja aici
+def tr(t): return (t, 'gi', 22, CREM)         # treaba pe care o face sau ar face-o cel ales aici
 def bun(t): return (t, 'gb', 20, VERDE)
-def grija(t): return (t, 'g', 20, GRIJA)
-def rau(t): return (t, 'gb', 20, ROSU)
-def nu(t): return (t, 'gi', 20, STINS)
+def grija(t): return (t, 'gi', 20, GRIJA)
+def rau(t): return (t, 'gi', 20, ROSU)
 V4 = {'Vale': (18, 32), 'Fratele Elian': (22, 26), 'Finn': (18, 24), 'Roderick': (30, 36)}
 G4 = list(V4)
 I = 'Iconite/'
-ecran_ = dict(teren='camp', grup=G4, ales='Finn', viata=V4, locul='popas în loc deschis: puține lemne, puține fiare', ajutor='Apasă o scândură sau trage-i fața pe ea.',
-    odihna=dict(cine=['Vale'], randuri=[('om', 'Vale', '18/32'), bun('+3 viață')]),
+ELIAN = dict(stare='nu', poze=[('Oblojirea', 'nu', ['Fratele Elian'])])
+ecran_ = dict(teren='camp', grup=G4, ales='Finn', viata=V4, locul='popas în loc deschis: puține lemne, puține fiare', ajutor='Apasă un loc luminat sau trage-i fața acolo.',
     treburi={
-        'Lemne': dict(stare='da', icon='Lemne', randuri=[bun('+1 braț de lemne'), grija('mâine n-avem foc')]),
-        'Straja': dict(stare='da', icon='StrajaVeteranului', cine=['Roderick'], randuri=[('om', 'Roderick', '30/36'), tr('Straja veteranului'), bun('atac: doar 2%')]),
-        'Cina': dict(stare='ales', icon='LaCeaun', cine=['Finn'], randuri=[('om', 'Finn', '18/24'), tr('La ceaun'), bun('mai puține rații')]),
-        'Leacuri': dict(stare='nu', icon='Oblojirea', cine=['Fratele Elian'], randuri=[('om', 'Elian', '22/26'), tr('Oblojirea'), bun('+8 viață la toți')]),
-        'Povești': dict(stare='nu', icon='VorbaBuna', randuri=[nu('Vale sau Roderick')]),
-        'Mâine': dict(stare='da', icon='Iscoada', randuri=[ab('Iscoada'), bun('monede, ierburi'), bun('sau vești')])},
+        'Odihnă': dict(stare='da', poze=[('Odihna', 'tare', ['Vale'])], randuri=[tr('Se odihnește'), bun('+3 viață')]),
+        'Lemne': dict(stare='da', poze=[('Lemne', 'tare', [])], randuri=[bun('+1 braț'), grija('altfel, mâine'), grija('fără foc')]),
+        'Straja': dict(stare='da', poze=[('StrajaVeteranului', 'altul', ['Roderick']), ('Straja', 'tare', [])], randuri=[tr('Stă de strajă'), bun('atac: 1%, nu 2%')]),
+        'Cina': dict(stare='ales', poze=[('LaCeaun', 'tare', ['Finn'])], randuri=[tr('La ceaun'), bun('mai puține rații')]),
+        'Leacuri': ELIAN,
+        'Povești': dict(stare='nu', poze=[('VorbaBuna', 'nu', [])]),
+        'Pregătiri': dict(stare='da', poze=[('Iscoada', 'tare', [])], randuri=[tr('Iscoada'), bun('monede sau vești')])},
     noaptea=[(I + 'Foc.png', 'Focul arde: lemne', ('1', '0'), GRIJA), (I + 'Ratii.png', 'Cina: rații', ('19', '15'), CREM), (I + 'Aparare.png', 'Un atac', '2%', VERDE),
              ('Mici/Inima.png', 'Viața, din 118', ('88', '118'), VERDE), (I + 'Obosit.png', 'Obosit mâine', 'Roderick', GRIJA)])
 import copy
-tras_ = copy.deepcopy(ecran_); tras_['tras'] = (572, 896); tras_['ajutor'] = 'Lasă-l pe o scândură luminată.'
-tras_['treburi']['Cina'].update(stare='da', randuri=[('om', 'Finn', '18/24'), tr('La ceaun'), bun('mai puține rații')])
-tras_['treburi']['Straja'].update(stare='ales', randuri=[('Roderick și Finn', 'gb', 20, CREM), bun('atac: 1%, nu 2%'), grija('mâine: obosiți')])
+tras_ = copy.deepcopy(ecran_); tras_['tras'] = (650, 932); tras_['ajutor'] = 'Lasă-l pe un loc luminat.'
+tras_['treburi']['Cina']['stare'] = 'da'; tras_['treburi']['Straja']['stare'] = 'ales'
+tras_['noaptea'][2] = (I + 'Aparare.png', 'Un atac', ('2%', '1%'), VERDE); tras_['noaptea'][4] = (I + 'Obosit.png', 'Obosiți', 'Finn, Roderick', GRIJA)
 V6 = {'Vale': (18, 32), 'Fratele Elian': (22, 26), 'Finn': (18, 24), 'Kaia și Ember': (31, 40), 'Roderick': (30, 36), 'Bram': (29, 38)}
-sase_ = dict(teren='padure', grup=list(V6), ales='Bram', viata=V6, locul='popas în pădure: lemne din belșug, multe fiare', ajutor='Are două treburi pe „Mâine”: apasă una.',
-    odihna=dict(cine=['Vale'], randuri=[('om', 'Vale', '18/32'), bun('+3 viață')]),
+sase_ = dict(teren='padure', grup=list(V6), ales='Bram', viata=V6, locul='popas în pădure: lemne din belșug, multe fiare', ajutor='Apasă un loc luminat sau trage-i fața acolo.',
     treburi={
-        'Lemne': dict(stare='da', icon='Lemne', randuri=[bun('+2–4 brațe')]),
-        'Straja': dict(stare='da', icon='StrajaVeteranului', cine=['Roderick'], randuri=[('om', 'Roderick', '30/36'), tr('Straja veteranului'), bun('atac: doar 4%')]),
-        'Cina': dict(stare='nu', icon='Vanatoarea', cine=['Finn', 'Kaia și Ember'], randuri=[('Finn și Kaia', 'gb', 22, CREM), bun('+3–5 rații'), bun('cina: 4, nu 6')]),
-        'Leacuri': dict(stare='nu', icon='Oblojirea', cine=['Fratele Elian'], randuri=[('om', 'Elian', '22/26'), tr('Oblojirea'), bun('+8 viață la toți')]),
-        'Povești': dict(stare='nu', icon='VorbaBuna', randuri=[nu('Vale sau Roderick')]),
-        'Mâine': dict(stare='ales', cine=['Bram'], doua=[('Nicovala', False), ('Ascutirea', True)], randuri=[('om', 'Bram', '29/38'), tr('Ascuțirea'), bun('+20% daune')])},
+        'Odihnă': dict(stare='da', poze=[('Odihna', 'tare', ['Vale'])], randuri=[tr('Se odihnește'), bun('+3 viață')]),
+        'Lemne': dict(stare='da', poze=[('Lemne', 'tare', [])], randuri=[tr('Adună lemne'), bun('+2–4 brațe')]),
+        'Straja': dict(stare='da', poze=[('StrajaVeteranului', 'altul', ['Roderick']), ('Straja', 'tare', [])], randuri=[tr('Stă de strajă'), bun('atac: 2%, nu 4%')]),
+        'Cina': dict(stare='nu', poze=[('LaCeaun', 'nu', ['Finn']), ('Vanatoarea', 'nu', ['Kaia și Ember'])]),
+        'Leacuri': ELIAN,
+        'Povești': dict(stare='nu', poze=[('VorbaBuna', 'nu', [])]),
+        'Pregătiri': dict(stare='ales', poze=[('Nicovala', 'alta', []), ('Ascutirea', 'tare', ['Bram'])], randuri=[tr('Ascuțirea'), bun('+20% daune')])},
     noaptea=[(I + 'Foc.png', 'Focul arde: lemne', ('3', '2'), CREM), (I + 'Ratii.png', 'Cina: rații', ('14', '13–15'), CREM), (I + 'Aparare.png', 'Un atac', '4%', VERDE),
              ('Mici/Inima.png', 'Viața, din 196', ('148', '191'), VERDE), (I + 'Obosit.png', 'Obosit mâine', 'Roderick', GRIJA)])
-grea_ = dict(teren='padure', ploua=True, stins=True, grup=G4, ales='Vale', viata=V4, locul='popas în pădure, pe ploaie: multe fiare', ajutor='Apasă o scândură sau trage-i fața pe ea.', flamanzi=['Finn', 'Roderick'],
-    odihna=dict(cine=['Vale', 'Finn', 'Roderick'], randuri=[('fără foc: doar +1 viață', 'g', 20, GRIJA), rau('2 flămânzi: −3 viață')]),
+grea_ = dict(teren='padure', ploua=True, stins=True, grup=G4, ales='Vale', viata=V4, locul='popas în pădure, pe ploaie: multe fiare', ajutor='Apasă un loc luminat sau trage-i fața acolo.', flamanzi=['Finn', 'Roderick'],
     treburi={
-        'Lemne': dict(stare='da', icon='Lemne', randuri=[bun('+2–3 brațe: foc'), rau('acum: fără foc')]),
-        'Straja': dict(stare='da', icon='UltimulDeStraja', randuri=[ab('Ultimul de strajă'), bun('atac: 6%'), rau('acum: 32%')]),
-        'Cina': dict(stare='nu', icon='LaCeaun', randuri=[nu('Finn'), rau('2 rații pentru 4')]),
-        'Leacuri': dict(stare='nu', icon='Oblojirea', cine=['Fratele Elian'], randuri=[('om', 'Elian', '22/26'), tr('Oblojirea'), bun('+6 viață la toți')]),
-        'Povești': dict(stare='da', icon='VorbaBuna', randuri=[ab('Vorba bună'), bun('+1 încredere')]),
-        'Mâine': dict(stare='nu', icon='Iscoada', randuri=[nu('Finn')])},
+        'Odihnă': dict(stare='ales', poze=[], cine=['Vale', 'Finn', 'Roderick'], randuri=[tr('Se odihnește'), grija('fără foc: +1 viață')]),
+        'Lemne': dict(stare='da', poze=[('Lemne', 'tare', [])], randuri=[bun('+2–3 brațe'), rau('altfel, fără foc')]),
+        'Straja': dict(stare='da', poze=[('Straja', 'alta', []), ('UltimulDeStraja', 'tare', [])], randuri=[tr('Ultimul de strajă'), bun('atac: 6%, nu 32%')]),
+        'Cina': dict(stare='nu', poze=[('LaCeaun', 'nu', [])]),
+        'Leacuri': ELIAN,
+        'Povești': dict(stare='da', poze=[('VorbaBuna', 'tare', [])], randuri=[tr('Vorba bună'), bun('+1 încredere')]),
+        'Pregătiri': dict(stare='nu', poze=[('Iscoada', 'nu', [])])},
     noaptea=[(I + 'Foc.png', 'Focul', 'fără lemne, nu arde', ROSU), (I + 'Ratii.png', 'Cina: rații', ('2', '0'), ROSU), ('Stari/Flamand.png', 'Flămânzi', 'Finn, Roderick', ROSU), (I + 'Aparare.png', 'Un atac', '32%', ROSU),
              ('Mici/Inima.png', 'Viața, din 118', ('88', '105'), VERDE)])
 ECRANE = dict(ecran=ecran_, sase=sase_, grea=grea_, tras=tras_)
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ECRANE: ecran(ECRANE[n], n)
+    for n in sys.argv[1:] or [*ECRANE, 'piese']:
+        if n != 'piese': ecran(ECRANE[n], n); continue
+        os.makedirs(AICI + '/piese', exist_ok=True)
+        for st in ('ales', 'da', 'nu'): scandura(st).save(f'{AICI}/piese/scandura_{st}.png')
+        for st in ('ales', 'da'): odihna(st).save(f'{AICI}/piese/odihna_{st}.png')

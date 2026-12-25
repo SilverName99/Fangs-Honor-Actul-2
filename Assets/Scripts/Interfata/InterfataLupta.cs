@@ -54,6 +54,8 @@ namespace FangsHonor.Interfata
         public bool ObiectFolosit { get; set; }
 
         const float k_PanouL = 1920f, k_PanouH = 280f;
+        const float k_SteagL = 80f, k_SteagH = 146f, k_SteagPeste = 12f;   // the banner, and how far its fold stands over the panel's rim
+        const float k_Relief = 1.5f;   // how far an engraving at the panel's ends stands off its dark edge
         const float k_DFata = 60f;   // the faces are built this wide and scaled
 
         static Color Crem => new Color(0.95f, 0.9f, 0.8f);
@@ -445,7 +447,18 @@ namespace FangsHonor.Interfata
 
             // at the two ends, big, without frames, in the middle of their squares and touching their edges (asked by the
             // author): the Sol Library on the left, the dragon's eye on the right, its pupil glowing a little
-            Capat(jos, tema.decorBiblioteca, false, 172f, null);
+            var biblioteca = Capat(jos, tema.decorBiblioteca, false, 172f, null);
+            if (biblioteca != null)
+            {
+                // the same air on both sides, between the rim's gold line (16) and the frame beside it (172), and whole under
+                // the banner's point, which used to cover its dome (asked by the author, 25 December 2026); off the ornament
+                // in the panel's corner, its spire as high as the point (it stands beside it, so 4 higher is still clear)
+                biblioteca.rama = 20f;
+                biblioteca.spatiu = 4f;
+                biblioteca.jos = 30f;
+                biblioteca.steag = new Vector2(k_SteagL + 6f, k_PanouH + k_SteagPeste - k_SteagH + 4f);
+                biblioteca.relief = new Vector2(-k_Relief, k_Relief);
+            }
             if (tema.decorOchiPiatra != null) Capat(jos, tema.decorOchiPiatra, true, 1748f, new Vector2(0.606f, 0.47f), true);   // carved in the slate
             else Capat(jos, tema.decorOchi, true, 1748f, new Vector2(0.496f, 0.475f));
 
@@ -455,7 +468,7 @@ namespace FangsHonor.Interfata
                 var st = Ui.Imagine("Steag", jos, tema.steag);
                 st.preserveAspect = true;
                 st.raycastTarget = false;
-                Ui.Pune(st.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(80f, 146f), new Vector2(40f, 12f));   // its fold over the panel's rim
+                Ui.Pune(st.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(k_SteagL, k_SteagH), new Vector2(k_SteagL / 2f, k_SteagPeste));   // its fold over the panel's rim
             }
 
             // darker during a strike
@@ -513,9 +526,9 @@ namespace FangsHonor.Interfata
         /// author), strong gold with a dark edge under it, as if cut in, or carved in the slate itself (<paramref name="inPiatra"/>)
         /// (<see cref="CapatPanou"/> sizes it to the screen). <paramref name="pupila"/>: where a dragon's pupil is in the image.
         /// </summary>
-        void Capat(RectTransform panou, Sprite sp, bool dreapta, float marginePartii, Vector2? pupila, bool inPiatra = false)
+        CapatPanou Capat(RectTransform panou, Sprite sp, bool dreapta, float marginePartii, Vector2? pupila, bool inPiatra = false)
         {
-            if (sp == null) return;
+            if (sp == null) return null;
             // carved in the slate: the stone itself, as it is (no dark edge under it, no gold tint), its pupil glowing less
             var umbra = Ui.Imagine("Capat " + sp.name, panou, sp, inPiatra ? new Color(0f, 0f, 0f, 0f) : new Color(0f, 0f, 0f, 0.6f));
             umbra.raycastTarget = false;
@@ -527,15 +540,16 @@ namespace FangsHonor.Interfata
             var d = Ui.Imagine("Gravura", umbra.rectTransform, sp, inPiatra ? Color.white : new Color(1f, 0.94f, 0.82f, 0.9f));
             d.raycastTarget = false;
             Ui.Umple(d.rectTransform);
-            if (!inPiatra) d.rectTransform.anchoredPosition = new Vector2(-1.5f, 1.5f);   // the dark under it shows a little below and right
+            if (!inPiatra) d.rectTransform.anchoredPosition = new Vector2(-k_Relief, k_Relief);   // the dark under it shows a little below and right
             // the gold one: a still, faint warm light on its pupil; the one in stone has its own, carved in, and nothing
             // over it (the author does not want the eye to flicker)
-            if (pupila == null || inPiatra) return;
+            if (pupila == null || inPiatra) return c;
             var p = Ui.Imagine("Pupila", d.rectTransform, Lupta.EfecteLumina.Halou, new Color(1f, 0.74f, 0.3f, 0.3f));
             p.raycastTarget = false;
             p.rectTransform.anchorMin = pupila.Value - new Vector2(0.055f, 0.23f);   // an oval round the slit, growing with the eye
             p.rectTransform.anchorMax = pupila.Value + new Vector2(0.055f, 0.23f);
             p.rectTransform.offsetMin = p.rectTransform.offsetMax = Vector2.zero;
+            return c;
         }
 
         static Sprite s_Adancit, s_Bulina;

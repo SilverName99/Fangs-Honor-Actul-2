@@ -1,13 +1,13 @@
 # Tessa, încadrarea portretului, din desenul ei (Surse/Satuc/oameni/arcasa.png). O cheamă toate emoțiile ei.
-# fără coarda și capătul arcului, care ar rămâne tăiate în colț
-sterge=538,350 600,60 700,60 700,700 556,700 556,640 566,540 560,470|0.8
+# fără coarda și capătul arcului, care ar rămâne tăiate în colț; marginea merge pe manșetă, cu încheietura întreagă
+sterge=538,350 600,60 700,60 700,700 592,700 592,536 588,532.5 580,526 574,520 569,514 563,508 558,502 553,496 551,490 548,484 548,470 552,455|0.6
 # restul corzii: lângă manșetă pleacă de tot, peste manșetă pielea e umplută de alături
 sterge=556,416 550.3,447 545.8,468 542.6,488.6 549.6,496 552.4,480 554.5,470 559.5,447 566,416|0.4
 vindeca=542.6,491 540.8,503 538.3,516 536.3,526 534.3,536 531.8,547 537.8,547 540,536 542,526 543.9,516 546.6,503 549.4,494|-1|4
 # albastrul hainei, ceva mai viu, ca să nu se piardă în lumina caldă
 alege=60,180 560,180 560,600 60,600|195-262,0.05|1
 vopseste=46,54,74|0.75|1.0
-taie=62,0,566,540
+taie=62,0,600,540
 # țesătura fină a desenului mic pleacă, altfel se vede pe piele la mărire
 curata=2.6
 inaltime=900

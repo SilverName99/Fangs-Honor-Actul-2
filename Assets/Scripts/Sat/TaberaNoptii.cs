@@ -19,7 +19,7 @@ namespace FangsHonor.Sat
     /// "Dormiți" shows how the night went; "La drum" lets the night pass. How good each one is and what the night gives
     /// are PROVISIONAL (proposed by Claude).
     /// </summary>
-    public class TaberaNoptii : MonoBehaviour
+    public partial class TaberaNoptii : MonoBehaviour
     {
         /// <summary>The camp is on the screen (the map's icon hides under it).</summary>
         public static bool Deschisa => s_Cate > 0;
@@ -112,6 +112,7 @@ namespace FangsHonor.Sat
         readonly Dictionary<Grupul.Membru, List<(Treaba t, Image card)>> m_CarduriLui = new Dictionary<Grupul.Membru, List<(Treaba, Image)>>();
         RectTransform m_Dormiti;
         TextMeshProUGUI m_DormitiText;
+        Image m_DormitiIcon;
         readonly Dictionary<Grupul.Membru, Treaba> m_Treburi = new Dictionary<Grupul.Membru, Treaba>();
         string m_Teren;
         bool m_Dormit;
@@ -229,7 +230,7 @@ namespace FangsHonor.Sat
             m_Maine = Ui.Text("Maine", m_Panou, "", 18f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
             m_Maine.richText = true;
             m_Maine.gameObject.SetActive(false);
-            m_Dormiti = Buton("Dormi", m_Tema.iconCort, () => { if (!m_Dormit) Dormiti(); else if (m_Lupi != null) LuptaCuLupii(); else Gata = true; }, out m_DormitiText);
+            m_Dormiti = Buton("Dormi", m_Tema.iconCort, () => { if (!m_Dormit) Dormiti(); else if (m_Lupi != null) LuptaCuLupii(); else Gata = true; }, out m_DormitiText, out m_DormitiIcon);
             Ui.Pune(m_Dormiti, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(310f, 54f), new Vector2(-46f, 26f));   // its end inside the frame
             Actualizeaza();
             StartCoroutine(Intra());
@@ -369,6 +370,7 @@ namespace FangsHonor.Sat
         // the group round the fire, each at a bedroll: sitting, and asleep on it later
         void Grupul_(RectTransform scena, bool padure)
         {
+            if (LaFoc(scena, padure)) return;   // each on his own bedroll, in his own place (TaberaNoptii.Foc.cs)
             var locuri = padure ? k_Padure : k_LocDeschis;
             // who sits where: first those who like a place (behind the fire, facing us), then the rest in order
             var cine = Grupul.Membri.Where(m => m.fisa != null)
@@ -585,10 +587,11 @@ namespace FangsHonor.Sat
         }
 
         // the camp's button does something ("Dormiți", then "La drum, în zori"): on the leather strap (Benzi)
-        RectTransform Buton(string text, Sprite icon, System.Action clic, out TextMeshProUGUI t)
+        RectTransform Buton(string text, Sprite icon, System.Action clic, out TextMeshProUGUI t, out Image iconita)
         {
             var b = Benzi.Buton(Benzi.Fel.Fapta, m_Panou, m_Tema, text, clic, icon: icon, nume: "Buton");
             t = b.text;
+            iconita = b.iconita;
             return b.rt;
         }
 
@@ -667,7 +670,8 @@ namespace FangsHonor.Sat
             m_Miez.color = new Color(1f, 0.72f, 0.35f, foc * baza * (0.08f + 0.04f * z2));
             m_Lumina.rectTransform.localScale = Vector3.one * (1f + 0.02f * (z1 - 0.5f));
 
-            // the group: sitting, about to fall asleep, asleep; warm by the fire, cold without it
+            ArataLaFoc(foc);
+            // the older camp's group: sitting, about to fall asleep, asleep; warm by the fire, cold without it
             m_Somn = Mathf.MoveTowards(m_Somn, !m_Dormit ? 0f : m_Adormit ? 2f : 1f, Time.deltaTime / 0.9f);
             var cald = new Color(0.93f, 0.85f, 0.77f) * (m_Ploua ? 0.85f : 1f);
             var rece = new Color(0.42f, 0.47f, 0.6f);
@@ -756,20 +760,31 @@ namespace FangsHonor.Sat
             }
             m_Rezumat.gameObject.SetActive(true);
             m_Rezumat.text = string.Join("\n", n.linii) + (poveste.Length > 0 ? "\n" + poveste : "");
-            float w = 900f;
+            // in the panel's own height, whatever there is to say: a taller one would climb over those asleep in front. What it
+            // leaves for tomorrow begins beside the title and ends above the button
+            const float w = 900f, sus = 62f, jos = 24f, susMaine = 26f, josMaine = 96f;
+            LiteraCareIncape(m_Rezumat, w, InaltimePanou - sus - jos - 8f);
             float h = m_Rezumat.GetPreferredValues(m_Rezumat.text, w, 2000f).y + 8f;
-            Ui.Pune(m_Rezumat.rectTransform, Vector2.up, Vector2.up, new Vector2(w, h), new Vector2(30f, -62f));
+            Ui.Pune(m_Rezumat.rectTransform, Vector2.up, Vector2.up, new Vector2(w, h), new Vector2(30f, -sus));
             m_Maine.gameObject.SetActive(true);
             m_Maine.text = $"<color=#{ColorUtility.ToHtmlStringRGB(Auriu)}>Mâine</color>\n" + (n.maine.Count > 0 ? string.Join("\n", n.maine.Select(x => "· " + x)) : $"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>O zi ca oricare alta.</i></color>");
+            LiteraCareIncape(m_Maine, 460f, InaltimePanou - susMaine - josMaine - 8f);
             float hm = m_Maine.GetPreferredValues(m_Maine.text, 460f, 2000f).y + 8f;
-            Ui.Pune(m_Maine.rectTransform, Vector2.up, Vector2.up, new Vector2(460f, hm), new Vector2(960f, -62f));
-            m_Panou.sizeDelta = new Vector2(m_Panou.sizeDelta.x, Mathf.Max(InaltimePanou, 62f + Mathf.Max(h, hm + 70f) + 40f));
+            Ui.Pune(m_Maine.rectTransform, Vector2.up, Vector2.up, new Vector2(460f, hm), new Vector2(960f, -susMaine));
+            m_Panou.sizeDelta = new Vector2(m_Panou.sizeDelta.x, Mathf.Max(InaltimePanou, sus + h + jos, susMaine + hm + josMaine));
             m_DormitiText.text = Calatoria.Activa ? "La drum, în zori" : "Se face ziuă";   // (at the garrison's bridge: no road yet)
             if (n.atac)
             {
                 // the wolves: a fight, in the fight's scene of this land; back here at dawn
                 m_Lupi = n;
                 m_DormitiText.text = "La luptă";
+            }
+            // its picture goes with its words: a sword for the wolves, the boots for the road, the tent where they stay
+            var semn = n.atac ? m_Tema.daune : Calatoria.Activa ? m_Tema.iconPeJos : m_Tema.iconCort;
+            if (m_DormitiIcon != null)
+            {
+                m_DormitiIcon.sprite = semn;
+                m_DormitiIcon.enabled = semn != null;
             }
             m_Dormiti.gameObject.SetActive(false);
             StartCoroutine(ButonulInapoi());

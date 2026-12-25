@@ -175,7 +175,7 @@ Cele vechi sunt în `generate/Camp_cu_culcusuri.png` și `CampStinsa_cu_culcusur
 - Cine are imagini cu sac doarme în locul unde stă.
 - Cei cu imaginile vechi dorm pe salteaua lor, tot acolo.
 
-**Ce a rămas vechi**: pădurea și tabăra pe ploaie, care au încă culcușuri pictate.
+**Din 24 decembrie 2026**: tabăra nouă e în `v3/README.md`. Cele de aici rămân pentru Kaia și Ember și pentru flăcările câmpului.
 
 **Credite**: 2,25 (fundalul, Finn stând, Finn dormind).
 
@@ -189,3 +189,20 @@ Foamea pe trei nopți e aleasă de autor (23 decembrie 2026); restul e **propus 
 - **„Dormi”** dispare 2,2 secunde după apăsare, ca al doilea clic să nu pornească dimineața.
 - **Tabăra la podul cu garnizoană** merge fără drum început: aceeași cină, aceleași treburi, aceiași lupi.
 - **Iconița** „Flămând”: `Assets/Art/Interfata/Stari/Flamand.png`, din `Surse/Revizie25dec/iconite/Flamand_bronz.png`.
+
+## Tabăra nouă, în joc (făcut, 25 decembrie 2026, în tura de noapte)
+
+Imaginile (`v3/README.md`) sunt cele ale autorului pentru Vale și cele aprobate de el pentru ceilalți. Locurile, mărimile și felul în care adorm sunt **propuse de Claude**, PROVIZORII.
+
+- **Oamenii**: `Assets/Scripts/Sat/TaberaNoptii.Foc.cs`. Fiecare are două imagini, una peste alta: stă și doarme; pe ploaie, perechea lor cu mantale. Cine lipsește din grup lasă locul gol.
+- **Locurile**: rândurile `sector_tabara_loc=` din `Surse/Sector7/sector.txt`, în ordinea desenării. După o schimbare se reface satul (`SatBuilder.Build`).
+- **La „Dormi”** noaptea se închide o clipă peste tabără (1,6 secunde), iar imaginile se schimbă când e întuneric. Topite una în alta, fiecare se vedea de două ori pe salteaua lui.
+- **Cine e de strajă** (orice treabă cu `paza` peste 0) rămâne în imaginea lui „stă”.
+- **Fără foc**: fundalul cu cenușă, iar oamenii în albastru rece. Pe marginea lui Bram rămâne o urmă slabă de lumină caldă, pictată în imagine.
+- **Pe ploaie, fără foc**: fundalul e cel uscat, cu focul stins. Nu există o imagine anume.
+- **Imaginile pentru joc** le scrie comanda `joc` din `v3/unelte/tabara_noua.py`, în `Assets/Art/Tabara/Foc/`. Nu se copiază de mână.
+- **Micșorate neted**: oamenii noi, Kaia și iconițele treburilor au acum copii mai mici ale imaginii (mipmaps), puse de `SatBuilder`. Înainte ieșeau zimțate.
+- **Butonul**: cortul la „Dormi” și la „Se face ziuă”, bocancii la „La drum, în zori”, sabia la „La luptă”.
+- **Raportul nopții** nu mai înalță panoul: literele scad de la 18 până la 14, ca să nu fie acoperiți cei care dorm în față. Cu șase oameni, răniți și flămânzi, încape.
+- **Povestea de la foc**: cel care o spune nu mai e și cel care ascultă.
+- **Ce urmează**: panoul ales de autor, „Pe rând, la foc” (`panou_idei/A/`), cu o etichetă a treburii deasupra fiecăruia.

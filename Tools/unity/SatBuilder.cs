@@ -1090,12 +1090,15 @@ public static class SatBuilder
             if (spec.TryGetValue("sector_tabara", out var tb))
             {
                 var f = F(tb[0]);
-                Sprite Img(string png)
+                Sprite Img(string png, bool mic = false)
                 {
                     var imp = (TextureImporter)AssetImporter.GetAtPath(png) ?? throw new Exception("no image " + png);
                     imp.textureType = TextureImporterType.Sprite;
                     imp.spriteImportMode = SpriteImportMode.Single;
-                    imp.mipmapEnabled = false;
+                    // mic: shown a few times smaller than painted, so it needs its smaller copies, or its edges come out jagged
+                    imp.mipmapEnabled = mic;
+                    imp.filterMode = mic ? FilterMode.Trilinear : FilterMode.Bilinear;
+                    imp.mipMapBias = mic ? -0.5f : 0f;
                     imp.maxTextureSize = 2048;
                     imp.SaveAndReimport();
                     return AssetDatabase.LoadAssetAtPath<Sprite>(png);
@@ -1110,23 +1113,40 @@ public static class SatBuilder
                 hs.taberaPadurePloaie = f.Length > 6 && f[6].Length > 0 ? Img(f[6]) : null;
                 hs.taberaCampPloaie = f.Length > 7 && f[7].Length > 0 ? Img(f[7]) : null;
                 hs.taberaCampFlacara = f.Length > 8 && f[8].Length > 0 ? Img(f[8]) : null;   // the flames over those behind the fire
-                // each of the group at the camp: <prefix>_sta.png, _sta_ploaie, _adoarme, _doarme, _doarme_ploaie
+                hs.taberaCampTrepied = f.Length > 9 && f[9].Length > 0 ? Img(f[9]) : null;   // the tripod over the flames
+                hs.taberaUmbra = f.Length > 10 && f[10].Length > 0 ? Img(f[10]) : null;      // the shadow under a bedroll
+                // each of the group at the camp: <prefix>_sta.png, _sta_ploaie, _adoarme, _doarme, _doarme_ploaie; on his own
+                // bedroll (the fourth field, another prefix): _sta, _sta_ploaie, _doarme, _doarme_ploaie
                 hs.taberaOameni.Clear();
                 foreach (var line in All(spec, "sector_tabara_om"))
                 {
                     var o = F(line);
+                    bool nou = o.Length > 3 && o[3].Length > 0;   // on his own bedroll: his older pictures are not shown any more
                     Sprite Om(string stare)
                     {
                         string png = o[1] + "_" + stare + ".png";
-                        return File.Exists(png) ? Img(png) : null;
+                        return File.Exists(png) ? Img(png, !nou) : null;
                     }
-                    hs.taberaOameni.Add(new Calatoria.OmLaTabara { nume = o[0], sta = Om("sta"), staPloaie = Om("sta_ploaie"), adoarme = Om("adoarme"), doarme = Om("doarme"), doarmePloaie = Om("doarme_ploaie"), sac = Om("sac"), sacDoarme = Om("sac_doarme"), loc = o.Length > 2 ? o[2] : null });
+                    Sprite Saltea(string stare) => nou ? Img(o[3] + "_" + stare + ".png", true) : null;
+                    hs.taberaOameni.Add(new Calatoria.OmLaTabara { nume = o[0], sta = Om("sta"), staPloaie = Om("sta_ploaie"), adoarme = Om("adoarme"), doarme = Om("doarme"), doarmePloaie = Om("doarme_ploaie"), sac = Om("sac"), sacDoarme = Om("sac_doarme"), loc = o.Length > 2 ? o[2] : null,
+                        salteaSta = Saltea("sta"), salteaStaPloaie = Saltea("sta_ploaie"), salteaDoarme = Saltea("doarme"), salteaDoarmePloaie = Saltea("doarme_ploaie") });
+                }
+                // the places at the fire, in the drawing order; the row "foc" parts those behind it from those before it
+                var dupaFoc = new HashSet<string>();
+                int rand = 0;
+                foreach (var line in All(spec, "sector_tabara_loc"))
+                {
+                    var l = F(line);
+                    if (l[0] != "padure" && l[0] != "camp") throw new Exception("sector_tabara_loc: padure or camp, not " + l[0]);
+                    if (l[1] == "foc") { dupaFoc.Add(l[0]); continue; }
+                    var cine = hs.taberaOameni.Find(x => x.nume == l[1]) ?? throw new Exception("sector_tabara_loc: nobody called " + l[1] + " in sector_tabara_om");
+                    cine.locuri.Add(new Calatoria.LocLaFoc { teren = l[0], x = P(l[2]), y = P(l[3]), latime = P(l[4]), spate = !dupaFoc.Contains(l[0]), rand = rand++ });
                 }
                 // the camp's icons: every picture in the folder, by its name (Lemne, Straja, VorbaBuna, ...)
                 hs.taberaIconite.Clear();
                 if (spec.TryGetValue("sector_tabara_iconite", out var ti) && Directory.Exists(ti[0]))
                     foreach (var png in Directory.GetFiles(ti[0], "*.png").OrderBy(x => x))
-                        hs.taberaIconite.Add(Img(png.Replace('\\', '/')));
+                        hs.taberaIconite.Add(Img(png.Replace('\\', '/'), true));
                 log.Append($"night camp, {hs.taberaOameni.Count} people at it, {hs.taberaIconite.Count} icons; ");
             }
             // what happens on the road (Surse/Drum/evenimente.txt)

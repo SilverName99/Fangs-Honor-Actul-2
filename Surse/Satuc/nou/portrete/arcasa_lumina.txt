@@ -1,4 +1,6 @@
 # Tessa, lumina și tușa portretului; o cheamă toate emoțiile ei, după încadrare.
+# întoarsă spre Vale, ca toți cei cu care vorbește el: tolba trece pe partea din afară; lumina se pune după întoarcere
+oglinda=1
 ascute=0.7|1.5
 ca=lumina_portret.txt
 nuanta=1.02,1.0,0.98

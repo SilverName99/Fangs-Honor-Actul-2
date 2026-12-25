@@ -1,5 +1,7 @@
 # Scorburarul și Lupul de ceață: imaginile
 
+> **Lupul de ceață s-a schimbat** (ales de autor, 25 decembrie 2026): imaginile, mărimile și numerele lui de acum sunt în `README_lup.md`. Ce scrie mai jos despre el e despre cel vechi, din `poze/vechi_lup/`.
+
 Făcute în noaptea de 24 decembrie 2026, după ideile alese de autor. Creditele: `_teste/revizie/implementare/credite_fiare_A.md`.
 
 - `generate/`: originalele, neatinse. `poze/`: cele gata de joc. `planse/`: de văzut (`a_fiarele.jpg`, `a_pe_camp.jpg`, `Scorburar_prima.jpg`, `LupCeata_prima.jpg`).

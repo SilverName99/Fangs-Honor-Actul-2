@@ -1,6 +1,6 @@
 # Tabăra v3: fiecare pe salteaua lui, în jurul focului (24 decembrie 2026)
 
-Cerut de autor pe 24 decembrie: câte 4 imagini pentru fiecare, ca ale lui Vale, fiecare cu locul și poziția lui la foc. Întâi Elian; apoi, după „Da, toți patru”, Finn, Roderick, Bram și arcașa. **Toate sunt gata**; în joc intră cu pasul TAB (`_teste/revizie/runda2/ramuri/LIPIRE_TAB.md`).
+Cerut de autor pe 24 decembrie: câte 4 imagini pentru fiecare, ca ale lui Vale, fiecare cu locul și poziția lui la foc. Întâi Elian; apoi, după „Da, toți patru”, Finn, Roderick, Bram și arcașa. **Toate sunt gata și în joc** din 25 decembrie 2026: cum le folosește jocul scrie în `../README.md`, „Tabăra nouă, în joc”.
 
 **Kaia și Ember** au doar imaginile vechi: Kaia pleacă la Străjeri și nu merge acum cu grupul.
 
@@ -91,7 +91,7 @@ Referințele s-au pus pe un fond neutru (70, 74, 85). Cele ale lui Vale s-au în
 
 ## Locurile la foc (propuse de Claude, PROVIZORII)
 
-Sunt în `Surse/Sector7/sector.txt`, rândurile `sector_tabara_loc=` (după pasul TAB), și sunt singurele care contează: și jocul, și planșele le citesc de acolo. În pixeli, pe imaginea de 1920×1080: mijlocul saltelei, rândul marginii ei din față și lățimea imaginii, în ordinea în care se desenează.
+Sunt în `Surse/Sector7/sector.txt`, rândurile `sector_tabara_loc=`, și sunt singurele care contează: și jocul, și planșele le citesc de acolo. În pixeli, pe imaginea de 1920×1080: mijlocul saltelei, rândul marginii ei din față și lățimea imaginii, în ordinea în care se desenează.
 
 | | pădure | câmp |
 |---|---|---|

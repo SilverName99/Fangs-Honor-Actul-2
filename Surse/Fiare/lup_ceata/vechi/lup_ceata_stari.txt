@@ -1,0 +1,6 @@
+# Stările lupului de ceață (LupCeata.controller): doar statul în luptă. Faza (0..1) spune de unde pornește bucla, ca două la fel să nu respire deodată.
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Fiare/lup_ceata/lup_ceata_stari.txt"]'
+controller=Assets/Art/Personaje/LupCeata/LupCeata.controller
+param=Faza,float
+cycle_offset=Faza
+state=Stat,Assets/Art/Personaje/LupCeata/LupCeata_Stat.anim

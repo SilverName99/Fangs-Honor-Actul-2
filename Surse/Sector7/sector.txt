@@ -174,18 +174,45 @@ evenimente=Surse/Drum/evenimente.txt
 # tabăra de noapte (Assets/Scripts/Sat/TaberaNoptii.cs): în pădure și pe loc deschis, cu focul aprins și stins
 # (Tools/img/tabara.py); sunetul ei, doar al nopții (cerut de autor), și al ploii (încă nu e, câmpul gol); apoi
 # tabăra pe ploaie, în pădure și pe loc deschis (pregătită de ploaie, cu focul mai slab; cerut de autor)
-sector_tabara=Assets/Art/Tabara/Padure.png|Assets/Art/Tabara/PadureStinsa.png|Assets/Art/Tabara/Camp.png|Assets/Art/Tabara/CampStinsa.png|Assets/Audio/Baum/ambianta/padure_noapte.mp3||Assets/Art/Tabara/PadurePloaie.png|Assets/Art/Tabara/CampPloaie.png|Assets/Art/Tabara/CampFlacara.png
+# Din 24 decembrie 2026 fundalurile sunt goale, doar focul și oala (Surse/Tabara/v3/README.md); după flăcările câmpului vin
+# trepiedul lui, desenat peste ele, și umbra moale de sub o saltea
+sector_tabara=Assets/Art/Tabara/Foc/padure.png|Assets/Art/Tabara/Foc/padure_stinsa.png|Assets/Art/Tabara/Foc/camp.png|Assets/Art/Tabara/Foc/camp_stinsa.png|Assets/Audio/Baum/ambianta/padure_noapte.mp3||Assets/Art/Tabara/Foc/padure_ploaie.png|Assets/Art/Tabara/Foc/camp_ploaie.png|Assets/Art/Tabara/CampFlacara.png|Assets/Art/Tabara/Foc/camp_trepied.png|Assets/Art/Tabara/Foc/umbra.png
 
 # fiecare din grup la tabără (cerut de autor): <prefix>_sta, _sta_ploaie, _adoarme, _doarme, _doarme_ploaie (.png),
 # în stilul Actului 1 (Surse/Tabara/README.md); pe sacul de dormit (cerut de autor, 19 dec.): <prefix>_sac (stă pe el)
 # și _sac_doarme (doarme în el), încadrate la fel, în locul celorlalte
-# sector_tabara_om=<numele din grup>|<prefixul imaginilor>|<unde stă: spate = în spatele focului, cu fața la noi; gol = oriunde>
-sector_tabara_om=Vale|Assets/Art/Tabara/Oameni/vale
-sector_tabara_om=Fratele Elian|Assets/Art/Tabara/Oameni/elian
-sector_tabara_om=Finn|Assets/Art/Tabara/Oameni/finn|spate
+# sector_tabara_om=<numele din grup>|<prefixul imaginilor>|<unde stă, doar la cele vechi: spate = în spatele focului>|<prefixul
+# imaginilor de pe salteaua lui: _sta, _sta_ploaie, _doarme, _doarme_ploaie>
+# Cine are imaginile de pe saltea nu le mai folosește pe cele vechi (Surse/Tabara/v3); Kaia și Ember le au doar pe cele vechi.
+sector_tabara_om=Vale|Assets/Art/Tabara/Oameni/vale||Assets/Art/Tabara/Foc/vale
+sector_tabara_om=Fratele Elian|Assets/Art/Tabara/Oameni/elian||Assets/Art/Tabara/Foc/elian
+sector_tabara_om=Finn|Assets/Art/Tabara/Oameni/finn|spate|Assets/Art/Tabara/Foc/finn
 sector_tabara_om=Kaia și Ember|Assets/Art/Tabara/Oameni/kaia
-sector_tabara_om=Bram|Assets/Art/Tabara/Oameni/bram
-sector_tabara_om=Roderick|Assets/Art/Tabara/Oameni/roderick
+sector_tabara_om=Bram|Assets/Art/Tabara/Oameni/bram||Assets/Art/Tabara/Foc/bram
+sector_tabara_om=Roderick|Assets/Art/Tabara/Oameni/roderick||Assets/Art/Tabara/Foc/roderick
+sector_tabara_om=Tessa|||Assets/Art/Tabara/Foc/tessa
+
+# locul fiecăruia la foc (PROVIZORIU, propus de Claude), în pixelii imaginii de 1920×1080:
+# sector_tabara_loc=<padure sau camp>|<numele>|<mijlocul saltelei>|<rândul marginii ei din față>|<lățimea imaginii>
+# Se desenează în ordinea rândurilor. Cei de dinaintea rândului „foc” sunt în spatele focului: pe câmp, flăcările și trepiedul
+# vin peste ei. Panoul taberei începe la rândul 724. Tessa și Kaia au același loc: nu merg amândouă deodată.
+# Se văd fără Unity cu: python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py planse
+sector_tabara_loc=padure|Finn|676|492|322
+sector_tabara_loc=padure|Fratele Elian|1308|524|354
+sector_tabara_loc=padure|foc
+sector_tabara_loc=padure|Roderick|1614|584|431
+sector_tabara_loc=padure|Vale|560|600|451
+sector_tabara_loc=padure|Tessa|706|706|558
+sector_tabara_loc=padure|Kaia și Ember|716|700|400
+sector_tabara_loc=padure|Bram|1330|706|558
+sector_tabara_loc=camp|Finn|628|506|340
+sector_tabara_loc=camp|Fratele Elian|1276|538|369
+sector_tabara_loc=camp|foc
+sector_tabara_loc=camp|Roderick|1576|598|442
+sector_tabara_loc=camp|Vale|506|612|459
+sector_tabara_loc=camp|Tessa|674|712|552
+sector_tabara_loc=camp|Kaia și Ember|654|706|400
+sector_tabara_loc=camp|Bram|1280|712|552
 
 # iconițele taberei (treburile și abilitățile de tabără, în cerneală pe pergament): fiecare imagine din folder, după nume
 sector_tabara_iconite=Assets/Art/Interfata/Tabara

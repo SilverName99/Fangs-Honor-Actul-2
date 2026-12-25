@@ -11,14 +11,16 @@ personaj=crescatoare|Surse/Satuc/nou/oameni/crescatoare_gard.png|0.39|0.722|0.22
 umbra_om=crescatoare|0.3914|0.7168|0.0605|0.42
 vorbeste=crescatoare|Frida|crescatoare
 # zimbracul din dar, desenul autorului: ziua, slobod prin țarc, până e făgăduit; apoi înșeuat, la poartă, la orice oră.
+# Aici stau copiile lui în lumina țarcului (oameni/zimbrac_tarc.txt); desenele autorului sunt neatinse. Dacă se vor chiar
+# ele: zimbrac_tanar.png|0.752|0.612|0.168 și zimbrac_inseuat.png|0.703|0.722|0.236
 # Două nume (zimbrac_legat, damb), ca în pachetul c5: pe card scrie „Dâmb” abia după ce primește nume. Rândurile
 # vorbeste= se scot de sub # odată cu textele lui c5
-personaj=zimbrac_tanar|Surse/Satuc/nou/oameni/zimbrac_tanar.png|0.752|0.612|0.168|5|21|?fara=dar_promis,zimbrac
+personaj=zimbrac_tanar|Surse/Satuc/nou/oameni/zimbrac_tanar_tarc.png|0.7526|0.6038|0.1571|5|21|?fara=dar_promis,zimbrac
 umbra_om=zimbrac_tanar|0.7470|0.5965|0.1120|0.62
-personaj=zimbrac_legat|Surse/Satuc/nou/oameni/zimbrac_inseuat.png|0.703|0.722|0.236|0|24|?semn=dar_promis;fara=zimbrac
+personaj=zimbrac_legat|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|0|24|?semn=dar_promis;fara=zimbrac
 umbra_om=zimbrac_legat|0.7021|0.7060|0.1450|0.55
 #vorbeste=zimbrac_legat|Zimbracul cel tânăr|zimbrac_legat
-personaj=damb|Surse/Satuc/nou/oameni/zimbrac_inseuat.png|0.703|0.722|0.236|0|24|?semn=zimbrac
+personaj=damb|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|0|24|?semn=zimbrac
 umbra_om=damb|0.7021|0.7060|0.1450|0.55
 #vorbeste=damb|Dâmb|damb
 cer=280
@@ -49,7 +51,7 @@ primplan=0.0000,0.6833 0.0740,0.6963 0.0740,0.7111 0.0000,0.6981
 primplan=0.0823,0.6991 0.2516,0.7037 0.2516,0.7194 0.0823,0.7130
 primplan=0.2667,0.7065 0.4307,0.7139 0.4307,0.7315 0.2667,0.7222
 primplan=0.4443,0.7139 0.6099,0.7213 0.6099,0.7417 0.4443,0.7343
-primplan=0.6318,0.6278 0.6443,0.6278 0.6443,0.6333 0.7734,0.6333 0.7734,0.6269 0.7854,0.6269 0.7854,0.7648 0.7734,0.7648 0.7734,0.7583 0.6443,0.7583 0.6443,0.7676 0.6318,0.7676
+primplan=0.6318,0.6278 0.6443,0.6278 0.6443,0.6315 0.7734,0.6315 0.7734,0.6269 0.7854,0.6269 0.7854,0.7648 0.7734,0.7648 0.7734,0.7583 0.6443,0.7583 0.6443,0.7676 0.6318,0.7676
 primplan=0.8089,0.6583 0.9620,0.6407 0.9620,0.6602 0.8089,0.6769
 primplan=0.9771,0.6380 1.0000,0.6361 1.0000,0.6537 0.9771,0.6583
 primplan=0.8089,0.7204 0.9620,0.7000 0.9620,0.7185 0.8089,0.7380

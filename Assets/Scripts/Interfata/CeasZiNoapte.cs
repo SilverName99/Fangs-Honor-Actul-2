@@ -155,7 +155,7 @@ namespace FangsHonor.Interfata
             m_Disc.localRotation = Quaternion.Euler(0f, 0f, m_Atarnat ? u : -u);
             if (m_Ora != null)
             {
-                int minut = Mathf.FloorToInt(timp.Ora * 60f + 0.05f) % (24 * 60);
+                int minut = Mathf.FloorToInt(timp.Ora * 60f + 0.5f) % (24 * 60);   // the nearest minute: on the road seen up close, dusk stops the walk a few seconds before 19:00
                 int cheie = timp.Ziua * 1440 + minut;
                 if (cheie != m_MinutAratat)
                 {

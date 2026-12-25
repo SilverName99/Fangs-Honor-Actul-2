@@ -1,5 +1,6 @@
 # Bătrânul Odo perie murgul de la jgheab (zona grajduri): stă în spatele crupei, cu brațul cu peria ridicat spre ea.
-# Soare cald, jos, din stânga. Se face cu:
+# Soare cald, jos, din DREAPTA, ca în imaginea zilei (stâlpii gardului: 0,28–0,36 pe fața din dreapta, 0,11–0,17 pe cea
+# din stânga). Se face cu:
 #   python Tools/img/om_la_loc.py Surse/Satuc/oameni/grajdar.png grajdar_tesala.png --reteta grajdar_tesala.txt
 margini=0,0,240,0
 # brațul cu peria: umărul stă, cotul vine puțin în față, antebrațul se ridică orizontal
@@ -8,8 +9,8 @@ brat=512,262 506,330 506,410 507,470 507,520 510,545 519,578 530,606 548,646 552
 sterge=516,546 540,546 540,606 523,606|0.8
 sterge=544,708 580,708 580,775 553,775|0.8
 inaltime=1000
-lumina=-0.85,-0.45,0.6|255,214,158|0.44|150,140,152|0.3
-contur=-0.9,-0.4|255,208,146|7|0.5
+lumina=0.85,-0.45,0.6|255,214,158|0.44|150,140,152|0.3
+contur=0.9,-0.4|255,208,146|7|0.5
 jos=0.35|0.78|255,240,220
 nuanta=1.03,1.0,0.91
 saturatie=1.03

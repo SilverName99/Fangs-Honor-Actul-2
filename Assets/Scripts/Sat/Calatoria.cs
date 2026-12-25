@@ -43,6 +43,9 @@ namespace FangsHonor.Sat
         public static Rect TaberaCampFlacaraLoc = new Rect(805f, 405f, 300f, 250f);
         public static AudioClip TaberaPloaie;
 
+        /// <summary>The open field's tripod with its pot, over the flames; the soft shadow under a bedroll.</summary>
+        public static Sprite TaberaCampTrepied, TaberaUmbra;
+
         /// <summary>Each of the group at the camp (asked by the author): sitting at the fire, in the rain, about to
         /// fall asleep, asleep, asleep in the rain.</summary>
         public static readonly List<OmLaTabara> OameniTabara = new List<OmLaTabara>();
@@ -329,6 +332,22 @@ namespace FangsHonor.Sat
             public Sprite sac, sacDoarme;
             /// <summary>Where he likes to sit: "spate" = behind the fire, facing us; empty = anywhere.</summary>
             public string loc;
+            /// <summary>On his own bedroll (asked by the author, 24 December 2026): sitting and asleep, each with its
+            /// picture for the rain, all framed alike. When there, they take the place of all the pictures above.</summary>
+            public Sprite salteaSta, salteaStaPloaie, salteaDoarme, salteaDoarmePloaie;
+            /// <summary>His place at the fire, for each kind of camp.</summary>
+            public List<LocLaFoc> locuri = new List<LocLaFoc>();
+        }
+
+        /// <summary>A place at the camp's fire, in the pixels of the 1920×1080 picture.</summary>
+        [Serializable]
+        public class LocLaFoc
+        {
+            public string teren;    // padure or camp
+            public float x, y;      // the mat's middle; its front edge
+            public float latime;    // the picture's width
+            public bool spate;      // behind the fire: under the flames and the tripod
+            public int rand;        // the drawing order
         }
 
         [Serializable]
