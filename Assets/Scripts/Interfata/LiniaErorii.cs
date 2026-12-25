@@ -95,7 +95,7 @@ namespace FangsHonor.Interfata
                 m_Fond.Apply();
                 m_Stil = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft, wordWrap = false, clipping = TextClipping.Clip, padding = new RectOffset(10, 10, 0, 0) };
                 m_Stil.normal.background = m_Fond;
-                m_Stil.normal.textColor = new Color(1f, 0.8f, 0.72f);
+                m_Stil.normal.textColor = EcranulJocului.PentruOnGUI(new Color(1f, 0.8f, 0.72f));
             }
             if (m_Stil.fontSize != litera || m_Latime != Screen.width)
             {

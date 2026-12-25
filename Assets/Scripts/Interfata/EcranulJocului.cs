@@ -45,6 +45,11 @@ namespace FangsHonor.Interfata
             }
         }
 
+        /// <summary>A colour for what is drawn with OnGUI (the sounds' panel, the error's line), so that it is in the built game the one
+        /// written, as in the Editor: a player in linear colour space shows the colour of such a text, and GUI.color, darker
+        /// (0.82 as 0.65), and the small print was lost.</summary>
+        public static Color PentruOnGUI(Color c) => Application.isEditor || QualitySettings.activeColorSpace != ColorSpace.Linear ? c : c.gamma;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Porneste()
         {

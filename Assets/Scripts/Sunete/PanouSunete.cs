@@ -161,12 +161,14 @@ namespace FangsHonor.Sunete
             m_TexFond = Culoare(new Color(0.07f, 0.06f, 0.08f, 0.96f));
             m_TexRand = Culoare(new Color(1f, 1f, 1f, 0.05f));
             m_Fond = new GUIStyle(GUI.skin.box) { normal = { background = m_TexFond }, padding = new RectOffset(18, 18, 14, 14) };
-            m_Titlu = new GUIStyle(GUI.skin.label) { fontSize = 20, fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, 0.82f, 0.45f) } };
-            m_Text = new GUIStyle(GUI.skin.label) { fontSize = 15, wordWrap = true, normal = { textColor = new Color(0.93f, 0.89f, 0.8f) } };
-            m_Mic = new GUIStyle(m_Text) { fontSize = 12, normal = { textColor = new Color(0.7f, 0.66f, 0.6f) } };
+            m_Titlu = new GUIStyle(GUI.skin.label) { fontSize = 20, fontStyle = FontStyle.Bold, normal = { textColor = C(new Color(1f, 0.82f, 0.45f)) } };
+            m_Text = new GUIStyle(GUI.skin.label) { fontSize = 15, wordWrap = true, normal = { textColor = C(new Color(0.93f, 0.89f, 0.8f)) } };
+            m_Mic = new GUIStyle(m_Text) { fontSize = 12, normal = { textColor = C(new Color(0.7f, 0.66f, 0.6f)) } };
             m_Buton = new GUIStyle(GUI.skin.button) { fontSize = 14 };
             m_Rand = new GUIStyle { normal = { background = m_TexRand }, padding = new RectOffset(6, 6, 3, 3) };
         }
+
+        static Color C(Color c) => Interfata.EcranulJocului.PentruOnGUI(c);
 
         static Texture2D Culoare(Color c)
         {
@@ -216,7 +218,7 @@ namespace FangsHonor.Sunete
                     bool ales = m_Ales.TryGetValue(fel.cheie, out var a) && a == n;
                     GUILayout.BeginHorizontal(m_Rand);
                     var cul = GUI.color;
-                    if (m_Canta == cheie) GUI.color = new Color(1f, 0.85f, 0.5f);
+                    if (m_Canta == cheie) GUI.color = C(new Color(1f, 0.85f, 0.5f));
                     if (GUILayout.Button(m_Canta == cheie ? "■" : "▶", m_Buton, GUILayout.Width(40f), GUILayout.Height(26f)))
                     {
                         if (m_Canta == cheie) { m_Sursa.Stop(); m_Canta = null; }
@@ -226,13 +228,13 @@ namespace FangsHonor.Sunete
                     GUILayout.Label($"{(char)('A' + i)}.  {n}", m_Text, GUILayout.Width(300f));
                     GUILayout.Label(v.sursa, m_Mic, GUILayout.Width(220f));
                     GUILayout.FlexibleSpace();
-                    GUI.color = p == k_Place ? new Color(0.55f, 1f, 0.5f) : cul;
+                    GUI.color = p == k_Place ? C(new Color(0.55f, 1f, 0.5f)) : cul;
                     if (GUILayout.Button(p == k_Place ? "✔ Îmi place" : "Îmi place", m_Buton, GUILayout.Width(110f)))
                     { m_Parere[cheie] = p == k_Place ? k_Nimic : k_Place; schimbat = true; }
-                    GUI.color = p == k_NuPlace ? new Color(1f, 0.5f, 0.45f) : cul;
+                    GUI.color = p == k_NuPlace ? C(new Color(1f, 0.5f, 0.45f)) : cul;
                     if (GUILayout.Button(p == k_NuPlace ? "✖ Nu-mi place" : "Nu-mi place", m_Buton, GUILayout.Width(120f)))
                     { m_Parere[cheie] = p == k_NuPlace ? k_Nimic : k_NuPlace; schimbat = true; }
-                    GUI.color = ales ? new Color(1f, 0.82f, 0.35f) : cul;
+                    GUI.color = ales ? C(new Color(1f, 0.82f, 0.35f)) : cul;
                     if (GUILayout.Button(ales ? "★ Ales" : "Aleg", m_Buton, GUILayout.Width(80f)))
                     {
                         if (ales) m_Ales.Remove(fel.cheie); else m_Ales[fel.cheie] = n;

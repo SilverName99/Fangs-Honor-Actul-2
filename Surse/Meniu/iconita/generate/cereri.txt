@@ -1,0 +1,47 @@
+Cele patru picturi din folderul acesta (A.png, B.png, C.png, D.png), 25 decembrie 2026.
+Higgsfield, nano_banana_3, 2K, 1:1, thinking_level high, fundal alb; 0,75 credite fiecare, toate din prima încercare.
+Ce s-a mai schimbat după aceea, din cod: ../deseneaza.py.
+
+Referințele, după numărul imaginii din cerere:
+  1  iconița din Actul 1 (ui_icon_joc.png), pusă pe alb, 576 x 576
+  A  2 = B.png (cât de clare să fie rama, dragonul și sabia)
+  B  2 = Surse/Revizie25dec/evenimente/apus_16x9.png (seara de pe drum); 3 = Palatul.png din Codex (lumina); al patrulea, numit în
+     cerere tot „image 3”: loc_castel_16x9.png (castelul)
+  C  2 = B.png; 3 = irisul din al doilea vis al Actului 1 (vis_2_5.png), decupat doar cât firele aurii din jurul pupilei
+  D  2 = B.png
+
+================================================================ A
+Edit image 1, a round painted emblem. Keep all of it exactly as it is, same shapes, same places, same size on the canvas, same colours, same brushwork, only sharper and finer at this higher resolution (image 2 shows how sharp and fine the rim, the dragon and the sword should be): the dark iron rim, the thin polished gold ring inside it, the deep blue softly mottled field with no picture in it, the black dragon with golden edges and one glowing golden eye coiled round the silver sword, the blue leather grip with gold wire, the round pommel with its small golden diamond at the top.
+
+Add one single thing. At the very bottom of the rim, centred on the sword, sits a round boss made by the same smith as the sword's pommel: a disc of dark brushed iron with a thick polished gold ring round it, the same metal, the same light from the upper left. It is much larger than the pommel, a little more than a quarter of the emblem's width. Its centre is on the iron rim, so it overlaps the gold ring and the field above it and stands out a little below the rim, just as the pommel stands out above the rim at the top. The tip of the sword goes behind it. The boss throws a small soft shadow on the rim and on the field.
+
+The face of the boss is flat, plain, empty iron, slightly darker towards its edge: no letters, no numbers, no symbol, no gem, no pattern on it.
+
+No other change. No landscape, no letters anywhere. Plain pure white background outside the emblem, no cast shadow on the white.
+
+================================================================ B
+Edit image 1, a round painted emblem. Keep everything of it exactly as it is, same shapes, same places, same size on the canvas, same brushwork, only sharper and finer at this higher resolution: the dark iron rim, the thin polished gold ring inside it, the black dragon with golden edges, golden spikes and one glowing golden eye, coiled round the silver sword, the blue leather grip with gold wire, the round pommel with its small golden diamond.
+
+Change only the flat blue field behind the dragon and the sword. It becomes the evening sky over the road, painted in the same quiet heraldic way as the old field: soft mottled brush texture, a little darker near the ring, no photographic detail. Colours from images 2 and 3: deep indigo violet at the top, dusky plum and muted rose in the middle, and a low band of warm honey light only just above the horizon, in the lower third of the disc. Below the horizon, low rolling hills in very dark violet.
+
+On the horizon, far away and small, two thin quiet silhouettes, flat dark violet, a hair of gold light on their edges: to the right, in the empty space under the dragon's head and right of its coil, the castle of image 3, round towers with battlements on a rock; to the left, in the empty space left of the coil, a stone bridge with one arch over a thin bright river, and a pale narrow road winding from it across the hills towards the castle. They stay behind the dragon and never touch its head.
+
+The dragon stays pure black and gold and must stand out clearly. No sun disc, no flames, no smoke, no stars, no letters, no people. Plain pure white background outside the rim, no cast shadow.
+
+================================================================ C
+Make the third emblem of one painted series. Image 1 is the first emblem, image 2 the second, made by the same painter. The new one has exactly their frame and exactly their sword, in the same place and at the same size on the canvas: the round dark iron rim with worn edges, the thin polished gold ring inside it; the round iron pommel with its small golden diamond standing over the top of the rim, the blue leather grip with gold wire, the short silver guard with golden tips, the straight silver blade pointing down, its tip reaching over the bottom of the rim.
+
+What changes is what lies behind the sword. No sky, no coiled body: the whole disc inside the gold ring is filled by the same black dragon seen from very close, only its open eye. One single large almond-shaped golden eye, level, centred exactly behind the blade, a little below the guard, its two pointed corners reaching almost to the gold ring on the left and on the right. The silver blade stands exactly where the narrow slit of the pupil would be, with a thin line of black pupil showing on each side of it. The iris is calm, living gold: fine radial brush strokes and the light of image 3, brightest beside the blade, deeper amber at its rim. Thick black eyelids, their edges drawn with one bright golden line, a small sharp golden brow above.
+
+Round the eye, the dragon's face: pure black scales like long overlapping blades, each with a thin golden edge, sweeping outwards and upwards from the eye like the spikes of the dragon in image 1. Between the outermost scales, close to the gold ring, a little of the deep blue of image 1 shows.
+
+Flat, heraldic, painted; strong simple shapes and high contrast, black, gold and silver, so that it can still be read when the emblem is as small as a fingernail. No flames, no fire, no smoke, no second eye, no mouth, no teeth, no landscape, no letters. Plain pure white background outside the rim, no cast shadow.
+
+================================================================ D
+Make the fourth emblem of one painted series. Image 1 is the first emblem, image 2 the second, made by the same painter. The new one has exactly their frame, in the same place and at the same size on the canvas: the round dark iron rim with worn edges and the thin polished gold ring inside it. In this one there is no sword, so the rim is a plain unbroken circle, without a pommel.
+
+Inside: the same dragon as in image 1, with the same head in the same profile, facing right, jaws open, one glowing golden eye, the same pure black body with golden edges and golden spikes along its back. But now its long body is bent in one single great arch that follows the inside of the gold ring: the thin tail begins low at the left, behind the hill, the body climbs along the left side, passes over the top, spikes turned outwards to the ring, and comes down on the right, ending with the head in the upper right part of the disc, a little lowered, facing right. The body is thick and simple, one clean curve with no loops. It leaves the whole middle of the disc open and empty.
+
+Below, across the lower third of the disc, the broad rounded crest of a hill, almost black deep blue, one smooth clean outline from the left side to the right side, highest a little right of the middle, with a hair of golden light along its edge. Behind it the sky, painted like the old field in image 1 with soft mottled brushwork and no photographic detail: the deep blue of image 1 at the top, clearer blue lower down, and a wide calm band of pale golden light of the early morning just above the crest, brightest in the middle of the disc.
+
+The crest of the hill is completely empty: no people, no trees, no buildings, no road. No sword, no sun disc, no flames, no fire, no stars, no birds, no letters. The dragon must stand out clearly against the sky. Plain pure white background outside the rim, no cast shadow.
