@@ -1,0 +1,5 @@
+# Torța lui Vale, călare, noaptea: mâna de pe coapsă, desenată deja strânsă, o ține. Pumnul e chiar mâna din desen (construieste.py o
+# decupează), pusă încă o dată peste băț.
+# Construit cu: unity command script run --file Tools/unity/PumnBuilder.cs --entry PumnBuilder.Build --args '["Surse/Calare/unity/zimbrac_calare_torta.txt"]'
+prefab=Assets/Resources/Calare/Zimbrac_Calare.prefab
+hand=Calare|mana_vale|Surse/Calare/unity/vale_calare_pumn.json|Assets/Art/Personaje/Calare/Vale_Calare_Pumn.png

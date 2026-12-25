@@ -1,0 +1,71 @@
+{
+ "canvas": [
+  2048,
+  2048
+ ],
+ "pieces": [
+  {
+   "name": "picior_spate_d",
+   "left": 185,
+   "top": 1090,
+   "right": 566,
+   "bottom": 1924
+  },
+  {
+   "name": "picior_fata_d",
+   "left": 1099,
+   "top": 1154,
+   "right": 1266,
+   "bottom": 1923
+  },
+  {
+   "name": "coada",
+   "left": 38,
+   "top": 838,
+   "right": 350,
+   "bottom": 1710
+  },
+  {
+   "name": "trup",
+   "left": 209,
+   "top": 541,
+   "right": 1951,
+   "bottom": 1369
+  },
+  {
+   "name": "picior_spate_a",
+   "left": 135,
+   "top": 1100,
+   "right": 516,
+   "bottom": 1934
+  },
+  {
+   "name": "picior_fata_a",
+   "left": 1047,
+   "top": 1165,
+   "right": 1214,
+   "bottom": 1934
+  },
+  {
+   "name": "desaga",
+   "left": 327,
+   "top": 877,
+   "right": 637,
+   "bottom": 1221
+  },
+  {
+   "name": "haturi",
+   "left": 1039,
+   "top": 701,
+   "right": 1807,
+   "bottom": 1098
+  },
+  {
+   "name": "elian",
+   "left": 601,
+   "top": 79,
+   "right": 1131,
+   "bottom": 1480
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# Zimbracul cu Vale și Finn pe drum (Zimbrac_Calare.controller): Odihna (stă pe loc) și Mers. E un singur desen, deci n-are componenta
+# Desene: Animatorul amestecă oasele între cele două bucle, cât ține trecerea (0,35 s, ca să așeze copitele fără să sară).
+# Lupta e doar ca s-o găsească TestMers, ca la ceilalți; nicio stare n-o folosește (animalele nu luptă).
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Calare/unity/zimbrac_calare_stari.txt"]'
+controller=Assets/Art/Personaje/Calare/Zimbrac_Calare.controller
+param=Viteza,float
+param=Lupta,bool
+param=Faza,float
+cycle_offset=Faza
+state=Odihna,Assets/Art/Personaje/Calare/Zimbrac_Calare_Odihneste.anim
+state=Mers,Assets/Art/Personaje/Calare/Zimbrac_Calare_Merge.anim
+fade=0.35
+go=Odihna>Mers: Viteza>0.1
+go=Mers>Odihna: Viteza<0.1

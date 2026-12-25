@@ -8,6 +8,7 @@ Everything here is cut from three kinds of sources and nothing else:
     python Surse/Revizie25dec/pregateste.py            everything
     python Surse/Revizie25dec/pregateste.py locuri     one subject: echipament, locuri, evenimente, iconite, mers,
                                                        meniu_iconite, baum
+    python Surse/Revizie25dec/pregateste.py evenimente pietros       only some of the road's events
     python Surse/Revizie25dec/meniu.py                 the menu's tables, title and mock-ups
 
 It only writes inside Surse/Revizie25dec. Bringing a picture into Assets/ is the job of the step that uses it.
@@ -77,13 +78,20 @@ EVENIMENTE = {
     'capcane': ('capcane_1.png', (200, 300, 2520, 1388), (126, 0, 2594, 1388)),
     'fag_cazut': ('fag_cazut_1.png', 170),
     'apa_rea': ('apa_rea_1.png', 230),
+    # with the orcs' own hunter at the fire since 25 December (vanatori_2.png, joined in evenimente/intalniri.py)
     'vanatori': ('vanatori_1.png', 100),
+    'vanatori_vechi': ('vanatori_1.png', 100),
     'foc_miriste': ('foc_miriste_1.png', 120),
     'intorsi': ('intorsi_1.png', 180),
     'talpi': ('talpi_1.png', 190),
     'merinde_ude': ('merinde_ude_1.png', 200),
     'ceata_deasa': ('ceata_deasa_2.png', 200),
     'rupere_nori': ('rupere_nori_1.png', 255),
+    # the four beasts of Aldaria, as the group meets them (GPT Image 2.6; their finish is in evenimente/intalniri.py)
+    'lup_ceata': ('lup_ceata_1.png', 130),
+    'scorburar': ('scorburar_1.png', 150),
+    'salamazdra': ('salamazdra_1.png', 170),
+    'pietros': ('pietros_1.png', 150),
     # the choice at sunset: the cart's road without the cart (the box holds only the part cleared by the finish)
     'apus': ('caruta_1.png', (1500, 178, 2688, 735), (1500, 110, 2688, 778)),
     # and the places with a panel of their own; the last four are cut from the places' big pictures (nothing generated)
@@ -163,11 +171,16 @@ def locuri():
         print('locuri/%s.png' % nume, '<-', sursa, editare[0] if editare else '', c)
 
 
-def evenimente():
+def evenimente(*doar):
+    """all of them, or only those named: pregateste.py evenimente lup_ceata pietros"""
     out = os.path.join(AICI, 'evenimente')
     sys.path.insert(0, out)
-    from finisaje import FINISAJE
+    import finisaje
+    import intalniri
+    FINISAJE = {**finisaje.FINISAJE, **intalniri.INTALNIRI}
     for nume, (sursa, sus, *intreg) in EVENIMENTE.items():
+        if doar and nume not in doar:
+            continue
         im = deschide(sursa, 'evenimente').convert('RGB')
         if nume in FINISAJE:
             im = FINISAJE[nume](im)
@@ -279,5 +292,8 @@ SUBIECTE = {'echipament': echipament, 'locuri': locuri, 'evenimente': evenimente
             'meniu_iconite': meniu_iconite, 'baum': baum}
 
 if __name__ == '__main__':
-    for s in (sys.argv[1:] or list(SUBIECTE)):
-        SUBIECTE[s]()
+    if sys.argv[1:2] == ['evenimente'] and len(sys.argv) > 2 and not set(sys.argv[2:]) & set(SUBIECTE):
+        evenimente(*sys.argv[2:])
+    else:
+        for s in (sys.argv[1:] or list(SUBIECTE)):
+            SUBIECTE[s]()

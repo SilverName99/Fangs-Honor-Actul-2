@@ -1,0 +1,12 @@
+# Calul cu Fratele Elian pe drum (Cal_Calare.controller), ca zimbracul (zimbrac_calare_stari.txt).
+# Construit cu: unity command script run --file Tools/unity/AnimBuilder.cs --entry AnimBuilder.States --args '["Surse/Calare/unity/cal_calare_stari.txt"]'
+controller=Assets/Art/Personaje/Calare/Cal_Calare.controller
+param=Viteza,float
+param=Lupta,bool
+param=Faza,float
+cycle_offset=Faza
+state=Odihna,Assets/Art/Personaje/Calare/Cal_Calare_Odihneste.anim
+state=Mers,Assets/Art/Personaje/Calare/Cal_Calare_Merge.anim
+fade=0.35
+go=Odihna>Mers: Viteza>0.1
+go=Mers>Odihna: Viteza<0.1

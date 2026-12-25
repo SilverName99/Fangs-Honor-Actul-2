@@ -3,6 +3,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
 
 namespace FangsHonor.Sunete
 {
@@ -63,6 +64,7 @@ namespace FangsHonor.Sunete
             m_Ascultator.enabled = false;
             Citeste();
             InputSystem.onEvent += Retine;
+            SceneManager.sceneLoaded += LaScena;
         }
 
         void Update()
@@ -70,13 +72,21 @@ namespace FangsHonor.Sunete
             var k = Keyboard.current;
             if (k != null && k.f3Key.wasPressedThisFrame) Deschis = !Deschis;
             if (m_Esc) Deschis = m_Esc = false;   // (seen in Retine: the screen under the panel doesn't hear it)
-            // something has to hear: the scene's own listener, else ours (the fight scenes have none yet)
+            Asculta();
+            if (m_Canta != null && !m_Sursa.isPlaying) m_Canta = null;
+        }
+
+        // something has to hear: the scene's own listener, else ours (the fight scenes have none yet)
+        void Asculta()
+        {
             bool altul = false;
             foreach (var a in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
                 if (a != m_Ascultator && a.isActiveAndEnabled) { altul = true; break; }
             m_Ascultator.enabled = !altul;
-            if (m_Canta != null && !m_Sursa.isPlaying) m_Canta = null;
         }
+
+        // before the new scene's first frame: with two listeners at once Unity filled the console with lines about it
+        void LaScena(Scene s, LoadSceneMode m) => Asculta();
 
         bool m_Esc;   // pressed while the panel is open
 
@@ -259,6 +269,7 @@ namespace FangsHonor.Sunete
         void OnDestroy()
         {
             InputSystem.onEvent -= Retine;
+            SceneManager.sceneLoaded -= LaScena;
             if (m_TexFond != null) Destroy(m_TexFond);
             if (m_TexRand != null) Destroy(m_TexRand);
         }

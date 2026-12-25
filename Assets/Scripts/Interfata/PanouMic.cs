@@ -135,12 +135,14 @@ namespace FangsHonor.Interfata
         }
 
         /// <summary>Two ways to go on, face to face, with what each costs written over its button (dusk on the road: the
-        /// camp, or the march). It stays until one is chosen.</summary>
+        /// camp, or the march). It stays until one is chosen. It comes by itself, while on the road "2" hurries the walk: its
+        /// keys are heard only a moment later, as at an event (else a "2" pressed at sunset was the march through the dark).</summary>
         public static PanouMic DouaCai(RectTransform panza, TMP_FontAsset altfel, string titlu, string text,
                                        (string pret, string buton, Action clic) unu, (string pret, string buton, Action clic) doi)
         {
             text = Pergament.Legat(text);
             var p = Arata(panza, altfel, titlu, null, true);
+            p.m_DeCand = Time.unscaledTime + 0.35f;
             var corp = (RectTransform)p.transform.Find("Tabla/Corp");
             float latime = corp.sizeDelta.x, inaltime = corp.sizeDelta.y;
             var tx = Ui.Cerneala(Ui.Text("Text", corp, text, 27f, FonturiActul1.Maro, TextAlignmentOptions.Top, FonturiActul1.Georgia(altfel)), 0.1f);
@@ -179,11 +181,12 @@ namespace FangsHonor.Interfata
         float m_Litera = 28f;               // the size its text ended at
         Action m_LaTasta;   // a panel of news: what Enter and Space do (its one button)
         int m_Cadru;
+        float m_DeCand;     // from when on the keys are its own (0: at once)
         bool m_Fix, m_Inchide;
 
         void Update()
         {
-            if (Time.frameCount == m_Cadru) return;   // not the key that opened it
+            if (Time.frameCount == m_Cadru || Time.unscaledTime < m_DeCand) return;   // not the key that opened it
             var k = Keyboard.current;
             if (k == null) return;
             // Esc closes a panel that a click beside it closes too ("Dormi"); one that waits for its answer stays

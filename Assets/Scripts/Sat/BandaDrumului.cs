@@ -16,9 +16,9 @@ namespace FangsHonor.Sat
     /// </summary>
     public class BandaDrumului : MonoBehaviour
     {
-        /// <summary>Its height and how far it stands from the screen's edges (in the canvas's units).</summary>
-        public const float Inalt = 92f, Margine = 24f, Jos = 22f;
-        const float k_Lat = 1560f, k_XZile = 574f, k_LatZile = 548f, k_InaltZile = 26f;
+        /// <summary>Its size and how far it stands from the screen's edges (in the canvas's units).</summary>
+        public const float Lat = 1560f, Inalt = 92f, Margine = 24f, Jos = 22f;
+        const float k_XZile = 574f, k_LatZile = 548f, k_InaltZile = 26f;
 
         InterfataSat m_Ui;
         CanvasGroup m_Grup;
@@ -41,7 +41,7 @@ namespace FangsHonor.Sat
         {
             var f = Pergament.Foaie("Banda drumului", parinte, 2f);
             var rt = f.rectTransform;
-            Ui.Pune(rt, Vector2.zero, Vector2.zero, new Vector2(k_Lat, Inalt), new Vector2(Margine, Jos));
+            Ui.Pune(rt, Vector2.zero, Vector2.zero, new Vector2(Lat, Inalt), new Vector2(Margine, Jos));
             var b = rt.gameObject.AddComponent<BandaDrumului>();
             b.m_Ui = ui;
             b.m_PeHarta = peHarta;

@@ -598,8 +598,16 @@ namespace FangsHonor.Sat
             // it brings something: what, one finds out by choosing it (accepted by the author, 23 December 2026)
             else if (!plata && chei.Any(kv => kv.Key == "primiti" || (kv.Key == "ratii" || kv.Key == "monede" || kv.Key == "viata") && Numar(kv.Value) > 0f
                                               || kv.Key == "obiect" && kv.Value.Contains("+"))) c.Add("+ ?");
-            if (!string.IsNullOrEmpty(o.pret)) c.AddRange(o.pret.Split('|'));
+            if (!string.IsNullOrEmpty(o.pret)) c.AddRange(o.pret.Split('|').Select(CuRatiileDeAcum));
             return c;
+        }
+
+        // "−3 rații (ai 0)", written when the panel was made, by how many there are now: some may have been made since, in the
+        // backpack opened over it
+        static string CuRatiileDeAcum(string pret)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(pret, @"^−(\d+) (?:de )?rați");
+            return m.Success ? HartaSectorului.PretRatii(int.Parse(m.Groups[1].Value)) : pret;
         }
 
         /// <summary>What an option takes, in numbers (the hours, the rations, the coins), as its price says it: of what it brings,

@@ -1,0 +1,19 @@
+# Proba grupului călare pe drumul prin pădure: Vale și Finn pe zimbrac, Fratele Elian pe cal, la 1920×1080, cu așezarea scenelor din joc
+# (mijlocul grupului la 0,38 din ecran; sămânța 2033 dă locurile din Surse/Calare/planse.py, LOC).
+# Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Calare/unity/grup_calare_test.txt"]'
+# Cum trebuie să arate: Surse/Calare/planse/drum_padure_stau.png (prima secundă, pe loc), drum_padure_zi.png, _seara.png, _noapte.png
+scene=Assets/Scenes/Test_GrupCalare.unity
+camera_size=12.6
+camera_y=8.2
+layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50|Fundal
+layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40|Fundal
+layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30|Fundal
+layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum.png|60|-4.47|0|-20
+layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
+group=Assets/Resources/Calare/Zimbrac_Calare.prefab,Assets/Resources/Calare/Cal_Calare.prefab|2|9.05|1.8|2.254|300|0.38|2033
+moments=Surse/Fundaluri/Padure/padure_momente.txt
+stars=1
+weather=Surse/Fundaluri/Padure/padure_vreme.txt
+clock=Assets/Art/Interfata/Tema.asset
+# torța: Vale, în față pe zimbrac, cu pumnul lui (TortaInMana, pusă de PumnBuilder pe prefab)
+torches=1

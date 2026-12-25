@@ -354,6 +354,11 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
   - Esc sau clic dreapta: grupul merge mai departe (`PanouEveniment.Arata(…, laEsc: true)`), fiindcă panoul l-a deschis chiar jucătorul. La o întâmplare trebuie ales.
 - **Titlul** (`TitluDrum.cs`): „Spre Podul de piatră”, iar sub el „ziua 1 din 3 · lanuri”. Îl scrie banda, și cât e acoperită de o întâmplare.
 - **Lemnele** se văd sus, lângă monede. Întrebările panoului mic au tastele 1, 2, 3.
+- **Îndreptat la proba pasului** (25 decembrie 2026):
+  - numele de pe hartă se feresc și de bandă („Baum” stătea cu marginea pe ea);
+  - Esc-ul care închide rucsacul deschis peste „Ne oprim puțin” nu mai închide și panoul, iar prețul în rații („−3 rații (ai 0)”) ține seama de ce ai făcut în rucsac;
+  - „Se lasă seara” vine singură, deci tastele ei se aud abia după o treime de secundă: un „2” apăsat pentru grabă nu mai alege mersul pe întuneric;
+  - pe drumul de aproape, torțele lui Vale și Finn nu se văd deloc sub o zecime de foc (`Lumina/Torta.cs`). La ora 7 rămâneau o scânteie pe piept și o mână lipsă, iar cu pauza pusă în zori se vedeau tot timpul.
 
 ### Întâmplările
 

@@ -453,6 +453,7 @@ namespace FangsHonor.Sat
         }
 
         bool m_Fereastra;   // the backpack (or another window) is open over the event
+        int m_Ocupat = -9;  // the last frame in which one was
 
         // the options answer to their numbers, "Mai departe" to Space and Enter too, as in a talk
         void Update()
@@ -465,9 +466,11 @@ namespace FangsHonor.Sat
                 Alegerea();
             }
             m_Fereastra = fereastra;
+            if (fereastra) m_Ocupat = Time.frameCount;
             var k = Keyboard.current;
-            // (not at once: on the road Space holds the walk and 2 hurries it, and the panel may come under that very finger)
-            if (k == null || Gata || Time.unscaledTime < m_De + 0.35f || fereastra) return;
+            // (not at once: on the road Space holds the walk and 2 hurries it, and the panel may come under that very finger;
+            // nor the Esc that has just closed the backpack over it: at a stop it would send them walking)
+            if (k == null || Gata || Time.unscaledTime < m_De + 0.35f || Time.frameCount <= m_Ocupat + 1) return;
             var mouse = Mouse.current;
             if (m_LaEsc && Aleasa == null && m_Taste.Count > 0 && (k.escapeKey.wasPressedThisFrame || (mouse != null && mouse.rightButton.wasPressedThisFrame)))
             {

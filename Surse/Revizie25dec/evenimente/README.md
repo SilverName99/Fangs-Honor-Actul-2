@@ -1,6 +1,6 @@
 # Ilustrațiile întâmplărilor de pe drum (tura de noapte, 24 → 25 decembrie 2026)
 
-Imaginile stau doar pe PC (prin `.gitignore`); în git intră fișierul acesta, `finisaje.py`, `planse.py` și `../pregateste.py`. Întâmplările din runda a doua sunt mai jos, în partea lor.
+Imaginile stau doar pe PC (prin `.gitignore`); în git intră fișierul acesta, `finisaje.py`, `planse.py`, `plecarea.py` și `../pregateste.py`. Întâmplările din runda a doua și plecarea din Rast sunt mai jos, în părțile lor.
 
 Ai acceptat pe 23 decembrie „câte o ilustrație la cele patru evenimente, în stilul Actului 1”. Sunt aici, plus garnizoana de la pod. Fiecare e în două mărimi: `<id>.png` (1280×600, fâșia cerută de planul turei pentru panoul întâmplării: `Assets/Resources/Evenimente/<id>.png`) și `<id>_16x9.png` (1920×1080, imaginea întreagă, pentru ilustrația în ramă din anexa drumului). Niciun om din grup nu apare în ele: se văd cum le vede grupul, de pe drum.
 
@@ -136,3 +136,53 @@ Imaginile de mai jos sunt din folderul Actului 1; „Prima zi”, „A doua zi�
 - **Copacul mare, podul ars, poarta de piatră, castelul**: tăiate din imaginile locurilor, cu numerele din tabelul `EVENIMENTE` (`../pregateste.py`). Fără credite.
 
 Cele mai multe au ieșit din prima. S-au refăcut câinii de la stână, crengile fagului și potecile din ceață. Le-am privit întregi și de aproape (fețe, mâini, labe, talpa cizmei). După a doua verificare am căutat cu unealta și bucățile repetate sau în oglindă: au mai rămas doar asemănări mici, care nu se văd (cer deschis, coajă de copac, bârnele colibei).
+
+# „Plecăm călare din Rast” (25 decembrie 2026)
+
+O singură imagine, pentru locul în care se oprește deocamdată jocul: după darurile boierului, grupul pleacă din Rast călare, pe drumul mare, spre apus. **Propusă de Claude. Unde se termină cu adevărat bucata de jucat hotărăști tu.** Uită-te întâi la `_teste/revizie/runda2/ramuri/schite/PLECAREA_plansa.jpg`.
+
+| Fișier | Mărime | Pentru ce |
+|---|---|---|
+| `plecarea_din_rast_16x9.png` | 1920×1080 | cât tot ecranul, deasupra casetei cu text, ca la garnizoana de la pod |
+| `plecarea_din_rast.png` | 1280×600 | fâșia din panoul unei întâmplări |
+| `plecarea_din_rast_mare.png` | 2688×1512 | imaginea întreagă, pentru un ecran numai al ei |
+| `plecarea_din_rast_amurg*.png` | aceleași trei | același loc, la asfințit, făcut din cod |
+
+**Ce se vede.** Dimineața, devreme, cu ceață pe câmpie. Vale și Finn pe zimbrac și Fratele Elian pe murg, văzuți din spate, cu soarele răsărind în urma lor. În dreapta rămâne Rastul, mic, cu fumul lui: grajdurile, conacul cu plopii aurii, hanul, casa mesagerilor. Drumul mare are iarbă între făgașe, fiindcă spre apus nu mai merge aproape nimeni, și duce spre munți. La capătul lui, pe zare, e o linie subțire și palidă: poate e Altaris, poate nu. Niciun steag și nimic pe cer.
+
+**De știut:**
+- **Sunt exact trei.** Dacă pleacă și Tessa cu ei, imaginea nu se mai potrivește: trebuie refăcută cu patru călăreți.
+- Zimbracul e cel din desenul tău: fără coarne, cu șaua lungă, căpăstrul și un singur frâu pe partea asta. Murgul, șaua regelui și bagajele sunt ca în desenele cu grupul călare (`Surse/Calare/`).
+- Pe harta sătucului, drumul mare trece drept prin Rast. Aici face un cot pe lângă pajiștea cu ceață, ca să se vadă deodată și Rastul, și drumul din față.
+- Grajdurile au aici un singur acoperiș lung, nu două aripi, iar steagul lor albastru lipsește: nu am vrut niciun steag în imagine.
+
+**Cum s-a făcut** (2,75 credite, două generări; registrul: `_teste/revizie/implementare/credite_desene_ramase.md`):
+1. O schiță din cod, `generate/plecarea_schita.png`: câmpia, drumul, casele tăiate din locurile Rastului, munții din Actul 1 (`A doua zi/drum_turn_1.png`) și călăreții ca din lut, toate văzute de la aceeași înălțime, ca mărimile să fie adevărate.
+2. Nano Banana 3, 2K (0,75): `generate/plecarea_1.png`. Compoziția era bună, dar zimbracul ieșise bizon, cu coarne, iar tușa semăna a desen animat. Curățată și înmuiată, a ajuns macheta `generate/plecarea_macheta.png`.
+3. GPT Image 2.6, 2K, high (2): `generate/plecarea_2.png`, pictura păstrată. Referințele, în ordine: macheta; călăreții din lateral; foile celor trei (din spate, din față și fața); zimbracul tău și murgul din grajduri; Rastul de sus și pajiștile lui dimineața; două picturi din joc (`A doua zi/drum_poarta.png` și „Cei care se întorc”).
+4. Din unealtă, fără credite, `python Surse/Revizie25dec/evenimente/plecarea.py`: căpăstrul și frâul zimbracului; capetele lui Vale și Finn, care ieșiseră mari, ca de copii; o curea care atârna din zăbala murgului în iarbă; două petice pe roba lui Elian; doi pari de pe coama hanului; linia de la capătul drumului; asfințitul, cu parterul hanului aprins, ca în fiecare seară.
+
+Cererea pentru pictura păstrată:
+
+> Paint one finished, wide 16:9 story illustration for a medieval fantasy game.
+>
+> Image 1 is its underpainting, blurred on purpose: it gives only the layout, the light and the colours. Keep them exactly: the camera and the horizon, the curve of the road, the mountains, the place and the size of the hamlet, of the golden maple, of the fence, of the near tree and the stones, and above all the place, the size and the pose of the two animals and of their riders. Paint everything anew over it, sharp and finished to the edges.
+>
+> The hand is that of the two paintings in image 6, which come from the same game: richly detailed, semi-realistic digital painting with real textures (single blades of wet grass, churned mud, bark, leather, wool, fur), warm light against deep brown shadows, earthy, slightly desaturated autumn colours, soft layered mist, dark detailed foreground. No outlines, no ink lines, no flat areas of colour, no cartoon or storybook look, no 3D render, no photograph.
+>
+> The moment: early morning in autumn, just after sunrise, cold and still. Three travellers have left the hamlet and ride away on the great road, westwards, towards the mountains. The low sun is outside the picture, at the right and a little behind us: warm gold on the backs of the riders, on the rumps of the animals, on the walls of the hamlet and in the mist; the sides of the animals that face us lie in soft cool shade; long shadows fall to the left, before the riders, along the road.
+>
+> The riders are small in the picture, about a quarter of its height, but painted with great care. They are seen from behind at three quarters and ride away from us to the left; they look ahead, no face is seen. Image 2 shows the same riders on the same animals from their other side: same harness, same clothes, same proportions. Image 3 shows the three men from the back and from the front.
+> - On the left, in front: the beast of images 2 and 4. It is NOT a buffalo and it has NO horns. It is a huge, heavy, muscular animal with short, smooth, rust-red hair on body and legs, a long cream lion's mane over its hump, neck and throat, a broad calm cow-like head with one drooping ear seen from behind, cloven hooves under long cream hair, a smooth thin tail with a cream tuft at its end. One long brown leather saddle for two lies over a dark blue blanket with cream stripes and a fringe; a rolled grey blanket is tied behind the saddle; a brown leather saddlebag hangs on each side; a bridle and a single rein. Two men sit in that one saddle, one behind the other. In front: short tousled black hair, dark brown sleeveless vest over a cream shirt with rolled-up sleeves, brown trousers, high brown boots; he holds the rein. Right behind him: short curly brown hair, worn brown leather clothes with coarse stitches, the hood lying down on his back; one of his hands holds on to the man in front.
+> - A few steps behind them, on the right: the bay horse of image 2: red-brown coat, black mane, long black tail, black lower legs with white just above the hind hooves; brown leather saddle over a dark blue cloth with a golden hem, a rolled grey blanket and saddlebags behind it. On it rides the priest: a pale sand-coloured, patched woollen robe with the hood up over his head; the robe falls over the saddle and along the horse's side; the reins are in his hands.
+> Each rider's leg on our side hangs down along the animal with the boot in the stirrup. Each animal has exactly four legs, placed as in image 1, in a slow walk; every hoof stands firmly in the mud of the road. The reins run from the bit to the rider's hands.
+>
+> The land is the plain of image 5 (above: the hamlet seen from the air; below: its meadows in the morning).
+> - On the right, small and far, rising out of the mist: the hamlet, placed as in image 1: the long stable with its shingle roof, behind it the half-timbered manor with two chimneys and four slim golden poplars beside it, the big half-timbered inn with a gallery and two dormers, the small thatched house. Thin smoke rises straight up from three chimneys. No flags, no banners, nobody in sight.
+> - Between the hamlet and the road a low meadow lies under thin layers of morning mist, golden where the sun touches it; the golden maple stands in it; behind it only soft wooded hills, very pale in the haze.
+> - The great road is broad and muddy: two deep ruts with small puddles that mirror the sky, and short grass growing on the strip between them, because few people still go west. It curves to the left and runs, thinner and thinner, over the plain to a gap in the low hills.
+> - Far away on the left, high grey mountains with snow; the first sunlight touches only their tops, rose and gold; their feet melt in blue haze. Where the road ends there is only empty haze: no town, no castle, no tower.
+> - The sky is high and calm, long banks of grey-lilac cloud with peach-coloured edges, paler and warmer towards the right; no sun disc, no birds, nothing else in it.
+> - Near us: at the right edge the mossy trunk of an old maple, its branch hanging into the top right corner with many real, five-pointed orange maple leaves, like those of image 6; along the bottom dark wet grass, thistles, mossy stones and fallen maple leaves.
+>
+> No other people, no other animals, no weapons in anybody's hand. No text, no letters, no signpost, no frame, no interface.

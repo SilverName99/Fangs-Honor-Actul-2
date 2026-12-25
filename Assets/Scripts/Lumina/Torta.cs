@@ -158,11 +158,20 @@ namespace FangsHonor.Lumina
                     m.os.localScale = Vector3.one;
         }
 
+        // How much of it there is. Under a tenth, nothing at all: the hour has a little of the night's fire until half past
+        // seven, and with so little of it the stick and the fist were as good as unseen, but the open hand was already hidden and
+        // a spark or two still glowed (with the group held at dawn: a glow on the chest, an arm with no hand).
+        float Arsa => m_FaraMana ? 0f : Mathf.InverseLerp(0.1f, 1f, aprinsa);
+
+        // the stick and the fist are whole soon after it is lit
+        const float k_Intreaga = 8f;
+
         // While it burns, the hands that have a fist hide their open hand (the bone shrunk: what is skinned to it
         // goes to the wrist) and show the fist, on the wrist, turned as the hand; during a fade, both, crossfading.
         void Pumni()
         {
-            bool arde = !m_FaraMana && aprinsa > 0.001f;
+            float a = Arsa;
+            bool arde = a > 0.001f;
             foreach (var m in maini)
             {
                 if (m.pumnDesenat == null || m.os == null)
@@ -179,7 +188,7 @@ namespace FangsHonor.Lumina
                 float s = (m.desen != null ? m.desen.transform.lossyScale.x : 1f) / Mathf.Max(1e-4f, transform.lossyScale.x);
                 t.localScale = new Vector3(s, s, 1f);
                 var c = m.pumnDesenat.color;
-                c.a = vede * Mathf.Clamp01(aprinsa * 3f);
+                c.a = vede * Mathf.Clamp01(a * k_Intreaga);
                 m.pumnDesenat.color = c;
             }
         }
@@ -235,12 +244,12 @@ namespace FangsHonor.Lumina
 
         void Arde()
         {
-            float a = m_FaraMana ? 0f : Mathf.Clamp01(aprinsa);
+            float a = Arsa;
             if (bat != null)
             {
                 bat.enabled = a > 0.001f;
                 var c = bat.color;
-                c.a = Mathf.Clamp01(a * 3f);
+                c.a = Mathf.Clamp01(a * k_Intreaga);
                 bat.color = c;
             }
             if (flacara != null)
