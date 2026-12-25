@@ -21,7 +21,8 @@ namespace FangsHonor.Test
     /// from <see cref="ListaLuptatori"/>. In the fight, it shows a strike (the front ally strikes the front enemy, or the
     /// other way round). The test keys (1–4, V, S, Space, L) are heard only while the panel is open
     /// (<see cref="TasteDeProba"/>); F2 itself and F are heard always. F switches full screen (in the Editor: the Game
-    /// view fills the Editor window).
+    /// view fills the Editor window). A test fight begun in the middle of a journey keeps it first, and goes back to it
+    /// from here (<see cref="LaCalatorie"/>).
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
     public partial class PanouTest : MonoBehaviour
@@ -63,6 +64,7 @@ namespace FangsHonor.Test
         GameObject m_Canvas;
         RectTransform m_Panou;
         TextMeshProUGUI m_TextMuta, m_Rezumat;
+        GameObject m_LaCalatorie;   // the way back from a test fight (seen only in one)
         ListaLuptatori m_Lista;
         readonly List<FisaLuptator> m_Grup = new List<FisaLuptator>();
         readonly Dictionary<FisaLuptator, int> m_Cati = new Dictionary<FisaLuptator, int>();
@@ -114,6 +116,7 @@ namespace FangsHonor.Test
                 var mz = FindAnyObjectByType<MomentulZilei>();
                 int minut = mz != null ? Mathf.FloorToInt(mz.Ora * 60f + 0.001f) % (24 * 60) : -1;
                 m_Ora.text = minut < 0 ? "Ora" : $"Ora · acum {minut / 60:00}:{minut % 60:00}";
+                m_LaCalatorie.SetActive(!LuptaPeRunde.PeDrum && FindAnyObjectByType<LuptaPeRunde>() != null);
             }
             if (k.fKey.wasPressedThisFrame)
                 FangsHonor.Interfata.Joc.ComutaEcranComplet();
@@ -296,6 +299,7 @@ namespace FangsHonor.Test
 
         void PornesteLupta()
         {
+            if (Salvare.SePoate) Salvare.Acum("a test fight");   // the village closes with it: the journey is taken up again from here
             LuptaPeRunde.UitaDrumul();   // a try-out: nothing of a fight on the road follows from it
             if (m_Lista != null && m_Grup.Count > 0 && TotiInamicii() > 0)
             {
@@ -309,6 +313,14 @@ namespace FangsHonor.Test
             MomentulZilei.Cerut = m_Moment;
             MomentulZilei.CerutaVreme = m_Vreme;
             SceneManager.LoadScene(k_Locuri[Mathf.Max(0, Loc)].scena);
+        }
+
+        /// <summary>From a test fight (whose page only begins another one) back to the journey, as "Continuă" takes it up: where
+        /// the group stood when the fight began, or, on a walk, at the last save. With no journey, the start menu.</summary>
+        void LaCalatorie()
+        {
+            Arata(false);
+            if (!FangsHonor.Interfata.Joc.Continua()) FangsHonor.Interfata.Joc.LaMeniu();
         }
 
         /// <summary>The place of the fight: the one chosen, or else the scene's own (the forest if it is not a fight scene).</summary>
@@ -417,6 +429,12 @@ namespace FangsHonor.Test
             Text(antet, "Panou de test", 28f, k_Text, TextAlignmentOptions.Left, true).fontStyle = FontStyles.Bold;
             m_TextMuta = Buton(antet, "În dreapta >", Muta, 150f, 40f);
 
+            // the way out of a test fight, above the tabs
+            var inapoi = Rand(m_Panou, 52f, 0f, k_Antet);
+            Buton(inapoi, "Înapoi la călătorie", LaCalatorie, 412f, 40f).transform.parent.GetComponent<UnityEngine.UI.Image>().color = k_Ales;
+            m_LaCalatorie = inapoi.gameObject;
+            m_LaCalatorie.SetActive(false);
+
             // tabs
             var taburi = Rand(m_Panou, 48f, 6f, k_Antet);
             var corp = Nou("Continut", m_Panou);
@@ -466,8 +484,6 @@ namespace FangsHonor.Test
 
         void ConstruiesteLupta(RectTransform c)
         {
-            Text(c, "Lupta de test.", 20f, k_TextStins, TextAlignmentOptions.Left, false);
-
             // where: the forest, the plateau, the plains, the fields or the bridge (each with its own scene)
             Text(c, "Locul", 22f, k_Text, TextAlignmentOptions.Left, false);
             var locuri = Rand(c, 40f, 6f, Color.clear);
