@@ -633,7 +633,8 @@ Decis de autor:
   - după fiecare pas probat, un joc de Windows ia locul celui vechi în `_teste/joc`, după ce s-a jucat singur de două ori, fără să se vadă nimic pe ecran;
   - pe tot ecranul, imaginea e cea mai mare de 16:9 care încape, cu benzi negre pe un ecran mai înalt;
   - când altă fereastră e în față, jocul stă pe loc și tace;
-  - **de ales de autor**: numele companiei (acum „DefaultCompany”), versiunea și iconița. Numele intră în folderul unde se păstrează călătoria: când se schimbă, folderul se mută de mână.
+  - **iconița** (**propusă de Claude**; de ales de autor din patru idei, `Surse/Meniu/iconita/idei.jpg`): până alege, jocul o are pe B, sigiliul Actului 1 cu seara de pe drum în spate;
+  - **de ales de autor**: numele companiei (acum „DefaultCompany”), versiunea și semnul Unity de la pornire. Numele intră în folderul unde se păstrează călătoria: când se schimbă, folderul se mută de mână.
 - **Foamea, apusul și odihna** (făcut, 25 decembrie 2026, în tura de noapte; foamea pe trei nopți și alegerea de la apus sunt **decise de autor**, 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Tabara/README.md` și `Surse/Sector7/README.md`):
   - fără rație: prima noapte −3 viață și nicio odihnă, a doua și oboseala, din a treia oblojirea nu mai ajută; cei flămânzi aseară mănâncă primii, iar starea se vede pe fețele de sus;
   - la „Pornește” cu rații prea puține, jocul întreabă o dată;
