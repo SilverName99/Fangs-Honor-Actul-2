@@ -1,14 +1,81 @@
-# Țarcul zimbracilor (sătucul cu cai; PROVIZORIU, propus de Claude): zimbracii (decis de autor: animalul pe care merg
-# doi) și șopronul cu șeile pentru doi. Crescătoarea de zimbraci.
-fundal=Surse/Satuc/zone/tarc.png|Surse/Satuc/zone/tarc_noapte.png
+# Țarcul zimbracilor (sătucul cu cai; PROVIZORIU, propus de Claude): zimbracii (decis de autor: animalul pe care merg doi)
+# și șopronul cu șaua pentru doi. Crescătoarea de zimbraci.
+# Imaginile, oamenii și orele: refăcute ca în Baum (cum s-a făcut fiecare: Surse/Satuc/nou/README.md; cele de dinainte, în
+# Surse/Satuc/vechi2/). Formatul: Surse/Baum/taverna.txt.
+fundal=Surse/Satuc/zone/tarc.png|Surse/Satuc/zone/tarc_noapte_devreme.png
+# de la 21 la 5 zimbracii dorm (rândul cu „zi”: ca la grajduri, și ziua care se mai vede pe sub noapte are zimbracii culcați)
+varianta_fundal=Surse/Satuc/zone/tarc_noapte.png|21|5|noapte
+varianta_fundal=Surse/Satuc/zone/tarc_sub_noapte.png|21|5|zi
 
-personaj=crescatoare|Surse/Satuc/oameni/crescatoare.png|0.15|0.97|0.44|6|19
+# Frida, în țarc, în spatele gardului: îi cheamă pe zimbraci cu grăunțe din găleată (etapa 4, runda 2). Când intră pachetul c5, 19 devine 21
+personaj=crescatoare|Surse/Satuc/oameni/crescatoare_gard.png|0.3917|0.722|0.221|6|19
+umbra_om=crescatoare|0.3849|0.7159|0.0517|0.42
 vorbeste=crescatoare|Frida|crescatoare
+# zimbracul din dar, desenul autorului: ziua, slobod prin țarc, până e făgăduit; apoi înșeuat, la poartă, zi și noapte.
+# Aici stau copiile lui în lumina țarcului (rețeta: Surse/Satuc/nou/oameni/zimbrac_tarc.txt); desenele autorului sunt
+# neatinse. Dacă se vor chiar ele, ziua: zimbrac_tanar.png|0.752|0.612|0.168 și zimbrac_inseuat.png|0.703|0.722|0.236
+personaj=zimbrac_tanar|Surse/Satuc/oameni/zimbrac_tanar_tarc.png|0.7526|0.6038|0.1571|5|21|?fara=dar_promis,zimbrac
+umbra_om=zimbrac_tanar|0.7470|0.5965|0.1120|0.62
+# Înșeuat, are câte patru rânduri, în același loc și la aceeași mărime: ziua (6–20), în amurg (20–21:30), noaptea (21:30–5)
+# și în zori (5–6). Noaptea jocul doar stinge desenul; cel de zi ar rămâne portocaliu aprins între zimbracii pictați în
+# lumina lunii. Așa fac în Baum Kaia și Ember, la tabără (kaia, kaia_doarme). Rețetele copiilor: zimbrac_tarc_amurg.txt
+# și zimbrac_tarc_noapte.txt, tot în Surse/Satuc/nou/oameni
+# Două nume (zimbrac_legat, damb), ca în pachetul c5: pe card scrie „Dâmb” abia după ce primește nume. Rândurile
+# vorbeste=, toate opt, se scot de sub # odată cu textele lui c5
+personaj=zimbrac_legat|Surse/Satuc/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|6|20|?semn=dar_promis;fara=zimbrac
+umbra_om=zimbrac_legat|0.7021|0.7060|0.1450|0.55
+#vorbeste=zimbrac_legat|Zimbracul cel tânăr|zimbrac_legat
+personaj=zimbrac_legat_amurg|Surse/Satuc/oameni/zimbrac_inseuat_tarc_amurg.png|0.7037|0.7101|0.2110|20|21.5|?semn=dar_promis;fara=zimbrac
+umbra_om=zimbrac_legat_amurg|0.7021|0.7060|0.1450|0.55
+#vorbeste=zimbrac_legat_amurg|Zimbracul cel tânăr|zimbrac_legat
+personaj=zimbrac_legat_noapte|Surse/Satuc/oameni/zimbrac_inseuat_tarc_noapte.png|0.7037|0.7101|0.2110|21.5|5|?semn=dar_promis;fara=zimbrac
+umbra_om=zimbrac_legat_noapte|0.7021|0.7060|0.1450|0.55
+#vorbeste=zimbrac_legat_noapte|Zimbracul cel tânăr|zimbrac_legat
+personaj=zimbrac_legat_zori|Surse/Satuc/oameni/zimbrac_inseuat_tarc_amurg.png|0.7037|0.7101|0.2110|5|6|?semn=dar_promis;fara=zimbrac
+umbra_om=zimbrac_legat_zori|0.7021|0.7060|0.1450|0.55
+#vorbeste=zimbrac_legat_zori|Zimbracul cel tânăr|zimbrac_legat
+personaj=damb|Surse/Satuc/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|6|20|?semn=zimbrac
+umbra_om=damb|0.7021|0.7060|0.1450|0.55
+#vorbeste=damb|Dâmb|damb
+personaj=damb_amurg|Surse/Satuc/oameni/zimbrac_inseuat_tarc_amurg.png|0.7037|0.7101|0.2110|20|21.5|?semn=zimbrac
+umbra_om=damb_amurg|0.7021|0.7060|0.1450|0.55
+#vorbeste=damb_amurg|Dâmb|damb
+personaj=damb_noapte|Surse/Satuc/oameni/zimbrac_inseuat_tarc_noapte.png|0.7037|0.7101|0.2110|21.5|5|?semn=zimbrac
+umbra_om=damb_noapte|0.7021|0.7060|0.1450|0.55
+#vorbeste=damb_noapte|Dâmb|damb
+personaj=damb_zori|Surse/Satuc/oameni/zimbrac_inseuat_tarc_amurg.png|0.7037|0.7101|0.2110|5|6|?semn=zimbrac
+umbra_om=damb_zori|0.7021|0.7060|0.1450|0.55
+#vorbeste=damb_zori|Dâmb|damb
 cer=280
 
-# ---- Viața (Claude) ----
-fum=1160|250|vatra|5|22
-lumina=1560|760|100|18|24|0.6|0|0
+# șopronul cu șaua pentru doi: doar când va avea un text (rândurile sunt gata)
+#loc=sopron|Șopronul cu șei|-
+#contur=sopron|0.0016,0.3778 0.0130,0.3722 0.0312,0.3704 0.1562,0.3722 0.1719,0.3704 0.2646,0.3731 0.2839,0.3704 0.2932,0.3741 0.3333,0.3935 0.3328,0.4009 0.3276,0.4083 0.3187,0.4093 0.3187,0.6037 0.2833,0.6454 0.2812,0.6731 0.2682,0.6731 0.2677,0.6463 0.1719,0.6426 0.1708,0.6704 0.1578,0.6704 0.1578,0.6444 0.1104,0.6444 0.1094,0.6296 0.0911,0.6259 0.0901,0.6000 0.0745,0.6019 0.0740,0.6222 0.0302,0.6204 0.0292,0.6222 0.0130,0.6222 0.0120,0.3981 0.0026,0.3963
+#vorbeste=sopron|Șopronul cu șei|sopron
+
+# ---- Viața ----
 pasari=20|180|6|19.5|8
+lilieci=1500|230|18.5|5
+licurici=1000|620|1300|180|4
 nori=0.3|12
-ceata=0.55|5|10.5|600|1000
+ceata=0.22|5|10|420|900
+
+# ce stă în fața celor din țarc: gardul și poarta
+primplan=0.0740,0.5972 0.0901,0.5972 0.0901,0.7556 0.0740,0.7556
+primplan=0.2516,0.6046 0.2667,0.6046 0.2667,0.7519 0.2516,0.7519
+primplan=0.4307,0.6111 0.4443,0.6111 0.4443,0.7759 0.4307,0.7759
+primplan=0.6099,0.5972 0.6318,0.5972 0.6318,0.7833 0.6099,0.7833
+primplan=0.7854,0.5954 0.8089,0.5954 0.8089,0.7778 0.7854,0.7778
+primplan=0.9620,0.6056 0.9771,0.6056 0.9771,0.7352 0.9620,0.7352
+primplan=0.0823,0.6389 0.2516,0.6454 0.2516,0.6620 0.0823,0.6546
+primplan=0.2667,0.6463 0.4307,0.6537 0.4307,0.6713 0.2667,0.6620
+primplan=0.4443,0.6519 0.6099,0.6583 0.6099,0.6778 0.4443,0.6704
+primplan=0.0000,0.6833 0.0740,0.6963 0.0740,0.7111 0.0000,0.6981
+primplan=0.0823,0.6991 0.2516,0.7037 0.2516,0.7194 0.0823,0.7130
+primplan=0.2667,0.7065 0.4307,0.7139 0.4307,0.7315 0.2667,0.7222
+primplan=0.4443,0.7139 0.6099,0.7213 0.6099,0.7417 0.4443,0.7343
+primplan=0.6318,0.6278 0.6443,0.6278 0.6443,0.6342 0.7734,0.6334 0.7734,0.6269 0.7854,0.6269 0.7854,0.7648 0.7734,0.7648 0.7734,0.7583 0.6443,0.7583 0.6443,0.7676 0.6318,0.7676
+primplan=0.8089,0.6583 0.9620,0.6407 0.9620,0.6602 0.8089,0.6769
+primplan=0.9771,0.6380 1.0000,0.6361 1.0000,0.6537 0.9771,0.6583
+primplan=0.8089,0.7204 0.9620,0.7000 0.9620,0.7185 0.8089,0.7380
+primplan=0.9771,0.6981 1.0000,0.6954 1.0000,0.7111 0.9771,0.7157

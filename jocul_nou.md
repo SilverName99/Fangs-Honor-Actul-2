@@ -677,7 +677,7 @@ Decis de autor:
   - Prada se vede o singură dată, pe pagina luptei. După noaptea de la pod, panoul garnizoanei se deschide singur.
   - Butoanele luptei sunt pe pielea roșcată a Actului 1 și spun, sub mouse, ce fac și cât costă.
   - Patru sau cinci răspunsuri se văd întregi; niciun cuvânt nu rămâne singur pe ultimul rând; subtitlul din meniu are contur maro, tot auriu.
-- **Imagini pregătite, încă nu în joc** (24 decembrie 2026, în tura de noapte; **propuse de Claude**, de văzut de autor): imaginile întâmplărilor noi (`Surse/Revizie25dec/evenimente/`), sătucul refăcut ca Baumul (`Surse/Satuc/nou/`, încă în lucru).
+- **Imagini pregătite, încă nu în joc** (24 decembrie 2026, în tura de noapte; **propuse de Claude**, de văzut de autor): imaginile întâmplărilor noi (`Surse/Revizie25dec/evenimente/`).
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 
@@ -690,6 +690,7 @@ Decis de autor:
 - **Rații**: negustorul din piața Baumului vinde rații pentru drum.
 - **Tot e PROVIZORIU, propus de Claude**: locurile, oamenii, ce spun, misiunile, prețurile. Numele sătucului și ale oamenilor sunt puse de probă din 25 decembrie 2026 și rămân de hotărât. Dacă arcașa vine cu grupul e doar un semn (`arcasa_vine`); în grup nu intră încă.
 - **Refăcut în stilul Actului 1** (cerut de autor, 19 decembrie 2026): zonele (ziua și noaptea) și oamenii, cu aceeași așezare. Harta sătucului a rămas, fiind deja în stilul hărții din Actul 1.
+- **Refăcut ca Baumul** (cerut de autor, 22 decembrie 2026; făcut, 25 decembrie 2026, în tura de noapte; imaginile și așezarea, **propuse de Claude**): harta e o câmpie goală cu șase piese puse peste ea (hanul, casa mesagerilor, grajdurile, țarcul, conacul, fântâna de la răscruce), ziua și noaptea. Cele cinci locuri de aproape sunt refăcute, iar hanul are o sală în care se intră, de la 6 la 23. Oamenii au treabă și ore: Berta mătură în curte până la 11, apoi e la tejghea; Tessa trage la țintă; Odo perie un cal; Frida aruncă grăunțe; Dobromir e în fața treptelor; seara, Odo și Tessa sunt în sală. Fiecare are portret în discuții, vesel, trist sau supărat, după ce spune (tabelul `chip=` din `Surse/Satuc/discutii.txt`). Muzica hanului se aude doar de la 11 la 23. Cum s-a făcut fiecare imagine: `Surse/Satuc/nou/README.md`. Cele de dinainte: `Surse/Satuc/vechi2/`.
 
 ## Evenimentele de pe drum
 

@@ -94,6 +94,10 @@ namespace FangsHonor.Sat
             return s;
         }
 
+        // the layer over a view's sound, by its hours if it has any (the inn's music, while there is somebody in)
+        static bool CuStrat(VedereSat v) =>
+            v.strat != null && (v.stratOre.x == v.stratOre.y || TimpSat.Intre(TimpSat.Ora, v.stratOre.x, v.stratOre.y));
+
         void Update()
         {
             foreach (var s in m_Surse.Values) s.tinta = 0f;
@@ -111,7 +115,7 @@ namespace FangsHonor.Sat
                 var s = Ia(acum.sunet);
                 s.tinta = acum.volum;
                 s.taiere = k_Taiere[Mathf.Clamp(acum.infundat, 0, 2)];
-                if (m_V.strat != null)
+                if (CuStrat(m_V))
                 {
                     var st = Ia(m_V.strat);
                     st.tinta = Mathf.Max(st.tinta, m_V.volumStrat);
@@ -134,7 +138,7 @@ namespace FangsHonor.Sat
                     s.tinta = Mathf.Max(s.tinta, v.volumNoapte * n);
                     s.taiere = k_Taiere[Mathf.Clamp(v.infundatNoapte, 0, 2)];
                 }
-                if (v.strat != null)
+                if (CuStrat(v))
                 {
                     var s = Ia(v.strat);
                     s.tinta = Mathf.Max(s.tinta, v.volumStrat);

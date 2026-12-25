@@ -317,6 +317,8 @@ namespace FangsHonor.Sat
             public string text, cine, cere, efecte, urmare;
             [UnityEngine.Tooltip("Discuția care urmează (doar la discuțiile din sat; gol = se închide).")]
             public string apoi;
+            [UnityEngine.Tooltip("Cu ce chip spune omul urmarea (doar la discuțiile din sat: portretul lui); gol = normal.")]
+            public string emotie;
             [UnityEngine.Tooltip("Rândul din jurnalul drumului, la trecut (gol = titlul și urmarea).")]
             public string jurnal;
         }

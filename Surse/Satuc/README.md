@@ -9,7 +9,7 @@ Cerut de autor pe 18 decembrie 2026: sătucul cu cai și zimbraci, ca model de s
 
 **Tot ce e mai jos e PROVIZORIU, propus de Claude, de hotărât de autor:** locurile, oamenii, ce spun, misiunile și ce primește grupul. Numele (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude) sunt puse de probă: sătucul e **Rast**, iar oamenii sunt Boierul Dobromir, Berta, Bătrânul Odo, Frida și Tessa, cu fratele ei, Colm. Variantele sunt în `poveste_de_verificat.md`.
 
-**Sătucul refăcut „ca Baumul”** (imagini noi, 24 decembrie 2026; propus de Claude) se pregătește în `nou/` și **nu e încă în joc**: jocul folosește imaginile descrise aici. Cum intră: `nou/integrare.md`.
+**Sătucul e refăcut „ca Baumul”** (cerut de autor, 22 decembrie 2026; imaginile, alese de Claude): o hartă goală cu șase piese, cinci locuri de aproape, sala hanului, oamenii la treabă și portretele lor. Cum s-a făcut fiecare imagine: `nou/README.md`. Cum a intrat în joc și cum se scoate: `nou/integrare.md`. Imaginile de dinainte sunt în `vechi2/`.
 
 ## Cum se ajunge
 
@@ -21,11 +21,14 @@ Grupul pornește cu 0 rații. În Baum se strâng mâncare și băutură (de cum
 
 | Loc | Zona | Cine e acolo | Ce se face |
 |---|---|---|---|
-| Hanul de la drumul mare | `han.txt` | Berta, hangița, 6–23 | rații (2 monede una), un pat până dimineața, la 7 (8 monede: reface viața, armura și rănile purtate, ca patul de acasă), vești; pe bancă se așteaptă fără bani, până la 21 sau până la 7 |
-| Casa mesagerilor | `posta.txt` | Tessa, arcașa, 7–19 | tabla mesagerilor (se poate citi), misiunea arcașei |
-| Grajdurile regelui | `grajduri.txt` | Bătrânul Odo, grăjdarul, 5–21 | misiunea cailor; noaptea (21–5), la gardul țarcului, se pândesc urmele |
+| Hanul de la drumul mare | `han.txt` | Berta, hangița, 6–11 (apoi în sală) | rații (2 monede una), un pat până dimineața, la 7 (8 monede: reface viața, armura și rănile purtate, ca patul de acasă), vești; pe bancă se așteaptă fără bani, până la 21 sau până la 7 |
+| Sala hanului | `han_sala.txt` | Berta, 11–23, la tejghea; Odo, 19–21, la masă; Tessa, 19–22, lângă vatră | ca la han; se intră pe ușa din stânga a hanului, iar de la 23 la 6 e încuiată |
+| Casa mesagerilor | `posta.txt` | Tessa, arcașa, 7–19 (apoi în sală) | tabla mesagerilor (se poate citi), misiunea arcașei |
+| Grajdurile regelui | `grajduri.txt` | Bătrânul Odo, grăjdarul, 5–19 (apoi la masă, în sală) | misiunea cailor; noaptea (21–5), la gardul cailor, se pândesc urmele |
 | Țarcul zimbracilor | `tarc.txt` | Frida, crescătoarea, 6–19 | misiunea zimbracului |
 | Curtea boierului | `conac.txt` | Boierul Dobromir, 8–20 | calul, zimbracul și scrisoarea |
+| Fântâna de la răscruce | pe hartă | nimeni | jgheabul și stâlpul birului, la clic |
+| Drumul mare, spre apus | pe hartă | nimeni | încă nimic: de aici se va pleca spre Altaris |
 
 ## Misiunile (`misiuni.txt`) și discuțiile (`discutii.txt`)
 
@@ -37,9 +40,13 @@ Grupul pornește cu 0 rații. În Baum se strâng mâncare și băutură (de cum
 
 Al cincilea câmp al unui rând `misiune=` spune de la cine și de unde e; cartea îl scrie deasupra titlului.
 
+**Chipurile** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude): cu ce portret spune fiecare o replică e scris la sfârșitul lui `discutii.txt`, câte un rând `chip=<discuția>|<chipul>[|<butonul>]`. Ce nu e acolo e spus liniștit. Chipurile fiecăruia sunt în `Surse/Dialog/portrete.txt`; dacă unul lipsește, constructorul satului se oprește și spune rândul.
+
 Când grupul primește calul și zimbracul, șeile lor se deschid în rucsac: încă 12 locuri.
 
 ## Arta
+
+**În joc sunt imaginile refăcute ca în Baum** (`nou/README.md`, cu rețetele și creditele lor). Ce urmează, până la „Fără Kaia”, e istoria celor de dinainte, care sunt acum în `vechi2/`.
 
 - **Harta**: `harta/harta.png` și `harta_noapte.png`, generate în stilul hărții Baumului (Nano Banana 3, 4K). Contururile locurilor sunt în `satuc.txt`; autorul le poate trage din nou în pagina de contururi (`Tools/img/sat_editor.py --contururi`).
 - **Zonele**: `zone/<loc>.png` și `<loc>_noapte.png`, generate în stilul zonelor Baumului (fierăria și câmpurile ca referință), fiecare după clădirea ei de pe hartă. Noaptea e generată după zi.
@@ -48,7 +55,7 @@ Când grupul primește calul și zimbracul, șeile lor se deschid în rucsac: î
   - Kaia în picioare, cu glaiva (după Kaia din Actul 1 și desenul autorului);
   - Ember e cel din Actul 1, stând cu șaua.
 - Zimbracii sunt după desenul ales de autor (`Fangs&Honor Visual Novel/Actul 2/Personaje/Zimbrac`).
-- Sunetele sunt cele ale Baumului: câmpurile, satul ziua și noaptea, muzica tavernei, încet, la han.
+- Sunetele sunt cele ale Baumului: câmpurile, satul ziua și noaptea, muzica tavernei, încet, la han. De la 23 la 11 muzica tace (`sound_layer=` în `Surse/Baum/sat.txt`).
 
 `python Tools/img/sat_imagini.py Surse/Satuc/<loc>.txt Assets/Art/Satuc/<Folder>` face imaginile din joc; vederile sunt în `Surse/Baum/sat.txt`.
 
@@ -100,7 +107,7 @@ Discuțiile sătucului apar acum în dialogul ca în Actul 1 (`Surse/Dialog/READ
 **Textele și banca hanului** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude):
 - mesagerii au plecat „după seceriș”, fiindcă numai dusul până la Altaris ține cam o lună;
 - efectul `somn` doarme până dimineața, iar `asteapta=<ora>` trece timpul până la ora aceea, fără să vindece (`DialogSat.cs`);
-- banca (`loc=banca` în `han.txt`) are conturul tras pe imaginea de acum a hanului. La hanul nou, din `nou/`, conturul se trage din nou.
+- banca (`loc=banca` în `han.txt`) are conturul tras pe hanul nou.
 
 **Frida și jurnalul** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude):
 - până la semnul `animale`, Frida trimite la boier (`crescatoare_inainte`);

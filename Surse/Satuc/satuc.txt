@@ -1,11 +1,16 @@
 # Rast, sătucul cu cai (Actul 2; jocul_nou.md, „Actul 2: drumul spre Altaris”): stația de cai a regelui de pe drumul mare,
-# la vreo 10 zile de mers de Baum, la marginea de apus a Sectorului 7. Harta e generată nouă, în stilul hărții Baumului
-# (Surse/Satuc/README.md). Locurile: hanul, casa mesagerilor, grajdurile regelui, țarcul zimbracilor, curtea boierului.
+# la vreo 10 zile de mers de Baum, la marginea de apus a Sectorului 7.
+# Refăcut ca Baumul (cerut de autor, 22 decembrie 2026): harta goală și șase piese puse peste ea. Formatul e în capul lui
+# Surse/Baum/harta.txt; cum s-a făcut fiecare imagine, în Surse/Satuc/nou/README.md; harta de dinainte, în
+# Surse/Satuc/vechi2/. Viața ei (drumurile oamenilor, găinile) e în satuc.aranjare.txt.
 # Locurile, oamenii, discuțiile și misiunile sunt PROVIZORII (propuse de Claude, de hotărât de autor).
 # Se ajunge de pe harta sectorului (Sectorul 7, „Rast”); iconița cu harta zonei duce înapoi acolo.
-
-fundal=Surse/Satuc/harta/harta.png|Surse/Satuc/harta/harta_noapte.png
-# cât strălucesc contururile fără mouse, ziua și noaptea (puțin, ca harta să rămână curată)
+fundal=Surse/Satuc/harta/harta_goala.png|Surse/Satuc/harta/harta_goala_noapte.png
+estompare=0.7|1.5
+estompare=0.8|3
+estompare=0.9|5
+tranzitie=0.08
+# cât lucește conturul fără piesă (drumul spre apus) când nu e mouse-ul pe el, ziua și noaptea
 repaus=0.12|0.08
 
 loc=han|Hanul de la drumul mare|han
@@ -13,22 +18,44 @@ loc=posta|Casa mesagerilor|posta
 loc=grajduri|Grajdurile regelui|grajduri
 loc=tarc|Țarcul zimbracilor|tarc
 loc=conac|Curtea boierului|conac
+loc=fantana|Fântâna de la răscruce|-
+vorbeste=fantana|Fântâna de la răscruce|fantana
+loc=apus|Drumul mare, spre apus|-
 
-# contururile, pe imaginea de 1920×1080 (0..1); autorul le poate trage din nou în pagina de contururi
-contur=conac|0.4479,0.0556 0.7083,0.0556 0.7188,0.2315 0.6927,0.2963 0.5469,0.3056 0.4531,0.2685
-contur=grajduri|0.2984,0.3333 0.5781,0.3519 0.5781,0.4815 0.5208,0.5370 0.4479,0.5556 0.3958,0.6667 0.2917,0.6667 0.2917,0.4815
-contur=tarc|0.0000,0.2315 0.1979,0.2130 0.3125,0.2778 0.2917,0.4815 0.2813,0.5833 0.1771,0.5926 0.0000,0.5185
-contur=posta|0.4479,0.5648 0.5208,0.5463 0.6823,0.5556 0.6823,0.7315 0.6146,0.8148 0.4688,0.8056 0.4427,0.7037
-contur=han|0.7135,0.4815 0.9583,0.4815 0.9688,0.7037 0.9583,0.8796 0.7292,0.8889 0.7031,0.7037
+piesa=tarc|tarc|0.1729|0.5667|0.25|Surse/Satuc/harta/piesa_tarc.png|Surse/Satuc/harta/piesa_tarc_noapte.png
+piesa=conac|conac|0.526|0.4333|0.255|Surse/Satuc/harta/piesa_conac.png|Surse/Satuc/harta/piesa_conac_noapte.png
+piesa=posta|posta|0.8344|0.5019|0.22|Surse/Satuc/harta/piesa_posta.png|Surse/Satuc/harta/piesa_posta_noapte.png
+piesa=grajduri|grajduri|0.4365|0.6926|0.27|Surse/Satuc/harta/piesa_grajduri.png|Surse/Satuc/harta/piesa_grajduri_noapte.png
+piesa=fantana|fantana|0.6542|0.6426|0.155|Surse/Satuc/harta/piesa_fantana.png|Surse/Satuc/harta/piesa_fantana_noapte.png
+piesa=han|han|0.8063|0.838|0.32|Surse/Satuc/harta/piesa_han.png|Surse/Satuc/harta/piesa_han_noapte.png
 
-# ---- Viața (Claude), în pixeli pe imaginea de 1920×1080 ----
-# fumul din hornuri: conacul, hanul, căsuțele grăjdarilor, casa mesagerilor
-fum=1000|80|vatra|5|23
-fum=1157|69|vatra|6|22
-fum=1733|587|vatra|5|24
-fum=1277|309|vatra|5|22
-fum=1629|315|vatra|6|21
-fum=1017|616|vatra|6|21
-pasari=40|240|6|19.5
+# unde atinge fiecare piesă pământul, în pixeli: cine are tălpile sub linie trece prin față, cine le are deasupra, prin
+# spate. La țarc, la grajduri și la casa mesagerilor e gardul din față; la conac, zidul (la poartă linia urcă); la
+# fântână, jgheabul, fântâna și stâlpul, iar între ele marginea de sus a pământului bătut
+temelie=tarc|0,462 22,478 33,504 54,528 90,551 136,567 192,584 253,591 320,593 388,588 454,579 512,560 562,548 603,527 628,506 641,478 660,455
+temelie=conac|780,398 820,416 870,431 932,441 941,441 947,402 972,402 978,444 1000,455 1050,459 1100,452 1160,437 1205,422 1236,400
+temelie=posta|1440,462 1498,483 1545,498 1598,511 1642,520 1690,533 1716,523 1760,505
+temelie=grajduri|590,636 612,644 664,662 698,678 732,691 771,705 811,718 850,733 884,717 915,704 960,684 994,668 1023,654 1070,632 1084,622
+temelie=fantana|1123,612 1158,596 1162,630 1190,648 1228,664 1250,652 1256,612 1284,608 1290,572 1324,574 1327,633 1344,633 1348,586 1389,626
+temelie=han|1325,818 1360,818 1385,836 1420,842 1460,848 1498,850 1560,846 1622,850 1685,848 1702,843 1722,836 1746,822 1785,812
+
+# seara se aprinde doar parterul hanului, cât e deschis (ca taverna în Baum; etajul rămâne stins, ca în zona lui):
+# piesa luminată, iar peste ea o licărire ușoară în geamuri și la cele două felinare
+varianta=han|Surse/Satuc/harta/piesa_han_noapte_luminata.png|17.5|23
+fereastra=1381|777|8|20|17.5|23|0.3
+fereastra=1508|791|8|14|17.5|23|0.3
+fereastra=1575.5|785.5|10|18|17.5|23|0.25
+fereastra=1612|798|9|18|17.5|23|0.3
+lumina=1433|795|36|17.5|23|0.25|0|0
+lumina=1451|800|36|17.5|23|0.25|0|0
+
+# drumul spre apus: pe aici se pleacă; n-are piesă, deci lucește puțin
+contur=apus|0,0.7574 0.0573,0.7519 0.1146,0.7435 0.1250,0.7620 0.1240,0.7806 0.0573,0.7917 0,0.7963
+
+# fumul: conacul (hornul mare), hanul (cât e treaz), casa mesagerilor
+fum=922|211|vatra|5|23
+fum=1664|606|vatra|5|24
+fum=1558|331|vatra|6|21
+pasari=60|300|6|19.5
 nori=0.3|12
-ceata=0.5|5|10|500|1000
+ceata=0.27|5|10|430|1000

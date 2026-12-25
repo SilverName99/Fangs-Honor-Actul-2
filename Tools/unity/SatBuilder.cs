@@ -25,6 +25,7 @@
 //   sound=<view>|<day>|<night or empty>|<volume>|<night volume>|<muffled 0..2>|<at night>|<layer or empty>|<layer volume>
 //         (a view with no sound line hears its zone's, a zone the map's)
 //   sound_hour=<view>|<audio>|<from>|<to>|<volume>|<muffled 0..2>   another sound between two hours (the first that holds)
+//   sound_layer=<view>|<from>|<to>         the layer of its sound= plays only between these hours (the inn's music)
 //   file_volume=<audio>|<factor>           how loud a file is against the others (Act 1: volume_sunete.json)
 //   locked=<audio>                         a locked door
 //   weather=<file>                         rain and fog (MomentulZilei's weather, key V), from a file of lines:
@@ -216,6 +217,16 @@ public static class SatBuilder
         var m = new PovesteaSat.Marfa { cine = C(0), id = id, pret = Bani(C(2)), da = Bani(C(3)), cere = C(4), vorba = C(5) };
         if (m.pret == 0 && m.da == 0) throw new Exception($"{m.cine} neither sells nor buys {C(1)}, at {unde}");
         p.marfa.Add(m);
+    }
+
+    /// <summary>With which face somebody says what a talk opens with, or what follows a choice (chip=, in the hamlet's talks;
+    /// the format is at their top). The face must be among the portraits.</summary>
+    static void Chip(string[] f, PovesteaSat p, string unde)
+    {
+        var d = p.discutii.Find(x => x.id == f[0]) ?? throw new Exception("no such talk: " + unde);
+        if (f.Length < 2 || !p.portrete.Any(x => x.cine == d.cine && x.emotie == f[1])) throw new Exception("no such portrait: " + unde);
+        if (f.Length < 3 || f[2] == "") d.emotie = f[1];
+        else (d.optiuni.Find(o => o.text == f[2]) ?? throw new Exception("no such choice: " + unde)).emotie = f[1];
     }
 
     /// <summary>The goods and the talks hold together: each thing exists, whoever has goods has a choice that opens them
@@ -558,6 +569,8 @@ public static class SatBuilder
                 if (sub <= 0) continue;
                 poveste.portrete.Add(new PovesteaSat.Portret { cine = nume.Substring(0, sub), emotie = nume.Substring(sub + 1), imagine = SpriteUi(png, Vector4.zero) });
             }
+        foreach (var fis in All(spec, "discutii"))
+            foreach (var c in All(Read(fis), "chip")) Chip(F(c), poveste, $"{fis}, chip={c}");
         if (spec.TryGetValue("dialog_chenar", out var dcv))
         {
             string d = dcv[0];
@@ -596,6 +609,7 @@ public static class SatBuilder
                 v.strat = Sunet(s[7]);
                 v.volumStrat = s.Length > 8 && s[8] != "" ? P(s[8]) : 1f;
             }
+            foreach (var sl in All(spec, "sound_layer").Select(F).Where(x => x[0] == v.id)) v.stratOre = new Vector2(Ora(sl[1]), Ora(sl[2]));
             foreach (var so in All(spec, "sound_hour").Select(F).Where(x => x[0] == v.id))
                 v.laOre.Add(new VedereSat.SunetLaOra { sunet = Sunet(so[1]), de = Ora(so[2]), pana = Ora(so[3]), volum = P(so[4]), infundat = int.Parse(so[5], CI) });
             nav.vederi.Add(v);
@@ -964,6 +978,7 @@ public static class SatBuilder
             if (az.ContainsKey(did + "_noapte"))
             {
                 zd.noapte = Pune(dosar, az, did + "_noapte", tinta, 13, false, mat);
+                zd.stingeZiua = true;   // or the day's soft edge shows round it at night, a pale line in the dark
                 if (mat != null) zd.noapte.gameObject.AddComponent<CuLuminaSat>();
             }
             var asc = All(spec, "decupaj_ascuns").Select(F).FirstOrDefault(x => x[0] == did);
@@ -1003,6 +1018,21 @@ public static class SatBuilder
             ps.de = P(f[5]);
             ps.pana = P(f[6]);
             ps.cere = cere;
+            var ub = All(spec, "umbra_om").Select(F).FirstOrDefault(x => x[0] == f[0]);
+            if (ub != null && P(ub[3]) > 0f)
+            {
+                var um = new GameObject("Umbra");
+                um.transform.SetParent(picioare.transform, false);
+                um.transform.position = Lume(P(ub[1]), P(ub[2]));
+                var us = um.AddComponent<SpriteRenderer>();
+                us.sprite = Efect("umbra", new Vector2(0.5f, 0.5f));
+                us.sortingOrder = 19;   // under all the people (20)
+                float latUmbra = P(ub[3]) * 2f * LatimeJumatate;
+                var mu = us.sprite.bounds.size;
+                um.transform.localScale = new Vector3(latUmbra / Mathf.Max(0.001f, mu.x), latUmbra * 0.2f / Mathf.Max(0.001f, mu.y), 1f);
+                ps.umbra = us;
+                ps.umbraTarie = P(ub[4]);
+            }
             // a room with no night picture stays as lit as it is painted (the taproom, the shop): so do its people
             if (zn.noapte == null && vn == 0) ps.noaptea = Color.white;
             // someone to talk to (vorbeste=<id>|<name>): a click on them opens their talk (PovesteaSat)
@@ -1230,6 +1260,8 @@ public static class SatBuilder
     //   gaini=<x>|<y>|<w>|<h>|<how many>                            hens in a yard by day
     // Also in a view spec (the pictures from sat_imagini.py):
     //   personaj=<id>|<picture>|<x>|<y>|<scale>|<from>|<to>         someone there by the hours of their day (PersonajSat)
+    //   umbra_om=<personaj id>|<x>|<y>|<width>|<opacity>            the shadow under their feet: its middle and its width, parts of
+    //                                                               the screen, and how dark (as in Photoshop); width 0 = none
     //   decupaj=<id>|<outlines>                                     a piece of the background moving in the wind
     //   paralaxa=<line>                                              the front layer under that line, deeper with the mouse
     //   noapte_din_zi=1                                              a night made from the day (Act 1's night tint)

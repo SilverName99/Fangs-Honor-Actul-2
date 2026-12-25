@@ -1,7 +1,9 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+steag_conac|251.00|779.00|1.0000
+steag_conac_noapte|251.00|779.00|1.0000
 cer|0.00|0.00|1.0000
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
-boier|954.34|540.00|2.0000
-kaia_satuc|350.08|540.00|2.0000
-ember_satuc|68.86|745.20|1.9946
+primplan|0.00|896.00|1.0000
+primplan_noapte|0.00|896.00|1.0000
+boier|877.94|723.60|2.0000

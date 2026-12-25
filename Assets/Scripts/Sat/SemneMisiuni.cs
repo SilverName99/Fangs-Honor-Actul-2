@@ -211,6 +211,9 @@ namespace FangsHonor.Sat
                     }
                     var px = new Vector2((b.center.x + 9.6f) * 100f, (5.4f - wy) * 100f);
                     if (contur) px.y += k_Marime * 0.5f;
+                    // a building on the map holds it on its roof: above it, where the houses stand close, it would seem to belong to
+                    // the yard behind (the inn at Rast, before the messengers' house)
+                    else if (!string.IsNullOrEmpty(t.vedere)) px.y += k_Marime * 0.5f;
                     // clear of the interface: the name at the top, the group's plates and the pinned note, the clock
                     px.y = Mathf.Max(px.y, px.x < 340f ? k_StangaMin : px.x > 1230f ? k_DreaptaMin : k_SusMin);
                     px.x = Mathf.Clamp(px.x, 40f, 1880f);

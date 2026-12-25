@@ -1,0 +1,7 @@
+# Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+fundal|0.00|0.00|1.0000
+primplan|0.00|550.00|1.0000
+hangita_tejghea|1575.28|476.28|2.0000
+grajdar_masa|646.68|595.73|2.0000
+grajdar_masa_dupa|646.68|595.73|2.0000
+arcasa_vatra|1000.28|669.60|2.0000

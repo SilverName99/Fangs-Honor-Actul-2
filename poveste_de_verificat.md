@@ -226,3 +226,13 @@ Niciun nume și niciun fapt nou. Toate textele sunt propuse de Claude.
 - **„Ce lași aici rămâne acasă, în Baum.”** · cufărul · `Assets/Scripts/Sat/FoileRucsacului.Cufar.cs`.
 - **„Prețul e pentru o bucată.”**, **„Ca să vinzi, alegi un lucru din rucsac.”**, **„Acum n-are nimic de vânzare.”**, **„Negustorul nu cumpără așa ceva.”** · magazinul · `Assets/Scripts/Sat/FoileRucsacului.Marfa.cs`.
 - **„Fiecare rămâne cu arma lui.”**, **„Fratele Elian nu o poate purta: fiecare rămâne cu arma lui.”** · o armă trasă pe altcineva · `Assets/Scripts/Sat/FoileRucsacului.Cutia.cs` · altă variantă: „Armele nu se schimbă între ei.”.
+
+### Sătucul refăcut ca Baumul (pasul 3_01, 25 decembrie 2026)
+
+Toate sunt propuse de Claude. Niciun nume nou.
+
+- **Fântâna de la răscruce, cu semnul birului**: un stâlp gros cu belciug de fier, fâșii de pânză roșie și un răboj crestat „două câte două” · pe harta sătucului, la clic pe fântână · `Surse/Satuc/discutii.txt`, `discutie=fantana` · din planul sătucului (`_teste/revizie/date/satuc_plan.md`); se leagă de ce spune boierul mai târziu („Le dăm doi pe an”) · altă variantă: o fântână fără semn.
+- **Seara, în sala hanului**: Odo mănâncă la masa cea lungă (19–21), Tessa își drege săgețile lângă vatră (19–22), cu alte prime replici · `Surse/Satuc/discutii.txt`, `grajdar_la_masa`, `arcasa_la_vatra`, `arcasa_ramas_la_vatra` · scrise de echipa imaginilor · altă variantă: aceleași vorbe ca ziua.
+- **Cinci rânduri potrivite cu imaginile**: Berta „își șterge mâinile de șorț”; Frida „aruncă grăunțe în iarbă”, „cu găleata de grăunțe pe braț”; „Caii sunt liniștiți.”; Odo „dă din cap, mai mult pentru el” · în același fișier.
+- **Haina boierului Dobromir e albastră, cu găitane aurii și rombul regatului pe piept** (în anexa poveștii era verde), iar basmaua Fridei e albastru-cenușie · în imagini · ales la revizia de stil.
+- **Cu ce chip spune fiecare**: Frida are lacrimi când vorbește de zimbracul promis orcilor, Dobromir e supărat când vorbește de bir, Tessa e tristă când vorbește de fratele ei și zâmbește doar dacă o iei cu tine · portretele din discuții · tabelul `chip=` de la sfârșitul lui `Surse/Satuc/discutii.txt` · altă variantă: toți liniștiți.

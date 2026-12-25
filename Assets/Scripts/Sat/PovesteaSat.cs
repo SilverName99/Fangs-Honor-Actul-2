@@ -110,6 +110,8 @@ namespace FangsHonor.Sat
             [Tooltip("Când: semn=a,b; fara=c (gol = oricând). Se deschide prima care ține.")]
             public string cere;
             public string titlu, text;
+            [Tooltip("Cu ce chip o spune (portretul lui: trist, suparat...); gol = normal.")]
+            public string emotie;
             public List<Calatoria.Optiune> optiuni = new List<Calatoria.Optiune>();
         }
 

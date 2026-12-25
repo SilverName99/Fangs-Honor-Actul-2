@@ -54,6 +54,7 @@ view=posta|Casa mesagerilor|satuc|Surse/Satuc/posta.txt|Assets/Art/Satuc/Posta|0
 view=grajduri|Grajdurile regelui|satuc|Surse/Satuc/grajduri.txt|Assets/Art/Satuc/Grajduri|0
 view=tarc|Țarcul zimbracilor|satuc|Surse/Satuc/tarc.txt|Assets/Art/Satuc/Tarc|0
 view=conac|Curtea boierului|satuc|Surse/Satuc/conac.txt|Assets/Art/Satuc/Conac|0
+view=han_sala|Sala hanului|han|Surse/Satuc/han_sala.txt|Assets/Art/Satuc/HanSala|1
 # discuțiile cu oamenii și misiunile lor (PovesteaSat; PROVIZORII, propuse de Claude)
 discutii=Surse/Satuc/discutii.txt
 misiuni=Surse/Baum/misiuni_baum.txt
@@ -113,6 +114,10 @@ sound=poarta|Assets/Audio/Baum/ambianta/poarta_zi.mp3|Assets/Audio/Baum/ambianta
 # câmpurile și moara: vântul prin lanuri, aripile morii; noaptea, satul
 sound=satuc|Assets/Audio/Baum/ambianta/campuri.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
 sound=han|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0|Assets/Audio/Baum/ambianta/taverna_muzica.mp3|0.35
+sound=han_sala|Assets/Audio/Baum/ambianta/casa.mp3|Assets/Audio/Baum/ambianta/casa.mp3|1|1|0|0|Assets/Audio/Baum/ambianta/taverna_muzica.mp3|0.5
+# muzica hanului se aude, în curte și în sală, doar cât e lume înăuntru (Berta e la tejghea de la 11, până închide)
+sound_layer=han|11:00|23:00
+sound_layer=han_sala|11:00|23:00
 sound=posta|Assets/Audio/Baum/ambianta/sat_zi.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
 sound=grajduri|Assets/Audio/Baum/ambianta/campuri.mp3|Assets/Audio/Baum/ambianta/sat_noapte.mp3|1|0.8|0|0||
 sound=tarc|Assets/Audio/Baum/ambianta/campuri.mp3|Assets/Audio/Baum/ambianta/padure_noapte.mp3|1|0.8|0|0||

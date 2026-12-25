@@ -17,6 +17,7 @@ loc=grajduri|Grajdurile regelui|grajduri
 loc=tarc|Țarcul zimbracilor|tarc
 loc=conac|Curtea boierului|conac
 loc=fantana|Fântâna de la răscruce|-
+vorbeste=fantana|Fântâna de la răscruce|fantana
 loc=apus|Drumul mare, spre apus|-
 
 piesa=tarc|tarc|0.1729|0.5667|0.25|Surse/Satuc/nou/harta/piesa_tarc.png|Surse/Satuc/nou/harta/piesa_tarc_noapte.png
@@ -55,4 +56,4 @@ fum=1664|606|vatra|5|24
 fum=1558|331|vatra|6|21
 pasari=60|300|6|19.5
 nori=0.3|12
-ceata=0.5|5|10|430|1000
+ceata=0.27|5|10|430|1000

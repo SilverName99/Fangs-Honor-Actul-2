@@ -20,10 +20,18 @@ namespace FangsHonor.Sat
         SpriteRenderer[] m_S;
         float m_A = -1f;
 
+        [Tooltip("Umbra de sub tălpi (umbra_om= în fișierul locului); gol = fără.")]
+        public SpriteRenderer umbra;
+        [Tooltip("Cât de neagră e umbra ziua (0..1), cum s-ar vedea în Photoshop; noaptea, cu o treime mai slabă.")]
+        public float umbraTarie = 0.42f;
+
         void Awake()
         {
-            m_S = GetComponentsInChildren<SpriteRenderer>(true);
+            m_S = System.Array.FindAll(GetComponentsInChildren<SpriteRenderer>(true), s => s != umbra);
         }
+
+        // the view comes on the screen, perhaps at another hour than one left it: whoever is there is there at once
+        void OnEnable() => m_A = -1f;
 
         void Update()
         {
@@ -36,6 +44,11 @@ namespace FangsHonor.Sat
                 s.color = c;
                 s.enabled = m_A > 0.002f;
             }
+            if (umbra == null) return;
+            // weaker in the dark; in a room that has no night picture (noaptea = white), the same all day
+            float tarie = umbraTarie * (noaptea == Color.white ? 1f : 1f - 0.35f * TimpSat.Noapte);
+            umbra.color = new Color(0f, 0f, 0f, FangsHonor.Interfata.FonturiActul1.Voal(tarie) * m_A);
+            umbra.enabled = m_A > 0.002f;
         }
 
         /// <summary>She is there now.</summary>

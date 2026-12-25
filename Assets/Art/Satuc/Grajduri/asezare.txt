@@ -1,6 +1,16 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+steag_grajduri|635.00|326.00|1.0000
+steag_grajduri_noapte|635.00|326.00|1.0000
 cer|0.00|0.00|1.0000
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
-grajdar|391.50|561.60|2.0000
-contur_gard_cai|-40.00|460.04|2.0000
+fundal_vn1|0.00|0.00|1.0000
+fundal_vz1|0.00|0.00|1.0000
+primplan|59.00|598.00|1.0000
+primplan_noapte|59.00|598.00|1.0000
+primplan_vn1|59.00|598.00|1.0000
+primplan_vz1|59.00|598.00|1.0000
+grajdar|386.16|609.12|2.0000
+grajdar_seara|386.16|609.12|2.0000
+murg_sa|545.00|627.00|1.0000
+contur_gard_cai|540.99|688.03|2.0000

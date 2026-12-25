@@ -18,7 +18,7 @@ Ai ales pe 23 decembrie „o imagine și un paragraf la fiecare loc”, cu imagi
 | Turnul tăcut | `turn_tacut.png` | generată, după turnul ars de pe hartă și după garnizoana din Actul 1 (`drum_turn_4.png`) | 2 |
 | Podul de piatră | `pod.png` | generată: garnizoana orcilor (aceeași imagine ca întâmplarea `bariera_pod_piatra`) | (2, la întâmplări) |
 | Podul de piatră, liber | `pod_liber.png` | editarea celei de sus: fără orci, bariera ruptă, steagurile jos, focul stins | 0,75 |
-| Sătucul cu cai | `satuc.png` | harta sătucului din joc (`Surse/Satuc/harta/harta.png`), micșorată | 0 |
+| Sătucul cu cai | `satuc.png` | harta sătucului din joc, cu piesele pe ea (`Surse/Satuc/harta/harta_intreaga.png`), micșorată | 0 |
 | Baum | `baum.png` | o bucată mărită din harta sectorului (`Surse/Sector7/sector_zi.png`) | 0 |
 | Vadul | `vad.png` | generată: vadul de sub castel (nu e încă loc pe hartă; pentru popasurile de pe ocoliș, acceptate) | 2 |
 

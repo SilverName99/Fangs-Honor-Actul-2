@@ -56,7 +56,7 @@ LOCURI = {
     # the ford under the castle: a node of the detour, not yet a place with a card (for the detour's stops, accepted)
     'vad': ('vad_1.png', None, None),
     # the two places that have a view of their own, from the game's own pictures (nothing generated tonight)
-    'satuc': ('proiect:Surse/Satuc/harta/harta.png', None, None),
+    'satuc': ('proiect:Surse/Satuc/harta/harta_intreaga.png', None, None),
     'baum': ('proiect:Surse/Sector7/sector_zi.png', None, (2120, 1100, 3720, 2000)),
 }
 

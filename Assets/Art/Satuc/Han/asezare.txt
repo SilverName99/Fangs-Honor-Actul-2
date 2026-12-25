@@ -1,6 +1,10 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+firma|114.00|460.00|1.0000
+firma_noapte|114.00|460.00|1.0000
 cer|0.00|0.00|1.0000
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
-hangita|397.54|572.40|2.0000
-contur_banca|942.08|647.42|2.0000
+fundal_vn1|0.00|0.00|1.0000
+hangita|299.54|694.44|2.0000
+contur_han_sala|320.96|635.97|2.0000
+contur_banca|789.06|742.03|2.0000

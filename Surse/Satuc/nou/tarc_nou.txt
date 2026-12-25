@@ -57,7 +57,7 @@ pasari=20|180|6|19.5|8
 lilieci=1500|230|18.5|5
 licurici=1000|620|1300|180|4
 nori=0.3|12
-ceata=0.4|5|10|420|900
+ceata=0.22|5|10|420|900
 
 # ce stă în fața celor din țarc: gardul și poarta
 primplan=0.0740,0.5972 0.0901,0.5972 0.0901,0.7556 0.0740,0.7556

@@ -1,22 +1,36 @@
-# Hanul de la drumul mare (sătucul cu cai; PROVIZORIU, propus de Claude). Hangița vinde rații pentru drum, dă un pat
-# pentru o noapte și știe veștile drumului (Surse/Satuc/discutii.txt).
+# Hanul de la drumul mare (sătucul cu cai; PROVIZORIU, propus de Claude). Berta vinde rații pentru drum, dă un pat pentru o
+# noapte și știe veștile drumului (Surse/Satuc/discutii.txt); de la 11 e în sală (han_sala.txt).
+# Imaginile, oamenii și orele: refăcute ca în Baum (cum s-a făcut fiecare: Surse/Satuc/nou/README.md; cele de dinainte, în
+# Surse/Satuc/vechi2/). Formatul: Surse/Baum/taverna.txt.
 fundal=Surse/Satuc/zone/han.png|Surse/Satuc/zone/han_noapte.png
+# cât e deschis (ca taverna din Baum): geamurile și felinarele aprinse
+varianta_fundal=Surse/Satuc/zone/han_noapte_luminat.png|18|23|noapte
 
-personaj=hangita|Surse/Satuc/oameni/hangita.png|0.27|0.93|0.4|6|23
-vorbeste=hangita|Berta|hangita
+# ușa sălii: încuiată cât doarme Berta (rândul „Hanul e închis” din Surse/Baum/program.txt)
+loc=han_sala|Sala hanului|han_sala
+contur=han_sala|0.2260,0.6259 0.2651,0.6315 0.2651,0.7898 0.2578,0.7944 0.2510,0.8074 0.2505,0.8296 0.2240,0.8241 0.1880,0.8222 0.1880,0.8056 0.2026,0.7981 0.2026,0.7861 0.2260,0.7852
+blocat=han_sala|han_sala|Hanul e închis|Ușa e zăvorâtă pe dinăuntru și nu mai arde nicio lumină. Berta deschide la 6.
 
-# banca de sub cerdac: aici se așteaptă seara sau dimineața, fără bani (și noaptea, când hanul e închis). La hanul nou
-# (Surse/Satuc/nou/) conturul se trage din nou, pe banca de acolo.
+# banca de sub cerdac: aici se așteaptă seara sau dimineața, fără bani (și noaptea, când hanul e închis)
 loc=banca|Banca hanului|-
-contur=banca|0.5115,0.6400 0.5420,0.6365 0.5465,0.6680 0.5595,0.6760 0.5575,0.7130 0.5250,0.7175 0.5115,0.7080
+contur=banca|0.4318,0.7352 0.4896,0.7241 0.4932,0.7537 0.5089,0.7630 0.5078,0.7778 0.5057,0.8185 0.4995,0.8185 0.4974,0.7870 0.4604,0.7944 0.4589,0.8315 0.4521,0.8315 0.4500,0.8019 0.4422,0.8250 0.4359,0.8250 0.4385,0.7870 0.4344,0.7796
 vorbeste=banca|Banca hanului|banca
-cer=330
 
-# ---- Viața (Claude) ----
-fum=1380|120|vatra|5|24
-lumina=610|636|110|18|24|0.8|0|0
-lumina=1210|596|110|18|24|0.8|0|0
-frunze=100|200|260|280|2.5
+# Berta mătură în fața pragului, la stânga ușii, ca ușa să rămână liberă pentru clic (planul: 6–11 afară; de la 11 e la
+# tejghea, în sală)
+personaj=hangita|Surse/Satuc/oameni/hangita_matura.png|0.198|0.878|0.235|6|11
+umbra_om=hangita|0.2010|0.8703|0.0797|0.42
+vorbeste=hangita|Berta|hangita
+cer=360
+
+# ---- Viața ----
+# (conturul merge pe marginea ei, cu lanțurile: ce rămâne pe dinafară stă pe loc în fundal cât ea se leagănă)
+decupaj=firma|143,470 159,470 159,496 180,493 191,492.5 204,494 204,470 220,470 220,494 235,494 236,498 236,596 232,607 224,620 213,633 203,643 193,652 184,657 176,654 163,647 151,639 139,630 131,621 127,612 124.5,601 124.5,501 143,498
+leagana=firma|180|468|2.2|3.6
+fum=1455|18|vatra|5|24
+lumina=550|712|50|18|23|0.6|0|0
+lumina=626|716|50|18|23|0.6|0|0
+frunze=20|330|160|260|2
 pasari=20|200|6|19.5|8
 nori=0.25|12
-ceata=0.4|5|10|700|1080
+ceata=0.22|5|10|880|1080

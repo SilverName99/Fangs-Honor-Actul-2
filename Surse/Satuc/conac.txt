@@ -1,17 +1,25 @@
 # Curtea boierului (sătucul cu cai; PROVIZORIU, propus de Claude): conacul, cu boierul. Kaia și Ember nu mai sunt aici
 # (decis de autor, 19 decembrie 2026): au plecat la Străjeri din Baum.
+# Imaginile, oamenii și orele: refăcute ca în Baum (cum s-a făcut fiecare: Surse/Satuc/nou/README.md; cele de dinainte, în
+# Surse/Satuc/vechi2/). Formatul: Surse/Baum/taverna.txt.
 fundal=Surse/Satuc/zone/conac.png|Surse/Satuc/zone/conac_noapte.png
 
-personaj=boier|Surse/Satuc/oameni/boier.png|0.56|0.9|0.4|8|20
+# Dobromir, pe alee, în fața treptelor (etapa 4). Când intră pachetul c5 (darul boierului), 20 devine 21
+personaj=boier|Surse/Satuc/oameni/boier_trepte.png|0.475|0.842|0.172|8|20
+umbra_om=boier|0.4740|0.8370|0.0560|0.42
 vorbeste=boier|Boierul Dobromir|boier
-cer=260
+cer=430
 
-# ---- Viața (Claude) ----
-fum=500|80|vatra|5|23
-fum=1060|180|vatra|6|22
-lumina=940|660|100|18|24|0.7|0|0
-lumina=1670|580|100|18|24|0.7|0|0
-frunze=1560|60|360|420|3
+# ---- Viața ----
+decupaj=steag_conac|261,789 322,789 322,929 306,950 300,958 281,958 275,949 262,932
+vant=steag_conac|0.02|0.15|1.1
+fum=522|46|vatra|5|23
+fum=1139|150|vatra|6|22
+frunze=1610|330|440|260|2.5
 pasari=20|200|6|19.5|8
+lilieci=1500|200|18.5|5
 nori=0.25|12
-ceata=0.4|5|10|700|1080
+ceata=0.22|5|10|800|1080
+
+# ce stă în fața oamenilor: zidul curții
+primplan=0.1797,0.8463 0.1979,0.8315 0.2188,0.8315 0.2500,0.8389 0.2812,0.8463 0.3125,0.8426 0.3385,0.8481 0.3646,0.8463 0.4115,0.8500 0.4583,0.8556 0.5208,0.8574 0.5521,0.8611 0.5833,0.8630 0.6458,0.8667 0.7240,0.8648 0.7812,0.8574 0.8438,0.8500 0.8854,0.8463 0.9062,0.8407 1.0000,0.8444 1.0000,1.0000 0.0000,1.0000 0.0000,0.8333 0.0208,0.8352 0.0281,0.8444 0.0677,0.8537 0.0833,0.8667 0.1250,0.8796 0.1365,0.8889 0.1797,0.8889

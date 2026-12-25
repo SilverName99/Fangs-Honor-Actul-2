@@ -98,3 +98,19 @@ portret=orc|rade|Orc normal/Orc normal rade.png
 portret=orc|speriat|Orc normal/Orc normal speriat.png
 portret=orc|suparat|Orc normal/Orc normal suparat.png
 portret=orc|ranit|Orc normal/Orc normal lovit portret.png
+
+# Oamenii sătucului (25 decembrie 2026): din desenele lor, cu Tools/img/om_la_loc.py; rețetele, în Surse/Satuc/nou/portrete
+portret=arcasa|normal|Surse/Satuc/portrete/arcasa_normal.png
+portret=arcasa|zambet|Surse/Satuc/portrete/arcasa_zambet.png
+portret=arcasa|trist|Surse/Satuc/portrete/arcasa_trist.png
+portret=arcasa|speriat|Surse/Satuc/portrete/arcasa_speriat.png
+portret=arcasa|suparat|Surse/Satuc/portrete/arcasa_suparat.png
+portret=boier|normal|Surse/Satuc/portrete/boier_normal.png
+portret=boier|trist|Surse/Satuc/portrete/boier_trist.png
+portret=boier|suparat|Surse/Satuc/portrete/boier_suparat.png
+portret=hangita|normal|Surse/Satuc/portrete/hangita_normal.png
+portret=hangita|trist|Surse/Satuc/portrete/hangita_trist.png
+portret=grajdar|normal|Surse/Satuc/portrete/grajdar_normal.png
+portret=grajdar|trist|Surse/Satuc/portrete/grajdar_trist.png
+portret=crescatoare|normal|Surse/Satuc/portrete/crescatoare_normal.png
+portret=crescatoare|trist|Surse/Satuc/portrete/crescatoare_trist.png

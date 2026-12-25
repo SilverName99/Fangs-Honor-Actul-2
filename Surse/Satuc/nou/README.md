@@ -5,7 +5,7 @@ Ai cerut, pe 22 decembrie 2026: „Vreau să recreezi satul, dar în stilul (nea
 ## Pe scurt
 
 - **Imaginile sunt gata și au fost acceptate** (25 decembrie 2026) de un critic care n-a lucrat la ele: a judecat fiecare etapă lângă Baumul din Actul 1. La ultima a mai cerut două îndreptări mici. Sunt făcute, cu cifrele încercate chiar de el, dar rezultatul nu l-a mai văzut.
-- **Nimic de aici nu e încă în joc** și nimic nu e încercat în Unity. Punerea în joc e scrisă pas cu pas în `integrare.md` și are o unealtă care o face și o desface (`satuc_aplica.py`).
+- **E în joc din 25 decembrie 2026.** Cum s-a pus și cum se scoate: `integrare.md`.
 - **Tu nu le-ai judecat încă.** Tot ce e aici e „propus de Claude”. Numele (sătucul Rast; Dobromir, Berta, Odo, Frida, Tessa, Colm) sunt puse de probă de echipa de poveste.
 - **S-au cheltuit 44,5 credite din 75.**
 
@@ -30,7 +30,7 @@ Peste tot, sătucul nou e o previzualizare făcută în afara jocului, cu lumina
 - **Cele cinci locuri de aproape** sunt refăcute, ziua și noaptea. Hanul are și o noapte cu geamurile aprinse, cât e deschis. La grajduri și la țarc, animalele își schimbă locul la 21 și la 5.
 - **Sala hanului** e un loc nou. Se intră pe ușa din stânga, de la 6 la 23.
 - **Oamenii au treabă și ore.** Berta mătură în curte, apoi stă la tejghea. Tessa trage la țintă. Odo perie un cal. Frida aruncă grăunțe zimbracilor. Dobromir e în fața treptelor. Seara, Odo mănâncă în sală, iar Tessa își drege săgețile lângă vatră.
-- **Paisprezece portrete** pentru discuții: Tessa are cinci emoții, Dobromir trei, ceilalți câte două. La început, în joc se vor vedea doar cele cinci liniștite: discuțiile sătucului n-au încă emoții scrise, cum au cele din Baum.
+- **Paisprezece portrete** pentru discuții: Tessa are cinci emoții, Dobromir trei, ceilalți câte două. În joc se văd toate, după ce spune fiecare: tabelul `chip=` de la sfârșitul lui `Surse/Satuc/discutii.txt`.
 - **Desenele tale cu zimbraci** au rămas neatinse. Zimbracul tânăr și cel cu șa sunt copii ale lor, în lumina țarcului; cel cu șa are și o copie pentru amurg și una pentru noapte. Turma din spate e pictată odată cu țarcul.
 
 ## Ce s-a ales în locul tău
@@ -61,8 +61,10 @@ Soldul Higgsfield pe 25 decembrie, la 4:25: 643,5. De la 871 s-au dus 227,5, cu 
 
 ## Ce nu e perfect
 
-- **Nimic nu e încercat în joc.** Se poate să trebuiască mutat un om sau o lumină; unde se schimbă fiecare lucru e în `integrare.md`, partea A.
-- **Criticul n-a văzut ultimele două îndreptări**: zimbracul cu șa, noaptea, și Tessa speriată.
+- **În joc a trebuit îndreptat puțin**: ceața de dimineață era de două ori mai deasă decât a Baumului; firma hanului lăsa în urmă două fâșii când se legăna; fântâna nu răspundea la clic; noaptea, firma și steagurile aveau o margine portocalie. Locurile, mărimile și orele oamenilor au rămas cum erau propuse.
+- **Focul din vatra mesagerilor**, seara, e mai mult jar decât flacără.
+- **Pergamentul din stânga** („ce e de făcut acum”) acoperă o parte din flamura mesagerilor și din șopronul zimbracilor de pe hartă.
+- **Criticul n-a văzut ultimele două îndreptări**: zimbracul cu șa, noaptea, și Tessa speriată. În joc, zimbracul arată ca turma la orice oră.
 - **Harta** e puțin mai moale și mai puțin colorată decât a Baumului. Două fâșii de iarbă, una în stânga, între garduri, și una sub drumul mare, arată altfel decât restul.
 - **Curtea boierului**, ziua, e cel mai luminos loc din sătuc, cât cel mai luminos loc al Baumului.
 - **Calul sur** e cel mai deschis lucru în noaptea grajdurilor.
@@ -71,7 +73,6 @@ Soldul Higgsfield pe 25 decembrie, la 4:25: 643,5. De la 871 s-au dus 227,5, cu 
 - **Doi dintre zimbracii care dorm** au același desen, unul întors ca în oglindă.
 - **Odo, la masă**, e văzut din față: n-are niciun desen din spate.
 - **După darul boierului**, murgul rămâne pictat la jgheab, deși grupul a plecat cu unul.
-- **Muzica hanului** se aude în curte și după ce se închide. Așa era și înainte; cum se îndreaptă e în `integrare.md`, partea C.
 
 ## Ce e în folder
 

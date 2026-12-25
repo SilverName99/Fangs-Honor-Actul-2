@@ -4,7 +4,18 @@ For the agent who does it, alone at the Unity Editor. Written on 25 December 202
 
 **Ready.** Every picture of the new hamlet is finished and was accepted by an independent critic: the map as an empty plain with six pieces standing on it, five close places by day and by night, a new room (the inn's hall), the people at work, the animals, fourteen portraits for the talks. Also written: the rows that place them, two small changes in the code, and a script that does the whole swap and takes it back out.
 
-**Not done.** Nothing of it is in the game and nothing has been tried in Unity. Outside Unity it was proved on a copy of the project: the script there and back (the way back gives the same files, byte for byte), the picture tools on all seven places, the code compiled with the game and its builders. The author has not seen it in the game yet. Everything is „propus de Claude”; places, lights and hours are PROVIZORII, read off the pictures.
+**In the game since 25 December 2026, 06:50** (step `3_01_satucul`; its report: `_teste/revizie/implementare/3_01_satucul.md`). Steps 0–7 are done and played; keep them for the way back (step 8, tried again as a trial after the changes below: it still finds everything). What the play showed and what was changed for it, in the live files and in `nou/*_nou.txt` alike:
+- the well had no talk attached (its row `vorbeste=fantana|…` was missing from the map's spec);
+- the morning mist still had the numbers from before Baum's was made whitish and thinner: `ceata=` 0.4–0.5 → 0.22–0.27, lower over the ground;
+- the inn's sign was cut out through its rounded bottom, so slivers of it stayed behind while it swung: `decupaj=firma` now follows its edge; the manor's flag likewise; the two banners' wind was under half a pixel;
+- a day cut-out goes out under its night picture (`zd.stingeZiua` in `SatBuilder.cs`), or its soft edge showed as a pale line in the dark; Baum's too;
+- `PersonajSat.cs`, `ZiNoapte.cs`, `FumSat.cs`: when a view opens, the people, the picture and the fires of that hour are there at once (`OnEnable`); before, those of the hour one had left faded for a second more;
+- `SemneMisiuni.cs`: on a map the „!” stands on the roof, not above it, where it fell in the yard behind;
+- „Hanul e închis” on the inn's card on the map, 23–6;
+- part C, 1 (the music of the closed inn) is done otherwise, without touching its row: `sound_layer=<view>|<from>|<to>` in `Surse/Baum/sat.txt`;
+- part C, 7 (the portraits with an emotion) is done without rewriting the talks: `chip=<talk>|<face>[|<choice>]`, at the end of `Surse/Satuc/discutii.txt`. **Whoever renames or takes out a talk or a choice (C4, C5) changes its `chip=` row too**: the builder stops and names it.
+
+Everything is still „propus de Claude”; the author has not seen it in the game yet.
 
 **The way:** 0 when · 1 before · 2 the swap, one command · 3 compile · 4 the pictures of the game · 5 rebuild the scene · 6 look · 7 the documents and the commit · 8 the way back. Then: **A** what to change when something does not sit well · **B** every changed line, for doing one by hand · **C** optional things · **D** what the packs C5 (the boyar's gift) and C4 (the evening at the inn) need after this · **E** when a picture has to be made again.
 

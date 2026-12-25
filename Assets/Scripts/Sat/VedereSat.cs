@@ -37,6 +37,8 @@ namespace FangsHonor.Sat
         [Tooltip("Un al doilea sunet, clar, peste ambianță (focul din vatră).")]
         public AudioClip strat;
         [Range(0f, 1f)] public float volumStrat = 1f;
+        [Tooltip("Între ce ore se aude al doilea sunet (muzica hanului, cât e lume în el); egale = mereu.")]
+        public Vector2 stratOre;
 
         [System.Serializable]
         public class SunetLaOra

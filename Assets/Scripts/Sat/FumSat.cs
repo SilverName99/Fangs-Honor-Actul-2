@@ -27,6 +27,15 @@ namespace FangsHonor.Sat
 
         void Awake() => m_P = GetComponent<ParticleSystem>();
 
+        // the view comes on the screen: at once as the hour asks, with nothing let out before the first frame counts it (a few
+        // sparks in a cold hearth, a puff from a chimney that does not smoke)
+        void OnEnable()
+        {
+            m_Pornit = -1f;
+            var em = m_P.emission;
+            em.rateOverTime = 0f;
+        }
+
         void Update()
         {
             bool arde = TimpSat.Intre(TimpSat.Ora, de, pana) && Povestea.Indeplinite(cere);

@@ -43,10 +43,15 @@ namespace FangsHonor.Sat
 
         void Awake()
         {
-            m_Ascuns = Ascuns;
             m_Pondere = new float[variante.Count + 1];
-            Pune(Alege(), 1f);
             m_Peste = new float[peste.Count];
+        }
+
+        // the view comes on the screen, perhaps at another hour than one left it: the picture of this hour, at once
+        void OnEnable()
+        {
+            m_Ascuns = Ascuns;
+            Pune(Alege(), 1f);
             PunePeste(1f);
         }
 
@@ -85,11 +90,18 @@ namespace FangsHonor.Sat
             float n = TimpSat.Noapte;
             m_Ascuns = Mathf.MoveTowards(m_Ascuns, Ascuns, Time.deltaTime / Mathf.Max(0.01f, trecere));
             float vad = 1f - m_Ascuns;
-            if (stingeZiua) Alfa(zi, 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.4f, 1f, n)));
+            if (stingeZiua) Alfa(zi, vad * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.4f, 1f, n))));
             else if (ascuns.x != ascuns.y) Alfa(zi, vad);
-            Alfa(noapte, n * m_Pondere[0] * vad);
-            for (int i = 0; i < variante.Count; i++)
-                Alfa(variante[i].imagine, n * m_Pondere[i + 1]);
+            // the variants lie over the night's picture, the later ones on top; while one fades into another, each gets what the ones
+            // over it leave, so that together they cover the day as much as the night has come (it used to flash through them)
+            float deasupra = 0f;
+            for (int i = variante.Count - 1; i >= 0; i--)
+            {
+                float a = n * m_Pondere[i + 1];
+                Alfa(variante[i].imagine, a / Mathf.Max(0.001f, 1f - deasupra));
+                deasupra += a;
+            }
+            Alfa(noapte, n * m_Pondere[0] / Mathf.Max(0.001f, 1f - deasupra) * vad);
         }
 
         static void Alfa(SpriteRenderer sr, float a)

@@ -1,6 +1,11 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
+flamura|66.00|302.00|1.0000
+flamura_noapte|66.00|302.00|1.0000
 cer|0.00|0.00|1.0000
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
-arcasa|1261.54|572.40|2.0000
-contur_tabla|939.97|510.04|2.0000
+primplan|1415.00|859.00|1.0000
+primplan_noapte|1415.00|859.00|1.0000
+arcasa|586.00|659.88|2.0000
+cal_arcasa|1582.69|695.52|0.9812
+contur_tabla|809.02|615.02|2.0000

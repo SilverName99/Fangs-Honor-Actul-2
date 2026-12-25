@@ -638,7 +638,7 @@ namespace FangsHonor.Sat
         {
             while (d != null)
             {
-                var r = new PovesteaSat.Replica { cine = d.cine, text = d.text };
+                var r = new PovesteaSat.Replica { cine = d.cine, emotie = d.emotie, text = d.text };
                 var optiuni = d.optiuni.Where(Calatoria.Vizibila).ToList();
                 var alegeri = optiuni.Select(o => new PovesteaSat.Alegere { text = o.text, cere = o.cere }).ToList();
                 if (alegeri.Count == 0)
@@ -651,16 +651,17 @@ namespace FangsHonor.Sat
                 yield return AsteaptaAlegerea();
                 var o2 = optiuni[m_Ales];
                 Efecte(o2.efecte);
-                string urmare = o2.urmare;
+                string urmare = o2.urmare, chip = o2.emotie;
                 if (m_Magazin != null)
                 {
                     yield return AsteaptaMagazinul();
                     urmare = VorbaDupaMagazin() ?? "";
+                    chip = null;
                 }
                 SpunePrimite();
                 if (!string.IsNullOrEmpty(urmare))
                 {
-                    Arata(new PovesteaSat.Replica { cine = d.cine, text = urmare }, null, Povestire(urmare));
+                    Arata(new PovesteaSat.Replica { cine = d.cine, emotie = chip, text = urmare }, null, Povestire(urmare));
                     yield return AsteaptaContinua();
                 }
                 d = string.IsNullOrEmpty(o2.apoi) ? null : m_P.discutii.FirstOrDefault(x => x.id == o2.apoi.Trim());

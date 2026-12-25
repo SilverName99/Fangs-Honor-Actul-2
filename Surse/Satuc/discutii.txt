@@ -17,6 +17,9 @@
 # marfa=<cine>|<lucrul>|<cât cere pe unul>|<cât dă el pe unul>|<când>|<ce spune la întoarcere>
 #   un rând pentru fiecare lucru vândut sau cumpărat (formatul întreg, în Surse/Baum/dialoguri.txt). Le deschide o opțiune cu
 #   efectul „magazin”; la închidere, ce spune despre ultimul lucru luat, apoi discuția următoare
+# chip=<id discuție>|<chipul>[|<butonul>]
+#   cu ce portret spune omul prima replică a discuției sau, cu un buton, ce urmează după el (Surse/Dialog/portrete.txt);
+#   fără rând, „normal”. Toate stau la sfârșitul fișierului.
 
 # ---- Boierul, în curtea conacului ----
 discutie=boier|boier|fara=animale|Boierul Dobromir|Boierul ne privește lung, cu mâinile la spate. „Veniți din Baum, așadar. Eu sunt Dobromir și răspund de poșta regelui. De trei ori am trimis mesageri spre Altaris, cu vestea despre orci. Niciunul nu s-a întors: drumul mare e pândit.” Tace o clipă. „Vă dau un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi. Să ajungeți acolo unde ai mei n-au ajuns.”
@@ -30,6 +33,10 @@ optiune=boier_dupa|Ce bir le dați orcilor?||fara=stiu_birul|semn=stiu_birul|„
 optiune=boier_dupa|La revedere.||||
 
 # ---- Grăjdarul, la grajdurile regelui ----
+# (de la 19 la 21 mănâncă în sala hanului; cât ne așteaptă cu calul, rămâne la grajduri)
+discutie=grajdar_la_masa|grajdar|fara=misiune:caii,dar_promis;ora=19-21|Bătrânul Odo|Bătrânul Odo, grăjdarul, mănâncă încet, aplecat peste strachină. „Caii regelui sunt cei mai buni de pe drumul mare. Dar de câteva nopți nu se mai liniștesc deloc.”
+optiune=grajdar_la_masa|Ce îi sperie?|||misiune=caii|„Nu știu. Ceva vine noaptea pe la gardul cailor. Câinii latră, apoi tac de tot, și asta mă sperie mai tare. Dacă aveți ochi buni, veniți după ce se întunecă.”|
+optiune=grajdar_la_masa|La revedere.||||
 discutie=grajdar|grajdar|fara=misiune:caii|Bătrânul Odo|Bătrânul Odo, grăjdarul, perie un cal murg, fără grabă. „Caii regelui sunt cei mai buni de pe drumul mare. Dar de câteva nopți nu se mai liniștesc deloc.”
 optiune=grajdar|Ce îi sperie?|||misiune=caii|„Nu știu. Ceva vine noaptea pe la gardul cailor. Câinii latră, apoi tac de tot, și asta mă sperie mai tare. Dacă aveți ochi buni, veniți după ce se întunecă.”|
 optiune=grajdar|La revedere.||||
@@ -37,7 +44,7 @@ discutie=grajdar_caii|grajdar|semn=urme_vazute;fara=caii_gata|Bătrânul Odo|„
 optiune=grajdar_caii|(Îi spunem de urme și de săgeată.)|||semn=caii_gata;ratii=+4;monede=+10|Bătrânul Odo pălește. „Iscoade. Atunci n-au fost lupii.” Ne dă un sac cu merinde de drum și câteva monede din cutia grajdului. „Să nu stați pe drumul mare noaptea.”|
 discutie=grajdar_asteapta|grajdar|semn=misiune:caii;fara=urme_vazute|Bătrânul Odo|„Veniți după ce se întunecă, la gardul cailor. Și nu faceți zgomot.”
 optiune=grajdar_asteapta|La revedere.||||
-discutie=grajdar_dupa|grajdar||Bătrânul Odo|Bătrânul Odo ridică o copită și o curăță cu grijă. „Caii s-au mai liniștit. Dar eu nu.”
+discutie=grajdar_dupa|grajdar||Bătrânul Odo|Bătrânul Odo dă din cap, mai mult pentru el. „Caii s-au mai liniștit. Dar eu nu.”
 optiune=grajdar_dupa|Cum e calul nostru?||semn=animale||„E un murg răbdător. Nu se sperie de foc și nu fuge de lupi. Aveți grijă de copitele lui.”|
 optiune=grajdar_dupa|La revedere.||||
 
@@ -46,14 +53,14 @@ discutie=gard_cai|gard_cai|semn=misiune:caii;fara=urme_vazute;ora=21-5|Gardul ca
 optiune=gard_cai|(Pândim lângă gard.)|||ore=2;semn=urme_vazute|După două ore, o umbră se desprinde de pădure, se uită lung la grajduri și pleacă spre apus, pe lângă drumul mare. Unde a stat, găsim o săgeată cu pene negre.|
 optiune=gard_cai|(Finn se strecoară după urme.)|Finn||ore=1;semn=urme_vazute|Finn se întoarce după o oră, cu o săgeată cu pene negre în mână. „Unul singur. A stat aici o vreme, a numărat caii și a plecat spre apus.”|
 optiune=gard_cai|Pleacă||||
-discutie=gard_cai_zi|gard_cai||Gardul cailor|Caii pasc liniștiți. Pe lângă gard, pământul e bătătorit, iar în noroiul de la colț sunt urme vechi, șterse de ploaie.
+discutie=gard_cai_zi|gard_cai||Gardul cailor|Caii sunt liniștiți. Pe lângă gard, pământul e bătătorit, iar în noroiul de la colț sunt urme vechi, șterse de ploaie.
 optiune=gard_cai_zi|Pleacă||||
 
 # ---- Crescătoarea, la țarcul zimbracilor ----
 # (până nu ne dă boierul zimbracul, Frida n-are de unde să știe că plecăm cu el)
-discutie=crescatoare_inainte|crescatoare|fara=animale|Frida|Frida, crescătoarea de zimbraci, toarnă grăunțe în jgheab și ne măsoară din ochi, peste gard. „Dacă ați venit după vreunul, nu la mine se cere. Vorbiți cu boierul Dobromir, la conac.”
+discutie=crescatoare_inainte|crescatoare|fara=animale|Frida|Frida, crescătoarea de zimbraci, aruncă grăunțe în iarbă și ne măsoară din ochi, peste gard. „Dacă ați venit după vreunul, nu la mine se cere. Vorbiți cu boierul Dobromir, la conac.”
 optiune=crescatoare_inainte|La revedere.||||
-discutie=crescatoare|crescatoare|fara=misiune:zimbracul|Frida|Frida, crescătoarea de zimbraci, ne privește peste gard, cu găleata de grăunțe în brațe. „Voi sunteți cei care pleacă cu zimbracul cel tânăr?” Ochii i se umplu de lacrimi. „Era promis orcilor. La primăvară vin după el.”
+discutie=crescatoare|crescatoare|fara=misiune:zimbracul|Frida|Frida, crescătoarea de zimbraci, ne privește peste gard, cu găleata de grăunțe pe braț. „Voi sunteți cei care pleacă cu zimbracul cel tânăr?” Ochii i se umplu de lacrimi. „Era promis orcilor. La primăvară vin după el.”
 optiune=crescatoare|Ce se întâmplă când vin?|||misiune=zimbracul|„Dacă lipsește unul, iau doi. Sau mai rău.” Strânge găleata la piept. „Boierul știe. Întrebați-l pe el.”|
 optiune=crescatoare|Cum e să călărești un zimbrac?||||„Ca pe un deal care respiră. Stați amândoi în aceeași șa, unul în spatele celuilalt, și nu-l trageți de coamă: nu-i place.”|crescatoare
 optiune=crescatoare|La revedere.||||
@@ -66,6 +73,10 @@ discutie=crescatoare_dupa|crescatoare||Frida|„Aveți grijă de el. Mănâncă 
 optiune=crescatoare_dupa|La revedere.||||
 
 # ---- Arcașa, la casa mesagerilor ----
+# (de la 19 la 22 stă în sala hanului, lângă vatră)
+discutie=arcasa_la_vatra|arcasa|fara=misiune:mesagerul;ora=19-22|Tessa|Tessa stă jos, lângă vatră, și își drege săgețile, pană cu pană. Când ne vede, lasă săgeata din mână. „Mergeți spre Altaris? Fratele meu, Colm, a plecat într-acolo după seceriș, cu vestea despre orci. N-a mai venit.”
+optiune=arcasa_la_vatra|Ce s-a întâmplat cu el?|||misiune=mesagerul|„Asta vreau să aflu. Berta, hangița, știe când a plecat, iar pe tabla mesagerilor e scris tot drumul lui.”|
+optiune=arcasa_la_vatra|La revedere.||||
 discutie=arcasa|arcasa|fara=misiune:mesagerul|Tessa|Tessa trage cu arcul în țintele de paie; săgețile se strâng toate în mijloc. Când ne vede, coboară arcul. „Mergeți spre Altaris? Fratele meu, Colm, a plecat într-acolo după seceriș, cu vestea despre orci. N-a mai venit.”
 optiune=arcasa|Ce s-a întâmplat cu el?|||misiune=mesagerul|„Asta vreau să aflu. Berta, hangița, știe când a plecat, iar pe tabla mesagerilor e scris tot drumul lui.”|
 optiune=arcasa|La revedere.||||
@@ -76,6 +87,8 @@ discutie=arcasa_caut|arcasa|semn=misiune:mesagerul;fara=mesagerul_gata|Tessa|„
 optiune=arcasa_caut|La revedere.||||
 discutie=arcasa_dupa|arcasa|semn=arcasa_vine|Tessa|„Mă pregătesc. Plecăm când ziceți voi.”
 optiune=arcasa_dupa|La revedere.||||
+discutie=arcasa_ramas_la_vatra|arcasa|semn=arcasa_ramane;ora=19-22|Tessa|Își vede mai departe de săgeți, fără să ridice ochii.
+optiune=arcasa_ramas_la_vatra|La revedere.||||
 discutie=arcasa_ramas|arcasa|semn=arcasa_ramane|Tessa|Trage mai departe în ținte, fără să se oprească. Toate săgețile, în mijloc.
 optiune=arcasa_ramas|La revedere.||||
 
@@ -87,7 +100,7 @@ discutie=tabla_dupa|tabla||Tabla mesagerilor|Numele, zilele, cuiele ruginite. Ș
 optiune=tabla_dupa|Pleacă||||
 
 # ---- Hangița, la hanul de la drumul mare ----
-discutie=hangita|hangita||Berta|Berta, hangița, ne iese în prag cu o pâine caldă. „Mâncare pentru drum? Un pat? Sau vești?”
+discutie=hangita|hangita||Berta|Berta, hangița, își șterge mâinile de șorț. „Mâncare pentru drum? Un pat? Sau vești?”
 optiune=hangita|Vrem mâncare pentru drum.|||magazin||hangita
 marfa=hangita|ratii|2|||Ne umple traistele cu pâine, brânză și carne uscată.
 # prada drumului (Assets/Scripts/Sat/Prada.cs): o cumpără și ea; cine are blănuri vede aici că se pot vinde
@@ -101,8 +114,37 @@ optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=sti
 optiune=hangita|Ce se aude pe drumul mare?||||„Că nu mai vine nimeni dinspre apus. Negustorii ocolesc pe la nord, prin păduri. Iar noaptea câinii latră spre pădure, apoi tac.”|hangita
 optiune=hangita|La revedere.||||
 
+# ---- Fântâna de la răscruce (harta sătucului, refăcută ca Baumul) ----
+discutie=fantana|fantana||Fântâna de la răscruce|Jgheabul e lung, făcut pentru zece cai deodată. Apa abia îi acoperă fundul. Lângă el stă un stâlp gros, cu un belciug de fier și cu fâșii de pânză roșie, decolorate de ploi. De el atârnă un răboj crestat, cu semnele puse două câte două.
+optiune=fantana|Pleacă||||
+
 # ---- Banca hanului: se așteaptă, fără bani (și noaptea, când hanul e închis) ----
 discutie=banca|banca||Banca hanului|O bancă lustruită de mulți călători, cu fața spre drum.
 optiune=banca|(Așteptăm până seara, la 21.)||ora=7-21|asteapta=21|Drumul rămâne gol până se lasă întunericul.|
 optiune=banca|(Așteptăm până dimineața, la 7.)||ora=18-7|asteapta=7|Stăm înveliți în pelerine, pe rând cu ochii deschiși, până se luminează.|
 optiune=banca|Pleacă||||
+
+# ---- Cu ce chip spune fiecare (25 decembrie 2026; propus de Claude) ----
+chip=boier_dupa|trist
+chip=boier_dupa|trist|Zimbracul era promis orcilor?
+chip=boier_dupa|suparat|Ce bir le dați orcilor?
+chip=grajdar|trist|Ce îi sperie?
+chip=grajdar_la_masa|trist|Ce îi sperie?
+chip=grajdar_caii|trist|(Îi spunem de urme și de săgeată.)
+chip=grajdar_dupa|trist
+chip=crescatoare|trist
+chip=crescatoare|trist|Ce se întâmplă când vin?
+chip=crescatoare_bir|trist|(Îi dăm 15 monede, pentru necazul lor.)
+chip=crescatoare_asteapta|trist
+chip=arcasa|trist
+chip=arcasa_la_vatra|trist
+chip=arcasa_afla|speriat
+chip=arcasa_afla|suparat|(Îi spunem ce am aflat și o chemăm cu noi.)
+chip=arcasa_afla|trist|(Îi spunem ce am aflat, dar o lăsăm aici.)
+chip=arcasa_caut|trist
+chip=arcasa_dupa|zambet
+chip=arcasa_ramas|trist
+chip=arcasa_ramas_la_vatra|trist
+chip=hangita|trist|(Îi arătăm steagul de la pod.)
+chip=hangita|trist|Când a plecat ultimul mesager?
+chip=hangita|trist|Ce se aude pe drumul mare?

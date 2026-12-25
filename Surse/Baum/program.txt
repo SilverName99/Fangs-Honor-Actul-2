@@ -82,8 +82,18 @@ p=sector5|00:00|23:59|Lanuri, podgorii și sătuce pe drumul mare, cu o cetate l
 p=sector6|00:00|23:59|Valea de sub Caldrath: lanuri și păduri, o cetate mică și două sătuce, pe drumul care urcă spre orașul călăreților de dragoni.
 p=altaris|00:00|23:59|Capitala, pe insula dintre brațele râului, cu cele trei ziduri. Spre ea merge convoiul orcilor.
 # sătucul cu cai (PROVIZORIU, propus de Claude): cine e în fiecare loc
+p=han|23:00|06:00|Hanul e închis
 p=han|06:00|23:00|Berta e la han: rații, un pat, vești.
+p=han|19:00|21:00|Bătrânul Odo mănâncă în sală.|fara=dar_promis
+p=han|19:00|21:00|Bătrânul Odo mănâncă în sală.|semn=dar_promis,cal
+p=han|19:00|22:00|Tessa e în sală, lângă vatră.
+p=han_sala|11:00|23:00|Berta e la tejghea
+p=han_sala|19:00|21:00|Bătrânul Odo mănâncă la masa cea lungă|fara=dar_promis
+p=han_sala|19:00|21:00|Bătrânul Odo mănâncă la masa cea lungă|semn=dar_promis,cal
+p=han_sala|19:00|22:00|Tessa își drege săgețile lângă vatră
+p=han_sala|23:00|06:00|Hanul e închis
 p=posta|07:00|19:00|Tessa trage cu arcul în ținte.
-p=grajduri|05:00|21:00|Bătrânul Odo e la grajduri.
+p=grajduri|05:00|19:00|Bătrânul Odo e la grajduri.
+p=grajduri|19:00|21:00|Bătrânul Odo e la grajduri.|semn=dar_promis;fara=cal
 p=tarc|06:00|19:00|Frida e la țarcul zimbracilor.
 p=conac|08:00|20:00|Boierul Dobromir e în curte.
