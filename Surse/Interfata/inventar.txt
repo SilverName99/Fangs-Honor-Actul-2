@@ -2,6 +2,8 @@
 # unity command script run --project-path . --file Tools/unity/InterfataBuilder.cs --entry InterfataBuilder.Build --args '["Surse/Interfata/inventar.txt"]'
 
 import=Assets/Resources/Inventar|2048
+# (și echipamentul: o piesă sau o armă nouă e importată la fel de fin ca celelalte)
+import=Assets/Resources/Echipament|1024
 
 # marginile (stânga, jos, dreapta, sus, în pixelii fișierului): la piesele care se întind, partea care rămâne cum e;
 # la siluete (contur_, lumina_, umbra_), cât ies în afara imaginii lor
@@ -100,10 +102,20 @@ border=Assets/Resources/Inventar/umbra_Steag.png|24,24,24,24
 border=Assets/Resources/Inventar/loc_rama.png|26,26,26,26
 border=Assets/Resources/Inventar/umbra_ScutLemn.png|11,11,11,11
 border=Assets/Resources/Inventar/lumina_ScutLemn.png|14.5,14.5,14.5,14.5
+border=Assets/Resources/Inventar/umbra_ArcTessa.png|11,11,11,11
+border=Assets/Resources/Inventar/lumina_ArcTessa.png|14.5,14.5,14.5,14.5
+border=Assets/Resources/Inventar/umbra_CarteElian.png|11,11,11,11
+border=Assets/Resources/Inventar/lumina_CarteElian.png|14.5,14.5,14.5,14.5
 border=Assets/Resources/Inventar/umbra_Ceaun.png|11,11,11,11
 border=Assets/Resources/Inventar/lumina_Ceaun.png|14.5,14.5,14.5,14.5
+border=Assets/Resources/Inventar/umbra_CutiteFinn.png|11,11,11,11
+border=Assets/Resources/Inventar/lumina_CutiteFinn.png|14.5,14.5,14.5,14.5
 border=Assets/Resources/Inventar/umbra_Plosca.png|11,11,11,11
 border=Assets/Resources/Inventar/lumina_Plosca.png|14.5,14.5,14.5,14.5
+border=Assets/Resources/Inventar/umbra_SabieRoderick.png|11,11,11,11
+border=Assets/Resources/Inventar/lumina_SabieRoderick.png|14.5,14.5,14.5,14.5
+border=Assets/Resources/Inventar/umbra_ToporBram.png|11,11,11,11
+border=Assets/Resources/Inventar/lumina_ToporBram.png|14.5,14.5,14.5,14.5
 border=Assets/Resources/Inventar/contur_hangita_normal.png|25,25,25,25
 border=Assets/Resources/Inventar/contur_odihna_Tessa.png|26,26,26,26
 border=Assets/Resources/Inventar/contur_apoza_Tessa.png|25,25,25,25

@@ -227,6 +227,17 @@ Niciun nume și niciun fapt nou. Toate textele sunt propuse de Claude.
 - **„Prețul e pentru o bucată.”**, **„Ca să vinzi, alegi un lucru din rucsac.”**, **„Acum n-are nimic de vânzare.”**, **„Negustorul nu cumpără așa ceva.”** · magazinul · `Assets/Scripts/Sat/FoileRucsacului.Marfa.cs`.
 - **„Fiecare rămâne cu arma lui.”**, **„Fratele Elian nu o poate purta: fiecare rămâne cu arma lui.”** · o armă trasă pe altcineva · `Assets/Scripts/Sat/FoileRucsacului.Cutia.cs` · altă variantă: „Armele nu se schimbă între ei.”.
 
+### Armele grupului (25 decembrie 2026)
+
+Numele și rândurile sunt propuse de Claude, din ce spun Actul 1 și desenele. Se văd în inventar, la locul „Arma”, sub mouse și în stânga tăvii. Toate sunt în `Assets/Scripts/Sat/Echipamentul.cs:144–150`.
+
+- **„Sabie de fier”**: „Din fierăria lui Bram. Cu ea l-a învățat Roderick pe Vale să lovească.” · Vale · din Actul 1: Roderick îl trimite după o sabie („Bram are în fierărie. Fără sabie, nu ne antrenăm.”), apoi îl învață; e aceeași sabie și în Actul 2 (decis de tine) · altă variantă a rândului: „De la Bram. Roderick zice că Vale o ține ca un țăran.”
+- **„Sabie a Străjii”**: „A primit-o la șaisprezece ani, când a jurat la Straja Hotarelor.” · Roderick · din „Drumul trezirii”: „La șaisprezece ani am jurat și am primit sabia.” · alte variante: „Sabie veche”, „Sabia unchiului”
+- **„Carte de rugăciuni”**: „Rugăciuni mai vechi decât biserica. Îi aprind lumina din palme.” · Fratele Elian · din „Lumina de la cimitir”: „Doar o rugăciune. Una mai veche decât biserica noastră.”, iar lumina iese „din carte și din palmele lui” · altă variantă: cristalul lui, dacă s-a întors la el (are desen în Actul 1)
+- **„Topor cu două tăișuri”**: „Greu. Îl ține cu amândouă mâinile și îl ascute singur.” · Bram · din desenele lui de luptă; că și-l ascute, din „Pietrele de ascuțit vin cu mine” · alte variante: „Topor greu”, „Toporul fierarului”
+- **„Cuțite de aruncat”**: „Trei, la curea, lustruite până strălucesc.” · Finn · din tunica lui („la curea, trei cuțite de aruncat”) și din scena zarurilor („cuțitul lui, lustruit până strălucește”)
+- **„Arc lung”**: „La țintele de la casa mesagerilor, săgețile ei se strâng în mijloc.” · Tessa, doar dacă intră în grup; acum nu se vede · din discuția cu ea, la sătuc · altă variantă: „Arcul Tessei”
+
 ### Sătucul refăcut ca Baumul (pasul 3_01, 25 decembrie 2026)
 
 Toate sunt propuse de Claude. Niciun nume nou.

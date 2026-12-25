@@ -509,7 +509,7 @@ Piesele lor:
 - **Lucrul ales e o căsuță**, nu tot felul: `Rucsacul.Arunca`, `InCufar` și `DinCufar` mută cât scrie în `Lucru.cate` și întorc câte au mers.
 - **Rația** se face cu ce ai ales; ce lipsește completează jocul, din ce ai mai mult (`Ratia.Propune`). Dacă nu încape, așteaptă la „De luat”.
 - **Armura e un singur număr**: `Grupul.Membru.ArmuraMax` (a lui, cu nivelul, plus piesele purtate). Îl folosesc ferestrele, cartea și lupta de pe drum. O piesă scoasă și pusă la loc nu repară armura (`SchimbaArmura`).
-- **Locurile goale** au desenele Actului 1 (`ui_slot_*`), aduse de `Tools/img/interfata_actul1.py`. O armă fără desen al ei (Elian, Bram, Kaia) e arătată cu desenul locului, luminat.
+- **Locurile goale** au desenele Actului 1 (`ui_slot_*`), aduse de `Tools/img/interfata_actul1.py`. Fiecare are arma lui, cu numele, desenul și rândul ei: un singur tabel, `Echipamentul.ArmaLui`; desenele, în `Surse/Arme/README.md`. Cine nu e în tabel (Kaia) are desenul locului, luminat, și numele „Arma”.
 
 ## Misiunile din date și filele scrise de mână (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 

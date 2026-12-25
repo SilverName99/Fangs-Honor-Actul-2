@@ -15,7 +15,8 @@ measured on the thirteen sheets: for each pixel, the alpha that gives in linear 
 
 New things need nothing by hand: every picture of Assets/Resources/Echipament, Assets/Resources/Merinde and
 Assets/Art/Interfata/Iteme gets its shadow (umbra_<name>) and its light (lumina_<name>), every seller's portrait its
-outline (contur_<name>). A thing without them is still shown, on a plain soft patch.
+outline (contur_<name>). A thing without them is still shown, on a plain soft patch. The same command imports the gear's own
+pictures too (each one's weapon: Tools/img/arme_inventar.py).
 """
 import glob
 import json
@@ -240,7 +241,9 @@ def spec():
     with open(SPEC, 'w', encoding='utf-8', newline='\n') as f:
         f.write('# Piesele inventarului și ale magazinului (Assets/Resources/Inventar). Scris de Tools/img/inventar_piese.py: nu se schimbă de mână.\n'
                 '# unity command script run --project-path . --file Tools/unity/InterfataBuilder.cs --entry InterfataBuilder.Build --args \'["Surse/Interfata/inventar.txt"]\'\n\n'
-                'import=Assets/Resources/Inventar|2048\n\n'
+                'import=Assets/Resources/Inventar|2048\n'
+                '# (și echipamentul: o piesă sau o armă nouă e importată la fel de fin ca celelalte)\n'
+                'import=Assets/Resources/Echipament|1024\n\n'
                 '# marginile (stânga, jos, dreapta, sus, în pixelii fișierului): la piesele care se întind, partea care rămâne cum e;\n'
                 '# la siluete (contur_, lumina_, umbra_), cât ies în afara imaginii lor\n')
         for nume, b in BORDURI.items():

@@ -135,12 +135,32 @@ namespace FangsHonor.Sat
 
         static string Cheie(Grupul.Membru m) => m?.fisa != null ? m.fisa.nume : "";
 
-        /// <summary>What a member wears at a place (null = nothing). The weapon is his own, from his sheet.</summary>
+        /// <summary>Each one's own weapon, ONE ROW FOR EACH, HERE (PROVISIONAL, proposed by Claude): what it is called, its
+        /// picture in Resources/Echipament (null: the one on his sheet) and a line about it, which says only what Act 1 or the
+        /// drawings show. Elian fights with bare light: his is the book it comes from. Who has no row keeps the name of the
+        /// place and its general drawing. The pictures: Tools/img/arme_inventar.py.</summary>
+        static (string nume, string iconita, string despre) ArmaLui(string cine) => cine switch
+        {
+            "Vale" => ("Sabie de fier", null, "Din fierăria lui Bram. Cu ea l-a învățat Roderick pe Vale să lovească."),
+            "Roderick" => ("Sabie a Străjii", "SabieRoderick", "A primit-o la șaisprezece ani, când a\u00a0jurat la Straja Hotarelor."),
+            "Fratele Elian" => ("Carte de rugăciuni", "CarteElian", "Rugăciuni mai vechi decât biserica. Îi\u00a0aprind lumina din palme."),
+            "Bram" => ("Topor cu două tăișuri", "ToporBram", "Greu. Îl ține cu amândouă mâinile și îl\u00a0ascute singur."),
+            "Finn" => ("Cuțite de aruncat", "CutiteFinn", "Trei, la curea, lustruite până strălucesc."),
+            // (not in the group yet; her sheet will be called so)
+            "Tessa" => ("Arc lung", "ArcTessa", "La țintele de la casa mesagerilor, săgețile ei se strâng în mijloc."),
+            _ => ("Arma", null, null),
+        };
+
+        /// <summary>What a member wears at a place (null = nothing). The weapon is his own: its numbers are on his sheet.</summary>
         public static Piesa Purtat(Grupul.Membru m, Loc loc)
         {
             Incepe();
             if (loc == Loc.Arma && m?.fisa != null)
-                return new Piesa { id = "arma_" + m.fisa.nume, nume = "Arma", loc = Loc.Arma, fixa = true, descriere = $"Daune {m.fisa.dauneMin}–{m.fisa.dauneMax} · Precizie {m.fisa.precizie} · Critic {m.fisa.critic}%" };
+            {
+                var (nume, iconita, despre) = ArmaLui(Cheie(m));
+                string cifre = $"Daune {m.fisa.dauneMin}–{m.fisa.dauneMax} · Precizie {m.fisa.precizie} · Critic {m.fisa.critic}%";
+                return new Piesa { id = "arma_" + m.fisa.nume, nume = nume, iconita = iconita, loc = Loc.Arma, fixa = true, descriere = despre != null ? $"{cifre}\n{despre}" : cifre };
+            }
             return s_Purtat.TryGetValue(Cheie(m), out var d) && d.TryGetValue(loc, out var p) ? p : null;
         }
 

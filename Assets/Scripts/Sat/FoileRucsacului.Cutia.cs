@@ -208,7 +208,7 @@ namespace FangsHonor.Sat
         static string Pronume(string nume, int cate = 1)
         {
             string c = nume.Split(' ')[0];
-            return cate > 1 || c == "Lemne" ? "le" : c == "Lapte" ? "l" : c == "Rații" || c.EndsWith("ă") || c.EndsWith("a") || c.EndsWith("e") ? "o" : c.EndsWith("i") ? "i" : "l";
+            return cate > 1 || c == "Lemne" || c == "Cuțite" ? "le" : c == "Lapte" ? "l" : c == "Rații" || c.EndsWith("ă") || c.EndsWith("a") || c.EndsWith("e") ? "o" : c.EndsWith("i") ? "i" : "l";
         }
 
         // "Îl pui lui Vale: armura crește de la 5 la 7."
@@ -222,8 +222,10 @@ namespace FangsHonor.Sat
         static string Schimbarea(int acum, int apoi) =>
             apoi == acum ? $"armura rămâne\u00a0{acum}" : $"armura {(apoi > acum ? "crește" : "scade")} de\u00a0la\u00a0{acum}\u00a0la\u00a0{apoi}";
 
-        // what a piece is; the three numbers of a weapon one under another, as on an ability's card
-        static string Despre(Echipamentul.Piesa p) => p.fixa ? p.descriere.Replace(" · ", "\n") : p.descriere;
+        // what a piece is; of a weapon, its three numbers one under another, as on an ability's card, then the line about it
+        // (only the numbers while it is in the hand: then there is something else to say)
+        static string Despre(Echipamentul.Piesa p, bool inMana = false) =>
+            !p.fixa ? p.descriere : (inMana ? p.descriere.Split('\n')[0] : p.descriere).Replace(" · ", "\n");
 
         // one of his places picked: what he wears there and what his armour would be without it; or what would go there
         Detalii Locul(Grupul.Membru om, Echipamentul.Loc loc)
@@ -280,16 +282,17 @@ namespace FangsHonor.Sat
         Detalii InMana(Grupul.Membru om)
         {
             var cine = m_PesteCine ?? om;
-            var d = new Detalii { nume = m_Dusa.nume, icon = m_DusaDin is { } din ? EchipamentulGrupului.DesenPurtat(om, m_Dusa) ?? FonturiActul1.Piesa(EchipamentulGrupului.DesenGol(din)) : m_Dusa.Sprite, descriere = Despre(m_Dusa) };
+            var d = new Detalii { nume = m_Dusa.nume, icon = m_DusaDin is { } din ? EchipamentulGrupului.DesenPurtat(om, m_Dusa) ?? FonturiActul1.Piesa(EchipamentulGrupului.DesenGol(din)) : m_Dusa.Sprite, descriere = Despre(m_Dusa, true) };
             bool poate = EchipamentulGrupului.PoatePurta(m_Dusa);
+            string ce = Pronume(m_Dusa.nume);
             if (!poate)
             {
                 d.rau = cine != om;
-                d.urmare = d.rau ? $"{cine.fisa.Persoana} nu o poate purta: fiecare rămâne cu arma lui." : "Fiecare rămâne cu arma lui.";
+                d.urmare = d.rau ? $"{cine.fisa.Persoana} nu{(ce == "l" ? "-" : " ")}{ce} poate purta: fiecare rămâne cu arma lui." : "Fiecare rămâne cu arma lui.";
             }
-            else if (m_DusaDin.HasValue && cine == om) d.urmare = $"Trage-{Pronume(m_Dusa.nume)} pe altcineva sau pe tavă.";
+            else if (m_DusaDin.HasValue && cine == om) d.urmare = $"Trage-{ce} pe altcineva sau pe tavă.";
             else d.urmare = Punerea(cine, m_Dusa);
-            d.fapta = $"Pune-{Pronume(m_Dusa.nume)}";
+            d.fapta = $"Pune-{ce}";
             d.laFapta = poate ? () => { } : (Action)null;
             return d;
         }

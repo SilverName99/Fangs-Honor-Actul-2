@@ -63,15 +63,15 @@ namespace FangsHonor.Sat
             _ => "ui_slot_arma_secundara",
         };
 
-        /// <summary>The picture of a piece worn. The weapon's is on his sheet; who has only the general sign of a blow there
-        /// has a drawing of his own where there is one (Finn's dagger), or none.</summary>
+        /// <summary>The picture of a piece worn. A weapon without one of its own has the one on his sheet (Vale's sword), or
+        /// none, when there is only the general sign of a blow there.</summary>
         public static Sprite DesenPurtat(Grupul.Membru m, Echipamentul.Piesa p)
         {
             if (p == null) return null;
-            if (!p.fixa) return p.Sprite;
+            var s = p.Sprite;
+            if (s != null || !p.fixa) return s;
             var arma = m.fisa.arma;
-            if (arma == null || arma.name != "Lovitura") return arma;
-            return Cheie(m.fisa) == "Finn" ? Resources.Load<Sprite>("Echipament/Pumnal") : null;
+            return arma != null && arma.name != "Lovitura" ? arma : null;
         }
 
         // ---------------------------------------------------------------- the row

@@ -657,6 +657,7 @@ Decis de autor:
 - **Inventarul, un singur ecran** (făcut, 25 decembrie 2026, în tura de noapte; **cerut de autor**, 24 decembrie; înfățișarea e **aleasă de autor**, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Interfata/README.md`):
   - omul ales are în jur cele cinci locuri și abilitățile active; sub fiecare om sunt viața și armura, iar când alegi o piesă, și cât s-ar schimba la el. În tavă: „ocupate / locuri”, monedele, echipamentul nepurtat și câte rații se fac. Încap șase oameni și cele două animale;
   - o piesă trasă pe un om îl îmbracă și îl aduce în față; stânga tăvii spune la ce e bun lucrul ales și ce se schimbă dacă apeși, iar acolo e și singurul buton aprins;
+  - **fiecare are arma lui**, cu desenul, numele și un rând despre ea: Vale o sabie de fier, Roderick o sabie a Străjii, Fratele Elian cartea lui de rugăciuni, Bram un topor cu două tăișuri, Finn trei cuțite de aruncat. Nu se schimbă între ei;
   - **magazinul**: la negustor, la Agnes și la Berta, o alegere din discuție deschide marfa lor pe scândură, cu prețul la fiecare lucru, iar vânzătorul stă în locul grupului. Lucrurile și prețurile sunt rânduri lângă discuții;
   - **„De luat”**: ce nu încape în rucsac așteaptă pe scândură; iei, lași sau schimbi, iar la închidere jocul întreabă o dată. În camera lui Vale, ce rămâne merge în cufăr;
   - **obiectele de poveste** (harta Kaiei, scrisoarea boierului, steagul de la pod) se văd în locul grupului, de la semnul de pânză din colț: nu țin loc și nu se pot pierde;

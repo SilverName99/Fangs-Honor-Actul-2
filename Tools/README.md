@@ -493,6 +493,8 @@ Din imaginile generate în `Surse/Tabara/generate`, fiecare tabără cu focul st
 
 Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul de carte (și, din el, butonul întreg al semnului), chenarul pătrățelelor, fundalul portretelor, rama vieții, iconițele echipamentului și ale rucsacului (două foi de 2×4). Pregătește și A-pose-urile din `Surse/Echipament`. Totul ajunge în `Assets/Art/Interfata` și `Assets/Resources/Echipament`. Detaliile: `Surse/Interfata/README.md`.
 
+`arme_inventar.py [folder]` face desenele armelor din inventar (sabia lui Roderick, toporul lui Bram, cuțitele lui Finn, cartea Fratelui Elian, arcul Tessei), tăiate din desenele autorului sau făcute după ele, în `Assets/Resources/Echipament` sau, cu un folder, acolo. După ea se rulează `inventar_piese.py`. Detaliile: `Surse/Arme/README.md`.
+
 `portrete_dialog.py` pune portretele dialogurilor (`Surse/Dialog/portrete.txt`: ale Actului 1, câte unul pe emoție) în `Assets/Art/Dialog/Portrete` și chenarul dialogului din Actul 1 în `Assets/Art/Interfata/Dialog` (`Surse/Dialog/README.md`).
 
 `interfata_actul1.py` copiază piesele interfeței Actului 1 folosite acum și în Actul 2 în `Assets/Resources/Actul1`, cu numele lor de acolo:
