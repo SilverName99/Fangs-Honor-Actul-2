@@ -2,8 +2,7 @@
 
 Cerut de autor pe 25 decembrie: câte o imagine de dimineață pentru fiecare, diferită de cea dinainte de culcare. Pe pagina „Dimineața” jocul arăta imaginea de seară, doar răcită: aceeași poziție, cu lumina focului pe ea.
 
-**Gata:** Vale și Tessa, uscat și pe ploaie. De privit: `planse/vale_dimineata.jpg`, `planse/arcasa_dimineata.jpg`.
-**Ceilalți patru** își au partea în `RETETA.md`-ul lor, la „Dimineața”, iar planșa în `planse/<cine>_dimineata.jpg`.
+**Gata toți șase**, uscat și pe ploaie: douăsprezece imagini, fiecare de la prima încercare, 24 de credite. Planșele lor: `planse/<cine>_dimineata.jpg` (Tessa: `arcasa`). Fiecare își are partea în `RETETA.md`-ul lui, la „Dimineața”; a lui Vale, pe uscat, e aici.
 
 Ce face fiecare dimineața e **propus de Claude**:
 
@@ -79,7 +78,7 @@ Din cod, fără credite:
 | seara | 0,28 | 0,15 | 0,48 | 80 |
 | dimineața | 0,26 | 0,14 | 0,16 | 71 |
 
-În tabără, capul lui ajunge peste colțul pernei lui Finn (3,6% din Finn, în pădure). Când e și Tessa în grup, ea îi acoperă o parte din pătura aruncată; pe el, nu.
+În tabără, aplecat, avea nasul și bărbia chiar peste capătul în spirală al pernei lui Finn: părea că își ține fața în sulul altuia. S-au mutat puțin locurile, nu imaginile: Finn cu 18 pixeli la dreapta, Vale cu 12 la stânga. Seara și la somn, la fel de bine ca înainte. Când e și Tessa în grup, ea îi acoperă o parte din pătura aruncată; pe el, nu.
 
 ## De știut pentru ceilalți
 
@@ -104,21 +103,27 @@ Rețetele întregi: `vale/RETETA.md`, `arcasa/RETETA.md`. Paragraful de lumină 
 The light: the same early hour under rain clouds, no fire. Image N is the clearing at this very hour: take from it ONLY the light. It is grey, flat and cold, almost without shadows, the same on every side of him, and it falls from the clouds above. No peach and no gold anywhere: only the uppermost edges carry a thin pale grey rim, the top of the hood, the round of the back, the top of the raised knee, the top folds of the heap. No fire, no orange, no warm light on the face or the hands; the skin is natural and pale. The picture is a little darker and colder than image 1, yet everything in it is easily read, the folds, seams and drops of the cloak too: the cloak is never a black silhouette.
 ```
 
-## În joc (pentru cine le pune)
+## În joc
+
+Cu pachetul `DIMINEATA` (`_teste/revizie/runda2/ramuri/LIPIRE_DIMINEATA.md`): cum le arată jocul e scris în `../README.md`, la „Dimineața, fiecare la ale lui”.
 
 - **Tonul** imaginilor de dimineață, găsit pe fundalurile din zori: uscat `(0.95, 0.97, 1.00)`, pe ploaie `(0.93, 0.97, 1.00)`. Sunt în `tabara_noua.py`: `TON_ZORI`, `TON_ZORI_PLOAIE`. Cel pe ploaie s-a privit din nou cu Vale și Tessa pe ploaie: rămâne.
-- **Atenție:** în zori jocul mai înmulțește oamenii și cu un material, `l.tare` = (1.02, 1.08, 1.2), în `TaberaNoptii.Etichete.cs`. E făcut pentru imaginile de seară; pentru cele de dimineață trebuie să fie alb (1, 1, 1).
+- **Materialul lor e alb.** Cine rămâne în imaginea de seară e luminat în zori și de un material, `l.tare` = (1.02, 1.08, 1.2), din `TaberaNoptii.Etichete.cs`; imaginile de dimineață nu-l primesc.
 - **Înălțimea** nu mai e mereu jumătate din lățime (`k_Inalt`): se ia din imagine. Salteaua rămâne pe același rând.
+- **Fișierele pentru joc** le scrie `tabara_noua.py joc`: 1024 lățime și 512 înălțime la Vale și Tessa; la ceilalți, 1024 înălțime, cu rânduri goale deasupra, fiindcă Unity comprimă o imagine cu copii mai mici (mipmaps) doar dacă laturile ei sunt puteri ale lui 2.
 - Planșele în zori se potrivesc cu jocul: comparate cu patru capturi, uscat și pe ploaie, culoarea oamenilor diferă în medie cu cel mult 2 trepte din 255.
 
 ## Refacere
 
 ```text
-python -I -X utf8 Surse/Tabara/v3/unelte/dimineata_vale.py                          vale/: uscat și pe ploaie
-python -I -X utf8 Surse/Tabara/v3/unelte/dimineata_arcasa.py                        arcasa/: uscat și pe ploaie
+python -I -X utf8 Surse/Tabara/v3/unelte/dimineata_<cine>.py                        cele două imagini ale unuia: vale, elian, finn, roderick, bram, arcasa
 python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py zori [cine] [folder]        tabăra în zori, patru planșe
 python -I -X utf8 Surse/Tabara/v3/unelte/planse_dimineata.py Vale FISIER.jpg        planșa pentru autor (cu „amandoua” la sfârșit: uscat și pe ploaie)
+python -I -X utf8 Surse/Tabara/v3/unelte/planse_dimineata.py toti FISIER.jpg        toți șase: seara, dimineața, pe ploaie
+python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py joc FOLDER                  imaginile pentru joc, cu cele de dimineață
 ```
+
+Lumina ploii trece de la unul la altul: `PLOAIE` din `dimineata_vale.py` o folosesc și Tessa, Elian și Roderick, iar Bram o folosește pe a lui Finn. Cine o schimbă îi reface și pe ei.
 
 ## Promptul lui Vale, întreg (`vale_dimineata_gpt_1.png`)
 

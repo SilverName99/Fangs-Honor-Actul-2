@@ -184,7 +184,8 @@ Amândouă sunt de la prima încercare. Două brațe, două mâini, câte patru 
 
 Din cod, fără credite (`../unelte/dimineata_bram.py`):
 - **Lumina.** Stă cu spatele la zare, deci e puțin mai întunecat decât ceilalți. Inul și oțelul ieșeau albăstrui: aduse lângă inul lui Vale.
-- **Pe ploaie**, brațele goale ieșiseră mult mai palide decât în cea uscată: doar pielea lor, mai închisă și mai caldă.
+- **Pielea, pe uscat**: brațele, pumnii și ceafa băteau în roz-violet lângă pielea celorlalți. Doar ele, mai galbene (`aramie`).
+- **Pielea, pe ploaie**: brațele goale ieșiseră mult mai palide decât în cea uscată. Doar ele, mai închise și mai calde (`pielea`).
 
 „Pe ploaie” cade peste cea uscată cu 1–3 pixeli abatere (din 1774). Mai mult se mută doar brațele: coatele sunt cu vreo 20 de pixeli mai jos, fiindcă mâinile țin marginea glugii, nu nodul.
 

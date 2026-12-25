@@ -98,6 +98,10 @@ PAR = [(1120, 356), (1140, 140), (1280, 130), (1440, 180), (1440, 300), (1398, 2
        (1300, 326), (1276, 330), (1268, 282), (1240, 290), (1240, 340), (1215, 366), (1170, 362)]
 IMPATURITA = [(330, 1133), (640, 1134), (664, 1142), (677, 1170), (677, 1290), (655, 1309), (285, 1309), (254, 1292), (250, 1258), (300, 1150)]
 LATURA = [(1900, 985), (1990, 965), (2004, 1000), (2008, 1210), (1990, 1226), (1905, 1230)]       # fata din dreapta a ranitei
+TAMPLA = [(1262, 262), (1300, 258), (1338, 262), (1346, 282), (1344, 300), (1322, 314), (1306, 332), (1290, 346), (1280, 344), (1284, 322), (1270, 298)]
+CAPAT = [(1690, 1238), (1800, 1228), (1968, 1226), (2014, 1322), (1690, 1322)]               # capatul din dreapta al saltelei, sub ranita
+# pe ploaie, in pixelii originalului ei: muchia de sus si cea de jos a lamei, peste manta; cuta in care intra; bucata schimbata
+SUS, JOS, CUTA, PESTE_MANTA = ((805, 990), (880, 942)), ((786, 1043), (869, 988)), ((880.5, 938), (866, 990)), (740, 900, 910, 1080)
 
 
 def masca(a, poligon, moale):
@@ -120,13 +124,16 @@ def capatul(a):
 
 def culori(a):
     """Parul iesise violet, ca in marginea albastra a noptii: din nou saten inchis, cu tampla cenusie. La fel, albastrul
-    noptii de pe fata din dreapta a ranitei."""
+    noptii de pe fata din dreapta a ranitei si de pe capatul saltelei de sub ea."""
     lab = D._lab(a)
     par = masca(a, PAR, 4) * (1 - D.E.lin(lab[..., 2], 6, 11))              # fara piele si fara dunga aramie a zarii
     lab[..., 2] += par * (5.0 - 2.0 * D.E.lin(lab[..., 0], 30, 42))
     lab[..., 1] -= par * 1.0
     noapte = masca(a, LATURA, 4) * D.E.lin(-lab[..., 2], -1, 6)
     lab[..., 1:] *= (1 - 0.8 * noapte)[..., None]
+    capat = masca(a, CAPAT, 3) * D.E.lin(-lab[..., 2], -3, 2) * D.E.lin(lab[..., 0], 36, 44)          # fara dungile bleumarin
+    lab[..., 2] += 0.92 * capat * (4.8 - lab[..., 2])
+    lab[..., 2] += 0.92 * masca(a, TAMPLA, 3) * D.E.lin(-lab[..., 2], -4.4, 1) * (4.4 - lab[..., 2])     # tampla: acelasi carunt ca al barbii
     return D._cu_lab(a, lab)
 
 
@@ -155,6 +162,30 @@ def lama(a):
     return D.E.demult(noua + fara * (1 - np.clip(noua[..., 3:4], 0, 255) / 255))
 
 
+def lama_sub_manta(a):
+    """Pe ploaie lama trecea pe deasupra mantalei si intra intr-o cuta, de parca o strapungea; sabia e la soldul celalalt. Peste
+    bucata aceea vine mantaua de mai sus, de-a lungul acelorasi cute; lama iese din spatele ei, putin umbrita langa margine."""
+    x0, y0, x1, y1 = PESTE_MANTA
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+
+    def sub(linie):                                             # cu cat e un pixel sub linie; la cuta: la stanga ei
+        (ax, ay), (bx, by) = linie
+        return ((bx - ax) * (yy - ay) - (by - ay) * (xx - ax)) / np.hypot(bx - ax, by - ay)
+
+    m = D.E.lin(sub(SUS), -10, -2) * (1 - D.E.lin(sub(JOS), 3, 12)) * D.E.lin(sub(CUTA), -1, 2.5) * (xx > 765)
+    margine, cuta = 805 - 0.358 * (yy - 990), 882 - 0.27 * (yy - 942)               # conturul mantalei si cuta, pe fiecare rand
+    f = D.E.premult(a)
+    petic = cv2.remap(f, xx + 30 - 8 * np.clip((xx - margine) / (cuta - margine), 0, 1), yy - 84, cv2.INTER_CUBIC) * m[..., None]
+    al = np.clip(petic[..., 3:4] / 255, 0, 1)
+    d = cv2.distanceTransform((al[..., 0] < 0.5).astype(np.uint8), cv2.DIST_L2, 5)
+    umbra = 0.45 * np.exp(-(d / 7.0) ** 2) * D.E.lin(sub(SUS), -2, 0) * (1 - D.E.lin(sub(JOS), 0, 2)) * (xx < 830)
+    z = f[y0:y1, x0:x1].copy()
+    z[..., :3] *= (1 - umbra)[..., None]
+    o = a.copy()
+    o[y0:y1, x0:x1] = D.E.demult(petic + z * (1 - al))
+    return o
+
+
 def uscat():
     """Originalul uscat, indreptat; din el se fac si imaginea finita, si perechea pe ploaie."""
     return D.E.capul(lama(culori(capatul(D.original("roderick_dimineata_gpt_1.png")))), **CAP)
@@ -165,7 +196,7 @@ def main():
         return referinte(sys.argv[2])
     a = D.finit(uscat(), inalt=INALT, lumina=0.88)
     D.salveaza(a, "roderick", "dimineata")
-    p = D.finit(D.original("roderick_dimineata_ploaie_gpt_1.png"), inalt=INALT, **SUB_NORI)
+    p = D.finit(lama_sub_manta(D.original("roderick_dimineata_ploaie_gpt_1.png")), inalt=INALT, **SUB_NORI)
     D.salveaza(p, "roderick", "dimineata ploaie")
     if len(sys.argv) > 2 and sys.argv[1] == "--vezi":
         D.vezi("roderick", a, sys.argv[2])

@@ -234,3 +234,25 @@ Imaginile (`v3/README.md`) sunt cele ale autorului pentru Vale și cele aprobate
   - **„Dimineața”**: fundalurile de zori (`camp_zori`, `padure_zori`, și pe ploaie, cu `_ploaie`), făcute din cele de noapte de `Tools/img/tabara_piese.py`; un cartonaș pentru fiecare, cu viața lui; „Ziua, pe scurt”; „La drum”. Drumul rămas se numără ca pe banda drumului, cu nopțile („încă 1 zi și 9 ore”), nu în ore de mers.
   - **Lupii**: ceasul se oprește la ora lor. Cu cineva de strajă, toți sunt treji; fără strajă, dorm încă. De acolo, „La luptă”.
   - Frazele sunt cele din `TreburiTabara.Treci`; aici își primesc doar locul, fața și cifra de la sfârșit. Literele sunt cât încap (de la 25 până la 14), cu fețele lângă ele, iar un cuvânt nu rămâne singur pe ultimul rând.
+
+## Dimineața, fiecare la ale lui (imaginile gata, 25 decembrie 2026; în joc cu pachetul `DIMINEATA`)
+
+Cerut de autor pe 25 decembrie 2026: câte o imagine de dimineață pentru fiecare, ca să nu mai fie aceeași ca înainte de culcare. Ce face fiecare e **propus de Claude**. Rețeta: `v3/DIMINEATA.md`.
+
+| | dimineața | pe ploaie |
+|---|---|---|
+| Vale | își strânge cureaua cizmei, încă adormit | la fel, cu mantaua și gluga |
+| Fratele Elian | se roagă, cu cădelnița mică în față, ca în imaginea lui de dimineață din Actul 1 | sub manta, fără cădelniță: n-ar arde |
+| Finn | se întinde și cască | la fel, cu mantaua și gluga |
+| Roderick | își strânge ranița, gata înaintea tuturor | la fel, cu mantaua și gluga |
+| Bram | își leagă basmaua la ceafă | își trage gluga peste basma |
+| Tessa (nu e încă în grup) | își împletește coada | îi leagă capătul, scos din glugă |
+
+- **Unde sunt**: `Assets/Art/Tabara/Foc/<cine>_dimineata.png` și `<cine>_dimineata_ploaie.png`, scrise de `v3/unelte/tabara_noua.py joc`, ca și celelalte. `SatBuilder` le ia singur, unde le găsește; `sector.txt` spune doar începutul numelui.
+- **Când apar** (`TaberaNoptii.Foc.cs`, `PuneDimineata`): pe pagina „Dimineața”, când ceața zorilor e cea mai deasă, imaginea de dimineață ia locul celei adormite, la toți în aceeași clipă. Și cine a stat de strajă se schimbă atunci. Nimeni nu se vede de două ori.
+- **Salteaua** e aceeași, în același loc. Imaginea poate fi mai înaltă decât cea de seară; crește doar în sus.
+- **Ploaia**: imaginile merg cu pământul din zori. Pe pământ ud sunt în mantale, chiar dacă noaptea a fost uscată.
+- **Lumina**: sunt pictate deja în lumina zorilor, fără foc, deci se văd aproape cum sunt pictate (`k_TonZori`, `k_TonZoriPloaie`; aceleași cifre în `tabara_noua.py`).
+- **Cine n-are imagine de dimineață** (Kaia și Ember) rămâne ca seara, răcit, cum era până acum la toți.
+- **Finn și Vale** stau puțin mai departe unul de altul, și seara: 30 de pixeli cu totul. Dimineața, aplecat peste cizmă, Vale avea fața chiar peste sulul lui Finn.
+- **Credite**: 24, câte 2 de imagine, toate de la prima încercare. Registrul: `_teste/revizie/implementare/credite_dimineata.md`.

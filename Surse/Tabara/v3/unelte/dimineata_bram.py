@@ -5,8 +5,8 @@
 #   python -I -X utf8 Surse/Tabara/v3/unelte/dimineata_bram.py --referinte FOLDER     referintele trimise modelului
 #
 # Desenele au ramas neatinse. Doar lumina e a lui: sta cu spatele la zare, deci e putin mai intunecat decat ceilalti
-# (LUMINA), iar inul si otelul, care ieseau albastrui, sunt aduse langa inul lui Vale (fara_albastru, de la Finn). Pe ploaie,
-# bratele goale iesisera mult mai palide decat in cea uscata: pielea() le coboara, doar pe ele.
+# (LUMINA), iar inul si otelul, care ieseau albastrui, sunt aduse langa inul lui Vale (fara_albastru, de la Finn). Bratele goale:
+# pe uscat bateau in roz-violet langa pielea celorlalti (aramie); pe ploaie iesisera mult mai palide decat pe uscat (pielea).
 import os
 import sys
 
@@ -28,6 +28,12 @@ BRATE = [[(148, 405), (200, 372), (300, 350), (372, 340), (425, 312), (500, 312)
           (340, 470), (255, 470), (225, 505), (205, 560), (170, 520), (146, 440)],
          [(1140, 405), (1085, 372), (985, 350), (912, 342), (858, 312), (765, 312), (760, 415), (800, 440), (880, 445),
           (940, 470), (1025, 470), (1058, 505), (1078, 560), (1112, 520), (1140, 440)]]
+# bratele, pumnii si ceafa, in imaginea finita uscata
+PIELE = [[(138, 112), (300, 104), (440, 110), (460, 112), (484, 120), (503, 132), (513, 150), (514, 178), (506, 205), (478, 213), (450, 219),
+          (420, 212), (392, 200), (345, 212), (300, 204), (268, 203), (232, 215), (204, 238), (180, 268), (174, 290), (138, 215)],
+         [(626, 131), (640, 121), (656, 112), (720, 106), (860, 108), (972, 138), (974, 232), (936, 292), (926, 252), (902, 222), (876, 207),
+          (850, 201), (814, 206), (780, 216), (740, 210), (702, 230), (664, 222), (657, 205), (642, 204), (628, 198), (616, 176), (615, 148)],
+         [(457, 224), (474, 217), (484, 229), (499, 230), (499, 237), (478, 244), (466, 251), (459, 243)]]
 
 
 def fara_foc(a, stins=0.7):
@@ -56,6 +62,20 @@ def pielea(a, lumina=0.84, rosu=1.20, galben=2.6):
     return D._cu_lab(a, lab)
 
 
+def aramie(a, galben=4.8):
+    """Pe imaginea finita uscata, doar pielea (fara maneca, basma si barba): galbenul ei urca langa al celorlalti; lumina si
+    rosul raman."""
+    m = np.zeros(a.shape[:2], np.uint8)
+    for z in PIELE:
+        cv2.fillPoly(m, [np.int32(z)], 1)
+    lab, al = D._lab(a), a[..., 3].astype(np.float32) / 255
+    p = cv2.GaussianBlur((m * D.E.lin(D._jur(lab[..., 1], al, 2.5), 3.3, 4.8)).astype(np.float32), (0, 0), 1.6)
+    lab[..., 2] += galben * p
+    o = D._cu_lab(a, lab)
+    o[p < 0.01] = a[p < 0.01]
+    return o
+
+
 def oglinda(cale):
     """Racita si intoarsa stanga-dreapta: capul, spre stanga, ca pe saltea."""
     return D.raceste(D.deschide(cale), lumina=1.0)[:, ::-1].copy()
@@ -74,7 +94,7 @@ def main():
     if len(sys.argv) > 2 and sys.argv[1] == "--referinte":
         return referinte(sys.argv[2])
     ploaie = {**SUB_NORI, "culoare": 1.25}
-    for nume, a in (("dimineata", fara_albastru(D.finit(D.original(USCAT), inalt=INALT, lumina=LUMINA, rece=0.3), 0.6)),
+    for nume, a in (("dimineata", aramie(fara_albastru(D.finit(D.original(USCAT), inalt=INALT, lumina=LUMINA, rece=0.3), 0.6))),
                     ("dimineata ploaie", fara_albastru(D.finit(pielea(D.original(PLOAIE)), inalt=INALT, clar_=0.1, **ploaie), 0.7))):
         D.salveaza(a, "bram", nume)
         if len(sys.argv) > 2 and sys.argv[1] == "--vezi":

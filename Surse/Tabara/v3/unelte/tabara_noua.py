@@ -2,9 +2,10 @@
 #
 #   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py planse [sector.txt]     cele cinci planse, in planse/
 #   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py joc <folder>            imaginile pentru Assets/Art/Tabara/Foc
-#   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py masoara [sector.txt]    cat acopera fiecare din ceilalti
-#   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py zori [cine] [folder]    tabara in zori, patru planse: padure si
-#                                       camp, uscat si pe ploaie; cine: "Vale,Finn" (fara: toti sase); folder: planse/
+#   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py masoara [sector.txt]    cat acopera fiecare din ceilalti, si dimineata
+#   python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py zori [cine] [folder] [sector.txt]    tabara in zori, patru planse:
+#                                       padure si camp, uscat si pe ploaie; cine: "Vale,Finn" (fara, sau toti: toti sase);
+#                                       folder: planse/
 #
 # Locurile, marimile si ordinea vin din randurile sector_tabara_loc= din Surse/Sector7/sector.txt (alt fisier: ca argument).
 # Desenul e facut ca in joc (TaberaNoptii.cs, TaberaNoptii.Foc.cs): spatiu liniar, intunericul de departe, lumina focului,
@@ -96,12 +97,26 @@ def salveaza(a, cale):
     Image.fromarray(np.round(np.clip(a, 0, 1) * 255).astype(np.uint8), "RGBA").save(cale, optimize=True)
 
 
+def dimineata_pentru_joc(cale):
+    """O imagine de dimineata, la 1024 latime si atat de inalta cat e pictata; peste 512, cu randuri goale deasupra, pana la 1024:
+    Unity comprima o imagine cu copii mai mici ale ei (mipmaps) doar daca laturile ii sunt puteri ale lui 2. Salteaua ramane
+    jos, pe acelasi rand, deci in joc se vede la fel, cu sau fara randurile goale."""
+    w, h = Image.open(cale).size
+    a = mic(cale, 1024, round(1024 * h / w))
+    return np.pad(a, (((512 if a.shape[0] <= 512 else 1024) - a.shape[0], 0), (0, 0), (0, 0)))
+
+
 def pentru_joc(folder):
-    """Imaginile din Assets/Art/Tabara/Foc: oamenii la 1024x512, umbra, fundalurile neatinse."""
+    """Imaginile din Assets/Art/Tabara/Foc: oamenii la 1024x512, cei de dimineata la 1024x512 sau 1024x1024, umbra, fundalurile
+    neatinse."""
     os.makedirs(folder, exist_ok=True)
     for nume, (id_, sursa) in OAMENI.items():
         for s, f in STARI.items():
             salveaza(mic(f"{sursa}/{f}.png", 1024, 512), f"{folder}/{id_}_{s}.png")
+        for ploaie in ("", "_ploaie"):
+            cale = f"{DIMINEATA[nume]}/dimineata{ploaie.replace('_', ' ')}.png"
+            if os.path.exists(cale):
+                salveaza(dimineata_pentru_joc(cale), f"{folder}/{id_}_dimineata{ploaie}.png")
     salveaza(umbra(), folder + "/umbra.png")
     for f in FUNDALURI:
         with open(f"{V3}/fundal/{f}.png", "rb") as a, open(f"{folder}/{f}.png", "wb") as b:
@@ -237,9 +252,9 @@ def zori(loc, teren, cine, ploua=False, ton=None):
     return Image.fromarray(np.round(srgb(b) * 255).astype(np.uint8)), masti
 
 
-def planse_zori(cine, folder):
+def planse_zori(cine, folder, sector=None):
     os.makedirs(folder, exist_ok=True)
-    loc = citeste(RAD + "/Surse/Sector7/sector.txt")
+    loc = citeste(sector or RAD + "/Surse/Sector7/sector.txt")
     for teren in ("padure", "camp"):
         for ploua in (False, True):
             im = zori(loc, teren, cine, ploua)[0]
@@ -266,7 +281,7 @@ def main():
     a = sys.argv[1:]
     if a and a[0] == "zori":
         cine = [x.strip() for x in a[1].split(",")] if len(a) > 1 and a[1] != "toti" else list(OAMENI)
-        return planse_zori(cine, a[2].rstrip("/") if len(a) > 2 else OUT)
+        return planse_zori(cine, a[2].rstrip("/") if len(a) > 2 else OUT, a[3] if len(a) > 3 else None)
     if not a or a[0] not in ("planse", "joc", "masoara"):
         print(__doc__ or open(__file__, encoding="utf-8").read().split("import os")[0])
         return
@@ -287,8 +302,8 @@ def masoara(loc):
     """Cat din fiecare om e ascuns de cei desenati dupa el, si cat de jos ajunge fiecare."""
     for teren in loc:
         for ploua in (False, True):
-            for stare in ("sta", "doarme"):
-                _, m = tabara(loc, teren, list(OAMENI), stare, ploua)
+            for stare in ("sta", "doarme", "dimineata"):
+                _, m = zori(loc, teren, list(OAMENI), ploua) if stare == "dimineata" else tabara(loc, teren, list(OAMENI), stare, ploua)
                 r = []
                 for i, (n, a) in enumerate(m):
                     sus = np.zeros((H, W), np.float32)

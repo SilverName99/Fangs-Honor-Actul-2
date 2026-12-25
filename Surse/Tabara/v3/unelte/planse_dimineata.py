@@ -2,6 +2,8 @@
 #
 #   python -I -X utf8 Surse/Tabara/v3/unelte/planse_dimineata.py Vale FISIER.jpg [ploaie] [camp]
 #   python -I -X utf8 Surse/Tabara/v3/unelte/planse_dimineata.py Vale FISIER.jpg amandoua [camp]     uscat si, dedesubt, pe ploaie
+#   python -I -X utf8 Surse/Tabara/v3/unelte/planse_dimineata.py toti FISIER.jpg       toti sase, cate un rand: seara, dimineata,
+#                                                                                      dimineata pe ploaie
 #
 # Doar imaginea finita a omului (dimineata.png, dimineata ploaie.png) si tabara_noua.py; nimic nu se schimba in ele.
 import os
@@ -13,6 +15,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dimineata_tabara as D                                    # noqa: E402
 import tabara_noua as T                                         # noqa: E402
 
+CE_FAC = {"Vale": ("își strânge cureaua cizmei, încă adormit", "la fel, cu mantaua și gluga"),
+          "Fratele Elian": ("se roagă, cu cădelnița mică în față", "sub manta, fără cădelniță"),
+          "Finn": ("se întinde și cască", "la fel, cu mantaua și gluga"),
+          "Roderick": ("își strânge ranița, gata înaintea tuturor", "la fel, cu mantaua și gluga"),
+          "Bram": ("își leagă basmaua la ceafă", "își trage gluga peste basma"),
+          "Tessa": ("își împletește coada", "îi leagă capătul, scos din glugă")}
 SCRIS = {"Vale": "Vale", "Fratele Elian": "Fratele Elian", "Finn": "Finn", "Roderick": "Roderick", "Bram": "Bram", "Tessa": "Tessa"}
 
 
@@ -57,11 +65,41 @@ def amandoua(cine, cale, teren="padure"):
     print(cale, o.size)
 
 
+def toti(cale):
+    marg, sus, fond, cerneala, stins = 26, 50, (44, 47, 56), (236, 220, 186), (178, 172, 160)
+    w = (2600 - 4 * marg) // 3
+    f, g = (ImageFont.truetype("C:/Windows/Fonts/" + x + ".ttf", 25) for x in ("georgiab", "georgia"))
+    randuri = []
+    for cine, (ce, uda) in CE_FAC.items():
+        im = [D.deschide(f"{T.OAMENI[cine][1]}/sta.png")] + [D.deschide(f"{T.DIMINEATA[cine]}/dimineata{x}.png") for x in ("", " ploaie")]
+        inalt = max(a.shape[0] for a in im)
+        h = round(w * inalt / D.W)
+        r = Image.new("RGB", (2600, sus + h + 14), fond)
+        d = ImageDraw.Draw(r)
+        for i, (a, titlu, vorba) in enumerate(zip(im, (SCRIS[cine] + ", seara", "Dimineața", "Pe ploaie"), ("", ": " + ce, ": " + uda))):
+            x = marg + i * (w + marg)
+            b = Image.new("RGBA", (D.W, inalt), D.FOND + (255,))
+            b.alpha_composite(Image.fromarray(a), (0, inalt - a.shape[0]))               # salteaua pe acelasi rand la toate trei
+            r.paste(b.convert("RGB").resize((w, h), Image.LANCZOS), (x, sus))
+            d.text((x + 2, 12), titlu, font=f, fill=cerneala)
+            d.text((x + 2 + d.textlength(titlu, font=f), 12), vorba, font=g, fill=stins)
+        randuri.append(r)
+    o = Image.new("RGB", (2600, sum(r.height for r in randuri) + marg), fond)
+    y = 6
+    for r in randuri:
+        o.paste(r, (0, y))
+        y += r.height
+    o.save(cale, quality=91, subsampling=0)
+    print(cale, o.size)
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit("cine si unde: planse_dimineata.py Vale FISIER.jpg [ploaie] [camp]")
     teren = "camp" if "camp" in sys.argv[3:] else "padure"
-    if "amandoua" in sys.argv[3:]:
+    if sys.argv[1] == "toti":
+        toti(sys.argv[2])
+    elif "amandoua" in sys.argv[3:]:
         amandoua(sys.argv[1], sys.argv[2], teren)
     else:
         plansa(sys.argv[1], sys.argv[2], "ploaie" in sys.argv[3:], teren)

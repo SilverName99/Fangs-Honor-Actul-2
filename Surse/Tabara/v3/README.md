@@ -2,6 +2,8 @@
 
 Cerut de autor pe 24 decembrie: câte 4 imagini pentru fiecare, ca ale lui Vale, fiecare cu locul și poziția lui la foc. Întâi Elian; apoi, după „Da, toți patru”, Finn, Roderick, Bram și arcașa. **Toate sunt gata și în joc** din 25 decembrie 2026: cum le folosește jocul scrie în `../README.md`, „Tabăra nouă, în joc”.
 
+Cerut de autor pe 25 decembrie: câte o imagine și **pentru dimineață**, ca să fie diferite de cele dinainte de culcare. Sunt gata pentru toți șase, fiecare și cu perechea ei pe ploaie: [`DIMINEATA.md`](DIMINEATA.md). Cum le arată jocul: `../README.md`, „Dimineața, fiecare la ale lui”.
+
 **Kaia și Ember** au doar imaginile vechi, luminate pentru focul nou de `unelte/kaia_tabara.py`: Kaia pleacă la Străjeri și nu merge acum cu grupul.
 
 ## Tabăra nouă, de privit
@@ -13,18 +15,22 @@ Cerut de autor pe 24 decembrie: câte 4 imagini pentru fiecare, ca ale lui Vale,
 - `tabara_noua_4_camp.png`: pe câmp;
 - `tabara_noua_5_trei.png`: doar Vale, Elian și Finn.
 
+Dimineața: `dimineata_toti.jpg` (toți șase: seara, dimineața, pe ploaie) și `<cine>_dimineata.jpg`.
+
 `locuri.png` și planșele `*_tabara*.png` ale fiecăruia sunt propuneri mai vechi, cu alte locuri.
 
 ## Fiecare, pe scurt
 
-Fiecare are patru imagini, `sta`, `sta ploaie`, `doarme`, `doarme ploaie`, în folderul lui; toate au 1774×887, cu fundal transparent și aceeași margine a saltelei.
+Fiecare are șase imagini, în folderul lui, toate cu fundal transparent și aceeași margine a saltelei:
+- `sta`, `sta ploaie`, `doarme`, `doarme ploaie`: 1774×887;
+- `dimineata`, `dimineata ploaie`: 1774 lățime și cât de înalte cere poziția (Finn, cu brațele ridicate, 1261).
 
-- **Vale**: în stânga focului, din profil, pe jumătate întins. Imaginile sunt ale autorului.
-- **Fratele Elian**: după foc, în dreapta, cu ceaiul în mâini. Mai jos, pe larg.
-- **Finn**: după foc, în stânga; cioplește o lingură. Doarme pe burtă, cu cuțitașul sub pernă. [`finn/RETETA.md`](finn/RETETA.md)
-- **Roderick**: în dreapta focului, din profil; își șterge sabia. Doarme rezemat de raniță. [`roderick/RETETA.md`](roderick/RETETA.md)
-- **Bram**: în față, în dreapta, cu spatele la noi; repară o platoșă. Doarme pe spate, cu toporul alături. [`bram/RETETA.md`](bram/RETETA.md)
-- **Arcașa (Tessa)**: în față, în stânga, pe jumătate din spate; se uită de-a lungul unei săgeți. Doarme pe o parte, cu fața la noi. Nu e încă în grup. [`arcasa/RETETA.md`](arcasa/RETETA.md)
+- **Vale**: în stânga focului, din profil, pe jumătate întins. Imaginile de seară și de somn sunt ale autorului. Dimineața își strânge cureaua cizmei. [`vale/RETETA.md`](vale/RETETA.md)
+- **Fratele Elian**: după foc, în dreapta, cu ceaiul în mâini. Dimineața se roagă, cu cădelnița mică în față. Mai jos, pe larg; dimineața, în [`elian/RETETA.md`](elian/RETETA.md)
+- **Finn**: după foc, în stânga; cioplește o lingură. Doarme pe burtă, cu cuțitașul sub pernă. Dimineața se întinde și cască. [`finn/RETETA.md`](finn/RETETA.md)
+- **Roderick**: în dreapta focului, din profil; își șterge sabia. Doarme rezemat de raniță. Dimineața își strânge ranița, gata înaintea tuturor. [`roderick/RETETA.md`](roderick/RETETA.md)
+- **Bram**: în față, în dreapta, cu spatele la noi; repară o platoșă. Doarme pe spate, cu toporul alături. Dimineața își leagă basmaua. [`bram/RETETA.md`](bram/RETETA.md)
+- **Arcașa (Tessa)**: în față, în stânga, pe jumătate din spate; se uită de-a lungul unei săgeți. Doarme pe o parte, cu fața la noi. Dimineața își împletește coada. Nu e încă în grup. [`arcasa/RETETA.md`](arcasa/RETETA.md)
 - **Fundalurile**: pădurea și câmpul, cu focul aprins, stins, pe ploaie și pe ploaie fără foc, doar cu focul și oala. [`fundal/RETETA.md`](fundal/RETETA.md)
 
 ## Fratele Elian: ce e gata
@@ -95,19 +101,20 @@ Sunt în `Surse/Sector7/sector.txt`, rândurile `sector_tabara_loc=`, și sunt s
 
 | | pădure | câmp |
 |---|---|---|
-| Finn | 676, 492, 322 | 628, 506, 340 |
+| Finn | 694, 492, 322 | 646, 506, 340 |
 | Fratele Elian | 1308, 524, 354 | 1276, 538, 369 |
 | *focul* | 1020, 578 | 960, 592 |
 | Roderick | 1614, 584, 431 | 1576, 598, 442 |
-| Vale | 560, 600, 451 | 506, 612, 459 |
+| Vale | 548, 600, 451 | 494, 612, 459 |
 | Arcașa (Tessa) | 706, 706, 558 | 674, 712, 552 |
 | Bram | 1330, 706, 558 | 1280, 712, 552 |
 
 - **Scara**: inelul de pietre are cam un metru, salteaua 1,9 m; cine stă mai departe iese mai mic. Finn e cu 3% mai mare, iar cei doi din față cu 5% mai mici decât ar cere socoteala, ca să nu-i acopere pe ceilalți.
-- **Cât se acoperă**: cel mult 20% din cineva (capătul gol al saltelei lui Elian, după Bram). Fețele, focul și oala rămân libere. Toți stau deasupra panoului, care începe la rândul 724.
+- **Finn și Vale** s-au depărtat puțin unul de altul cu pachetul `DIMINEATA` (înainte, mijlocul saltelei era la 676 și 628, respectiv 560 și 506): dimineața, aplecat peste cizmă, Vale avea fața chiar peste sulul lui Finn.
+- **Cât se acoperă**: cel mult 20% din cineva (capătul gol al saltelei lui Elian, după Bram). Fețele, focul și oala rămân libere. Toți stau deasupra panoului, care începe la rândul 724. Dimineața, brațele ridicate ale lui Bram acoperă cam o treime din Elian (35% în pădure, 30% pe câmp): fața și mâinile lui se văd, cădelnița nu.
 - **Kaia și Ember**, cu imaginile vechi, ar sta pe locul arcașei; nu merg amândouă deodată.
 
-`unelte/tabara_noua.py`: `planse` face planșele, `masoara` spune cât se acoperă fiecare, `joc <folder>` scrie imaginile pentru joc (1024×512, plus umbra de sub saltea și fundalurile).
+`unelte/tabara_noua.py`: `planse` face planșele, `zori` desenează tabăra în zori, `masoara` spune cât se acoperă fiecare, `joc <folder>` scrie imaginile pentru joc: 1024×512, cele de dimineață mai înalte la 1024×1024, cu rânduri goale deasupra; plus umbra de sub saltea și fundalurile.
 
 ## Creditele
 
@@ -120,9 +127,10 @@ Sunt în `Surse/Sector7/sector.txt`, rândurile `sector_tabara_loc=`, și sunt s
 | Arcașa | 8 |
 | Fundalurile | 2,25 |
 | Fundalurile pe ploaie, fără foc (25 decembrie; 4,5 pe cele păstrate) | 5,25 |
-| **Total** | **51** |
+| Dimineața, uscat și pe ploaie (25 decembrie; toate 12 păstrate) | 24 |
+| **Total** | **75** |
 
-Așezarea la foc, umbrele și planșele sunt din cod, fără credite. Registrele: `_teste/revizie/implementare/credite_elian_hangita.md` și `credite_tabara_*.md`.
+Așezarea la foc, umbrele și planșele sunt din cod, fără credite. Registrele: `_teste/revizie/implementare/credite_elian_hangita.md`, `credite_tabara_*.md` și `credite_dimineata.md`.
 
 ## Prompturile lui Elian, întregi
 

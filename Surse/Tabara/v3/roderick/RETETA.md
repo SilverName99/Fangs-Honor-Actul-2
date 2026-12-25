@@ -164,12 +164,15 @@ Ce a ajutat:
 
 Amândouă sunt de la prima încercare. Fața e a lui, mâinile sunt întregi, cureaua trece printr-un inel al raniței și nu se termină în aer, sunt două picioare și două cizme. Cea pe ploaie cade peste cea uscată cu cel mult 2,5 pixeli abatere (din 1774), adică sub un pixel în joc.
 
-Din cod, fără credite, pe originalul uscat (deci și ploaia, făcută din el, le are):
+Din cod, fără credite, pe originalul uscat. Ploaia, pictată din el, le are și ea, în afară de tâmplă și de capătul din dreapta al saltelei, îndreptate mai târziu (acolo nu se vedeau):
 - **Capul la 95%**: fața era cât cea de seară, dar părul ieșise prea bogat la spate.
-- **Părul**, violet ca în marginea albastră a nopții: din nou șaten închis, cu tâmpla cenușie.
+- **Părul**, violet ca în marginea albastră a nopții: din nou șaten închis.
 - **Lama**, scurtată cu 42 de pixeli: vârful atingea pătura împăturită. Acum se termină în aer.
-- **Capătul din stânga al saltelei** mai ținea galbenul focului: aceeași lână ca la mijloc.
-- **Albastrul nopții** de pe fața din dreapta a raniței: stins.
+- **Tâmpla** bătea în albastru lângă ureche: acum are căruntul bărbii.
+- **Salteaua**: capătul din stânga mai ținea galbenul focului, cel din dreapta, albastrul nopții. Acum e aceeași lână peste tot. La fel, albastrul de pe fața din dreapta a raniței.
+
+Pe ploaie, tot din cod: **lama trecea pe deasupra mantalei** și intra într-o cută, de parcă o străpungea, deși sabia e la șoldul celălalt. Bucata aceea e acoperită acum cu mantaua de mai sus, de-a lungul acelorași cute (`lama_sub_manta`), iar lama iese din spatele ei.
+
 - **Lumina**: uscat, cifrele comune, puțin mai închis (`lumina=0.88`). Pe ploaie, aceleași cifre ca la Elian (`SUB_NORI`, în `../unelte/dimineata_elian.py`).
 
 **De știut:** garda sabiei nu se vede: e pe șoldul stâng, dincolo de el. Bram îl acoperă doar 1%.
