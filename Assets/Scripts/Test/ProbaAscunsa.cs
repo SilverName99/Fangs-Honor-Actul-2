@@ -636,6 +636,8 @@ namespace FangsHonor.Test
             yield return Cadre(5);
             Judeca("the menu in a fight", !sta ? "Esc did not open it over a fight standing still" : MeniulJocului.Deschis != null || Time.timeScale == 0f ? "after it the fight does not go on" : null);
 
+            yield return LovituraPregatita();
+
             yield return Apasa(Key.F3);
             yield return Cadre(10);
             yield return Captura("F3");
@@ -849,6 +851,33 @@ namespace FangsHonor.Test
             float t = Time.realtimeSinceStartup;
             while (Time.realtimeSinceStartup < t + 2f) yield return null;
             Scrie($"      {unde}: {(Time.frameCount - de) / (Time.realtimeSinceStartup - t):0} frames a second");
+        }
+
+        // At the bridge, ours wait till Zdrobitorul has his hammer up and the boar has shown its line, on a turn of ours: the
+        // medallions, the red rings, the line on the ground. (F3 is then looked at over this fight.)
+        IEnumerator LovituraPregatita()
+        {
+            const string scena = "Test_LuptaPod";
+            var lista = ListaLuptatori.Incarca();
+            List<FisaLuptator> Fise(List<FisaLuptator> din, params string[] cine) => cine.Select(n => din.Find(f => f != null && f.nume == n)).ToList();
+            AsezareLupta.Cerut = (Fise(lista.aliati, "Vale", "Fratele Elian", "Finn"), Fise(lista.inamici, "Zdrobitorul", "Mistreț"));
+            AsezareLupta.CerutLocuri = new[] { 0, 3, 2 };
+            AsezareLupta.CerutLocuriInamici = new[] { 0, 2 };
+            SceneManager.LoadScene(scena);
+            yield return Asteapta(scena, 30);
+            bool Gata() => AlNostru() && FindAnyObjectByType<AsezareLupta>() is { } a && a.inamiciPusi.Count == 2 && a.inamiciPusi.TrueForAll(l => l.Pregatita != null);
+            float pana = Time.realtimeSinceStartup + Mathf.Clamp(Ramase - 40f, 5f, 15f);
+            Time.timeScale = 4f;
+            while (m_Deschisa && !Gata() && Time.realtimeSinceStartup < pana)
+            {
+                if (AlNostru() && typeof(LuptaPeRunde).GetField("m_DeFacut", BF)?.GetValue(FindAnyObjectByType<LuptaPeRunde>()) == null)
+                    FindAnyObjectByType<InterfataLupta>().laAsteapta();
+                yield return Cadre(4);
+            }
+            Time.timeScale = 1f;
+            yield return Cadre(40);
+            Judeca("two heavy blows announced", Gata() ? null : "neither the hammer nor the boar's line, or no turn of ours");
+            yield return Captura("lupta_pregatita");
         }
 
         static bool AlNostru()

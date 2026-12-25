@@ -77,6 +77,24 @@ namespace FangsHonor.Interfata
             foreach (var kv in m_Pregatiri) kv.Value.rt.gameObject.SetActive(vede && kv.Key.Viu && kv.Key.Pregatita != null);
             if (asezare != null) IneleleAmenintatilor();
             PunePregatite();
+            CarteaDinNou();
+        }
+
+        string m_CarteaScrisa;   // how the one under the mouse was when his card was written
+
+        /// <summary>The mouse often rests on somebody while he changes with no strike in between (he raises his hammer, he loses
+        /// his turn, his grudge goes to another): his card is then written again. (A strike takes the mouse off him, and he is
+        /// looked at anew after it.)</summary>
+        void CarteaDinNou()
+        {
+            var l = m_SubMouse;
+            if (l == null || m_Clipire) { m_CarteaScrisa = null; return; }
+            string cine = l.GetHashCode() + "|";
+            string acum = cine + $"{l.viata} {l.Armura} {(l.ranitDe != null ? l.ranitDe.GetHashCode() : 0)} {(l.ochit != null ? l.ochit.GetHashCode() : 0)} "
+                        + string.Join(",", l.stari.ConvertAll(s => $"{s.efect} {s.tarie} {s.runde}"));
+            string scrisa = m_CarteaScrisa;
+            m_CarteaScrisa = acum;
+            if (scrisa != null && scrisa != acum && scrisa.StartsWith(cine, System.StringComparison.Ordinal)) MouseLa(l.Viu ? l : null);   // (not at the first: it has just been written)
         }
 
         /// <summary>A heavy blow made ready: its sign over him, and whom it would strike now (a guard or a wall takes it for
