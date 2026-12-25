@@ -6,7 +6,7 @@ namespace FangsHonor.Sat
     /// <summary>
     /// The road's journal (interfata_actul2.md: "eventual și un jurnal al drumului, ce s-a întâmplat, zi cu zi"):
     /// written by itself as the group goes, the setting out and the arrivals, the nights in the camp, what happened on
-    /// the road and the fights. The book shows it, day by day. Kept while the game runs (no saves yet).
+    /// the road and the fights. The book shows it, day by day.
     /// </summary>
     public static class JurnalulDrumului
     {
@@ -17,7 +17,7 @@ namespace FangsHonor.Sat
             public string text;
         }
 
-        static readonly List<Intrare> s_Intrari = new List<Intrare>();
+        [Salvat] static readonly List<Intrare> s_Intrari = new List<Intrare>();
 
         public static IReadOnlyList<Intrare> Intrari => s_Intrari;
 

@@ -51,7 +51,7 @@ namespace FangsHonor.Lupta
         [Tooltip("Petele de sânge din lovitură, mate, ca în DD (generate; Tools/img/pete_sange.py): 0-1 și 6-7 mari, 2-3 și 8-9 medii, restul stropi mici.")]
         public Sprite[] pete = new Sprite[0];
 
-        static EfecteLumina s_Toate;
+        [Uitat("a file of the game")] static EfecteLumina s_Toate;
         static Sprite s_Halou, s_Scanteie;
 
         /// <summary>The asset in Resources (null if it was not made yet: the fight then shows no light).</summary>

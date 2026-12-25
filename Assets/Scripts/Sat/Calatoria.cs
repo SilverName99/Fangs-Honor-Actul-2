@@ -19,13 +19,13 @@ namespace FangsHonor.Sat
     public static class Calatoria
     {
         /// <summary>The way being walked (null = none).</summary>
-        public static HartaSectorului.Plan Plan { get; private set; }
+        [field: Salvat] public static HartaSectorului.Plan Plan { get; private set; }
 
         /// <summary>How many hours of the way are walked.</summary>
-        public static float Mers { get; private set; }
+        [field: Salvat] public static float Mers { get; private set; }
 
         /// <summary>The next night's stop (an index into the plan's stops).</summary>
-        public static int Popas { get; private set; }
+        [field: Salvat] public static int Popas { get; private set; }
 
         /// <summary>The sector's picture by day and by night (the road's small map shows it).</summary>
         public static Sprite HartaZi, HartaNoapte;
@@ -40,7 +40,7 @@ namespace FangsHonor.Sat
         /// <summary>The open field's flames alone, drawn over those sitting behind the fire (and where they are, in the
         /// 1920×1080 picture).</summary>
         public static Sprite TaberaCampFlacara;
-        public static Rect TaberaCampFlacaraLoc = new Rect(805f, 405f, 300f, 250f);
+        [Uitat("filled by the sector's map when it opens")] public static Rect TaberaCampFlacaraLoc = new Rect(805f, 405f, 300f, 250f);
         public static AudioClip TaberaPloaie;
 
         /// <summary>The open field's tripod with its pot, over the flames; the soft shadow under a bedroll.</summary>
@@ -48,35 +48,39 @@ namespace FangsHonor.Sat
 
         /// <summary>Each of the group at the camp (asked by the author): sitting at the fire, in the rain, about to
         /// fall asleep, asleep, asleep in the rain.</summary>
-        public static readonly List<OmLaTabara> OameniTabara = new List<OmLaTabara>();
+        [Uitat("filled by the sector's map when it opens")] public static readonly List<OmLaTabara> OameniTabara = new List<OmLaTabara>();
 
         /// <summary>The camp's icons by name (the chores and the camp abilities, ink on parchment).</summary>
         public static readonly Dictionary<string, Sprite> IconiteTabara = new Dictionary<string, Sprite>();
 
         /// <summary>The scene of the sector's map (to go back to it).</summary>
-        public static string ScenaHartii;
+        [Uitat("filled by the sector's map when it opens")] public static string ScenaHartii;
 
         /// <summary>The road seen up close for each kind of land (padure → its scene).</summary>
-        public static readonly Dictionary<string, string> Drumuri = new Dictionary<string, string>();
+        [Uitat("filled by the sector's map when it opens")] public static readonly Dictionary<string, string> Drumuri = new Dictionary<string, string>();
 
         /// <summary>The fight's scene for each kind of land (padure → Test_LuptaPadure).</summary>
-        public static readonly Dictionary<string, string> Lupte = new Dictionary<string, string>();
+        [Uitat("filled by the sector's map when it opens")] public static readonly Dictionary<string, string> Lupte = new Dictionary<string, string>();
 
         /// <summary>What happens on the road (Surse/Drum/evenimente.txt): PROVISIONAL, proposed by Claude.</summary>
-        public static readonly List<Eveniment> Evenimente = new List<Eveniment>();
+        [Uitat("filled by the sector's map when it opens")] public static readonly List<Eveniment> Evenimente = new List<Eveniment>();
 
         /// <summary>How often something happens, per hour of walking (at most once a day).</summary>
-        public static float Sansa = 0.06f;
+        [Uitat("filled by the sector's map when it opens")] public static float Sansa = 0.06f;
 
         /// <summary>The next event, at once (tests: F2, a check).</summary>
-        public static string Fortat;
+        [Uitat("for tests")] public static string Fortat;
 
         /// <summary>What there still is to tell once back from a fight, on Act 1's small panel (null = nothing): only what the
         /// fight's own page has not said (the bridge won, a blow learned), never the loot or the hours a second time.</summary>
-        public static string Rezultat;
+        [Salvat] public static string Rezultat;
 
-        static int s_ZiuaUltimului;
-        static string s_Ultimul, s_Revenire;
+        /// <summary>The way was just read from a save, in the morning of a camp: the map says where the group is before it walks on.</summary>
+        [Uitat("of the reading itself")] public static bool Reluat;
+
+        [Salvat] static int s_ZiuaUltimului;
+        [Salvat] static string s_Ultimul;
+        [Uitat("of the fight under way: nothing is saved in one")] static string s_Revenire;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
@@ -92,10 +96,22 @@ namespace FangsHonor.Sat
             Rezultat = Fortat = null;
             s_ZiuaUltimului = -1;
             s_Ultimul = s_Revenire = null;
-            s_Noaptea = s_Surprinsi = Mars = false;
+            s_Prevazut = null;
+            s_PrevazutZiua = s_Liber = -1;
+            s_PrevazutMers = 0f;
+            s_Noaptea = s_Surprinsi = Mars = Reluat = false;
             s_SemnVictorie = s_TextVictorie = s_TextInfrangere = s_CuCine = null;
             s_Prada = null;
             s_Pod = null;
+        }
+
+        // Read from a save: a way that is not whole is no way (the group stands where it set out from).
+        [DupaIncarcare]
+        static void DupaSalvare()
+        {
+            if (Plan != null && (Plan.spre == null || Plan.puncte == null || Plan.puncte.Count < 2 || Plan.oreMers <= 0f)) Plan = null;
+            Popas = Plan != null ? Mathf.Clamp(Popas, 0, Plan.popasuri.Count) : 0;
+            Reluat = Plan != null;
         }
 
         public static bool Activa => Plan != null;
@@ -130,7 +146,7 @@ namespace FangsHonor.Sat
 
         /// <summary>The group marches on after dark to the end of the way, with no more camps (chosen at dusk, when
         /// little is left: decided by the author, 23 December 2026).</summary>
-        public static bool Mars { get; private set; }
+        [field: Salvat] public static bool Mars { get; private set; }
 
         /// <summary>At tonight's stop, with the end of the way near: how many hours of walking are left, when the player
         /// may choose between the camp and the march (0 = the camp comes, with no question). Only in the evening, and
@@ -183,9 +199,9 @@ namespace FangsHonor.Sat
 
         /// <summary>Tomorrow's event, foreseen tonight (Finn's Iscoada, Kaia's Citește urmele): it will come, after
         /// <see cref="s_PrevazutMers"/> hours of walking; until then nothing else comes that day.</summary>
-        static string s_Prevazut;
-        static int s_PrevazutZiua = -1, s_Liber = -1;
-        static float s_PrevazutMers;
+        [Salvat] static string s_Prevazut;
+        [Salvat] static int s_PrevazutZiua = -1, s_Liber = -1;
+        [Salvat] static float s_PrevazutMers;
 
         /// <summary>
         /// What waits on the road on day <paramref name="ziua"/> (tomorrow), decided now so that what was seen comes
@@ -696,7 +712,7 @@ namespace FangsHonor.Sat
         /// fight's scene of the land it walks through; afterwards back to <paramref name="revenire"/>, the walk going on.
         /// </summary>
         /// <summary>The fight is the night's: wolves on the camp (asked by the author). Afterwards it is dawn.</summary>
-        static bool s_Noaptea;
+        [Uitat("of the fight under way")] static bool s_Noaptea;
 
         /// <summary>Wolves on the camp at night: <paramref name="surprinsi"/> when nobody kept watch (they take more
         /// damage the first rounds; PROVISIONAL). Back to <paramref name="revenire"/> at dawn.</summary>
@@ -717,16 +733,16 @@ namespace FangsHonor.Sat
             return false;
         }
 
-        static bool s_Surprinsi;
-        static float s_ZoriNoptii;
+        [Uitat("of the fight under way")] static bool s_Surprinsi;
+        [Uitat("of the fight under way")] static float s_ZoriNoptii;
 
         /// <summary>The sign set by a victory, and what is said after it, either way (the garrison at the bridge).</summary>
-        static string s_SemnVictorie, s_TextVictorie, s_TextInfrangere;
+        [Uitat("of the fight under way")] static string s_SemnVictorie, s_TextVictorie, s_TextInfrangere;
 
         /// <summary>Whom the fight is with, for the journal and the page ("3 lupi cenușii", "garnizoana de la pod"), and
         /// what it gives when won.</summary>
-        static string s_CuCine;
-        static Prada.Ce s_Prada;
+        [Uitat("of the fight under way")] static string s_CuCine;
+        [Uitat("of the fight under way")] static Prada.Ce s_Prada;
 
         /// <summary>A fight at the garrison's bridge (HartaSectorului.LaBariera): how it was begun.</summary>
         public class LaPod
@@ -737,7 +753,7 @@ namespace FangsHonor.Sat
             public bool rupta;
         }
 
-        static LaPod s_Pod;
+        [Uitat("of the fight under way")] static LaPod s_Pod;
 
         public static bool Lupta(string cine, string revenire, string teren = null, string semnVictorie = null,
                                  string textVictorie = null, string textInfrangere = null, string cuCine = null,
@@ -935,6 +951,11 @@ namespace FangsHonor.Sat
                 Rezultat = Rezultat != null ? Rezultat + "\n\n" + invatat : invatat;
                 r.text += $"\n<i>{LectiaLuiRoderick.Invatat}</i>";
             }
+            // it is dawn, or the bridge has fallen, or only its barrier: a moment to keep, once back on the map or the road (with
+            // this news still to be read)
+            if (noaptea || r.fel == SfarsitLupta.Infrangere) Salvare.Cere("dawn after a fight");
+            else if (r.fel == SfarsitLupta.Retragere) Salvare.Cere("back from the bridge, its barrier down");
+            else if (victorie && !string.IsNullOrEmpty(s_SemnVictorie)) Salvare.Cere("won: " + s_SemnVictorie);
 
             foreach (var o in r.oameni)
             {

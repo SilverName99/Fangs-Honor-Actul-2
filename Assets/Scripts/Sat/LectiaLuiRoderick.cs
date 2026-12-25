@@ -70,9 +70,9 @@ namespace FangsHonor.Sat
 
         // ----------------------------------------------------------------
 
-        static int s_Pas;          // which of the three steps he is at
-        static float s_Inceput;    // the hour it began at (hours since the first day's midnight)
-        static string s_Inapoi;    // the village's scene
+        [Uitat("of the lesson under way")] static int s_Pas;          // which of the three steps he is at
+        [Uitat("of the lesson under way")] static float s_Inceput;    // the hour it began at (hours since the first day's midnight)
+        [Uitat("of the lesson under way")] static string s_Inapoi;    // the village's scene
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()

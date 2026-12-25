@@ -23,7 +23,7 @@ namespace FangsHonor.Sat
     {
         /// <summary>The camp is on the screen (the map's icon hides under it).</summary>
         public static bool Deschisa => s_Cate > 0;
-        static int s_Cate;
+        [Uitat("which window is open now")] static int s_Cate;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void UitaDeschisa() => s_Cate = 0;

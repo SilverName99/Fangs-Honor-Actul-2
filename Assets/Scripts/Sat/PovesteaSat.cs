@@ -9,14 +9,14 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// What has happened so far in the story: signs set by the talks and the road ("vorbit_kaia", "ajuns_satuc", "cal"),
-    /// read by the talks, the missions and the inventory (the saddles). Kept while the game runs.
+    /// read by the talks, the missions and the inventory (the saddles).
     /// </summary>
     public static class Povestea
     {
-        static readonly HashSet<string> s_Semne = new HashSet<string>();
+        [Salvat] static readonly HashSet<string> s_Semne = new HashSet<string>();
 
         /// <summary>The day each sign was last set on (the things done once a day: Miriam's bread, a day's work).</summary>
-        static readonly Dictionary<string, int> s_Ziua = new Dictionary<string, int>();
+        [Salvat] static readonly Dictionary<string, int> s_Ziua = new Dictionary<string, int>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
@@ -244,7 +244,7 @@ namespace FangsHonor.Sat
         public static PovesteaSat Instanta { get; private set; }
 
         /// <summary>A talk is open (the village waits for it).</summary>
-        public static bool Deschisa { get; private set; }
+        [field: Uitat("which window is open now")] public static bool Deschisa { get; private set; }
 
         PanouEveniment m_Panou;
 

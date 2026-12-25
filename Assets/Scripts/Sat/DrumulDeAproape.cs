@@ -211,6 +211,7 @@ namespace FangsHonor.Sat
             yield return null;   // the scene's time takes the hour handed over first
             var mz = TimpSat.Momentul;
             if (mz != null) Calatoria.Reprogrameaza(mz.OraTotala);
+            Salvare.DacaSACerut();   // the dawn after a night's fight
             if (Calatoria.Rezultat != null)
             {
                 m_Ui.Veste("După luptă", Calatoria.Rezultat);   // it stays until it is read, and the walk waits for it (as on the map)
@@ -251,6 +252,7 @@ namespace FangsHonor.Sat
                         while (mz.OraSeMisca) yield return null;
                     }
                     yield return tab.Iesi();
+                    Salvare.Acum("a camp's morning");
                     m_Mica.gameObject.SetActive(true);
                     Ocupat(false);
                     Opriti(false);

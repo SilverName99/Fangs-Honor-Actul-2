@@ -11,7 +11,7 @@ namespace FangsHonor.Lupta
     /// for sure; the player chooses who else (decided by the author, 19 December 2026): Roderick and Bram may come only
     /// as far as the hamlet, then go back to guard Baum (PROVISIONAL); Kaia has left for the Wardens. The rations are
     /// made in Baum from the inventory (Sat/Ratia.cs), so the group starts with none. PROVISIONAL: rested, 42 coins, the
-    /// convoy about 60 days away on day 1 (jocul_nou.md, „Socoteala zilelor”). Back to its start at each Play.
+    /// convoy about 60 days away on day 1 (jocul_nou.md, „Socoteala zilelor”).
     /// </summary>
     public static class Grupul
     {
@@ -108,10 +108,10 @@ namespace FangsHonor.Lupta
         /// <summary>The most in a group (decided by the author).</summary>
         public const int Maxim = 6;
 
-        static List<Membru> s_Membri;
+        [Salvat] static List<Membru> s_Membri;
 
         /// <summary>Who came only as far as a place, and goes back from it (Roderick and Bram: to the hamlet).</summary>
-        static readonly Dictionary<string, string> s_PanaLa = new Dictionary<string, string>();
+        [Salvat] static readonly Dictionary<string, string> s_PanaLa = new Dictionary<string, string>();
 
         public static bool InGrup(string nume) => Membri.Any(m => m.fisa != null && m.fisa.nume == nume);
 
@@ -160,24 +160,24 @@ namespace FangsHonor.Lupta
 
         /// <summary>How much each one trusts Vale, 0..5 (PROVISIONAL, proposed by Claude, until Act 1's trust is carried
         /// over); the camp raises it (Vale's Vorba bună, Roderick's story).</summary>
-        public static readonly Dictionary<string, int> Incredere = new Dictionary<string, int>();
+        [Salvat] public static readonly Dictionary<string, int> Incredere = new Dictionary<string, int>();
         public const int IncredereMax = 5;
 
         public static int IncredereaLui(string nume) => Incredere.TryGetValue(nume, out var v) ? v : nume == "Fratele Elian" ? 3 : nume == "Finn" ? 4 : 2;
 
         public static void CresteIncrederea(string nume, int cat) => Incredere[nume] = Mathf.Clamp(IncredereaLui(nume) + cat, 0, IncredereMax);
 
-        public static int Ratii = 0;
-        public static int Monede = 42;
+        [Salvat] public static int Ratii = 0;
+        [Salvat] public static int Monede = 42;
 
         /// <summary>The firewood carried, in armfuls: one burns each night at the camp (PROVISIONAL: 2 at the start).</summary>
-        public static int Lemne = 2;
+        [Salvat] public static int Lemne = 2;
         public const int ZileConvoiLaStart = 60;
 
         /// <summary>The fight items the group carries, by name, once their number has changed in this game; before that,
         /// as many as the items' file gives at the start. The file itself (ObiecteGrup) only says what an item is: it is
         /// never written while playing.</summary>
-        static readonly Dictionary<string, int> s_Obiecte = new Dictionary<string, int>();
+        [Salvat] static readonly Dictionary<string, int> s_Obiecte = new Dictionary<string, int>();
 
         public static int CateObiecte(ObiecteGrup.Obiect o) => o == null ? 0 : s_Obiecte.TryGetValue(o.nume, out var n) ? n : o.cate;
 
@@ -196,6 +196,17 @@ namespace FangsHonor.Lupta
             Ratii = 0;
             Monede = 42;
             Lemne = 2;
+        }
+
+        // Read from a save: one whose sheet is no longer in the game can't come along, and nobody has more health than his
+        // sheet gives him now (its numbers may have changed since).
+        [DupaIncarcare]
+        static void DupaSalvare()
+        {
+            if (s_Membri == null) return;
+            s_Membri.RemoveAll(m => m?.fisa == null);
+            foreach (var m in s_Membri) m.viata = Mathf.Min(m.viata, m.ViataMax);
+            if (s_Membri.Count == 0) s_Membri = null;   // (nobody left: as at the start)
         }
 
         public static IReadOnlyList<Membru> Membri

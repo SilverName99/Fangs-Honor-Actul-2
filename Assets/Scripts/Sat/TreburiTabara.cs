@@ -60,7 +60,7 @@ namespace FangsHonor.Sat
             public bool vegheaza;     // awake at night: tired the next day
         }
 
-        public static readonly Dictionary<Treaba, Info> Toate = new Dictionary<Treaba, Info>
+        [Uitat("a table")] public static readonly Dictionary<Treaba, Info> Toate = new Dictionary<Treaba, Info>
         {
             [Treaba.Lemne] = new Info { nume = "Adună lemne", icon = "Lemne", cum = "Adună lemne pentru foc înainte de întuneric. Fără foc, odihna e mai slabă, iar fiarele găsesc tabăra mai ușor." },
             [Treaba.Straja] = new Info { nume = "Stă de strajă", icon = "Straja", paza = 1, vegheaza = true, cum = "Veghează o parte din noapte: scade șansa unui atac. De oboseală, a doua zi țintește mai prost." },
@@ -81,7 +81,7 @@ namespace FangsHonor.Sat
         };
 
         /// <summary>Each one's two camp abilities (decided by the author). The archer's: later.</summary>
-        public static readonly Dictionary<string, Treaba[]> Abilitati = new Dictionary<string, Treaba[]>
+        [Uitat("a table")] public static readonly Dictionary<string, Treaba[]> Abilitati = new Dictionary<string, Treaba[]>
         {
             ["Vale"] = new[] { Treaba.VorbaBuna, Treaba.UltimulDeStraja },
             ["Fratele Elian"] = new[] { Treaba.Oblojirea, Treaba.Musetel },
@@ -121,19 +121,19 @@ namespace FangsHonor.Sat
         // ---------------------------------------------------------------- tomorrow
 
         /// <summary>Not caught unprepared tomorrow: by any fight (Iscoada), by beasts (Citește urmele).</summary>
-        public static bool Pregatiti, PregatitiFiare;
+        [Salvat] public static bool Pregatiti, PregatitiFiare;
 
         /// <summary>Courage tomorrow (Roderick's story), sharpened blades (Bram's Ascuțirea).</summary>
-        public static bool Curaj, Ascutit;
+        [Salvat] public static bool Curaj, Ascutit;
 
         /// <summary>Tests: the wolves come tonight, whatever the chance.</summary>
-        public static bool Fortat;
+        [Uitat("for tests")] public static bool Fortat;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita() => Pregatiti = PregatitiFiare = Curaj = Ascutit = s_CeaiDimineata = Fortat = false;
 
         // Elian's tea is for the morning: when the wolves come, it is drunk after the fight
-        static bool s_CeaiDimineata;
+        [Salvat] static bool s_CeaiDimineata;
 
         /// <summary>The morning after the wolves: the tea made for it, if any (true), takes away the poison, the bleeding and
         /// the tiredness, those of the night's fight too.</summary>

@@ -26,7 +26,7 @@ namespace FangsHonor.Sat
         public FangsHonor.Lupta.ObiecteGrup obiecte;
 
         // the last ones known (the road's scenes have none of their own)
-        static FangsHonor.Lupta.ObiecteGrup s_Obiecte;
+        [Uitat("a file of the game")] static FangsHonor.Lupta.ObiecteGrup s_Obiecte;
 
         static Color Crem => new Color(0.95f, 0.9f, 0.8f);
         static Color Auriu => new Color(1f, 0.84f, 0.5f);
@@ -57,7 +57,7 @@ namespace FangsHonor.Sat
         string m_HartaSpre, m_HartaTitlu, m_HartaFisa;
 
         /// <summary>Tests: the mouse is here (screen pixels), not where the real one is.</summary>
-        public static Vector2? MouseTest;
+        [Uitat("for tests")] public static Vector2? MouseTest;
 
         // Play starts without reloading the scripts: a test's mouse must not stay for the next Play.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -652,6 +652,7 @@ namespace FangsHonor.Sat
             }
             Mesaj("Dormi", $"Ai dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. Convoiul orcilor mai are cam {HartaSectorului.Cate(FangsHonor.Lupta.Grupul.ZileConvoi(trezire), "zi", "zile")}.");
             mz.AvanseazaOra(ore, Mathf.Clamp(ore * 0.25f, 1f, 3f));
+            Salvare.Acum("slept");
         }
 
         float m_DeLuatPeste = -1f;

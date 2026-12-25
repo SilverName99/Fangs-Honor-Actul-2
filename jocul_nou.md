@@ -619,16 +619,21 @@ Decis de autor:
   - **Înainte de clic** se vede dacă o stare se prinde: „Dezmeticire: nu prinde”, „Armura poate ține: fără sângerare”.
   - **Un inamic se alege** și cu un clic pe bara lui de viață sau pe fața lui din rândul rundei. Doi doborâți deodată cad împreună.
 - **Meniul de pornire și meniul din joc** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`):
-  - **Jocul pornește în scena „Meniu”**, făcută ca meniul Actului 1: masa, cartea închisă, pergamentul cu „Fangs&Honor”, „Actul II” și „Drumul spre Altaris” (subtitlul e de verificat), cu „Joc nou”, „Opțiuni”, „Ieșire” și muzica de meniu a Actului 1.
-  - **„Joc nou”** pune toată starea la început și duce la trezirea lui Vale.
-  - **Butonul „Meniu” din joc** deschide tabla agățată a Actului 1: „Continuă”, „Opțiuni”, „Meniul principal”, „Ieșire”. Satul și drumul stau cât e deschisă. Ultimele două întreabă întâi: jocul nu se salvează, deci drumul de până atunci se pierde.
+  - **Jocul pornește în scena „Meniu”**, făcută ca meniul Actului 1: masa, cartea închisă, pergamentul cu „Fangs&Honor”, „Actul II” și „Drumul spre Altaris” (subtitlul e de verificat), cu „Continuă” (când există o călătorie; dedesubt scrie locul, ziua și ora), „Joc nou”, „Opțiuni”, „Ieșire” și muzica de meniu a Actului 1.
+  - **„Joc nou”** pune toată starea la început și duce la trezirea lui Vale. Dacă există o călătorie, întreabă întâi.
+  - **Butonul „Meniu” din joc** deschide tabla agățată a Actului 1: „Continuă”, „Opțiuni”, „Meniul principal”, „Ieșire”. Satul și drumul stau cât e deschisă. Sub butoane scrie unde și când s-a salvat jocul ultima oară. Ultimele două butoane întreabă întâi: spun că jocul se salvează acum sau, pe drum și în tabără, ce se pierde.
   - **Opțiunile**: sunetul, în 10 trepte, și ecranul complet, ținute minte între porniri.
-  - **Rămân de făcut**: salvările (cu „Continuă” la pornire) și meniul în timpul luptei.
+  - **Rămâne de făcut**: meniul în timpul luptei.
+- **Salvarea** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`):
+  - **O singură călătorie, salvată singură**, doar în momente liniștite: după gândurile de la trezire, după o discuție care a schimbat ceva, după orice somn sau așteptare, la plecare și la sosire, în zorii taberei, după o înfrângere, la căderea podului și la ieșirea din joc, dacă grupul stă pe loc.
+  - **Un drum întrerupt** se reia din zorii ultimei tabere, pe harta sectorului; grupul pornește după „Mai departe”.
+  - **Se țin ultimele trei salvări.** Una stricată sau dintr-o versiune mai nouă a jocului e sărită, iar jucătorul află.
+  - **De hotărât**: dacă un drum se reia chiar din locul în care ai ieșit, nu din zorii taberei; dacă meniul primește și „Salvează” și „Încarcă”, pe care Actul 1 le avea pe lângă salvarea de la sine.
 - **Jocul de încercat** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Tools/README.md`, „Jocul construit”):
   - după fiecare pas probat, un joc de Windows ia locul celui vechi în `_teste/joc`, după ce s-a jucat singur de două ori, fără să se vadă nimic pe ecran;
   - pe tot ecranul, imaginea e cea mai mare de 16:9 care încape, cu benzi negre pe un ecran mai înalt;
   - când altă fereastră e în față, jocul stă pe loc și tace;
-  - **de ales de autor**: numele companiei (acum „DefaultCompany”), versiunea și iconița. Numele intră în folderul unde se va păstra călătoria.
+  - **de ales de autor**: numele companiei (acum „DefaultCompany”), versiunea și iconița. Numele intră în folderul unde se păstrează călătoria: când se schimbă, folderul se mută de mână.
 - **Foamea, apusul și odihna** (făcut, 25 decembrie 2026, în tura de noapte; foamea pe trei nopți și alegerea de la apus sunt **decise de autor**, 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Tabara/README.md` și `Surse/Sector7/README.md`):
   - fără rație: prima noapte −3 viață și nicio odihnă, a doua și oboseala, din a treia oblojirea nu mai ajută; cei flămânzi aseară mănâncă primii, iar starea se vede pe fețele de sus;
   - la „Pornește” cu rații prea puține, jocul întreabă o dată;

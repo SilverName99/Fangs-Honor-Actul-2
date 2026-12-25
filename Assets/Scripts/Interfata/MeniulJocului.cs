@@ -10,9 +10,11 @@ namespace FangsHonor.Interfata
     /// <summary>
     /// The menu in the game, as Act 1's: the hanging wooden board (ui_meniu_panou, 1728 × 1080 of the 1920 × 1080 stage)
     /// with its title on the blue band and the big parchment buttons with their icons, two to a row (the measures are
-    /// Act 1's, data/aranjare/ui.json). "Continuă" (back to the game), "Opțiuni", "Meniul principal" and "Ieșire"; the
-    /// last two ask first, as the game under way is lost (there are no saves). The options are on the same board: the
-    /// sound in steps and the full screen. The start menu opens the options alone (<see cref="ArataOptiunile"/>).
+    /// Act 1's, data/aranjare/ui.json). "Continuă" (back to the game), "Opțiuni", "Meniul principal" and "Ieșire"; under
+    /// them, when the journey was last saved. The last two ask first, and say what leaving does: the journey is saved
+    /// where the group stands still, else what came after the last save is lost (<see cref="Salvare"/>). The options are
+    /// on the same board: the sound in steps and the full screen. The start menu opens the options alone
+    /// (<see cref="ArataOptiunile"/>).
     /// </summary>
     public class MeniulJocului : MonoBehaviour
     {
@@ -122,6 +124,11 @@ namespace FangsHonor.Interfata
             float y0 = -((m_Corp.sizeDelta.y - 2f * h - ry) / 2f);
             for (int i = 0; i < b.Length; i++)
                 Butonul(b[i].text, b[i].icon, b[i].clic, new Vector2(w, h), new Vector2(i % 2 == 0 ? -(w + rx) / 2f : (w + rx) / 2f, y0 - i / 2 * (h + ry)));
+            string ultima = Salvare.Ultima == null ? "Jocul nu e salvat încă."
+                : $"{(Salvare.AltaCalatorie is string alta ? "Salvare " + alta : "Ultima salvare")}: {Salvare.Ultima.UndeSiCand(true)}";
+            var t = Ui.Umbra(Ui.Text("Ultima salvare", m_Corp, ultima, 26f, FonturiActul1.Crem, TextAlignmentOptions.Center, FonturiActul1.Georgia(m_Altfel)));
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Pune(t.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(k_Corp, 40f), new Vector2(0f, y0 - 2f * h - ry - 48f));
         }
 
         // Act 1's big button: the icon (115) and the word (Georgia 700 34) together, in the middle of the parchment
@@ -144,10 +151,20 @@ namespace FangsHonor.Interfata
             Ui.Pune(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(lt, 100f), new Vector2(x0 + ic + gol, 0f));
         }
 
-        void Intreaba(string titlu, string da, Action apoi) =>
-            PanouMic.Arata(m_Panza, m_Altfel, titlu, "Jocul nu se salvează:\ndrumul de până acum se pierde.", false,
-                (da, () => Joc.PrinNegru(m_Panza, apoi)),
+        // leaving: the journey is saved at the click; where it can't be, what is lost is said first
+        void Intreaba(string titlu, string da, Action apoi)
+        {
+            bool pierde = Salvare.SePierde;
+            string dupa = Salvare.Ultima != null ? $" Ultima salvare:\n{Salvare.Ultima.UndeSiCand(true)}.\nCe a urmat se pierde." : "\nCe ai făcut până acum se pierde.";
+            void Pleaca() => Joc.PrinNegru(m_Panza, apoi);
+            PanouMic.Arata(m_Panza, m_Altfel, titlu, pierde ? "Acum nu se poate salva." + dupa : "Jocul se salvează acum:\nîl reiei de aici, cu „Continuă”.", false,
+                (da, () =>
+                {
+                    if (!Salvare.SePoate || Salvare.Acum("left through the menu")) Pleaca();
+                    else PanouMic.Arata(m_Panza, m_Altfel, titlu, "Jocul nu s-a putut salva.\nPoate discul e plin." + dupa, false, ("Pleacă oricum", Pleaca), ("Rămâi", null));
+                }),
                 ("Rămâi", null));
+        }
 
         // ---------------------------------------------------------------- the options
 

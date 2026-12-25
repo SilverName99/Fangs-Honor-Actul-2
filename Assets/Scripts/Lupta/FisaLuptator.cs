@@ -64,7 +64,7 @@ namespace FangsHonor.Lupta
         /// <summary>Abilities learned since the game began, without changing the sheets on disk: Vale's Tăietura largă, from
         /// Roderick's lesson or on the road (Sat.LectiaLuiRoderick puts it back from the story's sign); or unlocked for a
         /// try in the test panel (F2).</summary>
-        public static readonly HashSet<Abilitate> Deblocate = new HashSet<Abilitate>();
+        [Salvat] public static readonly HashSet<Abilitate> Deblocate = new HashSet<Abilitate>();
 
         /// <summary>Whether he knows it (from the start, learned since, or unlocked for a try).</summary>
         public bool Stie(Abilitate a) => a != null && (stiute.Contains(a) || Deblocate.Contains(a));
@@ -86,7 +86,7 @@ namespace FangsHonor.Lupta
         /// The level each person's armour is improved to (1 when missing), by <see cref="Persoana"/>. Chosen in the test
         /// panel (F2) for now; where the improving is done is still to be decided.
         /// </summary>
-        public static readonly Dictionary<string, int> NiveluriArmura = new Dictionary<string, int>();
+        [Salvat] public static readonly Dictionary<string, int> NiveluriArmura = new Dictionary<string, int>();
 
         // a new game, or a new Play, starts without them
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

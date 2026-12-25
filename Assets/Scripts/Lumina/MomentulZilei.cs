@@ -64,14 +64,14 @@ namespace FangsHonor.Lumina
         }
 
         /// <summary>The moment the next scene starts with (set by the test panel); null: the scene's own.</summary>
-        public static int? Cerut;
+        [Uitat("asked of the next scene")] public static int? Cerut;
 
         /// <summary>The weather the next scene starts with (set by the test panel); null: the scene's own.</summary>
-        public static int? CerutaVreme;
+        [Uitat("asked of the next scene; a save keeps the hour and the weather above the state")] public static int? CerutaVreme;
 
         /// <summary>The day and the hour asked for at the next start, as hours since the first day's midnight (a walk
         /// going from the sector's map to the road and back keeps its time); used once.</summary>
-        public static float? OraCeruta;
+        [Uitat("asked of the next scene; a save keeps the hour and the weather above the state")] public static float? OraCeruta;
 
         public Light2D luminaGenerala;
 

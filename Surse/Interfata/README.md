@@ -452,12 +452,23 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 
 ## Meniul de pornire și meniul din joc (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
-- **Scena „Meniu”** (`Assets/Scenes/Meniu.unity`) o face `Tools/unity/MeniuBuilder.cs`; ce se vede în ea face `Assets/Scripts/Interfata/MeniuPornire.cs`, după măsurile din `stil.css` al Actului 1. Primele două rânduri ale titlului sunt imagini; subtitlul e text, câmpul `subtitlu` al obiectului „Meniul”.
-- **Meniul din joc** e `MeniulJocului.cs`, pe tabla agățată a Actului 1 (`ui_meniu_panou`), cu măsurile din `data/aranjare/ui.json`. Opțiunile stau pe aceeași tablă; meniul de pornire le deschide singure. Esc sau clic dreapta: din opțiuni înapoi în meniu, din meniu înapoi în joc.
+- **Scena „Meniu”** (`Assets/Scenes/Meniu.unity`) o face `Tools/unity/MeniuBuilder.cs`; ce se vede în ea face `Assets/Scripts/Interfata/MeniuPornire.cs`, după măsurile din `stil.css` al Actului 1. Primele două rânduri ale titlului sunt imagini; subtitlul e text, câmpul `subtitlu` al obiectului „Meniul”. „Continuă” apare doar când există o călătorie de reluat, cu locul, ziua și ora dedesubt; atunci „Joc nou” întreabă întâi.
+- **Meniul din joc** e `MeniulJocului.cs`, pe tabla agățată a Actului 1 (`ui_meniu_panou`), cu măsurile din `data/aranjare/ui.json`. Opțiunile stau pe aceeași tablă; meniul de pornire le deschide singure. Esc sau clic dreapta: din opțiuni înapoi în meniu, din meniu înapoi în joc. Sub butoane scrie unde și când s-a salvat ultima oară. La plecare, călătoria se salvează pe loc; unde nu se poate, jocul spune ce se pierde.
 - **`Joc.cs`** ține jocul întreg: „Joc nou”, drumul spre meniu, ieșirea și opțiunile (`PlayerPrefs`: `optiuni.sunet`, 0–10, și `optiuni.ecran_complet`). Tasta F și butonul „Ecran complet” trec tot pe aici. În jocul construit, mărimea imaginii o alege `EcranulJocului.cs` (`Tools/README.md`, „Jocul construit”).
-- **O stare nouă ținută într-un câmp static** are nevoie de o metodă cu `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` care o pune la început. „Joc nou” le cheamă pe toate; fără ea, starea ar rămâne din jocul dinainte.
+- **O stare nouă ținută într-un câmp static** are nevoie de o metodă cu `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` care o pune la început. „Joc nou” le cheamă pe toate; fără ea, starea ar rămâne din jocul dinainte. Mai are nevoie și de semnul ei pentru salvare: vezi „Salvarea”.
 - **Iconițele „Meniu” și „Ecran complet”** erau tăiate în bucăți la import, deci se vedea o liniuță din trei și o săgeată din patru. Acum sunt imagini întregi.
 - **Piesele** le aduce `Tools/img/interfata_actul1.py`: ale Actului 1, plus cele făcute pentru Actul 2 în `Surse/Revizie25dec/meniu` (masa, titlurile, două iconițe).
+
+## Salvarea (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **Toată starea jocului stă în câmpuri statice**, iar fiecare spune ce se face cu el: `[Salvat]` (intră în salvare) sau `[Uitat("de ce")]` (`Assets/Scripts/Salvare/Salvat.cs`). Atât trebuie pentru o stare nouă: `StareaJocului.cs` adună câmpurile cu `[Salvat]` și le pune la loc. Știe numere, texte, enum-uri, tupluri, liste, mulțimi, dicționare, clasele simple ale jocului și, după nume, fișele luptătorilor și abilitățile.
+- **Se salvează singură**, doar în momente liniștite: după gândurile de la trezire, după o discuție care a schimbat ceva, după orice somn sau așteptare, la plecare și la sosire, în zorii unei tabere sau ai unei lupte de noapte, după o înfrângere, la căderea podului și la ieșirea din joc, dacă grupul stă pe loc (`Salvare.SePoate`). Niciodată în luptă, în mijlocul unei discuții, pe drum sau cu o întrebare deschisă. Cine încheie un moment liniștit cheamă `Salvare.Acum("de ce")`; dacă mai e ceva de terminat, `Salvare.Cere` și, la sfârșit, `Salvare.DacaSACerut`. Un ecran nou care acoperă harta trebuie să facă `SePoate` fals cât e deschis. O salvare ține cam 3 milisecunde, iar aceeași clipă nu se scrie de două ori.
+- **„Continuă”** pune toată starea la început, apoi pe cea din fișier, apoi deschide scena satului în vederea și la ora salvate. Un drum început se reia pe harta sectorului, din zorii ultimei tabere.
+- **Un câmp fără semn** se vede la începutul fiecărui Play din Editor, ca avertisment în consolă.
+- **Fișierul** e JSON simplu, cu versiunea sus: `calatorie_0001.json`, `calatorie_0002.json`…, în folderul `salvari` din `Application.persistentDataPath`. Se păstrează ultimele trei. Se scrie alături și abia apoi își ia numele, deci o cădere nu lasă un fișier pe jumătate. Unul stricat sau dintr-o versiune mai nouă e sărit, iar jocul îl ia pe cel dinainte.
+- **Un câmp redenumit sau mutat** își ține numele vechi în fișier: `[Salvat("Clasa.numeleVechi")]`. Dacă se schimbă înțelesul unei valori, se adaugă un pas în `Salvare.k_Pasi`; versiunea crește singură.
+- **Trei foldere, unul lângă altul**: `salvari` e călătoria jucătorului, din jocul construit, și nimic din Editor nu scrie în el; `salvari_editor` e călătoria unui Play pornit din scena „Meniu” (meniurile scriu „din Editor”); `salvari_proba` e al probelor: un Play pornit direct din altă scenă, `ProbaAscunsa` și ajutoarele de probă (meniurile scriu „de probă”).
+- **Numele companiei și al jocului** din Player Settings fac parte din calea folderului: dacă se schimbă, salvările de dinainte nu se mai găsesc.
 
 ## Ținta și tura inamicului (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
@@ -506,4 +517,4 @@ Piesele lor:
 - **Pagina Misiuni**: „În lucru” are „Drumul”, cu rombul de aur, și „Pe lângă drum”. În dreapta, deasupra titlului, scrie ce fel de misiune e. O pagină lungă se scrie puțin mai mic, ca să încapă; abia apoi se derulează.
 - **Sub monede** e prinsă misiunea pornită ultima. Din carte, „Prinde pasul ăsta sub monede” alege alta. Când se încheie, revine „Drumul”. Cartea se deschide mereu la misiunea prinsă.
 - **Grupul, Abilitățile și Jurnalul** au același scris: Dancing Script la titluri, Caveat la rest.
-- **De știut pentru salvare**: misiunea prinsă (`Misiunile.Prinde`) nu e un semn; la salvare trebuie scrisă separat.
+- **În salvare** intră toate: bifele și cuvintele păstrate sunt semne, iar misiunea prinsă (`Misiunile.s_Prinsa`) e un câmp `[Salvat]`.

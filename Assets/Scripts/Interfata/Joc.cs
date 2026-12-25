@@ -11,7 +11,7 @@ namespace FangsHonor.Interfata
     /// The game as a whole, outside any scene: a new game (all the state as at the start), the way to the start menu and
     /// out of the game, and the player's options (the sound, the full screen), kept from one start to the next. The
     /// start menu is <see cref="MeniuPornire"/> (the scene Meniu, first in the build), the menu in the game
-    /// <see cref="MeniulJocului"/>. There are no saves yet: leaving a game loses it, so both ask first.
+    /// <see cref="MeniulJocului"/>. The journey itself is on the disk: <see cref="Salvare"/>.
     /// </summary>
     public static class Joc
     {
@@ -50,7 +50,16 @@ namespace FangsHonor.Interfata
             SceneManager.LoadScene(ScenaInceputului);
         }
 
-        /// <summary>To the start menu; the game under way is lost.</summary>
+        /// <summary>"Continuă": the journey on the disk, taken up where it was last saved. False = there is none that can
+        /// be read (nothing has changed then).</summary>
+        public static bool Continua()
+        {
+            if (!Salvare.Incarca()) return false;
+            SceneManager.LoadScene(ScenaInceputului);
+            return true;
+        }
+
+        /// <summary>To the start menu; what was not saved of the game under way is lost.</summary>
         public static void LaMeniu()
         {
             Time.timeScale = 1f;

@@ -10,7 +10,8 @@ namespace FangsHonor.Sat
     /// looks different, and the armour), and the pieces in the group's backpack, moved by drag and drop in the book
     /// (asked by the author, as Vale's gear in Act 1). PROVISIONAL (proposed by Claude): the pieces, their armour and the
     /// hunter's set, until the story and the shops bring theirs. The armour they give goes into the fight with him
-    /// (Grupul.Membru.ArmuraMax: one number, the same in every window and in the fight). Kept while the game runs (no saves yet). The icons are in Assets/Resources/Echipament.
+    /// (Grupul.Membru.ArmuraMax: one number, the same in every window and in the fight). The icons are in
+    /// Assets/Resources/Echipament.
     /// </summary>
     public static class Echipamentul
     {
@@ -18,7 +19,7 @@ namespace FangsHonor.Sat
 
         public static readonly string[] NumeLoc = { "Capul", "Haina", "Pantalonii", "Arma", "Mâna a doua" };
 
-        public class Piesa
+        public class Piesa : ICitit
         {
             public string id, nume, iconita, descriere, set;
             public Loc loc;
@@ -28,6 +29,16 @@ namespace FangsHonor.Sat
             /// <summary>Whose it was from the start (null = the group's, from the backpack): leaving the group, he keeps it.</summary>
             public string aLui;
             public Sprite Sprite => string.IsNullOrEmpty(iconita) ? null : Resources.Load<Sprite>("Echipament/" + iconita);
+
+            /// <summary>Read from a save: what the game says of it now (its name, its picture, its armour may have changed
+            /// since). One the start doesn't have (bought, found) stays as it was written.</summary>
+            void ICitit.Citit()
+            {
+                var (purtat, rucsac) = LaInceput();
+                var p = purtat.Values.SelectMany(d => d.Values).Concat(rucsac).FirstOrDefault(x => x.id == id);
+                if (p == null) return;
+                (nume, iconita, descriere, set, armura) = (p.nume, p.iconita, p.descriere, p.set, p.armura);
+            }
         }
 
         /// <summary>The hunter's set (PROVISIONAL): the three together give a little more armour, and a new look once drawn.</summary>
@@ -35,11 +46,11 @@ namespace FangsHonor.Sat
         public static readonly string[] PieseSetVanator = { "caciula", "mantie", "pantaloni_piele" };
         public const int BonusSet = 1;
 
-        static Dictionary<string, Dictionary<Loc, Piesa>> s_Purtat;
-        static List<Piesa> s_Rucsac;
+        [Salvat] static Dictionary<string, Dictionary<Loc, Piesa>> s_Purtat;
+        [Salvat] static List<Piesa> s_Rucsac;
 
         // what each one who has just left the group gave back (for the news of his leaving)
-        static readonly Dictionary<string, List<Piesa>> s_Lasate = new Dictionary<string, List<Piesa>>();
+        [Uitat("told at once, in the news of the leaving")] static readonly Dictionary<string, List<Piesa>> s_Lasate = new Dictionary<string, List<Piesa>>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
@@ -84,8 +95,13 @@ namespace FangsHonor.Sat
 
         static void Incepe()
         {
-            if (s_Purtat != null) return;
-            s_Purtat = new Dictionary<string, Dictionary<Loc, Piesa>>
+            if (s_Purtat == null) (s_Purtat, s_Rucsac) = LaInceput();
+        }
+
+        // what each one wears at the start of the game, and what the backpack holds
+        static (Dictionary<string, Dictionary<Loc, Piesa>> purtat, List<Piesa> rucsac) LaInceput()
+        {
+            var purtat = new Dictionary<string, Dictionary<Loc, Piesa>>
             {
                 ["Vale"] = new Dictionary<Loc, Piesa>
                 {
@@ -103,9 +119,9 @@ namespace FangsHonor.Sat
                     [Loc.Pantaloni] = P("pantaloni_peticiti", "Pantaloni peticiți", Loc.Pantaloni, "PantaloniPeticiti", 0, "Din aceeași piele de mistreț, peticiți."),
                 },
             };
-            foreach (var kv in s_Purtat)
+            foreach (var kv in purtat)
                 foreach (var p in kv.Value.Values) p.aLui = kv.Key;   // each one's own from the start
-            s_Rucsac = new List<Piesa>
+            var rucsac = new List<Piesa>
             {
                 P("caciula", "Căciulă de blană", Loc.Cap, "Caciula", 1, "Ține de cald pe drum.", SetVanator),
                 P("mantie", "Mantie de lână", Loc.Haina, "Mantie", 1, "O mantie groasă, cu glugă, pentru nopțile reci.", SetVanator),
@@ -114,6 +130,7 @@ namespace FangsHonor.Sat
                 P("coif", "Coif de fier", Loc.Cap, "Coif", 2, "Coif deschis, cu apărătoare de nas."),
                 P("pumnal", "Pumnal", Loc.Mana, "Pumnal", 0, "Un pumnal de oțel, pentru mâna a doua."),
             };
+            return (purtat, rucsac);
         }
 
         static string Cheie(Grupul.Membru m) => m?.fisa != null ? m.fisa.nume : "";

@@ -888,10 +888,10 @@ namespace FangsHonor.Lupta
 
         /// <summary>What it costs to flee from this fight (the question says it), and why it can't be done in the first
         /// round (null = it can). Set by Sat.Calatoria.</summary>
-        public static string PretulFugii, FaraFuga;
+        [Uitat("of the fight under way")] public static string PretulFugii, FaraFuga;
 
         /// <summary>That price in few words, for the line under the mouse ("−2 ore, −2 viață fiecăruia").</summary>
-        public static string PretulFugiiScurt;
+        [Uitat("of the fight under way")] public static string PretulFugiiScurt;
 
         // what "Fugi" would do now, for that line
         string CeFaceFuga()
@@ -914,10 +914,10 @@ namespace FangsHonor.Lupta
         public static Action LaFuga;
 
         /// <summary>The question "Fugi" asks, in place of the usual one: its title, its text, its two buttons.</summary>
-        public static (string titlu, string text, string da, string nu)? IntrebareFuga;
+        [Uitat("of the fight under way")] public static (string titlu, string text, string da, string nu)? IntrebareFuga;
 
         /// <summary>No items in this fight.</summary>
-        public static bool FaraObiecte;
+        [Uitat("of the fight under way")] public static bool FaraObiecte;
 
         // ---- foes who come in waves (the garrison's bridge: Sat.Calatoria.Lupta, its words in Sat.TextePod)
 
@@ -946,7 +946,7 @@ namespace FangsHonor.Lupta
         }
 
         /// <summary>The next fight's waves; null = all the foes are there from the start.</summary>
-        public static InValuri Valuri;
+        [Uitat("of the fight under way")] public static InValuri Valuri;
 
         /// <summary>The next fight is no longer the road's (it ended, or a try-out starts from F2).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

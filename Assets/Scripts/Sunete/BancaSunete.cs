@@ -33,7 +33,7 @@ namespace FangsHonor.Sunete
 
         public List<Fel> feluri = new List<Fel>();
 
-        static BancaSunete s_Toate;
+        [Uitat("a file of the game")] static BancaSunete s_Toate;
 
         /// <summary>The one in Resources (null if there is none yet).</summary>
         public static BancaSunete Toate => s_Toate != null ? s_Toate : s_Toate = Resources.Load<BancaSunete>("Sunete");

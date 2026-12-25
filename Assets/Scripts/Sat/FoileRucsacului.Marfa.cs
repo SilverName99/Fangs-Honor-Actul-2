@@ -198,6 +198,7 @@ namespace FangsHonor.Sat
             Grupul.Monede -= n * m.pret;
             Rucsacul.Primeste(id, n);
             Ultima = m;
+            Salvare.Cere("bought");   // written when the talk is over
             m_Cate = 1;
             m_Refa();
         }
@@ -214,6 +215,7 @@ namespace FangsHonor.Sat
             Rucsacul.Arunca(Rucsacul.Cu(id, n));   // (out of the backpack)
             Grupul.Monede += n * m.da;
             Ultima = m;
+            Salvare.Cere("sold");
             m_Refa();
         }
     }

@@ -21,14 +21,14 @@ namespace FangsHonor.Lupta
     {
         /// <summary>What the test panel asked for, for the next fight scene: the allies' and the enemies' sheets, one per
         /// place, in the order the places fill (1-6 each).</summary>
-        public static (List<FisaLuptator> aliati, List<FisaLuptator> inamici)? Cerut;
+        [Uitat("of the fight about to begin")] public static (List<FisaLuptator> aliati, List<FisaLuptator> inamici)? Cerut;
 
         /// <summary>The places the allies asked for start from, in their order (a fight on the road:
         /// <see cref="ReguliLupta.LocuriDupaAbilitati"/>); null = as the places fill.</summary>
-        public static int[] CerutLocuri;
+        [Uitat("of the fight about to begin")] public static int[] CerutLocuri;
 
         /// <summary>The same for the foes (the garrison's bridge: its thrower at the back); null = as the places fill.</summary>
-        public static int[] CerutLocuriInamici;
+        [Uitat("of the fight about to begin")] public static int[] CerutLocuriInamici;
 
         /// <summary>How an ally comes into the fight (a fight on the road: with the group's wounds, and with the armour of
         /// the pieces he wears); null = whole.</summary>

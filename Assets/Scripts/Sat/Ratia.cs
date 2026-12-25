@@ -9,7 +9,7 @@ namespace FangsHonor.Sat
     /// The rations are made from the inventory (decided by the author, 19 December 2026): one picks the food and the
     /// drink in the backpack and makes the ration. THE RECIPE IS HERE, IN ONE PLACE, AND IS PROVISIONAL (proposed by
     /// Claude, de hotărât): 1 food (bread, roast meat, stew) + 1 drink (water, milk, beer) = 1 ration. What the group
-    /// carries of each is kept while the game runs, back to its start at each Play.
+    /// carries of each goes with the journey.
     /// </summary>
     public static class Ratia
     {
@@ -56,7 +56,7 @@ namespace FangsHonor.Sat
             public Sprite Imagine => Resources.Load<Sprite>("Merinde/" + imagine);
         }
 
-        static readonly Dictionary<string, int> s_Are = new Dictionary<string, int>();
+        [Salvat] static readonly Dictionary<string, int> s_Are = new Dictionary<string, int>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void DeLaInceput()

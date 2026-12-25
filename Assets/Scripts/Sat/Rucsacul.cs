@@ -32,11 +32,11 @@ namespace FangsHonor.Sat
             public int Casute => piesa != null ? 1 : Locuri;
         }
 
-        static readonly Dictionary<string, int> s_Cufar = new Dictionary<string, int>();
-        static readonly List<Echipamentul.Piesa> s_CufarPiese = new List<Echipamentul.Piesa>();
+        [Salvat] static readonly Dictionary<string, int> s_Cufar = new Dictionary<string, int>();
+        [Salvat] static readonly List<Echipamentul.Piesa> s_CufarPiese = new List<Echipamentul.Piesa>();
 
         /// <summary>What didn't fit and waits to be taken (Act 1's stare.deLuat): kind, how many.</summary>
-        public static readonly List<(string id, int cate)> DeLuat = new List<(string, int)>();
+        [Salvat] public static readonly List<(string id, int cate)> DeLuat = new List<(string, int)>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
@@ -46,7 +46,7 @@ namespace FangsHonor.Sat
             DeLuat.Clear();
         }
 
-        static ObiecteGrup s_Obiecte;
+        [Uitat("a file of the game; how many there are now: Grupul.s_Obiecte")] static ObiecteGrup s_Obiecte;
 
         /// <summary>The fight items (set by the village's interface).</summary>
         public static ObiecteGrup Obiecte { get => s_Obiecte; set { if (value != null) s_Obiecte = value; } }

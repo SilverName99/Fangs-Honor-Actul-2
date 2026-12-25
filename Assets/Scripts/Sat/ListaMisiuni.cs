@@ -72,14 +72,14 @@ namespace FangsHonor.Sat
         /// <summary>Rations for each one, by the big road and by the way round (PROVISIONAL: about the days of each).</summary>
         public const int RatiiPeDrumulMare = 4, RatiiPeOcolis = 10;
 
-        static ListaMisiuni s_Lista;
+        [Uitat("a file of the game")] static ListaMisiuni s_Lista;
 
         /// <summary>The mission whose step is pinned under the coins (null = the main one). A side one started takes the
         /// note; done, it gives it back; the book can pin another.</summary>
-        static string s_Prinsa;
+        [Salvat] static string s_Prinsa;
 
-        static List<Stare> s_Stari;
-        static int s_Cadru = -1;
+        [Uitat("worked out from the signs, each frame")] static List<Stare> s_Stari;
+        [Uitat("worked out from the signs, each frame")] static int s_Cadru = -1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
@@ -211,6 +211,13 @@ namespace FangsHonor.Sat
                 s_Stari.Add(Starea(m));
             }
             return s_Stari;
+        }
+
+        /// <summary>Ticks now the steps this moment brings, without waiting for the note's next frame (for a save).</summary>
+        public static void LaZi()
+        {
+            s_Cadru = -1;
+            Incepute();
         }
 
         static void Bifeaza(ListaMisiuni.Misiune m, ListaMisiuni.Pas p)

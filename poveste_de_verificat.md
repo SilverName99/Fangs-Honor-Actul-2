@@ -238,3 +238,9 @@ Toate sunt propuse de Claude. Niciun nume nou.
 - **„Ducem scrisoarea boierului la Altaris.”**, în loc de „O ducem la Altaris, la sfatul regelui.” (pe pergamentul din stânga nu se știa ce ducem) · misiunea „Scrisoarea boierului” · `Surse/Satuc/misiuni.txt` · scrisă la proba pasului.
 - **Haina boierului Dobromir e albastră, cu găitane aurii și rombul regatului pe piept** (în anexa poveștii era verde), iar basmaua Fridei e albastru-cenușie · în imagini · ales la revizia de stil.
 - **Cu ce chip spune fiecare**: Frida are lacrimi când vorbește de zimbracul promis orcilor, Dobromir e supărat când vorbește de bir, Tessa e tristă când vorbește de fratele ei și zâmbește doar dacă o iei cu tine · portretele din discuții · tabelul `chip=` de la sfârșitul lui `Surse/Satuc/discutii.txt` · altă variantă: toți liniștiți.
+
+### Salvarea (pasul 3_03, 25 decembrie 2026)
+
+Niciun nume și niciun fapt nou.
+
+- **„Am strâns tabăra. Până la Podul de piatră mai avem 1 zi și 1 oră de drum.”** · panoul „Pe drum”, când reiei cu „Continuă” un drum început · `Assets/Scripts/Sat/HartaSectorului.cs:694` · scris de Claude, la „noi”, ca restul drumului; nu adaugă nimic la poveste · altă variantă: fără panou, doar harta.

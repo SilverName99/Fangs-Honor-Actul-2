@@ -16,7 +16,7 @@ namespace FangsHonor.Sunete
     public class PanouSunete : MonoBehaviour
     {
         /// <summary>While the panel is open: the rest of the game leaves the mouse alone.</summary>
-        public static bool Deschis { get; private set; }
+        [field: Uitat("which window is open now (F3)")] public static bool Deschis { get; private set; }
 
         const int k_Nimic = 0, k_Place = 1, k_NuPlace = 2;
         readonly Dictionary<string, int> m_Parere = new Dictionary<string, int>();   // "<kind>|<file>" -> liked or not

@@ -123,7 +123,7 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
   - la apus fac tabără: se duce câte o rație de fiecare, cu roșu deasupra indicatorului, și noaptea trece în 2,6 secunde;
   - cât merg, vorbesc între ei: fața celui care vorbește și replica lui, jos în stânga, fără să oprească mersul (decis de autor). Replicile sunt PROVIZORII, câte două-trei pentru fiecare.
   - Panoul taberei vine la partea „tabăra de noapte”.
-- **Locul grupului** se ține cât ține jocul pornit; fără salvări încă.
+- **Locul grupului** și drumul început stau în salvare (`Assets/Scripts/Salvare/Salvare.cs`): se scriu la plecare, la sosire și în zorii fiecărei tabere. „Continuă” deschide harta aici, iar mersul merge mai departe.
 
 ## Drumul văzut de aproape și evenimentele (18 decembrie 2026)
 

@@ -158,8 +158,8 @@ namespace FangsHonor.Sat
         [Tooltip("Câte secunde ține pe hartă o noapte în tabără.")]
         public float secundeNoapte = 2.6f;
 
-        /// <summary>Where the group is (a place's id). PROVISIONAL: no saves yet, so at each Play it starts at <see cref="start"/>.</summary>
-        public static string LoculGrupului;
+        /// <summary>Where the group is (a place's id); null = at <see cref="start"/>, where every journey begins.</summary>
+        [Salvat] public static string LoculGrupului;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
@@ -171,7 +171,7 @@ namespace FangsHonor.Sat
         /// <summary>The way last looked at on the map (a place's card): its name and its nights in the camp; with two ways
         /// (the closed bridge), through the bridge and round it. The inventory says how many rations it asks for. Null =
         /// none, or the group has set out.</summary>
-        public static (string nume, int nopti, int noptiOcolis)? DrumulPrivit;
+        [Salvat] public static (string nume, int nopti, int noptiOcolis)? DrumulPrivit;
 
         /// <summary>True while the group walks on the map (the map takes no clicks then).</summary>
         public bool Merge { get; private set; }
@@ -271,6 +271,9 @@ namespace FangsHonor.Sat
 
         Loc Gaseste(string id) => locuri.Find(l => l.id == id);
         Loc Aici => Gaseste(LoculGrupului ?? start) ?? (locuri.Count > 0 ? locuri[0] : null);
+
+        /// <summary>The name of the place where the group is.</summary>
+        public string UndeEGrupul => Aici?.nume;
 
         // ---------------------------------------------------------------- the ways
 
@@ -642,15 +645,17 @@ namespace FangsHonor.Sat
             Calatoria.IconiteTabara.Clear();
             foreach (var s in taberaIconite) if (s != null) Calatoria.IconiteTabara[s.name] = s;
             Calatoria.ScenaHartii = gameObject.scene.name;
-            // back from the road seen up close: the walk goes on
+            // a way read from a save leads to a copy of its place: to the map's own again
+            if (Calatoria.Activa) Calatoria.Plan.spre = Gaseste(Calatoria.Plan.spre.id) ?? Calatoria.Plan.spre;
+            // back from the road seen up close, or a journey taken up again on the way: the walk goes on
             if (Calatoria.Activa && !Merge) StartCoroutine(Mergi());
             else if (s_NoapteaLa != null) StartCoroutine(DimineataLaPod());            // back from the night's wolves at the bridge
-            else if (Calatoria.Rezultat != null) StartCoroutine(SpuneRezultatul());   // back from the bridge's fight
+            else if (Calatoria.Rezultat != null || Salvare.SACerut) StartCoroutine(SpuneRezultatul());   // back from the bridge's fight: won, its news; beaten or gone back, only the save it asked for
         }
 
         // the barrier the group camped at tonight (its node): the wolves' fight is another scene, and the camp's own end
         // is lost with this one; whoever comes back at dawn finds the garrison's panel open all the same
-        static string s_NoapteaLa;
+        [Uitat("of the night under way: nothing is saved in one")] static string s_NoapteaLa;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void UitaNoaptea() => s_NoapteaLa = null;
@@ -678,12 +683,17 @@ namespace FangsHonor.Sat
             SpuneRezultatulAcum();
         }
 
-        // how the fight ended: news that stays until it is read (Act 1's small panel), not a card gone in two seconds
+        // how the fight ended: news that stays until it is read (Act 1's small panel), not a card gone in two seconds; on a
+        // way read from a save, where the group is (the walk waits for the player, who has only just sat down)
         void SpuneRezultatulAcum()
         {
-            if (Calatoria.Rezultat == null) return;
-            SatNavigare.Instanta.interfata?.Veste("După luptă", Calatoria.Rezultat);
+            Salvare.DacaSACerut();   // the dawn after a fight, the bridge free: with the news still to be read
+            var ui = SatNavigare.Instanta.interfata;
+            if (Calatoria.Rezultat != null) ui?.Veste("După luptă", Calatoria.Rezultat);
+            else if (Calatoria.Reluat && Calatoria.Activa)
+                ui?.Veste("Pe drum", $"Am strâns tabăra. Până la {Calatoria.Plan.spre.nume} mai avem {Durata(Calatoria.Plan.sosire - (Momentul != null ? Momentul.OraTotala : 0f))} de drum.");
             Calatoria.Rezultat = null;
+            Calatoria.Reluat = false;
         }
 
         void OnDisable()
@@ -1549,6 +1559,7 @@ namespace FangsHonor.Sat
 
         IEnumerator Pleaca(Plan p)
         {
+            Salvare.Acum("setting out");   // what was made ready for the way is kept, up to its first camp
             Merge = true;
             ArataCalea(p, true);
             SatNavigare.Instanta.ambianta?.Pasi(false);
@@ -1601,6 +1612,7 @@ namespace FangsHonor.Sat
                         while (mz.OraSeMisca) yield return null;
                     }
                     yield return tab.Iesi();
+                    Salvare.Acum("a camp's morning");
                     continue;
                 }
                 float d = Calatoria.Mergi(Time.deltaTime / Mathf.Max(0.05f, secundePeOra));
@@ -1664,6 +1676,7 @@ namespace FangsHonor.Sat
                 JurnalulDrumului.Scrie($"{cine} {(unul ? "s-a întors" : "s-au întors")} la Baum."
                                        + (lasate.Count > 0 ? $" {(unul ? "Ne-a lăsat" : "Ne-au lăsat")}: {string.Join(", ", lasate)}." : ""));
             }
+            Salvare.Acum("arrived");
             if (bar == null && !string.IsNullOrEmpty(p.spre.vedere)) randuri.Add("Un clic pe loc: intri.");
             var ui = SatNavigare.Instanta.interfata;
             if (plecati.Count > 0 || (bar == null && cuNopti))
@@ -1757,6 +1770,7 @@ namespace FangsHonor.Sat
             while (mz.OraSeMisca) yield return null;
             yield return tab.Iesi();
             Merge = false;
+            Salvare.Acum("a camp's morning");
             yield return DupaNoapte();
         }
 

@@ -33,7 +33,7 @@ namespace FangsHonor.Sat
         /// right button and the map's icon do nothing until it is answered).</summary>
         public static bool Deschis => s_Deschise > 0;
 
-        static int s_Deschise;
+        [Uitat("which window is open now")] static int s_Deschise;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita() => s_Deschise = 0;

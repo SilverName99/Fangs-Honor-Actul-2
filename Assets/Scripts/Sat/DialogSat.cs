@@ -33,7 +33,7 @@ namespace FangsHonor.Sat
         static Color Gri => new Color(0.73f, 0.73f, 0.73f);
 
         static DialogSat s_Activ;
-        static Forme s_FormeCache;
+        [Uitat("shapes drawn by the code")] static Forme s_FormeCache;
         static Forme s_Forme => s_FormeCache ??= new Forme();
 
         public static bool Deschis => s_Activ != null;
@@ -143,7 +143,8 @@ namespace FangsHonor.Sat
             bool lectie = m_DupaLectie;
             Destroy(gameObject);
             if (!string.IsNullOrEmpty(vedere) && SatNavigare.Instanta != null) SatNavigare.Instanta.Mergi(vedere);
-            if (lectie) LectiaLuiRoderick.Incepe();
+            // (the lesson at the dummies ends with a talk of its own: saved then)
+            if (!lectie || !LectiaLuiRoderick.Incepe()) Salvare.DacaSACerut("after a talk");
         }
 
         void OnDestroy()
@@ -453,6 +454,7 @@ namespace FangsHonor.Sat
                 int trezire = 1 + Mathf.FloorToInt((mz.OraTotalaTinta + ore + 0.01f) / 24f);
                 foreach (var m in Grupul.Membri) m.DormitInSat(trezire);
                 m_Primite.Add(("Viața și armura, refăcute", true));
+                Salvare.Cere("slept at an inn");
             }
             if (ore > 0f && mz != null) mz.AvanseazaOra(ore, 0.6f);
         }
@@ -468,6 +470,7 @@ namespace FangsHonor.Sat
             float pana = ora < 7f ? 7f - ora : 31f - ora;
             mz.AvanseazaOra(pana, 2.5f);
             foreach (var m in Grupul.Membri) m.DormitInSat(ziua);
+            Salvare.Cere("slept");   // written when the talk is over
             m_Primite.Add(("Viața și armura, refăcute", true));
             m_Primite.Add(($"Convoiul orcilor mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")} până la Altaris", false));
         }
@@ -481,6 +484,7 @@ namespace FangsHonor.Sat
             float ore = Mathf.Repeat(ora - mz.OraTotalaTinta, 24f);
             if (ore < 0.01f) return;
             mz.AvanseazaOra(ore, 2.5f);
+            Salvare.Cere("waited");
             int h = Mathf.RoundToInt(ore);
             m_Primite.Add((h < 1 ? "trece mai puțin de o oră" : h == 1 ? "trece o oră" : $"trec {HartaSectorului.Cate(h, "oră", "ore")}", false));
         }

@@ -43,7 +43,7 @@ namespace FangsHonor.Sat
         /// <summary>The garrison of the stone bridge: what is taken from those at the barrier, as soon as they are down (the
         /// potion serves in the respite), and from those in the palisade, with their stores (six rations' worth of food and
         /// drink). A sum for each of the two waves, however many orcs are in it (the combat plan, 5.5).</summary>
-        public static readonly Ce Bariera = new Ce(9, ("obiect:Poțiune de viață", 1)),
+        [Uitat("a table")] public static readonly Ce Bariera = new Ce(9, ("obiect:Poțiune de viață", 1)),
                                   Palisada = new Ce(9, ("carne", 6), ("apa", 4), ("bere", 2));
 
         // ================================================================

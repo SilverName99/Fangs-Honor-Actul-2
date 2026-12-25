@@ -20,7 +20,7 @@ namespace FangsHonor.Sat
     public class InventarulGrupului : MonoBehaviour
     {
         /// <summary>The inventory is open somewhere (the walk waits, Esc closes it).</summary>
-        public static bool Deschis { get; private set; }
+        [field: Uitat("which window is open now")] public static bool Deschis { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita() => Deschis = false;

@@ -24,9 +24,10 @@ namespace FangsHonor.Sat
         public float jumatate = 5.4f;
 
 
-        /// <summary>The view asked at start (tests; back from the road, from a fight), and a branch of the talks that opens in
-        /// it (Roderick's words after the lesson).</summary>
-        public static string Cerut, RamuraCeruta;
+        /// <summary>The view the scene opens with: back from a road or a fight, the journey read from a save, tests
+        /// (null = the game's beginning); and a branch of the talks that opens in it (Roderick's words after the
+        /// lesson).</summary>
+        [Uitat("asked of the next scene; a save keeps the view above the state")] public static string Cerut, RamuraCeruta;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void UitaCererea() => Cerut = RamuraCeruta = null;
@@ -38,8 +39,12 @@ namespace FangsHonor.Sat
         public VedereSat Curenta { get; private set; }
         public bool Trece { get; private set; }
 
+        /// <summary>The group stands in the view open now: on no way from one to another, nor on the sector's map.</summary>
+        public bool StaPeLoc => Curenta != null && !Trece && !m_SeTrezeste && !(m_Sector != null && m_Sector.Merge);
+
         TintaSat m_Sub;
         HartaSectorului m_Sector;   // the current view is the sector's map: its places open their way's card
+        bool m_SeTrezeste;          // the act's first moment, until Vale begins to think it over
 
         void Awake() => Instanta = this;
 
@@ -49,19 +54,20 @@ namespace FangsHonor.Sat
             Benzi();
             foreach (var v in vederi) v.gameObject.SetActive(false);
             // the act's beginning (decided by the author): Vale wakes up after the dream, in his room, and thinks it over
-            string prima = Cerut ?? start, ramuraInceput = null;
+            string prima = Cerut ?? start, ramuraInceput = null, motiv = "back, with a word about it";
             var poveste = GetComponent<PovesteaSat>();
             if (Cerut == null && poveste != null && !string.IsNullOrEmpty(poveste.laInceput) && !Povestea.Are("inceput"))
             {
                 var f = poveste.laInceput.Split('|');
                 if (Gaseste(f[0]) != null) prima = f[0];
                 ramuraInceput = f.Length > 1 ? f[1] : null;
+                motiv = "the journey begins";
                 Povestea.Pune("inceput");
             }
-            Arata(Gaseste(prima));
+            Arata(Gaseste(prima) ?? Gaseste(start));   // (a save may ask for a view the game no longer has)
             ramuraInceput ??= RamuraCeruta;
             Cerut = RamuraCeruta = null;
-            if (ramuraInceput != null) StartCoroutine(Incepe(ramuraInceput));
+            if (ramuraInceput != null) StartCoroutine(Incepe(ramuraInceput, motiv));
             Incadreaza(Vector2.zero, 1f);
             if (interfata != null)
             {
@@ -70,16 +76,27 @@ namespace FangsHonor.Sat
             }
         }
 
-        System.Collections.IEnumerator Incepe(string ramura)
+        System.Collections.IEnumerator Incepe(string ramura, string motiv)
         {
+            // nothing is clicked until his thoughts come (a door taken in this second, they came in another place)
+            m_SeTrezeste = true;
             yield return new WaitForSeconds(0.9f);
+            while (InterfataSat.FereastraDeschisa) yield return null;
+            m_SeTrezeste = false;
+            Salvare.Cere(motiv);   // written when he has thought it over
             PovesteaSat.DeschideRamura(ramura);
+        }
+
+        // the window closed with the group standing somewhere: kept, as when it is left through the menu
+        void OnApplicationQuit()
+        {
+            if (Salvare.SePoate) Salvare.Acum("the window closed");
         }
 
         /// <summary>The map's icon (asked by the author: instead of "Înapoi"): up to the map above, or down to the sector.</summary>
         public void SpreHarta(string id)
         {
-            if (Trece || Curenta == null || PanouEveniment.Deschis) return;   // an event waits for its choice: the view stays
+            if (Trece || m_SeTrezeste || Curenta == null || PanouEveniment.Deschis) return;   // an event waits for its choice: the view stays
             if (m_Sector != null && m_Sector.Merge)
             {
                 interfata?.Mesaj("Ești pe drum", "Harta mare se deschide când te oprești.");
@@ -90,6 +107,17 @@ namespace FangsHonor.Sat
         }
 
         public VedereSat Gaseste(string id) => vederi.Find(v => v.id == id);
+
+        /// <summary>The name of the place where the group is ("Baum", "Podul de piatră"), from the sector's map.</summary>
+        public string UndeEGrupul
+        {
+            get
+            {
+                var sector = Gaseste("sector");
+                var harta = sector != null ? sector.GetComponent<HartaSectorului>() : null;
+                return harta != null ? harta.UndeEGrupul : null;
+            }
+        }
 
         /// <summary>Opens a view at once, with no animation (tests, start).</summary>
         public void Arata(VedereSat v)
@@ -163,7 +191,7 @@ namespace FangsHonor.Sat
             }
             // walking on the sector's map, or an event's panel waiting for its choice (the garrison at the bridge): the
             // view stays as it is, and Esc or the right button don't leave it
-            if ((m_Sector != null && m_Sector.Merge) || PanouEveniment.Deschis)
+            if (m_SeTrezeste || (m_Sector != null && m_Sector.Merge) || PanouEveniment.Deschis)
             {
                 Sub(null);
                 return;

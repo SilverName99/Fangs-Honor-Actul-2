@@ -42,7 +42,7 @@ namespace FangsHonor.Test
         static readonly (string scena, string nume)[] k_Locuri = { ("Test_LuptaPadure", "Pădure"), ("Test_LuptaPodis", "Podiș"), ("Test_LuptaCampie", "Câmpie"), ("Test_LuptaLanuri", "Lanuri"), ("Test_LuptaPod", "Pod") };
 
         /// <summary>The place chosen (kept from one fight to the next while in Play).</summary>
-        static int s_Loc = -1;
+        [Uitat("for tests (F2)")] static int s_Loc = -1;
         static readonly string[] k_Momente = { "Dimineață", "Amiază", "Seară", "Noapte" };
         static readonly string[] k_Vremi = { "Senin", "Ceață", "Ploaie", "Torențială" };
 

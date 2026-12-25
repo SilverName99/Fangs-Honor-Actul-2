@@ -27,11 +27,11 @@ namespace FangsHonor.Test
     /// <summary>
     /// The hidden check of a built game, before it takes the place of the one the author plays: started with
     /// <c>-batchmode -proba "file"</c> the game shows no window and makes no sound, walks by itself through the start menu, a new
-    /// game, every view of the village, its windows, a stretch of road, a fight and every scene of the build, and writes in
-    /// that file one line for each: loaded or not, the errors, the materials whose shader is missing or broken, the texts
-    /// without a font (these make it BAD) and the sprites that are null (only told: many are filled later, by code). The
-    /// last line is the verdict, also the exit code (0 good, 1 bad). It touches neither the player's options nor his
-    /// journey, and ends by itself in under three minutes, whatever happens.
+    /// game, every view of the village, its windows, a save taken up again with "Continuă", a stretch of road, a fight and every
+    /// scene of the build, and writes in that file one line for each: loaded or not, the errors, the materials whose shader is
+    /// missing or broken, the texts without a font (these make it BAD) and the sprites that are null (only told: many are
+    /// filled later, by code). The last line is the verdict, also the exit code (0 good, 1 bad). It touches neither the player's
+    /// options nor his journey (its saves are in the tests' folder), and ends by itself in under three minutes, whatever happens.
     /// <para>With no window nothing is drawn: a wrong colour, a shadow or a blur that is missing, a text out of its box, a
     /// black screen are not seen here. For a part of that, <c>-poze "folder"</c>: after the verdict, a picture of every scene,
     /// and of a fight at night, drawn by its camera into a file (the interface hung before it, without the blur).</para>
@@ -91,8 +91,9 @@ namespace FangsHonor.Test
                 Scrie($"VERDICT: BAD (not done after {k_Secunde:0} seconds: ended by the watchman)");
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
             }) { IsBackground = true, Name = "paznicul probei" }.Start();
-            // the saves of this walk go to the tests' own folder, once the game has saves (Assets/Scripts/Salvare)
-            typeof(Joc).Assembly.GetType("FangsHonor.Salvare")?.GetMethod("DeProba", BF)?.Invoke(null, null);
+            // the saves of this walk go to the tests' own folder, empty at first: the start menu is a new player's
+            Salvare.DeProba();
+            foreach (var f in Salvare.Fisiere()) File.Delete(f);
             Scrie($"{Application.productName}, Unity {Application.unityVersion}, {(Debug.isDebugBuild ? "development" : "final")} build {Application.buildGUID}");
             Scrie($"{SystemInfo.graphicsDeviceType} on {SystemInfo.graphicsDeviceName}, quality {QualitySettings.names[QualitySettings.GetQualityLevel()]}, picture {Screen.width}x{Screen.height}");
         }
@@ -129,6 +130,7 @@ namespace FangsHonor.Test
             yield return Pas("what the Editor gives by itself", DinEditor());
             yield return Pas("a new game", JoculNou());
             yield return Pas("the village", Satul());
+            yield return Pas("the journey on the disk", Salvarea());
             yield return Pas("a stretch of road", Drumul());
             yield return Pas("a fight", Lupta());
             yield return Pas("the fighters", Luptatorii());
@@ -297,6 +299,41 @@ namespace FangsHonor.Test
                 sat.interfata.InchideFereastra();
                 for (int i = 0; i < 60 && InterfataSat.FereastraDeschisa; i++) yield return null;
             }
+        }
+
+        // The journey: saved, then taken up again with the start menu's own button; the same state, view and hour come back. (The
+        // state is gathered by reflection: a field the build has left out, a value it writes otherwise, are seen here.)
+        IEnumerator Salvarea()
+        {
+            var sat = SatNavigare.Instanta;
+            if (sat == null) yield break;   // (told by the village)
+            const string k_Vedere = "camera_vale";
+            const float k_Ora = 24f + 20.25f;
+            Povestea.Pune("proba");
+            Grupul.Monede = 77;
+            TimpSat.Momentul.PuneOraTotala(k_Ora);
+            sat.Arata(k_Vedere);
+            yield return Cadre(4);
+            if (!Salvare.Acum("the hidden check"))
+            {
+                Judeca("the journey, saved", "it could not be written in " + Salvare.Dosar);
+                yield break;
+            }
+            var necazuri = StareaJocului.Nemarcate();
+            var inainte = StareaJocului.Aduna(necazuri);
+            Joc.LaMeniu();
+            yield return Asteapta(Joc.ScenaMeniului, 40);
+            var continua = FindObjectsByType<LaMouse>(FindObjectsSortMode.None).FirstOrDefault(b => b.name == "Buton Continuă");
+            Judeca("the start menu, a journey on the disk", !m_Deschisa ? "NOT LOADED" : continua == null ? "no „Continuă” in it" : null);
+            if (continua == null) yield break;
+            continua.clic();
+            yield return Asteapta(Joc.ScenaInceputului, 45);
+            necazuri.AddRange(Json.Diferente(inainte, StareaJocului.Aduna(necazuri)));
+            string vedere = SatNavigare.Instanta != null && SatNavigare.Instanta.Curenta != null ? SatNavigare.Instanta.Curenta.id : "none";
+            float ora = TimpSat.Momentul != null ? TimpSat.Momentul.OraTotalaTinta : 0f;
+            if (vedere != k_Vedere) necazuri.Add($"the view is {vedere}, not {k_Vedere}");
+            if (Mathf.Abs(ora - k_Ora) > 0.01f) necazuri.Add($"the hour is {ora}, not {k_Ora}");
+            Judeca($"„Continuă”, {inainte.Count} saved fields", !m_Deschisa ? "NOT LOADED" : necazuri.Count > 0 ? string.Join("; ", necazuri.Take(6)) : null);
         }
 
         // a method called with what its parameters are when nobody gives them
@@ -494,9 +531,10 @@ namespace FangsHonor.Test
         int m_CatePoze;
 
         /// <summary>What the check without a window can't see: the size of the picture in full screen and in a window, the start menu
-        /// and its buttons, the windows with the blurred place behind them, F2 and a fight started from it, the glow round
-        /// a fighter under the mouse, F3 and whether it hears the window, the line of an error. Keys and clicks go through the
-        /// Input System, as the player's. Every screen is kept as a picture, numbered, to be looked at.</summary>
+        /// and its buttons, the windows with the blurred place behind them, the journey left through the menu and taken up again
+        /// with "Continuă", F2 and a fight started from it, the glow round a fighter under the mouse, F3 and whether it hears the
+        /// window, the line of an error. Keys and clicks go through the Input System, as the player's. Every screen is kept as a
+        /// picture, numbered, to be looked at.</summary>
         IEnumerator Ecranul(string folder)
         {
             m_Poze = folder;
@@ -550,6 +588,22 @@ namespace FangsHonor.Test
                 sat.interfata.InchideFereastra();
                 yield return Cadre(30);
             }
+
+            // the journey left through the menu (it is saved then), and taken up again
+            sat.interfata.DeschideMeniul();
+            yield return Cadre(60);
+            yield return Captura("meniul_din_joc");
+            yield return Clic("Meniul principal");
+            yield return Cadre(20);
+            yield return Captura("plecarea");
+            yield return Clic("Mergi la meniu");
+            yield return Asteapta(Joc.ScenaMeniului, 100);
+            yield return Captura("meniu_continua");
+            yield return Clic("Continuă");
+            yield return Asteapta(Joc.ScenaInceputului, 90);
+            yield return Captura("continuat");
+            var acum = SatNavigare.Instanta;
+            Judeca("„Continuă”", m_Deschisa && acum != null && acum.Curenta != null && acum.Curenta.id == "harta" ? null : "it did not come back to the village's map");
 
             yield return Apasa(Key.F2);
             yield return Cadre(20);
@@ -651,7 +705,7 @@ namespace FangsHonor.Test
         // a click on the button with this text, where it is on the screen
         IEnumerator Clic(string text)
         {
-            var t = FindObjectsByType<TMP_Text>(FindObjectsSortMode.None).FirstOrDefault(x => x.isActiveAndEnabled && x.text.Contains(text));
+            var t = FindObjectsByType<TMP_Text>(FindObjectsSortMode.None).FirstOrDefault(x => x.isActiveAndEnabled && x.text.Replace('\u00a0', ' ').Contains(text));   // (its last words may be tied: Ui.Legat)
             if (t == null)
             {
                 Rau($"no button „{text}” on the screen");

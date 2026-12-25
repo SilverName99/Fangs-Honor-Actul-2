@@ -8,8 +8,9 @@ namespace FangsHonor.Interfata
     /// <summary>
     /// The start menu (the scene Meniu, made by Tools/unity/MeniuBuilder.cs), laid out as Act 1's (its stil.css,
     /// ".meniu-principal"): the prologue's table (with the sector's map and a sheathed sword on it), the closed book at
-    /// the right, the parchment sheet over the left 46% with the title on three rows, and the parchment buttons: "Joc
-    /// nou", "Opțiuni", "Ieșire". "Continuă" is not here: there are no saves yet, so there is nothing to go on with.
+    /// the right, the parchment sheet over the left 46% with the title on three rows, and the parchment buttons:
+    /// "Continuă" first, only when there is a journey to go on with, as in Act 1, and under it where and when it was left;
+    /// then "Joc nou", which asks before it takes that journey's place, "Opțiuni", "Ieșire".
     /// </summary>
     public class MeniuPornire : MonoBehaviour
     {
@@ -24,9 +25,11 @@ namespace FangsHonor.Interfata
 
         const float k_Foaie = 883f;   // the sheet: 46% of 1920
 
-        RectTransform m_Panza;
+        RectTransform m_Panza, m_Foaie;
         AudioSource m_Muzica;
         bool m_Pleaca;
+        Salvare.Antet m_Calatoria;   // the journey that "Continuă" takes up (null = none can be read)
+        string m_Sarite;             // why the last save was passed over (null = it was not)
 
         TMP_FontAsset Altfel => tema != null ? tema.FontTitlu : null;
 
@@ -54,12 +57,9 @@ namespace FangsHonor.Interfata
 
             var foaie = Ui.Imagine("Foaia", scena, FonturiActul1.Piesa("ui_meniu_principal_panou"));
             foaie.raycastTarget = false;
-            Ui.Pune(foaie.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(k_Foaie, 1080f), Vector2.zero);
-            Titlul(foaie.rectTransform);
-
-            Butonul(foaie.rectTransform, "Joc nou", -168f, -519f, () => Pleaca(Joc.JocNou));
-            Butonul(foaie.rectTransform, "Opțiuni", 168f, -519f, () => MeniulJocului.ArataOptiunile(m_Panza, Altfel));
-            Butonul(foaie.rectTransform, "Ieșire", 0f, -665f, () => Pleaca(Joc.Iesire));
+            m_Foaie = foaie.rectTransform;
+            Ui.Pune(m_Foaie, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(k_Foaie, 1080f), Vector2.zero);
+            Titlul(m_Foaie);
 
             if (muzica != null)
             {
@@ -71,6 +71,46 @@ namespace FangsHonor.Interfata
                 m_Muzica.Play();
             }
             StartCoroutine(Apare());
+        }
+
+        // the buttons are made only now: at Awake it is not yet settled where this Play keeps its saves (Salvare.AlegeDosarul)
+        void Start()
+        {
+            m_Calatoria = Salvare.CeaMaiNoua(out m_Sarite);
+            float sus = -519f;
+            if (m_Calatoria != null)
+            {
+                Butonul("Continuă", 0f, sus, Continua);
+                Scris(m_Calatoria.UndeSiCand() + (Salvare.AltaCalatorie is string alta ? $" ({alta})" : ""), sus - 146f);
+                sus -= 178f;
+            }
+            Butonul("Joc nou", -168f, sus, JocNou);
+            Butonul("Opțiuni", 168f, sus, () => MeniulJocului.ArataOptiunile(m_Panza, Altfel));
+            Butonul("Ieșire", 0f, sus - 146f, () => Pleaca(Joc.Iesire));
+            if (m_Calatoria == null && m_Sarite != null) Scris($"Ultima salvare {m_Sarite}.", sus - 294f);
+        }
+
+        // "Continuă". When the last save had to be passed over, the older one is taken up only after this is said
+        void Continua()
+        {
+            if (m_Sarite == null) Pleaca(Reia);
+            else PanouMic.Arata(m_Panza, Altfel, "Continuă", $"Ultima salvare {m_Sarite}.\nContinui de la cea dinainte:\n{m_Calatoria.UndeSiCand(true)}.", false,
+                    ("Continuă", () => Pleaca(Reia)),
+                    ("Renunță", null));
+        }
+
+        static void Reia()
+        {
+            if (!Joc.Continua()) Joc.LaMeniu();   // (the files are gone since the menu opened: the menu again, as it is now)
+        }
+
+        // "Joc nou": asked first when there is a journey, as in Act 1
+        void JocNou()
+        {
+            if (m_Calatoria == null && m_Sarite == null) Pleaca(Joc.JocNou);
+            else PanouMic.Arata(m_Panza, Altfel, "Joc nou", "Începi un joc nou?\nCălătoria de acum se pierde" + (m_Calatoria != null ? $":\n{m_Calatoria.UndeSiCand(true)}." : "."), false,
+                    ("Joc nou", () => Pleaca(Joc.JocNou)),
+                    ("Renunță", null));
         }
 
         void Update()
@@ -149,12 +189,20 @@ namespace FangsHonor.Interfata
             t.UpdateMeshPadding();
         }
 
-        void Butonul(RectTransform foaie, string text, float x, float y, System.Action clic)
+        void Butonul(string text, float x, float y, System.Action clic)
         {
             var marime = new Vector2(310f, 124.4f);
-            var b = PanouMic.Buton(foaie, text, marime, 27f, Altfel);
+            var b = PanouMic.Buton(m_Foaie, text, marime, 27f, Altfel);
             Ui.Pune(b, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), marime, new Vector2(x, y));
-            LaMouse.Pe(b.gameObject).clic += () => { if (!m_Pleaca && MeniulJocului.Deschis == null) clic(); };
+            LaMouse.Pe(b.gameObject).clic += () => { if (!m_Pleaca && MeniulJocului.Deschis == null && PanouMic.Deschis == null) clic(); };
+        }
+
+        // a line in brown ink on the sheet, its middle at y
+        void Scris(string text, float y)
+        {
+            var t = Ui.Text("Salvarea", m_Foaie, text, 23f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(Altfel));
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Pune(t.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(700f, 40f), new Vector2(0f, y));
         }
     }
 }

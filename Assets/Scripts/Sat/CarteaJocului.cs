@@ -30,7 +30,7 @@ namespace FangsHonor.Sat
         const float k_SemnX = 236f, k_SemnPas = 250f, k_SemnL = 216f, k_SemnH = 58f;
 
         /// <summary>The book is open somewhere (the walk waits, Esc closes it).</summary>
-        public static bool Deschisa { get; private set; }
+        [field: Uitat("which window is open now")] public static bool Deschisa { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita() => Deschisa = false;
