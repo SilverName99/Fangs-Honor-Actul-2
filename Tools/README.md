@@ -508,6 +508,8 @@ Le citește `Assets/Scripts/Interfata/FonturiActul1.cs`. Autorul a dat voie (20 
 
 `inventar_piese.py` face piesele inventarului și ale magazinului din desenul ales de autor (`Surse/Interfata/inventar_idei/D/piese`), în `Assets/Resources/Inventar`. Se rulează din rădăcina proiectului și scrie și `Surse/Interfata/inventar.txt` (importul și marginile, pentru `InterfataBuilder`), și `vazut.txt`, lângă piese (ce se vede din fiecare imagine). Se rulează din nou după un obiect, un vânzător sau un om nou: îi face umbra, lumina și conturul.
 
+`tabara_piese.py` face la fel piesele taberei de noapte din desenul ales de autor (`Surse/Tabara/panou_idei/A/deseneaza.py`), în `Assets/Resources/Tabara`: cartonașele, etichetele, luminile, conturul fiecăruia, formele pentru mouse (`siluete.txt`) și zorii; cele două fundaluri de pe ploaie, fără foc, le ia gata pictate din `Surse/Tabara/v3/fundal`. Scrie și `Surse/Tabara/piese.txt`, pentru `InterfataBuilder`. Se rulează din nou când vine cineva nou la foc.
+
 `font_instanta.py <font variabil> <greutatea> <font.ttf>` (în `Tools/`) scoate o singură greutate dintr-un font variabil. Așa e făcut `Assets/Resources/Fonturi/CinzelBold.ttf`, literele groase ale inventarului: `python Tools/font_instanta.py Assets/Fonts/Cinzel/Cinzel.ttf 700 Assets/Resources/Fonturi/CinzelBold.ttf`.
 
 `taie_manechin.py [folder]` taie manechinul de paie al lecției din imaginea locului de antrenament din Actul 1 și îi scrie cele patru imagini (pe câmp, în picioare, lovit, fața) unde le ia jocul sau, cu un folder, toate acolo (`Surse/Manechin/README.md`).

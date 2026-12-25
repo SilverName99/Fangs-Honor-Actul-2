@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using FangsHonor.Interfata;
 using FangsHonor.Lupta;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,11 +26,12 @@ namespace FangsHonor.Sat
         class LaSaltea
         {
             public Grupul.Membru m;
+            public Calatoria.LocLaFoc loc;
             public Image sta, doarme;
-            public bool vechi;   // one of the older pictures (they were painted in daylight: toned down more)
+            public bool vechi;   // one of the older pictures (framed as they are drawn, with no mat while sitting)
         }
         readonly List<LaSaltea> m_LaFoc = new List<LaSaltea>();
-        Image m_Trepied, m_Cerc, m_Bezna;
+        Image m_Trepied, m_Cerc, m_Bezna, m_Ceata;
         float m_Culcat;   // 0 sitting, 1 asleep
 
         // everyone at the fire in his own place; false when the data gives no places (then the older camp is drawn)
@@ -71,20 +71,26 @@ namespace FangsHonor.Sat
                     PuneJos(im.rectTransform, loc.x, loc.y + (nou ? w * k_SubSaltea : 0f), w, nou ? w * k_Inalt : w * s.rect.height / s.rect.width);
                     return im;
                 }
-                var om = new LaSaltea { m = m, vechi = !nou, sta = Om(" stă", sta) };
+                var om = new LaSaltea { m = m, loc = loc, vechi = !nou, sta = Om(" stă", sta) };
                 if (doarme != null) om.doarme = Om(" doarme", doarme);
                 m_LaFoc.Add(om);
             }
             if (!foc) { Flacari(scena, padure); Trepied(scena, padure); }
 
-            // the firelight falls off towards the edges, over the people too: the far end of a mat is darker
+            // the firelight falls off towards the edges; under the people (the evening's own lights are on them)
             m_Cerc = Ui.Imagine("Marginea luminii", scena, Departe(), Color.clear);
             m_Cerc.raycastTarget = false;
             Pune(m_Cerc.rectTransform, m_Focul.x * 1920f, m_Focul.y * 1080f, 2200f, 1400f);
+            m_Cerc.transform.SetSiblingIndex(m_Miez.transform.GetSiblingIndex() + 1);
             // the dark in which they lie down
             m_Bezna = Ui.Imagine("Bezna", scena, null, Color.clear);
             m_Bezna.raycastTarget = false;
             Ui.Umple(m_Bezna.rectTransform);
+            // the morning's mist, low over the ground, in which they get up
+            m_Ceata = Ui.Imagine("Ceata", scena, Tava.Piesa("Tabara/ceata"), Color.clear);
+            m_Ceata.raycastTarget = false;
+            m_Ceata.enabled = m_Ceata.sprite != null;
+            Pune(m_Ceata.rectTransform, 960f, 540f, 2100f, 720f);
             ArataLaFoc(1f);
             return true;
         }
@@ -106,30 +112,31 @@ namespace FangsHonor.Sat
         void ArataLaFoc(float foc)
         {
             if (m_LaFoc.Count == 0) return;
-            m_Culcat = Mathf.MoveTowards(m_Culcat, m_Dormit ? 1f : 0f, Time.deltaTime / k_SecundeCulcat);
+            m_Culcat = Mathf.MoveTowards(m_Culcat, m_Culcati ? 1f : 0f, Time.deltaTime / k_SecundeCulcat);
             // the night closes over the camp and opens again, and in its darkest moment the picture asleep takes the place of
             // the one sitting: melted one into the other, each would be seen twice on his mat for half a second
             bool culcat = m_Culcat >= k_LaIntuneric;
             float bezna = Mathf.SmoothStep(0f, 1f, 1.15f * (culcat ? (1f - m_Culcat) / (1f - k_LaIntuneric) : m_Culcat / k_LaIntuneric));
-            m_Bezna.color = new Color(0.01f, 0.012f, 0.03f, FonturiActul1.Voal(0.95f * bezna));
-            // painted already in the fire's light (and in the rain's dark): hardly changed by it, cold without it
-            var nou = Color.Lerp(new Color(0.36f, 0.48f, 0.70f), new Color(0.95f, 0.92f, 0.89f), foc);
-            var vechi = Color.Lerp(new Color(0.42f, 0.47f, 0.60f), new Color(0.93f, 0.85f, 0.77f) * (m_Ploua ? 0.85f : 1f), foc);
+            m_Bezna.color = new Color(0.01f, 0.012f, 0.03f, m_SpreZori ? 0f : FonturiActul1.Voal(0.95f * bezna));
+            // (at dawn the mist does it: it rises over them, and when it goes they are awake)
+            var ceata = m_Ploua ? new Color(0.42f, 0.44f, 0.48f) : new Color(0.50f, 0.48f, 0.50f);
+            m_Ceata.color = new Color(ceata.r, ceata.g, ceata.b, m_SpreZori ? Mathf.Clamp01(bezna) : 0f);
+            // painted already in the fire's light (and in the rain's dark; Kaia's older pictures were given it afterwards:
+            // Surse/Tabara/v3/unelte/kaia_tabara.py): hardly changed by it, cold without it
+            // (under the rain's clouds the night is grey, not blue: their own colours are seen a little more, and they sit into the
+            // soaked ground. In the author's drawing they are as blue in the rain as without it: 0.36, 0.48, 0.70)
+            var ton = Color.Lerp(m_Ploua ? new Color(0.40f, 0.51f, 0.63f) : new Color(0.36f, 0.48f, 0.70f), new Color(0.95f, 0.92f, 0.89f), foc);
+            ton = Color.Lerp(ton, m_Ploua ? new Color(0.88f, 0.94f, 1f) : new Color(0.72f, 0.84f, 1f), m_Zori);
+            Luminile(foc);
             foreach (var o in m_LaFoc)
             {
-                var c = o.vechi ? vechi : nou;
+                var c = Ton(o, ton, foc);
                 bool doarme = culcat && o.doarme != null && !DeStraja(o.m);
                 o.sta.color = new Color(c.r, c.g, c.b, doarme ? 0f : 1f);
                 if (o.doarme != null) o.doarme.color = new Color(c.r, c.g, c.b, doarme ? 1f : 0f);
             }
             if (m_Trepied != null) m_Trepied.color = new Color(1f, 1f, 1f, foc);
             m_Cerc.color = new Color(0.02f, 0.02f, 0.05f, 0.42f * foc * (m_Ploua ? 0.6f : 1f));
-        }
-
-        // the night's report: smaller letters before a taller panel, which would climb over those asleep in front
-        static void LiteraCareIncape(TextMeshProUGUI t, float latime, float inaltime)
-        {
-            while (t.fontSize > 14f && t.GetPreferredValues(t.text, latime, 2000f).y > inaltime) t.fontSize -= 1f;
         }
     }
 }

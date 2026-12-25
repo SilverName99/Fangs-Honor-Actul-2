@@ -359,10 +359,11 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- the card at the mouse
 
-        /// <summary>The card at the mouse.</summary>
-        public void Fisa(string titlu, string text)
+        /// <summary>The card at the mouse; or, with <paramref name="deasupra"/> (down the stage), standing on that line over the
+        /// mouse, where what is written under it must stay in sight.</summary>
+        public void Fisa(string titlu, string text, float deasupra = 0f)
         {
-            if (m_Fisa != null && !SeTrage) m_Fisa.Arata(titlu, text);
+            if (m_Fisa != null && !SeTrage) m_Fisa.Arata(titlu, text, deasupra);
         }
 
         public void FaraFisa()
@@ -414,14 +415,18 @@ namespace FangsHonor.Sat
             Ui.Umple(im.rectTransform, -afara, -afara);
         }
 
-        public void Arata(string titlu, string text)
+        float m_Deasupra;
+
+        public void Arata(string titlu, string text, float deasupra = 0f)
         {
+            m_Deasupra = deasupra;
             gameObject.SetActive(true);   // (a hidden text is measured wrong)
             Aseaza(titlu, null, text ?? "", null);
         }
 
         public void Arata(Abilitate a, FisaLuptator cine)
         {
+            m_Deasupra = 0f;
             gameObject.SetActive(true);
             Aseaza(a.nume, InterfataLupta.FelAbilitate(a), Randurile(a, cine), a);
         }
@@ -485,6 +490,7 @@ namespace FangsHonor.Sat
             float x = p.x + 26f, y = p.y - 22f;
             if (x + s.x > r.width - 8f) x = p.x - 18f - s.x;
             if (y - s.y < 8f) y = Mathf.Min(r.height - 8f, p.y + 18f + s.y);
+            if (m_Deasupra > 0f) (x, y) = (Mathf.Clamp(p.x - s.x / 2f, 8f, r.width - 8f - s.x), 1080f - m_Deasupra + s.y);
             m_Rt.anchoredPosition = new Vector2(x, y);
         }
     }

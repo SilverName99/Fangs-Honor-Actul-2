@@ -18,7 +18,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 AICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AICI)
-from finisaje import LUM, _f, _im, compune, nori, petic, ploaie, ton, zona  # noqa: E402
+from finisaje import LUM, _din, _f, _im, compune, nori, petic, ploaie, ton, zona  # noqa: E402
+from stanca import stanca  # noqa: E402
 
 GEN = os.path.join(AICI, 'generate')
 
@@ -45,9 +46,15 @@ def lup_ceata(im):
     in the small panel too; the wolves come a little nearer out of the fog, the one at the right more. No glow: living eyes"""
     a = _f(im)
     h, w, xx, yy = _grila(a)
-    jur = cv2.GaussianBlur(a, (0, 0), 70)
+    l = a @ LUM
+    dif = (l - cv2.GaussianBlur(l, (0, 0), 70))[:, :, None]                     # only the light: the fog keeps its one grey
     for cx, cy, rx, ry, k in ((880, 640, 330, 330, 0.24), (1720, 640, 300, 320, 0.60)):
-        a = a + (a - jur) * k * np.exp(-(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) ** 2)[:, :, None]
+        a = a + dif * k * np.exp(-(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) ** 2)[:, :, None]
+    # the right one's coat was painted a shade greener than the fog it stands in
+    m = 0.75 * np.exp(-(((xx - 1760) / 330) ** 2 + ((yy - 680) / 330) ** 2) ** 2)[:, :, None]
+    l = (a @ LUM)[:, :, None]
+    ceata = cv2.GaussianBlur(a, (0, 0), 60) - (cv2.GaussianBlur(a @ LUM, (0, 0), 60))[:, :, None]
+    a = a * (1 - m) + (l + 0.35 * (a - l) + 0.65 * ceata) * m
     for x, y, r, k, t in ((913.2, 575.5, 30, 1.30, 0.05), (969.1, 576.8, 28, 1.30, 0.05), (1653.3, 593.3, 28, 1.42, 0.08), (1698.8, 591.7, 28, 1.42, 0.08)):
         a = _mareste(a, x, y, r, k)
         q = (xx - x) ** 2 + (yy - y) ** 2
@@ -82,91 +89,33 @@ def salamazdra(im):
     return _im(a)
 
 
-# ---------------------------------------------------------------------------------------------------- the red rock
-# the outline of the rock in pietros_1.png, without the beast's tail
-CONTUR = [(813, 1012), (818, 1023), (866, 1029), (901, 1045), (928, 1068), (945, 1095), (956, 1100), (991, 1103), (996, 1095), (1020, 1094), (1077, 1099), (1090, 1093), (1122, 1095), (1135, 1107), (1153, 1101),
-          (1161, 1117), (1196, 1118), (1224, 1122), (1229, 1114), (1262, 1117), (1270, 1111), (1298, 1110), (1309, 1098), (1329, 1099), (1346, 1093), (1356, 1101), (1377, 1105), (1402, 1099), (1452, 1087),
-          (1464, 1074), (1502, 1073), (1513, 1060), (1527, 1064), (1544, 1076), (1559, 1093), (1571, 1107), (1605, 1111), (1648, 1113), (1659, 1103), (1687, 1105), (1703, 1107), (1711, 1100), (1734, 1095),
-          (1759, 1093), (1789, 1081), (1804, 1070), (1812, 1046), (1826, 1016), (1838, 990), (1849, 960), (1856, 930), (1858, 905), (1853, 883), (1835, 852), (1821, 834), (1814, 804), (1796, 804), (1790, 785),
-          (1775, 769), (1744, 737), (1714, 722), (1707, 713), (1662, 693), (1616, 676), (1585, 670), (1545, 655), (1515, 651), (1489, 638), (1445, 632), (1415, 629), (1394, 617), (1367, 607), (1328, 606),
-          (1315, 594), (1297, 589), (1224, 586), (1209, 594), (1188, 603), (1174, 608), (1160, 623), (1142, 641), (1132, 656), (1119, 673), (1088, 701), (1051, 745), (1037, 760), (1023, 785), (994, 813),
-          (925, 890), (904, 904), (866, 941), (819, 993), (813, 1003)]
+# ---------------------------------------------------------------------------------------------------- the log in the path
+# the good mushroom on the log's back
+CIUPERCA = [(997, 735), (1002, 727), (1012, 718), (1022, 710), (1032, 704), (1042, 700), (1053, 698.5), (1064, 699), (1074, 702), (1084, 707), (1094, 714), (1102, 721), (1109, 730), (1104, 733.5), (1096, 737),
+            (1086, 739.5), (1074, 741), (1063.5, 742), (1064, 748), (1065.5, 754), (1069, 760), (1062, 764), (1048, 764), (1038, 760), (1042, 752), (1043.5, 742), (1034, 742), (1020, 741), (1008, 739.5), (1000, 737.5)]
 
 
-def _fire(b, linie, cate, samanta, inalt=(26, 78)):
-    """dry golden grass that grows up in front of something, along a line [(x, y of the root)]: long thin blades, bent to the right
-    by the wind as in the painting; their roots melt into the grass that is there"""
-    rng, k = np.random.default_rng(samanta), 6
-    lx, ly = [p[0] for p in linie], [p[1] for p in linie]
-    for cx in rng.uniform(lx[0], lx[-1], cate):
-        H, L = 120, 190
-        X, Y = int(cx) - 70, int(np.interp(cx, lx, ly)) - H + 16
-        strat, acop, lat = np.zeros((H, L, 3), np.float32), np.zeros((H, L), np.float32), rng.uniform(3, 16)
-        for _ in range(rng.integers(2, 8)):
-            bx = cx + rng.normal(0, lat)
-            by = float(np.interp(bx, lx, ly)) + rng.uniform(-2, 12)
-            lung = rng.uniform(*inalt) * rng.choice([0.45, 0.7, 1.0], p=[0.4, 0.35, 0.25])
-            plec, t = rng.normal(0.50, 0.42), np.linspace(0, 1, 14)
-            px, py = bx - X + plec * lung * t ** 1.7, by - Y - lung * (t - 0.42 * abs(plec) * t ** 2.4)
-            c, gros = np.zeros((H * k, L * k), np.uint8), rng.uniform(0.9, 2.1)
-            for i in range(13):
-                cv2.line(c, (int(px[i] * k), int(py[i] * k)), (int(px[i + 1] * k), int(py[i + 1] * k)), 255, max(1, int(round(gros * (1 - 0.75 * t[i]) * k))), cv2.LINE_AA)
-            m = cv2.resize(c, (L, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255 * rng.uniform(0.55, 0.98)
-            sus = np.clip((by - Y - np.arange(H)) / max(lung, 1), 0, 1)[:, None]
-            m = m * np.clip(sus / 0.30, 0, 1)                                                              # no root is seen
-            f = rng.uniform(0, 1) ** 1.5
-            cul = (np.float32([112, 66, 34]) * (1 - f) + np.float32([226, 158, 88]) * f) * (0.60 + 0.55 * sus[:, :, None])
-            strat, acop = strat * (1 - m[:, :, None]) + cul * m[:, :, None], 1 - (1 - acop) * (1 - m)
-        z = b[Y:Y + H, X:X + L]
-        b[Y:Y + H, X:X + L] = z * (1 - acop[:, :, None]) + strat
-    return b
-
-
-def pietros(im):
-    """the first painting (pietros_1.png) showed a sleeping animal at first sight, with its ears and its toes. The place, the sky, the
-    grey stones and the dust stay from it; the rock itself is from pietros_2.png, where it was painted once more, as stone, over a
-    rough guide. By code: the join, along the rock's outline; no tail at the right; the lower ends of the rock, where the guide
-    still showed, sink into shadow and grass; the red dust of the first painting runs again from under the slabs"""
+def scorburar(im):
+    """two things on the log's back were half one thing and half another. The tuft of bark that ended in a mushroom's foot: only bark,
+    with moss in its shade. The mushroom whose cap had the torn edge of a dry leaf: in its place the good one beside it, turned
+    and a little smaller"""
     a = _f(im)
-    h, w, xx, yy = _grila(a)
-    n = a.copy()
-    n[4:1516] = _f(Image.open(os.path.join(GEN, 'pietros_2.png')).convert('RGB').resize((2688, 1512), Image.LANCZOS))
-    for (x0, x1), y0 in (((1072, 1334), 1067), ((1540, 1790), 1067)):
-        m = zona(h, w, [(x0, y0), (x1, y0), (x1, y0 + 66), (x0, y0 + 66)], 5)
-        t = np.clip((yy - y0 + 4) / 40, 0, 1)
-        q = cv2.remap(n, xx + 9 + 34 * t, y0 - 8 - 0.45 * (yy - y0), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-        q = q * (1 - 0.86 * t ** 0.8)[:, :, None] + np.float32([30, 22, 18]) * (0.80 * t ** 0.8)[:, :, None]
-        fir = cv2.GaussianBlur(np.random.default_rng(x0).normal(0, 1, (h, w)).astype(np.float32), (0, 0), 1.3)
-        n = n * (1 - m) + q * (1 + 0.10 * fir / fir.std())[:, :, None] * m
-    # pale blots on its neck, like flowers: the grain of another face of the stone
-    n = petic(n, n.copy(), [(1098, 838), (1120, 824), (1160, 826), (1182, 850), (1176, 880), (1140, 890), (1104, 878)], 336, 16, 7.0, 12.0)
-    m = zona(h, w, CONTUR, 0.9)
-    ureche = zona(h, w, [(852, 962), (850, 905), (868, 866), (902, 850), (944, 858), (952, 880), (920, 900), (880, 936)], 3.0)                     # where the far ear stood
-    b = petic(a.copy(), a, [(1790, 1084), (1806, 1036), (1828, 1004), (1842, 976), (1852, 946), (1854, 880), (1876, 890), (1892, 930), (1898, 980), (1892, 1016), (1866, 1042),
-                            (1832, 1066), (1806, 1088)], 74, 6, 4.0)                                                                             # and the tail
-    b = b * (1 - ureche) + n * ureche
-    b = b * (1 - m) + n * m
-    b = b * (1 - 0.42 * zona(h, w, [(1770, 1080), (1808, 1030), (1846, 960), (1870, 960), (1872, 1010), (1846, 1050), (1800, 1092)], 12) * (1 - m))
-    # the dust: what is paler than both its sides, in the four streams of the first painting; and its heap
-    l = a @ LUM
-    lat5, r = cv2.GaussianBlur(l, (0, 0), 5), np.zeros((h, w), np.float32)
-    for x, y0, y1, lat in ((1177, 904, 1042, 13), (1298, 908, 1078, 13), (1416, 806, 1078, 17), (1604, 764, 962, 20)):
-        z = np.exp(-((xx - x) / lat) ** 4) * np.clip((yy - y0) / 16, 0, 1) * np.clip((y1 - yy) / 26, 0, 1)
-        r = np.maximum(r, z * np.clip((l - np.minimum(np.roll(lat5, int(2.1 * lat), 1), np.roll(lat5, -int(2.1 * lat), 1)) + 3) / 34, 0, 1))
-    r = np.clip(r * 1.05, 0, 0.92)[:, :, None]
-    b = b * (1 - r) + np.float32([216, 126, 92]) * np.clip(0.78 + 0.5 * (l - 70) / 90, 0.72, 1.12)[:, :, None] * r
-    g = zona(h, w, [(1318, 1096), (1346, 1080), (1386, 1066), (1412, 1058), (1440, 1064), (1476, 1082), (1496, 1096), (1470, 1106), (1400, 1112), (1340, 1108)], 5)
-    b = b * (1 - g) + a * g
-    # the painting's own grass comes a little higher over the feet, then a few long blades before them
-    for (x0, x1), dx, dy in (((1084, 1330), 330, 30), ((1548, 1790), -300, 26)):
-        q = cv2.remap(a, xx + dx, yy + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-        lin = np.interp(xx[0], [x0, x0 + 60, x1 - 60, x1], [1106, 1096, 1096, 1104]) + 7 * np.sin(xx[0] / 17) + 5 * np.sin(xx[0] / 7.3)
-        k = np.clip((yy - lin[None, :]) / 12, 0, 1) * np.clip((xx - x0) / 20, 0, 1) * np.clip((x1 - xx) / 20, 0, 1) * np.clip((1126 - yy) / 10, 0, 1)
-        b = b * (1 - k[:, :, None]) + q * k[:, :, None]
-    b = _fire(b, [(1090, 1112), (1150, 1114), (1240, 1116), (1330, 1110)], 30, 21)
-    b = _fire(b, [(1546, 1096), (1590, 1108), (1650, 1112), (1730, 1106), (1800, 1088)], 30, 22)
-    b = _fire(b, [(950, 1102), (1010, 1104), (1086, 1108)], 10, 23, (18, 46))
-    return _im(b)
+    h, w = a.shape[:2]
+    b = petic(a.copy(), a, [(1184, 716), (1212, 712), (1214, 741), (1204, 743), (1190, 740), (1184, 732)], -33, -3, 2.0, 9.0)
+    b = petic(b, a, [(1206, 713), (1222, 709), (1242, 709), (1243, 720), (1234, 728), (1224, 736), (1218, 742), (1206, 743)], -56, -2, 2.0, 9.0)
+    um = zona(h, w, [(1176, 710.5), (1190, 708.4), (1204, 708.6), (1216, 706.8), (1230, 705.0), (1242, 706.4), (1260, 703.5), (1259, 712), (1246, 721), (1230, 726.5), (1210, 728.5), (1194, 727), (1182, 720)], 2.0) * 0.80
+    b = b * (1 - um) + np.float32([16, 11, 7]) * um
+    for dx, dy, p in ((62, 22, [(651, 766), (662, 752), (674, 742), (684, 736.5), (700, 731), (714, 728.5), (728, 729), (740, 733), (751, 738), (742, 746), (732, 752), (712, 758), (694, 764), (676, 768)]),
+                      (34, 2, [(702, 748), (736, 744), (750, 739), (752, 744), (736, 754), (730, 762), (730, 778), (706, 783), (698, 768)]),
+                      (4, 13, [(645, 777), (651, 766), (660, 767), (676, 768), (694, 765), (700, 780), (662, 781)])):
+        b = petic(b, a, p, dx, dy, 1.6, 10.0)                                                                    # moss
+    t = np.radians(15.8)
+    r = 0.92 * np.float32([[np.cos(t), np.sin(t)], [-np.sin(t), np.cos(t)]])
+    m = zona(h, w, CIUPERCA, 0.6) * np.clip((764 - np.arange(h, dtype=np.float32)[:, None, None]) / 9, 0, 1)            # its foot is lost in the moss
+    q = cv2.warpAffine(np.dstack([a * m, m]), np.hstack([r, (np.float32([701, 754]) - r @ np.float32([1053, 732]))[:, None]]).astype(np.float32), (w, h), flags=cv2.INTER_CUBIC)
+    m = np.clip(q[:, :, 3:], 0, 1)
+    um = cv2.GaussianBlur(np.roll(m[:, :, 0], (7, 3), (0, 1)), (0, 0), 4)[:, :, None] * (1 - m) * 0.38
+    return _im(b * (1 - um) * (1 - m) + np.clip(q[:, :, :3], 0, 255) * np.float32([0.97, 0.95, 0.93]))
 
 
 # ------------------------------------------------------------------------------------------------------ the orc hunters
@@ -175,14 +124,48 @@ def vanatori_vechi(im):
     return _im(ton(_f(im), 0.83, 1.02))
 
 
+def _craca(a):
+    """the branch with the hares passed right behind the nose of the wolf hood and seemed to grow out of it: now it grows out of the
+    dark trunk behind. Where it was: the mist of the gap between the trees, and the trunk's own bark; the lit rim of the nose, the
+    teeth and the fur are not touched"""
+    h, w = a.shape[:2]
+    b, z = a.copy(), np.s_[380:530, 1180:1300]
+    c, (yy, xx) = a[z], np.mgrid[z].astype(np.float32)
+    loc = lambda p, moale: zona(h, w, p, moale)[z][:, :, 0]
+    gol = np.maximum.reduce([
+        loc([(1203, 386), (1231, 386), (1229.5, 426), (1224, 426), (1222, 415), (1221, 402), (1213, 402), (1210, 408), (1210, 420), (1204, 417)], 0.8),
+        loc([(1194, 468), (1200, 461), (1205, 463), (1201, 473), (1198, 481), (1194, 480)], 0.8), loc([(1222, 495), (1226, 491), (1224.5, 522), (1222, 516)], 0.8)])
+    trunchi = np.maximum(loc([(1236, 384), (1256, 384), (1255, 392), (1246, 402), (1239, 412), (1234, 421), (1234, 400)], 0.8),
+                         loc([(1266, 436), (1276, 424), (1276, 524), (1230, 524), (1232, 498), (1242, 474), (1254, 454)], 0.8))
+    ceata, scoarta = _din(c, (gol > 0.9).astype(np.float32), 7), cv2.GaussianBlur(_din(c, (trunchi > 0.9).astype(np.float32), 9), (0, 0), 5)
+    rng = np.random.default_rng(4)
+    fir, dungi = cv2.GaussianBlur(rng.normal(0, 1, xx.shape).astype(np.float32), (0, 0), 1.6), cv2.GaussianBlur(rng.normal(0, 1, xx.shape).astype(np.float32), (3, 41), sigmaX=1.6, sigmaY=9)
+    fir, dungi = fir / fir.std(), dungi / dungi.std()
+    t = np.clip((xx - np.interp(yy, [380, 400, 420, 440, 465, 490, 510, 530], [1233, 1232, 1231, 1230, 1228.2, 1226.5, 1225, 1223]) - 0.6 * dungi) / 2.6 + 0.5, 0, 1)[:, :, None]   # the trunk's edge
+    q = ceata * (1 + 0.020 * fir + 0.030 * dungi)[:, :, None] * (1 - t) + scoarta * (1 + 0.030 * fir + 0.022 * dungi)[:, :, None] * t
+    # the place of the limb and of its stub, up to the middle of the trunk
+    m = loc([(1221.5, 401), (1214, 402), (1210, 410), (1210.5, 421), (1214, 424.5), (1220, 428), (1225, 432), (1228, 439), (1227, 447), (1224, 453), (1218, 456), (1215.5, 463), (1210.5, 468.5), (1207, 460), (1202, 470),
+             (1198, 484), (1197, 489), (1204, 492), (1208, 498), (1216, 506), (1221, 503), (1226, 493), (1231, 481), (1234, 472), (1240, 463), (1249, 453), (1258, 443), (1270, 428), (1276, 400), (1262, 386), (1250, 402),
+             (1240, 414), (1233, 425), (1228, 427), (1224, 420), (1222, 410)], 1.1)
+    m = np.clip(m * 1.35, 0, 1) * np.clip((1258 - 0.10 * (yy - 415) + 2.2 * dungi + 1.2 * fir - xx) / 13 + 0.5, 0, 1)
+    lup = cv2.dilate((np.clip((cv2.GaussianBlur(c, (0, 0), 0.5)[:, :, 0] - 96) / 26, 0, 1) * (xx < 1229.5)).astype(np.float32), np.ones((2, 2), np.uint8))
+    ciot = loc([(1208, 398), (1223, 398), (1226, 416), (1233, 430), (1231, 434), (1227.6, 433.2), (1224, 429.8), (1220, 427), (1215, 424.2), (1210, 421.4)], 0.5)
+    m = (m * (1 - lup * (1 - ciot)))[:, :, None]
+    # its beginning lies in the shade of the trunk
+    um = np.clip((1284 - xx) / 34, 0, 1) * loc([(1236, 418), (1250, 400), (1262, 390), (1276, 392), (1286, 398), (1278, 416), (1264, 436), (1250, 452), (1238, 456)], 4)
+    b[z] = (c * (1 - m) + q * m) * (1 - 0.24 * um)[:, :, None]
+    return b
+
+
 def vanatori(im):
     """the same picture with the orcs' own hunter at the fire (vanatori_2.png: vanatori_1.png edited inside a mask): only the place
-    where he sits is taken from the edit, everything else is the old picture to the last pixel; then the same opened shadows"""
+    where he sits is taken from the edit, everything else is the old picture, but for the beginning of the branch behind him; then
+    the same opened shadows"""
     e = Image.open(os.path.join(GEN, 'vanatori_2.png'))
-    return vanatori_vechi(compune(im.convert('RGB'), e, prag=7, creste=12, pana=5, minim=1500, doar=[(790, 240, 1390, 990)])[0])
+    return vanatori_vechi(_im(_craca(_f(compune(im.convert('RGB'), e, prag=7, creste=12, pana=5, minim=1500, doar=[(790, 240, 1390, 990)])[0]))))
 
 
-INTALNIRI = {'lup_ceata': lup_ceata, 'salamazdra': salamazdra, 'pietros': pietros, 'vanatori': vanatori, 'vanatori_vechi': vanatori_vechi}
+INTALNIRI = {'lup_ceata': lup_ceata, 'scorburar': scorburar, 'salamazdra': salamazdra, 'pietros': stanca, 'vanatori': vanatori, 'vanatori_vechi': vanatori_vechi}
 
 
 # ------------------------------------------------------------------------------------------------------------ the sheet
@@ -197,7 +180,7 @@ PERECHI = [
     ('vanatori', 'Fum printre copaci', 'În locul orcului de rând stă acum vânătorul orcilor.', 'bariera_pod_piatra', 'Garnizoana de la pod'),
 ]
 # two of them in the panel of the road, drawn outside the Editor by the game's own code (ramuri/ajutoare/ecran_D1)
-PANOURI = [('scorburar', 'Bușteanul, în panoul lui'), ('lup_ceata', 'Lupii de ceață, în panoul lor')]
+PANOURI = [('scorburar', 'Bușteanul, în panoul lui'), ('pietros', 'Stânca, în panoul ei')]
 
 
 def plansa():

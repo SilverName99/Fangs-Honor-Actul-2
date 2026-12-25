@@ -14,10 +14,9 @@ namespace FangsHonor.Sat
     /// The night's camp (decided by the author): each night's stop on the way is a camp, calm, quiet and safe; the rations
     /// are eaten, the wounds tended, stories told at the fire; the fire needs wood; near a forest someone can gather wood
     /// or hunt, and some are better at it than others. Over the map or the road: the camp painted at night (in the
-    /// forest or in the open, with the fire burning or out), its sound, and at the bottom the camp's panel: for each in
-    /// the group, what they do tonight (rest, gather wood, hunt, tend the wounds); the fire, the supper and the stories.
-    /// "Dormiți" shows how the night went; "La drum" lets the night pass. How good each one is and what the night gives
-    /// are PROVISIONAL (proposed by Claude).
+    /// forest or in the open, with the fire burning or out), its sound, and the evening: one talks to one of the group at a
+    /// time, over the fire and on the tray under it (TaberaNoptii.Panoul.cs). "Dormi" lets the night pass, and tells how it
+    /// went (TaberaNoptii.Noaptea.cs). How good each one is and what the night gives are PROVISIONAL (proposed by Claude).
     /// </summary>
     public partial class TaberaNoptii : MonoBehaviour
     {
@@ -41,12 +40,6 @@ namespace FangsHonor.Sat
             new[] { ("Vale", "Mă întreb ce a găsit Kaia în pădurile tăcute."), ("Fratele Elian", "O să aflăm când o revedem. Era sigură că ne mai vedem.") },
         };
 
-        static Color Auriu => new Color(1f, 0.84f, 0.5f);
-        static Color Crem => new Color(0.95f, 0.9f, 0.8f);
-        static Color Stins => new Color(0.72f, 0.68f, 0.6f);
-        static Color Verde => new Color(0.55f, 0.95f, 0.45f);
-        static Color Rosu => new Color(1f, 0.45f, 0.36f);
-
         /// <summary>"La drum" was clicked: the night can pass.</summary>
         public bool Gata { get; private set; }
 
@@ -54,7 +47,7 @@ namespace FangsHonor.Sat
         InterfataSat m_Ui;
         Forme m_Forme;
         CanvasGroup m_Grup;
-        Image m_Aprins, m_Stins, m_Lumina, m_Miez;
+        Image m_Aprins, m_Stins, m_Zorii, m_Lumina, m_Miez, m_Intuneric;
         AudioSource m_Sunet, m_SunetPloaie;
         RawImage m_Ploaie1, m_Ploaie2;
         bool m_Ploua;
@@ -105,20 +98,8 @@ namespace FangsHonor.Sat
         }
         readonly List<Om> m_Oameni = new List<Om>();
         float m_Somn;   // where the group is between sitting (0), about to sleep (1) and asleep (2)
-        RectTransform m_Panou, m_Zona, m_Bara;
-        TextMeshProUGUI m_Foc, m_Cina, m_Straja, m_Starea, m_Rezumat, m_Maine;
-        List<Grupul.Membru> m_Membri;
-        readonly Dictionary<Grupul.Membru, TextMeshProUGUI> m_CeFace = new Dictionary<Grupul.Membru, TextMeshProUGUI>();
-        readonly Dictionary<Grupul.Membru, List<(Treaba t, Image card)>> m_CarduriLui = new Dictionary<Grupul.Membru, List<(Treaba, Image)>>();
-        RectTransform m_Dormiti;
-        TextMeshProUGUI m_DormitiText;
-        Image m_DormitiIcon;
-        readonly Dictionary<Grupul.Membru, Treaba> m_Treburi = new Dictionary<Grupul.Membru, Treaba>();
         string m_Teren;
         bool m_Dormit;
-        // after "Dormi" its button goes for a while, and comes back with what follows: the same spot used to take the
-        // second of two quick clicks, and the morning came before the night could be read (PROVISIONAL: seconds)
-        const float k_PauzaButon = 2.2f;
 
         /// <summary>The camp over <paramref name="panza"/>, under the rest of the interface (at <paramref name="loc"/> among its children).</summary>
         public static TaberaNoptii Arata(InterfataSat ui, int loc, string teren = null)
@@ -135,8 +116,6 @@ namespace FangsHonor.Sat
             return t;
         }
 
-        static string Stele(int n) => new string('★', n) + new string('☆', 3 - n);
-
         void Construieste(RectTransform root)
         {
             m_Grup = root.gameObject.AddComponent<CanvasGroup>();
@@ -148,9 +127,16 @@ namespace FangsHonor.Sat
             var (aprins, stins) = padure ? (Calatoria.TaberaPadure, Calatoria.TaberaPadureStinsa) : (Calatoria.TaberaCamp, Calatoria.TaberaCampStinsa);
             var ploaie = padure ? Calatoria.TaberaPadurePloaie : Calatoria.TaberaCampPloaie;
             if (m_Ploua && ploaie != null) aprins = ploaie;
+            // (in the rain the fire that is out has a ground of its own: the same water, the same small roof as while it burns,
+            // low clouds instead of stars; whoever has no such picture keeps the dry one)
+            var stinsPloaie = m_Ploua ? Tava.Piesa($"Tabara/{(padure ? "padure" : "camp")}_stinsa_ploaie") : null;
+            if (stinsPloaie != null) stins = stinsPloaie;
             m_Focul = padure ? new Vector2(0.530f, 0.502f) : new Vector2(0.496f, 0.517f);
             m_Aprins = Fundal("Focul arde", root, aprins);
             m_Stins = Fundal("Focul stins", root, stins);
+            // the same camp at dawn, the fire burnt down
+            var zori = Tava.Piesa($"Tabara/{(padure ? "padure" : "camp")}_zori{(m_Ploua ? "_ploaie" : "")}");
+            if (zori != null) (m_Zorii = Fundal("Zorii", root, zori)).color = Color.clear;
 
             // over the picture, in its own pixels: the light round the fire, then the group
             var scena = Ui.Nou("Scena", root);
@@ -160,9 +146,9 @@ namespace FangsHonor.Sat
             fit.aspectRatio = 16f / 9f;
             // the dark away from the fire, a little (the light is only there), and the fire's warmth breathing on
             // the ground round it, slowly and only there (asked by the author: the flicker was too much)
-            var intuneric = Ui.Imagine("Intuneric", scena, Departe(), new Color(0.02f, 0.02f, 0.05f, m_Ploua ? 0.3f : 0.22f));
-            intuneric.raycastTarget = false;
-            Pune(intuneric.rectTransform, m_Focul.x * 1920f, m_Focul.y * 1080f, 3400f, 2300f);
+            m_Intuneric = Ui.Imagine("Intuneric", scena, Departe(), new Color(0.02f, 0.02f, 0.05f, k_Intuneric));
+            m_Intuneric.raycastTarget = false;
+            Pune(m_Intuneric.rectTransform, m_Focul.x * 1920f, m_Focul.y * 1080f, 3400f, 2300f);
             float mare = m_Ploua ? 0.7f : 1f;
             m_Lumina = Ui.Imagine("Lumina focului", scena, m_Forme.pata, new Color(1f, 0.6f, 0.26f, 0f));
             m_Lumina.raycastTarget = false;
@@ -182,173 +168,12 @@ namespace FangsHonor.Sat
             m_Sunet = Bucla(root, Calatoria.TaberaSunet);
             if (m_Ploua) m_SunetPloaie = Bucla(root, Calatoria.TaberaPloaie);
 
-            // the panel at the bottom: one of the group at a time (asked by the author: each chosen in turn), his face
-            // among the others at the top, his five choices under it; the fire, the supper and the watch on the right
-            TreburiTabara.ZiuaTrecuta();   // what the last camp left for the day is spent
-            var f = Ui.Imagine("Panoul taberei", root, m_Tema.fereastra);
-            f.type = Image.Type.Sliced;
-            f.pixelsPerUnitMultiplier = 1.3f;
-            m_Panou = f.rectTransform;
-            m_Membri = Grupul.Membri.Where(m => m.fisa != null).ToList();
-            foreach (var m in m_Membri) m_Treburi[m] = Treaba.Odihna;
-            Implicit();
-            const float latime = 1460f;
-            Ui.Pune(m_Panou, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(latime, InaltimePanou), new Vector2(0f, 26f));
-
-            var mz = TimpSat.Momentul;
-            var cal = Calendar.Data(mz != null ? mz.Ziua : 1);
-            string d = $"{cal.ziSaptamana}, {cal.zi} {cal.luna}";
-            var titlu = Ui.Umbra(Ui.Text("Titlu", m_Panou, $"Tabăra de noapte <size=70%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>· {d}</color></size>", 24f, Auriu, TextAlignmentOptions.TopLeft, m_Tema.FontTitlu));
-            titlu.richText = true;
-            Ui.Pune(titlu.rectTransform, Vector2.up, Vector2.up, new Vector2(latime - 60f, 40f), new Vector2(30f, -20f));
-
-            // one row for each of the group (asked by the author): his face and what he does on the left, his five
-            // choices beside; more than three rows scroll, with a slider
-            int vizibile = Mathf.Min(RanduriVizibile, m_Membri.Count);
-            m_Zona = Ui.Nou("Randurile", m_Panou);
-            Ui.Pune(m_Zona, Vector2.up, Vector2.up, new Vector2(LatimeRand, RandH * vizibile), new Vector2(24f, -62f));
-            m_Zona.gameObject.AddComponent<RectMask2D>();
-            var fundalZona = m_Zona.gameObject.AddComponent<Image>();   // takes the wheel and the drag over the rows
-            fundalZona.color = Color.clear;
-            var continut = Ui.Nou("Continut", m_Zona);
-            continut.anchorMin = new Vector2(0f, 1f);
-            continut.anchorMax = new Vector2(1f, 1f);
-            continut.pivot = new Vector2(0.5f, 1f);
-            continut.sizeDelta = new Vector2(0f, RandH * m_Membri.Count);
-            continut.anchoredPosition = Vector2.zero;
-            for (int i = 0; i < m_Membri.Count; i++) Rand_(continut, m_Membri[i], i);
-            if (m_Membri.Count > RanduriVizibile) Glisor(continut);
-
-            // the fire, the supper, the watch, how the group is (above the button)
-            const float x = 880f;
-            m_Foc = Rand("Foc", m_Tema.iconFoc, x, -70f, 520f);
-            m_Cina = Rand("Cina", m_Tema.iconRatii, x, -114f, 520f);
-            m_Straja = Rand("Straja", Iconita("Straja"), x, -158f, 520f);
-            m_Starea = Rand("Starea", m_Tema.iconPansament, x, -202f, 520f);
-            m_Rezumat = Ui.Text("Rezumat", m_Panou, "", 18f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
-            m_Rezumat.richText = true;
-            m_Rezumat.gameObject.SetActive(false);
-            m_Maine = Ui.Text("Maine", m_Panou, "", 18f, Crem, TextAlignmentOptions.TopLeft, m_Tema.font);
-            m_Maine.richText = true;
-            m_Maine.gameObject.SetActive(false);
-            m_Dormiti = Buton("Dormi", m_Tema.iconCort, () => { if (!m_Dormit) Dormiti(); else if (m_Lupi != null) LuptaCuLupii(); else Gata = true; }, out m_DormitiText, out m_DormitiIcon);
-            Ui.Pune(m_Dormiti, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(310f, 54f), new Vector2(-46f, 26f));   // its end inside the frame
-            Actualizeaza();
+            Panoul(root);   // the evening: who does what tonight, and what it brings (TaberaNoptii.Panoul.cs)
             StartCoroutine(Intra());
         }
 
         // a camp icon by its name (ink on parchment, like the fight's; Assets/Art/Interfata/Tabara), or the tent
         Sprite Iconita(string nume) => nume != null && Calatoria.IconiteTabara.TryGetValue(nume, out var s) && s != null ? s : m_Tema.iconCort;
-
-        const float InaltimePanou = 330f, RandH = 82f, LatimeRand = 820f;
-        const int RanduriVizibile = 3;
-
-        // one of the group's row: his face, his name and what he does, then his five choices as cards
-        void Rand_(RectTransform continut, Grupul.Membru m, int i)
-        {
-            var r = Ui.Nou(m.fisa.nume, continut);
-            Ui.Pune(r, Vector2.up, Vector2.up, new Vector2(LatimeRand, RandH), new Vector2(0f, -i * RandH));
-            if (i % 2 == 1)
-            {
-                var dunga = Ui.Imagine("Dunga", r, null, new Color(1f, 0.9f, 0.7f, 0.035f));
-                dunga.raycastTarget = false;
-                Ui.Umple(dunga.rectTransform);
-            }
-            var med = Medalion.Creeaza(r, m_Tema, m_Forme, 62f, false, true);
-            Ui.Pune((RectTransform)med.transform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(62f, 62f), new Vector2(38f, 0f));
-            med.ArataMembru(m);
-            m_Medalioane[m] = med;
-            var n = Ui.Umbra(Ui.Text("Nume", r, TreburiTabara.Scurt(m.fisa.nume), 19f, Auriu, TextAlignmentOptions.BottomLeft, m_Tema.FontTitlu));
-            n.textWrappingMode = TextWrappingModes.NoWrap;
-            n.raycastTarget = false;
-            Ui.Pune(n.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0f), new Vector2(152f, 28f), new Vector2(86f, 2f));
-            var ce = Ui.Text("Ce face", r, "", 15f, Stins, TextAlignmentOptions.TopLeft, m_Tema.font);
-            ce.raycastTarget = false;
-            ce.enableAutoSizing = true;
-            ce.fontSizeMin = 11f;
-            ce.fontSizeMax = 15f;
-            Ui.Pune(ce.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 1f), new Vector2(152f, 30f), new Vector2(86f, -2f));
-            m_CeFace[m] = ce;
-
-            var loc = TreburiTabara.Locul(m_Teren);
-            var lista = new List<(Treaba, Image)>();
-            var optiuni = TreburiTabara.Pentru(m);
-            for (int k = 0; k < optiuni.Count; k++)
-            {
-                var t = optiuni[k];
-                var info = TreburiTabara.Toate[t];
-                var c = Ui.Imagine(info.nume, r, m_Tema.sectiune);
-                c.type = Image.Type.Sliced;
-                c.pixelsPerUnitMultiplier = 3f;
-                Ui.Pune(c.rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(106f, 74f), new Vector2(298f + k * 112f, 0f));
-                var ic = Ui.Imagine("Iconita", c.rectTransform, Iconita(info.icon));
-                ic.preserveAspect = true;
-                ic.raycastTarget = false;
-                Ui.Pune(ic.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(42f, 42f), new Vector2(0f, -4f));
-                var nt = Ui.Text("Nume", c.rectTransform, info.nume, 12f, info.abilitate ? Auriu : Crem, TextAlignmentOptions.Center, info.abilitate ? m_Tema.FontTitlu : m_Tema.font);
-                nt.raycastTarget = false;
-                nt.lineSpacing = -14f;
-                nt.enableAutoSizing = true;
-                nt.fontSizeMin = 9f;
-                nt.fontSizeMax = 12f;
-                Ui.Pune(nt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(100f, 26f), new Vector2(0f, 2f));
-                var o = c.gameObject.AddComponent<Outline>();
-                o.effectColor = new Color(1f, 0.82f, 0.4f, 0.95f);
-                o.effectDistance = new Vector2(2f, -2f);
-                string cum = info.cum;
-                if (t == Treaba.Lemne) cum += $"\n<i>Pricepere {Stele(TreburiTabara.PricepereLemne(m))}. Aici, {loc.cum}.</i>";
-                if (info.abilitate) cum = $"<color=#{ColorUtility.ToHtmlStringRGB(Auriu)}>Abilitate de tabără.</color> " + cum;
-                var lm = LaMouse.Buton(c.gameObject, 1.05f);
-                lm.intra += () =>
-                {
-                    string x = cum;
-                    if (info.paza > 0)
-                    {
-                        var alt = new Dictionary<Grupul.Membru, Treaba>(m_Treburi) { [m] = t };
-                        x += $"\n<i>Șansa unui atac, cu {TreburiTabara.Scurt(m.fisa.nume)} de strajă: {Procent(alt)}.</i>";
-                    }
-                    m_Ui.Fisa($"{TreburiTabara.Scurt(m.fisa.nume)}: {info.nume}", x);
-                };
-                lm.iese += () => m_Ui.Fisa(null, null);
-                lm.clic += () =>
-                {
-                    if (m_Dormit) return;
-                    m_Treburi[m] = t;
-                    Actualizeaza();
-                };
-                lista.Add((t, c));
-            }
-            m_CarduriLui[m] = lista;
-        }
-
-        // the slider beside the rows, when there are more than three (the wheel scrolls them too)
-        void Glisor(RectTransform continut)
-        {
-            var sr = m_Zona.gameObject.AddComponent<ScrollRect>();
-            sr.content = continut;
-            sr.horizontal = false;
-            sr.vertical = true;
-            sr.movementType = ScrollRect.MovementType.Clamped;
-            sr.scrollSensitivity = 24f;
-            sr.inertia = false;
-            var bara = Ui.Imagine("Glisor", m_Panou, null, new Color(0f, 0f, 0f, 0.45f));
-            m_Bara = bara.rectTransform;
-            Ui.Pune(m_Bara, Vector2.up, Vector2.up, new Vector2(10f, RandH * RanduriVizibile), new Vector2(24f + LatimeRand + 8f, -62f));
-            var zona = Ui.Nou("Zona", m_Bara);
-            Ui.Umple(zona);
-            var maner = Ui.Imagine("Maner", zona, null, new Color(1f, 0.82f, 0.45f, 0.85f));
-            Ui.Umple(maner.rectTransform);
-            var sb = bara.gameObject.AddComponent<Scrollbar>();
-            sb.handleRect = maner.rectTransform;
-            sb.targetGraphic = maner;
-            sb.direction = Scrollbar.Direction.BottomToTop;
-            sr.verticalScrollbar = sb;
-            sr.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
-            sr.verticalNormalizedPosition = 1f;
-        }
-
-        string Procent(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) =>
-            $"{Mathf.RoundToInt(100f * TreburiTabara.SansaAtac(m_Teren, Foc(treburi), m_Ploua, TreburiTabara.Paza(treburi.Values)))}%";
 
         // a piece over the picture, at its middle (cx, cy) in the picture's pixels, w × h of them
         static void Pune(RectTransform rt, float cx, float cy, float w, float h)
@@ -558,20 +383,6 @@ namespace FangsHonor.Sat
             return im;
         }
 
-        TextMeshProUGUI Rand(string nume, Sprite icon, float x, float y, float w)
-        {
-            var ic = Ui.Imagine(nume, m_Panou, icon);
-            ic.preserveAspect = true;
-            ic.raycastTarget = false;
-            Ui.Pune(ic.rectTransform, Vector2.up, new Vector2(0f, 0.5f), new Vector2(34f, 34f), new Vector2(x, y - 20f));
-            var t = Ui.Text(nume + " text", m_Panou, "", 19f, Crem, TextAlignmentOptions.MidlineLeft, m_Tema.font);
-            t.richText = true;
-            Ui.Pune(t.rectTransform, Vector2.up, Vector2.up, new Vector2(w, 42f), new Vector2(x + 44f, y + 1f));
-            return t;
-        }
-
-        readonly Dictionary<Grupul.Membru, Medalion> m_Medalioane = new Dictionary<Grupul.Membru, Medalion>();
-
         // the first plan for the night (PROVISIONAL, proposed by Claude): the rest rest; the best at it gathers wood
         // when there is little; Elian tends the wounds, or makes the tea when someone is poisoned, bleeding or tired;
         // Kaia hunts when the rations run low, else Finn cooks; Bram mends dented armour; Roderick keeps the watch
@@ -601,79 +412,33 @@ namespace FangsHonor.Sat
             if (Grupul.Lemne < 2 && liberi.Count > 0) Pune(liberi.OrderByDescending(TreburiTabara.PricepereLemne).First(), Treaba.Lemne);
         }
 
-        // the camp's button does something ("Dormiți", then "La drum, în zori"): on the leather strap (Benzi)
-        RectTransform Buton(string text, Sprite icon, System.Action clic, out TextMeshProUGUI t, out Image iconita)
-        {
-            var b = Benzi.Buton(Benzi.Fel.Fapta, m_Panou, m_Tema, text, clic, icon: icon, nume: "Buton");
-            t = b.text;
-            iconita = b.iconita;
-            return b.rt;
-        }
-
         // the wood there will be tonight: what is carried, and what those gathering are likely to bring
         float LemneAsteptate(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi)
         {
-            var loc = TreburiTabara.Locul(m_Teren);
             float l = Grupul.Lemne;
             foreach (var kv in treburi)
-                if (kv.Value == Treaba.Lemne) l += Mathf.Max(m_Teren == "padure" ? 1f : 0f, TreburiTabara.PricepereLemne(kv.Key) * loc.lemne);
+                if (kv.Value == Treaba.Lemne) l += SocotealaNoptii.LemneDeObicei(kv.Key, m_Teren);
             return l;
         }
 
-        bool Foc(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) => LemneAsteptate(treburi) >= 0.7f;
+        bool Foc(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) => LemneAsteptate(treburi) >= 1f;
         bool FocAcum => Foc(m_Treburi);
 
-        void Actualizeaza()
-        {
-            string S(string s) => $"<size=85%><color=#{ColorUtility.ToHtmlStringRGB(Stins)}>{s}</color></size>";
-            string R(string s) => $"<color=#{ColorUtility.ToHtmlStringRGB(Rosu)}>{s}</color>";
-            foreach (var m in m_Membri)
-            {
-                // his choice lit, with a gold edge; the others dimmed
-                foreach (var (t, card) in m_CarduriLui[m])
-                {
-                    bool e = m_Treburi[m] == t;
-                    card.GetComponent<Outline>().enabled = e;
-                    card.color = e ? new Color(1.25f, 1.15f, 0.85f) : new Color(0.62f, 0.62f, 0.68f);
-                }
-                m_CeFace[m].text = TreburiTabara.Toate[m_Treburi[m]].nume.ToLowerInvariant();
-            }
-            bool foc = FocAcum;
-            m_Foc.text = foc
-                ? $"Focul arde {S($"(lemne: {Grupul.Lemne}{(LemneAsteptate(m_Treburi) > Grupul.Lemne + 0.01f ? " + ce se adună" : "")})")}"
-                : $"{R("Fără lemne, fără foc")} {S("(odihnă slabă, fiarele vin mai ușor)")}";
-            bool ceaun = m_Treburi.ContainsValue(Treaba.LaCeaun);
-            int trebuie = TreburiTabara.RatiiNecesare(m_Membri.Count, ceaun);
-            var flamanzi = TreburiTabara.Flamanzi(m_Membri, ceaun);
-            m_Cina.text = flamanzi.Count == 0
-                ? $"Cina: −{HartaSectorului.Cate(trebuie, "rație", "rații")} {S($"(după cină: {Grupul.Ratii - trebuie}{(ceaun ? "; Finn gătește la ceaun" : "")})")}"
-                : R(Grupul.Ratii <= 0 ? "N-ai nicio rație: toți se culcă flămânzi"
-                    : $"Rații: {Grupul.Ratii} din {trebuie}. {(flamanzi.Count == 1 ? "Se culcă flămând" : "Se culcă flămânzi")}: {TreburiTabara.Nume(flamanzi)}");
-            var straja = m_Treburi.Where(kv => TreburiTabara.Toate[kv.Value].paza > 0).Select(kv => TreburiTabara.Scurt(kv.Key.fisa.nume)).ToList();
-            float sansa = TreburiTabara.SansaAtac(m_Teren, foc, m_Ploua, TreburiTabara.Paza(m_Treburi.Values));
-            string p = $"șansa unui atac: {Mathf.RoundToInt(sansa * 100f)}%";
-            m_Straja.text = straja.Count > 0 ? $"De strajă: {string.Join(", ", straja)} {S($"({p})")}" : $"Nimeni de strajă {S($"({p})")}";
-            int v = m_Membri.Sum(m => m.viata), vm = m_Membri.Sum(m => m.ViataMax);
-            var semne = new List<(string nume, string ce)>();
-            foreach (var m in m_Membri)
-            {
-                var ce = new List<string>();
-                if (m.noptiFlamand > 0) ce.Add("foame");
-                if (m.obosit) ce.Add("oboseală");
-                if (m.noptiSangerare > 0) ce.Add("sângerare");
-                if (m.noptiOtrava > 0) ce.Add("otravă");
-                if (ce.Count > 0) semne.Add((TreburiTabara.Scurt(m.fisa.nume), string.Join(", ", ce)));
-            }
-            // those with the same troubles together, so the line stays clear of the button
-            var pe = semne.GroupBy(x => x.ce).Select(g => $"{(g.Count() == m_Membri.Count && g.Count() > 1 ? "toți" : string.Join(", ", g.Select(x => x.nume)))}: {g.Key}");
-            m_Starea.text = $"Viața grupului: {v}/{vm}{(semne.Count > 0 ? " " + S("· " + string.Join(" · ", pe)) : "")}";
-        }
+        float k_Intuneric => m_Ploua ? 0.3f : 0.22f;
+        float m_Zori;   // 0 the night, 1 the dawn
 
         void Update()
         {
             if (m_Aprins == null) return;
+            Taste();
+            // the dawn comes over the same camp: the fire is ash, the dark goes away; but with the wolves near it closes in
+            if (m_SpreZori) m_Zori = Mathf.MoveTowards(m_Zori, 1f, Time.deltaTime / 1.3f);
+            if (m_Zorii != null) m_Zorii.color = new Color(1f, 1f, 1f, m_Zori);
+            var bezna = m_Intuneric.color;
+            bezna.a = Mathf.MoveTowards(bezna.a, k_Intuneric * (m_Lupi != null ? 2.6f : 1f - 0.8f * m_Zori), Time.deltaTime / 1.5f);
+            m_Intuneric.color = bezna;
             // the fire, burning or out, changes slowly
-            float tinta = (m_Dormit ? m_ArdeAzi : FocAcum) ? 1f : 0f;
+            float tinta = m_Zori <= 0f && (m_Dormit ? m_ArdeAzi : FocAcum) ? 1f : 0f;
             var c = m_Stins.color;
             c.a = Mathf.MoveTowards(c.a, 1f - tinta, Time.deltaTime / 0.8f);
             m_Stins.color = c;
@@ -687,7 +452,7 @@ namespace FangsHonor.Sat
 
             ArataLaFoc(foc);
             // the older camp's group: sitting, about to fall asleep, asleep; warm by the fire, cold without it
-            m_Somn = Mathf.MoveTowards(m_Somn, !m_Dormit ? 0f : m_Adormit ? 2f : 1f, Time.deltaTime / 0.9f);
+            m_Somn = Mathf.MoveTowards(m_Somn, !m_Culcati ? 0f : m_Adormit ? 2f : 1f, Time.deltaTime / 0.9f);
             var cald = new Color(0.93f, 0.85f, 0.77f) * (m_Ploua ? 0.85f : 1f);
             var rece = new Color(0.42f, 0.47f, 0.6f);
             var nuanta = Color.Lerp(rece, cald, foc);
@@ -724,7 +489,7 @@ namespace FangsHonor.Sat
 
         bool m_Adormit, m_Strans;
 
-        // a moment after "Dormi": they fall asleep
+        // a moment after they have lain down: they fall asleep (the older pictures)
         IEnumerator Adorm()
         {
             yield return new WaitForSeconds(m_Ploua ? 0.5f : 2.6f);
@@ -734,27 +499,30 @@ namespace FangsHonor.Sat
         bool m_ArdeAzi;
 
         // the night: the rules in TreburiTabara (who did what, the fire, the supper, the abilities, the beasts, the rest,
-        // the tea), then the stories at the fire; the panel shows how it went and what it leaves for tomorrow
+        // the tea), then the stories at the fire; the tray shows how it went and what it leaves for tomorrow
         void Dormiti()
         {
+            if (m_Dormit) return;
             m_Dormit = true;
-            m_Ui.Fisa(null, null);
-            StartCoroutine(Adorm());
-            var mz = TimpSat.Momentul;
-            var n = TreburiTabara.Treci(m_Treburi, m_Teren, m_Ploua, mz != null ? 1 + Mathf.FloorToInt(Calatoria.ZoriDupa(mz.OraTotala) / 24f) : 2);
+            m_LaTasta = null;
+            m_TreceLa = 0f;
+            FaraExplicatie();
+            TinePlanul();
+            var aseara = m_Membri.ToDictionary(m => m, m => m.viata);
+            var n = TreburiTabara.Treci(m_Treburi, m_Teren, m_Ploua, ZiuaMaine);
             m_ArdeAzi = n.arde;
-            foreach (var kv in m_Medalioane) kv.Value.ArataMembru(kv.Key);
 
-            // the stories at the fire
+            // the stories at the fire: "<who>|<what he says>", a row each
             string poveste = "";
-            if (m_ArdeAzi && !n.atac)
+            if (m_ArdeAzi)
             {
                 var nume = new HashSet<string>(m_Treburi.Keys.Select(x => x.fisa.nume));
-                var bune = k_Povesti.Where(p => p.All(r => nume.Contains(r.cine))).ToList();
+                // (nobody wonders where Kaia is while she sits there)
+                var bune = k_Povesti.Where(p => p.All(r => nume.Contains(r.cine)) && !(nume.Any(x => x.StartsWith("Kaia")) && p.Any(r => r.text.Contains("Kaia")))).ToList();
                 if (bune.Count > 0)
                 {
                     var p = bune[Random.Range(0, bune.Count)];
-                    poveste = "\n<i>" + string.Join("\n", p.Select(r => $"<color=#{ColorUtility.ToHtmlStringRGB(Auriu)}>{TreburiTabara.Scurt(r.cine)}:</color> {r.text}")) + "</i>";
+                    poveste = string.Join("\n", p.Select(r => $"{TreburiTabara.Scurt(r.cine)}|„{r.text}”"));
                 }
             }
 
@@ -763,52 +531,7 @@ namespace FangsHonor.Sat
             jurnal.AddRange(n.jurnal);
             JurnalulDrumului.Scrie(string.Join("; ", jurnal) + ".");
 
-            // the panel shows how the night went, and on the right what it leaves for tomorrow
-            foreach (var go in new Component[] { m_Zona, m_Foc, m_Cina, m_Straja, m_Starea })
-                go.gameObject.SetActive(false);
-            if (m_Bara != null) m_Bara.gameObject.SetActive(false);
-            foreach (var nume in new[] { "Foc", "Cina", "Straja", "Starea" })
-            {
-                var ic = m_Panou.Find(nume);
-                if (ic != null) ic.gameObject.SetActive(false);
-            }
-            m_Rezumat.gameObject.SetActive(true);
-            m_Rezumat.text = string.Join("\n", n.linii) + (poveste.Length > 0 ? "\n" + poveste : "");
-            // in the panel's own height, whatever there is to say: a taller one would climb over those asleep in front. What it
-            // leaves for tomorrow begins beside the title and ends above the button
-            const float w = 900f, sus = 62f, jos = 24f, susMaine = 26f, josMaine = 96f;
-            LiteraCareIncape(m_Rezumat, w, InaltimePanou - sus - jos - 8f);
-            float h = m_Rezumat.GetPreferredValues(m_Rezumat.text, w, 2000f).y + 8f;
-            Ui.Pune(m_Rezumat.rectTransform, Vector2.up, Vector2.up, new Vector2(w, h), new Vector2(30f, -sus));
-            m_Maine.gameObject.SetActive(true);
-            m_Maine.text = $"<color=#{ColorUtility.ToHtmlStringRGB(Auriu)}>Mâine</color>\n" + (n.maine.Count > 0 ? string.Join("\n", n.maine.Select(x => "· " + x)) : $"<color=#{ColorUtility.ToHtmlStringRGB(Stins)}><i>O zi ca oricare alta.</i></color>");
-            LiteraCareIncape(m_Maine, 460f, InaltimePanou - susMaine - josMaine - 8f);
-            float hm = m_Maine.GetPreferredValues(m_Maine.text, 460f, 2000f).y + 8f;
-            Ui.Pune(m_Maine.rectTransform, Vector2.up, Vector2.up, new Vector2(460f, hm), new Vector2(960f, -susMaine));
-            m_Panou.sizeDelta = new Vector2(m_Panou.sizeDelta.x, Mathf.Max(InaltimePanou, sus + h + jos, susMaine + hm + josMaine));
-            m_DormitiText.text = Calatoria.Activa ? "La drum, în zori" : "Se face ziuă";   // (at the garrison's bridge: no road yet)
-            if (n.atac)
-            {
-                // the wolves: a fight, in the fight's scene of this land; back here at dawn
-                m_Lupi = n;
-                m_DormitiText.text = "La luptă";
-            }
-            // its picture goes with its words: a sword for the wolves, the boots for the road, the tent where they stay
-            var semn = n.atac ? m_Tema.daune : Calatoria.Activa ? m_Tema.iconPeJos : m_Tema.iconCort;
-            if (m_DormitiIcon != null)
-            {
-                m_DormitiIcon.sprite = semn;
-                m_DormitiIcon.enabled = semn != null;
-            }
-            m_Dormiti.gameObject.SetActive(false);
-            StartCoroutine(ButonulInapoi());
-        }
-
-        IEnumerator ButonulInapoi()
-        {
-            yield return new WaitForSecondsRealtime(k_PauzaButon);
-            m_Dormiti.localScale = Vector3.one;
-            m_Dormiti.gameObject.SetActive(true);
+            StartCoroutine(TreceNoaptea(n, aseara, poveste));   // told on the tray, one part at a time (TaberaNoptii.Noaptea.cs)
         }
 
         TreburiTabara.Noapte m_Lupi;
@@ -825,6 +548,9 @@ namespace FangsHonor.Sat
 
         IEnumerator Intra()
         {
+            // the tray takes the mouse once the camp is whole: on the road "Oprește" stands where "Dormi" comes, and a click
+            // meant for it just as the evening fell put them to sleep at once
+            m_PanouGrup.blocksRaycasts = false;
             for (float a = 0f; a < 1f; a += Time.deltaTime / 0.8f)
             {
                 m_Grup.alpha = a;
@@ -832,6 +558,7 @@ namespace FangsHonor.Sat
                 yield return null;
             }
             m_Grup.alpha = 1f;
+            if (!m_Dormit) m_PanouGrup.blocksRaycasts = true;
             Volum(1f);
         }
 
@@ -850,6 +577,7 @@ namespace FangsHonor.Sat
                 Volum(a);
                 yield return null;
             }
+            m_Ui.AscundeHud(false);
             Destroy(gameObject);
         }
     }

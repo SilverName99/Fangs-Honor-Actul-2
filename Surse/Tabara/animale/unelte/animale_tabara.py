@@ -3,6 +3,7 @@
 #   python -I -X utf8 Surse/Tabara/animale/unelte/animale_tabara.py imagini            desenele finite, la mărimea lor, în damb/ și zabava/
 #   python -I -X utf8 Surse/Tabara/animale/unelte/animale_tabara.py joc <folder>       aceleași, la mărimea din joc; lângă folder, tabelul locurilor
 #   python -I -X utf8 Surse/Tabara/animale/unelte/animale_tabara.py masoara            cât cad cele ude peste cele uscate
+#   python -I -X utf8 Surse/Tabara/animale/unelte/animale_tabara.py fete <folder>      cât le acoperă oamenii fețele, după „joc”; de rulat după orice schimbare la LOC
 #
 # Ce face: taie fiecare animal din foaie și îl așază în cadrul lui, ca treaz, adormit și ud să cadă unul peste altul; îi pune
 # umbra dedesubt; aduce în lumina taberei zimbracul în picioare, chiar desenul autorului; face din cod funia calului; prinde
@@ -431,10 +432,13 @@ def imagini():
 LATIME = {'damb_in_picioare': 864, 'suvita_in_picioare': 864, 'damb': 1024, 'suvita': 1024, 'saua': 400, 'zabava': 704}   # in the game
 
 
-# where each stands on the 1920x1080 picture: the middle of its frame, the row of the ground under it, the frame's width
+# where each stands on the 1920x1080 picture: the middle of its frame, the row of the ground under it, the frame's width.
+# Asleep, Dâmb lies further to the right than awake, and a little further back: only there is his whole face seen, beside
+# Elian's pillow (and his hood, in the rain) and over the blade of Roderick on watch („fete” measures it). He goes there in
+# the dark of the passage and comes back in the mist of the dawn.
 LOC = {
-    'padure': {'damb': (1660, 480, 456), 'in_picioare': (1646, 480, 382), 'saua': (1728, 511, 187), 'cal': (205, 476, 356)},
-    'camp': {'damb': (1622, 488, 456), 'in_picioare': (1608, 488, 382), 'saua': (1690, 519, 187), 'cal': (168, 470, 350)},
+    'padure': {'treaz': (1660, 480, 456), 'doarme': (1690, 472, 456), 'in_picioare': (1646, 480, 382), 'saua': (1728, 511, 187), 'cal': (205, 476, 356)},
+    'camp': {'treaz': (1622, 488, 456), 'doarme': (1662, 480, 456), 'in_picioare': (1608, 488, 382), 'saua': (1690, 519, 187), 'cal': (168, 470, 350)},
 }
 # how much of the fire reaches each one (1 = as much as the people round it)
 LA_FOC = {'damb': 0.88, 'suvita': 0.88, 'saua': 0.70, 'zabava': 0.68, 'funie': 0.80}
@@ -461,7 +465,7 @@ def randuri(dim):
             c, sol = (CADRU_PICIOARE, SOL_PICIOARE) if s == 'in_picioare' else (CADRU_DAMB, SOL_DAMB)
             for p, vreme in (('', 'uscat'), ('_ploaie', 'ploaie')):
                 for n, semn in (('damb_', ''), ('suvita_', 'suvita_lasata')):
-                    rand(teren, n + s + p, *loc['in_picioare' if s == 'in_picioare' else 'damb'], c, sol, 'damb', stare, vreme, semn)
+                    rand(teren, n + s + p, *loc[s], c, sol, 'damb', stare, vreme, semn)
         for p, vreme in (('', 'uscat'), ('_ploaie', 'ploaie')):
             rand(teren, 'saua' + p, *loc['saua'], CADRU_SA, SOL_SA, 'damb', '*', vreme)
         for s in ('treaz', 'doarme'):
@@ -509,6 +513,44 @@ def masoara():
         print(n, 'median', np.median([[x, y] for x, y, _ in r], 0) if r else None, r)
 
 
+# the face in each picture (left, top, right, bottom, in shares of it)
+FETE = {'damb_treaz': (0.05, 0.12, 0.31, 0.62), 'damb_doarme': (0, 0.52, 0.215, 0.965), 'damb_in_picioare': (0.02, 0.03, 0.33, 0.42),
+        'zabava_treaz': (0.76, 0.03, 0.99, 0.38), 'zabava_doarme': (0.72, 0.14, 0.99, 0.62)}
+
+
+def fete(folder):
+    """How much of each animal's face the people cover, sitting or asleep, dry or in the rain. folder: the pictures made by
+    „joc”, with the table beside it; the people's pictures and places are the game's own (sector.txt)."""
+    k = 2
+
+    def pus(cale, x, jos, w, h=None):
+        """A picture's alpha where the game lays it (k pixels to one of the screen, from 60 to the left of it), and its height."""
+        im = Image.open(cale).convert('RGBA').getchannel('A')
+        h = h or w * im.height / im.width
+        o = Image.new('L', (2040 * k, 760 * k))
+        o.paste(im.resize((round(w * k), round(h * k)), Image.BOX), (round((x - w / 2 + 60) * k), round((jos - h) * k)))
+        return np.asarray(o) / 255, h
+    camp = [r.strip().split('=', 1)[1].split('|') for r in open(RAD + '/Surse/Sector7/sector.txt', encoding='utf-8') if r.startswith('sector_tabara_')]
+    poze = {r[0]: r[3] for r in camp if len(r) == 4 and r[3]}                  # (without Kaia: her older pictures lie far from both)
+    oameni = [(r[0], r[1], *map(float, r[2:])) for r in camp if len(r) == 5 and r[1] in poze]
+    for r in open(os.path.dirname(folder) + '/animale.txt', encoding='utf-8'):
+        r = r.strip().split('|')
+        cutie = FETE.get(r[1].replace('_ploaie', '')) if len(r) == 10 else None
+        if cutie is None:
+            continue
+        x, jos, w = map(float, r[2:5])
+        a, h = pus(f'{folder}/{r[1]}.png', x, jos, w)
+        x0, y0, x1, y1 = [int(v * k) for v in (x - w / 2 + 60 + cutie[0] * w, jos - h + cutie[1] * h, x - w / 2 + 60 + cutie[2] * w, jos - h + cutie[3] * h)]
+        fata = a[y0:y1, x0:x1] > 0.97
+        q = []
+        for teren, om, ox, oy, ow in oameni:
+            for stare in ('sta', 'doarme'):
+                if teren == r[0]:                                              # (laid as LaFoc does: 2:1, the mat a little above its bottom)
+                    o = pus(f"{RAD}/{poze[om]}_{stare}{'_ploaie' if r[7] == 'ploaie' else ''}.png", ox, oy + ow * 13 / 1774, ow, ow / 2)[0]
+                    q.append((100 * (fata & (o[y0:y1, x0:x1] > 0.3)).sum() / fata.sum(), f'{om} ({stare})'))
+        print(f'{r[0]:7s}{r[1]:26s}', '; '.join(f'{n} {c:.1f}%' for c, n in q if c > 0.05) or 'toata fata se vede')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['imagini']:
@@ -518,5 +560,7 @@ if __name__ == '__main__':
         masoara()
     elif a[:1] == ['joc']:
         pentru_joc(a[1].rstrip('/'))
+    elif a[:1] == ['fete']:
+        fete(a[1].rstrip('/'))
     else:
         print(open(__file__, encoding='utf-8').read().split('import os')[0])

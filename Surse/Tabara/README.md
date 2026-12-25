@@ -152,6 +152,15 @@ Decis de autor (`jocul_nou.md`, „Ce face fiecare în tabără”): în fiecare
 - **Generarea**: Nano Banana 3, 1K, 7,5 credite din cele 15.
 - **Unde sunt**: sursele în `Surse/Tabara/iconite/`; în joc, `python Tools/img/iconite_tabara.py` le pune în `Assets/Art/Interfata/Tabara/`.
 
+## Noaptea, socotită înainte de somn (pasul D1/4, 25 decembrie 2026)
+
+Acceptată de autor pe 23 decembrie 2026; cuvintele și cifrele sunt **propuse de Claude**, PROVIZORII. Înfățișarea e cea aleasă de autor, „Pe rând, la foc” (mai jos).
+
+- **`SocotealaNoptii.cs`** socotește planul serii după regulile din `TreburiTabara.Treci`, fără zaruri și fără să schimbe pe cineva: lemnele și vânatul de la–până la, cina, șansa unui atac, viața de dimineață și ce aduce fiecare treabă. O regulă schimbată în `Treci` se schimbă și aici.
+- **„Ca aseară”** pune treburile de seara trecută, cu care se și deschide panoul; **„Împarte singur”** pune planul jocului (`TaberaNoptii.Implicit`).
+- **Tastele**: Enter pentru „Dormi”; după somn, Enter sau Spațiu pentru butonul de dimineață.
+- **Noaptea în trei părți** (`TaberaNoptii.Noaptea.cs`): „Seara”, „Noaptea” și „Dimineața”, spuse pe tavă, pe rând (vezi „Pe rând, la foc”, la sfârșit). Când vin lupii, ceasul se oprește la ora lor, iar butonul duce la luptă.
+
 ## Tabăra doar cu focul și sacii de dormit (19 decembrie 2026, probă)
 
 Cerut de autor: fundalurile taberei doar cu focul în mijloc, iar personajele pe sacul lor de dormit. Unii stau cu fața spre foc, alții cu spatele. După „Dormiți” dorm în sac, în același loc. Ca probă s-au făcut doar tabăra pe câmpie și Finn; restul vine după ce le vede autorul.
@@ -196,15 +205,32 @@ Imaginile (`v3/README.md`) sunt cele ale autorului pentru Vale și cele aprobate
 
 - **Oamenii**: `Assets/Scripts/Sat/TaberaNoptii.Foc.cs`. Fiecare are două imagini, una peste alta: stă și doarme; pe ploaie, perechea lor cu mantale. Cine lipsește din grup lasă locul gol.
 - **Locurile**: rândurile `sector_tabara_loc=` din `Surse/Sector7/sector.txt`, în ordinea desenării. După o schimbare se reface satul (`SatBuilder.Build`).
-- **La „Dormi”** noaptea se închide o clipă peste tabără (1,6 secunde), iar imaginile se schimbă când e întuneric. Topite una în alta, fiecare se vedea de două ori pe salteaua lui.
+- **Când adorm**, noaptea se închide o clipă peste tabără (1,6 secunde), iar imaginile se schimbă când e întuneric. Topite una în alta, fiecare se vedea de două ori pe salteaua lui. Dimineața face la fel ceața (`Resources/Tabara/ceata.png`).
 - **Cine e de strajă** (orice treabă cu `paza` peste 0) rămâne în imaginea lui „stă”.
-- **Fără foc**: fundalul cu cenușă, iar oamenii în albastru rece. Pe marginea lui Bram rămâne o urmă slabă de lumină caldă, pictată în imagine.
-- **Pe ploaie, fără foc**: fundalul e cel uscat, cu focul stins. Nu există o imagine anume.
+- **Fără foc**: fundalul cu cenușă, iar oamenii în albastru rece; pe ploaie, mai cenușii, ca noaptea de sub nori (`ton`, în `TaberaNoptii.Foc.cs`). Pe marginea lui Bram rămâne o urmă slabă de lumină caldă, pictată în imagine.
+- **Pe ploaie, fără foc**: pădurea și câmpul au fiecare imaginea lor, udă, cu vatra înecată și nori joși (`Resources/Tabara/padure_stinsa_ploaie.png`, `camp_stinsa_ploaie.png`; cum s-au făcut: `v3/fundal/RETETA.md`). Apa și acoperișul mic de pe trepied sunt ca în imaginea cu focul aprins pe ploaie, fiindcă una trece în cealaltă când trimiți pe cineva după lemne. Fără ele, jocul arată fundalul uscat.
 - **Imaginile pentru joc** le scrie comanda `joc` din `v3/unelte/tabara_noua.py`, în `Assets/Art/Tabara/Foc/`. Nu se copiază de mână.
+- **Kaia și Ember** au doar imaginile vechi, pictate ziua; `v3/unelte/kaia_tabara.py` le dă lumina celorlalți (`Assets/Art/Tabara/Foc/kaia_foc_*.png`).
 - **Micșorate neted**: oamenii noi, Kaia și iconițele treburilor au acum copii mai mici ale imaginii (mipmaps), puse de `SatBuilder`. Înainte ieșeau zimțate.
-- **Butonul**: cortul la „Dormi” și la „Se face ziuă”, bocancii la „La drum, în zori”, sabia la „La luptă”.
-- **Raportul nopții** nu mai înalță panoul: literele scad de la 18 până la 14, ca să nu fie acoperiți cei care dorm în față. Cu șase oameni, răniți și flămânzi, încape.
+- **Butonul**: cortul la „Dormi”, bocancii la „La drum”, săbiile la „La luptă”; „Mai departe” e fără desen.
 - **Povestea de la foc**: cel care o spune nu mai e și cel care ascultă.
 - **Ploaia**: firele au marginile line și cad în direcția în care sunt înclinate (`TaberaNoptii.Ploaie`). Înainte erau în trepte și alunecau pieziș.
 - **Pe un ecran mai lat de 16:9** imaginea se taie mai mult de sus decât de jos, ca panoul să nu acopere saltelele din față (`k_PeLat`). Orice strat cât imaginea ia același pivot, altfel stă alături de oameni.
 - **Ce urmează**: panoul ales de autor, „Pe rând, la foc” (`panou_idei/A/`), cu o etichetă a treburii deasupra fiecăruia.
+
+## „Pe rând, la foc”, în joc (făcut, 25 decembrie 2026, în tura de noapte; pasul 3_05, pachetul N1)
+
+Înfățișarea e **aleasă de autor** din trei idei desenate: `panou_idei/A/ecran.png`, `sase.png`, `grea.png`; măsurile sunt cele din `panou_idei/A/deseneaza.py`. Cuvintele sunt **propuse de Claude**, PROVIZORII. Regulile și cifrele rămân cele de mai sus.
+
+- **Oamenii de la foc sunt meniul** (`TaberaNoptii.Etichete.cs`): deasupra fiecăruia, o etichetă de piele cu desenul treburii lui, numele și un cuvânt despre ce aduce (`SocotealaNoptii.Vorbe.cs`), roșu când îl costă. Cel ales e în lumină, cu inelul de aur sub saltea; ceilalți, puțin mai stinși.
+- **Alegi** cu un clic pe om (pe forma lui, nu pe dreptunghiul imaginii) sau pe eticheta lui, cu Tab ori cu tastele 1–6, de la stânga la dreapta. Săgețile îi schimbă treaba, Enter e „Dormi”.
+- **Tava** (`TaberaNoptii.Panoul.cs`, `.Cartonase.cs`) e cea a inventarului (`Tava.cs`), puțin mai jos: cine e cel ales, cu viața de acum și de dimineață; cele cinci treburi ale lui, mari, cu ce aduc; „Noaptea, pe scurt”; „Dormi”. O treabă dată trece pe loc pe etichetă, iar după 0,6 secunde vine la rând următorul (nu cât e apăsat butonul mouse-ului: tava se face din nou, iar clicul s-ar pierde).
+- **Bara de sus** se ascunde cât e deschisă tabăra; rămâne doar rucsacul. Esc deschide meniul jocului.
+- **Cât apare tabăra** (0,8 secunde), tava nu ia clicuri (`Intra`): „Dormi” stă pe jumătate unde e „Oprește” pe drum, iar un clic dat chiar când se lasă seara îi culca pe toți.
+- **Piesele** (`Assets/Resources/Tabara`) le scrie `Tools/img/tabara_piese.py`, din rădăcina proiectului; marginile lor sunt în `piese.txt`, pentru `InterfataBuilder`.
+- **Noaptea, pe aceeași tavă** (`TaberaNoptii.Noaptea.cs`), câte o pagină, cu „Mai departe” acolo unde era „Dormi”. În stânga stă ceasul zilei, cu luna și soarele care se rotesc cât trec orele.
+  - **„Seara”**: ce a făcut fiecare, cina și câteva vorbe la foc. Ei stau încă în jurul lui.
+  - **„Noaptea”**: ceilalți s-au culcat, cine e de strajă veghează. Ceasul merge până cu patru ore înainte de zori.
+  - **„Dimineața”**: fundalurile de zori (`camp_zori`, `padure_zori`, și pe ploaie, cu `_ploaie`), făcute din cele de noapte de `Tools/img/tabara_piese.py`; un cartonaș pentru fiecare, cu viața lui; „Ziua, pe scurt”; „La drum”.
+  - **Lupii**: ceasul se oprește la ora lor. Cu cineva de strajă, toți sunt treji; fără strajă, dorm încă. De acolo, „La luptă”.
+  - Frazele sunt cele din `TreburiTabara.Treci`; aici își primesc doar locul, fața și cifra de la sfârșit. Literele sunt cât încap (de la 25 până la 14), cu fețele lângă ele, iar un cuvânt nu rămâne singur pe ultimul rând.

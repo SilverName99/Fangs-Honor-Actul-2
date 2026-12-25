@@ -1,15 +1,14 @@
 """The proofs of the riding group, without Unity: what the game's camera would show, on the game's roads, at 1920 x 1080.
 
-    python Surse/Calare/planse.py [mers] [incheieturi] [drum] [langa] [gif_drum] [gif_zimbrac] [gif_cal] [plansa] [toate]
-    (from the project's root; everything takes about six minutes, each name by itself under a minute)
+    python Surse/Calare/planse.py [mers] [incheieturi] [drum] [langa] [gif_drum] [gif_noapte] [gif_zimbrac] [gif_cal] [plansa] [toate]
+    (from the project's root; everything takes about six minutes, each name by itself about one)
 
 mers: eight moments of each walk on the forest road, and eight of each rest; incheieturi: the joints enlarged, on magenta;
 drum: the group in the forest and on the plain, by day, at dusk and by night; langa: beside today's five walkers, same scale;
-gif_*: the group on the road and each animal alone, in motion; plansa: one sheet of them all, CALARE_planse.jpg
+gif_*: the group on the road, by day and by night, and each animal alone, in motion; plansa: one sheet of them all, CALARE_planse.jpg
 (both kept out of git: _teste/revizie/runda2/ramuri/schite/).
 """
 import importlib.util
-import json
 import os
 import sys
 
@@ -22,8 +21,8 @@ sys.path.insert(0, AICI)
 import calare                               # noqa: E402
 import cal                                  # noqa: E402
 import zimbrac                              # noqa: E402
-from drum import Drum, Om, cadru, ra        # noqa: E402
-from construieste import PRINDERE, PUMN, UNGHI, U        # noqa: E402
+from drum import Drum, Om, Torta, cadru, ra        # noqa: E402
+from construieste import U        # noqa: E402
 
 P = "Surse/Calare/planse"
 G = "_teste/revizie/runda2/ramuri/schite"
@@ -32,6 +31,8 @@ MODUL = {"zimbrac": zimbrac, "cal": cal}
 # group, seed 2033), the middle of the pair where the middle of the five on foot is today
 LOC = {"zimbrac": (-.834, -.293), "cal": (-9.918, .550)}
 FAZA = {"zimbrac": 0.0, "cal": .618}
+# the rider's torch: as strong as one carried on foot, but it reaches farther (on foot 4.5): it burns higher, and it is the only one
+TORTA = dict(intensitate=3.5, raza=10.0)
 _tine = {}
 
 
@@ -45,38 +46,10 @@ def animalul(n, mers=True):
     return _tine[(n, mers)]
 
 
-def torta_lui_vale(o, poza):
-    """The torch in Vale's near hand, as Torta.cs holds it: at the grip, turned with the hand, the fist again over the stick."""
-    m = poza.matrix("mana_vale") @ o.rig.bind["mana_vale"]
-    p = m @ np.array([PRINDERE[0], o.rig.H - PRINDERE[1], 1.0])
-    intors = np.degrees(np.arctan2(m[1, 0], m[0, 0]))
-    j = json.load(open(os.path.join(U, "vale_calare_pumn.json")))
-
-    def pumn(o, poza, drum):
-        a = np.array(Image.open(os.path.join(U, "vale_calare_pumn.png")).convert("RGBA")).astype(np.float32) / 255
-        a[..., :3] = ra.lin(a[..., :3]) * a[..., 3:4]
-        # canvas pixel of the fist -> screen, through the hand's bone
-        s = o.scara
-        q0 = np.array(o.ecran(drum, (m @ np.array([j["left"], o.rig.H - j["top"], 1.0]))[:2]))
-        qx = np.array(o.ecran(drum, (m @ np.array([j["left"] + 1, o.rig.H - j["top"], 1.0]))[:2])) - q0
-        qy = np.array(o.ecran(drum, (m @ np.array([j["left"], o.rig.H - j["top"] - 1, 1.0]))[:2])) - q0
-        n = int(max(a.shape) * s) + 8
-        orig = np.floor(q0) - 4
-        M = np.array([[qx[0], qy[0], q0[0] - orig[0]], [qx[1], qy[1], q0[1] - orig[1]]], np.float32)
-        k = 4                                              # four samples a side, then down: the picture is several times larger
-        f = cv2.warpAffine(a, M * k, (n * k, n * k), flags=cv2.INTER_AREA, borderValue=(0, 0, 0, 0))
-        return cv2.resize(f, (n, n), interpolation=cv2.INTER_AREA), orig[0], orig[1]
-    return p[:2], UNGHI + intors, pumn, None
-
-
-def _torta(o, poza):
-    p, g, f, _ = torta_lui_vale(o, poza)
-    return p, g, f
-
-
 def om(n, x, y, mers=True, faza=0.0, torta=False):
     a, rig, clip = animalul(n, mers)
-    return Om(rig, os.path.join(U, "bucati", n), clip, x, y, faza, 1.0, _torta if torta else None)
+    t = Torta("mana_vale", os.path.join(U, "vale_calare_pumn.json"), os.path.join(U, "vale_calare_pumn.png"), **TORTA) if torta else None
+    return Om(rig, os.path.join(U, "bucati", n), clip, x, y, faza, 1.0, t)
 
 
 def grupul(mers=True, torta=True):
@@ -175,14 +148,26 @@ def langa():
 def gif_drum():
     os.makedirs(G, exist_ok=True)
     d = Drum("padure", 2)
-    ims = []
-    fps = 12
+    g, ims, fps = grupul(), [], 12
     for i in range(int(3.6 * fps)):
         t = i / fps
-        a, _ = cadru(d, grupul(), t, calare.VITEZA * t)
+        a, _ = cadru(d, g, t, calare.VITEZA * t)
         ims.append(imagine(a).crop((340, 470, 1180, 960)).resize((756, 441), Image.LANCZOS))
     ra.save_gif(ims, f"{G}/CALARE_mers_pe_drum.gif", 1 / fps)
     print("saved", f"{G}/CALARE_mers_pe_drum.gif")
+
+
+def gif_noapte():
+    """One round of the zimbrac's walk by night: the flame stays behind the torch, clear of his face."""
+    os.makedirs(G, exist_ok=True)
+    d = Drum("padure", 4)
+    g, ims, fps = grupul(), [], 12
+    for i in range(round(1.8 * fps)):
+        t = 2 + i / fps
+        a, _ = cadru(d, g, t, calare.VITEZA * t)
+        ims.append(imagine(a).crop((380, 470, 1180, 960)))
+    ra.save_gif(ims, f"{G}/CALARE_noaptea.gif", 1 / fps)
+    print("saved", f"{G}/CALARE_noaptea.gif")
 
 
 def _gif(n):
@@ -242,9 +227,11 @@ def plansa():
         des.append(ra.to_image(ra.over_colour(ra.Drawing(rig, os.path.join(U, "bucati", n), .56, 2).draw(clip.pose(rig, .2), [-50, 10, 2060, 1975]), ra.colour("cbbd9f"))))
     rand(des, 1000)
     im = lambda n: Image.open(f"{P}/{n}")
-    titlu("Pe drumul văzut de aproape", "la mărimea din joc: în pădure ziua; pe câmp ziua și la apus; în pădure noaptea, cu torța lui Vale (făcute fără Unity)")
+    titlu("Pe drumul văzut de aproape", "la mărimea din joc: în pădure ziua, pe câmp ziua și la apus (făcute fără Unity)")
     rand([im("drum_padure_zi.png").crop((180, 380, 1740, 1000))], 620)
-    rand([im("drum_campie_zi.png").crop((300, 440, 1250, 960)), im("drum_campie_seara.png").crop((300, 440, 1250, 960)), im("drum_padure_noapte.png").crop((300, 440, 1250, 960))], 520)
+    rand([im("drum_campie_zi.png").crop((300, 440, 1250, 960)), im("drum_campie_seara.png").crop((300, 440, 1250, 960))], 520)
+    titlu("Noaptea, cu torța lui Vale", "în pădure și pe câmp; lumina e socotită ca în joc, după capturi din el")
+    rand([im("drum_padure_noapte.png").crop((300, 440, 1250, 960)), im("drum_campie_noapte.png").crop((300, 440, 1250, 960))], 520)
     titlu("Pasul, în opt momente", "patru bătăi: spate aproape, față aproape, spate departe, față departe; copitele nu alunecă; capul saltă odată cu picioarele din față")
     for n in ("zimbrac", "cal"):
         f = im(f"{n}_mers_8.jpg")
@@ -264,6 +251,6 @@ def plansa():
 if __name__ == "__main__":
     os.makedirs(P, exist_ok=True)
     cere = sys.argv[1:] or ["toate"]
-    for f in (mers, incheieturi, drum, langa, gif_drum, gif_zimbrac, gif_cal, plansa):
+    for f in (mers, incheieturi, drum, langa, gif_drum, gif_noapte, gif_zimbrac, gif_cal, plansa):
         if f.__name__ in cere or "toate" in cere:
             f()

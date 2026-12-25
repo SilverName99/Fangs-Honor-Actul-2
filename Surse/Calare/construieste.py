@@ -29,7 +29,9 @@ FEL = {"zimbrac": (zimbrac, zimbrac_bucati, "Zimbrac"), "cal": (cal, cal_bucati,
 PROIECT = os.path.join(AICI, "..", "..")
 # Vale's near hand, closed on his thigh: at night it holds the torch, so the same hand is drawn again over the stick
 PUMN = [(967, 806), (985, 796), (1002, 796), (1032, 811), (1058, 832), (1072, 866), (1071, 891), (1061, 908), (1046, 901), (1024, 898), (1005, 883), (985, 867), (965, 851), (951, 833), (951, 818)]
-PRINDERE, UNGHI = (1016, 856), -20.0        # where the stick goes through it (canvas pixels) and how it leans (Unity's z)
+# where the stick goes through it (canvas pixels) and how it leans (Unity's z): the flame stays behind whoever walks, so more upright it would trail
+# over his throat and chin, more leant it would burn in the mane (-33 is where the fire over both is least)
+PRINDERE, UNGHI = (1016, 856), -33.0
 
 
 def pumnul():

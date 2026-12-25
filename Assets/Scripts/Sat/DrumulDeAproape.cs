@@ -273,7 +273,7 @@ namespace FangsHonor.Sat
                     yield return Oprirea.PanaSeara();
                     var tab = TaberaNoptii.Arata(m_Ui, 0);
                     while (!tab.Gata) yield return null;
-                    if (mz != null)
+                    if (mz != null && !tab.EDimineata)
                     {
                         mz.AvanseazaOra(Calatoria.Zori(mz.OraTotala) - mz.OraTotala, secundeNoapte);
                         while (mz.OraSeMisca) yield return null;

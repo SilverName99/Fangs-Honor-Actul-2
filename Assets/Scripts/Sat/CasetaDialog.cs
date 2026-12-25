@@ -154,11 +154,12 @@ namespace FangsHonor.Sat
 
         /// <summary>A price, on its small parchment plate: red for what is lost, green for what is got, crossed swords before
         /// a fight; as long as its words. How it is meant is read from how it is written ("−2 rații", "+3 rații", "luptă: 3
-        /// lupi", "ajungi mâine").</summary>
-        public static RectTransform Pret(Transform parinte, TemaInterfata tema, string text, float inalt = 32f)
+        /// lupi", "ajungi mâine"), unless <paramref name="bine"/> says it.</summary>
+        public static RectTransform Pret(Transform parinte, TemaInterfata tema, string text, float inalt = 32f, bool? bine = null)
         {
             bool lupta = text.StartsWith("luptă");
-            var c = lupta || text.StartsWith("−") ? Pergament.Rosu : text.StartsWith("+") ? Pergament.Verde : Pergament.Maro;
+            var c = bine.HasValue ? (bine.Value ? Pergament.Verde : Pergament.Rosu)
+                  : lupta || text.StartsWith("−") ? Pergament.Rosu : text.StartsWith("+") ? Pergament.Verde : Pergament.Maro;
             var f = Ui.Imagine("Pret", parinte, Pergament.Forme.rotunjit, new Color(0.965f, 0.91f, 0.79f));
             f.type = Image.Type.Sliced;
             f.pixelsPerUnitMultiplier = 32f / inalt;   // round ends (its corners are 16 px)

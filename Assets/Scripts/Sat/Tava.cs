@@ -59,8 +59,10 @@ namespace FangsHonor.Sat
         readonly FisaTava m_Fisa;
         GameObject m_Toast;
 
-        /// <summary>The frame on <paramref name="root"/>, a whole-screen object of the interface.</summary>
-        public Tava(InterfataSat ui, RectTransform root)
+        /// <summary>The frame on <paramref name="root"/>, a whole-screen object of the interface. The night's camp has it a
+        /// little lower (<paramref name="scandura"/>: the plank's edge) and without the veil: there the place behind it is
+        /// what one looks at.</summary>
+        public Tava(InterfataSat ui, RectTransform root, float scandura = YScandura, bool voal = true)
         {
             this.ui = ui;
             this.root = root;
@@ -70,18 +72,19 @@ namespace FangsHonor.Sat
             titlu = CinzelGros(ui.tema.FontTitlu);
 
             // the edges, the top and the ground of the place, darker (it takes the mouse: nothing under the window hears it)
-            Ui.Umple(Ui.Imagine("Voal", root, Piesa("voal"), Color.black).rectTransform);
+            if (voal) Ui.Umple(Ui.Imagine("Voal", root, Piesa("voal"), Color.black).rectTransform);
             spate = Scena("Spate");
             m_Colt = Ui.Nou("Colt", root);
             Ui.Umple(m_Colt);
-            Fasie("umbra_tava", 640f, 60f, Color.black);
-            var tava = Fasie("tava", YPiele, 1080f - YPiele, Color.white);
+            float piele = scandura + YPiele - YScandura;
+            Fasie("umbra_tava", scandura - 60f, 60f, Color.black);
+            var tava = Fasie("tava", piele, 1080f - piele, Color.white);
             tava.raycastTarget = true;
             tava.gameObject.AddComponent<TintaPiesa>();   // a worn piece let go on the tray: off him
-            Fasie("scandura", YScandura, 38f, Color.white);
+            Fasie("scandura", scandura, 38f, Color.white);
             // the diamond in the plank's middle, when nothing lies there
             m_Romb = Ui.Nou("Romb", root);
-            Ui.Pune(m_Romb, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(170f, 50f), new Vector2(0f, 1080f - YScandura - 18f));
+            Ui.Pune(m_Romb, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(170f, 50f), new Vector2(0f, 1080f - scandura - 18f));
             Contur(m_Romb, "umbra_ornament", new Rect(0f, 2f, 170f, 50f), new Color(0f, 0f, 0f, 0.97f));
             Pune(m_Romb, "ornament", 0f, 0f, 170f, 50f);
             fata = Scena("Fata");
@@ -141,8 +144,12 @@ namespace FangsHonor.Sat
             foreach (Transform c in p) UnityEngine.Object.Destroy(c.gameObject);
         }
 
-        /// <summary>The gold diamond in the plank's middle (nothing lies on it).</summary>
-        public void Romb() => m_Romb.gameObject.SetActive(true);
+        /// <summary>The gold diamond in the plank's middle (nothing lies on it), its own middle so far under the edge.</summary>
+        public void Romb(float jos = 18f)
+        {
+            m_Romb.anchoredPosition += new Vector2(0f, 18f - jos);
+            m_Romb.gameObject.SetActive(true);
+        }
 
         /// <summary>A part of a stage, as large as it, that can be drawn anew by itself.</summary>
         public static RectTransform Zona(Transform p, string nume)
@@ -156,10 +163,11 @@ namespace FangsHonor.Sat
 
         static readonly Dictionary<string, Sprite> s_Piese = new Dictionary<string, Sprite>();
 
-        /// <summary>One of the frame's pieces (null: there is none by that name, a thing without its shadow).</summary>
+        /// <summary>One of the frame's pieces, or of another folder's, named with it ("Tabara/cartonas"); null: there is none by
+        /// that name, a thing without its shadow.</summary>
         public static Sprite Piesa(string nume)
         {
-            if (!s_Piese.TryGetValue(nume, out var s) || (s is not null && s == null)) s_Piese[nume] = s = Resources.Load<Sprite>("Inventar/" + nume);
+            if (!s_Piese.TryGetValue(nume, out var s) || (s is not null && s == null)) s_Piese[nume] = s = Resources.Load<Sprite>(nume.Contains('/') ? nume : "Inventar/" + nume);
             return s;
         }
 

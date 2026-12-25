@@ -8,10 +8,13 @@ README.md). The originals stay untouched, and everything here is repeatable (fix
     plecarea_din_rast_16x9.png   1920x1080   as large as the screen, over the talk's box (Assets/Resources/Evenimente/mari)
     plecarea_din_rast_mare.png   2688x1512   the whole painting, for a screen of its own
     plecarea_din_rast_amurg*.png             the same three, the same place at dusk
+    ..._suvita*.png                          all of them once more, with the red lock of the tribute in the zimbrac's mane: for
+                                             the player who leaves it there (the sign suvita_lasata)
 
 What the code mends in the painting: the zimbrac's bridle with its single rein, as in the author's drawing; the heads of the
 two young men, which came out as large as children's; a strap that hung from the horse's bit into the grass; two patches on the
-priest's robe; two poles and a white spot on the hamlet's roofs. What it adds: the thin pale line at the end of the road.
+priest's robe; two poles and a white spot on the hamlet's roofs. What it adds: the thin pale line at the end of the road, and
+the red lock.
 
 All places are pixels of the painting (2688x1520).
 """
@@ -201,6 +204,35 @@ def petice_roba(a):
     una([(1283, 842), (1300, 838), (1303, 857), (1287, 862)], (0.66, 0.60, 0.58), 0.90)     # over the knee
 
 
+def suvita_rosie(a):
+    """The red lock of the tribute, left in the mane: the very lock of the pen and of the night camp (the author's own tail tuft,
+    dyed: Surse/Tabara/animale/unelte/suvita.py), at the same place behind the ear and as long for this animal's size, in the
+    light of the mane round it; two of its strands hang loose. Nothing outside it changes by a single step"""
+    sys.path.insert(0, os.path.normpath(os.path.join(AICI, '../../Tabara/animale/unelte')))
+    from suvita import strat
+    x0, y0, w, h, k = 672, 704, 100, 180, 4          # it is laid on the picture made four times larger, then brought down
+    z = a[y0:y0 + h, x0:x0 + w]
+    mare = np.clip(cv2.resize(z / 255, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC), 0, 1)
+    coama = np.zeros((h * k, w * k), np.uint8)       # the cream hair, which tells what light there is
+    cv2.fillPoly(coama, [np.int32([((x - x0) * k, (y - y0) * k) for x, y in (
+        (722, 770), (742, 748), (770, 726), (788, 728), (782, 746), (756, 784), (744, 806), (740, 854), (728, 850), (716, 824), (720, 804))])], 1)
+    ca, plin = np.dstack([mare, coama.astype(np.float32)]), np.dstack([mare, np.ones_like(mare[..., 0])])
+
+    def fir(x, y, gros, par=None):
+        """a strand from the knot to its tip (x, y); par: the picture whose hair falls over the knot"""
+        s = strat((h * k, w * k), ((729 - x0) * k, (767 - y0) * k, (x - x0) * k, (y - y0) * k, gros * k), ca=ca, par=par)
+        s[..., :3] *= s[..., 3:4]
+        return s
+
+    tot = fir(736, 806.5, 6.0)
+    for s in (fir(728.5, 804, 6.0), 0.6 * fir(732, 811, 9.5) + 0.4 * fir(732, 811, 9.5, plin)):
+        tot = s + tot * (1 - s[..., 3:4])
+    gri = (tot[..., :3] @ LUM)[..., None]
+    tot[..., :3] = np.clip(gri + (tot[..., :3] - gri) * 0.92, 0, 1) * 0.86                   # (this side of the animal is in the shade)
+    s = cv2.resize(tot, (w, h), interpolation=cv2.INTER_AREA)
+    z[:] = np.where(s[..., 3:4] > 0.004, z * (1 - s[..., 3:4]) + s[..., :3] * 255, z)
+
+
 # --------------------------------------------------------------------------------------------------------------- the land
 def rast(a):
     """The hamlet: two thin poles on the inn's ridge go; the thatched house has its thread of smoke, not a white spot"""
@@ -367,5 +399,8 @@ if __name__ == '__main__':
     for f in (hatul, capete, calul, petice_roba, rast, departe):
         f(pictura)
     pictura = np.round(np.clip(pictura, 0, 255))
-    salveaza(pictura, 'plecarea_din_rast')
-    salveaza(amurg(pictura), 'plecarea_din_rast_amurg')
+    cu_suvita = pictura.copy()
+    suvita_rosie(cu_suvita)
+    for sufix, p in (('', pictura), ('_suvita', np.round(cu_suvita))):
+        salveaza(p, 'plecarea_din_rast' + sufix)
+        salveaza(amurg(p), 'plecarea_din_rast_amurg' + sufix)

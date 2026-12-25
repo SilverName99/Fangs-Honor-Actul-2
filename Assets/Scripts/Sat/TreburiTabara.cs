@@ -209,10 +209,14 @@ namespace FangsHonor.Sat
             return l.Skip(Satui(l.Count, Grupul.Ratii, laCeaun)).ToList();
         }
 
-        /// <summary>Names one after another: "Vale, Elian și Finn".</summary>
+        /// <summary>Is it said of more than one of them? ("Kaia și Ember" are two.)</summary>
+        public static bool MaiMulti(IEnumerable<Grupul.Membru> membri) => membri.Skip(1).Any() || membri.Any(m => m.fisa.nume.Contains(" și "));
+        static bool MaiMulti(Grupul.Membru m) => m.fisa.nume.Contains(" și ");
+
+        /// <summary>Names one after another: "Vale, Elian și Finn"; "Kaia, Ember și Finn".</summary>
         public static string Nume(IEnumerable<Grupul.Membru> membri)
         {
-            var l = membri.Select(m => Scurt(m.fisa.nume)).ToList();
+            var l = membri.SelectMany(m => Scurt(m.fisa.nume).Split(new[] { " și " }, System.StringSplitOptions.None)).ToList();
             return l.Count < 2 ? string.Concat(l) : string.Join(", ", l.Take(l.Count - 1)) + " și " + l[l.Count - 1];
         }
 
@@ -221,6 +225,7 @@ namespace FangsHonor.Sat
         public class Noapte
         {
             public readonly List<string> linii = new List<string>();     // how the night went
+            public int foc, noaptea, dimineata;                          // which of them is the fire's; where the night begins, and the morning
             public readonly List<string> maine = new List<string>();     // what it leaves for tomorrow
             public readonly List<string> jurnal = new List<string>();    // for the journal of the road
             public bool arde, atac, surprinsi;
@@ -248,7 +253,7 @@ namespace FangsHonor.Sat
             {
                 int brate = Mathf.Max(teren == "padure" ? 1 : 0, Mathf.RoundToInt(PricepereLemne(kv.Key) * loc.lemne * Random.Range(0.8f, 1.4f)));
                 Grupul.Lemne += brate;
-                n.linii.Add(brate > 0 ? $"{N(kv.Key)} a adunat lemne pentru foc. {Verde($"+{HartaSectorului.Cate(brate, "braț", "brațe")} de lemne")}" : $"{N(kv.Key)} n-a găsit lemne uscate pe aici.");
+                n.linii.Add(brate > 0 ? $"{N(kv.Key)} {(MaiMulti(kv.Key) ? "au" : "a")} adunat lemne pentru foc. {Verde($"+{HartaSectorului.Cate(brate, "braț", "brațe")} de lemne")}" : $"{N(kv.Key)} {(MaiMulti(kv.Key) ? "n-au" : "n-a")} găsit lemne uscate pe aici.");
             }
             // the hunt with Ember
             if (Are(Treaba.Vanatoarea))
@@ -279,7 +284,7 @@ namespace FangsHonor.Sat
                     if (cel.noptiOtrava > 0) cel.noptiOtrava = 0;
                     else if (cel.noptiSangerare > 0) cel.noptiSangerare = 0;
                     cel.ArataRanile();
-                    n.linii.Add($"Finn a găsit ierburi de leac{(cel.viata == inainte && !leac ? " și le-a pus bine" : cel.fisa.nume == "Finn" ? " și și-a oblojit rana cu ele" : $" și i le-a pus pe rană lui {N(cel)}")}.{(cel.viata > inainte ? " " + Verde($"+{cel.viata - inainte} viață") : "")}");
+                    n.linii.Add($"Finn a găsit ierburi de leac{(cel.viata == inainte && !leac ? " și le-a pus bine" : cel.fisa.nume == "Finn" ? " și și-a oblojit rana cu ele" : $" și i le-a pus pe rană {(cel.fisa.nume.StartsWith("Kaia") ? "Kaiei" : "lui " + N(cel))}")}.{(cel.viata > inainte ? " " + Verde($"+{cel.viata - inainte} viață") : "")}");
                 }
                 else
                 {
@@ -297,6 +302,7 @@ namespace FangsHonor.Sat
             }
 
             // the fire
+            n.foc = n.linii.Count;
             n.arde = Grupul.Lemne >= 1;
             if (n.arde)
             {
@@ -318,11 +324,11 @@ namespace FangsHonor.Sat
             // those left hungry, by how many nights in a row (what it costs grows with them)
             foreach (var g in flamand.GroupBy(m => m.noptiFlamand).OrderByDescending(g => g.Key))
             {
-                bool unul = g.Count() == 1;
+                bool unul = !MaiMulti(g);
                 string cat = g.Key == 1 ? $"se culcă {(unul ? "flămând" : "flămânzi")}" : $"{(unul ? "e flămând" : "sunt flămânzi")} a {(g.Key == 2 ? "doua" : g.Key == 3 ? "treia" : g.Key + "-a")} noapte la rând";
                 n.linii.Add(Rosu($"{Nume(g)} {cat}: −{Flamand} viață și nicio odihnă{(g.Key >= FlamandObosit ? ", iar mâine " + (unul ? "e obosit" : "sunt obosiți") : "")}."));
             }
-            if (flamand.Count > 0) n.jurnal.Add($"{Nume(flamand)} {(flamand.Count == 1 ? "s-a culcat flămând" : "s-au culcat flămânzi")}");
+            if (flamand.Count > 0) n.jurnal.Add($"{Nume(flamand)} {(MaiMulti(flamand) ? "s-au culcat flămânzi" : "s-a culcat flămând")}");
 
             // the abilities at the fire
             if (Are(Treaba.Oblojirea))
@@ -337,7 +343,7 @@ namespace FangsHonor.Sat
                 }
                 if (tot > 0) n.linii.Add($"Elian a oblojit rănile {(slabiti.Count > 0 ? "celorlalți" : "tuturor")}. {Verde($"+{tot} viață în total")}");
                 else if (slabiti.Count == 0) n.linii.Add("Elian și-a pregătit pansamentele, dar n-a avut ce obloji.");
-                if (slabiti.Count > 0) n.linii.Add(Rosu($"{Nume(slabiti)} {(slabiti.Count == 1 ? "e prea slăbit" : "sunt prea slăbiți")} de foame: oblojirea nu mai ajută."));
+                if (slabiti.Count > 0) n.linii.Add(Rosu($"{Nume(slabiti)} {(MaiMulti(slabiti) ? "sunt prea slăbiți" : "e prea slăbit")} de foame: oblojirea nu mai ajută."));
             }
             if (Are(Treaba.VorbaBuna))
             {
@@ -349,7 +355,7 @@ namespace FangsHonor.Sat
                 var cel = membri.Where(m => m.fisa.nume != "Vale" && t[m] != Treaba.Povestea).OrderBy(m => Grupul.IncredereaLui(m.fisa.nume)).FirstOrDefault();   // (not the one who tells it)
                 if (cel != null) Grupul.CresteIncrederea(cel.fisa.nume, 1);
                 Curaj = true;
-                n.linii.Add($"Roderick a povestit despre iernile de la Strajă{(cel != null ? $"; {N(cel)} a ascultat cu ochii mari" : "")}. {Verde("(curaj pentru mâine)")}");
+                n.linii.Add($"Roderick a povestit despre iernile de la Strajă{(cel != null ? $"; {N(cel)} {(MaiMulti(cel) ? "au" : "a")} ascultat cu ochii mari" : "")}. {Verde("(curaj pentru mâine)")}");
                 n.maine.Add($"Curaj: toți țintesc mai bine în luptele de mâine (+{CurajPrecizie} precizie).");
             }
             if (Are(Treaba.Nicovala))
@@ -365,6 +371,7 @@ namespace FangsHonor.Sat
             }
 
             // the night: the beasts, perhaps
+            n.noaptea = n.linii.Count;
             int paza = Paza(t.Values);
             float sansa = SansaAtac(teren, n.arde, ploua, paza);
             // only wolves, for now (decided by the author); the fight comes after the panel
@@ -377,8 +384,8 @@ namespace FangsHonor.Sat
                 n.lupi = teren == "padure" ? LupiPadure : LupiDeschis;
                 if (!surprinsi)
                 {
-                    var straja = t.Where(kv => Toate[kv.Value].paza > 0).Select(kv => N(kv.Key)).ToList();
-                    n.linii.Add(Rosu($"Noaptea, {n.lupi} lupi se apropie de tabără. {string.Join(" și ", straja)} i-{(straja.Count > 1 ? "au" : "a")} văzut la timp: toți în picioare, cu armele în mână!"));
+                    var straja = t.Where(kv => Toate[kv.Value].paza > 0).Select(kv => kv.Key).ToList();
+                    n.linii.Add(Rosu($"Noaptea, {n.lupi} lupi se apropie de tabără. {Nume(straja)} i-{(MaiMulti(straja) ? "au" : "a")} văzut la timp: toți în picioare, cu armele în mână!"));
                 }
                 else n.linii.Add(Rosu($"Noaptea, {n.lupi} lupi cad peste tabăra adormită! Nimeni n-a stat de strajă."));
             }
@@ -417,6 +424,7 @@ namespace FangsHonor.Sat
             if (reparat > 0) n.linii.Add($"La lumina focului, armurile sunt cârpite puțin. {Verde($"+{reparat} armură")}");
 
             // the morning: the chamomile tea
+            n.dimineata = n.linii.Count;
             bool ceaiDupa = Are(Treaba.Musetel) && n.atac;
             if (ceaiDupa)
             {
@@ -431,8 +439,8 @@ namespace FangsHonor.Sat
             // who is tired tomorrow, and why (the tea drunk after the wolves takes away all but the hunger's)
             string DeCe(Grupul.Membru m) => m.noptiFlamand >= FlamandObosit ? " de foame" : Toate[t[m]].vegheaza ? " după strajă" : "";
             foreach (var g in membri.Where(m => m.obosit && !(ceaiDupa && m.noptiFlamand < FlamandObosit)).GroupBy(DeCe))
-                n.maine.Add($"{Nume(g)} {(g.Count() > 1 ? "sunt obosiți" : "e obosit")}{g.Key}: {(g.Count() > 1 ? "țintesc" : "țintește")} mai prost mâine (−{ObositPrecizie} precizie).");
-            if (flamand.Count > 0 && flamand.Count < membri.Count) n.maine.Add($"{Nume(flamand)} {(flamand.Count > 1 ? "sunt flămânzi: la cină mănâncă primii" : "e flămând: la cină mănâncă primul")}.");
+                n.maine.Add($"{Nume(g)} {(MaiMulti(g) ? "sunt obosiți" : "e obosit")}{g.Key}: {(MaiMulti(g) ? "țintesc" : "țintește")} mai prost mâine (−{ObositPrecizie} precizie).");
+            if (flamand.Count > 0 && flamand.Count < membri.Count) n.maine.Add($"{Nume(flamand)} {(MaiMulti(flamand) ? "sunt flămânzi: la cină mănâncă primii" : "e flămând: la cină mănâncă primul")}.");
             var raniti = membri.Where(m => !ceaiDupa && (m.noptiSangerare > 0 || m.noptiOtrava > 0)).Select(N).ToList();
             if (raniti.Count > 0) n.maine.Add($"{string.Join(", ", raniti)}: rana încă sângerează sau e otrăvită.");
             n.linii.RemoveAll(string.IsNullOrEmpty);

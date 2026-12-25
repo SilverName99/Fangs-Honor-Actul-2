@@ -2,7 +2,7 @@
 
 Cerut de autor pe 24 decembrie: câte 4 imagini pentru fiecare, ca ale lui Vale, fiecare cu locul și poziția lui la foc. Întâi Elian; apoi, după „Da, toți patru”, Finn, Roderick, Bram și arcașa. **Toate sunt gata și în joc** din 25 decembrie 2026: cum le folosește jocul scrie în `../README.md`, „Tabăra nouă, în joc”.
 
-**Kaia și Ember** au doar imaginile vechi: Kaia pleacă la Străjeri și nu merge acum cu grupul.
+**Kaia și Ember** au doar imaginile vechi, luminate pentru focul nou de `unelte/kaia_tabara.py`: Kaia pleacă la Străjeri și nu merge acum cu grupul.
 
 ## Tabăra nouă, de privit
 
@@ -25,7 +25,7 @@ Fiecare are patru imagini, `sta`, `sta ploaie`, `doarme`, `doarme ploaie`, în f
 - **Roderick**: în dreapta focului, din profil; își șterge sabia. Doarme rezemat de raniță. [`roderick/RETETA.md`](roderick/RETETA.md)
 - **Bram**: în față, în dreapta, cu spatele la noi; repară o platoșă. Doarme pe spate, cu toporul alături. [`bram/RETETA.md`](bram/RETETA.md)
 - **Arcașa (Tessa)**: în față, în stânga, pe jumătate din spate; se uită de-a lungul unei săgeți. Doarme pe o parte, cu fața la noi. Nu e încă în grup. [`arcasa/RETETA.md`](arcasa/RETETA.md)
-- **Fundalurile**: pădurea și câmpul, cu focul aprins, stins și pe ploaie, doar cu focul și oala. [`fundal/RETETA.md`](fundal/RETETA.md)
+- **Fundalurile**: pădurea și câmpul, cu focul aprins, stins, pe ploaie și pe ploaie fără foc, doar cu focul și oala. [`fundal/RETETA.md`](fundal/RETETA.md)
 
 ## Fratele Elian: ce e gata
 
@@ -119,7 +119,8 @@ Sunt în `Surse/Sector7/sector.txt`, rândurile `sector_tabara_loc=`, și sunt s
 | Bram (cu o reluare) | 10 |
 | Arcașa | 8 |
 | Fundalurile | 2,25 |
-| **Total** | **45,75** |
+| Fundalurile pe ploaie, fără foc (25 decembrie; 4,5 pe cele păstrate) | 5,25 |
+| **Total** | **51** |
 
 Așezarea la foc, umbrele și planșele sunt din cod, fără credite. Registrele: `_teste/revizie/implementare/credite_elian_hangita.md` și `credite_tabara_*.md`.
 

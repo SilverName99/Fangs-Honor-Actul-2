@@ -1,0 +1,29 @@
+# Piesele taberei de noapte (Assets/Resources/Tabara). Scris de Tools/img/tabara_piese.py: nu se schimbă de mână.
+# unity command script run --project-path . --file Tools/unity/InterfataBuilder.cs --entry InterfataBuilder.Build --args '["Surse/Tabara/piese.txt"]'
+
+import=Assets/Resources/Tabara|2048
+
+# marginile (stânga, jos, dreapta, sus, în pixelii fișierului): la piesele care se întind, partea care rămâne cum e;
+# la lumini, umbre și contururi, cât ies în afara imaginii lor
+border=Assets/Resources/Tabara/lumina_cartonas.png|35,35,35,35
+border=Assets/Resources/Tabara/umbra_desen.png|12,12,12,12
+border=Assets/Resources/Tabara/buton.png|24,24,24,24
+border=Assets/Resources/Tabara/lumina_fata.png|30,30,30,30
+border=Assets/Resources/Tabara/eticheta.png|28,0,28,0
+border=Assets/Resources/Tabara/eticheta_ales.png|28,0,28,0
+border=Assets/Resources/Tabara/lumina_eticheta.png|60,60,60,60
+border=Assets/Resources/Tabara/umbra_eticheta.png|39,39,39,39
+border=Assets/Resources/Tabara/contur_Vale_sta.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Vale_sta_ploaie.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Elian_sta.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Elian_sta_ploaie.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Finn_sta.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Finn_sta_ploaie.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Roderick_sta.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Roderick_sta_ploaie.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Bram_sta.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Bram_sta_ploaie.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Tessa_sta.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Tessa_sta_ploaie.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Kaia_sta.png|30,30,30,30
+border=Assets/Resources/Tabara/contur_Kaia_sta_ploaie.png|30,30,30,30

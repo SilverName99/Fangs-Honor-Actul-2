@@ -267,3 +267,13 @@ Toate sunt propuse de Claude.
 - **„Grupului îi trebuie cam 36 de zile de drum”** · același cartonaș · 10 zile până la Rast pe ocoliș (4 prin pod) și 26 de la Rast la Altaris
 - **La oprire**: „Ne-am tras la marginea drumului, între lanuri. Până seara mai avem 7 ore.” · Vale povestește · `Assets/Scripts/Sat/Oprirea.cs`; în jurnal: „Ne-am întors din drum, spre Baum.”, „Am schimbat drumul: mergem spre Copacul mare.”
 - **Pagina etapei**: „1 zi și 9 ore de drum, o noapte în tabără.”, „O luptă: 3 lupi cenușii.”, „Finn a căzut o dată.”, „N-am avut rații: ne-am culcat flămânzi.”, „Podul de piatră e liber: drumul mare e deschis.” · Vale povestește · `Assets/Scripts/Sat/Etapa.cs`, `TextePod.cs`
+
+### Tabăra, „Pe rând, la foc” (pasul 3_05, 25 decembrie 2026)
+
+Toate sunt propuse de Claude. Niciun nume și niciun fapt nou.
+
+- **„Fiecare s-a odihnit la locul lui.”** · pagina „Seara”, când nimeni n-a avut altă treabă · `Assets/Scripts/Sat/TaberaNoptii.Noaptea.cs:241` · altă variantă: „În seara asta, toți s-au odihnit.”
+- **„Roderick a vegheat. Nicio fiară nu s-a apropiat.”**, **„Nimeni n-a vegheat, dar noaptea a fost liniștită.”** · pagina „Noaptea” · același fișier, `:200–201`.
+- **„Cum s-au trezit”**, **„Ziua, pe scurt”** („Gata de orice luptă”, „Gata de fiare”, „2 sunt flămânzi · întâi la cină”) · pagina „Dimineața” · același fișier, `:287`, `:418–434`.
+- **Cuvintele de pe etichete și cartonașe**: „cruță rații”, „armuri întregi”, „monede, vești”, „curaj mâine”, „ceai de leac”, „n-are ce obloji”, „+1 încredere la fiecare”, „din 2 rații mănâncă 3, nu 2” · tabăra, seara · `Assets/Scripts/Sat/SocotealaNoptii.Vorbe.cs`.
+- **„Kaia, Ember și Roderick se culcă flămânzi”**: în liste, Ember e numită ca unul din grup · tabăra și jurnalul · `Assets/Scripts/Sat/TreburiTabara.cs:217` · altă variantă: doar „Kaia”.

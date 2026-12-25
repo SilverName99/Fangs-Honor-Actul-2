@@ -54,6 +54,19 @@ def doua_cercuri(a, ra_, b, rb, parte):
     return a + e * x + np.array([-e[1], e[0]]) * y * parte
 
 
+def patura(tiv, jos, lat, sub):
+    """The area of the saddle cloth, which lies on the body and does not go with the shoulder that slides under it (70 pixels each
+    way in a step): whole up to its front hem (tiv: points down it) and its lower one (jos: points along it). Past them the hold
+    fades: slowly ahead of the hem (lat: height -> width), where the shoulder pushes the skin up to it, else the skin folds over
+    and hides the hem; quickly under it (sub pixels), where the skin only slants."""
+    tiv, jos, lat = (np.array(q, float) for q in (tiv, jos, lat))
+
+    def f(x, y):
+        fata = (x - np.interp(y, tiv[:, 1], tiv[:, 0])) / np.interp(y, lat[:, 0], lat[:, 1])
+        return (1 - neted(fata)) * (1 - neted((y - np.interp(x, jos[:, 0], jos[:, 1])) / sub))
+    return f
+
+
 def periodic(chei, u):
     """A smooth periodic curve through (moment, value) keys (Catmull-Rom by time)."""
     k = sorted(chei)
@@ -110,12 +123,16 @@ class Animal:
 
     # ---------------------------------------------------------------- meshes and weights
     def zone(self, baza, zone, x, y):
-        """Weights painted as in Surse/Fiare/oase.py: a base bone, then areas over it, each with a soft edge."""
+        """Weights painted as in Surse/Fiare/oase.py: a base bone, then areas over it, each with a soft edge; an area is a polygon
+        or a function of its own (patura)."""
         w = {baza: np.ones(len(x))}
         for os_, pol, pana, cat in zone:
-            p = np.array(pol, np.float32).reshape(-1, 1, 2)
-            d = np.array([cv2.pointPolygonTest(p, (float(a), float(b)), True) for a, b in zip(x, y)])
-            m = neted((d + pana) / (2 * pana)) * cat
+            if callable(pol):
+                m = pol(x, y) * cat
+            else:
+                p = np.array(pol, np.float32).reshape(-1, 1, 2)
+                d = np.array([cv2.pointPolygonTest(p, (float(a), float(b)), True) for a, b in zip(x, y)])
+                m = neted((d + pana) / (2 * pana)) * cat
             for k in w:
                 w[k] = w[k] * (1 - m)
             w[os_] = w.get(os_, 0) + m
@@ -416,67 +433,116 @@ class Picior:
         return x0 - S / 2 + S * h, g + self.ridica * float(up), th
 
 
-def mers(a, secunde, chei, beta, picioare, trup, extra, fixe=()):
+def inmoaie(v, sigma):
+    """A loop's values, each the mean of its neighbours (sigma in keys), across the seam too."""
+    v = np.asarray(v, float)
+    n = len(v)
+    d = np.minimum(np.arange(n), n - np.arange(n))
+    g = np.exp(-.5 * (d / sigma) ** 2)
+    return np.real(np.fft.ifft(np.fft.fft(v) * np.fft.fft(g / g.sum())))
+
+
+def indoit(l1, l2, D):
+    """How much two bones fold (degrees, 0 = straight) when their ends are D apart; and the other way round."""
+    return math.degrees(math.acos(min(1.0, max(-1.0, (D * D - l1 * l1 - l2 * l2) / (2 * l1 * l2)))))
+
+
+def capete(l1, l2, grade):
+    return math.sqrt(l1 * l1 + l2 * l2 + 2 * l1 * l2 * math.cos(math.radians(grade)))
+
+
+def mers(a, secunde, chei, beta, picioare, trup, extra, lin=.030):
     """The loop of a walk: a = Animal; trup = dict with the body's motion; extra(phi, poza, stare) adds the rest (head, tail,
-    riders). Returns the curves, with what the proof needs (speed, ground, the hooves' track)."""
+    riders). Returns the curves, with what the proof needs (speed, ground, the hooves' track).
+
+    A leg that comes to its full length does it at a stroke (two bones near straight turn fast for a little length): the knee and
+    the stifle would snap just before the hoof lands. So how much they fold is worked out first for the whole loop, then smoothed
+    (lin, a part of the loop); the elbow and the hock take up the small difference, the hoof stays exactly where it was."""
     v = VITEZA * a.ppu
     S = v * secunde * beta
     c = Curbe(a, secunde, chei)
     c.viteza, c.sol = v, min(p.sol for p in picioare)
     urma = {p.cop: [] for p in picioare}
-    raport = {"intins": 0.0, "indoit": {p.jos: [999, -999] for p in picioare}}
-    for k in range(chei):
-        phi = k / chei
+    raport = {"intins": 0.0, "indoit": {p.jos: [999, -999] for p in picioare}, "cot": 0.0}
+    r = trup["os"]
+
+    def corpul(phi):
         z = Poza(a)
-        r = trup["os"]
         y, grade, x = trup["miscare"](phi)
         z.pos[r] = np.array([x, y])
         z.rot[r] = grade
+        return z
+
+    def cotul(p, F, u):
+        """Where the elbow would be: it goes along with the hoof, less; as high as the straight leg holds it while the hoof is down."""
+        def cot(uu):
+            q, yq, tq = p.drum(uu % 1.0, S, beta)
+            Fq, _ = p.copita(tq, q, yq)
+            return p.M0[0] + p.mijloc * .8 + p.cot * (q - p.varf[0] - p.mijloc), Fq
+
+        def sus(ex, Fq):
+            return Fq[1] + math.sqrt(max(p.D0 ** 2 - (ex - Fq[0]) ** 2, 1))
+        if u <= beta:
+            ex, Fq = cot(u)
+            return np.array([ex, sus(ex, Fq)])
+        w = (u - beta) / (1 - beta)
+        (e0, F0), (e1, F1) = cot(beta), cot(0.0)
+        y0, y1 = sus(e0, F0), sus(e1, F1)
+        m_ = (1 - beta) / beta
+        h = 3 * w * w - 2 * w ** 3 - m_ * .6 * (2 * w ** 3 - 3 * w * w + w) + .12 * math.sin(math.pi * w) ** 2       # the elbow leads the hoof
+        return np.array([e0 + (e1 - e0) * h, y0 + (y1 - y0) * w + p.umar_sus * math.sin(math.pi * w) ** 2])
+
+    # first: where each hoof is, and how much the leg above it would fold
+    pasi = {}
+    for p in picioare:
+        uu = (np.arange(chei) / chei - p.faza) % 1.0
+        pas = [p.drum(u, S, beta) for u in uu]
+        th = [t for _, _, t in pas]
+        F, varf = (np.array(q) for q in zip(*[p.copita(t, x, y) for x, y, t in pas]))
+        # in the air the hoof's way is smoothed too (it turns over its heel at a corner); on the ground it is left as it is
+        aer = np.where(uu > beta, neted(np.minimum(uu - beta, 1 - uu) / .055), 0)[:, None]
+        moale = np.stack([inmoaie(F[:, i], lin * .7 * chei) for i in (0, 1)], 1) - F
+        F, varf = F + moale * aer, varf + moale * aer
+        tinta, fald = [], []
+        for k in range(chei):
+            phi, u, f = k / chei, uu[k], F[k]
+            if p.fel == "spate":
+                H = corpul(phi).loc(p.sus)
+                # the hock gives a little under the weight, opens as it pushes, folds in the air
+                if u <= beta:
+                    D = p.D0 * (1 + float(periodic([(0, .012), (.18, -.012), (beta * .62, .0), (beta, .02)], min(u, beta))))
+                else:
+                    w = (u - beta) / (1 - beta)
+                    D = p.D0 * (1.02 + (1.012 - 1.02) * w - p.indoaie * math.sin(math.pi * float(neted(np.array(w))) ** .8))
+                D = min(D, p.l1 + p.l2 - 2)
+                tinta.append(H)
+                fald.append(indoit(p.lu, D, np.linalg.norm(f - H)))
+                raport["intins"] = max(raport["intins"], np.linalg.norm(f - H) / (p.lu + D))
+            else:
+                M = cotul(p, f, u)
+                tinta.append(M)
+                fald.append(indoit(p.l1, p.l2, np.linalg.norm(f - M)))
+        pasi[p] = F, varf, th, tinta, np.maximum(inmoaie(fald, lin * chei), 5.0)
+
+    # then the loop itself
+    for k in range(chei):
+        phi = k / chei
+        z = corpul(phi)
         for p in picioare:
             u = (phi - p.faza) % 1.0
-            xt, yt, th = p.drum(u, S, beta)
-            F, varf = p.copita(th, xt, yt)
-            w = max(0.0, (u - beta) / (1 - beta))
+            F, varf, th, tinta, fald = (q[k] for q in pasi[p])
             if p.fel == "spate":
-                H = z.loc(p.sus)
-                # the hock gives a little under the weight, opens as it pushes, folds in the air
-                stand = p.D0 * (1 + float(periodic([(0, .012), (.18, -.012), (beta * .62, .0), (beta, .02)], min(u, beta)))) if u <= beta else 0
-                if u > beta:
-                    plec, vin = p.D0 * 1.02, p.D0 * 1.012
-                    f = math.sin(math.pi * neted(np.array(w))[()] ** .8) if w < 1 else 0
-                    stand = plec + (vin - plec) * w - p.D0 * p.indoaie * f
-                D = min(stand, p.l1 + p.l2 - 2)
-                raport["intins"] = max(raport["intins"], np.linalg.norm(F - H) / (p.lu + D))
+                H = tinta
+                R, q = float(np.linalg.norm(F - H)), math.radians(fald)
+                D = -p.lu * math.cos(q) + math.sqrt(max(R * R - (p.lu * math.sin(q)) ** 2, 1))       # the stifle folds so much: as far as the fetlock is
+                D = min(D, p.l1 + p.l2 - 2)
                 M = doua_cercuri(H, p.lu, F, D, +1)
                 J = doua_cercuri(M, p.l1, F, p.l2, -1)
                 z.indreapta(p.sus, M)
             else:
-                # the elbow goes along with the hoof, less; it is as high as the straight leg holds it while the hoof is down
-                def cot(uu):
-                    q, yq, tq = p.drum(uu % 1.0, S, beta)
-                    Fq, _ = p.copita(tq, q, yq)
-                    ex = p.M0[0] + p.mijloc * .8 + p.cot * (q - p.varf[0] - p.mijloc)
-                    return ex, Fq
-                if u <= beta:
-                    ex, Fq = cot(u)
-                    ey = Fq[1] + math.sqrt(max(p.D0 ** 2 - (ex - Fq[0]) ** 2, 1))
-                else:
-                    e0, F0 = cot(beta)
-                    e1, F1 = cot(0.0)
-                    y0 = F0[1] + math.sqrt(max(p.D0 ** 2 - (e0 - F0[0]) ** 2, 1))
-                    y1 = F1[1] + math.sqrt(max(p.D0 ** 2 - (e1 - F1[0]) ** 2, 1))
-                    m_ = (1 - beta) / beta
-                    h = 3 * w * w - 2 * w ** 3 - m_ * .6 * (2 * w ** 3 - 3 * w * w + w)
-                    h = h + .12 * math.sin(math.pi * w) ** 2       # the elbow leads the hoof
-                    ex = e0 + (e1 - e0) * h
-                    ey = y0 + (y1 - y0) * w + p.umar_sus * math.sin(math.pi * w) ** 2
-                M = np.array([ex, ey])
-                D = np.linalg.norm(F - M)
-                lim = .996 * (p.l1 + p.l2)
-                if D > lim:                                # never pulled out of its joints: the shoulder follows
-                    M = F + (M - F) * lim / D
-                    D = lim
-                raport["intins"] = max(raport["intins"], D / (p.l1 + p.l2))
+                e = (tinta - F) / np.linalg.norm(tinta - F)
+                M = F + e * capete(p.l1, p.l2, fald)
+                raport["cot"] = max(raport["cot"], float(np.linalg.norm(M - tinta)))
                 J = doua_cercuri(M, p.l1, F, p.l2, +1)
                 z.indreapta(p.sus, M)
                 _aseaza(z, p.mij, M)

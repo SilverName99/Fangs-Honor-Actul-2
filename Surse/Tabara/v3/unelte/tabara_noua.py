@@ -30,6 +30,7 @@ FOCUL = {"padure": (0.530, 0.502), "camp": (0.496, 0.517)}
 FLACARA = (805, 405, 300, 250)
 UMBRA_LAT, UMBRA_INALT, UMBRA_JOS, UMBRA_TARE = 1.14, 0.20, 0.010, 0.88   # fata de latimea imaginii
 RECE = (0.36, 0.48, 0.70)                              # focul stins
+RECE_PLOAIE = (0.40, 0.51, 0.63)                       # focul stins, sub nori: noaptea e cenusie, nu albastra
 CALD = (0.95, 0.92, 0.89)                              # la foc: pictati deja in lumina lui, doar putin mai jos
 CERC = (2200, 1400, 0.42)                              # lumina focului scade spre margini, si pe oameni: latime, inaltime, tarie
 PANOU_SUS = 724
@@ -146,7 +147,7 @@ def cadru(x, y, w):
 
 def tabara(loc, teren, cine, stare, ploua=False, stins=False, foc=1.0):
     """loc: ce da citeste(); teren: padure sau camp; stare: sta sau doarme."""
-    f = "_stinsa" if stins else "_ploaie" if ploua else ""
+    f = ("_stinsa" if stins else "") + ("_ploaie" if ploua else "")
     b = lin(np.array(Image.open(f"{V3}/fundal/{teren}{f}.png").convert("RGB")) / 255.0)
     fx, fy = FOCUL[teren][0] * W, FOCUL[teren][1] * H
     d, p = departe(), pata()
@@ -179,7 +180,7 @@ def tabara(loc, teren, cine, stare, ploua=False, stins=False, foc=1.0):
             peste(b, uni((0, 0, 0), p), p * 0.6, x - w / 2, y - 0.06 * w - uh / 2, w, uh)
         stare_ = stare + ("_ploaie" if ploua else "")
         if nume in OAMENI:
-            s, ton, c = _om(nume, stare_), RECE if stins else CALD, cadru(x, y, w)
+            s, ton, c = _om(nume, stare_), (RECE_PLOAIE if ploua else RECE) if stins else CALD, cadru(x, y, w)
         else:                                          # imaginile vechi (Kaia si Ember), taiate la cat e desenat
             s = np.array(Image.open(f"{RAD}/Assets/Art/Tabara/Oameni/{VECHI[nume]}_{stare_}.png").convert("RGBA")).astype(np.float32) / 255.0
             h = w * s.shape[0] / s.shape[1]

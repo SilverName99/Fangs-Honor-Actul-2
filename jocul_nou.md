@@ -347,7 +347,7 @@ Decis de autor:
   - la tabără doar sunetul nopții. Al ploii lipsește încă.
   - **Pe drum**: replicile apar în baloane de benzi desenate deasupra celui care vorbește.
 - **Imaginile noi ale taberei** (decis de autor, decembrie 2026): le generează autorul de mână, cu prompturile lui Claude. Din 24 decembrie 2026 (cerut de autor) le face Claude pentru ceilalți, după cele patru ale lui Vale: întâi **Fratele Elian**, apoi, cu verdele autorului din aceeași seară, Finn, Roderick, Bram și arcașa. Toate sunt gata și **în joc** (`Surse/Tabara/v3/`). Fiecare are **locul lui și poziția lui** la foc: unii cu spatele la cameră, alții în spatele focului, cu fața la noi și la foc.
-  - **Fundalul** are doar focul și oala pe trepied, fără saci de dormit, cort sau bagaje (cerut de autor). Pădurea și câmpia sunt făcute, cu focul aprins, stins și pe ploaie; podișul folosește câmpia (propus de Claude).
+  - **Fundalul** are doar focul și oala pe trepied, fără saci de dormit, cort sau bagaje (cerut de autor). Pădurea și câmpia sunt făcute, cu focul aprins, stins, pe ploaie și, din 25 decembrie 2026, pe ploaie fără foc (ude, cu vatra înecată; acoperișul mic de pe trepied rămâne: propus de Claude); podișul folosește câmpia (propus de Claude).
   - **Tabăra nouă, în joc** (făcut, 25 decembrie 2026, în tura de noapte; imaginile după „Da, toți patru” al autorului; pe larg în `Surse/Tabara/README.md`):
     - Fiecare stă pe salteaua lui, în locul lui, și adoarme tot acolo; pe ploaie au mantale cerate, iar fără foc sunt în lumina rece a nopții. Locurile și mărimile sunt **propuse de Claude**, PROVIZORII.
     - Cine e de strajă rămâne treaz. La „Dormi”, noaptea se închide o clipă peste tabără (**propus de Claude**).
@@ -422,6 +422,11 @@ Decis de autor:
 
 **Cerute de autor după prima încercare** (19 decembrie 2026):
 - **Chipul taberei de noapte** (ales de autor din trei idei desenate, 25 decembrie 2026): **„Pe rând, la foc”**. Dai clic pe un om de lângă foc și el se luminează; jos, pe aceeași tavă de piele ca la inventar, apar doar cele cinci treburi ale lui, mari, fiecare cu ce aduce; deasupra capului fiecăruia, o etichetă cu treaba lui de acum; în dreapta, „Noaptea, pe scurt” și „Dormi”. Desenele alese: `Surse/Tabara/panou_idei/A/ecran.png`, `sase.png`, `grea.png`. Ia locul tabelului cu treburile tuturor.
+  - **În joc** (făcut, 25 decembrie 2026, în tura de noapte; cuvintele și măsurile care nu erau în desen sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Tabara/README.md`):
+    - îl alegi pe un om și cu eticheta lui, cu Tab sau cu tastele 1–6, de la stânga la dreapta; o treabă dată trece pe loc pe etichetă, apoi vine la rând următorul. Nu trebuie să treci prin toți: „Dormi” e mereu acolo;
+    - „Ca aseară” repetă planul de seara trecută, „Împarte singur” îl lasă pe joc;
+    - cât e deschisă tabăra, bara de sus se ascunde; rămâne rucsacul;
+    - **noaptea se spune pe aceeași tavă**, pe rând: „Seara” (ce a făcut fiecare, cina, câteva vorbe la foc), „Noaptea” (ceilalți dorm, cine e de strajă veghează), „Dimineața” (tabăra în zori, cum s-a trezit fiecare, „Ziua, pe scurt”, „La drum”). Ceasul zilei se rotește pe tavă. Când vin lupii, de pe pagina nopții se merge la luptă.
 - **Atacul de noapte e o luptă adevărată**: deocamdată vin doar lupi.
   - De făcut: după „Dormiți” vine „Luptați cu lupii!”; lupta e noaptea, iar după ea grupul pornește în zori.
   - Provizoriu (propus de Claude):
@@ -430,7 +435,7 @@ Decis de autor:
     - fără strajă, lupii îi prind în somn (+20% daune primite în primele 2 runde);
     - învinși, pierd 2 rații.
 - **Baloanele de vorbă stau pe loc** cât sunt pe ecran.
-- **Panoul taberei, pe rânduri**: fiecare personaj cu fața în stânga și alegerile lui în dreapta. Mai mult de trei rânduri se derulează cu un slider.
+- **Panoul taberei, pe rânduri**: fiecare personaj cu fața în stânga și alegerile lui în dreapta. Mai mult de trei rânduri se derulează cu un slider. Din 25 decembrie 2026, în locul lui e „Pe rând, la foc”, mai sus.
 - **Imaginile taberei, de refăcut**:
   - fundalurile doar cu focul în mijloc (fără culcușuri, cort sau bagaje);
   - personajele nu toate cu spatele: unele cu fața spre foc;

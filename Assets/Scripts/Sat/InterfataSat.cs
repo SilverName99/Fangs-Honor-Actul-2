@@ -513,11 +513,19 @@ namespace FangsHonor.Sat
             m_FisaLoc = true;
         }
 
-        public void Fisa(string titlu, string text)
+        // the panel over which the card stays, instead of beside the mouse
+        RectTransform m_FisaDeasupra;
+
+        public void Fisa(string titlu, string text) => Fisa(titlu, text, null);
+
+        /// <summary>The same, above <paramref name="deasupra"/> and not over it: a panel that itself says what follows from
+        /// the choices on it (the camp's).</summary>
+        public void Fisa(string titlu, string text, RectTransform deasupra)
         {
             if (m_Fisa == null) return;
             if (titlu != null) titlu = Ui.Legat(titlu);   // (no word of the name alone on its last row)
             m_FisaLoc = false;
+            if (titlu != null) m_FisaDeasupra = deasupra;
             if (titlu == null)
             {
                 // a moment later: from one button to the next (the camp's four) the card stays, it doesn't blink
@@ -829,6 +837,14 @@ namespace FangsHonor.Sat
             RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, Mouse, null, out var p);
             p -= r.min;
             var s = m_Fisa.sizeDelta;
+            if (m_FisaDeasupra != null)
+            {
+                var c = new Vector3[4];
+                m_FisaDeasupra.GetWorldCorners(c);
+                float sus = m_Canvas.InverseTransformPoint(c[1]).y - r.min.y;
+                m_Fisa.anchoredPosition = new Vector2(Mathf.Clamp(p.x - s.x / 2f, 8f, r.width - 8f - s.x), sus + 6f + s.y);
+                return;
+            }
             float x = p.x + 26f, y = p.y - 26f;
             if (x + s.x > r.width - 8f) x = p.x - 18f - s.x;
             if (y - s.y < 8f) y = p.y + 18f + s.y;

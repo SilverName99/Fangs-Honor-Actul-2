@@ -183,11 +183,12 @@ sector_tabara=Assets/Art/Tabara/Foc/padure.png|Assets/Art/Tabara/Foc/padure_stin
 # și _sac_doarme (doarme în el), încadrate la fel, în locul celorlalte
 # sector_tabara_om=<numele din grup>|<prefixul imaginilor>|<unde stă, doar la cele vechi: spate = în spatele focului>|<prefixul
 # imaginilor de pe salteaua lui: _sta, _sta_ploaie, _doarme, _doarme_ploaie>
-# Cine are imaginile de pe saltea nu le mai folosește pe cele vechi (Surse/Tabara/v3); Kaia și Ember le au doar pe cele vechi.
+# Cine are imaginile de pe saltea nu le mai folosește pe cele vechi (Surse/Tabara/v3); Kaia și Ember le au
+# doar pe cele vechi, luminate pentru focul nou (Surse/Tabara/v3/unelte/kaia_tabara.py).
 sector_tabara_om=Vale|Assets/Art/Tabara/Oameni/vale||Assets/Art/Tabara/Foc/vale
 sector_tabara_om=Fratele Elian|Assets/Art/Tabara/Oameni/elian||Assets/Art/Tabara/Foc/elian
 sector_tabara_om=Finn|Assets/Art/Tabara/Oameni/finn|spate|Assets/Art/Tabara/Foc/finn
-sector_tabara_om=Kaia și Ember|Assets/Art/Tabara/Oameni/kaia
+sector_tabara_om=Kaia și Ember|Assets/Art/Tabara/Foc/kaia_foc
 sector_tabara_om=Bram|Assets/Art/Tabara/Oameni/bram||Assets/Art/Tabara/Foc/bram
 sector_tabara_om=Roderick|Assets/Art/Tabara/Oameni/roderick||Assets/Art/Tabara/Foc/roderick
 sector_tabara_om=Tessa|||Assets/Art/Tabara/Foc/tessa

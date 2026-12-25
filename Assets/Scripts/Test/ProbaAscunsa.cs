@@ -658,7 +658,7 @@ namespace FangsHonor.Test
         }
 
         // The road's interface, by the mouse and the keys, in a journey of its own: the sheet of the hamlet with its two ways, the
-        // band while they walk, something that happens, the page at the end of the stage, and in through its button
+        // band while they walk, something that happens, the night's camp, the page at the end of the stage, and in through its button
         IEnumerator EcranulDrumului()
         {
             Joc.DeLaInceput();
@@ -699,7 +699,7 @@ namespace FangsHonor.Test
             while (PanouEveniment.Deschis && Time.realtimeSinceStartup < pana) yield return null;
 
             // a night behind them, and the end of the way near
-            Etapa.Noapte(3);
+            yield return TabaraDeNoapte();
             typeof(Calatoria).GetProperty("Mers", BF)?.SetValue(null, Mathf.Max(Calatoria.Mers, Calatoria.Plan.oreMers - 0.3f));
             Calatoria.Reprogrameaza(TimpSat.Momentul.OraTotala);
             pana = Time.realtimeSinceStartup + 15f;
@@ -713,6 +713,59 @@ namespace FangsHonor.Test
             var sat = SatNavigare.Instanta;
             Judeca("into the hamlet, from the page", sat != null && sat.Curenta != null && sat.Curenta.id == "satuc" ? null : $"the view is {sat?.Curenta?.id}");
         }
+
+        // The night's camp on that way: somebody chosen by a click on himself, a chore on its card, then the night on the tray, page
+        // by page with Enter, until they walk again
+        IEnumerator TabaraDeNoapte()
+        {
+            (Grupul.Ratii, Grupul.Lemne) = (9, 2);
+            var mz = TimpSat.Momentul;
+            mz.PuneOraTotala(Mathf.Floor(mz.OraTotala / 24f) * 24f + Calatoria.Plan.seara - 0.1f);
+            Calatoria.Reprogrameaza(mz.OraTotala);
+            float pana = Time.realtimeSinceStartup + 10f;
+            while (!TaberaNoptii.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Cadre(80);
+            var om = FindObjectsByType<RectTransform>(FindObjectsSortMode.None).FirstOrDefault(r => r.name == "Om Finn");
+            if (om == null)
+            {
+                Judeca("the night's camp", TaberaNoptii.Deschisa ? "nobody to click at the fire" : "it did not come");
+                yield break;
+            }
+            yield return ClicPe(om);
+            yield return Cadre(30);
+            bool ales = Scris("Ce face Finn");
+            yield return Clic("La ceaun");
+            yield return Cadre(12);
+            yield return Captura("tabara");
+            Judeca("the night's camp", !ales ? "a click on Finn did not choose him" : !Scris("cruță rații") ? "a click on his chore did not give it to him" : null);
+
+            // (no wolves tonight: chance begins from where its next forty throws are all high)
+            for (int samanta = 1, bune = 0; bune < 40; samanta++)
+            {
+                UnityEngine.Random.InitState(samanta);
+                for (bune = 0; bune < 40 && UnityEngine.Random.value > 0.12f;) bune++;
+                UnityEngine.Random.InitState(samanta);
+            }
+            foreach (var (titlu, nume) in new[] { ("Seara", "tabara_seara"), ("Noaptea", "tabara_noaptea"), ("Dimineața", "tabara_zorii") })
+            {
+                yield return Apasa(Key.Enter);
+                pana = Time.realtimeSinceStartup + 12f;
+                while (!Scris(titlu, true) && Time.realtimeSinceStartup < pana) yield return null;
+                yield return Cadre(110);   // (its rows come one after another)
+                yield return Captura(nume);
+                if (Scris(titlu, true)) continue;
+                Judeca("the night at the camp", $"the page „{titlu}” did not come");
+                yield break;
+            }
+            yield return Apasa(Key.Enter);
+            pana = Time.realtimeSinceStartup + 5f;
+            while (TaberaNoptii.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
+            Judeca("the night at the camp", TaberaNoptii.Deschisa ? "the camp did not end" : mz.Ziua < 2 ? "the night did not pass" : null);
+        }
+
+        // these words are on the screen (or, tot: a whole text)
+        static bool Scris(string ce, bool tot = false) =>
+            FindObjectsByType<TMP_Text>(FindObjectsSortMode.None).Any(x => x.isActiveAndEnabled && (tot ? x.text == ce : x.text.Replace('\u00a0', ' ').Contains(ce)));
 
         void Marimea(string cum, bool plin)
         {

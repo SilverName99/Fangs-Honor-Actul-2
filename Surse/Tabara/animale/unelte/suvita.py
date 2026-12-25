@@ -8,6 +8,7 @@
 import os
 import subprocess
 import sys
+import tempfile
 
 import cv2
 import numpy as np
@@ -157,8 +158,12 @@ def desprins(cu, fara, alfa):
 
 
 def main(out):
-    lucru = os.environ.get('TEMP', '/tmp').replace('\\', '/') + '/suvita_lucru'
-    os.makedirs(lucru, exist_ok=True)
+    os.makedirs(out, exist_ok=True)
+    with tempfile.TemporaryDirectory() as lucru:                                # (nothing of the work in between is left behind)
+        straturile(out, lucru.replace('\\', '/'))
+
+
+def straturile(out, lucru):
     N = RAD + '/Surse/Satuc/nou/oameni/'
     gata = []
     # the author's two drawings: the saddled one (Dâmb's card, his round face) and the free one
