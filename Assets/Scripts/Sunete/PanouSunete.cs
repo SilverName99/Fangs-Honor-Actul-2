@@ -54,6 +54,7 @@ namespace FangsHonor.Sunete
 
         void Awake()
         {
+            Deschis = false;   // (left open when the last Play was stopped, it would keep the mouse and the keys of this one)
             m_Sursa = gameObject.AddComponent<AudioSource>();
             m_Sursa.playOnAwake = false;
             m_Sursa.spatialBlend = 0f;
