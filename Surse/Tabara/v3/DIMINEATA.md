@@ -105,7 +105,7 @@ The light: the same early hour under rain clouds, no fire. Image N is the cleari
 
 ## În joc
 
-Cu pachetul `DIMINEATA` (`_teste/revizie/runda2/ramuri/LIPIRE_DIMINEATA.md`): cum le arată jocul e scris în `../README.md`, la „Dimineața, fiecare la ale lui”.
+Din 26 decembrie 2026, cu pachetul `DIMINEATA` (`_teste/revizie/runda2/ramuri/LIPIRE_DIMINEATA.md`): cum le arată jocul e scris în `../README.md`, la „Dimineața, fiecare la ale lui”.
 
 - **Tonul** imaginilor de dimineață, găsit pe fundalurile din zori: uscat `(0.95, 0.97, 1.00)`, pe ploaie `(0.93, 0.97, 1.00)`. Sunt în `tabara_noua.py`: `TON_ZORI`, `TON_ZORI_PLOAIE`. Cel pe ploaie s-a privit din nou cu Vale și Tessa pe ploaie: rămâne.
 - **Materialul lor e alb.** Cine rămâne în imaginea de seară e luminat în zori și de un material, `l.tare` = (1.02, 1.08, 1.2), din `TaberaNoptii.Etichete.cs`; imaginile de dimineață nu-l primesc.
