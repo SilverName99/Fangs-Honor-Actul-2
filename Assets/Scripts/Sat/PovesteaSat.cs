@@ -248,7 +248,11 @@ namespace FangsHonor.Sat
 
         PanouEveniment m_Panou;
 
-        void Awake() => Instanta = this;
+        void Awake()
+        {
+            Instanta = this;
+            CasetaDialog.TinePiesele(this);   // the road's events are told in the talk's box
+        }
 
         void OnDestroy()
         {

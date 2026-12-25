@@ -18,12 +18,11 @@ namespace FangsHonor.Interfata
         TemaInterfata m_Tema;
         MomentulZilei m_Timp;
         UnityEngine.UI.Image m_Vreme;
-        TextMeshProUGUI m_Convoi;
         Action<string, string> m_Fisa;
-        int m_VremeAratata = -1, m_ZiAratata = -1;
+        int m_VremeAratata = -1;
 
-        static Color Auriu => new Color(1f, 0.84f, 0.5f);
-        static Color Crem => new Color(0.93f, 0.88f, 0.76f);
+        /// <summary>The dial's plaque, with the hour and the date (an event's option shows under it when they would go on).</summary>
+        public RectTransform Ora { get; private set; }
 
         /// <summary>
         /// Builds them on <paramref name="canvas"/>: the dial's right edge <paramref name="dreapta"/> from the screen's
@@ -43,6 +42,7 @@ namespace FangsHonor.Interfata
             var ceas = CeasZiNoapte.Creeaza(root, tema, lat, false, false, true, placa);
             var cr = (RectTransform)ceas.transform;
             Ui.Pune(cr, new Vector2(1f, 1f), new Vector2(1f, 1f), cr.sizeDelta, new Vector2(-dreapta - (placa - lat) / 2f, -10f));
+            s.Ora = cr.Find("Ora") as RectTransform;
 
             // the weather, in a small slate frame on the dial's left, its card under the mouse (as in the fight)
             var vf = Ui.Imagine("Vremea", root, tema.sectiune);
@@ -57,26 +57,8 @@ namespace FangsHonor.Interfata
             vm.intra = () => { int v = s.m_Timp != null ? s.m_Timp.VremeaCurenta : 0; s.m_Fisa?.Invoke(EfectVreme.Nume(v), EfectVreme.Text(v)); };
             vm.iese = () => s.m_Fisa?.Invoke(null, null);
 
-            // the convoy's days, under the buttons
-            var cv = Ui.Imagine("Convoiul", root, tema.banda != null ? tema.banda : tema.placa);
-            cv.type = UnityEngine.UI.Image.Type.Sliced;
-            cv.pixelsPerUnitMultiplier = 3.4f;
-            Ui.Pune(cv.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(212f, 50f), new Vector2(-22f, -136f));   // under Act 1's bigger buttons
-            if (tema.iconConvoi != null)
-            {
-                var ic = Ui.Imagine("Iconita", cv.rectTransform, tema.iconConvoi);
-                ic.preserveAspect = true;
-                ic.raycastTarget = false;
-                Ui.Pune(ic.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(38f, 36f), new Vector2(30f, 0f));
-            }
-            s.m_Convoi = Ui.Text("Text", cv.rectTransform, "", 22f, Auriu, TextAlignmentOptions.Left, tema.FontTitlu);
-            Ui.Umple(s.m_Convoi.rectTransform, 74f, 4f);
-            s.m_Convoi.textWrappingMode = TextWrappingModes.NoWrap;
-            s.m_Convoi.richText = true;
-            var cm = LaMouse.Pe(cv.gameObject);
-            cm.intra = () => s.m_Fisa?.Invoke("Convoiul orcilor",
-                "Cam câte zile mai are convoiul orcilor până la Altaris. Trebuie să ajungi înaintea lui.");
-            cm.iese = () => s.m_Fisa?.Invoke(null, null);
+            // the convoy's days, under the buttons (Act 1's are bigger)
+            PlacaConvoiului.Creeaza(root, tema, 22f, 136f);
             s.Actualizeaza();
             return s;
         }
@@ -91,13 +73,6 @@ namespace FangsHonor.Interfata
             {
                 m_VremeAratata = v;
                 m_Vreme.sprite = m_Tema.Vreme(v);
-            }
-            int zi = m_Timp != null ? m_Timp.Ziua : 1;
-            if (zi != m_ZiAratata)
-            {
-                m_ZiAratata = zi;
-                int z = Grupul.ZileConvoi(zi);
-                m_Convoi.text = $"~ {z} <size=72%><color=#{ColorUtility.ToHtmlStringRGB(Crem)}>{Sat.HartaSectorului.Unitatea(z, "zi", "zile")}</color></size>";
             }
         }
     }

@@ -127,5 +127,8 @@ namespace FangsHonor.Sat
         public const string JurnalRetragere = "Ne-am tras înapoi de la pod, cu bariera ruptă în urma noastră.";
         public const string JurnalVictorie = "Am luat podul de piatră. Drumul mare e deschis până la sătuc. Ducem cu noi steagul lor.";
         public const string JurnalInfrangere = "Orcii ne-au respins de la pod.";
+
+        /// <summary>The green row of the stage's page, where the group gets next (Etapa).</summary>
+        public const string DrumDeschis = "Podul de piatră e liber: drumul mare e deschis.";
     }
 }

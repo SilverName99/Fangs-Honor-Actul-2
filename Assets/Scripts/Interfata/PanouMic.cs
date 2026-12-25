@@ -61,8 +61,8 @@ namespace FangsHonor.Interfata
             float hButoane = randuri * 120.4f + Mathf.Max(0, randuri - 1) * 14f;
             if (!string.IsNullOrEmpty(text))
             {
-                text = Ui.Legat(text);
-                tx = Ui.Text("Text", corp, text, 28f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel));
+                text = Pergament.Legat(text);
+                tx = Ui.Cerneala(Ui.Text("Text", corp, text, 28f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel)), 0.1f);
                 tx.lineSpacing = 12f;
                 hText = tx.GetPreferredValues(text, latime, 400f).y + 4f;
                 // a text too long for the board (a long piece of news) is set smaller, down to 20, so it stays on it
@@ -94,6 +94,7 @@ namespace FangsHonor.Interfata
                     p.Inchide();
                     clic?.Invoke();
                 };
+                if (butoane.Length > 1) p.CuTasta(b, altfel);
             }
             return p;
         }
@@ -138,11 +139,11 @@ namespace FangsHonor.Interfata
         public static PanouMic DouaCai(RectTransform panza, TMP_FontAsset altfel, string titlu, string text,
                                        (string pret, string buton, Action clic) unu, (string pret, string buton, Action clic) doi)
         {
-            text = Ui.Legat(text);
+            text = Pergament.Legat(text);
             var p = Arata(panza, altfel, titlu, null, true);
             var corp = (RectTransform)p.transform.Find("Tabla/Corp");
             float latime = corp.sizeDelta.x, inaltime = corp.sizeDelta.y;
-            var tx = Ui.Text("Text", corp, text, 27f, FonturiActul1.Maro, TextAlignmentOptions.Top, FonturiActul1.Georgia(altfel));
+            var tx = Ui.Cerneala(Ui.Text("Text", corp, text, 27f, FonturiActul1.Maro, TextAlignmentOptions.Top, FonturiActul1.Georgia(altfel)), 0.1f);
             float h = tx.GetPreferredValues(text, latime, 400f).y + 4f;
             Ui.Pune(tx.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(latime, h), new Vector2(0f, -4f));
             const float butonH = 120.4f, col = 314f;
@@ -155,7 +156,7 @@ namespace FangsHonor.Interfata
             {
                 var (pret, buton, clic) = i == 0 ? unu : doi;
                 float x = i == 0 ? -(col / 2f + 6f) : col / 2f + 6f;
-                var pr = Ui.Text("Pret", corp, pret, 21f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel));
+                var pr = Ui.Cerneala(Ui.Text("Pret", corp, pret, 21f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel)), 0.12f);
                 pr.richText = true;
                 pr.lineSpacing = 8f;
                 pr.enableAutoSizing = true;
@@ -169,6 +170,7 @@ namespace FangsHonor.Interfata
                     p.Inchide();
                     clic?.Invoke();
                 };
+                p.CuTasta(b, altfel);
             }
             return p;
         }
@@ -186,6 +188,12 @@ namespace FangsHonor.Interfata
             if (k == null) return;
             // Esc closes a panel that a click beside it closes too ("Dormi"); one that waits for its answer stays
             if (!m_Fix && k.escapeKey.wasPressedThisFrame) m_Inchide = true;
+            for (int i = 0; i < m_Taste.Count && i < 9; i++)
+                if (k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame)
+                {
+                    m_Taste[i].clic?.Invoke();
+                    return;
+                }
             if (m_LaTasta == null) return;
             if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)
             {
@@ -200,6 +208,26 @@ namespace FangsHonor.Interfata
         void LateUpdate()
         {
             if (m_Inchide) Inchide();
+        }
+
+        // its buttons by the keys 1, 2, 3...: the number is written on each, small, before its word
+        readonly List<LaMouse> m_Taste = new List<LaMouse>();
+
+        void CuTasta(RectTransform b, TMP_FontAsset altfel)
+        {
+            m_Taste.Add(LaMouse.Pe(b.gameObject));
+            var t = Ui.Text("Tasta", b, m_Taste.Count.ToString(), 18f, new Color(FonturiActul1.Maro.r, FonturiActul1.Maro.g, FonturiActul1.Maro.b, 0.9f), TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel));
+            t.raycastTarget = false;
+            Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(26f, 26f), new Vector2(46f, 2f));
+            // the button's words start after it. Words held together that have no room there ("până la Trecătoarea.)") are
+            // let go; then the letters get smaller, until each word is whole and the rows stay on the parchment
+            const float stanga = 60f, inalt = 70f;
+            var cuvinte = b.Find("Text").GetComponent<TextMeshProUGUI>();
+            float loc = b.sizeDelta.x - stanga + cuvinte.rectTransform.offsetMax.x;
+            cuvinte.rectTransform.offsetMin = new Vector2(stanga, cuvinte.rectTransform.offsetMin.y);
+            bool Incap(string[] bucati) => Array.TrueForAll(bucati, x => cuvinte.GetPreferredValues(x, 1000f, 60f).x <= loc);
+            if (!Incap(cuvinte.text.Split(' ', '\n'))) cuvinte.text = cuvinte.text.Replace('\u00A0', ' ');
+            while (cuvinte.fontSize > 18f && (!Incap(cuvinte.text.Split(' ', '\n')) || cuvinte.GetPreferredValues(cuvinte.text, loc, 200f).y > inalt)) cuvinte.fontSize -= 0.5f;
         }
 
         /// <summary>Act 1's parchment button (ui_meniu_buton, its glowing picture under the mouse), with its word in Georgia

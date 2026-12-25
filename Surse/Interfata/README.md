@@ -241,6 +241,8 @@ Autorul a ales schița A, cu cadranul, vremea și ora mutate între titlu și ce
 
 ## Harta sectorului (18 decembrie 2026)
 
+(Din 25 decembrie 2026, cardul locurilor, numele, panoul întâmplărilor și sosirea arată altfel: „Interfața drumului”, în `Surse/Sector7/README.md`.)
+
 Detaliile sunt în `Surse/Sector7/README.md`. Pe scurt:
 - **Harta Sectorului 7** (al Baumului; atunci, Sectorul 6) e o ilustrație nouă, ziua și noaptea, deasupra hărții satului: „Înapoi” de pe harta satului duce la ea.
 - **Interfața e aceeași ca în sat**, așezarea A: grupul și proviziile sus în stânga, numele sus la mijloc, cadranul cu ora și data, butoanele.
@@ -519,3 +521,9 @@ Piesele lor:
 - **Sub monede** e prinsă misiunea pornită ultima. Din carte, „Prinde pasul ăsta sub monede” alege alta. Când se încheie, revine „Drumul”. Cartea se deschide mereu la misiunea prinsă.
 - **Grupul, Abilitățile și Jurnalul** au același scris: Dancing Script la titluri, Caveat la rest.
 - **În salvare** intră toate: bifele și cuvintele păstrate sunt semne, iar misiunea prinsă (`Misiunile.s_Prinsa`) e un câmp `[Salvat]`.
+
+## Scrisul pe pergament (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **Literele închise pe fond deschis** se scriu cu `Pergament.Scrie` sau trec prin `Ui.Cerneala(text, cât)`: ies puțin mai groase. Proiectul amestecă în spațiu liniar, iar acolo literele subțiri și închise se văd mai palide decât în desen (ca voalurile din `FonturiActul1.Voal`, invers).
+- **Cât**: 0,16 la Georgia obișnuită și cursivă, 0,06 la cea groasă, 0,1 la scrisul de mână și în panourile mici. Mai mult începe să arate ca o literă groasă.
+- **La capăt de rând**, un număr sau „o” rămâne lângă cuvântul lui („10 nopți”, „o noapte”): `Pergament.Legat`, folosit și de panourile mici.

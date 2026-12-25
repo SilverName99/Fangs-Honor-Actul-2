@@ -66,6 +66,27 @@ namespace FangsHonor.Interfata
             return t;
         }
 
+        static readonly System.Collections.Generic.Dictionary<(Material, float), Material> s_Cerneala = new System.Collections.Generic.Dictionary<(Material, float), Material>();
+
+        /// <summary>
+        /// Dark letters on a light ground, with a slightly heavier stroke. A browser blends in sRGB, this project in linear
+        /// space, where thin dark letters come out paler than they are drawn (the same reason as FonturiActul1.Voal). One
+        /// material per font and weight, shared.
+        /// </summary>
+        public static TextMeshProUGUI Cerneala(TextMeshProUGUI t, float plus = 0.16f)
+        {
+            if (t == null || t.font == null) return t;
+            var cheie = (t.font.material, plus);
+            if (!s_Cerneala.TryGetValue(cheie, out var m) || m == null)
+            {
+                m = new Material(t.font.material) { name = t.font.material.name + " (cerneala)" };
+                m.SetFloat("_FaceDilate", plus);
+                s_Cerneala[cheie] = m;
+            }
+            t.fontSharedMaterial = m;
+            return t;
+        }
+
         /// <summary>The same text with the last two words of each paragraph kept together, so that no word is left alone on
         /// its last row (a paragraph of only two words is left as it is). A word with a hyphen
         /// ("să-l", "într-o") is not cut at it either.</summary>

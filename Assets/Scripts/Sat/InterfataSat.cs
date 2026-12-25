@@ -422,25 +422,20 @@ namespace FangsHonor.Sat
             return rt;
         }
 
-        // the name on its band, as wide as it asks; a long one is set smaller, on a band that ends closer to it, so its right
-        // end stays clear of the weather's sign beside it
+        // the name on its band, as wide as it asks, but clear of the weather's sign beside it; a long one ("Hanul de la drumul
+        // mare", "Spre Castelul de pe stâncă") is set smaller, so that it stays between the band's golden points
         void NumelePlacii(string nume)
         {
-            m_Nume.fontSize = 25.5f;
+            const float lat = 396f, capete = 74f;   // the widest band; what its points take of it at each end
             m_Nume.text = nume;
-            float w = m_Nume.GetPreferredValues(nume, 1000f, 60f).x, capete = 160f;   // the band's pointed ends
-            if (w > 250f)
+            float w = 0f;
+            foreach (float marime in new[] { 25.5f, 22f, 20f, 18.5f, 17f })
             {
-                m_Nume.fontSize = 22f;
+                m_Nume.fontSize = marime;
                 w = m_Nume.GetPreferredValues(nume, 1000f, 60f).x;
-                if (w > 290f)   // "Hanul de la drumul mare": the band ends before the weather's sign
-                {
-                    m_Nume.fontSize = 20f;
-                    w = m_Nume.GetPreferredValues(nume, 1000f, 60f).x;
-                }
-                capete = 130f;
+                if (w <= lat - 2f * capete) break;
             }
-            m_Placa.sizeDelta = new Vector2(Mathf.Max(240f, w + capete), m_Placa.sizeDelta.y);
+            m_Placa.sizeDelta = new Vector2(Mathf.Clamp(w + 160f, 240f, lat), m_Placa.sizeDelta.y);
         }
 
         /// <summary>Shows a view's name, and "Înapoi" if it has somewhere to go back to.</summary>
@@ -484,6 +479,9 @@ namespace FangsHonor.Sat
             if (cuHarta && m_HartaGrup != null) m_HartaGrup.alpha = m_HudAscuns ? 0f : AlfaHarta;
             if (cuHarta && spre == "sector" && !Povestea.Are(SemnHartaSectorului)) m_HartaFisa = "N-ai încă harta împrejurimilor: o are Kaia.";
         }
+
+        /// <summary>The band with the name at the top (the road hangs its day under it: <see cref="TitluDrum"/>).</summary>
+        public RectTransform PlacaLocului => m_Placa;
 
         /// <summary>A name at the top without a view (the road seen up close), and whether "Înapoi" shows.</summary>
         public void Titlu(string nume, bool cuInapoi)

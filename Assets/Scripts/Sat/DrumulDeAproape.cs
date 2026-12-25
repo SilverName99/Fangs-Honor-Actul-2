@@ -42,7 +42,7 @@ namespace FangsHonor.Sat
         RawImage m_Zi, m_Noapte;
         readonly List<Image> m_Puncte = new List<Image>();
         readonly List<RectTransform> m_Corturi = new List<RectTransform>();
-        const float k_Latime = 400f, k_Inaltime = 225f, k_Vede = 760f;   // the window, and how many of the map's pixels it shows across
+        const float k_Latime = 276f, k_Inaltime = 155f, k_Vede = 600f;   // the window, and how many of the map's pixels it shows across
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Leaga()
@@ -140,13 +140,13 @@ namespace FangsHonor.Sat
             m_Ui.tema = m_Tema;
             ui.SetActive(true);
             var p = Calatoria.Plan;
-            m_Titlu = p != null ? $"Spre {p.spre.nume}" : "Pe drum";
-            m_Ui.Titlu(m_Titlu, true);
+            m_Ui.Titlu(p != null ? $"Spre {p.spre.nume}" : "Pe drum", false);   // (the way back to the map is on the band)
             m_Ui.inapoi = Inapoi;
             var forme = new Forme();
-            m_Replici = ReplicileGrupului.Creeaza(m_Ui.Panza, m_Tema, forme, new Vector2(36f, 30f));
+            m_Replici = ReplicileGrupului.Creeaza(m_Ui.Panza, m_Tema, forme, new Vector2(36f, BandaDrumului.Jos + BandaDrumului.Inalt + 10f));
             m_Replici.undeCapul = UndeCapul;   // a comic bubble over the one who speaks (asked by the author)
             HartaMica(forme);
+            BandaDrumului.Creeaza(m_Ui, m_Ui.Panza, false, Inapoi, () => StartCoroutine(CeFacem()), () => m_Ocupat || m_Pleaca);
             // the black that fades in and out at the changes of scene
             m_Negru = Ui.Imagine("Negru", m_Ui.Panza, null, Color.black);
             Ui.Umple(m_Negru.rectTransform, -10f, -10f);
@@ -183,20 +183,45 @@ namespace FangsHonor.Sat
         // sure events too) or, after "Dormiți", camped a second time on the map the same evening.
         void Inapoi()
         {
-            if (m_Pleaca || m_Ocupat) return;
+            if (m_Pleaca || m_Ocupat || PanouEveniment.Deschis) return;
             StartCoroutine(Pleaca(Calatoria.InapoiPeHarta));
         }
 
-        string m_Titlu;
         bool m_Ocupat;
 
         // an event's panel or the night's camp takes the screen, until what it does is done (the hours it cost have
-        // passed, the dawn has come): the road can't be left meanwhile, and "Înapoi" hides (it stood over the corner
-        // of the camp's panel and the end of its "Dormiți" button)
+        // passed, the dawn has come): the road can't be left meanwhile, and the band and the small map hide
         void Ocupat(bool da)
         {
             m_Ocupat = da;
-            m_Ui.Titlu(m_Titlu, !da);
+            m_Mica.gameObject.SetActive(!da);
+        }
+
+        // "Oprește", on the band (Oprirea): the camp here, or the walk again; turning back and going elsewhere are done on
+        // the map, where the ways are
+        IEnumerator CeFacem()
+        {
+            if (m_Ocupat || m_Pleaca || !Calatoria.Activa || Calatoria.LaTabara || PanouEveniment.Deschis || InterfataSat.FereastraDeschisa) yield break;
+            Pasul.Pauza = true;
+            m_Replici.Taci();
+            var mz = TimpSat.Momentul;
+            var p = Calatoria.Plan;
+            float acum = mz != null ? mz.OraTotala : p.pornire;
+            // (back the way they came: as many hours as were walked, when it began at a place)
+            bool inapoi = !string.IsNullOrEmpty(p.deUnde) && p.deUnde != p.spre.nume;
+            var pan = PanouEveniment.Arata(m_Ui.Panza, m_Tema, Oprirea.Panoul(acum, inapoi ? p.deUnde : null, p.dinDrum ? -1f : Calatoria.Mers), false, true);
+            while (!pan.Gata) yield return null;
+            string ales = pan.Aleasa?.efecte;
+            pan.gameObject.SetActive(false);   // (closed from this very moment, not from the frame's end)
+            Destroy(pan.gameObject);
+            if (ales == Oprirea.Inapoi || ales == Oprirea.Altundeva)
+            {
+                Pasul.DeFacut = ales;
+                Inapoi();
+                yield break;
+            }
+            if (ales == Oprirea.Tabara) Calatoria.TabaraAici(acum);
+            Pasul.Pauza = false;
         }
 
         void Opriti(bool opriti)
@@ -220,11 +245,13 @@ namespace FangsHonor.Sat
             Opriti(false);
             while (Calatoria.Activa && !Calatoria.Ajuns && !m_Pleaca)
             {
-                // the book or the inventory open: the group waits
-                if (InterfataSat.FereastraDeschisa)
+                // held by the player, or the book or the inventory open: the group waits
+                if (Calatoria.LaTabara) Pasul.Pauza = false;   // (the evening is not held: the camp comes)
+                if (InterfataSat.FereastraDeschisa || Pasul.Pauza)
                 {
                     Opriti(true);
-                    while (InterfataSat.FereastraDeschisa) yield return null;
+                    while ((InterfataSat.FereastraDeschisa || Pasul.Pauza) && !m_Pleaca) yield return null;
+                    if (m_Pleaca) yield break;
                     Opriti(false);
                 }
                 if (Calatoria.LaTabara)
@@ -242,8 +269,8 @@ namespace FangsHonor.Sat
                         Opriti(false);
                         continue;
                     }
-                    m_Mica.gameObject.SetActive(false);
                     m_Replici.Taci();
+                    yield return Oprirea.PanaSeara();
                     var tab = TaberaNoptii.Arata(m_Ui, 0);
                     while (!tab.Gata) yield return null;
                     if (mz != null)
@@ -253,12 +280,11 @@ namespace FangsHonor.Sat
                     }
                     yield return tab.Iesi();
                     Salvare.Acum("a camp's morning");
-                    m_Mica.gameObject.SetActive(true);
                     Ocupat(false);
                     Opriti(false);
                     continue;
                 }
-                float d = Calatoria.Mergi(Time.deltaTime / Mathf.Max(0.05f, secundePeOra));
+                float d = Calatoria.Mergi(Time.deltaTime * Pasul.Viteza / Mathf.Max(0.05f, secundePeOra));
                 if (mz != null) mz.PuneOraTotala(mz.OraTotala + d);
                 m_Replici.Merge(Time.deltaTime);
                 // something happens on the road: the group stops and the walk waits for it; until its choice is made and
@@ -360,7 +386,7 @@ namespace FangsHonor.Sat
             rama.type = Image.Type.Sliced;
             rama.pixelsPerUnitMultiplier = 1.6f;
             m_Mica = rama.rectTransform;
-            Ui.Pune(m_Mica, Vector2.one, Vector2.one, new Vector2(k_Latime + 24f, k_Inaltime + 24f), new Vector2(-22f, -232f));
+            Ui.Pune(m_Mica, Vector2.one, Vector2.one, new Vector2(k_Latime + 24f, k_Inaltime + 24f), new Vector2(-22f, -204f));
             var lm = LaMouse.Buton(rama.gameObject, 1.03f);
             lm.intra += () => { rama.color = new Color(1.15f, 1.12f, 1.05f); m_Ui.Fisa("Harta sectorului", "Un clic: înapoi pe hartă (drumul merge mai departe)."); };
             lm.iese += () => { rama.color = Color.white; m_Ui.Fisa(null, null); };

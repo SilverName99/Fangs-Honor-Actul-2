@@ -1,4 +1,4 @@
-# Iconița jocului: patru idei de ales (25 decembrie 2026)
+# Iconița jocului: autorul a ales A, „Sigiliul cu «II»” (25 decembrie 2026)
 
 Deschide **`idei.jpg`**: sus, fiecare mare; dedesubt, la mărimile din Windows, pe închis și pe deschis, lângă iconița ta din Actul 1.
 
@@ -9,10 +9,9 @@ Deschide **`idei.jpg`**: sus, fiecare mare; dedesubt, la mărimile din Windows, 
 | **C**, Ochiul și sabia | ochiul deschis al dragonului, cu sabia acolo unde i-ar fi pupila | se citește cel mai bine foarte mică | dragonul nu se mai vede întreg |
 | **D**, Drumul grupului | dragonul arcuit peste un deal, pe care merg Vale, cu sabia de pe sigiliu pe spate, Fratele Elian, Finn și Bram | spune cel mai mult din poveste | sub 32 de pixeli, oamenii nu mai încap |
 
-**Recomand B.** E sigiliul tău, cu același dragon și aceeași sabie, deci se vede din prima că e același joc.
-Cerul de seară spune, la orice mărime, că e celălalt act.
+**Ales de autor: A**, sigiliul lui din Actul 1, cu „II” pe medalionul de jos. (Claude recomandase B.) Se vede de la următorul joc construit.
 
-**Cum alegi:** îmi spui litera. Până atunci, jocul de încercat îl are pe B. Schimbarea e o singură comandă și se vede la următorul joc construit.
+Celelalte trei rămân aici. Schimbarea e o singură comandă (`Tools/unity/IconitaJocului.cs`, `Pune` cu litera).
 
 ## De știut
 

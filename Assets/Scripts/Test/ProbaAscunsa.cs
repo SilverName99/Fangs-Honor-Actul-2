@@ -653,6 +653,65 @@ namespace FangsHonor.Test
             yield return Apasa(Key.F4);
             yield return Cadre(5);
             yield return Captura("eroare_F4");
+
+            yield return EcranulDrumului();
+        }
+
+        // The road's interface, by the mouse and the keys, in a journey of its own: the sheet of the hamlet with its two ways, the
+        // band while they walk, something that happens, the page at the end of the stage, and in through its button
+        IEnumerator EcranulDrumului()
+        {
+            Joc.DeLaInceput();
+            foreach (var cine in new[] { "Fratele Elian", "Finn" }) Grupul.Adauga(cine);
+            Povestea.Pune(InterfataSat.SemnHartaSectorului);
+            SatNavigare.Cerut = "sector";
+            SceneManager.LoadScene(Joc.ScenaInceputului);
+            yield return Asteapta(Joc.ScenaInceputului, 60);
+            var harta = FindAnyObjectByType<HartaSectorului>();
+            var nume = FindObjectsByType<RectTransform>(FindObjectsSortMode.None).FirstOrDefault(r => r.name == "Nume satuc");
+            if (harta == null || nume == null)
+            {
+                Judeca("the sector's map", "it did not open, or the hamlet has no name on it");
+                yield break;
+            }
+            yield return ClicPe(nume);
+            yield return Cadre(40);
+            yield return Captura("foaia_drumului");
+            yield return Clic("Pornește");
+            yield return Cadre(20);
+            if (PanouMic.Deschis != null) yield return Apasa(Key.Digit1);   // too few rations: they set out all the same
+            float pana = Time.realtimeSinceStartup + 10f;
+            while ((!Calatoria.Activa || Calatoria.Mers < 1f) && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Captura("in_mers");
+            Judeca("setting out from a place's sheet", Calatoria.Activa && Calatoria.Mers >= 1f ? null : "they did not set out");
+            if (!Calatoria.Activa) yield break;
+
+            Calatoria.Fortat = "lupi";
+            pana = Time.realtimeSinceStartup + 10f;
+            while (!PanouEveniment.Deschis && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Cadre(40);
+            yield return Captura("intamplare");
+            Judeca("something happens on the road", PanouEveniment.Deschis ? null : "it did not come");
+            yield return Apasa(Key.Digit4);   // (Finn leads them away)
+            yield return Cadre(30);
+            yield return Apasa(Key.Space);
+            pana = Time.realtimeSinceStartup + 5f;
+            while (PanouEveniment.Deschis && Time.realtimeSinceStartup < pana) yield return null;
+
+            // a night behind them, and the end of the way near
+            Etapa.Noapte(3);
+            typeof(Calatoria).GetProperty("Mers", BF)?.SetValue(null, Mathf.Max(Calatoria.Mers, Calatoria.Plan.oreMers - 0.3f));
+            Calatoria.Reprogrameaza(TimpSat.Momentul.OraTotala);
+            pana = Time.realtimeSinceStartup + 15f;
+            while (!PaginaDrumului.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Cadre(60);
+            yield return Captura("pagina_etapei");
+            Judeca("the page at the end of a stage", PaginaDrumului.Deschisa ? null : "it did not open");
+            yield return Apasa(Key.Enter);
+            yield return Cadre(120);
+            yield return Captura("in_rast");
+            var sat = SatNavigare.Instanta;
+            Judeca("into the hamlet, from the page", sat != null && sat.Curenta != null && sat.Curenta.id == "satuc" ? null : $"the view is {sat?.Curenta?.id}");
         }
 
         void Marimea(string cum, bool plin)
@@ -711,8 +770,14 @@ namespace FangsHonor.Test
                 Rau($"no button „{text}” on the screen");
                 yield break;
             }
+            yield return ClicPe(t.rectTransform);
+        }
+
+        // a click in the middle of a piece of the interface
+        static IEnumerator ClicPe(RectTransform rt)
+        {
             var colturi = new Vector3[4];
-            t.rectTransform.GetWorldCorners(colturi);   // (of an interface over the screen: in its pixels)
+            rt.GetWorldCorners(colturi);   // (of an interface over the screen: in its pixels)
             var unde = (Vector2)(colturi[0] + colturi[2]) * 0.5f;
             yield return Muta(unde);
             InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = unde }.WithButton(MouseButton.Left));

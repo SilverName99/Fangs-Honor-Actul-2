@@ -64,6 +64,8 @@ namespace FangsHonor.Sat
 
         /// <summary>What happens on the road (Surse/Drum/evenimente.txt): PROVISIONAL, proposed by Claude.</summary>
         [Uitat("filled by the sector's map when it opens")] public static readonly List<Eveniment> Evenimente = new List<Eveniment>();
+        /// <summary>Who wants which option of an event, and in what words (Surse/Drum/evenimente.txt, sfat=).</summary>
+        [Uitat("filled by the sector's map when it opens")] public static readonly List<Sfat> Sfaturi = new List<Sfat>();
 
         /// <summary>How often something happens, per hour of walking (at most once a day).</summary>
         [Uitat("filled by the sector's map when it opens")] public static float Sansa = 0.06f;
@@ -88,11 +90,13 @@ namespace FangsHonor.Sat
             Plan = null;
             Mers = 0f;
             Popas = 0;
+            s_TabaraCeruta = false;
             HartaZi = HartaNoapte = null;
             ScenaHartii = null;
             Drumuri.Clear();
             Lupte.Clear();
             Evenimente.Clear();
+            Sfaturi.Clear();
             Rezultat = Fortat = null;
             s_ZiuaUltimului = -1;
             s_Ultimul = s_Revenire = null;
@@ -141,7 +145,7 @@ namespace FangsHonor.Sat
             Popas = 0;
             s_Prevazut = null;
             s_PrevazutZiua = s_Liber = -1;
-            Mars = false;
+            Mars = s_TabaraCeruta = false;
         }
 
         /// <summary>The group marches on after dark to the end of the way, with no more camps (chosen at dusk, when
@@ -149,11 +153,11 @@ namespace FangsHonor.Sat
         [field: Salvat] public static bool Mars { get; private set; }
 
         /// <summary>At tonight's stop, with the end of the way near: how many hours of walking are left, when the player
-        /// may choose between the camp and the march (0 = the camp comes, with no question). Only in the evening, and
-        /// only when they get there before midnight.</summary>
+        /// may choose between the camp and the march (0 = the camp comes, with no question). Only in the evening, only
+        /// when they get there before midnight, and not for a camp the player has just asked for.</summary>
         public static float OrePanaLaTinta(float acum)
         {
-            if (!LaTabara) return 0f;
+            if (!LaTabara || s_TabaraCeruta) return 0f;
             float rest = Plan.oreMers - Mers, ora = Mathf.Repeat(acum, 24f);
             return rest <= TreburiTabara.MarsOre + 0.001f && ora >= Plan.seara - 0.05f && ora + rest < 24f ? rest : 0f;
         }
@@ -192,6 +196,8 @@ namespace FangsHonor.Sat
             int cat = Mathf.Min(Grupul.Ratii, Mathf.Max(0, trebuie));
             Grupul.Ratii -= cat;
             if (Plan != null) Popas++;   // (the camp at the garrison's bridge is no stop of a way)
+            s_TabaraCeruta = false;
+            Etapa.Noapte(cat);
             return cat;
         }
 
@@ -250,6 +256,7 @@ namespace FangsHonor.Sat
         {
             var p = Plan;
             if (p == null) return;
+            s_TabaraCeruta = false;   // (the stops are counted anew: the one asked for is no more)
             p.popasuri.RemoveRange(Popas, p.popasuri.Count - Popas);
             float t = acum, mers = Mers, rest = p.oreMers - Mers;
             if (Mars)
@@ -278,6 +285,46 @@ namespace FangsHonor.Sat
                 }
             }
             p.sosire = t;
+        }
+
+        /// <summary>The camp where the group stands now, before the evening (chosen at a stop, <see cref="Oprirea"/>): the
+        /// rest of the day is given up, and what is left of the way is counted anew from the next dawn.</summary>
+        public static void TabaraAici(float acum)
+        {
+            if (Plan == null || LaTabara || Ajuns) return;
+            Mars = false;
+            int aici = Popas;
+            Plan.popasuri.RemoveRange(aici, Plan.popasuri.Count - aici);
+            Plan.popasuri.Add(Mers);
+            Popas = aici + 1;
+            Reprogrameaza(ZoriDupa(acum));
+            Popas = aici;
+            s_TabaraCeruta = true;
+        }
+
+        // the stop where they stand was asked for (TabaraAici): at dusk nobody asks again whether to camp or march on
+        [Uitat("only until that camp: nothing is saved in between")] static bool s_TabaraCeruta;
+
+        /// <summary>When <paramref name="ore"/> hours of walking are done, set out at <paramref name="acum"/>, with a camp each
+        /// evening on the way; and how many camps.</summary>
+        public static (float sosire, int nopti) Socoteste(float ore, float acum)
+        {
+            float plecare = Plan != null ? Plan.plecare : 7f, seara = Plan != null ? Plan.seara : 19f;
+            float t = acum, ora = Mathf.Repeat(t, 24f), rest = ore;
+            int nopti = 0;
+            if (ora >= seara - 0.001f || ora < plecare)
+            {
+                nopti++;
+                t = ZoriDupa(t);
+            }
+            while (true)
+            {
+                float azi = Mathf.Floor(t / 24f) * 24f + seara - t;
+                if (rest <= azi) return (t + rest, nopti);
+                rest -= azi;
+                nopti++;
+                t = Mathf.Floor(t / 24f) * 24f + 24f + plecare;
+            }
         }
 
         /// <summary>When they set out again after a night at <paramref name="t"/> (hours since the first day's midnight).</summary>
@@ -331,6 +378,9 @@ namespace FangsHonor.Sat
         public class Optiune
         {
             public string text, cine, cere, efecte, urmare;
+            /// <summary>What it costs, said by the one who makes it (a stop on the road: the hours, the hour of arrival), piece
+            /// by piece, with "|" between: it comes after what its effects cost.</summary>
+            [NonSerialized] public string pret;
             [UnityEngine.Tooltip("Discuția care urmează (doar la discuțiile din sat; gol = se închide).")]
             public string apoi;
             [UnityEngine.Tooltip("Cu ce chip spune omul urmarea (doar la discuțiile din sat: portretul lui); gol = normal.")]
@@ -338,6 +388,11 @@ namespace FangsHonor.Sat
             [UnityEngine.Tooltip("Rândul din jurnalul drumului, la trecut (gol = titlul și urmarea).")]
             public string jurnal;
         }
+
+        /// <summary>The word of one of the group about an option (its number in the data, from 1, the hidden ones counted): he
+        /// says it when the mouse is over that option.</summary>
+        [Serializable]
+        public class Sfat { public string eveniment; public int optiune; public string cine, text; }
 
         [Serializable]
         public class OmLaTabara
@@ -540,7 +595,21 @@ namespace FangsHonor.Sat
                 else c.Add($"−{m} viață fiecare");
             }
             if (plata && chei.TryGetValue("ratii", out var r) && Numar(r) > 0f) c.Add("+" + HartaSectorului.Cate(Mathf.RoundToInt(Numar(r)), "rație", "rații"));
+            // it brings something: what, one finds out by choosing it (accepted by the author, 23 December 2026)
+            else if (!plata && chei.Any(kv => kv.Key == "primiti" || (kv.Key == "ratii" || kv.Key == "monede" || kv.Key == "viata") && Numar(kv.Value) > 0f
+                                              || kv.Key == "obiect" && kv.Value.Contains("+"))) c.Add("+ ?");
+            if (!string.IsNullOrEmpty(o.pret)) c.AddRange(o.pret.Split('|'));
             return c;
+        }
+
+        /// <summary>What an option takes, in numbers (the hours, the rations, the coins), as its price says it: of what it brings,
+        /// only a purchase's.</summary>
+        public static (float ore, int ratii, int monede) Schimba(Optiune o)
+        {
+            var chei = Chei(o.efecte);
+            float N(string k) => chei.TryGetValue(k, out var v) ? Numar(v) : 0f;
+            float ratii = N("ratii"), monede = N("monede");
+            return (Mathf.Max(0f, N("ore")), Mathf.RoundToInt(monede < 0f ? ratii : Mathf.Min(0f, ratii)), Mathf.RoundToInt(Mathf.Min(0f, monede)));
         }
 
         /// <summary>Does what the option says: the rations, the coins, the wounds; the hours lost and the fight are left to
@@ -587,7 +656,7 @@ namespace FangsHonor.Sat
                         int min = Mathf.RoundToInt(ore * 60f);
                         // on the road, time lost; in a village (a talk), time that passes
                         string cat = min >= 60 && min % 60 == 0 ? HartaSectorului.Cate(min / 60, "oră", "ore") : HartaSectorului.Cate(min, "minut", "minute");
-                        linii.Add((Activa ? (min >= 60 && min % 60 == 0 ? $"−{cat} de drum" : $"−{cat}") : (min == 60 ? "trece o oră" : $"trec {cat}"), false));
+                        linii.Add((Activa ? (min >= 60 && min % 60 == 0 ? $"−{cat} de drum" : min == 30 ? "−½ oră" : $"−{cat}") : (min == 60 ? "trece o oră" : $"trec {cat}"), false));
                         break;
                     case "lupta":
                         lupta = kv.Value;
@@ -839,6 +908,7 @@ namespace FangsHonor.Sat
             s_Noaptea = s_Surprinsi = false;
             var mz = TimpSat.Momentul;
             float acum = mz != null ? mz.OraTotalaTinta : 12f;
+            Etapa.Lupta(s_CuCine, r.fel, aliati.Where(l => !l.Viu).Select(l => l.Nume));
             // the wounds stay
             foreach (var l in aliati)
             {
@@ -880,7 +950,11 @@ namespace FangsHonor.Sat
                     else r.text += " Drumul e liber.";
                     JurnalulDrumului.Scrie(s_Pod != null ? $"{TextePod.JurnalVictorie} Din palisadă am strâns {luat.Vorbe}." : $"Am învins {s_CuCine}.{prada}");
                     if (!string.IsNullOrEmpty(s_SemnVictorie)) Povestea.Pune(s_SemnVictorie);
-                    if (s_Pod != null) Povestea.Pune(TextePod.SemnSteag);
+                    if (s_Pod != null)
+                    {
+                        Povestea.Pune(TextePod.SemnSteag);
+                        Etapa.Deschis(TextePod.DrumDeschis);
+                    }
                 }
             }
             else if (r.fel == SfarsitLupta.Retragere)

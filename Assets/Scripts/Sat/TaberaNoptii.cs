@@ -759,8 +759,7 @@ namespace FangsHonor.Sat
             }
 
             // the journal: where they camped, the fire, what happened
-            string unde = !Calatoria.Activa ? "lângă pod" : m_Teren == "padure" ? "în pădure" : m_Teren == "podis" ? "pe podiș" : "în câmp";
-            var jurnal = new List<string> { $"Am făcut tabăra {unde}" + (m_ArdeAzi ? ", la foc" : ", fără foc") };
+            var jurnal = new List<string> { $"Am făcut tabăra {Oprirea.Unde(m_Teren)}" + (m_ArdeAzi ? ", la foc" : ", fără foc") };
             jurnal.AddRange(n.jurnal);
             JurnalulDrumului.Scrie(string.Join("; ", jurnal) + ".");
 

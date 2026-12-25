@@ -102,7 +102,10 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | La revedere. | ieșirea de la un om | Plecați, Pleacă |
 | Pleacă | ieșirea dintr-un loc (moara, magazia, urmele de pe potecă, gardul cailor, tabla) | Plecați. |
 | Mai departe | după un rezultat | OK |
-| Pornește | plecarea la drum, de pe cardul hărții („Mergi la pod” la podul garnizoanei) | Porniți, Plecați |
+| Pornește | plecarea la drum, de pe foaia unui loc de pe hartă („Mergi la pod” la podul garnizoanei) | Porniți, Plecați |
+| Oprește | butonul de pe banda drumului; panoul lui se cheamă „Ne oprim puțin” | Opriți-vă, Stop |
+| popas | oprirea de seară, unde se face tabăra: „Până la popas: 8 ore” | etapă |
+| La drum | plecarea din tabără, în zori | Porniți, Plecați |
 | Dormi | somnul: „Dormi 2 ore”, „Dormi”, apoi „Ai dormit 6 ore.” | Dormiți, Odihniți-vă |
 | La luptă | butonul care pornește o luptă | Luptați |
 | Fugi; „Am fugit”; „(Fugim.)” | butonul din luptă; cum se povestește; alegerea de pe drum | Fugiți, Ați fugit |

@@ -99,7 +99,7 @@ namespace FangsHonor.Sat
             if (Trece || m_SeTrezeste || Curenta == null || PanouEveniment.Deschis) return;   // an event waits for its choice: the view stays
             if (m_Sector != null && m_Sector.Merge)
             {
-                interfata?.Mesaj("Ești pe drum", "Harta mare se deschide când te oprești.");
+                interfata?.Mesaj("Ești pe drum", "Harta mare se deschide când ajungi undeva.");
                 return;
             }
             if (Curenta.parinte == id) Inapoi();
@@ -191,7 +191,8 @@ namespace FangsHonor.Sat
             }
             // walking on the sector's map, or an event's panel waiting for its choice (the garrison at the bridge): the
             // view stays as it is, and Esc or the right button don't leave it
-            if (m_SeTrezeste || (m_Sector != null && m_Sector.Merge) || PanouEveniment.Deschis)
+            // (held on a way by the player, the map takes clicks: another way may be chosen)
+            if (m_SeTrezeste || (m_Sector != null && m_Sector.Merge && !m_Sector.Oprit) || PanouEveniment.Deschis)
             {
                 Sub(null);
                 return;

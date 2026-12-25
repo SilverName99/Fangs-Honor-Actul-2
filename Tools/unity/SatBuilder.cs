@@ -1230,7 +1230,14 @@ public static class SatBuilder
                     var evm = hs.evenimente.Find(x => x.id == f[0]) ?? throw new Exception("option for no event " + f[0]);
                     evm.optiuni.Add(new Calatoria.Optiune { text = f[1], cine = f[2], cere = f[3], efecte = f[4], urmare = f.Length > 5 ? f[5] : "", jurnal = f.Length > 6 ? f[6] : "" });
                 }
-                log.Append($"{hs.evenimente.Count} road events; ");
+                foreach (var line in All(e, "sfat"))
+                {
+                    var f = F(line);
+                    var evs = hs.evenimente.Find(x => x.id == f[0]);
+                    if (evs != null && (int.Parse(f[1]) < 1 || int.Parse(f[1]) > evs.optiuni.Count)) throw new Exception("a word about no option: " + line);
+                    hs.sfaturi.Add(new Calatoria.Sfat { eveniment = f[0], optiune = int.Parse(f[1]), cine = f[2], text = f[3] });
+                }
+                log.Append($"{hs.evenimente.Count} road events, {hs.sfaturi.Count} words about them; ");
             }
             log.Append($"sector: {hs.locuri.Count} places, {hs.drumuri.Count} ways; ");
         }

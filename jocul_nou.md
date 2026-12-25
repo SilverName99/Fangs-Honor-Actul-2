@@ -264,7 +264,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - **Provizoriu** (propus de Claude): câte 10 lucruri de un fel pe un loc din rucsac, cufărul cu 40 de locuri, somnul care vindecă puțin pe oră și tot până dimineața.
   - **Butoanele pe roluri** (făcut, 24 decembrie 2026; cerut de autor, alese de Claude; `Surse/Interfata/README.md`). Autorul: banda albastră îi place, dar era pe prea multe butoane. Acum sunt patru feluri de benzi, toate din materialele interfeței Actului 1:
     - banda albastră rămâne pentru nume, etichete și titluri, care nu sunt butoane;
-    - opțiunile unui eveniment sunt pe un sul de pergament;
+    - opțiunile unui eveniment au fost pe un sul de pergament; din 25 decembrie 2026 sunt pe benzile de răspuns din caseta de dialog a Actului 1 („Interfața drumului”, mai jos);
     - butoanele care fac ceva („Pornește”, „Pe ocoliș”, „Dormiți”, „La luptă”, „Mai departe”, „Fă rația”, „Toate”, „Echipamentul”) sunt pe o curea de piele vișinie cu capete de bronz;
     - „Închide” e pe plăcuța de lemn a Actului 1, cea de la „Înapoi”.
     - Sub mouse, pergamentul și pielea au o strălucire caldă pe margine. Un buton nou se face cu `Benzi.Buton` (`Assets/Scripts/Interfata/Benzi.cs`).
@@ -559,7 +559,7 @@ Decis de autor:
 - **Podul, îndreptat** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`):
   - **Podul nu se mai ocolește**: garnizoana ține bucata de drum de dincolo de pod, din amândouă părțile. De la pod se pleacă doar înapoi, iar „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, de unde pornește ocolișul.
   - **Fără taxă și fără „TODO”** în panoul garnizoanei, pe cardul podului și după înfrângere. Cât e panoul deschis, Esc, clicul dreapta și iconița hărții nu mai schimbă vederea; un clic pe pod îl deschide din nou.
-  - **Cele două drumuri, pe aceeași foaie**: cardul sătucului are două rânduri, „Prin pod” și „Pe ocoliș”, fiecare cu durata, sosirea, zilele convoiului, nopțile, rațiile și butonul lui. Pe cardul podului, butonul e „Mergi la pod”, cu un rând despre ce mai rămâne până la sătuc.
+  - **Cele două drumuri, pe aceeași foaie**: foaia sătucului are două rânduri, la aceeași scară, „Prin pod” și „Pe ocoliș”, fiecare cu durata, sosirea, zilele convoiului, nopțile, rațiile și butonul lui. Pe cardul podului, butonul e „Mergi la pod”, cu un rând despre ce mai rămâne până la sătuc.
   - **Veștile** (cum s-a sfârșit lupta de la pod, cine pleacă din grup la sosire) vin pe panoul mic al Actului 1 și rămân până la „Mai departe”. Mesajele scurte stau după lungimea lor (1,8–9 secunde, PROVIZORIU).
   - **Podul liber** are altă descriere pe card, iar harta îl arată liber, ziua și noaptea (`Surse/Sector7/pod/`).
   - **Propus de Claude, de văzut de autor**: cine a venit pe ocoliș și e dincolo de pod nu poate ataca garnizoana din spate. De acolo, cardurile arată doar ocolișul, iar la pod se ajunge doar pe malul dinspre Baum.
@@ -633,8 +633,9 @@ Decis de autor:
   - după fiecare pas probat, un joc de Windows ia locul celui vechi în `_teste/joc`, după ce s-a jucat singur de două ori, fără să se vadă nimic pe ecran;
   - pe tot ecranul, imaginea e cea mai mare de 16:9 care încape, cu benzi negre pe un ecran mai înalt;
   - când altă fereastră e în față, jocul stă pe loc și tace;
-  - **iconița** (**propusă de Claude**; de ales de autor din patru idei, `Surse/Meniu/iconita/idei.jpg`): până alege, jocul o are pe B, sigiliul Actului 1 cu seara de pe drum în spate;
-  - **de ales de autor**: numele companiei (acum „DefaultCompany”), versiunea și semnul Unity de la pornire. Numele intră în folderul unde se păstrează călătoria: când se schimbă, folderul se mută de mână.
+  - **iconița** (**decis de autor**, 25 decembrie 2026, din patru idei desenate de Claude, `Surse/Meniu/iconita/idei.jpg`): A, sigiliul Actului 1 cu un medalion jos, pe care scrie „II”;
+  - **numele sub care iese jocul** („compania”, în Unity; **decis de autor**, 25 decembrie 2026): „Fangs&Honor Visual Novel”; jocul în sine rămâne „Fangs&Honor Actul 2”. Din cele două nume se face folderul călătoriei: `AppData\LocalLow\Fangs&Honor Visual Novel\Fangs&Honor Actul 2`;
+  - **de ales de autor**: versiunea (acum 1.0) și semnul Unity de la pornire.
 - **Foamea, apusul și odihna** (făcut, 25 decembrie 2026, în tura de noapte; foamea pe trei nopți și alegerea de la apus sunt **decise de autor**, 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Tabara/README.md` și `Surse/Sector7/README.md`):
   - fără rație: prima noapte −3 viață și nicio odihnă, a doua și oboseala, din a treia oblojirea nu mai ajută; cei flămânzi aseară mănâncă primii, iar starea se vede pe fețele de sus;
   - la „Pornește” cu rații prea puține, jocul întreabă o dată;
@@ -652,8 +653,15 @@ Decis de autor:
   - deasupra celui care are ceva pentru tine stă un semn, ca în Actul 1: „!” la pasul principal și la misiunile de dat, „?” la cele începute; pe hărți, semnul stă pe clădire sau pe potecă, la ora la care omul e acolo;
   - pasul de acum e prins sub monede, cu scrisul din carte; un clic deschide cartea la Misiuni;
   - lemnele stau lângă monede, iar la rații scrie și câte se mai pot face; cifra e roșie doar pe drum;
-  - pe harta sectorului, numele sunt scrise cu cerneală; cardul unui loc are imagine, iar la un loc gol scrie „Încă nu e nimic de făcut aici.” și „Pornește” întreabă o dată;
+  - pe harta sectorului, la un loc gol scrie „Încă nu e nimic de făcut aici.” și „Pornește” întreabă o dată;
   - evenimentele de pe drum au imagine, costul fiecărei opțiuni și fața celui care o face.
+- **Interfața drumului** (făcut, 25 decembrie 2026, în tura de noapte; **cerută de autor**, 24 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`):
+  - **foaia drumului**: un loc de pe hartă se deschide pe o foaie de pergament, mereu jos, în stânga: imaginea și povestea lui, drumul desenat pe zile, cu nopțile în tabără, rațiile, lemnele și câte zile mai are convoiul la sosire. La sătuc, amândouă drumurile, unul sub altul;
+  - **numele de pe hartă** sunt plăcuțe pe care se poate apăsa: căsuța arată unde se intră, săbiile roșii unde e primejdie. Corturile nu le mai acoperă;
+  - **convoiul** are o plăcuță cu șase trepte; sub mouse, un cartonaș pune alături drumul grupului și zilele care rămân;
+  - **în mers**, aceeași bandă pe hartă și pe drumul de aproape: cât mai e până la popas și până la capăt, pauză (Spațiu), ×2 și „Oprește”, de unde se poate face tabără, întoarce sau merge în alt loc;
+  - **întâmplările** sunt scene ca în Actul 1: imaginea sus, caseta de dialog jos, fiecare alegere cu prețul ei și cu fața celui care o face. La pod, imaginea umple ecranul;
+  - **pagina etapei**: la capătul unui drum cu o noapte sau o luptă pe el, cartea se deschide pe locul unde am ajuns, cu ce a fost pe drum și cu cine pleacă acasă de acolo.
 - **Chipul inventarului și al magazinului** (ales de autor din patru idei desenate, 24 decembrie 2026): **„Grupul în picioare”**. Sus, tot grupul în picioare, în fața locului unde e, cu cel ales un pas în față, în lumină, și cu locurile lui în jur; jos, o singură tavă de piele cu lucrul ales, rucsacul, ce nu e purtat, monedele și rațiile. Un lucru se trage direct pe omul care să-l poarte. La negustor, marfa stă pe scândură, mare, iar el în locul grupului. Desenele alese: `Surse/Interfata/inventar_idei/D/ecran.png` și `magazin.png`. **Făcut** pe 25 decembrie 2026, în tura de noapte: a luat locul dulapului.
 - **Inventarul, un singur ecran** (făcut, 25 decembrie 2026, în tura de noapte; **cerut de autor**, 24 decembrie; înfățișarea e **aleasă de autor**, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Interfata/README.md`):
   - omul ales are în jur cele cinci locuri și abilitățile active; sub fiecare om sunt viața și armura, iar când alegi o piesă, și cât s-ar schimba la el. În tavă: „ocupate / locuri”, monedele, echipamentul nepurtat și câte rații se fac. Încap șase oameni și cele două animale;
