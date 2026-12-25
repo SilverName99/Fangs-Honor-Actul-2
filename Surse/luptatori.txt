@@ -113,6 +113,18 @@ abilitate=Assets/Date/Abilitati/Aruncator_Lovitura.asset|Toporul aruncat|Assets/
 abilitate=Assets/Date/Abilitati/Aruncator_Zimtat.asset|Toporul zimțat|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Aruncator_Zimtat.png|111/111|111/111|inamic|0|0.7|0|0|Sangerare|2|2|1|Un topor cu dinți, pentru cine n-are armură: daune mai mici, dar rana sângerează.||1|0|1.05|1
 abilitate=Assets/Date/Abilitati/Tobosar_Toba.asset|Toba|Assets/Art/Interfata/Abilitati/Strigat.png|Assets/Art/Lovituri/Tobosar_Atac.png|111/111|111/111|aliat|0|0|0|0|Atac|99|35|1|Bate toba pentru un alt orc: cât bate, orcul acela lovește cu 35% mai tare.||1|0|1|0|vizual=Strigat
 abilitate=Assets/Date/Abilitati/Tobosar_Lovitura.asset|Bățul de tobă|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Tobosar_Bat.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|O lovitură slabă cu bățul, în cineva din față sau de la mijloc, când nu mai are pe cine îndemna.||1|0|0.89
+# Celelalte două înfățișări ale orcului și orcii noi (propuși de Claude; cifrele, PROVIZORII, din simulator: Surse/Orci/README.md).
+# Sulița rămâne prima în abilitati=: cu ea răspunde Vânătorul când stă la pândă.
+abilitate=Assets/Date/Abilitati/Orc2_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc2_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Orc2_Racnet.asset|Răcnetul|Assets/Art/Interfata/Abilitati/Strigat.png|Assets/Art/Lovituri/Orc2_Racnet.png|111/111|111/111|sine|0|0|0|0|Atac|2|50|1|Răcnește în loc să lovească: două runde, lovește cu 50% mai tare. O singură dată pe luptă, când a pierdut jumătate din viață.||1|0|0.94|0|vizual=Strigat
+abilitate=Assets/Date/Abilitati/Orc3_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc3_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
+abilitate=Assets/Date/Abilitati/Orc3_Racnet.asset|Răcnetul|Assets/Art/Interfata/Abilitati/Strigat.png|Assets/Art/Lovituri/Orc3_Racnet.png|111/111|111/111|sine|0|0|0|0|Atac|2|50|1|Răcnește în loc să lovească: două runde, lovește cu 50% mai tare. O singură dată pe luptă, când a pierdut jumătate din viață.||1|0|0.96|0|vizual=Strigat
+abilitate=Assets/Date/Abilitati/Scutas_Izbitura.asset|Izbitura cu scutul|Assets/Art/Interfata/Iconite/LovituraScut.png|Assets/Art/Lovituri/Scutas_Izbitura.png|111/111|100/100|inamic|0|1|-10|0|Ametire|1|0|1|Izbește cu scutul pe cineva din față: daune mici, dar dacă nimerește, cel lovit își pierde tura următoare.||1|0|0.695|0
+abilitate=Assets/Date/Abilitati/Scutas_Pavaza.asset|Pavăza|Assets/Art/Interfata/Iconite/Garda.png|Assets/Art/Lovituri/Scutas_Pavaza.png|111/111|111/111|langa|0|0|0|0|Aparat|1|3|1|Se pune cu scutul în fața unui orc rănit de lângă el sau din spatele lui: până la tura lui următoare, primește el loviturile, cu 3 armură în plus.||1|0|0.648|0
+abilitate=Assets/Date/Abilitati/Vanator_Sulita.asset|Sulița|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Vanator_Sulita.png|111/111|110/110|inamic strapunge|0|1|0|0|Niciunul|0|0|1|Împinge sulița lungă prin doi deodată: primul de pe o linie și cel din spatele lui.||1|0|0.68|0
+abilitate=Assets/Date/Abilitati/Vanator_Panda.asset|La pândă|Assets/Art/Interfata/Iconite/Contraatac.png|Assets/Art/Lovituri/Vanator_Panda.png|111/111|111/111|sine|0|0|0|0|Riposta|1|0|1|Înfige sulița în pământ și așteaptă: până la tura lui următoare, cine îl lovește de aproape primește înapoi o lovitură de suliță.||1|0|0.691|0
+abilitate=Assets/Date/Abilitati/Stegar_Lovitura.asset|Toporul stegarului|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Stegar_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0|0.745
+abilitate=Assets/Date/Abilitati/Stegar_SteagulSus.asset|Steagul sus|Assets/Art/Interfata/Iconite/Strigat.png|Assets/Art/Lovituri/Stegar_SteagulSus.png|111/111|111/111|aliat|1|0|0|0|Atac|99|25|1|Ridică steagul roșu după ce a căzut alt orc, în afară de Toboșar: cât stă el în picioare, toți orcii lovesc cu 25% mai tare.||1|0|1.05|0|vizual=Strigat
 
 # Abilitățile lui Roderick (alese de autor, 13 decembrie 2026; steagul satului l-a lăsat în sat). Cifrele, DE HOTĂRÂT
 # (propuse de Claude): Lovitura, a unui veteran, cu daune 1,1 și critic +8 (Vale: +0); Străpungerea, cu daune întregi la
@@ -197,6 +209,26 @@ luptator=Assets/Date/Luptatori/Tobosar.asset|Toboșarul|Assets/Art/Interfata/Fet
 abilitati=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Toba.asset,Assets/Date/Abilitati/Tobosar_Lovitura.asset
 stiute=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Toba.asset,Assets/Date/Abilitati/Tobosar_Lovitura.asset
 active=Assets/Date/Luptatori/Tobosar.asset|Assets/Date/Abilitati/Tobosar_Toba.asset,Assets/Date/Abilitati/Tobosar_Lovitura.asset
+luptator=Assets/Date/Luptatori/Orc2.asset|Orc|Assets/Art/Interfata/Fete/Orc2.png|Assets/Art/Interfata/Fete/Orc2.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|30|3|4|80|5|5|9|5|Assets/Art/Lovituri/Orc2.asset|Un orc cu toporul.|Assets/Art/Personaje/Orc2/Orc2.prefab
+abilitati=Assets/Date/Luptatori/Orc2.asset|Assets/Date/Abilitati/Orc2_Lovitura.asset,Assets/Date/Abilitati/Orc2_Racnet.asset
+stiute=Assets/Date/Luptatori/Orc2.asset|Assets/Date/Abilitati/Orc2_Lovitura.asset,Assets/Date/Abilitati/Orc2_Racnet.asset
+active=Assets/Date/Luptatori/Orc2.asset|Assets/Date/Abilitati/Orc2_Lovitura.asset,Assets/Date/Abilitati/Orc2_Racnet.asset
+luptator=Assets/Date/Luptatori/Orc3.asset|Orc|Assets/Art/Interfata/Fete/Orc3.png|Assets/Art/Interfata/Fete/Orc3.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|30|3|4|80|5|5|9|5|Assets/Art/Lovituri/Orc3.asset|Un orc cu toporul.|Assets/Art/Personaje/Orc3/Orc3.prefab
+abilitati=Assets/Date/Luptatori/Orc3.asset|Assets/Date/Abilitati/Orc3_Lovitura.asset,Assets/Date/Abilitati/Orc3_Racnet.asset
+stiute=Assets/Date/Luptatori/Orc3.asset|Assets/Date/Abilitati/Orc3_Lovitura.asset,Assets/Date/Abilitati/Orc3_Racnet.asset
+active=Assets/Date/Luptatori/Orc3.asset|Assets/Date/Abilitati/Orc3_Lovitura.asset,Assets/Date/Abilitati/Orc3_Racnet.asset
+luptator=Assets/Date/Luptatori/Scutas.asset|Scutașul|Assets/Art/Interfata/Fete/Scutas.png|Assets/Art/Interfata/Fete/Scutas.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|32|5|3|80|3|3|5|3|Assets/Art/Lovituri/Scutas.asset|Un orc greoi, cu un scut mare, prins în fier.|Assets/Art/Personaje/Scutas/Scutas.prefab
+abilitati=Assets/Date/Luptatori/Scutas.asset|Assets/Date/Abilitati/Scutas_Izbitura.asset,Assets/Date/Abilitati/Scutas_Pavaza.asset
+stiute=Assets/Date/Luptatori/Scutas.asset|Assets/Date/Abilitati/Scutas_Izbitura.asset,Assets/Date/Abilitati/Scutas_Pavaza.asset
+active=Assets/Date/Luptatori/Scutas.asset|Assets/Date/Abilitati/Scutas_Izbitura.asset,Assets/Date/Abilitati/Scutas_Pavaza.asset
+luptator=Assets/Date/Luptatori/Vanator.asset|Vânătorul|Assets/Art/Interfata/Fete/Vanator.png|Assets/Art/Interfata/Fete/Vanator.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|26|2|5|80|10|4|8|5|Assets/Art/Lovituri/Vanator.asset|Un vânător orc, în blană de lup, cu suliță lungă.|Assets/Art/Personaje/Vanator/Vanator.prefab
+abilitati=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset
+stiute=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset
+active=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset
+luptator=Assets/Date/Luptatori/Stegar.asset|Stegarul|Assets/Art/Interfata/Fete/Stegar.png|Assets/Art/Interfata/Fete/Stegar.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|40|5|5|85|8|6|11|8|Assets/Art/Lovituri/Stegar.asset|Cel care duce steagul Craniilor Sângerii.|Assets/Art/Personaje/Stegar/Stegar.prefab
+abilitati=Assets/Date/Luptatori/Stegar.asset|Assets/Date/Abilitati/Stegar_Lovitura.asset,Assets/Date/Abilitati/Stegar_SteagulSus.asset
+stiute=Assets/Date/Luptatori/Stegar.asset|Assets/Date/Abilitati/Stegar_Lovitura.asset,Assets/Date/Abilitati/Stegar_SteagulSus.asset
+active=Assets/Date/Luptatori/Stegar.asset|Assets/Date/Abilitati/Stegar_Lovitura.asset,Assets/Date/Abilitati/Stegar_SteagulSus.asset
 
 # Manechinul de paie (lecția lui Roderick; Surse/Manechin/README.md): nu are abilități, deci nu are tură și nu sângerează.
 # Cifrele, PROVIZORII, propuse de Claude: viața cât să nu cadă dintr-o lovitură (în lecție se reface după fiecare), eschiva
@@ -226,12 +258,20 @@ regula=Assets/Date/Luptatori/Orc.asset|Îl caută pe cel care l-a rănit ultimul
 regula=Assets/Date/Luptatori/Zdrobitor.asset|Ridică ciocanul și îl ține sus o rundă, apoi lovește primul om de pe fiecare linie. La tura de după, lovește un singur om.
 regula=Assets/Date/Luptatori/Aruncator.asset|Ochește cu o rundă înainte, de fiecare dată pe altcineva. În cel fără armură aruncă Toporul zimțat, dar nu de două ori la rând.
 regula=Assets/Date/Luptatori/Tobosar.asset|La fiecare tură bate toba pentru alt orc: +35% daune. Când n-are pe cine îndemna, lovește cu bățul.
+# Celelalte două înfățișări ale orcului au regula lui. Fișele lor și ale orcilor noi le pune Surse/Orci/orci_aplica.py. Stegarul
+# n-are încă regulă: până vine și steagul lui, lovește ca un orc, doar în luptele din panoul de test (F2).
+regula=Assets/Date/Luptatori/Orc2.asset|Îl caută pe cel care l-a rănit ultimul. După ce pierde jumătate din viață, răcnește o dată: +50% daune, două runde.
+regula=Assets/Date/Luptatori/Orc3.asset|Îl caută pe cel care l-a rănit ultimul. După ce pierde jumătate din viață, răcnește o dată: +50% daune, două runde.
+regula=Assets/Date/Luptatori/Scutas.asset|Izbește cu scutul pe cineva din față și îl amețește. Când un orc de lângă el sau din spatele lui a pierdut jumătate din viață, îl păzește: primește el loviturile.
+regula=Assets/Date/Luptatori/Vanator.asset|Împinge sulița prin doi de pe aceeași linie. Când n-are niciun orc în față, stă la pândă o tură din două: atunci răspunde loviturilor de aproape.
 
 # Numele articulat, cum intră într-o frază a luptei: „Mistrețul atacă”, „Lupul cenușiu 2 își pierde tura: Orbire”. Cine n-are
 # rândul lui (oamenii, Zdrobitorul, Aruncătorul, Toboșarul) intră cu numele din fișă.
 articulat=Assets/Date/Luptatori/Lup.asset|Lupul cenușiu
 articulat=Assets/Date/Luptatori/Mistret.asset|Mistrețul
 articulat=Assets/Date/Luptatori/Orc.asset|Orcul
+articulat=Assets/Date/Luptatori/Orc2.asset|Orcul
+articulat=Assets/Date/Luptatori/Orc3.asset|Orcul
 articulat=Assets/Date/Luptatori/Manechin.asset|Manechinul de paie
 
 # Fiarele Aldariei (alese de autor, 24 decembrie 2026). Cifrele, regulile și textele: propuse de Claude, PROVIZORII
@@ -262,7 +302,7 @@ articulat=Assets/Date/Luptatori/Pietros.asset|Pietrosul
 # inamici, primele feluri stau în față). O fișă fără prefab încă nu e gata și nu apare în panou.
 lista=Assets/Resources/ListaLuptatori.asset
 aliati=Assets/Date/Luptatori/Vale.asset,Assets/Date/Luptatori/Roderick.asset,Assets/Date/Luptatori/Elian.asset,Assets/Date/Luptatori/Bram.asset,Assets/Date/Luptatori/Kaia.asset,Assets/Date/Luptatori/KaiaEmber.asset,Assets/Date/Luptatori/Finn.asset
-inamici=Assets/Date/Luptatori/Lup.asset,Assets/Date/Luptatori/Mistret.asset,Assets/Date/Luptatori/Orc.asset,Assets/Date/Luptatori/Zdrobitor.asset,Assets/Date/Luptatori/Aruncator.asset,Assets/Date/Luptatori/Tobosar.asset,Assets/Date/Luptatori/Manechin.asset,Assets/Date/Luptatori/Scorburar.asset,Assets/Date/Luptatori/Salamazdra.asset,Assets/Date/Luptatori/Pietros.asset
+inamici=Assets/Date/Luptatori/Lup.asset,Assets/Date/Luptatori/Mistret.asset,Assets/Date/Luptatori/Orc.asset,Assets/Date/Luptatori/Orc2.asset,Assets/Date/Luptatori/Orc3.asset,Assets/Date/Luptatori/Zdrobitor.asset,Assets/Date/Luptatori/Scutas.asset,Assets/Date/Luptatori/Vanator.asset,Assets/Date/Luptatori/Stegar.asset,Assets/Date/Luptatori/Aruncator.asset,Assets/Date/Luptatori/Tobosar.asset,Assets/Date/Luptatori/Manechin.asset,Assets/Date/Luptatori/Scorburar.asset,Assets/Date/Luptatori/Salamazdra.asset,Assets/Date/Luptatori/Pietros.asset
 
 # Obiectele de luptă ale grupului (din iteme/ ale Actului 1). Folosirea unuia nu încheie tura, dar merge unul singur pe tură,
 # înaintea abilității (acceptat de autor, 23 decembrie 2026).

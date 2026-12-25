@@ -1,6 +1,7 @@
 # Plansa de dimineata a unui om: seara langa dimineata, pe acelasi fond, si dedesubt tabara in zori, la marimea din joc.
 #
 #   python -I -X utf8 Surse/Tabara/v3/unelte/planse_dimineata.py Vale FISIER.jpg [ploaie] [camp]
+#   python -I -X utf8 Surse/Tabara/v3/unelte/planse_dimineata.py Vale FISIER.jpg amandoua [camp]     uscat si, dedesubt, pe ploaie
 #
 # Doar imaginea finita a omului (dimineata.png, dimineata ploaie.png) si tabara_noua.py; nimic nu se schimba in ele.
 import os
@@ -41,11 +42,26 @@ def plansa(cine, cale, ploua=False, teren="padure"):
     unde = "în pădure" if teren == "padure" else "pe câmp"
     d.text((marg + 4, sus + h + 16), f"Tabăra {unde}, în zori{pe}, la mărimea din joc: {SCRIS[cine]}, pe locul de aseară", font=f, fill=cerneala)
     o.paste(t, (marg, 2 * sus + h))
-    o.save(cale, quality=93, subsampling=0)
+    if cale:
+        o.save(cale, quality=93, subsampling=0)
+        print(cale, o.size)
+    return o
+
+
+def amandoua(cine, cale, teren="padure"):
+    a, b = plansa(cine, None, False, teren), plansa(cine, None, True, teren)
+    o = Image.new("RGB", (a.width, a.height + b.height), a.getpixel((0, 0)))
+    o.paste(a, (0, 0))
+    o.paste(b, (0, a.height))
+    o.save(cale, quality=92, subsampling=0)
     print(cale, o.size)
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit("cine si unde: planse_dimineata.py Vale FISIER.jpg [ploaie] [camp]")
-    plansa(sys.argv[1], sys.argv[2], "ploaie" in sys.argv[3:], "camp" if "camp" in sys.argv[3:] else "padure")
+    teren = "camp" if "camp" in sys.argv[3:] else "padure"
+    if "amandoua" in sys.argv[3:]:
+        amandoua(sys.argv[1], sys.argv[2], teren)
+    else:
+        plansa(sys.argv[1], sys.argv[2], "ploaie" in sys.argv[3:], teren)

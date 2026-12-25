@@ -14,7 +14,10 @@ noi:  Orc2, Orc3, Scutașul, Vânătorul, Stegarul: fețele, PSB-urile, pozele, 
 
 Fiecare loc de schimbat trebuie găsit exact o dată; altfel nu se scrie nimic. Ce e deja pus se spune și rămâne.
 După el: comenzile din Editor, în _teste/revizie/runda2/ramuri/LIPIRE_ORCI.md. Rândurile abilităților vin din
-_teste/revizie/date/orci_abilitati.md (II.1), înălțimile pozelor din README_A.md, README_B.md și README_C.md.
+_teste/revizie/date/orci_abilitati.md (II.1), înălțimile pozelor din README_A.md, README_B.md și README_C.md. Regula fiecăruia
+(regula=, pe fișa lui din luptă) e deja în Surse/luptatori.txt, pusă de pasul R1; de aceea descrierile de aici spun doar cum arată.
+Tot de la R1, Scutașul are 32 viață și daune 3–5, iar Izbitura lui, ×1. În pagină erau 30, 5–8 și ×0,5: podul cu un veteran ieșea
+prea ușor, iar pe fișă scria un număr pe care nu-l dă niciodată (Izbitura e singura lui lovitură).
 """
 import hashlib
 import os
@@ -81,7 +84,7 @@ ABILITATI = '''abilitate=Assets/Date/Abilitati/Orc2_Lovitura.asset|Toporul|Asset
 abilitate=Assets/Date/Abilitati/Orc2_Racnet.asset|Răcnetul|Assets/Art/Interfata/Abilitati/Strigat.png|Assets/Art/Lovituri/Orc2_Racnet.png|111/111|111/111|sine|0|0|0|0|Atac|2|50|1|Răcnește în loc să lovească: două runde, lovește cu 50% mai tare. O singură dată pe luptă, când a pierdut jumătate din viață.||1|0|1|0|vizual=Strigat
 abilitate=Assets/Date/Abilitati/Orc3_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc3_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Orc3_Racnet.asset|Răcnetul|Assets/Art/Interfata/Abilitati/Strigat.png|Assets/Art/Lovituri/Orc3_Racnet.png|111/111|111/111|sine|0|0|0|0|Atac|2|50|1|Răcnește în loc să lovească: două runde, lovește cu 50% mai tare. O singură dată pe luptă, când a pierdut jumătate din viață.||1|0|1|0|vizual=Strigat
-abilitate=Assets/Date/Abilitati/Scutas_Izbitura.asset|Izbitura cu scutul|Assets/Art/Interfata/Iconite/LovituraScut.png|Assets/Art/Lovituri/Scutas_Izbitura.png|111/111|100/100|inamic|0|0.5|-10|0|Ametire|1|0|1|Izbește cu scutul pe cineva din față: daune mici, dar dacă nimerește, cel lovit își pierde tura următoare.||1|0|1|0
+abilitate=Assets/Date/Abilitati/Scutas_Izbitura.asset|Izbitura cu scutul|Assets/Art/Interfata/Iconite/LovituraScut.png|Assets/Art/Lovituri/Scutas_Izbitura.png|111/111|100/100|inamic|0|1|-10|0|Ametire|1|0|1|Izbește cu scutul pe cineva din față: daune mici, dar dacă nimerește, cel lovit își pierde tura următoare.||1|0|1|0
 abilitate=Assets/Date/Abilitati/Scutas_Pavaza.asset|Pavăza|Assets/Art/Interfata/Iconite/Garda.png|Assets/Art/Lovituri/Scutas_Pavaza.png|111/111|111/111|langa|0|0|0|0|Aparat|1|3|1|Se pune cu scutul în fața unui orc rănit de lângă el sau din spatele lui: până la tura lui următoare, primește el loviturile, cu 3 armură în plus.||1|0|1|0
 abilitate=Assets/Date/Abilitati/Vanator_Sulita.asset|Sulița|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Vanator_Sulita.png|111/111|110/110|inamic strapunge|0|1|0|0|Niciunul|0|0|1|Împinge sulița lungă prin doi deodată: primul de pe o linie și cel din spatele lui.||1|0|1|0
 abilitate=Assets/Date/Abilitati/Vanator_Panda.asset|La pândă|Assets/Art/Interfata/Iconite/Contraatac.png|Assets/Art/Lovituri/Vanator_Panda.png|111/111|111/111|sine|0|0|0|0|Riposta|1|0|1|Înfige sulița în pământ și așteaptă: până la tura lui următoare, cine îl lovește de aproape primește înapoi o lovitură de suliță.||1|0|1|0
@@ -95,11 +98,11 @@ luptator=Assets/Date/Luptatori/Orc3.asset|Orc|Assets/Art/Interfata/Fete/Orc3.png
 abilitati=Assets/Date/Luptatori/Orc3.asset|Assets/Date/Abilitati/Orc3_Lovitura.asset,Assets/Date/Abilitati/Orc3_Racnet.asset
 stiute=Assets/Date/Luptatori/Orc3.asset|Assets/Date/Abilitati/Orc3_Lovitura.asset,Assets/Date/Abilitati/Orc3_Racnet.asset
 active=Assets/Date/Luptatori/Orc3.asset|Assets/Date/Abilitati/Orc3_Lovitura.asset,Assets/Date/Abilitati/Orc3_Racnet.asset
-luptator=Assets/Date/Luptatori/Scutas.asset|Scutașul|Assets/Art/Interfata/Fete/Scutas.png|Assets/Art/Interfata/Fete/Scutas.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|30|5|3|80|3|5|8|3|Assets/Art/Lovituri/Scutas.asset|Un orc cu un scut mare: îi amețește pe cei din față și îi apără pe ai lui.|Assets/Art/Personaje/Scutas/Scutas.prefab
+luptator=Assets/Date/Luptatori/Scutas.asset|Scutașul|Assets/Art/Interfata/Fete/Scutas.png|Assets/Art/Interfata/Fete/Scutas.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|32|5|3|80|3|3|5|3|Assets/Art/Lovituri/Scutas.asset|Un orc greoi, cu un scut mare, prins în fier.|Assets/Art/Personaje/Scutas/Scutas.prefab
 abilitati=Assets/Date/Luptatori/Scutas.asset|Assets/Date/Abilitati/Scutas_Izbitura.asset,Assets/Date/Abilitati/Scutas_Pavaza.asset
 stiute=Assets/Date/Luptatori/Scutas.asset|Assets/Date/Abilitati/Scutas_Izbitura.asset,Assets/Date/Abilitati/Scutas_Pavaza.asset
 active=Assets/Date/Luptatori/Scutas.asset|Assets/Date/Abilitati/Scutas_Izbitura.asset,Assets/Date/Abilitati/Scutas_Pavaza.asset
-luptator=Assets/Date/Luptatori/Vanator.asset|Vânătorul|Assets/Art/Interfata/Fete/Vanator.png|Assets/Art/Interfata/Fete/Vanator.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|26|2|5|80|10|4|8|5|Assets/Art/Lovituri/Vanator.asset|Un vânător orc, cu sulița lungă: ajunge la doi deodată.|Assets/Art/Personaje/Vanator/Vanator.prefab
+luptator=Assets/Date/Luptatori/Vanator.asset|Vânătorul|Assets/Art/Interfata/Fete/Vanator.png|Assets/Art/Interfata/Fete/Vanator.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|26|2|5|80|10|4|8|5|Assets/Art/Lovituri/Vanator.asset|Un vânător orc, în blană de lup, cu suliță lungă.|Assets/Art/Personaje/Vanator/Vanator.prefab
 abilitati=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset
 stiute=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset
 active=Assets/Date/Luptatori/Vanator.asset|Assets/Date/Abilitati/Vanator_Sulita.asset,Assets/Date/Abilitati/Vanator_Panda.asset

@@ -41,7 +41,7 @@ namespace FangsHonor.Lupta
     /// By the name on his sheet, which his looks share. <see cref="Alege"/> writes nothing down: what he remembers from a turn
     /// to the next is written after it (<see cref="Dupa"/>). Of those alike, the first one in the group's order.
     /// </summary>
-    public static class RegulaInamic
+    public static partial class RegulaInamic   // (the orcs that came later: RegulaInamic.Orci.cs)
     {
         const string k_Lupul = "Lup cenușiu", k_Mistretul = "Mistreț", k_Orcul = "Orc", k_Zdrobitorul = "Zdrobitorul",
                      k_Aruncatorul = "Aruncătorul", k_Tobosarul = "Toboșarul";
@@ -57,6 +57,9 @@ namespace FangsHonor.Lupta
             k_Zdrobitorul => Zdrobitorul(l, s),
             k_Aruncatorul => Aruncatorul(l, s),
             k_Tobosarul => Tobosarul(l, s),
+            k_Scutasul => Scutasul(l, s),
+            k_Vanatorul => Vanatorul(l, s),
+            k_Stegarul => Orcul(l, s),   // he strikes as an orc does; his flag, whose state has no term, comes with a later step (T)
             _ => LaIntamplare(l, s),
         };
 
@@ -65,6 +68,7 @@ namespace FangsHonor.Lupta
         {
             if (Ocheste(l)) l.ochit = CelMaiSlab(s, null);
             l.prinArmura = E(l, k_Lupul);   // the pack's first tearing bite that lands (LuptaPeRunde.Executa takes it from all)
+            l.aPandit = E(l, k_Vanatorul);   // his first deed is the spear
         }
 
         /// <summary>He has done it: what he remembers from it.</summary>
@@ -73,6 +77,7 @@ namespace FangsHonor.Lupta
             l.dupaPregatita = f.pregatita;
             if (f.cu == null) return;
             if (E(l, k_Orcul) && f.cu.peSine) l.racnit = true;
+            if (E(l, k_Vanatorul)) l.aPandit = f.cu.peSine;
             if (Ocheste(l))
             {
                 l.zimtatUltima = f.cu.efect == Efect.Sangerare;

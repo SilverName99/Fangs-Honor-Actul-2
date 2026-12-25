@@ -97,8 +97,8 @@ namespace FangsHonor.Test
             {
                 foreach (var f in m_Lista.aliati)
                     if (f != null && f.prefab != null && m_Grup.Count < 4 && !m_Grup.Exists(g => g.Persoana == f.Persoana)) m_Grup.Add(f);
-                foreach (var f in m_Lista.inamici)
-                    if (f != null && f.prefab != null) m_Cati[f] = m_Cati.Count == 0 ? 4 : 0;
+                foreach (var f in m_Lista.inamici)   // one row for each name: the common orc has three sheets
+                    if (f != null && f.prefab != null && m_Cati.Keys.All(x => x.nume != f.nume)) m_Cati[f] = m_Cati.Count == 0 ? 4 : 0;
             }
             Construieste();
             m_Canvas.SetActive(false);
@@ -311,11 +311,16 @@ namespace FangsHonor.Test
             LuptaPeRunde.UitaDrumul();   // a try-out: nothing of a fight on the road follows from it
             if (m_Lista != null && m_Grup.Count > 0 && TotiInamicii() > 0)
             {
-                var inamici = new List<FisaLuptator>();
+                var val = new List<(string nume, int loc)>();
                 foreach (var f in m_Lista.inamici)   // in the list's order: the first kinds take the front places
-                    if (m_Cati.TryGetValue(f, out int n))
-                        for (int i = 0; i < n; i++) inamici.Add(f);
-                AsezareLupta.Cerut = (new List<FisaLuptator>(m_Grup), inamici);
+                    if (f != null && m_Cati.TryGetValue(f, out int n))
+                        for (int i = 0; i < n; i++) val.Add((f.nume, val.Count));
+                // the standard bearer stands on the low line: on the high one, his bar would be over his flag, under the buttons at the top
+                for (int i = 1; i < val.Count; i += 2)
+                    if (val[i].nume == "Stegarul") (val[i], val[i - 1]) = ((val[i - 1].nume, i), (val[i].nume, i - 1));
+                // the looks of one name in turn, as on the road
+                var inamici = FangsHonor.Sat.Calatoria.Fisele(val, 0, m_Lista.inamici.FindAll(f => f != null && f.prefab != null));
+                AsezareLupta.Cerut = (new List<FisaLuptator>(m_Grup), inamici.Select(x => x.fisa).ToList());
             }
             else AsezareLupta.Cerut = null;   // the scene's own fighters
             MomentulZilei.Cerut = m_Moment;
@@ -385,7 +390,7 @@ namespace FangsHonor.Test
                     foreach (var f in m_Grup) grup.Add(f.nume);
                     var inamici = new List<string>();
                     foreach (var f in m_Lista.inamici)
-                        if (m_Cati.TryGetValue(f, out int n) && n > 0) inamici.Add($"{n} × {f.nume}");
+                        if (f != null && m_Cati.TryGetValue(f, out int n) && n > 0) inamici.Add($"{n} × {f.nume}");
                     m_Rezumat.text = $"Grupul: {string.Join(", ", grup)}\nInamicii: {string.Join(", ", inamici)}\n(se aleg în tabul „Luptători”)";
                 }
             }
@@ -647,9 +652,9 @@ namespace FangsHonor.Test
             }
 
             Text(c, "Inamicii", 22f, k_Text, TextAlignmentOptions.Left, false);
-            Text(c, "Cel mult 6 în total; primele feluri stau în față.", 17f, k_TextStins, TextAlignmentOptions.Left, false);
+            Text(c, "Cel mult 6 în total; primele feluri stau în față. Înfățișările orcului se împart singure.", 17f, k_TextStins, TextAlignmentOptions.Left, false);
             foreach (var f in m_Lista.inamici)
-                if (f != null && f.prefab != null)
+                if (f != null && m_Cati.ContainsKey(f))
                     m_TexteInamici.Add((f, Numar(c, f.nume, () => SchimbaInamic(f, -1), () => SchimbaInamic(f, 1))));
 
             ButonPorneste(c);

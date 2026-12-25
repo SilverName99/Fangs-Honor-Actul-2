@@ -153,3 +153,105 @@ Image 2 (another man asleep) is only the model for what the rain version of a sl
 Same painting technique as image 1: crisp, finely painted cloth with fine relief, separate strands of hair.
 Fully transparent background with clean edges; the upper half of the picture stays empty. No falling rain, no puddles, no ground, no shadow on the ground, no fire, no second person, no text.
 ```
+
+## Dimineața (25 decembrie 2026)
+
+**Ce face** (propus de Claude): stă turcește, cu spatele la noi, pe locul de aseară, și își leagă basmaua la ceafă. Platoșa reparată stă lângă el, toporul e unde era, a doua pătură e aruncată deoparte.
+**Pe ploaie**: cu aceleași brațe își trage gluga peste basma.
+
+Lumina, mărimile și pașii sunt aceiași la toți: `../DIMINEATA.md`. Aici e doar ce diferă la el. De privit: `../planse/bram_dimineata.jpg`.
+
+### Referințele, în ordinea trimisă
+
+GPT Image 2.6, `quality: high`, `resolution: 2k`, `size: 2048x1360`, `background: transparent`; 2 credite bucata. Toate pe fond neutru (70, 74, 85). Se refac cu `../unelte/dimineata_bram.py --referinte FOLDER` (cele de ploaie ies în `FOLDER/ploaie`).
+
+| | uscat | pe ploaie |
+|---|---|---|
+| 1 | `sta.png`, fără foc, jos pe pânza de 2048×1360 | originalul uscat, mutat deja sub nori |
+| 2 | `doarme.png`, la fel: a doua pătură | `sta ploaie.png`, fără foc: mantaua, gluga |
+| 3 | portretul din joc, `Bram_Portret.png`: barba, basmaua | același |
+| 4 | `Bram A pose spate`: spatele, hainele | același |
+| 5 | `Bram Emberforge eating`, în oglindă: spatele când stă, un braț ridicat | `padure_zori_ploaie.png`, bucata din mijloc: doar lumina |
+| 6 | `padure_zori.png`, bucata din mijloc: doar lumina | |
+
+Ce a ajutat:
+- **Focul stins și ca lumină, nu doar ca culoare** (`fara_foc`). Seara focul e dincolo de el și îi aprinde tot conturul din stânga; doar răcit, conturul rămânea luminat și putea fi pictat din nou.
+- **Platoșa, spusă pe larg** în prompt („shaped like a man's chest”, „not a pot and not a jar”): la imaginea de seară ieșise de două ori ca un vas; aici e bună din prima.
+
+### Ce a ieșit și ce s-a îndreptat
+
+Amândouă sunt de la prima încercare. Două brațe, două mâini, câte patru degete, cu degetul mare dedesubt; nicio a treia mână. Salteaua, sulul și toporul cad peste cele de seară. Petecul deschis de lângă degetul mare stâng, la cea uscată, e colțul basmalei, ținut între degete.
+
+Din cod, fără credite (`../unelte/dimineata_bram.py`):
+- **Lumina.** Stă cu spatele la zare, deci e puțin mai întunecat decât ceilalți. Inul și oțelul ieșeau albăstrui: aduse lângă inul lui Vale.
+- **Pe ploaie**, brațele goale ieșiseră mult mai palide decât în cea uscată: doar pielea lor, mai închisă și mai caldă.
+
+„Pe ploaie” cade peste cea uscată cu 1–3 pixeli abatere (din 1774). Mai mult se mută doar brațele: coatele sunt cu vreo 20 de pixeli mai jos, fiindcă mâinile țin marginea glugii, nu nodul.
+
+**De știut în joc:**
+- Amândouă au aceeași înălțime, 998 (576 la 1024 lățime).
+- Când e și Fratele Elian în grup, brațul drept al lui Bram îi acoperă cam o treime (35% în pădure, 29% pe câmp; seara, cel mult 20%). Fața și mâinile lui Elian se văd, dar cădelnița rămâne ascunsă după capul lui Bram.
+
+### Lângă imaginea de seară, în cifre
+
+Între paranteze, valoarea de seară.
+
+| | luminozitate | contrast | saturație | claritate |
+|---|---|---|---|---|
+| dimineața | 0,23 (0,23) | 0,12 (0,12) | 0,14 (0,43) | 60 (63) |
+| dimineața, pe ploaie | 0,20 (0,18) | 0,12 (0,11) | 0,09 (0,24) | 59 (54) |
+
+Credite: **4**. Registrul: `_teste/revizie/implementare/credite_dimineata.md`.
+
+### Promptul, uscat (`bram_dimineata_gpt_1.png`)
+
+```text
+Paint one character sprite for a story game: Bram, the village blacksmith, at a camp in the woods, just before sunrise, sitting on his bedroll with his back to us and tying on his headscarf. Wide 3:2 picture, fully transparent background. It is the companion of image 1: the same man on the same bedroll, a few hours later, painted by the same hand. In the game it is laid exactly over image 1, so the bedroll must be exactly the same and in exactly the same place.
+
+WHAT EACH REFERENCE IS FOR
+Image 1 is the finished picture that is continued. Take from it the painting technique (finely painted, crisp woven cloth and leather in fine relief, separate strands of hair), the man, his size, his clothes, the bedroll, the axe and the very low side camera just above the ground. His pose there, bent over his work with a hammer in his hand, is the evening's pose: do NOT repeat it.
+Image 2 is the same man asleep on the same bedroll. Take from it only the second heavy dark-brown wool blanket with its band of greyish sheepskin, the one that covers him.
+Image 3 is his face: the big red beard with its grey streak, the dark red curls, the linen headscarf. Here he is seen from behind, so almost nothing of the face shows.
+Image 4 is his back and his clothing, for the details: the linen headscarf knotted at the nape with two short ends, dark red curls under it, the linen shirt with thickly rolled sleeves, the two wide leather straps crossed on the back and riveted to a six-sided leather plate, the leather apron tied at the waist with a bow and two long hanging ends, the brown trousers.
+Image 5 shows the same broad back when he sits, and how the rolled sleeve and the thick bare forearm look when an arm is raised. No bowl, no spoon, no stool here.
+Image 6 is the clearing where he sits, at this very hour. Take from it ONLY the light: its colour, its softness, how dim it is. Nothing of it is painted.
+
+POSE
+He sits cross-legged on the LEFT half of the mat, where he sits in image 1, his very broad back turned to us, his seat and crossed legs resting heavily on the blanket as there, one knee to the left and one to the right, the apron bow and its two long ends hanging down over his seat. But now his back is straight, and he is tying his headscarf.
+BOTH ARMS are raised. The upper arms go out from the shoulders to the two sides and a little upwards; the two elbows point outwards, one to the left and one to the right, level with each other at the height of his ears. From the elbows the thick bare forearms fold back inwards, behind his head, and the two hands meet at the nape, just under the back of the headscarf, and pull its knot tight: the fingers of the left hand hold one short end of the linen cloth, the fingers of the right hand hold the other, and the small half-tied knot sits between them. We see the backs of both hands, side by side, the knuckles towards us and the thumbs underneath, the left hand coming from the left, the right hand from the right. Exactly two arms and two hands, five natural fingers each; every hand leads clearly through its wrist and its bare forearm to its own elbow and its own rolled sleeve. There is no other hand anywhere.
+His head is seen from behind, bent a little forward: the round back of the headscarf, the dark red curls under it. Past the left side of his neck, below the raised left forearm, a little of his big red beard shows. The shirt is pulled up and tight between the shoulder blades by the raised arms, and the leather straps lie crossed on it as in images 1 and 4.
+
+THE BEDROLL, the same as in image 1
+The same oblong thick ochre-brown wool mat with its stitched edge, in exactly the position, size and perspective of image 1: a thin flat trapezoid across the whole width of the picture, its long front edge a straight horizontal line along the bottom. On it the same heavy dark-brown wool blanket, whose turned edge shows the greyish curly fleece along the front. At the RIGHT end the same fat roll of canvas held by two leather straps with small buckles, its round spiral end towards us, in the same place and of the same size.
+On the RIGHT half of the mat lie his things. His double-headed axe lies flat on the blanket exactly where and as it lies in image 1, its handle towards him, its steel head near the roll. Just behind the end of the axe's handle, close to his right knee, stands the armour he has mended: a knight's plain old steel BREASTPLATE, the front plate of a cuirass, finished, standing upright on its lower rim with its front turned to us. It is shaped like a man's chest: a wide neck opening at the top, a large arm-hole cut out on each side, a crisp vertical ridge down the middle, a narrow waist with a flared lower rim; a short leather strap with a buckle lies over each of its shoulders. It is a little higher than the canvas roll. It is not a pot and not a jar: no round mouth, no handle, no lid.
+Behind the axe's head, between the breastplate and the roll, lies his second dark-brown blanket, the one that covers him in image 2, thrown aside in one soft low heap, its band of greyish fleece turned up. The heap is lower than the breastplate.
+
+LIGHT: THE HOUR BEFORE SUNRISE, NO FIRE
+The camp fire has burnt out. The only light is the open sky before sunrise: soft, cool, grey with a breath of blue, almost without shadows. It falls from above, so the upper surfaces are a little lighter, and the folds and undersides a little darker, with soft edges. The side of him that we see is turned away from the horizon, so it is his darker side: dim and even, but with every fold, seam, strap and rivet easily read, never a black silhouette. The skin of his arms is natural and a little pale in it, the linen is grey, the leather a quiet dark brown, the wool a muted brown, the steel a plain dull grey.
+Beyond him, low over the horizon, the sky has begun to turn pale peach. So only the uppermost edges, seen against that sky, carry a thin pale peach-gold rim: the top of the headscarf, the upper edge of both raised arms from the shoulder over the elbow to the wrist, the tops of the knees, the upper rim of the breastplate, the top of the thrown-off blanket and of the roll. It is very narrow and very pale, never orange.
+Image 1 was first painted by a camp fire; do not bring that light back. No orange or red glow on his left side, none from below, no warm light on the blanket, no strong blue rim, no hard sunlight, no cast shadows. The picture is dim and quiet, as dark as image 1 and clearly darker than an ordinary day, yet everything in it is easily read.
+
+FRAMING
+The mat fills the whole width with a very small margin left and right, its front edge close to the bottom of the picture, as in image 1. The man is exactly as large as in image 1: his head, from the top of the headscarf to the collar, is as high as there, about one sixth of the picture's height, and looks small on his huge shoulders; from elbow to elbow he is about two fifths of the length of the mat. Because his back is straight now, the top of the headscarf is about half a head higher than in image 1. Above it the upper sixth of the picture stays empty and transparent: do not enlarge him to fill it. Nothing is cut off.
+
+NOT IN THE PICTURE
+No hammer, no fire, no smoke, no ground, no grass, no shadow on the ground, no scenery, no second person, no text, no letters, no frame, no glow around the figure. Clean hard edges against full transparency.
+```
+
+### Promptul, pe ploaie (`bram_dimineata_ploaie_gpt_1.png`)
+
+```text
+Edit image 1. It is the finished picture of Bram the blacksmith sitting on his bedroll just before sunrise, his back to us, both arms raised, tying his headscarf; make its rain version. In the game the two pictures are laid exactly one over the other, so everything that is not changed below stays exactly where it is, with the same outline and size: the mat, the dark-brown blanket with its fleece edge along the front, the canvas roll with its two straps, the axe, the steel breastplate that stands beside him with its two straps, the second brown blanket thrown aside behind it, his seat and his crossed legs with both knees, the two raised arms with their elbows, rolled sleeves and bare forearms, the size and the place of his head.
+
+WHAT CHANGES
+1. Over his clothes he now wears a long heavy hooded rain cloak of dark grey-brown waxed canvas, the one he wears in image 2: stitched hems, a short shoulder cape. It has no sleeves. It lies over both very broad shoulders and falls down his whole back, which it covers, over the seat, and ends in a few heavy folds on the blanket behind him; the crossed leather straps, the apron bow and the shirt on the back are hidden under it. The raised arms lift the short cape a little at the two sides and come out from under it: the rolled linen sleeves, the elbows and the thick bare forearms stay visible, exactly as in image 1. Both knees stay uncovered, on the left and on the right. His shape under the cloak is the same as in image 1: as broad and as round, not taller.
+2. He no longer ties the scarf: with the same two hands he PULLS UP THE HOOD of the cloak over it. The hood is already up over the back of his head and hides the headscarf, its knot and the curls: from behind we see the round back of the hood, with a few folds running down into the cape. His two hands hold the hood by its front edge, one on each side of the head, at the height of the ears, and draw it forward: the left hand at the left side, the right hand at the right side, the fingers bent around the edge of the cloth, the backs of the hands towards us, the thumbs underneath. The forearms come in from the elbows as in image 1; only the hands are a little further apart than there, with the back of the hood between them. Exactly two arms and two hands, five natural fingers each; there is no other hand anywhere. At the left, below the raised left forearm, a little of the red beard still shows.
+3. Everything is wet: small water drops and a dull wet sheen on the cloak, damp darker wool on the blankets, the mat and the roll, drops on the steel of the breastplate and of the axe, a few on the forearms.
+4. THE LIGHT IS THE SAME EARLY HOUR UNDER RAIN CLOUDS, NO FIRE. Image 5 is the clearing at this very hour: take from it ONLY the light. It is grey, flat and cold, the same on every side, and falls from the clouds above. No peach and no gold anywhere: only the uppermost edges carry a thin pale grey rim, the top of the hood, the upper edge of both raised arms, the shoulders of the cape, the tops of the knees, the rim of the breastplate, the top of the roll. No fire, no orange, no warm light on the skin, which is natural and pale. We see his back, which is the darker side: dim, but with every fold and seam easily read, never a black silhouette. The picture is a little darker and colder than image 1, yet everything in it is easily read.
+
+WHAT THE OTHER REFERENCES ARE FOR
+Image 2 is the same man in the same cloak on a rainy evening: take from it ONLY the cloak, its hood, its cape, its stitching, its folds and the drops on it. His pose there, bent to the left, the hammer in his hand and the armour in his lap must NOT appear. Image 3 is Bram's face, for the red beard, and image 4 his back, to keep the likeness.
+
+Same painting technique as image 1: crisp, finely painted weave, fine relief in cloth and leather, separate strands of hair.
+Fully transparent background with clean edges. No falling rain, no puddles, no ground, no fire, no shadow on the ground, no second person, no text.
+```

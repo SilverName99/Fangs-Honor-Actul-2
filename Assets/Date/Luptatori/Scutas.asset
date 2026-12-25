@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: Scutas
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: "Scuta\u0219ul"
+  numeInFraza: 
+  descriere: "Un orc greoi, cu un scut mare, prins \xEEn fier."
+  regula: "Izbe\u0219te cu scutul pe cineva din fa\u021B\u0103 \u0219i \xEEl ame\u021Be\u0219te. C\xE2nd un orc de l\xE2ng\u0103 el sau din spatele lui a pierdut jum\u0103tate din via\u021B\u0103, \xEEl p\u0103ze\u0219te: prime\u0219te el loviturile."
+  fata: {fileID: 21300000, guid: 35d014d84ba07f646be51d6e7597a5bc, type: 3}
+  portret: {fileID: 21300000, guid: 35d014d84ba07f646be51d6e7597a5bc, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: '-'
+  viata: 32
+  armura: 5
+  numeArmura: 
+  armuraPeNivel: 0
+  mortViu: 0
+  viteza: 3
+  precizie: 80
+  eschiva: 3
+  dauneMin: 3
+  dauneMax: 5
+  critic: 3
+  abilitati:
+  - {fileID: 11400000, guid: e10bccecf8f43794ca7c1e1834f3a227, type: 2}
+  - {fileID: 11400000, guid: d70760028eb884c45ab25f0eb00f930b, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: e10bccecf8f43794ca7c1e1834f3a227, type: 2}
+  - {fileID: 11400000, guid: d70760028eb884c45ab25f0eb00f930b, type: 2}
+  active:
+  - {fileID: 11400000, guid: e10bccecf8f43794ca7c1e1834f3a227, type: 2}
+  - {fileID: 11400000, guid: d70760028eb884c45ab25f0eb00f930b, type: 2}
+  imagini: {fileID: 11400000, guid: b4ec3d714e5902c46be435cf9448c4d6, type: 2}
+  prefab: {fileID: 2455414358811243274, guid: 810b6b0db6e3da9488c4ba14c0f7868b, type: 3}
+  persoana: 

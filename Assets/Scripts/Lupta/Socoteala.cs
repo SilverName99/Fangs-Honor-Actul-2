@@ -147,6 +147,22 @@ namespace FangsHonor.Lupta
             return alt;
         }
 
+        /// <summary>What he gives a blow back with (<see cref="Efect.Riposta"/>): his first ability that strikes, of those he
+        /// knows; null: he has none.</summary>
+        public static Abilitate CuCeRaspunde(InLupta l) => l.fisa != null ? l.fisa.abilitati.Find(x => x != null && x.Loveste && l.fisa.Stie(x)) : null;
+
+        /// <summary>Who gives this blow back, if it lands as hard as <paramref name="dauna"/>: the one who takes it, waiting for
+        /// it (<see cref="Efect.Riposta"/>) and still standing after it, or the one it was meant for, waiting behind his guard
+        /// (asked by the author: Vale takes it, Roderick steps out from behind him and strikes). Null: nobody; one from afar is
+        /// not answered.</summary>
+        public static InLupta CineRaspunde(InLupta cine, Abilitate a, InLupta primitor, InLupta vizat, int dauna)
+        {
+            if (!a.Loveste || a.deDeparte || !cine.Viu) return null;
+            var cel = primitor.Viu && primitor.Are(Efect.Riposta) && Pierde(cine, a, primitor, dauna) < primitor.viata ? primitor
+                    : vizat != null && vizat != primitor && vizat.Viu && vizat.Are(Efect.Riposta) ? vizat : null;
+            return cel != null && cel.aliat != cine.aliat && CuCeRaspunde(cel) != null ? cel : null;
+        }
+
         /// <summary>What an ability of <paramref name="cine"/> aimed at these would do to each one who takes it.</summary>
         public static List<Prognoza> Prognozele(InLupta cine, Abilitate a, List<InLupta> tinte, AsezareLupta s)
         {

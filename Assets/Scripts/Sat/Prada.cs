@@ -41,6 +41,9 @@ namespace FangsHonor.Sat
             ["Pietrosul"] = new Ce(0, ("placa", 3)),             // 9
             ["Orc"] = new Ce(3),
             ["Aruncătorul"] = new Ce(3),
+            ["Scutașul"] = new Ce(3),
+            ["Vânătorul"] = new Ce(3),
+            ["Stegarul"] = new Ce(6),                              // in no fight yet
             ["Zdrobitorul"] = new Ce(6),
             ["Toboșarul"] = new Ce(2),                             // in no fight yet
         };

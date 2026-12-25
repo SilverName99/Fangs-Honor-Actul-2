@@ -1267,6 +1267,7 @@ namespace FangsHonor.Interfata
                 b.root.pivot = new Vector2(0.5f, sus ? 0f : 1f);
                 b.root.anchoredPosition = pos;   // the statuses stand over the bar
             }
+            DesparteBarele();
         }
 
         /// <summary>The author's bar: its width against its height, and its opening (where the red and grey show), as parts of
@@ -1434,7 +1435,7 @@ namespace FangsHonor.Interfata
             if (l != null)
             {
                 if (m_Aleasa != null && m_Curent != null && m_Tinte.Contains(l) && asezare != null)
-                    m_Loviti.AddRange(ReguliLupta.Loviti(m_Curent, m_Aleasa, l, asezare));
+                    m_Loviti.AddRange(Socoteala.Primitori(m_Aleasa, ReguliLupta.Loviti(m_Curent, m_Aleasa, l, asezare), asezare));   // round who takes it: a guard, in place of the one he guards
                 else m_Loviti.Add(l);
             }
             if (m_Contur != null) m_Contur.Arata(m_Loviti);
@@ -1602,8 +1603,7 @@ namespace FangsHonor.Interfata
         {
             if (!b.root.gameObject.activeInHierarchy || !RectTransformUtility.ScreenPointToLocalPointInRectangle(b.root, ecran, m_CamUi, out var p)) return false;
             var r = b.root.rect;
-            float cifre = 8f + b.cifra.rectTransform.sizeDelta.x + (b.scut.enabled ? 22f + b.cifraArmura.rectTransform.sizeDelta.x : 0f);   // as far as they go (ScrieCifrele)
-            return p.x > r.xMin - (b.disc != null ? 27f : 3f) && p.x < r.xMax + cifre && p.y > r.yMin - 6f && p.y < r.yMax + 6f;
+            return p.x > r.xMin - (b.disc != null ? 27f : 3f) && p.x < r.xMax + LatimeaCifrelor(b) && p.y > r.yMin - 6f && p.y < r.yMax + 6f;
         }
 
         /// <summary>Whether one of his pieces (head, arm, sword) is under a point of the fight.</summary>
@@ -1641,7 +1641,7 @@ namespace FangsHonor.Interfata
                 string stari = "";
                 foreach (var s in l.stari.FindAll(x => x.efect != Efect.Pregatit))   // (that one, FisaInamicului says)
                     stari += s.efect == Efect.Aparat && s.dinPartea != null
-                        ? $"\n<i>Pavăză de la {s.dinPartea.Nume}, până la tura lui</i>"
+                        ? $"\n<i>{NumeStare(s.efect)}: îl păzește {s.dinPartea.Nume}, până la tura lui</i>"
                         : Socoteala.Rana(s.efect) ? $"\n<i>{NumeStare(s.efect)}: {SirulRanii(s.tarie, " viață")}</i>"
                         : s.efect == Efect.ScutLumina && s.runde >= Socoteala.FaraTermen ? $"\n<i>{NumeStare(s.efect)}: până oprește o lovitură</i>"
                         : s.efect == Efect.CriticSigur ? $"\n<i>{NumeStare(s.efect)}: la următorul cuțit</i>"

@@ -14,7 +14,7 @@ namespace FangsHonor.Interfata
     /// </summary>
     public partial class InterfataLupta
     {
-        class Atac { public InLupta cine; public Abilitate cu; public List<Prognoza> ce; public bool pregatita; }
+        class Atac { public InLupta cine; public Abilitate cu; public List<Prognoza> ce; public bool pregatita; public string inLocul; }   // inLocul: who takes it for another, in words
 
         static readonly Color k_InelAjutor = new Color(0.8f, 1f, 0.5f);   // over the gold ring: greenish gold
         static readonly Color k_Putina = new Color(1f, 0.3f, 0.22f);
@@ -173,8 +173,10 @@ namespace FangsHonor.Interfata
             return $"rămâne cu <b>{Interval(putin, mult)}</b> din {t.viataMax}{fara}";
         }
 
-        /// <summary>Who takes the blow in another's place.</summary>
-        static string CinePrimeste(Prognoza p) => p.vizat == p.tinta ? null : $"o primește <b>{p.tinta.Nume}</b> în locul lui";
+        /// <summary>Who takes the blow in another's place; with the mouse on that one himself, when it was meant for both, that he
+        /// takes it for the other too.</summary>
+        string CinePrimeste(Prognoza p) => p.vizat == p.tinta ? null
+            : p.tinta == m_SubMouse ? $"o primește și pentru <b>{p.vizat.Nume}</b>" : $"o primește <b>{p.tinta.Nume}</b> în locul lui";
 
         /// <summary>The health or the armour given back, in short ("+5–7 viață"; null when it gives none).</summary>
         static string CatDa(Prognoza p, Abilitate a) =>
@@ -213,7 +215,7 @@ namespace FangsHonor.Interfata
         public void Atacul(InLupta cine, Abilitate cu, List<InLupta> tinte, bool pregatita = false)
         {
             m_Atacul = cine == null || cu == null || tinte == null ? null
-                     : new Atac { cine = cine, cu = cu, ce = Socoteala.Prognozele(cine, cu, tinte, asezare), pregatita = pregatita };
+                     : new Atac { cine = cine, cu = cu, ce = Socoteala.Prognozele(cine, cu, tinte, asezare), pregatita = pregatita, inLocul = InLocul(cu, tinte, pregatita) };
             if (m_Gata) Actualizeaza();
         }
 
@@ -235,7 +237,7 @@ namespace FangsHonor.Interfata
                 if (ce.Count > 0)
                 {
                     m_ProgLa = m_SubMouse;
-                    ScriePrognoza(ce[i], a);
+                    ScriePrognoza(ce[i], a, ce);
                     for (int k = 0; k < ce.Count; k++)
                         if (k != i) Eticheta(ce[k].tinta, Scurt(ce[k], a));
                 }
@@ -263,7 +265,8 @@ namespace FangsHonor.Interfata
             PuneSemnulRandului();
         }
 
-        void ScriePrognoza(Prognoza p, Abilitate a)
+        /// <summary>The big strip: what it does to the one under the mouse (<paramref name="ce"/>: to all it would strike).</summary>
+        void ScriePrognoza(Prognoza p, Abilitate a, List<Prognoza> ce)
         {
             m_ProgTitlu.text = $"{a.nume} · {m_SubMouse.Nume}";
             var dr = new List<string>();
@@ -308,9 +311,10 @@ namespace FangsHonor.Interfata
             }
             var e = EfectulPe(p, a);
             if (e != null) jos.Add(PePergament(e));
+            foreach (var rand in DespreOrci(p, a, ce)) jos.Add(PePergament(rand));
             bool cuMare = m_ProgMare.text.Length > 0;
-            m_ProgDreapta.text = string.Join("\n", dr);
-            m_ProgJos.text = string.Join("\n", jos);
+            m_ProgDreapta.text = Ui.Legat(string.Join("\n", dr));
+            m_ProgJos.text = Ui.Legat(string.Join("\n", jos));   // (no word alone at a row's end: "fără critic" stays whole)
             float y = 32f;
             if (cuMare) y = Mathf.Max(98f, 36f + m_ProgDreapta.GetPreferredValues(m_ProgDreapta.text, k_ProgL - 152f, 0f).y);
             float h = jos.Count > 0 ? m_ProgJos.GetPreferredValues(m_ProgJos.text, k_ProgL - 28f, 0f).y : 0f;
@@ -370,8 +374,7 @@ namespace FangsHonor.Interfata
             var efect = at.ce.Count == 1 ? EfectulPe(at.ce[0], at.cu) : EfectScurt(at.cu);
             if (!at.cu.PeInamici)   // he strikes nobody (a roar, a drum): what it gives, in place of the numbers
             {
-                m_AtacCifre.text = PePergament(efect) ?? "";
-                m_AtacNota.text = "";
+                (m_AtacCifre.text, m_AtacNota.text) = FaptaPentruAiLui(at, PePergament(efect) ?? "");
                 return;
             }
             // one: his numbers; several: from the least to the most
@@ -389,10 +392,10 @@ namespace FangsHonor.Interfata
             m_AtacCifre.text = cifre;
             var nota = new List<string>();
             if (at.pregatita) nota.Add("Cade abia la tura lui următoare.");
+            if (at.inLocul != null) nota.Add(at.inLocul);
             if (at.ce.Count == 1)
             {
                 var p = at.ce[0];
-                if (p.vizat != p.tinta) nota.Add($"o primește {p.tinta.Nume}, în locul celui vizat ({p.vizat.Nume})");
                 if (p.oprit) nota.Add("Scutul de lumină o oprește");
                 else
                 {
@@ -457,7 +460,7 @@ namespace FangsHonor.Interfata
             {
                 var bj = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(l.transform.position + b.jos)));
                 float disc = b.disc != null ? 26f : 0f;   // the number of one of several alike stands there
-                Ui.Pune(m_SemnRand, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), m_SemnRand.sizeDelta, bj + new Vector2(-k_BaraL * 0.5f - 22f - disc + 4f * Mathf.Sin(Time.unscaledTime * 3f), -9f));
+                Ui.Pune(m_SemnRand, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), m_SemnRand.sizeDelta, bj + new Vector2(Alaturi(l) - k_BaraL * 0.5f - 22f - disc + 4f * Mathf.Sin(Time.unscaledTime * 3f), -9f));
                 return;
             }
             if (!vede) return;

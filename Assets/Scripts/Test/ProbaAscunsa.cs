@@ -854,18 +854,19 @@ namespace FangsHonor.Test
         }
 
         // At the bridge, ours wait till Zdrobitorul has his hammer up and the boar has shown its line, on a turn of ours: the
-        // medallions, the red rings, the line on the ground. (F3 is then looked at over this fight.)
+        // medallions, the red rings, the line on the ground. Behind them an orc of another look and the shield bearer, with the mouse
+        // then on him: his card, with his rule. (F3 is then looked at over this fight.)
         IEnumerator LovituraPregatita()
         {
             const string scena = "Test_LuptaPod";
             var lista = ListaLuptatori.Incarca();
-            List<FisaLuptator> Fise(List<FisaLuptator> din, params string[] cine) => cine.Select(n => din.Find(f => f != null && f.nume == n)).ToList();
-            AsezareLupta.Cerut = (Fise(lista.aliati, "Vale", "Fratele Elian", "Finn"), Fise(lista.inamici, "Zdrobitorul", "Mistreț"));
+            List<FisaLuptator> Fise(List<FisaLuptator> din, params string[] cine) => cine.Select(n => din.Find(f => f != null && (f.nume == n || f.name == n))).ToList();
+            AsezareLupta.Cerut = (Fise(lista.aliati, "Vale", "Fratele Elian", "Finn"), Fise(lista.inamici, "Zdrobitorul", "Mistreț", "Orc2", "Scutașul"));
             AsezareLupta.CerutLocuri = new[] { 0, 3, 2 };
-            AsezareLupta.CerutLocuriInamici = new[] { 0, 2 };
+            AsezareLupta.CerutLocuriInamici = new[] { 0, 2, 1, 3 };
             SceneManager.LoadScene(scena);
             yield return Asteapta(scena, 30);
-            bool Gata() => AlNostru() && FindAnyObjectByType<AsezareLupta>() is { } a && a.inamiciPusi.Count == 2 && a.inamiciPusi.TrueForAll(l => l.Pregatita != null);
+            bool Gata() => AlNostru() && FindAnyObjectByType<AsezareLupta>() is { } a && a.inamiciPusi.FindAll(l => l.Pregatita != null).Count == 2;
             float pana = Time.realtimeSinceStartup + Mathf.Clamp(Ramase - 40f, 5f, 15f);
             Time.timeScale = 4f;
             while (m_Deschisa && !Gata() && Time.realtimeSinceStartup < pana)
@@ -875,9 +876,19 @@ namespace FangsHonor.Test
                 yield return Cadre(4);
             }
             Time.timeScale = 1f;
+            yield return Muta(new Vector2(4f, Screen.height - 4f));   // off everybody: no card over them in the picture
             yield return Cadre(40);
             Judeca("two heavy blows announced", Gata() ? null : "neither the hammer nor the boar's line, or no turn of ours");
             yield return Captura("lupta_pregatita");
+            var scutas = FindAnyObjectByType<AsezareLupta>()?.inamiciPusi.Find(l => l.Viu && l.fisa != null && l.fisa.nume == "Scutașul");
+            if (scutas != null)
+            {
+                var b = scutas.Margini();
+                yield return Muta(Camera.main.WorldToScreenPoint(FangsHonor.Camere.OrbitaCamerei.Proiecteaza(new Vector3(b.center.x, b.min.y + b.size.y * 0.8f, 0f))));
+            }
+            yield return Cadre(20);
+            Judeca("a new orc under the mouse", Scris("Izbește cu scutul") ? null : "no card for the shield bearer, or without his rule");
+            yield return Captura("lupta_scutas");
         }
 
         static bool AlNostru()

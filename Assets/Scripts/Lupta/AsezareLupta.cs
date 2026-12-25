@@ -186,10 +186,10 @@ namespace FangsHonor.Lupta
             if (!esteAliat) Numeroteaza(inamiciPusi);
         }
 
-        // the foes of one kind get numbers, to tell them apart ("Lup cenușiu 2")
+        // the foes of one name get numbers, to tell them apart ("Lup cenușiu 2"); the orc's three looks are one name
         static void Numeroteaza(IEnumerable<InLupta> cei)
         {
-            foreach (var fel in cei.Where(l => l.fisa != null).GroupBy(l => l.fisa).Where(g => g.Count() > 1))
+            foreach (var fel in cei.Where(l => l.fisa != null).GroupBy(l => l.fisa.nume).Where(g => g.Count() > 1))
             {
                 int k = 0;
                 foreach (var l in fel) l.numar = ++k;

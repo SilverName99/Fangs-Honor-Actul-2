@@ -87,6 +87,9 @@ namespace FangsHonor.Lupta
         /// row).</summary>
         [System.NonSerialized] public bool stricata;
 
+        /// <summary>The hunter lay in wait at his last turn (or has only just come): the spear next, never two waits in a row.</summary>
+        [System.NonSerialized] public bool aPandit;
+
         /// <summary>The heavy blow he has ready for his next turn (<see cref="Efect.Pregatit"/>), or null.</summary>
         public Stare Pregatita => stari.Find(s => s.efect == Efect.Pregatit);
 

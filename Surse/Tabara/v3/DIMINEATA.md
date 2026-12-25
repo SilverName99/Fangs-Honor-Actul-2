@@ -2,8 +2,8 @@
 
 Cerut de autor pe 25 decembrie: câte o imagine de dimineață pentru fiecare, diferită de cea dinainte de culcare. Pe pagina „Dimineața” jocul arăta imaginea de seară, doar răcită: aceeași poziție, cu lumina focului pe ea.
 
-**Gata:** Vale, uscat: `vale/dimineata.png`. De privit: `planse/dimineata_proba.jpg`.
-**De făcut:** Vale pe ploaie și ceilalți cinci, uscat și pe ploaie. Fiecare își scrie partea în `RETETA.md`-ul lui, la „Dimineața”.
+**Gata:** Vale și Tessa, uscat și pe ploaie. De privit: `planse/vale_dimineata.jpg`, `planse/arcasa_dimineata.jpg`.
+**Ceilalți patru** își au partea în `RETETA.md`-ul lor, la „Dimineața”, iar planșa în `planse/<cine>_dimineata.jpg`.
 
 Ce face fiecare dimineața e **propus de Claude**:
 
@@ -90,18 +90,23 @@ Din cod, fără credite:
 - **Luminozitatea de atins**: cam 0,92 din cea de seară, uscat; cam 1,2 din cea de seară, pe ploaie. O spune `D.vezi` și se potrivește cu `lumina=`.
 - Cifrele comune (`USCAT`, `PLOAIE`) s-au încercat pe toți șase, cu imaginile de seară răcite puse în locul celor de dimineață.
 
-## Pe ploaie (propunere, neîncercată)
+## Pe ploaie
 
-Se pornește din originalul uscat: `D.referinte(..., dimineata=originalul)` pregătește referințele, iar promptul e o editare, ca la „sta ploaie” din `README.md` („Edit image 1…”, ce rămâne, ce se schimbă). Paragraful de lumină propus:
+Se pornește din originalul uscat: `D.referinte(..., dimineata=originalul)` pregătește referințele, iar promptul e o editare, ca la „sta ploaie” din `README.md` („Edit image 1…”, ce rămâne, ce se schimbă).
+
+**Ce a mers la Vale și la Tessa**, la amândoi din prima:
+- originalul uscat se mută întâi sub nori, din cod (`sub_nori`, în `unelte/dimineata_vale.py`): fără dunga piersicie, rece și cenușiu. Modelul pune doar mantaua și apa, iar restul cade peste imaginea uscată la 1–3 pixeli din 2048;
+- la finisare îi trebuie apoi foarte puțină lumină: `PLOAIE` din `dimineata_vale.py`. Cifrele comune, făcute pentru originale mai calde, l-ar face albastru.
+
+Rețetele întregi: `vale/RETETA.md`, `arcasa/RETETA.md`. Paragraful de lumină care a mers:
 
 ```text
-LIGHT: THE SAME EARLY HOUR UNDER RAIN CLOUDS, NO FIRE
-Image N is the clearing at this very hour: take from it ONLY the light. It is grey, flat and cold, the same on every side, and falls from the clouds above. No peach and no gold anywhere: only the uppermost edges carry a thin pale grey rim, the top of the hood, the shoulders, the back. No fire, no orange, no warm light on the face or the hands; the skin is natural and pale. The picture is a little darker and colder than image 1, yet everything in it is easily read.
+The light: the same early hour under rain clouds, no fire. Image N is the clearing at this very hour: take from it ONLY the light. It is grey, flat and cold, almost without shadows, the same on every side of him, and it falls from the clouds above. No peach and no gold anywhere: only the uppermost edges carry a thin pale grey rim, the top of the hood, the round of the back, the top of the raised knee, the top folds of the heap. No fire, no orange, no warm light on the face or the hands; the skin is natural and pale. The picture is a little darker and colder than image 1, yet everything in it is easily read, the folds, seams and drops of the cloak too: the cloak is never a black silhouette.
 ```
 
 ## În joc (pentru cine le pune)
 
-- **Tonul** imaginilor de dimineață, găsit pe fundalurile din zori: uscat `(0.95, 0.97, 1.00)`, pe ploaie `(0.93, 0.97, 1.00)`. Sunt în `tabara_noua.py`: `TON_ZORI`, `TON_ZORI_PLOAIE`. Cel pe ploaie e găsit fără o imagine de dimineață pe ploaie; de privit încă o dată când e gata prima.
+- **Tonul** imaginilor de dimineață, găsit pe fundalurile din zori: uscat `(0.95, 0.97, 1.00)`, pe ploaie `(0.93, 0.97, 1.00)`. Sunt în `tabara_noua.py`: `TON_ZORI`, `TON_ZORI_PLOAIE`. Cel pe ploaie s-a privit din nou cu Vale și Tessa pe ploaie: rămâne.
 - **Atenție:** în zori jocul mai înmulțește oamenii și cu un material, `l.tare` = (1.02, 1.08, 1.2), în `TaberaNoptii.Etichete.cs`. E făcut pentru imaginile de seară; pentru cele de dimineață trebuie să fie alb (1, 1, 1).
 - **Înălțimea** nu mai e mereu jumătate din lățime (`k_Inalt`): se ia din imagine. Salteaua rămâne pe același rând.
 - Planșele în zori se potrivesc cu jocul: comparate cu patru capturi, uscat și pe ploaie, culoarea oamenilor diferă în medie cu cel mult 2 trepte din 255.
@@ -109,9 +114,10 @@ Image N is the clearing at this very hour: take from it ONLY the light. It is gr
 ## Refacere
 
 ```text
-python -I -X utf8 Surse/Tabara/v3/unelte/dimineata_vale.py                          vale/dimineata.png
+python -I -X utf8 Surse/Tabara/v3/unelte/dimineata_vale.py                          vale/: uscat și pe ploaie
+python -I -X utf8 Surse/Tabara/v3/unelte/dimineata_arcasa.py                        arcasa/: uscat și pe ploaie
 python -I -X utf8 Surse/Tabara/v3/unelte/tabara_noua.py zori [cine] [folder]        tabăra în zori, patru planșe
-python -I -X utf8 Surse/Tabara/v3/unelte/planse_dimineata.py Vale FISIER.jpg        planșa pentru autor
+python -I -X utf8 Surse/Tabara/v3/unelte/planse_dimineata.py Vale FISIER.jpg        planșa pentru autor (cu „amandoua” la sfârșit: uscat și pe ploaie)
 ```
 
 ## Promptul lui Vale, întreg (`vale_dimineata_gpt_1.png`)

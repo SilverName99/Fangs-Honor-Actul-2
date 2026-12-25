@@ -343,3 +343,18 @@ Fiarele le-ai ales tu. Numele de aici, descrierile și vorbele sunt propuse de C
 - **Pietrosul e din Stepele Roșii**: „O fiară din Stepele Roșii, cu plăci de piatră crescute în piele.” și, la negustor, „Piatră roșie, din stepă. La noi nu se găsește.” · fișa lui; discuția cu negustorul · `Surse/luptatori.txt`, `Surse/Baum/dialoguri_prada.txt` · altă variantă: nu se spune de unde e.
 - **Ce zice negustorul când le cumpără**: „Lup de ceață? Am vândut o viață povești despre el, blană niciodată.”, „Asta nu-i lemn. E caldă pe dos.”, „Pune-o jos, Lightfinder. Încet.” · Baum · `Surse/Baum/dialoguri_prada.txt`.
 - **Ce face Berta cu ele**: guler din blană, ușa pivniței bătută cu scoarță, venin pentru șobolani, plăci puse pe vatră, ca să țină căldura · hanul din Rast · `Surse/Satuc/discutii.txt`.
+
+### Orcii noi (pasul 4_04, 25 decembrie 2026)
+
+- **„Scutașul”**, orcul cu scutul mare · fișa lui și panoul de luptă, la pod, în palisadă, când vine și unchiul sau domnul Bram · `Surse/luptatori.txt` · alte variante: „Purtătorul de scut”, „Zidarul”.
+- **„Vânătorul”**, orcul cu cap de lup și suliță · fișa lui, deocamdată doar în lupta de probă (F2); pe drum, și „un vânător orc” după luptă, de la pasul C2 · la fel · alte variante: „Sulițașul”, „Hăitașul”.
+- **„Stegarul”**, orcul bătrân și chior, cu steagul · „Cel care duce steagul Craniilor Sângerii.”, pe fișa lui, doar în F2 · la fel · alte variante: „Purtătorul steagului”, „Bătrânul cu steagul”.
+- **Abilitățile lor**: „Izbitura cu scutul”, „Pavăza”, „Sulița”, „La pândă”, „Toporul stegarului”, „Steagul sus” · la fel.
+- **Regula Scutașului**: „Izbește cu scutul pe cineva din față și îl amețește. Când un orc de lângă el sau din spatele lui a pierdut jumătate din viață, îl păzește: primește el loviturile.” · fișa lui · `Surse/luptatori.txt`, rândurile `regula=`.
+- **Regula Vânătorului**: „Împinge sulița prin doi de pe aceeași linie. Când n-are niciun orc în față, stă la pândă o tură din două: atunci răspunde loviturilor de aproape.” · la fel.
+- **Cum arată, pe fișă**: „Un orc greoi, cu un scut mare, prins în fier.” și „Un vânător orc, în blană de lup, cu suliță lungă.” · `Surse/luptatori.txt`.
+- **La tura lor**: „Scutașul își pune scutul în față” și „Până la tura lui, loviturile spre Orc 2 le primește el.”; „Vânătorul stă la pândă” și „Răspunde loviturilor de aproape cu Sulița.” · panoul din mijloc · `Assets/Scripts/Lupta/RegulaInamic.Orci.cs`, `Assets/Scripts/Interfata/InterfataLupta.Orci.cs`.
+- **Înainte de clic**: „Îți răspunde cu Sulița”, „Dacă nu cade, îți răspunde cu Sulița”, „Nu-l mai păzește pe Orc 2”; când lovești doi deodată, „Vânătorul, dacă nu cade, îți răspunde cu Sulița” și „o primește și pentru Orc 2” · pergamentul · `InterfataLupta.Orci.cs` · alte variante: „Îți întoarce lovitura cu Sulița”, „Îl lasă pe Orc 2 fără scut”.
+- **Când o lovitură a lor e pentru doi**: „Vale o primește și pentru Finn” · panoul din mijloc · `InterfataLupta.Orci.cs` · altă variantă: „Vale o ia și pe a lui Finn”.
+- **„Pavăza cade”**, când Scutașul e amețit sau orbit · deasupra lui · `Assets/Scripts/Lupta/LuptaPeRunde.cs` · altă variantă: „Lasă scutul”.
+- **Vânătorul poartă un cap de lup și doi iepuri la brâu**: spune că orcii vânează pe ocoliș, ca să hrănească garnizoana.

@@ -149,3 +149,111 @@ Image 2 (another man asleep) is only the model for what the rain version of a sl
 Same painting technique as image 1: crisp, finely painted cloth with fine relief, separate strands of hair.
 Fully transparent background with clean edges; the upper half of the picture stays empty. No falling rain, no puddles, no ground, no shadow on the ground, no fire, no second person, no text.
 ```
+
+## Dimineața (25 decembrie 2026)
+
+**Ce face** (propus de Claude): și-a tras tot părul peste umărul dinspre noi și își împletește coada; jumătatea de sus e gata, cea de jos e încă desfăcută. Stă turcește, pe locul de aseară, cu capul aplecat și ochii în jos. Pătura în dungi e împăturită lângă pernă; tolba și arcul au rămas unde erau.
+**Pe ploaie** are gluga pe cap, iar coada iese din ea peste umăr; îi leagă capătul cu un șnur.
+
+Lumina, mărimile și pașii sunt aceiași la toți: `../DIMINEATA.md`. Aici e doar ce diferă la ea. De privit: `../planse/arcasa_dimineata.jpg`.
+
+### Referințele, în ordinea trimisă
+
+GPT Image 2.6, `quality: high`, `resolution: 2k`, `size: 2048x1152`, `background: transparent`; 2 credite bucata. Toate pe fond neutru (70, 74, 85). Se refac cu `../unelte/dimineata_arcasa.py --referinte FOLDER`.
+
+| | uscat | pe ploaie |
+|---|---|---|
+| 1 | `sta.png`, fără foc, jos pe pânza de 2048×1152 | originalul uscat, cu capul corectat, mutat deja sub nori |
+| 2 | `doarme.png`, la fel: pătura, pleoapele | `sta ploaie.png`, fără foc: mantaua, coada scoasă din glugă |
+| 3 | portretul din joc, `arcasa_normal.png`, în oglindă: fața, părul | același |
+| 4 | `arcasa.png`, întreagă: hainele | aceeași |
+| 5 | Vale dimineața, uscat, imaginea finită: doar lumina | Vale dimineața, pe ploaie, imaginea finită: doar lumina |
+| 6 | luminișul în zori: doar lumina | luminișul în zori, pe ploaie: doar lumina |
+
+Ce a ajutat:
+- **Părul arămiu** se făcea castaniu când se scotea focul din „sta” și „doarme”. Unealta ei îi dă culoarea înapoi, în conturul părului.
+- **Portretul în oglindă**: așa coada cade pe umărul drept, ca în `arcasa.png`, adică pe cel dinspre noi.
+- **Vale finit, ca referință de lumină**: modelul vede cât de rece și de stinsă e lumina pe un om, nu doar pe pădure.
+- **Mâinile, cât mai simple**: fiecare ține un singur lucru, în gol, în dreapta pieptului. În ploaie rămân la fel; doar șuvița se schimbă în șnur.
+
+### Ce a ieșit și ce s-a îndreptat
+
+Amândouă sunt de la prima încercare. Două mâini, câte cinci degete, fiecare cu brațul ei; fața e a ei; salteaua, perna, tolba și arcul cad peste cele de seară. Cea pe ploaie cade peste cea uscată cu cel mult 1,5 pixeli abatere (din 2048), la saltea, lucruri, picioare și față.
+
+Din cod, fără credite (`../unelte/dimineata_arcasa.py`):
+- **Uscat**: capul la 95%, ca seara. O luminiță sub gene părea lacrimă, iar câteva fire de păr de pe gât păreau crăpături: șterse. Lâna cenușie, mai puțin albastră.
+- **Pe ploaie**: șnurul dintre mâini era subțire și maro și nu se vedea la mărimea din joc: mai deschis și puțin mai gros. Poala tunicii ieșise maronie, ca mantaua: din nou albastră.
+- **Lumina**: uscat, cifrele comune; pe ploaie, cele din `../unelte/dimineata_vale.py` (`PLOAIE`).
+
+**Abateri mici, lăsate așa:** pe ploaie, mâna de departe e puțin mai la dreapta decât în cea uscată, cât să încapă șnurul; sub pelerina scurtă, marginea mantalei seamănă cu o mânecă; din cizme se vede doar vârful uneia.
+
+### Lângă imaginea de seară, în cifre
+
+Între paranteze, valoarea de seară.
+
+| | luminozitate | contrast | saturație | claritate |
+|---|---|---|---|---|
+| dimineața | 0,28 (0,26) | 0,13 (0,13) | 0,19 (0,40) | 79 (76) |
+| dimineața, pe ploaie | 0,22 (0,19) | 0,13 (0,11) | 0,14 (0,26) | 78 (59) |
+
+Uscat e puțin mai luminoasă decât seara: atunci o vedeam din partea nopții, acum lumina e aceeași pe toate părțile. Marginea saltelei ei are aceeași luminozitate ca a lui Vale.
+
+Credite: **4** (împreună cu Vale pe ploaie, 6 din 8). Registrul: `_teste/revizie/implementare/credite_dimineata.md`.
+
+### Promptul, uscat (`arcasa_dimineata_gpt_1.png`)
+
+```text
+Paint one character sprite for a story game: a young archer at a camp in the woods, just before sunrise, newly awake, sitting on her bedroll and plaiting her hair. Wide 16:9 picture, fully transparent background. It is the companion of image 1: the same young woman on the same bedroll, a few hours later, painted by the same hand. In the game it is laid exactly over image 1, so the bedroll must be exactly the same and in exactly the same place.
+
+WHAT EACH REFERENCE IS FOR
+Image 1 is the finished picture that is continued. Take from it the painting technique (finely painted, crisp woven cloth and leather in fine relief, separate strands of hair), the woman, her size, her clothes, the bedroll with the pillow, the quiver and the bow, and the very low side camera just above the ground. Her pose there, with the arrow in her raised hands, one knee drawn up and the braid hanging down her back, is the evening's pose: do NOT repeat it.
+Image 2 is the same woman asleep on the same bedroll. Take from it only the striped wool blanket that covers her, and the look of her lowered lids.
+Image 3 is her face and her hair. The painted woman must be recognisably her: twenty years old, slim and wiry, fair skin with freckles over the nose and the cheeks, straight brown brows, a straight nose, full calm lips, a firm rounded chin, copper-red hair.
+Image 4 is her clothing, for the details: the dark blue quilted tunic with its straight stitched channels and stand-up collar, the short sleeves laced on at the shoulders with thick brown leather cord, the oatmeal linen sleeves under them, the brown laced leather bracers, the brown leather belt, the brown trousers, the high brown leather boots with a turned-down cuff and a buckled strap at the ankle. The bag, the crossed straps and the quiver on her back are taken off: she does not wear them now.
+Image 5 is another traveller of the same camp, on his own bedroll, at this very hour, and image 6 is the clearing where they all sit. Take from these two ONLY the light: its colour, its softness, how dim it is, how thin and pale the rim. The man, his clothes, his pose, his red-brown blankets and the clearing are NOT painted.
+
+POSE
+She sits cross-legged on the RIGHT half of the mat, her seat in the same place as in image 1, her body turned to the RIGHT and seen from the side and a little from behind: we see the near side of her back, the near shoulder with its leather lacing, the near arm, the belt, and the skirt of the tunic spread round her hips on the mat. Her back is straight and easy. Both knees are low and no knee is raised: the near leg is folded flat on the mat, its knee towards the right; the toe of the other boot looks out from under it. Two legs, two boots, no more.
+
+THE HAIR. All her long copper hair has been drawn forward over her NEAR shoulder, the one towards us, so that no braid hangs on her back and the collar and the whole quilted back of the tunic are seen. From behind the ear it comes down over the front of the near shoulder to her two hands, which are in front of her chest at the height of the breastbone. Between the shoulder and the hands it is already plaited: one thick, even braid. Below the hands it is still loose: one long, thick, softly waved lock of unplaited hair, as long as the plaited part, hanging down to her lap. At first glance one sees that half of the braid is made and half is not.
+
+THE HANDS are where the plaiting ends, clear of her body, seen against the empty background to the right of her chest. The near hand, with its back to us, is closed round the end of the plaited part as one holds a rope: four fingers side by side, the thumb on top. The far hand, just beyond it and a little lower, holds one thick strand of the loose hair between the thumb and the fingers and draws it a little to the right. They are simple, quiet hands: each holds one thing, nothing is wound between the fingers, the fingers of the two hands do not interlace. The near elbow is bent and hangs beside her ribs; the near forearm in its laced bracer rises from it to the near hand. The far forearm in its bracer comes from beyond her chest to the far hand. Exactly two hands with five natural fingers each; each forearm leads clearly to its own elbow and its own sleeve.
+
+THE HEAD is bowed a little and leans towards the near shoulder, in clean profile to the RIGHT. Her eyes look down at her hands, the lids lowered, the lips shut: quiet, already awake, not yet ready to talk. The hair on her head is only drawn back loosely from the brow over the top of the ear, not smoothed yet: fine loose strands stand out at the crown, at the temple and at the nape. The ear is free.
+
+THE BEDROLL AND HER THINGS, the same as in image 1
+The same oblong straw-coloured felt mat with its stitched edge, in exactly the position, size and perspective of image 1: a thin flat trapezoid across the whole width of the picture, its long front edge a straight horizontal line along the bottom. On it, lying flat, the same worn blanket with stripes of cream-grey, dark blue and rust. At the LEFT end the same rolled grey pillow with its brown leather strap and small bronze buckle, its spiral end towards us; to the right of it the same brown leather quiver lying on its side, with its cream-feathered arrows and its loose strap; along the front edge the same long wooden bow with its wrapped grip and its string. The pillow, the quiver and the bow lie exactly where they lie in image 1 and are of the same size.
+The second striped blanket, the one that covers her in image 2, has been roughly folded: a soft, flat, squarish pile of a few layers, its folded edges towards us, put down at the back of the mat, behind the pillow and the quiver and partly hidden by them, no higher than the pillow.
+The right end of the mat, beyond her knees, is empty and stays visible.
+
+LIGHT: THE HOUR BEFORE SUNRISE, NO FIRE
+The camp fire has burnt out. The only light is the open sky before sunrise: soft, cool, grey with a breath of blue, almost without shadows, the same on every side of her. It falls from above, so the upper surfaces are a little lighter, and the folds and undersides a little darker, with soft edges. Her skin is natural and a little pale in it, her hair a quiet natural copper, the quilted cloth a dusty dark blue, the linen grey, the leather a quiet brown, the wool grey with dull blue and dull rust stripes.
+Behind her, low over the horizon, the sky has begun to turn pale peach. So only the uppermost edges, seen against that sky, carry a thin pale peach-gold rim: the top of the hair, the near shoulder and the upper line of the back, the top of the knees, the top edges of the folded blanket, of the pillow and of the quiver. It is very narrow and very pale, never orange.
+Image 1 was first painted by a camp fire; do not bring that light back. No orange or red glow from the front, from the right or from below, no warm light on the face, the hands, the knees or the boots, no glowing hair, no strong blue rim, no hard sunlight, no cast shadows. The picture is dim and quiet, as dark as image 1 and clearly darker than an ordinary day, yet everything in it is easily read.
+
+FRAMING
+The mat fills the whole width with a very small margin left and right, its front edge close to the bottom of the picture, as in image 1. The woman is exactly as large as in image 1: her head, from the top of the hair to the chin, is as high as there, one fifth of the picture's height. The top of her hair is not higher than in image 1, so the upper seventh of the picture stays empty and transparent: do not enlarge her to fill it. Nothing is cut off.
+
+NOT IN THE PICTURE
+No fire, no smoke, no ground, no grass, no shadow on the ground, no scenery, no second person, no arrow in her hands, no comb, no mirror, no bag, no straps across her back, no text, no letters, no frame, no glow around the figure. Clean hard edges against full transparency.
+```
+
+### Promptul, pe ploaie (`arcasa_dimineata_ploaie_gpt_1.png`)
+
+```text
+Edit image 1. It is the finished picture of a young red-haired archer sitting cross-legged on her bedroll at a camp, at dawn, plaiting her hair; make its rain version. In the game the two pictures are laid exactly one over the other, so everything that is not changed below stays exactly where it is, with the same outline and size: the mat, the striped blanket spread on it, the rolled pillow with its strap and buckle, the folded striped blanket behind the quiver, the quiver with its arrows and its loose strap, the long bow with its string, her seat, both crossed legs and the boot, the bend of both arms, the oatmeal sleeve at the near elbow, both laced bracers, both hands with every finger, the tilt of her bowed head, her face in clean profile to the right with the lowered lids, the freckles and the closed lips.
+
+WHAT CHANGES
+1. THE CLOAK. Over her clothes she now wears a long heavy hooded rain cloak of dark grey-brown waxed canvas, the same cloak as in image 2: stitched hems, a short shoulder cape. The hood is UP over her hair. It follows the bowed head closely and is only a little larger than it; its front edge passes just behind the ear, so that the whole profile stays clearly seen from us: the ear, the cheek, the lowered eye, the nose, the lips, the chin, with damp copper hair at the temple and over the brow. The short cape lies over the round of her back and over the near shoulder and covers the lacing, down to the middle of the upper arm. From under it the long cloak falls down her back to the mat and lies in a few heavy folds behind her and around her seat, over the belt and the skirt of the tunic; its stitched hem lies on the blanket beside her hip, behind the end of the bow, which stays uncovered. In front the cloak is open: the near arm comes out of it, and the oatmeal sleeve at the elbow, the near bracer, both hands, both legs and the boot stay uncovered, exactly as they are.
+2. THE BRAID is now finished, and she ties its end. It comes out of the hood below the ear and lies on top of the cloak over the front of the near shoulder, down to the near hand: the same thick, even copper braid, in the same place as in image 1. The near hand holds it exactly as it does now. Just below that hand the braid ends: a thin brown leather cord is wound three times round it, and under the cord hangs only a short brush of loose hair, about as long as her hand. The long loose hair that falls to her lap in image 1 is gone; behind it one now sees the far forearm in its bracer and her lap. The far hand is exactly where it was, with the same fingers, but it no longer holds a strand of hair: it holds the free end of that thin cord and pulls it tight to the right. One thin straight cord runs between the two hands, and its short end hangs from the far hand.
+3. EVERYTHING IS WET: small round water drops and a dull wet sheen on the cloak and on the leather of the quiver, of the bracers and of the boot; drops on the bow; darker, damp wool on the trousers, on both blankets, on the mat and on the pillow; the copper hair is a little darker and damp.
+4. THE LIGHT: the same early hour under rain clouds, no fire. Images 5 and 6 show it: take from them ONLY the light. It is grey, flat and cold, almost without shadows, the same on every side of her, and it falls from the clouds above. No peach and no gold anywhere: only the uppermost edges carry a thin pale grey rim, the top of the hood, the round of the back, the top of the knees, the top edges of the folded blanket and of the quiver. No fire, no orange, no warm light on the face or the hands; the skin is natural and pale, the hair a quiet dark copper. The picture is a little darker and colder than image 1, yet everything in it is easily read, the folds, seams and drops of the cloak too: the cloak is never a black silhouette.
+
+WHAT THE OTHER REFERENCES ARE FOR
+Image 2 is the same archer on another rainy evening, in another pose: take from it only the cloak seen from this side (its cut, its hood, its cloth, its stitching, its drops), the way the braid comes out of the hood, and how wet cloth looks. The arrow in her hands, the raised arms and the raised knee of that evening must NOT appear.
+Image 3 is her face and her hair, to keep the likeness. Image 4 is her clothing under the cloak.
+Image 5 is another traveller of the same camp, at this very hour in the same rain, and image 6 is the clearing where they sit: only the light. The man, his clothes, his pose, his red-brown blankets and the clearing are NOT painted.
+
+Same painting technique as image 1: crisp, finely painted weave, fine relief in cloth and leather, separate strands of hair.
+Fully transparent background with clean hard edges; the upper part of the picture stays empty. Exactly two hands with five fingers each, two legs. No falling rain, no puddles, no ground, no fire, no smoke, no shadow on the ground, no scenery, no second person, no arrow in her hands, no text, no letters, no glow around the figure.
+```

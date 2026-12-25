@@ -196,6 +196,8 @@ Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Personaje/`: `Weather
 
 În joc (`InterfataLupta`), bara are 150 px lățime și proporția desenului (9,156). Roșul și griul se văd cât merg (umplere orizontală), nu se strâng. Ce s-a pierdut rămâne întunecat, ca în bara goală. O linie închisă de 1,5 px desparte roșul de ce urmează, ca în desen. Unealta măsoară unde e deschizătura (x 0,0268–0,9717; y 0,2406–0,7594 de jos) și o scrie; dacă se schimbă desenul, cifrele se pun în `k_BaraDeschisMin/Max`.
 
+**Două bare de pe aceeași linie nu se calcă** (făcut, 25 decembrie 2026; propus de Claude): `InterfataLupta.Bare.cs`. Când cifrele uneia ar ajunge sub bara vecinului (un luptător lat: Vânătorul, Stegarul), se dau la o parte amândouă, câte jumătate, lin. Cât doi își schimbă locurile, barele lor trec una peste alta. Ce stă la capătul unei bare (vârful auriu, medalionul, fâșia „Ochit”) merge cu ea: `Alaturi(l)`.
+
 **Stările** stau acum în pătrățele deasupra barei, la toți (cerut de autor: sub bară, cele de pe linia de jos intrau sub panoul de jos). Cu mouse-ul pe un pătrățel apare căsuța mică a interfeței, cu numele stării, ce face (cu cifrele ei) și cât mai ține (cerut de autor). Textele sunt propuse de Claude (`ExplicaStare`).
 
 ## Interfața Actului 2, afară din luptă: piesele comune (18 decembrie 2026, `interfata_actul2.md`)

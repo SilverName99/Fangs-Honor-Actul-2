@@ -157,6 +157,12 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Haită: simte sângele | toți lupii îl mușcă pe cel care sângerează | - |
 | a luat-o la fugă; „Fuge” | un inamic plecat din luptă: învins, dar își duce prada | a fugit (asta facem noi) |
 | Răcnetul, Zdrobirea, Toporul zimțat, Toba, Bățul de tobă, Năvala | abilitățile inamicilor (nume propuse de Claude) | Răgetul, Strigătul (sunt ale lui Ember și ale unchiului) |
+| Izbitura cu scutul, Pavăza, Sulița, La pândă, Toporul stegarului, Steagul sus | abilitățile orcilor noi (nume propuse de Claude); Pavăza lasă starea „Pavăză”, Steagul sus starea „Avânt” | Garda (e a lui Vale) |
+| La pândă | Vânătorul așteaptă să fie lovit de aproape; starea arătată e „Ripostă” | Pândă (e a lui Finn: critic sigur) |
+| Scutașul, Vânătorul, Stegarul; „un scutaș”, „un vânător orc”, „un stegar” | orcii noi: articulat pe fișă și la tura lor, nearticulat după luptă | Sulițașul, Purtătorul de scut |
+| îl păzește; „Pavăza cade” | primește el loviturile altuia; Scutașul, amețit sau orbit, nu mai păzește pe nimeni | îl apără, îl acoperă |
+| o primește în locul lui; o primește și pentru… | cine ia de fapt lovitura; a doua, când era îndreptată spre amândoi | o încasează, o ia |
+| îți răspunde cu (Sulița) | lovitura dată înapoi, spusă dinainte pe pergament | contraatacă, ripostează |
 
 ### Stările (substantive, aceleași pe abilitate și pe luptător)
 

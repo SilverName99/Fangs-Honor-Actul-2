@@ -206,7 +206,7 @@ namespace FangsHonor.Interfata
                     // states and his ring (judged from where he stands, not from where he is seen: the camera's turn must not send it up
                     // and down)
                     var jos = tb.peste.transform.position + b.jos;
-                    var picioare = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(jos)));
+                    var picioare = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(jos))) + new Vector2(Alaturi(tb.peste), 0f);
                     float sub = k_BaraL / k_BaraAspect + 3f;
                     bool incape = EcranLaCanvas(cam.WorldToScreenPoint(jos)).y - sub - k_TablitaH > m_Canvas.rect.yMin + k_PanouH - 6f;
                     if (incape) picioare.x = Mathf.Max(picioare.x, m_Canvas.rect.xMin + k_SteagL + 4f + tb.rt.sizeDelta.x * 0.5f);   // the last place's: clear of the panel's banner
@@ -225,7 +225,7 @@ namespace FangsHonor.Interfata
                 var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(kv.Key.transform.position + b.sus)));
                 Ui.Pune(kv.Value.rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), new Vector2(k_PregatireD, k_PregatireD), pos + new Vector2(0f, PesteCap(kv.Key, b)));
                 if (InFataCuiva(kv.Key))   // (Zdrobitorul in the palisade) at his feet, over the end of his bar
-                    kv.Value.rt.anchoredPosition = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(kv.Key.transform.position + b.jos))) + new Vector2((k_BaraL - k_PregatireD) * 0.5f, 4f);
+                    kv.Value.rt.anchoredPosition = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(kv.Key.transform.position + b.jos))) + new Vector2((k_BaraL - k_PregatireD) * 0.5f + Alaturi(kv.Key), 4f);
                 float u = Mathf.Clamp01((t - kv.Value.de) / 0.3f);
                 kv.Value.rt.localScale = Vector3.one * Mathf.Lerp(1.8f, 1f, Mathf.SmoothStep(0f, 1f, u));
                 kv.Value.halou.color = new Color(1f, 0.26f, 0.1f, 0.55f + 0.2f * Mathf.Sin(t * 3.4f));
@@ -356,6 +356,8 @@ namespace FangsHonor.Interfata
             if (l.Pregatita != null)
                 r.Add($"<color={k_Rosu}>{NumeStare(Efect.Pregatit)}: {l.Pregatita.cu.nume}</color>\n<color={k_Gri}>"
                       + (l.Are(Efect.Dezmeticire) ? "Acum nu prind nici Amețeala, nici Orbirea" : "Amețeala o amână · Orbirea o strică") + "</color>");
+            var pazit = RegulaInamic.Pazit(l, asezare);
+            if (pazit != null) r.Add($"<color={k_Otel}>Pavăza: îl păzește pe {pazit.Nume}</color>\n<color={k_Gri}>Amețeala și Orbirea o opresc</color>");
             return string.Join("\n", r);
         }
     }

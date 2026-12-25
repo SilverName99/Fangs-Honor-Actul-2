@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: Vanator
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: "V\xE2n\u0103torul"
+  numeInFraza: 
+  descriere: "Un v\xE2n\u0103tor orc, \xEEn blan\u0103 de lup, cu suli\u021B\u0103 lung\u0103."
+  regula: "\xCEmpinge suli\u021Ba prin doi de pe aceea\u0219i linie. C\xE2nd n-are niciun orc \xEEn fa\u021B\u0103, st\u0103 la p\xE2nd\u0103 o tur\u0103 din dou\u0103: atunci r\u0103spunde loviturilor de aproape."
+  fata: {fileID: 21300000, guid: aa99f4c47fb36344f98241a7b314b2c7, type: 3}
+  portret: {fileID: 21300000, guid: aa99f4c47fb36344f98241a7b314b2c7, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: '-'
+  viata: 26
+  armura: 2
+  numeArmura: 
+  armuraPeNivel: 0
+  mortViu: 0
+  viteza: 5
+  precizie: 80
+  eschiva: 10
+  dauneMin: 4
+  dauneMax: 8
+  critic: 5
+  abilitati:
+  - {fileID: 11400000, guid: 84899b9623c4b154dac751ddba91552a, type: 2}
+  - {fileID: 11400000, guid: 8caff89d586e3054490ae61f465dbbdf, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: 84899b9623c4b154dac751ddba91552a, type: 2}
+  - {fileID: 11400000, guid: 8caff89d586e3054490ae61f465dbbdf, type: 2}
+  active:
+  - {fileID: 11400000, guid: 84899b9623c4b154dac751ddba91552a, type: 2}
+  - {fileID: 11400000, guid: 8caff89d586e3054490ae61f465dbbdf, type: 2}
+  imagini: {fileID: 11400000, guid: 795e9f98d69dafc4d955955a7b78ab5c, type: 2}
+  prefab: {fileID: 6588575262747140329, guid: 0883c1f661d8eb84c931f7498f5e07e0, type: 3}
+  persoana: 

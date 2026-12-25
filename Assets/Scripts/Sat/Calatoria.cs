@@ -838,6 +838,25 @@ namespace FangsHonor.Sat
 
         [Uitat("of the fight under way")] static LaPod s_Pod;
 
+        /// <summary>
+        /// The sheets of one wave. A name can have several looks (the common orc has three sheets, all „Orc”): those of one
+        /// name get them in turn, by their places, each wave starting from another one, so two alike never start side by
+        /// side (proposed by Claude). <paramref name="nrVal"/>: 0 the first wave, 1 the second (the palisade).
+        /// </summary>
+        public static List<(FisaLuptator fisa, int loc)> Fisele(List<(string nume, int loc)> val, int nrVal, List<FisaLuptator> toti)
+        {
+            var ale = new FisaLuptator[val.Count];
+            foreach (var g in Enumerable.Range(0, val.Count).GroupBy(i => val[i].nume))
+            {
+                var feluri = toti.FindAll(f => f != null && f.nume == g.Key);
+                if (feluri.Count == 0) continue;
+                int k = 0;
+                foreach (int i in g.OrderBy(i => val[i].loc))
+                    ale[i] = feluri[(k++ + 2 * nrVal) % feluri.Count];
+            }
+            return val.Select((x, i) => (fisa: ale[i], x.loc)).Where(x => x.fisa != null).ToList();
+        }
+
         public static bool Lupta(string cine, string revenire, string teren = null, string semnVictorie = null,
                                  string textVictorie = null, string textInfrangere = null, string cuCine = null,
                                  Prada.Ce prada = null, LaPod pod = null)
@@ -845,7 +864,7 @@ namespace FangsHonor.Sat
             var lista = ListaLuptatori.Incarca();
             if (lista == null) return false;
             var valuri = Inamicii.Citeste(cine)
-                .Select(val => val.Select(x => (fisa: lista.inamici.Find(f => f != null && f.nume == x.nume), x.loc)).Where(x => x.fisa != null).ToList())
+                .Select((val, v) => Fisele(val, v + (pod != null && pod.rupta ? 1 : 0), lista.inamici))
                 .Where(val => val.Count > 0).ToList();
             if (valuri.Count > 1 && pod == null) Debug.LogError($"Foes in waves are written only for the garrison's bridge (TextePod): the others of \"{cine}\" stay home.");
             var inamici = valuri.SelectMany(val => val).Select(x => x.fisa).ToList();

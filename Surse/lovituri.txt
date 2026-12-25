@@ -32,6 +32,13 @@ lovituri=Assets/Art/Lovituri/Orc.asset|Assets/Art/Lovituri/Orc_Atac.png|Assets/A
 lovituri=Assets/Art/Lovituri/Zdrobitor.asset|Assets/Art/Lovituri/Zdrobitor_Atac.png|Assets/Art/Lovituri/Zdrobitor_Lovit.png|0.95|0.5|1.00|Assets/Art/Lovituri/Zdrobitor_Ferit.png|0.89|Assets/Art/Lovituri/Zdrobitor_Stat.png|1|Assets/Art/Lovituri/Zdrobitor_Cazut.png|0.75|0
 lovituri=Assets/Art/Lovituri/Aruncator.asset|Assets/Art/Lovituri/Aruncator_Atac.png|Assets/Art/Lovituri/Aruncator_Lovit.png|0.95|0.45|1.01|Assets/Art/Lovituri/Aruncator_Ferit.png|0.92|Assets/Art/Lovituri/Aruncator_Stat.png|1|Assets/Art/Lovituri/Aruncator_Cazut.png|0.78|0
 lovituri=Assets/Art/Lovituri/Tobosar.asset|Assets/Art/Lovituri/Tobosar_Atac.png|Assets/Art/Lovituri/Tobosar_Lovit.png|0.95|0.45|1.00|Assets/Art/Lovituri/Tobosar_Ferit.png|0.91|Assets/Art/Lovituri/Tobosar_Stat.png|1|Assets/Art/Lovituri/Tobosar_Cazut.png|0.65|0
+# Celelalte două înfățișări ale orcului (Orc2, Orc3) și orcii noi, Scutașul, Vânătorul și Stegarul (Claude, 24 decembrie
+# 2026; Surse/Orci/README.md). Poza fiecărei fapte își are înălțimea la abilitate, în luptatori.txt; aici e a celui lovit.
+lovituri=Assets/Art/Lovituri/Orc2.asset|Assets/Art/Lovituri/Orc2_Atac.png|Assets/Art/Lovituri/Orc2_Lovit.png|0.95|0.5|1.00|Assets/Art/Lovituri/Orc2_Ferit.png|0.91|Assets/Art/Lovituri/Orc2_Stat.png|1|Assets/Art/Lovituri/Orc2_Cazut.png|0.72|0
+lovituri=Assets/Art/Lovituri/Orc3.asset|Assets/Art/Lovituri/Orc3_Atac.png|Assets/Art/Lovituri/Orc3_Lovit.png|0.95|0.5|1.00|Assets/Art/Lovituri/Orc3_Ferit.png|0.92|Assets/Art/Lovituri/Orc3_Stat.png|1|Assets/Art/Lovituri/Orc3_Cazut.png|0.72|0
+lovituri=Assets/Art/Lovituri/Scutas.asset|Assets/Art/Lovituri/Scutas_Izbitura.png|Assets/Art/Lovituri/Scutas_Lovit.png|0.95|0.5|0.872|Assets/Art/Lovituri/Scutas_Ferit.png|0.894|Assets/Art/Lovituri/Scutas_Stat.png|1|Assets/Art/Lovituri/Scutas_Cazut.png|0.765|0
+lovituri=Assets/Art/Lovituri/Vanator.asset|Assets/Art/Lovituri/Vanator_Sulita.png|Assets/Art/Lovituri/Vanator_Lovit.png|0.95|0.62|0.969|Assets/Art/Lovituri/Vanator_Ferit.png|1.033|Assets/Art/Lovituri/Vanator_Stat.png|1|Assets/Art/Lovituri/Vanator_Cazut.png|0.766|0
+lovituri=Assets/Art/Lovituri/Stegar.asset|Assets/Art/Lovituri/Stegar_Atac.png|Assets/Art/Lovituri/Stegar_Lovit.png|0.95|0.5|0.763|Assets/Art/Lovituri/Stegar_Ferit.png|0.686|Assets/Art/Lovituri/Stegar_Stat.png|1|Assets/Art/Lovituri/Stegar_Cazut.png|0.553|0
 
 # Imaginile noi ale lui Roderick și Elian (autorul, ChatGPT, 13 decembrie 2026; în Surse/<Nume>/, rețeta în README-urile lor):
 # lovit, ferit, iar la Elian și căzut. Mărimea fiecăreia, potrivită după cap cu desenul lui de pe câmp (Roderick_Stat,

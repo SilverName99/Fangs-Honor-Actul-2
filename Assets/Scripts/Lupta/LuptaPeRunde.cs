@@ -537,20 +537,15 @@ namespace FangsHonor.Lupta
             // Riposta: one struck from close by while he has it, and still standing after the blow, gives his basic blow
             // back (his first ability that strikes), in the same strike (asked by the author); an answer is not answered
             Raspuns rip = null;
-            if (a.Loveste && !a.deDeparte && !raspuns)
+            if (!raspuns)
                 foreach (var r in rez)
                 {
-                    var t = r.tinta;
-                    if (r.ratat || r.oprit || !cine.Viu) continue;
-                    // he answers a blow on himself; and one meant for him that his guard took (asked by the author: Vale
-                    // takes it, Roderick steps out from behind him and strikes)
-                    InLupta cel = null, pazitor = null;
-                    if (t.Viu && t.Are(Efect.Riposta) && Socoteala.Pierde(cine, a, t, r.dauna) < t.viata) cel = t;   // not if he falls under the blow
-                    else if (tintit.TryGetValue(t, out var o) && o.Viu && o.Are(Efect.Riposta)) { cel = o; pazitor = t; }
-                    if (cel == null || cel.aliat == cine.aliat) continue;
-                    var cu = cel.fisa != null ? cel.fisa.abilitati.Find(x => x != null && x.Loveste && cel.fisa.Stie(x)) : null;
-                    if (cu == null) continue;
-                    rip = new Raspuns { cine = cel, cu = cu, rez = Arunca(cel, cu, cine), pazitor = pazitor };
+                    if (r.ratat || r.oprit) continue;
+                    // he answers a blow on himself; and one meant for him that his guard took (Socoteala.CineRaspunde)
+                    var cel = Socoteala.CineRaspunde(cine, a, r.tinta, tintit.TryGetValue(r.tinta, out var o) ? o : null, r.dauna);
+                    if (cel == null) continue;
+                    var cu = Socoteala.CuCeRaspunde(cel);
+                    rip = new Raspuns { cine = cel, cu = cu, rez = Arunca(cel, cu, cine), pazitor = cel != r.tinta ? r.tinta : null };
                     break;
                 }
 
@@ -681,6 +676,20 @@ namespace FangsHonor.Lupta
                 GataPregatirea(r.tinta, false);
                 ui.Numar(r.tinta, "Lovitură stricată", new Color(1f, 0.85f, 0.4f), 28f);
             }
+            else if (Socoteala.IaTura(a.efect) && CadePavaza(r.tinta))   // nor does he hold his shield before another any more
+                ui.Numar(r.tinta, "Pavăza cade", new Color(1f, 0.85f, 0.4f), 28f);
+        }
+
+        /// <summary>A foe whose turn has just been taken lets go of the one he kept behind his shield (Pavăza): the blows meant
+        /// for that one are his own again, and the armour the shield gave is gone too. Whether he kept anybody. (Vale's guard
+        /// holds till his turn whatever happens to him, as its card says.)</summary>
+        bool CadePavaza(InLupta l)
+        {
+            var pazit = RegulaInamic.Pazit(l, asezare);
+            if (pazit == null) return false;
+            foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
+            l.stari.RemoveAll(s => s.efect == Efect.Garda && s.cu != null && s.cu.efect == Efect.Aparat);
+            return true;
         }
 
         /// <summary>

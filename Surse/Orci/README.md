@@ -18,7 +18,7 @@ Cerut de autor în 24 decembrie 2026: orcii obișnuiți să arate diferit, fieca
 | **Vânătorul** (nou) | `Vanator/` | tot, și oase |
 | **Stegarul** (nou) | `Stegar/` | tot, și oase; la pod vine cu Toboșarul, abia după ce joci podul |
 
-**În joc** (25 decembrie 2026, pasul 4_03): imaginile noi ale celor patru orci de până acum (`orci_aplica.py --part acum`). **Încă nu**: Orc2, Orc3, Scutașul, Vânătorul și Stegarul. Intră cu `orci_aplica.py --part noi` și cu pașii din `_teste/revizie/runda2/ramuri/LIPIRE_ORCI.md`.
+**În joc din 25 decembrie 2026**, toți: imaginile noi ale celor patru orci de până acum (pasul 4_03, `orci_aplica.py --part acum`), apoi Orc2, Orc3, Scutașul, Vânătorul și Stegarul (pasul 4_04, `--part noi`; comenzile, în `_teste/revizie/runda2/ramuri/LIPIRE_ORCI.md`). Vânătorul și Stegarul se văd deocamdată doar în lupta de probă (F2): pe drum, Vânătorul vine cu pasul `C2`, iar la pod, Stegarul vine cu pasul `T`.
 
 ## Ce e în folder
 
@@ -45,6 +45,16 @@ Imaginile și PSB-urile stau doar pe PC; în git intră textele.
 - **Scutul e „plantat”** ca o talpă (`plant=brat_sus_s,antebrat_s,scut`): de aceea rămâne pe loc. Cele două oase ale brațului nu duc niciun pixel.
 - **Steagul e „plantat” la fel**: bățul, stinghia și pumnul nu se mișcă deloc, iar brațul se îndoaie din cot după trup. Pânza are trei oase ale ei (`flamura_1`–`flamura_3`) și trece pe sub băț. Coapsele se strâng puțin când coboară trupul: picioarele lui sunt drepte, iar un genunchi îndoit s-ar fi dus în lături.
 - **`poala`**: fâșia de pânză din spatele coapselor e o bucată separată, desenată sub picioare. Fără ea, când se îndoaie genunchiul, se vedea fundalul între coapsă și pânză.
+
+## Cum luptă cei noi
+
+Regulile stau în `Assets/Scripts/Lupta/RegulaInamic.Orci.cs`. Pe înțelesul jucătorului, aceleași reguli sunt pe fișa fiecăruia (rândurile `regula=` din `Surse/luptatori.txt`). Cele trei înfățișări ale orcului au același nume și aceeași regulă.
+
+- **Scutașul**: Pavăza, când un orc de lângă el sau din spatele lui a pierdut jumătate din viață (dintre mai mulți, cel cu cea mai puțină). Cât îl păzește, loviturile le primește el. Altfel, Izbitura cu scutul, în primul de la îndemână. Amețit sau orbit, îl lasă pe loc.
+- **Vânătorul**: Sulița, pe linia unde stau doi de-ai noștri. Cât n-are niciun orc în față, o tură din două stă la pândă și răspunde celui care îl lovește de aproape.
+- **Stegarul**: până la pasul T lovește ca un orc și e doar în lista F2.
+
+Unde stau: al patrulea om al nostru aduce în palisada de la pod un Scutaș, la mijloc, pe linia de sus (`sector_bariera=` din `Surse/Sector7/sector.txt`). Vânătorul așteaptă evenimentul „Fum printre copaci” (pasul C2). Înfățișările orcului se împart singure, ca doi la fel să nu stea alături (`Calatoria.Fisele`).
 
 ## Cum se refac
 

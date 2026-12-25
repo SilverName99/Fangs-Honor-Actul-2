@@ -137,7 +137,8 @@ sector_drum=rascruce_fort|trecatoare|1640,585 1690,572 1740,555 1795,522|podis|6
 # orci sunt și ce se întâmplă la o înfrângere sunt PROVIZORII (de hotărât de autor; notele stau aici, nu în textul jocului).
 # Lupta e în două valuri, cu un răgaz între ele (propus de Claude, PROVIZORIU): cei de la barieră, apoi cei din palisadă.
 # Cei de la barieră, odată căzuți, rămân căzuți (semnul pod_bariera): cine se retrage sau e învins după aceea se mai luptă
-# doar cu cei din palisadă. Fiecare om al nostru peste trei (Roderick, Bram) aduce un orc în plus în fiecare val.
+# doar cu cei din palisadă. Fiecare om al nostru peste trei (Roderick, Bram) aduce un orc în plus în fiecare val; al patrulea,
+# în palisadă, pe Scutaș. Cele trei înfățișări ale orcului se împart singure, după loc (Calatoria.Fisele).
 # <cine apără>: valurile, despărțite de „+”; în fiecare, inamicii, cu virgulă, fiecare cu locul lui (@0 și @1 = în față, jos
 # și sus; @2 și @3 = la mijloc; @4 și @5 = în spate). <veteranii>: ce aduce al patrulea om; după „;”, al cincilea; pe valuri.
 # <textul>: cel al panoului, ziua, cât stă bariera, și rândul roșu de pe cardul podului; celelalte texte ale podului sunt în
@@ -145,7 +146,7 @@ sector_drum=rascruce_fort|trecatoare|1640,585 1690,572 1740,555 1795,522|podis|6
 # Cine a venit pe ocoliș și e dincolo de pod, cu garnizoana încă acolo, vede pe cardurile locurilor de dincoace doar
 # ocolișul, cu un rând care spune de ce (propus de Claude): la pod se ajunge, și se luptă, doar pe malul dinspre Baum.
 # sector_bariera=<nodul>|<locul>|<semnul care îl deschide>|<cine apără>|<terenul luptei>|<nodul de dincolo: capătul bucății de drum închise>|<locul de dincolo, la care duc cele două drumuri>|<titlul>|<textul>|<veteranii>
-sector_bariera=pod_piatra|pod|pod_liber|Orc@0,Orc@1,Aruncătorul@5+Zdrobitorul@0,Orc@1,Orc@2|pod|satuc_drum|satuc|Garnizoana de la pod|Pe malul dinspre Baum, o palisadă de bușteni ascuțiți, cu steagurile roșii ale orcilor. O barieră de pari închide podul. La foc stau câțiva războinici, un aruncător și un zdrobitor cât ușa. Câți mai sunt în palisadă nu se vede.|Orc@2+Orc@3;Orc@3+Orc@4
+sector_bariera=pod_piatra|pod|pod_liber|Orc@0,Orc@1,Aruncătorul@5+Zdrobitorul@0,Orc@1,Orc@2|pod|satuc_drum|satuc|Garnizoana de la pod|Pe malul dinspre Baum, o palisadă de bușteni ascuțiți, cu steagurile roșii ale orcilor. O barieră de pari închide podul. La foc stau câțiva războinici, un aruncător și un zdrobitor cât ușa. Câți mai sunt în palisadă nu se vede.|Orc@2+Scutașul@3;Orc@3+Orc@4
 
 # tutorialul (decis de autor: amândouă drumurile învață lupta, tabăra și evenimentele): pe drumul prin pod și pe
 # ocoliș, în ziua aceea a drumului vine sigur evenimentul acela (după primele trei ore de mers ale zilei). PROVIZORIU.
