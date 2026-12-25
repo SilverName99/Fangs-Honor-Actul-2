@@ -1787,12 +1787,15 @@ namespace FangsHonor.Interfata
         {
             var cam = Camera.main;
             if (cam == null || !m_CarteL.gameObject.activeSelf) return;
-            // measured once, like his health bar, so the card does not bob with his breath and sword (asked by the author)
-            if (!m_Crestet.TryGetValue(l, out var crestet))
+            // measured once, like his health bar, so the card does not bob with his breath and sword (asked by the author); while he
+            // lies fallen, each time: kept from there, it stood over his chest, on the words that rise, once he was up again
+            bool zace = l.Semne != null && l.Semne.EsteCazut;
+            if (zace || !m_Crestet.TryGetValue(l, out var crestet))
             {
                 var b = l.Margini();
                 var p0 = l.transform.position;
-                m_Crestet[l] = crestet = new Vector3(b.center.x - p0.x, b.max.y - p0.y, 0f);
+                crestet = new Vector3(b.center.x - p0.x, b.max.y - p0.y, 0f);
+                if (!zace) m_Crestet[l] = crestet;
             }
             var p = l.transform.position;
             var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(p.x + crestet.x, p.y + crestet.y, 0f))));

@@ -519,6 +519,7 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Pagina de după luptă**: când vorbele cuiva nu încap pe un rând, stau pe două (ce a pierdut, apoi cu ce rămâne). Cu șase oameni, pradă și note deodată, rândurile se strâng ca butonul să rămână în ramă.
 - **Vremea** ia din loviturile de la distanță: `EfectVreme.Precizie(vreme, deDeparte)`. Precizia unei abilități se cere cu `InLupta.PrecizieCu(abilitatea)`; `PrecizieAcum` e cea de aproape.
 - **Cardul lucrului pe care sare mouse-ul de pe un om** (fâșia, un obiect, semnul vremii) rămâne: `MouseLa` nu mai închide ce tocmai s-a deschis.
+- **Cardul cuiva ridicat de jos** stă iar deasupra capului lui (`PuneCarteaLuptatorului`): cât zace, înălțimea se măsoară de fiecare dată. Înainte rămânea pe pieptul lui până la sfârșitul luptei și acoperea „Rană grea”.
 - **Semnul vremii, noaptea**: `vremeSeninNoapte`, luna din `Obosit.png` (`Tools/img/iconite_actul2.py luna`).
 - **Torțele din pământ** se așază între coloane când se întind taberele (`AsezareLupta.Intinde`).
 
