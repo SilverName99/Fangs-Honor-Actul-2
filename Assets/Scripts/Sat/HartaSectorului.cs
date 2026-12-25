@@ -608,7 +608,7 @@ namespace FangsHonor.Sat
             if (l == Aici)
             {
                 if (BarieraLa(l) != null) return "Ești aici. Un clic: garnizoana.";
-                return Gol(l) ? $"Ești aici. {k_Gol}" : string.IsNullOrEmpty(l.vedere) ? "Ești aici." : "Ești aici. Un clic: intri.";
+                return $"Ești aici. {(Gol(l) ? k_Gol + " " : "")}Un clic: {(string.IsNullOrEmpty(l.vedere) ? "tabăra" : "intri")}.";
             }
             var p = Planifica(l);
             if (p == null) return $"<color=#{Culoare(Stins)}><i>Nu e drum până acolo.</i></color>";
@@ -630,6 +630,9 @@ namespace FangsHonor.Sat
             if (m_Fise != null) m_Fise.gameObject.SetActive(true);
             m_Grup = Calatoria.Activa ? Calatoria.Poz : Aici != null ? Aici.poz : Vector2.zero;
             if (m_Indicator != null) PuneIndicatorul(m_Grup);
+            // the journey taken up again before the garrison: its panel opens by itself, as at the arrival or the dawn saved there
+            if (Reluata && !Calatoria.Activa) s_NoapteaLa ??= BarieraLa(Aici)?.nod;
+            Reluata = false;
             Calatoria.Drumuri.Clear();
             foreach (var d in deAproape) Calatoria.Drumuri[d.teren] = d.scena;
             Calatoria.Lupte.Clear();
@@ -667,8 +670,15 @@ namespace FangsHonor.Sat
         // is lost with this one; whoever comes back at dawn finds the garrison's panel open all the same
         [Uitat("of the night under way: nothing is saved in one")] static string s_NoapteaLa;
 
+        /// <summary>The journey has just been read from the disk ("Continuă"), and the map has not been open since.</summary>
+        [Uitat("of the reading itself")] public static bool Reluata;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void UitaNoaptea() => s_NoapteaLa = null;
+        static void UitaNoaptea()
+        {
+            s_NoapteaLa = null;
+            Reluata = false;
+        }
 
         IEnumerator DimineataLaPod()
         {

@@ -55,6 +55,7 @@ namespace FangsHonor.Interfata
         public static bool Continua()
         {
             if (!Salvare.Incarca()) return false;
+            Sat.HartaSectorului.Reluata = true;
             SceneManager.LoadScene(ScenaInceputului);
             return true;
         }

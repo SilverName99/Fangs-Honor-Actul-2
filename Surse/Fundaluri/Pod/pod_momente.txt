@@ -1,0 +1,12 @@
+# Momentele zilei la podul de piatră: ale câmpiei (Surse/Fundaluri/Campie/campie_momente.txt spune ce e fiecare coloană),
+# în afară de noapte. Noaptea, cerul, departele și mijlocul sunt mai luminoase decât la câmpie, ca la lună: cu ale ei,
+# palisada, steagurile și podul nu se vedeau deloc, iar ele spun unde ne batem. Drumul și luptătorii rămân ai torțelor.
+# Propus de Claude, 25 decembrie 2026; culorile nopții sunt PROVIZORII.
+# moment=nume|culoarea luminii|tăria ei|culorile straturilor: cer departe mijloc drum prim-plan|torțe 0..1|stele 0..1
+moment=Dimineata|#e6e8f2|0.95|#f4d8dc #c8d2e8 #d8dfec #eef0f4 #e4e8f0|0|0
+moment=Amiaza|#fffaf2|1.05|#e4ecff #f4f6fa #f6f6f4 #ffffff #ffffff|0|0
+moment=Seara|#ffc8a0|0.85|#ff9c74 #e09472 #d8a284 #ecbc9c #c89c84|0|0
+moment=Noapte|#7f93d2|0.32|#3c4d7c #596c9e #7284bd #909fc8 #5c688c|1|1
+# momentul de la pornire (1 = primul) și cât ține o trecere, în secunde
+start=2
+fade=2

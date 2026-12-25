@@ -17,6 +17,7 @@ Restul: `2_zi.png`, `3_seara.png`, `5_ploaie_usoara.png`, `7_langa_campie.png` (
 | `pod_3_mijloc.png` | stratul din mijloc, cu bariera întreagă (6240×1328, transparent sus, ca mijlocul câmpiei) |
 | `pod_3_mijloc_bariera_rupta.png` | același strat, cu bariera ruptă; restul e identic, pixel cu pixel |
 | `pod_lupta.txt` | scena de luptă, pentru `FundalBuilder` |
+| `pod_momente.txt` | momentele zilei: ale câmpiei, cu o noapte mai luminoasă în spate |
 | `pod.py`, `generate/` | reface cele două straturi din picturile generate |
 | `planse/macheta.py` | reface planșele |
 
@@ -24,7 +25,7 @@ Imaginile stau doar pe PC (prin `.gitignore`); în git intră textele.
 
 ## Ce e nou și ce e refolosit
 
-Nou e doar stratul din mijloc. Cerul, departele, drumul și prim-planul sunt ale câmpiei și se potrivesc: podul e pictat chiar peste mijlocul ei, cu același orizont. Tot ale câmpiei sunt momentele zilei și vremea: încercate ziua, seara, noaptea și pe ploaie, arată bine așa cum sunt, deci nu e nevoie de `pod_momente.txt` și `pod_vreme.txt`.
+Nou e doar stratul din mijloc. Cerul, departele, drumul și prim-planul sunt ale câmpiei și se potrivesc: podul e pictat chiar peste mijlocul ei, cu același orizont. Tot a câmpiei e vremea. Momentele zilei sunt ale ei, în afară de noapte (`pod_momente.txt`): cu noaptea câmpiei, în joc, palisada, steagurile și podul nu se vedeau aproape deloc. Acum se văd ca la lună (propus de Claude, 25 decembrie 2026, culorile PROVIZORII).
 
 - **Torțele**, noaptea: cele două din spatele aliaților, ca peste tot, și două ale garnizoanei, la capetele palisadei.
 - **În spatele fețelor** se vede malul celălalt: nori calzi, un șir de copaci în ceață, copacul portocaliu și parapetul podului. La rândul orcilor intră în cadru și steagul lor.
@@ -54,7 +55,7 @@ python Surse/Fundaluri/Pod/planse/macheta.py
 
 - **Zidul palisadei are cam un orc și jumătate**, nu doi (stâlpii porții au aproape doi). Am încercat și unul de doi orci: urca în cer, în spatele barelor de viață, și trăgea ochiul de la luptători.
 - **Cu patru orci pe câmp, bariera se vede puțin**: o acoperă coloana a doua. La primul val (trei orci) se vede pe jumătate, iar cea ruptă, la al doilea val, se vede întreagă.
-- **Noaptea, palisada e doar o umbră cu vârfuri.** Torțele jocului luminează drumul și luptătorii, nu straturile din spate.
+- **Noaptea, torțele nu ating palisada.** Ele luminează drumul și luptătorii, nu straturile din spate; palisada și podul se văd doar din culorile lor din `pod_momente.txt`. Planșa `4_noapte_torte.png` e dinainte de ele.
 - Steagurile nu se mișcă în vânt, ca toate fundalurile de luptă.
 
 ## În joc

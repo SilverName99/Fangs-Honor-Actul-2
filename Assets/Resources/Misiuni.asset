@@ -556,10 +556,14 @@ MonoBehaviour:
       - cere: 
         text: "Am \xEEnv\u0103\u021Bat-o pe drum, \xEEntr-o lupt\u0103 adev\u0103rat\u0103."
       sfat:
+      - cere: stare=@departe
+        text: "Am plecat f\u0103r\u0103 lec\u021Bie. Manechinele mai a\u0219teapt\u0103, \xEEn Baum."
       - cere: 
         text: "De la zece e la biseric\u0103, dup\u0103-amiaza la tavern\u0103. Ne trebuie patru ore de lumin\u0103, deci pornim cel t\xE2rziu pe la trei."
       ajutor: []
       unde:
+      - cere: stare=@departe
+        text: "La \xEEntoarcere, \xEEn Baum."
       - cere: ora=10-14
         text: "E \xEEn biseric\u0103."
       - cere: ora=14-15

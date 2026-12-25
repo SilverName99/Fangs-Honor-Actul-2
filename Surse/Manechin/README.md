@@ -38,5 +38,7 @@ $U --file Tools/unity/LuptatoriBuilder.cs --entry LuptatoriBuilder.Build --args 
 - Fișa: `Surse/luptatori.txt`, „Manechin de paie” (viață 40, eschivă −15, restul zero; cifre propuse de Claude, **de hotărât**). E și în lista panoului de test (F2, „Luptători”).
 - Imaginile de lovitură: `Surse/lovituri.txt`.
 - Lecția: `Assets/Scripts/Sat/LectiaLuiRoderick.cs` (cei trei pași și ce spune unchiul la fiecare); discuția care o pornește, în `Surse/Baum/dialoguri_lectie.txt`; misiunea ei, în `Surse/Baum/misiuni_baum.txt`.
+- **Locul**: lupta se dă pe drumul de lângă lan (`Test_LuptaLanuri`), dincolo de locul de antrenament; acolo a înfipt unchiul cele două manechine, și așa spune și discuția. La gard rămâne cel pictat, unul singur.
+- **Vale vine cu viața și armura pe care le are în carte**, deci și rănit. Manechinele nu lovesc, deci pleacă la fel.
 - **Probată** (făcut, 25 decembrie 2026, în tura de noapte): lecția întreagă, cu greșeli și fără, plecarea, ora prea târzie, lupta de pe drum fără lecție. Ajutoarele: `_teste/revizie/unelte/unity/LectieTest.cs` (`Cere`, `Joaca`, `Pleaca`, `Stare`).
 - **Între lovitură și vorba unchiului** nu se poate alege altceva: tura ține până se termină ce s-a ales (`LuptaPeRunde.TuraJucatorului`).

@@ -18,12 +18,12 @@ layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
 # Valul al doilea: după semnul pod_bariera, stratul „Mijloc” arată aceeași imagine, cu bariera ruptă (StratDupaSemn).
 layer_after=Mijloc|pod_bariera|Assets/Art/Fundaluri/Pod/Pod_Mijloc_BarieraRupta.png
 
-# momentul zilei și vremea: ale câmpiei
-moments=Surse/Fundaluri/Campie/campie_momente.txt
+# momentele zilei: ale câmpiei, în afară de noapte, când spatele e mai luminos; vremea e a câmpiei
+moments=Surse/Fundaluri/Pod/pod_momente.txt
 stars=1
 weather=Surse/Fundaluri/Campie/campie_vreme.txt
 # torțele, noaptea: cele două din spatele aliaților, ca în celelalte locuri, și două ale garnizoanei, la capetele palisadei:
-# lângă primul par din stânga și lângă barieră. Luminează drumul și luptătorii; palisada rămâne o umbră cu vârfuri.
+# lângă primul par din stânga și lângă barieră. Luminează drumul și luptătorii, nu palisada.
 ground_torch=-14.8,1.7
 ground_torch=-0.6,1.7
 ground_torch=3.9,1.7

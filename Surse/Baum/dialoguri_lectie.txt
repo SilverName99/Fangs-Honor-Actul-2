@@ -4,7 +4,8 @@
 #
 # Unchiul o propune din ce vede la Vale, după ce Vale a vorbit cu Fratele Elian (de atunci se știe că pleacă). Se începe
 # între 10 și 15, de unde e el atunci (biserica, apoi taverna: program.txt), ca cele patru ore să se termine pe lumină.
-# Refuzul lasă oferta în meniu. Semnul taietura_larga = Vale știe lovitura (de la manechine sau, fără lecție, după prima
+# Refuzul (și plecarea din lecție) lasă oferta în meniu, iar pe pergamentul de sub monede se întoarce drumul mare
+# (prinde=principala). Semnul taietura_larga = Vale știe lovitura (de la manechine sau, fără lecție, după prima
 # luptă câștigată pe drum); lectie_facuta = a învățat-o aici.
 
 meniu=roderick|Unchiule, de ce te uiți așa la mâinile mele?|semn=vorbit_elian;fara=taietura_larga,misiune:lectia;ora=10-15|misiune=lectia|roderick_lectie|nou
@@ -25,11 +26,12 @@ roderick: Te-ai hotărât? Manechinul e tot acolo. Lumina, nu.
 
 === roderick_lectie_da sfarsit
 roderick: Ia-ți sabia. Și scutul îl ții pe braț, nu în spate, că nu ești melc.
-vale (gând): Până la Margine nu scoate o vorbă. Abia la gard îmi arată cu bărbia: lângă manechinul nostru a mai înfipt unul.
+vale (gând): Până la Margine nu scoate o vorbă. Trece de manechinul nostru și se oprește abia pe drumul de lângă lan: acolo a înfipt alte două, unul lângă altul.
 ! lectie=taietura_larga
 
 === roderick_lectie_nu
 roderick: Cum vrei. Drumul nu te întreabă dacă ai învățat.
+! prinde=principala
 
 === roderick_lectie_tarziu
 roderick: Ai bătătura unde o are un cosaș. Nu unde o are un soldat.
@@ -40,10 +42,11 @@ roderick: Patru ore de lumină, băiete. Azi nu mai sunt. Mâine, de la zece, la
 
 # la locul de antrenament, îndată după lecție (o deschide jocul: SatNavigare.RamuraCeruta)
 === lectie_dupa sfarsit
-roderick: Pe drum n-o să-ți stea nimeni locului ca ăștia doi. Dar mâna ține minte, băiete. Mai bine decât capul.
+roderick: Pe drum n-o să-ți stea nimeni locului ca ăia doi. Dar mâna ține minte, băiete. Mai bine decât capul.
 vale (gând): Brațul îmi tremură până la umăr. Unchiul se uită la cer, apoi la mine, și pleacă fără o vorbă. La el, asta e laudă.
 ! primiti=o abilitate nouă: Tăietura largă
 
 # cine pleacă din lecție înainte de sfârșit („Fugi”): nu învață nimic, iar oferta rămâne în meniu
 === lectie_plecat sfarsit
 roderick: Pleci? Bine. Manechinele nu țin supărare. Eu, puțin.
+! prinde=principala

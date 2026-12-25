@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using FangsHonor.Interfata;
@@ -240,12 +241,33 @@ namespace FangsHonor.Sat
             if (l == Aici)
             {
                 InchideCardul();
-                if (bariere.Exists(b => b.loc == l.id && b.Deschisa)) ui.Mesaj(l.nume, "Ești aici. Podul e liber: drumul mare e deschis.");
-                else if (string.IsNullOrEmpty(l.vedere)) ui.Mesaj(l.nume, Gol(l) ? $"Ești aici. {k_Gol}" : "Ești aici.");
+                if (string.IsNullOrEmpty(l.vedere)) StartCoroutine(PopasLaLoc(l));
                 else SatNavigare.Instanta.Mergi(l.vedere);
                 return;
             }
             ArataCardul(l);
+        }
+
+        // Where the group stands, with no house to take it in (the bridge once it is free, a place with nothing to do yet): the
+        // night can be spent there, as before the garrison. (Until 25 December 2026 the camp was offered only on arriving, in the
+        // evening: after the bridge's fight one had to set out and stop.)
+        IEnumerator PopasLaLoc(Loc l)
+        {
+            var pod = bariere.Find(b => b.loc == l.id);
+            float ora = Mathf.Repeat(Momentul != null ? Momentul.OraTotala : 12f, 24f);
+            var e = new Calatoria.Eveniment
+            {
+                id = "oprire", titlu = l.nume,
+                text = $"{(pod != null ? "Podul e liber: drumul mare e deschis." : k_Gol)} {(ora >= plecare && ora < popas ? $"Până seara mai avem {BandaDrumului.Sferturi(popas - ora)}." : "E noapte.")}",
+            };
+            e.optiuni.Add(new Calatoria.Optiune { text = "(Facem tabără aici.)", efecte = k_TabaraLaPod, pret = $"{PretRatii(Oameni)}|până în zori" });
+            e.optiuni.Add(new Calatoria.Optiune { text = "(Mergem mai departe.)", pret = "alegi pe hartă" });
+            var pan = PanouEveniment.Arata(m_Fise, m_Tema, e, false, true);
+            while (!pan.Gata) yield return null;
+            bool tabara = pan.Aleasa?.efecte == k_TabaraLaPod;
+            pan.gameObject.SetActive(false);   // (closed from this very moment, not from the frame's end)
+            Destroy(pan.gameObject);
+            if (tabara) yield return TabaraLaLoc(pod != null ? pod.teren : drumuri.Find(d => d.de == l.nod || d.spre == l.nod)?.teren);
         }
 
         /// <summary>The sheet of a place: what is written about it and the way there. <paramref name="nota"/>: a line

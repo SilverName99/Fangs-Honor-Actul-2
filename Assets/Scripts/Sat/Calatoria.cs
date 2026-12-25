@@ -141,6 +141,7 @@ namespace FangsHonor.Sat
         {
             Plan = p;
             HartaSectorului.DrumulPrivit = null;   // no longer a way to get ready for: the one walked now
+            Misiunile.Prinde(null);                // under the coins, the main road's step again: a side one's is left behind
             Mers = 0f;
             Popas = 0;
             s_Prevazut = null;
@@ -672,6 +673,11 @@ namespace FangsHonor.Sat
                     // the story (the talks in the villages): signs, a new mission, what was received
                     case "semn":
                         foreach (var s in kv.Value.Split(',')) Povestea.Pune(s);
+                        break;
+                    // whose step is written under the coins: prinde=<a side mission begun>, or prinde=principala (the main
+                    // road's again: the side one is put off)
+                    case "prinde":
+                        Misiunile.Prinde(kv.Value);
                         break;
                     case "misiune":
                     {

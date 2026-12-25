@@ -510,7 +510,12 @@ namespace FangsHonor.Sat
             {
                 var (text, bine) = m_Primite[i];
                 var t = Ui.Umbra(Ui.Text("Primit", m_Castiguri, text, 26f, bine ? new Color(0.75f, 1f, 0.6f) : new Color(1f, 0.6f, 0.5f), TextAlignmentOptions.Center, m_Tema.FontTitlu));
-                Ui.Pune(t.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(900f, 36f), new Vector2(0f, i * 34f));
+                // (a long row is set smaller, between the two who talk: the convoy's went over both faces)
+                t.textWrappingMode = TextWrappingModes.NoWrap;
+                t.enableAutoSizing = true;
+                t.fontSizeMax = 26f;
+                t.fontSizeMin = 19f;
+                Ui.Pune(t.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(620f, 36f), new Vector2(0f, i * 34f));
                 m_Castiguri.GetComponent<Urcare>().Adauga(t);
             }
             m_Primite.Clear();

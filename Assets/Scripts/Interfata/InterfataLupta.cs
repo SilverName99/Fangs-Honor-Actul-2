@@ -263,6 +263,7 @@ namespace FangsHonor.Interfata
             };
             am.iese = () => { m_PesteOchi = false; AscundeCarte(); Actualizeaza(); };
             am.clic = () => Ascunde(!m_Ascuns);
+            ConstruiesteMeniul();   // the game's menu, beside it (InterfataLupta.Meniu.cs)
 
             // the group's book, under the row
             var carte = Ui.Imagine("Grupul", sus, tema.grupul);
@@ -983,7 +984,7 @@ namespace FangsHonor.Interfata
         /// <summary>Everything shown again from the fighters as they are now.</summary>
         public void Actualizeaza()
         {
-            if (!m_Gata) return;
+            if (!m_Gata || !gameObject.scene.isLoaded) return;   // (the scene going away takes the mouse off a button: the fighters may be gone already)
             m_Sus.alpha = m_Intunecat || m_Ascuns ? 0f : 1f;
             m_Sus.blocksRaycasts = !m_Intunecat && !m_Ascuns;
             m_Jos.alpha = 1f;   // hidden, it slides down out of the screen as the camera rises (see Update), never leaving a gap
@@ -1429,6 +1430,7 @@ namespace FangsHonor.Interfata
                         m_JosRT.anchoredPosition = new Vector2(0f, -m_CamSus * m_Canvas.rect.height / (2f * m_CamUi.orthographicSize));
                 }
             }
+            if (LaMeniu()) return;
             if (m_Sfarsit || PanouMic.Deschis != null) return;   // the page of the end, or a question: the keys and the mouse are theirs
             var tast = Keyboard.current;
             if (tast != null && tast.hKey.wasPressedThisFrame && !m_Intunecat) Ascunde(!m_Ascuns);

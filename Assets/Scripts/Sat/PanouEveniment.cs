@@ -18,9 +18,10 @@ namespace FangsHonor.Sat
     /// the mouse comes over it. An option chosen shows, in the same box, what follows and what it cost or brought, then "Mai
     /// departe" (or "La luptă"). The faces, the provisions and the clock stay in sight: the options change them. A great
     /// moment (the garrison's bridge) has its painting as large as the screen (Resources/Evenimente/mari). The walk waits for
-    /// it. On the sector's map and on the road seen up close.
+    /// it. On the sector's map and on the road seen up close. Esc opens the game's menu over it, as in the camp: nothing is
+    /// chosen and nothing passed over; where the square buttons at the top right are in sight, they answer the mouse too.
     /// </summary>
-    public class PanouEveniment : MonoBehaviour
+    public class PanouEveniment : MonoBehaviour, ICanvasRaycastFilter
     {
         // the box: the room at its sides, where its words begin (under the title's plate), and what is left under it
         const float k_Margine = 50f, k_SubTitlu = 50f, k_Jos = 30f, k_LatText = CasetaDialog.Latime - 2f * k_Margine;
@@ -72,6 +73,7 @@ namespace FangsHonor.Sat
         TextMeshProUGUI m_Text;
         float m_Inalt;        // the box's height: it grows if what follows needs more room, it never shrinks
         bool m_CatEcranul;    // the painting is as large as the screen: the interface is under it
+        InterfataSat m_Ui;    // whose canvas it stands on
         Calatoria.Eveniment m_E;
         readonly List<RectTransform> m_Sus = new List<RectTransform>();
         // what the keys 1, 2, 3... do (null: an option that cannot be chosen); Space and Enter only go on, when that is all
@@ -91,6 +93,7 @@ namespace FangsHonor.Sat
             foreach (var r in panza.GetComponentsInChildren<ReplicileGrupului>()) r.Taci();
             var p = fond.gameObject.AddComponent<PanouEveniment>();
             p.m_Tema = tema;
+            p.m_Ui = panza.GetComponentInParent<InterfataSat>();
             p.m_E = e;
             p.m_Jurnal = jurnal;
             p.m_LaEsc = laEsc;
@@ -109,6 +112,10 @@ namespace FangsHonor.Sat
             m_Text.lineSpacing = 8f;
             Alegerea();
         }
+
+        /// <summary>Everything under it is shut to the mouse, but for the square buttons at the top right, where they are in
+        /// sight: what their keys do over an event (the backpack, the book, the menu) a click on them does too.</summary>
+        public bool IsRaycastLocationValid(Vector2 ecran, Camera cam) => m_CatEcranul || m_Ui == null || !m_Ui.PeButoane(ecran);
 
         // the words and the options, as they are now
         void Alegerea()
@@ -257,7 +264,7 @@ namespace FangsHonor.Sat
             int taste = m_Taste.Count;
             if (taste > 1)
             {
-                var t = Pergament.Scrie(m_Sub, m_Tema, "Taste", $"tastele 1–{taste} aleg{(m_LaEsc ? " · Esc: mai departe" : "")}", 16f, CasetaDialog.Stins, Pergament.Litera.Inclinata, 0f, 0f, 420f, 22f, TextAlignmentOptions.BottomRight);
+                var t = Pergament.Scrie(m_Sub, m_Tema, "Taste", $"tastele 1–{taste} aleg{(m_LaEsc ? " · Esc: mai departe" : m_Jurnal ? " · Esc: meniul" : "")}", 16f, CasetaDialog.Stins, Pergament.Litera.Inclinata, 0f, 0f, 420f, 22f, TextAlignmentOptions.BottomRight);
                 Ui.Pune(t.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(420f, 22f), new Vector2(-94f, 18f));   // (clear of the frame's corner)
             }
             return y + (cati > 0 ? cati * k_Sfat - 4f : taste > 1 ? 22f : 4f);
@@ -480,6 +487,11 @@ namespace FangsHonor.Sat
             if (m_MaiDeparte && (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame))
             {
                 Gata = true;
+                return;
+            }
+            if (k.escapeKey.wasPressedThisFrame && m_Ui != null)
+            {
+                m_Ui.DeschideMeniul();   // (over the garrison's painting its button at the top is hidden)
                 return;
             }
             for (int i = 0; i < 9 && i < m_Taste.Count; i++)

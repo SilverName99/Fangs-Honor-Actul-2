@@ -107,7 +107,13 @@ namespace FangsHonor.Sat
             s_Pas = 0;
             s_Inceput = TimpSat.Momentul.OraTotalaTinta;
             s_Inapoi = SceneManager.GetActiveScene().name;
-            LuptaPeRunde.UitaDrumul();   // nothing of another fight: he comes whole, with nothing left from a night's camp
+            LuptaPeRunde.UitaDrumul();   // nothing of another fight, nothing left from a night's camp
+            // he comes as he is in the book: his health and his armour, with what he wears (the dummies take nothing from him)
+            AsezareLupta.Stare = f =>
+            {
+                var m = Grupul.Membri.FirstOrDefault(x => x.fisa == f);
+                return m != null ? (m.viata, m.armura, m.ArmuraMax) : ((int, int, int)?)null;
+            };
             AsezareLupta.Cerut = (new List<FisaLuptator> { vale }, new List<FisaLuptator> { manechin, manechin });   // places 0 and 1: the front column, low and high
             LuptaPeRunde.FaraObiecte = true;
             LuptaPeRunde.LaInceput = lupta => Spune(lupta, k_Incepe);

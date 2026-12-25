@@ -242,8 +242,8 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
 - **Ce ține garnizoana**: bucata de drum de dincolo de pod, `pod_piatra`–`satuc_drum` (câmpul 6 din `sector_bariera=`). Pe ea nu trece nimeni, din nicio parte, până nu cade garnizoana. Înainte era închis doar nodul podului, iar de la pod se pleca drept la sătuc, fără luptă.
 - **De la pod** se pleacă doar înapoi. „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, cu rândul „Ocolișul spre Sătucul cu cai pornește de aici.”; ocolișul de la pod ar fi ținut 12 zile fără oprire.
 - **Panoul garnizoanei**: „(Atacăm garnizoana.)”, „(Plecăm pe ocoliș.)”, „(Facem tabără aici.)”. Fără taxă. Noaptea și după ce cade bariera, textul, imaginea și prima alegere sunt altele.
-  - Cât e deschis, Esc, clicul dreapta și iconița hărții nu schimbă vederea.
-  - După noaptea de tabără (grupul așteaptă seara acolo), un clic pe pod îl deschide din nou; sub mouse scrie „Ești aici. Un clic: garnizoana.”
+  - Cât e deschis, clicul dreapta și iconița hărții nu schimbă vederea, iar Esc deschide meniul jocului.
+  - După noaptea de tabără (grupul așteaptă seara acolo), după lupii de noapte și după „Continuă” se deschide singur (`HartaSectorului.Reluata`, `s_NoapteaLa`). Altfel, un clic pe pod îl deschide din nou; sub mouse scrie „Ești aici. Un clic: garnizoana.”
 - **Cardul podului**: butonul e „Mergi la pod”. Un rând spune ce mai rămâne după pod: „Apoi, până la Sătucul cu cai: încă o noapte în tabără, 3 rații. La pod alegi: lupți sau pleci pe ocoliș.”
 - **Foaia sătucului**, cât e podul închis: două rânduri cu aceleași coloane, „Prin pod” și „Pe ocoliș”. Fiecare are pe unde trece, durata, sosirea, zilele convoiului la sosire, nopțile, rațiile (cu „lipsesc N”) și butonul lui. Pe hartă se văd amândouă drumurile, iar cel de sub mouse e mai aprins. După ce podul e liber, sătucul are cardul obișnuit.
 - **După luptă** și la sosirea la sătuc cu oameni care pleacă: vestea vine pe panoul mic al Actului 1 (`PanouMic.Veste`, prin `InterfataSat.Veste`) și rămâne până la „Mai departe” (sau Enter, Spațiu).
@@ -352,7 +352,8 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
   - Cartonașul fiecărui buton stă deasupra benzii, nu peste cuvintele ei (`InterfataSat.Fisa(…, deasupra)`). Un loc de pe hartă lăsat de mouse în clipa în care ajunge pe bandă nu-l mai stinge: `LiberaPentru(gol, lasat)`.
 - **Pauza** ține pe loc grupul și ceasul. Cât ține, harta se poate apăsa: foaia altui loc arată drumul de aici (`HartaSectorului.Oprire.cs`). Pauza și ritmul stau în `Pasul.cs`; pauza se termină odată cu drumul, ×2 rămâne și pentru următorul.
 - **„Oprește”** (`Oprirea.cs`): tabără aici, înapoi de unde am plecat, în altă parte sau mai departe, fiecare cu prețul ei. O tabără făcută după-amiaza ia tot restul zilei.
-  - Esc sau clic dreapta: grupul merge mai departe (`PanouEveniment.Arata(…, laEsc: true)`), fiindcă panoul l-a deschis chiar jucătorul. La o întâmplare trebuie ales.
+  - Esc sau clic dreapta: grupul merge mai departe (`PanouEveniment.Arata(…, laEsc: true)`), fiindcă panoul l-a deschis chiar jucătorul. La o întâmplare trebuie ales: acolo Esc deschide meniul jocului.
+- **Tabără unde ești** (`HartaSectorului.PopasLaLoc`; făcut, 25 decembrie 2026, în tura de noapte; propus de Claude): un clic pe locul unde stă grupul, dacă nu e un sat (podul eliberat, un loc fără nimic de făcut), deschide același fel de panou: „(Facem tabără aici.)”, cu prețul ei, sau „(Mergem mai departe.)”. Până atunci, după lupta de la pod trebuia să pornești și să apeși „Oprește”.
 - **Titlul** (`TitluDrum.cs`): „Spre Podul de piatră”, iar sub el „ziua 1 din 3 · lanuri”. Îl scrie banda, și cât e acoperită de o întâmplare.
 - **Lemnele** se văd sus, lângă monede. Întrebările panoului mic au tastele 1, 2, 3.
 - **Îndreptat la proba pasului** (25 decembrie 2026):

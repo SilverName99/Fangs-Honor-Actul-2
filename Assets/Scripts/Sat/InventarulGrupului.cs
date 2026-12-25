@@ -111,7 +111,14 @@ namespace FangsHonor.Sat
                 Refa();
                 return;
             }
-            if ((m_Foi.SeIntreaba || Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame) && m_Foi.LasaAlesul()) return;
+            bool dreapta = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
+            if ((m_Foi.SeIntreaba || dreapta) && m_Foi.LasaAlesul()) return;
+            // from the story's things they lead back to the group first, as the sign in the corner does (the button closes it all)
+            if (m_Foi.EPoveste && (dreapta || Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame))
+            {
+                m_Foi.Intoarce();
+                return;
+            }
             var inapoi = Inapoi;
             Inapoi = null;
             if (inapoi != null) inapoi();   // the book, opened, closes this one, over the same blurred screen

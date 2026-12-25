@@ -353,6 +353,9 @@ namespace FangsHonor.Sat
         readonly List<RectTransform> m_Patrate = new List<RectTransform>();
         SemneleZilei m_Semne;
 
+        /// <summary>A point of the screen is on one of the square buttons at the top right.</summary>
+        public bool PeButoane(Vector2 ecran) => m_Patrate.Exists(p => RectTransformUtility.RectangleContainsScreenPoint(p, ecran, null));
+
         /// <summary>While one talks (Act 1): the screen's buttons, the way back, the clock and the group are hidden.</summary>
         public void AscundeHud(bool da)
         {

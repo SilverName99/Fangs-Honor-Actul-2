@@ -599,10 +599,12 @@ Decis de autor:
   - Întâi bariera (doi orci și Aruncătorul), apoi un răgaz de o rundă, apoi palisada (Zdrobitorul și doi orci). Roderick și Bram aduc fiecare câte un orc în plus în fiecare val.
   - În răgaz te vindeci, folosești obiecte sau te retragi cu prada. Bariera căzută rămâne căzută și după o înfrângere.
   - Noaptea, cei din palisadă își pierd prima tură, iar grupul țintește mai prost.
-  - Lupta are fundalul ei, iar după victorie harta arată podul liber, ziua și noaptea.
+  - Lupta are fundalul ei, iar după victorie harta arată podul liber, ziua și noaptea. Noaptea, spatele e mai luminos decât la câmpie, ca la lună: se văd palisada, steagurile și podul (culorile, PROVIZORII).
+  - După „Continuă”, dacă grupul stă la pod, panoul garnizoanei se deschide singur (făcut, 25 decembrie 2026, în tura de noapte).
   - **Tăietura largă** lovește acum cu ×0,8 din daune, în loc de ×0,6.
 - **Lecția unchiului, la manechine** (făcut, 25 decembrie 2026, în tura de noapte; ideea unei abilități învățate printr-o luptă scurtă, cu un țel anume, e acceptată de autor pe 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Manechin/README.md`):
-  - După ce a vorbit cu Fratele Elian, Vale îl poate întreba pe unchiul, între 10 și 15. Durează patru ore, la locul de antrenament din Marginea satului, unde e înfipt și al doilea manechin.
+  - După ce a vorbit cu Fratele Elian, Vale îl poate întreba pe unchiul, între 10 și 15. Durează patru ore. Unchiul a înfipt două manechine pe drumul de lângă lan, dincolo de locul de antrenament: acolo se dă lupta. Vale vine cu viața și armura pe care le are atunci.
+  - Cât e amânată („Nu azi, unchiule.”, o lecție lăsată la mijloc, plecarea din Baum), sub monede stă iar pasul drumului mare; lecția rămâne în carte, de unde se poate prinde la loc.
   - Trei pași: Împunsătura, Lovitura cu scutul, apoi Tăietura largă, prin amândoi deodată. Manechinele nu lovesc, nu sângerează și nu cad; în lecție nu se folosesc obiecte.
   - Cine greșește lovitura aude de ce și mai încearcă. Cine pleacă înainte de sfârșit nu învață nimic, dar nici nu pierde cele patru ore; poate cere lecția altă dată.
   - Cine n-a făcut lecția învață Tăietura largă singur, după prima luptă câștigată pe drum.
@@ -629,7 +631,8 @@ Decis de autor:
   - **„Joc nou”** pune toată starea la început și duce la trezirea lui Vale. Dacă există o călătorie, întreabă întâi.
   - **Butonul „Meniu” din joc** deschide tabla agățată a Actului 1: „Continuă”, „Opțiuni”, „Meniul principal”, „Ieșire”. Satul și drumul stau cât e deschisă. Sub butoane scrie unde și când s-a salvat jocul ultima oară. Ultimele două butoane întreabă întâi: spun că jocul se salvează acum sau, pe drum și în tabără, ce se pierde.
   - **Opțiunile**: sunetul, în 10 trepte, și ecranul complet, ținute minte între porniri.
-  - **Rămâne de făcut**: meniul în timpul luptei.
+  - **Și în luptă, și la întâmplări** (făcut, 25 decembrie 2026, în tura de noapte): în luptă, un buton mic lângă ochi și Esc; cât e deschis, lupta stă pe loc, chiar și în mijlocul unei lovituri. Cu o abilitate aleasă, Esc doar o lasă din mână. La o întâmplare de pe drum și la garnizoană, tot Esc, iar unde se vede butonul „Meniu”, merge și el. Întâmplarea rămâne cum era.
+  - **În luptă, tastele 1–4** aleg abilitățile (făcut, 25 decembrie 2026, în tura de noapte); cifra stă pe colțul căsuței.
 - **Salvarea** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`):
   - **O singură călătorie, salvată singură**, doar în momente liniștite: după gândurile de la trezire, după o discuție care a schimbat ceva, după orice somn sau așteptare, la plecare și la sosire, în zorii taberei, după o înfrângere, la căderea podului și la ieșirea din joc, dacă grupul stă pe loc.
   - **Un drum întrerupt** se reia din zorii ultimei tabere, pe harta sectorului; grupul pornește după „Mai departe”.
@@ -667,7 +670,8 @@ Decis de autor:
   - **convoiul** are o plăcuță cu șase trepte; sub mouse, un cartonaș pune alături drumul grupului și zilele care rămân;
   - **în mers**, aceeași bandă pe hartă și pe drumul de aproape: cât mai e până la popas și până la capăt, pauză (Spațiu), ×2 și „Oprește”, de unde se poate face tabără, întoarce sau merge în alt loc;
   - **întâmplările** sunt scene ca în Actul 1: imaginea sus, caseta de dialog jos, fiecare alegere cu prețul ei și cu fața celui care o face. La pod, imaginea umple ecranul;
-  - **pagina etapei**: la capătul unui drum cu o noapte sau o luptă pe el, cartea se deschide pe locul unde am ajuns, cu ce a fost pe drum și cu cine pleacă acasă de acolo.
+  - **pagina etapei**: la capătul unui drum cu o noapte sau o luptă pe el, cartea se deschide pe locul unde am ajuns, cu ce a fost pe drum și cu cine pleacă acasă de acolo;
+  - **tabără unde ești** (făcut, 25 decembrie 2026, în tura de noapte): la podul eliberat și în locurile fără case, un clic pe locul unde stă grupul îți dă voie să rămâi acolo peste noapte, la orice oră.
 - **Chipul inventarului și al magazinului** (ales de autor din patru idei desenate, 24 decembrie 2026): **„Grupul în picioare”**. Sus, tot grupul în picioare, în fața locului unde e, cu cel ales un pas în față, în lumină, și cu locurile lui în jur; jos, o singură tavă de piele cu lucrul ales, rucsacul, ce nu e purtat, monedele și rațiile. Un lucru se trage direct pe omul care să-l poarte. La negustor, marfa stă pe scândură, mare, iar el în locul grupului. Desenele alese: `Surse/Interfata/inventar_idei/D/ecran.png` și `magazin.png`. **Făcut** pe 25 decembrie 2026, în tura de noapte: a luat locul dulapului.
 - **Inventarul, un singur ecran** (făcut, 25 decembrie 2026, în tura de noapte; **cerut de autor**, 24 decembrie; înfățișarea e **aleasă de autor**, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Interfata/README.md`):
   - omul ales are în jur cele cinci locuri și abilitățile active; sub fiecare om sunt viața și armura, iar când alegi o piesă, și cât s-ar schimba la el. În tavă: „ocupate / locuri”, monedele, echipamentul nepurtat și câte rații se fac. Încap șase oameni și cele două animale;
@@ -717,6 +721,7 @@ Decis de autor:
 - **Tot e PROVIZORIU, propus de Claude**: locurile, oamenii, ce spun, misiunile, prețurile. Numele sătucului și ale oamenilor sunt puse de probă din 25 decembrie 2026 și rămân de hotărât. Dacă arcașa vine cu grupul e doar un semn (`arcasa_vine`); în grup nu intră încă.
 - **Refăcut în stilul Actului 1** (cerut de autor, 19 decembrie 2026): zonele (ziua și noaptea) și oamenii, cu aceeași așezare. Harta sătucului a rămas, fiind deja în stilul hărții din Actul 1.
 - **Refăcut ca Baumul** (cerut de autor, 22 decembrie 2026; făcut, 25 decembrie 2026, în tura de noapte; imaginile și așezarea, **propuse de Claude**): harta e o câmpie goală cu șase piese puse peste ea (hanul, casa mesagerilor, grajdurile, țarcul, conacul, fântâna de la răscruce), ziua și noaptea. Cele cinci locuri de aproape sunt refăcute, iar hanul are o sală în care se intră, de la 6 la 23. Oamenii au treabă și ore: Berta mătură în curte până la 11, apoi e la tejghea; Tessa trage la țintă; Odo perie un cal; Frida aruncă grăunțe; Dobromir e în fața treptelor; seara, Odo și Tessa sunt în sală. Fiecare are portret în discuții, vesel, trist sau supărat, după ce spune (tabelul `chip=` din `Surse/Satuc/discutii.txt`). Muzica hanului se aude doar de la 11 la 23. Când intri într-un loc, oamenii și imaginea sunt cei de la ora la care ajungi, și în Baum: nimeni nu se mai stinge sub ochii tăi. Cum s-a făcut fiecare imagine: `Surse/Satuc/nou/README.md`. Cele de dinainte: `Surse/Satuc/vechi2/`.
+- **Capătul drumului, deocamdată** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**, PROVIZORIU): după darurile boierului, „Drumul mare, spre apus” arată o pictură cât ecranul, cu Vale, Finn și Fratele Elian plecând călare din Rast, în zori, și spune că jocul se oprește aici, iar călătoria rămâne salvată. Pictura apare doar când pleacă exact ei trei. Unde se termină cu adevărat bucata de jucat rămâne **de hotărât**.
 
 ## Evenimentele de pe drum
 

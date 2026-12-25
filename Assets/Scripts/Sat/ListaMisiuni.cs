@@ -101,7 +101,8 @@ namespace FangsHonor.Sat
 
         public static ListaMisiuni.Misiune Cu(string id) => Toate.FirstOrDefault(m => m.id == id);
 
-        /// <summary>A side mission begins: its step is pinned under the coins.</summary>
+        /// <summary>A side mission begins: its step is pinned under the coins. Null, or the name of none ("principala"): the
+        /// main road's again (the group sets out, or the side one is put off); the book can pin it back.</summary>
         public static void Prinde(string id)
         {
             var m = Cu(id);
@@ -123,6 +124,8 @@ namespace FangsHonor.Sat
                         || Povestea.Are("ajuns_satuc") || Povestea.Are("ajuns_pod") || Povestea.Are("pod_liber");
                 // walking to the hamlet right now, or to the bridge on the way to it
                 case "@merge": return Calatoria.Activa && Calatoria.Plan.spre != null && (Calatoria.Plan.spre.id == "satuc" || Calatoria.Plan.spre.id == "pod");
+                // away from Baum: walking, or stopped at another place of the sector
+                case "@departe": return Calatoria.Activa || (HartaSectorului.LoculGrupului ?? "baum") != "baum";
                 case "@ratii": return Grupul.Ratii >= Trebuie;
                 default: return Povestea.Are(s);
             }

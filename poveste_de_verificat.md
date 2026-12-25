@@ -194,7 +194,7 @@ Toate sunt propuse de Claude, din `_teste/revizie/runda2/c1_pod_si_lectie.md` ș
 - **Lupii lasă blăni, mistrețul carne și piele, orcii monede** · pagina de victorie · `Assets/Scripts/Sat/Prada.cs`.
 - **Negustorul din Baum și Berta cumpără blăni și piei, cu 3 monede** · „Mai mult nu dau nici pe a mea.”, „Bună de căptușit o manta.”, „Din asta ies două perechi de opinci.” · `Surse/Baum/dialoguri_prada.txt`, `Surse/Satuc/discutii.txt`.
 - **Negustorul din Baum, după ce podul e liber**: „Se trece iar peste podul de piatră. De-acum îmi vine și mie marfa pe drumul mare.” · la „Ce mai faceți?” (înainte spunea și atunci că drumul e închis) · `Surse/Baum/dialoguri.txt`.
-- **„Lecția unchiului”**, o misiune mică, și toate vorbele ei („bătătura unde o are un cosaș”, „Nu tare. Larg.”, „acum țăranul ajunge la doi”) · meniul unchiului, cartea și lecția · `Surse/Baum/dialoguri_lectie.txt`, `misiuni_baum.txt:210`, `Assets/Scripts/Sat/LectiaLuiRoderick.cs` · lecția e în joc și probată (pasul 2_03) · la gard, Vale spune că unchiul „a mai înfipt unul”, dar imaginea locului de antrenament arată tot un singur manechin · altă variantă: fără misiune, doar rândul din meniu.
+- **„Lecția unchiului”**, o misiune mică, și toate vorbele ei („bătătura unde o are un cosaș”, „Nu tare. Larg.”, „acum țăranul ajunge la doi”) · meniul unchiului, cartea și lecția · `Surse/Baum/dialoguri_lectie.txt`, `misiuni_baum.txt:210`, `Assets/Scripts/Sat/LectiaLuiRoderick.cs` · lecția e în joc și probată (pasul 2_03) · lecția e lângă lan, nu la gardul cu un singur manechin: „Trece de manechinul nostru și se oprește abia pe drumul de lângă lan: acolo a înfipt alte două, unul lângă altul.” · departe de Baum, fără lecție, cartea zice „Am plecat fără lecție. Manechinele mai așteaptă, în Baum.” · altă variantă: fără misiune, doar rândul din meniu.
 - **„Manechin de paie”**, numele țintei din lecție · alte variante: „Manechin”, „Omul de paie”.
 - **Cine pleacă fără lecție învață Tăietura largă după prima luptă câștigată**; cu unchiul în grup, i-o arată el · vestea de după luptă · altă variantă: n-o mai învață.
 
@@ -287,3 +287,13 @@ Toate sunt propuse de Claude. Niciun nume și niciun fapt nou: patru rânduri ca
 - **Unchiul, după prima luptă fără lecție**: „Larg, băiete: când vin doi, o tragi prin amândoi. Ce nu ți-am arătat eu la manechin, ți-a arătat drumul.” · panoul „După luptă”, cu unchiul în grup · `Assets/Scripts/Sat/LectiaLuiRoderick.cs:65` · înainte: „Prin amândoi. […] ți-au arătat ăștia.”, dar prima luptă de pe drum e de obicei cu un singur mistreț.
 - **Vale, singur, în același loc**: „nu mai împungea, tăia larg, cât pentru doi” · același fișier, `:66` · înainte: „prin doi deodată”.
 - **Primul pas**: „Îi spun Fratelui Elian despre vis.” · pergamentul de sub monede și cartea · `Surse/Baum/misiuni_baum.txt:30` · înainte: „Îi spun Fratelui Elian.”, fără să spună ce.
+
+### Capătul drumului și lecția (pasul 4_01, 25 decembrie 2026)
+
+Toate sunt propuse de Claude. Niciun nume nou.
+
+- **Unde se oprește jocul, deocamdată**: „Deocamdată, jocul se oprește aici. Călătoria rămâne salvată.”, cu un singur răspuns, „(Mai rămânem la Rast.)” · la Rast, pe „Drumul mare, spre apus”, după darurile boierului · `Assets/Scripts/Sat/SatNavigare.cs`, `AiciSeOpreste` · **sfârșitul adevărat al bucății de jucat îl hotărăști tu**: la plecarea din Rast sau după visul lucid.
+- **Pictura plecării**: Vale și Finn pe zimbrac, Fratele Elian pe cal, în zori, spre munți · același loc, doar când pleacă exact ei trei · `Assets/Resources/Evenimente/mari/plecarea_din_rast.png`; cum e făcută, în `Surse/Revizie25dec/evenimente/README.md`.
+- **Unchiul, despre lecție**: replica lui Vale cu cele două manechine de lângă lan e schimbată la „Lecția unchiului”, mai sus.
+- **După o retragere de la pod**: „Ne tragem înapoi de la pod, cu ce am luat.” · pagina luptei · `Assets/Scripts/Sat/TextePod.cs` · înainte: „…înapoi pe malul nostru”, deși nu trecuseră podul.
+- **La podul eliberat**: „Podul e liber: drumul mare e deschis. Până seara mai avem 9 ore și trei sferturi.”, cu „(Facem tabără aici.)” și „(Mergem mai departe.)” · un clic pe pod, când grupul e acolo · `Assets/Scripts/Sat/HartaSectorului.Foaia.cs`, `PopasLaLoc`.

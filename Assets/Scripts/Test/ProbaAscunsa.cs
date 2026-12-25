@@ -626,6 +626,15 @@ namespace FangsHonor.Test
                 yield return Captura("sub_mouse");
             }
 
+            // the game's menu, over a fight that stands still for it
+            yield return Apasa(Key.Escape);
+            yield return Cadre(30);
+            yield return Captura("lupta_meniul");
+            bool sta = MeniulJocului.Deschis != null && Time.timeScale == 0f;
+            yield return Apasa(Key.Escape);
+            yield return Cadre(5);
+            Judeca("the menu in a fight", !sta ? "Esc did not open it over a fight standing still" : MeniulJocului.Deschis != null || Time.timeScale == 0f ? "after it the fight does not go on" : null);
+
             yield return Apasa(Key.F3);
             yield return Cadre(10);
             yield return Captura("F3");

@@ -10,7 +10,7 @@
 # Formatul (un text e ales după stare: primul care ține; gol la <când> = oricând):
 #   misiune=<id>|<titlul>|<despre ce e>|<1 = principală>|<capitolul, sau omul și locul>
 #   pas=<misiune>|<ce e de făcut>|<semnele care îl bifează, toate>|<id>|<doar când: altfel pasul nu există>
-#     semnele @plecat (pe drum spre Rast sau mai departe), @merge (chiar acum pe drum spre Rast sau spre pod) și @ratii (rații cât cere drumul mare) sunt stări ale jocului
+#     semnele @plecat (pe drum spre Rast sau mai departe), @merge (chiar acum pe drum spre Rast sau spre pod), @departe (nu în Baum: pe drum sau oprit în alt loc) și @ratii (rații cât cere drumul mare) sunt stări ale jocului
 #   acum= / facut= / sfat= / ajutor= / unde= / cine=<misiune>/<pas>|<când>|<textul>
 #     acum: pasul, cât e de făcut; facut: după; sfat: sub el, în carte; ajutor: vorba jocului; unde: pe pergamentul de sub
 #     monede; cine: omul la care duce acum (semnul de peste el)
@@ -212,7 +212,9 @@ misiune=lectia|Lecția unchiului|Unchiul zice că am bătătura unui cosaș, nu 
 pas=lectia|Merg cu unchiul la manechin.|taietura_larga|manechin
 facut=lectia/manechin|semn=lectie_facuta|Patru ore la manechin. Acum ajung la doi dintr-o lovitură.
 facut=lectia/manechin||Am învățat-o pe drum, într-o luptă adevărată.
+sfat=lectia/manechin|stare=@departe|Am plecat fără lecție. Manechinele mai așteaptă, în Baum.
 sfat=lectia/manechin||De la zece e la biserică, după-amiaza la tavernă. Ne trebuie patru ore de lumină, deci pornim cel târziu pe la trei.
+unde=lectia/manechin|stare=@departe|La întoarcere, în Baum.
 unde=lectia/manechin|ora=10-14|E în biserică.
 unde=lectia/manechin|ora=14-15|E la tavernă.
 unde=lectia/manechin||De la 10, în biserică.

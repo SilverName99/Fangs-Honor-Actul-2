@@ -275,10 +275,32 @@ namespace FangsHonor.Sat
             var v = string.IsNullOrEmpty(t.vedere) ? null : Gaseste(t.vedere);
             if (v == null)
             {
-                interfata?.Mesaj(t.nume, "Până acolo e cale lungă.");
+                // the great road, once the lord has given them the animals: for now the game stops here
+                if (t.loc == "apus" && Povestea.Are("animale") && interfata != null) StartCoroutine(AiciSeOpreste(t));
+                else interfata?.Mesaj(t.nume, "Până acolo e cale lungă.");
                 return;
             }
             Schimba(v, t, true);
+        }
+
+        // For now the game stops here (its true end is the author's to choose): told over the painting of the group riding away
+        // (Resources/Evenimente/mari), in the interface's own words. On the painting are Vale and Finn on the zimbrac and Brother
+        // Elian on the horse: with anybody else in the group, or once the archer has given her word to come, the words stand
+        // alone. The red lock is in the zimbrac's mane if the player left it there (a sign of the scene at the pen)
+        IEnumerator AiciSeOpreste(TintaSat t)
+        {
+            bool ceiTrei = Lupta.Grupul.Membri.Count == 3 && Lupta.Grupul.InGrup("Finn") && Lupta.Grupul.InGrup("Fratele Elian") && !Povestea.Are("arcasa_vine");
+            var e = new Calatoria.Eveniment
+            {
+                id = !ceiTrei ? "-" : Povestea.Are("suvita_lasata") ? "plecarea_din_rast_suvita" : "plecarea_din_rast",
+                titlu = t.nume,
+                text = "Deocamdată, jocul se oprește aici. Călătoria rămâne salvată.",
+                optiuni = { new Calatoria.Optiune { text = "(Mai rămânem la Rast.)" } }
+            };
+            if (Salvare.SePoate) Salvare.Acum("where the game stops for now");   // (what the panel says is so)
+            var p = PanouEveniment.Arata(interfata.Panza, interfata.tema, e, false, true);
+            while (p != null && !p.Gata) yield return null;
+            if (p != null) Destroy(p.gameObject);
         }
 
         public void Inapoi()
