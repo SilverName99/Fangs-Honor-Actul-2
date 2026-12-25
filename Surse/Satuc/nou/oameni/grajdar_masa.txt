@@ -1,19 +1,89 @@
-# Bătrânul Odo la masa cea lungă din sala hanului, seara: șade în spatele mesei, cu vatra în dreapta lui, ceva mai în
-# spate, și lumânarea în față. Tăblia îi acoperă mijlocul, așa că din desenul lui în picioare pleacă doar coapsele;
-# picioarele și scaunul sunt sub masă, în umbră. Ține locul imaginii din plan (M33, văzut din spate), care se poate face
-# doar generând.
-# Se face cu:  python Tools/img/om_la_loc.py Surse/Satuc/oameni/grajdar.png grajdar_masa.png --reteta grajdar_masa.txt
-# fără perie și fără căpăstrul care atârnă sub masă
-sterge=535,560 760,560 760,860 540,860 530,620|1
-scoate_randuri=763,1070
+# Bătrânul Odo la cină, în sala hanului: șade în spatele mesei, aplecat peste strachină, cu lingura în pumn și cu brațul
+# celălalt întins pe masă; vatra e în dreapta lui, ceva mai în spate, iar lumânarea în față.
+# E alcătuit numai din desenul lui (Surse/Satuc/oameni/grajdar.png), fără nicio generare. Punctele sunt cele din desen;
+# strachina și marginea mesei vin din zonă, prin rândul primplan= din han_sala_nou.txt.
+# Se face cu:  python Tools/img/om_din_bucati.py Surse/Satuc/nou/oameni/grajdar_masa.txt grajdar_masa.png --cifre
+panza=900,1160
+muta=60,60
+
+# umbra brațelor pe masă
+bucata=umbra_brate|gol
+curea=112,534 160,544 230,541 300,537|15|22,12,8
+topeste=4.5|0.7
+bucata=umbra_brate_2|gol
+curea=510,540 556,546 590,539|13|22,12,8
+topeste=4|0.7
+
+# șorțul de sub masă, din jumătatea lui dreaptă și din oglinda ei
+bucata=sort|Surse/Satuc/oameni/grajdar.png
+decupaj=385,585 500,585 508,610 514,640 524,690 534,760 537,775 385,775|1
+pus=0,0
+ca_bucata=sort_st|sort
+oglinda=1
+pus=20,0
+
+# picioarele și cizmele, sub masă
+bucata=picioare|Surse/Satuc/oameni/grajdar.png
+decupaj=150,1076 620,1076 620,1360 150,1360|1
+pus=0,-307
+
+# trupul, aplecat spre strachină: umerii mai jos și mai aproape de noi
+bucata=trup|Surse/Satuc/oameni/grajdar.png
+decupaj=60,215 270,190 330,180 460,205 640,215 640,600 60,600|1
+sterge=270,-10 480,-10 480,214 440,221 425,232 400,236 370,226 346,206 331,190 318,188 306,214 270,214|1
+sterge=108,492 118,484 143,481 163,478 178,482 187,491 193,501 198,509 207,520 228,546 252,572 290,602 290,640 100,640|0.8
+sterge=532,517 545,509 560,505 575,506 582,518 600,560 640,610 516,610 507,565 505,541 519,528|0.8
+plasa=70,200 170,200 270,200 385,200 480,200 600,200 / 70,232 170,232 270,232 385,232 480,232 600,232 / 70,262 170,262 270,262 385,262 480,262 600,262 / 70,300 170,300 270,300 385,300 480,300 600,300 / 70,350 170,350 270,350 385,350 480,350 600,350 / 70,420 170,420 270,420 385,420 480,420 600,420 / 70,507 170,507 270,507 385,507 480,507 600,507 / 70,600 170,600 270,600 385,600 480,600 600,600 > 54.25,262 159.25,262 264.25,262 385,262 484.75,262 610.75,262 / 51.1,290 157.1,290 263.1,290 385,290 485.7,290 612.9,290 / 51.1,315 157.1,315 263.1,315 385,315 485.7,315 612.9,315 / 54.25,344 159.25,344 264.25,344 385,344 484.75,344 610.75,344 / 57.4,380 161.4,380 265.4,380 385,380 483.8,380 608.6,380 / 63.7,436 165.7,436 267.7,436 385,436 481.9,436 604.3,436 / 70,507 170,507 270,507 385,507 480,507 600,507 / 70,600 170,600 270,600 385,600 480,600 600,600
+
+# brațul celălalt, întins pe masă, pe după strachină
+bucata=brat_dr|Surse/Satuc/oameni/grajdar.png
+decupaj=572,460 579,463 581,478 588,490 588,505 580,515 584,535 587,550 594,575 601,600 607,625 615,645 624,665 634,683 645,700 654,712 656,725 660,745 662,758 655,750 645,738 630,726 615,724 613,730 612,740 610,755 605,765 595,765 589,757 590,742 592,728 588,714 584,700 582,688 585,675 575,655 560,632 545,612 528,592 518,570 508,555 506,538 503,520 507,500 520,488 540,478 560,466|0.6
+pus=6,14|0.92|-104|552.0,497.0
+umbra=-3,10|8|0.45
+
+# lingura, prinsă între degete
+bucata=lingura|gol
+curea=363,409 393,447 415,489 429,535|8|150,132,112
+umbra=-3,6|4|0.35
+
+# brațul drept, cu lingura: cotul pe marginea mesei, pumnul deasupra strachinii
+bucata=brat_st|Surse/Satuc/oameni/grajdar.png
+decupaj=97,452 104,443 120,439 140,439 160,446 180,454 193,463 200,459 207,478 204,492 199,508 205,522 213,540 225,553 240,568 254,582 266,594 275,600 292,603 302,612 316,620 327,628 335.5,639 341,630 344,625 347,627 354,634 362,640 363,647 357,650 349,647 354,656 356,667 353,678 347,680 341,676 335,675 331,682 323,682 319,687 313,692 304,692 299,697 290,696 281,690 272,682 262,672 250,660 240,648 228,634 215,624 200,612 186,602 172,590 158,578 143,562 133,547 125,533 115,524 103,517 93,505 91,490 93,470|0.6
+pus=-2.0,4.0|0.95|50|150.0,488.0
+umbra=2,14|10|0.5
+
+# capul, plecat peste strachină, cu ochii în ea
+bucata=cap|Surse/Satuc/oameni/grajdar.png
+decupaj=262,-20 500,-20 500,150 470,180 452,205 440,219 424,229 400,230 372,222 352,206 340,190 332,170 326,162 318,178 296,182 290,140 262,120|1.2
+umple=377,120.5 381,115.6 388,113 396,113 402,117 402,121.5 395,122.5 386,122.5|176,107,76|0.9
+umple=428,117 433,113.6 441,113 448,116 453,122.5 446,122.5 437,122|162,97,69|0.9
+linie=381,117.6 388,116 396,116.6|2.4|1.14
+linie=434,116.8 441,115.6 447,117.6|2.2|1.12
+linie=376,121 384,123.4 393,123.8 402,122|1.6|0.25
+linie=428,118.5 436,122.6 445,123.6 454,123.5|1.6|0.25
+intoarce_cap=384,113|79,103|5,28|428,149|14|16
+pus=6,82|1.06|-6|384,140
+umbra=0,26|13|0.55
+
+# creștetul căciulii, neaplecat, ca lâna să nu se întindă
+bucata=crestet|Surse/Satuc/oameni/grajdar.png
+decupaj=300,-10 380,-20 440,0 462,52 452,56 441,41 425,37 404,36 385,38 366,47 346,58 330,70 318,84 300,90 280,100 272,60|3.5
+pus=6,82|1.06|-6|384,140
+
+# urechea, cu marginea căciulii de deasupra ei, coborâtă odată cu capul
+bucata=ureche|Surse/Satuc/oameni/grajdar.png
+decupaj=297,88 312,77 330,69 348,64 357,84 347,95 339,103 337,112 343,124 341,140 337,154 330,162 320,160 312,152 306,140 301,128 297,110|2.2
+pus=6,110|1.06|-6|384,140
+
+gata
 # lumina: vatra dintr-o parte și din spate, foarte caldă; din față, doar atât cât dă lumânarea
 lumina=0.92,-0.15,0.5|255,186,112|0.60|112,88,82|0.12
 contur=1.0,-0.2|255,176,96|9|0.7
 # sub tăblia mesei e umbră
-loc_luminat=0,700 752,700 752,1040 0,1040|0.45|40
+loc_luminat=0,760 900,760 900,1160 0,1160|0.45|40
 nuanta=1.10,0.92,0.76
 saturatie=0.96
 expunere=0.82
 ascute=0.2
 # scaunul de sub el: unul dintre scaunele sălii, în umbra mesei
-adauga=Surse/Satuc/nou/zone/han_sala.png|661,930 746,917 803,955 803,968 800,1010 770,1010 767,980 698,984 696,1010 668,1010 664,985 661,968|372,884|2.3,2.4|0|0.5
+adauga=Surse/Satuc/nou/zone/han_sala.png|661,930 746,917 803,955 803,968 800,1010 770,1010 767,980 698,984 696,1010 668,1010 664,985 661,968|432,944|2.3,2.4|0|0.5

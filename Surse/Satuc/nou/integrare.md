@@ -30,6 +30,7 @@ Tot ce e mai jos e „propus de Claude”. Cifrele de așezare sunt citite de pe
 | `desen_din_zi.py` | spune dacă o imagine e moale (`--proba`) și limpezește o noapte moale cu desenul mărunt al zilei ei | proba, la fiecare imagine nouă; nopțile casei mesagerilor și ale grajdurilor |
 | `toamna.py` | trece copacii verzi în toamnă, pâlc cu pâlc, sub ceață; noaptea, pe jumătate | țarcul, ziua și noaptea |
 | `om_la_loc.py` | aduce un om desenat la locul lui, după o rețetă: haine schimbate, un braț mutat, lumina locului; întregește un animal scos dintr-o imagine; face și emoțiile portretelor | oamenii, animalele, portretele (partea 7) |
+| `om_din_bucati.py` | alcătuiește o poză nouă a unui om din bucăți din desenele lui: capul dintr-unul, picioarele din altul, un braț îndoit, trupul aplecat, capul întors | Tessa trage la țintă, Frida aruncă grăunțe, Odo mănâncă (partea 7) |
 | `previzualizare_loc.py` | arată un loc cum îl arată jocul la o oră și cu anumite semne ale poveștii: fundalul, oamenii, umbrele, noaptea, ce stă în fața lor | așezarea oamenilor; `planse/*_cu_oameni.png` |
 
 Câte un paragraf pentru fiecare e în `Tools/README.md`, la „Satul (Baum)”.
@@ -379,24 +380,25 @@ Când o noapte o înlocuiește pe alta, una se stinge în timp ce cealaltă se a
 
 Îndreptarea, în `LateUpdate`: imaginea de deasupra păstrează `n × ponderea ei`, iar cea de dedesubt primește `n × ponderea ei / (1 − n × ponderea celei de deasupra)`. Noaptea obișnuită e dedesubt, iar varianta, deasupra. Socotit pe imagini, cu asta cerul nu mai sare deloc.
 
-## 7. Oamenii și portretele (etapa 4)
+## 7. Oamenii și portretele (etapa 4, două runde)
 
-Scris pe 25 decembrie 2026. Tot ce urmează e propus de Claude. **Fiecare nume (Dobromir, Berta, Bătrânul Odo, Frida, Tessa, Dâmb, Zăbavă) e o propunere a echipei de poveste**, nu o hotărâre a autorului.
+Scris pe 25 decembrie 2026, după runda 2. Tot ce urmează e propus de Claude. **Fiecare nume (Dobromir, Berta, Bătrânul Odo, Frida, Tessa, Dâmb, Zăbavă) e o propunere a echipei de poveste**, nu o hotărâre a autorului.
 
-Nu s-a generat nicio imagine: sunt desenele de acum ale oamenilor, aduse la treabă, în lumina locului și la culorile Baumului din unealtă (`Tools/img/om_la_loc.py`, câte o rețetă `.txt` lângă fiecare). Cele șase specificații au fost citite fără erori de `sat_imagini.py`, într-un folder de lucru; în Unity nu s-a încercat nimic.
+Nu s-a generat nicio imagine: sunt desenele de acum ale oamenilor, aduse la treabă, în lumina locului și la culorile Baumului din unealtă (`Tools/img/om_la_loc.py`; trei poze, din bucăți, cu `om_din_bucati.py`; câte o rețetă `.txt` lângă fiecare). Cele șase specificații au fost citite, tot după runda 2, fără erori de `sat_imagini.py`, într-un folder de lucru; în Unity nu s-a încercat nimic.
 
 ### 7.1 Imaginile de copiat
 
 | Din `Surse/Satuc/nou/` | În | Nr. din plan |
 |---|---|---|
 | `oameni/hangita_matura.png` | `Surse/Satuc/oameni/`, cu același nume | M27 |
-| `oameni/arcasa_tinte.png` | la fel | ține locul lui M28 (Tessa trăgând cu arcul), care se poate doar genera: `generate/lot_oameni/lot.txt` |
+| `oameni/arcasa_tinte.png` | la fel | M28: Tessa trage la țintă |
 | `oameni/grajdar_tesala.png`, `crescatoare_gard.png`, `boier_trepte.png` | la fel | M29, M30, M31 |
 | `oameni/hangita_tejghea.png` | la fel | M32 |
-| `oameni/grajdar_masa.png`, `arcasa_vatra.png` | la fel | în locul lui M33 și M34 |
+| `oameni/grajdar_masa.png`, `arcasa_vatra.png` | la fel | M33 (văzut din față, nu din spate) și în locul lui M34 |
 | `oameni/cal_arcasa.png` | la fel | în plus: calul Tessei, la bară |
 | `oameni/murg_sa.png` | la fel | în locul lui M36: șaua și pătura, puse peste murgul din imagine |
-| `oameni/zimbrac_tanar.png`, `zimbrac_inseuat.png` | la fel | desenele autorului, copii neatinse |
+| `oameni/zimbrac_tanar_tarc.png`, `zimbrac_inseuat_tarc.png` | la fel | zimbracii autorului, în lumina țarcului: ei sunt în `tarc_nou.txt` |
+| `oameni/zimbrac_tanar.png`, `zimbrac_inseuat.png` | la fel | desenele autorului, neatinse: din ele pornesc cele două de mai sus |
 | `portrete/*.png` (14) | `Surse/Satuc/portrete/`, cu același nume | M37–M50 |
 
 - **M35 și M51 (al șaselea om) nu există**: anexa de poveste n-are un al șaselea om în sătuc.
@@ -417,6 +419,8 @@ Rândurile întregi (`personaj=`, `umbra_om=`, `vorbeste=`) sunt în fișierele 
 | | la masa cea lungă, în sală | 19–21 | `grajdar_masa.png` |
 | Frida | în țarc, în spatele gardului | 6–19 | `crescatoare_gard.png` |
 | Dobromir | pe alee, în fața treptelor | 8–20 | `boier_trepte.png` |
+
+**Schimbate în runda 2**, față de prima: Tessa la ținte și conturul barei calului (`posta_nou.txt`); Frida, zimbracii și scândura de sus a porții (`tarc_nou.txt`); Odo la masă și muchia mesei (`han_sala_nou.txt`). Omul și rândul `primplan=` din fața lui merg împreună: nu se ia unul fără celălalt.
 
 Orele sunt cele din plan. În anexa de poveste, programul e altul (`anexa_poveste.md`): dacă rămâne al ei, se schimbă doar cifrele din `personaj=` și din `program.txt`.
 
@@ -446,6 +450,8 @@ Rândurile sunt scrise să meargă și azi (boierul pune deodată `animale`, `ca
 | înainte de dar | zimbracul tânăr, slobod, 5–21 | murgul din imagine, fără șa |
 | făgăduit (doar cu c5) | înșeuat, la poartă, la orice oră (`zimbrac_legat`) | șaua pe murg (`murg_sa`); Odo rămâne până la 21 |
 | primit | același, cu numele lui (`damb`), până pleacă grupul | iar fără șa |
+
+Amândoi zimbracii sunt copiile în lumina țarcului (`*_tarc.png`). Dacă se vor chiar desenele autorului, locul și mărimea lor sunt scrise în `tarc_nou.txt`, deasupra rândurilor.
 
 Când intră c5:
 1. se scot de sub `#` cele două rânduri `vorbeste=` din `tarc_nou.txt` (`zimbrac_legat`, `damb`);
@@ -480,7 +486,8 @@ Apoi `python Tools/img/portrete_dialog.py`. Id-urile sunt cele ale discuțiilor 
 
 - `anexa_poveste.md:825`: haina lui Dobromir nu mai e verde, cu brâu roșu, ci **albastră, cu găitane de fir auriu, brâu ocru și rombul regatului pe piept** (răspunsul recomandat din revizia de stil: e omul regelui).
 - `anexa_poveste.md:851`: basmaua Fridei nu mai e roșcată, ci **albastru-cenușie, spălăcită**, ca șorțul (cerut de autor: să nu aducă a Miriam și a Agnes).
-- Replica Tessei din `discutii.txt` („Când ne vede, coboară arcul.”) se potrivește cu poza de acum. Odo „perie un cal murg”: la fel.
+- Discuția Tessei din `discutii.txt` („Tessa trage cu arcul în țintele de paie […] Când ne vede, coboară arcul.”) se potrivește acum întocmai cu poza. Odo „perie un cal murg”: la fel.
+- `discutii.txt:53`, Frida: textul o pune „cu găleata de grăunțe în brațe”; în poză, găleata îi atârnă de braț, iar cu cealaltă mână aruncă grăunțe. S-ar potrivi „cu găleata de grăunțe pe braț”.
 - **Berta, Odo și Tessa, în sală**, spun aceleași discuții ca afară. Câte o primă replică de seară ar fi mai bună (la Berta s-a cerut deja, 6.6).
 
 ### 7.7 De privit în Unity, după ce intră
@@ -488,6 +495,8 @@ Apoi `python Tools/img/portrete_dialog.py`. Id-urile sunt cele ale discuțiilor 
 1. **Umbra de sub tălpi**, ziua și noaptea, la fiecare; la cei din spatele gardului se vede printre scânduri.
 2. **Șaua de pe murg** (`murg_sa`): stă la pixel peste calul din imagine. Dacă ziua grajdurilor se mută sau se redimensionează, se face din nou, cu rețeta ei.
 3. **La 19**: Odo și Tessa dispar de afară și apar în sală; niciodată în amândouă.
-4. **Sala, la 20**: tăblia mesei trece peste mijlocul lui Odo, tejgheaua peste Berta. Desenul lui Odo e făcut din două bucăți, cu mijlocul gol exact sub tăblie, deci nu se mută și nu se mărește: s-ar vedea tăietura. Berta e desenată întreagă.
-5. **Calul Tessei**: bara trece peste picioarele lui.
-6. **Portretele**, lângă Vale: aceeași mărime ca oamenii din Baum.
+4. **Sala, la 20**: brațele lui Odo stau pe tăblie, iar lingura îi intră în strachină; tejgheaua trece peste Berta. Odo e potrivit la pixel cu masa, deci nu se mută și nu se mărește. Berta e desenată întreagă.
+5. **Calul Tessei**: picioarele se opresc chiar în lemnul barei, fără gol deasupra lui.
+6. **Tessa la ținte**: săgeata arată spre ținta din dreapta. Imaginea ei cuprinde și arcul, deci locul de apăsat e mai lat decât ea; nu ajunge la tabla mesagerilor.
+7. **Țarcul**: grăunțele Fridei cad prin fața ierbii și pe după scândurile gardului; între zimbracul înșeuat și poartă nu se vede iarbă.
+8. **Portretele**, lângă Vale: aceeași mărime ca oamenii din Baum, iar toți sunt întorși spre el.

@@ -4,7 +4,7 @@ Cerut de autor pe 22 decembrie 2026: „Vreau să recreezi satul, dar în stilul
 
 Aici se strânge tot ce se face pentru sătucul nou. **Nimic de aici nu e încă în joc**: sursele vii ale sătucului (`Surse/Satuc/*.txt` și imaginile de lângă ele) sunt neatinse. Ce are de schimbat pasul care pune sătucul în joc e în `integrare.md`.
 
-**Unde s-a ajuns (25 decembrie):** hanul cap-coadă și hangița (etapa 1); harta cu toate cele șase piese ale ei, ziua și noaptea (etapa 2); cele cinci locuri de aproape, ziua și noaptea, și sala hanului (etapa 3); oamenii la treabă, animalele și portretele (etapa 4). Imaginile sunt gata; urmează punerea în joc („Ce urmează”, la sfârșit). De văzut întâi: `planse/harta_zi.png` și `planse/harta_noapte.png`, sătucul întreg deasupra Baumului; `planse/30_toate_locurile.jpg`, toate locurile lui lângă ale Baumului; `planse/*_cu_oameni.png` și `planse/43_in_dialog.jpg`, oamenii la locurile lor și în dialog.
+**Unde s-a ajuns (25 decembrie):** hanul cap-coadă și hangița (etapa 1); harta cu toate cele șase piese ale ei, ziua și noaptea (etapa 2); cele cinci locuri de aproape, ziua și noaptea, și sala hanului (etapa 3); oamenii la treabă, animalele și portretele (etapa 4, două runde). Imaginile sunt gata; urmează punerea în joc („Ce urmează”, la sfârșit). De văzut întâi: `planse/harta_zi.png` și `planse/harta_noapte.png`, sătucul întreg deasupra Baumului; `planse/30_toate_locurile.jpg`, toate locurile lui lângă ale Baumului; `planse/*_cu_oameni.png` și `planse/43_in_dialog.jpg`, oamenii la locurile lor și în dialog.
 
 - `satuc_nou.txt` așezarea hărții: locurile, piesele, fumul, luminile de seară · `satuc_nou.aranjare.txt` drumurile oamenilor și găinile
 - `han_nou.txt`, `posta_nou.txt`, `grajduri_nou.txt`, `tarc_nou.txt`, `conac_nou.txt`, `han_sala_nou.txt` locurile de aproape: orele fiecărei imagini, ce se apasă, oamenii, focul și luminile
@@ -990,39 +990,58 @@ python Tools/img/sat_imagini.py N/x_nou.txt <folder de lucru>
 - **Surul de după 21** a fost schimbat și el, deși nu se ceruse: altfel, la 21, ar fi părut alt cal.
 - **Toamna țarcului**: două pâlcuri rămân verde-închis, iar pâlcul din mijloc, pe jumătate în ceață, e trecut doar pe jumătate, ca să nu fie singurul verde. Copacii din stânga erau deja de toamnă.
 
-## Etapa 4: oamenii și portretele (25 decembrie 2026)
+## Etapa 4: oamenii și portretele (25 decembrie 2026, două runde)
 
 ### Pe scurt
 
-- **Cei cinci oameni ai sătucului sunt la treabă**, fiecare în lumina locului lui, cu orele și umbra lui. Berta, Odo și Tessa au și o poză de seară, în sala hanului. Calul Tessei stă la bară, murgul își primește șaua, iar zimbracii sunt desenele autorului, neatinse.
+- **Cei cinci oameni ai sătucului sunt la treabă**, fiecare în lumina locului lui, cu orele și umbra lui: Berta mătură pragul, Tessa trage la țintă, Odo țesală murgul, Frida aruncă grăunțe zimbracilor, Dobromir așteaptă în fața treptelor. Berta, Odo și Tessa au și o poză de seară, în sala hanului. Calul Tessei stă la bară, murgul își primește șaua, iar zimbracii sunt cei desenați de autor.
 - **Paisprezece portrete**, în cadrul și în lumina celor din Actul 1: Tessa 5, Dobromir 3, Berta, Odo și Frida câte 2.
-- De văzut întâi: `planse/*_cu_oameni.png` (locurile, cum le arată jocul) și `planse/43_in_dialog.jpg` (portretele în dialog, lângă Vale).
-- **0 credite din 24.** Când a început etapa se duseseră deja 213,75 din cele 871, ale tuturor echipelor, iar sarcina oprește generările la 190. De aceea toate pozele sunt desenele de acum ale oamenilor, aduse la treabă din unealtă. Câștigul: fețele și hainele sunt sigur ale lor.
-- **O singură poză din plan lipsește: Tessa trăgând cu arcul** (M28). Se poate face doar generând (1 credit); lotul e gata, în `generate/lot_oameni/lot.txt`. Până atunci stă lângă ținte cu arcul coborât, cum spune și discuția ei: „Când ne vede, coboară arcul.”
+- **Runda 2, după judecată**: Tessa, Frida și Odo la masă au primit poze de lucru, soarele bate din partea bună pe Odo și pe Dobromir, zimbracii stau în lumina turmei, Tessa privește spre Vale în dialog, iar pielea Fridei nu mai pare trecută printr-un filtru.
+- De văzut întâi: `planse/44`, `45` și `46_dupa_judecata_*.jpg` (înainte și acum), apoi `planse/*_cu_oameni.png` (locurile, cum le arată jocul) și `planse/43_in_dialog.jpg` (portretele lângă Vale).
+- **0 credite din 24, în amândouă rundele.** Sarcina oprește generările când s-au dus 190 din cele 871, ale tuturor echipelor; pragul era trecut de la început (213,75). De aceea toate pozele sunt făcute din unealtă, numai din desenele oamenilor. Câștigul: fețele și hainele sunt sigur ale lor.
+
+### Runda 2: ce a cerut judecata etapei 4 și ce s-a făcut
+
+Neatinse, fiindcă au fost acceptate: Berta (amândouă pozele), Tessa la vatră, șaua murgului, portretele Bertei, ale lui Odo și ale lui Dobromir.
+
+| Ce a cerut | Ce s-a făcut |
+|---|---|
+| **Tessa** să tragă spre țintele din stânga, nu să stea cu fața la noi (M28) | trage: arcul întins, o săgeată pe coardă, ochii la țintă. Poza e alcătuită din două desene ale ei: capul, cosița, spatele, tolba și mâna de pe coardă sunt din desenul de la tabără, iar arcul, brațul, pantalonii și cizmele, din cel din sătuc. Credit: 0, nu 1 |
+| **Frida** să lucreze, nu să ne zâmbească | aplecată spre turmă, lasă să-i curgă grăunțe din pumn, cu găleata pe celălalt braț și cu ochii la ele. Cârja a ieșit: o ținea chiar mâna care aruncă acum |
+| **Odo, la masă**, părea un bust pus pe tăblie (M33) | mănâncă: aplecat peste strachină, cu lingura în pumn și cu celălalt braț întins pe masă. Muchia mesei (`primplan=`) e trasă din nou, ca brațele să stea pe tăblie. Rămâne deci în sală |
+| **Odo, la grajduri, și Dobromir**: luminați din stânga, deși acolo soarele bate din dreapta | întorși spre soarele locului (cifrele, mai jos) |
+| **Calul Tessei**: picioarele dispăreau înainte de lemnul barei; pătura, prea tare colorată | conturul barei e tras din nou, chiar pe muchia lemnului; pătura e potolită, iar dunga de apus de pe crupă, stinsă |
+| **Zimbracii** păreau lipiți: mai deschiși și mai portocalii decât turma pictată | pentru scenă, două copii în lumina țarcului (`zimbrac_tanar_tarc.png`, `zimbrac_inseuat_tarc.png`). **Desenele autorului au rămas neatinse.** A dispărut și dunga de iarbă dintre zimbracul înșeuat și poartă |
+| **Portretele Tessei** priveau spre marginea ecranului | toate cinci sunt întoarse spre Vale, iar antebrațul din stânga are margine întreagă |
+| **Tessa speriată**: irisul, tras în oval | irisul, desenat din nou, rotund |
+| **Frida, amândouă portretele**: dungi vălurite pe piele | mai puțină tușă și o ascuțire mai fină: dungile s-au dus și se văd porii |
+
+Pozele din prima rundă, cu rețetele lor, sunt în `generate/poze_runda1/`; tot acolo stau decupajele „înainte” ale planșelor 44–46.
 
 ### Imaginile finale ale etapei 4
 
-Oamenii și animalele sunt în `oameni/`; portretele, în `portrete/`. Lângă fiecare, rețeta ei (`.txt`), cu comanda.
+Oamenii și animalele sunt în `oameni/`; portretele, în `portrete/`. Lângă fiecare, rețeta ei (`.txt`), cu comanda; ale Bertei din etapa 1 sunt în `oameni/HANGITA.md`. La sfârșitul rundei 2 toate au fost refăcute din rețete, ca probă: ies la fel, pixel cu pixel.
 
 | Fișier | De unde | Ce s-a făcut din unealtă | De ce a rămas |
 |---|---|---|---|
 | `hangita_matura.png` | etapa 1 | neatinsă; mutată la stânga ușii, cu umbră | mătură pragul, cum șterge Agnes masa |
-| `arcasa_tinte.png` | desenul ei, `Surse/Satuc/oameni/arcasa.png` | lumina plumburie a curții, fără soare | ține locul lui M28 |
-| `grajdar_tesala.png` | desenul lui, `grajdar.png` | brațul cu peria, ridicat spre crupa murgului din imagine; soare jos, din stânga | „perie un cal murg, fără grabă”, cum spune discuția lui |
-| `crescatoare_gard.png` | desenul ei, `crescatoare.png` | basmaua și șorțul, albastru-cenușiu spălăcit; lumină de dimineață | găleata și cârja erau deja ale ei; nu mai aduce cu femeile din Baum |
-| `boier_trepte.png` | desenul lui mare, `Surse/Satuc/act1/boier_seedream.png` | haina verde, albastră; șnururi de fir auriu, brâu ocru, rombul regatului pe piept; lumină de seară | mâinile la spate, cum îl scrie povestea; se vede că e omul regelui |
+| `arcasa_tinte.png` | desenul ei de la tabără (`Surse/Tabara/v3/generate/arcasa_sta_gpt_1.png`) și cel din sătuc (`Surse/Satuc/oameni/arcasa.png`) | pusă la un loc din bucăți; arcul, îndoit; haina, la albastrul din sătuc; lumina plumburie a curții | „Tessa trage cu arcul în țintele de paie”, cum spune discuția ei |
+| `grajdar_tesala.png` | desenul lui, `grajdar.png` | brațul cu peria, ridicat spre crupa murgului din imagine; soare jos, din dreapta | „perie un cal murg, fără grabă”, cum spune discuția lui |
+| `crescatoare_gard.png` | desenul ei, `crescatoare.png` | întoarsă ca în oglindă, aplecată, cu capul plecat și brațul mutat; grăunțele, desenate; basmaua și șorțul, albastru-cenușiu spălăcit; lumină de dimineață | își vede de treabă, cu găleata ei; nu mai aduce cu femeile din Baum |
+| `boier_trepte.png` | desenul lui mare, `Surse/Satuc/act1/boier_seedream.png` | haina verde, albastră; șnururi de fir auriu, brâu ocru, rombul regatului pe piept; lumină de seară, din dreapta | mâinile la spate, cum îl scrie povestea; se vede că e omul regelui |
 | `hangita_tejghea.png` | modelul ei, `oameni/hangita_model.png` | lumina vetrei, din stânga | vine cu pâinea și ulciorul |
-| `grajdar_masa.png` | desenul lui | fără coapse și fără perie, deci pare așezat după masă; sub el, un scaun al sălii; vatra, din dreapta | i se vede fața |
+| `grajdar_masa.png` | desenul lui, `grajdar.png` | capul plecat, umerii mai jos, brațele îndoite pe masă, lingura; sub el, un scaun al sălii; vatra, din dreapta | mănâncă, la locul lui de la masa cea lungă |
 | `arcasa_vatra.png` | desenul ei de la tabără, `Surse/Tabara/v3/arcasa/sta.png` | întors ca în oglindă, ca focul să-i vină din față; lumina vetrei | își drege săgețile, pe pătura ei |
 | `cal_arcasa.png` | calul din imaginea de acum a hanului, `Surse/Satuc/zone/han.png` | scos din imagine; picioarele, coada și hățul, întregite unde le acoperea gardul; brun închis, cu pătura albastră a poștei | jocul îl arată deja; culoarea îl deosebește de murgul din dar |
 | `murg_sa.png` | murgul din `zone/grajduri.png`, șaua din `zone/posta.png` | doar pătura, chinga și șaua, puse la pixel peste calul din imagine | murgul înșeuat, fără o a doua zi a grajdurilor |
-| `zimbrac_tanar.png`, `zimbrac_inseuat.png` | desenele autorului | nimic: copii identice | fără coarne, cu șaua pentru doi |
+| `zimbrac_tanar_tarc.png`, `zimbrac_inseuat_tarc.png` | desenele autorului, de alături | doar lumina țarcului: soare jos, din stânga, umbre adânci pe burtă (`zimbrac_tarc.txt`) | intră în turmă; fără coarne, cu șaua pentru doi |
+| `zimbrac_tanar.png`, `zimbrac_inseuat.png` | desenele autorului | nimic: copii identice | din ele pornesc cele două de mai sus |
 
 Portretele au toate aceeași lumină, a portretelor din Actul 1: caldă, din stânga, cu marginea aprinsă și umbra adâncă în dreapta (`portrete/lumina_portret.txt`). O emoție e portretul „normal” cu sprâncenele, pleoapele și gura mutate puțin și cu două-trei cute.
 
 | Fișiere | De unde | Ce s-a făcut |
 |---|---|---|
-| `arcasa_` normal, zambet, trist, speriat, suparat | desenul ei | fără arc, care ar fi rămas tăiat în colț |
+| `arcasa_` normal, zambet, trist, speriat, suparat | desenul ei | fără arc, care ar fi rămas tăiat în colț; întors ca în oglindă, ca să privească spre Vale |
 | `boier_` normal, trist, suparat | desenul lui mare, în haina albastră | scoase două luciri de pe obraz, care păreau lacrimi |
 | `grajdar_` normal, trist | desenul lui | întors ca în oglindă, ca să privească spre Vale |
 | `crescatoare_` normal, trist | desenul ei, cu basmaua nouă | cadrul se oprește deasupra brațului cu cârja: mâna ar fi rămas tăiată drept, în mijlocul ecranului |
@@ -1035,33 +1054,55 @@ Portretele au toate aceeași lumină, a portretelor din Actul 1: caldă, din st�
 | | Lum. | Cul. | Saturați | Contur | Claritate | Perechea din Baum |
 |---|---|---|---|---|---|---|
 | Berta mătură | 0,40 | 47 | 32% | 2,5% | 0,98 | Agnes, afară: 0,52 · 44 · 24% · 2,9% |
-| Tessa, la ținte | 0,38 | 45 | 17% | 3,1% | 1,02 | Finn, pe câmp: 0,44 · 49 · 45% · 3,9% |
-| Odo, cu peria | 0,45 | 48 | 42% | 3,9% | 1,03 | Bram, la nicovală: 0,40 · 54 · 41% · 1,4% |
-| Frida, cu găleata | 0,45 | 52 | 36% | 3,8% | 0,96 | Issem, pe câmp: 0,45 · 46 · 42% · 4,5% |
-| Dobromir | **0,31** | 50 | 16% | 2,2% | 1,04 | Roderick, tot în albastru: **0,27** · 55 · 19% · 2,4% |
+| Tessa trage la țintă | 0,40 | 55 | 20% | 3,8% | 1,08 | Finn, pe câmp: 0,44 · 49 · 45% · 3,9% |
+| Odo, cu peria | 0,45 | 50 | 44% | 3,9% | 1,05 | Bram, la nicovală: 0,40 · 54 · 41% · 1,4% |
+| Frida aruncă grăunțe | 0,45 | 54 | 34% | 4,8% | 0,96 | Issem, pe câmp: 0,45 · 46 · 42% · 4,5% |
+| Dobromir | **0,31** | 49 | 16% | 2,2% | 1,05 | Roderick, tot în albastru: **0,27** · 55 · 19% · 2,4% |
 | Berta, la tejghea | 0,39 | 54 | 50% | 1,2% | 0,91 | Agnes, la tejghea: 0,53 · 53 · 36% · 3,8% |
-| Odo, la masă | 0,39 | 60 | 50% | 2,9% | 0,93 | Bram, la tavernă: 0,46 · 49 · **56%** · 2,3% |
+| Odo mănâncă | 0,38 | 61 | 50% | 4,2% | 0,92 | Bram, la tavernă: 0,46 · 49 · **56%** · 2,3% |
 | Tessa, la vatră | **0,35** | 51 | 35% | 2,1% | 1,07 | Roderick, seara: **0,30** · 48 · 17% · 3,3% |
 
 - Cei doi de sub interval (Dobromir și Tessa la vatră) poartă albastru închis. Roderick, cu haina de aceeași culoare, e în Baum și mai jos.
-- **Animalele** n-au interval în Baum. Claritatea lor: calul Tessei 0,91, zimbracii 0,83 și 0,89, șaua 1,21. Zimbracii sunt mai colorați decât oamenii Baumului (61–71% foarte saturați): sunt desenele autorului, neatinse.
+
+**Din ce parte vine lumina** (luminozitatea fâșiei de la marginea omului):
+
+| | În stânga | În dreapta | Lumina locului |
+|---|---|---|---|
+| Odo, la grajduri | 0,22 (înainte 0,36) | 0,44 (înainte 0,29) | soarele, din dreapta |
+| Dobromir | 0,17 (înainte 0,32) | 0,34 (înainte 0,19) | soarele, din dreapta |
+| Frida | 0,50 | 0,27 | soarele, din stânga |
+| Tessa, la ținte | 0,41 | 0,28 | fără soare; cerul și vatra, din stânga |
+| Odo, la masă | 0,14 | 0,38 | vatra, din dreapta |
+| Berta, la tejghea | 0,48 | 0,24 | vatra, din stânga |
+| Tessa, la vatră | 0,35 | 0,22 | vatra, din stânga |
+
+**Animalele** n-au interval în Baum. Claritatea lor: calul Tessei 0,95, zimbracii 0,79 și 0,89, șaua 1,21. Zimbracii din scenă, lângă turma pictată (luminozitatea blănii, din 100):
+
+| | Mijlocie | Cele mai închise locuri | Crem-ul de la copite |
+|---|---|---|---|
+| turma pictată | 16–41 | 6–11 | 37–50 |
+| zimbracul tânăr, în runda 1 | 37 | 23 | 46 |
+| zimbracul tânăr, acum | 27 | 8 | 50 |
 
 **Portretele** (Actul 1, 15 portrete „normal”: luminozitate 0,30–0,56 · culoare 32–67 · foarte saturați 1–48% · contur 0,75–5,2%; claritate, la toate cele 68: 0,64–0,91, la mijloc 0,75)
 
-| | Lum. | Cul. | Saturați | Contur | Claritate |
-|---|---|---|---|---|---|
-| Tessa | 0,38 | 52 | 19% | 3,0% | 0,71 |
-| Dobromir | 0,31 | 50 | 20% | 1,2% | 0,77 |
-| Berta | 0,42 | 46 | 34% | 1,8% | 0,86 |
-| Odo | 0,51 | 47 | 30% | 1,2% | 0,70 |
-| Frida | 0,51 | 52 | 30% | 2,2% | 0,70 |
+| | Lum. | Cul. | Saturați | Contur |
+|---|---|---|---|---|
+| Tessa | 0,38 | 52 | 19% | 3,0% |
+| Dobromir | 0,31 | 50 | 20% | 1,2% |
+| Berta | 0,42 | 46 | 34% | 1,8% |
+| Odo | 0,51 | 47 | 30% | 1,2% |
+| Frida | 0,51 | 52 | 30% | 2,2% |
 
-Emoțiile fiecăruia au aceleași cifre; doar Tessa speriată e puțin mai palidă, dinadins (15% foarte saturați).
+- Emoțiile fiecăruia au aceleași cifre; doar Tessa speriată e puțin mai palidă, dinadins (14% foarte saturați).
+- Dungile de pe pielea Fridei (cât de mult merg liniile fine în aceeași direcție): 0,63 în runda 1, 0,51 acum. În Actul 1 sunt cel mult 0,43; portretele noastre acceptate au 0,47–0,60.
 
 ### Planșele etapei 4
 
 | Planșa | Ce arată |
 |---|---|
+| `44_dupa_judecata_oamenii.jpg` | **ce a cerut judecata, la oameni**: înainte, acum și perechea din Baum, la mărimea din joc |
+| `45_dupa_judecata_animalele.jpg`, `46_dupa_judecata_portretele.jpg` | la fel, la animale și la portrete (fețele, de aproape) |
 | `han_cu_oameni.png`, `posta_…`, `grajduri_…`, `tarc_…`, `conac_…`, `han_sala_cu_oameni.png` | **fiecare loc, cum îl arată jocul**: la 8, 10, 10, 10, 12 și 20 |
 | `posta_`, `grajduri_`, `tarc_`, `conac_cu_oameni_seara.png` | aceleași, seara; la grajduri și la țarc, după ce boierul a făgăduit animalele |
 | `34_oamenii_ziua.jpg`, `35_oamenii_in_sala.jpg` | **fiecare om lângă perechea lui din Baum**, cu cifrele |
@@ -1073,15 +1114,21 @@ Emoțiile fiecăruia au aceleași cifre; doar Tessa speriată e puțin mai palid
 | `42_animalele.jpg` | caii și zimbracii, la mărimea din joc |
 | `43_in_dialog.jpg` | **portretele în dialog**, lângă Vale, sub chenarul Actului 1 |
 
-Toate se refac cu `python Surse/Satuc/nou/planse/fa_planse_oameni.py [34 38 …]`, în afară de `*_cu_oameni*.png` (comanda, mai jos).
+Toate se refac cu `python Surse/Satuc/nou/planse/fa_planse_oameni.py [34 44 …]`, în afară de `*_cu_oameni*.png` (comanda, mai jos).
 
 ### Comenzile etapei 4
 
 `N` = `Surse/Satuc/nou`. Comanda fiecărui om e în capul rețetei lui; la portrete, `x` = omul, `e` = emoția.
 
 ```
-# un om (exemplu)
+# un om adus la treabă din desenul lui (exemplu)
 python Tools/img/om_la_loc.py Surse/Satuc/oameni/grajdar.png N/oameni/grajdar_tesala.png --reteta N/oameni/grajdar_tesala.txt --cifre
+
+# o poză nouă, din bucăți din desenele aceluiași om: arcasa_tinte, crescatoare_gard, grajdar_masa
+python Tools/img/om_din_bucati.py N/oameni/arcasa_tinte.txt N/oameni/arcasa_tinte.png --cifre
+
+# copia unui zimbrac în lumina țarcului (x = tanar, inseuat)
+python Tools/img/om_la_loc.py N/oameni/zimbrac_x.png N/oameni/zimbrac_x_tarc.png --reteta N/oameni/zimbrac_tarc.txt
 
 # un portret (x = arcasa, grajdar, crescatoare; la boier, desenul e Surse/Satuc/act1/boier_seedream.png)
 python Tools/img/om_la_loc.py Surse/Satuc/oameni/x.png N/portrete/x_e.png --reteta N/portrete/x_e.txt
@@ -1097,26 +1144,31 @@ python Tools/img/previzualizare_loc.py N/grajduri_nou.txt N/planse/grajduri_cu_o
 
 ### Ce trebuie știut mai departe (etapa 4)
 
+- **Lumina locului se măsoară, nu se ghicește**: întâi se vede pe care față a stâlpilor și a lucarnelor bate soarele, apoi se luminează omul. În runda 1, Odo și Dobromir erau luminați pe dos.
+- **O poză de lucru se poate face din bucăți** (`om_din_bucati.py`), dacă omul are un desen din unghiul cerut. Tessa avea unul văzut din spate, la tabără; Odo n-are niciunul.
+- **Conturul din fața unui om (`primplan=`) se verifică la mărire de 4–6 ori**, chiar pe muchia lemnului: câțiva pixeli în plus, și picioarele dispar în aer.
 - **Un om pare lipit fără umbră și fără lumina locului.** Umbrele au locul și lățimea lor în `*_nou.txt` (`umbra_om=`) și au nevoie de codul din `integrare.md`, 2.2.
 - **În dialog, omul stă lipit de marginea din dreapta.** Partea din dreapta a portretului poate fi tăiată drept, ca la Agnes și la Bram; cea din stânga se vede în mijlocul ecranului, deci trebuie să fie întreagă.
-- **Un desen mic, mărit, iese moale.** Portretul Fridei e cel mai mărit (de două ori): i s-a scos întâi țesătura fină, apoi a primit tușă și firul cel mai mărunt, până la claritatea Actului 1.
+- **Un desen mic, mărit, iese moale.** Dacă moliciunea se acoperă cu multă tușă și ascuțire, se vede filtrul. La Frida, cea mai mărită (de două ori), a mers cu tușă foarte puțină și doar firul cel mai mărunt ascuțit.
 - **Gardurile stau în fața oricui din loc**, chiar și a celui care ar trebui să fie dincoace. De aceea zimbracul înșeuat e în spatele porții.
 
 ### Ce nu e perfect (etapa 4)
 
-- **Tessa nu trage cu arcul** (M28), deși e lângă ținte.
-- **Odo la masă nu mănâncă**: e desenul lui în picioare, fără coapse. Merge doar în locul acela, cu tăblia mesei peste tăietură.
-- **Zimbracii din desenele autorului sunt mai deschiși la blană decât cei pictați în țarc.** Au rămas neatinși, cum s-a cerut. Dacă autorul vrea, `om_la_loc.py` le poate da lumina țarcului, fără credite.
+- **Odo la masă e văzut din față**, nu din spate sau din profil, cum cerea planul: nu există un desen al lui din spate. Imaginea merge numai în locul acela, cu tăblia mesei peste mijlocul lui.
+- **Frida aruncă grăunțe cu mâna**, nu le toarnă din găleată: în desenul ei, găleata atârnă de braț.
+- **Tessa, când trage, n-are geanta la șold**: desenul ei din spate n-o are.
+- **Trei oameni sunt cu puțin mai ascuțiți decât ai Baumului** (1,05–1,08 față de cel mult 1,02). La mărimea din joc nu se vede.
 - **După dar, murgul rămâne pictat la jgheab**, deși grupul a plecat cu unul (`integrare.md`, 7.4).
 - **Nimic nu e încercat în Unity.** Previzualizările urmează codul jocului, dar focul, fumul și luminile lui nu sunt în ele.
 
 ### Alegerile făcute în locul autorului (etapa 4)
 
-- **Tessa** își ține înfățișarea de acum: cosița, haina albastră, geanta.
+- **Tessa** își ține înfățișarea de acum: cosița, haina albastră, tolba. Când trage, o vedem din spate, din profil.
 - **Dobromir** poartă albastrul regelui, cu șnururi aurii, brâu ocru și rombul pe piept (răspunsul recomandat); înainte era în verde, cu brâu roșu.
-- **Frida**: basmaua roșie și șorțul crem au devenit albastru-cenușiu, spălăcit.
-- **Seara, în sală**: Tessa șade pe pătura ei, lângă vatră, nu pe bancă; Odo stă cu fața la noi, nu din spate.
+- **Frida**: basmaua roșie și șorțul crem au devenit albastru-cenușiu, spălăcit. Hrănește zimbracii, fără cârjă.
+- **Seara, în sală**: Tessa șade pe pătura ei, lângă vatră, nu pe bancă; Odo mănâncă la masa cea lungă, cu fața la noi.
 - **Odo perie chiar murgul din imagine**, cel care ajunge apoi darul boierului.
+- **Zimbracii din scenă** sunt copii ale desenelor autorului, în lumina țarcului. Dacă se vor chiar desenele, rândurile lor sunt scrise în `tarc_nou.txt`.
 - **Zimbracul din dar** e slobod în țarc până la făgăduială, apoi înșeuat, la poartă.
 - **Calul Tessei** e brun închis, ca să nu fie luat drept murgul din dar.
 - **Emoțiile**: Tessa normal, zâmbet, trist, speriat, supărat; Dobromir normal, trist, supărat; ceilalți normal și trist.
@@ -1127,6 +1179,5 @@ python Tools/img/previzualizare_loc.py N/grajduri_nou.txt N/planse/grajduri_cu_o
 
 1. **Punerea în joc**, după `integrare.md`: imaginile de copiat (5.1, 6.1, 7.1), umbrele de sub oameni (2.2), `program.txt` (6.4, 7.3), `portrete.txt` (7.5).
 2. **Textele**, la echipa de poveste (`integrare.md`, 5.3, 6.6 și 7.6): haina boierului, basmaua Fridei, câte o primă replică de seară în sală.
-3. **Dacă se dau credite**: Tessa trăgând cu arcul, 1 credit (`generate/lot_oameni/lot.txt`).
 
-Până acum s-au dus **44,5 de credite din 75** (10 proba pe han, 7 hangița nouă, 10,25 harta și piesele, 17,25 locurile de aproape, 0 oamenii și portretele).
+Pentru imaginile sătucului nu mai e nimic de generat. Până acum s-au dus **44,5 de credite din 75** (10 proba pe han, 7 hangița nouă, 10,25 harta și piesele, 17,25 locurile de aproape, 0 oamenii și portretele).

@@ -1,7 +1,72 @@
-# Frida în țarc, la gard, cu găleata de grăunțe (zona tarc): dimineață devreme, lumină moale, cu aur palid din stânga.
-# Se face cu:  python Tools/img/om_la_loc.py Surse/Satuc/oameni/crescatoare.png crescatoare_gard.png --reteta crescatoare_gard.txt
-ca=crescatoare_model.txt
-inaltime=1000
+# Frida în țarc, dimineața: aplecată spre zimbraci, îi cheamă cu grăunțe care îi curg din pumn; găleata e pe celălalt braț.
+# E alcătuită numai din desenul ei (Surse/Satuc/oameni/crescatoare.png), fără nicio generare: întoarsă ca în oglindă,
+# aplecată din mijloc, cu capul întors și plecat, fără toiag; basmaua și șorțul sunt vopsite ca în crescatoare_model.txt.
+# Se face cu:  python Tools/img/om_din_bucati.py Surse/Satuc/nou/oameni/crescatoare_gard.txt crescatoare_gard.png --cifre
+panza=1000,1500
+muta=60,60
+
+# umărul din spate: mâneca de sub vestă, din cealaltă mânecă a ei
+bucata=umar|Surse/Satuc/oameni/crescatoare.png
+decupaj=560,266 575,272 592,284 604,296 614,318 622,345 625,372 630,398 638,440 638,458 600,452 575,460 550,476 540,466 537,430 530,400 526,375 528,350 533,320 545,290|1
+loc_luminat=520,260 575,260 575,480 520,480|0.66|14
+nuanta=0.92,0.90,0.90
+plasa=538,284 602,290 / 530,330 619,330 / 527,372 625,372 / 531,410 632,410 / 538,452 638,452 > 458,318 494,318 / 465,351 512,349 / 477,386 528,382 / 494,421 546,411 / 524,462 566,446
+
+# grăunțele care curg din pumn, de sub degete
+bucata=graunte|gol
+graunte=691,531|707,1296|19,66|520|3.7|146,92,48|244,206,150|4
+
+# brațul dinspre turmă, fără toiag: ridicat, cu pumnul întins
+bucata=brat|Surse/Satuc/oameni/crescatoare.png
+ca=Surse/Satuc/nou/oameni/crescatoare_model.txt
+oglinda=1
+decupaj=445,276 449,281 455,289 463,303 470,318 478,335 485,360 494,380 501,392 504,402 512,414 518,420 518,431 525,437.5 531,445 535,449 545,448.5 555,444 563,437 566,433 566,420 570,404 573,399 580,391 588,388 598,391 605,397 607,402 612,400 620,395.5 628,393 634,394 639,400 641,408 642,414 647,421 646,428 643,434 645,441 643,447 641,452 641,461 636,466 630,471 624,473.5 620,470 612,466 602,463 595,460.5 593.5,465 591,472 586,477 579,481 570,485 560,492 545,503 530,512 520,519 512,527 504,533 492,538 482,536 472,530 462,525 455,520 449,508 447,500 452,490 452,478 447,462 452,452 458,440 460,425 461,410 460,390 457,375 455,360 458,345 459,325 457,305 452,292 447,285|0.6
+margini=0,0,300,0
+brat=430,240 700,240 700,620 430,620|462.0,300.0|497.0,482.0|607.0,432.0|525.4,474.2|672.7,479.3
+pus=42.2,30.0
+
+# trupul, aplecat spre ea; dedesubt, fusta, cizmele și găleata stau pe loc
+bucata=trup|Surse/Satuc/oameni/crescatoare.png
+ca=Surse/Satuc/nou/oameni/crescatoare_model.txt
+oglinda=1
+sterge=440,268 449,281 455,289 463,303 470,318 478,335 485,360 494,380 501,392 504,402 512,414 518,420 518,430 540,440 700,360 700,600 600,1400 540,1400 552,1120 556,1000 552,900 548,800 540,700 520,600 500,545 470,533 455,520 449,508 447,500 452,490 452,478 447,462 452,452 458,440 460,425 461,410 460,390 457,375 455,360 458,345 459,325 457,305 452,292 447,285|0.6
+sterge=560,-20 760,-20 760,1360 545,1360|0.5
+sterge=170,-20 430,-20 430,216 170,216|2
+aplecare=311|600:0 400:12 250:12 160:26
+umbra=5,6|7|0.45
+
+# capul: aplecat și întors spre turmă, cu ochii la grăunțe
+bucata=cap|Surse/Satuc/oameni/crescatoare.png
+ca=Surse/Satuc/nou/oameni/crescatoare_model.txt
+oglinda=1
+decupaj=170,-20 432,-20 432,226 170,226|3
+# pleoapele, coborâte
+umple=307,121.5 312,117.5 318,115.6 324,115.2 330,117 335,120.5 339,124 333,124 327,124.6 321,125 315,124.4 310,123|178,114,80|0.8
+umple=361,125.5 365,121 370,118 376,118.4 381,121 385,125.5 386,128.5 379,128.6 373,129 367,128.2|160,101,73|0.8
+linie=309,117.6 315,115.4 322,114.6 329,116 335,120|1.0|0.72
+linie=363,121.6 368,118.2 374,117.2 380,119.4 385,124|1.0|0.72
+linie=312,120.4 318,119.4 325,119.8 331,121.4|2.2|1.12
+linie=367,123.4 372,122.6 378,123.6|2.2|1.12
+linie=306,122 311,123.6 317,125 324,125.4 330,124.8 336,124|1.5|0.22
+linie=361,126 366,128.2 372,129.4 378,129.4 385,128.6|1.5|0.22
+# gura, fără zâmbet
+trage=310,166 329,168 330,184 311,186|1.6,2.4|4
+trage=357,168 377,167 377,186 358,185|-1.6,2.2|4
+linie=331,150 323,159 315,168 313,178|2.4|1.16
+linie=367,156 372,165 374,174|2.2|1.14
+intoarce_cap=322,113|80,98|18,15|350,152|13|15
+aplecare=311|600:0 400:12 250:12 160:26
+
+# creștetul: dunga de sus a basmalei, neîntoarsă, ca pânza să nu se întindă
+bucata=crestet|Surse/Satuc/oameni/crescatoare.png
+ca=Surse/Satuc/nou/oameni/crescatoare_model.txt
+oglinda=1
+decupaj=236,40 250,-20 400,-20 440,60 412,92 404,70 393,52 377,38 352,30 328,31 309,38 294,52 281,70 268,92 250,112 236,96|4.5
+aplecare=311|600:0 400:12 250:12 160:26
+
+gata
+# lumina țarcului: dimineață, soare jos, cu aur palid din stânga și din spate
+inaltime=1132
 lumina=-0.8,-0.5,0.7|255,226,182|0.38|150,150,162|0.3
 contur=-0.9,-0.4|255,222,170|7|0.4
 jos=0.30|0.82|250,246,236

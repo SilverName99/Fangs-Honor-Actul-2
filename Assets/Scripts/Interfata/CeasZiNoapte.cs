@@ -155,13 +155,15 @@ namespace FangsHonor.Interfata
             m_Disc.localRotation = Quaternion.Euler(0f, 0f, m_Atarnat ? u : -u);
             if (m_Ora != null)
             {
-                int minut = Mathf.FloorToInt(timp.Ora * 60f + 0.5f) % (24 * 60);   // the nearest minute: on the road seen up close, dusk stops the walk a few seconds before 19:00
-                int cheie = timp.Ziua * 1440 + minut;
+                // the nearest minute: on the road seen up close, dusk stops the walk a few seconds before 19:00 (and the last
+                // seconds before midnight are already the next day's, in the date too)
+                int cheie = timp.Ziua * 1440 + Mathf.FloorToInt(timp.Ora * 60f + 0.5f);
                 if (cheie != m_MinutAratat)
                 {
                     m_MinutAratat = cheie;
+                    int minut = cheie % 1440;
                     m_Ora.text = $"{minut / 60:00}:{minut % 60:00}";
-                    var d = Calendar.Data(timp.Ziua);
+                    var d = Calendar.Data(cheie / 1440);
                     m_Moment.text = $"{d.ziSaptamana}, {d.zi} {d.luna} · {d.an}";
                 }
             }

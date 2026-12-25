@@ -728,8 +728,8 @@ namespace FangsHonor.Sat
                     string zi = $"Ziua {ziua} · {d.ziSaptamana}, {d.zi} {d.luna}";
                     linii.Add((null, zi, Inalt(zi, true)));
                 }
-                int min = Mathf.FloorToInt(e.ora * 60f + 0.05f);   // as the clock shows it
-                linii.Add(($"{min / 60 % 24:00}:{min % 60:00}", e.text, Inalt(e.text, false)));
+                int min = Mathf.Min(24 * 60 - 1, Mathf.FloorToInt(e.ora * 60f + 0.5f));   // as the clock shows it (CeasZiNoapte), on its own day
+                linii.Add(($"{min / 60:00}:{min % 60:00}", e.text, Inalt(e.text, false)));
             }
             Destroy(proba.viz.gameObject);
             var pagini = new List<List<(string ora, string text, float inalt)>> { new List<(string ora, string text, float inalt)>() };

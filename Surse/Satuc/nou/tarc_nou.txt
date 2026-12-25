@@ -6,9 +6,9 @@ fundal=Surse/Satuc/nou/zone/tarc.png|Surse/Satuc/nou/zone/tarc_noapte_devreme.pn
 varianta_fundal=Surse/Satuc/nou/zone/tarc_noapte.png|21|5|noapte
 varianta_fundal=Surse/Satuc/nou/zone/tarc_sub_noapte.png|21|5|zi
 
-# Frida, în țarc, în spatele gardului, cu găleata (etapa 4). Când intră pachetul c5, 19 devine 21
-personaj=crescatoare|Surse/Satuc/nou/oameni/crescatoare_gard.png|0.39|0.722|0.225|6|19
-umbra_om=crescatoare|0.3914|0.7168|0.0605|0.42
+# Frida, în țarc, în spatele gardului: îi cheamă pe zimbraci cu grăunțe din găleată (etapa 4, runda 2). Când intră pachetul c5, 19 devine 21
+personaj=crescatoare|Surse/Satuc/nou/oameni/crescatoare_gard.png|0.3917|0.722|0.221|6|19
+umbra_om=crescatoare|0.3849|0.7159|0.0517|0.42
 vorbeste=crescatoare|Frida|crescatoare
 # zimbracul din dar, desenul autorului: ziua, slobod prin țarc, până e făgăduit; apoi înșeuat, la poartă, la orice oră.
 # Aici stau copiile lui în lumina țarcului (oameni/zimbrac_tarc.txt); desenele autorului sunt neatinse. Dacă se vor chiar

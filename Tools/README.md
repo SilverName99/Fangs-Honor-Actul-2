@@ -262,6 +262,14 @@ Exemple: `Surse/Satuc/nou/zone/posta_noapte.txt` și `grajduri_noapte.txt`.
 
 `ca=<altă rețetă>` cheamă întâi rândurile ei: hainele unui om sau lumina unui portret se scriu o dată. `--cifre` spune numerele față de oamenii Baumului. Exemple: `Surse/Satuc/nou/oameni/` și `Surse/Satuc/nou/portrete/`.
 
+`om_din_bucati.py <rețeta.txt> om.png [--cifre] [--pana_la <bucata>] [--panza]` face o poză nouă a unui om din bucăți tăiate din desenele lui, fără nicio generare: capul și spatele dintr-unul, picioarele din altul. Fața, părul și hainele rămân ale lui. Bucățile se pun una peste alta, prima dedesubt:
+- o bucată: `bucata=<nume>|<imagine>[|oglinda]`, tăiată cu `decupaj=`; pe ea merg toate rândurile lui `om_la_loc.py` (haina vopsită, lumina);
+- cum se îndoaie: `plasa=` întinde un braț sau un arc după puncte, `aplecare=` pleacă trupul, `intoarce_cap=` întoarce și apleacă fața;
+- cum stă: `pus=` o mută, o mărește și o rotește, `umbra=` îi pune umbra peste ce e dedesubt, `taiat_de=` o ascunde în spatele a ceva;
+- după `gata`, rândurile se fac pe omul întreg: lumina locului, umbra de jos, conturul.
+
+E nevoie de un desen din unghiul cerut: Tessa se vede din spate fiindcă are un astfel de desen, la tabără. Exemple: `Surse/Satuc/nou/oameni/arcasa_tinte.txt`, `crescatoare_gard.txt`, `grajdar_masa.txt`.
+
 `previzualizare_loc.py <loc.txt> iesire.png --ora 18:50 [--semne dar_promis] [--detaliu x0,y0,x1,y1]` arată un loc cum îl arată jocul la o oră și cu anumite semne ale poveștii puse: fundalul orei, oamenii de atunci cu umbra lor, noaptea venită treptat, ce stă în fața lor. Merge și pe locurile Baumului (`--fara-umbre`, fiindcă acolo n-au). Cu `--umbre` scrie rândurile `umbra_om=` ale unui loc nou (`Surse/Satuc/nou/integrare.md`, 2.2).
 
 `stele_din_baum.py noapte.png iesire.png --reteta <rețeta.txt>` pune pe cerul unei nopți noi stelele mărunte ale unei nopți din Actul 1, luate de acolo una câte una (`cer=`, `din=`, `cate=`). E pentru fâșiile înguste de cer, unde `noapte_ca_baum.py` pune puține și cu halou. Exemplu: `Surse/Satuc/nou/harta/harta_goala_noapte_stele.txt`.

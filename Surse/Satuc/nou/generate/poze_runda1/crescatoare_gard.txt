@@ -1,0 +1,11 @@
+# Frida în țarc, la gard, cu găleata de grăunțe (zona tarc): dimineață devreme, lumină moale, cu aur palid din stânga.
+# Se face cu:  python Tools/img/om_la_loc.py Surse/Satuc/oameni/crescatoare.png crescatoare_gard.png --reteta crescatoare_gard.txt
+ca=crescatoare_model.txt
+inaltime=1000
+lumina=-0.8,-0.5,0.7|255,226,182|0.38|150,150,162|0.3
+contur=-0.9,-0.4|255,222,170|7|0.4
+jos=0.30|0.82|250,246,236
+nuanta=1.04,1.0,0.90
+saturatie=1.06
+expunere=0.98
+ascute=0.2

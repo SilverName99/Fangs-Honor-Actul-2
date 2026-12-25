@@ -1,6 +1,7 @@
-# Lotul pregătit, NEGENERAT (25 decembrie 2026): singura poză de lucru care nu se poate face din unealtă.
-# De ce n-a pornit: sarcina etapei oprește generările când s-au dus 190 de credite din 871; la 0:55 se duseseră 221
-# (sold 650), ale tuturor echipelor. Până pornește, în joc stă arcasa_tinte.png (Tessa cu arcul coborât, lângă ținte).
+# Lotul pregătit în runda 1, NEGENERAT (25 decembrie 2026). NU MAI E NEVOIE DE EL: în runda 2, Tessa care trage a fost
+# alcătuită din desenele ei, fără credite (oameni/arcasa_tinte.png, cu Tools/img/om_din_bucati.py), și e în posta_nou.txt.
+# Rămâne aici doar dacă se vrea o Tessa pictată dintr-o bucată: 1 credit, după ce se confirmă limita (sarcina etapei oprește
+# generările când s-au dus 190 de credite din 871; pe 25 decembrie, la 2:42, se duseseră 227,50, ale tuturor echipelor).
 
 nume=arcasa_trage (M28 din plan): Tessa trage cu arcul spre țintele din stânga, din profil
 model=Seedream 5.5 | 1K | 3:4 | fundal transparent | 1 credit; cel mult o refacere
@@ -29,7 +30,8 @@ după generare:
 se păstrează doar dacă: fața e a ei (lângă oameni/arcasa.png), nu a lui Vale; coarda, săgeata și mâinile sunt întregi;
   cifrele sunt în intervalele lui „om”; la mărimea din joc (270 px) e la fel de clară ca oamenii Baumului.
 
-# Celelalte trei poze din plan nu mai trebuie generate, dacă ce s-a făcut din unealtă rămâne:
-#   M33 Odo la masă, din spate            -> oameni/grajdar_masa.png (cu fața la noi, în spatele mesei)
+# Nici celelalte poze din plan nu mai trebuie generate, dacă ce s-a făcut din unealtă rămâne:
+#   M30 Frida la treabă                   -> oameni/crescatoare_gard.png (aruncă grăunțe zimbracilor; runda 2)
+#   M33 Odo la masă, din spate            -> oameni/grajdar_masa.png (cu fața la noi, aplecat peste strachină; runda 2)
 #   M34 Tessa pe bancă, cu arcul          -> oameni/arcasa_vatra.png (jos, lângă vatră, cu săgețile)
 #   M36 murgul înșeuat, imagine separată  -> oameni/murg_sa.png (șaua, pusă peste murgul din imagine)

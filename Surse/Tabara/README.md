@@ -205,4 +205,6 @@ Imaginile (`v3/README.md`) sunt cele ale autorului pentru Vale și cele aprobate
 - **Butonul**: cortul la „Dormi” și la „Se face ziuă”, bocancii la „La drum, în zori”, sabia la „La luptă”.
 - **Raportul nopții** nu mai înalță panoul: literele scad de la 18 până la 14, ca să nu fie acoperiți cei care dorm în față. Cu șase oameni, răniți și flămânzi, încape.
 - **Povestea de la foc**: cel care o spune nu mai e și cel care ascultă.
+- **Ploaia**: firele au marginile line și cad în direcția în care sunt înclinate (`TaberaNoptii.Ploaie`). Înainte erau în trepte și alunecau pieziș.
+- **Pe un ecran mai lat de 16:9** imaginea se taie mai mult de sus decât de jos, ca panoul să nu acopere saltelele din față (`k_PeLat`). Orice strat cât imaginea ia același pivot, altfel stă alături de oameni.
 - **Ce urmează**: panoul ales de autor, „Pe rând, la foc” (`panou_idei/A/`), cu o etichetă a treburii deasupra fiecăruia.

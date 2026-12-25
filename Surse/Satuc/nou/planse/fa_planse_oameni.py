@@ -1,5 +1,6 @@
-"""Planșele 34–43 ale etapei „oamenii și portretele” (sătucul refăcut): fiecare om și fiecare portret lângă perechea lui
-din Actul 1, cu cifrele; oamenii la locurile lor, ziua și seara; fețele lângă toți oamenii Baumului.
+"""Planșele 34–46 ale etapei „oamenii și portretele” (sătucul refăcut): fiecare om și fiecare portret lângă perechea lui
+din Actul 1, cu cifrele; oamenii la locurile lor, ziua și seara; fețele lângă toți oamenii Baumului; 44–46, ce a cerut
+judecata, înainte și acum (cele dinainte stau în generate/poze_runda1/).
 
     python Surse/Satuc/nou/planse/fa_planse_oameni.py [34 38 ...]      (fără numere: toate)
 
@@ -21,7 +22,7 @@ import plansa_baum as pb  # noqa: E402
 import previzualizare_loc as pl  # noqa: E402
 
 NOU = os.path.join(R, 'Surse', 'Satuc', 'nou')
-OM, PT = os.path.join(NOU, 'oameni'), os.path.join(NOU, 'portrete')
+OM, PT, INAINTE = os.path.join(NOU, 'oameni'), os.path.join(NOU, 'portrete'), os.path.join(NOU, 'generate', 'poze_runda1')
 VECHI = os.path.join(R, 'Surse', 'Satuc', 'oameni')
 BAUM = os.path.join(R, 'Surse', 'Baum')
 ACT1 = os.path.join(R, 'Assets', 'Art', 'Dialog', 'Portrete')
@@ -62,9 +63,9 @@ def foaie(nr, nume, celule, titlu, coloane, latime, **k):
 
 def p34():
     ai = [('Berta mătură pragul', 'hangita_matura.png', 'taverna/hangita_taverna.png', 'Baum: Agnes, afară'),
-          ('Tessa, cu arcul', 'arcasa_tinte.png', 'campuri/finn_campuri.png', 'Baum: Finn, pe câmp'),
+          ('Tessa trage la țintă', 'arcasa_tinte.png', 'campuri/finn_campuri.png', 'Baum: Finn, pe câmp'),
           ('Odo țesală murgul', 'grajdar_tesala.png', 'fierar/fierar_fierar.png', 'Baum: Bram, la nicovală'),
-          ('Frida, cu găleata', 'crescatoare_gard.png', 'campuri/fermier_campuri.png', 'Baum: Issem, pe câmp'),
+          ('Frida aruncă grăunțe zimbracilor', 'crescatoare_gard.png', 'campuri/fermier_campuri.png', 'Baum: Issem, pe câmp'),
           ('Dobromir, în fața treptelor', 'boier_trepte.png', 'taverna/soldat_taverna_parter.png', 'Baum: Roderick, tot în albastru închis')]
     c = [{'eticheta': e, 'imagine': om(j(OM, f)), 'tip': 'om', 'inaltime': 620} for e, f, _, _ in ai]
     c += [{'eticheta': e, 'imagine': om(j(BAUM, f)), 'tip': 'om', 'inaltime': 620} for _, _, f, e in ai]
@@ -73,10 +74,10 @@ def p34():
 
 def p35():
     ai = [('Berta, la tejghea', 'hangita_tejghea.png', 'taverna/hangita_taverna_parter.png', 'Baum: Agnes, la tejghea'),
-          ('Odo, la masă', 'grajdar_masa.png', 'taverna/fierar_taverna_parter.png', 'Baum: Bram, la tavernă'),
+          ('Odo mănâncă, aplecat peste strachină', 'grajdar_masa.png', 'taverna/fierar_taverna_parter.png', 'Baum: Bram, la tavernă'),
           ('Tessa își drege săgețile, lângă vatră', 'arcasa_vatra.png', 'taverna/soldat_taverna_parter_seara.png', 'Baum: Roderick, seara, la tavernă')]
     note = {'hangita_tejghea.png': 'în joc se vede de la brâu în sus: restul e în spatele tejghelei',
-            'grajdar_masa.png': 'mijlocul lui e ascuns de tăblia mesei, deci nu se vede niciodată'}
+            'grajdar_masa.png': 'în joc, tăblia mesei și strachina trec peste mijlocul lui (planșa 44)'}
     c = [{'eticheta': e, 'imagine': om(j(OM, f)), 'tip': 'om', 'inaltime': 560, 'nota': note.get(f, '')} for e, f, _, _ in ai]
     c += [{'eticheta': e, 'imagine': om(j(BAUM, f)), 'tip': 'om', 'inaltime': 560} for _, _, f, e in ai]
     foaie(35, 'oamenii_in_sala', c, 'Oamenii din sala hanului (sus) și perechile lor din taverna Baumului (jos)', 3, 700)
@@ -141,12 +142,12 @@ def p41():
     c = [{'eticheta': 'Dobromir, desenul de până acum', 'imagine': v('boier.png'), 'inaltime': 620},
          {'eticheta': 'acum: postavul albastru al regelui', 'imagine': om(j(OM, 'boier_trepte.png')), 'inaltime': 620},
          {'eticheta': 'Frida, până acum', 'imagine': v('crescatoare.png'), 'inaltime': 620},
-         {'eticheta': 'acum: basma și șorț albastru spălăcit', 'imagine': om(j(OM, 'crescatoare_gard.png')), 'inaltime': 620},
+         {'eticheta': 'acum: albastru spălăcit; la treabă', 'imagine': om(j(OM, 'crescatoare_gard.png')), 'inaltime': 620},
          {'eticheta': 'Tessa, până acum', 'imagine': v('arcasa.png'), 'inaltime': 620},
-         {'eticheta': 'acum: doar lumina locului', 'imagine': om(j(OM, 'arcasa_tinte.png')), 'inaltime': 620},
+         {'eticheta': 'acum: trage la țintă', 'imagine': om(j(OM, 'arcasa_tinte.png')), 'inaltime': 620},
          {'eticheta': 'Odo, până acum', 'imagine': v('grajdar.png'), 'inaltime': 620},
-         {'eticheta': 'acum: peria pe murg', 'imagine': om(j(OM, 'grajdar_tesala.png')), 'inaltime': 620}]
-    foaie(41, 'ce_s_a_schimbat', c, 'Ce s-a schimbat față de desenele de până acum: fețele, trupurile și hainele rămân ale lor', 4, 620)
+         {'eticheta': 'acum: peria pe murg, soarele din dreapta', 'imagine': om(j(OM, 'grajdar_tesala.png')), 'inaltime': 620}]
+    foaie(41, 'ce_s_a_schimbat', c, 'Ce s-a schimbat față de desenele de până acum: fețele și hainele rămân ale lor; pozele sunt din bucățile desenelor lor', 4, 620)
 
 
 def p42():
@@ -157,7 +158,7 @@ def p42():
          {'eticheta': 'Calul Tessei, la bară', 'imagine': bucata(loc(j(NOU, 'posta_nou.txt'), '10'), 0.89, 0.80, w, h)},
          {'eticheta': 'Murgul din imagine, înainte de dar', 'imagine': bucata(loc(gr, '10'), 0.31, 0.65, w, h)},
          {'eticheta': 'Murgul, cu șaua pusă peste el', 'imagine': bucata(loc(gr, '10', ['dar_promis']), 0.31, 0.65, w, h)},
-         {'eticheta': 'Zimbracul tânăr (desenul autorului), în țarc', 'imagine': bucata(loc(ta, '10'), 0.75, 0.55, w, h)},
+         {'eticheta': 'Zimbracul tânăr al autorului, în lumina țarcului', 'imagine': bucata(loc(ta, '10'), 0.75, 0.55, w, h)},
          {'eticheta': 'Același, înșeuat, la poartă, după făgăduială', 'imagine': bucata(loc(ta, '10', ['dar_promis']), 0.70, 0.62, w, h)}]
     foaie(42, 'animalele', c, 'Animalele, pixel cu pixel la 1920×1080', 4, w)
 
@@ -213,6 +214,58 @@ def p43():
     foaie(43, 'in_dialog', c, 'În dialog, cum le arată jocul: portretul la 88% din ecran, lângă Vale, sub chenarul Actului 1', 2, 1270)
 
 
+def acum(fisier, o, cx, cy, semne=(), w=720, h=480):
+    return bucata(loc(j(NOU, fisier), o, semne), cx, cy, w, h)
+
+
+def p44():
+    w, h = 720, 480
+    ai = [('Tessa', 'loc_tessa', 'posta_nou.txt', '10', 0.2292, 0.7315, 'stătea cu fața la noi, lângă ținte', 'trage: săgeata pe coardă, ochii la țintă',
+           ('Baum: Finn, pe câmp', 'campuri.txt', '10', 0.24, 0.55)),
+          ('Frida', 'loc_frida', 'tarc_nou.txt', '10', 0.47, 0.60, 'poza pentru noi, cu un zâmbet', 'aruncă grăunțe, cu ochii la treabă',
+           ('Baum: Issem, pe câmp', 'campuri.txt', '10', 0.12, 0.58)),
+          ('Odo, la masă', 'loc_odo_masa', 'han_sala_nou.txt', '20', 0.385, 0.66, 'un bust pus pe masă', 'aplecat peste strachină, cu brațele pe masă',
+           ('Baum: Bram, la tavernă', 'taverna_parter.txt', '13', 0.7148, 0.62)),
+          ('Odo, la grajduri', 'loc_odo_murg', 'grajduri_nou.txt', '10', 0.27, 0.66, 'soarele îi venea din stânga', 'soarele vine din dreapta, ca la cai',
+           ('Baum: Bram, la nicovală', 'fierar.txt', '10', 0.718, 0.72)),
+          ('Dobromir', 'loc_dobromir', 'conac_nou.txt', '12', 0.475, 0.76, 'soarele îi venea din stânga', 'soarele vine din dreapta, ca pe conac',
+           ('Baum: Hagen, la tavernă', 'taverna.txt', '13', 0.4469, 0.80))]
+    c = []
+    for n, v, f, o, x, y, a, b, (e, bf, bo, bx, by) in ai:
+        c += [{'eticheta': f'{n}, înainte', 'imagine': j(INAINTE, v + '.jpg'), 'nota': a},
+              {'eticheta': f'{n}, acum', 'imagine': acum(f, o, x, y), 'nota': b},
+              {'eticheta': e, 'imagine': bucata(loc(j(BAUM, bf), bo, umbre=False), bx, by, w, h)}]
+    foaie(44, 'dupa_judecata_oamenii', c, 'După judecată, pixel cu pixel la 1920×1080: înainte, acum și perechea din Baum', 3, w)
+
+
+def p45():
+    w, h = 720, 480
+    ai = [('Calul Tessei', 'loc_cal', 'posta_nou.txt', '10', 0.89, 0.80, (), 'picioarele dispăreau înainte de lemn; pătura, prea tare colorată',
+           'picioarele se opresc în lemn; pătura, potolită'),
+          ('Zimbracul tânăr', 'loc_zimbrac', 'tarc_nou.txt', '10', 0.75, 0.55, (), 'mai deschis decât turma, fără umbre adânci',
+           'în lumina turmei; blana de la copite rămâne crem, ca la ea'),
+          ('Zimbracul înșeuat, seara', 'loc_zimbrac_inseuat', 'tarc_nou.txt', '18:50', 0.70, 0.62, ('dar_promis',),
+           'prea portocaliu; o dungă de iarbă între el și poartă', 'în lumina turmei, chiar în spatele porții')]
+    c = []
+    for n, v, f, o, x, y, s, a, b in ai:
+        c += [{'eticheta': f'{n}, înainte', 'imagine': j(INAINTE, v + '.jpg'), 'nota': a},
+              {'eticheta': f'{n}, acum', 'imagine': acum(f, o, x, y, s), 'nota': b}]
+    foaie(45, 'dupa_judecata_animalele', c, 'După judecată: animalele, pixel cu pixel la 1920×1080', 2, w)
+
+
+def p46():
+    ai = [('arcasa_normal', 'Tessa', None, None, 'întoarsă spre marginea ecranului', 'întoarsă spre Vale; antebrațul din stânga, întreg'),
+          ('arcasa_speriat', 'Tessa speriată, de aproape', (330, 60, 690, 420), (190, 60, 550, 420), 'irisul, tras în oval', 'irisul, rotund'),
+          ('crescatoare_normal', 'Frida, de aproape', (200, 90, 620, 510), (200, 90, 620, 510), 'pielea, cu dungi vălurite, ca de la un filtru', 'dungile s-au dus; se văd porii'),
+          ('crescatoare_trist', 'Frida tristă, de aproape', (200, 90, 620, 510), (200, 90, 620, 510), 'la fel', 'la fel')]
+    c = []
+    for p, n, ca, cb, a, b in ai:
+        for cale, cutie, et, nota in ((j(INAINTE, f'portret_{p}.png'), ca, 'înainte', a), (j(PT, p + '.png'), cb, 'acum', b)):
+            im = Image.open(cale).convert('RGBA')
+            c.append({'eticheta': f'{n}, {et}', 'imagine': im.crop(cutie) if cutie else im, 'inaltime': 640, 'nota': nota})
+    foaie(46, 'dupa_judecata_portretele', c, 'După judecată: portretele, înainte și acum (lângă ale Actului 1: planșa 38)', 4, 640)
+
+
 if __name__ == '__main__':
-    for n in sys.argv[1:] or [str(n) for n in range(34, 44)]:
+    for n in sys.argv[1:] or [str(n) for n in range(34, 47)]:
         globals()['p' + n]()

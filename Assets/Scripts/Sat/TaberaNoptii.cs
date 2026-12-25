@@ -154,6 +154,7 @@ namespace FangsHonor.Sat
 
             // over the picture, in its own pixels: the light round the fire, then the group
             var scena = Ui.Nou("Scena", root);
+            scena.pivot = k_PeLat;
             var fit = scena.gameObject.AddComponent<AspectRatioFitter>();
             fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
             fit.aspectRatio = 16f / 9f;
@@ -490,24 +491,32 @@ namespace FangsHonor.Sat
             return s_Departe = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
         }
 
-        // the rain over the camp: thin slanted streaks that fall, a tile repeated
+        // the rain over the camp: thin streaks lying the way they fall (Update moves the tile along them), a tile repeated;
+        // their edges are soft, or at full size each is a little stair
         static Texture2D s_Ploaie;
+        const float k_Vant = 0.237f;   // how far aside for each step down
         RawImage Ploaie(string nume, RectTransform root, float cat)
         {
             if (s_Ploaie == null)
             {
-                const int n = 256;
-                s_Ploaie = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "Ploaie", wrapMode = TextureWrapMode.Repeat };
+                const int n = 512;
+                s_Ploaie = new Texture2D(n, n, TextureFormat.RGBA32, true) { name = "Ploaie", wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Trilinear };
                 var px = new Color32[n * n];
+                for (int i = 0; i < px.Length; i++) px[i] = new Color32(200, 215, 235, 0);
                 var r = new System.Random(7);
                 for (int i = 0; i < 70; i++)
                 {
-                    int x0 = r.Next(n), y0 = r.Next(n), l = 10 + r.Next(22);
-                    byte a = (byte)(60 + r.Next(90));
+                    int x0 = r.Next(n), y0 = r.Next(n), l = 20 + r.Next(44);
+                    float tare = 60 + r.Next(90);
                     for (int j = 0; j < l; j++)
                     {
-                        int x = ((x0 - j / 4) % n + n) % n, y = (y0 + j) % n;
-                        px[y * n + x] = new Color32(200, 215, 235, a);
+                        float x = x0 + j * k_Vant, capat = Mathf.Clamp01(Mathf.Min(j + 1, l - j) / 6f);
+                        for (int k = Mathf.FloorToInt(x) - 1; k <= Mathf.FloorToInt(x) + 2; k++)
+                        {
+                            byte a = (byte)(tare * capat * Mathf.Clamp01(1.2f - Mathf.Abs(k - x)));
+                            int p = (y0 + j) % n * n + (k + n) % n;
+                            if (a > px[p].a) px[p].a = a;
+                        }
                     }
                 }
                 s_Ploaie.SetPixels32(px);
@@ -533,10 +542,16 @@ namespace FangsHonor.Sat
             return a;
         }
 
+        // a screen wider than 16:9 cuts the picture at the top and at the bottom: cut so that the lowest mat (its edge on row
+        // 712 of 1080) keeps its place above the panel, as on 16:9; cut the same on both sides, the panel stood over it. Every
+        // layer as large as the picture takes this pivot, or it stands off the others there
+        static readonly Vector2 k_PeLat = new Vector2(0.5f, 1f - 712f / 1080f);
+
         Image Fundal(string nume, RectTransform root, Sprite s)
         {
             var im = Ui.Imagine(nume, root, s, s != null ? Color.white : new Color(0.03f, 0.04f, 0.08f));
             im.raycastTarget = nume == "Focul arde";   // the camp takes the clicks, not the map under it
+            im.rectTransform.pivot = k_PeLat;
             var fit = im.gameObject.AddComponent<AspectRatioFitter>();
             fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
             fit.aspectRatio = 16f / 9f;
@@ -696,12 +711,12 @@ namespace FangsHonor.Sat
                 float p = Mathf.Lerp(0.35f, 0.75f, TimpSat.Ploaie) * a;
                 var r1 = m_Ploaie1.uvRect;
                 r1.y += Time.deltaTime * 1.9f;
-                r1.x += Time.deltaTime * 0.45f;
+                r1.x += Time.deltaTime * 1.9f * k_Vant;
                 m_Ploaie1.uvRect = r1;
                 m_Ploaie1.color = new Color(1f, 1f, 1f, p);
                 var r2 = m_Ploaie2.uvRect;
                 r2.y += Time.deltaTime * 1.4f;
-                r2.x += Time.deltaTime * 0.33f;
+                r2.x += Time.deltaTime * 1.4f * k_Vant;
                 m_Ploaie2.uvRect = r2;
                 m_Ploaie2.color = new Color(1f, 1f, 1f, p * 0.6f);
             }

@@ -1,11 +1,11 @@
 # Lumina țarcului peste zimbracii autorului, ca să stea lângă turma pictată: soare jos, din stânga, umbre adânci pe burtă
-# și pe picioare, blana mai puțin portocalie. Desenele autorului rămân neatinse (zimbrac_tanar.png, zimbrac_inseuat.png);
+# și pe picioare (dar blana de la copite rămâne crem, ca la turmă), roșcatul mai puțin portocaliu. Desenele autorului rămân neatinse (zimbrac_tanar.png, zimbrac_inseuat.png);
 # rețeta face doar copiile pentru scenă. Ultima cifră de la lumina= rămâne 0, altfel unealta scoate blana în relief.
 # Expunerea se scade ÎNAINTEA luminii: după ea, părul deschis din coamă s-ar tăia la alb și ar bate în verde.
 # Se face cu (x = tanar, inseuat):
 #   python Tools/img/om_la_loc.py Surse/Satuc/nou/oameni/zimbrac_x.png zimbrac_x_tarc.png --reteta zimbrac_tarc.txt
 expunere=0.72
-lumina=-0.8,-0.6,0.5|255,224,178|0.8|60,60,78|0.0
-jos=0.60|0.55|226,224,240
-contrast=1.20
+lumina=-0.8,-0.6,0.5|255,224,178|0.8|78,68,72|0.0
+jos=0.55|0.82|240,232,228
+contrast=1.18
 saturatie=0.82
