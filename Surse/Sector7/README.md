@@ -140,7 +140,7 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
     - stau pe locurile scenei, în ordinea grupului, deci cine lipsește nu lasă un loc gol; mijlocul șirului rămâne în același loc pe ecran, iar cu trei oameni drumul arată ca înainte;
     - cineva fără desen de mers e sărit. Cineva nou: prefabul lui de drum, la sfârșitul lui `group=` din cele patru `*_drum.txt`, cu un om în plus la număr;
     - noaptea, torțele le țin tot Vale și Finn.
-  - **Replica** apare într-un balon deasupra capului celui care vorbește (cerut de autor). Dacă ar acoperi capul altcuiva, balonul urcă peste el, iar codița se lungește (`ReplicileGrupului.PuneBalonul`; făcut, 25 decembrie 2026, **propus de Claude**).
+  - **Replica** apare într-un balon deasupra capului celui care vorbește (cerut de autor). Dacă ar acoperi capul altcuiva, balonul urcă peste el, iar codița se lungește (`ReplicileGrupului.PuneBalonul`; făcut, 25 decembrie 2026, **propus de Claude**). Când se deschide o întâmplare, replica dispare. Pe marșul de noapte nu se mai spun replicile despre apus și despre seara care vine (`SePotriveste`).
   - **Interfața** e cea din sat, așezarea A. Sus scrie „Spre <loc>”, iar „Înapoi” (sau Esc) duce pe hartă, unde mersul continuă.
   - **Harta mică**, sub plăcuța convoiului, arată bucata de hartă din jurul grupului, cu drumul punctat, corturile, ținta și fața lui Vale care merge (decis de autor). Un clic pe ea duce tot pe hartă.
   - **Timpul curge mai încet** decât pe hartă: o oră de mers ține 4 secunde.

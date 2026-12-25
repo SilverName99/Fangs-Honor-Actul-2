@@ -113,13 +113,17 @@ namespace FangsHonor.Sat
             var membri = Grupul.Membri;
             var posibile = new List<int>();
             for (int i = 0; i < k_Replici.Length; i++)
-                if (i != m_Ultima && membri.Any(m => m.fisa != null && m.fisa.nume == k_Replici[i].cine)) posibile.Add(i);
+                if (i != m_Ultima && SePotriveste(k_Replici[i].text) && membri.Any(m => m.fisa != null && m.fisa.nume == k_Replici[i].cine)) posibile.Add(i);
             if (posibile.Count == 0) return;
             int ales = posibile[Random.Range(0, posibile.Count)];
             m_Ultima = ales;
             var mb = membri.First(m => m.fisa != null && m.fisa.nume == k_Replici[ales].cine);
             Spune(mb, k_Replici[ales].text);
         }
+
+        // the evening still to come ("până la apus", "diseară, la foc") is spoken of only until it is here: not on the march
+        // through the dark
+        static bool SePotriveste(string text) => !Calatoria.Mars || !text.Contains("apus") && !text.Contains("diseară");
 
         // the comic bubble: a light rounded plate with a dark edge, its tail pointing down at the one who speaks
         void Balon(TemaInterfata tema)
@@ -129,14 +133,16 @@ namespace FangsHonor.Sat
             m_BalonGrup = go.gameObject.AddComponent<CanvasGroup>();
             m_BalonGrup.blocksRaycasts = false;
             m_BalonGrup.alpha = 0f;
-            var coada = Ui.Imagine("Coada", go, Coada(), Color.white);
-            coada.raycastTarget = false;
-            m_Coada = coada.rectTransform;
             var p = Ui.Imagine("Placa", go, Rotunjit(), Color.white);
             p.type = Image.Type.Sliced;
             p.raycastTarget = false;
             Ui.Umple(p.rectTransform);
-            m_BalonText = Ui.Text("Text", p.rectTransform, "", 20f, new Color(0.2f, 0.13f, 0.08f), TextAlignmentOptions.Center, tema.font);
+            // the tail over the plate, whose edge it opens where the two meet; the words last, over both
+            var coada = Ui.Imagine("Coada", go, Coada(), Color.white);
+            coada.type = Image.Type.Sliced;
+            coada.raycastTarget = false;
+            m_Coada = coada.rectTransform;
+            m_BalonText = Ui.Text("Text", go, "", 20f, new Color(0.2f, 0.13f, 0.08f), TextAlignmentOptions.Center, tema.font);
             m_BalonText.raycastTarget = false;
             Ui.Umple(m_BalonText.rectTransform, 18f, 12f);
             var c = m_Parinte.GetComponentInParent<Canvas>();
@@ -169,8 +175,9 @@ namespace FangsHonor.Sat
             return s_Rotunjit = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(26f, 26f, 26f, 26f));
         }
 
-        /// <summary>How much of the tail, at its top, has no dark edge: it is hidden under the plate.</summary>
-        const float k_FaraMargine = 4f / 30f;
+        /// <summary>How much of the tail, at its top, has no dark edge: it lies over the plate's own edge and opens it, so that
+        /// the two are one shape. As high as it is, however long the tail grows.</summary>
+        const int k_FaraMargine = 5;
 
         // the bubble's tail: a small triangle pointing down, with the same edge
         static Sprite Coada()
@@ -188,13 +195,13 @@ namespace FangsHonor.Sat
                     float d = Mathf.Min(x + 0.5f - st, dr - x - 0.5f, (y + 0.5f) * 1.2f);
                     float a = Mathf.Clamp01(d);
                     var col = Color32.Lerp(k_Margine, k_Hartie, Mathf.Clamp01(d - 3f));
-                    if (y >= h - 4) col = Color32.Lerp(col, k_Hartie, 1f);   // it joins the plate without an edge
+                    if (y >= h - k_FaraMargine) col = k_Hartie;   // it joins the plate without an edge
                     col.a = (byte)(a * col.a);
                     px[y * w + x] = col;
                 }
             tex.SetPixels32(px);
             tex.Apply();
-            return s_Coada = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), 100f);
+            return s_Coada = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), 100f, 0, SpriteMeshType.FullRect, new Vector4(0f, 0f, 0f, k_FaraMargine));
         }
 
         // over the head, kept on the screen; the tail stays over the head. Where the plate would lie over the head of
@@ -206,7 +213,7 @@ namespace FangsHonor.Sat
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Parinte, e, m_CamPanza, out var l);
                 return l;
             }
-            const float deasupra = 26f, coada = 22f;
+            const float deasupra = 26f, coada = 24f;
             var p = Aici(ecran);
             var r = m_Parinte.rect;
             var s = m_Balon.sizeDelta;
@@ -220,14 +227,14 @@ namespace FangsHonor.Sat
             }
             y = Mathf.Min(y, r.yMax - s.y - 12f);
             m_Balon.anchoredPosition = new Vector2(x, y);
-            float lung = coada + Mathf.Max(0f, y - p.y - deasupra) / (1f - k_FaraMargine);
-            m_Coada.sizeDelta = new Vector2(30f, lung);
-            m_Coada.anchoredPosition = new Vector2(Mathf.Clamp(p.x - x, -s.x / 2f + 30f, s.x / 2f - 30f), lung * k_FaraMargine);   // (that part under the plate)
+            m_Coada.sizeDelta = new Vector2(30f, coada + Mathf.Max(0f, y - p.y - deasupra));
+            m_Coada.anchoredPosition = new Vector2(Mathf.Clamp(p.x - x, -s.x / 2f + 30f, s.x / 2f - 30f), k_FaraMargine);   // (that part over the plate's edge)
         }
 
         /// <summary>Someone of the group says a given line (the events on the road).</summary>
         public void Spune(Grupul.Membru mb, string text)
         {
+            text = Ui.Legat(text);   // no word alone on the last row
             var cap = undeCapul?.Invoke(mb);
             if (cap != null)
             {

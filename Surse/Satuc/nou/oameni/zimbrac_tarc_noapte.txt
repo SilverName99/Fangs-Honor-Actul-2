@@ -1,0 +1,7 @@
+# Zimbracul înșeuat, noaptea (21:30–5): culoarea turmei adormite din tarc_noapte.png. Doar culoarea, din copia de zi;
+# conturul și mărimea sunt ale ei, pixel cu pixel. Numerele țin seama de nuanța pe care o pune jocul noaptea peste oameni
+# (0,62 / 0,56 / 0,56, PersonajSat.cs), deci singură, pe gri, copia pare prea albastră. Rețeta e a judecății etapei 4
+# (diferența de culoare față de turmă, la 23: 4, față de 20 cu copia de zi). Se face din rădăcina proiectului cu:
+#   python Tools/img/om_la_loc.py Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc.png Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc_noapte.png --reteta Surse/Satuc/nou/oameni/zimbrac_tarc_noapte.txt
+saturatie=0.61
+nuanta=0.67,0.99,1.21

@@ -10,19 +10,41 @@ varianta_fundal=Surse/Satuc/nou/zone/tarc_sub_noapte.png|21|5|zi
 personaj=crescatoare|Surse/Satuc/nou/oameni/crescatoare_gard.png|0.3917|0.722|0.221|6|19
 umbra_om=crescatoare|0.3849|0.7159|0.0517|0.42
 vorbeste=crescatoare|Frida|crescatoare
-# zimbracul din dar, desenul autorului: ziua, slobod prin țarc, până e făgăduit; apoi înșeuat, la poartă, la orice oră.
-# Aici stau copiile lui în lumina țarcului (oameni/zimbrac_tarc.txt); desenele autorului sunt neatinse. Dacă se vor chiar
-# ele: zimbrac_tanar.png|0.752|0.612|0.168 și zimbrac_inseuat.png|0.703|0.722|0.236
-# Două nume (zimbrac_legat, damb), ca în pachetul c5: pe card scrie „Dâmb” abia după ce primește nume. Rândurile
-# vorbeste= se scot de sub # odată cu textele lui c5
+# zimbracul din dar, desenul autorului: ziua, slobod prin țarc, până e făgăduit; apoi înșeuat, la poartă, zi și noapte.
+# Aici stau copiile lui în lumina țarcului (rețeta: Surse/Satuc/nou/oameni/zimbrac_tarc.txt); desenele autorului sunt
+# neatinse. Dacă se vor chiar ele, ziua: zimbrac_tanar.png|0.752|0.612|0.168 și zimbrac_inseuat.png|0.703|0.722|0.236
 personaj=zimbrac_tanar|Surse/Satuc/nou/oameni/zimbrac_tanar_tarc.png|0.7526|0.6038|0.1571|5|21|?fara=dar_promis,zimbrac
 umbra_om=zimbrac_tanar|0.7470|0.5965|0.1120|0.62
-personaj=zimbrac_legat|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|0|24|?semn=dar_promis;fara=zimbrac
+# Înșeuat, are câte patru rânduri, în același loc și la aceeași mărime: ziua (6–20), în amurg (20–21:30), noaptea (21:30–5)
+# și în zori (5–6). Noaptea jocul doar stinge desenul; cel de zi ar rămâne portocaliu aprins între zimbracii pictați în
+# lumina lunii. Așa fac în Baum Kaia și Ember, la tabără (kaia, kaia_doarme). Rețetele copiilor: zimbrac_tarc_amurg.txt
+# și zimbrac_tarc_noapte.txt, tot în Surse/Satuc/nou/oameni
+# Două nume (zimbrac_legat, damb), ca în pachetul c5: pe card scrie „Dâmb” abia după ce primește nume. Rândurile
+# vorbeste=, toate opt, se scot de sub # odată cu textele lui c5
+personaj=zimbrac_legat|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|6|20|?semn=dar_promis;fara=zimbrac
 umbra_om=zimbrac_legat|0.7021|0.7060|0.1450|0.55
 #vorbeste=zimbrac_legat|Zimbracul cel tânăr|zimbrac_legat
-personaj=damb|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|0|24|?semn=zimbrac
+personaj=zimbrac_legat_amurg|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc_amurg.png|0.7037|0.7101|0.2110|20|21.5|?semn=dar_promis;fara=zimbrac
+umbra_om=zimbrac_legat_amurg|0.7021|0.7060|0.1450|0.55
+#vorbeste=zimbrac_legat_amurg|Zimbracul cel tânăr|zimbrac_legat
+personaj=zimbrac_legat_noapte|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc_noapte.png|0.7037|0.7101|0.2110|21.5|5|?semn=dar_promis;fara=zimbrac
+umbra_om=zimbrac_legat_noapte|0.7021|0.7060|0.1450|0.55
+#vorbeste=zimbrac_legat_noapte|Zimbracul cel tânăr|zimbrac_legat
+personaj=zimbrac_legat_zori|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc_amurg.png|0.7037|0.7101|0.2110|5|6|?semn=dar_promis;fara=zimbrac
+umbra_om=zimbrac_legat_zori|0.7021|0.7060|0.1450|0.55
+#vorbeste=zimbrac_legat_zori|Zimbracul cel tânăr|zimbrac_legat
+personaj=damb|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|6|20|?semn=zimbrac
 umbra_om=damb|0.7021|0.7060|0.1450|0.55
 #vorbeste=damb|Dâmb|damb
+personaj=damb_amurg|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc_amurg.png|0.7037|0.7101|0.2110|20|21.5|?semn=zimbrac
+umbra_om=damb_amurg|0.7021|0.7060|0.1450|0.55
+#vorbeste=damb_amurg|Dâmb|damb
+personaj=damb_noapte|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc_noapte.png|0.7037|0.7101|0.2110|21.5|5|?semn=zimbrac
+umbra_om=damb_noapte|0.7021|0.7060|0.1450|0.55
+#vorbeste=damb_noapte|Dâmb|damb
+personaj=damb_zori|Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc_amurg.png|0.7037|0.7101|0.2110|5|6|?semn=zimbrac
+umbra_om=damb_zori|0.7021|0.7060|0.1450|0.55
+#vorbeste=damb_zori|Dâmb|damb
 cer=280
 
 # șopronul cu șaua pentru doi: doar când va avea un text (rândurile sunt gata)

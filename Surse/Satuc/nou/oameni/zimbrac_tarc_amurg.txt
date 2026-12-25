@@ -1,0 +1,5 @@
+# Zimbracul înșeuat, în amurg și în zori (20–21:30 și 5–6): la jumătatea drumului dintre copia de zi și cea de noapte, ca
+# schimbarea să nu se vadă. Doar culoarea, din copia de zi (rețeta e a judecății etapei 4). Se face cu:
+#   python Tools/img/om_la_loc.py Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc.png Surse/Satuc/nou/oameni/zimbrac_inseuat_tarc_amurg.png --reteta Surse/Satuc/nou/oameni/zimbrac_tarc_amurg.txt
+saturatie=0.81
+nuanta=0.85,0.99,1.10

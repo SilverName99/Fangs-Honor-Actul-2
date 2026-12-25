@@ -266,6 +266,7 @@ namespace FangsHonor.Sat
                 {
                     Opriti(true);
                     Ocupat(true);
+                    m_Replici.Taci();   // (a line just said showed through the panel, behind its title)
                     var pan = PanouEveniment.Arata(m_Ui.Panza, m_Tema, ev);
                     while (!pan.Gata) yield return null;
                     Destroy(pan.gameObject);
