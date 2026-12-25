@@ -13,14 +13,18 @@ De la Rast mai departe, grupul are un zimbrac și un cal. La tabără erau doar 
 
 Amândoi sunt desenați sub oameni, deci nu acoperă pe nimeni, nici cu șase la foc. Sunt aceleași desene în pădure și pe câmp.
 
+Când doarme, Dâmb stă puțin mai la dreapta și mai în spate decât treaz. Doar acolo i se vede toată fața, lângă perna lui Elian și deasupra sabiei lui Roderick, în nopțile când Roderick veghează. Își schimbă locul pe întuneric, deci nu se vede.
+
 | Când | Dâmb | Zăbavă |
 |---|---|---|
 | seara | culcat, treaz, se uită la foc | treaz |
 | noaptea, cu foc | doarme, cu botul pe pământ | doarme în picioare, cu o copită din spate sprijinită doar în vârf |
 | noaptea, fără foc | rămâne în picioare: „fără foc, Dâmb nu se culcă” | doarme |
 | vin lupii | se ridică: el îi simte primul | se trezește |
-| dimineața | treaz | treaz |
+| dimineața | treaz | mai doarme |
 | pe ploaie | coama și blana, ude | pe spinare, pătura albastră cu tiv auriu a regelui |
+
+De ce mai doarme calul dimineața: oamenii se trezesc ascunși de ceața zorilor, dar ea e subțire la înălțimea capului lui, și i s-ar vedea capul sărind în sus.
 
 ## Șuvița roșie a birului
 
@@ -34,7 +38,7 @@ Zimbracul era promis orcilor și poartă în coamă o șuviță roșie. Jucător
 | `damb/` | Dâmb: treaz, adormit și în picioare, uscat și ud; șaua; șuvița, pentru fiecare |
 | `zabava/` | Zăbavă: treaz și adormit, uscat și pe ploaie; funia, pentru fiecare loc |
 | `suvita/` | șuvița, peste desenele autorului, peste cele de la țarc (zi, amurg, noapte) și peste chip |
-| `unelte/` | `animale_tabara.py` face imaginile și tabelul locurilor; `suvita.py` face șuvița |
+| `unelte/` | `animale_tabara.py` face imaginile și tabelul locurilor, iar cu `fete` spune dacă oamenii le acoperă fețele; `suvita.py` face șuvița |
 
 ## Cum s-au făcut
 
@@ -53,7 +57,7 @@ Zimbracul era promis orcilor și poartă în coamă o șuviță roșie. Jucător
 
 **Încercate și lăsate deoparte:** blana udă făcută din cod (picăturile arătau ca fulgii de zăpadă) și firele de iarbă din fața lor (păreau așchii).
 
-**Credite: 6 din 6**, trei foi, toate păstrate. Registrul: `_teste/revizie/implementare/credite_desene_ramase.md`.
+**Credite: 6 din 6**, trei foi, toate păstrate; a doua rundă, fără credite. Registrul: `_teste/revizie/implementare/credite_desene_ramase.md`.
 
 ## Provizorii
 

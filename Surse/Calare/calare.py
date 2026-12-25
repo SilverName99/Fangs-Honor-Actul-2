@@ -54,16 +54,17 @@ def doua_cercuri(a, ra_, b, rb, parte):
     return a + e * x + np.array([-e[1], e[0]]) * y * parte
 
 
-def patura(tiv, jos, lat, sub):
-    """The area of the saddle cloth, which lies on the body and does not go with the shoulder that slides under it (70 pixels each
-    way in a step): whole up to its front hem (tiv: points down it) and its lower one (jos: points along it). Past them the hold
-    fades: slowly ahead of the hem (lat: height -> width), where the shoulder pushes the skin up to it, else the skin folds over
-    and hides the hem; quickly under it (sub pixels), where the skin only slants."""
+def patura(din, tiv, jos, lat, sub):
+    """The area of the saddle cloth's front part, which lies on the body and does not go with the shoulder that slides under it (70
+    pixels each way in a step). It begins softly between two places (din: x, x; behind them the haunch goes with its own leg), and is
+    whole up to the front hem (tiv: points down it) and the lower one (jos: points along it). Past them the hold fades: slowly ahead
+    of the hem (lat: height -> width), where the shoulder pushes the skin up to it, else the skin folds over and hides the hem;
+    quickly under it (sub pixels), where the skin only slants."""
     tiv, jos, lat = (np.array(q, float) for q in (tiv, jos, lat))
 
     def f(x, y):
         fata = (x - np.interp(y, tiv[:, 1], tiv[:, 0])) / np.interp(y, lat[:, 0], lat[:, 1])
-        return (1 - neted(fata)) * (1 - neted((y - np.interp(x, jos[:, 0], jos[:, 1])) / sub))
+        return neted((x - din[0]) / (din[1] - din[0])) * (1 - neted(fata)) * (1 - neted((y - np.interp(x, jos[:, 0], jos[:, 1])) / sub))
     return f
 
 

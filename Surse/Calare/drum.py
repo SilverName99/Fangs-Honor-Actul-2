@@ -1,7 +1,7 @@
 """The riding group on the game's roads, without Unity: the layers, the camera, the day's light, and by night the torch.
 
-The light is not assumed, it was measured on the game's own captures of 25 December 2026 (what the picture shows divided by the painted
-road, both in linear space; `probe_lumina.py` measures it again):
+The light is not assumed, it was measured on the game's own captures (what the picture shows divided by the painted road, both in linear
+space; `proba_lumina.py` measures it again):
  - everything is its colour times the light; URP takes a light's colour AS IT IS WRITTEN, not turned to linear. The general light of
    the night is #7f93d2 x 0.32 = (0.159, 0.184, 0.264), of the dusk #ffc8a0 x 0.85. (The layers' own colours are turned to linear.)
  - the torch falls from its inner to its outer radius through URP's fall-off picture (Light2DLookupTexture.cs), which is an sRGB one:

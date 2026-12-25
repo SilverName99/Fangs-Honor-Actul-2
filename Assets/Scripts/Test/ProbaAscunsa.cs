@@ -739,11 +739,12 @@ namespace FangsHonor.Test
             yield return Captura("tabara");
             Judeca("the night's camp", !ales ? "a click on Finn did not choose him" : !Scris("cruță rații") ? "a click on his chore did not give it to him" : null);
 
-            // (no wolves tonight: chance begins from where its next forty throws are all high)
-            for (int samanta = 1, bune = 0; bune < 40; samanta++)
+            // (no wolves tonight: with nobody on watch in the forest they come one night in five, so chance begins from where its next
+            // throws are all above that)
+            for (int samanta = 1, bune = 0; bune < 24; samanta++)
             {
                 UnityEngine.Random.InitState(samanta);
-                for (bune = 0; bune < 40 && UnityEngine.Random.value > 0.12f;) bune++;
+                for (bune = 0; bune < 24 && UnityEngine.Random.value > 0.25f;) bune++;
                 UnityEngine.Random.InitState(samanta);
             }
             foreach (var (titlu, nume) in new[] { ("Seara", "tabara_seara"), ("Noaptea", "tabara_noaptea"), ("Dimineața", "tabara_zorii") })
