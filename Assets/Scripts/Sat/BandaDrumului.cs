@@ -41,7 +41,7 @@ namespace FangsHonor.Sat
         {
             var f = Pergament.Foaie("Banda drumului", parinte, 2f);
             var rt = f.rectTransform;
-            Ui.Pune(rt, Vector2.zero, Vector2.zero, new Vector2(Lat, Inalt), new Vector2(Margine, Jos));
+            Ui.Pune(rt, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(Lat, Inalt), new Vector2(0f, Jos));   // in the middle, as the title over it
             var b = rt.gameObject.AddComponent<BandaDrumului>();
             b.m_Ui = ui;
             b.m_PeHarta = peHarta;

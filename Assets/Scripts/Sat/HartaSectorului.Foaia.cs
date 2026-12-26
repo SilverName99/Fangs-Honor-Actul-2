@@ -60,7 +60,8 @@ namespace FangsHonor.Sat
         {
             public RectTransform cutie, buton;
             public Image chenar;
-            public TextMeshProUGUI nume, pericol, pe, timp, nopti, butonText;
+            public TextMeshProUGUI nume, pericol, timp, nopti, butonText;
+            public string tot;     // what the row does not say: on the card over the sheet, under the mouse
             public BandaZilelor banda;
             public Plan plan;      // the way it lights on the map under the mouse
             public Action clic;
@@ -159,15 +160,14 @@ namespace FangsHonor.Sat
             m_CardTaste = Pergament.Scrie(m_Unul, m_Tema, "Taste", "Enter: pornești\nEsc: închizi", 14f, Pergament.MaroStins, Pergament.Litera.Inclinata, 0f, 191f, 140f, 40f, TextAlignmentOptions.MidlineLeft);
         }
 
-        // two ways, one under the other (asked by the author): what is on each, its days, how long and the convoy then,
-        // the nights and the rations, its own button
+        // two ways, one under the other (asked by the author): what waits on each, its days, how long and the convoy then, the
+        // rations, its own button; no more than that, in letters that are read from afar (25 December 2026: it was a table of some
+        // forty small texts). The hour of the arrival, the nights and the places on the way: on the card, under the mouse
         void DoiGol()
         {
             m_Doua = Ui.Nou("Cele doua drumuri", m_Card);
             Ui.Pune(m_Doua, Vector2.up, Vector2.up, new Vector2(k_LatRanduri, k_InaltFoaie), new Vector2(k_Randuri, 0f));
             Pergament.Linie(m_Doua, -13f, 40f, 1.5f, k_InaltFoaie - 80f);
-            foreach (var (cap, x) in new[] { ("DRUMUL", 44f), ("ZILELE", k_XBanda), ("TIMP ȘI CONVOI", k_XTimp), ("NOPȚI ȘI RAȚII", k_XNopti) })
-                Pergament.Scrie(m_Doua, m_Tema, "Cap", cap, 14f, Pergament.MaroStins, Pergament.Litera.Groasa, x, 33f, 160f, 18f).textWrappingMode = TextWrappingModes.NoWrap;
             for (int i = 0; i < m_Drumuri.Length; i++)
             {
                 int care = i;
@@ -179,11 +179,9 @@ namespace FangsHonor.Sat
                 Ui.Pune(disc.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(26f, 26f), new Vector2(9f, 0f));
                 var nr = Ui.Text("Text", disc.rectTransform, (i + 1).ToString(), 16f, FonturiActul1.Crem, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(m_Tema.font));
                 Ui.Umple(nr.rectTransform);
-                r.nume = Randul(r, "Nume", 18f, Pergament.Maro, Pergament.Litera.Groasa, 44f, 5f, 90f, 24f);
-                r.pericol = Randul(r, "Primejdie", 14f, Pergament.Rosu, Pergament.Litera.Inclinata, 0f, 9f, 10f, 19f);
-                r.pe = Pergament.Scrie(r.cutie, m_Tema, "Pe unde", "", 14.5f, Pergament.MaroStins, Pergament.Litera.Dreapta, 44f, 29f, k_XBanda - 54f, 38f);
-                r.pe.lineSpacing = -6f;
-                Pergament.Incape(r.pe, 14f);
+                r.nume = Randul(r, "Nume", 22f, Pergament.Maro, Pergament.Litera.Groasa, 44f, 8f, k_XBanda - 50f, 28f);
+                r.pericol = Randul(r, "Primejdie", 16f, Pergament.Rosu, Pergament.Litera.Inclinata, 44f, 37f, k_XBanda - 50f, 22f);
+                Pergament.Incape(r.pericol, 14f, true);
                 r.banda = BandaZilelor.Creeaza(r.cutie, m_Tema);
                 Ui.Pune(r.banda.Rt, Vector2.up, Vector2.up, new Vector2(k_LatBanda, 22f), new Vector2(k_XBanda, -34f));
                 r.timp = Coloana(r, "Timp", k_XTimp, k_XNopti - k_XTimp - 8f);
@@ -192,18 +190,19 @@ namespace FangsHonor.Sat
                 Ui.Pune(r.buton, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(k_LatRanduri - k_XButon - 7f, 44f), new Vector2(-7f, 0f));
                 // the row under the mouse lights its way on the map
                 var lm = LaMouse.Pe(cutie.gameObject);
-                lm.intra += () => Aprinde(care);
-                lm.iese += () => Aprinde(-1);
+                lm.intra += () => { Aprinde(care); SatNavigare.Instanta.interfata?.Fisa(r.nume.text, r.tot, m_Card); };
+                lm.iese += () => { Aprinde(-1); SatNavigare.Instanta.interfata?.Fisa(null, null); };
                 m_Drumuri[i] = r;
             }
             m_CardNota = Pergament.Scrie(m_Doua, m_Tema, "Nota", "", 14.5f, Pergament.MaroStins, Pergament.Litera.Inclinata, 2f, 205f, 420f, 38f, TextAlignmentOptions.TopLeft);
             m_CardNota.lineSpacing = -6f;
             m_Legenda2 = Ui.Nou("Terenuri", m_Doua);
+            m_Legenda2.gameObject.SetActive(false);   // (the colours of the lands are on the map itself)
             Ui.Pune(m_Legenda2, Vector2.up, Vector2.up, new Vector2(k_LatRanduri, 20f), Vector2.zero);
         }
 
         // the columns of the two ways
-        const float k_XBanda = 262f, k_LatBanda = 194f, k_XTimp = 478f, k_XNopti = 626f, k_XButon = 728f;
+        const float k_XBanda = 214f, k_LatBanda = 186f, k_XTimp = 426f, k_XNopti = 598f, k_XButon = 728f;
 
         TextMeshProUGUI Randul(RandDrum r, string nume, float marime, Color c, Pergament.Litera fel, float x, float y, float w, float h)
         {
@@ -214,9 +213,9 @@ namespace FangsHonor.Sat
 
         TextMeshProUGUI Coloana(RandDrum r, string nume, float x, float w)
         {
-            var t = Pergament.Scrie(r.cutie, m_Tema, nume, "", 14.5f, Pergament.Maro, Pergament.Litera.Dreapta, x, 6f, w, k_InaltRand - 10f);
+            var t = Pergament.Scrie(r.cutie, m_Tema, nume, "", 16f, Pergament.Maro, Pergament.Litera.Dreapta, x, 9f, w, k_InaltRand - 10f);
             t.textWrappingMode = TextWrappingModes.NoWrap;
-            t.lineSpacing = -5f;
+            t.lineSpacing = 32f;
             return t;
         }
 
@@ -303,6 +302,7 @@ namespace FangsHonor.Sat
                 + (bariera != null && !dincolo && Povestea.Are(TextePod.SemnBariera) ? Pergament.In(Pergament.Rosu, " " + TextePod.CardRupta) : "")
                 + (ocolita != null && prin == null ? Pergament.In(Pergament.Rosu, $" Drumul mare e închis la {Gaseste(ocolita.loc)?.nume ?? "pod"}: îl ține garnizoana orcilor. Drumul arătat e ocolișul.") : "")
                 + (nota != null ? $" <b>{nota}</b>" : "");
+            (m_CardNotaLui, m_CardCu) = (nota, CuCe);
             ScrieLocul(l, bariera, inPlus, prin != null);
             if (prin != null) DouaDrumuri(l, ocolita, prin);
             else UnDrum(l, bariera, dincolo);
@@ -363,7 +363,9 @@ namespace FangsHonor.Sat
             m_CardText.fontSize = ingust ? 15f : 16.5f;
             // the line at the bottom of the wide half (the places on the way) has its own room
             float loc = jos - yt - (ingust ? 0f : 40f);
-            m_CardText.text = CatIncape(m_CardText, Descriere(l), inPlus, lt, loc);
+            string ce = Descriere(l);
+            if (ingust && ce.IndexOf(". ", StringComparison.Ordinal) is var i && i > 0) ce = ce.Substring(0, i + 1);   // (how far it is, the two rows say)
+            m_CardText.text = CatIncape(m_CardText, ce, inPlus, lt, loc);
             Ui.Pune(m_CardText.rectTransform, Vector2.up, Vector2.up, new Vector2(lt, loc + 4f), new Vector2(xt, -yt));
             Ui.Pune(m_CardJos.rectTransform, Vector2.up, Vector2.up, new Vector2(lt, 36f), new Vector2(xt, -(jos - 36f)));
             m_CardJos.gameObject.SetActive(!ingust);
@@ -464,7 +466,7 @@ namespace FangsHonor.Sat
             int lipsa = p.Ratii - Grupul.Ratii;
             Pune(1, p.Nopti > 0 ? p.Nopti.ToString() : "–", p.Nopti > 0 ? Unitatea(p.Nopti, "tabără", "tabere") : "fără");
             Pune(2, p.Nopti > 0 ? p.Ratii.ToString() : "–", p.Nopti == 0 ? "nu trebuie"
-                : lipsa > 0 ? Pergament.In(Pergament.Rosu, $"mai trebuie {lipsa}") : Pergament.In(Pergament.Verde, $"ai {Grupul.Ratii}"));
+                : CateLipsesc(lipsa));
             // an armful for each night's fire; the rest is gathered on the way
             Pune(3, p.Nopti > 0 ? p.Nopti.ToString() : "–", p.Nopti == 0 ? "" : Grupul.Lemne > 0 ? $"ai {Grupul.Lemne}" : Pergament.In(Pergament.Rosu, "n-ai"));
             int z = Grupul.ZileConvoi(1 + Mathf.FloorToInt(p.sosire / 24f));
@@ -513,7 +515,7 @@ namespace FangsHonor.Sat
             var inapoi = laPod ? Intoarcere(b) : null;
             float peOra = k_LatBanda / Mathf.Max(prin.oreMers, ocol.oreMers);
             // (how long each takes in letters of one size, the largest that has room: "10 zile și 23 de ore")
-            m_LiteraTimp = 17;
+            m_LiteraTimp = 21;
             while (m_LiteraTimp > 14 && Mathf.Max(LatTimp(prin), LatTimp(ocol)) > k_XNopti - k_XTimp - 8f) m_LiteraTimp--;
 
             PuneDrum(0, "Prin pod", prin, "drumul mare, spre apus", "garnizoana orcilor",
@@ -532,7 +534,7 @@ namespace FangsHonor.Sat
                 ? $"Prin pod treci doar dacă învingi garnizoana. Altfel, de aici se pleacă doar înapoi{(inapoi != null ? ", spre " + inapoi.nume : "")}."
                 : "Prin pod treci doar dacă învingi garnizoana. La pod alegi: lupți sau pleci pe ocoliș."));
             float leg = BandaZilelor.Legenda(m_Legenda2, m_Tema, BandaZilelor.Bucati(prin).Concat(BandaZilelor.Bucati(ocol)).Select(t => t.teren), k_LatRanduri - 140f, 214f, true);
-            m_CardNota.rectTransform.sizeDelta = new Vector2(k_LatRanduri - 140f - leg - 24f, 38f);
+            m_CardNota.rectTransform.sizeDelta = new Vector2(k_LatRanduri - 164f, 38f);
             PuneButon(m_BtnInchide, true, k_LatFoaie - Pergament.Margine, k_InaltFoaie - 27f, 124f, 38f);
             Aprinde(-1);
         }
@@ -556,7 +558,7 @@ namespace FangsHonor.Sat
             return -1f;
         }
 
-        int m_LiteraTimp = 17;
+        int m_LiteraTimp = 21;
 
         string CatTine(Plan p) => $"<size={m_LiteraTimp}><b>{Durata(p.sosire - p.pornire)}</b></size>";
         float LatTimp(Plan p) => m_Drumuri[0].timp.GetPreferredValues(CatTine(p), 1000f, 30f).x;
@@ -568,11 +570,7 @@ namespace FangsHonor.Sat
             r.plan = p;
             r.clic = clic;
             r.nume.text = nume;
-            float w = r.nume.GetPreferredValues(nume, 1000f, 30f).x + 1f;
-            r.nume.rectTransform.sizeDelta = new Vector2(w, 24f);
             r.pericol.text = pericol;
-            Ui.Pune(r.pericol.rectTransform, Vector2.up, Vector2.up, new Vector2(k_XBanda - 6f - 44f - w - 7f, 19f), new Vector2(44f + w + 7f, -9f));
-            r.pe.text = peUnde;
             r.banda.Arata(p, peOra, 20f, 20f, oreSabii);
             // how long, when there, and how many days the convoy still has then
             int z = Grupul.ZileConvoi(1 + Mathf.FloorToInt(p.sosire / 24f));
@@ -582,11 +580,19 @@ namespace FangsHonor.Sat
                         + (putine ? Pergament.In(Pergament.Rosu, convoi) : Pergament.In(Pergament.MaroStins, convoi));
             // the nights in the camp and the rations they take (one a night for each)
             int lipsa = p.Ratii - Grupul.Ratii;
-            r.nopti.text = p.Nopti == 0 ? $"<size={m_LiteraTimp}><b>fără tabără</b></size>\nnu-ți trebuie rații"
-                : $"<size={m_LiteraTimp}><b>{Cate(p.Nopti, "noapte", "nopți")}</b></size>\n{Cate(p.Ratii, "rație", "rații")}\n"
-                  + (lipsa > 0 ? Pergament.In(Pergament.Rosu, $"mai trebuie {lipsa}") : Pergament.In(Pergament.Verde, $"ai {Grupul.Ratii}"));
+            r.nopti.text = p.Nopti == 0 ? $"<size={m_LiteraTimp}><b>fără tabără</b></size>" : $"<size={m_LiteraTimp}><b>{Cate(p.Ratii, "rație", "rații")}</b></size>\n{CateLipsesc(lipsa)}";
+            // the places on the way, the day of the arrival and the nights are told on the card, under the mouse: here, two short lines
+            // in each column
+            var rand = r.timp.text.Split('\n');
+            r.timp.text = $"{rand[0]}\n{rand[2]}";
+            string zi = ZiuaScurta(p.sosire, p.acum);
+            r.tot = $"{(peUnde == "" ? "" : char.ToUpper(peUnde[0]) + peUnde.Substring(1) + ".\n")}Ajungi {(char.IsDigit(zi[0]) ? "pe " : "")}{zi}, pe la {Ora(p.sosire)}, {(p.Nopti == 0 ? "fără tabără" : $"după {Cate(p.Nopti, "noapte", "nopți")} în tabără")}.";
             r.butonText.text = buton;
         }
+
+        // the rations there are for a way, or how many it still wants: in red only when the food in the backpack does not make them
+        static string CateLipsesc(int lipsa) => lipsa <= 0 ? Pergament.In(Pergament.Verde, $"ai {Grupul.Ratii}")
+            : Ratia.CateSePot >= lipsa ? Pergament.In(Pergament.MaroStins, $"+{lipsa} de făcut") : Pergament.In(Pergament.Rosu, $"mai trebuie {lipsa}");
 
         // on the sheet with two ways: both drawn on the map, the one of the row under the mouse brighter (-1 = neither)
         void Aprinde(int care)
@@ -617,10 +623,26 @@ namespace FangsHonor.Sat
             return true;
         }
 
+        string m_CardNotaLui;                                          // the line more it was opened with
+        (int ratii, int deFacut, int lemne, int oameni) m_CardCu;      // what it was written with
+        bool m_CardSub;                                                // something stood over it in the last frame
+
+        static (int, int, int, int) CuCe => (Grupul.Ratii, Ratia.CateSePot, Grupul.Lemne, Grupul.LaDrum);
+
+        // rations made since the sheet was written, in the backpack opened over it (counted as that closes) or from the question at
+        // departure (acum: at once): what is still missing is written again
+        void FoaiaDinNou(bool acum)
+        {
+            bool sub = InterfataSat.FereastraDeschisa;
+            if ((acum || m_CardSub && !sub) && m_CardLoc != null && m_Card.gameObject.activeSelf && m_CardCu != CuCe) ArataCardul(m_CardLoc, m_CardNotaLui);
+            m_CardSub = sub;
+        }
+
         // the sheet comes up softly; Enter sets out, 1 and 2 choose between the two ways (Esc closes it: SatNavigare)
         void FoaiaLaZi()
         {
             if (m_Card == null || !m_Card.gameObject.activeSelf) return;
+            FoaiaDinNou(false);
             if (m_CardApare < 1f)
             {
                 m_CardApare = Mathf.Min(1f, m_CardApare + Time.unscaledDeltaTime / 0.18f);

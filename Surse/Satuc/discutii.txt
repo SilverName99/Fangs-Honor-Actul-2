@@ -26,7 +26,7 @@ discutie=boier|boier|fara=animale|Boierul Dobromir|Boierul ne privește lung, cu
 optiune=boier|(Îi mulțumim și primim animalele.)|||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui;jurnal=Boierul Dobromir ne-a dat un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi.|„Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
 optiune=boier|(Fratele Elian îl binecuvântează.)|Fratele Elian||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui;jurnal=Boierul Dobromir ne-a dat un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi.|Elian îi pune mâna pe umăr și rostește o rugăciune scurtă. Boierul își scoate căciula, încurcat. „Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
 discutie=boier_scrisoare|boier|semn=animale;fara=scrisoare|Boierul Dobromir|Boierul scoate din haină o scrisoare grea, pecetluită cu ceară verde. „Și asta. Pentru sfatul regelui, dacă ajungeți. Scrie în ea cât le dăm orcilor ca să ne lase în pace și câți mesageri nu s-au mai întors.”
-optiune=boier_scrisoare|(Iau scrisoarea.)|||semn=scrisoare;misiune=scrisoarea;jurnal=Tot boierul ne-a dat o scrisoare pecetluită, pentru sfatul regelui.|O strecor sub haină, lângă inimă.|
+optiune=boier_scrisoare|(Iau scrisoarea.)|||semn=scrisoare;misiune=scrisoarea;prinde=principala;jurnal=Tot boierul ne-a dat o scrisoare pecetluită, pentru sfatul regelui.|O strecor sub haină, lângă inimă.|
 discutie=boier_dupa|boier|semn=animale|Boierul Dobromir|„Drum bun. Și dacă dați pe drum de vreun mesager de-al meu...” Nu termină.
 optiune=boier_dupa|Zimbracul era promis orcilor?||semn=misiune:zimbracul;fara=stiu_birul|semn=stiu_birul|Boierul oftează. „Era al orcilor. Le dăm doi pe an, ca să ne lase grajdurile în pace. Când vin după el, le spun că a murit de boală. Uneori merge. Alteori iau doi.”|
 optiune=boier_dupa|Ce bir le dați orcilor?||fara=stiu_birul|semn=stiu_birul|„Ca Baumul în monede, noi în animale. Caii sunt prea firavi pentru orci; zimbracii îi duc. Ne lasă în pace cât le suntem de folos.”|
@@ -101,15 +101,9 @@ optiune=tabla_dupa|Pleacă||||
 
 # ---- Hangița, la hanul de la drumul mare ----
 discutie=hangita|hangita||Berta|Berta, hangița, își șterge mâinile de șorț. „Mâncare pentru drum? Un pat? Sau vești?”
-optiune=hangita|Vrem mâncare pentru drum.|||magazin||hangita
+optiune=hangita|Vrem mâncare pentru drum. Luați și blănuri?|||magazin||hangita
 marfa=hangita|ratii|2|||Ne umple traistele cu pâine, brânză și carne uscată.
-# prada drumului (Assets/Scripts/Sat/Prada.cs): o cumpără și ea; cine are blănuri vede aici că se pot vinde
-optiune=hangita|Avem blană de lup de vânzare.||are=blana|magazin||hangita
-optiune=hangita|Avem piele de mistreț de vânzare.||are=piele|magazin||hangita
-optiune=hangita|Avem blană de lup de ceață de vânzare.||are=blana_ceata|magazin||hangita
-optiune=hangita|Avem scoarță de scorburar de vânzare.||are=scoarta|magazin||hangita
-optiune=hangita|Avem o glandă cu venin de vânzare.||are=venin|magazin||hangita
-optiune=hangita|Avem plăci de pietros de vânzare.||are=placa|magazin||hangita
+# prada drumului (Assets/Scripts/Sat/Prada.cs): o cumpără și ea, din aceeași fereastră
 marfa=hangita|blana||3||Berta întoarce blana pe dos și o miroase. „Bună de căptușit o manta. Dacă mai prindeți, aici să veniți.”
 marfa=hangita|piele||3||„Din asta ies două perechi de opinci. Trei monede bucata, nu mai mult.”
 marfa=hangita|blana_ceata||7||Berta suflă în păr și se uită cum se așază la loc. „Din asta iese un guler cum n-are nimeni în Rast.”

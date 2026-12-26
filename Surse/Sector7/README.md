@@ -245,7 +245,7 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
   - Cât e deschis, clicul dreapta și iconița hărții nu schimbă vederea, iar Esc deschide meniul jocului.
   - După noaptea de tabără (grupul așteaptă seara acolo), după lupii de noapte și după „Continuă” se deschide singur (`HartaSectorului.Reluata`, `s_NoapteaLa`). Altfel, un clic pe pod îl deschide din nou; sub mouse scrie „Ești aici. Un clic: garnizoana.”
 - **Cardul podului**: butonul e „Mergi la pod”. Un rând spune ce mai rămâne după pod: „Apoi, până la Sătucul cu cai: încă o noapte în tabără, 3 rații. La pod alegi: lupți sau pleci pe ocoliș.”
-- **Foaia sătucului**, cât e podul închis: două rânduri cu aceleași coloane, „Prin pod” și „Pe ocoliș”. Fiecare are pe unde trece, durata, sosirea, zilele convoiului la sosire, nopțile, rațiile (cu „lipsesc N”) și butonul lui. Pe hartă se văd amândouă drumurile, iar cel de sub mouse e mai aprins. După ce podul e liber, sătucul are cardul obișnuit.
+- **Foaia sătucului**, cât e podul închis: două rânduri cu aceleași coloane, „Prin pod” și „Pe ocoliș”. Fiecare are pe unde trece, durata, sosirea, zilele convoiului la sosire, nopțile, rațiile (cu „lipsesc N”) și butonul lui. Pe hartă se văd amândouă drumurile, iar cel de sub mouse e mai aprins. După ce podul e liber, sătucul are cardul obișnuit. (Din 26 decembrie 2026, rândul spune mai puțin: vezi „Foaia drumului”, mai jos.)
 - **După luptă** și la sosirea la sătuc cu oameni care pleacă: vestea vine pe panoul mic al Actului 1 (`PanouMic.Veste`, prin `InterfataSat.Veste`) și rămâne până la „Mai departe” (sau Enter, Spațiu).
 - **Mesajele scurte** stau după lungime, între 1,8 și 9 secunde. După primele 1,8 secunde, fișa locului de sub mouse le poate lua locul.
 - **Podul liber**: descrierea lui se schimbă (`sector_loc_dupa=pod|pod_liber|…`), iar cardul are „Pornește”. Se schimbă și harta, ziua și noaptea (`fundal_dupa=`, `Surse/Sector7/pod/LIBER.md`): palisada goală, fără steaguri și fără foc, cu bariera ruptă și drumul deschis.
@@ -341,14 +341,16 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 
 - **Cardul unui loc** e o foaie de pergament, mereu jos în stânga (`HartaSectorului.Foaia.cs`). În stânga ei: imaginea locului (`Assets/Resources/Locuri/<id>.png`; sursele, în `Surse/Revizie25dec/locuri`), ce fel de loc e și descrierea. În dreapta: drumul pe zile, timpul, nopțile, rațiile, lemnele și câte zile mai are convoiul la sosire. Enter pornește, Esc închide. Un clic pe alt loc schimbă doar ce scrie.
 - **La sătuc, cât e podul închis**, cele două drumuri stau unul sub altul, la aceeași scară, fiecare cu butonul lui (tastele 1 și 2). Cel de sub mouse e mai aprins pe hartă.
-- **Zilele** (`BandaZilelor.cs`): fiecare zi e o felie în culorile locurilor prin care trece, cu un cort la fiecare noapte. Pe hartă, punctele zilei de azi sunt aurii, iar corturile au numărul nopții (`HartaSectorului.Zile.cs`).
+  - Rândul spune doar ce hotărăște alegerea (din 26 decembrie 2026): primejdia, zilele, cât ține și câte zile mai are atunci convoiul, rațiile și câte mai trebuie. Pe unde trece, când ajungi și câte nopți sunt: pe cardul de deasupra foii, cu mouse-ul pe rând (`RandDrum.tot`).
+  - Rațiile care lipsesc sunt roșii doar dacă merindele din rucsac nu ajung; altfel scrie „+3 de făcut”. Întrebarea de la plecare are „(Facem rațiile.)”, iar foaia se socotește din nou după ce le faci, de acolo sau din rucsac (`FoaiaDinNou`).
+- **Zilele** (`BandaZilelor.cs`): fiecare zi e o felie în culorile locurilor prin care trece, cu un cort la fiecare noapte. Pe hartă, punctele zilei de azi sunt aurii, iar corturile au numărul nopții (`HartaSectorului.Zile.cs`), pe pergament, nu cu roșu. Cu două drumuri pe hartă, numerele apar doar pe cel de sub mouse: „2” se citea și ca drumul 2.
 - **Numele locurilor** sunt pe plăcuțe de pergament și se apasă ca locul însuși (`HartaSectorului.Nume.cs`). Casa: se poate intra. Săbiile: o primejdie cunoscută. „!”: acolo duce pasul de acum al misiunii. Când un cort, indicatorul sau foaia i-ar acoperi numele, el se mută în cel mai apropiat loc liber.
 - **Locurile goale** (`HartaSectorului.Gol`) sunt cele fără vedere a lor și fără barieră: foaia spune „Încă nu e nimic de făcut aici.”, iar „Pornește” întreabă o dată. Când un loc primește o vedere, mesajul dispare singur.
 - **Convoiul** (`Interfata/PlacaConvoiului.cs`), sus în dreapta: zilele lui și șase romburi, unul aprins de la început, apoi încă unul la 50, 40, 30, 20 și 10 zile. Sub mouse, un card: treapta pe nume, zilele de care are nevoie grupul și rezerva. Numele treptelor și zilele drumului sunt scrise acolo până vine clasa convoiului (pasul C3).
 
 ### Cât merg
 
-- **Banda drumului** (`BandaDrumului.cs`), jos, aceeași pe hartă și pe drumul văzut de aproape: cât mai e până la popas și până la capăt, zilele drumului, pauza (Spațiu), ×2 (tasta 2) și „Oprește”. Butonul din stânga trece de pe hartă pe drumul de aproape și înapoi.
+- **Banda drumului** (`BandaDrumului.cs`), jos, la mijloc, aceeași pe hartă și pe drumul văzut de aproape: cât mai e până la popas și până la capăt, zilele drumului, pauza (Spațiu), ×2 (tasta 2) și „Oprește”. Butonul din stânga trece de pe hartă pe drumul de aproape și înapoi.
   - Cartonașul fiecărui buton stă deasupra benzii, nu peste cuvintele ei (`InterfataSat.Fisa(…, deasupra)`). Un loc de pe hartă lăsat de mouse în clipa în care ajunge pe bandă nu-l mai stinge: `LiberaPentru(gol, lasat)`.
 - **Pauza** ține pe loc grupul și ceasul. Cât ține, harta se poate apăsa: foaia altui loc arată drumul de aici (`HartaSectorului.Oprire.cs`). Pauza și ritmul stau în `Pasul.cs`; pauza se termină odată cu drumul, ×2 rămâne și pentru următorul.
 - **„Oprește”** (`Oprirea.cs`): tabără aici, înapoi de unde am plecat, în altă parte sau mai departe, fiecare cu prețul ei. O tabără făcută după-amiaza ia tot restul zilei.
@@ -364,7 +366,7 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 
 ### Întâmplările
 
-- **Un eveniment e o scenă** (`PanouEveniment.cs`): imaginea sus, caseta de dialog a Actului 1 jos (`CasetaDialog.cs`), peste drumul întunecat. Ceasul, rațiile și monedele rămân luminate, fiindcă ele se schimbă. O imagine pe tot ecranul stă în `Assets/Resources/Evenimente/mari/<nume>.png` (podul); celelalte, în `Evenimente/`.
+- **Un eveniment e o scenă** (`PanouEveniment.cs`): imaginea sus, caseta de dialog a Actului 1 jos (`CasetaDialog.cs`), peste drumul întunecat. Ceasul, rațiile și monedele rămân luminate, fiindcă ele se schimbă. O imagine pe tot ecranul stă în `Assets/Resources/Evenimente/mari/<nume>.png` (podul); celelalte, în `Evenimente/`. Noaptea, între 20 și 5:30, îi ia locul `<nume>_noapte`, dacă există (au una garnizoana și bariera ruptă); o pictură de zi fără noapte primește culoarea lunii, din cod.
 - **Opțiunile** au tastele 1–9 și prețul pe plăcuțe (`Calatoria.Costuri`). „+ ?” înseamnă că se poate câștiga ceva, dar nu spune ce. Sub mouse, lângă ceas, rații și monede apare cât ar lua opțiunea.
 - **Cine ajută** are fața pe opțiune și o vorbă când ții mouse-ul pe ea: rândurile `sfat=` din `Surse/Drum/evenimente.txt`, puse în hartă de `SatBuilder`.
 

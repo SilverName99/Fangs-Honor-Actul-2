@@ -171,7 +171,7 @@ namespace FangsHonor.Sat
             d.rau = pot == 0;
             if (Rucsacul.Incape(l.id, 1) == 0) d.urmare = "Nu e loc în rucsac.";
             else if (pot == 0) d.urmare = "N-ai destule monede.";
-            else d.urmare = are == 0 ? $"N-ai încă; {Rucsacul.PeLoc} țin un\u00a0loc."
+            else d.urmare = are == 0 ? $"N-ai încă{(EMerinde(l) ? " pentru rații" : "")}; {Rucsacul.PeLoc} țin un\u00a0loc."
                           : rest == 0 ? $"Ai {are}; următoarele țin alt\u00a0loc."
                           : $"Ai {are}; mai {(rest == 1 ? "încape una" : $"încap {rest}")} pe același\u00a0loc.";
             m_Cate = Mathf.Clamp(m_Cate, 1, Mathf.Max(1, pot));

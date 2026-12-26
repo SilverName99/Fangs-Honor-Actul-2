@@ -169,7 +169,7 @@ namespace FangsHonor.Sat
             yield return new Rect(1740f, 900f, 180f, 180f);
             if (m_Card != null && m_Card.gameObject.activeSelf) yield return new Rect(k_FoaieX, k_FoaieJos - k_InaltFoaie, k_LatFoaie, k_InaltFoaie);
             // the road's band while they walk ("Baum" stood with its lower edge on it)
-            if (Calatoria.Activa) yield return new Rect(0f, 1080f - BandaDrumului.Jos - BandaDrumului.Inalt - 4f, BandaDrumului.Margine + BandaDrumului.Lat, BandaDrumului.Inalt);
+            if (Calatoria.Activa) yield return new Rect((1920f - BandaDrumului.Lat) / 2f, 1080f - BandaDrumului.Jos - BandaDrumului.Inalt - 4f, BandaDrumului.Lat, BandaDrumului.Inalt);
         }
 
         // ---------------------------------------------------------------- each frame

@@ -128,10 +128,13 @@ namespace FangsHonor.Sat
 
         // The event's painting (Resources/Evenimente; with the id of the event, or the one it names): as large as the screen
         // for the great moments, which have one in "mari", else in a gold frame over the darkened road. Without one the road
-        // itself, a little darker, is what one looks at (a stop, an event not painted yet)
+        // itself, a little darker, is what one looks at (a stop, an event not painted yet). By night the painting of the night
+        // takes its place, where there is one: the same name and "_noapte", at the hours when the bridge's words tell of the night
         void Imaginea()
         {
             string nume = string.IsNullOrEmpty(m_E.imagine) ? m_E.id : m_E.imagine;
+            bool deNoapte = TextePod.Noapte(TimpSat.Ora) && Pictata(nume + "_noapte");
+            if (deNoapte) nume += "_noapte";
             var mare = Resources.Load<Sprite>("Evenimente/mari/" + nume);
             var s = mare != null ? mare : Resources.Load<Sprite>("Evenimente/" + nume);
             m_CatEcranul = mare != null;
@@ -154,13 +157,27 @@ namespace FangsHonor.Sat
                 masca.gameObject.AddComponent<Mask>().showMaskGraphic = false;
                 loc = masca.rectTransform;
             }
+            else
+            {
+                // (black under it: a compressed painting is not opaque everywhere (254 of 255), and in a dark sky the bright plates of the
+                // interface under it showed through, as faint blocks)
+                var negru = Ui.Imagine("Negru", m_Imagine, null, Color.black);
+                negru.raycastTarget = false;
+                Ui.Umple(negru.rectTransform);
+            }
             // (painted by day: at night the moon's blue is over it. PROVISIONAL)
             var im = Ui.Imagine("Pictura", loc, s, Color.Lerp(Color.white, new Color(0.5f, 0.56f, 0.78f), TimpSat.Noapte));
             im.raycastTarget = false;
             Ui.Umple(im.rectTransform);
             if (!m_CatEcranul) CasetaDialog.Rama(m_Imagine, m_Tema, 7f);
+            // its own night is painted: no colour over it. A day's painting loses, with the maps' night, more of its reds: moonlight,
+            // not a late evening (with the colour above, about the villages' nights beside their days. PROVISIONAL)
+            im.color = deNoapte ? Color.white : im.color * Color.Lerp(Color.white, new Color(0.72f, 0.89f, 0.83f), TimpSat.Noapte);
             m_Imagine.sizeDelta = new Vector2(s.rect.width, s.rect.height);   // its proportions: AsazaImaginea keeps them
         }
+
+        // there is an event's painting with this name, of either size
+        static bool Pictata(string nume) => Resources.Load<Sprite>("Evenimente/mari/" + nume) != null || Resources.Load<Sprite>("Evenimente/" + nume) != null;
 
         // the painting in the room over the box, whole; or over the whole screen
         void AsazaImaginea()

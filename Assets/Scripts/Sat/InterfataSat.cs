@@ -786,7 +786,7 @@ namespace FangsHonor.Sat
             // here every frame, so this is where it must be right: it used to come back whole, as if Kaia's map were there)
             if (m_Harta != null && m_HartaSpre != null)
             {
-                bool ascunsa = TaberaNoptii.Deschisa || m_HudAscuns;
+                bool ascunsa = TaberaNoptii.Deschisa || PanouEveniment.Deschis || m_HudAscuns;   // (behind the box of an event half of it stuck out)
                 m_HartaGrup.alpha = ascunsa ? 0f : AlfaHarta;
                 m_HartaGrup.blocksRaycasts = !ascunsa;
             }

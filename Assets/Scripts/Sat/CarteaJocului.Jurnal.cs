@@ -230,7 +230,7 @@ namespace FangsHonor.Sat
         Bloc Randul(JurnalulDrumului.Intrare e)
         {
             int min = Mathf.Min(24 * 60 - 1, Mathf.FloorToInt(e.ora * 60f + 0.5f));   // as the clock shows it (CeasZiNoapte), on its own day
-            string s = Pergament.Legat(e.text), ora = $"{min / 60}:{min % 60:00}";
+            string s = Pergament.Legat(e.text), ora = $"{min / 60:00}:{min % 60:00}";
             float lat = k_StLat - k_DupaOra, h = Inaltimea(s, k_LitRand, 1.2f, lat);
             return new Bloc
             {

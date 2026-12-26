@@ -305,7 +305,7 @@ namespace FangsHonor.Sat
                     if (cel.noptiOtrava > 0) cel.noptiOtrava = 0;
                     else if (cel.noptiSangerare > 0) cel.noptiSangerare = 0;
                     cel.ArataRanile();
-                    n.linii.Add($"Finn a găsit ierburi de leac{(cel.viata == inainte && !leac ? " și le-a pus bine" : cel.fisa.nume == "Finn" ? " și și-a oblojit rana cu ele" : $" și i le-a pus pe rană {(cel.fisa.nume.StartsWith("Kaia") ? "Kaiei" : "lui " + N(cel))}")}.{(cel.viata > inainte ? " " + Verde($"+{cel.viata - inainte} viață") : "")}");
+                    n.linii.Add($"Finn a găsit ierburi de leac{(cel.viata == inainte && !leac ? ", dar nimeni n-are nevoie de ele" : cel.fisa.nume == "Finn" ? " și și-a oblojit rana cu ele" : $" și i le-a pus pe rană {(cel.fisa.nume.StartsWith("Kaia") ? "Kaiei" : "lui " + N(cel))}")}.{(cel.viata > inainte ? " " + Verde($"+{cel.viata - inainte} viață") : "")}");
                 }
                 else
                 {

@@ -323,10 +323,10 @@ namespace FangsHonor.Sat
             // many answers, or a long line over them: the answers stand a little lower and closer, so the frame does not
             // climb over the faces
             float hAlegere = 97f * k, gol = 10f;
-            if (48f + hText + 16f + Mathf.Min(m_Alegeri.Count, k_Intregi) * (hAlegere + gol) > 440f)
+            if (48f + hText + 16f + Mathf.Min(m_Alegeri.Count, k_Intregi) * (hAlegere + gol) > 400f)
             {
-                hAlegere = 57f;
-                gol = 5f;
+                hAlegere = m_Alegeri.Count > 4 ? 50f : 57f;
+                gol = m_Alegeri.Count > 4 ? 4f : 5f;
             }
 
             // the frame's height: the line, then the choices

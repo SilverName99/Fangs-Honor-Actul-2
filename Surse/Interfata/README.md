@@ -325,7 +325,7 @@ Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar refer
 - **Iconițele rucsacului și ale echipamentului** sunt în stilul obiectelor din Actul 1 (cerut de autor): pictate realist, fără contur. Sunt generate cu patru obiecte din Actul 1 ca referință (`scut_lemn`, `vesta_piele`, `gluga`, `jambiere_piele`), în două foi de câte 8: scutul, vesta, roba, tunica, trei perechi de pantaloni, mantia, căciula, gambesonul, coiful, pumnalul, rațiile, lemnele, plosca, ceaunul. O primă foaie, cu contur, a rămas nefolosită.
 - **Echipamentul fiecăruia**, într-o fereastră a lui (cerut de autor: ca la Vale în Actul 1, cu drag&drop, personajul în A-pose; nu în carte). Se deschide din „Echipamentul lui ›” (în carte, sub „Abilitățile lui”) sau cu un clic pe setul din inventar (`EchipamentulGrupului.cs`):
   - **Personajul** stă în mijloc, în A-pose, pe catifea, în rama aurie. Vale și Elian au A-pose-ul din Actul 1, Finn pe cel nou al autorului (cerut de autor).
-  - **Cele cinci locuri** (capul, haina, arma, pantalonii, mâna a doua) sunt în jurul lui, legate printr-o linie aurie de unde stau pe el.
+  - **Cele cinci locuri** (capul, haina, arma, pantalonii, mâna stângă) sunt în jurul lui, legate printr-o linie aurie de unde stau pe el.
   - **În dreapta, rucsacul grupului**: o piesă se trage pe locul ei, și locurile potrivite se aprind; ce era acolo trece în rucsac. O piesă trasă înapoi intră în rucsac, iar pe un loc greșit apare un mesaj. Un clic face același lucru.
   - **Sub rucsac, setul de vânător**: căciula, mantia și pantalonii de piele, bifate când le poartă. Toate trei dau +1 armură.
   - **PROVIZORIU** (propus de Claude): piesele, armura lor și setul. Armura din echipament intră și în luptă (din 25 decembrie 2026), iar înfățișarea cu tot setul vine când se desenează.
@@ -338,7 +338,7 @@ Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar refer
 - **Semnele de carte sunt butoane întregi** (cerut de autor: „butoane, nu jumătăți de butoane”): aceeași catifea, cu șnurul auriu și jos (`SemnButon.png`, făcut din semnul vechi în `interfata_v2.py`). Stau întregi pe marginea de sus a cărții, iar cel deschis e ridicat și luminat.
 - **În spatele ferestrelor** (cartea, inventarul, echipamentul), ecranul e estompat (cerut de autor). Se copiază la deschidere și se estompează de câteva ori, pe o copie mică (`FundalEstompat.cs`, `Resources/Interfata/EstompareEcran.shader`).
 - **Echipamentul are „‹ Înapoi”** când e deschis din carte sau din inventar, și te întoarce acolo. Deschis altfel, are „Închide”. Esc și un clic pe lângă fac la fel.
-- **Haina** are locul în dreapta personajului, lângă mâna a doua (cerut de autor).
+- **Haina** are locul în dreapta personajului, lângă mâna stângă (cerut de autor).
 - **Înălțimile**: Elian e cel mai înalt, Vale e cu foarte puțin mai scund, iar Finn e aproape cât Vale (cerut de autor). Toți trei sunt la aceeași măsură, în aceeași ramă (puțin mai mare).
 - **Personajele stau pe pământ**: în imaginile abilităților din carte și în A-pose, tălpile stau pe o pată de lumină caldă, cu o umbră scurtă sub ele, ca pe pământul din luptă (cerut de autor: nu ca un abțibild). Tălpile se găsesc singure, din imaginea fiecăruia.
 - **Inventarul, partea stângă** (cerut de autor: altceva decât arma și setul). Pentru fiecare: fața, cu numele centrat sub ea, bara vieții și a armurii (cu ce adaugă echipamentul) și nivelul armurii. Apoi cele patru abilități active (un clic le deschide în carte) și butonul „Echipamentul”.
@@ -539,7 +539,7 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 
 - **`Assets/Scripts/Sat/SemneMisiuni.cs`** desenează „!” și „?”. Semnul se socotește din pasul principal (`Misiunile`, în `ListaMisiuni.cs`), din `meniuri.semn` și din efectele `misiune=` și `semn=` ale discuțiilor. O misiune nouă în `discutii.txt` își primește semnul singură.
 - **Pe hărți**, semnul stă pe intrarea vederii în care e omul la ora aceea (`PersonajSat.AiciLa`). Pe harta sectorului și pe a Aldenorului nu sunt semne. Marginile de la începutul fișierului (`k_SusMin`, `k_StangaMin`, `k_DreaptaMin`) îl țin departe de plăcuțe.
-- **`Assets/Scripts/Sat/NotaPasului.cs`** e pergamentul de sub monede: foaia din inventarul Actului 1 și scrisul cărții (Caveat). Textul vine din `Surse/Baum/misiuni_baum.txt`; acolo se schimbă.
+- **`Assets/Scripts/Sat/NotaPasului.cs`** e pergamentul de sub monede: foaia din inventarul Actului 1 și scrisul cărții (Caveat). Textul vine din `Surse/Baum/misiuni_baum.txt`; acolo se schimbă. Rândurile și le rupe singur (`Randuri`): cât mai puține, fără un cuvânt mic („la”, „cu”, „o”) la capăt, fără un număr despărțit de ce urmează și, pe cât se poate, fără un nume tăiat în două.
 - **Plăcuțele** (`BaraGrupului`): lemnele lângă monede; „(+N de făcut)” vine din `Ratia.CateSePot`; cifra e roșie doar pe drum. Un clic pe oricare dintre cele trei deschide inventarul.
 - **Panoul evenimentului** (`PanouEveniment`): imaginea e `Assets/Resources/Evenimente/<id>.png`. Fără ea, panoul arată ca înainte. Costurile le scrie `Calatoria.Costuri` din efectele opțiunii, deci nu se mai scriu în text.
 
@@ -609,3 +609,16 @@ Piesele lor:
 - **Literele închise pe fond deschis** se scriu cu `Pergament.Scrie` sau trec prin `Ui.Cerneala(text, cât)`: ies puțin mai groase. Proiectul amestecă în spațiu liniar, iar acolo literele subțiri și închise se văd mai palide decât în desen (ca voalurile din `FonturiActul1.Voal`, invers).
 - **Cât**: 0,16 la Georgia obișnuită și cursivă, 0,06 la cea groasă, 0,1 la scrisul de mână și în panourile mici. Mai mult începe să arate ca o literă groasă.
 - **La capăt de rând**, un număr sau „o” rămâne lângă cuvântul lui („10 nopți”, „o noapte”): `Pergament.Legat`, folosit și de panourile mici.
+
+## Finisajele ecranelor (făcut, 26 decembrie 2026, în tura de noapte; propus de Claude)
+
+Ce au văzut șapte cititori pe toate ecranele (`_teste/revizie/implementare/FINISAJE.md`, „Pasul 5_01”).
+
+- **Zeroul se scrie în cuvinte**: „Nicio rație”, „Nicio monedă”. În Georgia, 0 e mic și rotund și se citea „o rații”.
+- **Stările de sub fețe** (`Medalion.StariPeDisc`) stau fiecare pe un disc închis cu inel auriu, la mijloc sub față. Doar în bara de sus, peste picturi; în carte rămân direct pe pergament.
+- **Pâinea are mereu semnul ei** (`FoileRucsacului.CuSemn`): furculița, dacă e merinde, săbiile, dacă e pentru luptă. Sub mouse scrie ce face lucrul („În luptă: dă 12 viață înapoi.”), iar negustorul spune că nu cumpără coiful.
+- **Caseta din stânga tăvii**: la arme, întâi fraza, apoi cele trei cifre, luminoase; la obiectele de poveste, numele stă deasupra lucrului, iar fraza doar în tavă.
+- **Caseta de discuție** (`DialogSat.Arata`) strânge răspunsurile de la patru în sus, ca rama să rămână sub buze.
+- **Panourile mici**: vorbele stau la mijlocul butonului, cu cifra tastei la margine (`PanouMic.CuTasta`).
+- **Semnul „!”** are lumina strânsă pe literă, ca în Actul 1. Cu Tab ținut, plăcuțele locurilor goale sunt mai deschise, ca să se citească.
+- **Sub o pictură cât ecranul e negru** (`PanouEveniment.Imaginea`). Comprimată (BC7), pictura nu e opacă peste tot: cam 40% din ea are opacitatea 254 din 255. Noaptea, plăcuțele luminoase de sub ea se vedeau ca niște pătrățele în cerul întunecat. Orice pictură nouă pusă peste interfață are nevoie de același fond.

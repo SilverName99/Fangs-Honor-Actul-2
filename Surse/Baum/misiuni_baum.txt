@@ -111,7 +111,7 @@ cine=drum4/boier||boier
 
 pas=drum4|Ajungem la Altaris înaintea convoiului.|ajuns_altaris|altaris
 sfat=drum4/altaris||Convoiul mai are cam {convoi}.
-unde=drum4/altaris||Convoiul mai are cam {convoi}.
+unde=drum4/altaris||Din Rast, pe drumul mare, spre apus.
 
 # ======================================================================== Pe lângă drum
 # ---- „Cine bate la ușa bătrânei” (anexa, 2.3 și 7a); discuțiile: Surse/Baum/dialoguri_misiuni.txt

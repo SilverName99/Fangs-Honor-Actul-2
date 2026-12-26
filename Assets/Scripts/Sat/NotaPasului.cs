@@ -64,20 +64,61 @@ namespace FangsHonor.Sat
             if (scris == m_Scris) return;
             if (m_Scris != null && !m_Scris.StartsWith(p.text + "|")) m_Nou = 1.2f;   // another step: the note stirs a little
             m_Scris = scris;
+            Aseaza(p.text, p.unde);
+        }
+
+        void Aseaza(string pas, string unde)
+        {
             // the second row of the step, and the grey one under it, start under its words, not under the arrow
-            string Randuri(string s) => $"▸<indent={k_Indent}px>" + s + "</indent>";
             const float lat = k_Latime - 2f * k_X;
-            string legat = Ui.Legat(p.text);
-            m_Text.text = Randuri(legat);
+            m_Text.text = $"▸<indent={k_Indent}px>{Randuri(m_Text, pas, lat - k_Indent)}</indent>";
+            m_Unde.text = Randuri(m_Unde, unde, lat - k_Indent);
             float h = m_Text.GetPreferredValues(m_Text.text, lat, 400f).y;
-            // a name of two words is not cut in two („O întreb pe Bătrâna / Morwen / cine e bolnavul.”), unless it takes a row more
-            string nume = System.Text.RegularExpressions.Regex.Replace(legat, @"(?<=\p{Lu}\p{Ll}+) (?=\p{Lu}\p{Ll})", "\u00A0");
-            if (nume != legat && m_Text.GetPreferredValues(Randuri(nume), lat, 400f).y <= h + 1f) m_Text.text = Randuri(nume);
-            m_Unde.text = Ui.Legat(p.unde);
-            float u = string.IsNullOrEmpty(p.unde) ? 0f : m_Unde.GetPreferredValues(m_Unde.text, lat - k_Indent, 400f).y;
+            float u = string.IsNullOrEmpty(unde) ? 0f : m_Unde.GetPreferredValues(m_Unde.text, lat - k_Indent, 400f).y;
             Ui.Pune(m_Text.rectTransform, Vector2.up, Vector2.up, new Vector2(lat, h + 2f), new Vector2(k_X, -15f));
             Ui.Pune(m_Unde.rectTransform, Vector2.up, Vector2.up, new Vector2(lat - k_Indent, u + 2f), new Vector2(k_X + k_Indent, -15f - h));
             m_Rt.sizeDelta = new Vector2(k_Latime, 15f + h + u + 16f);
+        }
+
+        /// <summary>The words in rows as a hand would break them: as few as there can be, and among those the ones where no small word is
+        /// left at the end of a row („la”, „cu”, „o”), no number is parted from what follows it, no name of two words is cut in two
+        /// („Bătrâna / Morwen”) and no short word stands alone at the bottom.</summary>
+        static string Randuri(TextMeshProUGUI t, string s, float lat)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            var c = s.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (c.Length < 3 || s.IndexOf('<') >= 0 || s.IndexOf('\n') >= 0) return Ui.Legat(s);
+            float Lat(string x) => t.GetPreferredValues(x, 10000f, 100f).x;
+            var w = Array.ConvertAll(c, Lat);
+            float gol = Lat("a a") - 2f * Lat("a");
+            // from the end: the best way to break what is left, from each word on
+            var cost = new float[c.Length + 1];
+            var pana = new int[c.Length];
+            for (int i = c.Length - 1; i >= 0; i--)
+            {
+                cost[i] = float.MaxValue;
+                float r = 0f;
+                for (int j = i; j < c.Length; j++)
+                {
+                    r += w[j] + (j > i ? gol : 0f);
+                    if (r > lat - 1f && j > i) break;
+                    bool ultimul = j == c.Length - 1;
+                    float q = 10f + cost[j + 1] + (ultimul ? (i == j && i > 0 && c[j].Length < 9 ? 1f : 0f) : (1f - r / lat) * (1f - r / lat) + (Tine(c[j], c[j + 1]) ? 2f : 0f));
+                    if (q < cost[i]) (cost[i], pana[i]) = (q, j + 1);
+                }
+            }
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < c.Length; i = pana[i]) sb.Append(i > 0 ? "\n" : "").Append(string.Join("\u00A0", c, i, pana[i] - i));
+            return sb.ToString();
+        }
+
+        const string k_Legate = " până spre după între lângă fără peste ";   // these hold on to the next word too
+
+        // the two words want to stay on one row
+        static bool Tine(string a, string b)
+        {
+            char u = a[a.Length - 1];
+            return a.Length <= 3 && char.IsLetter(u) || k_Legate.Contains($" {a} ") || char.IsDigit(u) || char.IsUpper(a[0]) && char.IsUpper(b[0]) && char.IsLetter(u);
         }
 
         void Update()

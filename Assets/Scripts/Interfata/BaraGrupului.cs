@@ -163,6 +163,7 @@ namespace FangsHonor.Interfata
             {
                 var mb = m_Membri[i];
                 var m = Medalion.Creeaza(m_LocFete, m_Tema, m_Forme, m_D, true);
+                m.StariPeDisc(m_Forme);
                 var rt = (RectTransform)m.transform;
                 Ui.Pune(rt, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(m_D, m_D), new Vector2(pas * 0.5f + i * pas, -sus));
                 m.Cer(m_Tema.Cer(0, false));
@@ -268,7 +269,9 @@ namespace FangsHonor.Interfata
         {
             for (int i = 0; i < m_Fete.Length && i < m_Membri.Count; i++) m_Fete[i].ArataMembru(m_Membri[i]);
             int zile = Grupul.ZileRatii;
-            m_Ratii.text = $"{Grupul.Ratii} <size=74%><color=#{Pergament.Hex(Pergament.MaroStins)}>{Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații")} · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}{(Sat.Ratia.CateSePot > 0 ? $" (+{Sat.Ratia.CateSePot} de făcut)" : "")}</color></size>";
+            // (with none, in words: Georgia's old 0 reads as an "o", „o rații”)
+            string cate = Grupul.Ratii == 0 ? "<size=86%>Nicio rație</size>" : Grupul.Ratii.ToString(), zileText = Grupul.Ratii == 0 ? "" : $"{Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații")} · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}";
+            m_Ratii.text = $"{cate} <size=74%><color=#{Pergament.Hex(Pergament.MaroStins)}>{zileText}{(Sat.Ratia.CateSePot > 0 ? $" (+{Sat.Ratia.CateSePot} de făcut)" : "")}</color></size>".Replace("  ", " ").Replace("> (", ">(");
             m_Monede.text = $"{Grupul.Monede}";
             m_Lemne.text = $"{Grupul.Lemne}";
             Potriveste(m_Ratii);

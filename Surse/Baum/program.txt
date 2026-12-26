@@ -96,7 +96,8 @@ p=sector6|00:00|23:59|Valea de sub Caldrath: lanuri și păduri, o cetate mică 
 p=altaris|00:00|23:59|Capitala, pe insula dintre brațele râului, cu cele trei ziduri. Spre ea merge convoiul orcilor.
 # sătucul cu cai (PROVIZORIU, propus de Claude): cine e în fiecare loc
 p=han|23:00|06:00|Hanul e închis
-p=han|06:00|23:00|Berta e la han
+p=han|06:00|11:00|Berta mătură în fața ușii
+p=han|11:00|23:00|Berta e la tejghea
 p=han|19:00|21:00|Bătrânul Odo mănâncă în sală|fara=dar_promis
 p=han|19:00|21:00|Bătrânul Odo mănâncă în sală|semn=dar_promis,cal
 p=han|19:00|22:00|Tessa e în sală, lângă vatră

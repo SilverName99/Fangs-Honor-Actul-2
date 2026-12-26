@@ -270,6 +270,7 @@ namespace FangsHonor.Sat
             bool foame = s.flamanzi.Count > 0;
             string cina = !foame ? "Cina pentru toți · rații" : s.flamanzi.Count == m_Membri.Count ? "Toți se culcă flămânzi"
                 : (s.flamanzi.Count == 1 ? $"Flămând{SocotealaNoptii.A(s.flamanzi[0])}: " : "Flămânzi: ") + (s.flamanzi.Count > 2 ? $"{s.flamanzi.Count} din {m_Membri.Count}" : string.Join(", ", s.flamanzi.Select(Numele)));
+            if (foame && Ratia.CateSePot > 0) cina = Ratia.CateSePot == 1 ? "Fă rația din merinde: iese una" : $"Fă rații din merinde: ies {Ratia.CateSePot}";   // (the food is in the backpack)
             Rand(m_Tema.iconRatii, cina, foame, Dela(Grupul.Ratii, rest, foame ? Rosu : Tava.Crem));
 
             // the watch: green when it is as good as it gets, red when there is none
@@ -317,7 +318,8 @@ namespace FangsHonor.Sat
             {
                 var semn = !raniti.Any(m => s.oameni[m].ranit) ? m_Tema.RanaGrea : raniti.Any(m => m.noptiOtrava > 1) ? m_Tema.stareOtrava : m_Tema.stareSangerare;
                 return obositi.Count == 0 ? (semn, $"Mâine, {Cine(raniti)} {Cum(raniti, "tot rănit", "tot răniți")}", false)
-                    : (semn, $"Mâine, {raniti.Count} {(raniti.Count > 1 ? "răniți" : "rănit")}, {obositi.Count} {(obositi.Count > 1 ? "obosiți" : "obosit")}", false);
+                    : raniti.Count > 1 || obositi.Count > 1 ? (semn, $"Mâine: {raniti.Count} tot {(raniti.Count > 1 ? "răniți" : "rănit")}, {obositi.Count} {(obositi.Count > 1 ? "obosiți" : "obosit")}", false)
+                    : (semn, raniti[0] == obositi[0] ? $"Mâine, {Cine(raniti)} e tot rănit{SocotealaNoptii.A(raniti[0])} și obosit{SocotealaNoptii.A(raniti[0])}" : $"Mâine, {Cine(raniti)} tot rănit{SocotealaNoptii.A(raniti[0])}, {Cine(obositi)} obosit{SocotealaNoptii.A(obositi[0])}", false);
             }
             if (obositi.Count > 0) return (m_Tema.iconObosit, $"Mâine, {Cine(obositi)} {Cum(obositi, "obosit", "obosiți")}", false);
             var (bune, _) = s.Maine();

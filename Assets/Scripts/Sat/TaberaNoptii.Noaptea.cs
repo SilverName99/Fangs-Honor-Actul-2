@@ -236,11 +236,17 @@ namespace FangsHonor.Sat
         void PaginaSerii(RectTransform p, Parti n, string poveste)
         {
             // (beside a few words at the fire, or with many rows, they keep to the left of the button and go down as far as it does)
-            bool vorbe = poveste.Length > 0, ingust = vorbe || n.fapte.Count > 5;
+            // (who rested and who stays awake too: the page says what each did)
+            var randuri = new List<Rand>(n.fapte);
+            var odihna = m_Membri.Where(m => m_Treburi[m] == Treaba.Odihna && m.noptiFlamand == 0).ToList();
+            var straja = m_Membri.Where(DeStraja).ToList();
+            if (odihna.Count > 0) randuri.Add(new Rand { cine = odihna.Count == 1 ? odihna[0] : null, semn = Iconita("Odihna"), text = odihna.Count == m_Membri.Count ? "Fiecare s-a odihnit la locul lui." : $"{TreburiTabara.Nume(odihna)} {(TreburiTabara.MaiMulti(odihna) ? "s-au" : "s-a")} odihnit." });
+            if (straja.Count > 0) randuri.Add(new Rand { cine = straja[0], text = $"{TreburiTabara.Nume(straja)} {(TreburiTabara.MaiMulti(straja) ? "au" : "a")} rămas de strajă." });
+            bool vorbe = poveste.Length > 0, ingust = vorbe || randuri.Count > 5;
             Stanga(p, "Seara", n.cina, m_Tema.iconRatii);
             Desparte(p, 394f);
             m_T.Rand(p, "Ce a făcut fiecare", m_T.titlu, 28f, Tava.Aur, k_XCarti, 790f);
-            Insira(p, n.fapte.Count > 0 ? n.fapte : new List<Rand> { new Rand { semn = Iconita("Odihna"), text = "Fiecare s-a odihnit la locul lui." } }, k_XCarti, (ingust ? 1408f : 1880f) - k_XCarti, 822f, ingust ? 1052f : 990f, 25f);
+            Insira(p, randuri, k_XCarti, (ingust ? 1408f : 1880f) - k_XCarti, 822f, ingust ? 1052f : 990f, 25f);
             if (vorbe) LaFoc(p, poveste);
             Fapta(p, "Mai departe", null, Departe_);
         }
@@ -257,12 +263,19 @@ namespace FangsHonor.Sat
         {
             Stanga(p, "Noaptea", n.focul, m_Tema.iconFoc);
             Desparte(p, 394f);
-            // the wolves first, large; then what was slept until they came, and what stays for tomorrow
+            // the wolves first, large; then what counts in the fight that comes; what stays for tomorrow apart, under its own name
             var lupi = n.noaptea.Take(1).ToList();
-            var rest = n.noaptea.Skip(1).Concat(n.zorii).Concat(n.n.maine.Select(x => new Rand { text = x, rau = Rau(x), semn = Semnul(x) })).ToList();
-            bool singuri = rest.Count == 0;
+            var acum = n.noaptea.Skip(1).ToList();
+            if (!n.n.surprinsi) acum.Insert(0, new Rand { semn = Iconita("Straja"), text = "Suntem pregătiți.", pret = $"+{TreburiTabara.PregatitiPrecizie} precizie, primele {TreburiTabara.PregatitiRunde} runde", bine = true });
+            var maine = n.zorii.Concat(n.n.maine.Select(x => new Rand { text = x, rau = Rau(x), semn = Semnul(x) })).ToList();
+            bool singuri = acum.Count + maine.Count == 0;
             float jos = Insira(p, lupi, k_XCarti, 1408f - k_XCarti, 780f, singuri ? 1040f : 860f, 28f, singuri);
-            Insira(p, rest, k_XCarti, 1408f - k_XCarti, jos + 14f, 1052f, 21f);
+            jos = Insira(p, acum, k_XCarti, 1408f - k_XCarti, jos + 14f, jos + 14f + 44f * acum.Count, 21f);
+            if (maine.Count > 0)
+            {
+                m_T.Rand(p, "Pentru mâine", m_T.fi, 21f, Tava.CremStins, k_XCarti, jos + 26f);
+                Insira(p, maine, k_XCarti, 1408f - k_XCarti, jos + 44f, 1052f, 21f);
+            }
             Desparte(p, 1456f);
             m_T.Rand(p, "Acum", m_T.titlu, 28f, Tava.Aur, k_XNoapte, 790f);
             for (int i = 0; i < m_LaRand.Count; i++)
@@ -286,10 +299,11 @@ namespace FangsHonor.Sat
         {
             Stanga(p, "Dimineața", n.zorii.FirstOrDefault(), null);
             Desparte(p, 394f);
-            m_T.Rand(p, "Cum s-au trezit", m_T.titlu, 28f, Tava.Aur, k_XCarti, 790f);
+            const float mijloc = 925f;   // (between the lines at 394 and 1456)
+            m_T.Rand(p, "Cum s-au trezit", m_T.titlu, 28f, Tava.Aur, mijloc, 790f, 0.5f);
             int cati = m_LaRand.Count;
             float lat = Mathf.Min(k_LatCarte, (1408f - k_XCarti - k_Gol * (cati - 1)) / cati);
-            for (int i = 0; i < cati; i++) Trezit(Apare(p, "Trezit " + Numele(m_LaRand[i])), m_LaRand[i], aseara, k_XCarti + i * (lat + k_Gol), lat);
+            for (int i = 0; i < cati; i++) Trezit(Apare(p, "Trezit " + Numele(m_LaRand[i])), m_LaRand[i], aseara, mijloc - (cati * lat + (cati - 1) * k_Gol) / 2f + i * (lat + k_Gol), lat);
             ZiuaPeScurt(p);
             bool drum = Calatoria.Activa;   // (at the garrison's bridge: no road yet)
             Fapta(p, drum ? "La drum" : "Mai departe", drum ? m_Tema.iconPeJos : null, Departe_);

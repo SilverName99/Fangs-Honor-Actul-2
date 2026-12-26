@@ -19,8 +19,8 @@ namespace FangsHonor.Sat
             {
                 case Treaba.Lemne:
                     var (min, max) = Lemne(m, m_Teren);
-                    return max == 0 ? ("nimic pe aici", -1) : min == 0 ? (max == 1 ? "poate un braț" : $"0–{max} lemne", 0)
-                         : (max == 1 ? "+1 braț" : $"+{(min == max ? "" : min + "–")}{max} lemne", 1);
+                    return max == 0 ? ("nu găsește", -1) : min == 0 ? (max == 1 ? "poate lemne" : $"0–{max} lemne", 0)
+                         : (max == 1 ? "aduce lemne" : $"+{(min == max ? "" : min + "–")}{max} lemne", 1);
                 case Treaba.Straja:
                 case Treaba.StrajaVeteranului:
                 case Treaba.UltimulDeStraja:
@@ -52,7 +52,7 @@ namespace FangsHonor.Sat
                 case Treaba.Lemne:
                     var (min, max) = Lemne(m, m_Teren);
                     string cate = $"{Intre(min, max, "braț", "brațe")} de lemne";
-                    if (max == 0) l.Add(("nimic de adunat pe aici", -1));
+                    if (max == 0) l.Add(("nu găsește nimic", -1));
                     else if (min == 0) l.Add((max == 1 ? "cel mult un braț de lemne" : cate, 0));
                     else l.Add(($"+{cate}{(foc && !FocFara(m) ? ": focul arde" : "")}", 1));
                     break;

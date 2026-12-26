@@ -244,7 +244,7 @@ namespace FangsHonor.Sat
             var om = t.GetComponent<PersonajSat>();
             if (string.IsNullOrEmpty(t.discutie))
             {
-                r.Scrie(SatNavigare.SpreAltaris(t) ? Un("pornești spre Altaris") : "Până acolo e cale lungă.", 16.5f, Pergament.MaroStins, Pergament.Litera.Inclinata, 0f, 2f);
+                r.Scrie(SatNavigare.SpreAltaris(t) ? Un("pornești spre Altaris") : SatNavigare.Departe(t), 16.5f, Pergament.MaroStins, Pergament.Litera.Inclinata, 0f, 2f);
                 return;
             }
             bool raspunde = t.discutie.StartsWith("@") || PovesteaSat.AreCeSpune(t.discutie);

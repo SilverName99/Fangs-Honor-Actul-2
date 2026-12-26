@@ -117,10 +117,6 @@ PRADA = (
             ["Scorburarul"] = new Dusman { unu = "un scorburar", multi = "scorburari" },
             ["Sălămâzdra"] = new Dusman { unu = "o sălămâzdră", multi = "sălămâzdre" },
             ["Pietrosul"] = new Dusman { unu = "un pietros", multi = "pietroși" },''', ' ='),
-    ('Surse/Satuc/discutii.txt', 'optiune=hangita|Avem piele de mistreț', '''optiune=hangita|Avem blană de lup de ceață de vânzare.||are=blana_ceata|magazin||hangita
-optiune=hangita|Avem scoarță de scorburar de vânzare.||are=scoarta|magazin||hangita
-optiune=hangita|Avem o glandă cu venin de vânzare.||are=venin|magazin||hangita
-optiune=hangita|Avem plăci de pietros de vânzare.||are=placa|magazin||hangita''', '||'),
     ('Surse/Satuc/discutii.txt', 'marfa=hangita|piele|', '''marfa=hangita|blana_ceata||7||Berta suflă în păr și se uită cum se așază la loc. „Din asta iese un guler cum n-are nimeni în Rast.”
 marfa=hangita|scoarta||9||Berta varsă o cană de apă pe ea. Pe dos, uscat. „O bat în cuie la ușa pivniței. Nouă monede.”
 marfa=hangita|venin||9||Berta o ia cu cleștele de la vatră și o pune într-un borcan. „Pentru șobolanii din pivniță. Un strop ajunge toată iarna.”

@@ -206,7 +206,7 @@ namespace FangsHonor.Sat
             bool doua = rand != "";
             float h = doua ? k_Doua : k_Unu;
             var pl = Pergament.Placuta("Placa", l.rt, doua ? 56f : k_Unu);
-            pl.color = stins ? new Color(0.62f, 0.58f, 0.54f) : Color.white;
+            pl.color = stins ? new Color(0.85f, 0.82f, 0.78f) : Color.white;
             l.placa = pl.rectTransform;
             var nume = Pergament.Scrie(pl.rectTransform, tema, "Nume", t.nume, k_Nume, Pergament.Maro, Pergament.Litera.Groasa, 0f, 0f, 0f, 0f, TextAlignmentOptions.Center);
             nume.textWrappingMode = TextWrappingModes.NoWrap;

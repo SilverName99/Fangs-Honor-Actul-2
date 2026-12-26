@@ -839,6 +839,7 @@ namespace FangsHonor.Sat
         void PornesteLa(Loc l)
         {
             if (InMers || l == null || LipsesteCineva()) return;
+            FoaiaDinNou(true);
             var p = Planifica(l);   // anew: the hour may have moved since the card opened
             if (p == null) return;
             var ui = SatNavigare.Instanta.interfata;
@@ -855,6 +856,15 @@ namespace FangsHonor.Sat
                 int oameni = Grupul.LaDrum, nopti = Grupul.Ratii / oameni;
                 string cat = Grupul.Ratii == 0 ? "N-avem nicio rație" : $"Avem {Cate(Grupul.Ratii, "rație", "rații")}";
                 string ajung = nopti > 0 ? $" Ale noastre ajung pentru {(nopti == 1 ? "o noapte" : Cate(nopti, "noapte", "nopți"))}." : "";
+                int ies = Ratia.CateSePot;
+                if (ies > 0)
+                {
+                    // there is food in the backpack for some more: made here, on the spot, then counted again
+                    PanouMic.Arata(ui.Panza, m_Tema.font, "Rațiile nu ajung",
+                        $"{gol}{cat}, iar până {(gol != "" ? "acolo" : "la " + l.nume)} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {Cate(oameni, "om", "oameni")}. Din merindele din rucsac mai {(ies == 1 ? "iese una" : $"ies {ies}")}.",
+                        true, ("(Facem rațiile.)", () => { Ratia.FaToate(); PornesteLa(l); }), ("(Plecăm așa.)", () => PleacaDeLaCard(l)), ("(Mai strângem.)", null));
+                    return;
+                }
                 PanouMic.Arata(ui.Panza, m_Tema.font, "Rațiile nu ajung",
                     $"{gol}{cat}, iar până {(gol != "" ? "acolo" : "la " + l.nume)} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {Cate(oameni, "om", "oameni")}.{ajung} Cine se culcă flămând pierde viață și nu se odihnește. Plecăm așa?",
                     true, ("(Plecăm.)", () => PleacaDeLaCard(l)), ("(Mai strângem.)", null));

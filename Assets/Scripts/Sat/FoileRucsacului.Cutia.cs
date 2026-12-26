@@ -137,7 +137,7 @@ namespace FangsHonor.Sat
             if (om != null && LocAles is { } loc) return Locul(om, loc);
             var l = m_Ales;
             if (l == null) return NimicAles();
-            var d = new Detalii { nume = l.nume, icon = l.icon, descriere = l.piesa != null ? l.piesa.descriere : l.text };
+            var d = new Detalii { nume = l.nume, icon = l.icon, descriere = l.piesa != null ? l.piesa.descriere : l.id == "ratii" ? "Mâncare și băutură: una de om pe zi." : l.text };
             if (m_Fel == Sus.Cufar) SpreCufar(d, l);
             else if (m_AlesSus && m_Fel == Sus.Marfa) DeCumparat(d, l);
             else if (m_AlesSus && m_Fel == Sus.Asteapta) DeLuat(d, l);
@@ -161,7 +161,7 @@ namespace FangsHonor.Sat
         {
             if (om == null)
             {
-                d.urmare = "Se pune pe cineva din Inventar.";
+                d.urmare = m_Fel == Sus.Marfa ? NuCumpara : "Se pune pe cineva din Inventar.";
                 return;
             }
             d.urmare = Punerea(om, l.piesa);
@@ -220,7 +220,7 @@ namespace FangsHonor.Sat
 
         // (the two numbers stay on one line)
         static string Schimbarea(int acum, int apoi) =>
-            apoi == acum ? $"armura rămâne\u00a0{acum}" : $"armura {(apoi > acum ? "crește" : "scade")} de\u00a0la\u00a0{acum}\u00a0la\u00a0{apoi}";
+            apoi == acum ? (acum == 0 ? "armura nu se\u00a0schimbă" : $"armura rămâne\u00a0{acum}") : acum == 0 ? $"armura crește cu\u00a0{apoi}" : apoi == 0 ? "nu mai are\u00a0armură" : $"armura {(apoi > acum ? "crește" : "scade")} de\u00a0la\u00a0{acum}\u00a0la\u00a0{apoi}";
 
         // what a piece is; of a weapon, its three numbers one under another, as on an ability's card, then the line about it
         // (only the numbers while it is in the hand: then there is something else to say)
@@ -238,7 +238,13 @@ namespace FangsHonor.Sat
                     urmare = Echipamentul.Rucsac.Any(x => x.loc == loc) ? "La „Nepurtate” e încercuit ce se poartă aici." : "N-ai nimic pentru locul ăsta.",
                 };
             var d = new Detalii { nume = p.nume, icon = EchipamentulGrupului.DesenPurtat(om, p) ?? FonturiActul1.Piesa(EchipamentulGrupului.DesenGol(loc)), descriere = Despre(p) };
-            if (p.fixa) d.urmare = "Fiecare rămâne cu arma lui.";
+            if (p.fixa)
+            {
+                // the line about it, then its three numbers, in the light: they are what one looks for
+                var r = p.descriere.Split('\n');
+                d.descriere = r.Length > 1 ? r[1] : null;
+                d.urmare = r[0].Replace(" · ", "\n");
+            }
             else
             {
                 string fara = Pronume(p.nume) switch { "o" => "ea", "i" => "ei", _ => "el" };

@@ -67,16 +67,14 @@ namespace FangsHonor.Sat
             r.m_Grup = root.gameObject.AddComponent<CanvasGroup>();
             r.m_Grup.blocksRaycasts = false;
             r.m_Grup.alpha = 0f;
-            var f = Ui.Imagine("Placa", root, tema.fereastra);
-            f.type = Image.Type.Sliced;
-            f.pixelsPerUnitMultiplier = 1.6f;
+            var f = Pergament.Foaie("Placa", root, 2.6f);   // parchment, as the band under it and the bubble of the close road
             f.raycastTarget = false;
             Ui.Pune(f.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(570f, 92f), new Vector2(66f, 0f));
             r.m_Fata = Medalion.Creeaza(root, tema, forme, 84f, false, false);
             Ui.Pune((RectTransform)r.m_Fata.transform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(84f, 84f), new Vector2(8f, 0f));
-            r.m_Nume = Ui.Text("Nume", f.rectTransform, "", 22f, Auriu, TextAlignmentOptions.TopLeft, tema.FontTitlu);
+            r.m_Nume = Ui.Text("Nume", f.rectTransform, "", 20f, Pergament.Maro, TextAlignmentOptions.TopLeft, FonturiActul1.GeorgiaBold(tema.font));
             Ui.Pune(r.m_Nume.rectTransform, Vector2.up, Vector2.up, new Vector2(470f, 30f), new Vector2(64f, -12f));
-            r.m_Text = Ui.Text("Text", f.rectTransform, "", 20f, Crem, TextAlignmentOptions.TopLeft, tema.font);
+            r.m_Text = Ui.Cerneala(Ui.Text("Text", f.rectTransform, "", 20f, new Color(0.2f, 0.13f, 0.08f), TextAlignmentOptions.TopLeft, tema.font), 0.1f);
             Ui.Pune(r.m_Text.rectTransform, Vector2.up, Vector2.up, new Vector2(480f, 50f), new Vector2(64f, -42f));
             r.m_Pana = Random.Range(2.5f, 4.5f);
             return r;

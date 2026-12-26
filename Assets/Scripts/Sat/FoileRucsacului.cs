@@ -314,7 +314,7 @@ namespace FangsHonor.Sat
         {
             const float x = Tava.XDreapta, lat = 264f;
             var p = Tava.Zona(m_Foaie, "Ratiile");
-            m_T.Monede(p, x, Tava.YTitlu, Monede(Grupul.Monede), 25f, 36f);
+            m_T.Monede(p, x, Tava.YTitlu, Grupul.Monede == 0 ? "Nicio monedă" : Monede(Grupul.Monede), 25f, 36f);
 
             // how many there are, for how long, how many more can be made; and, under the mouse, how many the road asks for
             var sac = Rucsacul.Icon("ratii");
@@ -324,7 +324,7 @@ namespace FangsHonor.Sat
             int oameni = Grupul.Membri.Count;
             string drum = TextDrum();
             bool lipsesc = drum != null && drum.Contains("<color=");   // (it says so in red)
-            m_T.Rand(p, HartaSectorului.Cate(Grupul.Ratii, "rație", "rații"), m_T.fb, 25f, lipsesc ? Tava.Rosu : Tava.Crem, x + 94f, 825f, 0f, lat - 94f);
+            m_T.Rand(p, Grupul.Ratii == 0 ? "Nicio rație" : HartaSectorului.Cate(Grupul.Ratii, "rație", "rații"), m_T.fb, 25f, lipsesc ? Tava.Rosu : Tava.Crem, x + 94f, 825f, 0f, lat - 94f);
             m_T.Rand(p, $"se mănâncă {(oameni == 1 ? "una" : oameni.ToString())} pe zi", m_T.f, 20f, Tava.CremStins, x + 94f, 855f, 0f, lat - 92f);
             var intra = Ratia.CeIntra(out int ies);
             string din = string.Join(" + ", intra.Select(kv => $"{kv.Value} {Ratia.Al(kv.Key).nume}"));
@@ -377,7 +377,7 @@ namespace FangsHonor.Sat
             }
             if (HartaSectorului.DrumulPrivit is not { } d || d.nopti <= 0) return null;
             int unu = d.nopti * Grupul.LaDrum, doi = d.noptiOcolis * Grupul.LaDrum;
-            return doi > 0 ? $"{d.nume}: {Rat(unu)} prin pod, {doi} pe ocoliș.{Cat(unu, "cel puțin ")}" : $"{d.nume}: drumul cere {Rat(unu)}.{Cat(unu)}";
+            return doi > 0 ? $"{d.nume}: {Rat(unu)} pe la pod, {doi} pe ocoliș.{Cat(unu, "cel puțin ")}" : $"{d.nume}: drumul cere {Rat(unu)}.{Cat(unu)}";
         }
 
         // ---------------------------------------------------------------- a square
@@ -388,20 +388,21 @@ namespace FangsHonor.Sat
         static Folosinta SemnulLui(Rucsacul.Lucru l) =>
             l.piesa != null || l.id == "ratii" || l.id == "lemne" ? Folosinta.Niciuna : l.id.StartsWith("obiect:") ? Folosinta.Lupta : EMerinde(l) ? Folosinta.Merinde : Folosinta.Marfa;
 
-        // the sign on its square, only where it tells something: two kinds have the same name (the two breads), or whoever sells
-        // here buys it too
+        // the sign on its square, only where it tells something: on bread (the one eaten and the one kept for a fight look alike and
+        // have one name), or where whoever sells buys it too
         Folosinta CuSemn(Rucsacul.Lucru l) =>
-            m_Fel == Sus.Marfa && Da(l.id) > 0 ? Folosinta.Marfa : Rucsacul.InRucsac().Count(x => x.nume == l.nume) > 1 ? SemnulLui(l) : Folosinta.Niciuna;
+            m_Fel == Sus.Marfa && Da(l.id) > 0 ? Folosinta.Marfa : l.nume == Rucsacul.Nume("paine") ? SemnulLui(l) : Folosinta.Niciuna;
 
-        static readonly string[] k_UndeSePoarta = { "cap", "haină", "pantaloni", "armă", "mâna a doua" };
+        static readonly string[] k_UndeSePoarta = { "cap", "haină", "pantaloni", "armă", "mâna stângă" };
 
-        // where a thing is used, in a word or two
+        // where a thing is used and what it does there, in one sentence
         static string Folos(Rucsacul.Lucru l)
         {
             if (l.piesa != null) return k_UndeSePoarta[(int)l.piesa.loc] + (l.piesa.armura > 0 ? $" · +{l.piesa.armura} armură" : "");
-            if (l.id == "ratii" || l.id == "lemne") return "tabără";
-            if (l.id.StartsWith("obiect:")) return "luptă";
-            return Ratia.Al(l.id) is { } x ? (x.Marfa ? "marfă · de vânzare" : $"merinde · {x.Fel}") : "";
+            if (l.id == "ratii") return "La tabără: una de om pe zi.";
+            if (l.id == "lemne") return "La tabără: unul arde o noapte.";
+            if (l.id.StartsWith("obiect:")) return string.IsNullOrEmpty(l.text) ? "Se folosește în luptă." : $"În luptă: {char.ToLower(l.text[0])}{l.text.Substring(1)}";
+            return Ratia.Al(l.id) is { } x ? (x.Marfa ? "De vânzare, la negustor sau la han." : $"Merinde: {x.Fel} pentru rații.") : "";
         }
 
         /// <summary>The card at the mouse: a set's piece says how much of the set he wears.</summary>

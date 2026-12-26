@@ -16,8 +16,8 @@ namespace FangsHonor.Sat
     /// </summary>
     public class PaginaDrumului : MonoBehaviour
     {
-        // the book on the 1920 × 1080 stage, beside the group's plates at the top left; its middle a little to the right
-        const float k_Lat = 1310f, k_Inalt = 757f, k_Dreapta = 20f, k_Sus = 212f;
+        // the book on the 1920 × 1080 stage, beside the group's plates at the top left: as near the middle as the pinned note lets it
+        const float k_Lat = 1310f, k_Inalt = 757f, k_Dreapta = 4f, k_Sus = 212f;
         // the two columns on it, from its top left corner
         const float k_Stanga = 134f, k_LatStanga = 478f, k_Drum = 706f, k_LatDrum = 478f, k_SusScris = 58f, k_JosScris = 686f;
         const float k_Buton = 60f, k_SubCarte = 12f;

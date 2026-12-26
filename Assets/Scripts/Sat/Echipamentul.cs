@@ -17,7 +17,7 @@ namespace FangsHonor.Sat
     {
         public enum Loc { Cap, Haina, Pantaloni, Arma, Mana }
 
-        public static readonly string[] NumeLoc = { "Capul", "Haina", "Pantalonii", "Arma", "Mâna a doua" };
+        public static readonly string[] NumeLoc = { "Capul", "Haina", "Pantalonii", "Arma", "Mâna stângă" };
 
         public class Piesa : ICitit
         {
@@ -128,7 +128,7 @@ namespace FangsHonor.Sat
                 P("pantaloni_piele", "Pantaloni de piele", Loc.Pantaloni, "PantaloniPiele", 1, "Cu apărători la genunchi.", SetVanator),
                 P("gambeson", "Gambeson", Loc.Haina, "Gambeson", 2, "Haină groasă, căptușită, care oprește o lovitură."),
                 P("coif", "Coif de fier", Loc.Cap, "Coif", 2, "Coif deschis, cu apărătoare de nas."),
-                P("pumnal", "Pumnal", Loc.Mana, "Pumnal", 0, "Un pumnal de oțel, pentru mâna a doua."),
+                P("pumnal", "Pumnal", Loc.Mana, "Pumnal", 0, "Un pumnal de oțel, pentru mâna stângă."),
             };
             return (purtat, rucsac);
         }

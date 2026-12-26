@@ -604,6 +604,7 @@ Decis de autor:
   - Noaptea, cei din palisadă își pierd prima tură, iar grupul țintește mai prost.
   - Lupta are fundalul ei, iar după victorie harta arată podul liber, ziua și noaptea. Noaptea, spatele e mai luminos decât la câmpie, ca la lună: se văd palisada, steagurile și podul (culorile, PROVIZORII).
   - După „Continuă”, dacă grupul stă la pod, panoul garnizoanei se deschide singur (făcut, 25 decembrie 2026, în tura de noapte).
+  - **Noaptea, panoul podului are pictura lui** (făcut, 26 decembrie 2026, în tura de noapte; propus de Claude): garnizoana la un foc mic, fără zdrobitor, cu poarta palisadei închisă, iar după ce cade bariera, același loc cu focul stins. Rețeta: `Surse/Revizie25dec/evenimente/README.md`.
   - **Tăietura largă** lovește acum cu ×0,8 din daune, în loc de ×0,6.
 - **Lecția unchiului, la manechine** (făcut, 25 decembrie 2026, în tura de noapte; ideea unei abilități învățate printr-o luptă scurtă, cu un țel anume, e acceptată de autor pe 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Manechin/README.md`):
   - După ce a vorbit cu Fratele Elian, Vale îl poate întreba pe unchiul, între 10 și 15. Durează patru ore. Unchiul a înfipt două manechine pe drumul de lângă lan, dincolo de locul de antrenament: acolo se dă lupta. Vale vine cu viața și armura pe care le are atunci.
@@ -735,6 +736,12 @@ Decis de autor:
   - **Miriam**, la prima pâine, îi spune lui Vale ce e o rație. Lângă ea, butoiul cu apă umple două ploști pe zi.
   - **Cât trebuie**: până la pod, 6 rații. Prin pod până la Rast, harta socotește 9 (12, dacă pleci între 13:20 și 19:00); lupta de la pod adaugă de obicei o noapte, iar merindele palisadei o hrănesc. Ocolișul cere 30. O dimineață ajunge pentru pod, două zile pentru ocoliș. La probă (26 decembrie 2026), cu 9 rații la plecare nimeni n-a rămas flămând până la Rast, iar două zile de pregătire au dat 31 de rații, din care ocolișul a mâncat 30.
   - Tot atunci: contururile patului și ale cufărului urmează lucrurile, noaptea la biserică ard felinarele, nu ușa închisă, cartea spune că a patra rație e rezerva, iar merindele se numesc după desenele lor (berea e o halbă).
+- **Finisajele ecranelor** (făcut, 26 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`, `Surse/Sector7/README.md` și `Surse/Tabara/README.md`):
+  - **foaia cu cele două drumuri** spune pe rând doar ce hotărăște alegerea; restul stă pe cardul de sub mouse. Când rațiile nu ajung, dar ai merinde, le faci chiar din întrebarea de la plecare;
+  - sus scrie „Nicio rație”, iar **stările de sub fețe** stau pe discuri închise, ca să se vadă și peste hartă;
+  - **seara, la tabără**, scrie ce a făcut fiecare. După o zi grea (fără lemne, cu rații puține sau cu cineva pe moarte), treburile de care e nevoie sunt puse singure;
+  - **la Rast**, plăcuța „Spre Altaris” arată pe unde se pleacă, iar după darurile boierului o spune și notița de sub monede;
+  - pâinea de luptă și cea de mâncat au semne diferite, iar sub mouse scrie ce face fiecare lucru.
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.
   - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri; nota de sub monede se citește mai bine.

@@ -111,6 +111,31 @@ namespace FangsHonor.Interfata
             return m;
         }
 
+        UnityEngine.UI.Image[] m_Discuri;   // the dark disc each sign of how he is stands on
+
+        /// <summary>Over a painting: the signs of how he is stand each on a dark disc with a gold ring, in the middle under the face.
+        /// Drawn straight over the map, the drop and the moon seemed to be on the tower there.</summary>
+        public void StariPeDisc(Forme forme)
+        {
+            m_Discuri = new UnityEngine.UI.Image[m_Stari.Length];
+            for (int i = 0; i < m_Stari.Length; i++)
+            {
+                var rt = m_Stari[i].rectTransform;
+                var disc = m_Discuri[i] = Ui.Imagine("Disc stare", transform, forme.disc, new Color(0.17f, 0.09f, 0.04f, 0.92f));
+                disc.raycastTarget = false;
+                Ui.Pune(disc.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), Vector2.one * (m_D * 0.46f), new Vector2(0f, rt.anchoredPosition.y));
+                if (m_Tema.inelAur != null)
+                {
+                    var inel = Ui.Imagine("Inel", disc.transform, m_Tema.inelAur);
+                    Ui.Umple(inel.rectTransform, -1.5f, -1.5f);
+                    inel.raycastTarget = false;
+                }
+                rt.SetParent(disc.transform, false);
+                Ui.Umple(rt, m_D * 0.06f, m_D * 0.06f);
+                disc.gameObject.SetActive(false);
+            }
+        }
+
         /// <summary>
         /// The background behind the face: the spot of the land drawn live (<paramref name="loc"/>, from the scene's
         /// <see cref="Camere.ZonaPortret"/>), or without one the painted sky (after the weather and the hour).
@@ -269,7 +294,14 @@ namespace FangsHonor.Interfata
                     foreach (var e in mb.stari) Pune(Iconita(e));
                     if (mb.obosit) Pune(m_Tema.iconObosit);
                 }
+                int cate = i;
                 for (; i < m_Stari.Length; i++) m_Stari[i].enabled = false;
+                for (int j = 0; m_Discuri != null && j < m_Discuri.Length; j++)
+                {
+                    m_Discuri[j].gameObject.SetActive(j < cate);
+                    var rt = m_Discuri[j].rectTransform;
+                    rt.anchoredPosition = new Vector2((j - (cate - 1) / 2f) * m_D * 0.48f, rt.anchoredPosition.y);
+                }
             }
         }
 

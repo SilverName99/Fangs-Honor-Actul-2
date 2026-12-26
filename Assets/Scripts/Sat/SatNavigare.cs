@@ -294,7 +294,7 @@ namespace FangsHonor.Sat
             {
                 // the great road, once the lord has given them the animals: for now the game stops here
                 if (SpreAltaris(t) && interfata != null) StartCoroutine(AiciSeOpreste(t));
-                else interfata?.Mesaj(t.nume, "Până acolo e cale lungă.");
+                else interfata?.Mesaj(t.nume, Departe(t));
                 return;
             }
             Schimba(v, t, !CineEUnde.EInapoi(t));   // (the way back to the village takes no time, as "Înapoi")
@@ -303,6 +303,10 @@ namespace FangsHonor.Sat
         /// <summary>The great road at Rast, once they have what to ride on: a click sets out (the card says so, and no longer that it
         /// is a long way off: whoever read that never clicked).</summary>
         public static bool SpreAltaris(TintaSat t) => t != null && t.loc == "apus" && Povestea.Are("animale");
+
+        /// <summary>What a way that leads nowhere yet says; the great road, whose plate is in sight from the first day, also what is
+        /// wanted before one sets out on it.</summary>
+        public static string Departe(TintaSat t) => t != null && t.loc == "apus" ? "Pe jos e cale lungă. Întâi vorbim cu boierul, despre cai." : "Până acolo e cale lungă.";
 
         // For now the game stops here (its true end is the author's to choose): told over the painting of the group riding away
         // (Resources/Evenimente/mari), in the interface's own words. On the painting are Vale and Finn on the zimbrac and Brother

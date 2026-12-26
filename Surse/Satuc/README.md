@@ -28,7 +28,7 @@ Grupul pornește cu 0 rații. În Baum se strâng mâncare și băutură (de cum
 | Țarcul zimbracilor | `tarc.txt` | Frida, crescătoarea, 6–19 | misiunea zimbracului |
 | Curtea boierului | `conac.txt` | Boierul Dobromir, 8–20 | calul, zimbracul și scrisoarea |
 | Fântâna de la răscruce | pe hartă | nimeni | jgheabul și stâlpul birului, la clic |
-| Drumul mare, spre apus | pe hartă | nimeni | înainte de darurile boierului, „Până acolo e cale lungă.”; după ele (semnul `animale`), sub mouse „Un clic: pornești spre Altaris.”, iar la clic pictura plecării și vestea că jocul se oprește aici, deocamdată (`SatNavigare.AiciSeOpreste`) |
+| Drumul mare, spre apus | pe hartă | nimeni | plăcuța „Spre Altaris”, mereu la vedere (`eticheta=apus\|…`); înainte de darurile boierului, „Pe jos e cale lungă. Întâi vorbim cu boierul, despre cai.” (`SatNavigare.Departe`); după ele (semnul `animale`), sub mouse „Un clic: pornești spre Altaris.”, iar la clic pictura plecării și vestea că jocul se oprește aici, deocamdată (`SatNavigare.AiciSeOpreste`) |
 
 ## Misiunile (`misiuni.txt`) și discuțiile (`discutii.txt`)
 

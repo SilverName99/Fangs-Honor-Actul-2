@@ -158,7 +158,7 @@ Decis de autor (`jocul_nou.md`, „Ce face fiecare în tabără”): în fiecare
 Acceptată de autor pe 23 decembrie 2026; cuvintele și cifrele sunt **propuse de Claude**, PROVIZORII. Înfățișarea e cea aleasă de autor, „Pe rând, la foc” (mai jos).
 
 - **`SocotealaNoptii.cs`** socotește planul serii după regulile din `TreburiTabara.Treci`, fără zaruri și fără să schimbe pe cineva: lemnele și vânatul de la–până la, cina, șansa unui atac, viața de dimineață și ce aduce fiecare treabă. O regulă schimbată în `Treci` se schimbă și aici.
-- **„Ca aseară”** pune treburile de seara trecută, cu care se și deschide panoul; **„Împarte singur”** pune planul jocului (`TaberaNoptii.Implicit`).
+- **„Ca aseară”** pune treburile de seara trecută, cu care se și deschide panoul (nu și în serile fără lemne, cu mai puține rații decât oameni sau cu cineva sub jumătate din viață ori cu rană grea: atunci se deschide cu planul jocului); **„Împarte singur”** pune planul jocului (`TaberaNoptii.Implicit`).
 - **Tastele**: Enter pentru „Dormi”; după somn, Enter sau Spațiu pentru butonul de dimineață.
 - **Noaptea în trei părți** (`TaberaNoptii.Noaptea.cs`): „Seara”, „Noaptea” și „Dimineața”, spuse pe tavă, pe rând (vezi „Pe rând, la foc”, la sfârșit). Când vin lupii, ceasul se oprește la ora lor, iar butonul duce la luptă.
 
@@ -230,10 +230,10 @@ Imaginile (`v3/README.md`) sunt cele ale autorului pentru Vale și cele aprobate
 - **Cât apare tabăra** (0,8 secunde), tava nu ia clicuri (`Intra`): „Dormi” stă pe jumătate unde e „Oprește” pe drum, iar un clic dat chiar când se lasă seara îi culca pe toți.
 - **Piesele** (`Assets/Resources/Tabara`) le scrie `Tools/img/tabara_piese.py`, din rădăcina proiectului; marginile lor sunt în `piese.txt`, pentru `InterfataBuilder`.
 - **Noaptea, pe aceeași tavă** (`TaberaNoptii.Noaptea.cs`), câte o pagină, cu „Mai departe” acolo unde era „Dormi”. În stânga stă ceasul zilei, cu luna și soarele care se rotesc cât trec orele. O pagină nouă nu ia nici clicuri, nici taste în primele 0,6 secunde (`Pagina`): un al doilea clic grăbit pe „Dormi” închidea „Seara” înainte să se vadă.
-  - **„Seara”**: ce a făcut fiecare, cina și câteva vorbe la foc. Ei stau încă în jurul lui. Vorbele nu sunt cele de aseară, dacă mai sunt altele potrivite cu cine e la foc (`s_Povestit`).
+  - **„Seara”**: ce a făcut fiecare (și cine s-a odihnit, și cine a rămas de strajă), cina și câteva vorbe la foc. Ei stau încă în jurul lui. Vorbele nu sunt cele de aseară, dacă mai sunt altele potrivite cu cine e la foc (`s_Povestit`).
   - **„Noaptea”**: ceilalți s-au culcat, cine e de strajă veghează. Ceasul merge până cu patru ore înainte de zori.
   - **„Dimineața”**: fundalurile de zori (`camp_zori`, `padure_zori`, și pe ploaie, cu `_ploaie`), făcute din cele de noapte de `Tools/img/tabara_piese.py`; un cartonaș pentru fiecare, cu viața lui; „Ziua, pe scurt”; „La drum”. Drumul rămas se numără ca pe banda drumului, cu nopțile („încă 1 zi și 9 ore”), nu în ore de mers.
-  - **Lupii**: ceasul se oprește la ora lor. Cu cineva de strajă, toți sunt treji; fără strajă, dorm încă. De acolo, „La luptă”.
+  - **Lupii**: ceasul se oprește la ora lor. Cu cineva de strajă, toți sunt treji; fără strajă, dorm încă. De acolo, „La luptă”. Ce contează în lupta care vine stă sus („Suntem pregătiți. +10 precizie, primele 2 runde”), iar ce rămâne pentru mâine, separat, la „Pentru mâine”.
   - Frazele sunt cele din `TreburiTabara.Treci`; aici își primesc doar locul, fața și cifra de la sfârșit. Literele sunt cât încap (de la 25 până la 14), cu fețele lângă ele, iar un cuvânt nu rămâne singur pe ultimul rând.
 
 ## Dimineața, fiecare la ale lui (în joc din 26 decembrie 2026)

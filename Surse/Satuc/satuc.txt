@@ -51,6 +51,7 @@ lumina=1451|800|36|17.5|23|0.25|0|0
 
 # drumul spre apus: pe aici se pleacă; n-are piesă, deci lucește puțin
 contur=apus|0,0.7574 0.0573,0.7519 0.1146,0.7435 0.1250,0.7620 0.1240,0.7806 0.0573,0.7917 0,0.7963
+eticheta=apus|Spre Altaris|130|765
 
 # fumul: conacul (hornul mare), hanul (cât e treaz), casa mesagerilor
 fum=922|211|vatra|5|23

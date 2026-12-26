@@ -237,7 +237,7 @@ namespace FangsHonor.Sat
                 Ui.Pune(a.rt, Vector2.up, new Vector2(0.5f, 0f), new Vector2(80f, k_Marime * 1.1f), Vector2.zero);
                 a.halo = Ui.Imagine("Halo", a.rt, m_Forme.pata);
                 a.halo.raycastTarget = false;
-                Ui.Pune(a.halo.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(120f, 150f), Vector2.zero);
+                Ui.Pune(a.halo.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(56f, 108f), Vector2.zero);
                 a.text = Ui.Umbra(Ui.Text("Text", a.rt, "", k_Marime, Aur, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(m_Ui.tema != null ? m_Ui.tema.FontTitlu : null)));
                 a.text.textWrappingMode = TextWrappingModes.NoWrap;
                 a.text.overflowMode = TextOverflowModes.Overflow;
@@ -249,7 +249,8 @@ namespace FangsHonor.Sat
             x.semn = s;
             x.text.text = s == Semn.Nou ? "!" : "?";
             x.text.color = s == Semn.Asteapta ? Gri : Aur;
-            x.halo.color = s == Semn.Asteapta ? new Color(0f, 0f, 0f, 0.35f) : new Color(1f, 190f / 255f, 60f / 255f, 0.38f);
+            x.halo.color = s == Semn.Asteapta ? new Color(0f, 0f, 0f, 0.35f) : new Color(1f, 190f / 255f, 60f / 255f, 0.22f);
+            x.halo.rectTransform.sizeDelta = new Vector2(s == Semn.Nou ? 56f : 84f, 108f);   // close round the letter, as in Act 1
             x.rt.gameObject.SetActive(true);
         }
 

@@ -209,7 +209,7 @@ namespace FangsHonor.Sat
                 l.Add(($"otrăvit{a}", $"Începe lupta otrăvit{a}, iar noaptea pierde {TreburiTabara.RanaUrataPeNoapte} viață, {Nopti(m.noptiOtrava)}. Ceaiul de mușețel scoate otrava.", m_Tema.stareOtrava, true));
             if (m.obosit)
                 l.Add(($"obosit{a}", $"E obosit{a} {TreburiTabara.DeCeObosit(m)}: are cu {TreburiTabara.ObositPrecizie} mai puțină precizie în luptă, până se odihnește.", m_Tema.iconObosit, true));
-            if (l.Count == 0) l.Add(($"odihnit{a}", "N-are nimic: în luptă intră cu cifrele de mai sus.", null, false));
+            if (l.Count == 0) l.Add(($"odihnit{a}", DoarDeCitit ? "N-avea nimic când a început lupta." : "N-are nimic: în luptă intră cu cifrele de mai sus.", null, false));
             return l;
         }
 
@@ -218,7 +218,8 @@ namespace FangsHonor.Sat
             const float sus = 690f, rand = 37f;   // two rows at most, all of them on him
             var stari = Starile(m);
             float marime = stari.Count > 2 ? 31f : 34f, inceput = k_Dr + 14f, x = inceput, y = sus;
-            var t = Scris(m_Pagina, "Starea:", marime, CernealaMaro, TextAlignmentOptions.TopLeft);
+            // (in a fight: how he came to it; what he got since then is on him and on his card, not in the book)
+            var t = Scris(m_Pagina, DoarDeCitit ? "La început:" : "Starea:", marime, CernealaMaro, TextAlignmentOptions.TopLeft);
             float w = t.GetPreferredValues(t.text, 10000f, 100f).x;
             Ui.Pune(t.rectTransform, Vector2.up, Vector2.up, new Vector2(w + 4f, 40f), new Vector2(x, -y));
             x += w + 10f;

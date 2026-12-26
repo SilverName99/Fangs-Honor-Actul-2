@@ -62,12 +62,12 @@ namespace FangsHonor.Sat
             ic.raycastTarget = false;
             Ui.Umple(ic.rectTransform, 5f, 5f);
             // which nights these are (several at one spot when a long way is drawn short: "2–10"), in a small badge
-            var b = Ui.Imagine("Cate", d.rectTransform, m_Forme.rotunjit, new Color(0.55f, 0.12f, 0.08f, 0.98f));
+            var b = Ui.Imagine("Cate", d.rectTransform, m_Forme.rotunjit, new Color(0.965f, 0.91f, 0.79f, 0.98f));   // (red is for danger)
             b.type = Image.Type.Sliced;
             b.pixelsPerUnitMultiplier = 1.4f;
             b.raycastTarget = false;
             Ui.Pune(b.rectTransform, new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(24f, 24f), new Vector2(-1f, 2f));
-            var bt = Ui.Text("Text", b.rectTransform, "", 16f, FonturiActul1.Crem, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(m_Tema.font));
+            var bt = Ui.Text("Text", b.rectTransform, "", 16f, Pergament.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(m_Tema.font));
             bt.textWrappingMode = TextWrappingModes.NoWrap;
             Ui.Umple(bt.rectTransform);
             d.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;   // the tents of a way not under the mouse are fainter
@@ -79,8 +79,8 @@ namespace FangsHonor.Sat
         void ArataCalea(Plan p, bool pornit, Plan alta = null, float tarieAlta = 1f)
         {
             if (m_Strat == null) return;
-            Deseneaza(alta, m_PuncteAlte, m_PopasuriAlte, 0.85f * tarieAlta, Mathf.Lerp(0.45f, 1f, Mathf.InverseLerp(0.45f, 1f, tarieAlta)), null, null);
-            Deseneaza(p, m_Puncte, m_Popasuri, pornit ? 1f : 0.85f, 1f, m_OrePuncte, m_OrePopasuri);
+            Deseneaza(alta, m_PuncteAlte, m_PopasuriAlte, 0.85f * tarieAlta, Mathf.Lerp(0.45f, 1f, Mathf.InverseLerp(0.45f, 1f, tarieAlta)), null, null, false);
+            Deseneaza(p, m_Puncte, m_Popasuri, pornit ? 1f : 0.85f, 1f, m_OrePuncte, m_OrePopasuri, alta == null || pornit);   // (with two ways, the numbers of the one under the mouse: two tents with a "2" were read as the way 2)
             m_Plan = p;
             m_Tinta.gameObject.SetActive(p != null);
             if (p != null) m_Tinta.anchoredPosition = new Vector2(p.spre.poz.x, -p.spre.poz.y);
@@ -103,7 +103,7 @@ namespace FangsHonor.Sat
 
         // a way's dots, each with the colour of its day, and its tents, out of their pools; the hours of each into
         // <paramref name="orePuncte"/> and <paramref name="orePopasuri"/>, when asked for
-        void Deseneaza(Plan p, List<Image> puncte, List<RectTransform> popasuri, float tarie, float corturi, List<float> orePuncte, List<float> orePopasuri)
+        void Deseneaza(Plan p, List<Image> puncte, List<RectTransform> popasuri, float tarie, float corturi, List<float> orePuncte, List<float> orePopasuri, bool numere)
         {
             orePuncte?.Clear();
             orePopasuri?.Clear();
@@ -167,8 +167,9 @@ namespace FangsHonor.Sat
                     int prima = noapte + 1, ultima = noapte + g.Count;
                     noapte += g.Count;
                     string cate2 = prima == ultima ? prima.ToString() : $"{prima}–{ultima}";
-                    b.GetComponentInChildren<TextMeshProUGUI>().text = cate2;
+                    b.GetComponentInChildren<TextMeshProUGUI>(true).text = cate2;   // (hidden the last time, perhaps)
                     b.sizeDelta = new Vector2(cate2.Length <= 1 ? 24f : 12f + 9.5f * cate2.Length, 24f);
+                    b.gameObject.SetActive(numere);
                     Ui.Pune(r, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(38f, 38f), new Vector2(poz.x, -poz.y));
                     r.SetAsLastSibling();
                     orePopasuri?.Add(ore);

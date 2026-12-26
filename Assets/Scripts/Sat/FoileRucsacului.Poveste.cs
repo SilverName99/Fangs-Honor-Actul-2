@@ -55,11 +55,7 @@ namespace FangsHonor.Sat
                 var atinge = z.gameObject.AddComponent<UnityEngine.UI.Image>();
                 atinge.color = Color.clear;
                 float mijloc = (pas - 40f) / 2f;
-                m_T.Rand(z, o.nume, m_T.titlu, 30f, ales ? Tava.Aur : Tava.Crem, mijloc, 30f, 0.5f, pas - 50f);
-                var t = Ui.Text("Text", z, o.text, 23f, Tava.Crem, TMPro.TextAlignmentOptions.Top, m_T.fi);
-                Tava.Umbreste(t);
-                t.lineSpacing = 17f;
-                Tava.La(t.rectTransform, mijloc - Mathf.Min(215f, mijloc), 59f, Mathf.Min(430f, 2f * mijloc), 90f);
+                m_T.Rand(z, o.nume, m_T.titlu, 30f, ales ? Tava.Aur : Tava.Crem, mijloc, 118f, 0.5f, pas - 50f);   // (its words: on the tray)
                 var desen = o.icon(m_T.ui.tema);
                 UnityEngine.UI.Image im = null;
                 if (desen != null)
@@ -89,7 +85,7 @@ namespace FangsHonor.Sat
             if (toate.Count == 0)
                 return new Detalii { nume = "Nimic ales", icon = m_T.ui.tema.iconRucsac, stins = true, descriere = "Aici se adună ce ține de poveste.", urmare = "Înapoi la grup: steagul din colț." };
             var o = toate[Mathf.Clamp(m_AlesPoveste, 0, toate.Count - 1)];
-            var d = new Detalii { nume = o.nume, icon = o.icon(m_T.ui.tema), descriere = o.text, urmare = "Nu ține loc în rucsac." };
+            var d = new Detalii { nume = o.nume, icon = o.icon(m_T.ui.tema), descriere = o.text };
             if (SeDeschide(o))
             {
                 d.fapta = o.buton;

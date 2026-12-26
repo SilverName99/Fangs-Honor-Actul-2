@@ -64,7 +64,10 @@ namespace FangsHonor.Sat
         {
             TreburiTabara.ZiuaTrecuta();   // what the last camp left for the day is spent
             m_Membri = Grupul.Membri.Where(m => m.fisa != null).ToList();
-            if (!CaAseara()) ImparteSingur();
+            // (last night's plan, but on an evening with other needs: no wood, too little food, somebody under half of his health or
+            // with a heavy wound)
+            bool altaSeara = Grupul.Lemne < 1 || Grupul.Ratii < m_Membri.Count || m_Membri.Any(m => m.viata * 2 < m.ViataMax || m.noptiRanaGrea > 0);
+            if (altaSeara || !CaAseara()) ImparteSingur();
 
             m_Ui.AscundeHud(true);
             m_Panou = Ui.Nou("Panoul taberei", root);   // (InterfataSat hides it by this name behind a window)

@@ -232,13 +232,14 @@ namespace FangsHonor.Interfata
             m_Taste.Add(LaMouse.Pe(b.gameObject));
             var t = Ui.Text("Tasta", b, m_Taste.Count.ToString(), 18f, new Color(FonturiActul1.Maro.r, FonturiActul1.Maro.g, FonturiActul1.Maro.b, 0.9f), TextAlignmentOptions.Center, FonturiActul1.Georgia(altfel));
             t.raycastTarget = false;
-            Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(26f, 26f), new Vector2(46f, 2f));
+            Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(26f, 26f), new Vector2(38f, 2f));
             // the button's words start after it. Words held together that have no room there ("până la Trecătoarea.)") are
             // let go; then the letters get smaller, until each word is whole and the rows stay on the parchment
-            const float stanga = 60f, inalt = 70f;
+            const float stanga = 48f, inalt = 70f;   // (as much at the right: the words stand in the middle of the button)
             var cuvinte = b.Find("Text").GetComponent<TextMeshProUGUI>();
-            float loc = b.sizeDelta.x - stanga + cuvinte.rectTransform.offsetMax.x;
+            float loc = b.sizeDelta.x - 2f * stanga;
             cuvinte.rectTransform.offsetMin = new Vector2(stanga, cuvinte.rectTransform.offsetMin.y);
+            cuvinte.rectTransform.offsetMax = new Vector2(-stanga, cuvinte.rectTransform.offsetMax.y);
             bool Incap(string[] bucati) => Array.TrueForAll(bucati, x => cuvinte.GetPreferredValues(x, 1000f, 60f).x <= loc);
             if (!Incap(cuvinte.text.Split(' ', '\n'))) cuvinte.text = cuvinte.text.Replace('\u00A0', ' ');
             while (cuvinte.fontSize > 18f && (!Incap(cuvinte.text.Split(' ', '\n')) || cuvinte.GetPreferredValues(cuvinte.text, loc, 200f).y > inalt)) cuvinte.fontSize -= 0.5f;

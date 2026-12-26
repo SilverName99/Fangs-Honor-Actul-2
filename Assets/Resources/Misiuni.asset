@@ -279,7 +279,7 @@ MonoBehaviour:
       ajutor: []
       unde:
       - cere: 
-        text: Convoiul mai are cam {convoi}.
+        text: Din Rast, pe drumul mare, spre apus.
       cine: []
   - id: usa_batranei
     titlu: "Cine bate la u\u0219a b\u0103tr\xE2nei"
