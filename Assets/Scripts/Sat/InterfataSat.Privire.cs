@@ -17,8 +17,8 @@ namespace FangsHonor.Sat
         /// <summary>The place whose plate is under the mouse (null: none).</summary>
         public TintaSat SubPlacuta => SePriveste ? m_Privire.SubMouse : null;
 
-        /// <summary>Esc: closes it, if a click had opened it.</summary>
-        public bool InchidePrivirea() => m_Privire != null && m_Privire.Inchide();
+        /// <summary>Esc: closes it, if a click had opened it (else the place of a mission's step, shown from the book).</summary>
+        public bool InchidePrivirea() => m_Privire != null && m_Privire.Inchide() || m_LoculMisiunii != null && m_LoculMisiunii.Inchide();
 
         // the place's name answers the mouse only in a village (on the road, on the big maps, it is only read)
         void PrivireDePeNume(bool da)

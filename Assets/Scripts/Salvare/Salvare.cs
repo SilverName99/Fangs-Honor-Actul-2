@@ -87,14 +87,18 @@ namespace FangsHonor
                                       && !PovesteaSat.Deschisa && !PanouEveniment.Deschis && !TaberaNoptii.Deschisa;
 
         /// <summary>Whether leaving now would lose something: it can't be saved, and the last save says something else (at the
-        /// garrison's panel it says the same: the arrival that opened it was saved).</summary>
+        /// garrison's panel it says the same: the arrival that opened it was saved). A page only read since then is no loss.</summary>
         public static bool SePierde
         {
             get
             {
                 if (SePoate) return false;
                 var a = s_CeE != null ? Aici(null) : null;
-                return a == null || Textul(a, StareaJocului.Aduna(new List<string>()), false) != s_CeE;
+                if (a == null) return true;
+                var stare = StareaJocului.Aduna(new List<string>());
+                var salvata = (Json.Citeste(s_CeE) as Dictionary<string, object>)?["stare"] as Dictionary<string, object>;
+                if (salvata != null && salvata.TryGetValue(Noutati.InSalvare, out var citite)) stare[Noutati.InSalvare] = citite;
+                return Textul(a, stare, false) != s_CeE;
             }
         }
 

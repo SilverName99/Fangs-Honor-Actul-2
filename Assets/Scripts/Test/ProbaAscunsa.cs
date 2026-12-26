@@ -531,7 +531,7 @@ namespace FangsHonor.Test
         int m_CatePoze;
 
         /// <summary>What the check without a window can't see: the size of the picture in full screen and in a window, the start menu
-        /// and its buttons, the windows with the blurred place behind them, the village's own screens, the journey left through the menu and taken up again
+        /// and its buttons, the windows with the blurred place behind them, the book's pages, the village's own screens, the journey left through the menu and taken up again
         /// with "Continuă", F2 and a fight started from it, the glow round a fighter under the mouse, F3 and whether it hears the
         /// window, the line of an error. Keys and clicks go through the Input System, as the player's. Every screen is kept as a
         /// picture, numbered, to be looked at.</summary>
@@ -588,6 +588,7 @@ namespace FangsHonor.Test
                 sat.interfata.InchideFereastra();
                 yield return Cadre(30);
             }
+            yield return EcranulCartii(sat);
             yield return EcranulSatului(sat);
 
             // the journey left through the menu (it is saved then), and taken up again
@@ -667,6 +668,46 @@ namespace FangsHonor.Test
             yield return Captura("eroare_F4");
 
             yield return EcranulDrumului();
+        }
+
+        // The book, by the mouse and the keys: from the mission's page, where C opens on the first day, the place of its step lit on the
+        // map and back; then a person's page with his face in ink, the abilities, one of them put aside and taken back, and the journal
+        IEnumerator EcranulCartii(SatNavigare sat)
+        {
+            RectTransform Piesa(string nume) => FindAnyObjectByType<CarteaJocului>() is { } c ? c.GetComponentsInChildren<RectTransform>().FirstOrDefault(r => r.name == nume) : null;
+            yield return Apasa(Key.C);
+            yield return Cadre(30);
+            yield return Clic("Arată pe hartă");
+            yield return Cadre(50);
+            yield return Captura("cartea_pe_harta");
+            bool aprins = sat.interfata.SeArataLocul;
+            yield return Apasa(Key.Escape);
+            yield return Cadre(30);
+            Judeca("a step's place on the map, from the book", !aprins ? "it was not lit" : !CarteaJocului.Deschisa ? "Esc did not come back to the book" : null);
+
+            yield return Apasa(Key.Digit1);
+            yield return Cadre(60);
+            yield return Captura("cartea_om");
+            var fata = Piesa("Portret");
+            Judeca("a person's page in the book", fata == null ? "no face on it" : fata.GetComponent<Image>().sprite is { } d && d.name.EndsWith("(desen)") ? null : "his face is not drawn in ink");
+
+            yield return Apasa(Key.Digit2);
+            yield return Cadre(30);
+            var garda = Piesa("Abilitate Garda");
+            if (garda != null) yield return ClicPe(garda);
+            yield return Cadre(40);   // (a second click within a third of a second would not count)
+            bool lasata = Scris("2 din 4 active");
+            yield return Captura("cartea_abilitati");
+            if (garda != null) yield return ClicPe(garda);
+            yield return Cadre(20);
+            Judeca("the abilities in the book", garda == null ? "Vale has no „Garda” there" : !lasata ? "a click did not put it aside" : !Scris("3 din 4 active") ? "a second click did not take it back" : null);
+
+            yield return Apasa(Key.Digit4);
+            yield return Cadre(40);
+            yield return Captura("cartea_jurnal");
+            Judeca("the journal in the book", Scris("Până aici") ? null : "it has not its first page");
+            sat.interfata.InchideFereastra();
+            yield return Cadre(30);
         }
 
         // The village's own screens, by the mouse and the keys: someone under the mouse in the tavern's hall (the outlines, his card),

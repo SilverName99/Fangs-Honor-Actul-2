@@ -1063,7 +1063,7 @@ namespace FangsHonor.Sat
                 }
                 r.text = (s_TextInfrangere ?? (s_Pod != null ? TextePod.Infrangere(Povestea.Are(TextePod.SemnBariera)) : $"Am căzut cu toții, dar am scăpat cu viață. {unde}")) + "\n" + UrmariLupta.RaniLegate;
                 JurnalulDrumului.Scrie((s_Pod != null ? TextePod.JurnalInfrangere
-                    : noaptea ? $"Noaptea, {s_CuCine} ne-au atacat tabăra și ne-au risipit." : $"Ne-am luptat cu {s_CuCine} și am fost învinși.") + pierderi);
+                    : noaptea ? $"Noaptea, {s_CuCine} ne-au atacat tabăra și ne-au risipit." : $"Ne-am luptat cu {s_CuCine} și am fost învinși.") + pierderi, rau: true);
             }
             // the tea made for the morning after the wolves
             if (noaptea && r.fel != SfarsitLupta.Infrangere && TreburiTabara.CeaiulDeDimineata()) r.text += " Elian ne-a dat ceaiul de mușețel.";

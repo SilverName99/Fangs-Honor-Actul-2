@@ -278,6 +278,8 @@ Detaliile sunt în `Surse/Tabara/README.md`. Pe scurt:
 
 ## Cartea (18 decembrie 2026)
 
+Cum e acum: „Cartea lui Vale”, mai jos.
+
 Se deschide din butonul cărții (dreapta sus), cu tasta C sau cu un clic pe o față din grup. Se închide cu „Închide”, cu Esc, cu C sau cu un clic lângă ea. Cât e deschisă, mersul așteaptă.
 
 Cartea deschisă e cea din Actul 1, ca panoul grupului din luptă. Peste ea, patru semne de carte: Grupul, Abilitățile, Misiunile, Jurnalul (`Assets/Scripts/Sat/CarteaJocului.cs`).
@@ -572,9 +574,25 @@ Piesele lor:
 - **Misiunile** stau în `Surse/Baum/misiuni_baum.txt` și `Surse/Satuc/misiuni.txt`. `SatBuilder` le scrie în `Assets/Resources/Misiuni.asset`, iar `ListaMisiuni.cs` (`Misiunile`) spune ce e început, bifat și de făcut, la fel în sat și pe drumul de aproape. După o schimbare în text, construiește din nou satul.
 - **Un pas bifat rămâne bifat** (semnul `pas:<misiune>/<pas>`). La „Drumul”, un pas făcut îi bifează și pe cei de dinainte. O misiune încheiată își păstrează cuvintele (semnul `scris:...`), chiar dacă grupul se schimbă după aceea.
 - **Pagina Misiuni**: „În lucru” are „Drumul”, cu rombul de aur, și „Pe lângă drum”. În dreapta, deasupra titlului, scrie ce fel de misiune e. O pagină lungă se scrie puțin mai mic, ca să încapă; abia apoi se derulează.
-- **Sub monede** e prinsă misiunea pornită ultima. Din carte, „Prinde pasul ăsta sub monede” alege alta. Când se încheie, când e amânată (`prinde=principala`, într-o discuție) și de câte ori pornește grupul la drum, revine „Drumul”. Cartea se deschide mereu la misiunea prinsă.
+- **Sub monede** e prinsă misiunea pornită ultima. Din carte, „Arată pasul ăsta pe ecran ›” alege alta. Când se încheie, când e amânată (`prinde=principala`, într-o discuție) și de câte ori pornește grupul la drum, revine „Drumul”. Cartea se deschide la ce e nou, altfel la misiunea prinsă.
 - **Grupul, Abilitățile și Jurnalul** au același scris: Dancing Script la titluri, Caveat la rest.
 - **În salvare** intră toate: bifele și cuvintele păstrate sunt semne, iar misiunea prinsă (`Misiunile.s_Prinsa`) e un câmp `[Salvat]`.
+
+## Cartea lui Vale (făcut, 26 decembrie 2026, în tura de noapte; propus de Claude)
+
+- **Ce e nou** are un romb mic, aprins, pe un disc închis (`SemnNou.cs`): pe butonul cărții, pe filă, apoi pe rând, pe față, pe abilitate sau pe zi, până când pagina lui a fost deschisă. `Noutati.cs` socotește singur ce e nou, din starea jocului, și ține minte ce s-a văzut (`[Salvat]`); după o noutate, cartea se deschide la ea. Zilele jurnalului nu aprind butonul: pe drum s-ar aprinde în fiecare zi. O salvare mai veche se deschide citită toată. Ce s-a citit intră în salvare, dar nu cere una: la ieșire nu se spune că s-a pierdut ceva.
+- **Vestea pasului** (`VesteaPasului.cs`): ce s-a făcut și pasul nou, pe un pergament, jos. Vine după o clipă de liniște (nicio discuție, nicio fereastră) și stă până la următorul clic; un clic pe ea deschide cartea la misiunea aceea. Dacă pasul spus a trecut între timp, pleacă singură și face loc celei următoare. Textele sunt cele din `misiuni_baum.txt`.
+- **„Arată pe hartă ›”** (`LoculMisiunii.cs`), pe pagina unei misiuni: locul pasului de acum, luminat pe harta satului sau a sectorului, cu cine e acolo și până când. Îl găsește singur: după oamenii pasului (`cine=`), după discuția care pune semnul lui sau, pe harta sectorului, după `ajuns_<loc>`. Esc, C și butonul cărții se întorc la aceeași pagină; orice altă fereastră deschisă peste ea (inventarul, meniul, ziua de azi) se deschide peste locul de unde s-a plecat. Peste un panou de eveniment nu apare: acolo nu e nicio hartă de arătat. Până se mișcă mouse-ul, harta nu răspunde la ce s-a nimerit sub el: s-ar vedea două locuri aprinse. La un drum cu plăcuță, lumina stă în spatele plăcuței (`Forme.pata`), nu ca un inel.
+- **Pagina omului** (`CarteaJocului.Omul.cs`): în stânga, cine e, până unde merge, încrederea și ce scrie Vale despre el (tabelul `k_Oameni`, PROVIZORIU; până la prima discuție cu el, `k_Inainte`, ca pagina să nu spună ce se află abia acolo); în dreapta, fața mare, cifrele și starea lui de acum. Cine nu e în tabel are descrierea din fișa lui de luptător.
+- **Fața mare e desenată în cerneală pe pagină** (`PortretInCerneala.cs`), din portretul pictat, prima dată când e nevoie de ea: un om nou nu cere nicio imagine în plus. Tonul, linia, hașura și marginile stinse se schimbă în `Deseneaza`.
+- **Abilitățile** (`CarteaJocului.Abilitati.cs`): alegi în stânga, citești în dreapta, cu cifrele omului aceluia. Un clic o face activă sau o scoate (al doilea dintr-un dublu clic nu face nimic). Regula (cel mult patru, cel puțin una) stă într-un singur loc, `Lupta/AbilitatiActive.cs`, pentru carte și pentru luptă. Pagina arată la fel la toți. Cât omul are cel mult patru, stau pe un singur rând mare, iar cea lăsată deoparte e stinsă pe jumătate; de la a cincea, sus stau cele patru locuri active, iar dedesubt toate (`m_UnRand`). La lecția unchiului, Vale le are pe toate din fișa lui, orice ar fi lăsat deoparte pentru drum.
+- **Ce înseamnă** o cifră, un cuvânt sau pătrățelele se scrie la piciorul paginii, cât e mouse-ul pe ele: nicio fereastră peste carte.
+- **Jurnalul** (`CarteaJocului.Jurnal.cs`): prima pagină spune ce a fost până aici (`k_PanaAici`, PROVIZORIU), cu Baum desenat; apoi fiecare etapă, cu titlul, drumul cu câte un cort de noapte, zilele și ora pe margine. Etapele le ține `Etapa.cs` (`Capitole`), cu tot cu pagina lor, care se citește din nou în carte. Un drum scurt, care n-a avut pagină, nu e o etapă. Un rând scris cu `rau: true` (`JurnalulDrumului.Scrie`) e cu roșu-maroniu.
+- **Răsfoitul** (`CarteaJocului.Foaia.cs`): săgețile de pe margini și cele de pe tastatură duc la omul, misiunea sau paginile următoare; 1–4 sunt filele, iar rândul de sub carte le spune. Foaia se întoarce în jumătate de secundă (`k_Foaie`) la alt om și la alte pagini de jurnal; la altă filă și la altă misiune, nu. Sunetul foii, când vin sunetele, are un singur loc: `Intoarce`.
+- **Rândurile** se leagă cu `Pergament.Legat`: niciun cuvânt singur pe ultimul rând, iar un număr stă lângă ce numără („5 monede”).
+- **Jocul construit** se uită singur și la carte (`ProbaAscunsa.EcranulCartii`): locul pasului pe hartă, pagina lui Vale cu fața în cerneală, Garda lăsată deoparte și luată înapoi, jurnalul. Cine schimbă „Arată pe hartă”, „din 4 active” sau „Până aici” le schimbă și acolo.
+- **Fața desenată prima dată** ține un cadru de vreo 90 ms; ale celorlalți se fac una câte una, cât se citește pagina.
+- **„Echipament”** e un buton sub carte, lângă „Închide”, doar pe fila Grup; cele două stau împreună pe mijlocul cărții, iar pe celelalte file „Închide” stă singur acolo.
 
 ## Scrisul pe pergament (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 

@@ -163,8 +163,9 @@ namespace FangsHonor.Test
 
         int m_Altuia = -9;   // the last frame in which the digits were somebody else's
 
-        // the digits choose something else now: an ability in a fight, an event's option, the answer to a question, who sits by the fire
-        static bool AleAltuia => FangsHonor.Sat.PanouEveniment.Deschis || FangsHonor.Interfata.PanouMic.Deschis != null || FangsHonor.Sat.TaberaNoptii.Deschisa
+        // the digits choose something else now: an ability in a fight, an event's option, the answer to a question, who sits by the fire,
+        // the book's tab, who is looked at in the inventory (FereastraDeschisa holds the questions too)
+        static bool AleAltuia => FangsHonor.Sat.PanouEveniment.Deschis || FangsHonor.Sat.InterfataSat.FereastraDeschisa || FangsHonor.Sat.TaberaNoptii.Deschisa
                                  || FindAnyObjectByType<FangsHonor.Interfata.InterfataLupta>() != null;
 
         /// <summary>In the fight: the front ally strikes the front enemy (or the other way round), as in DD.</summary>

@@ -720,6 +720,12 @@ Decis de autor:
   - în carte, „Drumul” are rombul de aur, iar celelalte stau la „Pe lângă drum”; toate filele au același scris de mână;
   - două misiuni noi în Baum: „Cine bate la ușa bătrânei” (trei sfârșituri) și „O farfurie mai puțin”;
   - **de hotărât** (de autor): titlurile și pașii, orcul de la poartă care trăiește, sfârșiturile, cina.
+- **Cartea lui Vale** (făcut, 26 decembrie 2026, în tura de noapte; **cerută de autor** cu înfățișarea din Actul 1; forma și textele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Interfata/README.md`):
+  - **ce e nou** are un romb mic, aprins: pe butonul cărții, pe filă și pe rând, până îl vezi. Când se bifează un pas, vestea stă jos, pe un pergament, până la următorul clic sau până trece și pasul acela; un clic pe ea deschide cartea acolo. Din pagina unei misiuni, „Arată pe hartă ›” luminează locul pasului de acum;
+  - **pagina omului** e ca în Actul 1: în stânga, cine e, până unde merge, încrederea și ce scrie Vale despre el (până la prima lor discuție, doar ce știa dinainte); în dreapta, fața mare, desenată în cerneală din portretul pictat, apoi cifrele și starea lui de acum;
+  - **abilitățile** se aleg în stânga și se citesc în dreapta, cu cifrele omului aceluia. Un clic lasă una deoparte sau o ia iar în luptă, tot cel mult 4 active, aceeași regulă ca înainte de luptă. Ce înseamnă o cifră scrie la piciorul paginii;
+  - **jurnalul** e scris de Vale, pe etape: drumul desenat cu corturile nopților, zilele, ora pe margine, înfrângerile cu roșu-maroniu, iar la sfârșit pagina etapei. Prima pagină, „Până aici”, spune ce a fost până acum, deci jurnalul nu e niciodată gol;
+  - se răsfoiește cu săgețile de pe margini sau cu cele de pe tastatură, iar foaia se întoarce; 1–4 sunt filele. „Echipament” e un buton sub carte.
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.
   - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri; nota de sub monede se citește mai bine.

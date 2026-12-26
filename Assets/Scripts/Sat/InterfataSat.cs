@@ -172,6 +172,7 @@ namespace FangsHonor.Sat
 
             m_Gol = NimeniAici.Creeaza(this, m_Canvas, m_Placa);   // an empty room says so, under its name
             FaFisa();   // the card under the mouse (InterfataSat.Fisa.cs)
+            FaNoutatile();   // what is new in the book (InterfataSat.Carte.cs)
 
             // the screen behind an open window, blurred (asked by the author)
             m_Fundal = Ui.Nou("Fundal estompat", m_Canvas).gameObject.AddComponent<RawImage>();
@@ -189,6 +190,7 @@ namespace FangsHonor.Sat
         // another window was open, its blurred screen stays)
         void Arata(Transform fereastra, System.Action arata, bool aveaFereastra)
         {
+            if (SeArataLocul) m_LoculMisiunii.LaLoc();   // (a mission's place was only looked at: under the window is where one is)
             if (m_Fundal == null || (aveaFereastra && m_Fundal.gameObject.activeSelf))
             {
                 arata();
@@ -496,8 +498,8 @@ namespace FangsHonor.Sat
             }
             if (m_Fisa == null) return;
             Fisa(t.nume, "");
-            // (on Aldenor's map a place is a land: only its words)
-            if (m_HartaMare) ScrieFisa(t.nume, string.Join("\n", CineEUnde.Randuri(t, CineEUnde.Acum, new List<CineEUnde.Om>()).Append(string.IsNullOrEmpty(t.vedere) ? "<i>Până acolo e cale lungă.</i>" : "")).Trim());
+            // (on Aldenor's map a place is a land: only its words; the title as above, or the card would not know whose it is)
+            if (m_HartaMare) ScrieFisa(Ui.Legat(t.nume), string.Join("\n", CineEUnde.Randuri(t, CineEUnde.Acum, new List<CineEUnde.Om>()).Append(string.IsNullOrEmpty(t.vedere) ? "<i>Până acolo e cale lungă.</i>" : "")).Trim());
             else FisaTintei(t);
             m_FisaLoc = true;
         }
@@ -662,7 +664,11 @@ namespace FangsHonor.Sat
         public void DeschideEchipamentul(FangsHonor.Lupta.Grupul.Membru pe = null)
         {
             System.Action inapoi = null;
-            if (m_Cartea != null && m_Cartea.Deschis) inapoi = () => DeschideCartea();
+            if (m_Cartea != null && m_Cartea.Deschis)
+            {
+                int fila = m_Cartea.FilaDeschisa;
+                inapoi = () => DeschideCartea(fila);
+            }
             else if (m_Inventar != null && m_Inventar.Activ) inapoi = m_Inventar.Inapoi;   // opened again over itself: it keeps where it goes back to
             DeschideInventarul(pe, inapoi);
         }
@@ -703,15 +709,17 @@ namespace FangsHonor.Sat
             return true;
         }
 
-        /// <summary>Opens the book (interfata_actul2.md) at a bookmark: 0 the group, 1 the abilities, 2 the missions, 3 the journal.</summary>
-        public void DeschideCartea(int fila = -1, FangsHonor.Lupta.Grupul.Membru pe = null)
+        /// <summary>Opens the book (interfata_actul2.md) at a bookmark: 0 the group, 1 the abilities, 2 the missions, 3 the
+        /// journal (-1: at what is new, else where it was left), on one of the group or on a mission.</summary>
+        public void DeschideCartea(int fila = -1, FangsHonor.Lupta.Grupul.Membru pe = null, string misiune = null)
         {
             if (tema == null || tema.cartea == null) return;
-            if (m_Cartea == null) m_Cartea = CarteaJocului.Creeaza(m_Canvas, tema, Fisa, mb => DeschideEchipamentul(mb));
+            if (fila < 0 && m_LoculMisiunii != null && m_LoculMisiunii.Inchide()) return;   // (from the place it lit on the map: back to its page)
+            if (m_Cartea == null) m_Cartea = CarteaJocului.Creeaza(m_Canvas, tema, mb => DeschideEchipamentul(mb), ArataPeHarta);
             bool avea = FereastraDeschisa;
             InchideCelelalte(m_Cartea);
             Fisa(null, null);
-            Arata(m_Cartea.transform, () => m_Cartea.Arata(true, fila, pe), avea);
+            Arata(m_Cartea.transform, () => m_Cartea.Arata(true, fila, pe, misiune), avea);
         }
 
         /// <summary>Leaves the inventory or the book for a view ("Deschide harta", on Kaia's map in the inventory).</summary>

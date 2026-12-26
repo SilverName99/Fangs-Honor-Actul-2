@@ -108,6 +108,8 @@ namespace FangsHonor.Sat
             s_Inceput = TimpSat.Momentul.OraTotalaTinta;
             s_Inapoi = SceneManager.GetActiveScene().name;
             LuptaPeRunde.UitaDrumul();   // nothing of another fight, nothing left from a night's camp
+            // with the abilities of his sheet, whichever he takes on the road now: the lesson asks for them by name
+            AsezareLupta.Pregatit = (f, l) => l.active = new List<Abilitate>(f.active);
             // he comes as he is in the book: his health and his armour, with what he wears (the dummies take nothing from him)
             AsezareLupta.Stare = f =>
             {

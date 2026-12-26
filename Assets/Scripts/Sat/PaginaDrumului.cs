@@ -49,6 +49,7 @@ namespace FangsHonor.Sat
             var fond = Ui.Imagine("Pagina drumului", panza, null, new Color(0f, 0f, 0f, 0.004f));
             Ui.Umple(fond.rectTransform);
             foreach (var r in panza.GetComponentsInChildren<ReplicileGrupului>()) r.Taci();
+            Etapa.Tine(fila, imagine != null ? imagine.name : null, nume, text, nota, data);   // (the journal shows it again)
             var p = fond.gameObject.AddComponent<PaginaDrumului>();
             p.m_Tema = tema;
             p.m_Butoane = butoane.Length;
@@ -62,6 +63,21 @@ namespace FangsHonor.Sat
             p.Butoanele(butoane);
             return p;
         }
+
+        /// <summary>The same two columns on the pages of a book that is open already (the journal's "Pagina etapei ›"), with no
+        /// veil and no buttons; <paramref name="pagini"/>: as large as this book, k_Lat × k_Inalt.</summary>
+        public static void InCarte(RectTransform pagini, TemaInterfata tema, Etapa.Capitol e)
+        {
+            var g = new GameObject("Pagina drumului");
+            g.SetActive(false);   // (only its hand is lent: it never opens)
+            var p = g.AddComponent<PaginaDrumului>();
+            p.m_Tema = tema;
+            p.Locul(pagini, string.IsNullOrEmpty(e.imagine) ? null : Resources.Load<Sprite>("Locuri/" + e.imagine), e.nume ?? e.la, e.text ?? "", e.nota, e.data ?? "");
+            p.Drumul(pagini, e.fila);
+            Destroy(g);
+        }
+
+        public static Vector2 Marimea => new Vector2(k_Lat, k_Inalt);
 
         void OnEnable()
         {

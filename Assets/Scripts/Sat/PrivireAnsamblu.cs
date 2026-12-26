@@ -313,7 +313,7 @@ namespace FangsHonor.Sat
 
         /// <summary>The nearest free place for a block, round where it would stand (the middle of its top edge): off what is
         /// taken and inside the picture. With no room near, where it covers the least.</summary>
-        static Rect Liber(Vector2 dorit, Vector2 marime, List<Rect> ocupate)
+        public static Rect Liber(Vector2 dorit, Vector2 marime, List<Rect> ocupate)
         {
             const float gol = 5f, margine = 10f, pas = 12f;
             var bun = default(Rect);

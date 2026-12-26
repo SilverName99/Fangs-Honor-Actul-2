@@ -290,6 +290,7 @@ namespace FangsHonor.Sat
             yield return m_Placa;
             yield return m_Inapoi;
             if (m_Harta != null) yield return m_Harta;
+            if (m_Vestea != null && m_Vestea.SeVede) yield return m_Vestea.Rt;
             if (m_Bara != null)
                 foreach (Transform c in m_Bara.transform)
                     if (c.name != "Fetele") yield return (RectTransform)c;

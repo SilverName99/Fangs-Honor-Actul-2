@@ -118,7 +118,8 @@ namespace FangsHonor.Sat
         void Update()
         {
             // (not while one talks: then nothing in the picture is pressed)
-            float tinta = Sub ? aprinsa : vizibila && string.IsNullOrEmpty(eticheta) && !PovesteaSat.Deschisa && Raspunde() ? InRepaus() : 0f;
+            // (a way with its name on a plate answers through the plate: its outline, half under the interface, was a scrawl)
+            float tinta = Sub ? string.IsNullOrEmpty(eticheta) ? aprinsa : 0f : vizibila && string.IsNullOrEmpty(eticheta) && !PovesteaSat.Deschisa && Raspunde() ? InRepaus() : 0f;
             float a = m_A < 0f ? tinta : Mathf.MoveTowards(m_A, tinta, Time.deltaTime / 0.25f);
             float p = m_Om != null ? m_Om.Prezent : 1f;   // someone's outline comes and goes with him
             if (Mathf.Abs(a - m_A) < 0.001f && Mathf.Abs(p - m_P) < 0.001f) return;

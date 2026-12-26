@@ -21,6 +21,7 @@ namespace FangsHonor.Sat
         {
             public string deLa, deLaNume;   // the place left: its id and its name
             public float ora;               // when (hours since the first day's midnight)
+            public int inceput;             // its first line in the journal ("Am pornit…")
             public int monede, nopti, ratii;
             public List<(string cu, SfarsitLupta fel)> lupte = new List<(string, SfarsitLupta)>();
             public Dictionary<string, int> cazuti = new Dictionary<string, int>();   // who fell, and how many times
@@ -28,12 +29,18 @@ namespace FangsHonor.Sat
         }
 
         [Salvat] static Cont s_Cont;   // the stage under way (null = none)
+        [Salvat] static readonly List<Capitol> s_Capitole = new List<Capitol>();   // those behind, as the journal tells them
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => s_Cont = null;
+        static void Uita()
+        {
+            s_Cont = null;
+            s_Capitole.Clear();
+        }
 
-        /// <summary>The group sets out from a place: the stage begins here, unless it began further back.</summary>
-        public static void Pleaca(string loc, string nume, float ora) => s_Cont ??= new Cont { deLa = loc, deLaNume = nume, ora = ora, monede = Grupul.Monede };
+        /// <summary>The group sets out from a place: the stage begins here, unless it began further back (the line that says
+        /// so has just been written in the journal).</summary>
+        public static void Pleaca(string loc, string nume, float ora) => s_Cont ??= new Cont { deLa = loc, deLaNume = nume, ora = ora, monede = Grupul.Monede, inceput = Mathf.Max(0, JurnalulDrumului.Intrari.Count - 1) };
 
         /// <summary>A night in the camp, and the rations eaten there.</summary>
         public static void Noapte(int ratii)
@@ -84,7 +91,50 @@ namespace FangsHonor.Sat
                 randuri = Randurile(c, ora),
             };
             JurnalulDrumului.Scrie($"{f.titlu}. {string.Join(" ", f.randuri.Where(r => r.fel != Fel.Convoi).Select(r => r.text))}");
+            s_Capitole.Add(new Capitol
+            {
+                deLa = c.deLaNume, la = nume, titlu = f.titlu, inceput = c.inceput, sfarsit = JurnalulDrumului.Intrari.Count - 1,
+                nopti = c.nopti, lupte = c.lupte.Count, ore = ora - c.ora, fila = f,
+            });
             return f;
+        }
+
+        // ---------------------------------------------------------------- in the journal
+
+        /// <summary>A stage as a chapter of the journal: between which of its lines it lies, and the page that closed it, to be
+        /// read again.</summary>
+        public class Capitol
+        {
+            public string deLa, la, titlu;         // the two places' names (la: null when it is not known yet)
+            public int inceput, sfarsit = -1;      // its first line, and the one of its end (-1: still under way)
+            public int nopti, ramase, lupte;       // the nights in the camp (and those still to come), the fights
+            public float ore;
+            public Fila fila;
+            public string imagine, nume, text, nota, data;   // what its page says about the place (its picture: Resources/Locuri)
+        }
+
+        /// <summary>The stages, in their order; the one under way, if there is one, is the last.</summary>
+        public static List<Capitol> Capitole()
+        {
+            var l = new List<Capitol>(s_Capitole);
+            var c = s_Cont;
+            if (c == null) return l;
+            // (on the way: where to; held at a barrier, or by a short walk with nothing to tell: only where from)
+            var plan = Calatoria.Plan;
+            string spre = plan?.spre.nume;
+            l.Add(new Capitol
+            {
+                deLa = c.deLaNume, la = spre, titlu = spre == null ? $"De la {c.deLaNume}" : spre == c.deLaNume ? $"Înapoi la {spre}" : $"De la {c.deLaNume} spre {spre}",
+                inceput = c.inceput, nopti = c.nopti, ramase = plan == null ? 0 : Mathf.Max(0, plan.Nopti - Calatoria.Popas), lupte = c.lupte.Count,
+            });
+            return l;
+        }
+
+        /// <summary>What the page of a stage said about its place, kept with it.</summary>
+        public static void Tine(Fila fila, string imagine, string nume, string text, string nota, string data)
+        {
+            var c = s_Capitole.Find(x => x.fila == fila);
+            if (c != null) (c.imagine, c.nume, c.text, c.nota, c.data) = (imagine, nume, text, nota, data);
         }
 
         static List<(Fel, string)> Randurile(Cont c, float ora)

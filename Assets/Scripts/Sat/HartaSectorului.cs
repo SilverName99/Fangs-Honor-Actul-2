@@ -1024,7 +1024,7 @@ namespace FangsHonor.Sat
             if (plecati.Count > 0)
             {
                 bool unul = plecati.Count == 1;
-                string cine = unul ? plecati[0] : string.Join(", ", plecati.Take(plecati.Count - 1)) + " și " + plecati[plecati.Count - 1];
+                string cine = JurnalulDrumului.InVorbeleLui(unul ? plecati[0] : string.Join(", ", plecati.Take(plecati.Count - 1)) + " și " + plecati[plecati.Count - 1]);
                 // (once the garrison has fallen, no orcs are left to come from the bridge)
                 string deCe = bariere.Exists(b => !b.Deschisa) ? "să-l apere dacă vin orcii de la pod" : "să apere satul";
                 randuri.Add($"{cine} {(unul ? "se întoarce" : "se întorc")} acum la Baum, {deCe}.");

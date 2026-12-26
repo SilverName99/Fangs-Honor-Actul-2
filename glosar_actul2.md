@@ -95,6 +95,10 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Inventar (I) | fereastra | Inventarul |
 | Echipament | ce poartă fiecare, în jurul omului ales din inventar; legătura spre el | Echipamentul lui... |
 | Cartea (C): Grup, Abilități, Misiuni, Jurnal | cartea și paginile ei | Grupul, Abilitățile, Misiunile, Jurnalul |
+| Până aici | prima pagină a jurnalului: ce a fost până acum | Prolog, Rezumat |
+| etapă | în jurnal, un drum întreg, de la un loc la altul: „etapa întâi”, „Sfârșit de etapă”, „Pagina etapei” | capitol; popas (acela e oprirea de seară) |
+| Pas nou: … | vestea de jos, când se bifează un pas; „Misiune nouă: …”, „Misiune terminată.” | Obiectiv nou |
+| Arată pe hartă | pe pagina unei misiuni: locul pasului de acum | Vezi pe hartă |
 | Meniu | butonul și fereastra | Meniul |
 | Cufărul; „În cufăr” | cufărul din camera lui Vale | - |
 | Închide | o fereastră | Înapoi (acolo unde nu e nimic înapoi) |

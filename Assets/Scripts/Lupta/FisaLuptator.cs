@@ -61,7 +61,7 @@ namespace FangsHonor.Lupta
         [Tooltip("Cele știute.")]
         public List<Abilitate> stiute = new List<Abilitate>();
 
-        [Tooltip("Cele active la început (cel mult 4).")]
+        [Tooltip("Cele active la început, până alege jucătorul altele (cel mult 4).")]
         public List<Abilitate> active = new List<Abilitate>();
 
         /// <summary>Abilities learned since the game began, without changing the sheets on disk: Vale's Tăietura largă, from
@@ -72,15 +72,9 @@ namespace FangsHonor.Lupta
         /// <summary>Whether he knows it (from the start, learned since, or unlocked for a try).</summary>
         public bool Stie(Abilitate a) => a != null && (stiute.Contains(a) || Deblocate.Contains(a));
 
-        /// <summary>His active abilities as he enters a fight: the sheet's, and those learned since (or unlocked for a try)
-        /// in the free slots.</summary>
-        public List<Abilitate> ActiveLaInceput()
-        {
-            var r = new List<Abilitate>(active);
-            foreach (var a in abilitati)
-                if (Deblocate.Contains(a) && !r.Contains(a) && r.Count < 4) r.Add(a);
-            return r;
-        }
+        /// <summary>His active abilities as he enters a fight: those the player chose for him, or else the sheet's; and those
+        /// learned since (or unlocked for a try) in the free slots.</summary>
+        public List<Abilitate> ActiveLaInceput() => AbilitatiActive.Ale(this);
 
         /// <summary>The highest level of one's armour (decided by the author: improved up to level 3).</summary>
         public const int NivelMaxim = 3;

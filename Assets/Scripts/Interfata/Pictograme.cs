@@ -13,7 +13,7 @@ namespace FangsHonor.Interfata
     {
         const int k_Latura = 64, k_Probe = 4;
 
-        static Sprite s_Casa, s_Sabii, s_Steag, s_Pauza, s_Mers, s_Repede;
+        static Sprite s_Casa, s_Sabii, s_Steag, s_Pauza, s_Mers, s_Repede, s_Cort;
 
         public static Sprite Casa => Fa(ref s_Casa, "Casa", (x, y) =>
             y > 0.46f && y < 0.94f - 0.98f * Mathf.Abs(x - 0.5f)                                // the roof
@@ -37,6 +37,15 @@ namespace FangsHonor.Interfata
         public static Sprite Steag => Fa(ref s_Steag, "Steag", (x, y) =>
             x > 0.14f && x < 0.22f && y > 0.03f && y < 0.98f
             || x >= 0.22f && x < 0.93f && y < 0.94f - 0.06f * Mathf.Sin(x * 7f) && y > 0.47f - 0.06f * Mathf.Sin(x * 7f) && !(x > 0.74f && Mathf.Abs(y - 0.7f) < (x - 0.74f)));
+
+        // a tent drawn with the pen: its two sides crossing at the top, the ground, the slit of the door
+        public static Sprite Cort => Fa(ref s_Cort, "Cort", (x, y) =>
+        {
+            float d = Mathf.Abs(x - 0.5f), panta = 0.1f + 0.92f * (0.93f - y);   // how far the side is from the middle at this height
+            return y > 0.06f && y < 0.99f && Mathf.Abs(d - panta * 0.5f + 0.05f) < 0.042f
+                || y > 0.06f && y < 0.135f && d < 0.46f
+                || y >= 0.135f && y < 0.56f && d < 0.028f + 0.1f * Mathf.Clamp01((0.5f - y) / 0.37f) && d > 0.02f + 0.1f * Mathf.Clamp01((0.5f - y) / 0.37f) - 0.045f;
+        });
 
         public static Sprite Pauza => Fa(ref s_Pauza, "Pauza", (x, y) => y > 0.12f && y < 0.88f && (x > 0.2f && x < 0.42f || x > 0.58f && x < 0.8f));
 
