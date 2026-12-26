@@ -240,6 +240,8 @@ namespace FangsHonor.Sat
             var randuri = new List<Rand>(n.fapte);
             var odihna = m_Membri.Where(m => m_Treburi[m] == Treaba.Odihna && m.noptiFlamand == 0).ToList();
             var straja = m_Membri.Where(DeStraja).ToList();
+            var ceai = m_Membri.FirstOrDefault(m => m_Treburi[m] == Treaba.Musetel);   // (his tea is told of in the morning, when it is drunk)
+            if (ceai != null) randuri.Add(new Rand { cine = ceai, text = $"{Numele(ceai)} a pregătit mușețelul pentru ceaiul de dimineață." });
             if (odihna.Count > 0) randuri.Add(new Rand { cine = odihna.Count == 1 ? odihna[0] : null, semn = Iconita("Odihna"), text = odihna.Count == m_Membri.Count ? "Fiecare s-a odihnit la locul lui." : $"{TreburiTabara.Nume(odihna)} {(TreburiTabara.MaiMulti(odihna) ? "s-au" : "s-a")} odihnit." });
             if (straja.Count > 0) randuri.Add(new Rand { cine = straja[0], text = $"{TreburiTabara.Nume(straja)} {(TreburiTabara.MaiMulti(straja) ? "au" : "a")} rămas de strajă." });
             bool vorbe = poveste.Length > 0, ingust = vorbe || randuri.Count > 5;

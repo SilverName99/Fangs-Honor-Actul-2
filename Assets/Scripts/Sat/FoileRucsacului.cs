@@ -400,7 +400,7 @@ namespace FangsHonor.Sat
         {
             if (l.piesa != null) return k_UndeSePoarta[(int)l.piesa.loc] + (l.piesa.armura > 0 ? $" · +{l.piesa.armura} armură" : "");
             if (l.id == "ratii") return "La tabără: una de om pe zi.";
-            if (l.id == "lemne") return "La tabără: unul arde o noapte.";
+            if (l.id == "lemne") return "La tabără: un braț arde o noapte.";
             if (l.id.StartsWith("obiect:")) return string.IsNullOrEmpty(l.text) ? "Se folosește în luptă." : $"În luptă: {char.ToLower(l.text[0])}{l.text.Substring(1)}";
             return Ratia.Al(l.id) is { } x ? (x.Marfa ? "De vânzare, la negustor sau la han." : $"Merinde: {x.Fel} pentru rații.") : "";
         }

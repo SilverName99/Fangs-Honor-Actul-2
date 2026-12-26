@@ -271,10 +271,10 @@ Toate sunt propuse de Claude.
 
 Toate sunt propuse de Claude. Niciun nume și niciun fapt nou.
 
-- **„Fiecare s-a odihnit la locul lui.”** · pagina „Seara”, când nimeni n-a avut altă treabă · `Assets/Scripts/Sat/TaberaNoptii.Noaptea.cs:243` · altă variantă: „În seara asta, toți s-au odihnit.”
+- **„Fiecare s-a odihnit la locul lui.”** · pagina „Seara”, când nimeni n-a avut altă treabă (altfel, din 26 decembrie 2026: „Vale și Finn s-au odihnit.”, „Roderick a rămas de strajă.”, „Elian a pregătit mușețelul pentru ceaiul de dimineață.”) · `Assets/Scripts/Sat/TaberaNoptii.Noaptea.cs:244–246` · altă variantă: „În seara asta, toți s-au odihnit.”
 - **„Roderick a vegheat. Nicio fiară nu s-a apropiat.”**, **„Nimeni n-a vegheat, dar noaptea a fost liniștită.”** · pagina „Noaptea” · același fișier, `:202–203`.
 - **„2 lupi se apropie de tabără. Roderick i-a văzut la timp: toți treji, cu armele în mână!”** · pagina „Noaptea”, când vin lupii și cineva e de strajă · `Assets/Scripts/Sat/TreburiTabara.cs:412` · înainte: „toți în picioare, cu armele în mână!”, dar în imagine stau pe saltele.
-- **„Cum s-au trezit”**, **„Ziua, pe scurt”** („Gata de orice luptă”, „Gata de fiare”, „2 sunt flămânzi · întâi la cină”) · pagina „Dimineața” · `Assets/Scripts/Sat/TaberaNoptii.Noaptea.cs`, `:289`, `:420–436`.
+- **„Cum s-au trezit”**, **„Ziua, pe scurt”** („Gata de orice luptă”, „Gata de fiare”, „2 sunt flămânzi · întâi la cină”) · pagina „Dimineața” · `Assets/Scripts/Sat/TaberaNoptii.Noaptea.cs`, `:305`, `:441–452`.
 - **Cuvintele de pe etichete și cartonașe**: „cruță rații”, „armuri întregi”, „monede, vești”, „curaj mâine”, „ceai de leac”, „n-are ce obloji”, „+1 încredere la fiecare”, „din 2 rații mănâncă 3, nu 2” · tabăra, seara · `Assets/Scripts/Sat/SocotealaNoptii.Vorbe.cs`.
 - **„Kaia, Ember și Roderick se culcă flămânzi”**: în liste, Ember e numită ca unul din grup · tabăra și jurnalul · `Assets/Scripts/Sat/TreburiTabara.cs:240` · altă variantă: doar „Kaia”.
 
@@ -291,7 +291,7 @@ Toate sunt propuse de Claude. Niciun nume și niciun fapt nou: patru rânduri ca
 
 Toate sunt propuse de Claude. Niciun nume nou.
 
-- **Unde se oprește jocul, deocamdată**: „Deocamdată, jocul se oprește aici. Călătoria rămâne salvată.”, cu un singur răspuns, „(Mai rămânem la Rast.)” · la Rast, pe „Drumul mare, spre apus”, după darurile boierului (sub mouse, drumul spune „Un clic: pornești spre Altaris.”; din 26 decembrie 2026, pe drum stă plăcuța „Spre Altaris”, înainte de daruri drumul spune „Pe jos e cale lungă. Întâi vorbim cu boierul, despre cai.”, iar notița de sub monede spune „Din Rast, pe drumul mare, spre apus.”) · `Assets/Scripts/Sat/SatNavigare.cs`, `AiciSeOpreste`; `Surse/Satuc/satuc.txt`; `Surse/Baum/misiuni_baum.txt` · **sfârșitul adevărat al bucății de jucat îl hotărăști tu**: la plecarea din Rast sau după visul lucid.
+- **Unde se oprește jocul, deocamdată**: „Deocamdată, jocul se oprește aici. Călătoria rămâne salvată.”, cu un singur răspuns, „(Mai rămânem la Rast.)” · la Rast, pe „Drumul mare, spre apus”, după darurile boierului (sub mouse, drumul spune „Un clic: pornești spre Altaris.”; din 26 decembrie 2026, pe drum stă plăcuța „Spre Altaris”, înainte de daruri drumul spune „Pe jos e cale lungă. Întâi vorbim cu boierul despre cai.”, iar notița de sub monede spune „Din Rast, pe drumul mare, spre apus.”) · `Assets/Scripts/Sat/SatNavigare.cs`, `AiciSeOpreste`; `Surse/Satuc/satuc.txt`; `Surse/Baum/misiuni_baum.txt` · **sfârșitul adevărat al bucății de jucat îl hotărăști tu**: la plecarea din Rast sau după visul lucid.
 - **Pictura plecării**: Vale și Finn pe zimbrac, Fratele Elian pe cal, în zori, spre munți · același loc, doar când pleacă exact ei trei · `Assets/Resources/Evenimente/mari/plecarea_din_rast.png`; cum e făcută, în `Surse/Revizie25dec/evenimente/README.md`.
 - **Unchiul, despre lecție**: replica lui Vale cu cele două manechine de lângă lan e schimbată la „Lecția unchiului”, mai sus.
 - **După o retragere de la pod**: „Ne tragem înapoi de la pod, cu ce am luat.” · pagina luptei · `Assets/Scripts/Sat/TextePod.cs` · înainte: „…înapoi pe malul nostru”, deși nu trecuseră podul.

@@ -586,7 +586,7 @@ namespace FangsHonor.Sat
             var rand = r.timp.text.Split('\n');
             r.timp.text = $"{rand[0]}\n{rand[2]}";
             string zi = ZiuaScurta(p.sosire, p.acum);
-            r.tot = $"{(peUnde == "" ? "" : char.ToUpper(peUnde[0]) + peUnde.Substring(1) + ".\n")}Ajungi {(char.IsDigit(zi[0]) ? "pe " : "")}{zi}, pe la {Ora(p.sosire)}, {(p.Nopti == 0 ? "fără tabără" : $"după {Cate(p.Nopti, "noapte", "nopți")} în tabără")}.";
+            r.tot = $"{(peUnde == "" ? "" : char.ToUpper(peUnde[0]) + peUnde.Substring(1) + ".\n")}Ajungi {(char.IsDigit(zi[0]) ? "pe " : "")}{zi}, pe la {Ora(p.sosire)}, {(p.Nopti == 0 ? "fără tabără" : $"după {(p.Nopti == 1 ? "o noapte" : Cate(p.Nopti, "noapte", "nopți"))} în tabără")}.";
             r.butonText.text = buton;
         }
 

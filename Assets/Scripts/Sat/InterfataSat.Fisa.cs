@@ -335,7 +335,10 @@ namespace FangsHonor.Sat
             var sus = new Vector2(mx, t.yMax + gol + s.y);
             var dreapta = new Vector2(t.xMax + gol, my);
             var stanga = new Vector2(t.xMin - gol - s.x, my);
-            var alese = om ? new[] { dreapta, stanga, sus, jos } : new[] { jos, dreapta, stanga, sus };
+            // (the last two only when each of the four stands over something: under it still, but toward one of its ends. The card of the
+            // zimbraci's pen stood over the plate of the great road)
+            float X(float x) => Mathf.Clamp(x, margine, w - margine - s.x);
+            var alese = om ? new[] { dreapta, stanga, sus, jos } : new[] { jos, dreapta, stanga, sus, new Vector2(X(t.xMax - s.x), jos.y), new Vector2(X(t.xMin), jos.y) };
             var semne = m_Canvas.Find("Semnele misiunilor");   // (the "!" and "?" over heads and roofs)
             var drumuri = SePriveste ? null : m_Canvas.Find("Numele drumurilor");   // (the wooden signs of the ways without a building)
             float bun = float.MaxValue;

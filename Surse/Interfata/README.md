@@ -622,3 +622,4 @@ Ce au văzut șapte cititori pe toate ecranele (`_teste/revizie/implementare/FIN
 - **Panourile mici**: vorbele stau la mijlocul butonului, cu cifra tastei la margine (`PanouMic.CuTasta`).
 - **Semnul „!”** are lumina strânsă pe literă, ca în Actul 1. Cu Tab ținut, plăcuțele locurilor goale sunt mai deschise, ca să se citească.
 - **Sub o pictură cât ecranul e negru** (`PanouEveniment.Imaginea`). Comprimată (BC7), pictura nu e opacă peste tot: cam 40% din ea are opacitatea 254 din 255. Noaptea, plăcuțele luminoase de sub ea se vedeau ca niște pătrățele în cerul întunecat. Orice pictură nouă pusă peste interfață are nevoie de același fond.
+- **Cartonașul unui loc din sat** (`InterfataSat.LangaTinta`) stă sub loc, la dreapta, la stânga sau deasupra, unde nu acoperă nimic. Dacă peste tot ar acoperi ceva, stă tot sub loc, dar spre un capăt al lui: cel al țarcului de zimbraci cădea peste plăcuța „Spre Altaris”.

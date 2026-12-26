@@ -306,7 +306,7 @@ namespace FangsHonor.Sat
 
         /// <summary>What a way that leads nowhere yet says; the great road, whose plate is in sight from the first day, also what is
         /// wanted before one sets out on it.</summary>
-        public static string Departe(TintaSat t) => t != null && t.loc == "apus" ? "Pe jos e cale lungă. Întâi vorbim cu boierul, despre cai." : "Până acolo e cale lungă.";
+        public static string Departe(TintaSat t) => t != null && t.loc == "apus" ? "Pe jos e cale lungă. Întâi vorbim cu boierul despre cai." : "Până acolo e cale lungă.";
 
         // For now the game stops here (its true end is the author's to choose): told over the painting of the group riding away
         // (Resources/Evenimente/mari), in the interface's own words. On the painting are Vale and Finn on the zimbrac and Brother
