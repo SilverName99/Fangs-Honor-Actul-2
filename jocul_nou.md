@@ -763,6 +763,7 @@ Decis de autor:
   - **Cardul plăcuței** spune și de câte zile mai are nevoie grupul: 36 cu garnizoana la pod, 30 cu podul liber, 26 de la sătuc.
   - **Ce s-a văzut dinainte stă pe hartă și pe banda drumului**: un semn pentru azi și unul pentru mâine, acolo unde vine întâmplarea; o zi liberă e însemnată cu verde.
   - **De pe marginea drumului**, cât e văzut de aproape și la pasul obișnuit, se iau cu un clic vreascuri, apă, sunătoare, hribi sau o pungă pierdută, cam o dată pe zi.
+  - **Un clic grăbit nu alege nimic** în prima jumătate de secundă a unei întâmplări (la probă, 26 decembrie 2026): Copacul mare se deschide imediat după „Pornește”, chiar sub mouse, și se putea trece pe lângă el necitit.
   - **De hotărât** (de autor): al cui e castelul și de ce tace, unde e ciobanul de la stână, ce se schimbă la capitală dacă ajunge întâi convoiul.
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.

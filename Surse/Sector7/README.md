@@ -388,6 +388,7 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 
 - **Un eveniment e o scenă** (`PanouEveniment.cs`): imaginea sus, caseta de dialog a Actului 1 jos (`CasetaDialog.cs`), peste drumul întunecat. Ceasul, rațiile și monedele rămân luminate, fiindcă ele se schimbă. O imagine pe tot ecranul stă în `Assets/Resources/Evenimente/mari/<nume>.png` (podul); celelalte, în `Evenimente/`. Noaptea, între 20 și 5:30, îi ia locul `<nume>_noapte`, dacă există (au una garnizoana și bariera ruptă); o pictură de zi fără noapte primește culoarea lunii, din cod.
 - **Opțiunile** au tastele 1–9 și prețul pe plăcuțe (`Calatoria.Costuri`). „+ ?” înseamnă că se poate câștiga ceva, dar nu spune ce. Sub mouse, lângă ceas, rații și monede apare cât ar lua opțiunea.
+  - **Un clic grăbit nu alege nimic** (`PanouEveniment.LaClic`; făcut, 26 decembrie 2026, la proba pasului 5_05; propus de Claude): în prima jumătate de secundă a panoului mouse-ul nu se aude, iar o mână care tot apasă nu se aude până nu se oprește puțin. Pe drum panoul vine singur, chiar sub mouse: Copacul mare se deschide la mai puțin de o secundă după „Pornește”, în același loc, și al treilea clic trecea pe lângă el necitit. La fel „Mai departe”, după un dublu clic pe o opțiune.
 - **Cine ajută** are fața pe opțiune și o vorbă când ții mouse-ul pe ea: rândurile `sfat=` din `Surse/Drum/evenimente.txt`, puse în hartă de `SatBuilder`.
 
 ### Pagina etapei

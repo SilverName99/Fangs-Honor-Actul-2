@@ -117,9 +117,21 @@ namespace FangsHonor.Sat
         /// sight: what their keys do over an event (the backpack, the book, the menu) a click on them does too.</summary>
         public bool IsRaycastLocationValid(Vector2 ecran, Camera cam) => m_CatEcranul || m_Ui == null || !m_Ui.PeButoane(ecran);
 
+        // A click is heard only a moment after what it would choose has come: on the road the panel opens by itself, under a finger still
+        // busy with what lay there before ("Pornește", "×2"), and a hurried one chose before a word could be read (the keys wait too).
+        // One that comes too soon is lost, and a hand that goes on clicking is not heard until it has rested a little
+        float m_ClicDeLa;
+        void AsteaptaClicul() => m_ClicDeLa = Time.unscaledTime + 0.5f;
+        void LaClic(Action ce)
+        {
+            if (Time.unscaledTime >= m_ClicDeLa) ce();
+            else m_ClicDeLa = Mathf.Max(m_ClicDeLa, Time.unscaledTime + 0.3f);
+        }
+
         // the words and the options, as they are now
         void Alegerea()
         {
+            AsteaptaClicul();
             m_Taste.Clear();
             Potriveste(Raspunsurile(Cuvintele(m_E.text)));
         }
@@ -255,8 +267,8 @@ namespace FangsHonor.Sat
                 var preturi = deCe == null || deCe == "n-ai destule monede" || deCe == "n-ai destule rații" ? Calatoria.Costuri(o) : new List<string> { deCe };
                 // (the options are counted as the data writes them, the hidden ones too)
                 var sfat = aici && m_Jurnal ? Sfatuitori(m_E.id, i + 1, o) : new List<Calatoria.Sfat>();
-                Action clic = deCe != null ? (Action)null : () => Alege(o);
-                m_Taste.Add(clic);
+                Action clic = deCe != null ? (Action)null : () => LaClic(() => Alege(o));
+                m_Taste.Add(deCe != null ? (Action)null : () => Alege(o));
                 randuri.Add(Raspunsul($"{randuri.Count + 1}. {o.text}", preturi, sfat, aici ? o.cine : null, clic, () => PeRaspuns(o, sfat), () => PeRaspuns(null, null)));
             }
             const float intre = 16f, coloana = (k_LatText - intre) / 2f;
@@ -456,8 +468,9 @@ namespace FangsHonor.Sat
             }
             if (linii.Count > 0) y += 34f + 16f;
             Potriveste(y + k_Banda);
+            AsteaptaClicul();   // (a double click on an option went past what follows it)
             const float lat = 420f;
-            var (rt, t, _) = CasetaDialog.Raspuns(m_Sub, m_Tema, lupta != null ? "La luptă" : "Mai departe", () => Gata = true);
+            var (rt, t, _) = CasetaDialog.Raspuns(m_Sub, m_Tema, lupta != null ? "La luptă" : "Mai departe", () => LaClic(() => Gata = true));
             CasetaDialog.Asaza(rt, (CasetaDialog.Latime - lat) / 2f, m_Inalt - 24f - k_Banda, lat, k_Banda, 24f);
             t.alignment = TextAlignmentOptions.Center;
             if (lupta != null)
