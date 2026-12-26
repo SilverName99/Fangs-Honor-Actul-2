@@ -657,7 +657,6 @@ Uneltele noi (`curata_piesa.py`, `tusa_din_baum.py`, `pajiste_din_baum.py`, `noa
 - **Pietricelele sunt puțin mai rare decât în Baum** (0,9–1,0% pixeli deschiși față de 1,1–1,6%), ca pajiștile să rămână liniștite.
 - **Două fâșii au rămas cu iarba modelului**: cea din stânga, dintre garduri (x 0–460, y 600–700), și cea de sub drumul mare (y 800–900), unde jocul începe să estompeze harta. Judecata nu le-a cerut.
 - **Zarea e foarte moale** (0,03 față de 0,20 la Baum): aici e câmpie care se pierde în ceață, acolo pădure aproape.
-- **Țarcul, noaptea**, e mai verde decât ferma Baumului, care bate în turcoaz.
 - **Doi zimbraci culcați au același desen**, unul întors în oglindă și mai mare.
 - **Talpa hanului** intră puțin în prima bandă de estompare de jos, ca moara în Baum, deci pragul lui e ceva mai moale.
 - ~~Fântâna nu răspunde la clic~~: are acum o discuție, care intră în joc odată cu harta (`integrare.md`, partea B).

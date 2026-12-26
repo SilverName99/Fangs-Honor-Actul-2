@@ -4,7 +4,7 @@ sau o mută puțin; piesa de pe hartă se așază însă după cadrul originalul
 
 Găsește potrivirea din colțurile asemănătoare ale celor două imagini (ORB), ținând doar ce se potrivește între ele
 (RANSAC: părțile schimbate, ca porțile deschise, nu contează), ca o mutare cu mărire și puțină rotire, apoi o
-desenează pe editată în cadrul originalului, la rezoluția ei.
+desenează pe editată în cadrul originalului, la rezoluția ei. La fel, o noapte pictată altfel decât ziua ei (coliba).
 
     python Tools/img/aliniaza.py <original.png> <editata.png> <iesire.png>
 """
@@ -21,9 +21,37 @@ def gri(rgba):
     return g
 
 
+def pana_in_margine(img, M):
+    """O imagine întreagă, mutată cu M: unde s-ar vedea o margine goală, mutarea scade treptat până la ea (pe 8% din
+    lățime), deci marginea imaginii rămâne marginea ecranului."""
+    h, w = img.shape[:2]
+    X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    I = cv2.invertAffineTransform(M)
+    SX, SY = (I[i, 0] * X + I[i, 1] * Y + I[i, 2] for i in (0, 1))
+    lin = lambda d: (lambda t: t * t * (3 - 2 * t))(np.clip(d / (0.08 * w), 0, 1))
+    px, py = np.ones_like(X), np.ones_like(X)
+    if SX[:, 0].min() < 0:
+        px *= lin(X)
+    if SX[:, -1].max() > w - 1:
+        px *= lin(w - 1 - X)
+    if SY[0].min() < 0:
+        py *= lin(Y)
+    if SY[-1].max() > h - 1:
+        py *= lin(h - 1 - Y)
+    return cv2.remap(img, np.float32(X + (SX - X) * px), np.float32(Y + (SY - Y) * py), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
 def main():
     orig = np.array(Image.open(sys.argv[1]).convert('RGBA'))
     edit = np.array(Image.open(sys.argv[2]).convert('RGBA'))
+    # o imagine întreagă (nu o piesă decupată) poate avea un rând gol pe margine: îl umple cel de lângă
+    intreaga = (edit[:, :, 3] == 255).mean() > 0.98
+    if intreaga:
+        gol = edit[:, :, 3] < 255
+        jos, dreapta = np.nonzero(~gol.all(1))[0], np.nonzero(~gol.all(0))[0]
+        edit = np.pad(edit[jos[0]:jos[-1] + 1, dreapta[0]:dreapta[-1] + 1],
+                      ((jos[0], edit.shape[0] - 1 - jos[-1]), (dreapta[0], edit.shape[1] - 1 - dreapta[-1]), (0, 0)), mode='edge')
+        edit[:, :, 3] = 255
     k = edit.shape[1] / orig.shape[1]                       # rezoluția editatei, în cadrul originalului
     W, H = round(orig.shape[1] * k), round(orig.shape[0] * k)
     o = cv2.resize(orig, (W, H), interpolation=cv2.INTER_CUBIC)
@@ -39,7 +67,10 @@ def main():
     M, inl = cv2.estimateAffine2D(src, dst, method=cv2.RANSAC, ransacReprojThreshold=3.0, maxIters=5000)
     n = int(inl.sum()) if inl is not None else 0
     print(f'{len(m)} potriviri, {n} bune; matrice {np.round(M, 4).tolist()}')
-    out = cv2.warpAffine(e0, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    if intreaga:
+        out = pana_in_margine(e0, M)
+    else:
+        out = cv2.warpAffine(e0, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
     # cât de bine se suprapun părțile neschimbate (eroarea medie pe pixelii opaci din amândouă)
     a = (o[:, :, 3] > 200) & (out[:, :, 3] > 200)
     err = np.abs(o[:, :, :3].astype(np.float32) - out[:, :, :3].astype(np.float32)).mean(-1)[a]

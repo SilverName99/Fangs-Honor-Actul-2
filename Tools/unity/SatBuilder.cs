@@ -19,6 +19,7 @@
 //         (the weather shows outside by default; not inside, nor under the kitchen's lean-to)
 //         the view spec is the one Tools/img/sat_imagini.py read (Surse/Baum/harta.txt): its fundal=, piesa=, varianta=,
 //         loc=, contur= make the view; and, here only:
+//         repaus=<day>|<night>   repaus_loc=<place>|<day>|<night>   how much the outlines glow without the mouse
 //         blocat=<place>|<place in the program>|<line of the program>|<what Vale says>   locked while that line holds
 //         fundal_dupa=<sign of the story>|...    the background once the sign is set (FundalDupaSemn): sat_imagini.py
 //         makes its pictures from the patches in the rest of the line (the sector's map with the bridge free)
@@ -668,7 +669,8 @@ public static class SatBuilder
         // how long the way there takes (as in Act 1, config.timp): 15 minutes to a zone or a map, 2 to a place
         bool EsteHarta(VedereSat x) => x != null && x.GetComponentsInChildren<ZiNoapte>(true).Any(z => z.name.StartsWith("Piesa "));
         foreach (var v in nav.vederi)
-            v.minute = EsteHarta(v) || EsteHarta(nav.vederi.Find(x => x.id == v.parinte)) ? 15f : 2f;
+            v.minute = v.GetComponentInChildren<HartaSectorului>(true) != null ? 0f   // (the sector's map, from Aldenor's: only looked at)
+                : EsteHarta(v) || EsteHarta(nav.vederi.Find(x => x.id == v.parinte)) ? 15f : 2f;
         // a place without a sound of its own has its zone's, a zone without one the map's (as in Act 1)
         foreach (var v in nav.vederi)
         {
@@ -963,6 +965,14 @@ public static class SatBuilder
             gl.color = new Color(1f, 1f, 1f, 0f);
             gl.enabled = false;
             t.straluciri.Add(gl);
+            // the night's piece is another picture, a little smaller: round it the day's glow stood out, white
+            if (az.ContainsKey(pid + "_noapte_contur"))
+            {
+                var gn = Pune(dosar, az, pid + "_noapte_contur", piesa.transform, ordine - 1, false, Stralucire());
+                gn.color = new Color(1f, 1f, 1f, 0f);
+                gn.enabled = false;
+                t.straluciriNoapte.Add(gn);
+            }
 
             if (adancime == null) adancime = root.AddComponent<AdancimeHarta>();
             var b = zp.zi.bounds;
@@ -1005,6 +1015,9 @@ public static class SatBuilder
             var f = F(rp[0]);
             foreach (var t in locuri.Values) t.repaus = new Vector2(P(f[0]), P(f[1]));
         }
+        // one place apart from the others (repaus_loc=<place>|<day>|<night>): on Aldenor's map, the sector one can go into
+        foreach (var f in All(spec, "repaus_loc").Select(F))
+            (locuri.TryGetValue(f[0], out var rt) ? rt : throw new Exception("repaus_loc: no place " + f[0])).repaus = new Vector2(P(f[1]), P(f[2]));
         Viata(spec, spate, log, dosar, az);
 
         // the front layer (the fence, the road), a little depth with the mouse
@@ -1150,8 +1163,6 @@ public static class SatBuilder
                 hs.popas = P(f[1]);
             }
             if (spec.TryGetValue("sector_start", out var ss)) hs.start = ss[0];
-            // the places glow a little less at night, on the dark map
-            foreach (var t in locuri.Values) t.repaus = new Vector2(0.3f, 0.12f);
             foreach (var line in All(spec, "sector_loc"))
             {
                 var f = F(line);
@@ -1167,6 +1178,9 @@ public static class SatBuilder
                     mic = f.Length > 6 && f[6].Trim() == "mic",
                 });
             }
+            // where a name stands, apart from the place's own row (sector_nume=<place>|<x,y>)
+            foreach (var f in All(spec, "sector_nume").Select(F))
+                (hs.locuri.Find(x => x.id == f[0]) ?? throw new Exception("sector_nume: no place " + f[0])).eticheta = new Vector2(P(f[1].Split(',')[0]), P(f[1].Split(',')[1]));
             foreach (var line in All(spec, "sector_nod"))
             {
                 var f = F(line);
@@ -1343,7 +1357,8 @@ public static class SatBuilder
 
     // ---- what makes a view alive (Claude): smoke, lit windows, birds, bats, fireflies, clouds, people on the paths ----
     // In the view spec, in pixels on the 1920×1080 picture:
-    //   fum=<x>|<y>|<vatra or fierarie>|<from hour>|<to hour>       smoke from a chimney (the forge's: darker, with sparks)
+    //   fum=<x>|<y>|<vatra or fierarie>|<from hour>|<to hour>[|<size, 1 = as on Baum's map>]   smoke from a chimney (the
+    //                                                               forge's: darker, with sparks)
     //   lumina=<x>|<y>|<size px>|<from>|<to>|<strength>|<only with the hearths 1/0>|<by day 0..1>   a warm light (window, fire)
     //   pasari=<y top>|<y bottom>|<from>|<to>[|<size px>]          flocks crossing the sky (only over the sky, behind the
     //                                                               house and the trees, where the view has cer=)
@@ -1512,22 +1527,23 @@ public static class SatBuilder
             var f = F(line);
             string cere = Cond(ref f);
             bool fierarie = f[2] == "fierarie";
+            float m = f.Length > 5 ? P(f[5]) : 1f;
             var ps = Particule(viata, "Fum " + f[2], Px(f[0], f[1]), Particule("Fum", $"{Efecte}/fum.png", false), 28000);
             var main = ps.main;
             main.startLifetime = new ParticleSystem.MinMaxCurve(5f, 7.5f);
-            main.startSpeed = new ParticleSystem.MinMaxCurve(0.16f, 0.26f);
-            main.startSize = new ParticleSystem.MinMaxCurve(0.16f, 0.24f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.16f * m, 0.26f * m);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.16f * m, 0.24f * m);
             main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
             main.maxParticles = 120;
             var sh = ps.shape;
             sh.shapeType = ParticleSystemShapeType.Cone;
             sh.angle = 7f;
-            sh.radius = 0.03f;
+            sh.radius = 0.03f * m;
             sh.rotation = new Vector3(-90f, 0f, 0f);
             var vel = ps.velocityOverLifetime;
             vel.enabled = true;
             vel.space = ParticleSystemSimulationSpace.World;
-            vel.x = new ParticleSystem.MinMaxCurve(0.08f, 0.15f);   // the wind
+            vel.x = new ParticleSystem.MinMaxCurve(0.08f * m, 0.15f * m);   // the wind
             vel.y = new ParticleSystem.MinMaxCurve(0f, 0f);
             vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
             var sz = ps.sizeOverLifetime;
@@ -1544,7 +1560,7 @@ public static class SatBuilder
             col.color = g;
             var noise = ps.noise;
             noise.enabled = true;
-            noise.strength = 0.06f;
+            noise.strength = 0.06f * m;
             noise.frequency = 0.5f;
             var fs = ps.gameObject.AddComponent<FumSat>();
             fs.cere = cere;
@@ -1557,9 +1573,9 @@ public static class SatBuilder
                 var sc = Particule(viata, "Scantei", Px(f[0], f[1]), AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Efecte/Flacara.mat"), 28001);
                 var sm = sc.main;
                 sm.startLifetime = new ParticleSystem.MinMaxCurve(0.8f, 1.8f);
-                sm.startSpeed = new ParticleSystem.MinMaxCurve(0.35f, 0.7f);
-                sm.startSize = new ParticleSystem.MinMaxCurve(0.025f, 0.045f);
-                sm.gravityModifier = 0.06f;
+                sm.startSpeed = new ParticleSystem.MinMaxCurve(0.35f * m, 0.7f * m);
+                sm.startSize = new ParticleSystem.MinMaxCurve(0.025f * m, 0.045f * m);
+                sm.gravityModifier = 0.06f * m;
                 sm.maxParticles = 40;
                 var ss = sc.shape;
                 ss.shapeType = ParticleSystemShapeType.Cone;

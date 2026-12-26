@@ -26,6 +26,9 @@ namespace FangsHonor.Sat
         [Tooltip("Strălucirile (în spatele pieselor sau pe conturul zonei).")]
         public List<SpriteRenderer> straluciri = new List<SpriteRenderer>();
 
+        [Tooltip("Strălucirile pieselor de noapte (altă imagine, altă margine): vin în locul celorlalte pe măsură ce se înnoptează.")]
+        public List<SpriteRenderer> straluciriNoapte = new List<SpriteRenderer>();
+
         [Tooltip("Strălucește puțin și fără mouse (zonele fără piesă).")]
         public bool vizibila;
 
@@ -74,7 +77,7 @@ namespace FangsHonor.Sat
         /// <summary>The mouse is over it.</summary>
         public bool Sub { get; set; }
 
-        float m_A = -1f, m_P = 1f;
+        float m_A = -1f, m_P = 1f, m_N;
         PersonajSat m_Om;            // who it is, when it is somebody
         bool m_Vreme = true;         // the weather is seen where it is (not in a room)
         bool m_Raspunde = true;
@@ -124,18 +127,23 @@ namespace FangsHonor.Sat
             float tinta = Sub ? string.IsNullOrEmpty(eticheta) ? aprinsa : 0f : vizibila && string.IsNullOrEmpty(eticheta) && !PovesteaSat.Deschisa && Raspunde() ? InRepaus() : 0f;
             float a = m_A < 0f ? tinta : Mathf.MoveTowards(m_A, tinta, Time.deltaTime / 0.25f);
             float p = m_Om != null ? m_Om.Prezent : 1f;   // someone's outline comes and goes with him
-            if (Mathf.Abs(a - m_A) < 0.001f && Mathf.Abs(p - m_P) < 0.001f) return;
+            float n = straluciriNoapte.Count > 0 ? TimpSat.Noapte : 0f;
+            if (Mathf.Abs(a - m_A) < 0.001f && Mathf.Abs(p - m_P) < 0.001f && Mathf.Abs(n - m_N) < 0.001f) return;
             m_A = a;
             m_P = p;
+            m_N = n;
             a *= p * p;
-            foreach (var s in straluciri)
-            {
-                if (s == null) continue;
-                var c = s.color;
-                c.a = a;
-                s.color = c;
-                s.enabled = a > 0.001f;
-            }
+            foreach (var s in straluciri) Aprinde(s, a * (1f - n));
+            foreach (var s in straluciriNoapte) Aprinde(s, a * n);
+        }
+
+        static void Aprinde(SpriteRenderer s, float a)
+        {
+            if (s == null) return;
+            var c = s.color;
+            c.a = a;
+            s.color = c;
+            s.enabled = a > 0.001f;
         }
     }
 }

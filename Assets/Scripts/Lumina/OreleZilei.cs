@@ -18,10 +18,12 @@ namespace FangsHonor.Lumina
         static readonly float[] k_Ore = { 4.5f, 7.5f, 13f, 16f, 18.5f, 22f };
         static readonly int[] k_Momente = { Noapte, Dimineata, Amiaza, Amiaza, Seara, Noapte };
 
-        const float k_VineNoaptea = 20.75f, k_PleacaNoaptea = 5.25f;
+        /// <summary>The hour the night's own picture comes at (and, in words, the night: TimpSat.Moment).</summary>
+        public const float VineNoaptea = 20.75f;
+        const float k_PleacaNoaptea = 5.25f;
 
         /// <summary>Whether the night's own picture is the one seen at this hour (0..24).</summary>
-        public static bool NoaptePictata(float ora) => ora >= k_VineNoaptea || ora < k_PleacaNoaptea;
+        public static bool NoaptePictata(float ora) => ora >= VineNoaptea || ora < k_PleacaNoaptea;
 
         /// <summary>The hour from which a moment is whole.</summary>
         public static float Ora(int moment) => moment == Noapte ? k_Ore[k_Ore.Length - 1] : k_Ore[System.Array.IndexOf(k_Momente, moment)];

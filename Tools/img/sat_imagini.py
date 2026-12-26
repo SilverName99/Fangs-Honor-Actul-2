@@ -6,6 +6,7 @@ Surse/Baum/harta.txt), ca în Actul 1:
 - estomparea de jos (benzile „estompare=”), făcută direct în fundal și în piese, după rândurile de ecran pe care le
   acoperă: ca filtrul „backdrop-filter: blur” din Actul 1, care se aplică peste tot ce e dedesubt;
 - strălucirea fiecărei piese la mouse (ca drop-shadow-ul din Actul 1: 2 px alb, apoi 14 px auriu), pusă în spatele ei;
+  noaptea, cea făcută din imaginea de noapte;
 - strălucirea fiecărei zone de clic fără piesă („contur=”): doar o linie de 7 px, estompată (fără linia însăși);
 - imaginile de noapte (și variantele) ale unei piese, puse exact peste cea de zi: în Actul 1 unele erau mutate cu
   câțiva pixeli (casa cu 7), ceea ce se vedea la trecerea de la zi la noapte;
@@ -24,6 +25,8 @@ Surse/Baum/harta.txt), ca în Actul 1:
 - fundalul după un semn al poveștii („fundal_dupa=<semn>|<petic zi>|<petic noapte>|<x>,<y>”): cel de la „fundal=”, cu câte
   un petic pus peste el la mărimea lui mare, cu colțul din stânga sus la (x, y): fundal_<semn>.png și
   fundal_<semn>_noapte.png (harta sectorului, cu podul liber); peticele, ca imagini întregi, nu se văd prin margini;
+- noaptea hărților mari („noapte_albastra=”, „arde=”, „stinge=”, „lizibil=”, „geamuri=”) și un defect pictat, acoperit
+  („curata=”): Tools/img/noapte_harti.py;
 - prim-planul („primplan=<x,y x,y ...>”, câte un poligon pe rând, 0..1; în Actul 1 „primPlan”): bucățile acelea din
   fiecare fundal, ca să fie desenate din nou peste personaje (femeia de la masa din față, stâlpul cerdacului);
 - cât un decupaj lipsește („decupaj_ascuns=<id>|<de la>|<până la>”), varianta de fundal a acelorași ore rămâne
@@ -44,6 +47,9 @@ import sys
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import noapte_harti   # noqa: E402
 
 W, H = 1920, 1080
 MAX_SCARA = 2.0
@@ -173,14 +179,33 @@ def peste(sus, jos):
 
 
 def stralucire(alfa, scara):
-    """Ca drop-shadow(0 0 2px #fff) drop-shadow(0 0 14px rgba(255,214,120,0.95)) din Actul 1, fără piesa însăși."""
+    """Ca drop-shadow(0 0 2px #fff) drop-shadow(0 0 14px rgba(255,214,120,0.95)) din Actul 1, fără piesa însăși. Sub
+    piesă rămâne doar o margine de 3 pixeli: cât se topește ziua în noapte, piesa e pe jumătate transparentă, iar albul
+    de sub ea s-ar vedea prin ea, ca o pată."""
     a = alfa[..., None]
     alb = gauss(a, 2 * scara)
     unit = a + alb * (1 - a)
     aur = gauss(unit, 14 * scara) * 0.95
     jos = np.concatenate([np.broadcast_to(np.array(AURIU, np.float32), aur.shape[:2] + (3,)), aur], -1)
     sus = np.concatenate([np.ones(alb.shape[:2] + (3,), np.float32), alb], -1)
-    return peste(sus, jos)
+    img = peste(sus, jos)
+    r = max(1, round(3 * scara))
+    sub = cv2.erode((alfa > 0.98).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+    img[..., 3:4] *= 1 - gauss(sub.astype(np.float32)[..., None], scara)
+    return img
+
+
+def la_marimea_ecranului(alfa, scara):
+    """Forma unei piese, câți pixeli are pe ecran (cel mult; niciodată mărită), cu laturile împărțite la patru: strălucirea
+    ei e o pată moale, deci mai mult nu se vede, iar așa Unity o poate comprima (altfel ține de vreo zece ori mai mult pe
+    placa video). Colțul din stânga sus rămâne pe loc. Întoarce forma și scara ei."""
+    s = max(scara, 1.0)
+    h, w = (int(math.ceil(v / s / 4) * 4) for v in alfa.shape)
+    if s > 1:
+        alfa = cv2.GaussianBlur(alfa, (0, 0), 0.35 * s)
+        M = np.float32([[s, 0, (s - 1) / 2], [0, s, (s - 1) / 2]])
+        return cv2.warpAffine(alfa, M, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP), 1.0
+    return np.pad(alfa, ((0, h - alfa.shape[0]), (0, w - alfa.shape[1]))), scara
 
 
 def redimensioneaza(img, w, h):
@@ -275,7 +300,7 @@ def main():
 
     fundaluri = []
     for cale in spec['fundal'][0].split('|'):
-        img = incarca(os.path.join(radacina, cale))
+        img = noapte_harti.curata(incarca(os.path.join(radacina, cale)), spec)
         if img.shape[:2] != (H, W):
             img = redimensioneaza(img, W, H)
         img[..., 3] = 1.0
@@ -284,6 +309,8 @@ def main():
         nt = fundaluri[0].copy()
         nt[..., :3] *= np.float32([1 - 0.65 + 0.65 * 40 / 255, 1 - 0.65 + 0.65 * 60 / 255, 1 - 0.65 + 0.65 * 135 / 255])
         fundaluri.append(nt)
+    if len(fundaluri) > 1:
+        fundaluri[1] = noapte_harti.noaptea(fundaluri[1], spec)
     sufixe = ['', '_noapte']
     nume_fundal = ['fundal', 'fundal_noapte'][:len(fundaluri)]
     ore_fundal = [None] * len(fundaluri)
@@ -307,13 +334,13 @@ def main():
         f = linie.split('|')
         x, y = (int(v) for v in f[3].split(','))
         for sufix, petic, sursa in zip(sufixe, f[1:3], spec['fundal'][0].split('|')):
-            img, p = incarca(os.path.join(radacina, sursa)), incarca(os.path.join(radacina, petic))
+            img, p = noapte_harti.curata(incarca(os.path.join(radacina, sursa)), spec), incarca(os.path.join(radacina, petic))
             loc = img[y:y + p.shape[0], x:x + p.shape[1]]
             loc[..., :3] += (p[..., :3] - loc[..., :3]) * p[..., 3:4]
             if img.shape[:2] != (H, W):
                 img = redimensioneaza(img, W, H)
             img[..., 3] = 1.0
-            fundaluri.append(img)
+            fundaluri.append(noapte_harti.noaptea(img, spec) if sufix else img)
             nume_fundal.append(f'fundal_{f[0]}{sufix}')
             ore_fundal.append(None)
 
@@ -425,8 +452,9 @@ def main():
             sus -= m / scara
             img = benzi_pe(img, sus, scara, benzi, tranzitie)
             scrie(pid + sufix, img, stanga, sus, scara)
-            if sufix == '':
-                scrie(pid + '_contur', stralucire(img[..., 3], scara), stanga, sus, scara)
+            if sufix in ('', '_noapte'):                       # noaptea piesa e altă imagine, puțin mai mică: strălucirea ei
+                forma, sc_forma = la_marimea_ecranului(img[..., 3], scara)
+                scrie(pid + sufix + '_contur', stralucire(forma, sc_forma), stanga, sus, sc_forma)
 
     # cu cine se poate vorbi are contur pe forma lui (contur_oameni.py)
     from contur_oameni import contur_om, vorbitori
@@ -447,19 +475,20 @@ def main():
     for linie in spec.get('contur', []):
         lid, puncte = linie.split('|')
         p = [tuple(float(c) for c in q.split(',')) for q in puncte.split()]
-        scara = 2.0
+        k = 2                                                   # tras de două ori mai mare, scris la mărimea de pe
         xs, ys = [q[0] * W for q in p], [q[1] * H for q in p]
         m = 40
         st, su = min(xs) - m, min(ys) - m
-        w, h = int((max(xs) + m - st) * scara), int((max(ys) + m - su) * scara)
-        masca = Image.new('F', (w, h), 0.0)
+        w, h = (int(math.ceil(v / 4) * 4) for v in (max(xs) + m - st, max(ys) + m - su))   # ecran (la_marimea_ecranului)
+        masca = Image.new('F', (w * k, h * k), 0.0)
         d = ImageDraw.Draw(masca)
-        pts = [((a - st) * scara, (b - su) * scara) for a, b in zip(xs, ys)]
-        d.line(pts + [pts[0]], fill=0.95, width=int(7 * scara), joint='curve')
-        a = gauss(np.asarray(masca, np.float32)[..., None], 5 * scara)
+        pts = [((a - st) * k, (b - su) * k) for a, b in zip(xs, ys)]
+        d.line(pts + [pts[0]], fill=0.95, width=7 * k, joint='curve')
+        a = gauss(np.asarray(masca, np.float32)[..., None], 5 * k)
+        a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)[..., None]
         a = a + a * (1 - a)                                     # feMerge: estomparea de două ori, una peste alta
         img = np.concatenate([np.broadcast_to(np.array(CONTUR, np.float32), a.shape[:2] + (3,)), a], -1)
-        scrie('contur_' + lid, img, st, su, scara)
+        scrie('contur_' + lid, img, st, su, 1.0)
 
     def scrie_asezare():
         with open(os.path.join(iesire, 'asezare.txt'), 'w', encoding='utf-8', newline='\n') as f:

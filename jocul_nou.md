@@ -176,7 +176,7 @@ Propus de Claude:
   - 4,5 credite (poarta).
 - **Făcute: câmpurile, moara și pădurea** (18 decembrie 2026; autorul nu le-a văzut încă). Detaliile sunt în `Surse/Baum/README.md`.
   - **Câmpurile**: Issem la plug dimineața, grâul în vânt.
-  - **Moara**: aripile se învârt (imaginea fără aripi, făcută cu Seedream, și aripile decupate peste ea).
+  - **Moara**: aripile se învârt (imaginea fără aripi, făcută cu Seedream, și aripile decupate peste ea). Din 26 decembrie 2026 sunt decupate după un contur tras pe desen: nu mai duc cu ele stuf și zid.
   - **Pădurea**:
     - raze de soare cu praf, frunze și licurici;
     - adâncul pădurii;
@@ -211,7 +211,9 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - numele locului sus la mijloc, butoanele pătrate dreapta-sus, „Înapoi” jos în dreapta.
   - **Calendarul, provizoriu** (de hotărât de autor): lunile vechi românești, câte 30 de zile; jocul începe pe 15 Brumărel, anul 1112, iar ziua 1 e luni.
   - **Cerut de autor**: fără lumini seara la geamurile caselor; rămân doar la tavernă.
-    - La fel pe hărțile mari (vine la pasul 5_04; **propus de Claude**): noaptea lor va fi la fel de albastră ca a satelor. La Rast arde doar hanul, până la 23, iar pe harta Aldenorului, câte o luminiță în fiecare sat, a hanului. Orașele cu ziduri au mai multe.
+    - La fel pe hărțile mari (făcut, 26 decembrie 2026, în tura de noapte; **propus de Claude**): noaptea lor e acum la fel de albastră ca a satelor. La Rast arde doar hanul, până la 23, iar pe harta Aldenorului, câte o luminiță în fiecare sat, a hanului. Orașele cu ziduri au mai multe.
+    - **Pe harta Aldenorului** nimic nu mai acoperă numele pictate: ceasul și zilele convoiului stau mai jos, iar notița de sub monede nu se vede acolo. Pe hărți se mișcă încet fumul și umbrele norilor; doar Sectorul 7 își arată granița fără mouse (făcut, 26 decembrie 2026; **propus de Claude**).
+    - **Noaptea, casa de sub mouse** are strălucirea ei, făcută din imaginea de noapte. Înainte se vedea o margine albă, zdrențuită (făcut, 26 decembrie 2026).
   - **Harta sectorului, făcută** (`Surse/Sector7/README.md`): o ilustrație nouă a sectorului lui Baum (acum Sectorul 7), ziua și noaptea, deasupra hărții satului.
     - Indicatorul cu fața lui Vale și cardul fiecărui loc: zile și ore de drum, nopți în tabără, rații.
     - Pe drum: drumul punctat cu un cort la fiecare noapte, ora care curge, rațiile mâncate la tabără, replicile grupului.
@@ -527,7 +529,7 @@ Decis de autor:
   - Detaliile: `Surse/Fundaluri/Trecere/README.md`.
   - **În joc** (făcut, 26 decembrie 2026, în tura de noapte; **cerut de autor**, 23 decembrie; cum, **propus de Claude**, cifrele PROVIZORII): pe drumul văzut de aproape, grupul trece prin pictura dintre cele două locuri, în ambele sensuri și la orice oră. Calcă în locul nou la ora la care se schimbă și pe hartă. Un loc de sub trei ore, prins între altele două, n-are treceri, iar granița de după tabăra din seara asta se trece dimineața.
 - **Lumina, cerul și umbrele** (făcut, 26 decembrie 2026, în tura de noapte; **cerute de autor**, 24 decembrie: seara, ora nopții, cerul pe ploaie, fundalurile drumului; cum, **propus de Claude**, cifrele PROVIZORII):
-  - **un singur tabel de ore** pentru sate, hărți, drum și lupte (`Assets/Scripts/Lumina/OreleZilei.cs`): amiaza ține de la 13:00 până la 16:00, seara e deplină la 18:30, apoi vine amurgul. Noaptea pictată a satelor și a hărților vine la 20:45, în două secunde, și pleacă la 5:15; pe drum se întunecă treptat, până la 22:00;
+  - **un singur tabel de ore** pentru sate, hărți, drum și lupte (`Assets/Scripts/Lumina/OreleZilei.cs`): amiaza ține de la 13:00 până la 16:00, seara e deplină la 18:30, apoi vine amurgul. Noaptea pictată a satelor și a hărților vine la 20:45, în două secunde, și pleacă la 5:15; de la 20:45 și cardul ceasului spune „noaptea” (înainte, de la 21:30); pe drum se întunecă treptat, până la 22:00;
   - **seara** are peste tot tenta Actului 1, pe oameni și pe pământ;
   - **cerul ploii**: norii pictați acoperă cerul, pe drum, în lupte și în sate, iar lumina e mai rece și mai egală;
   - **umbre sub tălpi** pentru toți cei care merg, iar ziua și umbra soarelui, lungă dimineața și seara;

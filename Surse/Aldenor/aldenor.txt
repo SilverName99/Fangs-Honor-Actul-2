@@ -14,6 +14,38 @@
 
 fundal=Surse/Aldenor/aldenor.png
 noapte_din_zi=1
+# peste tentă, noaptea Actului 1 (Tools/img/noapte_harti.py; Claude, 25 decembrie 2026): mai albastră și mai închisă, ca a
+# Baumului, cu gura minei din Kor, poarta Caldrathului și farul din Solmar arzând, iar numele pictate puțin luminate, ca
+# să se citească. Orașele au luminițe: felinare, făclii, hanuri. Într-un sat arde una singură, a hanului, cum a cerut
+# autorul pentru Baum (18 decembrie 2026: fără lumini la geamurile caselor). Castelul de pe stâncă, de la apus de Baum,
+# rămâne stins.
+noapte_albastra=0.8|1.5|0.4
+arde=755,329,24 1341,215,22 281,835,20
+lizibil=1.35|960,38,425,36 187,323,112,26 784,269,42,18 1536,165,98,22 738,554,82,20 1608,671,46,18 1840,419,78,36
+# Altaris: orașul dintre ziduri, castelul, domul
+geamuri=70|0.75|240,640 270,605 330,580 400,565 490,558 580,566 660,582 720,608 748,640 715,668 650,690 570,702 490,705 410,702 330,690 265,668
+geamuri=10|0.9|428,585 520,580 522,615 428,622
+geamuri=4|0.9|534,612 580,612 580,632 534,632
+# Caldrath
+geamuri=42|0.85|1232,170 1258,150 1300,130 1330,105 1370,105 1392,140 1400,160 1430,150 1436,180 1480,190 1484,212 1405,222 1320,214 1236,218
+# farul și cetatea portului, la Solmar
+geamuri=1|1.7|277,830 286,830 286,838 277,838
+geamuri=9|0.75|225,870 350,870 350,915 225,915
+# orașele cu zid: la Marginea Sylvarethului, în Valea de sub Caldrath, în Inima regatului
+geamuri=12|0.8|440,380 558,370 558,402 440,402
+geamuri=10|0.8|1305,480 1392,480 1392,512 1305,516
+geamuri=14|0.8|1000,832 1160,820 1160,878 1010,872
+# mina din Kor: felinarele de pe schele
+geamuri=4|0.7|660,290 750,285 800,320 800,335 660,350
+# satele, câte o luminiță: Sylvareth și Solmar; de sub Kor; Valea de sub Caldrath; Inima regatului; Baum; hanul din Rast
+geamuri=*|0.9|530,256 467,295 329,455 183,742 467,891
+geamuri=*|0.9|783,424 768,457 867,436 678,472 754,497 843,527
+geamuri=*|0.9|1041,342 1313,448 1431,444 1260,473 1447,503
+geamuri=*|0.9|683,793 917,714 831,792 1188,766
+geamuri=*|0.9|1575,715 1343,742
+# focurile orcilor, în stepă
+geamuri=2|0.8|1814,332 1870,332 1870,350 1814,350
+geamuri=2|0.8|1814,528 1870,528 1870,546 1814,546
 
 loc=sector7|Sectorul 7 · Baum|sector
 # celelalte sectoare (numele, PROVIZORII, propuse de Claude; jocul_nou.md spune doar „Sectorul 1, 2, 3...”) și
@@ -38,3 +70,19 @@ contur=altaris|0.4286,0.5898 0.4202,0.6284 0.3958,0.6633 0.3578,0.6909 0.3099,0.
 
 # cât strălucesc contururile fără mouse, ziua și noaptea: puțin, ca harta să rămână curată
 repaus=0.1|0.06
+# în afară de Sectorul 7, singurul în care se poate intra
+repaus_loc=sector7|0.4|0.3
+
+# viața hărții (formatul: Surse/Baum/harta.txt; la fum, mărimea la urmă; propus de Claude, 25 decembrie 2026): fum peste cel
+# pictat (Kor, câteva sate, orcii din stepă), farul care pâlpâie, umbre de nori care trec încet. Fără „ceata=”: pictura
+# o are pe a ei, iar una care trece ar șterge numele pictate și culorile (încercat în joc, 26 decembrie 2026)
+fum=703|262|vatra|0|24|0.45
+fum=325|441|vatra|5.5|23.5|0.25
+fum=786|407|vatra|5.5|23.5|0.25
+fum=1306|435|vatra|5.5|23.5|0.25
+fum=687|777|vatra|5.5|23.5|0.3
+fum=1128|826|vatra|5.5|23.5|0.3
+fum=1868|328|vatra|0|24|0.4
+fum=1852|522|vatra|0|24|0.4
+lumina=281|834|70|17.5|7|0.35|0|0
+nori=0.16|5

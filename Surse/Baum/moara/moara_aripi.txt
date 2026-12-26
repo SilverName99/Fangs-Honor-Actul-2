@@ -1,5 +1,5 @@
 # Scris de Tools/img/moara_zona.py: butucul pe imaginea de 1920×1080, A (pixeli de ecran pe pixel al
 # crucii, pe rânduri: aripile sunt văzute din față) și grade pe secundă
-butuc=960|326
+butuc=960|330
 A=1|0|0|1
 viteza=10

@@ -28,7 +28,7 @@ namespace FangsHonor.Sat
         static readonly (float de, string nume, string pana, Color culoare)[] k_Parti =
         {
             (5f, "dimineața", "dimineața", new Color(0.95f, 0.83f, 0.52f)), (11f, "ziua", "la amiază", new Color(0.93f, 0.68f, 0.26f)),
-            (17f, "seara", "seara", new Color(0.79f, 0.42f, 0.17f)), (21.5f, "noaptea", "la noapte", new Color(0.17f, 0.2f, 0.4f)),
+            (17f, "seara", "seara", new Color(0.79f, 0.42f, 0.17f)), (OreleZilei.VineNoaptea, "noaptea", "la noapte", new Color(0.17f, 0.2f, 0.4f)),
         };
         const float k_Seara = 17f;
 

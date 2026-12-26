@@ -54,6 +54,10 @@ Credite: 6 pe prima încercare (din cele 20 ale hărții sectorului, 18,75 folos
 
 `python Tools/img/sat_imagini.py Surse/Sector7/sector.txt Assets/Art/Sector7` face fundalul de zi și de noapte (1920×1080) și strălucirea fiecărui loc.
 
+**Noaptea, mai albastră** (pasul V1, 25 decembrie 2026; propus de Claude): imaginile de aici rămân cum sunt, iar scriptul de mai sus le trece prin `Tools/img/noapte_harti.py`, cu rândurile de sub `fundal=` din `sector.txt`. Noaptea iese la fel de albastră ca a Baumului și a Rastului, cu focurile, felinarele și taverna lăsate calde (`arde=`), și la fel pe harta cu podul liber. Geamurile caselor sunt stinse, cum a cerut autorul pentru Baum (18 decembrie 2026): cel de lângă poartă, cel de sus al fierăriei și vitraliul, pictate aprinse, se sting (`stinge=`), iar la Rast ard doar geamurile de jos ale hanului (`fereastra=`), de la 17:30 până la 23. Castelul rămâne stins. Tot acolo e acoperită dunga albastră rămasă din generare pe turnul castelului.
+
+**Viața hărții** (`fum=`, `lumina=`, `pasari=`, `nori=`, `ceata=`): aceleași rânduri ca pe harta Baumului, cu fumul mai mic (ultima cifră). Fără mouse, locurile nu mai strălucesc (`repaus=0|0`): numele lor spun unde se poate apăsa.
+
 **Contururile locurilor le trage autorul** (cerut de el), în pagina de contururi:
 
 ```

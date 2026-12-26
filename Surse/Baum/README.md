@@ -37,7 +37,8 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
 - **Ca în Actul 1**: harta goală, cu piesele puse după `harta.json` (mijlocul de jos, înălțimea din ecran), cele mai de
   jos în față, moara peste toate. Estomparea de jos e făcută direct în imagini, după rândurile de ecran pe care le
   acoperă fiecare (trei benzi, ca `backdrop-filter` din Actul 1). La mouse, piesa are marginea albă și strălucirea
-  aurie din Actul 1. Pădurea și Marginea satului au doar contur, care strălucește puțin și fără mouse.
+  aurie din Actul 1; noaptea, pe cea făcută din imaginea ei de noapte, care e puțin mai mică. Pădurea și Marginea
+  satului au doar contur, care strălucește puțin și fără mouse.
 - **Starea**: acoperișul casei reparat, piața fără prizonier, taverna plină și luminată 23–2.
 - **Poarta liberă** (Claude): piesa Actului 1 editată cu Seedream 5.5, fără steagurile cu craniu, fără oase și fără
   craniul de bou, cu porțile deschise. Două variante de zi (s-a ales cea cu porțile deschise), apoi cea de noapte după
@@ -235,6 +236,7 @@ Imaginile și personajele sunt de pe site-ul Actului 1 (`act1_zona.py`), în `ca
 - **Moara**:
   - aripile se învârt. Seedream 5.5 a făcut imaginea fără aripi, ziua și noaptea, pusă exact peste cea veche;
   - `Tools/img/moara_zona.py` decupează aripile din imaginea Actului 1, iar `moara=` le rotește peste turn. Noaptea, aripile sunt prea aproape de cerul nopții, deci se ia conturul de zi cu culorile de noapte;
+  - din 26 decembrie 2026, aripile sunt decupate după contururile din `moara/aripi_contur.txt`. Înainte duceau cu ele bucăți de stuf și de zid și aveau o gaură în butuc. Vârfurile celor două aripi de sus, tăiate de marginea picturii, sunt întregite, iar centrul în jurul căruia se învârt e chiar discul;
   - lanurile se mișcă în vânt și făina plutește în ușa deschisă. Ușa morii (fără imagine în Actul 1) nu e pusă.
 - **Pădurea**:
   - praful în razele de soare, frunzele arțarilor, licurici pe potecă și ceața dintre copaci;
@@ -270,6 +272,7 @@ A doua hartă, ca în Actul 1: `marginea.txt`, cu harta, piesele și contururile
   - noaptea casa e încuiată, cu gândul din Actul 1.
 - **Coliba ierbăresei**:
   - ierburile de sub streașină se leagănă, iar din horn iese fum;
+  - noaptea Actului 1 e altă redare, cu ușa și hornul mutate cu 12–42 de pixeli. Din 26 decembrie 2026 e pusă exact peste zi (`coliba_zona_noapte_aliniata.png`, făcută cu `aliniaza.py`), deci conturul stă pe ușă, iar cele cinci mănunchiuri de ierburi se leagănă întregi;
   - înăuntru, Morwen e printre ierburi 5–23 și Lina o ajută 14–18. Arde vatra, ceaunul aburește și pâlpâie felinarul și lumânările;
   - noaptea e încuiată.
 - **Cocioaba lui Jarek**:

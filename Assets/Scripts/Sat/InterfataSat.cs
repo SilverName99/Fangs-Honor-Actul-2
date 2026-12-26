@@ -471,6 +471,7 @@ namespace FangsHonor.Sat
             // without Kaia's map, its icon is dim
             if (cuHarta && m_HartaGrup != null) m_HartaGrup.alpha = m_HudAscuns ? 0f : AlfaHarta;
             if (cuHarta && spre == "sector" && !Povestea.Are(SemnHartaSectorului)) m_HartaFisa = "N-ai încă harta împrejurimilor: o are Kaia.";
+            LasaNumeleHartii();
         }
 
         /// <summary>The band with the name at the top (the road hangs its day under it: <see cref="TitluDrum"/>).</summary>

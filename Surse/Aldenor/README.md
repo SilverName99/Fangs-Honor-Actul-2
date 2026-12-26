@@ -46,7 +46,7 @@ Harta mare a regatului, cerută de autor (18 decembrie 2026): de pe harta sector
 
 **Hotarele** sectoarelor 1–5 și 7 le-a tras autorul, în pagina de mai jos (18 decembrie 2026), și sunt acum în `aldenor.txt`. Sectorul 6 l-a lăsat liber: valea de deasupra lui Baum, de sub Caldrath, cu cetatea mică și cele două sătuce. Claude l-a trasat pe hotarele vecinilor (3, 4, 5 și 7, cu colțurile lor), iar autorul l-a potrivit apoi: spre apus, până în strunga dintre Kor și Caldrath, iar la răsărit, pe munți.
 
-Fiecare se aprinde sub mouse, cu fișa lui (`Surse/Baum/program.txt`). Doar Sectorul 7 se deschide; celelalte arată „Încă nu se poate intra”. Fără mouse, contururile abia se văd (`repaus=` în `aldenor.txt`).
+Fiecare se aprinde sub mouse, cu fișa lui (`Surse/Baum/program.txt`). Doar Sectorul 7 se deschide, iar să te uiți pe harta lui nu ia timp; celelalte arată „Încă nu se poate intra”. Fără mouse, contururile abia se văd (`repaus=` în `aldenor.txt`), în afară de al Sectorului 7.
 
 **Hotarele le trage autorul** în pagina de contururi:
 
@@ -67,7 +67,11 @@ Numele sunt pictate pe hartă, ca în Codex (decis de autor în Actul 1): ALDENO
 
 Soldul a scăzut de la 1051,5 la 1021,5, cu cele 2 credite ale hărții sectorului.
 
-**Noaptea** e tenta de noapte a Actului 1, făcută din zi (`noapte_din_zi=1`), pentru că harta e una singură.
+**Noaptea** e tenta de noapte a Actului 1, făcută din zi (`noapte_din_zi=1`), pentru că harta e una singură. Peste ea vine noaptea hărților mari (pasul V1, 25 decembrie 2026; propus de Claude; `Tools/img/noapte_harti.py`): mai albastră, cu numele pictate puțin luminate. Orașele cu ziduri au luminițe (`geamuri=`, câte un poligon pentru fiecare). Într-un sat arde una singură, a hanului, cum a cerut autorul pentru Baum (18 decembrie 2026: fără lumini la geamurile caselor). Ard gura minei din Kor, poarta Caldrathului și farul din Solmar. Castelul de pe stâncă, la apus de Baum, rămâne stins.
+
+**Viața hărții** (`fum=`, `lumina=`, `nori=`): fum peste cel pictat, farul care pâlpâie și umbre de nori care trec încet. Ceață care trece nu are: în joc ștergea numele pictate și culorile, iar pictura o are pe a ei. Conturul Sectorului 7 se vede și fără mouse (`repaus_loc=`): e singurul în care se poate intra.
+
+Peste numele pictate nu stă nimic din interfață (`InterfataSat.HartaMare.cs`): zilele convoiului coboară sub CALDRATH, cadranul cu ora, puțin mai mic, sub ele, iar bilețelul cu pasul de acum, care stătea peste SYLVARETH, nu se vede aici.
 
 **Sectorul 7**, al lui Baum, are conturul tras de autor (`contur=sector7` în `aldenor.txt`). Primul l-a desenat cu roșu pe harta mare, într-o imagine trimisă de el; al doilea, în pagina de contururi. E la capătul de răsărit al drumului mare, sub Munții Străjii. Sub mouse, conturul se aprinde și fișa spune al cui e. Un clic pe el, sau iconița cu harta zonei, duce înapoi pe harta sectorului.
 

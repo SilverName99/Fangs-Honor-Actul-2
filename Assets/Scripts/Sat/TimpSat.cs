@@ -80,6 +80,6 @@ namespace FangsHonor.Sat
 
         /// <summary>The name of the part of the day, as the village talks about it.</summary>
         public static string Moment(float ora) =>
-            ora >= 5f && ora < 11f ? "dimineața" : ora >= 11f && ora < 17f ? "la amiază" : ora >= 17f && ora < 21.5f ? "seara" : "noaptea";
+            ora >= 5f && ora < 11f ? "dimineața" : ora >= 11f && ora < 17f ? "la amiază" : ora >= 17f && ora < OreleZilei.VineNoaptea ? "seara" : "noaptea";
     }
 }

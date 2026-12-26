@@ -21,7 +21,8 @@
 # sector_start=<locul unde e grupul la început>
 # sector_loc=<id>|<x>|<y>|<nodul drumului unde se ajunge în el>|<ce scrie despre el>|<unde stă numele: x,y>|<mic>
 #            (x, y) = unde stă indicatorul cu Vale, deasupra locului; fără loc pentru nume, sub indicator;
-#            „mic” = un loc mai mic: numele lui, mai mic și mai stins, se aprinde sub mouse
+#            „mic” = un loc mai mic: numele lui, mai mic și mai stins, se aprinde sub mouse. Podul: pe malul dinspre Baum,
+#            în fața barierei, unde se oprește grupul (acolo e și nodul pod_piatra)
 # sector_loc_dupa=<id>|<semnul poveștii>|<ce scrie despre el după ce semnul e pus>|<imaginea de pe cardul lui>
 #            (podul, după ce cade bariera, apoi garnizoana; ultimul semn pus câștigă; fără text, rămâne cel dinainte;
 #            fără imagine, cea cu numele semnului din Resources/Locuri, dacă este)
@@ -37,6 +38,33 @@ fundal=Surse/Sector7/sector_zi.png|Surse/Sector7/sector_noapte.png
 # harta după un semn al poveștii: fundal_dupa=<semn>|<petic zi>|<petic noapte>|<x>,<y> (colțul din stânga sus, pe imaginea
 # de la fundal=): podul de piatră fără garnizoană, cu palisada goală și drumul deschis (Surse/Sector7/pod/LIBER.md)
 fundal_dupa=pod_liber|Surse/Sector7/pod/liber_zi.png|Surse/Sector7/pod/liber_noapte.png|1252,1328
+# Tools/img/noapte_harti.py (Claude, 25 decembrie 2026): dunga albastră rămasă din generare pe turnul castelului,
+# acoperită cu piatra din jur; noaptea, la fel de albastră ca nopțile Baumului și ale Rastului, cu focurile și felinarele
+# pictate lăsate calde (tabăra Kaiei, forja, felinarul fierăriei, taverna, torțele porții, felinarul contrabandistului,
+# fortul, garnizoana de la pod) și cu geamurile caselor stinse, cum a cerut autorul pentru Baum (18 decembrie 2026): cel
+# din casa de lângă poartă, cel de sus al fierăriei și vitraliul, pictate aprinse
+curata=655,363.3 662.5,360.4 672.5,356.8 681,355 681,356 675,358.8 670,360.8 662.5,364.3 655.5,364.3
+noapte_albastra=0.8|1.5|0.4
+arde=1163,588,62 1248,772,34 1290,767,11 1372,692,62 1211,830,16 1243,833,16 1589,876,14 1665,455,52 703,758,62
+stinge=1177,747,11 1279,753,10 1229,674,13
+# geamurile de jos ale hanului din Rast, aprinse cât e deschis; restul satului e stins (formatul: Surse/Baum/harta.txt)
+fereastra=125|650|13|13|17.5|23|0.8
+fereastra=146|647|13|14|17.5|23|0.8
+fereastra=193.4|627.4|6|7.5|17.5|22|0.7
+# viața hărții (formatul: Surse/Baum/harta.txt; la fum, mărimea la urmă; propus de Claude, 25 decembrie 2026): fumul se
+# mișcă peste cel pictat (hanul din Rast, casa din pădure, fierăria din Baum, focul orcilor cât stau la pod), noaptea
+# pâlpâie focul Kaiei și al orcilor, ziua trec umbre de nori și câte un stol, dimineața stă ceață în văi
+fum=126|579|vatra|5.5|23.5|0.35
+fum=1263|461|vatra|0|24|0.3
+fum=1243|734|fierarie|6|22|0.3
+fum=706|752|vatra|0|24|0.25|?fara=pod_liber
+lumina=1163|586|120|17.5|7|0.3|0|0
+lumina=706|756|80|17.5|7|0.3|0|0|?fara=pod_liber
+pasari=20|330|6|19.5|7
+nori=0.2|7
+ceata=0.25|5|10.5|380|1040
+# fără strălucire în jurul locurilor cât nu e mouse-ul pe ele: numele spun unde se poate apăsa
+repaus=0|0
 
 loc=baum|Baum|harta
 loc=castel|Castelul de pe stâncă|-
@@ -73,7 +101,7 @@ sector_start=baum
 sector_loc=baum|1360|760|baum|Satul nostru, la capătul de răsărit al drumului mare, sub Munții Străjii. Liber de curând; poarta zidului ridicat de orci stă deschisă.|1395,955
 sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, pe ocolișul spre sătuc.|640,512
 sector_loc=satuc|205|655|satuc_drum|Sătucul cu cai, poșta regelui: grajduri și pășuni pentru cai și zimbraci. Pe drumul mare, peste podul de piatră, e la vreo trei zile și jumătate de Baum; pe ocoliș, la vreo zece. Aici se termină Sectorul 7.|205,770
-sector_loc=pod|612|672|pod_piatra|Podul de piatră de pe drumul mare, la apus de Baum. Orcii au pus aici o garnizoană: țin podul și nu mai lasă pe nimeni să treacă.|600,775
+sector_loc=pod|690|705|pod_piatra|Podul de piatră de pe drumul mare, la apus de Baum. Orcii au pus aici o garnizoană: țin podul și nu mai lasă pe nimeni să treacă.|600,775
 # după ce cade bariera, cu garnizoana încă în palisadă: doar imaginea (focul stins, bariera ruptă); rândul roșu al cardului
 # e în Assets/Scripts/Sat/TextePod.cs. După ce cade garnizoana, harta se schimbă și ea (fundal_dupa=, mai sus). Propus de Claude
 sector_loc_dupa=pod|pod_bariera||pod_liber
@@ -88,6 +116,10 @@ sector_loc=fort|1640|472|fort_poarta|Fosta garnizoană a unchiului Roderick: tur
 sector_loc=turn_tacut|1722|292|turn_tacut|Garnizoana vecină a Străjii, găsită moartă fără nicio rană, cu un an înainte de război. Au ars-o; nimeni n-a aflat ce s-a întâmplat.|1722,356|mic
 sector_loc=trecatoare|1795|522|trecatoare|Drumul peste Munții Străjii, spre Stepele Roșii. Pe aici au venit orcii.|1800,586|mic
 
+# unde stă numele unui loc, dacă nu unde spune rândul lui: sector_nume=<id>|<x,y>. Aici, deasupra locului, nu pe țarcul oilor
+sector_nume=poarta_piatra|790,158
+sector_nume=piatra|990,155
+
 sector_nod=poarta_baum|1225|826
 sector_nod=gard_putred|1325|632
 sector_nod=rascruce_trecatoare|1505|662
@@ -95,7 +127,7 @@ sector_nod=rascruce_fort|1640|585
 sector_nod=fort_poarta|1622|490
 sector_nod=rascruce_vad|900|692
 sector_nod=castel_poarta|672|470
-sector_nod=pod_piatra|600|705
+sector_nod=pod_piatra|690|705
 sector_nod=satuc_drum|250|700
 sector_nod=vad|725|550
 
@@ -107,8 +139,8 @@ sector_drum=baum|rascruce_trecatoare|1360,760 1420,740 1470,700 1505,662|lanuri|
 # și două nopți până la pod, apoi încă o zi, o noapte și o jumătate de zi până la sătuc. Podul îl ține garnizoana
 # orcilor (sector_bariera, mai jos): drumul nu trece de el până nu e învinsă.
 sector_drum=poarta_baum|rascruce_vad|1225,826 1200,828 1160,812 1120,795 1085,775 1060,752 1045,728 1020,708 985,698 935,700 900,692|lanuri|8
-sector_drum=rascruce_vad|pod_piatra|900,692 850,692 800,695 750,700 700,704 645,705 600,705|campie|16.4
-sector_drum=pod_piatra|satuc_drum|600,705 540,704 480,702 420,702 350,701 290,700 250,700|campie|16
+sector_drum=rascruce_vad|pod_piatra|900,692 850,692 800,695 750,700 700,704 690,705|campie|16.4
+sector_drum=pod_piatra|satuc_drum|690,705 645,705 600,705 540,704 480,702 420,702 350,701 290,700 250,700|campie|16
 # ocolișul (decis de autor: ~10 zile, pe la podul ars, poarta de piatră și castelul de pe stâncă): drumul de pe harta
 # soldatului până la poarta de piatră, apoi spre apus, prin dealuri, la castel, la vad și pe malul de nord până la
 # sătuc. Vadul și podul de lemn din sud nu mai sunt drumuri (cele două drumuri ale tutorialului, decis de autor).

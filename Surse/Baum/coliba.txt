@@ -1,12 +1,14 @@
 # Coliba ierbăresei (Actul 1: zona „coliba”): coliba cu mușchi pe acoperiș, ierburile puse la uscat, grădina. Morwen e
 # aici 5–23; noaptea doarme și coliba e încuiată (programul personajelor dat de autor; gândul din Actul 1).
-fundal=Surse/Baum/coliba/coliba_zona.png|Surse/Baum/coliba/coliba_zona_noapte.png
+# noaptea e altă redare, cu ușa, hornul și sacul mutate cu 12–42 de pixeli: e pusă exact peste zi cu Tools/img/aliniaza.py
+# (26 decembrie 2026), ca să se potrivească și conturul ușii, tras pe zi. Cea din Actul 1: coliba_zona_noapte.png
+fundal=Surse/Baum/coliba/coliba_zona.png|Surse/Baum/coliba/coliba_zona_noapte_aliniata.png
 loc=coliba_interior|Coliba ierbăresei|coliba_interior
 contur=coliba_interior|0.4525,0.7467 0.4526,0.4745 0.4472,0.4741 0.4477,0.4457 0.5482,0.4526 0.5493,0.4832 0.5434,0.4844 0.5432,0.7678 0.5380,0.7726 0.5305,0.7686 0.5301,0.7597 0.4737,0.7436 0.4643,0.7506
 blocat=coliba_interior|coliba_interior|Bătrâna Morwen doarme|E întuneric la geam. Bătrâna doarme; mă întorc mâine.
 
-# mănunchiurile de ierburi de sub streașină se leagănă în vânt
-decupaj=ierburi|1190,455 1560,455 1560,610 1190,610
+# mănunchiurile de ierburi de sub streașină se leagănă în vânt: toate cinci, fiecare cu conturul lui, întregi
+decupaj=ierburi|1178,449 1214,449 1213,460 1204,472 1203,488 1208,510 1218,530 1229,552 1229,592 1222,612 1214,628 1201,640 1201,664 1189,664 1172,655 1164,634 1148,624 1138,608 1138,576 1144,555 1143,541 1160,537 1174,522 1182,504 1182,488 1178,470;1249,451 1283,453 1281,466 1274,480 1277,500 1284,522 1294,542 1297,560 1297,600 1292,632 1285,644 1268,642 1263,657 1255,657 1246,638 1232,638 1221,622 1218,590 1224,565 1228,543 1243,530 1253,512 1253,490 1249,470;1319,457 1354,459 1352,472 1346,488 1348,506 1358,526 1370,546 1376,575 1376,612 1366,620 1360,634 1344,628 1335,650 1328,650 1322,628 1312,634 1298,618 1291,592 1294,566 1300,550 1314,538 1322,516 1322,490 1319,472;1404,464 1438,466 1433,480 1431,500 1434,520 1444,540 1456,558 1465,580 1466,602 1458,628 1446,644 1428,646 1420,654 1412,650 1396,642 1382,630 1375,610 1376,588 1386,562 1398,544 1410,522 1408,500 1404,480;1500,505 1524,512 1524,532 1532,550 1544,574 1552,600 1558,632 1550,658 1532,662 1518,668 1512,680 1504,668 1488,668 1480,650 1464,642 1464,612 1472,590 1474,568 1490,554 1500,534 1500,518
 vant=ierburi|0.004|3|0.9
 
 # ---- Viața (Claude) ----

@@ -131,7 +131,7 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 `sat_imagini.py <spec> <folder>` pregătește imaginile unei vederi din sat (harta, o zonă, o cameră) din specificația ei (de ex. `Surse/Baum/harta.txt`), ca în Actul 1:
 - fundalul de zi și de noapte și fiecare piesă, la mărimea ei pe ecran (cel mult dublă);
 - estomparea de jos, făcută direct în imagini, după rândurile de ecran;
-- strălucirea pieselor la mouse și a contururilor fără piesă;
+- strălucirea pieselor la mouse, ziua și noaptea, și a contururilor fără piesă. Sunt scrise la mărimea de pe ecran, cu laturile împărțite la patru: sunt pete moi, deci mai mari nu se văd mai bine, iar așa Unity le comprimă (pe hărți țin de vreo zece ori mai puțin pe placa video);
 - piesele de noapte puse exact peste cele de zi;
 - geamurile luminate, cu forma lor, din harta de noapte.
 - taie prim-planul (`primplan=`), adică bucățile de fundal care stau peste oameni, și lasă întregi variantele de fundal din orele `decupaj_ascuns=` (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude).
@@ -145,6 +145,13 @@ Mai poate face:
 
 Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
+`noapte_harti.py` e chemat de `sat_imagini.py` pentru hărțile mari (a sectorului și a Aldenorului), din rândurile lor (pasul V1, 25 decembrie 2026; propus de Claude):
+- noaptea mai albastră și mai închisă (`noapte_albastra=`), cu focurile (`arde=`) și numele pictate (`lizibil=`) păstrate și cu geamurile caselor, dacă sunt pictate aprinse, stinse (`stinge=`);
+- luminițe în orașe și la hanul fiecărui sat (`geamuri=`), aceleași de fiecare dată;
+- un defect pictat, acoperit cu ce e în jurul lui, ziua și noaptea (`curata=`).
+
+Imaginile din `Surse/` rămân neatinse. Peticele de la `fundal_dupa=` trec prin aceeași noapte.
+
 `sat_efecte.py` face imaginile mici ale satului:
 - fumul, lumina caldă, umbra de sub un om, umbra norului;
 - o pasăre în zbor (3 poziții), un liliac (2);
@@ -154,7 +161,7 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `moara.py` desparte aripile morii de turn și face crucea întreagă a aripilor, văzută din față, din aripa cea mai curată. Scrie și transformarea planului, ca aripile să se învârtă în perspectiva desenului.
 
-`moara_zona.py` decupează aripile morii din imaginea zonei morii (Actul 1), după imaginea fără aripi făcută cu Seedream, ca să se rotească peste turn (`moara=` cu piesa `-` în `SatBuilder.cs`). Noaptea ia conturul de zi.
+`moara_zona.py` decupează aripile morii din imaginea zonei morii (Actul 1), ca să se rotească peste turnul din imaginea fără aripi făcută cu Seedream (`moara=` cu piesa `-` în `SatBuilder.cs`). Contururile aripilor, golurile dintre ramă și pânză, brațele și discul din mijloc sunt trase de mână în `Surse/Baum/moara/aripi_contur.txt`; marginea exactă o găsește unealta pe desen. Noaptea aripile au aceeași formă, cu culorile de noapte.
 
 `act1_zona.py <clona Actului 1> <zona> [--peste]` face ciorna unei zone din satul Actului 1: descarcă de pe site imaginile zonei și ale locurilor ei, personajele și piesele de pe hartă (în `Surse/Baum/<zona>/`) și scrie specificațiile vederilor din `locations.json`, `aranjare/` și `npcs.json`, cu sunetul Actului 1 ca notă. Viața se adaugă de mână după ea. Clona Actului 1 e doar citită.
 
@@ -170,7 +177,7 @@ Scrie și `asezare.txt`: unde stă fiecare imagine pe ecran.
 
 `trecatori.py [--proba x.gif]` taie sătenii care se plimbă din foile generate (`Surse/Baum/harta/trecatori_gen_*.png`) și le găsește mersul pentru shaderul `FangsHonor/Mers`: unde se despart picioarele, cât vine fiecare talpă spre mijloc, șoldul și banda picioarelor (`Assets/Art/Baum/Efecte/trecatori.txt`). Cu `--proba`, un GIF cu toți mergând pe loc.
 
-`aliniaza.py original.png editata.png iesire.png` pune o imagine editată de un model (care i-a schimbat proporțiile sau a mutat-o puțin) exact peste originalul ei. Folosește colțurile asemănătoare (ORB) și ignoră părțile schimbate (RANSAC).
+`aliniaza.py original.png editata.png iesire.png` pune o imagine editată de un model (care i-a schimbat proporțiile sau a mutat-o puțin) exact peste originalul ei. Folosește colțurile asemănătoare (ORB) și ignoră părțile schimbate (RANSAC). Merge și pentru o noapte pictată altfel decât ziua ei (coliba ierbăresei): la o imagine întreagă, mutarea scade treptat spre margini, ca să nu rămână o fâșie goală.
 
 `noapte_din_editare.py zi_veche.png noapte_veche.png zi_noua.png noapte_noua.png` face noaptea unei imagini de zi editate, fără o generare nouă (așa s-a mutat poarta lui Baum pe harta Sectorului 7). Unde ziua nouă diferă de cea veche, ia ziua nouă întunecată ca noaptea din jur; culorile sunt învățate din perechea veche, pentru fiecare loc schimbat. În rest rămâne noaptea veche. Flăcările (făcliile) rămân aprinse, cu o lumină caldă în jur.
 
