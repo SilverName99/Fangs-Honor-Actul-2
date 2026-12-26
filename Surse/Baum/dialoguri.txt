@@ -45,9 +45,19 @@ om=marta|Marta||
 om=morwen|Bătrâna Morwen|Ce mai faci, bunico?|
 om=hagen|Bătrânul Hagen||
 # locurile unde se poate face ceva (pregătirea de drum)
+om=apa_casa|Butoiul cu apă||-|Pleacă
 om=moara_lucru|Moara||-|Pleacă
 om=magazia|Magazia orcilor||-|Pleacă
 om=vanatoare|Urmele de pe potecă||-|Pleacă
+
+# ======================================================================== cartoanele dinaintea camerei
+# La „Joc nou”, patru cartoane pe ecran negru, înaintea camerei lui Vale (PROVIZORIU, propus de Claude): unde și când
+# suntem. Le arată Assets/Scripts/Sat/CartoaneInceput.cs, câte unul; <br> = rând nou. Vorbește Vale. Fără nimic din vis.
+=== cartoane sfarsit
+-: Mă cheamă Vale Lightfinder. Sunt din Baum, un sat de plugari la capătul de răsărit al drumului mare.<br><br>De aici până la capitală sunt treizeci de zile călare.<br>Eu n-am văzut-o niciodată.
+-: Primăvara trecută au venit orcii. Oamenii satului, care țineau mai des în mână coasa decât sabia, le-au ieșit înainte la copacul mare. Douăzeci și trei n-au mai venit acasă. Printre ei, tata.<br><br>O jumătate de an am plătit taxa și ne-am uitat în pământ.
+-: Acum câteva zile ne-am ridicat. Poarta e iar a noastră.<br><br>Dar nu cu mult înainte am văzut de pe deal, noaptea, un convoi al orcilor trecând pe drumul mare, spre capitală: căruțe grele, care duceau cuști mari.<br><br>Merge încet. Dar merge.
+-: În noaptea asta împlinesc douăzeci și șase de ani.<br><br>Toată lumea știe că la vârsta asta, în unii oameni se trezește darul dragonilor. În cei mai mulți nu se trezește nimic.<br><br>Mă culc devreme.
 
 # ======================================================================== trezirea (începutul actului)
 # Vale se trezește în camera lui, după visul cu Osaryon (decis de autor). Visul însuși vine mai târziu (un filmuleț).
@@ -60,6 +70,7 @@ vale (gând): Și cu Kaia, cât mai e în pădure. Ea știe drumurile mai bine d
 -> sfarsit
 
 # ======================================================================== Fratele Elian
+# Grupul pornește doar cu Vale: Fratele Elian și Finn intră fiecare la sfârșitul discuției lui (propus de Claude).
 start=elian|fara=vorbit_elian|elian_trezire
 start=elian||elian_salut1,elian_salut2
 
@@ -81,14 +92,13 @@ elian: E clipa în care se trezește darul dragonilor. Li se întâmplă foarte 
 -> elian_altaris
 
 === elian_altaris
-elian: Acum mergem la Altaris. Acolo e Cercul Luminii: ei știu ce urmează după o trezire. Te duc eu la ei.
+elian: Acum mergi la Altaris. Acolo e Cercul Luminii: ei știu ce urmează după o trezire.
 vale (gând): Tot acolo mă trimite și dragonul.
 vale: Într-acolo merge și convoiul orcilor, frate Elian. Cineva trebuie să le dea de veste celor din oraș.
-elian: Atunci ducem și vestea asta.
-elian zambet: Lui Finn spune-i tu. Nu-l ține nimeni acasă: un oraș mare are multe lacăte.
-vale: Când plecăm?
-elian: Când ești gata. Strânge merinde pentru drum: câte o rație pe zi de fiecare om. Dar nu zăbovi, Vale. Convoiul nu se oprește să ne aștepte.
-! semn=vorbit_elian
+elian: Atunci duci și vestea asta. Dar nu zăbovi: convoiul nu se oprește să aștepte pe nimeni.
+elian: Strânge merinde pentru drum: câte o rație pe zi de fiecare om. Mama ta coace dimineața, iar Issem plătește munca în pâine.
+elian zambet: Strânge și pentru mine. Merg cu tine, Vale. La Cerc te duc eu.
+! grup=+Fratele Elian;semn=vorbit_elian
 
 === elian_salut1
 elian: Pace ție, Vale.
@@ -153,7 +163,7 @@ kaia: Vreo zece zile până la sătuc, în loc de trei și jumătate. Mai lung, 
 
 === kaia_strajeri sfarsit
 kaia trist: Nu pot. Șoimul a adus o scrisoare de la Străjeri: pădurile tăcute, animalele moarte fără nicio rană, care nu putrezesc. Au nevoie de mine la hotar.
-kaia zambet: Ne mai vedem, Vale. Sunt sigură de asta. Și ai grijă de Finn: e mai curajos decât e bine pentru el.
+kaia zambet: Ne mai vedem, Vale. Sunt sigură de asta. Iar dacă vine și Finn, ai grijă de el: e mai curajos decât e bine.
 -: Kaia își ia glaive-ul și fluieră scurt. Ember se ridică de lângă foc, iar amândoi pornesc spre răsărit, printre copaci.
 ! semn=kaia_plecata
 
@@ -165,7 +175,7 @@ start=miriam||miriam_salut1,miriam_salut2
 miriam: Te-ai trezit. Ai strigat prin somn azi-noapte, știi? Am stat lângă ușa ta până te-ai liniștit.
 vale trist: Un vis, mamă. A trecut. Dar trebuie să plec la Altaris: convoiul orcilor merge într-acolo, iar ei nu știu nimic.
 miriam trist: Știam că o să vină ziua asta. Tatăl tău avea aceeași privire când pleca.
-miriam: Măcar să nu pleci cu mâna goală. Treci pe la mine dimineața, în bucătărie: îți dau pâine pentru drum.
+miriam: Măcar să nu pleci cu mâna goală. Cât mai ești acasă, vino la mine în fiecare dimineață: îți dau pâine pentru drum. Și umple-ți ploștile din butoi: apa noastră nu costă nimic.
 ! semn=vorbit_miriam
 
 === miriam_salut1
@@ -183,14 +193,21 @@ miriam zambet: Roderick a trecut ieri pe aici. Nu mai miroase a băutură. A bă
 === miriam_vorba2
 miriam: Acoperișul nu mai picură. Bram s-a urcat el însuși să-l repare, cu ciocanul în dinți.
 
-meniu=miriam|Ai pâine pentru drum, mamă?|semn=vorbit_miriam;fara_azi=paine_miriam;ora=6-11||miriam_paine|
+# prima pâine vine cu vorba care învață rația (stiu_ratia); din a doua zi, un rând scurt
+meniu=miriam|Ai pâine pentru drum, mamă?|semn=vorbit_miriam;fara=stiu_ratia;ora=6-11||miriam_paine_prima|
+meniu=miriam|Ai pâine pentru drum, mamă?|semn=stiu_ratia;fara_azi=paine_miriam;ora=6-11||miriam_paine|
+
+=== miriam_paine_prima
+miriam zambet: Uite, două pâini, calde încă. Și o ploscă de apă. Să mi-o aduci înapoi, plosca.
+miriam: O pâine și o ploscă: atât îi trebuie unui om pe zi, la drum. Leagă-le împreună, să nu le cauți seara prin rucsac.
+! obiect=paine:+2,apa:+1;semn=paine_miriam,stiu_ratia
 
 === miriam_paine
-miriam zambet: Uite, două pâini, calde încă. Și o ploscă de apă. Să mi-o aduci înapoi, plosca.
+miriam zambet: Două pâini și plosca plină. Și nu pleca nemâncat, că te cunosc.
 ! obiect=paine:+2,apa:+1;semn=paine_miriam
 
 # ======================================================================== Finn
-# Elian și Finn merg sigur cu Vale (decis de autor).
+# Elian și Finn merg sigur cu Vale (decis de autor): fără ei nu se pleacă din Baum (nu_plec_..., la sfârșit).
 # de vis și de plecare află de la Vale, după ce acesta a vorbit cu Elian: până atunci, doar o vorbă
 start=finn|fara=vorbit_finn,vorbit_elian|finn_inainte
 start=finn|fara=vorbit_finn|finn_vine
@@ -202,10 +219,31 @@ vale: Am și visat ceva. Întâi vorbesc cu Fratele Elian, apoi îți spun și �
 finn: Bine. Știi unde mă găsești.
 
 === finn_vine
-finn: Vale! Arăți de parcă te-a lovit un dragon în cap, în somn.
-vale: Cam așa ceva. Azi-noapte am visat unul. Plec la Altaris.
-finn zambet: Plecăm. Mama e bine acum, iar Roderick a zis că are grijă de ea și de Lina. Și Miriam mi-a cusut haine noi, din piele de mistreț: păcat să le port doar prin sat.
-! semn=vorbit_finn
+finn: Vale. Stai, nu zice nimic: te uiți la mine ca unul care vrea să-mi ceară ceva. Dacă e vorba de bani, n-am. Glumesc. ...Nu glumesc, chiar n-am.
+vale: Plec la Altaris, Finn. Cineva trebuie să le spună de convoi.
+finn: Tu. La Altaris. De ce tocmai tu?
+vale: Am făcut douăzeci și șase de ani. Și am visat un dragon. La Altaris e Cercul Luminii.
+finn speriat: Trezirea. La tine.
+finn zambet: Știam eu! ...Bine, nu știam. Dar de azi o să spun că am știut.
+vale (gând): Râde. Apoi tace. Când tace Finn, nu mai glumește.
+finn: Un oraș mare are multe lacăte, Vale. Cineva trebuie să ți le deschidă.
+finn: Vin cu tine.
+> Mă bucur că vii. -> finn_vine_da
+> Nu trebuie să vii, Finn. -> finn_vine_nu
+
+=== finn_vine_da
+finn zambet: Vezi? Ai zis-o cu voce tare. Acum nu mai poți da înapoi.
+-> finn_vine_gata
+
+=== finn_vine_nu
+finn: N-am întrebat dacă trebuie.
+-> finn_vine_gata
+
+=== finn_vine_gata
+finn: Mama e bine acum, iar Miriam a zis că are grijă de ea și de Lina.
+finn: Treci pe la mama înainte să plecăm: sigur vrea să ne pună ceva pentru drum.
+finn zambet: Tot Miriam mi-a cusut haine noi, din piele de mistreț: păcat să le port doar prin sat.
+! grup=+Finn;semn=vorbit_finn
 
 === finn_salut
 finn: Vale. Gata de drum?
@@ -217,11 +255,11 @@ vorba=finn|semn=vorbit_finn|finn_vorba2
 finn: Pe ocoliș sunt fiare, pe drumul mare sunt orci. Eu zic să alegi fiarele: măcar ele n-au topoare.
 
 === finn_vorba2
-finn: Lina vrea să vină cu noi. I-am promis o pană de pajură de la Altaris.
+finn: Lina o să vrea să vină cu noi. Îi promit o pană de pajură de la Altaris, poate scap.
 
 # ======================================================================== Roderick
 # Roderick și Bram pot veni doar până la sătuc, apoi se întorc să apere Baumul (decis de autor, provizoriu). Pot fi
-# chemați abia după harta Kaiei: de la ea află Vale de sătuc.
+# chemați abia după harta Kaiei (de la ea află Vale de sătuc) și după ce Elian și Finn sunt în grup.
 start=roderick||roderick_salut
 
 === roderick_salut
@@ -236,7 +274,7 @@ roderick: Fortul Străjii... Douăzeci de ierni am stat acolo, cu ochii pe step�
 === roderick_vorba2
 roderick: Nu mai beau. Ceaiul Miriamei e mai amar decât orice rachiu, dar mă ține treaz.
 
-meniu=roderick|Vino cu noi până la sătuc.|semn=harta_sector7;fara_grup=Roderick||roderick_vine|
+meniu=roderick|Vino cu noi până la sătuc.|semn=harta_sector7;grup=Fratele Elian,Finn;fara_grup=Roderick||roderick_vine|
 meniu=roderick|Rămâi în sat, unchiule.|grup=Roderick||roderick_ramane|
 
 === roderick_vine
@@ -274,7 +312,7 @@ bram: Bat cuie de când au plecat orcii. Tot satul s-a apucat să repare ce au s
 === bram_vorba2
 bram inrosit: Nicovala n-a mai cântat așa de când eram tânăr. Nici eu, de fapt.
 
-meniu=bram|Veniți cu noi până la sătuc, domnule Bram.|semn=harta_sector7;fara_grup=Bram||bram_vine|
+meniu=bram|Veniți cu noi până la sătuc, domnule Bram.|semn=harta_sector7;grup=Fratele Elian,Finn;fara_grup=Bram||bram_vine|
 meniu=bram|Rămâneți în sat, domnule Bram.|grup=Bram||bram_ramane|
 
 === bram_vine
@@ -300,9 +338,13 @@ start=agnes||agnes_salut
 agnes zambet: Vale! Ce-ți pun?
 
 vorba=agnes||agnes_vorba1
+vorba=agnes||agnes_vorba2
 
 === agnes_vorba1
 agnes zambet: De când au plecat orcii, oamenii râd iar în tavernă. Uitasem cum sună.
+
+=== agnes_vorba2
+agnes: Negustorul își strânge taraba la opt. Eu țin deschis până pleacă ultimul... Dacă te prinde seara fără merinde, știi unde mă găsești, dragule.
 
 meniu=agnes|Ce aveți azi, doamna Agnes?||magazin||
 marfa=agnes|tocana|3|||agnes_tocana
@@ -315,13 +357,15 @@ agnes: Cu orz și ceapă, cum o făcea mama.
 agnes zambet: Să n-o bei pe toată în prima seară.
 
 # ======================================================================== negustorul (piața)
+# Prețurile dau măsura muncii din Baum (PROVIZORII): o rație, adică o pâine și o ploscă, 3 monede, cam cât o oră de muncă.
 start=negustor||negustor_salut
 
 === negustor_salut
-negustor: Plecați departe? Am pâine, carne friptă și apă, cât să țină pe drum.
+negustor: Ce-ți trebuie, tinere? Am pâine și apă. Restul a plecat cu orcii, pe drumul mare.
 
 vorba=negustor|fara=pod_liber|negustor_vorba1
 vorba=negustor|semn=pod_liber|negustor_vorba2
+vorba=negustor||negustor_vorba3
 
 === negustor_vorba1
 negustor: Drumul mare e închis la pod. Marfa vine greu acum, pe ocolite.
@@ -329,13 +373,19 @@ negustor: Drumul mare e închis la pod. Marfa vine greu acum, pe ocolite.
 === negustor_vorba2
 negustor: Se trece iar peste podul de piatră. De-acum îmi vine și mie marfa pe drumul mare.
 
+=== negustor_vorba3
+negustor: Dacă ți s-a subțiat punga, morarul plătește pe cine-i cară sacii. Trei ceasuri, nouă monede. Pe urmă le aduci la mine.
+
 meniu=negustor|Ce aveți de vânzare?||magazin||
+meniu=negustor|Pâine și apă, pentru o zi de drum. (3 monede)|monede=3|monede=-3;obiect=paine:+1,apa:+1|negustor_zi|
 marfa=negustor|paine|2|||negustor_luat
-marfa=negustor|carne|3|||negustor_luat
 marfa=negustor|apa|1|||negustor_luat
 
 === negustor_luat
 negustor: Bună alegere.
+
+=== negustor_zi
+negustor: O zi de mers pentru un om. Dacă sunteți mai mulți, numără de mai multe ori.
 
 # ======================================================================== Fermierul Issem (câmpurile): munca
 start=issem||issem_salut
@@ -344,9 +394,13 @@ start=issem||issem_salut
 issem: Bună ziua, Vale. Pământul nu așteaptă pe nimeni.
 
 vorba=issem||issem_vorba1
+vorba=issem|semn=vorbit_finn|issem_vorba2
 
 === issem_vorba1
 issem: Anul ăsta am arat pentru noi, nu pentru orci. Altfel se ține plugul.
+
+=== issem_vorba2
+issem: Finn merge cu tine, aud. Rămân fără cel mai iute secerător. Să vă țină Dumnezeu pe amândoi, băiete.
 
 meniu=issem|Vă ajut la câmp. (4 ore)|fara_azi=lucru_camp||issem_camp|
 meniu=issem|Mulg eu vacile. (2 ore)|fara_azi=lucru_vaci||issem_vaci|
@@ -354,32 +408,46 @@ meniu=issem|Mulg eu vacile. (2 ore)|fara_azi=lucru_vaci||issem_vaci|
 === issem_camp
 -: Patru ore la plug și la snopi. Mă dor spatele și palmele.
 ! ore=4
-issem: Ia pâinile astea, ai muncit pentru ele.
-! obiect=paine:+2;semn=lucru_camp
+issem: Șase pâini, din grâul nou. Anul ăsta nu mai pleacă nimic la poartă, așa că plătesc cum se cuvine.
+! obiect=paine:+6;semn=lucru_camp
 
 === issem_vaci
 -: Două ore la grajd, cu fruntea lipită de flancul cald al vacii.
 ! ore=2
-issem: Laptele e al tău. Ai mână bună.
-! obiect=lapte:+2;semn=lucru_vaci
+issem: Ia laptele, băiete: șase căni, cât au dat. Ai mână bună.
+! obiect=lapte:+6;semn=lucru_vaci
 
 # ======================================================================== Lina, Marta, Morwen, Hagen
-start=lina||lina_salut
+# Lina și Marta află de plecare după ce a zis Finn că vine. lina_inainte se aude oriunde stă Lina (acasă, în fața
+# casei, în colibă): nu numește niciun loc. Morwen vorbește de pădurile tăcute după ce află Vale de ele, de la Kaia.
+start=lina|semn=vorbit_finn|lina_salut
+start=lina||lina_inainte
+
+=== lina_inainte
+lina zambet: Vale! Când ai timp, ne jucăm? Eu sunt cavalerul. Tu ești orcul!
 
 === lina_salut
-lina zambet: Vale! Finn zice că merge cu tine departe, departe.
+lina zambet: Vale! Finn merge cu tine departe, departe? Pe bune?
 
-vorba=lina||lina_vorba1
+vorba=lina|semn=vorbit_finn|lina_vorba1
 
 === lina_vorba1
 lina: Când vă întoarceți, să-mi aduceți o poveste. Una adevărată.
 
-start=marta|fara=dar_marta|marta_dar
+start=marta|fara=dar_marta;semn=vorbit_finn|marta_dar
+start=marta|fara=vorbit_finn;ora=8-13|marta_finn_la_camp
+start=marta|fara=vorbit_finn|marta_inainte
 start=marta||marta_salut
 
+=== marta_finn_la_camp
+marta: Vale. Dacă-l cauți pe Finn, e la câmp, la Issem, până la prânz. Intră, dacă vrei să-l aștepți: focul arde.
+
+=== marta_inainte
+marta: Vale. Intră, stai jos. De când nu mai tușesc, în casa asta e iar loc și pentru oaspeți.
+
 === marta_dar
-marta: Vale. Ai grijă de băiatul meu.
-marta: Am făcut o oală de tocană pentru drum. Nu-i mult, dar vă ține de cald o seară.
+marta: Finn vine cu tine. Se vede pe fața ta, Vale. Să meargă: lingura lui rămâne pe masă.
+marta: Ai grijă de băiatul meu. Am pe foc o oală de tocană: luați-o la drum. Nu-i mult, dar vă ține de cald o seară.
 ! obiect=tocana:+2;semn=dar_marta
 
 === marta_salut
@@ -390,20 +458,37 @@ start=morwen||morwen_salut
 === morwen_salut
 morwen: Vii după ierburi, băiete? Pe drum, mușețelul e mai bun decât aurul.
 
-vorba=morwen||morwen_vorba1
+vorba=morwen|semn=kaia_plecata|morwen_vorba1
 
 === morwen_vorba1
 morwen speriat: Pădurile tăcute... Am mai auzit de ele, demult. Nu-mi plac poveștile care se întorc.
 
-start=hagen|fara=dar_hagen|hagen_dar
+# berea, după harta Kaiei: abia atunci se vede că plec
+start=hagen|fara=dar_hagen;semn=harta_sector7|hagen_dar
 start=hagen||hagen_salut
 
 === hagen_dar
-hagen: Pleci, deci. Ia sticlele astea de bere. Oricum nu mai câștig la „Masa regelui” de când Roderick nu mai bea.
+hagen: Pleci, deci. Ia halbele astea de bere. Oricum nu mai câștig la „Masa regelui” de când Roderick nu mai bea.
 ! obiect=bere:+2;semn=dar_hagen
 
 === hagen_salut
 hagen: O partidă de „Masa regelui”, Lightfinder? Nu? Atunci drum bun.
+
+# ======================================================================== butoiul de acasă: două ploști pe zi
+start=apa_casa|azi=apa_casa|apa_azi
+start=apa_casa||apa_butoi
+
+=== apa_butoi
+-: Butoiul de lângă stâlp e plin ochi. Apa e rece și miroase a lemn ud.
+
+meniu=apa_casa|(Îmi umplu ploștile.)|fara_azi=apa_casa||apa_umplut|
+
+=== apa_umplut
+-: Două ploști pline. Pe drum n-o să mai fie niciun butoi.
+! obiect=apa:+2;semn=apa_casa
+
+=== apa_azi
+-: Mi-am umplut ploștile azi. Restul e pentru casă.
 
 # ======================================================================== locurile: somnul, moara, magazia, vânătoarea
 start=moara_lucru|ora=6-18|moara_usa
@@ -418,19 +503,20 @@ start=moara_lucru||moara_noaptea
 meniu=moara_lucru|(Îl ajut la saci, 3 ore.)|fara_azi=lucru_moara;ora=6-18||moara_saci|
 
 === moara_saci
--: Trei ore cu sacii în spinare. Morarul îmi dă o pâine din făina proaspătă și o cană de lapte.
-! ore=3;obiect=paine:+1,lapte:+1;semn=lucru_moara
+-: Trei ore cu sacii în spinare. Morarul îmi numără nouă monede în palmă și îmi pune sub braț o pâine din făina proaspătă.
+! ore=3;monede=+9;obiect=paine:+1;semn=lucru_moara
+-: Înainte, monedele astea plecau la poartă. Acum le pot ține.
 
 start=magazia|fara=magazia_golita|magazia
 start=magazia||magazia_goala
 
 === magazia
--: Sub prelata ruptă de lângă poartă a rămas ce au strâns orcii: saci, butoaie și un cufăr. Sătenii și-au luat ce era al lor, iar restul l-au lăsat pentru drumul nostru.
-> (Iau merindele.) | | obiect=paine:+3,carne:+3,apa:+3,bere:+1;semn=magazia_golita -> magazia_luat
+-: Sub prelata ruptă de lângă poartă a rămas ce au strâns orcii: saci, butoaie și un cufăr. Sătenii și-au luat ce era al lor. Pe fundul unui butoi au mai rămas două bucăți de carne friptă, iar într-altul, bere cât pentru o halbă.
+> (Iau merindele.) | | obiect=carne:+2,bere:+1;semn=magazia_golita -> magazia_luat
 > (Le las acolo.) -> închide
 
 === magazia_luat sfarsit
--: Îmi umplu traista: pâine tare, carne friptă, ploști cu apă.
+-: Carnea miroase a fum și a orc. La drum n-o să mai conteze.
 
 === magazia_goala sfarsit
 -: Magazia e goală. A rămas doar mirosul de orc.
@@ -439,13 +525,24 @@ start=vanatoare|ora=5-16|vanatoare_urme
 start=vanatoare||vanatoare_tarziu
 
 === vanatoare_tarziu sfarsit
--: Urme de căprior, în noroiul potecii. Acum nu e vreme de pândă: mă întorc după ce se crapă de ziuă.
+-: Urme de lupi, în noroiul potecii. Acum nu e vreme de pândă: mă întorc după ce se crapă de ziuă.
 
 === vanatoare_urme
--: Urme proaspete de căprior, în noroiul potecii.
+-: Urme proaspete de lupi, în noroiul potecii. Unde umblă ei, e și vânat.
 
 meniu=vanatoare|(Vânez, 5 ore.)|fara_azi=vanatoare;ora=5-16||vanatoare_vanat|
 
 === vanatoare_vanat
--: Cinci ore de pândă printre ferigi. Până la urmă prind un căprior și îl frig pe loc.
-! ore=5;obiect=carne:+3;semn=vanatoare
+-: Cinci ore de pândă printre ferigi. Până la urmă prind un căprior și îl frig pe loc: șapte bucăți bune de carne.
+! ore=5;obiect=carne:+7;semn=vanatoare
+
+# ======================================================================== plecarea din Baum: nu fără Elian și Finn
+# Gândul lui Vale când vrea să plece de pe harta sectorului fără ei (Assets/Scripts/Sat/HartaSectorului.cs).
+=== nu_plec_singur sfarsit
+vale (gând): Nu plec singur la un asemenea drum. Întâi vorbesc cu Fratele Elian, la biserică. Apoi cu Finn.
+
+=== nu_plec_fara_elian sfarsit
+vale (gând): Nu plec fără să vorbesc cu Fratele Elian. Dimineața e în biserică; după-amiaza, pe scările ei.
+
+=== nu_plec_fara_finn sfarsit
+vale (gând): Nu plec fără să-i spun lui Finn. De la 8 la 13 e la câmp, la Issem; apoi e acasă, la Marginea satului.

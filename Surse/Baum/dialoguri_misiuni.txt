@@ -201,7 +201,7 @@ morwen: S-a dus. Pe picioarele lui sau nu, ai zis că nu e treaba ta.
 ! semn=usa_gata
 
 # ======================================================================== „O farfurie mai puțin”
-start=miriam|semn=vorbit_elian,harta_sector7,vorbit_miriam;fara=misiune:farfuria,ajuns_satuc,pod_liber;ora=18-23|miriam_farfurie
+start=miriam|semn=vorbit_elian,harta_sector7,vorbit_finn,vorbit_miriam;fara=misiune:farfuria,ajuns_satuc,pod_liber;ora=18-23|miriam_farfurie
 
 === miriam_farfurie
 vale (gând): Mama scoate patru farfurii, se uită la ele și duce una înapoi.

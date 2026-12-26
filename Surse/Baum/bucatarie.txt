@@ -12,6 +12,11 @@ abur=1300|468|18|23
 frunze=80|160|180|220|1.5
 licurici=180|700|320|240|2
 
+# butoiul cu apă de lângă stâlp (Actul 1: zona „apa”): două ploști pe zi (Surse/Baum/dialoguri.txt, apa_casa)
+loc=apa|Butoiul cu apă|-
+contur=apa|0.1543,0.6603 0.1549,0.7207 0.1604,0.7852 0.1741,0.7980 0.1848,0.8085 0.2005,0.7993 0.2109,0.7989 0.2189,0.7873 0.2207,0.7703 0.2218,0.7503 0.2222,0.7087 0.2244,0.6895 0.2223,0.6539 0.2022,0.6467 0.1799,0.6480
+
 # cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)
+vorbeste=apa|Butoiul cu apă|apa_casa
 vorbeste=miriam_gateste|Miriam|miriam
 vorbeste=miriam_cina|Miriam|miriam

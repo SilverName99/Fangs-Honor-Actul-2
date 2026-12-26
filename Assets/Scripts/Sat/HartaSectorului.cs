@@ -199,7 +199,7 @@ namespace FangsHonor.Sat
             public string deUnde;
             public bool dinDrum;
             public int Nopti => popasuri.Count;
-            public int Ratii => Nopti * Grupul.Membri.Count;
+            public int Ratii => Nopti * Grupul.LaDrum;
 
             /// <summary>The land at a part (0..1) of the hours of walking.</summary>
             public string TerenLa(float parte)
@@ -838,7 +838,7 @@ namespace FangsHonor.Sat
         // sets out to a place from its card (or from the row of a way that goes there first: the garrison's bridge)
         void PornesteLa(Loc l)
         {
-            if (InMers || l == null) return;
+            if (InMers || l == null || LipsesteCineva()) return;
             var p = Planifica(l);   // anew: the hour may have moved since the card opened
             if (p == null) return;
             var ui = SatNavigare.Instanta.interfata;
@@ -852,7 +852,7 @@ namespace FangsHonor.Sat
             if (p.Ratii > Grupul.Ratii && ui != null)
             {
                 // too few rations for the nights ahead: asked once, before the first step (the card stays under it)
-                int oameni = Grupul.Membri.Count, nopti = Grupul.Ratii / Mathf.Max(1, oameni);
+                int oameni = Grupul.LaDrum, nopti = Grupul.Ratii / oameni;
                 string cat = Grupul.Ratii == 0 ? "N-avem nicio rație" : $"Avem {Cate(Grupul.Ratii, "rație", "rații")}";
                 string ajung = nopti > 0 ? $" Ale noastre ajung pentru {(nopti == 1 ? "o noapte" : Cate(nopti, "noapte", "nopți"))}." : "";
                 PanouMic.Arata(ui.Panza, m_Tema.font, "Rațiile nu ajung",
@@ -861,6 +861,15 @@ namespace FangsHonor.Sat
                 return;
             }
             PleacaDeLaCard(l);
+        }
+
+        // from Baum he doesn't set out without Elian and Finn, who go with him for sure: he thinks of the one he hasn't
+        // asked yet, and where to find him (Surse/Baum/dialoguri.txt), and stays; the card stays under his thought
+        bool LipsesteCineva()
+        {
+            if (Aici?.id != start) return false;
+            bool elian = Grupul.InGrup("Fratele Elian"), finn = Grupul.InGrup("Finn");
+            return !(elian && finn) && PovesteaSat.DeschideRamura(elian ? "nu_plec_fara_finn" : finn ? "nu_plec_fara_elian" : "nu_plec_singur");
         }
 
         void PleacaDeLaCard(Loc l)

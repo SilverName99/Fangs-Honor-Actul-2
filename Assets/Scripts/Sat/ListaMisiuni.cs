@@ -112,7 +112,7 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- the states of the game a step may ask for
 
-        static int Trebuie => Grupul.Membri.Count * RatiiPeDrumulMare;
+        static int Trebuie => Grupul.LaDrum * RatiiPeDrumulMare;
 
         static bool Semn(string s)
         {
@@ -158,7 +158,7 @@ namespace FangsHonor.Sat
             int azi = TimpSat.Momentul != null ? TimpSat.Momentul.Ziua : 1;
             return s.Replace("{ratii}", Mathf.Min(Grupul.Ratii, Trebuie).ToString())
                     .Replace("{trebuie}", Trebuie.ToString())
-                    .Replace("{ocolis}", (Grupul.Membri.Count * RatiiPeOcolis).ToString())
+                    .Replace("{ocolis}", (Grupul.LaDrum * RatiiPeOcolis).ToString())
                     .Replace("{convoi}", HartaSectorului.Cate(Grupul.ZileConvoi(azi), "zi", "zile"));
         }
 

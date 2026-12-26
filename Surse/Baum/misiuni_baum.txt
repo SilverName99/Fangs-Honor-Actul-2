@@ -48,6 +48,14 @@ incheiere=drum1||Am harta.
 
 misiune=drum2|Merinde și rămas-bun|Fără cai nu ajungem la Altaris înaintea convoiului. Caii sunt la Rast, iar până acolo sunt două drumuri: podul, unde stau orcii, și ocolișul, lung de zece zile.|1|capitolul al doilea
 
+pas=drum2|Vorbesc cu Finn despre plecare.|harta_sector7,vorbit_finn|finn
+facut=drum2/finn||Finn vine cu mine. N-a trebuit să-l rog.
+sfat=drum2/finn||Dimineața e la câmp, la Fermierul Issem. După 13 e acasă, la Marginea satului.
+unde=drum2/finn|ora=8-13|E la câmp, la Fermierul Issem.
+unde=drum2/finn|ora=6-23|E acasă, la Marginea satului.
+unde=drum2/finn||Doarme acasă, până la 6.
+cine=drum2/finn||finn
+
 pas=drum2|Hotărăsc cine mai vine cu noi.|cine_vine|cine
 # (la prânz Bram mănâncă la tavernă: rândul ăsta stă înaintea celui de la 10 la 14, ca să țină el)
 unde=drum2/cine|ora=12-14|Unchiul e la biserică, domnul Bram la tavernă.
@@ -55,16 +63,17 @@ facut=drum2/cine|grup=Roderick,Bram|Unchiul și domnul Bram vin cu noi până la
 facut=drum2/cine|grup=Roderick|Unchiul vine cu noi până la Rast.
 facut=drum2/cine|grup=Bram|Domnul Bram vine cu noi până la Rast.
 facut=drum2/cine||Fratele Elian și Finn merg cu mine. Restul au de păzit satul.
-sfat=drum2/cine||Fratele Elian și Finn vin sigur. Unchiul e la biserică între 10 și 14, apoi la tavernă. Domnul Bram e la fierărie. Dacă vin și ei, ne trebuie mai multe merinde.
+sfat=drum2/cine||Fratele Elian și Finn vin cu mine. Unchiul e la biserică între 10 și 14, apoi la tavernă. Domnul Bram e la fierărie, iar la amiază, la tavernă. Dacă vin și ei, ne trebuie mai multe merinde.
 unde=drum2/cine|ora=10-14|Unchiul e la biserică, domnul Bram la fierărie.
 unde=drum2/cine|ora=14-24|Unchiul e la tavernă.
 unde=drum2/cine||Îi întreb pe unchiul și pe domnul Bram.
 cine=drum2/cine||roderick
 
-pas=drum2|Strâng rații|@ratii|ratii
-acum=drum2/ratii||Strâng rații: una de om pe zi ({ratii} din {trebuie}).
+# (și harta, și Finn: rațiile strânse mai devreme ar bifa altfel și pașii de dinainte)
+pas=drum2|Strâng rații|harta_sector7,vorbit_finn,@ratii|ratii
+acum=drum2/ratii||Strâng rații, cu o zi de rezervă ({ratii} din {trebuie}).
 facut=drum2/ratii||Am strâns rații pentru drum.
-sfat=drum2/ratii||Pe la pod ne trebuie cam {trebuie}. Pe ocoliș, cam {ocolis}. Mama coace dimineața, până la unsprezece. Sub prelata de la poartă a rămas ce au strâns orcii.
+sfat=drum2/ratii||Pe la pod ne trebuie cam {trebuie}, cu o zi de rezervă. Pe ocoliș, cam {ocolis}. Mama coace dimineața, până la unsprezece, iar apă e în butoiul din bucătărie. Fermierul Issem plătește munca în merinde, morarul, în monede. A rămas ceva și sub prelata de la poartă.
 ajutor=drum2/ratii||Rațiile se fac în Inventar (I).
 unde=drum2/ratii||Se fac în Inventar (I).
 

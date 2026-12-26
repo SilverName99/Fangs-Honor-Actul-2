@@ -68,7 +68,7 @@ namespace FangsHonor.Sat
             ["placa"] = ("o placă de piatră", "plăci de piatră"),
             ["carne"] = ("o bucată de carne", "bucăți de carne"),
             ["apa"] = ("o ploscă de apă", "ploști de apă"),
-            ["bere"] = ("o sticlă de bere", "sticle de bere"),
+            ["bere"] = ("o halbă de bere", "halbe de bere"),
             ["obiect:Poțiune de viață"] = ("o poțiune de viață", "poțiuni de viață"),
         };
 

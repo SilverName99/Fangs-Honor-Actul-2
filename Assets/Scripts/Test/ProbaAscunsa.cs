@@ -254,8 +254,9 @@ namespace FangsHonor.Test
             yield return Asteapta(Joc.ScenaInceputului, 45);
             Judeca("a new game", m_Deschisa ? null : "NOT LOADED");
             if (!m_Deschisa) yield break;
-            // (the cards on black that come first once C6 is in the game wait for a click: judged above, then passed over)
-            typeof(Joc).Assembly.GetType("FangsHonor.Sat.CartoaneInceput")?.GetField("Sari", BF)?.SetValue(null, true);
+            // (the cards on black that come first wait for a click: judged, then passed over)
+            Judeca("a new game, the cards before Vale's room", CartoaneInceput.PeNegru ? null : "they did not come");
+            CartoaneInceput.Sari = true;
             float pana = Time.realtimeSinceStartup + 10f;
             while (!PovesteaSat.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
             yield return Cadre(60);
@@ -531,7 +532,8 @@ namespace FangsHonor.Test
         int m_CatePoze;
 
         /// <summary>What the check without a window can't see: the size of the picture in full screen and in a window, the start menu
-        /// and its buttons, the windows with the blurred place behind them, the book's pages, the village's own screens, the journey left through the menu and taken up again
+        /// and its buttons, the cards before Vale's room, the windows with the blurred place behind them, the book's pages, the
+        /// village's own screens, Brother Elian joining by his talk, the journey left through the menu and taken up again
         /// with "Continuă", F2 and a fight started from it, the glow round a fighter under the mouse, F3 and whether it hears the
         /// window, the line of an error, the road, the places taken before one of its fights. Keys and clicks go through the Input
         /// System, as the player's. Every screen is kept as a picture, numbered, to be looked at.</summary>
@@ -561,13 +563,19 @@ namespace FangsHonor.Test
             Judeca("the start menu's options", FindObjectsByType<TMP_Text>(FindObjectsSortMode.None).Any(t => t.text.Contains("Sunet")) ? null : "a click on „Opțiuni” did not open them");
             yield return Apasa(Key.Escape);
 
+            // the cards on black before Vale's room: the first one, a click for the second, Esc past the others
             Joc.JocNou();
             yield return Asteapta(Joc.ScenaInceputului, 90);
-            var cartoane = typeof(Joc).Assembly.GetType("FangsHonor.Sat.CartoaneInceput");   // (the cards on black, once C6 is in the game)
-            if (cartoane != null) yield return Captura("joc_nou_cartoane");
-            cartoane?.GetField("Sari", BF)?.SetValue(null, true);
+            yield return Captura("joc_nou_cartoane");
+            bool intaiul = CartoaneInceput.PeNegru && Scris("Mă cheamă Vale Lightfinder");
+            yield return ClicLa(new Vector2(Screen.width, Screen.height) * 0.5f);
+            yield return Cadre(90);
+            bool alDoilea = Scris("au venit orcii");
+            yield return Apasa(Key.Escape);
+            yield return Muta(new Vector2(4f, Screen.height - 4f));
             float pana = Time.realtimeSinceStartup + 10f;
             while (!PovesteaSat.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
+            Judeca("the cards before Vale's room", !intaiul ? "the first one did not come" : !alDoilea ? "a click did not bring the second" : CartoaneInceput.Deschise ? "Esc did not end them" : null);
             yield return Cadre(90);
             yield return Captura("joc_nou");
             Judeca("a new game", m_Deschisa && PovesteaSat.Deschisa ? null : "Vale's first thoughts did not come");
@@ -590,6 +598,22 @@ namespace FangsHonor.Test
             }
             yield return EcranulCartii(sat);
             yield return EcranulSatului(sat);
+
+            // Vale has been alone until now: Brother Elian joins at the end of his talk (Space for the next words, 1 for an answer,
+            // Esc for „La revedere.”)
+            bool singur = Grupul.Membri.Count == 1;
+            PovesteaSat.Deschide("elian");
+            pana = Time.realtimeSinceStartup + 15f;
+            while (PovesteaSat.Deschisa && !Grupul.InGrup("Fratele Elian") && Time.realtimeSinceStartup < pana)
+            {
+                yield return Apasa(Key.Space);
+                yield return Apasa(Key.Digit1);
+            }
+            yield return Cadre(40);
+            yield return Apasa(Key.Escape);
+            yield return Cadre(20);
+            yield return Captura("elian_vine");
+            Judeca("Brother Elian joins by his talk", !singur ? "Vale was not alone before it" : !Grupul.InGrup("Fratele Elian") ? "he did not join" : PovesteaSat.Deschisa ? "Esc did not end the talk" : null);
 
             // the journey left through the menu (it is saved then), and taken up again
             sat.interfata.DeschideMeniul();

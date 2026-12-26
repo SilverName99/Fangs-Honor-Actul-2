@@ -1,5 +1,5 @@
 # Scris de Tools/img/sat_imagini.py: <imagine>|<stânga>|<sus>|<scara> (pixeli de ecran la 1080)
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
-contur_pat|160.06|460.04|2.0000
-contur_cufar|1199.94|580.03|2.0000
+contur_pat|129.92|424.40|2.0000
+contur_cufar|1194.18|579.27|2.0000

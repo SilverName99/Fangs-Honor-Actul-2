@@ -44,7 +44,7 @@ namespace FangsHonor.Sat
 
         TintaSat m_Sub;
         HartaSectorului m_Sector;   // the current view is the sector's map: its places open their way's card
-        bool m_SeTrezeste;          // the act's first moment, until Vale begins to think it over
+        bool m_SeTrezeste;          // the act's first moment, the cards included, until Vale begins to think it over
 
         void Awake() => Instanta = this;
 
@@ -80,6 +80,14 @@ namespace FangsHonor.Sat
         {
             // nothing is clicked until his thoughts come (a door taken in this second, they came in another place)
             m_SeTrezeste = true;
+            // "Joc nou": first the cards on black, the lines of the branch "cartoane" (this runs up to the first wait
+            // before anything is drawn, so the room isn't seen before them)
+            var cartoane = CartoaneInceput.Cerute ? GetComponent<PovesteaSat>().RamuraCu("cartoane") : null;
+            CartoaneInceput.Cerute = false;
+            if (cartoane != null && interfata != null && interfata.Panza != null)
+                yield return CartoaneInceput.Creeaza(interfata.Panza, interfata.tema != null ? interfata.tema.font : null)
+                                            .Arata(cartoane.replici.ConvertAll(r => r.text));
+            // (the dream, as a film or as pictures, goes here when it is made)
             yield return new WaitForSeconds(0.9f);
             while (InterfataSat.FereastraDeschisa) yield return null;
             m_SeTrezeste = false;

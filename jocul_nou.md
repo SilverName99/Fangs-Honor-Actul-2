@@ -204,7 +204,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - vremea și cadranul cu ora și data, apoi butoanele;
     - convoiul sub butoane;
     - „Înapoi” jos în dreapta.
-  - **Provizoriu** (de hotărât): cine e în grup și ce duce (deocamdată cei 6 din lupte, 18 rații, 42 de monede) și zilele convoiului (60 în ziua 1).
+  - **Provizoriu** (de hotărât): cine e în grup și ce duce (la „Joc nou”: Vale singur, 12 monede, nicio rație) și zilele convoiului (60 în ziua 1).
   - **Piesele comune, făcute**:
     - 19 iconițe noi, în stilul luptei;
     - cartușul cu ora și data și banda numelui (în locul plăcii cu nituri, care nu i-a plăcut autorului);
@@ -556,12 +556,13 @@ Decis de autor:
     - meniul cu „Ce mai faci?”, misiunile (! / ?) și „La revedere.”;
     - un clic pe oricine din sat, unde îl pune programul.
   - **Începutul**:
+    - patru cartoane pe negru, cu vorbele lui Vale (din 26 decembrie 2026);
     - Vale se trezește în camera lui, cu gândurile de după vis;
     - Elian îi spune de trezire și de Cercul Luminii;
     - Kaia îi dă harta Sectorului 7, care până atunci e închisă, apoi pleacă la Străjeri și dispare din tabără.
   - **Pregătirea** (`Surse/Baum/README.md`): munca la câmp, la vaci și la moară, vânătoarea, Agnes și negustorul, pâinea Miriamei, darurile Martei și ale lui Hagen, magazia orcilor de la poartă și somnul în patul lui Vale. Ceasul convoiului scade cu fiecare zi.
-  - **Rațiile din inventar**: se aleg în rucsac o mâncare și o băutură, apoi „Fă rația” sau „Toate”. Rețeta e într-un singur loc, `Assets/Scripts/Sat/Ratia.cs`, sus. Grupul pornește cu 0 rații, 2 pâini și 2 ploști de apă.
-  - **Grupul**: Roderick și Bram vin, dacă le ceri, până la sătuc, apoi se întorc.
+  - **Rațiile din inventar**: se aleg în rucsac o mâncare și o băutură, apoi „Fă rația” sau „Toate”. Rețeta e într-un singur loc, `Assets/Scripts/Sat/Ratia.cs`, sus. La pornire nu există nicio rație și niciun fel de merinde (din 26 decembrie 2026).
+  - **Grupul**: Vale pornește singur; Elian și Finn vin după ce le vorbești (din 26 decembrie 2026). Roderick și Bram vin, dacă le ceri, până la sătuc, apoi se întorc.
   - **Cele două drumuri** (`Surse/Sector7/README.md`): garnizoana pe hartă (palisada, steagurile, bariera), alegerea la pod, lupta (câți orci, de hotărât; taxa a ieșit, iar înfrângerea e mai jos, la „Sfârșitul luptei”), ocolișul de ~10 zile și evenimentele sigure ale tutorialului pe fiecare drum.
   - **Fără Kaia la sătuc** și fără pasul ei din misiunea principală. Misiunea principală din carte urmează acum tutorialul.
 - **Podul, îndreptat** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`):
@@ -727,6 +728,13 @@ Decis de autor:
   - **jurnalul** e scris de Vale, pe etape: drumul desenat cu corturile nopților, zilele, ora pe margine, înfrângerile cu roșu-maroniu, iar la sfârșit pagina etapei. Prima pagină, „Până aici”, spune ce a fost până acum, deci jurnalul nu e niciodată gol;
   - se răsfoiește cu săgețile de pe margini sau cu cele de pe tastatură, iar foaia se întoarce; 1–4 sunt filele. „Echipament” e un buton sub carte;
   - la probă: pe drumul văzut de aproape vestea pasului stă sus, sub titlu, nu peste picioarele grupului; pașii făcuți din Rast se spun la trecut, ca în Baum.
+- **Începutul și economia din Baum** (făcut, 26 decembrie 2026, în tura de noapte; **propus de Claude**, cifrele PROVIZORII; pe larg în `Surse/Baum/README.md`, iar povestea, cu variante, în `poveste_de_verificat.md`):
+  - **Patru cartoane pe negru**, la „Joc nou”, înaintea trezirii: cine e Vale, primăvara cu orcii, convoiul, ziua lui. Un clic trece mai departe, Esc le sare.
+  - **Grupul se face din vorbe**: Vale pornește singur. Fratele Elian se hotărăște să vină la sfârșitul discuției despre vis, Finn la sfârșitul celei despre plecare. Fără ei nu se pleacă din Baum (că merg sigur e **decis de autor**), iar drumul se numără tot timpul pentru trei oameni.
+  - **O singură măsură**: o rație ține 3 monede sau cam o oră de muncă. La pornire sunt 12 monede. Câmpul dă 6 pâini, vacile 6 căni de lapte, moara 9 monede și o pâine, vânătoarea 7 bucăți de carne.
+  - **Miriam**, la prima pâine, îi spune lui Vale ce e o rație. Lângă ea, butoiul cu apă umple două ploști pe zi.
+  - **Cât trebuie**: până la pod, 6 rații. Prin pod până la Rast, harta socotește 9 (12, dacă pleci între 13:20 și 19:00); lupta de la pod adaugă de obicei o noapte, iar merindele palisadei o hrănesc. Ocolișul cere 30. O dimineață ajunge pentru pod, două zile pentru ocoliș.
+  - Tot atunci: contururile patului și ale cufărului urmează lucrurile, noaptea la biserică ard felinarele, nu ușa închisă, cartea spune că a patra rație e rezerva, iar merindele se numesc după desenele lor (berea e o halbă).
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.
   - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri; nota de sub monede se citește mai bine.

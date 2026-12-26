@@ -376,7 +376,7 @@ namespace FangsHonor.Sat
                 return cere > 0 ? $"Drumul mai cere {Rat(cere)}.{Cat(cere)}" : null;
             }
             if (HartaSectorului.DrumulPrivit is not { } d || d.nopti <= 0) return null;
-            int unu = d.nopti * oameni, doi = d.noptiOcolis * oameni;
+            int unu = d.nopti * Grupul.LaDrum, doi = d.noptiOcolis * Grupul.LaDrum;
             return doi > 0 ? $"{d.nume}: {Rat(unu)} prin pod, {doi} pe ocoliș.{Cat(unu, "cel puțin ")}" : $"{d.nume}: drumul cere {Rat(unu)}.{Cat(unu)}";
         }
 

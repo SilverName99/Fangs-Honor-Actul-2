@@ -325,31 +325,41 @@ Seara nu se mai aprind geamurile caselor, nici pe hartă (casa lui Vale, fierăr
 
 ## Începutul Actului 2 și pregătirea de drum (decis de autor, 19 decembrie 2026)
 
-**Începutul**: jocul pornește în camera lui Vale, dimineața (`inceput=` în `sat.txt`), cu gândurile lui după visul cu Osaryon. Apoi Vale trece prin sat și vorbește cu oamenii, în dialogurile ca în Actul 1 (`Surse/Dialog/README.md`, replicile în `dialoguri.txt`).
+**Începutul**: la „Joc nou” apar întâi patru cartoane pe negru, cu vorbele lui Vale: unde și când suntem (ramura `cartoane` din `dialoguri.txt`; propus de Claude; făcut, 26 decembrie 2026, în tura de noapte). Un clic trece mai departe, Esc le sare. Jocul pornește apoi în camera lui Vale, dimineața (`inceput=` în `sat.txt`), cu gândurile lui după visul cu Osaryon. De acolo trece prin sat și vorbește cu oamenii, în dialogurile ca în Actul 1 (`Surse/Dialog/README.md`, replicile în `dialoguri.txt`).
 - **Fratele Elian**, la biserică, îi spune de trezire și de Cercul Luminii, din capitală. Nu spune o zi de plecare.
 - **Kaia**, la locul de campare, a cercetat împrejurimile cu Ember. Îi dă lui Vale harta Sectorului 7 și îi spune de garnizoana de la pod și de sătucul cu cai. Apoi pleacă la Străjeri: ea, Ember și focul lor dispar din tabără, iar fișa locului spune că e gol.
 - **Harta sectorului** e închisă până o dă Kaia: iconița ei e stinsă, iar un clic spune unde e Kaia.
 
 **Pregătirea**: nu e o zi fixă de plecare. Fiecare zi stată în Baum se scade din ceasul convoiului (~60 de zile la început). Rațiile se fac din merinde, în inventar (`Assets/Scripts/Sat/Ratia.cs`).
 
-De unde vin merindele (toate PROVIZORII):
-- **munca**:
-  - la Issem, pe câmp (4 ore: 2 pâini) și la vaci (2 ore: 2 lapte), o dată pe zi fiecare;
-  - la moară, un clic pe ușă (3 ore: o pâine și un lapte), o dată pe zi;
-- **vânătoarea**: în adâncul pădurii, un clic pe urme (5 ore: 3 bucăți de carne friptă), o dată pe zi;
+De unde vin merindele (cifrele sunt PROVIZORII, propuse de Claude; făcut, 26 decembrie 2026, în tura de noapte). Măsura: o rație, adică o pâine și o ploscă, ține 3 monede sau cam o oră de muncă. La pornire, Vale are 12 monede și niciun fel de merinde.
+- **munca**, fiecare o dată pe zi:
+  - la Issem, pe câmp (4 ore: 6 pâini) și la vaci (2 ore: 6 căni de lapte);
+  - la moară, un clic pe ușă (3 ore: 9 monede și o pâine);
+- **vânătoarea**: în adâncul pădurii, un clic pe urme (5 ore: 7 bucăți de carne friptă), o dată pe zi;
 - **cumpărate**:
-  - de la Agnes: tocană 3 monede, bere 2;
-  - de la negustor: pâine 2, carne 3, apă 1;
-- **pâinea Miriamei**: dimineața, în bucătărie, 2 pâini și o ploscă de apă, o dată pe zi;
-- **darurile sătenilor**: Marta, 2 tocane; Hagen, 2 beri;
-- **magazia orcilor de la poartă**: o dată, pâine, carne, apă și o bere.
+  - de la negustor, până la 20: pâine 2 monede, apă 1, amândouă la un loc 3;
+  - de la Agnes, până la 2 noaptea: tocană 3, bere 2;
+- **pâinea Miriamei**: dimineața, în bucătărie, 2 pâini și o ploscă de apă, o dată pe zi. Prima dată îi spune lui Vale ce e o rație;
+- **butoiul cu apă** de lângă ea, un clic: 2 ploști pe zi, fără timp;
+- **darurile sătenilor**: Marta, 2 tocane (după ce Finn a zis că vine); Hagen, 2 beri (după harta Kaiei);
+- **magazia orcilor de la poartă**: o dată, 2 bucăți de carne friptă și o bere.
+
+Câte rații cere drumul, pentru trei oameni:
+- **până la pod**: 6 (două nopți; trei, dacă se pleacă după 17:45);
+- **prin pod, până la Rast**, cum socotește harta drumul dintr-o bucată: 9, dacă se pleacă înainte de 13:20 sau după 19:00, altfel 12;
+- **mers cu oprirea și lupta de la pod** (10 minute de rundă): trei nopți dacă se pleacă înainte de 12:18 minus cât ține lupta, mai târziu de obicei patru. A patra se hrănește din merindele palisadei (`Prada.cs`): odată podul luat, 9 rații la plecare ajung;
+- **pe ocoliș**: 30.
+
+O dimineață bine gândită dă 9, o zi liniștită 12, o zi plină vreo 20, două zile vreo 34.
 
 **Somnul**: un clic pe patul lui Vale, seara (după 18), duce la dimineața următoare, la 7. Toți se trezesc odihniți, iar convoiul are o zi mai puțin.
 
-**Grupul**: Elian și Finn merg sigur. Roderick și Bram vin doar dacă le ceri („Vino cu noi până la sătuc”) și se întorc la Baum de la sătuc. Kaia nu se poate lua.
+**Grupul** pornește doar cu Vale. Elian și Finn merg sigur (decis de autor), dar intră în grup abia la sfârșitul discuției lor (propus de Claude; făcut, 26 decembrie 2026, în tura de noapte): întâi Elian, apoi Finn, dimineața la câmp, după 13 acasă. Fără ei nu se pleacă din Baum: Vale se gândește cine lipsește și unde îl găsește. Până intră, drumul se socotește tot pentru trei (`Grupul.LaDrum`). Roderick și Bram vin doar dacă le ceri („Vino cu noi până la sătuc”), după ce sunt amândoi în grup, și se întorc la Baum de la sătuc. Kaia nu se poate lua.
 
-Locurile noi pe care se dă clic (contururi trase de Claude):
+Locurile noi pe care se dă clic (contururi trase de Claude; ale patului și butoiului, trase de autor în Actul 1):
 - patul (`camera_vale.txt`);
+- butoiul cu apă (`bucatarie.txt`);
 - ușa morii (`moara.txt`);
 - magazia de sub prelată, la poartă (`poarta.txt`);
 - urmele de pe potecă (`padure_interior.txt`).

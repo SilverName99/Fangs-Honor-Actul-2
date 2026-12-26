@@ -146,8 +146,9 @@ namespace FangsHonor.Sat
                 }
             }
 
-            // the night's camp has its own sound only (asked by the author): the rest goes quiet under it
-            if (TaberaNoptii.Deschisa)
+            // the night's camp has its own sound only (asked by the author): the rest goes quiet under it; and the
+            // morning is not heard under the cards at the beginning, which speak of the evening before
+            if (TaberaNoptii.Deschisa || CartoaneInceput.PeNegru)
                 foreach (var s in m_Surse.Values) s.tinta = 0f;
             float pas = Time.deltaTime / Mathf.Max(0.05f, trecere);
             foreach (var s in m_Surse.Values)

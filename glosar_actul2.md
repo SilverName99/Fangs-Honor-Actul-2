@@ -76,6 +76,7 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 |---|---|---|
 | Satul Baum | harta satului, și pe Marginea satului | „Satul” singur |
 | Casa lui Vale | pe hartă și înăuntru | „Casa” singur |
+| Butoiul cu apă | în bucătăria din casa lui Vale; un clic umple ploștile | - |
 | Camera de la etaj | la tavernă | Camera de sus |
 | Moara | zona și locul de muncă de la ușa ei | Ușa morii |
 | Locul de campare; Tabăra Kaiei | în pădurea de lângă sat; pe harta sectorului | - |

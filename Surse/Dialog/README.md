@@ -34,7 +34,7 @@ Portretele sunt cele din `Actul 1/Personaje`, pentru că autorul a cerut „port
 
 ## Replicile
 
-Replicile sunt în `Surse/Baum/dialoguri.txt`. Formatul e explicat în capul fișierului.
+Replicile sunt în `Surse/Baum/dialoguri.txt`. Formatul e explicat în capul fișierului. O ramură nu e o discuție: `cartoane`, cu cartoanele pe negru de la „Joc nou” (un rând = un carton, `<br>` = rând nou), arătate de `Assets/Scripts/Sat/CartoaneInceput.cs`.
 
 **Toate replicile sunt ciorne, scrise de Claude**, ca să le schimbe autorul. La fel cifrele: prețurile, orele de muncă și ce se primește sunt provizorii.
 

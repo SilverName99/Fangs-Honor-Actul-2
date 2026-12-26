@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Reflection;
+using FangsHonor.Sat;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -43,10 +44,11 @@ namespace FangsHonor.Interfata
             return cate;
         }
 
-        /// <summary>"Joc nou": everything as at the start, then Vale waking up in his room.</summary>
+        /// <summary>"Joc nou": everything as at the start, then the cards on black and Vale waking up in his room.</summary>
         public static void JocNou()
         {
             DeLaInceput();
+            CartoaneInceput.Cerute = true;
             SceneManager.LoadScene(ScenaInceputului);
         }
 

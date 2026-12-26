@@ -548,16 +548,19 @@ namespace FangsHonor.Test
             }
 
             // how fast the game goes (asked by the author: to walk the long roads faster); all of it at once, so the steps
-            // still match the ground
-            Text(c, "Viteza (mersul pe drum)", 22f, k_Text, TextAlignmentOptions.Left, false);
+            // still match the ground. On the same row (one more would push "Pornește lupta" out of the window): the game
+            // begins with Vale alone, and a test that starts on the road takes the other two from here
+            Text(c, "Viteza pe drum<pos=206>Grupul din joc", 22f, k_Text, TextAlignmentOptions.Left, false);
             var viteze = Rand(c, 40f, 6f, Color.clear);
             foreach (var v in k_Viteze)
             {
                 float x = v;
-                var b = Buton(viteze, $"x{v:0}", () => Viteza(x), 94f, 40f);
+                var b = Buton(viteze, $"x{v:0}", () => Viteza(x), 62f, 40f);
                 b.fontSize = 18f;
                 m_ButoaneViteza.Add((b.transform.parent.GetComponent<UnityEngine.UI.Image>(), v));
             }
+
+            Buton(viteze, "+ Elian și Finn", () => { Grupul.Adauga("Fratele Elian"); Grupul.Adauga("Finn"); }, 194f, 40f).fontSize = 18f;
 
             Text(c, "Lovitura (în luptă)", 22f, k_Text, TextAlignmentOptions.Left, false);
             var lovituri = Rand(c, 40f, 6f, Color.clear);

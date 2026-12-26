@@ -23,11 +23,11 @@ namespace FangsHonor.Sat
         public static readonly Lucru[] Lucruri =
         {
             new Lucru("paine", "Pâine", "mancare", "Paine", "O pâine rotundă, cu coaja tare. Ține bine la drum."),
-            new Lucru("carne", "Carne friptă", "mancare", "Carne", "Carne friptă, învelită în pânză."),
-            new Lucru("tocana", "Tocană", "mancare", "Tocana", "O oală de tocană cu orz, legată la gură."),
+            new Lucru("carne", "Carne friptă", "mancare", "Carne", "O pulpă friptă, rumenă pe margini."),
+            new Lucru("tocana", "Tocană", "mancare", "Tocana", "Un castron de tocană cu orz."),
             new Lucru("apa", "Apă", "bautura", "Apa", "O ploscă plină cu apă de izvor."),
-            new Lucru("lapte", "Lapte", "bautura", "Lapte", "O cană de lapte proaspăt, cu capac."),
-            new Lucru("bere", "Bere", "bautura", "Bere", "O sticlă de bere de la tavernă."),
+            new Lucru("lapte", "Lapte", "bautura", "Lapte", "O cană de lapte proaspăt."),
+            new Lucru("bere", "Bere", "bautura", "Bere", "O halbă de bere de la tavernă."),
             // what the beasts leave (Sat/Prada.cs): goods, carried to be sold; never part of a ration
             new Lucru("blana", "Blană de lup", "marfa", "BlanaLup", "O blană de lup cenușiu, cu părul des."),
             new Lucru("piele", "Piele de mistreț", "marfa", "Piele", "O piele groasă de mistreț, împăturită pentru drum."),
@@ -37,8 +37,9 @@ namespace FangsHonor.Sat
             new Lucru("placa", "Placă de pietros", "marfa", "Placa", "O placă roșie de piatră, crescută în pielea unui pietros."),
         };
 
-        /// <summary>What the group has at the start (PROVISIONAL: a little, to make the first rations with).</summary>
-        static readonly (string id, int cate)[] k_LaStart = { ("paine", 2), ("apa", 2) };
+        /// <summary>What the group has at the start (PROVISIONAL: nothing; the first bread is Miriam's, given with the word
+        /// that teaches the ration).</summary>
+        static readonly (string id, int cate)[] k_LaStart = { };
 
         // ================================================================
 

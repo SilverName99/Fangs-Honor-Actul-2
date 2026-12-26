@@ -239,7 +239,7 @@ Autorul a ales schița A, cu cadranul, vremea și ora mutate între titlu și ce
 - **Între nume și butoane** (`SemneleZilei`): vremea, cu ce face la mouse ca în luptă, și cadranul zi/noapte cu ora și data.
 - **Sus în dreapta**: cele 4 butoane, iar sub ele zilele până la convoi (iconița cu steagul orcilor).
 - **Jos în dreapta**: „Înapoi”.
-- **Starea grupului** (`Grupul`) e PROVIZORIE: cei 6 aliați din lista luptelor (Vale, Roderick, Elian, Bram, Kaia și Ember, Finn), odihniți, cu 18 rații și 42 de monede, iar convoiul la vreo 60 de zile în ziua 1 (de hotărât cine vine când și ce duce).
+- **Starea grupului** (`Grupul`) e PROVIZORIE: la început e doar Vale, odihnit, cu 12 monede, două brațe de lemne și nicio rație (Fratele Elian și Finn intră la sfârșitul discuțiilor lor, vezi `Surse/Baum/README.md`), iar convoiul e la vreo 60 de zile în ziua 1.
 
 ## Harta sectorului (18 decembrie 2026)
 

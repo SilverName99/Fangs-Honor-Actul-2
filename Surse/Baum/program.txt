@@ -136,10 +136,10 @@ cine=boier|răspunde de poșta regelui|0.39,0.23,0.18|0.46,0.095,0.08
 # Ce e de făcut la un lucru care se apasă: rândul din fișa locului (cu orele lui, luate din discuții), cât e ceva de făcut,
 # și ce face clicul pe el:
 # lucru=<id-ul din discuții>|<ce e de făcut; gol = fișa locului nu spune>|<ce face clicul>
-lucru=@dormi||dormi, alegi cât
+lucru=@dormi||alegi cât dormi
 lucru=@cufar||deschizi cufărul
 lucru=moara_lucru|de ajutat la saci|ajuți la saci
-lucru=vanatoare|urme de căprior pe potecă|te iei după urme
+lucru=vanatoare|de vânat|pornești la vânătoare
 lucru=magazia|magazia orcilor|te uiți sub prelată
 lucru=apa_casa|butoiul cu apă, pentru ploști|umpli ploștile
 lucru=gard_cai|de pândit lângă gardul cailor|pândești

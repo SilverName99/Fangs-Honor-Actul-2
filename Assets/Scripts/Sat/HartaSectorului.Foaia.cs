@@ -69,7 +69,7 @@ namespace FangsHonor.Sat
         readonly RandDrum[] m_Drumuri = new RandDrum[2];
 
         /// <summary>How many eat on the way: the rations are counted for them.</summary>
-        static int Oameni => Grupul.Membri.Count;
+        static int Oameni => Grupul.LaDrum;
 
         // ---------------------------------------------------------------- building it
 

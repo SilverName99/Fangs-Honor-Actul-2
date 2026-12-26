@@ -588,9 +588,9 @@ namespace FangsHonor.Sat
 
         InventarulGrupului m_Inventar;
 
-        /// <summary>The book, the inventory or the gear's window is open (the walk waits).</summary>
+        /// <summary>The book, the inventory or the gear's window is open (the walk waits), or the cards at the beginning.</summary>
         public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis || PovesteaSat.Deschisa
-                                                || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null;
+                                                || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null || CartoaneInceput.Deschise;
 
         // ---------------------------------------------------------------- the bed, the chest, the backpack too full (Act 1)
 
@@ -698,11 +698,11 @@ namespace FangsHonor.Sat
         /// <summary>Esc or the right button with something open: closes the book or the inventory (which goes back to the
         /// book when it was opened from there). A talk is not cut short (as in Act 1: closed halfway it kept what
         /// its lines had done and lost what was to come; in someone's menu Esc is "La revedere.", heard by the
-        /// dialogue itself), and the chest and the small panels hear their own keys. True = something is open (closed
-        /// now or not): the caller stays in its view.</summary>
+        /// dialogue itself), and the chest, the small panels and the cards at the beginning hear their own keys. True =
+        /// something is open (closed now or not): the caller stays in its view.</summary>
         public bool InchideFereastra()
         {
-            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null) return true;
+            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null || CartoaneInceput.Deschise) return true;
             if (InchideCartea()) return true;
             if (m_Inventar == null || !m_Inventar.Activ) return false;
             Fisa(null, null);
@@ -761,7 +761,7 @@ namespace FangsHonor.Sat
             // I and C: not over a talk, the chest or a small panel (as in Act 1). Opened over a talk, the window took
             // the screen while the talk under it went on hearing the keys; over the chest or a panel, the blurred
             // screen stayed after it. At an event on the road and in the camp they stay: rations are made there.
-            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null) return;
+            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null || CartoaneInceput.Deschise) return;
             if (k.iKey.wasPressedThisFrame)
             {
                 if (InventarulGrupului.Deschis) InchideFereastra();

@@ -7,11 +7,13 @@ namespace FangsHonor.Lupta
     /// <summary>
     /// The group outside the fight (interfata_actul2.md: now the whole group counts, not only Vale): who is in it, with
     /// their health, armour and states as they are now, the rations (one a day for each, decided by the author), the
-    /// coins, and how many days the orcs' convoy still has to Altaris (proposed by Claude). Elian and Finn go with Vale
-    /// for sure; the player chooses who else (decided by the author, 19 December 2026): Roderick and Bram may come only
-    /// as far as the hamlet, then go back to guard Baum (PROVISIONAL); Kaia has left for the Wardens. The rations are
-    /// made in Baum from the inventory (Sat/Ratia.cs), so the group starts with none. PROVISIONAL: rested, 42 coins, the
-    /// convoy about 60 days away on day 1 (jocul_nou.md, „Socoteala zilelor”).
+    /// coins, and how many days the orcs' convoy still has to Altaris (proposed by Claude). It starts with Vale alone:
+    /// Elian and Finn go with him for sure, but join at the end of their talks (Surse/Baum/dialoguri.txt), and without
+    /// them he doesn't set out from Baum (Sat/HartaSectorului). The player chooses who else (decided by the author, 19
+    /// December 2026): Roderick and Bram may come only as far as the hamlet, then go back to guard Baum (PROVISIONAL);
+    /// Kaia has left for the Wardens. The rations are made in Baum from the inventory (Sat/Ratia.cs), so the group starts
+    /// with none. PROVISIONAL: rested, 12 coins (42 before, for the bridge's toll that is no more), the convoy about 60
+    /// days away on day 1 (jocul_nou.md, „Socoteala zilelor”).
     /// </summary>
     public static class Grupul
     {
@@ -119,8 +121,16 @@ namespace FangsHonor.Lupta
         /// <summary>The armour someone's pieces add (set by Sat/Echipamentul; this side knows nothing of the gear).</summary>
         public static System.Func<Membru, int> ArmuraDinEchipament;
 
-        /// <summary>In order, as they stand in the group (the one who leads first).</summary>
-        static readonly string[] k_Cine = { "Vale", "Fratele Elian", "Finn" };
+        /// <summary>Who is in the group when the game begins.</summary>
+        static readonly string[] k_Cine = { "Vale" };
+
+        /// <summary>Those who go for sure (decided by the author), in the order they stand in the group whenever each of
+        /// them joins (the one who leads first); the others come after them, as they join.</summary>
+        static readonly string[] k_Siguri = { "Vale", "Fratele Elian", "Finn" };
+
+        /// <summary>For how many people a way is counted before it begins (the rations it asks for): those who go for sure
+        /// are counted even before they have said they come.</summary>
+        public static int LaDrum => Membri.Count + k_Siguri.Count(n => !InGrup(n));
 
         /// <summary>The most in a group (decided by the author).</summary>
         public const int Maxim = 6;
@@ -139,9 +149,17 @@ namespace FangsHonor.Lupta
             if (InGrup(nume) || Membri.Count >= Maxim) return false;
             var f = ListaLuptatori.Incarca()?.aliati.Find(x => x != null && x.nume == nume);
             if (f == null) return false;
-            s_Membri.Add(Nou(f));
+            s_Membri.Insert(LoculLui(nume), Nou(f));
             if (!string.IsNullOrEmpty(panaLa)) s_PanaLa[nume] = panaLa;
             return true;
+        }
+
+        // where someone who joins now stands: the three of k_Siguri in their order, before everyone else
+        static int LoculLui(string nume)
+        {
+            int Rang(string n) => System.Array.IndexOf(k_Siguri, n) is var i && i >= 0 ? i : k_Siguri.Length;
+            int loc = s_Membri.FindIndex(m => Rang(m.fisa.nume) > Rang(nume));
+            return loc < 0 ? s_Membri.Count : loc;
         }
 
         static Membru Nou(FisaLuptator f)
@@ -185,7 +203,7 @@ namespace FangsHonor.Lupta
         public static void CresteIncrederea(string nume, int cat) => Incredere[nume] = Mathf.Clamp(IncredereaLui(nume) + cat, 0, IncredereMax);
 
         [Salvat] public static int Ratii = 0;
-        [Salvat] public static int Monede = 42;
+        [Salvat] public static int Monede = 12;
 
         /// <summary>The firewood carried, in armfuls: one burns each night at the camp (PROVISIONAL: 2 at the start).</summary>
         [Salvat] public static int Lemne = 2;
@@ -211,7 +229,7 @@ namespace FangsHonor.Lupta
             Incredere.Clear();
             s_Obiecte.Clear();
             Ratii = 0;
-            Monede = 42;
+            Monede = 12;
             Lemne = 2;
         }
 

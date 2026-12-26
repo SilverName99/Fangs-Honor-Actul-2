@@ -771,10 +771,12 @@ namespace FangsHonor.Sat
                             if (s.Length < 2) continue;
                             var bucati = s.Substring(1).Split('@');
                             string nume = bucati[0].Trim(), panaLa = bucati.Length > 1 ? bucati[1].Trim() : null;
-                            // who comes and who stays is news: it goes in the journal too, to be found again
+                            // who comes and who stays is news: it goes in the journal too, to be found again (Vale
+                            // alone says "with me", with someone beside him already, "with us")
+                            string cuCine = Grupul.Membri.Count > 1 ? "noi" : "mine";
                             if (s[0] == '+' && Grupul.Adauga(nume, panaLa))
                             {
-                                string vine = $"{nume} vine cu noi{(panaLa == "satuc" ? " până la sătuc" : "")}";
+                                string vine = $"{nume} vine cu {cuCine}{(panaLa == "satuc" ? " până la sătuc" : "")}";
                                 linii.Add((vine, true));
                                 JurnalulDrumului.Scrie(vine + ".");
                             }
