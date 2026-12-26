@@ -398,6 +398,7 @@ Exemple: `Surse/Fundaluri/Trecere/README.md`.
 - Copia are 4/5 din mărimea imaginii: cam cât se vede pe un ecran de 1920×1080. Se importă fără variante mai mici (mipmaps), deci comprimată: un drum ține vreo 20 MB pe placa video în loc de 130, o trecere 40–70 în loc de 270–500, la fel de limpede și fără să tremure iarba.
 - Bucățile unei treceri se lucrează ca o singură imagine, între cele două locuri ale ei, deci îmbinările rămân exacte.
 - Pe marginea pajiștii podișului curăță și firimiturile cenușii de cer rămase la decupare (acolo unde stratul se repetă).
+- Din pădure scoate punctele albe și turcoaz rămase între frunze la decupare: iau culoarea frunzelor din jur, iar unde pata e mare, între ace închise la culoare, rămâne un gol prin care se vede departele.
 - După o imagine nouă sau schimbată se rulează din nou, apoi se refac scenele. Fără copii (șterse), drumul arată ca înainte.
 
 ## unity/: în Editorul deschis

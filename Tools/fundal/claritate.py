@@ -36,6 +36,7 @@ FIN, FORME, LARG, CULORI = 2.1, 1.8, 1.25, 1.10   # how much stronger each part 
 STRATURI = ("Mijloc", "Drum", "PrimPlan")
 TARIE = {"Padure_Mijloc": 0.6, "PrimPlan": 0.8}   # the forest is dense already; the foreground stands nearest, out of focus
 MARGINE = {"Podis_Mijloc"}                        # grey crumbs of a cut-out sky on the meadow's upper edge
+FRUNZE = "Padure_Mijloc"                          # bright crumbs of it between the forest's leaves
 MARGIN = 800                                      # what is seen on each side of a piece: more than the widest blur reaches
 MARIME = 0.8                                      # how large the copy is, against its picture (sides that divide by four)
 
@@ -83,6 +84,28 @@ def clean_edge(a, w):
         if warm[x] > 40 and gri.any():
             l = (p @ LUM) / max(1.0, ref[x] @ LUM)
             a[y[gri], x, :3] = ref[x] * np.clip(l[gri], 0.9, 1.06)[:, None]
+    return a
+
+
+def crumbs(a):
+    """what is left between the leaves of the pale sky the forest was cut out of (white, turquoise dots) takes the colour of what
+    is round it; a large patch among dark needles becomes the hole it should have been, and the far land is seen there"""
+    rgb, A = a[..., :3], a[..., 3]
+    r, g, b = (rgb[..., i] for i in range(3))
+    L = rgb @ LUM
+    near, wider = (cv2.medianBlur(np.clip(L, 0, 255).astype(np.uint8), k).astype(np.float32) for k in (15, 61))
+    pale = (A > 8) & ((b > r - 4) & (g > r) & (L > 105) & (L > near + 30) | (np.minimum(b, g) > r - 6) & (L > 185) & (L > wider + 40))
+    rim = (cv2.dilate(pale.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0) & ~pale & (A > 8) & (g > r + 4) & (b > r - 4)
+    w = np.where(pale | rim, 0, A / 255).astype(np.float32)
+    blur = lambda x: cv2.GaussianBlur(x, (0, 0), 4)
+    n = blur(w)
+    around = np.stack([blur(rgb[..., i] * w) for i in range(3)], -1) / (n + 1e-5)[..., None]
+    _, which, stats, _ = cv2.connectedComponentsWithStats(cv2.dilate(pale.astype(np.uint8), np.ones((3, 3), np.uint8)), connectivity=8)
+    large = stats[:, cv2.CC_STAT_AREA] > 150
+    large[0] = False
+    a = a.copy()
+    a[pale | rim, :3] = around[pale | rim]
+    a[pale & (large[which] & (around @ LUM < 95) | (n < 0.02)), 3] = 0
     return a
 
 
@@ -194,6 +217,8 @@ with ThreadPoolExecutor(4) as pool:   # (only the writing of the files waits on 
             continue
         im = image(png)
         w = np.concatenate([im[:, -MARGIN:], im, im[:, :MARGIN]], 1).astype(np.float32)
+        if FRUNZE in png:
+            w = crumbs(w)
         k, e = strength(png)
         n = np.ones(w.shape[1], np.float32)
         jobs.append(pool.submit(write, png, clear(w, k * n, e * n)))
@@ -207,7 +232,9 @@ with ThreadPoolExecutor(4) as pool:   # (only the writing of the files waits on 
         if not any(due(p) for p in fixed):
             continue
         parts = [image(A)[:, -MARGIN:]] + [image(p) for p in fixed] + [image(B)[:, :MARGIN]]
-        row = np.concatenate(parts, 1)
+        row = np.concatenate(parts, 1).astype(np.float32)
+        if FRUNZE in A or FRUNZE in B:
+            row = crumbs(row)
         at = np.cumsum([0] + [p.shape[1] for p in parts])
         mid = 1 + next(i for i, x in enumerate(t[1:-1]) if x.startswith("@"))
         s = smooth((np.arange(row.shape[1], dtype=np.float32) - at[mid]) / (at[mid + 1] - at[mid]))   # from the one land's to the other's
@@ -215,7 +242,7 @@ with ThreadPoolExecutor(4) as pool:   # (only the writing of the files waits on 
         k, e = kA + (kB - kA) * s, eA + (eB - eA) * s
         for i, p in enumerate(fixed, 1):
             x0, x1 = at[i] - MARGIN, at[i + 1] + MARGIN
-            jobs.append(pool.submit(write, p, clear(row[:, x0:x1].astype(np.float32), k[x0:x1], e[x0:x1])))
+            jobs.append(pool.submit(write, p, clear(row[:, x0:x1], k[x0:x1], e[x0:x1])))
         for p in fixed:
             images.pop(p, None)
     for j in jobs:
