@@ -689,8 +689,9 @@ namespace FangsHonor.Sat
                         if (!Povestea.Are("misiune:" + id))
                         {
                             Povestea.Pune("misiune:" + id);
+                            // (in a village the news of the step says it, on its parchment, as the talk ends: Sat/VesteaPasului.cs)
                             var m = Misiunile.Cu(id);
-                            linii.Add(($"În carte: {(m != null ? m.titlu : id)}", true));
+                            if (Activa) linii.Add(($"În carte: {(m != null ? m.titlu : id)}", true));
                             Misiunile.Prinde(id);
                         }
                         break;

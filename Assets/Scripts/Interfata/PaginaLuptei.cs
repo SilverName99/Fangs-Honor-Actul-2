@@ -111,14 +111,14 @@ namespace FangsHonor.Interfata
             {
                 y += 8f;
                 Antet("Am pierdut", ref y, antet);
-                Linie(string.Join("  ·  ", m_R.pierderi), y, 30f, Rosu, m_FB);
+                Linie(string.Join(" · ", m_R.pierderi), y, 30f, Rosu, m_FB);
                 y += 30f;
             }
             if (folosite)
             {
                 y += 8f;
                 Antet("Am folosit", ref y, antet);
-                Linie(string.Join("  ·  ", m_R.folosite), y, 28f, Maro, m_F);
+                Linie(string.Join(" · ", m_R.folosite), y, 28f, Maro, m_F);
                 y += 28f;
             }
             y += 10f;

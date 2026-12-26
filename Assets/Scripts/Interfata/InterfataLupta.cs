@@ -66,7 +66,7 @@ namespace FangsHonor.Interfata
         Forme m_Forme;
         RectTransform m_Canvas, m_Panou, m_Rand, m_BaraRand, m_Bare;
         Camera m_CamUi;
-        CanvasGroup m_Sus, m_Abilitati, m_Jos;
+        CanvasGroup m_Sus, m_Abilitati, m_Jos, m_PanouGrup;
         RectTransform m_JosRT;   // the bottom panel: hidden, it slides down out of the screen with the camera
         UnityEngine.UI.Image m_ButonAscunde;
         bool m_Ascuns, m_PesteOchi;
@@ -280,11 +280,11 @@ namespace FangsHonor.Interfata
             {
                 m_PesteGrup = true;
                 ColoreazaCartea();
-                ArataCarte("Grup (G)", !LuptaPeRunde.PeDrum || m_Aseaza ? $"Abilitățile fiecăruia: alege cel mult {AbilitatiActive.CelMult} active."
+                ArataCarte("Cartea (C)", !LuptaPeRunde.PeDrum || m_Aseaza ? $"Abilitățile fiecăruia: alege cel mult {AbilitatiActive.CelMult} active."
                     : "Abilitățile fiecăruia, explicate." + (PoateCartea ? "" : " Se deschide la tura ta."), carte.rectTransform, 0f);
             };
             gm.iese = () => { m_PesteGrup = false; AscundeCarte(); ColoreazaCartea(); };
-            gm.clic = () => DeschideGrupul(!m_Grupul.Deschis);
+            gm.clic = () => DeschideGrupul(!GrupulDeschis);
             gm.poate = () => PoateCartea;
 
             ConstruiestePanoul();
@@ -314,6 +314,7 @@ namespace FangsHonor.Interfata
             pim.rectTransform.offsetMin = new Vector2(-12f, -8f);
             pim.rectTransform.offsetMax = new Vector2(12f, 0f);
             m_Panou = Ui.Nou("Continut", jos);
+            m_PanouGrup = m_Panou.gameObject.AddComponent<CanvasGroup>();
             Ui.Pune(m_Panou, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(k_PanouL, k_PanouH), Vector2.zero);
             foreach (var (x, y) in new[] { (960f, k_PanouH - 6f), (960f, 6f) })
             {
@@ -1001,12 +1002,16 @@ namespace FangsHonor.Interfata
         public void Actualizeaza()
         {
             if (!m_Gata || !gameObject.scene.isLoaded) return;   // (the scene going away takes the mouse off a button: the fighters may be gone already)
-            m_Sus.alpha = m_Intunecat || m_Ascuns || m_DinCarte ? 0f : 1f;
+            // the scene has just opened and nobody is at turn, nor chosen: only the fighters and the panel's slate (a black
+            // portrait, bars without numbers and an empty row of the round stood there for a moment, on every road to a fight)
+            bool nimeni = m_Curent == null;
+            m_PanouGrup.alpha = nimeni ? 0f : 1f;
+            m_Sus.alpha = m_Intunecat || m_Ascuns || m_DinCarte || nimeni ? 0f : 1f;
             m_Sus.blocksRaycasts = !m_Intunecat && !m_Ascuns;
             m_Jos.alpha = 1f;   // hidden, it slides down out of the screen as the camera rises (see Update), never leaving a gap
             m_Jos.blocksRaycasts = !m_Ascuns;
             m_PanouUmbra.enabled = m_Intunecat;
-            m_ButonAscunde.gameObject.SetActive(!m_Intunecat);
+            m_ButonAscunde.gameObject.SetActive(!m_Intunecat && !nimeni);
             m_ButonAscunde.color = m_PesteOchi ? new Color(1f, 0.92f, 0.75f, 1f)
                                  : new Color(1f, 1f, 1f, m_Ascuns ? 0.45f : 1f);   // faint while the rest is hidden
             ColoreazaCartea();
@@ -1501,7 +1506,7 @@ namespace FangsHonor.Interfata
             AscundeCarte();
             AscundeExplicatia();
             if (m_DinCarte) { if (!da) InchideCartea(); }
-            else if (da && m_Aseaza && LuptaPeRunde.PeDrum) DeschideCartea();
+            else if (da && LuptaPeRunde.PeDrum) DeschideCartea();
             else
             {
                 m_Grupul.SeAleg = m_Aseaza;
@@ -1510,7 +1515,8 @@ namespace FangsHonor.Interfata
             laGrup?.Invoke();
         }
 
-        // the same book as in the village and on the map, at the abilities of the one chosen on the field
+        // the same book as in the village and on the map, at the abilities of the one chosen on the field, or at turn; once the
+        // fight has begun it is only read (the small book of the tests, where everything can be changed, is PanoulGrupului)
         void DeschideCartea()
         {
             if (m_CarteaDrumului == null)
@@ -1525,21 +1531,49 @@ namespace FangsHonor.Interfata
             float k = Mathf.Min(1f, Mathf.Min(m_Canvas.rect.height / 1080f, m_Canvas.rect.width / 1660f));
             r.localScale = new Vector3(k, k, 1f);
             Ui.Pune(r, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), m_Canvas.rect.size / k, Vector2.zero);
-            Grupul.Membru el = null;
-            foreach (var x in Grupul.Membri) if (x.fisa != null && m_Curent?.fisa != null && x.fisa.Persoana == m_Curent.fisa.Persoana) el = x;
+            var el = MembrulLui(m_Curent);   // (at a foe's turn: whoever the book was at)
             m_DinCarte = true;
+            m_CarteaDrumului.DoarDeCitit = !m_Aseaza;
+            CuVietileDeAcum(true);
             m_CarteaDrumului.Arata(true, FangsHonor.Sat.Noutati.Abilitati, el);
             m_Panou.gameObject.SetActive(false);   // (only its slate stays, as at the end of a fight: "Închide" and the keys' row stood over the numbers)
             Actualizeaza();
+        }
+
+        // who he is in the group (null: a foe, or nobody of the group)
+        static Grupul.Membru MembrulLui(InLupta l)
+        {
+            if (l != null && l.fisa != null)
+                foreach (var x in Grupul.Membri) if (x.fisa != null && x.fisa.Persoana == l.fisa.Persoana) return x;
+            return null;
         }
 
         void InchideCartea()
         {
             m_DinCarte = false;
             m_CarteaDrumului.Arata(false);
+            CuVietileDeAcum(false);
             m_Panou.gameObject.SetActive(true);
-            foreach (var l in asezare.aliatiPusi) if (l.fisa != null) l.active = l.fisa.ActiveLaInceput();
+            if (!m_CarteaDrumului.DoarDeCitit) foreach (var l in asezare.aliatiPusi) if (l.fisa != null) l.active = l.fisa.ActiveLaInceput();
             Actualizeaza();
+        }
+
+        // the book reads the group, whose life and armour change only when the fight is over: while it is open (nothing happens in
+        // the fight then) they are those of now, and afterwards what they were
+        readonly List<(Grupul.Membru m, int viata, int armura)> m_Dinainte = new List<(Grupul.Membru, int, int)>();
+
+        void CuVietileDeAcum(bool da)
+        {
+            foreach (var (m, viata, armura) in m_Dinainte) (m.viata, m.armura) = (viata, armura);
+            m_Dinainte.Clear();
+            if (!da) return;
+            foreach (var l in asezare.aliatiPusi)
+            {
+                var m = MembrulLui(l);
+                if (m == null) continue;
+                m_Dinainte.Add((m, m.viata, m.armura));
+                (m.viata, m.armura) = (Mathf.Max(0, l.viata), Mathf.Max(0, l.armura));
+            }
         }
 
         /// <summary>True while the group's panel is open (the fight waits for it).</summary>
@@ -1596,6 +1630,7 @@ namespace FangsHonor.Interfata
             if (tast != null && tast.gKey.wasPressedThisFrame) DeschideGrupul(!GrupulDeschis);
             if (GrupulDeschis && tast != null && tast.escapeKey.wasPressedThisFrame) { DeschideGrupul(false); return; }
             foreach (var kv in m_IneleGoale) if (kv.Value != null && kv.Value.enabled) PuneInelulGol(kv.Key, kv.Value);
+            if (tast != null && tast.cKey.wasPressedThisFrame) { DeschideGrupul(!GrupulDeschis); return; }   // the book has one key everywhere, C (G is the one from before)
             m_GlowSchimba.color = new Color(1f, 0.8f, 0.35f, m_CereMutare ? 0.6f + 0.3f * Mathf.Sin(Time.unscaledTime * 4f) : 0f);
             for (int i = 0; i < 4; i++)   // the chosen ability's frame glows, breathing
                 m_GlowAbil[i].color = new Color(1f, 0.8f, 0.35f, m_Curent != null && i < m_Curent.active.Count && m_Curent.active[i] == m_Aleasa

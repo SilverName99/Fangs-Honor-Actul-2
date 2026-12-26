@@ -161,9 +161,17 @@ namespace FangsHonor.Sat
         float m_Schimbate = -1f;   // when the active ones last changed
         Vector2 m_UndeSchimbate;   // and where the mouse was then
 
+        /// <summary>Opened during a fight: the active ones are only read, they are chosen before it.</summary>
+        public bool DoarDeCitit;
+
         // makes it active or puts it aside, or says why not
         void Comuta(Abilitate a)
         {
+            if (DoarDeCitit)
+            {
+                if (m_Foaie == null) Citeste(a);
+                return;
+            }
             // (the second click of a double one, in the same place: by then another of the active ones has come under the mouse)
             if (m_Foaie != null || Time.unscaledTime < m_Schimbate + 0.3f && (InterfataSat.Mouse - m_UndeSchimbate).sqrMagnitude < 64f) return;
             m_DeCitit = null;
@@ -181,7 +189,7 @@ namespace FangsHonor.Sat
         // the row under the active ones: what a click does, or why the last one did nothing
         void Indruma(string deCeNu)
         {
-            m_Indrumare.text = deCeNu ?? (m_UnRand ? "Un clic o lasă deoparte sau o ia iar în luptă." : "Un clic pe una știută o pune aici sau o scoate.");
+            m_Indrumare.text = deCeNu ?? (DoarDeCitit ? "Se aleg înainte de luptă. Acum doar se citesc." : m_UnRand ? "Un clic o lasă deoparte sau o ia iar în luptă." : "Un clic pe una știută o pune aici sau o scoate.");
             m_Indrumare.color = deCeNu != null ? CernealaRosie : CernealaMaro;
         }
 

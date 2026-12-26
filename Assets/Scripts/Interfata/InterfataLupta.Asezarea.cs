@@ -95,7 +95,7 @@ namespace FangsHonor.Interfata
             }
             for (int loc = 0; loc < AsezareLupta.Locuri; loc++) m_Placi[loc] = Placa(loc);
 
-            ButonAsezare("Abilități", "G", 18f, 196f, () => DeschideGrupul(!GrupulDeschis));
+            ButonAsezare("Abilități", "C", 18f, 196f, () => DeschideGrupul(!GrupulDeschis));
             ButonAsezare("Începe lupta", "Enter", 226f, 214f, () => laIncepe?.Invoke());
             CineAsteapta();
         }

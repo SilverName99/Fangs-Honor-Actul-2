@@ -111,7 +111,7 @@ namespace FangsHonor.Interfata
         void Butoanele()
         {
             m_InOptiuni = false;
-            CorpNou("Meniul");
+            CorpNou("Meniu");
             var b = new (string text, string icon, Action clic)[]
             {
                 ("Continuă", "ui_icon_continua", Inchide),

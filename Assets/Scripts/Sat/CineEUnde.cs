@@ -273,7 +273,13 @@ namespace FangsHonor.Sat
             if (v.GetComponentsInChildren<PersonajSat>(true).Any(p => p.AiciLa(ora) && p.GetComponent<TintaSat>() == null)) return null;
             const string s = "Nimeni aici la ora asta.";
             var vine = Urmatorul(v, ora);
-            if (vine == null || !Cunoscut(vine.cine, v)) return s;
+            if (vine == null)   // nobody comes back: what the program says of the place („E gol: Kaia a plecat la Străjeri”)
+            {
+                const string gol = "E gol: ";
+                var r = ProgramSat.Al != null ? ProgramSat.Al.Randuri(v.id, ora).FirstOrDefault(i => i.text.StartsWith(gol)) : null;
+                return r != null ? r.text.Substring(gol.Length) + "." : s;
+            }
+            if (!Cunoscut(vine.cine, v)) return s;
             var acum = UndeE(vine.cine, ora);
             return acum != null && acum.vedere != v && acum.rand != "" ? $"{s}\n{acum.rand}, {Pana(acum.pana)} ({acum.vedere.nume})." : $"{s}\n{Vine(vine, ora)}.";
         }

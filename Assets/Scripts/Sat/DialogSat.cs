@@ -507,6 +507,7 @@ namespace FangsHonor.Sat
         void SpunePrimite()
         {
             if (m_Primite.Count == 0) return;
+            m_Castiguri.GetComponent<Urcare>().FaLoc(m_Primite.Count * 34f);
             for (int i = 0; i < m_Primite.Count; i++)
             {
                 var (text, bine) = m_Primite[i];
@@ -525,28 +526,47 @@ namespace FangsHonor.Sat
         /// <summary>The texts of what was received rise and fade; the holder goes when they are all gone.</summary>
         class Urcare : MonoBehaviour
         {
-            readonly List<(TextMeshProUGUI t, Vector2 start, float s)> m_T = new List<(TextMeshProUGUI, Vector2, float)>();
+            class Primit
+            {
+                public TextMeshProUGUI t;
+                public Vector2 start;
+                public float s;               // for how long it has been rising
+                public float peste, urca;     // lifted over the ones that came after it: how far, and how much of it is done
+                public float Y => start.y + s * 22f + peste;
+            }
+
+            readonly List<Primit> m_T = new List<Primit>();
             public bool Gol => m_T.Count == 0;
 
-            public void Adauga(TextMeshProUGUI t) => m_T.Add((t, t.rectTransform.anchoredPosition, 0f));
+            public void Adauga(TextMeshProUGUI t) => m_T.Add(new Primit { t = t, start = t.rectTransform.anchoredPosition });
+
+            /// <summary>Those still on the screen go up over rows <paramref name="inalt"/> high that come under them (three things
+            /// bought one after another were written one over another).</summary>
+            public void FaLoc(float inalt)
+            {
+                float jos = float.MaxValue;
+                foreach (var x in m_T) jos = Mathf.Min(jos, x.Y);
+                if (jos >= inalt) return;
+                foreach (var x in m_T) x.peste += inalt - jos;
+            }
 
             void Update()
             {
                 for (int i = m_T.Count - 1; i >= 0; i--)
                 {
-                    var (t, start, s) = m_T[i];
-                    s += Time.unscaledDeltaTime;
-                    if (t == null || s >= 2.6f)
+                    var x = m_T[i];
+                    x.s += Time.unscaledDeltaTime;
+                    if (x.t == null || x.s >= 2.6f)
                     {
-                        if (t != null) Destroy(t.gameObject);
+                        if (x.t != null) Destroy(x.t.gameObject);
                         m_T.RemoveAt(i);
                         continue;
                     }
-                    t.rectTransform.anchoredPosition = start + new Vector2(0f, s * 22f);
-                    var c = t.color;
-                    c.a = s < 1.8f ? 1f : 1f - (s - 1.8f) / 0.8f;
-                    t.color = c;
-                    m_T[i] = (t, start, s);
+                    x.urca = Mathf.Lerp(x.urca, x.peste, 1f - Mathf.Exp(-22f * Time.unscaledDeltaTime));
+                    x.t.rectTransform.anchoredPosition = x.start + new Vector2(0f, x.s * 22f + x.urca);
+                    var c = x.t.color;
+                    c.a = x.s < 1.8f ? 1f : 1f - (x.s - 1.8f) / 0.8f;
+                    x.t.color = c;
                 }
                 if (m_T.Count == 0 && s_Activ == null) Destroy(gameObject);
             }

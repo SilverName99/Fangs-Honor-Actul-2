@@ -242,9 +242,23 @@ namespace FangsHonor.Lumina
 
         float Intoarcere(Mana m) => m_Repaus.TryGetValue(m.os, out var r) ? Mathf.DeltaAngle(r, m.os.eulerAngles.z) : 0f;
 
+        bool m_AArs;   // it has burnt since the scene opened
+
+        // the particles are born already burning, with the scene: opened by day, a flame hung for half a second where no torch was
+        static void Goleste(ParticleSystem p)
+        {
+            if (p != null && p.particleCount > 0) p.Clear();
+        }
+
         void Arde()
         {
             float a = Arsa;
+            if (a > 0.001f) m_AArs = true;
+            else if (!m_AArs)
+            {
+                Goleste(flacara);
+                Goleste(halou);
+            }
             if (bat != null)
             {
                 bat.enabled = a > 0.001f;
