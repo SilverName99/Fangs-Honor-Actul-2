@@ -919,14 +919,17 @@ namespace FangsHonor.Lupta
                 Vector3 d = asezare.Mutare(l, l.loc, loc);
                 de[i] = l.transform.position;
                 spre[i] = de[i] + d;
+                // over or behind the others as where he goes: along his line from the first step (two who change places there pass one
+                // before the other), from one line to the other half way (till then he is still before, or behind, the one beside him)
+                bool peLinie = AsezareLupta.Loc(l.loc).linie == AsezareLupta.Loc(loc).linie;
                 l.loc = loc;
-                var sg = l.GetComponent<UnityEngine.Rendering.SortingGroup>();
-                if (sg != null) sg.sortingOrder = AsezareLupta.OrdineaLocului(loc);
+                if (peLinie) Adancime(l);
             }
             ui.Actualizeaza();
             for (float t = 0f; t < 0.5f; t += Time.deltaTime)
             {
                 float u = Mathf.SmoothStep(0f, 1f, t / 0.5f);
+                if (u >= 0.5f) foreach (var m in mutari) Adancime(m.l);
                 for (int i = 0; i < mutari.Count; i++)
                 {
                     var l = mutari[i].l;
@@ -943,9 +946,16 @@ namespace FangsHonor.Lupta
             for (int i = 0; i < mutari.Count; i++)
             {
                 mutari[i].l.transform.position = spre[i];
+                Adancime(mutari[i].l);
                 if (mutari[i].l.Semne != null) mutari[i].l.Semne.Vizibil = 1f;
             }
             ui.Actualizeaza();
+
+            static void Adancime(InLupta l)
+            {
+                var sg = l.GetComponent<UnityEngine.Rendering.SortingGroup>();
+                if (sg != null) sg.sortingOrder = AsezareLupta.OrdineaLocului(l.loc);
+            }
         }
 
         // ---------------------------------------------------------------- the end

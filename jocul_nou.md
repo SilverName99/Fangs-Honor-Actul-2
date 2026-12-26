@@ -435,7 +435,7 @@ Decis de autor:
   - Provizoriu (propus de Claude):
     - 2 lupi în loc deschis, 3 în pădure;
     - cu cineva de strajă, grupul e pregătit (+10 precizie în primele 2 runde);
-    - fără strajă, lupii îi prind în somn: luptă din ordinea de mers, fără să se poată așeza (decis de autor), iar în prima rundă n-au pe unde fugi;
+    - fără strajă, lupii îi prind în somn: nu se pot așeza (decis de autor), deci luptă din ordinea de mers, iar în prima rundă n-au pe unde fugi;
     - învinși, pierd 2 rații.
 - **Baloanele de vorbă stau pe loc** cât sunt pe ecran.
 - **Panoul taberei, pe rânduri**: fiecare personaj cu fața în stânga și alegerile lui în dreapta. Mai mult de trei rânduri se derulează cu un slider. Din 25 decembrie 2026, în locul lui e „Pe rând, la foc”, mai sus.
@@ -616,7 +616,7 @@ Decis de autor:
   - **„Schimbă locul”** merge și pe diagonală, și într-un loc gol de alături; ia tura, ca înainte.
   - **Cine n-are nicio abilitate de pe locul lui** vede un rând care îi spune unde să se mute, iar „Schimbă locul” strălucește.
   - **Efectele care schimbă lovitura** (Avânt, Curaj, Groază) țin atâtea ture ale celui care le are câte scrie pe ele: „2 runde” înseamnă două lovituri.
-  - **Cei găsiți dormind de lupi** pornesc din ordinea de mers (decis de autor), iar altceva rău nu li se mai întâmplă (**propus de Claude**): starea „Prins în somn” (în joc, +20% daune primite, 2 runde) și iconița ei au ieșit.
+  - **Cei găsiți dormind de lupi** nu se pot așeza (decis de autor). Pornesc din ordinea de mers, iar altceva rău nu li se mai întâmplă (amândouă, **propuse de Claude**): starea „Prins în somn” (în joc, +20% daune primite, 2 runde) și iconița ei au ieșit.
   - **Textele mici**: „Mistrețul atacă”, „Lupul cenușiu 2 e amețit: pierde tura”; inamicii de același fel au numere.
 - **Stările luptei, cu reguli** (făcut, 25 decembrie 2026, în tura de noapte; ce a acceptat autorul pe 23 decembrie e scris la fiecare, restul e **propus de Claude**; cifrele, PROVIZORII, într-un singur loc: `Assets/Scripts/Lupta/Socoteala.cs`):
   - **O rană e un singur număr**: „Sângerare 3” ia 3 viață la începutul turei lui, apoi 2, apoi 1. Cele de același fel se adună, cel mult până la 6 (autorul acceptase „cel mult ×3”: 6 înseamnă tot trei Sfâșieri de câte 2). Un critic lasă o rană cu 1 mai mare.
@@ -808,7 +808,7 @@ Decis de autor:
   - **Unde apare**: chiar pe câmpul de luptă, înaintea primei runde, la luptele de pe drum pe care le începi tu sau care te găsesc treaz: podul, întâmplările, lupii văzuți de cel de strajă. Nu apare între valuri, la lecția unchiului și în luptele de probă.
   - **Ce faci acolo**: un clic pe un aliat, apoi pe locul nou, sau îl tragi acolo; cine stă deja acolo trece în locul lui. Lângă fiecare loc scrie câte dintre abilitățile lui active merg de acolo („2 din 3”). „Abilități” (G) deschide cartea mare, cea de pe tasta C, la abilitățile omului ales: acolo le lași deoparte sau le iei iar. În dreapta scrie cine te așteaptă și cum luptă fiecare fel de inamic, pe scurt; regula întreagă e pe cartonașul lui, sub mouse. La pod scrie și „valul 1 din 2”.
   - **Cine nu schimbă nimic** apasă „Începe lupta” (Enter) și pornește din locurile propuse de joc. Ce ai ales rămâne pentru fiecare om, la luptele următoare și după „Continuă”.
-  - **Surprinși** sunt cei găsiți dormind, fără strajă. Ecranul nu apare, iar ei pornesc din ordinea de mers: Vale, apoi ceilalți, în ordinea în care au venit în grup.
+  - **Surprinși** sunt cei găsiți dormind, fără strajă. Ecranul nu apare, iar ei pornesc din ordinea de mers (ordinea e **propusă de Claude**): Vale, apoi ceilalți, în ordinea în care au venit în grup.
 - **Turele pe runde, ca în DD** (decis de autor): în fiecare rundă, fiecare luptător acționează o dată, în ordinea vitezei.
 - **Ceasul din luptă** (idee a autorului, decisă): în interfață se vede ceasul cu momentul zilei, iar fiecare rundă îl duce puțin înainte. O luptă care se lungește poate ajunge până seara, iar lumina se schimbă treptat. Cât timp ține o rundă, de hotărât (**propus de Claude**: vreo 10 minute din joc).
 - **Panoul grupului** (decis de autor, ca în DD): înainte de o luptă alegi abilitățile active ale fiecăruia din grup, Vale inclusiv. Se văd și cele știute, și cele încă neînvățate, explicate pe înțeles, cu ilustrații (de exemplu, din ce locuri se folosesc și pe ce locuri lovesc). Câte abilități active, de hotărât (**propus de Claude**: 4, ca în DD). Se aleg din carte, oricând în afara luptei, sau din „Pregătirea” (făcut, 26 decembrie 2026); în luptele de pe drum, cartea doar se citește, la tura ta, iar la lecția unchiului Vale are toate loviturile lui, orice ai scos (**propus de Claude**).

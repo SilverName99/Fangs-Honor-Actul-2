@@ -212,13 +212,16 @@ namespace FangsHonor.Interfata
 
         void ActualizeazaAsezarea()
         {
-            m_Rand.gameObject.SetActive(!m_Aseaza);
-            foreach (var b in m_ButoaneTura) b.SetActive(!m_Aseaza);
-            foreach (var b in m_ButoaneAsezare) b.SetActive(m_Aseaza);
+            // (only what is otherwise: when the panel goes away with the mouse on one of its buttons, as at the end of a fight, the
+            // button asks for this while it is itself being switched off, and Unity takes that for an error)
+            static void Arata(GameObject g, bool da) { if (g.activeSelf != da) g.SetActive(da); }
+            Arata(m_Rand.gameObject, !m_Aseaza);
+            foreach (var b in m_ButoaneTura) Arata(b, !m_Aseaza);
+            foreach (var b in m_ButoaneAsezare) Arata(b, m_Aseaza);
             if (m_Asezare == null) return;
-            m_Asezare.gameObject.SetActive(m_Aseaza);
-            m_GrupIco.gameObject.SetActive(!m_Aseaza);   // its button is beside „Începe lupta”
-            m_Asteapta.gameObject.SetActive(m_Aseaza);
+            Arata(m_Asezare.gameObject, m_Aseaza);
+            Arata(m_GrupIco.gameObject, !m_Aseaza);   // its button is beside „Începe lupta”
+            Arata(m_Asteapta.gameObject, m_Aseaza);
             if (!m_Aseaza) return;
             m_Goale.Clear();
             for (int loc = 0; loc < AsezareLupta.Locuri; loc++)
@@ -287,12 +290,15 @@ namespace FangsHonor.Interfata
         int PlacaLa(Vector2 ecran) => Array.FindIndex(m_Placi, p => RectTransformUtility.RectangleContainsScreenPoint(p.rt, ecran, m_CamUi));
 
         /// <summary>The place meant by a point of the screen while somebody is dragged: the one whose plate is there, that of
-        /// the one who stands there, or the free one; -1 over a foe.</summary>
+        /// the one who stands there, or the free one; -1 over a foe. Over himself, once he was carried some way, the free place
+        /// behind him: his own legs hide its ring (from the high line, the ring of the low one is in full sight).</summary>
         int LocLa(Vector2 ecran)
         {
             int placa = PlacaLa(ecran);
             if (placa >= 0) return placa;
             var l = LuptatorLa(ecran);
+            if (l != null && l == m_Tinut && AsezareLupta.Loc(l.loc).linie == 0 && m_Goale.Contains(l.loc + 1)
+                && (ecran - m_TinutDe).magnitude > Screen.height * 0.04f) return l.loc + 1;
             return l == null ? LocGolLa(ecran) : l.aliat ? l.loc : -1;
         }
 
