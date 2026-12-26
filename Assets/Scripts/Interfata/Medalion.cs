@@ -285,7 +285,6 @@ namespace FangsHonor.Interfata
             Efect.Otrava => m_Tema.stareOtrava,
             Efect.Umbra => m_Tema.stareUmbra,
             Efect.CriticSigur => m_Tema.stareCriticSigur,
-            Efect.PrinsInSomn => m_Tema.starePrinsInSomn != null ? m_Tema.starePrinsInSomn : m_Tema.stareAmetit,
             Efect.Incurajare => m_Tema.stareIncurajat,
             Efect.Riposta => m_Tema.stareRiposta,
             Efect.Atac => m_Tema.stareAtac,

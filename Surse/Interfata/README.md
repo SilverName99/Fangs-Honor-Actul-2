@@ -454,7 +454,16 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Inelele**: la mutare sunt aurii, și sub vecini, și pe locurile goale; la o lovitură rămân roșii.
 - **Fișa unei abilități** are un punct alb pe pătratul în care stă omul, iar dacă nu merge, spune de unde merge („Doar de la mijloc sau din spate”).
 - **Numerele inamicilor** stau pe un disc la capătul barei și pe fața din rândul turelor. Numele articulat, pentru fraze, e la `articulat=` în `Surse/luptatori.txt`.
-- **Iconița „Prins în somn”**: `Assets/Art/Interfata/Stari/PrinsInSomn.png`, din `Surse/Revizie25dec/iconite/PrinsInSomn_bronz.png` (cea de bronz: pe pergament nu se deslușea la mărimea din luptă).
+- **Starea „Prins în somn”** nu mai e (pasul L8); iconița ei a rămas pe disc, nefolosită: `Assets/Art/Interfata/Stari/PrinsInSomn.png`.
+
+## „Pregătirea”, înainte de luptă (făcut, 26 decembrie 2026, în tura de noapte, pasul L8; cerută de autor, forma e propusă de Claude)
+
+- **Când**: pe câmpul de luptă, înainte de prima rundă, în orice luptă de pe drum care nu prinde grupul pe neașteptate (`LuptaPeRunde.CuAsezare`, pus de `Calatoria`). Nu apare între valurile podului, la lecția lui Roderick și în luptele de probă din F2. Cât e deschisă, inamicii așteaptă, iar runda 1 n-a început.
+- **Ce face jucătorul**: mută un om din două clicuri sau trăgându-l; cine stătea acolo trece pe locul lui. Enter sau „Începe lupta” pornește lupta. Esc nu sare ecranul.
+- **Locurile propuse** sunt cele după abilități; cine a fost mutat pornește și data viitoare de acolo (`Lupta/LocurileGrupului.cs`, în salvare). Se ține minte omul, nu grupul: cine pleacă nu blochează niciun loc.
+- **Abilitățile active** se aleg din cartea mare a călătoriei (`Sat/CarteaJocului`), deschisă la „Abilități”, pe omul ales: din butonul „Abilități”, cu G, cu 1–4 sau cu un clic pe o abilitate. Cel puțin una, cel mult 4. Regula e una singură, în `Lupta/AbilitatiActive.cs`, tot în salvare. Cartea se închide cu Esc, G, „Închide” sau un clic alături; abia atunci iau luptătorii ce s-a ales (`InterfataLupta.InchideCartea`). Pânza luptei e mai joasă decât a satului într-o fereastră mai lată de 16:9: acolo cartea e desenată puțin mai mică, ca să încapă întreagă. În luptă rămâne cartea mică (`PanoulGrupului`), doar de citit.
+- **Ce se vede**: lângă fiecare loc, câte din abilitățile celui ales merg de acolo; cu mouse-ul pe o abilitate, locurile de unde merge ea. În dreapta jos, „Cine te așteaptă”: fiecare fel de inamic, cu prima propoziție a regulii de pe fișa lui; când e un singur fel, regula întreagă. La pod, titlul spune „valul 1 din 2”.
+- **Măsurile**, pe pânza de 1920×1080 (`Interfata/InterfataLupta.Asezarea.cs`): tabla 672×118, la 18 de la stânga și 11 de sus; plăcuțele locurilor 86×26, la capătul din dreapta al inelelor; butoanele de 48 înălțime, în locul celor trei ale turei; foaia inamicilor 440×226, la 1305 de la stânga și 27 de jos. Macheta: `_teste/revizie/runda2/ramuri/schite/pregatirea.png`.
 
 ## Meniul de pornire și meniul din joc (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 

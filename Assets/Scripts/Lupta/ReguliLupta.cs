@@ -203,7 +203,8 @@ namespace FangsHonor.Lupta
             return bun;
         }
 
-        static int Cate(List<Abilitate> active, int loc)
+        /// <summary>How many of his abilities work from a place.</summary>
+        public static int Cate(List<Abilitate> active, int loc)
         {
             int n = 0;
             foreach (var a in active) if (a != null && a.dinLocuri[loc]) n++;
@@ -211,12 +212,13 @@ namespace FangsHonor.Lupta
         }
 
         /// <summary>
-        /// Where each of the group starts from, after the abilities of each (proposed by Claude, until the screen for
-        /// arranging them, decided by the author): of all the ways to stand, the one with nobody left without anything to do,
-        /// then with the most abilities at hand; of those as good, the one where nobody would be left without any by stepping
-        /// into the place in front of him when the one there falls (Elian not behind Vale), then the ones nearer to the front,
-        /// then the one where whoever has nothing to do in front stands on the line whose first man holds longest (Elian on
-        /// the veteran's: pulled to the front last), then the group's order. At most 720 ways, tried all.
+        /// Where each of the group starts from, after the abilities of each (proposed by Claude; on the screen before the
+        /// fight the player moves whom he wants: <see cref="LocurileGrupului"/>): of all the ways to stand, the one with
+        /// nobody left without anything to do, then with the most abilities at hand; of those as good, the one where nobody
+        /// would be left without any by stepping into the place in front of him when the one there falls (Elian not behind
+        /// Vale), then the ones nearer to the front, then the one where whoever has nothing to do in front stands on the line
+        /// whose first man holds longest (Elian on the veteran's: pulled to the front last), then the group's order. At most
+        /// 720 ways, tried all.
         /// </summary>
         public static int[] LocuriDupaAbilitati(IList<FisaLuptator> grup)
         {

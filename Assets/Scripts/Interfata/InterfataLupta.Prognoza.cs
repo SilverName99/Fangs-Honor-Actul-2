@@ -256,7 +256,9 @@ namespace FangsHonor.Interfata
             }
             m_Prog.gameObject.SetActive(m_ProgLa != null);
             for (int k = m_EticheteLa.Count; k < m_Etichete.Count; k++) m_Etichete[k].rt.gameObject.SetActive(false);
-            m_CarteL.gameObject.SetActive(m_SubMouse != null && m_ProgLa == null);   // the strip takes the place of his card
+            // the strip takes the place of his card; before the fight, one of ours only lights up (he is to be moved, and the
+            // panel says the rest of him)
+            m_CarteL.gameObject.SetActive(m_SubMouse != null && m_ProgLa == null && !(m_Aseaza && m_SubMouse.aliat));
 
             bool atac = vede && m_Atacul != null && !m_AlJucatorului;
             m_AtacRT.gameObject.SetActive(atac);

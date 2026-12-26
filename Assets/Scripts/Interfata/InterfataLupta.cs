@@ -101,6 +101,8 @@ namespace FangsHonor.Interfata
         Medalion m_CarteLFata;
         MiniGrila m_ExGrila;
         PanoulGrupului m_Grupul;
+        FangsHonor.Sat.CarteaJocului m_CarteaDrumului;   // the journey's own book: before a fight on the road, the abilities are chosen in it, as everywhere
+        bool m_DinCarte;                                  // it is open: what was chosen in it is taken over as it closes
 
         class Bara
         {
@@ -278,7 +280,7 @@ namespace FangsHonor.Interfata
             {
                 m_PesteGrup = true;
                 ColoreazaCartea();
-                ArataCarte("Grup (G)", !LuptaPeRunde.PeDrum ? "Abilitățile fiecăruia: alege cele 4 active."
+                ArataCarte("Grup (G)", !LuptaPeRunde.PeDrum || m_Aseaza ? $"Abilitățile fiecăruia: alege cel mult {AbilitatiActive.CelMult} active."
                     : "Abilitățile fiecăruia, explicate." + (PoateCartea ? "" : " Se deschide la tura ta."), carte.rectTransform, 0f);
             };
             gm.iese = () => { m_PesteGrup = false; AscundeCarte(); ColoreazaCartea(); };
@@ -393,7 +395,7 @@ namespace FangsHonor.Interfata
                 m.intra = () => ArataExplicatia(k);
                 m.iese = AscundeExplicatia;
                 m.clic = () => ApasaAbilitatea(k);
-                m.poate = () => m_Curent != null && k < m_Curent.active.Count && (poateFolosi == null || poateFolosi(m_Curent, m_Curent.active[k]));
+                m.poate = () => m_Aseaza || m_Curent != null && k < m_Curent.active.Count && (poateFolosi == null || poateFolosi(m_Curent, m_Curent.active[k]));
             }
             // behind the button, the glow that asks for a move when nothing can be used from his place
             m_GlowSchimba = Ui.Imagine("Stralucire schimba", ab, m_Forme.halo, new Color(1f, 0.8f, 0.35f, 0f));
@@ -683,6 +685,7 @@ namespace FangsHonor.Interfata
             b.text.rectTransform.offsetMin = new Vector2(ico != null ? 42f : 20f, b.text.rectTransform.offsetMin.y);
             b.mouse.intra += () => { m_CeFace = ce; Actualizeaza(); };
             b.mouse.iese += () => { if (m_CeFace == ce) { m_CeFace = null; Actualizeaza(); } };
+            m_ButoaneTura.Add(b.gameObject);
         }
 
         void ConstruiesteFerestrele()
@@ -762,7 +765,7 @@ namespace FangsHonor.Interfata
         public void Ascunde(bool da)
         {
             m_Ascuns = da;
-            if (da) { AscundeCarte(); AscundeExplicatia(); MouseLa(null); if (GrupulDeschis) m_Grupul.Arata(false); }
+            if (da) { AscundeCarte(); AscundeExplicatia(); MouseLa(null); if (GrupulDeschis) DeschideGrupul(false); }
             Actualizeaza();
         }
 
@@ -911,7 +914,7 @@ namespace FangsHonor.Interfata
         public void Sfarsitul(RaportLupta r)
         {
             if (!m_Gata) return;
-            if (GrupulDeschis) m_Grupul.Arata(false);
+            if (GrupulDeschis) DeschideGrupul(false);
             if (PanouMic.Deschis != null) PanouMic.Deschis.Inchide();
             if (m_Ascuns) Ascunde(false);
             AscundeCarte();
@@ -941,7 +944,7 @@ namespace FangsHonor.Interfata
         public void Mesaj(string titlu, string text, string buton, Action apoi, bool laStanga = false, bool laDreapta = false)
         {
             if (!m_Gata) { apoi?.Invoke(); return; }
-            if (GrupulDeschis) m_Grupul.Arata(false);
+            if (GrupulDeschis) DeschideGrupul(false);
             AscundeCarte();
             AscundeExplicatia();
             MouseLa(null);
@@ -998,7 +1001,7 @@ namespace FangsHonor.Interfata
         public void Actualizeaza()
         {
             if (!m_Gata || !gameObject.scene.isLoaded) return;   // (the scene going away takes the mouse off a button: the fighters may be gone already)
-            m_Sus.alpha = m_Intunecat || m_Ascuns ? 0f : 1f;
+            m_Sus.alpha = m_Intunecat || m_Ascuns || m_DinCarte ? 0f : 1f;
             m_Sus.blocksRaycasts = !m_Intunecat && !m_Ascuns;
             m_Jos.alpha = 1f;   // hidden, it slides down out of the screen as the camera rises (see Update), never leaving a gap
             m_Jos.blocksRaycasts = !m_Ascuns;
@@ -1034,10 +1037,10 @@ namespace FangsHonor.Interfata
             ActualizeazaDrumul(are && !m_Intunecat ? c : null);   // it stands half over the panel's rim, out of the shade: gone with the items' one
 
             bool abil = areCr && m_AlJucatorului && !m_Intunecat;
-            m_Abilitati.alpha = abil ? 1f : 0f;
-            m_Abilitati.blocksRaycasts = abil;
+            m_Abilitati.alpha = abil || m_Aseaza ? 1f : 0f;
+            m_Abilitati.blocksRaycasts = abil || m_Aseaza;
             m_Info.text = areCr && !m_AlJucatorului && !m_Intunecat && m_Atacul == null ? m_Face : "";
-            var (indemn, muta) = abil ? Indemnul(cr) : (null, false);
+            var (indemn, muta) = abil ? Indemnul(cr) : (m_Aseaza ? CateMerg() : null, false);
             if (abil && m_CeFace != null) indemn = m_CeFace();   // the button under the mouse has the line; what stood there comes back after
             m_Indemn.gameObject.SetActive(indemn != null);
             if (indemn != null) m_IndemnText.text = indemn;
@@ -1047,7 +1050,7 @@ namespace FangsHonor.Interfata
                 var a = areCr && i < cr.active.Count ? cr.active[i] : null;
                 m_IcoAbil[i].enabled = a != null;
                 if (a != null) m_IcoAbil[i].sprite = a.iconita;
-                bool poate = a != null && (poateFolosi == null || poateFolosi(cr, a));
+                bool poate = a != null && Merge(cr, a);
                 m_IcoAbil[i].color = poate ? Color.white : new Color(0.35f, 0.33f, 0.32f, 1f);
                 m_ButAbil[i].color = a != null && a == m_Aleasa ? new Color(1f, 0.95f, 0.75f) : poate ? Color.white : new Color(0.6f, 0.55f, 0.5f);
             }
@@ -1062,6 +1065,7 @@ namespace FangsHonor.Interfata
                 m_IcoObiecte[i].color = new Color(1f, 1f, 1f, !mai ? 0.25f : raft ? 1f : 0.45f);
                 m_Buline[i].color = new Color(1f, 1f, 1f, mai && raft ? 1f : 0.45f);   // none left, or not now: dimmed
             }
+            ActualizeazaAsezarea();
             ActualizeazaInele();
             ActualizeazaBare();
             ActualizeazaPrognoza();
@@ -1304,7 +1308,6 @@ namespace FangsHonor.Interfata
             Efect.Otrava => tema.stareOtrava,
             Efect.Umbra => tema.stareUmbra,
             Efect.CriticSigur => tema.stareCriticSigur,
-            Efect.PrinsInSomn => tema.starePrinsInSomn != null ? tema.starePrinsInSomn : tema.stareAmetit,
             Efect.Dezmeticire => InelGol,
             // neither has Pregatit: a great medallion over his head (InterfataLupta.Pregatite.cs)
             _ => null,
@@ -1317,6 +1320,7 @@ namespace FangsHonor.Interfata
             PunePregatite();
             PuneSemnulRandului();
             PunePrognoza();
+            if (m_Aseaza) PuneAsezarea();
         }
 
         // ---------------------------------------------------------------- the rings on the ground
@@ -1364,12 +1368,14 @@ namespace FangsHonor.Interfata
 
         const float k_InelGol = 3.4f;   // how wide the ring of an empty place is, in units (as one of ours)
 
-        /// <summary>The rings of the empty places he can step into, on the ground, under all the fighters.</summary>
+        /// <summary>The rings of the empty places he can step into, on the ground, under all the fighters; before the fight
+        /// those of all the places (InterfataLupta.Asezarea.cs), and with the mouse on an ability that does not work from where
+        /// he stands, those it works from.</summary>
         void ActualizeazaIneleGoale()
         {
             for (int loc = 0; loc < AsezareLupta.Locuri; loc++)
             {
-                bool vede = m_Goale.Contains(loc) && !m_Intunecat && !m_Ascuns && m_Curent != null;
+                bool vede = (m_Aseaza || m_Goale.Contains(loc) || MergeDinLocul(loc)) && !m_Intunecat && !m_Ascuns && m_Curent != null;
                 if (!m_IneleGoale.TryGetValue(loc, out var sr) || sr == null)
                 {
                     if (!vede) continue;
@@ -1382,7 +1388,7 @@ namespace FangsHonor.Interfata
                 if (sg != null) sr.sortingLayerID = sg.sortingLayerID;
                 sr.sortingOrder = -1;
                 sr.sprite = tema.inel;
-                sr.color = new Color(1f, 1f, 1f, loc == m_LocSubMouse ? 1f : 0.7f);
+                sr.color = new Color(1f, 1f, 1f, m_Aseaza ? TariaLocului(loc) : loc == m_LocSubMouse ? 1f : 0.7f);
                 sr.transform.localScale = Vector3.one * (k_InelGol / sr.sprite.bounds.size.x);
                 PuneInelulGol(loc, sr);
             }
@@ -1481,8 +1487,8 @@ namespace FangsHonor.Interfata
         // ---------------------------------------------------------------- the group's book
 
         /// <summary>Whether the book can be opened now: not during a strike, nor in the moment before it (a foe's targets
-        /// show); on the road only on our turn, in a try-out (F2) on theirs too (the foe waits for it).</summary>
-        bool PoateCartea => !m_Intunecat && !m_Ascuns && !m_Clipire && (m_AlJucatorului || !LuptaPeRunde.PeDrum);
+        /// show); on the road only on our turn and before the fight, in a try-out (F2) on theirs too (the foe waits for it).</summary>
+        bool PoateCartea => !m_Intunecat && !m_Ascuns && !m_Clipire && (m_AlJucatorului || m_Aseaza || !LuptaPeRunde.PeDrum);
 
         /// <summary>The book's picture: warm under the mouse, dark while it cannot be opened.</summary>
         void ColoreazaCartea() =>
@@ -1494,12 +1500,50 @@ namespace FangsHonor.Interfata
             if (m_Grupul == null || da && !PoateCartea) return;
             AscundeCarte();
             AscundeExplicatia();
-            m_Grupul.Arata(da, m_Curent);
+            if (m_DinCarte) { if (!da) InchideCartea(); }
+            else if (da && m_Aseaza && LuptaPeRunde.PeDrum) DeschideCartea();
+            else
+            {
+                m_Grupul.SeAleg = m_Aseaza;
+                m_Grupul.Arata(da, m_Curent);
+            }
             laGrup?.Invoke();
         }
 
+        // the same book as in the village and on the map, at the abilities of the one chosen on the field
+        void DeschideCartea()
+        {
+            if (m_CarteaDrumului == null)
+            {
+                m_CarteaDrumului = FangsHonor.Sat.CarteaJocului.Creeaza(m_Canvas, tema);
+                m_CarteaDrumului.Cer = CerPe;
+                m_CarteaDrumului.transform.Find("Umbra").GetComponent<UnityEngine.UI.Image>().color = new Color(0f, 0f, 0f, 0.7f);   // (the fight under it is not blurred, as the village is)
+            }
+            // it is made for a screen 1080 high, which the village's canvas always is; the fight's is lower in a window wider than
+            // 16:9, where its tabs would stand over the edge: there it is drawn a little smaller, whole
+            var r = (RectTransform)m_CarteaDrumului.transform;
+            float k = Mathf.Min(1f, Mathf.Min(m_Canvas.rect.height / 1080f, m_Canvas.rect.width / 1660f));
+            r.localScale = new Vector3(k, k, 1f);
+            Ui.Pune(r, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), m_Canvas.rect.size / k, Vector2.zero);
+            Grupul.Membru el = null;
+            foreach (var x in Grupul.Membri) if (x.fisa != null && m_Curent?.fisa != null && x.fisa.Persoana == m_Curent.fisa.Persoana) el = x;
+            m_DinCarte = true;
+            m_CarteaDrumului.Arata(true, FangsHonor.Sat.Noutati.Abilitati, el);
+            m_Panou.gameObject.SetActive(false);   // (only its slate stays, as at the end of a fight: "Închide" and the keys' row stood over the numbers)
+            Actualizeaza();
+        }
+
+        void InchideCartea()
+        {
+            m_DinCarte = false;
+            m_CarteaDrumului.Arata(false);
+            m_Panou.gameObject.SetActive(true);
+            foreach (var l in asezare.aliatiPusi) if (l.fisa != null) l.active = l.fisa.ActiveLaInceput();
+            Actualizeaza();
+        }
+
         /// <summary>True while the group's panel is open (the fight waits for it).</summary>
-        public bool GrupulDeschis => m_Grupul != null && m_Grupul.Deschis;
+        public bool GrupulDeschis => m_DinCarte || m_Grupul != null && m_Grupul.Deschis;
 
         // ---------------------------------------------------------------- the mouse
 
@@ -1548,6 +1592,7 @@ namespace FangsHonor.Interfata
             var tast = Keyboard.current;
             if (tast != null && tast.hKey.wasPressedThisFrame && !m_Intunecat) Ascunde(!m_Ascuns);
             if (m_Ascuns) return;
+            if (m_DinCarte && !m_CarteaDrumului.Deschis) InchideCartea();   // by its own button, or a click beside it
             if (tast != null && tast.gKey.wasPressedThisFrame) DeschideGrupul(!GrupulDeschis);
             if (GrupulDeschis && tast != null && tast.escapeKey.wasPressedThisFrame) { DeschideGrupul(false); return; }
             foreach (var kv in m_IneleGoale) if (kv.Value != null && kv.Value.enabled) PuneInelulGol(kv.Key, kv.Value);
@@ -1558,6 +1603,11 @@ namespace FangsHonor.Interfata
             var mouse = Mouse.current;
             if (mouse == null || m_Intunecat || GrupulDeschis || FangsHonor.Sunete.PanouSunete.Deschis) return;   // not through the sounds panel (F3)
             bool pesteUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            if (m_Aseaza)
+            {
+                MouseulAsezarii(mouse, pesteUi);
+                return;
+            }
             if (!pesteUi)
             {
                 var l = LuptatorLa(mouse.position.ReadValue());
@@ -1710,7 +1760,6 @@ namespace FangsHonor.Interfata
                 Efect.Garda => (Titlu(k_Otel), $"+{s.tarie} armură {runde}"),
                 Efect.Aparat => (Titlu(k_Otel), s.dinPartea != null ? $"Loviturile le primește {s.dinPartea.Nume} <color={k_Gri}>· până la tura lui</color>" : "Loviturile le primește un aliat"),
                 Efect.Marcat => (Titlu(k_Rosu), $"+{s.tarie}% daune primite {runde}"),
-                Efect.PrinsInSomn => (Titlu(k_Rosu), $"+{s.tarie}% daune primite {runde}"),
                 Efect.Incurajare => (Titlu(k_Galben), $"+{s.tarie} precizie, +{s.tarie}% critic {runde}"),
                 Efect.Riposta => (Titlu(k_Galben), $"Răspunde loviturilor de aproape {runde}"),
                 Efect.Atac => (Titlu(k_Galben), $"+{s.tarie}% daune {(s.runde >= Socoteala.FaraTermen ? $"<color={k_Gri}>· {k_CatBateToba}</color>" : runde)}"),
@@ -1744,7 +1793,6 @@ namespace FangsHonor.Interfata
             Efect.Garda => "Gardă",
             Efect.Aparat => "Pavăză",
             Efect.Marcat => "Însemnare",   // no ability uses it now
-            Efect.PrinsInSomn => "Prins în somn",
             Efect.Incurajare => "Curaj",
             Efect.Riposta => "Ripostă",
             Efect.Atac => "Avânt",
@@ -1762,11 +1810,13 @@ namespace FangsHonor.Interfata
         };
 
         // whether a click on a fighter would do something: one the chosen ability reaches, or a comrade not shown at the left yet
-        bool PoateClic(InLupta l) => l != null && (m_Aleasa != null && m_Tinte.Contains(l) || l.aliat && l.Viu && l != Selectat);
+        // (before the fight, any other of ours: he is chosen)
+        bool PoateClic(InLupta l) => l != null && (m_Aseaza ? l.aliat && l != m_Curent : m_Aleasa != null && m_Tinte.Contains(l) || l.aliat && l.Viu && l != Selectat);
 
         void Clic(InLupta l)
         {
-            if (m_Aleasa != null && m_Tinte.Contains(l)) laTinta?.Invoke(l);
+            if (m_Aseaza) AlegeOmul(l);
+            else if (m_Aleasa != null && m_Tinte.Contains(l)) laTinta?.Invoke(l);
             else if (l != null && l.aliat && l.Viu)
             {
                 // a comrade clicked on, whoever's turn it is (asked by the author): he shows on the left and stays chosen,
@@ -1847,6 +1897,11 @@ namespace FangsHonor.Interfata
 
         void ApasaAbilitatea(int i)
         {
+            if (m_Aseaza)   // before the fight: the book, where they are chosen
+            {
+                DeschideGrupul(true);
+                return;
+            }
             var c = m_Curent;
             if (c == null || !m_AlJucatorului || m_Intunecat || i >= c.active.Count) return;
             var a = c.active[i];
@@ -1858,8 +1913,11 @@ namespace FangsHonor.Interfata
         {
             var c = m_Curent;
             if (c == null || i >= c.active.Count) return;
+            if (m_Aseaza) PesteLoc(-1);   // from where he stands, not from the place the mouse has just left
             var a = c.active[i];
-            bool poate = poateFolosi == null || poateFolosi(c, a);
+            bool poate = Merge(c, a);
+            m_AbilSubMouse = a;
+            ActualizeazaIneleGoale();
             m_ExGrila.Arata(a, c.loc);
             var gr = (RectTransform)m_ExGrila.transform;
             float y = -22f - gr.sizeDelta.y + 4f;
@@ -1880,6 +1938,7 @@ namespace FangsHonor.Interfata
             Vector3[] colt = new Vector3[4];
             m_ButAbil[i].rectTransform.GetWorldCorners(colt);
             var sus = UiLaCanvas((colt[1] + colt[2]) * 0.5f);
+            if (m_Aseaza) sus.x = Mathf.Max(sus.x, m_Placi[0].rt.anchoredPosition.x + (k_PlacaL + k_ExL) * 0.5f + 12f);   // beside the front places, not over them: they may be what it lights
             PuneInEcran(m_Explicatie, sus + new Vector2(0f, 14f));
         }
 
@@ -1997,6 +2056,12 @@ namespace FangsHonor.Interfata
             return s;
         }
 
-        void AscundeExplicatia() { if (m_Explicatie != null) m_Explicatie.gameObject.SetActive(false); }
+        void AscundeExplicatia()
+        {
+            if (m_Explicatie != null) m_Explicatie.gameObject.SetActive(false);
+            if (m_AbilSubMouse == null) return;
+            m_AbilSubMouse = null;
+            if (gameObject.scene.isLoaded) ActualizeazaIneleGoale();   // (the scene going away takes the mouse off a button: no new rings in it)
+        }
     }
 }

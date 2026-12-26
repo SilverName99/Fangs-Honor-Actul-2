@@ -21,7 +21,7 @@ namespace FangsHonor.Lupta
     /// hour on by 10 minutes, so the light changes slowly. The fight ends when one side has no one left; with foes that come
     /// in waves (<see cref="Valuri"/>), when the last wave has none.
     /// </summary>
-    public class LuptaPeRunde : MonoBehaviour
+    public partial class LuptaPeRunde : MonoBehaviour
     {
         public AsezareLupta asezare;
         public InterfataLupta ui;
@@ -90,6 +90,7 @@ namespace FangsHonor.Lupta
                 if (l.GetComponent<SemnePeCamp>() == null) l.gameObject.AddComponent<SemnePeCamp>();
             if (Valuri != null) m_CateValuri = 1 + Valuri.urmeaza.Count;
             foreach (var l in asezare.inamiciPusi) RegulaInamic.Incepe(l, asezare);
+            if (CuAsezare) yield return AsazaGrupul();
             ArataValul();
             while (!m_Gata)
             {
@@ -969,6 +970,8 @@ namespace FangsHonor.Lupta
         {
             if (m_Gata) return;
             m_Gata = true;
+            if (SeAseaza) ui.GataAsezarea();   // (ended by a test while the places were being chosen)
+            SeAseaza = false;
             ui.CelLaRand(null, false);
             var r = new RaportLupta { fel = fel, runde = Runda, minute = Mathf.RoundToInt((Runda - 1) * minutePeRunda), peDrum = PeDrum };
             foreach (var l in asezare.aliatiPusi)
@@ -1094,7 +1097,7 @@ namespace FangsHonor.Lupta
             DupaAbilitate = null;
             LaFuga = null;
             IntrebareFuga = null;
-            FaraObiecte = false;
+            FaraObiecte = CuAsezare = false;
             PrimaPregatire = null;
             Valuri = null;
             AsezareLupta.Cerut = null;

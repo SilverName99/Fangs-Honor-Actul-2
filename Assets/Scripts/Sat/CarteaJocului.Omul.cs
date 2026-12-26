@@ -57,6 +57,7 @@ namespace FangsHonor.Sat
                 Ui.Pune(loc.rectTransform, Vector2.up, new Vector2(0.5f, 1f), new Vector2(pas, 142f), new Vector2(start + i * pas, -(k_FeteY - 50f)));
                 var med = Medalion.Creeaza(loc.transform, m_Tema, m_Forme, d, true, true);
                 med.ArataMembru(mb);
+                Cer?.Invoke(med);
                 med.Marcheaza(el ? Medalion.Semn.Curent : Medalion.Semn.Niciunul);
                 Ui.Pune((RectTransform)med.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(d, d), new Vector2(0f, -50f));
                 // the marks of how he is sit on the ring's lower edge, so that the name fits under it

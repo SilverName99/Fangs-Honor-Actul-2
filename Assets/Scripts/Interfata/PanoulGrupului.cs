@@ -10,9 +10,10 @@ namespace FangsHonor.Interfata
     /// The group's panel, as in DD: an open book (the Act 1 book). On the left page, the group's faces (pick one), his
     /// name and numbers, his 4 active abilities, and the ability under the mouse explained in words, with its picture
     /// (his image in the strike) and its 2×3 grids (from where it is used, whom it reaches). On the right page, all his
-    /// abilities: the known ones (click one to make it active or not; at most 4 active) and the ones not learned yet,
-    /// dimmed, with a lock and where they are learned. The active ones are chosen before a fight (decided by the author): on
-    /// the road the book in the fight is only read; in a try-out (F2) it changes them at once, to try them.
+    /// abilities: the known ones (click one to make it active or not; the rule: <see cref="AbilitatiActive"/>) and the ones
+    /// not learned yet, dimmed, with a lock and where they are learned. The active ones are chosen before a fight (decided by
+    /// the author): on the road, from the screen „Pregătirea”; in the fight itself the book is only read. In a try-out (F2) it
+    /// changes them at once, to try them.
     /// </summary>
     public class PanoulGrupului : MonoBehaviour
     {
@@ -26,7 +27,7 @@ namespace FangsHonor.Interfata
         Action m_Schimbat;
         Action<Medalion> m_Cer;   // puts the background behind a face
         RectTransform m_Carte, m_Fete;
-        TextMeshProUGUI m_Nume, m_Cifre, m_Mesaj, m_DetTitlu, m_DetText;
+        TextMeshProUGUI m_Nume, m_Cifre, m_Mesaj, m_DetTitlu, m_DetText, m_TitluActive, m_Ajutor;
         UnityEngine.UI.Image m_DetImagine;
         MiniGrila m_DetGrila;
         readonly UnityEngine.UI.Image[] m_Active = new UnityEngine.UI.Image[4], m_ActiveIco = new UnityEngine.UI.Image[4];
@@ -34,8 +35,11 @@ namespace FangsHonor.Interfata
         readonly List<Medalion> m_MedFete = new List<Medalion>();
         InLupta m_Ales;
 
-        /// <summary>A fight on the road: the active abilities stay as he came with them.</summary>
-        static bool DoarDeCitit => LuptaPeRunde.PeDrum;
+        /// <summary>The fight has not begun: the active abilities are chosen now (InterfataLupta, before it opens the book).</summary>
+        public bool SeAleg { get; set; }
+
+        /// <summary>A fight on the road, begun: the active abilities stay as he came with them.</summary>
+        bool DoarDeCitit => LuptaPeRunde.PeDrum && !SeAleg;
 
         class Carta
         {
@@ -82,7 +86,8 @@ namespace FangsHonor.Interfata
             m_Nume.font = m_Tema.FontTitlu;
             m_Nume.fontStyle = FontStyles.Bold;
             m_Cifre = Text("Cifre", "", 18f, new Vector2(190f, -256f), new Vector2(500f, 50f), TextAlignmentOptions.Center);
-            Text("Active", DoarDeCitit ? "Abilitățile active" : "Abilitățile active (cel mult 4)", 19f, new Vector2(170f, -306f), new Vector2(540f, 28f), TextAlignmentOptions.Center).fontStyle = FontStyles.Italic;
+            m_TitluActive = Text("Active", "", 19f, new Vector2(170f, -306f), new Vector2(540f, 28f), TextAlignmentOptions.Center);
+            m_TitluActive.fontStyle = FontStyles.Italic;
             for (int i = 0; i < 4; i++)
             {
                 int k = i;
@@ -126,7 +131,8 @@ namespace FangsHonor.Interfata
             var t2 = Text("Titlu2", "Abilități", 34f, new Vector2(790f, -86f), new Vector2(560f, 44f), TextAlignmentOptions.Center);
             t2.font = m_Tema.FontTitlu;
             t2.fontStyle = FontStyles.Bold;
-            Text("Ajutor", (DoarDeCitit ? "În luptă doar le citești." : "Un clic pe una știută: activă sau nu.") + " Cele cu lacăt sunt încă de învățat.", 16f, new Vector2(800f, -128f), new Vector2(540f, 26f), TextAlignmentOptions.Center).fontStyle = FontStyles.Italic;
+            m_Ajutor = Text("Ajutor", "", 16f, new Vector2(800f, -128f), new Vector2(540f, 26f), TextAlignmentOptions.Center);
+            m_Ajutor.fontStyle = FontStyles.Italic;
             for (int i = 0; i < 8; i++)
             {
                 var c = new Carta();
@@ -195,12 +201,15 @@ namespace FangsHonor.Interfata
 
         void Reface()
         {
+            m_TitluActive.text = "Abilitățile active" + (DoarDeCitit ? "" : $" (cel mult {AbilitatiActive.CelMult})");
+            m_Ajutor.text = (DoarDeCitit ? "Se aleg înainte de luptă." : "Un clic pe una știută: activă sau nu.") + " Cele cu lacăt sunt încă de învățat.";
             var grup = m_Asezare != null ? m_Asezare.aliatiPusi : new List<InLupta>();
             while (m_MedFete.Count < grup.Count)
             {
                 var med = Medalion.Creeaza(m_Fete, m_Tema, m_Forme, 58f, false);
                 var mm = LaMouse.Pe(med.transform.Find("Fond").gameObject);
                 mm.clic = () => { m_Ales = med.luptator; m_Mesaj.text = ""; Reface(); };
+                mm.poate = () => m_Ales != med.luptator;
                 m_MedFete.Add(med);
             }
             float start = 270f - (grup.Count - 1) * 40f;
@@ -271,26 +280,15 @@ namespace FangsHonor.Interfata
             m_DetGrila.Arata(a);
         }
 
-        /// <summary>Makes a known ability active or not (at most 4 active, at least 1).</summary>
+        /// <summary>Makes a known ability active or not, or says why it can't be.</summary>
         void Comuta(Abilitate a)
         {
             var l = m_Ales;
             if (l == null || l.fisa == null) return;
-            if (!l.fisa.Stie(a)) { m_Mesaj.text = $"„{a.nume}” nu e încă învățată."; return; }
-            if (DoarDeCitit) { m_Mesaj.text = "În luptă, abilitățile active nu se schimbă."; return; }
-            if (l.active.Contains(a))
-            {
-                if (l.active.Count <= 1) { m_Mesaj.text = "Trebuie să rămână cel puțin una activă."; return; }
-                l.active.Remove(a);
-                m_Mesaj.text = "";
-            }
-            else
-            {
-                if (l.active.Count >= 4) { m_Mesaj.text = "Are deja 4 active: scoate întâi una (un clic pe ea)."; return; }
-                l.active.Add(a);
-                l.active.Sort((x, y) => l.fisa.abilitati.IndexOf(x).CompareTo(l.fisa.abilitati.IndexOf(y)));
-                m_Mesaj.text = "";
-            }
+            string nu = DoarDeCitit && l.fisa.Stie(a) ? "În luptă nu se mai schimbă: cele active se aleg înainte de ea."
+                                                      : AbilitatiActive.Comuta(l.fisa, l.active, a, tineMinte: LuptaPeRunde.PeDrum);
+            m_Mesaj.text = nu ?? "";
+            if (nu != null) return;
             Reface();
             Detalii(a);
         }

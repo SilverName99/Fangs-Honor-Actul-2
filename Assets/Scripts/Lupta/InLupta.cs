@@ -192,9 +192,9 @@ namespace FangsHonor.Lupta
         /// put on the weapons, less Ember's roar), but never over <see cref="Socoteala.PlafonAtac"/>, up or down.</summary>
         public int AtacInPlus => Mathf.Clamp(Suma(Efect.Atac) - Suma(Efect.Ingrozit) + atacTabara, -Socoteala.PlafonAtac, Socoteala.PlafonAtac);
 
-        /// <summary>How much more damage he takes, in percent: the largest of what is on him (the hunter's sign, caught
-        /// asleep), not their sum.</summary>
-        public int DaunaInPlus => Mathf.Max(Suma(Efect.Marcat), Mathf.Max(Suma(Efect.Vanat), Suma(Efect.PrinsInSomn)));
+        /// <summary>How much more damage he takes, in percent: the largest of what is on him (the hunter's sign), not their
+        /// sum.</summary>
+        public int DaunaInPlus => Mathf.Max(Suma(Efect.Marcat), Suma(Efect.Vanat));
 
         /// <summary>Takes damage: the guard goes first, then the armour, then health. Returns the health lost.</summary>
         public int IaDauna(int dauna)

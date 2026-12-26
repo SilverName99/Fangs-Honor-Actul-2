@@ -109,7 +109,6 @@ Cele mai multe texte s-au schimbat doar ca voce („voi” a devenit „eu”, �
 - **Kaia nu mai așteaptă la sătuc**: la foc, Vale spune „Mă întreb ce a găsit Kaia în pădurile tăcute.”, iar Elian „O să aflăm când o revedem. Era sigură că ne mai vedem.”; pe drum, Vale: „Kaia o fi ajuns la hotar. Să nu întârziem nici noi.” · `Assets/Scripts/Sat/TaberaNoptii.cs:46`, `Assets/Scripts/Sat/ReplicileGrupului.cs:31` · urmează hotărârea autorului că ea pleacă la Străjeri · altă variantă: replicile scoase.
 - **Baumul e „liber de curând”** (era „de trei zile”), ca rândul să fie adevărat și după mai multe zile · `Surse/Sector7/sector.txt:72`.
 - **Căruța răsturnată** are „o traistă cu merinde” (era „doi saci de grâu”) · `Surse/Drum/evenimente.txt:38–39` · grâul nu se putea mânca pe drum.
-- **„Prins în somn”** în loc de „Însemnat de dragon” (la pasul textelor a fost, pe scurt, „Surprindere”), pentru grupul prins dormind de lupi · în luptă · `Assets/Scripts/Interfata/InterfataLupta.cs` · numele vechi pomenea de dragon fără rost și se apropia de secret. De la pasul 04 are iconița ei, un ochi închis sub lună.
 
 ### După luptă (pasul 03 al turei de noapte, 25 decembrie 2026)
 
@@ -171,7 +170,7 @@ Niciun nume, nicio misiune și niciun fapt nou; doar texte de interfață și tr
 - **Obiectele**: „Obiecte: unul pe tură, înaintea abilității”, „Un obiect pe tură: folosit”, „Un singur obiect pe tură” · deasupra raftului și deasupra luptătorului · `InterfataLupta.cs`, `Assets/Scripts/Lupta/LuptaPeRunde.cs`.
 - **Rănile**: „−3 viață la tura lui, apoi −2, −1”, „dacă ia viață”, „Armura ține: fără sângerare”, „Armura poate ține: fără sângerare”, „ajunge la 6” · lupta, la mouse · aceleași fișiere.
 - **Deasupra luptătorilor**: „Nu prinde”, „Anulat” (Curajul și Groaza se șterg unul pe altul), „Groaza a trecut” (poțiunea de vigoare, băută de cineva speriat) · `Lovitura.cs`, `LuptaPeRunde.cs`.
-- **Cartea grupului, pe drum**: „Abilitățile fiecăruia, explicate. Se deschide la tura ta.”, „În luptă doar le citești. Cele cu lacăt se învață pe drum.”, „În luptă, abilitățile active nu se schimbă.” · `InterfataLupta.cs`, `PanoulGrupului.cs`.
+- **Cartea grupului, pe drum**: „Abilitățile fiecăruia, explicate. Se deschide la tura ta.”, „Se aleg înainte de luptă. Cele cu lacăt sunt încă de învățat.”, „În luptă nu se mai schimbă: cele active se aleg înainte de ea.” · `InterfataLupta.cs`, `PanoulGrupului.cs`.
 - **Sfâșierea**: „Îl sfâșie pe cel din față; dacă trece de armură, rana sângerează.” · cartea grupului · `Surse/luptatori.txt` · înainte: „rana sângerează două runde”.
 - **Saltul lui Ember**: „Ember sare asupra unui inamic din față sau de la mijloc și îl sfâșie: daune și, dacă trece de armură, sângerare. […]” · la fel · restul, neschimbat.
 - **Cuțitul otrăvit**: „[…] daune mici, dar otrava trece prin armură și îi ia viață la începutul turelor lui, întâi 3, apoi 2, apoi 1. Otrăvit din nou, cifrele se adună. De oriunde.” · la fel · înainte: „la începutul fiecărei ture a lui, trei runde”.
@@ -400,3 +399,12 @@ Niciun om, loc sau misiune nouă: ce scrie Vale despre el și despre ceilalți. 
 - **Ce s-a făcut, în misiunile din Rast**, spus acum la trecut, ca în Baum, cu ce era deja în discuții: „Boierul ne-a dat scrisoarea.”; „Colm a plecat după seceriș. Berta zice că mesagerii nu întârzie niciodată.”; „Pe tabla mesagerilor, cineva a zgâriat: „Pândesc la al doilea vad.””; „Boierul le dă orcilor zimbraci, ca să-i lase în pace.”; „La gardul cailor am găsit urme de cizme și o săgeată cu pene negre.”; „I-am spus Tessei ce am aflat.”, „I-am spus Fridei ce am hotărât.”, „I-am spus Bătrânului Odo de urme și de săgeată.” · vestea pasului și cartea, Misiuni · `Surse/Satuc/misiuni.txt:12–34` · înainte: „Primim scrisoarea boierului.”, „Citim tabla mesagerilor…”, la prezent, deși erau făcute.
 - **Sub o misiune, în carte**: „Arată pe hartă ›”, „Arată pasul ăsta pe ecran ›”, „Pasul ăsta se vede pe ecran, sub monede.” · cartea, Misiuni · `Assets/Scripts/Sat/CarteaJocului.cs:332`
 - **Lămuririle**: „Șansa să nimerească, din 100. Eschiva țintei se scade din ea.”, „Fiecare noapte fără mâncare îi ia 3 viață, iar de la a doua la rând e și obosit. Trece cu o rație.” și celelalte · cartea, Grup și Abilități · `Assets/Scripts/Sat/CarteaJocului.Omul.cs:175`
+
+### „Pregătirea”, înainte de luptă (pasul 4_07, 26 decembrie 2026)
+
+Niciun om, loc sau misiune nouă: doar textele ecranului, propuse de Claude.
+
+- **„Pregătirea”**, **„Începe lupta”**, **„Cine te așteaptă”** (la pod: „Cine te așteaptă: valul 1 din 2”) · pe câmpul de luptă, înaintea primei runde · `Assets/Scripts/Interfata/InterfataLupta.Asezarea.cs` · alte variante: „Formația”, ca în Actul 1, sau „Așezarea”; „La luptă”; „Inamicii”.
+- **„Un clic pe un aliat, apoi pe locul nou, sau trage-l acolo.”** (când ești singur: „Un clic pe locul de unde vrei să lupți.”), **„Lângă fiecare loc: câte dintre abilitățile lui merg de acolo.”** · tot acolo.
+- **„De aici merg toate.”**, **„Din față, jos, merg 2 din 3.”**, **„Din spate, sus, nu merge niciuna.”** · deasupra butoanelor · tot acolo.
+- **„„Tăietura largă” nu e încă învățată.”**, **„Trebuie să rămână cel puțin una activă.”**, **„Are deja 4 active: scoate întâi una (un clic pe ea).”** · cartea, la „Abilități” · `Assets/Scripts/Lupta/AbilitatiActive.cs`.

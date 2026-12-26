@@ -319,10 +319,10 @@ Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, pro
 - **Dimineața de după tabăra la pod**: panoul garnizoanei se deschide singur, o dată (`HartaSectorului.DupaNoapte`), și după lupta cu lupii (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude).
 - **Jurnalul**: la evenimente, câmpul al șaptelea din `optiune=` (`Surse/Drum/evenimente.txt`) e rândul din jurnal, la trecut; rândul unei lupte îl scrie sfârșitul ei.
 
-## Așezarea la începutul luptei (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
+## Așezarea la începutul luptei (făcut, 25 decembrie 2026, în tura de noapte; ecranul „Pregătirea”, 26 decembrie 2026, la pasul L8)
 
-- `Calatoria` cere locurile de la `ReguliLupta.LocuriDupaAbilitati`: împărțirea cu cele mai multe abilități la îndemână. Ține până la ecranul de așezare. Luptele de probă din F2 păstrează ordinea aleasă acolo.
-- Cine e prins dormind de lupi are starea „Prins în somn” (`Efect.PrinsInSomn`), pusă în `TreburiTabara`.
+- Locurile le dă `LocurileGrupului.Pentru`: fiecare unde l-a pus jucătorul ultima dată, altfel după abilități (`ReguliLupta.LocuriDupaAbilitati`: împărțirea cu cele mai multe abilități la îndemână). Jucătorul le schimbă pe ecranul „Pregătirea” (`Surse/Interfata/README.md`). Luptele de probă din F2 păstrează ordinea aleasă acolo, fără ecran.
+- **Cine e prins dormind** de lupi, noaptea, fără strajă, nu are când să se așeze (decis de autor). Grupul stă în ordinea de drum: Vale în față, jos; Fratele Elian în față, sus; Finn la mijloc, jos; apoi ceilalți, cum au venit. Altă pedeapsă nu are, în afară de fuga închisă în prima rundă (propus de Claude). Semnul e `Calatoria.s_Surprinsi`; o altă ambuscadă nevăzută îl va pune la fel.
 - **Cine cade**: înaintează doar cei din spatele lui, de pe linia lui (`LuptaPeRunde.InainteazaCeiDinSpate`). Loviturile inamicilor se numără de la primul rând ocupat (`ReguliLupta.PrimaColoana`).
 
 ## Apusul, rațiile și evenimentele tutorialului (făcut, 25 decembrie 2026, în tura de noapte)

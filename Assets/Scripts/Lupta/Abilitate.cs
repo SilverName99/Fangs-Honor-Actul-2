@@ -72,10 +72,8 @@ namespace FangsHonor.Lupta
         /// his that strikes, hit or miss.
         /// </summary>
         CriticSigur,
-        /// <summary>
-        /// Caught asleep by the wolves (a night's camp with nobody on watch, Sat.TreburiTabara): takes
-        /// <see cref="Abilitate.efectTarie"/>% more damage while it lasts.
-        /// </summary>
+        /// <summary>Caught asleep by the wolves: took more damage the first rounds. Nothing puts it any more (who is caught
+        /// asleep fights in the order of the march, Sat.Calatoria); its number stays taken.</summary>
         PrinsInSomn,
         /// <summary>
         /// Come to himself: he has just lost a turn, so till the end of his next one no stun and no blinding catches on him.

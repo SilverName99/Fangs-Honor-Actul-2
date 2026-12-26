@@ -801,8 +801,8 @@ namespace FangsHonor.Sat
         /// <summary>The fight is the night's: wolves on the camp (asked by the author). Afterwards it is dawn.</summary>
         [Uitat("of the fight under way")] static bool s_Noaptea;
 
-        /// <summary>Wolves on the camp at night: <paramref name="surprinsi"/> when nobody kept watch (they take more
-        /// damage the first rounds; PROVISIONAL). Back to <paramref name="revenire"/> at dawn.</summary>
+        /// <summary>Wolves on the camp at night: <paramref name="surprinsi"/> when nobody kept watch (no time to take their
+        /// places: they stand in the order of the march). Back to <paramref name="revenire"/> at dawn.</summary>
         public static bool LuptaDeNoapte(int lupi, bool surprinsi, string revenire, string teren = null)
         {
             s_Noaptea = true;
@@ -886,7 +886,9 @@ namespace FangsHonor.Sat
             LuptaPeRunde.UitaDrumul();        // nothing left of another one (a lesson left through F2)
             LectiaLuiRoderick.TineMinte();    // what he has learned, before the places are chosen
             AsezareLupta.Cerut = (aliati, valuri[0].Select(x => x.fisa).ToList());
-            AsezareLupta.CerutLocuri = ReguliLupta.LocuriDupaAbilitati(aliati);   // each from a place he can fight from
+            // each from where he was put last, or else from a place he can fight from; caught asleep, in the order of the march,
+            // the group's own (decided by the author: whom a fight surprises can't take his place; the order, proposed by Claude)
+            AsezareLupta.CerutLocuri = s_Surprinsi ? null : LocurileGrupului.Pentru(aliati);
             AsezareLupta.CerutLocuriInamici = valuri[0].Select(x => x.loc).ToArray();
             if (valuri.Count > 1 && pod != null)
             {
@@ -901,6 +903,7 @@ namespace FangsHonor.Sat
             // what last night's camp left on them: ready, courage, sharpened blades, tiredness, wounds carried
             bool fiare = inamici.Any(i => i.nume.StartsWith("Lup") || i.nume.StartsWith("Mistreț"));
             bool noaptea = s_Noaptea, surprinsi = s_Surprinsi;
+            LuptaPeRunde.CuAsezare = !surprinsi;   // the player puts them on their places first, unless they are caught asleep (decided by the author)
             AsezareLupta.Pregatit = (f, l) =>
             {
                 var m = Grupul.Membri.FirstOrDefault(x => x.fisa == f);

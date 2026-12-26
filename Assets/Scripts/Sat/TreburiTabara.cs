@@ -38,7 +38,6 @@ namespace FangsHonor.Sat
         public const int OdihnaArmura = 1;                       // armour back to one who rests by the fire
         public const float MarsOre = 2f;                         // at dusk, no further than this from the end: camp or march on
         public const int LupiPadure = 3, LupiDeschis = 2;        // how many wolves come at night
-        public const int SurprinsiDauna = 20, SurprinsiRunde = 2;   // caught asleep: more damage taken, the first rounds
         public const int RanaUrataPeNoapte = 2, NoptiRanaUrata = 2;   // bleeding or poison carried out of a fight
         public const int RanaUrataInLupta = 2;                   // the wound it opens the next fights with (2, then 1)
         public const int NoptiRanaGrea = 2;                      // a heavy wound, after a fall (its aim: Socoteala.RanaGreaPrecizie)
@@ -197,12 +196,12 @@ namespace FangsHonor.Sat
             if (m.noptiOtrava > 0) l.PuneStare(Efect.Otrava, RanaUrataInLupta, RanaUrataInLupta).purtata = true;
         }
 
-        /// <summary>At the night's fight (the wolves on the camp), on one of the group: ready when someone kept watch,
-        /// caught asleep when nobody did; his wounds carried.</summary>
+        /// <summary>At the night's fight (the wolves on the camp), on one of the group: ready when someone kept watch; when
+        /// nobody did, nothing of his own (it is the place he is caught in that costs him: Calatoria.Lupta); his wounds
+        /// carried.</summary>
         public static void LaLuptaDeNoapte(Grupul.Membru m, InLupta l, bool surprinsi)
         {
-            if (surprinsi) l.PuneStare(Efect.PrinsInSomn, SurprinsiRunde, SurprinsiDauna);
-            else l.PuneStare(Efect.Incurajare, PregatitiRunde, PregatitiPrecizie);
+            if (!surprinsi) l.PuneStare(Efect.Incurajare, PregatitiRunde, PregatitiPrecizie);
             PuneRanile(m, l);
         }
 

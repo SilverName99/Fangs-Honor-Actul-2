@@ -142,6 +142,10 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Se spune | Ce înseamnă | Nu se spune |
 |---|---|---|
 | aliat, inamic | cei din grup și cei de dincolo, în toate regulile | tovarăș, camarad, „ai noștri” |
+| Pregătirea | ecranul dinaintea unei lupte de pe drum: locurile și abilitățile active; foaia lui „Cine te așteaptă” spune cine sunt inamicii | Formația, Așezarea |
+| Începe lupta | butonul de acolo; „La luptă” e cel dinainte, care aduce grupul la ea | Gata, Start |
+| din față, de la mijloc, din spate; sus, jos | locurile din luptă: „Din față, jos, merg toate.” | rândul 1, rândul din spate |
+| abilitate activă | una dintre cele, cel mult 4, cu care cineva intră în luptă | echipată |
 | rundă | toți au făcut câte o mișcare; cât ține un efect se numără în runde | tură (pentru cât ține un efect) |
 | tură | rândul unui luptător („își pierde tura următoare”) | rundă (pentru rândul cuiva) |
 | viață, armură, viteză, precizie, eschivă, critic, daune | cifrele unui luptător; pe fișe, cu literă mare | - |
@@ -193,7 +197,6 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Arme ascuțite | +20% daune a doua zi, după Ascuțirea lui Bram | Ascuțit |
 | Umbră | eschivă în plus | În umbră |
 | Pândă | următorul cuțit e critic sigur | - |
-| Prins în somn | prins în somn, fără strajă: daune primite în plus | Însemnat de dragon |
 
 ## Scrierea
 

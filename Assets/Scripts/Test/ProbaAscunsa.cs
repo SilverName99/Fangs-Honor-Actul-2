@@ -533,8 +533,8 @@ namespace FangsHonor.Test
         /// <summary>What the check without a window can't see: the size of the picture in full screen and in a window, the start menu
         /// and its buttons, the windows with the blurred place behind them, the book's pages, the village's own screens, the journey left through the menu and taken up again
         /// with "Continuă", F2 and a fight started from it, the glow round a fighter under the mouse, F3 and whether it hears the
-        /// window, the line of an error. Keys and clicks go through the Input System, as the player's. Every screen is kept as a
-        /// picture, numbered, to be looked at.</summary>
+        /// window, the line of an error, the road, the places taken before one of its fights. Keys and clicks go through the Input
+        /// System, as the player's. Every screen is kept as a picture, numbered, to be looked at.</summary>
         IEnumerator Ecranul(string folder)
         {
             m_Poze = folder;
@@ -668,6 +668,7 @@ namespace FangsHonor.Test
             yield return Captura("eroare_F4");
 
             yield return EcranulDrumului();
+            yield return EcranulPregatirii();
         }
 
         // The book, by the mouse and the keys: from the mission's page, where C opens on the first day, the place of its step lit on the
@@ -936,6 +937,45 @@ namespace FangsHonor.Test
             yield return Captura("lupta_scutas");
         }
 
+        // Before a fight of the road, by the mouse: Finn chosen and sent to the back, the book over the field and away again, then
+        // „Începe lupta”, and the fight goes on from there
+        IEnumerator EcranulPregatirii()
+        {
+            const string ce = "the places before a fight of the road";
+            static LuptaPeRunde L() => FindAnyObjectByType<LuptaPeRunde>();
+            static RectTransform Piesa(string nume) => FindObjectsByType<RectTransform>(FindObjectsSortMode.None).FirstOrDefault(r => r.name == nume);
+            bool este = Calatoria.Lupta("Orc@0,Orc@1,Aruncătorul@5", Joc.ScenaInceputului, "pod");
+            float pana = Time.realtimeSinceStartup + Mathf.Clamp(Ramase - 20f, 3f, 15f);
+            while (este && !(L() is { SeAseaza: true }) && Time.realtimeSinceStartup < pana) yield return null;
+            var finn = FindAnyObjectByType<AsezareLupta>()?.aliatiPusi.Find(l => l.Nume == "Finn");
+            if (!(L() is { SeAseaza: true }) || finn == null)
+            {
+                Judeca(ce, !este ? "the road has no such fight" : finn == null ? "Finn is not there" : "the screen did not come");
+                yield break;
+            }
+            yield return Muta(new Vector2(4f, Screen.height - 4f));
+            yield return Cadre(60);
+            yield return Captura("pregatirea");
+            var b = finn.Margini();
+            yield return ClicLa(Camera.main.WorldToScreenPoint(FangsHonor.Camere.OrbitaCamerei.Proiecteaza(new Vector3(b.center.x, b.min.y + b.size.y * 0.62f, 0f))));
+            yield return Cadre(10);
+            yield return ClicPe(Piesa("Locul 5"));
+            yield return Cadre(60);
+            bool mutat = finn.loc == 4;
+            yield return ClicPe(Piesa("Abilități"));
+            yield return Cadre(40);
+            yield return Captura("pregatirea_cartea");
+            bool cartea = CarteaJocului.Deschisa && Scris("Un clic o lasă deoparte");
+            yield return Apasa(Key.Escape);
+            yield return Cadre(20);
+            bool inapoi = !CarteaJocului.Deschisa && L().SeAseaza;
+            yield return ClicPe(Piesa("Începe lupta"));
+            pana = Time.realtimeSinceStartup + 5f;
+            while (L() is { Runda: 0 } && Time.realtimeSinceStartup < pana) yield return null;
+            Judeca(ce, !mutat ? "two clicks did not send Finn to the back" : !cartea ? "„Abilități” did not open the book" : !inapoi ? "Esc did not close it" : L() is not { Runda: 1 } || finn.loc != 4 ? "the fight did not begin from there" : null);
+            LuptaPeRunde.UitaDrumul();
+        }
+
         static bool AlNostru()
         {
             var cine = LaRand();
@@ -972,9 +1012,16 @@ namespace FangsHonor.Test
         // a click in the middle of a piece of the interface
         static IEnumerator ClicPe(RectTransform rt)
         {
+            if (rt == null) yield break;
             var colturi = new Vector3[4];
-            rt.GetWorldCorners(colturi);   // (of an interface over the screen: in its pixels)
-            var unde = (Vector2)(colturi[0] + colturi[2]) * 0.5f;
+            rt.GetWorldCorners(colturi);   // (of an interface over the screen: in its pixels; a fight's hangs before the camera)
+            var panza = rt.GetComponentInParent<Canvas>() is { } c ? c.rootCanvas : null;
+            var cam = panza != null && panza.renderMode == RenderMode.ScreenSpaceCamera ? panza.worldCamera : null;
+            yield return ClicLa(RectTransformUtility.WorldToScreenPoint(cam, (colturi[0] + colturi[2]) * 0.5f));
+        }
+
+        static IEnumerator ClicLa(Vector2 unde)
+        {
             yield return Muta(unde);
             InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = unde }.WithButton(MouseButton.Left));
             yield return Cadre(3);

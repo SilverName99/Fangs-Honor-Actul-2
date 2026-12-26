@@ -214,7 +214,7 @@ namespace FangsHonor.Lupta
         /// (what takes health, what takes his turn or keeps it, then the rest), then what helps him.</summary>
         static readonly Efect[] k_Ordine =
         {
-            Efect.Pregatit, Efect.Sangerare, Efect.Otrava, Efect.Ametire, Efect.Orbit, Efect.Dezmeticire, Efect.Vanat, Efect.PrinsInSomn, Efect.Marcat, Efect.Ingrozit,
+            Efect.Pregatit, Efect.Sangerare, Efect.Otrava, Efect.Ametire, Efect.Orbit, Efect.Dezmeticire, Efect.Vanat, Efect.Marcat, Efect.Ingrozit,
             Efect.ScutLumina, Efect.Aparat, Efect.Zid, Efect.Garda, Efect.Riposta, Efect.Umbra, Efect.CriticSigur, Efect.Atac, Efect.Incurajare,
         };
 

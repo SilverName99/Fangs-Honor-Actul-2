@@ -70,6 +70,9 @@ namespace FangsHonor.Sat
 
         public bool Deschis => gameObject.activeSelf;
 
+        /// <summary>The sky behind the faces, where the hour of the village is not the one to go by (before a fight).</summary>
+        public Action<Medalion> Cer;
+
         /// <summary>The open tab.</summary>
         public int FilaDeschisa => m_Fila;
 

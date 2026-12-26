@@ -24,7 +24,8 @@ namespace FangsHonor.Lupta
         [Uitat("of the fight about to begin")] public static (List<FisaLuptator> aliati, List<FisaLuptator> inamici)? Cerut;
 
         /// <summary>The places the allies asked for start from, in their order (a fight on the road:
-        /// <see cref="ReguliLupta.LocuriDupaAbilitati"/>); null = as the places fill.</summary>
+        /// <see cref="LocurileGrupului"/>); null = as the places fill (a try-out; a group caught asleep, in the order of the
+        /// march).</summary>
         [Uitat("of the fight about to begin")] public static int[] CerutLocuri;
 
         /// <summary>The same for the foes (the garrison's bridge: its thrower at the back); null = as the places fill.</summary>
