@@ -212,7 +212,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
   - **Calendarul, provizoriu** (de hotărât de autor): lunile vechi românești, câte 30 de zile; jocul începe pe 15 Brumărel, anul 1112, iar ziua 1 e luni.
   - **Cerut de autor**: fără lumini seara la geamurile caselor; rămân doar la tavernă.
     - La fel pe hărțile mari (făcut, 26 decembrie 2026, în tura de noapte; **propus de Claude**): noaptea lor e acum la fel de albastră ca a satelor. La Rast arde doar hanul, până la 23, iar pe harta Aldenorului, câte o luminiță în fiecare sat, a hanului. Orașele cu ziduri au mai multe.
-    - **Pe harta Aldenorului** nimic nu mai acoperă numele pictate: ceasul și zilele convoiului stau mai jos, iar notița de sub monede nu se vede acolo. Pe hărți se mișcă încet fumul și umbrele norilor; doar Sectorul 7 își arată granița fără mouse (făcut, 26 decembrie 2026; **propus de Claude**).
+    - **Pe harta Aldenorului** nimic nu mai acoperă numele pictate: ceasul și zilele convoiului stau mai jos, iar notița de sub monede nu se vede acolo. Ploaia și ceața din locul în care e grupul nu se văd pe ea. Pe hărți se mișcă încet fumul și umbrele norilor; doar Sectorul 7 își arată granița fără mouse (făcut, 26 decembrie 2026; **propus de Claude**).
     - **Noaptea, casa de sub mouse** are strălucirea ei, făcută din imaginea de noapte. Înainte se vedea o margine albă, zdrențuită (făcut, 26 decembrie 2026).
   - **Harta sectorului, făcută** (`Surse/Sector7/README.md`): o ilustrație nouă a sectorului lui Baum (acum Sectorul 7), ziua și noaptea, deasupra hărții satului.
     - Indicatorul cu fața lui Vale și cardul fiecărui loc: zile și ore de drum, nopți în tabără, rații.

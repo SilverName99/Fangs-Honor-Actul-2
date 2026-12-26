@@ -135,7 +135,8 @@ namespace FangsHonor.Sat
             Curenta = v;
             m_Sector = v.GetComponent<HartaSectorului>();
             v.gameObject.SetActive(true);
-            if (vreme != null) vreme.SetActive(v.cuVreme);
+            // (no rain and no fog drawn over the kingdom's map: the weather is of the place they are in, and there it washed the painted names out)
+            if (vreme != null) vreme.SetActive(v.cuVreme && v.id != "aldenor");
             if (TimpSat.Momentul != null) TimpSat.Momentul.Loc(v.cuVreme, v.CuNoapte);
             if (interfata != null) interfata.Vedere(v);
             if (ambianta != null) ambianta.Pune(v);

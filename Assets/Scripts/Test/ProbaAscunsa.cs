@@ -764,6 +764,30 @@ namespace FangsHonor.Test
             yield return Cadre(10);
             Judeca("the whole village, Tab held", !deschisa ? "it did not open" : tot.Deschisa ? "it did not close with the key" : null);
 
+            // the nights: a house under the mouse, which glows by its own night picture; the mill; the two large maps, on Aldenor's in the
+            // fog, which is not drawn over it, and with nothing of the interface over a painted name
+            mz.SeteazaOra(22f);
+            var casa = sat.Curenta.GetComponentsInChildren<TintaSat>().FirstOrDefault(t => t.loc == "casa");
+            if (casa != null) yield return Muta(sat.cam.WorldToScreenPoint(casa.Margini.center));
+            yield return Cadre(40);
+            yield return Captura("noaptea_casa");
+            Judeca("a house by night, under the mouse", casa == null || !casa.Sub ? "the mouse is not on Vale's house"
+                : casa.straluciriNoapte.Count == 0 || !casa.straluciriNoapte[0].enabled || casa.straluciri.Any(s => s.enabled) ? "it does not glow by its night picture" : null);
+            yield return Muta(new Vector2(4f, Screen.height - 4f));
+            int ceata = mz.vremi.FindIndex(x => x.nume == "Ceata");
+            foreach (var noaptea in new[] { "moara", "sector", "aldenor" })
+            {
+                if (noaptea == "aldenor" && ceata >= 0) mz.AplicaVremeaAcum(ceata);
+                sat.Arata(noaptea);
+                yield return Cadre(60);
+                yield return Captura("noaptea_" + noaptea);
+            }
+            var nota = FindAnyObjectByType<NotaPasului>();
+            var alNotei = nota != null ? nota.GetComponent<CanvasGroup>() : null;
+            Judeca("Aldenor's map", nota != null && (alNotei == null || alNotei.alpha > 0.01f) ? "the note stands over a painted name"
+                : sat.vreme != null && sat.vreme.activeSelf ? "the fog is drawn over it" : null);
+            mz.AplicaVremeaAcum(0);
+
             mz.SeteazaOra(21.5f);
             sat.Arata("camera_vale");
             yield return Cadre(60);

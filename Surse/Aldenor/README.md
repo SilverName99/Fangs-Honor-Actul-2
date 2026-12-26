@@ -69,7 +69,7 @@ Soldul a scăzut de la 1051,5 la 1021,5, cu cele 2 credite ale hărții sectorul
 
 **Noaptea** e tenta de noapte a Actului 1, făcută din zi (`noapte_din_zi=1`), pentru că harta e una singură. Peste ea vine noaptea hărților mari (pasul V1, 25 decembrie 2026; propus de Claude; `Tools/img/noapte_harti.py`): mai albastră, cu numele pictate puțin luminate. Orașele cu ziduri au luminițe (`geamuri=`, câte un poligon pentru fiecare). Într-un sat arde una singură, a hanului, cum a cerut autorul pentru Baum (18 decembrie 2026: fără lumini la geamurile caselor). Ard gura minei din Kor, poarta Caldrathului și farul din Solmar. Castelul de pe stâncă, la apus de Baum, rămâne stins.
 
-**Viața hărții** (`fum=`, `lumina=`, `nori=`): fum peste cel pictat, farul care pâlpâie și umbre de nori care trec încet. Ceață care trece nu are: în joc ștergea numele pictate și culorile, iar pictura o are pe a ei. Conturul Sectorului 7 se vede și fără mouse (`repaus_loc=`): e singurul în care se poate intra.
+**Viața hărții** (`fum=`, `lumina=`, `nori=`): fum peste cel pictat, farul care pâlpâie și umbre de nori care trec încet. Ceață care trece nu are: în joc ștergea numele pictate și culorile, iar pictura o are pe a ei. La fel, vremea locului în care e grupul (ploaia, ceața) nu se desenează peste ea: lumina se schimbă puțin, numele rămân de citit (`SatNavigare.Arata`). Conturul Sectorului 7 se vede și fără mouse (`repaus_loc=`): e singurul în care se poate intra.
 
 Peste numele pictate nu stă nimic din interfață (`InterfataSat.HartaMare.cs`): zilele convoiului coboară sub CALDRATH, cadranul cu ora, puțin mai mic, sub ele, iar bilețelul cu pasul de acum, care stătea peste SYLVARETH, nu se vede aici.
 
