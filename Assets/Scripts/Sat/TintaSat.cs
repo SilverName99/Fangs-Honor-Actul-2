@@ -97,9 +97,11 @@ namespace FangsHonor.Sat
         // stronger in it, to be seen as in fair weather.
         float InRepaus()
         {
-            if (m_Om == null) return Mathf.Lerp(repaus.x, repaus.y, Mathf.Max(TimpSat.Noapte, m_Vreme ? TimpSat.Acoperit : 0f));
+            // (outside the dusk darkens the picture long before the night's own comes; in a room the evening's light stays until then)
+            float intuneric = m_Vreme ? TimpSat.Intuneric : TimpSat.Noapte;
+            if (m_Om == null) return Mathf.Lerp(repaus.x, repaus.y, Mathf.Max(intuneric, m_Vreme ? TimpSat.Acoperit : 0f));
             float ploaie = m_Vreme ? Mathf.Clamp01(TimpSat.Ploaie * 1.6f) : 0f, ceata = m_Vreme ? TimpSat.Ceata : 0f;
-            return Mathf.Lerp(repaus.x, repaus.y, Mathf.Max(TimpSat.Noapte, ploaie)) * (1f + 0.5f * ceata);
+            return Mathf.Lerp(repaus.x, repaus.y, Mathf.Max(intuneric, ploaie)) * (1f + 0.5f * ceata);
         }
 
         /// <summary>Where the camera goes when it comes in: the middle of its pieces, and their size.</summary>
