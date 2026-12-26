@@ -22,8 +22,13 @@ namespace FangsHonor.Lumina
         public const float VineNoaptea = 20.75f;
         const float k_PleacaNoaptea = 5.25f;
 
-        /// <summary>Whether the night's own picture is the one seen at this hour (0..24).</summary>
-        public static bool NoaptePictata(float ora) => ora >= VineNoaptea || ora < k_PleacaNoaptea;
+        /// <summary>Whether the night's own picture is the one seen at this hour (0..24), by the minute the clock shows: after a way the
+        /// hours add up to a hair less than 20:45, and the picture stayed at dusk under a clock that already told the night.</summary>
+        public static bool NoaptePictata(float ora)
+        {
+            ora = Mathf.Round(ora * 60f) / 60f;
+            return ora >= VineNoaptea || ora < k_PleacaNoaptea;
+        }
 
         /// <summary>The hour from which a moment is whole.</summary>
         public static float Ora(int moment) => moment == Noapte ? k_Ore[k_Ore.Length - 1] : k_Ore[System.Array.IndexOf(k_Momente, moment)];

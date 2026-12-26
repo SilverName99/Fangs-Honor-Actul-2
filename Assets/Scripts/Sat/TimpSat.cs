@@ -78,8 +78,11 @@ namespace FangsHonor.Sat
             return de <= pana ? ora >= de && ora < pana : ora >= de || ora < pana;
         }
 
-        /// <summary>The name of the part of the day, as the village talks about it.</summary>
-        public static string Moment(float ora) =>
-            ora >= 5f && ora < 11f ? "dimineața" : ora >= 11f && ora < 17f ? "la amiază" : ora >= 17f && ora < OreleZilei.VineNoaptea ? "seara" : "noaptea";
+        /// <summary>The name of the part of the day, as the village talks about it (by the minute the clock shows, as the pictures go).</summary>
+        public static string Moment(float ora)
+        {
+            ora = Mathf.Round(ora * 60f) / 60f;
+            return ora >= 5f && ora < 11f ? "dimineața" : ora >= 11f && ora < 17f ? "la amiază" : ora >= 17f && ora < OreleZilei.VineNoaptea ? "seara" : "noaptea";
+        }
     }
 }
