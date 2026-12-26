@@ -59282,7 +59282,7 @@ MonoBehaviour:
       gand: 0
     - cine: 
       emotie: 
-      text: "\xCEn noaptea asta \xEEmplinesc dou\u0103zeci \u0219i \u0219ase de ani.<br><br>Toat\u0103 lumea \u0219tie c\u0103 la v\xE2rsta asta, \xEEn unii oameni se treze\u0219te darul dragonilor. \xCEn cei mai mul\u021Bi nu se treze\u0219te nimic.<br><br>M\u0103 culc devreme."
+      text: "\xCEn noaptea asta \xEEmplinesc dou\u0103zeci \u0219i \u0219ase de ani.<br><br>Toat\u0103 lumea \u0219tie c\u0103, la v\xE2rsta asta, \xEEn unii oameni se treze\u0219te darul dragonilor. \xCEn cei mai mul\u021Bi nu se treze\u0219te nimic.<br><br>M\u0103 culc devreme."
       efecte: 
       gand: 0
     alegeri: []
@@ -59705,7 +59705,7 @@ MonoBehaviour:
     replici:
     - cine: miriam
       emotie: zambet
-      text: "Dou\u0103 p\xE2ini \u0219i plosca plin\u0103. \u0218i nu pleca nem\xE2ncat, c\u0103 te cunosc."
+      text: "Dou\u0103 p\xE2ini \u0219i plosca plin\u0103. \u0218i nu pleca nem\xE2ncat."
       efecte: obiect=paine:+2,apa:+1;semn=paine_miriam
       gand: 0
     alegeri: []
@@ -59817,12 +59817,12 @@ MonoBehaviour:
     replici:
     - cine: finn
       emotie: 
-      text: "Mama e bine acum, iar Miriam a zis c\u0103 are grij\u0103 de ea \u0219i de Lina."
+      text: "Mama e bine acum, iar Miriam o s\u0103 aib\u0103 grij\u0103 de ea \u0219i de Lina."
       efecte: 
       gand: 0
     - cine: finn
       emotie: 
-      text: "Treci pe la mama \xEEnainte s\u0103 plec\u0103m: sigur vrea s\u0103 ne pun\u0103 ceva pentru drum."
+      text: "Vorbe\u0219te \u0219i cu mama \xEEnainte s\u0103 plec\u0103m: sigur vrea s\u0103 ne pun\u0103 ceva pentru drum."
       efecte: 
       gand: 0
     - cine: finn

@@ -57,7 +57,7 @@ om=vanatoare|Urmele de pe potecă||-|Pleacă
 -: Mă cheamă Vale Lightfinder. Sunt din Baum, un sat de plugari la capătul de răsărit al drumului mare.<br><br>De aici până la capitală sunt treizeci de zile călare.<br>Eu n-am văzut-o niciodată.
 -: Primăvara trecută au venit orcii. Oamenii satului, care țineau mai des în mână coasa decât sabia, le-au ieșit înainte la copacul mare. Douăzeci și trei n-au mai venit acasă. Printre ei, tata.<br><br>O jumătate de an am plătit taxa și ne-am uitat în pământ.
 -: Acum câteva zile ne-am ridicat. Poarta e iar a noastră.<br><br>Dar nu cu mult înainte am văzut de pe deal, noaptea, un convoi al orcilor trecând pe drumul mare, spre capitală: căruțe grele, care duceau cuști mari.<br><br>Merge încet. Dar merge.
--: În noaptea asta împlinesc douăzeci și șase de ani.<br><br>Toată lumea știe că la vârsta asta, în unii oameni se trezește darul dragonilor. În cei mai mulți nu se trezește nimic.<br><br>Mă culc devreme.
+-: În noaptea asta împlinesc douăzeci și șase de ani.<br><br>Toată lumea știe că, la vârsta asta, în unii oameni se trezește darul dragonilor. În cei mai mulți nu se trezește nimic.<br><br>Mă culc devreme.
 
 # ======================================================================== trezirea (începutul actului)
 # Vale se trezește în camera lui, după visul cu Osaryon (decis de autor). Visul însuși vine mai târziu (un filmuleț).
@@ -203,7 +203,7 @@ miriam: O pâine și o ploscă: atât îi trebuie unui om pe zi, la drum. Leagă
 ! obiect=paine:+2,apa:+1;semn=paine_miriam,stiu_ratia
 
 === miriam_paine
-miriam zambet: Două pâini și plosca plină. Și nu pleca nemâncat, că te cunosc.
+miriam zambet: Două pâini și plosca plină. Și nu pleca nemâncat.
 ! obiect=paine:+2,apa:+1;semn=paine_miriam
 
 # ======================================================================== Finn
@@ -240,8 +240,8 @@ finn: N-am întrebat dacă trebuie.
 -> finn_vine_gata
 
 === finn_vine_gata
-finn: Mama e bine acum, iar Miriam a zis că are grijă de ea și de Lina.
-finn: Treci pe la mama înainte să plecăm: sigur vrea să ne pună ceva pentru drum.
+finn: Mama e bine acum, iar Miriam o să aibă grijă de ea și de Lina.
+finn: Vorbește și cu mama înainte să plecăm: sigur vrea să ne pună ceva pentru drum.
 finn zambet: Tot Miriam mi-a cusut haine noi, din piele de mistreț: păcat să le port doar prin sat.
 ! grup=+Finn;semn=vorbit_finn
 
