@@ -590,7 +590,9 @@ MonoBehaviour:
       semne: scrisoare
       doar: 
       acum: []
-      facut: []
+      facut:
+      - cere: 
+        text: Boierul ne-a dat scrisoarea.
       sfat: []
       ajutor: []
       unde: []
@@ -600,7 +602,9 @@ MonoBehaviour:
       semne: ajuns_altaris
       doar: 
       acum: []
-      facut: []
+      facut:
+      - cere: 
+        text: Am dus scrisoarea boierului la Altaris.
       sfat: []
       ajutor: []
       unde: []
@@ -620,7 +624,9 @@ MonoBehaviour:
       semne: stiu_plecarea
       doar: 
       acum: []
-      facut: []
+      facut:
+      - cere: 
+        text: "Colm a plecat dup\u0103 seceri\u0219. Berta zice c\u0103 mesagerii nu \xEEnt\xE2rzie niciodat\u0103."
       sfat: []
       ajutor: []
       unde: []
@@ -630,7 +636,9 @@ MonoBehaviour:
       semne: tabla
       doar: 
       acum: []
-      facut: []
+      facut:
+      - cere: 
+        text: "Pe tabla mesagerilor, cineva a zg\xE2riat: \u201EP\xE2ndesc la al doilea vad.\u201D"
       sfat: []
       ajutor: []
       unde: []
@@ -640,7 +648,9 @@ MonoBehaviour:
       semne: mesagerul_gata
       doar: 
       acum: []
-      facut: []
+      facut:
+      - cere: 
+        text: I-am spus Tessei ce am aflat.
       sfat: []
       ajutor: []
       unde: []
@@ -660,7 +670,9 @@ MonoBehaviour:
       semne: stiu_birul
       doar: 
       acum: []
-      facut: []
+      facut:
+      - cere: 
+        text: "Boierul le d\u0103 orcilor zimbraci, ca s\u0103-i lase \xEEn pace."
       sfat: []
       ajutor: []
       unde: []
@@ -670,7 +682,9 @@ MonoBehaviour:
       semne: zimbracul_gata
       doar: 
       acum: []
-      facut: []
+      facut:
+      - cere: 
+        text: "I-am spus Fridei ce am hot\u0103r\xE2t."
       sfat: []
       ajutor: []
       unde: []
@@ -690,7 +704,9 @@ MonoBehaviour:
       semne: urme_vazute
       doar: 
       acum: []
-      facut: []
+      facut:
+      - cere: 
+        text: "La gardul cailor am g\u0103sit urme de cizme \u0219i o s\u0103geat\u0103 cu pene negre."
       sfat: []
       ajutor: []
       unde: []
@@ -700,7 +716,9 @@ MonoBehaviour:
       semne: caii_gata
       doar: 
       acum: []
-      facut: []
+      facut:
+      - cere: 
+        text: "I-am spus B\u0103tr\xE2nului Odo de urme \u0219i de s\u0103geat\u0103."
       sfat: []
       ajutor: []
       unde: []

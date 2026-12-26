@@ -38,7 +38,7 @@ Grupul pornește cu 0 rații. În Baum se strâng mâncare și băutură (de cum
 - **Zimbracul promis** (crescătoarea): boierul spune cum e cu birul, iar crescătoarei i se promite că Altarisul va afla și de ei, sau i se dau 15 monede.
 - **Caii neliniștiți** (grăjdarul): noaptea, la gardul țarcului, o iscoadă a orcilor (o săgeată cu pene negre). Grăjdarul dă 4 rații și 10 monede.
 
-Al cincilea câmp al unui rând `misiune=` spune de la cine și de unde e; cartea îl scrie deasupra titlului.
+Al cincilea câmp al unui rând `misiune=` spune de la cine și de unde e; cartea îl scrie deasupra titlului. Rândul `facut=` spune ce s-a făcut, la trecut, cu ce s-a aflat: îl scriu cartea și vestea pasului, jos pe ecran.
 
 **Chipurile** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude): cu ce portret spune fiecare o replică e scris la sfârșitul lui `discutii.txt`, câte un rând `chip=<discuția>|<chipul>[|<butonul>]`. Ce nu e acolo e spus liniștit. Chipurile fiecăruia sunt în `Surse/Dialog/portrete.txt`; dacă unul lipsește, constructorul satului se oprește și spune rândul.
 

@@ -120,7 +120,7 @@ Cu `decor`, pune doar decorurile gravate ale panoului de jos (`decor_*`) și ste
 
 ### Satul (Baum)
 
-**Discuțiile cu oamenii și misiunile** (`PovesteaSat`) se scriu în fișiere text, numite în `Surse/Baum/sat.txt` (`discutii=`, `misiuni=`); formatul e în capul lui `Surse/Satuc/discutii.txt` și `misiuni.txt`.
+**Discuțiile cu oamenii și misiunile** (`PovesteaSat`) se scriu în fișiere text, numite în `Surse/Baum/sat.txt` (`discutii=`, `misiuni=`); formatul e în capul lui `Surse/Satuc/discutii.txt` și `misiuni.txt`. O schimbare doar în cuvintele misiunilor nu cere satul din nou: `--file Tools/unity/SatBuilder.cs --entry SatBuilder.DoarMisiunile --args '["Surse/Baum/sat.txt"]'` scrie `Assets/Resources/Misiuni.asset` și atât.
 - În specificația unei zone, `vorbeste=<personaj sau loc>|<nume>|<cine în discuții>` face omul (sau locul) bun de clic: un clic deschide prima lui discuție care ține acum.
 - Discuțiile și opțiunile pot cere semne (`semn=`, `fara=`) sau o oră (`ora=21-5`).
 - Efectele pot pune semne, porni misiuni și da sau lua rații, monede, viață și timp.

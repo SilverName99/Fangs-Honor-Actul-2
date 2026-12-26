@@ -725,7 +725,8 @@ Decis de autor:
   - **pagina omului** e ca în Actul 1: în stânga, cine e, până unde merge, încrederea și ce scrie Vale despre el (până la prima lor discuție, doar ce știa dinainte); în dreapta, fața mare, desenată în cerneală din portretul pictat, apoi cifrele și starea lui de acum;
   - **abilitățile** se aleg în stânga și se citesc în dreapta, cu cifrele omului aceluia. Un clic lasă una deoparte sau o ia iar în luptă, tot cel mult 4 active, aceeași regulă ca înainte de luptă. Ce înseamnă o cifră scrie la piciorul paginii;
   - **jurnalul** e scris de Vale, pe etape: drumul desenat cu corturile nopților, zilele, ora pe margine, înfrângerile cu roșu-maroniu, iar la sfârșit pagina etapei. Prima pagină, „Până aici”, spune ce a fost până acum, deci jurnalul nu e niciodată gol;
-  - se răsfoiește cu săgețile de pe margini sau cu cele de pe tastatură, iar foaia se întoarce; 1–4 sunt filele. „Echipament” e un buton sub carte.
+  - se răsfoiește cu săgețile de pe margini sau cu cele de pe tastatură, iar foaia se întoarce; 1–4 sunt filele. „Echipament” e un buton sub carte;
+  - la probă: pe drumul văzut de aproape vestea pasului stă sus, sub titlu, nu peste picioarele grupului; pașii făcuți din Rast se spun la trecut, ca în Baum.
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.
   - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri; nota de sub monede se citește mai bine.

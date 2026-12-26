@@ -173,7 +173,7 @@ namespace FangsHonor.Sat
             Cifra(0, 1, "Armură", m.ArmuraMax > 0 ? $"{m.armura}/{m.ArmuraMax}" : $"{m.armura}", (m.ArmuraMax > 0 ? "Primește lovitura întâi, iar viața abia după ea." : "Lovitura ajunge direct la viață.") + haina, m.ArmuraMax > 0 && m.armura == 0);
             Cifra(1, 0, "Daune", $"{f.dauneMin}–{f.dauneMax}", $"Câtă armură și viață ia o lovitură obișnuită de-a\u00A0{Lui}. Abilitățile o fac mai tare sau mai slabă.");
             Cifra(1, 1, "Precizie", $"{f.precizie}", "Șansa să nimerească, din 100. Eschiva țintei se scade din ea.");
-            Cifra(1, 2, "Critic", $"{f.critic}%", "Cât de des, din 100 de lovituri, una iese de o dată și jumătate mai tare.");
+            Cifra(1, 2, "Critic", $"{f.critic}%", "Câte lovituri din 100 ies de o dată și jumătate mai tari.");
             Cifra(2, 0, "Viteză", $"{f.viteza}", "Cine e mai iute lovește, de obicei, mai devreme în rundă.");
             Cifra(2, 1, "Eschivă", $"{f.eschiva}", $"Se scade din precizia inamicului care lovește în {(Lui == "ei" ? "ea" : "el")}.");
         }

@@ -5,20 +5,30 @@
 #
 # misiune=<id>|<titlul>|<despre ce e>|<1 = principală>|<cine o dă și unde>
 # pas=<id misiune>|<ce e de făcut>|<semnele care îl bifează, despărțite prin virgulă>
+# facut=<id misiune>/<al câtelea pas>||<cum e scris după ce s-a făcut: la trecut, cu ce s-a aflat; îl spune și vestea pasului, jos pe ecran>
 
 misiune=scrisoarea|Scrisoarea boierului|Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluită pentru sfatul regelui. Scrie în ea cât le dă sătucul orcilor ca să fie lăsat în pace și câți mesageri nu s-au mai întors.|0|Boierul Dobromir, la Rast
 pas=scrisoarea|Primim scrisoarea boierului.|scrisoare
+facut=scrisoarea/1||Boierul ne-a dat scrisoarea.
 pas=scrisoarea|Ducem scrisoarea boierului la Altaris.|ajuns_altaris
+facut=scrisoarea/2||Am dus scrisoarea boierului la Altaris.
 
 misiune=mesagerul|Mesagerul care nu s-a întors|Colm, fratele Tessei, a plecat spre Altaris după seceriș, cu vestea despre orci, și nu s-a mai întors. Ea vrea să afle ce s-a întâmplat cu el.|0|Tessa, la casa mesagerilor
 pas=mesagerul|O întrebăm pe Berta, la han, când a plecat ultimul mesager.|stiu_plecarea
+facut=mesagerul/1||Colm a plecat după seceriș. Berta zice că mesagerii nu întârzie niciodată.
 pas=mesagerul|Citim tabla mesagerilor, de pe peretele casei lor.|tabla
+facut=mesagerul/2||Pe tabla mesagerilor, cineva a zgâriat: „Pândesc la al doilea vad.”
 pas=mesagerul|Îi spunem Tessei ce am aflat.|mesagerul_gata
+facut=mesagerul/3||I-am spus Tessei ce am aflat.
 
 misiune=zimbracul|Zimbracul promis|Zimbracul pe care ni-l dă boierul era promis orcilor, ca bir. Frida, crescătoarea, se teme de ce vor face orcii când vin după el.|0|Frida, la țarcul zimbracilor
 pas=zimbracul|Vorbim cu boierul despre bir.|stiu_birul
+facut=zimbracul/1||Boierul le dă orcilor zimbraci, ca să-i lase în pace.
 pas=zimbracul|Îi spunem Fridei ce am hotărât.|zimbracul_gata
+facut=zimbracul/2||I-am spus Fridei ce am hotărât.
 
 misiune=caii|Caii neliniștiți|De câteva nopți, caii regelui nu se mai liniștesc. Bătrânul Odo, grăjdarul, crede că ceva dă târcoale grajdurilor.|0|Bătrânul Odo, la grajdurile regelui
 pas=caii|Mergem noaptea la gardul cailor, la Grajdurile regelui (între 21 și 5).|urme_vazute
+facut=caii/1||La gardul cailor am găsit urme de cizme și o săgeată cu pene negre.
 pas=caii|Îi spunem Bătrânului Odo ce am găsit.|caii_gata
+facut=caii/2||I-am spus Bătrânului Odo de urme și de săgeată.

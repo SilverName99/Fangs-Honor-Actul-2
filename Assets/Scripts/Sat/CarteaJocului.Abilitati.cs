@@ -82,10 +82,11 @@ namespace FangsHonor.Sat
             m_LocAbilitate = Ui.Nou("Abilitatea", m_Pagina);
             Ui.Umple(m_LocAbilitate);
             Lamurire("Ține mouse-ul pe un rând: aici scrie ce înseamnă.");
+            var noua = f.abilitati.FirstOrDefault(a => Noutati.E(Noutati.Abilitatea(f.nume, a)));   // (just learned: the one to read)
             Noutati.Vazut(Noutati.Abilitatile(f.nume));
             ImprospateazaActive();
             Indruma(null);
-            Citeste(m_Active.Count > 0 ? m_Active[0] : f.abilitati.FirstOrDefault());
+            Citeste(noua != null ? noua : m_Active.Count > 0 ? m_Active[0] : f.abilitati.FirstOrDefault());
         }
 
         // a text of the page, at x and y (from the page's top), in the book's pixels

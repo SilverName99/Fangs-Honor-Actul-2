@@ -147,7 +147,7 @@ namespace FangsHonor.Sat
         public class Veste
         {
             public Misiunile.Stare stare;
-            public bool noua;
+            public bool noua, pasNou;   // pasNou: its step of now came with what was done (one done out of its turn leaves it as it was)
             public readonly List<string> facute = new List<string>();
         }
 
@@ -166,8 +166,15 @@ namespace FangsHonor.Sat
                 if (drumul ? !s.misiune.principala : s.misiune.id != id || !s_Vesti.Any(k => Incepe(k, m))) continue;
                 v.stare = s;   // (of the road: the chapter of now, the last one)
                 v.noua |= !drumul && s_Vesti.Contains(m);
+                bool dinainte = true;   // (of the step of now)
                 foreach (var p in s.pasi)
-                    if (p.gata && s_Vesti.Contains($"{m}{p.pas.id}|")) v.facute.Add(p.text);
+                {
+                    if (p.acum) dinainte = false;
+                    if (!p.gata || !s_Vesti.Contains($"{m}{p.pas.id}|")) continue;
+                    v.facute.Add(p.text);
+                    v.pasNou |= dinainte;
+                }
+                v.pasNou |= v.noua;
                 s_Vesti.RemoveAll(k => Incepe(k, m));
             }
             s_Vesti.RemoveAll(k => Incepe(k, Misiunea(id)));   // (of a mission the game no longer has)

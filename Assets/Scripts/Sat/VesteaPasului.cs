@@ -7,15 +7,16 @@ using UnityEngine.InputSystem;
 namespace FangsHonor.Sat
 {
     /// <summary>
-    /// The news of a step, on a strip of Act 1's parchment at the bottom of the screen: the mission, what was done (✓) and
-    /// what is to be done now ("Pas nou: …"), "(în carte)". It waits until nobody talks and nothing is open over the
-    /// place, and stays until the next click, which is not its own business unless it is on it: then the book opens at that
-    /// mission. Once that step is over it goes by itself, for the news of the next. It also keeps <see cref="Noutati"/> up to
-    /// date and the sign on the book's button.
+    /// The news of a step, on a strip of Act 1's parchment at the bottom of the screen (on the road seen from close by, under
+    /// its title): the mission, what was done (✓) and what is to be done now ("Pas nou: …", or "De făcut: …" when it is the
+    /// same as before), "(în carte)". It waits until nobody talks and nothing is open over the place, and stays until the next
+    /// click, which is not its own business unless it is on it: then the book opens at that mission. Once that step is over it
+    /// goes by itself, for the news of the next. It also keeps <see cref="Noutati"/> up to date and the sign on the book's button.
     /// </summary>
     public class VesteaPasului : MonoBehaviour
     {
         const float k_Jos = 54f, k_PesteBanda = BandaDrumului.Jos + BandaDrumului.Inalt + 12f;
+        const float k_SubTitlu = 164f;   // seen from close by: under the name of the way, lower than the clock's plate
         const float k_LatMin = 420f, k_LatMax = 1040f, k_Margine = 38f, k_Sus = 22f, k_Rand = 29f, k_Semn = 30f;
         const float k_Liniste = 1f;    // how long nothing else has been going on before it comes (more than the first thoughts of the act wait)
         const float k_DeCitit = 0.8f;  // a click made in its first moments was meant for something else
@@ -113,6 +114,15 @@ namespace FangsHonor.Sat
             // over the road's band while the group walks
             float jos = Calatoria.Activa && !Calatoria.Ajuns ? k_PesteBanda : k_Jos;
             m_Rt.anchoredPosition = new Vector2(0f, jos - 16f * (1f - m_Grup.alpha) * (1f - m_Grup.alpha));
+            if (SatNavigare.Instanta == null) SubTitlu();
+        }
+
+        // the road seen from close by has the group on its lower half: until the next click it would stand over their legs.
+        // There it comes in the sky, under the title
+        void SubTitlu()
+        {
+            m_Rt.anchorMin = m_Rt.anchorMax = m_Rt.pivot = new Vector2(0.5f, 1f);
+            m_Rt.anchoredPosition = new Vector2(0f, 16f * (1f - m_Grup.alpha) * (1f - m_Grup.alpha) - k_SubTitlu);
         }
 
         // the sign on the book's button: it comes a little larger, once
@@ -147,7 +157,7 @@ namespace FangsHonor.Sat
             m_Titlu.text = (v.noua ? "Misiune nouă: " : "") + (mi.principala ? "Drumul spre Altaris" : mi.titlu);
             string facut = v.facute.Count > 0 ? v.facute[v.facute.Count - 1] : "", acum = v.stare.Acum?.text;
             m_Facut.text = facut;
-            m_Pas.text = v.stare.gata ? "Misiune terminată." : acum != null ? $"Pas nou: {acum}" : "";
+            m_Pas.text = v.stare.gata ? "Misiune terminată." : acum != null ? $"{(v.pasNou ? "Pas nou" : "De făcut")}: {acum}" : "";
             Aseaza();
         }
 

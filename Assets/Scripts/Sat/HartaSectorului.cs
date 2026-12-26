@@ -711,7 +711,10 @@ namespace FangsHonor.Sat
             var ui = SatNavigare.Instanta.interfata;
             if (Calatoria.Rezultat != null) ui?.Veste("După luptă", Calatoria.Rezultat);
             else if (Calatoria.Reluat && Calatoria.Activa)
-                ui?.Veste("Pe drum", $"Am strâns tabăra. Până la {Calatoria.Plan.spre.nume} mai avem {Durata(Calatoria.Plan.sosire - (Momentul != null ? Momentul.OraTotala : 0f))} de drum.");
+            {
+                float ramase = Calatoria.Plan.sosire - (Momentul != null ? Momentul.OraTotala : 0f);
+                ui?.Veste("Pe drum", $"Am strâns tabăra. Până la {Calatoria.Plan.spre.nume} mai avem {(ramase < 1.75f ? DurataScurta(ramase) : Durata(ramase))} de drum.");
+            }
             Calatoria.Rezultat = null;
             Calatoria.Reluat = false;
         }

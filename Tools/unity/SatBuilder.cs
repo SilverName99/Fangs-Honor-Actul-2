@@ -312,6 +312,10 @@ public static class SatBuilder
         return l;
     }
 
+    /// <summary>Only the missions' words, without making the scene again (a text changed in a misiuni= file):
+    ///   --entry SatBuilder.DoarMisiunile --args '["Surse/Baum/sat.txt"]'</summary>
+    public static string DoarMisiunile(string spec) => $"{Misiuni(All(Read(spec), "misiuni")).Count} missions written";
+
     static string[] F(string line) => line.Split('|').Select(x => x.Trim()).ToArray();
 
     /// <summary>A line's story condition: its field starting with "?" ("?fara=kaia_plecata"), and the fields without it.</summary>

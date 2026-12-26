@@ -644,10 +644,11 @@ namespace FangsHonor.Sat
         float m_DeLuatPeste = -1f;
 
         // what didn't fit in the backpack: once nothing else is open (nor an event of the road, whose panel still tells what
-        // followed), it waits over the tray's plank, beside the backpack
+        // followed), it waits over the tray's plank, beside the backpack; after the fight's own news, which would lie unseen
+        // under it, hearing Space and Enter
         void VeziDeLuat()
         {
-            if (Rucsacul.DeLuat.Count == 0 || FereastraDeschisa || PanouEveniment.Deschis || FangsHonor.Lupta.LuptaPeRunde.LaSfarsit != null && Object.FindAnyObjectByType<FangsHonor.Lupta.LuptaPeRunde>() != null)
+            if (Rucsacul.DeLuat.Count == 0 || FereastraDeschisa || PanouEveniment.Deschis || Calatoria.Rezultat != null || FangsHonor.Lupta.LuptaPeRunde.LaSfarsit != null && Object.FindAnyObjectByType<FangsHonor.Lupta.LuptaPeRunde>() != null)
             {
                 m_DeLuatPeste = -1f;
                 return;
