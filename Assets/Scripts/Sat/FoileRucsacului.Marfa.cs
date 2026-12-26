@@ -63,8 +63,8 @@ namespace FangsHonor.Sat
             var marfa = DeVanzare();
             var (pas, x0) = marfa.Count == 4 ? (306f, 770f) : (350f, 900f);   // (four of them: a little closer)
             float mutat = m_Chip != null ? 0f : marfa.Count > 4 ? -340f : 960f - x0 - pas * (marfa.Count - 1) / 2f;   // (nobody at the left: all of it in the middle)
-            string unu = marfa.Count == 0 ? "Acum n-are nimic de vânzare." : "Prețul e pentru o bucată.", doi = Cumpara ? "Ca să vinzi, alegi un lucru din rucsac." : null;
-            string trei = Cumpara ? $"{m_Vanzator} cumpără: {string.Join(", ", Cumparate.Select(m => $"<nobr>{Rucsacul.Nume(m.id)} ({Monede(m.da)})</nobr>"))}." : null;
+            string unu = marfa.Count == 0 ? "Acum n-are nimic de vânzare." : "Prețul e pentru o bucată.", doi = Lipsesc() ?? (AreDeVandut ? "Ca să vinzi, alegi un lucru din rucsac." : null);
+            string trei = AreDeVandut ? $"{m_Vanzator} cumpără: {string.Join(", ", Cumparate.Select(m => $"<nobr>{Rucsacul.Nume(m.id)} ({Monede(m.da)})</nobr>"))}." : null;
             if (marfa.Count <= 4)
             {
                 float x = 740f + mutat;
@@ -84,6 +84,20 @@ namespace FangsHonor.Sat
                 float marime = mic ? 22f : 25f, moneda = mic ? 28f : 34f, tot = moneda + 10f + m_T.Lat(t, m_T.fb, marime);
                 m_T.Monede(z, x - tot / 2f, y, t, marime, moneda, Grupul.Monede < Randul(l.id).pret ? Tava.Rosu : Tava.Aur);
             });
+        }
+
+        // the group has something he buys: until then nothing is said of selling
+        bool AreDeVandut => Cumparate.Any(m => Rucsacul.Cate(m.id) > 0);
+
+        // while they make ready in Baum: which half of the rations is still short, for the number on the note under the coins, which
+        // does not show here (null: at any other time)
+        static string Lipsesc()
+        {
+            if (Misiunile.Principala?.misiune.id != "drum2") return null;
+            int rest = Misiunile.Trebuie - Grupul.Ratii, m = rest - Ratia.CateFel("mancare"), b = rest - Ratia.CateFel("bautura");
+            string cate = HartaSectorului.Cate(Misiunile.Trebuie, "rație", "rații");
+            return m <= 0 && b <= 0 ? $"Ai merinde destule pentru {cate}."
+                 : $"Pentru {cate} mai trebuie: {(m > 0 ? $"mâncare ×{m}" : "")}{(m > 0 && b > 0 ? ", " : "")}{(b > 0 ? $"băutură ×{b}" : "")}.";
         }
 
         int m_Randul;   // with more than eight things: the first row in sight

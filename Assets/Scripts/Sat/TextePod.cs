@@ -58,7 +58,7 @@ namespace FangsHonor.Sat
         public static string Ataca(bool rupta, bool noaptea) => rupta ? "(Atacăm palisada.)" : noaptea ? "(Atacăm acum, pe întuneric.)" : "(Atacăm garnizoana.)";
 
         const string k_Urmare = "Scoatem armele. Cel de la barieră se ridică rânjind. „Ia uite cine-a venit! Pui de om, cu fier în mână.” Cei de la foc sar la arme. Zdrobitorul se trage în poarta palisadei și se uită.";
-        const string k_UrmareUnchiul = "Unchiul scuipă într-o parte. „Podul ăsta l-am trecut o dată, când am plecat la Strajă. Mâncam un măr. Acum îi cer voie unui orc.”";
+        const string k_UrmareUnchiul = "Unchiul scuipă într-o parte. „Podul ăsta l-am trecut o singură dată, când m-am întors acasă. Mâncam un măr. Acum îi cer voie unui orc.”";
         const string k_UrmareNoaptea = "Ne apropiem pe lângă râu, pe întuneric. „Hei! Cine-i acolo?! Sus! Sus, toți!” Cei de la foc sar la arme. Din palisadă nu răspunde nimeni.";
         const string k_UrmareRupta = "Trecem peste bariera ruptă. Poarta palisadei se dă de perete înainte s-o atingem. „Hrr. V-ați întors.”";
 
@@ -81,7 +81,7 @@ namespace FangsHonor.Sat
         const string k_RagazBram = "Domnul Bram își trece degetul mare pe tăișul toporului. „La cel mare nu te uiți la mâini, băiete. Te uiți la umeri.”";
         const string k_RagazFinn = "Finn stă cu ochiul la o crăpătură dintre pari. „Cel mare face cât doi, și nu e singur. Mai putem pleca, zic și eu.”";
         const string k_RagazSingur = "Sunt singurul rămas în picioare. Aud râul, apoi bârna porții, trasă încet.";
-        const string k_RagazCum = "\n<i>Răgaz: fiecare are o tură. Cu „Fugi” te retragi cu prada.</i>";
+        const string k_RagazCum = "\n<i>Răgaz: fiecare are o tură. Poți folosi un obiect, vindeca pe cineva sau schimba locul. Cu „Fugi” te retragi cu prada.</i>";
 
         const string k_TitluVine = "Palisada", k_ButonVine = "La luptă";
         const string k_Vine = "Poarta se dă de perete. Zdrobitorul iese primul, cu ciocanul pe umăr. „Pe ăștia i-ați prins la masă. Pe mine, nu.” După el, ceilalți.";

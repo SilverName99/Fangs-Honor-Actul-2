@@ -73,7 +73,7 @@ cine=drum2/cine||roderick
 pas=drum2|Strâng rații|harta_sector7,vorbit_finn,@ratii|ratii
 acum=drum2/ratii||Strâng rații, cu o zi de rezervă ({ratii} din {trebuie}).
 facut=drum2/ratii||Am strâns rații pentru drum.
-sfat=drum2/ratii||Pe la pod ne trebuie cam {trebuie}, cu o zi de rezervă. Pe ocoliș, cam {ocolis}. Mama coace dimineața, până la unsprezece, iar apă e în butoiul din bucătărie. Fermierul Issem plătește munca în merinde, morarul, în monede. A rămas ceva și sub prelata de la poartă.
+sfat=drum2/ratii||Atât ajunge pe la pod. Pe ocoliș ne trebuie cam {ocolis}. Mama coace dimineața, până la unsprezece, iar apă e în butoiul din bucătărie. Fermierul Issem plătește munca în merinde, morarul, în monede. A rămas ceva și sub prelata de la poartă.
 ajutor=drum2/ratii||Rațiile se fac în Inventar (I).
 unde=drum2/ratii||Se fac în Inventar (I).
 
@@ -94,7 +94,7 @@ facut=drum3/pod||Am bătut garnizoana de la podul de piatră. Drumul mare e libe
 pas=drum3|Ajungem la Rast, sătucul cu cai.|ajuns_satuc|rast
 facut=drum3/rast||Am ajuns la Rast.
 sfat=drum3/rast|semn=pod_liber|Podul e liber. Pe drumul mare sunt cam trei zile și jumătate din Baum.
-sfat=drum3/rast||Pe la pod, peste orcii care îl țin, sunt cam trei zile și jumătate. Pe ocoliș, cam zece.
+sfat=drum3/rast||Din Baum, pe la pod, peste orcii care îl țin, sunt cam trei zile și jumătate. Pe ocoliș, cam zece.
 unde=drum3/rast|stare=@merge|Suntem pe drum.
 unde=drum3/rast|semn=pod_liber|Podul e liber: pe drumul mare.
 unde=drum3/rast||Pe la pod sau pe ocoliș.

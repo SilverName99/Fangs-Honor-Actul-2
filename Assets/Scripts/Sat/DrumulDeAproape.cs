@@ -19,9 +19,9 @@ namespace FangsHonor.Sat
     /// the map, and in the corner under the buttons the small map, with the time flowing and the marker walking on it
     /// (decided by the author); the group talks as it goes. The walk goes on here, slower than on the map: at dusk
     /// the group stops and camps, the night passes, and at dawn it walks again. When the land changes, the road
-    /// changes with it; when the group gets there, back to the map.
+    /// changes with it, through the painted passage between the two; when the group gets there, back to the map.
     /// </summary>
-    public class DrumulDeAproape : MonoBehaviour
+    public partial class DrumulDeAproape : MonoBehaviour
     {
         [Tooltip("Câte secunde ține aici o oră de mers.")]
         public float secundePeOra = 4f;
@@ -61,6 +61,7 @@ namespace FangsHonor.Sat
             go.SetActive(false);
             var d = go.AddComponent<DrumulDeAproape>();
             d.Aseaza(mers);
+            d.Inainteaza(s.name);
             // the road's own dial at the top middle gives way to the interface of layout A
             var ceas = FindAnyObjectByType<CeasPeEcran>();
             if (ceas != null)
@@ -93,6 +94,7 @@ namespace FangsHonor.Sat
             for (int i = 0; i < m_Grup.Count; i++)
             {
                 m_Grup[i].transform.position = locuri[i] + new Vector3(muta, 0f, 0f);
+                m_Grup[i].transform.localScale *= 1f - 0.025f * locuri[i].y;   // further back on the road, a little smaller
                 m_Grup[i].GetComponent<SortingGroup>().sortingOrder = ordine[i];
             }
             var cam = FindAnyObjectByType<CameraUrmarire>();
@@ -101,6 +103,7 @@ namespace FangsHonor.Sat
                 cam.tinta = m_Grup[0].transform;
                 cam.decalaj.x = cam.transform.position.x - m_Grup[0].transform.position.x;
             }
+            gameObject.AddComponent<UmbreleGrupului>().Pune(m_Grup);
         }
 
         // the middle of the first n places, from the one in front to the last
@@ -278,9 +281,24 @@ namespace FangsHonor.Sat
                         mz.AvanseazaOra(Calatoria.Zori(mz.OraTotala) - mz.OraTotala, secundeNoapte);
                         while (mz.OraSeMisca) yield return null;
                     }
+                    string alt = AltDrumDimineata();
+                    if (alt != null)
+                    {
+                        // the camp's picture, the lowest thing on this canvas, goes out into black, not into yesterday's road
+                        m_Negru.transform.SetAsFirstSibling();
+                        m_Negru.color = Color.black;
+                    }
                     yield return tab.Iesi();
+                    if (alt != null) m_Negru.transform.SetAsLastSibling();   // (over the interface too, which has just come back)
                     Salvare.Acum("a camp's morning");
                     Ocupat(false);
+                    if (alt != null)
+                    {
+                        m_Pleaca = true;
+                        if (mz != null) mz.PuneOraTotala(mz.OraTotala + 0.01f);   // (surely past dawn: before it, the first camp would come again)
+                        Calatoria.Incarca(alt);
+                        yield break;
+                    }
                     Opriti(false);
                     continue;
                 }
@@ -313,15 +331,14 @@ namespace FangsHonor.Sat
                     Ocupat(false);
                     Opriti(false);
                 }
-                // another land: the road changes with it
-                var t = Calatoria.Teren;
-                if (t != m_Teren && Calatoria.ScenaDrumului != null && Calatoria.ScenaDrumului != gameObject.scene.name)
+                // another land ahead: the passage to it, if it has not opened already (at dawn, or with the road)
+                var scena = m_Treceri?.Scena(Calatoria.Mers, gameObject.scene.name);
+                if (scena != null && scena != gameObject.scene.name)
                 {
-                    var scena = Calatoria.ScenaDrumului;
                     StartCoroutine(Pleaca(() => Calatoria.Incarca(scena)));
                     yield break;
                 }
-                m_Teren = t;
+                m_Teren = Calatoria.Teren;
                 yield return null;
             }
             if (Calatoria.Activa && Calatoria.Ajuns && !m_Pleaca)
@@ -465,7 +482,7 @@ namespace FangsHonor.Sat
             var uv = new Rect(m_Colt.x / 1920f, 1f - (m_Colt.y + vedeY) / 1080f, vede / 1920f, vedeY / 1080f);
             m_Zi.uvRect = uv;
             m_Noapte.uvRect = uv;
-            m_Noapte.color = new Color(1f, 1f, 1f, TimpSat.Noapte);
+            LuminaHartii();
 
             var p = Calatoria.Plan;
             int trecute = Mathf.FloorToInt(Calatoria.Parte * (m_Puncte.Count + 1));

@@ -1,12 +1,17 @@
-# Momentele zilei în satul Baum (tastele 1–4): ca în Actul 1. Ziua, imaginile sunt cum sunt pictate; seara, lumina
-# generală 2D le colorează cum le colora Actul 1 (o tentă portocalie, înmulțită: rgba(255,150,80,0.38) = #ffd7bc);
-# noaptea se văd imaginile de noapte ale Actului 1, care sunt deja întunecate, deci lumina rămâne albă. Dimineața
-# (Claude): o lumină puțin mai caldă și mai blândă, și ceața joasă de pe câmpuri (harta.txt, „ceata=”).
+# Momentele zilei în sate și pe hărți (tastele 1–4): ca în Actul 1. Ziua, imaginile sunt cum sunt pictate; seara, lumina
+# generală 2D le colorează cum le colora Actul 1 (o tentă portocalie, înmulțită: rgba(255,150,80,0.38) = #ffd7bc; aici
+# #ffaf82, fiindcă lumina din Unity înmulțește în spațiu liniar, unde #ffd7bc apăsa doar pe jumătate);
+# noaptea se văd imaginile de noapte ale Actului 1, care sunt deja întunecate, deci lumina rămâne albă. Ele vin la 20:45,
+# în două secunde, și pleacă la 5:15 (Assets/Scripts/Lumina/OreleZilei.cs, cu toate orele); până atunci, afară, imaginea
+# de zi se întunecă încet spre „amurg=”. Dimineața (Claude): o lumină mai rece și limpede, ca să nu semene cu apusul
+# pictat, și ceața joasă de pe câmpuri (harta.txt, „ceata=”).
 # moment=nume|culoarea luminii|tăria ei||focurile 0..1 (vetre, ferestre)|noaptea 0..1 (cât acoperă imaginile de noapte)
-moment=Dimineata|#f6e7dc|0.97||0|0
+moment=Dimineata|#dfe8fb|1.03||0|0
 moment=Amiaza|#ffffff|1||0|0
-moment=Seara|#ffd7bc|1||1|0
+moment=Seara|#ffaf82|1||1|0
 moment=Noapte|#ffffff|1||1|1
+# amurg=culoarea luminii|tăria ei: spre ce se întunecă imaginile de zi, până vin cele de noapte
+amurg=#7488d4|0.28
 # momentul de la pornire (1 = primul; jocul începe dimineața, ca Actul 1) și cât ține o trecere, în secunde
 start=1
 fade=2

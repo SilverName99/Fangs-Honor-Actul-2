@@ -107,8 +107,13 @@ namespace FangsHonor.Sat
         float m_ZiuaPeste;
 
         /// <summary>The group sleeps until the morning: once the hours have passed and nothing else is on the screen, the new
-        /// day's page opens by itself.</summary>
-        public void ZiuaDupaSomn() => m_DupaSomn = true;
+        /// day's page opens by itself. Under the coins the new day begins with the main road's step: a side story's, met the day
+        /// before, was all that the note said on the morning they were to leave (the book pins it back).</summary>
+        public void ZiuaDupaSomn()
+        {
+            m_DupaSomn = true;
+            Misiunile.Prinde(null);
+        }
 
         void VeziZiua()
         {

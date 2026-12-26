@@ -21,7 +21,7 @@ Grupul pornește cu 0 rații. În Baum se strâng mâncare și băutură (de cum
 
 | Loc | Zona | Cine e acolo | Ce se face |
 |---|---|---|---|
-| Hanul de la drumul mare | `han.txt` | Berta, hangița, 6–11 (apoi în sală) | rații (2 monede una), un pat până dimineața, la 7 (8 monede: reface viața, armura și rănile purtate, ca patul de acasă), vești; pe bancă se așteaptă fără bani, până la 21 sau până la 7 |
+| Hanul de la drumul mare | `han.txt` | Berta, hangița, 6–11 (apoi în sală) | rații (3 monede una), pansamente (3 monede) și poțiuni de viață (15), un pat până dimineața, la 7 (8 monede: reface viața, armura și rănile purtate, ca patul de acasă), vești; pe bancă se așteaptă fără bani, până la 21 sau până la 7 |
 | Sala hanului | `han_sala.txt` | Berta, 11–23, la tejghea; Odo, 19–21, la masă; Tessa, 19–22, lângă vatră | ca la han; se intră pe ușa din stânga a hanului, iar de la 23 la 6 e încuiată |
 | Casa mesagerilor | `posta.txt` | Tessa, arcașa, 7–19 (apoi în sală) | tabla mesagerilor (se poate citi), misiunea arcașei |
 | Grajdurile regelui | `grajduri.txt` | Bătrânul Odo, grăjdarul, 5–19 (apoi la masă, în sală) | misiunea cailor; noaptea (21–5), la gardul cailor, se pândesc urmele |

@@ -40,7 +40,9 @@ Numele punctelor vin din `labels` din specificații. Punctele care nu țin de oa
 - `cifre`: pasul, viteza, cât se îndoaie genunchii, cât alunecă talpa; cu `--anim`, diferența față de clipul făcut de Unity;
 - `foaie`, `cadre`, `gif`: cadrele buclei, pe o foaie, separat sau în mișcare;
 - `incheieturi`: fiecare încheietură, mărită, la capetele mișcării ei;
-- `drum`: oamenii pe drumul unei scene, cum îi vede camera jocului.
+- `drum`: oamenii pe drumul unei scene, cum îi vede camera jocului. Cu fișierul torței (`Surse/<Nume>/<nume>_torta.txt`) ca al optulea câmp al lui `--om`, torța arde în pumnul lui și luminează drumul și oamenii, ca în joc (`planse.py noapte`).
+
+Lumina din `drum` e cea din joc, măsurată pe capturi (25 decembrie 2026): culoarea unei lumini 2D ajunge în shader așa cum e scrisă, fără trecerea în spațiul liniar prin care trece culoarea unui sprite, iar o lumină rotundă scade de la raza dinăuntru la cea din afară pe o curbă sRGB (la jumătate mai rămâne o cincime). Cine desenează cu bucăți din `rig_anim.py`: `Road`, `paint` și `blit` iau o matrice obișnuită; pentru torțe, `Canvas` în locul ei, și `point_light`.
 
 `img_align.py original.png editat.png aliniat.png` aliniază o editare a desenului, de exemplu din AI, peste original, înainte să iei din ea părți ascunse.
 
@@ -84,7 +86,8 @@ Scrie cu cât a crescut înălțimea (mărimea abilității, `parte`, crește la
 
 `pumn_torta.py` face pumnul care ține torța, pentru un desen de mers sau de stat pe loc. Mâinile din desene sunt deschise, iar torța (o imagine separată, peste mână) părea că plutește lângă palmă.
 - `pregateste spec.rig.json bucati/ os prefix --grip 0.55 --angle -40 --length px`: doar brațul cu mâna (bucata din `rig_cut`, fără corp în spate), pe gri, cu mânerul torței pus prin mână cum îl pune jocul (la `grip` din drumul de la încheietură la vârful osului, aplecat `angle` grade, cât `length` px), într-un pătrat mărit; plus masca mâinii. Se dau unui model de imagini (Nano Banana 3, cu masca): mâna se strânge pe mâner.
-- `extrage prefix raspuns.png pumn.png --wrist px`: răspunsul, adus la pixelii desenului și scos de pe gri, doar în mască, cu marginea estompată; nu urcă pe antebraț mai mult decât banda de îndoire a încheieturii (`--wrist`, raza din rig), fiindcă pumnul se întoarce cu mâna. Lângă el, un `.json` cu locul pe desen și osul mâinii, pentru `PumnBuilder`.
+- Două mâini ale aceluiași om încap pe o singură foaie 16:9, lipite de marginea de sus, cu măștile lor (la Bram: amândoi pumnii, 0,75 credite); răspunsul se taie apoi înapoi în cele două pătrate. Foaia a mers la 2720×1530; la 3090 px cererea a dat eroare (poate nu din cauza mărimii).
+- `extrage prefix raspuns.png pumn.png --wrist px`: răspunsul, scos de pe gri (`de_pe_gri.py`) și adus la pixelii desenului, doar în mască, cu marginea estompată; nu urcă pe antebraț mai mult decât banda de îndoire a încheieturii (`--wrist`, raza din rig), fiindcă pumnul se întoarce cu mâna. Lângă el, un `.json` cu locul pe desen și osul mâinii, pentru `PumnBuilder`.
 
 `recoloreaza_umbra.py in.png out.png --box x0,y0,x1,y1 --mostra x0,y0,x1,y1 [--max-luma 90] [--umbra 0.85]` face dintr-o pată întunecată a unui desen pânza de alături: pixelii mai închiși decât pragul, dintr-un dreptunghi, iau culoarea medie a unei mostre de pânză, puțin mai închisă, cu lumina și umbra lor ca o textură slabă; forma și opacitatea rămân. Pentru umbra de sub tivul lui Elian, care atârna ca o dungă când cizma pleca.
 
@@ -250,6 +253,8 @@ Exemple: `Surse/Satuc/nou/zone/conac_noapte.txt` și `grajduri_noapte_devreme.tx
 
 Cu `--devreme` și `--verifica` arată locul la 20:59, 21:00, 21:30 și 22:00. Exemplu: `Surse/Satuc/nou/zone/grajduri_sub_noapte.txt`.
 
+`nori_pe_cer.py <rețeta.txt> [locuri]` face cerul de ploaie al locurilor din sate: un petic de nori (din `Tools/fundal/cer_ploaie.py`), tăiat după copaci, coame și hornuri, pe care jocul îl pune peste imaginea locului când plouă (`Surse/Baum/nori.txt`; `cer_ploaie.png` în dosarul locului, pe care `SatBuilder.cs` îl ia singur, `cer_ploaie_noapte.png` unde tabloul de noapte are alți copaci, `cer_ploaie_vz1.png` unde locul are alt tablou între anumite ore ale zilei). Linia zării și ce nu e cer se dau din rețetă; frunzele și vârfurile de brad se deosebesc singure, după cât sunt de închise și de arămii, iar marginea unui horn sau a unei coame se strânge singură până la piatră.
+
 `desen_din_zi.py --proba <imagine>@x0,y0,x1,y1 ...` e **proba de claritate**: spune dacă o imagine e moale, adică pare o poză mică, mărită. Modelul întoarce uneori așa ceva, iar `masoara_baum.py` nu o prinde. Compară contrastul de sub un pixel cu cel de unu–trei pixeli, pe clădire (cutia de după `@`): sub 0,9 e moale; nopțile Baumului au 0,95–1,30. Nu schimbă nimic și iese cu 1 dacă vreuna e moale. Se dă la orice imagine nouă, lângă perechea ei din Baum.
 
 `desen_din_zi.py noapte.png iesire.png --zi zi.png` limpezește o noapte moale fără să o ascută: ia din ziua peste care stă exact firul de pai, fibra lemnului și grăuntele pietrei, atât cât îi lipsește în fiecare loc. Nu apar margini albe, iar ce e în afara focalizării rămâne așa. De obicei se cheamă din rețeta lui `noapte_zona.py`:
@@ -377,10 +382,16 @@ Exemple: `Surse/Fundaluri/Trecere/README.md`.
 
 `ceata_orizont.py in.png out.png` pune o bandă de ceață peste vârful unui strat îndepărtat, la fel pe toată lățimea: golurile dintre dealuri se umplu cu ceață, pământul de sub vârf devine tot mai cețos spre el, iar vârful se pierde în cer. Ascunde siluetele tăiate ale dealurilor (de exemplu o umbră care se termină ca un vârf de stâncă). Rândurile se aleg cu `--color-rows`, `--fill`, `--front` și `--fade`. Cu `--color R,G,B` ceața are culoarea dată, de exemplu a cerului de la orizont, și nu media rândurilor; așa, pământul se pierde în cer fără bandă albicioasă.
 
+`cer_ploaie.py <nori.png> <iesire.png>` face din niște nori de furtună pictați o panoramă care se repetă, la mărimea cerurilor de pe drum: norii de trei ori, topiți unul în altul, turtiți spre orizont, luminați și răciți (`Assets/Art/Fundaluri/Cer_Ploaie.png`; pe drum prin `nori=` din fișierul vremii).
+
 `egalizeaza.py in.png out.png [--sigma 90] [--strength 0.7] [--rows y0,y1] [--wrap] [--color]` netezește lumina și umbra mare dintr-un strat, păstrându-i textura.
 - Rezolvă umbrele pictate pe care nu le aruncă nimic și care revin la fiecare repetare, sau o pată de soare cu marginea dreaptă.
 - `--wrap` măsoară și peste lipitura repetării, ca stratul să se repete în continuare fără cusătură.
 - `--color` egalizează fiecare culoare separat, de exemplu o ceață care spală culorile într-o parte.
+
+`lumina_drum.py in.png out.png --rows y0,y1,y2,y3 [--lat 200] [--inalt 44] [--putere 1]` scoate de pe un drum o pată de lumină cu marginea dreaptă, pe care `egalizeaza.py` ar lăsa-o: lumina se măsoară cu mediana, care ține marginea pe loc, și se împarte la ea. Pământul, pietrele și frunzele rămân; `--proba` arată bucata de două ori la rând, înainte și după.
+
+`margine.py imagine.png x0 x1 --pastreaza fasia.png` taie de pe marginea de sus a unui loc o fâșie palidă, rămasă din cerul pictat: pe orizont se vedea ca o linie albă, zdrențuită. În coloanele date, ce e mult mai palid decât pământul de dedesubt devine transparent, după o singură linie netedă. Rândurile de dinainte se păstrează în `fasia.png` și se pun la loc cu `--inapoi`.
 
 ## unity/: în Editorul deschis
 
@@ -420,7 +431,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `Build`: o scenă văzută din lateral, dintr-un fișier text: camera, straturile de fundal (fiecare cu `Paralaxa`, repetat fără capăt) și, opțional, un grup de personaje care merg împreună spre dreapta, cu camera după ei. Formatul e la începutul fișierului.
     - Grupul (`group=`) poate avea mai multe personaje: cu mai multe prefaburi, despărțite prin virgulă, membrii le iau pe rând (de exemplu Vale, Elian, Finn). Cele patru drumuri din joc îi au pe toți cei cu desen de mers (Vale, Elian, Finn, Roderick, Bram), iar jocul îi arată doar pe cei din grup (`DrumulDeAproape.Aseaza`; făcut, 25 decembrie 2026, în tura de noapte).
     - Momentul zilei (`moments=`, dintr-un fișier cu `moment=` pe linie): culoarea și tăria luminii generale 2D, culoarea fiecărui strat, cât de aprinse sunt torțele și cât se văd stelele. În scenă, componenta `MomentulZilei` (`Assets/Scripts/Lumina/`) le schimbă lin. Se aleg din panoul F2; tastele 1–4 și S (stelele) merg doar cât e panoul deschis.
-    - Vremea (`weather=`, dintr-un fișier cu `vreme=` pe linie): peste momentul zilei, lumina mai cenușie și mai slabă, pânze de ceață în fața straturilor și ceață care plutește, ploaie, stropi pe drum, bălți cu cercuri (`balti=`) și fire de apă pe ecran. Firele deformează ce e în spate, cu shaderul `Assets/Shaders/PicaturaEcran.shader`; pentru asta, unealta pornește în rendererul 2D textura cu ce s-a desenat până la stratul Default (Camera Sorting Layer Texture) și face stratul de desenare „Ecran”, în față.
+    - Vremea (`weather=`, dintr-un fișier cu `vreme=` pe linie): peste momentul zilei, lumina mai cenușie și mai slabă, pânze de ceață în fața straturilor și ceață care plutește, ploaie, stropi pe drum, bălți cu cercuri (`balti=`), fire de apă pe ecran și norii care acoperă cerul (`nori=`). Firele deformează ce e în spate, cu shaderul `Assets/Shaders/PicaturaEcran.shader`; pentru asta, unealta pornește în rendererul 2D textura cu ce s-a desenat până la stratul Default (Camera Sorting Layer Texture) și face stratul de desenare „Ecran”, în față.
     - Torțele (`torches=`, `torch_hand=`, `ground_torch=`): `Assets/Art/Efecte/Torta.prefab`, cu bățul pictat (`Assets/Art/Efecte/Torta.png`), flacăra din particule, un halou și o lumină 2D care pâlpâie. O torță ținută în mână trece de la o mână la alta odată cu desenul; când desenul n-are mâna liberă (statul în luptă), se ascunde. Un personaj cu mâinile lui (`TortaInMana`, pus de `PumnBuilder`) o ține în pumn: cât arde, mâna deschisă din desen se ascunde (osul ei se strânge la nimic), pumnul strâns pe mâner se desenează peste băț, iar torța se întoarce întocmai cu mâna; ziua, mâna rămâne deschisă.
     - Un al șaptelea câmp la `layer=` pune stratul pe alt strat de desenare (de exemplu „Fundal”, făcut dacă lipsește), unde nu ajunge lumina torțelor.
     - `Torch`: face din nou prefab-urile torțelor: cea ținută în mână (`Torta.prefab`) și, dacă e imaginea ei, cea înfiptă în pământ, cu grămăjoara (`TortaPamant.prefab`, folosită de `ground_torch=`).

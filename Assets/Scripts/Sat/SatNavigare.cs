@@ -136,6 +136,7 @@ namespace FangsHonor.Sat
             m_Sector = v.GetComponent<HartaSectorului>();
             v.gameObject.SetActive(true);
             if (vreme != null) vreme.SetActive(v.cuVreme);
+            if (TimpSat.Momentul != null) TimpSat.Momentul.Loc(v.cuVreme, v.CuNoapte);
             if (interfata != null) interfata.Vedere(v);
             if (ambianta != null) ambianta.Pune(v);
             Sub(null);
@@ -319,13 +320,16 @@ namespace FangsHonor.Sat
             {
                 id = !ceiTrei ? "-" : Povestea.Are("suvita_lasata") ? "plecarea_din_rast_suvita" : "plecarea_din_rast",
                 titlu = t.nume,
-                text = "Deocamdată, jocul se oprește aici. Călătoria rămâne salvată.",
-                optiuni = { new Calatoria.Optiune { text = "(Mai rămânem la Rast.)" } }
+                text = "Plecăm spre Altaris, înaintea convoiului. Deocamdată, jocul se oprește aici; călătoria rămâne salvată.",
+                // (the staying last: Esc and the right button choose the last one)
+                optiuni = { new Calatoria.Optiune { text = "Mergi la meniu" }, new Calatoria.Optiune { text = "(Mai rămânem la Rast.)" } }
             };
             if (Salvare.SePoate) Salvare.Acum("where the game stops for now");   // (what the panel says is so)
             var p = PanouEveniment.Arata(interfata.Panza, interfata.tema, e, false, true);
             while (p != null && !p.Gata) yield return null;
+            bool laMeniu = p != null && p.Aleasa == e.optiuni[0];
             if (p != null) Destroy(p.gameObject);
+            if (laMeniu) Interfata.Joc.PrinNegru(interfata.Panza, Interfata.Joc.LaMeniu);
         }
 
         public void Inapoi()

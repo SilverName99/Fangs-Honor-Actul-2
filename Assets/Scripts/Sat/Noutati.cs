@@ -70,9 +70,7 @@ namespace FangsHonor.Sat
                     if (m.fisa.Stie(a)) r.Add(Abilitatea(n, a));
                 for (int i = n == "Vale" ? 0 : Grupul.IncredereaLui(n); i > 0; i--) r.Add($"{Increderea(n)}{i}|");
             }
-            int zi = -1;
-            foreach (var e in JurnalulDrumului.Intrari)
-                if (e.ziua != zi) r.Add(Ziua(zi = e.ziua));
+            // (not the journal's days: on the road there was one more every day, always the last page, where it opens by itself)
             return r;
         }
 
@@ -119,6 +117,17 @@ namespace FangsHonor.Sat
         public static void Vazut(string cheie)
         {
             foreach (var k in s_Noi.Where(k => Incepe(k, cheie)).ToList())
+            {
+                s_Vazute.Add(k);
+                s_Noi.Remove(k);
+            }
+        }
+
+        /// <summary>A tab was in front of the player and he goes from it: its rows are known, opened one by one or not. (Until then
+        /// each had to be opened, the closed missions too, and the sign on the button was hardly ever out.)</summary>
+        public static void Rasfoita(int fila)
+        {
+            foreach (var k in s_Noi.Where(k => Fila(k) == fila).ToList())
             {
                 s_Vazute.Add(k);
                 s_Noi.Remove(k);
@@ -172,7 +181,8 @@ namespace FangsHonor.Sat
                     if (p.acum) dinainte = false;
                     if (!p.gata || !s_Vesti.Contains($"{m}{p.pas.id}|")) continue;
                     v.facute.Add(p.text);
-                    v.pasNou |= dinainte;
+                    // (one that only shows once it is done, as the bridge won, comes before the step of now, but did not bring it)
+                    v.pasNou |= dinainte && (s_Vesti.Contains(m) || p.pas.doar != "semn=" + p.pas.semne);
                 }
                 v.pasNou |= v.noua;
                 s_Vesti.RemoveAll(k => Incepe(k, m));

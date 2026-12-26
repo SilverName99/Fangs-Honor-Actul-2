@@ -270,7 +270,7 @@ namespace FangsHonor.Interfata
             for (int i = 0; i < m_Fete.Length && i < m_Membri.Count; i++) m_Fete[i].ArataMembru(m_Membri[i]);
             int zile = Grupul.ZileRatii;
             // (with none, in words: Georgia's old 0 reads as an "o", „o rații”)
-            string cate = Grupul.Ratii == 0 ? "<size=86%>Nicio rație</size>" : Grupul.Ratii.ToString(), zileText = Grupul.Ratii == 0 ? "" : $"{Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații")} · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}";
+            string cate = Grupul.Ratii == 0 ? "<size=86%>Nicio rație</size>" : Grupul.Ratii.ToString(), zileText = Grupul.Ratii == 0 ? "" : Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații") + (zile > 0 ? $" · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}" : "");
             m_Ratii.text = $"{cate} <size=74%><color=#{Pergament.Hex(Pergament.MaroStins)}>{zileText}{(Sat.Ratia.CateSePot > 0 ? $" (+{Sat.Ratia.CateSePot} de făcut)" : "")}</color></size>".Replace("  ", " ").Replace("> (", ">(");
             m_Monede.text = $"{Grupul.Monede}";
             m_Lemne.text = $"{Grupul.Lemne}";

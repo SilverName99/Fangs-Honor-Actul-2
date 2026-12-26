@@ -189,6 +189,8 @@ namespace FangsHonor.Sat
         // the row under the active ones: what a click does, or why the last one did nothing
         void Indruma(string deCeNu)
         {
+            if (deCeNu == null && !DoarDeCitit && m_Ales?.fisa != null && m_Active.Count > 0 && !m_Active.Exists(a => a != null && a.Loveste && a.PeInamici))
+                deCeNu = $"Fără nicio lovitură, {FoileRucsacului.Prenume(m_Ales)} nu poate răni pe nimeni.";
             m_Indrumare.text = deCeNu ?? (DoarDeCitit ? "Se aleg înainte de luptă. Acum doar se citesc." : m_UnRand ? "Un clic o lasă deoparte sau o ia iar în luptă." : "Un clic pe una știută o pune aici sau o scoate.");
             m_Indrumare.color = deCeNu != null ? CernealaRosie : CernealaMaro;
         }
@@ -246,7 +248,7 @@ namespace FangsHonor.Sat
             titlu.fontSizeMax = 62f;
             titlu.fontSizeMin = 40f;
             bool stie = f.Stie(a), activa = m_Active.Contains(a);
-            Pe(Scris(m_LocAbilitate, $"{InterfataLupta.FelAbilitate(a)} · {(activa ? "<b>activă</b>" : stie ? "știută" : "de învățat")}", 32f, CernealaMaro, TextAlignmentOptions.TopLeft), x, 128f, lat, 42f).name = "Fel";
+            Pe(Scris(m_LocAbilitate, $"{InterfataLupta.FelAbilitate(a)} · {(activa ? "<b>activă</b>" : stie ? (m_UnRand ? "lăsată deoparte" : "știută") : "de învățat")}", 32f, CernealaMaro, TextAlignmentOptions.TopLeft), x, 128f, lat, 42f).name = "Fel";
 
             // he stands on the ground, as in the fight (asked by the author: not a sticker on the velvet)
             var rama = Rama(new Vector2(x, -susPoza), new Vector2(latPoza, inPoza), m_LocAbilitate);

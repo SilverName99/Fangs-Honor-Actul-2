@@ -1,8 +1,10 @@
 # Momentele zilei pe drumurile dintre podiș și câmpie. Culorile straturilor, în ordinea lor: cer, departe, departe al
 # celuilalt loc, mijloc, drum, prim-plan.
+# Seara are chiar tenta Actului 1 (#ffaf82 din lumină, cât #ffd7bc pus peste imagine), aceeași peste oameni, drum, hărți
+# și sat (cerut de autor, 25 decembrie 2026; culorile straturilor sunt PROVIZORII). Orele: Assets/Scripts/Lumina/OreleZilei.cs.
 moment=Dimineata|#e6e8f2|0.95|#f4d8dc #c8d2e8 #c8d2e8 #d8dfec #eef0f4 #e4e8f0|0|0
 moment=Amiaza|#fffaf2|1.05|#e4ecff #f4f6fa #f4f6fa #f6f6f4 #ffffff #ffffff|0|0
-moment=Seara|#ffc8a0|0.85|#ff9c74 #e09472 #e09472 #d8a284 #ecbc9c #c89c84|0|0
+moment=Seara|#ffaf82|0.95|#ffd2cc #f0d0cc #f0d0cc #f4e0d6 #fff2ea #e6d6cc|0|0
 moment=Noapte|#7f93d2|0.32|#34446e #3c4a6e #3c4a6e #48547a #8a98c0 #5c688c|1|1
 start=2
 fade=2

@@ -1,10 +1,12 @@
 # Momentele zilei în câmpie (la fel ca în pădure, deocamdată) (tastele 1–4 în scenă; S = stelele): doar din lumina generală 2D și din culoarea fiecărui
 # strat, fără imagini noi (decis de autor). Culorile straturilor înmulțesc imaginea (alb = cum e pictată), iar lumina
 # generală cade peste toate. Noaptea ard torțele și se văd stelele.
+# Seara are chiar tenta Actului 1 (#ffaf82 din lumină, cât #ffd7bc pus peste imagine), aceeași peste oameni, drum, hărți
+# și sat (cerut de autor, 25 decembrie 2026; culorile straturilor sunt PROVIZORII). Orele: Assets/Scripts/Lumina/OreleZilei.cs.
 # moment=nume|culoarea luminii|tăria ei|culorile straturilor: cer departe mijloc drum prim-plan|torțe 0..1|stele 0..1
 moment=Dimineata|#e6e8f2|0.95|#f4d8dc #c8d2e8 #d8dfec #eef0f4 #e4e8f0|0|0
 moment=Amiaza|#fffaf2|1.05|#e4ecff #f4f6fa #f6f6f4 #ffffff #ffffff|0|0
-moment=Seara|#ffc8a0|0.85|#ff9c74 #e09472 #d8a284 #ecbc9c #c89c84|0|0
+moment=Seara|#ffaf82|0.95|#ffd2cc #f0d0cc #f4e0d6 #fff2ea #e6d6cc|0|0
 moment=Noapte|#7f93d2|0.32|#34446e #3c4a6e #48547a #8a98c0 #5c688c|1|1
 # momentul de la pornire (1 = primul) și cât ține o trecere, în secunde
 start=2

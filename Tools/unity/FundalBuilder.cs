@@ -17,7 +17,8 @@
 //         start=<1-based moment at start>   fade=<seconds of a change>      colours as #rrggbb, layer colours apart by spaces
 //   stars=1                                  stars (particles) in the sky, seen as far as the moment says
 //   weather=<file>                           the weather (over the moment; MomentulZilei), from a file of lines:
-//         vreme=<name>|<light left 0..1>|<greyer 0..1>|<fog 0..1>|<rain 0..1>|<torch light left 0..1>   start=<1-based>
+//         vreme=<name>|<light left 0..1>|<greyer 0..1>|<fog 0..1>|<rain 0..1>|<torch light left 0..1>[|<sky covered 0..1>]   start=<1-based>
+//         nori=<png>              the clouds that cover the sky then (NoriPloaie), as large as the sky's own picture
 //         ceata_straturi=<density of the fog sheet in front of each layer, in layer order; 0 = none>
 //         ceata_plutire=<density of the drifting fog behind the characters> <and along the ground in front of them>
 //         balti=<png> <png> ...   balti_ppu=<pixels per unit>   balti_y=<low y> <high y>   balti_strat=<layer name>
@@ -523,7 +524,9 @@ public static class FundalBuilder
 
         if (spec.TryGetValue("stars", out var sv) && sv[0] == "1")
         {
-            mz.stele = Stars(camGo.transform, screenW, size, layers.Count > 0 ? layers[0] : null);
+            // over the uppermost sky: a way from one land to another has two, one fading into the other
+            var sky = layers.Where(l => l.name.StartsWith("Cer")).OrderBy(l => l.sortingOrder).LastOrDefault() ?? layers.FirstOrDefault();
+            mz.stele = Stars(camGo.transform, screenW, size, sky);
             log.Append("stars; ");
         }
 
@@ -598,7 +601,7 @@ public static class FundalBuilder
             mz.vremi.Add(new FangsHonor.Lumina.MomentulZilei.Vreme
             {
                 nume = f[0], lumina = float.Parse(f[1], CI), gri = float.Parse(f[2], CI), ceata = float.Parse(f[3], CI),
-                ploaie = float.Parse(f[4], CI), torte = float.Parse(f[5], CI),
+                ploaie = float.Parse(f[4], CI), torte = float.Parse(f[5], CI), nori = f.Length > 6 ? float.Parse(f[6], CI) : 0f,
             });
         }
         mz.vremeLaPornire = w.TryGetValue("start", out var st) ? int.Parse(st[0], CI) - 1 : 0;
@@ -646,6 +649,36 @@ public static class FundalBuilder
         }
         mz.panzeCeata = sheets.ToArray();
         mz.desimePanze = sheetDens.ToArray();
+
+        // the bad weather's sky: clouds over the fair one (over both, on a way from one land to another) and its stars, under
+        // its fog, as far away as it is
+        if (w.TryGetValue("nori", out var nv))
+        {
+            var skies = layers.Where(l => l.name.StartsWith("Cer")).ToList();
+            if (skies.Count == 0) throw new Exception("nori: no layer named Cer...");
+            var sky = skies[0];
+            var clouds = Layer(nv[0], sky.sprite.pixelsPerUnit);
+            if (clouds.rect.size != sky.sprite.rect.size) throw new Exception($"nori: {nv[0]} is not as large as {sky.name}'s picture");
+            var go = new GameObject("Nori de ploaie");
+            go.transform.SetParent(sky.transform.parent, false);
+            go.transform.position = sky.transform.position + new Vector3(0f, 0f, 0.1f);   // (behind a sheet of the same order)
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = clouds;
+            sr.drawMode = sky.drawMode;
+            sr.tileMode = sky.tileMode;
+            sr.size = sky.size;
+            sr.sortingLayerID = sky.sortingLayerID;
+            sr.sortingOrder = skies.Max(l => l.sortingOrder) + 2;
+            sr.color = Color.clear;
+            sr.enabled = false;
+            var from = sky.GetComponent<Paralaxa>();
+            var par = go.AddComponent<Paralaxa>();
+            par.camera = from.camera;
+            par.factor = from.factor;
+            par.repetare = from.repetare;
+            go.AddComponent<FangsHonor.Sat.NoriPloaie>().cer = sky;
+            log.Append("clouds for the bad weather; ");
+        }
 
         var mat = FogMaterial();
         mz.ceataPlutind = new[]

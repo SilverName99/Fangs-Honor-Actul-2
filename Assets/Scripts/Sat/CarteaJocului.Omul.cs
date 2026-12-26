@@ -28,7 +28,7 @@ namespace FangsHonor.Sat
         {
             ["Vale"] = ("cel care scrie", "Am douăzeci și șase de ani și am visat un dragon: Osaryon, dragonul primordial al morții. M-a trimis la Altaris, să le spun celor de acolo de convoiul orcilor. Alor mei le-am zis doar că am visat. Restul stă aici, în carte."),
             ["Fratele Elian"] = ("preotul satului", "E și magul satului. Cercul Luminii l-a trimis la Baum acum câțiva ani, să aștepte o trezire. A găsit-o la mine. Zice că la Altaris, la ai lui, o să aflu ce urmează, și mă duce chiar el."),
-            ["Finn"] = ("de la Marginea satului", "A furat ca să-și țină în viață mama și sora. Acum sunt bine amândouă, iar mama a zis că are grijă de ele. Vine cu mine la capitală, în hainele din piele de mistreț pe care i le-a cusut tot ea."),
+            ["Finn"] = ("de la Marginea satului", "A furat ca să-și țină în viață mama și sora. Acum sunt bine amândouă, iar mama mea a zis că are grijă de ele. Vine cu mine la capitală, în hainele din piele de mistreț pe care i le-a cusut tot ea."),
             ["Roderick"] = ("unchiul, fost soldat", "Fratele tatei. Douăzeci de ierni a stat la Fortul Străjii, cu ochii pe stepă. Nu mai bea. Vine cu noi până la sătucul cu cai, apoi se întoarce: cineva trebuie să apere satul."),
             ["Bram"] = ("fierarul satului", "Vorbește puțin, dar ce face, face temeinic. Ne ascute armele pe drum, iar de la Rast se întoarce la nicovală: satul are nevoie de fierar."),
             ["Kaia"] = ("vânătoarea de la hotar", "Din Străjerii Sălbăticiei. Știe pădurea mai bine decât oricine și nu face niciun pas fără Ember."),
@@ -60,9 +60,10 @@ namespace FangsHonor.Sat
                 Cer?.Invoke(med);
                 med.Marcheaza(el ? Medalion.Semn.Curent : Medalion.Semn.Niciunul);
                 Ui.Pune((RectTransform)med.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(d, d), new Vector2(0f, -50f));
-                // the marks of how he is sit on the ring's lower edge, so that the name fits under it
-                foreach (Transform t in med.transform)
-                    if (t.name == "Stare") ((RectTransform)t).anchoredPosition += new Vector2(0f, d * 0.26f);
+                // the marks of how he is sit on the ring's lower edge, in the middle, so that the name fits under it
+                var semne = med.transform.Cast<Transform>().Where(t => t.name == "Stare").Select(t => (RectTransform)t).ToList();
+                int cate = semne.Count(t => t.GetComponent<UnityEngine.UI.Image>().enabled);
+                for (int s = 0; s < semne.Count; s++) semne[s].anchoredPosition = new Vector2((s - (cate - 1) / 2f) * d * 0.378f, semne[s].anchoredPosition.y + d * 0.26f);
                 var nume = Scris(loc.transform, FoileRucsacului.Prenume(mb), multi ? 26f : 28f, el ? Cerneala : CernealaMaro, TextAlignmentOptions.Top);
                 nume.name = "Nume";
                 nume.textWrappingMode = TextWrappingModes.NoWrap;

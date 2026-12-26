@@ -23,7 +23,7 @@ namespace FangsHonor.Interfata
         void ConstruiesteDrumul()
         {
             m_DrumRT = Hartie("De pe drum", m_Panou, new Rect(0.12f, 0.45f, 0.76f, 0.07f));
-            Ui.Pune(m_DrumRT, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(k_DrumMax, 26f), new Vector2(457f, 267f));
+            Ui.Pune(m_DrumRT, Vector2.zero, new Vector2(0f, 0.5f), new Vector2(k_DrumMax, 26f), new Vector2(188f, 267f));   // (from his portrait on: in the middle it stood under another one's feet)
             m_DrumText = Ui.Cerneala(Ui.Text("Text", m_DrumRT, "", 15f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font)), 0.06f);   // (as Pergament.Scrie)
             Ui.Umple(m_DrumText.rectTransform, 8f, 1f);
             m_DrumText.textWrappingMode = TextWrappingModes.NoWrap;

@@ -402,8 +402,8 @@ issem: Anul ăsta am arat pentru noi, nu pentru orci. Altfel se ține plugul.
 === issem_vorba2
 issem: Finn merge cu tine, aud. Rămân fără cel mai iute secerător. Să vă țină Dumnezeu pe amândoi, băiete.
 
-meniu=issem|Vă ajut la câmp. (4 ore)|fara_azi=lucru_camp||issem_camp|
-meniu=issem|Mulg eu vacile. (2 ore)|fara_azi=lucru_vaci||issem_vaci|
+meniu=issem|Vă ajut la câmp. (4 ore: +6 pâini)|fara_azi=lucru_camp||issem_camp|
+meniu=issem|Mulg eu vacile. (2 ore: +6 căni de lapte)|fara_azi=lucru_vaci||issem_vaci|
 
 === issem_camp
 -: Patru ore la plug și la snopi. Mă dor spatele și palmele.
@@ -491,16 +491,20 @@ meniu=apa_casa|(Îmi umplu ploștile.)|fara_azi=apa_casa||apa_umplut|
 -: Mi-am umplut ploștile azi. Restul e pentru casă.
 
 # ======================================================================== locurile: somnul, moara, magazia, vânătoarea
+start=moara_lucru|azi=lucru_moara;ora=6-18|moara_azi
 start=moara_lucru|ora=6-18|moara_usa
 start=moara_lucru||moara_noaptea
 
 === moara_noaptea sfarsit
 -: Ușa morii e încuiată. Morarul doarme; vine iar dimineața, la 6.
 
+=== moara_azi
+-: Sacii de azi sunt cărați. Înăuntru se aude doar piatra morii.
+
 === moara_usa
 -: Ușa morii e deschisă. Înăuntru, morarul cară saci de făină, singur.
 
-meniu=moara_lucru|(Îl ajut la saci, 3 ore.)|fara_azi=lucru_moara;ora=6-18||moara_saci|
+meniu=moara_lucru|(Îl ajut la saci. 3 ore: +9 monede)|fara_azi=lucru_moara;ora=6-18||moara_saci|
 
 === moara_saci
 -: Trei ore cu sacii în spinare. Morarul îmi numără nouă monede în palmă și îmi pune sub braț o pâine din făina proaspătă.
@@ -521,11 +525,15 @@ start=magazia||magazia_goala
 === magazia_goala sfarsit
 -: Magazia e goală. A rămas doar mirosul de orc.
 
+start=vanatoare|azi=vanatoare;ora=5-16|vanatoare_azi
 start=vanatoare|ora=5-16|vanatoare_urme
 start=vanatoare||vanatoare_tarziu
 
 === vanatoare_tarziu sfarsit
 -: Urme de lupi, în noroiul potecii. Acum nu e vreme de pândă: mă întorc după ce se crapă de ziuă.
+
+=== vanatoare_azi
+-: Am vânat azi aici. Până mâine, niciun căprior nu mai calcă pe poteca asta.
 
 === vanatoare_urme
 -: Urme proaspete de lupi, în noroiul potecii. Unde umblă ei, e și vânat.

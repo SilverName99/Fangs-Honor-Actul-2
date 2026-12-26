@@ -191,8 +191,8 @@ stareMarcat=Assets/Art/Interfata/Iconite/OchiulDragonului.png
 # rană grea, după o cădere în luptă (25 decembrie 2026): o inimă crăpată, legată cu pânză, desenată din cod (Tools/img/iconite_stari.py)
 stareRanaGrea=Assets/Art/Interfata/Stari/RanaGrea.png
 stareIncurajat=Assets/Art/Interfata/Iconite/Strigat.png
-stareRiposta=Assets/Art/Interfata/Abilitati/Roderick_Riposta.png
-stareAtac=Assets/Art/Interfata/Abilitati/Roderick_Strigat.png
+stareRiposta=Assets/Art/Interfata/Iconite/Contraatac.png
+stareAtac=Assets/Art/Interfata/Iconite/Lovitura.png
 stareOrbit=Assets/Art/Efecte/Lumina/Orbit.png
 stareScutLumina=Assets/Art/Interfata/Abilitati/Elian_ScutulDeLumina.png
 stareZid=Assets/Art/Interfata/Abilitati/Bram_Zidul.png

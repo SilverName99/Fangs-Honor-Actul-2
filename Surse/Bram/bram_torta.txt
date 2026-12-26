@@ -1,0 +1,7 @@
+# Mâna în care Bram ține torța noaptea, în fiecare desen de drum, cu pumnul strâns pe mâner (ca la Vale și la Finn): cea
+# dinspre noi, departe de ceilalți. El merge ultimul, deci lumina cade pe el și pe drumul din urmă, unde nu ajung torțele
+# lor. Pumnii: Nano Banana 3, din mâna din desen, cu mânerul pus prin ea (Tools/img/pumn_torta.py; vezi Surse/Bram/README.md).
+# Construit cu: unity command script run --file Tools/unity/PumnBuilder.cs --entry PumnBuilder.Build --args '["Surse/Bram/bram_torta.txt"]'
+prefab=Assets/Art/Personaje/Bram/Bram_Drum.prefab
+hand=Mers|mana_fata|Surse/Bram/bram_mers_pumn.json|Assets/Art/Personaje/Bram/Bram_Mers_Pumn.png
+hand=Odihna|mana_aproape|Surse/Bram/bram_odihna_pumn.json|Assets/Art/Personaje/Bram/Bram_Odihna_Pumn.png

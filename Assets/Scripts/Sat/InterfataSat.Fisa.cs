@@ -283,6 +283,9 @@ namespace FangsHonor.Sat
             return new Rect(p - m_Canvas.rect.min, q - p);
         }
 
+        /// <summary>The card on the screen now is this one's.</summary>
+        public bool FisaPe(TintaSat t) => t != null && m_FisaTinta == t && m_FisaGrup.alpha > 0f;
+
         /// <summary>The pieces of the interface that a card or a plate over the picture would rather not cover.</summary>
         public IEnumerable<RectTransform> Piesele()
         {

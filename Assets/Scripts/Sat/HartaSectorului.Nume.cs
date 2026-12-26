@@ -191,7 +191,7 @@ namespace FangsHonor.Sat
             if (m_LoculMisiunii != null)
                 m_Misiune.anchoredPosition = new Vector2(m_LoculMisiunii.poz.x, -m_LoculMisiunii.poz.y + 48f + 3f * Mathf.Sin(Time.unscaledTime * 2.4f));
 
-            var noapte = Color.Lerp(Color.white, new Color(0.62f, 0.64f, 0.76f), TimpSat.Noapte);
+            var noapte = Color.Lerp(Color.white, new Color(0.62f, 0.64f, 0.76f), TimpSat.Intuneric);
             string sub = InMers || PanouEveniment.Deschis ? null : m_SubNume ?? m_Sub;
             float t = 1f - Mathf.Exp(-Time.unscaledDeltaTime * 14f);
             foreach (var n in m_Nume)

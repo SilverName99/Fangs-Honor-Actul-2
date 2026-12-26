@@ -6,7 +6,7 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// A picture of the village with its day and night versions (Act 1): the night one, drawn over the day one, shows as
-    /// the night comes (<see cref="TimpSat.Noapte"/>). A variant takes the night picture's place between two hours (the
+    /// the night comes (<see cref="TimpSat.Noapte"/>: in a second or two). A variant takes the night picture's place between two hours (the
     /// tavern lit and full of people until it closes); the change between them fades over a second. Other pictures may
     /// show over the day one between two hours, day or night (the taproom at lunch, in the afternoon, full at night).
     /// </summary>

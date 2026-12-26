@@ -1,0 +1,549 @@
+fileFormatVersion: 2
+guid: 99ccfc516ee191c47936c84c3a02af16
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3065959449800997786
+    second: cer_ploaie_noapte_0
+  - first:
+      213: -5892397950500209050
+    second: cer_ploaie_noapte_1
+  - first:
+      213: -205338189657664566
+    second: cer_ploaie_noapte_2
+  - first:
+      213: -3776556106086588039
+    second: cer_ploaie_noapte_3
+  - first:
+      213: -4729719928843069113
+    second: cer_ploaie_noapte_4
+  - first:
+      213: 323285941772972656
+    second: cer_ploaie_noapte_5
+  - first:
+      213: 1425954243637543856
+    second: cer_ploaie_noapte_6
+  - first:
+      213: -2362821813435403976
+    second: cer_ploaie_noapte_7
+  - first:
+      213: 1972858639748186386
+    second: cer_ploaie_noapte_8
+  - first:
+      213: 4830217960869547643
+    second: cer_ploaie_noapte_9
+  - first:
+      213: -6540017225071220530
+    second: cer_ploaie_noapte_10
+  - first:
+      213: -3582972882552811817
+    second: cer_ploaie_noapte_11
+  - first:
+      213: 1631455351638264321
+    second: cer_ploaie_noapte_12
+  - first:
+      213: -5984606308589640928
+    second: cer_ploaie_noapte_13
+  - first:
+      213: -8591962852777372637
+    second: cer_ploaie_noapte_14
+  - first:
+      213: -7640351991904979569
+    second: cer_ploaie_noapte_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0, y: 1}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_0
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 143
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9bf32d10e97c8a20800000000000000
+      internalID: 3065959449800997786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_1
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 68
+        width: 286
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ef135884ff93ea0800000000000000
+      internalID: -5892397950500209050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_2
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 147
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac312a2210e762df0800000000000000
+      internalID: -205338189657664566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_3
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 110
+        width: 58
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97160660b3af69bc0800000000000000
+      internalID: -3776556106086588039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_4
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 0
+        width: 1380
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749193aa8c8ac5eb0800000000000000
+      internalID: -4729719928843069113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_5
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 126
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0727148e9da8c7400800000000000000
+      internalID: 323285941772972656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_6
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 97
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b30afd54d10ac310800000000000000
+      internalID: 1425954243637543856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_7
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 104
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83173a65412953fd0800000000000000
+      internalID: -2362821813435403976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_8
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 99
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211404eea70016b10800000000000000
+      internalID: 1972858639748186386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_9
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 98
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e4751d4a1680340800000000000000
+      internalID: 4830217960869547643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_10
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 100
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec8a1bafbf03d35a0800000000000000
+      internalID: -6540017225071220530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_11
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 95
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de059f8529b64ec0800000000000000
+      internalID: -3582972882552811817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_12
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 66
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10a0f4d9ff714a610800000000000000
+      internalID: 1631455351638264321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_13
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 66
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023e3f7254862fca0800000000000000
+      internalID: -5984606308589640928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_14
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 66
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3245adcbe4733c880800000000000000
+      internalID: -8591962852777372637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cer_ploaie_noapte_15
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 63
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f853e8bf75408f590800000000000000
+      internalID: -7640351991904979569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cer_ploaie_noapte_0: 3065959449800997786
+      cer_ploaie_noapte_1: -5892397950500209050
+      cer_ploaie_noapte_10: -6540017225071220530
+      cer_ploaie_noapte_11: -3582972882552811817
+      cer_ploaie_noapte_12: 1631455351638264321
+      cer_ploaie_noapte_13: -5984606308589640928
+      cer_ploaie_noapte_14: -8591962852777372637
+      cer_ploaie_noapte_15: -7640351991904979569
+      cer_ploaie_noapte_2: -205338189657664566
+      cer_ploaie_noapte_3: -3776556106086588039
+      cer_ploaie_noapte_4: -4729719928843069113
+      cer_ploaie_noapte_5: 323285941772972656
+      cer_ploaie_noapte_6: 1425954243637543856
+      cer_ploaie_noapte_7: -2362821813435403976
+      cer_ploaie_noapte_8: 1972858639748186386
+      cer_ploaie_noapte_9: 4830217960869547643
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

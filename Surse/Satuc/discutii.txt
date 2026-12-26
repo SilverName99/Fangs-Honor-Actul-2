@@ -102,7 +102,9 @@ optiune=tabla_dupa|Pleacă||||
 # ---- Hangița, la hanul de la drumul mare ----
 discutie=hangita|hangita||Berta|Berta, hangița, își șterge mâinile de șorț. „Mâncare pentru drum? Un pat? Sau vești?”
 optiune=hangita|Vrem mâncare pentru drum. Luați și blănuri?|||magazin||hangita
-marfa=hangita|ratii|2|||Ne umple traistele cu pâine, brânză și carne uscată.
+marfa=hangita|ratii|3|||Ne umple traistele cu pâine, brânză și carne uscată.
+marfa=hangita|Pansament|3|||„Pânză de in, fiartă. La drumul mare, mereu îi trebuie cuiva.”
+marfa=hangita|Poțiune de viață|15|||„Le lasă mesagerii zălog, când n-au cu ce plăti patul. De o vreme nu mai vine nimeni după ele.”
 # prada drumului (Assets/Scripts/Sat/Prada.cs): o cumpără și ea, din aceeași fereastră
 marfa=hangita|blana||3||Berta întoarce blana pe dos și o miroase. „Bună de căptușit o manta. Dacă mai prindeți, aici să veniți.”
 marfa=hangita|piele||3||„Din asta ies două perechi de opinci. Trei monede bucata, nu mai mult.”

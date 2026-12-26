@@ -2,13 +2,16 @@
 # Doar din lumini, culori și particule, fără imagini noi. Vremea se pune peste momentul zilei: lumina e mai cenușie și mai
 # slabă pe ceață și pe ploaie, iar lumina torțelor mai slabă și mai scurtă. Efectele ceții și ale ploii torențiale în
 # luptă și pe drum se hotărăsc mai târziu.
-# vreme=nume|cât din tăria luminii rămâne|cât de cenușii devin lumina și straturile|ceața 0..1|ploaia 0..1|cât din lumina torțelor rămâne
-vreme=Senin|1|0|0|0|1
-vreme=Ceata|0.82|0.5|1|0|0.65
-vreme=Ploaie usoara|0.8|0.4|0.12|0.45|0.75
-vreme=Ploaie torentiala|0.58|0.6|0.35|1|0.5
+# vreme=nume|cât din tăria luminii rămâne|cât de cenușii devin lumina și straturile|ceața 0..1|ploaia 0..1|cât din lumina torțelor rămâne|cât acoperă norii cerul
+vreme=Senin|1|0|0|0|1|0
+vreme=Ceata|0.82|0.5|1|0|0.65|0.6
+vreme=Ploaie usoara|0.8|0.4|0.12|0.45|0.75|1
+vreme=Ploaie torentiala|0.58|0.6|0.35|1|0.5|1
 # vremea de la pornire (1 = prima)
 start=1
+# cerul vremii rele: nori pictați peste cerul senin, în culoarea pe care i-o dă ora (Tools/fundal/cer_ploaie.py, din norii de
+# furtună ai interfeței)
+nori=Assets/Art/Fundaluri/Cer_Ploaie.png
 # cât de deasă e pânza de ceață din fața fiecărui strat, la ceață deplină (cer, departe, departe al celuilalt loc, mijloc, drum, prim-plan; 0 = fără):
 # departele aproape dispare, mijlocul se estompează, drumul doar puțin; prim-planul (în fața personajelor) e acoperit
 # doar pe forma lui, nu tot ecranul

@@ -92,6 +92,25 @@ python $M/planse.py bram grup                   # planșele și GIF-urile, făr�
 
 Contururile se pot muta în editor: `python Tools/rig/rig_editor.py Surse/Bram/bram_<mers|odihna>.rig.json _teste/bram_<mers|odihna>/editor_contururi.html`.
 
+### Torța în pumn, noaptea (făcut, 25 decembrie 2026; propus de Claude)
+
+Noaptea, Bram merge ultimul, în penumbră: torțele erau la Vale și la Finn. Acum are și el una, în mâna dinspre noi, cea depărtată de ceilalți: lumina cade pe el și pe drumul din urmă. O ține ca ei, în pumn, la mers și la stat.
+
+- **Pumnii**: Nano Banana 3, 2K, 16:9, cu mască doar pe mâini, 0,75 credite pentru amândoi, pe o singură foaie (`bram_pumni_nano_1.png`: statul în stânga, mersul în dreapta). Referințe: pumnul lui Vale pe gri (`Surse/Vale/vale_mers_pumn_gri.png`) și Bram cu toporul în mâini (`bram_idle.png`), pentru degetele lui. Cele două pătrate din ea sunt `bram_odihna_pumn_gri.png` și `bram_mers_pumn_gri.png`; pumnii tăiați stau în `Assets/Art/Personaje/Bram/Bram_*_Pumn.png`, cu locul lor în `bram_*_pumn.json`.
+- **Cât e aplecată**: la mers, 55° în față, nu 40° ca la Vale și la Finn: antebrațul lui e mai înclinat, iar la 40° torța stătea lipită de el și ajungea cu flacăra în barbă când mâna vine în față. La stat, 40°.
+- `bram_torta.txt` pune pe prefab mâna și pumnul fiecărui desen (`TortaInMana`). După `RigBuilder.Combined` pe `Bram_Drum.prefab`, se rulează din nou `PumnBuilder`. Cine ține torțe pe un drum spune rândul `torches=` din `Surse/Fundaluri/<loc>/<loc>_drum.txt`.
+- Văzut fără Unity: `python Surse/Revizie25dec/mers/planse.py noapte`. Lumina și flacăra sunt măsurate pe capturile din joc: aceeași clipă, desenată din nou, diferă de captură cu 2 trepte din 255 pe Bram și cu mai puțin de una pe drum. În douăsprezece momente ale pasului, miezul flăcării rămâne pe piept; doar strălucirea ei ajunge la vârful bărbii, când mâna e în față.
+
+```bash
+B=Surse/Revizie25dec/mers/unity/bucati                 # (lungimea: 2,4 unități la PPU 258)
+python Tools/img/pumn_torta.py pregateste Surse/Bram/bram_mers.rig.json $B/bram_mers mana_fata _teste/pumn/bram_mers --grip 0.55 --angle -55 --length 619
+python Tools/img/pumn_torta.py pregateste Surse/Bram/bram_odihna.rig.json $B/bram_odihna mana_aproape _teste/pumn/bram_odihna --grip 0.55 --angle -40 --length 619
+for n in mers odihna; do python Tools/img/pumn_torta.py extrage _teste/pumn/bram_$n Surse/Bram/bram_${n}_pumn_gri.png _teste/pumn/bram_${n}_pumn.png --wrist 20; done
+unity command script run --project-path . --file Tools/unity/PumnBuilder.cs --entry PumnBuilder.Build --args '["Surse/Bram/bram_torta.txt"]'
+```
+
+> Image 1 shows, on flat grey, two paintings of the same bare right forearm of a stocky blacksmith (image 3), hanging down, its back toward us, with the open hand; across each hand lies the dark wooden handle of a torch, only laid over it. Repaint only inside the mask: close both hands. Each becomes a strong fist that firmly grips the handle, the way the fist in image 2 grips its handle: the back of the hand and the row of knuckles toward us, the four thick fingers wrapped around the handle and curling under it, the thumb closing round it from the other side, at the right; the handle passes through the fist. The handles stay exactly where they are, at exactly the same angle and thickness (…). The hands are his, as in image 3 where he grips his axe: broad, heavy, short thick fingers, big knuckles, weathered ruddy skin; the same skin colour, light, painterly brushwork and thin dark outline as the forearms in image 1; the wrist joins the forearm without a seam and keeps its width. Exactly four fingers and one thumb on each hand; nothing of the old open fingers is left hanging below: there the plain grey shows. Change nothing else. The background stays the same flat plain grey: no shadow, no glow, no text.
+
 ## În luptă
 
 - Fișa și cele 4 abilități (Lovitura de topor, Despicătura, Zidul, Mâna de fierar, alese de autor): `Surse/luptatori.txt`. Mâna de fierar ajunge la orice aliat, oriunde ar sta (cerut de autor, 14 decembrie 2026). Cifrele sunt **de hotărât** (propuse de Claude): Lovitura de topor, daune 1,25; Despicătura, 1,3 la amândoi inamicii din față; Zidul, două runde, 4 armură în plus; Mâna de fierar, 3–5 armură refăcută, până la cea întreagă.

@@ -1,11 +1,12 @@
 """Planșele de văzut ale mersului și statului lui Roderick și Bram (planse/), fără Unity.
 
-    python Surse/Revizie25dec/mers/planse.py [roderick] [bram] [grup]        (din rădăcina proiectului; fără nume: tot)
+    python Surse/Revizie25dec/mers/planse.py [roderick] [bram] [grup] [noapte]   (din rădăcina proiectului; fără nume: tot)
 
 Fiecare om: contururile peste desen, 8 cadre de mers pe gri și pe drumul prin pădure, 16 cadre la rând și un GIF cu bucla
 la viteza ei. Pe magenta, fiindcă pe gri nu se vede o bucată pictată prea lat sub alta: încheieturile mărite la capetele
 mișcării, mijlocul (brâul, poalele, sabia) în 16 cadre și statul pe loc în 8. Grupul: cei cinci unul lângă altul (mers și
-stat) și așezați ca pe drum, la mărimea din joc. Bucățile vin din unity/bucati/ (Roderick, Bram) și din _teste/ (Vale,
+stat) și așezați ca pe drum, la mărimea din joc. Noaptea: aceiași cinci cu torțele lor aprinse, la locurile din joc, și de
+aproape cei trei care le țin, la mers și la stat. Bucățile vin din unity/bucati/ (Roderick, Bram) și din _teste/ (Vale,
 Elian, Finn), animațiile din fișierele *_walk.txt și *_idle.txt ale fiecăruia.
 """
 import os
@@ -26,6 +27,8 @@ OAMENI = {
 # locurile pe care le dă FundalBuilder (group=...|5|2.9|1.8|2.254|300|0.38|2) și unde stă camera la pornire
 LOCURI = {"Vale": (0.472, -0.173), "Elian": (-3.481, 0.873), "Finn": (-6.480, -0.348), "Roderick": (-8.174, 0.478), "Bram": (-12.420, -0.886)}
 CAMERA = -0.598
+# cine ține o torță noaptea și în ce mână (torches= din Surse/Fundaluri/*/*_drum.txt)
+TORTE = {"Vale": "Surse/Vale/vale_torta.txt", "Finn": "Surse/Finn/finn_torta.txt", "Bram": "Surse/Bram/bram_torta.txt"}
 INCHEIETURI = ("coapsa_fata,coapsa_spate,gamba_fata,gamba_spate,laba_fata,laba_spate,degete_picior_fata,degete_picior_spate,"
                "brat_sus_fata,brat_sus_spate,antebrat_fata,antebrat_spate")
 MAGENTA = "ff00ff"
@@ -49,9 +52,9 @@ def fisiere(om, mers):
     return spec if mers else spec2, bucati, rig, 1 if mers else k
 
 
-def om_pe_drum(om, mers, x, y, faza=0.0):
+def om_pe_drum(om, mers, x, y, faza=0.0, torta=""):
     spec, bucati, rig, k = fisiere(om, mers)
-    return ["--om", f"{spec}|{bucati}|{rig}|{x:.3f}|{y}|{faza:.3f}|{k:.5f}"]
+    return ["--om", f"{spec}|{bucati}|{rig}|{x:.3f}|{y}|{faza:.3f}|{k:.5f}|{torta}"]
 
 
 def unul(om):
@@ -81,8 +84,18 @@ def grup():
     ruleaza("rig_anim", "drum", DRUM, f"{P}/grup_pe_drum.gif", "--moment", 2, "--cadre", 36, "--fps", 10, "--decupaj", "330,520,1170,970", "--latime", 640, *asezati)
 
 
+def noapte():
+    asezati = [a for i, (om, (x, y)) in enumerate(LOCURI.items())
+               for a in om_pe_drum(om, True, x - CAMERA, y, i * 0.618034 % 1, TORTE.get(om, ""))]
+    ruleaza("rig_anim", "drum", DRUM, f"{P}/grup_noaptea.jpg", "--moment", 4, *asezati)
+    ruleaza("rig_anim", "drum", DRUM, f"{P}/grup_noaptea.gif", "--moment", 4, "--cadre", 36, "--fps", 10, "--decupaj", "330,520,1170,970", "--latime", 640, *asezati)
+    for mers, nume in ((True, "torte_in_mers"), (False, "torte_pe_loc")):
+        rand = [a for i, om in enumerate(TORTE) for a in om_pe_drum(om, mers, 6.4 - 6.2 * i, 0.4, i / 3, TORTE[om])]
+        ruleaza("rig_anim", "drum", DRUM, f"{P}/{nume}.jpg", "--moment", 4, "--camera", "5.4,3.8", "--decupaj", "120,60,1800,1060", *rand)
+
+
 if __name__ == "__main__":
     os.makedirs(P, exist_ok=True)
-    cere = [a.lower() for a in sys.argv[1:]] or ["roderick", "bram", "grup"]
+    cere = [a.lower() for a in sys.argv[1:]] or ["roderick", "bram", "grup", "noapte"]
     for c in cere:
-        grup() if c == "grup" else unul(c.capitalize())
+        grup() if c == "grup" else noapte() if c == "noapte" else unul(c.capitalize())

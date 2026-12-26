@@ -12,7 +12,8 @@ namespace FangsHonor.Lumina
     /// along the ground), lets rain fall (with splashes on the road when it pours, and drops sliding down the screen, as
     /// on a wet lens, bending what is behind them: few and faint in light rain, many and clear in a downpour), dims the
     /// torches and hides the stars. Both change smoothly. The light follows an hour of the day (<see cref="Ora"/>, shown by
-    /// the day/night clock): each moment is whole at its hour and the light passes from one to the next in between, so
+    /// the day/night clock): each moment is whole at its hour (<see cref="OreleZilei"/>, the same for every scene) and the
+    /// light passes from one to the next in between, so
     /// a fight's rounds, each moving the hour on a little, take it slowly towards evening. Choosing a moment moves the
     /// hour forward to it. It hears no keys: the moment, the hour and the weather are changed from the test panel (F2),
     /// whose test keys (1-4 the moment, V the next weather, S the stars) work only while it is open. A scene loaded
@@ -61,6 +62,9 @@ namespace FangsHonor.Lumina
 
             [Tooltip("Cât din lumina torțelor rămâne (1 = toată).")]
             [Range(0f, 1f)] public float torte = 1f;
+
+            [Tooltip("Cât acoperă norii cerul (0..1): cerul pictat al vremii rele (NoriPloaie), iar lumina de afară se răcește.")]
+            [Range(0f, 1f)] public float nori;
         }
 
         /// <summary>The moment the next scene starts with (set by the test panel); null: the scene's own.</summary>
@@ -98,15 +102,12 @@ namespace FangsHonor.Lumina
         // (No keys here any more: 1–4, V and S were test keys heard in every scene, so "1" at a dialogue's answer also
         // moved the clock to the next morning. They are the test panel's now, heard only while it is open: PanouTest.)
 
-        [Header("Ora")]
-        [Tooltip("Ora din zi la care e deplin fiecare moment, în ordinea din „Momente” (dimineață, amiază, seară, noapte). Între ele, lumina trece treptat de la unul la altul.")]
-        public float[] oreMomente = { 7.5f, 13f, 18.5f, 22f };
+        [Header("Noaptea pictată (satele, hărțile)")]
+        [Tooltip("Noaptea are imaginile ei: vin în câteva clipe, la ora lor (OreleZilei), nu se topesc ore întregi peste cele de zi.")]
+        public bool noaptePictata;
 
-        [Tooltip("Momentul care e noaptea: rămâne deplin de la ora lui până la „Sfârșitul nopții”.")]
-        public int noaptea = 3;
-
-        [Tooltip("Ora la care se termină noaptea deplină și începe să se lumineze.")]
-        public float sfarsitNoapte = 4.5f;
+        [Tooltip("Spre ce lumină se întunecă seara imaginea de zi, sub cerul liber, până vine cea de noapte.")]
+        public Moment amurg = new Moment();
 
         [Header("Vremea")]
         public List<Vreme> vremi = new List<Vreme>();
@@ -184,8 +185,18 @@ namespace FangsHonor.Lumina
             OraCeruta = null;
         }
 
+        const float k_VineNoaptea = 1.5f;   // how long the night's picture takes to come, in seconds
+        static readonly Color k_SubNori = new Color(0.82f, 0.94f, 1.07f);       // what a covered sky makes of the light
+        static readonly Color k_CeataNoaptea = new Color(0.36f, 0.42f, 0.6f);   // fog and rain over a picture of the night
+
+        /// <summary>The light now, moment and weather, as the colour of a sprite: what an unlit one is multiplied by to match
+        /// the lit ones around it (the light's colour counts as it is written, a sprite's is first turned to linear).</summary>
+        public Color LuminaAcum { get; private set; } = Color.white;
+
         Moment m_M;
         float m_Ora = 13f, m_OraDe, m_OraSpre, m_OraT = 1f, m_OraDurata = 2f;
+        bool m_SubCer = true, m_CuNoapte = true;   // the place seen (Loc)
+        float m_Pictata;                           // 0..1: how much its night picture covers the day's
         Vreme m_V, m_VDe, m_VSpre;
         float m_VT = 1f;
         MaterialPropertyBlock m_Bloc;
@@ -290,14 +301,7 @@ namespace FangsHonor.Lumina
         {
             if (i < 0 || i >= momente.Count)
                 return;
-            if (!AreOra(i))
-            {
-                m_M = momente[i];
-                Curent = i;
-                Compune();
-                return;
-            }
-            float inainte = Mathf.Repeat(oreMomente[i] - Ora, 24f);
+            float inainte = Mathf.Repeat(OreleZilei.Ora(i) - Ora, 24f);
             if (inainte > 0.01f)
                 MutaOra(m_Ora + inainte, durata);
             Curent = i;
@@ -325,11 +329,11 @@ namespace FangsHonor.Lumina
         /// <summary>The day and the hour at once, as hours since the first day's midnight (a walk on the sector's map).</summary>
         public void PuneOraTotala(float ore)
         {
+            bool salt = Mathf.Abs(ore - m_Ora) > 1f;   // (not a step of a walk: the night's picture of the new hour at once)
             m_Ora = Mathf.Max(0f, ore);
             m_OraT = 1f;
-            m_M = MomentLaOra(m_Ora, out int aproape);
-            Curent = aproape;
-            Compune();
+            if (salt) m_Pictata = Pictata;
+            LaOra();
         }
 
         /// <summary>The hour, at once (0..24), on the same day.</summary>
@@ -337,7 +341,29 @@ namespace FangsHonor.Lumina
         {
             m_Ora = Mathf.Floor(m_Ora / 24f) * 24f + Mathf.Repeat(ora, 24f);
             m_OraT = 1f;
-            m_M = MomentLaOra(m_Ora, out int aproape);
+            m_Pictata = Pictata;
+            LaOra();
+        }
+
+        /// <summary>The place seen from now on, where the night is a picture: under the open sky or not (in a room the dusk
+        /// doesn't come: the evening's light stays until the night), and whether it has a night picture (without one, the
+        /// evening's light stays all night, as in Act 1's taproom). The picture of this hour is there at once.</summary>
+        public void Loc(bool subCer, bool cuNoapte)
+        {
+            m_SubCer = subCer;
+            m_CuNoapte = cuNoapte;
+            if (!noaptePictata || m_M == null) return;
+            m_Pictata = Pictata;
+            LaOra();
+        }
+
+        // 1 while the night's picture is the one to be seen; the few minutes of the way into a place count as passed, as for
+        // its people (TimpSat.OraLocului)
+        float Pictata => noaptePictata && OreleZilei.NoaptePictata(Mathf.Repeat(m_OraT < 1f && m_OraSpre - m_Ora <= 0.26f ? m_OraSpre : m_Ora, 24f)) ? 1f : 0f;
+
+        void LaOra()
+        {
+            m_M = MomentLaOra(out int aproape);
             Curent = aproape;
             Compune();
         }
@@ -350,36 +376,24 @@ namespace FangsHonor.Lumina
             m_OraT = 0f;
         }
 
-        bool AreOra(int i) => oreMomente != null && i < oreMomente.Length;
-
-        /// <summary>
-        /// The light at an hour: the two moments around it, mixed by how far the hour is between theirs. The night
-        /// stays whole from its hour until <see cref="sfarsitNoapte"/>.
-        /// </summary>
-        Moment MomentLaOra(float ora, out int aproape)
+        /// <summary>The light at the hour now: the two moments around it, mixed by how far it is between them
+        /// (<see cref="OreleZilei"/>).</summary>
+        Moment MomentLaOra(out int aproape)
         {
-            int n = Mathf.Min(momente.Count, oreMomente?.Length ?? 0);
             aproape = Mathf.Clamp(Curent, 0, Mathf.Max(0, momente.Count - 1));
-            if (n == 0)
-                return momente.Count > 0 ? momente[aproape] : null;
-            bool cuNoapte = noaptea >= 0 && noaptea < n;
-            var ore = new float[n + (cuNoapte ? 1 : 0)];
-            var ce = new int[ore.Length];
-            for (int i = 0; i < n; i++) { ore[i] = Mathf.Repeat(oreMomente[i], 24f); ce[i] = i; }
-            if (cuNoapte) { ore[n] = Mathf.Repeat(sfarsitNoapte, 24f); ce[n] = noaptea; }
-            System.Array.Sort(ore, ce);
-            float h = Mathf.Repeat(ora, 24f);
-            int k = ore.Length - 1;                      // the last point at or before h (wrapping round midnight)
-            for (int i = 0; i < ore.Length; i++)
-                if (ore[i] <= h) k = i;
-            int k2 = (k + 1) % ore.Length;
-            float de = ore[k], spre = ore[k2];
-            if (spre <= de) spre += 24f;
-            float hh = h < de ? h + 24f : h;
-            float t = Mathf.Clamp01((hh - de) / Mathf.Max(0.01f, spre - de));
-            aproape = t < 0.5f ? ce[k] : ce[k2];
-            return ce[k] == ce[k2] ? momente[ce[k]] : Amesteca(momente[ce[k]], momente[ce[k2]], Lin(t));
+            if (momente.Count <= OreleZilei.Noapte) return momente.Count > 0 ? momente[aproape] : null;
+            var (de, spre, cat) = OreleZilei.La(Ora);
+            aproape = cat < 0.5f ? de : spre;
+            if (!noaptePictata) return de == spre ? momente[de] : Amesteca(momente[de], momente[spre], Lin(cat));
+            // the light of the day's picture, until the night's covers it (that one is painted dark, so its light is white; it
+            // grows late, or the day still to be seen under the night would flash)
+            var m = Amesteca(DeZi(de), DeZi(spre), Lin(cat));
+            if (m_CuNoapte) m = Amesteca(m, momente[OreleZilei.Noapte], Mathf.Pow(m_Pictata, 4f));
+            m.stele = m_Pictata;
+            return m;
         }
+
+        Moment DeZi(int i) => i != OreleZilei.Noapte ? momente[i] : m_SubCer ? amurg : momente[OreleZilei.Seara];
 
         /// <summary>Goes to weather i over <see cref="durata"/> seconds.</summary>
         public void SchimbaVremea(int i)
@@ -399,8 +413,9 @@ namespace FangsHonor.Lumina
                 return;
             Curent = i;
             m_M = momente[i];
-            if (AreOra(i)) m_Ora = oreMomente[i];
+            m_Ora = OreleZilei.Ora(i);
             m_OraT = 1f;
+            m_Pictata = Pictata;
             Compune();
         }
 
@@ -425,11 +440,16 @@ namespace FangsHonor.Lumina
         void Update()
         {
             bool schimbat = false;
-            if (m_OraT < 1f)
+            float pictata = Pictata;
+            if (m_OraT < 1f || m_Pictata != pictata)
             {
-                m_OraT = Mathf.Min(1f, m_OraT + Time.deltaTime / m_OraDurata);
-                m_Ora = Mathf.Lerp(m_OraDe, m_OraSpre, Lin(m_OraT));
-                m_M = MomentLaOra(m_Ora, out int aproape);
+                if (m_OraT < 1f)
+                {
+                    m_OraT = Mathf.Min(1f, m_OraT + Time.deltaTime / m_OraDurata);
+                    m_Ora = Mathf.Lerp(m_OraDe, m_OraSpre, Lin(m_OraT));
+                }
+                m_Pictata = Mathf.MoveTowards(m_Pictata, pictata, Time.deltaTime / k_VineNoaptea);
+                m_M = MomentLaOra(out int aproape);
                 Curent = aproape;
                 schimbat = true;
             }
@@ -469,6 +489,7 @@ namespace FangsHonor.Lumina
             ceata = Mathf.Lerp(a.ceata, b.ceata, t),
             ploaie = Mathf.Lerp(a.ploaie, b.ploaie, t),
             torte = Mathf.Lerp(a.torte, b.torte, t),
+            nori = Mathf.Lerp(a.nori, b.nori, t),
         };
 
         static Color Gri(Color c)
@@ -486,12 +507,14 @@ namespace FangsHonor.Lumina
             var v = m_V ?? m_Senin;
 
             var lumina = Color.Lerp(m.lumina, Gri(m.lumina), v.gri);
+            if (m_SubCer) lumina *= Color.Lerp(Color.white, k_SubNori, 0.6f * v.nori + 0.4f * v.ploaie);
             float tarie = m.intensitate * v.lumina;
             if (luminaGenerala != null)
             {
                 luminaGenerala.color = lumina;
                 luminaGenerala.intensity = tarie;
             }
+            LuminaAcum = new Color(lumina.r * tarie, lumina.g * tarie, lumina.b * tarie).gamma;
             for (int i = 0; i < straturi.Length && i < m.straturi.Length; i++)
                 if (straturi[i] != null)
                 {
@@ -507,19 +530,22 @@ namespace FangsHonor.Lumina
                 }
             Culoare(stele, Color.white, (cuStele ? m.stele : 0f) * (1f - Mathf.Max(v.ceata, v.ploaie)));
 
-            // fog and rain take the colour of the light: pale grey by day, dark blue-grey at night
-            var ceata = Color.Lerp(Gri(lumina), lumina, 0.3f) * Mathf.Clamp(0.75f * tarie, 0.08f, 0.85f);
+            // fog and rain take the colour of the light: pale grey by day, dark blue-grey at night; over a picture of the
+            // night (painted dark, under a white light) they are given it, and the fog thins, or they would wash it grey
+            float noapte = noaptePictata && m_CuNoapte ? m_Pictata : 0f;
+            var intuneric = Color.Lerp(Color.white, k_CeataNoaptea, noapte);
+            var ceata = Color.Lerp(Gri(lumina), lumina, 0.3f) * Mathf.Clamp(0.75f * tarie, 0.08f, 0.85f) * intuneric;
             for (int i = 0; i < panzeCeata.Length; i++)
                 if (panzeCeata[i] != null)
                 {
-                    float a = v.ceata * (i < desimePanze.Length ? desimePanze[i] : 0f);
+                    float a = v.ceata * (i < desimePanze.Length ? desimePanze[i] : 0f) * (1f - 0.5f * noapte);
                     panzeCeata[i].color = new Color(ceata.r, ceata.g, ceata.b, a);
                     panzeCeata[i].enabled = a > 0.001f;
                 }
             for (int i = 0; i < ceataPlutind.Length; i++)
                 Culoare(ceataPlutind[i], ceata, v.ceata * (i < desimePlutire.Length ? desimePlutire[i] : 0f));
 
-            var apa = Color.Lerp(Gri(lumina), lumina, 0.2f) * Mathf.Clamp(0.9f * tarie, 0.18f, 0.95f);
+            var apa = Color.Lerp(Gri(lumina), lumina, 0.2f) * Mathf.Clamp(0.9f * tarie, 0.18f, 0.95f) * intuneric;
             if (ploaie != null)
             {
                 float viteza = Mathf.Lerp(13f, 24f, v.ploaie);

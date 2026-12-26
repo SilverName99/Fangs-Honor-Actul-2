@@ -212,7 +212,7 @@ namespace FangsHonor.Sat
         public static int Paza(IEnumerable<Treaba> treburi) => treburi.Sum(t => Toate[t].paza);
 
         /// <summary>The rations needed tonight: one each, fewer while Finn cooks.</summary>
-        public static int RatiiNecesare(int membri, bool laCeaun) => membri - (laCeaun ? (membri + 1) / 3 : 0);
+        public static int RatiiNecesare(int membri, bool laCeaun) => membri - (laCeaun ? membri / 3 : 0);   // (one less for every three, as the card says)
 
         /// <summary>How many eat tonight from <paramref name="ratii"/> rations: one each; what Finn cooks goes further,
         /// but only out of what there is (from nothing, nobody eats).</summary>

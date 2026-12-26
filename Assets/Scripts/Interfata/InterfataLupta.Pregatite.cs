@@ -166,6 +166,7 @@ namespace FangsHonor.Interfata
             if (m_CateTablite == m_Tablite.Count)
             {
                 var noua = new Tablita { rt = Hartie("Ochit", m_Bare, new Rect(0.12f, 0.45f, 0.5f, 0.07f)) };
+                Pergament.Chenar(noua.rt, new Color(0.62f, 0.13f, 0.07f), 2f);   // (what is on the panel's rim under it is of other things)
                 noua.icon = Ui.Imagine("Topor", noua.rt, tema.stareOchit);
                 noua.icon.enabled = tema.stareOchit != null;
                 noua.icon.preserveAspect = true;
@@ -306,7 +307,8 @@ namespace FangsHonor.Interfata
         void PuneRanchiuna(Camera cam)
         {
             var l = m_SubMouse;
-            var t = l != null && l.Viu && !m_Intunecat && !m_Ascuns && !m_Sfarsit && asezare != null ? RegulaInamic.Ranchiuna(l, asezare) : null;
+            // (not while he is aimed at: the blow turns him against whoever gives it)
+            var t = l != null && l.Viu && !m_Intunecat && !m_Ascuns && !m_Sfarsit && asezare != null && (m_Aleasa == null || m_Muta) ? RegulaInamic.Ranchiuna(l, asezare) : null;
             if (m_Ranchiuna != null) m_Ranchiuna.gameObject.SetActive(t != null);
             if (m_RanchiunaNume != null) m_RanchiunaNume.gameObject.SetActive(t != null);
             if (t == null) return;
@@ -347,8 +349,11 @@ namespace FangsHonor.Interfata
         string FisaInamicului(InLupta l)
         {
             var r = new List<string>();
-            if (l.fisa != null && !string.IsNullOrEmpty(l.fisa.descriere)) r.Add(Ui.Legat(l.fisa.descriere));
-            if (l.fisa != null && !string.IsNullOrEmpty(l.fisa.regula)) r.Add($"<color={k_Galben}>{Ui.Legat(l.fisa.regula)}</color>");
+            // (the rule says what he is by what he does; what he looks like is seen. Before the fight, a single kind has it whole on
+            // the sheet at the right)
+            bool peFoaie = m_Aseaza && asezare.inamiciPusi.TrueForAll(x => x.fisa == null || l.fisa != null && x.fisa.nume == l.fisa.nume);
+            if (l.fisa != null && !string.IsNullOrEmpty(l.fisa.descriere) && string.IsNullOrEmpty(l.fisa.regula)) r.Add(Ui.Legat(l.fisa.descriere));
+            if (l.fisa != null && !string.IsNullOrEmpty(l.fisa.regula) && !peFoaie) r.Add($"<color={k_Galben}>{Ui.Legat(l.fisa.regula)}</color>");
             r.Add((l.DePaie ? "" : $"Daune {l.DauneMin}–{l.DauneMax} · Critic {l.Critic}% · ") + $"Viteză {l.VitezaAcum} · Eschivă {l.Eschiva}");
             var t = RegulaInamic.Ranchiuna(l, asezare);
             if (t != null) r.Add($"<color={k_Rosu}>Ranchiună: {t.Nume}</color>");

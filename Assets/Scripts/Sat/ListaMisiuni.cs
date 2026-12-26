@@ -105,6 +105,7 @@ namespace FangsHonor.Sat
         /// main road's again (the group sets out, or the side one is put off); the book can pin it back.</summary>
         public static void Prinde(string id)
         {
+            LaZi();   // (what the main road had done by now is ticked first: only a step done after this takes the note back)
             var m = Cu(id);
             s_Prinsa = m == null || m.principala ? null : id;
             s_Cadru = -1;
@@ -112,7 +113,8 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- the states of the game a step may ask for
 
-        static int Trebuie => Grupul.LaDrum * RatiiPeDrumulMare;
+        /// <summary>The rations the main road asks for (the way by the bridge, with a day to spare).</summary>
+        public static int Trebuie => Grupul.LaDrum * RatiiPeDrumulMare;
 
         static bool Semn(string s)
         {
@@ -225,7 +227,9 @@ namespace FangsHonor.Sat
 
         static void Bifeaza(ListaMisiuni.Misiune m, ListaMisiuni.Pas p)
         {
-            if (!Povestea.Are(Bifa(m, p))) Povestea.Pune(Bifa(m, p));
+            if (Povestea.Are(Bifa(m, p))) return;
+            Povestea.Pune(Bifa(m, p));
+            if (m.principala) s_Prinsa = null;   // a step done on the main road: its next one is under the coins again, not a side story's
         }
 
         static Stare Starea(ListaMisiuni.Misiune m)

@@ -6,7 +6,8 @@
 // sat.txt (one "key=value" per line; "#" starts a comment):
 //   scene=Assets/Scenes/X.unity          the scene, made anew each time (and put in the Build Settings)
 //   moments=<file>                        the times of day (MomentulZilei): moment=<name>|<light>|<strength>||<fires 0..1>|<night 0..1>
-//                                         (the night is how much the night pictures cover the day ones), start=, fade=
+//                                         (the night is how much the night pictures cover the day ones), start=, fade=,
+//                                         amurg=<light>|<strength> (what the day's darken towards until the night's come)
 //   theme=<TemaInterfata asset>           the interface's theme (the fight's)
 //   items=<ObiecteGrup asset>             the group's fight items (the inventory shows them)
 //   program=<file>                        who is where by the hour: <place>|<from hour>|<to hour>|<line on the card>; and
@@ -30,7 +31,10 @@
 //   file_volume=<audio>|<factor>           how loud a file is against the others (Act 1: volume_sunete.json)
 //   locked=<audio>                         a locked door
 //   weather=<file>                         rain and fog (MomentulZilei's weather, key V), from a file of lines:
-//         vreme=<name>|<light left 0..1>|<greyer 0..1>|<fog 0..1>|<rain 0..1>|<torch light left>   start=<1-based>
+//         vreme=<name>|<light left 0..1>|<greyer 0..1>|<fog 0..1>|<rain 0..1>|<torch light left>[|<sky covered 0..1>]   start=<1-based>
+//         nori_noaptea=<colour of the clouds over a night picture>   (a place whose folder has cer_ploaie.png gets the bad
+//         weather's sky, cer_ploaie_noapte.png its night's, cer_ploaie_vz1.png the one of its varianta_fundal= by day:
+//         Tools/img/nori_pe_cer.py, NoriPloaie)
 //         ceata_desime=<the veil over everything at full fog>   ceata_plutire=<the drifting fog at full fog>
 using System;
 using System.Collections.Generic;
@@ -523,6 +527,10 @@ public static class SatBuilder
         }
         mz.laPornire = m.TryGetValue("start", out var st) ? int.Parse(st[0], CI) - 1 : 0;
         if (m.TryGetValue("fade", out var fd)) mz.durata = P(fd[0]);
+        // the night is made of pictures here: until they come, the day's darken towards this light (amurg=<light>|<strength>)
+        mz.noaptePictata = true;
+        var am = F(m["amurg"][0]);
+        mz.amurg = new MomentulZilei.Moment { nume = "Amurg", lumina = Hex(am[0]), intensitate = P(am[1]), straturi = new Color[0], torte = 1f };
         log.Append($"times of day: {string.Join(", ", mz.momente.Select(x => x.nume))}; ");
 
         var nav = new GameObject("Satul").AddComponent<SatNavigare>();
@@ -677,6 +685,8 @@ public static class SatBuilder
         }
     }
 
+    static Color s_NoriNoaptea = Color.white;   // the bad weather's clouds over the night pictures (nori_noaptea=; read before the views)
+
     // Rain and fog over the village (the views outside): MomentulZilei mixes them in, over the moment's light.
     static void Vreme(string path, MomentulZilei mz, SatNavigare nav, StringBuilder log)
     {
@@ -684,9 +694,10 @@ public static class SatBuilder
         foreach (var line in w["vreme"])
         {
             var f = F(line);
-            mz.vremi.Add(new MomentulZilei.Vreme { nume = f[0], lumina = P(f[1]), gri = P(f[2]), ceata = P(f[3]), ploaie = P(f[4]), torte = P(f[5]) });
+            mz.vremi.Add(new MomentulZilei.Vreme { nume = f[0], lumina = P(f[1]), gri = P(f[2]), ceata = P(f[3]), ploaie = P(f[4]), torte = P(f[5]), nori = f.Length > 6 ? P(f[6]) : 0f });
         }
         mz.vremeLaPornire = w.TryGetValue("start", out var st) ? int.Parse(st[0], CI) - 1 : 0;
+        s_NoriNoaptea = w.TryGetValue("nori_noaptea", out var nn) ? Hex(nn[0]) : Color.white;
         var root = new GameObject("Vreme");
         root.transform.SetParent(nav.transform, false);
         nav.vreme = root;
@@ -868,6 +879,26 @@ public static class SatBuilder
             {
                 vz++;
                 zn.peste.Add(new ZiNoapte.Varianta { imagine = Pune(dosar, az, $"fundal_vz{vz}", fundal.transform, vz, false, matFundal), de = P(f[1]), pana = P(f[2]) });
+            }
+        }
+        // the bad weather's sky, cut out along the roofs and the trees: right over all the pictures of the background
+        SpriteRenderer Nori(string nume)
+        {
+            az[nume] = new Asezare { stanga = 0f, sus = 0f, scara = 1f };
+            var nori = Pune(dosar, az, nume, fundal.transform, 9, false, matFundal);
+            nori.color = Color.clear;
+            nori.enabled = false;
+            return nori;
+        }
+        if (File.Exists($"{dosar}/cer_ploaie.png"))
+        {
+            var np = Nori("cer_ploaie").gameObject.AddComponent<NoriPloaie>();
+            np.noaptea = s_NoriNoaptea;
+            if (File.Exists($"{dosar}/cer_ploaie_noapte.png")) np.deNoapte = Nori("cer_ploaie_noapte");
+            if (File.Exists($"{dosar}/cer_ploaie_vz1.png"))
+            {
+                np.deVarianta = Nori("cer_ploaie_vz1");
+                np.variante = zn.peste.Select(x => x.imagine).ToArray();
             }
         }
         // the background once a sign of the story is set (fundal_dupa=): the sector's map with the bridge free

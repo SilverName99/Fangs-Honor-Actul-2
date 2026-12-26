@@ -135,7 +135,7 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
   - lanuri, spre apus, pe drumul mare;
   - câmpie, spre apus.
 
-  Deocamdată sunt scenele de test ale drumurilor (`sector_teren=`).
+  Sunt scenele de test ale drumurilor (`sector_teren=`), iar între două locuri, trecerea pictată dintre ele (`sector_teren=padure>podis|…`; `Surse/Fundaluri/Trecere/README.md`).
   - **Cine se vede** (făcut, 25 decembrie 2026, în tura de noapte; Roderick și Bram, ceruți de autor pe 23 decembrie; așezarea, **propusă de Claude**): scena drumului îi are pe toți cei care au desen de mers (Vale, Elian, Finn, Roderick, Bram), iar `DrumulDeAproape.Aseaza` îi arată doar pe cei din grup:
     - stau pe locurile scenei, în ordinea grupului, deci cine lipsește nu lasă un loc gol; mijlocul șirului rămâne în același loc pe ecran, iar cu trei oameni drumul arată ca înainte;
     - cineva fără desen de mers e sărit. Cineva nou: prefabul lui de drum, la sfârșitul lui `group=` din cele patru `*_drum.txt`, cu un om în plus la număr;
@@ -245,7 +245,7 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie: podul nu se ocol
   - Cât e deschis, clicul dreapta și iconița hărții nu schimbă vederea, iar Esc deschide meniul jocului.
   - După noaptea de tabără (grupul așteaptă seara acolo), după lupii de noapte și după „Continuă” se deschide singur (`HartaSectorului.Reluata`, `s_NoapteaLa`). Altfel, un clic pe pod îl deschide din nou; sub mouse scrie „Ești aici. Un clic: garnizoana.”
 - **Cardul podului**: butonul e „Mergi la pod”. Un rând spune ce mai rămâne după pod: „Apoi, până la Sătucul cu cai: încă o noapte în tabără, 3 rații. La pod alegi: lupți sau pleci pe ocoliș.”
-- **Foaia sătucului**, cât e podul închis: două rânduri cu aceleași coloane, „Prin pod” și „Pe ocoliș”. Fiecare are pe unde trece, durata, sosirea, zilele convoiului la sosire, nopțile, rațiile (cu „lipsesc N”) și butonul lui. Pe hartă se văd amândouă drumurile, iar cel de sub mouse e mai aprins. După ce podul e liber, sătucul are cardul obișnuit. (Din 26 decembrie 2026, rândul spune mai puțin: vezi „Foaia drumului”, mai jos.)
+- **Foaia sătucului**, cât e podul închis: două rânduri cu aceleași coloane, „Pe la pod” și „Pe ocoliș”. Fiecare are pe unde trece, durata, sosirea, zilele convoiului la sosire, nopțile, rațiile (cu „lipsesc N”) și butonul lui. Pe hartă se văd amândouă drumurile, iar cel de sub mouse e mai aprins. După ce podul e liber, sătucul are cardul obișnuit. (Din 26 decembrie 2026, rândul spune mai puțin: vezi „Foaia drumului”, mai jos.)
 - **După luptă** și la sosirea la sătuc cu oameni care pleacă: vestea vine pe panoul mic al Actului 1 (`PanouMic.Veste`, prin `InterfataSat.Veste`) și rămâne până la „Mai departe” (sau Enter, Spațiu).
 - **Mesajele scurte** stau după lungime, între 1,8 și 9 secunde. După primele 1,8 secunde, fișa locului de sub mouse le poate lua locul.
 - **Podul liber**: descrierea lui se schimbă (`sector_loc_dupa=pod|pod_liber|…`), iar cardul are „Pornește”. Se schimbă și harta, ziua și noaptea (`fundal_dupa=`, `Surse/Sector7/pod/LIBER.md`): palisada goală, fără steaguri și fără foc, cu bariera ruptă și drumul deschis.
@@ -309,7 +309,7 @@ Direcțiile sunt ale autorului (23 decembrie 2026); cifrele sunt PROVIZORII, pro
 | Victorie | prada: lupul, o blană; mistrețul, 3 bucăți de carne friptă și o piele; orcul 3 monede, zdrobitorul 6, aruncătorul 3; garnizoana de la pod, 9 monede și o poțiune de viață la barieră, apoi 9 monede și magazia ei (6 carne friptă, 4 apă, 2 bere), oricâți ar fi ținut podul |
 | Retragere (la pod, în răgaz) | 2 ore; prada luată rămâne, iar cei căzuți rămân căzuți |
 | Fugă | 2 ore și 2 viață de fiecare om; de lupii de noapte, o rație în locul orelor |
-| Înfrângere | 2 rații și cel mult 10 monede; zorii zilei următoare, la ultimul loc de tabără (fără tabără încă: de unde a pornit drumul; la pod: pe malul dinspre Baum); fiecare cu cel puțin jumătate din viață și din armură |
+| Înfrângere | 2 rații și cel mult 3 monede; zorii zilei următoare, la ultimul loc de tabără (fără tabără încă: de unde a pornit drumul; la pod: pe malul dinspre Baum); fiecare cu cel puțin jumătate din viață și din armură |
 
 - **Prada care nu încape** în rucsac așteaptă pe foaia „De luat”, care se deschide singură.
 - **Blana și pielea sunt marfă**: nu intră în rații, se vând la magazin, cu 3 monede bucata, negustorului din piața Baumului (`Surse/Baum/dialoguri_prada.txt`) și Bertei, la hanul din Rast (`Surse/Satuc/discutii.txt`).
@@ -339,7 +339,7 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 
 ### Foaia drumului, numele și convoiul
 
-- **Cardul unui loc** e o foaie de pergament, mereu jos în stânga (`HartaSectorului.Foaia.cs`). În stânga ei: imaginea locului (`Assets/Resources/Locuri/<id>.png`; sursele, în `Surse/Revizie25dec/locuri`), ce fel de loc e și descrierea. În dreapta: drumul pe zile, timpul, nopțile, rațiile, lemnele și câte zile mai are convoiul la sosire. Enter pornește, Esc închide. Un clic pe alt loc schimbă doar ce scrie.
+- **Cardul unui loc** e o foaie de pergament, mereu jos în stânga (`HartaSectorului.Foaia.cs`). În stânga ei: imaginea locului (`Assets/Resources/Locuri/<id>.png`; sursele, în `Surse/Revizie25dec/locuri`), ce fel de loc e și descrierea. În dreapta: drumul pe zile, cu un cort la fiecare noapte, timpul, rațiile, lemnele și câte zile mai are convoiul la sosire. Enter pornește, Esc închide. Un clic pe alt loc schimbă doar ce scrie.
 - **La sătuc, cât e podul închis**, cele două drumuri stau unul sub altul, la aceeași scară, fiecare cu butonul lui (tastele 1 și 2). Cel de sub mouse e mai aprins pe hartă.
   - Rândul spune doar ce hotărăște alegerea (din 26 decembrie 2026): primejdia, zilele, cât ține și câte zile mai are atunci convoiul, rațiile și câte mai trebuie. Pe unde trece, când ajungi și câte nopți sunt: pe cardul de deasupra foii, cu mouse-ul pe rând (`RandDrum.tot`).
   - Rațiile care lipsesc sunt roșii doar dacă merindele din rucsac nu ajung; altfel scrie „+3 de făcut”. Întrebarea de la plecare are „(Facem rațiile.)”, iar foaia se socotește din nou după ce le faci, de acolo sau din rucsac (`FoaiaDinNou`).
@@ -353,7 +353,7 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 - **Banda drumului** (`BandaDrumului.cs`), jos, la mijloc, aceeași pe hartă și pe drumul văzut de aproape: cât mai e până la popas și până la capăt, zilele drumului, pauza (Spațiu), ×2 (tasta 2) și „Oprește”. Butonul din stânga trece de pe hartă pe drumul de aproape și înapoi.
   - Cartonașul fiecărui buton stă deasupra benzii, nu peste cuvintele ei (`InterfataSat.Fisa(…, deasupra)`). Un loc de pe hartă lăsat de mouse în clipa în care ajunge pe bandă nu-l mai stinge: `LiberaPentru(gol, lasat)`.
 - **Pauza** ține pe loc grupul și ceasul. Cât ține, harta se poate apăsa: foaia altui loc arată drumul de aici (`HartaSectorului.Oprire.cs`). Pauza și ritmul stau în `Pasul.cs`; pauza se termină odată cu drumul, ×2 rămâne și pentru următorul.
-- **„Oprește”** (`Oprirea.cs`): tabără aici, înapoi de unde am plecat, în altă parte sau mai departe, fiecare cu prețul ei. O tabără făcută după-amiaza ia tot restul zilei.
+- **„Oprește”** (`Oprirea.cs`): tabără aici, înapoi de unde am plecat, în altă parte sau mai departe, fiecare cu prețul ei: rațiile până la capătul drumului și ora la care ajungi, ca să se poată compara. O tabără făcută după-amiaza ia tot restul zilei.
   - Esc sau clic dreapta: grupul merge mai departe (`PanouEveniment.Arata(…, laEsc: true)`), fiindcă panoul l-a deschis chiar jucătorul. La o întâmplare trebuie ales: acolo Esc deschide meniul jocului.
 - **Tabără unde ești** (`HartaSectorului.PopasLaLoc`; făcut, 25 decembrie 2026, în tura de noapte; propus de Claude): un clic pe locul unde stă grupul, dacă nu e un sat (podul eliberat, un loc fără nimic de făcut), deschide același fel de panou: „(Facem tabără aici.)”, cu prețul ei, sau „(Mergem mai departe.)”. Până atunci, după lupta de la pod trebuia să pornești și să apeși „Oprește”.
 - **Titlul** (`TitluDrum.cs`): „Spre Podul de piatră”, iar sub el „ziua 1 din 3 · lanuri”. Îl scrie banda, și cât e acoperită de o întâmplare.

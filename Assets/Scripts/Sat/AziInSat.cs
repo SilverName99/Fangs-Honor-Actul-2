@@ -92,7 +92,8 @@ namespace FangsHonor.Sat
             {
                 string vinde = CineEUnde.Vinde(a.cine, acum / 60f);
                 if (vinde == "") return null;
-                if (string.IsNullOrEmpty(ce)) ce = vinde;
+                // (on his own card a coin stands before them; here the word does)
+                if (string.IsNullOrEmpty(ce)) ce = System.Text.RegularExpressions.Regex.Replace(vinde, @"\d+", n => HartaSectorului.Cate(int.Parse(n.Value), "monedă", "monede"));
             }
             else if (m != null)
             {

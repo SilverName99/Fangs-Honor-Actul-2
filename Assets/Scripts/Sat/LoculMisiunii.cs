@@ -31,7 +31,7 @@ namespace FangsHonor.Sat
         RectTransform m_Panza, m_Strat, m_Halo, m_Placa, m_Banda;
         Image m_HaloImg;
         TextMeshProUGUI m_Nume, m_Rand, m_Jos;
-        CanvasGroup m_Grup;
+        CanvasGroup m_Grup, m_PlacaGrup;
         Loc m_Loc;
         VedereSat m_Inapoi;
         string m_Misiune;
@@ -136,6 +136,7 @@ namespace FangsHonor.Sat
             l.m_HaloImg = Ui.Imagine("Halo", l.m_Strat, Pergament.Forme.halo);
             l.m_Halo = l.m_HaloImg.rectTransform;
             l.m_Placa = Ui.Nou("Placa", l.m_Strat);
+            l.m_PlacaGrup = l.m_Placa.gameObject.AddComponent<CanvasGroup>();
             var fond = Pergament.Placuta("Foaia", l.m_Placa, 56f);
             Ui.Umple(fond.rectTransform);
             l.m_Nume = Pergament.Scrie(l.m_Placa, ui.tema, "Nume", "", 21f, Pergament.Maro, Pergament.Litera.Groasa, 0f, 0f, 0f, 0f, TextAlignmentOptions.Center);
@@ -227,7 +228,7 @@ namespace FangsHonor.Sat
             float d = Mathf.Clamp(Mathf.Max(marime.x, marime.y) * 1.25f, k_Halo * 0.8f, 520f);
             // (a plate: a pool of light along it, behind it; a ring there was a yellow band painted on the wood)
             m_HaloImg.sprite = placuta ? Pergament.Forme.pata : Pergament.Forme.halo;
-            Ui.Pune(m_Halo, Vector2.up, new Vector2(0.5f, 0.5f), placuta ? new Vector2(t.EtichetaLatime + 190f, 200f) : new Vector2(d, d), new Vector2(mij.x, -mij.y));
+            Ui.Pune(m_Halo, Vector2.up, new Vector2(0.5f, 0.5f), placuta ? new Vector2(t.EtichetaLatime + 90f, 110f) : new Vector2(d, d), new Vector2(mij.x, -mij.y));
             if (!m_Placa.gameObject.activeSelf) return;
             var s = m_Placa.sizeDelta;
             var ocupate = new List<Rect>();
@@ -267,11 +268,12 @@ namespace FangsHonor.Sat
             if (m_Loc == null) return;
             SemneMisiuni.PesteImagine(m_Strat, m_Panza, nav.cam);
             if (m_DeAsezat > 0 && --m_DeAsezat < 2) Aseaza();
+            m_PlacaGrup.alpha = m_Ui.FisaPe(m_Loc.tinta) ? 0f : 1f;   // (its card says the same, over it)
             if (m_Loc.tinta != null) m_Loc.tinta.Sub = true;   // its own outline, as under the mouse
             // the glow breathes; round a large building it is fainter, its ring is thicker
             float p = 0.5f - 0.5f * Mathf.Cos(Time.unscaledTime * 2f * Mathf.PI / 1.6f), mare = Mathf.InverseLerp(200f, 520f, m_Halo.sizeDelta.y);
             m_Halo.localScale = Vector3.one * Mathf.Lerp(0.95f, 1.06f, p);
-            m_HaloImg.color = new Color(1f, 0.7f, 0.27f, Mathf.Lerp(0.35f, 0.75f, p) * Mathf.Lerp(1f, 0.5f, mare));
+            m_HaloImg.color = new Color(1f, 0.7f, 0.27f, Mathf.Lerp(0.35f, 0.75f, p) * Mathf.Lerp(1f, 0.5f, mare) * (m_HaloImg.sprite == Pergament.Forme.pata ? 0.7f : 1f));   // (along a plate, only a warm edge: over dark firs it was an orange stain)
         }
     }
 }

@@ -30,6 +30,7 @@
 #            podis) alege drumul văzut de aproape; orele, după poveste, nu după cât e de lung pe hartă (harta nu e la
 #            scară: drumul soldatului ține 3 zile, ca în Actul 1, iar sătucul cu cai e la 10 zile, decis de autor)
 # sector_teren=<loc>|<scena>                  scena drumului văzut de aproape pentru fiecare fel de loc
+# sector_teren=<loc>><loc>|<scena>            trecerea pictată de la un loc la altul (Surse/Fundaluri/Trecere/README.md)
 # sector_nod=<nod>|<x>|<y>                    unde e un nod (capetele drumurilor care nu sunt locuri)
 
 fundal=Surse/Sector7/sector_zi.png|Surse/Sector7/sector_noapte.png
@@ -159,6 +160,21 @@ sector_teren=padure|Test_PadureDrum
 sector_teren=campie|Test_CampieDrum
 sector_teren=lanuri|Test_LanuriDrum
 sector_teren=podis|Test_PodisDrum
+# trecerile pictate dintre ele, câte una pentru fiecare sens; grupul merge prin ele ca prin orice loc (Calatoria.Treceri.cs).
+# Între două locuri fără rând aici, drumul se schimbă dintr-odată. Lanurile n-au o trecere a lor spre pădure și podiș: în
+# locul ei, cea a câmpiei
+sector_teren=padure>podis|Test_TrecerePadurePodis
+sector_teren=podis>padure|Test_TrecerePodisPadure
+sector_teren=padure>campie|Test_TrecerePadureCampie
+sector_teren=campie>padure|Test_TrecereCampiePadure
+sector_teren=podis>campie|Test_TrecerePodisCampie
+sector_teren=campie>podis|Test_TrecereCampiePodis
+sector_teren=campie>lanuri|Test_TrecereCampieLanuri
+sector_teren=lanuri>campie|Test_TrecereLanuriCampie
+sector_teren=padure>lanuri|Test_TrecerePadureCampie
+sector_teren=lanuri>padure|Test_TrecereCampiePadure
+sector_teren=podis>lanuri|Test_TrecerePodisCampie
+sector_teren=lanuri>podis|Test_TrecereCampiePodis
 
 # lupta de pe drum (evenimentele): scena de luptă a fiecărui fel de loc
 sector_lupta=padure|Test_LuptaPadure

@@ -245,14 +245,14 @@ namespace FangsHonor.Interfata
             else if (vede && m_Clipire && m_Atacul != null)
                 foreach (var p in m_Atacul.ce)
                 {
-                    var cifre = Scurt(p, m_Atacul.cu);   // none: he strikes nobody (a roar, a drum)
-                    Eticheta(p.tinta, $"<b>{m_Atacul.cu.nume}</b>{(cifre != null ? ": " + cifre : "")}");
+                    // (the blow's name is in the panel, large; none: he strikes nobody, a roar or a drum)
+                    Eticheta(p.tinta, Scurt(p, m_Atacul.cu) ?? $"<b>{m_Atacul.cu.nume}</b>");
                 }
             else if (vede && m_SubMouse != null && m_SubMouse.Viu && m_SubMouse.Pregatita != null)   // the mouse on one with a heavy blow ready: what it would do now
             {
                 var cu = m_SubMouse.Pregatita.cu;
                 foreach (var p in Socoteala.Prognozele(m_SubMouse, cu, ReguliLupta.Amenintati(m_SubMouse, asezare), asezare))
-                    Eticheta(p.tinta, $"<b>{cu.nume}</b>: {Scurt(p, cu)}");
+                    Eticheta(p.tinta, Scurt(p, cu));   // (its name is on his card)
             }
             m_Prog.gameObject.SetActive(m_ProgLa != null);
             for (int k = m_EticheteLa.Count; k < m_Etichete.Count; k++) m_Etichete[k].rt.gameObject.SetActive(false);
@@ -444,7 +444,21 @@ namespace FangsHonor.Interfata
         void PunePrognoza()
         {
             if (m_ProgLa != null) PuneLanga(m_Prog, m_ProgLa);
-            for (int i = 0; i < m_EticheteLa.Count; i++) PuneLanga(m_Etichete[i].rt, m_EticheteLa[i]);
+            for (int i = 0; i < m_EticheteLa.Count; i++)
+                if (m_ProgLa != null) PuneLanga(m_Etichete[i].rt, m_EticheteLa[i]);
+                else PePiept(m_Etichete[i].rt, m_EticheteLa[i]);
+        }
+
+        /// <summary>On his own chest: beside him it lay on the one who stands there, and seemed to be his.</summary>
+        void PePiept(RectTransform rt, InLupta l)
+        {
+            var cam = Camera.main;
+            if (cam == null || l == null) return;
+            var b = Cutia(l);
+            var p = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(b.center.x, b.min.y + b.size.y * 0.66f, 0f))));
+            var r = m_Canvas.rect;
+            float w = rt.sizeDelta.x / 2f + 8f;
+            Ui.Pune(rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), rt.sizeDelta, new Vector2(Mathf.Clamp(p.x, r.xMin + w, r.xMax - w), p.y));
         }
 
         /// <summary>The gold point over the one at turn, bobbing: over his bar (and its statuses) on the high line, over his

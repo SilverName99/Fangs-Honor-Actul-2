@@ -616,7 +616,7 @@ namespace FangsHonor.Sat
             var ocolita = BarieraLa(l) == null ? OcolesteBariera(l) : null;
             var prin = ocolita != null && !DeDincolo(ocolita) ? Planifica(l, ocolita) : null;
             if (prin != null)
-                return $"Prin pod: {Durata(prin.sosire - prin.pornire)}\nPe ocoliș: {Durata(p.sosire - p.pornire)}\n<size=85%>Un clic: cele două drumuri.</size>";
+                return $"Pe la pod: {Durata(prin.sosire - prin.pornire)}\nPe ocoliș: {Durata(p.sosire - p.pornire)}\n<size=85%>Un clic: cele două drumuri.</size>";
             string s = $"{Durata(p.sosire - p.pornire)} de drum";
             if (p.Nopti > 0) s += $" · {Cate(p.Nopti, "noapte", "nopți").Replace(' ', '\u00A0')} în tabără";
             return s + "\n<size=85%>Un clic: drumul și rațiile.</size>";

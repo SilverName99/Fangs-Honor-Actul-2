@@ -2,14 +2,18 @@
 
 Cerute de autor pe 13 decembrie 2026: în timp ce grupul merge, sus o să fie o hartă care arată unde e. Ar arăta bine cum iese grupul din pădure sau cum intră în ea, apoi și dintre podiș și câmpie. Autorul a lăsat la Claude ce generează.
 
-**Când intră în joc** (notă din 25 decembrie 2026): scenele de aici au tot trei oameni, cum a cerut autorul pe 16 decembrie, dar pe drumurile din joc merg și Roderick și Bram. Ca să nu dispară cât ține trecerea, rândul `group=` ia aceiași cinci oameni ca în `padure_drum.txt`, apoi scenele se refac.
+**În joc** (făcut, 25 decembrie 2026, pasul V1): când drumul de pe harta sectorului trece dintr-un loc în altul, drumul văzut de aproape trece prin scena de aici, în amândouă sensurile.
+- **Perechile de locuri** sunt în `Surse/Sector7/sector.txt` (`sector_teren=padure>podis|Test_TrecerePadurePodis`). Lanurile n-au o trecere a lor spre pădure și podiș: în locul ei, cea a câmpiei.
+- **Cât de departe începe** (`Calatoria.Treceri`, `DrumulDeAproape.Treceri.cs`): atât de departe de mijloc cât spun orele rămase, deci grupul e la lizieră chiar la ora la care harta schimbă locul. La un loc străbătut în mai puțin de trei ore, între alte două, trece direct prin trecerea dintre vecinii lui.
+- **Când se deschide**: când intri pe drum, după o luptă sau dimineața, sub imaginea taberei, ca să nu se vadă schimbarea; la vedere doar când în aceeași zi vin două hotare.
+- **Oamenii** sunt cei cinci care știu să meargă, ca în `padure_drum.txt`; se văd doar cei din grup.
 
 ## Cum (propus de Claude)
 
 Straturile se schimbă unul câte unul, fiecare cu viteza lui. Așa pădurea se rărește treptat, iar dealurile coboară încet în câmpie.
 - **Cerul și departele** abia se mișcă cu camera, așa că trec încet unul în celălalt cât merge grupul (`fade=`, componenta `ApareCuCamera`).
   - Se schimbă abia cât se rărește pădurea. Departele locului nou urcă de jos cât apare (`urca=`). Cerut de autor: podișul apărea prea devreme și prea sus, „de după copac”.
-  - Între câmpie și lanuri departele e același, dar la lanuri stă cu 1,7 unități mai sus (cerut de autor, 15 decembrie 2026; întâi 2, apoi coborât puțin). Acolo nu se estompează, doar urcă sau coboară încet cât trece imaginea de trecere (`fade=Departe|in|80|140|urca=1.7|muta`).
+  - Între câmpie și lanuri departele e același, dar la lanuri stă cu 1,7 unități mai sus (cerut de autor, 15 decembrie 2026; întâi 2, apoi coborât puțin). Acolo nu se estompează, doar urcă sau coboară încet cât trece imaginea de trecere (`fade=Departe|in|170|230|urca=1.7|muta`).
 - **Mijlocul** are o imagine generată pentru fiecare trecere: liziera, dealurile care coboară, marginea lanului.
 - **Drumul**, la pădure, are o bucată în care rădăcinile și frunzele fac loc ierbii (pentru intrare, întoarsă în oglindă). Câmpia și lanurile au drumul podișului, deci între ele drumul nu se schimbă.
 - **Prim-planul** se schimbă acolo unde nu e nimic.
@@ -37,7 +41,7 @@ Straturile se schimbă unul câte unul, fiecare cu viteza lui. Așa pădurea se 
 
 ## Scenele
 
-Toate au liziera (sau trecerea) la mijlocul ecranului după 110 unități de mers (~49 s). În Play, T grăbește timpul de 4 ori.
+Toate au liziera (sau trecerea) la mijlocul ecranului după 200 de unități de mers (~89 s; numărul e și în `Calatoria.Treceri`): înaintea ei e loc cât mai mult de o zi de drum, ca jocul s-o poată deschide dimineața. O scenă nouă se verifică fără Unity cu `_teste/revizie/runda2/ramuri/ajutoare/ecran_V1/cusaturi.py`.
 
 | Scena | Fișierul |
 |---|---|
@@ -62,8 +66,8 @@ b() { python Tools/fundal/trecere.py "$@"; }
 r() { echo --head 1000 --head-rest $T/$1_Inainte.png --tail 1000 --tail-rest $T/$1_Dupa.png; }
 b $T/Padure_Podis_Mijloc.png $P/Padure_Mijloc.png $SP/trecere_iesire_padure.png $PO/Podis_Mijloc.png --grow 0,90,0 --match-ends 2 $(r Padure_Podis_Mijloc) --fill-bottom 0.8 --fill-with $PO/Podis_Mijloc.png
 b $T/Podis_Padure_Mijloc.png $PO/Podis_Mijloc.png $SP/trecere_intrare_padure.png $P/Padure_Mijloc.png --shifts 0,-64,0 --match-ends 2 $(r Podis_Padure_Mijloc) --fill-bottom 0.8 --fill-with $PO/Podis_Mijloc.png
-b $T/Padure_Podis_Drum.png $P/Padure_Drum.png $SP/trecere_drum.png $PO/Podis_Drum.png --shifts 0,auto,0 --dy 80 --match-ends 2 $(r Padure_Podis_Drum)
-b $T/Podis_Padure_Drum.png $PO/Podis_Drum.png $SP/trecere_drum.png $P/Padure_Drum.png --mirror 2 --shifts 0,auto,0 --dy 80 --match-ends 2 $(r Podis_Padure_Drum)
+b $T/Padure_Podis_Drum_Egal.png $P/Padure_Drum_Egal.png $SP/trecere_drum.png $PO/Podis_Drum.png --shifts 0,auto,0 --dy 80 --match-ends 2 $(r Padure_Podis_Drum_Egal)
+b $T/Podis_Padure_Drum_Egal.png $PO/Podis_Drum.png $SP/trecere_drum.png $P/Padure_Drum_Egal.png --mirror 2 --shifts 0,auto,0 --dy 80 --match-ends 2 $(r Podis_Padure_Drum_Egal)
 b $T/Padure_Podis_PrimPlan.png $P/Padure_PrimPlan.png $PO/Podis_PrimPlan.png --overlap 300 --feather 12 --head 1500 --head-rest $T/Padure_Podis_PrimPlan_Inainte.png --tail 1500 --tail-rest $T/Padure_Podis_PrimPlan_Dupa.png
 b $T/Podis_Padure_PrimPlan.png $PO/Podis_PrimPlan.png $P/Padure_PrimPlan.png --overlap 300 --feather 12 --head 1500 --head-rest $T/Podis_Padure_PrimPlan_Inainte.png --tail 1500 --tail-rest $T/Podis_Padure_PrimPlan_Dupa.png
 b $T/Padure_Campie_Mijloc.png $P/Padure_Mijloc.png $SC/trecere_iesire_padure.png $A/Campie_Mijloc.png --fit 2 --match-ends 2 $(r Padure_Campie_Mijloc) --fill-bottom 0.8 --fill-with $A/Campie_Mijloc.png
@@ -83,6 +87,10 @@ V=Surse/Fundaluri/Trecere/variante; RP="python Tools/fundal/repictare.py lipeste
 $RP $T/Lanuri_Campie_Mijloc_Inainte.png,$T/Lanuri_Campie_Mijloc.png $V/cusatura_nb_lc_1_15dec.png $T/Lanuri_Campie_Mijloc_Inainte.png,$T/Lanuri_Campie_Mijloc.png --x 5780 --rows 600 --masca 5500,6060,690
 $RP $T/Campie_Lanuri_Mijloc.png,$T/Campie_Lanuri_Mijloc_Dupa.png $V/cusatura_nb_cl_1_15dec.png $T/Campie_Lanuri_Mijloc.png,$T/Campie_Lanuri_Mijloc_Dupa.png --x 3530 --rows 600 --masca 3250,3810,690
 $RP $T/Padure_Podis_Mijloc.png $V/bolovan_nb_2_15dec.png $T/Padure_Podis_Mijloc.png --x 2780 --rows 700 --masca 2000,3250,1115
+# la urmă, fâșia palidă de cer rămasă deasupra lanurilor, pe orizont (26 decembrie 2026: se vedea ca o linie albă, zdrențuită);
+# rândurile de dinainte rămân în variante/ (se pun la loc cu --inapoi)
+python Tools/fundal/margine.py $T/Lanuri_Campie_Mijloc.png 2470 3420 --pastreaza $V/margine_lanuri_campie_26dec.png
+python Tools/fundal/margine.py $T/Campie_Lanuri_Mijloc.png 660 1610 --pastreaza $V/margine_campie_lanuri_26dec.png
 # (fâșiile și măștile pentru Nano Banana: aceleași argumente, cu „pregateste piese strip.png mask.png” în loc de „lipeste”)
 ```
 

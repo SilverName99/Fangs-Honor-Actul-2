@@ -4,6 +4,7 @@ cât timp noaptea nu e încă deplină.
 În joc, noaptea vine treptat peste zi (18:30–22) și pleacă la fel (4:30–7:30). Dacă la 21 animalele se mută în imaginea de
 noapte, cele din imaginea de zi s-ar vedea mai departe pe sub ea, la locul vechi; iar dacă sub noapte s-ar pune tot noaptea,
 cerul s-ar stinge de tot într-o clipă. Aici ziua rămâne zi și se mută numai animalele.
+(Din 25 decembrie 2026, noaptea vine la 20:45 și pleacă la 5:15, în două secunde: Assets/Scripts/Lumina/OreleZilei.cs.)
 
     python Tools/img/zi_sub_noapte.py zi.png noapte.png iesire.png --reteta x_sub_noapte.txt
                                       [--devreme noapte_devreme.png --verifica v.jpg]

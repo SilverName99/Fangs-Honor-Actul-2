@@ -19,7 +19,7 @@ Cerut de autor (18 decembrie 2026): interfața din afara luptei (satul, harta se
 - **Dialogul întreg**: chenarul jos, plăcuța cu numele, portretele (personajul în dreapta, Vale în stânga), alegerile (cu derulare peste 3), săgeata „continuă”, medalionul cu fața vorbitorului când replicile stau peste o imagine, ochiul din colțul stânga-jos, care ascunde chenarul ca să se vadă imaginea.
 - **Meniul** cu cele 6 butoane: Continuă, Salvează, Încarcă, Joc nou, Galerie, Opțiuni. Opțiunile: volumele, viteza animațiilor, mărimea cursorului, semnele misiunilor, ecranul complet.
 - **Semnele misiunilor** deasupra personajelor și a locurilor: „!” auriu = misiune nouă, „?” auriu = de predat, „?” gri = în lucru.
-- **Recompensele care urcă pe ecran** (monede, obiecte, încredere), cu verde când primești și roșu când pierzi.
+- **Recompensele care urcă pe ecran** (monede, obiecte, încredere), cu auriu când primești, ca în Actul 1, și roșu când pierzi.
 - **Monedele**: în sate, în sătuc și la Altaris tot se cumpără și se plătește.
 - **Ecranul de magazin și de schimburi** din Actul 1 (două foi de pergament, marfa și rucsacul).
 - **Panoul mic de anunțuri și întrebări** („ești sigur?”), cu butoanele de pergament, nu ferestrele browserului.

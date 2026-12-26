@@ -136,6 +136,7 @@ namespace FangsHonor.Sat
         /// at what is new, if there is anything.</summary>
         public void Arata(bool da, int fila = -1, Grupul.Membru pe = null, string misiune = null)
         {
+            if (!da && Deschis) Noutati.Rasfoita(m_Fila);
             gameObject.SetActive(da);
             Deschisa = da;
             if (!da) return;
@@ -166,6 +167,7 @@ namespace FangsHonor.Sat
         void Fila(int i)
         {
             GataFoaia();
+            if (i != m_Fila && Time.frameCount != m_DinCadrul) Noutati.Rasfoita(m_Fila);   // (not the tab of the last time, when the book opens)
             m_Fila = i;
             if (i != Noutati.Jurnal) m_EtapaCitita = null;
             AsazaSemnele();
@@ -310,6 +312,8 @@ namespace FangsHonor.Sat
             return Mathf.Clamp(68f * (lat - 4f) / Mathf.Max(1f, w), 46f, 68f);
         }
 
+        const float k_DupaSemn = 34f * k_K;   // where a step's words begin, after its tick or its arrow: as the counsel under it (stanga: 34)
+
         void PaginaMisiunii(Col dr, Misiunile.Stare ms, List<Misiunile.Stare> lista, float m)
         {
             var mi = ms.misiune;
@@ -325,10 +329,10 @@ namespace FangsHonor.Sat
             dr.y += 22f * k_K;
             foreach (var p in ms.pasi)
             {
-                if (p.gata) Rand(dr, $"<s>✓ {p.text}</s>", FonturiActul1.Caveat, 36f * m, CernealaStinsa, 1.3f);
+                if (p.gata) Rand(dr, $"✓<indent={k_DupaSemn:0}px><s>{p.text}</s>", FonturiActul1.Caveat, 36f * m, CernealaStinsa, 1.3f);
                 else if (p.acum)
                 {
-                    Rand(dr, $"▸ {p.text}", FonturiActul1.Caveat, 37f * m, Cerneala, 1.25f, gros: true);
+                    Rand(dr, $"▸<indent={k_DupaSemn:0}px>{p.text}", FonturiActul1.Caveat, 37f * m, Cerneala, 1.25f, gros: true);
                     if (!string.IsNullOrEmpty(p.sfat)) Rand(dr, p.sfat, FonturiActul1.Caveat, 32f * Mathf.Max(m, 0.9f), CernealaMaro, 1.3f, sus: 2f, stanga: 34f);
                     if (!string.IsNullOrEmpty(p.ajutor)) Rand(dr, p.ajutor, FonturiActul1.Caveat, 32f * Mathf.Max(m, 0.9f), CernealaStinsa, 1.3f, sus: 8f, stanga: 34f);
                     if (m_PeHarta != null && LoculMisiunii.Al(ms) != null)

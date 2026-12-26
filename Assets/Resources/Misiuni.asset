@@ -161,7 +161,7 @@ MonoBehaviour:
         text: "Am str\xE2ns ra\u021Bii pentru drum."
       sfat:
       - cere: 
-        text: "Pe la pod ne trebuie cam {trebuie}, cu o zi de rezerv\u0103. Pe ocoli\u0219, cam {ocolis}. Mama coace diminea\u021Ba, p\xE2n\u0103 la unsprezece, iar ap\u0103 e \xEEn butoiul din buc\u0103t\u0103rie. Fermierul Issem pl\u0103te\u0219te munca \xEEn merinde, morarul, \xEEn monede. A r\u0103mas ceva \u0219i sub prelata de la poart\u0103."
+        text: "At\xE2t ajunge pe la pod. Pe ocoli\u0219 ne trebuie cam {ocolis}. Mama coace diminea\u021Ba, p\xE2n\u0103 la unsprezece, iar ap\u0103 e \xEEn butoiul din buc\u0103t\u0103rie. Fermierul Issem pl\u0103te\u0219te munca \xEEn merinde, morarul, \xEEn monede. A r\u0103mas ceva \u0219i sub prelata de la poart\u0103."
       ajutor:
       - cere: 
         text: "Ra\u021Biile se fac \xEEn Inventar (I)."
@@ -227,7 +227,7 @@ MonoBehaviour:
       - cere: semn=pod_liber
         text: "Podul e liber. Pe drumul mare sunt cam trei zile \u0219i jum\u0103tate din Baum."
       - cere: 
-        text: "Pe la pod, peste orcii care \xEEl \u021Bin, sunt cam trei zile \u0219i jum\u0103tate. Pe ocoli\u0219, cam zece."
+        text: "Din Baum, pe la pod, peste orcii care \xEEl \u021Bin, sunt cam trei zile \u0219i jum\u0103tate. Pe ocoli\u0219, cam zece."
       ajutor: []
       unde:
       - cere: stare=@merge

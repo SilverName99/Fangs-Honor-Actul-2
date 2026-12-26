@@ -101,8 +101,9 @@ namespace FangsHonor.Sat
                 lat[i] = i == care ? k_Zona : Mathf.Max(Tava.Potrivit(Poza(f, false), 0f, 0f, 460f, inalt * Statura(f)).width, ingust ? 200f : 300f);
             }
             float pana = care == n - 1 ? 1748f : ingust ? 1880f : 1790f;   // (in the corner hangs the cloth sign)
-            m_Golul = (pana - 22f - lat.Sum()) / Mathf.Max(1, n - 1);
-            float x = n > 1 ? 22f : (1920f - k_Zona) / 2f;
+            // (two or three of them: near one another, in the middle, not each at an end of the screen)
+            m_Golul = Mathf.Min(110f, (pana - 22f - lat.Sum()) / Mathf.Max(1, n - 1));
+            float tot = lat.Sum() + m_Golul * (n - 1), x = Mathf.Min((1920f - tot) / 2f, pana - tot);
             var corpuri = Tava.Zona(m_Tava.spate, "Oamenii");
             for (int i = 0; i < n; i++)
             {

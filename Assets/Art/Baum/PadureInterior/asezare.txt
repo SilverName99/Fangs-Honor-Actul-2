@@ -5,4 +5,4 @@ feriga_stanga|0.00|790.00|1.0000
 feriga_stanga_noapte|0.00|790.00|1.0000
 fundal|0.00|0.00|1.0000
 fundal_noapte|0.00|0.00|1.0000
-contur_vanatoare|719.94|519.98|2.0000
+contur_vanatoare|770.05|519.98|2.0000

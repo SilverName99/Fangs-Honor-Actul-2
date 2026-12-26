@@ -119,11 +119,10 @@ MonoBehaviour:
   stareGarda: {fileID: 21300000, guid: da62631230fecff4a9850661825334f7, type: 3}
   stareMarcat: {fileID: 21300000, guid: fb4cd8c7d5c05ed4fb19b84ea78b45ad, type: 3}
   stareIncurajat: {fileID: 21300000, guid: ceb08c5f7eafd394496b768550b1a851, type: 3}
-  starePrinsInSomn: {fileID: 21300000, guid: 23692694f0fdda84ead034a8dc677f19, type: 3}
   stareFlamand: {fileID: 21300000, guid: e21a0b2bf0e5e084b85c2fa30b22d5f7, type: 3}
   stareRanaGrea: {fileID: 21300000, guid: 2f9575874ad5d574d99204da86130811, type: 3}
-  stareRiposta: {fileID: 21300000, guid: 8e50bdb225925514db95b8ddfe242b96, type: 3}
-  stareAtac: {fileID: 21300000, guid: 77ef5d1b95004fd41a7e91e555dfb9ef, type: 3}
+  stareRiposta: {fileID: 21300000, guid: 87da52ee44ad6094193c601cff0e3133, type: 3}
+  stareAtac: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
   stareOrbit: {fileID: 21300000, guid: f5dee47ef640f2544b0052a03acc7544, type: 3}
   stareScutLumina: {fileID: 21300000, guid: a24326ea9990d4440bdf9d8dbcbb2291, type: 3}
   stareZid: {fileID: 21300000, guid: 4f4f6b0503320824599913b7726ee0b5, type: 3}

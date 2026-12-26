@@ -64,7 +64,7 @@ python Tools/rig/rig_anim.py cifre Surse/Roderick/roderick_mers_walk.txt --anim 
 python Tools/rig/rig_anim.py cifre Surse/Bram/bram_mers_walk.txt --anim Assets/Art/Personaje/Bram/Bram_Mers.anim
 ```
 
-`PumnBuilder` nu se rulează pentru ei: n-au desenul pumnului pe torță.
+La sfârșit, pentru Bram, și `PumnBuilder.Build` cu `Surse/Bram/bram_torta.txt` (pumnul pe torță, 25 decembrie 2026). Roderick n-are desenul pumnului.
 
 ## 3. Scena de probă
 
@@ -106,7 +106,7 @@ for f in Padure/padure Campie/campie Lanuri/lanuri Podis/podis; do
 done
 ```
 
-`FundalBuilder` trebuie să spună `group: 5 x …`, `12.9 units from first to last` și `torch in Vale 1's fist; torch in Finn_Drum 3's fist`. Scenele n-au în ele nimic în afară de ce face unealta (ultima schimbare, 17 decembrie, tot din ea), deci refacerea nu pierde nimic.
+`FundalBuilder` trebuie să spună `group: 5 x …`, `12.9 units from first to last` și `torch in Vale 1's fist; torch in Finn_Drum 3's fist; torch in Bram_Drum 5's fist`. Scenele n-au în ele nimic în afară de ce face unealta (ultima schimbare, 17 decembrie, tot din ea), deci refacerea nu pierde nimic.
 
 Codul (4) și scenele (5) merg împreună: cu scenele noi și codul vechi, ar merge toți cinci, mereu. Cele opt `Test_Trecere*`, `Test_ElianMers` și `Test_FinnMers` rămân cu trei, cum a cerut autorul pe 16 decembrie. Dacă trecerile intră în călătorie, au nevoie și ele de cei cinci (`Surse/Fundaluri/Trecere/README.md`).
 
@@ -126,7 +126,7 @@ Codul (4) și scenele (5) merg împreună: cu scenele noi și codul vechi, ar me
 
 **Al șaselea** (grupul are cel mult șase): când va avea desen de drum, prefabul lui se adaugă la sfârșitul rândului `group=`, cu 6 în loc de 5. Codul rămâne. Cineva fără desen de drum e sărit.
 
-**Torțele, noaptea:** tot Vale și Finn (`torches=1,3`, cu pumnii lor). Roderick merge lângă Finn, deci e luminat; Bram, ultimul, merge în penumbră, ca ultimii doi din `_teste/torte/drum_noapte.png`. O torță în mâna lui Bram ar cere pumnul desenat (`Tools/img/pumn_torta.py`, `PumnBuilder`): **de hotărât**.
+**Torțele, noaptea:** Vale, Finn și, din 25 decembrie 2026, Bram (`torches=1,3,5`, cu pumnii lor). Roderick merge lângă Finn, deci e luminat; Bram, ultimul, mergea în penumbră. Cum arată: `planse/grup_noaptea.jpg`.
 
 ## 7. Proba în joc
 
@@ -147,7 +147,7 @@ De probat, fiecare de la un Play nou:
 1. **Trei** (fără cele două rânduri cu `Grup`): ca azi, Roderick și Bram nu se văd.
 2. **Patru** (doar Bram): el stă pe al patrulea loc, fără gol înaintea lui.
 3. **Cinci**: ca în `planse/grup_pe_drum.jpg`; la un eveniment se opresc toți, apoi pornesc toți.
-4. **Noaptea**: în scena de probă, tasta 4 (în joc, alegerea de seară de a merge mai departe prin întuneric): torțele lui Vale și Finn; cum se vede Bram.
+4. **Noaptea**: în scena de probă, tasta 4 (în joc, alegerea de seară de a merge mai departe prin întuneric): torțele lui Vale, Finn și Bram.
 5. **Sosirea la sătuc**: în locul celor două rânduri cu `Grup`, cei doi vin ca din discuție: `$U --file $T/SosireTest.cs --entry SosireTest.DaSiCap --args '["grup=+Roderick@satuc,+Bram@satuc", "vin_amandoi", 200]'` (`Grup` îi ia fără „până la sătuc”, deci n-ar mai pleca). Apoi, pe drum, `SosireTest.Sari` cu `[0.4]`: la sosire cei doi pleacă din grup, iar la drumul următor merg iar trei.
 
 ## 8. De știut

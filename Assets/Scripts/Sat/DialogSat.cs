@@ -34,7 +34,7 @@ namespace FangsHonor.Sat
 
         static DialogSat s_Activ;
         [Uitat("shapes drawn by the code")] static Forme s_FormeCache;
-        static Forme s_Forme => s_FormeCache ??= new Forme();
+        static Forme s_Forme => s_FormeCache != null && s_FormeCache.disc != null ? s_FormeCache : s_FormeCache = new Forme();   // (as Pergament.Forme: the pictures go with a Play)
 
         public static bool Deschis => s_Activ != null;
 
@@ -257,9 +257,10 @@ namespace FangsHonor.Sat
             // the screen's buttons, the way back and the clock hide while one talks (Act 1)
             m_Ui.AscundeHud(true);
 
-            // what was received, rising over the frame (on the village's canvas: it outlives the talk)
+            // what was received, rising between the two who talk, where it did in Act 1: at 38% of the height, over the frame
+            // however many answers it has (on the village's canvas: it outlives the talk)
             m_Castiguri = Ui.Nou("Primite", m_Ui.Panza);
-            Ui.Pune(m_Castiguri, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(900f, 200f), new Vector2(0f, 30f + 430f * k + 70f));
+            Ui.Pune(m_Castiguri, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(900f, 200f), new Vector2(0f, m_Ui.Panza.rect.height * 0.62f - k_Poza / 2f));
             m_Castiguri.gameObject.AddComponent<Urcare>();
         }
 
@@ -336,7 +337,6 @@ namespace FangsHonor.Sat
             Costurile();
             float h = Mathf.Max(430f * k, y + hLista + 34f);
             m_Caseta.sizeDelta = new Vector2(k_Latime, h);
-            m_Castiguri.anchoredPosition = new Vector2(0f, 30f + h + 60f);
             m_Sageata.gameObject.SetActive(m_Alegeri.Count == 0 && m_P.dialogSageata != null);
         }
 
@@ -504,24 +504,73 @@ namespace FangsHonor.Sat
             return string.IsNullOrEmpty(vorba) ? null : vorba;
         }
 
+        // Act 1's sizes and colours (its joc.js, "arataCastiguri", and stil.css, ".castiguri"): the picture, what is between it and its
+        // number, and between two things
+        const float k_Poza = 72f, k_LaPoza = 10f, k_Intre = 42f;
+        static readonly Color k_Castig = new Color(1f, 0.878f, 0.541f), k_Pierdere = new Color(1f, 0.478f, 0.416f);
+
+        // As in Act 1: the number, large, and the thing's own picture after it, all on one row, what came before what went; the same
+        // thing twice in a talk is one number. What has no picture (somebody who joins, a map, the hours) in words, over that row
         void SpunePrimite()
         {
             if (m_Primite.Count == 0) return;
-            m_Castiguri.GetComponent<Urcare>().FaLoc(m_Primite.Count * 34f);
+            var urcare = m_Castiguri.GetComponent<Urcare>();
+            var font = FonturiActul1.GeorgiaBold(m_Tema.font);
+            var lucruri = new List<(Sprite poza, int cate)>();
+            foreach (var p in m_Primite.ToList())
+            {
+                var g = System.Text.RegularExpressions.Regex.Match(p.text, @"^[+−](\d+) (?:de )?(.+)$");
+                var poza = g.Success ? Poza(g.Groups[2].Value) : null;
+                if (poza == null) continue;
+                m_Primite.Remove(p);
+                int cate = int.Parse(g.Groups[1].Value) * (p.bine ? 1 : -1), i = lucruri.FindIndex(l => l.poza == poza);
+                if (i < 0) lucruri.Add((poza, cate));
+                else lucruri[i] = (poza, lucruri[i].cate + cate);
+            }
+            var numere = new List<TextMeshProUGUI>();
+            float lat = 0f;
+            foreach (var (poza, cate) in lucruri.Where(l => l.cate != 0).OrderBy(l => l.cate > 0 ? 0 : 1))
+            {
+                if (lat > 0f) lat += k_Intre;
+                var n = Ui.Umbra(Ui.Text("Primit", m_Castiguri, $"{(cate > 0 ? "+" : "−")}{Mathf.Abs(cate)}", 54f, cate > 0 ? k_Castig : k_Pierdere, TextAlignmentOptions.MidlineLeft, font));
+                n.textWrappingMode = TextWrappingModes.NoWrap;
+                float w = n.GetPreferredValues(n.text, 1000f, 100f).x;
+                Ui.Pune(n.rectTransform, new Vector2(0.5f, 0f), Vector2.zero, new Vector2(w, k_Poza), new Vector2(lat, 0f));
+                var im = Ui.Imagine("Poza", n.rectTransform, poza);
+                im.preserveAspect = true;
+                im.raycastTarget = false;
+                Ui.Pune(im.rectTransform, new Vector2(1f, 0.5f), new Vector2(0f, 0.5f), new Vector2(k_Poza, k_Poza), new Vector2(k_LaPoza, 0f));
+                lat += w + k_LaPoza + k_Poza;
+                numere.Add(n);
+            }
+            float rand = numere.Count > 0 ? k_Poza + 8f : 0f, mic = Mathf.Min(1f, 740f / Mathf.Max(1f, lat));   // (five things: smaller, still between the two faces)
+            urcare.FaLoc(rand + m_Primite.Count * 38f);
+            foreach (var n in numere)
+            {
+                n.rectTransform.anchoredPosition = new Vector2((n.rectTransform.anchoredPosition.x - lat / 2f) * mic, 0f);
+                n.rectTransform.localScale = Vector3.one * mic;
+                urcare.Adauga(n);
+            }
             for (int i = 0; i < m_Primite.Count; i++)
             {
                 var (text, bine) = m_Primite[i];
-                var t = Ui.Umbra(Ui.Text("Primit", m_Castiguri, text, 26f, bine ? new Color(0.75f, 1f, 0.6f) : new Color(1f, 0.6f, 0.5f), TextAlignmentOptions.Center, m_Tema.FontTitlu));
+                // (the hours, the convoy's days and who stays at home are no loss: in the talk's own cream)
+                var t = Ui.Umbra(Ui.Text("Primit", m_Castiguri, text, 29f, bine ? k_Castig : text.StartsWith("−") || text.Contains("mai puțină") ? k_Pierdere : Crem, TextAlignmentOptions.Center, font));
                 // (a long row is set smaller, between the two who talk: the convoy's went over both faces)
                 t.textWrappingMode = TextWrappingModes.NoWrap;
                 t.enableAutoSizing = true;
-                t.fontSizeMax = 26f;
+                t.fontSizeMax = 29f;
                 t.fontSizeMin = 19f;
-                Ui.Pune(t.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(620f, 36f), new Vector2(0f, i * 34f));
-                m_Castiguri.GetComponent<Urcare>().Adauga(t);
+                Ui.Pune(t.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(680f, 40f), new Vector2(0f, rand + i * 38f));
+                urcare.Adauga(t);
             }
             m_Primite.Clear();
         }
+
+        // the picture of what a line of Calatoria.Aplica names ("pâine", "monede"); null: it has none
+        Sprite Poza(string nume) =>
+            nume.StartsWith("moned") ? m_Tema.iconMonede : nume.StartsWith("rați") ? Rucsacul.Icon("ratii")
+            : Ratia.Lucruri.FirstOrDefault(l => l.nume == nume)?.Imagine is { } lucru ? lucru : Rucsacul.Icon("obiect:" + nume);
 
         /// <summary>The texts of what was received rise and fade; the holder goes when they are all gone.</summary>
         class Urcare : MonoBehaviour
@@ -556,7 +605,7 @@ namespace FangsHonor.Sat
                 {
                     var x = m_T[i];
                     x.s += Time.unscaledDeltaTime;
-                    if (x.t == null || x.s >= 2.6f)
+                    if (x.t == null || x.s >= 3.2f)
                     {
                         if (x.t != null) Destroy(x.t.gameObject);
                         m_T.RemoveAt(i);
@@ -565,8 +614,9 @@ namespace FangsHonor.Sat
                     x.urca = Mathf.Lerp(x.urca, x.peste, 1f - Mathf.Exp(-22f * Time.unscaledDeltaTime));
                     x.t.rectTransform.anchoredPosition = x.start + new Vector2(0f, x.s * 22f + x.urca);
                     var c = x.t.color;
-                    c.a = x.s < 1.8f ? 1f : 1f - (x.s - 1.8f) / 0.8f;
+                    c.a = Mathf.Min(1f, x.s / 0.2f, (3.2f - x.s) / 0.95f);   // (Act 1's 3.2 seconds)
                     x.t.color = c;
+                    foreach (var im in x.t.GetComponentsInChildren<Image>()) im.color = new Color(1f, 1f, 1f, c.a);
                 }
                 if (m_T.Count == 0 && s_Activ == null) Destroy(gameObject);
             }

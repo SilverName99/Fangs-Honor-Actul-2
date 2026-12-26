@@ -16,7 +16,7 @@ namespace FangsHonor.Sat
     /// slower, then on the map again. Here are the way, how many hours of it are walked and which night's stop comes
     /// next; the hour itself is the scene's (MomentulZilei), handed over at each change of scene.
     /// </summary>
-    public static class Calatoria
+    public static partial class Calatoria
     {
         /// <summary>The way being walked (null = none).</summary>
         [field: Salvat] public static HartaSectorului.Plan Plan { get; private set; }
@@ -362,8 +362,9 @@ namespace FangsHonor.Sat
             SceneManager.LoadScene(scena);
         }
 
-        /// <summary>The road seen up close for the land the group walks through now (null = none).</summary>
-        public static string ScenaDrumului => Teren != null && Drumuri.TryGetValue(Teren, out var s) ? s : null;
+        /// <summary>The road seen up close where the group is now, when it is opened there: the land's, or the passage between two
+        /// (null = none).</summary>
+        public static string ScenaDrumului => Plan == null ? null : new Treceri(Plan).Scena(Mers, null);
 
         /// <summary>Back to the sector's map (the walk goes on there).</summary>
         public static void InapoiPeHarta()
@@ -604,15 +605,17 @@ namespace FangsHonor.Sat
             else if (!plata && chei.Any(kv => kv.Key == "primiti" || (kv.Key == "ratii" || kv.Key == "monede" || kv.Key == "viata") && Numar(kv.Value) > 0f
                                               || kv.Key == "obiect" && kv.Value.Contains("+"))) c.Add("+ ?");
             if (!string.IsNullOrEmpty(o.pret)) c.AddRange(o.pret.Split('|').Select(CuRatiileDeAcum));
-            return c;
+            return c.Select(CuRatiileDeAcum).ToList();
         }
 
-        // "−3 rații (ai 0)", written when the panel was made, by how many there are now: some may have been made since, in the
-        // backpack opened over it
+        // "−3 rații (ai 0)", "−5 monede (ai 2)": where there are too few, how many. A price written when the panel was made goes by how
+        // many there are now: some may have been made since, in the backpack opened over it
         static string CuRatiileDeAcum(string pret)
         {
-            var m = System.Text.RegularExpressions.Regex.Match(pret, @"^−(\d+) (?:de )?rați");
-            return m.Success ? HartaSectorului.PretRatii(int.Parse(m.Groups[1].Value)) : pret;
+            var m = System.Text.RegularExpressions.Regex.Match(pret, @"^−(\d+) (?:de )?(rați|moned)");
+            if (!m.Success) return pret;
+            int cate = int.Parse(m.Groups[1].Value);
+            return m.Groups[2].Value == "rați" ? HartaSectorului.PretRatii(cate) : $"−{HartaSectorului.Cate(cate, "monedă", "monede")}{(cate > Grupul.Monede ? $" (ai {Grupul.Monede})" : "")}";
         }
 
         /// <summary>What an option takes, in numbers (the hours, the rations, the coins), as its price says it: of what it brings,
@@ -935,7 +938,7 @@ namespace FangsHonor.Sat
         static (string, string, string) PrimaPregatire()
         {
             Povestea.Pune(k_SemnPregatire);
-            return ("Lovitură pregătită", "Cade abia la tura lui, peste cei cu inel roșu. Până atunci poți pleca de acolo, te poți apăra sau îl poți opri.", "Mai departe");
+            return ("Lovitură pregătită", "Vine abia la tura lui următoare, peste cei cu inel roșu. Până atunci îi poți muta sau apăra.\n<i>O amână „Lovitura cu scutul” a lui Vale. O strică „Lumina orbitoare” a Fratelui Elian.</i>", "Mai departe");
         }
 
         // at the bridge, those at the barrier are down: what fell stays fallen, however the fight goes on, and what they had
@@ -944,7 +947,7 @@ namespace FangsHonor.Sat
         {
             Povestea.Pune(TextePod.SemnBariera);
             var luat = Prada.Da(Prada.Bariera);
-            JurnalulDrumului.Scrie($"{TextePod.JurnalBariera} Am luat {luat.Vorbe}.");
+            JurnalulDrumului.Scrie($"{TextePod.JurnalBariera} Prada: {luat.Vorbe}.");
             return $"Prada: {string.Join(" · ", luat.lucruri.Select(x => x.text))}" + (luat.incape ? "" : "\nNu încape tot în rucsac: hotărăști după luptă ce lași.");
         }
 
@@ -992,7 +995,7 @@ namespace FangsHonor.Sat
                 var luat = Prada.Da(Prada.Fara(s_Prada, r.fugiti));   // as far as it fits; the rest waits ("N-ai loc pentru…")
                 r.prada.AddRange(luat.lucruri);
                 if (!luat.incape) r.notaPrada = "Nu încape tot în rucsac. Hotărăști îndată ce lași.";
-                string prada = luat.lucruri.Count > 0 ? $" Am luat {luat.Vorbe}." : "";
+                string prada = luat.lucruri.Count > 0 ? $" Prada: {luat.Vorbe}." : "";   // (not "am luat": some of it may be left there)
                 if (noaptea)
                 {
                     ora = s_ZoriNoptii;
@@ -1077,8 +1080,8 @@ namespace FangsHonor.Sat
             string invatat = victorie ? LectiaLuiRoderick.DupaVictorie() : null;
             if (invatat != null)
             {
+                invatat += $"\n<i>{LectiaLuiRoderick.Invatat}</i>";
                 Rezultat = Rezultat != null ? Rezultat + "\n\n" + invatat : invatat;
-                r.text += $"\n<i>{LectiaLuiRoderick.Invatat}</i>";
             }
             // it is dawn, or the bridge has fallen, or only its barrier: a moment to keep, once back on the map or the road (with
             // this news still to be read)

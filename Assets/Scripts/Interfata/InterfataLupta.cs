@@ -439,13 +439,14 @@ namespace FangsHonor.Interfata
                 m_CateText.Add(t);
                 m_Buline.Add(bul);
                 var m = LaMouse.Pe(slot.gameObject);
-                m.intra = () => ArataCarte(o.nume, o.descriere + (Selectat != null && Selectat.aliat ? $"\n<i>Pentru {Selectat.Nume}. Un clic pe alt aliat îl alege pe el.</i>" : "") + $"\n<i>Rămase: {cateObiecte[k]}.</i>", slot.rectTransform, 10f);
+                m.intra = () => ArataCarte(o.nume, o.descriere + (Selectat != null && Selectat.aliat ? $"\n<i>Pentru {Selectat.Nume}. Un clic pe alt aliat îl alege pe el.</i>" : "") + "\n<i>Unul pe tură, înaintea abilității.</i>", slot.rectTransform, 10f);
                 m.iese = AscundeCarte;
                 m.clic = () => { if (m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0) laObiect?.Invoke(k); };
                 m.poate = () => m_AlJucatorului && !m_Intunecat && cateObiecte[k] > 0 && !ObiectFolosit && !LuptaPeRunde.FaraObiecte;   // (lit on the shelf)
             }
-            // their rule, on a strip of parchment on the panel's rim over the shelf (accepted by the author: one item a turn,
-            // before the ability; after one is used the shelf dims till the next turn of ours)
+            // what there is to say of them, on a strip of parchment on the panel's rim over the shelf: whom they are for, when it is not
+            // the one at turn, or that this turn's one is used (accepted by the author: one item a turn, before the ability; after one
+            // is used the shelf dims till the next turn of ours)
             m_SemnObiecte = Hartie("Un obiect pe tura", m_Panou, new Rect(0.12f, 0.45f, 0.76f, 0.07f));
             Ui.Pune(m_SemnObiecte, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(338f, 26f), new Vector2(1525f, 267f));
             m_SemnObiecteText = Ui.Cerneala(Ui.Text("Text", m_SemnObiecte, "", 15f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font)), 0.06f);
@@ -1011,7 +1012,7 @@ namespace FangsHonor.Interfata
             m_Jos.alpha = 1f;   // hidden, it slides down out of the screen as the camera rises (see Update), never leaving a gap
             m_Jos.blocksRaycasts = !m_Ascuns;
             m_PanouUmbra.enabled = m_Intunecat;
-            m_ButonAscunde.gameObject.SetActive(!m_Intunecat && !nimeni);
+            m_ButonAscunde.gameObject.SetActive(!m_Intunecat && !nimeni && !m_DinCarte);
             m_ButonAscunde.color = m_PesteOchi ? new Color(1f, 0.92f, 0.75f, 1f)
                                  : new Color(1f, 1f, 1f, m_Ascuns ? 0.45f : 1f);   // faint while the rest is hidden
             ColoreazaCartea();
@@ -1046,6 +1047,7 @@ namespace FangsHonor.Interfata
             m_Abilitati.blocksRaycasts = abil || m_Aseaza;
             m_Info.text = areCr && !m_AlJucatorului && !m_Intunecat && m_Atacul == null ? m_Face : "";
             var (indemn, muta) = abil ? Indemnul(cr) : (m_Aseaza ? CateMerg() : null, false);
+            if (abil && indemn == null && c != cr) indemn = $"La rând: {cr.Nume}";   // (the portrait is another's: the abilities are still his)
             if (abil && m_CeFace != null) indemn = m_CeFace();   // the button under the mouse has the line; what stood there comes back after
             m_Indemn.gameObject.SetActive(indemn != null);
             if (indemn != null) m_IndemnText.text = indemn;
@@ -1059,9 +1061,11 @@ namespace FangsHonor.Interfata
                 m_IcoAbil[i].color = poate ? Color.white : new Color(0.35f, 0.33f, 0.32f, 1f);
                 m_ButAbil[i].color = a != null && a == m_Aleasa ? new Color(1f, 0.95f, 0.75f) : poate ? Color.white : new Color(0.6f, 0.55f, 0.5f);
             }
-            m_SemnObiecte.gameObject.SetActive(abil);
-            if (abil) m_SemnObiecteText.text = LuptaPeRunde.FaraObiecte ? "La lecție, fără obiecte"
-                                             : ObiectFolosit ? "Un obiect pe tură: folosit" : "Obiecte: unul pe tură, înaintea abilității";
+            // (only when there is something to say of them now: the rule itself is on each one's card)
+            bool deSpus = abil && (LuptaPeRunde.FaraObiecte || ObiectFolosit || c != cr);
+            m_SemnObiecte.gameObject.SetActive(deSpus);
+            if (deSpus) m_SemnObiecteText.text = LuptaPeRunde.FaraObiecte ? "La lecție, fără obiecte"
+                                               : ObiectFolosit ? "Un obiect pe tură: folosit" : $"Obiectele: pentru {c.Nume}";
             bool raft = abil && !ObiectFolosit && !LuptaPeRunde.FaraObiecte;   // an item can be used now
             for (int i = 0; i < m_CateText.Count; i++)
             {

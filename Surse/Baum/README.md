@@ -44,7 +44,12 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   ea. Ambele sunt puse exact peste piesa veche, cu `Tools/img/aliniaza.py`.
 - **Noaptea** se văd imaginile de noapte ale Actului 1. Unele erau mutate cu câțiva pixeli (casa cu 7, fierăria și
   ferma cu 4), așa că `sat_imagini.py` le pune acum exact peste cele de zi. Seara, lumina 2D colorează ziua cum o
-  colora Actul 1 (#ffd7bc).
+  colora Actul 1 (#ffd7bc pe ecran; în `momente.txt` e scrisă #ffaf82, cum o cere spațiul liniar).
+- **Orele luminii** (25 decembrie 2026) sunt într-un singur loc, pentru sate, hărți, drum și luptele lui:
+  `Assets/Scripts/Lumina/OreleZilei.cs`. Amiaza ține până la 16, seara e întreagă la 18:30, apoi se întunecă. Imaginile
+  de noapte vin la 20:45, în două secunde, peste ziua deja întunecată (`amurg=` din `momente.txt`), și pleacă la 5:15;
+  înainte se topeau ore întregi una peste alta și se vedeau și soarele, și luna. În camere nu e amurg: rămâne lumina
+  serii până vine noaptea, iar unde nu e imagine de noapte (sala tavernei), toată noaptea, ca în Actul 1.
 - **Viața** (Claude, cu mână liberă):
   - fum din coșul casei lui Vale, al tavernei și al fierăriei (aceasta are fum mai închis, cu scântei);
   - ferestrele se aprind pe rând seara și se sting pe rând noaptea, cu forma geamurilor luate din imaginea de noapte. Niciuna nu arde după ultima ei oră (25 decembrie 2026: un felinar rămânea aprins peste imaginea deja stinsă);
@@ -102,6 +107,10 @@ Scena se face alături de cea deschisă în Editor și se închide după salvare
   cenușie, ceață care plutește peste sat, ploaie oblică și stropi pe pământ când toarnă. Se vede afară (harta,
   curtea), nu în camere și nici sub șopronul bucătăriei. Pe ploaie și ceață nu zboară păsările, nu se văd norii și nici
   razele de soare din camere, licuricii dispar, iar găinile intră. Sunetul ploii așteaptă sunetele noi.
+  Din 25 decembrie 2026, cerul se acoperă și el: un petic de nori tăiat după copaci și acoperișuri (`cer_ploaie.png` în
+  dosarul fiecărui loc cu cer, din `nori.txt`, cu `Tools/img/nori_pe_cer.py`; `cer_ploaie_noapte.png` la cele șase al
+  căror tablou de noapte are alți copaci, `cer_ploaie_vz1.png` la câmpuri și la fierărie, care au alt tablou cât se
+  lucrează), lumina de afară e mai rece, iar noaptea ceața și ploaia iau culoarea nopții (o spălau în gri).
 - **Scena deschisă**: dacă autorul are `Baum.unity` deschisă (și salvată), `SatBuilder` o face din nou în locul ei.
 
 ## După ce a încercat casa (18 decembrie 2026)

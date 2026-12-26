@@ -13,10 +13,10 @@ leaning --angle degrees (Unity's z: minus leans the top forward, to the right), 
 up. A square around the hand, --scale times larger: <prefix>_compus.png, the mask of the hand (white = to redraw):
 <prefix>_masca.png, and <prefix>.json (the square, the grip, the angle).
 
-extrage: the model's answer (the same square, any size) brought back to the drawing's pixels, taken off the grey (alpha
-from the distance to grey, the colour as if over grey), kept only inside the mask (its edge faded over a few px): the
-fist with the bit of handle it holds, <fist.png>, cropped, and <fist>.json with where it lies on the drawing's canvas
-(left, top) and the hand bone's head and tail, for the game to put it on the hand. It does not go up the forearm: past
+extrage: the model's answer (the same square, any size) taken off the grey (de_pe_gri.py), brought back to the drawing's
+pixels, kept only inside the mask (its edge faded over a few px): the fist with the bit of handle it holds, <fist.png>,
+cropped, and <fist>.json with where it lies on the drawing's canvas (left, top; it may go past the canvas) and the hand
+bone's head and tail, for the game to put it on the hand. It does not go up the forearm: past
 the wrist's bending band (--wrist px, the arm piece's radius at the wrist in the rig) it fades out, since the fist turns
 with the hand and the forearm with its own bone.
 """
@@ -28,7 +28,8 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-GREY = np.array([127.5, 127.5, 127.5])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from de_pe_gri import de_pe_gri, micsoreaza
 
 
 def pregateste(a):
@@ -54,33 +55,28 @@ def pregateste(a):
     piv = np.array([stick.width / 2, stick.height * (1 - a.sub)])
     big.alpha_composite(stick, tuple(np.round(c - piv).astype(int)))
     big = big.rotate(a.angle, resample=Image.BICUBIC, center=tuple(c))   # PIL turns anticlockwise: Unity's z, y down
-    ox, oy = np.round(grip - c).astype(int)   # the pivot onto the grip (placed on a padded canvas: it may stick out)
-    full = Image.new("RGBA", (W + big.width * 2, H + big.height * 2), (0, 0, 0, 0))
-    full.alpha_composite(big, (ox + big.width, oy + big.height))
-    layer = full.crop((big.width, big.height, big.width + W, big.height + H))
 
-    # the square around the hand
+    # the square around the hand, on a canvas padded all round: a hand at the drawing's edge (Bram's) has the whole handle and
+    # the whole mask, where they go past it
     mid = (head + tail) / 2
     half = 1.35 * L
     box = [int(mid[0] - half), int(mid[1] - half), int(mid[0] + half), int(mid[1] + half)]
-    grey = Image.new("RGBA", (W, H), (128, 128, 128, 255))
-    grey.alpha_composite(canvas)
-    grey.alpha_composite(layer)
-    pad = Image.new("RGB", (W + 4 * int(half), H + 4 * int(half)), (128, 128, 128))
-    pad.paste(grey.convert("RGB"), (2 * int(half), 2 * int(half)))
-    sq = pad.crop(tuple(v + 2 * int(half) for v in box))
+    P = 2 * int(half) + big.width
+    pad = Image.new("RGBA", (W + 2 * P, H + 2 * P), (128, 128, 128, 255))
+    pad.alpha_composite(canvas, (P, P))
+    ox, oy = np.round(grip - c).astype(int)   # the pivot onto the grip
+    pad.alpha_composite(big, (P + int(ox), P + int(oy)))
+    sq = pad.convert("RGB").crop(tuple(v + P for v in box))
 
     # the mask: a capsule over the hand, from a little before the wrist to past the fingertips
-    m = Image.new("L", (W, H), 0)
+    m = Image.new("L", pad.size, 0)
     d = ImageDraw.Draw(m)
     u = (tail - head) / L
     p0, p1, r = head - 0.18 * L * u, tail + 0.25 * L * u, 0.55 * L
     for t in np.linspace(0, 1, 40):
-        q = p0 + t * (p1 - p0)
+        q = p0 + t * (p1 - p0) + P
         d.ellipse([q[0] - r, q[1] - r, q[0] + r, q[1] + r], fill=255)
-    mpad = Image.new("L", pad.size, 0)
-    mpad.paste(m, (2 * int(half), 2 * int(half)))
-    msq = mpad.crop(tuple(v + 2 * int(half) for v in box))
+    msq = m.crop(tuple(v + P for v in box))
 
     n = (box[2] - box[0]) * a.scale
     sq.resize((n, n), Image.LANCZOS).save(a.out + "_compus.png")
@@ -95,18 +91,9 @@ def extrage(a):
     info = json.load(open(a.prefix + ".json", encoding="utf-8"))
     box = info["box"]
     w, h = box[2] - box[0], box[3] - box[1]
-    res = Image.open(a.answer).convert("RGB").resize((w, h), Image.LANCZOS)
     mask = Image.open(a.prefix + "_masca.png").convert("L").resize((w, h), Image.NEAREST)
-    rgb = np.asarray(res).astype(float)
-    dist = np.sqrt(((rgb - GREY) ** 2).sum(2))
-    alpha = np.clip((dist - 6) / 30, 0, 1)
-    # inside what the grey can't reach from outside, solid (a dark gap between the fingers stays see-through)
-    fg = Image.fromarray(((dist > 16) * 255).astype(np.uint8))
-    fl = fg.copy()
-    ImageDraw.floodfill(fl, (0, 0), 128)
-    inside = (np.asarray(fl) != 128) & (dist >= 22)
-    alpha = np.maximum(alpha, inside.astype(float))
-    col = np.clip((rgb - (1 - alpha[..., None]) * GREY) / np.maximum(alpha[..., None], 1e-3), 0, 255)
+    # off the grey at the answer's own size, then down to the drawing's pixels
+    col, alpha = micsoreaza(*de_pe_gri(Image.open(a.answer).convert("RGB")), w, h)
     # only inside the mask, its edge faded over 4 px (so the fist meets the forearm and the handle without a seam)
     mk = np.asarray(mask.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(2))).astype(float) / 255
     alpha = alpha * mk

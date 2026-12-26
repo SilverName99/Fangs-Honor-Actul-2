@@ -19,16 +19,21 @@ Usage: python rig_anim.py <command> ... (run it from the project's root, like th
         [--scara 1] [--pe-rand 8]
         the joints enlarged at their extremes: for each bone that turns by more than --peste degrees over the loop, the
         two poses where it is turned the most each way from the drawing, around the joint it turns in
-  drum  <scene spec of FundalBuilder> <out.png|jpg|gif> --om <spec.txt>|<pieces_dir>|<rig.txt>|<x>|<y>[|<phase>][|<scale>]
+  drum  <scene spec of FundalBuilder> <out.png|jpg|gif>
+        --om <spec.txt>|<pieces_dir>|<rig.txt>|<x>|<y>[|<phase>][|<scale>][|<torch spec>]
         [--om ...] [--cadre 1] [--fps 15] [--moment 1] [--timp 0] [--camera size,y] [--decupaj x0,y0,x1,y1] [--latime 1920]
         walkers on the road's picture as the game's camera sees it (1080 px high, before --latime): x, y = where each
         stands, in units from the middle of the screen (y up the road); the further back (larger y), the more behind.
         Several frames: the ground and the far layers go by at the walkers' speed. The day's light and the layers'
-        colours are the moment's; no torchlight. --camera: another camera_size and camera_y (e.g. 7.2,4.6: closer).
+        colours are the moment's. --camera: another camera_size and camera_y (e.g. 7.2,4.6: closer).
+        <torch spec>: the hand= lines of PumnBuilder (Surse/<name>/<name>_torta.txt), "Mers" for a walk, "Odihna" for a
+        standing loop: at a moment with torches it burns in that fist, as Torta.cs holds it, and its light falls on the
+        road and on whoever is near it (not on the layers of "Fundal"). Light and flame are measured on the game's captures.
 
 The spec's rig= line gives the .rig.txt (a standing loop has none: --rig). "+" angles turn a limb forward.
 """
 import argparse
+import json
 import math
 import os
 import re
@@ -743,8 +748,31 @@ def srgb(c):
     return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055).astype(np.float32)
 
 
+class Canvas:
+    """A picture for a night with torches, in linear space. Whatever is painted on it is already lit by the general light,
+    as on a plain array (`seen`); what a torch can reach is kept once more by itself (`near`)."""
+
+    def __init__(self, h, w):
+        self.seen, self.near = (np.zeros((h, w, 3), np.float32) for _ in range(2))
+        self.shape = self.seen.shape
+
+    def lit(self, light, torches):
+        """The picture with the torches' light too: theirs is added to the general one."""
+        return self.seen + self.near / np.maximum(light, 1e-6) * sum(t.light(*self.shape[:2]) for t in torches)
+
+
+def over(img, at, c, far=False):
+    """A premultiplied picture over what stands at these rows and columns, of a plain array or of a Canvas; far: no torch
+    reaches it, so there it only covers."""
+    if isinstance(img, Canvas):
+        img.near[at] = (0 if far else c[..., :3]) + img.near[at] * (1 - c[..., 3:4])
+        img = img.seen
+    img[at] = c[..., :3] + img[at] * (1 - c[..., 3:4])
+
+
 class Road:
-    """A FundalBuilder scene as its camera sees it: 1080 px high, the layers coloured by a moment of the day."""
+    """A FundalBuilder scene as its camera sees it: 1080 px high, the layers coloured by a moment of the day. A layer is
+    (order, premultiplied linear picture lit by the general light, y, parallax factor)."""
 
     def __init__(self, path, moment=1, camera=None):
         s = {}
@@ -759,13 +787,17 @@ class Road:
         self.size, self.cam_y = camera or (float(s["camera_size"][0]), float(s["camera_y"][0]))
         self.k, self.W, self.H = 1080 / (2 * self.size), 1920, 1080
         m = [x.split("|") for x in read_moments(s["moments"][0])] if "moments" in s else None
-        self.light = np.ones(3, np.float32)
+        self.light, self.torches = np.ones(3, np.float32), 0.0
         cols = None
         if m:
             f = [x.strip() for x in m[moment - 1]]
-            self.light = lin(colour(f[1])) * float(f[2])
+            # the colour of a 2D light goes to the shader as it is, not brought to linear space like a sprite's (measured on the
+            # game's captures, by night and at noon)
+            self.light = colour(f[1]) * float(f[2])
+            self.torches = float(f[4]) if len(f) > 4 else 0.0
             cols = [colour(c) for c in f[3].split()]
         self.layers = []
+        self.far = set()   # the orders of the layers on the sorting layer "Fundal", where no torch reaches
         for i, line in enumerate(s["layer"]):
             f = [x.strip() for x in line.split("|")]
             ppu, y, factor, order = float(f[2]), float(f[3]), float(f[4]), int(f[5])
@@ -776,6 +808,8 @@ class Road:
             a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA if r < 1 else cv2.INTER_LINEAR)
             a[..., :3] *= (lin(cols[i]) if cols else 1) * self.light
             self.layers.append((order, a, y, factor))
+            if f[6:7] == ["Fundal"]:
+                self.far.add(order)
         self.layers.sort(key=lambda x: x[0])
 
     def paint(self, out, below, cam):
@@ -788,8 +822,107 @@ class Road:
             row = np.concatenate([a] * (self.W // w + 2), 1)[:, off:off + self.W]
             y0, y1 = max(top, 0), min(top + h, self.H)
             if y1 > y0:
-                c = row[y0 - top:y1 - top]
-                out[y0:y1] = c[..., :3] + out[y0:y1] * (1 - c[..., 3:4])
+                over(out, np.s_[y0:y1], row[y0 - top:y1 - top], order in self.far)
+
+
+def point_light(h, w, at, k, rgb, strength, inner, outer):
+    """What a round 2D light of URP adds to the general light over a screen of h x w pixels, k of them a unit, from the
+    pixel `at`: all of it up to the inner radius, none past the outer one, between them a ramp seen through URP's sRGB
+    picture of the fall-off (half way there is only a fifth left). Its colour goes as it is, like the general light's.
+    Measured on the game's captures: 3.49, 2.17, 1.02 for the torch's 3.5 x (1, 0.62, 0.3)."""
+    yy, xx = np.mgrid[:h, :w].astype(np.float32) + 0.5
+    d = np.hypot(xx - at[0], yy - at[1]) / k
+    return lin(np.clip((outer - d) / (outer - inner), 0, 1))[..., None] * np.array(rgb, np.float32) * strength
+
+
+class Torch:
+    """The torch in a fist, as Assets/Scripts/Lumina/Torta.cs holds it: the open hand hidden (its bone shrunk to nothing),
+    the painted stick through the grip, turned with the hand, the fist over it; the light at its top. Its numbers are those
+    of Torta.prefab; FLICKER is the middle of its flickering. Lengths are in units, angles in degrees, + = anticlockwise."""
+    STICK, LENGTH, UNDER = "Assets/Art/Efecte/Torta.png", 2.4, 0.25
+    COLOUR, STRENGTH, FLICKER, INNER, OUTER = (1, 0.62, 0.3), 3.5, 0.95, 0.5, 4.5
+
+    def __init__(self, path, walks, rig, scale, road):
+        drawing = "Mers" if walks else "Odihna"
+        hand = next(h for h in (x.split("|") for x in read_spec(path)["hand"]) if h[0].strip() == drawing)
+        self.bone = hand[1].strip()
+        f = json.load(open(hand[2].strip(), encoding="utf-8"))
+        self.rig, self.k, self.angle, self.seed = rig, road.k, f["angle"], sum(map(ord, path))   # (no two flames alike)
+        self.grip = np.array([f["grip"][0], rig.H - f["grip"][1], 1.0])
+        self.fist = self.shrunk(hand[3].strip(), scale, road.light)
+        self.wrist = [(f["head"][0] - f["left"]) * scale, (f["head"][1] - f["top"]) * scale]
+        self.stick = self.shrunk(self.STICK, self.LENGTH * self.k / Image.open(self.STICK).height, road.light)
+        self.held = [self.stick.shape[1] / 2, self.stick.shape[0] * (1 - self.UNDER)]
+
+    @staticmethod
+    def shrunk(path, scale, light):
+        a = np.array(Image.open(path).convert("RGBA")).astype(np.float32) / 255
+        a[..., :3] = lin(a[..., :3]) * a[..., 3:4] * light
+        size = max(1, round(a.shape[1] * scale)), max(1, round(a.shape[0] * scale))
+        return cv2.resize(a, size, interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC)
+
+    def hide_hand(self, pose):
+        pose.scale[self.bone] = np.ones(2) * 0.001
+
+    def turned(self, pose):
+        return delta(self.rig.world_angle(self.bone), pose.world_z(self.bone))
+
+    def along(self, pose, units, to_screen):
+        """A point of the stick's line, so many units above the grip, on the screen; and the stick's own angle."""
+        a = math.radians(self.angle + self.turned(pose))
+        x, y = to_screen((pose.matrix(self.bone) @ self.rig.bind[self.bone] @ self.grip)[:2])
+        return x - math.sin(a) * units * self.k, y - math.cos(a) * units * self.k, a
+
+    def draw(self, img, pose_at, to_screen, speed, t):
+        """From back to front, as the prefab sorts them: the halo, the stick, the flame, the fist. pose_at(t): the walker's pose
+        (with the hand); to_screen: the drawing's pixels (y up) -> the screen's; speed: units a second."""
+        pose, top = pose_at(t), self.LENGTH * (1 - self.UNDER)
+        self.light_at = self.along(pose, top + 0.1, to_screen)[:2]
+        # the halo: 8 particles a second, wide and faint, which stay with the torch
+        x, y, _ = self.along(pose, top + 0.2, to_screen)
+        for i in range(math.floor(t * 8), math.floor((t - 0.8) * 8), -1):
+            rng = np.random.default_rng([self.seed, 1, 1000 + i])
+            u = (t - i / 8) / rng.uniform(0.5, 0.8)
+            if u < 1:
+                self.dot(img.seen, x, y, rng.uniform(3, 4.2), lin([1, 0.6, 0.25]) * np.interp(u, [0, 0.4, 1], [0, 0.22, 0]))
+        x, y, a = self.along(pose, 0, to_screen)
+        self.put(img, self.stick, self.held, x, y, math.degrees(a))
+        # the flame: 70 a second; each leaves the top of the stick, along it, from where that was then, and the walker goes on
+        for i in range(math.floor(t * 70), math.floor((t - 0.8) * 70), -1):
+            rng = np.random.default_rng([self.seed, 0, 1000 + i])
+            age, life = t - i / 70, rng.uniform(0.45, 0.8)
+            u = age / life
+            if u >= 1:
+                continue
+            x, y, a = self.along(pose_at(t - age), top - 0.06 * self.LENGTH, to_screen)
+            a += math.radians(rng.uniform(-8, 8))
+            out, (dx, dy) = rng.uniform(1.0, 1.8) * age, rng.normal(0, 0.17, 2) * age
+            x += (rng.uniform(-0.1, 0.1) - math.sin(a) * out + dx - speed * age) * self.k
+            y -= (math.cos(a) * out + dy + 0.49 * age * age) * self.k
+            rgb = lin([np.interp(u, [0, 0.4, 1], v) for v in ((1, 1, 0.75), (0.76, 0.48, 0.144), (0.338, 0.09, 0.0225))])
+            rgb = rgb * np.interp(u, [0, 0.12, 0.6, 1], [0, 0.9, 0.5, 0])
+            self.dot(img.seen, x, y, rng.uniform(1.2, 2) * (1 - 0.75 * u), rgb)
+        self.put(img, self.fist, self.wrist, *to_screen(pose.position(self.bone)), self.turned(pose))
+
+    def put(self, img, a, pivot, x, y, turn):
+        """A picture with its pivot at (x, y) on the screen, turned."""
+        m = cv2.getRotationMatrix2D(pivot, turn, 1)
+        r = int(math.hypot(*a.shape[:2])) + 2
+        x0, y0 = math.floor(x) - r, math.floor(y) - r
+        m[:, 2] += [x - x0 - pivot[0], y - y0 - pivot[1]]
+        blit(img, cv2.warpAffine(a, m, (2 * r, 2 * r), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0)), x0, y0)
+
+    def dot(self, seen, x, y, size, rgb):
+        """A particle, added to the picture: Unity's soft round dot (its fall measured on the game's captures)."""
+        r = size * self.k / 2
+        y0, y1, x0, x1 = (int(clamp(v, 0, n)) for v, n in ((y - r, seen.shape[0]), (y + r + 1, seen.shape[0]),
+                                                           (x - r, seen.shape[1]), (x + r + 1, seen.shape[1])))
+        yy, xx = np.mgrid[y0:y1, x0:x1]
+        seen[y0:y1, x0:x1] += np.clip(1 - np.hypot(xx - x, yy - y) / r, 0, 1)[..., None] ** 4 * rgb
+
+    def light(self, h, w):
+        """What it adds to the general light."""
+        return point_light(h, w, self.light_at, self.k, self.COLOUR, self.STRENGTH * self.FLICKER, self.INNER, self.OUTER)
 
 
 def read_moments(path):
@@ -805,28 +938,36 @@ def road_frames(args):
         size = float(f[6]) if len(f) > 6 else 1.0
         scale = road.k / clip.ppu * size
         dr = Drawing(rig, f[1], scale, 3)
+        torch = Torch(f[7], "leg" in spec, rig, scale, road) if len(f) > 7 and f[7] and road.torches > 0 else None
         # as RigBuilder.Combined: the pelvis over the point, the lowest pixel of the drawing on the ground
         root = next(n for n, b in rig.bones.items() if b[0] is None)
         men.append(dict(rig=rig, clip=clip, dr=dr, scale=scale, x=float(f[3]), y=float(f[4]),
                         phase=float(f[5]) if len(f) > 5 and f[5] else 0.0, hip=rig.bones[root][1][0],
-                        low=max(b for _, _, _, _, b in rig.layers), box=reach_box(rig, clip)))
+                        low=max(b for _, _, _, _, b in rig.layers), box=reach_box(rig, clip), torch=torch))
     men.sort(key=lambda m: -m["y"])
+    torches = [m["torch"] for m in men if m["torch"]]
     speed = max([m["clip"].speed / m["clip"].ppu for m in men] or [0])
     out = []
     for n in range(args.cadre):
         t = args.timp + n / args.fps
         cam = speed * t
-        img = np.zeros((road.H, road.W, 3), np.float32)
+        img = Canvas(road.H, road.W) if torches else np.zeros((road.H, road.W, 3), np.float32)
         road.paint(img, True, cam)
         for m in men:
-            pose = m["clip"].pose(m["rig"], t + m["phase"] * m["clip"].T)
+            pose_at = lambda s: m["clip"].pose(m["rig"], s + m["phase"] * m["clip"].T)
+            pose = pose_at(t)
+            if m["torch"]:
+                m["torch"].hide_hand(pose)
             a = m["dr"].draw(pose, m["box"])
             a[..., :3] = lin(a[..., :3] / np.maximum(a[..., 3:4], 1e-6)) * a[..., 3:4] * road.light
             px = road.W / 2 + m["x"] * road.k + (m["box"][0] - m["hip"]) * m["scale"]
             py = (road.cam_y + road.size - m["y"]) * road.k + (m["box"][1] - m["low"]) * m["scale"]
             blit(img, a, px, py)
+            if m["torch"]:
+                m["torch"].draw(img, pose_at, lambda p: (px + (p[0] - m["box"][0]) * m["scale"],
+                                                         py + (m["rig"].H - p[1] - m["box"][1]) * m["scale"]), speed, t)
         road.paint(img, False, cam)
-        im = to_image(srgb(img))
+        im = to_image(srgb(img.lit(road.light, torches) if torches else img))
         if args.decupaj:
             im = im.crop([int(x) for x in args.decupaj.split(",")])
         if args.latime and im.width != args.latime:
@@ -842,8 +983,7 @@ def blit(img, a, px, py):
     a = cv2.warpAffine(a, M, (a.shape[1] + 1, a.shape[0] + 1), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
     x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + a.shape[1], img.shape[1]), min(y + a.shape[0], img.shape[0])
     if x1 > x0 and y1 > y0:
-        c = a[y0 - y:y1 - y, x0 - x:x1 - x]
-        img[y0:y1, x0:x1] = c[..., :3] + img[y0:y1, x0:x1] * (1 - c[..., 3:4])
+        over(img, np.s_[y0:y1, x0:x1], a[y0 - y:y1 - y, x0 - x:x1 - x])
 
 
 # ---------------------------------------------------------------- commands

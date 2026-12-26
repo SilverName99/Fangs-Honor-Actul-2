@@ -12,7 +12,7 @@ layer=Cer|Assets/Art/Fundaluri/Padure/Padure_Cer.png|49|-5.4|0.97|-50|Fundal
 layer=Departe|Assets/Art/Fundaluri/Padure/Padure_Departe.png|73|3.8|0.85|-40|Fundal
 layer=Mijloc|Assets/Art/Fundaluri/Padure/Padure_Mijloc.png|68|2.0|0.55|-30|Fundal
 # drumul: banda de pământ are ~170 px pe ecran, iar tălpile stau pe mijlocul ei
-layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum.png|60|-4.47|0|-20
+layer=Drum|Assets/Art/Fundaluri/Padure/Padure_Drum_Egal.png|60|-4.47|0|-20
 # prim-planul stă doar sub drum (cel mai înalt tufiș, 263 px din imagine, are ~130 px pe ecran), deci nu acoperă personajele
 layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
 # group=prefab|câți|distanța medie dintre doi|cât de adânc e drumul pe care stau|viteza|cât merg (s)|unde e mijlocul grupului pe ecran (0 = stânga, 1 = dreapta)|sămânța așezării
@@ -24,16 +24,17 @@ layer=PrimPlan|Assets/Art/Fundaluri/Padure/Padure_PrimPlan.png|87|-6.14|-0.45|50
 # cei care știu să meargă: Vale, Elian, Finn, Roderick și Bram, în ordinea asta (prefaburile se iau pe rând; Roderick și Bram: cerut de autor, 23 decembrie 2026). În joc se văd doar cei din grup (DrumulDeAproape.Aseaza); scena jucată direct îi arată pe toți
 group=Assets/Art/Personaje/Vale/Vale.prefab,Assets/Art/Personaje/Elian/Elian_Drum.prefab,Assets/Art/Personaje/Finn/Finn_Drum.prefab,Assets/Art/Personaje/Roderick/Roderick_Drum.prefab,Assets/Art/Personaje/Bram/Bram_Drum.prefab|5|2.9|1.8|2.254|300|0.38|2
 
-# Momentul zilei (tastele 1–4: dimineață, amiază, seară, noapte), din padure_momente.txt; noaptea, stele și două torțe
+# Momentul zilei (tastele 1–4: dimineață, amiază, seară, noapte), din padure_momente.txt; noaptea, stele și torțe
 moments=Surse/Fundaluri/Padure/padure_momente.txt
 stars=1
 # vremea (panoul F2 sau tasta V): senin, ceață, ploaie ușoară, ploaie torențială
 weather=Surse/Fundaluri/Padure/padure_vreme.txt
 # ceasul zi/noapte, sus la mijloc (arată ora momentului zilei; tastele 1–4 duc ora înainte la momentul ales)
 clock=Assets/Art/Interfata/Tema.asset
-# torțele: Vale (primul) și Finn (al treilea), fiecare cu pumnul strâns pe mâner (mâna și pumnul din personaj:
-# Surse/Vale/vale_torta.txt, Surse/Finn/finn_torta.txt; cerut de autor, 17 decembrie 2026); Elian își ține mâinile
-# în mâneci. Rândurile torch_hand de mai jos sunt doar pentru cine n-are mâna lui (aici, nimeni)
-torches=1,3
+# torțele: Vale (primul), Finn (al treilea) și Bram (al cincilea), fiecare cu pumnul strâns pe mâner (mâna și pumnul din
+# personaj: Surse/Vale/vale_torta.txt, Surse/Finn/finn_torta.txt; cerut de autor, 17 decembrie 2026; Bram, propus de
+# Claude: Surse/Bram/bram_torta.txt); Elian își ține mâinile în mâneci. Rândurile torch_hand de mai jos sunt doar pentru
+# cine n-are mâna lui (aici, nimeni)
+torches=1,3,5
 torch_hand=Mers|mana_fata|0.12,0
 torch_hand=Odihna|brat_fata_mana|0.1,0

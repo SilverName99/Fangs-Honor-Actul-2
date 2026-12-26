@@ -11,7 +11,7 @@ namespace FangsHonor.Interfata
     /// <summary>
     /// The screen „Pregătirea”, on the battlefield itself, before the first round of a fight that does not take the group by
     /// surprise (decided by the author; its look, proposed by Claude, after Act 1's „Formația”). In place of the round's row,
-    /// a board says what is to be done. On the ground the six places show, and beside each one how many of the chosen one's
+    /// a board says what is to be done. On the ground the six places show, and for each column how many of the chosen one's
     /// abilities work from there; in the panel, his abilities are lit by the place he stands on, or by the one under the
     /// mouse, and under them stand the group's book, where the active ones are chosen (<see cref="AbilitatiActive"/>), and
     /// „Începe lupta”; over the items, which wait too, who the foes are and what is known of each kind. A click on one of
@@ -24,11 +24,12 @@ namespace FangsHonor.Interfata
         public Action<InLupta, int> laAsezare;
         public Action laIncepe;
 
-        /// <summary>The small plate beside a place: how many of the chosen one's abilities work from there.</summary>
+        /// <summary>The small plate of a column: how many of the chosen one's abilities work from there (the same from its two places:
+        /// of all the abilities there are, none works from only one of them).</summary>
         class PlacaLoc
         {
             public RectTransform rt;
-            public UnityEngine.UI.Image semn, chenar;
+            public UnityEngine.UI.Image chenar;
             public TextMeshProUGUI text;
         }
 
@@ -38,7 +39,7 @@ namespace FangsHonor.Interfata
         bool m_Aseaza;
         float m_AseazaDe;   // since when: not the Enter that was meant for what stood before it
         RectTransform m_Asezare, m_Asteapta;   // what it puts over the field; who waits for us, over the items
-        readonly PlacaLoc[] m_Placi = new PlacaLoc[AsezareLupta.Locuri];
+        readonly PlacaLoc[] m_Placi = new PlacaLoc[3];
         readonly RectTransform[] m_NumeColoane = new RectTransform[3];
         readonly List<GameObject> m_ButoaneTura = new List<GameObject>(), m_ButoaneAsezare = new List<GameObject>();
         Abilitate m_AbilSubMouse;   // the ability whose card shows: the places it works from light up on the ground
@@ -79,13 +80,14 @@ namespace FangsHonor.Interfata
             Ui.Umple(m_Asezare);
             m_Asezare.SetSiblingIndex(m_Bare.GetSiblingIndex() + 1);
 
-            const float w = 672f, margine = 38f;
+            const float w = 560f, margine = 38f;
             var tabla = Pergament.Foaie("Tabla", m_Asezare, 2.2f);
-            Ui.Pune(tabla.rectTransform, Vector2.up, Vector2.up, new Vector2(w, 118f), new Vector2(18f, -11f));
-            Pergament.Scrie(tabla.transform, tema, "Titlu", "Pregătirea", 27f, Pergament.Maro, Pergament.Litera.Groasa, margine, 14f, w - 2f * margine, 36f, TextAlignmentOptions.MidlineLeft);
-            string ceFaci = asezare.aliatiPusi.Count > 1 ? "Un clic pe un aliat, apoi pe locul nou, sau trage-l acolo." : "Un clic pe locul de unde vrei să lupți.";
-            Pergament.Incape(Pergament.Scrie(tabla.transform, tema, "Ce faci", ceFaci, 18f, Pergament.Maro, Pergament.Litera.Dreapta, margine, 47f, w - 2f * margine, 28f, TextAlignmentOptions.MidlineLeft), 14f, true);
-            Pergament.Incape(Pergament.Scrie(tabla.transform, tema, "Ce arata", "Lângă fiecare loc: câte dintre abilitățile lui merg de acolo.", 18f, Pergament.Maro, Pergament.Litera.Dreapta, margine, 73f, w - 2f * margine, 28f, TextAlignmentOptions.MidlineLeft), 14f, true);
+            Ui.Pune(tabla.rectTransform, Vector2.up, Vector2.up, new Vector2(w, 130f), new Vector2(18f, -11f));
+            Pergament.Scrie(tabla.transform, tema, "Titlu", "Pregătirea", 27f, Pergament.Maro, Pergament.Litera.Groasa, margine, 18f, w - 2f * margine, 36f, TextAlignmentOptions.MidlineLeft);
+            // (a click on one of them and one on a place do it too, where the place is free: a click on whoever stands there chooses him)
+            string ceFaci = asezare.aliatiPusi.Count > 1 ? "Trage un aliat pe locul nou. Cine stă acolo trece în locul lui." : "Un clic pe locul de unde vrei să lupți.";
+            Pergament.Incape(Pergament.Scrie(tabla.transform, tema, "Ce faci", ceFaci, 18f, Pergament.Maro, Pergament.Litera.Dreapta, margine, 52f, w - 2f * margine, 28f, TextAlignmentOptions.MidlineLeft), 14f, true);
+            Pergament.Incape(Pergament.Scrie(tabla.transform, tema, "Ce arata", "Pe coloane: câte dintre abilitățile lui merg de acolo.", 18f, Pergament.Maro, Pergament.Litera.Dreapta, margine, 78f, w - 2f * margine, 28f, TextAlignmentOptions.MidlineLeft), 14f, true);
 
             for (int col = 0; col < 3; col++)
             {
@@ -93,28 +95,29 @@ namespace FangsHonor.Interfata
                 t.textWrappingMode = TextWrappingModes.NoWrap;
                 m_NumeColoane[col] = t.rectTransform;
             }
-            for (int loc = 0; loc < AsezareLupta.Locuri; loc++) m_Placi[loc] = Placa(loc);
+            for (int col = 0; col < 3; col++) m_Placi[col] = Placa(col);
 
             ButonAsezare("Abilități", "C", 18f, 196f, () => DeschideGrupul(!GrupulDeschis));
             ButonAsezare("Începe lupta", "Enter", 226f, 214f, () => laIncepe?.Invoke());
             CineAsteapta();
         }
 
-        PlacaLoc Placa(int loc)
+        // the place of a column the chosen one would go to: on the line he stands on (his own, in his column)
+        int LoculColoanei(int col) => col * 2 + AsezareLupta.Loc(m_Curent.loc).linie;
+
+        PlacaLoc Placa(int col)
         {
-            var p = new PlacaLoc { rt = Hartie("Locul " + (loc + 1), m_Asezare, new Rect(0.12f, 0.45f, 0.3f, 0.07f)) };
+            // (named by the low one of its two places: by that name the helpers press it)
+            var p = new PlacaLoc { rt = Hartie("Locul " + (col * 2 + 1), m_Asezare, new Rect(0.12f, 0.45f, 0.3f, 0.07f)) };
             p.rt.sizeDelta = new Vector2(k_PlacaL, k_PlacaH);
-            p.semn = Ui.Imagine("Semn", p.rt, null);
-            p.semn.raycastTarget = false;
-            Ui.Pune(p.semn.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(17f, 17f), new Vector2(6f, 0f));
             p.text = Ui.Cerneala(Ui.Text("Text", p.rt, "", 15f, Pergament.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font)), 0.06f);
             p.text.textWrappingMode = TextWrappingModes.NoWrap;
             Ui.Umple(p.text.rectTransform, 5f, 1f);
             p.chenar = Pergament.Chenar(p.rt, Auriu, 2f);
             p.rt.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
             var m = LaMouse.Pe(p.rt.gameObject);   // (that the mouse is over it: MouseulAsezarii)
-            m.clic = () => laAsezare?.Invoke(m_Curent, loc);
-            m.poate = () => loc != m_Curent.loc;
+            m.clic = () => laAsezare?.Invoke(m_Curent, LoculColoanei(col));
+            m.poate = () => LoculColoanei(col) != m_Curent.loc;
             return p;
         }
 
@@ -175,23 +178,6 @@ namespace FangsHonor.Interfata
             }
         }
 
-        static Sprite s_Bifa, s_Cruce;
-
-        /// <summary>How near a point is to a stroke from a to b, as a sharp edge (1 on it, 0 past its width).</summary>
-        static float PeTrasatura(float x, float y, float ax, float ay, float bx, float by, float gros)
-        {
-            float dx = bx - ax, dy = by - ay, u = Mathf.Clamp01(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy));
-            float px = x - ax - u * dx, py = y - ay - u * dy;
-            return Mathf.Clamp01((gros - Mathf.Sqrt(px * px + py * py)) * 14f);
-        }
-
-        /// <summary>A tick and a cross, white (tinted by the image).</summary>
-        static Sprite Bifa => s_Bifa != null ? s_Bifa : s_Bifa = Desen("Bifa", 48, (x, y) =>
-            new Color(1f, 1f, 1f, Mathf.Max(PeTrasatura(x, y, -0.72f, -0.02f, -0.22f, -0.58f, 0.2f), PeTrasatura(x, y, -0.22f, -0.58f, 0.7f, 0.62f, 0.2f))));
-
-        static Sprite Cruce => s_Cruce != null ? s_Cruce : s_Cruce = Desen("Cruce", 48, (x, y) =>
-            new Color(1f, 1f, 1f, Mathf.Max(PeTrasatura(x, y, -0.55f, -0.55f, 0.55f, 0.55f, 0.19f), PeTrasatura(x, y, -0.55f, 0.55f, 0.55f, -0.55f, 0.19f))));
-
         // ---------------------------------------------------------------- from the fighters as they are now
 
         /// <summary>Whether an ability can be used: in the fight, now; while the places are chosen, from the place under the
@@ -225,17 +211,14 @@ namespace FangsHonor.Interfata
             if (!m_Aseaza) return;
             m_Goale.Clear();
             for (int loc = 0; loc < AsezareLupta.Locuri; loc++)
-            {
                 if (!asezare.aliatiPusi.Exists(l => l.loc == loc)) m_Goale.Add(loc);
-                int n = ReguliLupta.Cate(m_Curent.active, loc), din = m_Curent.active.Count;
-                var p = m_Placi[loc];
-                p.text.text = $"{n} din {din}";
+            for (int col = 0; col < 3; col++)
+            {
+                int n = ReguliLupta.Cate(m_Curent.active, LoculColoanei(col)), din = m_Curent.active.Count;
+                var p = m_Placi[col];
+                p.text.text = n == 0 ? "niciuna" : n == din ? din == 1 ? "merge" : "toate" : $"{n} din {din}";
                 p.text.color = n == 0 ? Pergament.Rosu : n == din ? Pergament.Verde : Pergament.Maro;
-                p.semn.enabled = n == 0 || n == din;
-                p.semn.sprite = n == 0 ? Cruce : Bifa;
-                p.semn.color = p.text.color;
-                p.text.rectTransform.offsetMin = new Vector2(p.semn.enabled ? 24f : 5f, 1f);
-                p.chenar.enabled = loc == m_Curent.loc || loc == m_LocSubMouse;
+                p.chenar.enabled = col == AsezareLupta.Loc(LoculVazut).coloana;   // the column looked at, else his own
             }
         }
 
@@ -257,14 +240,18 @@ namespace FangsHonor.Interfata
             var cam = Camera.main;
             if (cam == null) return;
             var mijloc = new Vector2(0.5f, 0.5f);
-            for (int loc = 0; loc < AsezareLupta.Locuri; loc++)
+            Vector2 La(int loc)
             {
                 var c = asezare.Locul(true, loc);
-                var p = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(c.x + k_InelGol * 0.5f, c.y + 0.05f, 0f)))) + new Vector2(k_PlacaL * 0.5f + 3f, 14f);
-                Ui.Pune(m_Placi[loc].rt, mijloc, mijloc, m_Placi[loc].rt.sizeDelta, p);
+                return EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(c.x + k_InelGol * 0.5f, c.y + 0.05f, 0f)))) + new Vector2(k_PlacaL * 0.5f + 3f, 14f);
             }
+            // between its two places: the column's name, and under it how many
             for (int col = 0; col < 3; col++)
-                Ui.Pune(m_NumeColoane[col], mijloc, mijloc, new Vector2(90f, 22f), (m_Placi[col * 2].rt.anchoredPosition + m_Placi[col * 2 + 1].rt.anchoredPosition) * 0.5f);
+            {
+                var p = (La(col * 2) + La(col * 2 + 1)) * 0.5f;
+                Ui.Pune(m_NumeColoane[col], mijloc, mijloc, new Vector2(90f, 22f), p + new Vector2(0f, 13f));
+                Ui.Pune(m_Placi[col].rt, mijloc, mijloc, m_Placi[col].rt.sizeDelta, p - new Vector2(0f, 13f));
+            }
         }
 
         // ---------------------------------------------------------------- the mouse
@@ -286,8 +273,12 @@ namespace FangsHonor.Interfata
             Actualizeaza();
         }
 
-        /// <summary>The place whose plate is at a point of the screen, or -1.</summary>
-        int PlacaLa(Vector2 ecran) => Array.FindIndex(m_Placi, p => RectTransformUtility.RectangleContainsScreenPoint(p.rt, ecran, m_CamUi));
+        /// <summary>The place meant by the plate at a point of the screen, or -1.</summary>
+        int PlacaLa(Vector2 ecran)
+        {
+            int col = Array.FindIndex(m_Placi, p => RectTransformUtility.RectangleContainsScreenPoint(p.rt, ecran, m_CamUi));
+            return col < 0 ? -1 : LoculColoanei(col);
+        }
 
         /// <summary>The place meant by a point of the screen while somebody is dragged: the one whose plate is there, that of
         /// the one who stands there, or the free one; -1 over a foe. Over himself, once he was carried some way, the free place

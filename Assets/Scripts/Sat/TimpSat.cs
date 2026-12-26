@@ -5,9 +5,9 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// The time of day as the village reads it, from the scene's <see cref="MomentulZilei"/>: how far into the night
-    /// (the night pictures of Act 1 show over the day ones), how much the fires and windows burn, the hour, and the
-    /// colour of the light. In the village's moments file the night is the moment's "stars" value and the fires are its
-    /// "torches" value (Surse/Baum/momente.txt).
+    /// (the night pictures of Act 1 show over the day ones; they come and go within two seconds, OreleZilei), how much the
+    /// fires and windows burn, the hour, and the colour of the light. In the village's moments file the night is the
+    /// moment's "stars" value and the fires are its "torches" value (Surse/Baum/momente.txt).
     /// </summary>
     public static class TimpSat
     {
@@ -25,6 +25,17 @@ namespace FangsHonor.Sat
         /// <summary>0 by day, 1 at night: how much the night pictures cover the day ones.</summary>
         public static float Noapte => Momentul != null && Momentul.Acum != null ? Momentul.Acum.stele : 0f;
 
+        /// <summary>0 by day, 1 at night, and the dusk and the dawn between: how dark it is outside. What stands over the picture
+        /// (a name's plate, an event's painting) dims by it: the night's pictures come at once, the darkness before them.</summary>
+        public static float Intuneric
+        {
+            get
+            {
+                var (de, spre, cat) = OreleZilei.La(Ora);
+                return Mathf.Max(Noapte, Mathf.SmoothStep(de == OreleZilei.Noapte ? 1f : 0f, spre == OreleZilei.Noapte ? 1f : 0f, cat));
+            }
+        }
+
         /// <summary>0..1: how much the hearths, the windows and the fires burn (evening and night).</summary>
         public static float Foc => Momentul != null && Momentul.Acum != null ? Momentul.Acum.torte : 0f;
 
@@ -34,8 +45,11 @@ namespace FangsHonor.Sat
         /// <summary>0..1: how thick the fog is now.</summary>
         public static float Ceata => Momentul != null && Momentul.VremeAcum != null ? Momentul.VremeAcum.ceata : 0f;
 
-        /// <summary>0..1: how much the sky is covered (rain or fog): no sun, no cloud shadows, no birds.</summary>
-        public static float Acoperit => Mathf.Clamp01(Mathf.Max(Ploaie * 1.6f, Ceata));
+        /// <summary>0..1: how much of the sky the bad weather's clouds cover now.</summary>
+        public static float Nori => Momentul != null && Momentul.VremeAcum != null ? Momentul.VremeAcum.nori : 0f;
+
+        /// <summary>0..1: how much the sky is covered (clouds, rain or fog): no sun, no cloud shadows, no birds.</summary>
+        public static float Acoperit => Mathf.Clamp01(Mathf.Max(Ploaie * 1.6f, Ceata, Nori));
 
         /// <summary>The hour, 0..24.</summary>
         public static float Ora => Momentul != null ? Momentul.Ora : 13f;
@@ -53,18 +67,9 @@ namespace FangsHonor.Sat
             }
         }
 
-        /// <summary>The light's colour times its strength: what unlit things (smoke, birds) take to match the lit ones.</summary>
-        public static Color Lumina
-        {
-            get
-            {
-                var m = Momentul != null ? Momentul.Acum : null;
-                if (m == null) return Color.white;
-                var c = m.lumina * m.intensitate;
-                c.a = 1f;
-                return c;
-            }
-        }
+        /// <summary>The colour of the light, moment and weather: what unlit things (smoke, the cloth in the wind) take to match
+        /// the lit ones.</summary>
+        public static Color Lumina => Momentul != null ? Momentul.LuminaAcum : Color.white;
 
         /// <summary>Whether <paramref name="ora"/> lies between two hours, over midnight too (23 to 2).</summary>
         public static bool Intre(float ora, float de, float pana)

@@ -18,7 +18,7 @@ namespace FangsHonor.Sat
         public const int FugaOre = 2, FugaViata = 2, FugaRatiiNoaptea = 1;
 
         /// <summary>A defeat: the rations lost, and at most so many coins.</summary>
-        public const int InfrangereRatii = 2, InfrangereMonede = 10;
+        public const int InfrangereRatii = 2, InfrangereMonede = 3;   // (together 9 coins' worth: what a fight won leaves)
 
         /// <summary>After a defeat they wake with no less than half of their health and of their armour (the combat plan,
         /// 7.3): at 1 of 26 the next fight, whichever it was, was lost before it began.</summary>

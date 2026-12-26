@@ -61,6 +61,8 @@ Cinci straturi, de departe în aproape, generate cu Seedream 5.5 (Higgsfield), f
 - Fiecare vreme spune cât din lumină rămâne, cât de cenușii devin lumina și straturile, cât de deasă e ceața, cât de tare plouă și cât din lumina torțelor rămâne. Se pune peste momentul zilei.
 - Ceața: pânze de ceață în fața straturilor (`ceata_straturi`, cele mai dese la depărtare) și ceață care plutește (`ceata_plutire`). Prim-planul, fiind în fața personajelor, nu primește o pânză pe tot ecranul, ci una doar pe forma lui (shaderul `Assets/Shaders/SilhuetaCeata.shader`); ceața de la sol trece și peste el.
 - Ploaia: dungi din particule peste tot; când toarnă, stropi pe drum, bălți de noroi cu cercuri de picături și fire de apă care se scurg pe ecran și deformează ce e în spate (shaderul `Assets/Shaders/PicaturaEcran.shader`, pe stratul de desenare „Ecran”).
+- Cerul (25 decembrie 2026, cerut de autor): ploaia nu mai cade dintr-un cer albastru. Peste cerul senin vin nori pictați, cât spune vremea (ultimul câmp din `vreme=`: ceața 0,6, ploile 1), în culoarea pe care i-o dă cerului ora; lumina se răcește. Imaginea, aceeași pe toate drumurile (`nori=`): `Assets/Art/Fundaluri/Cer_Ploaie.png`, făcută din norii de furtună ai interfeței, fără generare:
+  `python Tools/fundal/cer_ploaie.py Surse/Interfata/generate/cer_furtuna.png Assets/Art/Fundaluri/Cer_Ploaie.png`
 - Bălțile (`balti=`) stau pe stratul drumului, câte una din fiecare pe fiecare bucată a lui, ca să vină odată cu el.
 
 ## Lupta de test
@@ -102,6 +104,9 @@ $R franjuri-jos $C/m7.png $C/m8.png --x 2960,4040,6080,6240,0,930 --de-la-rand 1
 $R umple-jos $C/m8.png $A/Padure_Mijloc.png --pana-la-rand 1273
 # apoi benzile trecerilor pădurii (Surse/Fundaluri/Trecere/README.md) și scenele: pădurea și cele patru treceri ale ei
 python Tools/fundal/tile_h.py $S/padure_4_drum.png $A/Padure_Drum.png --overlap 520 --feather 14 --search 0.8
+# pata de lumină de pe pământ, tăiată drept la îmbinare, se vedea la fiecare 33 de unități de mers: jocul folosește drumul netezit
+python Tools/fundal/lumina_drum.py $A/Padure_Drum.png $C/drum.png --rows 900,945,1190,1250
+python Tools/fundal/lumina_drum.py $C/drum.png $A/Padure_Drum_Egal.png --rows 900,945,1190,1250 --lat 84 --inalt 60 --putere 0.8
 python Tools/fundal/tile_h.py $S/padure_5_prim_plan.png $A/Padure_PrimPlan.png --overlap 300 --feather 12 --search 0.75
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Padure/padure_drum.txt"]'
 unity command script run --project-path . --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Padure/padure_lupta.txt"]'

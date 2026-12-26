@@ -97,7 +97,7 @@ namespace FangsHonor.Sat
             if (m_Placi.Count == 0) return;
             SemneMisiuni.PesteImagine((RectTransform)transform, m_Panza, nav.cam);
             // over the dark map a plate as bright as by day would be a lamp
-            var lumina = Color.Lerp(Color.white, new Color(0.66f, 0.68f, 0.8f), TimpSat.Noapte);
+            var lumina = Color.Lerp(Color.white, new Color(0.66f, 0.68f, 0.8f), TimpSat.Intuneric);
             foreach (var p in m_Placi)
             {
                 p.lemn.color = p.tinta.Sub ? Color.white : Color.Lerp(lumina, new Color(0.9f, 0.88f, 0.86f) * lumina, 0.5f);

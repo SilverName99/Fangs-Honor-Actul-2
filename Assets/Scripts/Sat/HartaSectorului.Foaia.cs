@@ -49,9 +49,10 @@ namespace FangsHonor.Sat
             public TextMeshProUGUI valoare, jos;
         }
 
+        // (no box for the nights: the band over them has a tent for each)
         static readonly (string cap, float x, float lat)[] k_Casute =
         {
-            ("TIMP", 0f, 143f), ("NOPȚI", 143f, 58f), ("RAȚII", 201f, 98f), ("LEMNE", 299f, 65f), ("CONVOIUL", 364f, 112f),
+            ("TIMP", 0f, 160f), ("NOPȚI", 0f, 0f), ("RAȚII", 160f, 112f), ("LEMNE", 272f, 68f), ("CONVOIUL", 340f, 136f),
         };
         readonly Casuta[] m_Casute = new Casuta[k_Casute.Length];
 
@@ -147,13 +148,14 @@ namespace FangsHonor.Sat
             for (int i = 0; i < k_Casute.Length; i++)
             {
                 var (cap, x, lat) = k_Casute[i];
+                if (lat <= 0f) continue;
                 if (i > 0) Pergament.Linie(m_Unul, x - 7f, 126f, 1.5f, 54f, 0.25f);
                 var t = Pergament.Scrie(m_Unul, m_Tema, "Cap", cap, 14f, Pergament.MaroStins, Pergament.Litera.Groasa, x, 122f, lat - 6f, 18f);
                 t.textWrappingMode = TextWrappingModes.NoWrap;
                 m_Casute[i] = new Casuta
                 {
-                    valoare = Pergament.Incape(Pergament.Scrie(m_Unul, m_Tema, "Valoare", "", 20f, Pergament.Maro, Pergament.Litera.Groasa, x, 139f, lat - 9f, 25f, TextAlignmentOptions.MidlineLeft), 14f, true),
-                    jos = Pergament.Incape(Pergament.Scrie(m_Unul, m_Tema, "Jos", "", 14.5f, Pergament.MaroStins, Pergament.Litera.Dreapta, x, 163f, lat - 8f, 19f, TextAlignmentOptions.MidlineLeft), 14f, true),
+                    valoare = Pergament.Incape(Pergament.Scrie(m_Unul, m_Tema, "Valoare", "", 22f, Pergament.Maro, Pergament.Litera.Groasa, x, 138f, lat - 9f, 27f, TextAlignmentOptions.MidlineLeft), 14f, true),
+                    jos = Pergament.Incape(Pergament.Scrie(m_Unul, m_Tema, "Jos", "", 16f, Pergament.MaroStins, Pergament.Litera.Dreapta, x, 163f, lat - 8f, 21f, TextAlignmentOptions.MidlineLeft), 14f, true),
                 };
             }
             m_FaraDrum = Pergament.Scrie(m_Unul, m_Tema, "Fara drum", "Nu e drum până acolo.", 18f, Pergament.MaroStins, Pergament.Litera.Inclinata, 0f, 88f, k_LatDrum, 26f);
@@ -459,6 +461,7 @@ namespace FangsHonor.Sat
         {
             void Pune(int i, string valoare, string jos)
             {
+                if (m_Casute[i] == null) return;
                 m_Casute[i].valoare.text = valoare;
                 m_Casute[i].jos.text = jos;
             }
@@ -501,7 +504,7 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- the two ways, on one sheet
 
-        // A place beyond the garrison's bridge (the hamlet): the two ways there, "Prin pod" and "Pe ocoliș", one under
+        // A place beyond the garrison's bridge (the hamlet): the two ways there, "Pe la pod" and "Pe ocoliș", one under
         // the other with the same columns and their days at one scale (decided by the author: the two ways face to
         // face). Both stay in sight on the map, the one of the row under the mouse brighter.
         void DouaDrumuri(Loc l, Bariera b, Plan prin)
@@ -518,7 +521,7 @@ namespace FangsHonor.Sat
             m_LiteraTimp = 21;
             while (m_LiteraTimp > 14 && Mathf.Max(LatTimp(prin), LatTimp(ocol)) > k_XNopti - k_XTimp - 8f) m_LiteraTimp--;
 
-            PuneDrum(0, "Prin pod", prin, "drumul mare, spre apus", "garnizoana orcilor",
+            PuneDrum(0, "Pe la pod", prin, "drumul mare, spre apus", "garnizoana orcilor",
                      laPod ? "La garnizoană" : "Mergi la pod",
                      laPod ? (Action)(() => { InchideCardul(); StartCoroutine(LaBariera(b)); }) : () => PornesteLa(pod), peOra, OreLa(prin, PozNod(b.nod)));
             // (what waits on the detour is only what is said about it in Baum: beasts, in its forests)

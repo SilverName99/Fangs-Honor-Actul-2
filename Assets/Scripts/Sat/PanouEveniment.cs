@@ -27,7 +27,7 @@ namespace FangsHonor.Sat
         const float k_Margine = 50f, k_SubTitlu = 50f, k_Jos = 30f, k_LatText = CasetaDialog.Latime - 2f * k_Margine;
         const float k_Banda = 58f, k_IntreBenzi = 10f, k_Sfat = 46f;
         // the painting: under the day's signs, clear of the provisions at its left and of the convoy's plate at its right
-        const float k_LatImagine = 1100f, k_SusImagine = 186f, k_SubImagine = 48f;
+        const float k_LatImagine = 1100f, k_SusImagine = 200f, k_SubImagine = 48f;   // (under the hour an answer leads to, too: PeRaspuns)
 
         /// <summary>The panel is closed: what was chosen.</summary>
         public bool Gata { get; private set; }
@@ -166,7 +166,7 @@ namespace FangsHonor.Sat
                 Ui.Umple(negru.rectTransform);
             }
             // (painted by day: at night the moon's blue is over it. PROVISIONAL)
-            var im = Ui.Imagine("Pictura", loc, s, Color.Lerp(Color.white, new Color(0.5f, 0.56f, 0.78f), TimpSat.Noapte));
+            var im = Ui.Imagine("Pictura", loc, s, Color.Lerp(Color.white, new Color(0.5f, 0.56f, 0.78f), TimpSat.Intuneric));
             im.raycastTarget = false;
             Ui.Umple(im.rectTransform);
             if (!m_CatEcranul) CasetaDialog.Rama(m_Imagine, m_Tema, 7f);
@@ -251,7 +251,8 @@ namespace FangsHonor.Sat
                 bool aici = Calatoria.Vizibila(o);
                 if (!aici && !Lipseste(o)) continue;
                 string deCe = aici ? Calatoria.DeCeNu(o) : $"cu {o.cine} în grup";
-                var preturi = deCe != null ? new List<string> { deCe } : Calatoria.Costuri(o);
+                // (too few coins or rations: the price itself, with how many there are)
+                var preturi = deCe == null || deCe == "n-ai destule monede" || deCe == "n-ai destule rații" ? Calatoria.Costuri(o) : new List<string> { deCe };
                 // (the options are counted as the data writes them, the hidden ones too)
                 var sfat = aici && m_Jurnal ? Sfatuitori(m_E.id, i + 1, o) : new List<Calatoria.Sfat>();
                 Action clic = deCe != null ? (Action)null : () => Alege(o);
@@ -281,7 +282,7 @@ namespace FangsHonor.Sat
             int taste = m_Taste.Count;
             if (taste > 1)
             {
-                var t = Pergament.Scrie(m_Sub, m_Tema, "Taste", $"tastele 1–{taste} aleg{(m_LaEsc ? " · Esc: mai departe" : m_Jurnal ? " · Esc: meniul" : "")}", 16f, CasetaDialog.Stins, Pergament.Litera.Inclinata, 0f, 0f, 420f, 22f, TextAlignmentOptions.BottomRight);
+                var t = Pergament.Scrie(m_Sub, m_Tema, "Taste", $"tastele 1–{taste} aleg{(m_LaEsc ? $" · Esc: {(m_E.optiuni.Last().text.Contains("rămânem") ? "rămâi" : "mai departe")}" : m_Jurnal ? " · Esc: meniul" : "")}", 16f, CasetaDialog.Stins, Pergament.Litera.Inclinata, 0f, 0f, 420f, 22f, TextAlignmentOptions.BottomRight);
                 Ui.Pune(t.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(420f, 22f), new Vector2(-94f, 18f));   // (clear of the frame's corner)
             }
             return y + (cati > 0 ? cati * k_Sfat - 4f : taste > 1 ? 22f : 4f);

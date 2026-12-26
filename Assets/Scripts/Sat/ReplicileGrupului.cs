@@ -140,7 +140,7 @@ namespace FangsHonor.Sat
             coada.type = Image.Type.Sliced;
             coada.raycastTarget = false;
             m_Coada = coada.rectTransform;
-            m_BalonText = Ui.Text("Text", go, "", 20f, new Color(0.2f, 0.13f, 0.08f), TextAlignmentOptions.Center, tema.font);
+            m_BalonText = Ui.Cerneala(Ui.Text("Text", go, "", 22f, new Color(0.2f, 0.13f, 0.08f), TextAlignmentOptions.Center, tema.font), 0.1f);
             m_BalonText.raycastTarget = false;
             Ui.Umple(m_BalonText.rectTransform, 18f, 12f);
             var c = m_Parinte.GetComponentInParent<Canvas>();
@@ -239,8 +239,8 @@ namespace FangsHonor.Sat
                 // on the road: the bubble over the one who speaks
                 m_Vorbeste = mb;
                 m_BalonText.text = text;
-                var m = m_BalonText.GetPreferredValues(text, 340f, 400f);
-                float w = Mathf.Clamp(m.x + 40f, 120f, 380f);
+                var m = m_BalonText.GetPreferredValues(text, 374f, 400f);
+                float w = Mathf.Clamp(m.x + 40f, 120f, 414f);
                 float h = m_BalonText.GetPreferredValues(text, w - 36f, 400f).y + 26f;
                 m_Balon.anchorMin = m_Balon.anchorMax = new Vector2(0.5f, 0.5f);
                 m_Balon.pivot = new Vector2(0.5f, 0f);

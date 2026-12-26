@@ -205,8 +205,9 @@ namespace FangsHonor.Sat
             }
             t.s.sortingOrder = o;
             t.u.sortingOrder = o - 1;
-            var c = Color.Lerp(Color.white, new Color(0.42f, 0.45f, 0.62f), TimpSat.Noapte);
-            c = Color.Lerp(c, c * new Color(1f, 0.86f, 0.72f), TimpSat.Foc * (1f - TimpSat.Noapte));   // the evening's warmth
+            // (nothing lights them, FangsHonor/Mers: they take the hour's and the weather's light by themselves, as the ground does)
+            var l = TimpSat.Lumina;
+            var c = new Color(l.r, l.g, l.b) * Color.Lerp(Color.white, new Color(0.42f, 0.45f, 0.62f), TimpSat.Noapte);
             c.a = t.alfa;
             t.s.color = c;
             t.u.color = new Color(0f, 0f, 0f, 0.3f * t.alfa * (1f - TimpSat.Acoperit * 0.6f) / (1f + est * 0.15f));

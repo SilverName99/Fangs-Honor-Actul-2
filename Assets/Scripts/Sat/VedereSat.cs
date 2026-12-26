@@ -22,6 +22,17 @@ namespace FangsHonor.Sat
         [Tooltip("Se vede vremea (ploaia, ceața): afară da, în camere și sub șopron nu.")]
         public bool cuVreme = true;
 
+        /// <summary>It has a picture of its own for the night (the taproom has none: it keeps the evening's light).</summary>
+        public bool CuNoapte
+        {
+            get
+            {
+                var fundal = transform.Find("Spate/Fundal");
+                var zn = fundal != null ? fundal.GetComponent<ZiNoapte>() : null;
+                return zn == null || zn.noapte != null || zn.variante.Count > 0;
+            }
+        }
+
         [Tooltip("Câte minute trec până ajungi aici, intrând (ca în Actul 1: 15 spre o zonă sau o hartă, 2 spre un loc). Ieșirea, înapoi, nu ia timp.")]
         public float minute;
 

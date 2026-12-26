@@ -1,12 +1,12 @@
 # Drumul de pe podiș în câmpie: dealurile coboară în câmpia plată (cerut de autor), la 1920×1080.
-# Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/Test_TrecerePodisCampie"]'
+# Construit cu: unity command script run --file Tools/unity/FundalBuilder.cs --entry FundalBuilder.Build --args '["Surse/Fundaluri/Trecere/trecere_podis_campie.txt"]'
 scene=Assets/Scenes/Test_TrecerePodisCampie.unity
 camera_size=12.6
 camera_y=8.2
-# Straturile se schimbă unul câte unul, fiecare cu viteza lui, așa că pădurea se rărește treptat (propus de Claude):
-# - cerul și departele, care abia se mișcă, trec încet unul în celălalt cât merge camera (fade=);
-# - mijlocul, drumul și prim-planul sunt bucăți puse cap la cap (route=): pădurea, liziera, podișul, cu
-#   pădurea (intrarea înapoi: trecere_podis_padure.txt). Benzile de trecere și bucățile de dinainte și de după ele: Tools/fundal/trecere.py (README-ul de aici).
+# Straturile se schimbă unul câte unul, fiecare cu viteza lui, așa că dealurile coboară încet (propus de Claude):
+# - departele, care abia se mișcă, trece încet unul în celălalt cât merge camera (fade=); cerul e același;
+# - mijlocul e din bucăți puse cap la cap (route=): podișul, dealurile care coboară, câmpia (înapoi: trecere_campie_podis.txt).
+#   Benzile de trecere și bucățile de dinainte și de după ele: Tools/fundal/trecere.py (README-ul de aici).
 layer=Cer|Assets/Art/Fundaluri/Podis/Podis_Cer.png|49|-5.4|0.97|-50|Fundal
 layer=Departe|Assets/Art/Fundaluri/Podis/Podis_Departe.png|73|3.8|0.85|-40|Fundal
 layer=DeparteCampie|Assets/Art/Fundaluri/Campie/Campie_Departe.png|73|7.8|0.85|-39|Fundal
@@ -14,18 +14,18 @@ layer=Mijloc|Assets/Art/Fundaluri/Podis/Podis_Mijloc.png|68|2.0|0.55|-30|Fundal
 layer=Drum|Assets/Art/Fundaluri/Podis/Podis_Drum.png|60|-4.47|0|-20
 layer=PrimPlan|Assets/Art/Fundaluri/Podis/Podis_PrimPlan.png|87|-6.14|-0.45|50
 
-# Liziera (sau trecerea) e la mijlocul ecranului după 110 unități de mers (~49 s; T grăbește timpul).
-route=Mijloc|110|Assets/Art/Fundaluri/Podis/Podis_Mijloc.png*,Assets/Art/Fundaluri/Trecere/Podis_Campie_Mijloc_Inainte.png,@Assets/Art/Fundaluri/Trecere/Podis_Campie_Mijloc.png,Assets/Art/Fundaluri/Trecere/Podis_Campie_Mijloc_Dupa.png,Assets/Art/Fundaluri/Campie/Campie_Mijloc.png*
-fade=Departe|out|80|160|urca=3
-fade=DeparteCampie|in|80|160|urca=3
-# grupul, ca pe drumul prin pădure, dar merge 100 s; în Play, T grăbește timpul de 4 ori
-# cei din grup: Vale, Elian și Finn, în ordinea asta (prefaburile se iau pe rând; cerut de autor, 16 decembrie 2026: în toate testele de mers, cei trei; înainte, 6 de Vale)
-group=Assets/Art/Personaje/Vale/Vale.prefab,Assets/Art/Personaje/Elian/Elian_Drum.prefab,Assets/Art/Personaje/Finn/Finn_Drum.prefab|3|2.9|1.8|2.254|100|0.38|2
-fast_key=1
+# Liziera (sau trecerea) e la mijlocul ecranului după 200 de unități de mers (~89 s): atât loc e înaintea ei ca
+# trecerea să se poată deschide de cu o zi înainte, dimineața, pe nevăzute (Treceri.cs).
+route=Mijloc|200|Assets/Art/Fundaluri/Podis/Podis_Mijloc.png*,Assets/Art/Fundaluri/Trecere/Podis_Campie_Mijloc_Inainte.png,@Assets/Art/Fundaluri/Trecere/Podis_Campie_Mijloc.png,Assets/Art/Fundaluri/Trecere/Podis_Campie_Mijloc_Dupa.png,Assets/Art/Fundaluri/Campie/Campie_Mijloc.png*
+fade=Departe|out|170|250|urca=3
+fade=DeparteCampie|in|170|250|urca=3
+# grupul, ca pe drumul prin pădure (padure_drum.txt): cei cinci care știu să meargă, 300 s. În joc se văd doar cei din grup
+# (DrumulDeAproape.Aseaza), iar trecerea începe atât de departe cât spun orele drumului (Treceri.cs)
+group=Assets/Art/Personaje/Vale/Vale.prefab,Assets/Art/Personaje/Elian/Elian_Drum.prefab,Assets/Art/Personaje/Finn/Finn_Drum.prefab,Assets/Art/Personaje/Roderick/Roderick_Drum.prefab,Assets/Art/Personaje/Bram/Bram_Drum.prefab|5|2.9|1.8|2.254|300|0.38|2
 moments=Surse/Fundaluri/Trecere/trecere6_momente.txt
 stars=1
 weather=Surse/Fundaluri/Trecere/trecere6_vreme.txt
 clock=Assets/Art/Interfata/Tema.asset
-torches=1,3
+torches=1,3,5
 torch_hand=Mers|mana_fata|0.12,0
 torch_hand=Odihna|brat_fata_mana|0.1,0
