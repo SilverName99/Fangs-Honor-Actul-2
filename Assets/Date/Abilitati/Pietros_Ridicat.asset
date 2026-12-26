@@ -64,12 +64,13 @@ MonoBehaviour:
   sigur: 0
   peCamp:
     direct: {fileID: 0}
-    cale: 
+    cale: LaCerere/Lovituri/Pietros_Ridicat_camp
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
+    parte: 1.5
     piept: {x: 0, y: 0}
+  peCampMuta: 0.16
   seInvata: 
   deHotarat: 1

@@ -69,7 +69,7 @@ namespace FangsHonor.Interfata
         {
             Efect.Aparat when at.ce.Count > 0 => ($"+{at.cu.efectTarie} armură", Ui.Legat($"Până la tura lui, loviturile spre {at.ce[0].tinta.Nume} le primește el.")),
             Efect.Riposta when Socoteala.CuCeRaspunde(at.cine) != null => (efect, $"Răspunde loviturilor de aproape cu {Socoteala.CuCeRaspunde(at.cine).nume}."),
-            _ => (efect, ""),
+            _ => FaptaFiarei(at) ?? (efect, ""),
         };
     }
 }

@@ -73,11 +73,12 @@ namespace FangsHonor.Sat
             return s;
         }
 
-        // what waits there, in a picture: the beast's own face, a map for the rest (the orcs by their fire are only smoke from afar)
+        // what waits there, in a picture: the beast's own face, a map for the rest (the orcs by their fire are only smoke from afar; and
+        // where something else than the beast is seen, a log or a red rock, nobody knows yet that it is one)
         static Sprite IconVazut(Calatoria.Eveniment e, TemaInterfata tema)
         {
             if (s_IconVazut.TryGetValue(e.id, out var icon) && icon != null) return icon;
-            string lupta = Calatoria.CuFiare(e) ? e.optiuni.SelectMany(o => (o.efecte ?? "").Split(';')).Select(x => x.Trim()).FirstOrDefault(x => x.StartsWith("lupta=")) : null;
+            string lupta = Calatoria.CuFiare(e) && !e.Cand.ContainsKey("vazut") ? e.optiuni.SelectMany(o => (o.efecte ?? "").Split(';')).Select(x => x.Trim()).FirstOrDefault(x => x.StartsWith("lupta=")) : null;
             string cine = lupta?.Substring(6).Split('*', ',')[0].Trim();
             var fata = cine != null ? ListaLuptatori.Incarca()?.inamici.Find(x => x != null && x.nume == cine)?.fata : null;
             return s_IconVazut[e.id] = fata != null ? fata : tema.iconHarta;

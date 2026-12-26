@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: Scorburarul
   numeInFraza: Scorburarul
-  descriere: "C\xE2t un urs, cu blana ca scoar\u021Ba: pare un bu\u0219tean p\xE2n\u0103 te apropii. Love\u0219te drept \xEEn fa\u021Ba lui; cu scoar\u021Ba spart\u0103, se face bu\u0219tean, de cel mult dou\u0103 ori."
-  regula: 
+  descriere: "C\xE2t un urs, cu blana ca scoar\u021Ba: pare un bu\u0219tean p\xE2n\u0103 te apropii."
+  regula: "Love\u0219te drept \xEEn fa\u021Ba lui. Cu scoar\u021Ba spart\u0103, se face bu\u0219tean, de cel mult dou\u0103 ori."
   fata: {fileID: 21300000, guid: 9e268c8631c05e044964f4484119c576, type: 3}
   portret: {fileID: 21300000, guid: 9e268c8631c05e044964f4484119c576, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}

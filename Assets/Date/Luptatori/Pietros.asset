@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
   nume: Pietrosul
   numeInFraza: Pietrosul
-  descriere: "O fiar\u0103 din Stepele Ro\u0219ii, cu pl\u0103ci de piatr\u0103 crescute \xEEn piele. Se ridic\u0103 o rund\u0103, bate p\u0103m\xE2ntul, apoi \xEEl izbe\u0219te pe cel care l-a lovit ultimul; f\u0103r\u0103 piatr\u0103 \u0219i r\u0103nit, fuge."
-  regula: 
+  descriere: "O fiar\u0103 din Stepele Ro\u0219ii, cu pl\u0103ci de piatr\u0103 crescute \xEEn piele."
+  regula: "Se ridic\u0103 o rund\u0103, bate p\u0103m\xE2ntul (cei din fa\u021B\u0103 \u0219i de la mijloc), apoi \xEEl izbe\u0219te pe cel care l-a lovit ultimul. F\u0103r\u0103 piatr\u0103 \u0219i r\u0103nit, fuge."
   fata: {fileID: 21300000, guid: a07ba1cf3d67bf34ea6d9a8f4b3b8835, type: 3}
   portret: {fileID: 21300000, guid: a07ba1cf3d67bf34ea6d9a8f4b3b8835, type: 3}
   arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}

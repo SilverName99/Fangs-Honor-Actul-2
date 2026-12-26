@@ -8,7 +8,7 @@ beast is met, nobody has them.
     ... --peste                                      also replaces pictures and PSB files that differ from the ones in Surse/Fiare
 
 It puts in only what the game can already take, and says what waits and for what; run it again after each of these:
-    the fog wolf's rows      wait for the state Efect.Ceata (Assets/Scripts/Lupta/Abilitate.cs): without it the builder stops
+    the fog wolf's rows      wait for his rule (Assets/Scripts/Lupta/Fiarele.cs) and for the state Efect.Ceata: without it the builder stops
     the road's events        wait for the beasts' rules (Assets/Scripts/Lupta/Fiarele.cs) and for the beast's prefab;
                              the fog wolves and the Sălămâzdra also for C2 (weather on events), the Pietros also for C3 (the high plain
                              on the detour). The Scorburar needs neither.
@@ -39,36 +39,51 @@ LUPTATORI = '''# Fiarele Aldariei (alese de autor, 24 decembrie 2026). Cifrele, 
 # Ceata (efect): următoarea lovitură cu daune trece prin gol și îl scoate din ceață; lumina (vizual=Orbire, Raze) îl scoate și
 # îl și atinge. Dacă iese singur, lovitura lui e cu <tărie>% mai tare.
 abilitate=Assets/Date/Abilitati/LupCeata_Muscatura.asset|Mușcătura din ceață|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/LupCeata_Muscatura.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Mușcă pe unul din față sau de la mijloc. Din ceață, mușcă de o dată și jumătate mai tare.||1|0|0.69|0
-abilitate=Assets/Date/Abilitati/LupCeata_Ceata.asset|Se pierde în ceață|Assets/Art/Interfata/Vreme/Ceata.png|Assets/Art/Lovituri/LupCeata_Ceata.png|111/111|111/111|sine|0|0|0|0|Ceata|99|50|1|Se pierde în ceață: următoarea lovitură trece prin gol, apoi se vede iar.||1|0|0.90|0
+abilitate=Assets/Date/Abilitati/LupCeata_Ceata.asset|Se pierde în ceață|Assets/Art/Interfata/Vreme/Ceata.png|Assets/Art/Lovituri/LupCeata_Ceata.png|111/111|111/111|sine|0|0|0|0|Ceata|99|50|1|Se pierde în ceață: următoarea lovitură trece prin gol, apoi lupul se vede iar.||1|0|0.90|0
 abilitate=Assets/Date/Abilitati/Scorburar_Laba.asset|Laba de scoarță|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Scorburar_Laba.png|111/111|100/100|inamic|0|1|0|0|Niciunul|0|0|1|O labă grea, cu gheare ca niște rădăcini, peste unul din față.||1|0|1.16|0
-abilitate=Assets/Date/Abilitati/Scorburar_Bustean.asset|Se face buștean|Assets/Art/Interfata/Iconite/Garda.png|Assets/Art/Lovituri/Scorburar_Bustean.png|111/111|111/111|sine|0|0|0|0|Niciunul|0|0|1|Se strânge ghem și nu lovește: scoarța se închide la loc, 5–7 armură.||1|0|0.81|0|armura=5-7
+abilitate=Assets/Date/Abilitati/Scorburar_Bustean.asset|Se face buștean|Assets/Art/Interfata/Iconite/Garda.png|Assets/Art/Lovituri/Scorburar_Bustean.png|111/111|111/111|sine|0|0|0|0|Niciunul|0|0|1|Se strânge ghem și nu lovește: scoarța se închide la loc, 5–7 armură.||1|0|0.81|0|armura=5-7 camp=Assets/Art/Lovituri/Scorburar_Bustean.png,0.81,0.01
 abilitate=Assets/Date/Abilitati/Salamazdra_Scuipat.asset|Scuipatul|Assets/Art/Interfata/Iconite/Impunsatura.png|Assets/Art/Lovituri/Salamazdra_Scuipat.png|111/111|111/111|inamic|0|0.5|0|0|Otrava|3|3|1|Scuipă venin pe oricine, oriunde ar sta: daune mici, dar otrava trece prin armură.||1|0|1.08|1
 abilitate=Assets/Date/Abilitati/Salamazdra_Coada.asset|Coada|Assets/Art/Interfata/Iconite/TaieturaLarga.png|Assets/Art/Lovituri/Salamazdra_Coada.png|111/111|100/100|inamic|1|1|0|0|Niciunul|0|0|1|Mătură cu coada pe toți cei din față, sus și jos.||1|0|1.33|0
 abilitate=Assets/Date/Abilitati/Pietros_Izbitura.asset|Izbitura|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Pietros_Izbitura.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Izbește cu fruntea de piatră pe unul din față sau de la mijloc.||1|0|0.92|0
-abilitate=Assets/Date/Abilitati/Pietros_Ridicat.asset|Bate pământul|Assets/Art/Interfata/Iconite/LovituraScut.png|Assets/Art/Lovituri/Pietros_Ridicat.png|111/111|110/110|inamic|1|1|0|0|Niciunul|0|0|1|Stă o rundă pe picioarele din spate, apoi cade cu toată greutatea: îi lovește pe toți cei din față și de la mijloc.||1|0|1.5|0
-luptator=Assets/Date/Luptatori/LupCeata.asset|Lup de ceață|Assets/Art/Interfata/Fete/LupCeata.png|Assets/Art/Interfata/Fete/LupCeata.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|18|0|7|80|25|6|8|5|Assets/Art/Lovituri/LupCeata.asset|Un lup cu picioare lungi și urechi înalte, care vine doar pe ceață. Începe lupta în ceață. Mușcă pe cine stă singur pe coloana lui, altfel pe cel mai slab. Rănit, se pierde iar în ceață și mușcă de acolo mai tare; rămas ultimul și rănit, fuge.|Assets/Art/Personaje/LupCeata/LupCeata.prefab
+abilitate=Assets/Date/Abilitati/Pietros_Ridicat.asset|Bate pământul|Assets/Art/Interfata/Iconite/LovituraScut.png|Assets/Art/Lovituri/Pietros_Ridicat.png|111/111|110/110|inamic|1|1|0|0|Niciunul|0|0|1|Stă o rundă pe picioarele din spate, apoi cade cu toată greutatea: îi lovește pe toți cei din față și de la mijloc.||1|0|1.5|0|camp=Assets/Art/Lovituri/Pietros_Ridicat_camp.png,1.5,0.16
+luptator=Assets/Date/Luptatori/LupCeata.asset|Lup de ceață|Assets/Art/Interfata/Fete/LupCeata.png|Assets/Art/Interfata/Fete/LupCeata.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|18|0|7|80|25|6|8|5|Assets/Art/Lovituri/LupCeata.asset|Un lup cu picioare lungi și urechi înalte, care vine doar pe ceață.|Assets/Art/Personaje/LupCeata/LupCeata.prefab
 abilitati=Assets/Date/Luptatori/LupCeata.asset|Assets/Date/Abilitati/LupCeata_Muscatura.asset,Assets/Date/Abilitati/LupCeata_Ceata.asset
 stiute=Assets/Date/Luptatori/LupCeata.asset|Assets/Date/Abilitati/LupCeata_Muscatura.asset,Assets/Date/Abilitati/LupCeata_Ceata.asset
 active=Assets/Date/Luptatori/LupCeata.asset|Assets/Date/Abilitati/LupCeata_Muscatura.asset,Assets/Date/Abilitati/LupCeata_Ceata.asset
-luptator=Assets/Date/Luptatori/Scorburar.asset|Scorburarul|Assets/Art/Interfata/Fete/Scorburar.png|Assets/Art/Interfata/Fete/Scorburar.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|42|8|3|80|3|10|16|5|Assets/Art/Lovituri/Scorburar.asset|Cât un urs, cu blana ca scoarța: pare un buștean până te apropii. Lovește drept în fața lui; cu scoarța spartă, se face buștean, de cel mult două ori.|Assets/Art/Personaje/Scorburar/Scorburar.prefab
+luptator=Assets/Date/Luptatori/Scorburar.asset|Scorburarul|Assets/Art/Interfata/Fete/Scorburar.png|Assets/Art/Interfata/Fete/Scorburar.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|42|8|3|80|3|10|16|5|Assets/Art/Lovituri/Scorburar.asset|Cât un urs, cu blana ca scoarța: pare un buștean până te apropii.|Assets/Art/Personaje/Scorburar/Scorburar.prefab
 abilitati=Assets/Date/Luptatori/Scorburar.asset|Assets/Date/Abilitati/Scorburar_Laba.asset,Assets/Date/Abilitati/Scorburar_Bustean.asset
 stiute=Assets/Date/Luptatori/Scorburar.asset|Assets/Date/Abilitati/Scorburar_Laba.asset,Assets/Date/Abilitati/Scorburar_Bustean.asset
 active=Assets/Date/Luptatori/Scorburar.asset|Assets/Date/Abilitati/Scorburar_Laba.asset,Assets/Date/Abilitati/Scorburar_Bustean.asset
-luptator=Assets/Date/Luptatori/Salamazdra.asset|Sălămâzdra|Assets/Art/Interfata/Fete/Salamazdra.png|Assets/Art/Interfata/Fete/Salamazdra.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|38|2|4|85|8|6|10|5|Assets/Art/Lovituri/Salamazdra.asset|Cât un vițel, neagră și udă, cu pete galbene; iese din șanțuri când plouă. Pe rând: scuipă pe cineva din spate, apoi dă cu coada în cei din față.|Assets/Art/Personaje/Salamazdra/Salamazdra.prefab
+luptator=Assets/Date/Luptatori/Salamazdra.asset|Sălămâzdra|Assets/Art/Interfata/Fete/Salamazdra.png|Assets/Art/Interfata/Fete/Salamazdra.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|38|2|4|85|8|6|10|5|Assets/Art/Lovituri/Salamazdra.asset|Cât un vițel, neagră și udă, cu pete galbene; iese din șanțuri când plouă.|Assets/Art/Personaje/Salamazdra/Salamazdra.prefab
 abilitati=Assets/Date/Luptatori/Salamazdra.asset|Assets/Date/Abilitati/Salamazdra_Scuipat.asset,Assets/Date/Abilitati/Salamazdra_Coada.asset
 stiute=Assets/Date/Luptatori/Salamazdra.asset|Assets/Date/Abilitati/Salamazdra_Scuipat.asset,Assets/Date/Abilitati/Salamazdra_Coada.asset
 active=Assets/Date/Luptatori/Salamazdra.asset|Assets/Date/Abilitati/Salamazdra_Scuipat.asset,Assets/Date/Abilitati/Salamazdra_Coada.asset
-luptator=Assets/Date/Luptatori/Pietros.asset|Pietrosul|Assets/Art/Interfata/Fete/Pietros.png|Assets/Art/Interfata/Fete/Pietros.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|44|22|1|80|0|9|13|5|Assets/Art/Lovituri/Pietros.asset|O fiară din Stepele Roșii, cu plăci de piatră crescute în piele. Se ridică o rundă, bate pământul, apoi îl izbește pe cel care l-a lovit ultimul; fără piatră și rănit, fuge.|Assets/Art/Personaje/Pietros/Pietros.prefab
+luptator=Assets/Date/Luptatori/Pietros.asset|Pietrosul|Assets/Art/Interfata/Fete/Pietros.png|Assets/Art/Interfata/Fete/Pietros.png|Assets/Art/Interfata/Iconite/Lovitura.png|-|-|44|22|1|80|0|9|13|5|Assets/Art/Lovituri/Pietros.asset|O fiară din Stepele Roșii, cu plăci de piatră crescute în piele.|Assets/Art/Personaje/Pietros/Pietros.prefab
 abilitati=Assets/Date/Luptatori/Pietros.asset|Assets/Date/Abilitati/Pietros_Izbitura.asset,Assets/Date/Abilitati/Pietros_Ridicat.asset
 stiute=Assets/Date/Luptatori/Pietros.asset|Assets/Date/Abilitati/Pietros_Izbitura.asset,Assets/Date/Abilitati/Pietros_Ridicat.asset
 active=Assets/Date/Luptatori/Pietros.asset|Assets/Date/Abilitati/Pietros_Izbitura.asset,Assets/Date/Abilitati/Pietros_Ridicat.asset
 articulat=Assets/Date/Luptatori/LupCeata.asset|Lupul de ceață
 articulat=Assets/Date/Luptatori/Scorburar.asset|Scorburarul
 articulat=Assets/Date/Luptatori/Salamazdra.asset|Sălămâzdra
-articulat=Assets/Date/Luptatori/Pietros.asset|Pietrosul'''
+articulat=Assets/Date/Luptatori/Pietros.asset|Pietrosul
+regula=Assets/Date/Luptatori/LupCeata.asset|Începe lupta în ceață. Mușcă pe cine stă singur pe coloana lui, altfel pe cel mai slab. Rănit, se pierde iar în ceață și mușcă de acolo mai tare; rămas ultimul și rănit, fuge.
+regula=Assets/Date/Luptatori/Scorburar.asset|Lovește drept în fața lui. Cu scoarța spartă, se face buștean, de cel mult două ori.
+regula=Assets/Date/Luptatori/Salamazdra.asset|Pe rând: scuipă pe cel mai din spate care n-are Otravă, apoi dă cu coada în cei din față.
+regula=Assets/Date/Luptatori/Pietros.asset|Se ridică o rundă, bate pământul (cei din față și de la mijloc), apoi îl izbește pe cel care l-a lovit ultimul. Fără piatră și rănit, fuge.'''
+# the same rows as this script wrote them before step R2, when the rule had no field of its own (regula=) and nothing kept the
+# two drawings on the field (camp=): where they are found, they are put right
+VECHI = []
+for _nou, _vechi in (
+        ('care vine doar pe ceață.|', 'care vine doar pe ceață. Începe lupta în ceață. Mușcă pe cine stă singur pe coloana lui, altfel pe cel mai slab. Rănit, se pierde iar în ceață și mușcă de acolo mai tare; rămas ultimul și rănit, fuge.|'),
+        ('pare un buștean până te apropii.|', 'pare un buștean până te apropii. Lovește drept în fața lui; cu scoarța spartă, se face buștean, de cel mult două ori.|'),
+        ('iese din șanțuri când plouă.|', 'iese din șanțuri când plouă. Pe rând: scuipă pe cineva din spate, apoi dă cu coada în cei din față.|'),
+        ('cu plăci de piatră crescute în piele.|', 'cu plăci de piatră crescute în piele. Se ridică o rundă, bate pământul, apoi îl izbește pe cel care l-a lovit ultimul; fără piatră și rănit, fuge.|'),
+        (' camp=Assets/Art/Lovituri/Scorburar_Bustean.png,0.81,0.01', ''), ('|camp=Assets/Art/Lovituri/Pietros_Ridicat_camp.png,1.5,0.16', ''),
+        ('Pietros_Ridicat_camp.png,1.5', 'Pietros_Ridicat.png,1.5')):
+    VECHI += [_r.replace(_nou, _vechi) for _r in LUPTATORI.split('\n') if _nou in _r]
 
 EVENIMENTE = '''# Fiarele Aldariei (alese de autor, 24 decembrie 2026; textele și prețurile propuse de Claude, PROVIZORII). O dată fiecare,
-# nu în prima zi (mers=12), niciodată două fiare în aceeași zi (Calatoria.Fiare).
+# nu în prima zi (mers=12), niciodată două fiare în aceeași zi (Calatoria.k_Fiare).
 eveniment=lup_ceata|padure,podis|Ochi în ceață|În ceață, de o parte și de alta a potecii, stau două perechi de ochi palizi. Nu clipesc. Facem un pas, fac și ei unul, fără zgomot. „Lupi de ceață”, șoptește Finn. „Credeam că-s din povești.”|vreme=1;sigur=1;mers=12;vazut=-
 optiune=lup_ceata|(Luptăm.)|||lupta=Lup de ceață*2|Scoatem armele. Ochii nu se mai văd, iar ceața începe să se miște.|
 optiune=lup_ceata|(Așteptăm, spate în spate, să se ridice ceața.)|||ore=3;vreme=0|Stăm lipiți unii de alții și nu scoatem o vorbă. Când soarele sparge ceața, pe potecă nu mai e nimeni. Doar iarba din jurul nostru e călcată în cerc.|Doi lupi de ceață ne-au dat târcoale. Am stat spate în spate până s-a ridicat ceața.
@@ -77,8 +92,8 @@ optiune=lup_ceata|(Elian ține lumina aprinsă.)|Fratele Elian||ore=1|Fratele El
 
 eveniment=scorburar|padure|Un buștean în potecă|În mijlocul potecii zace un buștean gros, plin de mușchi. De departe pare căzut de mult. De aproape, scoarța lui se ridică și coboară. „Un scorburar”, șoptește Fratele Elian. „Vânătorii jurau că există.”|mers=12;vazut=un buștean gros, căzut în potecă
 optiune=scorburar|(Luptăm.)|||lupta=Scorburarul*1|Bușteanul se desface încet. Are gheare ca niște rădăcini și nu-i place că l-am trezit.|
-optiune=scorburar|(Îl ocolim prin desiș.)|||ore=2|Facem un ocol mare, prin desiș, și ne uităm unde călcăm. Când ajungem iar la potecă, bușteanul e tot acolo.|Un scorburar dormea în mijlocul potecii. L-am ocolit prin desiș.
-optiune=scorburar|(Trecem pe lângă el, în vârful picioarelor.)|||viata=-2|Ultimul dintre noi calcă pe o creangă uscată. O labă iese din buștean și ne mătură pe toți în mărăcini, apoi se trage la loc.|Am trecut pe lângă un scorburar adormit. Ne-a aruncat în mărăcini fără să se trezească de tot.
+optiune=scorburar|(Îl ocolim prin desiș.)|||ore=2|Facem un ocol mare, prin desiș, și ne uităm unde călcăm. Când ajungem iar la potecă, bușteanul e tot acolo.|Un scorburar moțăia în mijlocul potecii, cu un ochi întredeschis. L-am ocolit prin desiș.
+optiune=scorburar|(Trecem pe lângă el, în vârful picioarelor.)|||viata=-2|Ultimul dintre noi calcă pe o creangă uscată. O labă iese din buștean și ne mătură pe toți în mărăcini, apoi se trage la loc.|Am trecut pe lângă un scorburar care moțăia. Ne-a aruncat în mărăcini fără să se trezească de tot.
 optiune=scorburar|(Finn îl momește cu merinde.)|Finn|ratii=1|ratii=-1;ore=0.5|Finn lasă bucăți de pâine în șir, până departe de potecă. Bușteanul adulmecă, se desface și se duce după ele, mormăind. „Orice mormăie așa e flămând”, zice Finn.|Finn a momit un scorburar departe de potecă, cu bucăți de pâine.
 
 eveniment=salamazdra|padure,campie,lanuri|Bule în șanț|Plouă mărunt. În șanțul de lângă drum, apa face bule într-un singur loc. Facem zece pași. Bulele vin după noi. „Sălămâzdră”, zice Finn și se dă la mijlocul drumului. „Să nu stați în fața ei.”|vreme=2;sigur=1;mers=12;vazut=-
@@ -289,13 +304,14 @@ def main():
     # what the game has already
     enum = re.search(r'enum Efect\s*\{(.*?)\n    \}', T.t('Assets/Scripts/Lupta/Abilitate.cs'), re.S)
     cod = re.sub(r'//.*', '', enum.group(1)) if enum else ''
-    ceata = bool(re.search(r'\bCeata\b', cod))
     reguli = T.are('Assets/Scripts/Lupta/Fiarele.cs')
+    # the fog wolf: his state, and his own rule (it comes last, step R2, third piece)
+    ceata = bool(re.search(r'\bCeata\b', cod)) and reguli and '"Lup de ceață"' in T.t('Assets/Scripts/Lupta/Fiarele.cs')
     c2 = len(re.findall(r'^eveniment=ceata_deasa\|', T.t(F_EV), re.M)) == 1
     c3 = bool(re.search(r'^sector_drum=poarta_piatra\|muchie\|', T.t(F_SEC), re.M))
     prefab = {n: T.are(f'Assets/Art/Personaje/{n}/{n}.prefab') for n in NUME}
     da = lambda x: 'da' if x else 'nu'
-    print(f'În joc acum: starea Ceata {da(ceata)}, regulile fiarelor {da(reguli)}, C2 {da(c2)}, C3 {da(c3)}, prefaburi '
+    print(f'În joc acum: regulile fiarelor {da(reguli)}, a lupului de ceață {da(ceata)}, C2 {da(c2)}, C3 {da(c3)}, prefaburi '
           + (', '.join(n for n in NUME if prefab[n]) or 'niciunul'))
 
     # 1. the files
@@ -303,12 +319,14 @@ def main():
     for n in NUME:
         copii += [(f'poze/{n}_{x}.png', f'Assets/Art/Lovituri/{n}_{x}.png') for x in (*POZE[n], 'Lovit', 'Ferit', 'Cazut', 'Stat')]
         copii += [(f'poze/{n}_Fata.png', f'Assets/Art/Interfata/Fete/{n}.png'), (f'unity/{n}.psb', f'Assets/Art/Personaje/{n}/{n}.psb')]
+    # the reared Pietros as he stands on the field, without the flying pebbles: made by pe_camp.py
+    copii += [('poze/Pietros_Ridicat_camp.png', 'Assets/Art/Lovituri/Pietros_Ridicat_camp.png')]
     copii += [(f'marfa/{n}.png', f'Assets/Resources/Merinde/{n}.png') for n in MARFA]
     noi, la_fel = [], 0
     for a, b in copii:
         sa, sb = os.path.join(AICI, a), f'{root}/{b}'
         if not os.path.exists(sa):
-            T.lipsa.append(f'lipsește Surse/Fiare/{a}')
+            T.lipsa.append(f'lipsește Surse/Fiare/{a}' + (': îl face Surse/Fiare/pe_camp.py' if a.endswith('_camp.png') else ''))
         elif not os.path.exists(sb):
             noi.append((sa, sb))
         elif filecmp.cmp(sa, sb, shallow=False):
@@ -325,8 +343,8 @@ def main():
     toate = LUPTATORI.split('\n')
     if not ceata:
         toate = [r for r in toate if '/LupCeata' not in r and not r.startswith('# Ceata (efect)') and not r.startswith('# îl și atinge')]
-        T.asteapta.append('rândurile Lupului de ceață din luptatori.txt: starea Efect.Ceata nu e în cod')
-    T.randuri(F_LUP, toate, ANCORA_LUPTATORI)
+        T.asteapta.append('rândurile Lupului de ceață din luptatori.txt: regula lui nu e în cod (Fiarele.cs, pasul R2, bucata a treia)')
+    T.randuri(F_LUP, toate, ANCORA_LUPTATORI, vechi=VECHI)
     l = T.un_rand(F_LUP, 'inamici=')
     if l:
         cine = [f'Assets/Date/Luptatori/{n}.asset' for n in NUME if n != 'LupCeata' or ceata]
@@ -363,7 +381,7 @@ def main():
     vin = []
     for k, n in cine.items():
         de_ce = [x for x, are in (('regulile fiarelor (Fiarele.cs)', reguli), (f'{n}.prefab', prefab[n]),
-                                  ('starea Ceata', ceata or k != 'lup_ceata'), ('C2 (vremea la întâmplări)', c2 or k == 'scorburar'),
+                                  ('regula lupului', ceata or k != 'lup_ceata'), ('C2 (vremea la întâmplări)', c2 or k == 'scorburar'),
                                   ('C3 (podișul pe ocoliș)', c3 or k != 'pietros')) if not are]
         if de_ce:
             T.asteapta.append(f'întâlnirea „{ev[k][0].split("|")[2]}”: ' + ', '.join(de_ce))

@@ -19,6 +19,7 @@ Făcute pe 24 decembrie 2026, după ideile alese de autor. Imaginile stau doar p
 - Unde capul e mai aproape sau mai departe de noi decât trupul (Coada, Izbitura, Ridicat, Lovit și Ferit ale Pietrosului), numărul stă între cap și trup.
 - `Salamazdra_Scuipat`: stânga imaginii (19%) e doar jetul; capul începe la 0,19 din lățime.
 - `Pietros_Ridicat` pe câmp, cu labele din spate unde sunt când stă: la înălțimea 1,50 marginea din stânga a imaginii vine la 1,5 unități (0,19 din lățimea statului) în dreapta marginii din stânga a statului.
+- Pe câmp, cât stă ridicat, e `poze/Pietros_Ridicat_camp.png`: același desen, fără pietricelele care îi zboară de sub labe (ar atârna în aer o rundă întreagă). Îl face `pe_camp.py`; la lovitură rămâne desenul cu ele.
 - `_Stat` e același desen cu `_Idle`. `_Fata`: 260×260, ca a mistrețului.
 
 ## Pentru oase

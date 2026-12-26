@@ -104,6 +104,32 @@ optiune=merinde_ude|(Mâncăm acum ce s-a udat.)||ratii=2|ratii=-2;viata=+1|Împ
 optiune=merinde_ude|(Uscăm pâinea la foc.)||lemne=1|ore=1;lemne=-1|Aprindem un foc sub un mal uscat și ținem pâinea deasupra, felie cu felie. O oră și un braț de lemne.|Ploaia ne-a udat merindele. Am uscat pâinea la un foc mic.
 optiune=merinde_ude|(Finn învelește sacul în haina lui.)|Finn||viata_lui=Finn:-2|Finn își scoate haina de piele și înfășoară sacul în ea. „Mie mi-a fost frig toată viața.” Până seara îi clănțăne dinții.|Finn și-a dat haina ca să țină merindele uscate. A tremurat până seara.
 
+# Fiarele Aldariei (alese de autor, 24 decembrie 2026; textele și prețurile propuse de Claude, PROVIZORII). O dată fiecare,
+# nu în prima zi (mers=12), niciodată două fiare în aceeași zi (Calatoria.k_Fiare).
+eveniment=lup_ceata|padure,podis|Ochi în ceață|În ceață, de o parte și de alta a potecii, stau două perechi de ochi palizi. Nu clipesc. Facem un pas, fac și ei unul, fără zgomot. „Lupi de ceață”, șoptește Finn. „Credeam că-s din povești.”|vreme=1;sigur=1;mers=12;vazut=-
+optiune=lup_ceata|(Luptăm.)|||lupta=Lup de ceață*2|Scoatem armele. Ochii nu se mai văd, iar ceața începe să se miște.|
+optiune=lup_ceata|(Așteptăm, spate în spate, să se ridice ceața.)|||ore=3;vreme=0|Stăm lipiți unii de alții și nu scoatem o vorbă. Când soarele sparge ceața, pe potecă nu mai e nimeni. Doar iarba din jurul nostru e călcată în cerc.|Doi lupi de ceață ne-au dat târcoale. Am stat spate în spate până s-a ridicat ceața.
+optiune=lup_ceata|(Le aruncăm din rații.)||ratii=2|ratii=-2|Aruncăm merindele cât putem de departe. Ochii se întorc într-acolo, întâi o pereche, apoi cealaltă. Noi plecăm în partea cealaltă.|Doi lupi de ceață ne-au ținut calea. Le-am aruncat din rații și ne-au lăsat.
+optiune=lup_ceata|(Elian ține lumina aprinsă.)|Fratele Elian||ore=1|Fratele Elian ridică palma și ține lumina sus. Ceața se albește în jurul nostru, iar ochii se trag înapoi. Mergem în pasul lui, încet, până nu-i mai vedem.|Doi lupi de ceață ne-au urmărit. Lumina Fratelui Elian i-a ținut departe.
+
+eveniment=scorburar|padure|Un buștean în potecă|În mijlocul potecii zace un buștean gros, plin de mușchi. De departe pare căzut de mult. De aproape, scoarța lui se ridică și coboară. „Un scorburar”, șoptește Fratele Elian. „Vânătorii jurau că există.”|mers=12;vazut=un buștean gros, căzut în potecă
+optiune=scorburar|(Luptăm.)|||lupta=Scorburarul*1|Bușteanul se desface încet. Are gheare ca niște rădăcini și nu-i place că l-am trezit.|
+optiune=scorburar|(Îl ocolim prin desiș.)|||ore=2|Facem un ocol mare, prin desiș, și ne uităm unde călcăm. Când ajungem iar la potecă, bușteanul e tot acolo.|Un scorburar moțăia în mijlocul potecii, cu un ochi întredeschis. L-am ocolit prin desiș.
+optiune=scorburar|(Trecem pe lângă el, în vârful picioarelor.)|||viata=-2|Ultimul dintre noi calcă pe o creangă uscată. O labă iese din buștean și ne mătură pe toți în mărăcini, apoi se trage la loc.|Am trecut pe lângă un scorburar care moțăia. Ne-a aruncat în mărăcini fără să se trezească de tot.
+optiune=scorburar|(Finn îl momește cu merinde.)|Finn|ratii=1|ratii=-1;ore=0.5|Finn lasă bucăți de pâine în șir, până departe de potecă. Bușteanul adulmecă, se desface și se duce după ele, mormăind. „Orice mormăie așa e flămând”, zice Finn.|Finn a momit un scorburar departe de potecă, cu bucăți de pâine.
+
+eveniment=salamazdra|padure,campie,lanuri|Bule în șanț|Plouă mărunt. În șanțul de lângă drum, apa face bule într-un singur loc. Facem zece pași. Bulele vin după noi. „Sălămâzdră”, zice Finn și se dă la mijlocul drumului. „Să nu stați în fața ei.”|vreme=2;sigur=1;mers=12;vazut=-
+optiune=salamazdra|(Luptăm.)|||lupta=Sălămâzdra*1|Din apă iese un cap lat, negru, cu pete galbene. Apoi iese și restul, cât un vițel.|
+optiune=salamazdra|(Mergem pe departe de apă.)|||ore=2|Ieșim din drum și mergem pe unde e pământul mai sus, prin noroi până la glezne. Bulele rămân în urmă.|O sălămâzdră ne-a urmărit prin șanț. Am mers pe departe de apă.
+optiune=salamazdra|(Fugim pe lângă șanț.)|||viata=-2|O luăm la fugă. Ceva scuipă de două ori în urma noastră, iar stropii ne ard prin haine.|O sălămâzdră ne-a scuipat din șanț. Am scăpat cu fuga.
+optiune=salamazdra|(Elian o ține departe cu focul.)|Fratele Elian||ore=1|Fratele Elian aprinde o creangă cu rășină și merge între noi și apă, fără grabă. „Focul nu-i place”, zice. După o vreme, bulele se întorc de unde au venit.|O sălămâzdră ne-a urmărit prin șanț. Fratele Elian a ținut-o departe cu o creangă aprinsă.
+
+eveniment=pietros|podis|Stânca de pe podiș|În mijlocul podișului stă o stâncă roșie. Toate celelalte pietre sunt cenușii. Din crăpăturile ei curge praf, de parcă ar răsufla. Unchiul Roderick mi-a povestit despre pietroșii din Stepele Roșii. Ăsta a venit, pesemne, în urma orcilor.|mers=12;vazut=o stâncă roșie, singură pe podiș
+optiune=pietros|(Luptăm.)|||lupta=Pietrosul*1|Stânca se ridică pe patru picioare și lasă fruntea în jos.|
+optiune=pietros|(Îl ocolim pe departe.)|||ore=2|Mergem pe marginea podișului. Întoarce capul după fiecare piatră care se rostogolește, dar pe noi nu ne vede.|Am ocolit pe departe un pietros, venit din Stepele Roșii.
+optiune=pietros|(Finn îl momește cu pietre.)|Finn||ore=1|Finn aruncă o piatră, apoi alta, tot mai departe. Pietrosul pornește greu după zgomot, cu fruntea în jos. Așteptăm până nu-l mai auzim.|Finn a momit departe un pietros, aruncând cu pietre.
+optiune=pietros|(Roderick știe cum se trece.)|Roderick||ore=0.5|„Vede prost, băiete, dar aude bine.” Unchiul ne pune să ne legăm cizmele în cârpe. Trecem la treizeci de pași de el, fără o vorbă.|Unchiul Roderick ne-a trecut pe lângă un pietros, cu cizmele legate în cârpe.
+
 eveniment=ceata_deasa|padure,podis|Ceață deasă|Ceața s-a lăsat atât de deasă, că nu-mi văd vârful sabiei. Poteca se desface în trei, și toate trei arată la fel.|vreme=1;sigur=1
 optiune=ceata_deasa|(Așteptăm să se ridice.)|||ore=2;vreme=0|Ne așezăm pe rucsacuri, spate în spate, și așteptăm. După două ore, soarele sparge ceața, iar poteca cea bună se vede singură.|Ne-a prins o ceață deasă. Am așteptat două ore să se ridice.
 optiune=ceata_deasa|(Mergem la nimereală.)|||ore=1;viata=-1|Mergem o oră până dăm iar de același copac strâmb: am umblat în cerc. A doua oară nimerim poteca, cu genunchii juliți de rădăcini.|Ne-am rătăcit prin ceață și am umblat o oră în cerc.

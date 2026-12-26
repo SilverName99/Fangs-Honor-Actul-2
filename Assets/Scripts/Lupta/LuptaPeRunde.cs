@@ -94,7 +94,6 @@ namespace FangsHonor.Lupta
                 foreach (var val in Valuri.urmeaza)   // those who come later are read now, beside the game
                     foreach (var (f, _) in val) if (f != null) f.Pregateste();
             }
-            foreach (var l in asezare.inamiciPusi) RegulaInamic.Incepe(l, asezare);
             if (CuAsezare) yield return AsazaGrupul();
             ArataValul();
             while (!m_Gata)
@@ -124,6 +123,7 @@ namespace FangsHonor.Lupta
                     m_DupaTura.Clear();
                     l.stari.RemoveAll(s => s.runde <= 0);
                     l.aJucat = true;
+                    l.ranit = false;   // his turn is over, played or lost: what lands on him counts from here
                     VerificaSfarsitul();
                 }
                 if (m_Ragaz && !m_Gata) yield return VineValul();
@@ -196,7 +196,6 @@ namespace FangsHonor.Lupta
             foreach (var l in asezare.AdaugaVal(val))
             {
                 if (l.GetComponent<SemnePeCamp>() == null) l.gameObject.AddComponent<SemnePeCamp>();
-                RegulaInamic.Incepe(l, asezare);
                 if (Valuri.adormiti) l.PuneStare(Efect.Ametire, 1, 0);   // they lose their first turn, and only that one (Dezmeticire)
             }
             NimeniLaRand();
@@ -218,6 +217,7 @@ namespace FangsHonor.Lupta
             // his guard over a comrade ends as his own turn comes (Garda)
             foreach (var o in asezare.aliatiPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
             foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
+            if (l.Pregatita == null) l.Semne?.Poza(null);   // so far he was as his last deed had left him (the Scorburar curled up); with a heavy blow ready, he stays so till it falls
             // what is on him counts down; a wound takes health, stun takes the turn
             bool ametit = false, orbit = false;
             m_DupaTura.Clear();
@@ -304,6 +304,7 @@ namespace FangsHonor.Lupta
                     GataPregatirea(l, true);
                     ui.Numar(l, "Dă în gol", new Color(0.9f, 0.85f, 0.75f), 28f);
                     ui.Actualizeaza();
+                    ui.SubMouseDinNou();
                     yield return new WaitForSeconds(1.2f);
                     break;
                 case Fapta.Fel.Rasufla:
@@ -311,6 +312,7 @@ namespace FangsHonor.Lupta
                     yield return new WaitForSeconds(0.8f);
                     break;
                 default:
+                    if (!f.cu.PeInamici) l.Semne?.Poza(f.cu.peCamp, f.cu.peCampMuta);   // he stays so on the field till his next turn
                     ui.Tinte(f.cu, f.tinte);
                     yield return ui.Clipeste(f.tinte);   // the ones he goes for flicker first (asked by the author)
                     ui.Tinte(null, null);
@@ -326,9 +328,10 @@ namespace FangsHonor.Lupta
         IEnumerator Pregateste(InLupta l, Fapta f)
         {
             l.PuneStare(Efect.Pregatit, Socoteala.FaraTermen, 0, null, f.cu).linie = f.linie;
-            l.Semne?.Poza(f.cu.peCamp);   // Zdrobitorul, his hammer up
+            l.Semne?.Poza(f.cu.peCamp, f.cu.peCampMuta);   // Zdrobitorul, his hammer up; the Pietros on his hind legs
             ui.Numar(l, "Lovitură pregătită", new Color(1f, 0.6f, 0.25f), 28f);
             ui.Actualizeaza();
+            ui.SubMouseDinNou();   // the mouse is often on him still: his card says now what is ready, and what stops it
             yield return new WaitForSeconds(1.2f);
             if (PrimaPregatire == null) yield break;
             var c = PrimaPregatire();   // the first one in the game: what can be done about it
@@ -343,6 +346,15 @@ namespace FangsHonor.Lupta
             l.stari.RemoveAll(s => s.efect == Efect.Pregatit || data && s.efect == Efect.Dezmeticire && s.runde >= Socoteala.FaraTermen);
             l.stricata = !data;
             l.Semne?.Poza(null);
+        }
+
+        /// <summary>Hurt so that he will run at his turn (the Pietros, his stone broken), he gives up at once the heavy blow he had
+        /// ready: the rings go out as nothing comes any more.</summary>
+        void RenuntaLaLovitura(InLupta l)
+        {
+            if (!l.Viu || l.Pregatita == null || !RegulaInamic.VaFugi(l, asezare)) return;
+            GataPregatirea(l, false);
+            ui.Numar(l, "Lovitură stricată", new Color(1f, 0.85f, 0.4f), 28f);
         }
 
         // ---------------------------------------------------------------- what the player picks
@@ -509,6 +521,9 @@ namespace FangsHonor.Lupta
         {
             public InLupta tinta;
             public bool ratat, critic;
+            /// <summary>It went through empty air, whatever its chance: he was lost in the fog (<see cref="Efect.Ceata"/>). It is a
+            /// miss with another word.</summary>
+            public bool prinGol;
             public int dauna;
             /// <summary>The blow was stopped by his shield of light (Scutul de lumină): no damage, nothing left on him.</summary>
             public bool oprit;
@@ -539,7 +554,7 @@ namespace FangsHonor.Lupta
             tinte = Socoteala.Primitori(a, tinte, asezare, tintit);
             var rez = new List<Rezultat>();
             for (int i = 0; i < tinte.Count; i++) rez.Add(Arunca(cine, a, tinte[i], Socoteala.Parte(a, i)));
-            if (a.Loveste && !raspuns) cine.stari.RemoveAll(s => s.efect == Efect.CriticSigur);   // the sure critical is spent, hit or miss
+            if (a.Loveste && !raspuns) cine.stari.RemoveAll(s => s.efect == Efect.CriticSigur || s.efect == Efect.Ceata);   // the sure critical is spent, hit or miss; who strikes out of the fog is seen again
 
             // Riposta: one struck from close by while he has it, and still standing after the blow, gives his basic blow
             // back (his first ability that strikes), in the same strike (asked by the author); an answer is not answered
@@ -570,6 +585,9 @@ namespace FangsHonor.Lupta
                 if (a.PeInamici)
                 {
                     // the rays leave no burnt marks on the ground (asked by the author, 14 December 2026)
+                    bool dinCeata = (r.prinGol || a.DeLumina) && t.stari.RemoveAll(s => s.efect == Efect.Ceata) > 0;   // the fog is spent; a light finds him in it, even when it misses
+                    if (dinCeata && (r.ratat || !a.Loveste || Socoteala.Pierde(cine, a, t, r.dauna) < t.viata))   // (not said over one the light has felled)
+                        ui.Numar(t, "Se vede iar", new Color(0.9f, 0.85f, 0.75f), 26f);
                     if (r.ratat) continue;
                     if (r.oprit)
                     {
@@ -584,7 +602,7 @@ namespace FangsHonor.Lupta
                             foreach (var o in Toti()) o.prinArmura = false;   // only the first of the pack
                         }
                         else t.IaDauna(r.dauna);
-                        t.lovitRundaAsta = true;
+                        t.lovitRundaAsta = t.ranit = true;
                         t.ranitDe = cine;
                     }
                     Lasa(cine, a, r);
@@ -634,12 +652,13 @@ namespace FangsHonor.Lupta
                     else
                     {
                         cine.IaDauna(rr.dauna);
-                        cine.lovitRundaAsta = true;
+                        cine.lovitRundaAsta = cine.ranit = true;
                         cine.ranitDe = rip.cine;
                         Lasa(rip.cine, rip.cu, rr);
                     }
                 }
             }
+            foreach (var r in rez) RenuntaLaLovitura(r.tinta);
             ui.Actualizeaza();
 
             // all it felled go down together
@@ -734,6 +753,11 @@ namespace FangsHonor.Lupta
         Rezultat Arunca(InLupta cine, Abilitate a, InLupta t, float parte = 1f)
         {
             var r = new Rezultat { tinta = t };
+            if (Socoteala.PrinGol(a, t))
+            {
+                r.ratat = r.prinGol = true;
+                return r;
+            }
             if (a.PeInamici)   // a blow, or a power on the foes (Lumina orbitoare): it can miss (a roar, a sign: not)
             {
                 r.ratat = UnityEngine.Random.Range(0, 100) >= Socoteala.Sansa(cine, a, t);
@@ -825,10 +849,15 @@ namespace FangsHonor.Lupta
             l.gameObject.SetActive(false);
         }
 
-        /// <summary>He runs (the last wolf, wounded): he turns round and is gone, over the edge of the screen. He is beaten,
-        /// but what he had goes with him (<see cref="RaportLupta.fugiti"/>).</summary>
+        /// <summary>He runs (the last wolf, wounded; the Pietros with his stone broken): he turns round and is gone, over the edge
+        /// of the screen. He is beaten, but what he had goes with him (<see cref="RaportLupta.fugiti"/>).</summary>
         IEnumerator FugeDinLupta(InLupta l)
         {
+            if (l.Semne != null && l.Semne.InAltaPoza)   // from another pose, on his feet first
+            {
+                l.Semne.Poza(null);
+                yield return new WaitForSeconds(0.45f);
+            }
             ui.Numar(l, "Fuge", new Color(0.9f, 0.85f, 0.75f), 30f);
             l.fugit = true;
             l.stari.Clear();
@@ -842,11 +871,12 @@ namespace FangsHonor.Lupta
             var c0 = new Color[rs.Length];
             for (int i = 0; i < rs.Length; i++) c0[i] = rs[i].color;
             var de = t.position;
-            const float durata = 1.1f;
+            bool greu = l.Viteza < 4;   // a heavy one trots off, close to the ground
+            float durata = greu ? 1.9f : 1.1f, salt = greu ? 0.1f : 0.35f;
             for (float s = 0f; s < durata; s += Time.deltaTime)
             {
                 float u = s / durata;
-                t.position = de + new Vector3(16f * u * u, 0.35f * Mathf.Abs(Mathf.Sin(u * Mathf.PI * 4f)), 0f);   // in bounds, faster and faster
+                t.position = de + new Vector3(16f * u * u, salt * Mathf.Abs(Mathf.Sin(u * Mathf.PI * 4f)), 0f);   // in bounds, faster and faster
                 for (int i = 0; i < rs.Length; i++) rs[i].color = new Color(c0[i].r, c0[i].g, c0[i].b, c0[i].a * Mathf.Clamp01((1f - u) * 2.5f));
                 yield return null;
             }

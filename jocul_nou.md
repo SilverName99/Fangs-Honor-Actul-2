@@ -780,7 +780,8 @@ Decis de autor:
   - Prada se vede o singură dată, pe pagina luptei. După noaptea de la pod, panoul garnizoanei se deschide singur.
   - Butoanele luptei sunt pe pielea roșcată a Actului 1 și spun, sub mouse, ce fac și cât costă.
   - Patru sau cinci răspunsuri se văd întregi; niciun cuvânt nu rămâne singur pe ultimul rând; subtitlul din meniu are contur maro, tot auriu.
-- **Imaginile întâmplărilor noi** (`Surse/Revizie25dec/evenimente/`; **propuse de Claude**, de văzut de autor) sunt în joc din 26 decembrie 2026; ale celor patru fiare noi vin odată cu ele.
+- **Imaginile întâmplărilor noi** (`Surse/Revizie25dec/evenimente/`; **propuse de Claude**, de văzut de autor) sunt în joc din 26 decembrie 2026.
+- **Imaginile întâlnirilor cu fiarele** (făcut, 26 decembrie 2026; **propuse de Claude**): câte o pictură la „Ochi în ceață”, „Un buștean în potecă”, „Bule în șanț”, „Stânca de pe podiș”, iar la „Fum printre copaci”, vânătorul orcilor. Rețetele: `Surse/Revizie25dec/evenimente/README.md`.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 
@@ -830,7 +831,7 @@ Decis de autor:
   - **Făcut** (25 decembrie 2026): cei patru orci de până acum au și imaginile care lipseau (ferit, căzut, în picioare, a doua abilitate). Zdrobitorul ține ciocanul sus pe câmp cât pregătește Zdrobirea, iar un orc doborât se vede o clipă în genunchi, apoi se stinge.
   - **Făcut, orcii noi** (25 decembrie 2026, în tura de noapte): orcul obișnuit are **trei înfățișări**, cu un singur nume și aceeași regulă. **Scutașul** și **Vânătorul** sunt pe oase și luptă după regulile lor (`Assets/Scripts/Lupta/RegulaInamic.Orci.cs`, `Surse/Orci/README.md`). Numele, cifrele, regulile și locurile lor: **propuse de Claude**, PROVIZORII.
     - **Scutașul** stă în palisada de la pod, doar când vine cu grupul și Roderick sau Bram. Izbitura cu scutul îl amețește pe cineva din față. Pavăza: când un orc de lângă el sau din spatele lui a pierdut jumătate din viață, primește el loviturile, până la tura lui; Amețeala și Orbirea o opresc.
-    - **Vânătorul** așteaptă pe drum evenimentul „Fum printre copaci”. Sulița trece prin doi de pe aceeași linie. La pândă: cât n-are niciun orc în față, o tură din două răspunde celui care îl lovește de aproape.
+    - **Vânătorul** așteaptă pe drum evenimentul „Fum printre copaci”. Sulița trece prin doi de pe aceeași linie. La pândă: cât n-are niciun orc în față, o tură din două răspunde celui care îl lovește de aproape. Cât așteaptă, se lasă pe vine (26 decembrie 2026).
     - **Înainte de clic**, pergamentul spune cine primește de fapt lovitura și dacă vine un răspuns, cu șansa și cu daunele lui.
     - **Stegarul** e pe oase și în panoul de test; la pod vine cu Toboșarul, după ce joacă autorul podul.
   - **De hotărât**: dacă Scutașul stă în palisadă și când grupul e de trei; locul Stegarului în palisadă (în față, steagul lui acoperă ciocanul Zdrobitorului).
@@ -839,7 +840,14 @@ Decis de autor:
   - **Scorburarul**: cât un urs, cu blana ca scoarța de copac; pare un buștean până te apropii;
   - **Sălămâzdra**: cât un vițel, iese din pâraie când plouă și scuipă venin;
   - **Pietrosul**: o fiară de stepă cu plăci de piatră în piele; întâi îi spargi armura.
-  - **Făcut** (25 decembrie 2026): Lupul de ceață e cel ales de autor („este mai diferit și ciudățel”), cu urechi cât capul și picioare lungi. Restul nu l-a văzut încă: desenele, statul în luptă pe oase, imaginile pentru lovituri, lovit, ferit și căzut (`Surse/Fiare/README.md`; planșa, `Surse/Fiare/planse/fiarele_toate.jpg`). Fiecare are două abilități: lupul, Mușcătura din ceață și Se pierde în ceață; Scorburarul, Laba de scoarță și Se face buștean; Sălămâzdra, Scuipatul și Coada; Pietrosul, Izbitura și Bate pământul. Scorburarul, Sălămâzdra și Pietrosul se pot încerca din F2, dar lovesc încă la întâmplare; Lupul de ceață și întâlnirile de pe drum vin cu regulile lor.
+  - **Făcut** (25 decembrie 2026): Lupul de ceață e cel ales de autor („este mai diferit și ciudățel”), cu urechi cât capul și picioare lungi. Restul nu l-a văzut încă: desenele, statul în luptă pe oase, imaginile pentru lovituri, lovit, ferit și căzut (`Surse/Fiare/README.md`; planșa, `Surse/Fiare/planse/fiarele_toate.jpg`). Fiecare are două abilități: lupul, Mușcătura din ceață și Se pierde în ceață; Scorburarul, Laba de scoarță și Se face buștean; Sălămâzdra, Scuipatul și Coada; Pietrosul, Izbitura și Bate pământul. Toate patru se pot încerca și din F2.
+  - **Făcut, cum luptă** (26 decembrie 2026, în tura de noapte; `Assets/Scripts/Lupta/Fiarele.cs`). Regulile, cifrele și numele abilităților: **propuse de Claude**, PROVIZORII (`_teste/revizie/date/fiare.md`).
+    - **Lupul de ceață** iese din ceață: prima lovitură spre el trece prin gol, apoi îl vezi. Lumina lui Elian îl găsește. Mușcă pe cel care stă singur pe coloana lui, din ceață cu jumătate mai tare. Rănit, se pierde iar în ceață; ultimul, rănit, fuge.
+    - **Scorburarul** lovește greu, drept în fața lui. Cu scoarța spartă, se face buștean pe câmp, iar scoarța se închide la loc, de cel mult două ori.
+    - **Sălămâzdra** scuipă venin pe cel mai din spate, apoi dă cu coada în toți cei din față.
+    - **Pietrosul** stă o rundă pe picioarele din spate, apoi cade peste cei din față și de la mijloc. Orbirea îi strică lovitura, Amețeala i-o amână. Fără piatră și cu jumătate din viață, fuge.
+    - **Pe fișa fiecăreia** scrie regula și ce urmează. Inamicii care au desenul „căzut” se văd căzuți o clipă.
+    - **Pe drum vin toate patru**, fiecare o singură dată, pe pământul și pe vremea ei, cu pictura ei: lupii pe ceață, în pădure sau pe podiș; Scorburarul în pădure; Sălămâzdra pe ploaie; Pietrosul pe podiș. Niciodată două în aceeași zi. Din fiecare întâlnire se poate ieși și fără luptă, iar în ziua aceea grupul are o vorbă despre ea.
 - **Inamicii au doar statul în luptă**, fără mers (decis de autor): apar direct în luptă.
   - **Făcut: lupul** (12 decembrie 2026; autorul n-a văzut încă): din poza de luptă din Actul 1 (`Personaje/Lup/Lup idle.png`), pe 21 de oase, cu uneltele din `Tools/`. Respiră, corpul coboară și urcă cu labele pe loc, capul mârâie, coada se leagănă și urechile se mișcă puțin. E un lup mare, cu spatele puțin peste jumătatea înălțimii lui Vale (cu 12% mai mare decât prima dată, cerut de autor). Fiecare lup din haită pornește bucla din alt punct. Contururile și oasele le-a pus autorul în editorul de contururi, pentru că primele, ale lui Claude, tăiau două labe când se mișcau. Rețeta: `Surse/Lup/README.md`.
 - **Panoul de test (F2)**, ca în Actul 1 (cerut de autor): pornește o luptă de test, cu câți contra câți, momentul zilei și altele, ca testarea să fie ușoară.

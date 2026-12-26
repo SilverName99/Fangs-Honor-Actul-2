@@ -51,7 +51,7 @@ Imaginile și PSB-urile stau doar pe PC; în git intră textele.
 Regulile stau în `Assets/Scripts/Lupta/RegulaInamic.Orci.cs`. Pe înțelesul jucătorului, aceleași reguli sunt pe fișa fiecăruia (rândurile `regula=` din `Surse/luptatori.txt`). Cele trei înfățișări ale orcului au același nume și aceeași regulă.
 
 - **Scutașul**: Pavăza, când un orc de lângă el sau din spatele lui a pierdut jumătate din viață (dintre mai mulți, cel cu cea mai puțină). Cât îl păzește, loviturile le primește el. Altfel, Izbitura cu scutul, în primul de la îndemână. Amețit sau orbit, îl lasă pe loc.
-- **Vânătorul**: Sulița, pe linia unde stau doi de-ai noștri. Cât n-are niciun orc în față, o tură din două stă la pândă și răspunde celui care îl lovește de aproape.
+- **Vânătorul**: Sulița, pe linia unde stau doi de-ai noștri. Cât n-are niciun orc în față, o tură din două stă la pândă, ghemuit și pe câmp, și răspunde celui care îl lovește de aproape.
 - **Stegarul**: până la pasul T lovește ca un orc și e doar în lista F2.
 
 Unde stau: al patrulea om al nostru aduce în palisada de la pod un Scutaș, la mijloc, pe linia de sus (`sector_bariera=` din `Surse/Sector7/sector.txt`). Vânătorul așteaptă evenimentul „Fum printre copaci” (pasul C2). Înfățișările orcului se împart singure, ca doi la fel să nu stea alături (`Calatoria.Fisele`).

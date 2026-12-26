@@ -320,7 +320,7 @@ namespace FangsHonor.Sat
             {
                 PregatitiFiare = true;
                 var e = Calatoria.Prevede(ziuaMaine, "citit de Kaia în urme", true);
-                n.linii.Add(Calatoria.CuFiare(e) ? $"Kaia a găsit urme proaspete pe drumul de mâine: {Calatoria.CeSeVede(e)}." : Calatoria.Activa ? "Kaia n-a găsit urme de fiare pe drumul de mâine." : "Kaia n-a găsit urme de fiare prin preajmă.");
+                n.linii.Add(Calatoria.CuFiare(e) ? $"Kaia a găsit urme proaspete pe drumul de mâine{(e.Cand.ContainsKey("vazut") ? ", lângă " : ": ")}{Calatoria.CeSeVede(e)}." : Calatoria.Activa ? "Kaia n-a găsit urme de fiare pe drumul de mâine." : "Kaia n-a găsit urme de fiare prin preajmă.");
                 n.maine.Add("Fiarele nu prind grupul pe nepregătite (urmele citite de Kaia).");
             }
 

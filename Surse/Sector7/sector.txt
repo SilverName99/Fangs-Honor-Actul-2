@@ -206,7 +206,7 @@ sector_bariera=pod_piatra|pod|pod_liber|Orc@0,Orc@1,Aruncătorul@5+Zdrobitorul@0
 # ocoliș se potrivesc cu sfatul Kaiei (kaia_ocolis, în Surse/Baum/dialoguri.txt): se schimbă numai împreună.
 # sector_ghid=<pod | ocolis>|<ziua>:<evenimentul>,...
 sector_ghid=pod|1:calator,2:mistret,1:intorsi
-sector_ghid=ocolis|2:lupi,3:capcane,4:calator,6:mistret,7:vanatori,8:caruta
+sector_ghid=ocolis|2:lupi,3:pietros,3:capcane,4:calator,5:scorburar,6:mistret,7:vanatori,8:caruta
 
 # Popasurile cu nume (acceptate de autor pe 23 decembrie 2026; numele, darurile și cifrele sunt PROVIZORII, propuse de
 # Claude). Fiecare tabără de pe drum are un singur dar sau o singură hibă, pentru noaptea aceea; fiecare popas vine o dată

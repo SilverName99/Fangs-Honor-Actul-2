@@ -98,7 +98,9 @@ namespace FangsHonor.Interfata
             m_Sageata = Ui.Nou("Sageata", m_AtacRT);
             var linie = Ui.Imagine("Linie", m_Sageata, null, sters);
             linie.raycastTarget = false;
-            Ui.Pune(linie.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(50f, 3f), Vector2.zero);
+            Ui.Pune(linie.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 3f), Vector2.zero);
+            linie.rectTransform.anchorMax = new Vector2(1f, 0.5f);   // as long as the arrow, up to its head
+            linie.rectTransform.offsetMax = new Vector2(-16f, 1.5f);
             var varf = Ui.Imagine("Varf", m_Sageata, Varf, sters);
             varf.raycastTarget = false;
             Ui.Pune(varf.rectTransform, new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(18f, 16f), new Vector2(-8f, 0f));
@@ -157,7 +159,7 @@ namespace FangsHonor.Interfata
         static string CeOpreste(Prognoza p)
         {
             int arm = p.tinta.Armura;
-            if (arm <= 0 || p.daunaMax <= 0 || p.oprit) return null;
+            if (arm <= 0 || p.daunaMax <= 0 || p.oprit || p.prinGol) return null;
             if (p.prinArmura) return "trece prin armură";
             return arm >= p.daunaMax ? "armura o oprește toată" : $"armura oprește {arm}";
         }
@@ -186,7 +188,7 @@ namespace FangsHonor.Interfata
         /// <summary>What the ability would leave on this one, or why it would not catch (null: nothing to say).</summary>
         static string EfectulPe(Prognoza p, Abilitate a)
         {
-            if (p.oprit || a.Loveste && p.tinta.viata <= p.Pierde(p.daunaMin)) return null;   // the shield stops it, or he falls anyway
+            if (p.oprit || p.prinGol || a.Loveste && p.tinta.viata <= p.Pierde(p.daunaMin)) return null;   // the shield stops it, it goes through empty air, or he falls anyway
             if (p.prinderea == Prinderea.Dezmeticit) return $"{NumeStare(Efect.Dezmeticire)}: nu prinde";
             if (p.prinderea == Prinderea.ArmuraATinut) return "Armura ține: fără sângerare";
             if (Socoteala.IaTura(a.efect) && p.tinta.Pregatita != null)
@@ -203,6 +205,7 @@ namespace FangsHonor.Interfata
         static string Scurt(Prognoza p, Abilitate a)
         {
             if (!a.PeInamici) return CatDa(p, a);
+            if (p.prinGol) return "trece prin gol";
             if (p.oprit) return $"{p.sansa}% · oprită de scut";
             string sansa = a.sigur ? "nu ratează" : $"{p.sansa}%";
             return a.Loveste ? $"{sansa} · {Interval(p.daunaMin, p.daunaMax)}" : sansa;
@@ -278,16 +281,18 @@ namespace FangsHonor.Interfata
             if (a.PeInamici)
             {
                 m_ProgMare.text = $"{p.sansa}%";
-                m_ProgSub.text = a.sigur ? "nu ratează" : "să nimerești";
-                if (a.Loveste)
+                m_ProgSub.text = a.sigur && !p.prinGol ? "nu ratează" : "să nimerești";
+                if (a.Loveste && !p.prinGol)
                 {
                     dr.Add($"<size=120%><b>{Interval(p.daunaMin, p.daunaMax)} daune</b></size>");
                     dr.Add(p.critic >= 100 ? "critic sigur" : $"critic {p.critic}%");
                     var arm = CeOpreste(p);
                     if (arm != null) dr.Add($"<color=#2f4a68>{arm}</color>");
                 }
+                var ceata = DespreCeata(p, a);
+                if (ceata != null) jos.Add(ceata);
                 if (p.oprit) jos.Add("Scutul de lumină o oprește");
-                else if (a.Loveste) jos.Add(CeRamane(p));
+                else if (a.Loveste && !p.prinGol) jos.Add(CeRamane(p));
             }
             else
             {
@@ -357,7 +362,8 @@ namespace FangsHonor.Interfata
                 SetRaycast(m.gameObject, false);
                 m_AtacFete.Add(m);
             }
-            const float pas = 78f, sag = 84f;
+            // (four struck, by the Pietros coming down: closer together, the arrow shorter, so all of them stand on the parchment)
+            float pas = n > 3 ? 74f : 78f, sag = n > 3 ? 54f : 84f;
             float x = n > 0 ? -(n * pas + sag) * 0.5f : 0f;
             m_Sageata.gameObject.SetActive(n > 0);
             for (int i = 0; i < m_AtacFete.Count; i++)
@@ -370,7 +376,7 @@ namespace FangsHonor.Interfata
                 CerPe(m);
                 if (l.aliat) m.PuneRama(tema.medalion, 0.84f); else m.PuneRama(tema.inelRosu, 0.84f);
                 Ui.Pune((RectTransform)m.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(k_DFata, k_DFata), new Vector2(x, -103f));
-                if (i == 0) Ui.Pune(m_Sageata, new Vector2(0.5f, 1f), new Vector2(0f, 0.5f), new Vector2(66f, 18f), new Vector2(x + 48f, -103f));
+                if (i == 0) Ui.Pune(m_Sageata, new Vector2(0.5f, 1f), new Vector2(0f, 0.5f), new Vector2(n > 3 ? 36f : 66f, 18f), new Vector2(x + (n > 3 ? 43f : 48f), -103f));
                 x += i == 0 ? pas + sag - 6f : pas;
             }
             var efect = at.ce.Count == 1 ? EfectulPe(at.ce[0], at.cu) : EfectScurt(at.cu);
@@ -395,6 +401,7 @@ namespace FangsHonor.Interfata
             var nota = new List<string>();
             if (at.pregatita) nota.Add("Cade abia la tura lui următoare.");
             if (at.inLocul != null) nota.Add(at.inLocul);
+            if (a.Loveste && at.cine.Are(Efect.Ceata)) nota.Add($"Din ceață, cu {at.cine.Suma(Efect.Ceata)}% mai tare");
             if (at.ce.Count == 1)
             {
                 var p = at.ce[0];
@@ -420,7 +427,7 @@ namespace FangsHonor.Interfata
                 b.center -= l.transform.position;
                 m_Cutii[l] = b;
             }
-            b.center += l.transform.position;
+            b.center += l.transform.position + new Vector3(l.Semne != null ? l.Semne.MutatCerut : 0f, 0f, 0f);   // (in another drawing: beside that one)
             return b;
         }
 
@@ -480,7 +487,7 @@ namespace FangsHonor.Interfata
                 return;
             }
             if (!vede) return;
-            var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(l.transform.position + b.sus)));
+            var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(Crestetul(l, b))));
             float peste = PesteCap(l, b) + InaltimeaTablitelor(l);
             Ui.Pune(m_SemnRand, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), m_SemnRand.sizeDelta, pos + new Vector2(0f, peste + 4f * Mathf.Sin(Time.unscaledTime * 3f)));
         }

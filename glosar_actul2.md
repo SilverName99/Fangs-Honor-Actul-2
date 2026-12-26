@@ -139,7 +139,7 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | monede | banii grupului, pe butoane și în fișe | galbeni, arginți |
 | Prada | ce lasă inamicii învinși | loot, recompensă |
 | marfă | lucru care se vinde și nu intră în rații | - |
-| Blană de lup, Piele de mistreț | prada din fiare, de vânzare | blăniță, piele de porc |
+| Blană de lup, Piele de mistreț, Blană de lup de ceață, Scoarță de scorburar, Glandă cu venin, Placă de pietros | prada din fiare, de vânzare | blăniță, piele de porc, coajă, venin (ca nume de marfă) |
 | încredere | cât se încred tovarășii în Vale | - |
 | braț de lemne | cât arde focul o noapte | „1 lemne” |
 | „Popas: Sub stână” | numele taberei de diseară, când are unul: în capul panoului ei; în jurnal, „Noaptea a doua: Sub stână” | - |
@@ -182,6 +182,10 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | îl păzește; „Pavăza cade” | primește el loviturile altuia; Scutașul, amețit sau orbit, nu mai păzește pe nimeni | îl apără, îl acoperă |
 | o primește în locul lui; o primește și pentru… | cine ia de fapt lovitura; a doua, când era îndreptată spre amândoi | o încasează, o ia |
 | îți răspunde cu (Sulița) | lovitura dată înapoi, spusă dinainte pe pergament | contraatacă, ripostează |
+| Lup de ceață, Scorburarul, Sălămâzdra, Pietrosul; „un lup de ceață”, „un scorburar”, „o sălămâzdră”, „un pietros” | fiarele Aldariei: articulat pe fișă și la tura lor, nearticulat după luptă; la mai mulți, „lupi de ceață”, „scorburari”, „sălămâzdre”, „pietroși” | lup de negură, buștean viu, salamandră, piatră vie |
+| Mușcătura din ceață, Se pierde în ceață, Laba de scoarță, Se face buștean, Scuipatul, Coada, Izbitura, Bate pământul | abilitățile lor (nume propuse de Claude) | - |
+| trece prin gol; „Prin gol” | lovitura dată în cel pierdut în ceață | ratează (acela e zarul) |
+| Urmează: … | ultimul rând de pe fișa unei fiare: ce face la tura ei și pe cine | Pregătește (pentru o lovitură neanunțată) |
 
 ### Stările (substantive, aceleași pe abilitate și pe luptător)
 
@@ -198,6 +202,7 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Ripostă | răspunde loviturilor de aproape | Gata de ripostă, Riposta |
 | Avânt | daune în plus | Atac în plus |
 | Scut de lumină | oprește următoarea lovitură | - |
+| Ceață | următoarea lovitură trece prin gol; lumina îl scoate, și dacă ratează | Ascuns, Invizibil |
 | Zid | primește loviturile în locul celor din spate | Zid: apără linia |
 | Groază | precizie și daune mai mici | Îngrozit |
 | Semnul vânătoarei | cine îl lovește nimerește mai ușor și mai tare | Vânat |

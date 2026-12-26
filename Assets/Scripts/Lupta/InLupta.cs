@@ -76,8 +76,17 @@ namespace FangsHonor.Lupta
         /// <summary>Whose blow (or answer) landed on him last: neither missed, nor stopped by his shield of light.</summary>
         [System.NonSerialized] public InLupta ranitDe;
 
+        /// <summary>A blow has landed on him since his last turn, played or lost (a wound that goes on is not one).</summary>
+        [System.NonSerialized] public bool ranit;
+
         /// <summary>He has roared (Răcnetul): once a fight.</summary>
         [System.NonSerialized] public bool racnit;
+
+        /// <summary>His last deed; a turn lost leaves it as it was (the beasts that do one thing after another).</summary>
+        [System.NonSerialized] public Abilitate dinainte;
+
+        /// <summary>How many times he has used the one on himself (the Scorburar curls up twice at most).</summary>
+        [System.NonSerialized] public int cateOri;
 
         /// <summary>Whom the thrower aims at with his next axe (<see cref="RegulaInamic.Tintit"/>).</summary>
         [System.NonSerialized] public InLupta ochit;
@@ -322,14 +331,16 @@ namespace FangsHonor.Lupta
             return s_Desene;
         }
 
-        /// <summary>The box around him as he is drawn now.</summary>
-        public Bounds Margini()
+        /// <summary>The box around him as he is drawn now. Another drawing of him for a while (<see cref="SemnePeCamp.Poza"/>) leaves it
+        /// as it was: his bar, his ring and his size in a strike do not change. <paramref name="cuPoza"/>: with that drawing too
+        /// (what the mouse can be on, what the glow goes round).</summary>
+        public Bounds Margini(bool cuPoza = false)
         {
             var b = new Bounds(transform.position, Vector3.zero);
             bool first = true;
             foreach (var r in Desene())
             {
-                if (!r.enabled || r.sprite == null || !AlLui(r) || r.gameObject.name == SemnePeCamp.PozaPeCamp) continue;   // with the hammer up he is as tall as before
+                if (!r.enabled || r.sprite == null || !AlLui(r) || !cuPoza && r.gameObject.name == SemnePeCamp.PozaPeCamp) continue;   // with the hammer up he is as tall as before
                 if (first) { b = r.bounds; first = false; }
                 else b.Encapsulate(r.bounds);
             }

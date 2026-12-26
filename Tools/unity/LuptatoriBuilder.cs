@@ -11,7 +11,7 @@
 //       strike image (from the left and from the top, 0..1)
 //       places as the 2x3 grid, front to back: "<high line>/<low line>", e.g. 110/110 = front and middle, both lines
 //       effect: Niciunul, Sangerare, Ametire, Garda, Marcat, Incurajare, Aparat, Riposta, Atac, Orbit, ScutLumina, Zid,
-//       Ingrozit, Vanat, Otrava, Umbra (also gives CriticSigur)
+//       Ingrozit, Vanat, Otrava, Umbra (also gives CriticSigur), Ceata
 //       target: inamic, aliat, sine, langa (a comrade next to him); "inamic strapunge" also strikes the one behind the target,
 //       "inamic linie" all on the target's line, "inamic coloana" all in the target's column (high and low),
 //       "inamic primii" the first one standing on each line, wherever he stands (Zdrobirea),
@@ -23,7 +23,9 @@
 //       steps forward on his line, swapping places with the one in front), lafata=1 (after it he leaps to the front of
 //       his line, the one there taking his place), ricoseu=<more foes>,<damage less at each bounce> (it bounces on to
 //       the nearest foe not struck yet), sigur=1 (it does not miss), inapoi=<steps> (after it he steps back on his
-//       line, swapping places with the one behind)>]]]
+//       line, swapping places with the one behind), camp=<png>,<its height against him standing>[,<how far to the right of
+//       him its middle stands, in his widths>] (him on the field while he gets it ready, or, for one that does not strike,
+//       after it, till his next turn)>]]]
 //       target "langa sine": him or a comrade next to him; trail "u ..." like "t ...", but the arc rises from below.
 //   luptator=<asset>|<name>|<face png>|<portrait png>|<weapon png>|<set png or ->|<set name>|<health>|<armour>|<speed>|
 //            <precision>|<dodge>|<damage min>|<damage max>|<critical>|<strike images asset>|<description>
@@ -120,6 +122,7 @@ public static class LuptatoriBuilder
             a.vizual = EfectVizual.Niciunul;
             a.palme = new Vector2[0];
             a.peCamp = new ImaginiLovitura.Imagine();
+            a.peCampMuta = 0f;
             if (f.Length > 21)
                 foreach (var w in f[21].Split(' ').Where(x => x.Length > 0))
                 {
@@ -149,11 +152,12 @@ public static class LuptatoriBuilder
                     else if (kv[0] == "sigur") a.sigur = kv[1] == "1";   // it does not miss (a roar, a sign)
                     else if (kv[0] == "mortivii") a.contraMortiVii = float.Parse(kv[1], CI);
                     else if (kv[0] == "vizual") a.vizual = (EfectVizual)Enum.Parse(typeof(EfectVizual), kv[1]);
-                    else if (kv[0] == "camp")   // camp=<png>,<height against him standing>: him on the field while he gets it ready (the hammer lifted)
+                    else if (kv[0] == "camp")   // camp=<png>,<height against him standing>[,<to the right>]: him on the field while he gets it ready (the hammer lifted), or after it (the stump)
                     {
                         var cc = kv[1].Split(',');
                         a.peCamp = Strike(cc[0]);
                         a.peCamp.parte = float.Parse(cc[1], CI);
+                        a.peCampMuta = cc.Length > 2 ? float.Parse(cc[2], CI) : 0f;
                     }
                     else if (kv[0] == "palme")   // palme=x,y;x,y: where the light leaves his palms in the strike image
                         a.palme = kv[1].Split(';').Select(p => p.Split(',')).Select(p => new Vector2(float.Parse(p[0], CI), float.Parse(p[1], CI))).ToArray();

@@ -280,7 +280,7 @@ namespace FangsHonor.Lupta
                 var n = m_Numere[i];
                 var ri = arata[i];
                 bool nuPrinde = !loveste && ri.prinderea != Prinderea.Prinde;   // it reached him, but what it leaves does not catch (Dezmeticire)
-                n.text = ri.doarArata ? "" : ri.ratat ? "Ratat" : ri.oprit ? "Oprit" : ri.vindecat > 0 ? $"+{ri.vindecat}" : a.RefaceArmura ? (ri.armura > 0 ? $"+{ri.armura}" : "Întreagă")
+                n.text = ri.doarArata ? "" : ri.prinGol ? "Prin gol" : ri.ratat ? "Ratat" : ri.oprit ? "Oprit" : ri.vindecat > 0 ? $"+{ri.vindecat}" : a.RefaceArmura ? (ri.armura > 0 ? $"+{ri.armura}" : "Întreagă")
                        : nuPrinde ? "Nu prinde" : !loveste ? (a.toateDeodata && i > 0 ? "" : a.efect == Efect.Orbit ? "Orbire" : a.efect == Efect.Ingrozit ? "Groază" : a.efect == Efect.Vanat ? "Semnul vânătoarei" : "") : ri.dauna.ToString();   // on all at once: the word once
                 n.color = ri.ratat || nuPrinde ? new Color(0.92f, 0.9f, 0.84f) : ri.oprit ? new Color(1f, 0.86f, 0.45f) : ri.vindecat > 0 ? new Color(0.55f, 0.95f, 0.45f)
                         : a.RefaceArmura ? LuptaPeRunde.CuloareArmura
@@ -475,6 +475,7 @@ namespace FangsHonor.Lupta
                         {
                             Numar(nc, lc, dupa - 0.25f, efecte);
                             nc.transform.position += new Vector3(0f, lc.inaltime * 0.1f, 0f);   // clear of the user's ability name beside it
+                            if (a.RefaceArmura) InEcran(nc, 0.17f);   // ("Întreagă": it stops short of that name)
                         }
                         continue;
                     }
@@ -576,6 +577,16 @@ namespace FangsHonor.Lupta
                     }
                 }
 
+                // over several struck, each number or word ("Prin gol" beside "Prin gol", the four under the Pietros) keeps to the
+                // gap to the nearest one, wherever they are now
+                for (int i = 0; loveste && arata.Count > 1 && i < arata.Count; i++)
+                {
+                    float gol = float.MaxValue;
+                    for (int k = 0; k < arata.Count; k++)
+                        if (k != i && m_Numere[k].gameObject.activeSelf) gol = Mathf.Min(gol, Mathf.Abs(m_LocTinte[k].centru.x - m_LocTinte[i].centru.x));
+                    if (gol < float.MaxValue) InEcran(m_Numere[i], gol * 0.92f / (LaEcran(1f) - LaEcran(0f)));
+                }
+
                 // the weapon's trail, in its direction (asked by the author); while he is answered it stays where it was
                 if (!raspunde) m_UltimLoc = lAt;
                 if (cuUrma) Urma(m_Urma, a, m_UltimLoc, sens, dupa, efecte1, arata.Count > 0 ? Mathf.Abs(bTinte[0].center.x - m_UltimLoc.centru.x) : m_UltimLoc.latime);
@@ -590,6 +601,7 @@ namespace FangsHonor.Lupta
                     {
                         Numar(m_NumarSine, lAt, dupa - 0.25f, efecte);
                         m_NumarSine.transform.position += new Vector3(0f, lAt.inaltime * (m_NumarSine.fontSize < 18f ? 0.17f : 0.12f), 0f);   // over his ability's name
+                        InEcran(m_NumarSine, k_LatimeNume);   // ("Armura e întreagă")
                     }
                 }
 

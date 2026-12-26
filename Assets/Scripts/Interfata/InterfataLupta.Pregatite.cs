@@ -216,14 +216,14 @@ namespace FangsHonor.Interfata
                     continue;
                 }
                 if (!are) continue;
-                var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(tb.peste.transform.position + b.sus)));
+                var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(Crestetul(tb.peste, b))));
                 Ui.Pune(tb.rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), tb.rt.sizeDelta, pos + new Vector2(0f, PesteCap(tb.peste, b) + tb.rand * (k_TablitaH + 3f)));
             }
             float t = Time.unscaledTime;
             foreach (var kv in m_Pregatiri)
             {
                 if (!kv.Value.rt.gameObject.activeSelf || !m_BareLuptatori.TryGetValue(kv.Key, out var b) || !b.masurat) continue;
-                var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(kv.Key.transform.position + b.sus)));
+                var pos = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(Crestetul(kv.Key, b))));
                 Ui.Pune(kv.Value.rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), new Vector2(k_PregatireD, k_PregatireD), pos + new Vector2(0f, PesteCap(kv.Key, b)));
                 if (InFataCuiva(kv.Key))   // (Zdrobitorul in the palisade) at his feet, over the end of his bar
                     kv.Value.rt.anchoredPosition = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(kv.Key.transform.position + b.jos))) + new Vector2((k_BaraL - k_PregatireD) * 0.5f + Alaturi(kv.Key), 4f);
@@ -363,6 +363,8 @@ namespace FangsHonor.Interfata
                       + (l.Are(Efect.Dezmeticire) ? "Acum nu prind nici Amețeala, nici Orbirea" : "Amețeala o amână · Orbirea o strică") + "</color>");
             var pazit = RegulaInamic.Pazit(l, asezare);
             if (pazit != null) r.Add($"<color={k_Otel}>Pavăza: îl păzește pe {pazit.Nume}</color>\n<color={k_Gri}>Amețeala și Orbirea o opresc</color>");
+            var urmeaza = Urmeaza(l);
+            if (urmeaza != null) r.Add(urmeaza);
             return string.Join("\n", r);
         }
     }

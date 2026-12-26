@@ -104,10 +104,13 @@ namespace FangsHonor.Sat
             return tot;
         }
 
+        /// <summary>What was struck off these in the fight stays on the ground even if they run: the Pietros's plates.</summary>
+        static readonly HashSet<string> k_LasaSiFugind = new HashSet<string> { "Pietrosul" };
+
         /// <summary>A loot without what those who ran took with them (a wolf, his pelt).</summary>
         public static Ce Fara(Ce ce, IEnumerable<FisaLuptator> fugiti)
         {
-            var luat = DeLa(fugiti);
+            var luat = DeLa(fugiti.Where(f => f != null && !k_LasaSiFugind.Contains(f.nume)));
             return new Ce(Mathf.Max(0, ce.monede - luat.monede),
                 ce.lucruri.Select(x => (x.id, x.cate - luat.lucruri.Where(y => y.id == x.id).Sum(y => y.cate))).Where(x => x.Item2 > 0).ToArray());
         }

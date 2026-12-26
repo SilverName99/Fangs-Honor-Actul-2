@@ -22,6 +22,39 @@ spune=fb_capcane|Bram|Capcanele alea erau fier bun. Din arcuri scoteam trei cuț
 spune=fb_capcane|Finn|Și unul era al meu. Eu am ochi pentru ele.
 spune=fb_capcane|Bram|Tu ai ochi, eu am nicovală. La întoarcere vorbim.
 
+# după o fiară (Fiarele Aldariei; propuse de Claude). Stau deasupra vorbelor de după orice luptă: altfel, după o luptă cu o fiară s-ar
+# spune mereu una din acelea.
+vorba=ef_lup_ceata|dupa=lup_ceata||În ceață erau patru ochi. Finn a numărat opt.
+spune=ef_lup_ceata|Finn|Părinte, câți ochi ați numărat în ceață?
+spune=ef_lup_ceata|Fratele Elian|Patru, Finn.
+spune=ef_lup_ceata|Finn|Bun. Eu am numărat opt.
+
+vorba=ef_scorburar|dupa=scorburar||De azi, Finn bate cu bățul în fiecare buștean.
+spune=ef_scorburar|Finn|De azi bat cu bățul în fiecare buștean.
+spune=ef_scorburar|Fratele Elian|Și dacă îl trezești, Finn?
+spune=ef_scorburar|Finn|Atunci bat și fug.
+
+vorba=fb_scorburar|dupa=scorburar||Domnul Bram voia să se așeze pe scorburar. Credea că e buștean.
+spune=fb_scorburar|Finn|Eu am crezut că e un buștean, domnule Bram.
+spune=fb_scorburar|Bram|Ha! Și eu. Voiam să mă așez pe el.
+spune=fb_scorburar|Finn|Bine că n-ați apucat.
+
+vorba=ef_salamazdra|dupa=salamazdra||Finn ocolește și bălțile acum. Are de lucru: drumul e numai bălți.
+spune=ef_salamazdra|Finn|De azi ocolesc și bălțile.
+spune=ef_salamazdra|Fratele Elian|E toamnă, Finn. Drumul e numai bălți.
+spune=ef_salamazdra|Finn|Atunci merg pe vârfuri.
+
+vorba=vr_pietros|dupa=pietros||Unchiul Roderick mai văzuse pietroși, de pe zidul Străjii.
+spune=vr_pietros|Vale|Unchiule, la Strajă ai văzut pietroși de aproape?
+spune=vr_pietros|Roderick|Doi, într-o iarnă. Treceau pe sub zid și se clătina apa în căni.
+spune=vr_pietros|Vale|Și ce ai făcut?
+spune=vr_pietros|Roderick|Nimic, băiete. I-am lăsat să treacă.
+
+vorba=vf_pietros|dupa=pietros||Finn s-a uitat urât la fiecare piatră de pe podiș.
+spune=vf_pietros|Finn|M-am uitat urât la fiecare piatră de aici.
+spune=vf_pietros|Vale|Și?
+spune=vf_pietros|Finn|Niciuna n-a zis nimic. Asta mă îngrijorează.
+
 # ---------------------------------------------------------------- după o luptă câștigată
 vorba=ve_lupta|dupa_lupta||După luptă, Fratelui Elian îi tremurau mâinile. De oboseală, a zis.
 spune=ve_lupta|Vale|Frate Elian, îți tremură mâinile.

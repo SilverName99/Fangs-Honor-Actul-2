@@ -86,6 +86,13 @@ namespace FangsHonor.Lupta
         /// spoils it. No ability puts it: his rule does (<see cref="RegulaInamic"/>, <see cref="LuptaPeRunde"/>).
         /// </summary>
         Pregatit,
+        /// <summary>
+        /// Lost in the fog (the fog wolf): the next blow meant for him goes through empty air, whatever its chance, and he is seen
+        /// again; a light (<see cref="Abilitate.DeLumina"/>) finds him there, and he is seen again even if it misses. What takes
+        /// no health and is no light (a roar, the hunter's sign) leaves him where he is; wounds go past it. The blow he gives out
+        /// of it is <see cref="Abilitate.efectTarie"/>% harder, and he is out of it.
+        /// </summary>
+        Ceata,
         // new ones only here, at the end: the assets keep the number
     }
 
@@ -265,8 +272,11 @@ namespace FangsHonor.Lupta
         [Tooltip("Nu ratează (un răget, un semn): ajunge la toți cei vizați.")]
         public bool sigur;
 
-        [Tooltip("Cum arată el pe câmp cât o pregătește (Zdrobirea: ciocanul ținut sus o rundă), întreg, pe tălpile lui; cât de înaltă e imaginea față de el în picioare. Goală: rămâne desenul lui.")]
+        [Tooltip("Cum arată el pe câmp cât o pregătește (Zdrobirea: ciocanul ținut sus o rundă) sau, la una care nu lovește, după ce a folosit-o, până la tura lui (Scorburarul făcut buștean), întreg, pe tălpile lui; cât de înaltă e imaginea față de el în picioare. Goală: rămâne desenul lui.")]
         public ImaginiLovitura.Imagine peCamp;
+
+        [Tooltip("Cu cât stă mai la dreapta mijlocul acelei imagini, din lățimea lui: tălpile rămase pe pământ sunt unde erau (Pietrosul, pe picioarele din spate).")]
+        public float peCampMuta;
 
         [Tooltip("Pentru una încă neînvățată: unde sau cum se învață.")]
         [TextArea] public string seInvata;
@@ -282,6 +292,9 @@ namespace FangsHonor.Lupta
 
         /// <summary>True when it is aimed at the foes (a blow, or a power like the blinding light): it can miss.</summary>
         public bool PeInamici => !peAliati && !peSine;
+
+        /// <summary>A light (Lumina orbitoare, Razele arzătoare): it finds one lost in the fog (<see cref="Efect.Ceata"/>).</summary>
+        public bool DeLumina => vizual == EfectVizual.Orbire || vizual == EfectVizual.Raze;
 
         /// <summary>True when it gives health back.</summary>
         public bool Vindeca => vindecareMax > 0;

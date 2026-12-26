@@ -177,7 +177,7 @@ namespace FangsHonor.Lupta
             if (m_Tinte.Exists(t => t == null || !t.gameObject.activeInHierarchy || !t.Viu))
             {
                 var vii = m_Tinte.FindAll(t => t != null && t.gameObject.activeInHierarchy && t.Viu);
-                m_Tinte.Clear();   // so the same ones are set again
+                if (vii.Count > 0) m_Tinte.Clear();   // so the same ones are set again (with none left, as when he runs with the mouse on him, the glow goes out)
                 Arata(vii);
                 if (m_Tinte.Count == 0) return;
             }
@@ -206,8 +206,11 @@ namespace FangsHonor.Lupta
                 var q = m_Quaduri[k];
                 q.mat.SetFloat("_Grosime", grosime);
                 q.mat.SetFloat("_Moale", moale);
+                var c0 = m_Tinte[k].aliat ? auriu : rosu;
+                if (m_Tinte[k].Semne != null) c0.a /= m_Tinte[k].Semne.CatSeVede;   // the glow is as faint as he is drawn: round one lost in the fog it is made whole again
+                q.mat.SetColor("_Color", c0);
                 // the quad: his box and room for the glow; each corner shows where it falls on that texture
-                var b = m_Tinte[k].Margini();
+                var b = m_Tinte[k].Margini(true);
                 b.Expand(new Vector3(pad * 2f, pad * 2f, 0f));
                 var c = new[] { new Vector3(b.min.x, b.min.y), new Vector3(b.min.x, b.max.y), new Vector3(b.max.x, b.max.y), new Vector3(b.max.x, b.min.y) };
                 var t = m_Tinte[k].transform;

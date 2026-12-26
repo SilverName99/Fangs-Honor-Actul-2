@@ -27,7 +27,7 @@ lovituri=Assets/Art/Lovituri/KaiaEmber.asset|Assets/Art/Lovituri/KaiaEmber_Glaiv
 lovituri=Assets/Art/Lovituri/Finn.asset|Assets/Art/Lovituri/Finn_CutitulAruncat.png|Assets/Art/Lovituri/Finn_Lovit.png|0.95|0.5|1.13|Assets/Art/Lovituri/Finn_Ferit.png|1.13|Assets/Art/Lovituri/Finn_Stat.png|1|Assets/Art/Lovituri/Finn_Cazut.png|0.29|0
 lovituri=Assets/Art/Lovituri/Mistret.asset|Assets/Art/Lovituri/Mistret_Atac.png|Assets/Art/Lovituri/Mistret_Lovit.png|0.75|0.55|1.16
 # Orcii, întregiți (Claude, 24 decembrie 2026; Surse/Orci/README.md): ferit, în picioare și căzut. „Căzut” e îngenuncheat, ca
-# în desenele autorului; pe câmp, inamicii căzuți dispar ca înainte.
+# în desenele autorului; pe câmp, inamicii căzuți se văd așa o clipă, apoi se sting (pasul R2).
 lovituri=Assets/Art/Lovituri/Orc.asset|Assets/Art/Lovituri/Orc_Atac.png|Assets/Art/Lovituri/Orc_Lovit.png|0.95|0.5|1.00|Assets/Art/Lovituri/Orc_Ferit.png|0.91|Assets/Art/Lovituri/Orc_Stat.png|1|Assets/Art/Lovituri/Orc_Cazut.png|0.72|0
 lovituri=Assets/Art/Lovituri/Zdrobitor.asset|Assets/Art/Lovituri/Zdrobitor_Atac.png|Assets/Art/Lovituri/Zdrobitor_Lovit.png|0.95|0.5|1.00|Assets/Art/Lovituri/Zdrobitor_Ferit.png|0.89|Assets/Art/Lovituri/Zdrobitor_Stat.png|1|Assets/Art/Lovituri/Zdrobitor_Cazut.png|0.75|0
 lovituri=Assets/Art/Lovituri/Aruncator.asset|Assets/Art/Lovituri/Aruncator_Atac.png|Assets/Art/Lovituri/Aruncator_Lovit.png|0.95|0.45|1.01|Assets/Art/Lovituri/Aruncator_Ferit.png|0.92|Assets/Art/Lovituri/Aruncator_Stat.png|1|Assets/Art/Lovituri/Aruncator_Cazut.png|0.78|0

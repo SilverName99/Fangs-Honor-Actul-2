@@ -60,7 +60,8 @@ LOV_ACUM = [  # (rândul de acum, rândul întregit)
     for n, lat, h, fe, ca in (('Orc', '0.5', '1.00', '0.91', '0.72'), ('Zdrobitor', '0.5', '1.00', '0.89', '0.75'),
                               ('Aruncator', '0.45', '1.01', '0.92', '0.78'), ('Tobosar', '0.45', '1.00', '0.91', '0.65'))]
 NOTA_ACUM = ('# Orcii, întregiți (Claude, 24 decembrie 2026; Surse/Orci/README.md): ferit, în picioare și căzut. „Căzut” e îngenuncheat, ca\n'
-             '# în desenele autorului; pe câmp, inamicii căzuți dispar ca înainte.')
+             '# în desenele autorului; pe câmp, inamicii căzuți se văd așa o clipă, apoi se sting (pasul R2).')
+NOTA_VECHE = '# în desenele autorului; pe câmp, inamicii căzuți dispar ca înainte.'      # cum scria înainte de pasul R2
 NOTA_NOI = ('# Celelalte două înfățișări ale orcului (Orc2, Orc3) și orcii noi, Scutașul, Vânătorul și Stegarul (Claude, 24 decembrie\n'
             '# 2026; Surse/Orci/README.md). Poza fiecărei fapte își are înălțimea la abilitate, în luptatori.txt; aici e a celui lovit.')
 LOV_NOI = [fisa('Orc2', 'Orc2_Atac', 'Orc2_Lovit', '0.5', '1.00', '0.91', '0.72'),
@@ -80,6 +81,8 @@ INALTIMI = {'Orc2_Racnet': '0.94', 'Orc3_Racnet': '0.96', 'Scutas_Izbitura': '0.
             # potrivit după cap ar fi 1.215 (README_C.md), dar atunci stinghia steagului ar ieși pe sus din ecran: 1.05 e cel mai
             # mare număr la care steagul se vede întreg (în lovitură, imaginea e de 1,52 ori mai mare decât pe câmp)
             'Stegar_SteagulSus': '1.05'}
+# de la pasul R2: cât stă la pândă, Vânătorul se vede ghemuit și pe câmp, până îi vine rândul
+CAMP_NOI = {'Vanator_Panda': f'camp={L}Vanator_Panda.png,0.691'}
 ABILITATI = '''abilitate=Assets/Date/Abilitati/Orc2_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc2_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
 abilitate=Assets/Date/Abilitati/Orc2_Racnet.asset|Răcnetul|Assets/Art/Interfata/Abilitati/Strigat.png|Assets/Art/Lovituri/Orc2_Racnet.png|111/111|111/111|sine|0|0|0|0|Atac|2|50|1|Răcnește în loc să lovească: două runde, lovește cu 50% mai tare. O singură dată pe luptă, când a pierdut jumătate din viață.||1|0|1|0|vizual=Strigat
 abilitate=Assets/Date/Abilitati/Orc3_Lovitura.asset|Toporul|Assets/Art/Interfata/Iconite/Lovitura.png|Assets/Art/Lovituri/Orc3_Atac.png|111/111|110/110|inamic|0|1|0|0|Niciunul|0|0|1|Lovește cu toporul un luptător din față sau de la mijloc.||1|0
@@ -250,6 +253,9 @@ def main():
         crlf[f] = '\r\n' in t
         texte[f] = t.replace('\r\n', '\n')
     inainte = dict(texte)
+    if NOTA_VECHE in texte[LOVITURI]:
+        texte[LOVITURI] = texte[LOVITURI].replace(NOTA_VECHE, NOTA_ACUM.split('\n')[1])
+        se_schimba.append(f'{LOVITURI}: nota despre cei căzuți')
 
     if part == 'acum':
         texte[LOVITURI] = lovituri_acum(texte[LOVITURI])
@@ -259,7 +265,17 @@ def main():
         if texte[LUPTATORI].count(f'\nabilitate={AB}Orc_Racnet.asset|') != 1:
             lipsa.append(f'{LUPTATORI}: Răcnetul orcului (Orc_Racnet) nu e aici: întâi pasul L4, cu regulile inamicilor')
         texte[LOVITURI] = pune_randuri(texte[LOVITURI], LOVITURI, f'lovituri={L}Tobosar.asset|', LOV_NOI, NOTA_NOI)
-        t = pune_randuri(texte[LUPTATORI], LUPTATORI, f'abilitate={AB}Tobosar_Lovitura.asset|', [cu_inaltime(r) for r in ABILITATI], NOTA_AB)
+        t, randuri = texte[LUPTATORI], []
+        for r in (cu_inaltime(r) for r in ABILITATI):
+            n = r.split('|')[0].split('/')[-1][:-len('.asset')]
+            if n in CAMP_NOI:
+                cu = f'{r}|{CAMP_NOI[n]}'
+                if t.count(f'\n{r}\n') == 1:      # scris înainte de pasul R2, fără poza lui de pe câmp
+                    t = t.replace(f'\n{r}\n', f'\n{cu}\n')
+                    se_schimba.append(f'{LUPTATORI}: {n}: poza lui pe câmp')
+                r = cu
+            randuri.append(r)
+        t = pune_randuri(t, LUPTATORI, f'abilitate={AB}Tobosar_Lovitura.asset|', randuri, NOTA_AB)
         t = pune_randuri(t, LUPTATORI, f'active={FI}Tobosar.asset|', FISE)
         t = pune_randuri(t, LUPTATORI, f'articulat={FI}Orc.asset|', ARTICULAT)
         texte[LUPTATORI] = lista_inamici(t)

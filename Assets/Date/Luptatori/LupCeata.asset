@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5c2f8dd980cf4385b8d744a5c90f0, type: 3}
+  m_Name: LupCeata
+  m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.FisaLuptator
+  nume: "Lup de cea\u021B\u0103"
+  numeInFraza: "Lupul de cea\u021B\u0103"
+  descriere: "Un lup cu picioare lungi \u0219i urechi \xEEnalte, care vine doar pe cea\u021B\u0103."
+  regula: "\xCEncepe lupta \xEEn cea\u021B\u0103. Mu\u0219c\u0103 pe cine st\u0103 singur pe coloana lui, altfel pe cel mai slab. R\u0103nit, se pierde iar \xEEn cea\u021B\u0103 \u0219i mu\u0219c\u0103 de acolo mai tare; r\u0103mas ultimul \u0219i r\u0103nit, fuge."
+  fata: {fileID: 21300000, guid: 3e72748fcb697584dbec6479c503ebf9, type: 3}
+  portret: {fileID: 21300000, guid: 3e72748fcb697584dbec6479c503ebf9, type: 3}
+  arma: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
+  set: {fileID: 0}
+  numeSet: '-'
+  viata: 18
+  armura: 0
+  numeArmura: 
+  armuraPeNivel: 0
+  mortViu: 0
+  viteza: 7
+  precizie: 80
+  eschiva: 25
+  dauneMin: 6
+  dauneMax: 8
+  critic: 5
+  abilitati:
+  - {fileID: 11400000, guid: 976fb6d89f37cd44c85279c1da25b45b, type: 2}
+  - {fileID: 11400000, guid: 52258f3603a317b488f5307e7a47227b, type: 2}
+  stiute:
+  - {fileID: 11400000, guid: 976fb6d89f37cd44c85279c1da25b45b, type: 2}
+  - {fileID: 11400000, guid: 52258f3603a317b488f5307e7a47227b, type: 2}
+  active:
+  - {fileID: 11400000, guid: 976fb6d89f37cd44c85279c1da25b45b, type: 2}
+  - {fileID: 11400000, guid: 52258f3603a317b488f5307e7a47227b, type: 2}
+  imagini: {fileID: 11400000, guid: 99433cd0697c7b84eac0e67fb71e76cb, type: 2}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/LupCeata/LupCeata
+  persoana: 

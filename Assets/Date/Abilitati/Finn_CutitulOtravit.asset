@@ -72,5 +72,6 @@ MonoBehaviour:
     taiatDreapta: 0
     parte: 0
     piept: {x: 0, y: 0}
+  peCampMuta: 0
   seInvata: 
   deHotarat: 0

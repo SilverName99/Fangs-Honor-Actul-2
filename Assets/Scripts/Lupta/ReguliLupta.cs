@@ -58,11 +58,13 @@ namespace FangsHonor.Lupta
         }
 
         /// <summary>Whom the heavy blow he has ready (<see cref="InLupta.Pregatita"/>) is meant for, if it fell now: for a
-        /// charge, whoever stands on the line it was aimed at (nobody any more: none).</summary>
+        /// charge, whoever stands on the line it was aimed at (nobody any more: none); for one on all in its places at once (the
+        /// Pietros), whoever stands in them.</summary>
         public static List<InLupta> Amenintati(InLupta l, AsezareLupta s)
         {
             var p = l != null ? l.Pregatita : null;
             if (p == null || s == null) return new List<InLupta>();
+            if (p.cu != null && p.cu.toateDeodata) return Tinte(l, p.cu, s);
             var tabara = l.aliat ? s.inamiciPusi : s.aliatiPusi;
             return p.linie < 0 ? Primii(tabara) : PeLinia(tabara, p.linie);
         }

@@ -875,6 +875,7 @@ namespace FangsHonor.Interfata
             if (!m_Gata) return;
             AscundeExplicatia();
             Actualizeaza();
+            SubMouseDinNou();
         }
 
         /// <summary>What the one at turn does, in a short sentence, when it is not the player's to choose ("Mistrețul
@@ -982,6 +983,7 @@ namespace FangsHonor.Interfata
             var cam = Camera.main;
             if (cam == null) yield break;
             var b = l.Margini();   // where he is now: he may be gone when its turn comes
+            float mai = l.Semne != null ? l.Semne.MaiInaltCerut : 0f;   // (reared up: as far up on that drawing as on his own)
             if (dupa > 0f) yield return new WaitForSeconds(dupa);
             var t = Ui.Text("Numar", m_Canvas, text, marime, culoare, TextAlignmentOptions.Center, tema.FontTitlu);
             t.fontStyle = FontStyles.Bold;
@@ -994,7 +996,7 @@ namespace FangsHonor.Interfata
             }
             t.textWrappingMode = TextWrappingModes.NoWrap;
             var rt = t.rectTransform;
-            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f, 0f)))) - new Vector2(0f, rand * k_NumarJos);
+            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f + mai * 0.8f, 0f)))) - new Vector2(0f, rand * k_NumarJos);
             Ui.Pune(rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, 60f), local);
             for (float s = 0f; s < k_NumarT; s += Time.deltaTime)
             {
@@ -1325,6 +1327,7 @@ namespace FangsHonor.Interfata
             Efect.Umbra => tema.stareUmbra,
             Efect.CriticSigur => tema.stareCriticSigur,
             Efect.Dezmeticire => InelGol,
+            Efect.Ceata => tema.vremeCeata,
             // neither has Pregatit: a great medallion over his head (InterfataLupta.Pregatite.cs)
             _ => null,
         };
@@ -1376,7 +1379,7 @@ namespace FangsHonor.Interfata
                 var b = l.Margini();
                 float w = Mathf.Min(b.size.x * 0.95f, 3.4f);
                 float k = w / sr.sprite.bounds.size.x;
-                sr.transform.position = new Vector3(b.center.x, b.min.y + 0.05f, l.transform.position.z);
+                sr.transform.position = new Vector3(b.center.x + (l.Semne != null ? l.Semne.MutatCerut : 0f), b.min.y + 0.05f, l.transform.position.z);
                 sr.transform.localScale = new Vector3(k / l.transform.lossyScale.x, k / l.transform.lossyScale.y, 1f);
             }
             ActualizeazaIneleGoale();
@@ -1705,7 +1708,7 @@ namespace FangsHonor.Interfata
                 int o = (sg != null ? sg.sortingOrder : 0) + (PeTrup(l, p) ? 100 : 0) + (m_Tinte.Contains(l) ? 1000 : 0);
                 if (o > bestOrdine) { best = l; bestOrdine = o; }
             }
-            return best;
+            return best != null ? best : InPozaLa(p);
         }
 
         /// <summary>Whether a point of the screen is on his health bar: from the disc with his number to the numbers after it.</summary>
@@ -1758,6 +1761,7 @@ namespace FangsHonor.Interfata
                         : Socoteala.Rana(s.efect) ? $"\n<i>{NumeStare(s.efect)}: {SirulRanii(s.tarie, " viață")}</i>"
                         : s.efect == Efect.ScutLumina && s.runde >= Socoteala.FaraTermen ? $"\n<i>{NumeStare(s.efect)}: până oprește o lovitură</i>"
                         : s.efect == Efect.CriticSigur ? $"\n<i>{NumeStare(s.efect)}: la următorul cuțit</i>"
+                        : s.efect == Efect.Ceata ? $"\n<i>{NumeStare(s.efect)}: până la următoarea lovitură</i>"
                         : s.efect == Efect.Dezmeticire ? $"\n<i>{NumeStare(s.efect)}: {CatDezmeticit(s)}</i>"
                         : s.efect == Efect.Garda ? $"\n<i>{NumeStare(s.efect)} +{s.tarie}: încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}</i>"
                         : s.efect == Efect.Atac ? $"\n<i>{NumeStare(s.efect)} +{s.tarie}%: {(s.runde >= Socoteala.FaraTermen ? k_CatBateToba : $"încă {s.runde} {(s.runde == 1 ? "rundă" : "runde")}")}</i>"
@@ -1823,6 +1827,7 @@ namespace FangsHonor.Interfata
                 Efect.Vanat => (Titlu(k_Rosu), $"Primește lovituri cu +{s.tarie} precizie și +{s.tarie}% daune {runde}"),
                 Efect.Umbra => (Titlu(k_Albastru), $"+{s.tarie} eschivă <color={k_Gri}>· până la tura următoare</color>"),
                 Efect.CriticSigur => (Titlu(k_Galben), $"Următorul cuțit: critic sigur <color={k_Gri}>· până la el</color>"),
+                Efect.Ceata => (Titlu(k_Otel), $"Următoarea lovitură trece prin gol <color={k_Gri}>· lumina îl scoate</color>"),
                 _ => (NumeStare(s.efect), runde),
             };
         }
@@ -1860,6 +1865,7 @@ namespace FangsHonor.Interfata
             Efect.CriticSigur => "Pândă",
             Efect.Dezmeticire => "Dezmeticire",
             Efect.Pregatit => "Lovitură pregătită",
+            Efect.Ceata => "Ceață",
             _ => "",
         };
 
@@ -1902,11 +1908,19 @@ namespace FangsHonor.Interfata
                 if (!zace) m_Crestet[l] = crestet;
             }
             var p = l.transform.position;
-            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(p.x + crestet.x, p.y + crestet.y, 0f))));
+            var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(p.x + crestet.x, p.y + crestet.y + (l.Semne != null ? l.Semne.MaiInalt : 0f), 0f))));
             // over his health bar and what else is over his head
             float peste = m_BareLuptatori.TryGetValue(l, out var bara) ? Mathf.Max(72f, PesteCap(l, bara) + InaltimeaTablitelor(l) + 6f) : 72f;
             PuneInEcran(m_CarteL, local + new Vector2(0f, peste));
+            // over one as tall as the fog wolf, on the high line, it reaches the top: there it stands beside the day's dial and the round's
+            // plate, not over them, on the side he is on
+            var c = m_CarteL.anchoredPosition;
+            float jumatate = m_CarteL.sizeDelta.x * 0.5f;
+            if (c.y + m_CarteL.sizeDelta.y > m_Canvas.rect.yMax - k_CeasJos && c.x + jumatate > k_CeasDeLa && c.x - jumatate < k_CeasPana)
+                m_CarteL.anchoredPosition = new Vector2(c.x > (k_CeasDeLa + k_CeasPana) * 0.5f ? k_CeasPana + jumatate : k_CeasDeLa - jumatate, c.y);
         }
+
+        const float k_CeasDeLa = -132f, k_CeasPana = 172f, k_CeasJos = 104f;   // the dial and the round's plate, from the middle of the screen; how far down they come
 
         void ArataCarte(string titlu, string text, RectTransform langa, float peste, float latime = 380f)
         {
@@ -2086,6 +2100,7 @@ namespace FangsHonor.Interfata
                 Efect.Marcat => $"<color={k_Rosu}>+{a.efectTarie}% daune primite</color> <color={k_Gri}>· {runde}</color>",
                 Efect.Incurajare => $"<color={k_Galben}>Curaj: +{a.efectTarie} precizie și +{a.efectTarie}% critic</color> <color={k_Gri}>· {runde}</color>",
                 Efect.Umbra => $"<color={k_Albastru}>Umbră: +{a.efectTarie} eschivă</color> <color={k_Gri}>· până la tura următoare</color>\n<color={k_Galben}>Următorul cuțit: critic sigur</color>",
+                Efect.Ceata => $"<color={k_Otel}>Ceață: următoarea lovitură trece prin gol</color>",
                 _ => null,
             };
         }

@@ -41,7 +41,7 @@ namespace FangsHonor.Lupta
     /// By the name on his sheet, which his looks share. <see cref="Alege"/> writes nothing down: what he remembers from a turn
     /// to the next is written after it (<see cref="Dupa"/>). Of those alike, the first one in the group's order.
     /// </summary>
-    public static partial class RegulaInamic   // (the orcs that came later: RegulaInamic.Orci.cs)
+    public static partial class RegulaInamic   // (the orcs that came later: RegulaInamic.Orci.cs; Aldaria's beasts: Fiarele.cs)
     {
         const string k_Lupul = "Lup cenușiu", k_Mistretul = "Mistreț", k_Orcul = "Orc", k_Zdrobitorul = "Zdrobitorul",
                      k_Aruncatorul = "Aruncătorul", k_Tobosarul = "Toboșarul";
@@ -53,6 +53,10 @@ namespace FangsHonor.Lupta
         {
             k_Lupul => Lupul(l, s),
             k_Mistretul => Mistretul(l, s),
+            k_Scorburarul => Scorburarul(l, s),
+            k_Salamazdra => Salamazdra(l, s),
+            k_Pietrosul => Pietrosul(l, s),
+            k_LupulDeCeata => LupulDeCeata(l, s),
             k_Orcul => Orcul(l, s),
             k_Zdrobitorul => Zdrobitorul(l, s),
             k_Aruncatorul => Aruncatorul(l, s),
@@ -63,10 +67,11 @@ namespace FangsHonor.Lupta
             _ => LaIntamplare(l, s),
         };
 
-        /// <summary>He enters the fight (from the start, or with a wave).</summary>
+        /// <summary>He enters the fight (from the start, or with a wave: AsezareLupta puts him on the field).</summary>
         public static void Incepe(InLupta l, AsezareLupta s)
         {
             if (Ocheste(l)) l.ochit = CelMaiSlab(s, null);
+            if (E(l, k_LupulDeCeata)) VineDinCeata(l);
             l.prinArmura = E(l, k_Lupul);   // the pack's first tearing bite that lands (LuptaPeRunde.Executa takes it from all)
             l.aPandit = E(l, k_Vanatorul);   // his first deed is the spear
         }
@@ -76,6 +81,8 @@ namespace FangsHonor.Lupta
         {
             l.dupaPregatita = f.pregatita;
             if (f.cu == null) return;
+            l.dinainte = f.cu;
+            if (f.cu.peSine) l.cateOri++;
             if (E(l, k_Orcul) && f.cu.peSine) l.racnit = true;
             if (E(l, k_Vanatorul)) l.aPandit = f.cu.peSine;
             if (Ocheste(l))

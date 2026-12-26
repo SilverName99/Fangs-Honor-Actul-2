@@ -42,16 +42,20 @@ namespace FangsHonor.Lupta
             m_Culori.Clear();   // his own colours, before any tint (poison, shadow)
             foreach (var r in m_Corp) m_Culori.Add(r != null ? r.color : Color.white);
             Masoara();
+            if (m_L.Are(Efect.Ceata)) m_Nuanta.a = k_InCeata;   // he comes out of the fog, he does not fade into it
         }
 
-        Color m_Nuanta = Color.white;   // the tint on him now: green while poisoned, faded and dark in the shadows
+        const float k_InCeata = 0.48f;   // how much is seen of one lost in the fog (0.36 at first: over the morning's own fog the one in front was hardly there)
+
+        Color m_Nuanta = Color.white;   // the tint on him now: green while poisoned, faded and dark in the shadows, hardly there in the fog
         bool m_Nuantat;
         readonly SpriteRenderer[] m_Bule = new SpriteRenderer[4];
         SpriteRenderer m_Balta;
 
         /// <summary>
         /// Poisoned (Finn's Cuțitul otrăvit): a sickly green tint on him, breathing slowly, with a few green motes rising
-        /// off him, while it lasts. In the shadows (Pas în umbră): faded and dark till his next turn. Eased in and out.
+        /// off him, while it lasts. In the shadows (Pas în umbră): faded and dark till his next turn. Lost in the fog (the fog
+        /// wolf): about half of him is seen, coming and going slowly. Eased in and out.
         /// </summary>
         void Nuanta(float t, Bounds b, EfecteLumina ef, bool vazut)
         {
@@ -69,6 +73,8 @@ namespace FangsHonor.Lupta
             // in the shadows: dark and only a little see-through (more would show the seams between his pieces)
             bool umbra = m_L.Are(Efect.Umbra);
             if (umbra) tinta *= new Color(0.56f, 0.56f, 0.68f, 0.9f);   // a little more visible than at first (asked by the author)
+            // (he is a single drawing, not pieces: no seams show through)
+            if (m_L.Are(Efect.Ceata)) tinta.a *= k_InCeata + 0.05f * Mathf.Sin(t * 0.9f);
             m_Nuanta = Color.Lerp(m_Nuanta, tinta, 1f - Mathf.Exp(-Time.deltaTime * 5f));
             float dif = Mathf.Abs(m_Nuanta.r - 1f) + Mathf.Abs(m_Nuanta.g - 1f) + Mathf.Abs(m_Nuanta.b - 1f) + Mathf.Abs(m_Nuanta.a - 1f);
             if (dif < 0.004f && tinta == Color.white) m_Nuanta = Color.white;
@@ -134,6 +140,9 @@ namespace FangsHonor.Lupta
                 return b;
             }
         }
+
+        /// <summary>How much of him is seen now (1: whole): the glow round him makes up for the rest.</summary>
+        public float CatSeVede => Mathf.Clamp(m_Nuanta.a, 0.2f, 1f);
 
         /// <summary>Whether he is drawn now (the strike hides the fighters it shows big).</summary>
         bool Vazut()
@@ -242,7 +251,7 @@ namespace FangsHonor.Lupta
                 if (orbit)
                 {
                     float w = Mathf.Clamp(h * 0.16f, 0.6f, 1.1f);
-                    var p = new Vector3(b.center.x, b.max.y + w * 0.75f + 0.08f * Mathf.Sin(t * 2.6f), 0f);
+                    var p = new Vector3(b.center.x, b.max.y + MaiInalt + w * 0.75f + 0.08f * Mathf.Sin(t * 2.6f), 0f);
                     float k = w / ef.orbit.bounds.size.x;
                     m_Orbit.transform.position = p;
                     m_Orbit.transform.localScale = new Vector3(k, k, 1f);
@@ -270,7 +279,7 @@ namespace FangsHonor.Lupta
                 {
                     float w = Mathf.Clamp(h * 0.2f, 0.75f, 1.3f);
                     float sus = orbit ? Mathf.Clamp(h * 0.16f, 0.6f, 1.1f) * 1.6f : 0f;
-                    var p = new Vector3(b.center.x, b.max.y + w * 0.7f + sus + 0.06f * Mathf.Sin(t * 2.2f), 0f);
+                    var p = new Vector3(b.center.x, b.max.y + MaiInalt + w * 0.7f + sus + 0.06f * Mathf.Sin(t * 2.2f), 0f);
                     float k = w / ef.semn.bounds.size.x * (1f + 0.04f * Mathf.Sin(t * 4f));
                     var rot = Quaternion.Euler(0f, 0f, t * 25f);
                     m_Vanat.transform.SetPositionAndRotation(p, rot);
@@ -466,40 +475,57 @@ namespace FangsHonor.Lupta
         ImaginiLovitura.Imagine m_PozaIm;
         bool m_PozaCeruta;
         float m_PozaCat;   // 0 his drawing on the bones .. 1 the other one
+        float m_PozaMuta;
 
         /// <summary>
         /// Another whole drawing of him on the field in place of his own (Zdrobitorul with the hammer lifted, for a round:
-        /// <see cref="Abilitate.peCamp"/>), standing where he stands; null: his own again. It comes in over his pieces,
-        /// which then fade under it, so he is never see-through. They stay on, unseen: his box and his bar don't change.
+        /// <see cref="Abilitate.peCamp"/>; the Pietros on his hind legs; the Scorburar curled up into a stump), standing where he
+        /// stands, its middle <paramref name="muta"/> of his width to the right of his; null: his own again. It comes in over his
+        /// pieces, which then fade under it, so he is never see-through. They stay on, unseen: his box and his bar don't change.
         /// </summary>
-        public void Poza(ImaginiLovitura.Imagine im)
+        public void Poza(ImaginiLovitura.Imagine im, float muta = 0f)
         {
             m_PozaCeruta = im != null && im.sprite != null;
             if (!m_PozaCeruta) return;
             m_PozaIm = im;
+            m_PozaMuta = muta;
             if (m_Poza == null) m_Poza = PeEl(PozaPeCamp, im.sprite, m_Corp.Count > 0 && m_Corp[0] != null ? m_Corp[0].sharedMaterial : null, 1000);   // lit like his drawing, over all his pieces
             m_Poza.sprite = im.sprite;
             m_Poza.color = new Color(1f, 1f, 1f, 0f);
             m_Poza.enabled = Vazut();
         }
 
+        /// <summary>Whether another drawing stands for him now, or is still going.</summary>
+        public bool InAltaPoza => m_PozaCeruta || m_PozaCat > 0f;
+
+        /// <summary>How much taller than standing that drawing makes him now, in units: what floats over his head goes over it.</summary>
+        public float MaiInalt => m_PozaIm == null ? 0f : Mathf.SmoothStep(0f, 1f, m_PozaCat) * Mathf.Max(0f, m_PozaIm.parte - 1f) * m_InPicioare.size.y;
+
+        /// <summary>The same, and how far to the right that drawing stands, from the moment it is asked for: the words that rise over
+        /// him and the ring under his feet go there at once.</summary>
+        public float MaiInaltCerut => m_PozaCeruta ? Mathf.Max(0f, m_PozaIm.parte - 1f) * m_InPicioare.size.y : 0f;
+        public float MutatCerut => m_PozaCeruta ? m_PozaMuta * m_InPicioare.size.x : 0f;
+
+        // how much of his own drawing is left under it
+        float CorpulCuPoza => 1f - Mathf.SmoothStep(0f, 1f, m_PozaCat * 2f - 1f);
+
         void ArataPoza(float t, Bounds b)
         {
-            if (m_Poza == null || !m_L.Viu || EsteCazut) return;   // felled with it on: it fades with him (LuptaPeRunde.SeStinge)
+            if (m_Poza == null || !m_L.Viu || EsteCazut) return;   // felled with it on: it goes as he falls (Cade), or with him (LuptaPeRunde.SeStinge)
             float cerut = m_PozaCeruta ? 1f : 0f;
+            m_Poza.enabled = Vazut() && (cerut > 0f || m_PozaCat > 0f);   // (a strike hides all of him, then lights again all it had hidden)
             if (cerut == 0f && m_PozaCat == 0f) return;
             m_PozaCat = Mathf.MoveTowards(m_PozaCat, cerut, Time.deltaTime / 0.4f);
             var sb = m_Poza.sprite.bounds;
             float k = b.size.y * (m_PozaIm.parte > 0f ? m_PozaIm.parte : 1f) / sb.size.y;
             float ky = k * (1f + 0.005f * Mathf.Sin(t * Mathf.PI * 2f / 2.4f));   // holding it up, he breathes a little
-            m_Poza.transform.position = new Vector3(b.center.x - sb.center.x * k, b.min.y + sb.size.y * ky * 0.5f - sb.center.y * ky, 0f);
+            m_Poza.transform.position = new Vector3(b.center.x + m_PozaMuta * b.size.x - sb.center.x * k, b.min.y + sb.size.y * ky * 0.5f - sb.center.y * ky, 0f);
             m_Poza.transform.localScale = new Vector3(k, ky, 1f);
             var c = m_Nuanta;
             m_Poza.color = new Color(c.r, c.g, c.b, c.a * Mathf.SmoothStep(0f, 1f, m_PozaCat * 2f));
-            float corp = 1f - Mathf.SmoothStep(0f, 1f, m_PozaCat * 2f - 1f);
+            float corp = CorpulCuPoza;
             for (int i = 0; i < m_Corp.Count && i < m_Culori.Count; i++)
                 if (m_Corp[i] != null) { var d = m_Culori[i] * c; m_Corp[i].color = new Color(d.r, d.g, d.b, d.a * corp); }
-            if (m_PozaCat == 0f) m_Poza.enabled = false;
         }
 
         // ---------------------------------------------------------------- the burnt marks

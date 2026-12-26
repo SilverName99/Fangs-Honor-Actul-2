@@ -12,6 +12,8 @@ namespace FangsHonor.Lupta
         public int sansa;
         /// <summary>His shield of light will stop it whole.</summary>
         public bool oprit;
+        /// <summary>It will go through empty air: he is lost in the fog (<see cref="Socoteala.PrinGol"/>).</summary>
+        public bool prinGol;
         /// <summary>The damage, from-to, without a critical (with it, when the critical is sure), and the critical's chance.</summary>
         public int daunaMin, daunaMax, critic;
         /// <summary>Whether what the ability leaves catches on him, if it reaches him, or why not; <see cref="poateNu"/>: it
@@ -73,7 +75,7 @@ namespace FangsHonor.Lupta
         /// <summary>Whether it is a sign, spent when it works (a shield that stops one blow, a heavy blow ready), and
         /// not something that lasts a time. Two shapes on the field, chosen by the author: what lasts a time is a square with
         /// its number (<see cref="Cifra"/>), a sign is a round medallion, without one.</summary>
-        public static bool Semn(Efect e) => e == Efect.ScutLumina || e == Efect.CriticSigur || e == Efect.Pregatit;
+        public static bool Semn(Efect e) => e == Efect.ScutLumina || e == Efect.CriticSigur || e == Efect.Pregatit || e == Efect.Ceata;
 
         /// <summary>The number on a state's square: what a wound takes at his next turn (it lasts as many turns), else the
         /// rounds left. 0: none (a sign, the shelter of a guard, which ends with the guard's turn, what has no term).</summary>
@@ -102,6 +104,10 @@ namespace FangsHonor.Lupta
         public static int Pierde(InLupta cine, Abilitate a, InLupta t, int dauna) =>
             PrinArmura(cine, a) ? Mathf.Min(t.viata, dauna) : t.PierdeViata(dauna);
 
+        /// <summary>Whether this blow goes through empty air, whatever its chance: the one it is meant for is lost in the fog
+        /// (<see cref="Efect.Ceata"/>), and it is no light.</summary>
+        public static bool PrinGol(Abilitate a, InLupta t) => a.Loveste && !a.DeLumina && t.Are(Efect.Ceata);
+
         /// <summary>The chance to hit, in percent: his precision now (the weather taken off) and the ability's, less the
         /// target's dodge, more with the hunter's sign on him; never under 5 or over 95. One that never misses: 100.</summary>
         public static int Sansa(InLupta cine, Abilitate a, InLupta t) =>
@@ -123,11 +129,13 @@ namespace FangsHonor.Lupta
         }
 
         /// <summary>How many times harder this blow lands on this one: of all that would raise it (what is on him, a blow
-        /// back after one taken this round, the rays on the undead) only the largest counts, they do not multiply.</summary>
+        /// back after one taken this round, a blow out of the fog, the rays on the undead) only the largest counts, they do not
+        /// multiply.</summary>
         static float PeTinta(InLupta cine, Abilitate a, InLupta t)
         {
             float m = 1f + t.DaunaInPlus / 100f;
             if (cine.lovitRundaAsta) m = Mathf.Max(m, a.dacaLovit);
+            m = Mathf.Max(m, 1f + cine.Suma(Efect.Ceata) / 100f);
             if (t.fisa != null && t.fisa.mortViu) m = Mathf.Max(m, a.contraMortiVii);   // Razele arzătoare burn the undead harder
             return m;
         }
@@ -181,8 +189,9 @@ namespace FangsHonor.Lupta
                 var p = new Prognoza { tinta = t, vizat = vizati.TryGetValue(t, out var v) ? v : t, sansa = 100 };
                 if (a.PeInamici)
                 {
-                    p.sansa = Sansa(cine, a, t);
-                    p.oprit = t.Are(Efect.ScutLumina);
+                    p.prinGol = PrinGol(a, t);
+                    p.sansa = p.prinGol ? 0 : Sansa(cine, a, t);
+                    p.oprit = !p.prinGol && t.Are(Efect.ScutLumina);
                     p.prinArmura = PrinArmura(cine, a);
                     if (a.Loveste)
                     {
@@ -215,7 +224,7 @@ namespace FangsHonor.Lupta
         static readonly Efect[] k_Ordine =
         {
             Efect.Pregatit, Efect.Sangerare, Efect.Otrava, Efect.Ametire, Efect.Orbit, Efect.Dezmeticire, Efect.Vanat, Efect.Marcat, Efect.Ingrozit,
-            Efect.ScutLumina, Efect.Aparat, Efect.Zid, Efect.Garda, Efect.Riposta, Efect.Umbra, Efect.CriticSigur, Efect.Atac, Efect.Incurajare,
+            Efect.ScutLumina, Efect.Ceata, Efect.Aparat, Efect.Zid, Efect.Garda, Efect.Riposta, Efect.Umbra, Efect.CriticSigur, Efect.Atac, Efect.Incurajare,
         };
 
         /// <summary>A place in that order (lower: shown sooner).</summary>

@@ -107,6 +107,7 @@ namespace FangsHonor.Lupta
             PuneTabara(true, Cerut?.aliati, aliati, aliat, imaginiAliat, fisaAliat);
             PuneTabara(false, Cerut?.inamici, inamici, inamic, imaginiInamic, fisaInamic);
             if (peTotEcranul) Intinde();
+            Intra(inamiciPusi);
             var orbita = FangsHonor.Camere.OrbitaCamerei.Pe(Camera.main);
             if (orbita != null)
                 foreach (var l in aliatiPusi.Concat(inamiciPusi)) orbita.corpuri.Add(l.transform);
@@ -229,10 +230,22 @@ namespace FangsHonor.Lupta
             var noi = inamiciPusi.GetRange(inainte, inamiciPusi.Count - inainte);
             Numeroteaza(noi);
             if (m_Intins) IntindeTabara(false, noi);
+            Intra(noi);
             var orbita = FangsHonor.Camere.OrbitaCamerei.Pe(Camera.main);
             if (orbita != null)
                 foreach (var l in noi) orbita.corpuri.Add(l.transform);
             return noi;
+        }
+
+        /// <summary>These foes enter the fight, each by his rule, before anything of them is drawn: one who comes out of the fog is
+        /// lost in it from the first moment, never seen whole. (What shows round the others comes with the rounds: LuptaPeRunde.)</summary>
+        void Intra(List<InLupta> cei)
+        {
+            foreach (var l in cei)
+            {
+                RegulaInamic.Incepe(l, this);
+                if (l.Are(Efect.Ceata)) l.gameObject.AddComponent<SemnePeCamp>();
+            }
         }
 
         static void Adauga(List<InLupta> lista, GameObject go, bool esteAliat, int loc, ImaginiLovitura imagini, FisaLuptator fisa)

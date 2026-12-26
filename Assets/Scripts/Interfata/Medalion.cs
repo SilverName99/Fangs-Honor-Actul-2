@@ -342,6 +342,7 @@ namespace FangsHonor.Interfata
             Efect.Zid => m_Tema.stareZid,
             Efect.Dezmeticire => InterfataLupta.InelGol,
             Efect.Pregatit => m_Tema.starePregatit,
+            Efect.Ceata => m_Tema.vremeCeata,
             _ => null,
         };
 

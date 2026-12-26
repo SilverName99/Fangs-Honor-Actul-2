@@ -662,6 +662,7 @@ namespace FangsHonor.Test
             yield return Cadre(5);
             Judeca("the menu in a fight", !sta ? "Esc did not open it over a fight standing still" : MeniulJocului.Deschis != null || Time.timeScale == 0f ? "after it the fight does not go on" : null);
 
+            yield return Fiarele();
             yield return LovituraPregatita();
 
             yield return Apasa(Key.F3);
@@ -956,6 +957,39 @@ namespace FangsHonor.Test
             float t = Time.realtimeSinceStartup;
             while (Time.realtimeSinceStartup < t + 2f) yield return null;
             Scrie($"      {unde}: {(Time.frameCount - de) / (Time.realtimeSinceStartup - t):0} frames a second");
+        }
+
+        // In the morning's fog, a wolf of the fog as the fight opens, half seen; then ours wait till the Pietros stands on his hind legs, in
+        // the drawing that takes his own's place for a round, with the mouse on him: his card
+        IEnumerator Fiarele()
+        {
+            const string scena = "Test_LuptaPodis", ce = "Aldaria's beasts";
+            var lista = ListaLuptatori.Incarca();
+            AsezareLupta.Cerut = (new[] { "Vale", "Fratele Elian", "Finn" }.Select(n => lista.aliati.Find(f => f != null && f.nume == n)).ToList(),
+                                  new[] { "Pietrosul", "Lup de ceață" }.Select(n => lista.inamici.Find(f => f != null && f.nume == n)).ToList());
+            AsezareLupta.CerutLocuri = new[] { 0, 3, 2 };
+            AsezareLupta.CerutLocuriInamici = new[] { 0, 3 };
+            MomentulZilei.Cerut = 0;
+            MomentulZilei.CerutaVreme = 1;
+            SceneManager.LoadScene(scena);
+            yield return Asteapta(scena, 20);
+            InLupta Cel(string nume) => FindAnyObjectByType<AsezareLupta>()?.inamiciPusi.Find(l => l.Viu && l.fisa != null && l.fisa.nume == nume);
+            float vazut = Cel("Lup de ceață")?.Semne != null ? Cel("Lup de ceață").Semne.CatSeVede : 1f;
+            yield return Captura("fiare_ceata");
+            float pana = Time.realtimeSinceStartup + Mathf.Clamp(Ramase - 60f, 5f, 15f);
+            Time.timeScale = 4f;
+            while (m_Deschisa && !(AlNostru() && Cel("Pietrosul")?.Pregatita != null) && Time.realtimeSinceStartup < pana)
+            {
+                if (AlNostru() && typeof(LuptaPeRunde).GetField("m_DeFacut", BF)?.GetValue(FindAnyObjectByType<LuptaPeRunde>()) == null)
+                    FindAnyObjectByType<InterfataLupta>().laAsteapta();
+                yield return Cadre(4);
+            }
+            Time.timeScale = 1f;
+            var pietros = Cel("Pietrosul");
+            if (pietros != null) yield return Muta(Camera.main.WorldToScreenPoint(FangsHonor.Camere.OrbitaCamerei.Proiecteaza(pietros.Margini().center)));
+            yield return Cadre(40);
+            Judeca(ce, vazut > 0.7f ? "the wolf did not come out of the fog" : pietros == null || pietros.Semne == null || !pietros.Semne.InAltaPoza ? "the Pietros did not rear up" : !Scris("Fără piatră și rănit, fuge.") ? "no card for him, or without his rule" : null);
+            yield return Captura("fiare_pietros");
         }
 
         // At the bridge, ours wait till Zdrobitorul has his hammer up and the boar has shown its line, on a turn of ours: the
