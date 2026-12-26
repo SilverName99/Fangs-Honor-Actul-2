@@ -333,7 +333,7 @@ namespace FangsHonor.Sat
         RectTransform Fata(Transform parinte, Grupul.Membru mb, float d)
         {
             var m = Medalion.Creeaza(parinte, m_Tema, Pergament.Forme, d, false, false);
-            m.Cer(m_Tema.Cer(0, false));
+            m.CuCerulDeAfara();
             m.ArataMembru(mb);
             foreach (var g in m.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
             return (RectTransform)m.transform;

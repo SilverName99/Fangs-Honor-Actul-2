@@ -166,7 +166,7 @@ namespace FangsHonor.Interfata
                 m.StariPeDisc(m_Forme);
                 var rt = (RectTransform)m.transform;
                 Ui.Pune(rt, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(m_D, m_D), new Vector2(pas * 0.5f + i * pas, -sus));
-                m.Cer(m_Tema.Cer(0, false));
+                m.Cer(CerulDeAcum());
                 m.ArataMembru(mb);
                 var lm = LaMouse.Pe(rt.Find("Fond").gameObject);
                 lm.intra = () => { Arata(mb); rt.localScale = Vector3.one * 1.06f; };
@@ -186,6 +186,8 @@ namespace FangsHonor.Interfata
         }
 
         static Color Aur => new Color(1f, 0.82f, 0.4f, 0.95f);
+
+        Sprite CerulDeAcum() => Medalion.CerulDeAfara(m_Tema);
 
         // someone came or left: the group is no longer the one whose faces are in the row
         bool Schimbat()
@@ -267,7 +269,12 @@ namespace FangsHonor.Interfata
 
         void Actualizeaza()
         {
-            for (int i = 0; i < m_Fete.Length && i < m_Membri.Count; i++) m_Fete[i].ArataMembru(m_Membri[i]);
+            var cer = CerulDeAcum();
+            for (int i = 0; i < m_Fete.Length && i < m_Membri.Count; i++)
+            {
+                m_Fete[i].ArataMembru(m_Membri[i]);
+                m_Fete[i].Cer(cer);
+            }
             int zile = Grupul.ZileRatii;
             // (with none, in words: Georgia's old 0 reads as an "o", „o rații”)
             string cate = Grupul.Ratii == 0 ? "<size=86%>Nicio rație</size>" : Grupul.Ratii.ToString(), zileText = Grupul.Ratii == 0 ? "" : Sat.HartaSectorului.Unitatea(Grupul.Ratii, "rație", "rații") + (zile > 0 ? $" · {Sat.HartaSectorului.Cate(zile, "zi", "zile")}" : "");

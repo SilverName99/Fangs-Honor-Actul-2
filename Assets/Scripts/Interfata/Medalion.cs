@@ -149,6 +149,22 @@ namespace FangsHonor.Interfata
             m_Cer.enabled = loc == null;
         }
 
+        /// <summary>The sky outside now, for behind a face: the night's at night, otherwise the weather's, as in the fight.</summary>
+        public static Sprite CerulDeAfara(TemaInterfata tema)
+        {
+            var mz = Sat.TimpSat.Momentul;
+            return mz == null ? tema.Cer(0, false) : tema.Cer(mz.VremeaCurenta, mz.Ora >= 20f || mz.Ora < 5.5f);
+        }
+
+        bool m_DeAfara;
+
+        /// <summary>Behind this face, the sky outside, kept so while it shows (the weather changes by itself on the road).</summary>
+        public void CuCerulDeAfara()
+        {
+            m_DeAfara = true;
+            Cer(CerulDeAfara(m_Tema));
+        }
+
         /// <summary>
         /// Another frame round the face: <paramref name="gol"/> is how much of the frame's width its hole takes, so the
         /// frame hugs the face whatever its shape (the gold ring with its glow has a smaller hole).
@@ -177,6 +193,7 @@ namespace FangsHonor.Interfata
 
         void Update()
         {
+            if (m_DeAfara) Cer(CerulDeAfara(m_Tema));
             if (!m_Magic || m_Stralucire == null) return;
             float t = Time.unscaledTime;
             float puls = 0.5f + 0.5f * Mathf.Sin(t * 2.6f);

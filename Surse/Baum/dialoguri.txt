@@ -157,7 +157,8 @@ kaia: Cam șaizeci de zile, cât merge de încet. Pe jos până la sătuc, apoi 
 
 === kaia_ocolis
 kaia: Atunci ocoliți: pe drumul de pe harta soldatului, peste podul ars, pe la poarta de piatră și pe lângă castelul de pe stâncă.
-kaia: Vreo zece zile până la sătuc, în loc de trei și jumătate. Mai lung, dar fără orcii de la pod. Doar fiare, pe acolo.
+kaia: Vreo zece zile până la sătuc, în loc de trei și jumătate. Mai lung, dar fără orcii de la pod.
+kaia: Fiare, pe acolo, și capcanele vânătorilor orci. Uitați-vă pe unde călcați.
 > Cât timp avem până ajunge convoiul? | fara=auzit:kaia/kaia_convoi | -> kaia_convoi
 > Vino cu noi, Kaia. | semn=auzit:kaia/kaia_convoi | -> kaia_strajeri
 

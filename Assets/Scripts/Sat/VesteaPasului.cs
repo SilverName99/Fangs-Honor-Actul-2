@@ -113,7 +113,10 @@ namespace FangsHonor.Sat
             if (m_Grup.alpha <= 0f) return;
             // over the road's band while the group walks
             float jos = Calatoria.Activa && !Calatoria.Ajuns ? k_PesteBanda : k_Jos;
-            m_Rt.anchoredPosition = new Vector2(0f, jos - 16f * (1f - m_Grup.alpha) * (1f - m_Grup.alpha));
+            // on the road the group's words come at the bottom left, up to 672: at their right, as far as the screen lets it
+            float laturi = (((RectTransform)m_Rt.parent).rect.width - m_Rt.sizeDelta.x) / 2f;
+            float x = jos == k_PesteBanda ? Mathf.Clamp(686f - laturi, 0f, Mathf.Max(0f, laturi - 14f)) : 0f;
+            m_Rt.anchoredPosition = new Vector2(x, jos - 16f * (1f - m_Grup.alpha) * (1f - m_Grup.alpha));
             if (SatNavigare.Instanta == null) SubTitlu();
         }
 

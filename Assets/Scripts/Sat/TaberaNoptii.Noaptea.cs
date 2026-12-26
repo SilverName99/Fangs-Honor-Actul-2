@@ -70,9 +70,10 @@ namespace FangsHonor.Sat
             }
             yield return Pagina(p => PaginaNoptii(p, parti));
 
-            m_SpreZori = true;
+            ZoriiVin();
             m_Culcati = false;
             yield return Ceasul(zori, k_SecundeZori);
+            VremeaDrumului.Tine(mz);   // (the clock may have stood still in the very frame in which it passed the dawn)
             EDimineata = mz != null;
             DataDeAcum("dimineața");
             yield return Pagina(p => PaginaZorilor(p, parti, aseara), true);
@@ -191,6 +192,7 @@ namespace FangsHonor.Sat
                 fapte.AddRange(linii.Take(noapte).Skip(foc + 2));
                 noaptea = linii.Take(dimineata).Skip(noapte).ToList();
                 if (!n.atac) noaptea.Insert(0, t.Straja());
+                if (!n.atac && t.m_Ploua) noaptea.Insert(1, new Rand { semn = t.m_Tema.Vreme(VremeaDrumului.Ploaie), text = "A plouat toată noaptea." });
                 zorii = linii.Skip(dimineata).ToList();
             }
         }
@@ -299,14 +301,17 @@ namespace FangsHonor.Sat
 
         void PaginaZorilor(RectTransform p, Parti n, Dictionary<Grupul.Membru, int> aseara)
         {
-            Stanga(p, "Dimineața", n.zorii.FirstOrDefault(), null);
+            // at the left what the dawn has brought, and Elian's tea then among the day's rows; on a dawn like the night, the tea
+            string vremea = VremeaDrumului.Dimineata(m_Ploua);
+            var ceai = n.zorii.FirstOrDefault();
+            Stanga(p, "Dimineața", vremea != null ? new Rand { text = vremea } : ceai, null);
             Desparte(p, 394f);
             const float mijloc = 925f;   // (between the lines at 394 and 1456)
             m_T.Rand(p, "Cum s-au trezit", m_T.titlu, 28f, Tava.Aur, mijloc, 790f, 0.5f);
             int cati = m_LaRand.Count;
             float lat = Mathf.Min(k_LatCarte, (1408f - k_XCarti - k_Gol * (cati - 1)) / cati);
             for (int i = 0; i < cati; i++) Trezit(Apare(p, "Trezit " + Numele(m_LaRand[i])), m_LaRand[i], aseara, mijloc - (cati * lat + (cati - 1) * k_Gol) / 2f + i * (lat + k_Gol), lat);
-            ZiuaPeScurt(p);
+            ZiuaPeScurt(p, vremea != null && ceai != null);
             bool drum = Calatoria.Activa;   // (at the garrison's bridge: no road yet)
             Fapta(p, drum ? "La drum" : "Mai departe", drum ? m_Tema.iconPeJos : null, Departe_);
         }
@@ -431,7 +436,7 @@ namespace FangsHonor.Sat
         }
 
         // what the night left for the day, and how far they still have to go
-        void ZiuaPeScurt(RectTransform p)
+        void ZiuaPeScurt(RectTransform p, bool ceai)
         {
             Desparte(p, 1456f);
             m_T.Rand(p, "Ziua, pe scurt", m_T.titlu, 28f, Tava.Aur, k_XNoapte, 790f);
@@ -442,6 +447,13 @@ namespace FangsHonor.Sat
             else if (TreburiTabara.PregatitiFiare) l.Add((Iconita("Urmele"), "Gata de fiare", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
             if (TreburiTabara.Curaj) l.Add((Iconita("Povestea"), "Curaj", false, $"+{TreburiTabara.CurajPrecizie} precizie, +{TreburiTabara.CurajPrecizie}% critic", Verde));
             if (TreburiTabara.Ascutit) l.Add((Iconita("Ascutirea"), "Arme ascuțite", false, $"+{TreburiTabara.AscutitDauna}% daune", Verde));
+            if (ceai) l.Add((Iconita("Musetel"), "Ceaiul lui Elian", false, m_Membri.Any(m => m.obosit) ? "fără otravă" : "fără oboseală", Verde));   // (hunger's tiredness stays)
+            int vreme = VremeaDrumului.Acum;
+            if (vreme != VremeaDrumului.Senin)
+            {
+                var (ce, cat) = VremeaDrumului.PeScurt(vreme);
+                l.Add((m_Tema.Vreme(vreme), ce, true, cat, Rosu));
+            }
             // (who they are is on their cards)
             void Greu(Sprite semn, List<Grupul.Membru> cine, string unul, string mai, string cat)
             {

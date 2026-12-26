@@ -111,6 +111,7 @@ namespace FangsHonor.Sat
         /// <summary>The camp over <paramref name="panza"/>, under the rest of the interface (at <paramref name="loc"/> among its children).</summary>
         public static TaberaNoptii Arata(InterfataSat ui, int loc, string teren = null)
         {
+            VremeaDrumului.Potriveste(TimpSat.Momentul);   // the night's own weather, before the camp looks whether it rains
             var root = Ui.Nou("Tabara", ui.Panza);
             Ui.Umple(root);
             root.SetSiblingIndex(Mathf.Clamp(loc, 0, ui.Panza.childCount - 1));
@@ -166,15 +167,9 @@ namespace FangsHonor.Sat
             Pune(m_Miez.rectTransform, m_Focul.x * 1920f, m_Focul.y * 1080f, 260f * mare, 170f * mare);
             Grupul_(scena, padure);
 
-            // the rain falling over the camp
-            if (m_Ploua)
-            {
-                m_Ploaie1 = Ploaie("Ploaia", root, 0.9f);
-                m_Ploaie2 = Ploaie("Ploaia aproape", root, 0.55f);
-            }
             // the night's sound only (asked by the author), and the rain's when it rains
             m_Sunet = Bucla(root, Calatoria.TaberaSunet);
-            if (m_Ploua) m_SunetPloaie = Bucla(root, Calatoria.TaberaPloaie);
+            if (m_Ploua) CadePloaia(root);
 
             Panoul(root);   // the evening: who does what tonight, and what it brings (TaberaNoptii.Panoul.cs)
             StartCoroutine(Intra());
@@ -364,6 +359,31 @@ namespace FangsHonor.Sat
             return im;
         }
 
+        // the rain falling over the camp, and its sound
+        void CadePloaia(RectTransform root)
+        {
+            m_Ploaie1 = Ploaie("Ploaia", root, 0.9f);
+            m_Ploaie2 = Ploaie("Ploaia aproape", root, 0.55f);
+            m_SunetPloaie = Bucla(root, Calatoria.TaberaPloaie);
+            if (m_Panou == null) return;
+            // (begun at dawn: under the tray, as the one of the evening)
+            m_Ploaie1.transform.SetSiblingIndex(m_Panou.GetSiblingIndex());
+            m_Ploaie2.transform.SetSiblingIndex(m_Panou.GetSiblingIndex());
+        }
+
+        // The dawn has a weather of its own (VremeaDrumului): it may bring rain over a camp that was dry, or stop the night's.
+        // Its picture is taken before it shows, by what comes; the rain itself, when it comes.
+        void ZoriiVin()
+        {
+            m_SpreZori = true;
+            if (m_Zorii == null || m_Ploua || !(VremeaDrumului.Zori >= VremeaDrumului.Ploaie)) return;
+            var uzi = Tava.Piesa($"Tabara/{(m_Teren == "padure" ? "padure" : "camp")}_zori_ploaie");
+            if (uzi != null) m_Zorii.sprite = uzi;
+        }
+
+        // how much of the rain there is: all of it while it rains, none once it has stopped
+        static float CatPloua => Mathf.Clamp01(TimpSat.Ploaie / 0.2f);
+
         AudioSource Bucla(RectTransform root, AudioClip clip)
         {
             if (clip == null) return null;
@@ -471,9 +491,14 @@ namespace FangsHonor.Sat
                 o.somnApoi.color = new Color(nuanta.r, nuanta.g, nuanta.b, Mathf.Clamp01(m_Somn - 1f));
             }
             // the rain falls
+            if (m_SpreZori)
+            {
+                if (m_Ploaie1 == null && CatPloua > 0.5f) CadePloaia((RectTransform)transform);
+                Volum(a);
+            }
             if (m_Ploaie1 != null)
             {
-                float p = Mathf.Lerp(0.35f, 0.75f, TimpSat.Ploaie) * a;
+                float p = Mathf.Lerp(0.35f, 0.75f, TimpSat.Ploaie) * CatPloua * a;
                 var r1 = m_Ploaie1.uvRect;
                 r1.y += Time.deltaTime * 1.9f;
                 r1.x += Time.deltaTime * 1.9f * k_Vant;
@@ -570,7 +595,7 @@ namespace FangsHonor.Sat
         void Volum(float a)
         {
             if (m_Sunet != null) m_Sunet.volume = 0.8f * a;
-            if (m_SunetPloaie != null) m_SunetPloaie.volume = 0.7f * a * Mathf.Lerp(0.6f, 1f, TimpSat.Ploaie);
+            if (m_SunetPloaie != null) m_SunetPloaie.volume = 0.7f * a * Mathf.Lerp(0.6f, 1f, TimpSat.Ploaie) * CatPloua;
         }
 
         /// <summary>The camp fades away (the night is over).</summary>

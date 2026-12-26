@@ -217,7 +217,7 @@ namespace FangsHonor.Sat
             var mz = TimpSat.Momentul;
             var v = mz != null ? Veste(mz.Ziua) : null;
             if (v == null || mz.OraSeMisca || Calatoria.Rezultat != null || Calatoria.Reluat || Rucsacul.DeLuat.Count > 0 || ui.AreMesaj || InterfataSat.FereastraDeschisa
-                || PanouEveniment.Deschis || TaberaNoptii.Deschisa || Object.FindAnyObjectByType<LuptaPeRunde>() != null)
+                || PanouEveniment.Deschis || TaberaNoptii.Deschisa || VorbeleDrumului.InSchimb || Object.FindAnyObjectByType<LuptaPeRunde>() != null)
             {
                 s_Peste = -1f;
                 return;

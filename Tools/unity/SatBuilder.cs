@@ -1357,8 +1357,17 @@ public static class SatBuilder
                     var f = F(line);
                     // a place's own moment (nod:castel_poarta) stands at a node of the map's ways
                     if (f[1].StartsWith("nod:") && !hs.drumuri.Any(d => "nod:" + d.de == f[1] || "nod:" + d.spre == f[1])) throw new Exception($"event {f[0]}: no way of the map goes through {f[1]}");
-                    hs.evenimente.Add(new Calatoria.Eveniment { id = f[0], unde = f[1], titlu = f[2], text = f[3] });
+                    // when it may come (Calatoria.PoateVeni; the story's own keys: Povestea.Indeplinite)
+                    foreach (var c in (f.Length > 4 ? f[4] : "").Split(';').Select(x => x.Trim()).Where(x => x != ""))
+                    {
+                        var kv = c.Split('=');
+                        if (kv.Length != 2 || !new[] { "vreme", "sigur", "ratii", "mers", "drum", "grup", "fara_grup", "semn", "fara", "vazut" }.Contains(kv[0])) throw new Exception($"event {f[0]}: not understood: {c}");
+                        if (kv[0] == "vreme" && kv[1].Split(',').Any(v => !int.TryParse(v, out int n) || n < 0 || n > 3)) throw new Exception($"event {f[0]}: a weather is 0, 1, 2 or 3: {c}");
+                    }
+                    hs.evenimente.Add(new Calatoria.Eveniment { id = f[0], unde = f[1], titlu = f[2], text = f[3], cand = f.Length > 4 ? f[4] : "" });
                 }
+                foreach (var g in hs.ghid.SelectMany(g => g.evenimente))
+                    if (!hs.evenimente.Any(x => x.id == g)) throw new Exception("sector_ghid: no event " + g);
                 foreach (var line in All(e, "optiune"))
                 {
                     var f = F(line);
@@ -1366,6 +1375,10 @@ public static class SatBuilder
                     // to stay the night at a place: at one of the named stops
                     foreach (var ef in f[4].Split(';'))
                         if (ef.Trim().StartsWith("popas=") && !hs.popasuriCuNume.Any(x => x.id == ef.Trim().Substring(6))) throw new Exception($"option of {f[0]}: no named stop {ef}");
+                    // what one man pays, or gets: one of those who can be at the camp's fire
+                    foreach (var ef in f[4].Split(';').Select(x => x.Trim()).Where(x => x.StartsWith("obosit=") || x.StartsWith("viata_lui=")))
+                        foreach (var om in ef.Substring(ef.IndexOf('=') + 1).Split(','))
+                            if (hs.taberaOameni.Count > 0 && !hs.taberaOameni.Any(x => x.nume == om.Split(':')[0].Trim())) throw new Exception($"option of {f[0]}: nobody called {om}");
                     evm.optiuni.Add(new Calatoria.Optiune { text = f[1], cine = f[2], cere = f[3], efecte = f[4], urmare = f.Length > 5 ? f[5] : "", jurnal = f.Length > 6 ? f[6] : "" });
                 }
                 foreach (var line in All(e, "sfat"))

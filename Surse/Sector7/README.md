@@ -126,7 +126,7 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
   - drumul punctat, cu o iconiță de cort la fiecare oprire de noapte, și rombul auriu deasupra locului spre care merg (decis de autor);
   - indicatorul merge pe drum, iar ora curge (o oră de mers ține 0,8 secunde);
   - la apus fac tabără: se duce câte o rație de fiecare, cu roșu deasupra indicatorului, și noaptea trece în 2,6 secunde;
-  - cât merg, vorbesc între ei: fața celui care vorbește și replica lui, jos în stânga, fără să oprească mersul (decis de autor). Replicile sunt PROVIZORII, câte două-trei pentru fiecare.
+  - cât merg, vorbesc între ei: fața celui care vorbește și replica lui, jos în stânga, fără să oprească mersul (decis de autor). Replicile sunt PROVIZORII (din pasul C2, în `Assets/Resources/Drum/vorbe.txt`: „Vorbele de pe drum”, mai jos).
   - Panoul taberei vine la partea „tabăra de noapte”.
 - **Locul grupului** și drumul început stau în salvare (`Assets/Scripts/Salvare/Salvare.cs`): se scriu la plecare, la sosire și în zorii fiecărei tabere. „Continuă” deschide harta aici, iar mersul merge mai departe.
 
@@ -157,10 +157,11 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
   - o haită de lupi (în pădure și pe podiș);
   - un mistreț în drum (în pădure și în lanuri);
   - un călător cu pâine și vești;
-  - o căruță răsturnată (în lanuri și pe câmpie).
+  - o căruță răsturnată (în lanuri și pe câmpie);
+  - alte zece, din pasul C2: „Întâmplări noi, vremea și vorbele de pe drum”, mai jos.
 
   Cum apar:
-  - Vin cam o dată la două zile de mers, cel mult una pe zi, pe hartă sau pe drumul de aproape. Mersul așteaptă.
+  - La întâmplare vine cam una la două zile de mers, cel mult una pe zi, pe hartă sau pe drumul de aproape. Fiecare, o singură dată în tot jocul. Mersul așteaptă.
   - Unele opțiuni apar doar cu cineva în grup (Finn, Elian). Altele cer rații sau monede: fără ele, se văd stinse, cu motivul.
   - Ce urmează arată și ce s-a câștigat sau pierdut: rații, monede, viață, timp. Timpul pierdut mută și opririle de noapte.
   - **„Luptați”** pornește lupta în scena de luptă a locului (`sector_lupta=`): cei trei, cu rănile lor, contra lupilor sau a mistrețului. După luptă, „Mai departe” îi duce înapoi unde erau, iar rănile rămân. Ce se întâmplă după fugă, înfrângere sau victorie: „După luptă”, mai jos (25 decembrie 2026).
@@ -179,6 +180,29 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie 2026). Locurile, 
 - **Convoiul** (`Convoiul.cs`) are trepte cu nume, la 50, 40, 30, 20, 10 și 0 zile rămase: o veste pe panoul mic, un rând în jurnal, vorbe pe drum. Vestea așteaptă până nu mai e nimic pe ecran, iar cea nespusă până la capăt vine din nou. Tot acolo stau faptele care îl întârzie (`k_Fapte`: deocamdată doar podul eliberat, două zile) și zilele de drum ale grupului: 26 de la sătuc, 4 prin pod, 10 pe ocoliș. La zero jocul merge mai departe.
 - **Pe hartă** (`HartaSectorului.Vazute.cs`): un semn pentru azi și unul pentru mâine, acolo unde vine întâmplarea, cu cine a văzut-o pe cartonașul lui. O zi văzută liberă are punctele verzi. La fel pe banda drumului, și pe drumul văzut de aproape: un disc pe zilele ei, sau o dungă verde sub ziua liberă. O flacără mică arată locurile la care se poate înnopta.
 - **De pe marginea drumului** (`DrumulDeAproape.Margine.cs`), doar pe drumul văzut de aproape, doar ziua și nu la ×2: vreascuri, un izvor, sunătoare (cu Fratele Elian), hribi, o pungă pierdută (cu Finn). Apar cam o dată pe zi, cel mult de două ori, și se iau cu un clic. Câte, unde și cât de des: tabelul `k_Culese` și cifrele de sub el.
+
+## Întâmplări noi, vremea și vorbele de pe drum (pasul C2, 26 decembrie 2026)
+
+Textele și cifrele sunt **propuse de Claude**, PROVIZORII; povestea, cu variante, e în `poveste_de_verificat.md`.
+
+- **Zece întâmplări în plus** (`Surse/Drum/evenimente.txt`; imaginile, `Assets/Resources/Evenimente/<id>.png`): capcanele orcilor, fagul căzut, apa rea, vânătorii orci, focul din miriște, doi bătrâni care se întorc acasă, tălpile lui Finn, merindele ude, ceața deasă, ruperea de nori. Nicio ieșire nu e pe gratis: cu omul potrivit costă mai puțin.
+- **Când poate veni una** (al cincilea câmp din `eveniment=`; `Calatoria.PoateVeni`): pe o vreme anume, după atâtea ore de drum, cu atâtea rații, doar pe drumul spre pod, cu cineva în grup. Cheile sunt explicate la începutul fișierului.
+  - `sigur=1`: vine prima dată când i se potrivesc vremea și pământul, fără zar (ceața deasă, ruperea de nori).
+  - `vazut=`: ce vede de departe cine se uită la drumul de mâine („urme de cizme grele pe potecă”), în locul titlului. Cu `-`, nu se vede nimic dinainte. Nici ce ține de vreme nu se vede dinainte.
+- **Rânduiala unei zile** (`Calatoria.Poate`): întâi ce s-a văzut din ajun; apoi ce aduce vremea; apoi cele sigure ale drumului; la urmă, zarul. Cel mult două pe zi, a doua numai dintre cele sigure. Niciodată două întâmplări cu fiare în aceeași zi. Cât toarnă, nu vine nimic în afară de ruperea de nori. După asfințit, cât mai merg până la popas, vine doar ce s-a văzut din ajun: un răspuns de trei ore ar duce tabăra la miezul nopții.
+- **Efecte noi ale opțiunilor** (`Calatoria.Intamplari.cs`): un singur om obosește (`obosit=`) sau pierde viață (`viata_lui=`), vremea se schimbă pe loc (`vreme=`), inamicii au la ei și altceva (`prada=`: se primește numai dacă lupta e câștigată).
+- **Vremea se schimbă singură** (`VremeaDrumului.cs`; acceptat de autor, 23 decembrie 2026), în zori (5:00), la amiază (12:00) și seara (19:00), în sat și pe drum. Șansele sunt în cele trei tabele din fruntea clasei: din 100 de dimineți, cam 62 sunt senine, 15 cu ceață, 15 cu ploaie măruntă și 8 cu ploaie torențială. Ceața și ploaia torențială vin numai dimineața și trec până la amiază. Prima zi a jocului rămâne senină până seara.
+  - Ce urmează se trage dinainte (`Urmeaza`, `Cand`).
+  - La popas, vremea nopții se așază înainte să se deschidă tabăra; în zori, ploaia pornește sau se oprește chiar pe imaginea taberei, iar pagina de dimineață spune ce s-a schimbat.
+  - Pe drum, pe ceață întâmplările vin mai des (o dată și jumătate); cât toarnă, nu iese nimic în cale. Se scrie pe cartonașul semnului vremii, de lângă ceas. Ce vine rău se scrie și în jurnal.
+  - La cele două locuri de unde se vede departe (muchia dealului și castelul), ceața se ridică, iar ploaia torențială se domolește, când ajunge grupul (`VremeaDrumului.SeVede`): valea de care vorbesc trebuie să se vadă.
+  - În luptă vremea nu se schimbă: ceasul ei stă.
+- **Vorbele de pe drum** (`VorbeleDrumului.cs`; textele, în `Assets/Resources/Drum/vorbe.txt`, cu formatul explicat deasupra lor): o schimbare din fișier se vede la următorul Play, fără refacerea scenei.
+  - **Vorbele între doi** (26): se spun o singură dată în tot jocul, cel mult una pe zi, când se potrivesc cu clipa: după o luptă câștigată, aproape de pod, cu sacul gol, pe ceață, pe ploaie, dimineața, spre seară. Fiecare lasă un semn (`vorba:<id>`, de care poate întreba orice text de mai târziu) și un rând în jurnal. Prima vorbă a lui Vale cu fiecare îi aduce +1 încredere (`apropiat:<cine>`).
+  - Cât vorbesc doi, nu se deschide nimic peste ei: întâmplările, tabăra și sosirea așteaptă, iar pe hartă pasul e de patru ori mai mic. O vorbă nu începe dacă în următoarele cinci ore de mers îi așteaptă ceva. O tabără cerută cât vorbesc („Oprește”) se face chiar acolo, îndată după ultima vorbă, înaintea oricărei întâmplări. O replică tăiată de o oprire sau de schimbarea vederii se spune din nou; sub carte și sub rucsac, replica așteaptă.
+  - **Vorbele de unul singur** (56): o dată pe drum, la 8–12 secunde. Când e una legată de clipă, ea vine de șase ori din zece. Vremea are vorbele ei: ploaia se simte cu trei ore înainte (genunchiul lui Roderick), apoi se spune o dată când începe, când stă, când se ridică ceața.
+  - Pe drumul spre casă nu vorbesc doi. Pe întuneric și în ziua sosirii nu pomenește nimeni de tabără sau de foc.
+- **„Se lasă seara”**, în câmp deschis și pe cer senin, are în spate apusul pictat, cât ecranul (`Assets/Resources/Evenimente/mari/apus.png`; `PanouMic.CuPictura`). În pădure, pe podiș sau pe ploaie rămâne ca înainte, peste hartă.
 
 ## Baum, aranjat de autor (19 decembrie 2026)
 
@@ -309,8 +333,8 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie). Forma, textele 
 - **scoase**, ca să fie doar cele două drumuri ale tutorialului: drumul de la răscruce peste vad și drumul din sud, pe la ferma de lângă podul de lemn.
 
 **Tutorialul pe drum** (`sector_ghid=`, provizoriu): pe fiecare drum vin sigur câteva evenimente, după primele trei ore de mers ale zilei:
-- **prin pod**: călătorul în ziua 1, mistrețul în ziua 2, apoi lupta grea de la pod;
-- **pe ocoliș**: lupii (luptă) în ziua 2, călătorul în ziua 4, căruța în ziua 6, mistrețul în ziua 8.
+- **prin pod**: călătorul în ziua 1, mistrețul în ziua 2 și, când e loc, doi bătrâni care se întorc acasă; apoi lupta grea de la pod;
+- **pe ocoliș**: lupii (luptă) în ziua 2, capcanele în ziua 3, călătorul în ziua 4, mistrețul în ziua 6, vânătorii orci în ziua 7, căruța în ziua 8 (cele legate de un pământ îl așteaptă: căruța vine abia pe câmp).
 
 Restul, ca până acum: evenimentele la întâmplare, taberele în fiecare noapte și lupii de noapte.
 
@@ -351,7 +375,7 @@ Alegerea de la apus e decisă de autor (23 decembrie 2026); forma, textele și c
 
 - **„Se lasă seara”** (`HartaSectorului.SeLasaSeara`, panoul `PanouMic.DouaCai`): la 19:00, cu cel mult 2 ore până la țintă (`TreburiTabara.MarsOre`), alegi tabăra sau marșul. Marșul (`Calatoria.MergiNoaptea`) n-are popas și nici evenimente, iar a doua zi toți sunt obosiți. Ora de pe buton e ora la care se ajunge. La fel pe drumul văzut de aproape.
 - **„Rațiile nu ajung”**: la „Pornește”, o întrebare, cu cardul rămas dedesubt.
-- **Evenimentele tutorialului** (`Calatoria.DinGhid`): fiecare la prima ocazie din ziua lui sau de după, după trei ore de mers în ziua aceea, înaintea oricărui alt eveniment. Cele întâlnite rămân ca semne, `eveniment:<id>`, și nu mai vin pe drumul care le învață, nici din întâmplare. Iscoada lui Finn le vede din ajun.
+- **Evenimentele tutorialului** (`Calatoria.DinGhid`): fiecare la prima ocazie din ziua lui sau de după, după trei ore de mers în ziua aceea, înaintea oricărui alt eveniment. Unul din ele poate fi al doilea din zi, la cinci ore de mers după primul (pasul C2). Cele întâlnite rămân ca semne, `eveniment:<id>`, și nu mai vin niciodată. Iscoada lui Finn le vede din ajun.
 
 ## Interfața drumului (pasul D1, 25 decembrie 2026)
 

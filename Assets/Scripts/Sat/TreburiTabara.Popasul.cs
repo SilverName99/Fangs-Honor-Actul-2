@@ -105,7 +105,7 @@ namespace FangsHonor.Sat
             if (treji.Count == 0 || Regula(popas, "vede") <= 0f) return;
             var e = Calatoria.Prevede(ziuaMaine, "văzut de cel de strajă");
             bool mai = treji.Count > 1 || treji[0].fisa.nume.Contains(" și ");   // ("Kaia și Ember" are two)
-            n.linii.Add($"{Nume(treji)}, de strajă, {(mai ? "au" : "a")} citit urmele din jurul taberei: {(e != null ? $"mâine ne așteaptă {e.titlu.ToLowerInvariant()}" : "se duc departe de drumul nostru")}.");
+            n.linii.Add($"{Nume(treji)}, de strajă, {(mai ? "au" : "a")} citit urmele din jurul taberei: {(e != null ? $"mâine ne așteaptă {Calatoria.CeSeVede(e)}" : "se duc departe de drumul nostru")}.");
         }
 
         static List<Grupul.Membru> Treji(IReadOnlyDictionary<Grupul.Membru, Treaba> t) => t.Where(kv => Toate[kv.Value].vegheaza).Select(kv => kv.Key).ToList();

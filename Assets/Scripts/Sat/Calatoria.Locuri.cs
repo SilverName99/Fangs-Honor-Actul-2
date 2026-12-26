@@ -15,11 +15,13 @@ namespace FangsHonor.Sat
         public static Eveniment LocNevazut(string nod) =>
             string.IsNullOrEmpty(nod) ? null : Evenimente.Find(e => e.unde == "nod:" + nod && !Povestea.Are(SemnLoc(e.id)));
 
-        /// <summary>The same, now: it does not come again.</summary>
+        /// <summary>The same, now: it does not come again. Where one looks far ahead (vede=1), there is something to be seen.</summary>
         public static Eveniment LaLoc(string nod)
         {
             var e = LocNevazut(nod);
-            if (e != null) Povestea.Pune(SemnLoc(e.id));
+            if (e == null) return null;
+            Povestea.Pune(SemnLoc(e.id));
+            if (e.optiuni.Any(o => Chei(o.efecte).ContainsKey("vede"))) VremeaDrumului.SeVede();
             return e;
         }
 

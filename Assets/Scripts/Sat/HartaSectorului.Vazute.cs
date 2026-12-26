@@ -73,11 +73,11 @@ namespace FangsHonor.Sat
             return s;
         }
 
-        // what waits there, in a picture: the beast's own face, a map for the rest
+        // what waits there, in a picture: the beast's own face, a map for the rest (the orcs by their fire are only smoke from afar)
         static Sprite IconVazut(Calatoria.Eveniment e, TemaInterfata tema)
         {
             if (s_IconVazut.TryGetValue(e.id, out var icon) && icon != null) return icon;
-            string lupta = e.optiuni.SelectMany(o => (o.efecte ?? "").Split(';')).Select(x => x.Trim()).FirstOrDefault(x => x.StartsWith("lupta="));
+            string lupta = Calatoria.CuFiare(e) ? e.optiuni.SelectMany(o => (o.efecte ?? "").Split(';')).Select(x => x.Trim()).FirstOrDefault(x => x.StartsWith("lupta=")) : null;
             string cine = lupta?.Substring(6).Split('*', ',')[0].Trim();
             var fata = cine != null ? ListaLuptatori.Incarca()?.inamici.Find(x => x != null && x.nume == cine)?.fata : null;
             return s_IconVazut[e.id] = fata != null ? fata : tema.iconHarta;
@@ -85,7 +85,12 @@ namespace FangsHonor.Sat
 
         static string ZiuaVazuta(int zi, int azi) => zi == azi ? "Azi, pe drum" : "Mâine, pe drum";
 
-        static string TextVazut(Calatoria.Eveniment e, string cine) => $"{e.titlu}\n<size=85%><color=#{Culoare(Stins)}>{cine}</color></size>";
+        // what is seen of it from afar, as a title
+        static string TextVazut(Calatoria.Eveniment e, string cine)
+        {
+            string ce = Calatoria.CeSeVede(e);
+            return $"{char.ToUpper(ce[0])}{ce.Substring(1)}\n<size=85%><color=#{Culoare(Stins)}>{cine}</color></size>";
+        }
 
         /// <summary>What is known of today's and tomorrow's road, for its band: an event, with its picture and the hour of walking
         /// it comes at (from = up to), or the piece of a day seen clear (no picture); and the card.</summary>

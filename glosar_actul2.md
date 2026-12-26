@@ -65,6 +65,8 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | „băiete” | Roderick, lui Vale | „nepoate” |
 | „domnule Bram”, „doamna Agnes”, cu „dumneavoastră” | Vale, lui Bram și Agnesei; tot „dumneavoastră” negustorului și fermierului Issem | „tu” |
 | „bunico”, cu „tu” | Vale, bătrânei Morwen | „dumneavoastră” |
+| „părinte”, cu „tu” | Roderick, lui Elian. Elian le spune pe nume lui Roderick, lui Bram și lui Finn; Bram și Elian, Roderick și Bram, tot pe nume, cu „tu” | „frate Elian” de la ei |
+| „domnule Bram”, cu „dumneavoastră” | și Finn, lui Bram; lui Roderick îi vorbește cu „dumneavoastră”, fără nume | „tu” |
 | „Lightfinder” | Bătrânul Hagen, lui Vale | - |
 | tata | Edwin, în vocea lui Vale („printre ei și tata”) | „Edwin” în gândurile lui Vale |
 | glaive-ul (Kaiei) | arma Kaiei; și numele abilității | glaiva |
@@ -112,6 +114,8 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Pornește | plecarea la drum, de pe foaia unui loc de pe hartă („Mergi la pod” la podul garnizoanei) | Porniți, Plecați |
 | Oprește | butonul de pe banda drumului; panoul lui se cheamă „Ne oprim puțin” | Opriți-vă, Stop |
 | popas | oprirea de seară, unde se face tabăra: „Până la popas: 8 ore” | etapă |
+| întâmplare | ce iese în cale pe drum: „întâmplările vin mai des” | eveniment |
+| senin; ceață; ploaie ușoară, „plouă mărunt”; ploaie torențială, „toarnă”, „s-a rupt cerul” | vremea: numele din fișa ei și cum o spune povestea | furtună, aversă |
 | La drum | plecarea din tabără, în zori | Porniți, Plecați |
 | Dormi | somnul: „Dormi 2 ore”, „Dormi”, apoi „Ai dormit 6 ore.” | Dormiți, Odihniți-vă |
 | Ziua de azi | pagina de la un clic pe ceas: ziua, convoiul, ce e de făcut azi în sat | Agenda, Programul |
@@ -198,7 +202,7 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Groază | precizie și daune mai mici | Îngrozit |
 | Semnul vânătoarei | cine îl lovește nimerește mai ușor și mai tare | Vânat |
 | Curaj | precizie și critic în plus | Îmbărbătat |
-| Oboseală | −10 precizie a doua zi, după strajă, de foame sau după un marș de noapte | Obosit, Epuizat |
+| Oboseală | −10 precizie a doua zi, după strajă, de foame, după un marș de noapte sau „de drum” (ce a făcut cineva la o întâmplare) | Obosit, Epuizat |
 | Rană grea | −10 precizie și nicio strajă; o are cine a căzut în luptă, chiar dacă a fost ridicat. Trece cu Oblojirea, cu o noapte în pat sau în 2 nopți | Rănit greu, Rană adâncă |
 | Arme ascuțite | +20% daune a doua zi, după Ascuțirea lui Bram | Ascuțit |
 | Umbră | eschivă în plus | În umbră |

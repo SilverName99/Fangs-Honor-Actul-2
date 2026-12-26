@@ -22,6 +22,7 @@ namespace FangsHonor.Interfata
         UnityEngine.UI.Image m_Vreme;
         Action<string, string> m_Fisa;
         int m_VremeAratata = -1;
+        Action m_LaVreme;   // the mouse is on the weather's sign: its card, told again when the weather changes under it
         bool m_CuSemn = true;
 
         /// <summary>
@@ -55,10 +56,15 @@ namespace FangsHonor.Interfata
             vm.intra = () =>
             {
                 int v = s.m_Timp != null ? s.m_Timp.VremeaCurenta : 0;
-                s.m_Fisa?.Invoke(EfectVreme.Nume(v), EfectVreme.Text(v));
+                s.m_Fisa?.Invoke(EfectVreme.Nume(v), EfectVreme.Text(v) + Sat.VremeaDrumului.PeDrum(v));
                 s.fisaSub?.Invoke(ceas.PlacaOrei);
+                s.m_LaVreme = vm.intra;
             };
-            vm.iese = () => s.m_Fisa?.Invoke(null, null);
+            vm.iese = () =>
+            {
+                s.m_LaVreme = null;
+                s.m_Fisa?.Invoke(null, null);
+            };
 
             // the convoy's days, under the buttons (Act 1's are bigger)
             PlacaConvoiului.Creeaza(root, tema, 22f, 136f);
@@ -141,6 +147,7 @@ namespace FangsHonor.Interfata
             {
                 m_VremeAratata = v;
                 m_Vreme.sprite = m_Tema.Vreme(v);
+                m_LaVreme?.Invoke();
             }
             // a clear night has no sign (a sun before 22:00)
             bool cuSemn = v != 0 || m_Timp == null || m_Timp.Ora >= 6f && m_Timp.Ora < 19f;

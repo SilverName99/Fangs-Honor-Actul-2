@@ -184,6 +184,7 @@ namespace FangsHonor.Sat
         {
             Grupul.Oboseala.Foame => "de foame",
             Grupul.Oboseala.Mars => "din marșul de noapte",
+            Grupul.Oboseala.Drum => "de drum",
             _ => "din strajă",
         };
 
@@ -311,7 +312,7 @@ namespace FangsHonor.Sat
                 else
                 {
                     var e = Calatoria.Prevede(ziuaMaine, "văzut de Finn, în iscoadă");
-                    n.linii.Add(!Calatoria.Activa ? "Finn a dat ocol locului și n-a văzut nimic nou." : e != null ? $"Finn a urcat pe un deal și a văzut ce e mâine pe drum: {e.titlu.ToLowerInvariant()}." : "Finn a urcat pe un deal: drumul de mâine pare liber.");
+                    n.linii.Add(!Calatoria.Activa ? "Finn a dat ocol locului și n-a văzut nimic nou." : e != null ? $"Finn a urcat pe un deal și a văzut ce e mâine pe drum: {Calatoria.CeSeVede(e)}." : "Finn a urcat pe un deal: drumul de mâine pare liber.");
                 }
                 n.maine.Add("Lupta de mâine nu prinde grupul pe nepregătite (iscoada lui Finn).");
             }
@@ -319,7 +320,7 @@ namespace FangsHonor.Sat
             {
                 PregatitiFiare = true;
                 var e = Calatoria.Prevede(ziuaMaine, "citit de Kaia în urme", true);
-                n.linii.Add(Calatoria.CuFiare(e) ? $"Kaia a găsit urme proaspete pe drumul de mâine: {e.titlu.ToLowerInvariant()}." : Calatoria.Activa ? "Kaia n-a găsit urme de fiare pe drumul de mâine." : "Kaia n-a găsit urme de fiare prin preajmă.");
+                n.linii.Add(Calatoria.CuFiare(e) ? $"Kaia a găsit urme proaspete pe drumul de mâine: {Calatoria.CeSeVede(e)}." : Calatoria.Activa ? "Kaia n-a găsit urme de fiare pe drumul de mâine." : "Kaia n-a găsit urme de fiare prin preajmă.");
                 n.maine.Add("Fiarele nu prind grupul pe nepregătite (urmele citite de Kaia).");
             }
 

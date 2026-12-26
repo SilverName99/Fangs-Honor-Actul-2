@@ -825,6 +825,7 @@ namespace FangsHonor.Sat
             Ui.Pune(mr, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(60f, 60f), new Vector2(0f, 30f));
             var vale = Grupul.Membri.Count > 0 ? Grupul.Membri[0] : null;
             m.ArataMembru(vale);
+            m.CuCerulDeAfara();
             var calare = Ui.Imagine("Calare", m_Indicator, m_Forme.disc, new Color(0.09f, 0.1f, 0.16f, 0.95f));
             calare.raycastTarget = false;
             Ui.Pune(calare.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(30f, 30f), new Vector2(36f, 36f));
@@ -969,6 +970,9 @@ namespace FangsHonor.Sat
             PanouMic.DouaCai(ui.Panza, ui.tema.font, "Se lasă seara", $"E ora {Ora(acum)}. Până la {nume} mai avem {durata} de mers.",
                 ($"{cina}\nnoaptea în tabără\najungem mâine, pe la {Ora(Calatoria.Zori(acum) + rest)}{(satui < oameni ? $"\n<color={rosu}>{(oameni - satui == 1 ? "unul se culcă flămând" : satui == 0 ? "toți ne culcăm flămânzi" : $"{oameni - satui} se culcă flămânzi")}</color>" : "")}", "(Facem tabără aici.)", () => ales = true),
                 ($"mergem pe întuneric\najungem azi, pe la {Ora(acum + rest)}\n<color={rosu}>mâine suntem toți obosiți\n(−{TreburiTabara.ObositPrecizie} precizie)</color>", $"(Mergem până la {nume}.)", () => ales = mars = true));
+            // in the open, under a clear sky, the sun goes down behind it
+            if (PanouMic.Deschis != null && VremeaDrumului.Acum == VremeaDrumului.Senin && (Calatoria.Teren == "lanuri" || Calatoria.Teren == "campie"))
+                PanouMic.Deschis.CuPictura(Resources.Load<Sprite>("Evenimente/mari/apus"));
             while (!ales) yield return null;
             if (mars) Calatoria.MergiNoaptea(acum);
         }
@@ -1015,14 +1019,15 @@ namespace FangsHonor.Sat
             ArataCalea(p, true);
             SpuneRezultatulAcum();   // back from a fight on the road: the walk waits until it is read
             FaCererea();
-            while (!Calatoria.Ajuns)
+            float oreDeVorba = 0f;   // walked while two of them talk
+            while (!Calatoria.Ajuns || m_Replici.InSchimb)   // (the last word of a talk, then the arrival)
             {
                 if (!MergeAcum())
                 {
                     yield return null;   // held by the player, or the book or the inventory open: the walk waits
                     continue;
                 }
-                if (Calatoria.LaTabara)
+                if (Calatoria.LaTabara && !m_Replici.InSchimb)   // (the last word, then the camp)
                 {
                     // little left to go: the camp, or on through the dark
                     yield return SeLasaSeara(SatNavigare.Instanta.interfata);
@@ -1045,13 +1050,21 @@ namespace FangsHonor.Sat
                     Salvare.Acum("a camp's morning");
                     continue;
                 }
-                float d = Calatoria.Mergi(Time.deltaTime * Pasul.Viteza / Mathf.Max(0.05f, secundePeOra));
+                // (an hour is less than a second here: while two of them talk they go four times slower, to be read. PROVISIONAL)
+                float d = Calatoria.Mergi(Time.deltaTime * (m_Replici.InSchimb ? 0.25f : Pasul.Viteza) / Mathf.Max(0.05f, secundePeOra));
                 if (mz != null) mz.PuneOraTotala(mz.OraTotala + d);
                 PuneIndicatorul(Calatoria.Poz);
                 StingeTrecute(p, Calatoria.Parte);
                 m_Replici.Merge(Time.deltaTime);
+                oreDeVorba += d;
+                if (m_Replici.InSchimb)
+                {
+                    yield return null;   // nothing comes over a talk; its hours count when it is over
+                    continue;
+                }
                 // something happens on the road: the walk waits for it
-                var ev = mz != null ? Calatoria.Poate(d, mz.Ziua) : null;
+                var ev = mz != null ? Calatoria.Poate(oreDeVorba, mz.Ziua) : null;
+                oreDeVorba = 0f;
                 if (ev != null)
                 {
                     var pan = PanouEveniment.Arata(m_Fise, m_Tema, ev);

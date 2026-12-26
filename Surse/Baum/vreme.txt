@@ -1,4 +1,5 @@
-# Vremea în satul Baum (tasta V; cerut de autor, 18 decembrie 2026): senin, ceață, ploaie ușoară, ploaie torențială,
+# Vremea se schimbă singură, în zori (5:00), la amiază (12:00) și seara (19:00): Assets/Scripts/Sat/VremeaDrumului.cs.
+# Vremea în satul Baum (F2, apoi V, pentru probe; cerut de autor, 18 decembrie 2026): senin, ceață, ploaie ușoară, ploaie torențială,
 # ca pe drumuri (Surse/Fundaluri/Padure/padure_vreme.txt). Se pune peste momentul zilei: lumina e mai cenușie și mai
 # slabă. Se vede afară (harta, curtea), nu în camere și nici sub șopronul bucătăriei. Pe ploaie și ceață nu zboară
 # păsările, nu se văd umbrele norilor și nici razele de soare din camere; pe ploaie găinile intră.
@@ -9,7 +10,7 @@ vreme=Ploaie usoara|0.82|0.4|0.15|0.45|0.8|1
 vreme=Ploaie torentiala|0.6|0.6|0.35|1|0.55|1
 start=1
 # cât de deasă e pânza de ceață peste tot, și ceața care plutește, la ceață deplină
-ceata_desime=0.42
+ceata_desime=0.28
 ceata_plutire=0.7
 # cerul vremii rele: norii vin peste cerul pictat al fiecărui loc (cer_ploaie.png din dosarul lui: Surse/Baum/nori.txt);
 # peste imaginea de noapte, pictată întunecat, iau culoarea asta

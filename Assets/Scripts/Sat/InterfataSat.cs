@@ -755,6 +755,7 @@ namespace FangsHonor.Sat
 
         void Update()
         {
+            VremeaDrumului.Tine(TimpSat.Momentul);   // the weather changes by itself, in the village and on the road
             VeziDeLuat();
             VeziZiua();
             if (m_Semne != null && m_FisaSus && !AreMesaj) m_Semne.TineFisa();

@@ -535,7 +535,8 @@ Decis de autor:
   - **umbre sub tălpi** pentru toți cei care merg, iar ziua și umbra soarelui, lungă dimineața și seara;
   - **fundalurile drumului, mai clare** (făcut, 26 decembrie 2026, în tura de noapte): mijlocul, drumul și prim-planul au copii făcute de un script (`Tools/fundal/claritate.py`), pe drum, la treceri și în lupte. Copiile sunt cam cât se văd pe un ecran de 1920×1080, iar pe 2560×1440 rămân cel puțin la fel de clare ca satele. Dintre frunzele pădurii au ieșit punctele albe și turcoaz, rămase de la decupare. Picturile rămân neatinse. **De hotărât** (de autor): dacă ajunge atât sau se repictează.
 - **Drumul noaptea** (idee a autorului, de hotărât): o opțiune să continui drumul noaptea, care cere torțe, obosește mai tare, crește șansa unei ambuscade și altele de felul ăsta.
-- **Vremea** (decis de autor): ceață, ploaie ușoară și ploaie torențială, pe drum și în luptă. Ceața și ploaia torențială au efecte și în luptă, și pe drum (care anume, de hotărât). Lumina torțelor e mai slabă și mai scurtă pe ploaie și pe ceață. Torța înfiptă în pământ, în luptă, are la bază o grămăjoară de pământ (imagine generată).
+- **Vremea** (decis de autor): ceață, ploaie ușoară și ploaie torențială, pe drum și în luptă. Ceața și ploaia torențială au efecte și în luptă, și pe drum (cele de pe drum sunt **propuse de Claude**, 26 decembrie 2026: pe ceață întâmplările vin mai des, iar cât toarnă nu iese nimic în cale, în afară de ruperea de nori). Lumina torțelor e mai slabă și mai scurtă pe ploaie și pe ceață. Torța înfiptă în pământ, în luptă, are la bază o grămăjoară de pământ (imagine generată).
+  - **Se schimbă singură** (acceptat de autor, 23 decembrie 2026; făcut, 26 decembrie 2026, în tura de noapte; orele și șansele sunt **propuse de Claude**, PROVIZORII): în zori, la amiază și seara, în sat și pe drum. Din zece dimineți, cam șase sunt senine; celelalte au ceață, ploaie ușoară sau, mai rar, ploaie torențială. Ceața și ploaia torențială vin doar dimineața și trec până la amiază, iar prima zi a jocului e senină până seara. În luptă vremea stă pe loc. Pe drum, ploaia se simte cu trei ore înainte (genunchiul lui Roderick), iar dimineața, la tabără, un rând spune ce s-a schimbat peste noapte. La cele două locuri de unde se vede departe (muchia dealului și castelul), ceața se ridică, iar ploaia torențială se domolește, când ajunge grupul.
   - **Făcut** (12 decembrie 2026; autorul a văzut pe parcurs):
     - Vremea se alege din panoul F2 (rândul „Vremea”, cerut de autor), sau cu tasta V, cât e panoul deschis. Se schimbă pe loc în scena deschisă (drum sau luptă) și rămâne aleasă pentru lupta pornită din panou. Se pune peste momentul zilei, cu o trecere de 2 s.
     - Lumina e mai cenușie și mai slabă pe ceață și pe ploaie, cel mai slabă pe ploaie torențială; torțele luminează mai slab și mai aproape.
@@ -765,6 +766,12 @@ Decis de autor:
   - **De pe marginea drumului**, cât e văzut de aproape și la pasul obișnuit, se iau cu un clic vreascuri, apă, sunătoare, hribi sau o pungă pierdută, cam o dată pe zi.
   - **Un clic grăbit nu alege nimic** în prima jumătate de secundă a unei întâmplări (la probă, 26 decembrie 2026): Copacul mare se deschide imediat după „Pornește”, chiar sub mouse, și se putea trece pe lângă el necitit.
   - **De hotărât** (de autor): al cui e castelul și de ce tace, unde e ciobanul de la stână, ce se schimbă la capitală dacă ajunge întâi convoiul.
+- **Întâmplări noi și vorbe de pe drum** (făcut, 26 decembrie 2026, în tura de noapte; direcțiile sunt din propunerile acceptate de autor pe 23 decembrie; textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`, iar povestea, cu variante, în `poveste_de_verificat.md`):
+  - **Zece întâmplări în plus**: capcanele orcilor, un fag căzut, apă rea, doi vânători orci, o miriște aprinsă, doi bătrâni care se întorc acasă, tălpile lui Finn, merindele ude, ceața deasă, ruperea de nori. Fiecare vine o singură dată în tot jocul. Nicio ieșire nu e pe gratis: cu omul potrivit costă mai puțin.
+  - **Cel mult două pe zi**, a doua la cinci ore de mers după prima și numai dintre cele sigure ale drumului. Niciodată două cu fiare în aceeași zi. După asfințit nu mai vine niciuna, în afară de ce s-a văzut din ajun.
+  - **Grupul vorbește pe drum**: 26 de vorbe între câte doi, fiecare o singură dată în tot jocul, cel mult una pe zi, la clipa ei: după o luptă, aproape de pod, cu sacul gol, pe ceață, pe ploaie, dimineața, spre seară. Prima vorbă a lui Vale cu fiecare îi aduce +1 încredere. Cât vorbesc doi, nu se deschide nimic peste ei, iar o tabără cerută între timp se face chiar acolo, îndată după ultima vorbă. O replică întreruptă de o oprire se spune din nou.
+  - **„Se lasă seara”** are în spate apusul pictat, în câmp deschis și pe cer senin.
+  - **De hotărât** (de autor): cum își vorbesc cei care nu și-au vorbit în Actul 1; dacă lucrurile mari nespuse între ei (vindecarea Martei, porunca tatei) se spun tot pe drum sau rămân pentru amintiri.
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.
   - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri; nota de sub monede se citește mai bine.
@@ -773,7 +780,7 @@ Decis de autor:
   - Prada se vede o singură dată, pe pagina luptei. După noaptea de la pod, panoul garnizoanei se deschide singur.
   - Butoanele luptei sunt pe pielea roșcată a Actului 1 și spun, sub mouse, ce fac și cât costă.
   - Patru sau cinci răspunsuri se văd întregi; niciun cuvânt nu rămâne singur pe ultimul rând; subtitlul din meniu are contur maro, tot auriu.
-- **Imagini pregătite, încă nu în joc** (24 decembrie 2026, în tura de noapte; **propuse de Claude**, de văzut de autor): imaginile întâmplărilor noi (`Surse/Revizie25dec/evenimente/`).
+- **Imaginile întâmplărilor noi** (`Surse/Revizie25dec/evenimente/`; **propuse de Claude**, de văzut de autor) sunt în joc din 26 decembrie 2026; ale celor patru fiare noi vin odată cu ele.
 
 ## Sătucul cu cai, făcut (cerut de autor, 18 decembrie 2026)
 
@@ -796,6 +803,7 @@ Decis de autor:
 - Propus de Claude: unele opțiuni depind de cine e în grup (de exemplu, Kaia poate alunga lupii fără luptă).
 - Propuse de Claude, ca exemple: un călător, o răscruce, o capelă părăsită, o căruță răsturnată.
 - **Făcut** (18 decembrie 2026, PROVIZORIU): lupii, mistrețul, călătorul și căruța răsturnată, în `Surse/Drum/evenimente.txt`; unele opțiuni doar cu Finn sau cu Elian. Detaliile: `Surse/Sector7/README.md`.
+- **Zece în plus**, din 26 decembrie 2026 (**propuse de Claude**, PROVIZORII): „Întâmplări noi și vorbe de pe drum”, mai sus.
 
 ## Grupul, abilitățile și antrenamentul
 

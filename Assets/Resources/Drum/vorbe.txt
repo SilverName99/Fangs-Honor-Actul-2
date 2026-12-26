@@ -1,0 +1,222 @@
+# Vorbele de pe drum (pasul C2, 25 decembrie 2026; propuse de Claude, PROVIZORII). Citit de Assets/Scripts/Sat/VorbeleDrumului.cs,
+# la fiecare Play: o schimbare de aici nu cere refacerea scenei. Un rând greșit e sărit, cu un avertisment în consolă.
+#
+# vorba=<id>|<când>|<după: id-ul vorbei care trebuie să fi fost spusă; gol = oricând>|<rândul din jurnal>
+# spune=<id>|<cine>|<replica>            replicile unei vorbe, în ordine
+# replica=<cine>|<când>|<replica>        o vorbă de un singur om
+#
+# O vorbă între doi se spune o singură dată în tot jocul (semnul „vorba:<id>”), cel mult una pe zi, și doar când amândoi
+# sunt în grup. Dintre cele care se potrivesc, se ia una de la momentul scris cel mai sus în fișier. Prima vorbă a lui Vale
+# cu fiecare îi aduce +1 încredere (semnul „apropiat:<cine>”). O replică de un singur om se spune o dată pe drum.
+# Când: dupa=<id-ul unei întâmplări de azi>, dupa_lupta (azi s-a câștigat o luptă), aproape_pod (cel mult 6 ore până la
+#   garnizoană), flamanzi (nu ajung rațiile pentru cina de azi), ceata, ploaie, dimineata (7–9), apus (17–19).
+# Doar la replica=: oricand, pe_jos; și vremea, anunțată: ploaie_vine (cu 3 ore înainte), ploaie_incepe, ploaie_sta,
+#   ceata_ridica, potop_slabeste.
+# Cine: Vale, Fratele Elian, Finn, Roderick, Bram, Kaia și Ember (numele din grup). Dacă se lasă seara pe drum și grupul
+# merge pe întuneric, cele cu „apus” sau „diseară” tac.
+
+# ---------------------------------------------------------------- după o întâmplare
+vorba=fb_capcane|dupa=capcane||Domnul Bram a zis că din arcurile capcanelor ar fi scos trei cuțite. Finn a cerut unul dinainte.
+spune=fb_capcane|Bram|Capcanele alea erau fier bun. Din arcuri scoteam trei cuțite.
+spune=fb_capcane|Finn|Și unul era al meu. Eu am ochi pentru ele.
+spune=fb_capcane|Bram|Tu ai ochi, eu am nicovală. La întoarcere vorbim.
+
+# ---------------------------------------------------------------- după o luptă câștigată
+vorba=ve_lupta|dupa_lupta||După luptă, Fratelui Elian îi tremurau mâinile. De oboseală, a zis.
+spune=ve_lupta|Vale|Frate Elian, îți tremură mâinile.
+spune=ve_lupta|Fratele Elian|De oboseală, Vale. Nu de frică.
+spune=ve_lupta|Vale|Diseară stai jos. Lemnele le aduc eu.
+
+vorba=vf_lupta|dupa_lupta||După luptă, Finn s-a lăudat cu un cuțit aruncat din zece pași.
+spune=vf_lupta|Finn|Ai văzut cuțitul ăla? Din zece pași!
+spune=vf_lupta|Vale|L-am văzut. Și pe cel care a trecut pe alături.
+spune=vf_lupta|Finn|Ăla a fost de avertisment.
+
+vorba=vb_lupta|dupa_lupta||După luptă, domnul Bram mi-a găsit o știrbitură în tăiș. Zice că o scoate diseară, la foc.
+spune=vb_lupta|Bram|Băiete, ia dă sabia încoace. O știrbitură.
+spune=vb_lupta|Vale|Se mai poate drege, domnule Bram?
+spune=vb_lupta|Bram|Diseară, la foc. Un tăiș știrb mă doare ca o măsea.
+
+vorba=er_lupta|dupa_lupta||După luptă, Fratele Elian nu l-a lăsat pe unchiul Roderick până nu i-a văzut brațul.
+spune=er_lupta|Fratele Elian|Roderick, lasă-mă să văd brațul.
+spune=er_lupta|Roderick|E o zgârietură, părinte.
+spune=er_lupta|Fratele Elian|Atunci nu durează mult. Întinde-l.
+
+vorba=eb_lupta|dupa_lupta||După luptă, domnul Bram a întrebat dacă lumina nu-l frige pe Fratele Elian. El doar o ține, a zis.
+spune=eb_lupta|Bram|Elian, lumina aia a ta... pe tine nu te frige?
+spune=eb_lupta|Fratele Elian|Pe mine nu, Bram. Eu doar o țin.
+spune=eb_lupta|Bram|Ca mine cu cleștele. Fierul îl ține cleștele, nu mâna.
+
+vorba=fr_lupta|dupa_lupta||După luptă, unchiul Roderick i-a arătat lui Finn cum se aruncă un cuțit din încheietură.
+spune=fr_lupta|Roderick|Finn. Arunci cu tot brațul. Aruncă din încheietură.
+spune=fr_lupta|Finn|Așa arunc de când mă știu. Și nimeresc.
+spune=fr_lupta|Roderick|Nimerești ce stă. Din încheietură nimerești și ce fuge.
+
+# ---------------------------------------------------------------- aproape de pod, cât e garnizoana acolo
+vorba=vr_pod|aproape_pod||Aproape de pod, unchiul Roderick mi-a zis să nu sar primul: orcul n-are răbdare.
+spune=vr_pod|Roderick|Băiete, la pod nu sari primul. Scutul sus și aștepți.
+spune=vr_pod|Vale|Și dacă nu vin ei?
+spune=vr_pod|Roderick|Vin. Orcul n-are răbdare. Tu să ai.
+
+vorba=vf_pod|aproape_pod||Aproape de pod, Finn a întrebat câți orci ne așteaptă. Glumea. Cred.
+spune=vf_pod|Finn|Câți orci or fi la podul ăla?
+spune=vf_pod|Vale|Destui.
+spune=vf_pod|Finn|Bun. Mă temeam că nu ne ajung.
+
+vorba=rb_pod|aproape_pod||Aproape de pod, unchiul Roderick și domnul Bram au hotărât cine stă în față. Amândoi.
+spune=rb_pod|Roderick|Bram. La pod stai în față, lângă băiat.
+spune=rb_pod|Bram|Unde să stau? În spate nu-mi încape toporul.
+spune=rb_pod|Roderick|De-aia e bine că ai venit.
+
+# ---------------------------------------------------------------- cu mai puține merinde decât oameni
+vorba=vf_foame|flamanzi||Merindele erau pe sfârșite. Finn a zis să nu-l număr la cină. L-am numărat.
+spune=vf_foame|Finn|Vale, pe mine să nu mă numeri la cină. Eu sunt învățat.
+spune=vf_foame|Vale|Mănânci cât toți ceilalți.
+spune=vf_foame|Finn|Glumeam. Glumeam! Dar dacă rămâne o coajă, am zis primul.
+
+vorba=ef_foame|flamanzi||Cu sacul aproape gol, Finn l-a întrebat pe Fratele Elian ce face când îi e foame.
+spune=ef_foame|Finn|Părinte, când vă e foame, ce faceți?
+spune=ef_foame|Fratele Elian|Mă gândesc la altceva, Finn.
+spune=ef_foame|Finn|Și eu. La plăcinte.
+
+vorba=fb_foame|flamanzi||Cu merindele pe sfârșite, domnul Bram i-a promis lui Finn încă o gaură la curea.
+spune=fb_foame|Finn|Domnule Bram, un fierar ce mănâncă la drum lung?
+spune=fb_foame|Bram|Ce are. Și dacă n-are, își strânge cureaua cu o gaură.
+spune=fb_foame|Finn|Eu nu mai am găuri la curea.
+spune=fb_foame|Bram|Ha! Vino diseară. Îți mai bat eu una.
+
+# ---------------------------------------------------------------- pe ceață
+vorba=ef_ceata|ceata||Pe ceață, Finn s-a plâns că nu-și vede cizmele. Fratele Elian l-a liniștit. Cam așa ceva.
+spune=ef_ceata|Finn|Părinte, prin ceața asta nu-mi văd nici cizmele.
+spune=ef_ceata|Fratele Elian|Nici ele pe tine, Finn. Mergi liniștit.
+spune=ef_ceata|Finn|Asta trebuia să mă liniștească?
+
+# ---------------------------------------------------------------- pe ploaie
+vorba=ve_ploaie|ploaie||Ploua. Fratele Elian mi-a zis să-mi trag gluga. N-am tras-o.
+spune=ve_ploaie|Fratele Elian|Vale, trage-ți gluga. Ți-a intrat ploaia și în gânduri.
+spune=ve_ploaie|Vale|Cu gluga pe cap nu aud nimic în jur.
+spune=ve_ploaie|Fratele Elian|Atunci ascultă tu. De răcit, răcesc eu pentru amândoi.
+
+vorba=vb_ploaie|ploaie||Pe ploaie, domnul Bram mi-a spus că fierul uns nu ruginește. Nici omul care merge.
+spune=vb_ploaie|Vale|Domnule Bram, nu vă ruginește toporul?
+spune=vb_ploaie|Bram|Fierul uns nu ruginește, băiete. Nici omul care merge.
+
+vorba=fr_ploaie|ploaie||Pe ploaie, Finn l-a întrebat pe unchiul Roderick dacă Straja mergea și pe vreme rea. Apoi a întrebat cât mai e.
+spune=fr_ploaie|Finn|La Strajă mergeați și pe ploaie?
+spune=fr_ploaie|Roderick|Pe ploaie, pe zăpadă, pe burtă. Și nu întreba nimeni cât mai e.
+spune=fr_ploaie|Finn|Și... cât mai e?
+
+# ---------------------------------------------------------------- dimineața (7–9)
+# un fir în două părți: a doua vine în altă dimineață, după prima
+vorba=ef_rugaciune|dimineata||Dimineața, Finn l-a întrebat pe Fratele Elian dacă s-a rugat și pentru el.
+spune=ef_rugaciune|Finn|Părinte, la rugăciunea de dimineață m-ați pus și pe mine?
+spune=ef_rugaciune|Fratele Elian|Te pun în fiecare dimineață, Finn.
+spune=ef_rugaciune|Finn|Atunci puneți-mă la coadă. Să nu zică cineva că am furat rândul.
+
+vorba=ef_rugaciune2|dimineata|ef_rugaciune|Fratele Elian l-a pus pe Finn primul la rugăciune. Finn s-a uitat peste umăr toată ziua.
+spune=ef_rugaciune2|Finn|Și azi, părinte? Tot la coadă?
+spune=ef_rugaciune2|Fratele Elian|Azi te-am pus primul.
+spune=ef_rugaciune2|Finn|De ce? Ce știți și nu-mi spuneți?
+
+vorba=er_ceai|dimineata||Dimineața, unchiul Roderick s-a plâns de ceaiul Fratelui Elian. Apoi a mai cerut o cană.
+spune=er_ceai|Roderick|Părinte, ceaiul tău are tot gust de iarbă udă.
+spune=er_ceai|Fratele Elian|Și totuși ai întins cana a doua oară, Roderick.
+spune=er_ceai|Roderick|N-am zis că nu-l beau.
+
+vorba=rb_somn|dimineata||Dimineața, domnul Bram l-a întrebat pe unchiul Roderick dacă a dormit. Cu un ochi, a zis.
+spune=rb_somn|Bram|Roderick, ai dormit ceva azi-noapte?
+spune=rb_somn|Roderick|Cu un ochi. Celălalt a stat de strajă.
+spune=rb_somn|Bram|La noapte îi schimbi între ei.
+
+# ---------------------------------------------------------------- spre seară (17–19)
+vorba=ve_apus|apus||Spre seară, Fratele Elian s-a uitat în urmă și pentru mine.
+spune=ve_apus|Fratele Elian|Vale, uită-te în urmă. Nu se mai vede nimic de acasă.
+spune=ve_apus|Vale|Nu m-am uitat de când am pornit.
+spune=ve_apus|Fratele Elian|Știu. De aceea m-am uitat eu și pentru tine.
+
+vorba=ef_apus|apus||Spre seară, Finn l-a întrebat pe Fratele Elian dacă nu obosește niciodată.
+spune=ef_apus|Finn|Părinte, dumneavoastră chiar nu obosiți?
+spune=ef_apus|Fratele Elian|Obosesc, Finn. Doar că am învățat să obosesc mergând.
+spune=ef_apus|Finn|Eu am învățat fugind. Nu se pune.
+
+vorba=vr_apus|apus||Spre seară i-am spus unchiului Roderick că mă gândesc la mama, rămasă singură.
+spune=vr_apus|Vale|Unchiule, mama a rămas singură în casă.
+spune=vr_apus|Roderick|Maică-ta a ținut casa aia cu orcii la poartă. O ține și acum.
+spune=vr_apus|Vale|Știu. Tot mă gândesc.
+spune=vr_apus|Roderick|Gândește-te, băiete. Dar din mers.
+
+vorba=eb_apus|apus||Spre seară, Fratele Elian rămăsese în urmă, cu sacul plin de cărți. Domnul Bram căra o nicovală și mergea tot primul.
+spune=eb_apus|Bram|Elian, iar ai rămas în urmă. Ce cari în sacul ăla?
+spune=eb_apus|Fratele Elian|Cărți, Bram. N-am putut să le las.
+spune=eb_apus|Bram|Ha! Eu car o nicovală și tot nu mă plâng.
+
+vorba=fb_apus|apus||Spre seară, Finn a întrebat cât trage toporul domnului Bram. Cât el, ud.
+spune=fb_apus|Finn|Toporul ăla cât trage?
+spune=fb_apus|Bram|Cât tine, ud.
+spune=fb_apus|Finn|Atunci îl duceți dumneavoastră.
+
+# ---------------------------------------------------------------- vremea, anunțată (la ploaie_vine, primul din listă care e în grup)
+replica=Roderick|ploaie_vine|Mă ține genunchiul. Vine ploaia.
+replica=Finn|ploaie_vine|Miroase a ploaie, să știți.
+replica=Fratele Elian|ploaie_vine|S-a întors vântul. Aduce ploaie.
+replica=Bram|ploaie_vine|Norii ăia nu-s fum de forjă. Vine ploaia.
+replica=Vale|ploaie_vine|Se strâng norii.
+
+replica=Finn|ploaie_incepe|Na. Prima picătură, fix după guler.
+replica=Fratele Elian|ploaie_incepe|A început. Trageți-vă glugile.
+replica=Roderick|ploaie_incepe|Glugile sus. Pasul la fel.
+replica=Bram|ploaie_incepe|Ploaia călește fierul. Și omul.
+replica=Vale|ploaie_incepe|Plouă.
+
+replica=Finn|ploaie_sta|S-a oprit! Încă puțin și-mi creșteau bureți în cizme.
+replica=Fratele Elian|ploaie_sta|A stat ploaia. Se luminează.
+replica=Roderick|ploaie_sta|A stat. Scuturați mantalele și mergem.
+replica=Bram|ploaie_sta|Gata. Ne uscăm din mers.
+replica=Vale|ploaie_sta|S-a oprit.
+
+replica=Fratele Elian|ceata_ridica|Se ridică ceața. Uite soarele.
+replica=Finn|ceata_ridica|Văd iar drumul. Îmi era dor de el.
+replica=Roderick|ceata_ridica|S-a ridicat. Acum vedem. Și suntem văzuți.
+replica=Bram|ceata_ridica|În sfârșit. Mergeam ca prin fumul de la forjă.
+replica=Vale|ceata_ridica|Se ridică ceața.
+
+replica=Roderick|potop_slabeste|S-a mai muiat. De-acum e doar ploaie.
+replica=Finn|potop_slabeste|Acum doar plouă. Ce noroc pe noi.
+replica=Fratele Elian|potop_slabeste|Ce-a fost mai greu a trecut.
+replica=Bram|potop_slabeste|A obosit cerul înaintea noastră.
+replica=Vale|potop_slabeste|Se mai potolește.
+
+# ---------------------------------------------------------------- vorbe de un singur om, legate de clipă
+replica=Finn|ceata|Nu-mi văd nici vârful nasului. Și e un nas mare.
+replica=Fratele Elian|ceata|Mergeți aproape unul de altul. Ceața înghite și glasul.
+replica=Roderick|ceata|Pe ceață nu strigi. Fluieri.
+replica=Bram|ceata|Ca în fierărie, când bag fierul în apă.
+replica=Vale|ceata|Țineți-vă după mine.
+replica=Finn|ploaie|Dacă ploaia te face mare, până diseară sunt cât domnul Bram.
+replica=Fratele Elian|ploaie|Ploaia de toamnă ține mult. Păziți-vă picioarele.
+replica=Roderick|ploaie|Uzi mergem la fel de departe. Doar mai încet.
+replica=Bram|ploaie|La forjă aș fi plătit să fiu stropit așa.
+replica=Vale|apus|Mai avem o oră de lumină.
+replica=Finn|apus|Mi-e foame. Zic doar așa, să se știe.
+replica=Fratele Elian|apus|Se lasă seara. Să căutăm un loc bun de foc.
+replica=Roderick|apus|Tabăra se alege pe lumină, nu pe întuneric.
+replica=Bram|apus|Picioarele mele au bătut destul fier pe ziua de azi.
+replica=Finn|flamanzi|Îmi cântă mațele. Cântă frumos, să știți.
+replica=Vale|flamanzi|Diseară împărțim ce avem.
+replica=Roderick|aproape_pod|De aici, vorbă puțină și ochii-n patru.
+replica=Fratele Elian|aproape_pod|Podul e aproape. Lumina să ne țină.
+
+# ---------------------------------------------------------------- vorbe de un singur om, oricând
+replica=Finn|pe_jos|Mai e mult? Mi s-au tocit tălpile.
+replica=Finn|oricand|Hainele de la Miriam țin cald, dar scârțâie la fiecare pas.
+replica=Finn|oricand|Dacă vedeți ceva strălucitor pe drum, nu vă uitați la mine.
+replica=Finn|oricand|Un oraș mare, Altaris. Și eu, cu mâinile în buzunare. În ale mele.
+replica=Fratele Elian|oricand|Lumina ne arată drumul. Noi trebuie doar să-l străbatem.
+replica=Fratele Elian|oricand|Altaris trebuie să afle de convoi înaintea primei zăpezi.
+replica=Fratele Elian|oricand|Pas cu pas, Vale. Drumul e lung.
+replica=Vale|oricand|Să nu ne oprim până la apus.
+replica=Vale|oricand|Toamna, toate drumurile miros a frunze ude.
+replica=Vale|oricand|Kaia o fi ajuns la hotar. Să nu întârziem nici noi.
+replica=Bram|oricand|Dacă se rupe o cataramă, o repar diseară, la foc.
+replica=Kaia și Ember|oricand|Ember a simțit ceva în pădure. Țineți-vă aproape.
+replica=Roderick|oricand|Țineți ochii pe margini. Drumurile mari au și ele ochi.

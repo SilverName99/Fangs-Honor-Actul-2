@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using FangsHonor.Interfata;
 using FangsHonor.Lupta;
 using TMPro;
@@ -12,28 +10,11 @@ namespace FangsHonor.Sat
     /// <summary>
     /// What the group says while it walks (decided by the author: the face of the one who speaks and the line, without
     /// stopping the walk), at the bottom left: the face in the bronze frame, the name and the line on a slate plate.
-    /// Every 8–12 seconds of walking, one of those in the group says something. The lines are PROVISIONAL (proposed by
-    /// Claude), two or three for each, until the story writes theirs. Used on the sector's map and on the road.
+    /// What is said, and by whom: VorbeleDrumului (a line of one every 8–12 seconds of walking, the talks between two, the
+    /// sky's news); of the convoy, Convoiul. Used on the sector's map and on the road.
     /// </summary>
     public class ReplicileGrupului : MonoBehaviour
     {
-        static readonly (string cine, string text)[] k_Replici =
-        {
-            ("Finn", "Mai e mult? Mi s-au tocit tălpile."),
-            ("Finn", "Hainele de la Miriam țin cald, dar scârțâie la fiecare pas."),
-            ("Finn", "Dacă vedeți ceva strălucitor pe drum, e al meu."),
-            ("Finn", "Un oraș mare, Altaris. Lacăte mari, buzunare mari."),
-            ("Fratele Elian", "Lumina ne arată drumul. Noi trebuie doar să-l străbatem."),
-            ("Fratele Elian", "Altaris trebuie să afle de convoi înaintea primei zăpezi."),
-            ("Fratele Elian", "Pas cu pas, frate. Drumul e lung."),
-            ("Vale", "Să nu ne oprim până la apus."),
-            ("Vale", "Toamna, toate drumurile miros a frunze ude."),
-            ("Vale", "Kaia o fi ajuns la hotar. Să nu întârziem nici noi."),
-            ("Bram", "Dacă se rupe o cataramă, o repar diseară, la foc."),
-            ("Kaia și Ember", "Ember a simțit ceva în pădure. Țineți-vă aproape."),
-            ("Roderick", "Țineți ochii pe margini. Drumurile mari au și ele ochi."),
-        };
-
         static Color Auriu => new Color(1f, 0.84f, 0.5f);
         static Color Crem => new Color(0.95f, 0.9f, 0.8f);
 
@@ -52,8 +33,9 @@ namespace FangsHonor.Sat
         Camera m_CamPanza;
         Medalion m_Fata;
         TextMeshProUGUI m_Nume, m_Text;
-        int m_Ultima = -1;
-        float m_Pana;
+        RectTransform m_Placa;
+        float m_Pana;           // until the next line of one
+        float m_Ragaz = 2f;     // how long the line on the screen is left alone (or the group, once it sets off)
 
         /// <summary>The bubble at the bottom left of <paramref name="parinte"/> (a screen canvas).</summary>
         public static ReplicileGrupului Creeaza(RectTransform parinte, TemaInterfata tema, Forme forme, Vector2 poz)
@@ -70,59 +52,80 @@ namespace FangsHonor.Sat
             var f = Pergament.Foaie("Placa", root, 2.6f);   // parchment, as the band under it and the bubble of the close road
             f.raycastTarget = false;
             Ui.Pune(f.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(570f, 92f), new Vector2(66f, 0f));
+            r.m_Placa = f.rectTransform;
             r.m_Fata = Medalion.Creeaza(root, tema, forme, 84f, false, false);
+            r.m_Fata.CuCerulDeAfara();
             Ui.Pune((RectTransform)r.m_Fata.transform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(84f, 84f), new Vector2(8f, 0f));
             r.m_Nume = Ui.Text("Nume", f.rectTransform, "", 20f, Pergament.Maro, TextAlignmentOptions.TopLeft, FonturiActul1.GeorgiaBold(tema.font));
-            Ui.Pune(r.m_Nume.rectTransform, Vector2.up, Vector2.up, new Vector2(470f, 30f), new Vector2(64f, -12f));
+            Ui.Pune(r.m_Nume.rectTransform, Vector2.up, Vector2.up, new Vector2(470f, 30f), new Vector2(64f, -15f));
             r.m_Text = Ui.Cerneala(Ui.Text("Text", f.rectTransform, "", 20f, new Color(0.2f, 0.13f, 0.08f), TextAlignmentOptions.TopLeft, tema.font), 0.1f);
-            Ui.Pune(r.m_Text.rectTransform, Vector2.up, Vector2.up, new Vector2(480f, 50f), new Vector2(64f, -42f));
+            Ui.Pune(r.m_Text.rectTransform, Vector2.up, Vector2.up, new Vector2(480f, 50f), new Vector2(64f, -43f));
             r.m_Pana = Random.Range(2.5f, 4.5f);
             return r;
         }
 
         // Hidden with its view (the sector's map left for the village a moment after getting there): the routine that
         // fades a line out stops with it, so the line and the bubble go out here. Left lit, the line was still on the
-        // map days later, when the group came back to it.
+        // map days later, when the group came back to it. One of a talk is said again in the view that comes.
         void OnDisable()
         {
             if (m_Grup != null) m_Grup.alpha = 0f;
             if (m_BalonGrup != null) m_BalonGrup.alpha = 0f;
+            VorbeleDrumului.DinNou();
         }
 
-        /// <summary>The line on the screen goes at once (the night's camp opens over it: it covered a row of the camp).</summary>
+        /// <summary>The line on the screen goes at once (the night's camp opens over it: it covered a row of the camp), and
+        /// nobody speaks for a moment after; one of a talk is then said again.</summary>
         public void Taci()
         {
             StopAllCoroutines();
             m_Grup.alpha = m_BalonGrup.alpha = 0f;
+            VorbeleDrumului.DinNou();
+            m_Ragaz = k_DupaTacere;
         }
 
-        /// <summary>Counts the walking time; now and then someone speaks.</summary>
+        const float k_DupaTacere = 0.8f;
+
+        /// <summary>Two of the group are talking: a line is still to come, or the last one is still being read. Nothing of the
+        /// road's comes meanwhile, nor the camp, nor the arrival.</summary>
+        public bool InSchimb => VorbeleDrumului.InSchimb;
+
+        /// <summary>Counts the walking time and says what comes next: the lines of a talk between two, one after the other; the
+        /// sky's news; a word about the convoy, once its news was read; a talk that fits the moment; else, every 8–12 seconds, a
+        /// line of one.</summary>
         public void Merge(float secunde)
         {
+            m_Ragaz -= secunde;
+            if (InSchimb)
+            {
+                if (m_Ragaz <= 0f && VorbeleDrumului.Urmatoarea(out var c, out var t)) Spune(c, t);
+                return;
+            }
+            if (VorbeleDrumului.Vestea(out var cv, out var tv))
+            {
+                Spune(cv, tv);
+                return;
+            }
+            if (m_Ragaz <= 0f)
+            {
+                if (Convoiul.IaVorba(out var cc, out var tc))
+                {
+                    Spune(cc, tc);
+                    return;
+                }
+                if (VorbeleDrumului.Incepe()) return;   // its first line, the next frame
+                m_Ragaz = 0.2f;                         // else looked for again five times a second
+            }
             m_Pana -= secunde;
-            if (m_Pana > 0f) return;
-            if (Convoiul.IaVorba(out var cine, out var vorba)) Spune(cine, vorba);   // of the convoy, once its news was read
-            else Spune();
-            m_Pana = Random.Range(8f, 12f);
+            if (m_Pana <= 0f) Spune();
         }
 
-        /// <summary>One of those in the group says something (not the line said last).</summary>
+        /// <summary>One of those in the group says a line that fits now (none left on this way: nobody speaks).</summary>
         public void Spune()
         {
-            var membri = Grupul.Membri;
-            var posibile = new List<int>();
-            for (int i = 0; i < k_Replici.Length; i++)
-                if (i != m_Ultima && SePotriveste(k_Replici[i].text) && membri.Any(m => m.fisa != null && m.fisa.nume == k_Replici[i].cine)) posibile.Add(i);
-            if (posibile.Count == 0) return;
-            int ales = posibile[Random.Range(0, posibile.Count)];
-            m_Ultima = ales;
-            var mb = membri.First(m => m.fisa != null && m.fisa.nume == k_Replici[ales].cine);
-            Spune(mb, k_Replici[ales].text);
+            m_Pana = Random.Range(8f, 12f);
+            if (VorbeleDrumului.Replica(out var cine, out var text)) Spune(cine, text);
         }
-
-        // the evening still to come ("până la apus", "diseară, la foc") is spoken of only until it is here: not on the march
-        // through the dark
-        static bool SePotriveste(string text) => !Calatoria.Mars || !text.Contains("apus") && !text.Contains("diseară");
 
         // the comic bubble: a light rounded plate with a dark edge, its tail pointing down at the one who speaks
         void Balon(TemaInterfata tema)
@@ -233,6 +236,9 @@ namespace FangsHonor.Sat
         /// <summary>Someone of the group says a given line (the events on the road).</summary>
         public void Spune(Grupul.Membru mb, string text)
         {
+            // how long it is left alone (a talk goes on after it): as long as the game's short messages stay. PROVISIONAL
+            m_Ragaz = Mathf.Clamp(1.2f + 0.06f * text.Length, 2.5f, 4.8f);
+            m_Pana = Random.Range(8f, 12f);
             text = Ui.Legat(text);   // no word alone on the last row
             var cap = undeCapul?.Invoke(mb);
             if (cap != null)
@@ -259,6 +265,10 @@ namespace FangsHonor.Sat
             m_Fata.ArataMembru(mb);
             m_Nume.text = mb.fisa != null ? mb.fisa.nume : "";
             m_Text.text = text;
+            // (two rows: the plate is as much taller, or the second would lie over its gold edge)
+            float inalt = Mathf.Max(27f, m_Text.GetPreferredValues(text, 480f, 400f).y);
+            m_Text.rectTransform.sizeDelta = new Vector2(480f, inalt);
+            m_Placa.sizeDelta = new Vector2(570f, 65f + inalt);
             StopAllCoroutines();
             StartCoroutine(Arata(m_Grup));
         }
@@ -271,7 +281,8 @@ namespace FangsHonor.Sat
                 yield return null;
             }
             g.alpha = 1f;
-            yield return new WaitForSeconds(4.5f);
+            // (under the book or the backpack it waits, as the walk does)
+            for (float s = 4.5f; s > 0f; s -= InterfataSat.FereastraDeschisa ? 0f : Time.deltaTime) yield return null;
             for (float a = 1f; a > 0f; a -= Time.deltaTime / 0.5f)
             {
                 g.alpha = a;

@@ -26,6 +26,8 @@ namespace FangsHonor.Sat
         const float k_UmbraLat = 1.14f, k_UmbraInalt = 0.20f, k_UmbraJos = 0.010f - 0.12f * k_UmbraInalt, k_UmbraTare = 0.88f;
         // how long they take to lie down, and when in it the night is darkest over them
         const float k_SecundeCulcat = 1.6f, k_LaIntuneric = 0.42f;
+        // how much of the dawn's mist stays over the camp when the day begins with fog
+        const float k_CeataRamane = 0.5f;
 
         class LaSaltea
         {
@@ -149,9 +151,9 @@ namespace FangsHonor.Sat
             bool culcat = m_Culcat >= k_LaIntuneric;
             float bezna = Mathf.SmoothStep(0f, 1f, 1.15f * (culcat ? (1f - m_Culcat) / (1f - k_LaIntuneric) : m_Culcat / k_LaIntuneric));
             m_Bezna.color = new Color(0.01f, 0.012f, 0.03f, m_SpreZori ? 0f : FonturiActul1.Voal(0.95f * bezna));
-            // (at dawn the mist does it: it rises over them, and when it goes they are awake)
+            // (at dawn the mist does it: it rises over them, and when it goes they are awake; a foggy day keeps some of it)
             var ceata = m_Ploua ? new Color(0.42f, 0.44f, 0.48f) : new Color(0.50f, 0.48f, 0.50f);
-            m_Ceata.color = new Color(ceata.r, ceata.g, ceata.b, m_SpreZori ? Mathf.Clamp01(bezna) : 0f);
+            m_Ceata.color = new Color(ceata.r, ceata.g, ceata.b, m_SpreZori ? Mathf.Clamp01(Mathf.Max(bezna, k_CeataRamane * TimpSat.Ceata)) : 0f);
             // painted already in the fire's light (and in the rain's dark; Kaia's older pictures were given it afterwards:
             // Surse/Tabara/v3/unelte/kaia_tabara.py): hardly changed by it, cold without it
             // (under the rain's clouds the night is grey, not blue: their own colours are seen a little more, and they sit into the

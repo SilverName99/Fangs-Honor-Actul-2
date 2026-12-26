@@ -116,7 +116,7 @@ namespace FangsHonor.Lupta
         }
 
         /// <summary>What tires one: a night on watch, hunger, the march after dark.</summary>
-        public enum Oboseala { Straja, Foame, Mars }
+        public enum Oboseala { Straja, Foame, Mars, Drum }
 
         /// <summary>The armour someone's pieces add (set by Sat/Echipamentul; this side knows nothing of the gear).</summary>
         public static System.Func<Membru, int> ArmuraDinEchipament;

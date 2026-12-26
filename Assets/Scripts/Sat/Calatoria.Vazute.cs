@@ -19,11 +19,15 @@ namespace FangsHonor.Sat
         /// <summary>The days seen clear, and from whom the player knows it (null = he was not told).</summary>
         [Salvat] static readonly Dictionary<int, string> s_Libere = new Dictionary<int, string>();
 
+        /// <summary>The days on which Kaia found no beasts' tracks: none comes then, not even as the day's second event.</summary>
+        [Salvat] static readonly HashSet<int> s_FaraFiare = new HashSet<int>();
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void UitaVazute()
         {
             s_Vazute.Clear();
             s_Libere.Clear();
+            s_FaraFiare.Clear();
         }
 
         /// <summary>The piece of the way walked on day <paramref name="ziua"/>, in hours of walking: from where that day begins
@@ -50,6 +54,13 @@ namespace FangsHonor.Sat
         /// <paramref name="cine"/>: how the player knows, for the sign on the map ("văzut de sus"); with
         /// <paramref name="doarFiare"/> he is told only of beasts (Kaia's tracks).</summary>
         public static Eveniment Prevede(int ziua, string cine = null, bool doarFiare = false)
+        {
+            var e = Hotaraste(ziua, cine, doarFiare);
+            if (doarFiare && (e == null || !CuFiare(e))) s_FaraFiare.Add(ziua);
+            return e;
+        }
+
+        static Eveniment Hotaraste(int ziua, string cine, bool doarFiare)
         {
             var bucata = BucataZilei(ziua);
             if (bucata == null) return null;
@@ -79,8 +90,9 @@ namespace FangsHonor.Sat
             // else one drawn now, for the land where it will come: about as likely as on any day of walking (one at most), none
             // when the way ends early that day
             float dupa = Random.Range(2f, 8f);
-            var posibile = LaIntamplare(Plan.TerenLa(Mathf.Max(de, Mathf.Min(de + dupa, pana - 1f)) / Mathf.Max(0.01f, Plan.oreMers)));
-            if (posibile.Count > 1) posibile.RemoveAll(e => e.id == s_Ultimul);
+            // (not one that hangs on the weather, which nobody knows yet, nor one of which nothing can be seen from afar)
+            var posibile = LaIntamplare(Plan.TerenLa(Mathf.Max(de, Mathf.Min(de + dupa, pana - 1f)) / Mathf.Max(0.01f, Plan.oreMers)), null);
+            posibile.RemoveAll(e => CeSeVede(e) == "-");
             if (posibile.Count == 0 || Plan.oreMers - de < 3f || Random.value > Mathf.Clamp01(Sansa * 12f))
             {
                 s_Libere[ziua] = doarFiare ? null : cine;
@@ -110,31 +122,34 @@ namespace FangsHonor.Sat
         /// <summary>The player was told that nothing waits on the road that day.</summary>
         public static bool ZiLibera(int ziua) => BucataZilei(ziua) != null && s_Libere.TryGetValue(ziua, out var cine) && cine != null;
 
-        // the tutorial's event still to come today, on the hours of today still to be walked (null = none, or the day has had its
-        // event, or what comes today is decided)
+        // the tutorial's event still to come today, on the hours of today still to be walked, be it the day's second (null =
+        // none, or what comes today is decided)
         static string GhidulDeAzi()
         {
             int azi = Povestea.Azi;
             var bucata = BucataZilei(azi);
-            if (bucata == null || Plan.ghid.Count == 0 || azi == s_ZiuaUltimului || s_Vazute.ContainsKey(azi) || s_Libere.ContainsKey(azi)) return null;
+            if (bucata == null || Plan.ghid.Count == 0 || s_Vazute.ContainsKey(azi) || s_Libere.ContainsKey(azi)) return null;
             var (de, pana) = bucata.Value;
-            for (float m = Mathf.Max(Mers, de + k_OreGhid); m < pana - 0.001f && m <= Plan.oreMers - 1f; m += 0.25f)
+            pana = Mathf.Min(pana, Mers + OrePanaSeara());   // (after dusk nothing new comes)
+            float deLa = Mathf.Max(Mers, de + k_OreGhid);
+            if (azi == s_ZiuaUltimului) deLa = Mathf.Max(deLa, s_MersUltimului + k_OreIntreDoua);
+            for (float m = deLa; m < pana - 0.001f && m <= Plan.oreMers - 1f; m += 0.25f)
             {
-                var g = DinGhid(ZiuaDrumului(azi), m);
+                var g = DinGhid(ZiuaDrumului(azi), m, null, VremeaDrumului.Acum);
                 if (g != null) return g.id;
             }
             return null;
         }
 
         // What was seen for today: true when it is known what today brings, and then what comes now (null = nothing, or not yet)
-        static bool VazutDinainte(int ziua, out Eveniment acum)
+        static bool VazutDinainte(int ziua, int vreme, out Eveniment acum)
         {
             acum = null;
             foreach (var z in s_Vazute.Keys.Where(x => x < ziua).ToList()) s_Vazute.Remove(z);   // (a day lost to a defeat)
             foreach (var z in s_Libere.Keys.Where(x => x < ziua).ToList()) s_Libere.Remove(z);
             if (s_Libere.ContainsKey(ziua)) return true;   // (the tutorial's events wait too, they are not lost)
             if (Plan == null || !s_Vazute.TryGetValue(ziua, out var v)) return false;
-            if (Mers < UndeVine(ziua)) return true;
+            if (Mers < UndeVine(ziua) || vreme == VremeaDrumului.Potop) return true;   // (a downpour lets nothing come: after it)
             s_Vazute.Remove(ziua);
             acum = Vine(Evenimente.Find(e => e.id == v.id), ziua);
             return true;
@@ -147,7 +162,7 @@ namespace FangsHonor.Sat
             int maine = Povestea.Azi + 1;
             if (BucataZilei(maine) == null) return null;
             var e = Prevede(maine, "văzut de sus");
-            return (e != null ? $"mâine, pe drum: {e.titlu.ToLowerInvariant()}" : "drumul de mâine pare liber", e == null);
+            return (e != null ? "mâine, pe drum: " + CeSeVede(e) : "drumul de mâine pare liber", e == null);
         }
     }
 }

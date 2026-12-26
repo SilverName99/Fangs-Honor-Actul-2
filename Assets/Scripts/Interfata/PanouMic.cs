@@ -145,6 +145,19 @@ namespace FangsHonor.Interfata
             transform.Find("Umbra").GetComponent<Image>().color = new Color(0f, 0f, 0f, FonturiActul1.Voal(0.25f));
         }
 
+        /// <summary>The same, over a painting as large as the screen (null: the board stays where it is).</summary>
+        public void CuPictura(Sprite s)
+        {
+            if (s == null) return;
+            LaStanga();
+            var im = Ui.Imagine("Pictura", transform, s);
+            im.raycastTarget = false;
+            im.rectTransform.SetAsFirstSibling();   // under the veil
+            var fit = im.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = s.rect.width / s.rect.height;
+        }
+
         /// <summary>Two ways to go on, face to face, with what each costs written over its button (dusk on the road: the
         /// camp, or the march). It stays until one is chosen. It comes by itself, while on the road "2" hurries the walk: its
         /// keys are heard only a moment later, as at an event (else a "2" pressed at sunset was the march through the dark).</summary>

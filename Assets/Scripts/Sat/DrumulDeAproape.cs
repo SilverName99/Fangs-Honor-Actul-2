@@ -212,7 +212,7 @@ namespace FangsHonor.Sat
         // the map, where the ways are
         IEnumerator CeFacem()
         {
-            if (m_Ocupat || m_Pleaca || !Calatoria.Activa || Calatoria.LaTabara || PanouEveniment.Deschis || InterfataSat.FereastraDeschisa) yield break;
+            if (m_Ocupat || m_Pleaca || !Calatoria.Activa || Calatoria.LaTabara || Calatoria.Ajuns || PanouEveniment.Deschis || InterfataSat.FereastraDeschisa) yield break;
             Pasul.Pauza = true;
             m_Replici.Taci();
             var mz = TimpSat.Momentul;
@@ -254,7 +254,8 @@ namespace FangsHonor.Sat
                 Calatoria.Rezultat = null;
             }
             Opriti(false);
-            while (Calatoria.Activa && !Calatoria.Ajuns && !m_Pleaca)
+            float oreDeVorba = 0f;   // walked while two of them talk
+            while (Calatoria.Activa && (!Calatoria.Ajuns || m_Replici.InSchimb) && !m_Pleaca)   // (the last word of a talk, then the arrival)
             {
                 // held by the player, or the book or the inventory open: the group waits
                 if (Calatoria.LaTabara) Pasul.Pauza = false;   // (the evening is not held: the camp comes)
@@ -265,7 +266,7 @@ namespace FangsHonor.Sat
                     if (m_Pleaca) yield break;
                     Opriti(false);
                 }
-                if (Calatoria.LaTabara)
+                if (Calatoria.LaTabara && !m_Replici.InSchimb)   // (the last word, then the camp)
                 {
                     // dusk: they stop and camp (the fire, the supper, the wounds, the stories); the night passes, and at
                     // dawn they walk again. Until then the road is not left (the night, once slept, is counted only here)
@@ -310,13 +311,20 @@ namespace FangsHonor.Sat
                     Opriti(false);
                     continue;
                 }
-                float d = Calatoria.Mergi(Time.deltaTime * Pasul.Viteza / Mathf.Max(0.05f, secundePeOra));
+                float d = Calatoria.Mergi(Time.deltaTime * (m_Replici.InSchimb ? 1f : Pasul.Viteza) / Mathf.Max(0.05f, secundePeOra));
                 if (mz != null) mz.PuneOraTotala(mz.OraTotala + d);
                 m_Replici.Merge(Time.deltaTime);
                 Margine(d);   // something to pick up by the road (DrumulDeAproape.Margine.cs)
+                oreDeVorba += d;
+                if (m_Replici.InSchimb)
+                {
+                    yield return null;   // nothing comes over a talk, nor does the land change; its hours count when it is over
+                    continue;
+                }
                 // something happens on the road: the group stops and the walk waits for it; until its choice is made and
                 // the hours it cost have passed, the road is not left
-                var ev = mz != null ? Calatoria.Poate(d, mz.Ziua) : null;
+                var ev = mz != null ? Calatoria.Poate(oreDeVorba, mz.Ziua) : null;
+                oreDeVorba = 0f;
                 if (ev != null)
                 {
                     Opriti(true);
@@ -473,6 +481,7 @@ namespace FangsHonor.Sat
             m_Marcaj = (RectTransform)m.transform;
             var vale = FangsHonor.Lupta.Grupul.Membri.Count > 0 ? FangsHonor.Lupta.Grupul.Membri[0] : null;
             m.ArataMembru(vale);
+            m.CuCerulDeAfara();
             foreach (var g in m.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
         }
 

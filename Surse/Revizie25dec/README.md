@@ -18,6 +18,8 @@ Lista tuturor imaginilor, cu mărimea și creditele fiecăreia: `_teste/revizie/
 
 **Ce e în joc** e copiat de pașii turei în `Assets/`: masa meniului cu cartea și iconița „Ieșire”, cele două iconițe de bronz, imaginile locurilor (fără `vad`), cele cinci imagini de întâmplări ale primei runde, figurile lui Roderick și Bram, Finn la câmp, benzile butoanelor, Roderick și Bram pe drum (`mers/`). Restul (întâmplările noi, variantele) stă doar aici. Niciun fișier al Actului 1 n-a fost atins.
 
+De atunci au intrat în joc și locurile ocolișului (`loc_*`, `vad`; pasul C3), cele zece întâmplări noi și apusul de la „Se lasă seara” (pasul C2, 26 decembrie 2026). Cele patru fiare vin odată cu întâmplările lor.
+
 ## Scripturile
 
 Refac toate fișierele de aici din imaginile Actului 1 (folderul „Fangs&Honor Visual Novel/Actul 1” de pe desktop) și din cele generate, păstrate neatinse în `<folder>/generate/`:

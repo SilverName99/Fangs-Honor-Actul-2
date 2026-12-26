@@ -134,7 +134,7 @@ namespace FangsHonor.Sat
         // "Oprește": what can be done here
         IEnumerator CeFacem()
         {
-            if (!Calatoria.Activa || Calatoria.LaTabara || PanouEveniment.Deschis || InterfataSat.FereastraDeschisa) yield break;
+            if (!Calatoria.Activa || Calatoria.LaTabara || Calatoria.Ajuns || PanouEveniment.Deschis || InterfataSat.FereastraDeschisa) yield break;
             InchideCardul();
             Pasul.Pauza = true;
             if (!m_Oprit) Opreste();

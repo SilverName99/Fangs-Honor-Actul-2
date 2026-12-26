@@ -3,14 +3,23 @@
 # luptă, începe lupta. Propus de Claude: unele opțiuni depind de cine e în grup.
 # Evenimentele de aici sunt PROVIZORII (propuse de Claude, de hotărât de autor).
 # Citite de Tools/unity/SatBuilder.cs, prin harta sectorului (evenimente= în Surse/Sector7/sector.txt).
+# Fiecare vine o singură dată în tot jocul. La întâmplare vine cel mult unul pe zi; cele sigure (sector_ghid= din
+# sector.txt) vin înaintea lor și pot fi al doilea din zi, la cinci ore de mers după primul. După asfințit, cât mai merg
+# până la popas, vine doar ce s-a văzut din ajun.
 #
-# sansa=<cât de des, pe oră de mers>          0.06 = cam o dată la două zile de mers; cel mult unul pe zi
-# eveniment=<id>|<unde: padure,campie,lanuri,podis, * sau nod:<nodul>, la locurile drumului>|<titlul>|<ce se întâmplă>
-# optiune=<id>|<butonul>|<cine trebuie să fie în grup; gol = oricine>|<ce cere: ratii=2 sau monede=5; gol = nimic>|<efecte>|<ce urmează>|<rândul din jurnal, la trecut>
+# sansa=<cât de des, pe oră de mers>          0.06 = cam o dată la două zile de mers; pe ceață, o dată și jumătate pe atât
+# eveniment=<id>|<unde: padure,campie,lanuri,podis, * sau nod:<nodul>, la locurile drumului>|<titlul>|<ce se întâmplă>|<când poate veni>
+#   „când poate veni”, despărțite prin „;” (gol = oricând): vreme=<0 senin, 1 ceață, 2 ploaie ușoară, 3 rupere de nori; mai
+#   multe, cu virgulă>, sigur=1 (nu din întâmplare: prima dată când se potrivește), ratii=<câte are grupul, cel puțin>,
+#   mers=<după câte ore ale drumului>, drum=<pod sau ocolis>, grup=<cine e în grup>, semn= și fara= (semnele poveștii);
+#   vazut=<ce se vede de departe, în locul titlului, când cineva se uită la drumul de mâine; - = nu se vede dinainte>
+# optiune=<id>|<butonul>|<cine trebuie să fie în grup; gol = oricine>|<ce cere: ratii=2, monede=5 sau lemne=1; gol = nimic>|<efecte>|<ce urmează>|<rândul din jurnal, la trecut>
 #   efectele, despărțite prin „;”: ratii=+3, monede=-5, ore=2 (timp pierdut), viata=-2 (la fiecare din grup),
-#   lupta=<numele inamicului>*<câți> (lupta pornește în scena de luptă a locului), popas=<popasul> (rămân acolo: restul zilei
-#   trece, iar tabăra din seara aceea e popasul cu nume din sector.txt), vede=1 (de sus se vede ce e mâine pe drum),
-#   lemne=+1 (brațe de lemne, cât se pot duce: cel mult patru)
+#   viata_lui=Finn:-2 (doar la el), obosit=Finn (până se odihnește), vreme=<0-3> (vremea se schimbă pe loc),
+#   lupta=<numele inamicului>*<câți> (lupta pornește în scena de luptă a locului), prada=carne:+3,apa:+3 (ce mai aveau cu ei
+#   inamicii aceia, dacă lupta e câștigată), popas=<popasul> (rămân acolo: restul zilei trece, iar tabăra din seara aceea e
+#   popasul cu nume din sector.txt), vede=1 (de sus se vede ce e mâine pe drum; la un loc de unde se vede, ceața se ridică și
+#   ploaia torențială se domolește când ajunge grupul), lemne=+1 (brațe de lemne, cât se pot duce: cel mult patru)
 #   prețul unei opțiuni nu se scrie în textul ei: stă la capătul din dreapta al butonului (Calatoria.Costuri)
 #   la o luptă, rândul din jurnal îl scrie sfârșitul ei (cu cine a fost și cum s-a terminat): aici rămâne gol
 # sfat=<id>|<a câta opțiune, de sus, de la 1>|<cine, cu numele din grup>|<vorba lui>
@@ -29,11 +38,11 @@ sfat=lupi|4|Finn|Două rații pentru niște lupi? Îi duc eu de nas. O oră și 
 eveniment=mistret|padure,lanuri|Un mistreț în drum|Un mistreț mare scurmă în mijlocul drumului. Se uită la noi și nu se dă la o parte.
 optiune=mistret|(Luptăm.)|||lupta=Mistreț*1|Mistrețul pufnește și se repede.
 optiune=mistret|(Îl ocolim.)|||ore=1|Ocolim prin tufișuri, pe departe. Pierdem o oră.|Am ocolit un mistreț și am pierdut o oră.
-optiune=mistret|(Elian îl liniștește.)|Fratele Elian|||Elian vorbește încet, cu mâinile deschise. Mistrețul mai pufnește o dată și intră în desiș.|Elian a liniștit un mistreț care ne tăia calea.
+optiune=mistret|(Elian îl liniștește.)|Fratele Elian||ore=0.5|Fratele Elian vorbește încet, cu mâinile deschise, și nu se grăbește deloc. După o vreme, mistrețul mai pufnește o dată și intră în desiș.|Fratele Elian a liniștit un mistreț care ne tăia calea.
 sfat=mistret|3|Fratele Elian|Lasă-mă pe mine, Vale. E speriat, nu rău.
 
-eveniment=calator|*|Un călător|Un bătrân cu un măgar încărcat ne iese în cale. Vinde merinde și știe vești de pe drum.
-optiune=calator|(Cumpărăm merinde.)||monede=5|monede=-5;ratii=+3|Pâinea e tare, dar ajunge pentru o zi.|Am cumpărat merinde de la un bătrân cu un măgar.
+eveniment=calator|*|Un călător|Un bătrân cu un măgar încărcat ne iese în cale. Vinde merinde și știe vești de pe drum.|fara=pod_liber
+optiune=calator|(Cumpărăm merinde.)||monede=5|monede=-5;ratii=+3|Pâinea e tare, dar ține la drum.|Am cumpărat merinde de la un bătrân cu un măgar.
 optiune=calator|(Ascultăm veștile.)|||ore=0.5|„Pe drumul mare, spre apus, nu mai trece nimeni de o vreme”, zice bătrânul. „Se aude că pândesc orcii.”|Un bătrân cu un măgar ne-a spus că pe drumul mare pândesc orcii.
 optiune=calator|(Mergem mai departe.)||||Bătrânul ne urează drum bun și pleacă în treaba lui.|Am întâlnit un bătrân cu un măgar și ne-am văzut de drum.
 
@@ -42,6 +51,70 @@ optiune=caruta|(Căutăm prin ea.)|||ore=0.5;ratii=+2;monede=+4|Găsim o traist�
 optiune=caruta|(Finn caută ascunzișuri.)|Finn||ore=0.5;ratii=+2;monede=+12|Finn bate în scânduri până una sună a gol. Sub ea, o traistă cu merinde și o pungă cu monede.|Finn a găsit merinde și o pungă cu monede într-o căruță răsturnată.
 sfat=caruta|2|Finn|Nu fur, Vale. Dar căruța asta nu mai e a nimănui. Lasă-mă să ciocănesc puțin.
 optiune=caruta|(O lăsăm acolo.)||||Ne vedem de drum.|Am trecut pe lângă o căruță răsturnată.
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Zece întâmplări în plus (propuse de Claude, PROVIZORII). Nicio ieșire nu e pe gratis: cu omul potrivit în grup costă mai
+# puțin, dar costă. Imaginea fiecăreia: Resources/Evenimente/<id>.png. La „Fum printre copaci”, imaginea arată cine sunt
+# cei doi din luptă.
+# Ordinea opțiunilor contează: sfaturile celorlalți (sfat=) le numără de sus în jos.
+
+eveniment=capcane|padure,podis|Fier în frunze|Sub frunze clănțăne ceva. Un fier se închide la o palmă de cizma mea: o capcană de-a orcilor, cu craniul bătut pe arc. Poteca din față e toată numai frunze căzute.|vazut=urme de cizme grele pe potecă
+optiune=capcane|(Batem poteca cu bețele.)|||ore=3|Mergem pas cu pas și batem frunzele cu bețele. Mai sar patru capcane, toate în gol. Trei ore, pentru o bucată de drum de un sfert de oră.|Poteca era plină de capcane de-ale orcilor. Am bătut-o cu bețele, pas cu pas.
+optiune=capcane|(Ocolim prin mărăcini.)|||ore=1;viata=-1|Ocolim pe departe, prin mărăcini. Pierdem o oră și ieșim zgâriați până la sânge.|Am ocolit prin mărăcini o potecă plină de capcane de-ale orcilor.
+optiune=capcane|(Finn merge înainte.)|Finn||ore=0.5;obosit=Finn|Finn merge înainte, aplecat, și ni le arată cu vârful cuțitului: una, două, șase. Le închidem pe rând, cu un băț. Când termină, îi tremură genunchii.|Finn a găsit șase capcane de-ale orcilor sub frunze. Niciuna nu ne-a prins.
+optiune=capcane|(Bram le sparge arcurile.)|Bram||ore=1;viata_lui=Bram:-1|Domnul Bram le închide cu coada toporului și le sparge arcurile, una câte una. Ultima îi prinde totuși degetele. „Am pățit-o și mai rău la nicovală.”|Domnul Bram a spart arcurile capcanelor de pe potecă, să nu mai prindă pe nimeni.
+
+eveniment=fag_cazut|padure|Fagul căzut|Vântul a culcat un fag bătrân de-a curmezișul potecii. Crengile lui stau înfipte în pământ ca un gard, iar de o parte și de alta e numai mărăciniș.|vazut=un copac căzut peste potecă
+optiune=fag_cazut|(Ne cățărăm peste el.)|||ore=1;viata=-1|Trunchiul e ud și lunecos. Trecem pe rând, cu rucsacurile aruncate înainte. Ne alegem cu coatele julite și cu o oră pierdută.|Un fag căzut ne-a tăiat poteca. Ne-am cățărat peste el.
+optiune=fag_cazut|(Tăiem crengi până ne facem loc.)|||ore=2;lemne=+1|Tăiem creangă cu creangă, cu săbiile și cu cuțitele. Două ore. Măcar lemnele de foc sunt gata tăiate.|Un fag căzut ne-a tăiat poteca. Ne-am făcut loc prin crengi și am rămas cu lemne de foc.
+optiune=fag_cazut|(Finn trece pe sub el.)|Finn||ore=0.5;viata_lui=Finn:-1|Finn găsește sub trunchi o gaură cât pentru o vulpe. Trece el, apoi trage rucsacurile, unul câte unul. Noi ne târâm după el, pe burtă. Finn iese cu spinarea julită.|Finn a găsit o trecere pe sub un fag căzut. Am trecut pe burtă.
+optiune=fag_cazut|(Bram îl taie cu toporul.)|Bram||ore=1;lemne=+2;obosit=Bram|Domnul Bram își scuipă în palme. Așchiile zboară o oră întreagă, apoi fagul se desface în două. Luăm lemne cât putem duce, iar el răsuflă greu până seara.|Domnul Bram a tăiat în două un fag căzut peste potecă. Am luat și lemne de foc.
+
+eveniment=apa_rea|padure,podis|Apa de după cot|La un popas scurt bem pe săturate din pârâu și umplem ploștile. Abia după cot vedem hoitul: o căprioară, pe jumătate în apă, cu o săgeată cu pene negre între coaste. Am băut cu toții.|vazut=un pârâu chiar lângă potecă
+optiune=apa_rea|(Mergem mai departe.)|||viata=-2|Nu trece. Până seara mergem cu burta strânsă ghem și cu sudoare rece pe frunte.|Am băut apă dintr-un pârâu cu un hoit în el. Ne-a fost rău până seara.
+optiune=apa_rea|(Ne oprim până ne trece.)|||ore=3|Stăm sub copaci, cu spatele la trunchiuri, până se liniștește burta. Trei ore. Vărsăm ploștile și le umplem iar mai sus, de la izvor.|Am băut apă dintr-un pârâu cu un hoit în el. Am stat trei ore până ne-a trecut.
+optiune=apa_rea|(Elian fierbe un ceai amar.)|Fratele Elian||ore=1|Fratele Elian aprinde un foc mic și fierbe coajă de salcie. Ceaiul e amar de strânge gura. După o oră, răul a trecut, iar ploștile sunt pline cu apă bună.|Am băut apă rea dintr-un pârâu. Ceaiul amar al Fratelui Elian ne-a pus pe picioare într-o oră.
+
+eveniment=vanatori|padure,podis|Fum printre copaci|Miroase a fum și a carne friptă. La o aruncătură de băț de potecă, doi orci stau la un foc mic: vânători, cu doi iepuri atârnați de o cracă. Încă nu ne-au văzut.
+optiune=vanatori|(Îi atacăm.)|||lupta=Vânătorul@2,Aruncătorul@5;prada=carne:+3,apa:+3|Ieșim din desiș cu armele scoase. Orcii sar de lângă foc.
+optiune=vanatori|(Îi ocolim pe departe.)|||ore=3|Ne tragem înapoi fără zgomot și facem un ocol mare, pe unde pădurea e mai deasă. Trei ore pierdute.|Am ocolit pe departe doi vânători orci.
+optiune=vanatori|(Finn le ia merindele pe la spate.)|Finn||obiect=carne:+2;viata_lui=Finn:-3|Finn se strecoară până la desagii lor și se întoarce cu două hălci de carne friptă. „De la orci nu se cheamă furat.” Un topor aruncat pe urma lui îi șterge umărul. Cât îl caută ei prin tufe, noi trecem.|Finn a luat carnea a doi vânători orci de sub nasul lor. S-a ales cu o tăietură la umăr.
+optiune=vanatori|(Roderick ne trece pe sub vânt.)|Roderick||ore=1|Unchiul udă un deget și îl ridică în vânt. Ne duce pe albia unui pârâu sec, la douăzeci de pași de ei. Nici nu întorc capul.|Unchiul Roderick ne-a trecut pe sub vânt, la douăzeci de pași de doi vânători orci.
+
+eveniment=foc_miriste|lanuri,campie|Foc în miriște|În stânga drumului arde miriștea. Vântul s-a întors și împinge focul spre noi: fumul a acoperit drumul, iar de dincolo de el se aud oameni strigând.|vreme=0
+optiune=foc_miriste|(Așteptăm să treacă focul.)|||ore=2|Ne tragem înapoi, în arătură, și așteptăm. Focul trece drumul, ajunge la șanțul cu apă și se stinge singur. Două ore.|O miriște aprinsă ne-a ținut în loc două ore.
+optiune=foc_miriste|(Îi ajutăm să-l stingă.)|||ore=1;viata=-1;obiect=paine:+2,lapte:+2|Batem flăcările cu mantalele ude, umăr la umăr cu ei. După o oră a rămas doar fum. O femeie ne umple brațele cu pâine și ne dă lapte într-un ulcior.|Am ajutat niște oameni să-și stingă miriștea. Ne-au dat pâine și lapte.
+optiune=foc_miriste|(Finn caută pe unde arde mai slab.)|Finn||viata_lui=Finn:-1|Finn fuge de-a lungul focului și găsește o limbă de pământ arat, unde flacăra n-are ce mânca. Trecem pe acolo. Finn iese cu o sprânceană pârlită.|Finn ne-a găsit o trecere printr-o miriște aprinsă. S-a ales cu o sprânceană pârlită.
+optiune=foc_miriste|(Roderick ne trece prin șanț.)|Roderick||ore=0.5|„În șanț. Toți.” Mergem prin apă până la brâu, pe sub fum, în urma unchiului. Ieșim dincolo uzi, dar întregi.|Unchiul Roderick ne-a trecut pe sub fumul unei miriști aprinse, prin șanțul cu apă.
+
+eveniment=intorsi|lanuri,campie|Drumul spre casă|Pe marginea drumului stau doi bătrâni, lângă o targă de crengi încărcată cu boccele. El își ține genunchiul cu amândouă mâinile. „Ne întoarcem acasă”, zice ea. „Am auzit că la Baum nu mai sunt orci. Dar mai avem o bucată bună, iar el nu mai poate trage.”|drum=pod;vazut=doi bătrâni cu o targă
+optiune=intorsi|(Le ducem noi targa până acasă.)|||ore=2;obiect=apa:+2|Tragem targa pe rând, două ore, până la o casă cu acoperișul căzut pe jumătate. Bătrâna ne umple ploștile din fântână și rămâne în prag până nu ne mai vede.|Am dus până acasă targa a doi bătrâni care se întorceau la casa lor.
+optiune=intorsi|(Le lăsăm merinde.)||ratii=2|ratii=-2|Bătrâna strânge pâinea la piept, ca pe un copil. „Să vă țină Dumnezeu.” Îi lăsăm pe marginea drumului, să-și tragă sufletul.|Am lăsat două rații unor bătrâni care se întorceau la casa lor.
+optiune=intorsi|(Elian îi leagă bătrânului genunchiul.)|Fratele Elian||ore=1|Fratele Elian îi pipăie genunchiul, îl unge și îl leagă strâns. După o oră, bătrânul se ridică, face doi pași și râde. Targa o trage iar el.|Fratele Elian i-a legat genunchiul unui bătrân care se întorcea acasă cu nevasta lui.
+optiune=intorsi|(Bram le drege targa.)|Bram||ore=0.5|Domnul Bram leagă targa cu două curele și îi pune dedesubt două tălpici de lemn, ca la sanie. „Ha! Acum o trage și un copil.” Bătrâna îl bate cu palma peste braț.|Domnul Bram le-a dres targa unor bătrâni care se întorceau la casa lor.
+
+eveniment=talpi|*|Tălpile lui Finn|Finn rămâne tot mai în urmă. Când îl aștept, văd că șchioapătă: are tălpile numai bășici sparte. „Nu-i nimic”, zice. „Merg și așa.”|grup=Finn;mers=12;vazut=-
+optiune=talpi|(Mergem în pasul lui.)|||ore=2|Mergem cât poate el. Până seara pierdem două ore de drum. Finn se face că nu vede că îl așteptăm.|Finn avea tălpile numai răni. Am mers în pasul lui.
+optiune=talpi|(Îi iau eu rucsacul.)|||obosit=Vale|Îi iau rucsacul în spate, peste al meu. Finn ține pasul, iar eu simt fiecare piatră de două ori.|Finn avea tălpile numai răni. I-am dus eu rucsacul.
+optiune=talpi|(Elian îi oblojește tălpile.)|Fratele Elian||ore=1;viata_lui=Finn:+2|Fratele Elian îl așază pe o piatră, îi spală tălpile și i le leagă în fâșii de in, unse cu seu. O oră. Finn calcă apoi ca pe perne.|Fratele Elian i-a oblojit lui Finn tălpile pline de răni.
+optiune=talpi|(Roderick îi leagă obielele.)|Roderick||ore=0.5|„Așa ne legam noi la Strajă. Ține minte.” Unchiul îi înfășoară picioarele în obiele, strâns, fără nicio cută. O jumătate de oră, și Finn merge iar.|Unchiul Roderick i-a legat lui Finn obielele ca la Strajă.
+
+eveniment=merinde_ude|*|Merinde ude|Ploaia măruntă a intrat peste tot. La un popas desfac sacul cu merinde: pâinea de deasupra e udă leoarcă și a început să se înmoaie.|vreme=2;ratii=2
+optiune=merinde_ude|(Mâncăm acum ce s-a udat.)||ratii=2|ratii=-2;viata=+1|Împărțim pe loc pâinea udă, cât mai e bună. Măcar mergem mai departe sătui.|Ploaia ne-a udat merindele. Am mâncat pe loc ce se înmuiase.
+optiune=merinde_ude|(Uscăm pâinea la foc.)||lemne=1|ore=1;lemne=-1|Aprindem un foc sub un mal uscat și ținem pâinea deasupra, felie cu felie. O oră și un braț de lemne.|Ploaia ne-a udat merindele. Am uscat pâinea la un foc mic.
+optiune=merinde_ude|(Finn învelește sacul în haina lui.)|Finn||viata_lui=Finn:-2|Finn își scoate haina de piele și înfășoară sacul în ea. „Mie mi-a fost frig toată viața.” Până seara îi clănțăne dinții.|Finn și-a dat haina ca să țină merindele uscate. A tremurat până seara.
+
+eveniment=ceata_deasa|padure,podis|Ceață deasă|Ceața s-a lăsat atât de deasă, că nu-mi văd vârful sabiei. Poteca se desface în trei, și toate trei arată la fel.|vreme=1;sigur=1
+optiune=ceata_deasa|(Așteptăm să se ridice.)|||ore=2;vreme=0|Ne așezăm pe rucsacuri, spate în spate, și așteptăm. După două ore, soarele sparge ceața, iar poteca cea bună se vede singură.|Ne-a prins o ceață deasă. Am așteptat două ore să se ridice.
+optiune=ceata_deasa|(Mergem la nimereală.)|||ore=1;viata=-1|Mergem o oră până dăm iar de același copac strâmb: am umblat în cerc. A doua oară nimerim poteca, cu genunchii juliți de rădăcini.|Ne-am rătăcit prin ceață și am umblat o oră în cerc.
+optiune=ceata_deasa|(Finn urcă în brad.)|Finn||ore=0.5;viata_lui=Finn:-1|Finn dispare în sus, printre crengi. „Văd creasta! Poteca din stânga!” Coboară cu palmele jupuite de coajă și de rășină.|Pe ceață, Finn s-a urcat într-un brad și ne-a găsit poteca.
+optiune=ceata_deasa|(Roderick ține drumul după mușchi.)|Roderick||ore=0.5|Unchiul pipăie trunchiurile, unul câte unul. „Mușchiul crește spre miazănoapte. De aici mă descurc.” Mergem încet, din copac în copac, dar mergem drept.|Pe ceață, unchiul Roderick ne-a ținut drumul după mușchiul copacilor.
+
+eveniment=rupere_nori|*|Rupere de nori|Toarnă de parcă s-a rupt cerul. Ploaia cade în perdele, drumul s-a făcut pârâu, iar la zece pași nu se mai vede nimic.|vreme=3;sigur=1
+optiune=rupere_nori|(Mergem prin ploaie.)|||ore=1;viata=-1|Noroiul ne trage de cizme la fiecare pas. Pierdem o oră, iar frigul ne intră în oase.|Ne-a prins o rupere de nori. Am mers prin ea, uzi până la piele.
+optiune=rupere_nori|(Ne adăpostim până se potolește.)|||ore=3;vreme=2|Întindem pânzele cerate și stăm sub ele, înghesuiți, trei ore. Când ieșim, mai cade doar o ploaie măruntă.|Ne-a prins o rupere de nori. Am stat trei ore sub pânze.
+optiune=rupere_nori|(Finn găsește un loc uscat.)|Finn||ore=2;vreme=2|„Știu eu unde se ascunde un om de ploaie.” Finn ne duce sub un mal surpat, uscat ca un pod de casă. După două ore, ploaia mare a trecut.|Pe ruperea de nori, Finn ne-a găsit un loc uscat sub un mal.
+optiune=rupere_nori|(Roderick ne ține în pas de strajă.)|Roderick||ore=1|„Unul în urma altuia. Mâna pe umărul celui din față.” Mergem în pasul unchiului, fără oprire. Pierdem o oră, dar nu pierdem drumul și nu rămâne nimeni în urmă.|Pe ruperea de nori, unchiul Roderick ne-a ținut în pas de strajă.
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Locurile de pe ocoliș (propuse de Claude, PROVIZORII). „unde” = nod:<nodul de pe hartă>: întâmplarea nu se trage la

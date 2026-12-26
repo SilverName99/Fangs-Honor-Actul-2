@@ -201,9 +201,12 @@ sector_bariera=pod_piatra|pod|pod_liber|Orc@0,Orc@1,Aruncătorul@5+Zdrobitorul@0
 
 # tutorialul (decis de autor: amândouă drumurile învață lupta, tabăra și evenimentele): pe drumul prin pod și pe
 # ocoliș, în ziua aceea a drumului vine sigur evenimentul acela (după primele trei ore de mers ale zilei). PROVIZORIU.
+# Când sunt mai multe la rând, vin în ordinea din listă; unul poate fi al doilea din zi, la cinci ore după primul. Pe drumul
+# mare, după călător și mistreț, vin și cei doi bătrâni care se întorc acasă, când e loc. Capcanele și vânătorii orci de pe
+# ocoliș se potrivesc cu sfatul Kaiei (kaia_ocolis, în Surse/Baum/dialoguri.txt): se schimbă numai împreună.
 # sector_ghid=<pod | ocolis>|<ziua>:<evenimentul>,...
-sector_ghid=pod|1:calator,2:mistret
-sector_ghid=ocolis|2:lupi,4:calator,6:mistret,8:caruta
+sector_ghid=pod|1:calator,2:mistret,1:intorsi
+sector_ghid=ocolis|2:lupi,3:capcane,4:calator,6:mistret,7:vanatori,8:caruta
 
 # Popasurile cu nume (acceptate de autor pe 23 decembrie 2026; numele, darurile și cifrele sunt PROVIZORII, propuse de
 # Claude). Fiecare tabără de pe drum are un singur dar sau o singură hibă, pentru noaptea aceea; fiecare popas vine o dată
