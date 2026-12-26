@@ -105,6 +105,7 @@ namespace FangsHonor.Sat
         readonly List<Om> m_Oameni = new List<Om>();
         float m_Somn;   // where the group is between sitting (0), about to sleep (1) and asleep (2)
         string m_Teren;
+        Calatoria.LocDePopas m_Popas;   // the stop's name and rule for tonight (null = an ordinary camp)
         bool m_Dormit;
 
         /// <summary>The camp over <paramref name="panza"/>, under the rest of the interface (at <paramref name="loc"/> among its children).</summary>
@@ -117,7 +118,8 @@ namespace FangsHonor.Sat
             t.m_Ui = ui;
             t.m_Tema = ui.tema;
             t.m_Forme = new Forme();
-            t.m_Teren = teren ?? Calatoria.Teren ?? "campie";
+            t.m_Teren = teren ?? Calatoria.TerenulTaberei ?? "campie";
+            t.m_Popas = Calatoria.PopasulDeAcum();
             t.Construieste(root);
             return t;
         }
@@ -414,20 +416,12 @@ namespace FangsHonor.Sat
                 else if (Cu("Finn") != null && Grupul.Ratii > 0) Pune(Cu("Finn"), Treaba.LaCeaun);
             }
             if (Cu("Bram") != null && m_Membri.Any(m => m.armura < m.ArmuraMax)) Pune(Cu("Bram"), Treaba.Nicovala);
-            if (Cu("Roderick") != null && TreburiTabara.DeCeNu(Cu("Roderick"), Treaba.StrajaVeteranului) == null) Pune(Cu("Roderick"), Treaba.StrajaVeteranului);
+            if (Cu("Roderick") != null && TreburiTabara.DeCeNu(Cu("Roderick"), Treaba.StrajaVeteranului) == null && TreburiTabara.Regula(m_Popas, "atac", 1f) > 0f) Pune(Cu("Roderick"), Treaba.StrajaVeteranului);   // (nothing comes under the castle's wall)
             if (Grupul.Lemne < 2 && liberi.Count > 0) Pune(liberi.OrderByDescending(TreburiTabara.PricepereLemne).First(), Treaba.Lemne);
         }
 
-        // the wood there will be tonight: what is carried, and what those gathering are likely to bring
-        float LemneAsteptate(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi)
-        {
-            float l = Grupul.Lemne;
-            foreach (var kv in treburi)
-                if (kv.Value == Treaba.Lemne) l += SocotealaNoptii.LemneDeObicei(kv.Key, m_Teren);
-            return l;
-        }
-
-        bool Foc(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) => LemneAsteptate(treburi) >= 1f;
+        // the fire most likely burns tonight: with what is carried, what the stop gives, what those gathering may find
+        bool Foc(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) => TreburiTabara.SansaFocului(treburi, m_Teren, m_Popas) >= 0.7f;
         bool FocAcum => Foc(m_Treburi);
 
         float k_Intuneric => m_Ploua ? 0.3f : 0.22f;
@@ -515,7 +509,8 @@ namespace FangsHonor.Sat
             FaraExplicatie();
             TinePlanul();
             var aseara = m_Membri.ToDictionary(m => m, m => m.viata);
-            var n = TreburiTabara.Treci(m_Treburi, m_Teren, m_Ploua, ZiuaMaine);
+            int aCata = Calatoria.Popas + 1;   // which night of the way
+            var n = TreburiTabara.Treci(m_Treburi, m_Teren, m_Ploua, ZiuaMaine, m_Popas);
             m_ArdeAzi = n.arde;
 
             // the stories at the fire: "<who>|<what he says>", a row each
@@ -535,7 +530,7 @@ namespace FangsHonor.Sat
             }
 
             // the journal: where they camped, the fire, what happened
-            var jurnal = new List<string> { $"Am făcut tabăra {Oprirea.Unde(m_Teren)}" + (m_ArdeAzi ? ", la foc" : ", fără foc") };
+            var jurnal = new List<string> { (m_Popas != null ? $"{Calatoria.Noaptea(aCata)}: {m_Popas.nume}" : $"Am făcut tabăra {Oprirea.Unde(m_Teren)}") + (m_ArdeAzi ? ", la foc" : ", fără foc") };
             jurnal.AddRange(n.jurnal);
             JurnalulDrumului.Scrie(string.Join("; ", jurnal) + ".");
 
@@ -568,6 +563,8 @@ namespace FangsHonor.Sat
             m_Grup.alpha = 1f;
             if (!m_Dormit) m_PanouGrup.blocksRaycasts = true;
             Volum(1f);
+            // a named stop: where they are and what it gives, read once
+            if (m_Popas != null) m_Ui.Veste(m_Popas.nume, m_Popas.text + "\n\n" + m_Popas.rand);
         }
 
         void Volum(float a)

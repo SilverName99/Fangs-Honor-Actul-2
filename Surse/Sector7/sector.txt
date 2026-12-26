@@ -79,6 +79,7 @@ loc=crapatura|Locul crăpăturii|-
 loc=fort|Fortul Străjii|-
 loc=turn_tacut|Turnul tăcut|-
 loc=trecatoare|Trecătoarea|-
+loc=vad|Vadul|-
 
 contur=baum|0.8902,0.7111 0.8799,0.7657 0.8461,0.8151 0.7942,0.8517 0.7320,0.8700 0.6690,0.8673 0.6147,0.8438 0.5774,0.8033 0.5629,0.7518 0.5733,0.6973 0.6070,0.6479 0.6589,0.6113 0.7211,0.5929 0.7842,0.5957 0.8384,0.6191 0.8757,0.6597
 contur=castel|0.3812,0.4000 0.3784,0.4312 0.3703,0.4576 0.3581,0.4753 0.3438,0.4815 0.3294,0.4753 0.3172,0.4576 0.3091,0.4312 0.3063,0.4000 0.3091,0.3688 0.3172,0.3424 0.3294,0.3247 0.3438,0.3185 0.3581,0.3247 0.3703,0.3424 0.3784,0.3688
@@ -93,23 +94,26 @@ contur=crapatura|0.6882,0.0789 0.6874,0.0956 0.6779,0.1177 0.6611,0.1419 0.6397,
 contur=fort|0.9000,0.4213 0.8965,0.4447 0.8866,0.4645 0.8717,0.4778 0.8542,0.4824 0.8366,0.4778 0.8218,0.4645 0.8118,0.4447 0.8083,0.4213 0.8118,0.3979 0.8218,0.3781 0.8366,0.3648 0.8542,0.3602 0.8717,0.3648 0.8866,0.3781 0.8965,0.3979
 contur=turn_tacut|0.9187,0.2593 0.9171,0.2791 0.9123,0.2959 0.9052,0.3072 0.8969,0.3111 0.8885,0.3072 0.8814,0.2959 0.8767,0.2791 0.8750,0.2593 0.8767,0.2394 0.8814,0.2226 0.8885,0.2114 0.8969,0.2074 0.9052,0.2114 0.9123,0.2226 0.9171,0.2394
 contur=trecatoare|0.9724,0.4769 0.9695,0.4988 0.9614,0.5174 0.9492,0.5299 0.9349,0.5343 0.9205,0.5299 0.9084,0.5174 0.9003,0.4988 0.8974,0.4769 0.9003,0.4549 0.9084,0.4363 0.9205,0.4238 0.9349,0.4194 0.9492,0.4238 0.9614,0.4363 0.9695,0.4549
+contur=vad|0.4068,0.5111 0.4049,0.5217 0.3998,0.5308 0.3920,0.5368 0.3828,0.5389 0.3736,0.5368 0.3659,0.5308 0.3607,0.5217 0.3589,0.5111 0.3607,0.5005 0.3659,0.4915 0.3736,0.4854 0.3828,0.4833 0.3920,0.4854 0.3998,0.4915 0.4049,0.5005
 
 sector_ore=1.5
 sector_zi=7|19
 sector_start=baum
 
 sector_loc=baum|1360|760|baum|Satul nostru, la capătul de răsărit al drumului mare, sub Munții Străjii. Liber de curând; poarta zidului ridicat de orci stă deschisă.|1395,955
-sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, pe ocolișul spre sătuc.|640,512
+sector_loc=castel|660|400|castel_poarta|Un castel mic, pe o stâncă înaltă, în pădurea de deasupra vadului, pe ocolișul spre sătuc. Kaia a însemnat alături: „Văzut de peste apă. Nici fum, nici lumină.”|640,512
 sector_loc=satuc|205|655|satuc_drum|Sătucul cu cai, poșta regelui: grajduri și pășuni pentru cai și zimbraci. Pe drumul mare, peste podul de piatră, e la vreo trei zile și jumătate de Baum; pe ocoliș, la vreo zece. Aici se termină Sectorul 7.|205,770
 sector_loc=pod|690|705|pod_piatra|Podul de piatră de pe drumul mare, la apus de Baum. Orcii au pus aici o garnizoană: țin podul și nu mai lasă pe nimeni să treacă.|600,775
 # după ce cade bariera, cu garnizoana încă în palisadă: doar imaginea (focul stins, bariera ruptă); rândul roșu al cardului
 # e în Assets/Scripts/Sat/TextePod.cs. După ce cade garnizoana, harta se schimbă și ea (fundal_dupa=, mai sus). Propus de Claude
 sector_loc_dupa=pod|pod_bariera||pod_liber
 sector_loc_dupa=pod|pod_liber|Podul de piatră de pe drumul mare, la apus de Baum. Palisada orcilor a rămas goală, iar steagurile sunt jos: garnizoana e învinsă și drumul mare spre sătuc e liber.
+sector_loc_dupa=satuc|ajuns_satuc|Sătucul cu cai, poșta regelui: un han, grajduri și pășuni pentru cai și zimbraci. De aici plecau mesagerii regelui spre Altaris.
 sector_loc=copac|1398|522|copac|Dincolo de gardul putred al Marginii. Pe câmpul de sub el au căzut cei 23, printre ei și tata.|1398,585|mic
 sector_loc=tabara_kaiei|1162|594|tabara_kaiei|Locul de campare din pădurea de lângă Baum, unde vâna Kaia cu Ember.|1140,640|mic
-sector_loc=pod_ars|1150|374|pod_ars|Podul ars de orci, pe drumul de pe harta soldatului. A rămas o singură bârnă: am trecut pe ea cu unchiul Roderick, legați cu frânghia.|1150,432|mic
-sector_loc=poarta_piatra|805|228|poarta_piatra|O casă surpată lângă o poartă de piatră, la marginea dealurilor. O văzusem întâi în vis.|780,292|mic
+sector_loc=pod_ars|1150|374|pod_ars|Podul ars de orci, pe drumul de pe harta soldatului. A rămas o singură bârnă: am trecut pe ea cu unchiul Roderick, legați cu frânghia. Kaia a însemnat alături: „Bârna ține. Treceți pe rând.”|1150,432|mic
+sector_loc=poarta_piatra|805|228|poarta_piatra|O casă surpată lângă o poartă de piatră, la marginea dealurilor. O văzusem întâi în vis. Între zidurile ei e loc bun de popas.|780,292|mic
+sector_loc=vad|725|550|vad|Vadul de sub castel. Făgașele căruțelor intră în apă și ies pe malul celălalt, dar toamna râul vine mare. Kaia a însemnat alături: „Apă mare. Toamna nu se trece.”|792,590|mic
 sector_loc=piatra|990|230|piatra|Piatra înaltă cu semnele de pe hârtiile soldatului, lângă patru urme de gheare în stâncă.|1030,292|mic
 sector_loc=crapatura|1205|152|crapatura|Capătul hărții soldatului, unde era X-ul. Crăpătura s-a închis: a rămas o dungă lungă de pământ, ca o rană veche, cu iarba albă de brumă.|1205,214
 sector_loc=fort|1640|472|fort_poarta|Fosta garnizoană a unchiului Roderick: turnurile de piatră ale Străjii Hotarelor, cu ochii pe stepă. Aici a stat douăzeci de ierni.|1640,540
@@ -130,6 +134,12 @@ sector_nod=castel_poarta|672|470
 sector_nod=pod_piatra|690|705
 sector_nod=satuc_drum|250|700
 sector_nod=vad|725|550
+# capetele bucăților de teren de pe ocoliș (nu sunt locuri cu card)
+sector_nod=liziera_pod|1075|258
+sector_nod=stana|870|238
+sector_nod=muchie|752|362
+sector_nod=rascruce_stanca|468|502
+sector_nod=miriste|340|576
 
 # în sat: de la piață la poarta de apus, la gardul putred al Marginii (nord) și spre trecătoare (răsărit)
 sector_drum=baum|poarta_baum|1360,760 1300,790 1260,810 1225,826|lanuri|0.3
@@ -144,15 +154,23 @@ sector_drum=pod_piatra|satuc_drum|690,705 645,705 600,705 540,704 480,702 420,70
 # ocolișul (decis de autor: ~10 zile, pe la podul ars, poarta de piatră și castelul de pe stâncă): drumul de pe harta
 # soldatului până la poarta de piatră, apoi spre apus, prin dealuri, la castel, la vad și pe malul de nord până la
 # sătuc. Vadul și podul de lemn din sud nu mai sunt drumuri (cele două drumuri ale tutorialului, decis de autor).
-sector_drum=poarta_piatra|castel_poarta|805,228 795,272 778,318 752,362 722,402 695,440 672,470|padure|30
+# Pe bucăți de teren (propus de Claude, PROVIZORIU): pădurea de lângă podul ars, dealurile până la muchia de deasupra
+# castelului, pădurea castelului și a vadului, poteca pictată pe sub stâncă, drumul dintre pășuni și miriștile
+# sătucului. Orele bucăților din Actul 1 au rămas (14 de la podul ars la poarta de piatră); de la vad la sătuc, 52,15.
+sector_drum=poarta_piatra|muchie|805,228 795,272 778,318 752,362|podis|20
+sector_drum=muchie|castel_poarta|752,362 722,402 695,440 672,470|padure|10
 # castelul de pe stâncă, în pădurea de deasupra vadului (mutat mai departe de Baum, cerut de autor)
 sector_drum=vad|castel_poarta|725,550 708,522 692,494 672,470|padure|3
-sector_drum=vad|satuc_drum|725,550 660,530 610,515 560,490 510,482 450,488 405,502 355,528 300,556 265,590 255,640 250,700|padure|59
+sector_drum=vad|rascruce_stanca|725,550 710,541 670,530 630,518 590,517 545,520 500,517 468,502|padure|19
+sector_drum=rascruce_stanca|miriste|468,502 454,516 440,528 420,540 400,552 372,566 340,576|campie|18
+sector_drum=miriste|satuc_drum|340,576 310,584 280,598 254,612 240,630 233,650 238,672 250,700|lanuri|15.15
 # drumul de pe harta soldatului (Actul 1, „Drumul trezirii”: trei zile): gardul putred, copacul mare, pădurea, podul
 # ars, pădurea de lângă pod și dealurile, casa surpată și poarta de piatră, piatra cu semne, urcușul printre stânci
 sector_drum=gard_putred|copac|1325,632 1340,600 1365,565 1390,535 1398,522|campie|0.5
 sector_drum=copac|pod_ars|1398,522 1360,505 1320,480 1290,455 1250,420 1205,400 1170,385 1150,374|padure|12
-sector_drum=pod_ars|poarta_piatra|1150,374 1120,335 1090,300 1075,258 1040,262 990,278 930,262 870,238 805,228|padure|14
+sector_drum=pod_ars|liziera_pod|1150,374 1120,335 1090,300 1075,258|padure|4.7
+sector_drum=liziera_pod|stana|1075,258 1040,262 990,278 930,262 870,238|podis|7.1
+sector_drum=stana|poarta_piatra|870,238 805,228|podis|2.2
 sector_drum=poarta_piatra|piatra|805,228 860,212 920,205 990,230|podis|5
 sector_drum=piatra|crapatura|990,230 1030,212 1080,195 1130,175 1205,152|podis|5
 # tabăra Kaiei, în pădurea de lângă sat
@@ -185,7 +203,40 @@ sector_bariera=pod_piatra|pod|pod_liber|Orc@0,Orc@1,Aruncătorul@5+Zdrobitorul@0
 # ocoliș, în ziua aceea a drumului vine sigur evenimentul acela (după primele trei ore de mers ale zilei). PROVIZORIU.
 # sector_ghid=<pod | ocolis>|<ziua>:<evenimentul>,...
 sector_ghid=pod|1:calator,2:mistret
-sector_ghid=ocolis|2:lupi,4:calator,6:caruta,8:mistret
+sector_ghid=ocolis|2:lupi,4:calator,6:mistret,8:caruta
+
+# Popasurile cu nume (acceptate de autor pe 23 decembrie 2026; numele, darurile și cifrele sunt PROVIZORII, propuse de
+# Claude). Fiecare tabără de pe drum are un singur dar sau o singură hibă, pentru noaptea aceea; fiecare popas vine o dată
+# pe un drum.
+# sector_popas=<id>|<unde>|<numele>|<regula>|<regula în cuvinte, pe un rând>|<ce se citește la sosire, în vocea lui Vale>
+#   unde:   nod:<nodul>:<ore înainte>:<ore după> = popasul unui loc: dacă la apus locul e înainte, la cel mult atâtea
+#           ore de mers, grupul merge până la el; dacă abia a trecut de el, tabăra îi poartă numele;
+#           sau un teren (padure, podis, campie, lanuri) = se trage dintre cele ale terenului, când niciun loc nu e aproape
+#   regula: lemne_foc=0 (focul nu ia lemne) sau 2 (arde două brațe), straja=+1 (o strajă în plus, fără om), straja=x2
+#           (cine veghează prețuiește dublu), straja_odihnita=1 (cine veghează nu e obosit a doua zi), atac=0 / 0.5 / 1.5
+#           (șansa unui atac, înmulțită), oblojire=+2, odihna=+1, adunat=+1 (un braț în plus la „Adună lemne”),
+#           ratii=+1 și apa=+2 (dimineața), lemne=+1 (găsite la sosire), cald=1 (fără foc, odihna e ca la foc),
+#           vede=1 (cine stă de strajă vede ce e mâine pe drum)
+#   textul se citește înainte să se știe dacă sunt lemne de foc: nu spune că arde focul
+sector_popas=barna|nod:pod_ars:2:0.5|La bârna arsă|lemne_foc=0|Lemn ars din pod: focul nu ia nimic din lemnele duse.|Facem tabăra la o aruncătură de băț de podul ars. Malul e plin de cioturi și de scânduri înnegrite, căzute din pod. Se aprind greu, dar țin până dimineața.
+sector_popas=stana|nod:stana:2:0.5|Sub stână|straja=+1|Câinii stânei latră la orice: țin loc de o strajă, chiar dacă nu veghează nimeni.|Ne așezăm sub stână, lângă gardul de nuiele. Coliba e întunecată, dar țarcul e plin. Câinii ne latră un sfert de ceas, apoi se culcă, cu botul spre pădure.
+sector_popas=casa_surpata|nod:poarta_piatra:1.5:0.5|Casa surpată|straja_odihnita=1|Un colț de zid pentru strajă: cine veghează aici nu e obosit a doua zi.|Dormim între pereții casei surpate, lângă Poarta de piatră. Din colțul de sus al zidului se vede tot dealul. Aici a stat unchiul de strajă cât am dormit eu. Zicea că-i obișnuință veche.
+sector_popas=creasta|nod:muchie:2:0.5|Pe creasta vântului|lemne_foc=2|Bate vântul: focul arde două brațe de lemne, nu unul.|Ne prinde seara sus, pe muchia dealului. Vântul nu stă o clipă: culcă iarba la pământ și ar culca și focul. Ne așezăm strâns, umăr lângă umăr.
+sector_popas=zid_castel|nod:castel_poarta:1.5:0.5|Sub zidul castelului|atac=0|Stânca în spate și zidul deasupra: niciun atac în noaptea asta.|Ne facem culcușul la piciorul stâncii, sub castel. Zidul ține vântul și nicio fiară nu coboară pe aici. Sus, ferestrele rămân negre toată noaptea.
+sector_popas=la_vad|nod:vad:1.5:0.5|La vad|oblojire=+2|Apă curată la doi pași: Oblojirea vindecă încă 2 viață fiecăruia.|Dormim pe prundiș, lângă vad. Apa vuiește toată noaptea. Spălăm fâșiile de pânză și le stoarcem bine, să fie curate dimineața.
+sector_popas=marginea_padurii|nod:rascruce_stanca:2:0.5|La marginea pădurii|adunat=+1|Ultimii copaci de lângă pășuni: cine adună lemne aduce un braț în plus.|Aici se termină pădurea. Dincolo de ultimii fagi se văd doar pășuni și garduri. Sub copaci e plin de crengi uscate: luăm cât putem duce.
+sector_popas=poiana|padure|Poiana cu ferigi|odihna=+1|Culcuș moale: cine se odihnește își reface încă 1 viață.|Dăm peste o poiană cu ferigi înalte până la brâu. Le culcăm cu picioarele și avem așternut.
+sector_popas=urme|padure|Urme proaspete|atac=1.5;vede=1|Urme de lup în noroi: un atac e mai aproape, dar cine stă de strajă vede ce e mâine pe drum.|Lângă locul de foc, noroiul e plin de urme de labe. Proaspete. Pe întuneric n-avem unde merge mai departe, așa că rămânem.
+sector_popas=parau|padure|Lângă pârâu|ratii=+1|Păstrăvi sub pietre: dimineața, o rație în plus.|Un pârâu îngust taie poteca. Apa e limpede și, sub pietre, se mișcă ceva. Ne suflecăm mânecile: dimineața avem pește.
+sector_popas=doboratura|padure|La doborâtură|adunat=+1|Un brad doborât de furtună: cine adună lemne aduce un braț în plus.|Furtuna a culcat aici un brad bătrân. Crengile lui uscate stau grămadă, numai bune de foc.
+sector_popas=izvor|podis|Lângă izvor|apa=+2|Izvor sub lespede: dimineața, 2 ploști de apă în plus.|De sub o lespede țâșnește un izvor cât degetul. Punem tabăra lângă el și îl ascultăm toată noaptea.
+sector_popas=zid_vechi|podis|Zidul vechi|atac=0.5|Tabăra nu se vede din vale: șansa unui atac scade la jumătate.|Un zid de piatră fără mortar, lung cât vezi cu ochii, ridicat de cineva demult. Ne așezăm în dosul lui, unde nu ne vede nimeni din vale.
+sector_popas=scobitura|podis|Scobitura din stâncă|cald=1|Loc uscat, ferit de vânt: și fără foc, odihna e ca la foc.|O scobitură în stâncă, cât să încăpem toți. Înăuntru e uscat, iar vântul trece pe lângă noi. După o vreme, nici nu mai tremurăm.
+sector_popas=copac_singur|campie|Sub copacul singuratic|straja=x2|Din copac se vede tot câmpul: cine stă de strajă păzește cât doi.|Un singur copac în tot câmpul, strâmb de vânt. Ne așezăm sub el. Cine stă de strajă se urcă pe creanga de jos și vede până la marginea zării.
+sector_popas=camp_deschis|campie|Câmp deschis|atac=1.5|Niciun adăpost: tabăra se vede de departe, iar un atac e mai aproape.|Ne prinde noaptea în mijlocul câmpului. Niciun copac, nicio piatră. Oricine trece ne vede de departe, din toate părțile.
+sector_popas=vatra_veche|campie|Vatra veche|lemne=+1|Lemne lăsate lângă vatră: un braț de lemne în plus.|Lângă drum e o vatră veche, din pietre înnegrite. Alături, sub o lespede, cineva a lăsat un braț de lemne uscate pentru cel care vine după el.
+sector_popas=capite|lanuri|La căpițe|cald=1|Fânul ține de cald: și fără foc, odihna e ca la foc.|Trei căpițe de fân la marginea miriștii. Ne îngropăm în ele până la gât și dormim mai bine ca acasă.
+sector_popas=gard_viu|lanuri|În dosul gardului viu|atac=0.5|Gardul viu ascunde tabăra: șansa unui atac scade la jumătate.|Un gard viu, des, desparte două miriști. Ne așezăm în dosul lui, la adăpost de vânt și de ochi.
 
 # drumul văzut de aproape (un clic pe indicator, cât merge grupul): deocamdată scenele de test ale drumurilor
 sector_teren=padure|Test_PadureDrum

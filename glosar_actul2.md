@@ -82,6 +82,8 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Locul de campare; Tabăra Kaiei | în pădurea de lângă sat; pe harta sectorului | - |
 | Magazinul, Cocioaba, Ieșirea, Camera mamei, Marginea satului | numele Actului 1 | - |
 | Podul de piatră, Podul ars, Poarta de piatră, Castelul de pe stâncă, Fortul Străjii, Turnul tăcut, Trecătoarea | pe harta Sectorului 7 | - |
+| Vadul | pe harta Sectorului 7, pe ocoliș | - |
+| Stâna de sub poartă, Muchia dealului | pe ocoliș: au panou, dar nu și card pe hartă | - |
 | Hanul de la drumul mare, Casa mesagerilor, Grajdurile regelui, Țarcul zimbracilor, Curtea boierului | locurile sătucului | curtea conacului |
 | Gardul cailor | lângă Grajdurile regelui (misiunea „Caii neliniștiți”) | gardul țarcului, țarcul cailor |
 | Tabla mesagerilor | pe peretele Casei mesagerilor | - |
@@ -136,6 +138,9 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Blană de lup, Piele de mistreț | prada din fiare, de vânzare | blăniță, piele de porc |
 | încredere | cât se încred tovarășii în Vale | - |
 | braț de lemne | cât arde focul o noapte | „1 lemne” |
+| „Popas: Sub stână” | numele taberei de diseară, când are unul: în capul panoului ei; în jurnal, „Noaptea a doua: Sub stână” | - |
+| Avem vreme, Zilele se scurtează, Zile numărate, Pe muchie de cuțit, Tobele se aud, Ultimele zile, Sub ziduri | treptele convoiului, după zilele rămase: în cardul plăcuței și în carte | - |
+| Ciuperci; hribi | merinde de pe marginea drumului: „Ciuperci” în rucsac, „hribi” în vorbe | - |
 | strajă | cine veghează noaptea, la tabără | pază |
 
 ## Lupta

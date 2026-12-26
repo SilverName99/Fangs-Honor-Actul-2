@@ -16,6 +16,7 @@ contur_crapatura|1058.62|35.92|1.0000
 contur_fort|1511.94|349.02|1.0000
 contur_turn_tacut|1640.00|183.99|1.0000
 contur_trecatoare|1683.01|412.95|1.0000
+contur_vad|649.09|481.96|1.0000
 fereastra_1|104.50|629.50|2.0000
 fereastra_2|125.50|626.00|2.0000
 fereastra_3|176.00|609.50|2.0000

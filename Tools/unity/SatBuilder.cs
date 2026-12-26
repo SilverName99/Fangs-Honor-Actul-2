@@ -24,7 +24,8 @@
 //         fundal_dupa=<sign of the story>|...    the background once the sign is set (FundalDupaSemn): sat_imagini.py
 //         makes its pictures from the patches in the rest of the line (the sector's map with the bridge free)
 //         the sector's map (Surse/Sector7/sector.txt): sector_ore=, sector_zi=, sector_start=, sector_loc=, sector_nod=,
-//         sector_drum= (described there) make its HartaSectorului: the places, the ways between them, the hours of walking
+//         sector_drum=, sector_popas= (described there) make its HartaSectorului: the places, the ways between them, the hours of
+//         walking, the named stops of the nights
 //   sound=<view>|<day>|<night or empty>|<volume>|<night volume>|<muffled 0..2>|<at night>|<layer or empty>|<layer volume>
 //         (a view with no sound line hears its zone's, a zone the map's)
 //   sound_hour=<view>|<audio>|<from>|<to>|<volume>|<muffled 0..2>   another sound between two hours (the first that holds)
@@ -1253,6 +1254,28 @@ public static class SatBuilder
                 hs.ghid.Add(g);
             }
             if (hs.bariere.Count > 0) log.Append($"{hs.bariere.Count} garrison(s) on the ways; ");
+            // the named stops (sector_popas=): each with a rule of the night the game knows (TreburiTabara.Popasul.cs)
+            foreach (var line in All(spec, "sector_popas"))
+            {
+                string[] reguli = { "lemne_foc", "straja", "straja_odihnita", "atac", "oblojire", "odihna", "adunat", "ratii", "apa", "lemne", "cald", "vede" }, terenuri = { "padure", "podis", "campie", "lanuri" };
+                var f = F(line);
+                if (f.Length < 6) throw new Exception("sector_popas needs 6 fields: " + line);
+                var p = new Calatoria.LocDePopas { id = f[0], nume = f[2], regula = f[3], rand = f[4], text = f[5] };
+                if (f[1].StartsWith("nod:"))
+                {
+                    var u = f[1].Split(':');
+                    if (!hs.drumuri.Any(d => d.de == u[1] || d.spre == u[1])) throw new Exception($"sector_popas {p.id}: no way of the map goes through {u[1]}");
+                    p.nod = u[1];
+                    p.inainte = P(u[2]);
+                    p.dupa = P(u[3]);
+                }
+                else p.teren = terenuri.Contains(f[1]) ? f[1] : throw new Exception($"sector_popas {p.id}: no such land {f[1]}");
+                foreach (var r in p.regula.Split(';'))
+                    if (!reguli.Contains(r.Split('=')[0].Trim()) || !r.Contains("=")) throw new Exception($"sector_popas {p.id}: no such rule {r}");
+                if (hs.popasuriCuNume.Any(x => x.id == p.id)) throw new Exception("sector_popas: twice " + p.id);
+                hs.popasuriCuNume.Add(p);
+            }
+            if (hs.popasuriCuNume.Count > 0) log.Append($"{hs.popasuriCuNume.Count} named stops; ");
             // the night's camp: the pictures (forest, open land; the fire burning and out) and its sound
             if (spec.TryGetValue("sector_tabara", out var tb))
             {
@@ -1332,12 +1355,17 @@ public static class SatBuilder
                 foreach (var line in All(e, "eveniment"))
                 {
                     var f = F(line);
+                    // a place's own moment (nod:castel_poarta) stands at a node of the map's ways
+                    if (f[1].StartsWith("nod:") && !hs.drumuri.Any(d => "nod:" + d.de == f[1] || "nod:" + d.spre == f[1])) throw new Exception($"event {f[0]}: no way of the map goes through {f[1]}");
                     hs.evenimente.Add(new Calatoria.Eveniment { id = f[0], unde = f[1], titlu = f[2], text = f[3] });
                 }
                 foreach (var line in All(e, "optiune"))
                 {
                     var f = F(line);
                     var evm = hs.evenimente.Find(x => x.id == f[0]) ?? throw new Exception("option for no event " + f[0]);
+                    // to stay the night at a place: at one of the named stops
+                    foreach (var ef in f[4].Split(';'))
+                        if (ef.Trim().StartsWith("popas=") && !hs.popasuriCuNume.Any(x => x.id == ef.Trim().Substring(6))) throw new Exception($"option of {f[0]}: no named stop {ef}");
                     evm.optiuni.Add(new Calatoria.Optiune { text = f[1], cine = f[2], cere = f[3], efecte = f[4], urmare = f.Length > 5 ? f[5] : "", jurnal = f.Length > 6 ? f[6] : "" });
                 }
                 foreach (var line in All(e, "sfat"))

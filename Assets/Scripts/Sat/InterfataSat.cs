@@ -534,10 +534,11 @@ namespace FangsHonor.Sat
         /// <summary>A short message in the card at the mouse (it can't be entered, it comes later), for as long as it takes
         /// to read it: longer for a longer one. For its first moments (1.8 s, as long as every message stayed until
         /// now) nothing takes the card from it; after that it stays, but what comes under the mouse may have the card.
-        /// What changes the group's state is not said here but in <see cref="Veste"/>, which stays until it is read.</summary>
-        public void Mesaj(string titlu, string text)
+        /// What changes the group's state is not said here but in <see cref="Veste"/>, which stays until it is read.
+        /// <paramref name="deasupra"/>: a panel it stays above, instead of beside the mouse.</summary>
+        public void Mesaj(string titlu, string text, RectTransform deasupra = null)
         {
-            Fisa(titlu, text);
+            Fisa(titlu, text, deasupra);
             m_FisaLoc = true;   // about a place (on the big map: at the left, as its card)
             m_Mesaj = CatSta(titlu, text);
             m_MesajTine = Mathf.Min(m_Mesaj, k_MesajTine);
@@ -636,7 +637,7 @@ namespace FangsHonor.Sat
                 m.viata = Mathf.Min(m.ViataMax, m.viata + Mathf.RoundToInt(ore * k_ViataPeOra));
                 if (ore >= k_OreOdihna) m.Odihnit(trezire);
             }
-            Mesaj("Dormi", $"Ai dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. Convoiul orcilor mai are cam {HartaSectorului.Cate(FangsHonor.Lupta.Grupul.ZileConvoi(trezire), "zi", "zile")}.");
+            Mesaj("Dormi", $"Ai dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. {Convoiul.MaiAre(trezire)}.");
             mz.AvanseazaOra(ore, Mathf.Clamp(ore * 0.25f, 1f, 3f));
             if (panaDimineata) ZiuaDupaSomn();
             Salvare.Acum("slept");
@@ -757,6 +758,7 @@ namespace FangsHonor.Sat
             VeziDeLuat();
             VeziZiua();
             if (m_Semne != null && m_FisaSus && !AreMesaj) m_Semne.TineFisa();
+            Convoiul.Vezi(this);
             var k = UnityEngine.InputSystem.Keyboard.current;
             if (k == null) return;
             // I and C: not over a talk, the chest or a small panel (as in Act 1). Opened over a talk, the window took

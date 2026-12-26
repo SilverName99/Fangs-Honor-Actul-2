@@ -10,14 +10,14 @@
 # Formatul (un text e ales după stare: primul care ține; gol la <când> = oricând):
 #   misiune=<id>|<titlul>|<despre ce e>|<1 = principală>|<capitolul, sau omul și locul>
 #   pas=<misiune>|<ce e de făcut>|<semnele care îl bifează, toate>|<id>|<doar când: altfel pasul nu există>
-#     semnele @plecat (pe drum spre Rast sau mai departe), @merge (chiar acum pe drum spre Rast sau spre pod), @departe (nu în Baum: pe drum sau oprit în alt loc) și @ratii (rații cât cere drumul mare) sunt stări ale jocului
+#     semnele @plecat (pe drum spre Rast sau mai departe), @merge (chiar acum pe drum spre Rast sau spre pod), @departe (nu în Baum: pe drum sau oprit în alt loc), @ratii (rații cât cere drumul mare) și @convoi_ajuns (convoiului i s-au terminat zilele) sunt stări ale jocului
 #   acum= / facut= / sfat= / ajutor= / unde= / cine=<misiune>/<pas>|<când>|<textul>
 #     acum: pasul, cât e de făcut; facut: după; sfat: sub el, în carte; ajutor: vorba jocului; unde: pe pergamentul de sub
 #     monede; cine: omul la care duce acum (semnul de peste el)
 #   despre= / ramas= / ales= / incheiere=<misiune>|<când>|<textul>
 # Când: ca la dialoguri (semn=, fara=, azi=, fara_azi=, ora=, grup=, fara_grup=), plus zile=<semn>:<câte zile au trecut>,
 #   stare=@ratii și fara_stare=@ratii.
-# Locuri de umplut: {ratii}, {trebuie} (pe drumul mare), {ocolis}, {convoi}.
+# Locuri de umplut: {ratii}, {trebuie} (pe drumul mare), {ocolis}, {convoi} (zilele lui), {treapta} (numele treptei la care a ajuns).
 # Un pas se bifează o singură dată și rămâne bifat; la „Drumul”, un pas făcut îi bifează și pe cei de dinainte. Un capitol
 # începe când se încheie cel dinainte.
 
@@ -110,7 +110,10 @@ unde=drum4/boier||Ne primește de la 8 la 20.
 cine=drum4/boier||boier
 
 pas=drum4|Ajungem la Altaris înaintea convoiului.|ajuns_altaris|altaris
-sfat=drum4/altaris||Convoiul mai are cam {convoi}.
+acum=drum4/altaris|stare=@convoi_ajuns|Ajungem la Altaris. Convoiul a ajuns înaintea noastră.
+sfat=drum4/altaris|stare=@convoi_ajuns|După socoteala zilelor, asediul a început. Mergem oricum: cineva trebuie să le spună ce am văzut.
+sfat=drum4/altaris||Convoiul mai are cam {convoi}. {treapta}.
+unde=drum4/altaris|stare=@convoi_ajuns|Mergem oricum, pe drumul mare, spre apus.
 unde=drum4/altaris||Din Rast, pe drumul mare, spre apus.
 
 # ======================================================================== Pe lângă drum

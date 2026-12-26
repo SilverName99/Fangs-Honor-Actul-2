@@ -12,20 +12,10 @@ namespace FangsHonor.Interfata
     /// about how many days it still has to Altaris, and six diamonds, one more lit at each step of its way (at 50, 40,
     /// 30, 20 and 10 days). Under the mouse, a parchment card: the step by its name, and its days as a strip, how many of
     /// them the group's own road takes and how many are left to spare. The same on the map, in the village, on the road.
-    /// The step's names and the days the group's road takes are PROVISIONAL (proposed by Claude); when the convoy's own
-    /// class comes (step C3: Convoiul), they are to be read from there.
+    /// Its steps, the days of the group's road and the words are the convoy's own (Sat/Convoiul.cs).
     /// </summary>
     public class PlacaConvoiului : MonoBehaviour
     {
-        /// <summary>The steps of the convoy's way: from how many days left on, and how each is called.</summary>
-        static readonly (int de, string nume)[] k_Trepte =
-        {
-            (60, "Avem vreme"), (50, "Zilele se scurtează"), (40, "Zile numărate"), (30, "Pe muchie de cuțit"), (20, "Tobele se aud"), (10, "Ultimele zile"),
-        };
-
-        // how many days the group's road to Altaris takes: from the hamlet, riding; before it, the two ways there
-        const int k_ZileCalare = 26, k_ZilePrinPod = 4, k_ZilePeOcolis = 10;
-
         TemaInterfata m_Tema;
         MomentulZilei m_Timp;
         RectTransform m_Root, m_Placa, m_Fisa;
@@ -37,23 +27,6 @@ namespace FangsHonor.Interfata
         static Color Galben => new Color(0.55f, 0.29f, 0.03f);
         static Color Rosu => Pergament.Rosu;
         static Color Crem => Pergament.MaroStins;
-
-        /// <summary>The step (0..5) the convoy is at with so many days left.</summary>
-        static int Treapta(int zile)
-        {
-            int t = 0;
-            while (t + 1 < k_Trepte.Length && zile <= k_Trepte[t + 1].de) t++;
-            return t;
-        }
-
-        /// <summary>How many days the group still needs to Altaris: from the hamlet on, riding; from before it, also the
-        /// way there (by the detour while the garrison holds the bridge).</summary>
-        static int ZileGrup =>
-            Povestea.Are("ajuns_satuc") ? k_ZileCalare : k_ZileCalare + (Povestea.Are("pod_liber") ? k_ZilePrinPod : k_ZilePeOcolis);
-
-        /// <summary>With so many days left to the convoy on reaching the hamlet, the group no longer gets to Altaris
-        /// before it (elsewhere: not said).</summary>
-        public static bool PreaPutine(int zile, string loc) => loc == "satuc" && zile < k_ZileCalare;
 
         /// <summary>The plate, its right end at (<paramref name="dreapta"/>, <paramref name="sus"/>) from the top right
         /// corner of <paramref name="parinte"/> (a whole-screen object).</summary>
@@ -98,13 +71,13 @@ namespace FangsHonor.Interfata
             if (z == m_Aratate) return;
             m_Aratate = z;
             string crem = ColorUtility.ToHtmlStringRGB(Crem);
+            int treapta = Convoiul.Treapta(z);
             m_Text.text = z > 0 ? $"~{z} <size=72%><color=#{crem}>{HartaSectorului.Unitatea(z, "zi", "zile")}</color></size>" : "a ajuns";
-            m_Text.color = z <= 0 ? Crem : z < 30 ? Rosu : z < 40 ? Galben : Auriu;
+            m_Text.color = z <= 0 ? Crem : treapta >= 3 ? Rosu : treapta == 2 ? Galben : Auriu;   // (from its third step on, from the fourth)
             // as long as what is on it: the days, then the six steps
             float w = m_Text.GetPreferredValues(m_Text.text, 1000f, 50f).x + 1f, x = 80f;
             Ui.Pune(m_Text.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(w, 44f), new Vector2(x, 1f));
             x += w + 14f;
-            int treapta = Treapta(z);
             for (int i = 0; i < m_Romburi.Length; i++)
             {
                 m_Romburi[i].color = i <= treapta ? Color.white : new Color(0.33f, 0.25f, 0.17f, 0.55f);
@@ -126,8 +99,8 @@ namespace FangsHonor.Interfata
         void Arata()
         {
             Ascunde();
-            int z = Mathf.Max(0, m_Aratate), drum = ZileGrup, rezerva = z - drum;
-            const float lat = 440f, px = 30f, w = lat - 2f * px;
+            int z = Mathf.Max(0, m_Aratate), drum = Convoiul.ZileGrup, rezerva = z - drum, treapta = Convoiul.Treapta(z);
+            const float lat = 460f, px = 30f, w = lat - 2f * px;
             var f = Pergament.Foaie("Fisa convoiului", m_Root, 2.2f);
             f.raycastTarget = false;
             m_Fisa = f.rectTransform;
@@ -135,11 +108,10 @@ namespace FangsHonor.Interfata
             Ui.Pune(m_Fisa, Vector2.one, Vector2.one, new Vector2(lat, 200f), new Vector2(m_Placa.anchoredPosition.x, m_Placa.anchoredPosition.y - 56f));
             m_Fisa.SetAsLastSibling();
 
-            int treapta = Treapta(z);
             var titlu = Pergament.Scrie(m_Fisa, m_Tema, "Titlu", "Convoiul orcilor", 20f, Pergament.Maro, Pergament.Litera.Groasa, px, 26f, w, 26f);
             titlu.textWrappingMode = TextWrappingModes.NoWrap;
-            string pas = z > 0 ? $"{k_Trepte[treapta].nume} ({treapta + 1} din {k_Trepte.Length})" : "Sub ziduri";
-            Pergament.Scrie(m_Fisa, m_Tema, "Treapta", pas, 15f, z < 40 ? Pergament.Rosu : Pergament.MaroStins, Pergament.Litera.Inclinata, px, 30f, w - (z > 0 ? 34f : 0f), 22f, TextAlignmentOptions.TopRight);
+            string pas = Convoiul.k_Trepte[treapta].nume + (z > 0 ? $" ({treapta + 1} din {m_Romburi.Length})" : "");
+            Pergament.Scrie(m_Fisa, m_Tema, "Treapta", pas, 15f, treapta >= 2 ? Pergament.Rosu : Pergament.MaroStins, Pergament.Litera.Inclinata, px, 30f, w - (z > 0 ? 34f : 0f), 22f, TextAlignmentOptions.TopRight);
 
             float y = 58f;
             if (z > 0)
@@ -149,16 +121,16 @@ namespace FangsHonor.Interfata
                 var rama = Ui.Imagine("Rama", m_Fisa, null, new Color(0.23f, 0.14f, 0.07f));
                 Ui.Pune(rama.rectTransform, Vector2.up, Vector2.up, new Vector2(lung + 4f, 28f), new Vector2(px - 2f, -y + 2f));
                 Felie(px, y, drumPx, new Color(0.62f, 0.42f, 0.2f), rezerva < 0 ? $"drumul nostru: ~{drum}" : $"drumul: ~{Zile(drum)}");
-                if (rezerva > 0) Felie(px + drumPx, y, lung - drumPx, new Color(0.36f, 0.5f, 0.24f), lung - drumPx > 148f ? $"rezerva: ~{Zile(rezerva)}" : lung - drumPx > 90f ? $"rezerva: ~{rezerva}" : lung - drumPx > 34f ? $"~{rezerva}" : "");
+                if (rezerva > 0) Felie(px + drumPx, y, lung - drumPx, new Color(0.36f, 0.5f, 0.24f), lung - drumPx > 148f ? $"rezerva: ~{Zile(rezerva)}" : lung - drumPx > 102f ? $"rezerva: ~{rezerva}" : lung - drumPx > 34f ? $"~{rezerva}" : "");
                 var steag = Ui.Imagine("Steag", m_Fisa, Pictograme.Steag, Pergament.Rosu);
                 steag.preserveAspect = true;
                 Ui.Pune(steag.rectTransform, Vector2.up, Vector2.zero, new Vector2(44f, 48f), new Vector2(px + lung - 9f, -y - 26f));
                 y += 34f;
             }
-            string text = z <= 0 ? "Convoiul orcilor a ajuns sub zidurile Altarisului."
-                : "Cam câte zile mai are convoiul orcilor până la Altaris. "
-                  + (rezerva > 0 ? $"Grupului îi trebuie cam {Zile(drum)} de drum: ajunge cu vreo {(rezerva == 1 ? "zi" : Zile(rezerva))} înaintea lui."
-                     : Pergament.In(Pergament.Rosu, $"Grupului îi trebuie cam {Zile(drum)} de drum: nu mai ajunge înaintea lui."));
+            string ajunge = Convoiul.Ajunge(z, out bool tarziu);
+            string text = z <= 0 ? Convoiul.AAjuns + ". Grupul merge mai departe."
+                : "Cam câte zile mai are convoiul orcilor până la Altaris. " + (tarziu ? Pergament.In(Pergament.Rosu, ajunge) : ajunge)
+                  + (Convoiul.Intarziat is { } fapte ? " " + fapte : "");
             text = Pergament.Legat(text);
             var t = Pergament.Scrie(m_Fisa, m_Tema, "Text", text, 15.5f, Pergament.Maro, Pergament.Litera.Dreapta, px, y, w, 80f);
             float h = t.GetPreferredValues(text, w, 400f).y + 2f;

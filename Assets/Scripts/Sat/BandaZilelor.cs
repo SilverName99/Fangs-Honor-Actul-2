@@ -31,6 +31,8 @@ namespace FangsHonor.Sat
         float m_PeOra;
         readonly List<(float ore, CanvasGroup cort)> m_Corturi = new List<(float, CanvasGroup)>();
         readonly List<(float x, float jumatate, TextMeshProUGUI text)> m_Zile = new List<(float, float, TextMeshProUGUI)>();
+        readonly List<RectTransform> m_Vazute = new List<RectTransform>();   // what is known of the road ahead
+        string m_Stiute;
 
         public RectTransform Rt => m_Rt;
 
@@ -62,6 +64,7 @@ namespace FangsHonor.Sat
         /// <paramref name="cort"/>: how large the tents are, over the strip.</summary>
         public void Arata(HartaSectorului.Plan p, float peOra, float inaltime, float cort, float oreSabii = -1f, bool cuvinte = true)
         {
+            FaraVazute();
             foreach (Transform c in m_Rt) Destroy(c.gameObject);
             m_Corturi.Clear();
             m_Zile.Clear();
@@ -144,8 +147,59 @@ namespace FangsHonor.Sat
             m_Trecut.sizeDelta = new Vector2(ore * m_PeOra, m_Trecut.sizeDelta.y);
             m_Grup.anchoredPosition = new Vector2(ore * m_PeOra, 0f);
             foreach (var (la, cort) in m_Corturi) cort.alpha = la <= ore + 0.01f ? 0.4f : 1f;
-            // (the number of a day hides while the mark passes over it)
-            foreach (var (x, jumatate, text) in m_Zile) text.enabled = Mathf.Abs(ore * m_PeOra - x) > jumatate + m_Grup.sizeDelta.x / 2f;
+            // (the number of a day hides while the mark passes over it, and where the disc of what comes that day stands)
+            foreach (var (x, jumatate, text) in m_Zile)
+                text.enabled = Mathf.Abs(ore * m_PeOra - x) > jumatate + m_Grup.sizeDelta.x / 2f
+                    && !m_Vazute.Exists(v => v.pivot.x == 0.5f && Mathf.Abs(v.anchoredPosition.x - x) < jumatate + v.sizeDelta.x / 2f);
+        }
+
+        /// <summary>What is known of the road ahead (step C3; HartaSectorului.CeSeStie), with the card it has on the map: a disc
+        /// where what was seen will come, a green edge under the piece of a day seen clear.</summary>
+        public void Vazute(List<(float de, float pana, Sprite icon, string titlu, string text)> stiute, InterfataSat ui)
+        {
+            if (m_Trecut == null) return;
+            string ce = string.Join("|", stiute.Select(s => $"{s.de:0.0}-{s.pana:0.0} {s.titlu} {s.text}"));
+            if (ce == m_Stiute) return;
+            FaraVazute();
+            m_Stiute = ce;
+            float h = m_Rt.sizeDelta.y;
+            foreach (var s in stiute)
+            {
+                RectTransform rt;
+                if (s.icon != null)
+                {
+                    rt = Pergament.Semn("Știut pe bandă", m_Rt, h + 6f, new Color(0.24f, 0.14f, 0.07f), s.icon, Color.white, 0.1f).rectTransform;
+                    var inel = Ui.Imagine("Inel", rt, m_Tema.inelAur != null ? m_Tema.inelAur : Pergament.Forme.inel, new Color(1f, 0.84f, 0.5f));
+                    inel.raycastTarget = false;
+                    Ui.Umple(inel.rectTransform, -1.5f, -1.5f);
+                    Ui.Pune(rt, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), rt.sizeDelta, new Vector2(s.de * m_PeOra, 0f));   // (over the group's mark, near the end)
+                }
+                else
+                {
+                    // the whole piece takes the mouse; what is walked of it darkens with the rest
+                    rt = Bucata("Zi liberă", s.de * m_PeOra, (s.pana - s.de) * m_PeOra, h, Color.clear);
+                    var dunga = Ui.Imagine("Dunga", rt, null, new Color(0.55f, 0.95f, 0.45f));
+                    dunga.raycastTarget = false;
+                    Ui.Pune(dunga.rectTransform, Vector2.zero, Vector2.zero, new Vector2(rt.sizeDelta.x, 5f), Vector2.zero);
+                    rt.SetSiblingIndex(m_Trecut.GetSiblingIndex());
+                }
+                rt.GetComponent<Image>().raycastTarget = true;
+                var lm = LaMouse.Pe(rt.gameObject);
+                lm.intra += () => ui.Fisa(s.titlu, s.text, (RectTransform)m_Rt.parent);   // (over the road's band, as its buttons' cards)
+                lm.iese += () => ui.Fisa(null, null);
+                m_Vazute.Add(rt);
+            }
+        }
+
+        void FaraVazute()
+        {
+            foreach (var v in m_Vazute)
+            {
+                v.gameObject.SetActive(false);   // (its card leaves with it)
+                Destroy(v.gameObject);
+            }
+            m_Vazute.Clear();
+            m_Stiute = null;
         }
 
         // a plain piece of the strip, from its top

@@ -121,7 +121,7 @@ namespace FangsHonor.Sat
             if (c == null) return l;
             // (on the way: where to; held at a barrier, or by a short walk with nothing to tell: only where from)
             var plan = Calatoria.Plan;
-            string spre = plan?.spre.nume;
+            string spre = plan?.spre.FaraArticol;
             l.Add(new Capitol
             {
                 deLa = c.deLaNume, la = spre, titlu = spre == null ? $"De la {c.deLaNume}" : spre == c.deLaNume ? $"Înapoi la {spre}" : $"De la {c.deLaNume} spre {spre}",
@@ -151,7 +151,7 @@ namespace FangsHonor.Sat
             int bani = Grupul.Monede - c.monede;
             if (bani != 0) r.Add((Fel.Monede, $"Monede: {Grupul.Monede} ({(bani > 0 ? "+" : "−")}{Mathf.Abs(bani)} pe drum)."));
             int z = Grupul.ZileConvoi(1 + Mathf.FloorToInt(ora / 24f));
-            r.Add((Fel.Convoi, z > 0 ? $"Convoiul orcilor: cam {HartaSectorului.Cate(z, "zi", "zile")} până la Altaris." : "Convoiul orcilor a ajuns sub zidurile Altarisului."));
+            r.Add((Fel.Convoi, z > 0 ? $"Convoiul orcilor: cam {HartaSectorului.Cate(z, "zi", "zile")} până la Altaris." : Convoiul.AAjuns + "."));
             return r;
         }
 

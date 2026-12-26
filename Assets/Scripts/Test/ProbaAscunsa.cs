@@ -814,6 +814,7 @@ namespace FangsHonor.Test
             Joc.DeLaInceput();
             foreach (var cine in new[] { "Fratele Elian", "Finn" }) Grupul.Adauga(cine);
             Povestea.Pune(InterfataSat.SemnHartaSectorului);
+            Povestea.Pune(Calatoria.SemnLoc("loc_copac"));   // (the big tree, an hour out of Baum, stops them only the first time)
             SatNavigare.Cerut = "sector";
             SceneManager.LoadScene(Joc.ScenaInceputului);
             yield return Asteapta(Joc.ScenaInceputului, 60);
@@ -876,6 +877,15 @@ namespace FangsHonor.Test
             Calatoria.Reprogrameaza(mz.OraTotala);
             float pana = Time.realtimeSinceStartup + 10f;
             while (!TaberaNoptii.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
+            // (a stop with a name says first, over the camp, what it is and what it gives)
+            pana = Time.realtimeSinceStartup + 3f;
+            while (PanouMic.Deschis == null && Time.realtimeSinceStartup < pana) yield return null;
+            if (PanouMic.Deschis != null)
+            {
+                yield return Cadre(40);
+                yield return Captura("popas");
+                yield return Apasa(Key.Enter);
+            }
             yield return Cadre(80);
             var om = FindObjectsByType<RectTransform>(FindObjectsSortMode.None).FirstOrDefault(r => r.name == "Om Finn");
             if (om == null)
@@ -893,12 +903,12 @@ namespace FangsHonor.Test
             yield return Captura("tabara");
             Judeca("the night's camp", !ales ? "a click on Finn did not choose him" : !Scris("cruță rații") ? "a click on his chore did not give it to him" : null);
 
-            // (no wolves tonight: with nobody on watch in the forest they come one night in five, so chance begins from where its next
-            // throws are all above that)
+            // (no wolves tonight: with nobody on watch in the forest they come one night in five, by fresh tracks almost one in three, so
+            // chance begins from where its next throws are all above that)
             for (int samanta = 1, bune = 0; bune < 24; samanta++)
             {
                 UnityEngine.Random.InitState(samanta);
-                for (bune = 0; bune < 24 && UnityEngine.Random.value > 0.25f;) bune++;
+                for (bune = 0; bune < 24 && UnityEngine.Random.value > 0.35f;) bune++;
                 UnityEngine.Random.InitState(samanta);
             }
             foreach (var (titlu, nume) in new[] { ("Seara", "tabara_seara"), ("Noaptea", "tabara_noaptea"), ("Dimineața", "tabara_zorii") })

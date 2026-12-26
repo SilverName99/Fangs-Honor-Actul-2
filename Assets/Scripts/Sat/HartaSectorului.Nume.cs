@@ -110,6 +110,9 @@ namespace FangsHonor.Sat
             var puncte = new List<Vector2>();  // what it had better not
             foreach (var r in m_Popasuri.Concat(m_PopasuriAlte))
                 if (r.gameObject.activeSelf) oprit.Add(new Rect(r.anchoredPosition.x - 25f, -r.anchoredPosition.y - 25f, 56f, 54f));
+            foreach (var s in m_Flacari.Concat(m_Vazute))
+                if (s.rt.gameObject.activeSelf)
+                    oprit.Add(new Rect(s.rt.anchoredPosition.x - s.rt.sizeDelta.x / 2f - 2f, -s.rt.anchoredPosition.y - s.rt.sizeDelta.y / 2f - 2f, s.rt.sizeDelta.x + 4f, s.rt.sizeDelta.y + 4f));
             foreach (var d in m_Puncte.Concat(m_PuncteAlte))
                 if (d.gameObject.activeSelf) puncte.Add(new Vector2(d.rectTransform.anchoredPosition.x, -d.rectTransform.anchoredPosition.y));
             if (!InMers) oprit.Add(new Rect(m_Grup.x - 36f, m_Grup.y - 98f, 92f, 104f));   // the marker, and how the group goes beside it

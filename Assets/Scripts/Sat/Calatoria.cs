@@ -100,9 +100,6 @@ namespace FangsHonor.Sat
             Rezultat = Fortat = null;
             s_ZiuaUltimului = -1;
             s_Ultimul = s_Revenire = null;
-            s_Prevazut = null;
-            s_PrevazutZiua = s_Liber = -1;
-            s_PrevazutMers = 0f;
             s_Noaptea = s_Surprinsi = Mars = Reluat = false;
             s_SemnVictorie = s_TextVictorie = s_TextInfrangere = s_CuCine = null;
             s_Prada = null;
@@ -144,8 +141,8 @@ namespace FangsHonor.Sat
             Misiunile.Prinde(null);                // under the coins, the main road's step again: a side one's is left behind
             Mers = 0f;
             Popas = 0;
-            s_Prevazut = null;
-            s_PrevazutZiua = s_Liber = -1;
+            UitaVazute();
+            PopasuriNoi();
             Mars = s_TabaraCeruta = false;
         }
 
@@ -175,7 +172,7 @@ namespace FangsHonor.Sat
                 m.obositPanaInZiua = 2 + Mathf.FloorToInt(acum / 24f);   // tomorrow
             }
             Reprogrameaza(acum);
-            JurnalulDrumului.Scrie($"Nu ne-am mai oprit la asfințit: am mers pe întuneric, spre {Plan.spre.nume}.");
+            JurnalulDrumului.Scrie($"Nu ne-am mai oprit la asfințit: am mers pe întuneric, spre {Plan.spre.FaraArticol}.");
         }
 
         /// <summary>Walks up to <paramref name="ore"/> hours, not past tonight's stop; how many were walked.</summary>
@@ -199,59 +196,19 @@ namespace FangsHonor.Sat
             if (Plan != null) Popas++;   // (the camp at the garrison's bridge is no stop of a way)
             s_TabaraCeruta = false;
             Etapa.Noapte(cat);
+            SeaTrecut();
             return cat;
-        }
-
-        // ---------------------------------------------------------------- tomorrow, foreseen at the camp
-
-        /// <summary>Tomorrow's event, foreseen tonight (Finn's Iscoada, Kaia's Citește urmele): it will come, after
-        /// <see cref="s_PrevazutMers"/> hours of walking; until then nothing else comes that day.</summary>
-        [Salvat] static string s_Prevazut;
-        [Salvat] static int s_PrevazutZiua = -1, s_Liber = -1;
-        [Salvat] static float s_PrevazutMers;
-
-        /// <summary>
-        /// What waits on the road on day <paramref name="ziua"/> (tomorrow), decided now so that what was seen comes
-        /// true: an event (it will come that day), or null when the road is clear (nothing comes that day).
-        /// </summary>
-        public static Eveniment Prevede(int ziua)
-        {
-            if (Plan == null) return null;
-            if (s_Prevazut != null && s_PrevazutZiua == ziua) return Evenimente.Find(e => e.id == s_Prevazut);
-            if (s_Liber == ziua) return null;
-            // the tutorial's next event first, when its turn comes tomorrow: at the hour it would come anyway
-            for (float m = Mers + k_OreGhid; m <= Mathf.Min(Mers + 12f, Plan.oreMers - 1f); m += 0.25f)
-            {
-                var g = DinGhid(ZiuaDrumului(ziua), m);
-                if (g == null) continue;
-                s_Prevazut = g.id;
-                s_PrevazutZiua = ziua;
-                s_PrevazutMers = m;
-                return g;
-            }
-            float maine = Mathf.Min(Plan.oreMers, Mers + 6f);
-            var t = Plan.TerenLa(maine / Mathf.Max(0.01f, Plan.oreMers));
-            var posibile = LaIntamplare(t);
-            if (posibile.Count > 1) posibile.RemoveAll(e => e.id == s_Ultimul);
-            // about as likely as on any day of walking (one at most), none when the way ends early tomorrow
-            if (posibile.Count == 0 || Plan.oreMers - Mers < 3f || Random.value > Mathf.Clamp01(Sansa * 12f))
-            {
-                s_Liber = ziua;
-                return null;
-            }
-            var ales = posibile[Random.Range(0, posibile.Count)];
-            s_Prevazut = ales.id;
-            s_PrevazutZiua = ziua;
-            s_PrevazutMers = Mathf.Min(Mers + Random.Range(2f, 8f), Plan.oreMers - 1.5f);
-            return ales;
         }
 
         /// <summary>The beasts an event sends against the group ("Lup cenușiu"), or none.</summary>
         public static bool CuFiare(Eveniment e) => e != null && e.optiuni.Any(o => !string.IsNullOrEmpty(o.efecte) && o.efecte.Contains("lupta="));
 
+        /// <summary>With so little left at dusk (hours of walking) nobody camps: they walk on to the end.</summary>
+        public const float LaPoarta = 0.1f;
+
         /// <summary>
         /// The night's stops of the rest of the way, anew from the hour <paramref name="acum"/> (time lost on the road,
-        /// a fight): the group camps when the evening comes, wherever it is then.
+        /// a fight): the group camps when the evening comes, wherever it is then, or at the named stop just ahead (Trage).
         /// </summary>
         public static void Reprogrameaza(float acum)
         {
@@ -268,9 +225,19 @@ namespace FangsHonor.Sat
             while (rest > 0.0001f)
             {
                 float panaSeara = Mathf.Floor(t / 24f) * 24f + p.seara - t;
-                if (Mathf.Repeat(t, 24f) < p.plecare) panaSeara = -1f;   // before dawn: still the night
+                // before dawn: still the night (the last minute before it is dawn already: a way begun then, for which the map
+                // doesn't wait, had its first camp in the very place it set out from)
+                if (Mathf.Repeat(t, 24f) < p.plecare - 0.02f) panaSeara = -1f;
+                if (rest <= panaSeara + LaPoarta)
+                {
+                    t += rest;
+                    break;
+                }
                 if (panaSeara <= 0.0001f)
                 {
+                    // evening already (an event late in the day, another scene): still on to the named stop just ahead, but not so
+                    // late that the night goes past midnight
+                    if (Mathf.Repeat(t, 24f) >= p.plecare && Mathf.Repeat(t, 24f) <= p.seara + 2f) Trage(p, ref mers, ref rest);
                     p.popasuri.Add(mers);
                     t = Mathf.Repeat(t, 24f) < p.plecare ? Mathf.Floor(t / 24f) * 24f + p.plecare : Zori(t);
                     continue;
@@ -281,6 +248,7 @@ namespace FangsHonor.Sat
                 rest -= d;
                 if (rest > 0.0001f)
                 {
+                    Trage(p, ref mers, ref rest);
                     p.popasuri.Add(mers);
                     t = Zori(t);
                 }
@@ -307,11 +275,12 @@ namespace FangsHonor.Sat
         [Uitat("only until that camp: nothing is saved in between")] static bool s_TabaraCeruta;
 
         /// <summary>When <paramref name="ore"/> hours of walking are done, set out at <paramref name="acum"/>, with a camp each
-        /// evening on the way; and how many camps.</summary>
-        public static (float sosire, int nopti) Socoteste(float ore, float acum)
+        /// evening on the way; and how many camps. What is left of the way under way (<paramref name="restul"/>) has its named
+        /// stops, to which the group still walks at dusk.</summary>
+        public static (float sosire, int nopti) Socoteste(float ore, float acum, bool restul = false)
         {
             float plecare = Plan != null ? Plan.plecare : 7f, seara = Plan != null ? Plan.seara : 19f;
-            float t = acum, ora = Mathf.Repeat(t, 24f), rest = ore;
+            float t = acum, ora = Mathf.Repeat(t, 24f), rest = ore, mers = Mers;
             int nopti = 0;
             if (ora >= seara - 0.001f || ora < plecare)
             {
@@ -321,8 +290,10 @@ namespace FangsHonor.Sat
             while (true)
             {
                 float azi = Mathf.Floor(t / 24f) * 24f + seara - t;
-                if (rest <= azi) return (t + rest, nopti);
+                if (rest <= azi + LaPoarta) return (t + rest, nopti);
                 rest -= azi;
+                mers += azi;
+                if (restul && Plan != null) Trage(Plan, ref mers, ref rest);
                 nopti++;
                 t = Mathf.Floor(t / 24f) * 24f + 24f + plecare;
             }
@@ -343,9 +314,11 @@ namespace FangsHonor.Sat
         {
             if (Plan == null) return;
             HartaSectorului.LoculGrupului = Plan.spre.id;
-            JurnalulDrumului.Scrie($"Am ajuns la {Plan.spre.nume}.");
+            JurnalulDrumului.Scrie($"Am ajuns la {Plan.spre.FaraArticol}.");
             Plan = null;
             Mars = false;
+            UitaVazute();
+            PopasuriNoi();
         }
 
         /// <summary>Goes to another scene, keeping the hour and the weather. The hour handed over is the one the clock
@@ -439,7 +412,8 @@ namespace FangsHonor.Sat
         }
 
         /// <summary>After walking <paramref name="ore"/> hours on day <paramref name="ziua"/>: something happens now (null = no).
-        /// At most once a day, not in the first hour and a half of the way nor in its last hour.</summary>
+        /// At most once a day, not in the first hour and a half of the way nor in its last hour. A place the group comes to for
+        /// the first time has its own, beside the day's (Calatoria.Locuri.cs).</summary>
         public static Eveniment Poate(float ore, int ziua)
         {
             if (Fortat != null && Plan != null)
@@ -449,19 +423,10 @@ namespace FangsHonor.Sat
                 if (f != null) return Vine(f, ziua, false);
             }
             if (Mars) return null;   // after dark nothing comes: the hour written on the choice is kept
-            // what was foreseen at the camp comes, when its hour comes; until then (and on a day seen clear), nothing
-            if (s_Prevazut != null && Plan != null)
-            {
-                if (ziua > s_PrevazutZiua) s_Prevazut = null;   // a day went by without it (a fight, back on the map)
-                else if (ziua == s_PrevazutZiua)
-                {
-                    if (Mers < s_PrevazutMers) return null;
-                    var p = Evenimente.Find(e => e.id == s_Prevazut);
-                    s_Prevazut = null;
-                    return Vine(p, ziua);
-                }
-            }
-            if (ziua == s_Liber) return null;   // seen clear last evening: the tutorial's events wait too, they are not lost
+            var loc = LocAtins(ore);
+            if (loc != null) return loc;
+            // what was seen ahead for today comes when its hour comes; until then (and on a day seen clear), nothing
+            if (VazutDinainte(ziua, out var vazut)) return vazut;
             // the tutorial's events (both ways teach the events and the fight), one after another: each at the first
             // chance on its day of the way or after it, once three hours are walked that day, before any other event;
             // one already seen doesn't come again on the next way
@@ -500,19 +465,22 @@ namespace FangsHonor.Sat
 
         static bool PeTeren(Eveniment e, string teren) => e.unde == "*" || e.unde.Split(',').Select(x => x.Trim()).Contains(teren);
 
-        // what may come by chance on a land: not the tutorial's own events of this way, which come once, in their turn
+        // what may come by chance on a land: not the tutorial's own events of this way, which come once, in their turn, nor one
+        // seen ahead for another day
         static List<Eveniment> LaIntamplare(string teren) =>
-            Evenimente.Where(e => PeTeren(e, teren) && !Plan.ghid.Any(g => g.eveniment == e.id)).ToList();
+            Evenimente.Where(e => PeTeren(e, teren) && !Plan.ghid.Any(g => g.eveniment == e.id) && !EVazut(e.id)).ToList();
+
+        static bool EVazut(string id) => s_Vazute.Values.Any(v => v.id == id);
 
         /// <summary>The tutorial's event whose turn it is on day <paramref name="aZilei"/> of the way, after
         /// <paramref name="mers"/> hours of it: the first not yet met whose day has come, on a land that suits it; one
         /// whose land lies further on waits for it (and lets the next pass), one whose land doesn't come any more comes
-        /// anyway. Null = none.</summary>
-        static Eveniment DinGhid(int aZilei, float mers)
+        /// anyway. One seen ahead comes on its own day, not before (nor does <paramref name="fara"/>). Null = none.</summary>
+        static Eveniment DinGhid(int aZilei, float mers, string fara = null)
         {
             foreach (var (zi, id) in Plan.ghid)
             {
-                if (zi > aZilei || Povestea.Are(SemnVazut(id))) continue;
+                if (zi > aZilei || id == fara || Povestea.Are(SemnVazut(id)) || EVazut(id)) continue;
                 var e = Evenimente.Find(x => x.id == id);
                 if (e == null) continue;
                 bool maiTarziu = false;
@@ -554,8 +522,9 @@ namespace FangsHonor.Sat
 
         static bool EInGrup(string cine) => Grupul.Membri.Any(m => m.fisa != null && m.fisa.nume == cine);
 
-        /// <summary>The option shows: whoever it needs is in the group.</summary>
-        public static bool Vizibila(Optiune o) => (string.IsNullOrEmpty(o.cine) || EInGrup(o.cine)) && Povestea.Indeplinite(o.cere);
+        /// <summary>The option shows: whoever it needs is in the group (and, to stay the night, the way goes on).</summary>
+        public static bool Vizibila(Optiune o) => (string.IsNullOrEmpty(o.cine) || EInGrup(o.cine)) && Povestea.Indeplinite(o.cere)
+            && (MergeMaiDeparte || !Chei(o.efecte).ContainsKey("popas"));
 
         /// <summary>Why the option can't be chosen now (null = it can).</summary>
         public static string DeCeNu(Optiune o)
@@ -591,12 +560,14 @@ namespace FangsHonor.Sat
                     c.Add(kv.Value.Contains(",") ? "luptă" : "luptă: " + UrmariLupta.CuCine(kv.Value));
                     continue;
                 }
-                if (kv.Key != "ratii" && kv.Key != "monede" && kv.Key != "ore" && kv.Key != "viata") continue;
+                if (kv.Key == "popas") c.Add("restul zilei");
+                if (kv.Key != "ratii" && kv.Key != "monede" && kv.Key != "ore" && kv.Key != "viata" && kv.Key != "lemne") continue;
                 float n = Numar(kv.Value);
                 int m = Mathf.RoundToInt(Mathf.Abs(n));
-                if (kv.Key == "ore" && n > 0f) c.Add(Mathf.Abs(n - 0.5f) < 0.01f ? "−½ oră" : "−" + HartaSectorului.Cate(Mathf.Max(1, m), "oră", "ore"));
+                if (kv.Key == "ore" && n > 0f) c.Add("−" + OreScurt(n));
                 else if (n >= 0f) continue;
                 else if (kv.Key == "ratii") c.Add("−" + HartaSectorului.Cate(m, "rație", "rații"));
+                else if (kv.Key == "lemne") c.Add($"−{HartaSectorului.Cate(m, "braț", "brațe")} de lemne");
                 else if (kv.Key == "monede") { c.Add("−" + HartaSectorului.Cate(m, "monedă", "monede")); plata = true; }
                 else c.Add($"−{m} viață fiecare");
             }
@@ -659,6 +630,16 @@ namespace FangsHonor.Sat
                         if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{HartaSectorului.Cate(Mathf.Abs(d), "monedă", "monede")}", d > 0));
                         break;
                     }
+                    // armfuls of firewood, as many as can still be carried
+                    case "lemne":
+                    {
+                        int n = Mathf.RoundToInt(Numar(kv.Value)), inainte = Grupul.Lemne;
+                        if (n > 0) TreburiTabara.PrimesteLemne(n);
+                        else Grupul.Lemne = Mathf.Max(0, Grupul.Lemne + n);
+                        int d = Grupul.Lemne - inainte;
+                        linii.Add(d == 0 ? ("mai multe lemne nu putem duce", false) : ($"{(d > 0 ? "+" : "−")}{HartaSectorului.Cate(Mathf.Abs(d), "braț", "brațe")} de lemne", d > 0));
+                        break;
+                    }
                     case "viata":
                     {
                         int n = Mathf.RoundToInt(Numar(kv.Value));
@@ -671,8 +652,19 @@ namespace FangsHonor.Sat
                         ore = Numar(kv.Value);
                         int min = Mathf.RoundToInt(ore * 60f);
                         // on the road, time lost; in a village (a talk), time that passes
-                        string cat = min >= 60 && min % 60 == 0 ? HartaSectorului.Cate(min / 60, "oră", "ore") : HartaSectorului.Cate(min, "minut", "minute");
-                        linii.Add((Activa ? (min >= 60 && min % 60 == 0 ? $"−{cat} de drum" : min == 30 ? "−½ oră" : $"−{cat}") : (min == 60 ? "trece o oră" : $"trec {cat}"), false));
+                        string cat = min >= 60 && min % 60 == 0 ? HartaSectorului.Cate(min / 60, "oră", "ore") : min == 90 ? "1 oră și jumătate" : HartaSectorului.Cate(min, "minut", "minute");
+                        linii.Add((Activa ? (min >= 60 && min % 60 == 0 ? $"−{cat} de drum" : min == 30 ? "−½ oră" : $"−{cat}") : (min == 60 ? "trece o oră" : min == 90 ? "trece o oră și jumătate" : $"trec {cat}"), false));
+                        break;
+                    // they stay here: the rest of the day goes by, and tonight's camp is made on this spot (Reprogrameaza puts the
+                    // evening's stop where the group stands), with the name and the gift of that stop
+                    case "popas":
+                        ore = Mathf.Max(ore, OrePanaSeara());
+                        s_PopasCerut = kv.Value.Trim();
+                        linii.Add(("tabăra se face aici", true));
+                        break;
+                    // from a high place: tomorrow's road
+                    case "vede":
+                        if (VedeDeSus() is var (ce, bun)) linii.Add((ce, bun));
                         break;
                     case "lupta":
                         lupta = kv.Value;

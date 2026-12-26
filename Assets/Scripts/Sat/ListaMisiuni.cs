@@ -24,7 +24,7 @@ namespace FangsHonor.Sat
         public class Pas
         {
             public string id, text;
-            [Tooltip("Semnele care îl bifează (toate); @plecat și @ratii sunt stări ale jocului.")]
+            [Tooltip("Semnele care îl bifează (toate); @plecat, @ratii și @convoi_ajuns sunt stări ale jocului.")]
             public string semne;
             [Tooltip("Pasul există doar când ține (gol = mereu).")]
             public string doar;
@@ -116,6 +116,8 @@ namespace FangsHonor.Sat
         /// <summary>The rations the main road asks for (the way by the bridge, with a day to spare).</summary>
         public static int Trebuie => Grupul.LaDrum * RatiiPeDrumulMare;
 
+        static int ZileConvoi => Grupul.ZileConvoi(TimpSat.Momentul != null ? TimpSat.Momentul.Ziua : 1);
+
         static bool Semn(string s)
         {
             switch (s)
@@ -129,6 +131,7 @@ namespace FangsHonor.Sat
                 // away from Baum: walking, or stopped at another place of the sector
                 case "@departe": return Calatoria.Activa || (HartaSectorului.LoculGrupului ?? "baum") != "baum";
                 case "@ratii": return Grupul.Ratii >= Trebuie;
+                case "@convoi_ajuns": return ZileConvoi <= 0;
                 default: return Povestea.Are(s);
             }
         }
@@ -157,11 +160,11 @@ namespace FangsHonor.Sat
         static string Umple(string s)
         {
             if (string.IsNullOrEmpty(s) || s.IndexOf('{') < 0) return s;
-            int azi = TimpSat.Momentul != null ? TimpSat.Momentul.Ziua : 1;
             return s.Replace("{ratii}", Mathf.Min(Grupul.Ratii, Trebuie).ToString())
                     .Replace("{trebuie}", Trebuie.ToString())
                     .Replace("{ocolis}", (Grupul.LaDrum * RatiiPeOcolis).ToString())
-                    .Replace("{convoi}", HartaSectorului.Cate(Grupul.ZileConvoi(azi), "zi", "zile"));
+                    .Replace("{convoi}", HartaSectorului.Cate(ZileConvoi, "zi", "zile"))
+                    .Replace("{treapta}", Convoiul.k_Trepte[Convoiul.Treapta(ZileConvoi)].nume);
         }
 
         // a closed mission keeps the words it closed with (who came along is no longer in the group later on):

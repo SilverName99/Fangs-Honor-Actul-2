@@ -473,7 +473,7 @@ namespace FangsHonor.Sat
             foreach (var m in Grupul.Membri) m.DormitInSat(ziua);
             Salvare.Cere("slept");   // written when the talk is over
             m_Primite.Add(("Viața și armura, refăcute", true));
-            m_Primite.Add(($"Convoiul orcilor mai are cam {HartaSectorului.Cate(Grupul.ZileConvoi(ziua), "zi", "zile")} până la Altaris", false));
+            m_Primite.Add((Convoiul.MaiAre(ziua), false));
         }
 
         // waiting on a bench until an hour (asteapta=21): the time passes and nothing heals, for whoever has no coins for

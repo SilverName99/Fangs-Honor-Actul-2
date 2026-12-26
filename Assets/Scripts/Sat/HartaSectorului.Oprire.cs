@@ -123,7 +123,7 @@ namespace FangsHonor.Sat
             bool acasa = p.spre.id == (LoculGrupului ?? start);
             // (the same place taken again is no change to tell)
             if (p.spre.id != Calatoria.Plan?.spre.id)
-                JurnalulDrumului.Scrie(acasa ? $"Ne-am întors din drum, spre {p.spre.nume}." : $"Am schimbat drumul: mergem spre {p.spre.nume}.");
+                JurnalulDrumului.Scrie(acasa ? $"Ne-am întors din drum, spre {p.spre.FaraArticol}." : $"Am schimbat drumul: mergem spre {p.spre.FaraArticol}.");
             m_Oprit = false;
             ScoateLoculPeDrum();
             Pasul.Liber();

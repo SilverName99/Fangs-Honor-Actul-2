@@ -148,6 +148,7 @@ namespace FangsHonor.Sat
                 m_Zile.Arata(p, k_LatZile / p.oreMers, k_InaltZile, 28f, p.fel == "pod" ? p.oreMers : -1f);
             }
             m_Zile.Mers(Calatoria.Mers);
+            m_Zile.Vazute(HartaSectorului.CeSeStie(m_Ui.tema), m_Ui);
 
             var mz = TimpSat.Momentul;
             float acum = mz != null ? mz.OraTotala : p.pornire;
@@ -167,7 +168,7 @@ namespace FangsHonor.Sat
         {
             var p = Calatoria.Plan;
             string ziua = p.popasuri.Count == 0 ? BandaZilelor.Numele(Calatoria.Teren) : $"ziua {Calatoria.Popas + 1} din {p.popasuri.Count + 1} · {BandaZilelor.Numele(Calatoria.Teren)}";
-            TitluDrum.Arata(m_Ui, $"Spre {p.spre.nume}", (Pasul.Pauza ? "pauză · " : Calatoria.Mars ? "pe întuneric · " : "") + ziua);
+            TitluDrum.Arata(m_Ui, $"Spre {p.spre.FaraArticol}", (Pasul.Pauza ? "pauză · " : Calatoria.Mars ? "pe întuneric · " : "") + ziua);
         }
 
         static void Pune(TextMeshProUGUI t, string s)

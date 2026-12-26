@@ -86,9 +86,7 @@ namespace FangsHonor.Sat
             return null;
         }
 
-        // the days the group's road to Altaris takes: from the hamlet, riding; before it, by the main road or by the way round
-        // (PROVISIONAL; the convoy's own class has the same sum: step C3, Convoiul.ZileGrup)
-        static int ZileDrum => Povestea.Are("ajuns_satuc") ? 26 : 26 + (Povestea.Are("pod_liber") ? 4 : 10);
+        static int ZileDrum => Convoiul.ZileGrup;
 
         static string Zile(int n) => HartaSectorului.Cate(n, "zi", "zile");
 

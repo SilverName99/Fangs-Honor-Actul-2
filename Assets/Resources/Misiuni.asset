@@ -271,13 +271,19 @@ MonoBehaviour:
       text: "Ajungem la Altaris \xEEnaintea convoiului."
       semne: ajuns_altaris
       doar: 
-      acum: []
+      acum:
+      - cere: stare=@convoi_ajuns
+        text: "Ajungem la Altaris. Convoiul a ajuns \xEEnaintea noastr\u0103."
       facut: []
       sfat:
+      - cere: stare=@convoi_ajuns
+        text: "Dup\u0103 socoteala zilelor, asediul a \xEEnceput. Mergem oricum: cineva trebuie s\u0103 le spun\u0103 ce am v\u0103zut."
       - cere: 
-        text: Convoiul mai are cam {convoi}.
+        text: Convoiul mai are cam {convoi}. {treapta}.
       ajutor: []
       unde:
+      - cere: stare=@convoi_ajuns
+        text: Mergem oricum, pe drumul mare, spre apus.
       - cere: 
         text: Din Rast, pe drumul mare, spre apus.
       cine: []

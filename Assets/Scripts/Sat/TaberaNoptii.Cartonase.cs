@@ -260,10 +260,15 @@ namespace FangsHonor.Sat
             void Rand(Sprite semn, string text, bool rau, params (string text, Color c)[] dreapta) => RandScurt(p, y += k_Rand, semn, text, rau, k_Rand, dreapta);
             (string, Color)[] Dela(object de, object la, Color c, string rest = "") => new[] { (de.ToString(), Tava.CremStins), (k_Sageata, c), (la.ToString(), c), (rest, Tava.CremStins) };
 
-            // the fire: one armful burns
-            int arde = s.foc ? 1 : 0, macar = Mathf.Max(0, Grupul.Lemne + s.lemneMin - arde), mult = Mathf.Max(0, Grupul.Lemne + s.lemneMax - arde);
-            if (s.foc) Rand(m_Tema.iconFoc, Grupul.Lemne + s.lemneMin < 1 ? "Focul arde, cu puțin noroc" : "Focul arde · lemne", false, Dela(Grupul.Lemne, macar == mult ? mult.ToString() : $"{macar}–{mult}", Tava.Crem));
-            else Rand(m_Tema.iconFoc, s.lemneMax > 0 ? "Focul arde doar cu noroc" : "Fără lemne, focul nu arde", true);
+            // the fire: one armful burns (at a named stop perhaps two, or none). With as many left as there were it is said in words:
+            // "0 > 0" was true (one brought, one burnt) and looked like a fault
+            var (macar, mult) = s.LemneRamase;
+            bool noroc = s.lemneFoc > 0 && Grupul.Lemne + s.lemneGata + s.lemneMin < 1, laFel = macar == mult && mult == Grupul.Lemne;
+            string arde = noroc ? "Focul arde, cu puțin noroc" : !laFel ? "Focul arde · lemne" : s.lemneFoc == 0 ? "Focul arde din ce e pe loc"
+                : s.lemneMax > 0 ? "Focul arde cu ce aducem" : "Focul arde din ce e la vatră";
+            if (!s.foc) Rand(m_Tema.iconFoc, s.lemneMax > 0 ? "Focul arde doar cu noroc" : "Fără lemne, focul nu arde", true);
+            else if (laFel) Rand(m_Tema.iconFoc, arde, false);
+            else Rand(m_Tema.iconFoc, arde, false, Dela(Grupul.Lemne, macar == mult ? mult.ToString() : $"{macar}–{mult}", Tava.Crem));
 
             // the supper
             string rest = s.vanatMax > 0 ? $"{Grupul.Ratii + s.vanatMin - s.mancat}–{Grupul.Ratii + s.vanatMax - s.mancat}" : (Grupul.Ratii - s.mancat).ToString();
@@ -273,11 +278,12 @@ namespace FangsHonor.Sat
             if (foame && Ratia.CateSePot > 0) cina = Ratia.CateSePot == 1 ? "Fă rația din merinde: iese una" : $"Fă rații din merinde: ies {Ratia.CateSePot}";   // (the food is in the backpack)
             Rand(m_Tema.iconRatii, cina, foame, Dela(Grupul.Ratii, rest, foame ? Rosu : Tava.Crem));
 
-            // the watch: green when it is as good as it gets, red when there is none
+            // the watch: green when it is as good as it gets, red when there is none (where no beast comes, none is needed)
             var deStraja = s.straja.Select(Numele).ToList();
-            string cine = deStraja.Count == 0 ? "Nimeni nu veghează" : deStraja.Count > 2 ? $"Veghează {deStraja.Count} oameni" : "Veghează " + string.Join(" și ", deStraja);
-            Color c = deStraja.Count == 0 ? Rosu : s.atac <= TreburiTabara.Locul(m_Teren).atac * 0.25f ? Verde : Tava.Crem;
-            Rand(Iconita("Straja"), cine, deStraja.Count == 0, ("atac " + SocotealaNoptii.Procent(s.atac), c));
+            bool caini = deStraja.Count == 0 && TreburiTabara.PazaLa(0, m_Popas) > 0, nimeni = deStraja.Count == 0 && !caini && s.atac > 0f;
+            string cine = caini ? "Veghează câinii stânei" : deStraja.Count == 0 ? "Nimeni nu veghează" : deStraja.Count > 2 ? $"Veghează {deStraja.Count} oameni" : "Veghează " + string.Join(" și ", deStraja);
+            Color c = nimeni ? Rosu : s.atac <= TreburiTabara.Locul(m_Teren).atac * 0.25f ? Verde : Tava.Crem;
+            Rand(Iconita("Straja"), cine, nimeni, ("risc " + SocotealaNoptii.Procent(s.atac), c));
 
             // everybody's health
             Rand(m_Tema.inima, "Viața tuturor", false, s.viata == s.viataDupa ? new[] { (s.viata.ToString(), Tava.Crem), (" din " + s.viataMax, Tava.CremStins) }

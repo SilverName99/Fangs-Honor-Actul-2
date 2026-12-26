@@ -57,10 +57,10 @@ La apus, pe hartă sau pe drumul de aproape, peste ce se vedea, apare tabăra: i
 | Elian | ★ | – | ★★★ |
 | Finn | ★★ | ★★ | ★ |
 
-- **Locul**:
-  - pădurea dă lemne și vânat din belșug;
-  - podișul dă cam 60%;
-  - locul deschis dă puține lemne (35%) și vânat rar (50%).
+- **Locul** (cifrele de azi, în cod: lemnele în `TreburiTabara.Locul`, din pasul C3, 26 decembrie 2026; vânatul în `SocotealaNoptii.Vanatul`):
+  - pădurea: un braț de lemne sau două de om, 3–5 rații din vânat;
+  - podișul: cam un braț, 2–4 rații;
+  - locul deschis: cel mult un braț, și nu mereu, 1–3 rații.
 - **Ce dă noaptea**:
   - odihna: 4 viață la foc, 1 fără;
   - cei care muncesc: 1 viață la foc;

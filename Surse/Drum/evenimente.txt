@@ -5,10 +5,13 @@
 # Citite de Tools/unity/SatBuilder.cs, prin harta sectorului (evenimente= în Surse/Sector7/sector.txt).
 #
 # sansa=<cât de des, pe oră de mers>          0.06 = cam o dată la două zile de mers; cel mult unul pe zi
-# eveniment=<id>|<unde: padure,campie,lanuri,podis sau *>|<titlul>|<ce se întâmplă>
+# eveniment=<id>|<unde: padure,campie,lanuri,podis, * sau nod:<nodul>, la locurile drumului>|<titlul>|<ce se întâmplă>
 # optiune=<id>|<butonul>|<cine trebuie să fie în grup; gol = oricine>|<ce cere: ratii=2 sau monede=5; gol = nimic>|<efecte>|<ce urmează>|<rândul din jurnal, la trecut>
 #   efectele, despărțite prin „;”: ratii=+3, monede=-5, ore=2 (timp pierdut), viata=-2 (la fiecare din grup),
-#   lupta=<numele inamicului>*<câți> (lupta pornește în scena de luptă a locului)
+#   lupta=<numele inamicului>*<câți> (lupta pornește în scena de luptă a locului), popas=<popasul> (rămân acolo: restul zilei
+#   trece, iar tabăra din seara aceea e popasul cu nume din sector.txt), vede=1 (de sus se vede ce e mâine pe drum),
+#   lemne=+1 (brațe de lemne, cât se pot duce: cel mult patru)
+#   prețul unei opțiuni nu se scrie în textul ei: stă la capătul din dreapta al butonului (Calatoria.Costuri)
 #   la o luptă, rândul din jurnal îl scrie sfârșitul ei (cu cine a fost și cum s-a terminat): aici rămâne gol
 # sfat=<id>|<a câta opțiune, de sus, de la 1>|<cine, cu numele din grup>|<vorba lui>
 #   vorba cuiva din grup despre o opțiune: fața lui stă pe opțiune, vorba apare cu mouse-ul pe ea. Se vede doar dacă omul
@@ -39,3 +42,46 @@ optiune=caruta|(Căutăm prin ea.)|||ore=0.5;ratii=+2;monede=+4|Găsim o traist�
 optiune=caruta|(Finn caută ascunzișuri.)|Finn||ore=0.5;ratii=+2;monede=+12|Finn bate în scânduri până una sună a gol. Sub ea, o traistă cu merinde și o pungă cu monede.|Finn a găsit merinde și o pungă cu monede într-o căruță răsturnată.
 sfat=caruta|2|Finn|Nu fur, Vale. Dar căruța asta nu mai e a nimănui. Lasă-mă să ciocănesc puțin.
 optiune=caruta|(O lăsăm acolo.)||||Ne vedem de drum.|Am trecut pe lângă o căruță răsturnată.
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Locurile de pe ocoliș (propuse de Claude, PROVIZORII). „unde” = nod:<nodul de pe hartă>: întâmplarea nu se trage la
+# întâmplare, ci vine o singură dată, când grupul ajunge prima oară la nodul acela (dimineața, dacă tabăra s-a făcut
+# chiar acolo), și nu ține locul întâmplării zilei. Imaginea ei: Resources/Evenimente/<id>.png (vadul nu are, dinadins).
+# „ora=14-19” la „ce cere”: opțiunea apare doar între orele acelea. Textele se citesc la fel din amândouă sensurile de mers
+# și nu numesc pe nimeni din grup, în afara opțiunilor care cer un om anume.
+# Ordinea opțiunilor contează: sfaturile celorlalți (sfat=) le numără de sus în jos.
+
+eveniment=loc_copac|nod:copac|Copacul mare|Ajungem la copacul mare. Frunzele lui sunt aurii, ca atunci când am fost aici cu unchiul. În iarbă au rămas lame ruginite și un scut. Pe câmpul ăsta au căzut cei 23. Printre ei, tata.
+optiune=loc_copac|(Pun palma pe scoarță și rămân lângă el.)|||ore=1;semn=copac_oprit|Scoarța e rece și aspră. Stau cu fruntea pe ea până mi se liniștește răsuflarea. Nu mă grăbește nimeni.|M-am oprit o oră la copacul mare.
+optiune=loc_copac|(Merg mai departe.)||||Trec pe lângă trunchi fără să mă opresc. Dacă mă opresc, nu mai plec.|Am trecut pe lângă copacul mare fără să mă opresc.
+
+eveniment=loc_pod_ars|nod:pod_ars|Podul ars|Podul ars e cum l-am lăsat: pari înnegriți și o singură bârnă peste gol. Dedesubt, râul vine repede și cenușiu, umflat de ploi. Pe bârnă nu încape decât un om.
+optiune=loc_pod_ars|(Trecem legați cu frânghia unchiului.)|Roderick||ore=1|Unchiul scoate frânghia din sac și ne leagă pe rând de mijloc, ca data trecută. Bârna scârțâie, dar ține. Într-o oră suntem toți dincolo.|Am trecut podul ars legați cu frânghia unchiului.
+optiune=loc_pod_ars|(Trecem pe rând, cu Finn în față.)|Finn||ore=1.5|Finn trece bârna în patru labe și zice că așa trec și pisicile. Apoi se întoarce după fiecare dintre noi și ne ține de mânecă până la capăt. Durează, dar nu alunecă nimeni.|Am trecut podul ars pe rând, cu Finn în față.
+optiune=loc_pod_ars|(Trecem pe rând, încet.)|||ore=2|Trecem câte unul, pe burtă, cu sacii trași după noi cu o curea. Durează mult, dar ajungem toți întregi dincolo.|Am trecut podul ars pe rând, încet.
+optiune=loc_pod_ars|(Trecem repede, fiecare cum poate.)|||ore=0.5;viata=-2|Trecem unul după altul, fără să ne uităm în jos. Bârna e udă. Alunecăm, ne prindem cu mâinile, ne julim genunchii. Ajungem dincolo uzi și zgâriați.|Am trecut podul ars în grabă și ne-am ales cu julituri.
+
+eveniment=loc_stana|nod:stana|Stâna de sub poartă|Sub Poarta de piatră e o stână: un țarc de nuiele plin de oi și o colibă cu ușa proptită pe dinafară. Data trecută, țarcul era gol. Doi câini mari ne latră de la gard. Pe prag stă o doniță cu lapte, acoperită cu un ștergar.
+optiune=loc_stana|(Luăm lapte de pe prag și lăsăm plata.)||monede=2|monede=-2;obiect=lapte:+2|Umplem două căni și lăsăm monedele sub ștergar, să nu le ia vântul. Câinii tac și se uită la noi până plecăm.|La stâna de sub poartă am luat lapte și am lăsat două monede pe prag.
+optiune=loc_stana|(Rămânem la noapte sub stână.)||ora=14-19|popas=stana|Ne așezăm lângă gardul de nuiele, cât mai e lumină.|Am rămas peste noapte sub stână.
+optiune=loc_stana|(Mergem mai departe.)||||Ocolim țarcul pe departe, să nu speriem oile. Ciobanul o fi sus, pe deal.|Am trecut pe lângă stâna de sub Poarta de piatră.
+
+eveniment=loc_poarta_piatra|nod:poarta_piatra|Poarta de piatră|Poarta de piatră e tot în picioare, cu mușchi și iederă pe ea, iar drumul vechi trece pe sub arc. Alături, casa surpată: trei pereți și un cer. Vatra pe care am făcut-o aici cu unchiul e tot acolo, cu cenușa spălată de ploi.
+optiune=loc_poarta_piatra|(Ne tragem sufletul între ziduri.)|||ore=1;viata=+2|Ne așezăm la adăpostul zidului, ne scoatem cizmele și ne numărăm bășicile. O oră fără vânt face cât un somn scurt.|Ne-am odihnit o oră la casa surpată de lângă Poarta de piatră.
+optiune=loc_poarta_piatra|(Rămânem la noapte între ziduri.)||ora=14-19|popas=casa_surpata|Ne oprim aici. Zidurile țin vântul, iar vatra e gata făcută.|Am rămas peste noapte la casa surpată.
+optiune=loc_poarta_piatra|(Mergem mai departe.)||||Trecem pe sub arc fără să ne oprim. Casa surpată rămâne în urmă, cu vatra ei rece.|Am trecut pe sub Poarta de piatră fără să ne oprim.
+
+eveniment=loc_muchie|nod:muchie|Muchia dealului|Poteca iese pe muchia dealului. De aici se vede toată valea: pădurea, râul ca o ață și o stâncă cenușie cu ziduri pe ea. Dincolo de ea, departe, pământul se face galben și neted.
+optiune=loc_muchie|(Ne uităm bine la drum de aici.)|||ore=0.5;vede=1|Ne așezăm în iarbă și urmărim poteca cu degetul, până unde intră sub copaci. Ce era de văzut, am văzut.|De pe muchia dealului am privit drumul care ne așteaptă.
+optiune=loc_muchie|(Mergem mai departe.)||||Nu zăbovim: pe muchie vântul taie.|Am trecut muchia dealului fără să ne oprim.
+
+eveniment=loc_castel|nod:castel_poarta|Castelul de pe stâncă|Castelul stă pe stânca lui, deasupra pădurii: un turn rotund, trei mai mici și ziduri cenușii. Nu iese fum pe niciun horn și nu flutură niciun steag. O potecă îngustă urcă pe stâncă până la poartă.
+optiune=loc_castel|(Urcăm până la poartă.)|||ore=1;vede=1;semn=castel_la_poarta|Poarta e închisă. Batem. Nu răspunde nimeni. De pe pragul ei se vede însă drumul până departe, în amândouă părțile.|Am urcat la poarta castelului. Era închisă și n-a răspuns nimeni.
+optiune=loc_castel|(Rămânem la noapte sub zid.)||ora=13-19|popas=zid_castel|Ne oprim la piciorul stâncii, unde zidul oprește vântul.|Am rămas peste noapte sub zidul castelului.
+optiune=loc_castel|(Mergem mai departe.)||||Trecem pe sub stâncă, cu ochii la ferestrele negre.|Am trecut pe lângă castelul de pe stâncă.
+
+eveniment=loc_vad|nod:vad|Vadul|Coborâm la vad. Făgașele căruțelor intră în apă și ies pe malul celălalt, ca și cum s-ar putea trece. Dar apa vine repede, umflată de ploi, și la mijloc nu i se vede fundul. Noi oricum rămânem pe malul ăsta.
+optiune=loc_vad|(Ne spălăm rănile și umplem ploștile.)|||ore=2;viata=+3;obiect=apa:+4|Apa e atât de rece, că ne dor dinții. Spălăm fiecare rană și o legăm la loc, curată. Umplem toate ploștile.|La vad ne-am spălat rănile și am umplut ploștile.
+optiune=loc_vad|(Umplem doar ploștile.)|||ore=0.5;obiect=apa:+2|Umplem ploștile pe rând și plecăm.|Am umplut ploștile la vad.
+optiune=loc_vad|(Rămânem la noapte lângă vad.)||ora=14-19|popas=la_vad|Ne oprim pe prundiș, cât mai e lumină.|Am rămas peste noapte la vad.
+optiune=loc_vad|(Mergem mai departe.)||||Lăsăm vadul în urmă, cu apa lui grăbită.|Am trecut pe lângă vad.

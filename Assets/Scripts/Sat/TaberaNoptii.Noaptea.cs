@@ -199,7 +199,7 @@ namespace FangsHonor.Sat
         Rand Straja()
         {
             var straja = m_Membri.Where(DeStraja).ToList();
-            return straja.Count == 0 ? new Rand { semn = Iconita("Straja"), text = "Nimeni n-a vegheat, dar noaptea a fost liniștită." }
+            return straja.Count == 0 ? new Rand { semn = Iconita("Straja"), text = TreburiTabara.PazaLa(0, m_Popas) > 0 ? "Au vegheat câinii stânei: noaptea a fost liniștită." : "Nimeni n-a vegheat, dar noaptea a fost liniștită." }
                 : new Rand { cine = straja[0], text = $"{TreburiTabara.Nume(straja)} {(TreburiTabara.MaiMulti(straja) ? "au" : "a")} vegheat. Nicio fiară nu s-a apropiat." };
         }
 
@@ -219,7 +219,7 @@ namespace FangsHonor.Sat
             r.text = FaraOra(r.text);
             r.cine = m_Membri.FirstOrDefault(m => r.text.StartsWith(Numele(m) + " ") || r.text.StartsWith(Numele(m) + ","));
             if (r.cine == null)
-                r.semn = Iconita(r.text.Contains("lup") ? "Straja" : r.text.Contains("armur") ? "Nicovala" : r.text.Contains("Somnul") ? "Odihna" : r.text.Contains("mâncare") || r.text.Contains("Cina") ? "LaCeaun" : "Straja");
+                r.semn = r.text.Contains("păstrăvi") ? m_Tema.iconRatii : r.text.Contains("ploștile") ? Ratia.Al("apa")?.Imagine : Iconita(r.text.Contains("brațe") || r.text.Contains("un braț") ? "Lemne" : r.text.Contains("lup") ? "Straja" : r.text.Contains("armur") ? "Nicovala" : r.text.Contains("Somnul") ? "Odihna" : r.text.Contains("mâncare") || r.text.Contains("Cina") ? "LaCeaun" : "Straja");
             return r;
         }
 
@@ -272,7 +272,7 @@ namespace FangsHonor.Sat
             var maine = n.zorii.Concat(n.n.maine.Select(x => new Rand { text = x, rau = Rau(x), semn = Semnul(x) })).ToList();
             bool singuri = acum.Count + maine.Count == 0;
             float jos = Insira(p, lupi, k_XCarti, 1408f - k_XCarti, 780f, singuri ? 1040f : 860f, 28f, singuri);
-            jos = Insira(p, acum, k_XCarti, 1408f - k_XCarti, jos + 14f, jos + 14f + 44f * acum.Count, 21f);
+            jos = Insira(p, acum, k_XCarti, 1408f - k_XCarti, jos + 14f, Mathf.Min(jos + 14f + 44f * acum.Count, 1052f - (maine.Count > 0 ? 44f + 22f * maine.Count : 0f)), 21f);
             if (maine.Count > 0)
             {
                 m_T.Rand(p, "Pentru mâine", m_T.fi, 21f, Tava.CremStins, k_XCarti, jos + 26f);
@@ -295,7 +295,7 @@ namespace FangsHonor.Sat
         static bool Rau(string x) => x.Contains("obosi") || x.Contains("flămân") || x.Contains("rana încă");
 
         Sprite Semnul(string x) => x.Contains("obosi") ? m_Tema.iconObosit : x.Contains("flămân") ? m_Tema.stareFlamand : x.Contains("rana încă e grea") ? m_Tema.RanaGrea : x.Contains("rana încă") ? m_Tema.stareSangerare
-            : Iconita(x.Contains("iscoada") ? "Iscoada" : x.Contains("urmele") ? "Urmele" : x.Contains("scuțite") ? "Ascutirea" : "Povestea");
+            : Iconita(x.Contains("iscoada") ? "Iscoada" : x.Contains("urmele") ? "Urmele" : x.Contains("scuțite") ? "Ascutirea" : x.Contains("vegheat") ? "Straja" : "Povestea");
 
         void PaginaZorilor(RectTransform p, Parti n, Dictionary<Grupul.Membru, int> aseara)
         {

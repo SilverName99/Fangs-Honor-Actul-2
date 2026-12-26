@@ -268,7 +268,7 @@ namespace FangsHonor.Sat
             bool tabara = pan.Aleasa?.efecte == k_TabaraLaPod;
             pan.gameObject.SetActive(false);   // (closed from this very moment, not from the frame's end)
             Destroy(pan.gameObject);
-            if (tabara) yield return TabaraLaLoc(pod != null ? pod.teren : drumuri.Find(d => d.de == l.nod || d.spre == l.nod)?.teren);
+            if (tabara) yield return TabaraLaLoc(pod != null ? pod.teren : drumuri.Find(d => d.de == l.nod || d.spre == l.nod)?.teren, l.nod);
         }
 
         /// <summary>The sheet of a place: what is written about it and the way there. <paramref name="nota"/>: a line
@@ -302,7 +302,7 @@ namespace FangsHonor.Sat
             // what stands in the way, or why the sheet was opened, after what is written about the place
             string inPlus = (dincolo ? Pergament.In(Pergament.Rosu, " De pe partea aceasta nu se poate trece: la pod se ajunge doar pe ocoliș, pe malul celălalt.") : "")
                 + (bariera != null && !dincolo && Povestea.Are(TextePod.SemnBariera) ? Pergament.In(Pergament.Rosu, " " + TextePod.CardRupta) : "")
-                + (ocolita != null && prin == null ? Pergament.In(Pergament.Rosu, $" Drumul mare e închis la {Gaseste(ocolita.loc)?.nume ?? "pod"}: îl ține garnizoana orcilor. Drumul arătat e ocolișul.") : "")
+                + (ocolita != null && prin == null ? Pergament.In(Pergament.Rosu, $" Drumul mare e închis la {Gaseste(ocolita.loc)?.FaraArticol ?? "pod"}: îl ține garnizoana orcilor. Drumul arătat e ocolișul.") : "")
                 + (nota != null ? $" <b>{nota}</b>" : "");
             (m_CardNotaLui, m_CardCu) = (nota, CuCe);
             ScrieLocul(l, bariera, inPlus, prin != null);
@@ -418,7 +418,7 @@ namespace FangsHonor.Sat
             if (p == null) foreach (Transform c in m_Legenda1) Destroy(c.gameObject);
             else
             {
-                m_CardDrum.text = m_Oprit ? "Drumul de aici" : $"Drumul {(string.IsNullOrEmpty(aici.vedere) ? "de la" : "din")} {aici.nume}";
+                m_CardDrum.text = m_Oprit ? "Drumul de aici" : $"Drumul {(string.IsNullOrEmpty(aici.vedere) ? "de la" : "din")} {aici.FaraArticol}";
                 float leg = BandaZilelor.Legenda(m_Legenda1, m_Tema, BandaZilelor.Bucati(p).Select(b => b.teren), k_LatDrum, 38f, true);
                 float latDrum = k_LatDrum - leg - 16f;
                 m_CardDrum.rectTransform.sizeDelta = new Vector2(latDrum, 24f);
@@ -473,9 +473,10 @@ namespace FangsHonor.Sat
             // an armful for each night's fire; the rest is gathered on the way
             Pune(3, p.Nopti > 0 ? p.Nopti.ToString() : "–", p.Nopti == 0 ? "" : Grupul.Lemne > 0 ? $"ai {Grupul.Lemne}" : Pergament.In(Pergament.Rosu, "n-ai"));
             int z = Grupul.ZileConvoi(1 + Mathf.FloorToInt(p.sosire / 24f));
-            bool putine = PlacaConvoiului.PreaPutine(z, p.spre.id);
-            Pune(4, putine ? Pergament.In(Pergament.Rosu, $"~{z}") : $"~{z}",
-                 putine ? Pergament.In(Pergament.Rosu, "prea puține zile") : $"{Unitatea(z, "zi", "zile")}, la sosire");
+            bool putine = Convoiul.PreaPutine(z, p.spre.id);
+            if (z <= 0) Pune(4, "a ajuns", "până atunci");
+            else Pune(4, putine ? Pergament.In(Pergament.Rosu, $"~{z}") : $"~{z}",
+                      putine ? Pergament.In(Pergament.Rosu, "prea puține zile") : $"{Unitatea(z, "zi", "zile")}, la sosire");
         }
 
         /// <summary>A day said shortly, for a narrow place: "azi", "mâine", "25 Brumărel".</summary>
@@ -498,8 +499,8 @@ namespace FangsHonor.Sat
             if (intreg == null) return ales;
             int nopti = Mathf.Max(0, intreg.Nopti - panaLaPod.Nopti);
             return (nopti > 0
-                ? $"Apoi, până la {tinta.nume}: încă {(nopti == 1 ? "o noapte" : Cate(nopti, "noapte", "nopți"))}, {Cate(nopti * Oameni, "rație", "rații")}."
-                : $"Apoi, până la {tinta.nume}, ajungi înainte de noapte.") + " " + ales;
+                ? $"Apoi, până la {tinta.FaraArticol}: încă {(nopti == 1 ? "o noapte" : Cate(nopti, "noapte", "nopți"))}, {Cate(nopti * Oameni, "rație", "rații")}."
+                : $"Apoi, până la {tinta.FaraArticol}, ajungi înainte de noapte.") + " " + ales;
         }
 
         // ---------------------------------------------------------------- the two ways, on one sheet
@@ -526,16 +527,18 @@ namespace FangsHonor.Sat
                      laPod ? (Action)(() => { InchideCardul(); StartCoroutine(LaBariera(b)); }) : () => PornesteLa(pod), peOra, OreLa(prin, PozNod(b.nod)));
             // (what waits on the detour is only what is said about it in Baum: beasts, in its forests)
             bool padure = ocol.terenuri != null && ocol.terenuri.Contains("padure");
-            PuneDrum(1, "Pe ocoliș", ocol, inapoi != null ? $"întâi înapoi la {inapoi.nume}, de unde pornește ocolișul" : PeLa(LocuriPeCale(aici.nod, l.nod)),
-                     padure ? "fiare, prin păduri" : "fiare", inapoi != null ? $"Înapoi la {inapoi.nume}" : "Pornește",
+            PuneDrum(1, "Pe ocoliș", ocol, inapoi != null ? $"întâi înapoi la {inapoi.FaraArticol}, de unde pornește ocolișul" : PeLa(LocuriPeCale(aici.nod, l.nod)),
+                     padure ? "fiare, prin păduri" : "fiare", inapoi != null ? $"Înapoi la {inapoi.FaraArticol}" : "Pornește",
                      inapoi != null ? (Action)(() => ArataCardul(inapoi, NotaIntoarcerii(l))) : () => PornesteLa(l), peOra, -1f);
 
             // (the way through the bridge is shown as it would be with the bridge open: that it has to be fought for
             // is said in words, so that nobody reads its hours as a way past the garrison)
             string pornire = ocol.pornire > ocol.acum + 0.01f ? $"Pornești {Ziua(ocol.pornire, ocol.acum)} în zori, la {Ora(ocol.pornire)}. " : "";
             m_CardNota.text = Pergament.Legat(pornire + (laPod
-                ? $"Prin pod treci doar dacă învingi garnizoana. Altfel, de aici se pleacă doar înapoi{(inapoi != null ? ", spre " + inapoi.nume : "")}."
-                : "Prin pod treci doar dacă învingi garnizoana. La pod alegi: lupți sau pleci pe ocoliș."));
+                ? $"Prin pod treci doar dacă învingi garnizoana. Altfel, de aici se pleacă doar înapoi{(inapoi != null ? ", spre " + inapoi.FaraArticol : "")}."
+                : "Prin pod treci doar dacă învingi garnizoana. La pod alegi: lupți sau pleci pe ocoliș."
+                  // (its places ask for a night there; with the hour of the setting out before it there is no room left)
+                  + (pornire.Length == 0 ? " Pe ocoliș te poți opri: ia rații și pentru o noapte în plus." : "")));
             float leg = BandaZilelor.Legenda(m_Legenda2, m_Tema, BandaZilelor.Bucati(prin).Concat(BandaZilelor.Bucati(ocol)).Select(t => t.teren), k_LatRanduri - 140f, 214f, true);
             m_CardNota.rectTransform.sizeDelta = new Vector2(k_LatRanduri - 164f, 38f);
             PuneButon(m_BtnInchide, true, k_LatFoaie - Pergament.Margine, k_InaltFoaie - 27f, 124f, 38f);
@@ -546,12 +549,12 @@ namespace FangsHonor.Sat
         static string PeLa(List<Loc> peCale)
         {
             if (peCale.Count == 0) return "";
-            var nume = peCale.Skip(Mathf.Max(0, peCale.Count - 3)).Select(x => x.nume).ToList();
+            var nume = peCale.Skip(Mathf.Max(0, peCale.Count - 3)).Select(x => x.FaraArticol).ToList();
             if (nume.Count == 1) return "pe la " + nume[0];
             return "pe la " + string.Join(", ", nume.Take(nume.Count - 1)) + " și " + nume[nume.Count - 1];
         }
 
-        static string NotaIntoarcerii(Loc tinta) => $"Ocolișul spre {tinta.nume} pornește de aici.";
+        static string NotaIntoarcerii(Loc tinta) => $"Ocolișul spre {tinta.FaraArticol} pornește de aici.";
 
         // at how many hours of walking a way passes a point of the map (below 0: it doesn't)
         static float OreLa(Plan p, Vector2 poz)
@@ -577,8 +580,8 @@ namespace FangsHonor.Sat
             r.banda.Arata(p, peOra, 20f, 20f, oreSabii);
             // how long, when there, and how many days the convoy still has then
             int z = Grupul.ZileConvoi(1 + Mathf.FloorToInt(p.sosire / 24f));
-            bool putine = PlacaConvoiului.PreaPutine(z, p.spre.id);
-            string convoi = $"convoiul: ~{Cate(z, "zi", "zile")}";
+            bool putine = Convoiul.PreaPutine(z, p.spre.id);
+            string convoi = z <= 0 ? "convoiul a ajuns" : $"convoiul: ~{Cate(z, "zi", "zile")}";
             r.timp.text = $"{CatTine(p)}\n{ZiuaScurta(p.sosire, p.acum)}, ~{Ora(p.sosire)}\n"
                         + (putine ? Pergament.In(Pergament.Rosu, convoi) : Pergament.In(Pergament.MaroStins, convoi));
             // the nights in the camp and the rations they take (one a night for each)

@@ -14,11 +14,13 @@ LUCRURI = {
     'Paine': 'paine.png',
     'Carne': 'carne_gatita.png',
     'Tocana': 'tocana_orz.png',
+    'Ciuperci': 'ciuperci.png',
     'Apa': 'apa.png',
     'Lapte': 'quest items/lapte.png',
     'Bere': 'bere.png',
     'BlanaLup': 'blana_lup.png',
     'Piele': 'piele.png',
+    'Sunatoare': 'sunatoare.png',   # not a thing of the backpack: its disc by the road (DrumulDeAproape.Margine.cs)
 }
 
 

@@ -40,7 +40,7 @@ namespace FangsHonor.Sat
                 text = $"Ne-am tras la marginea drumului, {Unde(Calatoria.Teren)}. {timp}",
             };
             int oameni = Grupul.Membri.Count;
-            var dupa = Calatoria.Socoteste(rest, Calatoria.ZoriDupa(acum));
+            var dupa = Calatoria.Socoteste(rest, Calatoria.ZoriDupa(acum), true);
             e.optiuni.Add(new Calatoria.Optiune { text = "(Facem tabără aici.)", efecte = Tabara,
                 pret = $"{HartaSectorului.PretRatii((1 + dupa.nopti) * oameni)}|ajungi {Cand(dupa.sosire, acum)}" });
             if (deUnde != null)
@@ -52,7 +52,7 @@ namespace FangsHonor.Sat
                     pret = $"ajungi {Cand(i.sosire, acum)}";
                     if (i.nopti > 0) pret = $"{HartaSectorului.PretRatii(i.nopti * oameni)}|{pret}";
                 }
-                e.optiuni.Add(new Calatoria.Optiune { text = $"(Ne întoarcem la {deUnde}.)", efecte = Inapoi, pret = pret });
+                e.optiuni.Add(new Calatoria.Optiune { text = $"(Ne întoarcem la {HartaSectorului.FaraArticol(deUnde)}.)", efecte = Inapoi, pret = pret });
             }
             e.optiuni.Add(new Calatoria.Optiune { text = "(Mergem în altă parte.)", efecte = Altundeva, pret = "alegi pe hartă" });
             int nopti = Mathf.Max(0, p.popasuri.Count - Calatoria.Popas);   // (all the prices are of the whole way still to go: they can be weighed one against another)

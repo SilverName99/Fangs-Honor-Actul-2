@@ -101,7 +101,8 @@ namespace FangsHonor.Sat
         {
             m_Pana -= secunde;
             if (m_Pana > 0f) return;
-            Spune();
+            if (Convoiul.IaVorba(out var cine, out var vorba)) Spune(cine, vorba);   // of the convoy, once its news was read
+            else Spune();
             m_Pana = Random.Range(8f, 12f);
         }
 

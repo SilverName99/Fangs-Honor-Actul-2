@@ -143,13 +143,14 @@ namespace FangsHonor.Sat
             m_Ui.tema = m_Tema;
             ui.SetActive(true);
             var p = Calatoria.Plan;
-            m_Ui.Titlu(p != null ? $"Spre {p.spre.nume}" : "Pe drum", false);   // (the way back to the map is on the band)
+            m_Ui.Titlu(p != null ? $"Spre {p.spre.FaraArticol}" : "Pe drum", false);   // (the way back to the map is on the band)
             m_Ui.inapoi = Inapoi;
             var forme = new Forme();
             m_Replici = ReplicileGrupului.Creeaza(m_Ui.Panza, m_Tema, forme, new Vector2(36f, BandaDrumului.Jos + BandaDrumului.Inalt + 10f));
             m_Replici.undeCapul = UndeCapul;   // a comic bubble over the one who speaks (asked by the author)
             HartaMica(forme);
             BandaDrumului.Creeaza(m_Ui, m_Ui.Panza, false, Inapoi, () => StartCoroutine(CeFacem()), () => m_Ocupat || m_Pleaca);
+            m_Forme = forme;
             // the black that fades in and out at the changes of scene
             m_Negru = Ui.Imagine("Negru", m_Ui.Panza, null, Color.black);
             Ui.Umple(m_Negru.rectTransform, -10f, -10f);
@@ -312,6 +313,7 @@ namespace FangsHonor.Sat
                 float d = Calatoria.Mergi(Time.deltaTime * Pasul.Viteza / Mathf.Max(0.05f, secundePeOra));
                 if (mz != null) mz.PuneOraTotala(mz.OraTotala + d);
                 m_Replici.Merge(Time.deltaTime);
+                Margine(d);   // something to pick up by the road (DrumulDeAproape.Margine.cs)
                 // something happens on the road: the group stops and the walk waits for it; until its choice is made and
                 // the hours it cost have passed, the road is not left
                 var ev = mz != null ? Calatoria.Poate(d, mz.Ziua) : null;
@@ -482,6 +484,7 @@ namespace FangsHonor.Sat
 
         void LateUpdate()
         {
+            UrmaresteCules();
             if (m_Mica == null || !Calatoria.Activa) return;
             var poz = Calatoria.Poz;
             float vede = k_Vede, vedeY = k_Vede * k_Inaltime / k_Latime;
@@ -492,12 +495,12 @@ namespace FangsHonor.Sat
             LuminaHartii();
 
             var p = Calatoria.Plan;
-            int trecute = Mathf.FloorToInt(Calatoria.Parte * (m_Puncte.Count + 1));
             for (int i = 0; i < m_Puncte.Count; i++)
             {
                 var d = m_Puncte[i];
-                Pune(d.rectTransform, HartaSectorului.PeCale(p.puncte, (float)(i + 1) / (m_Puncte.Count + 1)));
-                float a = i < trecute ? 0.3f : 1f;
+                float parte = (i + 1f) / (m_Puncte.Count + 1);
+                Pune(d.rectTransform, HartaSectorului.PeCale(p.puncte, parte));
+                float a = p.OreLaLungime(parte) <= Calatoria.Mers ? 0.3f : 1f;   // (by its hour: the way's pieces have their own pace)
                 d.color = new Color(0.1f, 0.06f, 0.03f, 0.85f * a);
             }
             for (int i = 0; i < m_Corturi.Count; i++)

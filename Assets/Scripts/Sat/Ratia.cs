@@ -25,6 +25,7 @@ namespace FangsHonor.Sat
             new Lucru("paine", "Pâine", "mancare", "Paine", "O pâine rotundă, cu coaja tare. Ține bine la drum."),
             new Lucru("carne", "Carne friptă", "mancare", "Carne", "O pulpă friptă, rumenă pe margini."),
             new Lucru("tocana", "Tocană", "mancare", "Tocana", "Un castron de tocană cu orz."),
+            new Lucru("ciuperci", "Ciuperci", "mancare", "Ciuperci", "Hribi strânși de pe marginea drumului."),
             new Lucru("apa", "Apă", "bautura", "Apa", "O ploscă plină cu apă de izvor."),
             new Lucru("lapte", "Lapte", "bautura", "Lapte", "O cană de lapte proaspăt."),
             new Lucru("bere", "Bere", "bautura", "Bere", "O halbă de bere de la tavernă."),

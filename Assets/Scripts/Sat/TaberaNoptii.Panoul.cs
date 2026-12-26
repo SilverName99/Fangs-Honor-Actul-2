@@ -68,6 +68,7 @@ namespace FangsHonor.Sat
             // with a heavy wound)
             bool altaSeara = Grupul.Lemne < 1 || Grupul.Ratii < m_Membri.Count || m_Membri.Any(m => m.viata * 2 < m.ViataMax || m.noptiRanaGrea > 0);
             if (altaSeara || !CaAseara()) ImparteSingur();
+            if (NuVineNimic) foreach (var m in m_Membri.Where(DeStraja).ToList()) m_Treburi[m] = Treaba.Odihna;   // (nobody is left awake for nothing)
 
             m_Ui.AscundeHud(true);
             m_Panou = Ui.Nou("Panoul taberei", root);   // (InterfataSat hides it by this name behind a window)
@@ -89,12 +90,31 @@ namespace FangsHonor.Sat
             m_TastaDe = Time.unscaledTime + 1f;
         }
 
-        // the place and the day, at the top
+        // the place and the day, at the top; at a named stop its name, and under the day what it gives or takes tonight
         void Titlul()
         {
-            Tava.Pune(m_Sus, "Tabara/umbra_titlu", 400f, -70f, 1120f, 260f, Tava.Rgb(4, 6, 16));
-            m_T.Rand(m_Sus, "Popas " + Oprirea.Unde(m_Teren), m_T.titlu, 40f, Tava.Aur, 960f, 48f, 0.5f);
+            Tava.Pune(m_Sus, "Tabara/umbra_titlu", 400f, -70f, 1120f, m_Popas != null ? 300f : 260f, Tava.Rgb(4, 6, 16));
+            m_T.Rand(m_Sus, m_Popas != null ? "Popas: " + m_Popas.nume : "Popas " + Oprirea.Unde(m_Teren), m_T.titlu, 40f, Tava.Aur, 960f, 48f, 0.5f);
             DataDeAcum(m_Ploua ? "plouă" : null);
+            if (m_Popas != null) RegulaPopasului();
+        }
+
+        // in the middle, in one row or, a longer one, in two, broken where the sentence breathes: in a window wider than 16:9
+        // the tags over their heads come up as high as this, on its left and on its right
+        void RegulaPopasului()
+        {
+            const float m = 22f, lat = 500f;
+            string r = m_Popas.rand;
+            float Lat(string s) => m_T.Lat(s, m_T.f, m);
+            var randuri = new List<string> { r };
+            if (Lat(r) > lat)
+            {
+                int la = Enumerable.Range(1, r.Length - 1).Where(i => r[i] == ' ' && (r[i - 1] == ':' || r[i - 1] == ','))
+                    .OrderBy(i => Mathf.Max(Lat(r.Substring(0, i)), Lat(r.Substring(i + 1)))).FirstOrDefault();
+                randuri = la > 0 ? new List<string> { r.Substring(0, la), r.Substring(la + 1) } : Randurile(r, m_T.f, m, lat);
+            }
+            var z = Tava.Zona(m_Sus, "Regula popasului");
+            for (int i = 0; i < randuri.Count; i++) m_T.Rand(z, randuri[i], m_T.f, m, Tava.Crem, 960f, 129f + 26f * i, 0.5f);
         }
 
         // the line under it: the day, and what is to be said of the hour
@@ -140,13 +160,17 @@ namespace FangsHonor.Sat
             return true;
         }
 
+        // under the castle's wall no beast comes: nobody has to be on watch there
+        bool NuVineNimic => TreburiTabara.Regula(m_Popas, "atac", 1f) <= 0f;
+
         void TinePlanul()
         {
+            if (NuVineNimic && s_Aseara.Count > 0) return;   // (or the next evening would open with nobody on watch)
             s_Aseara.Clear();
             foreach (var kv in m_Treburi) s_Aseara[kv.Key.fisa.nume] = kv.Value;
         }
 
-        SocotealaNoptii Socoteala(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) => new SocotealaNoptii(treburi, m_Teren, m_Ploua, Foc(treburi), ZiuaMaine);
+        SocotealaNoptii Socoteala(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) => new SocotealaNoptii(treburi, m_Teren, m_Ploua, Foc(treburi), ZiuaMaine, m_Popas);
 
         // ---------------------------------------------------------------- the evening
 

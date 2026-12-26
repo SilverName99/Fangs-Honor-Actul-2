@@ -94,11 +94,12 @@ Textele și numele noi sunt PROVIZORII, propuse de Claude. „Fortul Străjii”
 | Loc | Mic | Ore de mers de la Baum | Se poate intra? |
 |---|---|---|---|
 | Baum | | | da, în sat |
-| Castelul de pe stâncă | | 26: două zile, peste vad (mutat de autor mai departe) | încă nu |
-| Sătucul cu cai | | 121: 10 zile (decis de autor) | da: harta lui și cinci locuri (`Surse/Satuc/README.md`) |
+| Castelul de pe stâncă | | 58, pe ocoliș (mutat de autor mai departe) | nu: poarta e închisă |
+| Sătucul cu cai | | 113, pe ocoliș: ~10 zile (decis de autor) | da: harta lui și cinci locuri (`Surse/Satuc/README.md`) |
 | Copacul mare | da | 1 | încă nu |
 | Tabăra Kaiei | da | 2 | încă nu |
 | Podul ars | da | 13 | încă nu |
+| Vadul | da | 60, pe ocoliș | încă nu |
 | Poarta de piatră | da | 27 | încă nu |
 | Piatra cu semne | da | 32 | încă nu |
 | Locul crăpăturii | | 37: 3 zile, ca în Actul 1 („Drumul trezirii”) | încă nu |
@@ -163,6 +164,21 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
   - Unele opțiuni apar doar cu cineva în grup (Finn, Elian). Altele cer rații sau monede: fără ele, se văd stinse, cu motivul.
   - Ce urmează arată și ce s-a câștigat sau pierdut: rații, monede, viață, timp. Timpul pierdut mută și opririle de noapte.
   - **„Luptați”** pornește lupta în scena de luptă a locului (`sector_lupta=`): cei trei, cu rănile lor, contra lupilor sau a mistrețului. După luptă, „Mai departe” îi duce înapoi unde erau, iar rănile rămân. Ce se întâmplă după fugă, înfrângere sau victorie: „După luptă”, mai jos (25 decembrie 2026).
+
+## Locurile ocolișului, popasurile și convoiul (pasul C3, făcut 26 decembrie 2026, în tura de noapte)
+
+Direcțiile sunt ale autorului (răspunsurile din 23 decembrie 2026). Locurile, numele, textele și cifrele sunt **propuse de Claude**, PROVIZORII; povestea, cu variante, e în `poveste_de_verificat.md`.
+
+- **Locurile de pe drum** (`Calatoria.Locuri.cs`): un eveniment din `Surse/Drum/evenimente.txt` cu `nod:<nodul de pe hartă>` în locul terenului se deschide când grupul ajunge prima oară la nodul acela, o singură dată în tot jocul, și niciodată din întâmplare. Semnul lui e `vazut_<id>`. Nu ține loc de întâmplarea zilei. Sunt șapte: Copacul mare, Podul ars, Stâna de sub poartă, Poarta de piatră, Muchia dealului, castelul și Vadul.
+  - O opțiune cu `popas=<id>` oprește grupul acolo peste noapte. Se vede doar între orele din `ora=` și doar dacă mai sunt cel puțin trei ore de drum.
+  - `vede=1`: de sus se vede ce așteaptă mâine pe drum.
+- **Pământul ocolișului** se schimbă de patru ori: pădure, dealuri, pădure, câmp, lanuri. Terenul și orele fiecărei bucăți sunt în `sector.txt` (`sector_drum=`). Dacă ocolișul pare prea lung sau prea scurt, se întoarce o singură cifră: orele de la `vad|rascruce_stanca` (19).
+- **Ce s-a văzut dinainte** (`Calatoria.Vazute.cs`) se ține pe zile: o întâmplare văzută vine în ziua ei, iar o zi văzută liberă rămâne liberă, în afară de locuri.
+- **Popasurile cu nume** (`sector_popas=` în `sector.txt`; `Calatoria.Popasuri.cs`): nouăsprezece, fiecare cel mult o dată pe drum. Șapte sunt ale unor locuri: grupul le prinde dacă seara cade aproape, și merge până la două ore peste apus ca să ajungă la ele. Celelalte se trag după teren. Fiecare are un singur dar sau o singură hibă, doar pentru noaptea aceea (`TreburiTabara.Popasul.cs`); cheile sunt explicate deasupra rândurilor din `sector.txt`. Unde nu vine nicio fiară (`atac=0`, sub zidul castelului) nu rămâne nimeni de strajă degeaba, iar seara următoare se întoarce straja de dinainte (`TaberaNoptii.Panoul.cs`, `NuVineNimic`).
+- **Lemnele**: un om aduce cel mult două brațe pe seară, iar grupul duce cel mult patru (`TreburiTabara.LemnePeSeara`, `PlafonLemne`).
+- **Convoiul** (`Convoiul.cs`) are trepte cu nume, la 50, 40, 30, 20, 10 și 0 zile rămase: o veste pe panoul mic, un rând în jurnal, vorbe pe drum. Vestea așteaptă până nu mai e nimic pe ecran, iar cea nespusă până la capăt vine din nou. Tot acolo stau faptele care îl întârzie (`k_Fapte`: deocamdată doar podul eliberat, două zile) și zilele de drum ale grupului: 26 de la sătuc, 4 prin pod, 10 pe ocoliș. La zero jocul merge mai departe.
+- **Pe hartă** (`HartaSectorului.Vazute.cs`): un semn pentru azi și unul pentru mâine, acolo unde vine întâmplarea, cu cine a văzut-o pe cartonașul lui. O zi văzută liberă are punctele verzi. La fel pe banda drumului, și pe drumul văzut de aproape: un disc pe zilele ei, sau o dungă verde sub ziua liberă. O flacără mică arată locurile la care se poate înnopta.
+- **De pe marginea drumului** (`DrumulDeAproape.Margine.cs`), doar pe drumul văzut de aproape, doar ziua și nu la ×2: vreascuri, un izvor, sunătoare (cu Fratele Elian), hribi, o pungă pierdută (cu Finn). Apar cam o dată pe zi, cel mult de două ori, și se iau cu un clic. Câte, unde și cât de des: tabelul `k_Culese` și cifrele de sub el.
 
 ## Baum, aranjat de autor (19 decembrie 2026)
 
@@ -350,7 +366,7 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 - **Zilele** (`BandaZilelor.cs`): fiecare zi e o felie în culorile locurilor prin care trece, cu un cort la fiecare noapte. Pe hartă, punctele zilei de azi sunt aurii, iar corturile au numărul nopții (`HartaSectorului.Zile.cs`), pe pergament, nu cu roșu. Cu două drumuri pe hartă, numerele apar doar pe cel de sub mouse: „2” se citea și ca drumul 2.
 - **Numele locurilor** sunt pe plăcuțe de pergament și se apasă ca locul însuși (`HartaSectorului.Nume.cs`). Casa: se poate intra. Săbiile: o primejdie cunoscută. „!”: acolo duce pasul de acum al misiunii. Când un cort, indicatorul sau foaia i-ar acoperi numele, el se mută în cel mai apropiat loc liber.
 - **Locurile goale** (`HartaSectorului.Gol`) sunt cele fără vedere a lor și fără barieră: foaia spune „Încă nu e nimic de făcut aici.”, iar „Pornește” întreabă o dată. Când un loc primește o vedere, mesajul dispare singur.
-- **Convoiul** (`Interfata/PlacaConvoiului.cs`), sus în dreapta: zilele lui și șase romburi, unul aprins de la început, apoi încă unul la 50, 40, 30, 20 și 10 zile. Sub mouse, un card: treapta pe nume, zilele de care are nevoie grupul și rezerva. Numele treptelor și zilele drumului sunt scrise acolo până vine clasa convoiului (pasul C3).
+- **Convoiul** (`Interfata/PlacaConvoiului.cs`), sus în dreapta: zilele lui și șase romburi, unul aprins de la început, apoi încă unul la 50, 40, 30, 20 și 10 zile. Sub mouse, un card: treapta pe nume, zilele de care are nevoie grupul și rezerva. Numele treptelor și zilele drumului sunt în `Convoiul.cs`.
 
 ### Cât merg
 

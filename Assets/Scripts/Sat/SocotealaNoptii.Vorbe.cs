@@ -18,13 +18,13 @@ namespace FangsHonor.Sat
             switch (m_Treburi[m])
             {
                 case Treaba.Lemne:
-                    var (min, max) = Lemne(m, m_Teren);
+                    var (min, max) = TreburiTabara.LemneIntre(m, m_Teren, m_Popas);
                     return max == 0 ? ("nu găsește", -1) : min == 0 ? (max == 1 ? "poate lemne" : $"0–{max} lemne", 0)
                          : (max == 1 ? "aduce lemne" : $"+{(min == max ? "" : min + "–")}{max} lemne", 1);
                 case Treaba.Straja:
                 case Treaba.StrajaVeteranului:
                 case Treaba.UltimulDeStraja:
-                    return om.obosit ? ("mâine obosit" + A(m), -1) : ("atac " + Procent(atac), 1);
+                    return om.obosit ? ("mâine obosit" + A(m), -1) : ("risc " + Procent(atac), 1);
                 case Treaba.Odihna:
                     return om.odihna > 0 ? ($"+{om.odihna} viață", 1) : om.eraObosit && !om.obosit ? ("mâine odihnit" + A(m), 1)
                          : om.armura > 0 ? ($"+{om.armura} armură", 1) : ("doarme", 0);
@@ -50,7 +50,7 @@ namespace FangsHonor.Sat
             switch (m_Treburi[m])
             {
                 case Treaba.Lemne:
-                    var (min, max) = Lemne(m, m_Teren);
+                    var (min, max) = TreburiTabara.LemneIntre(m, m_Teren, m_Popas);
                     string cate = $"{Intre(min, max, "braț", "brațe")} de lemne";
                     if (max == 0) l.Add(("nu găsește nimic", -1));
                     else if (min == 0) l.Add((max == 1 ? "cel mult un braț de lemne" : cate, 0));
@@ -59,7 +59,7 @@ namespace FangsHonor.Sat
                 case Treaba.Straja:
                 case Treaba.StrajaVeteranului:
                 case Treaba.UltimulDeStraja:
-                    l.Add((atac < 0.005f ? "scade atacul sub 1%" : $"scade atacul la {Procent(atac)}", 1));
+                    l.Add(atac <= 0f ? ("nicio fiară aici", 0) : (atac < 0.005f ? "risc sub 1%" : $"risc de fiare: {Procent(atac)}", 1));
                     if (om.obosit) l.Add(("mâine obosit" + A(m), -1));
                     break;
                 case Treaba.Odihna:
@@ -108,7 +108,7 @@ namespace FangsHonor.Sat
 
         /// <summary>Would the fire burn without the wood he brings?</summary>
         bool FocFara(Grupul.Membru m) =>
-            Grupul.Lemne + m_Treburi.Where(x => x.Key != m && x.Value == Treaba.Lemne).Sum(x => LemneDeObicei(x.Key, m_Teren)) >= 1;
+            TreburiTabara.SansaFocului(m_Treburi.Where(x => x.Key != m).ToDictionary(x => x.Key, x => x.Value), m_Teren, m_Popas) >= 0.7f;
 
         bool Raniti => oameni.Keys.Any(x => x.Viu && x.viata < x.ViataMax);
         int Inchise => oameni.Values.Count(x => x.inchisa);   // the heavy wounds Elian closes tonight

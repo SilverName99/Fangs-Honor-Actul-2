@@ -84,13 +84,16 @@ namespace FangsHonor.Sat
             m_Plan = p;
             m_Tinta.gameObject.SetActive(p != null);
             if (p != null) m_Tinta.anchoredPosition = new Vector2(p.spre.poz.x, -p.spre.poz.y);
-            AseazaNumele();
-            // over the dots: the target, the names, the mission's sign, the marker
+            // over the dots: the target, the flames of the places' stops under it, the names (they keep clear of both), the
+            // mission's sign, the marker
             m_Tinta.SetAsLastSibling();
+            ArataFlacarile(p, alta);
+            AseazaNumele();
             foreach (var n in m_Nume) n.rt.SetAsLastSibling();
             m_Misiune.SetAsLastSibling();
             m_Indicator.SetAsLastSibling();
             if (p != null && p == Calatoria.Plan) StingeTrecute(p, Calatoria.Parte);
+            else ArataVazutele(null);
         }
 
         // how many days of a way are behind at an hour of walking (0 = its first day)
@@ -181,7 +184,7 @@ namespace FangsHonor.Sat
 
         int m_ZiuaPunctelor = -1;
 
-        // what is behind the group fades; a new day's dots turn gold when it begins
+        // what is behind the group fades; a new day's dots turn gold when it begins; then what is known of the road ahead
         void StingeTrecute(Plan p, float parte)
         {
             float mers = parte * p.oreMers;
@@ -198,6 +201,7 @@ namespace FangsHonor.Sat
             m_ZiuaPunctelor = azi;
             for (int i = 0; i < m_OrePopasuri.Count && i < m_Popasuri.Count; i++)
                 m_Popasuri[i].GetComponent<CanvasGroup>().alpha = m_OrePopasuri[i] <= mers + 0.01f ? 0.5f : 1f;
+            ArataVazutele(p);
         }
 
         // the diamond breathes a little, so that the eye finds where the way ends

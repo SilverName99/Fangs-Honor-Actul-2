@@ -32,11 +32,11 @@ namespace FangsHonor.Sat
             pag.gameObject.SetActive(false);   // (closed from this very moment, not from the frame's end)
             Destroy(pag.gameObject);
             if (inainte && sat) SatNavigare.Instanta.Mergi(l.vedere);
-            else if (inainte && seara) yield return TabaraLaLoc(p.TerenLa(1f));
+            else if (inainte && seara) yield return TabaraLaLoc(p.TerenLa(1f), l.nod);
         }
 
         // a night at the place, as at the garrison's bridge (TabaraLaPod): they wait for the evening, then the camp
-        IEnumerator TabaraLaLoc(string teren)
+        IEnumerator TabaraLaLoc(string teren, string nod)
         {
             var mz = Momentul;
             if (mz == null) yield break;
@@ -48,6 +48,7 @@ namespace FangsHonor.Sat
                 while (mz.OraSeMisca) yield return null;
             }
             float zori = Calatoria.ZoriDupa(mz.OraTotala);
+            Calatoria.TabaraLaCapat(nod);
             var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, 1, teren);
             while (!tab.Gata) yield return null;
             if (mz.OraTotala < zori - 0.01f) mz.AvanseazaOra(zori - mz.OraTotala, secundeNoapte);   // (if the camp itself did not show it passing)

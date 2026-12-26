@@ -215,7 +215,7 @@ namespace FangsHonor
             Misiunile.LaZi();   // the missions' steps this moment ticks are in it too
             return new Antet
             {
-                loc = peDrum ? "pe drum, spre " + Calatoria.Plan.spre.nume : sat.UndeEGrupul,
+                loc = peDrum ? "pe drum, spre " + Calatoria.Plan.spre.FaraArticol : sat.UndeEGrupul,
                 vedere = peDrum ? "sector" : sat.Curenta.id,
                 ora = mz.OraTotalaTinta,   // (hours still passing, a sleep: their end)
                 vreme = mz.VremeaCurenta,

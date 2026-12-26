@@ -361,7 +361,7 @@ Câte rații cere drumul, pentru trei oameni:
 - **până la pod**: 6 (două nopți; trei, dacă se pleacă după 17:45);
 - **prin pod, până la Rast**, cum socotește harta drumul dintr-o bucată: 9, dacă se pleacă înainte de 13:20 sau după 19:00, altfel 12;
 - **mers cu oprirea și lupta de la pod** (10 minute de rundă): trei nopți dacă se pleacă înainte de 12:18 minus cât ține lupta, mai târziu de obicei patru. A patra se hrănește din merindele palisadei (`Prada.cs`): odată podul luat, 9 rații la plecare ajung;
-- **pe ocoliș**: 30.
+- **pe ocoliș**: 27 (nouă nopți); 30, dacă se pleacă între 14:00 și 19:00.
 
 O dimineață bine gândită dă 9, o zi liniștită 12, o zi plină vreo 20, două zile vreo 34.
 

@@ -15,6 +15,9 @@ namespace FangsHonor.Sat
 
         readonly HashSet<string> m_Lasate = new HashSet<string>();   // "Lasă-l" was said of it
 
+        // said as of several: more than one, or a name that is of several by itself
+        static bool Multe(string id, int cate) => cate > 1 || id == "ciuperci" || id == "lemne";
+
         void Asteapta()
         {
             var lucruri = Lucrurile(true);
@@ -41,10 +44,10 @@ namespace FangsHonor.Sat
             PeScandura(lucruri, 0f, 384f, 29f, 38f, 306f, 770f, 246f, 236f, (z, ce, xm, ym, mic) =>
             {
                 int n = Rucsacul.Incape(ce.id, ce.cate);
-                var (text, c) = m_Lasate.Contains(ce.id) ? (ce.cate == 1 ? "rămâne aici" : "rămân aici", Tava.CremStins)
-                              : n == 0 ? (ce.cate == 1 ? "n-are loc" : "n-au loc", Tava.Rosu)
+                var (text, c) = m_Lasate.Contains(ce.id) ? (Multe(ce.id, ce.cate) ? "rămân aici" : "rămâne aici", Tava.CremStins)
+                              : n == 0 ? (Multe(ce.id, ce.cate) ? "n-au loc" : "n-are loc", Tava.Rosu)
                               : n < ce.cate ? (n == 1 ? "încape una" : $"încap {n}", Tava.Aur)
-                              : (ce.cate == 1 ? "are loc" : "au loc", Tava.Verde);
+                              : (Multe(ce.id, ce.cate) ? "au loc" : "are loc", Tava.Verde);
                 m_T.Rand(z, (ce.cate > 1 ? $"×{ce.cate} · " : "") + text, m_T.fb, mic ? 21f : 23f, c, xm, ym, 0.5f);
             });
         }
@@ -61,11 +64,11 @@ namespace FangsHonor.Sat
         void DeLuat(Detalii d, Rucsacul.Lucru l)
         {
             int n = Rucsacul.Incape(l.id, l.cate), are = Rucsacul.Cate(l.id), rest = (Rucsacul.PeLoc - are % Rucsacul.PeLoc) % Rucsacul.PeLoc;
-            string p = Pronume(l.nume, l.cate);
+            string p = Multe(l.id, l.cate) ? "le" : Pronume(l.nume);
             d.rau = n == 0;
-            if (n == 0) d.urmare = $"Rucsacul e plin: scoate ceva din el, ca {(l.cate == 1 ? "să-i" : "să le")} faci loc.";
+            if (n == 0) d.urmare = $"Rucsacul e plin: scoate ceva din el, ca {(Multe(l.id, l.cate) ? "să le" : "să-i")} faci loc.";
             else if (n < l.cate) d.urmare = $"{(n == 1 ? "Încape doar una" : $"Încap doar {n}")} din {l.cate}.";
-            else d.urmare = are > 0 && rest >= l.cate ? $"Ai {are}; mai {(rest == 1 ? "încape una" : $"încap {rest}")} pe același\u00a0loc." : $"{(l.cate == 1 ? "Are" : "Au")} loc în\u00a0rucsac.";
+            else d.urmare = are > 0 && rest >= l.cate ? $"Ai {are}; mai {(rest == 1 ? "încape una" : $"încap {rest}")} pe același\u00a0loc." : $"{(Multe(l.id, l.cate) ? "Au" : "Are")} loc în\u00a0rucsac.";
             d.fapta = $"Ia-{p}";
             d.laFapta = n > 0 ? () =>
             {
@@ -96,7 +99,7 @@ namespace FangsHonor.Sat
         {
             if (Rucsacul.DeLuat.All(x => m_Lasate.Contains(x.id))) return true;
             var ramas = Rucsacul.DeLuat;
-            bool una = ramas.Sum(x => x.cate) == 1;
+            bool una = ramas.Count == 1 && !Multe(ramas[0].id, ramas[0].cate);
             Intreaba(una ? "Rămâne aici" : "Rămân aici", Rucsacul.Icon(ramas[0].id), $"{Rucsacul.TextDeLuat()}.", $"Nu se mai {(una ? "poate" : "pot")} lua.", "Lasă aici", apoi, "Înapoi");
             return false;
         }

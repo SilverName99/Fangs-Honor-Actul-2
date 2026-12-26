@@ -23,6 +23,7 @@ namespace FangsHonor.Sat
 
         public readonly bool foc, ceaun;
         public readonly int lemneMin, lemneMax, vanatMin, vanatMax;   // gathered and hunted tonight, from-to
+        public readonly int lemneGata, lemneFoc;                      // the wood lying ready at a named stop; what its fire takes
         public readonly int trebuie, mancat;                          // the rations of the supper: needed, eaten
         public readonly List<Grupul.Membru> flamanzi, straja;
         public readonly float atac;
@@ -31,11 +32,13 @@ namespace FangsHonor.Sat
 
         readonly IReadOnlyDictionary<Grupul.Membru, Treaba> m_Treburi;
         readonly string m_Teren;
+        readonly Calatoria.LocDePopas m_Popas;
 
-        public SocotealaNoptii(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi, string teren, bool ploua, bool foc, int ziuaMaine)
+        public SocotealaNoptii(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi, string teren, bool ploua, bool foc, int ziuaMaine, Calatoria.LocDePopas popas = null)
         {
             m_Treburi = treburi;
             m_Teren = teren;
+            m_Popas = popas;
             this.foc = foc;
             var membri = treburi.Keys.ToList();
             bool Are(Treaba x) => treburi.Values.Contains(x);
@@ -43,10 +46,12 @@ namespace FangsHonor.Sat
             foreach (var kv in treburi)
             {
                 if (kv.Value != Treaba.Lemne) continue;
-                var (min, max) = Lemne(kv.Key, teren);
+                var (min, max) = TreburiTabara.LemneIntre(kv.Key, teren, popas);
                 lemneMin += min;
                 lemneMax += max;
             }
+            lemneGata = Mathf.RoundToInt(TreburiTabara.Regula(popas, "lemne"));
+            lemneFoc = TreburiTabara.LemneleFocului(popas);
             if (Are(Treaba.Vanatoarea)) (vanatMin, vanatMax) = Vanatul(teren);
 
             ceaun = Are(Treaba.LaCeaun);
@@ -55,10 +60,10 @@ namespace FangsHonor.Sat
             mancat = Mathf.Min(trebuie, ratii);
             flamanzi = membri.OrderByDescending(m => m.noptiFlamand).Skip(TreburiTabara.Satui(membri.Count, ratii, ceaun)).ToList();
             straja = membri.Where(m => TreburiTabara.Toate[treburi[m]].paza > 0).ToList();
-            atac = TreburiTabara.SansaAtac(teren, foc, ploua, TreburiTabara.Paza(treburi.Values));
+            atac = TreburiTabara.SansaAtac(teren, foc, ploua, TreburiTabara.Paza(treburi.Values), popas);
 
-            bool ultimul = Are(Treaba.UltimulDeStraja), ceai = Are(Treaba.Musetel);
-            oblojire = Are(Treaba.Oblojirea) ? TreburiTabara.Oblojire + (foc ? TreburiTabara.OblojireCuFoc : 0) : 0;
+            bool ultimul = Are(Treaba.UltimulDeStraja), ceai = Are(Treaba.Musetel), strajaOdihnita = TreburiTabara.StrajaOdihnita(popas);
+            oblojire = Are(Treaba.Oblojirea) ? TreburiTabara.Oblojire + (foc ? TreburiTabara.OblojireCuFoc : 0) + Mathf.RoundToInt(TreburiTabara.Regula(popas, "oblojire")) : 0;
             foreach (var m in membri)
             {
                 var info = TreburiTabara.Toate[treburi[m]];
@@ -66,7 +71,7 @@ namespace FangsHonor.Sat
                 if (m.Viu && nopti < TreburiTabara.FlamandNeoblojit) v = Mathf.Min(m.ViataMax, v + oblojire);
                 bool oblojit = Are(Treaba.Oblojirea) && nopti < TreburiTabara.FlamandNeoblojit;
                 bool doarme = info.odihneste && nopti == 0;
-                if (doarme) cat = (foc ? TreburiTabara.OdihnaCuFoc : TreburiTabara.OdihnaFaraFoc) + (ultimul ? TreburiTabara.DormMaiBine : 0);
+                if (doarme) cat = TreburiTabara.Odihna(foc, popas) + (ultimul ? TreburiTabara.DormMaiBine : 0);
                 if (nopti > 0) cat -= TreburiTabara.Flamand;
                 if (m.noptiSangerare > 0) cat -= TreburiTabara.RanaUrataPeNoapte;
                 if (m.noptiOtrava > 0) cat -= TreburiTabara.RanaUrataPeNoapte;
@@ -80,8 +85,8 @@ namespace FangsHonor.Sat
                     inchisa = oblojit && m.noptiRanaGrea > 0,
                 };
                 om.odihna = doarme ? Mathf.Max(0, om.viata - v) : 0;
-                bool deFoame = nopti >= TreburiTabara.FlamandObosit;
-                om.obosit = deFoame || (!ceai && (info.vegheaza || (doarme ? m.obositPanaInZiua >= ziuaMaine : m.obosit)));
+                bool deFoame = nopti >= TreburiTabara.FlamandObosit, linistit = info.vegheaza && strajaOdihnita;   // (awake, but not tired of it)
+                om.obosit = deFoame || (!ceai && ((info.vegheaza && !linistit) || (doarme || linistit ? m.obositPanaInZiua >= ziuaMaine : m.obosit)));
                 oameni[m] = om;
                 viata += m.viata;
                 viataDupa += om.viata;
@@ -89,18 +94,15 @@ namespace FangsHonor.Sat
             }
         }
 
-        /// <summary>How much wood one brings, from-to (TreburiTabara.Treci: his skill, the land, and the luck between 0.8 and
-        /// 1.4).</summary>
-        public static (int min, int max) Lemne(Grupul.Membru m, string teren)
+        /// <summary>The armfuls there will be when the fire has burnt, from-to: no more than can be carried.</summary>
+        public (int min, int max) LemneRamase
         {
-            float cat = TreburiTabara.PricepereLemne(m) * TreburiTabara.Locul(teren).lemne;
-            int macar = teren == "padure" ? 1 : 0;
-            return (Mathf.Max(macar, Mathf.RoundToInt(cat * 0.8f)), Mathf.Max(macar, Mathf.RoundToInt(cat * 1.4f)));
+            get
+            {
+                int are = Grupul.Lemne + lemneGata;
+                return (Mathf.Clamp(are + lemneMin - lemneFoc, 0, TreburiTabara.PlafonLemne), Mathf.Clamp(are + lemneMax - lemneFoc, 0, TreburiTabara.PlafonLemne));
+            }
         }
-
-        /// <summary>What he most likely brings: whole armfuls, as they are counted (two who find nothing do not make a fire).</summary>
-        public static int LemneDeObicei(Grupul.Membru m, string teren) =>
-            Mathf.Max(teren == "padure" ? 1 : 0, Mathf.RoundToInt(TreburiTabara.PricepereLemne(m) * TreburiTabara.Locul(teren).lemne * 1.1f));
 
         /// <summary>The rations of a hunt, from-to.</summary>
         public static (int min, int max) Vanatul(string teren) => teren == "padure" ? (3, 5) : teren == "podis" ? (2, 4) : (1, 3);
@@ -113,7 +115,7 @@ namespace FangsHonor.Sat
         public static string Procent(float sansa)
         {
             int p = Mathf.RoundToInt(sansa * 100f);
-            return p > 0 ? p + "%" : "sub 1%";
+            return p > 0 || sansa <= 0f ? p + "%" : "sub 1%";
         }
 
         // ("Kaia și Ember" are two)

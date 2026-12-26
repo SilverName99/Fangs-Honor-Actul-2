@@ -264,7 +264,8 @@ namespace FangsHonor.Lupta
         /// <summary>For how many days the rations last, one a day for each.</summary>
         public static int ZileRatii => Membri.Count == 0 ? 0 : Ratii / Membri.Count;
 
-        /// <summary>About how many days the convoy still has to Altaris on day <paramref name="ziua"/> of the game.</summary>
-        public static int ZileConvoi(int ziua) => Mathf.Max(0, ZileConvoiLaStart - (ziua - 1));
+        /// <summary>About how many days the convoy still has to Altaris on day <paramref name="ziua"/> of the game: one less
+        /// each day, and those the group's deeds have won (Sat.Convoiul).</summary>
+        public static int ZileConvoi(int ziua) => Mathf.Max(0, ZileConvoiLaStart + Sat.Convoiul.ZileCastigate - (ziua - 1));
     }
 }
