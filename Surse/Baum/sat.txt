@@ -67,6 +67,8 @@ dialoguri=Surse/Baum/dialoguri_misiuni.txt
 dialoguri=Surse/Baum/dialoguri_lectie.txt
 dialoguri=Surse/Baum/dialoguri_prada.txt
 dialoguri=Surse/Baum/dialoguri.txt
+# grupul pe drum: cuvântul dat la plecare
+dialoguri=Surse/Drum/grup.txt
 dialog_portrete=Assets/Art/Dialog/Portrete
 dialog_chenar=Assets/Art/Interfata/Dialog
 inceput=camera_vale|trezirea

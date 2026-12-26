@@ -15,7 +15,7 @@ Devine `docs/glosar` al jocului după ce îl vede autorul. Numele marcate „pro
 |---|---|---|
 | Povestea: gânduri, povestire, ce s-a întâmplat, alegeri, pașii misiunilor, jurnalul | prin Vale, la persoana I: „eu” cât e singur în Baum, „noi” din clipa în care grupul pornește la drum | „Mă dor spatele și palmele.” · „Ne înconjoară încet, cu botul jos.” · „Am ajuns la sătuc.” |
 | Interfața: butoane, carduri, fișe, sfaturi, ce a ieșit dintr-o apăsare, ce lipsește | îi spune jucătorului „tu” | „Pornește” · „Dormi 2 ore” · „Ai dormit 6 ore.” · „Alege-le în rucsac.” · „n-ai destule rații” |
-| Despre cineva din grup | la persoana a III-a, și despre Vale acolo unde rândul îi spune pe nume (dimineața taberei, fișele abilităților) | „Finn îi momește departe” · „Vale a stat de vorbă cu fiecare la foc.” |
+| Despre cineva din grup | la persoana a III-a, și despre Vale acolo unde rândul îi spune pe nume (dimineața taberei, fișele abilităților) | „Finn îi momește departe” · „Vale a stat de vorbă cu Finn la foc.” |
 | „Voi” | nu apare în nimic din ce spune jocul; oamenii își pot spune „voi” între ei | Kaia: „De acolo luați cai...” |
 | O alegere | o replică a lui Vale, cu punct sau semnul întrebării, ori o faptă între paranteze; ce costă stă la sfârșit | „O tocană, doamna Agnes. (3 monede)” · „(Luptăm.)” · „(Vânez, 5 ore.)” · „(Finn îi momește departe.)” |
 | Regulile de luptă și ale taberei | fără persoană; „aliații”, „inamicii”, „grupul”, „toți” | „toți aliații lovesc cu 25% mai tare” · „nu prinde grupul pe nepregătite” |
@@ -140,7 +140,10 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Prada | ce lasă inamicii învinși | loot, recompensă |
 | marfă | lucru care se vinde și nu intră în rații | - |
 | Blană de lup, Piele de mistreț, Blană de lup de ceață, Scoarță de scorburar, Glandă cu venin, Placă de pietros | prada din fiare, de vânzare | blăniță, piele de porc, coajă, venin (ca nume de marfă) |
-| încredere | cât se încred tovarășii în Vale | - |
+| încredere | cât se încred tovarășii în Vale, de la 0 la 5; crește câte 1: „+1 încredere” | bulină, punct |
+| cuvântul dat | ce îi promite Vale unuia din grup, la plecare; îl ține sau îl calcă | făgăduială, jurământ |
+| lucru de seară | miere, alifie, legătură de mușețel, legătură de lumânări: unul pe seară, la tabără | consumabil |
+| Umăr la umăr; Scut și lumină, Deschide-mi drum, Spate în spate, Nicovala și ciocanul | ce fac tovarășii pentru Vale în luptă, de la încrederea 3, respectiv 5 (nume propuse de Claude) | gest, abilitate în doi |
 | braț de lemne | cât arde focul o noapte | „1 lemne” |
 | „Popas: Sub stână” | numele taberei de diseară, când are unul: în capul panoului ei; în jurnal, „Noaptea a doua: Sub stână” | - |
 | Avem vreme, Zilele se scurtează, Zile numărate, Pe muchie de cuțit, Tobele se aud, Ultimele zile, Sub ziduri | treptele convoiului, după zilele rămase: în cardul plăcuței și în carte | - |
@@ -224,5 +227,5 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | „1 rație”, „5 rații”, „20 de rații”; „1 zi”, „15 zile”, „60 de zile” | „1 rații”, „15 de zile”, „20 rații” |
 | „+2 Pâine” | „+2 × Pâine” |
 | nume de piese și de ferestre, nearticulate: „Scut de lemn”, „Vestă de piele”, „Inventar” | „Scutul de lemn”, „Inventarul” |
-| eticheta de după un rând de tabără, între paranteze: „(încrederea crește)” | cu literă mică, după punct |
+| eticheta de după un rând de tabără, între paranteze: „(încrederea lui Finn: 3 din 5)” | cu literă mică, după punct |
 | ș, ț cu virgulă dedesubt | ş, ţ cu sedilă |

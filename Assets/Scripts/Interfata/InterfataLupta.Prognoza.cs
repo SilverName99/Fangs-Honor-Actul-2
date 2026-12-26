@@ -319,6 +319,7 @@ namespace FangsHonor.Interfata
             var e = EfectulPe(p, a);
             if (e != null) jos.Add(PePergament(e));
             foreach (var rand in DespreOrci(p, a, ce)) jos.Add(PePergament(rand));
+            foreach (var rand in DespreGrup(p, a)) jos.Add(PePergament(rand));
             bool cuMare = m_ProgMare.text.Length > 0;
             m_ProgDreapta.text = Ui.Legat(string.Join("\n", dr));
             m_ProgJos.text = Ui.Legat(string.Join("\n", jos));   // (no word alone at a row's end: "fără critic" stays whole)
@@ -405,7 +406,7 @@ namespace FangsHonor.Interfata
             if (at.ce.Count == 1)
             {
                 var p = at.ce[0];
-                if (p.oprit) nota.Add("Scutul de lumină o oprește");
+                if (p.oprit) nota.Add(ScutulOpreste(at, p));
                 else
                 {
                     var arm = CeOpreste(p);

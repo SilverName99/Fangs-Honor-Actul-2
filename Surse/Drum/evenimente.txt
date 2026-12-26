@@ -25,6 +25,9 @@
 # sfat=<id>|<a câta opțiune, de sus, de la 1>|<cine, cu numele din grup>|<vorba lui>
 #   vorba cuiva din grup despre o opțiune: fața lui stă pe opțiune, vorba apare cu mouse-ul pe ea. Se vede doar dacă omul
 #   e în grup. Vorbele sunt ciorne ale lui Claude.
+#   Cine e ascultat (opțiunea lui e aleasă) capătă +1 încredere, o dată pe etapă, adică de la un sat la următorul
+#   (PROVIZORIU; Assets/Scripts/Sat/GrupulPeDrum.cs). O opțiune care cere pe cineva din grup e sfatul lui, chiar fără rând aici.
+#   Cel mult doi pe o opțiune. „bariera_pod_piatra” e panoul garnizoanei de la pod (HartaSectorului.LaBariera).
 
 sansa=0.06
 
@@ -33,24 +36,38 @@ optiune=lupi|(Luptăm.)|||lupta=Lup cenușiu*3|Lupii se reped. Scoatem armele.
 optiune=lupi|(Le aruncăm din rații.)||ratii=2|ratii=-2|Lupii se aruncă pe carne și ne lasă să trecem.|O haită de lupi ne-a ieșit în cale. Le-am aruncat din rații și ne-au lăsat să trecem.
 optiune=lupi|(Fugim.)|||ore=2;viata=-2|Fugim printre copaci până scăpăm de lupi. Pierdem două ore, iar crengile ne zgârie.|Am fugit de o haită de lupi și am pierdut două ore.
 optiune=lupi|(Finn îi momește departe.)|Finn||ore=1|Finn fluieră, trage lupii după el printre copaci și se întoarce gâfâind, după o oră.|Finn a momit departe o haită de lupi.
+sfat=lupi|1|Roderick|Lupi flămânzi. Îi luăm acum, pe lumină, băiete, nu la noapte, lângă foc.
+sfat=lupi|1|Bram|Am toporul în mână. De niște lupi costelivi nu fug.
+sfat=lupi|2|Fratele Elian|Sunt numai coaste, Vale. Două rații, și nu sângerează nimeni.
 sfat=lupi|4|Finn|Două rații pentru niște lupi? Îi duc eu de nas. O oră și sunt înapoi.
 
 eveniment=mistret|padure,lanuri|Un mistreț în drum|Un mistreț mare scurmă în mijlocul drumului. Se uită la noi și nu se dă la o parte.
 optiune=mistret|(Luptăm.)|||lupta=Mistreț*1|Mistrețul pufnește și se repede.
 optiune=mistret|(Îl ocolim.)|||ore=1|Ocolim prin tufișuri, pe departe. Pierdem o oră.|Am ocolit un mistreț și am pierdut o oră.
 optiune=mistret|(Elian îl liniștește.)|Fratele Elian||ore=0.5|Fratele Elian vorbește încet, cu mâinile deschise, și nu se grăbește deloc. După o vreme, mistrețul mai pufnește o dată și intră în desiș.|Fratele Elian a liniștit un mistreț care ne tăia calea.
+sfat=mistret|1|Finn|Ăla nu-i mistreț, Vale. E cină.
+sfat=mistret|1|Bram|Stă în mijlocul drumului. Drumul e al nostru.
+sfat=mistret|2|Roderick|Un colț de mistreț ține un om pe loc o lună. Îl ocolim, băiete. O oră nu-i nimic.
 sfat=mistret|3|Fratele Elian|Lasă-mă pe mine, Vale. E speriat, nu rău.
 
 eveniment=calator|*|Un călător|Un bătrân cu un măgar încărcat ne iese în cale. Vinde merinde și știe vești de pe drum.|fara=pod_liber
-optiune=calator|(Cumpărăm merinde.)||monede=5|monede=-5;ratii=+3|Pâinea e tare, dar ține la drum.|Am cumpărat merinde de la un bătrân cu un măgar.
-optiune=calator|(Ascultăm veștile.)|||ore=0.5|„Pe drumul mare, spre apus, nu mai trece nimeni de o vreme”, zice bătrânul. „Se aude că pândesc orcii.”|Un bătrân cu un măgar ne-a spus că pe drumul mare pândesc orcii.
+optiune=calator|(Cumpărăm merinde.)||monede=6|monede=-6;ratii=+2|Pâinea e tare, dar ține la drum.|Am cumpărat merinde de la un bătrân cu un măgar.
+optiune=calator|(Cumpărăm o măsură de miere.)||monede=5|monede=-5;obiect=miere:+1|Bătrânul scoate din desagă un borcan legat la gură cu pânză. „De la stupii mei. Ultimul.”|Am cumpărat o măsură de miere de la un bătrân cu un măgar.
+optiune=calator|(Ascultăm veștile.)|||ore=0.5|„Am stat o noapte lângă podul de piatră, doar-doar m-or lăsa să trec”, zice bătrânul. „N-am trecut. Dar noaptea, la foc veghează doar câțiva. Ceilalți dorm, de se aude până la râu.”|Un bătrân cu un măgar ne-a spus că, noaptea, la pod veghează doar câțiva orci.
 optiune=calator|(Mergem mai departe.)||||Bătrânul ne urează drum bun și pleacă în treaba lui.|Am întâlnit un bătrân cu un măgar și ne-am văzut de drum.
+sfat=calator|1|Finn|Pâine tare, dar pâine. Eu aș da cele șase monede, să știi.
+sfat=calator|3|Fratele Elian|Lasă-l să vorbească, Vale. Un om singur pe drum are mai multă nevoie de urechi decât de monede.
+sfat=calator|3|Roderick|Întreabă-l de drum, băiete. Un om cu măgar vede tot și nu-l vede nimeni.
+sfat=calator|4|Bram|Avem pâine și avem picioare. Hai, băiete.
 
 eveniment=caruta|lanuri,campie|O căruță răsturnată|O căruță cu o roată ruptă zace în șanț. Caii nu mai sunt, iar în jur nu e nimeni.
-optiune=caruta|(Căutăm prin ea.)|||ore=0.5;ratii=+2;monede=+4|Găsim o traistă cu merinde și câteva monede uitate sub capră.|Am găsit merinde și câteva monede într-o căruță răsturnată.
-optiune=caruta|(Finn caută ascunzișuri.)|Finn||ore=0.5;ratii=+2;monede=+12|Finn bate în scânduri până una sună a gol. Sub ea, o traistă cu merinde și o pungă cu monede.|Finn a găsit merinde și o pungă cu monede într-o căruță răsturnată.
-sfat=caruta|2|Finn|Nu fur, Vale. Dar căruța asta nu mai e a nimănui. Lasă-mă să ciocănesc puțin.
+optiune=caruta|(Căutăm prin ea.)|||ore=0.5;ratii=+2;monede=+4;obiect=lumanari:+1|Găsim o traistă cu merinde, o legătură de lumânări și câteva monede uitate sub capră.|Am găsit merinde, lumânări și câteva monede într-o căruță răsturnată.
+optiune=caruta|(Finn caută ascunzișuri.)|Finn||ore=0.5;ratii=+2;monede=+6;obiect=lumanari:+1|Finn bate în scânduri până una sună a gol. Sub ea, o traistă cu merinde, o legătură de lumânări și o pungă cu monede.|Finn a găsit merinde, lumânări și o pungă cu monede într-o căruță răsturnată.
 optiune=caruta|(O lăsăm acolo.)||||Ne vedem de drum.|Am trecut pe lângă o căruță răsturnată.
+sfat=caruta|1|Roderick|Ce a rămas într-o căruță părăsită e al drumului, băiete. Luăm merindele și plecăm.
+sfat=caruta|1|Bram|Sacii ăia nu-i mai cară nimeni. Îi cărăm noi.
+sfat=caruta|2|Finn|Nu fur, Vale. Dar căruța asta nu mai e a nimănui. Lasă-mă să ciocănesc puțin.
+sfat=caruta|3|Fratele Elian|A fost a cuiva, Vale. Poate se întoarce după ea.
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Zece întâmplări în plus (propuse de Claude, PROVIZORII). Nicio ieșire nu e pe gratis: cu omul potrivit în grup costă mai
@@ -153,6 +170,8 @@ optiune=rupere_nori|(Roderick ne ține în pas de strajă.)|Roderick||ore=1|„U
 eveniment=loc_copac|nod:copac|Copacul mare|Ajungem la copacul mare. Frunzele lui sunt aurii, ca atunci când am fost aici cu unchiul. În iarbă au rămas lame ruginite și un scut. Pe câmpul ăsta au căzut cei 23. Printre ei, tata.
 optiune=loc_copac|(Pun palma pe scoarță și rămân lângă el.)|||ore=1;semn=copac_oprit|Scoarța e rece și aspră. Stau cu fruntea pe ea până mi se liniștește răsuflarea. Nu mă grăbește nimeni.|M-am oprit o oră la copacul mare.
 optiune=loc_copac|(Merg mai departe.)||||Trec pe lângă trunchi fără să mă opresc. Dacă mă opresc, nu mai plec.|Am trecut pe lângă copacul mare fără să mă opresc.
+sfat=loc_copac|1|Roderick|Stai cât ai nevoie, băiete. Locul ăsta nu se trece în grabă.
+sfat=loc_copac|1|Fratele Elian|Du-te, Vale. Noi te așteptăm la drum.
 
 eveniment=loc_pod_ars|nod:pod_ars|Podul ars|Podul ars e cum l-am lăsat: pari înnegriți și o singură bârnă peste gol. Dedesubt, râul vine repede și cenușiu, umflat de ploi. Pe bârnă nu încape decât un om.
 optiune=loc_pod_ars|(Trecem legați cu frânghia unchiului.)|Roderick||ore=1|Unchiul scoate frânghia din sac și ne leagă pe rând de mijloc, ca data trecută. Bârna scârțâie, dar ține. Într-o oră suntem toți dincolo.|Am trecut podul ars legați cu frânghia unchiului.
@@ -164,23 +183,34 @@ eveniment=loc_stana|nod:stana|Stâna de sub poartă|Sub Poarta de piatră e o st
 optiune=loc_stana|(Luăm lapte de pe prag și lăsăm plata.)||monede=2|monede=-2;obiect=lapte:+2|Umplem două căni și lăsăm monedele sub ștergar, să nu le ia vântul. Câinii tac și se uită la noi până plecăm.|La stâna de sub poartă am luat lapte și am lăsat două monede pe prag.
 optiune=loc_stana|(Rămânem la noapte sub stână.)||ora=14-19|popas=stana|Ne așezăm lângă gardul de nuiele, cât mai e lumină.|Am rămas peste noapte sub stână.
 optiune=loc_stana|(Mergem mai departe.)||||Ocolim țarcul pe departe, să nu speriem oile. Ciobanul o fi sus, pe deal.|Am trecut pe lângă stâna de sub Poarta de piatră.
+sfat=loc_stana|1|Finn|Lasă două monede pe prag, Vale. Să nu zică nimeni că am luat pe furiș.
 
 eveniment=loc_poarta_piatra|nod:poarta_piatra|Poarta de piatră|Poarta de piatră e tot în picioare, cu mușchi și iederă pe ea, iar drumul vechi trece pe sub arc. Alături, casa surpată: trei pereți și un cer. Vatra pe care am făcut-o aici cu unchiul e tot acolo, cu cenușa spălată de ploi.
 optiune=loc_poarta_piatra|(Ne tragem sufletul între ziduri.)|||ore=1;viata=+2|Ne așezăm la adăpostul zidului, ne scoatem cizmele și ne numărăm bășicile. O oră fără vânt face cât un somn scurt.|Ne-am odihnit o oră la casa surpată de lângă Poarta de piatră.
 optiune=loc_poarta_piatra|(Rămânem la noapte între ziduri.)||ora=14-19|popas=casa_surpata|Ne oprim aici. Zidurile țin vântul, iar vatra e gata făcută.|Am rămas peste noapte la casa surpată.
 optiune=loc_poarta_piatra|(Mergem mai departe.)||||Trecem pe sub arc fără să ne oprim. Casa surpată rămâne în urmă, cu vatra ei rece.|Am trecut pe sub Poarta de piatră fără să ne oprim.
+sfat=loc_poarta_piatra|1|Fratele Elian|O oră la adăpost, Vale. Picioarele o cer.
 
 eveniment=loc_muchie|nod:muchie|Muchia dealului|Poteca iese pe muchia dealului. De aici se vede toată valea: pădurea, râul ca o ață și o stâncă cenușie cu ziduri pe ea. Dincolo de ea, departe, pământul se face galben și neted.
 optiune=loc_muchie|(Ne uităm bine la drum de aici.)|||ore=0.5;vede=1|Ne așezăm în iarbă și urmărim poteca cu degetul, până unde intră sub copaci. Ce era de văzut, am văzut.|De pe muchia dealului am privit drumul care ne așteaptă.
 optiune=loc_muchie|(Mergem mai departe.)||||Nu zăbovim: pe muchie vântul taie.|Am trecut muchia dealului fără să ne oprim.
+sfat=loc_muchie|1|Roderick|De aici se vede drumul de mâine, băiete. O jumătate de ceas bine dată.
 
 eveniment=loc_castel|nod:castel_poarta|Castelul de pe stâncă|Castelul stă pe stânca lui, deasupra pădurii: un turn rotund, trei mai mici și ziduri cenușii. Nu iese fum pe niciun horn și nu flutură niciun steag. O potecă îngustă urcă pe stâncă până la poartă.
 optiune=loc_castel|(Urcăm până la poartă.)|||ore=1;vede=1;semn=castel_la_poarta|Poarta e închisă. Batem. Nu răspunde nimeni. De pe pragul ei se vede însă drumul până departe, în amândouă părțile.|Am urcat la poarta castelului. Era închisă și n-a răspuns nimeni.
 optiune=loc_castel|(Rămânem la noapte sub zid.)||ora=13-19|popas=zid_castel|Ne oprim la piciorul stâncii, unde zidul oprește vântul.|Am rămas peste noapte sub zidul castelului.
 optiune=loc_castel|(Mergem mai departe.)||||Trecem pe sub stâncă, cu ochii la ferestrele negre.|Am trecut pe lângă castelul de pe stâncă.
+sfat=loc_castel|1|Finn|O poartă închisă. Nu pot trece pe lângă una fără să bat.
 
 eveniment=loc_vad|nod:vad|Vadul|Coborâm la vad. Făgașele căruțelor intră în apă și ies pe malul celălalt, ca și cum s-ar putea trece. Dar apa vine repede, umflată de ploi, și la mijloc nu i se vede fundul. Noi oricum rămânem pe malul ăsta.
 optiune=loc_vad|(Ne spălăm rănile și umplem ploștile.)|||ore=2;viata=+3;obiect=apa:+4|Apa e atât de rece, că ne dor dinții. Spălăm fiecare rană și o legăm la loc, curată. Umplem toate ploștile.|La vad ne-am spălat rănile și am umplut ploștile.
 optiune=loc_vad|(Umplem doar ploștile.)|||ore=0.5;obiect=apa:+2|Umplem ploștile pe rând și plecăm.|Am umplut ploștile la vad.
 optiune=loc_vad|(Rămânem la noapte lângă vad.)||ora=14-19|popas=la_vad|Ne oprim pe prundiș, cât mai e lumină.|Am rămas peste noapte la vad.
 optiune=loc_vad|(Mergem mai departe.)||||Lăsăm vadul în urmă, cu apa lui grăbită.|Am trecut pe lângă vad.
+
+# ---- sfatul la podul de piatră: panoul garnizoanei. 1 = atacăm, 2 = plecăm pe ocoliș (se socotește abia la sosirea în
+# Rast, cu podul încă ținut), 3 = facem tabără. Aceleași nume stau și pe foaia cu cele două drumuri spre Rast.
+sfat=bariera_pod_piatra|1|Roderick|Un drum ținut de orci e un drum pe care vin orci. Peste satul nostru, băiete.
+sfat=bariera_pod_piatra|1|Bram|Am un topor și o socoteală cu ei.
+sfat=bariera_pod_piatra|2|Fratele Elian|Ocolișul ține vreo zece zile, Vale. Le avem. Și nu îngropăm pe nimeni la jumătatea drumului.
+sfat=bariera_pod_piatra|2|Finn|Fiarele nu țin poduri. Eu zic pe ocoliș.

@@ -758,7 +758,7 @@ namespace FangsHonor.Sat
                             if (n > 0) Rucsacul.Primeste(l.id, n);   // as far as it fits; the rest waits
                             else Ratia.Adauga(l.id, n);
                             int d = Ratia.Cate(l.id) - inainte;
-                            if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{Mathf.Abs(d)} {l.nume}", d > 0));
+                            if (d != 0) linii.Add(($"{(d > 0 ? "+" : "−")}{Mathf.Abs(d)} {l.Cate(Mathf.Abs(d))}", d > 0));
                         }
                         break;
                     // everything the backpack holds of a kind, sold at so much each: vinde=blana:3 (the option asks for
@@ -785,7 +785,7 @@ namespace FangsHonor.Sat
                         int cu = Mathf.RoundToInt(Numar(kv.Value.Substring(dp + 1).Trim())), avea = Grupul.IncredereaLui(cineva);
                         Grupul.CresteIncrederea(cineva, cu);
                         int d = Grupul.IncredereaLui(cineva) - avea;
-                        if (d != 0) linii.Add(($"{cineva} are {(d > 0 ? "mai multă" : "mai puțină")} încredere în tine", d > 0));
+                        if (d != 0) linii.Add((d > 0 ? GrupulPeDrum.RandCrescut(cineva) : GrupulPeDrum.RandIncredere(cineva), d > 0));
                         break;
                     }
                     // food and drink given for a meal, whichever there is most of: merinde=2,1
@@ -1108,7 +1108,7 @@ namespace FangsHonor.Sat
                     : noaptea ? $"Noaptea, {s_CuCine} ne-au atacat tabăra și ne-au risipit." : $"Ne-am luptat cu {s_CuCine} și am fost învinși.") + pierderi, rau: true);
             }
             // the tea made for the morning after the wolves
-            if (noaptea && r.fel != SfarsitLupta.Infrangere && TreburiTabara.CeaiulDeDimineata()) r.text += " Elian ne-a dat ceaiul de mușețel.";
+            if (noaptea && r.fel != SfarsitLupta.Infrangere && TreburiTabara.CeaiulDeDimineata()) r.text += " Am băut cu toții ceaiul de mușețel.";
             // he left Baum without Roderick's lesson: the first fight won teaches him the blow
             string invatat = victorie ? LectiaLuiRoderick.DupaVictorie() : null;
             if (invatat != null)

@@ -357,6 +357,8 @@ De unde vin merindele (cifrele sunt PROVIZORII, propuse de Claude; făcut, 26 de
 - **darurile sătenilor**: Marta, 2 tocane (după ce Finn a zis că vine); Hagen, 2 beri (după harta Kaiei);
 - **magazia orcilor de la poartă**: o dată, 2 bucăți de carne friptă și o bere.
 
+Lucrurile de seară, pentru tabără (rândurile de la sfârșitul lui `Surse/Drum/grup.txt`; ce fac: `Surse/Tabara/README.md`): o măsură de miere de la Issem, 5 monede, una pe zi; după discuția cu Elian despre vis, o singură dată, o legătură de mușețel și alifia de la Bătrâna Morwen și două legături de lumânări de la el.
+
 Câte rații cere drumul, pentru trei oameni:
 - **până la pod**: 6 (două nopți; trei, dacă se pleacă după 17:45);
 - **prin pod, până la Rast**, cum socotește harta drumul dintr-o bucată: 9, dacă se pleacă înainte de 13:20 sau după 19:00, altfel 12;

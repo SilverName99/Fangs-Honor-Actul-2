@@ -120,15 +120,24 @@ namespace FangsHonor.Sat
         void AltDrum(Plan p)
         {
             StopAllCoroutines();
-            bool acasa = p.spre.id == (LoculGrupului ?? start);
-            // (the same place taken again is no change to tell)
-            if (p.spre.id != Calatoria.Plan?.spre.id)
-                JurnalulDrumului.Scrie(acasa ? $"Ne-am întors din drum, spre {p.spre.FaraArticol}." : $"Am schimbat drumul: mergem spre {p.spre.FaraArticol}.");
+            StartCoroutine(SchimbaDrumul(p));
+        }
+
+        IEnumerator SchimbaDrumul(Plan p)
+        {
+            Merge = true;
             m_Oprit = false;
             ScoateLoculPeDrum();
             Pasul.Liber();
+            bool acasa = p.spre.id == (LoculGrupului ?? start);
+            // (they may have set out on a short way, and the first one with a night on it be this)
+            if (!acasa && CerCuvantul(p))
+                while (PovesteaSat.Deschisa) yield return null;
+            // (the same place taken again is no change to tell)
+            if (p.spre.id != Calatoria.Plan?.spre.id)
+                JurnalulDrumului.Scrie(acasa ? $"Ne-am întors din drum, spre {p.spre.FaraArticol}." : $"Am schimbat drumul: mergem spre {p.spre.FaraArticol}.");
             Calatoria.Porneste(p);
-            StartCoroutine(Mergi());
+            yield return Mergi();
         }
 
         // "Oprește": what can be done here

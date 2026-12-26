@@ -14,13 +14,19 @@ namespace FangsHonor.Sat
     {
         const float k_SearaLaLoc = 17f;   // from this hour the page offers the camp: two before the road's own stop (PROVISIONAL)
 
-        // the page of the stage; pleaca: who of the group goes home from here, in words
-        IEnumerator Pagina(Plan p, Etapa.Fila fila, IEnumerable<string> pleaca)
+        // the page of the stage; pleaca: who of the group goes home from here, in words; grup: what the road did to the group, at
+        // the stage's end (the convoy's row comes after it)
+        IEnumerator Pagina(Plan p, Etapa.Fila fila, IEnumerable<string> pleaca, List<(Etapa.Fel, string)> grup)
         {
+            int convoi = fila.randuri.FindIndex(r => r.fel == Etapa.Fel.Convoi);
+            fila.randuri.InsertRange(convoi < 0 ? fila.randuri.Count : convoi, grup);
             var l = p.spre;
             float acum = Momentul != null ? Momentul.OraTotala : p.sosire, ora = Mathf.Repeat(acum, 24f);
             string cine = string.Join(" ", pleaca);
             if (cine != "") fila.randuri.Add((Etapa.Fel.Pleaca, cine));
+            // where the inn has an evening of its own (Surse/Drum/grup.txt), until it has been had; not in the hours when it sleeps
+            if (PovesteaSat.AreSeara(l.vedere) && ora >= 5f && ora < 22f)
+                fila.randuri.Add((Etapa.Fel.Han, $"Aici e han: {(ora >= 19f ? "în seara asta" : "diseară")} putem dormi în paturi."));
             var d = Calendar.Data(1 + Mathf.FloorToInt(acum / 24f));
             bool sat = !string.IsNullOrEmpty(l.vedere), seara = !sat && (ora >= k_SearaLaLoc || ora < 5f);
             var butoane = sat ? new[] { $"Intră în {l.nume}", "Rămâi pe hartă" } : seara ? new[] { "Fă tabăra aici", "Rămâi pe hartă" } : new[] { "Mai departe" };

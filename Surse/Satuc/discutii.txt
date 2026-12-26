@@ -12,7 +12,8 @@
 # optiune=<id discuție>|<butonul>|<cine trebuie să fie în grup>|<ce cere: ratii=, monede=, semn=, fara=, ora=, are=<lucru din rucsac>>|<efecte>|<ce urmează>|<discuția următoare>
 #   efectele, despărțite prin „;”: ratii=+6, monede=-12, viata=+5, ore=8, semn=a,b, misiune=<id>, primiti=<ce>, somn (doarme
 #   până dimineața, la 7), asteapta=21 (trece timpul până la ora aceea, fără somn), vinde=blana:3 (toate blănurile, cu 3
-#   monede bucata), jurnal=<un rând în jurnalul drumului> (fără „;” în el)
+#   monede bucata), jurnal=<un rând în jurnalul drumului> (fără „;” în el), vedere=<vederea în care se trece după discuție>,
+#   seara=<ramura care pornește după discuție: o seară întreagă, până la somn; Surse/Drum/grup.txt>
 #   o opțiune fără „ce urmează” și cu o discuție următoare trece direct la ea; fără discuție următoare, se închide
 # marfa=<cine>|<lucrul>|<cât cere pe unul>|<cât dă el pe unul>|<când>|<ce spune la întoarcere>
 #   un rând pentru fiecare lucru vândut sau cumpărat (formatul întreg, în Surse/Baum/dialoguri.txt). Le deschide o opțiune cu
@@ -74,11 +75,11 @@ optiune=crescatoare_dupa|La revedere.||||
 
 # ---- Arcașa, la casa mesagerilor ----
 # (de la 19 la 22 stă în sala hanului, lângă vatră)
-discutie=arcasa_la_vatra|arcasa|fara=misiune:mesagerul;ora=19-22|Tessa|Tessa stă jos, lângă vatră, și își drege săgețile, pană cu pană. Când ne vede, lasă săgeata din mână. „Mergeți spre Altaris? Fratele meu, Colm, a plecat într-acolo după seceriș, cu vestea despre orci. N-a mai venit.”
-optiune=arcasa_la_vatra|Ce s-a întâmplat cu el?|||misiune=mesagerul|„Asta vreau să aflu. Berta, hangița, știe când a plecat, iar pe tabla mesagerilor e scris tot drumul lui.”|
+discutie=arcasa_la_vatra|arcasa|fara=misiune:mesagerul;ora=19-22|Tessa|Tessa stă jos, lângă vatră, și își drege săgețile, pană cu pană. Când ne vede, lasă săgeata din mână. „Mergeți spre Altaris? Fratele meu, Colm, a plecat într-acolo cu vestea despre orci. N-a mai venit.”
+optiune=arcasa_la_vatra|Ce s-a întâmplat cu el?|||misiune=mesagerul|„Asta vreau să aflu. Berta, hangița, a vorbit ultima cu el, iar pe tabla mesagerilor scrie cine a mai plecat înaintea lui.”|
 optiune=arcasa_la_vatra|La revedere.||||
-discutie=arcasa|arcasa|fara=misiune:mesagerul|Tessa|Tessa trage cu arcul în țintele de paie; săgețile se strâng toate în mijloc. Când ne vede, coboară arcul. „Mergeți spre Altaris? Fratele meu, Colm, a plecat într-acolo după seceriș, cu vestea despre orci. N-a mai venit.”
-optiune=arcasa|Ce s-a întâmplat cu el?|||misiune=mesagerul|„Asta vreau să aflu. Berta, hangița, știe când a plecat, iar pe tabla mesagerilor e scris tot drumul lui.”|
+discutie=arcasa|arcasa|fara=misiune:mesagerul|Tessa|Tessa trage cu arcul în țintele de paie; săgețile se strâng toate în mijloc. Când ne vede, coboară arcul. „Mergeți spre Altaris? Fratele meu, Colm, a plecat într-acolo cu vestea despre orci. N-a mai venit.”
+optiune=arcasa|Ce s-a întâmplat cu el?|||misiune=mesagerul|„Asta vreau să aflu. Berta, hangița, a vorbit ultima cu el, iar pe tabla mesagerilor scrie cine a mai plecat înaintea lui.”|
 optiune=arcasa|La revedere.||||
 discutie=arcasa_afla|arcasa|semn=stiu_plecarea,tabla;fara=mesagerul_gata|Tessa|„Ați aflat ceva?”
 optiune=arcasa_afla|(Îi spunem ce am aflat și o chemăm cu noi.)|||semn=mesagerul_gata,arcasa_vine|Ascultă fără să clipească. Când terminăm, își strânge coarda arcului. „Atunci vin cu voi. Am calul meu și arcul. Dacă Colm e pe drumul ăla, îl găsesc.”|
@@ -93,7 +94,7 @@ discutie=arcasa_ramas|arcasa|semn=arcasa_ramane|Tessa|Trage mai departe în țin
 optiune=arcasa_ramas|La revedere.||||
 
 # ---- Tabla mesagerilor, pe peretele casei ----
-discutie=tabla|tabla|fara=tabla|Tabla mesagerilor|Pe tablă sunt bătute în cuie numele mesagerilor și zilele plecării. Lângă ultimele trei, Pell, Wendel și Colm Swiftroad, nu scrie nimic: nici „întors”, nici „căzut”. Colm a plecat ultimul, după seceriș, spre Altaris, „cu vestea cea mare”.
+discutie=tabla|tabla|fara=tabla|Tabla mesagerilor|Pe tablă sunt bătute în cuie numele mesagerilor și zilele plecării. Lângă ultimele trei, Pell, Wendel și Colm Swiftroad, nu scrie nimic: nici „întors”, nici „căzut”.
 optiune=tabla|(Citim mai departe.)|||semn=tabla|Mai jos, cineva a zgâriat cu vârful cuțitului, strâmb: „Pândesc la al doilea vad.”|
 optiune=tabla|Pleacă||||
 discutie=tabla_dupa|tabla||Tabla mesagerilor|Numele, zilele, cuiele ruginite. Și zgârietura de jos: „Pândesc la al doilea vad.”
@@ -112,9 +113,13 @@ marfa=hangita|blana_ceata||7||Berta suflă în păr și se uită cum se așază 
 marfa=hangita|scoarta||9||Berta varsă o cană de apă pe ea. Pe dos, uscat. „O bat în cuie la ușa pivniței. Nouă monede.”
 marfa=hangita|venin||9||Berta o ia cu cleștele de la vatră și o pune într-un borcan. „Pentru șobolanii din pivniță. Un strop ajunge toată iarna.”
 marfa=hangita|placa||3||„Piatră? Din piele?” Berta le pune pe vatră și le cântărește din ochi. „Țin căldura toată noaptea. Le iau pe toate.”
-optiune=hangita|(Îi arătăm steagul de la pod.)||semn=trofeu_steag;fara=steag_aratat|semn=steag_aratat;obiect=tocana:+3|Berta se uită la cârpa roșie, apoi la ușă. „Strângeți-l. Aici vin și de-ai lor, după bir.” Pe urmă pune pe masă o oală de tocană. „Asta e din partea casei. Pentru pod.”|hangita
-optiune=hangita|Vrem să dormim aici, până dimineața. (8 monede)||monede=8;ora=7-6|monede=-8;somn|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
-optiune=hangita|Când a plecat ultimul mesager?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„Colm? După seceriș. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Clatină din cap. „Acum e brumă în fiecare dimineață. Mesagerii nu întârzie niciodată.”|hangita
+optiune=hangita|(Îi arătăm steagul de la pod.)||semn=trofeu_steag;fara=steag_aratat|semn=steag_aratat;obiect=tocana:+3,bere:+3|Berta se uită la cârpa roșie, apoi la ușă. „Strângeți-l. Aici vin și de-ai lor, după bir.” Pe urmă pune pe masă o oală de tocană și trei halbe de bere. „Astea sunt din partea casei. Pentru pod.”|hangita
+# prima noapte la han e o seară întreagă, în sală (Surse/Drum/grup.txt); cu podul liber, patul din seara aceea e din
+# partea casei, iar în nopțile de după, 8 monede
+optiune=hangita|Rămânem peste noapte.||semn=pod_liber;fara=seara_satuc|semn=seara_satuc;vedere=han_sala;seara=han_gratis||
+optiune=hangita|Rămânem peste noapte. (8 monede)||monede=8;fara=pod_liber,seara_satuc|monede=-8;semn=seara_satuc;vedere=han_sala;seara=seara_satuc||
+optiune=hangita|Vrem să dormim aici, până dimineața. (8 monede)||monede=8;ora=7-6;semn=seara_satuc|monede=-8;somn|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
+optiune=hangita|Ce știți de Colm, mesagerul?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„A plecat după seceriș. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Clatină din cap. „Acum e brumă în fiecare dimineață. Mesagerii nu întârzie niciodată.”|hangita
 optiune=hangita|Ce se aude pe drumul mare?||||„Că nu mai vine nimeni dinspre apus. Negustorii ocolesc pe la nord, prin păduri. Iar noaptea câinii latră spre pădure, apoi tac.”|hangita
 optiune=hangita|La revedere.||||
 
@@ -150,5 +155,5 @@ chip=arcasa_dupa|zambet
 chip=arcasa_ramas|trist
 chip=arcasa_ramas_la_vatra|trist
 chip=hangita|trist|(Îi arătăm steagul de la pod.)
-chip=hangita|trist|Când a plecat ultimul mesager?
+chip=hangita|trist|Ce știți de Colm, mesagerul?
 chip=hangita|trist|Ce se aude pe drumul mare?

@@ -351,6 +351,7 @@ namespace FangsHonor.Test
             Joc.DeLaInceput();
             foreach (var cine in new[] { "Fratele Elian", "Finn", "Roderick", "Bram" }) Grupul.Adauga(cine);   // everyone who walks, each with his own drawing
             Povestea.Pune(InterfataSat.SemnHartaSectorului);   // Kaia has given them her map
+            foreach (var c in GrupulPeDrum.Cuvinte) Povestea.Pune("fag_dat_" + c.id);   // (what each asks for at the leaving: EcranulDrumului)
             SatNavigare.Cerut = "sector";                      // the village opens on it, as after a road, without Vale's waking
             SceneManager.LoadScene(Joc.ScenaInceputului);
             yield return Asteapta(Joc.ScenaInceputului, 15);
@@ -832,7 +833,11 @@ namespace FangsHonor.Test
             yield return Clic("Pornește");
             yield return Cadre(20);
             if (PanouMic.Deschis != null) yield return Apasa(Key.Digit1);   // too few rations: they set out all the same
-            float pana = Time.realtimeSinceStartup + 10f;
+            float pana = Time.realtimeSinceStartup + 5f;
+            while (!PovesteaSat.Deschisa && !Calatoria.Activa && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Vorba("cuvantul_dat");
+            Judeca("what each asks for at the leaving", PovesteaSat.Deschisa ? "the talk did not end" : GrupulPeDrum.DeIntrebat ? "somebody was not asked" : null);
+            pana = Time.realtimeSinceStartup + 10f;
             while ((!Calatoria.Activa || Calatoria.Mers < 1f) && Time.realtimeSinceStartup < pana) yield return null;
             yield return Captura("in_mers");
             Judeca("setting out from a place's sheet", Calatoria.Activa && Calatoria.Mers >= 1f ? null : "they did not set out");
@@ -855,6 +860,10 @@ namespace FangsHonor.Test
             typeof(Calatoria).GetProperty("Mers", BF)?.SetValue(null, Mathf.Max(Calatoria.Mers, Calatoria.Plan.oreMers - 0.3f));
             Calatoria.Reprogrameaza(TimpSat.Momentul.OraTotala);
             pana = Time.realtimeSinceStartup + 15f;
+            while (!PaginaDrumului.Deschisa && !PovesteaSat.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Vorba("cuvantul_tinut");
+            Judeca("the word given, answered at the end of a stage", GrupulPeDrum.Cuvinte.Any(c => GrupulPeDrum.Dat(c) && !GrupulPeDrum.Spus(c) && Grupul.InGrup(c.nume)) ? "somebody did not say what he thinks of it" : null);
+            pana = Time.realtimeSinceStartup + 10f;
             while (!PaginaDrumului.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
             yield return Cadre(60);
             yield return Captura("pagina_etapei");
@@ -864,6 +873,20 @@ namespace FangsHonor.Test
             yield return Captura("in_rast");
             var sat = SatNavigare.Instanta;
             Judeca("into the hamlet, from the page", sat != null && sat.Curenta != null && sat.Curenta.id == "satuc" ? null : $"the view is {sat?.Curenta?.id}");
+        }
+
+        // A talk that the road opens by itself (when there is one), by the keys alone: Space for the next words, 1 for Vale's answer
+        IEnumerator Vorba(string nume)
+        {
+            if (!PovesteaSat.Deschisa) yield break;
+            yield return Cadre(60);
+            yield return Captura(nume);
+            float pana = Time.realtimeSinceStartup + 25f;
+            while (PovesteaSat.Deschisa && Time.realtimeSinceStartup < pana)
+            {
+                yield return Apasa(Key.Space);
+                if (PovesteaSat.Deschisa) yield return Apasa(Key.Digit1);
+            }
         }
 
         // The night's camp on that way: somebody chosen by a click on himself, a chore on its card, then the night on the tray, page

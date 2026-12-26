@@ -15,7 +15,7 @@ namespace FangsHonor.Sat
     public static class Etapa
     {
         /// <summary>What a row of the page tells: its picture and its ink go by it.</summary>
-        public enum Fel { Drum, Lupte, Deschis, Ratii, Monede, Convoi, Pleaca }
+        public enum Fel { Drum, Lupte, Deschis, Ratii, Monede, Convoi, Pleaca, Cuvant, Incredere, Han }
 
         class Cont
         {

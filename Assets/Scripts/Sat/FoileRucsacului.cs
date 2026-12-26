@@ -382,11 +382,12 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- a square
 
-        static bool EMerinde(Rucsacul.Lucru l) => l != null && l.piesa == null && Ratia.Al(l.id) is { Marfa: false };
+        static bool EMerinde(Rucsacul.Lucru l) => l != null && l.piesa == null && Ratia.Al(l.id) is { Marfa: false, Seara: false };
 
         // what a thing is for
         static Folosinta SemnulLui(Rucsacul.Lucru l) =>
-            l.piesa != null || l.id == "ratii" || l.id == "lemne" ? Folosinta.Niciuna : l.id.StartsWith("obiect:") ? Folosinta.Lupta : EMerinde(l) ? Folosinta.Merinde : Folosinta.Marfa;
+            l.piesa != null || l.id == "ratii" || l.id == "lemne" ? Folosinta.Niciuna : l.id.StartsWith("obiect:") ? Folosinta.Lupta : EMerinde(l) ? Folosinta.Merinde
+            : Ratia.Al(l.id) is { Seara: true } ? Folosinta.Niciuna : Folosinta.Marfa;
 
         // the sign on its square, only where it tells something: on bread (the one eaten and the one kept for a fight look alike and
         // have one name), or where whoever sells buys it too
@@ -402,7 +403,7 @@ namespace FangsHonor.Sat
             if (l.id == "ratii") return "La tabără: una de om pe zi.";
             if (l.id == "lemne") return "La tabără: un braț arde o noapte.";
             if (l.id.StartsWith("obiect:")) return string.IsNullOrEmpty(l.text) ? "Se folosește în luptă." : $"În luptă: {char.ToLower(l.text[0])}{l.text.Substring(1)}";
-            return Ratia.Al(l.id) is { } x ? (x.Marfa ? "De vânzare, la negustor sau la han." : $"Merinde: {x.Fel} pentru rații.") : "";
+            return Ratia.Al(l.id) is { } x ? (x.Marfa ? "De vânzare, la negustor sau la han." : x.Seara ? "La tabără: unul pe seară." : $"Merinde: {x.Fel} pentru rații.") : "";
         }
 
         /// <summary>The card at the mouse: a set's piece says how much of the set he wears.</summary>

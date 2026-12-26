@@ -198,15 +198,13 @@ namespace FangsHonor.Sat
         }
 
         // the talks with Vale bring trust (accepted by the author, 23 December 2026): the first one with each of them, +1, said
-        // under his face when the talk is over. (Step C4: Grupul.CresteDeDrum(cu) in place of the last condition and of
-        // CresteIncrederea, GrupulPeDrum.RandIncredere(cu, true) for the text.)
+        // under his face when the talk is over; it counts with the road's (when that is at its most, the next talk brings it)
         static void Incredere(Vorba v)
         {
             string cu = v.replici.Any(r => r.cine == "Vale") ? v.replici.Select(r => r.cine).FirstOrDefault(c => c != "Vale") : null;
-            if (cu == null || Povestea.Are("apropiat:" + cu) || Grupul.IncredereaLui(cu) >= Grupul.IncredereMax) return;
+            if (cu == null || Povestea.Are("apropiat:" + cu) || !Grupul.CresteDeDrum(cu)) return;
             Povestea.Pune("apropiat:" + cu);
-            Grupul.CresteIncrederea(cu, 1);
-            s_Rand.Enqueue((cu, "<i>(încrederea crește)</i>"));
+            s_Rand.Enqueue((cu, $"<i>{GrupulPeDrum.RandCrescut(cu, true)}</i>"));
         }
 
         /// <summary>The next line of the talk under way, the one on the screen being read (false: it is over).</summary>

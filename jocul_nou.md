@@ -334,7 +334,7 @@ Decis de autor:
 - **Unele personaje sunt mai bune decât altele** la unele treburi (lemne, vânat...).
 - **Ce face fiecare în tabără** (propus de Claude, ales de autor, 18 decembrie 2026): în fiecare seară, fiecare personaj face **un singur lucru**: o treabă obișnuită sau abilitatea lui de tabără.
   - **Treburile pe care le poate face oricine:** **Adună lemne** (focul cere lemne; fără foc odihna e mai slabă și fiarele găsesc tabăra mai ușor), **Stă de strajă** (scade șansa unui atac noaptea), **Se odihnește** (își reface puterile; o rană mică se vindecă puțin).
-  - **Vale:** **Vorba bună** (stă la foc cu fiecare; crește încrederea în grup) și **Ultimul de strajă** (ia straja cea mai grea; tabăra e greu de surprins, iar ceilalți dorm mai bine; Vale nu se odihnește). **Fără vise din tabără** (decis de autor): visele sunt momente de poveste, puse anume.
+  - **Vale:** **Vorba bună** (stă la foc cu fiecare; crește încrederea în grup; din 27 decembrie 2026 stă la foc cu unul singur, ales de jucător: **propus de Claude**, ca seara să ceară o alegere) și **Ultimul de strajă** (ia straja cea mai grea; tabăra e greu de surprins, iar ceilalți dorm mai bine; Vale nu se odihnește). **Fără vise din tabără** (decis de autor): visele sunt momente de poveste, puse anume.
   - **Elian:** **Oblojirea** (cu ierburi și lumină din palme, vindecă rănile tuturor, mult mai bine decât odihna) și **Ceaiul de mușețel** (ca în Actul 1; scoate otrava și sângerarea și alungă oboseala).
   - **Finn:** **La ceaun** (ca în Actul 1, gătește mai bine din ce au; grupul folosește mai puține rații în seara aceea) și **Iscoada** (cercetează împrejurimile noaptea; poate găsi monede sau ierburi sau vede ce îi așteaptă a doua zi pe drum, iar lupta de a doua zi nu-i mai prinde pe nepregătite).
   - **Kaia:** **Vânătoarea cu Ember** (aduce carne, deci rații pentru toți) și **Citește urmele** (arată ce fiare sunt pe drum).
@@ -369,7 +369,7 @@ Decis de autor:
   - **Se odihnește**: își reface puterile, iar o rană mică se vindecă puțin.
 - **Abilitățile de tabără**, câte două:
   - **Vale**:
-    - *Vorba bună*: crește încrederea în grup;
+    - *Vorba bună*: stă la foc cu unul singur, ales de jucător, și îi crește încrederea (**propus de Claude**, 27 decembrie 2026; înainte, tuturor);
     - *Ultimul de strajă*: tabăra e greu de surprins și ceilalți dorm mai bine, dar el nu se odihnește.
     - Fără vise din tabără: visele sunt momente de poveste, puse anume.
   - **Elian**:
@@ -418,12 +418,12 @@ Decis de autor:
   - Mereu: în luptele de a doua zi, +10 precizie în primele 2 runde.
 - **Vânătoarea cu Ember**: 3–5 rații în pădure, 2–4 pe podiș, 1–3 în loc deschis.
 - **Citește urmele**: spune ce fiare vin mâine. Cu fiarele de a doua zi, +10 precizie în primele 2 runde.
-- **Vorba bună**: +1 încredere la fiecare (cel mult 5).
+- **Vorba bună**: +1 încredere celui cu care stă de vorbă (cel mult 5).
 - **Povestea de la foc**: +1 încredere celui mai neîncrezător, iar a doua zi +5 precizie și +5% critic în lupte (Curaj).
 - **Nicovala de drum**: armura tuturor, întreagă.
 - **Ascuțirea**: +20% daune în luptele de a doua zi.
 - **Otrava și sângerarea** rămase la sfârșitul unei lupte țin 2 nopți: −2 viață pe noapte și reapar în lupta următoare, cu 2, apoi 1. O luptă nu le ia nopțile de la capăt: doar o rană nouă le prelungește (**propus de Claude**).
-- **Ce face încrederea**: de hotărât. Deocamdată doar se vede în carte.
+- **Ce face încrederea**: în luptă, de la 3 și de la 5 („Grupul pe drum”, mai jos). Ce face anume e **propus de Claude**, de hotărât.
 
 **Cerute de autor după prima încercare** (19 decembrie 2026):
 - **Chipul taberei de noapte** (ales de autor din trei idei desenate, 25 decembrie 2026): **„Pe rând, la foc”**. Dai clic pe un om de lângă foc și el se luminează; jos, pe aceeași tavă de piele ca la inventar, apar doar cele cinci treburi ale lui, mari, fiecare cu ce aduce; deasupra capului fiecăruia, o etichetă cu treaba lui de acum; în dreapta, „Noaptea, pe scurt” și „Dormi”. Desenele alese: `Surse/Tabara/panou_idei/A/ecran.png`, `sase.png`, `grea.png`. Ia locul tabelului cu treburile tuturor.
@@ -772,6 +772,14 @@ Decis de autor:
   - **Grupul vorbește pe drum**: 26 de vorbe între câte doi, fiecare o singură dată în tot jocul, cel mult una pe zi, la clipa ei: după o luptă, aproape de pod, cu sacul gol, pe ceață, pe ploaie, dimineața, spre seară. Prima vorbă a lui Vale cu fiecare îi aduce +1 încredere. Cât vorbesc doi, nu se deschide nimic peste ei, iar o tabără cerută între timp se face chiar acolo, îndată după ultima vorbă. O replică întreruptă de o oprire se spune din nou. Nici ploaia simțită dinainte, nici vorbele despre convoi nu se pierd sub o întâmplare.
   - **„Se lasă seara”** are în spate apusul pictat, în câmp deschis și pe cer senin.
   - **De hotărât** (de autor): cum își vorbesc cei care nu și-au vorbit în Actul 1; dacă lucrurile mari nespuse între ei (vindecarea Martei, porunca tatei) se spun tot pe drum sau rămân pentru amintiri.
+- **Grupul pe drum: sfaturi, încredere, cuvântul dat, seri** (făcut, 27 decembrie 2026, în tura de noapte; direcțiile și pragurile 3 și 5 sunt din propunerile acceptate de autor; gesturile, numele, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Drum/grup.txt`, `Surse/Tabara/README.md` și `Surse/Sector7/README.md`, iar povestea, cu variante, în `poveste_de_verificat.md`):
+  - **Sfatul**: la lupi, la mistreț, la călător, la căruță, la locurile de pe ocoliș și la garnizoana de la pod, lângă o alegere stă fața celui care o vrea, iar sub mouse, vorba lui. Dacă alegi ce a zis el, are +1 încredere, o singură dată pe drumul de la un sat la altul; ocolișul se socotește la sosire.
+  - **Încrederea** pornește de la 2 din 5 la fiecare și nu scade. Pe drumul de la un sat la altul îi crește unui om cu cel mult 3, orice ar aduce-o: sfatul, vorbele de pe drum, serile de la foc.
+  - **De la 3**, „Umăr la umăr”: când Vale mai are cel mult o treime din viață, unul dintre ei sare în ajutor, o dată pe luptă: Elian îi pune Scutul de lumină, Finn aruncă un cuțit în cine l-a lovit, Roderick răspunde loviturii, Bram primește el loviturile o rundă întreagă. **De la 5**, o abilitate în doi: „Scut și lumină” cu Elian, „Deschide-mi drum” cu Finn, „Spate în spate” cu Roderick, „Nicovala și ciocanul” cu Bram. Merg singure și nu iau tura nimănui.
+  - **Cuvântul dat**: înainte de primul drum cu o noapte în tabără, fiecare îi cere lui Vale un lucru: Finn, nicio seară fără cină; Elian, niciun rănit lăsat neoblojit (alifia se socotește și ea); Roderick, cineva de strajă în fiecare noapte; Bram, niciun fier lăsat rupt două nopți la rând. Tabăra spune înainte de „Dormi” dacă planul îl ține. La satul următor, un cuvânt ținut aduce +1 încredere, peste cei 3; unul călcat aduce doar vorba lui. Tot atunci, la Rast, unchiul și domnul Bram își iau rămas-bun.
+  - **Seara la hanul din Rast**, prima noapte acolo: lângă Vale e un singur loc, iar cine îl ia are +1 încredere; celălalt își vede de seara lui și aduce câte ceva. Cu podul liber, patul din seara aceea e din partea casei; în nopțile de după, 8 monede.
+  - **Lucruri de seară**: miere, alifie, mușețel, lumânări, de la oamenii din Baum și de pe drum. Unul singur pe seară, ales lângă „Dormi”; se duce doar dacă folosește la ceva.
+  - **De hotărât** (de autor): ce face încrederea în luptă și numele ei; dacă „Vorba bună” rămâne cu unul singur; replicile.
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.
   - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri; nota de sub monede se citește mai bine.

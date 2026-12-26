@@ -28,7 +28,7 @@ namespace FangsHonor.Sat
                 case Treaba.Odihna:
                     return om.odihna > 0 ? ($"+{om.odihna} viață", 1) : om.eraObosit && !om.obosit ? ("mâine odihnit" + A(m), 1)
                          : om.armura > 0 ? ($"+{om.armura} armură", 1) : ("doarme", 0);
-                case Treaba.VorbaBuna: return ("+1 încredere", 1);
+                case Treaba.VorbaBuna: return Vorba is { } cu ? (cu, Grupul.LaPlafon(m_VorbaCu) ? 0 : 1) : ("n-are cu cine", 0);
                 case Treaba.Oblojirea: return Inchise > 0 ? (Inchise == 1 ? "închide rana" : "închide rănile", 1) : Raniti ? ($"+{oblojire} fiecăruia", 1) : ("n-are ce obloji", 0);
                 case Treaba.Musetel: return Ceaiul() != null ? ("ceai de leac", 1) : ("ceai cald", 0);
                 case Treaba.LaCeaun: return trebuie < TreburiTabara.RatiiNecesare(m_Treburi.Count, false) ? ("cruță rații", 1) : ("gătește", 0);
@@ -72,7 +72,10 @@ namespace FangsHonor.Sat
                         if (l.Count == 0) l.Add(("doarme până în zori", 0));
                     }
                     break;
-                case Treaba.VorbaBuna: l.Add(("+1 încredere la fiecare", 1)); break;
+                case Treaba.VorbaBuna:
+                    l.Add((Vorba ?? "n-are cu cine", 0));
+                    if (m_VorbaCu != null) l.Add(Grupul.LaPlafon(m_VorbaCu) ? ("nu mai crește", 0) : ("+1 încredere", 1));
+                    break;
                 case Treaba.Oblojirea:
                     if (Raniti) l.Add(($"+{oblojire} viață fiecăruia", 1));
                     if (Inchise > 0) l.Add((Inchise == 1 ? "închide rana grea" : "închide rănile grele", 1));
@@ -100,6 +103,9 @@ namespace FangsHonor.Sat
             if (cu < oameni) return cu > fara ? ($"{din} mănâncă {cu}, nu {fara}", 1) : ($"{din}, tot {Cati(cu)} mănâncă", -1);
             return trebuie < cer ? ($"cina cere {(trebuie == 1 ? "o rație" : trebuie + " rații")}, nu {cer}", 1) : ("cina cere la fel", 0);
         }
+
+        // "cu Finn" (null: Vale is alone)
+        string Vorba => oameni.Keys.FirstOrDefault(m => m.fisa.nume == m_VorbaCu) is { } cu ? "cu " + TreburiTabara.Scurt(cu.fisa.Persoana) : null;
 
         /// <summary>The ending of what is said of her: "obosită".</summary>
         public static string A(Grupul.Membru m) => m.fisa.Persoana.StartsWith("Kaia") || m.fisa.Persoana.StartsWith("Tessa") ? "ă" : "";

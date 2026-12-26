@@ -103,6 +103,7 @@ namespace FangsHonor.Lupta
                 ui.Runda = Runda;
                 if (Runda > 1 && m_Timp != null) m_Timp.AvanseazaOra(minutePeRunda / 60f, secundeCeas);
                 foreach (var l in Toti()) { l.aJucat = false; l.lovitRundaAsta = false; }
+                Legaturile();   // who has an ability of two with Vale (LuptaPeRunde.Grup.cs)
                 OrdineaRundei();
                 if (Runda == 1 && LaInceput != null && m_Ordine.Count > 0)   // somebody leads this fight (a lesson): his words, with everybody already on the screen
                 {
@@ -214,8 +215,9 @@ namespace FangsHonor.Lupta
 
         IEnumerator Tura(InLupta l)
         {
-            // his guard over a comrade ends as his own turn comes (Garda)
-            foreach (var o in asezare.aliatiPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
+            // his guard over a comrade ends as his own turn comes (Garda); the one Bram stepped in with, at the next one when he had
+            // not played yet in that round (LuptaPeRunde.Grup.cs)
+            foreach (var o in asezare.aliatiPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l && --s.runde <= 0);
             foreach (var o in asezare.inamiciPusi) o.stari.RemoveAll(s => s.efect == Efect.Aparat && s.dinPartea == l);
             if (l.Pregatita == null) l.Semne?.Poza(null);   // so far he was as his last deed had left him (the Scorburar curled up); with a heavy blow ready, he stays so till it falls
             // what is on him counts down; a wound takes health, stun takes the turn
@@ -571,13 +573,17 @@ namespace FangsHonor.Lupta
                     break;
                 }
 
+            if (rip == null && !raspuns) rip = SpateInSpate(cine, a, rez);
+            string cuvant = m_DeLaSine ?? CuvantulLoviturii(cine, a, rez);   // a word over him in the strike (LuptaPeRunde.Grup.cs)
+
             // the strike on screen, with the numbers in it
             if (lovitura != null)
             {
                 ui.Intunecat(true);
-                yield return lovitura.Joaca(cine, a, rez, rip);
+                yield return lovitura.Joaca(cine, a, rez, rip, cuvant);
                 ui.Intunecat(false);
             }
+            else if (cuvant != null) ui.Numar(cine, cuvant, new Color(1f, 0.85f, 0.4f), 30f);
 
             foreach (var r in rez)
             {
@@ -592,6 +598,7 @@ namespace FangsHonor.Lupta
                     if (r.oprit)
                     {
                         t.stari.RemoveAll(s => s.efect == Efect.ScutLumina);   // it broke, stopping the blow
+                        ScutSiLumina(t, cine);
                         continue;
                     }
                     if (a.Loveste)
@@ -610,8 +617,9 @@ namespace FangsHonor.Lupta
                 else if (a.efect == Efect.Aparat)
                 {
                     // Garda: the comrade is guarded until the user's next turn, and the user has more armour meanwhile
-                    t.PuneStare(Efect.Aparat, 1, 0, cine, a);
-                    cine.PuneStare(Efect.Garda, 1, a.efectTarie, cine, a);
+                    int tine = a == m_InFata && !cine.aJucat ? 2 : 1;   // (Bram before Vale, by himself: a whole round at least)
+                    t.PuneStare(Efect.Aparat, tine, 0, cine, a);
+                    cine.PuneStare(Efect.Garda, tine, a.efectTarie, cine, a);
                     ui.Numar(cine, $"+{a.efectTarie} armură", new Color(0.8f, 0.82f, 0.86f), 26f);
                     if (lovitura == null) ui.Numar(t, a.nume, new Color(1f, 0.85f, 0.4f), 28f);
                 }
@@ -645,10 +653,14 @@ namespace FangsHonor.Lupta
             if (rip != null)
             {
                 var rr = rip.rez;
-                if (lovitura == null) ui.Numar(rip.cine, "Ripostă", new Color(1f, 0.85f, 0.4f), 30f);
+                if (lovitura == null) ui.Numar(rip.cine, rip.cuvant ?? "Ripostă", new Color(1f, 0.85f, 0.4f), 30f);
                 if (!rr.ratat)
                 {
-                    if (rr.oprit) cine.stari.RemoveAll(s => s.efect == Efect.ScutLumina);
+                    if (rr.oprit)
+                    {
+                        cine.stari.RemoveAll(s => s.efect == Efect.ScutLumina);
+                        ScutSiLumina(cine, rip.cine);
+                    }
                     else
                     {
                         cine.IaDauna(rr.dauna);
@@ -688,6 +700,8 @@ namespace FangsHonor.Lupta
 
             // a step back into the shadows after it (Pas în umbră): he withdraws one column on his line
             if (a.inapoi > 0 && cine.Viu && !raspuns) yield return Retrage(cine, a.inapoi);
+
+            if (!raspuns) yield return Impreuna(cine, a, rez, rip);   // what those who trust Vale add to it (LuptaPeRunde.Grup.cs)
 
             if (DupaAbilitate != null && cine.aliat && !raspuns) yield return DupaAbilitate(this, cine, a, rez);
         }
@@ -743,8 +757,11 @@ namespace FangsHonor.Lupta
             public InLupta cine;
             public Abilitate cu;
             public Rezultat rez;
-            /// <summary>The guard who took the blow meant for him (Vale's Garda); null: he took it himself.</summary>
+            /// <summary>The guard who took the blow meant for him (Vale's Garda), or Vale, for whom he answers ("Spate în
+            /// spate"); null: he took it himself.</summary>
             public InLupta pazitor;
+            /// <summary>The word over him as he answers, when it is not "Ripostă".</summary>
+            public string cuvant;
         }
 
         /// <summary>What an ability of <paramref name="cine"/> does to <paramref name="t"/>: whether it misses or is stopped
@@ -765,7 +782,7 @@ namespace FangsHonor.Lupta
                 if (!r.ratat && !r.oprit && a.Loveste)
                 {
                     int zar = UnityEngine.Random.Range(cine.DauneMin, cine.DauneMax + 1);
-                    r.critic = UnityEngine.Random.Range(0, 100) < Socoteala.Critic(cine, a);
+                    r.critic = UnityEngine.Random.Range(0, 100) < Socoteala.Critic(cine, a, m_DeLaSine != null);
                     r.dauna = Socoteala.Dauna(cine, a, t, zar, r.critic, parte);
                 }
                 if (!r.ratat && !r.oprit) r.prinderea = Socoteala.SePrinde(t, a, Socoteala.Pierde(cine, a, t, r.dauna));

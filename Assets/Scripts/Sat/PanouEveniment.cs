@@ -321,7 +321,7 @@ namespace FangsHonor.Sat
             if (fete.Count == 0 && Al(cine) != null) fete.Add(cine);
             for (int i = Mathf.Min(2, fete.Count) - 1; i >= 0; i--)
             {
-                var m = Fata(rt, Al(fete[i]), 36f);
+                var m = Fata(rt, Al(fete[i]), 36f, sfat.Count > 0 && DeCeNuMaiCreste(fete[i]) != null);
                 Ui.Pune(m, new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(36f, 36f), new Vector2(-x - 23f, 0f));
                 x += 52f;
             }
@@ -329,12 +329,13 @@ namespace FangsHonor.Sat
             return r;
         }
 
-        // a small face in its bronze frame; the click stays its button's
-        RectTransform Fata(Transform parinte, Grupul.Membru mb, float d)
+        // a small face in its bronze frame, dim when his counsel brings no more trust; the click stays its button's
+        RectTransform Fata(Transform parinte, Grupul.Membru mb, float d, bool stinsa = false)
         {
             var m = Medalion.Creeaza(parinte, m_Tema, Pergament.Forme, d, false, false);
             m.CuCerulDeAfara();
             m.ArataMembru(mb);
+            if (stinsa) m.Stins(true);
             foreach (var g in m.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
             return (RectTransform)m.transform;
         }
@@ -362,6 +363,10 @@ namespace FangsHonor.Sat
             return l.Take(2).ToList();
         }
 
+        // why following his counsel brings no more trust on this road (null = it does)
+        static string DeCeNuMaiCreste(string cine) => Grupul.SfatAscultat(cine) ? $"L-ai ascultat deja pe {TreburiTabara.Scurt(cine)} pe drumul ăsta."
+            : Grupul.LaPlafon(cine) ? GrupulPeDrum.RandPlafon(cine) : null;
+
         // the mouse is over an option (null: over none): the words of those who want it, and at the top of the screen, beside
         // what it changes, what it takes
         void PeRaspuns(Calatoria.Optiune o, List<Calatoria.Sfat> sfat)
@@ -382,13 +387,18 @@ namespace FangsHonor.Sat
             for (int i = 0; i < sfat.Count; i++)
             {
                 float y = i * k_Sfat;
-                Ui.Pune(Fata(m_Sfaturi, Al(sfat[i].cine), 34f), Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(34f, 34f), new Vector2(24f, -y - k_Sfat / 2f));
+                string deCeNu = DeCeNuMaiCreste(sfat[i].cine);
+                Ui.Pune(Fata(m_Sfaturi, Al(sfat[i].cine), 34f, deCeNu != null), Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(34f, 34f), new Vector2(24f, -y - k_Sfat / 2f));
                 string nume = TreburiTabara.Scurt(sfat[i].cine);
                 bool are = !string.IsNullOrEmpty(sfat[i].text);
-                var n = Pergament.Scrie(m_Sfaturi, m_Tema, "Cine", are ? nume + ":" : $"{nume} se oferă.", 20f, CasetaDialog.Auriu, Pergament.Litera.Groasa, 56f, y, 300f, k_Sfat, TextAlignmentOptions.MidlineLeft);
+                // (heard already on this road: said small, under his words)
+                float h = deCeNu != null ? 27f : k_Sfat;
+                if (deCeNu != null)
+                    Pergament.Scrie(m_Sfaturi, m_Tema, "Ascultat", deCeNu, 15f, CasetaDialog.Stins, Pergament.Litera.Inclinata, 56f, y + 25f, k_LatText - 56f - 280f, 19f, TextAlignmentOptions.MidlineLeft);
+                var n = Pergament.Scrie(m_Sfaturi, m_Tema, "Cine", are ? nume + ":" : $"{nume} se oferă.", 20f, CasetaDialog.Auriu, Pergament.Litera.Groasa, 56f, y, 300f, h, TextAlignmentOptions.MidlineLeft);
                 if (!are) continue;
                 float x = 56f + n.GetPreferredValues(n.text, 1000f, k_Sfat).x + 10f;
-                var v = Pergament.Scrie(m_Sfaturi, m_Tema, "Vorba", $"„{sfat[i].text}”", 20f, CasetaDialog.Crem, Pergament.Litera.Inclinata, x, y, k_LatText - x - 280f, k_Sfat, TextAlignmentOptions.MidlineLeft);
+                var v = Pergament.Scrie(m_Sfaturi, m_Tema, "Vorba", $"„{sfat[i].text}”", 20f, CasetaDialog.Crem, Pergament.Litera.Inclinata, x, y, k_LatText - x - 280f, h, TextAlignmentOptions.MidlineLeft);
                 Pergament.Incape(v, 15f);
             }
         }
@@ -441,6 +451,10 @@ namespace FangsHonor.Sat
                 string rand = !string.IsNullOrEmpty(o.jurnal) ? o.jurnal : !string.IsNullOrEmpty(o.urmare) ? $"{m_E.titlu}. {o.urmare}" : null;
                 if (rand != null) JurnalulDrumului.Scrie(rand);
             }
+            // those who wanted it trust him more (not for the detour at the bridge, which is only looked at here: it is followed
+            // once they have come round it, HartaSectorului.Sosire)
+            if (m_Jurnal && o.efecte != "ocolis")
+                foreach (var cine in GrupulPeDrum.AscultaSfatul(m_E.id, m_E.optiuni.IndexOf(o) + 1, o)) linii.Add((GrupulPeDrum.RandCrescut(cine), true));
             Ore = ore;
             Lupta = lupta;
             Aleasa = o;

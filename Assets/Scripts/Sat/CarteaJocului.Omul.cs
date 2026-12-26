@@ -152,9 +152,32 @@ namespace FangsHonor.Sat
                 c.y = y + 6f;
                 Rand(c, $"{inc} din {Grupul.IncredereMax}", FonturiActul1.Caveat, 34f, CernealaMaro, 1.2f, stanga: (202f + Grupul.IncredereMax * 36f - 6f) / k_K);
                 c.y = y + 52f;
+                foreach (var r in GrupulPeDrum.InCarte(n)) Rand(c, r, FonturiActul1.Caveat, 34f * k, CernealaMaro, 1.15f, jos: 3f);
+                Pragurile(c, n, inc);
             }
             Subliniaza(c, 8f, 18f);
             Rand(c, text, FonturiActul1.Caveat, 40f * k, Cerneala, 1.3f);
+        }
+
+        // what his trust opens in a fight, at 3 and at 5, side by side, fainter until then; what each does is told at the foot of the
+        // right page, under the mouse
+        void Pragurile(Col c, string n, int inc)
+        {
+            var l = GrupulPeDrum.Praguri(n).Select(p => (p, t: Scris(c.cont, $"La {p.la} · <b>{p.nume}</b>", 31f, inc >= p.la ? CernealaMaro : CernealaStinsa, TextAlignmentOptions.TopLeft))).ToList();
+            if (l.Count == 0) return;
+            float Lat(TextMeshProUGUI t) => t.GetPreferredValues(t.text, 10000f, 100f).x + 4f;
+            float marime = 31f * Mathf.Min(1f, (c.lat - 20f * (l.Count - 1)) / l.Sum(x => Lat(x.t))), x = 0f;
+            foreach (var (p, t) in l)
+            {
+                t.name = "Prag " + p.la;
+                t.fontSize = marime;
+                t.textWrappingMode = TextWrappingModes.NoWrap;
+                float w = Lat(t);
+                Ui.Pune(t.rectTransform, Vector2.up, Vector2.up, new Vector2(w, 38f), new Vector2(x, -c.y));
+                Lamureste(t, p.ce);
+                x += w + 20f;
+            }
+            c.y += 39f;
         }
 
         // a thin line across a column

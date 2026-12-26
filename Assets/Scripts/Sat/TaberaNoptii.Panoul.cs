@@ -26,9 +26,14 @@ namespace FangsHonor.Sat
 
         // last night's plan, by names; empty = none yet
         [Salvat] static readonly Dictionary<string, Treaba> s_Aseara = new Dictionary<string, Treaba>();
+        [Salvat] static string s_VorbaCu;   // and with whom Vale was to talk at the fire
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void UitaAseara() => s_Aseara.Clear();
+        static void UitaAseara()
+        {
+            s_Aseara.Clear();
+            s_VorbaCu = null;
+        }
 
         RectTransform m_Panou, m_Sus, m_Seara;
         CanvasGroup m_PanouGrup;
@@ -71,6 +76,8 @@ namespace FangsHonor.Sat
             if (NuVineNimic) foreach (var m in m_Membri.Where(DeStraja).ToList()) m_Treburi[m] = Treaba.Odihna;   // (nobody is left awake for nothing)
 
             m_Ui.AscundeHud(true);
+            if (Calcate().Count > 0) ImparteSingur();   // (last night's plan may break a word tonight: the game's own keeps it, if it can)
+            AlegeVorba();
             m_Panou = Ui.Nou("Panoul taberei", root);   // (InterfataSat hides it by this name behind a window)
             Ui.Umple(m_Panou);
             m_PanouGrup = m_Panou.gameObject.AddComponent<CanvasGroup>();
@@ -168,23 +175,48 @@ namespace FangsHonor.Sat
             if (NuVineNimic && s_Aseara.Count > 0) return;   // (or the next evening would open with nobody on watch)
             s_Aseara.Clear();
             foreach (var kv in m_Treburi) s_Aseara[kv.Key.fisa.nume] = kv.Value;
+            s_VorbaCu = m_VorbaCu;
         }
 
-        SocotealaNoptii Socoteala(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) => new SocotealaNoptii(treburi, m_Teren, m_Ploua, Foc(treburi), ZiuaMaine, m_Popas);
+        SocotealaNoptii Socoteala(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi) => new SocotealaNoptii(treburi, m_Teren, m_Ploua, Foc(treburi), ZiuaMaine, m_Popas, m_VorbaCu, m_DinRucsac);
+
+        /// <summary>With whom Vale talks at the fire tonight, if that is what he does (null = there is nobody).</summary>
+        string m_VorbaCu;
+
+        // last night's one, while his trust can still rise on this road; else the one who trusts him least
+        void AlegeVorba() => m_VorbaCu = (m_Membri.Find(m => m.fisa.nume == s_VorbaCu && !Grupul.LaPlafon(s_VorbaCu)) ?? GrupulPeDrum.CelMaiNeincrezator(m_Membri))?.fisa.nume;
+
+        // the one after him, or before him, at the fire
+        void AltaVorba(int pas)
+        {
+            var l = m_LaRand.Where(m => m.fisa.nume != "Vale").Select(m => m.fisa.nume).ToList();
+            if (l.Count > 0) m_VorbaCu = l[(l.IndexOf(m_VorbaCu) + pas + l.Count) % l.Count];
+        }
+
+        // the words given that the plan would break tonight
+        List<GrupulPeDrum.Cuvant> Calcate(SocotealaNoptii s = null)
+        {
+            s ??= Socoteala(m_Treburi);
+            return GrupulPeDrum.SeCalca(m_Treburi, s.flamanzi.Count, m_Popas, m_Membri.Find(m => s.oameni[m].alifie));
+        }
 
         // ---------------------------------------------------------------- the evening
 
-        // a chore given: at once on his tag, and a moment later the next one not asked yet
-        const float k_Trece = 0.6f;
+        // a chore given: at once on his tag, and a moment later the next one not asked yet (later after Vale's talk: with whom
+        // is chosen by the same card, pressed again)
+        const float k_Trece = 0.6f, k_TreceVorba = 2.2f;
         float m_TreceLa;
+        Treaba m_PeTava;   // the chore lit on the tray
 
         void Seara()
         {
+            if (m_DinRucsac != null && Ratia.Cate(m_DinRucsac) <= 0) m_DinRucsac = null;
             var s = Socoteala(m_Treburi);
             Etichetele(s);
             FaraExplicatie();
             if (m_Seara != null) Destroy(m_Seara.gameObject);
             m_Seara = Tava.Zona(m_T.fata, "Seara");
+            if (m_Ales != null) m_PeTava = m_Treburi[m_Ales];
             CineE(m_Seara, s);
             Treburile(m_Seara);
             PeScurt(m_Seara, s);
@@ -205,14 +237,16 @@ namespace FangsHonor.Sat
             if (m_Dormit || !Poate(m_Ales, t)) return;
             m_Treburi[m_Ales] = t;
             m_Intrebati.Add(m_Ales);
+            if (t == Treaba.VorbaBuna && m_PeTava == t) AltaVorba(1);
             Seara();
-            m_TreceLa = m_LaRand.All(m_Intrebati.Contains) ? 0f : Time.unscaledTime + k_Trece;
+            m_TreceLa = m_LaRand.All(m_Intrebati.Contains) ? 0f : Time.unscaledTime + (t == Treaba.VorbaBuna ? k_TreceVorba : k_Trece);
         }
 
         void DaTuturor(bool caAseara)
         {
             if (caAseara) CaAseara();
             else ImparteSingur();
+            AlegeVorba();
             m_Intrebati.UnionWith(m_Membri);
             m_TreceLa = 0f;
             Seara();
@@ -257,6 +291,7 @@ namespace FangsHonor.Sat
             if (!m_Dormit && m_Ales != null)
             {
                 if (k.tabKey.wasPressedThisFrame) Alege(Vecin(k.shiftKey.isPressed ? -1 : 1));
+                if (k.rKey.wasPressedThisFrame && DeSeara.Count > 0) AltulDinRucsac();
                 for (int i = 0; i < Mathf.Min(k_Cifre.Length, m_LaRand.Count); i++)
                     if (k[k_Cifre[i]].wasPressedThisFrame || k[k_CifreMici[i]].wasPressedThisFrame) Alege(m_LaRand[i]);
                 int pas = k.rightArrowKey.wasPressedThisFrame ? 1 : k.leftArrowKey.wasPressedThisFrame ? -1 : 0;
@@ -265,6 +300,13 @@ namespace FangsHonor.Sat
                     var l = TreburiTabara.Pentru(m_Ales).Where(t => Poate(m_Ales, t)).ToList();
                     Da(l[(l.IndexOf(m_Treburi[m_Ales]) + pas + l.Count) % l.Count]);
                     m_TreceLa = 0f;   // (with the arrows one looks through them: he stays the one chosen)
+                }
+                int cu = k.downArrowKey.wasPressedThisFrame ? 1 : k.upArrowKey.wasPressedThisFrame ? -1 : 0;
+                if (cu != 0 && m_Treburi[m_Ales] == Treaba.VorbaBuna)
+                {
+                    AltaVorba(cu);
+                    m_TreceLa = 0f;
+                    Seara();
                 }
             }
             if (m_LaTasta == null || Time.unscaledTime < m_TastaDe) return;

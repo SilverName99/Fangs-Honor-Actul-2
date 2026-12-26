@@ -413,7 +413,8 @@ namespace FangsHonor.Sat
 
         // the first plan for the night (PROVISIONAL, proposed by Claude): the rest rest; the best at it gathers wood
         // when there is little; Elian tends the wounds, or makes the tea when someone is poisoned, bleeding or tired;
-        // Kaia hunts when the rations run low, else Finn cooks; Bram mends dented armour; Roderick keeps the watch
+        // Kaia hunts when the rations run low, else Finn cooks; Bram mends dented armour; Roderick keeps the watch;
+        // and a word given is kept whenever somebody can be spared for it
         void Implicit()
         {
             var liberi = new List<Grupul.Membru>(m_Membri);
@@ -424,6 +425,8 @@ namespace FangsHonor.Sat
                 m_Treburi[m] = t;
                 liberi.Remove(m);
             }
+            // what there surely is to eat tonight
+            int Hrana() => Grupul.Ratii + (m_Treburi.ContainsValue(Treaba.Vanatoarea) ? SocotealaNoptii.Vanatul(m_Teren).min : 0);
             var elian = Cu("Fratele Elian");
             if (elian != null)
             {
@@ -432,11 +435,24 @@ namespace FangsHonor.Sat
             }
             if (Grupul.Ratii < m_Membri.Count * 2)
             {
-                if (Cu("Kaia și Ember") != null) Pune(Cu("Kaia și Ember"), Treaba.Vanatoarea);
-                else if (Cu("Finn") != null && Grupul.Ratii > 0) Pune(Cu("Finn"), Treaba.LaCeaun);
+                bool vaneaza = Cu("Kaia și Ember") != null;
+                if (vaneaza) Pune(Cu("Kaia și Ember"), Treaba.Vanatoarea);
+                if (Cu("Finn") != null && Hrana() > 0 && (!vaneaza || Hrana() < m_Membri.Count)) Pune(Cu("Finn"), Treaba.LaCeaun);   // (both, when there is not enough for tonight)
             }
             if (Cu("Bram") != null && m_Membri.Any(m => m.armura < m.ArmuraMax)) Pune(Cu("Bram"), Treaba.Nicovala);
             if (Cu("Roderick") != null && TreburiTabara.DeCeNu(Cu("Roderick"), Treaba.StrajaVeteranului) == null && TreburiTabara.Regula(m_Popas, "atac", 1f) > 0f) Pune(Cu("Roderick"), Treaba.StrajaVeteranului);   // (nothing comes under the castle's wall)
+            // (the word given to Roderick: somebody awake every night, wherever they sleep. He himself, if he can; else one still free,
+            // before the best of them goes for wood; else one taken from his work, if no other word is broken by it)
+            int Rupte() => GrupulPeDrum.SeCalca(m_Treburi, m_Membri.Count - TreburiTabara.Satui(m_Membri.Count, Hrana(), m_Treburi.ContainsValue(Treaba.LaCeaun)), m_Popas).Count;
+            int rupte = Rupte();
+            if (rupte > 0)
+                foreach (var m in m_Membri.Where(x => TreburiTabara.DeCeNu(x, Treaba.Straja) == null).OrderBy(x => !liberi.Contains(x)).ThenBy(x => x.fisa.nume != "Roderick").ToList())
+                {
+                    var avea = m_Treburi[m];
+                    m_Treburi[m] = m.fisa.nume == "Roderick" ? Treaba.StrajaVeteranului : Treaba.Straja;
+                    if (Rupte() < rupte) { liberi.Remove(m); break; }
+                    m_Treburi[m] = avea;
+                }
             if (Grupul.Lemne < 2 && liberi.Count > 0) Pune(liberi.OrderByDescending(TreburiTabara.PricepereLemne).First(), Treaba.Lemne);
         }
 
@@ -535,7 +551,7 @@ namespace FangsHonor.Sat
             TinePlanul();
             var aseara = m_Membri.ToDictionary(m => m, m => m.viata);
             int aCata = Calatoria.Popas + 1;   // which night of the way
-            var n = TreburiTabara.Treci(m_Treburi, m_Teren, m_Ploua, ZiuaMaine, m_Popas);
+            var n = TreburiTabara.Treci(m_Treburi, m_Teren, m_Ploua, ZiuaMaine, m_Popas, m_VorbaCu, m_DinRucsac);
             m_ArdeAzi = n.arde;
 
             // the stories at the fire: "<who>|<what he says>", a row each

@@ -43,19 +43,45 @@ namespace FangsHonor.Sat
             m_T.Rand(p, "Pentru toți deodată", m_T.f, 20f, Tava.CremStins, k_XCine, 984f);
             ButonLinistit(p, "Ca aseară", k_XCine, 1003f, 140f, 46f, s_Aseara.Count > 0 ? () => DaTuturor(true) : (Action)null, "Fiecare face ce a făcut noaptea trecută.");
             ButonLinistit(p, "Împarte singur", k_XCine + 152f, 1003f, k_LatCine - 152f, 46f, () => DaTuturor(false), "Treburile, după nevoi: rănile, rațiile, lemnele, straja.");
+            if (m.fisa.nume != "Vale") PeFata(p, m, s);
         }
 
-        // what weighs on him now, the worst first; with nothing, where to click next
+        // over his face and his name, when the mouse rests there: what he would like tonight, how much he trusts Vale, the word given
+        void PeFata(RectTransform p, Grupul.Membru m, SocotealaNoptii s)
+        {
+            var c = GrupulPeDrum.CuvantulDat(m.fisa.nume);
+            // (Elian asks for the wounded, and Bram for the dented armour, when there are any)
+            bool cere = c != null && (c.id == "elian" ? m_Membri.Any(x => x.viata < x.ViataMax || x.noptiRanaGrea > 0) : c.id != "bram" || m_Membri.Any(x => x.armura < x.ArmuraMax));
+            var l = new List<string>();
+            if (cere) l.Add($"<i>„{c.seara}”</i>");
+            l.Add(Grupul.LaPlafon(m.fisa.nume) ? GrupulPeDrum.RandPlafon(m.fisa.nume) : GrupulPeDrum.RandIncredere(m.fisa.nume) + ".");
+            if (c != null) l.Add(CumETinut(c, s));
+            var z = Ui.Imagine("Pe fata", p, null, Color.clear);
+            Tava.La(z.rectTransform, k_XCine, 776f, k_LatCine, 126f);
+            var lm = LaMouse.Pe(z.gameObject);
+            lm.intra += () => Explica(m.fisa.nume, string.Join("\n", l));
+            lm.iese += FaraExplicatie;
+        }
+
+        // the word given to him, and how it stands
+        string CumETinut(GrupulPeDrum.Cuvant c, SocotealaNoptii s) => $"Cuvântul dat: „{c.vorba}” "
+            + (GrupulPeDrum.Calcat(c) ? "L-ai călcat." : GrupulPeDrum.Spus(c) ? "L-ai ținut." : Calcate(s).Contains(c) ? $"Îl calci în seara asta: {c.deCe}." : "Îl ții.");
+
+        // what weighs on him now, the worst first; then the word given to him; with nothing, where to click next
         (string text, bool rau) CumE(Grupul.Membru m, SocotealaNoptii s)
         {
             bool doi = m.fisa.nume.Contains(" și ");
             if (s.flamanzi.Contains(m)) return ($"Se culcă {(doi ? "flămânzi" : "flămând" + SocotealaNoptii.A(m))}: −{TreburiTabara.Flamand} viață.", true);
             if (m.noptiOtrava > 0) return ($"Otrava îi ia {TreburiTabara.RanaUrataPeNoapte} viață pe noapte.", true);
             if (m.noptiSangerare > 0) return ($"Rana îi ia {TreburiTabara.RanaUrataPeNoapte} viață pe noapte.", true);
+            if (m.noptiRanaGrea > 0 && s.oameni[m].alifie) return ($"Alifia {(doi ? "le" : "îi")} închide rana grea.", false);
             if (m.noptiRanaGrea > 0) return s.oameni[m].inchisa ? (m_Treburi[m] == Treaba.Oblojirea ? "Își închide și rana lui." : $"Elian {(doi ? "le" : "îi")} închide rana grea.", false) : ($"Rană grea: {(doi ? "țintesc" : "țintește")} mai prost.", true);
             if (m.obosit) return (doi ? "Sunt obosiți: țintesc mai prost." : $"E obosit{SocotealaNoptii.A(m)}: țintește mai prost.", true);
+            if (GrupulPeDrum.CuvantulDat(m.fisa.nume) is { } c && GrupulPeDrum.DeTinut(c)) return Calcate(s).Contains(c) ? (DeCe(c), true) : ($"„{c.vorba}”", false);
             return m_LaRand.Count > 1 ? ("Alege pe altcineva la foc.", false) : ("", false);
         }
+
+        static string DeCe(GrupulPeDrum.Cuvant c) => char.ToUpper(c.deCe[0]) + c.deCe.Substring(1) + ".";
 
         // his face, cut round, in the light of the one chosen
         void Fata(RectTransform p, Grupul.Membru m, float x, float y, float d, bool ales = true)
@@ -170,6 +196,7 @@ namespace FangsHonor.Sat
                     m_T.Rand(c, rand, m_T.f, 20f, Culoarea(fel), w / 2f, y, 0.5f);
                     y += 23f;
                 }
+            if (ales && t == Treaba.VorbaBuna && m_Membri.Count > 2) m_T.Rand(c, "clic: cu altcineva", m_T.fi, 18f, Tava.CremStins, w / 2f, y, 0.5f);
             if (aLui) Tava.Pune(c, "romb_plin", w / 2f - 10.8f, -10.8f, 21.6f, 21.6f);
 
             var lm = LaMouse.Buton(c.gameObject, ales || nu != null ? 1f : 1.02f);
@@ -220,6 +247,8 @@ namespace FangsHonor.Sat
         string Lamurire(Grupul.Membru m, Treaba t)
         {
             var info = TreburiTabara.Toate[t];
+            if (t == Treaba.VorbaBuna && m_Membri.Find(x => x.fisa.nume == m_VorbaCu) is { } cu)
+                return $"{info.cum}\n<i>În seara asta, cu {Numele(cu)}{(Grupul.LaPlafon(m_VorbaCu) ? ". " + GrupulPeDrum.RandPlafon(m_VorbaCu) : $": încrederea {GrupulPeDrum.Lui(m_VorbaCu)} e {Grupul.IncredereaLui(m_VorbaCu)} din {Grupul.IncredereMax}.")}</i>";
             return t == Treaba.Lemne ? $"{info.cum}\n<i>{(m.fisa.nume.Contains(" și ") ? "Se pricep" : "Se pricepe")}: {TreburiTabara.PricepereLemne(m)} din 3. Aici, {TreburiTabara.Locul(m_Teren).cum}.</i>" : info.cum;
         }
 
@@ -256,8 +285,10 @@ namespace FangsHonor.Sat
         {
             Desparte(p, 1456f);
             m_T.Rand(p, "Noaptea, pe scurt", m_T.titlu, 28f, Tava.Aur, k_XNoapte, 790f);
-            float y = k_YRand - k_Rand;
-            void Rand(Sprite semn, string text, bool rau, params (string text, Color c)[] dreapta) => RandScurt(p, y += k_Rand, semn, text, rau, k_Rand, dreapta);
+            // (a sixth row while a word given is to be kept: closer together then)
+            var cuvinte = GrupulPeDrum.Cuvinte.Where(GrupulPeDrum.DeTinut).ToList();
+            float pas = cuvinte.Count > 0 ? 30f : k_Rand, y = k_YRand - pas;
+            void Rand(Sprite semn, string text, bool rau, params (string text, Color c)[] dreapta) => RandScurt(p, y += pas, semn, text, rau, pas, dreapta);
             (string, Color)[] Dela(object de, object la, Color c, string rest = "") => new[] { (de.ToString(), Tava.CremStins), (k_Sageata, c), (la.ToString(), c), (rest, Tava.CremStins) };
 
             // the fire: one armful burns (at a named stop perhaps two, or none). With as many left as there were it is said in words:
@@ -291,7 +322,20 @@ namespace FangsHonor.Sat
 
             var (semn, text, rau) = Maine(s);
             Rand(semn, text, rau);
-            Fapta(p, "Dormi", m_Tema.iconCort, Dormiti);
+            if (cuvinte.Count > 0)
+            {
+                // the word given: whether tonight keeps it; whose each is and what it asks, under the mouse
+                var rele = Calcate(s);
+                if (rele.Count == 0) Rand(Iconita("VorbaBuna"), "Cuvântul dat", false, ("se ține", Verde));
+                else Rand(Iconita("VorbaBuna"), rele.Count == 1 ? $"Calci cuvântul dat {GrupulPeDrum.Al(rele[0].nume)}" : rele.Count > 2 ? $"Calci {rele.Count} din {cuvinte.Count} cuvinte date"
+                    : "Calci cuvântul dat: " + string.Join(", ", rele.Select(x => TreburiTabara.Scurt(x.nume))), true);
+                var z = Ui.Imagine("Cuvantul dat", p, null, Color.clear);
+                Tava.La(z.rectTransform, k_XNoapte, y - pas / 2f, k_LatNoapte, pas);
+                var lm = LaMouse.Pe(z.gameObject);
+                lm.intra += () => Explica("Cuvântul dat", string.Join("\n", cuvinte.Select(x => $"{TreburiTabara.Scurt(x.nume)}: „{x.vorba}”{(rele.Contains(x) ? $" <color=#{Tava.Hex(Rosu)}>{DeCe(x)}</color>" : "")}")));
+                lm.iese += FaraExplicatie;
+            }
+            Fapta(p, "Dormi", m_Tema.iconCort, Dormiti, DinRucsac(p, s));
         }
 
         const string k_Sageata = ">";
@@ -333,11 +377,11 @@ namespace FangsHonor.Sat
         }
 
         // the one lit button of the tray, always in the same place: "Dormi", then what goes on with the night
-        void Fapta(RectTransform p, string text, Sprite semn, Action clic)
+        void Fapta(RectTransform p, string text, Sprite semn, Action clic, float stanga = 0f)
         {
-            const float w = k_LatNoapte, h = 52f;
+            float w = k_LatNoapte - stanga, h = 52f;
             float desen = semn != null ? 44f : 0f, gol = semn != null ? 14f : 0f;
-            var b = m_T.Buton(p, "", k_XNoapte, 1002f, w, h, 28f, clic, true);
+            var b = m_T.Buton(p, "", k_XNoapte + stanga, 1002f, w, h, 28f, clic, true);
             b.name = "Buton";
             var cerneala = Tava.Rgb(48, 28, 14);
             float x = (w - (desen + gol + m_T.Lat(text, m_T.fb, 28f))) / 2f;

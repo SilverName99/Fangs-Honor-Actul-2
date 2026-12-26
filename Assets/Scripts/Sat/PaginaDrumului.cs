@@ -73,6 +73,7 @@ namespace FangsHonor.Sat
             var p = g.AddComponent<PaginaDrumului>();
             p.m_Tema = tema;
             p.Locul(pagini, string.IsNullOrEmpty(e.imagine) ? null : Resources.Load<Sprite>("Locuri/" + e.imagine), e.nume ?? e.la, e.text ?? "", e.nota, e.data ?? "");
+            e.fila.randuri.RemoveAll(r => r.fel == Etapa.Fel.Han);   // (said for the evening of the arrival, not a thing of the road)
             p.Drumul(pagini, e.fila);
             Destroy(g);
         }
@@ -233,6 +234,9 @@ namespace FangsHonor.Sat
                 Etapa.Fel.Ratii => (m_Tema.iconRatii, Color.white, 1f),
                 Etapa.Fel.Monede => (m_Tema.iconMonede, Color.white, 1f),
                 Etapa.Fel.Convoi => (m_Tema.iconConvoi, Color.white, 1f),
+                Etapa.Fel.Cuvant => (Calatoria.IconiteTabara.TryGetValue("VorbaBuna", out var maini) && maini != null ? maini : m_Tema.diamant, Color.white, 1f),   // (the camp's pictures come with the map: the journal may be read before it)
+                Etapa.Fel.Incredere => (m_Tema.diamant, Color.white, 0.8f),   // (as in the book)
+                Etapa.Fel.Han => (Pictograme.Pat, Cerneala, 0.8f),
                 _ => (Pictograme.Casa, Cerneala, 0.72f),
             };
             if (s == null) return;

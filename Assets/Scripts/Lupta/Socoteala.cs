@@ -113,9 +113,10 @@ namespace FangsHonor.Lupta
         public static int Sansa(InLupta cine, Abilitate a, InLupta t) =>
             a.sigur ? 100 : Mathf.Clamp(cine.PrecizieCu(a) - t.Eschiva + t.Suma(Efect.Vanat), 5, 95);
 
-        /// <summary>The chance of a critical, in percent; out of the shadows (Pas în umbră) it is sure.</summary>
-        public static int Critic(InLupta cine, Abilitate a) =>
-            cine.Are(Efect.CriticSigur) ? 100 : Mathf.Clamp(cine.Critic + a.critic, 0, 100);
+        /// <summary>The chance of a critical, in percent; out of the shadows (Pas în umbră) it is sure, but for what he does by
+        /// itself, in nobody's turn (<paramref name="deLaSine"/>): that one waits for a knife of his own.</summary>
+        public static int Critic(InLupta cine, Abilitate a, bool deLaSine = false) =>
+            cine.Are(Efect.CriticSigur) && !deLaSine ? 100 : Mathf.Clamp(cine.Critic + a.critic, 0, 100);
 
         /// <summary>The damage of a blow for a roll of <paramref name="zar"/> between his least and his most, before the
         /// target's armour. <paramref name="parte"/>: how much of it is left after bouncing.</summary>
@@ -137,8 +138,14 @@ namespace FangsHonor.Lupta
             if (cine.lovitRundaAsta) m = Mathf.Max(m, a.dacaLovit);
             m = Mathf.Max(m, 1f + cine.Suma(Efect.Ceata) / 100f);
             if (t.fisa != null && t.fisa.mortViu) m = Mathf.Max(m, a.contraMortiVii);   // Razele arzătoare burn the undead harder
+            if (PeNicovala(cine, t)) m = Mathf.Max(m, Nicovala);
             return m;
         }
+
+        /// <summary>By how much harder Bram strikes one who is stunned, once he trusts Vale enough ("Nicovala și ciocanul",
+        /// LuptaPeRunde.Grup.cs).</summary>
+        public const float Nicovala = 1.5f;
+        public static bool PeNicovala(InLupta cine, InLupta t) => cine.InDoi && cine.Nume == "Bram" && t.Are(Efect.Ametire);
 
         /// <summary>The health really given back for a roll (not over his whole health).</summary>
         public static int Vindecare(InLupta t, int zar) => Mathf.Min(zar, t.viataMax - Mathf.Max(0, t.viata));

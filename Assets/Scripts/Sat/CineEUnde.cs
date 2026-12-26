@@ -324,8 +324,8 @@ namespace FangsHonor.Sat
             var d = p.discutii.FirstOrDefault(x => x.cine == cine && Tine(x.cere, ora));
             if (d != null)
                 foreach (var o in d.optiuni)
-                    if (Tine(o, ora) && Efecte(o.efecte).Any(e => e.cheie == "somn"))
-                        l.Add($"pat {-Numar(o.efecte, "monede")}");
+                    if (Tine(o, ora) && Efecte(o.efecte).Any(e => e.cheie is "somn" or "seara"))
+                        l.Add(Numar(o.efecte, "monede") < 0f ? $"pat {-Numar(o.efecte, "monede")}" : "pat");
             return string.Join(" · ", l.Select(x => x.Replace(' ', '\u00A0')));
         }
 
@@ -356,7 +356,7 @@ namespace FangsHonor.Sat
         }
 
         /// <summary>How long a choice begun at an hour takes, with the lines it leads to: the hours of work, a bench until an
-        /// hour, a bed until the morning, Roderick's lesson.</summary>
+        /// hour, a bed until the morning (or an evening that ends in it), Roderick's lesson.</summary>
         public static float Dureaza(string efecte, string ramura, float ora)
         {
             var r = string.IsNullOrEmpty(ramura) ? null : PovesteaSat.Instanta.RamuraCu(ramura);
@@ -367,7 +367,7 @@ namespace FangsHonor.Sat
                     {
                         "ore" => Numarul(v),
                         "asteapta" => Mathf.Repeat(Numarul(v) - ora - ore, 24f),
-                        "somn" => 24f - Mathf.Repeat(ora + ore - 7f, 24f),   // (at seven sharp: until tomorrow's)
+                        "somn" or "seara" => 24f - Mathf.Repeat(ora + ore - 7f, 24f),   // (at seven sharp: until tomorrow's)
                         "lectie" => LectiaLuiRoderick.Ore,
                         _ => 0f,
                     };

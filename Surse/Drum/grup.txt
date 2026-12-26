@@ -1,0 +1,201 @@
+# Grupul pe drum: cuvântul dat la plecare, vorbele de la sosire, seara la hanul din Rast și, la sfârșit, lucrurile de seară
+# pe care le dau oamenii din Baum (ce face fiecare la tabără: Assets/Scripts/Sat/TreburiTabara.Rucsac.cs).
+# TOATE REPLICILE SUNT CIORNE (scrise de Claude), de schimbat de autor. Cifrele sunt PROVIZORII.
+# Același format ca Surse/Baum/dialoguri.txt (descris la începutul lui); citit de Tools/unity/SatBuilder.cs, prin rândul
+# dialoguri= din Surse/Baum/sat.txt.
+# Scenele de aici le pornește jocul, nu un clic pe om: fag_plecare, înaintea primului drum cu o noapte pe el (la
+# „Pornește” sau luat din mers), cât mai e în grup cineva care n-a fost întrebat; fag_sosire, la satul următor, cât mai
+# e în grup cineva care n-a zis ce s-a ales de cuvântul dat (Assets/Scripts/Sat/GrupulPeDrum.cs); seara_satuc, prima
+# noapte la han: o pornește discuția cu Berta, prin efectul seara= (Surse/Satuc/discutii.txt), și se încheie cu somnul
+# până la 7.
+#
+# Un bloc „doar dacă omul e în grup” e o ramură cu O SINGURĂ replică, fără efecte, cu alegeri care au toate condiția aceea
+# și cu „-> ramura următoare”. Când condiția nu ține, nu rămâne nicio alegere: replica nu se arată, iar discuția trece mai
+# departe. Două replici într-un asemenea bloc nu merg: prima s-ar arăta oricum. (fata= e singurul efect care se poate: arată
+# în dreapta fața celui la care se gândește Vale.)
+# Semnele: fag_dat_<om> (Vale și-a dat cuvântul), fag_calcat_<om> (pus de joc în seara în care îl calcă), fag_spus_<om>
+# (omul și-a spus vorba la sosire); <om> = finn, elian, roderick, bram. han_loc_luat: locul de lângă Vale, la han.
+
+# ======================================================================== cuvântul dat, la plecare
+=== fag_plecare
+vale (gând): Rucsacul e în spinare, harta Kaiei, la brâu. Mai e ceva de spus înainte de drumul cel lung: o văd pe fețele lor.
+-> fag_finn
+
+=== fag_finn
+finn: Un singur lucru cer, Vale. Nicio seară fără cină. Am flămânzit destul la Margine cât să știu cum merge omul a doua zi.
+> Ai cuvântul meu, Finn. | grup=Finn;fara=fag_dat_finn | semn=fag_dat_finn -> fag_finn_da
+-> fag_elian
+
+=== fag_finn_da
+finn zambet: Atunci, când se împuținează merindele, gătesc eu. Din puțin știu să fac destul.
+-> fag_elian
+
+=== fag_elian
+elian: Vale. Pe drum o să ne grăbim, și e bine. Dar cine e rănit rău nu se culcă neoblojit. Niciun om lăsat la nevoie.
+> Ai cuvântul meu, frate Elian. | grup=Fratele Elian;fara=fag_dat_elian | semn=fag_dat_elian -> fag_elian_da
+-> fag_roderick
+
+=== fag_elian_da
+elian zambet: Atunci lumina are de lucru în fiecare seară. E bine așa.
+-> fag_roderick
+
+=== fag_roderick
+roderick: Douăzeci de ierni am dormit doar când veghea altul. Cineva de strajă în fiecare noapte, băiete. Cât merg cu voi, așa se doarme.
+> Ai cuvântul meu, unchiule. | grup=Roderick;fara=fag_dat_roderick | semn=fag_dat_roderick -> fag_roderick_da
+-> fag_bram
+
+=== fag_roderick_da
+roderick: Bine. Prima strajă o iau eu.
+-> fag_bram
+
+=== fag_bram
+bram: Eu nu cer mult, băiete. Niciun fier lăsat rupt două nopți la rând. O armură crăpată azi e un om crăpat poimâine.
+> Aveți cuvântul meu, domnule Bram. | grup=Bram;fara=fag_dat_bram | semn=fag_dat_bram -> fag_bram_da
+-> fag_gata
+
+=== fag_bram_da
+bram: Ha! De asta am luat cu mine și nicovala de drum.
+-> fag_gata
+
+=== fag_gata sfarsit
+vale (gând): Fiecare cu vorba lui. De-acum, drumul.
+! jurnal=La plecare mi-am dat cuvântul față de cei care merg cu mine.
+
+# ======================================================================== vorbele de la sosire, la capătul drumului
+# Un cuvânt ținut crește încrederea omului cu 1, peste cât poate aduce drumul; unul călcat aduce doar vorba lui.
+=== fag_sosire
+vale (gând): Am ajuns. Înainte să intrăm, mai e ceva de spus: la plecare mi-am dat cuvântul.
+-> fag_s_finn_t
+
+=== fag_s_finn_t
+finn zambet: Am numărat serile, Vale. În niciuna nu s-a culcat cineva cu burta goală.
+> Așa am zis, Finn. | grup=Finn;semn=fag_dat_finn;fara=fag_calcat_finn,fag_spus_finn | incredere=Finn:+1;semn=fag_spus_finn -> fag_s_finn_c
+-> fag_s_finn_c
+
+=== fag_s_finn_c
+finn: Într-o seară n-a ajuns cina pentru toți. Nu-ți scot ochii, Vale. Dar am ținut minte care.
+> Și eu, Finn. | grup=Finn;semn=fag_calcat_finn;fara=fag_spus_finn | semn=fag_spus_finn -> fag_s_elian_t
+-> fag_s_elian_t
+
+=== fag_s_elian_t
+elian zambet: Niciun om lăsat la nevoie, Vale. Ți-ai ținut cuvântul și când ne grăbeam. Atunci e mai greu.
+> Tu mi-ai adus aminte, frate Elian. | grup=Fratele Elian;semn=fag_dat_elian;fara=fag_calcat_elian,fag_spus_elian | incredere=Fratele Elian:+1;semn=fag_spus_elian -> fag_s_elian_c
+-> fag_s_elian_c
+
+=== fag_s_elian_c
+elian trist: Într-o seară, cineva s-a culcat cu rana neoblojită. Eram și eu acolo, Vale. Vina nu e doar a ta.
+> Nu se mai întâmplă, frate Elian. | grup=Fratele Elian;semn=fag_calcat_elian;fara=fag_spus_elian | semn=fag_spus_elian -> fag_s_roderick_t
+-> fag_s_roderick_t
+
+=== fag_s_roderick_t
+roderick: În fiecare noapte a vegheat cineva. Strajă ca lumea, băiete.
+> Am avut de la cine învăța, unchiule. | grup=Roderick;semn=fag_dat_roderick;fara=fag_calcat_roderick,fag_spus_roderick | incredere=Roderick:+1;semn=fag_spus_roderick -> fag_s_roderick_c
+-> fag_s_roderick_c
+
+=== fag_s_roderick_c
+roderick: Într-o noapte n-a stat nimeni de strajă. Pe drum nu te poți bizui pe noroc, băiete.
+> Știu, unchiule. | grup=Roderick;semn=fag_calcat_roderick;fara=fag_spus_roderick | semn=fag_spus_roderick -> fag_s_bram_t
+-> fag_s_bram_t
+
+=== fag_s_bram_t
+bram: Niciun fier n-a stat rupt două nopți la rând. Ha! Așa ține o armură: cu grijă.
+> Cu mâinile dumneavoastră, domnule Bram. | grup=Bram;semn=fag_dat_bram;fara=fag_calcat_bram,fag_spus_bram | incredere=Bram:+1;semn=fag_spus_bram -> fag_s_bram_c
+-> fag_s_bram_c
+
+=== fag_s_bram_c
+bram: Două seri la rând a stat o armură crăpată. Am văzut-o și am tăcut. Acum zic.
+> Aveți dreptate, domnule Bram. | grup=Bram;semn=fag_calcat_bram;fara=fag_spus_bram | semn=fag_spus_bram -> fag_s_adio_bram
+-> fag_s_adio_bram
+
+# Rămasul-bun: de aici cei doi se întorc acasă (rândul lor e și pe pagina etapei, care se deschide după discuție).
+=== fag_s_adio_bram
+bram: Pe mine mă cheamă nicovala, băiete. Întoarceți-vă întregi: eu dreg doar fier.
+> Drum bun, domnule Bram. | grup=Bram | -> fag_s_adio
+-> fag_s_adio
+
+=== fag_s_adio
+roderick: Până aici am zis, băiete. De aici aveți cai, iar satul are nevoie de cineva la poartă.
+> Ai grijă de mama, unchiule. | grup=Roderick | -> fag_s_adio_da
+-> fag_s_gata
+
+=== fag_s_adio_da
+roderick: De Miriam am eu grijă. Pe băiat ți-l las ție, părinte.
+vale (gând): Îi strânge mâna Fratelui Elian, scurt. Apoi o ia spre răsărit și nu se uită înapoi.
+-> fag_s_gata
+
+=== fag_s_gata sfarsit
+vale (gând): Atât a fost drumul ăsta.
+
+# ======================================================================== seara la hanul din Rast
+# Cerută la orice oră cât e Berta trează; seara începe tot la 19 (pana=19, PROVIZORIU: ora la care se oprește grupul pe drum).
+# Cu podul liber, patul din seara asta e din partea casei (han_gratis); în nopțile de după, 8 monede. Lângă Vale e un singur
+# loc: cine îl ia are încrederea mai mare cu 1, celălalt își vede de seara lui și aduce câte ceva. Roderick și Bram s-au
+# întors la Baum de cum au ajuns aici.
+om=hangita|Berta||
+
+=== han_gratis
+hangita: Voi ați deschis podul. Patul din seara asta e din partea casei.
+-> seara_satuc
+
+=== seara_satuc
+vale (gând): Sala hanului e mai mare decât taverna doamnei Agnes. Berta ne așază la masa de lângă vatră și nu întreabă nimic până nu vede străchinile pline.
+! pana=19
+hangita: Tocană, pâine caldă și loc la foc. Mâncați tot. Pe urmă vorbim.
+vale (gând): În seara asta nu trebuie să stea nimeni de strajă. Fiecare își găsește repede ceva de făcut. Lângă mine, pe bancă, mai e un loc.
+-> han_elian
+
+=== han_elian
+vale (gând): Fratele Elian a terminat tocana primul. Se uită spre grinda de deasupra tejghelei, unde atârnă legături de ierburi.
+! fata=elian
+> Du-te, frate Elian. Te trag ierburile alea. | grup=Fratele Elian | -> han_elian_a
+> Mai stai lângă mine, frate Elian. | grup=Fratele Elian;fara=han_loc_luat | incredere=Fratele Elian:+1;semn=han_loc_luat -> han_elian_b
+-> han_finn
+
+=== han_elian_a
+vale (gând): Trece dincolo de tejghea. O vreme văd doar mâinile Bertei, care îi arată ceva pe un raft. Se întoarce cu o legătură de flori uscate.
+! obiect=musetel:+1
+elian zambet: Mușețel, uscat deasupra cuptorului. N-a vrut bani. Mi-a dat de lucru: i-am legat un deget opărit.
+-> han_finn
+
+=== han_elian_b
+elian zambet: Știi de când n-am mai dormit într-un pat, Vale? În biserică dorm pe o bancă. Să aud dacă bate cineva noaptea.
+vale: Și bate?
+elian: Mai rar decât aș vrea. Oamenii vin la preot când nu se mai poate. Aș vrea să vină mai devreme.
+-> han_finn
+
+=== han_finn
+finn: În colț, grăjdarii joacă zaruri pe monede mărunte. Am trei ale mele. Lasă-mă să văd ce fac din ele.
+> Du-te, Finn. Joci cinstit. | grup=Finn | -> han_finn_a
+> Rămâi lângă mine, Finn. | grup=Finn;fara=han_loc_luat | incredere=Finn:+1;semn=han_loc_luat -> han_finn_b
+-> han_culcare
+
+=== han_finn_a
+vale (gând): Se întoarce târziu, cu obrajii roșii, și pune monedele pe masă, una câte una.
+! monede=+6
+finn zambet: Șase, pe lângă ale mele. N-am trișat: am numărat. La zaruri, cine numără n-are de ce să trișeze.
+-> han_culcare
+
+=== han_finn_b
+finn: De când am plecat, în fiecare seară mă întreb ce au mâncat ele. Mama și Lina.
+vale: Lina mănâncă tot ce i se pune în față. Și ce nu i se pune.
+finn zambet: Asta cam așa e.
+-> han_culcare
+
+=== han_culcare sfarsit
+vale (gând): Paturi adevărate, cu saltele de paie. Finn adoarme înainte să-și scoată cizmele. Eu mai ascult o vreme cum se stinge hanul.
+! somn;jurnal=Am dormit la han, în paturi adevărate.
+
+# ======================================================================== lucrurile de seară, de unde vin în Baum
+# (pe drum, le mai dau evenimentele calator și caruta, iar la han Berta)
+meniu=issem|Aveți o măsură de miere de vânzare? (5 monede)|monede=5;fara_azi=miere_issem|monede=-5;obiect=miere:+1;semn=miere_issem|issem_miere|
+meniu=morwen|Ai ceva pentru drum, bunico?|semn=vorbit_elian;fara=dar_morwen|obiect=musetel:+1,alifie:+1;semn=dar_morwen|morwen_dar|
+meniu=elian|Ai lumânări pentru drum, frate Elian?|semn=vorbit_elian;fara=dar_lumanari|obiect=lumanari:+2;semn=dar_lumanari|elian_lumanari|
+
+=== issem_miere
+issem: De la stupul cel bun. La drum, o lingură de miere face cât o vorbă bună.
+
+=== morwen_dar
+morwen: Ia, flăcăule. Nu le vând: le dau. Mușețelul îl pui seara la fiert. Alifia e pentru cine se culcă cu rana deschisă.
+
+=== elian_lumanari
+elian: Două legături, din ceara lui Issem. Le pui în felinar, la marginea taberei: cine stă de strajă vede mai departe.

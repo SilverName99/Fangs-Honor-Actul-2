@@ -190,8 +190,9 @@ namespace FangsHonor.Lupta
 
         /// <summary>Shows an ability used in the fight, with what it did to each one it reached; ends when it is over. With
         /// <paramref name="rip"/>, the one struck answers in the same strike (Roderick's Riposta, asked by the author): they
-        /// do not draw back first; he turns his blow on the striker, who shows struck in his turn.</summary>
-        public IEnumerator Joaca(InLupta atacator, Abilitate a, List<LuptaPeRunde.Rezultat> rez, LuptaPeRunde.Raspuns rip = null)
+        /// do not draw back first; he turns his blow on the striker, who shows struck in his turn. <paramref name="cuvant"/>: a
+        /// word over the user, in place of the ability's name (which a blow does not show).</summary>
+        public IEnumerator Joaca(InLupta atacator, Abilitate a, List<LuptaPeRunde.Rezultat> rez, LuptaPeRunde.Raspuns rip = null, string cuvant = null)
         {
             if (Ruleaza || m_Cam == null || atacator == null || a == null) yield break;
             var imAt = a.imagine != null && a.imagine.sprite != null ? a.imagine : atacator.imagini != null ? atacator.imagini.lovitura : null;
@@ -334,7 +335,7 @@ namespace FangsHonor.Lupta
                 m_NumarAt.text = rr.ratat ? "Ratat" : rr.oprit ? "Oprit" : rr.dauna.ToString();
                 m_NumarAt.color = rr.ratat ? new Color(0.92f, 0.9f, 0.84f) : rr.oprit ? new Color(1f, 0.86f, 0.45f) : rr.critic ? new Color(1f, 0.62f, 0.14f) : new Color(0.96f, 0.22f, 0.12f);
                 m_NumarAt.fontSize = rr.ratat ? 11f : rr.oprit ? 14f : rr.critic ? 22f : 19f;
-                m_TextRip.text = "Ripostă";
+                m_TextRip.text = rip.cuvant ?? "Ripostă";
                 m_TextRip.color = new Color(1f, 0.86f, 0.45f);
                 m_TextRip.fontSize = 14f;
                 m_UrmaRip.sprite = rip.cu.urma == TipUrma.Niciuna ? null : SpriteUrma(rip.cu);
@@ -346,11 +347,11 @@ namespace FangsHonor.Lupta
             float sens = peInamici && arata.Count > 0 ? Mathf.Sign(bTinte[0].center.x - bAt.center.x) : (atacator.aliat ? 1f : -1f);
 
             TextMeshPro numeAbil = null;
-            if (!peInamici)
+            if (!peInamici || cuvant != null)
             {
                 if (m_NumeAbil == null) m_NumeAbil = Text(k_Fond + 31);   // its own text: the comrades' numbers are apart
                 numeAbil = m_NumeAbil;
-                numeAbil.text = a.nume;
+                numeAbil.text = cuvant ?? a.nume;
                 numeAbil.color = new Color(1f, 0.86f, 0.45f);
                 numeAbil.fontSize = 16f;
             }
@@ -500,7 +501,7 @@ namespace FangsHonor.Lupta
                         m_TextRip.transform.position = new Vector3(lr.centru.x, lr.sus + lr.inaltime * 0.06f, 0f);
                         m_TextRip.transform.localScale = Vector3.one * lr.inaltime / 7f;
                         m_TextRip.alpha = efecte;
-                        InEcran(m_TextRip, k_LatimeNume);
+                        InEcran(m_TextRip, rip.cuvant != null ? k_LatimeCuvant - 0.05f : k_LatimeNume);   // (they stand closer still)
                         Urma(m_UrmaRip, rip.cu, lr, -sens, d2, efecte, Mathf.Abs(lAt.centru.x - lr.centru.x));
                         continue;
                     }
@@ -611,7 +612,7 @@ namespace FangsHonor.Lupta
                     numeAbil.transform.position = new Vector3(lAt.centru.x, Mathf.Min(lAt.sus + lAt.inaltime * 0.08f, SusEcran - lAt.inaltime * 0.06f), 0f);
                     numeAbil.transform.localScale = Vector3.one * lAt.inaltime / 7f;
                     numeAbil.alpha = efecte;
-                    InEcran(numeAbil, k_LatimeNume);
+                    InEcran(numeAbil, cuvant != null && deAproape ? k_LatimeCuvant : k_LatimeNume);
                 }
                 if (tCrit >= 0f && t > tCrit)
                 {
@@ -730,6 +731,7 @@ namespace FangsHonor.Lupta
 
         /// <summary>How wide a word over a figure may be, of the screen's width (about 700 of 1920).</summary>
         const float k_LatimeNume = 0.365f;
+        const float k_LatimeCuvant = 0.25f;   // a word in a blow from close by: clear of the number over the one struck
 
         /// <summary>A word over a figure kept whole on the screen: made smaller when it is too wide, and drawn inwards when
         /// it would pass the edge ("Strigătul Străjii", over Roderick at the left, lost its first letter).</summary>

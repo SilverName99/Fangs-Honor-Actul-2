@@ -112,3 +112,9 @@ Discuțiile sătucului apar acum în dialogul ca în Actul 1 (`Surse/Dialog/READ
 **Frida și jurnalul** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude):
 - până la semnul `animale`, Frida trimite la boier (`crescatoare_inainte`);
 - calul, zimbracul și scrisoarea intră în jurnal, cu efectul `jurnal=`.
+
+**Seara la han și rămasul-bun** (făcut, 27 decembrie 2026, în tura de noapte; propus de Claude; vorbele sunt în `Surse/Drum/grup.txt`):
+- prima noapte la hanul Bertei e o seară întreagă, în sală (`seara_satuc`), cu un singur loc pe bancă, lângă Vale. O pornește discuția cu Berta, la orice oră, prin efectele `vedere=` și `seara=`; `pana=19` lasă ziua să treacă. Cu podul liber, patul din seara aceea e din partea casei (`han_gratis`); în nopțile de după, 8 monede;
+- când a plecat Colm se află doar de la Berta. Tessa, tabla mesagerilor și misiunea nu mai spun dinainte ce te trimit să afli;
+- pentru steag, Berta dă trei tocane și trei halbe de bere, adică trei rații;
+- la sosire, după vorbele despre cuvântul dat, unchiul și domnul Bram își iau rămas-bun (`fag_s_adio_bram`, `fag_s_adio`).

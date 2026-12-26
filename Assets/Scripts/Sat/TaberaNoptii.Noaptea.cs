@@ -219,9 +219,9 @@ namespace FangsHonor.Sat
                 else (r.text, r.pret, r.bine) = (p.Groups[1].Value, p.Groups[3].Value.Trim('(', ')'), verde);
             }
             r.text = FaraOra(r.text);
-            r.cine = m_Membri.FirstOrDefault(m => r.text.StartsWith(Numele(m) + " ") || r.text.StartsWith(Numele(m) + ","));
+            r.cine = m_Membri.FirstOrDefault(m => r.text.StartsWith(Numele(m) + " ") || r.text.StartsWith(Numele(m) + ",") || r.text.StartsWith($"Cuvântul dat lui {Numele(m)} "));
             if (r.cine == null)
-                r.semn = r.text.Contains("păstrăvi") ? m_Tema.iconRatii : r.text.Contains("ploștile") ? Ratia.Al("apa")?.Imagine : Iconita(r.text.Contains("brațe") || r.text.Contains("un braț") ? "Lemne" : r.text.Contains("lup") ? "Straja" : r.text.Contains("armur") ? "Nicovala" : r.text.Contains("Somnul") ? "Odihna" : r.text.Contains("mâncare") || r.text.Contains("Cina") ? "LaCeaun" : "Straja");
+                r.semn = DinRucsac(r.text) is { } luat ? luat : r.text.Contains("păstrăvi") ? m_Tema.iconRatii : r.text.Contains("ploștile") ? Ratia.Al("apa")?.Imagine : Iconita(r.text.Contains("brațe") || r.text.Contains("un braț") ? "Lemne" : r.text.Contains("lup") ? "Straja" : r.text.Contains("armur") ? "Nicovala" : r.text.Contains("Somnul") ? "Odihna" : r.text.Contains("mâncare") || r.text.Contains("Cina") ? "LaCeaun" : "Straja");
             return r;
         }
 
@@ -259,7 +259,8 @@ namespace FangsHonor.Sat
         {
             Stanga(p, "Noaptea", n.focul, m_Tema.iconFoc);
             Desparte(p, 394f);
-            Insira(p, n.noaptea, k_XCarti + 20f, 1880f - k_XCarti - 20f, 784f, 1030f, 29f, true);
+            // (from the fourth row on they come down beside the button, and all keep to its left)
+            Insira(p, n.noaptea, k_XCarti + 20f, (n.noaptea.Count > 3 ? 1456f : 1880f) - k_XCarti - 20f, 784f, 1030f, 29f, true);
             Fapta(p, "Mai departe", null, Departe_);
         }
 
@@ -301,7 +302,7 @@ namespace FangsHonor.Sat
 
         void PaginaZorilor(RectTransform p, Parti n, Dictionary<Grupul.Membru, int> aseara)
         {
-            // at the left what the dawn has brought, and Elian's tea then among the day's rows; on a dawn like the night, the tea
+            // at the left what the dawn has brought, and the tea then among the day's rows; on a dawn like the night, the tea
             string vremea = VremeaDrumului.Dimineata(m_Ploua);
             var ceai = n.zorii.FirstOrDefault();
             Stanga(p, "Dimineața", vremea != null ? new Rand { text = vremea } : ceai, null);
@@ -447,7 +448,7 @@ namespace FangsHonor.Sat
             else if (TreburiTabara.PregatitiFiare) l.Add((Iconita("Urmele"), "Gata de fiare", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
             if (TreburiTabara.Curaj) l.Add((Iconita("Povestea"), "Curaj", false, $"+{TreburiTabara.CurajPrecizie} precizie, +{TreburiTabara.CurajPrecizie}% critic", Verde));
             if (TreburiTabara.Ascutit) l.Add((Iconita("Ascutirea"), "Arme ascuțite", false, $"+{TreburiTabara.AscutitDauna}% daune", Verde));
-            if (ceai) l.Add((Iconita("Musetel"), "Ceaiul lui Elian", false, m_Membri.Any(m => m.obosit) ? "fără otravă" : "fără oboseală", Verde));   // (hunger's tiredness stays)
+            if (ceai) l.Add((Iconita("Musetel"), m_Treburi.ContainsValue(Treaba.Musetel) ? "Ceaiul lui Elian" : "Ceaiul de mușețel", false, m_Membri.Any(m => m.obosit) ? "fără otravă" : "fără oboseală", Verde));   // (hunger's tiredness stays)
             int vreme = VremeaDrumului.Acum;
             if (vreme != VremeaDrumului.Senin)
             {

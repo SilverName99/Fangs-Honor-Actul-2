@@ -1004,11 +1004,17 @@ namespace FangsHonor.Sat
                 mz.AvanseazaOra(p.pornire - mz.OraTotala, 1.6f);
                 while (mz.OraSeMisca) yield return null;
             }
+            if (Aici != null && !string.IsNullOrEmpty(Aici.vedere)) GrupulPeDrum.Pleaca(Aici.id);
+            if (CerCuvantul(p))
+                while (PovesteaSat.Deschisa) yield return null;
             JurnalulDrumului.Scrie($"Am pornit de la {Aici?.FaraArticol} spre {p.spre.FaraArticol}.");
             if (Aici != null) Etapa.Pleaca(Aici.id, Aici.FaraArticol, mz != null ? mz.OraTotala : p.pornire);
             Calatoria.Porneste(p);
             yield return Mergi();
         }
+
+        // before the first way with a night on it, wherever they set out from, each of them asks for one thing
+        static bool CerCuvantul(Plan p) => p.Nopti > 0 && GrupulPeDrum.DeIntrebat && PovesteaSat.DeschideRamura("fag_plecare");
 
         IEnumerator Mergi()
         {
@@ -1113,6 +1119,13 @@ namespace FangsHonor.Sat
                     while (Momentul.OraSeMisca) yield return null;
                 }
             }
+            // another village: the stage ends here. Those Vale gave his word to say now what became of it, while they are all still
+            // together, and what the road may give each one's trust is counted anew from here
+            bool capat = !string.IsNullOrEmpty(p.spre.vedere) && GrupulPeDrum.CapatDeEtapa(p.spre.id);
+            string ocolit = capat ? Ocolit(p.spre) : null;
+            var sfarsit = capat ? new GrupulPeDrum.Sfarsit() : null;
+            if (capat && sfarsit.DeRaspuns && PovesteaSat.DeschideRamura("fag_sosire"))
+                while (PovesteaSat.Deschisa) yield return null;
             float ore = (Momentul != null ? Momentul.OraTotala : p.sosire) - p.pornire;   // on the road, the nights and what was lost with them
             bool cuNopti = p.Nopti > 0;   // (the stops slept at: those still to come are counted anew at each step, and none is left)
             Calatoria.Termina();
@@ -1123,11 +1136,20 @@ namespace FangsHonor.Sat
             Merge = false;
             ArataCalea(null, false);
             Povestea.Pune("ajuns_" + p.spre.id);
+            var grup = new List<(Etapa.Fel fel, string text)>();
+            if (capat)
+            {
+                grup = sfarsit.Randuri(ocolit);
+                Grupul.EtapaNoua();
+                string cuvantul = sfarsit.InJurnal();
+                if (cuvantul != null) JurnalulDrumului.Scrie(cuvantul);
+            }
             var plecati = Grupul.LaSosire(p.spre.id);   // Roderick and Bram, at the hamlet
             var bar = BarieraLa(p.spre);
             // (at a barrier still held the stage goes on)
             var fila = bar == null ? Etapa.LaSosire(p.spre.id, p.spre.FaraArticol, !string.IsNullOrEmpty(p.spre.vedere), p.pornire + ore) : null;
             var randuri = new List<string> { cuNopti ? $"Am ajuns după {Durata(ore)} de drum." : "Am ajuns." };
+            if (fila == null) randuri.AddRange(grup.Select(r => r.text));
             if (plecati.Count > 0)
             {
                 bool unul = plecati.Count == 1;
@@ -1143,7 +1165,10 @@ namespace FangsHonor.Sat
             Salvare.Acum("arrived");
             if (fila != null)
             {
-                yield return Pagina(p, fila, randuri.Skip(1));   // the book's page says it all (HartaSectorului.Sosire.cs)
+                // (what the answers brought is on the page: the talk's green rows would rise over it)
+                var verzi = SatNavigare.Instanta.interfata.Panza.Find("Primite");
+                if (verzi != null) Destroy(verzi.gameObject);
+                yield return Pagina(p, fila, randuri.Skip(1), grup);   // the book's page says it all (HartaSectorului.Sosire.cs)
                 yield break;
             }
             if (bar == null && !string.IsNullOrEmpty(p.spre.vedere)) randuri.Add("Un clic pe loc: intri.");
@@ -1157,6 +1182,15 @@ namespace FangsHonor.Sat
             else if (bar == null) ui?.Mesaj(p.spre.nume, string.Join(" ", randuri));
             // at a closed barrier its own panel is the news (the garrison)
             if (bar != null) yield return LaBariera(bar);
+        }
+
+        // a village reached round a barrier still held: that way was the counsel of some of them. Who was not followed on this
+        // stage yet is followed now, not when they set out: on the road itself there is more to ask him
+        string Ocolit(Loc sat)
+        {
+            var b = bariere.Find(x => x.ocolis == sat.id && !x.Deschisa);
+            var cine = b != null ? GrupulPeDrum.AscultaSfatul("bariera_" + b.nod, 2) : new List<string>();
+            return cine.Count == 0 ? null : $"{TreburiTabara.Nume(Grupul.Membri.Where(m => cine.Contains(m.fisa.nume)))} {(cine.Count == 1 ? "a" : "au")} vrut ocolișul.";
         }
 
         const string k_Ocolis = "ocolis", k_TabaraLaPod = "tabara";

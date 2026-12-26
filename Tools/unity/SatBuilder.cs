@@ -639,8 +639,13 @@ public static class SatBuilder
         var misiuni = Misiuni(All(spec, "misiuni"));
         foreach (var povD2 in poveste.discutii)
             foreach (var povO in povD2.optiuni)
+            {
                 if (!string.IsNullOrEmpty(povO.apoi) && poveste.discutii.All(x => x.id != povO.apoi))
                     throw new Exception($"talk {povD2.id}: option „{povO.text}” goes on with no talk {povO.apoi}");
+                var seara = (povO.efecte ?? "").Split(';').Select(x => x.Trim()).FirstOrDefault(x => x.StartsWith("seara="));
+                if (seara != null && poveste.RamuraCu(seara.Substring(6)) == null)
+                    throw new Exception($"talk {povD2.id}: option „{povO.text}” begins an evening that is no branch: {seara}");
+            }
         VerificaMarfa(poveste, ui.obiecte);
         if (poveste.discutii.Count > 0) log.Append($"{poveste.discutii.Count} talks, {misiuni.Count} missions, {poveste.marfa.Count} goods; ");
 

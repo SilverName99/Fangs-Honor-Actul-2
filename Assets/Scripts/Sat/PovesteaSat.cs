@@ -296,6 +296,11 @@ namespace FangsHonor.Sat
         public static bool ELoc(string cine) => Instanta != null &&
             (Instanta.OmCu(cine)?.iesire == "Pleacă" || Gaseste(cine) is Discutie d && d.optiuni.Any(o => o.text == "Pleacă"));
 
+        /// <summary>A place whose inn has an evening of its own, not had yet: the branch seara_&lt;its view&gt;, which its innkeeper's
+        /// talk begins (the effect seara=); the sign of the same name says that it was.</summary>
+        public static bool AreSeara(string vedere) =>
+            !string.IsNullOrEmpty(vedere) && Instanta != null && Instanta.RamuraCu("seara_" + vedere) != null && !Povestea.Are("seara_" + vedere);
+
         static Discutie Gaseste(string cine) =>
             Instanta == null ? null : Instanta.discutii.FirstOrDefault(d => d.cine == cine && Povestea.Indeplinite(d.cere));
 

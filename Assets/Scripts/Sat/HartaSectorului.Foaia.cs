@@ -534,15 +534,31 @@ namespace FangsHonor.Sat
             // (the way through the bridge is shown as it would be with the bridge open: that it has to be fought for
             // is said in words, so that nobody reads its hours as a way past the garrison)
             string pornire = ocol.pornire > ocol.acum + 0.01f ? $"Pornești {Ziua(ocol.pornire, ocol.acum)} în zori, la {Ora(ocol.pornire)}. " : "";
-            m_CardNota.text = Pergament.Legat(pornire + (laPod
-                ? $"Prin pod treci doar dacă învingi garnizoana. Altfel, de aici se pleacă doar înapoi{(inapoi != null ? ", spre " + inapoi.FaraArticol : "")}."
-                : "Prin pod treci doar dacă învingi garnizoana. La pod alegi: lupți sau pleci pe ocoliș."
+            string Nota(string cine) => Pergament.Legat(pornire + (laPod
+                ? $"Podul îl treci doar dacă învingi garnizoana. Altfel, de aici se pleacă doar înapoi{(inapoi != null ? ", spre " + inapoi.FaraArticol : "")}."
+                : "Podul îl treci doar dacă învingi garnizoana. La pod alegi: lupți sau pleci pe ocoliș." + cine
                   // (its places ask for a night there; with the hour of the setting out before it there is no room left)
                   + (pornire.Length == 0 ? " Pe ocoliș te poți opri: ia rații și pentru o noapte în plus." : "")));
+            m_CardNota.text = Nota("");
             float leg = BandaZilelor.Legenda(m_Legenda2, m_Tema, BandaZilelor.Bucati(prin).Concat(BandaZilelor.Bucati(ocol)).Select(t => t.teren), k_LatRanduri - 140f, 214f, true);
             m_CardNota.rectTransform.sizeDelta = new Vector2(k_LatRanduri - 164f, 38f);
             PuneButon(m_BtnInchide, true, k_LatFoaie - Pergament.Margine, k_InaltFoaie - 27f, 124f, 38f);
+            // who of the group would do what at the bridge (their words are heard there), while the note's two rows have room for it
+            string cu = laPod ? "" : CineArVrea(b);
+            if (cu != "" && m_CardNota.GetPreferredValues(Nota(cu), m_CardNota.rectTransform.sizeDelta.x, 1000f).y <= 41f) m_CardNota.text = Nota(cu);
             Aprinde(-1);
+        }
+
+        // " Roderick ar lupta, Elian și Finn ar ocoli.": the counsel's rows of the barrier's panel, by those in the group
+        static string CineArVrea(Bariera b)
+        {
+            string Cei(int nr, string ce)
+            {
+                var l = PanouEveniment.Sfatuitori("bariera_" + b.nod, nr, null);
+                return l.Count == 0 ? null : $"{TreburiTabara.Nume(Grupul.Membri.Where(m => l.Exists(s => s.cine == m.fisa.nume)))} ar {ce}";
+            }
+            var parti = new[] { Cei(1, "lupta"), Cei(2, "ocoli") }.Where(x => x != null).ToList();
+            return parti.Count == 0 ? "" : $" {string.Join(", ", parti)}.";
         }
 
         // "pe la A, B și C": the places a way goes past (the last three, the nearest to its end)

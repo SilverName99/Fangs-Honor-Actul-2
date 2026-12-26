@@ -194,13 +194,49 @@ namespace FangsHonor.Lupta
         public static string PanaUnde(string nume) => s_PanaLa.TryGetValue(nume, out var l) ? l : null;
 
         /// <summary>How much each one trusts Vale, 0..5 (PROVISIONAL, proposed by Claude, until Act 1's trust is carried
-        /// over); the camp raises it (Vale's Vorba bună, Roderick's story).</summary>
+        /// over). Everyone starts at the same: what trust opens is won on the road (Sat/GrupulPeDrum).</summary>
         [Salvat] public static readonly Dictionary<string, int> Incredere = new Dictionary<string, int>();
         public const int IncredereMax = 5;
+        const int k_IncredereLaInceput = 2;
 
-        public static int IncredereaLui(string nume) => Incredere.TryGetValue(nume, out var v) ? v : nume == "Fratele Elian" ? 3 : nume == "Finn" ? 4 : 2;
+        public static int IncredereaLui(string nume) => Incredere.TryGetValue(nume, out var v) ? v : k_IncredereLaInceput;
 
+        /// <summary>Trust given by the story (a talk, a promise kept): not counted against the stage's most.</summary>
         public static void CresteIncrederea(string nume, int cat) => Incredere[nume] = Mathf.Clamp(IncredereaLui(nume) + cat, 0, IncredereMax);
+
+        /// <summary>The most one's trust rises on a stage (the way between two villages) from what the road itself gives:
+        /// his counsel followed, a talk at the fire, Roderick's story. PROVISIONAL (proposed by Claude).</summary>
+        public const int IncrederePeEtapa = 3;
+
+        [Salvat] static readonly Dictionary<string, int> s_CrescutEtapa = new Dictionary<string, int>();
+        [Salvat] static readonly HashSet<string> s_SfatAscultat = new HashSet<string>();
+
+        public static int CrescutPeEtapa(string nume) => s_CrescutEtapa.TryGetValue(nume, out var v) ? v : 0;
+
+        /// <summary>The road can raise his trust no more: at the stage's most, or at 5 already.</summary>
+        public static bool LaPlafon(string nume) => IncredereaLui(nume) >= IncredereMax || CrescutPeEtapa(nume) >= IncrederePeEtapa;
+
+        /// <summary>+1 from the road; false = nothing rose (<see cref="LaPlafon"/>).</summary>
+        public static bool CresteDeDrum(string nume)
+        {
+            if (LaPlafon(nume)) return false;
+            s_CrescutEtapa[nume] = CrescutPeEtapa(nume) + 1;
+            CresteIncrederea(nume, 1);
+            return true;
+        }
+
+        /// <summary>His counsel has been followed on this stage: it brings trust once.</summary>
+        public static bool SfatAscultat(string nume) => s_SfatAscultat.Contains(nume);
+
+        /// <summary>His counsel is followed now: true the first time on this stage.</summary>
+        public static bool AscultaSfatulLui(string nume) => s_SfatAscultat.Add(nume);
+
+        /// <summary>The group has come to another village: what the road gives is counted anew.</summary>
+        public static void EtapaNoua()
+        {
+            s_CrescutEtapa.Clear();
+            s_SfatAscultat.Clear();
+        }
 
         [Salvat] public static int Ratii = 0;
         [Salvat] public static int Monede = 12;
@@ -227,6 +263,8 @@ namespace FangsHonor.Lupta
             s_Membri = null;
             s_PanaLa.Clear();
             Incredere.Clear();
+            s_CrescutEtapa.Clear();
+            s_SfatAscultat.Clear();
             s_Obiecte.Clear();
             Ratii = 0;
             Monede = 12;

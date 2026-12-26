@@ -1,6 +1,6 @@
-"""The food and the drink the rations are made of and the goods the beasts leave (Assets/Scripts/Sat/Ratia.cs), with Act 1's
-item pictures (the author allowed Act 1's interface to be used as it is): trimmed and made 256 px, into
-Assets/Resources/Merinde.
+"""The food and the drink the rations are made of, the things of the camp's evening and the goods the beasts leave
+(Assets/Scripts/Sat/Ratia.cs), with Act 1's item pictures (the author allowed Act 1's interface to be used as it is):
+trimmed and made 256 px, into Assets/Resources/Merinde.
 
     python Tools/img/merinde.py
 """
@@ -20,6 +20,10 @@ LUCRURI = {
     'Bere': 'bere.png',
     'BlanaLup': 'blana_lup.png',
     'Piele': 'piele.png',
+    'Miere': 'quest items/miere.png',   # these four: one an evening, at the camp (TreburiTabara.Rucsac.cs)
+    'Alifie': 'quest items/alifie_ember.png',
+    'Musetel': 'musetel.png',
+    'Lumanari': 'quest items/lumanari.png',
     'Sunatoare': 'sunatoare.png',   # not a thing of the backpack: its disc by the road (DrumulDeAproape.Margine.cs)
 }
 

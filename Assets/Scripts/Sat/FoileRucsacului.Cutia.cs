@@ -149,6 +149,7 @@ namespace FangsHonor.Sat
                 else if (m_Fel == Sus.Marfa && Da(l.id) > 0) DeVandut(d, l);
                 else if (EMerinde(l)) DeRatie(d);
                 else if (m_Fel == Sus.Marfa) d.urmare = NuCumpara;
+                else if (Ratia.Al(l.id) is { Seara: true }) d.urmare = "La tabără: unul pe\u00a0seară, lângă „Dormi”.";
                 else if (SemnulLui(l) == Folosinta.Lupta) d.urmare = "În luptă: unul pe\u00a0tură, înaintea abilității.";
                 if (d.pas == 0) d.arunca = () => Arunca(l);
             }

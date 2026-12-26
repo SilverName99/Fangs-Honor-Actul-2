@@ -58,6 +58,7 @@ namespace FangsHonor.Sat
         readonly List<(string text, bool bine)> m_Primite = new List<(string, bool)>();
         string m_DupaVedere;
         bool m_DupaLectie;   // the talk ends at the dummies (the effect lectie=)
+        string m_DupaSeara;  // the evening that goes on from this talk, a branch by itself (the effect seara=)
         float m_Pulsa;
         Image m_Umbra, m_Ochi, m_OchiHalo;
         bool m_Ascuns;
@@ -141,10 +142,24 @@ namespace FangsHonor.Sat
             StopAllCoroutines();
             string vedere = m_DupaVedere;
             bool lectie = m_DupaLectie;
+            string seara = m_DupaSeara;
             Destroy(gameObject);
-            if (!string.IsNullOrEmpty(vedere) && SatNavigare.Instanta != null) SatNavigare.Instanta.Mergi(vedere);
+            if (!string.IsNullOrEmpty(vedere) && SatNavigare.Instanta != null && SatNavigare.Instanta.Curenta?.id != vedere) SatNavigare.Instanta.Mergi(vedere);
+            // (what was paid for the evening is saved when it is over)
+            if (!string.IsNullOrEmpty(seara) && m_P.RamuraCu(seara) != null)
+            {
+                m_P.StartCoroutine(Seara(seara));
+                return;
+            }
             // (the lesson at the dummies ends with a talk of its own: saved then)
             if (!lectie || !LectiaLuiRoderick.Incepe()) Salvare.DacaSACerut("after a talk");
+        }
+
+        // the evening, once the talk it goes on from is gone and the place it is had in is there
+        static IEnumerator Seara(string ramura)
+        {
+            do yield return null;
+            while (SatNavigare.Instanta != null && SatNavigare.Instanta.Trece || !PovesteaSat.DeschideRamura(ramura));
         }
 
         void OnDestroy()
@@ -443,6 +458,9 @@ namespace FangsHonor.Sat
                 if (b == "somn") Dormi();
                 if (b == "magazin") m_Magazin = CufarulSat.Magazinul(m_Ui, NumeAl(m_Om), m_P.PortretAl(m_Om, "normal"), m_P.MarfaLui(m_Om));
                 if (b.StartsWith("asteapta=")) Asteapta(b.Substring(9));
+                if (b.StartsWith("seara=")) m_DupaSeara = b.Substring(6).Trim();
+                if (b.StartsWith("pana=")) PanaSeara(b.Substring(5));
+                if (b.StartsWith("fata=")) (m_InDreapta, m_EmotieDreapta) = (b.Substring(5).Trim(), "normal");   // whom Vale's thought is of
                 if (b == "pat") pat = true;
             }
             var linii = Calatoria.Aplica(new Calatoria.Optiune { efecte = efecte }, out float ore, out _);
@@ -490,6 +508,16 @@ namespace FangsHonor.Sat
             m_Primite.Add((h < 1 ? "trece mai puțin de o oră" : h == 1 ? "trece o oră" : $"trec {HartaSectorului.Cate(h, "oră", "ore")}", false));
         }
 
+        // a scene of the evening (pana=19): by day the hours pass until then while its line is read, the light going down
+        // behind the talk; from then on, and at night, nothing
+        void PanaSeara(string ora)
+        {
+            var mz = TimpSat.Momentul;
+            if (mz == null || !float.TryParse(ora, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float seara)) return;
+            float acum = Mathf.Repeat(mz.OraTotalaTinta, 24f);
+            if (acum >= 5f && acum < seara) mz.AvanseazaOra(seara - acum, 1.6f);
+        }
+
         // the talk waits while his goods are open; then, what he says of the last thing bought or sold (null = nothing was)
         IEnumerator AsteaptaMagazinul()
         {
@@ -526,6 +554,15 @@ namespace FangsHonor.Sat
                 int cate = int.Parse(g.Groups[1].Value) * (p.bine ? 1 : -1), i = lucruri.FindIndex(l => l.poza == poza);
                 if (i < 0) lucruri.Add((poza, cate));
                 else lucruri[i] = (poza, lucruri[i].cate + cate);
+            }
+            for (int i = m_Primite.Count - 1; i >= 0; i--)
+            {
+                // (what somebody's trust has just opened is a row of its own, under it: in one row both were set too small)
+                var (text, bine) = m_Primite[i];
+                int nou = text.IndexOf(". De acum", System.StringComparison.Ordinal);
+                if (nou < 0) continue;
+                m_Primite[i] = (text.Substring(nou + 2).TrimEnd('.'), bine);
+                m_Primite.Insert(i + 1, (text.Substring(0, nou), bine));
             }
             var numere = new List<TextMeshProUGUI>();
             float lat = 0f;
@@ -570,7 +607,7 @@ namespace FangsHonor.Sat
         // the picture of what a line of Calatoria.Aplica names ("pâine", "monede"); null: it has none
         Sprite Poza(string nume) =>
             nume.StartsWith("moned") ? m_Tema.iconMonede : nume.StartsWith("rați") ? Rucsacul.Icon("ratii")
-            : Ratia.Lucruri.FirstOrDefault(l => l.nume == nume)?.Imagine is { } lucru ? lucru : Rucsacul.Icon("obiect:" + nume);
+            : Ratia.Lucruri.FirstOrDefault(l => l.nume == nume || l.Cate(2) == nume)?.Imagine is { } lucru ? lucru : Rucsacul.Icon("obiect:" + nume);   // ("2 Legături de lumânări" too)
 
         /// <summary>The texts of what was received rise and fade; the holder goes when they are all gone.</summary>
         class Urcare : MonoBehaviour
@@ -624,6 +661,10 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- a talk with someone of the village
 
+        // a scene by itself (the arrival, the evening at the inn): it has no menu to come back to, so what a line or a choice
+        // brings rises at once; at its end the morning's own panel lay over it
+        bool Scena => string.IsNullOrEmpty(m_Om);
+
         IEnumerator Ruleaza(PovesteaSat.Ramura r)
         {
             PovesteaSat.Replica ultima = null;
@@ -635,6 +676,7 @@ namespace FangsHonor.Sat
                 {
                     var rep = r.replici[i];
                     Efecte(rep.efecte);
+                    if (Scena) SpunePrimite();
                     ultima = rep;
                     bool ultimaDinRamura = i == r.replici.Count - 1;
                     if (ultimaDinRamura && (r.alegeri.Count > 0 || (string.IsNullOrEmpty(r.apoi) && !r.sfarsit))) break;
@@ -668,6 +710,7 @@ namespace FangsHonor.Sat
                 m_InMeniu = false;
                 var ales = alegeri[m_Ales];
                 Efecte(ales.efecte);
+                if (Scena) SpunePrimite();
                 if (m_Magazin != null)
                 {
                     // back in his menu, with a word about what was bought (a branch, or the words themselves)

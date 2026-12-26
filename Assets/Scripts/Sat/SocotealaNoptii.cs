@@ -19,6 +19,7 @@ namespace FangsHonor.Sat
             public int viata, odihna, armura;   // his life then; how much of it his rest gave him; the armour mended by the fire
             public bool obosit, eraObosit, ranit;
             public bool ranaGrea, inchisa;   // his heavy wound still there; closed tonight by Elian
+            public bool alifie;   // the ointment out of the backpack is for him
         }
 
         public readonly bool foc, ceaun;
@@ -33,9 +34,11 @@ namespace FangsHonor.Sat
         readonly IReadOnlyDictionary<Grupul.Membru, Treaba> m_Treburi;
         readonly string m_Teren;
         readonly Calatoria.LocDePopas m_Popas;
+        readonly string m_VorbaCu;   // with whom Vale would talk at the fire
 
-        public SocotealaNoptii(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi, string teren, bool ploua, bool foc, int ziuaMaine, Calatoria.LocDePopas popas = null)
+        public SocotealaNoptii(IReadOnlyDictionary<Grupul.Membru, Treaba> treburi, string teren, bool ploua, bool foc, int ziuaMaine, Calatoria.LocDePopas popas = null, string vorbaCu = null, string dinRucsac = null)
         {
+            m_VorbaCu = vorbaCu;
             m_Treburi = treburi;
             m_Teren = teren;
             m_Popas = popas;
@@ -60,16 +63,24 @@ namespace FangsHonor.Sat
             mancat = Mathf.Min(trebuie, ratii);
             flamanzi = membri.OrderByDescending(m => m.noptiFlamand).Skip(TreburiTabara.Satui(membri.Count, ratii, ceaun)).ToList();
             straja = membri.Where(m => TreburiTabara.Toate[treburi[m]].paza > 0).ToList();
-            atac = TreburiTabara.SansaAtac(teren, foc, ploua, TreburiTabara.Paza(treburi.Values), popas);
+            int paza = TreburiTabara.Paza(treburi.Values);
+            float faraLumanare = atac = TreburiTabara.SansaAtac(teren, foc, ploua, paza, popas);
+            bool lumanare = dinRucsac == "lumanari" && TreburiTabara.CuLumanarea(treburi.Values, faraLumanare);
+            if (lumanare) atac = TreburiTabara.SansaAtac(teren, foc, ploua, paza + TreburiTabara.LumanarePaza, popas);
 
-            bool ultimul = Are(Treaba.UltimulDeStraja), ceai = Are(Treaba.Musetel), strajaOdihnita = TreburiTabara.StrajaOdihnita(popas);
+            bool ultimul = Are(Treaba.UltimulDeStraja), legatura = dinRucsac == "musetel" && !Are(Treaba.Musetel), ceai = Are(Treaba.Musetel) || legatura, strajaOdihnita = TreburiTabara.StrajaOdihnita(popas);
             oblojire = Are(Treaba.Oblojirea) ? TreburiTabara.Oblojire + (foc ? TreburiTabara.OblojireCuFoc : 0) + Mathf.RoundToInt(TreburiTabara.Regula(popas, "oblojire")) : 0;
+            int Nopti(Grupul.Membru m) => flamanzi.Contains(m) ? m.noptiFlamand + 1 : 0;
+            int Oblojit(Grupul.Membru m) => m.Viu && Nopti(m) < TreburiTabara.FlamandNeoblojit ? Mathf.Min(m.ViataMax, m.viata + oblojire) : m.viata;
+            var alifia = dinRucsac != "alifie" ? null
+                : TreburiTabara.CuAlifia(membri.Where(m => m.Viu && Nopti(m) < TreburiTabara.FlamandNeoblojit).Select(m => (m, Oblojit(m), m.noptiRanaGrea > 0 && !Are(Treaba.Oblojirea))));
+            bool cuFolos = false;   // the tea of the backpack takes something away
             foreach (var m in membri)
             {
                 var info = TreburiTabara.Toate[treburi[m]];
-                int nopti = flamanzi.Contains(m) ? m.noptiFlamand + 1 : 0, v = m.viata, cat = 0;
-                if (m.Viu && nopti < TreburiTabara.FlamandNeoblojit) v = Mathf.Min(m.ViataMax, v + oblojire);
+                int nopti = Nopti(m), v = Oblojit(m), cat = 0;
                 bool oblojit = Are(Treaba.Oblojirea) && nopti < TreburiTabara.FlamandNeoblojit;
+                if (m == alifia) v = Mathf.Min(m.ViataMax, v + TreburiTabara.AlifieViata);
                 bool doarme = info.odihneste && nopti == 0;
                 if (doarme) cat = TreburiTabara.Odihna(foc, popas) + (ultimul ? TreburiTabara.DormMaiBine : 0);
                 if (nopti > 0) cat -= TreburiTabara.Flamand;
@@ -81,17 +92,21 @@ namespace FangsHonor.Sat
                     armura = doarme && foc ? Mathf.Min(TreburiTabara.OdihnaArmura, Mathf.Max(0, m.ArmuraMax - m.armura)) : 0,
                     eraObosit = m.obosit,
                     ranit = !ceai && (m.noptiSangerare > 1 || m.noptiOtrava > 1),
-                    ranaGrea = !oblojit && m.noptiRanaGrea > 1,
+                    ranaGrea = !oblojit && m != alifia && m.noptiRanaGrea > 1,
                     inchisa = oblojit && m.noptiRanaGrea > 0,
+                    alifie = m == alifia,
                 };
                 om.odihna = doarme ? Mathf.Max(0, om.viata - v) : 0;
                 bool deFoame = nopti >= TreburiTabara.FlamandObosit, linistit = info.vegheaza && strajaOdihnita;   // (awake, but not tired of it)
-                om.obosit = deFoame || (!ceai && ((info.vegheaza && !linistit) || (doarme || linistit ? m.obositPanaInZiua >= ziuaMaine : m.obosit)));
+                bool faraCeai = (info.vegheaza && !linistit) || (doarme || linistit ? m.obositPanaInZiua >= ziuaMaine : m.obosit);
+                om.obosit = deFoame || !ceai && faraCeai;
+                cuFolos |= !deFoame && faraCeai || m.noptiSangerare > 1 || m.noptiOtrava > 1;
                 oameni[m] = om;
                 viata += m.viata;
                 viataDupa += om.viata;
                 viataMax += m.ViataMax;
             }
+            (Foloseste, CeFace) = DinRucsac(dinRucsac, alifia, alifia != null ? Oblojit(alifia) : 0, legatura, cuFolos, faraLumanare);
         }
 
         /// <summary>The armfuls there will be when the fire has burnt, from-to: no more than can be carried.</summary>

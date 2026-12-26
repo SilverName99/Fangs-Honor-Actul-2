@@ -66,7 +66,7 @@ namespace FangsHonor.Sat
             [Treaba.Straja] = new Info { nume = "Stă de strajă", icon = "Straja", paza = 1, vegheaza = true, cum = "Veghează o parte din noapte: scade șansa unui atac. De oboseală, a doua zi țintește mai prost." },
             [Treaba.Odihna] = new Info { nume = "Se odihnește", icon = "Odihna", odihneste = true, cum = $"Își reface puterile, iar o rană mică se vindecă puțin: +{OdihnaCuFoc} viață la foc, +{OdihnaFaraFoc} fără foc. La foc își repară și din armură: +{OdihnaArmura}." },
 
-            [Treaba.VorbaBuna] = new Info { nume = "Vorba bună", icon = "VorbaBuna", abilitate = true, cum = "Vale stă de vorbă cu fiecare la foc: crește încrederea în grup (+1 la fiecare)." },
+            [Treaba.VorbaBuna] = new Info { nume = "Vorba bună", icon = "VorbaBuna", abilitate = true, cum = "Vale stă de vorbă la foc cu unul din grup: încrederea lui crește cu 1. Încă un clic pe card: cu altcineva." },
             [Treaba.UltimulDeStraja] = new Info { nume = "Ultimul de strajă", icon = "UltimulDeStraja", abilitate = true, paza = 2, vegheaza = true, cum = $"Vale veghează toată noaptea: tabăra e greu de surprins, iar ceilalți dorm mai bine (+{DormMaiBine} viață la odihnă). El nu se odihnește. De oboseală, a doua zi țintește mai prost." },
             [Treaba.Oblojirea] = new Info { nume = "Oblojirea", icon = "Oblojirea", abilitate = true, cum = $"Elian oblojește rănile tuturor: +{Oblojire} viață fiecăruia (+{OblojireCuFoc} la foc), mult mai mult decât odihna." },
             [Treaba.Musetel] = new Info { nume = "Ceaiul de mușețel", icon = "Musetel", abilitate = true, cum = "Un ceai pentru toți, dimineața: scoate otrava și sângerarea și alungă oboseala." },
@@ -260,15 +260,30 @@ namespace FangsHonor.Sat
         /// <summary>
         /// The night, in order: before dark the wood, the hunt and the scouting; the fire; the supper; the abilities at
         /// the fire; the night (an attack, perhaps); the rest; the morning (the tea). Changes the group. A named stop
-        /// (<paramref name="popas"/>) changes one of its rules (TreburiTabara.Popasul.cs).
+        /// (<paramref name="popas"/>) changes one of its rules (TreburiTabara.Popasul.cs). <paramref name="vorbaCu"/>: with whom
+        /// Vale talks at the fire (null: with the one who trusts him least).
         /// </summary>
-        public static Noapte Treci(IReadOnlyDictionary<Grupul.Membru, Treaba> t, string teren, bool ploua, int ziuaMaine, Calatoria.LocDePopas popas = null)
+        public static Noapte Treci(IReadOnlyDictionary<Grupul.Membru, Treaba> t, string teren, bool ploua, int ziuaMaine, Calatoria.LocDePopas popas = null, string vorbaCu = null, string dinRucsac = null)
         {
             var n = new Noapte();
             var membri = t.Keys.ToList();
             bool Are(Treaba x) => t.Values.Contains(x);
-            Grupul.Membru Cine(Treaba x) => t.FirstOrDefault(kv => kv.Value == x).Key;
             string N(Grupul.Membru m) => Scurt(m.fisa.nume);
+            // his trust rises by one, if it still can on this road: what is said of it, and what it opens in a fight
+            var deschise = new List<(Grupul.Membru cine, string ce)>();
+            string Creste(Grupul.Membru m)
+            {
+                if (!Grupul.CresteDeDrum(m.fisa.nume)) return GrupulPeDrum.RandPlafon(m.fisa.nume, true);
+                if (GrupulPeDrum.Deschis(m.fisa.nume) is { } nou) deschise.Add((m, nou));
+                return Verde(GrupulPeDrum.RandIncredere(m.fisa.nume, true));
+            }
+            // the thing chosen for tonight is this one and does something: it is used up (TreburiTabara.Rucsac.cs)
+            bool Foloseste(string id, bool face)
+            {
+                if (dinRucsac != id || !face || Ratia.Cate(id) <= 0) return false;
+                Ratia.Adauga(id, -1);
+                return true;
+            }
 
             // before dark: the wood
             LaSosire(n, popas);
@@ -346,6 +361,11 @@ namespace FangsHonor.Sat
                 n.linii.Add(Rosu($"{Nume(g)} {cat}: −{Flamand} viață și nicio odihnă{(g.Key >= FlamandObosit ? ", iar mâine " + (unul ? "e obosit" : "sunt obosiți") : "")}."));
             }
             if (flamand.Count > 0) n.jurnal.Add($"{Nume(flamand)} {(MaiMulti(flamand) ? "s-au culcat flămânzi" : "s-a culcat flămând")}");
+            Grupul.Membru Ranit() => CuAlifia(membri.Where(m => m.Viu && m.noptiFlamand < FlamandNeoblojit).Select(m => (m, m.viata, m.noptiRanaGrea > 0)));
+            // the word given to some of them, broken tonight (the ointment comes after, but whoever gets it is tended too)
+            var calcate = GrupulPeDrum.Calca(t, flamand.Count, popas, dinRucsac == "alifie" && Ratia.Cate("alifie") > 0 ? Ranit() : null);
+            var gusta = CuMierea(t, vorbaCu);
+            if (Foloseste("miere", gusta != null)) n.linii.Add($"{(satui > 0 ? "După cină" : "În loc de cină")}, câte o lingură de miere. {Creste(gusta)}");
 
             // the abilities at the fire
             if (Are(Treaba.Oblojirea))
@@ -365,17 +385,25 @@ namespace FangsHonor.Sat
                 else if (slabiti.Count == 0) n.linii.Add("Elian și-a pregătit pansamentele, dar n-a avut ce obloji.");
                 if (slabiti.Count > 0) n.linii.Add(Rosu($"{Nume(slabiti)} {(MaiMulti(slabiti) ? "sunt prea slăbiți" : "e prea slăbit")} de foame: oblojirea nu mai ajută."));
             }
+            var ranit = Ranit();   // (after Elian's own tending)
+            if (Foloseste("alifie", ranit != null)) n.linii.Add(Unge(ranit));
             if (Are(Treaba.VorbaBuna))
             {
-                foreach (var m in membri.Where(m => m.fisa.nume != "Vale")) Grupul.CresteIncrederea(m.fisa.nume, 1);
-                n.linii.Add($"Vale a stat de vorbă cu fiecare la foc. {Verde("(încrederea crește)")}");
+                var cu = membri.Find(m => m.fisa.nume == vorbaCu && vorbaCu != "Vale") ?? GrupulPeDrum.CelMaiNeincrezator(membri);
+                if (cu != null)
+                {
+                    n.linii.Add($"Vale a stat de vorbă cu {Scurt(cu.fisa.Persoana)} la foc. {Creste(cu)}");
+                }
             }
             if (Are(Treaba.Povestea))
             {
-                var cel = membri.Where(m => m.fisa.nume != "Vale" && t[m] != Treaba.Povestea).OrderBy(m => Grupul.IncredereaLui(m.fisa.nume)).FirstOrDefault();   // (not the one who tells it)
-                if (cel != null) Grupul.CresteIncrederea(cel.fisa.nume, 1);
+                var cel = GrupulPeDrum.CelMaiNeincrezator(membri.Where(m => t[m] != Treaba.Povestea));   // (not the one who tells it)
                 Curaj = true;
-                n.linii.Add($"Roderick a povestit despre iernile de la Strajă{(cel != null ? $"; {N(cel)} {(MaiMulti(cel) ? "au" : "a")} ascultat cu ochii mari" : "")}. {Verde("(curaj pentru mâine)")}");
+                n.linii.Add($"Roderick a povestit despre iernile de la Strajă. {Verde("(curaj pentru mâine)")}");
+                if (cel != null)
+                {
+                    n.linii.Add($"{N(cel)} {(MaiMulti(cel) ? "au" : "a")} ascultat cu ochii mari. {Creste(cel)}");
+                }
                 n.maine.Add($"Curaj: toți țintesc mai bine în luptele de mâine (+{CurajPrecizie} precizie, +{CurajPrecizie}% critic).");
             }
             if (Are(Treaba.Nicovala))
@@ -390,10 +418,14 @@ namespace FangsHonor.Sat
                 n.maine.Add($"Armele ascuțite: toți lovesc mai tare mâine (+{AscutitDauna}% daune).");
             }
 
+            foreach (var g in deschise.GroupBy(x => x.ce, x => x.cine)) n.linii.Add($"{Nume(g)}, de acum, în luptă: {g.Key}.");
+
             // the night: the beasts, perhaps
             n.noaptea = n.linii.Count;
             int paza = Paza(t.Values);
             float sansa = SansaAtac(teren, n.arde, ploua, paza, popas);
+            bool lumanare = Foloseste("lumanari", CuLumanarea(t.Values, sansa));
+            if (lumanare) sansa = SansaAtac(teren, n.arde, ploua, paza + LumanarePaza, popas);
             // only wolves, for now (decided by the author); the fight comes after the panel
             n.atac = Random.value < sansa || Fortat;
             Fortat = false;
@@ -411,6 +443,7 @@ namespace FangsHonor.Sat
                 }
                 else n.linii.Add(Rosu($"Noaptea, {n.lupi} lupi cad peste tabăra adormită! Nimeni n-a stat de strajă."));
             }
+            if (lumanare) n.linii.Add("Lumânările au ars în felinar, una după alta: straja a văzut mai departe.");
             DupaVeghe(n, t, popas, ziuaMaine);
 
             // the rest
@@ -451,17 +484,24 @@ namespace FangsHonor.Sat
 
             // the morning: what the water gives (told with the end of the night), the chamomile tea
             if (!n.atac) DinApa(n, popas, "În zori");
+            GrupulPeDrum.DupaNoapte(membri);
+            foreach (var c in calcate)
+            {
+                string s = $"uvântul dat {GrupulPeDrum.Al(c.nume)} a fost călcat";
+                n.linii.Add(Rosu($"C{s}: {c.calcat}."));
+                n.jurnal.Add("c" + s);
+            }
             n.dimineata = n.linii.Count;
-            bool ceaiDupa = Are(Treaba.Musetel) && n.atac;
+            bool legatura = !Are(Treaba.Musetel) && Foloseste("musetel", n.atac || membri.Any(CereCeai)), ceai = Are(Treaba.Musetel) || legatura, ceaiDupa = ceai && n.atac;
             if (ceaiDupa)
             {
                 s_CeaiDimineata = true;
-                n.linii.Add("Elian a pregătit mușețelul: ceaiul îl bem dimineața.");
+                n.linii.Add(legatura ? "Mușețelul e lângă ceaun: ceaiul îl bem dimineața." : "Elian a pregătit mușețelul: ceaiul îl bem dimineața.");
             }
-            else if (Are(Treaba.Musetel))
+            else if (ceai)
             {
                 BeauCeaiul(membri);
-                n.linii.Add($"Dimineața, Elian a fiert ceai de mușețel pentru toți. {Verde(membri.Any(m => m.obosit) ? "(fără otravă sau sângerare)" : "(fără otravă, sângerare sau oboseală)")}");
+                n.linii.Add($"Dimineața, {(legatura ? "ceai din legătura de mușețel," : "Elian a fiert ceai de mușețel")} pentru toți. {Verde(membri.Any(m => m.obosit) ? "(fără otravă sau sângerare)" : "(fără otravă, sângerare sau oboseală)")}");
             }
             if (StrajaOdihnita(popas) && Treji(t).Any(m => !m.obosit)) n.maine.Add("Cine a vegheat pleacă odihnit: colțul de zid l-a ținut la adăpost.");
             // who is tired tomorrow, and why (the tea drunk after the wolves takes away all but the hunger's)

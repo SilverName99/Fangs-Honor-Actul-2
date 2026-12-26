@@ -28,7 +28,7 @@
 # Efecte: semn=, monede=, ratii=, viata=, ore=, misiune=, prinde=<al cui pas stă sub monede: o misiune sau principala>, primiti=<ce>, obiect=paine:+2,apa:+1 (merindele rațiilor),
 #   grup=+Roderick@satuc / grup=-Roderick, somn (doarme până dimineața, la 7), pat (cu ore=8: o noapte plătită la han), vedere=<vederea> (după discuție),
 #   vinde=<lucru>:<prețul> (toate deodată), lectie=<lovitura> (după discuție, lecția jucată de la manechine),
-#   jurnal=<un rând în jurnalul drumului> (fără „;” în el).
+#   jurnal=<un rând în jurnalul drumului> (fără „;” în el), fata=<cine stă în dreapta cât se gândește Vale la el>.
 
 # ======================================================================== cine e cine
 om=elian|Fratele Elian|Ce mai faci, frate Elian?|

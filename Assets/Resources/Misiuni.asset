@@ -639,7 +639,7 @@ MonoBehaviour:
       cine: []
   - id: mesagerul
     titlu: "Mesagerul care nu s-a \xEEntors"
-    text: "Colm, fratele Tessei, a plecat spre Altaris dup\u0103 seceri\u0219, cu vestea despre orci, \u0219i nu s-a mai \xEEntors. Ea vrea s\u0103 afle ce s-a \xEEnt\xE2mplat cu el."
+    text: "Colm, fratele Tessei, a plecat spre Altaris cu vestea despre orci \u0219i nu s-a mai \xEEntors. Ea vrea s\u0103 afle ce s-a \xEEnt\xE2mplat cu el."
     dela: Tessa, la casa mesagerilor
     principala: 0
     despre: []
@@ -648,7 +648,7 @@ MonoBehaviour:
     incheiere: []
     pasi:
     - id: 1
-      text: "O \xEEntreb\u0103m pe Berta, la han, c\xE2nd a plecat ultimul mesager."
+      text: "O \xEEntreb\u0103m pe Berta, la han, ce \u0219tie de Colm."
       semne: stiu_plecarea
       doar: 
       acum: []

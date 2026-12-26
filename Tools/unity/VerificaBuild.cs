@@ -32,7 +32,7 @@ public static class VerificaBuild
     static readonly HashSet<string> k_Taste = new HashSet<string>
     {
         "escape", "enter", "numpadEnter", "space", "tab", "alt", "shift", "leftArrow", "rightArrow", "upArrow", "downArrow",
-        "c", "f", "g", "h", "i", "digit1", "digit2", "numpad1", "numpad2", "Digit1", "Numpad1", "f4",
+        "c", "f", "g", "h", "i", "r", "digit1", "digit2", "numpad1", "numpad2", "Digit1", "Numpad1", "f4",
     };
 
     /// <summary>What is defined for the game's scripts in a final Windows build, of what they ask about.</summary>

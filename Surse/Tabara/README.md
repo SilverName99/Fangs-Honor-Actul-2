@@ -147,6 +147,13 @@ Decis de autor (`jocul_nou.md`, „Ce face fiecare în tabără”): în fiecare
 - **Rana grea** (`noptiRanaGrea`) o are cine a căzut într-o luptă, ridicat sau nu: −10 precizie și nu stă de strajă, două nopți. O închid mai repede Oblojirea lui Elian și o noapte întreagă într-un pat, în sat sau la han. Cine nu poate face o treabă în seara asta e hotărât într-un singur loc, `TreburiTabara.DeCeNu`.
 - **Ce a văzut Finn sau Kaia** chiar vine a doua zi (`Calatoria.Prevede`).
 - **Încrederea** e acum în `Grupul.Incredere` și o arată cartea.
+- **„Vorba bună” e cu un singur om** (făcut, 27 decembrie 2026, în tura de noapte; propus de Claude; înainte, +1 tuturor): scrie pe cartonaș cu cine, iar încă un clic pe el, în mai puțin de două secunde, trece la următorul.
+- **Cuvântul dat** (`GrupulPeDrum.cs`): ultimul rând din „Noaptea, pe scurt” spune dacă planul îl ține sau pe care îl calcă; sub mouse, al cui e fiecare și ce cere. „Împarte singur” le ține pe toate cât se poate.
+- **Lucrurile de seară** (`TreburiTabara.Rucsac.cs`): unul pe seară, ales pe pătratul mic de lângă „Dormi”, care apare doar când grupul are vreunul. Se consumă doar dacă face ceva în seara aceea; altfel pătratul e stins și spune de ce.
+  - mierea: +1 încredere celui mai neîncrezător (altul decât cel cu care vorbește Vale);
+  - alifia: +4 viață celui mai rănit și îi închide rana grea;
+  - legătura de mușețel: dimineața, ceaiul lui Elian fără seara lui Elian;
+  - legătura de lumânări: cu cineva de strajă, încă un punct de pază; rămâne în rucsac unde un atac e oricum sub 2%.
 
 **Iconițele** sunt 15: cele 12 abilități și cele 3 treburi.
 - **Stilul**: cerneală pe pergament, ca cele de luptă, cu trei dintre ele ca referință.

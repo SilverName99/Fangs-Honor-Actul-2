@@ -77,7 +77,7 @@ namespace FangsHonor.Sat
             if (id == "lemne") return "Brațe de lemne uscate: unul arde o noapte la tabără. Pe jos se pot duce cel mult patru.";
             if (id.StartsWith("obiect:")) return Obiect(id)?.descriere;
             var l = Ratia.Al(id);
-            return l == null ? "" : l.Marfa ? l.text + " Se vinde la negustor sau la han." : l.text;
+            return l == null ? "" : l.Marfa ? l.text + " Se vinde la negustor sau la han." : l.Seara ? $"{l.text} {TreburiTabara.Rostul(id)}" : l.text;
         }
 
         static ObiecteGrup.Obiect Obiect(string id) => s_Obiecte?.obiecte.FirstOrDefault(o => o != null && "obiect:" + o.nume == id);

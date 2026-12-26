@@ -111,6 +111,16 @@ namespace FangsHonor.Lupta
         /// <summary>The hunter lay in wait at his last turn (or has only just come): the spear next, never two waits in a row.</summary>
         [System.NonSerialized] public bool aPandit;
 
+        /// <summary>Vale, for one whose trust in him has reached their ability of two (LuptaPeRunde.Grup.cs, each round); null:
+        /// not yet, or Vale is not in this fight.</summary>
+        [System.NonSerialized] public InLupta inDoi;
+
+        /// <summary>That ability works now: both are on their feet, and nothing takes this one's turn.</summary>
+        public bool InDoi => inDoi != null && inDoi.Viu && Treaz;
+
+        /// <summary>On his feet, with nothing on him that takes his turn.</summary>
+        public bool Treaz => Viu && !Are(Efect.Ametire) && !Are(Efect.Orbit);
+
         /// <summary>The heavy blow he has ready for his next turn (<see cref="Efect.Pregatit"/>), or null.</summary>
         public Stare Pregatita => stari.Find(s => s.efect == Efect.Pregatit);
 

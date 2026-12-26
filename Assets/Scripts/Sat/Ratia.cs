@@ -36,6 +36,11 @@ namespace FangsHonor.Sat
             new Lucru("scoarta", "Scoarță de scorburar", "marfa", "Scoarta", "O bucată de blană tare ca scoarța. Apa nu trece prin ea."),
             new Lucru("venin", "Glandă cu venin", "marfa", "Venin", "Din gâtul unei sălămâzdre, legată strâns la gură."),
             new Lucru("placa", "Placă de pietros", "marfa", "Placa", "O placă roșie de piatră, crescută în pielea unui pietros."),
+            // for the camp's evening, one an evening (TreburiTabara.Rucsac.cs): given or bought on the way; never part of a ration
+            new Lucru("miere", "Măsură de miere", "seara", "Miere", "Miere într-un borcan de lut, legat la gură cu pânză.", "Măsuri de miere"),
+            new Lucru("alifie", "Alifie", "seara", "Alifie", "O alifie verzuie de la Bătrâna Morwen. Miroase a mușețel și a fum."),
+            new Lucru("musetel", "Legătură de mușețel", "seara", "Musetel", "Flori de mușețel, pentru ceai. Miros a fân.", "Legături de mușețel"),
+            new Lucru("lumanari", "Legătură de lumânări", "seara", "Lumanari", "Lumânări galbene, din ceară de albine, legate cu sfoară.", "Legături de lumânări"),
         };
 
         /// <summary>What the group has at the start (PROVISIONAL: nothing; the first bread is Miriam's, given with the word
@@ -47,18 +52,24 @@ namespace FangsHonor.Sat
         public class Lucru
         {
             public readonly string id, nume, fel, imagine, text;
-            public Lucru(string id, string nume, string fel, string imagine, string text)
+            readonly string m_Multe;
+            public Lucru(string id, string nume, string fel, string imagine, string text, string multe = null)
             {
                 this.id = id;
                 this.nume = nume;
                 this.fel = fel;
                 this.imagine = imagine;
                 this.text = text;
+                m_Multe = multe;
             }
 
-            public string Fel => fel == "mancare" ? "mâncare" : fel == "bautura" ? "băutură" : fel == "marfa" ? "marfă" : fel;
+            public string Fel => fel == "mancare" ? "mâncare" : fel == "bautura" ? "băutură" : fel == "marfa" ? "marfă" : fel == "seara" ? "lucru de seară" : fel;
             /// <summary>Goods (a pelt, a hide): sold, never eaten.</summary>
             public bool Marfa => fel == "marfa";
+            /// <summary>Used at the camp, one an evening (honey, candles).</summary>
+            public bool Seara => fel == "seara";
+            /// <summary>Its name after a number: "2 Legături de lumânări" ("2 Apă": what is not counted by pieces stays as it is).</summary>
+            public string Cate(int n) => n > 1 && m_Multe != null ? m_Multe : nume;
             public Sprite Imagine => Resources.Load<Sprite>("Merinde/" + imagine);
         }
 

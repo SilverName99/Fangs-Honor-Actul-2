@@ -1757,7 +1757,7 @@ namespace FangsHonor.Interfata
                 string stari = "";
                 foreach (var s in l.stari.FindAll(x => x.efect != Efect.Pregatit))   // (that one, FisaInamicului says)
                     stari += s.efect == Efect.Aparat && s.dinPartea != null
-                        ? $"\n<i>{NumeStare(s.efect)}: îl păzește {s.dinPartea.Nume}, până la tura lui</i>"
+                        ? $"\n<i>{NumeStare(s.efect)}: îl păzește {s.dinPartea.Nume}, până la tura lui{(s.runde > 1 ? " din runda următoare" : "")}</i>"
                         : Socoteala.Rana(s.efect) ? $"\n<i>{NumeStare(s.efect)}: {SirulRanii(s.tarie, " viață")}</i>"
                         : s.efect == Efect.ScutLumina && s.runde >= Socoteala.FaraTermen ? $"\n<i>{NumeStare(s.efect)}: până oprește o lovitură</i>"
                         : s.efect == Efect.CriticSigur ? $"\n<i>{NumeStare(s.efect)}: la următorul cuțit</i>"
@@ -1816,7 +1816,7 @@ namespace FangsHonor.Interfata
                 Efect.Ametire => (Titlu(k_Galben), $"Pierde tura {runde}"),
                 Efect.Orbit => (Titlu(k_Galben), $"Pierde tura {runde}"),
                 Efect.Garda => (Titlu(k_Otel), $"+{s.tarie} armură {runde}"),
-                Efect.Aparat => (Titlu(k_Otel), s.dinPartea != null ? $"Loviturile le primește {s.dinPartea.Nume} <color={k_Gri}>· până la tura lui</color>" : "Loviturile le primește un aliat"),
+                Efect.Aparat => (Titlu(k_Otel), s.dinPartea != null ? $"Loviturile le primește {s.dinPartea.Nume} <color={k_Gri}>· până la tura lui{(s.runde > 1 ? " din runda următoare" : "")}</color>" : "Loviturile le primește un aliat"),
                 Efect.Marcat => (Titlu(k_Rosu), $"+{s.tarie}% daune primite {runde}"),
                 Efect.Incurajare => (Titlu(k_Galben), $"+{s.tarie} precizie, +{s.tarie}% critic {runde}"),
                 Efect.Riposta => (Titlu(k_Galben), $"Răspunde loviturilor de aproape {runde}"),

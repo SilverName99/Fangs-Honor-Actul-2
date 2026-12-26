@@ -53,6 +53,16 @@ namespace FangsHonor.Interfata
 
         public static Sprite Repede => Fa(ref s_Repede, "Repede", (x, y) => Varf(x, y, 0.06f, 0.52f) || Varf(x, y, 0.5f, 0.96f));
 
+        static Sprite s_Pat;
+
+        // a bed seen from its side: the two boards, the mattress, the pillow, the blanket
+        public static Sprite Pat => Fa(ref s_Pat, "Pat", (x, y) =>
+            x > 0.03f && x < 0.12f && y > 0.12f && y < 0.84f
+            || x > 0.88f && x < 0.97f && y > 0.12f && y < 0.6f
+            || x >= 0.12f && x <= 0.88f && y > 0.25f && y < 0.41f
+            || (x - 0.27f) * (x - 0.27f) / 0.0135f + (y - 0.53f) * (y - 0.53f) / 0.0056f < 1f
+            || x > 0.43f && x <= 0.88f && y > 0.45f && y < 0.62f - 1.1f * Mathf.Max(0f, 0.53f - x));
+
         // a point to the right between two heights of the picture
         static bool Varf(float x, float y, float de, float pana) => x > de && x < pana && Mathf.Abs(y - 0.5f) < 0.4f * (pana - x) / (pana - de);
 
