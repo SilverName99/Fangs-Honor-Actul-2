@@ -33,6 +33,7 @@ namespace FangsHonor.Sat
         [Uitat("over before the camp, where the journey is saved")]
         static readonly Queue<(string cine, string text)> s_Rand = new Queue<(string, string)>();
         [Uitat("over before the camp, where the journey is saved")] static bool s_PeEcran;
+        [Uitat("of the screen")] static string s_Singura;   // the line of one on the screen, or the last one
 
         [Salvat] static readonly HashSet<string> s_Spuse = new HashSet<string>();   // the lines of one said on this way
         [Salvat] static float s_DeLa;           // from how many hours of it a talk that follows nothing in particular may start (-1: not drawn yet)
@@ -92,6 +93,7 @@ namespace FangsHonor.Sat
         {
             s_Rand.Clear();
             s_PeEcran = false;
+            s_Singura = null;
         }
 
         static Grupul.Membru Om(string nume) => Grupul.Membri.FirstOrDefault(m => m.Viu && m.fisa != null && m.fisa.nume == nume);
@@ -146,8 +148,16 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- a talk between two
 
-        /// <summary>A talk is under way: a line of it is still to come, or the last one is still being read.</summary>
+        /// <summary>A talk is under way: a line of it is still to come, or the last one is still being read. (So is a line of one
+        /// that is said only once: <see cref="DeAuzit"/>.)</summary>
         public static bool InSchimb => s_Rand.Count > 0;
+
+        /// <summary>A line of one that must not be lost (the rain foretold, a word about the convoy: each is said only once): it goes as
+        /// a talk does, so nothing opens over it.</summary>
+        public static void DeAuzit(Grupul.Membru cine, string text) => s_Rand.Enqueue((cine.fisa.nume, text));
+
+        /// <summary>For so many hours of walking such a line may last.</summary>
+        public const float OreDeUna = 1.6f;
 
         /// <summary>For so many hours of walking a talk may last: nothing of the road's own may come in that time.</summary>
         const float k_OreDeVorba = 5f;
@@ -204,6 +214,7 @@ namespace FangsHonor.Sat
         {
             if (s_PeEcran) s_Rand.Dequeue();
             s_PeEcran = false;
+            s_Singura = null;
             while (s_Rand.Count > 0)
             {
                 var r = s_Rand.Peek();
@@ -217,13 +228,20 @@ namespace FangsHonor.Sat
             return false;
         }
 
-        /// <summary>The line on the screen went before it was read (a stop, the other view): it is said again.</summary>
-        public static void DinNou() => s_PeEcran = false;
+        /// <summary>The line on the screen went (a stop, an event, the other view): one of a talk is said again; a line of one that
+        /// went before it could be <paramref name="citita"/> may come again on this way.</summary>
+        public static void DinNou(bool citita)
+        {
+            s_PeEcran = false;
+            if (!citita && s_Singura != null) s_Spuse.Remove(s_Singura);
+            s_Singura = null;
+        }
 
         // ---------------------------------------------------------------- lines of one
 
-        /// <summary>The sky's news: the rain a few hours away, told once; or a change that has just come and nobody foretold. (One
-        /// that came while the group slept, fought or talked is an old story: nobody says it.)</summary>
+        /// <summary>The sky's news: a change that has just come and nobody foretold. (One that came while the group slept, fought or
+        /// talked is an old story: nobody says it.) The rain a few hours away, told once, begins here too, but as a talk does
+        /// (false then).</summary>
         public static bool Vestea(out Grupul.Membru cine, out string text)
         {
             cine = null;
@@ -239,7 +257,7 @@ namespace FangsHonor.Sat
                     cand = vine == VremeaDrumului.Ploaie ? (era == VremeaDrumului.Potop ? "potop_slabeste" : "ploaie_incepe")
                          : vine == VremeaDrumului.Senin ? (era == VremeaDrumului.Ceata ? "ceata_ridica" : "ploaie_sta") : null;
             }
-            else if (VremeaDrumului.VinePloaia && s_Vestita != VremeaDrumului.Cand)
+            else if (VremeaDrumului.VinePloaia && s_Vestita != VremeaDrumului.Cand && !Calatoria.AjungeLaCeva(OreDeUna))
             {
                 s_Vestita = VremeaDrumului.Cand;
                 cand = "ploaie_vine";
@@ -252,6 +270,12 @@ namespace FangsHonor.Sat
             if (cei.Count == 0) return false;
             var ales = cand == "ploaie_vine" ? cei[0] : cei[Random.Range(0, cei.Count)];   // (the knee knows first)
             s_Spuse.Add(ales.text);
+            s_Singura = null;
+            if (cand == "ploaie_vine")
+            {
+                DeAuzit(Om(ales.cine), ales.text);
+                return false;
+            }
             cine = Om(ales.cine);
             text = ales.text;
             return true;
@@ -270,7 +294,7 @@ namespace FangsHonor.Sat
             var din = aleClipei.Count > 0 && (aleClipei.Count == bune.Count || Random.value < 0.6f) ? aleClipei : bune.Where(r => Oricand(r.cand)).ToList();
             if (din.Count == 0) return false;
             var ales = din[Random.Range(0, din.Count)];
-            s_Spuse.Add(ales.text);
+            s_Spuse.Add(s_Singura = ales.text);
             cine = Om(ales.cine);
             text = ales.text;
             return true;

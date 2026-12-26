@@ -242468,7 +242468,7 @@ MonoBehaviour:
       urmare: "\u201E\u0218tiu eu unde se ascunde un om de ploaie.\u201D Finn ne duce sub un mal surpat, uscat ca un pod de cas\u0103. Dup\u0103 dou\u0103 ore, ploaia mare a trecut."
       apoi: 
       emotie: 
-      jurnal: "Pe ruperea de nori, Finn ne-a g\u0103sit un loc uscat sub un mal."
+      jurnal: "C\xE2nd s-a rupt cerul, Finn ne-a g\u0103sit un loc uscat sub un mal."
     - text: "(Roderick ne \u021Bine \xEEn pas de straj\u0103.)"
       cine: Roderick
       cere: 
@@ -242476,7 +242476,7 @@ MonoBehaviour:
       urmare: "\u201EUnul \xEEn urma altuia. M\xE2na pe um\u0103rul celui din fa\u021B\u0103.\u201D Mergem \xEEn pasul unchiului, f\u0103r\u0103 oprire. Pierdem o or\u0103, dar nu pierdem drumul \u0219i nu r\u0103m\xE2ne nimeni \xEEn urm\u0103."
       apoi: 
       emotie: 
-      jurnal: "Pe ruperea de nori, unchiul Roderick ne-a \u021Binut \xEEn pas de straj\u0103."
+      jurnal: "C\xE2nd s-a rupt cerul, unchiul Roderick ne-a \u021Binut \xEEn pas de straj\u0103."
   - id: loc_copac
     unde: nod:copac
     titlu: Copacul mare

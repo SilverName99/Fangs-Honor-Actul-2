@@ -36,6 +36,10 @@ namespace FangsHonor.Sat
         RectTransform m_Placa;
         float m_Pana;           // until the next line of one
         float m_Ragaz = 2f;     // how long the line on the screen is left alone (or the group, once it sets off)
+        float m_DeCitit;        // how long it must still stay to count as read (a glance is enough)
+
+        /// <summary>The parchment with somebody's words, while it is on the screen (null: nobody speaks there).</summary>
+        public RectTransform Foaia => m_Grup != null && m_Grup.alpha > 0.05f ? m_Placa : null;
 
         /// <summary>The bubble at the bottom left of <paramref name="parinte"/> (a screen canvas).</summary>
         public static ReplicileGrupului Creeaza(RectTransform parinte, TemaInterfata tema, Forme forme, Vector2 poz)
@@ -71,7 +75,7 @@ namespace FangsHonor.Sat
         {
             if (m_Grup != null) m_Grup.alpha = 0f;
             if (m_BalonGrup != null) m_BalonGrup.alpha = 0f;
-            VorbeleDrumului.DinNou();
+            VorbeleDrumului.DinNou(m_DeCitit <= 0f);
         }
 
         /// <summary>The line on the screen goes at once (the night's camp opens over it: it covered a row of the camp), and
@@ -80,11 +84,11 @@ namespace FangsHonor.Sat
         {
             StopAllCoroutines();
             m_Grup.alpha = m_BalonGrup.alpha = 0f;
-            VorbeleDrumului.DinNou();
+            VorbeleDrumului.DinNou(m_DeCitit <= 0f);
             m_Ragaz = k_DupaTacere;
         }
 
-        const float k_DupaTacere = 0.8f;
+        const float k_DupaTacere = 0.8f, k_OPrivire = 1.5f;
 
         /// <summary>Two of the group are talking: a line is still to come, or the last one is still being read. Nothing of the
         /// road's comes meanwhile, nor the camp, nor the arrival.</summary>
@@ -96,6 +100,7 @@ namespace FangsHonor.Sat
         public void Merge(float secunde)
         {
             m_Ragaz -= secunde;
+            m_DeCitit -= secunde;
             if (InSchimb)
             {
                 if (m_Ragaz <= 0f && VorbeleDrumului.Urmatoarea(out var c, out var t)) Spune(c, t);
@@ -108,10 +113,10 @@ namespace FangsHonor.Sat
             }
             if (m_Ragaz <= 0f)
             {
-                if (Convoiul.IaVorba(out var cc, out var tc))
+                if (!Calatoria.AjungeLaCeva(VorbeleDrumului.OreDeUna) && Convoiul.IaVorba(out var cc, out var tc))
                 {
-                    Spune(cc, tc);
-                    return;
+                    VorbeleDrumului.DeAuzit(cc, tc);
+                    return;   // the next frame, as a talk
                 }
                 if (VorbeleDrumului.Incepe()) return;   // its first line, the next frame
                 m_Ragaz = 0.2f;                         // else looked for again five times a second
@@ -238,6 +243,7 @@ namespace FangsHonor.Sat
         {
             // how long it is left alone (a talk goes on after it): as long as the game's short messages stay. PROVISIONAL
             m_Ragaz = Mathf.Clamp(1.2f + 0.06f * text.Length, 2.5f, 4.8f);
+            m_DeCitit = k_OPrivire;
             m_Pana = Random.Range(8f, 12f);
             text = Ui.Legat(text);   // no word alone on the last row
             var cap = undeCapul?.Invoke(mb);

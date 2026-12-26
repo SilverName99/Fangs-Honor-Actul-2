@@ -7,7 +7,8 @@
 #
 # O vorbă între doi se spune o singură dată în tot jocul (semnul „vorba:<id>”), cel mult una pe zi, și doar când amândoi
 # sunt în grup. Dintre cele care se potrivesc, se ia una de la momentul scris cel mai sus în fișier. Prima vorbă a lui Vale
-# cu fiecare îi aduce +1 încredere (semnul „apropiat:<cine>”). O replică de un singur om se spune o dată pe drum.
+# cu fiecare îi aduce +1 încredere (semnul „apropiat:<cine>”). O replică de un singur om se spune o dată pe drum
+#   (una tăiată îndată ce a apărut poate veni din nou).
 # Când: dupa=<id-ul unei întâmplări de azi>, dupa_lupta (azi s-a câștigat o luptă), aproape_pod (cel mult 6 ore până la
 #   garnizoană), flamanzi (nu ajung rațiile pentru cina de azi), ceata, ploaie, dimineata (7–9), apus (17–19).
 # Doar la replica=: oricand, pe_jos; și vremea, anunțată: ploaie_vine (cu 3 ore înainte), ploaie_incepe, ploaie_sta,

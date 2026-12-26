@@ -505,8 +505,9 @@ namespace FangsHonor.Sat
             m_FisaLoc = true;
         }
 
-        // the panel over which the card stays, instead of beside the mouse
+        // the panel over which the card stays, instead of beside the mouse, and the group's words, which come up just over the road's band
         RectTransform m_FisaDeasupra;
+        ReplicileGrupului m_Vorbele;
 
         public void Fisa(string titlu, string text) => Fisa(titlu, text, null);
 
@@ -517,7 +518,11 @@ namespace FangsHonor.Sat
             if (m_Fisa == null) return;
             if (titlu != null) titlu = Ui.Legat(titlu);   // (no word of the name alone on its last row)
             m_FisaLoc = false;
-            if (titlu != null) m_FisaDeasupra = deasupra;
+            if (titlu != null)
+            {
+                m_FisaDeasupra = deasupra;
+                m_Vorbele = deasupra != null && deasupra.parent != null ? deasupra.parent.GetComponentInChildren<ReplicileGrupului>() : null;
+            }
             if (titlu == null)
             {
                 // a moment later: from one button to the next (the camp's four) the card stays, it doesn't blink
@@ -836,8 +841,13 @@ namespace FangsHonor.Sat
             {
                 var c = new Vector3[4];
                 m_FisaDeasupra.GetWorldCorners(c);
-                float sus = m_Canvas.InverseTransformPoint(c[1]).y - r.min.y;
-                m_Fisa.anchoredPosition = new Vector2(Mathf.Clamp(p.x - s.x / 2f, 8f, r.width - 8f - s.x), sus + 6f + s.y);
+                float sus = m_Canvas.InverseTransformPoint(c[1]).y - r.min.y, st = Mathf.Clamp(p.x - s.x / 2f, 8f, r.width - 8f - s.x);
+                if (m_Vorbele != null && m_Vorbele.Foaia is { } foaie)
+                {
+                    foaie.GetWorldCorners(c);
+                    if (st < m_Canvas.InverseTransformPoint(c[2]).x - r.min.x) sus = Mathf.Max(sus, m_Canvas.InverseTransformPoint(c[1]).y - r.min.y);
+                }
+                m_Fisa.anchoredPosition = new Vector2(st, sus + 6f + s.y);
                 return;
             }
             float x = p.x + 26f, y = p.y - 26f;

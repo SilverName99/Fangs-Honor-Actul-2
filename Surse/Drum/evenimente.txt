@@ -113,8 +113,8 @@ optiune=ceata_deasa|(Roderick ține drumul după mușchi.)|Roderick||ore=0.5|Unc
 eveniment=rupere_nori|*|Rupere de nori|Toarnă de parcă s-a rupt cerul. Ploaia cade în perdele, drumul s-a făcut pârâu, iar la zece pași nu se mai vede nimic.|vreme=3;sigur=1
 optiune=rupere_nori|(Mergem prin ploaie.)|||ore=1;viata=-1|Noroiul ne trage de cizme la fiecare pas. Pierdem o oră, iar frigul ne intră în oase.|Ne-a prins o rupere de nori. Am mers prin ea, uzi până la piele.
 optiune=rupere_nori|(Ne adăpostim până se potolește.)|||ore=3;vreme=2|Întindem pânzele cerate și stăm sub ele, înghesuiți, trei ore. Când ieșim, mai cade doar o ploaie măruntă.|Ne-a prins o rupere de nori. Am stat trei ore sub pânze.
-optiune=rupere_nori|(Finn găsește un loc uscat.)|Finn||ore=2;vreme=2|„Știu eu unde se ascunde un om de ploaie.” Finn ne duce sub un mal surpat, uscat ca un pod de casă. După două ore, ploaia mare a trecut.|Pe ruperea de nori, Finn ne-a găsit un loc uscat sub un mal.
-optiune=rupere_nori|(Roderick ne ține în pas de strajă.)|Roderick||ore=1|„Unul în urma altuia. Mâna pe umărul celui din față.” Mergem în pasul unchiului, fără oprire. Pierdem o oră, dar nu pierdem drumul și nu rămâne nimeni în urmă.|Pe ruperea de nori, unchiul Roderick ne-a ținut în pas de strajă.
+optiune=rupere_nori|(Finn găsește un loc uscat.)|Finn||ore=2;vreme=2|„Știu eu unde se ascunde un om de ploaie.” Finn ne duce sub un mal surpat, uscat ca un pod de casă. După două ore, ploaia mare a trecut.|Când s-a rupt cerul, Finn ne-a găsit un loc uscat sub un mal.
+optiune=rupere_nori|(Roderick ne ține în pas de strajă.)|Roderick||ore=1|„Unul în urma altuia. Mâna pe umărul celui din față.” Mergem în pasul unchiului, fără oprire. Pierdem o oră, dar nu pierdem drumul și nu rămâne nimeni în urmă.|Când s-a rupt cerul, unchiul Roderick ne-a ținut în pas de strajă.
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Locurile de pe ocoliș (propuse de Claude, PROVIZORII). „unde” = nod:<nodul de pe hartă>: întâmplarea nu se trage la
