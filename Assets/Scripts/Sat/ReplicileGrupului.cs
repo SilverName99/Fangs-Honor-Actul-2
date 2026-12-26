@@ -41,8 +41,9 @@ namespace FangsHonor.Sat
         /// <summary>The parchment with somebody's words, while it is on the screen (null: nobody speaks there).</summary>
         public RectTransform Foaia => m_Grup != null && m_Grup.alpha > 0.05f ? m_Placa : null;
 
-        /// <summary>The bubble at the bottom left of <paramref name="parinte"/> (a screen canvas).</summary>
-        public static ReplicileGrupului Creeaza(RectTransform parinte, TemaInterfata tema, Forme forme, Vector2 poz)
+        /// <summary>The bubble at the bottom left of <paramref name="parinte"/> (a screen canvas). <paramref name="ragaz"/>: how long the
+        /// group is left alone once it sets off, in seconds.</summary>
+        public static ReplicileGrupului Creeaza(RectTransform parinte, TemaInterfata tema, Forme forme, Vector2 poz, float ragaz = 2f)
         {
             var root = Ui.Nou("Replicile grupului", parinte);
             Ui.Pune(root, Vector2.zero, Vector2.zero, new Vector2(640f, 104f), poz);
@@ -65,6 +66,7 @@ namespace FangsHonor.Sat
             r.m_Text = Ui.Cerneala(Ui.Text("Text", f.rectTransform, "", 20f, new Color(0.2f, 0.13f, 0.08f), TextAlignmentOptions.TopLeft, tema.font), 0.1f);
             Ui.Pune(r.m_Text.rectTransform, Vector2.up, Vector2.up, new Vector2(480f, 50f), new Vector2(64f, -43f));
             r.m_Pana = Random.Range(2.5f, 4.5f);
+            r.m_Ragaz = ragaz;
             return r;
         }
 

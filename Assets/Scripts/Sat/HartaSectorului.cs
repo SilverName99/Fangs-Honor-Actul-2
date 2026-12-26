@@ -850,7 +850,9 @@ namespace FangsHonor.Sat
             CardGol();
             CreeazaNumele();
             CreeazaBanda();
-            m_Replici = ReplicileGrupului.Creeaza(m_Fise, m_Tema, m_Forme, new Vector2(36f, BandaDrumului.Jos + BandaDrumului.Inalt + 10f));
+            // (two seconds are five hours of walking here: what the group has to say of a fight just over would find the next place too near, and
+            // be lost. After the Scorburar's it always was: the castle comes seven hours on)
+            m_Replici = ReplicileGrupului.Creeaza(m_Fise, m_Tema, m_Forme, new Vector2(36f, BandaDrumului.Jos + BandaDrumului.Inalt + 10f), 0.3f);
             PuneIndicatorul(m_Grup);
             m_Strat.gameObject.SetActive(isActiveAndEnabled);
             m_Fise.gameObject.SetActive(isActiveAndEnabled);
