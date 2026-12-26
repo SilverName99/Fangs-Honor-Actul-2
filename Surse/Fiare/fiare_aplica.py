@@ -104,7 +104,7 @@ optiune=salamazdra|(Elian o ține departe cu focul.)|Fratele Elian||ore=1|Fratel
 
 eveniment=pietros|podis|Stânca de pe podiș|În mijlocul podișului stă o stâncă roșie. Toate celelalte pietre sunt cenușii. Din crăpăturile ei curge praf, de parcă ar răsufla. Unchiul Roderick mi-a povestit despre pietroșii din Stepele Roșii. Ăsta a venit, pesemne, în urma orcilor.|mers=12;vazut=o stâncă roșie, singură pe podiș
 optiune=pietros|(Luptăm.)|||lupta=Pietrosul*1|Stânca se ridică pe patru picioare și lasă fruntea în jos.|
-optiune=pietros|(Îl ocolim pe departe.)|||ore=2|Mergem pe marginea podișului. Întoarce capul după fiecare piatră care se rostogolește, dar pe noi nu ne vede.|Am ocolit pe departe un pietros, venit din Stepele Roșii.
+optiune=pietros|(Îl ocolim pe departe.)|||ore=2|Mergem pe marginea podișului. Pietrosul întoarce capul după fiecare piatră care se rostogolește, dar pe noi nu ne vede.|Am ocolit pe departe un pietros, venit din Stepele Roșii.
 optiune=pietros|(Finn îl momește cu pietre.)|Finn||ore=1|Finn aruncă o piatră, apoi alta, tot mai departe. Pietrosul pornește greu după zgomot, cu fruntea în jos. Așteptăm până nu-l mai auzim.|Finn a momit departe un pietros, aruncând cu pietre.
 optiune=pietros|(Roderick știe cum se trece.)|Roderick||ore=0.5|„Vede prost, băiete, dar aude bine.” Unchiul ne pune să ne legăm cizmele în cârpe. Trecem la treizeci de pași de el, fără o vorbă.|Unchiul Roderick ne-a trecut pe lângă un pietros, cu cizmele legate în cârpe.'''
 
