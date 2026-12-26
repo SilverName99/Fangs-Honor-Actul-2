@@ -35,7 +35,7 @@ Propus de Claude:
 ## Actul 2: drumul spre Altaris (decis de autor, 15 decembrie 2026)
 
 - **Jocul are mai multe acte**, nu doar Actul 2. **Actul 2 e drumul spre Altaris.**
-- **După fiecare act, îl scriem ca o carte**, ca la sfârșit să avem o carte întreagă, cu actele una după alta.
+- **După fiecare act, îl scriem**, ca la sfârșit să avem **o singură carte**: prologul, apoi câte un capitol pentru fiecare act (decis de autor, 26 decembrie 2026). Se scrie în engleză; pachetul de lucru e în repo-ul Actului 1, `docs/carte_sudowrite/`.
 - **Drumul ține cam 30 de zile.** Convoiul orcilor, mare și greoi, ajunge în **60 de zile** și abia atunci începe asediul, deci grupul ajunge înaintea lui.
 - **Începutul:** la 3 zile după finalul Actului 1, Vale face 26 de ani și are visul. **Actul 2 începe cu acest vis**: un filmuleț în care dragonul îi spune să meargă la Altaris și să-i avertizeze de armata orcilor care e pe drum (de hotărât cât de lung și cum se face).
 - **Apoi** (decis de autor, 19 decembrie 2026): Vale se trezește după vis și după ce a vorbit cu Osaryon, apoi trece prin sat și vorbește cu personajele. **Elian** îi spune de **trezire** și de ce trebuie să ajungă la **Cercul Luminii**, în capitală. Elian **nu mai spune o zi de plecare**: grupul pleacă atunci când hotărăște jucătorul (vezi „Tutorialul”, mai jos). Între timp **Finn se alătură** grupului.
