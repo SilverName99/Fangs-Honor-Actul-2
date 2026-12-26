@@ -64,7 +64,12 @@ namespace FangsHonor.Lupta
 
         void OnDestroy()
         {
-            if (m_RT != null) m_RT.Release();
+            if (m_Cam != null) m_Cam.targetTexture = null;
+            if (m_RT != null)
+            {
+                m_RT.Release();
+                Destroy(m_RT);
+            }
             foreach (var q in m_Quaduri)
             {
                 if (q.mat != null) Destroy(q.mat);
@@ -183,7 +188,12 @@ namespace FangsHonor.Lupta
             int w = Mathf.Max(1, m_Main.pixelWidth), h = Mathf.Max(1, m_Main.pixelHeight);
             if (m_RT == null || m_RT.width != w || m_RT.height != h)
             {
-                if (m_RT != null) m_RT.Release();
+                if (m_RT != null)
+                {
+                    m_Cam.targetTexture = null;
+                    m_RT.Release();
+                    Destroy(m_RT);
+                }
                 m_RT = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { name = "Contur" };
                 m_Cam.targetTexture = m_RT;
                 foreach (var q in m_Quaduri) q.mat.SetTexture("_MainTex", m_RT);

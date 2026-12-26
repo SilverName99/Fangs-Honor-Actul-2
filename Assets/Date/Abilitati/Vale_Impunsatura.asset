@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "\xCEmpinge sabia \xEEnainte, \xEEntr-un inamic din fa\u021B\u0103 sau de la mijloc."
   iconita: {fileID: 21300000, guid: ac170056c0b18414d9456c1e2a84bca5, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 767972f7609b77e48bad6eed656dc5a5, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Vale_Impunsatura
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

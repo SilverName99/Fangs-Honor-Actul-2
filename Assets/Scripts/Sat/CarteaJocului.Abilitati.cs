@@ -418,7 +418,7 @@ namespace FangsHonor.Sat
             Ui.Pune(lumina.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(Mathf.Max(cont.x * 0.9f, w * 1.6f), 70f), new Vector2((x0 + x1) / 4f, y + 4f));
         }
 
-        static readonly Dictionary<Sprite, Vector3> s_Talpi = new Dictionary<Sprite, Vector3>();
+        [Uitat("worked out again when it is asked for")] static readonly Dictionary<EntityId, Vector3> s_Talpi = new Dictionary<EntityId, Vector3>();
 
         /// <summary>
         /// Where a figure's feet are on its picture (read back once from a small copy): x from where to where across, z how
@@ -426,7 +426,7 @@ namespace FangsHonor.Sat
         /// </summary>
         static Vector3 Talpi(Sprite sp)
         {
-            if (s_Talpi.TryGetValue(sp, out var v)) return v;
+            if (s_Talpi.TryGetValue(sp.GetEntityId(), out var v)) return v;
             v = new Vector3(0.3f, 0.7f, 0.02f);
             if (sp.texture != null)
             {
@@ -446,7 +446,7 @@ namespace FangsHonor.Sat
                     if (xM >= xm) v = new Vector3(xm / (float)w, (xM + 1) / (float)w, jos / (float)h);
                 }
             }
-            s_Talpi[sp] = v;
+            s_Talpi[sp.GetEntityId()] = v;
             return v;
         }
     }

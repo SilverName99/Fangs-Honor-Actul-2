@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "M\u0103tur\u0103 cu coada pe to\u021Bi cei din fa\u021B\u0103, sus \u0219i jos."
   iconita: {fileID: 21300000, guid: 08d1571ff4a9bcf488e188403d3ab9a3, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 5844d1bc383a8d74fa9572453c1b743d, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Salamazdra_Coada
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

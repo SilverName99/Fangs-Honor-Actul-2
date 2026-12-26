@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Se preg\u0103te\u0219te de ripost\u0103: dou\u0103 runde, cine \xEEl love\u0219te de aproape prime\u0219te \xEEnapoi Lovitura lui."
   iconita: {fileID: 21300000, guid: 8e50bdb225925514db95b8ddfe242b96, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 6326fe359e790034dbb995727a9c9473, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Roderick_Riposta
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

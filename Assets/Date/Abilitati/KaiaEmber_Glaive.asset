@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Kaia arunc\u0103 glaive-ul: love\u0219te un inamic, oriunde, apoi rico\u0219eaz\u0103 \xEEn cel mai apropiat \u0219i \xEEn \xEEnc\u0103 unul, fiecare lovit o singur\u0103 dat\u0103, cu daune tot mai mici. De la mijloc sau din spate."
   iconita: {fileID: 21300000, guid: 59f47383dfa229343ac335c7b0121efa, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 63c1aabd175d3ae44a7dede253811c3e, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/KaiaEmber_Glaive
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -63,7 +64,8 @@ MonoBehaviour:
   scadeRicoseu: 0.25
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

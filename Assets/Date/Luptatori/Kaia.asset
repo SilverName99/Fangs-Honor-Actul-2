@@ -39,5 +39,6 @@ MonoBehaviour:
   active:
   - {fileID: 11400000, guid: e18356f164084c048a1d87644122e329, type: 2}
   imagini: {fileID: 11400000, guid: 027bcf6435f783646837780497104f34, type: 2}
-  prefab: {fileID: 6837713915236431148, guid: e8786d9455935904ea7f541065aa5989, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Kaia/Kaia
   persoana: Kaia

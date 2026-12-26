@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Kaia arat\u0103 spre un inamic \u0219i \xEEl \xEEnsemneaz\u0103: dou\u0103 runde, to\u021Bi alia\u021Bii \xEEl lovesc mai sigur \u0219i mai tare. Nu din fa\u021B\u0103."
   iconita: {fileID: 21300000, guid: 56ed37e98d012594bb91a712e5808ab0, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: d254dd29d7948d74d9ebd74509d664de, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/KaiaEmber_Semnul
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -63,7 +64,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 1
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

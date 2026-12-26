@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Finn
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: b8340727d3dab9c4998fa5d16acc8a3b, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Finn_CutitulAruncat
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -21,7 +22,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.44277018, y: 0.27770996}
   lovit:
-    sprite: {fileID: 21300000, guid: b06d34a29512c534b9923ac85b66012c, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Finn_Lovit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -29,7 +31,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.4285539, y: 0.2785715}
   ferit:
-    sprite: {fileID: 21300000, guid: d3864a7d41fcd8b4faddb0a016ef9f74, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Finn_Ferit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -37,7 +40,8 @@ MonoBehaviour:
     parte: 1.13
     piept: {x: 0.52812386, y: 0.29485163}
   stat:
-    sprite: {fileID: 21300000, guid: f77ffab01cb07094ba1af621278df749, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Finn_Stat
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -45,7 +49,8 @@ MonoBehaviour:
     parte: 1
     piept: {x: 0.44298548, y: 0.2787755}
   cazut:
-    sprite: {fileID: 21300000, guid: 808043b77ca8713459502f3da5aa6ec6, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Finn_Cazut
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

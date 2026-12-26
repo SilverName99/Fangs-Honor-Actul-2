@@ -99,7 +99,7 @@ namespace FangsHonor.Sat
         {
             var vale = Vale;
             var manechin = ListaLuptatori.Incarca()?.inamici.Find(f => f != null && f.nume == Manechin);
-            if (Taietura == null || manechin == null || manechin.prefab == null || TimpSat.Momentul == null)
+            if (Taietura == null || manechin == null || !manechin.Gata || TimpSat.Momentul == null)
             {
                 Debug.LogError("Roderick's lesson can't start: the dummy or his sheet is missing (Tools/unity/ManechinBuilder.cs, then LuptatoriBuilder.cs).");
                 return false;

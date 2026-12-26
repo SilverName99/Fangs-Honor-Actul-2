@@ -105,7 +105,7 @@ namespace FangsHonor.Test
 
         void Aude(string text, string stiva, LogType fel)
         {
-            if (fel == LogType.Log || fel == LogType.Warning) return;
+            if (fel == LogType.Log || fel == LogType.Warning || LiniaErorii.Nevinovata(text)) return;
             lock (m_Lacat) m_Erori.Add((LiniaErorii.Pe(text, stiva), stiva));
         }
 
@@ -375,8 +375,8 @@ namespace FangsHonor.Test
             var lista = ListaLuptatori.Incarca();
             var ai = new List<FisaLuptator>();
             foreach (var f in lista.aliati)
-                if (ai.Count < 3 && f != null && f.prefab != null && !ai.Exists(x => x.Persoana == f.Persoana)) ai.Add(f);
-            AsezareLupta.Cerut = (ai, lista.inamici.Where(f => f != null && f.prefab != null).Take(3).ToList());
+                if (ai.Count < 3 && f != null && f.Gata && !ai.Exists(x => x.Persoana == f.Persoana)) ai.Add(f);
+            AsezareLupta.Cerut = (ai, lista.inamici.Where(f => f != null && f.Gata).Take(3).ToList());
             SceneManager.LoadScene(PanouTest.ScenaLupta);
             yield return Asteapta(PanouTest.ScenaLupta, 30);
             int ture = 0;
@@ -426,7 +426,7 @@ namespace FangsHonor.Test
         {
             var lista = ListaLuptatori.Incarca();
             foreach (var f in lista.aliati.Concat(lista.inamici))
-                if (f != null && f.prefab != null) Judeca("fighter " + f.nume, null, f.prefab.GetComponentsInChildren<Component>(true));
+                if (f != null && f.Gata) Judeca("fighter " + f.nume, null, f.prefab.GetComponentsInChildren<Component>(true));
             yield return null;
         }
 
@@ -484,7 +484,8 @@ namespace FangsHonor.Test
             string scena = SceneManager.GetActiveScene().name;
             foreach (var l in new[] { shadere, fonturi, goale }) l.RemoveAll(x => !m_Spuse.Add($"{scena}|{x}"));
             m_Memorie = Math.Max(m_Memorie, Profiler.GetTotalReservedMemoryLong());
-            m_Video = Math.Max(m_Video, Profiler.GetAllocatedMemoryForGraphicsDriver());
+            long video = Profiler.GetAllocatedMemoryForGraphicsDriver();
+            m_Video = Math.Max(m_Video, video);
 
             var erori = new Dictionary<string, (int cate, string stiva)>();
             lock (m_Lacat)
@@ -494,7 +495,7 @@ namespace FangsHonor.Test
                     else erori[ce] = erori.TryGetValue(ce, out var e) ? (e.cate + 1, e.stiva) : (1, stiva);
                 m_Erori.Clear();
             }
-            string linie = $"{nume} · {desenate} drawn things, {texte} texts · errors {erori.Values.Sum(e => e.cate)} · materials {shadere.Count} · fonts {fonturi.Count} · null sprites {goale.Count} · at {m_Ceas.Elapsed.TotalSeconds:0.0} s";
+            string linie = $"{nume} · {desenate} drawn things, {texte} texts · errors {erori.Values.Sum(e => e.cate)} · materials {shadere.Count} · fonts {fonturi.Count} · null sprites {goale.Count} · pictures {video / 1048576} MB · at {m_Ceas.Elapsed.TotalSeconds:0.0} s";
             if (necaz != null) linie += " · " + necaz;
             if (necaz != null || erori.Count + shadere.Count + fonturi.Count > 0) Rau(linie);
             else Scrie("ok   " + linie);

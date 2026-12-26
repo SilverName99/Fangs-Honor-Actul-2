@@ -48,5 +48,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6ba0e015a94b82649a3b3edd8cc80305, type: 2}
   - {fileID: 11400000, guid: 7281425ad2565d544858eeb8aa9f2f3b, type: 2}
   imagini: {fileID: 11400000, guid: 44a672720e88a9d47bdeb78b1eb62671, type: 2}
-  prefab: {fileID: 305186854681270126, guid: 1b5bcf6c45a80324b82685d19032f416, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Roderick/Roderick
   persoana: 

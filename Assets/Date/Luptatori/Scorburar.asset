@@ -42,5 +42,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ba70d14eb4bf6444c98ea7cb0cb24cdb, type: 2}
   - {fileID: 11400000, guid: 355b63883f4b7104fb20f9f48358d2c2, type: 2}
   imagini: {fileID: 11400000, guid: 288647ed7f0c1f944baab9fbc5a1f1b0, type: 2}
-  prefab: {fileID: 3285554014233229179, guid: ebfd9ec6dacda48498e86baa51aff4ff, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Scorburar/Scorburar
   persoana: 

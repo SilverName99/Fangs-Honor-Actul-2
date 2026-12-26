@@ -1,3 +1,5 @@
+// In the Editor and in the development builds only (as ProbaAscunsa.cs): a final game has neither the panel nor its keys.
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || UNITY_INCLUDE_INSTRUMENTATION
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,9 +22,8 @@ namespace FangsHonor.Test
     /// once; the order picked is the order of the places, from the front) and how many enemies of each kind (1-6 in all),
     /// from <see cref="ListaLuptatori"/>. In the fight, it shows a strike (the front ally strikes the front enemy, or the
     /// other way round). The test keys (1–4, V, S, Space, L) are heard only while the panel is open
-    /// (<see cref="TasteDeProba"/>); F2 itself and F are heard always. F switches full screen (in the Editor: the Game
-    /// view fills the Editor window). A test fight begun in the middle of a journey keeps it first, and goes back to it
-    /// from here (<see cref="LaCalatorie"/>).
+    /// (<see cref="TasteDeProba"/>); F2 itself is heard always. A test fight begun in the middle of a journey keeps it
+    /// first, and goes back to it from here (<see cref="LaCalatorie"/>).
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]   // statics back to their start values on each Play
     public partial class PanouTest : MonoBehaviour
@@ -96,9 +97,9 @@ namespace FangsHonor.Test
             if (m_Lista != null)
             {
                 foreach (var f in m_Lista.aliati)
-                    if (f != null && f.prefab != null && m_Grup.Count < 4 && !m_Grup.Exists(g => g.Persoana == f.Persoana)) m_Grup.Add(f);
+                    if (f != null && f.Gata && m_Grup.Count < 4 && !m_Grup.Exists(g => g.Persoana == f.Persoana)) m_Grup.Add(f);
                 foreach (var f in m_Lista.inamici)   // one row for each name: the common orc has three sheets
-                    if (f != null && f.prefab != null && m_Cati.Keys.All(x => x.nume != f.nume)) m_Cati[f] = m_Cati.Count == 0 ? 4 : 0;
+                    if (f != null && f.Gata && m_Cati.Keys.All(x => x.nume != f.nume)) m_Cati[f] = m_Cati.Count == 0 ? 4 : 0;
             }
             Construieste();
             m_Canvas.SetActive(false);
@@ -118,8 +119,6 @@ namespace FangsHonor.Test
                 m_Ora.text = minut < 0 ? "Ora" : $"Ora · acum {minut / 60:00}:{minut % 60:00}";
                 m_LaCalatorie.SetActive(!LuptaPeRunde.PeDrum && FindAnyObjectByType<LuptaPeRunde>() != null);
             }
-            if (k.fKey.wasPressedThisFrame)
-                FangsHonor.Interfata.Joc.ComutaEcranComplet();
             if (m_Canvas.activeSelf)
                 TasteDeProba(k);
         }
@@ -320,7 +319,7 @@ namespace FangsHonor.Test
                 for (int i = 1; i < val.Count; i += 2)
                     if (val[i].nume == "Stegarul") (val[i], val[i - 1]) = ((val[i - 1].nume, i), (val[i].nume, i - 1));
                 // the looks of one name in turn, as on the road
-                var inamici = FangsHonor.Sat.Calatoria.Fisele(val, 0, m_Lista.inamici.FindAll(f => f != null && f.prefab != null));
+                var inamici = FangsHonor.Sat.Calatoria.Fisele(val, 0, m_Lista.inamici.FindAll(f => f != null && f.Gata));
                 AsezareLupta.Cerut = (new List<FisaLuptator>(m_Grup), inamici.Select(x => x.fisa).ToList());
             }
             else AsezareLupta.Cerut = null;   // the scene's own fighters
@@ -591,7 +590,7 @@ namespace FangsHonor.Test
             }
             Text(c, "Grupul", 22f, k_Text, TextAlignmentOptions.Left, false);
             Text(c, "Cel mult 6. Clic: intră sau iese; ordinea alegerii e ordinea locurilor, din față.", 17f, k_TextStins, TextAlignmentOptions.Left, false);
-            var gata = m_Lista.aliati.FindAll(f => f != null && f.prefab != null);
+            var gata = m_Lista.aliati.FindAll(f => f != null && f.Gata);
             var grila = Nou("Grupul", c);
             var grid = grila.gameObject.AddComponent<UnityEngine.UI.GridLayoutGroup>();
             grid.cellSize = new Vector2(194f, 40f);
@@ -779,3 +778,4 @@ namespace FangsHonor.Test
         }
     }
 }
+#endif

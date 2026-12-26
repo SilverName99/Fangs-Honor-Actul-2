@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Lovitura unui veteran: puternic\u0103, cu mai multe \u0219anse de lovitur\u0103 critic\u0103. Din fa\u021B\u0103 sau de la mijloc, dar ajunge doar la inamicii din fa\u021B\u0103."
   iconita: {fileID: 21300000, guid: 2ebb933aa1bf1ec46b52265c44d5069d, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 884d66d90179cdd4483d22712cef1023, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Roderick_Lovitura
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

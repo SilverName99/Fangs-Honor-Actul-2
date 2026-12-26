@@ -12,61 +12,55 @@ EditorBuildSettings:
     path: Assets/Scenes/Baum.unity
     guid: 50d5b1fc6b596cc43b8bdf3b90b19517
   - enabled: 1
-    path: Assets/Scenes/Test_PadureDrum.unity
-    guid: 3abc567db00d2f54b8a1101d24070419
-  - enabled: 1
-    path: Assets/Scenes/Test_LuptaPadure.unity
-    guid: 0430c0ed43e8f3b438ea6bc9770e821b
-  - enabled: 1
-    path: Assets/Scenes/Test_PodisDrum.unity
-    guid: f278f7a938f9c5048a8ae4fc8c79af7a
-  - enabled: 1
-    path: Assets/Scenes/Test_LuptaPodis.unity
-    guid: af3c031075404244584307b0f63bba6e
-  - enabled: 1
-    path: Assets/Scenes/Test_TrecerePadurePodis.unity
-    guid: 1d9d583c63cbcd24985b9dbd38e24a4b
-  - enabled: 1
-    path: Assets/Scenes/Test_TrecerePodisPadure.unity
-    guid: dd04cab8bd874474f9bcf52193e5007f
-  - enabled: 1
     path: Assets/Scenes/Test_CampieDrum.unity
     guid: 025e7e05180347e418cdd01ea23271ee
-  - enabled: 1
-    path: Assets/Scenes/Test_LuptaCampie.unity
-    guid: b8239b28a9c83694585262984445182b
   - enabled: 1
     path: Assets/Scenes/Test_LanuriDrum.unity
     guid: f2ddc6e3ce2b7994eb474ba2f8dfec6e
   - enabled: 1
+    path: Assets/Scenes/Test_LuptaCampie.unity
+    guid: b8239b28a9c83694585262984445182b
+  - enabled: 1
     path: Assets/Scenes/Test_LuptaLanuri.unity
     guid: f96283aea4bf16a49840744361a879e1
   - enabled: 1
-    path: Assets/Scenes/Test_TrecerePadureCampie.unity
-    guid: 530a0c52dd79ae14a8b76311c6d83d0e
+    path: Assets/Scenes/Test_LuptaPadure.unity
+    guid: 0430c0ed43e8f3b438ea6bc9770e821b
   - enabled: 1
-    path: Assets/Scenes/Test_TrecereCampiePadure.unity
-    guid: 8fb1acac68c22394e9790771900d040c
+    path: Assets/Scenes/Test_LuptaPod.unity
+    guid: 680459103ad8c434c986e214cc262526
   - enabled: 1
-    path: Assets/Scenes/Test_TrecerePodisCampie.unity
-    guid: 8b57209c9ccdfb24ca36d24abf24cd39
+    path: Assets/Scenes/Test_LuptaPodis.unity
+    guid: af3c031075404244584307b0f63bba6e
   - enabled: 1
-    path: Assets/Scenes/Test_TrecereCampiePodis.unity
-    guid: ec31fc71110a891439a2253309f2d5bf
+    path: Assets/Scenes/Test_PadureDrum.unity
+    guid: 3abc567db00d2f54b8a1101d24070419
+  - enabled: 1
+    path: Assets/Scenes/Test_PodisDrum.unity
+    guid: f278f7a938f9c5048a8ae4fc8c79af7a
   - enabled: 1
     path: Assets/Scenes/Test_TrecereCampieLanuri.unity
     guid: b0e8ea4b4febf054898d3523d97c4684
   - enabled: 1
+    path: Assets/Scenes/Test_TrecereCampiePadure.unity
+    guid: 8fb1acac68c22394e9790771900d040c
+  - enabled: 1
+    path: Assets/Scenes/Test_TrecereCampiePodis.unity
+    guid: ec31fc71110a891439a2253309f2d5bf
+  - enabled: 1
     path: Assets/Scenes/Test_TrecereLanuriCampie.unity
     guid: 9ce3e00c0c70d4240a5e08b173931171
   - enabled: 1
-    path: Assets/Scenes/Test_ElianMers.unity
-    guid: 67f243e22d075a341a9ba591e9d18408
+    path: Assets/Scenes/Test_TrecerePadureCampie.unity
+    guid: 530a0c52dd79ae14a8b76311c6d83d0e
   - enabled: 1
-    path: Assets/Scenes/Test_FinnMers.unity
-    guid: 5ddc1cdbf9d1ab844a65d5c204b7f989
+    path: Assets/Scenes/Test_TrecerePadurePodis.unity
+    guid: 1d9d583c63cbcd24985b9dbd38e24a4b
   - enabled: 1
-    path: Assets/Scenes/Test_LuptaPod.unity
-    guid: 680459103ad8c434c986e214cc262526
+    path: Assets/Scenes/Test_TrecerePodisCampie.unity
+    guid: 8b57209c9ccdfb24ca36d24abf24cd39
+  - enabled: 1
+    path: Assets/Scenes/Test_TrecerePodisPadure.unity
+    guid: dd04cab8bd874474f9bcf52193e5007f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

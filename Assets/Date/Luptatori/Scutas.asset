@@ -42,5 +42,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e10bccecf8f43794ca7c1e1834f3a227, type: 2}
   - {fileID: 11400000, guid: d70760028eb884c45ab25f0eb00f930b, type: 2}
   imagini: {fileID: 11400000, guid: b4ec3d714e5902c46be435cf9448c4d6, type: 2}
-  prefab: {fileID: 2455414358811243274, guid: 810b6b0db6e3da9488c4ba14c0f7868b, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Scutas/Scutas
   persoana: 

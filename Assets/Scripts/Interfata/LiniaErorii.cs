@@ -45,9 +45,14 @@ namespace FangsHonor.Interfata
             if (m_Fond != null) Destroy(m_Fond);
         }
 
+        /// <summary>What Unity itself says as the game starts when Windows won't tell where the mouse is (the screen is locked, or
+        /// the window is on another desktop, as in the hidden check): it harms nothing. Heard since the game starts straight
+        /// in its menu, without Unity's sign.</summary>
+        public static bool Nevinovata(string text) => text != null && text.StartsWith("Failed to get first mouse position", StringComparison.Ordinal);
+
         void Aude(string text, string stiva, LogType fel)
         {
-            if (fel == LogType.Log || fel == LogType.Warning) return;
+            if (fel == LogType.Log || fel == LogType.Warning || Nevinovata(text)) return;
             lock (m_Lacat)
             {
                 m_Cate++;

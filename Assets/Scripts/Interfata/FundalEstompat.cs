@@ -43,7 +43,11 @@ namespace FangsHonor.Interfata
         static RenderTexture Textura(RenderTexture t, int w, int h)
         {
             if (t != null && t.width == w && t.height == h) return t;
-            if (t != null) t.Release();
+            if (t != null)
+            {
+                t.Release();
+                Object.Destroy(t);
+            }
             return new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "Fundal estompat" };
         }
 

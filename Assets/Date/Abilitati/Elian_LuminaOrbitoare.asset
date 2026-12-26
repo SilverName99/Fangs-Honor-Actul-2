@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Un fulger de lumin\u0103 alb\u0103 orbe\u0219te un inamic, oriunde ar fi: \xEE\u0219i pierde tura urm\u0103toare."
   iconita: {fileID: 21300000, guid: c74858208261c94489242f33f4cb4a97, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: ce2a0e1ea9ce3844d97d7fe15ec3cdf3, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Elian_LuminaOrbitoare
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -63,7 +64,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

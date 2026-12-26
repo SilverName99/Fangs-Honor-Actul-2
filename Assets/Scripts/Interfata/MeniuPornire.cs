@@ -135,7 +135,7 @@ namespace FangsHonor.Interfata
         {
             if (m_Pleaca) return;
             m_Pleaca = true;
-            Joc.PrinNegru(m_Panza, apoi);
+            Joc.PrinNegru(m_Panza, apoi, nimic: () => m_Pleaca = false);
         }
 
         // the closed book, at 0.72 of its size, its middle at (1402, 534), with a soft shadow made of a few faint copies

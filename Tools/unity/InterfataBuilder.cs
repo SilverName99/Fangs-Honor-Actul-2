@@ -112,7 +112,10 @@ public static class InterfataBuilder
         imp.spriteImportMode = SpriteImportMode.Single;
         imp.spritePixelsPerUnit = 100f;
         imp.alphaIsTransparency = true;
-        imp.mipmapEnabled = true;                   // most pieces are drawn much smaller than their source
+        // most pieces are drawn much smaller than their source; one as large as the screen (the camp's pictures) is not, and
+        // without its smaller copies Unity can compress it (with them, only one whose sides are powers of two)
+        imp.GetSourceTextureWidthAndHeight(out int w, out int h);
+        imp.mipmapEnabled = w < 1900 || h < 1000;
         imp.filterMode = FilterMode.Trilinear;
         imp.maxTextureSize = max;
         imp.textureCompression = TextureImporterCompression.CompressedHQ;

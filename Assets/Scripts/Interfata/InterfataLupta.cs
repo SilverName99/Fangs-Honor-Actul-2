@@ -975,6 +975,8 @@ namespace FangsHonor.Interfata
             StartCoroutine(NumarCo(l, text, culoare, marime, de - Time.time, rand));
         }
 
+        Material m_MatNumar;
+
         System.Collections.IEnumerator NumarCo(InLupta l, string text, Color culoare, float marime, float dupa, int rand)
         {
             var cam = Camera.main;
@@ -983,8 +985,13 @@ namespace FangsHonor.Interfata
             if (dupa > 0f) yield return new WaitForSeconds(dupa);
             var t = Ui.Text("Numar", m_Canvas, text, marime, culoare, TextAlignmentOptions.Center, tema.FontTitlu);
             t.fontStyle = FontStyles.Bold;
-            t.outlineWidth = 0.22f;
-            t.outlineColor = new Color32(20, 8, 4, 255);
+            if (m_MatNumar != null) t.fontSharedMaterial = m_MatNumar;   // one outlined material for all of them
+            else
+            {
+                t.outlineWidth = 0.22f;
+                t.outlineColor = new Color32(20, 8, 4, 255);
+                m_MatNumar = t.fontSharedMaterial;
+            }
             t.textWrappingMode = TextWrappingModes.NoWrap;
             var rt = t.rectTransform;
             var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(b.center.x, b.center.y + b.extents.y * 0.6f, 0f)))) - new Vector2(0f, rand * k_NumarJos);
@@ -1671,6 +1678,8 @@ namespace FangsHonor.Interfata
         /// the sure way to a small one behind a big one. Of several bodies there: first those the chosen ability can reach, then those with a piece of
         /// them under the point (a box also holds the empty corners round him), then the one in front.
         /// </summary>
+        readonly List<InLupta> m_Cautati = new List<InLupta>();
+
         InLupta LuptatorLa(Vector2 ecran)
         {
             var cam = Camera.main;
@@ -1679,7 +1688,13 @@ namespace FangsHonor.Interfata
             Vector2 p = FangsHonor.Camere.OrbitaCamerei.Inapoi(cam.ScreenToWorldPoint(ecran));   // the point of the fight seen there
             InLupta best = null;
             int bestOrdine = int.MinValue;
-            foreach (var l in Toti())
+            m_Cautati.Clear();   // (the same list each time: this runs in every frame)
+            if (asezare != null)
+            {
+                m_Cautati.AddRange(asezare.aliatiPusi);
+                m_Cautati.AddRange(asezare.inamiciPusi);
+            }
+            foreach (var l in m_Cautati)
             {
                 if (!(l.Viu || l.Cazut && m_Tinte.Contains(l)) || !l.gameObject.activeInHierarchy) continue;   // a fallen one, only to be raised
                 var b = l.Margini();
@@ -1704,7 +1719,7 @@ namespace FangsHonor.Interfata
         /// <summary>Whether one of his pieces (head, arm, sword) is under a point of the fight.</summary>
         static bool PeTrup(InLupta l, Vector2 p)
         {
-            foreach (var r in l.GetComponentsInChildren<SpriteRenderer>())
+            foreach (var r in l.Desene())
             {
                 if (!r.enabled || r.sprite == null || !InLupta.AlLui(r)) continue;
                 var b = r.bounds;

@@ -42,5 +42,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 84899b9623c4b154dac751ddba91552a, type: 2}
   - {fileID: 11400000, guid: 8caff89d586e3054490ae61f465dbbdf, type: 2}
   imagini: {fileID: 11400000, guid: 795e9f98d69dafc4d955955a7b78ab5c, type: 2}
-  prefab: {fileID: 6588575262747140329, guid: 0883c1f661d8eb84c931f7498f5e07e0, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Vanator/Vanator
   persoana: 

@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Finn arunc\u0103 un cu\u021Bit cu v\xE2rful otr\u0103vit spre un inamic, oriunde: daune mici, dar otrava trece prin armur\u0103 \u0219i \xEEi ia via\u021B\u0103 la \xEEnceputul turelor lui, \xEEnt\xE2i 3, apoi 2, apoi 1. Otr\u0103vit din nou, cifrele se adun\u0103. De oriunde."
   iconita: {fileID: 21300000, guid: 38d837d00ce688d43b420f721817199e, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 514b3f9a8943adf4284a637dd35f661e, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Finn_CutitulOtravit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -63,7 +64,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

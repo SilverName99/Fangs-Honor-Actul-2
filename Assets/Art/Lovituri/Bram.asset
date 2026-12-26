@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Bram
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: db60a9e487843354db3f595ffc9466a4, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Bram_LovituraDeTopor
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -21,7 +22,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.45078775, y: 0.28954688}
   lovit:
-    sprite: {fileID: 21300000, guid: 2ae8ac32cfd47fb4088f8cad6f582dd2, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Bram_Lovit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -29,7 +31,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.37494612, y: 0.28877583}
   ferit:
-    sprite: {fileID: 21300000, guid: defc2a8c392506b4a9d29896031aa1ae, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Bram_Ferit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -37,7 +40,8 @@ MonoBehaviour:
     parte: 1.17
     piept: {x: 0.33750567, y: 0.29017696}
   stat:
-    sprite: {fileID: 21300000, guid: 35cc64b1c800e034ca1ac27a0ccfe3a2, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Bram_Stat
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -45,7 +49,8 @@ MonoBehaviour:
     parte: 1
     piept: {x: 0.44227913, y: 0.29210258}
   cazut:
-    sprite: {fileID: 21300000, guid: a632a1ccd605c1e48ab1dd48fd785c13, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Bram_Cazut
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

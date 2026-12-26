@@ -48,5 +48,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b097e2f6afdfe43438ba33b0e7dbd17c, type: 2}
   - {fileID: 11400000, guid: fb5207a57c7410a4ba9b8340e6cf4e57, type: 2}
   imagini: {fileID: 11400000, guid: 2351bb12b590314499f7018d315f3ad5, type: 2}
-  prefab: {fileID: 8937505818168871201, guid: 9c188016f3900724dbd655ad3629ae61, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Bram/Bram
   persoana: 

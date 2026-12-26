@@ -105,9 +105,19 @@ public static class FundalBuilder
     }
 
     /// <summary>Importer settings for a repeating layer: one sprite, pivot at the bottom middle, full rect (needed by
-    /// tiled drawing), the given pixels per unit, mipmaps (layers are drawn smaller than their source).</summary>
-    static Sprite Layer(string png, float ppu)
+    /// tiled drawing), the given pixels per unit of the picture as it was painted. No smaller copies of it (mipmaps): with
+    /// them Unity compresses only a picture whose sides are powers of two, and these would take five times the memory; the
+    /// clearer copy is as large as it is seen, so its grass keeps still as it slides by. (<paramref name="mic"/>: drawn many
+    /// times smaller than painted, it needs them.)</summary>
+    static Sprite Layer(string png, float ppu, bool mic = false)
     {
+        var clar = png.Replace(".png", "_Clar.png");   // the clearer copy, where there is one (Tools/fundal/claritate.py)
+        if (File.Exists(clar))
+        {
+            ppu *= Latime(clar) / Latime(png);
+            png = clar;
+        }
+        if (AssetImporter.GetAtPath(png) == null) AssetDatabase.ImportAsset(png);   // just copied there
         var imp = (TextureImporter)AssetImporter.GetAtPath(png) ?? throw new Exception("no image " + png);
         imp.textureType = TextureImporterType.Sprite;
         imp.spriteImportMode = SpriteImportMode.Single;
@@ -116,7 +126,7 @@ public static class FundalBuilder
         s.spriteMeshType = SpriteMeshType.FullRect;
         s.spriteAlignment = (int)SpriteAlignment.BottomCenter;
         s.spritePixelsPerUnit = ppu;
-        s.mipmapEnabled = true;
+        s.mipmapEnabled = mic;
         s.filterMode = FilterMode.Trilinear;
         s.wrapMode = TextureWrapMode.Clamp;
         s.alphaIsTransparency = true;
@@ -126,6 +136,21 @@ public static class FundalBuilder
         imp.textureCompression = TextureImporterCompression.CompressedHQ;
         imp.SaveAndReimport();
         return AssetDatabase.LoadAssetAtPath<Sprite>(png);
+    }
+
+    // how wide a picture is on the disk
+    static float Latime(string png)
+    {
+        if (AssetImporter.GetAtPath(png) == null) AssetDatabase.ImportAsset(png);
+        ((TextureImporter)AssetImporter.GetAtPath(png)).GetSourceTextureWidthAndHeight(out int w, out _);
+        return w;
+    }
+
+    // the pixels per unit a layer's picture was painted at, as its spec gives them (its clearer copy has fewer)
+    static float PpuPictat(Sprite s)
+    {
+        string png = AssetDatabase.GetAssetPath(s);
+        return png.EndsWith("_Clar.png") ? s.pixelsPerUnit * Latime(png.Replace("_Clar.png", ".png")) / Latime(png) : s.pixelsPerUnit;
     }
 
     public static string Build(string specPath)
@@ -164,7 +189,7 @@ public static class FundalBuilder
             var f = line.Split('|').Select(x => x.Trim()).ToArray();
             float ppu = float.Parse(f[2], CI), bottom = float.Parse(f[3], CI), factor = float.Parse(f[4], CI);
             var sprite = Layer(f[1], ppu);
-            float tileW = sprite.rect.width / ppu, h = sprite.rect.height / ppu;
+            float tileW = sprite.bounds.size.x, h = sprite.bounds.size.y;
             int n = Mathf.CeilToInt((screenW + tileW) / tileW) + 1;      // wider than the screen by at least one repeat
             var go = new GameObject(f[0]);
             go.transform.SetParent(root, false);
@@ -191,7 +216,7 @@ public static class FundalBuilder
             var sr = layerRenderers.Find(l => l.name == f[0]) ?? throw new Exception("layer_after: no layer " + f[0]);
             var dupa = sr.gameObject.AddComponent<StratDupaSemn>();
             dupa.semn = f[1];
-            dupa.dupa = Layer(f[2], sr.sprite.pixelsPerUnit);
+            dupa.dupa = Layer(f[2], PpuPictat(sr.sprite));
             if (dupa.dupa.rect.size != sr.sprite.rect.size) throw new Exception($"layer_after: {f[2]} is not as large as the layer's picture");
             log.Append($"{f[0]} after {f[1]}: {f[2]}; ");
         }
@@ -363,12 +388,12 @@ public static class FundalBuilder
             var sr = layers.FirstOrDefault(l => l.name == f[0]) ?? throw new Exception("route: no layer " + f[0]);
             var par = sr.GetComponent<Paralaxa>();
             float k = 1f - par.factor;   // how far along the layer the screen goes for each unit the camera goes
-            float ppu = sr.sprite.pixelsPerUnit;
+            float ppu = PpuPictat(sr.sprite);
             var anchors = f[1].Split(',').Select(x => camStart + float.Parse(x, CI)).ToArray();
             var toks = f[2].Split(',').Select(x => x.Trim()).Where(x => x.Length > 0)
                            .Select(t => (png: t.TrimStart('@').TrimEnd('*'), rep: t.EndsWith("*"), anchor: t.StartsWith("@"))).ToList();
             var sprites = toks.Select(t => Layer(t.png, ppu)).ToList();
-            float W(int i) => sprites[i].rect.width / ppu;
+            float W(int i) => sprites[i].bounds.size.x;
             float U(float camX) => (camX - camStart) * k;   // the point of the layer in the screen's middle with the camera at camX
             int first = toks.FindIndex(t => t.anchor);
             if (first < 0) throw new Exception("route " + f[0] + ": no anchor (@)");
@@ -469,7 +494,7 @@ public static class FundalBuilder
             // in the middle of the screen once the camera has gone `first`: start + first * factor = camStart + first
             go.transform.position = new Vector3(cam.position.x + first * (1f - factor), N(2), 0f);
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = Layer(f[0], N(1));
+            sr.sprite = Layer(f[0], N(1), true);
             sr.sortingOrder = (int)N(5);
             if (f[6] != "") sr.sortingLayerID = SortingLayerId(f[6]);
             var par = go.AddComponent<Paralaxa>();
@@ -657,7 +682,7 @@ public static class FundalBuilder
             var skies = layers.Where(l => l.name.StartsWith("Cer")).ToList();
             if (skies.Count == 0) throw new Exception("nori: no layer named Cer...");
             var sky = skies[0];
-            var clouds = Layer(nv[0], sky.sprite.pixelsPerUnit);
+            var clouds = Layer(nv[0], PpuPictat(sky.sprite));
             if (clouds.rect.size != sky.sprite.rect.size) throw new Exception($"nori: {nv[0]} is not as large as {sky.name}'s picture");
             var go = new GameObject("Nori de ploaie");
             go.transform.SetParent(sky.transform.parent, false);

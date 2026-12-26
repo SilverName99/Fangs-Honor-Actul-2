@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "O lab\u0103 grea, cu gheare ca ni\u0219te r\u0103d\u0103cini, peste unul din fa\u021B\u0103."
   iconita: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: cff7754f94a4cca47bb1819bb9828c97, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Scorburar_Laba
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

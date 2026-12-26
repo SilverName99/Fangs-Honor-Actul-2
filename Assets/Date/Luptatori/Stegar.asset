@@ -42,5 +42,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f2c2abc979087a541bb3ee8944cd6d4a, type: 2}
   - {fileID: 11400000, guid: fab665a82d461db4580c8b7e6d2a972a, type: 2}
   imagini: {fileID: 11400000, guid: f50fa3dce6b450944801a7a305095af3, type: 2}
-  prefab: {fileID: 4156888640636687403, guid: 1baf90f45e60d2a409c91dfeb0509d2a, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Stegar/Stegar
   persoana: 

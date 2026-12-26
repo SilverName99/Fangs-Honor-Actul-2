@@ -40,7 +40,7 @@ namespace FangsHonor.Sat
         readonly List<Loc> m_Locuri = new List<Loc>();
         readonly Vector3[] m_Colturi = new Vector3[4];
         bool m_Fixata, m_Arata;
-        VedereSat m_Vedere;
+        VedereSat m_Vedere, m_Aici, m_Sat;
         int m_Minut;
         TintaSat m_Sub;
 
@@ -109,6 +109,7 @@ namespace FangsHonor.Sat
             var nav = SatNavigare.Instanta;
             var k = Keyboard.current;
             var mouse = Mouse.current;
+            CitesteFetele(nav);
             bool poate = Poate;
             bool tab = poate && k != null && k.tabKey.isPressed && !k.altKey.isPressed;   // (Alt+Tab leaves the game)
             if (m_Fixata)
@@ -139,6 +140,21 @@ namespace FangsHonor.Sat
             else SemneMisiuni.PesteImagine(m_Strat, m_Panza, nav.cam);
             m_Tasta.text = m_Fixata ? "Esc" : "Tab";
             SubMouseAcum(nav);
+        }
+
+        // the faces are cut out of the talks' portraits: those of the people of a village are read beside the game when one comes
+        // into it, so that the first look, with all of them at once, does not wait for the disk
+        void CitesteFetele(SatNavigare nav)
+        {
+            if (nav == null || nav.Curenta == m_Aici) return;
+            m_Aici = nav.Curenta;
+            var sat = InterfataSat.Asezarea(m_Aici);
+            if (sat == null || sat == m_Sat || PovesteaSat.Instanta == null) return;
+            m_Sat = sat;
+            foreach (var v in nav.vederi)
+                if (InterfataSat.Asezarea(v) == sat)
+                    foreach (var t in v.GetComponentsInChildren<TintaSat>(true))
+                        if (t.GetComponent<PersonajSat>() != null) PovesteaSat.Instanta.PregatesteFata(t.discutie);
         }
 
         // the plate under the mouse is a little larger and as light as it is; the others wait

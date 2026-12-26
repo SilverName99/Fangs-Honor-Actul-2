@@ -78,20 +78,33 @@ namespace FangsHonor.Interfata
 #endif
         }
 
-        /// <summary>The screen goes black (nothing can be clicked meanwhile), then <paramref name="apoi"/>.</summary>
-        public static void PrinNegru(RectTransform panza, Action apoi, float durata = 0.5f)
+        /// <summary>The screen goes black (nothing can be clicked meanwhile), then <paramref name="apoi"/>, which opens another
+        /// scene or closes the game. <paramref name="nimic"/>: neither came (<see cref="DupaNegru"/>).</summary>
+        public static void PrinNegru(RectTransform panza, Action apoi, float durata = 0.5f, Action nimic = null)
         {
             var im = Ui.Imagine("Negru", panza, null, Color.clear);
             Ui.Umple(im.rectTransform, -20f, -20f);
             im.rectTransform.SetAsLastSibling();
-            im.gameObject.AddComponent<Negru>().Porneste(im, apoi, durata);
+            im.gameObject.AddComponent<Negru>().Porneste(im, apoi, durata, nimic);
+        }
+
+        /// <summary>What is done under the black: <paramref name="apoi"/> opens another scene, and whoever waits here is gone with
+        /// the old one. When it does not (an error on the way, a scene that the build does not have), the black must not stay
+        /// for ever: two seconds later <paramref name="inapoi"/> takes it away. The error itself is told as any other.</summary>
+        public static IEnumerator DupaNegru(Action apoi, Action inapoi)
+        {
+            try { apoi?.Invoke(); }
+            catch (Exception e) { Debug.LogException(e); }
+            yield return new WaitForSecondsRealtime(2f);
+            Debug.LogError("After the black no other scene came: the one before is shown again.");
+            inapoi();
         }
 
         class Negru : MonoBehaviour
         {
-            public void Porneste(Image im, Action apoi, float durata) => StartCoroutine(Stinge(im, apoi, durata));
+            public void Porneste(Image im, Action apoi, float durata, Action nimic) => StartCoroutine(Stinge(im, apoi, durata, nimic));
 
-            static IEnumerator Stinge(Image im, Action apoi, float durata)
+            static IEnumerator Stinge(Image im, Action apoi, float durata, Action nimic)
             {
                 for (float a = 0f; a < 1f; a += Time.unscaledDeltaTime / Mathf.Max(0.05f, durata))
                 {
@@ -100,7 +113,11 @@ namespace FangsHonor.Interfata
                 }
                 im.color = Color.black;
                 yield return null;   // the black is on the screen while the next scene loads
-                apoi?.Invoke();
+                yield return DupaNegru(apoi, () =>
+                {
+                    Destroy(im.gameObject);
+                    nimic?.Invoke();
+                });
             }
         }
 

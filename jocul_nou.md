@@ -531,7 +531,7 @@ Decis de autor:
   - **seara** are peste tot tenta Actului 1, pe oameni și pe pământ;
   - **cerul ploii**: norii pictați acoperă cerul, pe drum, în lupte și în sate, iar lumina e mai rece și mai egală;
   - **umbre sub tălpi** pentru toți cei care merg, iar ziua și umbra soarelui, lungă dimineața și seara;
-  - **fundalurile drumului, mai clare** (vine la pasul 5_03): mijlocul, drumul și prim-planul au copii făcute de un script (`Tools/fundal/claritate.py`). Picturile rămân neatinse. **De hotărât** (de autor): dacă ajunge atât sau se repictează.
+  - **fundalurile drumului, mai clare** (făcut, 26 decembrie 2026, în tura de noapte): mijlocul, drumul și prim-planul au copii făcute de un script (`Tools/fundal/claritate.py`), pe drum, la treceri și în lupte. Copiile sunt cam cât se văd pe un ecran de 1920×1080, iar pe 2560×1440 rămân cel puțin la fel de clare ca satele. Picturile rămân neatinse. **De hotărât** (de autor): dacă ajunge atât sau se repictează.
 - **Drumul noaptea** (idee a autorului, de hotărât): o opțiune să continui drumul noaptea, care cere torțe, obosește mai tare, crește șansa unei ambuscade și altele de felul ăsta.
 - **Vremea** (decis de autor): ceață, ploaie ușoară și ploaie torențială, pe drum și în luptă. Ceața și ploaia torențială au efecte și în luptă, și pe drum (care anume, de hotărât). Lumina torțelor e mai slabă și mai scurtă pe ploaie și pe ceață. Torța înfiptă în pământ, în luptă, are la bază o grămăjoară de pământ (imagine generată).
   - **Făcut** (12 decembrie 2026; autorul a văzut pe parcurs):
@@ -670,7 +670,10 @@ Decis de autor:
   - când altă fereastră e în față, jocul stă pe loc și tace;
   - **iconița** (**decis de autor**, 25 decembrie 2026, din patru idei desenate de Claude, `Surse/Meniu/iconita/idei.jpg`): A, sigiliul Actului 1 cu un medalion jos, pe care scrie „II”;
   - **numele sub care iese jocul** („compania”, în Unity; **decis de autor**, 25 decembrie 2026): „Fangs&Honor Visual Novel”; jocul în sine rămâne „Fangs&Honor Actul 2”. Din cele două nume se face folderul călătoriei: `AppData\LocalLow\Fangs&Honor Visual Novel\Fangs&Honor Actul 2`;
-  - **de ales de autor**: versiunea (acum 1.0) și semnul Unity de la pornire.
+  - **versiunea** e 0.2, iar 1.0 rămâne pentru lansare; **semnul Unity** de la pornire nu mai apare, fiindcă Unity îl lasă acum la alegere (**propuse de Claude**; se schimbă înapoi cu o comandă, `Pune` din `Tools/unity/VerificaBuild.cs`);
+  - **un joc pentru alții** se face separat, fără panourile F2 și F3 și fără tastele lor; înainte, `VerificaBuild.cs` spune ce i-ar lipsi (**propus de Claude**);
+  - **memoria** (făcut, 26 decembrie 2026, în tura de noapte): jocul ține pe placa video cel mult 1,4 GB în Full HD și 1,55 GB pe 2560×1440, în loc de 4 și 4,15; folderul lui a scăzut de la 2,7 GB la 1,5. Imaginile din lupte se citesc când se deschide lupta, înainte de prima lovitură, portretele când e nevoie de ele, iar sunetele lungi cât se aud (**propus de Claude**; cum se măsoară: `Tools/README.md`, „Memoria jocului”);
+  - **ecranul negru** dintre două locuri nu mai poate rămâne: dacă locul următor nu se deschide, după două secunde se vede iar cel dinainte (**propus de Claude**).
 - **Foamea, apusul și odihna** (făcut, 25 decembrie 2026, în tura de noapte; foamea pe trei nopți și alegerea de la apus sunt **decise de autor**, 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Tabara/README.md` și `Surse/Sector7/README.md`):
   - fără rație: prima noapte −3 viață și nicio odihnă, a doua și oboseala, din a treia oblojirea nu mai ajută; cei flămânzi aseară mănâncă primii, iar starea se vede pe fețele de sus;
   - la „Pornește” cu rații prea puține, jocul întreabă o dată;

@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Ember sare asupra unui inamic din fa\u021B\u0103 sau de la mijloc \u0219i \xEEl sf\xE2\u0219ie: daune \u0219i, dac\u0103 trece de armur\u0103, s\xE2ngerare. Dup\u0103 salt ajung pe primul loc al liniei lor, iar cel de acolo trece \xEEn locul lor. De oriunde."
   iconita: {fileID: 21300000, guid: 6a9aee88f57cd384088ec6030b498006, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 18abaad93aaeb2949add015ffc1510c7, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/KaiaEmber_Saltul
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

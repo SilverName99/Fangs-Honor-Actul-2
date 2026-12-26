@@ -42,5 +42,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f976fe215f122b447b918239b2543772, type: 2}
   - {fileID: 11400000, guid: 0c1731c6b6339ef4db82f0ae347df596, type: 2}
   imagini: {fileID: 11400000, guid: 37d562efb255e3c479b22345ad2ebaa8, type: 2}
-  prefab: {fileID: 1574035773459591373, guid: 6353e3549e4f6a24798ca8e29e1ed65c, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Salamazdra/Salamazdra
   persoana: 

@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "R\u0103cne\u0219te \xEEn loc s\u0103 loveasc\u0103: dou\u0103 runde, love\u0219te cu 50% mai tare. O singur\u0103 dat\u0103 pe lupt\u0103, c\xE2nd a pierdut jum\u0103tate din via\u021B\u0103."
   iconita: {fileID: 21300000, guid: 8292e220f3ea31146b72e64dabc048ff, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: de31a4cfa96295447ada9f4fdbd6d0d8, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Orc3_Racnet
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

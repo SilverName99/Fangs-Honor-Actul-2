@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Tobosar
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: 376fcd954b13dc94b919369536e7daf0, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Tobosar_Atac
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -21,7 +22,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.5123213, y: 0.2988971}
   lovit:
-    sprite: {fileID: 21300000, guid: 472d7842167d4f04c978d148f368cb47, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Tobosar_Lovit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -29,7 +31,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.50576955, y: 0.33108795}
   ferit:
-    sprite: {fileID: 21300000, guid: 05cb32e5a5138bc4d916e7e9fc6be335, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Tobosar_Ferit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -37,7 +40,8 @@ MonoBehaviour:
     parte: 0.91
     piept: {x: 0.5911922, y: 0.31685272}
   stat:
-    sprite: {fileID: 21300000, guid: 00a95e402e3a8bc4a8029b00e8c39662, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Tobosar_Stat
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -45,7 +49,8 @@ MonoBehaviour:
     parte: 1
     piept: {x: 0.5164957, y: 0.30187747}
   cazut:
-    sprite: {fileID: 21300000, guid: 1810feefe1af78c48af0deb4d969ccd0, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Tobosar_Cazut
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

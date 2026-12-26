@@ -41,7 +41,7 @@ Straturile se schimbă unul câte unul, fiecare cu viteza lui. Așa pădurea se 
 
 ## Scenele
 
-Toate au liziera (sau trecerea) la mijlocul ecranului după 200 de unități de mers (~89 s; numărul e și în `Calatoria.Treceri`): înaintea ei e loc cât mai mult de o zi de drum, ca jocul s-o poată deschide dimineața. O scenă nouă se verifică fără Unity cu `_teste/revizie/runda2/ramuri/ajutoare/ecran_V1/cusaturi.py`.
+Toate au liziera (sau trecerea) la mijlocul ecranului după 200 de unități de mers (~89 s; numărul e și în `Calatoria.Treceri`): înaintea ei e loc cât mai mult de o zi de drum, ca jocul s-o poată deschide dimineața. După o bucată nouă se rulează `python Tools/fundal/claritate.py` (jocul arată copiile ei limpezi, `_Clar.png`). O scenă nouă se verifică fără Unity cu `_teste/revizie/runda2/ramuri/ajutoare/ecran_V1/cusaturi.py`.
 
 | Scena | Fișierul |
 |---|---|

@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "O t\u0103ietur\u0103 larg\u0103, de sus, care \xEEi atinge pe am\xE2ndoi inamicii din fa\u021B\u0103, sus \u0219i jos, cu mai pu\u021Bin\u0103 putere."
   iconita: {fileID: 21300000, guid: 1c35a537da076c44caa50877add21875, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: e032e4265eae4d04d993198d43a959f6, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Vale_TaieturaLarga
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

@@ -1,36 +1,52 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FangsHonor.Interfata
 {
     /// <summary>
     /// Plain shapes drawn in code, for what the interface's images do not have: a round disc (to cut faces round) and a
-    /// ring (the health ring, filled round like a clock hand turning). Each interface makes one set and shares it.
+    /// ring (the health ring, filled round like a clock hand turning). Each interface has its set; all the sets show the
+    /// same pictures, drawn once for the whole game.
     /// </summary>
     public class Forme
     {
-        public readonly Sprite disc = Fa("Disc", 0f, 1f);
+        [Uitat("the shapes drawn so far, the same in every game")]
+        static readonly Dictionary<string, Sprite> s_Desenate = new Dictionary<string, Sprite>();
+
+        /// <summary>A picture drawn in code: drawn the first time it is needed (or again, if Unity let it go), then the same
+        /// for everyone who asks for it by this name; on the video card only, not in memory as well.</summary>
+        public static Sprite Una(string nume, Func<Sprite> deseneaza)
+        {
+            if (s_Desenate.TryGetValue(nume, out var s) && s != null) return s;
+            s = deseneaza();
+            s.texture.Apply(false, true);
+            return s_Desenate[nume] = s;
+        }
+
+        public readonly Sprite disc = Una("Disc", () => Fa("Disc", 0f, 1f));
 
         /// <summary>A ring whose band runs from 80% to 100% of the radius.</summary>
-        public readonly Sprite inel = Fa("Inel", 0.8f, 1f);
+        public readonly Sprite inel = Una("Inel", () => Fa("Inel", 0.8f, 1f));
 
         /// <summary>A thinner ring, from 86% to 100% of the radius: the health and armour in the channel of the designed frame.</summary>
-        public readonly Sprite canal = Fa("Canal", 0.86f, 1f);
+        public readonly Sprite canal = Una("Canal", () => Fa("Canal", 0.86f, 1f));
 
         /// <summary>A soft glow: brightest at 72% of the radius, fading inwards and outwards (round a magic frame).</summary>
-        public readonly Sprite halo = Halou();
+        public readonly Sprite halo = Una("Halo", Halou);
 
         /// <summary>An open eye, white (tinted by the image): the almond outline and the iris with its pupil.</summary>
-        public readonly Sprite ochi = Ochi();
+        public readonly Sprite ochi = Una("Ochi", Ochi);
 
         /// <summary>A soft dark blot, darkest in the middle (the shadow under feet, in the frames of the interface).</summary>
-        public readonly Sprite pata = Pata();
+        public readonly Sprite pata = Una("Pata", Pata);
 
         /// <summary>A rectangle with round corners (16 px), sliced: it stretches to any size and keeps its corners (the
         /// dark inside of Act 1's dialogue frame: border-radius 16px).</summary>
-        public readonly Sprite rotunjit = Rotunjit(16);
+        public readonly Sprite rotunjit = Una("Rotunjit", () => Rotunjit(16));
 
         /// <summary>A rounded outline, drawn at twice Act 1's size (radius 12, line 2: border: 2px solid), sliced.</summary>
-        public readonly Sprite chenar = Chenar(24, 4);
+        public readonly Sprite chenar = Una("Chenar", () => Chenar(24, 4));
 
         static Sprite Chenar(int r, int t)
         {

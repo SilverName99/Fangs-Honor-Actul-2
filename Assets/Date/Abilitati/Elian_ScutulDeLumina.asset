@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Ridic\u0103 un scut de lumin\u0103 \xEEn fa\u021Ba unui aliat: opre\u0219te de tot urm\u0103toarea lovitur\u0103, apoi se sparge."
   iconita: {fileID: 21300000, guid: a24326ea9990d4440bdf9d8dbcbb2291, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 5d6e58e2a605f354cbb6b86d7a3d66e9, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Elian_ScutulDeLumina
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -63,7 +64,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

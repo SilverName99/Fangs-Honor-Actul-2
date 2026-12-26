@@ -11,6 +11,9 @@
 //       checks the same and builds "<folder>/Fangs&Honor Actul 2.exe". It answers at once: a build holds the Editor for
 //       minutes, more than a command may last, so it begins at the Editor's next update and says how it goes in the
 //       state file (stare=asteapta, construiesc, gata or cazut).
+//   ... --entry ConstruiesteJocul.PornesteFinal --args '["<folder>", "<state file>"]'
+//       the same game as it goes to others: a final build, with no test panels, no test keys and no line of errors. The hidden
+//       check is not in it either, so joc_nou.sh does not make this one. VerificaBuild.cs tells what such a game would miss.
 // A build changes no setting of the project (the scenes are given to it only) and leaves the open scenes as they were.
 // The whole way, with the hidden check (Assets/Scripts/Test/ProbaAscunsa.cs) and the old game changed for the new one, is
 // _teste/revizie/unelte/joc_nou.sh.
@@ -245,7 +248,11 @@ public static class ConstruiesteJocul
 
     // ---------------------------------------------------------------- the build
 
-    public static string Porneste(string folder, string stare)
+    public static string Porneste(string folder, string stare) => Incepe(folder, stare, BuildOptions.Development);
+
+    public static string PornesteFinal(string folder, string stare) => Incepe(folder, stare, BuildOptions.None);
+
+    static string Incepe(string folder, string stare, BuildOptions fel)
     {
         folder = Path.GetFullPath(folder).Replace('\\', '/').TrimEnd('/');
         stare = Path.GetFullPath(stare).Replace('\\', '/');
@@ -263,7 +270,7 @@ public static class ConstruiesteJocul
         void Acum()
         {
             EditorApplication.update -= Acum;
-            try { Construieste(folder, stare, scene); }
+            try { Construieste(folder, stare, scene, fel); }
             catch (Exception e)
             {
                 Debug.LogException(e);
@@ -274,7 +281,7 @@ public static class ConstruiesteJocul
         return $"THE BUILD BEGINS, {scene.Count} scenes; how it goes: {stare}{Spuse(spuse)}";
     }
 
-    static void Construieste(string folder, string stare, List<string> scene)
+    static void Construieste(string folder, string stare, List<string> scene, BuildOptions fel)
     {
         var inceput = DateTime.Now;
         Spune(stare, "construiesc", new[] { $"unity={System.Diagnostics.Process.GetCurrentProcess().Id}" });
@@ -303,7 +310,7 @@ public static class ConstruiesteJocul
                 targetGroup = BuildTargetGroup.Standalone,
                 subtarget = (int)StandaloneBuildSubtarget.Player,
                 // (no AllowDebugging, no ConnectWithProfiler, no AutoRunPlayer, no ShowBuiltPlayer)
-                options = BuildOptions.Development | BuildOptions.CompressWithLz4,
+                options = fel | BuildOptions.CompressWithLz4,
             });
         }
         finally

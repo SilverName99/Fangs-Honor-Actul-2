@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Arunc\u0103 glaive-ul spre un inamic, oriunde ar fi, iar arma se \xEEntoarce la ea."
   iconita: {fileID: 21300000, guid: fcb98f8b04f77d94fa3321a98be1e3b5, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 48f1bb6676ccdad49aa67833d5cdcaf3, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Kaia_Atac
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

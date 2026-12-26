@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "\xCEnfige suli\u021Ba \xEEn p\u0103m\xE2nt \u0219i a\u0219teapt\u0103: p\xE2n\u0103 la tura lui urm\u0103toare, cine \xEEl love\u0219te de aproape prime\u0219te \xEEnapoi o lovitur\u0103 de suli\u021B\u0103."
   iconita: {fileID: 21300000, guid: 87da52ee44ad6094193c601cff0e3133, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: 1f8698824e3592349a1b65c0251f0f49, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Vanator_Panda
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

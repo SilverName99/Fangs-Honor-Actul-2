@@ -42,5 +42,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8c1a6a246e13b104badad0788fb68406, type: 2}
   - {fileID: 11400000, guid: f208d1d9f3e220f41bb26a7f018da905, type: 2}
   imagini: {fileID: 11400000, guid: c845329f7e176e148b69dbeb95cdec28, type: 2}
-  prefab: {fileID: 8764596390023370913, guid: e2f055b4a3ed82b43a5841c84ca792c1, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Lup/Lup
   persoana: 

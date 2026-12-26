@@ -334,8 +334,9 @@ public static class SatBuilder
     static Color Hex(string s) => ColorUtility.TryParseHtmlString(s.Trim(), out var c) ? c : throw new Exception("not a colour: " + s);
 
     /// <summary>A picture made by sat_imagini.py: one sprite, its top left corner as pivot, as many pixels per unit as
-    /// its scale says (100 at 1080), with mipmaps (it is drawn smaller on small screens) and, for the pieces you can
-    /// click, a physics shape from its outline.</summary>
+    /// its scale says (100 at 1080) and, for the pieces you can click, a physics shape from its outline. Smaller copies of
+    /// it (mipmaps) only when it is drawn much smaller than painted: with them Unity compresses a picture only if its
+    /// sides are powers of two, and none is, so it would stay whole in memory, five times as large.</summary>
     static Sprite Import(string png, float scara, bool forma)
     {
         var imp = (TextureImporter)AssetImporter.GetAtPath(png) ?? throw new Exception("no image " + png);
@@ -348,13 +349,16 @@ public static class SatBuilder
         s.spritePixelsPerUnit = 100f * scara;
         s.spriteMeshType = forma ? SpriteMeshType.Tight : SpriteMeshType.FullRect;
         s.spriteGenerateFallbackPhysicsOutline = forma;
-        s.mipmapEnabled = true;
+        // one drawn at about half comes in as large as a 2560 × 1440 screen shows it, if that spares its smaller copies
+        imp.GetSourceTextureWidthAndHeight(out int w, out int h);
+        int lung = Mathf.Max(w, h), mic = Mathf.NextPowerOfTwo(Mathf.CeilToInt(lung / scara * 4f / 3f));
+        bool mica = mic < lung && lung / scara >= 0.6f * mic;
+        s.mipmapEnabled = !mica && scara > 1.7f;
         s.filterMode = FilterMode.Trilinear;
         s.wrapMode = TextureWrapMode.Clamp;
         s.alphaIsTransparency = true;
         imp.SetTextureSettings(s);
-        imp.GetSourceTextureWidthAndHeight(out int w, out int h);
-        imp.maxTextureSize = Mathf.Max(w, h) > 4096 ? 8192 : Mathf.Max(w, h) > 2048 ? 4096 : 2048;
+        imp.maxTextureSize = mica ? mic : lung > 4096 ? 8192 : lung > 2048 ? 4096 : 2048;
         imp.textureCompression = TextureImporterCompression.CompressedHQ;
         imp.SaveAndReimport();
         return AssetDatabase.LoadAssetAtPath<Sprite>(png) ?? throw new Exception("no sprite " + png);
@@ -1275,7 +1279,7 @@ public static class SatBuilder
                     Sprite Om(string stare)
                     {
                         string png = o[1] + "_" + stare + ".png";
-                        return File.Exists(png) ? Img(png, !nou) : null;
+                        return !nou && File.Exists(png) ? Img(png, true) : null;
                     }
                     Sprite Saltea(string stare) => nou ? Img(o[3] + "_" + stare + ".png", true) : null;
                     Sprite Zori(string stare)
@@ -1414,12 +1418,15 @@ public static class SatBuilder
         s.spritePivot = pivot;
         s.spritePixelsPerUnit = 100f;
         s.spriteMeshType = SpriteMeshType.FullRect;
-        s.mipmapEnabled = true;
+        // the large ones (the mill's sails) are drawn as painted and compressed; on the small soft ones it would show
+        imp.GetSourceTextureWidthAndHeight(out int w, out int h);
+        bool mare = Mathf.Max(w, h) > 800;
+        s.mipmapEnabled = !mare;
         s.filterMode = FilterMode.Trilinear;
         s.wrapMode = TextureWrapMode.Clamp;
         s.alphaIsTransparency = true;
         imp.SetTextureSettings(s);
-        imp.textureCompression = TextureImporterCompression.Uncompressed;
+        imp.textureCompression = mare ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Uncompressed;
         imp.SaveAndReimport();
         return AssetDatabase.LoadAssetAtPath<Sprite>(png);
     }

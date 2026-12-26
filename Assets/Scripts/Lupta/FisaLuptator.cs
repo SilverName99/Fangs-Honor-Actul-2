@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using FangsHonor.Interfata;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace FangsHonor.Lupta
 {
@@ -107,7 +109,44 @@ namespace FangsHonor.Lupta
         public ImaginiLovitura imagini;
 
         [Tooltip("El pe câmp: prefab-ul cu statul în luptă (gol = încă nu e gata).")]
-        public GameObject prefab;
+        [SerializeField, FormerlySerializedAs("prefab")] GameObject prefabDirect;
+        [SerializeField] string calePrefab;
+
+        /// <summary>Him on the field, read from the disk when he is first put in a fight (<see cref="LaCerere"/>); null: not
+        /// ready yet. To know only whether he is ready, ask <see cref="Gata"/>.</summary>
+        public GameObject prefab
+        {
+            get => prefabDirect != null ? prefabDirect : LaCerere.Prefab(calePrefab);
+            set
+            {
+                prefabDirect = value;
+                calePrefab = null;
+#if UNITY_EDITOR
+                if (LaCerere.Pastreaza(value, out calePrefab)) prefabDirect = null;
+#endif
+            }
+        }
+
+        /// <summary>Whether he can be put in a fight; reads nothing.</summary>
+        public bool Gata => !string.IsNullOrEmpty(calePrefab) || prefabDirect != null;
+
+        /// <summary>Begins to read him, for one who comes later in the fight (another wave).</summary>
+        public void Pregateste() => LaCerere.Pregateste(calePrefab);
+
+        /// <summary>Begins to read all the pictures a fight may show of him: his strikes, the struck, dodging, standing and
+        /// fallen ones, and those of the abilities he has with him (one that is announced a round ahead has two). What is
+        /// in memory already is not read again.</summary>
+        public void PregatesteImaginile(IEnumerable<Abilitate> aleLui)
+        {
+            if (imagini != null)
+                foreach (var i in new[] { imagini.lovit, imagini.lovitura, imagini.ferit, imagini.stat, imagini.cazut }) i?.Pregateste();
+            foreach (var a in aleLui)
+            {
+                if (a == null) continue;
+                a.imagine?.Pregateste();
+                a.peCamp?.Pregateste();
+            }
+        }
 
         [Tooltip("Cine e, când același personaj are mai multe fișe (de exemplu Kaia pe jos și Kaia pe Ember): în grup intră doar una. Gol = numele.")]
         public string persoana;

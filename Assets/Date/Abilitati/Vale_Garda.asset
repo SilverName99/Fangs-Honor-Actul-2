@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "Se pune cu scutul \xEEn fa\u021Ba unui aliat de l\xE2ng\u0103 el: p\xE2n\u0103 la tura lui urm\u0103toare, Vale prime\u0219te loviturile \xEEn locul aliatului, cu 6 armur\u0103 \xEEn plus."
   iconita: {fileID: 21300000, guid: 3708e57eda1291341b2d04acdbe2850d, type: 3}
   imagine:
-    sprite: {fileID: 21300000, guid: d5111a62cb284134a8187d570684b54b, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Vale_Garda
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

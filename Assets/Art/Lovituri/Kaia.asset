@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Kaia
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: 48f1bb6676ccdad49aa67833d5cdcaf3, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Kaia_Atac
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -21,7 +22,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.45958745, y: 0.2812194}
   lovit:
-    sprite: {fileID: 21300000, guid: 9bc47b7a0df8f7a43a80036fb4f6cf0f, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Kaia_Lovit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -29,7 +31,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.37378475, y: 0.28992322}
   ferit:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -37,7 +40,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0, y: 0}
   stat:
-    sprite: {fileID: 21300000, guid: b9003b58c55f73744822780ca8914ac0, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Kaia_Stat
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -45,7 +49,8 @@ MonoBehaviour:
     parte: 1
     piept: {x: 0.457141, y: 0.279933}
   cazut:
-    sprite: {fileID: 21300000, guid: 3b640b0eef8bbbe4282b66d069df83ab, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Kaia_Cazut
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

@@ -16,7 +16,8 @@ MonoBehaviour:
   descriere: "\xCEl sf\xE2\u0219ie pe cel din fa\u021B\u0103; dac\u0103 trece de armur\u0103, rana s\xE2ngereaz\u0103."
   iconita: {fileID: 21300000, guid: e503e947059f72c4585a438020fed77b, type: 3}
   imagine:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -62,7 +63,8 @@ MonoBehaviour:
   scadeRicoseu: 0
   sigur: 0
   peCamp:
-    sprite: {fileID: 0}
+    direct: {fileID: 0}
+    cale: 
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

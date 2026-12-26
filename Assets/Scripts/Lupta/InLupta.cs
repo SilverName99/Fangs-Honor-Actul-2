@@ -140,6 +140,7 @@ namespace FangsHonor.Lupta
             armuraMax = armura = f.ArmuraCuNivel;   // with its level (improved armour)
             active = f.ActiveLaInceput();
             if (imagini == null) imagini = f.imagini;
+            f.PregatesteImaginile(active);
         }
 
         public int Suma(Efect e)
@@ -297,8 +298,28 @@ namespace FangsHonor.Lupta
         /// leave them out, or a blinded one would be drawn bigger in the strike.</summary>
         public static bool AlLui(Renderer r)
         {
+            // asked many times in every frame, and a name read from Unity is a new string each time: remembered
+            if (s_AleLor.TryGetValue(r, out bool da)) return da;
             string n = r.gameObject.name;
-            return !n.StartsWith("Inel", System.StringComparison.Ordinal) && !n.StartsWith("Semn", System.StringComparison.Ordinal);
+            return s_AleLor[r] = !n.StartsWith("Inel", System.StringComparison.Ordinal) && !n.StartsWith("Semn", System.StringComparison.Ordinal);
+        }
+
+        [Uitat("which of the pictures in this fight are of the fighters themselves")]
+        static readonly Dictionary<Renderer, bool> s_AleLor = new Dictionary<Renderer, bool>();
+
+        [Uitat("his pictures, looked for over and over into the same list")]
+        static readonly List<SpriteRenderer> s_Desene = new List<SpriteRenderer>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void DeLaInceput() => s_AleLor.Clear();
+
+        void OnDestroy() => s_AleLor.Clear();   // the fight is over (or he left it): the ones still in it are asked again
+
+        /// <summary>The pictures he is drawn from now, in a list that is filled again at the next call.</summary>
+        public List<SpriteRenderer> Desene()
+        {
+            GetComponentsInChildren(s_Desene);
+            return s_Desene;
         }
 
         /// <summary>The box around him as he is drawn now.</summary>
@@ -306,7 +327,7 @@ namespace FangsHonor.Lupta
         {
             var b = new Bounds(transform.position, Vector3.zero);
             bool first = true;
-            foreach (var r in GetComponentsInChildren<SpriteRenderer>())
+            foreach (var r in Desene())
             {
                 if (!r.enabled || r.sprite == null || !AlLui(r) || r.gameObject.name == SemnePeCamp.PozaPeCamp) continue;   // with the hammer up he is as tall as before
                 if (first) { b = r.bounds; first = false; }

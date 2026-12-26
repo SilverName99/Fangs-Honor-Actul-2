@@ -14,29 +14,29 @@ namespace FangsHonor.Interfata
         const int k_Latura = 560;   // the drawing's longest side, in pixels
         static readonly Color32 k_Cerneala = new Color32(80, 44, 20, 255);
 
-        static readonly Dictionary<Sprite, Sprite> s_Desene = new Dictionary<Sprite, Sprite>();
+        [Uitat("worked out again when it is asked for")] static readonly Dictionary<EntityId, Sprite> s_Desene = new Dictionary<EntityId, Sprite>();
 
         /// <summary>The drawing of a portrait; the portrait itself when it can't be read back. <paramref name="loc"/>: of a
         /// place, whose sky goes out at the top as well.</summary>
         public static Sprite Al(Sprite portret, bool loc = false)
         {
             if (portret == null || portret.texture == null) return portret;
-            if (s_Desene.TryGetValue(portret, out var d) && d != null) return d;
+            if (s_Desene.TryGetValue(portret.GetEntityId(), out var d) && d != null) return d;
             float mare = Mathf.Max(portret.rect.width, portret.rect.height), k = Mathf.Min(1f, k_Latura / Mathf.Max(1f, mare));
             int w = Mathf.Max(8, Mathf.RoundToInt(portret.rect.width * k)), h = Mathf.Max(8, Mathf.RoundToInt(portret.rect.height * k));
             var px = Citeste(portret, w, h);
-            if (!Deseneaza(px, w, h, loc)) return s_Desene[portret] = portret;
+            if (!Deseneaza(px, w, h, loc)) return s_Desene[portret.GetEntityId()] = portret;
             var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { name = portret.name + " (desen)", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             t.SetPixels32(px);
             t.Apply(false, true);
             d = Sprite.Create(t, new Rect(0f, 0f, w, h), new Vector2(0.5f, 0.5f), 100f);
             d.name = t.name;
-            s_Desene[portret] = d;
+            s_Desene[portret.GetEntityId()] = d;
             return d;
         }
 
         /// <summary>Whether it was drawn already (or can't be).</summary>
-        public static bool Are(Sprite portret) => portret == null || portret.texture == null || s_Desene.TryGetValue(portret, out var d) && d != null;
+        public static bool Are(Sprite portret) => portret == null || portret.texture == null || s_Desene.TryGetValue(portret.GetEntityId(), out var d) && d != null;
 
         /// <summary>A sprite's pixels, at the size asked for, from the bottom up (read back from the graphics card).</summary>
         public static Color32[] Citeste(Sprite sp, int w, int h)

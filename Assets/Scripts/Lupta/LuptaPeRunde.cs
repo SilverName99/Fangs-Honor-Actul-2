@@ -88,7 +88,12 @@ namespace FangsHonor.Lupta
             foreach (var l in asezare.aliatiPusi) m_Inainte[l] = (l.viata, l.armura);
             foreach (var l in Toti())   // the shield, the blinded sign and the fallen image on the field
                 if (l.GetComponent<SemnePeCamp>() == null) l.gameObject.AddComponent<SemnePeCamp>();
-            if (Valuri != null) m_CateValuri = 1 + Valuri.urmeaza.Count;
+            if (Valuri != null)
+            {
+                m_CateValuri = 1 + Valuri.urmeaza.Count;
+                foreach (var val in Valuri.urmeaza)   // those who come later are read now, beside the game
+                    foreach (var (f, _) in val) if (f != null) f.Pregateste();
+            }
             foreach (var l in asezare.inamiciPusi) RegulaInamic.Incepe(l, asezare);
             if (CuAsezare) yield return AsazaGrupul();
             ArataValul();
@@ -112,6 +117,7 @@ namespace FangsHonor.Lupta
                     if (m_Gata || m_IntreValuri) break;
                     if (!l.Viu) continue;
                     m_Curent = l;
+                    if (l.fisa != null) l.fisa.PregatesteImaginile(l.active);   // (his abilities may be others than when the fight opened: the book, a lesson)
                     ArataRandul();
                     yield return Tura(l);
                     foreach (var s in m_DupaTura) s.runde--;

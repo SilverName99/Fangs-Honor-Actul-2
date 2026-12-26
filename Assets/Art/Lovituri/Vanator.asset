@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Vanator
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: ee62e199e243cd3419be93a1d3918ecf, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Vanator_Sulita
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -21,7 +22,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.5156006, y: 0.28557298}
   lovit:
-    sprite: {fileID: 21300000, guid: 37cf032096d1d1841ae159fb16cc7cac, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Vanator_Lovit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -29,7 +31,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.6085398, y: 0.30468622}
   ferit:
-    sprite: {fileID: 21300000, guid: fa3444a78d9f2bf46a7e2ee2d10c9eb1, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Vanator_Ferit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -37,7 +40,8 @@ MonoBehaviour:
     parte: 1.033
     piept: {x: 0.70663244, y: 0.30712852}
   stat:
-    sprite: {fileID: 21300000, guid: 36fed53165035a347874fbc7939c4d2a, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Vanator_Stat
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -45,7 +49,8 @@ MonoBehaviour:
     parte: 1
     piept: {x: 0.56093097, y: 0.29747298}
   cazut:
-    sprite: {fileID: 21300000, guid: 7e5eea7e14b4f3d489ff176ba0febe4e, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Vanator_Cazut
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

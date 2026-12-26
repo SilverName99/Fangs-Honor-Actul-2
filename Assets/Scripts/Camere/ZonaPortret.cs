@@ -69,8 +69,13 @@ namespace FangsHonor.Camere
 
         void OnDestroy()
         {
-            if (m_RT != null) m_RT.Release();
-            if (m_Aratat != null) m_Aratat.Release();
+            if (m_Cam != null) m_Cam.targetTexture = null;   // (Unity complains of a texture let go while a camera draws into it)
+            foreach (var rt in new[] { m_RT, m_Aratat })
+                if (rt != null)
+                {
+                    rt.Release();
+                    Destroy(rt);
+                }
             if (m_Mat != null) Destroy(m_Mat);
         }
 

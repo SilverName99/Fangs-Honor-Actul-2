@@ -2,8 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using FangsHonor.Interfata;
 using FangsHonor.Lupta;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace FangsHonor.Sat
 {
@@ -204,7 +206,25 @@ namespace FangsHonor.Sat
         public class Portret
         {
             public string cine, emotie;
-            public Sprite imagine;
+            [SerializeField, FormerlySerializedAs("imagine")] Sprite direct;
+            [SerializeField] string cale;
+
+            /// <summary>Read from the disk when it is first shown (<see cref="LaCerere"/>).</summary>
+            public Sprite imagine
+            {
+                get => direct != null ? direct : LaCerere.Desen(cale);
+                set
+                {
+                    direct = value;
+                    cale = null;
+#if UNITY_EDITOR
+                    if (LaCerere.Pastreaza(value, out cale)) direct = null;
+#endif
+                }
+            }
+
+            /// <summary>Begins to read it beside the game (<see cref="LaCerere.Pregateste"/>).</summary>
+            public void Pregateste() => LaCerere.Pregateste(cale);
         }
 
         public List<Om> oameni = new List<Om>();
@@ -239,6 +259,14 @@ namespace FangsHonor.Sat
             string e = string.IsNullOrEmpty(emotie) ? "normal" : emotie;
             return portrete.FirstOrDefault(p => p.cine == al && p.emotie == e)?.imagine
                 ?? portrete.FirstOrDefault(p => p.cine == al && p.emotie == "normal")?.imagine;
+        }
+
+        /// <summary>Someone's everyday portrait, read ahead of its need: his round face (FataOm) is cut out of it.</summary>
+        public void PregatesteFata(string cine)
+        {
+            var om = OmCu(cine);
+            string al = om != null && !string.IsNullOrEmpty(om.portret) ? om.portret : cine;
+            portrete.FirstOrDefault(p => p.cine == al && p.emotie == "normal")?.Pregateste();
         }
 
         public static PovesteaSat Instanta { get; private set; }

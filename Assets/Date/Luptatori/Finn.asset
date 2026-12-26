@@ -48,5 +48,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bb97ec434c977ff4f98df80826e2a32d, type: 2}
   - {fileID: 11400000, guid: 77867f5e4a7c6b1488b1611e2bce0478, type: 2}
   imagini: {fileID: 11400000, guid: c0c39a54ac586bf459fc721e0326f19b, type: 2}
-  prefab: {fileID: 7487891587175993864, guid: 5c1f5cb477be09c49856b176fef9b1b8, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Finn/Finn
   persoana: 

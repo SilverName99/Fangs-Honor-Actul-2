@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Roderick
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: 884d66d90179cdd4483d22712cef1023, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Roderick_Lovitura
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -21,7 +22,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.41269693, y: 0.2826401}
   lovit:
-    sprite: {fileID: 21300000, guid: 8a8b86e7ea6bc2e44a729d9ae8f96dd3, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Roderick_Lovit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -29,7 +31,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.52293783, y: 0.286261}
   ferit:
-    sprite: {fileID: 21300000, guid: ca397d3ac009e8d45bce1f3aef1076bb, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Roderick_Ferit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -37,7 +40,8 @@ MonoBehaviour:
     parte: 0.945
     piept: {x: 0.28603435, y: 0.3037064}
   stat:
-    sprite: {fileID: 21300000, guid: 40a1085c0cd764141848d324bb7781dd, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Roderick_Stat
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -45,7 +49,8 @@ MonoBehaviour:
     parte: 1
     piept: {x: 0.38494882, y: 0.30964816}
   cazut:
-    sprite: {fileID: 21300000, guid: 946c47da066947945af445202e3acd99, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Roderick_Cazut
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0

@@ -178,7 +178,14 @@ namespace FangsHonor.Sat
                 yield return null;
             }
             m_Negru.color = Color.black;
-            apoi();
+            yield return Joc.DupaNegru(apoi, RamaneAici);
+        }
+
+        // the other scene did not come: the road is seen again, and can be left
+        void RamaneAici()
+        {
+            m_Negru.color = Color.clear;
+            m_Pleaca = false;
         }
 
         // Back to the map ("Înapoi", the small map, Esc, the right button), the walk going on there. Not while an event
@@ -296,7 +303,7 @@ namespace FangsHonor.Sat
                     {
                         m_Pleaca = true;
                         if (mz != null) mz.PuneOraTotala(mz.OraTotala + 0.01f);   // (surely past dawn: before it, the first camp would come again)
-                        Calatoria.Incarca(alt);
+                        yield return Joc.DupaNegru(() => Calatoria.Incarca(alt), RamaneAici);
                         yield break;
                     }
                     Opriti(false);

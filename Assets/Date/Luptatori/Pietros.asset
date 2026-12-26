@@ -42,5 +42,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e6008281d3ea00a4b83f4f83b600ff5c, type: 2}
   - {fileID: 11400000, guid: 56dfb6ee4a25106459e944cddc4365de, type: 2}
   imagini: {fileID: 11400000, guid: cf7d8b60cd0d8914983d0dcaa5b64f65, type: 2}
-  prefab: {fileID: 7998579044776531345, guid: d69f0dd27f6ff0c4eb4e2537935ba566, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Pietros/Pietros
   persoana: 

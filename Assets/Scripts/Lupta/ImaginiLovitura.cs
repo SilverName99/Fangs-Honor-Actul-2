@@ -1,5 +1,7 @@
 using System;
+using FangsHonor.Interfata;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace FangsHonor.Lupta
 {
@@ -14,7 +16,26 @@ namespace FangsHonor.Lupta
         [Serializable]
         public class Imagine
         {
-            public Sprite sprite;
+            [SerializeField, FormerlySerializedAs("sprite")] Sprite direct;
+            [SerializeField] string cale;
+
+            /// <summary>The picture, read from the disk when it is first asked for (<see cref="LaCerere"/>): all of them,
+            /// of all the fighters, are hundreds of megabytes. Set by a builder, only its path is kept.</summary>
+            public Sprite sprite
+            {
+                get => direct != null ? direct : LaCerere.Desen(cale);
+                set
+                {
+                    direct = value;
+                    cale = null;
+#if UNITY_EDITOR
+                    if (LaCerere.Pastreaza(value, out cale)) direct = null;
+#endif
+                }
+            }
+
+            /// <summary>Begins to read it, so that it is there when he strikes.</summary>
+            public void Pregateste() => LaCerere.Pregateste(cale);
 
             [Tooltip("Marginile la care desenul e tăiat: rămân în afara ecranului.")]
             public bool taiatJos, taiatSus, taiatStanga, taiatDreapta;

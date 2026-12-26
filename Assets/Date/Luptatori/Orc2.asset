@@ -42,5 +42,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cb8c020b5e3742a4ba64e150b9359a57, type: 2}
   - {fileID: 11400000, guid: 7dc349609df6fe047a6a49c954acf33b, type: 2}
   imagini: {fileID: 11400000, guid: e319dd747ee06b04294f2790fe73596b, type: 2}
-  prefab: {fileID: 4345855830679953574, guid: 03e52f9cd12477247ab26646d3324978, type: 3}
+  prefabDirect: {fileID: 0}
+  calePrefab: LaCerere/Orc2/Orc2
   persoana: 

@@ -123,9 +123,9 @@ namespace FangsHonor.Lupta
             m_Fond.sprite = alb;
             m_Atacator = Nou("Lovitura: cel care loveste", k_Fond + 20, imagine != null ? imagine : neluminat, false);
             m_Urma = Nou("Lovitura: urma armei", k_Fond + 25, neluminat, false);
-            m_Dara = Dara();
-            m_Arc = Arc();
-            m_ArcSus = ArcSus();
+            m_Dara = Forme.Una("Dara", Dara);
+            m_Arc = Forme.Una("Arc", Arc);
+            m_ArcSus = Forme.Una("ArcSus", () => ArcSus());
             m_Lumina = new LuminaInLovitura((ordine, mat) => Nou("Lovitura: lumina", ordine, mat, false));
         }
 
@@ -867,7 +867,7 @@ namespace FangsHonor.Lupta
             if (a.manerY < 0f) return m_Arc;
             if (Mathf.Abs(a.arc - 170f) < 1f) return m_ArcSus;
             int cheie = Mathf.RoundToInt(a.arc);
-            if (!m_Arce.TryGetValue(cheie, out var s)) m_Arce[cheie] = s = ArcSus(k_CapatArc + cheie);
+            if (!m_Arce.TryGetValue(cheie, out var s)) m_Arce[cheie] = s = Forme.Una("ArcSus " + cheie, () => ArcSus(k_CapatArc + cheie));
             return s;
         }
 

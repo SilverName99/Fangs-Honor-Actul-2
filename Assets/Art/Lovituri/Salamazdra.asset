@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Salamazdra
   m_EditorClassIdentifier: Assembly-CSharp::FangsHonor.Lupta.ImaginiLovitura
   lovitura:
-    sprite: {fileID: 21300000, guid: 7a6afff5a1b9c4d41a5a2764b6aafafb, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Salamazdra_Scuipat
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -21,7 +22,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.40030774, y: 0.32666463}
   lovit:
-    sprite: {fileID: 21300000, guid: 97f48e05a5896c7409ef2ce58e3b95f9, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Salamazdra_Lovit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -29,7 +31,8 @@ MonoBehaviour:
     parte: 0
     piept: {x: 0.23325108, y: 0.3051565}
   ferit:
-    sprite: {fileID: 21300000, guid: eb9583107ebad32428337e5407252b49, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Salamazdra_Ferit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -37,7 +40,8 @@ MonoBehaviour:
     parte: 0.92
     piept: {x: 0.6540277, y: 0.39088616}
   stat:
-    sprite: {fileID: 21300000, guid: d825f40cb187294499e17d6be49b709d, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Salamazdra_Stat
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
@@ -45,7 +49,8 @@ MonoBehaviour:
     parte: 1
     piept: {x: 0.29664025, y: 0.30945334}
   cazut:
-    sprite: {fileID: 21300000, guid: bf9b6ad18a51d144ab4a21c50c8f34fe, type: 3}
+    direct: {fileID: 0}
+    cale: LaCerere/Lovituri/Salamazdra_Cazut
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
