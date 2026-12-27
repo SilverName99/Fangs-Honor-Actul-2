@@ -1,0 +1,433 @@
+Name: Baum
+Type: Setting
+Other Names: the village
+Sensory Description: A small farming village in a valley of dark fir forest, wooded hills and bare gray cliffs. It is autumn: orange and yellow trees, fallen leaves, mud, puddles, morning mist. Seen from above, with the forest at the back and the wheat field in front: the Market is in the center. The Church stands behind it, on a low rise, with a square bell tower. The Tavern is at the back left, near the trees. The Smithy is to the right of the Market. The Gate is at the far right, at the west end of the village. The Lightfinder House is at the front left. The cow pasture, the wheat field and the Mill are at the front right. The roads are brown earth, cut by cart wheels. They meet at the Market. Some lanes are paved with flat worn stones. The other houses have walls of rough stone, cracked pale plaster and dark beams, and roofs of thatch or wooden shingles. The village well, with a roof, a winch and buckets, stands among the houses. It is not the fountain of the Market. The wall is a palisade of tall sharpened logs around the village. The orcs raised it after the village fell. They stand guard only at the Gate and patrol along the rest of the wall. By day one hears birds, a light wind and people far off. At night it is dark: crickets, a distant owl, the wind. Orc patrols walk the lanes with torches after eleven and fine anyone they catch.
+Location: At the edge of the kingdom of Aldenor, near the mountains called the Wardpeaks. The great road starts at the Gate and runs to Altaris, the capital, about thirty days away on horseback. A path at the back of the village goes into the forest. A path at the front left goes to the Edge, the poor end of the village. The Gate faces west, toward the capital. Nobody stands guard at the rotten fence at the Edge or on the path to the forest; only patrols pass there.
+In the story: Almost all of Chapter 1 happens in and around Baum. The orcs have held it for six months, since the battle at the great tree. Every house pays them a tax every week; the Lightfinder house pays fifty coins, on Sunday.
+
+Name: The Lightfinder House
+Type: Setting
+Other Names: Vale's house, the Lightfinders' house, home, the kitchen, Vale's room, Miriam's room, Mother's room
+Sensory Description: A long, low house with one floor. The walls are big rough stones covered with chipped white limewash. A tall stone chimney stands at the left end. The roof is steep. Until it is mended, most of the thatch is gone: ragged yellow straw hangs on a grid of bare beams, and there are holes. After it is mended, the whole roof is covered with dark brown wooden shingles.
+Yard: seen from the lane, the Kitchen is at the left end of the house. A woodshed with logs and sacks is at the right end. A round stone well with its own small roof is in the front right corner. White cloths hang on a clothesline near it. A rail fence of old wood goes all around, with a small plank gate to the lane. Two plank doors with stone steps open straight into the yard. The left door, nearer to the Kitchen, is Mother's Room. The middle door is Vale's Room. To reach the Kitchen one goes out through the yard.
+Vale's Room: small, with cracked pale plaster, dark beams and a plank floor. A narrow wooden bed with a straw mattress and a dark wool blanket stands against the wall. Above it hangs an old round shield, dark blue, with a worn golden lion, which belonged to Vale's grandfather. There is a shelf with a lantern and books, a ragged dark cloak on a peg, an old helmet on a side table and a worn rug. Vale's big iron-bound chest stands under the small window, which looks out to the wooded hills. Before the roof is mended, the sky shows through a hole above the bed.
+Mother's Room: warmer and tidier. A wide bed has a patchwork blanket of cream, rust red and gray blue. The big wooden dowry chest is kept under the bed. A spinning wheel stands by the window, with a basket of white wool. There is a small table, a striped rug, dried herbs, candles and clay jugs on shelves.
+The Kitchen: it is outside, not a room. It is a lean-to built against the house: a plank roof on thick wooden posts, a floor of bare earth, open to the yard and the hills. It has a big stone hearth with an iron pot on a chain, a heavy table with stools, shelves of clay pots, dark metal pans and bundles of herbs hanging from the beams, sacks and barrels. In the evening the hearth fire and candles light it. It smells of brushwood smoke and warm bread. The fire crackles. Vale can hear his mother working there through the wall of his room.
+Location: At the front left of the village, on a dirt lane below the Market, with wooded hills behind it.
+In the story: Vale lives here with his mother, Miriam. She cooks in the Kitchen and sews in her room, where the dowry chest hides Edwin's armor. Here Vale mends the roof, the Tax Collector takes Miriam's wedding ring, and Roderick comes to supper after six months.
+
+Name: The Church
+Type: Setting
+Other Names: the church, the chamber under the church, the trapdoor, the bell tower
+Sensory Description: Outside: a small, old church of pale rough stone, older than the village. It stands on a low terrace held by a stone wall, with a wooden fence on top and wide stone steps up to the door. The roof is steep, of dark wooden shingles with moss. A square stone tower with one bronze bell is at the back left. The double door is wooden, in a round stone arch, with a lit lantern on each side. Above it is a tall pointed window: a golden diamond on blue glass. To the right of the door hangs the village banner, blue with a golden diamond outline. Dark pointed evergreens stand beside the church. A few diamond-shaped gravestones stand on the left of the terrace. The graveyard of the village is another place, at the Edge.
+Inside: one room with white walls, dark roof beams and a floor of worn flat stones. Two rows of dark wooden pews have a diamond carved in the ends. Three stone steps lead to a stone altar with a white cloth and a small golden diamond on a stand. Behind the altar is another blue window with a golden diamond, and light falls from it. A blue banner hangs on each side. Many candles, vases of dried flowers. It is quiet, with an echo. It smells of incense and cold wax. At night it is dark and bluish, with no candle lit.
+The chamber under the church: nobody comes to the rear wall outside, where the grass is knee-high. There, under dry branches and leaves, is an old blackened wooden trapdoor with a rusted iron ring. A narrow stair goes down. Its third step is rotten. The chamber has room for only two people: stone walls, roots through the ceiling, a small table with papers and brass instruments, shelves of thick old books and scrolls. One book has a sun with broken rays on its cover.
+Location: Behind the Market, on a low rise, with the forest behind it. Its steps have a view of the Gate.
+In the story: Brother Elian serves here, reads on the steps in the afternoon and secretly shows Vale the chamber. Roderick lights candles here for the fallen. The Tax Collector beats Elian in the churchyard.
+
+Name: The Smithy
+Type: Setting
+Other Names: the smithy, the forge, Bram's forge, Bram's shop, Bram's room
+Sensory Description: Outside: a sturdy house of brown stone and thick beams. The roof is dark gray shingles with a curved ridge, and a big stone chimney smokes by day. A real anvil hangs on chains from a post at the left, as the sign. The plank door, with iron bands and two stone steps, is on the left side. On the right side is the open forge, under a wooden roof on posts: a round stone arch with a coal fire, an anvil on a tree stump, large leather bellows, tongs, chains, barrels of iron rods and a stack of iron bars. By day the hammer rings on the anvil and the fire hisses. At night the fire is out and the house is dark.
+The Shop: behind the plank door is a dark room with stone walls, a stone floor and heavy beams, lit by lanterns and by a second fire under a metal hood, with anvils beside it. A long wooden counter holds blades, axes, tools, horseshoes and a box of nails. Swords, axes and a round shield hang on the back wall. A smell of coal and oil. A wooden staircase on the left goes up to a door.
+The Blacksmith's Room: the attic behind that door, with a low sloping plank ceiling. It has a bed with brown and dark red blankets, a rough table with tools and a candle, a stool, leather aprons on hooks and one small window. By the head of the bed stands an old wooden chest bound in iron, with a big padlock. Inside, on dark blue cloth, are the twenty-two swords of the fallen, chipped and rusted.
+Location: To the right of the Market, between it and the Gate.
+In the story: Bram Emberforge lives and works here. He works outside by day and inside in the evening. The orcs count his iron and make him sharpen their axes. At first he keeps the door barred. Here Bram and Vale mend Edwin's breastplate and secretly, inside, with the shutters closed, forge the staff from the twenty-two swords.
+
+Name: The Tavern
+Type: Setting
+Other Names: the tavern, Agnes's tavern, the taproom, the cellar, the upstairs room
+Sensory Description: Outside: the biggest house in the village, two floors and an attic. Stone below, pale stained plaster and dark beams above, small diamond-paned windows with yellow light, a steep roof of brown shingles, a stone chimney. The front door is under a long porch with barrels, a bench, a table and lanterns. A wooden stair on the left side goes up to a balcony and a door. The sign, on a post at the right, shows a mug of foaming ale. At night the ground-floor windows glow until it closes.
+The Taproom: a large, dark, warm room, two floors high at the front. Thick posts, a plank floor with worn rugs, heavy tables and benches. The bar is at the back, with stools, bottles and small barrels. Above it is a gallery, with a staircase at the right. A great stone fireplace with a pot is on the right wall. Light comes from the fire, lanterns, candles and a wheel-shaped candle holder on chains. Agnes keeps Roderick's debts as tally marks on a long sheet of paper. Music and voices in the evening. After Agnes brews again, it smells of fresh ale, barley and warm bread.
+The Upstairs Room: a small room under the sloping roof. It has a window with diamond panes, a bed with a dark striped blanket, a table with a wash bowl, a chair, a rug and an iron-bound chest. When Vale first enters, it smells of dust and old wax and still holds the dead lodger's folded cloak, helmet, belt and boots.
+The Cellar: one goes down from the door by the bar, on a wooden stair. It has stone walls and arches, a wet stone floor with straw, a few lanterns, and large ale barrels with taps lying in two rows on a wooden rack. More barrels stand in a second vault. When Vale meets the rats there, the air smells of spilled ale and something rotten.
+Location: At the back left of the village, by the forest, on the road to the Market.
+In the story: Agnes owns it and opens from nine in the morning until two at night. Roderick drinks here. Old Hagen sits at his own table outside, by the door, with his board game. In the Cellar Vale fights three talking rats. He finds the soldier's papers in the Upstairs Room.
+
+Name: The Market
+Type: Setting
+Other Names: the market, the market square, the stocks, the fountain
+Sensory Description: An open square of brown earth with ruts, straw and puddles, not paved. Three wooden stalls stand around it, with patched canvas roofs, cream colored with pieces of blue cloth. They sell cabbages, tomatoes, onions, garlic, cheese, clay pots and bundles of dried peppers and herbs, from baskets, barrels and sacks. The merchant's stall is on the left. In the middle, in front of the back stall, stand the stocks: two thick posts on stone footings, and between them a heavy wooden board with iron straps and three holes, one for the neck and two for the hands. In front, on the right, is the fountain: a long stone trough, with water running into it from a pipe in a stone block. Half-timbered houses, orange trees and dark firs stand behind the stalls. By day there are voices and merchants shouting. In the evening and at night it is empty and dark, and the stalls stay in place.
+Location: In the center of Baum, where all the roads meet.
+In the story: At the start Finn is locked in the stocks for stealing the merchant's purse. People spit and children throw tomatoes, which leave red stains on the wood and the ground. Vale pays the forty coins and opens the lock. The empty stocks stay there. Miriam comes here in the afternoon to buy food.
+
+Name: The Fields
+Type: Setting
+Other Names: the fields, the plowed field, the wheat field, Issem's field, the cow farm, the mill
+Sensory Description: Open land with rail fences, and forest all around it. A dirt road with grass in the middle runs between the two fields to the Mill. One hears wind, birds and cows far off. Coming from the village, the Plowed Field is on the left and the Cow Farm on the right.
+The Plowed Field: the front part is dark turned earth in long furrows. The part behind it is ripe golden wheat, with a few sheaves tied and standing upright. The old wooden plow with an iron blade lies in the furrows. Farmer Issem pushes it by hand. There are no oxen. In the morning, until about one, a few villagers work here with him.
+The Cow Farm: a green pasture with a plank gate, white and reddish brown cows, a wooden water trough, and an open shed with a thatched roof and a heap of hay. At night the cows lie on the grass.
+The Mill: a round windmill of pale stone and dark beams, with a thatched cone roof and four long sails of patched, torn cloth. It has an arched plank door with flour on the step, a ladder on the left, and on the right a lean-to with logs, a barrel and sacks. Inside, a big wooden gear turns, and a heavy round millstone grinds in a stone ring. Sacks of grain and flour lie by the wall. The wood creaks and the wind turns the sails.
+Location: At the front right of the village, below the Market. The Mill is at the far end, beyond the two fields.
+In the story: Farmer Issem works the field, and the miller, father of the fallen Tobin and of the boy Wil, runs the Mill. Vale works here for coins and carries sacks at the Mill. He takes back a sack of wheat from an orc. Bram mends Issem's broken plow. After he is freed, Finn works in the fields by the day.
+
+Name: The Gate
+Type: Setting
+Other Names: the gate, the village gate, the orcs' gate, the wall
+Sensory Description: The only guarded way out of Baum. It is a high double gate of dark sharpened logs, tied with rope, in a palisade of the same logs. A pale horned skull is fixed at the top, two long curved tusks on the doors, and bones hang on strings. On each side is a wooden watchtower with a ragged roof of planks and hides. Under each tower hangs a long torn dark red banner with a yellow-orange skull. Torches burn in iron baskets, even by day. The ground is deep black mud with puddles and wheel tracks. By day the sky is often gray.
+The guard post, seen from inside the village: on the right, under a torn red and brown awning, is the tax table, with a locked iron-bound strongbox, a purse and a bowl of coins. Barrels and baskets are beside it. On the left is a small white house with a thatched roof, a bench and a pile of logs. The orcs throw dice on a tree stump and sit by a fire in a ring of stones. By day there are crows and a cold wind. In the evening the fire crackles and the orcs mutter. At night one guard sleeps against the wall by the fire and a patrol passes with a torch.
+Location: At the west end of the village, past the Smithy. It faces west, toward the capital. The great road starts here. The orcs' camp is outside, by the wall.
+In the story: The Tax Collector sits at the table and two orc guards stand at the gate. Vale gets Bram's stolen iron back here. He and Finn rob the strongbox at night. The last battle is here, at dawn. The sun rises on the other side, behind the village, and its first light falls on the gate. Vale kills the Tax Collector in the mud, and the village is free. After the victory the gate stands open and Roderick raises the blue village banner on a tower.
+
+Name: The Pit
+Type: Setting
+Other Names: the Pit, the orcs' Pit
+Sensory Description: A wide round fighting pit dug in the earth, deeper than a man is tall. The sides are steep walls of packed dirt held by wooden beams. The bottom is dark mud with puddles and old blood. Around the rim is a fence of sharpened stakes tied with rope, where the orcs lean, drink from mugs, shout and beat the stakes with their fists. At the back of the rim stand two torn red banners with a yellow-orange skull, a rack with axes, spears and a round shield under a horned skull, and an empty cage of wood and iron. Fires in big iron bowls and torches light it. It is used only in the evening, under a dark purple sky. One hears howls, laughter, coins, heavy war drums and a short blast of a horn when new fighters come. It smells of mud.
+Location: Outside the wall, just beyond the Gate, by the orcs' camp. One enters through the Gate. The log wall and a tower can be seen from its rim. Some villagers watch from inside, through the gaps between the stakes of the gate.
+In the story: The orcs dug it to pass their evenings. They fight here and bet on everything. Vale goes down into the mud here and wins back his mother's wedding ring, and then the hammer of the Emberforge family. The Tax Collector takes the bets.
+
+Name: The Edge of Baum
+Type: Setting
+Other Names: the Edge
+Sensory Description: The poor, half-forgotten end of the village. A muddy, rutted dirt track with puddles comes in from the village and forks between small plots of bare earth. Low rail fences, broken or fallen in many places, separate the plots. The houses are few, small and crooked: cracked plaster falling off the stone, old thatch or mossy wooden shingles, smoke from a chimney. Beside them are overgrown gardens with pumpkins. On one side rises a low hill with rocks and an old tree; the graveyard is on a hill too. At the far end runs a tall fence of old, rotten, pointed boards. A tumbledown wooden shed with a fallen beam and an old cart wheel stands at the very end. In autumn the bushes and trees are orange and yellow, the grass is dry, and dark wooded hills show beyond the fence. By day one hears birds, a light wind and the far-off life of the village; at night crickets, a distant owl and the wind.
+Location: At the end of the village, still inside the wall. From the market one gets there on the path behind the fences. Finn's House, the Graveyard, the Herbwoman's Hut, Jarek's Shack, the Training Ground and the Old Fence are all here. Beyond the Old Fence is the field with the great tree.
+In the story: Finn, Marta, Lina, Old Morwen and Jarek live or work here. The people here help each other and ask few questions. The orcs do not bother to come. Vale knew the path as a child but has not come here since the orcs took the village, until he brings Finn home.
+
+Name: Finn's House
+Type: Setting
+Other Names: Finn's house, Marta's house
+Sensory Description: From outside: a small, low cottage of rough stone and timber, with dirty white plaster that has cracked and fallen off. The thick straw roof sags and has holes in it. A square stone chimney stands at the right end. As seen from the yard, the plank door with an iron ring is on the left of the front wall, with a stone step; to its right are a small window with one shutter, a plank bench and a barrel. Against the left side of the house is a tiny lean-to with a torn cloth roof, full of firewood, and a bundle of long sticks. The yard is mud, puddles and dry grass, inside a crooked rail fence.
+Inside there is one dim room with a dirt floor and bare roof beams. Left and right here are as seen from the back of the room, facing the door; for someone who comes in, the hearth is on the right and the bed on the left. A stone hearth with a black iron pot is on the left wall, with a straw mat in front of it. Next to it are a plank table and stools, and shelves with clay pots and a basket. The door is in the middle. On the right, under a small window with ragged curtains, is one wooden bed with a patched brown blanket. By day gray light comes from the window and the door; in the evening there is only the fire and one candle. When Vale first comes, the house is cold, there is no smell of bread and no real fire, and Marta's cough is heard. On the night she is healed it smells of lemon, from the evening primrose.
+Location: At the Edge of Baum, on the path behind the fences.
+In the story: Home of Finn, his mother Marta and his little sister Lina. Marta lies sick in the bed until Brother Elian heals her with evening primrose tea. Vale brings food here and eats with the family.
+
+Name: The Graveyard
+Type: Setting
+Other Names: the graveyard, Edwin's grave, Father's grave, the graves of the Twenty-Three
+Sensory Description: A small, grassy hill with a view of dark, wooded hills in the mist. A low, crooked fence of gray, rotten rails goes around it, and a narrow muddy path climbs in. There are leaning wooden crosses and old, rounded gravestones covered in moss. The largest cross, at the top of the hill, is of thick, dark wood with a ring of twisted rope on it. A big old tree with yellow autumn leaves stands at the edge of the graveyard; it is not the great tree. Small white and yellow flowers grow in the grass. By day the light is gray; at night there is moonlight and low mist. The wind runs through the grass.
+Father's grave: a mound of dark, bare earth with a plain wooden cross blackened by the rain. The name on it can barely be read: EDWIN LIGHTFINDER. It is the third grave from the graveyard's own gate, by the graveyard fence. A bunch of white, yellow and purple flowers lies on it.
+The graves of the Twenty-Three: twenty-three graves dug last spring. The orcs let the villagers gather their dead.
+Location: On a hill at the Edge of Baum, among the last houses. It is not next to the church.
+In the story: Vale visits Edwin's grave. One night he and Finn find four huge rats, with a lantern, digging at the graves of the Twenty-Three, and drive them off. Another night Brother Elian reads a prayer from a small leather book until his hands and all twenty-three graves glow; Edwin's grave glows the brightest.
+
+Name: The Herbwoman's Hut
+Type: Setting
+Other Names: Old Morwen's hut, Morwen's hut, the herbwoman's hut
+Sensory Description: From outside: a small house of pale stone and plaster, with a steep roof of wooden shingles covered in green moss and creeping plants, and a smoking stone chimney at the left end. Ivy climbs beside the plank door. To the left of the door are a small window, a barrel and a herb garden with a woven fence, where lavender grows. To the right is an open lean-to on posts: bundles of drying flowers hang from its beam above a table with clay jars and a stone mortar.
+Inside there is one warm, crowded room with a clean plank floor. Bundles of herbs in many colors hang from the beams, and ivy grows along the walls. A work table with a stone mortar, candles, cut lavender and old books stands by the window, with a stool. Shelves are full of glass jars, bottles and clay pots. A narrow bed with a striped brown blanket is at the back, a round-arched stone fireplace with a cauldron is on the right. Light comes from a lantern, candles and the fire. At night the window is dark and Morwen sleeps.
+Location: At the Edge of Baum, with wooded hills behind it.
+In the story: Old Morwen lives here alone and makes potions and salves only from flowers brought to her. Lina comes every afternoon to sort herbs. Vale comes for the salve for Ember's wound, and wakes Morwen on the night Hanna gives birth.
+
+Name: Jarek's Shack
+Type: Setting
+Other Names: Jarek's shack, the smuggler's shack, the shack
+Sensory Description: From outside: a low shed of dark, weathered boards, with a crooked roof of loose planks that slopes down to the left and is covered with fallen leaves. The heavy plank door has iron hinges and a big padlock. An iron lantern hangs to the right of the door; it is lit at dusk. Barrels, crates, a coil of rope and a sack stand against the front, and firewood is stacked in an open bay on the left.
+Inside there is one dark, crowded room with a dirt floor. Bluish light shows through the gaps between the boards. One lantern hangs from a beam. Crates, barrels, wrapped parcels, sacks, furs, ropes, bottles and a bundle of arrows are piled up to the roof. A three-legged stool stands in the light. There is also a small round plank table, where Jarek sits and counts coins by a candle. A second door is at the back, and it creaks. The shack smells of smoke, untanned leather and wax. From inside one hears a dog bark, and then silence.
+Location: At the Edge of Baum, by the fence, with fir trees close behind it.
+In the story: Jarek the smuggler trades here in the evening and at night, never by day. Finn gives Vale the key. A visitor must sit on the stool and wait until Jarek is sure nobody followed him; then Jarek comes in by the back door. Here Finn puts his lock-picking tools on the table and tells Jarek he will not steal for him anymore.
+
+Name: The Old Fence
+Type: Setting
+Other Names: the old fence, the rotten fence, the fence
+Sensory Description: A long, old fence of gray, weathered boards with pointed tops, nailed to thick posts. It is about as tall as a man, but lower where it has sagged. The wood is rotten and cracked, and light shows through the gaps. One thick post, eaten by rot, leans to one side; another beam props up the fence. The wood cracks under a climber's weight. A muddy cart track with puddles runs along the village side. Around it are stones, orange bushes, dry grass and fallen maple-like leaves, and an autumn tree stands at the right end. Beyond the boards one sees dark, wooded hills. At night it is very dark and quiet, and voices carry far.
+Location: At the far end of the Edge of Baum, past the last houses. Beyond it lies the field with the great tree, and then the forest. The only gate of the village is somewhere else, far from here.
+In the story: The secret way out of the village. The orcs stand guard at the gate, not at this fence, but now and then a patrol passes on the road outside. Jarek leaves notes for Finn under a stone here. Roderick helps Vale over it to see where Edwin fell, they come back over it for the banner, and they leave this way for the Rift. Before that journey, Miriam says goodbye to them here with a half-covered lantern. Vale and Finn climb it at night with three pelts to pay Finn's debt to Jarek.
+
+Name: The Great Tree
+Type: Setting
+Other Names: the great tree, the tree in bloom, the battlefield
+Sensory Description: A huge, very old, living tree, alone in the middle of a wide, open field. The trunk is enormously thick and twisted, with deep, rough bark. Its roots spread like walls over the ground, with rocks and moss between them. One very thick branch, the lowest, grows out sideways, low enough for children to climb.
+Now, in autumn: the crown is wide and full of lobed, yellow-gold leaves that look orange at sunset. Some have fallen on the roots. The field around it is the old battlefield. In the tall, dry grass lie rusted swords, helmets and cracked, round shields with the golden outline of a diamond. The torn blue banner of the village, with a golden diamond, stands on a leaning wooden pole driven into the ground, until Roderick and Vale take it home. Behind the field is the dark line of the forest.
+Last spring, on the day of the battle: the tree was covered in white blossoms and the grass was green and full of flowers. The air smelled of spring. The blossoms fell on the fighting men like snow.
+In the old days, in summer, its leaves were green.
+Location: In the field beyond the Old Fence, a long walk through the grass, before the forest.
+In the story: As boys, Edwin and Roderick climbed it and hid in it. Edwin put the wedding ring on Miriam's finger under it. The men of Baum made their shield wall here, and twenty-three of them, Edwin among them, fell. Roderick brings Vale here at nightfall and tells him the truth. Vale takes home a sprig with three golden leaves for Miriam. On another night, under an almost full moon, they come back for the banner.
+
+Name: The Training Ground
+Type: Setting
+Other Names: the training ground, the training dummy
+Sensory Description: A small, round patch of bare, trampled earth, out of sight of the village. The rotten fence of pointed boards runs behind it, and wooded hills show above the boards. On the right are a big old tree stump with thick roots and a felled log lying in the grass. Around it are stones, dry grass, small white flowers and orange bushes. At first the place is empty. After Vale and Roderick build it, a training dummy stands in the middle: one thick post held by wooden wedges, a crossbar for arms, a body of straw tied with rope, and a round head of stitched sackcloth. Loose straw lies around its foot. The morning light is low and golden.
+Location: In a hidden corner of the Edge of Baum, along the Old Fence, where the orcs do not go.
+In the story: Roderick trains Vale here for three mornings, with a real one-handed sword. The dummy stays here afterward.
+
+Name: The Forest
+Type: Setting
+Other Names: the forest, the woods
+Sensory Description: An old, deep, dark forest. Tall, straight trunks of fir and pine stand close together, with orange and yellow leafy trees between them; oaks stand around the grassy clearings. Moss covers the roots and fallen logs, and ferns grow along the paths. A wide dirt path goes in from the edge, past an old wooden post with a sign carved in it; a narrower path branches off to the right. Pale rays of sunlight fall through the mist by day. There are deer trails, small streams with little waterfalls, and mud that keeps the tracks of wolves. In the morning the grass is wet with dew. By day one hears birds and leaves; at night crickets and an owl, and it is pitch-dark. Near the orcs' traps the birds are silent.
+Location: Beside Baum, outside the wall. It begins past the fields and past the field of the great tree. The forest also stretches north, toward the hills.
+In the story: The villagers get their firewood here, and Vale hunts and picks herbs. Wolves and boars live here. The orcs' hunters have hidden iron traps in it, marked with a skull. Here Vale meets Kaia and Ember, surrounded by wolves. On another evening wolves attack Vale while he picks evening primrose, rays of light drive them off, and he wakes at the edge of the forest inside a perfect circle of burned grass, with Brother Elian beside him. At night the forest is dangerous for people.
+
+Name: Kaia's Camp
+Type: Setting
+Other Names: Kaia's camp, Kaia's fire, the camp in the forest, the campsite, the base
+Sensory Description: A small, hidden clearing among very tall trees and big rocks covered in green moss. On the left, under a thick old tree with long claw marks in its bark, is an open tent of dark blue-gray cloth with a golden-brown edge, held up by rough wooden poles. Inside are a bed of thick furs, wooden chests, and a rolled blanket. An iron lantern hangs at the front, and a leather quiver full of arrows leans beside it. In the middle is the fire, in a ring of stones, with two rough log benches and a tree stump around it. Behind it, pelts and strips of meat dry on a wooden frame. On the right, at the foot of the rocks, is a bed of moss and dry grass where Ember sleeps. In front, on a flat stone, are a whetstone, a small tin, bits of leather and a blue cloth with a golden edge. One tree nearby has target rings cut into its bark. By day the sun comes down in rays and a little smoke rises. At night only the fire and the lantern give light, and one hears the fire, crickets and an owl. Things from the camp smell of smoke.
+Location: Deep in the forest, where the orcs never come. The wind blows from their side, so Ember smells them from far away.
+In the story: Kaia lives here with Ember. She brings Vale here after their first fight together. Vale and Kaia decide here to rise against the orcs. Finn is brought here first. Later he, Bram, Brother Elian and Roderick gather at this fire at night, and from here they set out for the gate at dawn.
+
+Name: The Great Road
+Type: Setting
+Other Names: the great road, the road to the capital
+Sensory Description: A long, pale dirt road that winds through wide, open fields and low hills, far into the distance. In the moonlight it looks white. In the story it is seen only at night, from a hill: the road is empty for hours, then a light appears at its far end, then dozens of torches in a line. Orcs with spears and axes walk beside heavy carts drawn by bison. On the carts are cages as big as houses, made of thick beams, iron bars and chains. The ground trembles, the carts creak, and smoke and dust glow orange in the torchlight.
+The hill: a slope with wild rose bushes, far enough from the road and the gate to hide on.
+Location: It starts at the village gate and runs west to the capital, about thirty days away on horseback.
+In the story: On this road the orcs' carts take away the village's wheat, iron and hides. One night Vale, Kaia and Ember hide on the hill and watch the convoy. In the cages are huge winged beasts in chains; To Vale and Kaia they are dragons. Ember, who has never feared anything alive, trembles.
+
+Name: The Orc Hunters' Camp
+Type: Setting
+Other Names: the hunters' camp, the orc hunters' camp
+Sensory Description: A rough camp in a muddy clearing, seen only on a dark, moonless night. A fire burns in the middle, and orcs sleep on the ground around it. To the left of the fire is a low tent of torn hides on poles, with animal skulls and spears, and barrels beside it. Farther left is a big woodpile under a small roof. In front, on the muddy track, stands a two-wheeled cart loaded with pelts. To the right of the fire is a gigantic old tree with thick roots; it is not the great tree of Baum. Two cages stand between its roots. They have thick wooden frames, bars, and iron padlocks. In the larger one are a gray she-wolf with yellow eyes and her two pups. A stream with bushes on its bank runs along the camp, and ferns grow all around. Guards walk around with torches and axes. It smells of wet fur and smoke.
+Location: At the edge of the forest, by the great road, one hour on foot east of Kaia's Camp.
+In the story: Five orcs trap animals here and train them for the siege of the capital by starving and beating them: three sleep, two stand guard. On a night without a moon, Kaia, Vale and Finn crawl in, Finn opens the locks, and the she-wolf and her pups go free. It is not the main orc camp, which is by the village gate.
+
+Name: The Road to the Rift
+Type: Setting
+Other Names: the road to the rift, the road north, the soldier's road, the burned bridge, the ruined stone gate, the standing stone
+Sensory Description: A journey on foot, three days north and three days back, through a wild, empty land in autumn colors. In order:
+The first night: Vale and Roderick climb the Old Fence on a cold, moonless night, pass the great tree, and circle around the back of the village through the forest. At first light they are deep in the woods.
+Day one: at noon they reach a wide, fast, gray river full of rocks and white foam. A big wooden bridge crossed it, but the orcs burned it. The middle is gone; the posts are black and broken, and one burned beam is left. They cross it tied together with a rope, and Vale's foot slips into the cold water. At sunset they enter a beech forest. They sleep there by a fire, under red leaves, and hear the river all night.
+Day two: a foggy morning. The path climbs through old, mossy oaks into the hills. By the road lies a dead dew doe, silver-white, with a black arrow in her side. In the afternoon the way becomes an old road paved with flat stones. It passes under a tall, ruined stone gate, an arch covered with moss and ivy, with broken walls and towers around it. No one knows who built it. They sleep beside it, inside the broken walls of an old house.
+Day three: a cold dawn with mist and no birds. The forest thins out: first beeches, then crooked pines, then bare rock. There is no road anymore. At noon, high among the rocks, they find the standing stone. It is gray, taller than two men, with strange signs carved in a line from top to bottom: diamonds, stars, a crescent. In the rock beside it are four claw marks, each as long and deep as a man's arm. They climb on along a stony ridge. The air gets colder, though the sun is shining. There is no wind and no sound. At sunset they reach the Rift, and they sleep among the rocks about a hundred paces from its edge.
+The way back: the standing stone, the ruined house, then cold rain in the hills and the stone gate again. On the sixth day they cross the burned beam once more, and this time Vale holds the rope for Roderick. At nightfall they climb the Old Fence.
+Location: North of Baum, beyond the great tree and the forest. Only the first part is known to Roderick; after that they follow the dead soldier's map.
+In the story: Roderick tells Vale about his life at the fires. At the stone gate, Vale recognizes the road from his dream.
+
+Name: The Rift
+Type: Setting
+Other Names: the rift, the ravine, the chasm
+Sensory Description: A huge, deep split in the earth, high among rocks, with snow-streaked mountains on the horizon. Its walls are steep, dark cliffs that drop out of sight; the bottom cannot be seen. White mist rises from it, and deep below there is a pale, blue-white light. An unnatural cold comes up from it. There is no wind, no bird and no sound. Around the edge are gray rocks, dry yellow grass and small trees with red leaves. At sunset the sky above it is red. At night its pale light can be seen from far off, like a wound in the dark.
+The next morning it is gone. In its place there is only a wide meadow of wet grass, white with frost, with a long strip of bare earth across it, like a wound that closed long ago. The rocks around it have not moved.
+Location: Three days on foot north of Baum, at the end of the soldier's map. The standing stone is a few hours before it.
+In the story: Vale first sees it in a dream, where the dead of Baum go down into it. Then he and Roderick find it. That night Vale walks to the edge in his sleep and steps into the air. Roderick catches his hand and pulls him up. They agree to tell no one, not even Miriam or Brother Elian.
+
+Name: The Arch of Black Stone
+Type: Setting
+Other Names: the arch of black stone, the gate of black stone, the black gate
+Sensory Description: At the very bottom of the Rift, in Vale's dream, stands a tall, rounded arch of black stone, many times taller than a man. It is covered with the same signs as the standing stone: diamonds, stars and crescents. A huge skull with empty eyes is carved at its top. Inside the arch is a silver mist that flows slowly, like water. All around are dark rock walls, sharp spikes of stone, and wet, black ground with puddles. The light is pale and silver, and there is no other color. The signs light up one by one, from the ground to the skull, and then the mist opens like a curtain. There is no sound at all until the Voice speaks. Vale thinks: "It's silence. A silence that listens." Behind the mist something enormous seems to breathe.
+Location: At the bottom of the Rift. Vale sees it only in his dream; nobody sees it awake.
+In the story: On the night at the Rift, Vale dreams that he floats down to the arch. A Voice he does not know calls him "Lightfinder" and tells him to go home, because his people need him. The gate opens and he takes a step toward it. At that moment Roderick's hand wakes him.
+
+Name: The Soldier's Papers
+Type: Item
+Other Names: the soldier's papers, the papers, the old papers, the soldier's map, the map
+Description: Three yellowed, stained sheets with torn edges, wrapped in oiled leather. First sheet: a pointed scale in pencil, drawn longer than the human hand sketched beside it, and a sword with a notched blade. Under them: "Neither sword nor fire left a scratch on it." Second sheet: a standing stone among trees, its angular markings copied in a column, and deep claw marks in rock. Third sheet: a map, with a red dashed line from Baum over a bridge, past a ruined stone arch, to a deep rift marked with a red X.
+In the story: They belonged to the soldier who rented Agnes's upstairs room, Roderick's friend from the Border Watch, who fell with the Twenty-Three. Vale finds them in a canvas backpack under the bed. Roderick knows the handwriting. The two of them follow the map to the rift, three days' walk north.
+
+Name: The Village Banner
+Type: Item
+Other Names: the village banner, the banner, the battle banner, the pride of the village
+Description: Dark blue cloth with a large diamond in its center. Only the outline of the diamond is embroidered, in thick gold thread; the inside is blue. Gold borders and gold tassels. On the battlefield it hangs from a rough wooden pole, torn in half and frayed, but the gold has not faded. After mending, a fine seam crosses the middle, with one small patch from Miriam's blue dress. The banner at the church is a different one.
+In the story: The village women sewed it the winter before the battle. Miriam embroidered the diamond with gold thread from her mother's coin necklace. Tobin carried it. When he fell, Roderick drove it into the ground by the great tree. Six months later Vale and Roderick bring it home. Miriam mends it and gives it to Roderick, who carries it in the uprising.
+
+Name: Edwin's Armor and Edwin's Sword
+Type: Item
+Other Names: Edwin's armor, Edwin's gear, his father's armor, Father's armor, the breastplate, Edwin's sword, his father's sword, Father's sword
+Description: Helm: worn steel with a nose guard, cheek plates, a gold diamond on the brow and a crest of blue bristles. Breastplate: steel edged in gold, a solid gold diamond on the chest, steel shoulder plates edged in gold, brown leather straps, worn over a quilted dark blue coat. A jagged crack runs down the middle, through the diamond. Leggings: steel shin and knee guards edged in gold. Sword: straight, double-edged, nicked blade, gold-tipped crossguard, dark blue grip, round pommel with a small gold diamond.
+In the story: Bram forged the breastplate. An orc's axe cracked it and killed Edwin. Roderick brought everything home with the body. Miriam hid it in the dowry chest under her bed, wrapped in white cloth, and later gives it to Vale. Bram and Vale hammer the crack shut; no trace of it remains. Vale wears everything on the morning of the uprising.
+
+Name: The Swords of the Fallen
+Type: Item
+Other Names: the swords of the fallen, the twenty-two swords, the chest of swords, Bram's chest
+Description: Twenty-two old swords laid side by side on a dark blue cloth. Brown leather grips, plain steel guards, stained blades. Some are snapped in half, others are jagged like a saw. Old blood is still on some of them. A faded girl's hair ribbon is tied to one hilt. They lie in a big wooden chest with iron bands and a padlock, by the bed in Bram's room above the smithy.
+In the story: Bram gathered them the day after the battle, before sunrise, and carried them home four at a time, in six trips. He cannot melt them down, give them to the orcs, or look at them anymore. He gives Vale the key. Twenty-three men fell, but Edwin's sword is missing: Bram does not know that Miriam has it. The swords become the Staff of the Twenty-Three.
+
+Name: The Staff of the Twenty-Three
+Type: Item
+Other Names: the staff, the Staff of the Twenty-Three
+Description: A straight staff as tall as a man. Black steel, with silver veins coiling around it from bottom to top. Under the head the silver opens into thin, pointed leaves. The head is a hollow steel diamond. In the hollow a small golden crystal floats and touches nothing. When it wakes, golden light climbs the silver veins.
+In the story: It is Brother Elian's idea. Bram forges it at night from the twenty-two swords, with Vale at the bellows. Under the church, Elian sets his crystal in it and gives it to Vale: "Twenty-two swords, for twenty-three men. And for the twenty-third, his son now holds it in his hand." Vale hides it in his chest at home. He raises it once, in the battle at the gate: the light blinds the orcs and lays a shield of light on each of his friends.
+
+Name: Brother Elian's Crystal
+Type: Item
+Other Names: Elian's crystal, the crystal, the golden crystal
+Description: A clear golden crystal the size of a fingernail, cut like a long diamond, pointed at the top and at the bottom. Elian keeps it in a small brown leather pouch on a cord around his neck, under his robe. When it is awake it glows gold, like an ember someone has gently blown on.
+In the story: It is one of the very rare small crystals born from the Heart of Light. With it, Elian says, his light is ten times stronger. Nobody in Baum knows he has it. He shows it to Vale in the chamber under the church. It begins to glow when Vale leans close; Elian closes his fingers over it and does not explain. Later he sets it in the head of the staff, where it stays.
+
+Name: Miriam's Wedding Ring
+Type: Item
+Other Names: the ring, the wedding ring, Miriam's ring, Mother's ring
+Description: A plain, thin gold band with no stone, scratched and worn smooth at the edges.
+In the story: Edwin put it on Miriam's finger under the great tree. His hands were covered in resin and shaking, and he said the ring was too thin for how much he loved her. She did not take it off even on the day of his burial. The Tax Collector pulls it off her finger in the kitchen, "for the Pit," and keeps it on his belt. He will not sell it: it must be won. Vale wins a fight in the Pit, the collector tosses him the ring, and Vale puts it back in his mother's palm.
+
+Name: Finn's Whistle
+Type: Item
+Other Names: the whistle, Finn's whistle, the bone whistle
+Description: A small, pale whistle carved from a goose bone, with one finger hole, a cut mouth and thin cracks, on a loop of brown twine. It hangs around Vale's neck, light as a feather. Its sound is thin, like a night bird's call. Finn says: "It makes a sound no bird in this forest makes."
+In the story: Finn made it himself. He gives it to Vale behind the tumbledown shed at the Edge, in front of his friends Pip, Ned and Wil. It is to be blown once, when too many orcs come at the same time. In the battle at the gate Vale blows it. Finn and the three boys rise from the rooftops and from behind the fences, shoot their arrows and vanish. Then Finn comes back and joins the fight with throwing knives.
+
+Name: Kaia's Glaive
+Type: Item
+Other Names: the glaive, Kaia's glaive
+Description: A throwing weapon, not a spear and not a pole. It is a flat, open ring with eight sides, made of thick dark gray forged iron. Four bronze points, shaped like small pyramids, stick out at the top, the bottom, the left and the right. The middle is empty. It has no shaft and no handle.
+In the story: Kaia carries it on her back. She throws it, often from Ember's back; it spins through the air, strikes and comes back to her hand. She sharpens it by the fire at her camp. In the Pit she fights with it on foot, hooded and masked, without Ember.
+
+Name: Bram's Family Hammer
+Type: Item
+Other Names: the family hammer, the Emberforge hammer, Bram's hammer
+Description: A heavy smith's hammer. The head is a square block of dark iron with worn edges. The handle is reddish-brown wood, polished by many palms, with leather wrapped near the end. The name EMBERFORGE is carved into the handle.
+In the story: It has passed from father to son for generations. The first of the family carved the name. Bram received it from his father at twenty-two, on an autumn evening. The day the orcs entered the village, the Tax Collector took it; since then Bram works with a borrowed hammer whose handle wobbles. The orcs hang it from a stake by the Pit, tied with a red rag, as a prize. Vale bets on himself, beats three waves of orcs and their Champion, and brings it home. Bram's first blow with it sounds clean, like a bell.
+
+Name: The King's Table
+Type: Item
+Other Names: the King's Table, Hagen's game, the board game
+Description: A board game about a siege. A square board of old brown oak, eleven squares by eleven, with a crown carved in the middle square and in each corner. The round pieces are carved: black attackers with an axe, pale defenders with a shield, and one pale king with a crown. There are twenty-four attackers, twelve defenders and the king. The king starts in the middle and must reach a corner. Pieces move in straight lines. A piece caught between two enemies is taken; the king must be surrounded on all four sides.
+In the story: Old Hagen learned it forty years ago in the garrison at Altaris. He plays outside the tavern door, for a few coins. As a boy, Edwin sat on the stool across from him. Hagen says: "Patience wins sieges."
+
+Name: The Blood Skulls
+Type: Organization
+Other Names: the Blood Skulls, the orcs
+Description: The orcs at war with the kingdom of Aldenor. Their chieftain is Gorvak; he is never seen in Baum. All orcs are Blood Skulls; they have no tribes. They are big, green-skinned and tusked. Their banner is dark red and ragged, with a dull yellow skull; the same skull is on their clothes and on the springs of their iron traps. Before the war no one had ever seen an orc. No one knows why they attacked. They cannot use the magic of light. Their shamans use the magic of nature: drums and songs that make the orcs swifter and stronger and call beasts to their aid. They number in the thousands and are gathering their armies toward Altaris, the capital.
+In the story: Last spring they took Baum. They spare the people because the village feeds their war. Behind the wall and the gate they have a camp, and the Pit, a fighting pit where they bet on blood. They keep a bet even when they keep no law. Carts leave along the great road with wheat, iron, hides and smoked meat. Their hunters fill the forest with traps and keep beasts in cages. One night a convoy passes toward the capital: carts drawn by bison, spearmen, torches, and huge caged beasts with leathery wings. To Vale and Kaia they are dragons. Gorvak wants them at the capital before the first snow. The fires in the camp grow from six to nine in one month. The orcs avoid the deep forest, because they fear what they have not seen.
+
+Name: The Circle of Light
+Type: Organization
+Other Names: the Circle of Light, the Circle
+Description: The association of the human mages of light, founded two hundred years ago by the most powerful mages, when the Heart of Light was found. It works with the Order of the Flame. It is not secret. It sends a priest-mage to every village, however small, to serve at the church. The powerful mages stay in the capital, near the Heart of Light, and people say that small villages get the youngest and the weakest. Arcon, the man who tried to corrupt the Heart twenty years ago, was a mage of the Circle.
+In the story: Brother Elian is the Circle's priest-mage in Baum. He lights candles, binds wounds, blesses the crops and names the fallen at every service. The village and the orcs believe he can barely light a candle. In truth he is powerful: his palms give a white and gold light that heals or burns, without any flame. He tells only Vale; Vale tells Bram, after Bram swears an oath. Vale asks why the Circle sent such a mage to Baum, and Elian answers: "...That I cannot tell you. Not yet."
+
+Name: The Order of the Flame
+Type: Organization
+Other Names: the Order of the Flame, the Order, the dragon riders
+Description: The dragon riders of the kingdom of Aldenor. Everyone has heard stories about them. They live at Caldrath, in the mountains to the north, and people say the gate of fire lies in those mountains. The Order searches for people who awaken. It still has riders, but their dragons are smaller than the primordial dragons. After ten years of war everything is counted, and the riders set out only when the need is great. A small village at the edge of the kingdom is not a great need.
+In the story: No rider comes to Baum in this chapter, and nobody in Baum has ever seen a dragon. Agnes misses the days when merchants from the capital told stories about the riders. The orc guard mocks the villagers: "Your dragons aren't coming anymore." Roderick saw something once, in his last autumn in the Border Watch: dozens of winged shadows in clouds lit red and gold from inside, flying north, high up. They burned nothing. For years he called them firebirds. Now he believes they were the riders of the Order. He does not know why they all flew that night.
+
+Name: The Wild Wardens
+Type: Organization
+Other Names: the Wild Wardens, the Wardens, Kaia's people
+Description: Kaia's clan. They are humans. They protect the great forests and the animals in them and keep the balance: take what you need and let the forest grow back. They hunt with the bow and with patience, never with iron traps, and learn the bow before they learn to read. They live in small settlements of wooden houses at the edge of the great forests, each led by elders, and rarely come down to the villages, for salt and iron. Animals trust them. Every Warden has a companion that chose its human: a wolf, a lynx, a bear, a falcon. A saber-toothed tiger is the rarest. Kaia says: "It is not magic, Vale. It is trust." Whoever brings a cub home raises it alone. In the old tongue of the Wardens, "ember" means a coal that still glows. They send letters by falcon, and never for good news.
+In the story: Kaia is the only Warden near Baum. A falcon brings her a letter from home: the far forests have gone silent. The Wardens have found dead deer, wolves and birds, without a single wound, and the bodies do not rot. All Wardens are called home. Nobody knows what killed the animals. Kaia thinks for two days, stays to help the forest by Baum, and sends the falcon back with her answer.
+
+Name: The Border Watch
+Type: Organization
+Other Names: the Border Watch, the Watch
+Description: The guards of the kingdom's edge: a handful of men in stone towers and small garrisons in the mountains by Baum, facing the Red Steppes. They are not the king's army and not the Order of the Flame. They guard roads, catch horse thieves and watch the steppe. They wear round steel helmets, mail and dark blue tunics edged in gold, and carry spears. Their banners are blue with the golden diamond. When the war began, ten years ago, the men of the Watch were scattered through the main army.
+In the story: Roderick was taken there at fourteen, because the family land was for Edwin, the elder. He took the oath at sixteen and stood watch for twenty winters. His friend, the soldier with the papers, served with him. One year before the war, a riderless horse came to their gate at dawn. In the neighboring garrison they found fourteen men and all the horses dead, each in his place: one at the table with the spoon at his mouth, one on the stairs with a bucket. No wounds. Their eyes were open and turned east, toward the steppe. It smelled of brimstone and iron. For three days no crow and no fly touched them, and they did not rot. The captain had everything burned. Nobody ever found out what had happened. Roderick tells this to Vale, by the fire, for the first time in his life.
+
+Name: The Rats' Clan
+Type: Organization
+Other Names: the clan of the rats, the-many, the-ones-who-listen
+Description: Talking rats as big as dogs, with red eyes, that live under the ground. Some fight with their claws. Others spit acid that burns like fire and makes stone and earth smoke. They speak fast, repeat words, hiss "Ssss!" and call people "man-things." Everything known about the clan comes from what they say. They say the earth trembles in the deep and they feel it first. They say a Terror is coming, the Bone-Master, with his banner: the sky will turn black and the dead will climb out of their graves. Their clan has chosen to stand with him, because whoever stands with him lives. They despise the orcs: "Your orcs are small-small, man-thing."
+In the story: Vale fights three of them in Agnes's cellar and takes their words for nonsense. Later he and Finn find four of them digging at night at the graves of the Twenty-Three: "The Bone-Master wants the dead." The earth on Edwin's grave has already been dug away. Finn hears them speak too. In the battle at the gate they burst out of the ground by the wall and attack Vale and his friends; they say the Bone-Master told them to wait for the day the man-things rise. Nobody in Baum knows who the Bone-Master is, and this chapter does not answer it.
+
+Name: The Humans of Aldenor
+Type: People
+Other Names: the humans of Aldenor, the people of the kingdom
+Description: The humans live in the kingdom of Aldenor. Their king is Cedric, son of King Aldric; he rules from Altaris. They live in walled towns, castles and farming villages. By their law, the family land goes to the eldest son. They pay in coins. Their colors are blue and gold, and their sign is the golden diamond. Their magic is the magic of light, and only mages have it. Every village has a church with a priest-mage. They pray to God and speak of the Light: "May the Light guide you." A few people, very rarely, are born with the gift of dragons. Long ago they fought the wood elves over the elven forest and lost.
+In the story: Baum is a village of farmers: wheat fields, cows, a windmill, a smithy, a tavern, a market. It stayed far from the wars, so the men had old swords and no training. They know the wide world only from travelers' tales. Since the battle the village is mostly women, children and old people. The men who are left keep their eyes on the ground. During the chapter they slowly begin to look up.
+
+Name: The Huranii
+Type: People
+Other Names: the Huranii, a Huran
+Description: The people of the Red Steppes, east of the mountains. This is all that humans know about them. They are divided into tribes. They are larger and stronger than humans, yet gentler. They have no magic. From the border one could sometimes see their tents and the thin smoke of their hearths. They seldom came near, and when they did, they troubled no one. The enemies who came out of the steppe ten years ago were not the Huranii. They were the orcs, whom no one had ever seen before.
+In the story: No Huran appears in this chapter and nobody in Baum speaks about them. They are only named in the prologue. Their faces, skin and clothes are not described anywhere in it.
+
+Name: The Wood Elves
+Type: People
+Other Names: the wood elves, the elves
+Description: The people of Sylvareth, the great forest in the west. This is what humans know. The elves have an emperor. Two thousand years ago they found the first gate of dragons, the gate of air, deep in their forest, and told no one. When a human army marched into the heart of the forest, the elves answered with a dragon: Karzor, the primordial dragon of air, ridden by the first elf who had ever bonded with him. His scales were like bark, with leaves between them, and his horns like twisted boughs. Lightning fell from a clear sky and the humans fled. No human army has gone so deep since. The gate of air still belongs to the elves, and only they know the road to it.
+In the story: No elf appears in this chapter and nobody in Baum has met one. They are only named in the prologue.
+
+Name: The Orcs of the Blood Skulls
+Type: Creature
+Other Names: orc, orcs, the Crusher, the Crushers, the Axe Thrower, the Axe Throwers, the Drummer, the Drummers
+Description: An orc is taller and much wider than a man, with thick muscles. Olive-green skin, usually with scars. Broad flat nose, heavy brow, long pointed ears. Two big tusks and some smaller ones rise from the lower jaw. Many are bald; others have dark hair tied high at the back, with the sides of the head shaved, and sometimes a short beard. They wear brown leather, brown fur, rusty iron and dark red rags, one spiked iron shoulder plate, strings of fangs, and belts with a skull. The pale skull on dark red is their sign. Some wear closed boots; others have leather wraps that leave the toes bare. The ordinary orc fights with a big axe. The orcs of the convoy carry spears. They speak the language of the villagers in correct, rough sentences. Among themselves they also speak a tongue of their own, which Vale does not understand. Orcs cannot use the magic of light. People say that their shamans use the magic of nature and call the beasts; no shaman is seen in Baum.
+Three other kinds fight in the Pit and at the gate.
+The Crusher is the biggest. He wears a rusty iron helmet with spikes, a heavy spiked shoulder plate, iron and leather on the forearms, and closed boots. He carries a long two-handed mace whose head is an iron block with spikes. He strikes rarely and very hard.
+The Axe Thrower is lean and quick. He has a high black crest of hair tied with beads, the sides of the head shaved, a thin black beard, a dark red rag with a skull around the left arm, and small axes in his belt. He throws them from a distance.
+The Drummer is very fat, bald and bare-chested, with stripes of red paint on his head, face and arms. Two straps hold a big war drum at his belly. The drum has a pale skull on a splash of red paint on the skin, and fangs and red rags around the rim. He beats it with two big bones. He never strikes anyone. He drums for one orc, and that orc hits harder.
+In the story: They have been at war with the kingdom for ten years. Before the war nobody knew that they existed, and nobody knows why they fight. Their chieftain is Gorvak, who is never seen in Chapter 1. There is no other kind of orc and no other group of orcs. They took Baum last spring, built the wall, and hold the gate and a camp with the Pit beyond it. Orc hunters keep a small camp in the forest and set iron traps marked with a skull. Orcs care about bets, love dice, and drink in the tavern without paying. At the uprising they come in waves: ordinary orcs, Axe Throwers, Drummers and Crushers, and at the end the Tax Collector. Most of them are killed. The few who are left flee.
+
+Name: The Wolves
+Type: Creature
+Other Names: wolf, wolves, the pack
+Description: Big gray wolves, larger than dogs. Dark gray fur on the back and on top of the head, light gray and cream on the belly, legs and face. A thick mane around the neck. Bushy gray tail with a dark tip. Yellow eyes. They hunt in packs of two to four. They circle first, heads low, without a sound, and then one leaps.
+In the story: They live in the forest near Baum. Kaia says they are hungry, and that the traps and the noisy hunting of the orcs drive them toward the village. Vale hunts them for meat and pelts; Miriam sews a thin gray cloak for Kaia from three pelts. Vale meets Kaia again when three wolves are circling her and her tiger, Ember, and he helps her. Later, at nightfall, Vale is alone in the forest picking evening primrose for Brother Elian. A pack surrounds him and bites his arm and his leg. Thin white-gold rays come from between the trees, the wolves' fur smokes where the light touches it, and they run. Vale wakes with his wounds closed and the grass burned in a perfect circle. Elian is there with glowing palms and says he saw no light. After that the wolves keep away from the burned circle.
+
+Name: The Black Wolf
+Type: Creature
+Other Names: the black wolf
+Description: A male wolf, bigger than all the others. His whole coat is black, with some dark gray on the face and legs. Thick black mane. Amber-yellow eyes. Black claws.
+In the story: He leads the wolves of the forest near Baum. Kaia asks Vale to hunt him with her. They meet in the afternoon at the edge of the forest. She warns Vale: "He hunts us as much as we hunt him." The black wolf comes with two gray wolves. Vale and Kaia, who rides Ember, kill him, and the pack scatters. After this hunt Kaia takes Vale to her hidden camp for the first time.
+
+Name: The Wild Boar
+Type: Creature
+Other Names: boar, boars, wild boar
+Description: A very big, heavy animal with coarse red-brown fur and a tall mane of stiff hair along the back. Long dark snout with scars. Two long curved ivory tusks turn upward, one on each side of the mouth. Small orange-brown eyes, pointed ears, dark cloven hooves, a thin tail with a tuft at the end. It lowers its head and charges.
+In the story: Boars live alone in the forest near Baum. An old boar "with tusks as big as sickles" puts a tusk into the thigh of Ember, Kaia's tiger, down to the bone. Ember kills it. Vale brings a salve from Old Morwen and holds Ember's head while Kaia treats the wound. Vale also hunts boars for three thick hides, because the bellows of Bram's forge are torn and the orcs take every hide in the village.
+
+Name: The Beasts in the Cages
+Type: Creature
+Other Names: the beasts in the cages, the caged beasts, the winged beasts
+Description: Huge scaled beasts with two legs and two wings. No front legs. The leathery wings are like a bat's: dark bones, orange-brown skin, one big hooked claw at the top and claws at the tips. A long neck and a long thin tail. Dark gray-green scales on the back and sides, pale yellowish plates on the throat and belly. Spines along the neck, the back and the tail, and long horns that point backward. Long jaws full of fangs. Yellow eyes. Each one stands alone in a cage as big as a house, made of thick wooden beams and iron bars, on a heavy cart pulled by a bison. It wears an iron collar and is chained at the neck, the wings and the legs. It does not struggle and makes no sound. Only its eyes follow the torches.
+In the story: Kaia hears two orcs say that a convoy will pass at night and that Gorvak wants the beasts at the capital before the first snow; with them, they say, the capital will fall in one night. Vale and Kaia ride around the village on Ember and hide on a hill under wild rose bushes, above the great road but far from it. When the torches come near, they crawl down through the bushes to the edge of the road. There, flat on their bellies, they see several cages pass, among torches and more orcs with spears than Vale has ever seen. Ember, who fears nothing that lives, trembles. To Kaia and Vale the beasts are dragons. They do not understand how orcs could have them, because dragons live beyond the portals and come only with riders of the Order. Nobody in Chapter 1 knows where the orcs got them.
+
+Name: The Wardens' Falcon
+Type: Creature
+Other Names: the falcon, the Wardens' falcon
+Description: A large falcon. Dark brown and gray-brown back and wings with lighter edges on the feathers, a pale cream breast with dark streaks and spots, a dark mark on the cheek below the eye. Dark hooked beak, strong yellowish feet with black talons. Yellow eyes. It carries a small roll of parchment tied to one leg with thin twine. It is thin from the long flight.
+In the story: The Wardens, Kaia's people, use falcons to send news. Kaia says they never send falcons with good news. The falcon circles down over her camp with a sharp cry and settles on her shoulder. The letter says that the far forests have gone silent, that animals lie dead without a wound and do not rot, and that all the Wardens are called home. The falcon stays with Kaia while she thinks for two days. She chooses to stay near Baum and sends the falcon back with her answer.
+
+Name: The She-Wolf and Her Pups
+Type: Creature
+Other Names: the she-wolf, her pups
+Description: A big female wolf with gray fur, dark on the back and lighter on the face, belly and legs, and yellow eyes. She has two small gray-brown pups with soft fur. She stands still and makes no sound when people come near.
+In the story: The orc hunters keep them locked in cages under a big tree, at their camp an hour east of Kaia's fire, at the edge of the forest by the great road. The cages are wood and iron, with iron padlocks. The orcs starve and beat them to turn them into beasts for the siege of the capital. Kaia has known the she-wolf since she was a pup. On a night without a moon Kaia, Finn and Vale creep into the camp past two guards and three sleeping orcs. Finn opens the locks with two thin wires. The she-wolf comes out first with one pup in her mouth; the second pup follows. She stops beside Kaia, sniffs her and disappears into the dark. Later Kaia says she went north.
+
+Name: The Dew Doe
+Type: Creature
+Other Names: the dew doe, dew does
+Description: A slender doe with a silver-white coat that shines softly. Instead of antlers she has on her brow two long plumes of bone, shaped like feathers and translucent as ice. Dark eyes and a dark nose. Vale's grandfather used to say that at night their coats shine like the moon through fog.
+In the story: Vale had never seen one, not even from far away. On the second day of the road to the rift, in the hills beyond the forest, he and Roderick find one dead at the edge of the road, on fallen autumn leaves. A black arrow with ragged, badly tied feathers is in her side. Orc hunters shot her for her pelt, and she ran until she fell. Vale and Roderick hide in the bushes, but no one comes. So they know that orcs have been in these hills.
+
+Name: The Firebirds
+Type: Creature
+Other Names: the firebirds
+Description: Nobody in the story has seen one up close. What Roderick saw were large shadows with wings, bigger than any bird, passing through heavy clouds at night. There were dozens, one after another. The clouds were lit from inside, red and then gold, and the shadows left trails of light behind them, like sparks.
+In the story: They appear only in a memory. Roderick tells it to Vale at the third campfire on the road to the rift. It happened in his last autumn in the Border Watch. A friend, the one who later left the old papers at the tavern, called him up to the tower of the garrison. The shadows flew north and burned nothing. For years Roderick told himself they were firebirds from his grandmother's stories. Now he thinks they were the dragons of the Order of the Flame with their riders, all sent somewhere at once. He does not know why.
+
+Name: What People Know of Dragons and the Otherworlds
+Type: Lore
+Other Names: dragons, the Otherworlds, the gates of dragons, the primordials
+Description: Dragons do not live in Aldaria. They live in worlds of their own, beyond gates; people call these worlds the Otherworlds. There are five primordial dragons, one for each power of nature: water, fire, earth, air and death. Each has its own world and its own gate somewhere in Aldaria. Humans know of only two gates: the gate of fire, which they guard, and the gate of air, which the wood elves guard. Only a very powerful mage can open a gate. Only people with the gift of dragons can pass; the others die. Nobody leaves a dragon world unless bonded with a dragon. The gift sleeps until the age of twenty-six and then awakens. With the lesser awakening you can speak with dragons and bond with a weaker one. The greater awakening is extremely rare: it allows a bond with a primordial, and such a rider lives about three hundred years. Rider and dragon speak mind to mind. When one dies, the other dies too; only the primordials are reborn, each in its own world. A dragon comes into this world only when its bonded rider calls it.
+In the story: In Baum all of this is a tale told by travelers. That is why the scale on the soldier's paper, and the winged beasts in the orcs' cages, make no sense to Vale: "Dragons don't live here. Everyone knows that." For most people nothing happens at twenty-six.
+
+Name: The Old King and the War
+Type: Lore
+Other Names: the old king, King Aldric, King Cedric, the war
+Description: What people know, by years, counted back from this autumn.
+About 2,000 years ago: the wood elves find the gate of air. Later they defeat a human army with the dragon Karzor.
+About 1,500 years ago: humans find the gate of fire.
+In the next thousand years: they learn what the gates are and who can pass.
+200 years ago: miners at Kor find the Heart of Light, a great crystal and the strongest magic of humankind. The Circle of Light is founded.
+20 years ago: Arcon, a powerful mage of the Circle, turns to necromancy, the forbidden magic, and tries to corrupt the Heart by force in the great library of Sol, in Altaris. King Aldric, bonded with Ardrax, the primordial dragon of fire, gives his life to stop him. People know that both the king and Arcon died that night. Ardrax died with the king and was reborn in the world of fire, without a rider. Aldric's son Cedric has reigned since then; he never awakened, and no one with the greater awakening has been found.
+10 years ago: the orcs come out of the steppe, pillage small villages at the border, and the war begins. Nobody knows why.
+Last spring: the war reaches Baum.
+In the story: The orc guard at the gate boasts that by winter the orcs will drink from the capital's wells. In Baum people know the war from late, half-told news.
+
+Name: The Battle at the Great Tree and the Twenty-Three
+Type: Lore
+Other Names: the battle, the battle at the great tree, the Twenty-Three, the fallen, Owen, Hal, Tobin, the Corwin brothers
+Description: Last spring, six months before the story, word came that the orcs were coming from the forest. The church bell rang and twenty-four men of Baum went out to the great tree in the field beyond the rotten fence. The tree was in white bloom. They had old swords, shields and the blue village banner. They made a shield wall and held it until midday. Owen fell first; a moment before, he had been laughing. Then Hal fell, and Tobin, and the two Corwin brothers, one while trying to lift the other, and the line broke. Edwin told his younger brother: "Run to the village, Roderick. Look after Miriam and the boy." Roderick obeyed. He is the only one who came back.
+The names the story gives: Edwin Lightfinder; Owen, Hanna's husband; Hal, an old man's son, Vale's age; Tobin, the miller's son, seventeen, who lied that he was eighteen and carried the banner; the two Corwin brothers; the soldier from Agnes's upstairs room, who has no name. The other sixteen are not named.
+The next day the village fell. The orcs let the people gather their dead, to frighten them. Roderick carried Edwin to the graveyard on his back. Twenty-three graves were dug there, at the Edge. Bram gathered the swords before sunrise.
+In the story: Roderick drinks and cannot look Miriam in the eye. He lights twenty-three candles at the church. Later the whole village mourns together, one evening in the tavern.
+
+Name: Life Under the Orcs
+Type: Lore
+Other Names: the tax, the occupation, the curfew
+Description: The tax: every week. The Lightfinder house pays fifty coins, on Sunday. The Tax Collector comes to the door between ten in the morning and eleven at night, or takes the money at his table by the gate. Whoever does not pay is written down as a debtor. The first time, the orcs take something from the house. The second time, the debtor is whipped at the post in the market, in front of everyone, and the next tax is double. After that, the whip again, and the most valuable thing in the house.
+What else they take: about half the wheat, iron counted piece by piece, hides, pelts, wax, tallow, ale and firewood.
+The wall and the gate: the orcs raised a wall of sharpened logs. The gate, on the west side, is closed to villagers. The orcs stand guard only there and patrol along the rest of the wall. Nobody stands guard at the rotten fence at the Edge.
+The curfew: late at night, from about eleven until five, orc patrols with torches fine anyone they catch on the lanes: ten coins, or a beating.
+Work: Farmer Issem and the field hands work until noon; the miller pays people to haul sacks; Bram sharpens the orcs' axes for nothing; Agnes serves them ale; the merchant sells at the market; Miriam sews.
+In the story: People lower their eyes, hide wax, iron and flour, and share bread behind closed doors. Whoever interferes risks a beating or a higher tax. In the afternoons the guards play dice at the gate, and in the evenings they bet on fights in the Pit.
+
+Name: The Golden Diamond
+Type: Lore
+Other Names: the golden diamond, the sign of the Light
+Description: The sign of the humans of Aldenor. It is a tall, narrow diamond, point up, in gold on blue. It has the shape of the small crystals that the Heart of Light very rarely gives birth to in sunlight. Such a crystal makes the magic of light much stronger, but few people ever see one. The sign alone has no magic; it gives people courage. On banners, robes and shields only the outline of the diamond is gold. On armor and the church window it is a full golden diamond.
+In the story: In Baum it is on the banner beside the church door, on the tall blue window above that door, on the altar cloth, on the blue front of Brother Elian's robe, on the village battle banner, on Edwin's helm, breastplate and sword, and on the shields that lie on the battlefield. Edwin really believed that it gave strength to whoever carried it. When Vale sees Elian's crystal, he recognizes the shape at once.
+
+Name: Aldenor and Its Places
+Type: Lore
+Other Names: Aldenor, Aldaria, Altaris, the capital, Kor, Caldrath, Sylvareth, the Red Steppes, the Wardpeaks, Solmar
+Description: Aldaria is the known world. Aldenor is the human kingdom in it.
+Altaris: the capital, in the middle of the kingdom, on a river island, inside round stone walls. The golden dome of the great library of Sol rises above it. The Heart of Light is kept there.
+Kor: the mine in the hills north of Altaris, where the Heart of Light was found.
+Caldrath: the city of the Order of the Flame and its dragons, high in the snowy mountains to the north.
+Sylvareth: the great forest of the wood elves, in the west.
+The Red Steppes: a wide land of red grass in the east, beyond the mountains. The Huranii live there, and the orcs came from there.
+The Wardpeaks: the mountains between Baum and the steppes. The garrisons of the Border Watch stood there.
+Solmar: the port in the southwest, where the great river meets the sea.
+Baum: a village at the eastern edge of the kingdom, under the Wardpeaks, on the great road.
+Distances: from Baum to Altaris, about thirty days on horseback along the great road. The orcs' carts are much slower. From Baum to the rift on the soldier's map, three days on foot, north.
+In the story: The whole chapter takes place in Baum and in the forests around it. Vale has never seen a city. Everything else is known from tales.

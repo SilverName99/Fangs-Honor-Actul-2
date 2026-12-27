@@ -1,0 +1,374 @@
+Name: Vale Lightfinder
+Other Names: Vale
+Pronouns: he/him
+Groups: Lightfinder Family, Villagers of Baum, The Uprising
+Physical Description: Vale is 25. He is tall, lean and strong, narrower in build than his uncle. His face is long and sharp, with high cheekbones, a straight nose, a square jaw and thick dark eyebrows. He is clean-shaven. His skin is fair, lightly tanned. His hair is very dark brown, almost black, thick and messy, and falls over his forehead and his right eye. His eyes are pale gray. Everyday clothes: a loose off-white linen shirt laced with a dark cord, sleeves rolled to the elbows; a worn dark brown wool vest with ragged skirts down to mid-thigh; two wide brown leather belts; a small leather pouch on his right hip; brown trousers; knee-high brown leather boots with folded tops. At the start he fights with his fists; later he uses a one-handed sword. On the six-day journey he adds a dark gray-brown hooded wool cloak with a ragged hem and a round bronze clasp, a backpack with a rolled blanket and a rope, and a round water flask.
+At the gate, at the end, he wears his father's mended armor: a steel helm with a nose guard, gold trim, a golden diamond on the brow and a dark blue crest; a steel breastplate with a golden diamond in the middle; gold-edged steel shoulder plates; a dark blue padded coat; steel forearm guards, brown leather gloves; steel leg armor with knee guards. He carries his father's sword and no shield.
+Personality: Kind, stubborn, modest, with a gentle humor. He helps people without asking for anything. He doubts himself and is often afraid, but he acts. He is ashamed that he kept his eyes on the ground when the Tax Collector walked by.
+Background: Son of Edwin and Miriam. He has always lived in Baum and has never been far from home. He works in the fields and at the mill, hunts in the forest, and earns the weekly tax for the orcs. He has known Kaia for a long time. His father died last spring, six months ago; he still dreams of him almost every night. He also has strange dreams he does not understand, and he talks in his sleep in a language nobody knows. In Chapter 1 he wins the trust of the village one person at a time, learns how his father died, leads the uprising that frees Baum, and kills the Tax Collector.
+Dialogue Style: Simple, warm, short sentences, with contractions. He says "Mother", "Uncle", "Father", "Master Bram", "Mistress Agnes", "Brother Elian", and "Granny" to Old Morwen. His thoughts are short, in the first person and present tense. Others call him "my boy" or "my dear" (Miriam), "lad" (Roderick, Old Hagen, Farmer Issem), "boy" (Bram, Old Morwen, Jarek), "Lightfinder" (Old Hagen, Jarek), "little man" or "human" (the Tax Collector), "human whelp" (the orc guard), "man-thing" (the rats).
+Real lines:
+"You're not alone, Uncle."
+"It isn't just a ring, Mother."
+"Listen to me. The orcs outnumber us. But they fight for a tax. We fight for our homes."
+
+Name: Miriam Lightfinder
+Other Names: Miriam, Mother, Vale's mother
+Pronouns: she/her
+Groups: Lightfinder Family, Villagers of Baum, The Widows
+Physical Description: Miriam looks between forty-five and fifty. She is slim. Her face is thin and tired, with high cheekbones, a straight nose, dark eyebrows and fine lines on the forehead and around the mouth. Her skin is lightly tanned. Her hair is very dark, almost black, with many gray streaks above the forehead and at the temples, parted in the middle and gathered at the nape; loose strands fall around her face. Her eyes are dark brown. Clothes: a headscarf patched from beige and brown cloth, tied at the nape, with long ragged ends; a beige linen blouse with rolled sleeves; a long dark brown wool dress, laced at the neckline, patched in shades of brown; a long, stained beige linen apron with a bib and a front pocket; a dark brown wool shawl with beige patches and ragged edges; worn brown leather ankle boots. Her wedding ring is a thin gold band.
+Personality: Warm, practical, stubborn, watchful. She shows love through food, sewing and bandages. She keeps her grief quiet. She is afraid of losing her son too. She thinks first of those who have less. She can admit that she was unfair.
+Background: Edwin asked her to marry him under the great tree, in autumn. The winter before the battle she and the other women sewed the village banner in her house; she embroidered its golden diamond with the gold thread from her mother's coin necklace. After Edwin died she washed and oiled his armor and hid it from the orcs in the dowry chest under her bed. For six months she was angry with Roderick because he came back and Edwin did not. She cooks morning and evening in the outdoor kitchen, sews at midday by the window in her room, goes to the market in the afternoon, and prays at the church on Saturday and Sunday mornings.
+In Chapter 1 the Tax Collector pulls the wedding ring off her finger and Vale wins it back. She invites Roderick to supper and forgives him, bakes bread for the widows, helps at the birth of Hanna's son, mends the banner with a patch from her blue dress, and gives Vale his father's armor. On the morning of the uprising Vale leaves without telling her.
+Dialogue Style: Calm, short, homely sentences, with contractions. She calls her son "Vale", "my dear" or "my boy" and speaks of Edwin as "your father". She gives gentle but firm orders. She calls the priest "Brother". Vale calls her "Mother"; everyone else says "Miriam", or "your mother" when they speak to Vale.
+Real lines:
+"Stubborn as your father... At least look after yourself, do you hear me?"
+"It isn't new. It has scars, like all of us. But it's whole."
+"You stubborn old fool. Just like him."
+
+Name: Roderick Lightfinder
+Other Names: Roderick, Uncle, Uncle Roderick, Vale's uncle
+Pronouns: he/him
+Groups: Lightfinder Family, Villagers of Baum, The Uprising
+Physical Description: Roderick is about forty-five but looks older. He is tall, broad-shouldered and strong. His face is tanned and deeply lined. A short, straight, pale scar runs down his forehead to his left eyebrow. His hair is short, curly, dark brown, gray at the temples. His beard is short and full, brown mixed with much gray. His eyes are gray. He always wears his old soldier's clothes: a quilted dark blue coat to mid-thigh with a high collar, worn golden-yellow trim, leather patches and a small golden four-pointed star on the right side of the chest; a brown leather strap with a big square buckle across the chest; a wide belt; leather bracers; dark gray-brown trousers; knee-high brown leather boots. At his left hip hangs a one-handed steel sword with a bronze-colored crossguard. Until he gives up drinking he keeps a flat flask in his coat. Outside the fence at night and on the journey he wears a dark gray-brown hooded wool cloak with a ragged hem; on the journey also a backpack with a rolled blanket and a small lantern.
+At Miriam's supper he wears a clean pale linen shirt, his beard shaved down to stubble. At the gate he carries the village banner in one hand and his sword in the other.
+Personality: Gruff, brave, loyal, with a bitter humor. A strict, good teacher. He is crushed by guilt because he ran, although his brother ordered him to.
+Background: Edwin's younger brother. At fourteen, after a year without rain, their father took him to the Border Watch, in the mountains near Baum, because the land went to the elder son. He stood watch for twenty winters and never saw a dragon up close. He missed Edwin's wedding, Vale's birth and his mother's death. Ten years ago the war began and he was moved into the main army. Three years ago he came home. Last spring, at the great tree, Edwin ordered him to run and look after Miriam and Vale. Afterwards he carried Edwin's body to the graveyard on his back. Since then he drinks at the tavern and avoids Miriam.
+In Chapter 1 he fights the orcs in the tavern with Vale, shows him where Edwin fell, trains him, stops drinking, and goes with him to the rift on the dead soldier's map, where he catches Vale by the hand at the edge. He fights at the gate.
+Dialogue Style: Short, rough soldier's sentences, with contractions. He calls Vale "lad" and Edwin "my brother" or, to Vale, "your father". Vale calls him "Uncle". Only his dead friend from the Border Watch called him "Rod". The orcs call him "old man".
+Real lines:
+"You hold a sword like a peasant, but you strike like a Lightfinder."
+"I left my brother here, in the middle of them, and I ran."
+"I've got you! I've got you, lad! Don't move!"
+
+Name: Edwin Lightfinder
+Other Names: Edwin, Father, Vale's father
+Pronouns: he/him
+Groups: Lightfinder Family, The Twenty-Three
+Physical Description: Dead before the story begins. He was about forty-seven, two years older than Roderick. He was strong and broad-shouldered, with a tanned, lined face, dark eyebrows, gray eyes and a short beard, dark mixed with much gray. In the battle he wore a steel helm with a nose guard, gold trim, a golden diamond on the brow and a dark blue crest; a steel breastplate with a golden diamond in the middle; gold-edged steel shoulder plates; a dark blue padded coat; brown leather bracers, no gloves; steel leg armor with knee guards. His sword has a dark blue grip and a small golden diamond on the round pommel. His shield was round, of dark blue wooden boards with a steel rim and the golden outline of a diamond. An orc's axe split the breastplate down the middle, straight through the diamond.
+In Vale's dream of the graveyard he is a green, see-through shadow in the split breastplate, half of his face whole, half rotted to the bone, and his eyes are blank and white.
+Personality: Brave, warm, stubborn, generous. He stepped in when someone weaker was picked on. As a boy he always climbed first and came down to help his brother up. He sang badly and loudly.
+Background: Roderick's elder brother; he kept the family land. He was trained to fight, but he was never sent to the army and never took part in a war before the battle at the great tree. He hauled sacks for the miller every autumn and taught Vale to hunt. Bram forged his breastplate. When Kaia first came to the village with her tiger cub and everyone else shut their doors, Edwin gave her water. Last spring, with the great tree in bloom, he and the men of Baum made a stand there against the orcs. When the line broke he sent Roderick home, stayed, and was killed. He is buried in the graveyard at the Edge, by the fence, under a wooden cross. In Chapter 1 he appears only in dreams and in what others tell.
+Dialogue Style: Heard only in memories and in one dream. Plain and short. To Roderick in the battle: "Run to the village, Roderick. Look after Miriam and the boy." To Roderick when he came home from the war: "Took you long enough." To Vale in the dream of the graveyard, in an old language: "Not yet, Vale. But it waits for you." Vale says "Father"; others say "Edwin" or, to Vale, "your father". Nobody else in the book is ever called "Father".
+
+Name: Kaia
+Other Names: the Huntress, the girl with the tiger
+Pronouns: she/her
+Groups: Wild Wardens, The Uprising
+Physical Description: She looks about twenty-five. Tall and athletic, a little shorter than Vale. Tanned skin, freckles, a thin old scar on her left cheek, a short stripe of ocher paint under her left eye. Brown eyes. Long, thick, dark brown hair with loose strands around the face, in one braid, usually over her left shoulder, with bronze beads and a dark blue feather. On a cord at her neck she wears a small curved fang, Ember's first baby fang. Her clothes: a sleeveless blue bodice with crossed brown leather straps, a wide leather belt, a blue skirt cut in long pointed panels with gold borders, steel shoulder plates with bronze edges, brown leather bracers and knee-high brown boots. Arms and thighs are bare.
+At the camp and on foot in the forest: no helm, and a long gray-brown cloak with a thick fur collar.
+When she rides Ember, hunts, scouts or fights: no fur cloak, and a steel helm that hides her hair and her whole face except the eyes, with a blue crown, a gold star-shaped ornament on the forehead and a long bright blue plume. On the night of the convoy she adds a thin, dark hooded cloak.
+Only in the orcs' Pit: on foot, without Ember, disguised in a thin gray-brown hooded cloak sewn by Miriam from wolf pelts, belted, below the knee, with a strip of cloth over her nose and mouth, and dark brown trousers. Her blue clothes and her shoulder plates do not show.
+Her weapon is the glaive. It is NOT a spear or a pole weapon. It is a flat open ring with eight straight sides, made of dark forged iron, about a foot and a half across, with four pointed bronze studs: top, bottom, left and right. She throws it; it bounces between up to three enemies and returns to her hand. She also has a yew bow and a knife.
+Personality: Direct, proud, watchful, patient. She teases Vale about his noisy steps. Warm with Ember, slower to trust people. She hates traps and cages. The orcs do not frighten her; the silent forests and the beasts in the cages do.
+Background: The Wild Wardens are people born with the gift of animals, who guard the great forests. She grew up in one of their settlements, wooden houses at the edge of a great forest, far from Baum. At nine she found Ember, a cub alone in a hollow at the roots of an oak, and raised him herself. When she first came down to Baum for salt, with the cub, everyone shut their doors except Vale's father, Edwin. Vale learns this only from her. She became a friend of the village and passed through from time to time. She and Vale have known each other for many years. In spring she saw smoke over the village, but came too late for the battle. Since then she has lived in a hidden camp in the forest.
+In Chapter 1 Vale helps her against three wolves; he does not recognize her in the helm, but she knows him at once. They hunt the black wolf, and she shows him her camp. A letter calls her home, but she stays. After they see the convoy with the winged beasts in the cages, she and Vale decide on the uprising, with her camp as its base. She teaches Vale to shoot and fights at the gate on Ember.
+Dialogue Style: She NEVER uses contractions: always "it is", "do not", "I am", "I will". Short, plain sentences about tracks, trees, weather and animals. No flattery. She calls Finn "thief". Vale calls her "Kaia". Bram calls her "the Huntress".
+Real lines:
+"I heard you from far off. You tread like a bear, Vale."
+"You do not need an army. You need a few good people who have nothing left to lose. And a place where the orcs do not set foot."
+"Stay close to one another. Whoever falls is lifted up. No one is left behind."
+
+Name: Ember
+Other Names: the tiger, the saber-toothed tiger
+Pronouns: he/him
+Groups: Wild Wardens, The Uprising
+Physical Description: A full-grown male saber-toothed tiger, as big as a horse. When he stands with his head up, it is level with a grown man's face. He can run with two people on his back. Bright orange fur with black stripes, cream-white muzzle, belly and paws, a long orange tail with black rings. A thick, spiky, DARK GREEN mane grows from his forehead to his shoulders; at night it can look black. Amber eyes. Two long curved ivory fangs hang below his chin even when his mouth is closed. He always wears a wide band of riveted steel above each of his four paws, even asleep.
+Only for riding, hunting and fighting he also wears a brown leather saddle with a rolled blanket behind it, wide leather straps across the chest with square steel buckles, a blue saddle cloth with gold borders and an eight-sided steel plate on the flank. There is no bit in his mouth. At the camp he usually lies by the fire without them.
+Personality: Calm, proud, lazy by the fire, always alert. He judges strangers by smell and by staring. With those he accepts he is gentle: he rubs his huge head against them. He has never feared anything alive, until he sees the beasts in the cages and trembles.
+Background: Kaia found him as a cub the size of a cat and raised him on goat's milk and meat she had chewed herself. They have not been apart for a single day since. The bond is trust, not magic. When the people of Baum first saw him, everyone shut their doors except Edwin, Vale's father.
+In Chapter 1 he fights the wolves, is wounded in the hind thigh by an old boar and is healed with Old Morwen's salve while Vale holds his head. He carries Kaia and Vale to see the convoy. He smells orcs from far off, which keeps the camp safe. He does not go into the Pit. He carries Kaia into the battle at the gate.
+Dialogue Style: He does not speak. He growls, purrs deeply, snorts, sneezes, twitches his ears and stares. What others say about him:
+"Each of us has a companion: a wolf, a lynx, a bear, a falcon. It is not magic, Vale. It is trust. And a saber-toothed tiger chooses its human very rarely." (Kaia)
+"That tiger, Vale... I swear it's following me with its eyes." (Finn)
+
+Name: Brother Elian
+Other Names: Elian, the priest, the village mage
+Pronouns: he/him
+Groups: Circle of Light, Villagers of Baum, The Uprising
+Physical Description: A young priest; he looks about thirty. Lean, about as tall as Vale. Long narrow face, light tanned skin, straight nose. Medium-brown, tousled, wavy hair down to the nape of his neck. Short stubble with a thin mustache, not a full beard. Light gray-blue eyes. He wears the same clothes in every scene: a long old robe of coarse pale beige wool, with a hood, very wide sleeves and a short second layer over the shoulders. All its edges are frayed, and it is mended with gray-brown patches and big visible stitches. Down the front hangs a narrow dark blue panel with a gold border and the outline of a small gold diamond on the chest. A cream linen collar shows under the robe. Rope belt with two tasseled ends. Worn brown leather boots. The hood is usually down when he talks with people, and up when he reads, burns incense or fights. Hidden under the robe, at his neck, he carries a small leather pouch. No weapon.
+Personality: Gentle, patient, careful with every word. He listens more than he speaks and hides more than he says. He lies to protect people, then asks for forgiveness. Brave in a quiet way: he takes a blow from the Tax Collector's club without a cry rather than give up his books. He admits that he is afraid.
+Background: The Circle of Light sends a mage to every village, and the priest is that mage. Elian came to Baum about two years before last spring's battle. He burns incense in the morning, reads on the church steps in the afternoon and sleeps on a church bench. He knows herbs and illnesses.
+What Vale knows BEFORE Elian takes him down to the chamber under the church (Part 3): like the whole village and the orcs, he believes Elian is a weak mage who can barely light a candle. Vale has seen strange signs, and Elian denied them: a sparrow with a broken wing flew from his palms after a flash of light; in the forest at night, burning rays drove wolves off Vale, who woke up healed beside Elian, inside a circle of burned grass.
+What Vale knows AFTER that: Elian is a powerful mage of the Circle, and he saved Vale in the forest. White and gold light comes straight out of his palms, without flame. He hides his power because the orcs would kill him and burn the village. In the pouch he keeps a golden crystal the size of a fingernail, from the Heart of Light, which makes his light ten times stronger. He does not tell Vale why the Circle sent him to Baum. Vale tells only Bram, who first swears to keep silent.
+In Chapter 1 he heals Finn's mother Marta, helps Roderick stop drinking, sets his crystal in the Staff of the Twenty-Three and gives the staff to Vale, and brings peace to the graves of the fallen. He joins the uprising and fights at the gate with healing and a shield of golden light.
+Dialogue Style: Calm, clear sentences, often with an image of light, candles or weather. Few contractions. He answers hard questions with half an answer or with silence. He says "Vale" often and calls Marta "madam". His blessing is "May the Light guide you." Vale calls him "Brother Elian"; in his thoughts and in moments of danger, "Elian". Miriam, Marta and Finn say "Brother". The Tax Collector says "priest" with contempt. Nobody ever calls him "Father".
+Real lines:
+"Like any village mage, Vale: I light candles, bind wounds and bless the crops." (before that scene)
+"I am not a novice. But a powerful mage in a village occupied by orcs is a dead mage. And a whole village pays for him." (in that scene)
+"One man alone, however powerful, does not free a village. A village frees itself."
+
+Name: Bram Emberforge
+Other Names: Bram, Master Bram, the blacksmith, the smith
+Pronouns: he/him
+Groups: Villagers of Baum, The Uprising
+Physical Description: Looks a little over fifty. A little shorter than Vale, but very wide and heavy, with a big belly, thick arms and thick fingers. Broad ruddy face with smudges of soot, heavy dark eyebrows, brown eyes. Curly reddish-brown hair, seen only at the nape and ears: he always wears a grayish-brown cloth tied over his head and knotted at the back. Long, full, rust-red beard with a wide gray patch on the chin, plaited at the end into one short braid held by a metal ring. Beige linen shirt with rolled sleeves, long dark brown leather apron with two buckled straps, brown wool trousers, heavy laced brown boots. A small hammer and tongs stand in the apron pocket; a ragged cloth hangs from the belt. At the anvil he uses a heavy hammer with a square steel head. In battle he swings a two-handed axe with two curved steel blades.
+Personality: Says little and works thoroughly. Gruff at first, warm to those who help him. He has a big belly laugh, not heard since the orcs came. He obeys the orcs so that the village will not pay for it, and he hates it. Shy with Agnes: he blushes to the tips of his ears.
+Background: He comes from an old family of smiths. Their hammer, with EMBERFORGE carved on the handle, passes from father to son; he received it at twenty-two, on an autumn evening, before he had a beard. He forged Edwin's breastplate and sharpened his sword every spring. The day after the battle, before sunrise, he carried home twenty-two swords of the fallen, four at a time, and locked them in a chest beside his bed, upstairs in the smithy. He could not find Edwin's sword. When the orcs entered the village, the Tax Collector took the family hammer; Bram now works with a borrowed one. For six months he has sharpened orc axes for free. In Chapter 1 Vale brings back his stolen iron, helps him sew new bellows and works in his place when he burns his right hand. Bram repairs Farmer Issem's plow and Agnes's barrels, gives Vale the key to the chest, swears silence on his father's anvil and forges the twenty-two swords into the Staff of the Twenty-Three. Vale wins the family hammer back in the Pit, and together they mend Edwin's breastplate. Bram fights in the uprising at the gate and survives.
+Dialogue Style: Short sentences about iron, fire and work. He calls Vale "boy". He calls Agnes "Mistress Agnes" until she makes him stop. He hides feelings behind practical remarks. Vale calls him "Master Bram".
+Real lines:
+"Speak quickly. Iron doesn't wait."
+"I've hammered iron all my life. And now I stand in front of twenty-two swords and don't know what to do with them."
+"Agnes says I should call her Agnes. No 'Mistress.' It's hard, boy. My tongue gets tangled."
+
+Name: Agnes
+Other Names: Mistress Agnes, the innkeeper
+Pronouns: she/her
+Groups: Villagers of Baum
+Physical Description: Looks between forty and fifty. Average height, sturdy and full-figured, with strong forearms. Round face, rosy cheeks, dark eyebrows, brown eyes. Thick wavy auburn hair with gray streaks running back from the forehead and temples, braided around the head and pinned in a knot at the back; curly strands always hang loose around her face. Cream linen blouse with a gathered neckline and full sleeves rolled to the elbow, dark brown dress laced at the front, beige underskirt showing at the hem, long cream linen apron with brown stains and one big pocket, brown leather ankle boots. A white cloth with red stripes hangs at her chest and another at her waist. She often carries mugs or a tray. No weapon.
+Personality: Warm, hospitable, teasing. She feeds people and waves away thanks. She hears everything that is said in the village. She fears the orcs but keeps the tavern open. She finds it hard to ask for help and does not want to shame anyone. Careful with money. Fond of Bram.
+Background: Her father taught her that good ale is made with steady hands; as boys, Edwin and Roderick chopped wood for him. The tavern is open from nine in the morning until two at night. Before the orcs people sang there every evening. Now they drink in silence, and the orcs drink without paying. The last lodger in her upstairs room, a soldier, fell with the Twenty-Three, and for six months she could not pack his things. Roderick has drunk on credit since the battle, and she never asked him for the money. In Chapter 1 an orc grabs her by the arm in the taproom, and Roderick and Vale fight the orcs. Vale clears the soldier's room and kills the giant rats in her cellar. They brew new ale together. When the barrel hoops burst, she sends Vale to Bram and pretends the idea is not hers. Roderick and Vale work off the debt, and she tears up the paper with his tally marks. She gathers the village for an evening in memory of the Twenty-Three. After the victory she brings Bram a mug of ale at his forge.
+Dialogue Style: Lively and motherly, with small jokes and exclamations. She calls Vale "Vale", sometimes "Vale Lightfinder" or "lad". She turns quiet and direct when she speaks of the dead. Vale and Finn call her "Mistress Agnes". The orcs shout "Innkeeper!" or "Woman!"
+Real lines:
+"Sit down, nobody bites here... except the ale, maybe."
+"The orcs drink, the villagers keep quiet, and I count the broken mugs. Same as every day."
+"No one has mourned the Twenty-Three together. Everyone mourned their own, behind a closed door."
+
+Name: Finn
+Other Names: the thief, the young thief
+Pronouns: he/him
+Groups: The Edge of Baum, Finn's Family, Finn's Friends, The Uprising
+Physical Description: Twenty-four years old, one year younger than Vale and about as tall. Lean and wiry, with strong forearms and cracked hands. Tanned skin. Brown, thick, wavy, uncombed hair that covers his ears and falls over his forehead. Brown eyes. Short brown stubble with a slightly thicker mustache; never a full beard. A small cut across the bridge of his nose and another on his left cheek. Torn, patched gray-brown clothes: a wide hooded wrap over his shoulders with frayed edges, holes and rust-colored stains, the hood usually down; a dark laced shirt; a tunic with sleeves rolled to the elbow and a ragged hem at mid-thigh; a knotted cloth belt with a small leather pouch; strips of brown cloth around his forearms and shins; dark brown trousers with holes; worn leather boots. He carries one polished knife with a leather-wrapped grip. His lock picks are thin wires, hooks and bent nails tied with twine, kept inside his shirt. In the fields he works in a pale linen shirt, without the wrap. In the stocks his head and both hands are locked in a heavy wooden board and he stands bent in the mud.
+Personality: Quick, clever, proud. He hides fear and shame behind jokes. Tender with Lina and his mother. Not used to being believed; he repays kindness with complete loyalty. He is afraid of the forest and of Ember, and goes to Kaia's camp anyway.
+Background: He grew up at the Edge. His father died of a severe illness when Lina was very small. The orcs took everything his family had on a tax day, his mother has been ill since last winter, and nobody would give him work. He stole the merchant's purse, with forty coins in it and nothing else, was caught and was locked in the stocks at the market. He and Vale are not friends before this. His secret: since last winter he has worked for Jarek the smuggler, carrying messages and goods along the path by the wall. Marta knows and says nothing; Lina does not know. In Chapter 1 Vale believes him and pays the merchant forty coins to free him. Finn finds day work with Farmer Issem, gives Vale the key to Jarek's shack, opens the collector's strongbox and the hunters' cages, quits Jarek, and gives Vale a whistle carved from a goose bone. In the battle at the gate he shoots a bow from hiding with Pip, Ned and Wil, then fights with throwing knives.
+Dialogue Style: Fast, short sentences, contractions, jokes that stop when something is serious. He calls Vale "Vale" (once "brother"), Marta "Mother", Lina "little one" and Elian "Brother". Marta calls him "Son", Jarek "boy" or "kid". The merchant calls him "thief", and so does Kaia, half in jest.
+Real lines:
+"Come to laugh too? Go on, everyone does."
+"Nobody's believed me till now. Nobody even asked."
+"I can't fight like you two. All I know is how to sneak around and open what's locked."
+
+Name: Marta
+Other Names: Finn's mother, Lina's mother, Mama
+Pronouns: she/her
+Groups: The Edge of Baum, Finn's Family
+Physical Description: Looks about fifty. Thin, with a long lined face and a gentle smile. Brown eyes. Wavy brown hair with wide gray streaks at the front, pinned in a loose bun; long curls hang beside her face. When she is well: a cream linen blouse, a dark brown laced bodice, a long patched brown skirt, a stained cream apron, brown leather boots, a small leather pouch, and a large wool shawl crossed over her chest, half rust-brown and half gray-brown. While she is ill: pale, in bed under a brown patched blanket, a folded cloth on her forehead.
+Personality: Gentle and dignified. She sees more than she says. When she is well she laughs easily and teases.
+Background: Mother of Finn and Lina. Her husband died of a severe illness when Lina was very small. She knew Edwin, Vale's father, who used to come to their house with his hands full, but she does not know Vale's face. She has coughed since last winter, with fever every evening, and Old Morwen's teas did not help. She knows that Finn works for Jarek and does not speak of it. In Chapter 1 Brother Elian comes one evening, gives her a tea of evening primrose and prays with his hand on her forehead. The coughing stops and she sleeps. The next day she is out of bed; after more tea the cough is gone for good.
+Dialogue Style: Warm, calm, short sentences. Weak and slow while ill, playful once healed. She calls Vale "Vale", Finn "Son" and Lina "my little one". Finn calls her "Mother", Lina "Mama", Brother Elian "madam".
+Real lines:
+"Finn is a good boy. It's just that people only see what he did, not why."
+"Thank you, Vale. Not for the food. For sitting at the table with us."
+"I raised a boy, Vale. I know what a fall looks like, and what a fist looks like."
+
+Name: Lina
+Other Names: Finn's little sister
+Pronouns: she/her
+Groups: The Edge of Baum, Finn's Family
+Physical Description: Seven years old; she turns eight during Chapter 1. Small and thin as a twig. Freckles, rosy cheeks, big brown eyes. Long, messy dark brown hair tied low at the back with a rust-brown cloth ribbon. A gray-brown wool top with a small hood, laced at the neck, with a rust-brown patch on one sleeve; a brown sash with a little pouch; a ragged gray-brown overskirt over a longer rust-brown skirt; worn brown leather boots. Her rag doll has button eyes, reddish-brown woolen hair and a rust-red dress. On her birthday she gets a blue silk ribbon for her hair.
+Personality: Curious, trusting, full of questions, almost always hungry. She believes her brother can do anything. She never asks for things she wants. She is afraid of orcs. She notices what adults try to hide.
+Background: Finn's little sister. Their father died of a severe illness when she was very small. In the afternoon she sorts herbs for Old Morwen, in exchange for teas for her mother. In Chapter 1 Miriam mends her torn doll and sews a round blue patch like a small shield on its shoulder; Lina names it Lady Knight Patch. Vale takes the hurt sparrow she found, Chirpy, to Brother Elian, and it flies again. She is the first to see small green lights in the graveyard at night. On her birthday Vale and Finn surprise her with a honey cake and the ribbon.
+Dialogue Style: A small child's speech: short sentences, questions, excitement, big claims. She says "Mama", "Finn", "Vale" and "Brother Elian". Finn calls her "little one", Marta "my little one".
+Real lines:
+"Is it true you're not scared of orcs? I am. I hide under the bed when they go by on the road."
+"I'm playing knights. I'm the knight, and the chickens are the orcs!"
+"Mama says they're fireflies. But fireflies don't sit on graves, Vale."
+
+Name: Pip
+Other Names:
+Pronouns: he/him
+Groups: Finn's Friends, The Edge of Baum, The Uprising
+Physical Description: A ragged teenage boy, younger than Finn. Stocky, with thick arms, big fists and a flattened nose. Curly dark brown hair. Dirty face and arms. A gray-brown shirt with torn sleeves, a worn brown vest, dark patched trousers that end at the shins, strips of cloth around his feet instead of shoes. In the ambush at the gate he wears a dark hood and shoots an old crooked bow.
+Personality: Practical and mocking. He pretends not to care, but what he asks for is for his family.
+Background: He grew up at the Edge with Finn and Ned. He has a mother and four younger brothers. Since the orcs came, they eat once a day, if they eat at all. He runs faster than any orc and can climb any wall. In Chapter 1 he asks Vale for three pieces of roast meat and three loaves before he will listen. In the battle at the gate, when Vale blows the whistle, he shoots at the orcs from hiding with Finn, Ned and Wil.
+Dialogue Style: Blunt, street-smart, short sentences. He calls his mother "Ma".
+Real lines:
+"The one who got you out of the stocks? My ma says he's a fool with a good heart."
+"My brothers ate meat three days running. Ma cried. Fine. I'm listening."
+
+Name: Ned
+Other Names:
+Pronouns: he/him
+Groups: Finn's Friends, The Edge of Baum, The Uprising
+Physical Description: A ragged teenage boy, younger than Finn. Tall and thin as a stick, with a long neck and a narrow, freckled, dirty face. Straight light brown hair to his ears, falling over his forehead. Pale blue eyes. He holds his chin high. A gray-brown shirt with torn sleeves under a worn brown vest, dark patched trousers that end at the shins; cloth strips around one foot, the other foot bare. In the ambush he wears a dark brown hooded wrap with the hood up. His bow is new and straight; the other boys' bows are old and crooked.
+Personality: Cheerful, boastful, in love with his bow.
+Background: He grew up at the Edge with Finn and Pip. He has been shooting since he was Lina's size, with a twig strung with twine. In Chapter 1 he asks Vale for a real bow and at least three arrows. Vale gets a yew bow and three arrows from Kaia, and Finn takes them to Ned. He teaches Finn to shoot. In the battle at the gate he shoots at the orcs from hiding.
+Dialogue Style: Lively; he brags, then corrects himself.
+Real lines:
+"I want a bow. A real one, not my twig tied with twine."
+"It shoots straight. I hit a crow from fifty paces. Well... nearly hit it."
+
+Name: Wil
+Other Names: the miller's youngest boy, Tobin's brother
+Pronouns: he/him
+Groups: Finn's Friends, The Uprising
+Physical Description: A ragged teenage boy, younger than his brother Tobin, who was seventeen when he died. The smallest of the three friends, thin, with short messy black hair and quick eyes under a frown. He cannot keep still for a moment. He has the same eyes as Tobin. Dirty face and arms. A gray-brown shirt with torn sleeves, a worn brown vest, dark patched trousers that end at the shins, strips of cloth around his feet instead of shoes. In the ambush at the gate he wears a dark hood and shoots an old crooked bow.
+Personality: Serious and stubborn. He has not laughed since Tobin died. He wants to strike back for his brother.
+Background: Son of the miller and younger brother of Tobin, the youngest of the Twenty-Three. Tobin lied and said he was eighteen so that the men would take him; he carried the village banner and fell at the great tree last spring. In Chapter 1 Wil refuses food and asks Vale to beat an orc in the Pit and bring him one of its teeth. Vale wins a fight in the Pit and pulls out a yellow tusk as long as a finger, and Finn takes it to Wil. In the battle at the gate, when Vale blows the whistle, Wil shoots first, as he promised Tobin.
+Dialogue Style: Short, hard sentences, no jokes.
+Real lines:
+"Tobin lied and said he was eighteen, so they'd take him with them to the tree. I don't need to lie."
+"And the tooth is real. I bit it, to check. It's real. When it starts, I shoot first. I promised Tobin."
+
+Name: Jarek
+Other Names: the smuggler
+Pronouns: he/him
+Groups: The Edge of Baum
+Physical Description: Looks a little over thirty. Broad shoulders. Tanned face, short brown stubble, a crooked half-smile. Tousled wavy brown hair falls over his forehead. A very dark gray-brown wool cloak with a deep hood and frayed edges, pinned with a round bronze clasp, the hood almost always up; a cream shirt; a brown leather vest crossed by straps with small pouches; buckled leather bracers; a wide belt; dark brown trousers; brown boots laced to the knee. A metal ring on one finger. A short sword in a leather scabbard at his left hip. The hilt of a knife shows among the straps on his chest.
+Personality: Dry, ironic, careful. He trusts nobody and does business with everybody. He is hard about debts, but he thinks Finn is too good for this trade.
+Background: He trades in goods that cannot be found at the market, such as scrap iron, arrows and potions, for coin or in trade. The orcs buy pelts from him. He comes to his shack only in the evening and at night, by the back door, after his visitor has waited alone for about half an hour. Finn has worked for him since last winter. In Chapter 1 Vale meets him with Finn's key. Vale and Finn bring him three wolf pelts, at night beyond the rotten fence, to pay for goods Finn lost. When Finn refuses to steal the merchant's strongbox and quits, Jarek lets him go and gives him back his tools.
+Dialogue Style: Few words, low and unhurried, mocking, with short rules and comparisons. He calls Vale "Lightfinder" or "boy".
+Real lines:
+"The orcs guard the gate, not the fence. And a fence, boy, is just a door nobody's opened yet."
+"One rule, Lightfinder: you were never here. You never saw me."
+"At least you've got a friend who keeps you straight. I never had one."
+
+Name: Old Morwen
+Other Names: Morwen, Granny, the herbwoman
+Pronouns: she/her
+Groups: The Edge of Baum
+Physical Description: Looks about seventy. Thin, with a deeply lined, sun-browned face and bony hands. Long silver-gray hair, wild around her face, in one thick braid over her shoulder, with a few small dried flowers in it, orange and pale. A big moss-green wool shawl with patches and ragged fringes, a dark brown dress over a cream skirt, a cream blouse with ruffled cuffs, a rope belt, brown laced boots. Tiny glass bottles, a cloth pouch and dried herbs hang on cords around her neck. She carries a leather satchel.
+Personality: Blunt, calm, amused, hard to surprise. She takes no money. She is never in a hurry, even at a hard birth.
+Background: The herbwoman of Baum; she also helps at births. She lives alone in a hut at the Edge, among dried herbs, and makes salves and potions from the flowers Vale brings her. She used to treat Edwin's skinned knuckles after fights in which he defended the weak. Kaia comes to her for salt and thread. She gave Marta teas all winter, without success. In Chapter 1 she makes the salve for Ember's wound. One night Vale brings her past an orc patrol to Hanna, and she and Miriam deliver the child, Owen.
+Dialogue Style: Short, sure sentences, dry humor, comparisons with herbs, wolves and weather. She calls Vale "young man", "boy" or "child". Vale calls her "Granny", as Edwin did. She often calls herself "old Morwen".
+Real lines:
+"I don't sell remedies, young man. Money heals no one."
+"When I was young, I brought children into the world in a winter of wolves. Orcs are just wolves that talk."
+"A Lightfinder, at this hour? Who died?"
+
+Name: Old Hagen
+Other Names: Hagen
+Pronouns: he/him
+Groups: Villagers of Baum
+Physical Description: Old, looks sixty-five to seventy, lean and upright. Long, tanned, deeply lined face, gray eyes. Wavy gray-white hair swept back to the collar. Gray-white beard cropped short, the way soldiers wear it. Worn dark blue quilted coat with a high collar, thick ochre-gold braided trim and brown patches on the sleeves, over a beige shirt. A brown leather strap with a square buckle crosses his chest. Dark brown trousers, tall soft brown leather boots. A pouch and a short sword in a leather scabbard hang from his belt.
+Personality: Patient, dry, observant, a little proud. He sees more than he says.
+Background: Forty years ago he served in the garrison at Altaris and learned the King's Table there. It is a board game: a king and his men in the middle are besieged by twice as many attackers, and the king must escape to a corner. From eleven in the morning until ten at night he sits at his own table outdoors, by the tavern door, with an empty stool across from him, and plays alone if nobody joins him. As a boy, Edwin sat on that stool, lost and frowned, until one day. In Chapter 1 Hagen teaches Vale the game. At the evening for the Twenty-Three he is the first to say their name as a toast.
+Dialogue Style: Slow, calm, dry. He speaks about the game and means the village. He calls Vale "lad" or "Lightfinder".
+Real lines:
+"Do you know why the king loses, lad? Because he runs too early. Patience wins sieges."
+"Patience comes hard to the Lightfinders. But it comes."
+"In my day, a village like this would have taken up pitchforks long ago. Now everyone just stares at the ground."
+
+Name: Farmer Issem
+Other Names: Issem, the farmer
+Pronouns: he/him
+Groups: Villagers of Baum
+Physical Description: Looks forty-five to fifty. Average height, lean and strong. Weathered tanned face with deep lines, brown eyes. Thick, wavy, untidy brown hair with a little gray. Short brown beard, gray on the chin. Beige linen shirt with rolled sleeves and a square brown patch on the right upper arm, open rough brown wool vest with wooden buttons, faded brick-red scarf knotted at the neck, patched gray-brown trousers tied below the knee, worn brown ankle boots. He pushes a wooden plow with an iron share by hand. He has no oxen.
+Personality: Hard-working, tired, decent, generous with the little he has. While the orcs are near he keeps his eyes on the furrow. He does not expect anyone to listen to him. He pays his debts.
+Background: He and his father before him worked with the same plow. He plows the wheat field from daybreak until noon with other villagers. Every week the orc patrol takes about half of the wheat. He keeps beehives behind the barn and has buried two honeycombs under the stable floor. Tobin, the miller's son, plowed with him for three summers. In Chapter 1 an orc spills his baskets, takes a sack of wheat and shoves him to the ground; Vale fights the orc and saves the wheat. Issem gives his hidden wax for free for the candles of the Twenty-Three and sells Vale honey for Agnes's ale. His plow breaks on a stone, and Bram and Vale repair it. He gives Finn paid work after Finn is freed.
+Dialogue Style: Plain and modest, about land, wheat and bees, with bitter humor. He calls Vale "lad" or "Vale".
+Real lines:
+"We work, same as always. The land doesn't ask who rules the village."
+"No plow, no plowing. No plowing, and come spring we'll have nothing to sow. And the orcs will still want their share."
+"Tell Roderick to light one for Tobin too. From me."
+
+Name: The Merchant
+Other Names: the merchant
+Pronouns: he/him
+Groups: Villagers of Baum
+Physical Description: Looks about fifty. Broad and fat, with a big belly and thick hairy forearms. Round reddish face, dark eyebrows, brown eyes. Almost bald on top, with dark brown curly hair at the sides and back. Short dark brown beard, half gray. Dark green wool shirt patched at the shoulder, over a beige linen shirt laced at the neck, sleeves rolled up. Brown leather apron with stitched repairs, two buckled straps and a leather belt. A small leather purse hangs from one apron strap.
+Personality: Thinks first of money and counts every coin. Suspicious and hard on thieves. He takes no side and keeps his eyes down when the orcs rob him.
+Background: He has a wooden stall with a patched beige and blue cloth roof in the market. He sells bread, apples, rope, twine and ribbons. The Tax Collector takes his goods without paying, and orc patrols knock his stall over for fun. He caught Finn with his purse of forty coins and had him locked in the stocks until the debt is paid. He does not believe that Finn's mother is sick. In Chapter 1 Vale pays him the forty coins and Finn goes free. Later he sells Vale a blue silk ribbon for Finn's little sister Lina. Near the end he hints that he would help against the orcs.
+Dialogue Style: Quick, businesslike, grumbling, full of prices. He calls Vale "Lightfinder", "young man" or "lad", and Finn "this thief".
+Real lines:
+"Forty coins. That's what was in the purse, and that's what I want back."
+"Stories! Every thief has a sick mother."
+"I'm a merchant, I don't get involved. But if something happens... I've got some rope in my cart. Just saying."
+
+Name: Hanna
+Other Names: Owen's widow, Owen's wife
+Pronouns: she/her
+Groups: Villagers of Baum, The Widows
+Physical Description: Looks in her twenties. Slim, and heavily pregnant when the story begins. Pale gentle face, dark eyebrows. Dark brown hair pinned in a loose low knot, with strands falling around her face; no headscarf. Long grayish-brown wool dress tied above the belly, paler apron with a frayed hem, thick black fringed shawl.
+Personality: Quiet and gentle. She does not want to be a burden. She is firm about one thing: her child will know his father's name.
+Background: Her husband Owen fell first in the battle last spring. He used to chop wood for the whole lane and wanted to make the baby a crib of cherry wood; only the plank is left, in the shed. Her house is the smallest on the lane. She does not know how Owen died; only Roderick knows. In Chapter 1 Vale brings her dry firewood from Miriam. Her son is born at night, a month early, with Old Morwen and Miriam beside her and Vale waiting on the doorstep. He is the first child born in Baum since the battle, and she names him Owen. At the evening for the Twenty-Three she holds the baby, sits next to Miriam and hears from Roderick how her husband fell.
+Dialogue Style: Soft, few words, unfinished sentences. She calls Vale by his name.
+Real lines:
+"Vale? Miriam sent you, didn't she? She shouldn't have..."
+"Owen. His name is Owen. Like his father."
+"And little Owen here will know his name. I'll teach him myself."
+
+Name: Ilse
+Other Names: the woman from the well
+Pronouns: she/her
+Groups: Villagers of Baum, The Widows
+Physical Description: Looks about forty. Upright, with a lean stern face, dry eyes and a frown. Dark brown hair tied in a knot at the nape under a brown striped headscarf. Dark brown patched dress with a worn apron, big dark brown shawl with ragged fringes. She keeps her arms crossed.
+Personality: Proud and blunt. She neither weeps nor says thank you, and she says aloud what the others only think.
+Background: A widow of the Twenty-Three; her husband's name is not told. She lives by the well. Her husband mended the Lightfinders' fence three times and never took a coin. In Chapter 1 Vale brings her a loaf baked by Miriam and himself, and later five logs of dry firewood. At the well, with the bread in her arms, she is the first person Vale hears in Baum speak out loud against the orcs. At the evening for the Twenty-Three she sits at the front with the other widows; afterward they meet once a week at the corner table in the tavern.
+Dialogue Style: Short, hard sentences. She uses Vale's full name.
+Real lines:
+"Bread. But bread won't bring him back to me."
+"I don't ask anyone for charity, Vale Lightfinder."
+
+Name: Greta
+Other Names: the widow with the two children
+Pronouns: she/her
+Groups: Villagers of Baum, The Widows
+Physical Description: Looks in her thirties. Thin, with a tired kind face. Dark brown hair under a dark gray-brown headscarf, dark patched dress, dark shawl. Two small children hold on to her skirt. The older has short brown hair and freckles. The younger is a boy of no more than four, with messy light brown hair and a long belted brown tunic.
+Personality: Shy and grateful.
+Background: A widow of the Twenty-Three; her husband's name is not told. He sang in the church choir. She and the children are often hungry and sleep in their clothes because of the cold. In Chapter 1 Vale brings her a loaf baked by Miriam and himself, and later five logs of dry firewood; her little boy puts the last log on the pile himself. At the evening for the Twenty-Three she sits at the front with the other widows; afterward they meet once a week at the corner table in the tavern.
+Dialogue Style: She opens the door only a little and asks shy questions; once she trusts, she speaks warmly.
+Real lines:
+"Is it real bread? The kind with a crust?"
+
+Name: The Tax Collector
+Other Names: the collector
+Pronouns: he/him
+Groups: Blood Skulls, Orcs at the Gate
+Physical Description: An orc, much taller than a man and very wide, with a thick belly and huge arms. He has to stoop under a low roof. Wrinkled, scarred olive-green skin, with an old scar down the middle of the forehead. Broad flat nose, heavy brow, long pointed ears with metal rings in them. Two big tusks and some smaller ones rise from the lower jaw. Long gray-brown hair pulled into a high tail at the back of the head, with thin braids beside the face. Short pointed gray-brown beard, tied at the tip. Brown eyes. He wears a ragged dark red tabard with a pale skull on the chest and on the back, over dark brown studded leather with a skirt of leather plates. One shoulder has an iron plate with three big spikes and brown fur under it. A heavy iron chain crosses his chest. His wide belt has a real skull as a buckle, a leather purse full of coins and a small wooden tag with tally marks. Leather bracers on the forearms, leather wraps up to the knee. His weapon is a long wooden club. Its thick head is bound with iron bands and set with iron spikes, and its handle is wrapped in leather. He carries it on his shoulder.
+Personality: Mocking, greedy and patient. He enjoys small humiliations. He keeps count of everything and remembers who did not pay. He respects a bet more than a law and keeps his word when he loses one. Bram says he does not fight fair. He believes that he let the village live and that it owes him.
+Background: He came into Baum with the orcs last spring, the day after the battle at the great tree. That day he went from house to house with a sack and took the Emberforge family hammer from Bram. Since then he collects a tax from every house, every week; the Lightfinder house pays fifty coins. In the morning he sits at the tax table in front of the gate. On Sunday he comes to Vale's house. In the afternoon he walks through the village and takes what he likes. In the evening he stands guard with a torch and runs the bets at the Pit. In Chapter 1 he takes Bram's hidden iron, hits Brother Elian in the stomach with the club while looking for his books, and pulls Miriam's wedding ring off her finger "for the Pit". Vale wins the ring back in the Pit, and later the hammer. On the morning of the uprising he comes out alone through the open gate, among his fallen orcs, and Vale kills him in the mud with Edwin's sword.
+Dialogue Style: Short, loud, mocking sentences in good grammar. He calls Vale "little man", sometimes "human". He calls Elian "priest", Agnes "woman" and his orcs "boys". With the orcs he also mutters in their own tongue. Vale and the villagers say "the collector"; to his face, "Collector".
+Real lines:
+"You've got three choices, human. You pay 60 coins. Or you beat my boys at dice, in the afternoon. Or you take it with your fists... from me."
+"Then it'll be the finest stake in the Pit."
+"Little man! Six months I let your village live. And this is how you thank me?"
+
+Name: The Orc Guard
+Other Names: the orc guard, the guard, the guard at the gate
+Pronouns: he/him
+Groups: Blood Skulls, Orcs at the Gate
+Physical Description: A huge orc with thick muscles, no belly, and a bare chest. He is completely bald and has no beard. Olive-green skin with many thin red scars. Broad flat nose, long pointed ears without rings. Two big curved tusks rise from the lower jaw. Brown eyes. On his right shoulder he has an iron plate with several long spikes, lined with thick dark brown fur. A leather strap with two buckles crosses his chest. Around his neck hangs a string of beads with big animal fangs. His wide belt has a skull as a buckle. Below it he wears a short skirt of torn brown leather with a long ragged dark red cloth in front. Leather wraps cover his forearms and his shins and leave his toes bare. His weapon is a big axe with one broad crescent blade, a spike on top and a leather-wrapped handle. At the gate he uses one with a handle as tall as his shoulder. The second guard, who plays dice with him in the afternoon, looks different: he has long dark brown hair tied high at the back with the sides of the head shaved, a short dark beard, armor and fur on both shoulders, and a spear.
+Personality: Bored, brutal, proud of the fear he sees. He laughs at his own jokes. He keeps his axe polished, is proud of it, and lays it on the table when he plays dice. He notices when people stop lowering their eyes. After Vale wins in the Pit he respects him a little.
+Background: He guards the gate, the main way out of the village. At noon he eats by the fire, in the afternoon he plays dice, in the evening he sharpens his axe by the fire, and at night he sleeps sitting against the wall and snores. On the morning of the uprising he sees Vale coming out of the mist, shouts and blows a big curved horn to call the camp. What happens to him after that is not told. Many orcs in Baum look like him: the two in the tavern, the patrols, the one who takes the farmers' wheat. They are other orcs.
+Dialogue Style: Short, rough, mocking. He growls "Hrr." He calls Vale "human whelp" or "whelp". His grammar is correct.
+Real lines:
+"What are you gawking at? The gate is closed. For you, always closed."
+"Gorvak says by winter we'll be drinking from your capital's wells. Then you'll have no king, no mages, no little golden diamonds left, hah!"
+"Hrr. You're the one from the Pit. You cost me two coins. Next time I'm betting on you, human whelp."
+
+Name: The Champion of the Pit
+Other Names: the Champion
+Pronouns: he/him
+Groups: Blood Skulls, Orcs of the Pit
+Physical Description: A giant orc of the kind called the Crusher, but taller and wider than the others of his kind. His skin and armor look darker, with a reddish shade. Big tusks and pointed ears. He wears a rusty iron helmet covered in spikes, a string of fangs on a bare scarred chest, one iron shoulder plate with long spikes over brown fur, a belt with a skull, a skirt of leather plates with a dark red cloth marked with a pale skull, and heavy closed boots. He fights with a long two-handed mace. Its head is a big iron block with spikes.
+Personality: Nothing is told about it. He only fights.
+Background: He is the last opponent in the hardest fight of the Pit, after three waves of orcs. The orcs on the rim bet on him. The collector says that the last man who tried this fight came out "in two buckets". Among the orcs, whoever brings the Champion down is given a name. In Chapter 1 Vale fights him in the evening, by torchlight, with a bet: if Vale is still standing at the end, the Emberforge hammer is his. Vale and those who fight beside him bring the Champion down.
+Dialogue Style: He has no lines. The others talk about him.
+"On Hard? Three waves, little man, and the Champion at the end. The last man who went in on Hard came out in two buckets." (the Tax Collector)
+"You brought down the Champion. Among us, whoever does that is given a name. You don't have one yet. Yet." (the Orc Guard, to Vale)
+
+Name: The Clawed Rat
+Other Names: the rat, the rats, the clawed rats
+Pronouns: it/its; they/them for the group
+Groups: The Rats' Clan
+Physical Description: A rat the size of a dog. It moves on all fours, low to the ground, and can rise on its hind legs to strike. Rough gray-brown fur, with long stiff hair standing up along the neck and back. Long head, pinkish nose and whiskers, big torn pink ears, a web of red lines on the bare skin of the forehead. Reddish eyes. Long yellowish front teeth. Long bald pink-brown tail with rings. Hands almost like a man's, with long black curved claws, like a mole's. It wears rags of torn purple cloth held by brown leather straps, dirty bandages around the forearms, and fangs and a small animal skull hanging from its collar.
+Personality: Boastful, spiteful and nervous. Brave in a group. Afraid of fire.
+Background: The rats live under the ground and come up out of the earth without leaving a hole. They say they feel the earth tremble before anyone else. They serve someone they call the Bone-Master; nobody in Baum knows who that is. In Chapter 1 two clawed rats and one spitting rat are in the cellar of Agnes's tavern, where Vale fights them. At night two clawed rats and two spitting rats dig at the graves of the Twenty-Three, and Vale and Finn drive them away. At the uprising they come out of the ground by the wall and attack too.
+Dialogue Style: Fast and squeaky. They hiss "Ssss!", say many words twice and end with "yes-yes". They call people "man-thing".
+Real lines:
+"Dig-dig! Deeper, yes-yes! The Bone-Master wants the dead. All of them, all twenty-three!"
+"Your orcs are small-small, man-thing. Small tax, small wall! Think hard about whose side you're on when it comes. Think-think!"
+
+Name: The Spitting Rat
+Other Names: the rat, the rats, the spitting rats
+Pronouns: it/its; they/them for the group
+Groups: The Rats' Clan
+Physical Description: A rat the size of a dog, thinner than the clawed kind. It usually stands hunched on its hind legs, with its hands hanging in front. Very long neck. Under the jaw hangs a big swollen pouch of thin skin with veins; the spit inside glows golden yellow, brighter just before it spits. Dark brown fur, thin on the arms and legs, where the pink skin shows. Long narrow head, whiskers, big torn pink ears. Pale, whitish eyes without a visible pupil. Thin sharp teeth, always dripping. Long bald tail. Black claws, shorter than those of the clawed kind. It wears a torn purple cloak, brown leather straps, and a collar with a small skull and fangs.
+Personality: Boastful and threatening. It talks more than the clawed kind about what is coming. It stays behind the others and spits from a distance.
+Background: Its spit burns like fire, smokes on stone and earth, and poisons the blood; Old Morwen makes an antidote. In the cellar the spit is yellow. At the graveyard at night it is green. In Chapter 1 one spitting rat is in the cellar of Agnes's tavern, two are at the graves of the Twenty-Three, one of them with a lantern in its teeth, and more come out of the ground at the uprising. They tell Vale that a "Terror" is coming, that the Bone-Master wakes the dead, and that he must think about whose side he is on. Vale tells Agnes about the rats, but not that they talked.
+Dialogue Style: The same as the clawed kind: fast, squeaky, words said twice, "yes-yes", "Ssss!", "man-thing".
+Real lines:
+"What are we? Ssss! We are the-many, the-ones-who-listen! You, man-things, you never listen. Eat-sleep, pay-pay the orcs, yes-yes!"
+"Ssss! Dead-things good! The dead don't eat, don't run, don't lie! The Bone-Master wakes them, yes-yes!"
+"The Bone-Master said: stay down, stay ready, for when the man-things rise. And the man-things rose, yes-yes!"
+
+Name: The Masked Woman
+Other Names: the masked woman, the stranger, the woman in black
+Pronouns: she/her
+Groups:
+Physical Description: A woman dressed all in black, in close-fitting, well-made black leather. A black cloth covers her face. Only her eyes can be seen. They are light blue. Her age and her hair are not known. She has a knife, which nobody sees until she uses it.
+Personality: Calm, quick and sure of herself. She warns once, then acts. She does not hurry and does not explain.
+Background: Nobody in Baum has ever seen her. Nobody knows who she is, where she comes from or how she got into the village. In Chapter 1 she appears once, in the evening, in a lane between the houses. An orc is holding her by the wrist and asks who she is. She warns him. He shouts at her. A knife appears in her free hand. With one stroke she cuts off his hand, and with the second she opens his throat. Vale calls after her and asks her to wait. She turns and looks at him for a moment, without haste, as if weighing him. Then she walks away into the night. She says nothing to Vale. He does not learn anything about her in Chapter 1.
+Dialogue Style: One line in the whole of Chapter 1, said to the orc, without fear.
+Real lines:
+"Let go of me, or you'll be left without a hand."
