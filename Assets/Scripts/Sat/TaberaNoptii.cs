@@ -109,13 +109,15 @@ namespace FangsHonor.Sat
         Calatoria.LocDePopas m_Popas;   // the stop's name and rule for tonight (null = an ordinary camp)
         bool m_Dormit;
 
-        /// <summary>The camp over <paramref name="panza"/>, under the rest of the interface (at <paramref name="loc"/> among its children).</summary>
-        public static TaberaNoptii Arata(InterfataSat ui, int loc, string teren = null)
+        /// <summary>The camp on the interface's canvas, just over <paramref name="peste"/> (what it comes to cover: the sector's map; null: nothing, it is the
+        /// lowest) and under the rest of the interface. (By its place, not by a number: a mission's place shown from the book had come
+        /// under the map, and the camp was then put under the map too, with its names and its road over the fire.)</summary>
+        public static TaberaNoptii Arata(InterfataSat ui, Transform peste, string teren = null)
         {
             VremeaDrumului.Potriveste(TimpSat.Momentul);   // the night's own weather, before the camp looks whether it rains
             var root = Ui.Nou("Tabara", ui.Panza);
             Ui.Umple(root);
-            root.SetSiblingIndex(Mathf.Clamp(loc, 0, ui.Panza.childCount - 1));
+            root.SetSiblingIndex(peste != null ? peste.GetSiblingIndex() + 1 : 0);
             var t = root.gameObject.AddComponent<TaberaNoptii>();
             t.m_Ui = ui;
             t.m_Tema = ui.tema;

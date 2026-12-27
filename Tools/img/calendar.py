@@ -1,12 +1,12 @@
 """
 The calendar's pictures and words, from Surse/Interfata/calendar to Assets/Resources/Calendar (Tools/unity/CalendarBuilder.cs
 then sets how Unity reads them). Run it again after a changed picture or text:
-    python -X utf8 Tools/img/calendar.py [only the names that contain this]
+    python -X utf8 Tools/img/calendar.py [only the names that contain this | pagina: only the page]
 
 Surse/Interfata/calendar:  cronologie.json (the events), luni.json (the months), imagini/<id>.jpg (1600 x 900),
                            arta/ (the page, the months' drawings; pagina_calendar.json: where things stand on the page)
 Resources/Calendar:        cronologie.json, luni.json (only what the game reads), pagina.png, luni/<1..12>.png, mari/<id>.jpg
-                           (one at a time in memory), mici/<id>.jpg (the day's cell), sageata.png, sageata_an.png, romb.png
+                           (one at a time in memory), mici/<id>.jpg (the day's cell), sageata.png, romb.png
                            (cut from the interface's gilded pieces), foaie.mp3 (a leaf turned: the book's sound)
 """
 import json, os, shutil, sys
@@ -33,6 +33,31 @@ def umbra(im, raza=5, tarie=0.75):
     return s
 
 
+def cu_fir(im):
+    """The page with its bar of wood made a velvet groove for the thread of time (CalendarulJocului.Firul): the gilded leaves and the
+    left clasp are gone, the right one parts the Prologue from Act 1. All of it from the bar's own velvet and wood."""
+    sus, jos = 1319, 1496
+    petic = im.crop((772, sus, 864, jos))
+    lat = petic.width
+    banda = Image.new("RGBA", (im.width, jos - sus))
+    for i, x in enumerate(range(0, im.width, lat)):
+        banda.paste(petic if i % 2 == 0 else ImageOps.mirror(petic), (x, 0))
+    # (it comes out of the wood at the two ends of the bar, and stops at the clasp and at its shadow)
+    masca = Image.new("L", banda.size, 0)
+    px = masca.load()
+    for a, b, lin_a, lin_b in ((372, 1731, 80, 2), (1826, 2330, 2, 80)):
+        for x in range(a, b):
+            v = int(255 * min(1, (x - a) / lin_a, (b - x) / lin_b))
+            for y in range(masca.height):
+                px[x, y] = v
+    # (the leather strap over the left clasp and the page's gilded corners keep their ends)
+    for x in range(860, 1000):
+        for y in range(0, 7):
+            px[x, y] = 0
+    im.paste(banda, (0, sus), masca)   # (its edge too: the clasp hung lower than the wood)
+    return im
+
+
 def pe_patru(im, m=10):
     """With room for its shadow, both sides multiples of 4."""
     im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox())
@@ -47,7 +72,7 @@ for f in ("", "luni", "mari", "mici"):
 
 ev = json.load(open(S + "cronologie.json", encoding="utf-8"))
 ev.sort(key=lambda e: (e["an"], e["luna"], e["zi"]))   # (two on the same day keep the order they are written in)
-scrie("cronologie.json", {"evenimente": [{k: e[k] for k in ("id", "capitol", "an", "luna", "zi", "an_text", "titlu", "text") if e.get(k) is not None} for e in ev]})
+scrie("cronologie.json", {"evenimente": [{k: e[k] for k in ("id", "capitol", "an", "luna", "zi", "an_text", "popas", "titlu", "text") if e.get(k) is not None} for e in ev]})
 luni = json.load(open(S + "luni.json", encoding="utf-8"))
 scrie("luni.json", {"luni": [{"nume": l["nume"], "vorba": l["vorba"]} for l in luni]})
 
@@ -59,19 +84,16 @@ for e in ev:
     shutil.copyfile(sursa, D + "mari/" + e["id"] + ".jpg")
     ImageOps.fit(Image.open(sursa).convert("RGB"), MIC, Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.6, 60, 0)).save(D + "mici/" + e["id"] + ".jpg", quality=95)
     facut += 1
+if doar in ("", "pagina"):
+    cu_fir(Image.open(S + "arta/pagina_calendar.png").convert("RGBA")).save(D + "pagina.png")
 if not doar:
-    shutil.copyfile(S + "arta/pagina_calendar.png", D + "pagina.png")
     for l in luni:
         shutil.copyfile(S + l["desen"], D + f"luni/{l['luna']}.png")
     shutil.copyfile(R + "/Assets/Audio/Baum/efecte/pagina.mp3", D + "foaie.mp3")
-    # the head of the inventory's gilded arrow, once for a month, twice for a year
+    # the head of the inventory's gilded arrow
     v = Image.open(I + "Grupul/Dreapta.png").convert("RGBA")
     v = v.crop((v.width - 112, 0, v.width, v.height))
     umbra(pe_patru(v)).save(D + "sageata.png")
-    doi = Image.new("RGBA", (v.width + 52, v.height))
-    doi.alpha_composite(v, (0, 0))
-    doi.alpha_composite(v, (52, 0))
-    umbra(pe_patru(doi)).save(D + "sageata_an.png")
     # the diamond in the middle of the interface's ornament
     o = Image.open(I + "Panou/Ornament.png").convert("RGBA")
     m = o.width // 2

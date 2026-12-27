@@ -99,7 +99,7 @@ optiune=hangita|(Îi arătăm steagul de la pod.)||semn=trofeu_steag;fara=steag_
 # partea casei, iar în nopțile de după, 8 monede
 optiune=hangita|Rămânem peste noapte.||semn=pod_liber;fara=seara_satuc|semn=seara_satuc;vedere=han_sala;seara=han_gratis||
 optiune=hangita|Rămânem peste noapte. (8 monede)||monede=8;fara=pod_liber,seara_satuc|monede=-8;semn=seara_satuc;vedere=han_sala;seara=seara_satuc||
-optiune=hangita|Vrem să dormim aici, până dimineața. (8 monede)||monede=8;ora=7-6;semn=seara_satuc|monede=-8;somn|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
+optiune=hangita|Vrem să dormim aici, până dimineața. (8 monede)||monede=8;ora=7-6;semn=seara_satuc|monede=-8;somn;imagine=somn_taverna|Dormim în paturi adevărate. La trezire, rănile nu mai dor.|
 optiune=hangita|Ce știți de Colm, mesagerul?||semn=misiune:mesagerul;fara=stiu_plecarea|semn=stiu_plecarea|„A plecat după seceriș. A băut o cană de lapte acolo, la masa aia, și a zis că se întoarce până la prima brumă.” Clatină din cap. „Acum e brumă în fiecare dimineață. Mesagerii nu întârzie niciodată.”|hangita
 optiune=hangita|Ce se aude pe drumul mare?||||„Că nu mai vine nimeni dinspre apus. Negustorii ocolesc pe la nord, prin păduri. Iar noaptea câinii latră spre pădure, apoi tac.”|hangita
 optiune=hangita|La revedere.||||

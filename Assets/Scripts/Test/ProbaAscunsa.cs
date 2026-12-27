@@ -586,13 +586,18 @@ namespace FangsHonor.Test
                 yield return Captura("cartea_foaia");
                 yield return PanaCand(() => carte.Asezata, 5f);
                 int dupa = carte.Foaia;
-                yield return Clic("Harta");
+                bool semne = !Scris("Cuprins", true);   // (one button, on every leaf but the contents)
+                yield return Clic("Cuprins");
+                yield return PanaCand(() => carte.Asezata, 6f);
+                yield return Cadre(20);
+                semne |= carte.Foaia != 0 || FindObjectsByType<RectTransform>(FindObjectsSortMode.None).Any(r => r.name == "Buton Cuprins" && r.GetComponent<CanvasGroup>().alpha > 0f);
+                yield return Clic("Harta Aldenorului");
                 yield return Cadre(30);
                 yield return Captura("cartea_fuga");
                 yield return PanaCand(() => carte.Asezata, 6f);
                 yield return Cadre(20);
                 yield return Captura("cartea_harta");
-                Judeca("the book: an arrow, a bookmark", dupa != 1 ? $"the arrow turned to leaf {dupa}" : carte.Foaia != carte.Foi - 1 ? $"the map's bookmark led to leaf {carte.Foaia}" : null);
+                Judeca("the book: an arrow, „Cuprins”, a row of the contents", dupa != 1 ? $"the arrow turned to leaf {dupa}" : semne ? "„Cuprins” is not there, or stays on the contents" : carte.Foaia != carte.Foi - 1 ? $"the map's row led to leaf {carte.Foaia}" : null);
                 yield return Clic("Cuprins");
                 yield return PanaCand(() => carte.Asezata, 6f);
             }
@@ -622,6 +627,23 @@ namespace FangsHonor.Test
             yield return Cadre(90);
             yield return Captura("joc_nou");
             Judeca("a new game", m_Deschisa && PovesteaSat.Deschisa ? null : "Vale's first thoughts did not come");
+            // the talk taken back a line by the wheel, and on again by Space
+            if (PovesteaSat.Deschisa)
+            {
+                var mijloc = new Vector2(Screen.width, Screen.height) * 0.5f;
+                yield return Apasa(Key.Space);
+                yield return Cadre(10);
+                InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = mijloc, scroll = new Vector2(0f, 1f) });
+                yield return Cadre(2);
+                yield return Muta(mijloc);
+                yield return Cadre(20);
+                var vorba = FindAnyObjectByType<DialogSat>();
+                bool inapoi = vorba != null && vorba.InTrecut && Scris("citit", true);
+                yield return Captura("replica_trecuta");
+                yield return Apasa(Key.Space);
+                yield return Cadre(10);
+                Judeca("a line of a talk, looked at again", !inapoi ? "the wheel did not bring it back" : vorba.InTrecut || Scris("citit", true) ? "Space did not come back to the talk" : null);
+            }
             PovesteaSat.Inchide();
             var sat = SatNavigare.Instanta;
             if (sat == null) yield break;
@@ -790,7 +812,7 @@ namespace FangsHonor.Test
             yield return Cadre(30);
         }
 
-        // The village's own screens, by the mouse and the keys: someone under the mouse in the tavern's hall (the outline, his name),
+        // The village's own screens, by the mouse and the keys: someone under the mouse in the tavern's hall (only the outline),
         // the faces over a place, a way that is lit, the whole village while Tab is held, the bed's board, and the morning after; back
         // on the map at the end
         IEnumerator EcranulSatului(SatNavigare sat)
@@ -803,7 +825,7 @@ namespace FangsHonor.Test
             if (agnes != null) yield return Muta(sat.cam.WorldToScreenPoint(agnes.Margini.center));
             yield return Cadre(40);
             yield return Captura("sala_tavernei");
-            Judeca("someone in the village under the mouse", agnes == null ? "Agnes is not in the hall at 19:00" : !Scris("Agnes", true) ? "not her name beside her" : Scris("stai de vorbă") ? "more than her name" : agnes.straluciri.Count == 0 ? "she has no outline" : null);
+            Judeca("someone in the village under the mouse", agnes == null ? "Agnes is not in the hall at 19:00" : !agnes.Sub ? "the mouse is not on her" : Scris("Agnes") ? "her name is written" : agnes.straluciri.Count == 0 || agnes.straluciri[0].color.a < 0.5f ? "her outline is not lit" : null);
             yield return Fps("the tavern's hall");
 
             sat.Arata("harta");
@@ -837,6 +859,8 @@ namespace FangsHonor.Test
             yield return Cadre(60);
             yield return Captura("calendar_azi");
             bool azi = Scris("Brumărel 1112");
+            int popasuri = FindObjectsByType<RectTransform>(FindObjectsSortMode.None).Count(r => r.name.StartsWith("Popas "));
+            Judeca("the calendar's thread of time", popasuri == 14 ? null : $"{popasuri} stops on it, not 14");
             yield return Clic("Actul 1");
             yield return Cadre(60);
             yield return Captura("calendar_actul1");
@@ -880,11 +904,18 @@ namespace FangsHonor.Test
             yield return Cadre(60);
             sat.interfata.Actiune("@dormi");
             yield return Cadre(40);
+            var buton = FindObjectsByType<RectTransform>(FindObjectsSortMode.None).FirstOrDefault(r => r.name == "Buton Dormi până dimineața");
+            if (buton != null) yield return Muta(buton.TransformPoint(buton.rect.center));
+            yield return Cadre(10);
             yield return Captura("dormi");
-            Judeca("the bed", PanouMic.Deschis != null && Scris("până mâine, la 07:00") ? null : "its board did not open, or does not say until when");
-            yield return Clic("Dormi până dimineața");
+            Judeca("the bed", PanouMic.Deschis != null && Scris(", 07:00") && Scris("+") ? null : "its board did not open, or does not say when one wakes and what it heals");
+            yield return ClicPe(buton);
+            yield return Cadre(80);
+            yield return Captura("somnul");
+            bool doarme = ImagineaFaptei.Deschisa && FindObjectsByType<RawImage>(FindObjectsSortMode.None).Any(r => r.name == "Pictura" && r.texture != null && r.texture.name == "somn_casa_noapte");
             float pana = Time.realtimeSinceStartup + 12f;
-            while (mz.OraTotala < mz.OraTotalaTinta - 0.01f && Time.realtimeSinceStartup < pana) yield return null;
+            while ((ImagineaFaptei.Deschisa || mz.OraTotala < mz.OraTotalaTinta - 0.01f) && Time.realtimeSinceStartup < pana) yield return null;
+            Judeca("Vale asleep, over the whole screen", doarme ? null : "his picture did not come");
             yield return Cadre(60);
             yield return Captura("dimineata");
             Judeca("the morning after", Mathf.Abs(mz.Ora - 7f) > 0.1f ? "it is not seven" : InterfataSat.FereastraDeschisa ? "something opened by itself" : null);
@@ -910,6 +941,19 @@ namespace FangsHonor.Test
                 Judeca("the sector's map", "it did not open, or the hamlet has no name on it");
                 yield break;
             }
+            // (a mission's place shown from the book puts a layer under the map: the camp must still come over all of it)
+            yield return Apasa(Key.C);
+            yield return PanaCand(() => CarteaJocului.Deschisa, 5f);
+            yield return Cadre(40);
+            if (Scris("Arată pe hartă"))
+            {
+                yield return Clic("Arată pe hartă");
+                yield return Cadre(40);
+                yield return Apasa(Key.Escape);
+                yield return Cadre(30);
+            }
+            if (CarteaJocului.Deschisa) yield return Apasa(Key.Escape);
+            yield return Cadre(30);
             yield return ClicPe(nume);
             yield return Cadre(40);
             yield return Captura("foaia_drumului");
@@ -1054,6 +1098,9 @@ namespace FangsHonor.Test
                 yield break;
             }
             yield return Captura("tabara_rana");
+            var panza = SatNavigare.Instanta != null ? SatNavigare.Instanta.interfata.Panza : null;
+            var (strat, tabara) = (panza != null ? panza.Find("Harta sectorului") : null, panza != null ? panza.Find("Tabara") : null);
+            Judeca("the camp over the map", strat == null || tabara == null || strat.GetSiblingIndex() < tabara.GetSiblingIndex() ? null : "the map's names and road are drawn over it");
             Judeca("a heavy wound at the camp", Scris("cu rana grea") ? null : "nothing says that Vale cannot keep the watch");
             yield return ClicPe(om);
             yield return Cadre(30);

@@ -1067,7 +1067,7 @@ namespace FangsHonor.Sat
                     // dusk: the night's camp (the fire, the supper, the wounds, the stories), then the night passes
                     m_Replici.Taci();
                     yield return Oprirea.PanaSeara();
-                    var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, 1);
+                    var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, m_Strat);
                     while (!tab.Gata) yield return null;
                     if (mz != null && !tab.EDimineata)
                     {
@@ -1199,7 +1199,7 @@ namespace FangsHonor.Sat
                 if (bar != null)
                     while (PanouMic.Deschis != null) yield return null;
             }
-            else if (bar == null) ui?.Mesaj(p.spre.nume, string.Join(" ", randuri));
+            else if (bar == null) ui?.Mesaj(string.Join(" ", randuri));
             // at a closed barrier its own panel is the news (the garrison)
             if (bar != null) yield return LaBariera(bar);
         }
@@ -1290,7 +1290,7 @@ namespace FangsHonor.Sat
                 while (mz.OraSeMisca) yield return null;
             }
             s_NoapteaLa = b.nod;
-            var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, 1, b.teren);
+            var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, m_Strat, b.teren);
             while (!tab.Gata) yield return null;
             if (!tab.EDimineata) mz.AvanseazaOra(Calatoria.ZoriDupa(mz.OraTotala) - mz.OraTotala, secundeNoapte);
             while (mz.OraSeMisca) yield return null;

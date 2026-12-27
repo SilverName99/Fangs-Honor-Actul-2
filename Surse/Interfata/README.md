@@ -495,24 +495,27 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 
 - **Pagina** e desenul din `calendar/arta/pagina_calendar.png`; tot ce stă pe ea se măsoară în pixelii lui (`pagina_calendar.json`). O lună cu cinci săptămâni are căsuțe mai înalte decât una cu șase.
 - **Zilele**: cu întâmplări, pictura mică și un romb aurit (două sau trei în aceeași zi stau alături, fiecare cu clicul ei); azi, o bucată de catifea albastră cu numărul în aur; cele care vin, doar numărul, stins.
-- **Se umblă** cu săgețile de pe panglică (una: luna, două: anul), rotița (cu Shift: anul), tastele ← → și ↑ ↓ (ținute apăsat, merg mai departe), Home pentru azi. „Prologul” și „Actul 1” duc la prima lună a capitolului; apăsate din nou, la următoarea lui lună cu ceva în ea.
-- **Întâmplarea mare**: săgețile, rotița și ← → merg prin toate cele 50, de la prima poartă până azi; la închidere, calendarul rămâne pe luna ultimei văzute. Esc, clicul dreapta și clicul alături închid doar ce e deasupra.
+- **Firul timpului** (`Firul`, `Popas`), pe bara de lemn: un popas pentru fiecare lună cu întâmplări, făcut singur din `cronologie.json`, cu poza primei ei întâmplări și cu numele ei: „acum 2000 de ani” (`an_text`, fără „vreo”), numele lunii sau, unde e pus, `popas`; la capăt, „Azi”. Popasul lunii deschise e aprins. Plăcuțele „Prologul” și „Actul 1” duc la primul popas al capitolului.
+- **Se umblă** din popas în popas (`m_Luni`), niciodată pe o lună goală: săgețile de pe panglică, rotița, tastele ← → (ținute apăsat, merg mai departe), Home pentru azi.
+- **O lună cu o singură întâmplare** o arată mai mare și cu o lumină care respiră (`Lumineaza`); celelalte zile din prolog au doar lumina.
+- **Întâmplarea mare**: săgețile, rotița și ← → merg prin toate cele 50, de la prima poartă până azi; calendarul din spate vine după ele. Esc, clicul dreapta și clicul alături închid doar ce e deasupra.
 - **Anii vechi** nu au număr: titlul arată luna și, sub ea, „acum vreo 2000 de ani” (`an_text`).
 - **Memoria**: pictura mare e citită când se deschide și lăsată când se trece la alta; după închidere nu rămâne nimic.
 
-**De schimbat**: textele, zilele și pozele sunt în `calendar/` (`cronologie.json`, `luni.json`, `imagini/<id>.jpg`, 1600 × 900), apoi `Tools/img/calendar.py` și, pentru poze noi, `Tools/unity/CalendarBuilder.cs`. Un eveniment nou = un rând în `cronologie.json` și poza lui. Cum au fost alese zilele scrie în `_teste/revizie/calendar/CITESTE.md`.
+**De schimbat**: textele, zilele și pozele sunt în `calendar/` (`cronologie.json`, `luni.json`, `imagini/<id>.jpg`, 1600 × 900), apoi `Tools/img/calendar.py` (`pagina`: doar pagina, cu șanțul de catifea al firului) și, pentru poze noi, `Tools/unity/CalendarBuilder.cs`. Un eveniment nou = un rând în `cronologie.json` și poza lui. Cum au fost alese zilele scrie în `_teste/revizie/calendar/CITESTE.md`.
 
 ## Meniul nou, cartea de la „Joc nou” și filmulețele (decis de autor, 27 decembrie 2026; făcut în aceeași zi)
 
 - **Meniul** (`MeniuPornire.cs`) are măsurile din poza autorului: șase butoane pe două coloane. „Continuă” și „Încarcă joc” sunt stinse cât nu e nicio salvare. Tablele „Încarcă joc” (`IncarcaJoc.cs`) și „Galerie” (`Galeria.cs`) stau pe aceeași tablă agățată (`TablaMeniului.cs`).
 - **Galeria**: lista și titlurile sunt în `Assets/Resources/Evenimente/galerie.txt`. Ce s-a văzut se ține lângă salvări (`galerie.txt`, câte un nume pe rând); cine arată o pictură nouă cheamă `Galeria.Vazuta("nume")`. Se uită și la semnele `eveniment:` din călătoriile mai vechi.
 - **Cartea** e în `Assets/Scripts/Interfata/Cronica/`:
-  - `Cronica.cs`: cartea închisă din meniu, deschiderea, întoarcerea foilor, fuga, semnele de carte, tastele. Timpii sunt sus, PROVIZORII.
+  - `Cronica.cs`: cartea închisă din meniu, deschiderea, întoarcerea foilor, fuga, butonul „Cuprins”, tastele. Timpii sunt sus, PROVIZORII.
   - `TextulCartii.cs`: citește textele din `Assets/Resources/Cartea/ro` (și `en`). Un capitol = un fișier, în ordinea numelor; cum se scrie e în capul lui `0_carte.txt`. **Textul Actului 1 se pune în `2_actul1.txt`, sub fiecare `parte=`, fără cod.**
   - `PaginileCartii.cs`: împarte singură textul pe pagini (o parte nouă începe pe pagină nouă, afară de cazul când cea dinainte s-a terminat în prima treime) și le desenează.
   - `PozeleFoilor.cs`: fotografiază pagina, pe aceiași pixeli ca pe ecran, pentru foaia care se întoarce. De aceea nu se vede nicio trecere când o foaie pleacă sau se așază.
-  - `FoaieCarte.cs` și `Assets/Resources/Cartea/Foaia.shader`: foaia îndoită, cu față, spate și lumină; `UmbraFoilor.cs`: umbra ei pe pagini.
-- **Piesele cărții** le face `Tools/img/cartea_cronicii.py`, din desene care există: foile tăiate din `Cartea.png`, harta Aldenorului pe două foi, semnele de carte. Dacă se schimbă harta, se rulează din nou, apoi `MeniuBuilder.Build`.
+  - `FoaieCarte.cs` și `Assets/Resources/Cartea/Foaia.shader`: foaia îndoită, cu față, spate și lumină; `UmbraFoilor.cs`: umbra ei pe pagini. Prin hârtie nu se vede nimic, iar o foaie abia ridicată nu crește peste pagina ei.
+  - `ColtulFoii.cs`: colțul ridicat sub mouse. Pagina de dedesubt nu e atinsă: peste ea stau doar colțul răsucit și bucata de pagină de sub el (cel mult 121 × 128 de unități, sub ultimul rând). `ColtTest.Film` o filmează cadru cu cadru; în afara colțului, niciun pixel nu se schimbă.
+- **Piesele cărții** le face `Tools/img/cartea_cronicii.py`, din desene care există: foile tăiate din `Cartea.png`, harta Aldenorului pe două foi. Dacă se schimbă harta, se rulează din nou, apoi `MeniuBuilder.Build`.
 - **Filmulețele** (`FilmeInceput.cs`): `StreamingAssets/Filme/1_lupta.mp4`, apoi `2_osaryon.mp4`; merg și puse direct în jocul construit. Cum se pun: `CITESTE.txt` de acolo. Când e măcar unul, cartoanele negre nu mai vin (`CartoaneInceput.DoarNegrul`).
 - **Probe**: `_teste/revizie/unelte/unity/CronicaTest.cs` (`Film`, `Fps`, `Maimuta`, `Rotita`; `CalatoriiTest`, `FilmeTest`).
 
@@ -600,7 +603,10 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Vârful mănușii** se aprinde doar unde un clic ar face ceva. O piesă a interfeței al cărei clic nu face mereu ceva (o abilitate care nu se poate folosi, fundalul unei discuții cu răspunsuri) spune singură când: `LaMouse.poate`.
 - **Cine e unde** se socotește într-un singur loc, `CineEUnde.cs`: din orele oamenilor puși în vederi și din rândurile din `Surse/Baum/program.txt`: `p=` (ce face omul acolo), `cine=` (cine e și unde îi e fața), `lucru=` (ce e de făcut la un lucru). Prețurile și orele de lucru se iau din discuții, nu se scriu a doua oară.
 - **Discuția** (`DialogSat.Lista.cs`): răspunsurile care nu încap se derulează lângă bara subțire a Actului 1; ieșirea („La revedere.”, „Pleacă”) stă sub ele, mereu la vedere. O întrebare la care omul a răspuns deja e stinsă, iar la lucru și pe bancă scrie până când ține. Plăcuța de pe rama casetei (`DialogSat.Placuta.cs`) apare când o alegere costă monede sau ore.
-- **„Dormi”** (`InterfataSat.Dormi.cs`): fiecare buton spune până când și câtă viață dă; dedesubt, ziua în care te trezești și cât mai are convoiul. Cifrele sunt cele din `InterfataSat.Somn`.
+- **„Dormi”** (`InterfataSat.Dormi.cs`): pe butoane, doar cât; dedesubt, pentru cel de sub mouse, ziua și ora trezirii și inima cu cât reface celui mai rănit din grup (stinsă, cu +0, când nu lipsește nimic).
+- **Ce face Vale, pictat pe tot ecranul** (`Sat/ImagineaFaptei.cs`; autorul, 27 decembrie 2026): somnul, apa, pâinea, câmpul, vacile, moara. Orele trec pe cadran, care rămâne singur peste ea (`SemneleZilei.CeasulPe`); ce a adus stă jos, pe plăcuță; un clic grăbește. Pozele sunt cele din Actul 1, puse de `Tools/img/fapte.py` în `Assets/Resources/Fapte`, apoi `CalendarBuilder.Build`; se citesc la cerere și se lasă după. Într-o discuție le cheamă efectul `imagine=<nume>` (`DialogSat.Fapta`), iar la un lucru din casă, `@apa` și `@paine` (`InterfataSat.Fapte.cs`).
+- **Mesajele scurte** (`InterfataSat.Mesaj.cs`): un rând jos, pe mijloc (pe drum, deasupra benzii), vreo 3 secunde; clicul, Esc, o fereastră deschisă sau alt loc îl sting. Cardul de lângă mouse (`InterfataSat.Fisa.cs`) a rămas doar pentru ce se vede pe hartă și pe banda drumului și pleacă la aceleași lucruri, oricine l-ar fi pus.
+- **Straturile**: ce trebuie să acopere harta se pune după locul ei (`TaberaNoptii.Arata(ui, m_Strat)`), nu după un număr. „Arată pe hartă” din carte pune un strat sub hartă, iar tabăra, pusă „a doua de jos”, ajungea sub numele și drumul hărții.
 - **Rândul de sus** e pe plăcuțele de pergament ale Actului 1 (`Pergament.cs`). Sub cadran (`CeasZiNoapte.Ora.cs`), lângă ora de acum apare cea la care duce ce e sub mouse, iar la sosire urcă „+15 minute”. Cardul ceasului se scrie din nou la fiecare minut, cât stă mouse-ul pe el (`SemneleZilei.TineFisa`): pe drum, orele trec sub el.
 - **„Ziua de azi”** și așteptatul au ieșit (autorul, 27 decembrie 2026). Clicul pe ceas deschide calendarul (mai jos); nu cât se mișcă orele.
 - **Tot satul deodată** (`PrivireAnsamblu.cs`): cât ții apăsat Tab sau după un clic pe numele locului. Plăcuțele își caută singure locul, deci o clădire sau un om nou apar fără nimic în plus. Un loc fără oameni e stins și spune cine vine și când; ce e de făcut la un lucru vine din rândul lui `lucru=`.
@@ -685,6 +691,6 @@ A doua citire a ecranelor, tot pe 26 decembrie (`_teste/revizie/implementare/FIN
 
 Lista autorului, 27 decembrie 2026 (ce s-a schimbat e în `jocul_nou.md`, la „Interfața Actului 2”):
 
-- **Replicile trecute** (`DialogSat.Trecute.cs`): rotița în sus le deschide pe caseta discuției, înălțată cât cer ele; rotița în jos până la capăt, clicul, Esc, clicul dreapta sau Spațiu întorc exact unde erai. Butonul de deasupra ochiului se vede doar dacă ultima atingere a fost cu degetul.
+- **Replicile trecute** (`DialogSat.Trecute.cs`): fiecare replică ținută minte cu tot ce era pe ecran (`Clipa`) se desenează din nou, cu `Deseneaza`, fără să se petreacă nimic; rotița în sus merge câte una înapoi, rotița în jos, clicul, Spațiu sau Enter câte una înainte, Esc și clicul dreapta întorc dintr-odată exact unde erai. Butonul de deasupra ochiului se vede doar dacă ultima atingere a fost cu degetul.
 - **Ceața drumurilor** e desenată la 0.6 din cât scrie în `*_vreme.txt` (`MomentulZilei.k_CeataPeDrum`); a satului, cât scrie în `Surse/Baum/vreme.txt`.
 - Probele: `_teste/revizie/unelte/unity/Lista1Test.cs` (`A1.Fa`, gesturi cu mouse-ul și tastele adevărate).

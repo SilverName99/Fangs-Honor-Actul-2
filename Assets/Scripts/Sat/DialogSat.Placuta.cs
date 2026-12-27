@@ -44,6 +44,13 @@ namespace FangsHonor.Sat
         // of the choices just listed: whether they cost something
         void Costurile()
         {
+            if (InTrecut)
+            {
+                // (what he has now is not what he had then)
+                m_CostaBani = m_CostaOre = false;
+                if (m_PlacutaG != null) m_PlacutaG.alpha = 0f;
+                return;
+            }
             m_CostaBani = m_Alegeri.Any(a => Bani(a) > 0);
             m_CostaOre = m_Alegeri.Any(a => CineEUnde.Dureaza(a.efecte, a.spre, CineEUnde.Acum) > 0f);
             if (!m_CostaBani && !m_CostaOre) return;

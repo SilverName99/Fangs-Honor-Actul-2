@@ -128,13 +128,6 @@ namespace FangsHonor.Sat
         /// <summary>With no days left: nobody of ours has seen it, it is only what the count says.</summary>
         public const string AAjuns = "După socoteala zilelor, convoiul orcilor a ajuns la Altaris";
 
-        /// <summary>For whoever has just slept: how long it still has on that day.</summary>
-        public static string MaiAre(int ziua)
-        {
-            int z = Grupul.ZileConvoi(ziua);
-            return z > 0 ? $"Convoiul orcilor mai are cam {Zile(z)} până la Altaris" : AAjuns;
-        }
-
         // ---------------------------------------------------------------- its news, and the words on the road
 
         /// <summary>The news waiting to be read (null = none): a deed that has held it back first, then the step it has come
@@ -189,7 +182,7 @@ namespace FangsHonor.Sat
         {
             var mz = TimpSat.Momentul;
             var v = mz != null ? Veste(mz.Ziua) : null;
-            if (v == null || mz.OraSeMisca || Calatoria.Rezultat != null || Calatoria.Reluat || Rucsacul.DeLuat.Count > 0 || ui.AreMesaj || InterfataSat.FereastraDeschisa
+            if (v == null || mz.OraSeMisca || Calatoria.Rezultat != null || Calatoria.Reluat || Rucsacul.DeLuat.Count > 0 || InterfataSat.FereastraDeschisa
                 || PanouEveniment.Deschis || TaberaNoptii.Deschisa || VorbeleDrumului.InSchimb || Object.FindAnyObjectByType<LuptaPeRunde>() != null)
             {
                 s_Peste = -1f;

@@ -55,7 +55,7 @@ namespace FangsHonor.Sat
             }
             float zori = Calatoria.ZoriDupa(mz.OraTotala);
             Calatoria.TabaraLaCapat(nod);
-            var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, 1, teren);
+            var tab = TaberaNoptii.Arata(SatNavigare.Instanta.interfata, m_Strat, teren);
             while (!tab.Gata) yield return null;
             if (mz.OraTotala < zori - 0.01f) mz.AvanseazaOra(zori - mz.OraTotala, secundeNoapte);   // (if the camp itself did not show it passing)
             while (mz.OraSeMisca) yield return null;

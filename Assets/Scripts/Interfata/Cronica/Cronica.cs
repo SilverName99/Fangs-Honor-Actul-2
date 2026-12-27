@@ -13,8 +13,9 @@ namespace FangsHonor.Interfata
     /// The book of the start menu, "Cronica Aldariei" (asked by the author, 27 December 2026). Closed, it lies at the right of the
     /// table, as in Act 1. At "Joc nou" it slides to the middle and opens (by itself, or at a click): the title and the contents,
     /// the chapters (Resources/Cartea), and on the last leaf the map of Aldenor. The pages turn one at a time (a click on a page
-    /// or on its corner, the arrows, Page Up and Down, Space, the wheel); the contents and the bookmarks at the right, always in
-    /// sight, go straight to a chapter or a part, and then a sheaf of leaves runs past, one after another.
+    /// or on its corner, the arrows, Page Up and Down, Space, the wheel); „Cuprins”, at the top right, goes back to the contents
+    /// (the author, 27 December 2026: one button, no bookmarks sticking out), and a row of the contents to its chapter or part: a
+    /// sheaf of leaves runs past, one after another.
     /// <see cref="Porneste"/> begins, and tells when the reader is done ("Sari peste", "Începe povestea", "Închide").
     /// </summary>
     public class Cronica : MonoBehaviour
@@ -37,7 +38,7 @@ namespace FangsHonor.Interfata
         /// <summary>The book under way (null: there is none on the screen). Tests.</summary>
         public static Cronica Acum { get; private set; }
 
-        RectTransform m_Scena, m_Cadru, m_Statice, m_Zone, m_FoiSus, m_CopertaVie, m_Semne;
+        RectTransform m_Scena, m_Cadru, m_Statice, m_Zone, m_FoiSus, m_CopertaVie;
         Image m_Carte;
         CanvasGroup m_UmbraDeschisa;
         TMP_FontAsset m_Altfel;
@@ -47,7 +48,8 @@ namespace FangsHonor.Interfata
         PozeleFoilor m_Poze;
         UmbraFoilor m_Umbra;
         Texture m_MascaDreapta, m_MascaStanga;
-        RectTransform m_Buton;
+        RectTransform m_Buton, m_Cuprins;
+        CanvasGroup m_CuprinsG;
         TextMeshProUGUI m_ButonText;
         RectTransform m_VieStanga, m_VieDreapta;
         int m_CareStanga = -1, m_CareDreapta = -1;
@@ -55,8 +57,8 @@ namespace FangsHonor.Interfata
         class Zbor
         {
             public FoaieCarte foaie;
-            public float asteapta, durata, s, dela;
-            public bool asezata, fuga, colt;   // (colt: it goes on from a corner already lifted)
+            public float asteapta, durata, s, dela, colt;   // (colt: how much of its corner was lifted when it left)
+            public bool asezata, fuga;
         }
 
         readonly List<Zbor> m_Zbor = new List<Zbor>();
@@ -65,7 +67,7 @@ namespace FangsHonor.Interfata
         bool m_Deschisa, m_Pleaca, m_Recitire, m_Grabeste, m_LaColt;
         float m_Rotita, m_Ultima;
         Action m_Gata;
-        FoaieCarte m_Colt;          // the corner lifted under the mouse
+        ColtulFoii m_Colt;          // the corner lifted under the mouse
         float m_ColtCat;
         int m_ColtSpre;
 
@@ -169,7 +171,7 @@ namespace FangsHonor.Interfata
             m_MascaStanga = Resources.Load<Sprite>("Cartea/pagina_stanga").texture;
             m_Poze = PozeleFoilor.Creeaza(null, k_Cadru);
 
-            // from below: the open book and its shadow, the bookmarks, the top pages (over the bookmarks' roots), the words, the leaves' shadow, the leaves, the cover
+            // from below: the open book and its shadow, the words, the leaves' shadow, the leaves, the cover
             var umbra = Ui.Nou("Umbra cartii", m_Cadru);
             Ui.Umple(umbra);
             m_UmbraDeschisa = umbra.gameObject.AddComponent<CanvasGroup>();
@@ -188,9 +190,6 @@ namespace FangsHonor.Interfata
             m_Carte.fillAmount = 0.5f;
             Ui.Umple(m_Carte.rectTransform);
             LaMouse.Pe(m_Carte.gameObject);   // (a click on its edge is not one on the table)
-            m_Semne = Ui.Nou("Semne de carte", m_Cadru);
-            Ui.Umple(m_Semne);
-            Semnele();
             m_Zone = Ui.Nou("Zone", m_Cadru);
             Ui.Umple(m_Zone);
             Zona(1);
@@ -209,8 +208,17 @@ namespace FangsHonor.Interfata
             LaMouse.Pe(m_Buton.gameObject).clic += Gata;
             m_Buton.gameObject.AddComponent<CanvasGroup>().alpha = 0f;
             m_Carte.enabled = false;
-            m_Semne.gameObject.SetActive(false);
             m_Zone.gameObject.SetActive(false);
+
+            // at the top right, on everything but the contents
+            m_Cuprins = PanouMic.Buton(m_Scena, m_Pagini.text.cuprins, new Vector2(200f, 78f), 25f, m_Altfel);
+            m_Cuprins.name = "Buton Cuprins";
+            var lc = LaMouse.Pe(m_Cuprins.gameObject);
+            lc.clic += () => LaPagina(0);
+            lc.poate = () => m_Deschisa && !m_Pleaca && m_Foaia != 0;
+            m_CuprinsG = m_Cuprins.gameObject.AddComponent<CanvasGroup>();
+            m_CuprinsG.alpha = 0f;
+            m_CuprinsG.blocksRaycasts = false;
         }
 
         // where the open book will stand on the screen, so that the pages are pictured on the very pixels they will be seen on
@@ -291,8 +299,6 @@ namespace FangsHonor.Interfata
             m_CopertaVie.Find("Piele").gameObject.SetActive(false);
             foreach (var t in m_CopertaVie.GetComponentsInChildren<TextMeshProUGUI>()) t.enabled = false;
             m_CopertaVie.SetSiblingIndex(0);
-            m_Semne.gameObject.SetActive(true);
-            var semne = m_Semne.GetComponent<CanvasGroup>();
             for (float t = 0f; ; t = Mathf.Min(1f, t + Pas / k_Coperti))
             {
                 float s = Moale(t), cat = deschide ? s : 1f - s;
@@ -301,7 +307,6 @@ namespace FangsHonor.Interfata
                 Asaza(Vector3.Lerp(k_Inchisa, k_Deschisa, cat));
                 m_UmbraDeschisa.alpha = Mathf.Clamp01(cat * 1.6f - 0.6f);
                 umbreleCopertei.alpha = 1f - Mathf.Clamp01(cat * 2f);
-                semne.alpha = Mathf.Clamp01(cat * 3f - 2f);
                 if (t >= 1f) break;
                 yield return null;
             }
@@ -311,7 +316,6 @@ namespace FangsHonor.Interfata
                 Viu(false, m_Foaia * 2);
                 m_CopertaVie.gameObject.SetActive(false);
                 m_Zone.gameObject.SetActive(true);
-                AratSemnele();
             }
             else
             {
@@ -320,7 +324,6 @@ namespace FangsHonor.Interfata
                 m_CopertaVie.Find("Piele").gameObject.SetActive(true);
                 foreach (var t in m_CopertaVie.GetComponentsInChildren<TextMeshProUGUI>()) t.enabled = true;
                 m_Carte.enabled = false;
-                m_Semne.gameObject.SetActive(false);
                 Viu(true, null);
             }
             Destroy(umbreleCopertei);
@@ -462,7 +465,8 @@ namespace FangsHonor.Interfata
             if (m_Zbor.Count == 0) AseazaPozele();
             float dela = foi == 1 ? 0.05f : 0f;   // (already in the hand: a leaf that stays flat after the click seems not to have heard it)
             bool colt = m_Colt != null && m_ColtSpre == m_Sens && foi == 1;
-            if (colt) dela = Mathf.Max(dela, m_ColtCat * k_ColtSus);
+            float ridicat = colt ? m_Colt.Cat : 0f;
+            if (colt) dela = 0f;   // (its corner is up already)
             LasaColtul();
             // where the leaf leaves from, the page of the new place is under it already
             Viu(m_Sens > 0, m_Sens > 0 ? foaie * 2 + 1 : foaie * 2);
@@ -474,7 +478,7 @@ namespace FangsHonor.Interfata
                 if (a == b) b = a + m_Sens;
                 int fata = m_Sens > 0 ? a * 2 + 1 : b * 2 + 1, spate = m_Sens > 0 ? b * 2 : a * 2;
                 bool prima = i == 0, ultima = i == foi - 1;
-                var f = FoaieCarte.Creeaza(m_FoiSus);
+                var f = FoaieCarte.Creeaza(m_FoiSus, foi == 1);
                 f.latime = k_Dreapta.width;
                 f.inaltime = k_Dreapta.height;
                 f.cotor = k_Cotor;
@@ -492,12 +496,12 @@ namespace FangsHonor.Interfata
                 float t = foi == 1 ? 0f : i / (foi - 1f);
                 m_Zbor.Add(new Zbor
                 {
-                    foaie = f, fuga = foi > 1, dela = dela, colt = colt,
+                    foaie = f, fuga = foi > 1, dela = dela, colt = ridicat,
                     // the sheaf starts slowly, runs, and slows down again at its end
                     asteapta = intins * (0.35f * t + 0.65f * Lin(t)),
                     durata = foi == 1 ? k_Foaie : ultima ? k_UltimaFuga : k_FoaieFuga * (0.94f + 0.12f * (float)zar.NextDouble()),
                 });
-                if (colt) Coltul(f, 1f);
+                f.rasucit = ridicat;
                 f.Indoaie(dela);
             }
             m_Foaia = foaie;
@@ -506,7 +510,6 @@ namespace FangsHonor.Interfata
             if (foi == 1) Suna(1f, 0.96f + 0.08f * (float)zar.NextDouble());
             else StartCoroutine(SunaFuga(foi, intins));
             Butonul();
-            AratSemnele();
         }
 
         // all the leaves in the air, one frame on
@@ -547,7 +550,7 @@ namespace FangsHonor.Interfata
                 bool dreapta = z.foaie.Unghi < Mathf.PI / 2f;
                 int peste = m_Sens > 0 == dreapta ? i - 1 : i + 1;
                 z.foaie.deasupra = peste >= 0 && peste < m_Zbor.Count ? Mathf.Abs(m_Zbor[peste].foaie.Unghi - z.foaie.Unghi) : 9f;
-                if (z.colt) Coltul(z.foaie, 1f - Mathf.Clamp01((s - z.dela) / 0.3f));
+                if (z.colt > 0f) z.foaie.rasucit = z.colt * (1f - Lin(Mathf.Clamp01(s / 0.4f)));
                 z.foaie.Indoaie(z.asezata ? 1f : s);
                 if (!z.asezata && z.foaie.Inaltimea > 1f) m_Aer.Add(z.foaie);
             }
@@ -573,15 +576,6 @@ namespace FangsHonor.Interfata
 
         // ---------------------------------------------------------------- the corner under the mouse
 
-        const float k_ColtSus = 0.19f;
-
-        // the bend of a corner lifted by a finger (1), or that of a leaf that turns (0)
-        static void Coltul(FoaieCarte f, float cat)
-        {
-            f.intarziere = Mathf.Lerp(0.6f, 0.8f, cat);
-            f.colt = Mathf.Lerp(0.16f, 1.5f, cat);
-        }
-
         void LasaColtul()
         {
             if (m_Colt == null) return;
@@ -589,13 +583,6 @@ namespace FangsHonor.Interfata
             Destroy(m_Colt.gameObject);
             m_Colt = null;
             m_ColtCat = 0f;
-            if (m_Zbor.Count == 0) m_Umbra.Pune(new List<FoaieCarte>());
-            // the page under the corner is the one it was
-            if (m_CareStanga >= 0 || m_CareDreapta >= 0)
-            {
-                Viu(true, m_Foaia * 2 + 1);
-                Viu(false, m_Foaia * 2);
-            }
         }
 
         void RidicaColtul()
@@ -604,27 +591,22 @@ namespace FangsHonor.Interfata
             if (sus && m_Colt == null)
             {
                 AseazaPozele();
-                int fata = m_ColtSpre > 0 ? m_Foaia * 2 + 1 : m_Foaia * 2 - 1, spate = fata + 1;
-                m_Colt = FoaieCarte.Creeaza(m_FoiSus);
-                m_Colt.latime = k_Dreapta.width;
-                m_Colt.inaltime = k_Dreapta.height;
-                m_Colt.cotor = k_Cotor;
-                m_Colt.mijloc = k_Dreapta.center.y;
-                m_Colt.spre = m_ColtSpre;
-                var (pf, ps) = (Poza(fata, false), Poza(spate, false));
-                m_Colt.Pune(pf.rt, pf.st, ps.rt, ps.Oglindit, m_MascaDreapta, new Vector4(1f, 1f, 0f, 0f), m_MascaStanga, new Vector4(-1f, 1f, 1f, 0f));
-                Coltul(m_Colt, 1f);
-                Viu(m_ColtSpre > 0, m_ColtSpre > 0 ? m_Foaia * 2 + 3 : m_Foaia * 2 - 2);
+                int fata = m_ColtSpre > 0 ? m_Foaia * 2 + 1 : m_Foaia * 2 - 1, spate = fata + 1, sub = m_ColtSpre > 0 ? spate + 1 : fata - 1;
+                m_Colt = ColtulFoii.Creeaza(m_FoiSus, m_ColtSpre, k_Dreapta);
+                var (pf, ps, pj) = (Poza(fata, false), Poza(spate, false), Poza(sub, false));
+                m_Colt.foaie.Pune(pf.rt, pf.st, ps.rt, ps.Oglindit, m_MascaDreapta, new Vector4(1f, 1f, 0f, 0f), m_MascaStanga, new Vector4(-1f, 1f, 1f, 0f));
+                m_Colt.PuneSub(pj.rt, m_ColtSpre > 0 ? pj.st : pj.Oglindit, m_MascaDreapta, m_MascaStanga);
             }
             if (m_Colt == null) return;
-            m_ColtCat = Mathf.MoveTowards(m_ColtCat, sus ? 1f : 0f, Pas / 0.28f);
-            if (m_ColtCat <= 0f)
+            float cat = Mathf.MoveTowards(m_ColtCat, sus ? 1f : 0f, Pas / 0.24f);
+            if (cat <= 0f)
             {
                 LasaColtul();
                 return;
             }
-            m_Colt.Indoaie(k_ColtSus * Lin(m_ColtCat));
-            m_Umbra.Pune(new List<FoaieCarte> { m_Colt });
+            if (cat == m_ColtCat) return;
+            m_ColtCat = cat;
+            m_Colt.Ridica(Lin(cat));
         }
 
         // the page as a whole turns at a click (Act 1's); its outer lower corner lifts under the mouse
@@ -634,7 +616,7 @@ namespace FangsHonor.Interfata
             var z = Ui.Imagine(spre > 0 ? "Pagina din dreapta" : "Pagina din stanga", m_Zone, null, Color.clear);
             Ui.Pune(z.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), r.size, r.center);
             var c = Ui.Imagine(spre > 0 ? "Coltul din dreapta" : "Coltul din stanga", m_Zone, null, Color.clear);
-            Ui.Pune(c.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(210f, 210f), new Vector2(r.center.x + spre * (r.width / 2f - 105f), r.yMin + 105f));
+            Ui.Pune(c.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(180f, 180f), new Vector2(r.center.x + spre * (r.width / 2f - 90f), r.yMin + 90f));
             foreach (var g in new[] { z, c })
             {
                 var lm = LaMouse.Pe(g.gameObject);
@@ -648,108 +630,6 @@ namespace FangsHonor.Interfata
                 (m_LaColt, m_ColtSpre) = (true, spre);
             };
             laColt.iese = () => m_LaColt = false;
-        }
-
-        // ---------------------------------------------------------------- the bookmarks
-
-        class Semn
-        {
-            public int pagina, capitol, parte;   // (-1: none)
-            public RectTransform rt;
-            public Image im;
-            public TextMeshProUGUI nume;
-            public float scurt, lung, acum;
-            public bool peste, aici, catifea;
-        }
-
-        readonly List<Semn> m_ToateSemnele = new List<Semn>();
-
-        const float k_SemnDe = 640f;   // their root, under the top page (the paper ends at 677, the cover at 785)
-
-        void Semnele()
-        {
-            m_Semne.gameObject.AddComponent<CanvasGroup>();
-            var t = m_Pagini.text;
-            int parti = m_Pagini.parti.Sum(p => p.Count), capitole = m_Pagini.capitole.Count;
-            float mare = 58f, gol = 9f, mic = Mathf.Min(47f, (840f - (capitole + 2) * mare - (capitole + 1) * gol) / Mathf.Max(1, parti));
-            float y = (mare * (capitole + 2) + gol * (capitole + 1) + mic * parti) / 2f + 14f;
-            Semnul(t.cuprins, null, 1, -1, -1, ref y, mare);
-            for (int c = 0; c < capitole; c++)
-            {
-                y -= gol;
-                Semnul(t.capitole[c].titlu, null, m_Pagini.capitole[c], c, -1, ref y, mare);
-                for (int i = 0; i < m_Pagini.parti[c].Count; i++) Semnul(t.capitole[c].parti[i].titlu, PaginileCartii.Roman(i), m_Pagini.parti[c][i], c, i, ref y, mic);
-            }
-            y -= gol;
-            Semnul(t.hartaScurt, null, m_Pagini.pagini.Count - 1, -1, -1, ref y, mare);
-            // the top pages, over the bookmarks' roots
-            foreach (var (nume, r) in new[] { ("dreapta", k_Dreapta), ("stanga", k_Stanga) })
-            {
-                var p = Ui.Imagine("Foaia de sus " + nume, m_Semne, Resources.Load<Sprite>("Cartea/pagina_" + nume));
-                p.raycastTarget = false;
-                Ui.Pune(p.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), r.size, r.center);
-            }
-        }
-
-        void Semnul(string nume, string numar, int pagina, int capitol, int parte, ref float y, float inalt)
-        {
-            bool catifea = parte < 0 && capitol >= 0;
-            var im = Ui.Imagine("Semn " + nume, m_Semne, Resources.Load<Sprite>(catifea ? "Cartea/semn_capitol" : "Cartea/semn_parte"));
-            im.type = Image.Type.Sliced;
-            var s = new Semn { pagina = pagina, capitol = capitol, parte = parte, rt = im.rectTransform, im = im, catifea = catifea };
-            const float textDe = 794f - k_SemnDe;   // the words begin past the cover's edge
-            if (numar != null)
-            {
-                var n = Ui.Cerneala(Ui.Text("Numar", im.rectTransform, numar, 21f, FonturiActul1.Maro, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(m_Altfel)), 0.05f);
-                n.textWrappingMode = TextWrappingModes.NoWrap;
-                Ui.Pune(n.rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(60f, 40f), new Vector2(textDe + 14f, 1f));
-            }
-            float x = numar != null ? textDe + 44f : textDe - 4f;
-            s.nume = Ui.Text("Nume", im.rectTransform, nume, numar != null ? 21f : 23f, catifea ? new Color(0xf0 / 255f, 0xd2 / 255f, 0x84 / 255f) : FonturiActul1.Maro, TextAlignmentOptions.Left, FonturiActul1.GeorgiaBold(m_Altfel));
-            if (!catifea) Ui.Cerneala(s.nume, 0.05f);
-            s.nume.textWrappingMode = TextWrappingModes.NoWrap;
-            float w = s.nume.GetPreferredValues(nume, 1000f, 60f).x;
-            Ui.Pune(s.nume.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(w + 4f, 40f), new Vector2(x, 1f));
-            s.lung = x + w + (catifea ? 40f : 28f);
-            s.scurt = numar != null ? textDe + 48f : s.lung;
-            s.acum = s.scurt;
-            Ui.Pune(im.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 1f), new Vector2(s.acum, inalt + (catifea ? 6f : 4f)), new Vector2(k_SemnDe, y));
-            y -= inalt;
-            var lm = LaMouse.Pe(im.gameObject);
-            lm.intra = () => s.peste = true;
-            lm.iese = () => s.peste = false;
-            lm.poate = () => m_Deschisa && !m_Pleaca && pagina / 2 != m_Foaia;
-            lm.clic = () => LaPagina(pagina);
-            m_ToateSemnele.Add(s);
-            Semnul(s, 1f);
-        }
-
-        // which of them the open leaf is in
-        void AratSemnele()
-        {
-            var a = m_Pagini.pagini[m_Foaia * 2];
-            var b = m_Pagini.pagini[m_Foaia * 2 + 1];
-            foreach (var s in m_ToateSemnele)
-                s.aici = s.capitol < 0 ? s.pagina / 2 == m_Foaia
-                       : s.parte < 0 ? a.capitol == s.capitol || b.capitol == s.capitol
-                       : a.capitol == s.capitol && a.parti.Contains(s.parte) || b.capitol == s.capitol && b.parti.Contains(s.parte);
-        }
-
-        // a part's bookmark shows its number; its title comes out under the mouse. The one the book is open at stands out a little and is lit
-        void Semnul(Semn s, float dt)
-        {
-            float tinta = s.peste ? s.lung : s.scurt + (s.aici ? 12f : 0f);
-            s.acum = Mathf.Lerp(s.acum, tinta, 1f - Mathf.Exp(-dt * 14f));
-            s.rt.sizeDelta = new Vector2(s.acum, s.rt.sizeDelta.y);
-            // (in shade the paper turns brown, not grey)
-            var tenta = s.peste || s.aici ? Color.white : s.catifea ? new Color(0.78f, 0.76f, 0.8f) : new Color(0.84f, 0.71f, 0.56f);
-            s.im.color = Color.Lerp(s.im.color, tenta, 1f - Mathf.Exp(-dt * 12f));
-            if (s.parte >= 0)
-            {
-                var c = s.nume.color;
-                c.a = Mathf.Clamp01((s.acum - s.scurt - 30f) / Mathf.Max(1f, s.lung - s.scurt - 30f) * 1.4f - 0.4f);
-                s.nume.color = c;
-            }
         }
 
         // ---------------------------------------------------------------- the button under the book, the sounds, each frame
@@ -789,7 +669,11 @@ namespace FangsHonor.Interfata
         {
             if (m_Pagini == null) return;
             float dt = Pas;
-            foreach (var s in m_ToateSemnele) Semnul(s, dt);
+            bool cuprins = m_Deschisa && !m_Pleaca && m_Foaia != 0;
+            m_CuprinsG.alpha = Mathf.MoveTowards(m_CuprinsG.alpha, cuprins ? 1f : 0f, dt / 0.25f);
+            m_CuprinsG.blocksRaycasts = cuprins;
+            var ecran = ((RectTransform)m_Scena.GetComponentInParent<Canvas>().rootCanvas.transform).rect.size;   // (in the corner of the window, however wide)
+            Ui.Pune(m_Cuprins, new Vector2(0.5f, 0.5f), new Vector2(1f, 1f), m_Cuprins.sizeDelta, ecran / 2f - new Vector2(14f, 16f));
             Zboara(dt);
             RidicaColtul();
             if (!m_Deschisa)

@@ -353,7 +353,7 @@ De unde vin merindele (cifrele sunt PROVIZORII, propuse de Claude; făcut, 26 de
   - de la negustor, până la 20: pâine 2 monede, apă 1, amândouă la un loc 3;
   - de la Agnes, până la 2 noaptea: tocană 3, bere 2;
 - **pâinea Miriamei**: dimineața, în bucătărie, 2 pâini și o ploscă de apă, o dată pe zi. Prima dată îi spune lui Vale ce e o rație;
-- **butoiul cu apă** de lângă ea, un clic: 2 ploști pe zi, fără timp;
+- **butoiul cu apă** și **pâinea de pe masă**, câte un clic: 2 ploști, respectiv 2 pâini pe zi (pâinea e aceeași cu cea a Miriamei: ori de la ea, ori de pe masă), fără timp, cu pictura lor din Actul 1; seara și noaptea, nu (autorul, 27 decembrie 2026);
 - **darurile sătenilor**: Marta, 2 tocane (după ce Finn a zis că vine); Hagen, 2 beri (după harta Kaiei);
 - **magazia orcilor de la poartă**: o dată, 2 bucăți de carne friptă și o bere.
 
@@ -373,7 +373,7 @@ O dimineață bine gândită dă 9, o zi liniștită 12, o zi plină vreo 20, do
 
 Locurile noi pe care se dă clic (contururi trase de Claude; ale patului și butoiului, trase de autor în Actul 1):
 - patul (`camera_vale.txt`);
-- butoiul cu apă (`bucatarie.txt`);
+- butoiul cu apă și pâinea de pe masă (`bucatarie.txt`; și a doua are conturul autorului din Actul 1);
 - ușa morii (`moara.txt`);
 - magazia de sub prelată, la poartă (`poarta.txt`);
 - urmele de pe potecă (`padure_interior.txt`).

@@ -89,7 +89,7 @@ namespace FangsHonor.Sat
                 if (InCamera)
                 {
                     Rucsacul.DeLuatInCufar();
-                    if (Rucsacul.DeLuat.Count == 0) m_Ui.Mesaj("Cufărul", "Ce n-ai luat e în cufăr.");
+                    if (Rucsacul.DeLuat.Count == 0) m_Ui.Mesaj("Ce n-ai luat e în cufăr.");
                 }
                 void Pleaca()
                 {

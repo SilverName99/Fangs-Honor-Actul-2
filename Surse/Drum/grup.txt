@@ -183,7 +183,7 @@ finn zambet: Asta cam așa e.
 
 === han_culcare sfarsit
 vale (gând): Paturi adevărate, cu saltele de paie. Finn adoarme înainte să-și scoată cizmele. Eu mai ascult o vreme cum se stinge hanul.
-! somn;jurnal=Am dormit la han, în paturi adevărate.
+! somn;jurnal=Am dormit la han, în paturi adevărate.;imagine=somn_taverna
 
 # ======================================================================== lucrurile de seară, de unde vin în Baum
 # (pe drum, le mai dau evenimentele calator și caruta, iar la han Berta)

@@ -7,8 +7,6 @@
   acolo, deci, așezată la loc, nu se vede nicio trecere.
 - harta_stanga.png, harta_dreapta.png: harta Aldenorului din joc (Assets/Art/Aldenor/fundal.png), pe cele două foi, cu
   marginea stinsă în hârtie și cu umbra cotorului peste ea. Dacă se schimbă harta, se rulează din nou.
-- semn_capitol.png, semn_parte.png: semnele de carte de pe margine: catifeaua steagului de pe masă, cu chenar auriu, și
-  hârtie. Se întind din mijloc (9 felii: marginile sunt în Tools/unity/MeniuBuilder.cs).
 - Actul1/ui_meniu_masa.png: masa meniului (Surse/Revizie25dec/meniu.py), cu harta mutată puțin spre dreapta: cartea are
   acum mărimea din Actul 1, mai mică decât cea după care fusese tăiată harta, și marginea tăieturii se vedea lângă cotor.
 """
@@ -92,48 +90,6 @@ def forma(w, h, k, varf):
     return m
 
 
-def semn(nume, w, h, textura, varf, linie, lumina):
-    k = 4
-    m = forma(w, h, k, varf)
-    mic = m.resize((w, h), Image.LANCZOS)
-    tex = np.asarray(textura.resize((w, h), Image.LANCZOS).convert('RGB')).astype(float) / 255
-    y = np.linspace(0, 1, h)[:, None, None]
-    tex = np.clip(tex * (1 + lumina * (0.5 - y) * 1.1), 0, 1)
-    im = Image.fromarray((tex * 255).astype('uint8')).convert('RGBA')
-    # linia de aur, trasă înăuntrul marginii
-    def inauntru(px):
-        return m.filter(ImageFilter.MinFilter(2 * int(px * k / 2) * 2 // 2 + 1 | 1))
-    a, b = inauntru(2.6), inauntru(5.0)
-    chenar = ImageChops.subtract(a, b).resize((w, h), Image.LANCZOS)
-    aur = Image.new('RGBA', (w, h), linie)
-    im = Image.composite(aur, im, chenar.point(lambda v: int(v * linie[3] / 255)))
-    # muchia de jos mai închisă, cea de sus prinsă de lumină
-    margine = ImageChops.subtract(m, inauntru(1.6)).resize((w, h), Image.LANCZOS)
-    im = Image.composite(Image.new('RGBA', (w, h), (40, 22, 8, 255)), im, margine.point(lambda v: int(v * 0.55)))
-    im.putalpha(mic)
-    # umbra lui pe masă, moale
-    u = Image.new('L', (w, h), 0)
-    u.paste(mic, (2, 5))
-    u = u.filter(ImageFilter.GaussianBlur(3)).point(lambda v: int(v * 0.6))
-    iese = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-    iese.putalpha(u)
-    iese.alpha_composite(im)
-    iese.save(f'{IESE}{nume}.png')
-
-
-def catifea(w, h):
-    """Albastrul steagului de pe masă: o catifea cu ape moi și fir mărunt."""
-    rng = np.random.default_rng(3)
-    ape = np.asarray(Image.fromarray((rng.random((4, 9)) * 255).astype('uint8')).resize((w, h), Image.BICUBIC)).astype(float)[..., None] / 255
-    fir = rng.random((h, w, 1)) - 0.5
-    return Image.fromarray((np.clip(np.array([0.10, 0.165, 0.33]) * (0.72 + 0.5 * ape + 0.16 * fir), 0, 1) * 255).astype('uint8'))
-
-
-def hartie(w, h):
-    c = Image.open(A + 'Cartea.png').convert('RGB').crop((1010, 330, 1010 + 2 * w, 330 + 2 * h)).resize((w, h), Image.LANCZOS)
-    return Image.fromarray(np.clip(np.asarray(c).astype(float) * np.array([0.93, 0.89, 0.8]), 0, 255).astype('uint8'))
-
-
 def masa(spre_dreapta=36):
     act1 = os.path.expanduser('~/Desktop/Fangs&Honor Visual Novel/Actul 1/Interfata/Prologul/ui_prolog_masa.png')
     goala = np.asarray(Image.open(act1).convert('RGB').resize((1920, 1080), Image.LANCZOS)).astype(float)
@@ -156,8 +112,6 @@ def main():
     masa()
     pagini()
     harta()
-    semn('semn_capitol', 200, 66, catifea(200, 66), 15, (233, 188, 92, 255), 0.75)
-    semn('semn_parte', 160, 54, hartie(160, 54), 0, (150, 98, 38, 150), 0.25)
     print('gata:', ', '.join(sorted(f for f in os.listdir(IESE) if f.endswith('.png'))))
 
 

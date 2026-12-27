@@ -27,12 +27,11 @@ public static class MeniuBuilder
         "ui_meniu_panou", "ui_icon_continua", "ui_icon_optiuni", "ui_icon_iesire", "ui_icon_meniul_principal",
     };
 
-    // the book of "Joc nou" (Tools/img/cartea_cronicii.py); a bookmark is stretched from its middle: the pixels kept at the left, bottom, right, top
+    // the book of "Joc nou" (Tools/img/cartea_cronicii.py); one that is stretched from its middle: the pixels kept at the left, bottom, right, top
     const string Cronica = "Assets/Resources/Cartea/";
     static readonly (string piesa, Vector4 margine)[] Cartea =
     {
         ("pagina_stanga", default), ("pagina_dreapta", default), ("harta_stanga", default), ("harta_dreapta", default),
-        ("semn_capitol", new Vector4(20, 22, 40, 20)), ("semn_parte", new Vector4(12, 22, 32, 20)),
     };
 
     // whose faces "Încarcă joc" may show: all that can be in the group

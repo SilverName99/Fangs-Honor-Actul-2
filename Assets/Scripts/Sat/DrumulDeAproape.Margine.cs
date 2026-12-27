@@ -15,13 +15,13 @@ namespace FangsHonor.Sat
     {
         // what goes in the backpack, its name, the card under the mouse, who has to be in the group (null = anyone), how many
         // (from, to), on which lands and how often there, what is said after the click
-        static readonly (string id, string nume, string fisa, string cine, int min, int max, string unde, string luat)[] k_Culese =
+        static readonly (string id, string nume, string cine, int min, int max, string unde, string luat)[] k_Culese =
         {
-            ("lemne", "Vreascuri uscate", "Un clic: le iei din mers.", null, 1, 1, "padure:4,podis:2", "+1 braț de lemne"),
-            ("apa", "Un izvor", "Un clic: umpli o ploscă.", null, 1, 1, "padure:2,podis:3,campie:2", "+1 Apă"),
-            ("obiect:Pansament", "Sunătoare", "Un clic: Elian o culege din mers și face din ea un pansament.", "Fratele Elian", 1, 1, "padure:1,podis:2,campie:2,lanuri:1", "+1 Pansament"),
-            ("ciuperci", "Hribi", "Un clic: îi iei din mers.", null, 1, 1, "padure:3", "+1 Ciuperci"),
-            ("monede", "Ceva lucește în șanț", "Un clic: Finn se apleacă după el.", "Finn", 2, 4, "campie:3,lanuri:5", "O pungă pierdută: +{0} monede"),
+            ("lemne", "Vreascuri uscate", null, 1, 1, "padure:4,podis:2", "+1 braț de lemne"),
+            ("apa", "Un izvor", null, 1, 1, "padure:2,podis:3,campie:2", "+1 Apă"),
+            ("obiect:Pansament", "Sunătoare", "Fratele Elian", 1, 1, "padure:1,podis:2,campie:2,lanuri:1", "+1 Pansament"),
+            ("ciuperci", "Hribi", null, 1, 1, "padure:3", "+1 Ciuperci"),
+            ("monede", "Ceva lucește în șanț", "Finn", 2, 4, "campie:3,lanuri:5", "O pungă pierdută: +{0} monede"),
         };
 
         // how often an hour of walking brings one, how many a day at the most, how many hours at least from one to the next.
@@ -110,8 +110,6 @@ namespace FangsHonor.Sat
             ic.raycastTarget = false;
             Ui.Umple(ic.rectTransform, 9f, 9f);
             var lm = LaMouse.Buton(d.gameObject, 1.12f);
-            lm.intra += () => m_Ui.Fisa(k_Culese[care].nume, k_Culese[care].fisa, m_Cules);   // (over the disc: beside the mouse it hid "Oprește")
-            lm.iese += () => m_Ui.Fisa(null, null);
             lm.clic += IaCules;
             s_CuleseAzi++;
             s_OreFaraCulese = 0f;
@@ -129,7 +127,7 @@ namespace FangsHonor.Sat
             else if (c.id != "lemne") Rucsacul.Primeste(c.id, n);
             else if (TreburiTabara.PrimesteLemne(n) == 0) spune = "Sunt deja patru brațe de lemne: mai multe nu se pot duce.";
             ScoateCules();
-            m_Ui.Mesaj(c.nume, spune, m_Ui.Panza.Find("Banda drumului") as RectTransform);
+            m_Ui.Mesaj(spune);
         }
 
         void ScoateCules()

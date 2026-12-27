@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using FangsHonor.Interfata;
 using FangsHonor.Lumina;
@@ -8,9 +9,9 @@ using UnityEngine;
 namespace FangsHonor.Sat
 {
     /// <summary>
-    /// "Dormi", with what each button brings (the sums are those of <see cref="Somn"/>): over the buttons the hour it is and
-    /// what sleep does; on each, until when it lasts and the health it gives back; under them, for the one under the mouse,
-    /// the day and the hour one wakes at and whether that takes a day off the convoy's.
+    /// „Dormi” (as the author asked, 27 December 2026): on the buttons only for how long; under them, for the one under the mouse,
+    /// the day and the hour one wakes at and, by a heart, the health it gives back. Then Vale asleep over the whole screen
+    /// (<see cref="ImagineaFaptei"/>), by day or by night as it is when he lies down, while the hours run.
     /// </summary>
     public partial class InterfataSat
     {
@@ -19,71 +20,103 @@ namespace FangsHonor.Sat
         void PanoulDormi(float ora, float ore, bool ziua)
         {
             var p = PanouMic.Arata(m_Canvas, tema.font, "Dormi", null, false,
-                ("Dormi 2 ore", () => Somn(2f)),
-                ("Dormi 6 ore", () => Somn(6f)),
+                ("2 ore", () => Somn(2f)),
+                ("6 ore", () => Somn(6f)),
                 (ziua ? "Dormi până noaptea" : "Dormi până dimineața", () => Somn(ore, !ziua)),
                 ("Închide", null));
             var corp = (RectTransform)p.transform.Find("Tabla/Corp");
-            var mz = TimpSat.Momentul;
-            int azi = 1 + Mathf.FloorToInt((mz.OraTotala + 0.01f) / 24f);
+            corp.anchoredPosition += new Vector2(0f, 24f);
+            float acum = TimpSat.Momentul.OraTotala;
 
-            TextMeshProUGUI Rand(Transform unde, string text, float marime, Color c, Pergament.Litera fel, float y, float h) =>
-                Centrat(Pergament.Scrie(unde, tema, "Rand", text, marime, c, fel, 0f, 0f, 0f, h, TextAlignmentOptions.Center), y, h);
-
-            Rand(corp, $"{Calendar.Data(azi).ziSaptamana}, {CineEUnde.Ceas(ora)}", 25f, Pergament.Maro, Pergament.Litera.Groasa, 6f, 34f);
-            Rand(corp, $"Fiecare oră de somn dă {k_ViataPeOra:0} viață. De la {k_OreOdihna:0} ore în sus trece și oboseala.", 18.5f, Pergament.MaroStins, Pergament.Litera.Inclinata, 42f, 28f);
-            var jos1 = Rand(corp, "", 22f, Pergament.Maro, Pergament.Litera.Groasa, 349f, 30f);
-            var jos2 = Rand(corp, "", 18.5f, Pergament.Maro, Pergament.Litera.Dreapta, 381f, 28f);
-            void Jos(float cat)
+            // the row under the buttons: when, and the heart with what it gives
+            var rand = Ui.Nou("La trezire", corp);
+            Ui.Pune(rand, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(600f, 44f), new Vector2(0f, -379f));
+            TextMeshProUGUI Scrie(string nume)
             {
-                int trezire = 1 + Mathf.FloorToInt((mz.OraTotala + cat + 0.01f) / 24f);
-                int z = Grupul.ZileConvoi(trezire);
-                jos1.text = cat <= 0f ? "" : $"Te trezești {Calendar.Data(trezire).ziSaptamana.ToLowerInvariant()}, la {CineEUnde.Ceas(ora + cat)}.";
-                jos2.text = z <= 0 ? "După socoteala zilelor, convoiul orcilor a ajuns la Altaris."
-                          : $"Convoiul mai are {(cat > 0f && trezire == azi ? "tot " : "")}cam {HartaSectorului.Cate(z, "zi", "zile")} până la Altaris{(trezire > azi ? ", cu una mai puțin" : "")}.";
+                var t = Ui.Cerneala(Ui.Text(nume, rand, "", 28f, Pergament.Maro, TextAlignmentOptions.MidlineLeft, FonturiActul1.GeorgiaBold(tema.font)), 0.06f);
+                t.textWrappingMode = TextWrappingModes.NoWrap;
+                return t;
             }
-            Jos(0f);
+            var cand = Scrie("Cand");
+            var cat = Scrie("Cat");
+            var inima = Ui.Imagine("Inima", rand, tema.inima);
+            inima.preserveAspect = true;
+            inima.raycastTarget = false;
+            rand.gameObject.SetActive(false);
+            void Arata(float ceas, bool panaDimineata)
+            {
+                rand.gameObject.SetActive(true);
+                int da = CatVindeca(ceas, panaDimineata);
+                cand.text = $"{Calendar.Data(1 + Mathf.FloorToInt((acum + ceas + 0.01f) / 24f)).ziSaptamana}, {CineEUnde.Ceas(ora + ceas)}";
+                cat.text = $"+{da}";
+                inima.color = new Color(1f, 1f, 1f, da > 0 ? 1f : 0.4f);   // (nothing to heal: the heart is out)
+                cat.alpha = da > 0 ? 1f : 0.55f;
+                float a = cand.GetPreferredValues(cand.text, 1000f, 60f).x, b = cat.GetPreferredValues(cat.text, 1000f, 60f).x;
+                const float h = 34f, gol = 34f, lipit = 9f;
+                float x = -(a + gol + h + lipit + b) / 2f;
+                void La(RectTransform r, float w, float inalt) => Ui.Pune(r, new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(w, inalt), new Vector2(x, 0f));
+                La(cand.rectTransform, a + 4f, 44f);
+                x += a + gol;
+                La(inima.rectTransform, h, h);
+                x += h + lipit;
+                La(cat.rectTransform, b + 4f, 44f);
+            }
 
             float[] cate = { 2f, 6f, ore };
             var butoane = corp.Cast<Transform>().Where(x => x.name.StartsWith("Buton ")).ToList();
-            for (int i = 0; i < cate.Length && i < butoane.Count; i++)
+            for (int i = 0; i < butoane.Count; i++)
             {
-                float cat = cate[i];
-                var b = (RectTransform)butoane[i];
-                var nume = b.Find("Text").GetComponent<TextMeshProUGUI>();
-                nume.textWrappingMode = TextWrappingModes.NoWrap;
-                nume.fontSize = 18.5f;   // (the longest one, between the nails of the paper)
-                Centrat(nume, 25f, 26f);
-                Rand(b, CineEUnde.PanaLa(ora, cat), 17f, Pergament.Maro, Pergament.Litera.Dreapta, 50f, 22f);
-                Rand(b, CeDaSomnul(cat, i == 2 && !ziua, 1 + Mathf.FloorToInt((mz.OraTotala + cat + 0.01f) / 24f)), 17f, Pergament.Maro, Pergament.Litera.Dreapta, 71f, 22f);
-                // (the number of its key, once buttons have one, stands beside the two shorter rows)
-                if (b.Find("Tasta") is RectTransform tasta) tasta.anchoredPosition += new Vector2(0f, -7f);
-                var lm = LaMouse.Pe(b.gameObject);
-                lm.intra += () => Jos(cat);
-                lm.iese += () => Jos(0f);
+                // (the keys 1 to 4 still press them, but the numbers are not written)
+                if (butoane[i].Find("Tasta") is { } tasta) tasta.gameObject.SetActive(false);
+                var scris = butoane[i].Find("Text").GetComponent<TextMeshProUGUI>();
+                scris.fontSize = i == 2 ? 25f : 30f;
+                if (i == 2) scris.text = ziua ? "Dormi până\nnoaptea" : "Dormi până\ndimineața";
+                if (i >= cate.Length) continue;
+                float ceas = cate[i];
+                bool panaDimineata = i == 2 && !ziua;
+                var lm = LaMouse.Pe(butoane[i].gameObject);
+                lm.intra += () => Arata(ceas, panaDimineata);
+                lm.iese += () => rand.gameObject.SetActive(false);
             }
         }
 
-        static TextMeshProUGUI Centrat(TextMeshProUGUI t, float y, float h)
+        // what a sleep gives back to whoever of the group lacks the most
+        static int CatVindeca(float ore, bool panaDimineata)
         {
-            t.rectTransform.anchorMin = new Vector2(0f, 1f);
-            t.rectTransform.anchorMax = new Vector2(1f, 1f);
-            t.rectTransform.pivot = new Vector2(0.5f, 1f);
-            t.rectTransform.sizeDelta = new Vector2(-24f, h);
-            t.rectTransform.anchoredPosition = new Vector2(0f, -y);
-            return t;
+            int lipsa = Mathf.Max(0, Grupul.Membri.Max(m => m.ViataMax - m.viata));
+            return panaDimineata ? lipsa : Mathf.Min(lipsa, Mathf.RoundToInt(ore * k_ViataPeOra));
         }
 
-        // what a sleep gives back to whoever of the group lacks the most; until the morning, all: the armour too, and only then
-        // does a heavy wound close
-        static string CeDaSomnul(float ore, bool panaDimineata, int trezire)
+        /// <summary>The picture of Vale asleep: at home or at an inn, by the hour he lies down.</summary>
+        public static string PozaSomnului(bool acasa) => $"somn_{(acasa ? "casa" : "taverna")}_{(TimpSat.Ora >= 6f && TimpSat.Ora < 18f ? "zi" : "noapte")}";
+
+        /// <summary>The heart and the health given back, for the foot of the picture (none lacked any: nothing).</summary>
+        public List<(Sprite, string)> CuInima(int viata) => viata > 0 ? new List<(Sprite, string)> { (tema.inima, "+" + viata) } : null;
+
+        // the hours pass (each day spent in Baum is one off the convoy's clock); sleep heals: a little an hour, and a whole
+        // night, "Dormi până dimineața", everything (the armour and the wounds carried too)
+        void Somn(float ore, bool panaDimineata = false)
         {
-            if (panaDimineata && Grupul.Membri.Any(m => m.noptiRanaGrea > 0)) return "trec toate rănile";
-            int viata = Grupul.Membri.Max(m => m.ViataMax - m.viata), da = Mathf.RoundToInt(ore * k_ViataPeOra);
-            bool armura = panaDimineata && Grupul.Membri.Any(m => m.armura < m.ArmuraMax);
-            if (viata > 0) return (panaDimineata || da >= viata ? "toată viața" : $"+{da} viață") + (armura ? " și armura" : "");
-            if (armura) return "toată armura";
-            return ore >= k_OreOdihna && Grupul.Membri.Any(m => m.obosit && m.obositPanaInZiua < trezire) ? "trece oboseala" : "viața e plină";
+            var mz = TimpSat.Momentul;
+            if (mz == null || mz.OraSeMisca) return;
+            bool acasa = SatNavigare.Instanta == null || SatNavigare.Instanta.Curenta == null || SatNavigare.Instanta.Curenta.id == "camera_vale";
+            ImagineaFaptei.Arata(this, PozaSomnului(acasa), () =>
+            {
+                int viata = CatVindeca(ore, panaDimineata), trezire = 1 + Mathf.FloorToInt((mz.OraTotala + ore + 0.01f) / 24f);
+                foreach (var m in Grupul.Membri)
+                {
+                    if (panaDimineata)
+                    {
+                        m.DormitInSat(trezire);
+                        continue;
+                    }
+                    m.viata = Mathf.Min(m.ViataMax, m.viata + Mathf.RoundToInt(ore * k_ViataPeOra));
+                    if (ore >= k_OreOdihna) m.Odihnit(trezire);
+                }
+                mz.AvanseazaOra(ore, Mathf.Clamp(1.6f + ore * 0.16f, 2f, 3.6f));
+                Salvare.Acum("slept");
+                return CuInima(viata);
+            });
         }
     }
 }

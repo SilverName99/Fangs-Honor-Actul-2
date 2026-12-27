@@ -287,7 +287,7 @@ namespace FangsHonor.Sat
                     }
                     m_Replici.Taci();
                     yield return Oprirea.PanaSeara();
-                    var tab = TaberaNoptii.Arata(m_Ui, 0);
+                    var tab = TaberaNoptii.Arata(m_Ui, null);
                     while (!tab.Gata) yield return null;
                     if (mz != null && !tab.EDimineata)
                     {

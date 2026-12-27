@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5f5cdcb9e5d97374b875cd75f2702ea0
+guid: 10d294625f2f2bb43a8b21b0add275e9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3380716680357877518
-    second: sageata_an_0
+      213: -4718870212027211787
+    second: vaci_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +55,7 @@ TextureImporter:
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 1
+  alphaIsTransparency: 0
   spriteTessellationMethod: 0
   spriteTessellationDetail: -1
   spriteGeometrySubdivision: -1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sageata_an_0
+      name: vaci_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 176
-        height: 148
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e0718f2b8e7baee20800000000000000
-      internalID: 3380716680357877518
+      spriteID: 5ff12f63b84338eb0800000000000000
+      internalID: -4718870212027211787
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sageata_an_0: 3380716680357877518
+      vaci_0: -4718870212027211787
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

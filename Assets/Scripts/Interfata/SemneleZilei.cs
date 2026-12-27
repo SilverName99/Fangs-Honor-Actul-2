@@ -79,6 +79,26 @@ namespace FangsHonor.Interfata
         /// <summary>So much time has just gone by at once: it rises for a moment from under the hour.</summary>
         public void Trecut(float ore) => m_Ceas.Trecut(ore);
 
+        int m_LocCeas = -1;
+
+        /// <summary>The dial with its hour, alone, goes on another layer as large as this one (over a picture that covers the screen);
+        /// null: back to its place.</summary>
+        public void CeasulPe(Transform peste)
+        {
+            var c = m_Ceas.transform;
+            if (peste != null)
+            {
+                if (m_LocCeas < 0) m_LocCeas = c.GetSiblingIndex();
+                c.SetParent(peste, false);
+            }
+            else if (m_LocCeas >= 0)
+            {
+                c.SetParent(transform, false);
+                c.SetSiblingIndex(m_LocCeas);
+                m_LocCeas = -1;
+            }
+        }
+
         void Update() => Actualizeaza();
 
         void Actualizeaza()

@@ -28,6 +28,7 @@
 # Efecte: semn=, monede=, ratii=, viata=, ore=, misiune=, primiti=<ce>, obiect=paine:+2,apa:+1 (merindele rațiilor),
 #   grup=+Roderick@satuc / grup=-Roderick, somn (doarme până dimineața, la 7), pat (cu ore=8: o noapte plătită la han), vedere=<vederea> (după discuție),
 #   vinde=<lucru>:<prețul> (toate deodată), lectie=<lovitura> (după discuție, lecția jucată de la manechine),
+#   imagine=<nume> (Resources/Fapte: o pictură cât ecranul, cât se petrec celelalte efecte; somn_taverna e de zi sau de noapte, după oră),
 #   jurnal=<un rând în jurnalul drumului> (fără „;” în el), fata=<cine stă în dreapta cât se gândește Vale la el>.
 
 # ======================================================================== cine e cine
@@ -45,7 +46,6 @@ om=marta|Marta||
 om=morwen|Bătrâna Morwen|Ce mai faci, bunico?|
 om=hagen|Bătrânul Hagen||
 # locurile unde se poate face ceva (pregătirea de drum)
-om=apa_casa|Butoiul cu apă||-|Pleacă
 om=moara_lucru|Moara||-|Pleacă
 om=magazia|Magazia orcilor||-|Pleacă
 om=vanatoare|Urmele de pe potecă||-|Pleacă
@@ -408,13 +408,13 @@ meniu=issem|Mulg eu vacile. (2 ore: +6 căni de lapte)|fara_azi=lucru_vaci||isse
 
 === issem_camp
 -: Patru ore la plug și la snopi. Mă dor spatele și palmele.
-! ore=4
+! ore=4;imagine=camp
 issem: Șase pâini, din grâul nou. Anul ăsta nu mai pleacă nimic la poartă, așa că plătesc cum se cuvine.
 ! obiect=paine:+6;semn=lucru_camp
 
 === issem_vaci
 -: Două ore la grajd, cu fruntea lipită de flancul cald al vacii.
-! ore=2
+! ore=2;imagine=vaci
 issem: Ia laptele, băiete: șase căni, cât au dat. Ai mână bună.
 ! obiect=lapte:+6;semn=lucru_vaci
 
@@ -475,22 +475,6 @@ hagen: Pleci, deci. Ia halbele astea de bere. Oricum nu mai câștig la „Masa 
 === hagen_salut
 hagen: O partidă de „Masa regelui”, Lightfinder? Nu? Atunci drum bun.
 
-# ======================================================================== butoiul de acasă: două ploști pe zi
-start=apa_casa|azi=apa_casa|apa_azi
-start=apa_casa||apa_butoi
-
-=== apa_butoi
--: Butoiul de lângă stâlp e plin ochi. Apa e rece și miroase a lemn ud.
-
-meniu=apa_casa|(Îmi umplu ploștile.)|fara_azi=apa_casa||apa_umplut|
-
-=== apa_umplut
--: Două ploști pline. Pe drum n-o să mai fie niciun butoi.
-! obiect=apa:+2;semn=apa_casa
-
-=== apa_azi
--: Mi-am umplut ploștile azi. Restul e pentru casă.
-
 # ======================================================================== locurile: somnul, moara, magazia, vânătoarea
 start=moara_lucru|azi=lucru_moara;ora=6-18|moara_azi
 start=moara_lucru|ora=6-18|moara_usa
@@ -509,7 +493,7 @@ meniu=moara_lucru|(Îl ajut la saci. 3 ore: +9 monede)|fara_azi=lucru_moara;ora=
 
 === moara_saci
 -: Trei ore cu sacii în spinare. Morarul îmi numără nouă monede în palmă și îmi pune sub braț o pâine din făina proaspătă.
-! ore=3;monede=+9;obiect=paine:+1;semn=lucru_moara
+! ore=3;monede=+9;obiect=paine:+1;semn=lucru_moara;imagine=moara
 -: Înainte, monedele astea plecau la poartă. Acum le pot ține.
 
 start=magazia|fara=magazia_golita|magazia

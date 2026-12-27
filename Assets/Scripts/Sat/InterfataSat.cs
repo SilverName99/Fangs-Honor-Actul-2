@@ -36,12 +36,9 @@ namespace FangsHonor.Sat
         /// <summary>The step of the mission followed is on the screen, under the faces.</summary>
         public bool NotaSeVede => m_Nota != null && m_Nota.gameObject.activeSelf;
 
-        // on the big map (Aldenor's) what is said of a place stays at the left, under the faces (asked by the author)
-        bool m_HartaMare, m_FisaLoc;
+        bool m_HartaMare;
         TextMeshProUGUI m_FisaTitlu, m_FisaText, m_Nume;
         CanvasGroup m_FisaGrup;
-        float m_Mesaj;   // how long the message card stays
-        float m_MesajTine;   // of that, how long it keeps the card from what comes under the mouse (its first moments)
         float m_Ascunde;   // the card hides after this, unless the mouse comes over something else first
 
         /// <summary>Clicked "Înapoi".</summary>
@@ -154,7 +151,6 @@ namespace FangsHonor.Sat
             hm.iese = () => hl.enabled = false;
             hm.clic = () =>
             {
-                Fisa(null, null);
                 if (m_HartaSpre == null) return;
                 // (the sector's map is Kaia's: until she gives it, SatNavigare says so, as on every other way there)
                 mergi?.Invoke(m_HartaSpre);
@@ -177,7 +173,8 @@ namespace FangsHonor.Sat
             }
 
             m_Gol = NimeniAici.Creeaza(this, m_Canvas, m_Placa);   // an empty room says so, under its name
-            FaFisa();   // the card at the mouse (InterfataSat.Fisa.cs)
+            FaFisa();   // the card of what is on the maps and on the road's band (InterfataSat.Fisa.cs)
+            FaMesajul();   // the row at the foot (InterfataSat.Mesaj.cs)
             FaNoutatile();   // what is new in the book (InterfataSat.Carte.cs)
 
             // the screen behind an open window, blurred (asked by the author)
@@ -292,12 +289,7 @@ namespace FangsHonor.Sat
 
         void SubFereastra(Transform fereastra)
         {
-            // (the card of what was under the mouse goes at once: its last moment was spent over the window just opened)
-            if (m_Ascunde > 0f)
-            {
-                m_Ascunde = 0f;
-                m_FisaGrup.alpha = 0f;
-            }
+            AscundeFisa();
             if (m_Fundal == null || !m_Fundal.gameObject.activeSelf) return;
             // (the inventory's frame keeps the place clearer, and warm)
             bool tava = Tava.E(fereastra);
@@ -488,19 +480,12 @@ namespace FangsHonor.Sat
             if (m_Harta != null) m_Harta.gameObject.SetActive(false);
         }
 
-        /// <summary>What is under the mouse (null = nothing): over a place, the faces of those who are there; beside someone or
-        /// something, only its name. (With the plates of the whole view up, neither: they have both.)
-        /// <paramref name="lasat"/>: the name of what the mouse has just left.</summary>
-        public void SubMouse(TintaSat t, string lasat)
+        /// <summary>What is under the mouse (null = nothing): over a place, the faces of those who are there; of someone or of a thing nothing
+        /// is written, its outline is lit (decided by the author, 27 December 2026). With the plates of the whole view up, neither.</summary>
+        public void SubMouse(TintaSat t)
         {
-            if (m_Fisa == null) return;
-            if (SePriveste) t = null;
-            bool loc = t != null && (!string.IsNullOrEmpty(t.vedere) || string.IsNullOrEmpty(t.discutie));
-            m_Fete.Arata(loc ? t : null);
-            if (loc) t = null;
-            if (!LiberaPentru(t == null, lasat)) return;
-            Fisa(t != null ? t.nume : null, "");
-            if (t != null) FisaTintei(t);
+            if (m_Fete == null) return;
+            m_Fete.Arata(!SePriveste && t != null && (!string.IsNullOrEmpty(t.vedere) || string.IsNullOrEmpty(t.discutie)) ? t : null);
         }
 
         // the panel over which the card stays, instead of beside the mouse, and the group's words, which come up just over the road's band
@@ -515,7 +500,6 @@ namespace FangsHonor.Sat
         {
             if (m_Fisa == null) return;
             if (titlu != null) titlu = Ui.Legat(titlu);   // (no word of the name alone on its last row)
-            m_FisaLoc = false;
             if (titlu != null)
             {
                 m_FisaDeasupra = deasupra;
@@ -528,43 +512,21 @@ namespace FangsHonor.Sat
                 return;
             }
             m_Ascunde = 0f;
-            m_Mesaj = m_MesajTine = 0f;   // a message it takes the place of no longer hides the card when its time is up
+            (m_FisaSus, m_FisaVedere) = (Ferestre.Sus, VedereaAcum);
             ScrieFisa(titlu, text);
             m_FisaGrup.alpha = 1f;
             m_Fisa.SetAsLastSibling();   // over the book and the inventory too (asked by the author)
         }
 
-        /// <summary>A short message in the card at the mouse (it can't be entered, it comes later), for as long as it takes
-        /// to read it: longer for a longer one. For its first moments (1.8 s, as long as every message stayed until
-        /// now) nothing takes the card from it; after that it stays, but what comes under the mouse may have the card.
-        /// What changes the group's state is not said here but in <see cref="Veste"/>, which stays until it is read.
-        /// <paramref name="deasupra"/>: a panel it stays above, instead of beside the mouse.</summary>
-        public void Mesaj(string titlu, string text, RectTransform deasupra = null)
+        // what was on top and what view there was when the card came: with anything else, or at Esc, it goes, whoever was to take it away
+        Component m_FisaSus;
+        VedereSat m_FisaVedere;
+
+        void AscundeFisa()
         {
-            Fisa(titlu, text, deasupra);
-            m_FisaLoc = true;   // about a place (on the big map: at the left, as its card)
-            m_Mesaj = CatSta(titlu, text);
-            m_MesajTine = Mathf.Min(m_Mesaj, k_MesajTine);
+            m_Ascunde = 0f;
+            if (m_FisaGrup != null) m_FisaGrup.alpha = 0f;
         }
-
-        const float k_MesajTine = 1.8f;
-
-        /// <summary>Whether the card may be given to what is under the mouse now (<paramref name="gol"/>: nothing is):
-        /// not in a message's first moments, and the mouse leaving something doesn't take a message away, nor the card of
-        /// the button it went onto (in the same frame the button is heard first, then the place left behind; by the name of that
-        /// place, <paramref name="lasat"/>: the card is no longer its own when a button of the road's band has it).</summary>
-        public bool LiberaPentru(bool gol, string lasat = null) =>
-            gol ? m_Mesaj <= 0f && (lasat == null || m_FisaTitlu.text == Ui.Legat(lasat)) : m_MesajTine <= 0f;
-
-        /// <summary>How many seconds a message stays: a moment to notice it and about 17 letters a second to read it,
-        /// between 1.8 s (as until now) and 9 s. PROVISIONAL (proposed by Claude).</summary>
-        static float CatSta(string titlu, string text)
-        {
-            int litere = (titlu ?? "").Length + System.Text.RegularExpressions.Regex.Replace(text ?? "", "<[^>]+>", "").Length;
-            return Mathf.Clamp(1.2f + 0.06f * litere, k_MesajTine, 9f);
-        }
-
-        public bool AreMesaj => m_Mesaj > 0f;
 
         /// <summary>News that stays until it is read (how a fight ended, who leaves the group, what was lost): Act 1's
         /// small panel with its title on the band, the text and one button, "Mai departe" (Enter and Space press it
@@ -573,8 +535,8 @@ namespace FangsHonor.Sat
         public PanouMic Veste(string titlu, string text, System.Action apoi = null)
         {
             if (m_Canvas == null) return null;
-            m_Mesaj = m_MesajTine = 0f;
-            if (m_FisaGrup != null) m_FisaGrup.alpha = 0f;   // the card at the mouse goes: the news is in the middle
+            AscundeFisa();   // the news is in the middle
+            StingeMesajul();
             return PanouMic.Veste(m_Canvas, tema != null ? tema.font : null, titlu, text, "Mai departe", apoi);
         }
 
@@ -587,13 +549,15 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- the bed, the chest, the backpack too full (Act 1)
 
-        /// <summary>A place's action instead of a talk ("@dormi": the bed; "@cufar": the chest).</summary>
+        /// <summary>A place's action instead of a talk ("@dormi": the bed; "@cufar": the chest; "@apa", "@paine": the water and the bread).</summary>
         public bool Actiune(string id)
         {
             switch (id)
             {
                 case "@dormi": Dormi(); return true;
                 case "@cufar": CufarulSat.Arata(this, true); return true;
+                case "@apa": IaApa(); return true;
+                case "@paine": IaPaine(); return true;
             }
             return false;
         }
@@ -609,28 +573,6 @@ namespace FangsHonor.Sat
             float ore = Mathf.Repeat(pana - ora, 24f);
             if (ore < 0.01f) ore = 24f;
             PanoulDormi(ora, ore, ziua);
-        }
-
-        // the hours pass (each day spent in Baum is one off the convoy's clock); sleep heals: a little an hour, and a whole
-        // night, "Dormi până dimineața", everything (the armour and the wounds carried too)
-        void Somn(float ore, bool panaDimineata = false)
-        {
-            var mz = TimpSat.Momentul;
-            if (mz == null || mz.OraSeMisca) return;
-            int trezire = 1 + Mathf.FloorToInt((mz.OraTotala + ore + 0.01f) / 24f);
-            foreach (var m in FangsHonor.Lupta.Grupul.Membri)
-            {
-                if (panaDimineata)
-                {
-                    m.DormitInSat(trezire);
-                    continue;
-                }
-                m.viata = Mathf.Min(m.ViataMax, m.viata + Mathf.RoundToInt(ore * k_ViataPeOra));
-                if (ore >= k_OreOdihna) m.Odihnit(trezire);
-            }
-            Mesaj("Dormi", $"Ai dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. {Convoiul.MaiAre(trezire)}.");
-            mz.AvanseazaOra(ore, Mathf.Clamp(ore * 0.25f, 1f, 3f));
-            Salvare.Acum("slept");
         }
 
         float m_DeLuatPeste = -1f;
@@ -771,6 +713,7 @@ namespace FangsHonor.Sat
 
         void LateUpdate()
         {
+            TineMesajul();
             // (back from the merchant's goods, the talk under them must show again)
             if (m_Fundal != null && m_Fundal.gameObject.activeSelf && !m_Prinde && !Ferestre.Estompat) m_Fundal.gameObject.SetActive(false);
             // the map's icon hides under the night's camp and while one talks; shown, it keeps its dimness (written
@@ -782,28 +725,18 @@ namespace FangsHonor.Sat
                 m_HartaGrup.blocksRaycasts = !ascunsa;
             }
             if (m_Fisa == null) return;
-            if (m_Mesaj > 0f)
-            {
-                m_Mesaj -= Time.unscaledDeltaTime;   // the time to read it, however fast the game's hours pass
-                m_MesajTine -= Time.unscaledDeltaTime;
-                if (m_Mesaj <= 0f) m_FisaGrup.alpha = 0f;
-            }
             if (m_Ascunde > 0f)
             {
                 m_Ascunde -= Time.unscaledDeltaTime;
                 if (m_Ascunde <= 0f) m_FisaGrup.alpha = 0f;
             }
             if (m_FisaGrup.alpha <= 0f) return;
-            var r = m_Canvas.rect;
-            // on the big map, at the left under the faces, off the painted names (asked by the author)
-            if (m_HartaMare && m_FisaLoc && m_Bara != null)
+            if (Ferestre.Sus != m_FisaSus || ApasatEsc || VedereaAcum != m_FisaVedere)
             {
-                var st = (Vector2)m_Canvas.InverseTransformPoint(m_Bara.transform.TransformPoint(m_Bara.SubFete)) - r.min;
-                m_Fisa.anchoredPosition = st;
+                AscundeFisa();
                 return;
             }
-            // of something in the picture: beside it, never over it
-            if (LangaTinta(r)) return;
+            var r = m_Canvas.rect;
             // next to the mouse, kept on the screen
             RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Canvas, Mouse, null, out var p);
             p -= r.min;

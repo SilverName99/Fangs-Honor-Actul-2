@@ -108,7 +108,7 @@ namespace FangsHonor.Sat
             if (Trece || m_SeTrezeste || Curenta == null || PanouEveniment.Deschis) return;   // an event waits for its choice: the view stays
             if (m_Sector != null && m_Sector.Merge)
             {
-                interfata?.Mesaj("Ești pe drum", "Harta mare se deschide când ajungi undeva.");
+                interfata?.Mesaj("Ești pe drum: harta mare se deschide când ajungi undeva.");
                 return;
             }
             if (Curenta.parinte == id) Inapoi();
@@ -225,13 +225,12 @@ namespace FangsHonor.Sat
         void Sub(TintaSat t)
         {
             if (t == m_Sub) return;
-            string lasat = m_Sub != null ? m_Sub.nume : null;
             if (m_Sub != null) m_Sub.Sub = false;
             m_Sub = t;
             if (t != null) t.Sub = true;
             if (interfata != null) interfata.OreSub = m_Sector != null ? 0f : CineEUnde.Drumul(t);
             if (m_Sector != null) m_Sector.Sub(t);
-            if (interfata != null) interfata.SubMouse(t, lasat);
+            if (interfata != null) interfata.SubMouse(t);
         }
 
         /// <summary>What is under the mouse is looked at again.</summary>
@@ -272,7 +271,7 @@ namespace FangsHonor.Sat
             if (!string.IsNullOrEmpty(t.discutie) && t.discutie.StartsWith("@") && interfata != null && interfata.Actiune(t.discutie)) return;
             if (!string.IsNullOrEmpty(t.discutie) && string.IsNullOrEmpty(t.vedere))
             {
-                if (!PovesteaSat.Deschide(t.discutie)) interfata?.Mesaj(t.nume, "Acum nu are nimic de spus.");
+                if (!PovesteaSat.Deschide(t.discutie)) interfata?.Mesaj("Acum nu are nimic de spus.");
                 else if (t.GetComponent<PersonajSat>() != null) Povestea.Pune(CineEUnde.SemnVazut + t.discutie);
                 return;
             }
@@ -280,7 +279,7 @@ namespace FangsHonor.Sat
             if (blocat != null)
             {
                 if (ambianta != null) ambianta.Incuiat();
-                interfata?.Mesaj(t.nume, blocat);
+                interfata?.Mesaj(blocat);
                 return;
             }
             var v = string.IsNullOrEmpty(t.vedere) ? null : Gaseste(t.vedere);
@@ -288,7 +287,7 @@ namespace FangsHonor.Sat
             {
                 // the great road, once the lord has given them the animals: for now the game stops here
                 if (SpreAltaris(t) && interfata != null) StartCoroutine(AiciSeOpreste(t));
-                else interfata?.Mesaj(t.nume, Departe(t));
+                else interfata?.Mesaj(Departe(t));
                 return;
             }
             Schimba(v, t, !CineEUnde.EInapoi(t));   // (the way back to the village takes no time, as "Înapoi")
@@ -357,7 +356,7 @@ namespace FangsHonor.Sat
         {
             if (spre.id == "sector" && !Povestea.Are(InterfataSat.SemnHartaSectorului))
             {
-                interfata?.Mesaj("Harta sectorului", "N-ai încă harta împrejurimilor. Kaia le-a cercetat cu Ember zilele astea: caut-o la locul de campare din pădure.");
+                interfata?.Mesaj("N-ai încă harta împrejurimilor. O are Kaia, la locul de campare din pădure.");
                 return;
             }
             StartCoroutine(Treci(spre, prin, intra));

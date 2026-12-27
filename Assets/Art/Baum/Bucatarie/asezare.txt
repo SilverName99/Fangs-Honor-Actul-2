@@ -5,4 +5,5 @@ miriam_gateste|1049.88|332.86|2.0000
 miriam_gateste_contur|1003.88|286.86|1.0000
 miriam_cina|564.42|387.83|1.9346
 miriam_cina_contur|518.42|341.83|1.0000
-contur_apa|256.26|658.44|2.0000
+contur_apa|256.26|658.44|1.0000
+contur_paine|292.93|476.35|1.0000

@@ -77,7 +77,7 @@ namespace FangsHonor.Sat
                 m_ListaCui = m_Alegeri[0].text;
             }
             m_Lista.anchoredPosition = new Vector2(0f, Mathf.Clamp(m_Unde, 0f, Mathf.Max(0f, hLista - hVizor)));
-            m_Scroll.vertical = deruleaza;
+            m_Scroll.vertical = deruleaza && !InTrecut;
             m_Scroll.scrollSensitivity = pas / 6f;   // a notch of the wheel (6 for the interface): one choice
             m_Bara.gameObject.SetActive(deruleaza);
             Ui.Pune(m_Bara, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(k_LatBara, hVizor), new Vector2(k_XBara, -y));

@@ -172,7 +172,7 @@ namespace FangsHonor.Sat
                     PornesteLa(Gaseste(LoculGrupului ?? start));   // (it asks first when the rations are too few)
                     break;
                 case Oprirea.Altundeva:
-                    SatNavigare.Instanta.interfata?.Mesaj("Altă țintă", "Un clic pe un loc: drumul de aici până acolo.");
+                    SatNavigare.Instanta.interfata?.Mesaj("Un clic pe un loc: drumul de aici până acolo.");
                     break;
                 default:
                     Pasul.Pauza = false;

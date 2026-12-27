@@ -111,7 +111,7 @@ namespace FangsHonor.Interfata
             {
                 rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
                 {
-                    name = "Pagina " + ce, useMipMap = true, autoGenerateMips = false, filterMode = FilterMode.Trilinear, anisoLevel = 4, wrapMode = TextureWrapMode.Clamp,
+                    name = "Pagina " + ce, useMipMap = true, autoGenerateMips = false, filterMode = FilterMode.Trilinear, anisoLevel = 4, mipMapBias = -0.6f, wrapMode = TextureWrapMode.Clamp,
                 },
                 st = new Vector4(loc.width * px / w, loc.height * px / h, (colt.x - jos.x) / w, (colt.y - jos.y) / h),
                 folosita = ++m_Ceas,
