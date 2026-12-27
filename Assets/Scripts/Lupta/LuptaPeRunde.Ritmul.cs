@@ -87,6 +87,8 @@ namespace FangsHonor.Lupta
             string s = $"{cine.NumeInFraza}, {cu}" + (pe.All(x => x.tinta == cine) ? ": " + pe[0].ce : " → " + string.Join(" · ",
                 a.PeInamici ? pe.Select(x => $"{x.tinta.NumeInFraza}: {x.ce}") : pe.GroupBy(x => x.ce).Select(g => $"{Cui(g.Select(x => x.tinta))}: {g.Key}")));
             if (rip != null) s += $" · {rip.cine.NumeInFraza} îi răspunde: " + (rip.rez.ratat ? "ratează" : Ce(rip.rez, rip.cu));
+            // a shield of light that blinds whoever strikes it („Scut și lumină”): nobody aimed at him, and it takes his next turn
+            if (cine.Are(Efect.Orbit) && !era[cine].stari.ContainsKey(Efect.Orbit) && !pe.Exists(x => x.tinta == cine)) s += $" · {cine.NumeInFraza}: {InterfataLupta.NumeStare(Efect.Orbit)}";
             ui.SaIntamplat(s);
         }
     }
