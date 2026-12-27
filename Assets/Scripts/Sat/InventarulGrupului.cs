@@ -20,10 +20,10 @@ namespace FangsHonor.Sat
     public class InventarulGrupului : MonoBehaviour
     {
         /// <summary>The inventory is open somewhere (the walk waits, Esc closes it).</summary>
-        [field: Uitat("which window is open now")] public static bool Deschis { get; private set; }
+        public static bool Deschis => Ferestre.Deschisa<InventarulGrupului>();
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => Deschis = false;
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Fereastra, estompat: true);
+        void OnDisable() => Ferestre.Inchide(this);
 
         InterfataSat m_Ui;
         Tava m_Tava;
@@ -57,7 +57,6 @@ namespace FangsHonor.Sat
         public void Arata(bool da, Grupul.Membru pe = null, Action inapoi = null)
         {
             gameObject.SetActive(da);
-            Deschis = da;
             if (!da)
             {
                 m_Tava?.FaraFisa();
@@ -77,8 +76,6 @@ namespace FangsHonor.Sat
             m_Grupul.Goleste();
             Refa(pe);
         }
-
-        void OnDisable() => Deschis = false;
 
         /// <summary>Everything anew, as things are now; with somebody named, on him.</summary>
         public void Refa(Grupul.Membru pe = null)
@@ -128,7 +125,7 @@ namespace FangsHonor.Sat
         void Update()
         {
             var k = Keyboard.current;
-            if (k == null || PanouMic.Deschis != null || m_Grupul.SeTrage) return;
+            if (k == null || !Ferestre.Aude(this) || m_Grupul.SeTrage) return;
             var membri = Membri;
             for (int i = 0; i < membri.Count && i < Grupul.Maxim; i++)
                 if (k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame) Alege(membri[i]);

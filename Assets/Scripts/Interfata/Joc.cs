@@ -104,6 +104,9 @@ namespace FangsHonor.Interfata
         {
             public void Porneste(Image im, Action apoi, float durata, Action nimic) => StartCoroutine(Stinge(im, apoi, durata, nimic));
 
+            void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Negru);
+            void OnDisable() => Ferestre.Inchide(this);
+
             static IEnumerator Stinge(Image im, Action apoi, float durata, Action nimic)
             {
                 for (float a = 0f; a < 1f; a += Time.unscaledDeltaTime / Mathf.Max(0.05f, durata))

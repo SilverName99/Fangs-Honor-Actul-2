@@ -122,7 +122,7 @@ namespace FangsHonor.Sat
         void Tastele()
         {
             var k = Keyboard.current;
-            if (k == null || Time.frameCount <= m_DinCadrul + 1 || PanouMic.Deschis != null) return;   // (not the key that opened it)
+            if (k == null || Time.frameCount <= m_DinCadrul + 1 || !Ferestre.Aude(this)) return;   // (not the key that opened it)
             for (int i = 0; i < k_Semne.Length; i++)
                 if ((k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame) && i != m_Fila)
                 {

@@ -15,10 +15,10 @@ namespace FangsHonor.Sat
     /// </summary>
     public class CufarulSat : MonoBehaviour
     {
-        public static CufarulSat Deschis { get; private set; }
+        public static CufarulSat Deschis => Ferestre.Cea<CufarulSat>();
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => Deschis = null;
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Fereastra, estompat: true);
+        void OnDisable() => Ferestre.Inchide(this);
 
         InterfataSat m_Ui;
         Tava m_Tava;
@@ -46,13 +46,12 @@ namespace FangsHonor.Sat
 
         static CufarulSat Deschide(InterfataSat ui, FoileRucsacului.Sus fel, Action<FoileRucsacului> pregateste)
         {
-            if (Deschis != null) Destroy(Deschis.gameObject);
+            if (Deschis != null) Deschis.Inchide();
             var root = Ui.Nou("Cufarul", ui.Panza);
             Ui.Umple(root);
             var c = root.gameObject.AddComponent<CufarulSat>();
             c.m_Ui = ui;
             c.m_Fel = fel;
-            Deschis = c;
             ui.Fisa(null, null);
             ui.PesteEstompat(root, () =>
             {
@@ -67,38 +66,19 @@ namespace FangsHonor.Sat
 
         public void Inchide()
         {
-            if (Deschis == this) Deschis = null;
+            Ferestre.Inchide(this);
             Destroy(gameObject);
         }
 
-        void OnDestroy()
-        {
-            if (Deschis == this) Deschis = null;
-        }
-
-        bool m_Inchide;
-
-        // Esc or the right button close it (not under a small panel that waits for its answer, nor while something is
-        // dragged); a question of its own is first answered with "no", and the right button first lets go what is picked, as
-        // in the inventory
+        // Esc or the right button close it (not while something is dragged); a question of its own is first answered with
+        // "no", and the right button first lets go what is picked, as in the inventory
         void Update()
         {
-            if (PanouMic.Deschis != null || m_Foi != null && m_Foi.SeTrage) return;
-            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (m_Foi != null && m_Foi.SeTrage || !Ferestre.Inapoi(this)) return;
             var mouse = UnityEngine.InputSystem.Mouse.current;
-            bool esc = kb != null && kb.escapeKey.wasPressedThisFrame, dreapta = mouse != null && mouse.rightButton.wasPressedThisFrame;
-            if (!esc && !dreapta) return;
+            bool dreapta = mouse != null && mouse.rightButton.wasPressedThisFrame;
             if (m_Foi != null && (dreapta || m_Foi.SeIntreaba) && m_Foi.LasaAlesul()) return;
-            m_Inchide = true;
-        }
-
-        // closed at the frame's end: whoever else hears the same key in this frame (the village, the road seen up
-        // close) still finds the screen open and stays in its view, whichever of them is updated first; closed at
-        // once, the road took the same Esc for "back to the map"
-        void LateUpdate()
-        {
-            if (m_Inchide) Iesi();
-            m_Inchide = false;
+            Iesi();
         }
 
         // the player's way out: what is still left of what waited is asked about once, all together

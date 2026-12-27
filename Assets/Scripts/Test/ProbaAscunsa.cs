@@ -1155,6 +1155,7 @@ namespace FangsHonor.Test
 
         static IEnumerator Apasa(Key tasta)
         {
+            while (Ferestre.PreaDevreme) yield return null;   // (what is on the screen has just come: nobody presses so soon)
             InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(tasta));
             yield return Cadre(3);
             InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
@@ -1193,6 +1194,7 @@ namespace FangsHonor.Test
         static IEnumerator ClicLa(Vector2 unde)
         {
             yield return Muta(unde);
+            while (!Ferestre.SeAudeClicul) yield return null;
             InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = unde }.WithButton(MouseButton.Left));
             yield return Cadre(3);
             yield return Muta(unde);

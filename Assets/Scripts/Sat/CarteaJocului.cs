@@ -30,10 +30,9 @@ namespace FangsHonor.Sat
         const float k_SemnX = 267f, k_SemnPas = 250f, k_SemnL = 216f, k_SemnH = 54f, k_SemnDeschis = 86f;
 
         /// <summary>The book is open somewhere (the walk waits, Esc closes it).</summary>
-        [field: Uitat("which window is open now")] public static bool Deschisa { get; private set; }
+        public static bool Deschisa => Ferestre.Deschisa<CarteaJocului>();
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => Deschisa = false;
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Fereastra, estompat: true);
 
         TemaInterfata m_Tema;
         Forme m_Forme;
@@ -138,7 +137,6 @@ namespace FangsHonor.Sat
         {
             if (!da && Deschis) Noutati.Rasfoita(m_Fila);
             gameObject.SetActive(da);
-            Deschisa = da;
             if (!da) return;
             transform.SetAsLastSibling();
             Noutati.Cauta();
@@ -154,7 +152,7 @@ namespace FangsHonor.Sat
             Fila(fila >= 0 ? fila : m_Fila);
         }
 
-        void OnDisable() => Deschisa = false;
+        void OnDisable() => Ferestre.Inchide(this);
 
         void Update()
         {

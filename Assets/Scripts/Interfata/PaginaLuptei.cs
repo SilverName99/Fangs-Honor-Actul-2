@@ -32,7 +32,9 @@ namespace FangsHonor.Interfata
         CanvasGroup m_Grup;
         TMP_FontAsset m_F, m_FB, m_FI;
         bool m_Apasat;
-        int m_Cadru;
+
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Fereastra);
+        void OnDisable() => Ferestre.Inchide(this);
 
         public static PaginaLuptei Arata(RectTransform panza, TemaInterfata tema, Forme forme, RaportLupta r)
         {
@@ -43,7 +45,6 @@ namespace FangsHonor.Interfata
             p.m_Tema = tema;
             p.m_Forme = forme;
             p.m_R = r;
-            p.m_Cadru = Time.frameCount;
             p.Construieste(root);
             return p;
         }
@@ -249,7 +250,7 @@ namespace FangsHonor.Interfata
         {
             m_Grup.alpha = Mathf.MoveTowards(m_Grup.alpha, 1f, Time.unscaledDeltaTime / 0.3f);
             var kb = Keyboard.current;
-            if (kb == null || Time.frameCount == m_Cadru) return;
+            if (kb == null || !Ferestre.Aude(this) || Ferestre.PreaDevreme) return;   // (a last blow's key or click is not „Mai departe”)
             if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame) Apasa();
         }
 

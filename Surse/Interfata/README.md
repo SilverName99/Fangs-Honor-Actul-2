@@ -280,7 +280,7 @@ Detaliile sunt în `Surse/Tabara/README.md`. Pe scurt:
 
 Cum e acum: „Cartea lui Vale”, mai jos.
 
-Se deschide din butonul cărții (dreapta sus), cu tasta C sau cu un clic pe o față din grup. Se închide cu „Închide”, cu Esc, cu C sau cu un clic lângă ea. Cât e deschisă, mersul așteaptă.
+Se deschide din butonul cărții (dreapta sus), cu tasta C sau cu un clic pe o față din grup. Se închide cu „Închide”, cu Esc, cu clic dreapta, cu C sau cu un clic lângă ea. Cât e deschisă, mersul așteaptă.
 
 Cartea deschisă e cea din Actul 1, ca panoul grupului din luptă. Peste ea, patru semne de carte: Grupul, Abilitățile, Misiunile, Jurnalul (`Assets/Scripts/Sat/CarteaJocului.cs`).
 - **Grupul**:
@@ -300,7 +300,7 @@ Cartea deschisă e cea din Actul 1, ca panoul grupului din luptă. Peste ea, pat
 
 (Fereastra de atunci și „Echipamentul” de mai jos nu mai sunt: din 25 decembrie sunt un singur ecran, „Inventarul, un singur ecran”, la sfârșitul fișierului.)
 
-Se deschide din butonul rucsacului (dreapta sus) sau cu tasta I. Se închide cu „Închide”, cu Esc, cu I sau cu un clic lângă el. Cât e deschis, mersul așteaptă (`Assets/Scripts/Sat/InventarulGrupului.cs`).
+Se deschide din butonul rucsacului (dreapta sus) sau cu tasta I. Se închide cu „Închide”, cu Esc, cu clic dreapta, cu I sau cu un clic lângă el. Cât e deschis, mersul așteaptă (`Assets/Scripts/Sat/InventarulGrupului.cs`).
 
 Arată ca interfața de luptă, nu ca piesele Actului 1, care rămân doar referință: fereastra de ardezie, numele pe banda albastră și căsuțele aurii ale abilităților și obiectelor din luptă, cu numărul într-o bulină.
 - **Echipamentul fiecăruia** din grup, nu doar al lui Vale:
@@ -402,12 +402,24 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie). Forma și cifre
 - **Harta sectorului** cere harta Kaiei într-un singur loc, `SatNavigare.Schimba`. Pe acolo trec iconița, Esc, clicul dreapta și clicul pe „Sectorul 7” de pe harta Aldenorului, cu același mesaj. Iconița rămâne stinsă (0,45) până o dă Kaia.
 - **Dialogul**: Esc ține loc de „La revedere.” doar în meniul omului. În rest, Esc și clicul dreapta nu fac nimic, iar discuțiile fără meniu se duc până la capăt.
 - **I și C** nu se deschid peste dialog, cufăr sau panourile mici. La un eveniment de pe drum și în tabără merg: din inventar se fac rații.
-- **Esc** închide panoul „Dormi” și cufărul; clicul dreapta închide și el cufărul. Panourile care cer un răspuns (întrebarea de la „De luat”, veștile) rămân.
+- **Esc** și clicul dreapta închid panoul „Dormi” și cufărul. Panourile care cer un răspuns (întrebarea de la „De luat”, veștile) rămân.
 - **Fețele grupului** (`BaraGrupului`) se refac pe loc când intră sau pleacă cineva.
   - Fața celui venit are o strălucire aurie care se stinge în 1,5 secunde. Secundele se numără doar cât se vede rândul: cine intră în grup într-un dialog strălucește când se închide dialogul.
   - La 5–6 fețe, pasul dintre ele scade de la 124 la 110 px.
   - Fișa și clicul unei fețe țin omul, nu locul lui în listă.
 - **Veștile**: panoul mic al Actului 1, cu „Mai departe”, pentru ce contează (sfârșitul unei lupte, sosirea după un drum lung, cine pleacă). Mesajele de un rând rămân în fișa de la mouse și stau după lungime. Fâșia de pergament de jos, din anexa satului, nu e făcută.
+
+## Un singur loc știe ce e deschis (făcut, 27 decembrie 2026, în tura de noapte; propus de Claude)
+
+`Assets/Scripts/Interfata/Ferestre.cs` ține ferestrele deschise în ordinea în care stau una peste alta: în sat, pe hărți, pe drum, în tabără și în luptă. Cea de deasupra aude Esc, clicul dreapta și tastele ei, iar aceeași apăsare n-o mai aude nimeni altcineva. Orele, mersul și clicurile din lume întreabă tot acolo.
+
+- **Patru straturi**, de jos în sus: `Foaie` (foaia unui loc de pe hartă: orele trec, harta aude), `Pagina` (o întâmplare, tabăra, pagina etapei: peste ele se deschid cartea, rucsacul și meniul), `Fereastra` (o discuție, o întrebare, cartea, meniul: orele stau) și `Negru` (trecerea dintre două scene: nu aude nimeni).
+- **Esc și clicul dreapta** închid doar ce e deasupra. Rămân deschise panourile care cer un răspuns. Într-o discuție, clicul dreapta nu face nimic, iar Esc spune „La revedere.” doar în meniul omului. Pe ecranul gol, amândouă duc un loc înapoi; de pe harta Aldenorului, la harta sectorului.
+- **Un clic grăbit** (cifrele sunt PROVIZORII, în capul clasei): ce tocmai a apărut nu aude clicul, Enter, Spațiu și cifrele o treime de secundă, iar cine tot apasă în același loc nu e auzit până nu se oprește trei zecimi de secundă (`Ferestre.Apasat`, spus de cursor la fiecare apăsare). Cât nu se aude, vârful mănușii e stins. Esc și clicul dreapta se aud imediat.
+  - Regula e și la uși, la „Înapoi”, la răspunsurile unei discuții, la cartoanele de la „Joc nou” și la paginile nopții. Replicile dintr-o discuție merg cât de repede apeși.
+  - Întâmplările de pe drum au și jumătatea lor de secundă (`PanouEveniment.LaClic`), iar vestea unui pas deschide cartea abia după 0,8 secunde pe ecran.
+- **Discuția ascunsă cu ochiul** revine la prima ei tastă sau la primul clic, la aceeași replică.
+- **O fereastră nouă** intră cu trei rânduri: `Ferestre.Deschide(this, …)` în `OnEnable`, `Ferestre.Inchide(this)` în `OnDisable` și `if (!Ferestre.Aude(this)) return;` la începutul lui `Update`. Clicurile ei nu cer nimic (`LaMouse` întreabă singur). Când își schimbă butoanele sub mouse, spune `Ferestre.Schimbat()`.
 
 ## Butoanele pe roluri: patru feluri de benzi (24 decembrie 2026, cerut de autor; alese de Claude)
 

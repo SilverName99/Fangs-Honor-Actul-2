@@ -282,7 +282,7 @@ namespace FangsHonor.Sat
             // gone before its click
             if (m_TreceLa > 0f && Time.unscaledTime >= m_TreceLa && !(Mouse.current != null && Mouse.current.leftButton.isPressed)) Alege(Vecin(1, m => !m_Intrebati.Contains(m)));
             var k = Keyboard.current;
-            if (k == null || inchisa) return;   // (the key that closed a window is not the camp's too)
+            if (k == null || !Ferestre.Aude(this)) return;   // (the key that closed a window is not the camp's too)
             if (k.escapeKey.wasPressedThisFrame)
             {
                 m_Ui.DeschideMeniul();   // (its button at the top is hidden)

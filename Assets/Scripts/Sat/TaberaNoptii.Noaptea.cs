@@ -115,6 +115,7 @@ namespace FangsHonor.Sat
             Rescrie();
             m_LaTasta = Departe_;
             m_TastaDe = Time.unscaledTime + 0.6f;
+            Ferestre.Schimbat();   // (nor is it closed by a hand that goes on clicking there: Ferestre.Apasat)
             for (float t = 0f; !m_Departe; t += Time.deltaTime)
             {
                 // the mouse is heard when the keys are: the button stands where "Dormi" was, and a hurried second click closed a

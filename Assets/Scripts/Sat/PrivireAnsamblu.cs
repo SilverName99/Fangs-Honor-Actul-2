@@ -83,7 +83,11 @@ namespace FangsHonor.Sat
         public TintaSat SubMouse => m_Arata ? m_Sub : null;
 
         /// <summary>A click on the place's name: it stays until Esc, the same click or a click on something.</summary>
-        public void Comuta() => m_Fixata = !m_Fixata && Poate;
+        public void Comuta()
+        {
+            m_Fixata = !m_Fixata && Poate;
+            Ferestre.Schimbat();   // (the second click of a double one does not put it away again)
+        }
 
         /// <summary>Esc: closes it if a click had opened it (false: it was not).</summary>
         public bool Inchide()

@@ -272,9 +272,7 @@ namespace FangsHonor.Sat
         public static PovesteaSat Instanta { get; private set; }
 
         /// <summary>A talk is open (the village waits for it).</summary>
-        [field: Uitat("which window is open now")] public static bool Deschisa { get; private set; }
-
-        PanouEveniment m_Panou;
+        public static bool Deschisa => DialogSat.Deschis;
 
         void Awake()
         {
@@ -285,7 +283,6 @@ namespace FangsHonor.Sat
         void OnDestroy()
         {
             if (Instanta == this) Instanta = null;
-            Deschisa = false;
         }
 
         /// <summary>Someone has something to say now (a dialogue, or a talk whose conditions hold).</summary>
@@ -325,44 +322,8 @@ namespace FangsHonor.Sat
             return DialogSat.Porneste(Instanta, cine, ramura);
         }
 
-        /// <summary>A dialogue is open or closes (DialogSat).</summary>
-        internal static void PuneDeschisa(bool da) => Deschisa = da;
-
         /// <summary>Closes the open talk at once, wherever it has got to (the view changes; tests). Not the player's
         /// Esc any more: a talk is not cut short (DialogSat hears Esc itself, as "La revedere." in someone's menu).</summary>
-        public static void Inchide()
-        {
-            if (Instanta == null || !Deschisa) return;
-            Instanta.StopAllCoroutines();
-            if (Instanta.m_Panou != null) Destroy(Instanta.m_Panou.gameObject);
-            DialogSat.InchideTot();
-            Deschisa = false;
-        }
-
-        IEnumerator Ruleaza(Discutie d)
-        {
-            var ui = SatNavigare.Instanta != null ? SatNavigare.Instanta.interfata : null;
-            if (ui == null || ui.Panza == null || ui.tema == null) yield break;
-            Deschisa = true;
-            ui.Fisa(null, null);
-            while (d != null)
-            {
-                var e = new Calatoria.Eveniment { id = d.id, titlu = d.titlu, text = d.text, optiuni = d.optiuni };
-                m_Panou = PanouEveniment.Arata(ui.Panza, ui.tema, e, false);
-                while (m_Panou != null && !m_Panou.Gata) yield return null;
-                if (m_Panou == null) break;
-                var ales = m_Panou.Aleasa;
-                float ore = m_Panou.Ore;
-                Destroy(m_Panou.gameObject);
-                m_Panou = null;
-                // the hours it took pass (a rest at the inn)
-                if (ore > 0f && TimpSat.Momentul != null) TimpSat.Momentul.AvanseazaOra(ore, 0.6f);
-                d = ales != null && !string.IsNullOrEmpty(ales.apoi)
-                    ? discutii.FirstOrDefault(x => x.id == ales.apoi.Trim())
-                    : null;
-                yield return null;
-            }
-            Deschisa = false;
-        }
+        public static void Inchide() => DialogSat.InchideTot();
     }
 }

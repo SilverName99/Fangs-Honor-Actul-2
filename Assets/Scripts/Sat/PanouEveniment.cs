@@ -38,22 +38,17 @@ namespace FangsHonor.Sat
 
         /// <summary>An event's panel (or the page of a stage) is on the screen, waiting for its choice: the view under it
         /// stays as it is (Esc, the right button and the map's icon do nothing until it is answered).</summary>
-        public static bool Deschis => s_Deschise > 0 || PaginaDrumului.Deschisa;
-
-        [Uitat("which window is open now")] static int s_Deschise;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => s_Deschise = 0;
+        public static bool Deschis => Ferestre.Deschisa<PanouEveniment>() || PaginaDrumului.Deschisa;
 
         void OnEnable()
         {
-            s_Deschise++;
+            Ferestre.Deschide(this, Ferestre.Fel.Pagina);
             if (m_Voal != null) m_Voal.gameObject.SetActive(true);
         }
 
         void OnDisable()
         {
-            s_Deschise = Mathf.Max(0, s_Deschise - 1);
+            Ferestre.Inchide(this);
             // what it put among the interface's own pieces goes with it, at once
             if (m_Voal != null) m_Voal.gameObject.SetActive(false);
             Sus(null);
@@ -80,7 +75,6 @@ namespace FangsHonor.Sat
         // there is to do
         readonly List<Action> m_Taste = new List<Action>();
         bool m_MaiDeparte;
-        float m_De;
 
         /// <summary>Shows it; <paramref name="jurnal"/> = what is chosen goes in the road's journal (not for the talks in
         /// a village, nor for a stop). <paramref name="laEsc"/>: Esc and the right button choose the last option (a stop on
@@ -97,7 +91,6 @@ namespace FangsHonor.Sat
             p.m_E = e;
             p.m_Jurnal = jurnal;
             p.m_LaEsc = laEsc;
-            p.m_De = Time.unscaledTime;
             p.Construieste();
             return p;
         }
@@ -495,7 +488,7 @@ namespace FangsHonor.Sat
             }
             m_Taste.Add(() => Gata = true);
             m_MaiDeparte = true;
-            m_De = Time.unscaledTime;
+            Ferestre.Schimbat();
         }
 
         static void Vopseste(RectTransform pret, Color c)
@@ -505,7 +498,6 @@ namespace FangsHonor.Sat
         }
 
         bool m_Fereastra;   // the backpack (or another window) is open over the event
-        int m_Ocupat = -9;  // the last frame in which one was
 
         // the options answer to their numbers, "Mai departe" to Space and Enter too, as in a talk
         void Update()
@@ -518,13 +510,11 @@ namespace FangsHonor.Sat
                 Alegerea();
             }
             m_Fereastra = fereastra;
-            if (fereastra) m_Ocupat = Time.frameCount;
             var k = Keyboard.current;
             // (not at once: on the road Space holds the walk and 2 hurries it, and the panel may come under that very finger;
             // nor the Esc that has just closed the backpack over it: at a stop it would send them walking)
-            if (k == null || Gata || Time.unscaledTime < m_De + 0.35f || Time.frameCount <= m_Ocupat + 1) return;
-            var mouse = Mouse.current;
-            if (m_LaEsc && Aleasa == null && m_Taste.Count > 0 && (k.escapeKey.wasPressedThisFrame || (mouse != null && mouse.rightButton.wasPressedThisFrame)))
+            if (k == null || Gata || !Ferestre.Aude(this) || Ferestre.PreaDevreme) return;
+            if (m_LaEsc && Aleasa == null && m_Taste.Count > 0 && Ferestre.Inapoi(this))
             {
                 m_Taste[m_Taste.Count - 1]?.Invoke();
                 return;

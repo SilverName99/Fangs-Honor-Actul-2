@@ -304,7 +304,7 @@ namespace FangsHonor.Interfata
         {
             m_TinutLa = Time.frameCount;
             var tast = Keyboard.current;
-            if (tast != null && (tast.enterKey.wasPressedThisFrame || tast.numpadEnterKey.wasPressedThisFrame) && Time.unscaledTime > m_AseazaDe + 0.3f)
+            if (tast != null && (tast.enterKey.wasPressedThisFrame || tast.numpadEnterKey.wasPressedThisFrame) && Time.unscaledTime > m_AseazaDe + 0.3f && !Ferestre.PreaDevreme)
             {
                 laIncepe?.Invoke();
                 return;
@@ -351,7 +351,7 @@ namespace FangsHonor.Interfata
             if (l != m_SubMouse) MouseLa(l);
             if (m_SubMouse != null) PuneCarteaLuptatorului(m_SubMouse);
             if (m_LocSubMouse >= 0 || l != null && l.aliat) CursorJoc.Aprinde();   // chosen, or dragged from there
-            if (!mouse.leftButton.wasPressedThisFrame) return;
+            if (!mouse.leftButton.wasPressedThisFrame || Ferestre.PreaDevreme) return;
             if (l != null && l.aliat)
             {
                 AlegeOmul(l);

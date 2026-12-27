@@ -174,6 +174,7 @@ namespace FangsHonor.Sat
         {
             if (m_Pleaca) yield break;
             m_Pleaca = true;
+            Ferestre.Deschide(m_Negru, Ferestre.Fel.Negru);
             for (float a = 0f; a < 1f; a += Time.deltaTime / 0.4f)
             {
                 m_Negru.transform.SetAsLastSibling();   // (what somebody was just saying, in his bubble, goes dark with the rest)
@@ -189,6 +190,7 @@ namespace FangsHonor.Sat
         {
             m_Negru.color = Color.clear;
             m_Pleaca = false;
+            Ferestre.Inchide(m_Negru);
         }
 
         // Back to the map ("Înapoi", the small map, Esc, the right button), the walk going on there. Not while an event
@@ -306,6 +308,7 @@ namespace FangsHonor.Sat
                     if (alt != null)
                     {
                         m_Pleaca = true;
+                        Ferestre.Deschide(m_Negru, Ferestre.Fel.Negru);
                         if (mz != null) mz.PuneOraTotala(mz.OraTotala + 0.01f);   // (surely past dawn: before it, the first camp would come again)
                         yield return Joc.DupaNegru(() => Calatoria.Incarca(alt), RamaneAici);
                         yield break;
@@ -405,19 +408,8 @@ namespace FangsHonor.Sat
 
         void Update()
         {
-            var k = UnityEngine.InputSystem.Keyboard.current;
-            var mouse = UnityEngine.InputSystem.Mouse.current;
-            if ((k != null && k.escapeKey.wasPressedThisFrame) || (mouse != null && mouse.rightButton.wasPressedThisFrame))
-            {
-                // something open over the road (the book, the inventory, the backpack's sheet, "N-ai loc pentru…"):
-                // Esc and the right button close at most that, and never leave the road with it (as in the village)
-                if (InterfataSat.FereastraDeschisa)
-                {
-                    m_Ui.InchideFereastra();
-                    return;
-                }
-                Inapoi();   // (not while an event or the camp has the screen)
-            }
+            // (with something open over the road they close at most that, and never leave the road with it, as in the village)
+            if (Ferestre.LumeaInapoi) Inapoi();
         }
 
         // ---------------------------------------------------------------- the small map

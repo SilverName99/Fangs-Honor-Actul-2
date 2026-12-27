@@ -51,6 +51,9 @@ namespace FangsHonor.Interfata
 
         public bool Deschis => gameObject.activeSelf;
 
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Fereastra);
+        void OnDisable() => Ferestre.Inchide(this);
+
         /// <summary>The book, hidden; <paramref name="cer"/> gives the sky behind the faces (after the weather and the night).</summary>
         public static PanoulGrupului Creeaza(Transform canvas, TemaInterfata tema, Forme forme, AsezareLupta asezare, Action schimbat, Action<Medalion> cer = null)
         {

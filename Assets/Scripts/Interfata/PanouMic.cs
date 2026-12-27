@@ -16,23 +16,21 @@ namespace FangsHonor.Interfata
     /// </summary>
     public class PanouMic : MonoBehaviour
     {
-        public static PanouMic Deschis { get; private set; }
+        public static PanouMic Deschis => Ferestre.Cea<PanouMic>();
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => Deschis = null;
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Fereastra);
+        void OnDisable() => Ferestre.Inchide(this);
 
         /// <summary>Shows a panel on <paramref name="panza"/>: its title (null = none), its text (null = none) and its
         /// buttons; each button closes it, then does what it says. <paramref name="fix"/>: a click beside it doesn't close it.</summary>
         public static PanouMic Arata(RectTransform panza, TMP_FontAsset altfel, string titlu, string text, bool fix, params (string text, Action clic)[] butoane)
         {
-            if (Deschis != null) Destroy(Deschis.gameObject);
+            if (Deschis != null) Deschis.Inchide();
             var root = Ui.Nou("Panoul mic", panza);
             Ui.Umple(root);
             root.SetAsLastSibling();
             var p = root.gameObject.AddComponent<PanouMic>();
-            Deschis = p;
             p.m_Fix = fix;
-            p.m_Cadru = Time.frameCount;
             var umbra = Ui.Imagine("Umbra", root, null, new Color(0f, 0f, 0f, FonturiActul1.Voal(0.6f)));
             Ui.Umple(umbra.rectTransform, -20f, -20f);
             if (!fix) LaMouse.Pe(umbra.gameObject).clic = () => p.Inchide();
@@ -122,7 +120,6 @@ namespace FangsHonor.Interfata
                 p.Inchide();
                 apoi?.Invoke();
             };
-            p.m_Cadru = Time.frameCount;
             return p;
         }
 
@@ -168,7 +165,6 @@ namespace FangsHonor.Interfata
         {
             text = Pergament.Legat(text);
             var p = Arata(panza, altfel, titlu, null, true);
-            p.m_DeCand = Time.unscaledTime + 0.35f;
             var corp = (RectTransform)p.transform.Find("Tabla/Corp");
             float latime = corp.sizeDelta.x, inaltime = corp.sizeDelta.y;
             var tx = Ui.Cerneala(Ui.Text("Text", corp, text, 27f, FonturiActul1.Maro, TextAlignmentOptions.Top, FonturiActul1.Georgia(altfel)), 0.1f);
@@ -206,17 +202,18 @@ namespace FangsHonor.Interfata
         const float k_LiteraVestii = 24f;   // the smallest letters of news that could be read on two boards
         float m_Litera = 28f;               // the size its text ended at
         Action m_LaTasta;   // a panel of news: what Enter and Space do (its one button)
-        int m_Cadru;
-        float m_DeCand;     // from when on the keys are its own (0: at once)
-        bool m_Fix, m_Inchide;
+        bool m_Fix;
 
         void Update()
         {
-            if (Time.frameCount == m_Cadru || Time.unscaledTime < m_DeCand) return;   // not the key that opened it
-            var k = Keyboard.current;
-            if (k == null) return;
             // Esc closes a panel that a click beside it closes too ("Dormi"); one that waits for its answer stays
-            if (!m_Fix && k.escapeKey.wasPressedThisFrame) m_Inchide = true;
+            if (!m_Fix && Ferestre.Inapoi(this))
+            {
+                Inchide();
+                return;
+            }
+            var k = Keyboard.current;
+            if (k == null || !Ferestre.Aude(this) || Ferestre.PreaDevreme) return;
             for (int i = 0; i < m_Taste.Count && i < 9; i++)
                 if (k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame)
                 {
@@ -230,13 +227,6 @@ namespace FangsHonor.Interfata
                 m_LaTasta = null;
                 f();
             }
-        }
-
-        // closed by Esc at the frame's end: whoever else hears the same Esc in this frame (the village, the road seen
-        // up close) still finds the panel open and stays in its view, whichever of them is updated first
-        void LateUpdate()
-        {
-            if (m_Inchide) Inchide();
         }
 
         // its buttons by the keys 1, 2, 3...: the number is written on each, small, before its word
@@ -287,13 +277,8 @@ namespace FangsHonor.Interfata
 
         public void Inchide()
         {
-            if (Deschis == this) Deschis = null;
+            Ferestre.Inchide(this);
             Destroy(gameObject);
-        }
-
-        void OnDestroy()
-        {
-            if (Deschis == this) Deschis = null;
         }
     }
 }

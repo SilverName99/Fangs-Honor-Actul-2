@@ -24,10 +24,7 @@ namespace FangsHonor.Sat
         const float k_Litera = 30f, k_LiteraMin = 20f;   // the handwriting's size: as large as the page has room
 
         /// <summary>A page is on the screen: the map waits, as at an event (<see cref="PanouEveniment.Deschis"/>).</summary>
-        [field: Uitat("a window")] public static bool Deschisa { get; private set; }
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => Deschisa = false;
+        public static bool Deschisa => Ferestre.Deschisa<PaginaDrumului>();
 
         /// <summary>The button pressed, by its number (-1 = none yet).</summary>
         public int Ales { get; private set; } = -1;
@@ -36,7 +33,6 @@ namespace FangsHonor.Sat
         CanvasGroup m_Grup;
         Image m_Voal;
         int m_Butoane;
-        float m_De;
 
         static Color Cerneala => FonturiActul1.Maro;
 
@@ -53,7 +49,6 @@ namespace FangsHonor.Sat
             var p = fond.gameObject.AddComponent<PaginaDrumului>();
             p.m_Tema = tema;
             p.m_Butoane = butoane.Length;
-            p.m_De = Time.unscaledTime;
             p.m_Voal = CasetaDialog.Voal(p, 0.62f);
             p.m_Grup = fond.gameObject.AddComponent<CanvasGroup>();
             p.m_Grup.alpha = 0f;
@@ -82,13 +77,13 @@ namespace FangsHonor.Sat
 
         void OnEnable()
         {
-            Deschisa = true;
+            Ferestre.Deschide(this, Ferestre.Fel.Pagina);
             if (m_Voal != null) m_Voal.gameObject.SetActive(true);
         }
 
         void OnDisable()
         {
-            Deschisa = false;
+            Ferestre.Inchide(this);
             if (m_Voal != null) m_Voal.gameObject.SetActive(false);
         }
 
@@ -277,12 +272,11 @@ namespace FangsHonor.Sat
         void Update()
         {
             m_Grup.alpha = Mathf.MoveTowards(m_Grup.alpha, 1f, Time.unscaledDeltaTime / 0.35f);
-            // (not the key that opened it, nor one meant for a window over it)
-            if (InterfataSat.FereastraDeschisa) m_De = Time.unscaledTime;
+            // (it comes by itself: not even Esc is heard before it is seen)
             var k = Keyboard.current;
-            if (k == null || Ales >= 0 || Time.unscaledTime < m_De + 0.35f) return;
+            if (k == null || Ales >= 0 || !Ferestre.Aude(this) || Ferestre.PreaDevreme) return;
             if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame) Alege(0);
-            else if (k.escapeKey.wasPressedThisFrame) Alege(m_Butoane - 1);
+            else if (Ferestre.Inapoi(this)) Alege(m_Butoane - 1);
         }
     }
 }

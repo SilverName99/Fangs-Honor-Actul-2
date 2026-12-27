@@ -595,6 +595,11 @@ Decis de autor:
   - **Vestea sosirii** stă pe panoul mic până la „Mai departe”, după un drum cu cel puțin o noapte în tabără sau când pleacă cineva din grup. După un drum scurt rămâne fișa de la mouse (**propus de Claude**).
   - **Fețele de sus** urmează grupul pe loc; fața celui venit strălucește o clipă, iar la 5–6 fețe pasul dintre ele se strânge.
   - **Pe drumul văzut de aproape**, Esc, clicul dreapta și „Înapoi” nu mai sar peste un eveniment sau peste tabără; cât țin ele, „Înapoi” e ascuns.
+- **Un singur loc știe ce e deschis** (făcut, 27 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md` și în `Assets/Scripts/Interfata/Ferestre.cs`):
+  - Esc și clicul dreapta închid fereastra de deasupra, și doar pe ea, peste tot la fel: și cufărul, marfa negustorului, pagina etapei sau cartea din luptă. Pe ecranul gol al satului și al hărților, amândouă te duc înapoi, ca până acum; de pe harta Aldenorului, la harta sectorului (acolo nu făceau nimic).
+  - Al doilea clic al unui dublu clic nu mai apasă ce tocmai a apărut sub el: o fereastră nouă ascultă clicul, Enter, Spațiu și cifrele după o treime de secundă, iar o mână care tot apasă în același loc nu se aude până nu se oprește puțin (PROVIZORIU, amândouă). Esc merge imediat.
+  - Un dialog ascuns cu ochiul revine la prima tastă sau la primul clic, la aceeași replică. Înainte mergea mai departe nevăzut.
+  - I și C merg și la o întâmplare de pe drum și în tabără, dar nu peste un dialog, peste cufăr sau peste un panou mic.
 
 - **Textele, pe o singură voce** (făcut, 25 decembrie 2026, în tura de noapte; regula Actului 1 și cuvintele sunt **propuse de Claude**, după ce autorul a lăsat alegerile pe mâna lui):
   - **Cine vorbește**: povestea o spune Vale, „eu” cât e singur în Baum și „noi” de când pleacă grupul; interfața îi spune jucătorului „tu”; „voi” rămâne doar în replicile oamenilor.

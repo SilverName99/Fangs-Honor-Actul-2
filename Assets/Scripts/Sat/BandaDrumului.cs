@@ -29,7 +29,6 @@ namespace FangsHonor.Sat
         bool m_PeHarta;
         HartaSectorului.Plan m_Plan;
         float m_Suma;
-        int m_Ocupat = -1;   // the last frame in which something else had the keys
 
         /// <summary>It is on the screen now.</summary>
         public bool Arata { get; private set; }
@@ -125,13 +124,12 @@ namespace FangsHonor.Sat
             Arata = peDrum && !Calatoria.LaTabara && !m_Ascunsa() && !PanouEveniment.Deschis;
             m_Grup.alpha = Mathf.MoveTowards(m_Grup.alpha, Arata ? 1f : 0f, Time.unscaledDeltaTime / 0.2f);
             m_Grup.blocksRaycasts = Arata;
-            if (!Arata || InterfataSat.FereastraDeschisa) m_Ocupat = Time.frameCount;
             if (peDrum) Titlul();   // (under an event too, one may come at the day's first step; and while a camp asked for waits for the dusk)
             if (!Arata) return;
             Scrie();
             // (a key that has just closed something else is not one of these too)
             var k = Keyboard.current;
-            if (k == null || Time.frameCount <= m_Ocupat + 1) return;
+            if (k == null || !Ferestre.LumeaAude || Ferestre.PreaDevreme) return;
             if (k.spaceKey.wasPressedThisFrame) Pasul.Pauza = !Pasul.Pauza;
             if (k.digit2Key.wasPressedThisFrame || k.numpad2Key.wasPressedThisFrame) Pasul.Repede = !Pasul.Repede;
         }

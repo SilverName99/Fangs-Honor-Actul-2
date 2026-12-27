@@ -1636,13 +1636,16 @@ namespace FangsHonor.Interfata
                 }
             }
             if (LaMeniu()) return;
-            if (m_Sfarsit || PanouMic.Deschis != null) return;   // the page of the end, or a question: the keys and the mouse are theirs
+            // the page of the end, or a question: the keys and the mouse are theirs. The group's book hears its own from here, whichever
+            // is open over the fight: the fight's, or the journey's
+            var carte = Ferestre.Sus is PanoulGrupului || Ferestre.Sus is FangsHonor.Sat.CarteaJocului ? Ferestre.Sus : null;
+            if (m_Sfarsit || !Ferestre.LumeaAude && !Ferestre.Aude(carte)) return;
             var tast = Keyboard.current;
             if (tast != null && tast.hKey.wasPressedThisFrame && !m_Intunecat) Ascunde(!m_Ascuns);
             if (m_Ascuns) return;
             if (m_DinCarte && !m_CarteaDrumului.Deschis) InchideCartea();   // by its own button, or a click beside it
             if (tast != null && tast.gKey.wasPressedThisFrame) DeschideGrupul(!GrupulDeschis);
-            if (GrupulDeschis && tast != null && tast.escapeKey.wasPressedThisFrame) { DeschideGrupul(false); return; }
+            if (Ferestre.Inapoi(carte)) { DeschideGrupul(false); return; }
             foreach (var kv in m_IneleGoale) if (kv.Value != null && kv.Value.enabled) PuneInelulGol(kv.Key, kv.Value);
             if (tast != null && tast.cKey.wasPressedThisFrame) { DeschideGrupul(!GrupulDeschis); return; }   // the book has one key everywhere, C (G is the one from before)
             m_GlowSchimba.color = new Color(1f, 0.8f, 0.35f, m_CereMutare ? 0.6f + 0.3f * Mathf.Sin(Time.unscaledTime * 4f) : 0f);
@@ -1664,16 +1667,16 @@ namespace FangsHonor.Interfata
                 int loc = l != null && m_Tinte.Contains(l) ? -1 : LocGolLa(mouse.position.ReadValue());
                 if (loc >= 0) l = null;
                 if (loc != m_LocSubMouse) { m_LocSubMouse = loc; ActualizeazaIneleGoale(); }
-                if (loc >= 0 && mouse.leftButton.wasPressedThisFrame) { laLoc?.Invoke(loc); return; }
+                bool clic = mouse.leftButton.wasPressedThisFrame && !Ferestre.PreaDevreme;
+                if (loc >= 0 && clic) { laLoc?.Invoke(loc); return; }
                 if (l != m_SubMouse && !m_Clipire) MouseLa(l);   // not while a foe's targets show
-                if (mouse.leftButton.wasPressedThisFrame && l != null) Clic(l);
+                if (clic && l != null) Clic(l);
                 if (loc >= 0 || PoateClic(l)) CursorJoc.Aprinde();
             }
             else if (m_SubMouse != null && !m_MouseDinUi && !m_Clipire)
                 MouseLa(null);
             if (m_SubMouse != null) PuneCarteaLuptatorului(m_SubMouse);
-            if (m_Aleasa != null && (mouse.rightButton.wasPressedThisFrame || Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame))
-                laAbilitate?.Invoke(null);   // let go of the chosen ability
+            if (m_Aleasa != null && Ferestre.LumeaInapoi) laAbilitate?.Invoke(null);   // let go of the chosen ability
         }
 
         /// <summary>

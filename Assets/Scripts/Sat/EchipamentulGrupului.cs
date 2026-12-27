@@ -15,11 +15,8 @@ namespace FangsHonor.Sat
     /// </summary>
     public partial class EchipamentulGrupului : MonoBehaviour
     {
-        /// <summary>The window is open somewhere (the walk waits, Esc closes it).</summary>
-        [field: Uitat("which window is open now")] public static bool Deschis { get; private set; }
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => Deschis = false;
+        /// <summary>Its page is the inventory's: open with it.</summary>
+        public static bool Deschis => InventarulGrupului.Deschis;
 
         InventarulGrupului m_Inventar;
         Tava m_Tava;
@@ -32,13 +29,7 @@ namespace FangsHonor.Sat
             m_Foi = foi;
         }
 
-        void OnEnable() => Deschis = true;
-
-        void OnDisable()
-        {
-            Deschis = false;
-            RenuntaTras();
-        }
+        void OnDisable() => RenuntaTras();
 
         // ---------------------------------------------------------------- drag and drop
 

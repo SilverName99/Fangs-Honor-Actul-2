@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace FangsHonor.Interfata
@@ -18,10 +17,7 @@ namespace FangsHonor.Interfata
     /// </summary>
     public class MeniulJocului : MonoBehaviour
     {
-        public static MeniulJocului Deschis { get; private set; }
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Uita() => Deschis = null;
+        public static MeniulJocului Deschis => Ferestre.Cea<MeniulJocului>();
 
         const float k_Latime = 1728f, k_Inaltime = 1080f, k_Sus = 305f, k_Jos = 127f, k_Lateral = 250f;
         const float k_Corp = k_Latime - 2f * k_Lateral;
@@ -31,8 +27,7 @@ namespace FangsHonor.Interfata
         RectTransform m_Panza, m_Tabla, m_Corp;
         TMP_FontAsset m_Altfel;
         TextMeshProUGUI m_Titlu;
-        bool m_DoarOptiuni, m_InOptiuni, m_Inchide;
-        int m_Cadru;
+        bool m_DoarOptiuni, m_InOptiuni;
         Forme m_Forme;
 
         // the options, as they are shown
@@ -65,16 +60,8 @@ namespace FangsHonor.Interfata
             return m;
         }
 
-        void OnEnable()
-        {
-            Deschis = this;
-            m_Cadru = Time.frameCount;
-        }
-
-        void OnDisable()
-        {
-            if (Deschis == this) Deschis = null;
-        }
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Fereastra, estompat: true);
+        void OnDisable() => Ferestre.Inchide(this);
 
         void Construieste(float voal)
         {
@@ -103,6 +90,7 @@ namespace FangsHonor.Interfata
             m_Titlu.text = titlu;
             m_Corp = Ui.Nou("Corp", m_Tabla);
             Ui.Pune(m_Corp, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_Corp, k_Inaltime - k_Sus - k_Jos), new Vector2(0f, -k_Sus));
+            Ferestre.Schimbat();   // (the second click of a double one finds other buttons there)
             return m_Corp;
         }
 
@@ -136,7 +124,7 @@ namespace FangsHonor.Interfata
         {
             var rt = PanouMic.Buton(m_Corp, text, marime, 34f, m_Altfel);
             Ui.Pune(rt, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), marime, poz);
-            LaMouse.Pe(rt.gameObject).clic += () => { if (PanouMic.Deschis == null) clic(); };
+            LaMouse.Pe(rt.gameObject).clic += () => { if (Ferestre.Aude(this)) clic(); };
             var piesa = FonturiActul1.Piesa(icon);
             if (piesa == null) return;
             var t = rt.GetComponentInChildren<TextMeshProUGUI>();
@@ -286,18 +274,9 @@ namespace FangsHonor.Interfata
                 m_VeziEcranul = 0.25f;
                 ArataEcranul();
             }
-            if (Time.frameCount == m_Cadru || PanouMic.Deschis != null) return;
-            var k = Keyboard.current;
-            var mouse = Mouse.current;
-            if ((k == null || !k.escapeKey.wasPressedThisFrame) && (mouse == null || !mouse.rightButton.wasPressedThisFrame)) return;
+            if (!Ferestre.Inapoi(this)) return;
             if (m_InOptiuni && !m_DoarOptiuni) Butoanele();
-            else m_Inchide = true;
-        }
-
-        // closed by a key at the frame's end: the village or the road, hearing the same Esc, still finds it open
-        void LateUpdate()
-        {
-            if (m_Inchide) Inchide();
+            else Inchide();
         }
     }
 }

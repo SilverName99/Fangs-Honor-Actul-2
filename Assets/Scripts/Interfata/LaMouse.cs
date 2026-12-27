@@ -38,7 +38,7 @@ namespace FangsHonor.Interfata
 
         public void OnPointerClick(PointerEventData e)
         {
-            if (e.button == PointerEventData.InputButton.Left) clic?.Invoke();
+            if (e.button == PointerEventData.InputButton.Left && Ferestre.SeAudeClicul) clic?.Invoke();
         }
 
         void OnDisable()

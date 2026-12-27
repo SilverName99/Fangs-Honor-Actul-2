@@ -595,9 +595,8 @@ namespace FangsHonor.Sat
 
         InventarulGrupului m_Inventar;
 
-        /// <summary>The book, the inventory or the gear's window is open (the walk waits), or the cards at the beginning.</summary>
-        public static bool FereastraDeschisa => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis || PovesteaSat.Deschisa
-                                                || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null || CartoaneInceput.Deschise;
+        /// <summary>The book, a talk, a question or another window is open (the walk waits): <see cref="Ferestre"/> knows them all.</summary>
+        public static bool FereastraDeschisa => Ferestre.StauOrele;
 
         // ---------------------------------------------------------------- the bed, the chest, the backpack too full (Act 1)
 
@@ -703,18 +702,19 @@ namespace FangsHonor.Sat
             if (m_Inventar != null && m_Inventar != pastreaza && m_Inventar.Activ) m_Inventar.Arata(false);
         }
 
-        /// <summary>Esc or the right button with something open: closes the book or the inventory (which goes back to the
-        /// book when it was opened from there). A talk is not cut short (as in Act 1: closed halfway it kept what
-        /// its lines had done and lost what was to come; in someone's menu Esc is "La revedere.", heard by the
-        /// dialogue itself), and the chest, the small panels and the cards at the beginning hear their own keys. True =
-        /// something is open (closed now or not): the caller stays in its view.</summary>
+        /// <summary>Closes the book or the inventory (which goes back to the book when it was opened from there), if it is the
+        /// one on top. A talk is not cut short (as in Act 1: closed halfway it kept what its lines had done and lost what
+        /// was to come; in someone's menu Esc is "La revedere.", heard by the dialogue itself), and the others hear their
+        /// own keys. True = something is open (closed now or not).</summary>
         public bool InchideFereastra()
         {
-            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null || CartoaneInceput.Deschise) return true;
-            if (InchideCartea()) return true;
-            if (m_Inventar == null || !m_Inventar.Activ) return false;
-            Fisa(null, null);
-            m_Inventar.Iesi();
+            if (!FereastraDeschisa) return false;
+            if (Ferestre.Sus == m_Cartea) InchideCartea();
+            else if (Ferestre.Sus == m_Inventar)
+            {
+                Fisa(null, null);
+                m_Inventar.Iesi();
+            }
             return true;
         }
 
@@ -768,10 +768,10 @@ namespace FangsHonor.Sat
             Convoiul.Vezi(this);
             var k = UnityEngine.InputSystem.Keyboard.current;
             if (k == null) return;
-            // I and C: not over a talk, the chest or a small panel (as in Act 1). Opened over a talk, the window took
-            // the screen while the talk under it went on hearing the keys; over the chest or a panel, the blurred
-            // screen stayed after it. At an event on the road and in the camp they stay: rations are made there.
-            if (PovesteaSat.Deschisa || PanouMic.Deschis != null || CufarulSat.Deschis != null || MeniulJocului.Deschis != null || CartoaneInceput.Deschise) return;
+            if (Ferestre.Inapoi(m_Cartea) || Ferestre.Inapoi(m_Inventar)) InchideFereastra();
+            // I and C: not over a talk, the chest or a small panel (as in Act 1). At an event on the road and in the camp they
+            // stay: rations are made there
+            if (!Ferestre.SePoateDeschide && !Ferestre.Aude(m_Cartea) && !Ferestre.Aude(m_Inventar)) return;
             if (k.iKey.wasPressedThisFrame)
             {
                 if (InventarulGrupului.Deschis) InchideFereastra();
@@ -784,14 +784,10 @@ namespace FangsHonor.Sat
             }
         }
 
-        // the windows that stand over the screen blurred; a talk and the small panels don't (back from the merchant's goods,
-        // the talk under them must show again)
-        static bool PesteEcran => CarteaJocului.Deschisa || InventarulGrupului.Deschis || EchipamentulGrupului.Deschis
-                                  || CufarulSat.Deschis != null || MeniulJocului.Deschis != null;
-
         void LateUpdate()
         {
-            if (m_Fundal != null && m_Fundal.gameObject.activeSelf && !m_Prinde && !PesteEcran) m_Fundal.gameObject.SetActive(false);
+            // (back from the merchant's goods, the talk under them must show again)
+            if (m_Fundal != null && m_Fundal.gameObject.activeSelf && !m_Prinde && !Ferestre.Estompat) m_Fundal.gameObject.SetActive(false);
             // the map's icon hides under the night's camp and while one talks; shown, it keeps its dimness (written
             // here every frame, so this is where it must be right: it used to come back whole, as if Kaia's map were there)
             if (m_Harta != null && m_HartaSpre != null)

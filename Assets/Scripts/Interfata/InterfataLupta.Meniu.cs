@@ -18,7 +18,6 @@ namespace FangsHonor.Interfata
         RectTransform m_PanzaMeniu;
         RawImage m_FundalMeniu;
         bool m_VineMeniul;   // asked for, it shows at the end of this frame
-        int m_AlteTaste = -9;   // the last frame in which the keys were another's
 
         // beside the eye; it goes with the rest of the interface, during a blow and while one looks at the land
         void ConstruiesteMeniul()
@@ -50,8 +49,7 @@ namespace FangsHonor.Interfata
             if (m_VineMeniul || MeniulJocului.Deschis != null) return true;
             var k = Keyboard.current;
             // the page of the end, a question or the book hear their own keys (the 2 that says "Rămâi" is not the second ability too)
-            if (m_Sfarsit || PanouMic.Deschis != null || GrupulDeschis) m_AlteTaste = Time.frameCount;
-            if (k == null || Time.frameCount <= m_AlteTaste + 1) return false;
+            if (k == null || m_Sfarsit || !Ferestre.LumeaAude) return false;
             Cifrele(k);
             if (!k.escapeKey.wasPressedThisFrame || m_Aleasa != null && m_AlJucatorului) return false;   // an ability picked and not used yet: it is let go
             DeschideMeniul();
@@ -74,7 +72,7 @@ namespace FangsHonor.Interfata
                     m_CifreTaste[i] = d.gameObject.AddComponent<CanvasGroup>();
                 }
                 m_CifreTaste[i].alpha = !m_IcoAbil[i].enabled ? 0f : m_IcoAbil[i].color == Color.white ? 1f : 0.55f;   // (dim with an ability that can't be used)
-                if (!m_Ascuns && (k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame)) ApasaAbilitatea(i);
+                if (!m_Ascuns && !Ferestre.PreaDevreme && (k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame)) ApasaAbilitatea(i);
             }
         }
 

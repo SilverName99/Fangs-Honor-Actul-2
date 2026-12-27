@@ -65,11 +65,14 @@ namespace FangsHonor.Sat
             return s_Acum = c;
         }
 
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Fereastra);
+        void OnDisable() => Ferestre.Inchide(this);
+
         void Update()
         {
             m_Peste |= Sari;
             var kb = Keyboard.current;
-            if (kb == null) return;
+            if (kb == null || !Ferestre.Aude(this)) return;
             if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) m_MaiDeparte = true;
             if (kb.escapeKey.wasPressedThisFrame) m_Peste = true;
         }
@@ -83,6 +86,7 @@ namespace FangsHonor.Sat
             {
                 if (m_Peste) break;
                 m_Text.text = Ui.Legat(t.Replace("<br>", "\n"));   // (no word alone on the last row of a paragraph)
+                Ferestre.Schimbat();   // (a hand that goes on clicking gets to this one, not past it: Ferestre.Apasat)
                 yield return Trece(0f, 1f, 0.8f);
                 m_MaiDeparte = false;
                 while (!m_MaiDeparte && !m_Peste) yield return null;

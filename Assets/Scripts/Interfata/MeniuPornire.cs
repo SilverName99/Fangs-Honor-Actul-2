@@ -194,7 +194,7 @@ namespace FangsHonor.Interfata
             var marime = new Vector2(310f, 124.4f);
             var b = PanouMic.Buton(m_Foaie, text, marime, 27f, Altfel);
             Ui.Pune(b, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), marime, new Vector2(x, y));
-            LaMouse.Pe(b.gameObject).clic += () => { if (!m_Pleaca && MeniulJocului.Deschis == null && PanouMic.Deschis == null) clic(); };
+            LaMouse.Pe(b.gameObject).clic += () => { if (!m_Pleaca && Ferestre.LumeaAude) clic(); };
         }
 
         // a line in brown ink on the sheet, its middle at y

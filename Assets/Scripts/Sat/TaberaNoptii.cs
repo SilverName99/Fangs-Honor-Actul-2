@@ -21,20 +21,15 @@ namespace FangsHonor.Sat
     public partial class TaberaNoptii : MonoBehaviour
     {
         /// <summary>The camp is on the screen (the map's icon hides under it).</summary>
-        public static bool Deschisa => s_Cate > 0;
-        [Uitat("which window is open now")] static int s_Cate;
+        public static bool Deschisa => Ferestre.Deschisa<TaberaNoptii>();
 
         [Uitat("only not to hear the same talk two nights in a row")] static string s_Povestit;   // how last night's talk at the fire began
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void UitaDeschisa()
-        {
-            s_Cate = 0;
-            s_Povestit = null;
-        }
+        static void UitaPovestea() => s_Povestit = null;
 
-        void OnEnable() => s_Cate++;
-        void OnDisable() => s_Cate = Mathf.Max(0, s_Cate - 1);
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Pagina);
+        void OnDisable() => Ferestre.Inchide(this);
 
         // a little talk at the fire, only among those in the group (PROVISIONAL, proposed by Claude)
         static readonly (string cine, string text)[][] k_Povesti =

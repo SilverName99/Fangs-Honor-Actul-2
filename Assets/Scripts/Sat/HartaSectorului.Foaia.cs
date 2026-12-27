@@ -40,7 +40,8 @@ namespace FangsHonor.Sat
         BandaZilelor m_Banda;
         Plan m_Plan, m_Arata;
         Loc m_CardLoc;
-        int m_CardCadru;       // the frame it was opened in: the key that opened it is not one of its own
+        string m_CardInPlus;                 // the line more it was opened with
+        (int ratii, int lemne) m_CardAveam;  // what the group had when it was written
         float m_CardApare = 1f;
 
         // one of the numbers of a way: what it is, how much, what goes with it
@@ -277,6 +278,8 @@ namespace FangsHonor.Sat
         void ArataCardul(Loc l, string nota = null)
         {
             m_CardLoc = l;
+            m_CardInPlus = nota;
+            m_CardAveam = (Grupul.Ratii, Grupul.Lemne);
             m_Arata = Planifica(l);
             SatNavigare.Instanta.interfata?.Fisa(null, null);
             var bariera = BarieraLa(l);
@@ -296,8 +299,8 @@ namespace FangsHonor.Sat
                 m_CardApare = 0f;
                 m_CardGrup.alpha = 0f;
             }
-            m_CardCadru = Time.frameCount;
             m_Card.gameObject.SetActive(true);   // (first: a hidden text is measured wrong)
+            Ferestre.Deschide(m_Card, Ferestre.Fel.Foaie);
             m_Card.SetAsLastSibling();
             m_Voal.gameObject.SetActive(true);
             AseazaFoaia();
@@ -643,7 +646,6 @@ namespace FangsHonor.Sat
         }
 
         int m_Aprins = -1;
-        int m_FoaieOcupat = -9;   // the last frame in which something stood over the sheet
 
         Vector2 PeEcran(Vector2 px) => m_Strat.anchoredPosition + new Vector2(px.x, -px.y) * m_Strat.localScale.x;
 
@@ -652,6 +654,7 @@ namespace FangsHonor.Sat
         {
             if (m_Card == null || !m_Card.gameObject.activeSelf) return false;
             m_Card.gameObject.SetActive(false);
+            Ferestre.Inchide(m_Card);
             m_Voal.gameObject.SetActive(false);
             if (m_Oprit) ArataCalea(Calatoria.Plan, true);   // held on the road: the way it is on again
             else if (!Merge) ArataCalea(null, false);
@@ -684,11 +687,10 @@ namespace FangsHonor.Sat
                 m_CardGrup.alpha = m_CardApare;
             }
             AseazaFoaia();
-            // under a question, a piece of news or the backpack the keys are theirs, the one that closes them too (they may
-            // have heard it before the sheet, in this very frame)
-            if (InterfataSat.FereastraDeschisa || PanouEveniment.Deschis) m_FoaieOcupat = Time.frameCount;
+            // (rations made in the backpack, opened over it: what is still missing is counted again)
+            if (m_CardAveam != (Grupul.Ratii, Grupul.Lemne)) ArataCardul(m_CardLoc, m_CardInPlus);
             var k = Keyboard.current;
-            if (k == null || InMers || Time.frameCount == m_CardCadru || Time.frameCount <= m_FoaieOcupat + 1) return;
+            if (k == null || InMers || !Ferestre.Aude(m_Card) || Ferestre.PreaDevreme) return;
             bool enter = k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame;
             if (!m_Doua.gameObject.activeSelf)
             {

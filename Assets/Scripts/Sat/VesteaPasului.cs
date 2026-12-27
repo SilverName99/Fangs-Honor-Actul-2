@@ -53,7 +53,13 @@ namespace FangsHonor.Sat
             var lm = LaMouse.Buton(f.gameObject, 1.015f);
             lm.intra = () => v.m_Peste = true;
             lm.iese = () => v.m_Peste = false;
-            lm.clic = () => v.Deschide();
+            // (it comes where a talk's frame was: the clicks of a hurried hand are not for it either, until that hand has rested a little)
+            lm.poate = () => v.m_De > k_DeCitit;
+            lm.clic = () =>
+            {
+                if (v.m_De > k_DeCitit) v.Deschide();
+                else v.m_De = Mathf.Min(v.m_De, k_DeCitit - 0.3f);
+            };
             return v;
         }
 

@@ -992,6 +992,7 @@ namespace FangsHonor.Sat
             var p = InMers || !isActiveAndEnabled ? null : Planifica(l);
             if (p == null) return;
             m_Card.gameObject.SetActive(false);
+            Ferestre.Inchide(m_Card);
             m_Voal.gameObject.SetActive(false);
             if (m_Oprit) AltDrum(p);
             else StartCoroutine(Pleaca(p));

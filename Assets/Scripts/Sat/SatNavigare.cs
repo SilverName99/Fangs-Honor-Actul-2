@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using FangsHonor.Interfata;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -190,13 +191,10 @@ namespace FangsHonor.Sat
             if (!Trece) Incadreaza(cam.transform.position, cam.orthographicSize / Plin);
             var mouse = Mouse.current;
             if (Trece || mouse == null) return;
-            // the book or the inventory open: Esc or the right button close it, the village waits (a talk is not
-            // closed by them, nor a panel that waits for its answer: InterfataSat.InchideFereastra)
+            // the book, a talk, a panel: the village waits (their keys and their clicks are theirs: Ferestre)
             if (InterfataSat.FereastraDeschisa)
             {
                 Sub(null);
-                var kb = Keyboard.current;
-                if ((kb != null && kb.escapeKey.wasPressedThisFrame) || mouse.rightButton.wasPressedThisFrame) interfata?.InchideFereastra();
                 return;
             }
             // walking on the sector's map, or an event's panel waiting for its choice (the garrison at the bridge): the
@@ -214,10 +212,9 @@ namespace FangsHonor.Sat
             Sub(peUi ? null : placuta != null ? placuta : CeEsteLa(p));
             if (m_Sub != null) Interfata.CursorJoc.Aprinde();
 
-            if (mouse.leftButton.wasPressedThisFrame && m_Sub != null && !peUi)
+            if (mouse.leftButton.wasPressedThisFrame && m_Sub != null && !peUi && Ferestre.LumeaAude && !Ferestre.PreaDevreme)
                 Clic(m_Sub);
-            var k = Keyboard.current;
-            if ((k != null && k.escapeKey.wasPressedThisFrame) || mouse.rightButton.wasPressedThisFrame)
+            if (Ferestre.LumeaInapoi)
             {
                 if (m_Sector != null && m_Sector.InchideCardul()) return;
                 if (interfata != null && interfata.InchidePrivirea()) return;
@@ -335,10 +332,13 @@ namespace FangsHonor.Sat
 
         public void Inapoi()
         {
-            if (Trece || Curenta == null || string.IsNullOrEmpty(Curenta.parinte)) return;
+            if (Trece || Curenta == null) return;
+            // (the widest map has none over it: back to the sector's, as the small map in its corner; Esc did nothing there)
+            string spre = Curenta.id == "aldenor" ? "sector" : Curenta.parinte;
+            if (string.IsNullOrEmpty(spre)) return;
             if (m_Sector != null && m_Sector.Merge) return;   // walking on the sector's map: it stays
             if (PanouEveniment.Deschis) return;               // an event waits for its choice: the view stays
-            var v = Gaseste(Curenta.parinte);
+            var v = Gaseste(spre);
             if (v != null) Schimba(v, null, false);
         }
 
@@ -385,6 +385,7 @@ namespace FangsHonor.Sat
             }
             Arata(spre);
             Incadreaza(Vector2.zero, 1f);
+            Ferestre.Schimbat();   // (the second click of a double one goes no further, in or out)
             yield return null;
             Trece = false;
         }

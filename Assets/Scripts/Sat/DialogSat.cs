@@ -32,7 +32,11 @@ namespace FangsHonor.Sat
         static Color Auriu => new Color(1f, 0.81f, 0.29f);
         static Color Gri => new Color(0.73f, 0.73f, 0.73f);
 
-        static DialogSat s_Activ;
+        static DialogSat s_Activ => Ferestre.Cea<DialogSat>();
+
+        void OnEnable() => Ferestre.Deschide(this, Ferestre.Fel.Fereastra);
+        void OnDisable() => Ferestre.Inchide(this);
+
         [Uitat("shapes drawn by the code")] static Forme s_FormeCache;
         static Forme s_Forme => s_FormeCache != null && s_FormeCache.disc != null ? s_FormeCache : s_FormeCache = new Forme();   // (as Pergament.Forme: the pictures go with a Play)
 
@@ -116,16 +120,16 @@ namespace FangsHonor.Sat
             d.m_Tema = ui.tema;
             d.m_Root = root;
             d.Construieste();
-            s_Activ = d;
-            PovesteaSat.PuneDeschisa(true);
             ui.Fisa(null, null);
             return d;
         }
 
-        // the eye: the frame, the portraits and the dark backdrop away, so the scene shows; back with any click
+        // the eye: the frame, the portraits and the dark backdrop away, so the scene shows; back with any click, or with any key
+        // of the talk, which does nothing else then
         void Ascunde(bool da)
         {
             m_Ascuns = da;
+            Ferestre.Schimbat();
             m_Caseta.gameObject.SetActive(!da);
             m_Stanga.gameObject.SetActive(!da);
             m_Dreapta.gameObject.SetActive(!da);
@@ -137,8 +141,7 @@ namespace FangsHonor.Sat
         void Inchide()
         {
             m_Ui.AscundeHud(false);
-            if (s_Activ == this) s_Activ = null;
-            PovesteaSat.PuneDeschisa(false);
+            Ferestre.Inchide(this);
             StopAllCoroutines();
             string vedere = m_DupaVedere;
             bool lectie = m_DupaLectie;
@@ -165,11 +168,6 @@ namespace FangsHonor.Sat
         void OnDestroy()
         {
             if (m_Ui != null) m_Ui.AscundeHud(false);
-            if (s_Activ == this)
-            {
-                s_Activ = null;
-                PovesteaSat.PuneDeschisa(false);
-            }
         }
 
         // ---------------------------------------------------------------- the pieces
@@ -400,12 +398,18 @@ namespace FangsHonor.Sat
 
         void Update()
         {
-            if (CufarulSat.Deschis != null || PanouMic.Deschis != null) return;   // his goods are open over the talk: the keys are theirs
+            if (!Ferestre.Aude(this)) return;   // his goods are open over the talk: the keys are theirs
             var kb = Keyboard.current;
+            if (m_Ascuns)
+            {
+                if (OTasta(kb) || Ferestre.Inapoi(this)) Ascunde(false);
+                kb = null;
+            }
             if (kb != null)
             {
-                if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) m_Continua = true;
-                for (int i = 0; i < 9 && i < m_Alegeri.Count; i++)
+                bool devreme = Ferestre.PreaDevreme;
+                if (!devreme && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)) m_Continua = true;
+                for (int i = 0; !devreme && i < 9 && i < m_Alegeri.Count; i++)
                     if (kb[Key.Digit1 + i].wasPressedThisFrame || kb[Key.Numpad1 + i].wasPressedThisFrame)
                     {
                         if (Calatoria.DeCeNu(new Calatoria.Optiune { cere = m_Alegeri[i].cere }) == null) m_Ales = i;
@@ -426,6 +430,15 @@ namespace FangsHonor.Sat
             }
         }
 
+        // one of the keys a talk answers to
+        static bool OTasta(Keyboard kb)
+        {
+            if (kb == null) return false;
+            for (int i = 0; i < 9; i++)
+                if (kb[Key.Digit1 + i].wasPressedThisFrame || kb[Key.Numpad1 + i].wasPressedThisFrame) return true;
+            return kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame;
+        }
+
         IEnumerator AsteaptaContinua()
         {
             yield return null;
@@ -434,12 +447,16 @@ namespace FangsHonor.Sat
             m_Continua = false;
         }
 
+        // (the click that hurried the line before is no choice among the answers that came under it, nor is the second click of a
+        // double one on an answer the going on past what follows)
         IEnumerator AsteaptaAlegerea()
         {
+            Ferestre.Schimbat();
             yield return null;
             m_Ales = -1;
             m_Continua = false;
             while (m_Ales < 0) yield return null;
+            Ferestre.Schimbat();
         }
 
         // ---------------------------------------------------------------- what happens
