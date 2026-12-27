@@ -81,7 +81,7 @@ namespace FangsHonor.Sat
             // a side mission's step of now, with him at this hour; or one he would begin (the talk that would open)
             if (Misiunile.DuceLa(cine)) Mai(Semn.Merge);
             var st = p.starturi.FirstOrDefault(x => x.cine == cine && Povestea.Indeplinite(x.cere));
-            if (st != null && st.ramuri.Any(r => IncepeMisiune(p.RamuraCu(r)))) Mai(Semn.Nou);
+            if (st != null && st.ramuri.Any(r => IncepeMisiune(p.RamuraCu(r)) || r is "dar_tarc" or "dar_grajd")) Mai(Semn.Nou);   // (a journey from before the gift's scenes has the animals, not yet these two talks)
 
             // the choices of someone's menu that carry a sign of their own (Surse/Baum/dialoguri.txt)
             foreach (var m in p.meniuri)

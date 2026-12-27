@@ -55,8 +55,19 @@ namespace FangsHonor.Sat
 
         public static string Veste => "De acum mergem călare"
             + (Grupul.InGrup("Finn") && Grupul.InGrup("Fratele Elian") ? $": eu și Finn pe {Zimbrac}, Fratele Elian pe {Cal}" : "")
-            + ". Pe drum bun ajungem de o dată și jumătate mai repede; prin pădure și pe podiș, ceva mai puțin."
+            + "." + DeUndeNumele
+            + " Pe drum bun ajungem de o dată și jumătate mai repede; prin pădure și pe podiș, ceva mai puțin."
             + $" Desagii lor mai țin {2 * Rucsacul.LocuriSa} locuri în rucsac.";
+
+        // a journey from before their scenes, when the boyar gave both on the spot: their names are heard here for the first time,
+        // and whoever can tell about them still waits (SemneMisiuni marks him too)
+        static string DeUndeNumele => (Povestea.Are("sa_patura"), Povestea.Are("zabava")) switch
+        {
+            (false, false) => " De unde le vin numele știu Frida, la țarc, și Bătrânul Odo, la grajduri.",
+            (false, true) => $" De unde îi vine numele lui {Zimbrac} știe Frida, la țarc.",
+            (true, false) => $" De unde îi vine numele lui {Cal} știe Bătrânul Odo, la grajduri.",
+            _ => "",
+        };
 
         // ---------------------------------------------------------------- the night's camp
 

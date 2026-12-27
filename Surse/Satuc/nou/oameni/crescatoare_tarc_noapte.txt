@@ -1,0 +1,7 @@
+# Frida seara târziu (20:45–21), când țarcul e deja în lumina lunii: aceeași răcire ca la zimbracul înșeuat
+# (zimbrac_tarc_noapte.txt), mai blândă, ca să i se vadă încă fața. Doar culoarea, din copia de zi; conturul și mărimea sunt
+# ale ei. Fără ea, nuanța pe care o pune jocul noaptea peste oameni (PersonajSat.cs) o făcea portocalie pe iarba albastră.
+# Se face din rădăcina proiectului cu:
+#   python Tools/img/om_la_loc.py Surse/Satuc/nou/oameni/crescatoare_gard.png Surse/Satuc/nou/oameni/crescatoare_gard_noapte.png --reteta Surse/Satuc/nou/oameni/crescatoare_tarc_noapte.txt
+saturatie=0.6
+nuanta=0.72,0.99,1.2

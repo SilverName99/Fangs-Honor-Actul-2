@@ -15,7 +15,8 @@
 # De convoiul orcilor nu spune nimeni nimic aici, nici că a trecut, nici că n-a trecut: hotărăște autorul.
 #
 # Un joc salvat dinainte, când boierul dădea animalele pe loc (are „zimbrac”, „cal” și „animale”, dar nu „dar_promis”):
-# boierul nu mai promite nimic a doua oară, iar Frida și Bătrânul Odo își au scenele cu numele, dacă trece cineva pe la ei.
+# boierul nu mai promite nimic a doua oară, iar Frida și Bătrânul Odo își au scenele cu numele: au semnul „!” până sunt
+# auzite (SemneMisiuni.cs), iar vestea „Călare” trimite la ei (Animale.cs).
 
 om=boier|Boierul Dobromir|Ce mai faceți, boierule?||
 om=crescatoare|Frida|Ce mai faceți?||
@@ -123,7 +124,7 @@ vale (gând): Frida e o femeie voinică, arsă de vânt, cu o găleată de grău
 crescatoare: Voi sunteți drumeții boierului. Ăsta-i al vostru.
 vale (gând): Blană ruginie, coamă bălană, bot lat și blând. În coamă, o șuviță e muiată în roșu.
 finn: Ăsta-i cât casa noastră.
-crescatoare: Să-l călărești e ca pe un deal care respiră. Stați amândoi în aceeași șa, unul în spatele celuilalt.
+crescatoare: Îl călărești ca pe un deal care respiră. Stați amândoi în aceeași șa, unul în spatele celuilalt.
 vale: Cum îl cheamă?
 crescatoare trist: Nu-l cheamă. Pe cei promiși nu-i botezăm. E mai ușor așa.
 vale (gând): Pune degetul lângă șuvița roșie, fără s-o atingă.

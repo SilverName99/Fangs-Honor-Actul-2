@@ -7,10 +7,14 @@ fundal=Surse/Satuc/zone/tarc.png|Surse/Satuc/zone/tarc_noapte_devreme.png
 varianta_fundal=Surse/Satuc/zone/tarc_noapte.png|21|5|noapte
 varianta_fundal=Surse/Satuc/zone/tarc_sub_noapte.png|21|5|zi
 
-# Frida, în țarc, în spatele gardului: îi cheamă pe zimbraci cu grăunțe din găleată (etapa 4, runda 2)
-personaj=crescatoare|Surse/Satuc/oameni/crescatoare_gard.png|0.3917|0.722|0.221|6|21
+# Frida, în țarc, în spatele gardului: îi cheamă pe zimbraci cu grăunțe din găleată (etapa 4, runda 2). Ultimul sfert de
+# oră e deja noapte: are desenul ei, răcit (rețeta: Surse/Satuc/nou/oameni/crescatoare_tarc_noapte.txt)
+personaj=crescatoare|Surse/Satuc/oameni/crescatoare_gard.png|0.3917|0.722|0.221|6|20.75
 umbra_om=crescatoare|0.3849|0.7159|0.0517|0.42
 vorbeste=crescatoare|Frida|crescatoare
+personaj=crescatoare_noapte|Surse/Satuc/oameni/crescatoare_gard_noapte.png|0.3917|0.722|0.221|20.75|21
+umbra_om=crescatoare_noapte|0.3849|0.7159|0.0517|0.42
+vorbeste=crescatoare_noapte|Frida|crescatoare
 # zimbracul din dar, desenul autorului: ziua, slobod prin țarc, până e făgăduit; apoi înșeuat, la poartă, zi și noapte.
 # Aici stau copiile lui în lumina țarcului (rețeta: Surse/Satuc/nou/oameni/zimbrac_tarc.txt); desenele autorului sunt
 # neatinse. Dacă se vor chiar ele, ziua: zimbrac_tanar.png|0.752|0.612|0.168 și zimbrac_inseuat.png|0.703|0.722|0.236
@@ -30,14 +34,22 @@ vorbeste=zimbrac_legat|Zimbracul cel tânăr|zimbrac_legat
 personaj=zimbrac_legat_noapte|Surse/Satuc/oameni/zimbrac_inseuat_tarc_noapte_suvita.png|0.7037|0.7101|0.2110|20.75|5.25|?semn=dar_promis;fara=zimbrac
 umbra_om=zimbrac_legat_noapte|0.7021|0.7060|0.1450|0.55
 vorbeste=zimbrac_legat_noapte|Zimbracul cel tânăr|zimbrac_legat
-personaj=damb|Surse/Satuc/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|5.25|20.75|?semn=zimbrac;fara=suvita_lasata
-personaj=damb_suvita|Surse/Satuc/oameni/zimbrac_inseuat_tarc_suvita.png|0.7037|0.7101|0.2110|5.25|20.75|?semn=zimbrac,suvita_lasata
+# (o călătorie de dinainte, în care boierul dădea animalele pe loc: e al grupului, dar până la scena Fridei n-are nume, iar
+# șuvița e încă în coamă)
+personaj=zimbrac_vechi|Surse/Satuc/oameni/zimbrac_inseuat_tarc_suvita.png|0.7037|0.7101|0.2110|5.25|20.75|?semn=zimbrac;fara=sa_patura
+umbra_om=zimbrac_vechi|0.7021|0.7060|0.1450|0.55
+vorbeste=zimbrac_vechi|Zimbracul cel tânăr|zimbrac_legat
+personaj=zimbrac_vechi_noapte|Surse/Satuc/oameni/zimbrac_inseuat_tarc_noapte_suvita.png|0.7037|0.7101|0.2110|20.75|5.25|?semn=zimbrac;fara=sa_patura
+umbra_om=zimbrac_vechi_noapte|0.7021|0.7060|0.1450|0.55
+vorbeste=zimbrac_vechi_noapte|Zimbracul cel tânăr|zimbrac_legat
+personaj=damb|Surse/Satuc/oameni/zimbrac_inseuat_tarc.png|0.7037|0.7101|0.2110|5.25|20.75|?semn=zimbrac,sa_patura;fara=suvita_lasata
+personaj=damb_suvita|Surse/Satuc/oameni/zimbrac_inseuat_tarc_suvita.png|0.7037|0.7101|0.2110|5.25|20.75|?semn=zimbrac,sa_patura,suvita_lasata
 umbra_om=damb|0.7021|0.7060|0.1450|0.55
 umbra_om=damb_suvita|0.7021|0.7060|0.1450|0.55
 vorbeste=damb|Dâmb|damb
 vorbeste=damb_suvita|Dâmb|damb
-personaj=damb_noapte|Surse/Satuc/oameni/zimbrac_inseuat_tarc_noapte.png|0.7037|0.7101|0.2110|20.75|5.25|?semn=zimbrac;fara=suvita_lasata
-personaj=damb_suvita_noapte|Surse/Satuc/oameni/zimbrac_inseuat_tarc_noapte_suvita.png|0.7037|0.7101|0.2110|20.75|5.25|?semn=zimbrac,suvita_lasata
+personaj=damb_noapte|Surse/Satuc/oameni/zimbrac_inseuat_tarc_noapte.png|0.7037|0.7101|0.2110|20.75|5.25|?semn=zimbrac,sa_patura;fara=suvita_lasata
+personaj=damb_suvita_noapte|Surse/Satuc/oameni/zimbrac_inseuat_tarc_noapte_suvita.png|0.7037|0.7101|0.2110|20.75|5.25|?semn=zimbrac,sa_patura,suvita_lasata
 umbra_om=damb_noapte|0.7021|0.7060|0.1450|0.55
 umbra_om=damb_suvita_noapte|0.7021|0.7060|0.1450|0.55
 vorbeste=damb_noapte|Dâmb|damb

@@ -1111,6 +1111,7 @@ Oamenii și animalele sunt în `oameni/`; portretele, în `portrete/`. Lângă f
 | `cal_arcasa.png` | calul din imaginea veche a hanului, `Surse/Satuc/zone/han.png` | scos din imagine; picioarele, coada și hățul, întregite unde le acoperea gardul; brun închis, cu pătura albastră a poștei | jocul îl arată deja; culoarea îl deosebește de murgul din dar |
 | `murg_sa.png` | murgul din `zone/grajduri.png`, șaua din `zone/posta.png` | doar pătura, chinga și șaua, puse la pixel peste calul din imagine | murgul înșeuat, fără o a doua zi a grajdurilor |
 | `zimbrac_tanar_tarc.png`, `zimbrac_inseuat_tarc.png` | desenele autorului, de alături | doar lumina țarcului: soare jos, din stânga, umbre adânci pe burtă (`zimbrac_tarc.txt`) | intră în turmă; fără coarne, cu șaua pentru doi |
+| `crescatoare_gard_noapte.png` | `crescatoare_gard.png` | doar culoarea, răcită ca la zimbracul înșeuat, noaptea (`crescatoare_tarc_noapte.txt`; făcut, 27 decembrie 2026) | stă la țarc până la 21, iar noaptea pictată vine la 20:45: cu desenul de zi se vedea portocalie |
 | `zimbrac_tanar.png`, `zimbrac_inseuat.png` | desenele autorului | nimic: copii identice | din ele pornesc cele două de mai sus |
 | `zimbrac_inseuat_tarc_amurg.png`, `zimbrac_inseuat_tarc_noapte.png` | copia de zi, de mai sus | doar culoarea (etapa 5) | noaptea, zimbracul cu șa nu mai strălucește lângă turmă |
 
