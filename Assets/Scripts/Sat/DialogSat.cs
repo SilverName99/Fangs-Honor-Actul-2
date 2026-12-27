@@ -66,6 +66,8 @@ namespace FangsHonor.Sat
         float m_Pulsa;
         Image m_Umbra, m_Ochi, m_OchiHalo;
         bool m_Ascuns;
+        // the line and the answers one was chosen from just now (null: something else was read since; "": the talk has only begun)
+        string m_Replica, m_Raspunsuri = "";
         CufarulSat m_Magazin;   // his goods, open over the talk
 
         // ---------------------------------------------------------------- starting and closing
@@ -439,24 +441,32 @@ namespace FangsHonor.Sat
             return kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame;
         }
 
+        // (the second click of a double one, on somebody or on an answer, is not the going on past the first line that follows; whoever
+        // hurries through the lines is heard right after: there is no choice in them)
         IEnumerator AsteaptaContinua()
         {
+            if (m_Raspunsuri != null) Ferestre.Schimbat(true);
+            m_Raspunsuri = null;
             yield return null;
             m_Continua = false;
             while (!m_Continua) yield return null;
             m_Continua = false;
         }
 
-        // (the click that hurried the line before is no choice among the answers that came under it, nor is the second click of a
-        // double one on an answer the going on past what follows)
+        // (the click that hurried the line before is no choice among the answers that came under it, however long that hand goes on. The
+        // same answers once more wait only until their new line is seen, and with the same line not at all: the bread of five days is five
+        // clicks on one answer)
         IEnumerator AsteaptaAlegerea()
         {
-            Ferestre.Schimbat();
+            string replica = m_Text.text, raspunsuri = string.Join("\n", m_Alegeri.Select(a => a.text));
+            bool iar = raspunsuri == m_Raspunsuri;
+            if (!iar || replica != m_Replica) Ferestre.Schimbat(iar);
             yield return null;
             m_Ales = -1;
             m_Continua = false;
             while (m_Ales < 0) yield return null;
-            Ferestre.Schimbat();
+            m_Replica = replica;
+            m_Raspunsuri = raspunsuri;
         }
 
         // ---------------------------------------------------------------- what happens
@@ -540,6 +550,7 @@ namespace FangsHonor.Sat
         {
             while (CufarulSat.Deschis != null) yield return null;
             m_Continua = false;
+            m_Raspunsuri = null;
         }
 
         string VorbaDupaMagazin()

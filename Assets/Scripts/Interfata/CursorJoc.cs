@@ -43,6 +43,7 @@ namespace FangsHonor.Interfata
         void Update()
         {
             var m = Mouse.current;
+            Ferestre.Cadru();
             if (m != null && m.leftButton.wasPressedThisFrame) Ferestre.Apasat();
             // (a frame's grace: whoever says it may come after this one in the frame; not where a click would not be heard)
             bool aprins = Time.frameCount - s_Peste <= 1 && Ferestre.SeAudeClicul || m != null && (m.leftButton.isPressed || m.rightButton.isPressed);

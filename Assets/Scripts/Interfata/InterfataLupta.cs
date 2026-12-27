@@ -1977,8 +1977,12 @@ namespace FangsHonor.Interfata
             if (c == null || !m_AlJucatorului || m_Intunecat || i >= c.active.Count) return;
             var a = c.active[i];
             if (poateFolosi != null && !poateFolosi(c, a)) return;
+            if (a == m_Aleasa && Time.unscaledTime < m_AleasaDe + 0.35f) return;   // the second click of a double one does not let go of it
+            m_AleasaDe = Time.unscaledTime;
             laAbilitate?.Invoke(a == m_Aleasa ? null : a);
         }
+
+        float m_AleasaDe;   // when an ability was last pressed
 
         void ArataExplicatia(int i)
         {

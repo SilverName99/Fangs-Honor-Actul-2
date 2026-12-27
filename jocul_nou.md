@@ -597,7 +597,7 @@ Decis de autor:
   - **Pe drumul văzut de aproape**, Esc, clicul dreapta și „Înapoi” nu mai sar peste un eveniment sau peste tabără; cât țin ele, „Înapoi” e ascuns.
 - **Un singur loc știe ce e deschis** (făcut, 27 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md` și în `Assets/Scripts/Interfata/Ferestre.cs`):
   - Esc și clicul dreapta închid fereastra de deasupra, și doar pe ea, peste tot la fel: și cufărul, marfa negustorului, pagina etapei sau cartea din luptă. Pe ecranul gol al satului și al hărților, amândouă te duc înapoi, ca până acum; de pe harta Aldenorului, la harta sectorului (acolo nu făceau nimic).
-  - Al doilea clic al unui dublu clic nu mai apasă ce tocmai a apărut sub el: o fereastră nouă ascultă clicul, Enter, Spațiu și cifrele după o treime de secundă, iar o mână care tot apasă în același loc nu se aude până nu se oprește puțin (PROVIZORIU, amândouă). Esc merge imediat.
+  - Al doilea clic al unui dublu clic nu mai apasă ce tocmai a apărut sub el: o fereastră nouă ascultă clicul, Enter, Spațiu și cifrele după o treime de secundă, iar o mână care tot apasă în același loc nu se aude până nu se oprește puțin (PROVIZORIU, amândouă). Esc merge imediat. La fel la trecerea între hartă și drumul văzut de aproape. Replicile unei discuții merg cât de repede apeși.
   - Un dialog ascuns cu ochiul revine la prima tastă sau la primul clic, la aceeași replică. Înainte mergea mai departe nevăzut.
   - I și C merg și la o întâmplare de pe drum și în tabără, dar nu peste un dialog, peste cufăr sau peste un panou mic.
 

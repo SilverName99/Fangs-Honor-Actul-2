@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace FangsHonor.Interfata
 {
@@ -37,6 +38,8 @@ namespace FangsHonor.Interfata
         [Uitat("which windows are open now")] static readonly List<(Component cine, Fel fel, bool estompat)> s_Toate = new List<(Component, Fel, bool)>();
         [Uitat("when something was last opened or closed")] static int s_Cadru = -9;
         [Uitat("when something was last opened or closed")] static float s_De = -9f;
+        [Uitat("when something was last opened or closed")] static bool s_Iute;    // (a hand may hurry through it)
+        [Uitat("another scene has just come")] static bool s_Scena;
 
         const float k_Vazut = 0.35f;   // how long a finger already on its way was meant for what stood there before (as the road's pages had it)
         const float k_Odihna = 0.3f;   // a hand that goes on clicking there is heard only after it has rested this long (as at the road's events). PROVISIONAL
@@ -48,6 +51,26 @@ namespace FangsHonor.Interfata
             Curata();
             s_Cadru = -9;
             s_De = -9f;
+            s_Iute = s_Scena = false;
+            SceneManager.sceneLoaded -= AltaScena;
+            SceneManager.sceneLoaded += AltaScena;
+        }
+
+        // Another scene: what was clicked while it was read from the disk was meant for the one before (the second click of a double one
+        // on "De aproape" pressed "Pe hartă", which has the same place on the road seen up close). It is counted again from the next frame:
+        // this one's time is from before the reading
+        static void AltaScena(Scene s, LoadSceneMode m)
+        {
+            Schimbat();
+            s_Scena = true;
+        }
+
+        /// <summary>Said by the cursor in every frame.</summary>
+        public static void Cadru()
+        {
+            if (!s_Scena || Time.frameCount <= s_Cadru) return;
+            s_Scena = false;
+            Schimbat();
         }
 
         // ---------------------------------------------------------------- opening and closing
@@ -74,18 +97,20 @@ namespace FangsHonor.Interfata
         }
 
         /// <summary>What is on the screen is not what it was a moment ago: said by itself when a window opens or closes, and by one that
-        /// turns to another page with other buttons (the menu, its options).</summary>
-        public static void Schimbat()
+        /// turns to another page with other buttons (the menu, its options). <paramref name="iute"/>: what came may be hurried through
+        /// (a talk's lines after an answer), so only the second click of a double one is lost, not those of a hand that goes on.</summary>
+        public static void Schimbat(bool iute = false)
         {
             s_Cadru = Time.frameCount;
             s_De = Time.unscaledTime;
+            s_Iute = iute;
         }
 
         /// <summary>The left button went down (said by the cursor, at every press). Too early, it was lost, and it holds the next ones off a
         /// little longer: a third or a fourth click in the same place put them to sleep in the bed's panel before a word of it could be read.</summary>
         public static void Apasat()
         {
-            if (PreaDevreme) s_De = Mathf.Max(s_De, Time.unscaledTime + k_Odihna - k_Vazut);
+            if (PreaDevreme && !s_Iute) s_De = Mathf.Max(s_De, Time.unscaledTime + k_Odihna - k_Vazut);
         }
 
         static int Locul(Component cine)

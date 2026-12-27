@@ -244,6 +244,7 @@ namespace FangsHonor.Sat
 
         void DaTuturor(bool caAseara)
         {
+            if (m_Dormit) return;
             if (caAseara) CaAseara();
             else ImparteSingur();
             AlegeVorba();
