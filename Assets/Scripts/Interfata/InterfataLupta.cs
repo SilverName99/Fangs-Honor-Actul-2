@@ -269,6 +269,7 @@ namespace FangsHonor.Interfata
             am.iese = () => { m_PesteOchi = false; AscundeCarte(); Actualizeaza(); };
             am.clic = () => Ascunde(!m_Ascuns);
             ConstruiesteMeniul();   // the game's menu, beside it (InterfataLupta.Meniu.cs)
+            ConstruiesteRitmul();   // the pace, beside that, and what has just happened, under the clock (InterfataLupta.Ritmul.cs)
 
             // the group's book, under the row
             var carte = Ui.Imagine("Grupul", sus, tema.grupul);
@@ -1336,6 +1337,7 @@ namespace FangsHonor.Interfata
         {
             if (!m_Gata || m_Intunecat) return;
             ActualizeazaBare();   // the fighters breathe and move: the bars follow them
+            FasiaSubCarte();
             PunePregatite();
             PuneSemnulRandului();
             PunePrognoza();
@@ -1641,6 +1643,8 @@ namespace FangsHonor.Interfata
             var carte = Ferestre.Sus is PanoulGrupului || Ferestre.Sus is FangsHonor.Sat.CarteaJocului ? Ferestre.Sus : null;
             if (m_Sfarsit || !Ferestre.LumeaAude && !Ferestre.Aude(carte)) return;
             var tast = Keyboard.current;
+            if (tast != null && tast.vKey.wasPressedThisFrame && carte == null) SchimbaViteza();   // (in a blow and in the foes' turn too)
+            else if (m_VitezaScrisa != Joc.VitezaLuptei) ScrieViteza();   // (another chosen in the options)
             if (tast != null && tast.hKey.wasPressedThisFrame && !m_Intunecat) Ascunde(!m_Ascuns);
             if (m_Ascuns) return;
             if (m_DinCarte && !m_CarteaDrumului.Deschis) InchideCartea();   // by its own button, or a click beside it
@@ -1773,10 +1777,7 @@ namespace FangsHonor.Interfata
                 if (l.Cazut) stari += "\n<i>Căzut: îl poate ridica Vindecarea</i>";
                 m_CarteLText.text = (l.aliat ? $"Viteză {l.VitezaAcum} · Precizie {l.PrecizieAcum} · Critic {l.Critic}%"
                                              : FisaInamicului(l)) + stari;
-                float lat = l.aliat ? 262f : 342f;   // a foe's rule takes more room
-                float ht = m_CarteLText.GetPreferredValues(m_CarteLText.text, lat, 0f).y;
-                m_CarteLText.rectTransform.sizeDelta = new Vector2(lat, ht);
-                m_CarteL.sizeDelta = new Vector2(lat + 138f, Mathf.Max(132f, 72f + ht + 28f));
+                MasoaraCartea(l.aliat ? 400f : 480f);   // a foe's rule takes more room
                 m_CarteL.gameObject.SetActive(true);
                 m_CarteL.SetAsLastSibling();
                 PuneCarteaLuptatorului(l);
@@ -1848,7 +1849,7 @@ namespace FangsHonor.Interfata
             return s;
         }
 
-        static string NumeStare(Efect e) => e switch
+        internal static string NumeStare(Efect e) => e switch
         {
             Efect.Sangerare => "Sângerare",
             Efect.Ametire => "Amețeală",
@@ -1913,17 +1914,44 @@ namespace FangsHonor.Interfata
             var p = l.transform.position;
             var local = EcranLaCanvas(cam.WorldToScreenPoint(Vazut(new Vector3(p.x + crestet.x, p.y + crestet.y + (l.Semne != null ? l.Semne.MaiInalt : 0f), 0f))));
             // over his health bar and what else is over his head
-            float peste = m_BareLuptatori.TryGetValue(l, out var bara) ? Mathf.Max(72f, PesteCap(l, bara) + InaltimeaTablitelor(l) + 6f) : 72f;
-            PuneInEcran(m_CarteL, local + new Vector2(0f, peste));
-            // over one as tall as the fog wolf, on the high line, it reaches the top: there it stands beside the day's dial and the round's
-            // plate, not over them, on the side he is on
-            var c = m_CarteL.anchoredPosition;
-            float jumatate = m_CarteL.sizeDelta.x * 0.5f;
-            if (c.y + m_CarteL.sizeDelta.y > m_Canvas.rect.yMax - k_CeasJos && c.x + jumatate > k_CeasDeLa && c.x - jumatate < k_CeasPana)
-                m_CarteL.anchoredPosition = new Vector2(c.x > (k_CeasDeLa + k_CeasPana) * 0.5f ? k_CeasPana + jumatate : k_CeasDeLa - jumatate, c.y);
+            float cap = m_BareLuptatori.TryGetValue(l, out var bara) ? PesteCap(l, bara) + InaltimeaTablitelor(l) : 0f, minim = cap + 2f;
+            var r = m_Canvas.rect;
+            float liber = r.yMax - k_CeasJos;   // under it nothing stands at the top of the screen
+            for (int k = 0; k < 2; k++)
+            {
+                // over a tall one it would reach up there: it comes down, as far as there is air over his head
+                float h = m_CarteL.sizeDelta.y, jumatate = m_CarteL.sizeDelta.x * 0.5f;
+                PuneInEcran(m_CarteL, new Vector2(local.x, Mathf.Max(local.y + minim, Mathf.Min(local.y + Mathf.Max(72f, cap + 6f), liber - h))));
+                var c = m_CarteL.anchoredPosition;
+                bool dreapta = c.x > (k_CeasDeLa + k_CeasPana) * 0.5f;   // on the foes' side
+                if (c.y + h < (c.x - jumatate > k_CeasPana ? r.yMax - k_ButoaneJos : liber) + 0.5f)   // (right of the plate only the buttons: the weather's lower rim may go under its edge)
+                {
+                    if (dreapta) LangaFasie(c, h);   // (the mouse is still on the one just struck: what came of it stays in sight)
+                    return;
+                }
+                // over one as tall as the fog wolf, on the high line, it still does: there it stands beside the day's dial and the round's
+                // plate, not over them, on the side he is on, nor over the buttons at the right; a little narrower where it does not fit
+                float st = dreapta ? k_CeasPana : r.xMin + 8f, dr = dreapta ? Mathf.Max(k_CeasPana + 360f, r.xMax - k_ButoaneDeLa) : k_CeasDeLa;
+                if (m_CarteL.sizeDelta.x > dr - st + 0.5f)
+                {
+                    MasoaraCartea(dr - st);   // (and higher: placed again)
+                    continue;
+                }
+                m_CarteL.anchoredPosition = new Vector2(Mathf.Clamp(c.x, st + jumatate, dr - jumatate), c.y);
+                return;
+            }
         }
 
         const float k_CeasDeLa = -132f, k_CeasPana = 172f, k_CeasJos = 104f;   // the dial and the round's plate, from the middle of the screen; how far down they come
+        const float k_ButoaneDeLa = 332f, k_ButoaneJos = 88f;   // the pace, the menu, the eye and the weather, from the right edge; how far down the buttons come
+
+        /// <summary>The fighter's card this wide, and as high as its words then need.</summary>
+        void MasoaraCartea(float latime)
+        {
+            float lat = latime - 138f, ht = m_CarteLText.GetPreferredValues(m_CarteLText.text, lat, 0f).y;
+            m_CarteLText.rectTransform.sizeDelta = new Vector2(lat, ht);
+            m_CarteL.sizeDelta = new Vector2(latime, Mathf.Max(132f, 72f + ht + 28f));
+        }
 
         void ArataCarte(string titlu, string text, RectTransform langa, float peste, float latime = 380f)
         {

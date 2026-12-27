@@ -126,7 +126,7 @@ namespace FangsHonor.Interfata
 
         // ---------------------------------------------------------------- the options
 
-        const string k_Sunet = "optiuni.sunet", k_Ecran = "optiuni.ecran_complet";
+        const string k_Sunet = "optiuni.sunet", k_Ecran = "optiuni.ecran_complet", k_Viteza = "optiuni.viteza_lupta";
 
         /// <summary>The sound's steps: 0 = silence, the last = as loud as the game was made.</summary>
         public const int TrepteSunet = 10;
@@ -140,6 +140,26 @@ namespace FangsHonor.Interfata
                 PlayerPrefs.SetInt(k_Sunet, Mathf.Clamp(value, 0, TrepteSunet));
                 PlayerPrefs.Save();
                 AudioListener.volume = Sunet / (float)TrepteSunet;
+            }
+        }
+
+        /// <summary>The paces a fight can go at, as in Act 1.</summary>
+        public static readonly int[] Viteze = { 1, 2, 4 };
+
+        /// <summary>How many times faster a fight goes while the player is not asked anything (LuptaPeRunde.Ritmul.cs), and
+        /// kept.</summary>
+        public static int VitezaLuptei
+        {
+            get
+            {
+                int v = DeProba ? 1 : PlayerPrefs.GetInt(k_Viteza, 1);
+                return Array.IndexOf(Viteze, v) >= 0 ? v : 1;
+            }
+            set
+            {
+                if (DeProba || Array.IndexOf(Viteze, value) < 0) return;
+                PlayerPrefs.SetInt(k_Viteza, value);
+                PlayerPrefs.Save();
             }
         }
 

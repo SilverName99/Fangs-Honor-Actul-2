@@ -252,7 +252,11 @@ namespace FangsHonor.Sat
             {
                 var v = SatNavigare.Instanta != null ? SatNavigare.Instanta.Curenta : null;
                 string pana = v != null ? CineEUnde.Pana(CineEUnde.PanaCand(t, v, ora)) : "";
-                r.Scrie(Pergament.Legat(string.IsNullOrEmpty(stiut?.ce) ? $"e aici {pana}" : $"{stiut.ce} · aici {pana}"), 16.5f, Pergament.MaroStins, Pergament.Litera.Inclinata);
+                // (whoever goes with Vale is still at his own work in the village, at his hours)
+                bool cuNoi = System.Array.Exists(GrupulPeDrum.Cuvinte, c => c.id == t.discutie && Lupta.Grupul.InGrup(c.nume));
+                string cine = string.Join(" · ", new[] { stiut?.ce, cuNoi ? "vine\u00A0cu\u00A0tine" : null }.Where(x => !string.IsNullOrEmpty(x)));
+                string aici = $"aici {pana}".Replace(' ', '\u00A0');   // (each piece whole on its row)
+                r.Scrie(Pergament.Legat(cine == "" ? "e " + aici : $"{cine} · {aici}"), 16.5f, Pergament.MaroStins, Pergament.Litera.Inclinata);
                 r.Linie();
                 CeDa(t.discutie, ora, r, 0f);
                 r.Scrie(raspunde ? Un("stai de vorbă") : "Acum nu are nimic de spus.", 16.5f, Pergament.Maro, Pergament.Litera.Dreapta, 0f, 2f);

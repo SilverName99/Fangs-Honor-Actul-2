@@ -663,11 +663,15 @@ Decis de autor:
   - **Vremea atinge mai ales loviturile de la distanță.** Cât îi încurca pe toți la fel, ceața și ploaia îl ajutau pe cel care juca slab: greșeau și orcii.
   - **Cifrele din panou se colorează**: verde când ce poartă omul le face mai mari decât pe fișa lui, roșu când le face mai mici. Cine n-are armură are scris „fără armură”.
   - **Noaptea**: în colț e luna, iar torțele din pământ stau între oameni, nu în spatele lor.
+- **Viteza luptei și rândul cu ce s-a întâmplat** (făcut, 27 decembrie 2026, în tura de noapte; ideea e din Actul 1, forma e **propusă de Claude**; pe larg în `Surse/Interfata/README.md`):
+  - Un buton lângă meniu, tasta V și un rând în „Opțiuni”: ×1, ×2, ×4. Se grăbește doar ce nu depinde de jucător: loviturile, turele inamicilor, cifrele care urcă. Cât alege el, citește un panou sau stă în carte, timpul merge ca de obicei. Alegerea se ține minte.
+  - Sub ceas, un rând cu ultimul lucru întâmplat („Orcul 1, Toporul → Vale: −8 viață”); mouse-ul pe el arată ultimele opt (PROVIZORIU).
+  - Fișa unui luptător nu acoperă nici butoanele din dreapta sus, nici rândul acesta.
 - **Meniul de pornire și meniul din joc** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`):
   - **Jocul pornește în scena „Meniu”**, făcută ca meniul Actului 1: masa, cartea închisă, pergamentul cu „Fangs&Honor”, „Actul II” și „Drumul spre Altaris” (subtitlul e de verificat), cu „Continuă” (când există o călătorie; dedesubt scrie locul, ziua și ora), „Joc nou”, „Opțiuni”, „Ieșire” și muzica de meniu a Actului 1.
   - **„Joc nou”** pune toată starea la început și duce la trezirea lui Vale. Dacă există o călătorie, întreabă întâi.
   - **Butonul „Meniu” din joc** deschide tabla agățată a Actului 1: „Continuă”, „Opțiuni”, „Meniul principal”, „Ieșire”. Satul și drumul stau cât e deschisă. Sub butoane scrie unde și când s-a salvat jocul ultima oară. Ultimele două butoane întreabă întâi: spun că jocul se salvează acum sau, pe drum și în tabără, ce se pierde.
-  - **Opțiunile**: sunetul, în 10 trepte, și ecranul complet, ținute minte între porniri.
+  - **Opțiunile**: sunetul, în 10 trepte, ecranul complet și viteza luptei, ținute minte între porniri.
   - **Și în luptă, și la întâmplări** (făcut, 25 decembrie 2026, în tura de noapte): în luptă, un buton mic lângă ochi și Esc; cât e deschis, lupta stă pe loc, chiar și în mijlocul unei lovituri. Cu o abilitate aleasă, Esc doar o lasă din mână. La o întâmplare de pe drum și la garnizoană, tot Esc, iar unde se vede butonul „Meniu”, merge și el. Întâmplarea rămâne cum era.
   - **În luptă, tastele 1–4** aleg abilitățile (făcut, 25 decembrie 2026, în tura de noapte); cifra stă pe colțul căsuței.
 - **Salvarea** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`):

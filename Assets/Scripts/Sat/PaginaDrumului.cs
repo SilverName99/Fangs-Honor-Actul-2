@@ -190,7 +190,7 @@ namespace FangsHonor.Sat
             float loc = k_JosScris - y, spatiu = 12f;
             var texte = new List<TextMeshProUGUI>();
             foreach (var (fel, text) in fila.randuri)
-                texte.Add(Scris(carte, "Rand", text, k_Litera, CuloareaRandului(fel), false, k_Drum + x, 0f, w, 10f));
+                texte.Add(Scris(carte, "Rand", text, k_Litera, CuloareaRandului(fel, text), false, k_Drum + x, 0f, w, 10f));
             // the letters as large as they all fit
             float Inaltimea()
             {
@@ -216,7 +216,9 @@ namespace FangsHonor.Sat
             }
         }
 
-        static Color CuloareaRandului(Etapa.Fel fel) => fel == Etapa.Fel.Deschis ? Pergament.Verde : fel == Etapa.Fel.Convoi ? Pergament.Rosu : Cerneala;
+        // the convoy's days in red only from its fourth step on, as on its plate: with time enough it is a row as the others
+        static Color CuloareaRandului(Etapa.Fel fel, string text) => fel == Etapa.Fel.Deschis ? Pergament.Verde
+            : fel == Etapa.Fel.Convoi && !(int.TryParse(System.Text.RegularExpressions.Regex.Match(text, @"\d+").Value, out int zile) && Convoiul.Treapta(zile) < 3) ? Pergament.Rosu : Cerneala;
 
         // the picture before a row, its middle at yMijloc
         void Semnul(RectTransform carte, Etapa.Fel fel, float yMijloc, float d)

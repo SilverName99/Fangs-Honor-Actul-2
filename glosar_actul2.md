@@ -128,6 +128,9 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | La luptă | butonul care pornește o luptă | Luptați |
 | Fugi; „Am fugit”; „(Fugim.)” | butonul din luptă; cum se povestește; alegerea de pe drum | Fugiți, Ați fugit |
 | Victorie!; Înfrângere | sfârșitul luptei | Victorie (fără semn) |
+| viteza luptei | cât de repede trec loviturile și turele inamicilor: ×1, ×2, ×4 | ritm, tempo |
+| se ferește; armura ține; nu prinde; fără urmări; trece prin gol; îi răspunde; cade; se ridică | ce spune rândul de sub ceas despre o faptă din luptă | a ratat; blocat; imun; fără efect |
+| vine cu tine | pe cardul din sat al unui tovarăș care e deja în grup | în echipă, tovarăș de drum |
 | n-ai destule rații, n-ai destule monede | ce lipsește | nu aveți destule |
 | N-ai loc pentru...; Nu e loc în rucsac.; Cufărul e plin. | când nu mai încape | Nu e loc în inventar. |
 | De luat; are loc, n-are loc | ce n-a încăput în rucsac: titlul și ce scrie la fiecare lucru | - |

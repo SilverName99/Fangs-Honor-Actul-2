@@ -235,7 +235,12 @@ namespace FangsHonor.Lupta
                 if (Socoteala.Rana(s.efect))
                 {
                     // a wound takes its number, straight from his health, and its number goes down by one
-                    if (l.Viu) ui.Numar(l, $"−{l.PierdeDinViata(s.tarie)}", s.efect == Efect.Otrava ? CuloareOtrava : CuloareSange);
+                    if (l.Viu)
+                    {
+                        int cat = l.PierdeDinViata(s.tarie);
+                        ui.Numar(l, $"−{cat}", s.efect == Efect.Otrava ? CuloareOtrava : CuloareSange);
+                        ui.SaIntamplat($"{l.NumeInFraza}, {InterfataLupta.NumeStare(s.efect)}: −{cat} viață{(l.Viu ? "" : ", cade")}");
+                    }
                     s.runde = --s.tarie;
                     continue;
                 }
@@ -256,6 +261,7 @@ namespace FangsHonor.Lupta
                 string ce = orbit ? "Orbire" : "Amețeală";
                 ui.Numar(l, ce, new Color(1f, 0.85f, 0.4f), 30f);
                 ui.CeFace($"{l.NumeInFraza} își pierde tura: {ce}");
+                ui.SaIntamplat($"{l.NumeInFraza} își pierde tura: {ce}");
                 if (TobaTace(l)) ui.Numar(l, "Toba tace", new Color(0.9f, 0.85f, 0.75f), 26f);
                 if (l.Pregatita != null) ui.Numar(l, "Lovitură amânată", new Color(0.9f, 0.85f, 0.75f), 26f);
                 // not one turn after another: till the end of his next one; after a heavy blow spoiled, till he gives another
@@ -273,7 +279,9 @@ namespace FangsHonor.Lupta
             m_DeFacut = null;
             ui.ObiectFolosit = false;   // one item a turn, before the ability (accepted by the author, 23 December 2026)
             ui.CelLaRand(l, true);
+            m_LaJucator = true;   // (he thinks at the game's own pace: LuptaPeRunde.Ritmul.cs)
             while (m_DeFacut == null && !m_Gata) yield return null;
+            m_LaJucator = false;
             if (m_Gata) yield break;
             var f = m_DeFacut;
             m_Aleasa = null;
@@ -290,6 +298,7 @@ namespace FangsHonor.Lupta
             if (f.cu != null) ui.Atacul(l, f.cu, f.tinte, f.fel == Fapta.Fel.Pregateste);
             yield return new WaitForSeconds(pauzaInamic);
             while (ui.GrupulDeschis) yield return null;   // nobody attacks while the group's book is open
+            if (f.fel != Fapta.Fel.Foloseste) ui.SaIntamplat(f.spune + (f.fel == Fapta.Fel.Pregateste ? ": " + f.cu.nume : ""));
             switch (f.fel)
             {
                 case Fapta.Fel.Asteapta:
@@ -392,6 +401,7 @@ namespace FangsHonor.Lupta
 
         IEnumerator Asteptarea(InLupta c)
         {
+            ui.SaIntamplat($"{c.NumeInFraza} așteaptă");
             ui.Numar(c, "Așteaptă", new Color(0.9f, 0.85f, 0.75f), 28f);
             yield return new WaitForSeconds(0.6f);
         }
@@ -415,12 +425,17 @@ namespace FangsHonor.Lupta
         {
             var c = m_Curent;
             if (c == null || !c.aliat || m_Aleasa != m_Schimb || m_DeFacut != null) return;
-            m_DeFacut = () => Muta(new[] { (c, loc) });
+            m_DeFacut = () =>
+            {
+                ui.SaIntamplat($"{c.NumeInFraza} își schimbă locul");
+                return Muta(new[] { (c, loc) });
+            };
         }
 
         IEnumerator SchimbaLocul(InLupta a, InLupta b)
         {
             int la = a.loc, lb = b.loc;
+            ui.SaIntamplat($"{a.NumeInFraza} și {b.NumeInFraza} își schimbă locurile");
             yield return Muta(new[] { (a, lb), (b, la) });
         }
 
@@ -490,6 +505,7 @@ namespace FangsHonor.Lupta
                 ui.Numar(c, nu, new Color(0.9f, 0.85f, 0.75f), 26f);
                 return;
             }
+            var era = CumStau()[c];
             ui.ObiectFolosit = true;
             ui.cateObiecte[i]--;
             m_Folosite[i] = (m_Folosite.TryGetValue(i, out int cate) ? cate : 0) + 1;
@@ -513,6 +529,7 @@ namespace FangsHonor.Lupta
                     ui.Numar(c, curaj != null ? "Curaj" : "Groaza a trecut", new Color(1f, 0.85f, 0.4f), 30f);
                     break;
             }
+            ui.SaIntamplat($"{o.nume} → {c.NumeInFraza}: {CePateste(c, era) ?? k_FaraUrmari}");
             ui.Actualizeaza();
         }
 
@@ -585,6 +602,7 @@ namespace FangsHonor.Lupta
             }
             else if (cuvant != null) ui.Numar(cine, cuvant, new Color(1f, 0.85f, 0.4f), 30f);
 
+            var era = CumStau();
             foreach (var r in rez)
             {
                 var t = r.tinta;
@@ -671,6 +689,7 @@ namespace FangsHonor.Lupta
                 }
             }
             foreach (var r in rez) RenuntaLaLovitura(r.tinta);
+            SpuneFapta(cine, m_DeLaSine ?? a.nume, a, rez, rip, era);
             ui.Actualizeaza();
 
             // all it felled go down together

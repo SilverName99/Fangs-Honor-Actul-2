@@ -31,7 +31,7 @@ namespace FangsHonor.Interfata
         Forme m_Forme;
 
         // the options, as they are shown
-        readonly List<Image> m_Trepte = new List<Image>();
+        readonly List<Image> m_Trepte = new List<Image>(), m_Viteze = new List<Image>();
         TextMeshProUGUI m_CatSunet, m_EcranText;
         float m_VeziEcranul;
 
@@ -86,6 +86,7 @@ namespace FangsHonor.Interfata
                 Destroy(m_Corp.gameObject);
             }
             m_Trepte.Clear();
+            m_Viteze.Clear();
             m_CatSunet = m_EcranText = null;
             m_Titlu.text = titlu;
             m_Corp = Ui.Nou("Corp", m_Tabla);
@@ -167,7 +168,7 @@ namespace FangsHonor.Interfata
             m_Forme ??= new Forme();
             const float lat = 34f, gol = 7f, sina = Joc.TrepteSunet * (lat + gol) - gol;
             float x = 416f;
-            Patrat(r, "Mai incet", "−", x, () => Joc.Sunet--);
+            Patrat(r, "Mai incet", "−", x, () => Joc.Sunet--, () => Joc.Sunet > 0);
             x += 74f + 22f;
             var fond = Ui.Imagine("Sina", r, m_Forme.rotunjit, new Color(0.03f, 0.018f, 0.01f, 0.92f));
             fond.type = Image.Type.Sliced;
@@ -180,11 +181,13 @@ namespace FangsHonor.Interfata
                 t.type = Image.Type.Sliced;
                 t.pixelsPerUnitMultiplier = 2.6f;
                 Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(lat, 38f), new Vector2(10f + i * (lat + gol), 0f));
-                LaMouse.Buton(t.gameObject, 1.08f).clic += () => { Joc.Sunet = treapta; ArataSunetul(); };
+                var tm = LaMouse.Buton(t.gameObject, 1.08f);
+                tm.clic += () => { Joc.Sunet = treapta; ArataSunetul(); };
+                tm.poate = () => Joc.Sunet != treapta;
                 m_Trepte.Add(t);
             }
             x += sina + 20f + 22f;
-            Patrat(r, "Mai tare", "+", x, () => Joc.Sunet++);
+            Patrat(r, "Mai tare", "+", x, () => Joc.Sunet++, () => Joc.Sunet < Joc.TrepteSunet);
             x += 74f + 18f;
             m_CatSunet = Ui.Umbra(Ui.Text("Cat", r, "", 28f, FonturiActul1.Crem, TextAlignmentOptions.MidlineLeft, FonturiActul1.Georgia(m_Altfel)));
             m_CatSunet.textWrappingMode = TextWrappingModes.NoWrap;
@@ -197,6 +200,17 @@ namespace FangsHonor.Interfata
             Ui.Pune(e, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(260f, 104f), new Vector2(416f, 0f));
             m_EcranText = e.GetComponentInChildren<TextMeshProUGUI>();
             LaMouse.Pe(e.gameObject).clic += () => { Joc.ComutaEcranComplet(); m_VeziEcranul = 0.3f; };
+            Linia(-2f * rand);
+
+            // the fight's pace, as on its own button (InterfataLupta.Ritmul.cs)
+            r = Randul("Viteza luptei", -2f * rand, rand);
+            for (int i = 0; i < Joc.Viteze.Length; i++)
+            {
+                int v = Joc.Viteze[i];
+                var p = Patrat(r, "Viteza " + v, "×" + v, 416f + i * 92f, () => { Joc.VitezaLuptei = v; ArataViteza(); }, () => Joc.VitezaLuptei != v, 30f);
+                LaMouse.Pe(p.gameObject).iese += ArataViteza;   // (the chosen one keeps its lit edge)
+                m_Viteze.Add(p);
+            }
 
             var ina = PanouMic.Buton(m_Corp, "Înapoi", new Vector2(300f, 120.4f), 28f, m_Altfel);
             Ui.Pune(ina, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(300f, 120.4f), new Vector2(0f, 60f));
@@ -204,6 +218,7 @@ namespace FangsHonor.Interfata
 
             ArataSunetul();
             ArataEcranul();
+            ArataViteza();
         }
 
         RectTransform Randul(string nume, float y, float inaltime)
@@ -224,18 +239,35 @@ namespace FangsHonor.Interfata
             Ui.Pune(l.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(k_Corp - 60f, 2f), new Vector2(0f, y));
         }
 
-        void Patrat(RectTransform rand, string nume, string semn, float x, Action clic)
+        Image Patrat(RectTransform rand, string nume, string semn, float x, Action clic, Func<bool> poate, float litera = 44f)
         {
             var normal = FonturiActul1.Piesa("ui_hud_buton");
             var sub = FonturiActul1.Piesa("ui_hud_buton_hover");
             var im = Ui.Imagine(nume, rand, normal);
             Ui.Pune(im.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(74f, 74f), new Vector2(x, 0f));
-            var t = Ui.Text("Semn", im.rectTransform, semn, 44f, k_Titlu, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(m_Altfel));
+            var t = Ui.Text("Semn", im.rectTransform, semn, litera, k_Titlu, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(m_Altfel));
             Ui.Umple(t.rectTransform);
             var lm = LaMouse.Buton(im.gameObject, 1.06f);
             lm.intra += () => { if (sub != null) im.sprite = sub; };
             lm.iese += () => im.sprite = normal;
             lm.clic += () => { clic(); ArataSunetul(); };
+            lm.poate = poate;   // (the glove's fingertip is not lit where a click changes nothing)
+            return im;
+        }
+
+        // the chosen one with its edge lit, as a square under the mouse; the others dimmed
+        void ArataViteza()
+        {
+            var normal = FonturiActul1.Piesa("ui_hud_buton");
+            var aprins = FonturiActul1.Piesa("ui_hud_buton_hover");
+            for (int i = 0; i < m_Viteze.Count; i++)
+            {
+                if (m_Viteze[i] == null) continue;   // (the scene going away takes the mouse off one of them)
+                bool ales = Joc.Viteze[i] == Joc.VitezaLuptei;
+                m_Viteze[i].sprite = ales && aprins != null ? aprins : normal;
+                m_Viteze[i].color = ales ? Color.white : new Color(0.72f, 0.7f, 0.68f);
+                m_Viteze[i].GetComponentInChildren<TextMeshProUGUI>().color = ales ? k_Titlu : new Color(k_Titlu.r, k_Titlu.g, k_Titlu.b, 0.55f);
+            }
         }
 
         void ArataSunetul()

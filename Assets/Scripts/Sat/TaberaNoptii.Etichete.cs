@@ -95,6 +95,7 @@ namespace FangsHonor.Sat
             lm.intra = () => m_Sub = m;
             lm.iese = () => { if (m_Sub == m) m_Sub = null; };
             lm.clic = () => Alege(m);
+            lm.poate = () => m != m_Ales && !m_Dormit;   // (else the fingertip is lit and nothing comes of it)
         }
 
         Grupul.Membru m_Sub;

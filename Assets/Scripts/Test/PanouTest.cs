@@ -47,6 +47,7 @@ namespace FangsHonor.Test
         [Uitat("for tests (F2)")] static int s_Loc = -1;
         static readonly string[] k_Momente = { "Dimineață", "Amiază", "Seară", "Noapte" };
         static readonly string[] k_Vremi = { "Senin", "Ceață", "Ploaie", "Torențială" };
+        static readonly string[] k_CuIncredere = { "Fratele Elian", "Finn", "Roderick", "Bram" };   // whose trust in Vale does something in a fight
 
         static readonly Color k_Fundal = new Color(0.07f, 0.07f, 0.09f, 0.94f);
         static readonly Color k_Antet = new Color(0.12f, 0.12f, 0.15f, 1f);
@@ -78,6 +79,7 @@ namespace FangsHonor.Test
         readonly List<UnityEngine.UI.Image> m_ButoaneMoment = new List<UnityEngine.UI.Image>();
         readonly List<UnityEngine.UI.Image> m_ButoaneVreme = new List<UnityEngine.UI.Image>();
         readonly List<UnityEngine.UI.Image> m_ButoaneLoc = new List<UnityEngine.UI.Image>();
+        readonly List<(UnityEngine.UI.Image img, int cat)> m_ButoaneIncredere = new List<(UnityEngine.UI.Image, int)>();
         readonly List<(UnityEngine.UI.Image buton, GameObject continut)> m_Taburi = new List<(UnityEngine.UI.Image, GameObject)>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -141,7 +143,7 @@ namespace FangsHonor.Test
                 if (AleAltuia) m_Altuia = Time.frameCount;   // (and the frame after: the very digit that closed a question)
                 for (int i = 0; i < Mathf.Min(6, mz.momente.Count) && Time.frameCount > m_Altuia + 1; i++)
                     if (k[Key.Digit1 + i].wasPressedThisFrame || k[Key.Numpad1 + i].wasPressedThisFrame) Moment(i);
-                if (k.vKey.wasPressedThisFrame && mz.vremi.Count > 0) Vreme((mz.VremeaCurenta + 1) % mz.vremi.Count);
+                if (k.vKey.wasPressedThisFrame && mz.vremi.Count > 0 && FindAnyObjectByType<LuptaPeRunde>() == null) Vreme((mz.VremeaCurenta + 1) % mz.vremi.Count);   // (in a fight it is the pace's key)
                 if (k.sKey.wasPressedThisFrame) mz.ComutaStelele();
             }
             bool space = k.spaceKey.wasPressedThisFrame, l = k.lKey.wasPressedThisFrame;
@@ -402,6 +404,8 @@ namespace FangsHonor.Test
                 m_ButoaneLoc[i].color = i == Loc ? k_Ales : k_Buton;
             foreach (var (img, v) in m_ButoaneViteza)
                 img.color = Mathf.Approximately(Time.timeScale, v) ? k_Ales : k_Buton;
+            foreach (var (img, v) in m_ButoaneIncredere)
+                img.color = System.Array.TrueForAll(k_CuIncredere, n => Grupul.IncredereaLui(n) == v) ? k_Ales : k_Buton;
         }
 
         void Tab(int i)
@@ -652,6 +656,21 @@ namespace FangsHonor.Test
                     }
                 }
                 ArataArmura();
+            }
+
+            // what the comrades' trust opens in a fight, without the story behind it (LuptaPeRunde.Grup.cs)
+            Text(c, "Încrederea în Vale", 22f, k_Text, TextAlignmentOptions.Left, false);
+            Text(c, "A celor patru deodată, și în călătoria începută. De la 3: „Umăr la umăr”. La 5: abilitățile în doi, de la runda următoare.", 17f, k_TextStins, TextAlignmentOptions.Left, false);
+            var incredere = Rand(c, 40f, 6f, Color.clear);
+            foreach (int cat in new[] { 2, 3, 5 })
+            {
+                int x = cat;
+                Buton(incredere, x.ToString(), () =>
+                {
+                    foreach (var n in k_CuIncredere) Grupul.CresteIncrederea(n, x - Grupul.IncredereaLui(n));
+                    Reimprospateaza();
+                }, 62f, 40f).fontSize = 18f;
+                m_ButoaneIncredere.Add((incredere.GetChild(incredere.childCount - 1).GetComponent<UnityEngine.UI.Image>(), x));
             }
 
             Text(c, "Inamicii", 22f, k_Text, TextAlignmentOptions.Left, false);
