@@ -243,7 +243,7 @@ namespace FangsHonor.Sat
             {
                 InchideCardul();
                 if (string.IsNullOrEmpty(l.vedere)) StartCoroutine(PopasLaLoc(l));
-                else SatNavigare.Instanta.Mergi(l.vedere);
+                else SatNavigare.Instanta.Mergi(l.vedere, false);   // (the map was only looked at: every look at it took a quarter of an hour, and nothing said so)
                 return;
             }
             ArataCardul(l);

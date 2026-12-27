@@ -175,6 +175,7 @@ namespace FangsHonor.Sat
             m_Pleaca = true;
             for (float a = 0f; a < 1f; a += Time.deltaTime / 0.4f)
             {
+                m_Negru.transform.SetAsLastSibling();   // (what somebody was just saying, in his bubble, goes dark with the rest)
                 m_Negru.color = new Color(0f, 0f, 0f, a);
                 yield return null;
             }

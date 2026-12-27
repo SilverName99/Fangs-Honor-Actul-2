@@ -46,6 +46,12 @@ namespace FangsHonor.Sat
             new[] { ("Vale", "Mă întreb ce a găsit Kaia în pădurile tăcute."), ("Fratele Elian", "O să aflăm când o revedem. Era sigură că ne mai vedem.") },
         };
 
+        /// <summary>How those heard on this journey began: one not heard yet comes first.</summary>
+        [Salvat] static readonly HashSet<string> s_Povestite = new HashSet<string>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaPovestile() => s_Povestite.Clear();
+
         /// <summary>"La drum" was clicked: the night can pass.</summary>
         public bool Gata { get; private set; }
 
@@ -561,11 +567,13 @@ namespace FangsHonor.Sat
                 var nume = new HashSet<string>(m_Treburi.Keys.Select(x => x.fisa.nume));
                 // (nobody wonders where Kaia is while she sits there)
                 var bune = k_Povesti.Where(p => p.All(r => nume.Contains(r.cine)) && !(nume.Any(x => x.StartsWith("Kaia")) && p.Any(r => r.text.Contains("Kaia")))).ToList();
-                if (bune.Count > 1) bune.RemoveAll(x => x[0].text == s_Povestit);
+                if (bune.All(x => s_Povestite.Contains(x[0].text))) s_Povestite.Clear();   // (all heard: from the beginning, but not last night's)
+                if (bune.Count > 1) bune.RemoveAll(x => x[0].text == s_Povestit || s_Povestite.Contains(x[0].text));
                 if (bune.Count > 0)
                 {
                     var p = bune[Random.Range(0, bune.Count)];
                     s_Povestit = p[0].text;
+                    s_Povestite.Add(p[0].text);
                     poveste = string.Join("\n", p.Select(r => $"{TreburiTabara.Scurt(r.cine)}|„{r.text}”"));
                 }
             }

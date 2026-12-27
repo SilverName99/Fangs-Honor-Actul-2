@@ -44,6 +44,10 @@ namespace FangsHonor.Sat
         /// <summary>Those that came on this way, by their ids.</summary>
         [Salvat] static readonly HashSet<string> s_PopasuriFolosite = new HashSet<string>();
 
+        /// <summary>Those slept at on the whole journey: of a land's, one not known yet comes first (the great road is two ways, and
+        /// the open field came on both).</summary>
+        [Salvat] static readonly HashSet<string> s_PopasuriStiute = new HashSet<string>();
+
         // tonight's, chosen when the camp is made (null = an ordinary one); the one a place's option asked for (popas=)
         [Uitat("of the evening under way: nothing is saved in one")] static string s_PopasAcum, s_PopasCerut;
         [Uitat("of the evening under way: nothing is saved in one")] static bool s_PopasAles;
@@ -52,6 +56,7 @@ namespace FangsHonor.Sat
         static void UitaPopasurile()
         {
             LocuriDePopas.Clear();
+            s_PopasuriStiute.Clear();
             PopasuriNoi();
         }
 
@@ -83,9 +88,10 @@ namespace FangsHonor.Sat
                 if (p == null)
                 {
                     var l = LocuriDePopas.Where(x => x.teren == TerenulTaberei && !s_PopasuriFolosite.Contains(x.id)).ToList();
+                    if (l.Exists(x => !s_PopasuriStiute.Contains(x.id))) l.RemoveAll(x => s_PopasuriStiute.Contains(x.id));
                     if (l.Count > 0) p = l[Random.Range(0, l.Count)];
                 }
-                if (p != null) s_PopasuriFolosite.Add(p.id);
+                if (p != null && s_PopasuriFolosite.Add(p.id)) s_PopasuriStiute.Add(p.id);
                 s_PopasAcum = p?.id;
                 s_PopasAles = true;
             }

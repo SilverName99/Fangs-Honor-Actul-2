@@ -30,12 +30,12 @@ namespace FangsHonor.Sat
             new Lucru("lapte", "Lapte", "bautura", "Lapte", "O cană de lapte proaspăt."),
             new Lucru("bere", "Bere", "bautura", "Bere", "O halbă de bere de la tavernă."),
             // what the beasts leave (Sat/Prada.cs): goods, carried to be sold; never part of a ration
-            new Lucru("blana", "Blană de lup", "marfa", "BlanaLup", "O blană de lup cenușiu, cu părul des."),
-            new Lucru("piele", "Piele de mistreț", "marfa", "Piele", "O piele groasă de mistreț, împăturită pentru drum."),
-            new Lucru("blana_ceata", "Blană de lup de ceață", "marfa", "BlanaCeata", "O blană lungă și subțire, de culoarea ceții."),
+            new Lucru("blana", "Blană de lup", "marfa", "BlanaLup", "O blană de lup cenușiu, cu părul des.", "Blănuri de lup"),
+            new Lucru("piele", "Piele de mistreț", "marfa", "Piele", "O piele groasă de mistreț, împăturită pentru drum.", "Piei de mistreț"),
+            new Lucru("blana_ceata", "Blană de lup de ceață", "marfa", "BlanaCeata", "O blană lungă și subțire, de culoarea ceții.", "Blănuri de lup de ceață"),
             new Lucru("scoarta", "Scoarță de scorburar", "marfa", "Scoarta", "O bucată de blană tare ca scoarța. Apa nu trece prin ea."),
-            new Lucru("venin", "Glandă cu venin", "marfa", "Venin", "Din gâtul unei sălămâzdre, legată strâns la gură."),
-            new Lucru("placa", "Placă de pietros", "marfa", "Placa", "O placă roșie de piatră, crescută în pielea unui pietros."),
+            new Lucru("venin", "Glandă cu venin", "marfa", "Venin", "Din gâtul unei sălămâzdre, legată strâns la gură.", "Glande cu venin"),
+            new Lucru("placa", "Placă de pietros", "marfa", "Placa", "O placă roșie de piatră, crescută în pielea unui pietros.", "Plăci de pietros"),
             // for the camp's evening, one an evening (TreburiTabara.Rucsac.cs): given or bought on the way; never part of a ration
             new Lucru("miere", "Măsură de miere", "seara", "Miere", "Miere într-un borcan de lut, legat la gură cu pânză.", "Măsuri de miere"),
             new Lucru("alifie", "Alifie", "seara", "Alifie", "O alifie verzuie de la Bătrâna Morwen. Miroase a mușețel și a fum."),

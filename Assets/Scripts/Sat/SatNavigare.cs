@@ -342,15 +342,16 @@ namespace FangsHonor.Sat
             if (v != null) Schimba(v, null, false);
         }
 
-        /// <summary>Goes into a view as if its door on the current one were clicked (tests).</summary>
-        public void Mergi(string id)
+        /// <summary>Goes into a view as if its door on the current one were clicked (tests). <paramref name="cuDrum"/> false: they are
+        /// there already and only looked at a map, so no time passes, as by "Înapoi".</summary>
+        public void Mergi(string id, bool cuDrum = true)
         {
             var v = Gaseste(id);
             if (v == null || Trece) return;
             TintaSat usa = null;
             foreach (var t in Curenta.GetComponentsInChildren<TintaSat>())
                 if (t.vedere == id) usa = t;
-            Schimba(v, usa, v.parinte == Curenta.id);
+            Schimba(v, usa, cuDrum && v.parinte == Curenta.id);
         }
 
         // Every way the player has from one view to another passes here: a door clicked, "Înapoi", Esc and the right

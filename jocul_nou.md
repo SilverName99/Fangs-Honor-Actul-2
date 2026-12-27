@@ -158,7 +158,7 @@ Propus de Claude:
   - Mai puține frunze.
   - Personajele nu mai respiră.
   - **Drumurile de pe hartă**, desenate de autor. Cine trece prin spatele unei case trece prin spate, cine trece prin față, prin față, după linia temeliei fiecărei piese. La sătenii cu picioare, pașii se încrucișează (cerut de autor).
-  - **Ora exactă**, sub cadranul zi/noapte. Drumul ia timp, ca în Actul 1: 15 minute spre o zonă, 2 spre un loc. În F2 se poate muta ora cu ±1 oră și ±15 minute.
+  - **Ora exactă**, sub cadranul zi/noapte. Drumul ia timp, ca în Actul 1: 15 minute spre o zonă, 2 spre un loc. Să te uiți pe harta sectorului și să intri la loc în satul în care ești nu ia timp (**propus de Claude**, 27 decembrie 2026). În F2 se poate muta ora cu ±1 oră și ±15 minute.
 - **Programul personajelor** (dat de autor, 18 decembrie 2026): cine e unde, după oră, în fișele de sub mouse și la ușile încuiate (`Surse/Baum/program.txt`). Jocul n-are încă zilele săptămânii, deci merge programul zilelor de lucru.
   - **De hotărât** (din program): cine păzește poarta acum, cele două zile ale Kaiei, unde doarme Roderick, ce se schimbă în cele două zile de rămas-bun.
 - **Făcute: fierăria, biserica și poarta** (18 decembrie 2026, cerute de autor: „tot satul și toată marginea satului”; autorul nu le-a văzut încă). Detaliile sunt în `Surse/Baum/README.md`.
@@ -229,7 +229,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
     - Fiecare din grup alege ce face noaptea: odihnă, lemne, vânat, oblojit.
     - Focul cere lemne, iar cina, o rație de fiecare.
     - La foc se spun povești.
-    - **Provizoriu** (propus de Claude): cât de priceput e fiecare, ce dă locul și ce dă noaptea, cele cinci schimburi de vorbe de la foc.
+    - **Provizoriu** (propus de Claude): cât de priceput e fiecare, ce dă locul și ce dă noaptea, cele cinci schimburi de vorbe de la foc (din 27 decembrie 2026, niciunul nu se repetă până nu s-au auzit toate).
   - **Cartea, făcută** (`Surse/Interfata/README.md`): grupul (cifrele, cine e, încrederea, provizorie), abilitățile (și cele neînvățate), misiunile (provizorii) și jurnalul drumului, zi cu zi, scris singur.
   - **Inventarul, făcut** (`Surse/Interfata/README.md`):
     - echipamentul fiecăruia: arma, setul, armura cu nivelul ei;
@@ -760,7 +760,7 @@ Decis de autor:
 - **Ocolișul și convoiul** (făcut, 26 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; locurile, numele, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`, iar povestea, cu variante, în `poveste_de_verificat.md`):
   - **Șapte locuri pe ocoliș**: Copacul mare, Podul ars, Stâna de sub poartă, Poarta de piatră, Muchia dealului, Castelul de pe stâncă și Vadul. La fiecare, o singură dată, un panou cu 2–4 alegeri; la patru dintre ele se poate rămâne peste noapte.
   - **Pământul se schimbă pe drum**: pădure, dealuri, pădure, câmp, lanuri. Până la Rast sunt 113 ore de mers: nouă nopți (zece, dacă pleci între 14 și 19).
-  - **Tabăra are nume**: nouăsprezece popasuri, unele ale locurilor, altele după teren, fiecare cu un singur dar sau o singură hibă, doar pentru noaptea aceea. Sub zidul castelului, unde nu vine nicio fiară, nu rămâne nimeni de strajă degeaba.
+  - **Tabăra are nume**: nouăsprezece popasuri, unele ale locurilor, altele după teren, fiecare cu un singur dar sau o singură hibă, doar pentru noaptea aceea. Întâi vin cele la care grupul n-a mai dormit (27 decembrie 2026). Sub zidul castelului, unde nu vine nicio fiară, nu rămâne nimeni de strajă degeaba.
   - **Convoiul are trepte cu nume**, la 50, 40, 30, 20, 10 și 0 zile rămase: o veste în vorbele lui Vale, un rând în jurnal, vorbe pe drum. Podul eliberat îl întârzie cu două zile. La zero, jocul merge mai departe.
   - **Cardul plăcuței** spune și de câte zile mai are nevoie grupul: 36 cu garnizoana la pod, 30 cu podul liber, 26 de la sătuc.
   - **Ce s-a văzut dinainte stă pe hartă și pe banda drumului**: un semn pentru azi și unul pentru mâine, acolo unde vine întâmplarea; o zi liberă e însemnată cu verde.
@@ -855,7 +855,7 @@ Decis de autor:
     - **Scorburarul** lovește greu, drept în fața lui. Cu scoarța spartă, se face buștean pe câmp, iar scoarța se închide la loc, de cel mult două ori.
     - **Sălămâzdra** scuipă venin pe cel mai din spate, apoi dă cu coada în toți cei din față.
     - **Pietrosul** stă o rundă pe picioarele din spate, apoi cade peste cei din față și de la mijloc. Orbirea îi strică lovitura, Amețeala i-o amână. Fără piatră și cu jumătate din viață, fuge.
-    - **Pe fișa fiecăreia** scrie regula și ce urmează. Inamicii care au desenul „căzut” se văd căzuți o clipă.
+    - **Pe fișa fiecăreia** scrie regula și ce urmează. Inamicii care au desenul „căzut” se văd căzuți o clipă; din 27 decembrie 2026 îl au și lupul cenușiu, și mistrețul, cu câte un desen „ferit”, iar Sălămâzdra are alt desen pentru coadă (cerute și văzute de autor).
     - **Pe drum vin toate patru**, fiecare o singură dată, pe pământul și pe vremea ei, cu pictura ei: lupii pe ceață, în pădure sau pe podiș; Scorburarul în pădure; Sălămâzdra pe ploaie; Pietrosul pe podiș. Niciodată două în aceeași zi. Din fiecare întâlnire se poate ieși și fără luptă, iar în ziua aceea grupul are de obicei o vorbă despre ea: lipsește dacă până la următorul loc de pe drum mai sunt mai puțin de cinci ore.
 - **Inamicii au doar statul în luptă**, fără mers (decis de autor): apar direct în luptă.
   - **Făcut: lupul** (12 decembrie 2026; autorul n-a văzut încă): din poza de luptă din Actul 1 (`Personaje/Lup/Lup idle.png`), pe 21 de oase, cu uneltele din `Tools/`. Respiră, corpul coboară și urcă cu labele pe loc, capul mârâie, coada se leagănă și urechile se mișcă puțin. E un lup mare, cu spatele puțin peste jumătatea înălțimii lui Vale (cu 12% mai mare decât prima dată, cerut de autor). Fiecare lup din haită pornește bucla din alt punct. Contururile și oasele le-a pus autorul în editorul de contururi, pentru că primele, ale lui Claude, tăiau două labe când se mișcau. Rețeta: `Surse/Lup/README.md`.

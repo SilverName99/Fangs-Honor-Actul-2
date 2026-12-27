@@ -433,7 +433,7 @@ namespace FangsHonor.Sat
             var mz = TimpSat.Momentul;
             var semne = c.GetComponentInChildren<SemneleZilei>();
             if (ore > 0f && mz != null && semne != null)
-                Pune(semne.Ora, "→ " + HartaSectorului.Ora(mz.OraTotalaTinta + ore), new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, -4f));
+                Pune(semne.Ora, "→ " + CineEUnde.Ceas(mz.OraTotalaTinta + ore), new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, -4f));
         }
 
         // ---------------------------------------------------------------- what was chosen, and what follows

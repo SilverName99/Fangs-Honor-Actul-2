@@ -396,6 +396,8 @@ namespace FangsHonor.Sat
 
         static readonly string[] k_UndeSePoarta = { "cap", "haină", "pantaloni", "armă", "mâna stângă" };
 
+        static string CuMica(string s) => string.IsNullOrEmpty(s) ? s : char.ToLower(s[0]) + s.Substring(1);
+
         // where a thing is used and what it does there, in one sentence
         static string Folos(Rucsacul.Lucru l)
         {
@@ -403,7 +405,7 @@ namespace FangsHonor.Sat
             if (l.id == "ratii") return "La tabără: una de om pe zi.";
             if (l.id == "lemne") return "La tabără: un braț arde o noapte.";
             if (l.id.StartsWith("obiect:")) return string.IsNullOrEmpty(l.text) ? "Se folosește în luptă." : $"În luptă: {char.ToLower(l.text[0])}{l.text.Substring(1)}";
-            return Ratia.Al(l.id) is { } x ? (x.Marfa ? "De vânzare, la negustor sau la han." : x.Seara ? "La tabără: unul pe seară." : $"Merinde: {x.Fel} pentru rații.") : "";
+            return Ratia.Al(l.id) is { } x ? (x.Marfa ? "De vânzare, la negustor sau la han." : x.Seara ? "La tabără: " + CuMica(TreburiTabara.Rostul(x.id)) : $"Merinde: {x.Fel} pentru rații.") : "";
         }
 
         /// <summary>The card at the mouse: a set's piece says how much of the set he wears.</summary>

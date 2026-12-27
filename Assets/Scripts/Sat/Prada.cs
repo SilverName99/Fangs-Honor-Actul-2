@@ -75,7 +75,7 @@ namespace FangsHonor.Sat
         /// <summary>What was taken, after it was given.</summary>
         public class Luat
         {
-            /// <summary>Each thing with its picture, for the page at the fight's end: "+9 monede", "+3 Blană de lup".</summary>
+            /// <summary>Each thing with its picture, for the page at the fight's end: "+9 monede", "+3 Blănuri de lup".</summary>
             public readonly List<RaportLupta.Lucru> lucruri = new List<RaportLupta.Lucru>();
             /// <summary>All of it went in the backpack; what didn't fit waits.</summary>
             public bool incape = true;
@@ -130,7 +130,7 @@ namespace FangsHonor.Sat
             {
                 if (cate <= 0) continue;
                 if (Rucsacul.Primeste(id, cate) < cate) luat.incape = false;
-                luat.lucruri.Add(new RaportLupta.Lucru { icon = Rucsacul.Icon(id), text = $"+{cate} {Rucsacul.Nume(id)}" });
+                luat.lucruri.Add(new RaportLupta.Lucru { icon = Rucsacul.Icon(id), text = $"+{cate} {Ratia.Al(id)?.Cate(cate) ?? Rucsacul.Nume(id)}" });
                 luat.vorbe.Add(!k_Vorbe.TryGetValue(id, out var v) ? $"{cate} {Rucsacul.Nume(id)}" : cate == 1 ? v.unu : HartaSectorului.Cate(cate, v.unu, v.multe));
             }
             return luat;
