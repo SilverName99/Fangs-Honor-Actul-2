@@ -67,6 +67,8 @@ dialoguri=Surse/Baum/dialoguri_misiuni.txt
 dialoguri=Surse/Baum/dialoguri_lectie.txt
 dialoguri=Surse/Baum/dialoguri_prada.txt
 dialoguri=Surse/Baum/dialoguri.txt
+# darul boierului din Rast: zimbracul și calul, cu numele lor
+dialoguri=Surse/Satuc/dar_animale.txt
 # grupul pe drum: cuvântul dat la plecare
 dialoguri=Surse/Drum/grup.txt
 dialog_portrete=Assets/Art/Dialog/Portrete

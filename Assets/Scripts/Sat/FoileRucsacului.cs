@@ -217,6 +217,7 @@ namespace FangsHonor.Sat
                 var t = m_T.Rand(p, s.nume, m_T.titlu, 23f, Tava.Aur, xs + 42f, Tava.YTitlu);
                 t.raycastTarget = true;
                 Card(t.gameObject, s.rand, s.text);
+                LaMouse.Pe(t.gameObject).clic = () => Animale.Arata(m_T.ui, s.semn == "zimbrac");
                 Grup(Rucsacul.LocuriSa, 2);
             }
         }
@@ -372,11 +373,12 @@ namespace FangsHonor.Sat
             string Cat(int cere, string macar = "") => Grupul.Ratii >= cere ? "" : $" <color=#{Tava.Hex(Tava.Rosu)}>{(cere - Grupul.Ratii == 1 ? "Lipsește" : "Lipsesc")} {macar}{(cere - Grupul.Ratii == 1 ? "una" : (cere - Grupul.Ratii).ToString())}.</color>";
             if (Calatoria.Activa)
             {
-                int cere = Mathf.Max(0, Calatoria.Plan.popasuri.Count - Calatoria.Popas) * oameni;
+                int cere = Mathf.Max(0, Calatoria.Plan.popasuri.Count - Calatoria.Popas) * oameni + Calatoria.Plan.RatiiDamb(Calatoria.Popas);
                 return cere > 0 ? $"Drumul mai cere {Rat(cere)}.{Cat(cere)}" : null;
             }
             if (HartaSectorului.DrumulPrivit is not { } d || d.nopti <= 0) return null;
-            int unu = d.nopti * Grupul.LaDrum, doi = d.noptiOcolis * Grupul.LaDrum;
+            var damb = HartaSectorului.DambPeDrum;
+            int unu = d.nopti * Grupul.LaDrum + damb.prin, doi = d.noptiOcolis * Grupul.LaDrum + damb.ocolis;
             return doi > 0 ? $"{d.nume}: {Rat(unu)} pe la pod, {doi} pe ocoliș.{Cat(unu, "cel puțin ")}" : $"{d.nume}: drumul cere {Rat(unu)}.{Cat(unu)}";
         }
 

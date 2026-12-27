@@ -31,7 +31,7 @@ Peste tot, sătucul nou e o previzualizare făcută în afara jocului, cu lumina
 - **Sala hanului** e un loc nou. Se intră pe ușa din stânga, de la 6 la 23.
 - **Oamenii au treabă și ore.** Berta mătură în curte, apoi stă la tejghea. Tessa trage la țintă. Odo perie un cal. Frida aruncă grăunțe zimbracilor. Dobromir e în fața treptelor. Seara, Odo mănâncă în sală, iar Tessa își drege săgețile lângă vatră.
 - **Paisprezece portrete** pentru discuții: Tessa are cinci emoții, Dobromir trei, ceilalți câte două. În joc se văd toate, după ce spune fiecare: tabelul `chip=` de la sfârșitul lui `Surse/Satuc/discutii.txt`.
-- **Desenele tale cu zimbraci** au rămas neatinse. Zimbracul tânăr și cel cu șa sunt copii ale lor, în lumina țarcului; cel cu șa are și o copie pentru amurg și una pentru noapte. Turma din spate e pictată odată cu țarcul.
+- **Desenele tale cu zimbraci** au rămas neatinse. Zimbracul tânăr și cel cu șa sunt copii ale lor, în lumina țarcului; cel cu șa are și o copie pentru noapte (cea de amurg nu se mai folosește din 27 decembrie 2026: ieșea cenușie printre ceilalți, iar cea de zi se potrivește până la 20:45, când vine noaptea pictată). Turma din spate e pictată odată cu țarcul.
 
 ## Ce s-a ales în locul tău
 

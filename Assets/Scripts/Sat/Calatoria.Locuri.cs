@@ -11,9 +11,10 @@ namespace FangsHonor.Sat
         /// <summary>The sign that a place's event was lived (vazut_loc_castel).</summary>
         public static string SemnLoc(string eveniment) => "vazut_" + eveniment;
 
-        /// <summary>What there still is to see at a node (null = nothing, or it was seen).</summary>
+        /// <summary>What there still is to see at a node (null = nothing, or it was seen). A place may have two, by the story's
+        /// signs: the burnt bridge is crossed one way on foot, and another with a zimbrac.</summary>
         public static Eveniment LocNevazut(string nod) =>
-            string.IsNullOrEmpty(nod) ? null : Evenimente.Find(e => e.unde == "nod:" + nod && !Povestea.Are(SemnLoc(e.id)));
+            string.IsNullOrEmpty(nod) ? null : Evenimente.Find(e => e.unde == "nod:" + nod && !Povestea.Are(SemnLoc(e.id)) && Povestea.Indeplinite(e.cand));
 
         /// <summary>The same, now: it does not come again. Where one looks far ahead (vede=1), there is something to be seen.</summary>
         public static Eveniment LaLoc(string nod)

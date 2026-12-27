@@ -1,0 +1,224 @@
+# Darul boierului: zimbracul și calul, în trei scene (Curtea boierului, Țarcul zimbracilor, Grajdurile regelui), apoi
+# scrisoarea. Hotărât de autor (jocul_nou.md): boierul sătucului le dă un cal și un zimbrac, iar zimbracul dat era promis
+# orcilor, ca bir. TOT CE SE SPUNE AICI E SCRIS DE CLAUDE, PROVIZORIU, cu nume cu tot (Dâmb, Zăbavă): poveste_de_verificat.md.
+# Formatul e cel din capul lui Surse/Baum/dialoguri.txt; fișierul e citit de acolo de unde e și acela (Surse/Baum/sat.txt).
+#
+# Semnele puse aici:
+#   dar_promis                        boierul ne-a trimis la Frida și la Bătrânul Odo
+#   zimbrac, sa_patura                l-am luat pe Dâmb, cu pătura lui de șa
+#   suvita_taiata / suvita_lasata     șuvița roșie a birului, din coama lui (o ține minte și plecarea spre Altaris)
+#   cal, zabava                       l-am luat pe Zăbavă
+#   scrisoare, animale                avem scrisoarea; cu „animale” se deschide drumul spre apus
+# Orele (PROVIZORII): boierul e în curte între 8 și 21, Frida la țarc între 6 și 21, Bătrânul Odo la grajduri între 5 și 21,
+# cât ne așteaptă cu calul (personaj= în conac.txt, tarc.txt, grajduri.txt; aceleași în Surse/Baum/program.txt).
+# Zimbracul din țarc e acolo la orice oră.
+# De convoiul orcilor nu spune nimeni nimic aici, nici că a trecut, nici că n-a trecut: hotărăște autorul.
+#
+# Un joc salvat dinainte, când boierul dădea animalele pe loc (are „zimbrac”, „cal” și „animale”, dar nu „dar_promis”):
+# boierul nu mai promite nimic a doua oară, iar Frida și Bătrânul Odo își au scenele cu numele, dacă trece cineva pe la ei.
+
+om=boier|Boierul Dobromir|Ce mai faceți, boierule?||
+om=crescatoare|Frida|Ce mai faceți?||
+om=grajdar|Bătrânul Odo|Ce mai faceți?||
+om=zimbrac_legat|Zimbracul cel tânăr||-|
+om=damb|Dâmb||-|
+
+# ======================================================================== Boierul, în curtea lui
+start=boier|semn=pod_liber;fara=dar_promis,animale|dar_boier_pod
+start=boier|fara=dar_promis,animale|dar_boier_ocolis
+start=boier|semn=zimbrac,cal;fara=scrisoare|dar_scrisoare
+start=boier|fara=animale|dar_boier_asteapta
+start=boier||dar_boier_salut
+
+=== dar_boier_pod
+vale (gând): Un om înalt și greu, cu căciulă de blană și cu mâinile la spate. Ne numără din ochi, cum numeri caii la poartă.
+boier: Drumeți dinspre răsărit n-am mai văzut de multă vreme. Dumneata pe unde ai trecut?
+vale: Peste podul de piatră, boierule. Orcii de acolo nu mai țin drumul.
+vale (gând): Scoate o mână de la spate și se ține de stâlpul de la intrare.
+-> dar_boier
+
+=== dar_boier_ocolis
+vale (gând): Un om înalt și greu, cu căciulă de blană și cu mâinile la spate. Ne numără din ochi, cum numeri caii la poartă.
+boier: Dinspre pădure nu vine nimeni la poștă. Dumneata de unde vii?
+vale: Din Baum, boierule. Pe ocoliș: la podul de piatră stau orcii.
+vale (gând): Scoate o mână de la spate și se ține de stâlpul de la intrare.
+-> dar_boier
+
+=== dar_boier
+boier: Din Baum. Baumul e al orcilor.
+vale: Nu mai e. Ne-am ridicat și i-am scos din sat.
+vale (gând): Se așază pe treptele casei, încet, ca un om care a stat prea mult în picioare.
+boier trist: Trei oameni am trimis spre capitală, cu vestea. Unul câte unul. Și niciunul...
+vale (gând): Nu termină. Numără ceva pe degete și se oprește la trei.
+vale: Ducem noi vestea, boierule. Dar pe jos n-ajungem la timp.
+boier: Pe jos, nu. Poșta mai are cinci cai și câțiva zimbraci. Vă dau un cal din grajdurile regelui și un zimbrac, cu șaua lui pentru doi.
+finn: De ce tocmai un zimbrac?
+boier suparat: Fiindcă duce doi. Și fiindcă pe ăsta, dacă nu vi-l dau vouă, îl iau orcii.
+vale (gând): O spune fără să ridice glasul, cum ai spune cât costă ovăzul.
+boier: Baumul a plătit în monede. Poșta plătește în zimbraci, doi pe an. Caii sunt prea firavi pentru ei.
+boier: Zimbracul e la Frida, la țarc. Calul, la Bătrânul Odo, la grajduri. Pe urmă treceți iar pe la mine: am ceva de trimis.
+! semn=dar_promis
+> Vă mulțumim, boierule. -> închide
+
+=== dar_boier_asteapta sfarsit
+boier: Țarcul și grajdurile. Pe urmă treceți pe la mine.
+
+# ---- după ce le avem pe amândouă: scrisoarea („animale” deschide drumul spre apus)
+=== dar_scrisoare
+vale (gând): Boierul ne așteaptă în fața treptelor. Ne numără iar din ochi, de data asta cu animale cu tot.
+boier: Cinci cai aveam. Acum am patru. E bine așa.
+vale (gând): Scoate din haină o scrisoare groasă, pecetluită cu ceară verde.
+boier: Pentru rege. Scrie în ea câte animale le-am dat orcilor și câți oameni am trimis spre capitală. Să judece el.
+> O ducem, boierule. | | semn=scrisoare,animale;misiune=scrisoarea;prinde=principala -> dar_scrisoare_luata
+
+# (cine a luat animalele dintr-un joc de dinainte și n-a mai trecut pe la Frida n-are ce spune de șuviță: trece mai departe)
+=== dar_scrisoare_luata
+vale (gând): O strecor sub haină, lângă inimă. E mai grea decât pare.
+> Șuvița roșie am tăiat-o, boierule. | semn=suvita_taiata | -> dar_boier_taiata
+> Șuvița roșie i-a rămas în coamă, boierule. | semn=suvita_lasata | -> dar_boier_lasata
+-> dar_plecare
+
+=== dar_boier_taiata
+boier: Atunci le spun că a murit de boală. Uneori merge.
+vale (gând): Ce se întâmplă alteori nu mai spune. Ne-a spus Frida.
+-> dar_plecare
+
+=== dar_boier_lasata
+boier suparat: Atunci nu mai spun de boală. Le spun că ni l-ați luat cu sabia, și să vă caute pe voi.
+vale (gând): O spune fără supărare, ca un om care trece o pagubă în catastif.
+-> dar_plecare
+
+=== dar_plecare sfarsit
+boier trist: Drum bun. Și dacă dați pe drum de vreun om de-al meu...
+vale (gând): Nu termină nici de data asta.
+elian: Lumina să vă fie călăuză, boierule.
+vale (gând): Boierul își scoate căciula. E prima oară când îi văd amândouă mâinile.
+! jurnal=Boierul ne-a dat o scrisoare pentru rege, pecetluită cu ceară verde.
+
+# ---- după dar
+=== dar_boier_salut
+boier: Încă aici? Drumul nu se scurtează singur.
+
+vorba=boier|semn=animale|dar_boier_vorba1
+vorba=boier|semn=animale|dar_boier_vorba2
+
+=== dar_boier_vorba1
+boier trist: Patru cai. Cu patru cai, asta nu mai e poștă. E un grajd cu steag.
+
+=== dar_boier_vorba2
+boier: Dacă ajungeți la rege, spuneți-i că aici se mai ține socoteala. Altceva nu prea mai ținem.
+
+# ======================================================================== Frida, la țarcul zimbracilor
+start=crescatoare|semn=dar_promis;fara=sa_patura|dar_tarc
+start=crescatoare|semn=zimbrac;fara=sa_patura|dar_tarc
+start=crescatoare|semn=zimbrac|dar_frida_salut1,dar_frida_salut2
+start=crescatoare||dar_frida_inainte
+
+=== dar_frida_inainte sfarsit
+vale (gând): O femeie aruncă grăunțe în iarbă și ne măsoară din ochi, peste gard.
+crescatoare: Nu-s de vânzare. Dacă vreți unul, vorbiți cu boierul Dobromir, la conac. Dacă vă trimite el, e altă vorbă.
+
+=== dar_tarc
+vale (gând): Frida e o femeie voinică, arsă de vânt, cu o găleată de grăunțe pe braț. Miroase a mere. La poartă așteaptă un zimbrac tânăr, cu șaua lungă pe spinare.
+crescatoare: Voi sunteți drumeții boierului. Ăsta-i al vostru.
+vale (gând): Blană ruginie, coamă bălană, bot lat și blând. În coamă, o șuviță e muiată în roșu.
+finn: Ăsta-i cât casa noastră.
+crescatoare: Să-l călărești e ca pe un deal care respiră. Stați amândoi în aceeași șa, unul în spatele celuilalt.
+vale: Cum îl cheamă?
+crescatoare trist: Nu-l cheamă. Pe cei promiși nu-i botezăm. E mai ușor așa.
+vale (gând): Pune degetul lângă șuvița roșie, fără s-o atingă.
+crescatoare: Ăia și-l însemnează din vreme pe cel pe care-l vor la bir. Pe ăsta l-au vrut.
+crescatoare trist: Boierul o să le spună că a murit de boală. Uneori merge. Alteori iau doi.
+-> dar_tarc_suvita
+
+=== dar_tarc_suvita
+vale (gând): Scoate din buzunarul șorțului o foarfecă de tuns și mi-o întinde, cu mânerul înainte.
+crescatoare: O tai, și e un zimbrac ca oricare. O lași, și e al lor oriunde vă duceți.
+finn: Taie-o. N-am venit să tragem după noi toți orcii din regat.
+elian: Dacă o tăiem, vin aici și caută un zimbrac cu șuvița roșie. Și nu-l găsesc. Pe cine o să întrebe?
+vale (gând): Amândoi au dreptate. Foarfeca e rece, iar mânerul e tocit de mâna ei.
+> (Tai șuvița.) | | semn=suvita_taiata -> dar_tarc_taiata
+> (Îi dau foarfeca înapoi.) | | semn=suvita_lasata -> dar_tarc_lasata
+
+=== dar_tarc_taiata
+vale (gând): Un singur clănțănit. Șuvița cade în iarbă. Frida o ridică, o strânge în pumn și nu mai deschide pumnul.
+crescatoare: Acum e doar un zimbrac.
+-> dar_tarc_nume
+
+=== dar_tarc_lasata
+vale (gând): Frida își pune foarfeca la loc, în șorț. Nu zice nici că e bine, nici că e rău.
+crescatoare: Atunci să se știe cine l-a luat.
+-> dar_tarc_nume
+
+=== dar_tarc_nume
+crescatoare trist: Dacă-i dai nume, e al tău. Și dacă-l pierzi, îl pierzi cu nume cu tot.
+vale (gând): Zimbracul îi miroase lui Finn buzunarele, după mere, și oftează din toată spinarea. Un deal care respiră.
+> Dâmb. -> dar_tarc_gata
+
+=== dar_tarc_gata sfarsit
+vale (gând): Frida nu zice nimic o vreme. Apoi mai strânge chinga cu o gaură, deși era strânsă.
+crescatoare: Dâmb. Mănâncă orice, dar merele-i plac. Noaptea vrea lângă foc, ca un câine mare. Și nu-l trageți de coamă.
+vale (gând): Îmi pune un măr în palmă și se întoarce la grăunțele ei, fără rămas-bun. Dâmb ia mărul înaintea mea.
+finn: Eu stau în spate. Dacă pic, pic ținându-mă de tine.
+! semn=zimbrac,sa_patura;primiti=un zimbrac cu șa pentru doi: Dâmb;jurnal=Frida ne-a dat zimbracul promis orcilor. I-am pus nume: Dâmb.
+
+=== dar_frida_salut1
+crescatoare: Dâmb e bine? Atunci și eu.
+
+=== dar_frida_salut2
+crescatoare: Să nu-l lăsați fără foc noaptea.
+
+vorba=crescatoare|semn=zimbrac|dar_frida_vorba1
+vorba=crescatoare|semn=zimbrac|dar_frida_vorba2
+vorba=crescatoare|semn=zimbrac|dar_frida_vorba3
+
+=== dar_frida_vorba1
+crescatoare: Când pufnește și bate din copită, sculați-vă. N-o face degeaba: simte fiara înaintea câinilor.
+
+=== dar_frida_vorba2
+crescatoare: Merele i le dați seara. În pădure n-are ce paște și își bagă botul în desagi. Să nu ziceți că nu v-am spus.
+
+=== dar_frida_vorba3
+crescatoare: Șaua lungă are două locuri de prins lucruri de drum. Pătura din spate e a lui. Pe frig o împarte.
+
+# ---- zimbracul însuși, la poartă (un clic pe el; portretul „-”: nu e om, nici pe card)
+start=zimbrac_legat||dar_zimbrac_legat
+start=damb||dar_damb_1,dar_damb_2
+
+=== dar_zimbrac_legat sfarsit
+vale (gând): Stă la poartă, cu șaua lungă pe spinare, și rumegă ceva. Nu deschid poarta fără vorba Fridei.
+
+=== dar_damb_1 sfarsit
+vale (gând): Îmi caută prin palmă după măr. Nu găsește și oftează ca un om.
+
+=== dar_damb_2 sfarsit
+vale (gând): Finn îl scarpină după ureche. Dâmb se lasă pe el cu toată greutatea. E multă.
+
+# ======================================================================== Bătrânul Odo, la grajdurile regelui
+# (celelalte discuții ale lui rămân în Surse/Satuc/discutii.txt: pornesc când niciun „start” de aici nu ține)
+start=grajdar|semn=dar_promis;fara=cal|dar_grajd
+# (un joc salvat dinainte: calul e al nostru, dar numele nu i-l știm; numai la grajduri, nu și la masă, în sala hanului)
+start=grajdar|semn=cal;fara=dar_promis,zabava;ora=5-19|dar_grajd
+
+=== dar_grajd
+vale (gând): Bătrânul Odo țesală un murg cu o stea albă în frunte. Nu ridică ochii. Vorbește cu calul, nu cu noi.
+grajdar: Boierul a zis de un cal. Ăsta e.
+vale: Are un nume?
+vale (gând): Pe jgheab, în dreptul lui, e un nume scris cu creta. Bătrânul îl șterge cu mâneca, dintr-o singură mișcare.
+grajdar: Zăbavă îl cheamă. Nu se grăbește niciodată și n-a întârziat niciodată.
+finn: Un cal de mesager pe care-l cheamă Zăbavă?
+grajdar: De-aia mai e aici. Niciun mesager n-a vrut să plece cu vești pe un cal cu numele ăsta.
+vale (gând): Fratele Elian se apropie de cal dinspre stânga, cu palma deschisă. Murgul o miroase și rămâne pe loc.
+grajdar: Vii din stânga, ca omul. Bine. Al tău e, părinte.
+elian zambet: Călăreț sunt și mai începător decât preot. O să aibă răbdare cu mine?
+grajdar: Are. Merge atât de lin, că poți dormi în șa.
+grajdar: Pe drum bun nu-l mâna. Prin pădure își alege singur pasul: lasă-l.
+-> dar_grajd_sur
+
+=== dar_grajd_sur sfarsit
+finn: Și surul de alături?
+grajdar trist: Ăla nu-i de dat. E al unui mesager. A venit acasă singur, cu șaua curată.
+vale (gând): Peria se oprește o clipă pe spinarea murgului. Apoi merge mai departe.
+grajdar trist: Iscoade, zic eu. Soră-sa, fata de la ținte, trece pe la el în fiecare zi. Frate-su îi zice Mânza. Numai el.
+vale (gând): Bătrânul îi pune lui Elian frâul în palmă și se întoarce la țesală. Pentru el, am plecat deja.
+! semn=cal,zabava;primiti=un cal din grajdurile regelui: Zăbavă;jurnal=Bătrânul Odo ne-a dat un murg din grajdurile regelui: Zăbavă.

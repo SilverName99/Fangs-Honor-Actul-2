@@ -37,7 +37,7 @@ namespace FangsHonor.Sat
             new Obiect
             {
                 cere = "semn=scrisoare", nume = "Scrisoarea boierului", icon = _ => Imagine("Scrisoare"),
-                text = "Pecetluită cu ceară verde. Pentru sfatul regelui, la Altaris.", cutie = new Vector2(330f, 260f),
+                text = "Pecetluită cu ceară verde. Pentru rege, la Altaris.", cutie = new Vector2(330f, 260f),
             },
             // (a trophy of the great fights: Finn folds it up after the bridge, "Pentru rege.")
             new Obiect

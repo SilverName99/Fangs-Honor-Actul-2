@@ -18,7 +18,7 @@ vorbeste=gard_cai|Gardul cailor|gard_cai
 personaj=grajdar|Surse/Satuc/oameni/grajdar_tesala.png|0.236|0.764|0.2|5|19
 umbra_om=grajdar|0.2310|0.7590|0.0560|0.42
 vorbeste=grajdar|Bătrânul Odo|grajdar
-# cât își așteaptă calul (pachetul c5: făgăduit, dar nedat încă), Odo rămâne aici până la 21
+# cât calul e făgăduit, dar nedat încă (Surse/Satuc/dar_animale.txt), Odo rămâne aici până la 21
 personaj=grajdar_seara|Surse/Satuc/oameni/grajdar_tesala.png|0.236|0.764|0.2|19|21|?semn=dar_promis;fara=cal
 umbra_om=grajdar_seara|0.2310|0.7590|0.0560|0.42
 vorbeste=grajdar_seara|Bătrânul Odo|grajdar

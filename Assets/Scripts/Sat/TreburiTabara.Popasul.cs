@@ -9,7 +9,7 @@ namespace FangsHonor.Sat
     // fault each. The night itself, in its order, is TreburiTabara.Treci. All the numbers are PROVISIONAL (proposed by Claude).
     public static partial class TreburiTabara
     {
-        public const int PlafonLemne = 4;   // the armfuls that can be carried on foot
+        public const int PlafonLemne = 4;   // the armfuls that can be carried, on foot or in the saddle (the saddlebags are for food)
         public const int LemnePeSeara = 2;  // the most one brings in an evening (a stop may add to it)
 
         /// <summary>What a rule of the stop says (<paramref name="lipsa"/>: no stop, or nothing of it).</summary>
@@ -115,7 +115,10 @@ namespace FangsHonor.Sat
 
         /// <summary>The health a night's rest gives back at this stop.</summary>
         public static int Odihna(bool foc, Calatoria.LocDePopas popas) =>
-            (foc || Regula(popas, "cald") > 0f ? OdihnaCuFoc : OdihnaFaraFoc) + Mathf.RoundToInt(Regula(popas, "odihna"));
+            (foc || Regula(popas, "cald") > 0f ? OdihnaCuFoc : CuPatura(foc, popas) ? Animale.OdihnaCuPatura : OdihnaFaraFoc) + Mathf.RoundToInt(Regula(popas, "odihna"));
+
+        // a cold night, with the saddle's blanket over them
+        static bool CuPatura(bool foc, Calatoria.LocDePopas popas) => !foc && Regula(popas, "cald") <= 0f && Animale.ArePatura;
 
         // the fish of the brook, the water of the spring: at dawn, or before they lay down when the wolves come (after the fight
         // nobody reads this any more)

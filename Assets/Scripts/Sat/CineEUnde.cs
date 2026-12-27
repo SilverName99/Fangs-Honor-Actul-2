@@ -124,7 +124,7 @@ namespace FangsHonor.Sat
             foreach (var (t, vt, o, locuri) in Inauntru(v, ora, loc != null ? new List<string> { loc } : new List<string>(), false))
             {
                 var p = t.GetComponent<PersonajSat>();
-                if (p == null || !string.IsNullOrEmpty(t.vedere) || !p.AiciLa(Mathf.Repeat(o, 24f)) || l.Any(x => x.cine == t.discutie)) continue;
+                if (p == null || !string.IsNullOrEmpty(t.vedere) || !PovesteaSat.EOm(t.discutie) || !p.AiciLa(Mathf.Repeat(o, 24f)) || l.Any(x => x.cine == t.discutie)) continue;
                 l.Add(Fa(t, p, vt, Mathf.Repeat(o, 24f), locuri));
             }
             return l;
@@ -216,7 +216,7 @@ namespace FangsHonor.Sat
             foreach (var (t, vt, o, locuri) in Inauntru(v, ora, loc != null ? new List<string> { loc } : new List<string>(), true))
             {
                 var p = t.GetComponent<PersonajSat>();
-                if (p == null || !string.IsNullOrEmpty(t.vedere) || !Povestea.Indeplinite(p.cere)) continue;
+                if (p == null || !string.IsNullOrEmpty(t.vedere) || !PovesteaSat.EOm(t.discutie) || !Povestea.Indeplinite(p.cere)) continue;
                 float peste = Mathf.Repeat(p.de - o, 24f) + (o - ora);   // (when he comes, not when one would see him)
                 if (ales != null && ales.peste <= peste) continue;
                 ales = Fa(t, p, vt, Mathf.Repeat(p.de, 24f), locuri);

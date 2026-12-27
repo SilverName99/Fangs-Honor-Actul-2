@@ -48,6 +48,8 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Străjerii Sălbăticiei | clanul Kaiei; „Kaia, din Străjerii Sălbăticiei” | „Străjer” pentru Kaia |
 | pădurile tăcute | ce scria în scrisoarea adusă de șoim | - |
 | zimbrac | animalul pe care merg doi, într-o singură șa | zimbru, bizon |
+| Dâmb, Zăbavă | zimbracul și calul primiți la Rast (nume propuse de Claude); Zăbavă e un murg | - |
+| șuvița roșie | semnul birului, din coama zimbracului promis orcilor | panglică, fundă |
 | cei 23 | vitejii căzuți în bătălia de primăvara trecută | - |
 | Sylvareth, pădurea elfilor | hotarul dinspre elfii de pădure | „pădurea elfilor de pădure” |
 | Caldrath, orașul călăreților de dragoni | cetatea Ordinului Flăcării | „orașul dragonilor oamenilor” |
@@ -97,6 +99,8 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | rație | mâncarea unui om pe o zi: „o rație de om pe zi” | rație „pe personaj” |
 | de om | la socoteli: „una de om pe zi” | pe personaj, personajul |
 | rucsac | locurile în care stau lucrurile: „Nu e loc în rucsac.”, „Ia în rucsac” | inventar (pentru locuri) |
+| desagii lui Dâmb, desagii lui Zăbavă | cele câte 6 locuri din rucsac care vin cu fiecare animal | locuri de șa |
+| la șa: pătură de șa, sac de ovăz, loc liber | lucrurile de drum prinse de șaua unui animal: două la Dâmb, unul la Zăbavă | echipamentul animalului |
 | Inventar (I) | fereastra | Inventarul |
 | Echipament | ce poartă fiecare, în jurul omului ales din inventar; legătura spre el | Echipamentul lui... |
 | Cartea (C): Grup, Abilități, Misiuni, Jurnal | cartea și paginile ei | Grupul, Abilitățile, Misiunile, Jurnalul |
@@ -149,6 +153,9 @@ seama de care: toți o să creadă că e primordialul focului (autorul, 24 decem
 | Avem vreme, Zilele se scurtează, Zile numărate, Pe muchie de cuțit, Tobele se aud, Ultimele zile, Sub ziduri | treptele convoiului, după zilele rămase: în cardul plăcuței și în carte | - |
 | Ciuperci; hribi | merinde de pe marginea drumului: „Ciuperci” în rucsac, „hribi” în vorbe | - |
 | strajă | cine veghează noaptea, la tabără | pază |
+| călare; pe jos | cum merge grupul: călare, cât are fiecare loc în șa | - |
+| doarme în șa | cine rămâne obosit după strajă se odihnește a doua zi pe Zăbavă | - |
+| dar; hibă | ce știe să facă un animal și ce nu | calitate, defect |
 
 ## Lupta
 

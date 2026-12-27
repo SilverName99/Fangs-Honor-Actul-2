@@ -189,14 +189,14 @@ namespace FangsHonor.Sat
         public static int Tabara() => Tabara(Grupul.Membri.Count);
 
         /// <summary>Tonight's camp, with <paramref name="trebuie"/> rations needed (fewer when Finn cooks): how many
-        /// were eaten.</summary>
-        public static int Tabara(int trebuie)
+        /// were eaten. (<paramref name="damb"/>: those the zimbrac has already taken, for the stage's account.)</summary>
+        public static int Tabara(int trebuie, int damb = 0)
         {
             int cat = Mathf.Min(Grupul.Ratii, Mathf.Max(0, trebuie));
             Grupul.Ratii -= cat;
             if (Plan != null) Popas++;   // (the camp at the garrison's bridge is no stop of a way)
             s_TabaraCeruta = false;
-            Etapa.Noapte(cat);
+            Etapa.Noapte(cat + damb);
             SeaTrecut();
             return cat;
         }
@@ -293,8 +293,9 @@ namespace FangsHonor.Sat
 
         /// <summary>When <paramref name="ore"/> hours of walking are done, set out at <paramref name="acum"/>, with a camp each
         /// evening on the way; and how many camps. What is left of the way under way (<paramref name="restul"/>) has its named
-        /// stops, to which the group still walks at dusk.</summary>
-        public static (float sosire, int nopti) Socoteste(float ore, float acum, bool restul = false)
+        /// stops, to which the group still walks at dusk. In <paramref name="popasuri"/>, after how many of the hours each camp
+        /// comes.</summary>
+        public static (float sosire, int nopti) Socoteste(float ore, float acum, bool restul = false, List<float> popasuri = null)
         {
             float plecare = Plan != null ? Plan.plecare : 7f, seara = Plan != null ? Plan.seara : 19f;
             float t = acum, ora = Mathf.Repeat(t, 24f), rest = ore, mers = Mers;
@@ -302,6 +303,7 @@ namespace FangsHonor.Sat
             if (ora >= seara - 0.001f || ora < plecare)
             {
                 nopti++;
+                popasuri?.Add(0f);
                 t = ZoriDupa(t);
             }
             while (true)
@@ -312,6 +314,7 @@ namespace FangsHonor.Sat
                 mers += azi;
                 if (restul && Plan != null) Trage(Plan, ref mers, ref rest);
                 nopti++;
+                popasuri?.Add(mers - Mers);
                 t = Mathf.Floor(t / 24f) * 24f + 24f + plecare;
             }
         }

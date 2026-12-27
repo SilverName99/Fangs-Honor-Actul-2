@@ -137,7 +137,7 @@ namespace FangsHonor.Sat
             if (m_Trecut == null) return;
             if (m_Grup == null)
             {
-                var g = Pergament.Semn("Grupul", m_Rt, m_Rt.sizeDelta.y + 10f, new Color(0.17f, 0.09f, 0.04f), m_Tema.iconPeJos, Color.white, 0.14f);
+                var g = Pergament.Semn("Grupul", m_Rt, m_Rt.sizeDelta.y + 10f, new Color(0.17f, 0.09f, 0.04f), Animale.SemnMers(m_Tema), Color.white, 0.14f);
                 var inel = Ui.Imagine("Inel", g.rectTransform, m_Tema.inelAur != null ? m_Tema.inelAur : Pergament.Forme.inel, new Color(1f, 0.84f, 0.5f));
                 inel.raycastTarget = false;
                 Ui.Umple(inel.rectTransform, -2f, -2f);

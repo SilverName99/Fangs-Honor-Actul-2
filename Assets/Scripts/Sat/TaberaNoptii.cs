@@ -431,15 +431,16 @@ namespace FangsHonor.Sat
                 m_Treburi[m] = t;
                 liberi.Remove(m);
             }
-            // what there surely is to eat tonight
-            int Hrana() => Grupul.Ratii + (m_Treburi.ContainsValue(Treaba.Vanatoarea) ? SocotealaNoptii.Vanatul(m_Teren).min : 0);
+            // what there surely is to eat tonight (of it, in the forest, the zimbrac takes his)
+            int damb = Animale.DinDesagi(m_Teren);
+            int Hrana() => Mathf.Max(0, Grupul.Ratii + (m_Treburi.ContainsValue(Treaba.Vanatoarea) ? SocotealaNoptii.Vanatul(m_Teren).min : 0) - damb);
             var elian = Cu("Fratele Elian");
             if (elian != null)
             {
                 if (m_Membri.Any(m => m.viata < m.ViataMax * 3 / 4 || m.noptiRanaGrea > 0)) Pune(elian, Treaba.Oblojirea);
                 else if (m_Membri.Any(m => (m.obosit && m.noptiFlamand < TreburiTabara.FlamandObosit) || m.noptiSangerare > 0 || m.noptiOtrava > 0)) Pune(elian, Treaba.Musetel);
             }
-            if (Grupul.Ratii < m_Membri.Count * 2)
+            if (Grupul.Ratii - damb < m_Membri.Count * 2)
             {
                 bool vaneaza = Cu("Kaia și Ember") != null;
                 if (vaneaza) Pune(Cu("Kaia și Ember"), Treaba.Vanatoarea);

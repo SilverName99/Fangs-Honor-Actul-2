@@ -109,8 +109,8 @@ p=han_sala|23:00|06:00|Hanul e închis
 p=posta|07:00|19:00|Tessa trage cu arcul în ținte
 p=grajduri|05:00|19:00|Bătrânul Odo e la grajduri
 p=grajduri|19:00|21:00|Bătrânul Odo e la grajduri|semn=dar_promis;fara=cal
-p=tarc|06:00|19:00|Frida e la țarcul zimbracilor
-p=conac|08:00|20:00|Boierul Dobromir e în curte
+p=tarc|06:00|21:00|Frida e la țarcul zimbracilor
+p=conac|08:00|21:00|Boierul Dobromir e în curte
 #
 # Cine e fiecare și unde îi e fața, pentru fețele rotunde din fișe:
 # cine=<id-ul din discuții>|<cine e>|<fața în portret>|<fața în imaginea din sat, dacă n-are portret>

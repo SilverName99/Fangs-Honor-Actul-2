@@ -696,6 +696,7 @@ namespace FangsHonor.Test
 
             yield return EcranulDrumului();
             yield return EcranulPregatirii();
+            yield return EcranulAnimalelor();
         }
 
         // The book, by the mouse and the keys: from the mission's page, where C opens on the first day, the place of its step lit on the
@@ -875,12 +876,65 @@ namespace FangsHonor.Test
             Judeca("into the hamlet, from the page", sat != null && sat.Curenta != null && sat.Curenta.id == "satuc" ? null : $"the view is {sat?.Curenta?.id}");
         }
 
+        // From Rast on they ride: Vale and Finn on the zimbrac, Brother Elian on the bay, on the road seen up close; then both animals at
+        // the night's camp, the tribute's red lock left in the mane
+        IEnumerator EcranulAnimalelor()
+        {
+            const string calare = "riding, on the road seen up close", seara = "the two animals at the camp";
+            Joc.DeLaInceput();
+            foreach (var cine in new[] { "Fratele Elian", "Finn" }) Grupul.Adauga(cine);
+            foreach (var s in new[] { InterfataSat.SemnHartaSectorului, "dar_promis", "zimbrac", "sa_patura", "suvita_lasata", "cal", "zabava", "scrisoare", "animale", Animale.SemnVeste }) Povestea.Pune(s);
+            (Grupul.Ratii, Grupul.Lemne) = (20, 2);
+            HartaSectorului.LoculGrupului = "satuc";
+            SatNavigare.Cerut = "sector";
+            SceneManager.LoadScene(Joc.ScenaInceputului);
+            yield return Asteapta(Joc.ScenaInceputului, 40);
+            var harta = FindAnyObjectByType<HartaSectorului>();
+            if (harta == null || !Animale.Calare || !harta.PornesteSpre("castel"))
+            {
+                Judeca(calare, harta == null ? "the sector's map did not open" : !Animale.Calare ? "with both animals they do not ride" : "they did not set out");
+                yield break;
+            }
+            float pana = Time.realtimeSinceStartup + 5f;
+            while (!PovesteaSat.Deschisa && !Calatoria.Activa && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Vorba(null);
+            pana = Time.realtimeSinceStartup + 5f;
+            while (!Calatoria.Activa && Time.realtimeSinceStartup < pana) yield return null;
+            harta.DeAproape();
+            pana = Time.realtimeSinceStartup + 10f;
+            while (FindAnyObjectByType<DrumulDeAproape>() == null && Time.realtimeSinceStartup < pana) yield return null;
+            yield return Cadre(100);
+            yield return Captura("calare");
+            var lipsa = new[] { "Zimbrac_Calare", "Cal_Calare" }.FirstOrDefault(n => GameObject.Find(n) == null);
+            Judeca(calare, FindAnyObjectByType<DrumulDeAproape>() == null ? "the road did not open" : lipsa != null ? lipsa + " is not on it"
+                : FindObjectsByType<TestMers>(FindObjectsSortMode.None).Length > 2 ? "somebody is seen on foot too" : null);
+            if (Calatoria.Plan == null) yield break;
+
+            var mz = TimpSat.Momentul;
+            mz.PuneOraTotala(Mathf.Floor(mz.OraTotala / 24f) * 24f + Calatoria.Plan.seara - 0.1f);
+            Calatoria.Reprogrameaza(mz.OraTotala);
+            pana = Time.realtimeSinceStartup + 10f;
+            while (!TaberaNoptii.Deschisa && Time.realtimeSinceStartup < pana) yield return null;
+            pana = Time.realtimeSinceStartup + 3f;
+            while (PanouMic.Deschis == null && Time.realtimeSinceStartup < pana) yield return null;   // (what this stop is and gives)
+            if (PanouMic.Deschis != null) yield return Apasa(Key.Enter);
+            yield return Muta(new Vector2(4f, Screen.height - 4f));
+            yield return Cadre(80);
+            yield return Captura("tabara_animale");
+            var neVazut = new[] { "damb_treaz", "suvita_treaz", "zabava_treaz" }.FirstOrDefault(n =>
+                !FindObjectsByType<Image>(FindObjectsSortMode.None).Any(i => (i.name.EndsWith(" " + n) || i.name.EndsWith(" " + n + "_ploaie")) && i.sprite != null && i.color.a > 0.9f));
+            Judeca(seara, !TaberaNoptii.Deschisa ? "the camp did not come" : neVazut != null ? neVazut + " is not seen" : null);
+        }
+
         // A talk that the road opens by itself (when there is one), by the keys alone: Space for the next words, 1 for Vale's answer
         IEnumerator Vorba(string nume)
         {
             if (!PovesteaSat.Deschisa) yield break;
-            yield return Cadre(60);
-            yield return Captura(nume);
+            if (nume != null)
+            {
+                yield return Cadre(60);
+                yield return Captura(nume);
+            }
             float pana = Time.realtimeSinceStartup + 25f;
             while (PovesteaSat.Deschisa && Time.realtimeSinceStartup < pana)
             {

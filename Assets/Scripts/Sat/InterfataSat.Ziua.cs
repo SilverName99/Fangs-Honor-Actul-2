@@ -154,7 +154,7 @@ namespace FangsHonor.Sat
             float pas = Mathf.Min(58f, (jos - sus) / Mathf.Max(1, randuri.Count));
             for (int i = 0; i < randuri.Count; i++) RandulZilei(corp, randuri[i], dr, sus + i * pas, latDr, Mathf.Min(46f, pas - 6f));
             if (randuri.Count == 0)
-                Pergament.Scrie(corp, tema, "Nimic", Pergament.Legat("Nu știi încă ce e de făcut aici. Stai de vorbă cu oamenii."), 18f, Pergament.MaroStins, Pergament.Litera.Inclinata, dr, sus + 4f, latDr, 60f);
+                Pergament.Scrie(corp, tema, "Nimic", Pergament.Legat("În afară de pasul de acum, nu știi încă ce e de făcut aici. Stai de vorbă cu oamenii."), 18f, Pergament.MaroStins, Pergament.Litera.Inclinata, dr, sus + 4f, latDr, 60f);
             Pergament.Scrie(corp, tema, "Tab", Pergament.Legat("Ține apăsat Tab ca să vezi cine e unde."), 16f, Pergament.MaroStins, Pergament.Litera.Inclinata, dr, 536f, 220f, 48f);
             var inchide = PanouMic.Buton(corp, "Închide", new Vector2(214f, 86f), 21f, tema.font);
             Ui.Pune(inchide, Vector2.up, Vector2.up, new Vector2(214f, 86f), new Vector2(dr + latDr - 214f, -518f));

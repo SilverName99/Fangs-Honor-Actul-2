@@ -248,7 +248,7 @@ namespace FangsHonor.Sat
                 return;
             }
             bool raspunde = t.discutie.StartsWith("@") || PovesteaSat.AreCeSpune(t.discutie);
-            if (om != null)
+            if (om != null && PovesteaSat.EOm(t.discutie))   // (the zimbrac at the gate is looked at, as a thing is)
             {
                 var v = SatNavigare.Instanta != null ? SatNavigare.Instanta.Curenta : null;
                 string pana = v != null ? CineEUnde.Pana(CineEUnde.PanaCand(t, v, ora)) : "";

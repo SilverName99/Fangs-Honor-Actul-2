@@ -76,7 +76,7 @@ namespace FangsHonor.Sat
             void Mai(Semn x) { if (x > s) s = x; }
 
             // the main mission's step of now: the same one the book and the pinned note show
-            if (Misiunile.Principala?.Acum?.cine == cine) Mai(Semn.Nou);
+            if (Misiunile.DrumulDuceLa(cine)) Mai(Semn.Nou);
 
             // a side mission's step of now, with him at this hour; or one he would begin (the talk that would open)
             if (Misiunile.DuceLa(cine)) Mai(Semn.Merge);

@@ -248,22 +248,82 @@ MonoBehaviour:
     incheiere: []
     pasi:
     - id: boier
-      text: Vorbim cu boierul despre cai.
+      text: "Vorbim cu boierul s\u0103tucului."
+      semne: dar_promis
+      doar: 
+      acum: []
+      facut:
+      - cere: 
+        text: "Boierul ne-a promis un cal \u0219i un zimbrac."
+      sfat:
+      - cere: 
+        text: "E \xEEn curtea lui, \xEEntre 8 \u0219i 21."
+      ajutor: []
+      unde:
+      - cere: ora=8-21
+        text: "E \xEEn curtea lui."
+      - cere: 
+        text: "Ne prime\u0219te de la 8 la 21."
+      cine:
+      - cere: 
+        text: boier
+    - id: daruri
+      text: "Lu\u0103m zimbracul de la \u021Barc \u0219i calul de la grajduri."
+      semne: zimbrac,cal
+      doar: 
+      acum:
+      - cere: semn=cal
+        text: "Lu\u0103m zimbracul de la \u021Barc."
+      - cere: semn=zimbrac
+        text: "Lu\u0103m calul de la grajduri."
+      facut:
+      - cere: 
+        text: "\xCEl avem pe D\xE2mb, zimbracul, \u0219i pe Z\u0103bav\u0103, murgul."
+      sfat:
+      - cere: semn=cal
+        text: "Frida e la \u021Barc \xEEntre 6 \u0219i 21."
+      - cere: semn=zimbrac
+        text: "B\u0103tr\xE2nul Odo e la grajduri \xEEntre 5 \u0219i 21."
+      - cere: 
+        text: "Frida e la \u021Barc \xEEntre 6 \u0219i 21, B\u0103tr\xE2nul Odo la grajduri \xEEntre 5 \u0219i 21."
+      ajutor: []
+      unde:
+      - cere: semn=cal;ora=6-21
+        text: "Zimbracul e la Frida, p\xE2n\u0103 la 21."
+      - cere: semn=cal
+        text: "Frida vine la \u021Barc la 6."
+      - cere: semn=zimbrac;ora=5-21
+        text: "Calul e la B\u0103tr\xE2nul Odo, p\xE2n\u0103 la 21."
+      - cere: semn=zimbrac
+        text: "B\u0103tr\xE2nul Odo vine la grajduri la 5."
+      - cere: ora=6-21
+        text: "La Frida \u0219i la B\u0103tr\xE2nul Odo, p\xE2n\u0103 la 21."
+      - cere: 
+        text: "Frida vine la \u021Barc la 6, B\u0103tr\xE2nul Odo, la 5."
+      cine:
+      - cere: semn=cal
+        text: crescatoare
+      - cere: semn=zimbrac
+        text: grajdar
+      - cere: 
+        text: crescatoare,grajdar
+    - id: scrisoare
+      text: "Trecem iar pe la boier, \xEEnainte de plecare."
       semne: animale
       doar: 
       acum: []
       facut:
       - cere: 
-        text: "Boierul ne-a dat un cal \u0219i un zimbrac."
+        text: Boierul ne-a dat o scrisoare pentru rege.
       sfat:
       - cere: 
-        text: "E \xEEn curtea lui, \xEEntre 8 \u0219i 20."
+        text: "E tot \xEEn curtea lui, \xEEntre 8 \u0219i 21. Are ceva de trimis la capital\u0103."
       ajutor: []
       unde:
-      - cere: ora=8-20
+      - cere: ora=8-21
         text: "E \xEEn curtea lui."
       - cere: 
-        text: "Ne prime\u0219te de la 8 la 20."
+        text: "Ne prime\u0219te de la 8 la 21."
       cine:
       - cere: 
         text: boier
@@ -605,7 +665,7 @@ MonoBehaviour:
         text: roderick
   - id: scrisoarea
     titlu: Scrisoarea boierului
-    text: "Boierul Dobromir, din Rast, ne-a dat o scrisoare pecetluit\u0103 pentru sfatul regelui. Scrie \xEEn ea c\xE2t le d\u0103 s\u0103tucul orcilor ca s\u0103 fie l\u0103sat \xEEn pace \u0219i c\xE2\u021Bi mesageri nu s-au mai \xEEntors."
+    text: "Boierul Dobromir ne-a dat o scrisoare pentru rege, pecetluit\u0103 cu cear\u0103 verde. Scrie \xEEn ea c\xE2te animale a dat po\u0219ta orcilor \u0219i c\xE2\u021Bi oameni a trimis spre capital\u0103."
     dela: Boierul Dobromir, la Rast
     principala: 0
     despre: []
@@ -614,7 +674,7 @@ MonoBehaviour:
     incheiere: []
     pasi:
     - id: 1
-      text: Primim scrisoarea boierului.
+      text: "Lu\u0103m scrisoarea de la boier."
       semne: scrisoare
       doar: 
       acum: []
@@ -679,40 +739,6 @@ MonoBehaviour:
       facut:
       - cere: 
         text: I-am spus Tessei ce am aflat.
-      sfat: []
-      ajutor: []
-      unde: []
-      cine: []
-  - id: zimbracul
-    titlu: Zimbracul promis
-    text: "Zimbracul pe care ni-l d\u0103 boierul era promis orcilor, ca bir. Frida, cresc\u0103toarea, se teme de ce vor face orcii c\xE2nd vin dup\u0103 el."
-    dela: "Frida, la \u021Barcul zimbracilor"
-    principala: 0
-    despre: []
-    ramas: []
-    ales: []
-    incheiere: []
-    pasi:
-    - id: 1
-      text: Vorbim cu boierul despre bir.
-      semne: stiu_birul
-      doar: 
-      acum: []
-      facut:
-      - cere: 
-        text: "Boierul le d\u0103 orcilor zimbraci, ca s\u0103-i lase \xEEn pace."
-      sfat: []
-      ajutor: []
-      unde: []
-      cine: []
-    - id: 2
-      text: "\xCEi spunem Fridei ce am hot\u0103r\xE2t."
-      semne: zimbracul_gata
-      doar: 
-      acum: []
-      facut:
-      - cere: 
-        text: "I-am spus Fridei ce am hot\u0103r\xE2t."
       sfat: []
       ajutor: []
       unde: []

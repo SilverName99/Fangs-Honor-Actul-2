@@ -24,19 +24,20 @@ Grupul pornește cu 0 rații. În Baum se strâng mâncare și băutură (de cum
 | Hanul de la drumul mare | `han.txt` | Berta, hangița, 6–11 (apoi în sală) | rații (3 monede una), pansamente (3 monede) și poțiuni de viață (15), un pat până dimineața, la 7 (8 monede: reface viața, armura și rănile purtate, ca patul de acasă), vești; pe bancă se așteaptă fără bani, până la 21 sau până la 7 |
 | Sala hanului | `han_sala.txt` | Berta, 11–23, la tejghea; Odo, 19–21, la masă; Tessa, 19–22, lângă vatră | ca la han; se intră pe ușa din stânga a hanului, iar de la 23 la 6 e încuiată |
 | Casa mesagerilor | `posta.txt` | Tessa, arcașa, 7–19 (apoi în sală) | tabla mesagerilor (se poate citi), misiunea arcașei |
-| Grajdurile regelui | `grajduri.txt` | Bătrânul Odo, grăjdarul, 5–19 (apoi la masă, în sală) | misiunea cailor; noaptea (21–5), la gardul cailor, se pândesc urmele |
-| Țarcul zimbracilor | `tarc.txt` | Frida, crescătoarea, 6–19 | misiunea zimbracului |
-| Curtea boierului | `conac.txt` | Boierul Dobromir, 8–20 | calul, zimbracul și scrisoarea |
+| Grajdurile regelui | `grajduri.txt` | Bătrânul Odo, grăjdarul, 5–19 (apoi la masă, în sală; cât ne așteaptă cu calul, rămâne până la 21) | calul din dar, Zăbavă; misiunea cailor; noaptea (21–5), la gardul cailor, se pândesc urmele |
+| Țarcul zimbracilor | `tarc.txt` | Frida, crescătoarea, 6–21; zimbracul din dar, la orice oră | zimbracul din dar: șuvița roșie și numele lui, Dâmb |
+| Curtea boierului | `conac.txt` | Boierul Dobromir, 8–21 | făgăduiește calul și zimbracul, iar după ce le avem, scrisoarea |
 | Fântâna de la răscruce | pe hartă | nimeni | jgheabul și stâlpul birului, la clic |
-| Drumul mare, spre apus | pe hartă | nimeni | plăcuța „Spre Altaris”, mereu la vedere (`eticheta=apus\|…`); înainte de darurile boierului, „Pe jos e cale lungă. Întâi vorbim cu boierul despre cai.” (`SatNavigare.Departe`); după ele (semnul `animale`), sub mouse „Un clic: pornești spre Altaris.”, iar la clic pictura plecării și vestea că jocul se oprește aici, deocamdată (`SatNavigare.AiciSeOpreste`) |
+| Drumul mare, spre apus | pe hartă | nimeni | plăcuța „Spre Altaris”, mereu la vedere (`eticheta=apus\|…`); înainte de darurile boierului, „Pe jos e cale lungă. Întâi vorbim cu boierul despre cai.”, apoi ce mai e de luat (`Animale.PanaLaPlecare`); după ele (semnul `animale`), sub mouse „Un clic: pornești spre Altaris.”, iar la clic pictura plecării și vestea că jocul se oprește aici, deocamdată (`SatNavigare.AiciSeOpreste`) |
 
 ## Misiunile (`misiuni.txt`) și discuțiile (`discutii.txt`)
 
-- **Drumul** (principala) stă de acum în `Surse/Baum/misiuni_baum.txt`, nu în cod (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude). Pasul cu boierul e în capitolul „Caii regelui”. Se bifează când boierul dă animalele (semnul `animale`).
-- **Scrisoarea boierului**: scrisoarea pentru sfatul regelui (ce le dă sătucul orcilor, câți mesageri nu s-au mai întors); se duce la Altaris.
+- **Drumul** (principala) stă de acum în `Surse/Baum/misiuni_baum.txt`, nu în cod (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude). Darul boierului e în capitolul „Caii regelui”, în trei pași: boierul (`dar_promis`), zimbracul și calul (`zimbrac`, `cal`), scrisoarea (`animale`).
+- **Scrisoarea boierului**: scrisoarea pentru rege (câte animale a dat poșta orcilor, câți oameni a trimis spre capitală); se duce la Altaris.
 - **Mesagerul care nu s-a întors** (arcașa): pașii sunt hangița (când a plecat), tabla mesagerilor („Pândesc la al doilea vad”) și răspunsul dat arcașei. Arcașa poate fi chemată cu grupul (`arcasa_vine`) sau lăsată acolo (`arcasa_ramane`). Deocamdată e doar un semn: ea nu intră în grup, pentru că e încă de hotărât de autor.
-- **Zimbracul promis** (crescătoarea): boierul spune cum e cu birul, iar crescătoarei i se promite că Altarisul va afla și de ei, sau i se dau 15 monede.
-- **Caii neliniștiți** (grăjdarul): noaptea, la gardul țarcului, o iscoadă a orcilor (o săgeată cu pene negre). Grăjdarul dă 4 rații și 10 monede.
+- **Caii neliniștiți** (grăjdarul): noaptea, la gardul țarcului, o iscoadă a orcilor (o săgeată cu pene negre). Grăjdarul dă 4 rații, 10 monede și un sac de ovăz, de prins la șa (`sa_ovaz`).
+
+**Darul boierului** (`dar_animale.txt`; propus de Claude, PROVIZORIU): trei scene și un dus-întors, în formatul discuțiilor din Baum. Boierul le promite, Frida ne dă zimbracul (alegerea cu șuvița roșie a birului, apoi numele: Dâmb), Bătrânul Odo ne dă calul (Zăbavă), iar boierul, la urmă, scrisoarea; cu ea se deschide drumul spre apus. Semnele sunt în capul fișierului. Ce știu să facă animalele, pe drum și la tabără: `Assets/Scripts/Sat/Animale.cs`. Boierul și Frida nu mai au nimic în `discutii.txt`.
 
 Al cincilea câmp al unui rând `misiune=` spune de la cine și de unde e; cartea îl scrie deasupra titlului. Rândul `facut=` spune ce s-a făcut, la trecut, cu ce s-a aflat: îl scriu cartea și vestea pasului, jos pe ecran.
 
@@ -110,7 +111,7 @@ Discuțiile sătucului apar acum în dialogul ca în Actul 1 (`Surse/Dialog/READ
 - banca (`loc=banca` în `han.txt`) are conturul tras pe hanul nou.
 
 **Frida și jurnalul** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude):
-- până la semnul `animale`, Frida trimite la boier (`crescatoare_inainte`);
+- până făgăduiește boierul zimbracul, Frida trimite la el (acum `dar_frida_inainte`, în `dar_animale.txt`);
 - calul, zimbracul și scrisoarea intră în jurnal, cu efectul `jurnal=`.
 
 **Seara la han și rămasul-bun** (făcut, 27 decembrie 2026, în tura de noapte; propus de Claude; vorbele sunt în `Surse/Drum/grup.txt`):

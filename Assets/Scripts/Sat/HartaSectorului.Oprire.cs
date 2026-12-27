@@ -82,7 +82,7 @@ namespace FangsHonor.Sat
             }
             if (pe != null)
             {
-                float rata = Rata(pe);
+                float rata = RataPeJos(pe);   // (riding shortens the two pieces as it does the whole: OreDrum)
                 var spre = new List<Vector2> { poz };
                 spre.AddRange(pe.puncte.GetRange(la, pe.puncte.Count - la));
                 var inapoi = new List<Vector2> { poz };
@@ -151,7 +151,7 @@ namespace FangsHonor.Sat
             float acum = Momentul != null ? Momentul.OraTotala : 12f;
             var deUnde = Gaseste(LoculGrupului ?? start);
             var inapoi = deUnde != null && deUnde != Calatoria.Plan.spre ? Planifica(deUnde) : null;
-            var pan = PanouEveniment.Arata(m_Fise, m_Tema, Oprirea.Panoul(acum, inapoi != null ? deUnde.nume : null, inapoi != null ? inapoi.oreMers : -1f), false, true);
+            var pan = PanouEveniment.Arata(m_Fise, m_Tema, Oprirea.Panoul(acum, inapoi != null ? deUnde.nume : null, inapoi != null ? inapoi.oreMers : -1f, inapoi), false, true);
             while (!pan.Gata) yield return null;
             string ales = pan.Aleasa?.efecte;
             pan.gameObject.SetActive(false);   // (closed from this very moment, not from the frame's end)

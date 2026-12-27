@@ -80,6 +80,7 @@ namespace FangsHonor.Sat
         void Aseaza(TestMers[] toti)
         {
             System.Array.Sort(toti, (a, b) => a.transform.GetSiblingIndex().CompareTo(b.transform.GetSiblingIndex()));
+            toti = Incaleca(toti);   // (with both animals: in the saddle, DrumulDeAproape.Calare.cs)
             foreach (var mb in Grupul.Membri)
             {
                 var t = System.Array.Find(toti, x => AlLui(x, mb));
@@ -378,19 +379,26 @@ namespace FangsHonor.Sat
         Vector2? UndeCapul(Grupul.Membru mb)
         {
             if (mb?.fisa == null) return null;
+            if (CapulInSa(mb) is Vector3 cap) return PeEcran(cap);
             if (!m_Desene.TryGetValue(mb, out var r))
             {
                 var t = m_Grup.Find(g => AlLui(g, mb));
                 r = t != null ? t.GetComponentsInChildren<SpriteRenderer>(true) : null;
                 m_Desene[mb] = r;
             }
-            var cam = Camera.main;
-            if (r == null || cam == null) return null;
+            if (r == null) return null;
             var acum = System.Array.FindAll(r, x => x.enabled && x.gameObject.activeInHierarchy);
             if (acum.Length == 0) return null;
             var b = acum[0].bounds;
             foreach (var x in acum) b.Encapsulate(x.bounds);
-            var p = cam.WorldToScreenPoint(new Vector3(b.center.x, b.max.y, b.center.z));
+            return PeEcran(new Vector3(b.center.x, b.max.y, b.center.z));
+        }
+
+        // where a point of the scene is on the screen (null: beside it)
+        static Vector2? PeEcran(Vector3 loc)
+        {
+            if (Camera.main == null) return null;
+            var p = Camera.main.WorldToScreenPoint(loc);
             if (p.z < 0f || p.x < 0f || p.x > Screen.width) return null;
             return new Vector2(p.x, p.y);
         }

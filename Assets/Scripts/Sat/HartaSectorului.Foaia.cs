@@ -255,20 +255,21 @@ namespace FangsHonor.Sat
         IEnumerator PopasLaLoc(Loc l)
         {
             var pod = bariere.Find(b => b.loc == l.id);
+            string teren = pod != null ? pod.teren : drumuri.Find(d => d.de == l.nod || d.spre == l.nod)?.teren;
             float ora = Mathf.Repeat(Momentul != null ? Momentul.OraTotala : 12f, 24f);
             var e = new Calatoria.Eveniment
             {
                 id = "oprire", titlu = l.nume,
                 text = $"{(pod != null ? "Podul e liber: drumul mare e deschis." : k_Gol)} {(ora >= plecare && ora < popas ? $"Până seara mai avem {BandaDrumului.Sferturi(popas - ora)}." : "E noapte.")}",
             };
-            e.optiuni.Add(new Calatoria.Optiune { text = "(Facem tabără aici.)", efecte = k_TabaraLaPod, pret = $"{PretRatii(Oameni)}|până în zori" });
+            e.optiuni.Add(new Calatoria.Optiune { text = "(Facem tabără aici.)", efecte = k_TabaraLaPod, pret = PretTabara(teren) });
             e.optiuni.Add(new Calatoria.Optiune { text = "(Mergem mai departe.)", pret = "alegi pe hartă" });
             var pan = PanouEveniment.Arata(m_Fise, m_Tema, e, false, true);
             while (!pan.Gata) yield return null;
             bool tabara = pan.Aleasa?.efecte == k_TabaraLaPod;
             pan.gameObject.SetActive(false);   // (closed from this very moment, not from the frame's end)
             Destroy(pan.gameObject);
-            if (tabara) yield return TabaraLaLoc(pod != null ? pod.teren : drumuri.Find(d => d.de == l.nod || d.spre == l.nod)?.teren, l.nod);
+            if (tabara) yield return TabaraLaLoc(teren, l.nod);
         }
 
         /// <summary>The sheet of a place: what is written about it and the way there. <paramref name="nota"/>: a line
@@ -284,7 +285,11 @@ namespace FangsHonor.Sat
             // bridge is gone to, and fought for, on the bank the garrison faces): one way, and the sheet says why
             var ocolita = bariera == null && m_Arata != null ? OcolesteBariera(l) : null;
             var prin = ocolita != null && !DeDincolo(ocolita) ? Planifica(l, ocolita) : null;
-            if (m_Arata != null) DrumulPrivit = (l.nume, (prin ?? m_Arata).Nopti, prin != null ? m_Arata.Nopti : 0);
+            if (m_Arata != null)
+            {
+                DrumulPrivit = (l.nume, (prin ?? m_Arata).Nopti, prin != null ? m_Arata.Nopti : 0);
+                DambPeDrum = ((prin ?? m_Arata).RatiiDamb(), prin != null ? m_Arata.RatiiDamb() : 0);
+            }
 
             if (!m_Card.gameObject.activeSelf)
             {
@@ -418,20 +423,24 @@ namespace FangsHonor.Sat
             if (p == null) foreach (Transform c in m_Legenda1) Destroy(c.gameObject);
             else
             {
-                m_CardDrum.text = m_Oprit ? "Drumul de aici" : $"Drumul {(string.IsNullOrEmpty(aici.vedere) ? "de la" : "din")} {aici.FaraArticol}";
+                string calare = Animale.Calare ? ", călare" : "";
+                m_CardDrum.text = (m_Oprit ? "Drumul de aici" : $"Drumul {(string.IsNullOrEmpty(aici.vedere) ? "de la" : "din")} {aici.FaraArticol}") + calare;
                 float leg = BandaZilelor.Legenda(m_Legenda1, m_Tema, BandaZilelor.Bucati(p).Select(b => b.teren), k_LatDrum, 38f, true);
                 float latDrum = k_LatDrum - leg - 16f;
                 m_CardDrum.rectTransform.sizeDelta = new Vector2(latDrum, 24f);
                 // (a name too long for the room beside the lands' list: they stand there, it can do without)
-                if (m_CardDrum.GetPreferredValues($"<size=14>{m_CardDrum.text}</size>", 1000f, 24f).x > latDrum) m_CardDrum.text = "Drumul de aici";
+                if (m_CardDrum.GetPreferredValues($"<size=14>{m_CardDrum.text}</size>", 1000f, 24f).x > latDrum) m_CardDrum.text = "Drumul de aici" + calare;
                 m_Banda.Arata(p, (k_LatDrum - 14f) / p.oreMers, 24f, 24f, p.fel == "pod" ? p.oreMers : -1f);
                 ScrieCifrele(p);
                 // at night they wait for the dawn; what lies on the way; at the bridge, what is left beyond it
                 if (p.pornire > p.acum + 0.01f) jos = $"Pornești {Ziua(p.pornire, p.acum)} în zori, la {Ora(p.pornire)}. ";
+                if (Animale.AreZimbrac && Animale.AreCal && !Animale.Calare) jos += "Pe jos: nu au toți loc în șa. ";
+                int damb = p.RatiiDamb();
+                if (damb > 0) jos += $"Prin pădure mănâncă și {Animale.Zimbrac}: {Cate(damb, "rație", "rații")}. ";
                 var pe = LocuriPeCale(aici.nod, l.nod).Select(x => x.nume).ToList();
                 if (bariera != null) jos += Dincolo(bariera, p, dincolo);
                 // (a name is never cut in two, and the last one never stands alone on its row)
-                else if (pe.Count > 0) jos += "Pe drum: " + string.Join("\u00A0· ", pe.Skip(Mathf.Max(0, pe.Count - 4)).Select(n => n.Replace(' ', '\u00A0'))) + ".";
+                else if (pe.Count > 0) jos += "Pe drum: " + string.Join("\u00A0· ", pe.Skip(Mathf.Max(0, pe.Count - (damb > 0 ? 2 : 4))).Select(n => n.Replace(' ', '\u00A0'))) + ".";
             }
             jos = Pergament.Legat(jos);
             // (sooner a name in two than a third row, up in the place's words)
@@ -499,7 +508,7 @@ namespace FangsHonor.Sat
             if (intreg == null) return ales;
             int nopti = Mathf.Max(0, intreg.Nopti - panaLaPod.Nopti);
             return (nopti > 0
-                ? $"Apoi, până la {tinta.FaraArticol}: încă {(nopti == 1 ? "o noapte" : Cate(nopti, "noapte", "nopți"))}, {Cate(nopti * Oameni, "rație", "rații")}."
+                ? $"Apoi, până la {tinta.FaraArticol}: încă {(nopti == 1 ? "o noapte" : Cate(nopti, "noapte", "nopți"))}, {Cate(nopti * Oameni + intreg.RatiiDamb(panaLaPod.Nopti), "rație", "rații")}."
                 : $"Apoi, până la {tinta.FaraArticol}, ajungi înainte de noapte.") + " " + ales;
         }
 
@@ -534,11 +543,15 @@ namespace FangsHonor.Sat
             // (the way through the bridge is shown as it would be with the bridge open: that it has to be fought for
             // is said in words, so that nobody reads its hours as a way past the garrison)
             string pornire = ocol.pornire > ocol.acum + 0.01f ? $"Pornești {Ziua(ocol.pornire, ocol.acum)} în zori, la {Ora(ocol.pornire)}. " : "";
+            // (both animals, but more people than places in the saddles: why it is counted on foot, as the sheet of one way says)
+            bool pedestri = Animale.AreZimbrac && Animale.AreCal && !Animale.Calare;
             string Nota(string cine) => Pergament.Legat(pornire + (laPod
                 ? $"Podul îl treci doar dacă învingi garnizoana. Altfel, de aici se pleacă doar înapoi{(inapoi != null ? ", spre " + inapoi.FaraArticol : "")}."
                 : "Podul îl treci doar dacă învingi garnizoana. La pod alegi: lupți sau pleci pe ocoliș." + cine
                   // (its places ask for a night there; with the hour of the setting out before it there is no room left)
-                  + (pornire.Length == 0 ? " Pe ocoliș te poți opri: ia rații și pentru o noapte în plus." : "")));
+                  + (pornire.Length == 0 && !Animale.Calare && !pedestri ? " Pe ocoliș te poți opri: ia rații și pentru o noapte în plus." : ""))   // (nor with what follows: whoever rides has been round it once)
+                + (pedestri ? ocol.RatiiDamb() > 0 ? $" Pe jos: nu au toți loc în șa; rațiile sunt și pentru {Animale.Zimbrac}." : " Pe jos: nu au toți loc în șa."
+                   : !Animale.Calare ? "" : pornire.Length == 0 && ocol.RatiiDamb() > 0 ? $" Socotit călare, cu rațiile lui {Animale.Zimbrac}." : " Timpul e socotit călare."));
             m_CardNota.text = Nota("");
             float leg = BandaZilelor.Legenda(m_Legenda2, m_Tema, BandaZilelor.Bucati(prin).Concat(BandaZilelor.Bucati(ocol)).Select(t => t.teren), k_LatRanduri - 140f, 214f, true);
             m_CardNota.rectTransform.sizeDelta = new Vector2(k_LatRanduri - 164f, 38f);

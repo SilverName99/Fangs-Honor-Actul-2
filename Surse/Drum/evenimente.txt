@@ -12,7 +12,9 @@
 #   „când poate veni”, despărțite prin „;” (gol = oricând): vreme=<0 senin, 1 ceață, 2 ploaie ușoară, 3 rupere de nori; mai
 #   multe, cu virgulă>, sigur=1 (nu din întâmplare: prima dată când se potrivește), ratii=<câte are grupul, cel puțin>,
 #   mers=<după câte ore ale drumului>, drum=<pod sau ocolis>, grup=<cine e în grup>, semn= și fara= (semnele poveștii);
-#   vazut=<ce se vede de departe, în locul titlului, când cineva se uită la drumul de mâine; - = nu se vede dinainte>
+#   vazut=<ce se vede de departe, în locul titlului, când cineva se uită la drumul de mâine; - = nu se vede dinainte>,
+#   imagine=<id-ul întâmplării cu a cărei imagine vine, când nu are una a ei>
+#   Călare (după darul boierului: semnele zimbrac și cal) nu mai vin cele care se pot povesti doar pe jos.
 # optiune=<id>|<butonul>|<cine trebuie să fie în grup; gol = oricine>|<ce cere: ratii=2, monede=5 sau lemne=1; gol = nimic>|<efecte>|<ce urmează>|<rândul din jurnal, la trecut>
 #   efectele, despărțite prin „;”: ratii=+3, monede=-5, ore=2 (timp pierdut), viata=-2 (la fiecare din grup),
 #   viata_lui=Finn:-2 (doar la el), obosit=Finn (până se odihnește), vreme=<0-3> (vremea se schimbă pe loc),
@@ -75,13 +77,13 @@ sfat=caruta|3|Fratele Elian|A fost a cuiva, Vale. Poate se întoarce după ea.
 # cei doi din luptă.
 # Ordinea opțiunilor contează: sfaturile celorlalți (sfat=) le numără de sus în jos.
 
-eveniment=capcane|padure,podis|Fier în frunze|Sub frunze clănțăne ceva. Un fier se închide la o palmă de cizma mea: o capcană de-a orcilor, cu craniul bătut pe arc. Poteca din față e toată numai frunze căzute.|vazut=urme de cizme grele pe potecă
+eveniment=capcane|padure,podis|Fier în frunze|Sub frunze clănțăne ceva. Un fier se închide la o palmă de noi: o capcană de-a orcilor, cu craniul bătut pe arc. Poteca din față e toată numai frunze căzute.|vazut=urme de cizme grele pe potecă
 optiune=capcane|(Batem poteca cu bețele.)|||ore=3|Mergem pas cu pas și batem frunzele cu bețele. Mai sar patru capcane, toate în gol. Trei ore, pentru o bucată de drum de un sfert de oră.|Poteca era plină de capcane de-ale orcilor. Am bătut-o cu bețele, pas cu pas.
 optiune=capcane|(Ocolim prin mărăcini.)|||ore=1;viata=-1|Ocolim pe departe, prin mărăcini. Pierdem o oră și ieșim zgâriați până la sânge.|Am ocolit prin mărăcini o potecă plină de capcane de-ale orcilor.
 optiune=capcane|(Finn merge înainte.)|Finn||ore=0.5;obosit=Finn|Finn merge înainte, aplecat, și ni le arată cu vârful cuțitului: una, două, șase. Le închidem pe rând, cu un băț. Când termină, îi tremură genunchii.|Finn a găsit șase capcane de-ale orcilor sub frunze. Niciuna nu ne-a prins.
 optiune=capcane|(Bram le sparge arcurile.)|Bram||ore=1;viata_lui=Bram:-1|Domnul Bram le închide cu coada toporului și le sparge arcurile, una câte una. Ultima îi prinde totuși degetele. „Am pățit-o și mai rău la nicovală.”|Domnul Bram a spart arcurile capcanelor de pe potecă, să nu mai prindă pe nimeni.
 
-eveniment=fag_cazut|padure|Fagul căzut|Vântul a culcat un fag bătrân de-a curmezișul potecii. Crengile lui stau înfipte în pământ ca un gard, iar de o parte și de alta e numai mărăciniș.|vazut=un copac căzut peste potecă
+eveniment=fag_cazut|padure|Fagul căzut|Vântul a culcat un fag bătrân de-a curmezișul potecii. Crengile lui stau înfipte în pământ ca un gard, iar de o parte și de alta e numai mărăciniș.|vazut=un copac căzut peste potecă;fara=zimbrac,cal
 optiune=fag_cazut|(Ne cățărăm peste el.)|||ore=1;viata=-1|Trunchiul e ud și lunecos. Trecem pe rând, cu rucsacurile aruncate înainte. Ne alegem cu coatele julite și cu o oră pierdută.|Un fag căzut ne-a tăiat poteca. Ne-am cățărat peste el.
 optiune=fag_cazut|(Tăiem crengi până ne facem loc.)|||ore=2;lemne=+1|Tăiem creangă cu creangă, cu săbiile și cu cuțitele. Două ore. Măcar lemnele de foc sunt gata tăiate.|Un fag căzut ne-a tăiat poteca. Ne-am făcut loc prin crengi și am rămas cu lemne de foc.
 optiune=fag_cazut|(Finn trece pe sub el.)|Finn||ore=0.5;viata_lui=Finn:-1|Finn găsește sub trunchi o gaură cât pentru o vulpe. Trece el, apoi trage rucsacurile, unul câte unul. Noi ne târâm după el, pe burtă. Finn iese cu spinarea julită.|Finn a găsit o trecere pe sub un fag căzut. Am trecut pe burtă.
@@ -110,7 +112,7 @@ optiune=intorsi|(Le lăsăm merinde.)||ratii=2|ratii=-2|Bătrâna strânge pâin
 optiune=intorsi|(Elian îi leagă bătrânului genunchiul.)|Fratele Elian||ore=1|Fratele Elian îi pipăie genunchiul, îl unge și îl leagă strâns. După o oră, bătrânul se ridică, face doi pași și râde. Targa o trage iar el.|Fratele Elian i-a legat genunchiul unui bătrân care se întorcea acasă cu nevasta lui.
 optiune=intorsi|(Bram le drege targa.)|Bram||ore=0.5|Domnul Bram leagă targa cu două curele și îi pune dedesubt două tălpici de lemn, ca la sanie. „Ha! Acum o trage și un copil.” Bătrâna îl bate cu palma peste braț.|Domnul Bram le-a dres targa unor bătrâni care se întorceau la casa lor.
 
-eveniment=talpi|*|Tălpile lui Finn|Finn rămâne tot mai în urmă. Când îl aștept, văd că șchioapătă: are tălpile numai bășici sparte. „Nu-i nimic”, zice. „Merg și așa.”|grup=Finn;mers=12;vazut=-
+eveniment=talpi|*|Tălpile lui Finn|Finn rămâne tot mai în urmă. Când îl aștept, văd că șchioapătă: are tălpile numai bășici sparte. „Nu-i nimic”, zice. „Merg și așa.”|grup=Finn;mers=12;vazut=-;fara=zimbrac,cal
 optiune=talpi|(Mergem în pasul lui.)|||ore=2|Mergem cât poate el. Până seara pierdem două ore de drum. Finn se face că nu vede că îl așteptăm.|Finn avea tălpile numai răni. Am mers în pasul lui.
 optiune=talpi|(Îi iau eu rucsacul.)|||obosit=Vale|Îi iau rucsacul în spate, peste al meu. Finn ține pasul, iar eu simt fiecare piatră de două ori.|Finn avea tălpile numai răni. I-am dus eu rucsacul.
 optiune=talpi|(Elian îi oblojește tălpile.)|Fratele Elian||ore=1;viata_lui=Finn:+2|Fratele Elian îl așază pe o piatră, îi spală tălpile și i le leagă în fâșii de in, unse cu seu. O oră. Finn calcă apoi ca pe perne.|Fratele Elian i-a oblojit lui Finn tălpile pline de răni.
@@ -154,7 +156,7 @@ optiune=ceata_deasa|(Finn urcă în brad.)|Finn||ore=0.5;viata_lui=Finn:-1|Finn 
 optiune=ceata_deasa|(Roderick ține drumul după mușchi.)|Roderick||ore=0.5|Unchiul pipăie trunchiurile, unul câte unul. „Mușchiul crește spre miazănoapte. De aici mă descurc.” Mergem încet, din copac în copac, dar mergem drept.|Pe ceață, unchiul Roderick ne-a ținut drumul după mușchiul copacilor.
 
 eveniment=rupere_nori|*|Rupere de nori|Toarnă de parcă s-a rupt cerul. Ploaia cade în perdele, drumul s-a făcut pârâu, iar la zece pași nu se mai vede nimic.|vreme=3;sigur=1
-optiune=rupere_nori|(Mergem prin ploaie.)|||ore=1;viata=-1|Noroiul ne trage de cizme la fiecare pas. Pierdem o oră, iar frigul ne intră în oase.|Ne-a prins o rupere de nori. Am mers prin ea, uzi până la piele.
+optiune=rupere_nori|(Mergem prin ploaie.)|||ore=1;viata=-1|Noroiul ne trage înapoi la fiecare pas. Pierdem o oră, iar frigul ne intră în oase.|Ne-a prins o rupere de nori. Am mers prin ea, uzi până la piele.
 optiune=rupere_nori|(Ne adăpostim până se potolește.)|||ore=3;vreme=2|Întindem pânzele cerate și stăm sub ele, înghesuiți, trei ore. Când ieșim, mai cade doar o ploaie măruntă.|Ne-a prins o rupere de nori. Am stat trei ore sub pânze.
 optiune=rupere_nori|(Finn găsește un loc uscat.)|Finn||ore=2;vreme=2|„Știu eu unde se ascunde un om de ploaie.” Finn ne duce sub un mal surpat, uscat ca un pod de casă. După două ore, ploaia mare a trecut.|Când s-a rupt cerul, Finn ne-a găsit un loc uscat sub un mal.
 optiune=rupere_nori|(Roderick ne ține în pas de strajă.)|Roderick||ore=1|„Unul în urma altuia. Mâna pe umărul celui din față.” Mergem în pasul unchiului, fără oprire. Pierdem o oră, dar nu pierdem drumul și nu rămâne nimeni în urmă.|Când s-a rupt cerul, unchiul Roderick ne-a ținut în pas de strajă.
@@ -173,11 +175,26 @@ optiune=loc_copac|(Merg mai departe.)||||Trec pe lângă trunchi fără să mă 
 sfat=loc_copac|1|Roderick|Stai cât ai nevoie, băiete. Locul ăsta nu se trece în grabă.
 sfat=loc_copac|1|Fratele Elian|Du-te, Vale. Noi te așteptăm la drum.
 
-eveniment=loc_pod_ars|nod:pod_ars|Podul ars|Podul ars e cum l-am lăsat: pari înnegriți și o singură bârnă peste gol. Dedesubt, râul vine repede și cenușiu, umflat de ploi. Pe bârnă nu încape decât un om.
+eveniment=loc_pod_ars|nod:pod_ars|Podul ars|Podul ars e cum l-am lăsat: pari înnegriți și o singură bârnă peste gol. Dedesubt, râul vine repede și cenușiu, umflat de ploi. Pe bârnă nu încape decât un om.|fara=zimbrac,cal
 optiune=loc_pod_ars|(Trecem legați cu frânghia unchiului.)|Roderick||ore=1|Unchiul scoate frânghia din sac și ne leagă pe rând de mijloc, ca data trecută. Bârna scârțâie, dar ține. Într-o oră suntem toți dincolo.|Am trecut podul ars legați cu frânghia unchiului.
 optiune=loc_pod_ars|(Trecem pe rând, cu Finn în față.)|Finn||ore=1.5|Finn trece bârna în patru labe și zice că așa trec și pisicile. Apoi se întoarce după fiecare dintre noi și ne ține de mânecă până la capăt. Durează, dar nu alunecă nimeni.|Am trecut podul ars pe rând, cu Finn în față.
 optiune=loc_pod_ars|(Trecem pe rând, încet.)|||ore=2|Trecem câte unul, pe burtă, cu sacii trași după noi cu o curea. Durează mult, dar ajungem toți întregi dincolo.|Am trecut podul ars pe rând, încet.
 optiune=loc_pod_ars|(Trecem repede, fiecare cum poate.)|||ore=0.5;viata=-2|Trecem unul după altul, fără să ne uităm în jos. Bârna e udă. Alunecăm, ne prindem cu mâinile, ne julim genunchii. Ajungem dincolo uzi și zgâriați.|Am trecut podul ars în grabă și ne-am ales cu julituri.
+
+# (același pod, cu zimbracul și cu calul)
+eveniment=loc_pod_ars_calare|nod:pod_ars|Podul ars|Podul ars e cum l-am lăsat: pari înnegriți și o singură bârnă peste gol. Pe ea nu trece nici Dâmb, nici Zăbavă. Dedesubt, râul vine repede și cenușiu, umflat de ploi.|semn=zimbrac,cal;imagine=loc_pod_ars
+optiune=loc_pod_ars_calare|(Căutăm o trecere mai bună, în susul râului.)|||ore=2|Mergem pe mal, în sus, până unde apa se întinde peste pietre. Dâmb intră primul și rupe râul cu pieptul, iar Zăbavă vine după el, la adăpost, fără grabă. Două ore, dar suntem toți dincolo.|Bârna podului ars nu ține un zimbrac. Am trecut râul mai sus, pe unde apa e mică.
+optiune=loc_pod_ars_calare|(Trecem chiar aici, prin apă.)|||ore=0.5;viata=-2|La mijloc, râul ne ia cu totul. Ne ținem de coama lui Dâmb până simte iar pietre sub copite. Ieșim pe malul celălalt cu mult mai jos, uzi și loviți.|Am trecut râul prin apă, chiar lângă podul ars, și ne-am ales cu vânătăi.
+sfat=loc_pod_ars_calare|1|Fratele Elian|Mai sus, Vale, unde apa e mică. Zăbavă nu se grăbește nici la înecat.
+sfat=loc_pod_ars_calare|2|Finn|Ai văzut vreodată un deal înecat, Vale? Nici eu. Hai pe aici.
+
+# (același pod, doar cu unul dintre ei: cine a plecat din Rast fără celălalt)
+eveniment=loc_pod_ars_damb|nod:pod_ars|Podul ars|Podul ars e cum l-am lăsat: pari înnegriți și o singură bârnă peste gol. Pe ea, Dâmb nu trece. Dedesubt, râul vine repede și cenușiu, umflat de ploi.|semn=zimbrac;fara=cal;imagine=loc_pod_ars
+optiune=loc_pod_ars_damb|(Căutăm o trecere mai bună, în susul râului.)|||ore=2|Mergem pe mal, în sus, până unde apa se întinde peste pietre. Dâmb intră primul și rupe râul cu pieptul, iar noi venim după el, la adăpost. Două ore, dar suntem toți dincolo.|Bârna podului ars nu ține un zimbrac. Am trecut râul mai sus, pe unde apa e mică.
+optiune=loc_pod_ars_damb|(Trecem chiar aici, prin apă.)|||ore=0.5;viata=-2|La mijloc, râul ne ia cu totul. Ne ținem de coama lui Dâmb până simte iar pietre sub copite. Ieșim pe malul celălalt cu mult mai jos, uzi și loviți.|Am trecut râul prin apă, chiar lângă podul ars, și ne-am ales cu vânătăi.
+eveniment=loc_pod_ars_zabava|nod:pod_ars|Podul ars|Podul ars e cum l-am lăsat: pari înnegriți și o singură bârnă peste gol. Pe ea, Zăbavă nu trece. Dedesubt, râul vine repede și cenușiu, umflat de ploi.|semn=cal;fara=zimbrac;imagine=loc_pod_ars
+optiune=loc_pod_ars_zabava|(Căutăm o trecere mai bună, în susul râului.)|||ore=2|Mergem pe mal, în sus, până unde apa se întinde peste pietre. Zăbavă intră fără grabă, iar noi trecem pe lângă el, cu câte o mână pe șa. Două ore, dar suntem toți dincolo.|Bârna podului ars nu ține un cal. Am trecut râul mai sus, pe unde apa e mică.
+optiune=loc_pod_ars_zabava|(Trecem chiar aici, prin apă.)|||ore=0.5;viata=-2|La mijloc, râul ne ia cu totul. Ne ținem de șaua lui Zăbavă până simte iar pietre sub copite. Ieșim pe malul celălalt cu mult mai jos, uzi și loviți.|Am trecut râul prin apă, chiar lângă podul ars, și ne-am ales cu vânătăi.
 
 eveniment=loc_stana|nod:stana|Stâna de sub poartă|Sub Poarta de piatră e o stână: un țarc de nuiele plin de oi și o colibă cu ușa proptită pe dinafară. Data trecută, țarcul era gol. Doi câini mari ne latră de la gard. Pe prag stă o doniță cu lapte, acoperită cu un ștergar.
 optiune=loc_stana|(Luăm lapte de pe prag și lăsăm plata.)||monede=2|monede=-2;obiect=lapte:+2|Umplem două căni și lăsăm monedele sub ștergar, să nu le ia vântul. Câinii tac și se uită la noi până plecăm.|La stâna de sub poartă am luat lapte și am lăsat două monede pe prag.
@@ -186,10 +203,10 @@ optiune=loc_stana|(Mergem mai departe.)||||Ocolim țarcul pe departe, să nu spe
 sfat=loc_stana|1|Finn|Lasă două monede pe prag, Vale. Să nu zică nimeni că am luat pe furiș.
 
 eveniment=loc_poarta_piatra|nod:poarta_piatra|Poarta de piatră|Poarta de piatră e tot în picioare, cu mușchi și iederă pe ea, iar drumul vechi trece pe sub arc. Alături, casa surpată: trei pereți și un cer. Vatra pe care am făcut-o aici cu unchiul e tot acolo, cu cenușa spălată de ploi.
-optiune=loc_poarta_piatra|(Ne tragem sufletul între ziduri.)|||ore=1;viata=+2|Ne așezăm la adăpostul zidului, ne scoatem cizmele și ne numărăm bășicile. O oră fără vânt face cât un somn scurt.|Ne-am odihnit o oră la casa surpată de lângă Poarta de piatră.
+optiune=loc_poarta_piatra|(Ne tragem sufletul între ziduri.)|||ore=1;viata=+2|Ne așezăm la adăpostul zidului și ne dezmorțim picioarele. O oră fără vânt face cât un somn scurt.|Ne-am odihnit o oră la casa surpată de lângă Poarta de piatră.
 optiune=loc_poarta_piatra|(Rămânem la noapte între ziduri.)||ora=14-19|popas=casa_surpata|Ne oprim aici. Zidurile țin vântul, iar vatra e gata făcută.|Am rămas peste noapte la casa surpată.
 optiune=loc_poarta_piatra|(Mergem mai departe.)||||Trecem pe sub arc fără să ne oprim. Casa surpată rămâne în urmă, cu vatra ei rece.|Am trecut pe sub Poarta de piatră fără să ne oprim.
-sfat=loc_poarta_piatra|1|Fratele Elian|O oră la adăpost, Vale. Picioarele o cer.
+sfat=loc_poarta_piatra|1|Fratele Elian|O oră la adăpost, Vale. Ne prinde bine tuturor.
 
 eveniment=loc_muchie|nod:muchie|Muchia dealului|Poteca iese pe muchia dealului. De aici se vede toată valea: pădurea, râul ca o ață și o stâncă cenușie cu ziduri pe ea. Dincolo de ea, departe, pământul se face galben și neted.
 optiune=loc_muchie|(Ne uităm bine la drum de aici.)|||ore=0.5;vede=1|Ne așezăm în iarbă și urmărim poteca cu degetul, până unde intră sub copaci. Ce era de văzut, am văzut.|De pe muchia dealului am privit drumul care ne așteaptă.

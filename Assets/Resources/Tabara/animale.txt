@@ -1,0 +1,48 @@
+# Dâmb și Zăbavă la tabăra de noapte: unde stă fiecare desen și când se vede. Scris de
+# Surse/Tabara/animale/unelte/animale_tabara.py: nu se schimbă de mână. Se desenează în ordinea de aici, toate sub oameni.
+#
+# <locul>|<desenul>|<mijlocul>|<rândul de jos>|<lățimea>|<al cui>|<starea>|<vremea>|<la foc>|<semnul>
+# - locul: padure sau camp; mijlocul, rândul de jos al imaginii și lățimea ei, în pixelii fundalului de 1920x1080;
+# - al cui: damb (cu semnul zimbrac) sau cal (cu semnul cal); starea: treaz, doarme, picioare, sau * = mereu;
+# - vremea: uscat, ploaie sau * = oricând; la foc: câtă lumină îi vine de la foc, cât arde (1 = cât oamenilor de lângă el);
+# - semnul: doar cu semnul acela al poveștii (gol = fără nicio condiție).
+padure|damb_treaz|1660|495.1|456|damb|treaz|uscat|0.88|
+padure|suvita_treaz|1660|495.1|456|damb|treaz|uscat|0.88|suvita_lasata
+padure|damb_treaz_ploaie|1660|495.1|456|damb|treaz|ploaie|0.88|
+padure|suvita_treaz_ploaie|1660|495.1|456|damb|treaz|ploaie|0.88|suvita_lasata
+padure|damb_doarme|1690|487.1|456|damb|doarme|uscat|0.88|
+padure|suvita_doarme|1690|487.1|456|damb|doarme|uscat|0.88|suvita_lasata
+padure|damb_doarme_ploaie|1690|487.1|456|damb|doarme|ploaie|0.88|
+padure|suvita_doarme_ploaie|1690|487.1|456|damb|doarme|ploaie|0.88|suvita_lasata
+padure|damb_in_picioare|1646|494.8|382|damb|picioare|uscat|0.88|
+padure|suvita_in_picioare|1646|494.8|382|damb|picioare|uscat|0.88|suvita_lasata
+padure|damb_in_picioare_ploaie|1646|494.8|382|damb|picioare|ploaie|0.88|
+padure|suvita_in_picioare_ploaie|1646|494.8|382|damb|picioare|ploaie|0.88|suvita_lasata
+padure|saua|1728|517.9|187|damb|*|uscat|0.7|
+padure|saua_ploaie|1728|517.9|187|damb|*|ploaie|0.7|
+padure|zabava_treaz|205|490.6|356|cal|treaz|uscat|0.68|
+padure|zabava_treaz_ploaie|205|490.6|356|cal|treaz|ploaie|0.68|
+padure|zabava_doarme|205|490.6|356|cal|doarme|uscat|0.68|
+padure|zabava_doarme_ploaie|205|490.6|356|cal|doarme|ploaie|0.68|
+padure|funie_padure_treaz|390|380|136|cal|treaz|*|0.8|
+padure|funie_padure_doarme|390|380|136|cal|doarme|*|0.8|
+camp|damb_treaz|1622|503.1|456|damb|treaz|uscat|0.88|
+camp|suvita_treaz|1622|503.1|456|damb|treaz|uscat|0.88|suvita_lasata
+camp|damb_treaz_ploaie|1622|503.1|456|damb|treaz|ploaie|0.88|
+camp|suvita_treaz_ploaie|1622|503.1|456|damb|treaz|ploaie|0.88|suvita_lasata
+camp|damb_doarme|1662|495.1|456|damb|doarme|uscat|0.88|
+camp|suvita_doarme|1662|495.1|456|damb|doarme|uscat|0.88|suvita_lasata
+camp|damb_doarme_ploaie|1662|495.1|456|damb|doarme|ploaie|0.88|
+camp|suvita_doarme_ploaie|1662|495.1|456|damb|doarme|ploaie|0.88|suvita_lasata
+camp|damb_in_picioare|1608|502.8|382|damb|picioare|uscat|0.88|
+camp|suvita_in_picioare|1608|502.8|382|damb|picioare|uscat|0.88|suvita_lasata
+camp|damb_in_picioare_ploaie|1608|502.8|382|damb|picioare|ploaie|0.88|
+camp|suvita_in_picioare_ploaie|1608|502.8|382|damb|picioare|ploaie|0.88|suvita_lasata
+camp|saua|1690|525.9|187|damb|*|uscat|0.7|
+camp|saua_ploaie|1690|525.9|187|damb|*|ploaie|0.7|
+camp|zabava_treaz|168|484.4|350|cal|treaz|uscat|0.68|
+camp|zabava_treaz_ploaie|168|484.4|350|cal|treaz|ploaie|0.68|
+camp|zabava_doarme|168|484.4|350|cal|doarme|uscat|0.68|
+camp|zabava_doarme_ploaie|168|484.4|350|cal|doarme|ploaie|0.68|
+camp|funie_camp_treaz|268|366|84|cal|treaz|*|0.8|
+camp|funie_camp_doarme|268|366|84|cal|doarme|*|0.8|

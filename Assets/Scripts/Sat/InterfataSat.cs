@@ -88,7 +88,7 @@ namespace FangsHonor.Sat
             // hour moved between the place's name and the four buttons (asked by him):
             // the group at the top left, its faces with health and armour, the rations and the coins under them
             m_Bara = BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f, FisaSub,
-                                 mb => DeschideCartea(0, mb), () => DeschideInventarul());
+                                 mb => DeschideCartea(0, mb), () => DeschideInventarul(), zimbrac => Animale.Arata(this, zimbrac));
             // the step of now, pinned under the coins (part of the group's bar: it hides with it while one talks), and
             // Act 1's signs over whoever has something for the player
             m_Nota = NotaPasului.Creeaza((RectTransform)m_Bara.transform, m_Bara.SubPlacute, () => DeschideCartea(2), FisaSub);

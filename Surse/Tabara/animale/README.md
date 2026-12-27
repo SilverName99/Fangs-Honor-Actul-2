@@ -4,7 +4,7 @@ De la Rast mai departe, grupul are un zimbrac și un cal. La tabără erau doar 
 
 **De privit:** `_teste/revizie/runda2/ramuri/schite/ANIMALE_planse.jpg`. Acolo e tabăra întreagă cu trei, patru și șase oameni, în pădure și pe câmp, seara, noaptea și dimineața, cu focul aprins, fără foc și pe ploaie.
 
-**Când intră în joc:** odată cu darul boierului (pachetul `C5`). Până atunci desenele așteaptă; jocul nu s-a schimbat.
+**În joc din 27 decembrie 2026** (pasul `6_01`), odată cu darul boierului: `Assets/Scripts/Sat/TaberaNoptii.Animale.cs` citește tabelul. Când plouă abia dimineața, după o seară uscată, desenele ude se pun peste cele uscate, prin ceața zorilor.
 
 ## Cine unde stă
 

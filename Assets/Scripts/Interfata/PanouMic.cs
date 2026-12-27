@@ -48,6 +48,8 @@ namespace FangsHonor.Interfata
                 var t = Ui.Text("Titlu", rt, titlu, 34f, new Color(243f / 255f, 223f / 255f, 174f / 255f), TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(altfel));
                 t.textWrappingMode = TextWrappingModes.NoWrap;
                 Ui.Umbra(t, 1f);
+                // (between the ribbon's golden leaves: a long name, „În dosul gardului viu”, is set smaller)
+                while (t.GetPreferredValues(titlu).x > 320f && t.fontSize > 22f) t.fontSize -= 1f;
                 Ui.Pune(t.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(560f, 60f), new Vector2(0f, -70.3f));
             }
 

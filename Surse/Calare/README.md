@@ -4,7 +4,7 @@ Făcut pe 25 decembrie 2026: Vale și Finn pe zimbrac, Fratele Elian pe murgul c
 
 **De văzut întâi:** `_teste/revizie/runda2/ramuri/schite/CALARE_planse.jpg`, apoi `CALARE_mers_pe_drum.gif` și `CALARE_noaptea.gif`, din același loc.
 
-Nimic de aici nu e încă în joc. Cum se pune, pas cu pas: `_teste/revizie/runda2/ramuri/LIPIRE_CALARE.md`. În joc se văd abia după pasul C5, care îi dă grupului animalele.
+**În joc din 27 decembrie 2026** (pasul `6_01`): prefabricatele `Assets/Resources/Calare/Zimbrac_Calare` și `Cal_Calare`, puse pe drum de `Assets/Scripts/Sat/DrumulDeAproape.Calare.cs`, când grupul e din Vale, Finn și Fratele Elian și are amândouă animalele. În Unity, copitele alunecă pe drum cel mult cu câțiva pixeli, cât se așază; cât stau pe pământ, cu unul. Cum se refac, pas cu pas: `_teste/revizie/runda2/ramuri/LIPIRE_CALARE.md`, partea 1.
 
 ## Ce e aici
 

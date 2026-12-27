@@ -201,7 +201,9 @@ namespace FangsHonor.Sat
         Rand Straja()
         {
             var straja = m_Membri.Where(DeStraja).ToList();
-            return straja.Count == 0 ? new Rand { semn = Iconita("Straja"), text = TreburiTabara.PazaLa(0, m_Popas) > 0 ? "Au vegheat câinii stânei: noaptea a fost liniștită." : "Nimeni n-a vegheat, dar noaptea a fost liniștită." }
+            bool caini = TreburiTabara.PazaLa(0, m_Popas) > 0;
+            if (straja.Count == 0 && !caini && Animale.DambLaFoc(m_ArdeAzi)) return new Rand { semn = m_Tema.iconZimbrac, text = $"{Animale.Zimbrac} a dormit lângă foc: noaptea a fost liniștită." };
+            return straja.Count == 0 ? new Rand { semn = Iconita("Straja"), text = caini ? "Au vegheat câinii stânei: noaptea a fost liniștită." : "Nimeni n-a vegheat, dar noaptea a fost liniștită." }
                 : new Rand { cine = straja[0], text = $"{TreburiTabara.Nume(straja)} {(TreburiTabara.MaiMulti(straja) ? "au" : "a")} vegheat. Nicio fiară nu s-a apropiat." };
         }
 
@@ -221,7 +223,7 @@ namespace FangsHonor.Sat
             r.text = FaraOra(r.text);
             r.cine = m_Membri.FirstOrDefault(m => r.text.StartsWith(Numele(m) + " ") || r.text.StartsWith(Numele(m) + ",") || r.text.StartsWith($"Cuvântul dat lui {Numele(m)} "));
             if (r.cine == null)
-                r.semn = DinRucsac(r.text) is { } luat ? luat : r.text.Contains("păstrăvi") ? m_Tema.iconRatii : r.text.Contains("ploștile") ? Ratia.Al("apa")?.Imagine : Iconita(r.text.Contains("brațe") || r.text.Contains("un braț") ? "Lemne" : r.text.Contains("lup") ? "Straja" : r.text.Contains("armur") ? "Nicovala" : r.text.Contains("Somnul") ? "Odihna" : r.text.Contains("mâncare") || r.text.Contains("Cina") ? "LaCeaun" : "Straja");
+                r.semn = DinRucsac(r.text) is { } luat ? luat : r.text.Contains(Animale.Zimbrac) ? m_Tema.iconZimbrac : r.text.StartsWith("Pătura de șa") ? Animale.Lucrul("PaturaDeSa") : r.text.Contains("păstrăvi") ? m_Tema.iconRatii : r.text.Contains("ploștile") ? Ratia.Al("apa")?.Imagine : Iconita(r.text.Contains("brațe") || r.text.Contains("un braț") ? "Lemne" : r.text.Contains("lup") ? "Straja" : r.text.Contains("armur") ? "Nicovala" : r.text.Contains("Somnul") ? "Odihna" : r.text.Contains("mâncare") || r.text.Contains("Cina") ? "LaCeaun" : "Straja");
             return r;
         }
 
@@ -295,9 +297,12 @@ namespace FangsHonor.Sat
         }
 
         // what is bad among the things left for the day (its rows have no colour of their own), and the picture of each
-        static bool Rau(string x) => x.Contains("obosi") || x.Contains("flămân") || x.Contains("rana încă");
+        static bool Rau(string x) => !InSa(x) && x.Contains("obosi") || x.Contains("flămân") || x.Contains("rana încă");
 
-        Sprite Semnul(string x) => x.Contains("obosi") ? m_Tema.iconObosit : x.Contains("flămân") ? m_Tema.stareFlamand : x.Contains("rana încă e grea") ? m_Tema.RanaGrea : x.Contains("rana încă") ? m_Tema.stareSangerare
+        // (the one who sleeps in the saddle is tired no more)
+        static bool InSa(string x) => x.Contains(" în șa, ");
+
+        Sprite Semnul(string x) => InSa(x) ? m_Tema.iconCal : x.Contains("obosi") ? m_Tema.iconObosit : x.Contains("flămân") ? m_Tema.stareFlamand : x.Contains("rana încă e grea") ? m_Tema.RanaGrea : x.Contains("rana încă") ? m_Tema.stareSangerare
             : Iconita(x.Contains("iscoada") ? "Iscoada" : x.Contains("urmele") ? "Urmele" : x.Contains("scuțite") ? "Ascutirea" : x.Contains("vegheat") ? "Straja" : "Povestea");
 
         void PaginaZorilor(RectTransform p, Parti n, Dictionary<Grupul.Membru, int> aseara)
@@ -312,9 +317,9 @@ namespace FangsHonor.Sat
             int cati = m_LaRand.Count;
             float lat = Mathf.Min(k_LatCarte, (1408f - k_XCarti - k_Gol * (cati - 1)) / cati);
             for (int i = 0; i < cati; i++) Trezit(Apare(p, "Trezit " + Numele(m_LaRand[i])), m_LaRand[i], aseara, mijloc - (cati * lat + (cati - 1) * k_Gol) / 2f + i * (lat + k_Gol), lat);
-            ZiuaPeScurt(p, vremea != null && ceai != null);
+            ZiuaPeScurt(p, vremea != null && ceai != null, n.n.inSa);
             bool drum = Calatoria.Activa;   // (at the garrison's bridge: no road yet)
-            Fapta(p, drum ? "La drum" : "Mai departe", drum ? m_Tema.iconPeJos : null, Departe_);
+            Fapta(p, drum ? "La drum" : "Mai departe", drum ? Animale.SemnMers(m_Tema) : null, Departe_);
         }
 
         // ---------------------------------------------------------------- the pieces
@@ -437,18 +442,19 @@ namespace FangsHonor.Sat
         }
 
         // what the night left for the day, and how far they still have to go
-        void ZiuaPeScurt(RectTransform p, bool ceai)
+        void ZiuaPeScurt(RectTransform p, bool ceai, Grupul.Membru inSa)
         {
             Desparte(p, 1456f);
             m_T.Rand(p, "Ziua, pe scurt", m_T.titlu, 28f, Tava.Aur, k_XNoapte, 790f);
             var l = new List<(Sprite semn, string text, bool rau, string cat, Color c)>();
-            if (Calatoria.Activa) l.Add((m_Tema.iconPeJos, "Drumul", false, $"încă {HartaSectorului.Durata(OreRamase)}", Tava.Crem));
+            if (Calatoria.Activa) l.Add((Animale.SemnMers(m_Tema), "Drumul", false, $"încă {HartaSectorului.Durata(OreRamase)}", Tava.Crem));
             l.Add((m_Tema.iconRatii, "Rații · lemne", false, $"{Grupul.Ratii} · {Grupul.Lemne}", Grupul.Ratii < m_Membri.Count ? Rosu : Tava.Crem));   // (red: no supper for everybody)
             if (TreburiTabara.Pregatiti) l.Add((Iconita("Iscoada"), "Gata de orice luptă", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
             else if (TreburiTabara.PregatitiFiare) l.Add((Iconita("Urmele"), "Gata de fiare", false, $"+{TreburiTabara.PregatitiPrecizie} precizie", Verde));
             if (TreburiTabara.Curaj) l.Add((Iconita("Povestea"), "Curaj", false, $"+{TreburiTabara.CurajPrecizie} precizie, +{TreburiTabara.CurajPrecizie}% critic", Verde));
             if (TreburiTabara.Ascutit) l.Add((Iconita("Ascutirea"), "Arme ascuțite", false, $"+{TreburiTabara.AscutitDauna}% daune", Verde));
             if (ceai) l.Add((Iconita("Musetel"), m_Treburi.ContainsValue(Treaba.Musetel) ? "Ceaiul lui Elian" : "Ceaiul de mușețel", false, m_Membri.Any(m => m.obosit) ? "fără otravă" : "fără oboseală", Verde));   // (hunger's tiredness stays)
+            if (inSa != null) l.Add((m_Tema.iconCal, $"{Numele(inSa)} doarme în șa", false, "fără oboseală", Verde));
             int vreme = VremeaDrumului.Acum;
             if (vreme != VremeaDrumului.Senin)
             {

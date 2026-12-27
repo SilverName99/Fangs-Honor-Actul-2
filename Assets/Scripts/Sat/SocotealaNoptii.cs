@@ -26,6 +26,8 @@ namespace FangsHonor.Sat
         public readonly int lemneMin, lemneMax, vanatMin, vanatMax;   // gathered and hunted tonight, from-to
         public readonly int lemneGata, lemneFoc;                      // the wood lying ready at a named stop; what its fire takes
         public readonly int trebuie, mancat;                          // the rations of the supper: needed, eaten
+        public readonly int damb;                                     // and the one the zimbrac takes before it (in the forest)
+        public readonly Grupul.Membru inSa;                           // who will sleep in the saddle tomorrow, after his watch
         public readonly List<Grupul.Membru> flamanzi, straja;
         public readonly float atac;
         public readonly int viata, viataDupa, viataMax, oblojire;
@@ -58,7 +60,8 @@ namespace FangsHonor.Sat
             if (Are(Treaba.Vanatoarea)) (vanatMin, vanatMax) = Vanatul(teren);
 
             ceaun = Are(Treaba.LaCeaun);
-            int ratii = Grupul.Ratii + vanatMin;
+            damb = Mathf.Min(Animale.DinDesagi(teren), Grupul.Ratii + vanatMin);
+            int ratii = Grupul.Ratii + vanatMin - damb;
             trebuie = TreburiTabara.RatiiNecesare(membri.Count, ceaun);
             mancat = Mathf.Min(trebuie, ratii);
             flamanzi = membri.OrderByDescending(m => m.noptiFlamand).Skip(TreburiTabara.Satui(membri.Count, ratii, ceaun)).ToList();
@@ -100,6 +103,8 @@ namespace FangsHonor.Sat
                 bool deFoame = nopti >= TreburiTabara.FlamandObosit, linistit = info.vegheaza && strajaOdihnita;   // (awake, but not tired of it)
                 bool faraCeai = (info.vegheaza && !linistit) || (doarme || linistit ? m.obositPanaInZiua >= ziuaMaine : m.obosit);
                 om.obosit = deFoame || !ceai && faraCeai;
+                // (the horse's gift: the first one the watch would leave tired)
+                if (om.obosit && !deFoame && info.vegheaza && m.obositPanaInZiua < ziuaMaine && inSa == null) om.obosit = (inSa = Animale.InSa(new[] { m })) == null;
                 cuFolos |= !deFoame && faraCeai || m.noptiSangerare > 1 || m.noptiOtrava > 1;
                 oameni[m] = om;
                 viata += m.viata;

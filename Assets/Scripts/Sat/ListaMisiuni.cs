@@ -285,7 +285,12 @@ namespace FangsHonor.Sat
         }
 
         /// <summary>Whether a side mission in progress has its step of now with <paramref name="cine"/>, at this hour.</summary>
-        public static bool DuceLa(string cine) =>
-            Incepute().Any(s => !s.misiune.principala && s.Acum != null && (s.Acum.cine ?? "").Split(',').Any(x => x.Trim() == cine));
+        public static bool DuceLa(string cine) => Incepute().Any(s => !s.misiune.principala && ECu(s, cine));
+
+        /// <summary>The same of the main story.</summary>
+        public static bool DrumulDuceLa(string cine) => ECu(Principala, cine);
+
+        // (a step may be with more than one: cine=…,…)
+        static bool ECu(Stare s, string cine) => (s?.Acum?.cine ?? "").Split(',').Any(x => x.Trim() == cine);
     }
 }

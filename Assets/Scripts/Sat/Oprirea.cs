@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using FangsHonor.Lupta;
 using UnityEngine;
 
@@ -27,8 +29,9 @@ namespace FangsHonor.Sat
 
         /// <summary>The panel's words and options, at the hour <paramref name="acum"/>. <paramref name="deUnde"/>: the
         /// place left last, to turn back to, by its name (null = none, or the way already leads there), and how many hours of
-        /// walking it is away (below 0: not known here).</summary>
-        public static Calatoria.Eveniment Panoul(float acum, string deUnde, float oreInapoi)
+        /// walking it is away (below 0: not known here). <paramref name="inapoi"/>: the way back, where it is planned (the map);
+        /// else they go back over the land they have come through.</summary>
+        public static Calatoria.Eveniment Panoul(float acum, string deUnde, float oreInapoi, HartaSectorului.Plan inapoi = null)
         {
             var p = Calatoria.Plan;
             float rest = p.oreMers - Calatoria.Mers, ora = Mathf.Repeat(acum, 24f);
@@ -40,23 +43,27 @@ namespace FangsHonor.Sat
                 text = $"Ne-am tras la marginea drumului, {Unde(Calatoria.Teren)}. {timp}",
             };
             int oameni = Grupul.Membri.Count;
-            var dupa = Calatoria.Socoteste(rest, Calatoria.ZoriDupa(acum), true);
+            var apoi = new List<float>();   // (after how many hours of walking each night after the one here comes)
+            var dupa = Calatoria.Socoteste(rest, Calatoria.ZoriDupa(acum), true, apoi);
+            int damb = Animale.DinDesagi(Calatoria.TerenulTaberei) + apoi.Sum(o => Animale.DinDesagi(p.TerenLa((Calatoria.Mers + o) / Mathf.Max(0.01f, p.oreMers))));
             e.optiuni.Add(new Calatoria.Optiune { text = "(Facem tabără aici.)", efecte = Tabara,
-                pret = $"{HartaSectorului.PretRatii((1 + dupa.nopti) * oameni)}|ajungi {Cand(dupa.sosire, acum)}" });
+                pret = $"{HartaSectorului.PretRatii((1 + dupa.nopti) * oameni + damb)}|ajungi {Cand(dupa.sosire, acum)}" });
             if (deUnde != null)
             {
                 string pret = null;
                 if (oreInapoi >= 0f)
                 {
-                    var i = Calatoria.Socoteste(oreInapoi, acum);
+                    var popasuri = new List<float>();
+                    var i = Calatoria.Socoteste(oreInapoi, acum, false, popasuri);
                     pret = $"ajungi {Cand(i.sosire, acum)}";
-                    if (i.nopti > 0) pret = $"{HartaSectorului.PretRatii(i.nopti * oameni)}|{pret}";
+                    string Teren(float o) => inapoi != null ? inapoi.TerenLa(o / Mathf.Max(0.01f, inapoi.oreMers)) : p.TerenLa((Calatoria.Mers - o) / Mathf.Max(0.01f, p.oreMers));
+                    if (i.nopti > 0) pret = $"{HartaSectorului.PretRatii(i.nopti * oameni + popasuri.Sum(o => Animale.DinDesagi(Teren(o))))}|{pret}";
                 }
                 e.optiuni.Add(new Calatoria.Optiune { text = $"(Ne întoarcem la {HartaSectorului.FaraArticol(deUnde)}.)", efecte = Inapoi, pret = pret });
             }
             e.optiuni.Add(new Calatoria.Optiune { text = "(Mergem în altă parte.)", efecte = Altundeva, pret = "alegi pe hartă" });
             int nopti = Mathf.Max(0, p.popasuri.Count - Calatoria.Popas);   // (all the prices are of the whole way still to go: they can be weighed one against another)
-            e.optiuni.Add(new Calatoria.Optiune { text = "(Mergem mai departe.)", pret = $"{(nopti > 0 ? HartaSectorului.PretRatii(nopti * oameni) + "|" : "")}ajungi {Cand(p.sosire, acum)}" });
+            e.optiuni.Add(new Calatoria.Optiune { text = "(Mergem mai departe.)", pret = $"{(nopti > 0 ? HartaSectorului.PretRatii(nopti * oameni + p.RatiiDamb(Calatoria.Popas)) + "|" : "")}ajungi {Cand(p.sosire, acum)}" });
             return e;
         }
 

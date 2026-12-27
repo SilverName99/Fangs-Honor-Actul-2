@@ -14,8 +14,9 @@ namespace FangsHonor.Sat
     /// </summary>
     public static class FataOm
     {
-        /// <summary>One <paramref name="d"/> across, its frame a little out of it; <paramref name="stins"/>: dimmed (he isn't there now).</summary>
-        public static RectTransform Creeaza(Transform parinte, TemaInterfata tema, string cine, string nume, float d, bool stins = false, Sprite semn = null)
+        /// <summary>One <paramref name="d"/> across, its frame a little out of it; <paramref name="stins"/>: dimmed (he isn't there now).
+        /// <paramref name="fata"/>: a picture that is a face already, shown whole (an animal's).</summary>
+        public static RectTransform Creeaza(Transform parinte, TemaInterfata tema, string cine, string nume, float d, bool stins = false, Sprite semn = null, Sprite fata = null)
         {
             var rt = Ui.Nou("Fata " + cine, parinte);
             rt.sizeDelta = new Vector2(d, d);
@@ -24,7 +25,7 @@ namespace FangsHonor.Sat
             Ui.Umple(fond.rectTransform);
             fond.gameObject.AddComponent<Mask>().showMaskGraphic = true;
 
-            var (im, cerc) = Imaginea(cine);
+            var (im, cerc) = fata != null ? (fata, new Vector3(0.5f, 0.5f, 0.5f)) : Imaginea(cine);
             if (im != null)
             {
                 // the whole picture, as large as makes the circle fill the frame, moved so that the circle is in it

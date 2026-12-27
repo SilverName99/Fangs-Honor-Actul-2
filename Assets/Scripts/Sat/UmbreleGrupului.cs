@@ -23,7 +23,8 @@ namespace FangsHonor.Sat
             public Desene desene;
             public readonly Dictionary<GameObject, Transform[]> talpi = new Dictionary<GameObject, Transform[]>();
             public SpriteRenderer soare, trup;
-            public readonly SpriteRenderer[] picior = new SpriteRenderer[2];
+            public SpriteRenderer[] picior = new SpriteRenderer[2];
+            public Transform[] copite;   // the four of an animal with its riders on it; null: a man's two feet
         }
 
         readonly List<Om> m_Oameni = new List<Om>();
@@ -38,7 +39,13 @@ namespace FangsHonor.Sat
                 var o = new Om { radacina = t.transform, desene = t.GetComponent<Desene>() };
                 o.soare = Una("Umbra: soarele");
                 o.trup = Una("Umbra: trupul");
-                for (int i = 0; i < 2; i++) o.picior[i] = Una("Umbra: talpa");
+                var copite = System.Array.FindAll(t.GetComponentsInChildren<Transform>(true), x => x.name.StartsWith("copita_"));
+                if (copite.Length == 4)
+                {
+                    o.copite = copite;
+                    o.picior = new SpriteRenderer[4];
+                }
+                for (int i = 0; i < o.picior.Length; i++) o.picior[i] = Una("Umbra: talpa");
                 m_Oameni.Add(o);
             }
         }
@@ -52,17 +59,20 @@ namespace FangsHonor.Sat
             foreach (var o in m_Oameni)
             {
                 float jos = o.radacina.position.y, scara = o.radacina.lossyScale.y;
-                Vector2 a = Talpa(o, 0), b = Talpa(o, 1);
-                float mijloc = (a.x + b.x) / 2f, lat = Mathf.Abs(a.x - b.x) + 1.5f * scara;
-                Pune(o.soare, mijloc - lung / 2f, jos, lat + lung, 0.7f, Mathf.Lerp(0.24f, 0.34f, sus) * soare);
-                Pune(o.trup, mijloc, jos, lat, 0.6f, 0.32f * (1f - 0.15f * acoperit));
-                for (int i = 0; i < 2; i++)
+                float st = float.MaxValue, dr = float.MinValue;
+                for (int i = 0; i < o.picior.Length; i++)
                 {
-                    var p = i == 0 ? a : b;
-                    // the ankle is half a unit over the sole while the foot is on the ground
-                    float saltat = Mathf.Clamp01(((p.y - jos) / scara - 0.6f) / 0.9f);
+                    var p = o.copite != null ? Copita(o.copite[i]) : Talpa(o, i);
+                    st = Mathf.Min(st, p.x);
+                    dr = Mathf.Max(dr, p.x);
+                    // the ankle is half a unit over the sole while the foot is on the ground, an animal's fetlock up to 0.8
+                    float inalt = (p.y - jos) / scara;
+                    float saltat = Mathf.Clamp01(o.copite != null ? (inalt - 0.8f) / 0.3f : (inalt - 0.6f) / 0.9f);
                     Pune(o.picior[i], p.x, jos, 1.25f * scara, 0.34f, 0.5f * (1f - 0.8f * saltat));
                 }
+                float mijloc = (st + dr) / 2f, lat = dr - st + 1.5f * scara;
+                Pune(o.soare, mijloc - lung / 2f, jos, lat + lung, 0.7f, Mathf.Lerp(0.24f, 0.34f, sus) * soare);
+                Pune(o.trup, mijloc, jos, lat, 0.6f, 0.32f * (1f - 0.15f * acoperit));
             }
         }
 
@@ -97,6 +107,9 @@ namespace FangsHonor.Sat
             // the bone goes from the ankle to the toes, along its x
             return t[care] != null ? (Vector2)t[care].position + new Vector2(t[care].right.x * 0.3f, 0f) : PeLoc(o, care);
         }
+
+        // the same for a hoof: its bone goes from the fetlock to the hoof's tip
+        static Vector2 Copita(Transform os) => (Vector2)os.position + new Vector2(os.right.x * 0.35f, 0f);
 
         static Vector2 PeLoc(Om o, int care) => (Vector2)o.radacina.position + new Vector2(care == 0 ? 0.6f : -0.6f, 0.5f);
 

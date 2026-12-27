@@ -115,7 +115,7 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- the moments
 
-        static bool Oricand(string cand) => cand == "oricand" || cand == "pe_jos";
+        static bool Oricand(string cand) => cand == "oricand" || cand == "pe_jos" || cand == "calare";
 
         // tied to something that has just happened, or is just ahead: it need not wait for its turn
         static bool Legata(string cand) => cand == "dupa_lupta" || cand == "aproape_pod" || cand.StartsWith("dupa=");
@@ -127,7 +127,8 @@ namespace FangsHonor.Sat
             switch (cand)
             {
                 case "oricand": return true;
-                case "pe_jos": return true;   // (step C5: not while they ride; and its own lines, "calare")
+                case "pe_jos": return !Animale.Calare;
+                case "calare": return Animale.Calare;
                 case "dupa_lupta": return Povestea.AreAzi(Calatoria.SemnVictorieAzi);
                 case "aproape_pod": return Calatoria.Plan.spre.id == "pod" && Calatoria.Plan.oreMers - Calatoria.Mers <= 6f && !Povestea.Are("pod_liber");
                 case "flamanzi": return Grupul.Ratii + Ratia.CateSePot < Grupul.Membri.Count;

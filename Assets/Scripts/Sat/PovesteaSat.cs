@@ -296,6 +296,10 @@ namespace FangsHonor.Sat
         public static bool ELoc(string cine) => Instanta != null &&
             (Instanta.OmCu(cine)?.iesire == "Pleacă" || Gaseste(cine) is Discutie d && d.optiuni.Any(o => o.text == "Pleacă"));
 
+        /// <summary>Somebody, not an animal or a thing (their om= has the portrait „-”): those are looked at, and are not among
+        /// the ones who are somewhere.</summary>
+        public static bool EOm(string cine) => Instanta == null || Instanta.OmCu(cine)?.portret != "-";
+
         /// <summary>A place whose inn has an evening of its own, not had yet: the branch seara_&lt;its view&gt;, which its innkeeper's
         /// talk begins (the effect seara=); the sign of the same name says that it was.</summary>
         public static bool AreSeara(string vedere) =>

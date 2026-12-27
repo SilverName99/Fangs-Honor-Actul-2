@@ -246,10 +246,10 @@ namespace FangsHonor.Sat
         // the long words of a chore: what it is, and how good he is at it
         string Lamurire(Grupul.Membru m, Treaba t)
         {
-            var info = TreburiTabara.Toate[t];
+            string cum = TreburiTabara.Cum(t);
             if (t == Treaba.VorbaBuna && m_Membri.Find(x => x.fisa.nume == m_VorbaCu) is { } cu)
-                return $"{info.cum}\n<i>În seara asta, cu {Numele(cu)}{(Grupul.LaPlafon(m_VorbaCu) ? ". " + GrupulPeDrum.RandPlafon(m_VorbaCu) : $": încrederea {GrupulPeDrum.Lui(m_VorbaCu)} e {Grupul.IncredereaLui(m_VorbaCu)} din {Grupul.IncredereMax}.")}</i>";
-            return t == Treaba.Lemne ? $"{info.cum}\n<i>{(m.fisa.nume.Contains(" și ") ? "Se pricep" : "Se pricepe")}: {TreburiTabara.PricepereLemne(m)} din 3. Aici, {TreburiTabara.Locul(m_Teren).cum}.</i>" : info.cum;
+                return $"{cum}\n<i>În seara asta, cu {Numele(cu)}{(Grupul.LaPlafon(m_VorbaCu) ? ". " + GrupulPeDrum.RandPlafon(m_VorbaCu) : $": încrederea {GrupulPeDrum.Lui(m_VorbaCu)} e {Grupul.IncredereaLui(m_VorbaCu)} din {Grupul.IncredereMax}.")}</i>";
+            return t == Treaba.Lemne ? $"{cum}\n<i>{(m.fisa.nume.Contains(" și ") ? "Se pricep" : "Se pricepe")}: {TreburiTabara.PricepereLemne(m)} din 3. Aici, {TreburiTabara.Locul(m_Teren).cum}.</i>" : cum;
         }
 
         // the card at the mouse comes only when the mouse rests: one passes over the cards all the time
@@ -289,6 +289,15 @@ namespace FangsHonor.Sat
             var cuvinte = GrupulPeDrum.Cuvinte.Where(GrupulPeDrum.DeTinut).ToList();
             float pas = cuvinte.Count > 0 ? 30f : k_Rand, y = k_YRand - pas;
             void Rand(Sprite semn, string text, bool rau, params (string text, Color c)[] dreapta) => RandScurt(p, y += pas, semn, text, rau, pas, dreapta);
+            // more about the row just written, under the mouse
+            void Lamurit(string titlu, string text)
+            {
+                var z = Ui.Imagine(titlu, p, null, Color.clear);
+                Tava.La(z.rectTransform, k_XNoapte, y - pas / 2f, k_LatNoapte, pas);
+                var lm = LaMouse.Pe(z.gameObject);
+                lm.intra += () => Explica(titlu, text);
+                lm.iese += FaraExplicatie;
+            }
             (string, Color)[] Dela(object de, object la, Color c, string rest = "") => new[] { (de.ToString(), Tava.CremStins), (k_Sageata, c), (la.ToString(), c), (rest, Tava.CremStins) };
 
             // the fire: one armful burns (at a named stop perhaps two, or none). With as many left as there were it is said in words:
@@ -302,19 +311,27 @@ namespace FangsHonor.Sat
             else Rand(m_Tema.iconFoc, arde, false, Dela(Grupul.Lemne, macar == mult ? mult.ToString() : $"{macar}–{mult}", Tava.Crem));
 
             // the supper
-            string rest = s.vanatMax > 0 ? $"{Grupul.Ratii + s.vanatMin - s.mancat}–{Grupul.Ratii + s.vanatMax - s.mancat}" : (Grupul.Ratii - s.mancat).ToString();
+            int luate = s.mancat + s.damb;
+            string rest = s.vanatMax > 0 ? $"{Grupul.Ratii + s.vanatMin - luate}–{Grupul.Ratii + s.vanatMax - luate}" : (Grupul.Ratii - luate).ToString();
             bool foame = s.flamanzi.Count > 0;
-            string cina = !foame ? "Cina pentru toți · rații" : s.flamanzi.Count == m_Membri.Count ? "Toți se culcă flămânzi"
-                : (s.flamanzi.Count == 1 ? $"Flămând{SocotealaNoptii.A(s.flamanzi[0])}: " : "Flămânzi: ") + (s.flamanzi.Count > 2 ? $"{s.flamanzi.Count} din {m_Membri.Count}" : string.Join(", ", s.flamanzi.Select(Numele)));
+            string cina = !foame ? (s.damb > 0 ? $"Cina, și una pentru {Animale.Zimbrac}" : "Cina pentru toți · rații") : s.flamanzi.Count == m_Membri.Count ? (s.damb > 0 ? "Toți flămânzi" : "Toți se culcă flămânzi")
+                : (s.flamanzi.Count == 1 ? $"Flămând{SocotealaNoptii.A(s.flamanzi[0])}: " : "Flămânzi: ") + (s.flamanzi.Count > (s.damb > 0 ? 1 : 2) ? $"{s.flamanzi.Count} din {m_Membri.Count}" : string.Join(", ", s.flamanzi.Select(Numele)));
             if (foame && Ratia.CateSePot > 0) cina = Ratia.CateSePot == 1 ? "Fă rația din merinde: iese una" : $"Fă rații din merinde: ies {Ratia.CateSePot}";   // (the food is in the backpack)
+            else if (foame && s.damb > 0) cina += $" ({Animale.Zimbrac} ia una)";   // (else the numbers beside it would not add up)
             Rand(m_Tema.iconRatii, cina, foame, Dela(Grupul.Ratii, rest, foame ? Rosu : Tava.Crem));
+            if (Animale.AreZimbrac && m_Teren == "padure")
+                Lamurit(Animale.Zimbrac, Animale.AreOvaz ? "În pădure n-are ce paște: mănâncă din sacul de ovăz, nu din rații." : "În pădure n-are ce paște: ia o rație din desagi, înaintea tuturor.");
 
             // the watch: green when it is as good as it gets, red when there is none (where no beast comes, none is needed)
             var deStraja = s.straja.Select(Numele).ToList();
-            bool caini = deStraja.Count == 0 && TreburiTabara.PazaLa(0, m_Popas) > 0, nimeni = deStraja.Count == 0 && !caini && s.atac > 0f;
-            string cine = caini ? "Veghează câinii stânei" : deStraja.Count == 0 ? "Nimeni nu veghează" : deStraja.Count > 2 ? $"Veghează {deStraja.Count} oameni" : "Veghează " + string.Join(" și ", deStraja);
+            bool caini = deStraja.Count == 0 && TreburiTabara.PazaLa(0, m_Popas) > 0, damb = deStraja.Count == 0 && !caini && Animale.DambLaFoc(s.foc);
+            bool nimeni = deStraja.Count == 0 && !caini && !damb && s.atac > 0f;
+            string cine = caini ? "Veghează câinii stânei" : damb ? $"{Animale.Zimbrac} doarme lângă foc" : deStraja.Count == 0 ? "Nimeni nu veghează" : deStraja.Count > 2 ? $"Veghează {deStraja.Count} oameni" : "Veghează " + string.Join(" și ", deStraja);
             Color c = nimeni ? Rosu : s.atac <= TreburiTabara.Locul(m_Teren).atac * 0.25f ? Verde : Tava.Crem;
             Rand(Iconita("Straja"), cine, nimeni, ("risc " + SocotealaNoptii.Procent(s.atac), c));
+
+            if (Animale.AreZimbrac)   // (under the mouse, the zimbrac's part in it)
+                Lamurit(Animale.Zimbrac, s.foc ? "Doarme lângă foc: fiarele vin mai rar, iar grupul nu e prins în somn." : "Fără foc nu se culcă, iar în noaptea asta nu dă de veste.");
 
             // everybody's health
             Rand(m_Tema.inima, "Viața tuturor", false, s.viata == s.viataDupa ? new[] { (s.viata.ToString(), Tava.Crem), (" din " + s.viataMax, Tava.CremStins) }
@@ -329,11 +346,7 @@ namespace FangsHonor.Sat
                 if (rele.Count == 0) Rand(Iconita("VorbaBuna"), "Cuvântul dat", false, ("se ține", Verde));
                 else Rand(Iconita("VorbaBuna"), rele.Count == 1 ? $"Calci cuvântul dat {GrupulPeDrum.Al(rele[0].nume)}" : rele.Count > 2 ? $"Calci {rele.Count} din {cuvinte.Count} cuvinte date"
                     : "Calci cuvântul dat: " + string.Join(", ", rele.Select(x => TreburiTabara.Scurt(x.nume))), true);
-                var z = Ui.Imagine("Cuvantul dat", p, null, Color.clear);
-                Tava.La(z.rectTransform, k_XNoapte, y - pas / 2f, k_LatNoapte, pas);
-                var lm = LaMouse.Pe(z.gameObject);
-                lm.intra += () => Explica("Cuvântul dat", string.Join("\n", cuvinte.Select(x => $"{TreburiTabara.Scurt(x.nume)}: „{x.vorba}”{(rele.Contains(x) ? $" <color=#{Tava.Hex(Rosu)}>{DeCe(x)}</color>" : "")}")));
-                lm.iese += FaraExplicatie;
+                Lamurit("Cuvântul dat", string.Join("\n", cuvinte.Select(x => $"{TreburiTabara.Scurt(x.nume)}: „{x.vorba}”{(rele.Contains(x) ? $" <color=#{Tava.Hex(Rosu)}>{DeCe(x)}</color>" : "")}")));
             }
             Fapta(p, "Dormi", m_Tema.iconCort, Dormiti, DinRucsac(p, s));
         }
@@ -373,7 +386,8 @@ namespace FangsHonor.Sat
             }
             if (obositi.Count > 0) return (m_Tema.iconObosit, $"Mâine, {Cine(obositi)} {Cum(obositi, "obosit", "obosiți")}", false);
             var (bune, _) = s.Maine();
-            return bune.Count > 0 ? (m_Tema.vremeSenin, "Mâine: " + string.Join(", ", bune), false) : (m_Tema.vremeSenin, "Mâine, o zi ca oricare alta", false);
+            return bune.Count > 0 ? (m_Tema.vremeSenin, "Mâine: " + string.Join(", ", bune), false)
+                : s.inSa != null ? (m_Tema.iconCal, $"Mâine, {Numele(s.inSa)} doarme în șa", false) : (m_Tema.vremeSenin, "Mâine, o zi ca oricare alta", false);
         }
 
         // the one lit button of the tray, always in the same place: "Dormi", then what goes on with the night

@@ -13,7 +13,7 @@
 #     semnele @plecat (pe drum spre Rast sau mai departe), @merge (chiar acum pe drum spre Rast sau spre pod), @departe (nu în Baum: pe drum sau oprit în alt loc), @ratii (rații cât cere drumul mare) și @convoi_ajuns (convoiului i s-au terminat zilele) sunt stări ale jocului
 #   acum= / facut= / sfat= / ajutor= / unde= / cine=<misiune>/<pas>|<când>|<textul>
 #     acum: pasul, cât e de făcut; facut: după; sfat: sub el, în carte; ajutor: vorba jocului; unde: pe pergamentul de sub
-#     monede; cine: omul la care duce acum (semnul de peste el)
+#     monede; cine: omul la care duce acum (semnul de peste el); mai mulți, despărțiți prin virgulă
 #   despre= / ramas= / ales= / incheiere=<misiune>|<când>|<textul>
 # Când: ca la dialoguri (semn=, fara=, azi=, fara_azi=, ora=, grup=, fara_grup=), plus zile=<semn>:<câte zile au trecut>,
 #   stare=@ratii și fara_stare=@ratii.
@@ -102,12 +102,37 @@ incheiere=drum3||Am ajuns la caii regelui.
 
 misiune=drum4|Caii regelui|De la Rast plecau mesagerii regelui spre Altaris. Ultimii trei nu s-au mai întors. Boierul Dobromir răspunde de poștă.|1|capitolul al patrulea
 
-pas=drum4|Vorbim cu boierul despre cai.|animale|boier
-facut=drum4/boier||Boierul ne-a dat un cal și un zimbrac.
-sfat=drum4/boier||E în curtea lui, între 8 și 20.
-unde=drum4/boier|ora=8-20|E în curtea lui.
-unde=drum4/boier||Ne primește de la 8 la 20.
+pas=drum4|Vorbim cu boierul sătucului.|dar_promis|boier
+facut=drum4/boier||Boierul ne-a promis un cal și un zimbrac.
+sfat=drum4/boier||E în curtea lui, între 8 și 21.
+unde=drum4/boier|ora=8-21|E în curtea lui.
+unde=drum4/boier||Ne primește de la 8 la 21.
 cine=drum4/boier||boier
+
+# (semnele lor le pune Surse/Satuc/dar_animale.txt)
+pas=drum4|Luăm zimbracul de la țarc și calul de la grajduri.|zimbrac,cal|daruri
+acum=drum4/daruri|semn=cal|Luăm zimbracul de la țarc.
+acum=drum4/daruri|semn=zimbrac|Luăm calul de la grajduri.
+facut=drum4/daruri||Îl avem pe Dâmb, zimbracul, și pe Zăbavă, murgul.
+sfat=drum4/daruri|semn=cal|Frida e la țarc între 6 și 21.
+sfat=drum4/daruri|semn=zimbrac|Bătrânul Odo e la grajduri între 5 și 21.
+sfat=drum4/daruri||Frida e la țarc între 6 și 21, Bătrânul Odo la grajduri între 5 și 21.
+unde=drum4/daruri|semn=cal;ora=6-21|Zimbracul e la Frida, până la 21.
+unde=drum4/daruri|semn=cal|Frida vine la țarc la 6.
+unde=drum4/daruri|semn=zimbrac;ora=5-21|Calul e la Bătrânul Odo, până la 21.
+unde=drum4/daruri|semn=zimbrac|Bătrânul Odo vine la grajduri la 5.
+unde=drum4/daruri|ora=6-21|La Frida și la Bătrânul Odo, până la 21.
+unde=drum4/daruri||Frida vine la țarc la 6, Bătrânul Odo, la 5.
+cine=drum4/daruri|semn=cal|crescatoare
+cine=drum4/daruri|semn=zimbrac|grajdar
+cine=drum4/daruri||crescatoare,grajdar
+
+pas=drum4|Trecem iar pe la boier, înainte de plecare.|animale|scrisoare
+facut=drum4/scrisoare||Boierul ne-a dat o scrisoare pentru rege.
+sfat=drum4/scrisoare||E tot în curtea lui, între 8 și 21. Are ceva de trimis la capitală.
+unde=drum4/scrisoare|ora=8-21|E în curtea lui.
+unde=drum4/scrisoare||Ne primește de la 8 la 21.
+cine=drum4/scrisoare||boier
 
 pas=drum4|Ajungem la Altaris înaintea convoiului.|ajuns_altaris|altaris
 acum=drum4/altaris|stare=@convoi_ajuns|Ajungem la Altaris. Convoiul a ajuns înaintea noastră.

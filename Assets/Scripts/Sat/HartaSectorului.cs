@@ -181,12 +181,16 @@ namespace FangsHonor.Sat
         {
             LoculGrupului = null;
             DrumulPrivit = null;
+            DambPeDrum = default;
         }
 
         /// <summary>The way last looked at on the map (a place's card): its name and its nights in the camp; with two ways
         /// (the closed bridge), through the bridge and round it. The inventory says how many rations it asks for. Null =
         /// none, or the group has set out.</summary>
         [Salvat] public static (string nume, int nopti, int noptiOcolis)? DrumulPrivit;
+
+        /// <summary>The rations of the same way, or ways, that are the zimbrac's (Plan.RatiiDamb).</summary>
+        [Salvat] public static (int prin, int ocolis) DambPeDrum;
 
         /// <summary>True while the group walks on the map (the map takes no clicks then).</summary>
         public bool Merge { get; private set; }
@@ -215,7 +219,19 @@ namespace FangsHonor.Sat
             /// places with something to see, and the named stops, stand at some of them).</summary>
             public readonly List<(string nod, float ore)> noduri = new List<(string, float)>();
             public int Nopti => popasuri.Count;
-            public int Ratii => Nopti * Grupul.LaDrum;
+            public int Ratii => Nopti * Grupul.LaDrum + RatiiDamb();
+
+            /// <summary>The land under one of its camps, as the camp itself takes it (Calatoria.TerenulTaberei).</summary>
+            public string TerenLaPopas(int i) => TerenLa(Mathf.Max(0f, popasuri[i] - 0.05f) / Mathf.Max(0.01f, oreMers));
+
+            /// <summary>The rations the zimbrac takes for himself in its camps, from the one numbered <paramref name="dela"/> on: one
+            /// for each night in the forest (Animale.DinDesagi).</summary>
+            public int RatiiDamb(int dela = 0)
+            {
+                int n = 0;
+                for (int i = dela; i < popasuri.Count; i++) n += Animale.DinDesagi(TerenLaPopas(i));
+                return n;
+            }
 
             public float? OreLaNod(string nod)
             {
@@ -328,10 +344,12 @@ namespace FangsHonor.Sat
             return s;
         }
 
-        // how long a way takes, and how many hours each pixel of it is
-        float OreDrum(Drum d) => d.ore > 0f ? d.ore : Lungime(d.puncte) / 100f * orePe100;
+        // how long a way takes as the group goes now (riding, each land shortens it by its own measure), and how many hours each
+        // pixel of it is; what the file gives is on foot
+        float OreDrum(Drum d) => (d.ore > 0f ? d.ore : Lungime(d.puncte) / 100f * orePe100) * Animale.FactorOre(d.teren);
+        float Rata(Drum d) => RataPeJos(d) * Animale.FactorOre(d.teren);
 
-        float Rata(Drum d)
+        float RataPeJos(Drum d)
         {
             float l = Lungime(d.puncte);
             return d.ore > 0f && l > 0.01f ? d.ore / l : orePe100 / 100f;
@@ -520,12 +538,12 @@ namespace FangsHonor.Sat
             p.puncte.Add(spre.poz);
             p.terenuri.Add(ter.Count > 0 ? ter[ter.Count - 1] : null);
             p.lungime = Lungime(p.puncte);
-            // the hours up to each point: each way its own (from the place to its node and back, as on foot)
+            // the hours up to each point: each way its own (from the place to its node and back, by the measure of the map)
             float baza = orePe100 / 100f;
             p.ore = new List<float> { 0f };
             for (int i = 1; i < p.puncte.Count; i++)
             {
-                float r = i >= 2 && i - 1 < rate.Count && i < p.puncte.Count - 1 ? rate[i - 1] : baza;
+                float r = i >= 2 && i - 1 < rate.Count && i < p.puncte.Count - 1 ? rate[i - 1] : baza * Animale.FactorOre(p.terenuri[i]);
                 p.ore.Add(p.ore[i - 1] + Vector2.Distance(p.puncte[i - 1], p.puncte[i]) * r);
             }
             p.oreMers = p.ore[p.ore.Count - 1];
@@ -610,6 +628,9 @@ namespace FangsHonor.Sat
         /// ("−4 rații (ai 1)").</summary>
         public static string PretRatii(int cate) => $"−{Cate(cate, "rație", "rații")}{(cate > Grupul.Ratii ? $" (ai {Grupul.Ratii})" : "")}";
 
+        // a camp where they stand: everybody's supper, and what the zimbrac takes
+        static string PretTabara(string teren) => $"{PretRatii(Oameni + Animale.DinDesagi(teren))}|până în zori";
+
         public static string Durata(float ore)
         {
             int h = Mathf.Max(1, Mathf.RoundToInt(ore));
@@ -668,6 +689,8 @@ namespace FangsHonor.Sat
             if (prin != null)
                 return $"Pe la pod: {Durata(prin.sosire - prin.pornire)}\nPe ocoliș: {Durata(p.sosire - p.pornire)}\n<size=85%>Un clic: cele două drumuri.</size>";
             string s = $"{Durata(p.sosire - p.pornire)} de drum";
+            if (Animale.Calare) s += ", călare";
+            else if (Animale.AreZimbrac && Animale.AreCal) s += ", pe jos";   // (more people than places in the saddles)
             if (p.Nopti > 0) s += $" · {Cate(p.Nopti, "noapte", "nopți").Replace(' ', '\u00A0')} în tabără";
             return s + "\n<size=85%>Un clic: drumul și rațiile.</size>";
         }
@@ -680,6 +703,7 @@ namespace FangsHonor.Sat
             if (m_Fise != null) m_Fise.gameObject.SetActive(true);
             m_Grup = Calatoria.Activa ? Calatoria.Poz : Aici != null ? Aici.poz : Vector2.zero;
             if (m_Indicator != null) PuneIndicatorul(m_Grup);
+            SemnulMersului();   // (they may have got the animals since)
             // the journey taken up again before the garrison: its panel opens by itself, as at the arrival or the dawn saved there
             if (Reluata && !Calatoria.Activa) s_NoapteaLa ??= BarieraLa(Aici)?.nod;
             Reluata = false;
@@ -720,6 +744,16 @@ namespace FangsHonor.Sat
             if (Calatoria.Activa && !Merge) StartCoroutine(Mergi());
             else if (s_NoapteaLa != null) StartCoroutine(DimineataLaPod());            // back from the night's wolves at the bridge
             else if (Calatoria.Rezultat != null || Salvare.SACerut) StartCoroutine(SpuneRezultatul());   // back from the bridge's fight: won, its news; beaten or gone back, only the save it asked for
+            else if (Animale.Calare && !Povestea.Are(Animale.SemnVeste)) StartCoroutine(VesteCalare());
+        }
+
+        // the first map opened with both animals: they ride from now on (told once)
+        IEnumerator VesteCalare()
+        {
+            yield return null;
+            while (!Construieste() || InterfataSat.FereastraDeschisa || PanouMic.Deschis != null) yield return null;
+            Povestea.Pune(Animale.SemnVeste);
+            SatNavigare.Instanta.interfata?.Veste("Călare", Animale.Veste);
         }
 
         // the barrier the group camped at tonight (its node): the wolves' fight is another scene, and the camp's own end
@@ -836,10 +870,11 @@ namespace FangsHonor.Sat
             m_Calare.preserveAspect = true;
             m_Calare.raycastTarget = false;
             Ui.Umple(m_Calare.rectTransform, 4f, 4f);
+            SemnulMersului();
             var lm = LaMouse.Buton(m.gameObject, 1.08f);
             lm.intra += () => ui.Fisa("Grupul", (Merge
-                ? (Calatoria.ScenaDrumului != null ? "Pe drum, pe jos. Un clic: drumul văzut de aproape." : "Pe drum, pe jos.")
-                : $"Aici: {Aici?.nume}. Pe jos.") + ZileLibere());
+                ? $"Pe drum, {(Animale.Calare ? "călare" : "pe jos")}.{(Calatoria.ScenaDrumului != null ? " Un clic: drumul văzut de aproape." : "")}"
+                : $"Aici: {Aici?.nume}. {(Animale.Calare ? "Călare" : "Pe jos")}.") + ZileLibere());
             lm.iese += () => ui.Fisa(null, null);
             lm.clic += DeAproape;
             lm.poate = () => Calatoria.Activa && !Calatoria.LaTabara && Calatoria.ScenaDrumului != null;   // (the fingertip: only while they walk)
@@ -857,6 +892,14 @@ namespace FangsHonor.Sat
             m_Strat.gameObject.SetActive(isActiveAndEnabled);
             m_Fise.gameObject.SetActive(isActiveAndEnabled);
             return true;
+        }
+
+        // how the group goes, on the small disc beside Vale's face: the boot, or the zimbrac's head, larger (it is the darker one)
+        void SemnulMersului()
+        {
+            if (m_Calare == null) return;
+            m_Calare.sprite = Animale.SemnMers(m_Tema);
+            ((RectTransform)m_Calare.rectTransform.parent).sizeDelta = Vector2.one * (Animale.Calare ? 40f : 30f);
         }
 
         // the picture's pixels on the canvas: the camera shows the whole picture
@@ -913,20 +956,22 @@ namespace FangsHonor.Sat
             if (p.Ratii > Grupul.Ratii && ui != null)
             {
                 // too few rations for the nights ahead: asked once, before the first step (the card stays under it)
-                int oameni = Grupul.LaDrum, nopti = Grupul.Ratii / oameni;
+                int oameni = Grupul.LaDrum, nopti = 0, raman = Grupul.Ratii;
+                while (nopti < p.Nopti && (raman -= oameni + Animale.DinDesagi(p.TerenLaPopas(nopti))) >= 0) nopti++;
                 string cat = Grupul.Ratii == 0 ? "N-avem nicio rație" : $"Avem {Cate(Grupul.Ratii, "rație", "rații")}";
                 string ajung = nopti > 0 ? $" Ale noastre ajung pentru {(nopti == 1 ? "o noapte" : Cate(nopti, "noapte", "nopți"))}." : "";
+                string cine = Cate(oameni, "om", "oameni") + (p.RatiiDamb() > 0 ? $" și {Animale.Zimbrac}, prin pădure" : "");
                 int ies = Ratia.CateSePot;
                 if (ies > 0)
                 {
                     // there is food in the backpack for some more: made here, on the spot, then counted again
                     PanouMic.Arata(ui.Panza, m_Tema.font, "Rațiile nu ajung",
-                        $"{gol}{cat}, iar până {(gol != "" ? "acolo" : "la " + l.FaraArticol)} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {Cate(oameni, "om", "oameni")}. Din merindele din rucsac mai {(ies == 1 ? "iese una" : $"ies {ies}")}.",
+                        $"{gol}{cat}, iar până {(gol != "" ? "acolo" : "la " + l.FaraArticol)} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {cine}. Din merindele din rucsac mai {(ies == 1 ? "iese una" : $"ies {ies}")}.",
                         true, ("(Facem rațiile.)", () => { Ratia.FaToate(); PornesteLa(l); }), ("(Plecăm așa.)", () => PleacaDeLaCard(l)), ("(Mai strângem.)", null));
                     return;
                 }
                 PanouMic.Arata(ui.Panza, m_Tema.font, "Rațiile nu ajung",
-                    $"{gol}{cat}, iar până {(gol != "" ? "acolo" : "la " + l.FaraArticol)} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {Cate(oameni, "om", "oameni")}.{ajung} Cine se culcă flămând pierde viață și nu se odihnește. Plecăm așa?",
+                    $"{gol}{cat}, iar până {(gol != "" ? "acolo" : "la " + l.FaraArticol)} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {cine}.{ajung} Cine se culcă flămând pierde viață și nu se odihnește. Plecăm așa?",
                     true, ("(Plecăm.)", () => PleacaDeLaCard(l)), ("(Mai strângem.)", null));
                 return;
             }
@@ -964,10 +1009,10 @@ namespace FangsHonor.Sat
             float acum = mz != null ? mz.OraTotalaTinta : 0f, rest = mz != null ? Calatoria.OrePanaLaTinta(acum) : 0f;
             if (rest <= 0f || ui == null || ui.Panza == null) yield break;
             string nume = Calatoria.Plan.spre.FaraArticol, durata = DurataScurta(rest);
-            int oameni = Grupul.Membri.Count, satui = TreburiTabara.Satui(oameni, Grupul.Ratii, false);
+            int oameni = Grupul.Membri.Count, damb = Mathf.Min(Animale.DinDesagi(Calatoria.TerenulTaberei), Grupul.Ratii), satui = TreburiTabara.Satui(oameni, Grupul.Ratii - damb, false);
             const string rosu = "#8E1B10";
-            string cina = satui == oameni ? $"cina: −{Cate(oameni, "rație", "rații")} (avem {Grupul.Ratii})"
-                : $"<color={rosu}>{(Grupul.Ratii == 0 ? "n-avem nicio rație" : $"avem {Grupul.Ratii} din {Cate(oameni, "rație", "rații")}")}</color>";
+            string cina = (satui == oameni ? $"cina: −{Cate(oameni + damb, "rație", "rații")} (avem {Grupul.Ratii})"
+                : $"<color={rosu}>{(Grupul.Ratii == 0 ? "n-avem nicio rație" : $"avem {Grupul.Ratii} din {Cate(oameni + damb, "rație", "rații")}")}</color>") + (damb > 0 ? $"\nuna e a lui {Animale.Zimbrac}" : "");
             bool ales = false, mars = false;
             PanouMic.DouaCai(ui.Panza, ui.tema.font, "Se lasă seara", $"E ora {Ora(acum)}. Până la {nume} mai avem {durata} de mers.",
                 ($"{cina}\nnoaptea în tabără\najungem mâine, pe la {Ora(Calatoria.Zori(acum) + rest)}{(satui < oameni ? $"\n<color={rosu}>{(oameni - satui == 1 ? "unul se culcă flămând" : satui == 0 ? "toți ne culcăm flămânzi" : $"{oameni - satui} se culcă flămânzi")}</color>" : "")}", "(Facem tabără aici.)", () => ales = true),
@@ -1007,7 +1052,7 @@ namespace FangsHonor.Sat
             if (Aici != null && !string.IsNullOrEmpty(Aici.vedere)) GrupulPeDrum.Pleaca(Aici.id);
             if (CerCuvantul(p))
                 while (PovesteaSat.Deschisa) yield return null;
-            JurnalulDrumului.Scrie($"Am pornit de la {Aici?.FaraArticol} spre {p.spre.FaraArticol}.");
+            JurnalulDrumului.Scrie($"Am pornit de la {Aici?.FaraArticol} spre {p.spre.FaraArticol}{(Animale.Calare ? ", călare" : "")}.");
             if (Aici != null) Etapa.Pleaca(Aici.id, Aici.FaraArticol, mz != null ? mz.OraTotala : p.pornire);
             Calatoria.Porneste(p);
             yield return Mergi();
@@ -1221,7 +1266,7 @@ namespace FangsHonor.Sat
             // what the other two cost, from here: the whole detour, and a night's supper
             var ocol = Gaseste(b.ocolis) is Loc dincolo ? Planifica(dincolo) : null;
             e.optiuni.Add(new Calatoria.Optiune { text = "(Plecăm pe ocoliș.)", efecte = k_Ocolis, pret = ocol != null ? $"{Cate(ocol.Nopti, "noapte", "nopți")}|{PretRatii(ocol.Ratii)}" : null });
-            e.optiuni.Add(new Calatoria.Optiune { text = "(Facem tabără aici.)", efecte = k_TabaraLaPod, pret = $"{PretRatii(Oameni)}|până în zori" });
+            e.optiuni.Add(new Calatoria.Optiune { text = "(Facem tabără aici.)", efecte = k_TabaraLaPod, pret = PretTabara(b.teren) });
             var pan = PanouEveniment.Arata(m_Fise, m_Tema, e);
             while (!pan.Gata) yield return null;
             var ales = pan.Aleasa;

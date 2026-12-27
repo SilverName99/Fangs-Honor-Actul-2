@@ -1366,10 +1366,13 @@ public static class SatBuilder
                     foreach (var c in (f.Length > 4 ? f[4] : "").Split(';').Select(x => x.Trim()).Where(x => x != ""))
                     {
                         var kv = c.Split('=');
-                        if (kv.Length != 2 || !new[] { "vreme", "sigur", "ratii", "mers", "drum", "grup", "fara_grup", "semn", "fara", "vazut" }.Contains(kv[0])) throw new Exception($"event {f[0]}: not understood: {c}");
+                        if (kv.Length != 2 || !new[] { "vreme", "sigur", "ratii", "mers", "drum", "grup", "fara_grup", "semn", "fara", "vazut", "imagine" }.Contains(kv[0])) throw new Exception($"event {f[0]}: not understood: {c}");
                         if (kv[0] == "vreme" && kv[1].Split(',').Any(v => !int.TryParse(v, out int n) || n < 0 || n > 3)) throw new Exception($"event {f[0]}: a weather is 0, 1, 2 or 3: {c}");
                     }
-                    hs.evenimente.Add(new Calatoria.Eveniment { id = f[0], unde = f[1], titlu = f[2], text = f[3], cand = f.Length > 4 ? f[4] : "" });
+                    var nou = new Calatoria.Eveniment { id = f[0], unde = f[1], titlu = f[2], text = f[3], cand = f.Length > 4 ? f[4] : "" };
+                    // the picture of another one (the same place, met another way)
+                    if (nou.Cand.TryGetValue("imagine", out var ca)) nou.imagine = ca;
+                    hs.evenimente.Add(nou);
                 }
                 foreach (var g in hs.ghid.SelectMany(g => g.evenimente))
                     if (!hs.evenimente.Any(x => x.id == g)) throw new Exception("sector_ghid: no event " + g);

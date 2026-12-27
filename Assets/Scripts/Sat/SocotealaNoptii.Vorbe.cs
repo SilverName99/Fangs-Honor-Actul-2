@@ -61,6 +61,7 @@ namespace FangsHonor.Sat
                 case Treaba.UltimulDeStraja:
                     l.Add(atac <= 0f ? ("nicio fiară aici", 0) : (atac < 0.005f ? "risc sub 1%" : $"risc de fiare: {Procent(atac)}", 1));
                     if (om.obosit) l.Add(("mâine obosit" + A(m), -1));
+                    else if (m == inSa) l.Add(("mâine doarme în șa", 1));
                     break;
                 case Treaba.Odihna:
                     if (flamanzi.Contains(m)) l.Add(($"flămând{A(m)}, nu se reface", -1));
@@ -96,7 +97,7 @@ namespace FangsHonor.Sat
         // what Finn's cooking changes tonight: fewer rations, or more people fed from the few there are
         (string, int) Ceaunul()
         {
-            int oameni = m_Treburi.Count, ratii = Grupul.Ratii + vanatMin;
+            int oameni = m_Treburi.Count, ratii = Grupul.Ratii + vanatMin - damb;
             int cu = TreburiTabara.Satui(oameni, ratii, true), fara = TreburiTabara.Satui(oameni, ratii, false), cer = TreburiTabara.RatiiNecesare(oameni, false);
             if (ratii <= 0) return ("n-are ce găti", -1);
             string din = ratii == 1 ? "dintr-o rație" : $"din {ratii} rații";

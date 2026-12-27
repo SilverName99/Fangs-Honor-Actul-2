@@ -15,6 +15,7 @@ namespace FangsHonor.Interfata
     /// <see cref="Grupul"/>. Built in code, so any interface can have it: the village's, the road's, the camp's.
     /// The faces follow the group: when someone comes or leaves they are made anew at once, a gold glow fading round
     /// the newcomer's (the author agreed, 23 December 2026: Roderick joined and the row still showed three faces).
+    /// After them, small, one over the other, the faces of the animals (Animale), without health: a click opens their sheet.
     /// </summary>
     public class BaraGrupului : MonoBehaviour
     {
@@ -25,11 +26,13 @@ namespace FangsHonor.Interfata
         Medalion[] m_Fete = new Medalion[0];
         // whose faces those are, in order: once the group is no longer this, they are made anew
         readonly List<Grupul.Membru> m_Membri = new List<Grupul.Membru>();
+        bool m_Zimbrac, m_Cal;   // and which of the animals are there
         // the glows round the faces of those who have just come, and how many seconds each has left
         readonly List<(UnityEngine.UI.Image stralucire, float ramas)> m_Noi = new List<(UnityEngine.UI.Image, float)>();
         TextMeshProUGUI m_Ratii, m_Monede, m_Lemne;
         Action<string, string> m_Fisa;
         Action<Grupul.Membru> m_Clic;
+        Action<bool> m_Animal;
         Action m_Inventar;
         float m_Pana;
 
@@ -52,10 +55,10 @@ namespace FangsHonor.Interfata
         /// <summary>
         /// Builds it under <paramref name="parinte"/>, its top left at <paramref name="poz"/> (from the top left corner),
         /// the faces <paramref name="d"/> across. <paramref name="fisa"/> shows a card (title, text; null hides it),
-        /// <paramref name="clic"/> is a click on a face.
+        /// <paramref name="clic"/> is a click on a face, <paramref name="animal"/> on an animal's (true: the zimbrac's).
         /// </summary>
         public static BaraGrupului Creeaza(RectTransform parinte, TemaInterfata tema, Vector2 poz, float d,
-                                           Action<string, string> fisa, Action<Grupul.Membru> clic, Action inventar = null)
+                                           Action<string, string> fisa, Action<Grupul.Membru> clic, Action inventar = null, Action<bool> animal = null)
         {
             var root = Ui.Nou("Grupul", parinte);
             Ui.Pune(root, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(700f, 200f), poz);
@@ -63,6 +66,7 @@ namespace FangsHonor.Interfata
             b.m_Tema = tema;
             b.m_Fisa = fisa;
             b.m_Clic = clic;
+            b.m_Animal = animal;
             b.m_Inventar = inventar;
             b.m_Forme = new Forme();
             b.m_D = d;
@@ -173,15 +177,48 @@ namespace FangsHonor.Interfata
                 lm.iese = () => { m_Fisa?.Invoke(null, null); rt.localScale = Vector3.one; };
                 lm.clic = () => m_Clic?.Invoke(mb);
                 m_Fete[i] = m;
-                if (stralucesc && !inainte.Contains(mb))
-                {
-                    // a soft gold ring, brightest just outside his health ring, behind all the faces
-                    var s = Ui.Imagine("Stralucire", m_LocFete, m_Forme.halo, Aur);
-                    s.raycastTarget = false;
-                    s.transform.SetAsFirstSibling();
-                    Ui.Pune(s.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), Vector2.one * (m_D * 2.22f), rt.anchoredPosition);
-                    m_Noi.Add((s, k_Stralucire));
-                }
+                if (stralucesc && !inainte.Contains(mb)) Lumineaza(rt.anchoredPosition, m_D * 2.22f);
+            }
+            FaAnimalele(new Vector2(m_Membri.Count * pas, -sus), stralucesc);
+        }
+
+        // a soft gold ring round a face, brightest just outside its frame, behind all the faces
+        void Lumineaza(Vector2 unde, float d)
+        {
+            var s = Ui.Imagine("Stralucire", m_LocFete, m_Forme.halo, Aur);
+            s.raycastTarget = false;
+            s.transform.SetAsFirstSibling();
+            Ui.Pune(s.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), Vector2.one * d, unde);
+            m_Noi.Add((s, k_Stralucire));
+        }
+
+        // the animals' faces, after the group's: as high, together, as one of those; a single one in the middle
+        readonly List<GameObject> m_Animale = new List<GameObject>();
+
+        void FaAnimalele(Vector2 de, bool stralucesc)
+        {
+            foreach (var g in m_Animale)
+                if (g != null) Destroy(g);
+            m_Animale.Clear();
+            bool zimbrac = m_Zimbrac, cal = m_Cal;
+            m_Zimbrac = Sat.Animale.AreZimbrac;
+            m_Cal = Sat.Animale.AreCal;
+            float d = m_D * 0.6f, afara = d * Medalion.Rama, pas = d + 2f * afara + 4f;
+            foreach (var s in Sat.Seile.Toate)
+            {
+                if (!s.Are) continue;
+                bool z = s.semn == "zimbrac";
+                var rt = Sat.Animale.Fata(m_LocFete, m_Tema, z, d);
+                var unde = de + new Vector2(d * 0.5f + afara, m_Zimbrac && m_Cal ? (z ? pas : -pas) * 0.5f : 0f);
+                Ui.Pune(rt, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(d, d), unde);
+                m_Animale.Add(rt.gameObject);
+                var fond = rt.Find("Fond").gameObject;
+                fond.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
+                var lm = LaMouse.Pe(fond);
+                lm.intra = () => { m_Fisa?.Invoke(s.nume, s.scurt); rt.localScale = Vector3.one * 1.06f; };
+                lm.iese = () => { m_Fisa?.Invoke(null, null); rt.localScale = Vector3.one; };
+                lm.clic = () => m_Animal?.Invoke(z);
+                if (stralucesc && !(z ? zimbrac : cal)) Lumineaza(unde, d * 1.85f);
             }
         }
 
@@ -192,6 +229,7 @@ namespace FangsHonor.Interfata
         // someone came or left: the group is no longer the one whose faces are in the row
         bool Schimbat()
         {
+            if (m_Zimbrac != Sat.Animale.AreZimbrac || m_Cal != Sat.Animale.AreCal) return true;
             var membri = Grupul.Membri;
             if (membri.Count != m_Membri.Count) return true;
             for (int i = 0; i < membri.Count; i++)

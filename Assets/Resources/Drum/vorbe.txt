@@ -11,7 +11,7 @@
 #   (una tăiată îndată ce a apărut poate veni din nou).
 # Când: dupa=<id-ul unei întâmplări de azi>, dupa_lupta (azi s-a câștigat o luptă), aproape_pod (cel mult 6 ore până la
 #   garnizoană), flamanzi (nu ajung rațiile pentru cina de azi), ceata, ploaie, dimineata (7–9), apus (17–19).
-# Doar la replica=: oricand, pe_jos; și vremea, anunțată: ploaie_vine (cu 3 ore înainte), ploaie_incepe, ploaie_sta,
+# Doar la replica=: oricand, pe_jos (cât merg pe jos), calare (cât merg călare); și vremea, anunțată: ploaie_vine (cu 3 ore înainte), ploaie_incepe, ploaie_sta,
 #   ceata_ridica, potop_slabeste.
 # Cine: Vale, Fratele Elian, Finn, Roderick, Bram, Kaia și Ember (numele din grup). Dacă se lasă seara pe drum și grupul
 # merge pe întuneric, cele cu „apus” sau „diseară” tac.
@@ -242,12 +242,22 @@ replica=Fratele Elian|aproape_pod|Podul e aproape. Lumina să ne țină.
 
 # ---------------------------------------------------------------- vorbe de un singur om, oricând
 replica=Finn|pe_jos|Mai e mult? Mi s-au tocit tălpile.
-replica=Finn|oricand|Hainele de la Miriam țin cald, dar scârțâie la fiecare pas.
+replica=Finn|calare|Mi s-au odihnit tălpile. Acum mă doare altceva.
+replica=Finn|calare|De aici, de sus, se vede tot. Și tot ce se vede e departe.
+replica=Finn|calare|N-am stat în viața mea pe ceva mai înalt decât un gard.
+replica=Finn|calare|Vale, dacă adormi, adorm și eu. Și eu sunt cel din spate.
+replica=Fratele Elian|calare|Zăbavă merge ca o rugăciune spusă încet.
+replica=Fratele Elian|calare|Nu mă grăbi, Vale. Zăbavă ajunge când ajunge, și tot la timp.
+replica=Fratele Elian|calare|Dâmb a mai găsit un măr. Nu întreb de unde.
+replica=Vale|calare|Dâmb calcă rar, dar nu se oprește.
+replica=Vale|calare|Ține-te bine, Finn. Urcăm.
+replica=Vale|calare|Miroase a mere. Finn, câte i-ai dat azi?
+replica=Finn|pe_jos|Hainele de la Miriam țin cald, dar scârțâie la fiecare pas.
 replica=Finn|oricand|Dacă vedeți ceva strălucitor pe drum, nu vă uitați la mine.
 replica=Finn|oricand|Un oraș mare, Altaris. Și eu, cu mâinile în buzunare. În ale mele.
 replica=Fratele Elian|oricand|Lumina ne arată drumul. Noi trebuie doar să-l străbatem.
 replica=Fratele Elian|oricand|Altaris trebuie să afle de convoi înaintea primei zăpezi.
-replica=Fratele Elian|oricand|Pas cu pas, Vale. Drumul e lung.
+replica=Fratele Elian|pe_jos|Pas cu pas, Vale. Drumul e lung.
 replica=Vale|oricand|Să nu ne oprim până la apus.
 replica=Vale|oricand|Toamna, toate drumurile miros a frunze ude.
 replica=Vale|oricand|Kaia o fi ajuns la hotar. Să nu întârziem nici noi.

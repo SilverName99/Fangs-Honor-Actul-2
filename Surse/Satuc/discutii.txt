@@ -22,31 +22,28 @@
 #   cu ce portret spune omul prima replică a discuției sau, cu un buton, ce urmează după el (Surse/Dialog/portrete.txt);
 #   fără rând, „normal”. Toate stau la sfârșitul fișierului.
 
-# ---- Boierul, în curtea conacului ----
-discutie=boier|boier|fara=animale|Boierul Dobromir|Boierul ne privește lung, cu mâinile la spate. „Veniți din Baum, așadar. Eu sunt Dobromir și răspund de poșta regelui. De trei ori am trimis mesageri spre Altaris, cu vestea despre orci. Niciunul nu s-a întors: drumul mare e pândit.” Tace o clipă. „Vă dau un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi. Să ajungeți acolo unde ai mei n-au ajuns.”
-optiune=boier|(Îi mulțumim și primim animalele.)|||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui;jurnal=Boierul Dobromir ne-a dat un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi.|„Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
-optiune=boier|(Fratele Elian îl binecuvântează.)|Fratele Elian||semn=animale,cal,zimbrac;primiti=un cal și un zimbrac, cu șaua lui;jurnal=Boierul Dobromir ne-a dat un cal din grajdurile regelui și un zimbrac, cu șaua pentru doi.|Elian îi pune mâna pe umăr și rostește o rugăciune scurtă. Boierul își scoate căciula, încurcat. „Bătrânul Odo vă dă calul, iar zimbracul vă așteaptă la Frida, la țarc.”|boier_scrisoare
-discutie=boier_scrisoare|boier|semn=animale;fara=scrisoare|Boierul Dobromir|Boierul scoate din haină o scrisoare grea, pecetluită cu ceară verde. „Și asta. Pentru sfatul regelui, dacă ajungeți. Scrie în ea cât le dăm orcilor ca să ne lase în pace și câți mesageri nu s-au mai întors.”
-optiune=boier_scrisoare|(Iau scrisoarea.)|||semn=scrisoare;misiune=scrisoarea;prinde=principala;jurnal=Tot boierul ne-a dat o scrisoare pecetluită, pentru sfatul regelui.|O strecor sub haină, lângă inimă.|
-discutie=boier_dupa|boier|semn=animale|Boierul Dobromir|„Drum bun. Și dacă dați pe drum de vreun mesager de-al meu...” Nu termină.
-optiune=boier_dupa|Zimbracul era promis orcilor?||semn=misiune:zimbracul;fara=stiu_birul|semn=stiu_birul|Boierul oftează. „Era al orcilor. Le dăm doi pe an, ca să ne lase grajdurile în pace. Când vin după el, le spun că a murit de boală. Uneori merge. Alteori iau doi.”|
-optiune=boier_dupa|Ce bir le dați orcilor?||fara=stiu_birul|semn=stiu_birul|„Ca Baumul în monede, noi în animale. Caii sunt prea firavi pentru orci; zimbracii îi duc. Ne lasă în pace cât le suntem de folos.”|
-optiune=boier_dupa|La revedere.||||
+# ---- Boierul Dobromir și Frida ----
+# (discuțiile lor sunt în Surse/Satuc/dar_animale.txt: zimbracul, calul și scrisoarea)
 
 # ---- Grăjdarul, la grajdurile regelui ----
-# (de la 19 la 21 mănâncă în sala hanului; cât ne așteaptă cu calul, rămâne la grajduri)
-discutie=grajdar_la_masa|grajdar|fara=misiune:caii,dar_promis;ora=19-21|Bătrânul Odo|Bătrânul Odo, grăjdarul, mănâncă încet, aplecat peste strachină. „Caii regelui sunt cei mai buni de pe drumul mare. Dar de câteva nopți nu se mai liniștesc deloc.”
+# (de la 19 la 21 mănâncă în sala hanului; cât ne așteaptă cu calul, rămâne la grajduri, iar discuția care se deschide e
+# cea din Surse/Satuc/dar_animale.txt)
+discutie=grajdar_la_masa|grajdar|fara=misiune:caii;ora=19-21|Bătrânul Odo|Bătrânul Odo, grăjdarul, mănâncă încet, aplecat peste strachină. „Caii regelui sunt cei mai buni de pe drumul mare. Dar de câteva nopți nu se mai liniștesc deloc.”
 optiune=grajdar_la_masa|Ce îi sperie?|||misiune=caii|„Nu știu. Ceva vine noaptea pe la gardul cailor. Câinii latră, apoi tac de tot, și asta mă sperie mai tare. Dacă aveți ochi buni, veniți după ce se întunecă.”|
 optiune=grajdar_la_masa|La revedere.||||
+discutie=grajdar_dupa_dar|grajdar|semn=cal;fara=misiune:caii|Bătrânul Odo|Bătrânul Odo perie mai departe, fără grabă. „Caii regelui sunt cei mai buni de pe drumul mare. Dar de câteva nopți nu se mai liniștesc deloc.”
+optiune=grajdar_dupa_dar|Ce îi sperie?|||misiune=caii|„Nu știu. Ceva vine noaptea pe la gardul cailor. Câinii latră, apoi tac de tot, și asta mă sperie mai tare. Dacă aveți ochi buni, veniți după ce se întunecă.”|
+optiune=grajdar_dupa_dar|Cum îl ținem pe Zăbavă?||semn=zabava||„Pe drum bun nu-l mânați, că merge singur. Prin pădure lăsați-l să-și aleagă locul copitei. Și seara, întâi apa lui, pe urmă a voastră.”|grajdar_dupa_dar
+optiune=grajdar_dupa_dar|La revedere.||||
 discutie=grajdar|grajdar|fara=misiune:caii|Bătrânul Odo|Bătrânul Odo, grăjdarul, perie un cal murg, fără grabă. „Caii regelui sunt cei mai buni de pe drumul mare. Dar de câteva nopți nu se mai liniștesc deloc.”
 optiune=grajdar|Ce îi sperie?|||misiune=caii|„Nu știu. Ceva vine noaptea pe la gardul cailor. Câinii latră, apoi tac de tot, și asta mă sperie mai tare. Dacă aveți ochi buni, veniți după ce se întunecă.”|
 optiune=grajdar|La revedere.||||
 discutie=grajdar_caii|grajdar|semn=urme_vazute;fara=caii_gata|Bătrânul Odo|„Ați fost la gard? Ce-ați văzut?”
-optiune=grajdar_caii|(Îi spunem de urme și de săgeată.)|||semn=caii_gata;ratii=+4;monede=+10|Bătrânul Odo pălește. „Iscoade. Atunci n-au fost lupii.” Ne dă un sac cu merinde de drum și câteva monede din cutia grajdului. „Să nu stați pe drumul mare noaptea.”|
+optiune=grajdar_caii|(Îi spunem de urme și de săgeată.)|||semn=caii_gata,sa_ovaz;ratii=+4;monede=+10;primiti=un sac de ovăz, de prins la șa|Bătrânul Odo pălește. „Iscoade. Atunci n-au fost lupii.” Ne dă merinde de drum, câteva monede din cutia grajdului și un sac de ovăz. „Se prinde la șa. Și noaptea să nu stați pe drumul mare.”|
 discutie=grajdar_asteapta|grajdar|semn=misiune:caii;fara=urme_vazute|Bătrânul Odo|„Veniți după ce se întunecă, la gardul cailor. Și nu faceți zgomot.”
 optiune=grajdar_asteapta|La revedere.||||
 discutie=grajdar_dupa|grajdar||Bătrânul Odo|Bătrânul Odo dă din cap, mai mult pentru el. „Caii s-au mai liniștit. Dar eu nu.”
-optiune=grajdar_dupa|Cum e calul nostru?||semn=animale||„E un murg răbdător. Nu se sperie de foc și nu fuge de lupi. Aveți grijă de copitele lui.”|
+optiune=grajdar_dupa|Cum îl ținem pe Zăbavă?||semn=zabava||„Pe drum bun nu-l mânați, că merge singur. Prin pădure lăsați-l să-și aleagă locul copitei. Și seara, întâi apa lui, pe urmă a voastră.”|
 optiune=grajdar_dupa|La revedere.||||
 
 # ---- Țarcul cailor, noaptea (misiunea grăjdarului) ----
@@ -56,22 +53,6 @@ optiune=gard_cai|(Finn se strecoară după urme.)|Finn||ore=1;semn=urme_vazute|F
 optiune=gard_cai|Pleacă||||
 discutie=gard_cai_zi|gard_cai||Gardul cailor|Caii sunt liniștiți. Pe lângă gard, pământul e bătătorit, iar în noroiul de la colț sunt urme vechi, șterse de ploaie.
 optiune=gard_cai_zi|Pleacă||||
-
-# ---- Crescătoarea, la țarcul zimbracilor ----
-# (până nu ne dă boierul zimbracul, Frida n-are de unde să știe că plecăm cu el)
-discutie=crescatoare_inainte|crescatoare|fara=animale|Frida|Frida, crescătoarea de zimbraci, aruncă grăunțe în iarbă și ne măsoară din ochi, peste gard. „Dacă ați venit după vreunul, nu la mine se cere. Vorbiți cu boierul Dobromir, la conac.”
-optiune=crescatoare_inainte|La revedere.||||
-discutie=crescatoare|crescatoare|fara=misiune:zimbracul|Frida|Frida, crescătoarea de zimbraci, ne privește peste gard, cu găleata de grăunțe pe braț. „Voi sunteți cei care pleacă cu zimbracul cel tânăr?” Ochii i se umplu de lacrimi. „Era promis orcilor. La primăvară vin după el.”
-optiune=crescatoare|Ce se întâmplă când vin?|||misiune=zimbracul|„Dacă lipsește unul, iau doi. Sau mai rău.” Strânge găleata la piept. „Boierul știe. Întrebați-l pe el.”|
-optiune=crescatoare|Cum e să călărești un zimbrac?||||„Ca pe un deal care respiră. Stați amândoi în aceeași șa, unul în spatele celuilalt, și nu-l trageți de coamă: nu-i place.”|crescatoare
-optiune=crescatoare|La revedere.||||
-discutie=crescatoare_bir|crescatoare|semn=stiu_birul;fara=zimbracul_gata|Frida|„Ați vorbit cu boierul?”
-optiune=crescatoare_bir|Altarisul o să afle și de voi. Promit.|||semn=zimbracul_gata|„Să afle, atunci. Și să trimită oameni, nu scrisori.”|
-optiune=crescatoare_bir|(Îi dăm 15 monede, pentru necazul lor.)||monede=15|monede=-15;semn=zimbracul_gata|Nu vrea să le ia. Apoi le ia. „Pentru fân, la iarnă.”|
-discutie=crescatoare_asteapta|crescatoare|semn=misiune:zimbracul;fara=stiu_birul|Frida|„Întrebați-l pe boier. El știe cât ne costă.”
-optiune=crescatoare_asteapta|La revedere.||||
-discutie=crescatoare_dupa|crescatoare||Frida|„Aveți grijă de el. Mănâncă orice, dar iubește merele. Și noaptea vrea să stea lângă foc, ca un câine mare.”
-optiune=crescatoare_dupa|La revedere.||||
 
 # ---- Arcașa, la casa mesagerilor ----
 # (de la 19 la 22 stă în sala hanului, lângă vatră)
@@ -134,17 +115,11 @@ optiune=banca|(Așteptăm până dimineața, la 7.)||ora=18-7|asteapta=7|Stăm �
 optiune=banca|Pleacă||||
 
 # ---- Cu ce chip spune fiecare (25 decembrie 2026; propus de Claude) ----
-chip=boier_dupa|trist
-chip=boier_dupa|trist|Zimbracul era promis orcilor?
-chip=boier_dupa|suparat|Ce bir le dați orcilor?
 chip=grajdar|trist|Ce îi sperie?
+chip=grajdar_dupa_dar|trist|Ce îi sperie?
 chip=grajdar_la_masa|trist|Ce îi sperie?
 chip=grajdar_caii|trist|(Îi spunem de urme și de săgeată.)
 chip=grajdar_dupa|trist
-chip=crescatoare|trist
-chip=crescatoare|trist|Ce se întâmplă când vin?
-chip=crescatoare_bir|trist|(Îi dăm 15 monede, pentru necazul lor.)
-chip=crescatoare_asteapta|trist
 chip=arcasa|trist
 chip=arcasa_la_vatra|trist
 chip=arcasa_afla|speriat

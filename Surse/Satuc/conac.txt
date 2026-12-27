@@ -4,8 +4,8 @@
 # Surse/Satuc/vechi2/). Formatul: Surse/Baum/taverna.txt.
 fundal=Surse/Satuc/zone/conac.png|Surse/Satuc/zone/conac_noapte.png
 
-# Dobromir, pe alee, în fața treptelor (etapa 4). Când intră pachetul c5 (darul boierului), 20 devine 21
-personaj=boier|Surse/Satuc/oameni/boier_trepte.png|0.475|0.842|0.172|8|20
+# Dobromir, pe alee, în fața treptelor (etapa 4)
+personaj=boier|Surse/Satuc/oameni/boier_trepte.png|0.475|0.842|0.172|8|21
 umbra_om=boier|0.4740|0.8370|0.0560|0.42
 vorbeste=boier|Boierul Dobromir|boier
 cer=430

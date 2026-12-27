@@ -52,6 +52,7 @@ namespace FangsHonor.Sat
                 .Where(x => x.loc != null).OrderBy(x => x.loc.rand).ToList();
             if (cine.Count == 0) return false;
 
+            Animalele(scena, teren);   // (under all of the people: TaberaNoptii.Animale.cs)
             bool foc = false;
             foreach (var (m, o, loc) in cine)
             {
@@ -124,6 +125,7 @@ namespace FangsHonor.Sat
         {
             m_AuDimineata = true;
             m_DimineataUda = m_Zorii != null ? m_Zorii.sprite.name.Contains("_ploaie") : m_Ploua;
+            if (m_DimineataUda && !m_Ploua) AnimaleleUde();
             foreach (var o in m_LaFoc)
             {
                 var s = m_DimineataUda ? o.om.salteaDimineataPloaie : o.om.salteaDimineata;
@@ -173,6 +175,7 @@ namespace FangsHonor.Sat
                 if (o.doarme != null) o.doarme.color = new Color(c.r, c.g, c.b, doarme ? inca : 0f);
                 if (o.dimineata != null) o.dimineata.color = new Color(zori.r, zori.g, zori.b, Mathf.Clamp01(schimb));
             }
+            ArataAnimalele(foc, ton, culcat);
             if (m_Trepied != null) m_Trepied.color = new Color(1f, 1f, 1f, foc);
             m_Cerc.color = new Color(0.02f, 0.02f, 0.05f, 0.42f * foc * (m_Ploua ? 0.6f : 1f));
         }
