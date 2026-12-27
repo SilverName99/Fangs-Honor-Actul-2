@@ -3,7 +3,7 @@ from fin import *
 from PIL import ImageDraw,ImageFont,ImageFilter,ImageEnhance
 from camp import camp
 FT=ImageFont.truetype("C:/Windows/Fonts/georgia.ttf",30); FB=ImageFont.truetype("C:/Windows/Fonts/georgiab.ttf",44)
-N={"Salamazdra":[("Idle",1,"stă"),("Scuipat",1.08,"Scuipatul"),("Coada",1.33,"Coada"),("Lovit",1.38,"lovită"),("Ferit",.92,"se ferește"),("Cazut",.85,"căzută")],
+N={"Salamazdra":[("Idle",1,"stă"),("Scuipat",1.08,"Scuipatul"),("Coada",1.15,"Coada"),("Lovit",1.38,"lovită"),("Ferit",.92,"se ferește"),("Cazut",.85,"căzută")],
    "Pietros":[("Idle",1,"stă"),("Izbitura",.92,"Izbitura"),("Ridicat",1.5,"Bate pământul"),("Lovit",1.06,"lovit"),("Ferit",1.0,"se ferește"),("Cazut",.80,"căzut")]}
 op=lambda b,p:Image.open(F+f"poze/{b}_{p}.png").convert("RGBA")
 def foaie():

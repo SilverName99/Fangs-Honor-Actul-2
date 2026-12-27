@@ -72,3 +72,23 @@ python Tools/img/crop_alpha.py Surse/Lup/lup_lovit_mare.png Assets/Art/Lovituri/
 python Tools/img/crop_alpha.py Surse/Lup/lup_atac_intreg.png Assets/Art/Lovituri/Lup_Atac.png --height 1145 --margin 0 --threshold 30
 python Tools/img/crop_alpha.py Surse/Lup/lup_lovit_intreg.png Assets/Art/Lovituri/Lup_Lovit.png --height 1575 --margin 0 --threshold 30
 ```
+
+## Se ferește și căzut (27 decembrie 2026)
+
+Cerute de autor: până atunci, când o lovitură îl rata, lupul se vedea ca lovit, iar căzut doar se stingea. GPT Image 2.6, calitate high, 2K, fundal transparent, 2 credite fiecare (27 decembrie 2026). Referințele, pe gri, în ordine: `lup_idle.png`, atacul și „lovit” din joc.
+
+- `lup_ferit_gen.png` (2048×1360), păstrat din prima. Pe câmp e 0,86 din el în picioare (potrivit după cap: bot, ochi, colț).
+
+> Images 1, 2 and 3 are the same grey wolf from one hand-painted story game: standing, leaping, and just struck. Paint exactly this wolf once more, in a NEW pose, as if by the same painter: the same thick grey fur with cream and tan, the same dark back and dark markings on the muzzle, the same amber eyes, the same size and shape of head, ears, paws and bushy tail, the same strong build, the same semi-realistic painted rendering with crisp fine fur, the same warm light from the viewer's left with a darker right side.
+>
+> POSE, dodging a blow that comes from the left: he ducks under it and slips back, facing LEFT, seen from the side. The whole body is low and drawn back to the right like a spring: the belly a hand above the ground, the haunches gathered under him on the right with the knees deeply bent and the hocks close to the ground, the front legs bent at the elbows with both paws planted well forward to the left, holding him back. The neck is pulled in, the head is low and turned a little aside, as if something had just passed over his ears; the ears are flat, the lips lifted off the teeth in a growl, the jaws almost closed, the eyes fixed on the enemy at the left. The bushy tail swings out behind him on the right for balance. A quick, living movement of a wild animal, not a dog lying down, not a playful bow.
+>
+> LEGS: exactly four, each one easy to follow from the body to the paw. The near front leg comes from the near shoulder; the far front leg is seen beyond it, a little further left and darker; the near hind leg comes from the hip, with a clear knee and hock; the far hind leg is seen beyond it, darker. All four paws rest on the same unseen level ground. Correct wolf anatomy. One tail.
+>
+> FRAMING: the whole wolf from the nose to the tip of the tail inside the frame, nothing cut off, a little empty space all around. Transparent background, nothing else: no ground, no shadow on the ground, no dust, no effects, no blood, no text.
+
+- `lup_cazut_gen.png` (2048×1152), păstrat din prima: culcat pe o parte, cu labele spre noi. Pe câmp, 0,7. Începutul și LEGS/FRAMING ca mai sus; POSE:
+
+> POSE, defeated: he lies fallen on his side on unseen level ground, seen from the side, the head to the LEFT, the tail to the RIGHT, the back away from us at the top, the belly and all four legs toward us at the bottom. The cheek rests on the ground, the eye is closed, the jaws are a little open with the tip of the tongue out, the ears are slack. The whole body is heavy and loose, the fur of the back ruffled, the tail limp on the ground. Quiet and sad, a tired animal: no blood, no wound. LEGS: exactly four: the two front legs come from the chest side by side and lie loosely toward the lower left, bent at the wrists, one a little in front of the other; the two hind legs come from the hips side by side and lie loosely toward the lower right, with clear knees and hocks, one a little in front of the other. Between the front pair and the hind pair the pale belly is seen, with no leg on it.
+
+Finisarea: `python Surse/Fiare/unelte_B/ceilalti.py` scrie `lup_ferit.png` și `lup_cazut.png`; în joc, `Assets/Art/Lovituri/Lup_Ferit.png` și `Lup_Cazut.png`.

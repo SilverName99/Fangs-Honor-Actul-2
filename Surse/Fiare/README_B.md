@@ -13,7 +13,7 @@ Făcute pe 24 decembrie 2026, după ideile alese de autor. Imaginile stau doar p
 
 | Fiara | Stat | fapta 1 | fapta 2 | Lovit | Ferit | Cazut |
 |---|---|---|---|---|---|---|
-| Sălămâzdra | 1 | Scuipat 1,08 | Coada 1,33 | 1,38 | 0,92 | 0,85 |
+| Sălămâzdra | 1 | Scuipat 1,08 | Coada 1,15 (desenul nou; cel vechi, 1,33) | 1,38 | 0,92 | 0,85 |
 | Pietrosul | 1 | Izbitura 0,92 | Ridicat 1,50 | 1,06 | 1,00 | 0,80 |
 
 - Unde capul e mai aproape sau mai departe de noi decât trupul (Coada, Izbitura, Ridicat, Lovit și Ferit ale Pietrosului), numărul stă între cap și trup.
@@ -142,7 +142,7 @@ Referințele, în ordine: 1. B_salamazdra_stat_1.png; 2. B_pietros_stat_1.png; 3
 
 ### 7. `generate/B_salamazdra_foaie_2.png` (2048x2048)
 
-păstrat: `Salamazdra_Scuipat`, `Salamazdra_Coada`.
+păstrat: `Salamazdra_Scuipat`. (`Salamazdra_Coada` de aici a fost în joc până pe 27 decembrie: autorul a văzut că picioarele nu ieșiseră bine, două erau lipite la mijlocul trupului; cea nouă, la 9.)
 
 Referințele, în ordine: 1. B_salamazdra_stat_1.png; 2. B_salamazdra_foaie_1.png.
 
@@ -171,3 +171,23 @@ Referințele, în ordine: 1. B_pietros_stat_1.png; 2. B_pietros_foaie_1.png.
 > BOTTOM HALF, just struck: a heavy blow from the left has broken one plate of his shoulder. He staggers back to the right, front end lifted, one front foot off the ground, the head thrown up and turned away from the blow, eye wide and white-rimmed, mouth open in a short bellow, ears flat back. The lower big plate on the shoulder is split by a jagged crack: half of it still sits in the hide, the other half flies off to the left as a thick irregular slab with banded layers and ragged broken edges, tumbling among splinters and crumbs. Where it sat, the bare wrinkled pink-brown skin is seen, in an empty socket with a rim of folded hide.
 >
 > Each figure complete, nothing cut off, nothing touching the edge, clear empty space between the two. Transparent background, nothing else: no ground, no shadow on the ground, no text.
+
+### 9. `generate/B_salamazdra_coada_3b.png` (2048x1152)
+
+păstrat: `Salamazdra_Coada`, cea nouă, **aleasă de autor** dintre două, făcute deodată (27 decembrie 2026: „Imi place mai mult”): coada ridicată, cu noroiul sărind pe dedesubt, și gulerul de glande mai des. Prima, cu coada jos, e `B_salamazdra_coada_3.png`, nefolosită; desenul de dinainte, în `poze/vechi_coada/`.
+
+Referințele, în ordine: 1. `Salamazdra_Stat`, pe gri; 2. același desen, întors în oglindă: de acolo vin trupul și picioarele. (La prima încercare era și a treia, `Salamazdra_Coada` cea veche.)
+
+> Image 1 is the animal: a giant fire salamander from a hand-painted story game. Image 2 is the same picture turned the other way round: this is exactly how her body and her FOUR LEGS stand in the new picture.
+>
+> Paint exactly the animal of image 1 once, large: the same broad flat head and rounded blunt snout, the same folded throat, the same dense collar of dark wet pebble-like glands behind the eye and down the neck, the same SMOOTH wet glossy black skin (no scales, no knitted texture), the same large irregular dull ochre-yellow blotches with rust edges, blunt soft fingers without claws, thick tapering tail, dark gold eye with a round pupil, the same crisp painting.
+>
+> The new picture keeps the body, the belly and the four legs of image 2 as they are, seen from the side, facing RIGHT. Only two things change.
+> 1. THE TAIL strikes. From the hips it lashes out low and far to the LEFT, as long as the body, thick at the root and tapering, swung in one long tense curve like a whip, the tip flicking up. Where it cuts through the wet ground it throws up a low spray of muddy brown water to the left: long strings and drops of different sizes, a torn thin sheet with ragged edges, a few small wet clods, two autumn leaves.
+> 2. THE HEAD looks back. The neck bends round in a strong supple curve above the shoulders, and the head looks over her own back to the LEFT, at the enemy she strikes, mouth shut, wary and cold.
+>
+> LEGS, the most important thing in this picture: exactly four. The two hind legs stand together under the hips, right beside the root of the tail: the near one in front, the far one beyond it, darker. The two front legs stand together under the shoulders, right below the neck: the near one in front, the far one beyond it, darker. Between the hind pair and the front pair there is a long bare belly with no leg at all. They are short, strong and splayed like those of a crocodile, with clear elbows and knees; all four feet are flat on the same unseen level ground, and she leans her weight on them against the swing of the tail. Correct salamander anatomy, one tail.
+>
+> LIGHT: warm, from the viewer's LEFT, with a darker right side, as in image 1, not turned round as in image 2.
+>
+> FRAMING: the whole animal from the tip of the tail to the chest inside the frame, nothing cut off, a little empty space all around. Transparent background, nothing else: no ground, no shadow on the ground, no puddle, no text.

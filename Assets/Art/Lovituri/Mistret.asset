@@ -32,13 +32,13 @@ MonoBehaviour:
     piept: {x: 0.37679666, y: 0.28977746}
   ferit:
     direct: {fileID: 0}
-    cale: 
+    cale: LaCerere/Lovituri/Mistret_Ferit
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
-    piept: {x: 0, y: 0}
+    parte: 1.07
+    piept: {x: 0.54729617, y: 0.31962729}
   stat:
     direct: {fileID: 0}
     cale: 
@@ -50,13 +50,13 @@ MonoBehaviour:
     piept: {x: 0, y: 0}
   cazut:
     direct: {fileID: 0}
-    cale: 
+    cale: LaCerere/Lovituri/Mistret_Cazut
     taiatJos: 0
     taiatSus: 0
     taiatStanga: 0
     taiatDreapta: 0
-    parte: 0
-    piept: {x: 0, y: 0}
+    parte: 0.78
+    piept: {x: 0.47624058, y: 0.32766357}
   cazutProvizoriu: 0
   parte: 1.16
   inaltimeMaxima: 0.75

@@ -49,3 +49,21 @@ $U --file Tools/unity/RigBuilder.cs --entry RigBuilder.Variant --args "[\"$R/Mis
 - Fișa: `Surse/luptatori.txt` (cifre propuse de Claude și o singură abilitate, Colții; **de hotărât** de autor).
 - Imaginile de lovitură: pozele de atac și lovit din Actul 1 (`mistret_atac_act1.png`, `mistret_lovit_act1.png`), puse pe aceeași pânză cu `Tools/img/lovituri_act1.py` (vezi `Surse/lovituri.txt`). Se generează din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului.
 - Fața: din poza lui de luptă din Actul 1, ca la lup (`Tools/img/pregateste_interfata.py`). Mistrețul privește spre stânga, ca toți inamicii.
+
+## Se ferește și căzut (27 decembrie 2026)
+
+Cerute de autor, odată cu ale lupului cenușiu. GPT Image 2.6, calitate high, 2K, fundal transparent, 2 credite fiecare (27 decembrie 2026). Referințele, pe gri, în ordine: `mistret_idle.png`, atacul și „lovit” din joc. Amândouă păstrate din prima.
+
+- `mistret_ferit_gen.png` (2048×1360): se oprește din fugă și se trage înapoi. Pe câmp, 1,07 din el în picioare (potrivit după cap: rât, ochi, colțul mare).
+
+> Images 1, 2 and 3 are the same big wild boar from one hand-painted story game: standing, charging, and just struck. Paint exactly this boar once more, in a NEW pose, as if by the same painter: the same shaggy red-brown bristly fur with the high ridge of bristles on the shoulders, the same long scarred snout, the same four big curved ivory tusks as in image 1, the same small angry eyes, the same ears, dark hooves and short tufted tail, the same massive build with heavy shoulders and lighter hips, the same semi-realistic painted rendering with crisp fine detail, the same warm light from the viewer's left with a darker right side.
+>
+> POSE, dodging a blow that comes from the left: a heavy animal, but fast. He stops dead and shies back from it, facing LEFT, seen from the side. The forequarters are drawn back and low, both front hooves are planted forward to the left and skid, the hind legs are bent deep under him on the right and take the weight, the hips lower than the shoulders. The great head is swung down and a little aside, close to the chest, out of reach, the tusks still turned to the left, the mouth shut, the eye watching the enemy at the left, the ears flat back. The bristles of the back stand up, the tail is lifted. Two or three small crumbs of earth spring up right at the front hooves, nothing more.
+>
+> LEGS: exactly four, each one easy to follow from the body to the hoof. The near front leg comes from the near shoulder; the far front leg is seen beyond it, a little further left and darker; the near hind leg comes from the hip, with a clear knee and hock; the far hind leg is seen beyond it, darker. All four hooves are cloven and rest on the same unseen level ground. Correct boar anatomy. One tail.
+>
+> FRAMING: the whole boar from the snout to the tail inside the frame, nothing cut off, a little empty space all around. Transparent background, nothing else: no ground, no shadow on the ground, no dust cloud, no blood, no text.
+
+- `mistret_cazut_gen.png` (2048×1152): culcat pe o parte, cu picioarele spre noi. Pe câmp, 0,78. POSE și LEGS ca la lupul căzut (`Surse/Lup/README.md`), cu: *The great head lies heavy on the ground, the snout to the left, the tusks clear against it, the eye closed, the mouth a little open with the tip of the tongue out, the ears slack. The whole body is heavy and loose, a big mound of ruffled bristles, the tail limp.*
+
+Finisarea: `python Surse/Fiare/unelte_B/ceilalti.py` scrie `mistret_ferit.png` și `mistret_cazut.png`; în joc, `Assets/Art/Lovituri/Mistret_Ferit.png` și `Mistret_Cazut.png`.

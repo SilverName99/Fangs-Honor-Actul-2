@@ -11,7 +11,8 @@
 # 2026): Vale împungând și lovit, lupul atacând și lovit; în Surse, *_intreg.png.
 # Vale ferindu-se (autorul, ChatGPT, 13 decembrie 2026; Surse/Vale/vale_ferit.png), potrivit după cap ca imaginile abilităților.
 lovituri=Assets/Art/Lovituri/Vale.asset|Assets/Art/Lovituri/Vale_Impunsatura.png|Assets/Art/Lovituri/Vale_Lovit.png|0.95|0.45|0.95|Assets/Art/Lovituri/Vale_Ferit.png|1.09|Assets/Art/Lovituri/Vale_Stat.png|1|Assets/Art/Lovituri/Vale_Cazut.png|0.36|0
-lovituri=Assets/Art/Lovituri/Lup.asset|Assets/Art/Lovituri/Lup_Atac.png|Assets/Art/Lovituri/Lup_Lovit.png|0.7|0.52|1.15
+# Lupul cenușiu ferindu-se și căzut (cerute de autor, 27 decembrie 2026; Surse/Lup/README.md), potrivite după cap.
+lovituri=Assets/Art/Lovituri/Lup.asset|Assets/Art/Lovituri/Lup_Atac.png|Assets/Art/Lovituri/Lup_Lovit.png|0.7|0.52|1.15|Assets/Art/Lovituri/Lup_Ferit.png|0.86|-|0|Assets/Art/Lovituri/Lup_Cazut.png|0.7|0
 
 # Ceilalți luptători (13 decembrie 2026): imagini PROVIZORII, pozele de atac și lovit din Actul 1 (Surse/<Nume>/*_act1.png),
 # până le generăm din nou, întregi, după ce autorul le aprobă pe cele ale lui Vale și ale lupului. Fiecare e pusă pe o pânză
@@ -25,7 +26,8 @@ lovituri=Assets/Art/Lovituri/Bram.asset|Assets/Art/Lovituri/Bram_LovituraDeTopor
 lovituri=Assets/Art/Lovituri/Kaia.asset|Assets/Art/Lovituri/Kaia_Atac.png|Assets/Art/Lovituri/Kaia_Lovit.png|0.95|0.45|1.01|-|0|Assets/Art/Lovituri/Kaia_Stat.png|1|Assets/Art/Lovituri/Kaia_Cazut.png|0.740|1
 lovituri=Assets/Art/Lovituri/KaiaEmber.asset|Assets/Art/Lovituri/KaiaEmber_Glaive.png|Assets/Art/Lovituri/KaiaEmber_Lovit.png|0.8|0.62|0.98|Assets/Art/Lovituri/KaiaEmber_Ferit.png|1.2|Assets/Art/Lovituri/KaiaEmber_Stat.png|1|Assets/Art/Lovituri/KaiaEmber_Cazut.png|0.58|0
 lovituri=Assets/Art/Lovituri/Finn.asset|Assets/Art/Lovituri/Finn_CutitulAruncat.png|Assets/Art/Lovituri/Finn_Lovit.png|0.95|0.5|1.13|Assets/Art/Lovituri/Finn_Ferit.png|1.13|Assets/Art/Lovituri/Finn_Stat.png|1|Assets/Art/Lovituri/Finn_Cazut.png|0.29|0
-lovituri=Assets/Art/Lovituri/Mistret.asset|Assets/Art/Lovituri/Mistret_Atac.png|Assets/Art/Lovituri/Mistret_Lovit.png|0.75|0.55|1.16
+# Mistrețul ferindu-se și căzut (cerute de autor, 27 decembrie 2026; Surse/Mistret/README.md), potrivite după cap.
+lovituri=Assets/Art/Lovituri/Mistret.asset|Assets/Art/Lovituri/Mistret_Atac.png|Assets/Art/Lovituri/Mistret_Lovit.png|0.75|0.55|1.16|Assets/Art/Lovituri/Mistret_Ferit.png|1.07|-|0|Assets/Art/Lovituri/Mistret_Cazut.png|0.78|0
 # Orcii, întregiți (Claude, 24 decembrie 2026; Surse/Orci/README.md): ferit, în picioare și căzut. „Căzut” e îngenuncheat, ca
 # în desenele autorului; pe câmp, inamicii căzuți se văd așa o clipă, apoi se sting (pasul R2).
 lovituri=Assets/Art/Lovituri/Orc.asset|Assets/Art/Lovituri/Orc_Atac.png|Assets/Art/Lovituri/Orc_Lovit.png|0.95|0.5|1.00|Assets/Art/Lovituri/Orc_Ferit.png|0.91|Assets/Art/Lovituri/Orc_Stat.png|1|Assets/Art/Lovituri/Orc_Cazut.png|0.72|0
