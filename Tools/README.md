@@ -547,7 +547,11 @@ Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul d
 - butoanele pătrate ale casei (și imaginea lor sub mouse), iconițele lor, plăcuța lui „Înapoi”, ochiul dialogului;
 - panoul mic (`ui_panou`) și butoanele lui;
 - din ecranul inventarului: foaia și desenele locurilor goale (`ui_slot_*`; fundalul, semnul și căsuțele nu mai sunt folosite);
-- cartea; meniul de pornire și cel din joc (și piesele lor făcute pentru Actul 2, din `Surse/Revizie25dec/meniu`).
+- cartea; meniul de pornire și cel din joc (și piesele lor făcute pentru Actul 2, din `Surse/Revizie25dec/meniu`). După el se rulează `cartea_cronicii.py`, care mută puțin harta de pe masa meniului.
+
+`cartea_cronicii.py` face piesele cărții de la „Joc nou”, în `Assets/Resources/Cartea` (foile, harta pe două foi, semnele de carte), și masa meniului (`Surse/Interfata/README.md`). Importul îl face `Tools/unity/MeniuBuilder.cs`.
+
+`calendar.py` pune în `Assets/Resources/Calendar` calendarul de sub ceas (pozele, desenele lunilor, textele, săgețile și rombul), din `Surse/Interfata/calendar`; importul îl face `Tools/unity/CalendarBuilder.cs`.
 
 Le citește `Assets/Scripts/Interfata/FonturiActul1.cs`. Autorul a dat voie (20 decembrie 2026).
 

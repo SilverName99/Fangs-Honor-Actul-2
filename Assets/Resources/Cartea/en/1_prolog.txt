@@ -1,0 +1,194 @@
+# Act 1's prologue (data/prolog.json), unchanged.
+titlu=Prologue
+
+parte=The Otherworlds
+
+On a clear evening, the sky over Aldaria is full of life. Birds flock back to the forests, hearth smoke rises straight up from the chimneys and the first stars start to kindle. Somewhere in the distance a dog barks, somewhere closer a late cart creaks. Something about all this is soothing. Peaceful, even.
+
+Aldaria is the world we know. Humans, elves, Huranii and other kinds of beasts. Beasts of all sizes, shapes and forms. Cities and villages, roads and rivers, harvests and winters, ballads and wars, steel and magic.
+
+But there are some beasts not found here. Tall and large, winged, with many scales. Almost impenetrable. By normal means, in any case… Most people live their whole lives without ever seeing one, though everyone has heard of them.
+
+Dragons are not from here. They live in worlds of their own, one for each kind. You will find those worlds neither in the sky nor at the ends of the earth. They lie beyond our world, like a chamber behind a door you have never opened. As in fairy tales, people call them the Otherworlds.
+
+Fables passed down through generations say that the world has no end. Some curious children may ask where the dragons fly, what one eats, how a beast can conjure spells and bring some unfortunate fool from death’s door, struck down by an arrow, back on his feet with just a simple breath… The elders nod and point their chins toward the dark. The fire crackles, and the children gaze long into the night, as if they could see that far.
+
+The old chronicles tell more. There are five primordial dragons, each with one of the five powers of nature: water, fire, earth, air, and death. Each primordial has a world of its own. And each world has, somewhere in Aldaria, a gate. A magical portal, some may say.
+
+Such a gate is hard to open, and it opens only under the hand of a very powerful mage. But even open, it is no road for just anyone. Only those with the gift of dragons pass through it.
+
+The others… die.
+
+And whoever passes through never comes back the way they left. You do not leave the world of dragons unless bonded with one.
+
+No two who have crossed tell the same story. Each world beyond a gate is a world of its own, as different from the others as fire is from air. And no path is the same, no lesson to be learned beforehand. Some were tested for days, others were chosen at a single glance. Some had to fight, others only had to wait. The bond is a meeting between one human and one dragon, and no two meetings are alike.
+
+Those who come back speak little of it. But from then on, they are never alone.
+
+Of the five gates, humans know of only two. Where the other three are, no human knows, and no one can say for certain what lies beyond them.
+
+It was not humans who found the first of the two.
+
+parte=The First Gate
+
+Some two thousand years ago, the wood elves found the first portal, the gate of air. It stands deep in their forest, where daylight barely reaches the roots of the trees. The road to it is long and twisting, and only elves know how to walk it. Safely, that is.
+
+They told no one. For a long time, no one beyond their borders knew what they guarded.
+
+Then, one day, elves and humans clashed in battle. They fought over the forest itself. The humans were many and hungry for land, and year after year their axes bit deeper into the elven woods. At last, a whole human army marched in under the trees, toward the heart of the forest, where no human had ever set foot before. They marched right toward the gate of air, though they did not know it at the time. The elves could give up a border, maybe a river, or even an entire forest for the right reasons. But giving up the power of the portal was not on that list. What the humans remember of that day is the sky.
+
+It was clear to the horizon. And then came a clap of thunder.
+
+The air turned cold. The smell of rain quickly followed, though no rain fell. Above the elves, a shadow rose. It looked like a forest that had taken flight. Its scales were like the bark of old trees, and leaves grew between them. Its wings were like green and brown cloth stretched over bones as thin as branches, and its twisted horns resembled boughs. When it beat its wings, it rustled like deep woods in the wind.
+
+The humans raised their eyes. Terrified, they dropped their spears… their swords… their hope. The elves did not look up. They knew.
+
+It was Karzor, the primordial dragon of air, the first dragon humans had ever seen. On his back, no bigger than a bird at the top of an oak, sat the pride of the wood elves: the first ever to bond with him.
+
+Then lightning fell. Out of the cloudless sky came one bolt, then another, then so many that no one kept count. White lights shone even through closed eyelids, and where they struck, the ground was left burnt and smoking.
+
+When the thunder fell silent, the battle was over. The humans who could still walk fled back the way they had come, and no human army has entered so deep into the elven woods since.
+
+To this day, the gate of air belongs to the elves. What humans know of the world of air is only hearsay: mountains that float, white dragons hard to tell from clouds.
+
+No human has ever forgotten the day they first raised their eyes to a dragon. How could they?
+
+parte=The Fire of Humankind
+
+Almost five hundred years later, humans, too, found a gate: the gate of fire. It was the king of those days who sent out the expedition that came upon it, an aging king who wanted, before he died, to see his people stand as tall as the elves.
+
+But finding a gate is not the same as opening it. Each gate opens in its own way, as each lock has its own key, and it took the human mages long years to find the key to this one. The aging king did not live to see it. By the time the gate of fire first opened, his son wore the crown.
+
+Humans have guarded it ever since.
+
+The riders who have passed through it tell of a world almost like ours, only scorched. The grass is black, the stone is warm underfoot, and the wind smells of ash. Across its sky fly red, orange and golden dragons, like sparks above a bonfire.
+
+A long apprenticeship followed, lasting another thousand years or so. Slowly, humans worked out what the gates are, how they open, and who can pass through them. The lessons were paid for in lives.
+
+They learned that the gift of dragons sleeps within a person, like a seed beneath the snow, until the age of twenty-six. Only then does it awaken, and the awakening may be lesser or greater.
+
+With the lesser awakening, you speak with dragons and learn things from them that are hidden from other humans. A bond can be formed with a weaker dragon, but your years remain the same.
+
+The greater awakening comes as rarely as striking gold while digging a well. Whoever has it can bond with a primordial. Bonded with one, a human lives to be about three hundred years old.
+
+The bond braids you together, you and the dragon, like two strands of a rope. You ride the dragon, the two of you fight together, and you speak mind to mind at any hour. It teaches you an incantation. With that incantation, you open a passage through which the dragon is summoned by your side. Its appearance changes to match the race of the one it has bonded with: that is why Karzor looked like the forest of the elves.
+
+It is a bond for life and for death. When the rider dies, the dragon dies. When the dragon dies, the rider dies. Only the primordials are reborn, each in its own world.
+
+In Aldenor, the kingdom of humans, the dragon riders make up the Order of the Flame, which every child has heard stories of. Even now, they have not stopped searching for those who awaken.
+
+parte=The Heart of Light
+
+Two hundred years ago, in the mine of Kor, men were digging for minerals and ores. It was blind work: dust, smoking lamps, pickaxe blows on stone, day after day.
+
+One day, the pickaxe struck not stone but emptiness. Beyond, a great chamber opened out, its walls lost in darkness. The air did not stir at all, and every footstep came back, late, as an echo.
+
+At its center stood a single crystal.
+
+By lamplight, the crystal seemed no more than a clear, cold stone. It was large, but not huge: four men carried it up and out, slowly, their knees trembling under the weight. Outside, at the first ray of sunlight, it filled with light, and power began to flow from it. Those nearby felt it on their skin, like the heat of an open oven, though it did not burn.
+
+That is how the Heart of Light was found.
+
+It was then, too, that the most powerful human mages founded the Circle of Light, to help the Order of the Flame find those who awaken. For a great mage feels awakenings the way you feel eyes on the back of your neck.
+
+Under the sun, the Heart gives birth, very rarely, to small diamond-shaped crystals. Such a crystal greatly strengthens the magic of light, but few ever get to hold one in their hand. That is why the golden diamond is sewn onto banners and hammered onto shields. Even without a crystal, the sign alone gives people confidence and strength in battle.
+
+Like the Order of the Flame, the Circle hides from no one: in every village, however small, a priest-mage serves at the church.
+
+The Heart of Light has remained the greatest magical power of humankind. People speak of it as they speak of the sun: with reverence, and from afar. It is guarded in Altaris, the capital of Aldenor, in the city’s greatest architectural marvel. The great library of Sol.
+
+There, twenty years ago, someone tried to darken its light.
+
+parte=The Old King
+
+In those days, Aldenor still had a king bonded with a dragon.
+
+King Aldric had reigned so long that few still remembered any other. People called him “the old king.” He was both mage and warrior, and his dragon was Ardrax, the primordial of fire. It is said that whenever the king called him, the sky over Altaris turned red, as at sunset. Parents would lift their children onto their shoulders to see him.
+
+Danger came from where no one was expecting it… the Circle of Light.
+
+Arcon was one of its most powerful mages. So powerful that every other mage bowed before him. Even some dragons did. But his thirst for power was never quenched.
+
+He discovered necromancy, the magic forbidden to humans, to elves, to all. And that magic corrupted him slowly, as rust gnaws at iron.
+
+He convened a meeting with the council of the Circle of Light, telling the other mages how he could make the Heart greater, stronger, more powerful than ever! He even asked that the Heart of Light serve necromancy. He was told “no.”
+
+He did not ask again.
+
+One night, the windows of the library kept flaring and going dark, with a light that no longer looked real. The walls cracked with the sound of river ice in spring. People came out into the streets, barefoot, and did not dare go near.
+
+Inside, Arcon was trying to corrupt the Heart by force.
+
+The king was there to protect it. His voice rose like the roar of a lion, so loud that the whole capital heard it:
+
+“You have gone far enough, Arcon. Stop, while there is still time for redemption!”
+
+From inside came a laugh, cold as cellar stone.
+
+“Redemption? I am about to make the Heart greater than it has ever been. Light that never fades, life that never ends! And you would keep it shut away in a library… Pathetic!”
+
+“That is not light, Arcon. It is only death and darkness!”
+
+“Then I’ll make darkness shine brighter than any light!”
+
+“Not while I still draw breath.”
+
+The light in the windows writhed like a candle flame in a draft. All at once it turned white, whiter than day, and passed even through the walls.
+
+Then, silence. So deep you could hear the dust fall.
+
+The old king did what kings do only in cheerful ballads: he gave his life to stop evil. And he did stop him. Both of them died, the king and the mage. At sunrise, the Heart of Light shone as it always had.
+
+Ardrax died with the king. “Where the rider goes, the dragon goes,” people say. But Ardrax is a primordial: he was reborn in the world of fire, without a rider. There is no one left to call him. The sky over Altaris no longer turns red at midday.
+
+For twenty years, mages have been searching for someone with the greater awakening. They have found no one. On the throne sits the king’s son, Cedric. He inherited the crown, ruling with the same determination as his father. But he is past twenty-six, and he never awakened.
+
+parte=The Red Banner
+
+Ten years after the king’s death, the war began.
+
+To the east, beyond the mountains, stretch the Red Steppes. There live the Huranii, divided into tribes. They are larger in stature and stronger than humans, yet gentler, and without magic. From the border, one could sometimes see their tents and the thin smoke of their hearths. They seldom came near, but when they did, they troubled no one.
+
+But those who rose out of the vastness of the steppe were not the Huranii. They were the orcs.
+
+No one had ever seen such creatures before. No chronicle records their name, no ballad sings of their deeds, and their origin remains a mystery.
+
+They call themselves the Blood Skulls and, under the command of Gorvak, their chieftain, they march beneath a red standard, on which rises the image of a skull.
+
+It all started with pillaging small villages and killing innocents at the border of Aldenor. Why exactly, no one knows. Orcs cannot master the magic of light, so the light of humankind would be of no use to them. They rely on a different magic, the magic of nature. The shamans strengthen their troops and call the beasts to their aid.
+
+Those who have faced them always tell it the same way. First you see the red banner with the skull. Then you hear the song of the shamans, drums thick and deep, like a growl rising out of the earth. After that, the beasts come out of the forests or the earth, and the orcs follow, swifter and stronger than they should be.
+
+Ten years of smoke on the horizon and of bells rung in the night. Ten years of carts full of wounded on the roads, and of news that reaches the edges late and half-told. In many homes in Aldenor, the table is set with one plate fewer. The Blood Skulls are gathering their armies toward the capital, the way clouds gather over a field of grain before the hail.
+
+The Order of the Flame still has riders, with dragons smaller than the primordials. But in a war this long and harsh, everything is weighed and rationed: every man, every sack of wheat, every dragon. The riders set out only when the need is great. And a small village, far from everything, is not a great need.
+
+That is how the villages at the edge were left on their own. Not out of malice, but out of calculation. The people there know that dragons exist. They know, too, that the dragons are not coming.
+
+Above them, an empty sky.
+
+parte=Baum
+
+The great road runs through Aldenor like a seam through cloth. It sets out from Altaris and goes on for weeks toward the edge of the kingdom. There, right on the road, lies the village of Baum.
+
+Baum lives mostly off its wheat fields, its cows, and the mill that turns its sails in the wind. At the church rises the village banner, blue, with the golden diamond. As in every village, a priest-mage sent by the Circle of Light serves here too.
+
+It is a secluded village that has stayed far from the wars. No one here has ever seen a dragon. Everything written in these pages is known in Baum only from tales that came down the road.
+
+At the end of the village, in the place the villagers call the Edge, there is an old wooden fence. Beyond it stretches a field, and in the middle of the field stands the great tree. In spring it blooms white.
+
+Last spring, Baum tried to stop the orcs at the great tree. That was all the defense the village had: men whose hands held the scythe more often than the sword.
+
+The tree was in bloom. Twenty-three brave souls fell.
+
+Among them was Edwin Lightfinder. Waiting for him at home were a wife, Miriam, and a son, Vale.
+
+The orcs let the villagers gather their dead. In the graveyard at the Edge, twenty-three new graves were dug.
+
+The day after the battle, the village fell.
+
+Since then, the orcs have spared the people in exchange for a tax paid every week. The wheat here is of more use to them than ashes. They have raised a wall and guard the way out. Along the great road that once brought the tales, the orcs’ carts now carry away the village’s wheat, its iron, and its hides.
+
+On the wall flies the red banner with the skull. The village pays. The village keeps silent. And at the church, the blue banner flies on.
+
+Here the chronicle stops. What follows is not yet history.

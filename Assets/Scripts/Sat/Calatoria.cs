@@ -139,7 +139,6 @@ namespace FangsHonor.Sat
             VorbeleDrumului.DrumNou(p.dinDrum, Mers);
             Plan = p;
             HartaSectorului.DrumulPrivit = null;   // no longer a way to get ready for: the one walked now
-            Misiunile.Prinde(null);                // under the coins, the main road's step again: a side one's is left behind
             Mers = 0f;
             Popas = 0;
             UitaVazute();
@@ -629,15 +628,8 @@ namespace FangsHonor.Sat
             return m.Groups[2].Value == "rați" ? HartaSectorului.PretRatii(cate) : $"−{HartaSectorului.Cate(cate, "monedă", "monede")}{(cate > Grupul.Monede ? $" (ai {Grupul.Monede})" : "")}";
         }
 
-        /// <summary>What an option takes, in numbers (the hours, the rations, the coins), as its price says it: of what it brings,
-        /// only a purchase's.</summary>
-        public static (float ore, int ratii, int monede) Schimba(Optiune o)
-        {
-            var chei = Chei(o.efecte);
-            float N(string k) => chei.TryGetValue(k, out var v) ? Numar(v) : 0f;
-            float ratii = N("ratii"), monede = N("monede");
-            return (Mathf.Max(0f, N("ore")), Mathf.RoundToInt(monede < 0f ? ratii : Mathf.Min(0f, ratii)), Mathf.RoundToInt(Mathf.Min(0f, monede)));
-        }
+        /// <summary>The hours an option takes.</summary>
+        public static float OreleCerute(Optiune o) => Chei(o.efecte).TryGetValue("ore", out var v) ? Mathf.Max(0f, Numar(v)) : 0f;
 
         /// <summary>Does what the option says: the rations, the coins, the wounds; the hours lost and the fight are left to
         /// the caller. Gives each change as a line, good or bad.</summary>
@@ -714,21 +706,15 @@ namespace FangsHonor.Sat
                     case "semn":
                         foreach (var s in kv.Value.Split(',')) Povestea.Pune(s);
                         break;
-                    // whose step is written under the coins: prinde=<a side mission begun>, or prinde=principala (the main
-                    // road's again: the side one is put off)
-                    case "prinde":
-                        Misiunile.Prinde(kv.Value);
-                        break;
                     case "misiune":
                     {
                         string id = kv.Value.Trim();
                         if (!Povestea.Are("misiune:" + id))
                         {
                             Povestea.Pune("misiune:" + id);
-                            // (in a village the news of the step says it, on its parchment, as the talk ends: Sat/VesteaPasului.cs)
+                            // (in a village only the book's button says it, by its light: Sat/LuminaCartii.cs)
                             var m = Misiunile.Cu(id);
                             if (Activa) linii.Add(($"În carte: {(m != null ? m.titlu : id)}", true));
-                            Misiunile.Prinde(id);
                         }
                         break;
                     }

@@ -32,9 +32,7 @@ namespace FangsHonor.Sat
         const float k_Pas = 0.25f;           // how often they are worked out again, in seconds
         const float k_Marime = 84f;
         const float k_SusMin = 178f;         // the picture's pixels: a sign on a tall building stays under the place's name
-
-        const float k_StangaMin = 530f, k_DreaptaMin = 290f;   // the same under the pinned note, and under the clock
-        const float k_Placa = 23f;           // half the height of a way's plate ("Spre pădure")
+        const float k_StangaMin = 215f, k_SubNota = 430f, k_DreaptaMin = 290f;   // the same under the group's faces, under the note of the mission followed, and under the clock
 
         static Color Aur => new Color(1f, 207f / 255f, 74f / 255f);
         static Color Gri => new Color(201f / 255f, 201f / 255f, 201f / 255f);
@@ -192,7 +190,7 @@ namespace FangsHonor.Sat
         void Actualizeaza(VedereSat v)
         {
             int k = 0;
-            // (not on the big maps: there the pinned note and the places' cards say where to)
+            // (not on the big maps)
             if (v.id != "aldenor" && v.GetComponent<HartaSectorului>() == null)
                 foreach (var t in Tinte(v))
                 {
@@ -204,26 +202,14 @@ namespace FangsHonor.Sat
                     // it in its middle
                     bool contur = !string.IsNullOrEmpty(t.vedere) && t.GetComponentInChildren<PolygonCollider2D>() != null && t.vizibila;
                     float wy = contur ? b.center.y : b.max.y;
-                    if (!string.IsNullOrEmpty(t.eticheta))
-                    {
-                        // a way with its name on a plate: the sign stands at the plate's right
-                        Pune(k++, new Vector2(t.etichetaLa.x + t.EtichetaLatime * 0.5f + 28f, t.etichetaLa.y + k_Marime * 0.5f), s);
-                        continue;
-                    }
                     var px = new Vector2((b.center.x + 9.6f) * 100f, (5.4f - wy) * 100f);
                     if (contur) px.y += k_Marime * 0.5f;
                     // a building on the map holds it on its roof: above it, where the houses stand close, it would seem to belong to
                     // the yard behind (the inn at Rast, before the messengers' house)
                     else if (!string.IsNullOrEmpty(t.vedere)) px.y += k_Marime * 0.5f;
-                    // clear of the interface: the name at the top, the group's plates and the pinned note, the clock
-                    px.y = Mathf.Max(px.y, px.x < 340f ? k_StangaMin : px.x > 1230f ? k_DreaptaMin : k_SusMin);
+                    // clear of the interface: the name at the top, the group's faces and the note under them, the clock
+                    px.y = Mathf.Max(px.y, px.x < 340f ? (m_Ui.NotaSeVede ? k_SubNota : k_StangaMin) : px.x > 1230f ? k_DreaptaMin : k_SusMin);
                     px.x = Mathf.Clamp(px.x, 40f, 1880f);
-                    if (px.x >= 340f && px.x < 415f && px.y < 300f) px.x = 415f;   // beside the rations' plate, not on its end
-                    // under the plate of a way behind the building, not over its name (the tavern, before "Spre pădure")
-                    foreach (var p in Tinte(v))
-                        if (p.EtichetaLatime > 0f && p.isActiveAndEnabled && Mathf.Abs(px.x - p.etichetaLa.x) < p.EtichetaLatime * 0.5f + 22f
-                            && px.y - 86f < p.etichetaLa.y + k_Placa && px.y - 16f > p.etichetaLa.y - k_Placa)
-                            px.y = p.etichetaLa.y + k_Placa + 88f;
                     Pune(k++, px, s);
                 }
             for (int i = k; i < m_Semne.Count; i++) m_Semne[i].rt.gameObject.SetActive(false);

@@ -667,33 +667,8 @@ namespace FangsHonor.Sat
 
         static string Culoare(Color c) => ColorUtility.ToHtmlStringRGB(c);
 
-        /// <summary>The short card under the mouse: how far a place is, or that the group is there.</summary>
-        public string FisaScurta(TintaSat t)
-        {
-            var l = t != null ? Gaseste(t.loc) : null;
-            return l != null ? FisaScurta(l) : null;
-        }
-
-        string FisaScurta(Loc l)
-        {
-            if (l == Aici)
-            {
-                if (BarieraLa(l) != null) return "Ești aici. Un clic: garnizoana.";
-                return $"Ești aici. {(Gol(l) ? k_Gol + " " : "")}Un clic: {(string.IsNullOrEmpty(l.vedere) ? "tabăra" : "intri")}.";
-            }
-            var p = Planifica(l);
-            if (p == null) return $"<color=#{Culoare(Stins)}><i>Nu e drum până acolo.</i></color>";
-            // beyond the garrison's bridge: the two ways there, side by side (seen from its near side)
-            var ocolita = BarieraLa(l) == null ? OcolesteBariera(l) : null;
-            var prin = ocolita != null && !DeDincolo(ocolita) ? Planifica(l, ocolita) : null;
-            if (prin != null)
-                return $"Pe la pod: {Durata(prin.sosire - prin.pornire)}\nPe ocoliș: {Durata(p.sosire - p.pornire)}\n<size=85%>Un clic: cele două drumuri.</size>";
-            string s = $"{Durata(p.sosire - p.pornire)} de drum";
-            if (Animale.Calare) s += ", călare";
-            else if (Animale.AreZimbrac && Animale.AreCal) s += ", pe jos";   // (more people than places in the saddles)
-            if (p.Nopti > 0) s += $" · {Cate(p.Nopti, "noapte", "nopți").Replace(' ', '\u00A0')} în tabără";
-            return s + "\n<size=85%>Un clic: drumul și rațiile.</size>";
-        }
+        /// <summary>The group stands at this place of the map (its faces come over it, under the mouse).</summary>
+        public bool GrupulLa(TintaSat t) => t != null && !Merge && Aici != null && Aici.id == t.loc;
 
         // ---------------------------------------------------------------- the interface on the map
 
@@ -872,10 +847,6 @@ namespace FangsHonor.Sat
             Ui.Umple(m_Calare.rectTransform, 4f, 4f);
             SemnulMersului();
             var lm = LaMouse.Buton(m.gameObject, 1.08f);
-            lm.intra += () => ui.Fisa("Grupul", (Merge
-                ? $"Pe drum, {(Animale.Calare ? "călare" : "pe jos")}.{(Calatoria.ScenaDrumului != null ? " Un clic: drumul văzut de aproape." : "")}"
-                : $"Aici: {Aici?.nume}. {(Animale.Calare ? "Călare" : "Pe jos")}.") + ZileLibere());
-            lm.iese += () => ui.Fisa(null, null);
             lm.clic += DeAproape;
             lm.poate = () => Calatoria.Activa && !Calatoria.LaTabara && Calatoria.ScenaDrumului != null;   // (the fingertip: only while they walk)
 
@@ -1020,7 +991,10 @@ namespace FangsHonor.Sat
                 ($"mergem pe întuneric\najungem azi, pe la {Ora(acum + rest)}\n<color={rosu}>mâine suntem toți obosiți\n(−{TreburiTabara.ObositPrecizie} precizie)</color>", $"(Mergem până la {nume}.)", () => ales = mars = true));
             // in the open, under a clear sky, the sun goes down behind it
             if (PanouMic.Deschis != null && VremeaDrumului.Acum == VremeaDrumului.Senin && (Calatoria.Teren == "lanuri" || Calatoria.Teren == "campie"))
+            {
                 PanouMic.Deschis.CuPictura(Resources.Load<Sprite>("Evenimente/mari/apus"));
+                Galeria.Vazuta("apus");
+            }
             while (!ales) yield return null;
             if (mars) Calatoria.MergiNoaptea(acum);
         }

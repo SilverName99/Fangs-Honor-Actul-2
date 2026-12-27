@@ -27,12 +27,24 @@ public static class MeniuBuilder
         "ui_meniu_panou", "ui_icon_continua", "ui_icon_optiuni", "ui_icon_iesire", "ui_icon_meniul_principal",
     };
 
+    // the book of "Joc nou" (Tools/img/cartea_cronicii.py); a bookmark is stretched from its middle: the pixels kept at the left, bottom, right, top
+    const string Cronica = "Assets/Resources/Cartea/";
+    static readonly (string piesa, Vector4 margine)[] Cartea =
+    {
+        ("pagina_stanga", default), ("pagina_dreapta", default), ("harta_stanga", default), ("harta_dreapta", default),
+        ("semn_capitol", new Vector4(20, 22, 40, 20)), ("semn_parte", new Vector4(12, 22, 32, 20)),
+    };
+
+    // whose faces "Încarcă joc" may show: all that can be in the group
+    static readonly string[] Fete = { "Vale", "Elian", "Finn", "Roderick", "Bram", "Kaia" };
+
     public static string Build()
     {
         if (EditorApplication.isPlaying) throw new Exception("stop Play first");
         var log = new StringBuilder();
         foreach (var p in k_Intregi) Importa(Piese + p + ".png");
-        log.Append($"{k_Intregi.Length} pieces imported whole; ");
+        foreach (var (p, margine) in Cartea) Importa(Cronica + p + ".png", margine);
+        log.Append($"{k_Intregi.Length + Cartea.Length} pieces imported whole; ");
 
         var inainte = SceneManager.GetActiveScene();
         if (inainte.path == Scena) throw new Exception("open another scene first (Baum)");
@@ -51,6 +63,8 @@ public static class MeniuBuilder
             var m = new GameObject("Meniul").AddComponent<MeniuPornire>();
             m.tema = Cere<TemaInterfata>("Assets/Art/Interfata/Tema.asset");
             m.muzica = Cere<AudioClip>("Assets/Audio/Baum/muzica/meniu.mp3");
+            m.pagina = Cere<AudioClip>("Assets/Audio/Baum/efecte/pagina.mp3");
+            m.fete = Fete.Select(f => Cere<Sprite>($"Assets/Art/Interfata/Fete/{f}.png")).ToArray();
             EditorSceneManager.SaveScene(s, Scena);
         }
         finally
@@ -70,12 +84,13 @@ public static class MeniuBuilder
     static T Cere<T>(string cale) where T : UnityEngine.Object =>
         AssetDatabase.LoadAssetAtPath<T>(cale) ?? throw new Exception("missing " + cale);
 
-    static void Importa(string png)
+    static void Importa(string png, Vector4 margine = default)
     {
         if (AssetImporter.GetAtPath(png) == null) AssetDatabase.ImportAsset(png);
         var ti = AssetImporter.GetAtPath(png) as TextureImporter ?? throw new Exception("no image " + png + " (Tools/img/interfata_actul1.py)");
         ti.textureType = TextureImporterType.Sprite;
         ti.spriteImportMode = SpriteImportMode.Single;
+        ti.spriteBorder = margine;
         ti.mipmapEnabled = false;
         ti.alphaIsTransparency = true;
         ti.wrapMode = TextureWrapMode.Clamp;

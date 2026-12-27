@@ -145,6 +145,7 @@ namespace FangsHonor.Sat
             m_CatEcranul = mare != null;
             if (!m_CatEcranul) m_Voal = CasetaDialog.Voal(this, s != null ? 0.62f : 0.35f);
             if (s == null) return;
+            Galeria.Vazuta(nume);
             m_Imagine = Ui.Nou("Imagine", transform);
             Transform loc = m_Imagine;
             if (!m_CatEcranul)
@@ -396,8 +397,8 @@ namespace FangsHonor.Sat
             }
         }
 
-        // The price of the option under the mouse, beside the piece of the interface it changes: the hour they would go on
-        // at, under the clock; on the rations and the coins, how many go
+        // The hour they would go on at with the option under the mouse, under the clock (what it takes of the rations and of
+        // the coins stands on the option itself)
         void Sus(Calatoria.Optiune o)
         {
             foreach (var s in m_Sus)
@@ -410,23 +411,13 @@ namespace FangsHonor.Sat
             if (o == null || m_CatEcranul || Calatoria.DeCeNu(o) != null) return;
             var c = GetComponentInParent<Canvas>();
             if (c == null) return;
-            var (ore, ratii, monede) = Calatoria.Schimba(o);
-            void Pune(RectTransform pe, string text, Vector2 ancora, Vector2 pivot, Vector2 poz)
-            {
-                if (pe == null) return;
-                var p = CasetaDialog.Pret(pe, m_Tema, text, 28f);
-                Ui.Pune(p, ancora, pivot, p.sizeDelta, poz);
-                m_Sus.Add(p);
-            }
-            string Cu(int n) => (n > 0 ? "+" : "−") + Mathf.Abs(n);
-            var bara = c.GetComponentInChildren<BaraGrupului>();
-            var dreapta = new Vector2(1f, 0.5f);
-            if (bara != null && ratii != 0) Pune(bara.PlacaRatii, Cu(ratii), dreapta, dreapta, new Vector2(2f, 0f));
-            if (bara != null && monede != 0) Pune(bara.PlacaMonede, Cu(monede), dreapta, dreapta, new Vector2(2f, 0f));
+            float ore = Calatoria.OreleCerute(o);
             var mz = TimpSat.Momentul;
             var semne = c.GetComponentInChildren<SemneleZilei>();
-            if (ore > 0f && mz != null && semne != null)
-                Pune(semne.Ora, "→ " + CineEUnde.Ceas(mz.OraTotalaTinta + ore), new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, -4f));
+            if (ore <= 0f || mz == null || semne == null || semne.Ora == null) return;
+            var p = CasetaDialog.Pret(semne.Ora, m_Tema, "→ " + CineEUnde.Ceas(mz.OraTotalaTinta + ore), 28f);
+            Ui.Pune(p, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), p.sizeDelta, new Vector2(0f, -4f));
+            m_Sus.Add(p);
         }
 
         // ---------------------------------------------------------------- what was chosen, and what follows

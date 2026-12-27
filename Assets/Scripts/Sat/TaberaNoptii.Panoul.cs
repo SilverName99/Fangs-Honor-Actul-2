@@ -141,8 +141,8 @@ namespace FangsHonor.Sat
             Moale(loc, "Tabara/umbra_eticheta", 84f, 84f, 18f, Color.black, 3f);
             var c = m_T.Loc(loc, "Loc", 0f, 0f, 84f, m_Tema.iconRucsac, 0.74f, true, false);
             var lm = LaMouse.Buton(loc.gameObject, 1.05f);
-            lm.intra = () => { c.Rama(true); m_T.Fisa("Inventar (I)", "Rucsacul grupului și echipamentul fiecăruia."); };
-            lm.iese = () => { c.Rama(false); m_T.FaraFisa(); };
+            lm.intra = () => c.Rama(true);
+            lm.iese = () => c.Rama(false);
             lm.clic = () => m_Ui.DeschideInventarul(m_Dormit ? null : m_Ales);
         }
 

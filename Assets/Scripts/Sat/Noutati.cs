@@ -10,8 +10,8 @@ namespace FangsHonor.Sat
     /// What is new in the book since the player last looked: a mission begun, a step done, a mission closed, another day of
     /// the journal, an ability learned, more trust, somebody who joined the group. Nothing has to announce itself: the
     /// state of the game is looked at again from time to time, each thing in it has a key, and a key that was not yet on an
-    /// open page is new. Until then the book's button, its tab and its row carry one sign (<see cref="Interfata.SemnNou"/>).
-    /// The steps are also told once on the screen (<see cref="VesteaPasului"/>). What was seen is kept in the save.
+    /// open page is new. Until then the book's button glows (<see cref="LuminaCartii"/>), and its tab and its row carry one
+    /// sign (<see cref="Interfata.SemnNou"/>). What was seen is kept in the save.
     /// </summary>
     public static class Noutati
     {
@@ -26,16 +26,14 @@ namespace FangsHonor.Sat
         public const string InSalvare = nameof(Noutati) + "." + nameof(s_Vazute);
 
         [Uitat("worked out again from the state of the game")] static readonly List<string> s_Noi = new List<string>();
-        [Uitat("of the last look; after a load the first look tells no news")] static HashSet<string> s_Erau;
-        [Uitat("news of the moment, told once")] static readonly List<string> s_Vesti = new List<string>();
+        [Uitat("the light on the button; after a load it tells them once more")] static readonly HashSet<string> s_Stiute = new HashSet<string>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
         {
             s_Vazute.Clear();
             s_Noi.Clear();
-            s_Erau = null;
-            s_Vesti.Clear();
+            s_Stiute.Clear();
         }
 
         // ---------------------------------------------------------------- the keys (each begins with what it belongs to)
@@ -80,8 +78,7 @@ namespace FangsHonor.Sat
         public static void Cauta()
         {
             var acum = Acum();
-            bool prima = s_Vazute.Add(k_Inceput);
-            if (prima)
+            if (s_Vazute.Add(k_Inceput))
             {
                 // the journey's first look: the group is as it is, and the road's first chapter is the news. A journey saved
                 // before the book kept count has more steps done than the waking: nothing of it is news
@@ -98,14 +95,19 @@ namespace FangsHonor.Sat
             }
             s_Noi.Clear();
             s_Noi.AddRange(acum.Where(k => !s_Vazute.Contains(k)));
-            if (prima || s_Erau != null)
-                s_Vesti.AddRange(s_Noi.Where(k => k[0] == 'm' && (prima || !s_Erau.Contains(k))));
-            s_Erau = acum;
         }
 
-        /// <summary>Something new for the book's button to tell. The journal is not asked: on the road it has something every
-        /// day, and the sign would never go out; its own tab carries it.</summary>
-        public static bool Este => s_Noi.Any(k => Fila(k) != Jurnal);
+        /// <summary>Something new for the book's button to tell: of the missions until they are seen, of the rest until the book has
+        /// been opened since (its tabs carry their signs further). The journal is not asked: on the road it has something every
+        /// day, and the light would never go out; its own tab carries it.</summary>
+        public static bool Este => s_Noi.Any(k => Fila(k) != Jurnal && !s_Stiute.Contains(k));
+
+        /// <summary>The book was opened: the button has told what it had to, but for the missions.</summary>
+        public static void CarteaDeschisa()
+        {
+            foreach (var k in s_Noi)
+                if (Fila(k) != Misiuni) s_Stiute.Add(k);
+        }
 
         /// <summary>Something new under a tab.</summary>
         public static bool La(int fila) => s_Noi.Any(k => Fila(k) == fila);
@@ -144,51 +146,6 @@ namespace FangsHonor.Sat
             if (fila != Grup) return true;
             om = Grupul.Membri.FirstOrDefault(m => m.fisa != null && (E(Omul(m.fisa.nume)) || E(Increderea(m.fisa.nume))));
             return om != null;
-        }
-
-        /// <summary>The tabs with something new, in words ("Misiuni, Jurnal").</summary>
-        public static string InCuvinte(string[] file) => string.Join(", ", file.Where((_, i) => La(i)));
-
-        // ---------------------------------------------------------------- the news of the moment
-
-        /// <summary>What happened in a mission since it was last told: its steps done, in their own words, and whether it has
-        /// just begun. The main road's chapters are told as one road.</summary>
-        public class Veste
-        {
-            public Misiunile.Stare stare;
-            public bool noua, pasNou;   // pasNou: its step of now came with what was done (one done out of its turn leaves it as it was)
-            public readonly List<string> facute = new List<string>();
-        }
-
-        /// <summary>The next news to tell, taken from the list (null: none). What the book has shown meanwhile is not told.</summary>
-        public static Veste Ia()
-        {
-            s_Vesti.RemoveAll(s_Vazute.Contains);
-            if (s_Vesti.Count == 0) return null;
-            var toate = Misiunile.Incepute();
-            string id = s_Vesti[0].Split('|')[1];
-            bool drumul = toate.Any(s => s.misiune.id == id && s.misiune.principala);
-            var v = new Veste();
-            foreach (var s in toate)
-            {
-                string m = Misiunea(s.misiune.id);
-                if (drumul ? !s.misiune.principala : s.misiune.id != id || !s_Vesti.Any(k => Incepe(k, m))) continue;
-                v.stare = s;   // (of the road: the chapter of now, the last one)
-                v.noua |= !drumul && s_Vesti.Contains(m);
-                bool dinainte = true;   // (of the step of now)
-                foreach (var p in s.pasi)
-                {
-                    if (p.acum) dinainte = false;
-                    if (!p.gata || !s_Vesti.Contains($"{m}{p.pas.id}|")) continue;
-                    v.facute.Add(p.text);
-                    // (one that only shows once it is done, as the bridge won, comes before the step of now, but did not bring it)
-                    v.pasNou |= dinainte && (s_Vesti.Contains(m) || p.pas.doar != "semn=" + p.pas.semne);
-                }
-                v.pasNou |= v.noua;
-                s_Vesti.RemoveAll(k => Incepe(k, m));
-            }
-            s_Vesti.RemoveAll(k => Incepe(k, Misiunea(id)));   // (of a mission the game no longer has)
-            return v.stare != null ? v : null;
         }
     }
 }

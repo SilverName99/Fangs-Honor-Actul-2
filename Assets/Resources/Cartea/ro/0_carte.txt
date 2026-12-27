@@ -1,0 +1,14 @@
+# Cartea de la „Joc nou” („Cronica Aldariei”): cuvintele ei. Fiecare capitol e un fișier din folderul acesta, în ordinea
+# numelor (1_prolog.txt, 2_actul1.txt, ...): un capitol nou = un fișier nou, fără cod.
+# Într-un capitol:
+#   titlu=      numele lui (pe foaia de titlu, în cuprins și pe semnul de carte)
+#   subtitlu=   rândul de sub el, pe foaia de titlu (poate lipsi)
+#   parte=      titlul unei părți; sub el vine textul ei. Un rând gol desparte paragrafele. *așa* = cuvinte cursive.
+#   O parte fără text are pagina ei, cu rândul „nescris”.
+# Rândurile care încep cu # nu se citesc. Textul se împarte singur pe pagini.
+titlu=Cronica Aldariei
+cuprins=Cuprins
+parte=Partea
+nescris=Se scrie încă.
+harta=Harta Aldenorului
+harta_scurt=Harta

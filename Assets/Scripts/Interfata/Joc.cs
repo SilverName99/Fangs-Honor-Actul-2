@@ -44,19 +44,22 @@ namespace FangsHonor.Interfata
             return cate;
         }
 
-        /// <summary>"Joc nou": everything as at the start, then the cards on black and Vale waking up in his room.</summary>
-        public static void JocNou()
+        /// <summary>A new game: everything as at the start, then the cards on black and Vale waking up in his room (the book and
+        /// the films before it are the start menu's). <paramref name="faraCartoane"/>: the films have told it, so the room only
+        /// comes up from the black.</summary>
+        public static void JocNou(bool faraCartoane = false)
         {
             DeLaInceput();
             CartoaneInceput.Cerute = true;
+            CartoaneInceput.DoarNegrul = faraCartoane;
             SceneManager.LoadScene(ScenaInceputului);
         }
 
-        /// <summary>"Continuă": the journey on the disk, taken up where it was last saved. False = there is none that can
-        /// be read (nothing has changed then).</summary>
-        public static bool Continua()
+        /// <summary>"Continuă": the journey last saved (or <paramref name="care"/>, from "Încarcă joc"), taken up where it was left.
+        /// False = there is none that can be read (nothing has changed then).</summary>
+        public static bool Continua(Salvare.Antet care = null)
         {
-            if (!Salvare.Incarca()) return false;
+            if (!Salvare.Incarca(care)) return false;
             Sat.HartaSectorului.Reluata = true;
             SceneManager.LoadScene(ScenaInceputului);
             return true;

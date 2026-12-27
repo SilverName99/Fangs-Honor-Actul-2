@@ -2,7 +2,7 @@
 # de Claude, de hotărât de autor: capitolele, pașii și cele două povești vin din recomandarea echipei de poveste
 # (_teste/revizie/date/anexa_poveste.md, părțile 1.3–1.9, 2.3, 2.5 și 8.3); lista de verificat e în poveste_de_verificat.md.
 # Citite de Tools/unity/SatBuilder.cs (misiuni= în Surse/Baum/sat.txt) în Assets/Resources/Misiuni.asset, de unde le ia orice
-# scenă: cartea, pergamentul de sub monede și semnele de peste oameni (Assets/Scripts/Sat/ListaMisiuni.cs).
+# scenă: cartea, pergamentul misiunii urmărite și semnele de peste oameni (Assets/Scripts/Sat/ListaMisiuni.cs).
 #
 # Cum se scriu: cartea e a lui Vale („eu” singur, „noi” cu grupul), pasul de acum la prezent, ce s-a făcut la trecut;
 # fără cuvinte de joc. Nicio vorbă despre taina lui Vale.

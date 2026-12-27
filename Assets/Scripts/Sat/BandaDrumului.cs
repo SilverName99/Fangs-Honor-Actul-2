@@ -58,7 +58,6 @@ namespace FangsHonor.Sat
             // the other view of the road, on the wooden plaque of the ways back
             var v = Benzi.Buton(Benzi.Fel.Inchide, rt, tema, m_PeHarta ? "De aproape" : "Pe hartă", vedere, litera: 20f, literaMin: 15f, margine: 22f, nume: "Vederea drumului");
             Ui.Pune(v.rt, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(196f, 52f), new Vector2(22f, 0f));
-            Fisa(v.mouse, m_PeHarta ? "Drumul de aproape" : "Harta sectorului", m_PeHarta ? "Vezi grupul mergând. Drumul nu se oprește." : "Înapoi pe hartă. Drumul nu se oprește.");
 
             m_Popas = Pergament.Scrie(rt, tema, "Pana la popas", "", 18f, Pergament.Maro, Pergament.Litera.Dreapta, 238f, 19f, k_XZile - 238f - 22f, 26f, TextAlignmentOptions.MidlineLeft);
             m_Capat = Pergament.Scrie(rt, tema, "Pana acolo", "", 18f, Pergament.Maro, Pergament.Litera.Dreapta, 238f, 46f, k_XZile - 238f - 22f, 26f, TextAlignmentOptions.MidlineLeft);
@@ -73,15 +72,12 @@ namespace FangsHonor.Sat
             m_SemnPauza = Ui.Imagine("Semn", p, Pictograme.Pauza, FonturiActul1.Crem);
             m_SemnPauza.raycastTarget = false;
             Ui.Pune(m_SemnPauza.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(20f, 20f), Vector2.zero);
-            Fisa(LaMouse.Pe(p.gameObject), "Pauză", m_PeHarta ? "Grupul stă pe loc. Cât stă, poți alege pe hartă altă țintă." : "Grupul stă pe loc, iar ceasul la fel.");
             var r = Patrat(rt, "Repede", 1236f, "2", () => Pasul.Repede = !Pasul.Repede, out m_Lumina2);
             var x2 = Ui.Text("Semn", r, "×2", 21f, FonturiActul1.Crem, TextAlignmentOptions.Center, FonturiActul1.GeorgiaBold(tema.font));
             x2.textWrappingMode = TextWrappingModes.NoWrap;
             Ui.Umple(x2.rectTransform);
-            Fisa(LaMouse.Pe(r.gameObject), "De două ori mai repede", "Orele drumului trec de două ori mai repede.");
             var o = Benzi.Buton(Benzi.Fel.Fapta, rt, tema, "Oprește", opreste, litera: 21f, literaMin: 15f, nume: "Opreste");
             Ui.Pune(o.rt, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(214f, 52f), new Vector2(-24f, 0f));
-            Fisa(o.mouse, "Oprește", "Tabără aici, înapoi de unde ai plecat sau alt drum.");
         }
 
         // Act 1's square button of the screen (ui_hud_buton), with the key that does the same written under it
@@ -109,13 +105,6 @@ namespace FangsHonor.Sat
             t.textWrappingMode = TextWrappingModes.NoWrap;
             Ui.Pune(t.rectTransform, Vector2.up, new Vector2(0.5f, 1f), new Vector2(70f, 18f), new Vector2(x + lat / 2f, -54f));
             return im.rectTransform;
-        }
-
-        void Fisa(LaMouse lm, string titlu, string text)
-        {
-            if (lm == null) return;
-            lm.intra += () => m_Ui.Fisa(titlu, text, (RectTransform)transform);   // (over the band, not on its words)
-            lm.iese += () => m_Ui.Fisa(null, null);
         }
 
         void Update()

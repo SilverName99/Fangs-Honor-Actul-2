@@ -146,22 +146,3 @@ lucru=apa_casa|butoiul cu apă, pentru ploști|umpli ploștile
 lucru=gard_cai|de pândit lângă gardul cailor|pândești
 lucru=tabla||citești
 lucru=banca||stai jos și aștepți
-#
-# „Ziua de azi” (pagina de dimineață și de la un clic pe ceas): ce e de făcut în sat. Orele nu se scriu aici: se iau din
-# discuții (orele răspunsului, „o dată pe zi”) și din programul omului. Rândul lipsește cât nu se poate face (sau cât
-# ramura lui nu e încă în joc), iar în sătuc apare doar după ce Vale a stat de vorbă cu omul:
-# azi=<id-ul din discuții>|<ramura răspunsului, id-ul discuției sau magazin>|<ce e de făcut; gol la magazin = ce vinde>|<la un
-# lucru fără față, semnul din cerc: monede, cal sau un id din rucsac (carne, apa)>
-azi=miriam|miriam_paine_prima|pâine pentru drum
-azi=miriam|miriam_paine|pâine pentru drum
-azi=negustor|magazin|
-azi=agnes|magazin|
-azi=issem|issem_camp|6 pâini în
-azi=issem|issem_vaci|6 căni de lapte în
-azi=moara_lucru|moara_saci|9 monede în|monede
-azi=vanatoare|vanatoare_vanat|vânătoare|carne
-azi=apa_casa|apa_umplut|apă pentru ploști|apa
-azi=roderick|roderick_vine|poate veni cu tine până la sătuc
-azi=bram|bram_vine|poate veni cu tine până la sătuc
-azi=hangita|magazin|merinde, leacuri și un pat
-azi=gard_cai|gard_cai|de pândit|cal

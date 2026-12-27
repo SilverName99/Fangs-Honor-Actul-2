@@ -20,8 +20,6 @@ namespace FangsHonor.Sat
             public string nume, rand;
             /// <summary>The card of its places: before (the lock) and after.</summary>
             public string titluInchis, inchis, text;
-            /// <summary>The card of its face, beside the group's.</summary>
-            public string scurt;
             public Func<TemaInterfata, Sprite> icon;
 
             public bool Are => Povestea.Are(semn);
@@ -38,14 +36,14 @@ namespace FangsHonor.Sat
                 semn = "zimbrac", nume = Animale.Zimbrac, rand = "Desagii lui " + Animale.Zimbrac, icon = t => t.iconZimbrac,
                 titluInchis = "Șa de zimbrac",
                 inchis = $"Un zimbrac duce doi oameni într-o singură șa, iar desagii ei mai țin {Rucsacul.LocuriSa} locuri din rucsac.\n<i>Zimbraci cresc la sătucul de la apus.</i>",
-                text = Rand(Animale.Zimbrac), scurt = "Zimbrac. Duce doi oameni și desagii." + k_Fisa,
+                text = Rand(Animale.Zimbrac),
             },
             new Sa
             {
                 semn = "cal", nume = Animale.Cal, rand = "Desagii lui " + Animale.Cal, icon = t => t.iconCal,
                 titluInchis = "Șa de cal",
                 inchis = $"Un cal duce un om, iar desagii lui mai țin {Rucsacul.LocuriSa} locuri din rucsac.\n<i>Caii regelui sunt la sătucul de la apus.</i>",
-                text = Rand(Animale.Cal), scurt = "Cal din grajdurile regelui. Duce un om și desagii." + k_Fisa,
+                text = Rand(Animale.Cal),
             },
         };
     }

@@ -13,9 +13,8 @@ namespace FangsHonor.Sat
     /// </summary>
     public static class Convoiul
     {
-        /// <summary>The days the group's road to Altaris takes (jocul_nou.md, „Socoteala zilelor”): from the hamlet, riding;
-        /// before it, from Baum to the hamlet by the main road, or by the way round.</summary>
-        public const int ZileCalare = 26, ZilePrinPod = 4, ZilePeOcolis = 10;
+        /// <summary>The days the group's road to Altaris takes from the hamlet, riding (jocul_nou.md, „Socoteala zilelor”).</summary>
+        public const int ZileCalare = 26;
 
         /// <summary>Its steps: from how many days left down, the name, the news, the journal's row. The news may find Vale
         /// alone in Baum or with the others on the road, so its verbs go with both.</summary>
@@ -118,20 +117,6 @@ namespace FangsHonor.Sat
 
         static bool Conteaza(string semn, int castigate) => Povestea.ZiuaLui(semn) - 1 < Grupul.ZileConvoiLaStart + castigate;
 
-        /// <summary>How many days the group still needs to Altaris, by the way that is open to it: on its way to the hamlet,
-        /// what is left of that way.</summary>
-        public static int ZileGrup
-        {
-            get
-            {
-                if (Povestea.Are("ajuns_satuc")) return ZileCalare;
-                var mz = TimpSat.Momentul;
-                var p = Calatoria.Plan;
-                if (p != null && p.spre != null && p.spre.id == "satuc" && mz != null) return ZileCalare + Mathf.Max(1, Mathf.CeilToInt((p.sosire - mz.OraTotalaTinta) / 24f));
-                return ZileCalare + (Povestea.Are("pod_liber") ? ZilePrinPod : ZilePeOcolis);
-            }
-        }
-
         /// <summary>With so many days left to the convoy on reaching the hamlet, the group no longer gets to Altaris before it
         /// (of other places nothing is said).</summary>
         public static bool PreaPutine(int zile, string loc) => loc == "satuc" && zile < ZileCalare;
@@ -149,18 +134,6 @@ namespace FangsHonor.Sat
             int z = Grupul.ZileConvoi(ziua);
             return z > 0 ? $"Convoiul orcilor mai are cam {Zile(z)} până la Altaris" : AAjuns;
         }
-
-        /// <summary>Whether the group gets there first, and by how much; <paramref name="tarziu"/>: no longer.</summary>
-        public static string Ajunge(int zile, out bool tarziu)
-        {
-            int grup = ZileGrup, inainte = zile - grup;
-            tarziu = inainte < 0;
-            return $"Grupului îi trebuie cam {Zile(grup)} de drum: "
-                   + (tarziu ? "nu mai ajunge înaintea lui." : inainte == 0 ? "ajunge odată cu el." : inainte == 1 ? "ajunge cu o zi înaintea lui." : $"ajunge cu vreo {Zile(inainte)} înaintea lui.");
-        }
-
-        /// <summary>What the group's deeds have won (null = nothing yet).</summary>
-        public static string Intarziat => ZileCastigate is var z && z > 0 ? $"Faptele grupului l-au întârziat cu {(z == 1 ? "o zi" : Zile(z))}." : null;
 
         // ---------------------------------------------------------------- its news, and the words on the road
 

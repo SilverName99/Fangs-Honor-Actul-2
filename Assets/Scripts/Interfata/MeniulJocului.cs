@@ -13,7 +13,7 @@ namespace FangsHonor.Interfata
     /// them, when the journey was last saved. The last two ask first, and say what leaving does: the journey is saved
     /// where the group stands still, else what came after the last save is lost (<see cref="Salvare"/>). The options are
     /// on the same board: the sound in steps and the full screen. The start menu opens the options alone
-    /// (<see cref="ArataOptiunile"/>).
+    /// (<see cref="ArataOptiunile"/>), with "Ieșire" beside "Înapoi".
     /// </summary>
     public class MeniulJocului : MonoBehaviour
     {
@@ -213,8 +213,15 @@ namespace FangsHonor.Interfata
             }
 
             var ina = PanouMic.Buton(m_Corp, "Înapoi", new Vector2(300f, 120.4f), 28f, m_Altfel);
-            Ui.Pune(ina, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(300f, 120.4f), new Vector2(0f, 60f));
+            Ui.Pune(ina, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(300f, 120.4f), new Vector2(m_DoarOptiuni ? 168f : 0f, 60f));
             LaMouse.Pe(ina.gameObject).clic += Inapoi;
+            if (m_DoarOptiuni)
+            {
+                // the start menu has no button of its own for it (the author's picture of Act 1's)
+                var ies = PanouMic.Buton(m_Corp, "Ieșire", new Vector2(300f, 120.4f), 28f, m_Altfel);
+                Ui.Pune(ies, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(300f, 120.4f), new Vector2(-168f, 60f));
+                LaMouse.Pe(ies.gameObject).clic += () => { if (Ferestre.Aude(this)) Joc.PrinNegru(m_Panza, Joc.Iesire); };
+            }
 
             ArataSunetul();
             ArataEcranul();

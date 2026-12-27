@@ -1,0 +1,14 @@
+FILMULEȚELE DE LA ÎNCEPUT
+
+Aici stau cele două filmulețe dintre carte și joc. Numele trebuie să fie exact așa:
+
+  1_lupta.mp4      primul
+  2_osaryon.mp4    al doilea
+
+Cum: mp4 (H.264, sunet AAC), 1920 x 1080.
+
+Jocul le găsește singur la „Joc nou”, după carte. Primul se stinge în lumină, iar din ea vine al doilea. Dacă lipsește unul,
+se vede doar celălalt. Dacă lipsesc amândouă, jocul începe cu rândurile albe pe negru, ca până acum.
+
+În jocul deja construit se pun în folderul cu același nume, de lângă program:
+  Fangs&Honor Actul 2_Data\StreamingAssets\Filme

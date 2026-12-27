@@ -70,7 +70,7 @@ vale (gând): Boierul ne așteaptă în fața treptelor. Ne numără iar din och
 boier: Cinci cai aveam. Acum am patru. E bine așa.
 vale (gând): Scoate din haină o scrisoare groasă, pecetluită cu ceară verde.
 boier: Pentru rege. Scrie în ea câte animale le-am dat orcilor și câți oameni am trimis spre capitală. Să judece el.
-> O ducem, boierule. | | semn=scrisoare,animale;misiune=scrisoarea;prinde=principala -> dar_scrisoare_luata
+> O ducem, boierule. | | semn=scrisoare,animale;misiune=scrisoarea -> dar_scrisoare_luata
 
 # (cine a luat animalele dintr-un joc de dinainte și n-a mai trecut pe la Frida n-are ce spune de șuviță: trece mai departe)
 === dar_scrisoare_luata

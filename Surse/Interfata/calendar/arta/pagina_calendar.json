@@ -1,0 +1,50 @@
+{
+ "pagina": "arta/pagina_calendar.png",
+ "marime": [
+  2688,
+  1520
+ ],
+ "grila": {
+  "x": 1012,
+  "y": 392,
+  "w": 1456,
+  "h": 864,
+  "coloane": 7,
+  "randuri": 6,
+  "celula": [
+   208,
+   144
+  ]
+ },
+ "zilele_saptamanii": {
+  "x": 1012,
+  "y": 340,
+  "w": 1456,
+  "h": 48
+ },
+ "titlu": {
+  "x": 1300,
+  "y": 112,
+  "w": 780,
+  "h": 150
+ },
+ "panglica_mica": {
+  "x": 340,
+  "y": 206,
+  "w": 440,
+  "h": 84
+ },
+ "desenul_lunii": {
+  "x": 190,
+  "y": 390,
+  "w": 680,
+  "h": 680
+ },
+ "vorba_lunii": {
+  "x": 400,
+  "y": 1075,
+  "w": 460,
+  "h": 150
+ },
+ "originea": "colțul din stânga sus, în pixeli"
+}

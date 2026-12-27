@@ -27,7 +27,7 @@ namespace FangsHonor.Sat
         }
 
         readonly List<NumeLoc> m_Nume = new List<NumeLoc>();
-        string m_SubNume, m_FisaNume;   // the plate under the mouse; the one whose card is shown
+        string m_SubNume;   // the plate under the mouse
         RectTransform m_Misiune;
         float m_SemnePana;
         Loc m_LoculMisiunii;
@@ -208,16 +208,6 @@ namespace FangsHonor.Sat
                 n.rt.pivot = new Vector2(0.5f, 0.5f);
                 n.rt.anchoredPosition = new Vector2(n.acum.x, -n.acum.y);
             }
-
-            // (shown from here, after everyone's Update: in the frame the mouse comes from the map onto a plate, the
-            // map's own "nothing under the mouse" would hide it)
-            string fisa = InMers || PanouEveniment.Deschis || InterfataSat.FereastraDeschisa ? null : m_SubNume;
-            if (fisa == m_FisaNume) return;
-            m_FisaNume = fisa;
-            var ui = SatNavigare.Instanta.interfata;
-            var l = fisa != null ? Gaseste(fisa) : null;
-            if (l != null && !(l == m_CardLoc && m_Card.gameObject.activeSelf)) ui?.Fisa(l.nume, FisaScurta(l));
-            else if (m_Sub == null) ui?.Fisa(null, null);   // (from a plate onto the place above it: the card is the place's now)
         }
     }
 }

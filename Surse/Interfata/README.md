@@ -217,7 +217,7 @@ Imaginile autorului, din `Fangs&Honor Visual Novel/Actul 2/Personaje/`: `Weather
 - **Data**:
   - pe cartușul de sub cadran sunt ora și ziua săptămânii, ziua, luna și anul;
   - zilele trec odată cu ora, la miezul nopții (`MomentulZilei.Ziua`);
-  - calendarul e PROVIZORIU, de hotărât: lunile cu numele vechi românești (Gerar … Undrea), câte 30 de zile, începutul pe 15 Brumărel, anul 1112, iar ziua 1 e luni, ca în Actul 1 (`Assets/Scripts/Lumina/Calendar.cs`).
+  - lunile au numele vechi românești (Gerar … Undrea; a treia e „Marț”: autorul, 27 decembrie 2026), câte 30 de zile; începutul pe 15 Brumărel 1112, într-o luni, e PROVIZORIU (`Assets/Scripts/Lumina/Calendar.cs`).
 - **În sat, ca în Actul 1 și în toate cele trei schițe**:
   - numele locului sus la mijloc, pe bandă, cu rombul deasupra;
   - butoanele pătrate dreapta-sus, doar cu iconițe (Inventar, Cartea, Meniu, Ecran complet), cu numele lor la mouse;
@@ -489,9 +489,36 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
   - O faptă nouă se spune cu `ui.SaIntamplat("…")`. O abilitate se spune singură: ce a pierdut, ce a primit și cu ce a rămas fiecare ies din diferența dintre cum stăteau toți înainte și după (`CumStau`, `SpuneFapta`). Dacă scutul de lumină l-a orbit pe cel care a lovit („Scut și lumină”), rândul îl spune la sfârșit: „· Lupul cenușiu 1: Orbire”.
 - **Fișa unui luptător** (`InterfataLupta.PuneCarteaLuptatorului`) ocolește tot ce stă sus: cadranul și plăcuța rundei (de la −132 la 172 de la mijloc, 104 în jos), butoanele (332 de la marginea din dreapta, 88 în jos) și rândul de sub ceas. Întâi coboară până aproape de capul lui; dacă tot nu încape, stă între plăcuță și „×1”, cât e locul de lat. La ai noștri de pe linia de sus n-are unde să stea, deci rândul se stinge cât e deschisă (`FasiaSubCarte`). Un buton nou acolo sus cere și cifrele astea schimbate.
 
+## Calendarul de sub ceas (decis de autor, 27 decembrie 2026; făcut în aceeași zi; înfățișarea e propusă de Claude)
+
+`Interfata/CalendarulJocului.cs`, deschis de `InterfataSat.DeschideCalendarul`, oriunde e ceasul: în sate, pe hărți, pe drum.
+
+- **Pagina** e desenul din `calendar/arta/pagina_calendar.png`; tot ce stă pe ea se măsoară în pixelii lui (`pagina_calendar.json`). O lună cu cinci săptămâni are căsuțe mai înalte decât una cu șase.
+- **Zilele**: cu întâmplări, pictura mică și un romb aurit (două sau trei în aceeași zi stau alături, fiecare cu clicul ei); azi, o bucată de catifea albastră cu numărul în aur; cele care vin, doar numărul, stins.
+- **Se umblă** cu săgețile de pe panglică (una: luna, două: anul), rotița (cu Shift: anul), tastele ← → și ↑ ↓ (ținute apăsat, merg mai departe), Home pentru azi. „Prologul” și „Actul 1” duc la prima lună a capitolului; apăsate din nou, la următoarea lui lună cu ceva în ea.
+- **Întâmplarea mare**: săgețile, rotița și ← → merg prin toate cele 50, de la prima poartă până azi; la închidere, calendarul rămâne pe luna ultimei văzute. Esc, clicul dreapta și clicul alături închid doar ce e deasupra.
+- **Anii vechi** nu au număr: titlul arată luna și, sub ea, „acum vreo 2000 de ani” (`an_text`).
+- **Memoria**: pictura mare e citită când se deschide și lăsată când se trece la alta; după închidere nu rămâne nimic.
+
+**De schimbat**: textele, zilele și pozele sunt în `calendar/` (`cronologie.json`, `luni.json`, `imagini/<id>.jpg`, 1600 × 900), apoi `Tools/img/calendar.py` și, pentru poze noi, `Tools/unity/CalendarBuilder.cs`. Un eveniment nou = un rând în `cronologie.json` și poza lui. Cum au fost alese zilele scrie în `_teste/revizie/calendar/CITESTE.md`.
+
+## Meniul nou, cartea de la „Joc nou” și filmulețele (decis de autor, 27 decembrie 2026; făcut în aceeași zi)
+
+- **Meniul** (`MeniuPornire.cs`) are măsurile din poza autorului: șase butoane pe două coloane. „Continuă” și „Încarcă joc” sunt stinse cât nu e nicio salvare. Tablele „Încarcă joc” (`IncarcaJoc.cs`) și „Galerie” (`Galeria.cs`) stau pe aceeași tablă agățată (`TablaMeniului.cs`).
+- **Galeria**: lista și titlurile sunt în `Assets/Resources/Evenimente/galerie.txt`. Ce s-a văzut se ține lângă salvări (`galerie.txt`, câte un nume pe rând); cine arată o pictură nouă cheamă `Galeria.Vazuta("nume")`. Se uită și la semnele `eveniment:` din călătoriile mai vechi.
+- **Cartea** e în `Assets/Scripts/Interfata/Cronica/`:
+  - `Cronica.cs`: cartea închisă din meniu, deschiderea, întoarcerea foilor, fuga, semnele de carte, tastele. Timpii sunt sus, PROVIZORII.
+  - `TextulCartii.cs`: citește textele din `Assets/Resources/Cartea/ro` (și `en`). Un capitol = un fișier, în ordinea numelor; cum se scrie e în capul lui `0_carte.txt`. **Textul Actului 1 se pune în `2_actul1.txt`, sub fiecare `parte=`, fără cod.**
+  - `PaginileCartii.cs`: împarte singură textul pe pagini (o parte nouă începe pe pagină nouă, afară de cazul când cea dinainte s-a terminat în prima treime) și le desenează.
+  - `PozeleFoilor.cs`: fotografiază pagina, pe aceiași pixeli ca pe ecran, pentru foaia care se întoarce. De aceea nu se vede nicio trecere când o foaie pleacă sau se așază.
+  - `FoaieCarte.cs` și `Assets/Resources/Cartea/Foaia.shader`: foaia îndoită, cu față, spate și lumină; `UmbraFoilor.cs`: umbra ei pe pagini.
+- **Piesele cărții** le face `Tools/img/cartea_cronicii.py`, din desene care există: foile tăiate din `Cartea.png`, harta Aldenorului pe două foi, semnele de carte. Dacă se schimbă harta, se rulează din nou, apoi `MeniuBuilder.Build`.
+- **Filmulețele** (`FilmeInceput.cs`): `StreamingAssets/Filme/1_lupta.mp4`, apoi `2_osaryon.mp4`; merg și puse direct în jocul construit. Cum se pun: `CITESTE.txt` de acolo. Când e măcar unul, cartoanele negre nu mai vin (`CartoaneInceput.DoarNegrul`).
+- **Probe**: `_teste/revizie/unelte/unity/CronicaTest.cs` (`Film`, `Fps`, `Maimuta`, `Rotita`; `CalatoriiTest`, `FilmeTest`).
+
 ## Meniul de pornire și meniul din joc (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
-- **Scena „Meniu”** (`Assets/Scenes/Meniu.unity`) o face `Tools/unity/MeniuBuilder.cs`; ce se vede în ea face `Assets/Scripts/Interfata/MeniuPornire.cs`, după măsurile din `stil.css` al Actului 1. Primele două rânduri ale titlului sunt imagini; subtitlul e text, câmpul `subtitlu` al obiectului „Meniul”. „Continuă” apare doar când există o călătorie de reluat, cu locul, ziua și ora dedesubt; atunci „Joc nou” întreabă întâi.
+- **Scena „Meniu”** (`Assets/Scenes/Meniu.unity`) o face `Tools/unity/MeniuBuilder.cs`; ce se vede în ea face `Assets/Scripts/Interfata/MeniuPornire.cs`, după măsurile din `stil.css` al Actului 1. Primele două rânduri ale titlului sunt imagini; subtitlul e text, câmpul `subtitlu` al obiectului „Meniul”. Butoanele: secțiunea de mai sus.
 - **Meniul din joc** e `MeniulJocului.cs`, pe tabla agățată a Actului 1 (`ui_meniu_panou`), cu măsurile din `data/aranjare/ui.json`. Opțiunile stau pe aceeași tablă; meniul de pornire le deschide singure. Esc sau clic dreapta: din opțiuni înapoi în meniu, din meniu înapoi în joc. Sub butoane scrie unde și când s-a salvat ultima oară. La plecare, călătoria se salvează pe loc; unde nu se poate, jocul spune ce se pierde.
 - **La meniu se ajunge de oriunde** (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude):
   - **în luptă**, din butonul mic de lângă ochi și din Esc, când nu e aleasă nicio abilitate și cartea e închisă (`InterfataLupta.Meniu.cs`). Cât e deschis, timpul jocului e oprit (`Time.timeScale` 0), deci lupta stă și în mijlocul unei lovituri, iar interfața ei nu aude nimic. La închidere revine ritmul dinainte, și cel ales din F2. Meniul are pânza lui, peste numerele unei lovituri, mărită ca a satului: tabla se vede întreagă și într-o fereastră mai lată;
@@ -510,7 +537,7 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **„Continuă”** pune toată starea la început, apoi pe cea din fișier, apoi deschide scena satului în vederea și la ora salvate. Un drum început se reia pe harta sectorului, din zorii ultimei tabere.
 - **O luptă de probă din F2** închide satul, deci salvează întâi călătoria (`PanouTest.PornesteLupta`, dacă `SePoate`). „Înapoi la călătorie”, în capul panoului, se vede doar într-o astfel de luptă și o reia ca „Continuă” (`PanouTest.LaCalatorie`).
 - **Un câmp fără semn** se vede la începutul fiecărui Play din Editor, ca avertisment în consolă.
-- **Fișierul** e JSON simplu, cu versiunea sus: `calatorie_0001.json`, `calatorie_0002.json`…, în folderul `salvari` din `Application.persistentDataPath`. Se păstrează ultimele trei. Se scrie alături și abia apoi își ia numele, deci o cădere nu lasă un fișier pe jumătate. Unul stricat sau dintr-o versiune mai nouă e sărit, iar jocul îl ia pe cel dinainte.
+- **Fișierul** e JSON simplu, cu versiunea sus: `calatorie_0001.json`, `calatorie_0002.json`…, în folderul `salvari` din `Application.persistentDataPath`. Se păstrează ultimele trei **ale fiecărei călătorii** (din 27 decembrie 2026): câmpul `calatorie` spune a cui e. Fișierele mai vechi nu-l au; acolo o călătorie nouă se cunoaște după ceasul care dă înapoi (`Salvare.AleCui`). Se scrie alături și abia apoi își ia numele, deci o cădere nu lasă un fișier pe jumătate. Unul stricat sau dintr-o versiune mai nouă e sărit, iar jocul îl ia pe cel dinainte.
 - **Un câmp redenumit sau mutat** își ține numele vechi în fișier: `[Salvat("Clasa.numeleVechi")]`. Dacă se schimbă înțelesul unei valori, se adaugă un pas în `Salvare.k_Pasi`; versiunea crește singură.
 - **Trei foldere, unul lângă altul**: `salvari` e călătoria jucătorului, din jocul construit, și nimic din Editor nu scrie în el; `salvari_editor` e călătoria unui Play pornit din scena „Meniu” (meniurile scriu „din Editor”); `salvari_proba` e al probelor: un Play pornit direct din altă scenă, `ProbaAscunsa` și ajutoarele de probă (meniurile scriu „de probă”).
 - **Numele companiei și al jocului** din Player Settings fac parte din calea folderului: dacă se schimbă, salvările de dinainte nu se mai găsesc.
@@ -562,7 +589,7 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 
 - **`Assets/Scripts/Sat/SemneMisiuni.cs`** desenează „!” și „?”. Semnul se socotește din pasul principal (`Misiunile`, în `ListaMisiuni.cs`), din `meniuri.semn` și din efectele `misiune=` și `semn=` ale discuțiilor. O misiune nouă în `discutii.txt` își primește semnul singură.
 - **Pe hărți**, semnul stă pe intrarea vederii în care e omul la ora aceea (`PersonajSat.AiciLa`). Pe harta sectorului și pe a Aldenorului nu sunt semne. Marginile de la începutul fișierului (`k_SusMin`, `k_StangaMin`, `k_DreaptaMin`) îl țin departe de plăcuțe.
-- **`Assets/Scripts/Sat/NotaPasului.cs`** e pergamentul de sub monede: foaia din inventarul Actului 1 și scrisul cărții (Caveat). Textul vine din `Surse/Baum/misiuni_baum.txt`; acolo se schimbă. Rândurile și le rupe singur (`Randuri`): cât mai puține, fără un cuvânt mic („la”, „cu”, „o”) la capăt, fără un număr despărțit de ce urmează și, pe cât se poate, fără un nume tăiat în două.
+- **`Assets/Scripts/Sat/NotaPasului.cs`** e pergamentul de sub portrete: foaia din inventarul Actului 1 și scrisul cărții (Caveat). Textul vine din `Surse/Baum/misiuni_baum.txt`; acolo se schimbă. Rândurile și le rupe singur (`Randuri`): cât mai puține, fără un cuvânt mic („la”, „cu”, „o”) la capăt, fără un număr despărțit de ce urmează și, pe cât se poate, fără un nume tăiat în două.
 - **Plăcuțele** (`BaraGrupului`): lemnele lângă monede; „(+N de făcut)” vine din `Ratia.CateSePot`; cifra e roșie doar pe drum. Un clic pe oricare dintre cele trei deschide inventarul.
 - **Panoul evenimentului** (`PanouEveniment`): imaginea e `Assets/Resources/Evenimente/<id>.png`. Fără ea, panoul arată ca înainte. Costurile le scrie `Calatoria.Costuri` din efectele opțiunii, deci nu se mai scriu în text.
 
@@ -575,7 +602,7 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
 - **Discuția** (`DialogSat.Lista.cs`): răspunsurile care nu încap se derulează lângă bara subțire a Actului 1; ieșirea („La revedere.”, „Pleacă”) stă sub ele, mereu la vedere. O întrebare la care omul a răspuns deja e stinsă, iar la lucru și pe bancă scrie până când ține. Plăcuța de pe rama casetei (`DialogSat.Placuta.cs`) apare când o alegere costă monede sau ore.
 - **„Dormi”** (`InterfataSat.Dormi.cs`): fiecare buton spune până când și câtă viață dă; dedesubt, ziua în care te trezești și cât mai are convoiul. Cifrele sunt cele din `InterfataSat.Somn`.
 - **Rândul de sus** e pe plăcuțele de pergament ale Actului 1 (`Pergament.cs`). Sub cadran (`CeasZiNoapte.Ora.cs`), lângă ora de acum apare cea la care duce ce e sub mouse, iar la sosire urcă „+15 minute”. Cardul ceasului se scrie din nou la fiecare minut, cât stă mouse-ul pe el (`SemneleZilei.TineFisa`): pe drum, orele trec sub el.
-- **„Ziua de azi”** (`InterfataSat.Ziua.cs`) se deschide de la un clic pe ceas sau pe zilele convoiului și singură, după somnul până dimineața. Rândurile ei sunt `azi=` din `program.txt`; orele lor se iau din discuții și din programul omului (`AziInSat.cs`). Un rând e al unui singur loc și al orelor de acolo; dacă omul poate fi întrebat apoi în altă parte, scrie și unde („până la 14:00, apoi Taverna”). Așteptatul nu vindecă și nu alungă oboseala. Zilele de drum până la Altaris (`ZileDrum`) sunt PROVIZORII.
+- **„Ziua de azi”** și așteptatul au ieșit (autorul, 27 decembrie 2026). Clicul pe ceas deschide calendarul (mai jos); nu cât se mișcă orele.
 - **Tot satul deodată** (`PrivireAnsamblu.cs`): cât ții apăsat Tab sau după un clic pe numele locului. Plăcuțele își caută singure locul, deci o clădire sau un om nou apar fără nimic în plus. Un loc fără oameni e stins și spune cine vine și când; ce e de făcut la un lucru vine din rândul lui `lucru=`.
 
 ## Inventarul și magazinul, „Grupul în picioare” (făcut, 25 decembrie 2026, în tura de noapte; cerut de autor, înfățișarea aleasă de el: ideea D din `inventar_idei`)
@@ -607,14 +634,14 @@ Piesele lor:
 - **Misiunile** stau în `Surse/Baum/misiuni_baum.txt` și `Surse/Satuc/misiuni.txt`. `SatBuilder` le scrie în `Assets/Resources/Misiuni.asset`, iar `ListaMisiuni.cs` (`Misiunile`) spune ce e început, bifat și de făcut, la fel în sat și pe drumul de aproape. După o schimbare în text, construiește din nou satul.
 - **Un pas bifat rămâne bifat** (semnul `pas:<misiune>/<pas>`). La „Drumul”, un pas făcut îi bifează și pe cei de dinainte. O misiune încheiată își păstrează cuvintele (semnul `scris:...`), chiar dacă grupul se schimbă după aceea.
 - **Pagina Misiuni**: „În lucru” are „Drumul”, cu rombul de aur, și „Pe lângă drum”. În dreapta, deasupra titlului, scrie ce fel de misiune e. O pagină lungă se scrie puțin mai mic, ca să încapă; abia apoi se derulează.
-- **Sub monede** e prinsă misiunea pornită ultima. Din carte, „Arată pasul ăsta pe ecran ›” alege alta. Când se încheie, când e amânată (`prinde=principala`, într-o discuție), de câte ori pornește grupul la drum, după somn și când se bifează un pas de pe drum, revine „Drumul”. Cartea se deschide la ce e nou, altfel la misiunea prinsă.
+- **Sub portrete** stă pasul misiunii urmărite, doar dacă o cere jucătorul: în carte, rombul din stânga ei (`Misiunile.Urmareste`; în salvare, `Misiunile.s_Urmarita`). Cartea se deschide la ce e nou, altfel la misiunea urmărită, altfel la „Drumul”.
 - **Grupul, Abilitățile și Jurnalul** au același scris: Dancing Script la titluri, Caveat la rest.
 - **În salvare** intră toate: bifele și cuvintele păstrate sunt semne, iar misiunea prinsă (`Misiunile.s_Prinsa`) e un câmp `[Salvat]`.
 
 ## Cartea lui Vale (făcut, 26 decembrie 2026, în tura de noapte; propus de Claude)
 
 - **Ce e nou** are un romb mic, aprins, pe un disc închis (`SemnNou.cs`): pe butonul cărții, pe filă, apoi pe rând, pe față sau pe abilitate, până când pagina lui a fost deschisă sau s-a plecat de la fila lui (`Noutati.Rasfoita`). `Noutati.cs` socotește singur ce e nou, din starea jocului, și ține minte ce s-a văzut (`[Salvat]`); după o noutate, cartea se deschide la ea. Zilele jurnalului nu sunt noutăți: pe drum ar fi una în fiecare zi, iar jurnalul se deschide oricum la ultima pagină. O salvare mai veche se deschide citită toată. Ce s-a citit intră în salvare, dar nu cere una: la ieșire nu se spune că s-a pierdut ceva.
-- **Vestea pasului** (`VesteaPasului.cs`): ce s-a făcut și pasul nou, pe un pergament, jos. Vine după o clipă de liniște (nicio discuție, nicio fereastră) și stă până la următorul clic; un clic pe ea deschide cartea la misiunea aceea. Dacă pasul spus a trecut între timp, pleacă singură și face loc celei următoare. „Pas nou: …” se spune doar când pasul de acum s-a schimbat; un pas făcut înaintea rândului lui, sau unul care se vede abia după ce s-a făcut (podul cucerit), îl lasă pe cel de acum cum era: „De făcut: …”. O misiune începută și terminată înainte să i se vadă vestea (lecția unchiului) vine doar ca terminată, fără „Misiune nouă”. Pe drumul văzut de aproape stă sus, sub titlu, ca să nu acopere grupul care merge. Textele sunt cele din `misiuni_baum.txt` și `Surse/Satuc/misiuni.txt` (`facut=`: ce s-a făcut, la trecut).
+- **Ce e nou în carte** se vede doar pe butonul ei, care se luminează lin (`LuminaCartii.cs`): misiunile, până sunt văzute la „Misiuni”; restul, până se deschide cartea.
 - **„Arată pe hartă ›”** (`LoculMisiunii.cs`), pe pagina unei misiuni: locul pasului de acum, luminat pe harta satului sau a sectorului, cu cine e acolo și până când. Îl găsește singur: după oamenii pasului (`cine=`), după discuția care pune semnul lui sau, pe harta sectorului, după `ajuns_<loc>`. Esc, C și butonul cărții se întorc la aceeași pagină; orice altă fereastră deschisă peste ea (inventarul, meniul, ziua de azi) se deschide peste locul de unde s-a plecat. Peste un panou de eveniment nu apare: acolo nu e nicio hartă de arătat. Până se mișcă mouse-ul, harta nu răspunde la ce s-a nimerit sub el: s-ar vedea două locuri aprinse. La un drum cu plăcuță, lumina stă în spatele plăcuței (`Forme.pata`), nu ca un inel.
 - **Pagina omului** (`CarteaJocului.Omul.cs`): în stânga, cine e, până unde merge, încrederea și ce scrie Vale despre el (tabelul `k_Oameni`, PROVIZORIU; până la prima discuție cu el, `k_Inainte`, ca pagina să nu spună ce se află abia acolo); în dreapta, fața mare, cifrele și starea lui de acum. Cine nu e în tabel are descrierea din fișa lui de luptător.
 - **Fața mare e desenată în cerneală pe pagină** (`PortretInCerneala.cs`), din portretul pictat, prima dată când e nevoie de ea: un om nou nu cere nicio imagine în plus. Tonul, linia, hașura și marginile stinse se schimbă în `Deseneaza`.
@@ -645,7 +672,7 @@ Ce au văzut șapte cititori pe toate ecranele (`_teste/revizie/implementare/FIN
 - **Panourile mici**: vorbele stau la mijlocul butonului, cu cifra tastei la margine (`PanouMic.CuTasta`).
 - **Semnul „!”** are lumina strânsă pe literă, ca în Actul 1. Cu Tab ținut, plăcuțele locurilor goale sunt mai deschise, ca să se citească.
 - **Sub o pictură cât ecranul e negru** (`PanouEveniment.Imaginea`). Comprimată (BC7), pictura nu e opacă peste tot: cam 40% din ea are opacitatea 254 din 255. Noaptea, plăcuțele luminoase de sub ea se vedeau ca niște pătrățele în cerul întunecat. Orice pictură nouă pusă peste interfață are nevoie de același fond.
-- **Cartonașul unui loc din sat** (`InterfataSat.LangaTinta`) stă sub loc, la dreapta, la stânga sau deasupra, unde nu acoperă nimic. Dacă peste tot ar acoperi ceva, stă tot sub loc, dar spre un capăt al lui: cel al țarcului de zimbraci cădea peste plăcuța „Spre Altaris”.
+- **Peste un loc** apar doar fețele celor de acolo (`FeteleLocului.cs`), ferite de interfață, de semne și de locul însuși. **Numele unui om sau al unui lucru** (`InterfataSat.LangaTinta`) stă lângă el, unde nu acoperă nimic.
 
 A doua citire a ecranelor, tot pe 26 decembrie (`_teste/revizie/implementare/FINISAJE2.md`):
 
@@ -655,3 +682,9 @@ A doua citire a ecranelor, tot pe 26 decembrie (`_teste/revizie/implementare/FIN
 - **Fișa unui inamic** arată întâi regula lui; descrierea doar când n-are regulă. Pe „Pregătirea”, când e un singur fel, regula e doar pe foaia din dreapta.
 - **La o întâmplare**, când n-ai destul, prețul rămâne și spune cât ai: „−5 monede (ai 2)”.
 - **În cuvinte și pe roșu**, în carte: „Fără nicio lovitură, Vale nu poate răni pe nimeni.”, când toate loviturile lui sunt lăsate deoparte.
+
+Lista autorului, 27 decembrie 2026 (ce s-a schimbat e în `jocul_nou.md`, la „Interfața Actului 2”):
+
+- **Replicile trecute** (`DialogSat.Trecute.cs`): rotița în sus le deschide pe caseta discuției, înălțată cât cer ele; rotița în jos până la capăt, clicul, Esc, clicul dreapta sau Spațiu întorc exact unde erai. Butonul de deasupra ochiului se vede doar dacă ultima atingere a fost cu degetul.
+- **Ceața drumurilor** e desenată la 0.6 din cât scrie în `*_vreme.txt` (`MomentulZilei.k_CeataPeDrum`); a satului, cât scrie în `Surse/Baum/vreme.txt`.
+- Probele: `_teste/revizie/unelte/unity/Lista1Test.cs` (`A1.Fa`, gesturi cu mouse-ul și tastele adevărate).

@@ -89,7 +89,7 @@ namespace FangsHonor.Sat
         // the group has something he buys: until then nothing is said of selling
         bool AreDeVandut => Cumparate.Any(m => Rucsacul.Cate(m.id) > 0);
 
-        // while they make ready in Baum: which half of the rations is still short, for the number on the note under the coins, which
+        // while they make ready in Baum: which half of the rations is still short, for the number on the step of the mission followed, which
         // does not show here (null: at any other time)
         static string Lipsesc()
         {

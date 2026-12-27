@@ -5,8 +5,8 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// Soft patches sliding slowly over the village with the wind: the shadows of clouds by day (dark, over the ground
-    /// and the houses alike, faded in the morning and evening, gone at night), or the morning mist (pale, low over the
-    /// fields, lifting as the sun climbs).
+    /// and the houses alike, faded in the morning and evening, gone at night), or the morning mist (a thin pale strip along
+    /// the bottom of the picture, off the houses and the people, lifting as the sun climbs: decided by the author, 27 December 2026).
     /// </summary>
     public class NoriSat : MonoBehaviour
     {
@@ -38,7 +38,7 @@ namespace FangsHonor.Sat
                 s.sprite = nor;
                 s.sortingOrder = ordine;
                 float w = fel == Fel.Ceata ? Random.Range(8f, 13f) : Random.Range(7f, 11f);   // units: 100 px each
-                float h = w * (fel == Fel.Ceata ? Random.Range(0.24f, 0.38f) : Random.Range(0.45f, 0.6f));
+                float h = w * (fel == Fel.Ceata ? Random.Range(0.18f, 0.3f) : Random.Range(0.45f, 0.6f));
                 go.transform.localScale = new Vector3(w / nor.bounds.size.x, h / nor.bounds.size.y, 1f);
                 go.transform.position = new Vector3(-12f + i * (24f / cati) + Random.Range(-1.5f, 1.5f), Y(), 0f);
                 s.flipX = Random.value < 0.5f;

@@ -385,10 +385,10 @@ Gândurile și povestirea din Baum sunt la „eu”, cumpărăturile și munca s
 ## Ceața, prim-planul, numele drumurilor (făcut, 25 decembrie 2026, în tura de noapte; propus de Claude)
 
 - **`primplan=<x,y x,y ...>`** (0..1, câte un poligon pe rând): bucăți din fundal desenate din nou peste oameni. Poligoanele sunt cele trase de autor în Actul 1 (`data/aranjare/*.json`, „primPlan”). Le au: sala tavernei, taverna, piața, biserica, câmpurile, casa lui Finn, coliba, Magazinul, marginea și locul de campare. Pădurea și poarta nu, fiindcă acolo nu stă nimeni.
-- **`eticheta=<loc>|<nume>|<x>|<y>`**: numele unui drum pe plăcuța de lemn, mereu la vedere (mijlocul ei, în pixeli). Se poate da clic și pe ea. Conturul locului se aprinde doar sub mouse, iar semnul „!” stă în dreapta ei. Semnul altei clădiri nu cade pe plăcuță: coboară sub ea, pe acoperiș (taverna, sub „Spre pădure”).
+- **`contur=<loc>|<x,y x,y ...>`** la un drum (0..1): zona lui, desenată de autor în Actul 1 (`data/aranjare/*.json`); lucește puțin și se aprinde sub mouse. Se corectează aici, apoi `Tools/img/sat_imagini.py` (imaginea `contur_<loc>.png`) și `SatBuilder`. Plăcuțele cu nume (`eticheta=`) au ieșit (autorul, 27 decembrie 2026).
 - **`decupaj_ascuns=<id>|<de la>|<până la>`**: decupajul lipsește între orele acelea, iar fundalul lor rămâne întreg (dimineața, secerătorii din lan).
 - **`lumina=`**: mărimea poate fi și `<lățime>x<înălțime>` (luna din geamul lui Vale).
-- **`ceata=`**: pata e acum albă (`ceata.png`), deci tăria e cam jumătate față de înainte: 0.2–0.33.
+- **`ceata=`**: doar o dâră subțire la marginea de jos, de zori până pe la 10 (autorul, 27 decembrie 2026: mult mai fină): tăria 0.05–0.09, mijlocul petelor între 1040 și 1120.
 - **Oamenii dintr-o cameră fără imagine de noapte** rămân la fel de luminați ca ea.
 - **Issem** stă puțin mai jos decât în Actul 1 (0.755 în loc de 0.6416): pergamentul cu pasul de acum îi acoperea fața. Gardul din fața lui are un poligon `primplan=` în plus (Claude).
 - După o schimbare la `primplan=` sau `decupaj_ascuns=`, rulează `sat_imagini.py`, apoi construiește satul din nou.

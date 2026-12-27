@@ -1,0 +1,74 @@
+[
+ {
+  "luna": 1,
+  "nume": "Gerar",
+  "desen": "arta/luna_01_gerar.png",
+  "vorba": "Crapă pietrele de ger."
+ },
+ {
+  "luna": 2,
+  "nume": "Făurar",
+  "desen": "arta/luna_02_faurar.png",
+  "vorba": "Fierarul drege plugurile pentru primăvară."
+ },
+ {
+  "luna": 3,
+  "nume": "Marț",
+  "desen": "arta/luna_03_mart.png",
+  "vorba": "Ies ghioceii și se leagă șnurul alb cu roșu."
+ },
+ {
+  "luna": 4,
+  "nume": "Prier",
+  "desen": "arta/luna_04_prier.png",
+  "vorba": "Ba plouă, ba e soare. Se nasc mieii."
+ },
+ {
+  "luna": 5,
+  "nume": "Florar",
+  "desen": "arta/luna_05_florar.png",
+  "vorba": "Înfloresc merii și câmpul."
+ },
+ {
+  "luna": 6,
+  "nume": "Cireșar",
+  "desen": "arta/luna_06_ciresar.png",
+  "vorba": "Se coc cireșele."
+ },
+ {
+  "luna": 7,
+  "nume": "Cuptor",
+  "desen": "arta/luna_07_cuptor.png",
+  "vorba": "Arde soarele. Se seceră grâul."
+ },
+ {
+  "luna": 8,
+  "nume": "Gustar",
+  "desen": "arta/luna_08_gustar.png",
+  "vorba": "Se gustă din toate roadele."
+ },
+ {
+  "luna": 9,
+  "nume": "Răpciune",
+  "desen": "arta/luna_09_rapciune.png",
+  "vorba": "Pleacă rândunelele. Se seamănă grâul de toamnă."
+ },
+ {
+  "luna": 10,
+  "nume": "Brumărel",
+  "desen": "arta/luna_10_brumarel.png",
+  "vorba": "Cade bruma subțire. Se strâng lemnele."
+ },
+ {
+  "luna": 11,
+  "nume": "Brumar",
+  "desen": "arta/luna_11_brumar.png",
+  "vorba": "Brumă groasă și ceață."
+ },
+ {
+  "luna": 12,
+  "nume": "Undrea",
+  "desen": "arta/luna_12_undrea.png",
+  "vorba": "Se tricotează la gura sobei, cu undrelele."
+ }
+]

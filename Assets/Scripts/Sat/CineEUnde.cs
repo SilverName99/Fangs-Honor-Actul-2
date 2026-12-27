@@ -315,20 +315,6 @@ namespace FangsHonor.Sat
 
         static bool Tine(Calatoria.Optiune o, float ora) => (string.IsNullOrEmpty(o.cine) || Grupul.InGrup(o.cine)) && Tine(o.cere, ora);
 
-        /// <summary>What someone sells at an hour, with its price ("pâine 2 · carne friptă 3"), and a bed at the inn.</summary>
-        public static string Vinde(string cine, float ora)
-        {
-            var p = PovesteaSat.Instanta;
-            if (p == null || string.IsNullOrEmpty(cine)) return "";
-            var l = p.MarfaLui(cine).Where(m => m.pret > 0).Select(m => $"{Mic(Rucsacul.Nume(m.id))} {m.pret}").ToList();
-            var d = p.discutii.FirstOrDefault(x => x.cine == cine && Tine(x.cere, ora));
-            if (d != null)
-                foreach (var o in d.optiuni)
-                    if (Tine(o, ora) && Efecte(o.efecte).Any(e => e.cheie is "somn" or "seara"))
-                        l.Add(Numar(o.efecte, "monede") < 0f ? $"pat {-Numar(o.efecte, "monede")}" : "pat");
-            return string.Join(" · ", l.Select(x => x.Replace(' ', '\u00A0')));
-        }
-
         /// <summary>The hours of the work someone or something has for Vale at an hour (4 and 2 at Issem's).</summary>
         public static List<float> OreDeLucru(string cine, float ora)
         {
@@ -430,7 +416,5 @@ namespace FangsHonor.Sat
 
         static float Numarul(string v) =>
             float.TryParse(v.TrimStart('+'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var n) ? n : 0f;
-
-        static string Mic(string s) => string.IsNullOrEmpty(s) ? s : char.ToLowerInvariant(s[0]) + s.Substring(1);
     }
 }

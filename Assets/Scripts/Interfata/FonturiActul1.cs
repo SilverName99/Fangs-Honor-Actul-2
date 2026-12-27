@@ -57,6 +57,22 @@ namespace FangsHonor.Interfata
         /// <summary>Dancing Script: the book's titles.</summary>
         public static TMP_FontAsset Dancing => Scris(ref s_Dancing, "Fonturi/DancingScript SDF");
 
+        static TMP_FontAsset s_Cinzel;
+
+        /// <summary>Cinzel Bold, made while playing from the font's file, as the book's handwriting is (without it, <paramref name="altfel"/>).</summary>
+        public static TMP_FontAsset CinzelGros(TMP_FontAsset altfel)
+        {
+            if (s_Cinzel != null) return s_Cinzel;
+            var ttf = Resources.Load<Font>("Fonturi/CinzelBold");
+            try { s_Cinzel = ttf != null ? TMP_FontAsset.CreateFontAsset(ttf) : null; }
+            catch { s_Cinzel = null; }
+            if (s_Cinzel == null) return altfel;
+            s_Cinzel.name = "Cinzel Bold (din joc)";
+            s_Cinzel.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+            s_Cinzel.fallbackFontAssetTable = new List<TMP_FontAsset> { altfel };
+            return s_Cinzel;
+        }
+
         /// <summary>Segoe UI Symbol, from the system: the signs the handwriting hasn't (✓, ▸), as the browser finds them.</summary>
         public static TMP_FontAsset Semne => Sistem("Segoe UI Symbol", "Regular", null);
 

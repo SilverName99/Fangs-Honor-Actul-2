@@ -38,14 +38,6 @@ namespace FangsHonor.Sat
         [Tooltip("Cât de tare strălucește în repaus, ziua și noaptea (doar dacă e vizibilă). Pe ploaie și ceață, ca noaptea; un om, în ceață, mai tare.")]
         public Vector2 repaus = new Vector2(0.24f, 0.1f);
 
-        [Tooltip("Numele scris pe plăcuța de lemn de lângă drum (Spre pădure); gol = fără. Cu ea, conturul se aprinde doar sub mouse.")]
-        public string eticheta;
-        [Tooltip("Mijlocul plăcuței, în pixeli pe imaginea de 1920×1080.")]
-        public Vector2 etichetaLa;
-
-        /// <summary>How wide the plate came out (EticheteLocuri), in the picture's pixels; 0 = not made yet.</summary>
-        public float EtichetaLatime { get; set; }
-
         [System.Serializable]
         public class Blocaj
         {
@@ -123,8 +115,7 @@ namespace FangsHonor.Sat
         void Update()
         {
             // (not while one talks: then nothing in the picture is pressed)
-            // (a way with its name on a plate answers through the plate: its outline, half under the interface, was a scrawl)
-            float tinta = Sub ? string.IsNullOrEmpty(eticheta) ? aprinsa : 0f : vizibila && string.IsNullOrEmpty(eticheta) && !PovesteaSat.Deschisa && Raspunde() ? InRepaus() : 0f;
+            float tinta = Sub ? aprinsa : vizibila && !PovesteaSat.Deschisa && Raspunde() ? InRepaus() : 0f;
             float a = m_A < 0f ? tinta : Mathf.MoveTowards(m_A, tinta, Time.deltaTime / 0.25f);
             float p = m_Om != null ? m_Om.Prezent : 1f;   // someone's outline comes and goes with him
             float n = straluciriNoapte.Count > 0 ? TimpSat.Noapte : 0f;

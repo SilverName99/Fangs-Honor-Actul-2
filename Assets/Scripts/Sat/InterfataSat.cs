@@ -10,10 +10,11 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// The village's interface, in the fight's style (the same theme), as in Act 1 and in layout A chosen by the author
-    /// (interfata_actul2.md): the group's faces and the provisions at the top left, the place's name at the top middle on
-    /// its band, the day/night dial with the hour and the date and the weather between it and the square buttons at the
-    /// top right (items, book, menu, full screen), the convoy's days under them, "Înapoi" at the bottom right, the card
-    /// under the mouse (the place's name and who is there now). Built in code at start, like the fight's.
+    /// (interfata_actul2.md): the group's faces at the top left and, if the player asks for it in the book, a mission's step
+    /// under them, the place's name at the top middle on its band, the day/night dial with the hour and the date and the
+    /// weather between it and the square buttons at the top right (items, book, menu), the convoy's days under them, "Înapoi"
+    /// at the bottom right. None of these has a card under the mouse, and there are no plates with the rations, the coins and
+    /// the wood (decided by the author, 27 December 2026). Built in code at start, like the fight's.
     /// </summary>
     public partial class InterfataSat : MonoBehaviour
     {
@@ -31,7 +32,11 @@ namespace FangsHonor.Sat
         RectTransform m_Canvas, m_Fisa, m_Placa, m_Inapoi;
         BaraGrupului m_Bara;
         NotaPasului m_Nota;
-        // on the big map (Aldenor's) a place's card stays at the left, under the coins (asked by the author)
+
+        /// <summary>The step of the mission followed is on the screen, under the faces.</summary>
+        public bool NotaSeVede => m_Nota != null && m_Nota.gameObject.activeSelf;
+
+        // on the big map (Aldenor's) what is said of a place stays at the left, under the faces (asked by the author)
         bool m_HartaMare, m_FisaLoc;
         TextMeshProUGUI m_FisaTitlu, m_FisaText, m_Nume;
         CanvasGroup m_FisaGrup;
@@ -50,7 +55,7 @@ namespace FangsHonor.Sat
         CanvasGroup m_HartaGrup;
         Image m_HartaImg;
         TextMeshProUGUI m_HartaText;
-        string m_HartaSpre, m_HartaTitlu, m_HartaFisa;
+        string m_HartaSpre;
 
         /// <summary>Tests: the mouse is here (screen pixels), not where the real one is.</summary>
         [Uitat("for tests")] public static Vector2? MouseTest;
@@ -86,19 +91,21 @@ namespace FangsHonor.Sat
 
             // Layout A (chosen by the author, 18 December 2026, interfata_actul2.md), with the dial, the weather and the
             // hour moved between the place's name and the four buttons (asked by him):
-            // the group at the top left, its faces with health and armour, the rations and the coins under them
-            m_Bara = BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f, FisaSub,
-                                 mb => DeschideCartea(0, mb), () => DeschideInventarul(), zimbrac => Animale.Arata(this, zimbrac));
-            // the step of now, pinned under the coins (part of the group's bar: it hides with it while one talks), and
-            // Act 1's signs over whoever has something for the player
-            m_Nota = NotaPasului.Creeaza((RectTransform)m_Bara.transform, m_Bara.SubPlacute, () => DeschideCartea(2), FisaSub);
+            // the group at the top left, its faces with health and armour
+            m_Bara = BaraGrupului.Creeaza(m_Canvas, tema, new Vector2(18f, -12f), 70f,
+                                 mb => DeschideCartea(0, mb), zimbrac => Animale.Arata(this, zimbrac));
+            // the step of the mission followed, if the player asked for it in the book (part of the group's bar: it hides with it
+            // while one talks), and Act 1's signs over whoever has something for the player
+            m_Nota = NotaPasului.Creeaza((RectTransform)m_Bara.transform, m_Bara.SubFete, () => DeschideCartea(2, null, Misiunile.Urmarita?.misiune.id));
             var semne = SemneMisiuni.Creeaza(this, m_Canvas);
-            EticheteLocuri.Creeaza(this, m_Canvas);   // under the signs: the names of the ways without a building
+            m_Fete = FeteleLocului.Creeaza(this, m_Canvas);   // the faces over the place under the mouse
             m_Privire = PrivireAnsamblu.Creeaza(this, m_Canvas, semne);   // Tab: every place with its name and who is there
             // the dial with the hour and the date and the weather, left of the buttons; the convoy's days under the buttons
             if (tema.ceasRama != null)
-                m_Semne = SemneleZilei.Creeaza(m_Canvas, tema, 488f, FisaSub);   // left of Act 1's buttons
-            FaTimpul();   // its card, and the day's page (InterfataSat.Ziua.cs)
+            {
+                m_Semne = SemneleZilei.Creeaza(m_Canvas, tema, 374f);   // left of Act 1's buttons
+                m_Semne.ClicPeCeas = DeschideCalendarul;
+            }
 
             // the place's name, at the top middle, on Act 1's parchment (its own scene's title) with the gold diamond over it
             var pl = Pergament.Placuta("Locul", m_Canvas, 66f);
@@ -143,8 +150,8 @@ namespace FangsHonor.Sat
             Ui.Umple(m_HartaText.rectTransform, 24f, 1f);
             m_HartaText.textWrappingMode = TextWrappingModes.NoWrap;
             var hm = LaMouse.Buton(hf.gameObject, 1.06f);
-            hm.intra = () => { hl.enabled = hs != null; FisaSub(m_HartaTitlu, m_HartaFisa); };
-            hm.iese = () => { hl.enabled = false; FisaSub(null, null); };
+            hm.intra = () => hl.enabled = hs != null;
+            hm.iese = () => hl.enabled = false;
             hm.clic = () =>
             {
                 Fisa(null, null);
@@ -154,24 +161,23 @@ namespace FangsHonor.Sat
             };
             m_Harta.gameObject.SetActive(false);
 
-            // the square buttons, icons only, at the top right (as in Act 1): the items, the book, the menu, the full
-            // screen; the name shows under the mouse.
-            var butoane = new (string nume, Sprite icon, string titlu, string text, System.Action clic)[]
+            // the square buttons, icons only, at the top right (as in Act 1): the items (I), the book (C), the menu. The full
+            // screen is in the options (decided by the author, 27 December 2026), and on the key F
+            var butoane = new (string nume, Sprite icon, System.Action clic)[]
             {
                 // Act 1's icons on Act 1's buttons (asked by the author)
-                ("Inventar", FonturiActul1.Piesa("ui_icon_inventar") ?? tema.iconRucsac, "Inventar (I)", "Rucsacul grupului și echipamentul fiecăruia.", () => DeschideInventarul()),
-                ("Cartea", FonturiActul1.Piesa("ui_icon_personaje") ?? tema.grupul, "Cartea (C)", "Grupul, abilitățile, misiunile și jurnalul drumului.", () => DeschideCartea()),
-                ("Meniu", FonturiActul1.Piesa("ui_icon_meniu") ?? tema.iconMeniu, "Meniu", "Opțiunile, meniul principal, ieșirea din joc.", () => DeschideMeniul()),
-                ("Ecran", FonturiActul1.Piesa("ui_icon_ecran") ?? tema.iconEcranComplet, "Ecran complet (F)", "", () => Joc.ComutaEcranComplet()),
+                ("Inventar", FonturiActul1.Piesa("ui_icon_inventar") ?? tema.iconRucsac, () => DeschideInventarul()),
+                ("Cartea", FonturiActul1.Piesa("ui_icon_personaje") ?? tema.grupul, () => DeschideCartea()),
+                ("Meniu", FonturiActul1.Piesa("ui_icon_meniu") ?? tema.iconMeniu, () => DeschideMeniul()),
             };
             for (int i = 0; i < butoane.Length; i++)
             {
                 var b = butoane[i];
-                ButonPatrat(b.nume, b.icon, b.titlu, b.text, new Vector2(-24f - (butoane.Length - 1 - i) * 114f, -22f), b.clic);
+                ButonPatrat(b.nume, b.icon, new Vector2(-24f - (butoane.Length - 1 - i) * 114f, -22f), b.clic);
             }
 
             m_Gol = NimeniAici.Creeaza(this, m_Canvas, m_Placa);   // an empty room says so, under its name
-            FaFisa();   // the card under the mouse (InterfataSat.Fisa.cs)
+            FaFisa();   // the card at the mouse (InterfataSat.Fisa.cs)
             FaNoutatile();   // what is new in the book (InterfataSat.Carte.cs)
 
             // the screen behind an open window, blurred (asked by the author)
@@ -302,8 +308,8 @@ namespace FangsHonor.Sat
             m_Fisa.SetAsLastSibling();
         }
 
-        // a square button at the top right, like the fight's (the dark slate frame, the icon in it), its card under the mouse
-        void ButonPatrat(string nume, Sprite icon, string titlu, string text, Vector2 poz, System.Action clic)
+        // a square button at the top right, like the fight's (the dark slate frame, the icon in it)
+        void ButonPatrat(string nume, Sprite icon, Vector2 poz, System.Action clic)
         {
             var normal = FonturiActul1.Piesa("ui_hud_buton");
             var sub = FonturiActul1.Piesa("ui_hud_buton_hover");
@@ -332,8 +338,8 @@ namespace FangsHonor.Sat
                 Ui.Pune(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(67f, 67f), new Vector2(-1.5f, 1f));
             }
             var lm = LaMouse.Pe(im.gameObject);
-            lm.intra += () => { if (peste != null) { peste.gameObject.SetActive(true); im.color = new Color(1f, 1f, 1f, 0f); } else im.color = new Color(1.25f, 1.2f, 1.05f); FisaSub(titlu, text); };
-            lm.iese += () => { if (peste != null) peste.gameObject.SetActive(false); im.color = Color.white; FisaSub(null, null); };
+            lm.intra += () => { if (peste != null) { peste.gameObject.SetActive(true); im.color = new Color(1f, 1f, 1f, 0f); } else im.color = new Color(1.25f, 1.2f, 1.05f); };
+            lm.iese += () => { if (peste != null) peste.gameObject.SetActive(false); im.color = Color.white; };
             lm.clic += () => clic?.Invoke();
         }
 
@@ -439,23 +445,19 @@ namespace FangsHonor.Sat
             m_HartaMare = v.id == "aldenor";
             InSat(v);
             // the maps: the map one level up (or, on Aldenor's, the sector's) instead of "Înapoi"
-            string spre = null, nume = null, titlu = null, fisa = null;
+            string spre = null, nume = null;
             Sprite ic = null;
             if (v.id == "aldenor" || v.parinte == "sector")
             {
                 spre = "sector";
                 ic = tema.iconHartaZonei;
                 nume = "Sectorul 7";
-                titlu = "Harta sectorului";
-                fisa = "Sectorul 7, al Baumului: drumurile și locurile din jur, până la Rast, sătucul cu cai.";
             }
             else if (v.parinte == "aldenor")
             {
                 spre = "aldenor";
                 ic = tema.iconHartaMare;
                 nume = "Aldenor";
-                titlu = "Harta Aldenorului";
-                fisa = "Harta mare a regatului. Sectorul 7, al Baumului, e la capătul de răsărit al drumului mare.";
             }
             bool cuHarta = spre != null && ic != null && m_Harta != null;
             if (cuHarta)
@@ -463,14 +465,11 @@ namespace FangsHonor.Sat
                 m_HartaSpre = spre;
                 m_HartaImg.sprite = ic;
                 m_HartaText.text = nume;
-                m_HartaTitlu = titlu;
-                m_HartaFisa = fisa;
             }
             if (m_Harta != null) m_Harta.gameObject.SetActive(cuHarta);
             m_Inapoi.gameObject.SetActive(!cuHarta && !string.IsNullOrEmpty(v.parinte));
             // without Kaia's map, its icon is dim
             if (cuHarta && m_HartaGrup != null) m_HartaGrup.alpha = m_HudAscuns ? 0f : AlfaHarta;
-            if (cuHarta && spre == "sector" && !Povestea.Are(SemnHartaSectorului)) m_HartaFisa = "N-ai încă harta împrejurimilor: o are Kaia.";
             LasaNumeleHartii();
         }
 
@@ -489,20 +488,19 @@ namespace FangsHonor.Sat
             if (m_Harta != null) m_Harta.gameObject.SetActive(false);
         }
 
-        /// <summary>The card for what's under the mouse (null = none): its name and what is there now.</summary>
-        public void Fisa(TintaSat t)
+        /// <summary>What is under the mouse (null = nothing): over a place, the faces of those who are there; beside someone or
+        /// something, only its name. (With the plates of the whole view up, neither: they have both.)
+        /// <paramref name="lasat"/>: the name of what the mouse has just left.</summary>
+        public void SubMouse(TintaSat t, string lasat)
         {
-            if (t == null || SePriveste && SubPlacuta != t)   // (with all the plates up, only for the one under the mouse)
-            {
-                Fisa(null, null);
-                return;
-            }
             if (m_Fisa == null) return;
-            Fisa(t.nume, "");
-            // (on Aldenor's map a place is a land: only its words; the title as above, or the card would not know whose it is)
-            if (m_HartaMare) ScrieFisa(Ui.Legat(t.nume), string.Join("\n", CineEUnde.Randuri(t, CineEUnde.Acum, new List<CineEUnde.Om>()).Append(string.IsNullOrEmpty(t.vedere) ? "<i>Până acolo e cale lungă.</i>" : "")).Trim());
-            else FisaTintei(t);
-            m_FisaLoc = true;
+            if (SePriveste) t = null;
+            bool loc = t != null && (!string.IsNullOrEmpty(t.vedere) || string.IsNullOrEmpty(t.discutie));
+            m_Fete.Arata(loc ? t : null);
+            if (loc) t = null;
+            if (!LiberaPentru(t == null, lasat)) return;
+            Fisa(t != null ? t.nume : null, "");
+            if (t != null) FisaTintei(t);
         }
 
         // the panel over which the card stays, instead of beside the mouse, and the group's words, which come up just over the road's band
@@ -551,23 +549,12 @@ namespace FangsHonor.Sat
 
         const float k_MesajTine = 1.8f;
 
-        bool m_FisaSus;   // the card is that of a button or a face, and the mouse is on it
-
         /// <summary>Whether the card may be given to what is under the mouse now (<paramref name="gol"/>: nothing is):
         /// not in a message's first moments, and the mouse leaving something doesn't take a message away, nor the card of
         /// the button it went onto (in the same frame the button is heard first, then the place left behind; by the name of that
         /// place, <paramref name="lasat"/>: the card is no longer its own when a button of the road's band has it).</summary>
         public bool LiberaPentru(bool gol, string lasat = null) =>
-            gol ? m_Mesaj <= 0f && !m_FisaSus && (lasat == null || m_FisaTitlu.text == Ui.Legat(lasat)) : m_MesajTine <= 0f;
-
-        // the card of what is under the mouse (null = the mouse left it), unless a message has it
-        void FisaSub(string titlu, string text)
-        {
-            m_FisaSus = false;
-            if (!LiberaPentru(titlu == null)) return;
-            Fisa(titlu, text);
-            m_FisaSus = titlu != null;
-        }
+            gol ? m_Mesaj <= 0f && (lasat == null || m_FisaTitlu.text == Ui.Legat(lasat)) : m_MesajTine <= 0f;
 
         /// <summary>How many seconds a message stays: a moment to notice it and about 17 letters a second to read it,
         /// between 1.8 s (as until now) and 9 s. PROVISIONAL (proposed by Claude).</summary>
@@ -643,7 +630,6 @@ namespace FangsHonor.Sat
             }
             Mesaj("Dormi", $"Ai dormit {(ore >= 1.5f ? $"{Mathf.RoundToInt(ore)} ore" : "o oră")}. {Convoiul.MaiAre(trezire)}.");
             mz.AvanseazaOra(ore, Mathf.Clamp(ore * 0.25f, 1f, 3f));
-            if (panaDimineata) ZiuaDupaSomn();
             Salvare.Acum("slept");
         }
 
@@ -763,8 +749,7 @@ namespace FangsHonor.Sat
         {
             VremeaDrumului.Tine(TimpSat.Momentul);   // the weather changes by itself, in the village and on the road
             VeziDeLuat();
-            VeziZiua();
-            if (m_Semne != null && m_FisaSus && !AreMesaj) m_Semne.TineFisa();
+            if (m_Nota != null) m_Nota.Vezi(!m_HartaMare);
             Convoiul.Vezi(this);
             var k = UnityEngine.InputSystem.Keyboard.current;
             if (k == null) return;
@@ -810,22 +795,11 @@ namespace FangsHonor.Sat
             }
             if (m_FisaGrup.alpha <= 0f) return;
             var r = m_Canvas.rect;
-            // on the big map, a sector's card at the left, under the coins (asked by the author) and the pinned note
-            var monede = m_Nota != null ? m_Nota.Rt : m_Bara != null ? m_Bara.PlacaMonede : null;
-            if (m_HartaMare && m_FisaLoc && monede != null)
+            // on the big map, at the left under the faces, off the painted names (asked by the author)
+            if (m_HartaMare && m_FisaLoc && m_Bara != null)
             {
-                var c = new Vector3[4];
-                monede.GetWorldCorners(c);
-                var jos = (Vector2)m_Canvas.InverseTransformPoint(c[0]) - r.min;
-                m_Fisa.anchoredPosition = new Vector2(jos.x, jos.y - 14f);
-                return;
-            }
-            // over the pinned note: at its right, so that the note stays whole to read
-            if (m_Nota != null && m_Mesaj <= 0f && !FereastraDeschisa && RectTransformUtility.RectangleContainsScreenPoint(m_Nota.Rt, Mouse, null))
-            {
-                var c = new Vector3[4];
-                m_Nota.Rt.GetWorldCorners(c);
-                m_Fisa.anchoredPosition = (Vector2)m_Canvas.InverseTransformPoint(c[2]) - r.min + new Vector2(10f, 0f);
+                var st = (Vector2)m_Canvas.InverseTransformPoint(m_Bara.transform.TransformPoint(m_Bara.SubFete)) - r.min;
+                m_Fisa.anchoredPosition = st;
                 return;
             }
             // of something in the picture: beside it, never over it

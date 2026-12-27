@@ -69,7 +69,7 @@ namespace FangsHonor.Sat
             f = FonturiActul1.Georgia(ui.tema.font);
             fb = FonturiActul1.GeorgiaBold(ui.tema.font);
             fi = FonturiActul1.GeorgiaItalic(ui.tema.font);
-            titlu = CinzelGros(ui.tema.FontTitlu);
+            titlu = FonturiActul1.CinzelGros(ui.tema.FontTitlu);
 
             // the edges, the top and the ground of the place, darker (it takes the mouse: nothing under the window hears it)
             if (voal) Ui.Umple(Ui.Imagine("Voal", root, Piesa("voal"), Color.black).rectTransform);
@@ -89,22 +89,6 @@ namespace FangsHonor.Sat
             Pune(m_Romb, "ornament", 0f, 0f, 170f, 50f);
             fata = Scena("Fata");
             m_Fisa = FisaTava.Creeaza(this);
-        }
-
-        static TMP_FontAsset s_Cinzel;
-
-        // (made while playing from the font's file, as the book's handwriting is; without it, the theme's thinner Cinzel)
-        static TMP_FontAsset CinzelGros(TMP_FontAsset altfel)
-        {
-            if (s_Cinzel != null) return s_Cinzel;
-            var ttf = Resources.Load<Font>("Fonturi/CinzelBold");
-            try { s_Cinzel = ttf != null ? TMP_FontAsset.CreateFontAsset(ttf) : null; }
-            catch { s_Cinzel = null; }
-            if (s_Cinzel == null) return altfel;
-            s_Cinzel.name = "Cinzel Bold (din joc)";
-            s_Cinzel.atlasPopulationMode = AtlasPopulationMode.Dynamic;
-            s_Cinzel.fallbackFontAssetTable = new List<TMP_FontAsset> { altfel };
-            return s_Cinzel;
         }
 
         RectTransform Scena(string nume)

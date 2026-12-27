@@ -48,7 +48,7 @@ namespace FangsHonor.Sat
     /// <summary>
     /// Where the group has got to in its missions. A step is ticked once: the first time what it asks holds, a sign of the
     /// story is set for it ("pas:&lt;mission&gt;/&lt;step&gt;"), so nothing that changes later (rations eaten, the group back in
-    /// Baum) unticks it. On the main road a step done ticks those before it too. The book, the note pinned under the coins
+    /// Baum) unticks it. On the main road a step done ticks those before it too. The book, the note under the faces
     /// and the signs over people all read it from here.
     /// </summary>
     public static class Misiunile
@@ -74,9 +74,10 @@ namespace FangsHonor.Sat
 
         [Uitat("a file of the game")] static ListaMisiuni s_Lista;
 
-        /// <summary>The mission whose step is pinned under the coins (null = the main one). A side one started takes the
-        /// note; done, it gives it back; the book can pin another.</summary>
-        [Salvat] static string s_Prinsa;
+        /// <summary>The mission whose step stands on the screen, under the faces: only if the player asks for it in the book, by
+        /// the rhomb before its name (decided by the author, 27 December 2026). One at a time; null = none, as at the
+        /// beginning.</summary>
+        [Salvat] static string s_Urmarita;
 
         [Uitat("worked out from the signs, each frame")] static List<Stare> s_Stari;
         [Uitat("worked out from the signs, each frame")] static int s_Cadru = -1;
@@ -85,7 +86,7 @@ namespace FangsHonor.Sat
         static void Uita()
         {
             s_Lista = null;
-            s_Prinsa = null;
+            s_Urmarita = null;
             s_Stari = null;
             s_Cadru = -1;
         }
@@ -101,15 +102,9 @@ namespace FangsHonor.Sat
 
         public static ListaMisiuni.Misiune Cu(string id) => Toate.FirstOrDefault(m => m.id == id);
 
-        /// <summary>A side mission begins: its step is pinned under the coins. Null, or the name of none ("principala"): the
-        /// main road's again (the group sets out, or the side one is put off); the book can pin it back.</summary>
-        public static void Prinde(string id)
-        {
-            LaZi();   // (what the main road had done by now is ticked first: only a step done after this takes the note back)
-            var m = Cu(id);
-            s_Prinsa = m == null || m.principala ? null : id;
-            s_Cadru = -1;
-        }
+        /// <summary>The rhomb before a mission's name was clicked in the book: its step comes on the screen, instead of the one
+        /// that was there; clicked again, it goes.</summary>
+        public static void Urmareste(string id) => s_Urmarita = Urmarita?.misiune.id == id ? null : id;
 
         // ---------------------------------------------------------------- the states of the game a step may ask for
 
@@ -232,7 +227,6 @@ namespace FangsHonor.Sat
         {
             if (Povestea.Are(Bifa(m, p))) return;
             Povestea.Pune(Bifa(m, p));
-            if (m.principala) s_Prinsa = null;   // a step done on the main road: its next one is under the coins again, not a side story's
         }
 
         static Stare Starea(ListaMisiuni.Misiune m)
@@ -270,17 +264,15 @@ namespace FangsHonor.Sat
         /// <summary>The main story's chapter of now (the last one, once all are closed).</summary>
         public static Stare Principala => Incepute().LastOrDefault(s => s.misiune.principala);
 
-        /// <summary>The mission pinned under the coins: the side one picked, while it goes on; else the main one.</summary>
-        public static Stare Prinsa
+        /// <summary>The mission followed on the screen (null = none); once it is over it is no longer followed.</summary>
+        public static Stare Urmarita
         {
             get
             {
-                if (s_Prinsa != null)
-                {
-                    var s = Incepute().FirstOrDefault(x => x.misiune.id == s_Prinsa);
-                    if (s != null && !s.gata) return s;
-                }
-                return Principala;
+                if (s_Urmarita == null) return null;
+                var s = Incepute().FirstOrDefault(x => x.misiune.id == s_Urmarita);
+                if (s != null && !s.gata) return s;
+                return null;
             }
         }
 

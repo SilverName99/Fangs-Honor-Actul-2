@@ -1,0 +1,464 @@
+{
+ "evenimente": [
+  {
+   "id": "p01_prima_poarta",
+   "capitol": "Prolog",
+   "an": -888,
+   "luna": 5,
+   "zi": 10,
+   "an_text": "acum vreo 2000 de ani",
+   "titlu": "Prima poartă",
+   "text": "Adânc în codru, elfii de pădure găsesc poarta aerului. Nu spun nimănui și o păzesc de atunci."
+  },
+  {
+   "id": "p02_karzor",
+   "capitol": "Prolog",
+   "an": -800,
+   "luna": 7,
+   "zi": 20,
+   "an_text": "acum vreo 1900 de ani",
+   "titlu": "Ziua lui Karzor",
+   "text": "O oaste de oameni intră în codrul elfilor. Din cer senin se ridică Karzor, dragonul aerului, și cad fulgerele."
+  },
+  {
+   "id": "p03_poarta_focului",
+   "capitol": "Prolog",
+   "an": -388,
+   "luna": 8,
+   "zi": 5,
+   "an_text": "acum vreo 1500 de ani",
+   "titlu": "Poarta focului",
+   "text": "Trimiși de un rege îmbătrânit, oamenii găsesc în munți poarta focului. E închisă, iar cheia ei n-o știe nimeni."
+  },
+  {
+   "id": "p04_primul_calaret",
+   "capitol": "Prolog",
+   "an": -370,
+   "luna": 6,
+   "zi": 24,
+   "an_text": "acum vreo 1480 de ani",
+   "titlu": "Se deschide poarta focului",
+   "text": "După ani lungi, magii găsesc cheia. Pe tron e acum fiul regelui, iar din foc se întoarce primul om legat cu un dragon."
+  },
+  {
+   "id": "p05_inima_luminii",
+   "capitol": "Prolog",
+   "an": 912,
+   "luna": 9,
+   "zi": 12,
+   "an_text": "acum 200 de ani",
+   "titlu": "Inima Luminii",
+   "text": "În mina de la Kor, oamenii dau de un singur cristal mare. La prima rază de soare, se umple de lumină."
+  },
+  {
+   "id": "p06_cercul_luminii",
+   "capitol": "Prolog",
+   "an": 912,
+   "luna": 12,
+   "zi": 1,
+   "an_text": "acum 200 de ani",
+   "titlu": "Cercul Luminii",
+   "text": "Cei mai puternici magi întemeiază Cercul Luminii, ca să-i găsească pe cei în care se trezește darul dragonilor."
+  },
+  {
+   "id": "p07_ardrax",
+   "capitol": "Prolog",
+   "an": 1085,
+   "luna": 9,
+   "zi": 20,
+   "an_text": "pe vremea regelui Aldric",
+   "titlu": "Cerul roșu al Altarisului",
+   "text": "Când regele Aldric își cheamă dragonul, pe Ardrax, cerul se înroșește ca la apus. Copiii îl privesc de pe umerii părinților."
+  },
+  {
+   "id": "p08_biblioteca_sol",
+   "capitol": "Prolog",
+   "an": 1092,
+   "luna": 11,
+   "zi": 3,
+   "an_text": "acum 20 de ani",
+   "titlu": "Noaptea de la biblioteca Sol",
+   "text": "Magul Arcon vrea să corupă Inima Luminii. Regele Aldric îl oprește și își dă viața. Odată cu el moare și Ardrax."
+  },
+  {
+   "id": "p09_cedric",
+   "capitol": "Prolog",
+   "an": 1092,
+   "luna": 11,
+   "zi": 12,
+   "an_text": "acum 20 de ani",
+   "titlu": "Regele Cedric",
+   "text": "Coroana trece la Cedric, fiul regelui. Pentru prima oară după mult timp, regele nu mai are dragon."
+  },
+  {
+   "id": "p10_steagul_rosu",
+   "capitol": "Prolog",
+   "an": 1102,
+   "luna": 10,
+   "zi": 8,
+   "an_text": "acum 10 ani",
+   "titlu": "Steagul roșu",
+   "text": "Din Stepele Roșii vin orcii, sub un steag roșu cu un craniu. Ard satele de la graniță. Începe războiul."
+  },
+  {
+   "id": "p11_copacul_mare",
+   "capitol": "Prolog",
+   "an": 1112,
+   "luna": 3,
+   "zi": 21,
+   "titlu": "Bătălia de la copacul mare",
+   "text": "Copacul era în floare. Baum a încercat să-i oprească pe orci. Au căzut douăzeci și trei de viteji. Unul era Edwin."
+  },
+  {
+   "id": "p12_satul_cade",
+   "capitol": "Prolog",
+   "an": 1112,
+   "luna": 3,
+   "zi": 22,
+   "titlu": "Satul cade",
+   "text": "A doua zi, orcii intră în Baum. Ridică un zid, păzesc ieșirea și cer o taxă în fiecare săptămână."
+  },
+  {
+   "id": "a01_painea",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 8,
+   "zi": 26,
+   "titlu": "Pâinea mamei",
+   "text": "M-am trezit iar din visul cu clopotul. Mama mi-a dat pâine caldă. Până duminică trebuia să strâng cincizeci de monede."
+  },
+  {
+   "id": "a02_fierul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 8,
+   "zi": 28,
+   "titlu": "Fierul lui Bram",
+   "text": "Colectorul i-a luat lui Bram fierul ascuns. M-am dus la poartă și l-am câștigat înapoi la zaruri."
+  },
+  {
+   "id": "a03_taverna",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 8,
+   "zi": 29,
+   "titlu": "Cearta din tavernă",
+   "text": "Un orc a prins-o pe Agnes de braț. Unchiul Roderick s-a ridicat, iar eu m-am pus lângă el. I-am bătut pe amândoi orcii."
+  },
+  {
+   "id": "a04_kaia",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 8,
+   "zi": 30,
+   "titlu": "Kaia",
+   "text": "Trei lupi dădeau târcoale unei călărețe pe un tigru cu colți lungi. Am sărit s-o ajut. Era Kaia."
+  },
+  {
+   "id": "a05_tabara",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 1,
+   "titlu": "Tabăra ascunsă",
+   "text": "Am răpus cu Kaia lupul negru. Apoi m-a dus în tabăra ei din pădure și mi-a spus că e și locul meu."
+  },
+  {
+   "id": "a06_taxa",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 2,
+   "titlu": "Duminica taxei",
+   "text": "Orcii au bătut la ușă după taxă. De la cearta din tavernă, ne cer cu zece monede mai mult."
+  },
+  {
+   "id": "a07_finn",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 3,
+   "titlu": "Finn, la butuc",
+   "text": "Finn furase patruzeci de monede ca să-și hrănească mama și sora. L-am crezut. Am plătit și i-am deschis butucul."
+  },
+  {
+   "id": "a08_marta",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 4,
+   "titlu": "Trei flori galbene",
+   "text": "Am cules luminița-nopții la apus. Fratele Elian i-a făcut ceai mamei lui Finn și s-a rugat. Tusea s-a oprit."
+  },
+  {
+   "id": "a09_hartiile",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 5,
+   "titlu": "Hârtiile soldatului",
+   "text": "Sub patul unui soldat căzut am găsit hârtii vechi: un solz uriaș și o hartă. Noaptea am visat că zbor."
+  },
+  {
+   "id": "a10_soimul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 6,
+   "titlu": "Scrisoarea șoimului",
+   "text": "Un șoim i-a adus Kaiei veste: pădurile de departe au amuțit, iar Străjerii sunt chemați acasă. Ea a ales să rămână."
+  },
+  {
+   "id": "a11_pivnita",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 7,
+   "titlu": "Șobolanii din pivniță",
+   "text": "În pivnița tavernei am găsit trei șobolani mari cât câinii. Vorbeau. I-am răpus, dar lui Agnes nu i-am spus tot."
+  },
+  {
+   "id": "a12_lumanarile",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 8,
+   "titlu": "Douăzeci și trei de lumânări",
+   "text": "Unchiul a aprins câte o lumânare pentru fiecare căzut. La ultima n-a mai putut vorbi. Am spus eu numele tatei."
+  },
+  {
+   "id": "a13_copacul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 9,
+   "titlu": "Locul unde a căzut tata",
+   "text": "Unchiul m-a dus la copacul mare și mi-a spus adevărul: tata i-a poruncit să fugă și să aibă grijă de noi."
+  },
+  {
+   "id": "a14_cina",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 10,
+   "titlu": "Cina în familie",
+   "text": "Mama l-a chemat pe unchiul Roderick la masă, după șase luni. L-a iertat și l-a rugat să mă învețe să țin sabia."
+  },
+  {
+   "id": "a15_steagul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 11,
+   "titlu": "Steagul satului",
+   "text": "Luna era aproape plină. Am adus cu unchiul steagul rupt de pe câmp, iar mama l-a cusut la loc."
+  },
+  {
+   "id": "a16_sticla",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 13,
+   "titlu": "Ultima sticlă",
+   "text": "Am stat toată noaptea lângă unchiul, în biserică. În zori și-a vărsat plosca în noroi. De atunci nu mai bea."
+  },
+  {
+   "id": "a17_lumina",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 13,
+   "titlu": "Lumina din pădure",
+   "text": "M-au prins lupii. Niște raze de lumină i-au ars și i-au alungat. M-am trezit lângă Fratele Elian, cu rănile închise."
+  },
+  {
+   "id": "a18_sabiile",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 14,
+   "titlu": "Douăzeci și două de săbii",
+   "text": "Bram mi-a dat cheia cufărului pe care el nu-l putea deschide. Înăuntru erau săbiile celor căzuți. A tatei lipsea."
+  },
+  {
+   "id": "a19_toiagul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 14,
+   "titlu": "Toiagul celor 23",
+   "text": "Din săbii am făcut cu Bram un toiag. Fratele Elian i-a pus cristalul și mi l-a dat mie. L-am ascuns în cufărul meu."
+  },
+  {
+   "id": "a20_inelul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 15,
+   "titlu": "Inelul mamei",
+   "text": "Colectorul i-a smuls mamei verigheta de pe deget. Seara am coborât singur în Groapă și am câștigat-o înapoi."
+  },
+  {
+   "id": "a21_femeia",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 16,
+   "titlu": "Femeia în negru",
+   "text": "Un orc a oprit pe uliță o femeie în negru, cu fața acoperită. Ea l-a răpus cu un cuțit și s-a pierdut în noapte."
+  },
+  {
+   "id": "a22_convoiul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 17,
+   "titlu": "Convoiul",
+   "text": "De pe un deal am văzut, cu Kaia, cuști mari cât o casă, trase de zimbri. În ele stăteau, în lanțuri, dragoni."
+  },
+  {
+   "id": "a23_nimeni",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 18,
+   "titlu": "Nu vine nimeni",
+   "text": "Kaia numărase focurile orcilor. „Nu vine nimeni, Vale”, mi-a spus. „Atunci ne ridicăm noi”, i-am răspuns."
+  },
+  {
+   "id": "a24_mormintele",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 18,
+   "titlu": "Mormintele",
+   "text": "Patru șobolani săpau la mormintele celor douăzeci și trei. I-am alungat cu Finn și am pus pământul la loc."
+  },
+  {
+   "id": "a25_rugaciunea",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 19,
+   "titlu": "Lumina de la cimitir",
+   "text": "Am stat de pază cât Fratele Elian s-a rugat la morminte. Pământul celor douăzeci și trei a prins să lumineze."
+  },
+  {
+   "id": "a26_owen",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 24,
+   "titlu": "Noaptea nașterii",
+   "text": "Am adus-o pe bătrâna Morwen printre patrule. În zori s-a născut Owen, primul copil din Baum de după bătălie."
+  },
+  {
+   "id": "a27_custile",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 9,
+   "zi": 30,
+   "titlu": "Cuștile vânătorilor",
+   "text": "Pe o noapte fără lună, ne-am strecurat pe lângă cinci orci. Finn a deschis lacătele, iar lupoaica a fugit cu puii în pădure."
+  },
+  {
+   "id": "a28_seara",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 1,
+   "titlu": "O seară pentru cei 23",
+   "text": "Tot satul i-a plâns împreună, pentru prima oară. Unchiul le-a spus toate numele și nimeni n-a mai părut speriat."
+  },
+  {
+   "id": "a29_drumul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 2,
+   "titlu": "Drumul spre nord",
+   "text": "Am plecat cu unchiul după harta soldatului. Mama i-a cerut un singur lucru: să mă aducă înapoi pe picioarele mele."
+  },
+  {
+   "id": "a30_poarta_de_piatra",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 4,
+   "titlu": "Ciuta de rouă",
+   "text": "A doua zi de drum am găsit o ciută albă ca argintul, moartă de o săgeată de orc. Apoi am trecut de poarta de piatră."
+  },
+  {
+   "id": "a31_crapatura",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 5,
+   "titlu": "Crăpătura",
+   "text": "Am ajuns la crăpătura din pământ. Noaptea, în somn, un glas m-a trimis acasă. Unchiul m-a prins chiar pe margine."
+  },
+  {
+   "id": "a32_acasa",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 8,
+   "titlu": "Din nou acasă",
+   "text": "După trei zile de drum înapoi, mama ne aștepta în prag, cu un felinar. Nu i-am spus ce am găsit."
+  },
+  {
+   "id": "a33_armura",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 9,
+   "titlu": "Armura tatei",
+   "text": "Mama a scos de sub pat sabia tatei și armura lui, crăpată la mijloc. Am reparat-o cu Bram, cu ușa zăvorâtă."
+  },
+  {
+   "id": "a34_fluierul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 10,
+   "titlu": "Fluierul lui Finn",
+   "text": "Trei prieteni de-ai lui Finn luptă cu noi, cu arcurile. Finn mi-a dat un fluier de os: să suflu când vin prea mulți."
+  },
+  {
+   "id": "a35_focul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 11,
+   "titlu": "Focul din tabără",
+   "text": "Ne-am strâns la focul Kaiei: Bram, Fratele Elian, unchiul, Finn și eu. Terminăm ce au început cei douăzeci și trei."
+  },
+  {
+   "id": "a36_zorii",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 12,
+   "titlu": "Zorii de la poartă",
+   "text": "Am ieșit din ceață în armura tatei. Unchiul a venit în fugă, cu steagul sus: „Pentru Baum! Pentru cei 23!”"
+  },
+  {
+   "id": "a37_colectorul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 12,
+   "titlu": "Ultima lovitură",
+   "text": "Colectorul a venit ultimul. Bâta lui a trecut pe lângă capul meu, iar eu l-am răpus cu sabia tatei. Baum e liber."
+  },
+  {
+   "id": "a38_ochiul",
+   "capitol": "Actul 1",
+   "an": 1112,
+   "luna": 10,
+   "zi": 12,
+   "titlu": "Ochiul",
+   "text": "Am adormit în patul meu. În întuneric s-a deschis un ochi mare, auriu, cu pupila tăiată."
+  }
+ ]
+}

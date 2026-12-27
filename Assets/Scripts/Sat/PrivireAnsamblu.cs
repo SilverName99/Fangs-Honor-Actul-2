@@ -271,8 +271,7 @@ namespace FangsHonor.Sat
             var b = t.Margini;
             float cx = (b.center.x + 9.6f) * 100f, sus = (5.4f - b.max.y) * 100f, mijloc = (5.4f - b.center.y) * 100f;
             bool contur = loc && t.vizibila && t.GetComponentInChildren<PolygonCollider2D>() != null;
-            l.dorit = !string.IsNullOrEmpty(t.eticheta) ? new Vector2(t.etichetaLa.x, t.etichetaLa.y - h / 2f)
-                    : om ? new Vector2(cx, sus - h - 6f)
+            l.dorit = om ? new Vector2(cx, sus - h - 6f)
                     : !loc || contur ? new Vector2(cx, mijloc - inalt / 2f)
                     : new Vector2(cx, sus - 6f);
             return l;

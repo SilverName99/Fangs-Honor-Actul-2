@@ -1,0 +1,194 @@
+# Prologul din Actul 1 (data/prolog.json), neschimbat.
+titlu=Prolog
+
+parte=Tărâmurile celelalte
+
+Într-o seară senină, cerul Aldariei e plin de viață. Stolurile de păsări se întorc spre păduri, fumul vetrelor urcă drept din hornuri, iar primele stele încep să se aprindă. Undeva, departe, latră un câine; undeva mai aproape scârțâie un car întârziat. Toate acestea au ceva liniștitor. Ba chiar pașnic.
+
+Aldaria e lumea pe care o știm. Oameni, elfi, hurani și alte soiuri de făpturi. Făpturi de toate mărimile, formele și chipurile. Cetăți și sate, drumuri și râuri, secerișuri și ierni, balade și războaie, oțel și magie.
+
+Dar sunt și făpturi care nu se găsesc aici. Înalte și mari, înaripate, acoperite de solzi. Aproape de nepătruns. Cel puțin, cu mijloace obișnuite… Cei mai mulți oameni trăiesc o viață întreagă fără să vadă vreuna, deși toți au auzit de ele.
+
+Dragonii nu sunt de aici. Trăiesc în lumile lor, câte una pentru fiecare fel. Nu le găsești nici în cer, nici la capătul pământului. Sunt dincolo de lumea noastră, ca o încăpere din spatele unei uși pe care n-ai deschis-o niciodată. Ca în basme, oamenii le spun tărâmurile celelalte.
+
+Poveștile lăsate din moși-strămoși spun că lumea n-are capăt. Unii copii curioși întreabă unde zboară dragonii, ce mănâncă, cum poate o asemenea făptură să facă vrăji și să-l aducă înapoi de la porțile morții pe vreun biet nefericit doborât de o săgeată, punându-l pe picioare doar cu o simplă suflare… Bătrânii dau din cap și arată cu bărbia spre întuneric. Focul trosnește, iar copiii se uită multă vreme în noapte, ca și cum ar putea vedea până acolo.
+
+Cronicile vechi spun mai mult. Sunt cinci dragoni primordiali, fiecare cu una dintre cele cinci puteri ale naturii: apa, focul, pământul, aerul și moartea. Fiecare primordial are lumea lui. Și fiecare lume are, undeva în Aldaria, o poartă. Un portal magic, ar spune unii.
+
+O asemenea poartă se deschide greu și numai sub mâna unui mag foarte puternic. Dar nici deschisă nu e drum pentru oricine. Prin ea trec doar cei care au darul dragonilor.
+
+Ceilalți… mor.
+
+Iar cine trece nu se mai întoarce cum a plecat. Din lumea dragonilor nu ieși decât legat cu un dragon.
+
+Dintre cei care au trecut, nu sunt doi care să povestească la fel. Fiecare lume de dincolo de o poartă e o lume aparte, la fel de diferită de celelalte ca focul de aer. Și nicio cărare nu seamănă cu alta, nicio lecție nu se poate învăța dinainte. Unii au fost puși la încercare zile întregi, alții au fost aleși dintr-o singură privire. Unii au trebuit să lupte, alții doar să aștepte. Legământul e o întâlnire între un om și un dragon, și nu există două întâlniri la fel.
+
+Cei care se întorc vorbesc puțin despre asta. Dar de atunci încolo nu mai sunt niciodată singuri.
+
+Dintre cele cinci porți, oamenii știu doar de două. Unde sunt celelalte trei, nu știe niciun om, și nimeni nu poate spune sigur ce e dincolo de ele.
+
+Pe prima dintre cele două n-au găsit-o oamenii.
+
+parte=Prima poartă
+
+Acum vreo două mii de ani, elfii de pădure au găsit primul portal, poarta aerului. Stă adânc în pădurea lor, acolo unde lumina zilei abia mai ajunge la rădăcinile copacilor. Drumul până la ea e lung și întortocheat, iar numai elfii știu să-l străbată. Teferi, adică.
+
+N-au spus nimănui. Multă vreme, dincolo de hotarele lor, nimeni n-a știut ce păzesc.
+
+Apoi, într-o zi, elfii și oamenii s-au înfruntat în luptă. S-au luptat chiar pentru pădure. Oamenii erau mulți și flămânzi de pământ, iar an de an topoarele lor mușcau tot mai adânc din codrii elfilor. În cele din urmă, o întreagă oaste omenească a intrat sub copaci, spre inima pădurii, acolo unde niciun om nu mai călcase până atunci. Mergeau drept spre poarta aerului, deși pe atunci nu știau. Elfii puteau ceda o graniță, poate un râu, ba chiar o pădure întreagă, dacă aveau motive bune. Dar puterea portalului nu era pe lista aceea. Ce țin minte oamenii din ziua aceea e cerul.
+
+Era senin până în zare. Și atunci s-a auzit un tunet.
+
+Aerul s-a răcit. Mirosul de ploaie a urmat repede, deși nu ploua. Deasupra elfilor s-a înălțat o umbră. Părea o pădure care își luase zborul. Solzii îi erau ca scoarța copacilor bătrâni, iar printre ei creșteau frunze. Aripile erau ca o pânză verde și brună, întinsă pe oase subțiri ca ramurile, iar coarnele răsucite semănau cu niște crengi. Când bătea din aripi, foșnea ca un codru adânc în vânt.
+
+Oamenii au ridicat ochii. Îngroziți, și-au scăpat sulițele… săbiile… speranța. Elfii nu s-au uitat în sus. Ei știau.
+
+Era Karzor, dragonul primordial al aerului, cel dintâi dragon pe care îl vedeau oamenii. Pe spinarea lui, nu mai mare decât o pasăre în vârful unui stejar, stătea mândria elfilor de pădure: primul care se legase vreodată cu el.
+
+Și au căzut fulgerele. Din cerul fără nori a căzut unul, apoi încă unul, apoi atâtea, încât nimeni nu le mai ținea socoteala. Lumina lor albă trecea și prin pleoapele închise, iar unde loveau, pământul rămânea ars și fumegând.
+
+Când tunetul a amuțit, bătălia se sfârșise. Oamenii care mai puteau merge au fugit înapoi pe unde veniseră, iar de atunci nicio oaste omenească n-a mai intrat atât de adânc în codrii elfilor.
+
+Poarta aerului e și azi a elfilor. Ce știu oamenii despre lumea aerului sunt doar vorbe din auzite: munți care plutesc, dragoni albi, greu de deosebit de nori.
+
+Oamenii n-au uitat niciodată ziua în care au ridicat pentru prima oară ochii spre un dragon. Cum ar putea?
+
+parte=Focul oamenilor
+
+Cam cinci sute de ani mai târziu, au găsit și oamenii o poartă: poarta focului. Expediția care a dat peste ea fusese trimisă de regele de atunci, un rege îmbătrânit, care voia, înainte să moară, să-și vadă poporul la fel de sus ca elfii.
+
+Dar a găsi o poartă nu e totuna cu a o deschide. Fiecare poartă se deschide în felul ei, cum fiecare lacăt are cheia lui, iar magii oamenilor au avut nevoie de ani lungi ca să găsească cheia acesteia. Regele îmbătrânit n-a mai apucat să vadă. Când poarta focului s-a deschis pentru prima oară, coroana o purta fiul lui.
+
+De atunci, oamenii o păzesc.
+
+Călăreții care au trecut prin ea povestesc despre o lume aproape ca a noastră, doar că pârjolită. Iarba e neagră, piatra e caldă sub tălpi, iar vântul miroase a cenușă. Pe cerul ei zboară dragoni roșii, portocalii și aurii, ca scânteile deasupra unui foc mare.
+
+A urmat o ucenicie lungă, de încă vreo mie de ani. Încet, oamenii au deslușit ce sunt porțile, cum se deschid și cine poate trece prin ele. Învățătura s-a plătit cu vieți.
+
+Au aflat că darul dragonilor doarme în om, ca sămânța sub zăpadă, până la douăzeci și șase de ani. Abia atunci se trezește, iar trezirea poate fi mică sau mare.
+
+Cu trezirea mică, vorbești cu dragonii și afli de la ei lucruri ascunse celorlalți oameni. Te poți lega cu un dragon mai slab, dar anii tăi rămân aceiași.
+
+Trezirea mare vine la fel de rar cum dai de aur când sapi o fântână. Cine o are se poate lega cu un primordial. Legat cu el, un om trăiește până pe la trei sute de ani.
+
+Legământul vă împletește, pe tine și pe dragon, ca două fire într-o funie. Îl călărești, luptați împreună și vă vorbiți în gând la orice ceas. El te învață o incantație. Cu incantația aceea deschizi o trecere prin care dragonul e chemat lângă tine. Înfățișarea lui se schimbă după neamul celui cu care s-a legat: de aceea semăna Karzor cu pădurea elfilor.
+
+E un legământ pe viață și pe moarte. Moare călărețul, moare și dragonul. Moare dragonul, moare și călărețul. Numai primordialii renasc, fiecare în lumea lui.
+
+În Aldenor, regatul oamenilor, călăreții de dragoni alcătuiesc Ordinul Flăcării, despre care a auzit povești orice copil. Nici azi n-au încetat să-i caute pe cei care se trezesc.
+
+parte=Inima Luminii
+
+Acum două sute de ani, în mina de la Kor, niște oameni săpau după minerale și minereuri. Era o muncă oarbă: praf, lămpi care fumegau, lovituri de târnăcop în piatră, zi după zi.
+
+Într-o zi, târnăcopul n-a mai dat de piatră, ci de gol. Dincolo se deschidea o încăpere mare, cu pereții pierduți în întuneric. Aerul nu se mișca deloc, iar fiecare pas se întorcea, târziu, ca un ecou.
+
+În mijlocul ei stătea un singur cristal.
+
+La lumina lămpilor, cristalul părea doar o piatră limpede și rece. Era mare, dar nu uriaș: patru oameni l-au urcat spre ieșire, încet, cu genunchii tremurând sub greutate. Afară, la prima rază de soare, s-a umplut de lumină, iar din el a început să curgă putere. Cei din jur o simțeau pe piele, ca pe căldura unui cuptor deschis, deși nu ardea.
+
+Așa a fost găsită Inima Luminii.
+
+Tot atunci, cei mai puternici magi ai oamenilor au întemeiat Cercul Luminii, ca să ajute Ordinul Flăcării să-i găsească pe cei care se trezesc. Căci un mare mag simte trezirile așa cum simți o privire în ceafă.
+
+Sub soare, Inima naște, foarte rar, cristale mici, în formă de romb. Un astfel de cristal întărește mult magia luminii, dar puțini ajung să țină vreunul în mână. De aceea rombul auriu e cusut pe steaguri și bătut pe scuturi. Chiar și fără cristal, simplul semn le dă oamenilor încredere și putere în luptă.
+
+Ca și Ordinul Flăcării, Cercul nu se ascunde de nimeni: în fiecare sat, oricât de mic, slujește la biserică un preot-mag.
+
+Inima Luminii a rămas cea mai mare putere magică a oamenilor. Se vorbește despre ea cum se vorbește despre soare: cu evlavie și de departe. E păzită la Altaris, capitala Aldenorului, în cea mai mare minune de arhitectură a cetății. Marea bibliotecă Sol.
+
+Acolo, acum douăzeci de ani, cineva a încercat să-i întunece lumina.
+
+parte=Regele cel bătrân
+
+Pe atunci, Aldenor avea încă un rege legat cu un dragon.
+
+Regele Aldric domnise atâta vreme, încât puțini își mai aminteau de altul. Lumea îi spunea „regele cel bătrân”. Era mag și războinic deopotrivă, iar dragonul lui era Ardrax, primordialul focului. Se spune că, de câte ori regele îl chema, cerul Altarisului se înroșea ca la apus. Părinții își ridicau copiii pe umeri, să-l vadă.
+
+Primejdia a venit de unde n-o aștepta nimeni… din Cercul Luminii.
+
+Arcon era unul dintre cei mai puternici magi ai lui. Atât de puternic, încât toți ceilalți magi se plecau în fața lui. Chiar și unii dragoni. Dar setea lui de putere nu se potolea niciodată.
+
+A descoperit necromanția, magia interzisă la oameni, la elfi, la toți. Iar magia aceea l-a corupt încet, cum roade rugina fierul.
+
+A strâns sfatul Cercului Luminii și le-a povestit celorlalți magi cum ar putea face Inima mai mare, mai tare, mai puternică decât fusese vreodată! Ba chiar a cerut ca Inima Luminii să slujească necromanției. I s-a spus „nu”.
+
+N-a mai cerut.
+
+Într-o noapte, ferestrele bibliotecii se tot aprindeau și se stingeau, într-o lumină care nu mai părea adevărată. Zidurile crăpau cu un sunet de gheață pe râu, primăvara. Oamenii ieșeau pe străzi, desculți, și nu îndrăzneau să se apropie.
+
+Înăuntru, Arcon încerca să corupă Inima cu forța.
+
+Regele era acolo s-o apere. Glasul lui s-a ridicat ca răgetul unui leu, atât de tare, încât l-a auzit toată capitala:
+
+„Ai mers prea departe, Arcon. Oprește-te, cât mai e timp de mântuire!”
+
+Dinăuntru a venit un râs, rece ca piatra unei pivnițe.
+
+„Mântuire? Sunt pe cale să fac Inima mai mare decât a fost vreodată. Lumină care nu se stinge, viață care nu se sfârșește! Iar tu ai vrea s-o ții închisă într-o bibliotecă… Jalnic!”
+
+„Aceea nu e lumină, Arcon. E doar moarte și întuneric!”
+
+„Atunci voi face întunericul să strălucească mai tare decât orice lumină!”
+
+„Nu cât timp mai am suflare.”
+
+Lumina din ferestre s-a zbătut ca flacăra unei lumânări în curent. Dintr-odată s-a făcut albă, mai albă decât ziua, și a trecut până și prin ziduri.
+
+Apoi, liniște. Atât de adâncă, încât se auzea cum cade praful.
+
+Regele cel bătrân a făcut ce fac regii doar în baladele vesele: și-a dat viața ca să oprească răul. Și chiar l-a oprit. Au murit amândoi, regele și magul. La răsărit, Inima Luminii strălucea ca întotdeauna.
+
+Odată cu regele a murit și Ardrax. „Unde se duce călărețul, se duce și dragonul”, spun oamenii. Dar Ardrax e primordial: a renăscut în lumea focului, fără călăreț. N-a mai rămas nimeni care să-l cheme. Cerul Altarisului nu se mai înroșește la amiază.
+
+De douăzeci de ani, magii caută pe cineva cu trezirea mare. N-au găsit pe nimeni. Pe tron stă fiul regelui, Cedric. A moștenit coroana și domnește cu aceeași hotărâre ca tatăl lui. Doar că a trecut de douăzeci și șase de ani și nu s-a trezit.
+
+parte=Steagul roșu
+
+La zece ani după moartea regelui, a început războiul.
+
+La răsărit, dincolo de munți, se întind Stepele Roșii. Acolo trăiesc huranii, împărțiți în triburi. Aceștia sunt de statură mai mari și mai puternici decât oamenii, dar mai blânzi și fără magie. De la hotare li se vedeau uneori corturile și fumul subțire al vetrelor. Rareori se apropiau, dar când o făceau, nu tulburau pe nimeni.
+
+Dar cei care s-au ivit din întinderile stepei n-au fost huranii. Au fost orcii.
+
+Nimeni nu mai văzuse vreodată asemenea făpturi. Nicio cronică nu le pomenește numele, nicio baladă nu le cântă isprăvile, iar obârșia lor rămâne un mister.
+
+Își spun Craniile Sângerii și, sub porunca lui Gorvak, căpetenia lor, mărșăluiesc sub un stindard roșu, pe care se înalță chipul unui craniu.
+
+Totul a început cu jefuirea satelor mici de la granița Aldenorului și cu uciderea celor nevinovați. De ce anume, nu știe nimeni. Orcii nu pot stăpâni magia luminii, așa că lumina oamenilor nu le-ar fi de niciun folos. Ei se bizuie pe altă magie, magia naturii. Șamanii le întăresc trupele și cheamă fiarele în ajutor.
+
+Cei care i-au înfruntat povestesc mereu la fel. Întâi vezi steagul roșu, cu craniul. Apoi auzi cântecul șamanilor, tobe groase și adânci, ca un mârâit care urcă din pământ. Pe urmă ies fiarele din păduri sau din pământ, iar orcii vin după ele, mai iuți și mai tari decât ar trebui să fie.
+
+Zece ani de fum la orizont și de clopote trase noaptea. Zece ani de căruțe pline de răniți pe drumuri și de vești care ajung la margini târziu și pe jumătate. În multe case din Aldenor, masa se pune cu o farfurie mai puțin. Craniile Sângerii își strâng oștile spre capitală, cum se strâng norii deasupra unui lan de grâu, înaintea grindinei.
+
+Ordinul Flăcării mai are călăreți, cu dragoni mai mici decât primordialii. Dar într-un război atât de lung și de greu, totul se cântărește și se drămuiește: fiecare om, fiecare sac de grâu, fiecare dragon. Călăreții pleacă doar la nevoie mare. Iar un sat mic, departe de toate, nu e o nevoie mare.
+
+Așa au rămas singure satele de la margine. Nu din răutate, ci din socoteală. Oamenii de acolo știu că dragonii există. Știu și că dragonii nu vin.
+
+Deasupra lor, un cer gol.
+
+parte=Baum
+
+Drumul mare trece prin Aldenor ca o cusătură prin pânză. Pornește din Altaris și merge săptămâni întregi spre marginea regatului. Acolo, chiar pe drum, se află satul Baum.
+
+Baum trăiește mai ales din câmpurile de grâu, din vaci și din moara care își învârte aripile în vânt. La biserică se înalță steagul satului, albastru, cu rombul auriu. Ca în orice sat, slujește și aici un preot-mag trimis de Cercul Luminii.
+
+E un sat retras, care a rămas departe de războaie. Nimeni de aici n-a văzut vreodată un dragon. Tot ce stă scris în paginile acestea se știe la Baum doar din poveștile venite pe drum.
+
+La capătul satului, în locul pe care sătenii îl numesc Marginea, e un gard vechi de lemn. Dincolo de el se întinde un câmp, iar în mijlocul câmpului stă copacul mare. Primăvara înflorește alb.
+
+Primăvara trecută, Baum a încercat să-i oprească pe orci lângă copacul mare. Atâta era toată apărarea satului: oameni care țineau mai des în mână coasa decât sabia.
+
+Copacul era în floare. Au căzut douăzeci și trei de viteji.
+
+Printre ei era și Edwin Lightfinder. Acasă îl așteptau o soție, Miriam, și un fiu, Vale.
+
+Orcii le-au îngăduit sătenilor să-și strângă morții. În cimitirul de la Marginea s-au săpat douăzeci și trei de morminte noi.
+
+A doua zi după bătălie, satul a căzut.
+
+De atunci, orcii îi cruță pe oameni în schimbul unei taxe plătite în fiecare săptămână. Grâul de aici le e mai de folos decât cenușa. Au ridicat un zid și păzesc ieșirea. Pe drumul mare, pe care veneau odată poveștile, căruțele orcilor duc acum grâul, fierul și pieile satului.
+
+Pe zid flutură steagul roșu, cu craniul. Satul plătește. Satul tace. Iar la biserică, steagul albastru flutură mai departe.
+
+Aici se oprește cronica. Ce urmează nu e încă istorie.

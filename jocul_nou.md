@@ -197,6 +197,24 @@ Propus de Claude:
 
 ## Interfața Actului 2 (cerută de autor, 18 decembrie 2026)
 
+**Decis de autor, 27 decembrie 2026** (lista lui, prima parte; făcut în aceeași zi; are întâietate peste ce scrie mai jos):
+
+- Dispar plăcuțele cu rații, monede și lemne; cifrele sunt în rucsac și în tava taberei. Dispare și butonul „ecran complet” (e în Opțiuni).
+- O misiune se urmărește pe ecran doar dacă o ceri: în carte, un clic pe rombul din stânga ei îl face galben, iar pasul apare sub portrete. Una singură odată; încă un clic o stinge; dispare și când misiunea se termină.
+- Fără indicații sub mouse la portrete, animale, rucsac, carte, meniu, oră, zi, vreme, numele locului, harta mică și zilele convoiului. Clicul pe zilele convoiului nu face nimic.
+- „Ziua de azi” s-a scos de tot, cu tot cu așteptatul.
+- **Clicul pe ceas deschide calendarul**: lunile cu numele vechi (**Gerar, Făurar, Marț, Prier, Florar, Cireșar, Cuptor, Gustar, Răpciune, Brumărel, Brumar, Undrea**), ziua de azi însemnată, zilele cu întâmplări cu pictura lor mică. Un clic pe una o deschide mare, cu titlul, data și câteva cuvinte; săgețile merg la cea dinainte și la cea de după. „Prologul” și „Actul 1” duc direct la anii de demult și la începutul Actului 1. Zilele care vin sunt goale. **Propus de Claude**: cele 50 de zile ale întâmplărilor (în afară de 12 Brumărel), vorba fiecărei luni și cum arată pagina; ce trăiește jucătorul în Actul 2 nu intră încă.
+- Peste un loc de pe hartă apar doar portretele celor de acolo; peste un om, doar numele lui. Pe harta sectorului apar portretele grupului, acolo unde e (**ales de Claude**).
+- „Spre sat”, „Spre pădure”, „Spre marginea satului” și „Spre Altaris” sunt zone luminate, ca în Actul 1. Primele trei au conturul desenat de autor în Actul 1; al patrulea e **propus de Claude**.
+- O misiune sau un pas nou nu se mai anunță pe ecran: butonul cărții se luminează lin până îl vezi în carte.
+- Ceața de dimineață e o dâră subțire, jos; cea de pe drumuri și de pe vremea rea e și ea mai subțire.
+- Într-o discuție, rotița în sus arată replicile trecute și răspunsurile alese. Pe ecran tactil, un buton deasupra ochiului face același lucru.
+- **Meniul de pornire arată ca în Actul 1**: „Continuă”, „Joc nou” / „Încarcă joc”, „Galerie” / „Opțiuni”, „English”, cu cartea „Cronica Aldariei” în dreapta, pe masa din Actul 2. „Ieșire” e în Opțiuni. Traducerea în engleză vine la sfârșit.
+- **„Joc nou” nu mai șterge călătoria dinainte.** „Încarcă joc” arată fiecare călătorie o singură dată, cu ultima ei salvare; de acolo se și șterge, cu întrebare. „Continuă” o ia pe ultima salvată.
+- **La „Joc nou” se deschide cartea**, pe mijloc, cu două capitole: „Prolog” (cele șapte părți din Actul 1) și „Actul 1” (se scrie încă; titlurile părților sunt **propuse de Claude**). Se umblă prin ea din cuprins, din semnele de carte de pe margine, cu mouse-ul, săgețile sau rotița. O foaie se întoarce îndoindu-se; la o săritură fug mai multe, una după alta. La sfârșit e harta Aldenorului din Actul 2.
+- **După carte vin două filmulețe**, făcute de autor mai târziu (lupta, apoi Osaryon), legate prin lumină. Cât lipsesc, rămân cartoanele negre.
+- **Galeria** ține picturile întâmplărilor văzute în joc și „Recitește cartea”.
+
 Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm (panoul grupului, rațiile, cadranul cu data, harta sectorului, mini-harta, tabăra): `interfata_actul2.md`. Sesiunea are mână liberă la design, cel mult 50 de credite.
 - **Interfața Actului 2, început** (18 decembrie 2026). Detaliile sunt în `Surse/Interfata/README.md`.
   - **Așezarea: schița A** (aleasă de autor, cu cadranul, vremea și ora mutate între titlu și cele 4 butoane). Satul e făcut așa:
@@ -213,7 +231,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
   - **Calendarul, provizoriu** (de hotărât de autor): lunile vechi românești, câte 30 de zile; jocul începe pe 15 Brumărel, anul 1112, iar ziua 1 e luni.
   - **Cerut de autor**: fără lumini seara la geamurile caselor; rămân doar la tavernă.
     - La fel pe hărțile mari (făcut, 26 decembrie 2026, în tura de noapte; **propus de Claude**): noaptea lor e acum la fel de albastră ca a satelor. La Rast arde doar hanul, până la 23, iar pe harta Aldenorului, câte o luminiță în fiecare sat, a hanului. Orașele cu ziduri au mai multe.
-    - **Pe harta Aldenorului** nimic nu mai acoperă numele pictate: ceasul și zilele convoiului stau mai jos, iar notița de sub monede nu se vede acolo. Ploaia și ceața din locul în care e grupul nu se văd pe ea. Pe hărți se mișcă încet fumul și umbrele norilor; doar Sectorul 7 își arată granița fără mouse (făcut, 26 decembrie 2026; **propus de Claude**).
+    - **Pe harta Aldenorului** nimic nu mai acoperă numele pictate: ceasul și zilele convoiului stau mai jos, iar pasul misiunii urmărite nu se vede acolo. Ploaia și ceața din locul în care e grupul nu se văd pe ea. Pe hărți se mișcă încet fumul și umbrele norilor; doar Sectorul 7 își arată granița fără mouse (făcut, 26 decembrie 2026; **propus de Claude**).
     - **Noaptea, casa de sub mouse** are strălucirea ei, făcută din imaginea de noapte. Înainte se vedea o margine albă, zdrențuită (făcut, 26 decembrie 2026).
   - **Harta sectorului, făcută** (`Surse/Sector7/README.md`): o ilustrație nouă a sectorului lui Baum (acum Sectorul 7), ziua și noaptea, deasupra hărții satului.
     - Indicatorul cu fața lui Vale și cardul fiecărui loc: zile și ore de drum, nopți în tabără, rații.
@@ -570,7 +588,7 @@ Decis de autor:
     - meniul cu „Ce mai faci?”, misiunile (! / ?) și „La revedere.”;
     - un clic pe oricine din sat, unde îl pune programul.
   - **Începutul**:
-    - patru cartoane pe negru, cu vorbele lui Vale (din 26 decembrie 2026);
+    - cartea „Cronica Aldariei”, apoi filmulețele autorului sau, cât lipsesc, patru cartoane pe negru, cu vorbele lui Vale;
     - Vale se trezește în camera lui, cu gândurile de după vis;
     - Elian îi spune de trezire și de Cercul Luminii;
     - Kaia îi dă harta Sectorului 7, care până atunci e închisă, apoi pleacă la Străjeri și dispare din tabără.
@@ -627,7 +645,7 @@ Decis de autor:
   - **Tăietura largă** lovește acum cu ×0,8 din daune, în loc de ×0,6.
 - **Lecția unchiului, la manechine** (făcut, 25 decembrie 2026, în tura de noapte; ideea unei abilități învățate printr-o luptă scurtă, cu un țel anume, e acceptată de autor pe 23 decembrie; forma, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Manechin/README.md`):
   - După ce a vorbit cu Fratele Elian, Vale îl poate întreba pe unchiul, între 10 și 15. Durează patru ore. Unchiul a înfipt două manechine pe drumul de lângă lan, dincolo de locul de antrenament: acolo se dă lupta. Vale vine cu viața și armura pe care le are atunci.
-  - Cât e amânată („Nu azi, unchiule.”, o lecție lăsată la mijloc, plecarea din Baum), sub monede stă iar pasul drumului mare; lecția rămâne în carte, de unde se poate prinde la loc.
+  - Cât e amânată („Nu azi, unchiule.”, o lecție lăsată la mijloc, plecarea din Baum), lecția rămâne în carte, de unde o poți urmări pe ecran.
   - Trei pași: Împunsătura, Lovitura cu scutul, apoi Tăietura largă, prin amândoi deodată. Manechinele nu lovesc, nu sângerează și nu cad; în lecție nu se folosesc obiecte.
   - Cine greșește lovitura aude de ce și mai încearcă. Cine pleacă înainte de sfârșit nu învață nimic, dar nici nu pierde cele patru ore; poate cere lecția altă dată.
   - Cine n-a făcut lecția învață Tăietura largă singur, după prima luptă câștigată pe drum.
@@ -668,8 +686,8 @@ Decis de autor:
   - Sub ceas, un rând cu ultimul lucru întâmplat („Orcul 1, Toporul → Vale: −8 viață”); mouse-ul pe el arată ultimele opt (PROVIZORIU).
   - Fișa unui luptător nu acoperă nici butoanele din dreapta sus, nici rândul acesta.
 - **Meniul de pornire și meniul din joc** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md`):
-  - **Jocul pornește în scena „Meniu”**, făcută ca meniul Actului 1: masa, cartea închisă, pergamentul cu „Fangs&Honor”, „Actul II” și „Drumul spre Altaris” (subtitlul e de verificat), cu „Continuă” (când există o călătorie; dedesubt scrie locul, ziua și ora), „Joc nou”, „Opțiuni”, „Ieșire” și muzica de meniu a Actului 1.
-  - **„Joc nou”** pune toată starea la început și duce la trezirea lui Vale. Dacă există o călătorie, întreabă întâi.
+  - **Jocul pornește în scena „Meniu”**, făcută ca meniul Actului 1: masa, cartea închisă, pergamentul cu „Fangs&Honor”, „Actul II” și „Drumul spre Altaris” (subtitlul e de verificat), și muzica de meniu a Actului 1. Butoanele, din 27 decembrie 2026, sunt cele șase cerute de autor (mai sus, la „Interfața Actului 2”).
+  - **„Joc nou”** pune toată starea la început și duce, prin carte, la trezirea lui Vale. Nu mai întreabă nimic: călătoria dinainte rămâne (autorul, 27 decembrie 2026).
   - **Butonul „Meniu” din joc** deschide tabla agățată a Actului 1: „Continuă”, „Opțiuni”, „Meniul principal”, „Ieșire”. Satul și drumul stau cât e deschisă. Sub butoane scrie unde și când s-a salvat jocul ultima oară. Ultimele două butoane întreabă întâi: spun că jocul se salvează acum sau, pe drum și în tabără, ce se pierde.
   - **Opțiunile**: sunetul, în 10 trepte, ecranul complet și viteza luptei, ținute minte între porniri.
   - **Și în luptă, și la întâmplări** (făcut, 25 decembrie 2026, în tura de noapte): în luptă, un buton mic lângă ochi și Esc; cât e deschis, lupta stă pe loc, chiar și în mijlocul unei lovituri. Cu o abilitate aleasă, Esc doar o lasă din mână. La o întâmplare de pe drum și la garnizoană, tot Esc, iar unde se vede butonul „Meniu”, merge și el. Întâmplarea rămâne cum era.
@@ -704,7 +722,7 @@ Decis de autor:
   - un vârf de aur stă deasupra celui la rând, iar inelele de sub aliații ajutați sunt verzi-aurii.
 - **Semnele, pasul de acum și harta sectorului** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Interfata/README.md` și `Surse/Sector7/README.md`):
   - deasupra celui care are ceva pentru tine stă un semn, ca în Actul 1: „!” la pasul principal și la misiunile de dat, „?” la cele începute; pe hărți, semnul stă pe clădire sau pe potecă, la ora la care omul e acolo;
-  - pasul de acum e prins sub monede, cu scrisul din carte; un clic deschide cartea la Misiuni;
+  - pasul misiunii urmărite stă sub portrete, cu scrisul din carte, doar dacă îl ceri din carte (autorul, 27 decembrie 2026);
   - lemnele stau lângă monede, iar la rații scrie și câte se mai pot face; cifra e roșie doar pe drum;
   - pe harta sectorului, la un loc gol scrie „Încă nu e nimic de făcut aici.” și „Pornește” întreabă o dată;
   - evenimentele de pe drum au imagine, costul fiecărei opțiuni și fața celui care o face.
@@ -729,12 +747,13 @@ Decis de autor:
   - Ceața de dimineață e albicioasă, nu o umbră. Noaptea, contururile locurilor sunt fine și se aprind doar sub mouse.
   - Focurile și luminile stau pe vetrele și felinarele desenate.
   - Oamenii stau în spatele meselor, băncilor și stâlpilor din față, ca în Actul 1. În camerele fără imagine de noapte nu se mai întunecă.
-  - Drumurile fără clădire au nume pe plăcuțe de lemn: „Spre pădure”, „Spre marginea satului”, „Spre sat”.
+  - Drumurile fără clădire sunt zone care se luminează sub mouse, ca în Actul 1; plăcuțele de lemn („Spre pădure”, „Spre marginea satului”, „Spre sat”) au ieșit (autorul, 27 decembrie 2026).
   - Issem și Hagen au portretele din Actul 1, iar dimineața Finn e la câmp, după programul lui.
 - **Satul răspunde la mouse** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**, după studiul interfeței satului; cifrele sunt PROVIZORII):
   - cine are ceva de spus are un contur fin, pe forma lui (mai slab noaptea, puțin mai tare în ceață), și se apasă pe el; cardul spune cine e, până când e acolo și ce face clicul. Cardul unui loc arată cât faci până acolo și la ce oră ajungi, apoi cine e acolo la ora aceea, până când, ce vinde sau ce are de lucru. O cameră goală spune unde e omul ei. Vârful mănușii se aprinde doar unde un clic face ceva;
   - în discuții, lista de răspunsuri se derulează lângă bara subțire a Actului 1, „La revedere.” rămâne mereu la vedere, ce ai mai întrebat e stins, iar plăcuța de pe ramă arată monedele și ora când o alegere le schimbă; butoanele de la „Dormi” spun până când și câtă viață;
-  - rândul de sus e pe pergament. Înainte de clic, ceasul arată și ora la care ajungi; un clic pe el sau pe zilele convoiului deschide **„Ziua de azi”**: ziua, convoiul, ce e de făcut azi în sat și așteptatul, o oră sau până seara. Pagina se deschide și singură, după o noapte de somn;
+  - rândul de sus e pe pergament. Înainte de clic, ceasul arată și ora la care ajungi. „Ziua de azi” a ieșit cu tot cu așteptatul; în locul ei, un clic pe ceas deschide calendarul (autorul, 27 decembrie 2026);
+  - **Ardrax, dragonul regelui Aldric** (primordialul focului, din prolog) are înfățișarea aleasă de autor pe 27 decembrie 2026, dintre trei: trup de lavă stinsă cu lumină alb-aurie în crăpături, patru aripi ca niște văluri de foc, o coroană de raze care plutește deasupra capului, ochi albi, o stea la vârful cozii. În calendar se vede ieșind pe jumătate dintre nori („Cerul roșu al Altarisului”);
   - cât ții apăsat Tab, sau după un clic pe numele locului, se vede tot satul deodată: numele locurilor, fețele celor de acolo, semnele „!” și „?”.
 - **Textele sigur greșite și numele de la sătuc** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; pe larg în `Surse/Satuc/README.md`, iar numele, cu variante, în `poveste_de_verificat.md`):
   - sătucul se numește **Rast**; oamenii lui: Boierul Dobromir, Berta (hangița), Bătrânul Odo (grăjdarul), Frida (crescătoarea), Tessa (arcașa) și fratele ei, Colm;
@@ -756,7 +775,7 @@ Decis de autor:
   - se răsfoiește cu săgețile de pe margini sau cu cele de pe tastatură, iar foaia se întoarce; 1–4 sunt filele. „Echipament” e un buton sub carte;
   - la probă: pe drumul văzut de aproape vestea pasului stă sus, sub titlu, nu peste picioarele grupului; pașii făcuți din Rast se spun la trecut, ca în Baum.
 - **Începutul și economia din Baum** (făcut, 26 decembrie 2026, în tura de noapte; **propus de Claude**, cifrele PROVIZORII; pe larg în `Surse/Baum/README.md`, iar povestea, cu variante, în `poveste_de_verificat.md`):
-  - **Patru cartoane pe negru**, la „Joc nou”, înaintea trezirii: cine e Vale, primăvara cu orcii, convoiul, ziua lui. Un clic trece mai departe, Esc le sare.
+  - **Patru cartoane pe negru**, la „Joc nou”, între carte și trezire, doar cât lipsesc filmulețele autorului: cine e Vale, primăvara cu orcii, convoiul, ziua lui. Un clic trece mai departe, Esc le sare.
   - **Grupul se face din vorbe**: Vale pornește singur. Fratele Elian se hotărăște să vină la sfârșitul discuției despre vis, Finn la sfârșitul celei despre plecare. Fără ei nu se pleacă din Baum (că merg sigur e **decis de autor**), iar drumul se numără tot timpul pentru trei oameni.
   - **O singură măsură**: o rație ține 3 monede sau cam o oră de muncă. La pornire sunt 12 monede. Câmpul dă 6 pâini, vacile 6 căni de lapte, moara 9 monede și o pâine, vânătoarea 7 bucăți de carne.
   - **Miriam**, la prima pâine, îi spune lui Vale ce e o rație. Lângă ea, butoiul cu apă umple două ploști pe zi.
@@ -766,7 +785,7 @@ Decis de autor:
   - **foaia cu cele două drumuri** spune pe rând doar ce hotărăște alegerea; restul stă pe cardul de sub mouse. Când rațiile nu ajung, dar ai merinde, le faci chiar din întrebarea de la plecare;
   - sus scrie „Nicio rație”, iar **stările de sub fețe** stau pe discuri închise, ca să se vadă și peste hartă;
   - **seara, la tabără**, scrie ce a făcut fiecare. După o zi grea (fără lemne, cu rații puține sau cu cineva pe moarte), treburile de care e nevoie sunt puse singure;
-  - **la Rast**, plăcuța „Spre Altaris” arată pe unde se pleacă, iar după darurile boierului o spune și notița de sub monede;
+  - **la Rast**, bucata de drum din stânga se luminează sub mouse: pe acolo se pleacă (fără plăcuță: autorul, 27 decembrie 2026);
   - pâinea de luptă și cea de mâncat au semne diferite, iar sub mouse scrie ce face fiecare lucru.
 - **Ocolișul și convoiul** (făcut, 26 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; locurile, numele, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`, iar povestea, cu variante, în `poveste_de_verificat.md`):
   - **Șapte locuri pe ocoliș**: Copacul mare, Podul ars, Stâna de sub poartă, Poarta de piatră, Muchia dealului, Castelul de pe stâncă și Vadul. La fiecare, o singură dată, un panou cu 2–4 alegeri; la patru dintre ele se poate rămâne peste noapte.
@@ -794,7 +813,7 @@ Decis de autor:
   - **De hotărât** (de autor): ce face încrederea în luptă și numele ei; dacă „Vorba bună” rămâne cu unul singur; replicile.
 - **Turul de probă al rundei 1** (făcut, 25 decembrie 2026, în tura de noapte): drumul de la meniu până la Rast se joacă fără blocaje.
   - Discuția cu Fratele Elian e rescrisă după hotărârea autorului („Nici Elian”); vorbele sunt **propuse de Claude**, în `poveste_de_verificat.md`.
-  - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri; nota de sub monede se citește mai bine.
+  - „Stația de cai” e peste tot „poșta regelui”; ceasul arată ora din panouri.
 - **Ce a rămas după runda întâi** (făcut, 25 decembrie 2026, în tura de noapte; **propus de Claude**; replicile noi sunt în `poveste_de_verificat.md`):
   - Roderick și Bram răspund când îi chemi; Frida trimite la boier până primești animalele; calul, zimbracul și scrisoarea intră în jurnal.
   - Prada se vede o singură dată, pe pagina luptei. După noaptea de la pod, panoul garnizoanei se deschide singur.

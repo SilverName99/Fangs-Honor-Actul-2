@@ -64,7 +64,7 @@ namespace FangsHonor.Sat
                 if (sat.id == h.UndeEste?.vedere)
                 {
                     var usa = Usa(sat, om.vedere) ?? om.tinta;
-                    return new Loc { harta = sat, tinta = usa, nume = string.IsNullOrEmpty(usa.eticheta) ? usa.nume : "", rand = usa == om.tinta ? "" : rand };
+                    return new Loc { harta = sat, tinta = usa, nume = usa.nume, rand = usa == om.tinta ? "" : rand };
                 }
                 return PeSector(sector, h.locuri.Find(l => l.vedere == sat.id), om.nume);   // (in the other village: only the way there)
             }
@@ -211,8 +211,8 @@ namespace FangsHonor.Sat
             if (SatNavigare.Instanta != null) SatNavigare.Instanta.SubDinNou();
         }
 
-        // the glow round the building, the plate over its roof, or under the wooden plaque that has its name: at the nearest
-        // free spot, clear of the interface, of the plaques and of the signs
+        // the glow round the building or the path, the plate over it: at the nearest free spot, clear of the interface and of
+        // the signs
         void Aseaza()
         {
             var t = m_Loc.tinta;
@@ -223,12 +223,8 @@ namespace FangsHonor.Sat
                 mij = new Vector2((b.center.x + 9.6f) * 100f, (5.4f - b.center.y) * 100f);
                 marime = new Vector2(b.size.x, b.size.y) * 100f;
             }
-            bool placuta = !m_Loc.poz.HasValue && t != null && !string.IsNullOrEmpty(t.eticheta);
-            if (placuta) (mij, marime) = (t.etichetaLa, new Vector2(k_Halo, k_Halo));   // (a path's outline is often half under the interface)
             float d = Mathf.Clamp(Mathf.Max(marime.x, marime.y) * 1.25f, k_Halo * 0.8f, 520f);
-            // (a plate: a pool of light along it, behind it; a ring there was a yellow band painted on the wood)
-            m_HaloImg.sprite = placuta ? Pergament.Forme.pata : Pergament.Forme.halo;
-            Ui.Pune(m_Halo, Vector2.up, new Vector2(0.5f, 0.5f), placuta ? new Vector2(t.EtichetaLatime + 90f, 110f) : new Vector2(d, d), new Vector2(mij.x, -mij.y));
+            Ui.Pune(m_Halo, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(d, d), new Vector2(mij.x, -mij.y));
             if (!m_Placa.gameObject.activeSelf) return;
             var s = m_Placa.sizeDelta;
             var ocupate = new List<Rect>();
@@ -241,11 +237,10 @@ namespace FangsHonor.Sat
             }
             foreach (var p in m_Ui.Piesele()) Ocupa(p);
             Ocupa(m_Banda);
-            if (m_Panza.Find("Numele drumurilor") is { } drumuri) foreach (Transform x in drumuri) Ocupa((RectTransform)x);
             if (m_Panza.Find("Semnele misiunilor") is { } semne) foreach (Transform x in semne) Ocupa((RectTransform)x, 12f);   // (they rise and fall)
             if (m_Panza.Find("Harta sectorului") is { } h) foreach (Transform x in h) if (x.name.StartsWith("Nume ")) Ocupa((RectTransform)x);
-            if (!placuta && !m_Loc.poz.HasValue) ocupate.Add(new Rect(mij.x - marime.x * 0.45f, mij.y - marime.y * 0.45f, marime.x * 0.9f, marime.y * 0.9f));   // nor on the building itself
-            var loc = PrivireAnsamblu.Liber(new Vector2(mij.x, placuta ? mij.y + 32f : mij.y - marime.y / 2f - s.y - 10f), s, ocupate);
+            if (!m_Loc.poz.HasValue) ocupate.Add(new Rect(mij.x - marime.x * 0.45f, mij.y - marime.y * 0.45f, marime.x * 0.9f, marime.y * 0.9f));   // nor on the building itself
+            var loc = PrivireAnsamblu.Liber(new Vector2(mij.x, mij.y - marime.y / 2f - s.y - 10f), s, ocupate);
             Ui.Pune(m_Placa, Vector2.up, new Vector2(0.5f, 1f), s, new Vector2(loc.center.x, -loc.yMin));
         }
 
@@ -256,7 +251,7 @@ namespace FangsHonor.Sat
             if (m_Loc != null && (nav == null || nav.Curenta != m_Loc.harta || nav.Trece || PovesteaSat.Deschisa || PanouEveniment.Deschis
                                   || m_Loc.poz.HasValue && nav.Curenta.GetComponent<HartaSectorului>() is { } h && (h.FoaieDeschisa || h.Merge)))
                 Stinge();
-            // a small panel over the map (the day's page, a piece of news): the map was only looked at (the windows do it before
+            // a small panel over the map (a piece of news): the map was only looked at (the windows do it before
             // they open: InterfataSat.Arata)
             else if (m_Loc != null && InterfataSat.FereastraDeschisa) LaLoc();
             bool arata = m_Loc != null && !m_Ui.SePriveste;   // (under the plates of the whole village it waits)
@@ -268,12 +263,12 @@ namespace FangsHonor.Sat
             if (m_Loc == null) return;
             SemneMisiuni.PesteImagine(m_Strat, m_Panza, nav.cam);
             if (m_DeAsezat > 0 && --m_DeAsezat < 2) Aseaza();
-            m_PlacaGrup.alpha = m_Ui.FisaPe(m_Loc.tinta) ? 0f : 1f;   // (its card says the same, over it)
+            m_PlacaGrup.alpha = m_Ui.FisaPe(m_Loc.tinta) ? 0f : 1f;   // (the faces of those who are there come over it, under the mouse)
             if (m_Loc.tinta != null) m_Loc.tinta.Sub = true;   // its own outline, as under the mouse
             // the glow breathes; round a large building it is fainter, its ring is thicker
             float p = 0.5f - 0.5f * Mathf.Cos(Time.unscaledTime * 2f * Mathf.PI / 1.6f), mare = Mathf.InverseLerp(200f, 520f, m_Halo.sizeDelta.y);
             m_Halo.localScale = Vector3.one * Mathf.Lerp(0.95f, 1.06f, p);
-            m_HaloImg.color = new Color(1f, 0.7f, 0.27f, Mathf.Lerp(0.35f, 0.75f, p) * Mathf.Lerp(1f, 0.5f, mare) * (m_HaloImg.sprite == Pergament.Forme.pata ? 0.7f : 1f));   // (along a plate, only a warm edge: over dark firs it was an orange stain)
+            m_HaloImg.color = new Color(1f, 0.7f, 0.27f, Mathf.Lerp(0.35f, 0.75f, p) * Mathf.Lerp(1f, 0.5f, mare));
         }
     }
 }

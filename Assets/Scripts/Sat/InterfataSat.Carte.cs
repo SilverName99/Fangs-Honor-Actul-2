@@ -4,25 +4,16 @@ using UnityEngine;
 
 namespace FangsHonor.Sat
 {
-    /// <summary>What the screen has of the book: the sign of what is new on its button, the news of a step at the bottom, and
+    /// <summary>What the screen has of the book: the light of what is new round its button, and
     /// the place of a step shown on the map from a mission's page.</summary>
     public partial class InterfataSat
     {
         LoculMisiunii m_LoculMisiunii;
-        VesteaPasului m_Vestea;
 
         void FaNoutatile()
         {
             var buton = m_Patrate.FirstOrDefault(p => p.name == "Cartea");
-            if (buton == null) return;
-            var semn = SemnNou.Pune(buton, tema, 36f, Vector2.one, new Vector2(-9f, -10f));
-            semn.gameObject.SetActive(false);
-            LaMouse.Pe(buton.gameObject).intra += () =>
-            {
-                string nou = Noutati.InCuvinte(CarteaJocului.File);
-                if (nou != "") FisaSub("Cartea (C)", $"Grupul, abilitățile, misiunile și jurnalul drumului.\n<b>Ceva nou la:</b> {nou}.");
-            };
-            m_Vestea = VesteaPasului.Creeaza(this, m_Canvas, semn);
+            if (buton != null) LuminaCartii.Pune(buton);
         }
 
         /// <summary>The map shows the place of a mission's step (Esc goes back to the book).</summary>

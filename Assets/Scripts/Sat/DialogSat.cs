@@ -15,7 +15,7 @@ namespace FangsHonor.Sat
     /// other on the right, with their feelings; the gold frame at the bottom with the speaker's name on its plate and the
     /// choices under the line; the one who doesn't speak is darkened. A talk with someone of the village starts as
     /// <see cref="PovesteaSat.Start"/> says and ends in his menu: "Ce mai faci?", the missions with their sign (! new,
-    /// ? grey in progress, ? gold ready) and "La revedere." A click, Space or Enter goes on; 1–9 choose; Esc is "La
+    /// ? grey in progress, ? gold ready) and "La revedere." A click, Space or Enter goes on; the wheel turned up shows the lines gone by; 1–9 choose; Esc is "La
     /// revedere." in his menu and nothing anywhere else (a talk can't be closed halfway, as in Act 1). The lines are
     /// Claude's drafts (Surse/Baum/dialoguri.txt), to be changed by the author. The old talks (the hamlet's) show here
     /// too, as one line with its choices.
@@ -181,8 +181,8 @@ namespace FangsHonor.Sat
             Ui.Umple(umbra.rectTransform, -20f, -20f);
             m_Umbra = umbra;
             var lmu = LaMouse.Pe(umbra.gameObject);
-            lmu.clic = () => { if (m_Ascuns) Ascunde(false); else m_Continua = true; };
-            lmu.poate = () => m_Ascuns || m_Alegeri.Count == 0;   // (with the choices under it, a line doesn't go on by a click)
+            lmu.clic = () => { if (m_Ascuns) Ascunde(false); else if (m_CuTrecute) InchideTrecutele(); else m_Continua = true; };
+            lmu.poate = () => m_Ascuns || m_CuTrecute || m_Alegeri.Count == 0;   // (with the choices under it, a line doesn't go on by a click)
 
             m_Stanga = Ui.Imagine("Stanga", m_Root, null);
             m_Stanga.preserveAspect = true;
@@ -201,8 +201,8 @@ namespace FangsHonor.Sat
             fund.type = Image.Type.Sliced;
             Ui.Umple(fund.rectTransform, 6f, 6f);
             var lmf = LaMouse.Pe(fund.gameObject);
-            lmf.clic = () => m_Continua = true;
-            lmf.poate = () => m_Alegeri.Count == 0;
+            lmf.clic = () => { if (m_CuTrecute) InchideTrecutele(); else m_Continua = true; };
+            lmf.poate = () => m_CuTrecute || m_Alegeri.Count == 0;
             var rama = Ui.Imagine("Rama", m_Caseta, m_P.dialogChenar != null ? m_P.dialogChenar : m_Tema.fereastra);
             rama.type = Image.Type.Sliced;
             rama.pixelsPerUnitMultiplier = 1f / k;
@@ -265,9 +265,10 @@ namespace FangsHonor.Sat
             var lmo = LaMouse.Pe(ochi.gameObject);
             lmo.intra = () => { ochi.color = Color.white; halo.color = new Color(1f, 0.78f, 0.31f, 0.8f); };
             lmo.iese = () => { if (!m_Ascuns) { ochi.color = new Color(1f, 1f, 1f, 0.7f); halo.color = new Color(1f, 0.78f, 0.31f, 0f); } };
-            lmo.clic = () => Ascunde(!m_Ascuns);
+            lmo.clic = () => { InchideTrecutele(); Ascunde(!m_Ascuns); };
             m_Ochi = ochi;
             m_OchiHalo = halo;
+            FaButonulTrecutelor();
 
             // the screen's buttons, the way back and the clock hide while one talks (Act 1)
             m_Ui.AscundeHud(true);
@@ -319,6 +320,7 @@ namespace FangsHonor.Sat
                 }
             }
             string dreapta = m_InDreapta ?? m_Om;
+            Noteaza(r, alegeri != null && alegeri.Count > 0, faraNume);
             Portret(m_Stanga, m_StangaRt, m_P.PortretAl("vale", m_EmotieVale), true, !vale);
             Portret(m_Dreapta, m_DreaptaRt, dreapta != null && dreapta != "vale" ? m_P.PortretAl(dreapta, m_InDreapta != null ? m_EmotieDreapta : "normal") : null,
                      false, vale || r == null || string.IsNullOrEmpty(r.cine));
@@ -402,6 +404,7 @@ namespace FangsHonor.Sat
         {
             if (!Ferestre.Aude(this)) return;   // his goods are open over the talk: the keys are theirs
             var kb = Keyboard.current;
+            if (Trecutele(kb)) return;   // the lines gone by are on the frame: the keys and the wheel are theirs
             if (m_Ascuns)
             {
                 if (OTasta(kb) || Ferestre.Inapoi(this)) Ascunde(false);
@@ -465,6 +468,7 @@ namespace FangsHonor.Sat
             m_Ales = -1;
             m_Continua = false;
             while (m_Ales < 0) yield return null;
+            NoteazaAlegerea(m_Alegeri[m_Ales]);
             m_Replica = replica;
             m_Raspunsuri = raspunsuri;
         }
@@ -514,7 +518,6 @@ namespace FangsHonor.Sat
             int ziua = 1 + Mathf.FloorToInt(acum / 24f) + (ora < 7f ? 0 : 1);
             float pana = ora < 7f ? 7f - ora : 31f - ora;
             mz.AvanseazaOra(pana, 2.5f);
-            m_Ui.ZiuaDupaSomn();
             foreach (var m in Grupul.Membri) m.DormitInSat(ziua);
             Salvare.Cere("slept");   // written when the talk is over
             m_Primite.Add(("Viața și armura, refăcute", true));

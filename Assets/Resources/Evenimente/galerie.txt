@@ -1,0 +1,32 @@
+# Picturile din „Galerie”, în ordinea în care se arată: numele fișierului din folderul acesta|titlul de sub ea.
+# O pictură apare acolo abia după ce jucătorul a văzut-o în joc. Perechea „_noapte” e altă pictură.
+calator|Un călător
+lupi|O haită de lupi
+mistret|Un mistreț în drum
+caruta|O căruță răsturnată
+fag_cazut|Fagul căzut
+talpi|Tălpile lui Finn
+capcane|Fier în frunze
+vanatori|Fum printre copaci
+scorburar|Un buștean în potecă
+salamazdra|Bule în șanț
+pietros|Stânca de pe podiș
+lup_ceata|Ochi în ceață
+ceata_deasa|Ceață deasă
+rupere_nori|Rupere de nori
+foc_miriste|Foc în miriște
+merinde_ude|Merinde ude
+apa_rea|Apa de după cot
+apus|Apusul, pe drum
+intorsi|Drumul spre casă
+bariera_pod_piatra|Garnizoana de la pod
+bariera_pod_piatra_noapte|Garnizoana, noaptea
+pod_liber|Podul de piatră
+pod_liber_noapte|Podul de piatră, noaptea
+loc_copac|Copacul mare
+loc_pod_ars|Podul ars
+loc_castel|Castelul de pe stâncă
+loc_stana|Stâna de sub poartă
+loc_poarta_piatra|Poarta de piatră
+loc_muchie|Muchia dealului
+plecarea_din_rast|Plecarea din Rast

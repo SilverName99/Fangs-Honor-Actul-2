@@ -187,6 +187,9 @@ namespace FangsHonor.Lumina
 
         const float k_VineNoaptea = 1.5f;   // how long the night's picture takes to come, in seconds
         static readonly Color k_SubNori = new Color(0.82f, 0.94f, 1.07f);       // what a covered sky makes of the light
+        // the roads' fog, thinner than their scenes were built with (decided by the author, 27 December 2026: it covered too much);
+        // the village's is as Surse/Baum/vreme.txt says
+        const float k_CeataPeDrum = 0.6f;
         static readonly Color k_CeataNoaptea = new Color(0.36f, 0.42f, 0.6f);   // fog and rain over a picture of the night
 
         /// <summary>The light now, moment and weather, as the colour of a sprite: what an unlit one is multiplied by to match
@@ -535,15 +538,16 @@ namespace FangsHonor.Lumina
             float noapte = noaptePictata && m_CuNoapte ? m_Pictata : 0f;
             var intuneric = Color.Lerp(Color.white, k_CeataNoaptea, noapte);
             var ceata = Color.Lerp(Gri(lumina), lumina, 0.3f) * Mathf.Clamp(0.75f * tarie, 0.08f, 0.85f) * intuneric;
+            float desime = v.ceata * (panzeCeata.Length > 1 ? k_CeataPeDrum : 1f);
             for (int i = 0; i < panzeCeata.Length; i++)
                 if (panzeCeata[i] != null)
                 {
-                    float a = v.ceata * (i < desimePanze.Length ? desimePanze[i] : 0f) * (1f - 0.5f * noapte);
+                    float a = desime * (i < desimePanze.Length ? desimePanze[i] : 0f) * (1f - 0.5f * noapte);
                     panzeCeata[i].color = new Color(ceata.r, ceata.g, ceata.b, a);
                     panzeCeata[i].enabled = a > 0.001f;
                 }
             for (int i = 0; i < ceataPlutind.Length; i++)
-                Culoare(ceataPlutind[i], ceata, v.ceata * (i < desimePlutire.Length ? desimePlutire[i] : 0f));
+                Culoare(ceataPlutind[i], ceata, desime * (i < desimePlutire.Length ? desimePlutire[i] : 0f));
 
             var apa = Color.Lerp(Gri(lumina), lumina, 0.2f) * Mathf.Clamp(0.9f * tarie, 0.18f, 0.95f) * intuneric;
             if (ploaie != null)

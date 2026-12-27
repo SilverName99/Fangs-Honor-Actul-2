@@ -8,8 +8,8 @@ using UnityEngine.InputSystem;
 namespace FangsHonor.Sat
 {
     /// <summary>
-    /// Goes through the village as in Act 1: map → zone → place. Under the mouse, the thing in front glows and its card
-    /// shows; a click on it goes in at once, with the sound of steps or of a door, and the way there takes time (15
+    /// Goes through the village as in Act 1: map → zone → place. Under the mouse, the thing in front glows, with the faces of
+    /// those who are there over it; a click on it goes in at once, with the sound of steps or of a door, and the way there takes time (15
     /// minutes to a zone, 2 to a place, as in Act 1). "Înapoi" (or Esc, or the right button) goes back out, at no
     /// cost. The camera always shows the whole 1920×1080 picture, with dark bands beside it on screens of another shape.
     /// </summary>
@@ -230,16 +230,11 @@ namespace FangsHonor.Sat
             m_Sub = t;
             if (t != null) t.Sub = true;
             if (interfata != null) interfata.OreSub = m_Sector != null ? 0f : CineEUnde.Drumul(t);
-            if (m_Sector != null)
-            {
-                m_Sector.Sub(t);
-                if (interfata != null && interfata.LiberaPentru(t == null, lasat)) interfata.Fisa(t != null ? t.nume : null, m_Sector.FisaScurta(t));
-                return;
-            }
-            if (interfata != null && interfata.LiberaPentru(t == null, lasat)) interfata.Fisa(t);
+            if (m_Sector != null) m_Sector.Sub(t);
+            if (interfata != null) interfata.SubMouse(t, lasat);
         }
 
-        /// <summary>What is under the mouse is looked at again (its card comes or goes).</summary>
+        /// <summary>What is under the mouse is looked at again.</summary>
         public void SubDinNou() => Sub(null);
 
         /// <summary>What can be clicked at a point: of all the pieces there, the one drawn in front.</summary>
@@ -299,7 +294,7 @@ namespace FangsHonor.Sat
             Schimba(v, t, !CineEUnde.EInapoi(t));   // (the way back to the village takes no time, as "Înapoi")
         }
 
-        /// <summary>The great road at Rast, once they have what to ride on: a click sets out (the card says so, and no longer that it
+        /// <summary>The great road at Rast, once they have what to ride on: a click sets out (no longer that it
         /// is a long way off: whoever read that never clicked).</summary>
         public static bool SpreAltaris(TintaSat t) => t != null && t.loc == "apus" && Povestea.Are("animale");
 

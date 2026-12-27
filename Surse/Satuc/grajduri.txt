@@ -37,7 +37,7 @@ frunze=60|330|200|200|2
 pasari=20|200|6|19.5|8
 lilieci=1790|180|18.5|5
 nori=0.25|12
-ceata=0.25|5|10|760|1080
+ceata=0.068|5|10|1040|1120
 
 # ce stă în fața celor din curte: gardul, stâlp cu stâlp și scândură cu scândură, și poarta
 primplan=0.0318,0.5898 0.0437,0.5898 0.0437,0.7037 0.0318,0.7037

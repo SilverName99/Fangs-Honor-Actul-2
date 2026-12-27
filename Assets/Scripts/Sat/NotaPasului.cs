@@ -7,9 +7,10 @@ using UnityEngine.UI;
 namespace FangsHonor.Sat
 {
     /// <summary>
-    /// The step of now (the main mission's, or a side one's, picked in the book or just begun), on a scrap of parchment pinned under the coins, in the book's handwriting
-    /// ("▸ Vorbesc cu Fratele Elian despre vis." and, smaller, where he is at this hour). A click opens the book at the
-    /// missions. The words are the book's own (<see cref="Misiunile.Prinsa"/>).
+    /// The step of now of the mission the player follows, on a scrap of parchment under the group's faces, in the book's
+    /// handwriting ("▸ Vorbesc cu Fratele Elian despre vis." and, smaller, where he is at this hour). It is there only if he
+    /// asked for it in the book, by the rhomb before the mission's name, and goes when the mission is over (decided by the
+    /// author, 27 December 2026). A click opens the book at it. The words are the book's own (<see cref="Misiunile.Urmarita"/>).
     /// </summary>
     public class NotaPasului : MonoBehaviour
     {
@@ -20,11 +21,11 @@ namespace FangsHonor.Sat
         TextMeshProUGUI m_Text, m_Unde;
         RectTransform m_Rt;
         string m_Scris;
-        float m_Pana, m_Nou;
+        float m_Nou;
 
         public RectTransform Rt => m_Rt;
 
-        public static NotaPasului Creeaza(RectTransform parinte, Vector2 poz, Action clic, Action<string, string> fisa)
+        public static NotaPasului Creeaza(RectTransform parinte, Vector2 poz, Action clic)
         {
             var im = Ui.Imagine("Pasul de acum", parinte, Foaie());
             im.type = Image.Type.Sliced;
@@ -40,10 +41,8 @@ namespace FangsHonor.Sat
             n.m_Unde.fontStyle = FontStyles.Bold;   // the thin strokes were lost on the bright sheet
             n.m_Unde.lineSpacing = -18f;
             var lm = LaMouse.Buton(im.gameObject, 1.03f);
-            lm.intra += () => fisa?.Invoke(Misiunile.Prinsa?.misiune.titlu ?? "Misiuni", "<i>Un clic: cartea, la Misiuni.</i>");
-            lm.iese += () => fisa?.Invoke(null, null);
             lm.clic += () => clic?.Invoke();
-            n.Scrie();
+            im.gameObject.SetActive(false);
             return n;
         }
 
@@ -56,9 +55,18 @@ namespace FangsHonor.Sat
             return s_Foaie = Sprite.Create(p.texture, p.rect, new Vector2(0.5f, 0.5f), p.pixelsPerUnit, 0, SpriteMeshType.FullRect, new Vector4(62f, 62f, 62f, 62f));
         }
 
-        void Scrie()
+        /// <summary>Looked at in every frame (InterfataSat.Update): whether it is on the screen, and what it says.
+        /// <paramref name="loc"/>: there is room for it (not on Aldenor's map, over a painted name).</summary>
+        public void Vezi(bool loc)
         {
-            var p = Misiunile.Prinsa?.Acum;
+            var p = loc ? Misiunile.Urmarita?.Acum : null;
+            if (gameObject.activeSelf != (p != null))
+            {
+                gameObject.SetActive(p != null);
+                m_Nou = 0f;
+                m_Rt.localRotation = Quaternion.identity;
+                m_Scris = null;
+            }
             if (p == null) return;
             string scris = p.text + "|" + p.unde;
             if (scris == m_Scris) return;
@@ -123,12 +131,6 @@ namespace FangsHonor.Sat
 
         void Update()
         {
-            m_Pana -= Time.unscaledDeltaTime;
-            if (m_Pana <= 0f)
-            {
-                m_Pana = 0.4f;
-                Scrie();
-            }
             if (m_Nou <= 0f) return;
             m_Nou = Mathf.Max(0f, m_Nou - Time.unscaledDeltaTime);
             m_Rt.localRotation = Quaternion.Euler(0f, 0f, 2.2f * m_Nou * Mathf.Sin(m_Nou * 14f));

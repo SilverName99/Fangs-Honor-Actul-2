@@ -5,7 +5,7 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// Aldenor's map has its names painted on it, and four of them lie where the interface stands on every other view: ALDENOR
-    /// and Caldrath's towers under the dial, CALDRATH half under the convoy's days, SYLVARETH under the pinned note. There the
+    /// and Caldrath's towers under the dial, CALDRATH half under the convoy's days, SYLVARETH under a mission's step. There the
     /// convoy's days go a little lower, the dial under them, a little smaller, over bare mountains, and the note waits for the
     /// next view, where everything comes back to its place.
     /// </summary>
@@ -38,14 +38,6 @@ namespace FangsHonor.Sat
             m_CeasSus.anchoredPosition = m_HartaMare ? k_ColtPeHarta - new Vector2(peste * k_CeasPeHarta, 0f) : m_CeasAcasa;
             // the weather is the place's, not the kingdom's (its sign beside the dial; on the hour's plate it goes with it)
             if (m_Semne.transform.Find("Vremea") is RectTransform vremea) vremea.gameObject.SetActive(!m_HartaMare);
-            if (m_Nota != null)
-            {
-                // (hidden, not off: a sector's card keeps its place under it)
-                var g = m_Nota.GetComponent<CanvasGroup>();
-                if (g == null) g = m_Nota.gameObject.AddComponent<CanvasGroup>();
-                g.alpha = m_HartaMare ? 0f : 1f;
-                g.blocksRaycasts = !m_HartaMare;
-            }
         }
     }
 }

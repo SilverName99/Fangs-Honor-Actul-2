@@ -9,9 +9,10 @@ vreme=Ceata|0.86|0.45|1|0|0.7|0.6
 vreme=Ploaie usoara|0.82|0.4|0.15|0.45|0.8|1
 vreme=Ploaie torentiala|0.6|0.6|0.35|1|0.55|1
 start=1
-# cât de deasă e pânza de ceață peste tot, și ceața care plutește, la ceață deplină
-ceata_desime=0.28
-ceata_plutire=0.7
+# cât de deasă e pânza de ceață peste tot, și ceața care plutește, la ceață deplină (autorul, 27 decembrie 2026: mult mai
+# fină, să nu acopere case, oameni sau locuri; erau 0.28 și 0.7)
+ceata_desime=0.13
+ceata_plutire=0.3
 # cerul vremii rele: norii vin peste cerul pictat al fiecărui loc (cer_ploaie.png din dosarul lui: Surse/Baum/nori.txt);
 # peste imaginea de noapte, pictată întunecat, iau culoarea asta
 nori_noaptea=#31425c

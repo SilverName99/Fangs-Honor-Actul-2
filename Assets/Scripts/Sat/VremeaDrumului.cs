@@ -155,10 +155,6 @@ namespace FangsHonor.Sat
         /// comes but what the downpour itself brings.</summary>
         public static float DesEvenimente(int vreme) => vreme == Ceata ? 1.5f : vreme == Potop ? 0f : 1f;
 
-        /// <summary>The same in words, under what the weather does in a fight (the card of its icon, on the road).</summary>
-        public static string PeDrum(int vreme) =>
-            !Calatoria.Activa ? "" : vreme == Ceata ? "\nPe drum, întâmplările vin mai des." : vreme == Potop ? "\nPe drum, cât toarnă nu iese nimic în cale." : "";
-
         /// <summary>The weather and what it takes in a fight, in a few words: a row of the morning's account.</summary>
         public static (string ce, string cat) PeScurt(int vreme) =>
             (vreme == Ceata ? "Ceață" : vreme == Potop ? "Toarnă" : "Plouă",

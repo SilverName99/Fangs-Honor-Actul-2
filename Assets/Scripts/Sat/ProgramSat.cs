@@ -38,23 +38,6 @@ namespace FangsHonor.Sat
 
         public List<Cine> cine = new List<Cine>();
 
-        /// <summary>What there is to do in the village, for the day's page (Surse/Baum/program.txt: azi=); its hours are worked
-        /// out from the talks (AziInSat).</summary>
-        [Serializable]
-        public class Azi
-        {
-            [Tooltip("Id-ul din discuții al omului sau al lucrului.")]
-            public string cine;
-            [Tooltip("Ramura răspunsului din meniul lui, id-ul discuției, sau „magazin” (marfa lui).")]
-            public string ramura;
-            [Tooltip("Ce e de făcut, în câteva cuvinte; la magazin gol = ce vinde, cu prețurile.")]
-            public string text;
-            [Tooltip("La un lucru, care n-are față: semnul din cerc (monede, cal sau id-ul din rucsac: carne, apa).")]
-            public string semn;
-        }
-
-        public List<Azi> azi = new List<Azi>();
-
         /// <summary>What is known of someone or of a thing (null = nothing).</summary>
         public Cine Despre(string id) => cine.Find(c => c.id == id);
 

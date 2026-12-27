@@ -1,0 +1,52 @@
+{
+ "luni": [
+  {
+   "nume": "Gerar",
+   "vorba": "Crapă pietrele de ger."
+  },
+  {
+   "nume": "Făurar",
+   "vorba": "Fierarul drege plugurile pentru primăvară."
+  },
+  {
+   "nume": "Marț",
+   "vorba": "Ies ghioceii și se leagă șnurul alb cu roșu."
+  },
+  {
+   "nume": "Prier",
+   "vorba": "Ba plouă, ba e soare. Se nasc mieii."
+  },
+  {
+   "nume": "Florar",
+   "vorba": "Înfloresc merii și câmpul."
+  },
+  {
+   "nume": "Cireșar",
+   "vorba": "Se coc cireșele."
+  },
+  {
+   "nume": "Cuptor",
+   "vorba": "Arde soarele. Se seceră grâul."
+  },
+  {
+   "nume": "Gustar",
+   "vorba": "Se gustă din toate roadele."
+  },
+  {
+   "nume": "Răpciune",
+   "vorba": "Pleacă rândunelele. Se seamănă grâul de toamnă."
+  },
+  {
+   "nume": "Brumărel",
+   "vorba": "Cade bruma subțire. Se strâng lemnele."
+  },
+  {
+   "nume": "Brumar",
+   "vorba": "Brumă groasă și ceață."
+  },
+  {
+   "nume": "Undrea",
+   "vorba": "Se tricotează la gura sobei, cu undrelele."
+  }
+ ]
+}

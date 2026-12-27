@@ -583,8 +583,6 @@ public static class SatBuilder
                 prog.cine.Add(new ProgramSat.Cine { id = f[0], ce = f[1], portret = Cerc(f, 2), imagine = Cerc(f, 3) });
             foreach (var f in All(fp, "lucru").Select(F))
                 prog.cine.Add(new ProgramSat.Cine { id = f[0], ce = f[1], fapta = f.Length > 2 ? f[2] : "" });
-            foreach (var f in All(fp, "azi").Select(F))
-                prog.azi.Add(new ProgramSat.Azi { cine = f[0], ramura = f[1], text = f.Length > 2 ? f[2] : "", semn = f.Length > 3 ? f[3] : "" });
         }
 
         if (spec.TryGetValue("weather", out var wv)) Vreme(wv[0], mz, nav, log);
@@ -1006,14 +1004,6 @@ public static class SatBuilder
             t.straluciri.Add(gl);
             t.vizibila = true;
             t.aprinsa = 0.6f;
-        }
-        // the ways with their name on a plate, always in sight
-        foreach (var line in All(spec, "eticheta"))
-        {
-            var f = F(line);
-            var t = locuri.TryGetValue(f[0], out var tt) ? tt : throw new Exception($"eticheta: no place {f[0]}");
-            t.eticheta = f[1];
-            t.etichetaLa = new Vector2(P(f[2]), P(f[3]));
         }
         // how much the outlined places glow at rest, by day and by night (repaus=<day>|<night>; Aldenor's map: little)
         if (spec.TryGetValue("repaus", out var rp))
@@ -1439,8 +1429,6 @@ public static class SatBuilder
     //                                                               (Act 1's „primPlan”: they stand behind the table)
     //   decupaj_ascuns=<cut-out id>|<from>|<to>                      the cut-out is not there between two hours (its
     //                                                               background variant of the same hours is kept whole)
-    //   eticheta=<place>|<name>|<x>|<y>                              a wooden plate with a way's name, always in sight
-    //                                                               (its middle, in pixels); its outline glows only under the mouse
     //   leagana=<cut-out id>|<hinge x>|<hinge y>|<degrees>|<period>  a cut-out swinging on its hinge (the tavern's sign)
     //   vant=<cut-out id>|<how far>|<waves>|<speed>                  how a cut-out moves in the wind (the awnings)
     //   fantana=<x>|<y>|<speed x px/s>                                water running from a spout

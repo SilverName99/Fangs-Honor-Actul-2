@@ -27,18 +27,7 @@ namespace FangsHonor.Sat
             im.raycastTarget = da;
             if (!da || m_Placa.GetComponent<LaMouse>() != null) return;
             var lm = LaMouse.Buton(m_Placa.gameObject, 1.03f);
-            lm.intra = () =>
-            {
-                if (SePriveste) return;   // (nothing more to say of it, and the card would stand over the plate of the church)
-                FisaSub("Privire de ansamblu", $"Cine e în fiecare loc și ce e de făcut.\n<i>{Pergament.In(Pergament.MaroStins, "Un clic, sau ține apăsat Tab.")}</i>");
-                SubPiesa(m_Gol != null && m_Gol.Foaia != null ? m_Gol.Foaia : m_Placa);
-            };
-            lm.iese = () => FisaSub(null, null);
-            lm.clic = () =>
-            {
-                m_Privire?.Comuta();
-                FisaSub(null, null);
-            };
+            lm.clic = () => m_Privire?.Comuta();
         }
     }
 }

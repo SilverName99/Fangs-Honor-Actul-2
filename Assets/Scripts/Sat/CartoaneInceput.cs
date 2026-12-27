@@ -18,6 +18,10 @@ namespace FangsHonor.Sat
         /// <summary>Asked by "Joc nou" of the scene about to open.</summary>
         [Uitat("asked of the next scene")] public static bool Cerute;
 
+        /// <summary>Asked together with <see cref="Cerute"/>: no words, only the room coming up from the black (the opening films,
+        /// when they are there, have told what the cards tell).</summary>
+        [Uitat("asked of the next scene")] public static bool DoarNegrul;
+
         /// <summary>Tests: no cards (set while they show, they close at once).</summary>
         [Uitat("for tests")] public static bool Sari;
 
@@ -32,7 +36,7 @@ namespace FangsHonor.Sat
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
         {
-            Cerute = Sari = false;
+            Cerute = Sari = DoarNegrul = false;
             s_Acum = null;
         }
 
@@ -62,6 +66,7 @@ namespace FangsHonor.Sat
             crem.a = 0.45f;
             c.m_Sfat = Ui.Text("Sfat", root, "Un clic: mai departe · Esc: sari peste", 20f, crem, TextAlignmentOptions.BottomRight, font);
             Ui.Pune(c.m_Sfat.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(700f, 40f), new Vector2(-80f, 56f));
+            c.m_Sfat.enabled = !DoarNegrul;
             return s_Acum = c;
         }
 
@@ -82,6 +87,8 @@ namespace FangsHonor.Sat
         {
             yield return null;   // (the room is drawn once under the black: nothing is left to load when it lifts)
             CameraVede(false);
+            m_Peste |= DoarNegrul;
+            DoarNegrul = false;
             foreach (var t in texte)
             {
                 if (m_Peste) break;

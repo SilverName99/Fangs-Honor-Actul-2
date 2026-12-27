@@ -1,0 +1,11 @@
+# Povestea Actului 1. Titlurile celor patru părți sunt propuse de Claude; textul se scrie încă. Se pune sub fiecare „parte=”.
+titlu=Actul 1
+subtitlu=Recuperarea satului
+
+parte=Birul
+
+parte=Cei douăzeci și trei
+
+parte=Ce vine
+
+parte=Poarta

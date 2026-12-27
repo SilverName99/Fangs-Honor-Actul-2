@@ -30,7 +30,7 @@ frunze=1720|360|300|260|2
 pasari=20|300|6|19.5|12
 lilieci=1820|260|18.5|5
 licurici=900|960|1500|120|3
-ceata=0.25|5|10.5|900|1080
+ceata=0.068|5|10.5|1040|1120
 nori=0.22|12
 
 # cu cine se vorbește (un clic: dialogul ca în Actul 1, Surse/Baum/dialoguri.txt)

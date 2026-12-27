@@ -140,6 +140,7 @@ namespace FangsHonor.Sat
             if (!da) return;
             transform.SetAsLastSibling();
             Noutati.Cauta();
+            Noutati.CarteaDeschisa();
             if (fila < 0 && pe == null && misiune == null && Noutati.Unde(out int f, out var om, out var mi)) (fila, pe, misiune) = (f, om, mi);
             if (pe != null) m_Ales = pe;
             if (m_Ales == null || !Grupul.Membri.Contains(m_Ales)) m_Ales = Grupul.Membri.FirstOrDefault(x => x.fisa != null);
@@ -148,7 +149,7 @@ namespace FangsHonor.Sat
             m_Foi.Clear();          // (what was written meanwhile)
             m_EtapaCitita = null;
             m_DinCadrul = Time.frameCount;
-            m_Misiunea = misiune;   // null: at the mission pinned under the coins
+            m_Misiunea = misiune;   // null: at the mission followed on the screen, else at the main road
             Fila(fila >= 0 ? fila : m_Fila);
         }
 
@@ -226,7 +227,7 @@ namespace FangsHonor.Sat
 
         // ---------------------------------------------------------------- the missions
 
-        string m_Misiunea;   // the one open on the right page, by its id (null: the one pinned under the coins)
+        string m_Misiunea;   // the one open on the right page, by its id (null: the one followed on the screen, else the main road)
 
         // Act 1's missions page (asked by the author, 20 December 2026: "Așa vreau și aici"): on the left "Misiuni" and
         // the list, "În lucru" then "Terminate", in the book's handwriting (Dancing Script for the titles, Caveat for the
@@ -243,7 +244,7 @@ namespace FangsHonor.Sat
             m_OrdineaMisiunilor.Clear();
             var lista = Misiunile.Incepute();
             if (lista.Count == 0) return;
-            var ms = lista.FirstOrDefault(m => m.misiune.id == m_Misiunea) ?? Misiunile.Prinsa ?? lista[0];
+            var ms = lista.FirstOrDefault(m => m.misiune.id == m_Misiunea) ?? Misiunile.Urmarita ?? Misiunile.Principala ?? lista[0];
             m_MisiuneaDeschisa = ms.misiune.id;
             float josAles = 0f;   // how far down the list the open one is
 
@@ -258,8 +259,9 @@ namespace FangsHonor.Sat
                 Ui.Pune(linie.rectTransform, Vector2.up, Vector2.up, new Vector2(st.lat, 2f), new Vector2(0f, -st.y));
                 st.y += 2f + 8f * k_K;
             }
-            // the main road apart from what lies beside it (asked by the author: told apart at a glance): its chapter has
-            // the gold rhomb and bigger letters
+            // the main road apart from what lies beside it (asked by the author: told apart at a glance): bigger letters. The
+            // rhomb before each one that goes on: a click on it turns it yellow and brings its step on the screen, another
+            // takes it away (decided by the author, 27 December 2026)
             void Grupa(string titlu, List<Misiunile.Stare> l, bool terminate)
             {
                 if (l.Count == 0) return;
@@ -268,7 +270,7 @@ namespace FangsHonor.Sat
                 {
                     string id = m.misiune.id, text = terminate ? $"<s>{m.misiune.titlu}</s>" : m.misiune.titlu;
                     bool drumul = m.misiune.principala;
-                    var r = RandMisiune(st, text, m == ms, terminate ? CernealaStinsa : drumul ? Cerneala : CernealaMaro, drumul && !terminate, Noutati.E(Noutati.Misiunea(id)));
+                    var r = RandMisiune(st, text, m == ms, terminate ? CernealaStinsa : drumul ? Cerneala : CernealaMaro, drumul && !terminate, Noutati.E(Noutati.Misiunea(id)), terminate ? null : id);
                     m_OrdineaMisiunilor.Add(id);
                     if (m == ms) josAles = st.y;
                     if (m != ms) LaMouse.Pe(r.gameObject).clic = () => { m_Misiunea = id; Fila(2); };
@@ -345,13 +347,6 @@ namespace FangsHonor.Sat
             }
             if (!string.IsNullOrEmpty(ms.ramas)) Rand(dr, ms.ramas, FonturiActul1.Caveat, 34f * m, CernealaMaro, 1.25f, sus: 14f);
             if (!string.IsNullOrEmpty(ms.ales)) Rand(dr, $"<b>Ce s-a ales:</b> {ms.ales}", FonturiActul1.Caveat, 34f * m, CernealaMaro, 1.25f, sus: 10f);
-            // which one is pinned under the coins, and pinning this one
-            if (!ms.gata && lista.Count(x => !x.gata) > 1)
-            {
-                float marime = 32f * Mathf.Max(m, 0.9f);
-                if (Misiunile.Prinsa == ms) Rand(dr, "Pasul ăsta se vede pe ecran, sub monede.", FonturiActul1.Caveat, marime, CernealaStinsa, 1.3f, sus: 26f);
-                else LegaturaRand(dr, "Arată pasul ăsta pe ecran ›", marime, 26f, 0f, () => { Misiunile.Prinde(mi.id); m_Misiunea = mi.id; Fila(2); });
-            }
         }
 
         // words of a column one can click: underlined, red under the mouse
@@ -434,28 +429,57 @@ namespace FangsHonor.Sat
 
         // a row of the list: Caveat 40/1.3, 2 × 12 px of room, rounded; lighter under the mouse, darker when picked; what is
         // new in it has the sign at its end
-        RectTransform RandMisiune(Col c, string s, bool ales, Color cul, bool romb = false, bool nou = false)
+        RectTransform RandMisiune(Col c, string s, bool ales, Color cul, bool drumul, bool nou, string deUrmarit)
         {
-            float pv = 2f * k_K, po = 12f * k_K, st = romb ? po + 34f : po;   // the rhomb before the main road's
+            float pv = 2f * k_K, po = 12f * k_K, st = deUrmarit != null ? po + 34f : po;   // the rhomb before it
             float dr = nou ? po + 34f : po;
             var fond = Ui.Imagine("Misiune", c.cont, m_Forme.rotunjit, new Color(120f / 255f, 80f / 255f, 30f / 255f, ales ? FonturiActul1.Voal(0.22f) : 0f));
             fond.type = Image.Type.Sliced;
             fond.pixelsPerUnitMultiplier = 16f / 6f;   // a 6 px rounding
-            var t = Ui.Text("Text", fond.rectTransform, s, (romb ? 44f : 38f) * k_K, cul, TextAlignmentOptions.TopLeft, FonturiActul1.Caveat != null ? FonturiActul1.Caveat : m_Tema.font);
+            var t = Ui.Text("Text", fond.rectTransform, s, (drumul ? 44f : 38f) * k_K, cul, TextAlignmentOptions.TopLeft, FonturiActul1.Caveat != null ? FonturiActul1.Caveat : m_Tema.font);
             t.richText = true;
             t.raycastTarget = false;
-            if (romb) t.fontStyle = FontStyles.Bold;
+            if (drumul) t.fontStyle = FontStyles.Bold;
             Linie(t, 1.3f);
             float h = t.GetPreferredValues(s, c.lat - st - dr, 10000f).y;
             Ui.Pune(fond.rectTransform, Vector2.up, Vector2.up, new Vector2(c.lat, h + 2f * pv), new Vector2(0f, -c.y));
             Ui.Pune(t.rectTransform, Vector2.up, Vector2.up, new Vector2(c.lat - st - dr, h), new Vector2(st, -pv));
-            if (romb) Romb(fond.rectTransform, 28f, new Vector2(po + 13f, -pv - 27f));
-            if (nou) SemnNou.Pune(fond.transform, m_Tema, 28f, Vector2.one, new Vector2(-po - 14f, -pv - (romb ? 27f : 23f)));
+            if (deUrmarit != null) RombDeUrmarit(fond.rectTransform, deUrmarit, new Vector2(po + 13f, -pv - (drumul ? 27f : 23f)));
+            if (nou) SemnNou.Pune(fond.transform, m_Tema, 28f, Vector2.one, new Vector2(-po - 14f, -pv - (drumul ? 27f : 23f)));
             var lm = LaMouse.Pe(fond.gameObject);
             lm.intra = () => { if (!ales) fond.color = new Color(120f / 255f, 80f / 255f, 30f / 255f, FonturiActul1.Voal(0.12f)); };
             lm.iese = () => { if (!ales) fond.color = new Color(120f / 255f, 80f / 255f, 30f / 255f, 0f); };
             c.y += h + 2f * pv;
             return fond.rectTransform;
+        }
+
+        // the rhomb before a mission: yellow while its step is on the screen
+        void RombDeUrmarit(RectTransform rand, string id, Vector2 poz)
+        {
+            bool urmarita = Misiunile.Urmarita?.misiune.id == id;
+            var loc = Ui.Imagine("Romb " + id, rand, null, Color.clear);   // (easier to press than the small picture)
+            Ui.Pune(loc.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(44f, 46f), poz);
+            var mijloc = new Vector2(22f, -23f);
+            if (urmarita)
+            {
+                var lumina = Ui.Imagine("Lumina", loc.rectTransform, Pergament.Forme.pata, new Color(1f, 0.74f, 0.12f, 0.75f));
+                lumina.raycastTarget = false;
+                Ui.Pune(lumina.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(60f, 60f), mijloc);
+            }
+            Romb(loc.rectTransform, urmarita ? 32f : 28f, mijloc);
+            if (urmarita)
+            {
+                var galben = Ui.Imagine("Galben", loc.rectTransform, null, new Color(1f, 0.83f, 0.18f));
+                galben.raycastTarget = false;
+                Ui.Pune(galben.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(12.5f, 12.5f), mijloc);
+                galben.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            }
+            LaMouse.Buton(loc.gameObject, 1.18f).clic = () =>
+            {
+                Misiunile.Urmareste(id);
+                m_Misiunea = m_MisiuneaDeschisa;   // (the page open at the right stays)
+                Fila(Noutati.Misiuni);
+            };
         }
 
         // CSS's line-height (in ems) on a text: TMP adds its lineSpacing (1/100 em) to the font's own line

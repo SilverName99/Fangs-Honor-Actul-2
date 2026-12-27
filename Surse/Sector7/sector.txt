@@ -62,7 +62,7 @@ lumina=1163|586|120|17.5|7|0.3|0|0
 lumina=706|756|80|17.5|7|0.3|0|0|?fara=pod_liber
 pasari=20|330|6|19.5|7
 nori=0.2|7
-ceata=0.25|5|10.5|380|1040
+ceata=0.068|5|10.5|1040|1120
 # fără strălucire în jurul locurilor cât nu e mouse-ul pe ele: numele spun unde se poate apăsa
 repaus=0|0
 

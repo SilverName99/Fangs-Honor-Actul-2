@@ -169,16 +169,5 @@ namespace FangsHonor.Sat
             m_SemneMutate = false;
             AseazaNumele();
         }
-
-        // the days seen clear, for the marker's card ("" = none)
-        static string ZileLibere()
-        {
-            if (!Calatoria.Activa) return "";
-            int azi = Momentul != null ? Momentul.Ziua : 1;
-            string s = "";
-            if (Calatoria.ZiLibera(azi)) s += $"\nPână la {(Calatoria.Popas < Calatoria.Plan.popasuri.Count ? "popasul de diseară" : Calatoria.Plan.spre.FaraArticol)}, drumul e liber.";
-            if (Calatoria.ZiLibera(azi + 1)) s += "\nMâine, drumul e liber.";
-            return s;
-        }
     }
 }

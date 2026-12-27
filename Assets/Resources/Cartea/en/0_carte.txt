@@ -1,0 +1,7 @@
+# The English book. It waits for the game's translation: its chapters are read only when the game is in English.
+titlu=The Chronicle of Aldaria
+cuprins=Contents
+parte=Part
+nescris=Still being written.
+harta=The Map of Aldenor
+harta_scurt=Map

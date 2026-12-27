@@ -13,11 +13,12 @@ using UnityEngine.SceneManagement;
 namespace FangsHonor
 {
     /// <summary>
-    /// The journey on the disk: a single one, saved by itself, with no slots and no button. (Act 1 saved by itself too, after
-    /// everything one did; its menu also had "Salvează" and "Încarcă", which this one has not.) Each save is a new file of
-    /// plain JSON, where and when above the whole state (<see cref="StareaJocului"/>); the last three are kept. A file is
-    /// written beside, then moved to its name, so a crash never leaves half of one under a good name. When the newest can't
-    /// be read (broken, or made by a newer game), the one before it is taken.
+    /// The journeys on the disk, each saved by itself, with no slots and no "save" button. Each save is a new file of plain
+    /// JSON, where and when above the whole state (<see cref="StareaJocului"/>); the last three of each journey are kept, and
+    /// "Joc nou" begins another journey beside the former ones (asked by the author, 27 December 2026). The start menu's
+    /// "Încarcă joc" shows each journey once, by its latest save (<see cref="Calatorii"/>); "Continuă" takes the last one
+    /// saved of all. A file is written beside, then moved to its name, so a crash never leaves half of one under a good name.
+    /// When the newest can't be read (broken, or made by a newer game), the one before it is taken.
     /// <para>It is saved at quiet moments only, each time by whoever ends them: Vale has thought over his waking (the first
     /// one of a journey), after a talk that changed something, after any sleep or wait, at home, at an inn or on a bench,
     /// when the group sets out and when it arrives, in the morning of a camp or of a night's fight, after a defeat, when the
@@ -26,7 +27,7 @@ namespace FangsHonor
     /// </summary>
     public static class Salvare
     {
-        /// <summary>How many files are kept, the newest included.</summary>
+        /// <summary>How many files of a journey are kept, the newest included.</summary>
         public const int Pastrate = 3;
 
         const string k_Nume = "calatorie_", k_Fel = ".json";
@@ -56,6 +57,12 @@ namespace FangsHonor
             /// <summary>When it was written, by the player's own clock.</summary>
             public DateTime scrisa;
 
+            /// <summary>Which journey it is of (<see cref="Calatorii"/>), and the file it was read from.</summary>
+            public string calatorie, fisier;
+
+            /// <summary>Who was in the group (the sheets' names) and the story's signs, when it was read from a file.</summary>
+            public List<string> grup, semne;
+
             /// <summary>Where and when, for the player: "Baum · ziua 3, 07:00"; inside a sentence, "Baum, ziua 3, 07:00".</summary>
             public string UndeSiCand(bool inFraza = false)
             {
@@ -70,12 +77,13 @@ namespace FangsHonor
 
         [Uitat("about the file, not in it")] static string s_CeE;   // what Ultima says about the journey (Textul)
         [Uitat("a save still to be written")] static string s_Ceruta;
+        [Uitat("above the state, in the file")] static string s_Calatoria;   // which journey is under way (null = a new one, without a file yet)
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Uita()
         {
             Ultima = null;
-            s_CeE = s_Ceruta = null;
+            s_CeE = s_Ceruta = s_Calatoria = null;
         }
 
         // ---------------------------------------------------------------- when
@@ -135,6 +143,7 @@ namespace FangsHonor
             {
                 s_Dosar = value;
                 s_CeE = null;
+                s_Capete.Clear();
             }
         }
 
@@ -192,6 +201,92 @@ namespace FangsHonor
             return new List<string>();
         }
 
+        // ---------------------------------------------------------------- the journeys
+
+        // of a file, which journey it says it is of (null: written before the game kept more than one) and its hour
+        [Uitat("about the files, read once")] static readonly Dictionary<string, (string calatorie, float ora)> s_Capete = new Dictionary<string, (string, float)>();
+
+        // only what stands above the state is read
+        static (string calatorie, float ora) Capul(string fisier)
+        {
+            string nume = Path.GetFileName(fisier);
+            if (s_Capete.TryGetValue(nume, out var c)) return c;
+            try
+            {
+                using var f = new StreamReader(fisier, Encoding.UTF8);
+                var b = new char[2048];
+                string t = new string(b, 0, f.ReadBlock(b, 0, b.Length));
+                int stare = t.IndexOf("\"stare\"", StringComparison.Ordinal);
+                if (stare > 0) t = t.Substring(0, stare);
+                var id = System.Text.RegularExpressions.Regex.Match(t, "\"calatorie\"\\s*:\\s*\"([^\"]+)\"");
+                var ora = System.Text.RegularExpressions.Regex.Match(t, "\"ora\"\\s*:\\s*([-0-9.eE+]+)");
+                c = (id.Success ? id.Groups[1].Value : null, ora.Success && float.TryParse(ora.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out float o) ? o : 0f);
+            }
+            catch (Exception) { return (null, 0f); }   // (held open by someone: asked again next time)
+            return s_Capete[nume] = c;
+        }
+
+        /// <summary>
+        /// Which journey each file is of. Those written before the game kept more than one do not say: there a new game was one
+        /// whose hours go back, so the files between two such places are one journey. One of those taken up again since says
+        /// "v" and the number of the file it went on from.
+        /// </summary>
+        static Dictionary<string, string> AleCui(List<string> fisiere)
+        {
+            var ale = new Dictionary<string, string>();
+            var vechi = new Dictionary<int, string>();
+            string acum = null;
+            float ora = 0f;
+            foreach (var f in Enumerable.Reverse(fisiere))
+            {
+                var c = Capul(f);
+                if (c.calatorie != null)
+                {
+                    ale[f] = c.calatorie[0] == 'v' && int.TryParse(c.calatorie.Substring(1), out int dela) && vechi.TryGetValue(dela, out var a) ? a : c.calatorie;
+                    continue;
+                }
+                if (acum == null || c.ora < ora) acum = "v" + Numarul(f);
+                ora = c.ora;
+                ale[f] = vechi[Numarul(f)] = acum;
+            }
+            return ale;
+        }
+
+        /// <summary>The journeys that can be read, each by its latest good save, the last played first.</summary>
+        public static List<Antet> Calatorii()
+        {
+            var fisiere = Fisiere();
+            var ale = AleCui(fisiere);
+            var gasite = new HashSet<string>();
+            var lista = new List<Antet>();
+            foreach (var f in fisiere)
+                if (!gasite.Contains(ale[f]))
+                    try
+                    {
+                        lista.Add(Citeste(f).antet);
+                        gasite.Add(ale[f]);
+                    }
+                    catch (Exception) { }   // (the one before it, if there is one)
+            return lista;
+        }
+
+        /// <summary>Deletes the journey this save is of, with all its files. False = something could not be deleted.</summary>
+        public static bool Sterge(Antet a)
+        {
+            var fisiere = Fisiere();
+            var ale = AleCui(fisiere);
+            if (a.fisier == null || !ale.TryGetValue(a.fisier, out var care)) return false;
+            bool bine = true;
+            foreach (var f in fisiere.Where(f => ale[f] == care))
+                try { File.Delete(f); }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"{Path.GetFileName(f)} can't be deleted: {e.Message}");
+                    bine = false;
+                }
+            return bine;
+        }
+
         // ---------------------------------------------------------------- writing
 
         /// <summary>
@@ -220,6 +315,7 @@ namespace FangsHonor
                 ora = mz.OraTotalaTinta,   // (hours still passing, a sleep: their end)
                 vreme = mz.VremeaCurenta,
                 motiv = motiv,
+                calatorie = s_Calatoria ??= DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture),
             };
         }
 
@@ -262,6 +358,7 @@ namespace FangsHonor
             ["vreme"] = a.vreme,
             ["motiv"] = totul ? a.motiv : null,
             ["scrisa"] = totul ? a.scrisa.ToString(k_Data, CultureInfo.InvariantCulture) : null,
+            ["calatorie"] = a.calatorie,
             ["stare"] = stare,
         });
 
@@ -277,7 +374,11 @@ namespace FangsHonor
                 f.Flush(true);   // on the disk itself, before it takes its name
             }
             File.Move(ciorna, bun);
-            foreach (var f in vechi.Skip(Pastrate - 1))
+            s_Capete.Remove(Path.GetFileName(bun));   // (a number used before, by a file deleted since)
+            // only this journey's older ones go
+            vechi.Insert(0, bun);
+            var ale = AleCui(vechi);
+            foreach (var f in vechi.Where(f => ale[f] == ale[bun]).Skip(Pastrate))
                 try { File.Delete(f); }
                 catch (Exception) { }   // (held open by someone: it goes at the next save)
         }
@@ -296,10 +397,11 @@ namespace FangsHonor
         }
 
         /// <summary>The journey read from the disk: a new game, then its state put back, then what the scene has to open
-        /// with. The caller loads the scene (<see cref="Joc.Continua"/>). False = no file can be read; nothing changed.</summary>
-        public static bool Incarca()
+        /// with. The caller loads the scene (<see cref="Joc.Continua"/>). <paramref name="care"/>: that journey (null = the last one
+        /// saved). False = no file can be read; nothing changed.</summary>
+        public static bool Incarca(Antet care = null)
         {
-            foreach (var f in Fisiere())
+            foreach (var f in care != null ? new List<string> { care.fisier } : Fisiere())
             {
                 Antet a;
                 Dictionary<string, object> stare;
@@ -317,6 +419,7 @@ namespace FangsHonor
                 MomentulZilei.OraCeruta = a.ora;
                 MomentulZilei.CerutaVreme = a.vreme;
                 Ultima = a;
+                s_Calatoria = a.calatorie;
                 s_CeE = Textul(a, StareaJocului.Aduna(new List<string>()), false);
                 return true;
             }
@@ -342,8 +445,15 @@ namespace FangsHonor
                 vreme = Convert.ToInt32(tot["vreme"], CultureInfo.InvariantCulture),
                 motiv = tot["motiv"] as string,
                 scrisa = scrisa,
+                calatorie = tot.TryGetValue("calatorie", out var c) && c is string id ? id : "v" + Numarul(fisier),
+                fisier = fisier,
             };
-            return (a, tot["stare"] as Dictionary<string, object> ?? throw new FormatException("it has no state"));
+            var stare = tot["stare"] as Dictionary<string, object> ?? throw new FormatException("it has no state");
+            a.grup = stare.TryGetValue("Grupul.s_Membri", out var m) && m is List<object> membri
+                ? membri.OfType<Dictionary<string, object>>().Select(x => x.TryGetValue("fisa", out var n) ? n as string : null).Where(n => n != null).ToList()
+                : new List<string>();
+            a.semne = stare.TryGetValue("Povestea.s_Semne", out var s) && s is List<object> semne ? semne.OfType<string>().ToList() : new List<string>();
+            return (a, stare);
         }
 
         // an older file, a version at a time, up to the last one the steps lead to
