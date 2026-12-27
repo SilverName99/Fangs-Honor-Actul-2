@@ -106,10 +106,11 @@ namespace FangsHonor.Sat
         static string LaSa(bool zimbrac)
         {
             var l = new List<string>();
-            if (zimbrac && ArePatura) l.Add($"Pătură de șa (fără foc, odihna dă +{OdihnaCuPatura} viață)");
-            if (AreOvaz && zimbrac == AreZimbrac) l.Add("Sac de ovăz");
-            for (int i = l.Count; i < (zimbrac ? LocuriLaSaZimbrac : LocuriLaSaCal); i++) l.Add("loc liber");
-            return "La șa: " + string.Join(" · ", l);
+            if (zimbrac && ArePatura) l.Add($"pătura (fără foc, odihna dă +{OdihnaCuPatura} viață)");
+            if (AreOvaz && zimbrac == AreZimbrac) l.Add("sacul de ovăz");
+            int libere = (zimbrac ? LocuriLaSaZimbrac : LocuriLaSaCal) - l.Count;
+            if (libere > 0) l.Add(libere == 1 ? "un\u00A0loc\u00A0liber" : $"{(libere == 2 ? "două" : libere.ToString())}\u00A0locuri\u00A0libere");
+            return "La șa: " + string.Join(" și ", l) + ".";
         }
 
         // ---------------------------------------------------------------- how it looks

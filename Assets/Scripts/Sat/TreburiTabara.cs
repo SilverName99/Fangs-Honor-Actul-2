@@ -414,6 +414,8 @@ namespace FangsHonor.Sat
                 }
                 n.maine.Add($"Curaj: toți țintesc mai bine în luptele de mâine (+{CurajPrecizie} precizie, +{CurajPrecizie}% critic).");
             }
+            // (right after the talks that brought it, not after somebody else's work)
+            foreach (var g in deschise.GroupBy(x => x.ce, x => x.cine)) n.linii.Add($"{Nume(g)}, de acum, în luptă: {g.Key}.");
             if (Are(Treaba.Nicovala))
             {
                 foreach (var m in membri) m.armura = Mathf.Max(m.armura, m.ArmuraMax);
@@ -425,8 +427,6 @@ namespace FangsHonor.Sat
                 n.linii.Add("Bram a ascuțit toate armele până după miezul nopții.");
                 n.maine.Add($"Armele ascuțite: toți lovesc mai tare mâine (+{AscutitDauna}% daune).");
             }
-
-            foreach (var g in deschise.GroupBy(x => x.ce, x => x.cine)) n.linii.Add($"{Nume(g)}, de acum, în luptă: {g.Key}.");
 
             // the night: the beasts, perhaps
             n.noaptea = n.linii.Count;

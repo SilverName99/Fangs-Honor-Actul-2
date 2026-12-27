@@ -1000,7 +1000,7 @@ namespace FangsHonor.Sat
             s_Noaptea = s_Surprinsi = false;
             var mz = TimpSat.Momentul;
             float acum = mz != null ? mz.OraTotalaTinta : 12f;
-            Etapa.Lupta(s_CuCine, r.fel, aliati.Where(l => !l.Viu).Select(l => l.Nume));
+            Etapa.Lupta(s_CuCine, r.fel, aliati.Where(l => l.aCazut || !l.Viu).Select(l => l.Nume));
             // the wounds stay
             foreach (var l in aliati)
             {

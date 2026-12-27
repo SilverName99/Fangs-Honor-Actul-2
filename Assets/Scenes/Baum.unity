@@ -162026,7 +162026,7 @@ MonoBehaviour:
     replici:
     - cine: bram
       emotie: 
-      text: "Atunci \xEEmi str\xE2ng sculele. Pietrele de ascu\u021Bit vin cu mine, nicovala r\u0103m\xE2ne acas\u0103."
+      text: "Atunci \xEEmi str\xE2ng sculele. Pietrele de ascu\u021Bit \u0219i nicovala de drum vin cu mine, cea mare r\u0103m\xE2ne acas\u0103."
       efecte: grup=+Bram@satuc;semn=cine_vine
       gand: 0
     alegeri: []

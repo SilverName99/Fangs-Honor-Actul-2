@@ -163,7 +163,8 @@ namespace FangsHonor.Sat
             m_PasulSpus = v.stare.Acum?.pas.id;
             m_Drumul = mi.principala;
             m_De = m_Liniste = 0f;   // (the next one waits its quiet moment after this one goes)
-            m_Titlu.text = (v.noua ? "Misiune nouă: " : "") + (mi.principala ? "Drumul spre Altaris" : mi.titlu);
+            m_Titlu.text = (v.noua && !v.stare.gata ? "Misiune nouă: " : "")   // (begun and ended before anybody could be told: the uncle's lesson)
+                          + (mi.principala ? "Drumul spre Altaris" : mi.titlu);
             string facut = v.facute.Count > 0 ? v.facute[v.facute.Count - 1] : "", acum = v.stare.Acum?.text;
             m_Facut.text = facut;
             m_Pas.text = v.stare.gata ? "Misiune terminată." : acum != null ? $"{(v.pasNou ? "Pas nou" : "De făcut")}: {acum}" : "";

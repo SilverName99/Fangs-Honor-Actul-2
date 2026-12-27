@@ -322,7 +322,7 @@ bram: Până la sătuc vin. Vă ascut armele pe drum, iar de acolo mă întorc l
 > Mai bine rămâneți la nicovală. | | semn=cine_vine -> bram_acasa
 
 === bram_da
-bram: Atunci îmi strâng sculele. Pietrele de ascuțit vin cu mine, nicovala rămâne acasă.
+bram: Atunci îmi strâng sculele. Pietrele de ascuțit și nicovala de drum vin cu mine, cea mare rămâne acasă.
 ! grup=+Bram@satuc;semn=cine_vine
 
 === bram_acasa

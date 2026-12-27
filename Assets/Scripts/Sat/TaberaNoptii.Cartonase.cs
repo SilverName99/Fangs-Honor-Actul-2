@@ -193,7 +193,8 @@ namespace FangsHonor.Sat
             foreach (var (text, fel) in nu != null ? new List<(string, int)> { ($"cu rana grea, nu {(m_Ales.fisa.nume.Contains(" și ") ? "pot" : "poate")}", -1) } : Socoteala(plan).PeCartonas(m_Ales))
                 foreach (var rand in Randurile(text, m_T.f, 20f, w - 10f))
                 {
-                    m_T.Rand(c, rand, m_T.f, 20f, Culoarea(fel), w / 2f, y, 0.5f);
+                    // (one nearly as wide as the card is set a little smaller, off its frame: "mâine doarme în șa")
+                    m_T.Rand(c, rand, m_T.f, Latul(rand, m_T.f, 20f) > w - 20f ? 18.5f : 20f, Culoarea(fel), w / 2f, y, 0.5f);
                     y += 23f;
                 }
             if (ales && t == Treaba.VorbaBuna && m_Membri.Count > 2) m_T.Rand(c, "clic: cu altcineva", m_T.fi, 18f, Tava.CremStins, w / 2f, y, 0.5f);

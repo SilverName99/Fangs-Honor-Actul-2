@@ -24,7 +24,7 @@ namespace FangsHonor.Sat
             public int inceput;             // its first line in the journal ("Am pornit…")
             public int monede, nopti, ratii;
             public List<(string cu, SfarsitLupta fel)> lupte = new List<(string, SfarsitLupta)>();
-            public Dictionary<string, int> cazuti = new Dictionary<string, int>();   // who fell, and how many times
+            public Dictionary<string, int> cazuti = new Dictionary<string, int>();   // who fell, and in how many fights
             public List<string> deschise = new List<string>();
         }
 
@@ -50,7 +50,7 @@ namespace FangsHonor.Sat
             s_Cont.ratii += ratii;
         }
 
-        /// <summary>A fight is over: with whom, how it ended, who of ours lay on the ground.</summary>
+        /// <summary>A fight is over: with whom, how it ended, who of ours fell in it, raised again or not (as the fight's own page says).</summary>
         public static void Lupta(string cu, SfarsitLupta fel, IEnumerable<string> cazuti)
         {
             if (s_Cont == null) return;
@@ -177,14 +177,15 @@ namespace FangsHonor.Sat
             return $" ({string.Join(", ", cate)})";
         }
 
+        // who fell, in how many fights when it was in more than one ("Au căzut: Vale (în 2 lupte), Elian și Finn.")
         static string Cazutii(Dictionary<string, int> c)
         {
             if (c.Count == 0) return "";
-            string Ori(int n) => n == 1 ? "o dată" : $"de {n} ori";
-            if (c.Count > 1) return $" Au căzut: {string.Join(", ", c.Select(kv => $"{TreburiTabara.Scurt(kv.Key)} ({Ori(kv.Value)})"))}.";
-            var unu = c.First();
-            string nume = TreburiTabara.Scurt(unu.Key);
-            return $" {nume} {(nume.Contains(" și ") ? "au" : "a")} căzut {Ori(unu.Value)}.";
+            string In(int n) => HartaSectorului.Cate(n, "luptă", "lupte");
+            var nume = c.Select(kv => TreburiTabara.Scurt(kv.Key) + (kv.Value > 1 && c.Count > 1 ? $" (în {In(kv.Value)})" : "")).ToList();
+            if (c.Count > 1) return $" Au căzut: {string.Join(", ", nume.Take(nume.Count - 1))} și {nume[nume.Count - 1]}.";
+            int ori = c.First().Value;
+            return $" {nume[0]} {(nume[0].Contains(" și ") ? "au" : "a")} căzut în {(ori == 1 ? "luptă" : In(ori))}.";
         }
     }
 }
