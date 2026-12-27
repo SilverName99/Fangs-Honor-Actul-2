@@ -592,7 +592,7 @@ namespace FangsHonor.Sat
             {
                 var (text, bine) = m_Primite[i];
                 // (the hours, the convoy's days and who stays at home are no loss: in the talk's own cream)
-                var t = Ui.Umbra(Ui.Text("Primit", m_Castiguri, text, 29f, bine ? k_Castig : text.StartsWith("−") || text.Contains("mai puțină") ? k_Pierdere : Crem, TextAlignmentOptions.Center, font));
+                var t = Ui.Umbra(Ui.Text("Primit", m_Castiguri, text, 29f, bine ? k_Castig : text.StartsWith("−") || text.Contains($" {GrupulPeDrum.Scade}:") ? k_Pierdere : Crem, TextAlignmentOptions.Center, font));
                 // (a long row is set smaller, between the two who talk: the convoy's went over both faces)
                 t.textWrappingMode = TextWrappingModes.NoWrap;
                 t.enableAutoSizing = true;

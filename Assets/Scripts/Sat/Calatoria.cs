@@ -785,7 +785,8 @@ namespace FangsHonor.Sat
                         int cu = Mathf.RoundToInt(Numar(kv.Value.Substring(dp + 1).Trim())), avea = Grupul.IncredereaLui(cineva);
                         Grupul.CresteIncrederea(cineva, cu);
                         int d = Grupul.IncredereaLui(cineva) - avea;
-                        if (d != 0) linii.Add((d > 0 ? GrupulPeDrum.RandCrescut(cineva) : GrupulPeDrum.RandIncredere(cineva), d > 0));
+                        // (at its most already, it is said so: else the choice seems to have done nothing)
+                        if (d != 0 || cu > 0) linii.Add((d > 0 ? GrupulPeDrum.RandCrescut(cineva) : d < 0 ? GrupulPeDrum.RandScazut(cineva) : GrupulPeDrum.RandPlafon(cineva).TrimEnd('.'), d > 0));
                         break;
                     }
                     // food and drink given for a meal, whichever there is most of: merinde=2,1

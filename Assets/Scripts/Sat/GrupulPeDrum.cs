@@ -55,6 +55,10 @@ namespace FangsHonor.Sat
             return nou == null ? s : eticheta ? $"{s.TrimEnd(')')}; de acum, în luptă: {nou})" : $"{s}. De acum, în luptă: {nou}.";
         }
 
+        /// <summary>The same where it has just fallen (the story alone does that: the orc in Morwen's hut).</summary>
+        public static string RandScazut(string nume) => $"Încrederea {Al(nume)} {Scade}: {Grupul.IncredereaLui(nume)} din {Grupul.IncredereMax}";
+        public const string Scade = "scade";   // (by this word the row is red: DialogSat)
+
         /// <summary>The name of what his trust, risen to where it is now, has just opened in a fight (null = nothing).</summary>
         public static string Deschis(string nume) => Praguri(nume).Where(p => p.la == Grupul.IncredereaLui(nume)).Select(p => p.nume).FirstOrDefault();
 
