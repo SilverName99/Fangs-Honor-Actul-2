@@ -10,7 +10,8 @@ namespace FangsHonor.Sat
     /// <summary>
     /// The way on the map, drawn by its days (accepted by the author, 23 December 2026; the study's Î10): a dotted line
     /// whose first day (today's, once on the way) is bright gold and the next ones paler, a tent with the night's number
-    /// where each night comes, what is already walked faded, and a gold diamond in its ring on the place it leads to.
+    /// where each night comes (by the hour it is now: they move with it), what is already walked faded, and a gold diamond in its
+    /// ring on the place it leads to.
     /// </summary>
     public partial class HartaSectorului
     {
@@ -84,10 +85,8 @@ namespace FangsHonor.Sat
             m_Plan = p;
             m_Tinta.gameObject.SetActive(p != null);
             if (p != null) m_Tinta.anchoredPosition = new Vector2(p.spre.poz.x, -p.spre.poz.y);
-            // over the dots: the target, the flames of the places' stops under it, the names (they keep clear of both), the
-            // mission's sign, the marker
+            // over the dots: the target, the names (they keep clear of it), the mission's sign, the marker
             m_Tinta.SetAsLastSibling();
-            ArataFlacarile(p, alta);
             AseazaNumele();
             foreach (var n in m_Nume) n.rt.SetAsLastSibling();
             m_Misiune.SetAsLastSibling();

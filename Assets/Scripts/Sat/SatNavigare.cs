@@ -212,8 +212,11 @@ namespace FangsHonor.Sat
             Sub(peUi ? null : placuta != null ? placuta : CeEsteLa(p));
             if (m_Sub != null) Interfata.CursorJoc.Aprinde();
 
-            if (mouse.leftButton.wasPressedThisFrame && m_Sub != null && !peUi && Ferestre.LumeaAude && !Ferestre.PreaDevreme)
-                Clic(m_Sub);
+            if (mouse.leftButton.wasPressedThisFrame && !peUi && Ferestre.LumeaAude && !Ferestre.PreaDevreme)
+            {
+                if (m_Sub != null) Clic(m_Sub);
+                else if (m_Sector != null) m_Sector.ClicAlaturi();   // (beside every place: an open sheet closes)
+            }
             if (Ferestre.LumeaInapoi)
             {
                 if (m_Sector != null && m_Sector.InchideCardul()) return;

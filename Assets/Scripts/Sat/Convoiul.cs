@@ -13,9 +13,6 @@ namespace FangsHonor.Sat
     /// </summary>
     public static class Convoiul
     {
-        /// <summary>The days the group's road to Altaris takes from the hamlet, riding (jocul_nou.md, „Socoteala zilelor”).</summary>
-        public const int ZileCalare = 26;
-
         /// <summary>Its steps: from how many days left down, the name, the news, the journal's row. The news may find Vale
         /// alone in Baum or with the others on the road, so its verbs go with both.</summary>
         public static readonly (int deLa, string nume, string veste, string jurnal)[] k_Trepte =
@@ -116,10 +113,6 @@ namespace FangsHonor.Sat
         }
 
         static bool Conteaza(string semn, int castigate) => Povestea.ZiuaLui(semn) - 1 < Grupul.ZileConvoiLaStart + castigate;
-
-        /// <summary>With so many days left to the convoy on reaching the hamlet, the group no longer gets to Altaris before it
-        /// (of other places nothing is said).</summary>
-        public static bool PreaPutine(int zile, string loc) => loc == "satuc" && zile < ZileCalare;
 
         // ---------------------------------------------------------------- what is written of it
 

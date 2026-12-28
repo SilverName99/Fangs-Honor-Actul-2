@@ -129,7 +129,7 @@ namespace FangsHonor.Interfata
 
         // ---------------------------------------------------------------- the options
 
-        const string k_Sunet = "optiuni.sunet", k_Ecran = "optiuni.ecran_complet", k_Viteza = "optiuni.viteza_lupta";
+        const string k_Sunet = "optiuni.sunet", k_Ecran = "optiuni.ecran_complet", k_Viteza = "optiuni.viteza_lupta", k_Denumiri = "optiuni.denumirile_hartii";
 
         /// <summary>The sound's steps: 0 = silence, the last = as loud as the game was made.</summary>
         public const int TrepteSunet = 10;
@@ -162,6 +162,25 @@ namespace FangsHonor.Interfata
             {
                 if (DeProba || Array.IndexOf(Viteze, value) < 0) return;
                 PlayerPrefs.SetInt(k_Viteza, value);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Uitat("read from the options")] static bool? s_Denumiri;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaDenumirile() => s_Denumiri = null;
+
+        /// <summary>The names of the places stand on the sector's map, all of them (else only that of the place under the mouse); chosen on
+        /// the map itself, and kept from one game to the next.</summary>
+        public static bool DenumirileHartii
+        {
+            get => s_Denumiri ??= !DeProba && PlayerPrefs.GetInt(k_Denumiri, 0) != 0;
+            set
+            {
+                s_Denumiri = value;
+                if (DeProba) return;
+                PlayerPrefs.SetInt(k_Denumiri, value ? 1 : 0);
                 PlayerPrefs.Save();
             }
         }

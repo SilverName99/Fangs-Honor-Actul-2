@@ -7,13 +7,11 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// The end of a stage, on the map (accepted by the author, 23 December 2026; the study's A3): the book's page
-    /// (<see cref="PaginaDrumului"/>) over the place just reached, and what is chosen on it. Into a village one goes from it;
-    /// a place with no house to sleep in offers the camp instead, when the evening is near; by day the page is only read.
+    /// (<see cref="PaginaDrumului"/>) over the village just reached, from which one goes in. A place with no house ends no stage
+    /// (28 December 2026: from place to place the road goes on); a night there is a camp.
     /// </summary>
     public partial class HartaSectorului
     {
-        const float k_SearaLaLoc = 17f;   // from this hour the page offers the camp: two before the road's own stop (PROVISIONAL)
-
         // the page of the stage; pleaca: who of the group goes home from here, in words; grup: what the road did to the group, at
         // the stage's end (the convoy's row comes after it)
         IEnumerator Pagina(Plan p, Etapa.Fila fila, IEnumerable<string> pleaca, List<(Etapa.Fel, string)> grup)
@@ -28,17 +26,14 @@ namespace FangsHonor.Sat
             if (PovesteaSat.AreSeara(l.vedere) && ora >= 5f && ora < 22f)
                 fila.randuri.Add((Etapa.Fel.Han, $"Aici e han: {(ora >= 19f ? "în seara asta" : "diseară")} putem dormi în paturi."));
             var d = Calendar.Data(1 + Mathf.FloorToInt(acum / 24f));
-            bool sat = !string.IsNullOrEmpty(l.vedere), seara = !sat && (ora >= k_SearaLaLoc || ora < 5f);
-            var butoane = sat ? new[] { $"Intră în {l.nume}", "Rămâi pe hartă" } : seara ? new[] { "Fă tabăra aici", "Rămâi pe hartă" } : new[] { "Mai departe" };
             string parte = ora >= 14f && ora < 17f ? "după-amiaza" : TimpSat.Moment(ora);   // (written as a date is: four o'clock is no noon)
-            var pag = PaginaDrumului.Arata(m_Fise, m_Tema, Imaginea(l), l.nume, Descriere(l), Gol(l) ? k_Gol : null,
-                                           $"{d.ziSaptamana.ToLowerInvariant()}, {d.zi} {d.luna} · {parte}", fila, butoane);
+            var pag = PaginaDrumului.Arata(m_Fise, m_Tema, Imaginea(l), l.nume, Descriere(l), null,
+                                           $"{d.ziSaptamana.ToLowerInvariant()}, {d.zi} {d.luna} · {parte}", fila, $"Intră în {l.nume}", "Rămâi pe hartă");
             while (pag.Ales < 0) yield return null;
             bool inainte = pag.Ales == 0;
             pag.gameObject.SetActive(false);   // (closed from this very moment, not from the frame's end)
             Destroy(pag.gameObject);
-            if (inainte && sat) SatNavigare.Instanta.Mergi(l.vedere);
-            else if (inainte && seara) yield return TabaraLaLoc(p.TerenLa(1f), l.nod);
+            if (inainte) SatNavigare.Instanta.Mergi(l.vedere);
         }
 
         // a night at the place, as at the garrison's bridge (TabaraLaPod): they wait for the evening, then the camp

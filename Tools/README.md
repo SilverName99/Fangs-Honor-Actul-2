@@ -442,6 +442,7 @@ Rulezi cu `unity command script run --file Tools/unity/<fișier>.cs --entry <Cla
   - `States`: un Animator dintr-un fișier text, cu parametri, stări și treceri cu condiții, toate cu aceeași durată (`fade`). Formatul e deasupra metodei.
     - Cu `cycle_offset=<parametru float>`, fiecare stare își pornește bucla de la valoarea parametrului (0..1). Așa, mai multe copii ale aceluiași personaj (un grup) nu pășesc și nu respiră toate deodată.
   - `Render`: cadre PNG ale unei animații, în edit mode, pe fundal magenta.
+- `ApaBuilder.cs` (importul imaginilor pentru trecerile peste apă, `Assets/Resources/Treceri`; `Surse/Drum/README.md`)
 - `FundalBuilder.cs`
   - `Build`: o scenă văzută din lateral, dintr-un fișier text: camera, straturile de fundal (fiecare cu `Paralaxa`, repetat fără capăt) și, opțional, un grup de personaje care merg împreună spre dreapta, cu camera după ei. Formatul e la începutul fișierului.
     - Grupul (`group=`) poate avea mai multe personaje: cu mai multe prefaburi, despărțite prin virgulă, membrii le iau pe rând (de exemplu Vale, Elian, Finn). Cele patru drumuri din joc îi au pe toți cei cu desen de mers (Vale, Elian, Finn, Roderick, Bram), iar jocul îi arată doar pe cei din grup (`DrumulDeAproape.Aseaza`; făcut, 25 decembrie 2026, în tura de noapte).
@@ -552,6 +553,8 @@ Taie și pregătește piesele generate în `Surse/Interfata/Actul2/v2`: semnul d
 `cartea_cronicii.py` face piesele cărții de la „Joc nou”, în `Assets/Resources/Cartea` (foile, harta pe două foi, semnele de carte), și masa meniului (`Surse/Interfata/README.md`). Importul îl face `Tools/unity/MeniuBuilder.cs`.
 
 `calendar.py` pune în `Assets/Resources/Calendar` calendarul de sub ceas (pozele, desenele lunilor, textele, săgețile și rombul), din `Surse/Interfata/calendar`; importul îl face `Tools/unity/CalendarBuilder.cs`.
+
+`harta_provizii.py` face, din piesele care sunt deja în joc, lumina de sub mouse a plăcuței „Înapoi” și iconițele goale de rații și lemne de pe foile drumului (28 decembrie 2026).
 
 Le citește `Assets/Scripts/Interfata/FonturiActul1.cs`. Autorul a dat voie (20 decembrie 2026).
 

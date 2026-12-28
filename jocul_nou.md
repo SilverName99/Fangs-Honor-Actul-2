@@ -204,7 +204,7 @@ Propus de Claude:
 - Fără indicații sub mouse la portrete, animale, rucsac, carte, meniu, oră, zi, vreme, numele locului, harta mică și zilele convoiului. Clicul pe zilele convoiului nu face nimic.
 - „Ziua de azi” s-a scos de tot, cu tot cu așteptatul.
 - **Clicul pe ceas deschide calendarul**: lunile cu numele vechi (**Gerar, Făurar, Marț, Prier, Florar, Cireșar, Cuptor, Gustar, Răpciune, Brumărel, Brumar, Undrea**), ziua de azi însemnată, zilele cu întâmplări cu pictura lor mică. Un clic pe una o deschide mare, cu titlul, data și câteva cuvinte; săgețile merg la cea dinainte și la cea de după. Se umblă pe firul timpului, jos (lista a doua, mai jos). Zilele care vin sunt goale. **Propus de Claude**: cele 50 de zile ale întâmplărilor (în afară de 12 Brumărel), vorba fiecărei luni și cum arată pagina; ce trăiește jucătorul în Actul 2 nu intră încă.
-- Peste un loc de pe hartă apar doar portretele celor de acolo; peste un om sau un lucru, nimic (lista a doua, mai jos). Pe harta sectorului apar portretele grupului, acolo unde e (**ales de Claude**).
+- Peste un loc de pe hartă apar doar portretele celor de acolo; peste un om sau un lucru, nimic (lista a doua, mai jos). Pe harta sectorului, niciunul (autorul, 28 decembrie 2026).
 - „Spre sat”, „Spre pădure”, „Spre marginea satului” și „Spre Altaris” sunt zone luminate, ca în Actul 1. Primele trei au conturul desenat de autor în Actul 1; al patrulea e **propus de Claude**.
 - O misiune sau un pas nou nu se mai anunță pe ecran: butonul cărții se luminează lin până îl vezi în carte.
 - Ceața de dimineață e o dâră subțire, jos; cea de pe drumuri și de pe vremea rea e și ea mai subțire.
@@ -224,6 +224,27 @@ Propus de Claude:
 - **Calendarul are un fir al timpului** pe bara de jos: câte un popas, cu poză și nume, pentru fiecare lună în care s-a întâmplat ceva, strânse sub „Prologul” și „Actul 1”, și „Azi” la capăt. Săgețile și rotița merg din popas în popas, deci nu se ajunge pe o lună goală; unde e o singură întâmplare, ziua ei e mai mare și strălucește. Săgețile anului au ieșit.
 - **Replicile trecute**: rotița în sus dă discuția înapoi cu o replică, în aceeași casetă, cum arăta atunci, cu un „citit” mic în dreapta; la o întrebare, răspunsul ales e luminat. Rotița în jos, clicul, Spațiu sau Enter vin spre prezent; Esc sau clicul dreapta, dintr-odată. Nimic nu se petrece din nou.
 - **Magii din „Cercul Luminii”** sunt îmbrăcați bogat, în alb, albastru și aur; doar unii au toiag sau cristal.
+
+**Decis de autor, 28 decembrie 2026** (lista a treia, după ce a jucat; făcut în aceeași zi; are întâietate peste ce scrie mai sus și mai jos):
+
+- **Trei feluri de a ajunge la Rast**, cu voia jucătorului: **pe la pod**, cu lupta; **„Ocolește podul”**, drumul cel mai scurt care ocolește podul, direct până la Rast, fără opriri la locurile de pe el (rămân nopțile, vremea, întâmplările de drum și fiarele); **din loc în loc**: orice loc din Sectorul 7 se alege de pe hartă, de oriunde și în orice sens, grupul merge acolo, se deschide ce e în el, apoi jucătorul alege următorul. Niciun loc nu trimite singur mai departe. Ce e în locurile pe lângă care treci rămâne pentru altă dată. Unde un loc e gol: pictura lui și o frază scurtă (**de hotărât de autor**: ce e în ele). Goale acum: Tabăra Kaiei, Piatra cu semne, Locul crăpăturii, Fortul Străjii, Garnizoana tăcută, Trecătoarea.
+  - **Ales de Claude**: Stâna e acum loc pe hartă (avea o întâmplare care altfel nu se mai putea vedea). **Muchia dealului** nu mai e (decis de autor, 28 decembrie 2026): priveliștea ei vine singură, o dată, ziua, când drumul trece pe acolo (propus de Claude). Noaptea, dintr-un loc fără casă, nu se așteaptă zorii pe gratis: se face întâi tabără acolo, cu rații. Pagina etapei vine doar la un sat: din loc în loc, etapa merge mai departe. Fiarele și întâmplările ocolișului vin la rând și pentru cine merge din loc în loc. De la podul ținut de garnizoană, ocolișul pornește drept spre Rast, pe lângă Baum. O privire de sus (de pe muchie, de la castel) arată primele două zile ale drumului următor.
+- **Locurile de pe hartă, pictate ca în Actul 1** (decis de autor, 28 decembrie 2026; făcut, `Surse/Sector7/actul1/README.md`):
+  - **Poarta de piatră** e un arc rotund, surpat, peste drum, la răscrucea dintre podul ars și locul crăpăturii, ca pe harta soldatului. Casa surpată din stânga nu mai e. Stâna vine după ea, pe ocoliș.
+  - **Ordinea drumului spre crăpătură** (decis de autor, 28 decembrie 2026): întâi Poarta de piatră; puțin mai sus, la piciorul stâncilor, **piatra cu semne**, lângă cele patru gheare; apoi urcușul, printre stânci cât niște munți mici, fără drum; sus, dincolo de ele, **locul crăpăturii**. De la poartă la piatră sunt 3 ore, de la piatră la crăpătură 7 (cifrele, propuse de Claude; înainte, 5 și 5).
+  - Garnizoana din povestea lui Roderick e de lemn, arsă, nu un turn de piatră. Numele ei pe hartă, **„Garnizoana tăcută”**, e **propus de Claude** (era „Turnul tăcut”); la fel, că e la 1,5 ore de fort (în Actul 1, „la o jumătate de ceas de mers călare”; erau 4).
+  - **Podul ars** are bârna rămasă, **tabăra Kaiei** are cortul ei, iar **Fortul Străjii** e mic și sărac, cu steagul Străjii. Casa cu fum de lângă tabăra Kaiei nu mai e.
+  - Orele rămân: 14 de la podul ars la poartă, 3 zile până la crăpătură, 113 ore ocolișul; stâna e la 29 de ore de Baum (erau 25).
+- **Peste apă, pe drumul văzut de aproape** (decis de autor, 28 decembrie 2026: „treci peste apă, pe podul de piatră sau prin vad”; făcut în aceeași zi, `Surse/Drum/README.md`): când drumul trece un râu, de aproape se vede trecerea, cu apa curgând.
+  - **Podul de piatră**: grupul merge între cele două parapete, urcă puțin spre mijloc și coboară; râul vine din câmp și iese pe sub arc. **Vadul**: grupul intră în apă până la genunchi (caii și zimbracul, cu picioarele), cu cercuri în jurul picioarelor. Pe jos și călare, în amândouă sensurile, la orice oră și vreme.
+  - Trecerea începe și se termină când semnul de pe hartă ajunge la malurile râului. Pe apă nu se oprește nimeni: tabăra, o întâmplare sau alt pământ așteaptă malul celălalt.
+  - **Pe la vad se trece abia după ce podul e liber** (propus de Claude, decis de autor, 28 decembrie 2026: „Da, rămâne”), ca în tutorial să rămână cele două drumuri hotărâte de autor: apa a mai scăzut. Drumul lui, de la răscrucea din drumul mare, are 14 ore (cifră propusă de Claude). Până atunci scrie tot „Toamna nu se trece”.
+  - De hotărât: podul ars, la fel, dacă îl cere autorul. Lipsește sunetul apei: n-avem încă o înregistrare bună.
+- **Harta sectorului**: peste locuri nu mai apar fețele grupului (e destul chipul lui Vale). Denumirile stau ascunse; sub „Sectorul 7”, un buton mic, „Arată denumirile” / „Ascunde denumirile”, ținut minte. Ascunse, apare doar plăcuța locului de sub mouse sau a celui cu foaia deschisă; „!” al misiunii rămâne. Iconițele cu focul au ieșit; corturile arată unde te prinde seara dacă ai pleca acum. Contururile locurilor le desenează autorul.
+- **Foile drumului** (Rast și orice loc): fără carduri sub mouse, fără data și ora sosirii, fără convoi, fără „Pe drum: …”, fără taste scrise, fără culorile terenului și lista lor. Drumul e desenat cu cerneală și aur, cu un cort la fiecare noapte și ziua lui, săbiile la pod și rombul la capăt. Sub fiecare cort stau rațiile și lemnele nopții aceleia: pline cele pe care le ai, doar conturul la cele care lipsesc, apoi cifra („9/27”), verde dacă ajung, roșie dacă nu. Când nopțile sunt dese, un săculeț de noapte, umplut cât ai. Se închid cu un „X” rotund la colț sau cu un clic alături.
+- **Textul de sub „Rast”** (al autorului): „Sătucul mic de la marginea regatului este poșta regelui din zona de est. Crește cai și zimbraci.”
+- **Calendarul**: firul timpului are o bandă de pergament a lui, sub calendar, cu poze mai mari, la distanțe egale. „Prologul” și „Actul 1” au ieșit; între ele, un romb mic.
+- **„Înapoi”** se luminează sub mouse, ca celelalte butoane (și „Închide”, pe aceeași plăcuță).
 
 Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm (panoul grupului, rațiile, cadranul cu data, harta sectorului, mini-harta, tabăra): `interfata_actul2.md`. Sesiunea are mână liberă la design, cel mult 50 de credite.
 - **Interfața Actului 2, început** (18 decembrie 2026). Detaliile sunt în `Surse/Interfata/README.md`.
@@ -315,7 +336,7 @@ Ce păstrăm din interfața Actului 1, ce schimbăm, ce scoatem și ce adăugăm
   - Baum, cu Marginea și copacul mare;
   - tabăra Kaiei;
   - drumul de pe harta soldatului, până la locul crăpăturii, închise acum;
-  - Straja Hotarelor și Turnul tăcut;
+  - Straja Hotarelor și Garnizoana tăcută (până pe 28 decembrie 2026, „Turnul tăcut”);
   - drumul mare cu ocolișuri, castelul, tabăra militară;
   - sătucul cu cai, la marginea de apus.
   - Decis de autor: sătucul e la 10 zile. Din Actul 1: crăpătura e la 3 zile.
@@ -608,9 +629,9 @@ Decis de autor:
   - **Cele două drumuri** (`Surse/Sector7/README.md`): garnizoana pe hartă (palisada, steagurile, bariera), alegerea la pod, lupta (câți orci, de hotărât; taxa a ieșit, iar înfrângerea e mai jos, la „Sfârșitul luptei”), ocolișul de ~10 zile și evenimentele sigure ale tutorialului pe fiecare drum.
   - **Fără Kaia la sătuc** și fără pasul ei din misiunea principală. Misiunea principală din carte urmează acum tutorialul.
 - **Podul, îndreptat** (făcut, 25 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; forma, textele noi și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`):
-  - **Podul nu se mai ocolește**: garnizoana ține bucata de drum de dincolo de pod, din amândouă părțile. De la pod se pleacă doar înapoi, iar „Plecați pe ocoliș” deschide cardul întoarcerii la Baum, de unde pornește ocolișul.
+  - **Podul nu se mai ocolește**: garnizoana ține bucata de drum de dincolo de pod, din amândouă părțile. De la pod se pleacă doar înapoi, iar „Plecăm pe ocoliș” pornește drept spre Rast, pe lângă Baum (din 28 decembrie 2026; înainte trimitea întâi la Baum).
   - **Fără taxă și fără „TODO”** în panoul garnizoanei, pe cardul podului și după înfrângere. Cât e panoul deschis, Esc, clicul dreapta și iconița hărții nu mai schimbă vederea; un clic pe pod îl deschide din nou.
-  - **Cele două drumuri, pe aceeași foaie**: foaia sătucului are două rânduri, la aceeași scară, „Prin pod” și „Pe ocoliș”, fiecare cu durata, sosirea, zilele convoiului, nopțile, rațiile și butonul lui. Pe cardul podului, butonul e „Mergi la pod”, cu un rând despre ce mai rămâne până la sătuc.
+  - **Cele două drumuri, pe aceeași foaie**: foaia sătucului are două rânduri, la aceeași scară, „Prin pod” și „Pe ocoliș”, fiecare cu durata, nopțile, rațiile, lemnele și butonul lui (simplificată de autor pe 28 decembrie 2026). Pe foaia podului, butonul e „Mergi la pod”.
   - **Veștile** (cum s-a sfârșit lupta de la pod, cine pleacă din grup la sosire) vin pe panoul mic al Actului 1 și rămân până la „Mai departe”. Mesajele scurte stau după lungimea lor (1,8–9 secunde, PROVIZORIU).
   - **Podul liber** are altă descriere pe card, iar harta îl arată liber, ziua și noaptea (`Surse/Sector7/pod/`).
   - **Propus de Claude, de văzut de autor**: cine a venit pe ocoliș și e dincolo de pod nu poate ataca garnizoana din spate. De acolo, cardurile arată doar ocolișul, iar la pod se ajunge doar pe malul dinspre Baum.
@@ -798,7 +819,7 @@ Decis de autor:
   - **la Rast**, bucata de drum din stânga se luminează sub mouse: pe acolo se pleacă (fără plăcuță: autorul, 27 decembrie 2026);
   - pâinea de luptă și cea de mâncat au semne diferite, iar sub mouse scrie ce face fiecare lucru.
 - **Ocolișul și convoiul** (făcut, 26 decembrie 2026, în tura de noapte; direcțiile sunt ale autorului, din răspunsurile de pe 23 decembrie; locurile, numele, textele și cifrele sunt **propuse de Claude**, PROVIZORII; pe larg în `Surse/Sector7/README.md`, iar povestea, cu variante, în `poveste_de_verificat.md`):
-  - **Șapte locuri pe ocoliș**: Copacul mare, Podul ars, Stâna de sub poartă, Poarta de piatră, Muchia dealului, Castelul de pe stâncă și Vadul. La fiecare, o singură dată, un panou cu 2–4 alegeri; la patru dintre ele se poate rămâne peste noapte.
+  - **Șase locuri pe ocoliș**: Copacul mare, Podul ars, Poarta de piatră, Stâna de sub poartă, Castelul de pe stâncă și Vadul (Muchia dealului a fost al șaptelea, până pe 28 decembrie 2026). La fiecare, o singură dată, un panou cu 2–4 alegeri; la patru dintre ele se poate rămâne peste noapte. Din 28 decembrie 2026 panoul vine doar când jucătorul alege locul acela pe hartă (autorul).
   - **Pământul se schimbă pe drum**: pădure, dealuri, pădure, câmp, lanuri. Până la Rast sunt 113 ore de mers: nouă nopți (zece, dacă pleci între 14 și 19).
   - **Tabăra are nume**: nouăsprezece popasuri, unele ale locurilor, altele după teren, fiecare cu un singur dar sau o singură hibă, doar pentru noaptea aceea. Întâi vin cele la care grupul n-a mai dormit (27 decembrie 2026). Sub zidul castelului, unde nu vine nicio fiară, nu rămâne nimeni de strajă degeaba.
   - **Convoiul are trepte cu nume**, la 50, 40, 30, 20, 10 și 0 zile rămase: o veste în vorbele lui Vale, un rând în jurnal, vorbe pe drum. Podul eliberat îl întârzie cu două zile. La zero, jocul merge mai departe.

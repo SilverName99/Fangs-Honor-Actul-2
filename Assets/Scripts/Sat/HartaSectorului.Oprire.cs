@@ -68,17 +68,27 @@ namespace FangsHonor.Sat
             Drum pe = null;
             int la = 0;
             float aproape = 2f;
-            foreach (var d in drumuri)
+            void Cauta()
             {
-                if (Inchis(d)) continue;
-                for (int i = 1; i < d.puncte.Count; i++)
+                foreach (var d in drumuri)
                 {
-                    float s = DeLaSegment(poz, d.puncte[i - 1], d.puncte[i]);
-                    if (s >= aproape) continue;
-                    aproape = s;
-                    pe = d;
-                    la = i;
+                    if (Inchis(d)) continue;
+                    for (int i = 1; i < d.puncte.Count; i++)
+                    {
+                        float s = DeLaSegment(poz, d.puncte[i - 1], d.puncte[i]);
+                        if (s >= aproape) continue;
+                        aproape = s;
+                        pe = d;
+                        la = i;
+                    }
                 }
+            }
+            Cauta();
+            // between two nodes and on no road: an older save, and the road was drawn elsewhere since (28 December 2026): the nearest
+            if (pe == null && p.noduri.Count > 1 && Calatoria.Mers > p.noduri[0].ore + 0.01f && Calatoria.Mers < p.noduri[p.noduri.Count - 1].ore - 0.01f)
+            {
+                aproape = float.MaxValue;
+                Cauta();
             }
             if (pe != null)
             {

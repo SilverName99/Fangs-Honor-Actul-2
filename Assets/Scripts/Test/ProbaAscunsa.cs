@@ -760,6 +760,8 @@ namespace FangsHonor.Test
             yield return EcranulDrumului();
             yield return EcranulPregatirii();
             yield return EcranulAnimalelor();
+            yield return Cadre(20);
+            yield return EcranulApelor();
         }
 
         // The book, by the mouse and the keys: from the mission's page, where C opens on the first day, the place of its step lit on the
@@ -853,7 +855,7 @@ namespace FangsHonor.Test
             yield return Cadre(10);
             Judeca("the whole village, Tab held", !deschisa ? "it did not open" : tot.Deschisa ? "it did not close with the key" : null);
 
-            // the clock opens the calendar on today; "Actul 1" goes to its first month, a painting there opens large; Esc closes one at a time
+            // the clock opens the calendar on today; the first stop of Act 1 goes to its month, a painting there opens large; Esc closes one at a time
             var ceas = FindAnyObjectByType<SemneleZilei>();
             if (ceas != null) yield return ClicPe(ceas.Ora);
             yield return Cadre(60);
@@ -861,7 +863,9 @@ namespace FangsHonor.Test
             bool azi = Scris("Brumărel 1112");
             int popasuri = FindObjectsByType<RectTransform>(FindObjectsSortMode.None).Count(r => r.name.StartsWith("Popas "));
             Judeca("the calendar's thread of time", popasuri == 14 ? null : $"{popasuri} stops on it, not 14");
-            yield return Clic("Actul 1");
+            Judeca("the chapters' plates are gone from the thread", Scris("Actul 1", true) || Scris("Prologul", true) ? "one of them is still there" : null);
+            var gustar = FindObjectsByType<RectTransform>(FindObjectsSortMode.None).FirstOrDefault(r => r.name == "Popas a01_painea");
+            if (gustar != null) yield return ClicPe(gustar);
             yield return Cadre(60);
             yield return Captura("calendar_actul1");
             var painea = FindObjectsByType<RawImage>().FirstOrDefault(r => r.name == "a01_painea");
@@ -954,10 +958,23 @@ namespace FangsHonor.Test
             }
             if (CarteaJocului.Deschisa) yield return Apasa(Key.Escape);
             yield return Cadre(30);
+            // the names: hidden until the small button shows them
+            var grupNume = nume.GetComponent<CanvasGroup>();
+            bool ascunse = grupNume.alpha < 0.05f;
+            yield return Clic("Arată denumirile");
+            yield return Cadre(40);
+            yield return Captura("harta_cu_nume");
+            Judeca("the names of the map", !ascunse ? "they stand on it from the start" : grupNume.alpha < 0.95f ? "the button does not show them" : !Scris("Ascunde denumirile") ? "the button still says \"Arată\"" : null);
+            yield return ClicPe(nume);
+            yield return Cadre(40);
+            bool foaia = harta.FoaieDeschisa;
+            yield return ClicPe(FindObjectsByType<RectTransform>(FindObjectsSortMode.None).FirstOrDefault(r => r.name == "Inchide" && r.parent.name == "Cardul locului"));
+            yield return Cadre(30);
+            Judeca("a place's sheet and its X", !foaia ? "a click on the hamlet did not open it" : harta.FoaieDeschisa ? "the X did not close it" : null);
             yield return ClicPe(nume);
             yield return Cadre(40);
             yield return Captura("foaia_drumului");
-            yield return Clic("Pornește");
+            yield return Clic("Ocolește podul");
             yield return Cadre(20);
             if (PanouMic.Deschis != null) yield return Apasa(Key.Digit1);   // too few rations: they set out all the same
             float pana = Time.realtimeSinceStartup + 5f;
@@ -1000,6 +1017,80 @@ namespace FangsHonor.Test
             yield return Captura("in_rast");
             var sat = SatNavigare.Instanta;
             Judeca("into the hamlet, from the page", sat != null && sat.Curenta != null && sat.Curenta.id == "satuc" ? null : $"the view is {sat?.Curenta?.id}");
+
+            // from place to place: straight round the bridge nothing opened at the castle; chosen on the map, what is in it opens there
+            bool pastrat = Calatoria.LocNevazut("castel_poarta") != null;
+            if (sat != null) sat.Arata("sector");
+            yield return Cadre(30);
+            harta = FindAnyObjectByType<HartaSectorului>();
+            if (harta != null && harta.PornesteSpre("castel"))
+            {
+                pana = Time.realtimeSinceStartup + 6f;
+                while (!Calatoria.Activa && Time.realtimeSinceStartup < pana) yield return null;
+                if (Calatoria.Activa)
+                {
+                    typeof(Calatoria).GetProperty("Mers", BF)?.SetValue(null, Calatoria.Plan.oreMers - 0.2f);
+                    TimpSat.Momentul.SeteazaOra(10f);
+                    Calatoria.Reprogrameaza(TimpSat.Momentul.OraTotala);
+                }
+                pana = Time.realtimeSinceStartup + 10f;
+                while (!PanouEveniment.Deschis && Time.realtimeSinceStartup < pana) yield return null;
+                yield return Cadre(50);
+                yield return Captura("la_castel");
+            }
+            Judeca("from place to place, what is in the castle", !pastrat ? "it was lost on the way round the bridge" : !PanouEveniment.Deschis || !Scris("Castelul de pe stâncă") ? "it did not open at the arrival" : null);
+        }
+
+        // The waters crossed on the road seen up close: the stone bridge, then the ford, with the group in the middle of each
+        IEnumerator EcranulApelor()
+        {
+            foreach (var (de, spre, poza, unde) in new[] { ("pod", "satuc", "podul_de_piatra", new Vector2(577f, 705f)), ("pod", "castel", "vadul", new Vector2(748f, 557f)) })
+            {
+                string ce = "across a water, " + poza;
+                Joc.DeLaInceput();
+                foreach (var cine in new[] { "Fratele Elian", "Finn" }) Grupul.Adauga(cine);
+                foreach (var s in new[] { InterfataSat.SemnHartaSectorului, "pod_bariera", "pod_liber" }) Povestea.Pune(s);
+                foreach (var c in GrupulPeDrum.Cuvinte) Povestea.Pune("fag_dat_" + c.id);
+                Grupul.Ratii = 20;
+                HartaSectorului.LoculGrupului = de;
+                SatNavigare.Cerut = "sector";
+                SceneManager.LoadScene(Joc.ScenaInceputului);
+                yield return Asteapta(Joc.ScenaInceputului, 40);
+                if (PanouMic.Deschis != null) yield return Apasa(Key.Enter);   // (the news of the bridge)
+                yield return Cadre(30);
+                var harta = FindAnyObjectByType<HartaSectorului>();
+                if (harta == null || !harta.PornesteSpre(spre))
+                {
+                    Judeca(ce, "they did not set out");
+                    continue;
+                }
+                float pana = Time.realtimeSinceStartup + 6f;
+                while (!Calatoria.Activa && Time.realtimeSinceStartup < pana) yield return null;
+                if (Calatoria.Plan == null)
+                {
+                    Judeca(ce, "no way under way");
+                    continue;
+                }
+                // to the middle of the water, as the marker stands on the map
+                float mers = 0f, aproape = float.MaxValue;
+                for (int i = 0; i <= 400; i++)
+                {
+                    float d = Vector2.Distance(HartaSectorului.PeCale(Calatoria.Plan.puncte, i / 400f), unde);
+                    if (d < aproape) (aproape, mers) = (d, Calatoria.Plan.OreLaLungime(i / 400f));
+                }
+                typeof(Calatoria).GetProperty("Mers", BF)?.SetValue(null, mers);
+                TimpSat.Momentul.SeteazaOra(11f);
+                Calatoria.Reprogrameaza(TimpSat.Momentul.OraTotala);
+                harta.DeAproape();
+                pana = Time.realtimeSinceStartup + 10f;
+                while (FindAnyObjectByType<DrumulDeAproape>() == null && Time.realtimeSinceStartup < pana) yield return null;
+                yield return Cadre(60);
+                yield return Captura(poza);
+                var apa = FindAnyObjectByType<TrecereaApei>();
+                var cam = Camera.main;
+                Judeca(ce, FindAnyObjectByType<DrumulDeAproape>() == null ? "the road did not open" : apa == null ? "there is none on the road"
+                    : cam != null && Mathf.Abs(apa.transform.position.x - cam.transform.position.x) > 15f ? "it is not where the marker is" : null);
+            }
         }
 
         // From Rast on they ride: Vale and Finn on the zimbrac, Brother Elian on the bay, on the road seen up close; then both animals at

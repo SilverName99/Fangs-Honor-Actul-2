@@ -387,6 +387,7 @@ namespace FangsHonor.Sat
             }
             var rt = im.rectTransform;
             Ui.Pune(rt, ancora, pivot, marime, poz);
+            var lumina = placa != null ? Benzi.StralucireIntreaga(rt, placa, FonturiActul1.Piesa("ui_hud_placuta_hover")) : null;   // (lit under the mouse, as the others)
             var font = FonturiActul1.GeorgiaBold(tema.FontTitlu);
             var t = Ui.Text("Text", rt, text, 30f, FonturiActul1.Crem, TextAlignmentOptions.MidlineLeft, font);
             t.textWrappingMode = TextWrappingModes.NoWrap;
@@ -403,9 +404,9 @@ namespace FangsHonor.Sat
                 x0 += 44f + 14f;
             }
             Ui.Pune(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(lt + 4f, 50f), new Vector2(x0, 0f));
-            var lm = LaMouse.Pe(rt.gameObject);
-            lm.intra += () => im.color = new Color(1.12f, 1.08f, 1f);
-            lm.iese += () => im.color = Color.white;
+            var lm = LaMouse.Buton(rt.gameObject, 1.03f);
+            lm.intra += () => { if (lumina != null) lumina.enabled = true; };
+            lm.iese += () => { if (lumina != null) lumina.enabled = false; };
             lm.clic += () => clic?.Invoke();
             return rt;
         }

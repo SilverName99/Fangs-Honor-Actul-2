@@ -489,13 +489,17 @@ Autorul: banda albastră cu vârfuri aurii îi place, dar era pe prea multe buto
   - O faptă nouă se spune cu `ui.SaIntamplat("…")`. O abilitate se spune singură: ce a pierdut, ce a primit și cu ce a rămas fiecare ies din diferența dintre cum stăteau toți înainte și după (`CumStau`, `SpuneFapta`). Dacă scutul de lumină l-a orbit pe cel care a lovit („Scut și lumină”), rândul îl spune la sfârșit: „· Lupul cenușiu 1: Orbire”.
 - **Fișa unui luptător** (`InterfataLupta.PuneCarteaLuptatorului`) ocolește tot ce stă sus: cadranul și plăcuța rundei (de la −132 la 172 de la mijloc, 104 în jos), butoanele (332 de la marginea din dreapta, 88 în jos) și rândul de sub ceas. Întâi coboară până aproape de capul lui; dacă tot nu încape, stă între plăcuță și „×1”, cât e locul de lat. La ai noștri de pe linia de sus n-are unde să stea, deci rândul se stinge cât e deschisă (`FasiaSubCarte`). Un buton nou acolo sus cere și cifrele astea schimbate.
 
+## Plăcuța „Înapoi”, sub mouse (cerut de autor, 28 decembrie 2026)
+
+Plăcuța de lemn a Actului 1 („Înapoi”, „Închide”, „De aproape”, „Pe hartă”) are acum o imagine luminată, `Resources/Actul1/ui_hud_placuta_hover.png` (`Tools/img/harta_provizii.py`), pusă de `Benzi.StralucireIntreaga` în toate locurile.
+
 ## Calendarul de sub ceas (decis de autor, 27 decembrie 2026; făcut în aceeași zi; înfățișarea e propusă de Claude)
 
 `Interfata/CalendarulJocului.cs`, deschis de `InterfataSat.DeschideCalendarul`, oriunde e ceasul: în sate, pe hărți, pe drum.
 
 - **Pagina** e desenul din `calendar/arta/pagina_calendar.png`; tot ce stă pe ea se măsoară în pixelii lui (`pagina_calendar.json`). O lună cu cinci săptămâni are căsuțe mai înalte decât una cu șase.
 - **Zilele**: cu întâmplări, pictura mică și un romb aurit (două sau trei în aceeași zi stau alături, fiecare cu clicul ei); azi, o bucată de catifea albastră cu numărul în aur; cele care vin, doar numărul, stins.
-- **Firul timpului** (`Firul`, `Popas`), pe bara de lemn: un popas pentru fiecare lună cu întâmplări, făcut singur din `cronologie.json`, cu poza primei ei întâmplări și cu numele ei: „acum 2000 de ani” (`an_text`, fără „vreo”), numele lunii sau, unde e pus, `popas`; la capăt, „Azi”. Popasul lunii deschise e aprins. Plăcuțele „Prologul” și „Actul 1” duc la primul popas al capitolului.
+- **Firul timpului** (`Firul`, `Popas`), din 28 decembrie 2026 pe o bandă de pergament a lui, sub calendar (autorul: pe lemn și catifea nu se citea): un popas pentru fiecare lună cu întâmplări, la distanțe egale, făcut singur din `cronologie.json`, cu poza primei ei întâmplări și cu numele ei: „acum 2000 de ani” (`an_text`, fără „vreo”), numele lunii sau, unde e pus, `popas`; la capăt, „Azi”. Popasul lunii deschise e aprins, iar numele lui e roșu. Între prolog și Actul 1 stă doar un romb mic. Pagina e la 0,605 din mărimea ei (`k_Scara`), ca să încapă banda.
 - **Se umblă** din popas în popas (`m_Luni`), niciodată pe o lună goală: săgețile de pe panglică, rotița, tastele ← → (ținute apăsat, merg mai departe), Home pentru azi.
 - **O lună cu o singură întâmplare** o arată mai mare și cu o lumină care respiră (`Lumineaza`); celelalte zile din prolog au doar lumina.
 - **Întâmplarea mare**: săgețile, rotița și ← → merg prin toate cele 50, de la prima poartă până azi; calendarul din spate vine după ele. Esc, clicul dreapta și clicul alături închid doar ce e deasupra.

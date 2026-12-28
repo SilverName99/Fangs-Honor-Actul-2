@@ -54,11 +54,10 @@ namespace FangsHonor.Sat
         /// <summary>A fight by day was won (Povestea.AreAzi: the group speaks of it that day).</summary>
         public const string SemnVictorieAzi = "lupta_castigata";
 
-        /// <summary>Within so many hours of walking the group comes to something that must not wait: a place it has not seen yet, what
-        /// was seen ahead for today; or it is about to get there.</summary>
+        /// <summary>Within so many hours of walking the group comes to something that must not wait: what was seen ahead for today; or it
+        /// is about to get there.</summary>
         public static bool AjungeLaCeva(float ore) => Plan != null
             && (Plan.oreMers - Mers < 1f
-                || Plan.noduri.Any(n => n.ore > 0.01f && n.ore > Mers - 1f && n.ore < Mers + ore && LocNevazut(n.nod) != null)
                 || s_Vazute.ContainsKey(Povestea.Azi) && UndeVine(Povestea.Azi) < Mers + ore);
 
         // the weather's own event (sigur=1): the first of the file that fits this weather and this land

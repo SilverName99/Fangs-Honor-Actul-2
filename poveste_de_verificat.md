@@ -139,7 +139,7 @@ Niciun om, loc sau misiune nouă; doar rânduri noi povestite. Foamea pe trei no
 Niciun nume, nicio misiune și niciun fapt nou; doar texte de interfață.
 
 - **Loc gol**: „Încă nu e nimic de făcut aici.” · cardul locului de pe harta sectorului · `Assets/Scripts/Sat/HartaSectorului.cs`.
-- **Un drum degeaba?**: „La Turnul tăcut încă nu e nimic de făcut, iar drumul ia 1 zi și 2 ore. Plecăm totuși?”, cu „(Plecăm.)” și „(Rămânem.)” · panoul de la „Pornește” · același fișier.
+- **Un drum degeaba?**: „La Garnizoana tăcută încă nu e nimic de făcut, iar drumul ia 1 zi. Plecăm totuși?”, cu „(Plecăm.)” și „(Rămânem.)” · panoul de la „Pornește” · același fișier.
 
 ### Baum: numele drumurilor și Finn la câmp (pasul 10 al turei de noapte, 25 decembrie 2026)
 
@@ -475,9 +475,10 @@ Niciun om nou și nicio misiune nouă. Numele, textele și cifrele sunt propuse 
 
 - **Vadul** · loc nou pe hartă, cu foaie și imagine, și un panou când ajungi · `Surse/Sector7/sector.txt:116`, `Surse/Drum/evenimente.txt:222` · vadul e pictat pe hartă · altă variantă: doar un punct al drumului, fără foaie.
 - **Vadul nu se trece toamna**: „apa vine repede, umflată de ploi” · același panou · e pricina pentru care ocolișul trece pe la podul ars, deși de pe drumul mare pleacă o răscruce spre vad · altă variantă: vadul păzit sau stricat.
+- **Vadul se trece după ce podul e liber** (28 decembrie 2026; trecerea, cerută de autor; condiția, propusă de Claude și **hotărâtă de autor: „Da, rămâne”**; vorbele, propuse de Claude): „Apa a mai scăzut: acum vine până la genunchi, și se trece.” · foaia vadului și panoul lui · `Surse/Sector7/sector.txt` (`sector_loc_dupa=vad`), `Surse/Drum/evenimente.txt` (`loc_vad_scazut`) · alte variante: deschis de la început (al treilea drum spre Rast, care ocolește garnizoana) sau doar călare.
 - **Kaia a scris pe hartă lângă trei locuri**: la Podul ars, „Bârna ține. Treceți pe rând.”; la castel, „Văzut de peste apă. Nici fum, nici lumină.”; la vad, „Apă mare. Toamna nu se trece.” · foile lor · `Surse/Sector7/sector.txt:114`, `:104`, `:116` · altă variantă: fără însemnări.
 - **Stâna de sub poartă** · panou pe ocoliș: oi în țarc, doi câini, o colibă „cu ușa proptită pe dinafară”; ciobanul nu se vede; „Data trecută, țarcul era gol.” (în Actul 1, Vale și unchiul n-au întâlnit pe nimeni aici) · `Surse/Drum/evenimente.txt:199` · Vale ia lapte și lasă două monede sub ștergar · alte variante: „Stâna Corwinilor”, cu bătrânul din anexă (2.4); stâna părăsită.
-- **Muchia dealului** · panou pe ocoliș, de unde se vede drumul de mâine · `Surse/Drum/evenimente.txt:211` · altă variantă: fără nume.
+- **Muchia dealului** · panou pe ocoliș, de unde se vede drumul de mâine; din 28 decembrie 2026 nu mai e loc pe hartă, vine când drumul trece pe acolo · `Surse/Drum/evenimente.txt`, `loc_muchie` · altă variantă: fără nume.
 - **Castelul de pe stâncă**: „Nu iese fum pe niciun horn și nu flutură niciun steag.”; poarta e închisă și nu răspunde nimeni · panou pe ocoliș · `Surse/Drum/evenimente.txt:216` · nu se spune al cui e și nici dacă e gol: rămâne de hotărât de tine · variantele din anexă (2.8): gol, cu nouă nume scrise lângă vatră; un străjer rămas la fereastră.
 - **Unchiul are frânghia în sac**, cea cu care a trecut cu Vale în Actul 1 · o alegere la Podul ars, doar cu el în grup · `Surse/Drum/evenimente.txt:179` · altă variantă: frânghia cumpărată în Baum.
 - **La Copacul mare nu mai e steagul** (l-a scos unchiul în Actul 1): „au rămas lame ruginite și un scut” · `Surse/Drum/evenimente.txt:172` · imaginea din foaia locului îl mai arată; cea din panou, nu.
@@ -575,3 +576,11 @@ Niciun loc nou; o misiune iese din carte. Că boierul dă un cal și un zimbrac 
 - **Zece vorbe despre călărit**: Finn, „Mi s-au odihnit tălpile. Acum mă doare altceva.”; Fratele Elian, „Zăbavă merge ca o rugăciune spusă încet.”; Vale, „Dâmb calcă rar, dar nu se oprește.” · pe drum, în baloane · `Assets/Resources/Drum/vorbe.txt:245–254`.
 - **Noaptea, cu ei**: lupii vin, iar Dâmb „a pufnit și a bătut din copită”; fără foc, „n-a stat locului toată noaptea”; în pădure, „n-a avut ce paște și și-a băgat botul în desagi”; cine a stat de strajă doarme a doua zi în șa · ce scrie noaptea și dimineața, la tabără · `Assets/Scripts/Sat/TreburiTabara.cs:371`, `:449`, `:460`.
 - **Într-o călătorie începută înainte de scenele astea** (cum e a ta, de la Rast), vestea „Călare” spune și: „De unde le vin numele știu Frida, la țarc, și Bătrânul Odo, la grajduri.” Cei doi au semnul „!” până le asculți scena, iar până atunci zimbracul de la țarc e „Zimbracul cel tânăr”, cu șuvița în coamă · prima hartă a sectorului deschisă, Rastul, țarcul · `Assets/Scripts/Sat/Animale.cs:64`.
+
+## Lista a treia a autorului (28 decembrie 2026)
+
+- **Stâna e acum loc pe hartă**, cu o descriere scurtă pe foaia ei („O stână sub Poarta de piatră: un țarc plin de oi și o colibă de nuiele. Doi câini mari o păzesc.”) · `Surse/Sector7/sector.txt`, `sector_loc=` · din întâmplarea ei de până acum · altă variantă: să nu fie pe hartă, iar întâmplarea ei să se mute la Poarta de piatră. (Muchia dealului a fost scoasă de autor.)
+- **„Garnizoana tăcută”**, în loc de „Turnul tăcut” · numele de pe hartă și foaia locului: „Garnizoana de lemn de pe culmea vecină, găsită moartă fără nicio rană, cu un an înainte de război. Au ars-o; nimeni n-a aflat ce s-a întâmplat.” · `Surse/Sector7/sector.txt` · din Actul 1 („Drumul trezirii”): garnizoana de pe culmea vecină, arsă „cu garnizoana cu tot”; acolo nu are nume · alte variante: „Garnizoana arsă”, „Garnizoana de pe culme”.
+- **Foile Porții de piatră, Pietrei cu semne, Locului crăpăturii și Fortului Străjii**, rescrise după pictura nouă: „O poartă de piatră surpată, cu mușchi și iederă pe ea; drumul vechi trece pe sub arc…”, „Puțin mai sus de Poarta de piatră, la piciorul stâncilor: piatra înaltă…”, „Capătul hărții soldatului, sus, dincolo de stânci…”, „…un zid de piatră și două foișoare ale Străjii Hotarelor…” · tot acolo · din imaginile Actului 1 · altă variantă: textele de dinainte.
+- **Ultima alegere de la cinci locuri** spune că grupul e tot acolo, nu că trece mai departe: „(Nu luăm nimic.)”, „(Doar ne uităm.)”, „(Nu stăm în vânt.)”, „(Nu urcăm.)”, „(Lăsăm apa în pace.)” · panourile locurilor · `Surse/Drum/evenimente.txt` · înainte, toate erau „(Mergem mai departe.)”.
+- **La un loc gol** se citește prima frază din descrierea lui de pe foaie, nimic nou.

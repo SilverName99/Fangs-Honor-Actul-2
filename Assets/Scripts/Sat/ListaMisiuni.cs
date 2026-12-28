@@ -113,16 +113,19 @@ namespace FangsHonor.Sat
 
         static int ZileConvoi => Grupul.ZileConvoi(TimpSat.Momentul != null ? TimpSat.Momentul.Ziua : 1);
 
+        // the hamlet, and the places from which one goes on to it: the bridge, and those of the detour, from the burnt bridge on
+        // (muchie: no longer a place since 28 December 2026, but older saves have been there)
+        static readonly string[] k_SpreRast = { "satuc", "pod", "pod_ars", "stana", "poarta_piatra", "muchie", "castel", "vad" };
+        static bool SpreRast => Calatoria.Activa && Calatoria.Plan.spre != null && k_SpreRast.Contains(Calatoria.Plan.spre.id);
+
         static bool Semn(string s)
         {
             switch (s)
             {
-                // on the way to the hamlet, or beyond the bridge or the castle already
-                case "@plecat":
-                    return Calatoria.Activa && Calatoria.Plan.spre != null && (Calatoria.Plan.spre.id == "satuc" || Calatoria.Plan.spre.id == "pod")
-                        || Povestea.Are("ajuns_satuc") || Povestea.Are("ajuns_pod") || Povestea.Are("pod_liber");
-                // walking to the hamlet right now, or to the bridge on the way to it
-                case "@merge": return Calatoria.Activa && Calatoria.Plan.spre != null && (Calatoria.Plan.spre.id == "satuc" || Calatoria.Plan.spre.id == "pod");
+                // on the way to the hamlet, straight or from place to place, or beyond them already
+                case "@plecat": return SpreRast || k_SpreRast.Any(l => Povestea.Are("ajuns_" + l)) || Povestea.Are("pod_liber");
+                // walking there right now
+                case "@merge": return SpreRast;
                 // away from Baum: walking, or stopped at another place of the sector
                 case "@departe": return Calatoria.Activa || (HartaSectorului.LoculGrupului ?? "baum") != "baum";
                 case "@ratii": return Grupul.Ratii >= Trebuie;

@@ -1192,6 +1192,7 @@ public static class SatBuilder
                     puncte = f[2].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(q => q.Split(',')).Select(q => new Vector2(P(q[0]), P(q[1]))).ToList(),
                     teren = f.Length > 3 ? f[3] : "",
                     ore = f.Length > 4 && f[4].Trim() != "" ? P(f[4]) : 0f,
+                    semn = f.Length > 5 ? f[5].Trim() : "",
                 });
             }
             foreach (var line in All(spec, "sector_teren"))
@@ -1352,6 +1353,8 @@ public static class SatBuilder
                     var f = F(line);
                     // a place's own moment (nod:castel_poarta) stands at a node of the map's ways
                     if (f[1].StartsWith("nod:") && !hs.drumuri.Any(d => "nod:" + d.de == f[1] || "nod:" + d.spre == f[1])) throw new Exception($"event {f[0]}: no way of the map goes through {f[1]}");
+                    // or it is met as the way goes over one (trece:muchie)
+                    if (f[1].StartsWith("trece:") && !hs.drumuri.Any(d => "trece:" + d.de == f[1] || "trece:" + d.spre == f[1])) throw new Exception($"event {f[0]}: no way of the map goes through {f[1]}");
                     // when it may come (Calatoria.PoateVeni; the story's own keys: Povestea.Indeplinite)
                     foreach (var c in (f.Length > 4 ? f[4] : "").Split(';').Select(x => x.Trim()).Where(x => x != ""))
                     {

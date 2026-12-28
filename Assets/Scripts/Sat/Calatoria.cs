@@ -109,6 +109,8 @@ namespace FangsHonor.Sat
         [DupaIncarcare]
         static void DupaSalvare()
         {
+            HartaSectorului.LoculGrupului = InLoculLui(HartaSectorului.LoculGrupului);
+            if (Plan?.spre != null) Plan.spre.id = InLoculLui(Plan.spre.id);   // (the map puts its own place there: HartaSectorului)
             if (Plan != null && (Plan.spre == null || Plan.puncte == null || Plan.puncte.Count < 2 || Plan.oreMers <= 0f)) Plan = null;
             Popas = Plan != null ? Mathf.Clamp(Popas, 0, Plan.popasuri.Count) : 0;
             Reluat = Plan != null;
@@ -144,6 +146,7 @@ namespace FangsHonor.Sat
             UitaVazute();
             PopasuriNoi();
             Mars = s_TabaraCeruta = false;
+            SpuneCeSAVazut();
         }
 
         /// <summary>The group marches on after dark to the end of the way, with no more camps (chosen at dusk, when
@@ -439,8 +442,7 @@ namespace FangsHonor.Sat
         /// <summary>After walking <paramref name="ore"/> hours on day <paramref name="ziua"/>: something happens now (null = no).
         /// Each comes once in the whole game; one a day by chance, not in the first hour and a half of the way nor in its last
         /// hour. The sure ones go before the others, and one of them may be the day's second (Calatoria.Intamplari.cs). None
-        /// comes after dusk, but one seen ahead. A place the group comes to for the first time has its own, beside the day's
-        /// (Calatoria.Locuri.cs).</summary>
+        /// comes after dusk, but one seen ahead. What is in a place comes at the arrival there (Calatoria.Locuri.cs).</summary>
         public static Eveniment Poate(float ore, int ziua)
         {
             if (Fortat != null && Plan != null)
@@ -451,9 +453,8 @@ namespace FangsHonor.Sat
             }
             if (s_TabaraCeruta && LaTabara) return null;   // the camp they asked for comes first (asked for in the middle of a talk too)
             if (Mars) return null;   // after dark nothing comes: the hour written on the choice is kept
-            var loc = LocAtins(ore);
-            if (loc != null) return loc;
             int vreme = VremeaDrumului.Acum;
+            if (LaTrecere(ziua) is Eveniment trecere) return trecere;   // where the way goes over the hill's edge: the view
             // what was seen ahead for today comes when its hour comes; until then (and on a day seen clear), nothing
             if (VazutDinainte(ziua, vreme, out var vazut)) return vazut;
             if (Plan == null || ore <= 0f || Plan.oreMers - Mers < 1f || DupaAsfintit) return null;
@@ -559,7 +560,7 @@ namespace FangsHonor.Sat
 
         /// <summary>The option shows: whoever it needs is in the group (and, to stay the night, the way goes on).</summary>
         public static bool Vizibila(Optiune o) => (string.IsNullOrEmpty(o.cine) || EInGrup(o.cine)) && Povestea.Indeplinite(o.cere)
-            && (MergeMaiDeparte || !Chei(o.efecte).ContainsKey("popas"));
+            && (SeRamane || !CuPopas(o));
 
         /// <summary>Why the option can't be chosen now (null = it can).</summary>
         public static string DeCeNu(Optiune o)

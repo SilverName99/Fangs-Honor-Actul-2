@@ -50,15 +50,11 @@ namespace FangsHonor.Sat
 
         static int Minutul => Mathf.FloorToInt(CineEUnde.Acum * 60f + 0.5f);
 
-        // on the sector's map, where the group stands: the group (Vale alone is there already, on its marker); in a village, whoever
-        // one can speak with there; on the kingdom's map nobody
+        // in a village, whoever one can speak with there; on the maps nobody (the sector's has Vale's own marker, where the group stands:
+        // decided by the author, 28 December 2026)
         static List<(string cine, string nume, Sprite fata)> Cine(TintaSat t)
         {
             var nav = SatNavigare.Instanta;
-            var harta = nav != null && nav.Curenta != null ? nav.Curenta.GetComponent<HartaSectorului>() : null;
-            if (harta != null)
-                return harta.GrupulLa(t) && Lupta.Grupul.Membri.Count > 1 ? Lupta.Grupul.Membri.Where(m => m.fisa != null).Select(m => (m.fisa.nume, m.fisa.nume, m.fisa.fata)).ToList()
-                                         : new List<(string, string, Sprite)>();
             if (InterfataSat.Asezarea(nav != null ? nav.Curenta : null) == null || string.IsNullOrEmpty(t.vedere) || CineEUnde.EInapoi(t) || t.blocat?.Invoke() != null) return new List<(string, string, Sprite)>();
             return CineEUnde.Acolo(t, CineEUnde.Acum).Select(o => (o.cine, o.nume, (Sprite)null)).ToList();
         }
@@ -105,7 +101,6 @@ namespace FangsHonor.Sat
             }
             foreach (var p in m_Ui.Piesele()) Ocupa(p);
             if (m_Panza.Find("Semnele misiunilor") is { } semne) foreach (Transform x in semne) Ocupa((RectTransform)x);
-            if (m_Panza.Find("Harta sectorului") is { } h) foreach (Transform x in h) if (x.name.StartsWith("Nume ")) Ocupa((RectTransform)x);
             return l;
         }
 

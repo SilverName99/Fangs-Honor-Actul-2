@@ -30,6 +30,10 @@ namespace FangsHonor.Sat
         readonly List<Om> m_Oameni = new List<Om>();
         Sprite m_Pata;
 
+        /// <summary>The bridge or the ford they are at (null = none): the ground rises under them there, and in the water they
+        /// throw no shadow.</summary>
+        [System.NonSerialized] public TrecereaApei apa;
+
         /// <summary>Everyone in the group gets his shadows.</summary>
         public void Pune(List<TestMers> grup)
         {
@@ -58,7 +62,9 @@ namespace FangsHonor.Sat
             float lung = Mathf.Lerp(4.6f, 1f, sus);
             foreach (var o in m_Oameni)
             {
-                float jos = o.radacina.position.y, scara = o.radacina.lossyScale.y;
+                float jos = o.radacina.position.y, scara = o.radacina.lossyScale.y, aici = o.radacina.position.x;
+                float uscat = apa != null ? 1f - Mathf.Clamp01(apa.Adancime(aici) / 0.4f) : 1f;
+                float Jos(float x) => apa != null ? jos + apa.Diferenta(aici, x) : jos;
                 float st = float.MaxValue, dr = float.MinValue;
                 for (int i = 0; i < o.picior.Length; i++)
                 {
@@ -66,13 +72,13 @@ namespace FangsHonor.Sat
                     st = Mathf.Min(st, p.x);
                     dr = Mathf.Max(dr, p.x);
                     // the ankle is half a unit over the sole while the foot is on the ground, an animal's fetlock up to 0.8
-                    float inalt = (p.y - jos) / scara;
+                    float inalt = (p.y - Jos(p.x)) / scara;
                     float saltat = Mathf.Clamp01(o.copite != null ? (inalt - 0.8f) / 0.3f : (inalt - 0.6f) / 0.9f);
-                    Pune(o.picior[i], p.x, jos, 1.25f * scara, 0.34f, 0.5f * (1f - 0.8f * saltat));
+                    Pune(o.picior[i], p.x, Jos(p.x), 1.25f * scara, 0.34f, 0.5f * (1f - 0.8f * saltat) * uscat);
                 }
                 float mijloc = (st + dr) / 2f, lat = dr - st + 1.5f * scara;
-                Pune(o.soare, mijloc - lung / 2f, jos, lat + lung, 0.7f, Mathf.Lerp(0.24f, 0.34f, sus) * soare);
-                Pune(o.trup, mijloc, jos, lat, 0.6f, 0.32f * (1f - 0.15f * acoperit));
+                Pune(o.soare, mijloc - lung / 2f, jos, lat + lung, 0.7f, Mathf.Lerp(0.24f, 0.34f, sus) * soare * uscat);
+                Pune(o.trup, mijloc, jos, lat, 0.6f, 0.32f * (1f - 0.15f * acoperit) * uscat);
             }
         }
 

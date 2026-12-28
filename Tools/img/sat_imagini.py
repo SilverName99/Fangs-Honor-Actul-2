@@ -7,7 +7,8 @@ Surse/Baum/harta.txt), ca în Actul 1:
   acoperă: ca filtrul „backdrop-filter: blur” din Actul 1, care se aplică peste tot ce e dedesubt;
 - strălucirea fiecărei piese la mouse (ca drop-shadow-ul din Actul 1: 2 px alb, apoi 14 px auriu), pusă în spatele ei;
   noaptea, cea făcută din imaginea de noapte;
-- strălucirea fiecărei zone de clic fără piesă („contur=”): doar o linie de 7 px, estompată (fără linia însăși);
+- strălucirea fiecărei zone de clic fără piesă („contur=”): doar o linie de 7 px, estompată (fără linia însăși); cu
+  „contur_lumina=<pixeli>|<tărie>”, și lumina care intră de pe margine, după forma lui (harta sectorului);
 - imaginile de noapte (și variantele) ale unei piese, puse exact peste cea de zi: în Actul 1 unele erau mutate cu
   câțiva pixeli (casa cu 7), ceea ce se vedea la trecerea de la zi la noapte;
 - geamurile luminate („fereastra=”): forma geamului (pixelii lui întunecați, din imaginea de noapte a hărții
@@ -483,10 +484,17 @@ def main():
         masca = Image.new('F', (w * k, h * k), 0.0)
         d = ImageDraw.Draw(masca)
         pts = [((a - st) * k, (b - su) * k) for a, b in zip(xs, ys)]
-        d.line(pts + [pts[0]], fill=0.95, width=7 * k, joint='curve')
+        d.line(pts + pts[:2], fill=0.95, width=7 * k, joint='curve')   # (și colțul de la început, rotunjit)
         a = gauss(np.asarray(masca, np.float32)[..., None], 5 * k)
         a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)[..., None]
         a = a + a * (1 - a)                                     # feMerge: estomparea de două ori, una peste alta
+        if 'contur_lumina' in spec:                             # lumina care intră de pe margine, tot mai slabă, după forma lui
+            pana, tarie = (float(v) for v in spec['contur_lumina'][0].split('|'))
+            plin = Image.new('L', (w, h), 0)
+            ImageDraw.Draw(plin).polygon([(q / k, r / k) for q, r in pts], fill=1)
+            adanc = cv2.distanceTransform(np.asarray(plin, np.uint8), cv2.DIST_L2, 5)
+            inauntru = tarie * np.exp(-(adanc / pana) ** 1.3) * (adanc > 0)
+            a = np.maximum(a, cv2.GaussianBlur(inauntru.astype(np.float32), (0, 0), 2.5)[..., None])
         img = np.concatenate([np.broadcast_to(np.array(CONTUR, np.float32), a.shape[:2] + (3,)), a], -1)
         scrie('contur_' + lid, img, st, su, 1.0)
 

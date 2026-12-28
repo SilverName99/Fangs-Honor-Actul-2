@@ -13,10 +13,10 @@ namespace FangsHonor.Interfata
     /// The calendar behind the clock (asked by the author, 27 December 2026): a month to a page, with its drawing and its saying at
     /// the left; the days on which something happened show it as a small painting with a gilded diamond, today is a tile of blue
     /// velvet, the days to come are empty. A click on a painting opens it large, with its title, its date and a few words, and the
-    /// arrows go to what happened before and after it, through all of them, the calendar turning behind. At the foot runs the
-    /// thread of time (asked by the author the same evening: what happened was hard to find): a stop for every month in which
-    /// something happened, with its picture and how long ago it was, gathered under „Prologul” and „Actul 1”, and „Azi” at its end;
-    /// all in sight, the one shown is lit, a click goes there. The arrows of the title, the wheel and the arrow keys go from
+    /// arrows go to what happened before and after it, through all of them, the calendar turning behind. Under it, on its own strip
+    /// of parchment, runs the thread of time (asked by the author the same evening: what happened was hard to find): a stop for every
+    /// month in which something happened, with its picture and how long ago it was, and „Azi” at its end; between the prologue and Act 1
+    /// only a small diamond (28 December 2026); all in sight, the one shown is lit, a click goes there. The arrows of the title, the wheel and the arrow keys go from
     /// stop to stop, so no page is ever empty. Where a month has a single thing to show, its day is larger and glows.
     /// The words and the pictures are in Resources/Calendar (Tools/img/calendar.py, Tools/unity/CalendarBuilder.cs). A picture is read
     /// from the disk when it is shown and let go right after; when the calendar closes nothing of it stays in memory.
@@ -24,7 +24,7 @@ namespace FangsHonor.Interfata
     public class CalendarulJocului : MonoBehaviour
     {
         // the page's picture (Surse/Interfata/calendar/arta/pagina_calendar.json): everything on it is measured in its pixels, from the top left
-        const float k_Lat = 2688f, k_Inalt = 1520f, k_Scara = 0.69f;
+        const float k_Lat = 2688f, k_Inalt = 1520f, k_Scara = 0.605f;   // (the thread of time stands under it)
         const float k_GrilaX = 1012f, k_GrilaY = 392f, k_GrilaLat = 1456f, k_GrilaInalt = 864f, k_Col = k_GrilaLat / 7f;
         const float k_Repeta = 0.45f, k_Pas = 0.2f;   // a key held down: the next page after so long, then at every so much
 
@@ -163,7 +163,7 @@ namespace FangsHonor.Interfata
 
             var pag = Poza("Pagina", transform, Citeste("pagina"));
             m_Pagina = pag.rectTransform;
-            Ui.Pune(m_Pagina, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(k_Lat, k_Inalt), Vector2.zero);
+            Ui.Pune(m_Pagina, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(k_Lat, k_Inalt), new Vector2(0f, 2f));
             m_Pagina.localScale = Vector3.one * k_Scara;
             // (the page takes its own clicks: only one beside it closes the calendar)
             var prinde = La(Ui.Imagine("Prinde", m_Pagina, null, Color.clear), 40f, 60f, k_Lat - 80f, k_Inalt - 90f);
@@ -222,9 +222,9 @@ namespace FangsHonor.Interfata
             return g;
         }
 
-        // ---------------------------------------------------------------- the thread of time, on the foot of the frame
+        // ---------------------------------------------------------------- the thread of time, on a strip of its own
 
-        // a month one can go to: its small round picture on the thread, and under it how long ago it was, or its name
+        // a month one can go to: its round picture on the thread, and under it, in ink, how long ago it was, or its name
         class Popas
         {
             public int luna;
@@ -240,56 +240,56 @@ namespace FangsHonor.Interfata
                 (m_Aici, m_Sub) = (aici, sub);
                 bool tare = m_Aici || m_Sub;
                 inel.color = tare ? k_RamaAprinsa : new Color(0.62f, 0.45f, 0.22f);
-                poza.color = tare ? Color.white : new Color(0.84f, 0.81f, 0.76f);
-                nume.color = m_Aici ? new Color(1f, 0.88f, 0.56f) : m_Sub ? Color.white : new Color(0.93f, 0.85f, 0.69f);
+                poza.color = tare ? Color.white : new Color(0.9f, 0.88f, 0.84f);
+                nume.color = m_Aici ? Pergament.Rosu : m_Sub ? Color.black : Pergament.Maro;
                 lumina.enabled = m_Aici;
             }
 
             public void Sub(bool sub) => Aprinde(m_Aici, sub);
         }
 
-        const float k_FirY = 1364f, k_Bob = 92f, k_Prolog0 = 334f, k_Prolog1 = 1732f, k_Act0 = 1828f, k_Act1 = 2436f;   // the thread's height, a stop's picture; the two pieces of the bar
+        // the strip of parchment under the calendar (decided by the author, 28 December 2026: on the frame's foot the names were read
+        // on wood and velvet), in the canvas's own units; every stop has the same room on it
+        const float k_FirLat = 1856f, k_FirInalt = 177f, k_FirJos = 3f, k_FirMargine = 40f, k_FirY = 58f, k_Bob = 86f;
         readonly List<Popas> m_Popasuri = new List<Popas>();
 
         void Firul()
         {
+            var foaie = Pergament.Foaie("Firul timpului", transform, 2f);
+            var rt = foaie.rectTransform;
+            Ui.Pune(rt, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(k_FirLat, k_FirInalt), new Vector2(0f, k_FirJos));
+            LaMouse.Pe(foaie.gameObject);   // (a click on it is not one beside the calendar)
+
             int azi = Luna(m_Azi.an, m_Azi.luna);
             // (a chapter not in the count yet has its place at the end)
-            var prolog = m_Ev.Where(e => e.capitol == "Prolog").GroupBy(e => e.Luna).Select(g => g.First()).ToList();
-            var act = m_Ev.Where(e => e.capitol != "Prolog").GroupBy(e => e.Luna).Select(g => g.First()).ToList();
-            Bucata("Prologul", prolog, k_Prolog0, k_Prolog1, false);
-            Bucata("Actul 1", act, k_Act0, k_Act1, true);
+            var ale = m_Ev.Where(e => e.capitol == "Prolog").GroupBy(e => e.Luna).Select(g => g.First()).ToList();
+            int prolog = ale.Count;
+            ale.AddRange(m_Ev.Where(e => e.capitol != "Prolog").GroupBy(e => e.Luna).Select(g => g.First()));
+            float pas = (k_FirLat - 2f * k_FirMargine) / (ale.Count + 1);
+            float X(int i) => k_FirMargine + (i + 0.5f) * pas;
 
-            void Bucata(string titlu, List<Eveniment> ale, float de, float pana, bool cuAzi)
+            Dunga(5f, new Color(0.36f, 0.22f, 0.08f));
+            Dunga(2.4f, new Color(0.93f, 0.72f, 0.33f));
+            void Dunga(float gros, Color c) => La(Ui.Imagine("Fir", rt, null, c), X(0), k_FirY - gros / 2f, X(ale.Count) - X(0), gros).raycastTarget = false;
+
+            for (int i = 0; i < ale.Count; i++) Unul(ale[i].Luna, ale[i], X(i));
+            Unul(azi, null, X(ale.Count));
+            // between the prologue and Act 1 only a small sign
+            if (prolog > 0 && prolog < ale.Count)
             {
-                int cate = ale.Count + (cuAzi ? 1 : 0);
-                if (cate == 0) return;
-                float pas = (pana - de) / cate;
-                var fir = La(Ui.Imagine("Fir", m_Pagina, null, new Color(0.86f, 0.64f, 0.3f)), de + pas / 2f, k_FirY - 2.5f, pana - de - pas, 5f);
-                fir.raycastTarget = false;
-                for (int i = 0; i < ale.Count; i++) Unul(ale[i].Luna, ale[i], de + (i + 0.5f) * pas, pas);
-                if (cuAzi) Unul(azi, null, pana - pas / 2f, pas);
-                if (ale.Count == 0) return;
-                // the chapter's name, on a small plate that hangs from the foot of the frame, under its stops
-                float mijloc = cuAzi ? de + (ale.Count * pas) / 2f : (de + pana) / 2f;
-                var placa = La(Ui.Imagine(titlu, m_Pagina, FonturiActul1.Piesa("ui_hud_placuta")), mijloc - 112f, 1487f, 224f, 50f);
-                var t = Ui.Umbra(Scrie(placa.transform, "Text", titlu, 27f, k_Aur, m_Titluri), 1f);
-                Ui.Umple(t.rectTransform);
-                var lm = LaMouse.Buton(placa.gameObject, 1.05f);
-                lm.intra = () => t.color = new Color(1f, 0.94f, 0.76f);
-                lm.iese = () => t.color = k_Aur;
-                lm.clic = () => { if (Ferestre.Aude(this)) Du(ale[0].Luna); };
+                var romb = Poza("Între părți", rt, Citeste("romb"));
+                Ui.Pune(romb.rectTransform, Vector2.up, new Vector2(0.5f, 0.5f), new Vector2(26f, 30f), new Vector2((X(prolog - 1) + X(prolog)) / 2f, -k_FirY));
             }
 
-            void Unul(int luna, Eveniment e, float x, float lat)
+            void Unul(int luna, Eveniment e, float x)
             {
                 // (the whole of its place takes the click, its name too)
-                var loc = La(Ui.Imagine("Popas " + (e != null ? e.id : "azi"), m_Pagina, null, Color.clear), x - lat / 2f + 2f, k_FirY - k_Bob / 2f - 8f, lat - 4f, k_Bob + 70f);
+                var loc = La(Ui.Imagine("Popas " + (e != null ? e.id : "azi"), rt, null, Color.clear), x - pas / 2f + 1f, 10f, pas - 2f, k_FirInalt - 22f);
                 var p = new Popas { luna = luna, id = e?.id, rt = loc.rectTransform };
-                Vector2 sus = new Vector2(0.5f, 1f), centru = new Vector2(0f, -8f - k_Bob / 2f);
-                p.lumina = Ui.Imagine("Lumina", loc.transform, m_Forme.pata, new Color(1f, 0.66f, 0.16f, 0.95f));
+                Vector2 sus = new Vector2(0.5f, 1f), centru = new Vector2(0f, 10f - k_FirY);
+                p.lumina = Ui.Imagine("Lumina", loc.transform, m_Forme.pata, new Color(1f, 0.6f, 0.1f, 1f));
                 p.lumina.raycastTarget = false;
-                Ui.Pune(p.lumina.rectTransform, sus, new Vector2(0.5f, 0.5f), Vector2.one * (k_Bob + 74f), centru);
+                Ui.Pune(p.lumina.rectTransform, sus, new Vector2(0.5f, 0.5f), Vector2.one * (k_Bob + 62f), centru);
                 var disc = Ui.Imagine("Disc", loc.transform, m_Forme.disc, k_Inchis);
                 disc.raycastTarget = false;
                 Ui.Pune(disc.rectTransform, sus, new Vector2(0.5f, 0.5f), Vector2.one * k_Bob, centru);
@@ -309,17 +309,17 @@ namespace FangsHonor.Interfata
                     catifea.raycastTarget = false;
                     Ui.Umple(catifea.rectTransform);
                     p.poza = catifea;
-                    var zi = Ui.Umbra(Scrie(disc.transform, "Zi", m_Azi.zi.ToString(), 46f, k_Aur, m_Titluri), 1f);
+                    var zi = Ui.Umbra(Scrie(disc.transform, "Zi", m_Azi.zi.ToString(), 42f, k_Aur, m_Titluri), 1f);
                     Ui.Umple(zi.rectTransform);
                 }
                 p.inel = Ui.Imagine("Inel", loc.transform, m_Forme.canal, k_Rama);
                 p.inel.raycastTarget = false;
-                Ui.Pune(p.inel.rectTransform, sus, new Vector2(0.5f, 0.5f), Vector2.one * (k_Bob + 10f), centru);
-                p.nume = Ui.Umbra(Scrie(loc.transform, "Nume", e != null ? NumePopas(e) : "Azi", 29f, k_Aur), 1f);
+                Ui.Pune(p.inel.rectTransform, sus, new Vector2(0.5f, 0.5f), Vector2.one * (k_Bob + 9f), centru);
+                p.nume = Ui.Cerneala(Scrie(loc.transform, "Nume", e != null ? NumePopas(e) : "Azi", 19.5f, Pergament.Maro, FonturiActul1.GeorgiaBold(m_Tema.font)), 0.06f);
                 p.nume.alignment = TextAlignmentOptions.Top;
-                p.nume.lineSpacing = -36f;
-                Ui.Pune(p.nume.rectTransform, sus, sus, new Vector2(lat + 20f, 56f), new Vector2(0f, -8f - k_Bob - 6f));
-                var lm = LaMouse.Buton(loc.gameObject, 1.09f);
+                p.nume.lineSpacing = -14f;
+                Ui.Pune(p.nume.rectTransform, sus, sus, new Vector2(pas, 48f), new Vector2(0f, centru.y - k_Bob / 2f - 6f));
+                var lm = LaMouse.Buton(loc.gameObject, 1.06f);
                 lm.intra = () => p.Sub(true);
                 lm.iese = () => p.Sub(false);
                 lm.clic = () => { if (Ferestre.Aude(this)) Du(luna); };

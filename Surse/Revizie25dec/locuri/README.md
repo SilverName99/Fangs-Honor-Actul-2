@@ -15,7 +15,7 @@ Ai ales pe 23 decembrie „o imagine și un paragraf la fiecare loc”, cu imagi
 | Trecătoarea | `trecatoare.png` | Actul 1, `…/A doua zi/drum_turn_3.png` (creasta, cu stepa roșiatică dedesubt), fără cei trei călăreți | 0,75 |
 | Fortul Străjii | `fort.png` | Actul 1, `…/A doua zi/drum_turn_1.png` (poarta fortului de piatră, cu steagul Străjii), fără soldați și cal, cu focul stins | 0,75 |
 | Castelul de pe stâncă | `castel.png` | generată, după castelul de pe harta sectorului | 2 |
-| Turnul tăcut | `turn_tacut.png` | generată, după turnul ars de pe hartă și după garnizoana din Actul 1 (`drum_turn_4.png`) | 2 |
+| Garnizoana tăcută (până pe 28 decembrie 2026, „Turnul tăcut”) | `turn_tacut.png` | cea de dinainte (generată, 2 credite), editată: fără turnul de piatră, cu ce a rămas din garnizoana de lemn din Actul 1 (`drum_turn_4.png`); `Surse/Sector7/actul1/` | 2,75 |
 | Podul de piatră | `pod.png` | generată: garnizoana orcilor (aceeași imagine ca întâmplarea `bariera_pod_piatra`) | (2, la întâmplări) |
 | Podul de piatră, liber | `pod_liber.png` | editarea celei de sus: fără orci, bariera ruptă, steagurile jos, focul stins | 0,75 |
 | Sătucul cu cai | `satuc.png` | harta sătucului din joc, cu piesele pe ea (`Surse/Satuc/harta/harta_intreaga.png`), micșorată | 0 |
@@ -26,7 +26,7 @@ Ai ales pe 23 decembrie „o imagine și un paragraf la fiecare loc”, cu imagi
 - La cele cinci „fără oameni” din Actul 1, restul imaginii e pixel cu pixel al tău: modelul a scos oamenii, iar `../compune.py` a pus înapoi peste original doar locul de unde au plecat. La **Fort** n-a mers așa (modelul a repictat ceața și tufele), deci acolo imaginea e editarea întreagă: arată ca a ta, dar nu e identică.
 - **Fortul** l-am lăsat fără foc și fără lumină în turn, ca imaginea să nu spună dacă mai stă cineva acolo (în joc scrie doar „fosta garnizoană a lui Roderick”).
 - **Castelul** n-are steaguri, fum sau lumini: al cui e și cine stă în el n-ai hotărât.
-- **Turnul tăcut**: pe hartă e un turn de piatră negru, pe un vârf; în Actul 1, garnizoana avea palisadă și poartă de lemn. Imaginea le are pe amândouă: turnul înnegrit și cioturile arse ale palisadei, la unsprezece ani după foc.
+- **Garnizoana tăcută**: cioturile arse ale palisadei, stâlpii porții, foișorul de lemn ars și fântâna, la unsprezece ani după foc. Turnul de piatră a ieșit de pe card și de pe hartă (cerut de autor, 28 decembrie 2026).
 - **Baum** e doar un decupaj din hartă, nu o pictură ca restul; dacă nu-ți place, cardul Baumului poate rămâne fără imagine.
 - Pe cardul podului: `pod.png` cât ține garnizoana, `pod_liber.png` după ce a căzut (semnul `pod_liber`).
 

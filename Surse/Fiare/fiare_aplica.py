@@ -308,7 +308,7 @@ def main():
     # the fog wolf: his state, and his own rule (it comes last, step R2, third piece)
     ceata = bool(re.search(r'\bCeata\b', cod)) and reguli and '"Lup de ceață"' in T.t('Assets/Scripts/Lupta/Fiarele.cs')
     c2 = len(re.findall(r'^eveniment=ceata_deasa\|', T.t(F_EV), re.M)) == 1
-    c3 = bool(re.search(r'^sector_drum=poarta_piatra\|muchie\|', T.t(F_SEC), re.M))
+    c3 = bool(re.search(r'^sector_drum=(?:poarta_piatra|stana)\|muchie\|', T.t(F_SEC), re.M))
     prefab = {n: T.are(f'Assets/Art/Personaje/{n}/{n}.prefab') for n in NUME}
     da = lambda x: 'da' if x else 'nu'
     print(f'În joc acum: regulile fiarelor {da(reguli)}, a lupului de ceață {da(ceata)}, C2 {da(c2)}, C3 {da(c3)}, prefaburi '

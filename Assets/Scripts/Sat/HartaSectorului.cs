@@ -76,6 +76,8 @@ namespace FangsHonor.Sat
             public List<Vector2> puncte = new List<Vector2>();
             [Tooltip("Câte ore de mers ține, după poveste (harta nu e la scară); 0 = după lungime (orePe100).")]
             public float ore;
+            [Tooltip("Semnul poveștii de la care se merge pe el (gol = de la început): vadul, după ce podul e liber.")]
+            public string semn;
         }
 
         [Serializable]
@@ -206,6 +208,8 @@ namespace FangsHonor.Sat
             public float oreMers;                 // hours of walking
             public List<float> ore;               // the hours of walking up to each point (the ways keep their own hours)
             public float acum, pornire, sosire;   // hours since the first day's midnight
+            /// <summary>How long it takes, from setting out (at night, under the open sky: from the camp made first).</summary>
+            public float Tine => sosire - Mathf.Max(acum, pornire);
             public readonly List<float> popasuri = new List<float>();   // after how many hours of walking each night's stop comes
             /// <summary>"pod" = to a barrier's place; "ocolis" = around a closed barrier; null = neither.</summary>
             public string fel;
@@ -415,9 +419,11 @@ namespace FangsHonor.Sat
             return puncte;
         }
 
-        /// <summary>A piece of road held by a barrier not yet open (the garrison's bridge).</summary>
+        /// <summary>A piece of road held by a barrier not yet open (the garrison's bridge), or not walked yet at all (the
+        /// ford).</summary>
         bool Inchis(Drum d, Bariera deschisa = null)
         {
+            if (!string.IsNullOrEmpty(d.semn) && !Povestea.Are(d.semn)) return true;
             foreach (var b in bariere)
                 if (b != deschisa && !b.Deschisa && b.Tine(d)) return true;
             return false;
@@ -438,36 +444,6 @@ namespace FangsHonor.Sat
             return Cale(aici.nod, b.nod, new List<string>(), null, b, trecute) != null && trecute.Contains(b.dincolo);
         }
 
-        /// <summary>The places a way between two nodes goes past, in order (without its two ends).</summary>
-        List<Loc> LocuriPeCale(string de, string spre, Bariera deschisa = null)
-        {
-            var noduri = new List<string>();
-            var peCale = new List<Loc>();
-            if (Cale(de, spre, new List<string>(), null, deschisa, noduri) == null) return peCale;
-            for (int i = 1; i < noduri.Count - 1; i++)
-            {
-                var l = locuri.Find(x => x.nod == noduri[i]);
-                if (l != null) peCale.Add(l);
-            }
-            return peCale;
-        }
-
-        /// <summary>From a closed barrier's place the detour goes back first: the first place on it one can go into
-        /// (Baum), where the group turns back to and sets out again from (null = none).</summary>
-        Loc Intoarcere(Bariera b)
-        {
-            var aici = Aici;
-            var tinta = b != null ? Gaseste(b.ocolis) : null;
-            if (aici == null || tinta == null) return null;
-            return LocuriPeCale(aici.nod, tinta.nod).Find(l => !string.IsNullOrEmpty(l.vedere));
-        }
-
-        /// <summary>A place where there is nothing to do yet (no view of its own, no barrier, nothing left to see): said
-        /// plainly, before one walks days for it.</summary>
-        bool Gol(Loc l) => l != null && string.IsNullOrEmpty(l.vedere) && !bariere.Exists(b => b.loc == l.id) && Calatoria.LocNevazut(l.nod) == null;
-
-        const string k_Gol = "Încă nu e nimic de făcut aici.";
-
         /// <summary>A place's painting (Resources/Locuri), by the last thing that has happened there; null = it has none.</summary>
         static Sprite Imaginea(Loc l)
         {
@@ -478,7 +454,8 @@ namespace FangsHonor.Sat
                     var noua = Resources.Load<Sprite>("Locuri/" + (string.IsNullOrEmpty(d.imagine) ? d.semn : d.imagine));
                     if (noua != null) s = noua;
                 }
-            return s != null ? s : Resources.Load<Sprite>("Locuri/" + l.id);
+            if (s == null) s = Resources.Load<Sprite>("Locuri/" + l.id);
+            return s != null ? s : Resources.Load<Sprite>("Evenimente/loc_" + l.id);   // (the sheepfold, the ridge: painted for what is met there)
         }
 
         /// <summary>What is written about a place now: after a sign of the story, its later text.</summary>
@@ -521,8 +498,9 @@ namespace FangsHonor.Sat
 
         /// <summary>The way from where the group is to <paramref name="spre"/>, if it set out now. With
         /// <paramref name="prin"/>, the way as it would be were that barrier open (only to show it on a card: the way
-        /// through the garrison's bridge, beside the detour; the time of the fight is not in it).</summary>
-        public Plan Planifica(Loc spre, Bariera prin = null)
+        /// through the garrison's bridge, beside the detour; the time of the fight is not in it). <paramref name="peCeas"/>: by the hour
+        /// on the clock, even while it runs (a sheet left open: its tents move with it).</summary>
+        public Plan Planifica(Loc spre, Bariera prin = null, bool peCeas = false)
         {
             var aici = Aici;
             if (aici == null || spre == null || aici == spre) return null;
@@ -548,14 +526,20 @@ namespace FangsHonor.Sat
             }
             p.oreMers = p.ore[p.ore.Count - 1];
             PuneNodurile(p);
-            float t = Momentul != null ? Momentul.OraTotalaTinta : 9f;   // (hours still passing, a sleep: from their end)
+            float t = Momentul == null ? 9f : peCeas ? Momentul.OraTotala : Momentul.OraTotalaTinta;   // (hours still passing, a sleep: from their end)
             p.acum = t;
             // at night they set out at dawn
             float ora = Mathf.Repeat(t, 24f);
             if (ora >= popas) t = Dimineata(t) + 24f;
             else if (ora < plecare) t = Dimineata(t);
             p.pornire = t;
-            if (m_PeDrum != null && t > p.acum + 0.01f) p.popasuri.Add(0f);   // on the road the night is a camp
+            // on the road, or at a place with no house, the night is a camp made there first (its evening is the way's first day: there is
+            // one stop for each dawn)
+            if ((m_PeDrum != null || string.IsNullOrEmpty(aici.vedere)) && t > p.acum + 0.01f)
+            {
+                p.popasuri.Add(0f);
+                p.pornire = Mathf.Min(p.acum, Mathf.Floor(t / 24f) * 24f - 0.01f);
+            }
             float rest = p.oreMers, mers = 0f;
             while (rest > 0.0001f)
             {
@@ -578,11 +562,36 @@ namespace FangsHonor.Sat
             }
             p.sosire = t;
             if (prin != null) return p;   // shown, never walked: it has no kind and no events of its own
-            p.fel = BarieraLa(spre) != null ? "pod" : OcolesteBariera(spre) != null ? "ocolis" : null;
+            p.fel = BarieraLa(spre) != null ? "pod" : OcolesteBariera(spre) != null || PeOcolis(p) ? "ocolis" : null;
             var g = p.fel != null ? ghid.Find(x => x.fel == p.fel) : null;
-            if (g != null)
-                for (int i = 0; i < g.zile.Count && i < g.evenimente.Count; i++) p.ghid.Add((g.zile[i], g.evenimente[i]));
+            if (g == null) return p;
+            // The days are those of the stage, from the village left: whoever goes from place to place (decided by the author, 28 December
+            // 2026) meets what the detour has in the same order, not its first days over and over. After a long stay they still come
+            // one after another, as far apart as they were
+            int trecute = Etapa.Inceput is float inceput ? Mathf.FloorToInt(p.pornire / 24f) - Mathf.FloorToInt(inceput / 24f) : 0;
+            int cate = Mathf.Min(g.zile.Count, g.evenimente.Count), urmatorul = 0;
+            while (urmatorul < cate && Povestea.Are(Calatoria.SemnVazut(g.evenimente[urmatorul]))) urmatorul++;
+            if (urmatorul < cate) trecute = Mathf.Clamp(trecute, 0, g.zile[urmatorul] - 1);
+            for (int i = 0; i < cate; i++) p.ghid.Add((Mathf.Max(1, g.zile[i] - trecute), g.evenimente[i]));
             return p;
+        }
+
+        // A way with a night on it over a piece of the detour, while the barrier is closed: from place to place one walks the same forests as
+        // straight to the hamlet (its first piece, out of the village, belongs to every way)
+        bool PeOcolis(Plan p)
+        {
+            if (p.Nopti == 0 || !(Gaseste(start) is Loc acasa)) return false;
+            foreach (var b in bariere)
+            {
+                var ocol = new List<string>();
+                if (b.Deschisa || !(Gaseste(b.ocolis) is Loc dincolo) || Cale(acasa.nod, dincolo.nod, new List<string>(), null, null, ocol) == null) continue;
+                for (int i = 1; i < p.noduri.Count; i++)
+                {
+                    int x = ocol.IndexOf(p.noduri[i - 1].nod), y = ocol.IndexOf(p.noduri[i].nod);
+                    if (x >= 0 && y >= 0 && Mathf.Abs(x - y) == 1 && Mathf.Min(x, y) > 0) return true;
+                }
+            }
+            return false;
         }
 
         // the nodes along a way, by where they stand on it (one read from an older save has none yet)
@@ -656,19 +665,7 @@ namespace FangsHonor.Sat
             return $"{(m / 60) % 24:00}:{m % 60:00}";
         }
 
-        static string Ziua(float t, float acum)
-        {
-            int z = 1 + Mathf.FloorToInt(t / 24f), azi = 1 + Mathf.FloorToInt(acum / 24f);
-            if (z == azi) return "azi";
-            if (z == azi + 1) return "mâine";
-            var d = Calendar.Data(z);
-            return $"{d.ziSaptamana.ToLowerInvariant()}, {d.zi} {d.luna}";
-        }
-
         static string Culoare(Color c) => ColorUtility.ToHtmlStringRGB(c);
-
-        /// <summary>The group stands at this place of the map (its faces come over it, under the mouse).</summary>
-        public bool GrupulLa(TintaSat t) => t != null && !Merge && Aici != null && Aici.id == t.loc;
 
         // ---------------------------------------------------------------- the interface on the map
 
@@ -855,6 +852,7 @@ namespace FangsHonor.Sat
             Ui.Umple(m_Fise);
             CardGol();
             CreeazaNumele();
+            CreeazaButonulNumelor();
             CreeazaBanda();
             // (two seconds are five hours of walking here: what the group has to say of a fight just over would find the next place too near, and
             // be lost. After the Scorburar's it always was: the castle comes seven hours on)
@@ -917,13 +915,6 @@ namespace FangsHonor.Sat
             var p = Planifica(l);   // anew: the hour may have moved since the card opened
             if (p == null) return;
             var ui = SatNavigare.Instanta.interfata;
-            // a place where there is nothing to do yet: said before the first step too, in the same question
-            string gol = Gol(l) ? $"La {l.FaraArticol} încă nu e nimic de făcut, iar drumul ia {Durata(p.sosire - p.pornire)}. " : "";
-            if (gol != "" && p.Ratii <= Grupul.Ratii && ui != null)
-            {
-                PanouMic.Arata(ui.Panza, m_Tema.font, "Un drum degeaba?", gol + "Plecăm totuși?", true, ("(Plecăm.)", () => PleacaDeLaCard(l)), ("(Rămânem.)", null));
-                return;
-            }
             if (p.Ratii > Grupul.Ratii && ui != null)
             {
                 // too few rations for the nights ahead: asked once, before the first step (the card stays under it)
@@ -937,12 +928,12 @@ namespace FangsHonor.Sat
                 {
                     // there is food in the backpack for some more: made here, on the spot, then counted again
                     PanouMic.Arata(ui.Panza, m_Tema.font, "Rațiile nu ajung",
-                        $"{gol}{cat}, iar până {(gol != "" ? "acolo" : "la " + l.FaraArticol)} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {cine}. Din merindele din rucsac mai {(ies == 1 ? "iese una" : $"ies {ies}")}.",
+                        $"{cat}, iar până la {l.FaraArticol} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {cine}. Din merindele din rucsac mai {(ies == 1 ? "iese una" : $"ies {ies}")}.",
                         true, ("(Facem rațiile.)", () => { Ratia.FaToate(); PornesteLa(l); }), ("(Plecăm așa.)", () => PleacaDeLaCard(l)), ("(Mai strângem.)", null));
                     return;
                 }
                 PanouMic.Arata(ui.Panza, m_Tema.font, "Rațiile nu ajung",
-                    $"{gol}{cat}, iar până {(gol != "" ? "acolo" : "la " + l.FaraArticol)} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {cine}.{ajung} Cine se culcă flămând pierde viață și nu se odihnește. Plecăm așa?",
+                    $"{cat}, iar până la {l.FaraArticol} ne trebuie {p.Ratii}: {Cate(p.Nopti, "noapte", "nopți")}, {cine}.{ajung} Cine se culcă flămând pierde viață și nu se odihnește. Plecăm așa?",
                     true, ("(Plecăm.)", () => PleacaDeLaCard(l)), ("(Mai strângem.)", null));
                 return;
             }
@@ -1018,7 +1009,7 @@ namespace FangsHonor.Sat
             SatNavigare.Instanta.ambianta?.Pasi(false);
             var mz = Momentul;
             while (mz != null && mz.OraSeMisca) yield return null;   // the hours of a sleep still passing
-            // at night, they wait at the place for the dawn
+            // at night, they wait in the village for the dawn (anywhere else they camp first: Planifica)
             if (mz != null && p.pornire > mz.OraTotala + 0.01f)
             {
                 mz.AvanseazaOra(p.pornire - mz.OraTotala, 1.6f);
@@ -1029,7 +1020,9 @@ namespace FangsHonor.Sat
                 while (PovesteaSat.Deschisa) yield return null;
             JurnalulDrumului.Scrie($"Am pornit de la {Aici?.FaraArticol} spre {p.spre.FaraArticol}{(Animale.Calare ? ", călare" : "")}.");
             if (Aici != null) Etapa.Pleaca(Aici.id, Aici.FaraArticol, mz != null ? mz.OraTotala : p.pornire);
+            string deAici = Aici?.nod;
             Calatoria.Porneste(p);
+            if (p.popasuri.Count > 0 && p.popasuri[0] <= 0f) Calatoria.TabaraLaCapat(deAici);   // (tonight's camp is that of the place they leave)
             yield return Mergi();
         }
 
@@ -1118,21 +1111,23 @@ namespace FangsHonor.Sat
         /// used to be only "Am ajuns.", the book's step stayed unticked and Roderick and Bram stayed in the group).
         /// The story knows where the group has been (the missions); who came only this far goes home, and what the
         /// player gave him to wear is back in the backpack; the faces at the top follow the group by themselves
-        /// (BaraGrupului); a closed barrier opens its panel; and the news stays on the screen until it is read: the
-        /// stage's page after a way with a night in the camp or a fight (HartaSectorului.Sosire.cs), Act 1's small panel
-        /// when only someone leaves the group. A short walk with nothing to tell (an hour to the big tree) keeps the card
-        /// at the mouse (PROVISIONAL, proposed by Claude).
+        /// (BaraGrupului); a closed barrier opens its panel, any other place what is in it; and in a village the news stays on
+        /// the screen until it is read: the stage's page after a way with a night in the camp or a fight
+        /// (HartaSectorului.Sosire.cs), Act 1's small panel when only someone leaves the group.
         /// </summary>
         IEnumerator Sosire(Plan p)
         {
             while (InterfataSat.FereastraDeschisa) yield return null;   // (a fight's result still unread: one piece of news at a time)
-            // what there is to see at the place, when its last hours were walked in the dark (else it came on the road)
+            // what there is in the place opens now, the first time they come to it (the places passed on the way open nothing and keep it:
+            // decided by the author, 28 December 2026)
+            bool sat = !string.IsNullOrEmpty(p.spre.vedere), ramanem = false;
             var loc = Calatoria.LaLoc(p.spre.nod);
             if (loc != null)
             {
-                var pan = PanouEveniment.Arata(m_Fise, m_Tema, loc);
+                var pan = PanouEveniment.Arata(m_Fise, m_Tema, loc, true, false, PanouEveniment.ArePictura(loc) ? null : Imaginea(p.spre));
                 while (!pan.Gata) yield return null;
                 Destroy(pan.gameObject);
+                ramanem = Calatoria.CuPopas(pan.Aleasa);
                 if (pan.Ore > 0f && Momentul != null)
                 {
                     Momentul.AvanseazaOra(pan.Ore, 1.2f);
@@ -1141,7 +1136,7 @@ namespace FangsHonor.Sat
             }
             // another village: the stage ends here. Those Vale gave his word to say now what became of it, while they are all still
             // together, and what the road may give each one's trust is counted anew from here
-            bool capat = !string.IsNullOrEmpty(p.spre.vedere) && GrupulPeDrum.CapatDeEtapa(p.spre.id);
+            bool capat = sat && GrupulPeDrum.CapatDeEtapa(p.spre.id);
             string ocolit = capat ? Ocolit(p.spre) : null;
             var sfarsit = capat ? new GrupulPeDrum.Sfarsit() : null;
             if (capat && sfarsit.DeRaspuns && PovesteaSat.DeschideRamura("fag_sosire"))
@@ -1166,8 +1161,8 @@ namespace FangsHonor.Sat
             }
             var plecati = Grupul.LaSosire(p.spre.id);   // Roderick and Bram, at the hamlet
             var bar = BarieraLa(p.spre);
-            // (at a barrier still held the stage goes on)
-            var fila = bar == null ? Etapa.LaSosire(p.spre.id, p.spre.FaraArticol, !string.IsNullOrEmpty(p.spre.vedere), p.pornire + ore) : null;
+            // (only a village ends the stage: from place to place it goes on)
+            var fila = sat ? Etapa.LaSosire(p.spre.id, p.spre.FaraArticol, p.pornire + ore) : null;
             var randuri = new List<string> { cuNopti ? $"Am ajuns după {Durata(ore)} de drum." : "Am ajuns." };
             if (fila == null) randuri.AddRange(grup.Select(r => r.text));
             if (plecati.Count > 0)
@@ -1191,17 +1186,19 @@ namespace FangsHonor.Sat
                 yield return Pagina(p, fila, randuri.Skip(1), grup);   // the book's page says it all (HartaSectorului.Sosire.cs)
                 yield break;
             }
-            if (bar == null && !string.IsNullOrEmpty(p.spre.vedere)) randuri.Add("Un clic pe loc: intri.");
-            var ui = SatNavigare.Instanta.interfata;
-            if (plecati.Count > 0 || (bar == null && cuNopti))
+            if (!sat)
             {
-                ui?.Veste(p.spre.nume, string.Join("\n", randuri));
-                if (bar != null)
-                    while (PanouMic.Deschis != null) yield return null;
+                // what there is here is the news: the garrison's own panel, the camp just chosen, or, with nothing (more) to happen, the
+                // place's painting and a few words. Where to next is chosen on the map: no place sends them on by itself
+                if (bar != null) yield return LaBariera(bar);
+                else if (ramanem) yield return TabaraLaLoc(p.TerenLa(1f), p.spre.nod);
+                else if (loc == null) yield return PopasLaLoc(p.spre);
+                yield break;
             }
-            else if (bar == null) ui?.Mesaj(string.Join(" ", randuri));
-            // at a closed barrier its own panel is the news (the garrison)
-            if (bar != null) yield return LaBariera(bar);
+            randuri.Add("Un clic pe loc: intri.");
+            var ui = SatNavigare.Instanta.interfata;
+            if (plecati.Count > 0 || cuNopti) ui?.Veste(p.spre.nume, string.Join("\n", randuri));
+            else ui?.Mesaj(string.Join(" ", randuri));
         }
 
         // a village reached round a barrier still held: that way was the counsel of some of them. Who was not followed on this
@@ -1268,11 +1265,8 @@ namespace FangsHonor.Sat
             }
             if (ales != null && ales.efecte == k_Ocolis)
             {
-                // the detour starts further back: the card of the way back there (Baum), else the place beyond with its ways
-                var tinta = Gaseste(b.ocolis);
-                var inapoi = Intoarcere(b);
-                if (inapoi != null) ArataCardul(inapoi, tinta != null ? NotaIntoarcerii(tinta) : null);
-                else if (tinta != null) ArataCardul(tinta);
+                // straight to the place beyond, back past Baum (its price was on the choice; it asks when the rations are too few)
+                PornesteLa(Gaseste(b.ocolis));
             }
         }
 
@@ -1317,31 +1311,6 @@ namespace FangsHonor.Sat
             StopAllCoroutines();
             Merge = false;
             Calatoria.Incarca(scena);
-        }
-
-        // a few words rising over the marker (the rations eaten at the camp), as the rewards of Act 1
-        void Pluteste(string text, Color c)
-        {
-            var t = Ui.Text("Pluteste", m_Strat, text, 24f, c, TextAlignmentOptions.Center, m_Tema.FontTitlu);
-            t.textWrappingMode = TextWrappingModes.NoWrap;
-            t.outlineWidth = 0.25f;
-            t.outlineColor = new Color32(15, 8, 5, 255);
-            Ui.Pune(t.rectTransform, Vector2.up, new Vector2(0.5f, 0f), new Vector2(300f, 34f), new Vector2(m_Grup.x, -m_Grup.y + 96f));
-            StartCoroutine(Urca(t));
-        }
-
-        IEnumerator Urca(TextMeshProUGUI t)
-        {
-            var start = t.rectTransform.anchoredPosition;
-            for (float s = 0f; s < 1f; s += Time.deltaTime / 2.2f)
-            {
-                t.rectTransform.anchoredPosition = start + new Vector2(0f, 50f * s);
-                var c = t.color;
-                c.a = s < 0.7f ? 1f : 1f - (s - 0.7f) / 0.3f;
-                t.color = c;
-                yield return null;
-            }
-            Destroy(t.gameObject);
         }
 
     }

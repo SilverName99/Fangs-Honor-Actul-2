@@ -18,7 +18,7 @@ namespace FangsHonor.Sat
     {
         /// <summary>Its size and how far it stands from the screen's edges (in the canvas's units).</summary>
         public const float Lat = 1560f, Inalt = 92f, Margine = 24f, Jos = 22f;
-        const float k_XZile = 574f, k_LatZile = 548f, k_InaltZile = 26f;
+        const float k_XZile = 580f, k_LatZile = 536f;
 
         InterfataSat m_Ui;
         CanvasGroup m_Grup;
@@ -65,7 +65,7 @@ namespace FangsHonor.Sat
             Pergament.Incape(m_Capat, 14f, true);
 
             m_Zile = BandaZilelor.Creeaza(rt, tema);
-            Ui.Pune(m_Zile.Rt, Vector2.up, Vector2.up, new Vector2(k_LatZile, k_InaltZile), new Vector2(k_XZile, -44f));
+            Ui.Pune(m_Zile.Rt, Vector2.up, new Vector2(0f, 0.5f), new Vector2(k_LatZile, 10f), new Vector2(k_XZile, -61f));
 
             // the pause and the pace on Act 1's square buttons, each with its key under it; the stop on the leather
             var p = Patrat(rt, "Pauza", 1166f, "Spațiu", () => Pasul.Pauza = !Pasul.Pauza, out m_LuminaPauza);
@@ -132,7 +132,7 @@ namespace FangsHonor.Sat
             {
                 m_Plan = p;
                 m_Suma = suma;
-                m_Zile.Arata(p, k_LatZile / p.oreMers, k_InaltZile, 28f, p.fel == "pod" ? p.oreMers : -1f);
+                m_Zile.Arata(p, k_LatZile / p.oreMers, new BandaZilelor.Marimi { drum = 10f, unda = 2.5f, cort = 30f, litera = 14f }, p.fel == "pod" ? p.oreMers : -1f);
             }
             m_Zile.Mers(Calatoria.Mers);
             m_Zile.Vazute(HartaSectorului.CeSeStie(m_Ui.tema), m_Ui);

@@ -118,7 +118,7 @@ namespace FangsHonor.Interfata
                 if (placuta != null)
                     return new Stil
                     {
-                        banda = placuta, intreaga = true,
+                        banda = placuta, stralucire = FonturiActul1.Piesa("ui_hud_placuta_hover"), intreaga = true,
                         font = FonturiActul1.GeorgiaBold(titlu), cuvinte = FonturiActul1.Crem,
                         cuvinteStinse = new Color(FonturiActul1.Crem.r, FonturiActul1.Crem.g, FonturiActul1.Crem.b, 0.55f), bandaStinsa = BandaStinsa,
                     };
@@ -219,7 +219,8 @@ namespace FangsHonor.Interfata
         // band's ends are; above and below it is a part of the height, as the band is stretched to the button's height.
         static Image Stralucire(Image banda, Stil s)
         {
-            if (s.banda == null || s.stralucire == null || s.intreaga) return null;
+            if (s.banda == null || s.stralucire == null) return null;
+            if (s.intreaga) return StralucireIntreaga(banda.rectTransform, s.banda, s.stralucire);
             float mx = (s.stralucire.rect.width - s.banda.rect.width) / 2f, my = (s.stralucire.rect.height - s.banda.rect.height) / 2f;
             if (mx < 0f || my < 0f) return null;   // not the glow of this band
             var im = Ui.Imagine("Sub mouse", banda.rectTransform, s.stralucire);
@@ -234,6 +235,22 @@ namespace FangsHonor.Interfata
             rt.offsetMin = new Vector2(-dx, 0f);
             rt.offsetMax = new Vector2(dx, 0f);
             im.enabled = false;   // shown only under the mouse
+            return im;
+        }
+
+        /// <summary>The glow of a band that is stretched whole (Act 1's plaque: "Închide", "Înapoi"): its margin is the same part of
+        /// the button as it is of the picture. Hidden; shown only under the mouse.</summary>
+        public static Image StralucireIntreaga(RectTransform buton, Sprite banda, Sprite stralucire)
+        {
+            if (banda == null || stralucire == null) return null;
+            float dx = (stralucire.rect.width / banda.rect.width - 1f) / 2f, dy = (stralucire.rect.height / banda.rect.height - 1f) / 2f;
+            if (dx < 0f || dy < 0f) return null;   // not the glow of this band
+            var im = Ui.Imagine("Sub mouse", buton, stralucire);
+            im.raycastTarget = false;
+            Ui.Umple(im.rectTransform);
+            im.rectTransform.anchorMin = new Vector2(-dx, -dy);
+            im.rectTransform.anchorMax = new Vector2(1f + dx, 1f + dy);
+            im.enabled = false;
             return im;
         }
 

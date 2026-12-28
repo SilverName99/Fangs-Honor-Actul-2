@@ -30,6 +30,19 @@ namespace FangsHonor.Sat
             s_FaraFiare.Clear();
         }
 
+        /// <summary>From the place where they stand they have looked far ahead: the first two days of the next way are known.</summary>
+        [Salvat] static bool s_DrumulVazut;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void UitaDrumulVazut() => s_DrumulVazut = false;
+
+        static void SpuneCeSAVazut()
+        {
+            if (!s_DrumulVazut) return;
+            s_DrumulVazut = false;
+            for (int zi = Povestea.Azi; zi <= Povestea.Azi + 1; zi++) Prevede(zi, "văzut de sus");
+        }
+
         /// <summary>The piece of the way walked on day <paramref name="ziua"/>, in hours of walking: from where that day begins
         /// (last night's camp) to its evening's stop, or to the way's end. It moves with the stops when hours are lost. There is
         /// one stop for each dawn, a defeat's too. Null = no such day on this way.</summary>
@@ -156,9 +169,14 @@ namespace FangsHonor.Sat
         }
 
         /// <summary>From a high place, by day: tomorrow's road, as a line for the event's panel (null = the way is over before
-        /// tomorrow).</summary>
+        /// tomorrow). Where a way has ended, the next one is not known yet: what was seen shows on the map when they set out.</summary>
         static (string text, bool bine)? VedeDeSus()
         {
+            if (Ajuns)
+            {
+                s_DrumulVazut = true;
+                return ("știm ce ne așteaptă pe drumul următor", true);
+            }
             int maine = Povestea.Azi + 1;
             if (BucataZilei(maine) == null) return null;
             var e = Prevede(maine, "văzut de sus");

@@ -7,7 +7,7 @@ namespace FangsHonor.Sat
 {
     /// <summary>
     /// A stage of the road, counted for the page at its end (<see cref="PaginaDrumului"/>; accepted by the author, 23
-    /// December 2026): from the village left, or from the last place that had such a page, to the one the group comes to.
+    /// December 2026): from the village left to the one the group comes to, whatever places it goes through.
     /// How long it took, the nights in the camp and the rations eaten there, the fights and how they ended, who fell, what
     /// opened on the map. Another way taken from the middle of the road, a defeat, the wait at the garrison's bridge are
     /// all of the same stage. Its words are Vale's, as the journal's; PROVISIONAL (proposed by Claude).
@@ -65,6 +65,9 @@ namespace FangsHonor.Sat
         /// <summary>A stage is under way.</summary>
         public static bool AreInceput => s_Cont != null;
 
+        /// <summary>When the stage under way began (hours since the first day's midnight; null = none).</summary>
+        public static float? Inceput => s_Cont?.ora;
+
         /// <summary>What the page of a stage says about the way: its title (and a short one, for a place with a long name:
         /// the other page says it), and its rows, in their order.</summary>
         public class Fila
@@ -73,16 +76,14 @@ namespace FangsHonor.Sat
             public List<(Fel fel, string text)> randuri;
         }
 
-        /// <summary>The group has got to a place, at the hour <paramref name="ora"/> (<paramref name="sat"/>: a village, one
-        /// goes in). A stage with a night in the camp or a fight ends there: its page, which the journal keeps too, and the
-        /// next way begins another. After a short walk with nothing to tell (null) only a village ends it: a place on the
-        /// way belongs to the stage.</summary>
-        public static Fila LaSosire(string loc, string nume, bool sat, float ora)
+        /// <summary>The group has got to a village, at the hour <paramref name="ora"/>: the stage ends there, and the next way begins
+        /// another (a place with no house belongs to the stage: 28 December 2026). With a night in the camp or a fight it has its
+        /// page, which the journal keeps too; after a short walk with nothing to tell, none (null).</summary>
+        public static Fila LaSosire(string loc, string nume, float ora)
         {
             var c = s_Cont;
-            bool are = c != null && (c.nopti > 0 || c.lupte.Count > 0);
-            if (are || sat) s_Cont = null;
-            if (!are) return null;
+            s_Cont = null;
+            if (c == null || c.nopti == 0 && c.lupte.Count == 0) return null;
             bool inapoi = loc == c.deLa;
             var f = new Fila
             {

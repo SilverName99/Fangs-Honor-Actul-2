@@ -251,6 +251,8 @@ namespace FangsHonor.Sat
             yield return null;   // the scene's time takes the hour handed over first
             var mz = TimpSat.Momentul;
             if (mz != null) Calatoria.Reprogrameaza(mz.OraTotala);
+            Apele();   // the bridge or the ford of this way (DrumulDeAproape.Apa.cs)
+            ApaDinFata(true);
             Salvare.DacaSACerut();   // the dawn after a night's fight
             if (Calatoria.Rezultat != null)
             {
@@ -270,7 +272,7 @@ namespace FangsHonor.Sat
                     if (m_Pleaca) yield break;
                     Opriti(false);
                 }
-                if (Calatoria.LaTabara && !m_Replici.InSchimb)   // (the last word, then the camp)
+                if (Calatoria.LaTabara && !m_Replici.InSchimb && !PeApa)   // (the last word, or the far bank, then the camp)
                 {
                     // dusk: they stop and camp (the fire, the supper, the wounds, the stories); the night passes, and at
                     // dawn they walk again. Until then the road is not left (the night, once slept, is counted only here)
@@ -316,14 +318,15 @@ namespace FangsHonor.Sat
                     Opriti(false);
                     continue;
                 }
-                float d = Calatoria.Mergi(Time.deltaTime * (m_Replici.InSchimb ? 1f : Pasul.Viteza) / Mathf.Max(0.05f, secundePeOra));
+                float d = Calatoria.Mergi(OreLaApa(Time.deltaTime * (m_Replici.InSchimb ? 1f : Pasul.Viteza) / Mathf.Max(0.05f, secundePeOra)));
                 if (mz != null) mz.PuneOraTotala(mz.OraTotala + d);
-                m_Replici.Merge(Time.deltaTime);
-                Margine(d);   // something to pick up by the road (DrumulDeAproape.Margine.cs)
+                if (m_Replici.InSchimb || !Calatoria.LaTabara) m_Replici.Merge(Time.deltaTime);   // (the camp due on a bridge waits for the bank, not for a new talk too)
+                ApaDinFata();
+                if (m_Apa == null) Margine(d);   // something to pick up by the road (DrumulDeAproape.Margine.cs)
                 oreDeVorba += d;
-                if (m_Replici.InSchimb)
+                if (m_Replici.InSchimb || PeApa)
                 {
-                    yield return null;   // nothing comes over a talk, nor does the land change; its hours count when it is over
+                    yield return null;   // nothing comes over a talk or a water, nor does the land change; its hours count when it is over
                     continue;
                 }
                 // something happens on the road: the group stops and the walk waits for it; until its choice is made and
@@ -355,7 +358,7 @@ namespace FangsHonor.Sat
                 }
                 // another land ahead: the passage to it, if it has not opened already (at dawn, or with the road)
                 var scena = m_Treceri?.Scena(Calatoria.Mers, gameObject.scene.name);
-                if (scena != null && scena != gameObject.scene.name)
+                if (scena != null && scena != gameObject.scene.name && m_Apa == null)   // (not with a river in sight)
                 {
                     StartCoroutine(Pleaca(() => Calatoria.Incarca(scena)));
                     yield break;

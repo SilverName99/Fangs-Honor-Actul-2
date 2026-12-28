@@ -78,8 +78,9 @@ namespace FangsHonor.Sat
 
         /// <summary>Shows it; <paramref name="jurnal"/> = what is chosen goes in the road's journal (not for the talks in
         /// a village, nor for a stop). <paramref name="laEsc"/>: Esc and the right button choose the last option (a stop on
-        /// the road, opened by the player himself: they only close it).</summary>
-        public static PanouEveniment Arata(RectTransform panza, TemaInterfata tema, Calatoria.Eveniment e, bool jurnal = true, bool laEsc = false)
+        /// the road, opened by the player himself: they only close it). <paramref name="pictura"/>: its painting, when it is not one of
+        /// the events' (a place's own).</summary>
+        public static PanouEveniment Arata(RectTransform panza, TemaInterfata tema, Calatoria.Eveniment e, bool jurnal = true, bool laEsc = false, Sprite pictura = null)
         {
             // over everything, unseen: neither the world nor the interface takes a click until it is answered
             var fond = Ui.Imagine("Eveniment", panza, null, new Color(0f, 0f, 0f, 0.004f));
@@ -91,9 +92,12 @@ namespace FangsHonor.Sat
             p.m_E = e;
             p.m_Jurnal = jurnal;
             p.m_LaEsc = laEsc;
+            p.m_Pictura = pictura;
             p.Construieste();
             return p;
         }
+
+        Sprite m_Pictura;   // given by the caller (null: by the event's name)
 
         void Construieste()
         {
@@ -140,12 +144,12 @@ namespace FangsHonor.Sat
             string nume = string.IsNullOrEmpty(m_E.imagine) ? m_E.id : m_E.imagine;
             bool deNoapte = TextePod.Noapte(TimpSat.Ora) && Pictata(nume + "_noapte");
             if (deNoapte) nume += "_noapte";
-            var mare = Resources.Load<Sprite>("Evenimente/mari/" + nume);
-            var s = mare != null ? mare : Resources.Load<Sprite>("Evenimente/" + nume);
+            var mare = m_Pictura != null ? null : Resources.Load<Sprite>("Evenimente/mari/" + nume);
+            var s = m_Pictura != null ? m_Pictura : mare != null ? mare : Resources.Load<Sprite>("Evenimente/" + nume);
             m_CatEcranul = mare != null;
             if (!m_CatEcranul) m_Voal = CasetaDialog.Voal(this, s != null ? 0.62f : 0.35f);
             if (s == null) return;
-            Galeria.Vazuta(nume);
+            if (m_Pictura == null) Galeria.Vazuta(nume);
             m_Imagine = Ui.Nou("Imagine", transform);
             Transform loc = m_Imagine;
             if (!m_CatEcranul)
@@ -181,6 +185,9 @@ namespace FangsHonor.Sat
             im.color = deNoapte ? Color.white : im.color * Color.Lerp(Color.white, new Color(0.72f, 0.89f, 0.83f), TimpSat.Noapte);
             m_Imagine.sizeDelta = new Vector2(s.rect.width, s.rect.height);   // its proportions: AsazaImaginea keeps them
         }
+
+        /// <summary>The event has a painting of its own.</summary>
+        public static bool ArePictura(Calatoria.Eveniment e) => Pictata(string.IsNullOrEmpty(e.imagine) ? e.id : e.imagine);
 
         // there is an event's painting with this name, of either size
         static bool Pictata(string nume) => Resources.Load<Sprite>("Evenimente/mari/" + nume) != null || Resources.Load<Sprite>("Evenimente/" + nume) != null;

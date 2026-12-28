@@ -81,15 +81,21 @@ python Tools/img/sat_editor.py Surse/Sector7/sector.txt _teste/editor/sector7.ht
 3. **Copacul mare**, dincolo de gard: un stejar auriu pe un câmp cu sulițe rupte și movile, câmpul bătăliei celor 23.
 4. **Pădurea de lângă Baum**, cu tabăra Kaiei (focul și adăpostul) și locurile de vânătoare.
 5. **Drumul de pe harta soldatului**, spre nord: pădurea, râul cu podul ars (o singură bârnă), pădurea de lângă pod, dealurile, casa surpată lângă poarta de piatră, piatra înaltă, urcușul printre stânci, apoi locul crăpăturii, o dungă lungă de pământ în iarba albă de brumă. Urmele de gheare de pe piatră nu se văd la scara asta; le spune fișa ei.
-6. **Munții Străjii**, cu turnurile de piatră ale Străjii Hotarelor și fortul. Pe culmea vecină, Turnul tăcut, ars și negru. Dincolo, Stepele Roșii.
+6. **Munții Străjii**, cu turnurile de piatră ale Străjii Hotarelor și fortul. Pe culmea vecină, Garnizoana tăcută, arsă (până pe 28 decembrie 2026, un turn negru). Dincolo, Stepele Roșii.
 7. **Drumul mare spre apus** și drumurile laterale: unul prin nord, peste vad, și unul prin sud, prin lanuri, peste podul de lemn, pentru ocolirea convoiului orcilor.
 8. **Castelul de pe stâncă** și **tabăra militară** (apoi, cerut de autor: tabăra scoasă, castelul mutat mai departe, peste vad).
 9. **Sătucul cu cai**, la marginea de apus: grajduri, conacul, țarcuri cu cai și pășuni cu zimbraci.
 10. **Detaliile**: pârâul din pădure, crânguri, stâna cu oi, turnul în ruine de pe deal, ferma cu căpițe, podul de piatră și cel de lemn.
 
+## Locurile ca în Actul 1 (28 decembrie 2026, cerut de autor)
+
+Autorul a văzut că unele locuri nu seamănă cu ce apare în Actul 1. Comparația, loc cu loc: `_teste/revizie/harta_actul1/harta_actul1.md`. Ce s-a pictat din nou, cum și cu ce unelte: `actul1/README.md` (9 credite, cu cardul garnizoanei). Pe scurt: Poarta de piatră e peste drum, la răscrucea de deasupra podului ars; puțin mai sus, la piciorul stâncilor, e piatra cu semne, apoi vine urcușul, iar sus, dincolo de stânci, crăpătura (ordinea, decisă de autor); „Turnul tăcut” e „Garnizoana tăcută”, de lemn, arsă; podul ars are bârna lui, tabăra Kaiei cortul ei; fortul e mic, cu steag; casa cu fum din pădure nu mai e. Harta de dinainte: `generate/v9_zi.png` și `v9_noapte.png`.
+
+**Contururile** celor cinci locuri pictate din nou (Poarta de piatră, Piatra cu semne, Locul crăpăturii, Fortul Străjii, Garnizoana tăcută) le-a desenat tot autorul, a doua oară, pe 28 decembrie 2026. Pagina: `_teste/editor/contururi_sector7.html`.
+
 ## Locurile
 
-Textele și numele noi sunt PROVIZORII, propuse de Claude. „Fortul Străjii” și „Trecătoarea” sunt nume noi; „Copacul mare”, „Podul ars” și „Turnul tăcut” vin din Actul 1. Locurile mici au numele mai mic și mai stins, care se aprinde sub mouse.
+Textele și numele noi sunt PROVIZORII, propuse de Claude. „Fortul Străjii”, „Trecătoarea” și „Garnizoana tăcută” sunt nume noi; „Copacul mare” și „Podul ars” vin din Actul 1. Locurile mici au numele mai mic și mai stins, care se aprinde sub mouse.
 
 | Loc | Mic | Ore de mers de la Baum | Se poate intra? |
 |---|---|---|---|
@@ -101,10 +107,11 @@ Textele și numele noi sunt PROVIZORII, propuse de Claude. „Fortul Străjii”
 | Podul ars | da | 13 | încă nu |
 | Vadul | da | 60, pe ocoliș | încă nu |
 | Poarta de piatră | da | 27 | încă nu |
-| Piatra cu semne | da | 32 | încă nu |
+| Stâna | da | 29 | încă nu |
+| Piatra cu semne | da | 30 | încă nu |
 | Locul crăpăturii | | 37: 3 zile, ca în Actul 1 („Drumul trezirii”) | încă nu |
 | Fortul Străjii | | 11 | încă nu |
-| Turnul tăcut | da | 14,5 | încă nu |
+| Garnizoana tăcută | da | 12 | încă nu |
 | Trecătoarea | da | 11,5 | încă nu |
 
 O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
@@ -170,16 +177,36 @@ O zi are 12 ore de mers: grupul pornește la 7 și se oprește la 19.
 
 Direcțiile sunt ale autorului (răspunsurile din 23 decembrie 2026). Locurile, numele, textele și cifrele sunt **propuse de Claude**, PROVIZORII; povestea, cu variante, e în `poveste_de_verificat.md`.
 
-- **Locurile de pe drum** (`Calatoria.Locuri.cs`): un eveniment din `Surse/Drum/evenimente.txt` cu `nod:<nodul de pe hartă>` în locul terenului se deschide când grupul ajunge prima oară la nodul acela, o singură dată în tot jocul, și niciodată din întâmplare. Semnul lui e `vazut_<id>`. Nu ține loc de întâmplarea zilei. Sunt șapte: Copacul mare, Podul ars, Stâna de sub poartă, Poarta de piatră, Muchia dealului, castelul și Vadul.
-  - O opțiune cu `popas=<id>` oprește grupul acolo peste noapte. Se vede doar între orele din `ora=` și doar dacă mai sunt cel puțin trei ore de drum.
-  - `vede=1`: de sus se vede ce așteaptă mâine pe drum.
+- **Locurile de pe drum** (`Calatoria.Locuri.cs`): un eveniment din `Surse/Drum/evenimente.txt` cu `nod:<nodul de pe hartă>` în locul terenului se deschide când grupul ajunge la locul acela, ales de jucător pe hartă (din 28 decembrie 2026: pe lângă celelalte trece fără oprire, iar ce e în ele rămâne), o singură dată în tot jocul, și niciodată din întâmplare. Semnul lui e `vazut_<id>`. Nu ține loc de întâmplarea zilei. Sunt șapte: Copacul mare, Podul ars, Stâna de sub poartă, Poarta de piatră, Muchia dealului, castelul și Vadul.
+  - **În trecere** (`trece:<nodul>`; propus de Claude, 28 decembrie 2026): o priveliște dintr-un nod care nu e loc pe hartă. Vine o dată în tot jocul, ziua, în primele două ore de mers după nod, oriunde ar duce drumul, și nu ține loc de întâmplarea zilei. Acum e doar Muchia dealului, scoasă de autor dintre locuri. O salvare mai veche care stă acolo pornește de la castel (`InLoculLui`).
+  - O opțiune cu `popas=<id>` oprește grupul acolo peste noapte. Se vede doar între orele din `ora=`; la sosire, tabăra se face chiar acolo.
+  - `vede=1`: de sus se vede ce așteaptă pe drum: la un loc, primele două zile ale drumului următor, arătate pe hartă la plecare (`s_DrumulVazut`).
 - **Pământul ocolișului** se schimbă de patru ori: pădure, dealuri, pădure, câmp, lanuri. Terenul și orele fiecărei bucăți sunt în `sector.txt` (`sector_drum=`). Dacă ocolișul pare prea lung sau prea scurt, se întoarce o singură cifră: orele de la `vad|rascruce_stanca` (19).
 - **Ce s-a văzut dinainte** (`Calatoria.Vazute.cs`) se ține pe zile: o întâmplare văzută vine în ziua ei, iar o zi văzută liberă rămâne liberă, în afară de locuri.
 - **Popasurile cu nume** (`sector_popas=` în `sector.txt`; `Calatoria.Popasuri.cs`): nouăsprezece, fiecare cel mult o dată pe drum. Dintre cele trase după teren vin întâi cele la care grupul n-a dormit încă în călătoria asta (`s_PopasuriStiute`, 27 decembrie 2026): drumul mare e făcut din două drumuri, iar câmpul deschis venea pe amândouă. Șapte sunt ale unor locuri: grupul le prinde dacă seara cade aproape, și merge până la două ore peste apus ca să ajungă la ele. Celelalte se trag după teren. Fiecare are un singur dar sau o singură hibă, doar pentru noaptea aceea (`TreburiTabara.Popasul.cs`); cheile sunt explicate deasupra rândurilor din `sector.txt`. Unde nu vine nicio fiară (`atac=0`, sub zidul castelului) nu rămâne nimeni de strajă degeaba, iar seara următoare se întoarce straja de dinainte (`TaberaNoptii.Panoul.cs`, `NuVineNimic`).
 - **Lemnele**: un om aduce cel mult două brațe pe seară, iar grupul duce cel mult patru (`TreburiTabara.LemnePeSeara`, `PlafonLemne`).
 - **Convoiul** (`Convoiul.cs`) are trepte cu nume, la 50, 40, 30, 20, 10 și 0 zile rămase: o veste pe panoul mic, un rând în jurnal, vorbe pe drum. Vestea așteaptă până nu mai e nimic pe ecran, iar cea nespusă până la capăt vine din nou. Tot acolo stau faptele care îl întârzie (`k_Fapte`: deocamdată doar podul eliberat, două zile) și zilele de drum ale grupului: 26 de la sătuc, 4 prin pod, 10 pe ocoliș. La zero jocul merge mai departe.
-- **Pe hartă** (`HartaSectorului.Vazute.cs`): un semn pentru azi și unul pentru mâine, acolo unde vine întâmplarea, cu cine a văzut-o pe cartonașul lui. O zi văzută liberă are punctele verzi. La fel pe banda drumului, și pe drumul văzut de aproape: un disc pe zilele ei, sau o dungă verde sub ziua liberă. O flacără mică arată locurile la care se poate înnopta.
+- **Pe hartă** (`HartaSectorului.Vazute.cs`): un semn pentru azi și unul pentru mâine, acolo unde vine întâmplarea, cu cine a văzut-o pe cartonașul lui. O zi văzută liberă are punctele verzi. La fel pe banda drumului, și pe drumul văzut de aproape: un disc pe zilele ei, sau o dungă verde sub ziua liberă.
 - **De pe marginea drumului** (`DrumulDeAproape.Margine.cs`), doar pe drumul văzut de aproape, doar ziua și nu la ×2: vreascuri, un izvor, sunătoare (cu Fratele Elian), hribi, o pungă pierdută (cu Finn). Apar cam o dată pe zi, cel mult de două ori, și se iau cu un clic. Câte, unde și cât de des: tabelul `k_Culese` și cifrele de sub el.
+
+## Drumul liber (decis de autor, 28 decembrie 2026)
+
+1. Un drum duce la un singur loc, ales pe hartă; e cel mai scurt care nu trece prin bucata ținută de garnizoană (`Planifica`, `Cale`). Pe lângă celelalte locuri grupul trece fără oprire, iar semnul „văzut” al unui loc se pune doar la sosirea în el.
+2. La sosire (`Sosire`) se deschide ce e în loc: întâmplarea lui, garnizoana, satul, altfel pictura și o frază. Apoi harta e a jucătorului; nimic nu pornește singur.
+3. Nopțile și rațiile se socotesc pe fiecare drum, de la ora de acum. Noaptea, dintr-un loc fără casă, prima noapte a drumului e o tabără acolo (`popasuri[0] == 0`), cu popasul cu nume al locului, dacă are.
+4. Etapa (pagina cărții, încrederea, cuvintele date) ține din sat în sat (`Etapa.cs`). Întâmplările tutorialului de pe ocoliș vin pe orice drum cu o noapte care folosește o bucată din el (`PeOcolis`), în ordine, cu zilele socotite de la plecarea din sat.
+5. „Ocolește podul” e același drum, direct la Rast, și de la pod. O călătorie salvată în mijlocul ocolișului merge mai departe așa.
+
+- **Probe**: `proba_drum.py` (simulatorul, adus la zi: `Locurile`, `LaCerere`), iar în joc `_teste/revizie/unelte/unity/Lista3Test.cs` (`A3.DeOriunde [false]`: de oriunde oriunde, fără pod; `A3.Fa`: gesturi).
+
+### Contururile locurilor
+
+**Toate cele 15 sunt desenate de autor** (28 decembrie 2026, în `_teste/editor/contururi_sector7.html`) și stau în `sector.txt`, puse cu `_teste/editor/pune_contururi_sector7.py <fișierul lui>` (`--proba` întâi); liniile lui nu se simplifică și nu se îndreaptă. Se ating doar Poarta de piatră și Piatra cu semne (câțiva pixeli, la 1006,213). După ele s-au mutat câteva nume (`sector_nume=`), ca niciunul să nu stea peste locul altuia. Proba, în Play: `_teste/revizie/unelte/unity/Contururi7Test.cs` (`Pixeli`, `Fiecare`, `Clicuri`, `Placutele`).
+
+Se pun fără cod: un rând `contur=<locul>|<x,y x,y ...>` pentru fiecare, cu oricâte colțuri (0..1, din stânga sus), în `Surse/Sector7/sector.aranjare.txt`. Ele țin locul celor din `sector.txt`. Lumina intră de pe margine după forma lor (`contur_lumina=`). Apoi:
+
+    python -I -X utf8 Tools/img/sat_imagini.py Surse/Sector7/sector.txt Assets/Art/Sector7
+    unity command script run --project-path . --file Tools/unity/SatBuilder.cs --entry SatBuilder.Build --args '["Surse/Baum/sat.txt"]'
 
 ## Întâmplări noi, vremea și vorbele de pe drum (pasul C2, 26 decembrie 2026)
 
@@ -196,7 +223,7 @@ Textele și cifrele sunt **propuse de Claude**, PROVIZORII; povestea, cu variant
   - Ce urmează se trage dinainte (`Urmeaza`, `Cand`).
   - La popas, vremea nopții se așază înainte să se deschidă tabăra; în zori, ploaia pornește sau se oprește chiar pe imaginea taberei, iar pagina de dimineață spune ce s-a schimbat.
   - Pe drum, pe ceață întâmplările vin mai des (o dată și jumătate); cât toarnă, nu iese nimic în cale. Se scrie pe cartonașul semnului vremii, de lângă ceas. Ce vine rău se scrie și în jurnal.
-  - La cele două locuri de unde se vede departe (muchia dealului și castelul), ceața se ridică, iar ploaia torențială se domolește, când ajunge grupul (`VremeaDrumului.SeVede`): valea de care vorbesc trebuie să se vadă.
+  - La cele două priveliști (muchia dealului, în trecere, și castelul), ceața se ridică, iar ploaia torențială se domolește, când ajunge grupul (`VremeaDrumului.SeVede`): valea de care vorbesc trebuie să se vadă.
   - În luptă vremea nu se schimbă: ceasul ei stă.
 - **Vorbele de pe drum** (`VorbeleDrumului.cs`; textele, în `Assets/Resources/Drum/vorbe.txt`, cu formatul explicat deasupra lor): o schimbare din fișier se vede la următorul Play, fără refacerea scenei.
   - **Vorbele între doi** (26): se spun o singură dată în tot jocul, cel mult una pe zi, când se potrivesc cu clipa: după o luptă câștigată, aproape de pod, cu sacul gol, pe ceață, pe ploaie, dimineața, spre seară. Fiecare lasă un semn (`vorba:<id>`, de care poate întreba orice text de mai târziu) și un rând în jurnal. Prima vorbă a lui Vale cu fiecare îi aduce +1 încredere (`apropiat:<cine>`).
@@ -259,7 +286,7 @@ Puse pe hartă cu `baum_pune.py`, ele sunt `generate/v8_zi.png` și `v8_noapte.p
 
 Drumul spre gardul putred trecea peste taverna nouă. Acum ocolește taverna prin vest, prin pădure.
 
-**Conturul Baumului** (`contur=baum`) e cel vechi. Prinde tot satul, în afară de marginea de sud, de la casa lui Finn. Rămâne ca autorul să-l retragă, dacă vrea.
+**Conturul Baumului** (`contur=baum`) e cel desenat de autor pe 28 decembrie 2026, ca toate celelalte (mai sus, „Contururile locurilor”).
 
 Credite pentru Baumul aranjat de autor: 8 (cele 8 aprobate), deci 4 pe primele două variante, 2 pe zi și 2 pe noapte.
 
@@ -332,6 +359,7 @@ Direcțiile sunt ale autorului (răspunsurile din 23 decembrie). Forma, textele 
 - **prin pod**: Baum–pod, ~25 de ore de mers, deci două zile și două nopți (se ajunge în a treia dimineață); pod–sătuc, ~17,5 ore, deci încă o zi, o noapte și o jumătate de zi;
 - **ocolișul**: ~120 de ore, deci ~10 zile, pe la podul ars și poarta de piatră, apoi un drum nou spre castelul de pe stâncă (30 de ore, prin dealuri), vad și sătuc;
 - **scoase**, ca să fie doar cele două drumuri ale tutorialului: drumul de la răscruce peste vad și drumul din sud, pe la ferma de lângă podul de lemn.
+- **peste vad se trece iar, după ce podul e liber** (28 decembrie 2026: trecerea prin vad, cerută de autor; condiția și orele, propuse de Claude, PROVIZORII): `sector_drum=rascruce_vad|lunca_vad` și `lunca_vad|vad`, 5 + 9 ore, cu semnul `pod_liber` la sfârșitul rândului. Un drum cu semn e închis până se pune semnul (`HartaSectorului.Drum.semn`). Atunci se schimbă și foaia vadului (`sector_loc_dupa=vad`), și panoul lui (`loc_vad_scazut`).
 
 **Tutorialul pe drum** (`sector_ghid=`, provizoriu): pe fiecare drum vin sigur câteva evenimente, după primele trei ore de mers ale zilei:
 - **prin pod**: călătorul în ziua 1, mistrețul în ziua 2 și, când e loc, doi bătrâni care se întorc acasă; apoi lupta grea de la pod;
@@ -384,13 +412,13 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 
 ### Foaia drumului, numele și convoiul
 
-- **Cardul unui loc** e o foaie de pergament, mereu jos în stânga (`HartaSectorului.Foaia.cs`). În stânga ei: imaginea locului (`Assets/Resources/Locuri/<id>.png`; sursele, în `Surse/Revizie25dec/locuri`), ce fel de loc e și descrierea. În dreapta: drumul pe zile, cu un cort la fiecare noapte, timpul, rațiile, lemnele și câte zile mai are convoiul la sosire. Enter pornește, Esc închide. Un clic pe alt loc schimbă doar ce scrie.
+- **Foaia unui loc** (simplificată de autor pe 28 decembrie 2026), mereu jos în stânga (`HartaSectorului.Foaia.cs`). În stânga ei: imaginea locului (`Assets/Resources/Locuri/<id>.png`; dacă lipsește, cea a întâmplării lui, `Evenimente/loc_<id>.png`), numele și descrierea. În dreapta: de unde e drumul, cât ține și drumul pe nopți. Se închide cu „X”-ul de la colț (`Interfata/ButonX.cs`), cu un clic pe hartă lângă locuri (`ClicAlaturi`), cu Esc sau clicul dreapta. Enter pornește, dar nu mai scrie. Un clic pe alt loc schimbă doar ce scrie. Cât e deschisă, se scrie din nou la fiecare minut de joc care trece și după fiecare rație făcută (`CuCe`), deci corturile se mută cu ceasul.
 - **La sătuc, cât e podul închis**, cele două drumuri stau unul sub altul, la aceeași scară, fiecare cu butonul lui (tastele 1 și 2). Cel de sub mouse e mai aprins pe hartă.
-  - Rândul spune doar ce hotărăște alegerea (din 26 decembrie 2026): primejdia, zilele, cât ține și câte zile mai are atunci convoiul, rațiile și câte mai trebuie. Pe unde trece, când ajungi și câte nopți sunt: pe cardul de deasupra foii, cu mouse-ul pe rând (`RandDrum.tot`).
-  - Rațiile care lipsesc sunt roșii doar dacă merindele din rucsac nu ajung; altfel scrie „+3 de făcut”. Întrebarea de la plecare are „(Facem rațiile.)”, iar foaia se socotește din nou după ce le faci, de acolo sau din rucsac (`FoaiaDinNou`).
-- **Zilele** (`BandaZilelor.cs`): fiecare zi e o felie în culorile locurilor prin care trece, cu un cort la fiecare noapte. Pe hartă, punctele zilei de azi sunt aurii, iar corturile au numărul nopții (`HartaSectorului.Zile.cs`), pe pergament, nu cu roșu. Cu două drumuri pe hartă, numerele apar doar pe cel de sub mouse: „2” se citea și ca drumul 2.
-- **Numele locurilor** sunt pe plăcuțe de pergament și se apasă ca locul însuși (`HartaSectorului.Nume.cs`). Casa: se poate intra. Săbiile: o primejdie cunoscută. „!”: acolo duce pasul de acum al misiunii. Când un cort, indicatorul sau foaia i-ar acoperi numele, el se mută în cel mai apropiat loc liber.
-- **Locurile goale** (`HartaSectorului.Gol`) sunt cele fără vedere a lor și fără barieră: foaia spune „Încă nu e nimic de făcut aici.”, iar „Pornește” întreabă o dată. Când un loc primește o vedere, mesajul dispare singur.
+  - Rândul are numele drumului, drumul pe nopți, cât ține și butonul: „Mergi la pod” sau „Ocolește podul”. Fără card sub mouse.
+  - Întrebarea de la plecare, când rațiile nu ajung, are „(Facem rațiile.)”.
+- **Drumul pe nopți** (`BandaZilelor.cs`, din 28 decembrie 2026), același pe foi și pe banda de jos: un drum de cerneală și aur, desenat ca plasă (`DrumDesenat.cs`), cu un cort și ziua lui la fiecare noapte, săbiile la pod, rombul la capăt; partea mersă e doar cerneală. Pe foi, sub fiecare cort stă ce cere noaptea aceea: rațiile una câte una dacă nopțile sunt rare, altfel un săculeț umplut cât ai, și brațul de lemne; cele care lipsesc au doar conturul (`Resources/Interfata/ratii_gol.png`, `lemne_gol.png`, făcute de `Tools/img/harta_provizii.py`). Mărimile: `HartaSectorului.PeUna`, `PeDoua`. Pe hartă, punctele zilei de azi sunt aurii, iar corturile au numărul nopții (`HartaSectorului.Zile.cs`); cu două drumuri, doar pe cel de sub mouse.
+- **Numele locurilor** sunt pe plăcuțe de pergament și se apasă ca locul însuși (`HartaSectorului.Nume.cs`). Din 28 decembrie 2026 stau ascunse: butonul mic de sub „Sectorul 7” le arată pe toate (`Joc.DenumirileHartii`, ținut minte în opțiuni); altfel apare doar cea de sub mouse sau a locului cu foaia deschisă, la locul ei. Casa: se poate intra. Săbiile: o primejdie cunoscută. „!”, pe hartă și fără nume: acolo duce pasul de acum al misiunii. Când un cort, indicatorul sau foaia i-ar acoperi numele, el se mută în cel mai apropiat loc liber.
+- **Locurile goale**, sau cele în care nu mai e nimic de văzut: la sosire și la clic, pictura lor și prima frază din descriere, cu „(Facem tabără aici.)” și „(Mergem mai departe.)” (`PopasLaLoc`). Ce să fie în ele hotărăște autorul; un loc prinde viață cu un eveniment `nod:<nodul>` în `Surse/Drum/evenimente.txt`.
 - **Convoiul** (`Interfata/PlacaConvoiului.cs`), sus în dreapta: zilele lui și șase romburi, unul aprins de la început, apoi încă unul la 50, 40, 30, 20 și 10 zile. Sub mouse, un card: treapta pe nume, zilele de care are nevoie grupul și rezerva. Numele treptelor și zilele drumului sunt în `Convoiul.cs`.
 
 ### Cât merg
@@ -400,7 +428,7 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 - **Pauza** ține pe loc grupul și ceasul. Cât ține, harta se poate apăsa: foaia altui loc arată drumul de aici (`HartaSectorului.Oprire.cs`). Pauza și ritmul stau în `Pasul.cs`; pauza se termină odată cu drumul, ×2 rămâne și pentru următorul.
 - **„Oprește”** (`Oprirea.cs`): tabără aici, înapoi de unde am plecat, în altă parte sau mai departe, fiecare cu prețul ei: rațiile până la capătul drumului și ora la care ajungi, ca să se poată compara. O tabără făcută după-amiaza ia tot restul zilei.
   - Esc sau clic dreapta: grupul merge mai departe (`PanouEveniment.Arata(…, laEsc: true)`), fiindcă panoul l-a deschis chiar jucătorul. La o întâmplare trebuie ales: acolo Esc deschide meniul jocului.
-- **Tabără unde ești** (`HartaSectorului.PopasLaLoc`; făcut, 25 decembrie 2026, în tura de noapte; propus de Claude): un clic pe locul unde stă grupul, dacă nu e un sat (podul eliberat, un loc fără nimic de făcut), deschide același fel de panou: „(Facem tabără aici.)”, cu prețul ei, sau „(Mergem mai departe.)”. Până atunci, după lupta de la pod trebuia să pornești și să apeși „Oprește”.
+- **Tabără unde ești** (`HartaSectorului.PopasLaLoc`; făcut, 25 decembrie 2026, în tura de noapte; propus de Claude): un clic pe locul unde stă grupul, dacă nu e un sat, deschide pictura locului și două alegeri: „(Facem tabără aici.)”, cu prețul ei, sau „(Mergem mai departe.)”. Până atunci, după lupta de la pod trebuia să pornești și să apeși „Oprește”.
 - **Titlul** (`TitluDrum.cs`): „Spre Podul de piatră”, iar sub el „ziua 1 din 3 · lanuri”. Îl scrie banda, și cât e acoperită de o întâmplare.
 - **Lemnele** se văd sus, lângă monede. Întrebările panoului mic au tastele 1, 2, 3.
 - **Îndreptat la proba pasului** (25 decembrie 2026):
@@ -419,7 +447,7 @@ Acceptată de autor pe 23 decembrie 2026 (studiul: `_teste/revizie/date/anexa_ui
 ### Pagina etapei
 
 - **La capătul unui drum** cu cel puțin o noapte în tabără sau o luptă se deschide cartea (`PaginaDrumului.cs`, `HartaSectorului.Sosire.cs`): în stânga locul, cu imaginea și data; în dreapta ce a fost pe drum. Ține și de ce a fost înainte de o înfrângere, de un ocol sau de așteptarea la pod (`Etapa.cs`).
-- **Butoanele**: într-un sat, „Intră în …” (Enter) și „Rămâi pe hartă” (Esc). Unde nu e nicio casă, de la ora 17, „Fă tabăra aici”. Altfel, „Mai departe”.
+- **Butoanele**: „Intră în …” (Enter) și „Rămâi pe hartă” (Esc). Din 28 decembrie 2026 pagina vine doar la un sat; la celelalte locuri se deschide ce e în ele, iar etapa merge mai departe.
 - **La podul ținut de garnizoană** nu vine nicio pagină: etapa merge mai departe.
 - **Cine a căzut** (`Etapa.Lupta`): toți cei care au căzut în luptă, ridicați sau nu, adică aceiași care au „a căzut, rană grea” pe pagina luptei. În câte lupte se spune doar când sunt cel puțin două („Vale (în 2 lupte)”). Până pe 27 decembrie 2026 apăreau doar cei rămași jos la sfârșit. O înfrângere nu-i mai numește: acolo cad toți.
 - **Rândurile grupului** (`GrupulPeDrum.Sfarsit`; făcut, 27 decembrie 2026, în tura de noapte; propus de Claude): față de cine s-a ținut Vale de cuvânt și față de cine nu, cu cât a crescut încrederea fiecăruia și, unde hanul are o seară a lui, că diseară se poate dormi în paturi. Înaintea paginii, cei cărora Vale le-a dat un cuvânt spun ce s-a ales de el (`fag_sosire`, în `Surse/Drum/grup.txt`).
